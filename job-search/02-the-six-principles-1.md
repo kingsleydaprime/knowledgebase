@@ -4,7 +4,7 @@ id: a1505a71-6edd-4b20-9b5f-db4b17c6cc78
 
 # The Six Principles 1: Where You Compete, and Why They'd Choose You
 
-Lesson 01 showed that most applications are sorted in seconds and never really read. So how should you search instead?
+**The six principles are the beliefs the whole method rests on: six short rules about where to aim, how to see yourself, and how to act.**
 
 ## Before you start
 <!-- bite: 270918db-c2a9-452b-9939-3666309261e1 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What the six principles are
 <!-- bite: a13a5db1-60d4-4cc4-80dc-bc480f1ec6ab -->
 
-**The six principles are the beliefs the whole method rests on: six short rules about where to aim, how to see yourself, and how to act.** Every later lesson, from your plan to your outreach messages, is one of these principles put into practice.
+Lesson 01 showed that most applications are sorted in seconds and never really read. So how should you search instead? Every later lesson, from your plan to your outreach messages, is one of these principles put into practice.
 
 This lesson covers the first three, which are about *thinking*: where to compete, what you are to an employer, and how to make their decision easy. [[job-search/03-the-six-principles-2|Lesson 03]] covers the other three, which are about *acting*.
 

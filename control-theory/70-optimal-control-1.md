@@ -4,7 +4,7 @@ id: ed16d6bc-dbd4-4664-8802-99d5f9d2d7a7
 
 # Optimal Control 1: The Performance Index and the Discrete Recipe
 
-Pole placement ([[control-theory/64-pole-placement-1|lesson 64]]) put poles where you told it — but who chooses where they should go, and what does moving them cost?
+**Optimal control finds the inputs that make a chosen cost as small as possible.**
 
 ## Before you start
 <!-- bite: 2f179a0d-1c09-42a6-8642-236cd4027be3 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What optimal control is
 <!-- bite: c8f9bc3d-01f4-4898-b5a8-fff3ce01d22b -->
 
-Pole placement asked "where should the poles go?", and had no good way to answer. Optimal control asks a better question: **what do I care about, and what am I willing to pay for it?** Write the answer as a number, the **cost**, and let maths find the inputs that make it smallest.
+Pole placement ([[control-theory/64-pole-placement-1|lesson 64]]) put the poles where you told it. But who chooses where they should go? Optimal control asks a better question: **what do I care about, and what am I willing to pay for it?** Write the answer as a number, the **cost**, and let maths do the rest.
 
 For a discrete-time system that steps from $k = 0$ to a final step $N$,
 

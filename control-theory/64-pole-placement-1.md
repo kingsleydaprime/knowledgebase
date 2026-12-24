@@ -4,7 +4,7 @@ id: 0f642ee7-2cb1-4465-992e-b8ff77839e57
 
 # Pole Placement 1: State Feedback and Choosing Poles
 
-[[control-theory/62-controllability-and-observability-1|Lesson 62]] told you which modes you can move — so if you can move them, how do you put the closed-loop poles exactly where a specification wants them?
+**Pole placement works out the feedback gains that put the closed-loop poles exactly where you choose.**
 
 ## Before you start
 <!-- bite: 4e5e9c59-091d-4ec1-bf71-03a676ef4005 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What pole placement is
 <!-- bite: 85223954-ca7a-4aae-9627-9fbba08ebab7 -->
 
-With a PID, you turn three knobs and the poles go wherever they go. Pole placement flips that around: **decide where the poles should be, then compute the gains that put them there.**
+You know which modes you can move. So how do you put the closed-loop poles exactly where a specification wants them? With a PID, you turn three knobs and the poles go wherever they go. Pole placement flips that around: **first decide where the poles should be, then compute the gains.**
 
 The controller multiplies every state by a gain and adds them up:
 

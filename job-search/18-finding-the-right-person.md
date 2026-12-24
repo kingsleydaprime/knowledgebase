@@ -4,7 +4,7 @@ id: 6d3d158d-dd34-420a-a440-ccea42e2b56a
 
 # Finding the Right Person
 
-You've found a company and worked out what it needs. Who, by name, should read your message?
+**Finding the right person is choosing one named person at a company who either makes the hiring decision or can influence it, and who will read your message.**
 
 ## Before you start
 <!-- bite: c9455750-5670-42b7-8a49-41801d66899c -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What finding the right person means
 <!-- bite: fa5654a2-53ba-4bde-8e69-3a960b06cf49 -->
 
-**Finding the right person is choosing one named person at a company who either makes the hiring decision or can influence it, and who will read your message.**
+You've found a company and worked out what it needs. Who, by name, should read your message?
 
 Lesson 02's principle 4 was about getting seen by the person who decides. This lesson puts a name on that person, so your outreach in part 6 has somewhere to go.
 

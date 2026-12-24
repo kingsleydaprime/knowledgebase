@@ -4,7 +4,7 @@ id: 1cdb9566-ae05-482f-9374-f7aa944933fe
 
 # Optimal Control 5: The Discrete Riccati Equation
 
-[[control-theory/72-optimal-control-3|Lesson 72]] planned inputs in advance, open loop — how do you turn that plan into feedback that still works when the state is knocked off course?
+**The Riccati equation works out, step by step backwards in time, the best feedback gain for a linear system with a quadratic cost.**
 
 ## Before you start
 <!-- bite: ef6d0e42-fa87-4429-896d-8a8ac2ec09f3 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What the Riccati equation does
 <!-- bite: 7a9cbc7d-15eb-4231-babb-c3bd05f25179 -->
 
-[[control-theory/72-optimal-control-3|Lesson 72]] produced an **open-loop** plan: a list of inputs worked out in advance. If a gust of wind knocks the state off course at step 2, the plan doesn't notice. We want **feedback**: the best input as a function of where the state actually is.
+[[control-theory/72-optimal-control-3|Lesson 72]] produced an **open-loop** plan: a list of inputs worked out in advance. If a gust of wind knocks the state off course at step 2, the plan doesn't notice. How do you turn the plan into one that does? We want **feedback**: the best input as a function of where the state actually is.
 
 The problem is the **linear quadratic regulator** over a finite horizon:
 

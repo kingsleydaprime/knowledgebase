@@ -4,12 +4,12 @@ id: 1d983b5b-0e8f-4270-a48f-dc7c4d801c09
 
 # The Data Scientist Role
 
-A data scientist is a person who uses data to answer a question well enough that someone can make a decision from it. The question might be "is this new feature working?" or "why did customers leave last month?". Companies like banks, shops and streaming apps hire data scientists to tell them what is really going on, not just to build models.
+**A data scientist is a person who uses data to answer a question well enough that someone can make a decision from it.**
 
 ## What a data scientist does
 <!-- bite: b696d223-9a1a-4c88-9b6a-98489039f70f -->
 
-A data scientist turns data into **decisions**. The job is less "build a model that ships" and more "answer a question well enough that someone acts on it": _Is this new feature actually working? Why did churn spike? Which customers should we target? Will this change help or hurt?_ The deliverable is usually an analysis, an experiment result, or a model _used for insight_ — often a notebook and a presentation, not a production service.
+What does a data scientist do all day at a bank, a shop or a streaming app? The job is less "build a model that ships" and more "help someone make a **decision**": _Is this new feature actually working? Why did churn spike? Which customers should we target? Will this change help or hurt?_ The deliverable is usually an analysis, an experiment result, or a model _used for insight_ — often a notebook and a presentation, not a production service.
 
 ## DS vs ML Engineer vs Data Analyst
 <!-- bite: 4607ab42-2ed2-466a-8efb-44dc54f7d09c -->

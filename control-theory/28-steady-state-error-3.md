@@ -4,7 +4,7 @@ id: 5898cbf7-cf77-4aff-b6c9-1b0ed8304001
 
 # Steady-State Error 3: Non-Unity Feedback
 
-[[control-theory/26-steady-state-error-1|Lesson 26]] assumed the sensor feeds the output back perfectly and nothing else pushes the plant. What changes when the sensor lies a little — or a load pushes back?
+**A sensor that misreads the output, or a load that pushes on the plant, changes the steady-state error.**
 
 ## Before you start
 <!-- bite: b5d70650-79bf-4dbd-a15a-2c8f810c3684 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What non-unity feedback and disturbances do
 <!-- bite: 2ba4b75d-e759-4de7-b66e-139f7f560465 -->
 
-Lesson Steady-State Error 1 assumed unity feedback ($H = 1$) and a reference as the only input. Real loops break both: sensors have their own dynamics and gains, so $H \ne 1$, and disturbances act on the plant. This lesson extends the error calculation to both.
+[[control-theory/26-steady-state-error-1|Lesson 26]] assumed unity feedback ($H = 1$) and a reference as the only input. What changes when the sensor lies a little, or a load pushes back? Real loops break both: sensors have their own dynamics and gains, so $H \ne 1$, and disturbances act on the plant. This lesson extends the error calculation to both.
 
 ## Think of it like this
 <!-- bite: b27e2bc8-1884-4d88-a8f6-d071f46bed6a -->

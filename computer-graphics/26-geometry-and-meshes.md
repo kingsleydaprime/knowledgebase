@@ -4,7 +4,7 @@ id: 27db874b-8a0b-4d28-9b3f-7b2a6c162fb7
 
 # Geometry and Meshes
 
-Lesson 25 asked how a scene becomes pixels. But what is the scene made of? A mesh is a 3D shape made of many small flat pieces, usually triangles.
+**A mesh is a 3D shape made of many small flat pieces, usually triangles, joined along their edges.**
 
 ## Before you start
 <!-- bite: 3466f2ec-9d5b-49a6-8683-ab71d30f8ae3 -->
@@ -20,7 +20,7 @@ You can store a corner as a position vector ([[mathematics/04-linear-algebra/02-
 ## What a mesh is
 <!-- bite: 3116db61-fdcb-4fbd-8c0a-d3d4c7c0650f -->
 
-A mesh is a 3D shape made of many small flat pieces, usually triangles, joined along their edges, like a football stitched from panels. Almost every 3D object in games and films is stored as a mesh, and this lesson also looks at other ways of describing shape.
+[[computer-graphics/25-how-rendering-works|Lesson 25]] asked how a scene becomes pixels. But what is the scene made of? Mostly meshes. Think of a football stitched from panels. Almost every 3D object in games and films is stored as a mesh, and this lesson also looks at other ways of describing shape.
 
 Next: meshes in detail, then other ways of describing shape.
 

@@ -4,7 +4,7 @@ id: a251ea72-5fa6-473b-9bb1-b2bae7785866
 
 # Forward Deployed Engineer
 
-AI companies have a problem: big customers buy their products and then can't make them work. So they send an engineer in. Who is that engineer?
+**A forward deployed engineer (FDE) is a software engineer sent by a tech company to work inside a big customer's business (a bank, a hospital, a government agency) and make the company's product, usually an AI product, actually work there.**
 
 ## Before you start
 <!-- bite: fbf9d8ce-653d-41b6-93ad-4306ce7e4961 -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What a forward deployed engineer is
 <!-- bite: 59e0ba63-4b81-4929-b0a9-f61f225c058c -->
 
-**A forward deployed engineer (FDE) is a software engineer sent by a tech company to work inside a big customer's business (a bank, a hospital, a government agency) and make the company's product, usually an AI product, actually work there.** They write code, but in the customer's building, on the customer's old systems and messy data, with the customer's staff.
+AI companies have a problem: big customers buy their products and then can't make them work. So they send an engineer in. Who is that engineer? An FDE writes code, but in the customer's building, on the customer's old systems and messy data, with the customer's staff.
 
 ## How the job works
 <!-- bite: e37cda72-01be-4c06-96fb-62c77eb64f61 -->

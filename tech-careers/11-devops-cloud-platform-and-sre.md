@@ -4,7 +4,7 @@ id: 3a4c0f65-db2c-4a7f-afb9-1232793ae3b9
 
 # DevOps, Cloud, Platform and Site Reliability Engineers
 
-Every app runs on servers somebody has to look after. Why is this a good door into tech, even if writing app code isn't your thing?
+**DevOps, cloud, platform and site reliability engineers own the infrastructure everything runs on: the servers, the networks, the cloud accounts, and the automatic pipelines that take a developer's code and put it in front of users safely.**
 
 ## Before you start
 <!-- bite: 8b24d522-04c2-438f-aefb-2ad06b60e609 -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What these engineers are
 <!-- bite: 6ad49743-8f0d-46a4-8c1e-f2b40f76d098 -->
 
-**These engineers own the infrastructure everything runs on: the servers, the networks, the cloud accounts, and the automatic pipelines that take a developer's code and put it in front of users safely.** When your bank's app stays up during the end-of-month salary rush, these are the people who made sure it would.
+Every app runs on servers somebody has to look after. Why is this a good door into tech, even if writing app code isn't your thing? When your bank's app stays up during the end-of-month salary rush, these are the people who made sure it would.
 
 The four titles overlap a lot. Roughly:
 

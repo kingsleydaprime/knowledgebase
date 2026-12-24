@@ -4,7 +4,7 @@ id: 648d0cb0-93aa-4213-b278-d20669369a5b
 
 # Robotics Engineer
 
-Software that only moves pixels is one thing. A machine that moves itself, safely, in the real world is much harder. Who builds those?
+**A robotics engineer builds machines that sense the world, decide what to do, and move to do it: factory arms, warehouse robots, delivery robots, drones, surgical robots, and now humanoid robots.**
 
 ## Before you start
 <!-- bite: e5b63aad-f11b-4cc5-9f95-cd048a6bcc63 -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What a robotics engineer is
 <!-- bite: d27ced87-f98e-47d9-859d-214adad47875 -->
 
-**A robotics engineer builds machines that sense the world, decide what to do, and move to do it: factory arms, warehouse robots, delivery robots, drones, surgical robots, and now humanoid robots.** A robot is mechatronics (lesson 17) plus the ability to act on its own in a world that keeps changing.
+Software that only moves pixels is one thing. A machine that moves itself, safely, in the real world is much harder. Who builds those? A robot is mechatronics (lesson 17) plus the ability to act on its own in a world that keeps changing.
 
 ## The skills a robot brings together
 <!-- bite: 5d3717fa-1c3e-4f14-b221-2d57f1044017 -->

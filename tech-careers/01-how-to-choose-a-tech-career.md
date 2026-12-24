@@ -4,7 +4,7 @@ id: b2a35e55-df02-4bff-9423-786fe4021312
 
 # How to Choose a Tech Career
 
-There are dozens of tech jobs, and every video says a different one is "the future". Before looking at any one job, what patterns hold across all of them?
+**A tech career route is the path from where you are now to a job you want: the first job you can get, the jobs it leads to, and the skills you need for each step.**
 
 ## Before you start
 <!-- bite: 48aa64ef-0b47-40c8-8b6a-909932c586c4 -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What a tech career route is
 <!-- bite: 3c3db721-ecff-4ec3-b7d1-4ade7100178d -->
 
-**A tech career route is the path from where you are now to a job you want: the first job you can get, the jobs it leads to, and the skills you need for each step.** Almost nobody starts in their final job. A machine learning engineer was often a software engineer first; a cloud engineer often started in IT support.
+There are dozens of tech jobs, and every video says a different one is "the future". Before looking at any one job, what patterns hold across all of them? Almost nobody starts in their final job. A machine learning engineer was often a software engineer first; a cloud engineer often started in IT support.
 
 So choosing a tech career isn't picking one job title for life. It's picking a **direction**, and a first job that points that way. The rest of this subject is a map of the directions; this lesson is the compass.
 

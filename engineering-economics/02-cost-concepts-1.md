@@ -4,7 +4,7 @@ id: 7956b252-296c-4ce6-a8e1-374e8041a2ae
 
 # Cost Concepts 1: The Types of Cost
 
-You have already paid for a design, so should it decide what you build next? Only some costs should sway a decision — and a cost is a resource you give up to achieve something, which engineers sort into types so they know which ones matter.
+**A cost is a resource you give up to achieve something.**
 
 ## Before you start
 <!-- bite: 12b0082f-3721-4e9b-8361-76ec8c4da79e -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What cost concepts are
 <!-- bite: ebc7375c-c00b-48ca-80c7-1e5d7610c2ec -->
 
-Every decision in engineering economics is a comparison of costs and benefits, so you need to know the types of cost. A cost is a resource you give up to achieve something.
+You have already paid for a design, so should it decide what you build next? Every decision in engineering economics is a comparison of costs and benefits, so you need to know the types of cost.
 
 Why sort them into types? Because not every cost should affect every decision. A fee you've already paid can't be got back whichever option you pick, so it shouldn't sway you. A cost that rises with every unit you make matters a lot when you're deciding how much to make. This lesson gives the types, and lesson 03 puts numbers on them.
 

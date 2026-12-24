@@ -4,7 +4,7 @@ id: 1184ba99-61fd-4605-98e9-431e0fc7b62a
 
 # Your CV
 
-If a reviewer gave your CV ten seconds, what would they remember?
+**A CV (curriculum vitae; also called a résumé) is a one-page document that sums up your experience, skills and education for one kind of role, sent with an application.**
 
 ## Before you start
 <!-- bite: d0f62a8e-f341-443f-ba84-4391d90e9c06 -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What a CV is
 <!-- bite: 9c6b81bf-f959-4f91-9bb9-6b46fa09efaa -->
 
-**A CV (curriculum vitae; also called a résumé) is a one-page document that sums up your experience, skills and education for one kind of role, sent with an application.**
+If a reviewer gave your CV ten seconds, what would they remember?
 
 Your LinkedIn is a page people find; your CV is a page you send. Often the first reader is software: an applicant tracking system (ATS, from lesson 01) that screens CVs for the words in the advert before a person sees them. So a CV has two readers, a machine and a busy person, and it has to pass both.
 

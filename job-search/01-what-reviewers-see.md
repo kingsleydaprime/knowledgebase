@@ -4,7 +4,7 @@ id: 179d903d-e389-4703-a6e9-0afea85cb8d4
 
 # What Reviewers See
 
-You've sent an application, and you think someone read your answers carefully. What actually happens to it on the other side?
+**An application review is the step where someone at the company looks at every application and decides which few move on to an interview.**
 
 ## Before you start
 <!-- bite: 1de64d2f-2066-426b-9b3c-afa9569b95a3 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What an application review is
 <!-- bite: 8882c477-6c5c-41e4-ac01-5d8d73d9ea2b -->
 
-**An application review is the step where someone at the company looks at every application and decides which few move on to an interview.**
+You've sent an application, and you think someone read your answers carefully. What actually happens to it on the other side?
 
 You only see your side: the form you filled, the essay you wrote. The review is the other side, and it decides almost everything. This lesson walks through it, so that every later lesson makes sense: they are all ways of getting through this step.
 

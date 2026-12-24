@@ -4,7 +4,7 @@ id: 2aa3ef98-3f35-4712-8667-2fbfccd5ebd7
 
 # Inflation 2: Inflation and Tax
 
-Your pay went up, prices went up by the same amount, and somehow your tax went up too — how? Inflation and tax interact because taxes are charged on nominal values, while what you can actually buy depends on real values.
+**Inflation can raise your tax without raising your real income.**
 
 ## Before you start
 <!-- bite: 443156d6-5ece-4148-b28c-137928a22a40 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What inflation does to tax
 <!-- bite: 1c845971-5a63-4f1c-b88d-8efd78651fcc -->
 
-Taxes are charged on **nominal** values, but your welfare depends on **real** values. So inflation can raise your tax without raising your real income.
+Your pay went up, prices went up by the same amount, and somehow your tax went up too. How? Taxes are charged on **nominal** values, but your welfare depends on **real** values. So when prices and pay rise together, the tax rises too, even though you can't buy any more than before.
 
 - If nominal income rises 12% and inflation is 10%, real income rises only about 2%.
 - In a progressive tax system (higher income, higher tax), inflation pushes you into a higher bracket, you pay more tax, and your real disposable income falls. This is **bracket creep**.

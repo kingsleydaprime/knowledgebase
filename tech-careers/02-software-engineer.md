@@ -4,7 +4,7 @@ id: 8282eda4-2ac1-4d04-be7c-a4548bd9b9ee
 
 # Software Engineer
 
-Most tech jobs start from software engineering. If AI now writes code, is it still worth starting here?
+**A software engineer builds and looks after the programs people use: the bank app, the ride-hailing app, the payroll system, the website that sells your ticket.**
 
 ## Before you start
 <!-- bite: 166cae2a-5d6b-4664-a80d-b010b3b8ebac -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What a software engineer is
 <!-- bite: f59178b5-a34a-42ef-8af1-5d0deaae5546 -->
 
-**A software engineer builds and looks after the programs people use: the bank app, the ride-hailing app, the payroll system, the website that sells your ticket.** They decide how a feature should work, write the code (now often with an AI assistant), test it, ship it, and fix it when real users find what the tests missed.
+Most tech jobs start from software engineering. If AI now writes code, is it still worth starting here? Software engineers decide how a feature should work, write the code (now often with an AI assistant), test it, ship it, and fix it when real users find what the tests missed.
 
 The difference from "someone who can code" is the word **engineer**: building software that a team can keep changing for years without it falling apart. [[software-engineering/01-what-software-engineering-is|What Software Engineering Is]] explains that difference properly.
 

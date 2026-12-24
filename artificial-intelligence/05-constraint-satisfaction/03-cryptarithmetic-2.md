@@ -4,7 +4,7 @@ id: d4b5169f-c406-482d-ad83-d367c54dd2cc
 
 # Cryptarithmetic 2: The Exam Puzzles and the Search Tree
 
-In the last lesson carries were split case by case to solve a sum — what if the exam asks you to draw the search instead?
+**The search tree of a cryptarithm shows every choice of digit or carry as a branch, and where each branch fails.**
 
 ## Before you start
 <!-- bite: 2aaac6a8-86bb-4251-9245-7d8fcf3efdeb -->
@@ -18,10 +18,10 @@ After this lesson you will be able to:
 3. solve `EAT + THAT = APPLE` by branching on the carry out of the thousands column;
 4. solve `CROSS + ROADS = DANGER` on your own.
 
-## What this lesson covers
+## What the exam puzzles ask for
 <!-- bite: 3e6308d9-1900-4188-a104-c19d95db855e -->
 
-The exams set cryptarithms two ways: solve one, or draw its search tree without solving it. Cryptarithmetic 1 solved `SEND + MORE = MONEY`. The past papers ask for two more, and in two different styles:
+In the last lesson carries were split case by case to solve a sum. What if the exam asks you to draw the search instead? The exams set cryptarithms two ways: solve one, or draw its search tree without solving it. Cryptarithmetic 1 solved `SEND + MORE = MONEY`. The past papers ask for two more, and in two different styles:
 
 1. **2019/20:** "Solve `BASE + BALL = GAMES`." (8 marks)
 2. **2012/13, 2014/15, 2016/17:** "Without necessarily solving the problem, draw a search tree for the solution of `RED + ROE = DEER`, explaining in detail the basis for the branching at each level." (Part of a 22-mark question)

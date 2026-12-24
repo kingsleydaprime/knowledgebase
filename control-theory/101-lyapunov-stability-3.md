@@ -4,7 +4,7 @@ id: 0702cc16-b3cf-493d-8a55-819850d3f129
 
 # Lyapunov Stability 3: The Direct Method
 
-How can stability be proved for a system whose solution cannot be written down? Lyapunov's direct method proves an equilibrium stable by finding an energy-like function that never increases along the system's motion, without ever solving the equations.
+**Lyapunov's direct method proves an equilibrium stable by finding an energy-like function that never increases along the system's motion, without ever solving the equations.**
 
 ## Before you start
 <!-- bite: 2ceb80e5-6b52-4e39-8748-fb04900eb869 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What the direct method is
 <!-- bite: 2858065f-2d07-4dc8-947a-246bd52dff9f -->
 
-For a nonlinear system $\dot{x} = f(x)$ with an equilibrium at the origin, there's usually no formula for the trajectories, so we can't check the definitions of [[control-theory/99-lyapunov-stability-1|lesson 99]] directly. Lyapunov's idea: **don't follow the trajectories; watch one number change along them.**
+How can stability be proved for a system whose solution cannot be written down? For a nonlinear system $\dot{x} = f(x)$ with an equilibrium at the origin, there's usually no formula for the trajectories, so we can't check the definitions of [[control-theory/99-lyapunov-stability-1|lesson 99]] directly. Lyapunov's idea: **don't follow the trajectories; watch one number change along them.**
 
 Take a scalar function $V(x)$ that's zero at the origin and positive everywhere else nearby: think of it as an **energy**. Work out how fast $V$ changes as the state moves. If it always decreases, the energy is draining away, and since it can't go below zero, it must drain to zero: the state goes to the origin.
 

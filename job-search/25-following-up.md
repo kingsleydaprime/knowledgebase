@@ -7,7 +7,7 @@ id: 9d3d8e93-56e1-4066-889e-5a85b6ecb6cf
 
 # Following Up
 
-You sent a good message two days ago. Nothing came back. Are they ignoring you, or did they never see it?
+**Following up is sending short reminder messages, on a planned schedule, to someone who hasn't replied to your outreach, so it comes back to their attention while you keep track of whether they've seen it.**
 
 ## Before you start
 <!-- bite: 4d4297e1-2964-4deb-8fa6-e8eb78b82811 -->
@@ -25,9 +25,9 @@ After this lesson you will be able to:
 ## What following up means
 <!-- bite: e3e42a55-af60-412c-921e-3fe5ef5d202c -->
 
-**Following up is sending short reminder messages, on a planned schedule, to someone who hasn't replied to your outreach, so it comes back to their attention while you keep track of whether they've seen it.**
+You sent a good message two days ago. Nothing came back. Are they ignoring you, or did they never see it?
 
-It's part of the outreach, not an extra. Many replies come after a follow-up, not after the first message.
+Following up is part of the outreach, not an extra. Many replies come after a follow-up, not after the first message.
 
 ## Think of it like this
 <!-- bite: 87ee5048-f8b1-4d31-9426-6298d73caa49 -->

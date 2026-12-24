@@ -4,7 +4,7 @@ id: 71c2bf7e-d9d5-42d1-807e-642be6436718
 
 # Nyquist 4: Uncertainty and Fundamental Limits
 
-[[control-theory/49-nyquist-1|Lesson 49]] and [[control-theory/51-nyquist-3|lesson 51]] tested one model at a time. A real plant differs from its model everywhere — how much difference can the loop survive, and which limits survive every controller?
+**Robustness is a loop's ability to keep working when the real plant differs from its model.**
 
 ## Before you start
 <!-- bite: 00b4ea0e-ca97-4585-af24-22b6a276cff2 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What robustness is
 <!-- bite: c1c62b27-1b88-4844-85ad-b045107e6c2d -->
 
-No model is exact. The car gets heavier with passengers, the drag changes with the wind, the motor warms up. **Robustness** is a loop's ability to keep working, stable and performing, across all the plants it might really be.
+How much difference between model and plant can a loop survive? No model is exact. The car gets heavier with passengers, the drag changes with the wind, the motor warms up. A **robust** loop stays stable and performs well across all the plants it might really be.
 
 That only means something once you say *how* wrong the model might be. [[control-theory/49-nyquist-1|Lesson 49]] measured the closest approach to −1. This lesson asks how big the model error can get before the curve is pushed onto −1, and what limits exist whatever you do.
 

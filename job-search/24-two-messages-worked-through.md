@@ -4,7 +4,7 @@ id: 3553341c-76fe-49d0-9d19-1749bb0a06c4
 
 # Two Messages, Worked Through
 
-You've seen each part on its own. What does it look like when one person writes a whole message, choosing every line as they go?
+**A complete personalised outreach message takes about 25 to 30 minutes to write, from research notes to subject line.**
 
 ## Before you start
 <!-- bite: f3203aad-e0a0-4b9e-b6fd-0814d1e58869 -->
@@ -22,9 +22,9 @@ After this lesson you will be able to:
 ## What this lesson is
 <!-- bite: f905d159-3d76-48a9-9ef3-613cde3a68a0 -->
 
-**This lesson follows him writing two complete outreach messages live, from his research notes to the subject line: one for an advertised sales role, one for a start-up with no advert.**
+You've seen each part on its own. What does it look like when one person writes a whole message, choosing every line as they go?
 
-Both are priority 1, so both are personalised. He says each took him around 25 to 30 minutes.
+He writes two messages live here: one for an advertised sales role, one for a start-up with no advert. Both are priority 1, so both are personalised.
 
 ## Think of it like this
 <!-- bite: 118052f7-35af-4f5f-9465-d6d3e6f5c805 -->

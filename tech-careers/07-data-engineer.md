@@ -4,7 +4,7 @@ id: ed820ec0-d1fa-4e9a-9822-601ec21d5f67
 
 # Data Engineer
 
-Somebody has to build the pipes that bring clean data to everyone else. Why are companies still hiring them while cutting other engineers?
+**A data engineer builds the pipelines that collect a company's data from everywhere it lives, clean it, and deliver it to where it's used: dashboards, data scientists, and AI systems.**
 
 ## Before you start
 <!-- bite: 144d9608-a085-4137-8ada-6ec531848d1e -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What a data engineer is
 <!-- bite: 06ecb8d4-d272-4274-8695-59e373f173b6 -->
 
-**A data engineer builds the pipelines that collect a company's data from everywhere it lives, clean it, and deliver it to where it's used: dashboards, data scientists, and AI systems.** When a bank's managers open a dashboard at 8 a.m. and yesterday's numbers are already there and correct, a data engineer made that happen overnight.
+Somebody has to build the pipes that bring clean data to everyone else. Why are companies still hiring them while cutting other engineers? When a bank's managers open a dashboard at 8 a.m. and yesterday's numbers are already there and correct, a data engineer made that happen overnight.
 
 ## What a data pipeline is
 <!-- bite: a2a4cadc-b158-420f-8998-515396a2e511 -->

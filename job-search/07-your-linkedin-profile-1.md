@@ -4,7 +4,7 @@ id: 9a8c97d9-c36c-4892-b453-2c267c8f5b56
 
 # Your LinkedIn Profile 1: The Top of Your Profile
 
-When a stranger opens your LinkedIn profile, what can they tell about you before they scroll?
+**A tailored profile is a LinkedIn profile, CV or portfolio written for the roles in your job search plan, so that anyone who opens it sees quickly that you fit those roles.**
 
 ## Before you start
 <!-- bite: d2a77e12-5f96-4dc6-9afb-f29994e4f236 -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What a tailored profile is
 <!-- bite: 8ba26c11-10e3-42d5-b57b-edd43422cf54 -->
 
-**A tailored profile is a LinkedIn profile, CV or portfolio written for the roles in your job search plan, so that anyone who opens it sees quickly that you fit those roles.**
+When a stranger opens your LinkedIn profile, what can they tell about you before they scroll?
 
 The opposite is a profile written for everyone: every job you've ever had, every skill you've ever touched, no direction. A reviewer has seconds (lesson 01). A tailored profile spends those seconds on what they're looking for.
 

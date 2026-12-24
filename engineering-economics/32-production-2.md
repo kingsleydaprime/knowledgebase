@@ -4,7 +4,7 @@ id: fd36a509-b9fd-450f-9573-08507d33deb9
 
 # Production 2: Diminishing Returns and Returns to Scale
 
-Why does the eighth cook make *fewer* meals than seven? The law of variable proportions says that adding more of one input to fixed inputs eventually adds less and less output.
+**The law of variable proportions says that adding more of one input to fixed inputs eventually adds less and less output.**
 
 ## Before you start
 <!-- bite: 7e99bbcb-1632-43d3-9aa3-ed2c33b5a9e0 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What diminishing returns are
 <!-- bite: 3d316d0b-e5d3-417f-9bff-e2603dfb5e0a -->
 
-Picture a small kitchen with one stove. One cook makes some meals. A second cook helps a lot: one chops while the other fries. A third still helps. But by the sixth cook, they're bumping into each other around the one stove, and the seventh adds almost nothing. Put in an eighth and they get in each other's way so badly that fewer meals come out.
+Why does the eighth cook make *fewer* meals than seven? Picture a small kitchen with one stove. One cook makes some meals. A second cook helps a lot: one chops while the other fries. A third still helps. But by the sixth cook, they're bumping into each other around the one stove, and the seventh adds almost nothing. Put in an eighth and they get in each other's way so badly that fewer meals come out.
 
 That's the law of variable proportions. The stove is the fixed input, the cooks are the variable input.
 

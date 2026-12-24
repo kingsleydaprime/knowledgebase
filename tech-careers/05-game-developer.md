@@ -4,7 +4,7 @@ id: d81a34a2-ff73-4d2d-9175-4dd48faadc47
 
 # Game Developer
 
-Many people get into tech because they loved games. Making games for a living is a real job, but it's a very different job from the rest of tech. What's it actually like?
+**A game developer is anyone who helps make a video game, but the job most people mean is the game programmer: the person who writes the code that makes the game run.**
 
 ## Before you start
 <!-- bite: db665629-d050-416c-b233-6c5b951f5dba -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What a game developer is
 <!-- bite: 93825fea-ec0c-4a9a-be64-98a3003ce401 -->
 
-**A game developer is anyone who helps make a video game, but the job most people mean is the game programmer: the person who writes the code that makes the game run.** When Ada jumps, lands on a rooftop and a goat knocks her off, a programmer wrote the jump, the landing, the goat's behaviour and the collision between them.
+Many people get into tech because they loved games. Making games for a living is a real job, but it's a very different job from the rest of tech. What's it actually like? When Ada jumps, lands on a rooftop and a goat knocks her off, a programmer wrote the jump, the landing, the goat's behaviour and the collision between them.
 
 A studio has many other jobs too: **designers** decide the rules and levels, **artists** draw characters and worlds, **animators** make them move, **sound designers** make them heard, **producers** keep it all on schedule, and **testers** (QA) break it before players do. In a small indie team, one person may do three of these.
 

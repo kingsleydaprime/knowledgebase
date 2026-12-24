@@ -4,7 +4,7 @@ id: 11e77f28-b03e-4521-b09b-651a66e18917
 
 # Data Scientist
 
-A data scientist turns a company's data into answers people act on. Why is it one of the fastest-growing jobs, even with AI around?
+**A data scientist uses data to answer a business's questions and help it decide things like whether to launch a feature, why customers are leaving and which price sells best.**
 
 ## Before you start
 <!-- bite: 30e6e43e-694b-4bd8-9c16-388e8111c929 -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What a data scientist is
 <!-- bite: 1d2ede89-3fbe-43c7-82d6-2d457a81d058 -->
 
-**A data scientist uses data to answer a business's questions and help it decide: should we launch this feature, why are customers leaving, which price sells best?** They pull the data, clean it, look at it, test their ideas with statistics, and then explain the answer to the people who decide.
+Why is data science one of the fastest-growing jobs, even with AI around? A data scientist pulls the data, cleans it, looks at it, tests ideas with statistics, and then explains the answer to the people who decide.
 
 The job sits where three things meet: **business judgement** (knowing which question matters), **statistics** (knowing whether a pattern is real or luck), and **engineering** (being able to get and handle the data yourself).
 

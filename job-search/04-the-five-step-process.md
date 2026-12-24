@@ -4,7 +4,7 @@ id: 022fcd61-9f86-49e7-9594-fcb45c38d8b7
 
 # The Five-Step Process
 
-You know the six principles. But on a Monday morning, with one job advert open in front of you, what do you actually do first?
+**The five-step process is the same five steps you follow for every opportunity: research the company, find the right person, work out what they need, send your outreach, then repeat and improve.**
 
 ## Before you start
 <!-- bite: 6f64e334-62c5-4baf-88b0-61de35f3bbd7 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What the five-step process is
 <!-- bite: afc90d25-e1f3-49a7-87c3-7a676503a482 -->
 
-**The five-step process is the same five steps you follow for every opportunity: research the company, find the right person, work out what they need, send your outreach, then repeat and improve.**
+You know the six principles. But on a Monday morning, with one job advert open in front of you, what do you actually do first?
 
 The six principles say how to think about a job search. The five steps say what to do on Monday. Each step ends with something you can hold up and check, so you always know whether a step is finished.
 

@@ -4,7 +4,7 @@ id: c4219872-a374-4f0c-b2d5-862a3267cba0
 
 # Cost Estimation 2: Parametric, Capacity and Detailed Estimates
 
-If doubling a plant's size does not double its cost, how do you scale a price properly? Parametric and capacity estimates work out a cost from a formula built on past data, and a detailed estimate adds up the cost of every component.
+**Parametric and capacity estimates work out a cost from a formula built on past data, and a detailed estimate adds up the cost of every component.**
 
 ## Before you start
 <!-- bite: 0b7f59b8-b63f-4030-ae50-9c2f82c1a994 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What the quantitative techniques are
 <!-- bite: e1801e84-da85-4850-af9f-975388f8777c -->
 
-Remember the two limits of the judgement methods: they're subjective, and analogy assumes cost rises in proportion to size? The quantitative techniques fix both. They use a statistical relationship found from many past projects, so the estimate is less about one person's feeling.
+If doubling a plant's size does not double its cost, how do you scale a price properly? Remember the two limits of the judgement methods: they're subjective, and analogy assumes cost rises in proportion to size? The quantitative techniques fix both. They use a statistical relationship found from many past projects, so the estimate is less about one person's feeling.
 
 We take them from quickest to most accurate: parametric, capacity factoring, then detailed. Then one tool every technique needs: adjusting old costs for inflation.
 

@@ -4,7 +4,7 @@ id: b98e5826-1466-4892-bcb0-9438280ac34b
 
 # Quantum Computing Engineer
 
-Quantum computers could one day do things no ordinary computer can. Very few people can build them. Is it worth betting your career on?
+**A quantum computer uses qubits instead of ordinary bits. An ordinary bit is 0 or 1; a qubit can be in a blend of both until you measure it, and qubits can be linked (entangled) so they behave as one system.**
 
 ## Before you start
 <!-- bite: a8020d7e-062d-4afd-8e50-bb53e31c73ad -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What a quantum computer is
 <!-- bite: 5c383895-a9a1-4787-b12a-dc476928dfad -->
 
-**A quantum computer uses qubits instead of ordinary bits. An ordinary bit is 0 or 1; a qubit can be in a blend of both until you measure it, and qubits can be linked (entangled) so they behave as one system.** For a few special kinds of problem, clever algorithms use these effects to get answers far faster than any ordinary computer could.
+Quantum computers could one day do things no ordinary computer can. Very few people can build them. Is it worth betting your career on? For a few special kinds of problem, clever algorithms use these effects to get answers far faster than any ordinary computer could.
 
 **What it isn't**: it doesn't "try every answer at once", and it won't make your laptop faster. It helps only with particular problems: simulating molecules and materials, some optimisation, and breaking some of today's encryption (Shor's algorithm). [[theory-of-computation/08-beyond-p-vs-np|Beyond P vs NP]] explains where it does and doesn't help.
 

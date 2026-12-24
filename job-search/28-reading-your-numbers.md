@@ -4,7 +4,7 @@ id: 75368135-2de4-4711-b27f-ac505d34a00d
 
 # Reading Your Numbers
 
-Three weeks in, and nothing's happened. Is the method wrong, or is something in your process stuck at one step?
+**Reading your numbers is looking at your tracker once a week to see where opportunities stop moving forward, whether in finding, sending, opening, replying, interest or offers, so you fix that one step instead of guessing.**
 
 ## Before you start
 <!-- bite: cb59e740-a4ab-4925-868b-51ac3b8c85f8 -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What reading your numbers means
 <!-- bite: 1ded747a-e120-46e5-9561-2617b553b9d9 -->
 
-**Reading your numbers is looking at your tracker once a week to see where opportunities stop moving forward, whether in finding, sending, opening, replying, interest or offers, so you fix that one step instead of guessing.**
+Three weeks in, and nothing's happened. Is the method wrong, or is something in your process stuck at one step?
 
 In lesson 01 you saw four places an application drops out. Your numbers tell you which one is yours.
 

@@ -4,7 +4,7 @@ id: ace6889c-23c6-41cd-8300-e46d1a15bc2f
 
 # Optimal Control 3: Minimum-Energy Control and Deadbeat
 
-[[control-theory/70-optimal-control-1|Lesson 70]] wrote the recipe for the best inputs — what does it actually give when the goal is least effort to a fixed target, and how does that differ from getting there fastest?
+**Minimum-energy control takes a system to a fixed target in a set number of steps, using as little total effort as possible.**
 
 ## Before you start
 <!-- bite: 1b64e95f-4ddb-4eb0-b99e-a433df3b1db1 -->
@@ -21,9 +21,9 @@ After this lesson you will be able to:
 ## What minimum-energy control is
 <!-- bite: c2a9c7e3-bda5-4d8c-bbf9-c3b84dd73a28 -->
 
-[[control-theory/70-optimal-control-1|Lesson 70]]'s recipe works for any plant, but a nonlinear one left us with a quartic. For a **linear** plant with an effort cost, the recipe solves in closed form, and the answer is worth knowing because it shows the costate doing exactly the "price tag" job the everyday picture promised.
+What does the optimal control recipe give when the goal is the least effort? [[control-theory/70-optimal-control-1|Lesson 70]]'s recipe works for any plant, but a nonlinear one left us with a quartic. For a **linear** plant with an effort cost, the recipe solves in closed form, and the answer is worth knowing because it shows the costate doing exactly the "price tag" job the everyday picture promised.
 
-The problem, in words: **get from where you are to exactly where you want to be in $N$ steps, using as little total effort as possible.**
+In symbols, you have $N$ steps to get from where you are to exactly where you want to be.
 
 $$x_{k+1} = Ax_k + Bu_k, \qquad J = \tfrac12\sum_{k=0}^{N-1}u_k^TRu_k, \qquad x_N = r_N \text{ fixed}$$
 

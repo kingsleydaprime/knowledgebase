@@ -4,7 +4,7 @@ id: 53ab1f56-dd68-464d-a21f-5fb34075d004
 
 # Procedural Modelling
 
-What if a rule built the shape instead? Procedural modelling grows shapes from rules and seeded noise.
+**Procedural modelling is building a shape from a rule instead of from stored points.**
 
 ## Before you start
 <!-- bite: 6a3664d9-6d2b-4223-a6a2-208eee7b25b8 -->
@@ -20,7 +20,7 @@ You can count the vertices and triangles of a mesh and cost its storage ([[compu
 ## What procedural modelling is
 <!-- bite: 7967e402-36f4-46aa-af10-a29486a40b35 -->
 
-Procedural modelling is building a shape from a *rule* instead of from stored points. You write the rule — a growth pattern, a noise function, a subdivision with random offsets — fix a **seed** so the same rule always builds the same shape, and let the computer generate the vertices. The artist stops placing every hill and branch by hand and starts tuning the rule that places them: rougher or gentler terrain, denser or sparser forest, this(seed) valley or that one.
+What if a rule built the shape instead of a person placing every point? You write the rule — a growth pattern, a noise function, a subdivision with random offsets — fix a **seed** so the same rule always builds the same shape, and let the computer generate the vertices. The artist stops placing every hill and branch by hand and starts tuning the rule that places them: rougher or gentler terrain, denser or sparser forest, this(seed) valley or that one.
 
 You have already seen the family without the name. Chaikin's algorithm in lesson 18 is procedural in shape — a rule, applied repeatedly, generating points nobody placed one by one — just with no randomness in it. This lesson adds the randomness, and the control that comes with seeding it.
 

@@ -4,7 +4,7 @@ id: af37cd7f-5e65-4713-b734-2bcf1cabc2be
 
 # The Four Approaches to AI
 
-The four approaches to AI are four different answers to the question "what exactly are we trying to build?"
+**The four approaches to AI are four different answers to what people are trying to build: thinking or acting, like a human or rationally.**
 
 ## Before you start
 <!-- bite: 2b90c566-3e28-4f59-8ae8-774327c134d0 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What the four approaches are
 <!-- bite: 83fe70c1-9cbe-4874-a943-d93f4c9e1658 -->
 
-In the last lesson you saw five definitions of AI that all sounded a bit different. They differ because people disagree about what success looks like.
+What exactly are we trying to build? In the last lesson you saw five definitions of AI that all sounded a bit different. They differ because people disagree about what success looks like.
 
 Some people judge an AI by how it **thinks** (the process inside). Others judge it by how it **acts** (what it does). And some measure it against **humans**, while others measure it against an ideal of **rationality**, meaning doing the right thing.
 

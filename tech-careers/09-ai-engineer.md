@@ -4,7 +4,7 @@ id: 095e7d62-5723-4ddb-902c-305f6fd87423
 
 # AI Engineer
 
-Every company now wants AI in its product, and AI engineers build it. Most were software engineers first. What do they add on top?
+**An AI engineer builds products on top of AI models someone else trained, mostly the big language models (LLMs) like Claude, GPT and Gemini, and makes them work reliably inside a real product.**
 
 ## Before you start
 <!-- bite: 364db2dd-de5d-484f-8b15-3ab0929a502b -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What an AI engineer is
 <!-- bite: e419f65a-21eb-4f5e-837d-c28f98209024 -->
 
-**An AI engineer builds products on top of AI models someone else trained, mostly the big language models (LLMs) like Claude, GPT and Gemini, and makes them work reliably inside a real product.** A bank's support assistant that answers from the bank's own policies, checks your account and hands over to a human when it should: an AI engineer built that.
+Every company now wants AI in its product, and AI engineers build it. Most were software engineers first. What do they add on top? A bank's support assistant that answers from the bank's own policies, checks your account and hands over to a human when it should: an AI engineer built that.
 
 ## What an AI engineer adds
 <!-- bite: 82bc4d62-b024-4f6e-98d9-d50911e2d6e6 -->

@@ -4,7 +4,7 @@ id: a8be91a2-47b0-41f5-94cd-4d132354892d
 
 # Cost Concepts 2: Average Cost, Marginal Cost and the Cost Sheet
 
-What does each loaf really cost you — and what will the next loaf cost? Average cost, marginal cost and the cost sheet are the three ways engineers put numbers on the types of cost from lesson 02.
+**Average cost is what each unit costs you, marginal cost is what the next unit will cost, and the cost sheet adds up the full cost of selling the goods.**
 
 ## Before you start
 <!-- bite: 43406ac8-89b5-421f-a53d-21593ff0bd4b -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What average cost, marginal cost and the cost sheet are
 <!-- bite: f00bae81-42f7-4222-907b-49dfb0796405 -->
 
-Remember the cost equation, total cost = fixed cost + variable cost × output? That gives one total. But a manager usually wants two other numbers: what each unit costs on average, and what the *next* unit will cost. Those are average cost and marginal cost.
+What does each loaf really cost you, and what will the next loaf cost? Remember the cost equation, total cost = fixed cost + variable cost × output? That gives one total. But a manager usually wants two other numbers: what each unit costs on average, and what the *next* unit will cost. Those are average cost and marginal cost.
 
 The cost sheet answers a different question: how does a total cost build up from materials and wages to the full cost of selling the goods? We take the two unit costs first, then the cost sheet.
 

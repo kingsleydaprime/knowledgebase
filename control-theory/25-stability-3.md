@@ -4,7 +4,7 @@ id: a176f59b-0648-4e5e-a9e5-3c28cdcc2eeb
 
 # Stability 3: Routh's Special Cases and Stability Design
 
-[[control-theory/23-stability-1|Lesson 23]]'s Routh array assumed it never breaks. What happens when a zero lands in its first column — or a whole row vanishes?
+**The Routh array breaks in two ways: a zero in the first column, or a whole row of zeros.**
 
 ## Before you start
 <!-- bite: 71fa73a0-e8f0-4cec-9076-3235f279f472 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What the two Routh failures are
 <!-- bite: 2f2cc2b5-32c2-4b2f-a22c-cfe06736f414 -->
 
-Each new row of the Routh array is built by dividing by the first entry of the row above. Two things stop that working:
+[[control-theory/23-stability-1|Lesson 23]] built the Routh array as if it never breaks. What happens when it does? Each new row of the Routh array is built by dividing by the first entry of the row above. Two things stop that working:
 
 1. **A zero appears in the first column**, but the rest of its row isn't zero. You can't divide by zero.
 2. **A whole row is zero.** There's nothing left to build the next row from.

@@ -4,7 +4,7 @@ id: 4a997da2-54e7-4640-bac4-e68b7fe66773
 
 # How Rendering Works
 
-How does a 3D scene become a flat picture of pixels? That turning is rendering — and there are two ways to do it.
+**Rendering is turning a description of a 3D scene into a flat picture made of pixels.**
 
 ## Before you start
 <!-- bite: fdd09ad7-6eeb-4afe-a095-421f1ca249a7 -->
@@ -20,7 +20,7 @@ You already know what a screen is made of — a grid of pixels, each with a colo
 ## What rendering is
 <!-- bite: ea3023a6-63f4-4915-8bfa-aa978f8e81fd -->
 
-**Given a description of a 3D scene, produce a 2D image.**
+How does a 3D scene become a flat picture? There are two ways to do it, and both start and end in the same place.
 
 **The scene:** geometry (triangles, usually), materials, lights, and a camera.
 

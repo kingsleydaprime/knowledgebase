@@ -4,7 +4,7 @@ id: f8144118-058d-4ce8-a63e-a0a2ed2d12d4
 
 # The Four-Part Outreach Message
 
-You have the right person and a working address. What goes in the message, and what makes them read past the first line?
+**An outreach message is a short email or LinkedIn message to the person you chose, with four parts: an opening, an intro video, proof that you can do the work, and a closing that asks for a next step.**
 
 ## Before you start
 <!-- bite: d9f9a6f6-340b-4da7-af82-c1cc9110541e -->
@@ -22,9 +22,9 @@ After this lesson you will be able to:
 ## What an outreach message is
 <!-- bite: 72eca48a-0e45-4b46-a4b0-2f5ac7daa0f2 -->
 
-**An outreach message is a short email or LinkedIn message to the person you chose, with four parts: an opening, an intro video, proof that you can do the work, and a closing that asks for a next step.**
+You have the right person and a working address. What goes in the message, and what makes them read past the first line?
 
-It's where all your research pays off. The four questions from lesson 16 (problem, fit, help, proof) become what you say.
+The message is where all your research pays off. The four questions from lesson 16 (problem, fit, help, proof) become what you say.
 
 ## Think of it like this
 <!-- bite: 90fb73f3-c13f-4623-a341-2ec1e44b74dc -->

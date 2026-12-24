@@ -4,7 +4,7 @@ id: 3a9c6d41-efb4-4bfa-81fe-7b95421f41ad
 
 # Shading and Lighting
 
-Rasterisation found the pixel; now what colour is it? Shading is working out what colour each point on a surface should be.
+**Shading is working out what colour each point on a surface should be, based on the lights, the material and where the viewer is standing.**
 
 ## Before you start
 <!-- bite: 4afa9b73-7b5c-49ac-b478-19fa55d4cc42 -->
@@ -20,7 +20,7 @@ Lesson 25 wrote down the equation both renderers approximate ([[computer-graphic
 ## What shading is
 <!-- bite: ec8ccb46-6eb0-43ca-93f4-779949ef6f12 -->
 
-Shading is working out what colour each point on a surface should be, based on the lights in the scene, the material and where the viewer is standing. It is why a ball in a game looks round, with a bright side facing the light and a darker side away from it.
+Rasterisation found the pixel. Now what colour is it? Shading answers that. It is why a ball in a game looks round, with a bright side facing the light and a darker side away from it.
 
 Next: the question shading answers.
 

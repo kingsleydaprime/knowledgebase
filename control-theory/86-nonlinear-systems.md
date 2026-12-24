@@ -4,7 +4,7 @@ id: dfe59854-4dfd-43ec-a2de-beeed1978784
 
 # Nonlinear Systems
 
-[[control-theory/84-digital-control-3|Lesson 84]] finished the linear, sampled story — what happens when doubling the input no longer doubles the output?
+**A nonlinear system is one where doubling the input doesn't simply double the output.**
 
 ## Before you start
 <!-- bite: 37d9f3f6-26a4-4400-96ef-e0f59cfe330e -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What a nonlinear system is
 <!-- bite: b8974bce-52f1-4fa1-8f56-400b9763dc70 -->
 
-Everything from [[control-theory/03-modelling-1|lesson 03]] to [[control-theory/85-digital-control-4|lesson 85]] assumed linearity: double the input, double the output; add two inputs, add their outputs. That's called **superposition**, and every tool so far (transfer functions, Bode plots, eigenvalues) depends on it.
+What happens when doubling the input no longer doubles the output? Everything from [[control-theory/03-modelling-1|lesson 03]] to [[control-theory/85-digital-control-4|lesson 85]] assumed linearity: double the input, double the output; add two inputs, add their outputs. That's called **superposition**, and every tool so far (transfer functions, Bode plots, eigenvalues) depends on it.
 
 Real systems aren't linear. [[control-theory/10-modelling-8|Lesson 10]] already met the fix for *smooth* curves: linearise around an operating point, $\sin\theta \approx \theta$ for small angles. This part of the subject is about what that fix misses: nonlinearities you can't linearise away, and behaviours that only nonlinear systems have.
 

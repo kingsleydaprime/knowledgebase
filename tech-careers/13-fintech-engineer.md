@@ -4,7 +4,7 @@ id: 2d3fefb1-01c8-49b6-95f4-aa9508c9f416
 
 # Fintech Engineer
 
-Fintech is the busiest corner of Nigerian tech. What does it take to build software where every bug is somebody's money?
+**A fintech engineer builds software that moves, stores or lends money: transfers, card payments, wallets, loans, savings apps, and the systems that catch fraud.**
 
 ## Before you start
 <!-- bite: 7529da34-2203-4510-bfe9-2b2e0a345526 -->
@@ -22,9 +22,9 @@ After this lesson you will be able to:
 ## What a fintech engineer is
 <!-- bite: 6b42ae8f-d7e9-4273-942e-da2e7a11d8b2 -->
 
-**A fintech engineer builds software that moves, stores or lends money: transfers, card payments, wallets, loans, savings apps, and the systems that catch fraud.** When you send ₦5,000 to a friend and it lands in seconds, a chain of fintech engineers' systems made sure it left your account once, arrived once, and can be traced if anything goes wrong.
+Fintech is the busiest corner of Nigerian tech. What does it take to build software where every bug is somebody's money? When you send ₦5,000 to a friend and it lands in seconds, a chain of fintech engineers' systems made sure it left your account once, arrived once, and can be traced if anything goes wrong.
 
-It's software engineering (lesson 02) with three extra demands: **correctness** (money can't be lost or doubled), **security** (lesson 12: thieves target money first), and **regulation** (the Central Bank sets rules, and auditors check them).
+Fintech engineering is software engineering (lesson 02) with three extra demands: **correctness** (money can't be lost or doubled), **security** (lesson 12: thieves target money first), and **regulation** (the Central Bank sets rules, and auditors check them).
 
 ## Think of it like this
 <!-- bite: e0cf3b5b-24b2-4450-90ef-7f65f923f359 -->

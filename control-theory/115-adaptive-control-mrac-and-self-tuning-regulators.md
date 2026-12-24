@@ -4,7 +4,7 @@ id: d63874a7-a227-4921-b293-16bb047b27b0
 
 # Adaptive Control: MRAC and Self-Tuning Regulators
 
-[[control-theory/113-nonlinear-design-3|Lesson 113]] named adaptive control in one bite. How does a controller actually retune itself while it runs, and why does it need to estimate the plant to do it?
+**Adaptive control is a controller that changes its own settings while it runs, to keep up with a plant whose numbers are unknown or changing.**
 
 ## Before you start
 <!-- bite: 47be307f-649e-41e0-977e-2bfa609c2b2c -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What adaptive control is
 <!-- bite: 467a3d27-7a6b-4a59-b933-6c78be61de29 -->
 
-**Adaptive control is a controller that changes its own settings while it runs, to keep up with a plant whose numbers are unknown or changing.** A fixed controller is tuned for one plant. When the load, ageing or operating point changes the plant's gain, the same settings give a slower, more oscillatory or even unstable loop.
+How does a controller retune itself while it runs, and why does it need to estimate the plant to do it? A fixed controller is tuned for one plant. When the load, ageing or operating point changes the plant's gain, the same settings give a slower, more oscillatory or even unstable loop.
 
 **Why parameter estimation is needed:** the controller can only retune itself correctly if it knows what the plant is now. So an adaptive controller either estimates the plant's parameters directly (a self-tuning regulator) or adjusts its gains until the plant's behaviour matches a model (MRAC), which estimates them implicitly.
 

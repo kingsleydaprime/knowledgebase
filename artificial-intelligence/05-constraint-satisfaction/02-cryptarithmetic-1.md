@@ -4,7 +4,7 @@ id: 28352167-6de5-4413-a54d-bf3a27cba8a2
 
 # Cryptarithmetic 1: The Rules and a Worked Sum
 
-In the last lesson variables took values so every constraint held — what if they are letters hiding digits instead?
+**A cryptarithmetic puzzle is a sum written in letters, where each letter stands for a different digit.**
 
 ## Before you start
 <!-- bite: d4d82237-5554-4dab-af48-91abfc992501 -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What cryptarithmetic is
 <!-- bite: 21393a86-4b72-44f4-a0a6-573ebc6edc23 -->
 
-A cryptarithmetic puzzle is a sum written in letters, where each letter stands for a different digit, and you solve it as a constraint satisfaction problem (CSP), column by column. Here's a famous one:
+In the last lesson variables took values so every constraint held. What if the variables are letters hiding digits? You solve the puzzle as a constraint satisfaction problem (CSP), column by column. Here's a famous one:
 
 ```
     S E N D

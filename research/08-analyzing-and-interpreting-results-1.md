@@ -4,7 +4,7 @@ id: 400169e4-a093-4a76-8e3f-ea8f171a669e
 
 # Analysing and Interpreting Results 1: Real or Luck — the Coin-Flip Test
 
-Analysing results means working out what your data really shows, separating real differences from luck, and saying exactly that much and no more. This part does the first job: is the difference real or luck?
+**Analysing results means working out what your data really shows, separating real differences from luck, and saying exactly that much and no more.**
 
 ## Before you start
 <!-- bite: 7891c267-3445-4a6f-bfee-e5a3e503b59f -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What analysing results is
 <!-- bite: 4e53ec1b-9d1a-4edc-ad9d-50eb0330b2bf -->
 
-You've collected the data. Now: what does it actually mean? Numbers don't tell you whether they're a real difference or luck, and the pull to believe the ones that flatter you is strong. This is the easiest place in research to fool yourself.
+You've collected the data. Now, what does it actually mean, and is the difference real or luck? Numbers don't tell you whether they're a real difference or luck, and the pull to believe the ones that flatter you is strong. This is the easiest place in research to fool yourself.
 
 So analysis has two jobs. First, decide whether each difference is **real or luck**. Second, **say exactly what the numbers show, and nothing more**. Both are honesty, done carefully.
 

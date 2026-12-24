@@ -5,9 +5,11 @@ kind: interview-bank
 
 # Concepts Interview Questions: Patterns, Code Quality and Review
 
-This round asks one thing: can you work in a codebase with other people? It shows up as a design-patterns question, a code-review exercise, or "how would you refactor this", and it's marked on judgement, not recall.
+**This round tests whether you can work in a codebase with other people, and it is marked on judgement, not recall.**
 
 ## Patterns and principles
+
+It shows up as a design-patterns question, a code-review exercise, or "how would you refactor this".
 
 ### A design pattern you've used
 <!-- q: interview id="d3c874b1" level="intermediate" hot="2" -->

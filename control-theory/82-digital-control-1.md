@@ -4,7 +4,7 @@ id: 42538166-f9ab-4340-abeb-3cd45b49ceac
 
 # Digital Control 1: Sampling and the z-Transform
 
-[[control-theory/78-lqr-1|Lesson 78]] and [[control-theory/80-lqg-and-mpc-1|lesson 80]] designed controllers as if they run continuously — what changes when a computer only updates every sample?
+**Digital control is control done by a program that reads the sensor and updates the actuator once every sample.**
 
 ## Before you start
 <!-- bite: 8b200c49-fe8d-4cd2-b26e-e12b1d90d190 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What digital control is
 <!-- bite: afb2ce44-1f30-41ed-8aee-29ed5face1cb -->
 
-Almost every controller today, from a washing machine to a drone, is a program. It reads the sensor through an **ADC** (analogue-to-digital converter), computes, and writes the actuator through a **DAC** (digital-to-analogue converter) or a PWM output, which **holds** the value until the next update. That's a **zero-order hold** (ZOH): a staircase, not a smooth curve.
+What changes when a computer runs the controller and only updates it every sample? Almost every controller today, from a washing machine to a drone, is a program. It reads the sensor through an **ADC** (analogue-to-digital converter), computes, and writes the actuator through a **DAC** (digital-to-analogue converter) or a PWM output, which **holds** the value until the next update. That's a **zero-order hold** (ZOH): a staircase, not a smooth curve.
 
 ![A digital control loop: the continuous measurement is sampled by an ADC, the controller computes, and a zero-order hold turns each number into a constant level until the next sample, giving a staircase output to the plant.](images/ct-digital-loop.svg)
 

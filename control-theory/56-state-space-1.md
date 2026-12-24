@@ -4,7 +4,7 @@ id: 2e4bc6b0-6c02-48a3-b93e-2a498a56a7dd
 
 # State Space 1: States and the State Equation
 
-[[control-theory/36-root-locus-1|Lesson 36]] to [[control-theory/55-inverse-nyquist-plots-2|lesson 55]] judged one loop at a time through one transfer function. What if a system has four motors and six ways to move — how do you write a model that holds all of it at once?
+**A state-space model describes a system with several first-order equations, stacked into matrices.**
 
 ## Before you start
 <!-- bite: 6e4bf2b0-52c4-4bc3-a25f-fe9fb8c7e4e4 -->
@@ -21,9 +21,9 @@ After this lesson you will be able to:
 ## What state space is
 <!-- bite: 1179eeed-7506-4d49-8428-76f99b970cab -->
 
-Up to now we've described each plant by one transfer function: one input in, one output out. That works beautifully for a car's speed. But a drone has four motors and six ways to move, and they all affect each other. Writing that as transfer functions becomes a matrix of fractions, and the algebra turns ugly fast.
+What if a system has four motors and six ways to move? Up to now we've described each plant by one transfer function: one input in, one output out. That works beautifully for a car's speed. But a drone is exactly that system, and its motors and movements all affect each other. Writing that as transfer functions becomes a matrix of fractions, and the algebra turns ugly fast.
 
-**State space** takes a different route. Instead of one high-order equation, write several first-order ones, one for each quantity that stores energy, and stack them into a vector:
+**State space** takes a different route. Write one equation for each quantity that stores energy, and stack those quantities into a vector:
 
 $$\dot{\mathbf{x}} = A\mathbf{x} + B\mathbf{u}, \qquad \mathbf{y} = C\mathbf{x} + D\mathbf{u}$$
 

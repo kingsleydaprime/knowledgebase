@@ -4,7 +4,7 @@ id: 12f681af-d4ee-4fa9-95b6-ea44451e8b05
 
 # Steady-State Error 1: Test Inputs and Error Constants
 
-[[control-theory/25-stability-3|Lesson 25]] could design a loop that stays stable. But a stable loop can still settle in the wrong place — where exactly, and what decides it?
+**Steady-state error is the gap left between the reference and the output once everything has settled.**
 
 ## Before you start
 <!-- bite: bfa7513f-f81f-4ea6-9551-5e4615ece7c7 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What steady-state error is
 <!-- bite: 233103b9-5549-4326-abb2-3f37430416f5 -->
 
-Does the output actually reach the reference? For a unity-feedback loop with loop gain $L(s)$, the error left once everything settles is
+A stable loop can still settle in the wrong place. Where exactly, and what decides it? For a unity-feedback loop with loop gain $L(s)$, the error left once everything settles is
 
 $$e_{ss} = \lim_{s\to 0} \frac{s\,R(s)}{1 + L(s)}$$
 

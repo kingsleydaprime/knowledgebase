@@ -4,7 +4,7 @@ id: 8844a418-f95f-4fe1-ae7e-5029138a5078
 
 # Stability 1: What Stability Means and the Routh Array
 
-Every response so far has settled down. What stops the poles from being found directly — and how can stability be tested without solving for them at all?
+**A stable system settles down after a disturbance, and an unstable one runs away by itself.**
 
 ## Before you start
 <!-- bite: 131bb161-eecb-433f-860d-f2e5a3f71908 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What stability means
 <!-- bite: a15f1623-3328-4a5d-8370-65955a83b94c -->
 
-Hold a microphone too close to its speaker and it squeals, louder and louder. The sound from the speaker goes into the microphone, gets amplified, comes out louder, goes back in... That's an unstable loop: a small disturbance grows by itself.
+Every response so far has settled down. What does it look like when one doesn't? Hold a microphone too close to its speaker and it squeals, louder and louder. The sound from the speaker goes into the microphone, gets amplified, comes out louder, goes back in... That's an unstable loop: a small disturbance grows by itself.
 
 The formal idea is **BIBO stability**, which stands for bounded input, bounded output: no input that stays within limits can ever make the output grow without limit. For a linear system that's the same as the pole rule from [[control-theory/04-modelling-2|lesson 04]]:
 

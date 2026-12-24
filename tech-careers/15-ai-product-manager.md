@@ -4,7 +4,7 @@ id: f921e4ab-6502-4d7f-b0ab-420e60b39182
 
 # AI Product Manager
 
-Engineers build things. Somebody has to decide which things are worth building. Why might that be the job AI changes least?
+**A product manager (PM) decides what a product team builds next, and why: they talk to users, weigh what the business needs, set priorities, and keep designers and engineers pointed at the same goal.**
 
 ## Before you start
 <!-- bite: 3ed53143-79ad-4274-b2d4-ab27bdca0dec -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What an AI product manager is
 <!-- bite: 50a05519-e8a3-4ebf-9020-344e97892794 -->
 
-**A product manager (PM) decides what a product team builds next, and why: they talk to users, weigh what the business needs, set priorities, and keep designers and engineers pointed at the same goal.** An **AI product manager** does this for products built on AI, where the hard questions are different: Can the model actually do this reliably? What happens when it's wrong? Is it worth what it costs per request?
+Engineers build things. Somebody has to decide which things are worth building. Why might that be the job AI changes least? An **AI product manager** does this for products built on AI, where the hard questions are different: Can the model actually do this reliably? What happens when it's wrong? Is it worth what it costs per request?
 
 ## The three things it combines
 <!-- bite: d0ae2cf3-319c-453a-bf25-4d61783f9767 -->

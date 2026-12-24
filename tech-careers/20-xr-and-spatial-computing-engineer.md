@@ -4,7 +4,7 @@ id: a3d681d0-2eee-4f9e-a7e6-269919a55fab
 
 # XR and Spatial Computing Engineer
 
-Headsets and smart glasses put software into the space around you. Is building for them a real job yet, or still a bet?
+**An XR (extended reality) engineer builds software for headsets and smart glasses: virtual worlds you step into, or digital objects placed on top of the real world.**
 
 ## Before you start
 <!-- bite: 283be61a-95c3-4cd9-8979-adc7291cd29c -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What an XR engineer is
 <!-- bite: 194f0ec5-53d1-4988-b234-014d3f5c88ef -->
 
-**An XR (extended reality) engineer builds software for headsets and smart glasses: virtual worlds you step into, or digital objects placed on top of the real world.** Today most paid XR work is **training** (practising surgery, fixing an engine, handling a fire safely), **design** (walking through a building before it's built) and **games**.
+Headsets and smart glasses put software into the space around you. Is building for them a real job yet, or still a bet? Today most paid XR work is **training** (practising surgery, fixing an engine, handling a fire safely), **design** (walking through a building before it's built) and **games**.
 
 The words:
 

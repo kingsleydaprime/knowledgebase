@@ -4,7 +4,7 @@ id: 03c10f1d-3f0b-4429-ac64-ca742b2b9c96
 
 # Working Out What a Company Needs 2: Two Worked Examples
 
-What does company research look like when someone actually does it, one opportunity at a time?
+**A worked example is one real opportunity taken through all four questions, problem, fit, help and proof, with the thinking shown at each step.**
 
 ## Before you start
 <!-- bite: 511f0486-d80e-4dce-923d-55d52ee954dd -->
@@ -22,9 +22,9 @@ After this lesson you will be able to:
 ## What a worked example is
 <!-- bite: 5c54b179-2945-42b6-a879-1ddae7d7f182 -->
 
-**A worked example is one real opportunity taken through all four questions — problem, fit, help, proof — with the thinking shown at each step.**
+What does company research look like when someone actually does it, one opportunity at a time?
 
-He did both of these live, without preparing them. That's the point: this is what the research looks like in practice, including the dead ends.
+He did both of the examples below live, without preparing them. That's the point: this is what the research looks like in practice, including the dead ends.
 
 ## Think of it like this
 <!-- bite: 777da0c5-ff01-4954-b1f4-3f9f3ed59a1b -->

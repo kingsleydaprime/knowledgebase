@@ -4,7 +4,7 @@ id: b0722888-447a-4cc3-83fa-7e71ce130ecb
 
 # Outreach at Volume
 
-A personal video and made-for-them proof for every company would take all week. Do you have to do this for every single one?
+**Outreach at volume is sending enough messages every week by giving priority 1 opportunities personalised outreach, and priority 2 opportunities targeted reusable outreach: a video and proof made once for a group of companies with the same need.**
 
 ## Before you start
 <!-- bite: a82d1942-0ad0-4a64-9cb4-e24d3f9f9b1d -->
@@ -21,9 +21,9 @@ After this lesson you will be able to:
 ## What outreach at volume means
 <!-- bite: ffdcb073-f37a-4459-a094-f5ea904a727e -->
 
-**Outreach at volume is sending enough messages every week by giving priority 1 opportunities personalised outreach, and priority 2 opportunities targeted reusable outreach: a video and proof made once for a group of companies with the same need.**
+A personal video and made-for-them proof for every company would take all week. Do you have to do this for every single one?
 
-"Targeted" because it still speaks to their need. "Reusable" because you don't make it again for each company.
+The reusable kind is called "targeted" because it still speaks to their need. It's "reusable" because you don't make it again for each company.
 
 ## Think of it like this
 <!-- bite: 55342b75-02e1-4a30-81fc-03d35df59acf -->

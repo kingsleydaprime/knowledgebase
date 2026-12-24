@@ -4,7 +4,7 @@ id: 14950c35-cfd5-48d0-aa57-944b7ae6f92d
 
 # Frequency Response 3: Loop Shaping, Bandwidth and Margins
 
-[[control-theory/43-frequency-response-1|Lesson 43]] drew Bode plots of loops you already had. How do you shape one on purpose — and read off, in numbers, how close it sits to instability?
+**Loop shaping is choosing the controller so that the open-loop gain has the shape you want at each frequency.**
 
 ## Before you start
 <!-- bite: c58cbefb-f9fc-4e3f-b8e6-3eeeffa60ed9 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What loop shaping is
 <!-- bite: f7152c4e-70de-445d-a8ee-88276d1f74ae -->
 
-[[control-theory/43-frequency-response-1|Lesson 43]] drew Bode plots. Now we use them. The big idea: you don't design the closed loop directly. You shape the **open-loop** gain $L(j\omega)$, because it's what you can see and what the controller directly changes. Then you read off two numbers that say how far the loop is from going unstable, and [[control-theory/24-stability-2|lesson 24]]'s "stability needs a margin" finally gets measured.
+[[control-theory/43-frequency-response-1|Lesson 43]] drew Bode plots. How do you shape one on purpose? The big idea: you don't design the closed loop directly. You shape the **open-loop** gain $L(j\omega)$, because it's what you can see and what the controller directly changes. Then you read off two numbers that say how far the loop is from going unstable, and [[control-theory/24-stability-2|lesson 24]]'s "stability needs a margin" finally gets measured.
 
 ## Think of it like this
 <!-- bite: ee9ffd60-e5f5-4de6-8454-08e62f7abdd4 -->

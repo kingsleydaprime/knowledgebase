@@ -4,7 +4,7 @@ id: e9e7b949-a299-418d-96ca-5e30cf136031
 
 # Analogue Computer Simulation
 
-[[control-theory/60-state-space-5|Lesson 60]] solved $A = \begin{bmatrix}0 & 1 \\ -2 & -3\end{bmatrix}$ with Laplace transforms — what happens when voltages on a patched machine do the integrating instead, and how do you read the answer off?
+**An analogue computer solves differential equations with voltages, where each voltage stands for one variable.**
 
 ## Before you start
 <!-- bite: 0ee5375c-0ffd-462b-8c53-fa797d106c5d -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What analogue computer simulation is
 <!-- bite: 85f80bb8-11e0-4ad3-bd9f-64fff02124ee -->
 
-Before digital simulation was cheap, engineers simulated control systems on **analogue computers**: machines where a voltage stood for a variable, and wires — patch cords — connected electronic blocks so that the voltages obeyed the same equations as the plant. To simulate a system you did not code it; you **patched** it: you wired integrators, summers and gain blocks into the shape of $\dot{\mathbf{x}} = A\mathbf{x} + B\mathbf{u}$, set the starting voltages, pressed run, and read the traces.
+What happens when voltages on a machine do the integrating instead of you? Before digital simulation was cheap, engineers simulated control systems on **analogue computers**. Wires called patch cords connected electronic blocks so that the voltages obeyed the same equations as the plant. To simulate a system you did not code it; you **patched** it: you wired integrators, summers and gain blocks into the shape of $\dot{\mathbf{x}} = A\mathbf{x} + B\mathbf{u}$, set the starting voltages, pressed run, and read the traces.
 
 That paradigm is the subject of this lesson, taught honestly: **there is no analogue computer in this vault and none in hand.** Every picture below is a labelled schematic of a patch or a trajectory, drawn for this lesson — never a photograph or screenshot of a machine, and no named machine, menu or version is claimed anywhere. The runnable Python check is a digital simulation of the same equations, included so the patch arithmetic can be verified exactly.
 

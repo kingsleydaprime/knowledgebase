@@ -4,7 +4,7 @@ id: c76a3f10-c102-4d05-97b7-3af5a2ebd0c7
 
 # Modelling 2: Poles and Zeros
 
-Every transfer function from Modelling 1 has a top and a bottom. What do their roots, the poles and zeros, tell you about how the system will move?
+**Each pole of a transfer function is a natural way the system moves, and where the pole sits tells you whether that movement dies out, keeps going or grows.**
 
 ## Before you start
 <!-- bite: 0a60bc15-f3e4-4caf-9756-49ee63363996 -->
@@ -14,7 +14,7 @@ You should have read [[control-theory/03-modelling-1|03 — Modelling 1: From Ph
 ## What poles mean
 <!-- bite: 15302692-eec5-4ae0-a798-137e13d6a729 -->
 
-This is the single most important idea in classical control: **each pole is a natural mode of the system, and adds a term $e^{p t}$ to its response.** Where the pole sits tells you what that term does.
+Every transfer function from Modelling 1 has a top and a bottom. What do their roots, the poles and zeros, tell you about how the system will move? The answer is the single most important idea in classical control: **a pole at $p$ adds a term $e^{p t}$ to the response.**
 
 ![The s-plane with the left half shaded as stable: a pole at minus 2 gives a decaying exponential, a complex pair at minus 1 plus or minus 2j gives a damped oscillation, a pair on the imaginary axis at plus or minus 2j oscillates forever, a pole at the origin is an integrator, and a pole at plus 1 grows.](images/ct-pole-map.svg)
 

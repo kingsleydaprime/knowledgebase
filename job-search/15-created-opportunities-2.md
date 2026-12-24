@@ -4,7 +4,7 @@ id: 3480142b-28a3-470a-942b-262df83f05ec
 
 # Created Opportunities 2: Sales Navigator and Qualifying a Company
 
-You've got a list of 50 companies. How do you know which ones are worth a message?
+**Sales Navigator is a paid LinkedIn product that lets you search LinkedIn's data about companies and people with many filters: size, location, industry, growth, job title, years in a role.**
 
 ## Before you start
 <!-- bite: 21675484-c70f-4863-87f0-4590c5aea068 -->
@@ -22,9 +22,9 @@ After this lesson you will be able to:
 ## What Sales Navigator is
 <!-- bite: 6b1812f3-38b3-44a5-b2bc-6d58b461e10d -->
 
-**Sales Navigator is a paid LinkedIn product that lets you search LinkedIn's data about companies and people with many filters: size, location, industry, growth, job title, years in a role.**
+You've got a list of 50 companies. How do you know which ones are worth a message?
 
-Salespeople use it to find buyers. You'll use it to find companies that fit your constraints, and the people who run them. It works best when your constraints are things you can filter (lesson 14).
+Salespeople use Sales Navigator to find buyers. You'll use it to find companies that fit your constraints, and the people who run them. It works best when your constraints are things you can filter (lesson 14).
 
 ## Think of it like this
 <!-- bite: e291cacd-5944-4194-8f0d-b3e84274cd1e -->

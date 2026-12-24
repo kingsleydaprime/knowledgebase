@@ -4,7 +4,7 @@ id: b488b50b-f013-4639-a58c-132446715e4d
 
 # Observers 1: The Luenberger Observer
 
-[[control-theory/64-pole-placement-1|Lesson 64]] needed every state, but real sensors give you only a few numbers — how do you estimate the states you cannot measure?
+**An observer is a copy of the model, run in software, that estimates the states you cannot measure.**
 
 ## Before you start
 <!-- bite: 553073c8-aa07-41e1-a1e2-5fd8f1b42797 -->
@@ -21,9 +21,9 @@ After this lesson you will be able to:
 ## What an observer is
 <!-- bite: 44f117ec-5453-4e77-bdda-578ab233cf49 -->
 
-[[control-theory/64-pole-placement-1|Lesson 64]] ended with a catch: state feedback $\mathbf{u} = -K\mathbf{x}$ needs every state, but you only measure $\mathbf{y} = C\mathbf{x}$, fewer numbers than states. The active suspension needs position *and* speed, and suppose it only has a position sensor.
+[[control-theory/64-pole-placement-1|Lesson 64]] ended with a catch: state feedback $\mathbf{u} = -K\mathbf{x}$ needs every state, but you only measure $\mathbf{y} = C\mathbf{x}$, fewer numbers than states. So how do you estimate the states you cannot measure? The active suspension needs position *and* speed, and suppose it only has a position sensor.
 
-The idea: **build a copy of the model in software, run it alongside the real system, and keep nudging it back towards reality using the measurements.** The copy's states are your estimate $\hat{\mathbf{x}}$ (read "x-hat"), and you feed the estimate to the controller.
+The idea: **run the copy alongside the real system, and keep nudging it back towards reality using the measurements.** The copy's states are your estimate $\hat{\mathbf{x}}$ (read "x-hat"), and you feed the estimate to the controller.
 
 ## Think of it like this
 <!-- bite: d58e2f33-f788-45ba-8431-d800ce3032dc -->

@@ -4,7 +4,7 @@ id: 7bbcd8c8-dc27-4e45-b98c-6378b0cd71c0
 
 # Signal Flow Graphs 1: Nodes, Branches and Loops
 
-[[control-theory/15-block-diagrams-3|Lesson 15]] reduced block diagrams by moving points around. What if one drawing could list every route and every loop at once, with no moving at all?
+**A signal flow graph is a picture of a set of linear equations, drawn as dots joined by arrows.**
 
 ## Before you start
 <!-- bite: 5505348d-0783-4021-8334-2d0b9b22b62e -->
@@ -21,9 +21,9 @@ After this lesson you will be able to:
 ## What a signal flow graph is
 <!-- bite: 3e31b542-d3fc-48a8-a7ca-235ac7676e47 -->
 
-Block diagram reduction works, but on a complicated system it means redrawing the diagram again and again, moving points around. In 1953 Samuel Mason gave an alternative: draw the system as a **signal flow graph**, and read the transfer function off it with **one formula**, no moving required. This lesson is the drawing; the next is the formula.
+What if one drawing could list every route and every loop at once, with no moving at all? Block diagram reduction works, but on a complicated system it means redrawing the diagram again and again, moving points around. In 1953 Samuel Mason gave an alternative: draw the system as a **signal flow graph**, and read the transfer function off it with **one formula**, no moving required. This lesson is the drawing; the next is the formula.
 
-A signal flow graph is a picture of a set of linear equations. The equation $y = ax$ is drawn as two dots, $x$ and $y$, with an arrow from $x$ to $y$ labelled $a$.
+Each dot is a signal and each arrow is a multiplication. The equation $y = ax$ is drawn as two dots, $x$ and $y$, with an arrow from $x$ to $y$ labelled $a$.
 
 ## Think of it like this
 <!-- bite: 119d1fa1-ddcc-447a-84fd-ffe983dd5b8c -->

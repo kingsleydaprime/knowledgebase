@@ -4,7 +4,7 @@ id: 4ca2ea53-ff87-4f08-94ee-7bf12097890c
 
 # State Space 4: From Transfer Function to State Space
 
-[[control-theory/57-state-space-2|Lesson 57]] turned matrices into transfer functions — so how do you go the other way and build matrices from a transfer function you were handed?
+**Decomposition is turning a transfer function into state equations.**
 
 ## Before you start
 <!-- bite: 4760d6a9-9a02-467f-b64f-24b8727e9515 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What decomposition is
 <!-- bite: afbb4570-14f0-4b3b-b80c-c00be1319c03 -->
 
-Lesson State Space 2 went from state space to a transfer function with $G(s) = C(sI - A)^{-1}B + D$. Much of the work goes the other way: **decomposition**, turning a transfer function (or a differential equation) into state equations. You'll need it whenever a design method, like pole placement or a Kalman filter, wants state space but the plant came to you as a transfer function.
+[[control-theory/57-state-space-2|Lesson 57]] went from state space to a transfer function with $G(s) = C(sI - A)^{-1}B + D$. How do you go the other way? That's **decomposition**, and it works from a differential equation too. You'll need it whenever a design method, like pole placement or a Kalman filter, wants state space but the plant came to you as a transfer function.
 
 ## Think of it like this
 <!-- bite: 7f7ec643-8344-44fa-a12a-220448f78f51 -->

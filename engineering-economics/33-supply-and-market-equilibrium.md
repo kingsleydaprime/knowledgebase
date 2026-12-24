@@ -4,7 +4,7 @@ id: 9e6ef1b4-1787-470b-a7db-e129aa6f8266
 
 # Supply and Market Equilibrium
 
-Why does the price of tomatoes settle where buyers and farmers both stop pushing? Supply is the quantity producers are willing and able to sell at a given price, and equilibrium is where it equals the quantity demanded.
+**Supply is the quantity producers are willing and able to sell at a given price, and equilibrium is where it equals the quantity demanded.**
 
 ## Before you start
 <!-- bite: 79e4f8ea-5503-42b4-9865-dd65786247ac -->
@@ -20,7 +20,9 @@ After this lesson you will be able to:
 ## What supply is
 <!-- bite: 1a991be4-dc9e-413d-8caa-9311cf6f3de3 -->
 
-**Supply** is the quantity of a good that producers are willing and able to sell **at a given price per unit of time**. It mirrors demand: demand is the buyer's side of the market, supply is the seller's.
+Why does the price of tomatoes settle where buyers and farmers both stop pushing?
+
+**Supply**, like demand, always refers to a price and a period of time. It mirrors demand: demand is the buyer's side of the market, supply is the seller's.
 
 ## Think of it like this
 <!-- bite: 11b82041-65c7-44bd-b484-4a3b2b53c721 -->

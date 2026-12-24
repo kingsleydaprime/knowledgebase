@@ -4,7 +4,7 @@ id: 2bdab5a7-978b-476f-9d33-f780192473e5
 
 # Climate Tech Engineer
 
-The world is switching to solar, wind, batteries and electric vehicles, and all of it runs on software. Who writes it, and how much does politics matter?
+**A climate tech engineer builds the technology for the switch to clean energy: the software that forecasts solar and wind power, manages batteries, balances the grid, runs electric vehicles and chargers, and measures emissions.**
 
 ## Before you start
 <!-- bite: 61e2598f-540c-460b-b846-db9de70dd203 -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What a climate tech engineer is
 <!-- bite: a635f56f-d995-42f3-b3b2-452e1f01c421 -->
 
-**A climate tech engineer builds the technology for the switch to clean energy: the software that forecasts solar and wind power, manages batteries, balances the grid, runs electric vehicles and chargers, and measures emissions.** Some build the hardware too: batteries, inverters, motors.
+The world is switching to solar, wind, batteries and electric vehicles, and all of it runs on software. Who writes it, and how much does politics matter? Some build the hardware too: batteries, inverters, motors.
 
 ## The kinds of climate tech work
 <!-- bite: 62c371af-6d4f-48ab-aec4-f3fd60c4e564 -->

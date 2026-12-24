@@ -4,7 +4,7 @@ id: d3aa1d26-fea6-4054-b58c-68c2c6cd88e4
 
 # Clipping 1: Region Codes and Cohen–Sutherland
 
-Transformed shapes can land partly outside the window. How does the computer cut those parts away before drawing?
+**Clipping is cutting away every part of a picture that falls outside the area being shown, before it gets drawn.**
 
 ## Before you start
 <!-- bite: 3ecde42b-45e9-4619-9022-f3b67694ccde -->
@@ -20,7 +20,7 @@ You can find the slope $m$ of a line from its two end points ([[computer-graphic
 ## What clipping is
 <!-- bite: 7a469752-13bd-4725-91dd-2586389de84d -->
 
-Clipping is cutting away every part of a picture that falls outside the area being shown, before it gets drawn. When you zoom into a map on your phone, the roads that run off the edge of the screen are clipped so the computer does not waste time drawing them. This lesson does it with region codes; [[computer-graphics/16-clipping-2|Clipping 2]] does it with a parameter $t$.
+Transformed shapes can land partly outside the window. How does the computer cut those parts away before drawing? You see clipping all the time. When you zoom into a map on your phone, the roads that run off the edge of the screen are clipped so the computer does not waste time drawing them. This lesson does it with region codes; [[computer-graphics/16-clipping-2|Clipping 2]] does it with a parameter $t$.
 
 Next: an everyday picture, then the words you need.
 

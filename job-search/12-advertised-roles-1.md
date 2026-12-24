@@ -4,7 +4,7 @@ id: 7d65af16-a6ac-4e3b-84fb-c8b4cd881ea3
 
 # Advertised Roles 1: Searching for Openings
 
-Two people search LinkedIn for the same job on the same day. Why does one find fresh adverts with few applicants, and the other only stale ones with hundreds?
+**Searching for openings is finding the adverts that match your plan: the right titles, place and level, posted recently, before most other people have applied.**
 
 ## Before you start
 <!-- bite: a652c8e8-010e-4a9c-a703-62672fcd1eb1 -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What searching for openings means
 <!-- bite: aeb81316-dd0e-4160-9c37-6274ce4cb0b3 -->
 
-**Searching for openings is finding the adverts that match your plan: the right titles, place and level, posted recently, before most other people have applied.**
+Two people search LinkedIn for the same job on the same day. Why does one find fresh adverts with few applicants, and the other only stale ones with hundreds?
 
 Lesson 05 had you list every title your kind of work goes by. Today that list becomes searches. Keep your plan open; each search comes from it.
 

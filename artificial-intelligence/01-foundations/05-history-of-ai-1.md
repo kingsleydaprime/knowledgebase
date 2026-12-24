@@ -4,7 +4,7 @@ id: f2331647-90bf-41bb-a364-5550882ac45f
 
 # History of AI 1: From Turing to the First AI Winter
 
-AI's first thirty years ran from Alan Turing's question "can machines think?" to big promises, and a crash when they weren't kept.
+**AI's first thirty years ran from Alan Turing's question about thinking machines to big promises, and a crash when they weren't kept.**
 
 ## Before you start
 <!-- bite: 5408e880-cec1-4d0b-baa3-2b1776dd726c -->
@@ -18,10 +18,10 @@ After this lesson you will be able to:
 3. say why the first AI programs were search programs;
 4. explain the first AI winter, and the lesson the course draws from it.
 
-## What this lesson covers
+## AI's first thirty years
 <!-- bite: bee7f1fc-220c-44d2-b1dd-22a24b419001 -->
 
-This lesson is a story in one direction: from an idea on paper, to a new field with a name, to the first working programs, to the first crash. Each step happened because of the one before it.
+How did AI get from "can machines think?" to its first crash? The story runs in one direction: from an idea on paper, to a new field with a name, to the first working programs, to the first crash. Each step happened because of the one before it.
 
 Watch for one thing as you read. Almost every early AI program was trying out possibilities one after another until it found an answer. That's **search**, and it's why this subject spends sections 02 to 05 on search methods.
 

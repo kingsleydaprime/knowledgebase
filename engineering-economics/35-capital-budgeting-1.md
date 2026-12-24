@@ -4,7 +4,7 @@ id: a537437e-a21d-48d2-9182-83136c06f89a
 
 # Capital Budgeting 1: Why It Matters and Its Six Phases
 
-A steel plant costs billions and lasts decades — how does a firm decide something it cannot undo? Capital budgeting is how a firm decides whether to spend a large sum on a long-term project, from the first idea to reviewing how the project turned out.
+**Capital budgeting is how a firm decides whether to spend a large sum on a long-term project.**
 
 ## Before you start
 <!-- bite: a1e8dfe4-f828-4137-bf7a-b46bcc4f0619 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What capital budgeting is
 <!-- bite: ade72adb-cca4-4770-a1df-b7841671d1f5 -->
 
-Everything so far (cost, time value, comparing alternatives, depreciation, risk) comes together when a firm decides whether to spend a large sum on a project. This part is the big picture, from Chandra's chapter in your ECN 471 material.
+A steel plant costs billions and lasts decades, so how does a firm decide something it cannot undo? Everything so far (cost, time value, comparing alternatives, depreciation, risk) comes together when a firm decides whether to spend a large sum on a project. This part is the big picture.
 
 The **capital budgeting (capital expenditure) decision** is the firm's long-term investment decision. Building a new plant, buying a fleet of trucks, launching a product line: each is a capital budgeting decision.
 

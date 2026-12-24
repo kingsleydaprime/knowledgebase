@@ -4,7 +4,7 @@ id: cec296c6-519f-4b13-89cd-99faef067a66
 
 # Your Job Search Plan 1: Target Roles
 
-If someone asked you today "what job do you want?", could you answer in one sentence, with a title, a level and the kind of work you'd do?
+**A job search plan is a short written answer to four questions: what role you want, where you want to work, what skills you bring, and what pay you need.**
 
 ## Before you start
 <!-- bite: 38c38f29-fedf-4a18-8a8d-965266a05cf3 -->
@@ -22,9 +22,9 @@ After this lesson you will be able to:
 ## What a job search plan is
 <!-- bite: dbe5ec70-2136-43aa-9dea-9d52a73b9cef -->
 
-**A job search plan is a short written answer to four questions: what role you want, where you want to work, what skills you bring, and what pay you need.**
+If someone asked you today "what job do you want?", could you answer in one sentence, with a title, a level and the kind of work you'd do?
 
-It's the blueprint for everything after it. You tailor your LinkedIn profile, CV and portfolio to it (part 3). You choose companies with it (part 4). You explain your value with it (part 6). Keep it open beside you at every step, and expect to change it as you learn the market.
+The plan is the blueprint for everything after it. You tailor your LinkedIn profile, CV and portfolio to it (part 3). You choose companies with it (part 4). You explain your value with it (part 6). Keep it open beside you at every step, and expect to change it as you learn the market.
 
 ## Think of it like this
 <!-- bite: 697db304-5523-4581-9f78-8b330fd525b3 -->

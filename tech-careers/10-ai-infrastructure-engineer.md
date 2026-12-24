@@ -4,7 +4,7 @@ id: f58aaf60-6f75-42ef-b109-198c70211999
 
 # AI Infrastructure Engineer (MLOps)
 
-A model on a laptop is a demo; a model serving a million customers a day is infrastructure. Why are the people who run it so hard to find?
+**An AI infrastructure engineer (often called an MLOps engineer) keeps AI models running reliably in production: serving answers quickly, scaling up when traffic grows, rolling out new model versions safely, and keeping the cost of the GPUs under control.**
 
 ## Before you start
 <!-- bite: 6a3cc15f-1c26-464f-9f04-0c598a0aaa30 -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What an AI infrastructure engineer is
 <!-- bite: 298a729a-7f90-4749-92cc-92be14bf5d11 -->
 
-**An AI infrastructure engineer (often called an MLOps engineer) keeps AI models running reliably in production: serving answers quickly, scaling up when traffic grows, rolling out new model versions safely, and keeping the cost of the GPUs under control.** It's the **DevOps of AI**: lesson 11's job, applied to models.
+A model on a laptop is a demo; a model serving a million customers a day is infrastructure. Why are the people who run it so hard to find? The job is the **DevOps of AI**: lesson 11's job, applied to models.
 
 The job mixes three things that rarely live in one person: **machine learning** (what a model needs), **distributed systems** (many machines working together), and **operations** (keeping it all up at 2 a.m.). That mix is why the people are scarce.
 

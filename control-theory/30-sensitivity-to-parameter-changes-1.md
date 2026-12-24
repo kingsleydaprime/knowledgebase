@@ -4,7 +4,7 @@ id: 390a15db-d395-4e1f-a15e-ec7d89bc6773
 
 # Sensitivity to Parameter Changes 1: How Feedback Shrinks Drift
 
-[[control-theory/28-steady-state-error-3|Lesson 28]] showed a sensor or load can leave a loop settling in the wrong place. What if the plant itself changes?
+**Sensitivity is how much the closed-loop response moves when a plant parameter moves a little.**
 
 ## Before you start
 <!-- bite: ddf592ef-f9f5-4516-9368-b72143fa1d75 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What sensitivity to parameter changes is
 <!-- bite: 8284a5f3-79a8-4f8b-9cd1-9bcb223baeda -->
 
-Every model in this course has numbers in it — a gain, a time constant — and the real plant's numbers are never quite the modelled ones. They drift with temperature, wear and load. **Sensitivity** asks the practical question: if a plant parameter moves a little, how much does the closed-loop response move with it? The answer, in one line, is that feedback divides the damage by $1 + L$, where $L$ is the loop transfer function. This lesson gives that divisor a name, $S$, computes it at real frequencies, and finds where that protection runs out.
+What if the plant itself changes? Every model in this course has numbers in it — a gain, a time constant — and the real plant's numbers are never quite the modelled ones. They drift with temperature, wear and load. **Sensitivity** puts a number on the damage. The answer, in one line, is that feedback divides the damage by $1 + L$, where $L$ is the loop transfer function. This lesson gives that divisor a name, $S$, computes it at real frequencies, and finds where that protection runs out.
 
 ## Think of it like this
 <!-- bite: d5231880-407c-4a51-8685-8c07f428f568 -->

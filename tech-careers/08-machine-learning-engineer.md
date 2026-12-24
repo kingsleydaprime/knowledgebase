@@ -4,7 +4,7 @@ id: 88ccb67d-beb7-4211-9f12-a6d9adbf73cc
 
 # Machine Learning Engineer
 
-When your bank flags a payment as fraud, a trained model made that call. Machine learning engineers build those models. What does it take?
+**A machine learning engineer builds models that learn from data (to spot fraud, recommend a product, read a scan, translate a sentence) and then puts them into real products, where they run reliably for millions of users.**
 
 ## Before you start
 <!-- bite: e52cfc55-89ad-4a07-8a22-563faea1f1dd -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What a machine learning engineer is
 <!-- bite: b6f4ebf8-aecb-4c95-8f3f-3e1d7d363dcb -->
 
-**A machine learning engineer builds models that learn from data (to spot fraud, recommend a product, read a scan, translate a sentence) and then puts them into real products, where they run reliably for millions of users.**
+When your bank flags a payment as fraud, a trained model made that call. Machine learning engineers build those models. What does it take?
 
 Compare the neighbours:
 

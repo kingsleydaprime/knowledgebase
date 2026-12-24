@@ -4,7 +4,7 @@ id: 2205d2f3-6372-4ea5-bb63-a76592210a63
 
 # Handling Replies
 
-Someone finally writes back: "Thanks, but we're not hiring right now." Is that the end, or the start of something?
+**Handling replies is deciding what to do with each answer to your outreach, whether it's "not now", "talk to my colleague", "no" or silence, so every reply either moves the opportunity forward, teaches you something, or gets closed and recorded.**
 
 ## Before you start
 <!-- bite: bdd28957-3f7d-4d0b-b6c2-43b1f7f021c7 -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What handling replies means
 <!-- bite: 020b6d94-f0fe-4f6c-a57a-c19df1f92808 -->
 
-**Handling replies is deciding what to do with each answer to your outreach, whether it's "not now", "talk to my colleague", "no" or silence, so every reply either moves the opportunity forward, teaches you something, or gets closed and recorded.**
+Someone finally writes back: "Thanks, but we're not hiring right now." Is that the end, or the start of something?
 
 A reply that isn't a yes is still worth something. You've put in the effort; a short, well-aimed answer can turn it into a date, a contact or a lesson.
 

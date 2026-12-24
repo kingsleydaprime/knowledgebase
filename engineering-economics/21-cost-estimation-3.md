@@ -4,7 +4,7 @@ id: bfac501b-cf97-4c86-87dd-a576a0d0324b
 
 # Cost Estimation 3: The Learning Curve, Errors and Best Practices
 
-Why does the 100th identical unit take half the labour of the 1st? The learning curve, also called the experience curve, describes how the cost per unit falls as production experience grows.
+**The learning curve, also called the experience curve, describes how the cost per unit falls as production experience grows.**
 
 ## Before you start
 <!-- bite: d2a8cada-8024-4ab5-8417-b879213982b6 -->
@@ -20,9 +20,9 @@ After this lesson you will be able to:
 ## What the learning curve is
 <!-- bite: bdd26dd8-c25a-4d6b-a66b-3a93f8535688 -->
 
-Think of the first time you tied a tie, or cooked egusi soup on your own. Slow, many mistakes. By the tenth time you're fast. Factories are the same: workers learn the job, find shortcuts and make fewer errors, so each unit takes less time than the one before.
+Why does the 100th identical unit take much less labour than the 1st? Think of the first time you tied a tie, or cooked egusi soup on your own. Slow, many mistakes. By the tenth time you're fast. Factories are the same: workers learn the job, find shortcuts and make fewer errors, so each unit takes less time than the one before.
 
-Cost per unit falls as production experience grows. It has the same shape as the parametric equation from lesson 20, but now the power is negative, so cost falls as output rises:
+The learning curve has the same shape as the parametric equation from lesson 20, but now the power is negative, so cost falls as output rises:
 
 $$Y = aX^{b} \quad (b < 0)$$
 

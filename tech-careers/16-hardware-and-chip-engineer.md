@@ -4,7 +4,7 @@ id: 50f08dc3-cf01-4499-9fa3-751682d34875
 
 # Hardware and Chip Engineer
 
-Every program in this subject runs on a chip somebody designed. Why do those people often earn more than software engineers?
+**A hardware engineer designs the physical parts of computers: the chips, the circuit boards, and the systems they go into. A chip engineer (or semiconductor engineer) designs the chips themselves: the processors, graphics chips and memory that every phone, laptop and AI data centre runs on.**
 
 ## Before you start
 <!-- bite: 18a08ef6-b6ab-4aae-a9aa-bbeb99ecb3ca -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What a hardware and chip engineer is
 <!-- bite: 1f6c285a-77d6-402c-a9c8-8e1646503638 -->
 
-**A hardware engineer designs the physical parts of computers: the chips, the circuit boards, and the systems they go into. A chip engineer (or semiconductor engineer) designs the chips themselves: the processors, graphics chips and memory that every phone, laptop and AI data centre runs on.**
+Every program in this subject runs on a chip somebody designed. Why do those people often earn more than software engineers?
 
 ## The areas of chip work
 <!-- bite: 6b5e030a-a16b-4d38-8033-23cffa2cfb3f -->

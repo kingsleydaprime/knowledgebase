@@ -4,7 +4,7 @@ id: be04a822-e104-43fe-9fa0-400fec4b3b59
 
 # Measuring a Search Method
 
-A search method is judged on four questions: does it always find a solution, does it find the best one, how long does it take, and how much memory does it need?
+**A search method is judged on whether it always finds a solution, whether that solution is the best one, how long it takes, and how much memory it needs.**
 
 ## Before you start
 <!-- bite: 5632fba5-9af3-49c9-a9b0-020f43f5b675 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What measuring a search method means
 <!-- bite: c7a3eaae-0479-4357-8138-94f09f4e639d -->
 
-The next eight lessons give you six search methods. You'll want to know which one to use, and "it depends" isn't an answer you can write in an exam. So before meeting any of them, let's fix the questions we'll ask of every one.
+The next eight lessons give you six search methods. Which one should you use? "It depends" isn't an answer you can write in an exam. So before meeting any of them, let's fix the questions we'll ask of every one.
 
 There are four. Two are about the answer you get. Two are about what it costs you to get it.
 

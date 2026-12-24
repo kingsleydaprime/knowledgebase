@@ -5,7 +5,7 @@ id: 3fc32f0c-03b9-4590-aa20-0a1e9b9cc1f2
 
 # Your LinkedIn Profile 2: Your Experience
 
-Two people did the same job for the same two years. Why would a reviewer want to talk to one and not the other?
+**The experience section is your work history on LinkedIn: one entry per job, each with a title, a company, dates, and a description of what you did there.**
 
 ## Before you start
 <!-- bite: dd8c9ef7-f625-4fcb-92b3-4fb8257199db -->
@@ -23,9 +23,9 @@ After this lesson you will be able to:
 ## What the experience section is
 <!-- bite: edbdc9b8-72e2-4fb5-b97f-e60301a64e35 -->
 
-**The experience section is your work history on LinkedIn: one entry per job, each with a title, a company, dates, and a description of what you did there.**
+Two people did the same job for the same two years. Why would a reviewer want to talk to one and not the other?
 
-A reviewer reads it to answer two questions: does this person's past fit the role, and is there anything here that worries me? Lesson 07 got them interested. This section has to hold that interest without raising doubts.
+A reviewer reads your work history to answer two questions: does this person's past fit the role, and is there anything here that worries me? Lesson 07 got them interested. This section has to hold that interest without raising doubts.
 
 ## Think of it like this
 <!-- bite: 2d6c43ad-e3fa-43a3-a302-fc301e063cef -->

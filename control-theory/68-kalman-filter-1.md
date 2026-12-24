@@ -4,7 +4,7 @@ id: a17cd60c-b67e-455e-adc3-deb25db5d6fa
 
 # The Kalman Filter 1: Predict, Update and Tuning
 
-[[control-theory/66-observers-1|Lesson 66]] placed observer poles by feel — how do you choose the correction gain when both the model and the sensors are noisy, and how much should each be trusted?
+**The Kalman filter is an observer that chooses its correction gain from how noisy the model and the sensors are.**
 
 ## Before you start
 <!-- bite: e0476544-7f4e-490c-8ee5-edcfcc100a2d -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What the Kalman filter is
 <!-- bite: 1942dbeb-e1e3-43b4-826e-77d9ac098e20 -->
 
-[[control-theory/66-observers-1|Lesson 66]]'s observer chose $L$ by placing poles, by feel. But real sensors are noisy and real models are imperfect, and the right $L$ depends on *how* noisy and *how* imperfect. The Kalman filter puts both into the model:
+[[control-theory/66-observers-1|Lesson 66]]'s observer chose $L$ by placing poles, by feel. But real sensors are noisy and real models are imperfect, and the right $L$ depends on *how* noisy and *how* imperfect. How much should each be trusted? The Kalman filter puts both into the model:
 
 $$\mathbf{x}_{k+1} = A\mathbf{x}_k + B\mathbf{u}_k + \mathbf{w}_k, \qquad \mathbf{y}_k = C\mathbf{x}_k + \mathbf{v}_k$$
 

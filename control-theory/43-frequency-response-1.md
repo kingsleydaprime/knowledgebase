@@ -4,7 +4,7 @@ id: 4bd534f7-7c37-454e-81be-528e4769ee25
 
 # Frequency Response 1: Bode Plots
 
-[[control-theory/40-root-locus-design-1|Lesson 40]] bent a root locus until the poles behaved. What does the same loop do to a wiggle instead of a step — how much of each speed gets through, and how late?
+**Frequency response is how strongly, and how late, a system passes on sine waves of each speed.**
 
 ## Before you start
 <!-- bite: 3916b73f-67a0-4200-a6e0-9ffed001e7bb -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What frequency response is
 <!-- bite: ab0e9861-75bd-4228-a216-d31d50afd3d7 -->
 
-A speaker's bass and treble settings are a frequency response: slow wiggles (bass) and fast ones (treble) come through at different strengths. Every system does this. Feed it a sine wave and, once the start-up has died away, **the output is a sine wave at the same frequency**; only its size and timing differ:
+[[control-theory/40-root-locus-design-1|Lesson 40]] bent a root locus until the poles behaved. What does the same loop do to a wiggle instead of a step? A speaker's bass and treble settings are a frequency response: slow wiggles (bass) and fast ones (treble) come through at different strengths. Every system does this. Feed it a sine wave and, once the start-up has died away, **the output is a sine wave at the same frequency**; only its size and timing differ:
 
 $$u(t) = A\sin\omega t \quad\longrightarrow\quad y(t) = A|G(j\omega)|\sin\big(\omega t + \angle G(j\omega)\big)$$
 

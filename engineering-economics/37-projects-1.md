@@ -4,7 +4,7 @@ id: 72346708-0cab-4987-bb6e-bf41ac4a30da
 
 # Projects 1: Projects, the Project Cycle and Planning
 
-Building a hostel ends; running it never does — so which one is the project? A project is a one-off, temporary effort with a clear start and end, a budget and a specific objective.
+**A project is a one-off, temporary effort with a clear start and end, a budget and a specific objective.**
 
 ## Before you start
 <!-- bite: b0a6b531-cefe-445b-b034-3c5c9c0a853e -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 
 > The 2017/2018 paper has 50 multiple-choice questions and a written section on this topic.
 
-Building a new hostel is a project: it starts, it finishes, it has a budget and one clear goal. Running the hostel afterwards is not a project, it's ongoing operations. That difference, temporary versus ongoing, is the heart of the definition.
+Building a hostel ends; running it never does. So which one is the project? Building it is: it starts, it finishes, it has a budget and one clear goal. Running the hostel afterwards is not a project, it's ongoing operations. That difference, temporary versus ongoing, is the heart of the definition.
 
 It links to capital budgeting (lessons 35 and 36), which decides *which* projects to fund, and to lesson 01, which says what engineering economics is for.
 

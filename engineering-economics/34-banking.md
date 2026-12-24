@@ -4,7 +4,7 @@ id: 5934528e-ad48-410a-a692-c7906206ac27
 
 # Banking
 
-Your savings collector keeps her notebook and her cut — so what does a bank do differently? A bank is an institution that deals in money and credit: it accepts deposits from the public, lends the money to those who need it, and helps move money from place to place.
+**A bank is an institution that accepts deposits from the public, lends the money to those who need it, and helps move money from place to place.**
 
 ## Before you start
 <!-- bite: 5f946b0f-4cc1-4ef7-8d7d-1a351eb38ee0 -->
@@ -20,9 +20,9 @@ After this lesson you will be able to:
 ## What a bank is
 <!-- bite: a723e60c-8f26-4537-8d45-0f95ff17bb80 -->
 
-Every project in this course needs money, and much of it is borrowed. The interest rate a firm pays for that money feeds straight into its cost of capital and its MARR. So it's worth knowing who lends it and how.
+Your savings collector keeps her notebook and her cut, so what does a bank do differently? Every project in this course needs money, and much of it is borrowed. The interest rate a firm pays for that money feeds straight into its cost of capital and its MARR. So it's worth knowing who lends it and how.
 
-A bank is an institution that deals in **money and credit**. It accepts deposits from the public, lends the money to those who need it, and helps move money from place to place. Banks aim for profit, create credit, and create demand deposits that work as money, so they run the country's payment system.
+Banks deal in **money and credit**. They aim for profit, create credit, and create demand deposits that work as money, so they run the country's payment system.
 
 ## Think of it like this
 <!-- bite: 182ecc3a-3c90-4233-899b-e560db635a3a -->

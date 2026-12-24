@@ -4,7 +4,7 @@ id: 234be5fd-c231-4bec-bc41-0ce45d47b4d1
 
 # Proof and Closing
 
-You've said you can help. What will make them believe it, and what do you ask them to do next?
+**Proof is evidence that you can do the work, chosen to match a need you found in your research. The closing is the last line of your message: one clear, easy next step they can reply to.**
 
 ## Before you start
 <!-- bite: 6c5b6e0c-f4b3-4524-a47f-112d7488b86a -->
@@ -22,9 +22,9 @@ After this lesson you will be able to:
 ## What proof and closing mean
 <!-- bite: 568c48b7-2b92-4693-be02-b05bb102314d -->
 
-**Proof is evidence that you can do the work, chosen to match a need you found in your research. The closing is the last line of your message: one clear, easy next step they can reply to.**
+You've said you can help. What will make them believe it, and what do you ask them to do next?
 
-They're the third and fourth parts of the outreach message. Proof answers "can they really do it?"; the closing answers "what now?"
+Proof and closing are the third and fourth parts of the outreach message. Proof answers "can they really do it?"; the closing answers "what now?"
 
 ## Think of it like this
 <!-- bite: 67d14051-a05c-486e-8d5d-21fa987c069e -->

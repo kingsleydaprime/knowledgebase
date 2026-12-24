@@ -4,7 +4,7 @@ id: 3303b4e3-a51c-4382-b559-1cc94fc3d3c6
 
 # Rasterisation
 
-Lesson 28 left every triangle's corners at screen positions. Who fills in the pixels between them? Rasterisation is turning shapes, almost always triangles, into pixels.
+**Rasterisation is turning shapes, almost always triangles, into the coloured pixels you see on the screen.**
 
 ## Before you start
 <!-- bite: 9b30a314-6424-4ffa-8a59-b1f397743ff3 -->
@@ -20,7 +20,7 @@ You have rasterised before, one shape at a time: lines by DDA and Bresenham ([[c
 ## What rasterisation is
 <!-- bite: 74c62e87-05fa-4c95-a9c0-7b8f73269e5a -->
 
-Rasterisation is turning shapes, almost always triangles, into the coloured pixels you see on the screen. Nearly every 3D game and app draws its pictures this way, many times every second.
+[[computer-graphics/28-the-transform-pipeline|Lesson 28]] left every triangle's corners at screen positions. Who fills in the pixels between them? The rasteriser does. Nearly every 3D game and app draws its pictures this way, many times every second.
 
 You have done this already. DDA and Bresenham ([[computer-graphics/03-line-drawing-and-antialiasing-1|notes 03–08]]) rasterise lines, and the midpoint circle and scan-line fill ([[computer-graphics/09-circle-drawing|notes 09]]–[[computer-graphics/10-polygon-filling|10]]) rasterise circles and polygons. Each one answers the same question: which pixels does this shape cover? A GPU asks that question for triangles, millions of times a frame. What is new in this lesson is how it answers fast: edge functions, barycentric weights and the depth test.
 

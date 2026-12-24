@@ -4,7 +4,7 @@ id: f5052a3e-497e-428a-9923-c4dc34277e66
 
 # Time Response 1: First-Order Systems
 
-[[control-theory/17-signal-flow-graphs-2|Lesson 17]] can now hand you any transfer function from a graph. What does that transfer function actually do over time when its input steps?
+**Time response is how a system's output moves over time after its input changes.**
 
 ## Before you start
 <!-- bite: 3a9da9d1-04fa-4064-a60c-52ae1d136eb3 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What time response is
 <!-- bite: f77706f9-ea16-4df5-a8e5-50e14f9a1ba0 -->
 
-When you set the air conditioner to a new temperature, how fast the room gets there, and whether it overshoots, is the room's **time response**. Engineers test it with a **step**: change the input suddenly from one value to another and hold it, then watch the output.
+You can now get a transfer function from any graph. What does it actually do over time when its input steps? When you set the air conditioner to a new temperature, how fast the room gets there, and whether it overshoots, is the room's **time response**. Engineers test it with a **step**: change the input suddenly from one value to another and hold it, then watch the output.
 
 [[control-theory/10-modelling-8|Lesson 10]] showed that most plants are first order (like the car's speed) or second order (like its suspension). This lesson shows what each one's step response looks like, and gives the handful of numbers engineers write in a specification.
 

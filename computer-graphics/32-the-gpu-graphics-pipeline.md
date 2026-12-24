@@ -4,7 +4,7 @@ id: 48d51794-ad68-45a6-b80e-483c713577ac
 
 # The GPU Graphics Pipeline
 
-Lessons 28–31 ran the steps one at a time. How does a card run them all at once? That is the GPU pipeline.
+**The GPU graphics pipeline is the series of stages a graphics card runs to turn 3D shapes into a finished picture.**
 
 ## Before you start
 <!-- bite: e60d4fdf-2220-4f74-8120-569857dd8f85 -->
@@ -20,7 +20,7 @@ You go through the stages in order across the last four lessons: transforms prod
 ## What the GPU graphics pipeline is
 <!-- bite: 1914452a-0726-4100-a446-97c6eabaf7b4 -->
 
-The GPU graphics pipeline is the series of stages a graphics card runs to turn 3D shapes into a finished picture, some fixed and some that programmers write themselves. Every game on a phone, console or PC goes through this pipeline for every frame it shows.
+Lessons 28 to 31 ran the steps one at a time. How does a graphics card run them all at once? It gives each stage its own place in a line, so they all work at the same time on different triangles. Some stages are fixed, and some are written by programmers. Every game on a phone, console or PC goes through this pipeline for every frame it shows.
 
 Next: the stages, in order.
 

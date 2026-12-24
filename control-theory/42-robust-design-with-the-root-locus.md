@@ -4,7 +4,7 @@ id: 36bf1d05-5190-419b-9a59-dfee468b30ce
 
 # Robust Design with the Root Locus
 
-A real plant never matches its model exactly. How do you check, on the root locus, that your design still works when the plant drifts?
+**Robust design means choosing a controller so the loop stays stable, and still meets its specification, for every plant the real system might turn out to be.**
 
 ## Before you start
 <!-- bite: d5c69f84-6df2-4a30-be5a-aaf296618bf2 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What robust design with the root locus is
 <!-- bite: a108fefe-eb0b-48d5-98a1-a7106cb90789 -->
 
-**Robust design means choosing a controller so the loop stays stable, and still meets its specification, for every plant the real system might turn out to be.** A motor's gain drifts with temperature; a load's mass changes from job to job.
+How do you check, on the root locus, that your design still works when the plant drifts? Plants do drift. A motor's gain drifts with temperature; a load's mass changes from job to job.
 
 The root locus shows how the poles move when one number changes. So let the uncertain number run over its whole range, and check the poles never leave the allowed region.
 

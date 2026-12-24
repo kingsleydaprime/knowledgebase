@@ -4,7 +4,7 @@ id: 99c5d636-2b59-44ce-bbbe-094567b797b1
 
 # Two Ways to Find Opportunities
 
-Do you have to wait for a company to post a job before you can ask them for one?
+**An advertised opportunity is a role a company has posted publicly. A created opportunity is one you open yourself, by approaching a company that hasn't posted a role but could use what you do.**
 
 ## Before you start
 <!-- bite: 15c04412-39f4-4412-abbd-bbf229ee8c95 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What the two ways are
 <!-- bite: 9a633539-0064-4d68-8c91-b00eafa6cf62 -->
 
-**An advertised opportunity is a role a company has posted publicly. A created opportunity is one you open yourself, by approaching a company that hasn't posted a role but could use what you do.**
+Do you have to wait for a company to post a job before you can ask them for one?
 
 Most people only know the first way. This part of the subject teaches both: lessons 12 and 13 cover adverts, lessons 14 and 15 cover created opportunities, and lessons 16 and 17 show how to work out what any company needs.
 

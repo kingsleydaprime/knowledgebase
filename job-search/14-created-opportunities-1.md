@@ -4,7 +4,7 @@ id: 16b67bb4-2b02-40a6-836f-973d3738014f
 
 # Created Opportunities 1: Company Types and Where to Find Them
 
-If no company has posted the job you want, how do you get a list of companies to approach?
+**A company type (he calls it a company archetype) is a group of businesses that share something: what they do, who they serve, or the industry they're in.**
 
 ## Before you start
 <!-- bite: 0fa7fad6-6d69-4d8c-959c-ec4bf943bd96 -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What a company type is
 <!-- bite: 70986561-c5c9-4c85-8105-31f5c3e7ee88 -->
 
-**A company type (he calls it a company archetype) is a group of businesses that share something: what they do, who they serve, or the industry they're in.**
+If no company has posted the job you want, how do you get a list of companies to approach?
 
 Examples: data consulting firms, mental health companies, property software companies, education charities. A type is the first step from "I want to work somewhere like this" to a real list of company names.
 

@@ -4,7 +4,7 @@ id: 909e05ae-c113-45a1-af13-d5e2e8dce176
 
 # Inverse Nyquist Plots 1: Reading the Inverse Plot
 
-[[control-theory/52-nyquist-4|Lesson 52]] priced how wrong a model can be using the curve of $L$. What if you draw $1/L$ instead — what do the margins, the sensitivity circles and the encirclement count become?
+**The inverse Nyquist plot draws $1/L(j\omega)$ instead of $L(j\omega)$, point for point at the same frequencies.**
 
 ## Before you start
 <!-- bite: 2cf24ebb-e89f-4ad0-82bd-4b8ed55d2990 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What the inverse Nyquist plot is
 <!-- bite: 78600131-b599-46d4-ac55-33507b562a18 -->
 
-The ordinary Nyquist plot draws $L(j\omega)$: one point per frequency, with size $|L|$ and angle $\angle L$. The **inverse Nyquist plot** draws the reciprocal, $1/L(j\omega)$, point for point at the same frequencies. Nothing is added and nothing is lost: every point is turned into its reciprocal, which keeps the size as $1/|L|$ and flips the angle's sign.
+What happens to the margins and the encirclement count if you draw $1/L$ instead of $L$? The ordinary Nyquist plot draws $L(j\omega)$: one point per frequency, with size $|L|$ and angle $\angle L$. The **inverse Nyquist plot** takes the reciprocal of each of those points. Nothing is added and nothing is lost: every point is turned into its reciprocal, which keeps the size as $1/|L|$ and flips the angle's sign.
 
 Why draw it? Three reasons, all visible in the pictures below. A loop with an integrator sends $L$ to infinity at low frequency, but sends $1/L$ to the origin, so the awkward infinite arc of [[control-theory/51-nyquist-3|lesson 51]] becomes a small arc near the origin. The margins become distances and angles measured from the origin of the inverse plane. And the encirclement count on the inverse plot hands you $Z$, the number of unstable closed-loop poles, directly.
 

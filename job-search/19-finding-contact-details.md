@@ -4,7 +4,7 @@ id: 1a7e7e81-9d80-48af-9ae9-36792ca46c1a
 
 # Finding Contact Details
 
-You know who to write to. Where does the message actually go, and how do you know it will arrive?
+**Finding contact details is getting a working address for the person you chose, usually their work email, and checking that it really delivers before you send anything to it.**
 
 ## Before you start
 <!-- bite: 2cdb466f-b011-4d6d-b17c-6e87dc72b04a -->
@@ -22,9 +22,9 @@ After this lesson you will be able to:
 ## What finding contact details means
 <!-- bite: ebd7c500-86f2-40e4-8b1d-9b1e6218181c -->
 
-**Finding contact details is getting a working address for the person you chose, usually their work email, and checking that it really delivers before you send anything to it.**
+You know who to write to. Where does the message actually go, and how do you know it will arrive?
 
-It's two steps, always together: find, then verify. A message to a dead address looks exactly like a message nobody answered.
+Finding contact details takes two steps, always together: find, then verify. A message to a dead address looks exactly like a message nobody answered.
 
 ## Think of it like this
 <!-- bite: 05e14404-c3dd-423c-8807-e0ebe2ee2b90 -->

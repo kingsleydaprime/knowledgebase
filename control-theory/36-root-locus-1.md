@@ -4,7 +4,7 @@ id: 44592aa0-6c0a-47ed-9aec-525107421eb4
 
 # Root Locus 1: Sketching the Locus
 
-[[control-theory/34-pid-control-3|Lesson 34]] showed that raising the gain eventually makes a loop oscillate. Before you raise it, can you see where every closed-loop pole will travel — and which gain sends it over the edge?
+**The root locus is the path every closed-loop pole takes as the gain goes from zero to infinity.**
 
 ## Before you start
 <!-- bite: cfb43218-2a85-4691-9de8-37e7b996acba -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What the root locus is
 <!-- bite: 1237faa4-0817-426d-a97e-654ac98ed29b -->
 
-[[control-theory/24-stability-2|Lesson 24]] found that the loop $L(s) = K/(s(s+1)(s+2))$ is stable for $0 < K < 6$. But it said nothing about *how* the response changes on the way: is $K = 1$ sluggish? Is $K = 4$ wobbly? The root locus answers that with one picture: the path of every closed-loop pole as $K$ goes from 0 to infinity.
+Before you raise the gain, can you see where every closed-loop pole will travel, and which gain sends it over the edge? [[control-theory/24-stability-2|Lesson 24]] found that the loop $L(s) = K/(s(s+1)(s+2))$ is stable for $0 < K < 6$. But it said nothing about *how* the response changes on the way: is $K = 1$ sluggish? Is $K = 4$ wobbly? The root locus answers that with one picture, with $K$ as the gain.
 
 The closed-loop poles are the roots of $1 + KG(s)H(s) = 0$, which is the same as $KG(s)H(s) = -1$. A complex number equals $-1$ when its size is 1 and its angle is 180°, so that one equation splits in two:
 

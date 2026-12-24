@@ -4,7 +4,7 @@ id: 2b072286-26ea-4bcf-b1f8-f99cdb82f63e
 
 # Break-Even Analysis 3: Several Products
 
-If customers always buy five of one product for every one of another, what exactly is the "unit" at break-even? Multi-product break-even treats a fixed mix of products (say 5 of one for every 1 of another) as a single bundle, and finds how many bundles cover the fixed cost.
+**Multi-product break-even treats a fixed mix of products as a single bundle, and finds how many bundles cover the fixed cost.**
 
 ## Before you start
 <!-- bite: db01e4df-a8ce-4fa4-9261-a1fd127dc974 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What multi-product break-even is
 <!-- bite: b3841a10-e46f-462c-b4b3-b875ddbaee8f -->
 
-With one product, break-even = fixed cost ÷ contribution per unit. With two products there's a problem: whose contribution? Each product has its own.
+If customers always buy five of one product for every one of another, what exactly is the "unit" at break-even? With one product, break-even = fixed cost ÷ contribution per unit. With two products there's a problem: whose contribution? Each product has its own.
 
 The trick is the **mix**. If the firm always sells 5 units of M for every 1 unit of N, treat "5 M + 1 N" as one bundle, called a mix. A mix has one contribution, so the old formula works again with "mix" in place of "unit". This is assumption 3 of CVP from lesson 26: the sales mix is constant.
 

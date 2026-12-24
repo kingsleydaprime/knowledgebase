@@ -4,7 +4,7 @@ id: e7024ec0-e2e3-4e67-b864-f98b7e41e4ec
 
 # Optimal Control 7: Continuous Time and the Euler–Lagrange Equations
 
-[[control-theory/74-optimal-control-5|Lesson 74]] stepped the Riccati equation backwards in discrete time — what changes when the steps melt into continuous time?
+**Continuous-time optimal control chooses the input at every instant, instead of once per step.**
 
 ## Before you start
 <!-- bite: 6db92618-1fcd-4c52-88f6-a19264640b79 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What continuous-time optimal control is
 <!-- bite: 398c4cea-302a-47cf-a2d2-25faf1c09a4f -->
 
-[[control-theory/70-optimal-control-1|Lesson 70]] to [[control-theory/75-optimal-control-6|lesson 75]] stepped from $k$ to $k+1$. Most physical plants are continuous: the suspension, the circuit, the car. The problem becomes
+What changes when the steps melt into continuous time? [[control-theory/70-optimal-control-1|Lesson 70]] to [[control-theory/75-optimal-control-6|lesson 75]] stepped from $k$ to $k+1$. Most physical plants are continuous: the suspension, the circuit, the car. The problem becomes
 
 $$\dot{x} = f(x, u, t), \qquad J = \phi(x(T), T) + \int_0^T L(x, u, t)\,dt$$
 

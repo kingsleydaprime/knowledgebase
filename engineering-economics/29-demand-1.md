@@ -4,7 +4,7 @@ id: 51847064-b350-4fa6-885f-c1b649982ac7
 
 # Demand 1: Demand and the Law of Demand
 
-If mangoes were ₦100 instead of ₦200, how many more would you buy — and why does the answer need a price and a week attached? The demand for a commodity is the quantity people will buy at a given price, per unit of time.
+**The demand for a commodity is the quantity people will buy at a given price, per unit of time.**
 
 ## Before you start
 <!-- bite: e2867430-e80c-4588-bc06-fb4dffa8cd89 -->
@@ -20,9 +20,9 @@ After this lesson you will be able to:
 ## What demand is
 <!-- bite: 96ef6a16-19f0-4625-a0e9-856345531af1 -->
 
-The earlier lessons treat cost and benefit as given. This part explains where they come from: what buyers want (demand), how producers turn inputs into output (production), and how the two meet in a market. It also ties back to cost, because production decides cost.
+If mangoes were ₦100 instead of ₦200, how many more would you buy? The earlier lessons treat cost and benefit as given. This part explains where they come from: what buyers want (demand), how producers turn inputs into output (production), and how the two meet in a market. It also ties back to cost, because production decides cost.
 
-The **demand** for a commodity is the quantity people will buy **at a given price, per unit of time**. Two things follow: demand always refers to a price (saying demand for mangoes is 100 kg means nothing without a price), and it always refers to a time period (a day, a week, a month).
+Two things follow from the meaning of **demand**: it always refers to a price (saying demand for mangoes is 100 kg means nothing without a price), and it always refers to a time period (a day, a week, a month).
 
 ## Think of it like this
 <!-- bite: 0f495443-b405-4242-8150-6038bf3760d0 -->

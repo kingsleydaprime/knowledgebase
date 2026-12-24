@@ -4,7 +4,7 @@ id: 31ccf284-0985-4bdb-8e0e-046526f80b7a
 
 # Your Portfolio and Proof of Work
 
-Your CV says you can do the work. What could you show a reviewer so they don't have to take your word for it?
+**A portfolio is a page, usually a small website, that shows your best work, so that a reviewer can see what you can do instead of reading claims about it.**
 
 ## Before you start
 <!-- bite: f407255c-7799-4b1f-b405-0f283b4e4adc -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What a portfolio is
 <!-- bite: 99fbbdae-6165-418a-af31-3a98bee706f8 -->
 
-**A portfolio is a page, usually a small website, that shows your best work, so that a reviewer can see what you can do instead of reading claims about it.**
+Your CV says you can do the work. What could you show a reviewer so they don't have to take your word for it?
 
 Each piece on it is **proof of work**: a real thing you made, with what it did. Your CV and LinkedIn describe you. Your portfolio shows you.
 

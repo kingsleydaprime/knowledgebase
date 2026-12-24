@@ -4,7 +4,7 @@ id: 3ac56f69-3947-4168-8544-ec62cc238f4f
 
 # The Transform Pipeline
 
-How does every corner travel from model coordinates to a pixel? The transform pipeline is that chain of steps.
+**The transform pipeline is the chain of steps every point of a 3D object goes through to end up at the right spot on a flat screen.**
 
 ## Before you start
 <!-- bite: 15c6ba89-8fef-45af-b0b4-c9d09eb19fd3 -->
@@ -20,7 +20,7 @@ You can multiply points by 4×4 matrices — translate, rotate, scale — from [
 ## What the transform pipeline is
 <!-- bite: 487198e1-a17c-4e35-8c3c-612bfc53991c -->
 
-The transform pipeline is the chain of steps every point of a 3D object goes through to end up at the right spot on a flat screen. It takes the object from its own space, to its place in the scene, to what the camera sees, to the screen, which is what happens to every character and building in a 3D game.
+How does every corner travel from model coordinates to a pixel? The pipeline takes the object from its own space, to its place in the scene, to what the camera sees, to the screen, which is what happens to every character and building in a 3D game.
 
 Next: the whole chain at a glance.
 

@@ -4,7 +4,7 @@ id: 8128022b-a1a7-46b2-8f2a-63414a93853c
 
 # Maya
 
-What does the modeller's actual 3D workshop look like? Maya is Autodesk's 3D modelling and animation program.
+**Maya is Autodesk's 3D program for modelling shapes, animating them, and preparing scenes for rendering.**
 
 ## Before you start
 <!-- bite: e3f3dc33-43bf-4a86-b332-96e8e32d91a3 -->
@@ -20,7 +20,7 @@ The mesh you will build with is lesson 26's ([[computer-graphics/26-geometry-and
 ## What Maya is
 <!-- bite: 58c1d4aa-c804-4354-89d3-466efe04bfe5 -->
 
-Maya (Autodesk) is a 3D content program for modelling shapes, rigging and animating them, and preparing scenes for rendering. For an engineering graphics student it is the 3D counterpart of lesson 39's packages: where Illustrator stores paths and Photoshop stores pixels, Maya stores a *scene graph* — objects with transforms, shapes, materials and animation curves — and exports flat meshes onward. A first session needs four ideas: what the viewport shows, what exists in the outliner, what values the channel box holds, and when things move on the timeline.
+What does the modeller's actual 3D workshop look like? For an engineering graphics student, Maya is the 3D counterpart of lesson 39's packages: where Illustrator stores paths and Photoshop stores pixels, Maya stores a *scene graph* — objects with transforms, shapes, materials and animation curves — and exports flat meshes onward. A first session needs four ideas: what the viewport shows, what exists in the outliner, what values the channel box holds, and when things move on the timeline.
 
 Panel names and placement vary by version and workspace; the four jobs — see, list, edit values, set time — are the constant part, and the only part this lesson teaches.
 

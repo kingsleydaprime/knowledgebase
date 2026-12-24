@@ -4,7 +4,7 @@ id: f215074e-8930-4e5a-963d-10ed3bc949c0
 
 # Advertised Roles 2: Is It Worth Applying?
 
-An advert says "Remote, Netherlands". You live in Lagos. Should you apply?
+**Qualifying an advert is checking, before you spend time on it, that you can do the job, that the company will hire someone where you live, and that the advert is recent enough to still be open.**
 
 ## Before you start
 <!-- bite: 4afc406f-828d-401b-b6c5-59729038e908 -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What qualifying an advert is
 <!-- bite: f00016a2-7442-4106-90bb-bec524ac459e -->
 
-**Qualifying an advert is checking, before you spend time on it, that you can do the job, that the company will hire someone where you live, and that the advert is recent enough to still be open.**
+An advert says "Remote, Netherlands". You live in Lagos. Should you apply?
 
 Your time is limited, and lesson 03 said to let conviction guide effort. Qualifying is how you find out which adverts deserve any effort at all.
 

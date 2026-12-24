@@ -5,7 +5,7 @@ id: dc6ea25c-c2ff-4bd8-887c-d978da48bfb5
 
 # Biomedical and Health Tech Engineer
 
-Heart monitors, X-ray machines, hospital records and telemedicine apps are all engineering. What does it take to build technology where a bug can hurt a patient?
+**A biomedical engineer applies engineering to medicine and the human body: designing medical devices, imaging machines, artificial limbs and the equipment hospitals run on. A health tech engineer builds the software and data systems of healthcare: patient records, telemedicine, health apps, and AI that reads scans.**
 
 ## Before you start
 <!-- bite: 0d4474a0-eafc-48c6-a4f7-2e5b52ce497d -->
@@ -23,9 +23,9 @@ After this lesson you will be able to:
 ## What a biomedical and health tech engineer is
 <!-- bite: 564a3d30-77de-4219-adcf-1f901af2c5d4 -->
 
-**A biomedical engineer applies engineering to medicine and the human body: designing medical devices, imaging machines, artificial limbs and the equipment hospitals run on. A health tech engineer builds the software and data systems of healthcare: patient records, telemedicine, health apps, and AI that reads scans.**
+Heart monitors, X-ray machines, hospital records and telemedicine apps are all engineering. What does it take to build technology where a bug can hurt a patient?
 
-It's like fintech (lesson 13): ordinary engineering skills applied to one industry, where mistakes are costly and regulators check your work. In fintech a bug loses money; here it can harm a patient.
+This work is like fintech (lesson 13): ordinary engineering skills applied to one industry, where mistakes are costly and regulators check your work. In fintech a bug loses money; here it can harm a patient.
 
 ## The areas of health tech
 <!-- bite: 9e44066d-6774-44cc-b0c8-04dd1b4d8780 -->

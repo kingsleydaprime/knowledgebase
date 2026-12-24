@@ -4,7 +4,7 @@ id: e10703ee-2de1-4556-9c1d-287b346c5259
 
 # LQG and MPC 1: Lost Margins and Receding Horizons
 
-[[control-theory/78-lqr-1|Lesson 78]] assumed the full state is known and the actuator unlimited — what breaks when you must estimate the state and respect limits?
+**LQG is LQR working from an estimated state, and MPC plans ahead again at every step while respecting the actuator's limits.**
 
 ## Before you start
 <!-- bite: 41161cc2-5db6-49dc-b773-b58cab4b0157 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What LQG and MPC are
 <!-- bite: 8e7ff2d9-9d34-457c-8064-6d480f029aac -->
 
-LQR needs the full state, and [[control-theory/66-observers-1|lesson 66]] showed how to estimate it. Put the best controller and the best estimator together and you'd expect the best of both. You get something subtler, and the story of finding that out launched a whole field. Then we meet the modern workhorse, model predictive control, which does what LQR can't: respect the actuator's limits on purpose.
+What breaks when you must estimate the state and respect limits? LQR needs the full state, and [[control-theory/66-observers-1|lesson 66]] showed how to estimate it. Put the best controller and the best estimator together and you'd expect the best of both. You get something subtler, and the story of finding that out launched a whole field. Then we meet the modern workhorse, model predictive control, which does what LQR can't: respect the actuator's limits on purpose.
 
 ## Think of it like this
 <!-- bite: 5a058d00-a517-429f-bb57-780e8896a203 -->

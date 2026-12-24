@@ -4,7 +4,7 @@ id: 8c9bd82c-aae1-4431-9d47-82c2a1bccc7a
 
 # Your Job Search Plan 2: Target Companies and Your Value
 
-You've named the role. But the same role at a ten-person start-up and at a big bank are different jobs. So where do you want to do it, and what do you bring there?
+**The rest of the plan says where you want to work, what you bring, and what pay you need, and together they decide where you'll look for openings.**
 
 ## Before you start
 <!-- bite: ae9974b8-80b9-4e98-aac7-2fc73906f2da -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What the rest of the plan is
 <!-- bite: 0e890744-533c-4b0c-9323-9dfcf8eda85f -->
 
-**The rest of the plan says where you want to work, what you bring, and what pay you need, and together they decide where you'll look for openings.**
+You've named the role. But the same role at a ten-person start-up and at a big bank are different jobs. So where do you want to do it, and what do you bring there?
 
 Section 1 said *what* you'd do. Sections 2 to 4 say *where*, *with what*, and *for how much*. Once they're written, you can tell whether to spend your time on job adverts, or on companies that haven't advertised at all.
 

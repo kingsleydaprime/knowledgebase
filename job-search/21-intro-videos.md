@@ -4,7 +4,7 @@ id: fa5ac7b4-3a6e-481e-92a4-eaab716d7c1f
 
 # Intro Videos
 
-They've read your opening. How do you show, in a minute, that you can talk to their customers, their team and them?
+**An intro video is a short recording, 60 to 90 seconds long, in which you introduce yourself and make the case for why you'd be a good fit: what they need, who you are, and how you'd help.**
 
 ## Before you start
 <!-- bite: 3b15cdb7-e546-49ae-ad81-4b94a016131f -->
@@ -22,9 +22,9 @@ After this lesson you will be able to:
 ## What an intro video is
 <!-- bite: 488671c5-1832-4372-8c77-84060ec41e28 -->
 
-**An intro video is a short recording, 60 to 90 seconds long, in which you introduce yourself and make the case for why you'd be a good fit: what they need, who you are, and how you'd help.**
+They've read your opening. How do you show, in a minute, that you can talk to their customers, their team and them?
 
-It's the second part of the outreach message. It isn't required, but he recommends it, for one reason above the others.
+The intro video is the second part of the outreach message. It isn't required, but he recommends it, for one reason above the others.
 
 ## Think of it like this
 <!-- bite: 37eddd0e-3e76-437e-a65d-cf9a340c77c2 -->

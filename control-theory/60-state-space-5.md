@@ -4,7 +4,7 @@ id: 9926ea2b-d439-4a76-ac6e-130162ef0113
 
 # State Space 5: Solving the State Equation with Laplace
 
-[[control-theory/59-state-space-4|Lesson 59]] built $A$ by hand — now how do you solve $\dot{\mathbf{x}} = A\mathbf{x} + B\mathbf{u}$ with the Laplace tools you already trust, initial state included?
+**The Laplace transform solves the state equations by turning calculus into matrix algebra, with the starting state included.**
 
 ## Before you start
 <!-- bite: 5d4c936f-716f-4b44-b05d-f4f6cfd32406 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What solving with Laplace is
 <!-- bite: 54f4d19b-04bf-417f-9341-a25c407a75e9 -->
 
-Lesson State Space 2 wrote the solution with the matrix exponential, $x(t) = e^{At}x(0) + \int_0^te^{A(t-\tau)}Bu(\tau)\,d\tau$, and warned against computing $e^{At}$ from its series. For hand calculation on small systems there's a cleaner route: Laplace.
+How do you solve $\dot{\mathbf{x}} = A\mathbf{x} + B\mathbf{u}$ with the Laplace tools you already trust? [[control-theory/57-state-space-2|Lesson 57]] wrote the solution with the matrix exponential, $x(t) = e^{At}x(0) + \int_0^te^{A(t-\tau)}Bu(\tau)\,d\tau$, and warned against computing $e^{At}$ from its series. For hand calculation on small systems there's a cleaner route: Laplace.
 
 ## Think of it like this
 <!-- bite: 82b1dc98-5aaf-439e-b2dc-c3eb0d64a9e5 -->

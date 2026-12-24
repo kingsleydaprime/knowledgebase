@@ -4,7 +4,7 @@ id: a0feeb75-3ae3-4bb1-a637-aeaba371c21d
 
 # Production 1: The Production Function and Isoquants
 
-How do ovens, bakers and flour become loaves — and what stops the 10th baker helping? Production is turning inputs into output, and the production function is the relationship between the inputs a firm uses and the output it gets.
+**Production is turning inputs into output.**
 
 ## Before you start
 <!-- bite: 76bf20df-2eea-431a-add5-6fad7270db84 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What production is
 <!-- bite: 98ac5c6b-dc43-4f55-b375-b441d7957fbe -->
 
-Production is turning inputs into output. It includes services such as transport and banking, not only making physical goods.
+How do ovens, bakers and flour become loaves, and what stops the 10th baker helping? Production includes services such as transport and banking, not only making physical goods.
 
 The **production function** is the relationship between inputs and output: put in this much labour, machinery and material, get out this much product. We study it by holding some inputs fixed and varying others.
 

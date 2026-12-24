@@ -4,7 +4,7 @@ id: cf3c6afe-4c52-4fb4-a0fa-93e11b8478ae
 
 # Working Out What a Company Needs 1: Effort and the Four Questions
 
-An advert says "write product tutorials". What does the company actually want to happen when you do?
+**Working out what a company needs is research that answers four questions about one company: what problem it might need help with, why you fit, how you'd help, and what proof you can show.**
 
 ## Before you start
 <!-- bite: 8318037a-cc65-4d68-bf1a-74644adfa395 -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What working out a company's needs means
 <!-- bite: d49f2781-8204-47f0-ae9b-8cc37dd2685f -->
 
-**Working out what a company needs is research that answers four questions about one company: what problem it might need help with, why you fit, how you'd help, and what proof you can show.**
+An advert says "write product tutorials". What does the company actually want to happen when you do?
 
 This is principle 2 from lesson 02 in practice: you can only present yourself as the solution once you know the problem. The answers become your message in part 6.
 

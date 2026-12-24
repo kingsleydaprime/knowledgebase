@@ -4,7 +4,7 @@ id: fb5d7146-755c-45eb-9fed-4b07b1629424
 
 # Mobile Developer
 
-Most Nigerians reach the internet through a phone, not a laptop. Somebody builds the apps on those phones. Is that still a good job to aim for?
+**A mobile developer builds the apps you install on your phone: your bank's app, the ride-hailing app, the app you order food with.**
 
 ## Before you start
 <!-- bite: 3f9e9511-6ec0-45ac-8f89-7956c5545325 -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What a mobile developer is
 <!-- bite: 923cf9a9-02b7-4efb-bd1b-afbece6be9c7 -->
 
-**A mobile developer builds the apps you install on your phone: your bank's app, the ride-hailing app, the app you order food with.** They build the screens, connect them to the company's servers, and make the app work when the network is weak, the battery is low and the phone is three years old.
+Most Nigerians reach the internet through a phone, not a laptop. Somebody builds the apps on those phones. Is that still a good job to aim for? Mobile developers build the screens, connect them to the company's servers, and make the app work when the network is weak, the battery is low and the phone is three years old.
 
 There are two kinds of phone to build for: **Android** (Google's system, on Tecno, Infinix, Samsung and most phones here) and **iOS** (Apple's system, on iPhones). A mobile developer either builds **native** apps, one for each system in its own language, or **cross-platform** apps, one codebase that runs on both.
 

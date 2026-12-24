@@ -4,7 +4,7 @@ id: 36d16115-f222-49c9-b6be-97ccbe8853f2
 
 # Frequency Response 5: Reading Bode Plots and Design by Gain Adjustment
 
-[[control-theory/45-frequency-response-3|Lesson 45]] read margins off a loop someone else designed. Given only a measured Bode plot, what was the system — and can the gain alone set the margins you want?
+**You can often work out a system's transfer function by reading the slopes and corners of its measured Bode plot.**
 
 ## Before you start
 <!-- bite: 7f9c97fa-d47c-4a2a-b7ea-b54373e0bc82 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What reading a Bode plot backwards is
 <!-- bite: 9442b8dd-d436-4dd6-b060-1756c63d866f -->
 
-[[control-theory/43-frequency-response-1|Lesson 43]] and [[control-theory/45-frequency-response-3|lesson 45]] went from a transfer function to its Bode plot and margins. You can also go the other way: given a *measured* Bode plot, what's the system? And it uses the simplest design tool there is, the gain, to set the margins. Finally it looks at the *closed* loop's frequency response, which connects back to overshoot.
+[[control-theory/43-frequency-response-1|Lesson 43]] and [[control-theory/45-frequency-response-3|lesson 45]] went from a transfer function to its Bode plot and margins. You can also go the other way: given a *measured* Bode plot, what's the system? After that comes the simplest design tool there is, the gain: can it set the margins you want alone? Last comes the *closed* loop's frequency response, which connects back to overshoot.
 
 ## Think of it like this
 <!-- bite: da751023-beb4-438a-ba83-7f6809a6f8b1 -->

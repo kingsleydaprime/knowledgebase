@@ -4,7 +4,7 @@ id: f99e4727-dcd0-4766-8429-72e431bba1c3
 
 # Controllability and Observability 1: The Rank Tests
 
-[[control-theory/57-state-space-2|Lesson 57]] to [[control-theory/60-state-space-5|lesson 60]] could solve and convert any model — but before you design feedback in [[control-theory/64-pole-placement-1|lesson 64]], how do you know the inputs can reach everything and the sensors can see everything?
+**A system is controllable if its inputs can reach every state, and observable if its outputs reveal every state.**
 
 ## Before you start
 <!-- bite: d1080cff-18c2-49e4-8533-e88f92b97082 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What controllability and observability are
 <!-- bite: e800a7e9-6efe-4190-a1d6-df0e110b04d7 -->
 
-[[control-theory/36-root-locus-1|Lesson 36]] warned that cancelling an unstable pole hides it without removing it. State space lets us say exactly what "hidden" means, with two questions:
+Before you design feedback, how do you know the inputs can reach everything and the sensors can see everything? [[control-theory/36-root-locus-1|Lesson 36]] warned that cancelling an unstable pole hides it without removing it. State space lets us say exactly what "hidden" means, with two questions:
 
 1. **Controllability**: can the inputs drive the state from *any* starting value to *any* other value, in finite time?
 2. **Observability**: can you work out the starting state from watching the outputs for a finite time?

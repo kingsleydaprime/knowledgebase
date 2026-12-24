@@ -4,7 +4,7 @@ id: 0dc04f18-99d8-4589-9e4a-70c152d03ff1
 
 # The Six Principles 2: Act First, Go All In, Count Everything
 
-You know where to aim and what to show. But if you then just apply and wait, aren't you back in the loop from lesson 01?
+**Principles 4 to 6 are about action: start the conversation yourself, spend most effort where you're most sure, and keep a record so you can see what's working.**
 
 ## Before you start
 <!-- bite: 29016a7f-dca4-4437-aabc-4d844e9a0a68 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What principles 4 to 6 are
 <!-- bite: 23bbf733-356f-4818-936d-8de34eef7636 -->
 
-**Principles 4 to 6 are about action: start the conversation yourself, spend most effort where you're most sure, and keep a record so you can see what's working.** The first three principles decide *where* and *what*. These three decide *how*.
+You know where to aim and what to show. But if you then just apply and wait, aren't you back in the loop from lesson 01? The first three principles decide *where* and *what*. These three decide *how*.
 
 The lesson ends with a case file: one real application, start to finish, that used all six.
 

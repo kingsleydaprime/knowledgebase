@@ -4,7 +4,7 @@ id: 008ab218-7fbf-4ba3-9194-d4a3acc41add
 
 # Root Locus 3: Test Points, Departure Angles and Positive Feedback
 
-[[control-theory/36-root-locus-1|Lesson 36]] sketched a locus from its marked points. Can you test any point you like, read off the gain that puts a pole there, and say which way a branch leaves a complex pole?
+**Any point can be tested for being on the root locus by measuring the angles from the poles and zeros to it.**
 
 ## Before you start
 <!-- bite: 6de525a1-a43f-4a81-bb36-7095452eb142 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What testing points and departure angles are
 <!-- bite: e630b634-7776-409d-87f7-76fabf38fd86 -->
 
-The root locus lesson gave six rules. The full method has nine steps; the extra ones are below: testing points by measuring vectors, the angle at which a branch leaves a complex pole, and finding the gain at a chosen point. Then a twist: the locus for positive feedback.
+Can you test any point you like, read off the gain that puts a pole there, and say which way a branch leaves a complex pole? The root locus lesson gave six rules. The full method has nine steps; the extra ones are below: testing points by measuring vectors, the angle at which a branch leaves a complex pole, and finding the gain at a chosen point. Then a twist: the locus for positive feedback.
 
 The nine steps, for reference: (1) poles, (2) zeros, (3) number of asymptotes $|n - m|$, (4) their angles, (5) their centroid, (6) real-axis segments, (7) departure and arrival angles, (8) breakaway and break-in points, (9) imaginary-axis crossings.
 

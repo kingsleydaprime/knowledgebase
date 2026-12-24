@@ -4,7 +4,7 @@ id: e37a4e4d-f60f-46f9-afa8-501f2e909ac4
 
 # Jobs Losing Ground
 
-Not every tech job is growing. Which ones are shrinking, why, and where can the people in them go?
+**A job is losing ground when there are fewer of those jobs each year, or fewer adverts for them, even while tech as a whole grows.**
 
 ## Before you start
 <!-- bite: 6effd027-3d2c-450e-86e9-3aadf1a4a082 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What "losing ground" means
 <!-- bite: 8fd4684e-2f2e-4350-8904-109e3263a554 -->
 
-**A job is losing ground when there are fewer of those jobs each year, or fewer adverts for them, even while tech as a whole grows.** It doesn't mean the work disappears overnight, or that nobody in it will find work. It means the door is narrowing, and new people shouldn't aim for it.
+Not every tech job is growing. Which ones are shrinking, why, and where can the people in them go? Losing ground doesn't mean the work disappears overnight, or that nobody in it will find work. It means the door is narrowing, and new people shouldn't aim for it.
 
 The jobs in this lesson share **one pattern**: they mostly **carry out work someone else specified**: run these servers, test these screens, type this code from this spec. That's exactly the kind of work automation and AI take over first. The jobs that grow are the ones that **decide, design and take responsibility**.
 

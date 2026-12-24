@@ -4,7 +4,7 @@ id: ee555b02-8c1c-45e7-91b9-9ec49c5b36c2
 
 # Animation and Simulation
 
-Every picture so far has been still. How do things move? Animation is making things move over time; simulation uses physics to work out how.
+**Animation is making things move over time, and simulation is using the rules of physics to work out how they should move.**
 
 ## Before you start
 <!-- bite: f9c0dd35-48e9-4841-9ef9-710c9b7ff42a -->
@@ -20,7 +20,7 @@ Lesson 12's line formula interpolates positions ([[computer-graphics/12-vectors-
 ## What animation and simulation are
 <!-- bite: 0ed71b81-b300-4763-869f-f242d03e5eca -->
 
-Animation is making things move over time, and simulation is using the rules of physics to work out how they should move. A game character walking, a car crashing or cloth flapping in the wind all come from these methods.
+Every picture so far has been still. How do things move? A game character walking, a car crashing or cloth flapping in the wind all come from animation or simulation.
 
 Next: keyframe animation.
 

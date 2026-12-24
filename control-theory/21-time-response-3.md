@@ -4,7 +4,7 @@ id: 57b35b19-1574-48d1-a572-56c1be2e24e6
 
 # Time Response 3: Dominant Poles and Time Delay
 
-[[control-theory/20-time-response-2|Lesson 20]]'s formulas were exact for perfect first- and second-order systems. When can they still be trusted on a real plant with more poles — and what ruins them completely?
+**A real system often behaves like its slowest poles alone, and delay is what ruins that simple picture.**
 
 ## Before you start
 <!-- bite: 78a404c3-ac10-4229-ab28-4be176c3291d -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What dominant poles, delay and step tests are
 <!-- bite: 53e463dc-4034-4c89-9db0-82f09ad75821 -->
 
-[[control-theory/20-time-response-2|Lesson 20]]'s formulas are for perfect first- and second-order systems. Real plants have more poles than that, so the first question is when the formulas still work. The second is the enemy hiding in every real loop: delay. And the third is practical: how to get a model from a measured response when you can't derive one.
+[[control-theory/20-time-response-2|Lesson 20]]'s formulas are for perfect first- and second-order systems. Real plants have more poles than that, so when can the formulas still be trusted? That's the first question. The second is about the enemy hiding in every real loop: delay. And the third is practical: how to get a model from a measured response when you can't derive one.
 
 ## Think of it like this
 <!-- bite: 6bbaf73e-2e7e-47cc-8852-079bb47ec343 -->

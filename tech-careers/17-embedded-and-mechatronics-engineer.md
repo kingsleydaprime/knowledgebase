@@ -4,7 +4,7 @@ id: 88040963-8577-4533-980d-a38768cb5949
 
 # Embedded and Mechatronics Engineer
 
-Your prepaid meter, the inverter, the car's brakes: each has a small computer inside. Who writes the code that runs them?
+**An embedded engineer writes the software that runs inside machines, on small chips called microcontrollers: in meters, inverters, cars, medical devices, washing machines and factory equipment.**
 
 ## Before you start
 <!-- bite: 907df27b-7212-4cd4-8910-e5503df18888 -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What these engineers are
 <!-- bite: 98d813db-7c50-464f-87a9-0d5313d04bcd -->
 
-**An embedded engineer writes the software that runs inside machines, on small chips called microcontrollers: in meters, inverters, cars, medical devices, washing machines and factory equipment.** The code has little memory, must respond in time, and often can't be updated easily, so it has to work.
+Your prepaid meter, the inverter, the car's brakes: each has a small computer inside. Who writes the code that runs them? The code has little memory, must respond in time, and often can't be updated easily, so it has to work.
 
 **A mechatronics engineer designs the whole machine: the mechanics, the electronics and the code together.** The word is mechanical plus electronics. A mechatronics engineer can design the motor mount, choose the sensor, and write the code that ties them together.
 

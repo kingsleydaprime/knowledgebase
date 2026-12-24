@@ -4,7 +4,7 @@ id: c9e40556-b632-49c4-81f0-398ef1cc7cf3
 
 # PID Control 1: Proportional and Integral
 
-[[control-theory/30-sensitivity-to-parameter-changes-1|Lesson 30]] showed feedback hides plant changes only where the loop gain is large. How do you shape that loop gain — deliberately, with three terms?
+**A PID controller pushes the plant using three terms: the error now, the error added up so far, and how fast the error is changing.**
 
 ## Before you start
 <!-- bite: a9e5f682-ece4-46e3-86c1-b28a6adda023 -->
@@ -23,7 +23,7 @@ After this lesson you will be able to:
 ## What PID control is
 <!-- bite: 4c9a58b5-1862-458a-a7ab-a405e1377892 -->
 
-Something like 95% of the control loops in industry are PID, and most of them are badly tuned. It's the controller you'll actually build.
+Feedback hides plant changes only where the loop gain is large. How do you shape that loop gain with just three terms? Something like 95% of the control loops in industry are PID, and most of them are badly tuned. PID is the controller you'll actually build.
 
 The rule turns the error $e = r - y$ into a push $u$ by adding three terms:
 

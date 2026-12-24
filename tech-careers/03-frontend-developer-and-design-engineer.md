@@ -4,7 +4,7 @@ id: b3b54bd6-7db7-44fd-8fac-2d29725a723d
 
 # Frontend Developer and Design Engineer
 
-Pure frontend jobs have shrunk faster than almost any other kind of software job. What happened, and where do frontend developers go from here?
+**A frontend developer builds the part of software you see and touch: the screens, buttons, forms and pages in your browser.**
 
 ## Before you start
 <!-- bite: 81d0ab83-3484-4c0d-9531-43679af5e372 -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What a frontend developer is
 <!-- bite: db3c4939-876d-4b09-ad8b-9bf94ec9c0be -->
 
-**A frontend developer builds the part of software you see and touch: the screens, buttons, forms and pages in your browser.** When you tap "Pay" on a website and a spinner turns into a green tick, a frontend developer built that.
+Pure frontend jobs have shrunk faster than almost any other kind of software job. What happened, and where do frontend developers go from here? When you tap "Pay" on a website and a spinner turns into a green tick, a frontend developer built that.
 
 **A design engineer is a frontend developer who also has the designer's eye.** They don't just build what the design file shows; they know whether it *feels* right: the spacing, the motion, how fast it responds, whether someone using a screen reader can use it. They sit between the designers and the engineers and speak both languages.
 

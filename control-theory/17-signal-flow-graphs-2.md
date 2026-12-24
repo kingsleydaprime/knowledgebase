@@ -4,7 +4,7 @@ id: 4c873cbb-b810-433f-ab55-351f2d4d86f0
 
 # Signal Flow Graphs 2: Mason's Gain Formula
 
-[[control-theory/16-signal-flow-graphs-1|Lesson 16]] listed every path and loop of a graph, but gave no number for the system as a whole. How do those lists combine into one transfer function?
+**Mason's formula turns the paths and loops of a signal flow graph straight into its transfer function.**
 
 ## Before you start
 <!-- bite: fbe8e174-368d-432c-bf84-fddd42ef664d -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What Mason's formula is
 <!-- bite: f3820533-15d5-4a61-be20-a1950a50de8b -->
 
-Lesson Signal Flow Graphs 1 drew the graph and listed its paths and loops. Mason's formula turns that list straight into the transfer function from input to output:
+[[control-theory/16-signal-flow-graphs-1|Lesson 16]] listed every path and loop of a graph, but gave no number for the system as a whole. How do those lists combine into one transfer function? Like this:
 
 $$T = \frac{1}{\Delta}\sum_{k=1}^{N}P_k\Delta_k$$
 

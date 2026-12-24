@@ -4,7 +4,7 @@ id: d50c3aba-20f6-4fec-bc5a-b8dff264e570
 
 # Break-Even Analysis 1: Contribution and the Break-Even Point
 
-How many bags must the water seller move before the rent stops mattering? Break-even analysis, part of cost-volume-profit (CVP) analysis, finds how much a firm must sell before it stops losing money.
+**Break-even analysis, part of cost-volume-profit (CVP) analysis, finds how much a firm must sell before it stops losing money.**
 
 ## Before you start
 <!-- bite: e01b5720-09d9-4c26-a76c-5f053cc5e2c2 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What break-even analysis is
 <!-- bite: 2cd24baf-3374-4ae4-9014-d8c960499a65 -->
 
-This uses the fixed and variable costs from lesson 02 to answer a simple question: how much must we sell before we stop losing money? It also shows how risky a project is, which links to part 6.
+How many bags must the water seller move before the rent stops mattering? Break-even analysis answers that with the fixed and variable costs from lesson 02. It also shows how risky a project is, which links to part 6.
 
 Think of a small pure water business. Every month you pay rent and the machine loan whether you sell one bag or a thousand: that's fixed cost. Every bag also costs you water, nylon and power: that's variable cost. Each bag you sell for more than its variable cost chips away at the fixed cost. Sell enough bags and the fixed cost is covered. That number of bags is your break-even point.
 

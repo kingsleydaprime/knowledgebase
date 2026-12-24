@@ -4,7 +4,7 @@ id: 93fb7924-f5df-4991-85d4-215eb4dfeee5
 
 # Projects 2: Tools, Roles, Charters and Contracts
 
-A project is three objectives pulling apart — which tools keep them together? Project management tools, roles, charters and contracts are what keep a project on time, on budget and to quality.
+**Project management tools, roles, charters and contracts are what keep a project on time, on budget and to quality.**
 
 ## Before you start
 <!-- bite: b8527f9b-5333-4dd6-a25a-db7c7eec1742 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What the tools are for
 <!-- bite: d56162f0-d7f4-45c9-a838-00da3275e365 -->
 
-Remember the three objectives from lesson 37: quality, time and cost? Every tool in this lesson exists to keep one of them on track. Some break the work down, some put it on a calendar, some say who does what, and some check progress against the plan.
+A project is three objectives pulling apart. Which tools keep them together? Remember the three objectives from lesson 37: quality, time and cost? Every tool in this lesson exists to keep one of them on track. Some break the work down, some put it on a calendar, some say who does what, and some check progress against the plan.
 
 ## Think of it like this
 <!-- bite: 27a98839-9394-48b7-9aa9-02358448ddad -->

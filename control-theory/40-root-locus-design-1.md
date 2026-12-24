@@ -4,7 +4,7 @@ id: a42eea37-3fdd-40b2-87bc-dfe5cabe098c
 
 # Design by Root Locus 1: Lead and Lag Compensators
 
-[[control-theory/38-root-locus-3|Lesson 38]] let you test any point and name its gain. But what if the pole your specification needs is not on any locus at all — can a compensator bend the locus to reach it?
+**A compensator bends the root locus so that it passes through the poles your specification needs.**
 
 ## Before you start
 <!-- bite: 435d2d2c-bf73-4997-bbdd-0ee0a4ad3605 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What design by root locus is
 <!-- bite: 8c263dbf-af85-4c8d-93b7-fe3679c10561 -->
 
-Turning the gain moves the closed-loop poles only **along** the locus. If the specification needs a pole at a point B that isn't on the locus, no gain will do: at the right overshoot you can only get the settling time of point A, on the locus. The fix is to **reshape the locus** by adding a **compensator** $G_c(s)$, whose own poles and zeros bend the branches so they pass through B.
+What if the pole your specification needs is not on any locus at all? Turning the gain moves the closed-loop poles only **along** the locus. If the specification needs a pole at a point B that isn't on the locus, no gain will do: at the right overshoot you can only get the settling time of point A, on the locus. The fix is to **reshape the locus** by adding a **compensator** $G_c(s)$, whose own poles and zeros bend the branches so they pass through B.
 
 Compensators come in three families:
 

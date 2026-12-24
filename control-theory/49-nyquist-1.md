@@ -4,7 +4,7 @@ id: a3945129-5c7d-4bd6-98b9-9b6325f9a6bf
 
 # Nyquist 1: The Nyquist Criterion
 
-[[control-theory/45-frequency-response-3|Lesson 45]]'s margins assumed a stable plant and one phase crossing. What decides stability when the plant itself is unstable — and how do you count it on a fresh contour?
+**A Nyquist plot draws the loop gain as one curve, and how that curve goes round the point −1 tells you whether the closed loop is stable.**
 
 ## Before you start
 <!-- bite: 4049ab25-9cfd-4505-9c2a-53d191b1c030 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What the Nyquist plot is
 <!-- bite: 871935b4-6701-4aa5-a721-e69beca638c2 -->
 
-A Bode plot shows the loop gain $L(j\omega)$ as two graphs: size and angle. A **Nyquist plot** shows the same numbers as one curve: for each frequency, plot the complex number $L(j\omega)$ as a point, and join the points as $\omega$ runs from $-\infty$ to $+\infty$. (The negative frequencies just mirror the positive ones in the real axis.)
+What decides stability when the plant itself is unstable? A Bode plot shows the loop gain $L(j\omega)$ as two graphs: size and angle. A **Nyquist plot** joins the two: for each frequency, plot the complex number $L(j\omega)$ as a point, and join the points as $\omega$ runs from $-\infty$ to $+\infty$. (The negative frequencies just mirror the positive ones in the real axis.)
 
 Why bother, when Bode margins are so handy? Because Bode margins quietly assume two things: **the plant is stable on its own, and the phase crosses −180° only once.** For an unstable plant, a plant with several crossings, or a big delay, Bode margins can give a confidently wrong answer. Nyquist handles all of it, because it is a proper theorem, not a rule of thumb.
 

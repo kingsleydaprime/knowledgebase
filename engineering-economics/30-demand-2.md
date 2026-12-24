@@ -4,7 +4,7 @@ id: 12768b56-1a81-474b-8e0e-a60488e6c8c4
 
 # Demand 2: Elasticity of Demand
 
-Salt barely notices a doubled price but a TV brand empties its shelves — how do you measure that difference? Elasticity of demand measures how strongly the quantity demanded responds to a change in price, income or the price of another good.
+**Elasticity of demand measures how strongly the quantity demanded responds to a change in price, income or the price of another good.**
 
 ## Before you start
 <!-- bite: 0f8809a4-cb35-4cc8-bbe2-234a99405bd6 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What elasticity is
 <!-- bite: 2bb6d333-9705-431e-a52d-0729b13a18c1 -->
 
-The law of demand only gives the **direction** of change. Elasticity measures the **size** of the response.
+Salt barely notices a doubled price, but a TV brand loses most of its buyers. How do you measure that difference? The law of demand only gives the **direction** of change. Elasticity measures the **size** of the response.
 
 If the price of salt doubles, you'll still buy about the same amount: you need it and it's cheap anyway. If the price of a particular brand of TV doubles, people will buy far fewer, or buy another brand. Both obey the law of demand, but the responses are very different. Elasticity puts a number on that difference.
 

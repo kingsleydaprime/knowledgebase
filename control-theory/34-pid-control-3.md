@@ -4,7 +4,7 @@ id: df292e0f-0d02-420a-997d-be82ec7a94a0
 
 # PID Control 3: Tuning by Hand, Ziegler–Nichols and Lambda
 
-[[control-theory/32-pid-control-1|Lesson 32]] said what each PID term does, but not what numbers to put in. How do you choose the three gains — and turn the law into code that survives real hardware?
+**Tuning a PID controller means choosing its three gains, and implementing it means writing the code that survives real hardware.**
 
 ## Before you start
 <!-- bite: 5439fe56-c042-458e-912c-bce4841418c1 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What PID tuning and implementation are
 <!-- bite: 1237d04b-046d-4596-b528-88bacb86c089 -->
 
-[[control-theory/32-pid-control-1|Lesson 32]] said what each term does. Now the two practical questions: what numbers to put in, and how to write the code. Both matter equally. A well-tuned PID with no anti-windup still overshoots wildly, and perfect code with bad gains still oscillates. We'll finish by running the car's controller as a real program.
+[[control-theory/32-pid-control-1|Lesson 32]] said what each term does. But what numbers do you put in, and how do you write the code? Both matter equally. A well-tuned PID with no anti-windup still overshoots wildly, and perfect code with bad gains still oscillates. We'll finish by running the car's controller as a real program.
 
 ## Think of it like this
 <!-- bite: 6aca066c-3b3e-4ab7-bdb7-a4e02ca469ef -->

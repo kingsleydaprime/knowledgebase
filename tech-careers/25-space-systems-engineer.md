@@ -5,7 +5,7 @@ id: 8eef94e7-ec8d-4dd7-99cd-b95ea4207af6
 
 # Space Systems Engineer
 
-Your phone's map, tomorrow's weather forecast and satellite internet all depend on machines in orbit. Who builds them and keeps them working?
+**A space systems engineer designs, builds and operates the machines we send into space (satellites, launch vehicles, spacecraft) and the systems on the ground that talk to them.**
 
 ## Before you start
 <!-- bite: e9f439c5-2f3d-4e4a-bccc-c812e1a1ecdb -->
@@ -23,7 +23,7 @@ After this lesson you will be able to:
 ## What a space systems engineer is
 <!-- bite: c7d04bc9-e07e-47dc-a038-43461884b0ad -->
 
-**A space systems engineer designs, builds and operates the machines we send into space (satellites, launch vehicles, spacecraft) and the systems on the ground that talk to them.** Most space jobs today aren't about astronauts. They're about **satellites**: for communications, navigation (GPS), weather, and **Earth observation**, taking pictures of the ground to map farms, floods, cities and forests.
+Your phone's map, tomorrow's weather forecast and satellite internet all depend on machines in orbit. Who builds them and keeps them working? Most space jobs today aren't about astronauts. They're about **satellites**: for communications, navigation (GPS), weather, and **Earth observation**, taking pictures of the ground to map farms, floods, cities and forests.
 
 The work splits like this:
 

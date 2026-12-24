@@ -4,7 +4,7 @@ id: 65b5e02a-fe7c-4bee-b495-7562e7f30dbb
 
 # Systems Engineer
 
-A power plant, a telecoms network, an airport: thousands of parts built by different teams. Who makes sure they all work together?
+**A systems engineer designs and manages a whole complex system, a power plant, a telecoms network, an aircraft, a factory, a big software platform, so that all its parts, built by different teams, work together and do what the users actually need.**
 
 ## Before you start
 <!-- bite: 430ff7f7-e133-4544-b391-77a60ca8dbb8 -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What a systems engineer is
 <!-- bite: 47dc8807-98cf-42e8-bb36-7017a2d58f6c -->
 
-**A systems engineer designs and manages a whole complex system, a power plant, a telecoms network, an aircraft, a factory, a big software platform, so that all its parts, built by different teams, work together and do what the users actually need.**
+A power plant, a telecoms network, an airport: thousands of parts built by different teams. Who makes sure they all work together?
 
 Specialists go deep on one part. The systems engineer goes wide: they own the **requirements** (what the whole must do), the **interfaces** (how the parts connect), the **trade-offs** (which option is best overall), and the **testing** (does the finished whole meet the need?). That's why systems engineers call themselves the "engineer of engineers": the other engineers build the parts, and the systems engineer makes their work fit together.
 

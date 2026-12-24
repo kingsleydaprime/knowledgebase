@@ -4,7 +4,7 @@ id: ead69028-6ece-4a7c-904a-9a3aecfb4e20
 
 # Break-Even Analysis 2: Worked Examples and Operating Leverage
 
-Exam costs never arrive sorted — so how do you find break-even from a raw list? Operating leverage is how much a firm's profit swings when its sales change, and this lesson works it out alongside break-even problems.
+**Operating leverage is how much a firm's profit swings when its sales change.**
 
 ## Before you start
 <!-- bite: ebfa755c-5f97-4420-aecc-d1f30b2771cd -->
@@ -17,10 +17,10 @@ After this lesson you will be able to:
 2. find the break-even quantity between two options with different fixed and variable costs;
 3. calculate the degree of operating leverage and explain what it says about risk.
 
-## What this lesson does
+## What a raw cost list needs first
 <!-- bite: 30374ba1-0041-4b8b-9a15-baa46db88ed5 -->
 
-Lesson 26 gave the formulas. Exam questions rarely hand you "contribution = 40" on a plate, though. They give you a list of costs and you have to sort them into fixed and variable first. That sorting is where marks are lost, so we take one exercise slowly.
+Exam costs never arrive sorted, so how do you find break-even from a raw list? Lesson 26 gave the formulas. Exam questions rarely hand you "contribution = 40" on a plate, though. They give you a list of costs and you have to sort them into fixed and variable first. That sorting is where marks are lost, so we take one exercise slowly.
 
 ## Think of it like this
 <!-- bite: 8f478b9d-6cc0-40da-9116-8982828662b0 -->

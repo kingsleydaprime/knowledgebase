@@ -4,7 +4,7 @@ id: 60a864b5-4539-4f46-b20c-1ffe964d8758
 
 # Nyquist 3: Sketching Polar and Nyquist Plots
 
-[[control-theory/49-nyquist-1|Lesson 49]] counted wraps on computer-drawn curves. With a pencil and five exact points, can you sketch the curve yourself — and trust the count?
+**A polar plot can be sketched by hand from a handful of exact points.**
 
 ## Before you start
 <!-- bite: 1664b466-a99e-461a-8ae5-ac28150c4e9f -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What sketching a polar plot is
 <!-- bite: 95a7fc89-4cd4-4698-bad9-ca0a6268b298 -->
 
-Lesson Nyquist 1 used computer-drawn plots. In an exam, and often in design, you sketch them. Here's a short procedure: you only need a handful of exact points, and the rest follows from the shape.
+With a pencil and five exact points, can you sketch the curve yourself and trust the count? [[control-theory/49-nyquist-1|Lesson 49]] used computer-drawn plots. In an exam, and often in design, you sketch them. Here's a short procedure: work out the few points that matter, and the rest follows from the shape.
 
 Two words first. A **polar plot** is the curve of $G(j\omega)H(j\omega)$ for $\omega$ from 0 to $\infty$. The **Nyquist plot** is the full curve for $\omega$ from $-\infty$ to $\infty$: the polar plot plus its mirror image in the real axis, plus any closing arcs.
 

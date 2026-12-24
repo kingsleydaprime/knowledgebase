@@ -4,7 +4,7 @@ id: cadce37d-e138-480c-8afc-f41c268b5cb5
 
 # Sensitivity Analysis
 
-Sensitivity analysis asks: if one estimate turns out different, does my decision change?
+**Sensitivity analysis checks whether your decision would change if one of your estimates turned out different.**
 
 ## Before you start
 <!-- bite: 1ed0a280-72e0-4bb5-ad41-5d81bb3dc1f0 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What sensitivity analysis is
 <!-- bite: 16926caf-0439-42aa-a7b0-2ccfab1f6b22 -->
 
-Every estimate in a project (cost, sales, life, interest rate) can be wrong. **Sensitivity analysis** asks: if one estimate turns out different, does my decision change? It is the simplest way to test risk (lesson 22) without needing probabilities.
+What if one of your numbers is wrong? Every estimate in a project (cost, sales, life, interest rate) can be wrong. Sensitivity analysis changes one estimate at a time and looks at the decision again. It is the simplest way to test risk (lesson 22) without needing probabilities.
 
 Think of planning a trip to Lagos on ₦50,000. What if fuel costs 20% more? What if the bus fare doubles? If the trip still works under either, your plan is safe. If a 10% rise in fuel ruins it, you know fuel is the number to watch. That's sensitivity analysis.
 

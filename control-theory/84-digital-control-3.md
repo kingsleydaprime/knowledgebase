@@ -4,7 +4,7 @@ id: 6496423e-cfac-459b-913d-9faef2cf17a9
 
 # Digital Control 3: Discretising and Implementing a Controller
 
-[[control-theory/82-digital-control-1|Lesson 82]] priced sampling but did not convert a design — how do you turn a continuous controller into code that stays stable?
+**Discretising a controller is turning its continuous design into a formula a computer can run once per sample.**
 
 ## Before you start
 <!-- bite: f5e5f644-2e65-44a3-ae92-8ccabba4e4d7 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What discretising a controller is
 <!-- bite: 4ad2c75a-53ac-4000-8472-c7009ceb7d83 -->
 
-You designed $C(s)$ in continuous time. The processor needs $C(z)$, and then a line of code. There are several ways to swap $s$ for something in $z$, and they're not equally safe. After that comes the code itself, and the list of things that go wrong on real hardware, in roughly the order you'll meet them.
+How do you turn a continuous controller into code that stays stable? You designed $C(s)$ in continuous time. The processor needs $C(z)$, and then a line of code. There are several ways to swap $s$ for something in $z$, and they're not equally safe. After that comes the code itself, and the list of things that go wrong on real hardware, in roughly the order you'll meet them.
 
 ## Think of it like this
 <!-- bite: 2fbc2607-8878-49ee-850c-96706c499a54 -->

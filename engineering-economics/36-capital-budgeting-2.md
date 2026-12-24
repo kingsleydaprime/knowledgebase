@@ -4,7 +4,7 @@ id: a9878fa0-2f13-4e2f-abf0-c43df5ed8318
 
 # Capital Budgeting 2: Project Analysis and Its Objective
 
-A dam can pass its financial test and still be a bad project — which questions catch that? Project analysis studies a proposed project from five sides (market, technical, financial, economic and ecological) to decide whether it is worth doing.
+**Project analysis studies a proposed project from five sides (market, technical, financial, economic and ecological) to decide whether it is worth doing.**
 
 ## Before you start
 <!-- bite: 8056aa59-a250-44d6-ac3e-0c78b74217c2 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What project analysis is
 <!-- bite: ecf45076-7dd1-4165-bbf2-eccf5f0626cf -->
 
-Remember phase 2 of capital budgeting, analysis? It's the detailed study of whether a project will work. It looks at the project from five sides, called facets, because a project can fail in five different ways. Nobody wants the product (market). The machine doesn't work here (technical). It loses money (financial). It hurts society (economic). It poisons the river (ecological).
+A dam can pass its financial test and still be a bad project. Which questions catch that? Remember phase 2 of capital budgeting, analysis? That's where these questions are asked. The five sides are called facets, and there are five because a project can fail in five different ways. Nobody wants the product (market). The machine doesn't work here (technical). It loses money (financial). It hurts society (economic). It poisons the river (ecological).
 
 ## Think of it like this
 <!-- bite: 504eecbf-b612-4c76-905a-2b4457e3ed5b -->

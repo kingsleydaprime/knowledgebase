@@ -4,7 +4,7 @@ id: 2831bc93-97f7-4240-af2a-f85224686dcd
 
 # State Space 2: Solution, Eigenvalues and Conversions
 
-[[control-theory/56-state-space-1|Lesson 56]] wrote a system as matrices — but how do you actually solve those equations, and where do the poles you already know hide inside $A$?
+**The eigenvalues of the matrix $A$ are the poles of the system.**
 
 ## Before you start
 <!-- bite: 2d26ce12-7745-459e-804b-eab58f5bd417 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What solving the state equation is
 <!-- bite: 98bcdf5e-0931-45d7-8e07-3a1f267c79e2 -->
 
-[[control-theory/56-state-space-1|Lesson 56]] wrote the suspension as matrices. Now we solve those equations, and find the bridge back to everything in [[control-theory/03-modelling-1|lesson 03]] to [[control-theory/55-inverse-nyquist-plots-2|lesson 55]]: the eigenvalues of $A$ are the poles. Once that's clear, every classical idea (stability, damping, dominant poles) carries straight over to matrices.
+[[control-theory/56-state-space-1|Lesson 56]] wrote the suspension as matrices. How do you actually solve those equations, and where do the poles you already know hide? Solving them gives the bridge back to everything in [[control-theory/03-modelling-1|lesson 03]] to [[control-theory/55-inverse-nyquist-plots-2|lesson 55]]: the poles are sitting inside $A$. Once that's clear, every classical idea (stability, damping, dominant poles) carries straight over to matrices.
 
 ## Think of it like this
 <!-- bite: 88178609-96df-4764-b8dd-2aec8430fad3 -->

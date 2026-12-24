@@ -4,7 +4,7 @@ id: 4b9f4b4d-2efe-4f1a-9178-2824d25498fb
 
 # Adobe Graphics Packages
 
-A logo, a report figure and a workshop drawing arrive as files. Which tool makes each — and which format carries it?
+**Adobe graphics packages are a family of programs from Adobe for making and preparing pictures and pages.**
 
 ## Before you start
 <!-- bite: 5e93793f-0f64-4168-987e-07ef2b291005 -->
@@ -20,7 +20,7 @@ You already know the two ways graphics can be stored. The curves of lessons 19�
 ## What Adobe graphics packages are
 <!-- bite: 0c1613fa-7b0a-45d1-8710-6b5cbe3eed94 -->
 
-"Adobe graphics packages" are a family of programs from Adobe for making and preparing pictures and pages: **Photoshop** for raster images (photos and painted artwork, pixel by pixel), **Illustrator** for vector drawing (logos, diagrams and line art built from paths), **InDesign** for laying out pages (reports, manuals, books from text and pictures), and **Acrobat** for reading and producing **PDF**, the interchange format everything else exports to. Engineering graphics uses all four roles: a diagram drawn as vectors, a photograph of the prototype, both laid out in a report, and the finished report sent as PDF.
+A logo, a report figure and a workshop drawing arrive as files. Which tool makes each, and which format carries it? Four programs matter here: **Photoshop** for raster images (photos and painted artwork, pixel by pixel), **Illustrator** for vector drawing (logos, diagrams and line art built from paths), **InDesign** for laying out pages (reports, manuals, books from text and pictures), and **Acrobat** for reading and producing **PDF**, the interchange format everything else exports to. Engineering graphics uses all four roles: a diagram drawn as vectors, a photograph of the prototype, both laid out in a report, and the finished report sent as PDF.
 
 That division — raster editor, vector editor, layout, interchange — is the whole lesson. The products change names and versions; the file-format consequences (size, scaling, editability) do not.
 
