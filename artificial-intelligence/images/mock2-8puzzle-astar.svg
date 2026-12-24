@@ -1,6 +1,6 @@
 <svg role="img" width="270pt" height="699pt"
  viewBox="0.00 0.00 270.00 699.00" xmlns="http://www.w3.org/2000/svg">
-<title>The A star search tree for Mock 2, using Manhattan distance: from 2 3 blank, 1 5 6, 4 7 8, the six-move solution path is shaded yellow and joined by orange arrows; every node on it has f equal to 6, and each node shows g, h and f</title>
+<title>The A star search tree for Mock 6, using Manhattan distance: from 2 3 blank, 1 5 6, 4 7 8, the six-move solution path is shaded yellow and joined by orange arrows; every node on it has f equal to 6, and each node shows g, h and f</title>
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 684.15)">
 <polygon fill="white" stroke="none" points="-14.4,14.4 -14.4,-684.15 255.65,-684.15 255.65,14.4 -14.4,14.4"/>
 <g id="node1" class="node">

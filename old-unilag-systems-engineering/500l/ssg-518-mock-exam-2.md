@@ -1,395 +1,574 @@
 ---
-id: a896b673-34cc-4434-9e07-c135790ba649
+id: 5a70cd29-756e-4cdc-8809-2e49dbff6700
 kind: exam
 minutes: 120
-choose: 4
+choose: 3
 ---
 
-# SSG 518 Mock Exam 2
+# SSG 518 Mock Exam 2: The 2019/2020 SSG 503 Paper
 
-A full practice paper in the format of the real SSG 518 (Artificial Intelligence II) exam, with new questions on the same topics: pattern recognition, classifiers and how to measure them, state-space search, heuristic search, information theory, and game playing. Sit it like the real thing: closed book, on paper, with a calculator, in one go.
+This is the real 2019/2020 first-semester SSG 503 (Artificial Intelligence) exam, set out as a timed paper. SSG 503 covered the same topics as SSG 518 does now. Take it after Mock 1. Sit it closed book, on paper, with a calculator, in one go.
 
-**Instructions:** answer any **four** questions. Each question carries 15 marks, so the paper is out of 60. Time allowed: **2 hours**, about 30 minutes a question. Draw neat diagrams where a question asks for one. Where a question asks for a number, give it to at least 3 significant figures. The worked answers and marking scheme open after you submit; mark your own long answers against them honestly.
+**Instructions:** answer any **three** questions. Each question carries 20 marks, so the paper is out of 60 marks. Time allowed: **2 hours**, about 40 minutes a question. Worked answers open after you submit; mark your answers against them honestly, step by step.
 
 ## Question 1
 
-A cassava processor wants to sort tubers into two varieties, X and Y, using two features scored from 1 to 10: starch content and bitterness. Six labelled tubers are measured.
+### (i) Three definitions
+<!-- q: open id="2aa3d817" marks="3" -->
 
-| Tuber | Variety | Starch | Bitterness |
-|---|---|---|---|
-| 1 | X | 2 | 7 |
-| 2 | X | 3 | 8 |
-| 3 | X | 4 | 9 |
-| 4 | Y | 7 | 2 |
-| 5 | Y | 8 | 3 |
-| 6 | Y | 9 | 1 |
-
-### (a) The phases of a pattern-recognition system
-<!-- q: open id="6a1f0c3e" marks="6" -->
-
-Explain the difference between classification and clustering, and describe the four phases a pattern-recognition system goes through, using this cassava problem as your example. (6 marks)
+Define the following: (a) Pattern recognition. (b) Data. (c) Information. (3 marks)
 
 <details><summary>Solution</summary>
 
-**Classification versus clustering (2 marks).** Classification puts items into known, labelled categories, learned from labelled examples (supervised): here, variety X or Y. Clustering groups items by similarity with no labels (unsupervised): if the processor had no labels, it could still find two natural groups of tubers.
+- **Pattern recognition (1 mark)** is finding similarities, trends and regularities in data, and using them to put each item in a class or group. Example: a phone that knows your face.
+- **Data (1 mark)** is raw facts and figures collected by observing or measuring. Example: "Mango 17: sweetness 8, firmness 3."
+- **Information (1 mark)** is data that has been processed and organised so that it means something and can help you decide. Example: "Mango 17 is ripe, so sell it today."
 
-**The four phases (1 mark each):**
-
-1. **Preprocessing**: clean and prepare the data: measure every tuber the same way, remove damaged ones, put both features on the same 1–10 scale.
-2. **Training**: fit the model to labelled examples: here, compute each variety's mean starch and bitterness.
-3. **Testing**: measure performance on tubers the model hasn't seen, to check it generalises.
-4. **Deployment**: use it on the processing line to sort new tubers, and keep collecting labelled ones to retrain.
-
-**Revise:** [[machine-learning/06-classical-ml/32-pattern-recognition-1|Pattern Recognition 1]], [[machine-learning/06-classical-ml/33-pattern-recognition-2|Pattern Recognition 2]].
+**Revise:** [[machine-learning/06-classical-ml/32-pattern-recognition-1|Pattern Recognition 1]].
 
 </details>
 
-### (b) Distance to variety X
-<!-- q: exact id="b72e19d4" marks="3" answer="3.605551" sigfigs="3" -->
+### (ii) The steps of a pattern recognition system
+<!-- q: open id="ab091085" marks="5" -->
 
-A nearest-mean (minimum-distance) classifier is trained on the six tubers. A new tuber scores starch 5, bitterness 5. What is its Euclidean distance from the mean of variety X? (3 marks)
+With the aid of a diagram, discuss the various steps involved in a pattern recognition system. (5 marks)
 
 <details><summary>Solution</summary>
 
-Variety X's mean is $((2 + 3 + 4)/3, (7 + 8 + 9)/3) = (3, 8)$. Distance from (5, 5): $\sqrt{(5 - 3)^2 + (5 - 8)^2} = \sqrt{4 + 9} = \sqrt{13} = 3.61$.
+![The steps in pattern recognition: data collection, feature choice, model choice, training the classifier, then evaluating the classifier, after which the process terminates.](../../artificial-intelligence/images/qb-pr-steps.svg)
+
+One mark for each step, drawn and explained:
+
+1. **Data collection (1 mark).** Gather the data used to train and test the system, such as photos of ripe and unripe mangoes.
+2. **Feature choice (1 mark).** Pick the measurements that help tell the classes apart, such as colour and firmness.
+3. **Model choice (1 mark).** Pick a model that suits the data: statistical, structural or neural network.
+4. **Training the classifier (1 mark).** Show the model examples whose classes are known, so that it learns the pattern.
+5. **Evaluation (1 mark).** Test it on examples it has never seen. If it does badly, go back for better data, features or another model.
+
+**What to check in your diagram:** five labelled boxes, in this order, joined by arrows.
+
+**Revise:** [[machine-learning/06-classical-ml/32-pattern-recognition-1|Pattern Recognition 1]].
 
 </details>
 
-### (c) Distance to variety Y
-<!-- q: exact id="0d4c8a57" marks="3" answer="4.242641" sigfigs="3" -->
+### (iii) Areas of pattern recognition
+<!-- q: open id="aafe08cc" marks="4" -->
 
-What is the new tuber's Euclidean distance from the mean of variety Y? (3 marks)
+Discuss at least four different areas of pattern recognition. (4 marks)
 
 <details><summary>Solution</summary>
 
-Variety Y's mean is $((7 + 8 + 9)/3, (2 + 3 + 1)/3) = (8, 2)$. Distance from (5, 5): $\sqrt{(5 - 8)^2 + (5 - 2)^2} = \sqrt{9 + 9} = \sqrt{18} = 4.24$.
+"Areas" here means the places it is used. For each one, say what goes in and what comes out.
+
+1. **Reading characters (1 mark).** A scanned page goes in, and typed letters come out. Banks use it to read cheques.
+2. **Recognising people (1 mark).** A fingerprint or a face goes in, and a name comes out. Phones and BVN registration use it.
+3. **Recognising speech (1 mark).** The sound of a voice goes in, and words come out. Voice typing uses it.
+4. **Medical diagnosis (1 mark).** An X-ray goes in, and "healthy" or "shows a tumour" comes out for a doctor to check.
+
+Any other four real uses earn the marks too, such as spotting plant disease from photos of leaves, catching spam or finding card fraud.
+
+**Revise:** [[machine-learning/06-classical-ml/32-pattern-recognition-1|Pattern Recognition 1]].
 
 </details>
 
-### (d) The verdict and a weakness
-<!-- q: open id="e35b9f21" marks="3" -->
+### (iv) The models used in pattern recognition
+<!-- q: open id="e4e84570" marks="8" -->
 
-Which variety does the classifier assign the new tuber to? Give one situation in which a nearest-mean classifier would classify badly. (3 marks)
+Discuss the various models used in pattern recognition, stating their advantages and disadvantages. (8 marks)
 
 <details><summary>Solution</summary>
 
-**Variety X (1 mark)**: 3.61 is less than 4.24, so the X mean is nearer.
+There are three main kinds. For each, give what it is, one advantage and one disadvantage.
 
-**A weakness (2 marks):** the classifier keeps only one mean per class, so it assumes each class is a single round blob. If a class has two separate clumps (say, variety Y grown in two very different soils), its mean can fall in the empty space between them, near the other class's points, and new tubers get misclassified. KNN or a Parzen window, which look at the actual nearby points, handle that.
+**Statistical models (2 marks).** They describe each class with numbers and probabilities. A new item goes to the class it most probably came from. Examples: naive Bayes and Gaussian models.
 
-**Revise:** [[machine-learning/06-classical-ml/33-pattern-recognition-2|Pattern Recognition 2]].
+- **Advantage:** they give the best possible results when the spread of the data is known.
+- **Disadvantage:** they do badly when the spread you assumed is wrong.
+
+**Structural (syntactic) models (2 marks).** They describe a pattern by its parts and how the parts join, like grammar rules. The letter A is two slanted strokes that meet at the top, with a flat stroke across.
+
+- **Advantage:** they can describe how parts are related, which a list of numbers can't do.
+- **Disadvantage:** the rules are hard to write, and checking them takes a lot of computing.
+
+**Neural network models (2 marks).** They copy the way brain cells are joined, and learn the pattern from many labelled examples.
+
+- **Advantage:** high accuracy, even on noisy data such as photos and speech.
+- **Disadvantage:** they need a lot of data and computing power, and it is hard to say why they gave an answer.
+
+**Choosing between them (2 marks).** Start with a statistical model for a few measured features, such as the sweetness and firmness of a mango. Use a structural model when the pattern has clear parts, such as a circuit diagram. Use a neural network when there is plenty of messy data, such as photos of faces.
+
+Some books add a fourth kind, **template matching**: lay the new item over a stored picture of each class and pick the closest. It is simple, but it fails when the item is turned or resized.
+
+**Revise:** [[machine-learning/06-classical-ml/33-pattern-recognition-2|Pattern Recognition 2]], [[machine-learning/06-classical-ml/34-pattern-recognition-3|Pattern Recognition 3]].
 
 </details>
 
 ## Question 2
 
-Parts (b) and (c) use this confusion matrix, from a classifier tested on 100 cases: 45 true positives, 15 false negatives, 10 false positives and 30 true negatives. Parts (d) and (e) use a second classifier that outputs probabilities; on five test cases its errors (the gap between its probability and the true answer) are 0.2, 0.5, 0.1, 0.4 and 0.3.
+### (i) Entropy
+<!-- q: open id="5b480c64" marks="2" -->
 
-### (a) Overfitting and honest testing
-<!-- q: open id="4f8a2c6d" marks="5" -->
-
-A student reports that a multilayer perceptron scored a kappa of 0.93 using the "Use Training Set" test option in Weka, and concludes it's the best classifier. Explain what overfitting is, why this result doesn't support the student's conclusion, and how 10-fold cross-validation gives a more honest estimate. (5 marks)
+What is entropy as applied to information theory? (2 marks)
 
 <details><summary>Solution</summary>
 
-1. **Overfitting (1 mark):** a model learns its training examples, noise included, so well that it does badly on new data. It has memorised instead of learning the pattern.
-2. **Why the result proves little (2 marks):** "Use Training Set" tests the model on the same data it trained on, so it measures memory, not prediction. A multilayer perceptron has enough weights to memorise a dataset, so a high training-set kappa is exactly what overfitting looks like; in the course's breast-feeding study, an MLP with training-set kappa 0.91 fell to 0.045 under cross-validation.
-3. **10-fold cross-validation (2 marks):** split the data into 10 parts; train on 9 and test on the held-out part; repeat so every part is tested once; average the 10 scores. Every case is predicted by a model that never saw it, so the score estimates performance on new data. The student should compare classifiers on their cross-validated scores.
+**Entropy is the average amount of uncertainty in a random variable, measured in bits (1 mark).** It tells you how surprised you should expect to be by the result.
 
-**Revise:** [[machine-learning/06-classical-ml/37-parametric-and-non-parametric-classifiers-3|Parametric and Non-Parametric Classifiers 3]] and [[machine-learning/06-classical-ml/38-parametric-and-non-parametric-classifiers-4|Parametric and Non-Parametric Classifiers 4]].
+$$H(X) = -\sum p(x) \log_2 p(x)$$
+
+Here $p(x)$ is the probability of each result, and the sum goes over every result. A fair coin has an entropy of 1 bit. A coin with two heads has an entropy of 0, because there is nothing to be unsure about **(1 mark)**.
+
+**Revise:** [[information-theory/01-what-information-is|What Information Is]].
 
 </details>
 
-### (b) Chance agreement
-<!-- q: exact id="91c7e0b2" marks="2" answer="0.51" accept="51%|51/100" -->
+### (ii) Entropy from a joint table
+<!-- q: open id="92b5fd00" marks="15" -->
 
-For the confusion matrix above, what is $p_e$, the agreement expected by chance, used in Cohen's kappa? (2 marks)
+Find the entropy of the following. (15 marks)
+
+| X | Y | P(X, Y) |
+| --- | --- | --- |
+| \* | \* | 1/8 |
+| 1 | a | 1/16 |
+| 0 | b | 1/8 |
+| 1 | c | 1/2 |
+| 0 | d | 1/16 |
+| 0 | a | 1/4 |
+| 1 | b | 1/8 |
+| 0 | c | 1/4 |
+| 1 | d | 1/2 |
+
+*The paper doesn't say which entropy it wants, so find $H(X, Y)$, $H(X)$ and $H(Y)$, then the conditional entropies and the mutual information. Check the table before you start.*
 
 <details><summary>Solution</summary>
 
-60 cases are really positive ($45 + 15$) and the classifier said "positive" 55 times ($45 + 10$); 40 are really negative and it said "negative" 45 times. So $p_e = (60 \times 55 + 40 \times 45) / 100^2 = (3{,}300 + 1{,}800) / 10{,}000 = 0.51$.
+**Step 1: check the table (2 marks).** Probabilities must add up to 1. Write them all in sixteenths:
+
+$$\begin{aligned}
+\text{total} &= \sum P(X, Y) &&\text{put the values in, in sixteenths} \\
+\text{total} &= \frac{2 + 1 + 2 + 8 + 1 + 4 + 2 + 4 + 8}{16} &&\text{add} \\
+\text{total} &= \frac{32}{16} &&\text{divide} \\
+\text{total} &= 2
+\end{aligned}$$
+
+The table adds up to 2, so it is not a proper set of probabilities. Say so in your answer, then fix it: divide every entry by 2.
+
+**Step 2: the joint entropy (4 marks).** The formula is $H(X, Y) = -\sum p \log_2 p$. Work out $-p \log_2 p$ for each row, using the halved $p$:
+
+| X | Y | Printed | Halved, $p$ | $-p \log_2 p$ |
+| --- | --- | --- | --- | --- |
+| \* | \* | 1/8 | 1/16 | 0.25000 |
+| 1 | a | 1/16 | 1/32 | 0.15625 |
+| 0 | b | 1/8 | 1/16 | 0.25000 |
+| 1 | c | 1/2 | 1/4 | 0.50000 |
+| 0 | d | 1/16 | 1/32 | 0.15625 |
+| 0 | a | 1/4 | 1/8 | 0.37500 |
+| 1 | b | 1/8 | 1/16 | 0.25000 |
+| 0 | c | 1/4 | 1/8 | 0.37500 |
+| 1 | d | 1/2 | 1/4 | 0.50000 |
+
+Add the last column: $H(X, Y) = 2.8125$ bits.
+
+**Step 3: the entropy of X (3 marks).** Add the halved probabilities for each value of $X$, then use $H(X) = -\sum p \log_2 p$ again.
+
+| Value | $p$ | $-p \log_2 p$ |
+| --- | --- | --- |
+| $X$ = \* | 1/16 | 0.2500 |
+| $X$ = 1 | 19/32 | 0.4465 |
+| $X$ = 0 | 11/32 | 0.5296 |
+
+Add the last column: $H(X) \approx 1.2261$ bits.
+
+**Step 4: the entropy of Y (3 marks).** Do the same for each value of $Y$.
+
+| Value | $p$ | $-p \log_2 p$ |
+| --- | --- | --- |
+| $Y$ = \* | 1/16 | 0.2500 |
+| $Y$ = a | 5/32 | 0.4184 |
+| $Y$ = b | 1/8 | 0.3750 |
+| $Y$ = c | 3/8 | 0.5306 |
+| $Y$ = d | 9/32 | 0.5147 |
+
+Add the last column: $H(Y) \approx 2.0888$ bits. (The rounded terms add to 2.0887. Keep more decimal places on your calculator until the end.)
+
+**Step 5: the conditional entropies (2 marks).** $H(Y \mid X)$ is what is left to learn about $Y$ once you know $X$:
+
+$$\begin{aligned}
+H(Y \mid X) &= H(X, Y) - H(X) &&\text{put the values in} \\
+H(Y \mid X) &= 2.8125 - 1.2261 &&\text{subtract} \\
+H(Y \mid X) &= 1.5864 \text{ bits}
+\end{aligned}$$
+
+$$\begin{aligned}
+H(X \mid Y) &= H(X, Y) - H(Y) &&\text{put the values in} \\
+H(X \mid Y) &= 2.8125 - 2.0888 &&\text{subtract} \\
+H(X \mid Y) &= 0.7237 \text{ bits}
+\end{aligned}$$
+
+**Step 6: the mutual information (1 mark).** This is how much one variable tells you about the other:
+
+$$\begin{aligned}
+I(X; Y) &= H(X) + H(Y) - H(X, Y) &&\text{put the values in} \\
+I(X; Y) &= 1.2261 + 2.0888 - 2.8125 &&\text{add the first two} \\
+I(X; Y) &= 3.3149 - 2.8125 &&\text{subtract} \\
+I(X; Y) &= 0.5024 \text{ bits}
+\end{aligned}$$
+
+**Check:** no answer is negative, and $I(X; Y)$ is smaller than both $H(X)$ and $H(Y)$, as it must be. If you skip Step 1, you get answers that break these rules.
+
+**Revise:** [[information-theory/02-entropy-joint-conditional-and-mutual|Entropy, Joint, Conditional and Mutual Information]].
 
 </details>
 
-### (c) Kappa
-<!-- q: exact id="2be56f8a" marks="3" answer="0.489796" sigfigs="2" -->
+### (iii) Self-organising systems
+<!-- q: open id="fcb0786a" marks="3" -->
 
-For the confusion matrix above, what is Cohen's kappa? (3 marks)
-
-<details><summary>Solution</summary>
-
-Observed agreement $p_o = (45 + 30) / 100 = 0.75$. So $\kappa = (p_o - p_e)/(1 - p_e) = (0.75 - 0.51)/(1 - 0.51) = 0.24 / 0.49 = 0.490$: **moderate** agreement (0.40–0.59), even though the accuracy is 75%, because 51% agreement would be expected by luck alone.
-
-</details>
-
-### (d) Mean absolute error
-<!-- q: exact id="c4093e1f" marks="2" answer="0.3" -->
-
-What is the second classifier's MAE? (2 marks)
+Give three examples of self-organising systems and explain why each can be said to be a self-organising system. (3 marks)
 
 <details><summary>Solution</summary>
 
-$(0.2 + 0.5 + 0.1 + 0.4 + 0.3) / 5 = 1.5 / 5 = 0.3$.
+A system is self-organising when order appears by itself: each part follows simple rules about its neighbours, and nobody is in charge.
 
-</details>
+1. **A flock of birds (1 mark).** Each bird only stays close to its neighbours without hitting them. The whole flock still moves as one shape, with no leader giving orders.
+2. **An ant colony (1 mark).** Each ant follows the smell left by other ants. Short paths to food get more smell, so the colony finds the short path, though no ant planned it.
+3. **A self-organising map (1 mark).** The units of this neural network compete for each input. Similar inputs end up next to each other, though nobody told the network the classes.
 
-### (e) Root mean square error
-<!-- q: exact id="7e52ad90" marks="3" answer="0.331662" sigfigs="3" -->
-
-What is the second classifier's RMSE? (3 marks)
-
-<details><summary>Solution</summary>
-
-Square the errors: 0.04, 0.25, 0.01, 0.16, 0.09. Their mean is $0.55 / 5 = 0.11$, so $\text{RMSE} = \sqrt{0.11} = 0.332$. It's larger than the MAE of 0.3 because squaring makes the 0.5 error count extra.
-
-**Revise:** [[machine-learning/06-classical-ml/38-parametric-and-non-parametric-classifiers-4|Parametric and Non-Parametric Classifiers 4]].
+**Revise:** [[machine-learning/11-other-architectures/04-self-organising-systems-1|Self-Organising Systems 1]].
 
 </details>
 
 ## Question 3
 
-### (a) Search terms
-<!-- q: open id="38d1b6e4" marks="5" -->
+### (i) Cryptarithmetic
+<!-- q: open id="3dd3602b" marks="2" -->
 
-Explain the following terms, with an example of each from route planning: frontier; explored set; branching factor; completeness; optimality. (5 marks)
+What is cryptarithmetic? (2 marks)
 
 <details><summary>Solution</summary>
 
-One mark each. Running example: driving from Lagos to Abuja.
+**Cryptarithmetic is a puzzle in which the digits of a sum are replaced by letters, and you must find the digit for each letter (1 mark).**
 
-1. **Frontier**: the nodes generated but not yet expanded, waiting their turn. *After expanding Lagos: Ibadan and Benin.*
-2. **Explored set**: the states already expanded, kept so they aren't expanded again (graph search). *Lagos, once it's been expanded.*
-3. **Branching factor $b$**: the largest number of successors any node has. *Ibadan has three neighbours, more than any other city, so $b = 3$.*
-4. **Completeness**: a method is complete if it always finds a solution when one exists. *BFS will find some route to Abuja; DFS without an explored set might drive in circles.*
-5. **Optimality**: a method is optimal if it finds the lowest-cost solution. *Uniform-cost search finds the 790 km route; BFS returns an 830 km one.*
+The rules **(1 mark)**: each letter stands for one digit from 0 to 9, different letters stand for different digits, no number starts with 0, and the sum must be correct.
 
-**Revise:** [[artificial-intelligence/02-uninformed-search/01-what-search-is|What Search Is]], [[artificial-intelligence/02-uninformed-search/02-measuring-a-search-method|Measuring a Search Method]].
+**Revise:** [[artificial-intelligence/05-constraint-satisfaction/02-cryptarithmetic-1|Cryptarithmetic 1]].
 
 </details>
 
-### (b) Bidirectional search
-<!-- q: exact id="a0f6d258" marks="3" answer="2728" accept="2,728" -->
+### (ii) `BASE + BALL = GAMES`
+<!-- q: open id="11c6bd1e" marks="8" -->
 
-A breadth-first search with branching factor $b = 4$ and the goal at depth $d = 10$ generates $4 + 4^2 + \dots + 4^{10} = 1{,}398{,}100$ nodes. Bidirectional search runs two breadth-first searches, each to depth 5. How many nodes do they generate together? (3 marks)
+Solve the following cryptarithmetic problem: (8 marks)
+
+```
+    B A S E
+  + B A L L
+  ---------
+  G A M E S
+```
 
 <details><summary>Solution</summary>
 
-Each half generates $4 + 16 + 64 + 256 + 1{,}024 = 1{,}364$, so together $2 \times 1{,}364 = 2{,}728$: over 500 times fewer. Halving the depth takes roughly the square root of $b^d$.
+**Step 1: write each column (2 marks).** Start from the right. The carries are $c_1$, $c_2$ and $c_3$, and each one is 0 or 1. `GAMES` is one digit longer than the numbers added, so its first letter is the last carry: **G = 1**.
 
-**Revise:** [[artificial-intelligence/02-uninformed-search/09-bidirectional-search|Bidirectional Search]].
+| Column | Equation |
+| --- | --- |
+| Units | $E + L = S + 10c_1$ |
+| Tens | $S + L + c_1 = E + 10c_2$ |
+| Hundreds | $2A + c_2 = M + 10c_3$ |
+| Thousands | $2B + c_3 = A + 10$ |
+
+**Step 2: find L (2 marks).** Add the units and tens equations, so that E and S cancel:
+
+$$\begin{aligned}
+E + 2L + S + c_1 &= S + E + 10c_1 + 10c_2 &&\text{subtract } E \text{ and } S \text{ from both sides} \\
+2L + c_1 &= 10c_1 + 10c_2 &&\text{subtract } c_1 \text{ from both sides} \\
+2L &= 9c_1 + 10c_2
+\end{aligned}$$
+
+$2L$ is even, so $9c_1$ must be even. That makes $c_1 = 0$, and then $2L = 10c_2$, so $L$ is 0 or 5. If $L = 0$, the units column says $E = S$, which is not allowed. So **L = 5** and $c_2 = 1$.
+
+**Step 3: find B, A and M (2 marks).** Now $2A + 1 = M + 10c_3$ and $A = 2B + c_3 - 10$. Try both values of $c_3$. The digits 1 and 5 are already used.
+
+If $c_3 = 0$, then $2A + 1$ is below 10, so A is at most 4:
+
+| B | A = 2B − 10 | M = 2A + 1 | Verdict |
+| --- | --- | --- | --- |
+| 6 | 2 | 5 | no, 5 is L |
+| **7** | **4** | **9** | **works** |
+| 8 | 6 | | no, A is over 4 |
+
+If $c_3 = 1$, then $2A + 1$ is 10 or more, so A is at least 5:
+
+| B | A = 2B − 9 | M = 2A − 9 | Verdict |
+| --- | --- | --- | --- |
+| 7 | 5 | | no, 5 is L |
+| 8 | 7 | 5 | no, 5 is L |
+| 9 | 9 | | no, A and B are the same |
+
+So **B = 7, A = 4 and M = 9**.
+
+**Step 4: find E and S (1 mark).** With $c_1 = 0$, the units column gives $S = E + 5$. The digits left are 0, 2, 3, 6 and 8. Only **E = 3 and S = 8** fits.
+
+**Step 5: check (1 mark).**
+
+```
+    7 4 8 3
+  + 7 4 5 5
+  ---------
+  1 4 9 3 8
+```
+
+The sum is correct and all seven letters have different digits: **B = 7, A = 4, S = 8, E = 3, L = 5, G = 1, M = 9**. No other choice worked, so this is the only answer.
+
+**Revise:** [[artificial-intelligence/05-constraint-satisfaction/03-cryptarithmetic-2|Cryptarithmetic 2]].
 
 </details>
 
-### (c) Uniform-cost, greedy and A\*
-<!-- q: open id="f1b47c39" marks="7" -->
+### (iii) Problem solving
+<!-- q: open id="92dc367e" marks="1" -->
 
-Evaluate uniform-cost search, greedy best-first search and A\* search for finding routes on a national road map. For each, state what it ranks the frontier by, whether it is complete and optimal, and the kind of situation where it is the best choice. (7 marks)
+Define problem solving. (1 mark)
 
 <details><summary>Solution</summary>
 
-**Uniform-cost search (2 marks).** Ranks by $g(n)$, the cost so far. Complete and optimal when every step cost is positive. But it has no sense of direction: it spreads out evenly by cost, expanding cheap cities in the wrong direction too. Best when step costs differ and there's no heuristic.
+**Problem solving is working out a series of actions that takes you from where you are to the goal you want (1 mark).** In AI, an agent finds the problem, describes it exactly, makes a plan and carries it out.
 
-**Greedy best-first search (2 marks).** Ranks by $h(n)$, the estimated distance to go, such as straight-line distance. Fast, often expanding very few nodes, but not optimal (it ignores the cost already paid, so it takes an expensive road that points the right way) and not complete without an explored set. Best when a quick, reasonable route matters more than the best one.
+**Revise:** [[artificial-intelligence/01-foundations/08-problem-solving-in-ai|Problem Solving in AI]].
 
-**A\* (2 marks).** Ranks by $f(n) = g(n) + h(n)$. Complete, and optimal when $h$ is admissible (tree search) or consistent (graph search); straight-line distance is both on road maps. With a good heuristic it expands far fewer nodes than uniform-cost search. Best for most route planning: it's what map apps build on.
+</details>
 
-**Overall evaluation (1 mark).** A\* gives the optimality of uniform-cost search with much of the speed of greedy search. Its weakness is memory, since it keeps every generated node, so on very large maps memory-bounded variants or a fast greedy answer may be used instead.
+### (iv) Measuring a problem-solving system
+<!-- q: open id="8c4b080f" marks="4" -->
 
-**Revise:** [[artificial-intelligence/03-heuristic-search/03-greedy-best-first-search|Greedy Best-First Search]], [[artificial-intelligence/03-heuristic-search/05-a-star-search-2|A\* Search 2]].
+How do you measure the performance of a problem-solving system? (4 marks)
+
+<details><summary>Solution</summary>
+
+Ask four questions:
+
+1. **Completeness (1 mark).** Does it always find a solution when there is one?
+2. **Optimality (1 mark).** Is the solution it finds the best one, with the lowest path cost?
+3. **Time complexity (1 mark).** How long does it take? Count the nodes it makes.
+4. **Space complexity (1 mark).** How much memory does it need? Count the most nodes it stores at once.
+
+**Revise:** [[artificial-intelligence/02-uninformed-search/02-measuring-a-search-method|Measuring a Search Method]].
+
+</details>
+
+### (v) A problem around you
+<!-- q: open id="e928604f" marks="5" -->
+
+Identify a problem around you and, using problem-solving skill, proffer a solution to such a problem. (5 marks)
+
+<details><summary>Solution</summary>
+
+Any real problem will do. The marks are for taking it through the steps. Here is one:
+
+1. **Identify the problem (1 mark).** I keep getting to my 8 am class late, because the road past the main gate is jammed.
+2. **Describe it exactly (2 marks).** The **state** is where I am. I **start** at the hostel, and the **goal** is the classroom. An **action** is walking to the next place, and the **cost** is the time it takes. By the main gate, it is 5 minutes and then 15 minutes in the jam. By the library, it is 8 minutes and then 7 minutes.
+3. **Make a plan (1 mark).** Compare the total cost of each route: $5 + 15 = 20$ minutes by the gate, and $8 + 7 = 15$ minutes by the library. The library route is 5 minutes shorter, though its first part is longer.
+4. **Carry it out and learn (1 mark).** Take the library route for a week and time it. If a path is closed or the times change, update the costs and plan again.
+
+**Revise:** [[artificial-intelligence/01-foundations/08-problem-solving-in-ai|Problem Solving in AI]].
 
 </details>
 
 ## Question 4
 
-Initial state, row by row: 2 3 _ / 1 5 6 / 4 7 8. Goal state: 1 2 3 / 4 5 6 / 7 8 _ (where _ is the blank).
+### (i) What a search technique is
+<!-- q: open id="22b09d33" marks="1" -->
 
-### (a) The length of the solution
-<!-- q: exact id="5c3e8b07" marks="2" answer="6" -->
-
-How many moves does the shortest solution take? (2 marks)
+What is a search technique? (1 mark)
 
 <details><summary>Solution</summary>
 
-**6 moves.** Move the blank left, left, down, down, right, right; or in tiles: 3 right, 2 right, 1 up, 4 up, 7 left, 8 left.
+**A search technique is a step-by-step way of looking through the possible states of a problem to find a path from the start to a goal (1 mark).** What makes one technique different from another is which state it looks at next.
+
+**Revise:** [[artificial-intelligence/02-uninformed-search/01-what-search-is|What Search Is]].
 
 </details>
 
-### (b) The A\* search tree
-<!-- q: sketch id="d8e40a12" marks="8" -->
+### (ii) Search methods under the two major techniques
+<!-- q: open id="a07b52dc" marks="12" -->
 
-Draw the A\* search tree from the initial state to the goal using the Manhattan-distance heuristic, showing $g$, $h$ and $f$ at every node. Never move the blank straight back to where it just was. (8 marks)
+With the aid of diagrams where applicable, discuss at least three search methods under each of the two major search techniques you know, stating their advantages and disadvantages. (12 marks)
 
 <details><summary>Solution</summary>
 
-**The method (1 mark).** $f(n) = g(n) + h(n)$, with $g$ the moves so far and $h$ the sum of each tile's rows plus columns from its goal square. The start has $h = 6$: tiles 2, 3, 1, 4, 7 and 8 are each one square from home.
+The two major techniques are **uninformed (blind) search**, which knows only the problem itself, and **informed (heuristic) search**, which also has an estimate $h$ of how far each state is from the goal. Each method earns 2 marks: 1 for how it works, and 1 for an advantage with a disadvantage.
 
-**The tree (5 marks).** Every node on the solution path has $f = 6$, because here the Manhattan distance happens to equal the true number of moves left. Each side branch has $f = 8$, so A\* never expands it.
+**Uninformed search**
 
-![The A star search tree for Mock 2, using Manhattan distance: from 2 3 blank, 1 5 6, 4 7 8, the six-move solution path is shaded yellow and joined by orange arrows; every node on it has f equal to 6, and each node shows g, h and f.](../../artificial-intelligence/images/mock2-8puzzle-astar.svg)
+![One tree searched three ways for the goal F. Breadth-first visits A, B, C, D, E, F. Depth-first visits A, B, D, E, C, F. Uniform-cost visits A, B, C, F, because the path to F costs 5 while D costs 6 and E costs 7](../../artificial-intelligence/images/ssg518-m2-blind-methods.svg)
 
-**What to check in your drawing:**
+1. **Breadth-first search (2 marks).** It visits every state at one level before going down to the next. *Advantage:* it always finds the goal with the fewest steps. *Disadvantage:* it stores whole levels, so it runs out of memory quickly.
+2. **Depth-first search (2 marks).** It follows one branch to the bottom, then backs up and tries the next. *Advantage:* it needs little memory. *Disadvantage:* it can go down an endless branch, and the first goal it finds may not be the best.
+3. **Uniform-cost search (2 marks).** It always visits the state that is cheapest to reach so far. *Advantage:* it finds the cheapest path. *Disadvantage:* it spreads out in every direction, so it can be slow.
 
-- The start node shows $g = 0$, $h = 6$, $f = 6$.
-- Every child generated is drawn with its $g$, $h$ and $f$: the ones on the path have $f = 6$, and the side branches (4 of them) have $f = 8$. Some nodes have only one child, because the blank may not move straight back.
-- Only the $f = 6$ nodes are expanded: 7 nodes expanded (including the goal), 10 generated.
-- The goal is reached at $g = 6$, $h = 0$, $f = 6$, and the solution path is marked (2 marks for the path and its length).
+**Informed search**
+
+![Three heuristic methods. Greedy best-first follows the smallest h through B and reaches the goal at cost 7. A star follows the smallest g plus h, turns to C and reaches the goal at cost 5. Hill climbing goes uphill from the start and stops on a small peak, below the highest one](../../artificial-intelligence/images/ssg518-m2-heuristic-methods.svg)
+
+4. **Greedy best-first search (2 marks).** It visits the state with the smallest $h$, the one that looks closest to the goal. *Advantage:* it is often fast. *Disadvantage:* it ignores the cost already paid, so its path may not be the cheapest. In the picture it pays 7 when 5 was possible.
+5. **A\* search (2 marks).** It visits the state with the smallest $f = g + h$, where $g$ is the cost paid so far. *Advantage:* it finds the cheapest path when $h$ is never more than the true cost. *Disadvantage:* it stores every state it has made, so it uses a lot of memory.
+6. **Hill climbing (2 marks).** From the current state, it moves to the best neighbour, and stops when no neighbour is better. *Advantage:* it stores only one state. *Disadvantage:* it can get stuck on a small peak (a local maximum), on flat ground (a plateau) or on a ridge.
+
+**Revise:** [[artificial-intelligence/02-uninformed-search/10-comparing-uninformed-search|Comparing Uninformed Search Methods]], [[artificial-intelligence/03-heuristic-search/04-a-star-search-1|A* Search 1]], [[artificial-intelligence/03-heuristic-search/07-hill-climbing-1|Hill Climbing 1]].
 
 </details>
 
-### (c) The Tower of Hanoi
-<!-- q: open id="61af2d95" marks="5" -->
+### (iii) Missionaries and cannibals
+<!-- q: open id="acddb692" marks="7" -->
 
-Three discs of different sizes sit on peg A, largest at the bottom. You may move one disc at a time, taking only the top disc of a peg, and never put a larger disc on a smaller one. Formulate this as a state-space search problem, say how many states the state space has, and give the shortest sequence of moves that puts all three discs on peg C. (5 marks)
+The Missionaries and Cannibals problem is a classic AI puzzle that can be defined as follows:
+
+*On one bank of a river are three missionaries and three cannibals. There is one boat available that can hold up to two people and that they would like to use to cross the river. If the cannibals ever outnumber the missionaries on either of the river's banks, the missionaries will get eaten.*
+
+How can the boat be used to safely carry all the missionaries and cannibals across the river? (7 marks)
 
 <details><summary>Solution</summary>
 
-**Formulation (2 marks).**
+**Set it up (2 marks).** Write a state as (missionaries on the start bank, cannibals on the start bank, side the boat is on). The start is (3, 3, start) and the goal is (0, 0, far). Each move takes 1 or 2 people across. On each bank, the missionaries must be none at all, or at least as many as the cannibals.
 
-1. **State**: which peg each disc is on, written (small, medium, large). The order of discs on a peg is forced by the size rule, so this is enough. **Initial state**: (A, A, A). **Goal**: (C, C, C).
-2. **Actions**: move the top disc of one peg to another peg whose top disc is larger, or which is empty.
-3. **Path cost**: 1 per move.
+**The crossings (4 marks).** It takes 11, and no shorter way exists. Take off a mark for each unsafe or missing crossing.
 
-**Size (1 mark):** each of 3 discs can be on any of 3 pegs, so $3^3 = 27$ states, all reachable.
+| Crossing | The boat carries | Start bank (M, C) | Far bank (M, C) |
+| --- | --- | --- | --- |
+| Start | | 3, 3 | 0, 0 |
+| 1 | 2 cannibals across | 3, 1 | 0, 2 |
+| 2 | 1 cannibal back | 3, 2 | 0, 1 |
+| 3 | 2 cannibals across | 3, 0 | 0, 3 |
+| 4 | 1 cannibal back | 3, 1 | 0, 2 |
+| 5 | 2 missionaries across | 1, 1 | 2, 2 |
+| 6 | 1 missionary and 1 cannibal back | 2, 2 | 1, 1 |
+| 7 | 2 missionaries across | 0, 2 | 3, 1 |
+| 8 | 1 cannibal back | 0, 3 | 3, 0 |
+| 9 | 2 cannibals across | 0, 1 | 3, 2 |
+| 10 | 1 cannibal back | 0, 2 | 3, 1 |
+| 11 | 2 cannibals across | 0, 0 | 3, 3 |
 
-**Solution (2 marks): 7 moves**, the fewest, found by breadth-first search:
+![The eleven crossings drawn one row at a time. Triangles are missionaries and circles are cannibals. The boat takes 2 cannibals over and brings 1 back twice, then 2 missionaries over and one of each back, then 2 missionaries over, and then ferries the cannibals](../../artificial-intelligence/images/ssg518-m2-crossings.svg)
 
-1. Small disc A → C.
-2. Medium disc A → B.
-3. Small disc C → B.
-4. Large disc A → C.
-5. Small disc B → A.
-6. Medium disc B → C.
-7. Small disc A → C.
+**The check (1 mark).** In every row, a bank with missionaries has at least as many missionaries as cannibals. The clever step is crossing 6: one of each goes back, so both banks stay balanced.
 
-**Revise:** [[artificial-intelligence/02-uninformed-search/12-water-jugs-and-tower-of-hanoi|Water Jugs and the Tower of Hanoi]], [[artificial-intelligence/01-foundations/08-problem-solving-in-ai|Problem Solving in AI]], [[artificial-intelligence/02-uninformed-search/11-river-crossing-puzzles|River-Crossing Puzzles]].
+**Revise:** [[artificial-intelligence/02-uninformed-search/11-river-crossing-puzzles|River-Crossing Puzzles]].
 
 </details>
 
 ## Question 5
 
-A survey records how students travel to lectures, X = {bus, keke, walk}, and whether they arrive Y = {early, late}. The joint probabilities are:
+### (a) Minimax and alpha-beta pruning
+<!-- q: open id="b4331c0f" marks="5" -->
 
-| Y \ X | Bus | Keke | Walk |
-|---|---|---|---|
-| Early | 1/4 | 1/8 | 1/8 |
-| Late | 1/8 | 1/4 | 1/8 |
-
-### (a) What mutual information measures
-<!-- q: open id="0b9e5a73" marks="2" -->
-
-Explain what the mutual information $I(X; Y)$ measures. (2 marks)
+Define the minimax and alpha-beta pruning algorithms, stating their usage and limitations. (5 marks)
 
 <details><summary>Solution</summary>
 
-It measures how much knowing one variable reduces uncertainty about the other, in bits: $I(X; Y) = H(X) - H(X \mid Y) = H(X) + H(Y) - H(X, Y)$. It's 0 when X and Y are independent, and it's symmetric. Here, it says how much knowing how a student travels tells you about whether they arrive early.
+**Minimax (1 mark)** is a way to choose a move in a two-player game. MAX wants the highest score and MIN wants the lowest. It scores the end positions, then passes the scores up the tree: MAX takes the largest and MIN takes the smallest. So it picks the best move against an opponent who also plays their best.
+
+**Alpha-beta pruning (1 mark)** is minimax that skips branches which can't change the answer. Alpha is the best score MAX is already sure of, and beta is the best MIN is sure of. When $\alpha \ge \beta$, the rest of that branch is skipped. The answer is the same as minimax gives.
+
+**Usage (1 mark).** Both are used in two-player games where both sides see everything and one side's gain is the other's loss, such as chess, draughts, ayo and noughts and crosses.
+
+**Limitation of minimax (1 mark).** The tree grows as $b^m$, with $b$ moves at each turn and $m$ turns, so it is far too slow for a full game of chess. A real program must stop early and guess the score with a heuristic.
+
+**Limitation of alpha-beta (1 mark).** How much it skips depends on the order of the moves. With the best moves first, it looks at about $b^{m/2}$ positions. With the worst order, it skips nothing.
+
+**Revise:** [[artificial-intelligence/04-adversarial-search/02-minimax-1|Minimax 1]], [[artificial-intelligence/04-adversarial-search/06-alpha-beta-pruning-2|Alpha-Beta Pruning 2]].
 
 </details>
 
-### (b) H(X)
-<!-- q: exact id="9d27c1b6" marks="3" answer="1.561278" sigfigs="3" -->
+### (b) Minimax on Nim
+<!-- q: sketch id="f9d44ec2" marks="3" -->
 
-What is the entropy $H(X)$, in bits? (3 marks)
+Nim is a two-player game. The rules are as follows. The game starts with a single stack of 7 tokens. At each move a player selects one stack and divides it into two non-empty, non-equal stacks. A player who is unable to move loses the game. Assume two players, MIN and MAX, play Nim. MIN plays first. If a terminal state in the search tree developed is a win for MIN, a utility function of zero is assigned to that state. A utility function of 1 is assigned to a state if MAX wins the game.
 
-<details><summary>Solution</summary>
-
-The column totals give $p(\text{bus}) = 3/8$, $p(\text{keke}) = 3/8$, $p(\text{walk}) = 1/4$. Check: the table adds up to 1. So $H(X) = -\left[2 \times \frac{3}{8}\log_2\frac{3}{8} + \frac{1}{4}\log_2\frac{1}{4}\right] = 2(0.5306) + 0.5 = 1.56$ bits.
-
-</details>
-
-### (c) H(Y)
-<!-- q: exact id="3f60e81d" marks="2" answer="1" accept="1.0|1 bit" -->
-
-What is the entropy $H(Y)$, in bits? (2 marks)
+Apply the minimax algorithm to the search tree to assign utility functions to all states in the search tree. (3 marks)
 
 <details><summary>Solution</summary>
 
-The row totals are $p(\text{early}) = 1/4 + 1/8 + 1/8 = 1/2$ and $p(\text{late}) = 1/2$, so $H(Y) = 1$ bit, like a fair coin.
+A stack of 1 or 2 can't be divided (2 would give 1 and 1, which are equal). So the game ends when every stack is 1 or 2.
 
-</details>
+![The Nim game tree from one stack of 7, MIN to move first; each state shows the stacks, whose turn it is, and its minimax value (1 means MAX wins); the root value is 1, so MAX wins with perfect play.](../../artificial-intelligence/images/qb-nim.svg)
 
-### (d) H(X, Y)
-<!-- q: exact id="e7a1534c" marks="4" answer="2.5" -->
+**The end states (1 mark).** Whoever is to move there has lost. If it is MIN's turn, MAX has won, so write 1. If it is MAX's turn, write 0.
 
-What is the joint entropy $H(X, Y)$, in bits? (4 marks)
+**Passing the values up (2 marks).** At MAX's turn take the largest value below, and at MIN's turn the smallest. Read this table from the bottom up:
 
-<details><summary>Solution</summary>
-
-Two cells are $1/4$ and four are $1/8$: $H(X, Y) = 2 \times \frac{1}{4}\log_2 4 + 4 \times \frac{1}{8}\log_2 8 = 2(0.5) + 4(0.375) = 1 + 1.5 = 2.5$ bits.
-
-</details>
-
-### (e) I(X; Y)
-<!-- q: exact id="2a8f97e5" marks="4" answer="0.0612781" sigfigs="2" -->
-
-What is the mutual information $I(X; Y)$, in bits? (4 marks)
-
-<details><summary>Solution</summary>
-
-$$I(X; Y) = H(X) + H(Y) - H(X, Y) = 1.5613 + 1 - 2.5 = 0.0613 \text{ bits}$$
-
-Small: knowing how a student travels removes only about 0.06 of the 1 bit of uncertainty about whether they're early. Bus riders lean early and keke riders lean late, but not by much.
-
-**Revise:** [[information-theory/01-what-information-is|What Information Is]], [[information-theory/02-entropy-joint-conditional-and-mutual|Entropy, Joint, Conditional and Mutual Information]].
-
-</details>
-
-## Question 6
-
-Parts (b) and (c) use this game tree. It has a MAX root, two MIN nodes below it, four MAX nodes below those, eight MIN nodes below those, and sixteen leaves; each node has two children. The leaves, left to right, are: 8, 7, 5, 14, 14, 14, 1, 3, 1, 7, 12, 13, 15, 13, 8, 10.
-
-### (a) Move ordering
-<!-- q: open id="c96e2f48" marks="5" -->
-
-Explain how alpha-beta pruning decides that a branch can be skipped, and evaluate how the order in which moves are examined affects how much it saves. (5 marks)
-
-<details><summary>Solution</summary>
-
-1. **The two bounds (1 mark):** $\alpha$ is the best value MAX can already guarantee on the path so far; $\beta$ is the best (lowest) value MIN can already guarantee.
-2. **The rule (2 marks):** at any node, once $\alpha \ge \beta$, the remaining children can't affect the result: the player above already has a better option elsewhere and will never let play reach this node. So they're pruned. The answer is always exactly the minimax value.
-3. **Move ordering (2 marks):** if the best moves are examined first, the bounds tighten early and prune the most: with perfect ordering, alpha-beta looks at about $O(b^{m/2})$ nodes instead of $O(b^m)$, which lets a program search twice as deep in the same time. With the worst ordering it prunes nothing and costs the same as minimax. Real programs order moves with cheap heuristics (captures first, the best move from a shallower search first).
-
-**Revise:** [[artificial-intelligence/04-adversarial-search/05-alpha-beta-pruning-1|Alpha-Beta Pruning 1]], [[artificial-intelligence/04-adversarial-search/06-alpha-beta-pruning-2|Alpha-Beta Pruning 2]].
-
-</details>
-
-### (b) The value of the root
-<!-- q: exact id="4b17d0e6" marks="2" answer="12" -->
-
-What is the minimax value of the root of the tree above? (2 marks)
-
-<details><summary>Solution</summary>
-
-**12.** The left MIN node is 7 and the right MIN node is 12, so MAX takes the right branch for 12.
-
-</details>
-
-### (c) Solving it with alpha-beta
-<!-- q: sketch id="1e5d9a37" marks="8" -->
-
-Solve the tree above using alpha-beta pruning, searching left to right. Show the backed-up values, mark every pruned branch, and justify each prune. (8 marks)
-
-<details><summary>Solution</summary>
-
-Start with $\alpha = -\infty$, $\beta = +\infty$ at the root.
-
-1. **First MIN node (8, 7):** value 7. Its MAX parent now has $\alpha = 7$.
-2. **Second MIN node, with $\alpha = 7$:** leaf 5 gives $\beta = 5 \le \alpha = 7$: **prune the leaf 14** (fourth leaf). Value 5. The MAX parent = max(7, 5) = **7**. The left MIN node above it now has $\beta = 7$.
-3. **Third MIN node (14, 14), passed $\beta = 7$:** value 14. Its MAX parent now has $\alpha = 14 \ge \beta = 7$: **prune the fourth MIN node (leaves 1 and 3)**. That MAX node returns 14.
-4. **Left MIN node:** min(7, 14) = **7**. The root now has $\alpha = 7$.
-5. **Fifth MIN node, with $\alpha = 7$:** leaf 1 gives $\beta = 1 \le 7$: **prune the leaf 7** (tenth leaf). Value 1.
-6. **Sixth MIN node (12, 13), with $\alpha = 7$:** value 12. Its MAX parent = max(1, 12) = **12**. The right MIN node now has $\beta = 12$.
-7. **Seventh MIN node (15, 13), with $\alpha = 7$, $\beta = 12$:** value 13. Its MAX parent now has $\alpha = 13 \ge \beta = 12$: **prune the eighth MIN node (leaves 8 and 10)**. That MAX node returns 13.
-8. **Right MIN node:** min(12, 13) = **12**.
-9. **Root:** max(7, 12) = **12**. MAX should take the **right** branch.
-
-![The Mock 2 tree solved with alpha-beta: four levels MAX, MIN, MAX, MIN over sixteen leaves; the two MIN nodes under the root are 7 and 12, so the root is 12; the fourth leaf (14), the MIN node over 1 and 3, the tenth leaf (7) and the MIN node over 8 and 10 are pruned and greyed out.](../../artificial-intelligence/images/mock2-alphabeta.svg)
+| State | To move | Can go to (value) | Value |
+| --- | --- | --- | --- |
+| 7 | MIN | 6-1 (1), 5-2 (1), 4-3 (1) | **1** |
+| 6-1 | MAX | 5-1-1 (0), 4-2-1 (1) | 1 |
+| 5-2 | MAX | 4-2-1 (1), 3-2-2 (0) | 1 |
+| 4-3 | MAX | 4-2-1 (1), 3-3-1 (1) | 1 |
+| 5-1-1 | MIN | 4-1-1-1 (0), 3-2-1-1 (1) | 0 |
+| 4-2-1 | MIN | 3-2-1-1 (1) | 1 |
+| 3-2-2 | MIN | 2-2-2-1 (0) | 0 |
+| 3-3-1 | MIN | 3-2-1-1 (1) | 1 |
+| 4-1-1-1 | MAX | 3-1-1-1-1 (0) | 0 |
+| 3-2-1-1 | MAX | 2-2-1-1-1 (1) | 1 |
+| 2-2-2-1 | MAX | end: MAX can't move | 0 |
+| 3-1-1-1-1 | MIN | 2-1-1-1-1-1 (0) | 0 |
+| 2-2-1-1-1 | MIN | end: MIN can't move | 1 |
+| 2-1-1-1-1-1 | MAX | end: MAX can't move | 0 |
 
 **What to check in your drawing:**
 
-- The two MIN nodes under the root are 7 and 12, and the root is 12, the same as minimax.
-- Four prunes are marked: the fourth leaf (14), the whole MIN node over 1 and 3, the tenth leaf (7), and the whole MIN node over 8 and 10. Only 10 of the 16 leaves are examined.
-- Each prune has its $\alpha \ge \beta$ comparison written beside it.
-- The chosen move (the right branch) is stated.
+- All 14 states are there, each with its stacks, whose turn it is and its value.
+- The three end states are 2-2-1-1-1 (1), 2-2-2-1 (0) and 2-1-1-1-1-1 (0).
+- The value at the root is 1.
+
+**Revise:** [[artificial-intelligence/04-adversarial-search/03-nim|Nim]].
+
+</details>
+
+### (c) Who wins at Nim
+<!-- q: open id="62632767" marks="3" -->
+
+Nim is a two-player game. It starts with a single stack of 7 tokens. At each move a player selects one stack and divides it into two non-empty, non-equal stacks. A player who is unable to move loses the game. MIN plays first. If both MIN and MAX play a perfect game, who will win? Explain your answer. (3 marks)
+
+<details><summary>Solution</summary>
+
+**MAX wins (1 mark).** With 1 for a MAX win and 0 for a MIN win, minimax gives the starting state the value 1.
+
+**Why (2 marks).** MIN has three first moves, and MAX has a winning reply to each:
+
+- If MIN plays 6-1, 5-2 or 4-3, MAX can always reply with **4-2-1**.
+- From 4-2-1, MIN's only move is 3-2-1-1, and MAX's only move after that is 2-2-1-1-1. No stack there can be divided and it is MIN's turn, so MIN loses.
+
+MIN can win only if MAX makes a mistake, such as replying to 6-1 with 5-1-1.
+
+**Revise:** [[artificial-intelligence/04-adversarial-search/03-nim|Nim]].
+
+</details>
+
+### (d) Alpha-beta pruning on a tree
+<!-- q: sketch id="97931696" marks="9" -->
+
+Given the following search tree, apply the alpha-beta pruning algorithm to it and show the search tree that would be built by this algorithm. Make sure that you show where the alpha and beta cuts are applied and which parts of the search tree are pruned as a result. Squares are MAX's turns, circles are MIN's turns, and the numbers are the values of the leaves. (9 marks)
+
+![The search tree. A is the root, a square, with circles B and C under it. B has squares D and E, and C has squares F and G. The leaves are H 6 and I 5 under D, J 8 and K 10 under E, L 2 and M 1 under F, and N 15 and O 18 under G](../../artificial-intelligence/images/ssg518-m2-tree.svg)
+
+<details><summary>Solution</summary>
+
+Go from left to right. Alpha ($\alpha$) is the best MAX is sure of so far, and beta ($\beta$) is the best MIN is sure of. Stop at a node as soon as $\alpha \ge \beta$.
+
+1. **D, a MAX node (1 mark).** It sees H = 6, then I = 5. The larger is 6, so D = 6. B now has $\beta = 6$.
+2. **E, a MAX node (2 marks).** It gets $\beta = 6$ from B. It sees J = 8, so $\alpha = 8$. Now $8 \ge 6$, so stop: this is a **beta cut**, and **K is pruned**. MIN at B would never let play go to E, because D gives MIN a lower score.
+3. **B, a MIN node (1 mark).** It takes the smaller of 6 and 8, so B = 6. A now has $\alpha = 6$.
+4. **F, a MAX node (1 mark).** It gets $\alpha = 6$ from A. It sees L = 2, then M = 1, so F = 2.
+5. **C, a MIN node (2 marks).** F gives it $\beta = 2$. Now $6 \ge 2$, so stop: this is an **alpha cut**, and **G is pruned with N and O**. MAX at A already has 6, and C can give at most 2.
+6. **A, the root (1 mark).** It takes the larger of 6 and 2, so **A = 6**, and MAX moves to B.
+7. **What was pruned (1 mark).** K, G, N and O. Only 5 of the 8 leaves were looked at: H, I, J, L and M.
+
+![The tree solved. D is 6, E is 8, B is 6, F is 2, C is 2 and the root A is 6. A dashed line marks the beta cut between E and K, and another marks the alpha cut between C and G; K, G, N and O are grey](../../artificial-intelligence/images/ssg518-m2-alpha-beta.svg)
+
+**What to check in your drawing:**
+
+- The values 6, 8, 6, 2, 2 and 6 at D, E, B, F, C and A.
+- A beta cut on the line from E to K, and an alpha cut on the line from C to G.
+- K, G, N and O crossed out, with no values worked out for them.
 
 **Revise:** [[artificial-intelligence/04-adversarial-search/05-alpha-beta-pruning-1|Alpha-Beta Pruning 1]].
 
@@ -397,4 +576,4 @@ Start with $\alpha = -\infty$, $\beta = +\infty$ at the root.
 
 ## About this paper
 
-Written for the AI subject on 2026-11-26 in the format of the 2025/26 SSG 518 paper ([[old-unilag-systems-engineering/500l/ssg-518-mock-exam-1|Mock Exam 1]]): six questions on the same topics, answer any four in 2 hours. The questions are new, not taken from the lessons, the checkpoints or the past papers; the [[artificial-intelligence/question-bank|AI question bank]] has more practice. Every number, trace and diagram is computed and asserted by `scripts/diagrams/ai_mocks.py`, which also draws the two answer pictures. The mark split inside each worked answer is a guide for marking yourself, not an official scheme.
+The questions and the marks for each part are the ones on the 2019/2020 first-semester SSG 503 paper, with typing errors fixed. Two things on the paper needed help. The probabilities in Question 2(ii) add up to 2 instead of 1, so the answer halves them. The same question doesn't say which entropy it wants, so the answer finds them all. Question 5(d) doesn't say which shape is which player, so the mock says squares are MAX, as usual. The river picture in Question 4(iii) only shows the people on one bank with the boat, so it is left out. The marks for each step inside an answer are a guide for marking yourself, not the examiner's scheme. Every number is checked by `scripts/diagrams/ssg518_mocks.py`, which also draws the pictures. More questions are in the [[artificial-intelligence/question-bank|AI question bank]].

@@ -1,413 +1,682 @@
 ---
-id: 8d6b0c20-8eff-4357-bf61-d789b798851a
+id: 7ec7f333-8c74-4c65-bf09-b84e0e1e5333
 kind: exam
-minutes: 120
+minutes: 180
 choose: 4
 ---
 
-# SSG 518 Mock Exam 3
+# SSG 518 Mock Exam 3: The 2016/2017 SSG 503 Paper
 
-A full practice paper in the format of the real SSG 518 (Artificial Intelligence II) exam, with new questions on the same topics. This one leans on diagrams, as the real paper does: three questions ask you to draw, and their worked answers give the picture and a list of what your drawing must show. Sit it like the real thing: closed book, on paper, with a calculator, in one go.
+This is the real 2016/2017 first-semester SSG 503 (Artificial Intelligence) exam, set out as a timed paper. SSG 503 covered the same topics as SSG 518 does now. Take it after Mock 2. Sit it closed book, on paper, with a calculator, in one go.
 
-**Instructions:** answer any **four** questions. Each question carries 15 marks, so the paper is out of 60. Time allowed: **2 hours**, about 30 minutes a question. Draw neat, labelled diagrams where a question asks for one. Where a question asks for a number, give it to at least 3 significant figures. The worked answers and marking scheme open after you submit; mark your own long answers and drawings against them honestly.
+**Instructions:** answer **Question 1 and any other three**, four questions in all. Question 1 carries 34 marks and the others 22 each, so the paper is out of 100 marks. Time allowed: **3 hours**: about 60 minutes for Question 1 and 40 minutes for each of the others. The app counts your best four questions, so make sure Question 1 is one of them. The paper prints only the total for each question, so the marks for each part are ours. Worked answers open after you submit; mark your answers against them honestly, step by step.
 
 ## Question 1
 
-### (a) Three kinds of model
-<!-- q: open id="a675139a" marks="6" -->
+### (a) Intelligence
+<!-- q: open id="a3e80364" marks="5" -->
 
-Compare the statistical, structural and neural-network approaches to building a pattern-recognition model. For each, say how it represents a pattern, and give one advantage and one disadvantage. (6 marks)
+What is intelligence? (5 marks)
 
 <details><summary>Solution</summary>
 
-Two marks each.
+**Intelligence is the ability to acquire knowledge and use it to solve problems and act well in new situations (2 marks).**
 
-1. **Statistical models** describe each class by numbers learned from data (such as a mean and variance per feature) and classify by probability or distance, as naive Bayes and the nearest-mean classifier do. **Advantage:** well founded, quick to train, and they work with modest data. **Disadvantage:** they assume a shape for each class's distribution, and perform badly when the assumption is wrong.
-2. **Structural (syntactic) models** describe a pattern as simple parts and the relationships between them, like a grammar: a character as strokes joined in a certain way. **Advantage:** they capture structure and relationships, and the description can be read and explained. **Disadvantage:** the rules are hard to write and they cope badly with noisy data.
-3. **Neural-network models** learn their own features from raw data by adjusting many weights. **Advantage:** high accuracy on complex, noisy data such as images and speech. **Disadvantage:** they need a lot of labelled data and computing power, and it's hard to explain why they made a decision.
+**It is hard to define exactly (1 mark).** Nobody has one definition that everyone accepts. But you can recognise intelligence when you see it, so we judge it by behaviour: what a person or a machine does with what it knows.
 
-**Revise:** [[machine-learning/06-classical-ml/33-pattern-recognition-2|Pattern Recognition 2]] and [[machine-learning/06-classical-ml/34-pattern-recognition-3|Pattern Recognition 3]].
+**What it includes (2 marks).** Any four of these: learning from experience, reasoning, understanding language, planning, making decisions, and adapting when things change.
+
+**Example:** the road to a wedding is flooded, so you work out another way that nobody ever showed you.
+
+**Revise:** [[artificial-intelligence/01-foundations/02-ways-of-knowing|Ways of Knowing]].
 
 </details>
 
-### (b) A fingerprint attendance system
-<!-- q: open id="a71bc215" marks="9" -->
+### (b) Data, information and knowledge
+<!-- q: open id="bd8f6137" marks="10" -->
 
-With the aid of a block diagram, design a pattern-recognition system that takes lecture attendance by fingerprint. Explain each stage, and say how the system is trained (enrolled) before it can be used. (9 marks)
+Data, information and knowledge are three related but distinct terms. Explain the relationship between these terms and relate them to the three mental processes involved in knowing. (10 marks)
 
 <details><summary>Solution</summary>
 
-**The block diagram (3 marks):**
+**The three terms (3 marks).**
 
-![A fingerprint attendance system as a block diagram: a scanner captures the print; preprocessing enhances, binarises and thins the ridges; feature extraction finds the minutiae; the minutiae are matched against each student's enrolled template; a match marks the student present, no match asks for another scan; the attendance record is saved and reported to the lecturer.](../../artificial-intelligence/images/mock3-fingerprint-system.svg)
+- **Data** is raw facts and figures: "39".
+- **Information** is data that has been processed so that it means something: "The patient's temperature is 39 °C, which is a high fever."
+- **Knowledge** is information together with rules for using it: "A high fever with these signs means test for malaria."
 
-**What to check in your diagram:**
+**How they are related (2 marks).** Each is made from the one before. Process data and you get information. Add rules for using it and you get knowledge. This chain is called the **data–knowledge continuum**. Knowledge also changes as we learn more.
 
-- It starts with the scanner (input) and ends with the attendance record (output).
-- Preprocessing, feature extraction, matching and the decision are separate boxes, in that order, joined by arrows.
-- The boxes name what happens in *this* system: ridges, minutiae, templates, present or absent.
+![The data to knowledge continuum: data, raw facts and figures, becomes information when processed and organised, and information becomes knowledge when it comes with rules for applying it.](../../artificial-intelligence/images/gp-data-knowledge.svg)
 
-**Each stage (4 marks):**
+**The three mental processes (3 marks).**
 
-1. **Data acquisition:** an optical or capacitive scanner captures an image of the fingertip.
-2. **Preprocessing:** improve contrast, remove noise and smudges, turn the image into black ridges on white (binarise), and thin each ridge to one pixel wide.
-3. **Feature extraction:** find the **minutiae**, the points where ridges end or split (bifurcate), with their positions and directions. These are the features; the rest of the image is thrown away.
-4. **Matching and decision:** compare the minutiae with the stored template of each enrolled student, scoring how many line up. Above a threshold, mark the best-matching student present; below it, ask for another scan.
+- **Recall** is knowing by remembering.
+- **Calculation** is knowing by working it out with a fixed method.
+- **Reasoning** is knowing by drawing a new conclusion from what you already know.
 
-**Training, or enrolment (2 marks):** at the start of the semester each student scans the same finger several times; the system extracts the minutiae and stores a template, labelled with the matric number. Testing then checks the false-accept and false-reject rates on scans not used for enrolment, and the threshold is tuned to balance them.
+**How the two lists match (2 marks).**
 
-**Revise:** [[machine-learning/06-classical-ml/32-pattern-recognition-1|Pattern Recognition 1]], [[machine-learning/06-classical-ml/33-pattern-recognition-2|Pattern Recognition 2]].
+| Mental process | What it works with | Needs intelligence? |
+| --- | --- | --- |
+| Recall | brings back stored **data** | no, a database does it |
+| Calculation | turns data into **information** | no, a calculator does it |
+| Reasoning | turns information into **knowledge** you can use in new cases | yes |
+
+**Revise:** [[artificial-intelligence/01-foundations/02-ways-of-knowing|Ways of Knowing]].
+
+</details>
+
+### (c) Concepts and cognitive efficiency
+<!-- q: open id="f7e8cdbb" marks="7" -->
+
+What is a concept? Explain how it is used in achieving cognitive efficiency. (7 marks)
+
+<details><summary>Solution</summary>
+
+**A concept is an idea that stands for a whole class of similar things, based on the main features they share (2 marks).** "Bird" is a concept: it has feathers, wings and a beak, and it lays eggs **(1 mark)**.
+
+**Cognitive efficiency is knowing a lot from the little you have stored (1 mark).** We don't have enough memory to store every object in the world one by one.
+
+**How concepts give it to us (3 marks):**
+
+1. **You store less.** You keep the features of "bird" once, not once for every bird.
+2. **You know more than you have seen.** Meet a new bird, and you already know that it has feathers and lays eggs.
+3. **You can reason.** Joining concepts makes statements such as "birds lay eggs", and from those you can draw new conclusions.
+
+**The limit:** almost every concept has exceptions. We say that birds fly, but penguins and ostriches don't.
+
+**Revise:** [[artificial-intelligence/01-foundations/02-ways-of-knowing|Ways of Knowing]].
+
+</details>
+
+### (d)(i) Narrow intelligence
+<!-- q: open id="44b8c140" marks="3" -->
+
+Write a short note on narrow intelligence. (3 marks)
+
+<details><summary>Solution</summary>
+
+**Narrow intelligence, also called weak AI, is a system that does one kind of task well and nothing outside it (1 mark).** Examples are a chess program, a spam filter and a map app **(1 mark)**. The chess program can't filter your email. Every AI system that exists today is usually counted as narrow. Its opposite is general (strong) AI, which could do any mental task a person can, and doesn't exist yet **(1 mark)**.
+
+**Revise:** [[machine-learning/01-foundations-of-ml/01-what-is-ai|What is AI, actually]].
+
+</details>
+
+### (d)(ii) Artificial intelligence
+<!-- q: open id="b9924f20" marks="3" -->
+
+Write a short note on artificial intelligence. (3 marks)
+
+<details><summary>Solution</summary>
+
+**Artificial intelligence (AI) is the field of building computer systems that do things we would call intelligent if a person did them (1 mark).** Examples are planning a route, understanding speech and recognising a face **(1 mark)**. It has two goals: to make computers more useful, and to understand how human intelligence works **(1 mark)**.
+
+**Revise:** [[artificial-intelligence/01-foundations/01-what-ai-is|What AI Is]].
+
+</details>
+
+### (d)(iii) Intelligent behaviour
+<!-- q: open id="3b80c29f" marks="3" -->
+
+Write a short note on intelligent behaviour. (3 marks)
+
+<details><summary>Solution</summary>
+
+**Intelligent behaviour is sensing what is around you, making sense of it, and using what you know to choose a good action (1 mark).** Intelligence can't be seen directly, so we judge it by this behaviour **(1 mark)**. Example: a driver sees brake lights ahead, understands that traffic is stopping, and takes another road **(1 mark)**.
+
+![How a person turns the environment into action: sensing, then perception, then knowing by recall, calculation or reasoning, then a decision and an action.](../../artificial-intelligence/images/gp-knowing-loop.svg)
+
+**Revise:** [[artificial-intelligence/01-foundations/02-ways-of-knowing|Ways of Knowing]].
+
+</details>
+
+### (d)(iv) The Turing test
+<!-- q: open id="52702b0f" marks="3" -->
+
+Write a short note on the Turing test for machine intelligence. (3 marks)
+
+<details><summary>Solution</summary>
+
+**The Turing test, proposed by Alan Turing in 1950, says a machine is intelligent if a person chatting with it can't tell it from a human (1 mark).** The person types questions and reads the replies, without seeing who is answering. If they can't reliably tell that it is a computer, it passes **(1 mark)**. It judges only behaviour, not what goes on inside. To pass, a machine needs language, stored knowledge, reasoning and learning **(1 mark)**.
+
+**Revise:** [[artificial-intelligence/01-foundations/03-the-four-approaches-to-ai|The Four Approaches to AI]].
 
 </details>
 
 ## Question 2
 
-A one-feature problem has two classes. Class P has the values 2, 3, 3, 11 and 12. Class Q has the values 6, 7, 7, 8 and 8. A new example has the value $x = 9$. You may use the Gaussian density $p(x) = \frac{1}{\sqrt{2\pi\sigma^2}}\, e^{-(x - \mu)^2 / 2\sigma^2}$, with the variance taken as the average squared distance from the mean.
+### (a) Heuristic search as a quintuple
+<!-- q: open id="8410b3cf" marks="6" -->
 
-### (a) Two ways to model a class
-<!-- q: open id="68262e52" marks="3" -->
-
-State the difference between a parametric and a non-parametric classifier, and name one of each. (3 marks)
+Heuristic search is a quintuple. Explain the implications of this statement for the use of a search tree as a means of knowledge representation. (6 marks)
 
 <details><summary>Solution</summary>
 
-A **parametric** classifier assumes a fixed form for each class's distribution, usually a Gaussian, and learns a fixed number of parameters (here a mean and a variance per class); the model doesn't grow with the data. Example: naive Bayes, or a Gaussian (maximum likelihood) classifier. A **non-parametric** classifier assumes no form and estimates the density from the training points themselves, so it grows with the data. Example: K-nearest neighbour, or a Parzen window.
+**A quintuple is a set of five things. A heuristic search is fully described by five parts (3 marks):**
+
+1. the **states**: every situation the problem can be in;
+2. the **initial state**: where you start;
+3. the **operators**: the moves that take you from one state to another;
+4. the **goal test**: how you know you have finished;
+5. the **heuristic function** $h$: an estimate of how far a state is from the goal.
+
+**What this means for the search tree (3 marks).** Each part has a place in the tree, so the tree holds what we know about the problem:
+
+| Part | In the tree |
+| --- | --- |
+| States | the nodes |
+| Initial state | the root |
+| Operators | the lines from a node to its children |
+| Goal test | marks some nodes as goals |
+| Heuristic | a number on each node that says which one to open next |
+
+So if the states, the moves or the heuristic are badly chosen, the tree is a poor picture of the problem, and the search will be slow or wrong. The first four parts alone give a blind search. The fifth adds knowledge, so that only a small part of the tree has to be built.
+
+**Revise:** [[artificial-intelligence/03-heuristic-search/01-heuristics-and-heuristic-search|Heuristics and Heuristic Search]], [[artificial-intelligence/01-foundations/08-problem-solving-in-ai|Problem Solving in AI]].
 
 </details>
 
-### (b) The variance of class P
-<!-- q: exact id="38a52d69" marks="2" answer="18.96" sigfigs="3" -->
+### (b) Three brute-force searches
+<!-- q: open id="261fbe04" marks="8" -->
 
-Class P's mean is 6.2. What is its variance? (2 marks)
+Describe three brute-force tree searching algorithms and explain the differences between each of them. (8 marks)
 
 <details><summary>Solution</summary>
 
-The squared distances from 6.2 are $4.2^2, 3.2^2, 3.2^2, 4.8^2, 5.8^2 = 17.64, 10.24, 10.24, 23.04, 33.64$. Their average is $94.8 / 5 = 18.96$. Class P is very spread out.
+A brute-force (blind) search has no estimate of where the goal is. It tries states in a fixed order.
+
+1. **Breadth-first search (2 marks).** Visit every node on one level, then go down to the next. The waiting nodes stand in a queue: first in, first out.
+2. **Depth-first search (2 marks).** Follow one branch to the bottom, then back up and try the next. The waiting nodes are in a stack: last in, first out.
+3. **Uniform-cost search (2 marks).** Always visit the node that is cheapest to reach from the start. The waiting nodes are in a priority queue, cheapest first.
+
+![One tree searched three ways for the goal F. Breadth-first visits A, B, C, D, E, F. Depth-first visits A, B, D, E, C, F. Uniform-cost visits A, B, C, F, because the path to F costs 5 while D costs 6 and E costs 7](../../artificial-intelligence/images/ssg518-m2-blind-methods.svg)
+
+**The differences (2 marks).** Here $b$ is the number of children of each node, $d$ is the depth of the nearest goal and $m$ is the greatest depth:
+
+| | Breadth-first | Depth-first | Uniform-cost |
+| --- | --- | --- | --- |
+| Always finds a goal? | yes | no, a branch may never end | yes, if every step costs something |
+| Finds the best path? | only if all steps cost the same | no | yes |
+| Memory | large, about $b^d$ | small, about $bm$ | large |
+
+**Revise:** [[artificial-intelligence/02-uninformed-search/10-comparing-uninformed-search|Comparing Uninformed Search Methods]].
 
 </details>
 
-### (c) Class P's Gaussian density at 9
-<!-- q: exact id="4fd27451" marks="2" answer="0.0745075" sigfigs="3" -->
+### (c)(i) The minimax algorithm
+<!-- q: open id="a3c68246" marks="2" -->
 
-What is the Gaussian density of class P at $x = 9$? (2 marks)
+Write a short note on the minimax algorithm. (2 marks)
 
 <details><summary>Solution</summary>
 
-$\mu = 6.2$, $\sigma^2 = 18.96$: $p(9) = \frac{1}{\sqrt{2\pi \times 18.96}} e^{-(2.8)^2 / 37.92} = 0.09162 \times e^{-0.2068} = 0.0745$.
+**Minimax chooses a move in a two-player game by assuming that the other player also plays their best (1 mark).** Score the end positions, then pass the scores up the tree: MAX takes the largest and MIN takes the smallest **(1 mark)**.
+
+![A small game tree. MIN takes 3 from 3 and 5, and 2 from 2 and 9, so MAX takes 3. The leaf 9 is marked as cut, because alpha-beta pruning would skip it](../../artificial-intelligence/images/ssg518-m3-minimax.svg)
+
+In the picture, MIN gives 3 on the left and 2 on the right, so MAX plays left and gets 3.
+
+**Revise:** [[artificial-intelligence/04-adversarial-search/02-minimax-1|Minimax 1]].
 
 </details>
 
-### (d) Class Q's Gaussian density at 9
-<!-- q: exact id="6e9f7deb" marks="2" answer="0.0295437" sigfigs="3" -->
+### (c)(ii) Alpha-beta pruning
+<!-- q: open id="a5ee5481" marks="2" -->
 
-Class Q has mean 7.2 and variance 0.56. What is its Gaussian density at $x = 9$? (2 marks)
+Write a short note on alpha-beta pruning. (2 marks)
 
 <details><summary>Solution</summary>
 
-$p(9) = \frac{1}{\sqrt{2\pi \times 0.56}} e^{-(1.8)^2 / 1.12} = 0.5331 \times e^{-2.893} = 0.0295$. So the Gaussian classifier says **class P** (0.0745 > 0.0295).
+**Alpha-beta pruning is minimax that skips branches which can't change the answer (1 mark).** Alpha is the best score MAX is sure of, and beta is the best MIN is sure of. When $\alpha \ge \beta$, skip the rest of that branch. The answer stays the same, with less work **(1 mark)**.
+
+![A small game tree. MIN takes 3 from 3 and 5, so MAX is sure of 3. On the right MIN sees 2 first, so the leaf 9 is cut](../../artificial-intelligence/images/ssg518-m3-minimax.svg)
+
+In the picture, the left side makes MAX sure of 3. On the right, MIN sees 2 and will give at most 2, so the leaf 9 is never looked at.
+
+**Revise:** [[artificial-intelligence/04-adversarial-search/05-alpha-beta-pruning-1|Alpha-Beta Pruning 1]].
 
 </details>
 
-### (e) A Parzen window
-<!-- q: exact id="831cdfa1" marks="2" answer="0.2" accept="1/5" -->
+### (c)(iii) Hill climbing
+<!-- q: open id="f8207adf" marks="2" -->
 
-A Parzen window of width 2, from 8 to 10, is placed around $x = 9$. The density estimate for a class is the number of its points inside the window divided by (the number of its points × the window width). What is class Q's estimate? (2 marks)
+Write a short note on hill climbing. (2 marks)
 
 <details><summary>Solution</summary>
 
-Q's two 8s are inside the window: $2 / (5 \times 2) = 0.2$. Class P has no points between 8 and 10, so its estimate is 0. The Parzen window says **class Q**.
+**Hill climbing moves from the current state to its best neighbour, again and again, until no neighbour is better (1 mark).** It uses very little memory. But it can stop on a small peak (a local maximum), on flat ground (a plateau) or on a ridge, below the best answer **(1 mark)**.
+
+![A landscape of values over states 0 to 12. A climber who starts on the left stops at the local maximum of 6 at state 2, though the highest point is 11 at state 9, with a flat plateau of 4 between them](../../artificial-intelligence/images/hs-landscape.svg)
+
+**Revise:** [[artificial-intelligence/03-heuristic-search/07-hill-climbing-1|Hill Climbing 1]].
 
 </details>
 
-### (f) Which is right?
-<!-- q: open id="021187ba" marks="4" -->
+### (c)(iv) Best-first search
+<!-- q: open id="379b2921" marks="2" -->
 
-The two classifiers disagree. Explain why, and say which answer you trust. (4 marks)
+Write a short note on best-first search. (2 marks)
 
 <details><summary>Solution</summary>
 
-1. **Why they disagree (2 marks):** class P isn't one bell: it's two clumps, 2–3 and 11–12, with nothing in between. A single Gaussian can't represent that, so it draws one wide hump (variance 18.96) right across the empty middle, and gives P a fair density at 9, where P has no data at all. Q is one tight clump around 7.2, so its narrow Gaussian falls off fast by 9.
-2. **Which to trust (2 marks):** the Parzen window's **Q**. It looks only at the points actually near 9, and the two nearest points (the 8s, 1 away) are both Q, while P's nearest is 11, 2 away. The parametric classifier failed because its assumption about the shape of class P was wrong, which is exactly the disadvantage of parametric methods.
+**Best-first search always opens the waiting node that looks most promising, using an evaluation function $f$ (1 mark).** Greedy best-first search uses $f = h$, the estimated distance left. A\* uses $f = g + h$, which adds the cost already paid, so it finds the cheapest path when $h$ is never too big **(1 mark)**.
 
-**Revise:** [[machine-learning/06-classical-ml/36-parametric-and-non-parametric-classifiers-2|Parametric and Non-Parametric Classifiers 2]].
+**Revise:** [[artificial-intelligence/03-heuristic-search/03-greedy-best-first-search|Greedy Best-First Search]], [[artificial-intelligence/03-heuristic-search/04-a-star-search-1|A* Search 1]].
 
 </details>
 
 ## Question 3
 
-Parts (b) and (c) use this graph. Every edge can be travelled both ways.
+### (a) The complexity of Mancala
+<!-- q: open id="6bbfb743" marks="8" -->
 
-| Edge | S–A | S–B | A–B | A–C | B–C | B–D | C–G | A–G | D–G |
-|---|---|---|---|---|---|---|---|---|---|
-| Cost | 4 | 1 | 2 | 5 | 8 | 4 | 3 | 12 | 9 |
-
-### (a) Formulating the 4-queens problem
-<!-- q: open id="eb7c0079" marks="5" -->
-
-Four queens must be placed on a 4 × 4 chessboard so that no two attack each other (no two share a row, column or diagonal). Formulate this as a state-space search problem, placing one queen per column from left to right: give the states, initial state, actions, transition model, goal test and path cost, and say why a solution must exist deep in the tree rather than near the top. (5 marks)
+Derive the worst-case time and space complexity of the African game Mancala (Ayo, Awari, Okweese). (8 marks)
 
 <details><summary>Solution</summary>
 
-1. **States (1 mark):** an arrangement of 0 to 4 queens in the leftmost columns, one per column, with no two attacking.
-2. **Initial state and actions (1 mark):** the empty board. An action adds a queen to the leftmost empty column, in any row where it isn't attacked by a queen already placed.
-3. **Transition model (1 mark):** the board with that queen added.
-4. **Goal test and path cost (1 mark):** 4 queens on the board, none attacking. Path cost doesn't matter (every solution has exactly 4 actions); only the final board counts.
-5. **Depth (1 mark):** every solution is at depth 4, the number of queens, and no shallower state can be a goal. So a depth-first search with backtracking is natural: it goes straight to depth 4 and backs up when a column has no safe row. (One solution: rows 2, 4, 1, 3 for columns 1 to 4.)
+**Step 1: the choices at each turn (2 marks).** Each player has 6 holes, and a move is choosing one of them to sow from. So there are at most 6 moves. The branching factor is $b = 6$ in the worst case.
 
-**Revise:** [[artificial-intelligence/01-foundations/08-problem-solving-in-ai|Problem Solving in AI]], [[artificial-intelligence/05-constraint-satisfaction/01-constraint-satisfaction-problems|Constraint Satisfaction Problems]].
+**Step 2: count the positions (2 marks).** Look $m$ moves ahead. There is 1 position now, at most 6 after one move, $6 \times 6 = 6^2$ after two, and $6^m$ after $m$ moves. Let $N$ be all of them together.
+
+$$\begin{aligned}
+N &= 1 + 6 + 6^2 + \dots + 6^m &&\text{multiply both sides by 6} \\
+6N &= 6 + 6^2 + 6^3 + \dots + 6^{m+1} &&\text{subtract the first line from this one} \\
+5N &= 6^{m+1} - 1 &&\text{divide both sides by 5} \\
+N &= \frac{6^{m+1} - 1}{5}
+\end{aligned}$$
+
+Check with $m = 2$: $(216 - 1) \div 5 = 43$, and $1 + 6 + 36 = 43$.
+
+**Step 3: the time (2 marks).** For a big $m$, $N$ is about $1.2 \times 6^m$. The 1.2 never changes, so we drop it:
+
+$$\text{worst-case time} = O(6^m)$$
+
+**Step 4: the space (2 marks).** Minimax goes depth first. At each of the $m$ levels it keeps at most the 6 moves of one position:
+
+$$\text{worst-case space} = O(6m)$$
+
+**What it means.** Take a computer that checks a million positions a second:
+
+| Moves ahead, $m$ | Last positions, $6^m$ | Time |
+| --- | --- | --- |
+| 10 | 60,466,176 | about 1 minute |
+| 20 | 3,656,158,440,062,976 | about 116 years |
+
+Counting every level, 10 moves ahead is 72,559,411 positions.
+
+![Mancala worst-case leaf positions counted as 6 to the power m for m moves ahead: 6, 36, 1,296, 60,466,176 at 10 moves ahead and 3,656,158,440,062,976 at 20 moves ahead, beside a pruned tree with branching factor 4 giving 1,048,576 leaf positions at 10 moves ahead.](../../artificial-intelligence/images/gp-mancala-tree.svg)
+
+**Revise:** [[artificial-intelligence/01-foundations/10-combinatorial-explosion|Combinatorial Explosion]].
 
 </details>
 
-### (b) Uniform-cost order
-<!-- q: exact id="94ff843f" marks="4" answer="S, B, A, D, C, G" accept="SBADCG" -->
+### (b) Why the worst case matters
+<!-- q: open id="1ab90529" marks="4" -->
 
-Uniform-cost search runs on the graph above from S to the goal G, taking the cheapest node off the frontier, breaking ties alphabetically, and testing for the goal when a node comes off. In what order are the nodes taken off the frontier? (4 marks)
+A program plays the African game Mancala (Ayo, Awari, Okweese) by looking ahead through the possible moves. Explain why it may be necessary to consider the worst case. (4 marks)
 
 <details><summary>Solution</summary>
 
-**S, B, A, D, C, G.**
+1. **It is a promise (1 mark).** The program will never take longer than the worst case, whatever the position.
+2. **There is a time limit (1 mark).** A game program must answer in a fixed time on every turn. If we plan for the average, it runs out of time in the hard positions.
+3. **Hard positions matter most (1 mark).** The positions with all 6 moves open are often the ones that decide the game.
+4. **The average is hard to know (1 mark).** You would have to know how often each position comes up. The worst case needs only the greatest number of moves, 6.
 
-1. Take S (0). Frontier: B 1, A 4.
-2. Take B (1). A drops to $1 + 2 = 3$; add C 9 and D 5.
-3. Take A (3). C drops to $3 + 5 = 8$; add G $3 + 12 = 15$.
-4. Take D (5). G drops to $5 + 9 = 14$.
-5. Take C (8). G drops to $8 + 3 = 11$.
-6. Take G (11). Goal.
+It also tells you how many moves ahead you can afford to look.
+
+**Revise:** [[artificial-intelligence/01-foundations/10-combinatorial-explosion|Combinatorial Explosion]].
 
 </details>
 
-### (c) Uniform-cost cost
-<!-- q: exact id="07285a6d" marks="2" answer="11" -->
+### (c) A search tree for `RED + ROE = DEER`
+<!-- q: sketch id="a009894d" marks="10" -->
 
-What is the path cost of the route uniform-cost search returns, from S to G? (2 marks)
+Without necessarily solving the problem, draw a search tree for the solution to the following cryptarithmetic problem, explaining in detail the basis for the branching at each level: (10 marks)
 
-<details><summary>Solution</summary>
-
-**11**, by S → B → A → C → G ($1 + 2 + 5 + 3$). G was on the frontier at 15 and then 14 before 11 turned up, which is why uniform-cost search only stops when the goal comes *off* the frontier.
-
-</details>
-
-### (d) Iterative deepening
-<!-- q: exact id="d03067bf" marks="4" answer="190" -->
-
-A tree has branching factor $b = 5$ and the goal at depth $d = 3$. Iterative deepening generates the depth-1 nodes 3 times, the depth-2 nodes twice and the depth-3 nodes once. How many nodes does it generate in total, not counting the root? (4 marks)
+```
+    R E D
+  + R O E
+  -------
+  D E E R
+```
 
 <details><summary>Solution</summary>
 
-$3(5) + 2(25) + 1(125) = 15 + 50 + 125 = 190$, against $5 + 25 + 125 = 155$ for breadth-first search: 23% more work, for linear memory instead of exponential.
+**The basis for the branching (2 marks).** Work one column at a time, from the right. In each column, the thing we don't know is whether it gives a carry. A carry can only be 0 or 1, so each level splits in two: **no carry** and **carry**. A branch dies when its column can't be true. Call the carries out of the columns $c_1$, $c_2$ and $c_3$.
 
-**Revise:** [[artificial-intelligence/02-uninformed-search/07-uniform-cost-search-1|Uniform-Cost Search 1]], [[artificial-intelligence/02-uninformed-search/06-iterative-deepening-search|Iterative Deepening Search]].
+![The search tree for `RED` plus `ROE` equals `DEER`, branching on the carry out of each column: D is 1; the units column with a carry fails because R would be 0; with no carry R is E plus 1; the tens column with a carry fails because O would be 10; with no carry O is 0; the hundreds column then gives E equals 8 and R equals 9.](../../artificial-intelligence/images/gp-red-roe-tree.svg)
+
+**The root (2 marks).** Write the whole puzzle here. `DEER` is one digit longer than the numbers added, so its first letter is the last carry: **D = 1**, and $c_3 = 1$.
+
+**Level 1, the units (2 marks).** The column says $D + E = R + 10c_1$, so $1 + E = R + 10c_1$.
+
+- **Carry, $c_1 = 1$:** only E = 9 can give a carry, and then R = 0. But `RED` can't start with 0. This branch is dead.
+- **No carry, $c_1 = 0$:** R = E + 1. Go on.
+
+**Level 2, the tens (2 marks).** With $c_1 = 0$, the column says $E + O = E + 10c_2$, so $O = 10c_2$.
+
+- **Carry, $c_2 = 1$:** O = 10, which is not a digit. This branch is dead.
+- **No carry, $c_2 = 0$:** O = 0. Go on.
+
+**Level 3, the hundreds (2 marks).** With $c_2 = 0$ and $c_3 = 1$, the column says $R + R = E + 10$. Put in $R = E + 1$ from level 1:
+
+$$\begin{aligned}
+R + R &= E + 10 &&\text{put } E + 1 \text{ in place of } R \\
+E + 1 + E + 1 &= E + 10 &&\text{add the like terms on the left} \\
+2E + 2 &= E + 10 &&\text{subtract } E \text{ from both sides} \\
+E + 2 &= 10 &&\text{subtract 2 from both sides} \\
+E &= 8
+\end{aligned}$$
+
+So R = 9. The question doesn't ask for the answer, but it is a good check: 981 + 908 = 1889.
+
+**What to check in your drawing:**
+
+- The puzzle and D = 1 are in the root.
+- Each level is labelled with its column, and each branch says "carry" or "no carry".
+- Each box has the column's equation and what it gives.
+- The two dead branches are crossed out, each with its reason.
+
+**Revise:** [[artificial-intelligence/05-constraint-satisfaction/03-cryptarithmetic-2|Cryptarithmetic 2]].
 
 </details>
 
 ## Question 4
 
-Parts (b) and (c) use this graph and heuristic. Every edge can be travelled both ways; the start is S and the goal is G. Best-first methods break ties alphabetically and test for the goal when a node comes off the frontier.
+### (a) Algorithms and what they use
+<!-- q: open id="190d9406" marks="6" -->
 
-| Edge | S–A | S–B | A–B | A–C | B–C | B–D | C–G | D–G |
-|---|---|---|---|---|---|---|---|---|
-| Cost | 1 | 4 | 2 | 5 | 1 | 5 | 3 | 1 |
-
-| Node | S | A | B | C | D | G |
-|---|---|---|---|---|---|---|
-| $h$ | 5 | 4 | 3 | 2 | 1 | 0 |
-
-### (a) The hill-climbing landscape
-<!-- q: open id="8dc7a86b" marks="6" -->
-
-With the aid of a diagram of a state-space landscape, explain the following: global maximum, local maximum, flat local maximum and shoulder. Say why hill climbing can get stuck in three of them, and how sideways moves and simulated annealing each help. (6 marks)
+Define an algorithm and describe the two main resources consumed by algorithms. (6 marks)
 
 <details><summary>Solution</summary>
 
-**The diagram (2 marks).** Any landscape that shows all four regions, labelled. For example:
+**An algorithm is a list of clear steps that solves a problem and always comes to an end (2 marks).** Each step must be exact, so that a computer can follow it. A recipe is an everyday example.
 
-![A landscape over states 0 to 14 with values 2, 5, 3, 4, 4, 4, 7, 9, 12, 5, 6, 6, 6, 4, 2: a local maximum of 5 at state 1, a shoulder (a flat stretch of 4 at states 3 to 5 that rises again), the global maximum 12 at state 8, and a flat local maximum of 6 at states 10 to 12.](../../artificial-intelligence/images/mock3-landscape.svg)
+**Time (2 marks)** is how much work the algorithm does. We count its basic steps, not seconds, because a faster computer changes the seconds but not the number of steps.
 
-**What to check in your diagram:**
+**Space (2 marks)** is how much memory it needs while it runs, on top of the input itself.
 
-- The horizontal axis is the states and the vertical axis is the value (objective function).
-- All four regions are drawn and labelled: a single global maximum, a lower peak (local maximum), a flat stretch that rises again on one side (shoulder), and a flat stretch with lower ground on both sides (flat local maximum).
+You can often save one by spending more of the other. Breadth-first search, for example, uses a lot of memory, while depth-first search uses little.
 
-**The regions (2 marks).** The **global maximum** is the best state of all. A **local maximum** is higher than its neighbours but lower than the global maximum. A **flat local maximum** is a flat top: equal neighbours, lower ground all round. A **shoulder** is a flat stretch partway up a slope, with higher ground further on.
-
-**Why hill climbing gets stuck, and the fixes (2 marks).** Plain hill climbing only moves to a strictly better neighbour and never backtracks, so it stops at a local maximum (every step is down), on a flat local maximum, and on a shoulder (no neighbour is better). **Sideways moves**, a limited number of steps to equal neighbours, carry it across a shoulder, but not off a flat local maximum. **Simulated annealing** sometimes accepts a worse move, with probability $e^{\Delta E / T}$, so while the temperature is high it can step down out of a local maximum and reach the global one.
-
-**Revise:** [[artificial-intelligence/03-heuristic-search/07-hill-climbing-1|Hill Climbing 1]], [[artificial-intelligence/03-heuristic-search/08-hill-climbing-2|Hill Climbing 2]].
+**Revise:** [[dsa/03-algorithms/01-complexity-analysis/01-growth-and-asymptotic-notation|Growth and Asymptotic Notation]], [[artificial-intelligence/02-uninformed-search/02-measuring-a-search-method|Measuring a Search Method]].
 
 </details>
 
-### (b) The greedy cost
-<!-- q: exact id="125b40da" marks="2" answer="10" -->
+### (b) Algorithmic complexity
+<!-- q: open id="493c6fce" marks="5" -->
 
-What is the path cost of the route greedy best-first search returns? (2 marks)
+Explain the notion of algorithmic complexity. (5 marks)
 
 <details><summary>Solution</summary>
 
-**10.** Greedy takes S, then B (h 3 beats A's 4), then D (h 1), then G: S → B → D → G, $4 + 5 + 1 = 10$.
+**Algorithmic complexity says how fast the time or space an algorithm needs grows as its input gets bigger (2 marks).** The size of the input is called $n$.
+
+**We write it with big O (1 mark).** $O(n^2)$ means that the work grows no faster than $n^2$, apart from a constant number in front, once $n$ is large.
+
+**Examples (2 marks).** Reading every name in a list is $O(n)$: twice the names, twice the work. Comparing every pair of names is $O(n^2)$: twice the names, four times the work. Trying every on-or-off setting of $n$ switches is $O(2^n)$: one more switch doubles the work.
+
+| $n$ | $n^2$ | $2^n$ |
+| --- | --- | --- |
+| 10 | 100 | 1,024 |
+| 20 | 400 | 1,048,576 |
+| 30 | 900 | 1,073,741,824 |
+
+**Revise:** [[dsa/03-algorithms/01-complexity-analysis/01-growth-and-asymptotic-notation|Growth and Asymptotic Notation]].
 
 </details>
 
-### (c) The A\* order
-<!-- q: exact id="f3392eb3" marks="3" answer="S, A, B, C, G" accept="SABCG" -->
+### (c) Combinatorial explosion
+<!-- q: open id="205b8844" marks="7" -->
 
-In what order does A\* take nodes off the frontier, up to and including G? (3 marks)
+Describe combinatorial explosion and relate it to the challenge of achieving artificial intelligence. (7 marks)
 
 <details><summary>Solution</summary>
 
-**S, A, B, C, G.**
+**Combinatorial explosion is the very fast growth in the number of possibilities as a problem gets a little bigger (2 marks).** Each new choice multiplies the number of possibilities instead of adding to it. With $n$ things that can each be in $z$ states, there are $z^n$ combinations.
 
-1. Take S ($f$ 5). Add A ($1 + 4 = 5$) and B ($4 + 3 = 7$).
-2. Take A (5). B drops to $g = 3$, $f = 6$; add C ($6 + 2 = 8$).
-3. Take B (6). C drops to $g = 4$, $f = 6$; add D ($8 + 1 = 9$).
-4. Take C (6). Add G ($7 + 0 = 7$).
-5. Take G (7). Goal.
+**Example (1 mark).** A driver has parcels for 10 houses. There are $10! = 3{,}628{,}800$ orders to visit them. With 20 houses there are about $2.4 \times 10^{18}$ orders. At a million orders a second, checking them all would take about 77,000 years.
 
-A\* returns S → A → B → C → G at cost **7**, against greedy's 10. The heuristic is admissible: the true costs to G are S 7, A 6, B 4, C 3, D 1.
+![Combinations with 3 states per variable growing as 3 to the power n for n from 1 to 10, reaching 59,049 combinations at n equals 10, plotted against quadratic growth reaching only 100 at n equals 10 on a logarithmic scale.](../../artificial-intelligence/images/gp-explosion-z3.svg)
+
+**Why it makes AI hard (2 marks).** Problems that need intelligence, such as playing chess or planning a timetable, usually have no formula. The computer must search through possibilities, and there are too many to try them all.
+
+**What AI does about it (2 marks).** It avoids most of the search. Heuristics try the promising choices first, alpha-beta pruning skips useless branches, and rules cut out impossible values early. People do the same: a chess player thinks about a few good moves, not every move.
+
+**Revise:** [[artificial-intelligence/01-foundations/10-combinatorial-explosion|Combinatorial Explosion]].
 
 </details>
 
-### (d) Annealing when warm
-<!-- q: exact id="ee55f7b5" marks="2" answer="0.548812" sigfigs="3" -->
+### (d) The tyranny of combinatorial explosion
+<!-- q: open id="1caab044" marks="4" -->
 
-Simulated annealing considers a move with $\Delta E = -3$. With what probability does it accept it at temperature $T = 5$? (2 marks)
-
-<details><summary>Solution</summary>
-
-$e^{-3/5} = e^{-0.6} = 0.549$.
-
-</details>
-
-### (e) Annealing when cool
-<!-- q: exact id="68d845e2" marks="2" answer="0.0497871" sigfigs="3" -->
-
-With what probability does it accept the same move at $T = 1$? (2 marks)
+What is the tyranny of combinatorial explosion? (4 marks)
 
 <details><summary>Solution</summary>
 
-$e^{-3} = 0.0498$: about 5%, against 55% at $T = 5$. As it cools, it stops taking downhill steps and settles on whatever hill it's on.
+**It is the fact that faster computers can't beat combinatorial explosion (2 marks).** The number of possibilities grows so fast that any extra speed is soon used up.
 
-**Revise:** [[artificial-intelligence/03-heuristic-search/05-a-star-search-2|A\* Search 2]], [[artificial-intelligence/03-heuristic-search/10-simulated-annealing|Simulated Annealing]].
+**Example (1 mark).** Say each move in a game has 10 choices. Looking one move further ahead takes 10 times the work. So a computer that is 10 times faster can look only **one** more move ahead in the same time.
+
+**What follows (1 mark).** We can't wait for better machines. We need better methods that avoid most of the search, such as heuristics and pruning.
+
+**Revise:** [[artificial-intelligence/01-foundations/10-combinatorial-explosion|Combinatorial Explosion]].
 
 </details>
 
 ## Question 5
 
-Parts (c) to (e) use this table. X is the weather in the morning, {rain, dry}, and Y is the traffic on the way to campus, {jam, clear}.
+### (a) Problems for the perceptron
+<!-- q: open id="9fb8e1fa" marks="6" -->
 
-| Y \ X | Rain | Dry |
-|---|---|---|
-| Jam | 3/8 | 1/8 |
-| Clear | 1/8 | 3/8 |
-
-### (a) A loaded die
-<!-- q: open id="152c0b49" marks="3" -->
-
-Explain, in terms of uncertainty and surprise, why a loaded die has lower entropy than a fair one. (3 marks)
+Describe the three main characteristics of a problem that can be solved using the perceptron algorithm. (6 marks)
 
 <details><summary>Solution</summary>
 
-Entropy is the average surprise, $H = -\sum p \log_2 p$: the average number of bits needed to report the outcome. A fair die is as uncertain as a six-way choice can be: every face has probability 1/6, so $H = \log_2 6 = 2.585$ bits, the maximum. A loaded die makes one face (say the six) very likely, so most rolls are unsurprising and carry little information; the rare faces are surprising but rare, so they add little on average. The outcome is more predictable, so the entropy is lower; a die that always showed six would have entropy 0.
+A **perceptron** is a single artificial neuron. It multiplies each input by a weight, adds them up with a bias, and says "class 1" if the total is above 0 and "class 2" if not. It learns by changing its weights each time it gets an example wrong. So the problem must have these three characteristics:
+
+1. **Its objects can be described by numbers (2 marks).** Each object becomes a list of features, such as the sweetness and firmness of a mango, because the perceptron multiplies them by weights.
+2. **It sorts objects into two classes, with labelled examples to learn from (2 marks).** The output has only two values, such as ripe or unripe. The perceptron learns by comparing its answer with the correct one.
+3. **The two classes are linearly separable (2 marks).** One straight line (or a flat surface, with more than two features) must be able to put all of one class on one side. If so, the algorithm always finds such a line. If not, its weights never settle.
+
+**Revise:** [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1|Neural Network Fundamentals 1]].
 
 </details>
 
-### (b) Entropy of a source
-<!-- q: exact id="d4714922" marks="3" answer="1.75" -->
+### (b) Linear separability
+<!-- q: open id="4cffe3de" marks="8" -->
 
-A source sends four symbols with probabilities 1/2, 1/4, 1/8 and 1/8. What is its entropy, in bits? (3 marks)
+Explain linear separability and describe how pattern recognition can be applied to data that may not be linearly separable. (8 marks)
 
 <details><summary>Solution</summary>
 
-$H = \frac{1}{2}(1) + \frac{1}{4}(2) + \frac{1}{8}(3) + \frac{1}{8}(3) = 0.5 + 0.5 + 0.375 + 0.375 = 1.75$ bits, less than the 2 bits four equally likely symbols would need.
+**Two classes are linearly separable if one straight line can put all of one class on one side and all of the other class on the other side (2 marks).** With three features it is a flat plane, and with more it is called a hyperplane.
+
+![Left: two classes, dots and crosses, with one straight line between them. Right: the four XOR points, with dots at (0, 0) and (1, 1) and crosses at (0, 1) and (1, 0), where no single line can separate them](../../artificial-intelligence/images/ssg518-m3-separable.svg)
+
+**A case that is not (1 mark).** XOR ("exclusive or") is 1 when exactly one of its two inputs is 1. Its two classes sit at opposite corners of a square, so no single line can split them.
+
+**What to do when no line works (3 marks: 1 for each way).**
+
+1. **Add a new feature** worked out from the old ones, so that a flat boundary works in the bigger space. Kernel machines, such as the support vector machine, do this.
+2. **Join several neurons in layers.** Each one draws a line, and the next layer combines the lines into a bent boundary. This is a multi-layer perceptron.
+3. **Use a method that needs no straight line,** such as k-nearest neighbours or a decision tree.
+
+If only a few points are on the wrong side because of noise, you can also keep the straight line and accept a few errors.
+
+**The first way, on XOR (2 marks).** Add a third feature, $x_3 = x_1 x_2$, then work out $x_1 + x_2 - 2x_3$:
+
+| $x_1$ | $x_2$ | Class | $x_3 = x_1x_2$ | $x_1 + x_2 - 2x_3$ |
+| --- | --- | --- | --- | --- |
+| 0 | 0 | 0 | 0 | 0 |
+| 0 | 1 | 1 | 0 | 1 |
+| 1 | 0 | 1 | 0 | 1 |
+| 1 | 1 | 0 | 1 | 0 |
+
+The last column is 1 for class 1 and 0 for class 0. So the flat plane $x_1 + x_2 - 2x_3 = 0.5$ separates them.
+
+**Revise:** [[machine-learning/06-classical-ml/25-kernel-machines-1|Kernel Machines 1]], [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1|Neural Network Fundamentals 1]].
 
 </details>
 
-### (c) H(X, Y)
-<!-- q: exact id="259ea42f" marks="3" answer="1.811278" sigfigs="3" -->
+### (c) The slope and intercept of the line
+<!-- q: open id="9fc576d5" marks="8" -->
 
-What is the joint entropy $H(X, Y)$, in bits? (3 marks)
-
-<details><summary>Solution</summary>
-
-Two cells are 3/8 and two are 1/8: $H(X, Y) = 2 \times \frac{3}{8}\log_2\frac{8}{3} + 2 \times \frac{1}{8}\log_2 8 = 2(0.5306) + 2(0.375) = 1.81$ bits.
-
-</details>
-
-### (d) H(Y | X)
-<!-- q: exact id="81a423e9" marks="3" answer="0.811278" sigfigs="3" -->
-
-What is the conditional entropy $H(Y \mid X)$, in bits? (3 marks)
+Derive the slope and intercept of a straight line that can be used to categorise objects from two classes that are linearly separable. (8 marks)
 
 <details><summary>Solution</summary>
 
-Each column adds up to 1/2, so $H(X) = 1$ bit. Then $H(Y \mid X) = H(X, Y) - H(X) = 1.811 - 1 = 0.811$ bits. Once you know the weather, about 0.81 bits of uncertainty about the traffic remain.
+**Step 1: the score (2 marks).** Give each object two features, $x_1$ and $x_2$. The perceptron gives them the weights $w_1$ and $w_2$, and adds a bias $w_0$:
 
-</details>
+$$\text{score} = w_0 + w_1x_1 + w_2x_2$$
 
-### (e) I(X; Y)
-<!-- q: exact id="1bebf408" marks="3" answer="0.188722" sigfigs="3" -->
+If the score is above 0, the object is in class 1. If it is below 0, the object is in class 2. So the line between the classes is where the score is exactly 0.
 
-What is the mutual information $I(X; Y)$, in bits? (3 marks)
+**Step 2: make $x_2$ the subject (3 marks).**
 
-<details><summary>Solution</summary>
+$$\begin{aligned}
+w_0 + w_1x_1 + w_2x_2 &= 0 &&\text{subtract } w_0 \text{ from both sides} \\
+w_1x_1 + w_2x_2 &= -w_0 &&\text{subtract } w_1x_1 \text{ from both sides} \\
+w_2x_2 &= -w_1x_1 - w_0 &&\text{divide both sides by } w_2 \\
+x_2 &= -\frac{w_1}{w_2}x_1 - \frac{w_0}{w_2}
+\end{aligned}$$
 
-Each row also adds up to 1/2, so $H(Y) = 1$ bit. $I(X; Y) = H(Y) - H(Y \mid X) = 1 - 0.811 = 0.189$ bits. Knowing the weather removes about 0.19 of the 1 bit of uncertainty about the traffic: rain makes a jam more likely.
+**Step 3: read off the slope and intercept (2 marks).** Compare it with a straight line, $y = mx + c$, where $x_2$ is $y$ and $x_1$ is $x$:
 
-**Revise:** [[information-theory/01-what-information-is|What Information Is]], [[information-theory/02-entropy-joint-conditional-and-mutual|Entropy, Joint, Conditional and Mutual Information]].
+$$\text{slope} = -\frac{w_1}{w_2} \qquad \text{intercept} = -\frac{w_0}{w_2}$$
+
+This needs $w_2$ to be different from 0. If $w_2 = 0$, the line is vertical, at $x_1 = -\frac{w_0}{w_1}$.
+
+**Step 4: an example (1 mark).** Take $w_0 = -12$, $w_1 = 2$ and $w_2 = 3$.
+
+$$\begin{aligned}
+\text{slope} &= -\frac{w_1}{w_2} &&\text{put the values in} \\
+\text{slope} &= -\frac{2}{3}
+\end{aligned}$$
+
+$$\begin{aligned}
+\text{intercept} &= -\frac{w_0}{w_2} &&\text{put the values in} \\
+\text{intercept} &= -\frac{-12}{3} &&\text{divide} \\
+\text{intercept} &= 4
+\end{aligned}$$
+
+Now sort the object (5, 4):
+
+$$\begin{aligned}
+\text{score} &= w_0 + w_1x_1 + w_2x_2 &&\text{put the values in} \\
+\text{score} &= -12 + 2(5) + 3(4) &&\text{multiply} \\
+\text{score} &= -12 + 10 + 12 &&\text{add} \\
+\text{score} &= 10
+\end{aligned}$$
+
+The score is above 0, so (5, 4) is in class 1. The object (1, 1) scores $-12 + 2 + 3 = -7$, so it is in class 2.
+
+![The line with intercept 4 on the x2 axis, falling 2 for every 3 across. The point (5, 4) is above it with a score of 10, in class 1, and (1, 1) is below it with a score of minus 7, in class 2](../../artificial-intelligence/images/ssg518-m3-line.svg)
+
+**Revise:** [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1|Neural Network Fundamentals 1]].
 
 </details>
 
 ## Question 6
 
-This game tree has a MAX root with three MIN children. The first MIN node's leaves are 5, 9 and 7; the second's are 2, 11 and 8; the third's are 10, 4 and 12 (left to right).
+### (a) Entropy
+<!-- q: open id="ec1226ef" marks="4" -->
 
-### (a) The minimax value
-<!-- q: exact id="34e891aa" marks="2" answer="5" -->
-
-What is the minimax value of the root? (2 marks)
+What is entropy as applied to information theory? (4 marks)
 
 <details><summary>Solution</summary>
 
-**5.** The MIN nodes back up 5, 2 and 4, and MAX takes the largest, 5: the left move.
+**Entropy is the average amount of uncertainty in a random variable, measured in bits (2 marks).** It is also the average information you gain when you learn the result. The harder the result is to guess, the higher the entropy.
+
+**The formula (1 mark):**
+
+$$H(X) = -\sum p(x) \log_2 p(x)$$
+
+Here $p(x)$ is the probability of each result, and the sum goes over every result.
+
+**The two ends (1 mark).** It is 0 when one result is certain. It is highest when all the results are equally likely: 1 bit for a fair coin, and $\log_2 6 \approx 2.585$ bits for a fair die.
+
+**Revise:** [[information-theory/01-what-information-is|What Information Is]].
 
 </details>
 
-### (b) Alpha-beta on the tree
-<!-- q: sketch id="b678cb0e" marks="7" -->
+### (b) A loaded coin and a fair coin
+<!-- q: open id="e071221c" marks="8" -->
 
-Draw the tree and solve it with alpha-beta pruning, searching left to right. Show the backed-up values and the bounds, mark every pruned leaf, and justify each prune. (7 marks)
+Explain, using sample numerical values, why the entropy of a loaded coin is lower than that of a fair coin. (8 marks)
 
 <details><summary>Solution</summary>
 
-1. **First MIN node:** 5, 9, 7, so it backs up 5. The root now has $\alpha = 5$.
-2. **Second MIN node, with $\alpha = 5$:** the first leaf, 2, gives $\beta = 2 \le \alpha = 5$. MIN can already hold MAX to 2 here, worse for MAX than the 5 it has, so **prune 11 and 8**. Value 2.
-3. **Third MIN node, with $\alpha = 5$:** 10 gives $\beta = 10$; then 4 gives $\beta = 4 \le 5$: **prune 12**. Value 4.
-4. **Root:** max(5, 2, 4) = **5**.
+Let $p$ be the probability of heads, so $1 - p$ is the probability of tails.
 
-![The Mock 3 tree solved with alpha-beta: a MAX root over three MIN nodes with leaves 5, 9, 7; 2, 11, 8; and 10, 4, 12; the MIN nodes are 5, 2 and 4, so the root is 5; the leaves 11 and 8 under the second MIN node and the leaf 12 under the third are pruned and greyed out.](../../artificial-intelligence/images/mock3-alphabeta.svg)
+**The fair coin (2 marks).** Here $p = 0.5$.
 
-**What to check in your drawing:**
+$$\begin{aligned}
+H &= -[p \log_2 p + (1 - p) \log_2 (1 - p)] &&\text{put the values in} \\
+H &= -[0.5 \log_2 0.5 + 0.5 \log_2 0.5] &&\text{find the logs} \\
+H &= -[0.5(-1) + 0.5(-1)] &&\text{multiply} \\
+H &= -[-0.5 - 0.5] &&\text{add inside the bracket} \\
+H &= -[-1] &&\text{multiply by } -1 \\
+H &= 1 \text{ bit}
+\end{aligned}$$
 
-- A MAX root, three MIN nodes and nine leaves, with the MIN nodes backed up as 5, 2 and 4, and the root 5.
-- Three pruned leaves marked: 11 and 8 under the second MIN node, and 12 under the third. Only 6 of the 9 leaves are examined.
-- Each prune has its comparison written beside it ($2 \le 5$, $4 \le 5$).
+**A loaded coin (3 marks).** Say it lands on heads 9 times in 10, so $p = 0.9$.
+
+$$\begin{aligned}
+H &= -[p \log_2 p + (1 - p) \log_2 (1 - p)] &&\text{put the values in} \\
+H &= -[0.9 \log_2 0.9 + 0.1 \log_2 0.1] &&\text{find the logs} \\
+H &= -[0.9(-0.1520) + 0.1(-3.3219)] &&\text{multiply} \\
+H &= -[-0.1368 - 0.3322] &&\text{add inside the bracket} \\
+H &= -[-0.4690] &&\text{multiply by } -1 \\
+H &= 0.469 \text{ bits}
+\end{aligned}$$
+
+**More values (1 mark).** The more loaded the coin, the lower the entropy:
+
+| P(heads) | 0.5 | 0.7 | 0.9 | 1 |
+| --- | --- | --- | --- | --- |
+| Entropy (bits) | 1 | 0.881 | 0.469 | 0 |
+
+![Entropy of a coin against the probability of heads: an arch that peaks at 1 bit for a fair coin and falls to 0.881 at 0.7, 0.469 at 0.9 and 0 for a coin that always shows heads](../../artificial-intelligence/images/ssg518-m3-coin.svg)
+
+**Why (2 marks).** Entropy measures how unsure you are. With a fair coin, you can only guess, so each toss tells you as much as a coin can. With the loaded coin, you can say "heads" and be right 9 times in 10, so the result rarely surprises you and tells you less.
+
+**Revise:** [[information-theory/01-what-information-is|What Information Is]].
 
 </details>
 
-### (c) Cut-offs and the horizon effect
-<!-- q: open id="387b890f" marks="6" -->
+### (c) What a self-organising system is
+<!-- q: open id="2fa65f8e" marks="4" -->
 
-Real games are far too big to search to the end. Explain how a game program uses a depth cut-off and an evaluation function, give an example of an evaluation function for draughts or ayo, and explain the horizon effect. (6 marks)
+What is a self-organising system? (4 marks)
 
 <details><summary>Solution</summary>
 
-1. **The cut-off (2 marks).** A full game tree has about $b^m$ nodes, impossible for chess ($b \approx 35$) or even ayo. So the program searches only to a fixed depth (say 6 moves ahead), or until time runs out, and treats the positions at that depth as leaves.
-2. **The evaluation function (2 marks).** Instead of the true game result, each cut-off position gets an estimated score of how good it is for MAX, and minimax backs these up as usual. It must be fast and correlate with winning. For draughts: (my pieces − your pieces) + 2 × (my kings − your kings), plus a little for controlling the centre. For ayo: (seeds in my store − seeds in yours), plus a penalty for runs of empty pits the opponent can capture from.
-3. **The horizon effect (2 marks).** Something bad that will happen just beyond the cut-off depth is invisible to the search. A program about to lose a piece may make delaying moves that push the loss past its horizon, so the position *looks* fine at the cut-off, even though the loss is still coming. A common fix is to search further in "unquiet" positions, such as when captures are pending, before evaluating.
+**A self-organising system is one in which order appears by itself, from the parts acting on each other, with no control from outside (2 marks).** It starts disordered. Each part follows simple rules about its neighbours, and a pattern forms over the whole system.
 
-**Revise:** [[artificial-intelligence/04-adversarial-search/02-minimax-1|Minimax 1]], [[artificial-intelligence/04-adversarial-search/04-minimax-2|Minimax 2]], [[artificial-intelligence/04-adversarial-search/05-alpha-beta-pruning-1|Alpha-Beta Pruning 1]].
+**Its marks (2 marks):** no leader or central control, only local rules, and it usually recovers when a few parts are lost or disturbed. A flock of birds has all three.
+
+**Revise:** [[machine-learning/11-other-architectures/04-self-organising-systems-1|Self-Organising Systems 1]].
+
+</details>
+
+### (d) Three self-organising systems
+<!-- q: open id="fa729c32" marks="6" -->
+
+Give three examples of self-organising systems and explain why each can be said to be a self-organising system. (6 marks)
+
+<details><summary>Solution</summary>
+
+One mark for each example and one for the reason:
+
+1. **A flock of birds (2 marks).** Each bird stays close to its neighbours, flies the same way and avoids hitting them. No bird leads, but the whole flock turns as one.
+2. **An ant colony (2 marks).** Each ant leaves a smell and follows the smell left by others. Short paths are walked more often, so their smell gets stronger. The colony ends up on a short path to food, though no ant knows the whole map.
+3. **A self-organising map (2 marks).** This is a neural network that learns without labels. Its units compete for each input, and the winner and its neighbours move a little towards it. Similar inputs end up side by side, though nobody told it where to put them.
+
+**Revise:** [[machine-learning/11-other-architectures/04-self-organising-systems-1|Self-Organising Systems 1]], [[machine-learning/11-other-architectures/05-self-organising-systems-2|Self-Organising Systems 2]].
 
 </details>
 
 ## About this paper
 
-Written for the AI subject on 2026-11-26 in the format of the 2025/26 SSG 518 paper ([[old-unilag-systems-engineering/500l/ssg-518-mock-exam-1|Mock Exam 1]]): six questions on the same topics, answer any four in 2 hours. The questions are new, not taken from the lessons, the checkpoints or the past papers; the [[artificial-intelligence/question-bank|AI question bank]] has more practice. Every number, trace and diagram is computed and asserted by `scripts/diagrams/ai_mocks.py`, which also draws the three answer pictures. The mark split inside each worked answer is a guide for marking yourself, not an official scheme.
+The questions are copied from the 2016/2017 first-semester SSG 503 paper, with typing errors fixed. The paper prints 34 marks for Question 1 and 22 for each of the others, with nothing for the parts, so the marks for each part and each step are ours. Its last line, the three self-organising systems, has no letter, so it is (d) here. The "three mental processes involved in knowing" are not named on the paper; the answer takes them to be recall, calculation and reasoning. Every number is checked by `scripts/diagrams/ssg518_mocks.py`, which also draws the new pictures. More questions are in the [[artificial-intelligence/question-bank|AI question bank]].

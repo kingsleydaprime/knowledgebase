@@ -120,7 +120,7 @@ Besides the quiz at the end of every lesson, the subject has two ways to test yo
 - [[artificial-intelligence/question-bank|AI question bank]]: extra practice questions for every section, each solved step by step, including the ones that keep coming back in the older SSG 503 papers. Try a section's questions when you finish it.
 - **Checkpoint exams**: 1-hour papers after sections 01, 02 and 03, each covering everything so far. All three are ready, and each sits in the lesson list above at the end of its section: [[artificial-intelligence/checkpoint-1|Checkpoint 1: Foundations]], [[artificial-intelligence/checkpoint-2|Checkpoint 2: Uninformed Search]] and [[artificial-intelligence/checkpoint-3|Checkpoint 3: Heuristic Search]].
 
-The 4 mock exams in the real exam's format are on the course page, [[old-unilag-systems-engineering/500l/ssg-518-artificial-intelligence-ii|SSG 518 Artificial Intelligence II]], because they follow that course's paper.
+The mock exams (three real papers, from 2025/26, 2019/20 and 2016/17, and three of ours in the real exam's format) are on the course page, [[old-unilag-systems-engineering/500l/ssg-518-artificial-intelligence-ii|SSG 518 Artificial Intelligence II]], because they follow that course's papers.
 
 ## SSG 518 week by week
 
@@ -160,4 +160,4 @@ The University of Lagos SSG 518 course (Artificial Intelligence II) is spread ac
 5. The straight-line distances to Abuja are rounded and chosen to be admissible and consistent on the lesson map; the script checks both.
 6. Two dates from the Module 1 slides are corrected in lesson 01-05 (History of AI 1): *Perceptrons* is from 1969, and the 1966 US funding cut followed the ALPAC report.
 
-**Status:** sections 01–04 (31 lessons) written 2026-11-25, covering all of SSG 518's AI topics; the 2025/26 SSG 518 paper as Mock Exam 1 and the AI question bank, starting with the SSG 503 questions from six older papers, added 2026-11-26 and checked by `scripts/diagrams/ai_question_bank.py`. The wider classical-AI sections, using the SSG 503 notes, come later.
+**Status:** sections 01–04 (31 lessons) written 2026-11-25, covering all of SSG 518's AI topics; the 2025/26 SSG 518 paper as Mock Exam 1, the 2019/20 and 2016/17 SSG 503 papers as Mock Exams 2 and 3, and the AI question bank, starting with the SSG 503 questions from six older papers, added 2026-11-26 and checked by `scripts/diagrams/ai_question_bank.py`. The wider classical-AI sections, using the SSG 503 notes, come later.

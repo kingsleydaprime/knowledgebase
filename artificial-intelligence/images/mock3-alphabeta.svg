@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 690 282" width="690" height="282" role="img">
-<title>The Mock 3 tree solved with alpha-beta: a MAX root over three MIN nodes with leaves 5, 9, 7; 2, 11, 8; and 10, 4, 12; the MIN nodes are 5, 2 and 4, so the root is 5; the leaves 11 and 8 under the second MIN node and the leaf 12 under the third are pruned and greyed out</title>
+<title>The Mock 7 tree solved with alpha-beta: a MAX root over three MIN nodes with leaves 5, 9, 7; 2, 11, 8; and 10, 4, 12; the MIN nodes are 5, 2 and 4, so the root is 5; the leaves 11 and 8 under the second MIN node and the leaf 12 under the third are pruned and greyed out</title>
 <rect width="100%" height="100%" rx="8" fill="#ffffff"/>
 <line x1="150.0" y1="126.0" x2="90.0" y2="212.0" stroke="#1f2933" stroke-width="1.5"/>
 <line x1="150.0" y1="126.0" x2="150.0" y2="212.0" stroke="#1f2933" stroke-width="1.5"/>

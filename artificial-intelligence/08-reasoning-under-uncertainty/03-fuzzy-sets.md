@@ -284,7 +284,7 @@ You're done when you can compute memberships on triangular and trapezoidal sets,
 
 Recap: fuzzy sets grade belonging on $[0, 1]$ by a membership curve. AND is min, OR is max, NOT is $1 - \mu$; a rule fires at its premise membership, clips its conclusion there, aggregates by maximum with its fellows, and answers by centroid — 8 for the hot rule alone at 28°C, about 6.14 once the humidity rule joins.
 
-**Next:** this is the last lesson of the subject. Test yourself next: the [[artificial-intelligence/question-bank|AI Question Bank]] — now complete for sections 01 to 08 — the three checkpoint exams and four mock exams listed under “Test yourself” in the [[artificial-intelligence/index|Artificial Intelligence]] index, or revisit any lesson's quiz from the start.
+**Next:** this is the last lesson of the subject. Test yourself next: the [[artificial-intelligence/question-bank|AI Question Bank]] — now complete for sections 01 to 08 — the three checkpoint exams and the mock exams listed under “Test yourself” in the [[artificial-intelligence/index|Artificial Intelligence]] index, or revisit any lesson's quiz from the start.
 
 ## Related
 <!-- bite: ade2aacc-30ef-44c7-916e-3c06ca1381a9 -->

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="600" height="380" role="img">
+<title>Entropy of a coin against the probability of heads: an arch, highest at 1 bit when the coin is fair, 0.881 at 0.7, 0.469 at 0.9 and 0 at 1</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="40.0" x2="70.0" y2="310.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="70.0" y="326.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="190.0" y1="40.0" x2="190.0" y2="310.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="190.0" y="326.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.25</text>
+<line x1="310.0" y1="40.0" x2="310.0" y2="310.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="310.0" y="326.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="430.0" y1="40.0" x2="430.0" y2="310.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="430.0" y="326.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.75</text>
+<line x1="550.0" y1="40.0" x2="550.0" y2="310.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="550.0" y="326.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="70.0" y1="310.0" x2="550.0" y2="310.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="314.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="70.0" y1="248.6" x2="550.0" y2="248.6" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="252.6" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.25</text>
+<line x1="70.0" y1="187.3" x2="550.0" y2="187.3" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="191.3" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="70.0" y1="125.9" x2="550.0" y2="125.9" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="129.9" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.75</text>
+<line x1="70.0" y1="64.5" x2="550.0" y2="64.5" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="68.5" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="70.0" y1="310.0" x2="550.0" y2="310.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="40.0" x2="70.0" y2="310.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="310.0" y="346.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">probability of heads</text>
+<text x="24.0" y="175.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 24.0 175.0)">entropy (bits)</text>
+<path d="M 70.0 310.0 L 72.4 298.9 L 74.8 290.2 L 77.2 282.4 L 79.6 275.3 L 82.0 268.6 L 84.4 262.3 L 86.8 256.3 L 89.2 250.5 L 91.6 245.0 L 94.0 239.7 L 96.4 234.6 L 98.8 229.6 L 101.2 224.8 L 103.6 220.2 L 106.0 215.7 L 108.4 211.3 L 110.8 207.0 L 113.2 202.9 L 115.6 198.8 L 118.0 194.9 L 120.4 191.0 L 122.8 187.3 L 125.2 183.6 L 127.6 180.1 L 130.0 176.6 L 132.4 173.2 L 134.8 169.8 L 137.2 166.6 L 139.6 163.4 L 142.0 160.3 L 144.4 157.3 L 146.8 154.3 L 149.2 151.4 L 151.6 148.6 L 154.0 145.8 L 156.4 143.1 L 158.8 140.4 L 161.2 137.8 L 163.6 135.3 L 166.0 132.8 L 168.4 130.4 L 170.8 128.0 L 173.2 125.7 L 175.6 123.4 L 178.0 121.2 L 180.4 119.0 L 182.8 116.9 L 185.2 114.9 L 187.6 112.8 L 190.0 110.9 L 192.4 108.9 L 194.8 107.1 L 197.2 105.2 L 199.6 103.5 L 202.0 101.7 L 204.4 100.0 L 206.8 98.4 L 209.2 96.8 L 211.6 95.2 L 214.0 93.7 L 216.4 92.2 L 218.8 90.8 L 221.2 89.4 L 223.6 88.0 L 226.0 86.7 L 228.4 85.4 L 230.8 84.2 L 233.2 83.0 L 235.6 81.8 L 238.0 80.7 L 240.4 79.7 L 242.8 78.6 L 245.2 77.6 L 247.6 76.7 L 250.0 75.7 L 252.4 74.8 L 254.8 74.0 L 257.2 73.2 L 259.6 72.4 L 262.0 71.7 L 264.4 71.0 L 266.8 70.3 L 269.2 69.7 L 271.6 69.1 L 274.0 68.5 L 276.4 68.0 L 278.8 67.5 L 281.2 67.1 L 283.6 66.7 L 286.0 66.3 L 288.4 66.0 L 290.8 65.7 L 293.2 65.4 L 295.6 65.2 L 298.0 65.0 L 300.4 64.8 L 302.8 64.7 L 305.2 64.6 L 307.6 64.6 L 310.0 64.5 L 312.4 64.6 L 314.8 64.6 L 317.2 64.7 L 319.6 64.8 L 322.0 65.0 L 324.4 65.2 L 326.8 65.4 L 329.2 65.7 L 331.6 66.0 L 334.0 66.3 L 336.4 66.7 L 338.8 67.1 L 341.2 67.5 L 343.6 68.0 L 346.0 68.5 L 348.4 69.1 L 350.8 69.7 L 353.2 70.3 L 355.6 71.0 L 358.0 71.7 L 360.4 72.4 L 362.8 73.2 L 365.2 74.0 L 367.6 74.8 L 370.0 75.7 L 372.4 76.7 L 374.8 77.6 L 377.2 78.6 L 379.6 79.7 L 382.0 80.7 L 384.4 81.8 L 386.8 83.0 L 389.2 84.2 L 391.6 85.4 L 394.0 86.7 L 396.4 88.0 L 398.8 89.4 L 401.2 90.8 L 403.6 92.2 L 406.0 93.7 L 408.4 95.2 L 410.8 96.8 L 413.2 98.4 L 415.6 100.0 L 418.0 101.7 L 420.4 103.5 L 422.8 105.2 L 425.2 107.1 L 427.6 108.9 L 430.0 110.9 L 432.4 112.8 L 434.8 114.9 L 437.2 116.9 L 439.6 119.0 L 442.0 121.2 L 444.4 123.4 L 446.8 125.7 L 449.2 128.0 L 451.6 130.4 L 454.0 132.8 L 456.4 135.3 L 458.8 137.8 L 461.2 140.4 L 463.6 143.1 L 466.0 145.8 L 468.4 148.6 L 470.8 151.4 L 473.2 154.3 L 475.6 157.3 L 478.0 160.3 L 480.4 163.4 L 482.8 166.6 L 485.2 169.8 L 487.6 173.2 L 490.0 176.6 L 492.4 180.1 L 494.8 183.6 L 497.2 187.3 L 499.6 191.0 L 502.0 194.9 L 504.4 198.8 L 506.8 202.9 L 509.2 207.0 L 511.6 211.3 L 514.0 215.7 L 516.4 220.2 L 518.8 224.8 L 521.2 229.6 L 523.6 234.6 L 526.0 239.7 L 528.4 245.0 L 530.8 250.5 L 533.2 256.3 L 535.6 262.3 L 538.0 268.6 L 540.4 275.3 L 542.8 282.4 L 545.2 290.2 L 547.6 298.9 L 550.0 310.0" stroke="#3b82f6" stroke-width="3" fill="none"/>
+<circle cx="310.0" cy="64.5" r="6" fill="#059669" stroke="#ffffff"/>
+<text x="310.0" y="52.5" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">fair coin: 1 bit</text>
+<circle cx="406.0" cy="93.8" r="6" fill="#dc2626" stroke="#ffffff"/>
+<text x="418.0" y="93.8" font-size="13" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">0.7: 0.881</text>
+<circle cx="502.0" cy="194.9" r="6" fill="#dc2626" stroke="#ffffff"/>
+<text x="514.0" y="194.9" font-size="13" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">0.9: 0.469</text>
+<circle cx="550.0" cy="310.0" r="6" fill="#dc2626" stroke="#ffffff"/>
+<text x="538.0" y="298.0" font-size="13" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">always heads: 0</text>
+</svg>

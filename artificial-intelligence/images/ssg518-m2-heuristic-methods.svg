@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 280" width="700" height="280" role="img">
+<title>Three heuristic methods. Greedy best-first follows the smallest h and reaches the goal at cost 7; A star follows the smallest g plus h and reaches it at cost 5; hill climbing stops on a small peak below the highest one</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="117.0" y="26.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Greedy: smallest h</text>
+<line x1="117.0" y1="60.0" x2="87.0" y2="125.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="93.0" y="83.5" width="18.0" height="17.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="102.0" y="97.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="117.0" y1="60.0" x2="157.0" y2="125.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="128.0" y="83.5" width="18.0" height="17.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="137.0" y="97.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="87.0" y1="125.0" x2="87.0" y2="195.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="78.0" y="151.0" width="18.0" height="17.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="87.0" y="165.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="157.0" y1="125.0" x2="157.0" y2="195.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="148.0" y="151.0" width="18.0" height="17.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="157.0" y="165.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<circle cx="117.0" cy="60.0" r="17" fill="#dbeafe" stroke="#1f2933"/>
+<text x="117.0" y="65.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A</text>
+<text x="138.0" y="50.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<text x="95.0" y="68.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">h = 3</text>
+<circle cx="87.0" cy="125.0" r="17" fill="#dbeafe" stroke="#1f2933"/>
+<text x="87.0" y="130.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">B</text>
+<text x="108.0" y="115.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">2</text>
+<text x="65.0" y="133.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">h = 2</text>
+<circle cx="157.0" cy="125.0" r="17" fill="#ffffff" stroke="#1f2933"/>
+<text x="157.0" y="130.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">C</text>
+<text x="179.0" y="133.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">h = 3</text>
+<circle cx="87.0" cy="195.0" r="17" fill="#fde68a" stroke="#1f2933"/>
+<text x="87.0" y="200.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">G</text>
+<text x="108.0" y="185.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">3</text>
+<text x="65.0" y="203.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">h = 0</text>
+<circle cx="157.0" cy="195.0" r="17" fill="#fde68a" stroke="#1f2933"/>
+<text x="157.0" y="200.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">G</text>
+<text x="179.0" y="203.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">h = 0</text>
+<text x="117.0" y="246.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">path cost 1 + 6 = 7</text>
+<text x="347.0" y="26.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A*: smallest f = g + h</text>
+<line x1="347.0" y1="60.0" x2="317.0" y2="125.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="323.0" y="83.5" width="18.0" height="17.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="332.0" y="97.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="347.0" y1="60.0" x2="387.0" y2="125.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="358.0" y="83.5" width="18.0" height="17.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="367.0" y="97.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="317.0" y1="125.0" x2="317.0" y2="195.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="308.0" y="151.0" width="18.0" height="17.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="317.0" y="165.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="387.0" y1="125.0" x2="387.0" y2="195.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="378.0" y="151.0" width="18.0" height="17.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="387.0" y="165.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<circle cx="347.0" cy="60.0" r="17" fill="#dbeafe" stroke="#1f2933"/>
+<text x="347.0" y="65.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A</text>
+<text x="368.0" y="50.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<text x="325.0" y="68.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0 + 3 = 3</text>
+<circle cx="317.0" cy="125.0" r="17" fill="#dbeafe" stroke="#1f2933"/>
+<text x="317.0" y="130.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">B</text>
+<text x="338.0" y="115.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">2</text>
+<text x="295.0" y="133.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1 + 2 = 3</text>
+<circle cx="387.0" cy="125.0" r="17" fill="#dbeafe" stroke="#1f2933"/>
+<text x="387.0" y="130.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">C</text>
+<text x="408.0" y="115.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">3</text>
+<text x="409.0" y="133.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">2 + 3 = 5</text>
+<circle cx="317.0" cy="195.0" r="17" fill="#fde68a" stroke="#1f2933"/>
+<text x="317.0" y="200.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">G</text>
+<text x="295.0" y="203.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">7 + 0 = 7</text>
+<circle cx="387.0" cy="195.0" r="17" fill="#fde68a" stroke="#1f2933"/>
+<text x="387.0" y="200.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">G</text>
+<text x="408.0" y="185.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">4</text>
+<text x="409.0" y="203.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">5 + 0 = 5</text>
+<text x="347.0" y="246.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">path cost 2 + 3 = 5</text>
+<text x="580.0" y="26.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Hill climbing: go uphill</text>
+<line x1="480.0" y1="210.0" x2="685.0" y2="210.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 480 195 C 510 190 515 125 540 125 C 565 125 565 180 585 180 C 610 180 605 65 635 65 C 665 65 660 195 685 197" stroke="#3b82f6" stroke-width="3" fill="none"/>
+<circle cx="498.0" cy="183.0" r="6" fill="#1f2933" stroke="none"/>
+<text x="506.0" y="203.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">start</text>
+<circle cx="540.0" cy="125.0" r="7" fill="#dc2626" stroke="none"/>
+<text x="540.0" y="110.0" font-size="12" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">stops here</text>
+<circle cx="635.0" cy="65.0" r="7" fill="#059669" stroke="none"/>
+<text x="635.0" y="52.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">best</text>
+<text x="580.0" y="246.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">stuck on a local maximum</text>
+<text x="350.0" y="270.0" font-size="12" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">red = order of visiting, on a line = cost of the step, yellow = goal</text>
+</svg>

@@ -1,0 +1,57 @@
+<svg role="img" width="354pt" height="236pt"
+ viewBox="0.00 0.00 354.00 236.00" xmlns="http://www.w3.org/2000/svg">
+<title>A small game tree. MIN takes 3 from 3 and 5, and 2 from 2 and 9, so MAX takes 3. Alpha-beta cuts the leaf 9</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(14.4 221.59)">
+<polygon fill="white" stroke="none" points="-14.4,14.4 -14.4,-221.59 339.4,-221.59 339.4,14.4 -14.4,14.4"/>
+<g id="node1" class="node">
+<polygon fill="#dbeafe" stroke="#1f2933" points="189,-207.19 135,-207.19 135,-169.19 189,-169.19 189,-207.19"/>
+<text xml:space="preserve" text-anchor="middle" x="162" y="-189.89" font-family="Helvetica,Arial,sans-serif" font-size="14.00">MAX</text>
+<text xml:space="preserve" text-anchor="middle" x="162" y="-174.89" font-family="Helvetica,Arial,sans-serif" font-size="14.00">3</text>
+</g>
+<g id="node2" class="node">
+<ellipse fill="#fde68a" stroke="#1f2933" cx="115" cy="-108.84" rx="29.34" ry="29.34"/>
+<text xml:space="preserve" text-anchor="middle" x="115" y="-110.54" font-family="Helvetica,Arial,sans-serif" font-size="14.00">MIN</text>
+<text xml:space="preserve" text-anchor="middle" x="115" y="-95.54" font-family="Helvetica,Arial,sans-serif" font-size="14.00">3</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M150.86,-168.86C144.62,-158.59 136.75,-145.63 129.97,-134.48"/>
+</g>
+<g id="node3" class="node">
+<ellipse fill="#fde68a" stroke="#1f2933" cx="210" cy="-108.84" rx="29.34" ry="29.34"/>
+<text xml:space="preserve" text-anchor="middle" x="210" y="-110.54" font-family="Helvetica,Arial,sans-serif" font-size="14.00">MIN</text>
+<text xml:space="preserve" text-anchor="middle" x="210" y="-95.54" font-family="Helvetica,Arial,sans-serif" font-size="14.00">2</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M173.38,-168.86C179.81,-158.5 187.93,-145.41 194.89,-134.19"/>
+</g>
+<g id="node4" class="node">
+<polygon fill="#ffffff" stroke="none" points="54,-36 0,-36 0,0 54,0 54,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-12.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">3</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M94.59,-87.24C79.15,-71.66 58.22,-50.52 43.76,-35.92"/>
+</g>
+<g id="node5" class="node">
+<polygon fill="#ffffff" stroke="none" points="144,-36 90,-36 90,0 144,0 144,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="117" y="-12.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">5</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M115.64,-79.24C115.97,-64.94 116.34,-48.12 116.62,-35.89"/>
+</g>
+<g id="node6" class="node">
+<polygon fill="#ffffff" stroke="none" points="235,-36 181,-36 181,0 235,0 235,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="208" y="-12.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">2</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M209.36,-79.24C209.03,-64.94 208.66,-48.12 208.38,-35.89"/>
+</g>
+<g id="node7" class="node">
+<polygon fill="#e5e7eb" stroke="none" points="325,-36 271,-36 271,0 325,0 325,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="298" y="-12.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00" fill="#6b7280">9</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#dc2626" stroke-dasharray="5,2" d="M230.41,-87.24C245.85,-71.66 266.78,-50.52 281.24,-35.92"/>
+<text xml:space="preserve" text-anchor="middle" x="277.22" y="-52.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00" fill="#dc2626"> &#160;cut</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 280" width="700" height="280" role="img">
+<title>One tree searched three ways, goal F. Breadth-first visits A B C D E F, depth-first A B D E C F, and uniform-cost A B C F at costs 0, 1, 4 and 5</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="117.0" y="26.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Breadth-first</text>
+<line x1="117.0" y1="60.0" x2="67.0" y2="125.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="83.0" y="83.5" width="18.0" height="17.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="92.0" y="97.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="117.0" y1="60.0" x2="167.0" y2="125.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="133.0" y="83.5" width="18.0" height="17.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="142.0" y="97.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="67.0" y1="125.0" x2="37.0" y2="195.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="43.0" y="151.0" width="18.0" height="17.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="52.0" y="165.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="67.0" y1="125.0" x2="92.0" y2="195.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="70.5" y="151.0" width="18.0" height="17.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="79.5" y="165.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="167.0" y1="125.0" x2="142.0" y2="195.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="145.5" y="151.0" width="18.0" height="17.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="154.5" y="165.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="167.0" y1="125.0" x2="197.0" y2="195.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="173.0" y="151.0" width="18.0" height="17.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="182.0" y="165.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<circle cx="117.0" cy="60.0" r="17" fill="#dbeafe" stroke="#1f2933"/>
+<text x="117.0" y="65.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A</text>
+<text x="138.0" y="50.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<circle cx="67.0" cy="125.0" r="17" fill="#dbeafe" stroke="#1f2933"/>
+<text x="67.0" y="130.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">B</text>
+<text x="88.0" y="115.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">2</text>
+<circle cx="167.0" cy="125.0" r="17" fill="#dbeafe" stroke="#1f2933"/>
+<text x="167.0" y="130.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">C</text>
+<text x="188.0" y="115.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">3</text>
+<circle cx="37.0" cy="195.0" r="17" fill="#dbeafe" stroke="#1f2933"/>
+<text x="37.0" y="200.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">D</text>
+<text x="58.0" y="185.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">4</text>
+<circle cx="92.0" cy="195.0" r="17" fill="#dbeafe" stroke="#1f2933"/>
+<text x="92.0" y="200.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">E</text>
+<text x="113.0" y="185.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">5</text>
+<circle cx="142.0" cy="195.0" r="17" fill="#fde68a" stroke="#1f2933"/>
+<text x="142.0" y="200.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">F</text>
+<text x="163.0" y="185.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">6</text>
+<circle cx="197.0" cy="195.0" r="17" fill="#ffffff" stroke="#1f2933"/>
+<text x="197.0" y="200.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">G</text>
+<text x="117.0" y="246.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A, B, C, D, E, F</text>
+<text x="347.0" y="26.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Depth-first</text>
+<line x1="347.0" y1="60.0" x2="297.0" y2="125.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="313.0" y="83.5" width="18.0" height="17.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="322.0" y="97.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="347.0" y1="60.0" x2="397.0" y2="125.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="363.0" y="83.5" width="18.0" height="17.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="372.0" y="97.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="297.0" y1="125.0" x2="267.0" y2="195.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="273.0" y="151.0" width="18.0" height="17.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="282.0" y="165.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="297.0" y1="125.0" x2="322.0" y2="195.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="300.5" y="151.0" width="18.0" height="17.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="309.5" y="165.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="397.0" y1="125.0" x2="372.0" y2="195.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="375.5" y="151.0" width="18.0" height="17.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="384.5" y="165.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="397.0" y1="125.0" x2="427.0" y2="195.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="403.0" y="151.0" width="18.0" height="17.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="412.0" y="165.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<circle cx="347.0" cy="60.0" r="17" fill="#dbeafe" stroke="#1f2933"/>
+<text x="347.0" y="65.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A</text>
+<text x="368.0" y="50.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<circle cx="297.0" cy="125.0" r="17" fill="#dbeafe" stroke="#1f2933"/>
+<text x="297.0" y="130.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">B</text>
+<text x="318.0" y="115.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">2</text>
+<circle cx="397.0" cy="125.0" r="17" fill="#dbeafe" stroke="#1f2933"/>
+<text x="397.0" y="130.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">C</text>
+<text x="418.0" y="115.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">5</text>
+<circle cx="267.0" cy="195.0" r="17" fill="#dbeafe" stroke="#1f2933"/>
+<text x="267.0" y="200.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">D</text>
+<text x="288.0" y="185.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">3</text>
+<circle cx="322.0" cy="195.0" r="17" fill="#dbeafe" stroke="#1f2933"/>
+<text x="322.0" y="200.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">E</text>
+<text x="343.0" y="185.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">4</text>
+<circle cx="372.0" cy="195.0" r="17" fill="#fde68a" stroke="#1f2933"/>
+<text x="372.0" y="200.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">F</text>
+<text x="393.0" y="185.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">6</text>
+<circle cx="427.0" cy="195.0" r="17" fill="#ffffff" stroke="#1f2933"/>
+<text x="427.0" y="200.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">G</text>
+<text x="347.0" y="246.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A, B, D, E, C, F</text>
+<text x="577.0" y="26.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Uniform-cost</text>
+<line x1="577.0" y1="60.0" x2="527.0" y2="125.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="543.0" y="83.5" width="18.0" height="17.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="552.0" y="97.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="577.0" y1="60.0" x2="627.0" y2="125.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="593.0" y="83.5" width="18.0" height="17.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="602.0" y="97.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="527.0" y1="125.0" x2="497.0" y2="195.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="503.0" y="151.0" width="18.0" height="17.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="512.0" y="165.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="527.0" y1="125.0" x2="552.0" y2="195.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="530.5" y="151.0" width="18.0" height="17.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="539.5" y="165.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="627.0" y1="125.0" x2="602.0" y2="195.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="605.5" y="151.0" width="18.0" height="17.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="614.5" y="165.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="627.0" y1="125.0" x2="657.0" y2="195.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="633.0" y="151.0" width="18.0" height="17.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="642.0" y="165.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<circle cx="577.0" cy="60.0" r="17" fill="#dbeafe" stroke="#1f2933"/>
+<text x="577.0" y="65.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A</text>
+<text x="598.0" y="50.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<circle cx="527.0" cy="125.0" r="17" fill="#dbeafe" stroke="#1f2933"/>
+<text x="527.0" y="130.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">B</text>
+<text x="548.0" y="115.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">2</text>
+<circle cx="627.0" cy="125.0" r="17" fill="#dbeafe" stroke="#1f2933"/>
+<text x="627.0" y="130.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">C</text>
+<text x="648.0" y="115.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">3</text>
+<circle cx="497.0" cy="195.0" r="17" fill="#ffffff" stroke="#1f2933"/>
+<text x="497.0" y="200.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">D</text>
+<circle cx="552.0" cy="195.0" r="17" fill="#ffffff" stroke="#1f2933"/>
+<text x="552.0" y="200.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">E</text>
+<circle cx="602.0" cy="195.0" r="17" fill="#fde68a" stroke="#1f2933"/>
+<text x="602.0" y="200.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">F</text>
+<text x="623.0" y="185.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">4</text>
+<circle cx="657.0" cy="195.0" r="17" fill="#ffffff" stroke="#1f2933"/>
+<text x="657.0" y="200.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">G</text>
+<text x="577.0" y="246.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A, B, C, F</text>
+<text x="350.0" y="270.0" font-size="12" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">red = order of visiting, on a line = cost of the step, yellow = goal</text>
+</svg>

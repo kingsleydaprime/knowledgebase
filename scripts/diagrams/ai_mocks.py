@@ -1,10 +1,12 @@
-"""Solve and draw the AI mock exams (old-unilag-systems-engineering/500l/ssg-518-mock-exam-2.md onwards).
+"""Solve and draw the AI mock exams (old-unilag-systems-engineering/500l/ssg-518-mock-exam-6.md, -7 and -8).
 
     python3 scripts/diagrams/ai_mocks.py      # run from the vault root
 
 Every number in the mock exams' questions and worked answers is computed here and
-asserted before anything is drawn. Mock Exam 1 is the real 2025/26 paper; its numbers
-live in ai_question_bank.py. Output: artificial-intelligence/images/mock*-*.svg.
+asserted before anything is drawn. These are our own papers, Mocks 6 to 8. They were Mocks
+2 to 4 until 2026-12-24, so the names here and the pictures keep mock2-, mock3- and mock4-.
+Mock 1 is the real 2025/26 paper (ai_question_bank.py); Mocks 2 to 5 are the real SSG 503
+papers (ssg518_mocks.py). Output: artificial-intelligence/images/mock[234]-*.svg.
 """
 import heapq
 import itertools
@@ -26,7 +28,7 @@ def H(ps):
     return -sum(float(p) * math.log2(p) for p in ps if p)
 
 
-# ---------- Mock 2 ----------
+# ---------- Mock 6 (was 2) ----------
 
 M2_RIPE = {"X": [(2, 7), (3, 8), (4, 9)], "Y": [(7, 2), (8, 3), (9, 1)]}
 M2_NEW = (5, 5)
@@ -148,7 +150,7 @@ def check_mock_2():
     assert len(leaves_seen(log)) == 10
     _, vals = backed_up(M2_TREE)
     assert (vals[(0,)], vals[(1,)]) == (7, 12)
-    print("mock 2: all numbers check")
+    print("mock 6: all numbers check")
     return done, gen, path, log
 
 
@@ -165,18 +167,18 @@ def draw_mock_2(done, gen, path, log):
         lines.append(f'{ids[a]} -> n{k}{style};')
     lines.append('}')
     save_dot('\n'.join(lines), 'mock2-8puzzle-astar.svg',
-             'The A star search tree for Mock 2, using Manhattan distance: from 2 3 blank, 1 5 6, 4 7 8, the six-move '
+             'The A star search tree for Mock 6, using Manhattan distance: from 2 3 blank, 1 5 6, 4 7 8, the six-move '
              'solution path is shaded yellow and joined by orange arrows; every node on it has f equal to 6, and each '
              'node shows g, h and f', OUT)
     abvals = {e[1]: e[4] for e in log if e[0] == 'node'}
     draw_game_tree(M2_TREE, 'mock2-alphabeta.svg',
-                   'The Mock 2 tree solved with alpha-beta: four levels MAX, MIN, MAX, MIN over sixteen leaves; the two MIN '
+                   'The Mock 6 tree solved with alpha-beta: four levels MAX, MIN, MAX, MIN over sixteen leaves; the two MIN '
                    'nodes under the root are 7 and 12, so the root is 12; the fourth leaf (14), the MIN node over 1 and 3, '
                    'the tenth leaf (7) and the MIN node over 8 and 10 are pruned and greyed out',
                    values=abvals, pruned_paths=pruned(log), xgap=44)
 
 
-# ---------- Mock 3 ----------
+# ---------- Mock 7 (was 3) ----------
 
 from svgkit import ACCENT, Svg, flowchart  # noqa: E402
 from ai_checkpoints import best_first, true_costs, neighbours  # noqa: E402
@@ -242,7 +244,7 @@ def check_mock_3():
     v, log = alphabeta(M3_TREE)
     assert v == minimax(M3_TREE) == 5
     assert pruned(log) == [(1, 1), (1, 2), (2, 2)] and leaves_seen(log) == [5, 9, 7, 2, 10, 4]
-    print("mock 3: all numbers check")
+    print("mock 7: all numbers check")
     return log
 
 
@@ -275,13 +277,13 @@ def draw_mock_3(log):
     s.save('mock3-landscape.svg', OUT)
     abvals = {e[1]: e[4] for e in log if e[0] == 'node'}
     draw_game_tree(M3_TREE, 'mock3-alphabeta.svg',
-                   'The Mock 3 tree solved with alpha-beta: a MAX root over three MIN nodes with leaves 5, 9, 7; 2, 11, 8; and '
+                   'The Mock 7 tree solved with alpha-beta: a MAX root over three MIN nodes with leaves 5, 9, 7; 2, 11, 8; and '
                    '10, 4, 12; the MIN nodes are 5, 2 and 4, so the root is 5; the leaves 11 and 8 under the second MIN node '
                    'and the leaf 12 under the third are pruned and greyed out',
                    values=abvals, pruned_paths=pruned(log), xgap=60)
 
 
-# ---------- Mock 4 ----------
+# ---------- Mock 8 (was 4) ----------
 
 from ai_question_bank import nim_value, nim_moves  # noqa: E402
 
@@ -399,7 +401,7 @@ def check_mock_4():
 
     # Q6: Nim from 6, MAX first
     assert nim_value((6,), "MAX") == 1 and nim_moves((6,)) == [(5, 1), (4, 2)]
-    print("mock 4: all numbers check")
+    print("mock 8: all numbers check")
     return roc, auc
 
 

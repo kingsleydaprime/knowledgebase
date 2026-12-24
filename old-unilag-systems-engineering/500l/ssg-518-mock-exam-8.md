@@ -5,7 +5,7 @@ minutes: 120
 choose: 4
 ---
 
-# SSG 518 Mock Exam 4
+# SSG 518 Mock Exam 8
 
 The last full practice paper in the format of the real SSG 518 (Artificial Intelligence II) exam, with new questions on the same topics. Like the real paper, it mixes "with the aid of a diagram" questions, calculations and a broken table you have to spot. Sit it like the real thing: closed book, on paper, with a calculator, in one go.
 
