@@ -160,14 +160,23 @@ class PasswordConfigTest {
 
 The same password hashed twice gives two different texts, because the salt is random. `matches` still works for both, because it reads the salt from the text. `upgradeEncoding` answers "was this made with old settings?". For an old `{bcrypt}` password it says `true`, and in part 2 the login uses that to store a fresh argon2 hash.
 
-**What does slow cost us?** On our laptop one argon2 hash took about 330 ms, and one SHA-256 about 0.0004 ms. That's the defence working. But each hash also needs 64 MB while it runs. We gave Java 256 MB and hashed 20 passwords at once: 17 of them failed with `OutOfMemoryError`. So before the API is public, it must limit how many logins run at the same time. Nothing calls the encoder from a route yet, so nobody can do this to us today.
-
-## Seeing a password stored
+## Seeing a password stored, and what it costs
 <!-- bite: c7b81666-1c76-450e-a294-45f78eb0ddef -->
 
 Sign-up and login side by side. The password goes in on both sides; it is never stored.
 
 ![Storing passwords with a delegating encoder: at sign-up argon2id mixes the password with a random salt into a slow one-way hash whose settings travel inside the stored text in users.password_hash; at login matches checks the typed password against that hash and an outdated hash is upgraded on the way in.](../../../images/sb5-password-hash.svg)
+
+**Slow is the point, but we pay for it too.** On our laptop one argon2 hash took about 330 ms, and one SHA-256 about 0.0004 ms. A thief pays that price for every guess. Our server pays it for every login, even one with a wrong password.
+
+**Memory is the bigger problem.** Each hash needs 64 MB while it runs. We gave Java 256 MB and hashed 20 passwords at once: 3 worked, and 17 failed with `OutOfMemoryError`. So an attacker wouldn't need anyone's password to hurt us. Sending many wrong logins together could be enough.
+
+There are two ways to fix it:
+
+1. **Let only a few hashes run at once.** Think of a kitchen with two burners: the third pot waits its turn. Two hashes at once need at most 128 MB, however many people log in. The price is waiting: if 20 people log in at the same moment, the last one waits about 3 seconds (10 turns of 330 ms).
+2. **Make each hash cheaper.** Spring's own default uses 16 MB. Logins get faster, but so does each guess for a thief. And it only moves the limit: 20 hashes at 16 MB still need 320 MB.
+
+We choose the first, because only that one puts a ceiling on memory. Part 2 adds it, in the same lesson that writes the login. Until then no route hashes a password, so nobody can use this against us.
 
 ## Step 2: sessions or tokens — and which Spring pieces?
 <!-- bite: 267e9f2a-8cdd-4214-9a89-e9e1544ec7e4 -->
@@ -316,7 +325,7 @@ Only the new and changed files are shown. Nothing uses them yet; part 2 builds t
 1. **Storing passwords, or fast hashes of them.** Never use MD5, SHA-1 or plain SHA-256 for a password.
 2. **Forgetting Bouncy Castle.** The project compiles without it, and breaks on the first sign-up.
 3. **No maximum password length.** Someone can send a password of many megabytes to keep your server busy. Part 2 accepts 10 to 128 characters.
-4. **Raising the settings without doing the sum.** Memory per hash × logins at the same time must fit in the memory Java has.
+4. **Raising the settings without doing the sum.** Memory for one hash × hashes running at once must fit in the memory Java has, with room left for everything else.
 5. **Making an encoder inside a service.** Ask for the `PasswordEncoder` bean. Otherwise two parts of the app can end up with different settings.
 6. **Adding the whole security starter to get the hashing.** It also locks every route. `spring-security-crypto` has the hashing alone.
 
