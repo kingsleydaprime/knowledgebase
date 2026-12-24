@@ -61,26 +61,34 @@ The wristband is an **access token**. The card is a **refresh token**.
 ## Step 1: never store passwords — and choose the encoder out loud
 <!-- bite: d95a9fd6-56b1-414f-b56e-97b0f91d2299 -->
 
-Here's the rule everything else rests on: **if your database is stolen, nobody's password should come with it.** People reuse passwords. If Ada's Mama Put password is also her email password, a leak from us empties her bank account.
+Everything here rests on one rule: **if your database is stolen, nobody's password should come with it.** People reuse passwords. If Ada's Mama Put password also opens her email, a leak from us can empty her bank account.
 
-So we store a **hash**. And not just any hash: a *slow* one designed for passwords. Fast hashes like SHA-256 are built to run billions of times a second, which is exactly what an attacker guessing passwords wants. Password hashes like **argon2** are deliberately slow and memory-hungry, so each guess costs real time and real memory, and they add a random **salt** to each hash, so two people with the same password get different hashes.
+So we store a **hash**, and not just any hash. SHA-256 is built to be fast, and a fast hash helps a thief try billions of guesses. A password hash like **argon2** is slow on purpose, and needs a lot of memory for every guess. It also mixes in a random **salt**, so two people with the same password get different hashes.
 
-Spring offers this through **Spring Security Crypto**, and there are three honest shapes. This subject picks the first — argued, not assumed:
+Which hash should we pick? Spring's crypto library offers two good ones:
 
-1. **A `DelegatingPasswordEncoder` defaulting to argon2 (this subject).** Spring Security Crypto ships both an argon2id encoder and the older BCrypt encoder behind one `PasswordEncoder` interface (`encode`, `matches`, `upgradeEncoding`). The delegating encoder prefixes each stored hash with the algorithm id (`{argon2}...`), so verification reads which algorithm made it, and `upgradeEncoding` detects hashes made at outdated settings for transparent rehashing on login. Argon2id keeps the vault-wide story the sibling subjects chose: the same PHC-shaped stored text (`$argon2id$v=19$m=...,t=...,p=...$salt$hash$...` inside the `{argon2}` prefix) and the same memory-hard defence, now through the framework's own library instead of a second hasher to justify.
-2. **BCrypt alone (the framework-native loser, named honestly).** `new BCryptPasswordEncoder()` is the spelling most Spring tutorials reach for first, and it is respectable — slow, salted, battle-tested. It loses on two counts here: its stored text is BCrypt's own format, readable by no sibling subject's tooling (the cross-subject PHC consistency the Flask subject argued for, weighed there against Werkzeug's scrypt, is worth the same money here); and BCrypt silently disregards password bytes past 72, a truncation argon2 does not have. As a *recognised legacy delegate* (`{bcrypt}` hashes still verify and upgrade), BCrypt stays in the map below. As the default for new passwords, argon2id wins.
-3. **An outside argon2 library wired by hand (rejected).** Calling a third-party argon2 binding directly would duplicate what Crypto already bundles, and every future reader would ask why the project's own framework library was bypassed.
+1. **argon2id, our choice.** It costs an attacker time *and* memory, and has no awkward length limit.
+2. **BCrypt.** It's older, trusted, and what most Spring tutorials use. But it only looks at the first 72 bytes of a password. Spring now refuses to hash a longer one: `password cannot be more than 72 bytes`.
 
-One dependency in `pom.xml`, beside the web starter. Boot's parent manages the Spring Security version, so — like the web starter — this block declares no `<version>` of its own:
+We'll use a **`DelegatingPasswordEncoder`**. It writes the name of the hash in front of each stored password, like `{argon2}...`. So the app can still check old `{bcrypt}` passwords, while every new one uses argon2.
+
+Add two libraries to `pom.xml`:
 
 ```xml
 <dependency>
     <groupId>org.springframework.security</groupId>
     <artifactId>spring-security-crypto</artifactId>
 </dependency>
+<dependency>
+    <groupId>org.bouncycastle</groupId>
+    <artifactId>bcprov-jdk18on</artifactId>
+    <version>1.86</version>
+</dependency>
 ```
 
-Not the whole `spring-boot-starter-security`: Step 2 says why this subject borrows the crypto (and next lesson, the JOSE) libraries without adopting the starter's filter chain. The encoder bean, in a new `auth/` feature package, with its argon2 settings named as settings — values to tune and assert, never hard-coded facts about a version nobody here has run:
+Boot picks the version of the first. The second, Bouncy Castle, does the argon2 calculation. Boot doesn't manage it, so we give the version that Spring Security 7.2.1 itself is built with. If you leave it out, the project compiles, then fails with `NoClassDefFoundError` the first time it hashes a password.
+
+Now `auth/PasswordConfig.java`, in a new `auth/` package:
 
 ```java
 package com.mamaput.mamaput.auth;
@@ -96,8 +104,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 @Configuration
 public class PasswordConfig {
 
-    // Starting settings, printed as settings: assert the stored text carries them
-    // (Step 1's check); the exact constructor and defaults on the pinned line are LIVE.
+    // Higher numbers make every guess slower, and every login too.
     private static final int ARGON2_SALT_LENGTH = 16;
     private static final int ARGON2_HASH_LENGTH = 32;
     private static final int ARGON2_PARALLELISM = 4;
@@ -114,20 +121,46 @@ public class PasswordConfig {
 }
 ```
 
-Read the contract the rest of the arc codes against: services depend on the `PasswordEncoder` interface, never on a concrete encoder, so a test can inject a fast fake and production can retune the bean in this one file. The stored text's shape (expected — verify it the first time this runs on the pinned line):
+A stored password then looks like this:
 
-```java
-String stored = passwordEncoder.encode("jollof-is-life");
-// expected shape: {argon2}$argon2id$v=19$m=65536,t=3,p=4$<random salt>$<hash>
-
-passwordEncoder.matches("jollof-is-life", stored);   // true
-passwordEncoder.matches("jollof-is-lyf", stored);    // false
-passwordEncoder.upgradeEncoding(stored);             // false at current settings
+```text
+{argon2}$argon2id$v=19$m=65536,t=3,p=4$eUjUGmCrRzd4CdQAqKuFcQ$AHfuDT7NyUTqdOSS/tUXckWhkY8NDDmTxtKD2vWg1ZI
 ```
 
-Encode the same password twice. Predict: are the two stored texts the same? They're different every time, because the salt is random. Yet `matches` works for both, because the salt and the settings are stored *inside* the hash text (`m=65536,t=3,p=4` means 64 MB of memory, 3 passes, 4 lanes at these settings). That self-describing text is also the upgrade path: when the settings rise, `upgradeEncoding` says "this one is old", and part 2's login re-encodes the just-presented password at the new settings — no password-reset campaign needed.
+Read it from the left: the hash's name, the settings (65536 KiB is 64 MB of memory, 3 passes, 4 lanes), the salt, and the hash itself. Everything needed to check a password later is inside the text.
 
-The sync cost note, thread-per-request shaped. Hashing and checking are deliberate CPU work on the request thread (the sibling subjects measured the argon2id-at-defaults class at roughly 50–100 ms a hash on a laptop, against about 0.01 ms for SHA-256: thousands of times slower, on purpose). In this servlet model there is no event loop to freeze; a login occupies its Tomcat thread for that slice, which is honest capacity arithmetic: one thread does roughly ten to twenty hashes a second at those settings, and the pool behind it does the rest. Rate limiting (Security 1) caps attempts far below that. The cost is the defence; measure yours in the Practice and budget it knowingly.
+This test shows how it behaves. Save it as `PasswordConfigTest.java` in the `auth` test folder:
+
+```java
+package com.mamaput.mamaput.auth;
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+class PasswordConfigTest {
+
+    private final PasswordEncoder encoder = new PasswordConfig().passwordEncoder();
+
+    @Test
+    void storesASlowSaltedHash() {
+        String stored = encoder.encode("jollof-is-life");
+
+        assertTrue(stored.startsWith("{argon2}$argon2id$v=19$m=65536,t=3,p=4$"));
+        assertNotEquals(stored, encoder.encode("jollof-is-life"));
+        assertTrue(encoder.matches("jollof-is-life", stored));
+        assertFalse(encoder.matches("jollof-is-lyf", stored));
+        assertFalse(encoder.upgradeEncoding(stored));
+    }
+}
+```
+
+The same password hashed twice gives two different texts, because the salt is random. `matches` still works for both, because it reads the salt from the text. `upgradeEncoding` answers "was this made with old settings?". For an old `{bcrypt}` password it says `true`, and in part 2 the login uses that to store a fresh argon2 hash.
+
+**What does slow cost us?** On our laptop one argon2 hash took about 330 ms, and one SHA-256 about 0.0004 ms. That's the defence working. But each hash also needs 64 MB while it runs. We gave Java 256 MB and hashed 20 passwords at once: 17 of them failed with `OutOfMemoryError`. So before the API is public, it must limit how many logins run at the same time. Nothing calls the encoder from a route yet, so nobody can do this to us today.
 
 ## Seeing a password stored
 <!-- bite: c7b81666-1c76-450e-a294-45f78eb0ddef -->
@@ -157,7 +190,12 @@ Mama Put's main client is a **phone app**, and we'll soon have more than one ser
 
 (If you were building a website only, sessions with an `httpOnly` cookie are often the simpler, better choice. Neither choice is wrong. Choose for your clients.)
 
-**Which Spring pieces carry this?** Here is the second decision of the lesson, made aloud because Spring's famous answer is a whole starter. `spring-boot-starter-security` would put Spring Security's filter chain in front of every request: a `SecurityFilterChain` bean, form-login and session-cookie defaults to disable, CSRF (cross-site request forgery) refusals for the phone app's `POST`s, and the authenticated identity living in a thread-local `SecurityContextHolder` that services cannot see in their signatures. This subject already built its three homes in [[backend/frameworks/spring-boot/02-the-core-backend/005-middleware|Middleware]] and [[backend/frameworks/spring-boot/02-the-core-backend/011-errors-2|Errors and Structured Responses 2]] — a servlet filter, handler interceptors, and one advice turning kinds into problems — and the arc's later lessons need identity *visible as method arguments* (services that demand to know who's asking). So this subject borrows Spring Security's **libraries** (crypto here; JOSE (JSON Object Signing and Encryption) signing next lesson) and keeps its own homes for everything else. The trade is stated so a reviewer can disagree knowingly: we give up the starter's one-line convenience and inherit the duty to wire the filter and gate ourselves (part 3); in exchange, every 401 this API ever sends keeps this subject's one problem shape, and no invisible thread-local decides who a service thinks is calling.
+**Should we add Spring's whole security package?** `spring-boot-starter-security` puts a chain of security filters in front of every request. It's a good tool, and many teams use it. We leave it out here for two reasons:
+
+1. We already have places for this work: the filter and interceptor from [[backend/frameworks/spring-boot/02-the-core-backend/005-middleware|Middleware]], and the one error shape from [[backend/frameworks/spring-boot/02-the-core-backend/011-errors-2|Errors and Structured Responses 2]].
+2. The starter keeps the logged-in user in a hidden place (`SecurityContextHolder`). We want to *see* the user as a method argument, so that you can read who is asking.
+
+So we borrow only Spring Security's libraries: password hashing now, and token signing in part 2. The price is that we wire the login check ourselves, in part 3.
 
 ## Step 3: the tables
 <!-- bite: bd7ca438-692e-4529-b1be-6fd35d75048a -->
@@ -176,8 +214,6 @@ CREATE TABLE users (
 
 CREATE UNIQUE INDEX users_email_idx ON users (lower(email));
 ```
-
-(`timestamptz` carries microseconds here, as [[backend/frameworks/spring-boot/03-designing-the-api-properly/019-listing-2|Listing 2]] established for `OFFSETDATETIME` mapping — no `timestamptz(3)` narrowing is needed or wanted.)
 
 The unique index is on `lower(email)`, so `Ada@Example.com` and `ada@example.com` can't be two accounts.
 
@@ -202,11 +238,11 @@ ALTER TABLE orders ADD COLUMN customer_id bigint REFERENCES users (id);
 CREATE INDEX orders_customer_id_idx ON orders (customer_id);
 ```
 
-`customer_id` can be empty because the orders placed before this lesson have no customer. Every new order will have one (part 3 wires it; the `Order` record gains a nullable `customerId` then, in the same change that reads the column).
+`customer_id` can be empty, because the orders placed before this lesson have no customer. From part 3, every new order will have one.
 
 Notice `refresh_tokens` stores a **hash** of the token too, not the token. If the table leaks, the tokens in it are useless.
 
-The Java shapes the repositories will speak, in the new `auth/` package — a role enum whose wire value is the database text, and the user record (the password hash rides along because login needs it; nothing that faces outside ever includes it):
+Two small Java types go with the tables. `auth/Role.java` is the list of roles, each with the text the database stores for it. `auth/User.java` is one user. It carries the password hash, because login needs it, so never send a `User` to a client:
 
 ```java
 package com.mamaput.mamaput.auth;
@@ -247,28 +283,29 @@ public record User(long id, String email, String name, String passwordHash, Role
 ## The Java in this lesson
 <!-- bite: 265baaf0-f2d3-443a-9303-0dda9f19e063 -->
 
-1. **`PasswordEncoder` as the injected type**: Services code against the interface (`encode`/`matches`/`upgradeEncoding`); the delegating bean in `PasswordConfig` is the only place a concrete algorithm is named. Retuning is one file.
-2. **`new DelegatingPasswordEncoder("argon2", Map.of(...))`**: The first argument is the default id written on every new hash (`{argon2}`); the map says which encoder verifies each prefixed hash. Old `{bcrypt}` hashes keep verifying through their delegate.
-3. **`Map.of("argon2", ..., "bcrypt", ...)`**: An immutable two-entry lookup. The map's keys are the algorithm ids `matches` dispatches on — a stored text with an unknown prefix is refused, not guessed at.
-4. **`Role.of(String)`**: The one translator between the database's lowercase text and the enum, beside the enum it serves — the same boundary discipline as `toDish` in the repositories.
-5. **`lower(email)` in a unique index**: Case-insensitive uniqueness enforced by the database itself, however the app spells the address.
+1. **`PasswordEncoder`**: This is an interface. The rest of the app asks for a `PasswordEncoder` and never names argon2, so changing the settings means changing one file.
+2. **`new DelegatingPasswordEncoder("argon2", Map.of(...))`**: The first argument is the name used for new passwords. The map says which encoder handles each name. A name that isn't in the map throws an `IllegalArgumentException`.
+3. **An enum with a field**: `CUSTOMER("customer")` runs the constructor, so each role carries its database text. `Role.of("staff")` goes the other way, from text to role.
+4. **`new PasswordConfig().passwordEncoder()` in the test**: The class is ordinary Java, so the test can make the encoder without starting Spring. That keeps it quick.
 
 ## Your project so far
 <!-- bite: befc01ac-3584-4ba3-869b-323f81dd39c6 -->
 
 ```text
 mama-put/
-├── pom.xml                                  ← + spring-security-crypto (Boot-managed version)
-└── src/main/
-    ├── resources/db/migration/
-    │   ├── V006__create_users.sql            ← NEW: users, roles, unique lower(email)
-    │   ├── V007__create_refresh_tokens.sql   ← NEW: hashed, expiring, single-use refresh tokens
-    │   └── V008__orders_belong_to_customers.sql ← NEW: orders.customer_id
-    └── java/com/mamaput/mamaput/
-        └── auth/
-            ├── PasswordConfig.java           ← NEW: delegating encoder bean (argon2 default)
-            ├── Role.java                     ← NEW: CUSTOMER / STAFF / ADMIN with wire values
-            └── User.java                     ← NEW: the row login speaks
+├── pom.xml                                  ← + spring-security-crypto, bcprov-jdk18on
+└── src/
+    ├── main/
+    │   ├── resources/db/migration/
+    │   │   ├── V006__create_users.sql                ← NEW
+    │   │   ├── V007__create_refresh_tokens.sql       ← NEW
+    │   │   └── V008__orders_belong_to_customers.sql  ← NEW: orders.customer_id
+    │   └── java/com/mamaput/mamaput/auth/
+    │       ├── PasswordConfig.java                   ← NEW: argon2 for new passwords
+    │       ├── Role.java                             ← NEW: customer, staff, admin
+    │       └── User.java                             ← NEW: one row of users
+    └── test/java/com/mamaput/mamaput/auth/
+        └── PasswordConfigTest.java                   ← NEW
 ```
 
 Only the new and changed files are shown. Nothing uses them yet; part 2 builds the tokens and the auth service.
@@ -276,11 +313,12 @@ Only the new and changed files are shown. Nothing uses them yet; part 2 builds t
 ## Common pitfalls
 <!-- bite: 0caa6752-b943-4e21-80e5-503f361290e1 -->
 
-1. **Storing passwords, or fast hashes of them.** Use the delegating encoder (argon2id default). Never MD5, SHA-1 or plain SHA-256 for passwords — and never `BCryptPasswordEncoder` alone without saying what was traded away (Step 1).
-2. **No maximum password length.** A huge password makes hashing eat CPU. Cap it at the door (part 2's input records do: 10–128 characters). Note BCrypt's 72-byte disregard in Step 1: another reason new hashes are argon2's.
-3. **Asserting encoder defaults as facts.** Constructor arguments, units and emitted string spellings on the pinned line are settings to assert (`m=`, `t=`, `p=` inside the stored text), not constants copied from a tutorial. The first real run checks them (LIVE).
-4. **Adding the whole security starter "for the encoder".** The crypto classes arrive with the narrow `spring-security-crypto` artifact; the starter would also install a filter chain this subject deliberately does not adopt (Step 2).
-5. **Hashing at call sites.** Services ask the injected `PasswordEncoder`. A `new Argon2PasswordEncoder(...)` inside a service method is a second, untestable policy hiding in the code.
+1. **Storing passwords, or fast hashes of them.** Never use MD5, SHA-1 or plain SHA-256 for a password.
+2. **Forgetting Bouncy Castle.** The project compiles without it, and breaks on the first sign-up.
+3. **No maximum password length.** Someone can send a password of many megabytes to keep your server busy. Part 2 accepts 10 to 128 characters.
+4. **Raising the settings without doing the sum.** Memory per hash × logins at the same time must fit in the memory Java has.
+5. **Making an encoder inside a service.** Ask for the `PasswordEncoder` bean. Otherwise two parts of the app can end up with different settings.
+6. **Adding the whole security starter to get the hashing.** It also locks every route. `spring-security-crypto` has the hashing alone.
 
 ## Check your understanding
 <!-- bite: b0565fde-31f5-45ac-9432-874cb6b6778f -->
@@ -297,7 +335,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Password hashes must be slow, so each guess costs an attacker real time and memory. The delegating argon2id default keeps that defence through Spring's own library and a PHC-shaped stored text the sibling subjects share; BCrypt alone would also be slow and salted, but trades away that consistency (Step 1).
+   Password hashes must be slow, so that every guess costs an attacker time and memory. SHA-256 and MD5 are fast. An encrypted password can be turned back into the password by anyone who gets the key.
 
    </details>
 
@@ -320,7 +358,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Two stated trades: BCrypt's stored format is its own, breaking the vault-wide PHC consistency the sibling subjects share (the same consideration that carried Flask past Werkzeug's scrypt), and BCrypt disregards password bytes past 72. BCrypt stays as a recognised `{bcrypt}` delegate so old hashes verify and upgrade; argon2id is the default for new ones.
+   BCrypt is slow and salted too, so it isn't a bad choice. But it uses only the first 72 bytes of a password, and it doesn't need much memory, which makes guessing on special hardware cheaper. We keep it in the map, so old `{bcrypt}` passwords still work and can be upgraded.
 
    </details>
 
@@ -347,24 +385,25 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   65536 — the `m=` setting the stored text should carry, present as a tunable setting and asserted by the checking test, not as an observed library default.
+   65536 KiB, which is 64 MB. You can see it in every stored password as `m=65536`.
 
    </details>
 
 ## Practice
 <!-- bite: dbf23736-d9dc-45aa-af32-0a1afed6a688 -->
 
-1. With the Boot parent resolving the new dependency (`./mvnw dependency:resolve` or any build), write a scratch test that encodes `"jollof-is-life"` twice, prints both stored texts, and asserts: both start with `{argon2}`, both `matches` true for the right password and false for a mistyped one, and the two texts differ.
-2. Time five encodes and five matches in that test, and five SHA-256 digests of the same text for contrast.
+1. Run `./mvnw test -Dtest=PasswordConfigTest`. Then remove the Bouncy Castle lines from `pom.xml` and run it again, so you know the error when you meet it. Put them back.
+2. Add to the test: hash a password with `new BCryptPasswordEncoder()`, put `{bcrypt}` in front, and check that `matches` and `upgradeEncoding` both answer `true`.
+3. Time ten hashes with `System.nanoTime()`. How many logins a second could one processor core check on your machine?
 
-**Done when** you can point at the `{argon2}$argon2id$...` text your run actually produced (or record how the pinned line's spelling differs, for the live check), and say roughly how many times slower hashing is than SHA-256 on your machine — and what that means for logins per Tomcat thread per second.
+**Done when** the test passes, you have your own time for one hash, and you can explain each part of a stored password.
 
 ## Before moving on
 <!-- bite: 4e01f9a9-8d42-4c7f-838c-0c4d81feb144 -->
 
-Passwords will be stored by a delegating encoder defaulting to argon2id, we've chosen short-lived tokens plus refresh tokens over sessions for a phone app — borrowing Spring's crypto and JOSE libraries without adopting its filter chain — and the tables are in place.
+We can store passwords safely, we've chosen short-lived tokens with refresh tokens, and the tables are ready.
 
-But nobody can log in yet. There's no token, nothing signs one, and nothing checks one.
+But nobody can log in yet. Nothing makes a token, and nothing checks one.
 
 **Next:** [[backend/frameworks/spring-boot/04-who-can-do-what/028-authentication-2|Authentication 2: Access and Refresh Tokens]]. Signing and checking JWTs with Spring's JOSE support, refresh tokens that rotate and catch thieves, and the auth service behind sign-up and login.
 
@@ -377,5 +416,5 @@ But nobody can log in yet. There's no token, nothing signs one, and nothing chec
 ## About this lesson
 <!-- bite: 5b740a79-1862-4c4d-9176-5efb34d1b162 -->
 
-- **Not run yet:** Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/04-who-can-do-what/025-authentication-1|Authentication 1: Passwords, Sessions and Tokens]]. Written from that lesson in Spring idiom (a `DelegatingPasswordEncoder` bean defaulting to argon2id over Spring Security Crypto, chosen aloud against BCrypt-alone and a hand-wired outside hasher; sessions versus tokens with the full security starter explicitly not adopted, its filter-chain and `SecurityContextHolder` costs named), against the post-API-Docs state (`V005` current, orders still ownerless), and not run as a whole. Every class printed here was compiled while writing against hand-written Spring stubs with the local Java 21, and the hash-text shape, settings arithmetic and route claims were modelled in the batch diagram script (`scripts/diagrams/spring_batch5.py`, asserted before drawing) — but no Maven resolution, no encoder behaviour, no emitted hash string and no migration run was observed, there being no Spring jars locally and no network installs; the `Argon2PasswordEncoder` constructor, units and PHC prefix spellings, and the Boot parent's management of `spring-security-crypto`'s version, head this batch's live-check list. The sibling subjects' measured hash timings are quoted as a class, not as measurements of this subject. Lessons pin `postgres:17`.
+- **Run:** 2026-12-24, on Spring Boot 4.2.1 (Spring Security 7.2.1), Java 21.0.13 and PostgreSQL 18.6. The encoder test, the three migrations, the timings and the `OutOfMemoryError` are from real runs, and practice tasks 1 and 2 were run too. All the routes from the last lesson still work. The security starter was not run.
 - **Level:** Intermediate. Lesson 27, part 1 of 3 on authentication, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers password hashing with a delegating argon2id encoder (chosen aloud over BCrypt alone), sessions versus tokens and the no-starter decision, and the users, refresh-token and order-ownership tables.

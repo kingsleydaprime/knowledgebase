@@ -41,6 +41,7 @@ BUILD = HERE / "target"
 SKIP = {"target", ".git", "HELP.md"}
 SEED = "stages/012/seed.sql"
 KEY = {"X-Staff-Key": "jollof123"}
+PROFILES = {"015a": "jpa", "015b": "jpa", "015c": "jooq", "015d": "jooq"}  # every other stage uses postgres
 PROBLEM = "application/problem+json"
 SUNSET = "2099-06-01T00:00:00Z"  # instead of the lesson's 2027 date, so these checks still pass after it
 
@@ -235,6 +236,41 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan) -> None:
             race(portions=5, orders=20)
         ok("GET", "/orders/1", 200, "createdAt")
         ok("POST", "/orders", 422, "not-enough-portions", b={"dishId": 1, "quantity": 3})
+    elif stage == "015b-idiomatic":  # read, check, write back: every order gets in
+        send_order = ("POST", "/orders", {"dishId": 1, "quantity": 1})
+        together(("PATCH", "/menu/1", {"portionsLeft": 5}))
+        same("5 plates oversold", together(*[send_order] * 20).count(201) > 5, True)
+        ok("POST", "/orders", 201, '"createdAt":"2', b={"dishId": 2, "quantity": 1})
+    elif stage in ("015a", "015b", "015c", "015d"):
+        # Under these profiles both repositories must really be on Postgres, or the rows would not be there.
+        ok("GET", "/menu", 200, '"name":"Jollof rice","priceNaira":1500,"available":true,"portionsLeft":40')
+        ok("POST", "/menu", 201, '"id":4', '"portionsLeft":30',
+           b={"name": "Ofada rice", "priceNaira": 2000, "portionsLeft": 30}, h=KEY)
+        ok("PATCH", "/menu/4", 200, b={"name": "Ofada", "priceNaira": 2100, "available": False, "portionsLeft": 9}, h=KEY)
+        sql("SELECT name, price_naira, available, portions_left FROM dishes WHERE id = 4", "Ofada|2100|f|9")
+        ok("GET", "/menu/4", 200, '"name":"Ofada","priceNaira":2100,"available":false,"portionsLeft":9')
+        ok("POST", "/orders", 422, "dish-unavailable", b={"dishId": 4, "quantity": 1})
+        ok("DELETE", "/menu/4", 204, h=KEY)
+        ok("DELETE", "/menu/4", 404, "dish-not-found", h=KEY)
+        ok("GET", "/menu/4", 404, "dish-not-found")
+        ok("POST", "/orders", 201, '"totalNaira":3000,"status":"pending","createdAt":"2', b={"dishId": 1, "quantity": 2})
+        sql("SELECT dish_id, quantity, total_naira, status FROM orders", "1|2|3000|pending")
+        sql("SELECT portions_left FROM dishes WHERE id = 1", "38")
+        ok("DELETE", "/menu/1", 409, "dish-has-orders", h=KEY)
+        ok("GET", "/orders/1", 200, '"totalNaira":3000', '"createdAt":"2')
+        ok("PATCH", "/orders/1/status", 200, '"status":"ready"', b={"status": "ready"})
+        sql("SELECT status FROM orders", "ready")
+        ok("GET", "/orders/99", 404, "order-not-found")
+        ok("PATCH", "/orders/99/status", 404, "order-not-found", b={"status": "ready"})
+        for _ in range(5):
+            race(portions=1, orders=2)
+        for _ in range(3):
+            race(portions=5, orders=20)
+        ok("POST", "/orders", 422, "not-enough-portions", b={"dishId": 1, "quantity": 3})
+        # An insert the database refuses must put the portions back.
+        sql("ALTER TABLE orders ADD CHECK (quantity <> 7)", "")
+        ok("POST", "/orders", 500, b={"dishId": 2, "quantity": 7})
+        sql("SELECT portions_left FROM dishes WHERE id = 2", "25")
     elif stage == "016":
         for _ in range(10):
             before = get("/menu/1")["data"]["portionsLeft"]
@@ -368,7 +404,7 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan) -> None:
         ok("POST", "/orders", 422, "kitchen-full", b={"dishId": 1, "quantity": 1})
     elif stage == "022":
         ok("GET", "/menu/1", 200, '"priceNaira":1500')
-    elif stage in ("023", "024", "025"):
+    elif stage in ("023", "024", "025", "027"):
         v1, v2 = '"priceNaira":1500', '"price":{"amount":150000,"currency":"NGN"}'
         old = {"Deprecation": "@1796083200", "Sunset": "Mon, 01 Jun 2099 00:00:00 GMT",
                "Link": '<https://mamaput.ng/docs/moving-to-v2>; rel="deprecation"'}
@@ -407,9 +443,22 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan) -> None:
                 "type": "integer", "format": "int32", "description": "In kobo. 150000 is ₦1,500.",
                 "example": 150000, "minimum": 1, "maximum": 10000000})
             ok("GET", "/swagger-ui.html", 200, "Swagger UI")
-        if stage == "025":
+        if stage >= "025":
             same("deprecated", {p.split("/")[1] for p, m in operations if document["paths"][p][m].get("deprecated")}, {"menu", "v1"})
             same("staff key", document["components"]["securitySchemes"]["staffKey"]["name"], "X-Staff-Key")
+        if stage == "027":
+            refused = "DO $$ BEGIN {}; RAISE 'it was let in'; EXCEPTION WHEN {} THEN NULL; END $$"
+            add = "INSERT INTO users (email, name, password_hash{}) VALUES ('{}', 'Ada', 'x'{})"
+            sql(add.format("", "ada@example.com", ""), "")
+            sql(refused.format(add.format("", "Ada@Example.com", ""), "unique_violation"), "")
+            sql(refused.format(add.format(", role", "b@example.com", ", 'boss'"), "check_violation"), "")
+            sql("SELECT id, role FROM users", "1|customer")
+            token = "INSERT INTO refresh_tokens (user_id, token_hash, expires_at) VALUES ({}, 'h', now())"
+            sql(token.format(1), "")
+            sql(refused.format(token.format(1), "unique_violation"), "")
+            sql("UPDATE orders SET customer_id = 1", "")
+            sql(refused.format("DELETE FROM users", "foreign_key_violation"), "")
+            sql("UPDATE orders SET customer_id = NULL; DELETE FROM users; SELECT count(*) FROM refresh_tokens", "0")
     elif stage != "001":
         raise SystemExit(f"no requests written for stage {stage}: add them to requests_for()")
 
@@ -435,13 +484,21 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
     count += 1
     if stage == "001":
         return count, problems
+    if stage.startswith("015c"):  # the tests have migrated the database, so generating again must give the saved classes
+        count += 1
+        again = subprocess.run(["./mvnw", "-B", "-ntp", "-q", "jooq-codegen:generate", f"-Ddb.url={env['DATABASE_URL']}"],
+                               cwd=project, env=env, capture_output=True, text=True, timeout=120)
+        saved = {r: p.read_bytes() for r, p in overlay(stage).items() if "/generated/" in r}
+        made = {r: p.read_bytes() for r, p in files_in(project).items() if "/generated/" in r}
+        if again.returncode or not saved or made != saved:
+            problems.append(f"{stage}: the jOOQ generator gave other classes: {again.stdout[-300:]}")
 
     port, log = free_port(), BUILD / f"{stage}.txt"
     env["SERVER_PORT"] = str(port)
     if database:
         env["DATABASE_URL"] = f"jdbc:postgresql://127.0.0.1:{pg}/run_{name}"
         if stage != "012":
-            env["SPRING_PROFILES_ACTIVE"] = "postgres"
+            env["SPRING_PROFILES_ACTIVE"] = PROFILES.get(stage[:4], "postgres")
     jar = next((project / "target").glob("*-SNAPSHOT.jar"))
     with log.open("w") as out:
         app = subprocess.Popen(["java", "-Xmx256m", "-jar", jar], env=env, stdout=out, stderr=subprocess.STDOUT)

@@ -139,6 +139,45 @@
       "src/main/java/com/mamaput/mamaput/orders/PgOrdersRepository.java"
     ]
   },
+  "015a": {
+    "base": "014",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/menu/DishEntity.java",
+      "src/main/java/com/mamaput/mamaput/menu/JpaDishRepository.java",
+      "src/main/java/com/mamaput/mamaput/menu/JpaMenuRepository.java"
+    ]
+  },
+  "015b": {
+    "base": "015a",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/orders/JpaOrderRepository.java",
+      "src/main/java/com/mamaput/mamaput/orders/JpaOrdersRepository.java",
+      "src/main/java/com/mamaput/mamaput/orders/OrderEntity.java",
+      "src/test/java/com/mamaput/mamaput/orders/KitchenListCountTest.java"
+    ]
+  },
+  "015b-idiomatic": {
+    "base": "015b",
+    "remove": [],
+    "embedded": []
+  },
+  "015c": {
+    "base": "014",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/menu/JooqMenuRepository.java"
+    ]
+  },
+  "015d": {
+    "base": "015c",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/orders/JooqOrdersRepository.java",
+      "src/test/java/com/mamaput/mamaput/orders/JooqOrdersTest.java"
+    ]
+  },
   "016": {
     "base": "014",
     "remove": [],
@@ -238,6 +277,19 @@
       "scripts/write-openapi.sh",
       "src/main/java/com/mamaput/mamaput/shared/OpenApiConfig.java",
       "src/test/java/com/mamaput/mamaput/OpenApiContractTest.java"
+    ]
+  },
+  "027": {
+    "base": "025",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/auth/PasswordConfig.java",
+      "src/main/java/com/mamaput/mamaput/auth/Role.java",
+      "src/main/java/com/mamaput/mamaput/auth/User.java",
+      "src/main/resources/db/migration/V006__create_users.sql",
+      "src/main/resources/db/migration/V007__create_refresh_tokens.sql",
+      "src/main/resources/db/migration/V008__orders_belong_to_customers.sql",
+      "src/test/java/com/mamaput/mamaput/auth/PasswordConfigTest.java"
     ]
   }
 }

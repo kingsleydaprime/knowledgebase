@@ -9,29 +9,31 @@ id: aebf4252-9de4-47c5-895d-1b03222c41e8
 ## Before you start
 <!-- bite: af6b46f9-97b6-4fa4-b95b-e74f8adb83f0 -->
 
-You should have [[backend/frameworks/spring-boot/02-the-core-backend/015a-spring-data-jpa-1-the-menu-repository|Optional 015a: Spring Data JPA 1]] done: `DishEntity` validated against `V001`, `JpaMenuRepository` answering under the `jpa` profile, orders still on Spring JDBC.
+You should have finished [[backend/frameworks/spring-boot/02-the-core-backend/015a-spring-data-jpa-1-the-menu-repository|Optional 015a: Spring Data JPA 1]]: the menu runs on JPA under the `jpa` profile, and orders still run on JDBC.
 
 After this lesson you will be able to:
 
-1. Place an order in JPA with a guarded update, where a count of zero means "too late".
-2. Spot the guarantee the idiomatic version loses — the price read — and restore it with one native statement, keeping Data with PostgreSQL 3's promise word for word.
-3. Load orders with their dishes three ways, and count the statements each shape sends: 51 lazy, 2 batched, 1 joined fetch — labelled modelled until your statistics log confirms them.
-4. Say who owns migrations when Hibernate is on the classpath, and why the answer here stays Flyway.
+1. Show why JPA's usual "read, check, change" code sells the last plate twice.
+2. Fix it with one SQL statement, run through JPA.
+3. Load orders with their dishes in three ways, and count the statements each one sends: 51, 2 or 1.
+4. Say who owns the tables when both Hibernate and Flyway are in the project.
 
 ## What the JPA orders repository is
 <!-- bite: 076ecf02-e47f-4f35-8e31-1a61b7ada54d -->
 
-The menu runs on JPA; orders still run on Data with PostgreSQL 3's transaction. Can JPA carry the last plate? The hand-written JDBC transaction holds the guarded `UPDATE ... RETURNING price_naira`, the price read inside the transaction, the whole careful dance. This lesson swaps that second repository in too, and does it honestly: first the idiomatic JPA way, then the version that keeps the price guarantee word for word. Along the way: relations counted three ways, and who owns migrations from now on.
+Mama has one plate of jollof left, and Ada and Bayo order at the same moment. In [[backend/frameworks/spring-boot/02-the-core-backend/014-data-with-postgres-3|Data with PostgreSQL 3]] we solved that with one `UPDATE` that checks and takes in a single step.
+
+Can JPA do the same job? First we write it the way most tutorials do, and watch it go wrong. Then we fix it. After that we look at the other famous ORM problem: one innocent line of Java that sends 51 queries.
 
 ## Where we stopped
 <!-- bite: 55731b94-2275-423a-bb6c-16a515682091 -->
 
-The app's mixed state, detour branch: `JpaMenuRepository` for the menu under `jpa`, `PgOrdersRepository` for orders under `postgres` — never both profiles at once (015a's pitfall 1), so the branch runs one profile per swap. The pool is shared; the tables are Flyway's; `ddl-auto=validate` watches the entity descriptions.
+Under the `jpa` profile, `JpaMenuRepository` serves the menu and `PgOrdersRepository` serves orders. This lesson replaces the second one, so put its profile back to `@Profile("postgres")`.
 
 ## Step 1: the order entity and its dish
 <!-- bite: 15a048b8-ad14-4c3f-ac8d-a5fdc31b5888 -->
 
-Two mappings carry this lesson. `orders/OrderEntity.java`, against `V002`: the many-to-one side is `@ManyToOne` pointing at the dish, deliberately **lazy** — the default for `@ManyToOne` is eager, and eager here would join-fetch every dish on every order read, hiding the counting lesson Step 4 exists to teach. Choosing lazy on purpose, and then counting what lazy costs, is the honest order. And `created_at`, which the record needs but the entity must never write (the database stamps it), appears with `insertable = false, updatable = false` — 015a's forward reference, kept:
+An order belongs to a dish. In the table that's a `dish_id` column. In JPA the entity holds the dish itself. `orders/OrderEntity.java`:
 
 ```java
 package com.mamaput.mamaput.orders;
@@ -47,6 +49,7 @@ import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import java.time.OffsetDateTime;
+import org.hibernate.annotations.Generated;
 
 @Entity
 @Table(name = "orders")
@@ -67,6 +70,7 @@ public class OrderEntity {
 
     private String status;
 
+    @Generated
     @Column(name = "created_at", insertable = false, updatable = false)
     private OffsetDateTime createdAt;
 
@@ -83,20 +87,36 @@ public class OrderEntity {
     public Order toOrder() {
         return new Order(id, dish.getId(), quantity, totalNaira, status, createdAt);
     }
-    // getters and setters for the remaining fields, in 015a's pattern
+
+    public Long getId() {
+        return id;
+    }
+
+    public DishEntity getDish() {
+        return dish;
+    }
+
+    public void setStatus(String status) {
+        this.status = status;
+    }
 }
 ```
 
-And `DishEntity` gains the other direction — the lazy collection lesson 015 promised would throw outside a transaction:
+Two parts are new:
+
+1. **`@ManyToOne(fetch = FetchType.LAZY)`**: Many orders belong to one dish. **Lazy** means "don't load the dish until someone asks for it". Until then `dish` is a **proxy**: a stand-in object that knows only the id. That's why `toOrder()` can call `dish.getId()` without a query.
+2. **`@Generated` on `createdAt`**: The database fills in `created_at`. `insertable = false, updatable = false` stops Hibernate from writing it. `@Generated` makes Hibernate read it back after the insert. Without `@Generated`, our new orders came back with `"createdAt": null`.
+
+`DishEntity` gets the other direction, a list of its orders:
 
 ```java
     @OneToMany(mappedBy = "dish", fetch = FetchType.LAZY)
     private List<OrderEntity> orders = new ArrayList<>();
 ```
 
-No cascade, deliberately: with no `cascade = CascadeType.REMOVE`, deleting a dish flushes a plain `DELETE` that the foreign key refuses (015a's trap, still shut). Add cascade removal here and Hibernate would delete the orders first — possibly what some other shop wants, never what Mama Put's 409 promises. The default is the policy; the annotation's absence is the decision, stated so a reviewer does not "fix" it.
+Import `OrderEntity`, `FetchType`, `OneToMany`, `ArrayList` and `List`. Don't add `cascade = CascadeType.REMOVE` here: it tells Hibernate to delete a dish's orders along with the dish, and we want the 409 instead.
 
-`orders/JpaOrderRepository.java` is the menu pattern again, plus the one custom query Step 4 needs:
+Last, `orders/JpaOrderRepository.java`, with one query for Step 4:
 
 ```java
 package com.mamaput.mamaput.orders;
@@ -115,9 +135,10 @@ public interface JpaOrderRepository extends JpaRepository<OrderEntity, Long> {
 ## Step 2: the idiomatic version, losing its guarantee
 <!-- bite: 13dc85f9-63ad-41d3-a5b9-dab956ed0bf0 -->
 
-`orders/JpaOrdersRepository.java`, first attempt — the way the tutorials teach it. Read the dish, check in Java, decrement the field, save both, all inside the transaction the repository call runs in:
+Here is the usual JPA way to place an order. Read the dish, check it in Java, change it, save the order:
 
 ```java
+    @Override
     @Transactional
     public Optional<Order> placeTakingPortions(long dishId, int quantity) {
         Optional<DishEntity> found = dishes.findById(dishId);
@@ -128,34 +149,56 @@ public interface JpaOrderRepository extends JpaRepository<OrderEntity, Long> {
         if (!dish.isAvailable() || dish.getPortionsLeft() < quantity) {
             return Optional.empty();
         }
-        int priceNaira = dish.getPriceNaira();
         dish.setPortionsLeft(dish.getPortionsLeft() - quantity);
-        dishes.save(dish);
-        OrderEntity order = new OrderEntity(dish, quantity, priceNaira * quantity);
+        OrderEntity order = new OrderEntity(dish, quantity, dish.getPriceNaira() * quantity);
         return Optional.of(orders.save(order).toOrder());
     }
 ```
 
-Swap the orders line (the `jpa` profile now also selects this adapter over the JDBC one; the in-memory orders class carries the amended `!postgres & !jpa` expression from 015a) and race two orders for one plate. It *mostly* works on a quiet day, which is what makes it dangerous. Two failures hide in it:
+It reads well, and it's inside a transaction. We ran it. Two orders raced for one plate, five times, and **both got a 201 every time**. Twenty orders raced for five plates, and all twenty got in.
 
-1. **Check-then-act, in Java.** Two transactions read `portionsLeft = 1` into two managed entities, both pass, both decrement their own copy to 0, both flush. The `CHECK (portions_left >= 0)` refuses the second flush — with a `DataIntegrityViolationException` at commit, not a clean "too late". The customer who lost the race gets a 500 where Data with PostgreSQL 3 answered 422, and the winner's price arithmetic happens on a stale entity. Hibernate offers pessimistic locking (`@Lock(LockModeType.PESSIMISTIC_WRITE)`) to close this — and it is still read-check-write wearing a lock, closing the race by making the second transaction wait to learn the same stale answer.
-2. **The price window.** `priceNaira` was read in an earlier statement than the decrement. A price `PATCH` committing in between charges this order yesterday's price — the exact guarantee the JDBC version's `RETURNING` exists to keep ("charged at the price the plate was taken at").
+Why? Ada's transaction and Bayo's both read `portionsLeft = 1`. Both pass the check. Both work out 1 − 1 = 0, and both write `0`. The rule `portions_left >= 0` in the table can't help, because 0 is allowed. A transaction doesn't stop this either: at Postgres's normal level, two transactions may read the same row at the same time.
 
-Read it once more and you can see the shape of the fix: the condition and the change must return to **one statement**, and the price must come back **from that statement**. JPA has a door for exactly that. It is not entity-shaped, and that is the point.
+There's a second bug. When Hibernate saves a changed dish, it writes *every* mapped column, including the price it read earlier. If Mama changes the price in between, the order puts the old price back. We changed the price 60 times while orders were coming in, and 7 of the changes were wiped out.
 
 ## Step 3: restore the guarantee with one native statement
 <!-- bite: 2f87402a-4b6c-462d-944b-5389feb194c3 -->
 
-Replace `placeTakingPortions` with the exact statement from Data with PostgreSQL 3, run through JPA's `EntityManager` as a native query — the escape hatch from lesson 015, doing its one job:
+The fix is the statement from lesson 014: check and take in one step, and get the price back from it. JPA lets you send your own SQL. That's called a **native query**, and you send it through the `EntityManager`, the object at the centre of JPA. Here is the whole `orders/JpaOrdersRepository.java`:
 
 ```java
-    @Transactional
+package com.mamaput.mamaput.orders;
+
+import com.mamaput.mamaput.menu.JpaDishRepository;
+import jakarta.persistence.EntityManager;
+import java.util.List;
+import java.util.Optional;
+import org.springframework.context.annotation.Profile;
+import org.springframework.stereotype.Repository;
+import org.springframework.transaction.annotation.Transactional;
+
+@Repository
+@Profile("jpa")
+public class JpaOrdersRepository implements OrdersRepository {
+
+    private final JpaOrderRepository orders;
+    private final JpaDishRepository dishes;
+    private final EntityManager entityManager;
+
+    public JpaOrdersRepository(JpaOrderRepository orders, JpaDishRepository dishes,
+                               EntityManager entityManager) {
+        this.orders = orders;
+        this.dishes = dishes;
+        this.entityManager = entityManager;
+    }
+
     @Override
+    @Transactional
     public Optional<Order> placeTakingPortions(long dishId, int quantity) {
         List<Integer> prices = entityManager.createNativeQuery(
                         "UPDATE dishes SET portions_left = portions_left - :quantity "
                                 + "WHERE id = :dishId AND available AND portions_left >= :quantity "
-                                + "RETURNING price_naira")
+                                + "RETURNING price_naira", Integer.class)
                 .setParameter("dishId", dishId)
                 .setParameter("quantity", quantity)
                 .getResultList();
@@ -166,109 +209,213 @@ Replace `placeTakingPortions` with the exact statement from Data with PostgreSQL
                 dishes.getReferenceById(dishId), quantity, prices.get(0) * quantity);
         return Optional.of(orders.save(order).toOrder());
     }
+
+    @Override
+    public Optional<Order> findById(long orderId) {
+        return orders.findById(orderId).map(OrderEntity::toOrder);
+    }
+
+    @Override
+    @Transactional
+    public Optional<Order> updateStatus(long orderId, String status) {
+        return orders.findById(orderId).map(order -> {
+            order.setStatus(status);
+            return order.toOrder();
+        });
+    }
+}
 ```
 
-(`entityManager` is an injected `@PersistenceContext EntityManager` field; `dishes.getReferenceById(dishId)` hands the new order its dish association without a `SELECT` — the dish row's existence is already proven by the guarded update that just matched it, and a reference that turns out wrong would fail at flush on the foreign key, rolling the decrement back with the insert.)
+Four things to see in `placeTakingPortions`:
 
-Three things make this the production shape rather than a relapse into hand-writing everything:
+1. **`:quantity` and `:dishId` are bound**, never pasted into the text. So it's as safe from SQL injection as the JDBC version.
+2. **`@Transactional` keeps the two statements together.** We made the insert fail on purpose, and the portions went back. Without the annotation, they stayed lost.
+3. **`getReferenceById`** gives a stand-in dish with only the id. The order needs nothing more, so no `SELECT` is sent.
+4. **Only this one method uses SQL.** `findById` and `updateStatus` stay ordinary JPA.
 
-- **It is parameterised.** `:quantity` and `:dishId` are bound parameters, the Data with PostgreSQL 2 rule in native dress. Pasting values into the string would rebuild SQL injection inside the ORM.
-- **It sits inside the same transaction** the adapter already runs in, on the same connection persistence context work uses below. Plain work (`findById`, `updateStatus`, the create) stays entity-shaped; the one statement where the guarantee lives goes native. That is the hybrid pattern, in one method.
-- **It is honest about what the Java Persistence Query Language cannot say.** A bulk update in that language — `@Modifying @Query("update DishEntity d set d.portionsLeft = d.portionsLeft - :q where ...")` — returns an affected-row *count*, never the price, and bulk updates bypass the persistence context (a dish entity loaded earlier in this transaction would still show the old portions). Returning the count closes the race but not the price window: you would read the price in a second statement and charge from that. Only `RETURNING` in the taking statement keeps the promise word for word. When Hibernate's query language grows a returning clause worth trusting, revisit; until then, native is the honest door.
+We ran the races again: one 201 and one 422, all five times. Twenty orders for five plates gave five 201s and fifteen 422s, all three times. And no price change was wiped out.
 
-Run the race again — two orders, one plate; twenty for five. One gets 201, the rest 422 `not-enough-portions`, every time, and every order's total is the price from its taking statement. Look at *why* once more: the condition and the change are still one statement on one row, so Postgres still locks the row and re-checks for the loser. The ORM changed who writes the other 95% of the SQL. It did not change where the guarantee lives, because guarantees live in the database or nowhere.
+`updateStatus` has no `save`, and that's correct here. `@Transactional` covers the whole method, so the order is still managed when `setStatus` runs, and Hibernate writes the change at the end. Compare that with `replace` in 015a.
+
+JPA has another fix: lock the dish while you read it, with `@Lock(LockModeType.PESSIMISTIC_WRITE)` on the finder. Then Bayo's read waits until Ada is done. We haven't run that version here. Lesson 016 uses the same idea in plain SQL.
 
 ## Step 4: relations, and counting what you send
 <!-- bite: 1d3b53a6-2e66-4dba-ab40-1b86db2664ac -->
 
-The kitchen screen wants orders with dish names. Three shapes, three statement counts — **modelled** arithmetic below (1 + 50, 2, 1), labelled as a model because nobody ran Hibernate while writing this lesson; Step 4's statistics snippet is how you confirm or correct them on your machine, and LIVE 151 queues the confirmation. The arithmetic itself is exact; which counts your pinned Hibernate version *actually* sends is the live part.
+The kitchen screen shows each order with its dish's name. Take 50 orders, each for a different dish. There are three ways to load them:
 
 ![Counting statements for 50 orders with their dish names: lazy loading sends 51 statements, a two-step batch sends 2, and a join fetch sends 1; if all 50 orders pointed at one dish, lazy loading would send 2 because the persistence context already holds that dish.](../../../images/sb3-counted-queries.svg)
 
-**Lazy, in a loop (51).** Load 50 orders, then touch each dish inside one transaction:
+1. **Lazy, in a loop: 51 statements.** One for the orders, then one for each dish when you call `getDish().getName()`. This is the **N+1 problem**. The code looks harmless, and that's what makes it dangerous.
+2. **Two steps: 2 statements.** Load the orders, collect the dish ids, and load all those dishes with one `IN` query.
+3. **Join fetch: 1 statement.** `join fetch o.dish` in Step 1's query brings each dish along with its order.
+
+If all 50 orders were for the *same* dish, lazy loading would send only 2, because Hibernate already remembers that dish after the first time. So always say what data you counted with.
+
+Don't trust these numbers: count them. Hibernate can keep statistics, and this test checks all of them. Save it as `KitchenListCountTest.java` in the `orders` test folder:
+
+<details><summary>KitchenListCountTest.java</summary>
 
 ```java
-// scratch counting demo — not app code; run inside a @Transactional test or shell
-List<OrderEntity> page = orders.findAll(Sort.by("id"));
-for (OrderEntity order : page) {
-    System.out.println(order.getId() + " " + order.getDish().getName());
+package com.mamaput.mamaput.orders;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import com.mamaput.mamaput.menu.DishEntity;
+import com.mamaput.mamaput.menu.JpaDishRepository;
+import jakarta.persistence.EntityManager;
+import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
+import org.hibernate.LazyInitializationException;
+import org.hibernate.SessionFactory;
+import org.hibernate.stat.Statistics;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.data.domain.Sort;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.transaction.annotation.Transactional;
+
+@SpringBootTest(properties = "spring.jpa.properties.hibernate.generate_statistics=true")
+@ActiveProfiles("jpa")
+@Transactional
+class KitchenListCountTest {
+
+    @Autowired
+    private JpaOrderRepository orders;
+    @Autowired
+    private JpaDishRepository dishes;
+    @Autowired
+    private EntityManager entityManager;
+
+    private Statistics statistics;
+
+    @BeforeEach
+    void fiftyOrdersForFiftyDishes() {
+        orders.deleteAllInBatch();
+        for (int i = 1; i <= 50; i++) {
+            DishEntity dish = dishes.save(new DishEntity("Dish " + i, 1000, true, 10));
+            orders.save(new OrderEntity(dish, 1, 1000));
+        }
+        startCounting();
+    }
+
+    private void startCounting() {
+        entityManager.flush();
+        entityManager.clear();
+        statistics = entityManager.getEntityManagerFactory()
+                .unwrap(SessionFactory.class).getStatistics();
+        statistics.clear();
+    }
+
+    @Test
+    void lazyInALoop() {
+        lazyLoop();
+        assertEquals(51, statistics.getPrepareStatementCount());
+    }
+
+    @Test
+    void lazyInALoopWithOneDish() {
+        DishEntity jollof = dishes.save(new DishEntity("Jollof", 1000, true, 10));
+        orders.deleteAllInBatch();
+        for (int i = 1; i <= 50; i++) {
+            orders.save(new OrderEntity(jollof, 1, 1000));
+        }
+        startCounting();
+        lazyLoop();
+        assertEquals(2, statistics.getPrepareStatementCount());
+    }
+
+    private void lazyLoop() {
+        for (OrderEntity order : orders.findAll(Sort.by("id"))) {
+            order.getDish().getName();
+        }
+    }
+
+    @Test
+    void twoSteps() {
+        List<OrderEntity> page = orders.findAll(Sort.by("id"));
+        Map<Long, String> names = dishes.findAllById(
+                        page.stream().map(order -> order.getDish().getId()).distinct().toList())
+                .stream().collect(Collectors.toMap(DishEntity::getId, DishEntity::getName));
+        assertEquals(50, names.size());
+        assertEquals(2, statistics.getPrepareStatementCount());
+    }
+
+    @Test
+    void joinFetch() {
+        for (OrderEntity order : orders.findAllWithDish()) {
+            order.getDish().getName();
+        }
+        assertEquals(1, statistics.getPrepareStatementCount());
+    }
+
+    @Test
+    void lazyOutsideTheTransaction() {
+        OrderEntity order = orders.findAll().getFirst();
+        entityManager.clear();
+        assertThrows(LazyInitializationException.class, () -> order.getDish().getName());
+    }
 }
 ```
 
-`findAll` is 1 statement. Each first `getDish()` touch per distinct dish is 1 more — **51** for 50 orders over 50 different dishes. Two honest caveats, both from lesson 015: all 50 orders pointing at *one* dish costs 2 in total (the identity map already holds that dish after the first touch), and the same loop *outside* a transaction throws `LazyInitializationException` on the first touch — the boundary announcing itself. In app code the adapter never lets this loop exist: it maps to `Order` records inside the transaction (and `toOrder()` reads only the lazy dish's *id*, which the foreign key already carries — `dish.getId()` on a lazy proxy does not initialise it).
+</details>
 
-**Two-step batch (2).** Load the orders, collect the dish ids, load the dishes in one `IN` query, stitch in a map:
+Run it with `./mvnw test -Dtest=KitchenListCountTest`. The class is `@Transactional`, so Spring undoes all its changes after each test, and your own orders are safe.
 
-```java
-List<OrderEntity> page = orders.findAll(Sort.by("id"));
-Map<Long, String> names = dishes.findAllById(
-                page.stream().map(o -> o.getDish().getId()).distinct().toList())
-        .stream().collect(java.util.stream.Collectors.toMap(
-                DishEntity::getId, DishEntity::getName));
-```
+Read the right counter. `getPrepareStatementCount()` counts every statement. `getQueryExecutionCount()` counts only queries like the one in Step 1, and leaves out the 50 lazy loads.
 
-2 statements, whatever the page size, and no join repetition. This is also the shape to reach for when the "many" side is the collection (`DishEntity.orders`): a join would repeat each dish per order row.
-
-**Join fetch (1).** The query declared in Step 1 — one joined statement, dish names already populated, safe to map after the loop because nothing lazy remains. For a `@OneToMany` collection the same trick multiplies parent rows (50 dishes with their orders join to 50+ rows of repeated dishes) and needs deduplication; for this many-to-one it is exact and simplest.
-
-And the counting instrument, for the practice below — Hibernate statistics, on in the detour branch only:
-
-```properties
-spring.jpa.properties.hibernate.generate_statistics=true
-```
-
-```java
-// scratch: read the counters around a shape
-entityManagerFactory.unwrap(SessionFactory.class).getStatistics().clear();
-// ... run one shape ...
-long statements = entityManagerFactory.unwrap(SessionFactory.class)
-        .getStatistics().getQueryExecutionCount();
-```
-
-Print the count per shape and compare with the modelled 51 / 2 / 1. If your version batches something the model did not (Hibernate's batch fetching settings can collapse lazy loads — a feature, discovered by counting, not by reading docs hopefully), the lesson's table is what gets corrected, in print, with your number. That is the habit lesson 015 asked for: the log is the truth, the model is the prediction.
+The last test shows the other danger. If you touch a lazy dish after Hibernate has let go of it, you get a `LazyInitializationException`. So turn entities into records inside the repository.
 
 ## Step 5: the rest of the repository, and who owns migrations
 <!-- bite: a833d133-8731-4c94-b8fd-d8a5bdc828f1 -->
 
-`findById` and `updateStatus` are one-liners over `JpaOrderRepository` (`findById(...).map(OrderEntity::toOrder)`; load, `setStatus`, `save`). The adapter is complete: plain work entity-shaped, the guarded take native, entities mapped to records before any return crosses the boundary.
+Two tools in this project now know about the tables: Flyway and Hibernate. Only one may change them, and it stays **Flyway**. A new column is a new migration file, exactly as before. Then you update the entity, and `validate` checks that the two agree.
 
-Who owns migrations now? You have two tools with opinions about one database: Flyway (`V001`, `V002`, the history table) and Hibernate. Two owners is not a plan, and here the decision is easier than in the sibling subjects (their ORMs bring migration tools that compete; Hibernate's schema generation is a development convenience, not a history keeper). **Flyway stays the owner.** Hibernate runs with `ddl-auto=validate` permanently in this branch: it compares the entities to the migrated tables at startup and refuses to boot on drift — the checked-against-migrations habit, enforced by the framework instead of by a comparison ritual. Schema changes are written as the next Flyway file, exactly as on the main track, and `validate` failing at startup is the entities telling you they have not caught up yet. Never `ddl-auto=update` against a database whose history you care about: it rewrites the schema to match the entities with no file, no review, and no record — the second-history problem wearing no uniform at all.
+Never use `ddl-auto=update` on a database you care about. It changes the tables to fit your classes, with no file to review and no record of what it did.
 
-(If you were only visiting JPA for this detour, the honest move is the reverse of adopting: delete the branch — starter, entities, properties — and keep the JDBC repositories as they were. The interfaces made that a deletion rather than a rewrite, which was the point of building them in Structuring.)
+If you only came to look around, delete the branch. Nothing above the repositories changed, so nothing else needs undoing.
 
 ## The Java in this lesson
 <!-- bite: 098e2f3f-0ea2-447f-8302-efbe785e5628 -->
 
-1. **`@ManyToOne(fetch = FetchType.LAZY)` stated aloud**: The fetch type is a counting decision before it is a mapping one. Inserted here on purpose so Step 4's lazy shape exists to be measured; in a real schema you would write the fetch the queries need and count to confirm.
-2. **`insertable = false, updatable = false` on `createdAt`**: The entity reads the database-stamped column and promises never to write it. Without the pair, Hibernate would try to insert `null`/now from Java and fight the column default.
-3. **`createNativeQuery(...).getResultList()` for `UPDATE ... RETURNING`**: JDBC reports returned rows for such a statement, and the native query API surfaces them. Bound parameters via `setParameter` — the named-bind rule, unchanged by the ORM around it.
-4. **`getReferenceById`**: A lazy handle: no `SELECT` now, real row operations fail at flush if the id was wrong. Safe here because the guarded update just proved the row exists and matched.
-5. **`join fetch`**: It instructs Hibernate to populate the association in the same joined statement. One query, fully initialised associations — the count Step 4 predicts, and the log verifies.
+1. **`createNativeQuery(sql, Integer.class)`**: This sends your own SQL and turns each row into an `Integer`. `getResultList()` works for an `UPDATE` here because `RETURNING` makes it answer with rows.
+2. **The warning about unchecked types**: `getResultList()` returns a plain `List`, so the compiler warns that it can't check the `List<Integer>`. We know it's right, because we asked for `Integer.class`.
+3. **`"select o from OrderEntity o join fetch o.dish"`**: This isn't SQL. It's JPA's own query language, which names classes and fields instead of tables and columns.
+4. **`order -> { order.setStatus(status); return order.toOrder(); }`**: A lambda with more than one statement needs braces and a `return`.
 
 ## Your project so far
 <!-- bite: 5ace3850-2df2-4f71-8e93-94bc62c4dfe0 -->
 
 ```text
 mama-put/
-├── src/main/resources/application.properties  ← + generate_statistics (detour branch, counting only)
-└── src/main/java/com/mamaput/mamaput/
-    └── orders/
-        ├── OrderEntity.java              ← NEW: @ManyToOne LAZY dish; read-only created_at
-        ├── JpaOrderRepository.java       ← NEW: JpaRepository + findAllWithDish (join fetch)
-        ├── JpaOrdersRepository.java      ← NEW: entity CRUD + native guarded take, @Profile("jpa")
-        ├── InMemoryOrdersRepository.java ← @Profile("!postgres & !jpa") (detour branch only)
-        └── (DishEntity gains the lazy @OneToMany orders collection, no cascade)
+└── src/
+    ├── main/java/com/mamaput/mamaput/
+    │   ├── menu/
+    │   │   └── DishEntity.java               ← + the lazy list of orders
+    │   └── orders/
+    │       ├── OrderEntity.java              ← NEW: the orders table as a class
+    │       ├── JpaOrderRepository.java       ← NEW: Spring Data, plus the join fetch
+    │       ├── JpaOrdersRepository.java      ← NEW: our OrdersRepository, on JPA
+    │       └── PgOrdersRepository.java       ← back to @Profile("postgres")
+    └── test/java/com/mamaput/mamaput/orders/
+        └── KitchenListCountTest.java         ← NEW: counts the statements
 ```
+
+The two new repositories have almost the same name. `JpaOrderRepository` is Spring Data's; `JpaOrdersRepository` is ours.
 
 ## Common pitfalls
 <!-- bite: 6877391e-c2cb-4306-ba8d-3717615ff65f -->
 
-1. **Read-check-write in Java, however idiomatic it looks.** Both transactions pass, the loser's flush eats a `CHECK` refusal, and the client gets a 500 for losing a race fairly. The condition belongs in the statement.
-2. **Touching lazy associations outside the boundary.** Controllers, serializers and tests-without-transactions all meet `LazyInitializationException` (open-session-in-view off) or silently hold connections (on). Map inside; return records.
-3. **Quoting the 51 without the shape.** One dish repeated 50 times lazy-loads in 2 statements. Count the shape you run; the identity map is part of the arithmetic.
-4. **Bulk updates beside a loaded persistence context.** They bypass managed entities: the dish you read earlier still shows old portions. One statement, one truth — or flush first and know you did.
-5. **`ddl-auto=update` "just for development".** It rewrites Flyway's tables to match the entities with no migration file. The first time it runs against a database anyone cares about is the incident.
-6. **Adding cascade remove while tidying.** `@OneToMany(cascade = REMOVE)` on `DishEntity.orders` turns the 409 delete refusal into silent order deletion. Absence of cascade is the policy (Step 1).
+1. **Read, check in Java, write back.** It sells the same plate twice, and no error tells you. Put the check inside the `UPDATE`.
+2. **Thinking `@Transactional` prevents that.** It makes your statements succeed or fail together. It doesn't stop someone else reading the same row.
+3. **Touching a lazy field after the transaction.** You get `LazyInitializationException`. Turn entities into records inside the repository.
+4. **A lazy field inside a loop.** That's the N+1 problem. Use `join fetch`, or load in two steps.
+5. **Mixing native updates with loaded entities.** If you load a dish and *then* change its row with your own SQL, the loaded entity still holds the old number.
+6. **Adding `cascade = REMOVE` to tidy up.** Deleting a dish would then delete its orders, and Mama's records with them.
 
 ## Check your understanding
 <!-- bite: c259fd07-0d7c-47ec-8902-c62e8ca54e4e -->
@@ -276,87 +423,87 @@ mama-put/
 Try each one before you open the answer.
 
 1. <!-- q: exact id="b595f9a6" answer="51" -->
-   Fifty orders, fifty different dishes, lazy loading inside one transaction, counted from a cold context. How many statements does the kitchen list send?
+   Fifty orders, fifty different dishes, lazy loading inside one transaction, with nothing loaded before. How many statements does the kitchen list send?
 
    <details><summary>Answer</summary>
 
-   `51`: one for the orders (`findAll`), one per dish on first touch. The two-step batch sends 2 and the join fetch 1 — for this shape. All 50 orders on one dish, lazy sends 2 (identity map), which is why the count is always quoted with its shape.
+   `51`: one for the orders, and one for each dish the first time it's touched. Two steps would send 2, and a join fetch 1.
 
    </details>
 
 2. <!-- q: mcq id="e4bcf676" -->
-   In the restored `placeTakingPortions`, where does the charged price come from, and why does it matter?
+   In the fixed `placeTakingPortions`, where does the price come from, and why does it matter?
 
-   - [ ] From a dish entity read before the decrement — fastest available
-   - [x] From `RETURNING price_naira` on the guarded native update itself — the same statement that took the portions
+   - [ ] From a dish entity read before the update, because that's fastest
+   - [x] From `RETURNING price_naira` on the update itself, so it's the price at the moment the plate was taken
    - [ ] From the client's request body, checked against the menu
    - [ ] From a second `SELECT` after the insert
 
    <details><summary>Answer</summary>
 
-   The guarded statement hands the price back as it takes the portions, inside the transaction — Data with PostgreSQL 3's guarantee in native dress. The idiomatic version's earlier read reopened the stale-price window by one statement.
+   One statement takes the plate and gives back the price. If the price were read earlier, it could change in between.
 
    </details>
 
 3. <!-- q: open id="f82844ae" -->
-   The counting loop from Step 4 runs but the `@Transactional` annotation is deleted from the scratch test. Walk what happens on each line, and name the setting that would mask it.
+   Someone calls `orders.findAll()` in a method without `@Transactional`, then loops over the orders calling `getDish().getName()`. What happens on each line? Which setting could hide the problem during a web request?
 
    <details><summary>Answer</summary>
 
-   `findAll` still works (its own repository transaction). The first `getDish().getName()` touch, on a detached proxy with no open context, throws `LazyInitializationException`. Turning `spring.jpa.open-in-view` back on would extend the context across the test/request and hide it — at the price of a held connection, which is why the detour runs it off.
+   `findAll` works, because it runs in its own small transaction. That transaction then ends, so the first `getDish().getName()` throws `LazyInitializationException`. Setting `spring.jpa.open-in-view=true` would hide it in a web request, by keeping Hibernate's memory and a database connection open for longer than you need.
 
    </details>
 
 4. <!-- q: gap id="8eb231f6" answers="native" -->
-   The guarded take runs as a ___ SQL query through the `EntityManager`, because bulk updates in the Java Persistence Query Language return only a row count — never the price.
+   The safe take is sent as a ___ query: our own SQL, run through the `EntityManager`.
 
    <details><summary>Answer</summary>
 
-   A native query. `UPDATE ... RETURNING price_naira` is SQL the Java Persistence Query Language cannot express faithfully; the escape hatch is parameterised, so it costs no injection safety.
+   A native query. The values are still bound with `setParameter`, so it's safe from SQL injection.
 
    </details>
 
 5. <!-- q: mcq id="cdb570bd" -->
-   Who owns this database's migration history in the JPA detour?
+   Who owns the tables in this project once JPA is added?
 
-   - [x] Flyway, permanently — Hibernate runs `validate` only, and refuses to boot when entities and tables drift
-   - [ ] Hibernate, via `ddl-auto=update` at startup
-   - [ ] Both, alternating by environment
-   - [ ] Nobody; the entities' startup check replaces migrations
+   - [x] Flyway. Hibernate only checks that the entities match, and refuses to start if they don't
+   - [ ] Hibernate, through `ddl-auto=update` at startup
+   - [ ] Both, one in development and one in production
+   - [ ] Nobody; the check at startup replaces migrations
 
    <details><summary>Answer</summary>
 
-   Flyway. `validate` is a comparison, not a history: it can refuse a drifted schema, but it cannot tell you how the tables got that way, or rebuild last month's database. One owner, reviewed files, exactly as on the main track.
+   Flyway. `validate` can say "these don't match", but it can't rebuild the tables or tell you how they got that way. The migration files can.
 
    </details>
 
 ## Practice
 <!-- bite: cd11b70b-ddfe-449f-8524-5f2dd9820e11 -->
 
-1. Turn `generate_statistics` on for one run. Count all three kitchen-list shapes (lazy in a transaction, two-step, join fetch) over a seeded 50-orders-over-50-dishes set and write the three numbers beside the modelled 51 / 2 / 1. Where they differ, the statistics log wins — write down what your version actually sent. Then re-run lazy with all 50 orders on one dish and explain the number you get.
-2. Race the JPA orders repository: two orders for one portion, then twenty for five, through the HTTP routes under the `jpa` profile. Confirm one 201 and the rest 422, and that no `DataIntegrityViolationException` reaches a client log line as a 500.
+1. Put Step 2's version of `placeTakingPortions` into your project. Set jollof to one plate, and race two orders with the `curl` commands from lesson 014. How many 201s do you get? Put the fixed version back and race again.
+2. Run `KitchenListCountTest`. Then change 51 to 50 and run it again. What does the failure message tell you?
+3. Remove `@Generated` from `createdAt`, place an order, and look at the answer. Put it back.
 
-**Done when** your three counted numbers are written down with the shape each belongs to, the same-dish lazy count is explained by the identity map, and the race through JPA gives exactly the Data with PostgreSQL 3 finish line.
+**Done when** you've seen two 201s for one plate with your own eyes, the fixed version gives one 201 and one 422, and you can explain what each of the 51 statements loads.
 
 ## Before moving on
 <!-- bite: 1303c2d9-1e53-4279-b086-da0de285384b -->
 
-The orders run on JPA behind the same interfaces: relation counted, guarantee restored with a native statement inside the transaction, migrations still Flyway's. The menu needed one translation (flush-time `DataIntegrityViolationException`); orders needed the escape hatch — the hybrid pattern, proven on the hardest query in the project.
+Both repositories now run on JPA. Most methods got shorter. The one that mattered most needed SQL you already knew how to write, and that's normal: teams use an ORM for the plain work, and SQL where it counts.
 
-The second pair starts from the same JDBC state and takes the opposite road: not entities at all, but SQL you write, checked by the compiler against classes generated from this very schema.
+The next pair of lessons takes the opposite road. You write all the SQL yourself again, but this time the Java compiler checks it.
 
-**Next:** [[backend/frameworks/spring-boot/02-the-core-backend/015c-jooq-1-the-menu-repository|Optional 015c: jOOQ 1]]. **Next (main track, anytime):** [[backend/frameworks/spring-boot/02-the-core-backend/016-transactions-and-isolation-1|Transactions and Isolation 1]].
+**Next:** [[backend/frameworks/spring-boot/02-the-core-backend/015c-jooq-1-the-menu-repository|Optional 015c: jOOQ 1]]. **Back to the main track, any time:** [[backend/frameworks/spring-boot/02-the-core-backend/016-transactions-and-isolation-1|Transactions and Isolation 1]].
 
 ## Related
 <!-- bite: bdbf8310-ed04-46dc-9ff9-6e4097f0012f -->
 
 - [[backend/frameworks/spring-boot/02-the-core-backend/015a-spring-data-jpa-1-the-menu-repository|Optional 015a]]: the menu repository and entity this builds on
-- [[backend/frameworks/spring-boot/02-the-core-backend/014-data-with-postgres-3|Data with PostgreSQL 3]]: the JDBC original whose guarantee this version keeps
-- [[backend/05-database-internals/11-orms-and-n-plus-1/index|ORMs and N+1]]: join versus batch, and counting the queries
+- [[backend/frameworks/spring-boot/02-the-core-backend/014-data-with-postgres-3|Data with PostgreSQL 3]]: the JDBC version of the last plate
+- [[backend/05-database-internals/11-orms-and-n-plus-1/index|ORMs and N+1]]: join or batch, and counting the queries
 
 ## About this lesson
 <!-- bite: 2203952f-0a60-42fa-95d0-93b7248eb246 -->
 
-- **Not run yet:** written without running against a real Spring Boot application (no Maven and no Spring jars locally, and no network installs were made). Every class printed here was compiled while writing against hand-written stubs for the Spring Data JPA and Hibernate statistics APIs, and the guarded native statement's SQL shape was exercised on the labelled scratch `postgres:16-alpine` — stubs and scratch SQL prove syntax and statement semantics, NOT Hibernate's flushing, lazy loading, statistics counts or native-query row handling. The 51 / 2 / 1 counts in Step 4 are modelled arithmetic for the stated shape, labelled as such in the lesson, with confirmation queued in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`, entry 151: follow the lesson in your Mama Put project, fix whatever the run shows in the lesson, then delete this line and those rows.
-
-**Level:** Intermediate, optional. Optional lesson 015b in [[backend/frameworks/spring-boot/index|Spring Boot]], part 2 of 2 on Spring Data JPA, completing the first detour pair (015a–015b) after Data with PostgreSQL 3. Written against the Boot 3.5.x line's managed Spring Data JPA and Hibernate versions, PostgreSQL 17, Flyway remaining the migration owner under `ddl-auto=validate`.
+- **Run:** 2026-12-24, on Spring Boot 4.2.1 (Hibernate 7.4), Java 21.0.13 and PostgreSQL 18.6. The counts 51, 2, 2 and 1 come from `KitchenListCountTest`, and the race results in Steps 2 and 3 from real requests. Taking out `@Generated`, and then the `@Transactional` on `placeTakingPortions`, broke the checks as it should. Not run: the `PESSIMISTIC_WRITE` lock, `cascade = REMOVE` and `open-in-view=true`.
+- **Level:** Intermediate, optional. Part 2 of 2 on Spring Data JPA, in [[backend/frameworks/spring-boot/index|Spring Boot]].
