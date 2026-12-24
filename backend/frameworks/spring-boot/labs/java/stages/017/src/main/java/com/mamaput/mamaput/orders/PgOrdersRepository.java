@@ -1,0 +1,144 @@
+package com.mamaput.mamaput.orders;
+
+import java.util.OptionalInt;
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.time.OffsetDateTime;
+import java.util.List;
+import java.util.Map;
+import java.util.Optional;
+import org.springframework.context.annotation.Profile;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.stereotype.Repository;
+import com.mamaput.mamaput.shared.Transactions;
+
+@Repository
+@Profile("postgres")
+public class PgOrdersRepository implements OrdersRepository {
+
+    private static final String COLUMNS =
+            "id, dish_id, quantity, total_naira, status, created_at";
+
+    private final NamedParameterJdbcTemplate jdbc;
+    private final Transactions transactions;
+
+    public PgOrdersRepository(NamedParameterJdbcTemplate jdbc, Transactions transactions) {
+        this.jdbc = jdbc;
+        this.transactions = transactions;
+    }
+
+    static Order toOrder(ResultSet rs) throws SQLException {
+        return new Order(
+                rs.getLong("id"),
+                rs.getLong("dish_id"),
+                rs.getInt("quantity"),
+                rs.getInt("total_naira"),
+                rs.getString("status"),
+                rs.getObject("created_at", OffsetDateTime.class));
+    }
+
+    @Override
+    public Optional<Order> placeTakingPortions(long dishId, int quantity) {
+        try {
+            return transactions.inSerializable(() -> {
+                if (pendingPlates() + quantity > KITCHEN_LIMIT) {
+                    throw new KitchenFullException();
+                }
+                List<Integer> taken = jdbc.query(
+                        "UPDATE dishes SET portions_left = portions_left - :quantity "
+                                + "WHERE id = :dishId AND available AND portions_left >= :quantity "
+                                + "RETURNING price_naira",
+                        Map.of("dishId", dishId, "quantity", quantity),
+                        (rs, rowNum) -> rs.getInt("price_naira"));
+                if (taken.isEmpty()) {
+                    return Optional.<Order>empty();
+                }
+                int priceNaira = taken.get(0);
+                return Optional.of(jdbc.queryForObject(
+                        "INSERT INTO orders (dish_id, quantity, total_naira) "
+                                + "VALUES (:dishId, :quantity, :totalNaira) RETURNING " + COLUMNS,
+                        Map.of("dishId", dishId, "quantity", quantity,
+                                "totalNaira", priceNaira * quantity),
+                        (rs, rowNum) -> toOrder(rs)));
+            });
+        } catch (RuntimeException ex) {
+            if ("40001".equals(Transactions.sqlStateOf(ex))) {
+                throw new BusyTryAgainException();
+            }
+            throw ex;
+        }
+    }
+
+    @Override
+    public long pendingPlates() {
+        return jdbc.queryForObject(
+                "SELECT coalesce(sum(quantity), 0) FROM orders WHERE status = 'pending'",
+                Map.of(), Long.class);
+    }
+
+    @Override
+    public Optional<Order> findById(long orderId) {
+        List<Order> rows = jdbc.query(
+                "SELECT " + COLUMNS + " FROM orders WHERE id = :id",
+                Map.of("id", orderId),
+                (rs, rowNum) -> toOrder(rs));
+        return rows.stream().findFirst();
+    }
+
+    @Override
+    public Optional<Order> updateStatus(long orderId, String status) {
+        List<Order> rows = jdbc.query(
+                "UPDATE orders SET status = :status WHERE id = :id RETURNING " + COLUMNS,
+                Map.of("id", orderId, "status", status),
+                (rs, rowNum) -> toOrder(rs));
+        return rows.stream().findFirst();
+    }
+
+    @Override
+    public Optional<Order> findByIdForUpdate(long orderId) {
+        List<Order> rows = jdbc.query(
+                "SELECT " + COLUMNS + " FROM orders WHERE id = :id FOR UPDATE",
+                Map.of("id", orderId),
+                (rs, rowNum) -> toOrder(rs));
+        return rows.stream().findFirst();
+    }
+
+    @Override
+    public OptionalInt adjustPortions(long dishId, int delta) {
+        List<Integer> prices = jdbc.query(
+                "UPDATE dishes SET portions_left = portions_left - :delta WHERE id = :dishId "
+                        + "AND portions_left >= :delta AND (available OR :delta <= 0) "
+                        + "RETURNING price_naira",
+                Map.of("dishId", dishId, "delta", delta),
+                (rs, rowNum) -> rs.getInt("price_naira"));
+        return prices.isEmpty() ? OptionalInt.empty() : OptionalInt.of(prices.get(0));
+    }
+
+    @Override
+    public boolean setQuantity(long orderId, int quantity, int totalNaira) {
+        int changed = jdbc.update(
+                "UPDATE orders SET quantity = :quantity, total_naira = :totalNaira WHERE id = :id",
+                Map.of("id", orderId, "quantity", quantity, "totalNaira", totalNaira));
+        return changed == 1;
+    }
+
+    @Override
+    public KitchenSummary summary() {
+        long[] pending = jdbc.queryForObject(
+                "SELECT count(*) AS orders, coalesce(sum(quantity), 0) AS plates "
+                        + "FROM orders WHERE status = 'pending'",
+                Map.of(),
+                (rs, rowNum) -> new long[]{rs.getLong("orders"), rs.getLong("plates")});
+        long takings = jdbc.queryForObject(
+                "SELECT coalesce(sum(total_naira), 0) FROM orders "
+                        + "WHERE created_at >= date_trunc('day', now() AT TIME ZONE 'Africa/Lagos') "
+                        + "AT TIME ZONE 'Africa/Lagos'",
+                Map.of(),
+                Long.class);
+        List<DishStock> dishes = jdbc.query(
+                "SELECT name, portions_left FROM dishes WHERE available ORDER BY name",
+                Map.of(),
+                (rs, rowNum) -> new DishStock(rs.getString("name"), rs.getInt("portions_left")));
+        return new KitchenSummary(pending[0], pending[1], takings, dishes);
+    }
+}

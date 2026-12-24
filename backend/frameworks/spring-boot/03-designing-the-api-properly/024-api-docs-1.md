@@ -9,7 +9,7 @@ id: adcfe5f2-4e0f-409e-8c23-c431e58715c6
 ## Before you start
 <!-- bite: 23bee509-aeaf-46f6-ba9a-722eb0c67309 -->
 
-You should have v1 and v2 running side by side from [[backend/frameworks/spring-boot/03-designing-the-api-properly/023-versioning-2|Versioning 2]]. The operation count pinned there — 30 — is this lesson's neighbour and the next lesson's contract.
+You should have v1 and v2 running side by side from [[backend/frameworks/spring-boot/03-designing-the-api-properly/023-versioning-2|Versioning 2]].
 
 After this lesson you will be able to:
 
@@ -22,32 +22,33 @@ After this lesson you will be able to:
 
 The phone team keeps asking on WhatsApp what v2 looks like. Every answer already exists, in our controllers and records. So how do we turn those records into documentation that can never fall out of date? OpenAPI is the standard file format for that description, so tools can read it too: they can draw a docs website, let you try requests in the browser, and even write client code for you. If you have ever used a "Try it out" button on a developer website, or seen a page with every endpoint listed in green and blue boxes, that was almost certainly drawn from an OpenAPI file.
 
-This is part 1 of 2. Here the records learn to describe themselves and springdoc prints the document from the controllers. Part 2 serves it properly for both versions, counts its operations against a pin of 30, and keeps it honest in the repo.
+This is part 1 of 2. Here the records learn to describe themselves and springdoc prints the document from the controllers. Part 2 marks v1 as deprecated in it, saves it as a file, and tests that it stays true.
 
-## Choosing the generator, out loud
+## Choosing the tool
 <!-- bite: a8911300-8234-4245-812d-43923d86ac56 -->
 
-Boot generates **no** OpenAPI document by itself — `spring-boot-starter-webmvc` serves routes, not descriptions of them. The three honest options, as this subject sees them:
+Spring Boot doesn't write an OpenAPI document by itself. There are two ways to get one:
 
-1. **springdoc-openapi (this subject's choice).** Boot's ecosystem incumbent: one dependency, and at startup it scans the `@RestController` mappings, reads handler parameters and `@RequestBody` records, turns Bean Validation constraints into JSON Schema limits, and serves the assembled document at `/v3/api-docs` with Swagger UI at `/swagger-ui.html`. It is generation *from the route table* — add a handler method and the document grows it — which is the property that matters. Its costs are real and named below: the document exists only while the app runs (part 2 snapshots it to a file for review), schemas for `Map`-typed corners stay vague, and the exact emitted keys are a live check on this batch's list.
-2. **A hand-maintained spec builder** (a function returning the whole document as data, as the Express subject does). Total control, no dependency — and every shape is a second copy maintained by memory. It has one virtue springdoc lacks: the document is one readable file with hand-written error meanings per operation. It loses on the property above: nothing connects it to the handler mappings, so a forgotten route is a silently missing page.
-3. **Generating from the records alone, without a scanner.** Tempting, because our records already carry the shapes — and incomplete as the whole answer: records do not know their routes, status codes or which endpoints need the staff key. We use record-derived schemas *inside* option 1, where the scanner supplies the routes around them.
+1. **Write it by hand**, as one long file. You control every word, but nothing connects it to the code. Forget a route, and the page is silently missing.
+2. **Let a tool read the code.** **springdoc-openapi** looks at every `@RestController` when a document is asked for. It reads the paths, the parameters, the bodies, the answers and the limits, and writes the document. Add a method, and the document grows by itself.
 
-**The coupling failure mode, named now because part 2 exists to catch it:** springdoc reads the *declared* return and parameter types. Rename `priceNaira` in `DishV1View` and the document follows (the record changed) — but present a dish through a `Map` (field-picked list items) and the document describes the declared view while the wire carries a subset. Worse, a handler declared to return `Envelope<List<?>>` would be documented as a list of unknown objects. Our versioned controllers declare their view types, which is why part 1 chose typed presenters; the contract test in part 2 pins the property sets so a drift becomes a red test instead of a wrong WhatsApp answer. Generated-from-code narrows the gap; it does not close it. Anyone who tells you their docs "cannot drift" is selling something.
+We use springdoc. It's the usual choice with Spring Boot, and it's one dependency.
+
+It can still be wrong in one way: it believes the types you *declare*. A method that returns `Envelope<DishV2View>` is described exactly. A method that returns `Envelope<List<?>>` is described as "a list of anything". That's why Versioning 1 used records and not maps, and why part 2 adds a test.
 
 ## Where we stopped
 <!-- bite: b81c4397-166d-43d6-b427-720dcd4d0515 -->
 
 Versioning 2 ended with the phone app team asking us on WhatsApp what v2 looks like. Count what they would have to know, just for the menu:
 
-1. Thirty operations across the legacy, v1 and v2 mounts and orders (the pin from Versioning 1).
+1. Thirty operations across the legacy, v1 and v2 mounts and orders (8 on each of three menu addresses, and 6 for orders).
 2. Eight query parameters on `GET /menu`, each with its own type, default and maximum.
 3. Two body shapes for creating a dish.
 4. The `{ data, meta }` envelope and the problem shape for errors.
 5. Which routes need `X-Staff-Key`.
 6. Every error `code` they might want to check.
 
-All of that exists already, just scattered across controllers, records and the advice. The danger with docs written by hand is not writing them. It is that the code changes on Tuesday and the docs still say Monday's thing, and someone builds on Monday's thing.
+All of that exists already, just scattered across controllers, records and `ApiErrors`. The danger with docs written by hand is not writing them. It is that the code changes on Tuesday and the docs still say Monday's thing, and someone builds on Monday's thing.
 
 ## Think of it like this
 <!-- bite: b8db14d9-7393-4ab3-bfda-0cbc2ccb9575 -->
@@ -62,24 +63,24 @@ OpenAPI is the card. Our controllers and records are the notebook. We print the 
 <!-- bite: af5fb804-fecf-47b5-acad-852cb2e03ed9 -->
 
 1. **OpenAPI**: This is a standard way to describe an HTTP API in one JSON or YAML document. It was once called **Swagger**, and you will still hear that name.
-2. **JSON Schema**: This is a standard way to describe the shape of JSON data: "an object with a `name` that is a string of at most 80 characters". OpenAPI uses it for every body and parameter. Bean Validation constraints on our records are its raw material here.
+2. **JSON Schema**: This is a standard way to describe the shape of JSON data: "an object with a `name` that is a string of at most 80 characters". OpenAPI uses it for every body and parameter. Our `@Min` and `@Size` rules become part of it.
 
 ## Step 1: add springdoc, and let the records describe themselves
 <!-- bite: 9e7f2cb6-2578-4100-92fe-b17217f86603 -->
 
-One dependency in `pom.xml`, beside the web starter (version pinned explicitly — Boot's parent does not manage springdoc's version for us; `2.8.9` is the version this vault's overview note already printed, and whether it resolves cleanly under the pinned Boot line is a live check):
+Add one dependency in `pom.xml`. Spring Boot doesn't choose springdoc's version for us, so we write it. **The version matters:** springdoc 3 is for Spring Boot 4, and springdoc 2 is for Spring Boot 3. Many tutorials still show 2.x.
 
 ```xml
         <dependency>
             <groupId>org.springdoc</groupId>
             <artifactId>springdoc-openapi-starter-webmvc-ui</artifactId>
-            <version>2.8.9</version>
+            <version>3.3.1</version>
         </dependency>
 ```
 
-The starter brings both halves: the document served at `/v3/api-docs`, and Swagger UI (the interactive page) at `/swagger-ui.html`. No configuration class, no registration call — Boot auto-configures it beside the web starter, the way it auto-configured Flyway in Data with PostgreSQL 1.
+The starter brings both halves: the document served at `/v3/api-docs`, and Swagger UI (the interactive page) at `/swagger-ui.html`. There's nothing else to set up.
 
-Now the descriptions. Records can carry `@Schema` on the type and on each component, and springdoc copies them into the document verbatim. `menu/DishV1View.java` and `menu/DishV2View.java` gain descriptions and examples on their components (the factories and component lists are unchanged — annotations only):
+Now the descriptions. `@Schema` on a record, or on one of its fields, adds a sentence and an example, and springdoc copies them into the document. Only the annotations are new here:
 
 ```java
 package com.mamaput.mamaput.menu;
@@ -88,8 +89,7 @@ import io.swagger.v3.oas.annotations.media.Schema;
 
 @Schema(description = "A dish as the v1 API shows it.")
 public record DishV1View(
-        @Schema(description = "Dish id. Always present, even under field selection.",
-                example = "1")
+        @Schema(description = "Dish id. Always present, even under field selection.", example = "1")
         long id,
         @Schema(description = "What the customer sees on the menu.", example = "Jollof rice")
         String name,
@@ -97,32 +97,82 @@ public record DishV1View(
         int priceNaira,
         @Schema(description = "Whether Mama is selling this dish now.", example = "true")
         boolean available,
-        @Schema(description = "How many plates the kitchen has cooked and not yet sold.",
-                example = "40")
+        @Schema(description = "How many plates are cooked and not yet sold.", example = "40")
         int portionsLeft) {
 
-    public static DishV1View of(Dish dish) { /* as in Versioning 1 */ }
+    public static DishV1View of(Dish dish) {
+        return new DishV1View(dish.id(), dish.name(), dish.priceNaira(),
+                dish.available(), dish.portionsLeft());
+    }
 }
 ```
 
-`DishV2View` follows the same pattern, its `price` component described as kobo money with `Money` carrying its own type description (`amount` "In kobo. 150000 is ₦1,500." — the example does the teaching). The input records gain the same treatment where a human sentence helps: `NewDish` (the guard record from Input Validation 1) and `NewDishV2`/`Money` from Versioning 1. Annotations change nothing about validation or serialisation. They are only extra information for anything that reads the types — which is now springdoc.
+```java
+package com.mamaput.mamaput.menu;
 
-Operations get their one human sentence each with `@Operation`, and controllers get a documentation group with `@Tag`. Two representative handlers (the pattern repeats; annotating all thirty is Practice):
+import io.swagger.v3.oas.annotations.media.Schema;
+
+@Schema(description = "A dish as the v2 API shows it.")
+public record DishV2View(
+        @Schema(description = "Dish id. Always present, even under field selection.", example = "1")
+        long id,
+        @Schema(description = "What the customer sees on the menu.", example = "Jollof rice")
+        String name,
+        Money price,
+        @Schema(description = "Whether Mama is selling this dish now.", example = "true")
+        boolean available,
+        @Schema(description = "How many plates are cooked and not yet sold.", example = "40")
+        int portionsLeft) {
+
+    public static DishV2View of(Dish dish) {
+        return new DishV2View(dish.id(), dish.name(),
+                new Money(dish.priceNaira() * 100, "NGN"),
+                dish.available(), dish.portionsLeft());
+    }
+}
+```
 
 ```java
-    @Tag(name = "Menu")                       // on the controller class: groups its operations in the UI
-    @GetMapping("/{dishId}")
+package com.mamaput.mamaput.menu;
+
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+
+@Schema(description = "An amount of money.")
+public record Money(
+        @Schema(description = "In kobo. 150000 is ₦1,500.", example = "150000")
+        @Min(1) @Max(10_000_000) int amount,
+        @Schema(description = "Always NGN for now.", example = "NGN")
+        @NotNull @Pattern(regexp = "NGN") String currency) {
+}
+```
+
+They change nothing about how the app works. They're only for tools that read the types.
+
+Two more annotations go on the controllers. `@Tag` puts a controller's operations in a group, and `@Operation` says in one sentence what an operation is for. Put `@Tag(name = "Menu")` on all three menu controllers and `@Tag(name = "Orders")` on `OrdersController`. Then, for example, in `MenuV2Controller`:
+
+```java
     @Operation(summary = "Get one dish")
-    public Envelope<DishV2View> getDish(@PathVariable long dishId) { /* ... */ }
+    @GetMapping("/{dishId}")
+    public Envelope<DishV2View> getDish(@PathVariable long dishId) {
 ```
 
-and on the kitchen list, where the parameter needs its sentence:
+and on the kitchen list in `OrdersController`, where the bookmark needs a sentence too:
 
 ```java
-    @Operation(summary = "List orders oldest first, by cursor")
-    @Parameter(description = "Opaque bookmark from meta.nextCursor. Omit for the first page.")
-    @RequestParam(required = false) @Size(max = 200) String cursor) { /* ... */ }
+    @Operation(summary = "List orders, oldest first")
+    @GetMapping
 ```
+
+```java
+            @Parameter(description = "The bookmark from meta.nextCursor. Leave it out for the first page.")
+            @RequestParam(required = false) @Size(max = 200) String cursor) {
+```
+
+`Tag` comes from `io.swagger.v3.oas.annotations.tags`, and the other two from `io.swagger.v3.oas.annotations`.
 
 ## Step 2: what the scanner prints
 <!-- bite: 7eb59eb9-32cf-40ba-a180-0e40d729f8ae -->
@@ -130,42 +180,59 @@ and on the kitchen list, where the parameter needs its sentence:
 Start the app (`./mvnw spring-boot:run`) and fetch the document:
 
 ```bash
-curl -s http://localhost:8080/v3/api-docs | head -60
+curl -s http://localhost:8080/v3/api-docs | python3 -m json.tool --no-ensure-ascii | less
 ```
 
-No code of ours assembled that JSON. springdoc scanned the three menu controllers and the orders controller, read each handler's declared types, and wrote the paths, parameters, request bodies and response schemas. The v2 dish component it prints should look like this (expected shape — the exact key spellings springdoc emits on the pinned line are a live check, and part 2's contract test pins the property names, not this formatting):
+We wrote none of that JSON. Here are two parts of it, copied from a real run (three of the dish's fields are left out):
 
 ```json
 {
-  "components": {
-    "schemas": {
-      "DishV2View": {
-        "type": "object",
-        "description": "A dish as the v2 API shows it.",
-        "properties": {
-          "id": { "type": "integer", "format": "int64", "example": 1 },
-          "name": { "type": "string", "example": "Jollof rice" },
-          "price": { "$ref": "#/components/schemas/Money" },
-          "available": { "type": "boolean" },
-          "portionsLeft": { "type": "integer" }
-        }
+  "DishV2View": {
+    "type": "object",
+    "description": "A dish as the v2 API shows it.",
+    "properties": {
+      "id": {
+        "type": "integer",
+        "format": "int64",
+        "description": "Dish id. Always present, even under field selection.",
+        "example": 1
       },
-      "Money": {
-        "type": "object",
-        "properties": {
-          "amount": { "type": "integer", "minimum": 1, "maximum": 10000000,
-                      "description": "In kobo. 150000 is ₦1,500." },
-          "currency": { "type": "string", "pattern": "NGN" }
-        }
+      "price": {
+        "$ref": "#/components/schemas/Money"
       }
     }
+  },
+  "Money": {
+    "type": "object",
+    "description": "An amount of money.",
+    "properties": {
+      "amount": {
+        "type": "integer",
+        "format": "int32",
+        "description": "In kobo. 150000 is ₦1,500.",
+        "example": 150000,
+        "maximum": 10000000,
+        "minimum": 1
+      },
+      "currency": {
+        "type": "string",
+        "description": "Always NGN for now.",
+        "example": "NGN",
+        "pattern": "NGN"
+      }
+    },
+    "required": [
+      "currency"
+    ]
   }
 }
 ```
 
-Read what was generated and what was not. **Generated:** every path and operation (all thirty, mounts included), every parameter with its type and default, every body and response shape from the record components, and the validation limits (`@Min`, `@Max`, `@Pattern`, `@Size`) as JSON Schema rules. **Hand-written:** the `@Operation` summaries, the `@Schema` descriptions and examples, and — next lesson — the security scheme and the deprecated marking. The `Problem` shape appears as the error component the advice produces; documenting *which* errors each operation returns, in words a phone developer can act on, stays a human annotation job (`@ApiResponse`), done for the operations that matter and listed in the Practice.
+`$ref` means "see over there": `price` has the shape called `Money`.
 
-One Spring honesty note: the declared return types do the work. `Envelope<DishV2View>` documents cleanly; Listing 1's legacy list returns `Envelope<List<?>>`, so its items document as generic objects until the legacy controller's list is typed per version — field-picked items are subsets of the views either way, and subsets conform. The count in part 2 does not care; the property pins target the typed views.
+**What the tool wrote:** all thirty operations, every parameter with its type and default, every body and answer, and our limits (`@Max(10_000_000)` became `"maximum": 10000000`). **What we wrote:** the sentences and the examples.
+
+**What's still missing:** the errors. springdoc doesn't know that a dish can be not found, so every operation lists only a `200`, even the ones that answer 201. You add errors yourself with `@ApiResponse`, and part 2's Practice does that. And the old `/menu` returns `Object`, because the version is chosen while the app runs, so its dishes are described only as "an object". New clients should read v1 or v2.
 
 ## Seeing where the docs come from
 <!-- bite: a55d2cf0-a879-4143-8c93-eaecb222f344 -->
@@ -179,21 +246,22 @@ The path from code to document. This lesson built the first boxes; part 2 builds
 
 1. **`@Schema(description = ..., example = ...)`**: springdoc's annotation for documentation text on types and record components. It is inert at runtime — validation, serialisation and routing ignore it completely.
 2. **`@Operation(summary = ...)`**: The one human sentence per operation. The scanner cannot invent what a route is *for*; it can only carry the sentence you wrote.
-3. **`@Tag` on the controller class**: Groups that controller's operations under one heading in Swagger UI. All three menu controllers carry `@Tag(name = "Menu")`, so the mounts sit side by side instead of in three groups.
-4. **A pinned dependency version in `pom.xml`**: springdoc is not version-managed by the Boot parent, so the artefact declares its own `2.8.9` — inside the same `<dependency>` block shape as the web starter from set-up.
+3. **`@Tag` on the controller class**: Groups that controller's operations under one heading in Swagger UI. All three menu controllers carry `@Tag(name = "Menu")`, so they share one group.
+4. **A `<version>` in `pom.xml`**: Spring Boot chooses the versions of its own starters. springdoc isn't one of them, so we choose.
 
 ## Your project so far
 <!-- bite: d4e069c0-1b36-46a3-87a3-dec0805554cb -->
 
 ```text
 mama-put/
-├── pom.xml                                  ← + springdoc-openapi-starter-webmvc-ui 2.8.9
+├── pom.xml                                  ← + springdoc-openapi-starter-webmvc-ui 3.3.1
 └── src/main/java/com/mamaput/mamaput/
     └── menu/
         ├── DishV1View.java                  ← @Schema descriptions and examples
         ├── DishV2View.java                  ← @Schema descriptions and examples
         ├── Money.java                       ← @Schema: amount in kobo
-        └── NewDish.java, NewDishV2.java     ← @Schema where a sentence helps
+        ├── MenuController.java, v1/, v2/    ← @Tag, and one @Operation
+        └── orders/OrdersController.java     ← @Tag, @Operation, @Parameter
 ```
 
 Only the changed files are shown. The document is served now; part 2 pins its count, marks v1 deprecated in it, and writes it to the repo.
@@ -229,7 +297,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   It only attaches documentation information for readers such as springdoc. The door, Jackson and validation behave exactly as before.
+   It only attaches documentation information for readers such as springdoc. Everything else works exactly as before.
 
    </details>
 
@@ -243,7 +311,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Generation from the route table is the property that matters: the document and the mappings cannot disagree about which operations exist. Hand-written error meanings remain valuable — as annotations inside the generated document.
+   Generation from the route table is the property that matters: the document and the mappings cannot disagree about which operations exist. You can still write the meanings of errors by hand, as annotations.
 
    </details>
 
@@ -269,18 +337,18 @@ Try each one before you open the answer.
 <!-- bite: fb308b4b-2b89-41c0-8601-2b53d64b648a -->
 
 1. Add `@Schema` descriptions and examples to `PlaceOrder` (`dishId`, `quantity`) and `@Operation` summaries to the six orders operations.
-2. Fetch `/v3/api-docs` and find the `PlaceOrder` schema and the `quantity` limits in it. Then change `@Positive` to `@Min(1) @Max(20)` in a scratch copy, restart, and confirm the document followed.
+2. Fetch `/v3/api-docs` and find the `PlaceOrder` schema and the `quantity` limits in it. Then change `@Positive` to `@Min(1) @Max(20)`, restart, and confirm the document followed.
 
 **Done when** the served document shows your descriptions, the `quantity` rule you set, and a `DishV2View` whose `price` component references the `Money` schema.
 
 ## Before moving on
 <!-- bite: 1b3535bc-1786-483a-9bc1-a7783ebd4eb0 -->
 
-The controllers now describe themselves: springdoc scans them at startup, the records carry their descriptions, and one document at `/v3/api-docs` holds every mount.
+The API now describes itself: springdoc reads the controllers, the records carry their descriptions, and one document at `/v3/api-docs` holds every address.
 
 But a document nobody counted is a document that can quietly lose a route, and a document that exists only inside a running app cannot be reviewed in a pull request. The phone team also needs v1 marked deprecated *in the document*, the way the headers mark it on the wire.
 
-**Next:** [[backend/frameworks/spring-boot/03-designing-the-api-properly/025-api-docs-2|API Docs with OpenAPI 2: Building, Serving and Checking the Document]]. The 30-operation pin derived and tested, Swagger UI for both versions, committed spec files, linting, and client types.
+**Next:** [[backend/frameworks/spring-boot/03-designing-the-api-properly/025-api-docs-2|API Docs with OpenAPI 2: Building, Serving and Checking the Document]]. Counting the operations, Swagger UI for both versions, saving and checking the file, and types for the phone team.
 
 ## Related
 <!-- bite: 1d9bdc32-d5b4-442b-9089-9899144c5b86 -->
@@ -292,5 +360,5 @@ But a document nobody counted is a document that can quietly lose a route, and a
 ## About this lesson
 <!-- bite: b421feaa-41c2-4f7a-b715-0e2e943bdebf -->
 
-- **Not run yet:** Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/03-designing-the-api-properly/023-api-docs-1|API Docs with OpenAPI 1: Schemas That Describe Themselves]]. Written from that lesson in Spring idiom (springdoc-openapi scanning controllers where Express converts zod schemas and Flask annotates views with spec dicts — the choice argued aloud with its failure mode named), and not run as a whole. Every class printed here was compiled while writing against hand-written Spring stubs with the local Java 21 as the full tree of this lesson's end state (including stub springdoc annotations), and the pinned `2.8.9` version matches this vault's overview note — but no Maven resolution, scanner behaviour, emitted JSON key spelling or HTTP answer was observed, there being no Spring jars locally and no network installs; all of it is on this batch's live-check list. Lessons pin `postgres:17`.
-- **Level:** Intermediate. Lesson 24, part 1 of 2 on API docs, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers what OpenAPI and JSON Schema are, choosing springdoc-openapi aloud against a hand-built document and record-only generation, `@Schema` descriptions on the view and input records, `@Operation` and `@Tag`, and the document springdoc serves at `/v3/api-docs`.
+- **Run:** 2026-12-24, on Spring Boot 4.2.1, Java 21.0.13 and PostgreSQL 18.6, with springdoc 3.3.1, which is built on Spring Boot 4.2.0. The document held 30 operations, the `Money` limits and the descriptions as shown, and Swagger UI opened at `/swagger-ui.html`. Not run: the practice tasks.
+- **Level:** Intermediate. Lesson 24, part 1 of 2 on API docs, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers what OpenAPI and JSON Schema are, springdoc-openapi or a document written by hand, `@Schema` descriptions on the view and input records, `@Operation` and `@Tag`, and the document springdoc serves at `/v3/api-docs`.

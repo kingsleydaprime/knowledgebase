@@ -81,14 +81,14 @@ And the answer always looks like this — the `{ data, meta }` envelope from Err
 }
 ```
 
-`Envelope`'s type does not change — `meta` was always a map beside `data`; this lesson widens what lives in it. Note our ids are JSON numbers, as they have been since the records carried `long`: the sibling subjects' examples show text ids because their languages' numbers cannot hold every database id. Same menu, spelled for Java.
+`Envelope` doesn't change. `meta` was always a map beside `data`, and now it holds more.
 
 ## Step 2: validate the menu's query
 <!-- bite: a2f51b10-8f1b-4a36-8986-9cc686c7b73d -->
 
-Everything in a query string is text, and any of it could be nonsense. In this subject the door has two halves, and this lesson uses both in their proper places: **Bean Validation constraints on the scalar parameters** (the parameter door Errors and Structured Responses 1 closed — a `400 invalid-request` with the offending `errors` list, no new code), and **allow-list parsing in Java** for the two parameters that are secretly lists (`sort`, `fields`), which no scalar constraint can express.
+Everything in a query string is text, and any of it could be nonsense. We check it in two ways. **Annotations** like `@Min` check the simple parameters, and a bad one is a `400 invalid-request`, as before. **An allow-list in Java** checks `sort` and `fields`, because each of those holds several values in one text.
 
-The controller carries the scalars, its class already carrying `@Validated` since Input Validation 1 switched the parameter door on — so these constraints fire through the handler Errors and Structured Responses 1 built for them:
+In `MenuController`, replace `listMenu` with this. The class already has `@Validated`, so the annotations work:
 
 ```java
     @GetMapping
@@ -113,24 +113,22 @@ The controller carries the scalars, its class already carrying `@Validated` sinc
     }
 ```
 
-Read the caps as protection, not decoration: without `@Max(100)` on `limit`, one client sends `limit=1000000` and the server tries to build a million-item answer. `page` is capped at 10,000 for the same reason — a page that far out is a bug in the client, and refusing it is kinder than computing a 200,000-row offset.
+The limits protect the server. Without `@Max(100)`, one client could send `limit=1000000`, and the server would try to build a million-item answer. `page` stops at 10,000 because a page that far out is a mistake in the client.
 
-One honesty note carried from LIVE 150: what `?available=maybe` does through Boot's Boolean converter was left deliberately unsettled in Input Validation 2's print and is on that batch's live-check list. This lesson's contract says `available` is `true` or `false`; whether `maybe` is refused 400 or binds some other way is that list's to settle, and nothing below depends on the answer.
-
-The list-shaped parameters become a small record in `menu/ListMenuQuery.java`, parsed once, against allow-lists, throwing the door's existing vocabulary when the client invents a field:
+All eight parameters go into one record, `menu/ListMenuQuery.java`. Its `of` method checks the two lists and refuses any name we don't know:
 
 ```java
 package com.mamaput.mamaput.menu;
 
-import com.mamaput.mamaput.shared.ApiException;
-import com.mamaput.mamaput.shared.ErrorKind;
+import java.util.Arrays;
 import java.util.List;
 
 public record ListMenuQuery(
         int page, int limit, Boolean available, Integer minPrice, Integer maxPrice,
         String q, List<SortSpec> sort, List<String> fields) {
 
-    private static final List<String> SORT_FIELDS = List.of("name", "priceNaira", "createdAt");
+    private static final List<String> SORT_FIELDS =
+            List.of("name", "-name", "priceNaira", "-priceNaira", "createdAt", "-createdAt");
     private static final List<String> DISH_FIELDS =
             List.of("id", "name", "priceNaira", "available", "portionsLeft");
 
@@ -147,34 +145,30 @@ public record ListMenuQuery(
                 parseSort(sortText), parseFields(fieldsText));
     }
 
-    private static List<SortSpec> parseSort(String sortText) {
-        if (sortText == null || sortText.isBlank()) {
-            return List.of(new SortSpec("name", false));
-        }
-        return splitChecked(sortText, SORT_FIELDS, "sort").stream()
-                .map(part -> new SortSpec(
-                        part.startsWith("-") ? part.substring(1) : part, part.startsWith("-")))
+    private static List<SortSpec> parseSort(String text) {
+        List<SortSpec> sort = splitChecked(text, SORT_FIELDS, "sort").stream()
+                .map(part -> part.startsWith("-")
+                        ? new SortSpec(part.substring(1), true)
+                        : new SortSpec(part, false))
                 .toList();
+        return sort.isEmpty() ? List.of(new SortSpec("name", false)) : sort;
     }
 
-    private static List<String> parseFields(String fieldsText) {
-        if (fieldsText == null || fieldsText.isBlank()) {
-            return null;
-        }
-        return splitChecked(fieldsText, DISH_FIELDS, "fields");
+    /** An empty list means "every field". */
+    private static List<String> parseFields(String text) {
+        return splitChecked(text, DISH_FIELDS, "fields");
     }
 
     private static List<String> splitChecked(String text, List<String> allowed, String paramName) {
-        if (text.length() > 200) {
-            throw new BadListQueryException(paramName + " is too long");
+        if (text == null) {
+            return List.of();
         }
-        List<String> parts = List.of(text.split(",")).stream()
+        List<String> parts = Arrays.stream(text.split(","))
                 .map(String::trim)
                 .filter(part -> !part.isEmpty())
                 .toList();
         for (String part : parts) {
-            String field = part.startsWith("-") ? part.substring(1) : part;
-            if (!allowed.contains(field)) {
+            if (!allowed.contains(part)) {
                 throw new BadListQueryException(
                         paramName + " can only use: " + String.join(", ", allowed));
             }
@@ -184,7 +178,15 @@ public record ListMenuQuery(
 }
 ```
 
-With its two companions in the same package — `SortSpec(String field, boolean descending)`, and `BadListQueryException` following the established shape (kind `INVALID`, code `invalid-request`, so a bad sort word answers exactly like a bad scalar does at the parameter door):
+It needs two small helpers in the same package:
+
+```java
+package com.mamaput.mamaput.menu;
+
+public record SortSpec(String field, boolean descending) {
+}
+```
+
 
 ```java
 package com.mamaput.mamaput.menu;
@@ -200,9 +202,9 @@ public class BadListQueryException extends ApiException {
 }
 ```
 
-Take the pieces slowly. `sort=password` or `sort=1;DROP TABLE dishes` never becomes a query: the word is checked against `SORT_FIELDS` and refused 400 with the allowed list named in the detail. `fields=` with a blank part (`name,,priceNaira`) drops the empties rather than refusing — trailing commas are a client wart, not an attack. The `minPrice > maxPrice` check lives here rather than in a constraint annotation because it relates two parameters, and the door records cannot say it alone; saying so beats silently returning nothing. And `createdAt` is sortable although `Dish` does not expose it: the column exists in the table (V001), sorting by it is a database-side decision, and the allow-list is ours to write — the sibling subjects list it the same way.
+`sort=password` or `sort=1;DROP TABLE dishes` never reaches the database. The word isn't on the list, so the client gets a 400 that names the words it can use. Empty parts, as in `name,,priceNaira`, are simply skipped. The `minPrice > maxPrice` check is here because an annotation only sees one parameter at a time. And you can sort by `createdAt` even though `Dish` doesn't show it, because the column is in the table.
 
-`Page` is one generic record in `shared/`:
+`Page` is one small record in `shared/`:
 
 ```java
 package com.mamaput.mamaput.shared;
@@ -216,13 +218,13 @@ public record Page<T>(List<T> items, long total) {
 ## Step 3: offset pagination for the menu
 <!-- bite: 12d78d6d-bd41-49db-8e60-a825c1a38aab -->
 
-The repository's `list` grows from "everything" to "the page you asked for". `MenuRepository` gains an overload — the no-argument `list()` stays, because `specials()` and the service's internal reads still want the whole menu, and overloading by parameter type keeps both contracts explicit:
+`MenuRepository` gets a second `list` method that returns one page. The old `list()` stays, because `specials()` still reads the whole menu:
 
 ```java
     Page<Dish> list(ListMenuQuery query);
 ```
 
-In `PgMenuRepository`, the query is built from named binds and our own constants — part 2's injection rule, grown up:
+In `PgMenuRepository`, the query is built from named parameters (like `:maxPrice`) and our own column names:
 
 ```java
     private static final Map<String, String> SORT_COLUMNS = Map.of(
@@ -278,14 +280,85 @@ In `PgMenuRepository`, the query is built from named binds and our own constants
     }
 ```
 
-The window count rides on every returned row, parked in `totalHolder` by the mapper (Java in this lesson, item 5). The fallback count matters: a page past the end must still answer the true `total`, or `totalPages` lies exactly when a client scrolls too far — and it runs only when the page came back empty. Read the whole method with the two rules from part 2 in mind:
+`count(*) OVER ()` puts the total number of matching dishes on every row, so one query gives us both the page and the total. A page past the end has no rows, so then we count with a second query. Two rules keep this method safe:
 
-1. **Every value goes through the parameter map.** `maxPrice`, the search text, the limit and offset are binds (`:maxPrice`, `:q`, `:limit`) — the client's bytes never touch the SQL text.
-2. **Every column name comes from our own constant.** `SORT_COLUMNS` is looked up with a field `ListMenuQuery.of` already checked against the allow-list. The client chooses *which of our words* to use, never the words themselves. `ORDER BY ${sort}` from a request would be SQL injection; `ORDER BY` built from a checked lookup is not.
+1. **Every value goes through the parameter map.** The client's text is never glued into the SQL.
+2. **Every column name comes from our own constant.** `SORT_COLUMNS` turns a checked name into our own column name. The client chooses *which* of our words to use, never the words themselves. Gluing the client's `sort` into `ORDER BY` would be SQL injection.
 
-Three smaller things. **`ILIKE`** is Postgres's case-insensitive "contains": `%egusi%` matches "Pounded yam and egusi". But `%` and `_` are wildcards inside `LIKE` (any text, any one character), so an unescaped search for `100%` would match far too much — `escapeLike` backslashes them (backslash first, or you would escape your own escapes). **The `id ASC` tie-breaker** ends every `ORDER BY`: two dishes at the same price may come back in any order Postgres pleases, and without a decided final key a dish can appear on page 1 *and* page 2, or on neither. **`count(*) OVER ()`** returns the matching total on every row in the same query — no second count on the happy path.
+Two smaller things. **`ILIKE`** is Postgres's case-insensitive "contains": `%egusi%` matches "Pounded yam and egusi". But `%` and `_` are wildcards inside `LIKE` (any text, any one character), so a search for `100%` would also match "1000 grains". `escapeLike` puts a backslash in front of them. **The `id ASC` tie-breaker** ends every `ORDER BY`: two dishes at the same price may come back in any order, and a different one each time. In our test with 37 dishes, five to a page, taking it out made six dishes disappear: other dishes showed up twice in their place.
 
-The in-memory implementation does the same filtering, sorting and slicing in plain code (case-insensitive literal `contains` for `q` — no wildcards exist in a Java string, which is exactly the escaped-`LIKE` result), and `MenuService.list(query)` is a pass-through. The route above already builds `meta`; `totalPages` uses integer arithmetic, `(total + limit - 1) / limit`, so 37 dishes at 20 per page give `(37 + 19) / 20 = 2` pages without ever touching floating point.
+`InMemoryMenuRepository` does the same work in plain Java:
+
+<details><summary>The in-memory list</summary>
+
+```java
+    public synchronized Page<Dish> list(ListMenuQuery query) {
+        List<Dish> matching = dishes.stream()
+                .filter(dish -> query.available() == null || dish.available() == query.available())
+                .filter(dish -> query.minPrice() == null || dish.priceNaira() >= query.minPrice())
+                .filter(dish -> query.maxPrice() == null || dish.priceNaira() <= query.maxPrice())
+                .filter(dish -> query.q() == null
+                        || dish.name().toLowerCase().contains(query.q().toLowerCase()))
+                .sorted(orderOf(query.sort()))
+                .toList();
+        List<Dish> items = matching.stream()
+                .skip((long) (query.page() - 1) * query.limit())
+                .limit(query.limit())
+                .toList();
+        return new Page<>(items, matching.size());
+    }
+
+    private static Comparator<Dish> orderOf(List<SortSpec> sort) {
+        Comparator<Dish> order = null;
+        for (SortSpec step : sort) {
+            Comparator<Dish> next = switch (step.field()) {
+                case "name" -> Comparator.comparing(Dish::name);
+                case "priceNaira" -> Comparator.comparing(Dish::priceNaira);
+                default -> Comparator.comparing(Dish::id);   // createdAt: dishes are added in id order
+            };
+            if (step.descending()) {
+                next = next.reversed();
+            }
+            order = order == null ? next : order.thenComparing(next);
+        }
+        return order.thenComparing(Dish::id);
+    }
+```
+
+</details>
+
+In `MenuService`, this replaces the old `list(onlyAvailable, maxPrice)`:
+
+```java
+    public Page<Dish> list(ListMenuQuery query) {
+        return menuRepository.list(query);
+    }
+```
+
+**Update the tests.** `MenuControllerTest` still calls the old `list`, so it no longer compiles. Its test becomes:
+
+```java
+    @Test
+    void listsTheMenu() throws Exception {
+        when(menuService.list(any(ListMenuQuery.class))).thenReturn(
+                new Page<>(List.of(new Dish(1, "Jollof rice", 1500, true, 40)), 1));
+        mockMvc.perform(get("/menu"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.data[0].name").value("Jollof rice"))
+                .andExpect(jsonPath("$.meta.total").value(1));
+    }
+```
+
+It needs two more imports: `com.mamaput.mamaput.shared.Page`, and the static `org.mockito.ArgumentMatchers.any`. In `OrdersServiceTest`, `FakeMenuRepository` needs the new method too:
+
+```java
+        @Override
+        public Page<Dish> list(ListMenuQuery query) {
+            throw new UnsupportedOperationException();
+        }
+```
+
+Now try it:
 
 ```bash
 curl -s "http://localhost:8080/menu?maxPrice=2000&sort=priceNaira&limit=2"
@@ -296,18 +369,18 @@ curl -s "http://localhost:8080/menu?sort=password"     # 400 invalid-request, no
 ## Seeing offset pagination
 <!-- bite: 68a5e894-54cc-475f-86bc-21cc933f0a5d -->
 
-The picture models a 37-dish menu (the development seed holds 3; the SQL behind every number below was exercised on a 37-row scratch table while writing). Here are both pages at 20 per page.
+Here is a menu of 37 dishes, at 20 per page.
 
 ![Offset pagination on 37 dishes, 20 per page: page 1 is OFFSET 0 LIMIT 20, page 2 is OFFSET 20 and holds the last 17, and meta says total 37 and totalPages 2.](../../../images/sb3-offset-page.svg)
 
 ## Step 4: field selection
 <!-- bite: aba47dda-163d-4f0f-a109-c5680473eb5b -->
 
-`pick` is small, and it lives in the controller — field selection is a presentation decision (what this answer carries), not a storage one, so the repository still reads whole rows:
+`pick` is a small method in the controller. It decides what the answer carries; the repository still reads whole rows:
 
 ```java
     private static Object pick(Dish dish, List<String> fields) {
-        if (fields == null || fields.isEmpty()) {
+        if (fields.isEmpty()) {
             return dish;
         }
         Map<String, Object> picked = new LinkedHashMap<>();
@@ -318,26 +391,26 @@ The picture models a 37-dish menu (the development seed holds 3; the SQL behind 
                 case "priceNaira" -> picked.put("priceNaira", dish.priceNaira());
                 case "available" -> picked.put("available", dish.available());
                 case "portionsLeft" -> picked.put("portionsLeft", dish.portionsLeft());
-                default -> { /* id already present; unknown words were refused in Step 2 */ }
+                default -> { /* id is already there; unknown words were refused in Step 2 */ }
             }
         }
         return picked;
     }
 ```
 
-`GET /menu?fields=name,priceNaira` now answers `{"id":1,"name":"Jollof rice","priceNaira":1500}` for each dish. `id` is always kept, because a client can do little with an item it cannot point back to — and the `switch` is exhaustive over the allow-list by construction, so a new dish field joins `DISH_FIELDS`, the record, and this switch in the same change or not at all. (Unreachable-by-construction `default` is written empty on purpose; the parser, not this switch, is the door.)
+`GET /menu?fields=name,priceNaira` now answers `{"id":1,"name":"Jollof rice","priceNaira":1500}` for each dish. `id` is always kept, because a client can do little with an item it cannot point back to. If you add a field to `Dish` later, add it to `DISH_FIELDS` and to this `switch` as well.
 
 Is this saving the database any work? No — whole rows are read and fields dropped at the end. For a dish with five small fields that is fine. The saving is in what travels over the network to a slow phone. If one field were huge (a long description, a photo), you would also leave it out of the `SELECT`. And if clients choosing exactly the fields they want is the *main* thing your API does, that is GraphQL's whole idea — a later arc, linked in Related below.
 
 ## The Java in this lesson
 <!-- bite: e581cd61-960e-485e-8159-dde544058f17 -->
 
-1. **`@Validated` on the controller**: Method-parameter constraints (`@Min`, `@Max`, `@Size` on `@RequestParam`s) are checked by Spring MVC only when the handler bean opts in; the violations arrive through Errors and Structured Responses 1's parameter door as the same `400 invalid-request` with an `errors` list as a bad body. One door, two transports.
-2. **A record with a static `of` factory**: `ListMenuQuery.of(...)` is where raw parameters become a checked query — allow-lists, the min/max relation, blank handling — before any SQL exists. The canonical constructor stays the plain record; the factory is the door. (Existence of the factory is also why the controller signature stays readable: eight parameters, one conversion line.)
-3. **`Map<String, Object>` built incrementally**: The named template takes a parameter source; a mutable map filled only for the filters actually present is the named-spelling equivalent of Express's placeholder counter, with the same rule — values bound, names from our code.
-4. **`Collectors.joining(", ", "", ", id ASC")`**: Builds the `ORDER BY` list with the tie-breaker appended as the final key. The empty-prefix form reads oddly until you see it as "last element is the tie-breaker", which is the point: an `ORDER BY` without a unique final key is a pagination bug waiting for equal prices.
-5. **`totalHolder[0]` in the row mapper**: A one-element array as a mutable cell the lambda can write — Java lambdas capture effectively-final variables only, so the window count is parked in an array. Slightly homely, entirely explicit about where the total came from.
-6. **`(total + limit - 1) / limit`**: Integer ceiling division. No floating point, no rounding mode to remember: 37 dishes, limit 20, `(37 + 19) / 20 = 2` pages, and an exact multiple (40 dishes) gives `(40 + 19) / 20 = 2`, not 3.
+1. **`@Validated` on the controller**: Method-parameter constraints (`@Min`, `@Max`, `@Size` on a `@RequestParam`) give our own `400 invalid-request`, with an `errors` list that names the parameter.
+2. **A record with a static `of` factory**: A static factory is a method that builds the object for you. `ListMenuQuery.of(...)` checks everything first, so the rest of the code only ever sees a query that makes sense.
+3. **A `HashMap` filled step by step**: Only the filters the client really sent go into the SQL and into the map.
+4. **`Collectors.joining(", ", "", ", id ASC")`**: Joins the sort columns with commas, puts nothing in front, and puts `, id ASC` at the end.
+5. **`totalHolder[0]` in the row mapper**: A lambda can't change a variable from outside itself, but it can change what's inside an array. So the total goes into an array with one place.
+6. **`(total + limit - 1) / limit`**: Division that rounds up, using whole numbers only. 37 dishes, limit 20, `(37 + 19) / 20 = 2` pages, and an exact multiple (40 dishes) gives `(40 + 19) / 20 = 2`, not 3.
 
 ## Your project so far
 <!-- bite: c3c55b5c-aecb-4da3-b8c1-dfe4d7609f18 -->
@@ -363,11 +436,11 @@ Only the changed and new files are shown. Orders still list everything; part 2 f
 ## Common pitfalls
 <!-- bite: de00c4cf-d0da-4038-afc8-e4111d02cb23 -->
 
-1. **No maximum `limit`.** One request for a million rows takes the server (and the page) down. Cap it at the door.
+1. **No maximum `limit`.** One request for a million rows takes the server (and the page) down. Set a maximum.
 2. **No tie-breaker in `ORDER BY`.** Equal prices shuffle between pages; a dish appears twice or not at all. End every paginated sort with a unique column.
 3. **Sort fields straight from the client.** `ORDER BY` built from request text is injection. Allow-list, then look up your own column name.
 4. **Forgetting to escape `%` and `_` in searches.** The search "works" — it just matches wrongly, and only for the unlucky search terms.
-5. **Trusting the window count on an empty page.** `count(*) OVER ()` rides on returned rows; zero rows means zero chances to read it. The fallback count is what keeps `total` honest past the end.
+5. **Trusting the window count on an empty page.** `count(*) OVER ()` sits on the rows, so with no rows there's no total. The second count query covers that.
 6. **A different list shape on each route.** Every list is `{ data, meta }` with the same meta keys, or clients write one parser per endpoint.
 
 ## Check your understanding
@@ -454,7 +527,7 @@ Try each one before you open the answer.
    - [x] A client can do little with an item it cannot point back to; `id` is the handle every follow-up request needs
    - [ ] Jackson cannot serialize a record without its first component
    - [ ] `id` is too small to save any bandwidth
-   - [ ] The database `SELECT` includes it, so dropping it would be dishonest
+   - [ ] The database `SELECT` includes it, so it can't be left out
 
    <details><summary>Answer</summary>
 
@@ -465,7 +538,7 @@ Try each one before you open the answer.
 ## Practice
 <!-- bite: 58eddd4f-556f-40f4-8f62-db1b343d63fb -->
 
-1. Search for `q=100%` against a dish named `100% rice special` (add it with the staff key if your seed lacks it). Confirm it matches that dish alone — and temporarily remove the backslash escaping to watch it match promiscuously, then put the escaping back.
+1. Search for `q=100%` against a dish named `100% rice special` (add it with the staff key if your seed lacks it). Confirm it matches that dish alone — then remove the escaping for a moment, add a dish called `1000 grains`, and watch the search match both. Put the escaping back.
 2. Add a customer-facing filter `GET /menu?ids=1,3,7` that returns just those dishes (useful for showing a cart). Cap it at 50 ids, digits only, each checked the way `fields` is; `ids=1,abc` must answer 400 `invalid-request`.
 
 **Done when** `ids=1,3` returns those two dishes in one page, `ids=1,abc` is refused 400, and `q=100%` matches the literal dish only.
@@ -489,5 +562,5 @@ But the kitchen screen has a harder list. Orders arrive and get marked ready all
 ## About this lesson
 <!-- bite: 498b00b8-6435-4e1f-ba52-7f8906591896 -->
 
-- **Not run yet:** written from [[backend/frameworks/express/03-designing-the-api-properly/017-listing-1|Listing 1]] in Spring idiom (validated `@RequestParam` scalars at the parameter door plus allow-list parsing in a record factory, where Express validates one zod schema; a named-bind parameter map where Express counts `$n` placeholders; `pick` writing a `LinkedHashMap` in the controller), against the transactional state Transactions and Isolation 2 created, and not run as a whole. Every class printed here was compiled while writing against hand-written Spring stubs with the local Java 21 as the full tree of this lesson's end state, pure query-building logic (sort and field parsing, escaping, tie-breaker and offset arithmetic) was executed in a scratch harness, and the SQL shapes were exercised on the labelled scratch `postgres:16-alpine` over a 37-row seed (pages of 20 and 17, total 37 on both the window count and the empty-page fallback, literal-percent search matching one row) — `@Validated` parameter handling, the Boolean converter's answer to `available=maybe`, and every HTTP answer are not observed and are on this batch's live-check list. Lessons pin `postgres:17`.
-- **Level:** Intermediate. Lesson 18, part 1 of 2 on listing, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers the query-parameter contract, validating list queries with allow-lists at the door, safe dynamic `WHERE` and `ORDER BY` with named binds, escaping `LIKE` searches, offset pagination with `total` in `meta`, and field selection.
+- **Run:** 2026-12-24, on Spring Boot 4.2.1, Java 21.0.13 and PostgreSQL 18.6. All the requests here were sent and answered as shown, twelve bad queries each got a 400, and 37 dishes came back as pages of 20 and 17. Then two things were taken out on purpose. Without the tie-breaker, eight pages of five showed only 31 different dishes. Without `escapeLike`, a search for `100%` also found "1000 grains". Not run: practice task 2, and the in-memory list, which was only compiled.
+- **Level:** Intermediate. Lesson 18, part 1 of 2 on listing, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers the query-parameter contract, checking list queries with allow-lists, safe dynamic `WHERE` and `ORDER BY` with named binds, escaping `LIKE` searches, offset pagination with `total` in `meta`, and field selection.

@@ -148,13 +148,13 @@ def index_sections():
 # ---------------------------------------------------------------- 021 Indexes 2
 
 def concurrently():
-    plain_ms, concurrent_ms = 300, 640   # scratch postgres:16-alpine timings, labelled
+    plain_ms, concurrent_ms = 198, 246   # slowest plain and fastest concurrent build of three, PostgreSQL 18.6
     assert plain_ms < concurrent_ms      # concurrent is slower; it just never blocks writes
     graph('concurrently', 'Adding orders_created_id_idx on (created_at, id) to the seeded 500,000-row '
           'orders table at lunchtime: a plain CREATE INDEX held the write lock for its whole build '
-          '(300 ms on the scratch machine; orders placed meanwhile wait), while CREATE INDEX '
+          '(under 200 ms here; orders placed meanwhile wait), while CREATE INDEX '
           'CONCURRENTLY read the table twice, picked up the rows written meanwhile, and let the '
-          'same orders go straight in (640 ms on scratch, slower and never blocking)', f'''
+          'same orders go straight in (about 250 to 330 ms here, slower and never blocking)', f'''
       plain [label="plain CREATE INDEX\\nwrites wait for the whole build", fillcolor="#fee2e2"];
       wait [label="orders placed during the build\\nwait, then land"];
       conc [label="CREATE INDEX CONCURRENTLY\\npass 1, pass 2 for new rows, wait for old transactions", fillcolor="{FILL['ok']}"];
@@ -175,8 +175,8 @@ def index_cost():
           'read 3 scans for the status index after 3 pending pages and 1 scan for dish_id from a '
           'single refused dish delete: little-used is not the same as useless', f'''
       ins [label="one INSERT INTO orders\\nthe row, plus one entry per index: 5 writes"];
-      idxs [label="orders_pkey · orders_dish_id_idx (V002)\\norders_status_created_id_idx (V003) · orders_created_id_idx (V004)"];
-      counts [label="pg_stat_user_indexes after a flush (scratch)\\nstatus index 3 scans; dish_id 1 (one refused DELETE)", fillcolor="{FILL['ok']}"];
+      idxs [label="orders_pkey · orders_dish_id_idx (V002)\\norders_status_created_id_idx (V004) · orders_created_id_idx (V005)"];
+      counts [label="pg_stat_user_indexes after a flush\\nstatus index 3 scans; dish_id 1 (one refused DELETE)", fillcolor="{FILL['ok']}"];
       ins -> idxs;
       counts -> idxs [label="  earns its keep  "];''')
 

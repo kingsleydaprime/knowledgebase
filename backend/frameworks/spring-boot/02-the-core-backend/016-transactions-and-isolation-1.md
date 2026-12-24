@@ -50,7 +50,7 @@ The fix is to stop writing the answer and start writing the change: "add 10", "a
 ## Step 1: the lost restock
 <!-- bite: 05076006-02e1-46fd-86a2-d5bd8a387be9 -->
 
-Today staff restock with the menu `PATCH`, sending the new total: `{"portionsLeft": 13}`. The kitchen tablet works it out itself — read the dish, add what was cooked, send the result. That is the notebook story exactly: two tablets, two reads of `3`, two writes, one lost. Nothing is wrong with each request on its own. **The client did arithmetic on a value that was already stale when it arrived**, and no isolation level on the server can fix that, because the read and the write are two separate requests.
+Today staff restock with the menu `PATCH`, sending the new total: `{"portionsLeft": 13}`. The kitchen tablet works out the total itself: it reads the dish, adds what was cooked, and sends the result. That is the notebook story again: two tablets, two reads of `3`, two writes, one lost. Each request is fine on its own. **The client did arithmetic on a value that was already stale when it arrived**, and no isolation level on the server can fix that, because the read and the write are two separate requests.
 
 The fix is a route that sends the *change*, and SQL that adds it to whatever is there at the moment of writing:
 
@@ -61,9 +61,9 @@ UPDATE dishes
 RETURNING id, name, price_naira, available, portions_left;
 ```
 
-`portions_left + :add` is worked out by Postgres while it holds the row lock. If Tunde's update runs first, Kemi's waits for it, then adds 5 to 13. Nothing is lost — and no transaction is needed at all, because one statement is already atomic. That is the first boundary lesson of this part: *draw the boundary around the decision, and a single statement needs none.*
+`portions_left + :add` is worked out by Postgres while it holds the row lock. If Tunde's update runs first, Kemi's waits for it, then adds 5 to 13. Nothing is lost. No `@Transactional` is needed either, because one statement is already atomic: it happens completely or not at all.
 
-The pieces, in order. The input record in `menu/Restock.java`, bounded like every other door record, with the zero check left to the service because Bean Validation has no standard nonzero constraint:
+Now the pieces, in order. First the input record, `menu/Restock.java`. Bean Validation has no ready-made "not zero" rule, so the service will check that:
 
 ```java
 package com.mamaput.mamaput.menu;
@@ -81,7 +81,7 @@ Up to 200 plates at a time, and a negative number is allowed, so staff can corre
     Optional<Dish> restock(long dishId, int add);
 ```
 
-And `PgMenuRepository` grows its implementation — the relative update above, with the below-zero correction translated the way part 2 translated the foreign key. A correction that would take the pot under zero trips `portions_left`'s `CHECK` (state `23514`); that is a business refusal (422), not a bug (500). The class already owns a `sqlStateOf` walk from part 2, and reuses it:
+`PgMenuRepository` gets the update above. A correction that would take the pot below zero breaks the `CHECK` on `portions_left`, and Postgres answers with the code `23514`. That's a rule being kept (422), not a bug (500), so we translate it. The class already has `sqlStateOf` from [[backend/frameworks/spring-boot/02-the-core-backend/013-data-with-postgres-2|Data with PostgreSQL 2]]:
 
 ```java
     @Override
@@ -102,7 +102,7 @@ And `PgMenuRepository` grows its implementation — the relative update above, w
     }
 ```
 
-`menu/RestockBelowZeroException.java` is the now-familiar three-line shape (kind `RULE_BROKEN`, code `not-enough-portions` — the same client word the orders feature uses, because to the client it is the same refusal):
+`menu/RestockBelowZeroException.java` uses the code `not-enough-portions`, the same one orders use, because to the client it's the same refusal:
 
 ```java
 package com.mamaput.mamaput.menu;
@@ -119,7 +119,30 @@ public class RestockBelowZeroException extends ApiException {
 }
 ```
 
-The in-memory implementation is the same logic in plain code — synchronized, refuse below zero, return the updated dish or empty — and the service adds its one rule, in `menu/MenuService.java`:
+`InMemoryMenuRepository` needs the method too, or the project won't compile:
+
+<details><summary>The in-memory restock</summary>
+
+```java
+    public synchronized Optional<Dish> restock(long dishId, int add) {
+        Optional<Dish> found = findById(dishId);
+        if (found.isEmpty()) {
+            return Optional.empty();
+        }
+        Dish dish = found.get();
+        if (dish.portionsLeft() + add < 0) {
+            throw new RestockBelowZeroException();
+        }
+        Dish updated = new Dish(dish.id(), dish.name(), dish.priceNaira(),
+                dish.available(), dish.portionsLeft() + add);
+        replace(updated);
+        return Optional.of(updated);
+    }
+```
+
+</details>
+
+The service adds its one rule, in `menu/MenuService.java`:
 
 ```java
     public Dish restock(long dishId, int add) {
@@ -131,13 +154,40 @@ The in-memory implementation is the same logic in plain code — synchronized, r
     }
 ```
 
-`BadRestockException` (kind `INVALID`, code `invalid-request`) is the door's vocabulary for a change of nothing. The route, behind the staff key because the interceptor guards writes under `/menu/**`:
+<details><summary>menu/BadRestockException.java</summary>
+
+```java
+package com.mamaput.mamaput.menu;
+
+import com.mamaput.mamaput.shared.ApiException;
+import com.mamaput.mamaput.shared.ErrorKind;
+
+public class BadRestockException extends ApiException {
+
+    public BadRestockException() {
+        super(ErrorKind.INVALID, "invalid-request", "A restock must add or take away at least one plate.");
+    }
+}
+```
+
+</details>
+
+Last, the route in `MenuController`. The interceptor guards every write under `/menu/**`, so this one needs the staff key:
 
 ```java
     @PostMapping("/{dishId}/restock")
     public Envelope<Dish> restock(@PathVariable long dishId, @Valid @RequestBody Restock input) {
         return new Envelope<>(menuService.restock(dishId, input.add()), null);
     }
+```
+
+**Update the test too.** The fake menu store in `OrdersServiceTest` also implements `MenuRepository`, so it needs the new method. No test there restocks, so it can refuse:
+
+```java
+        @Override
+        public Optional<Dish> restock(long dishId, int add) {
+            throw new UnsupportedOperationException();
+        }
 ```
 
 ## Seeing the lost restock
@@ -154,7 +204,7 @@ Some changes cannot be written as one `UPDATE`, because the code needs to look b
 
 Two edits at once — a phone that sent twice, two family members on one account — both read "2 plates", both work out their difference from 2, and the pot ends up wrong by exactly the second edit's difference. A lost update again, this time inside our own code, where a transaction *can* help: lock the order row when we read it, and the second edit's read waits until the first commits and reads the new quantity.
 
-Here the boundary moves to where Part 3's rule said it would: this use case spans the order row and the dish row and branches in Java as it goes, so **the service method carries the transaction**:
+This job changes the order row and the dish row, and makes decisions in Java in between. So **the service method carries the transaction**. `Transactional` comes from `org.springframework.transaction.annotation`:
 
 ```java
     @Transactional
@@ -180,11 +230,11 @@ Here the boundary moves to where Part 3's rule said it would: this use case span
     }
 ```
 
-Three Spring facts make that method work, and each is worth slowing down for.
+Three facts about Spring make that method work.
 
-**First, the annotation is a proxy, and the proxy is the boundary.** `@Transactional` on `OrdersService` does not wrap the method body in text; Spring builds a proxy around the bean that begins a transaction, calls the method, and commits or rolls back on the way out. That is why the annotation must sit on a public method of a Spring bean called from outside itself — a private helper annotated the same way, or a self-call from another method of the same class, sails straight past the proxy with no transaction at all. Isolation 2 meets the place that limitation bites.
+**First, the annotation is a proxy, and the proxy is the boundary.** A **proxy** is a stand-in object that Spring puts in front of your class. Callers get the proxy. It begins a transaction, calls your method, then commits or rolls back. So the annotation only works when the call comes from *another* class. If a method calls another method of its own class, the call never passes the proxy, and there is no transaction at all. Part 2 meets the place where this matters.
 
-**Second, the repository primitives participate in the ambient transaction.** `findByIdForUpdate`, `adjustPortions` and `setQuantity` are ordinary `jdbc` calls on `PgOrdersRepository`, but inside this method they run on the one connection the proxy pinned — including the lock:
+**Second, the repository's methods join the transaction that is already open.** `findByIdForUpdate`, `adjustPortions` and `setQuantity` are ordinary `jdbc` calls in `PgOrdersRepository`. Inside this method they all use the one connection the proxy is holding. Add their first lines to the `OrdersRepository` interface as well:
 
 ```java
     @Override
@@ -218,15 +268,83 @@ Three Spring facts make that method work, and each is worth slowing down for.
 
 `FOR UPDATE` locks only for this transaction — the lock releases at commit or rollback, which is why the read and the writes must share one boundary. The status check sits inside the lock: if the kitchen marks the order ready while the customer edits, one waits for the other, and the edit either sees `pending` and finishes or sees `ready` and throws. Giving portions back uses the same statement: a negative `delta` makes `portions_left - (-2)` add 2, the `>= :delta` test is trivially true, and `(available OR :delta <= 0)` lets a finished dish still take portions back while refusing to give more out. One statement, both directions.
 
-The in-memory implementations are synchronized equivalents (the orders fake already holds the menu repository from part 3, so `adjustPortions` there is a list update with the same guard). `OrderNotPendingException` is the now-standard shape: kind `CONFLICT`, code `order-not-pending`. The route is one more controller method beside `changeStatus`, with its input record following `PlaceOrder`'s pattern (`@Positive` at the door, the 20-plate maximum in the service):
+`InMemoryOrdersRepository` gets the same three methods. They keep the app compiling, but there is no row lock in memory, so only the Postgres version is safe when two edits arrive together:
+
+<details><summary>The three in-memory methods</summary>
 
 ```java
-// orders/ChangeQuantity.java
+    @Override
+    public synchronized Optional<Order> findByIdForUpdate(long orderId) {
+        return findById(orderId);
+    }
+
+    @Override
+    public synchronized OptionalInt adjustPortions(long dishId, int delta) {
+        Optional<Dish> found = menuRepository.findById(dishId);
+        if (found.isEmpty()) {
+            return OptionalInt.empty();
+        }
+        Dish dish = found.get();
+        if (dish.portionsLeft() < delta || (!dish.available() && delta > 0)) {
+            return OptionalInt.empty();
+        }
+        menuRepository.replace(new Dish(dish.id(), dish.name(), dish.priceNaira(),
+                dish.available(), dish.portionsLeft() - delta));
+        return OptionalInt.of(dish.priceNaira());
+    }
+
+    @Override
+    public synchronized boolean setQuantity(long orderId, int quantity, int totalNaira) {
+        for (int i = 0; i < orders.size(); i++) {
+            Order current = orders.get(i);
+            if (current.id() == orderId) {
+                orders.set(i, new Order(current.id(), current.dishId(), quantity,
+                        totalNaira, current.status(), current.createdAt()));
+                return true;
+            }
+        }
+        return false;
+    }
+```
+
+</details>
+
+The route needs an exception, an input record and a controller method:
+
+```java
+package com.mamaput.mamaput.orders;
+
+import com.mamaput.mamaput.shared.ApiException;
+import com.mamaput.mamaput.shared.ErrorKind;
+
+public class OrderNotPendingException extends ApiException {
+
+    public OrderNotPendingException() {
+        super(ErrorKind.CONFLICT, "order-not-pending", "Only a pending order can be changed.");
+    }
+}
+```
+
+```java
+package com.mamaput.mamaput.orders;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import jakarta.validation.constraints.Positive;
+
+@JsonIgnoreProperties(ignoreUnknown = true)
 public record ChangeQuantity(@Positive int quantity) {
 }
 ```
 
-**Third, rollback has rules, and one of them is a trap.** Spring rolls back when a *runtime* exception escapes a transactional method. Every `ApiException` in this subject extends `RuntimeException` — Errors and Structured Responses 1's design, now paying its second dividend — so every business refusal above (`bad-quantity`, `order-not-pending`, `not-enough-portions`, `order-not-found`) rolls the transaction back as it travels to the advice. A **checked** exception does the opposite by default: it commits. This never-example is the classic Spring accident, shown so you recognise it wearing a disguise:
+```java
+    @PatchMapping("/{orderId}")
+    public Envelope<Order> changeQuantity(@PathVariable long orderId,
+                                          @Valid @RequestBody ChangeQuantity input) {
+        return new Envelope<>(ordersService.changeQuantity(orderId, input.quantity()), null);
+    }
+```
+
+**Third, rollback has rules, and one of them is a trap.** Spring rolls back when a *runtime* exception escapes a transactional method. Our `ApiException` extends `RuntimeException`, so every refusal above (`bad-quantity`, `order-not-pending`, `not-enough-portions`, `order-not-found`) rolls the transaction back. A **checked** exception, the kind Java makes you declare with `throws`, does the opposite: Spring commits. Never write this:
 
 ```java
     // NEVER — a checked exception escaping a @Transactional method COMMITS the work done so far
@@ -238,7 +356,7 @@ public record ChangeQuantity(@Positive int quantity) {
     }
 ```
 
-The fix, when a checked exception truly must roll back, is to name it: `@Transactional(rollbackFor = IOException.class)`. In this codebase the honest position is simpler — business refusals are runtime exceptions by design, checked exceptions stay out of transactional methods, and anything unexpected is a runtime exception the catch-all door already handles. Know the rule, because the next codebase you join will have the bug.
+The fix, when a checked exception truly must roll back, is to name it: `@Transactional(rollbackFor = IOException.class)`. In Mama Put we keep it simpler: our refusals are all runtime exceptions, and checked exceptions stay out of transactional methods.
 
 ## Seeing the order edit with a lock
 <!-- bite: 42a0e218-3f7d-4d1c-8067-6938a1f93781 -->
@@ -252,7 +370,7 @@ Two edits of one order, at the same moment, without and with the lock.
 
 The kitchen wants one screen at the start of each shift: how many orders are waiting, how many plates that is, today's takings, and what is left in each available pot. That is three repository questions — two aggregates over `orders`, one list over `dishes` — and at Read Committed each statement gets its own fresh view. Place an order between the first and second query and the screen shows "12 orders waiting" beside takings that already include order 13 and a pot already one plate lower. Each number was true. Together they never were.
 
-The Spring spelling of one snapshot is the annotation carrying its level, on the service method that owns the read:
+To get one snapshot, put the level on the annotation, on the service method:
 
 ```java
     @Transactional(isolation = Isolation.REPEATABLE_READ, readOnly = true)
@@ -261,7 +379,26 @@ The Spring spelling of one snapshot is the annotation carrying its level, on the
     }
 ```
 
-`org.springframework.transaction.annotation.Isolation.REPEATABLE_READ` names the level as a type, not as text — compare the sibling Express subject, which must splice one of three fixed strings into `BEGIN ISOLATION LEVEL ...` and guard the list by hand. `readOnly = true` additionally tells the transaction manager (and Postgres) that this boundary writes nothing: a stray write inside is refused, and the intent is documented where a reader looks. In `orders/PgOrdersRepository.java` the three queries run inside that one boundary:
+`Isolation` is in the same package as `Transactional`. `readOnly = true` tells Postgres that this transaction writes nothing, so a write inside it by mistake is refused. The answer needs two small records in `orders/`:
+
+```java
+package com.mamaput.mamaput.orders;
+
+public record DishStock(String name, int portionsLeft) {
+}
+```
+
+```java
+package com.mamaput.mamaput.orders;
+
+import java.util.List;
+
+public record KitchenSummary(long pendingOrders, long pendingPlates, long takingsNaira,
+                             List<DishStock> dishes) {
+}
+```
+
+In `orders/PgOrdersRepository.java` the three queries run inside that one transaction (add `KitchenSummary summary();` to the interface):
 
 ```java
     @Override
@@ -285,11 +422,51 @@ The Spring spelling of one snapshot is the annotation carrying its level, on the
     }
 ```
 
-`KitchenSummary` and `DishStock` are two small records in `orders/`. The takings boundary does the Lagos-day conversion in SQL — `now()` in the database's zone, truncated to its day start, converted back so the comparison against `timestamptz` is about Lagos midnights, not server midnights. The in-memory implementation computes the same three answers from its lists (today's takings by each order's `createdAt` date in `Africa/Lagos` — the one place the fake does date work the database does for real).
+The second query finds when today began *in Lagos*: it takes the time now in Lagos, cuts it back to midnight, and turns that into an exact moment again. Without this, "today" would start at midnight wherever the server is.
 
-The route is `GET /orders/summary` in `OrdersController`, delegating to the service. Two honest notes. First, the literal path wins over `GET /orders/{orderId}` — Routing's ranking rule, which is why "summary" needs no escaping. Second, the guard: `KitchenOnlyInterceptor` only watches `/menu/**`, and lets every `GET` pass, so anyone who can reach the app can read this screen. The sibling subject keeps its summary for staff. The who-can-do-what arc replaces the stand-in guard wholesale, and Practice below asks you to close this one explicitly if it bothers you.
+<details><summary>The in-memory summary</summary>
 
-And the pool arithmetic from part 3, carried: this read-only transaction pins one of the 10 connections for the three queries' duration. Ten concurrent summaries pin all ten; the eleventh waits. A snapshot is not free — it is a connection held open, which is exactly why it belongs on a shift-start screen and not on every list request.
+```java
+    @Override
+    public synchronized KitchenSummary summary() {
+        ZoneId lagos = ZoneId.of("Africa/Lagos");
+        LocalDate today = LocalDate.now(lagos);
+        long pendingOrders = 0;
+        long pendingPlates = 0;
+        long takingsNaira = 0;
+        for (Order order : orders) {
+            if (order.status().equals("pending")) {
+                pendingOrders++;
+                pendingPlates += order.quantity();
+            }
+            if (order.createdAt().atZoneSameInstant(lagos).toLocalDate().equals(today)) {
+                takingsNaira += order.totalNaira();
+            }
+        }
+        List<DishStock> dishes = menuRepository.list().stream()
+                .filter(Dish::available)
+                .sorted(Comparator.comparing(Dish::name))
+                .map(dish -> new DishStock(dish.name(), dish.portionsLeft()))
+                .toList();
+        return new KitchenSummary(pendingOrders, pendingPlates, takingsNaira, dishes);
+    }
+```
+
+</details>
+
+
+The route goes in `OrdersController`:
+
+```java
+    @GetMapping("/summary")
+    public Envelope<KitchenSummary> summary() {
+        return new Envelope<>(ordersService.summary(), null);
+    }
+```
+
+Two notes. First, the exact path `/orders/summary` wins over `/orders/{orderId}`, as you saw in Routing. Second, `KitchenOnlyInterceptor` only watches `/menu/**` and lets every `GET` pass, so anyone can read this screen. Practice task 3 closes it for now, and the lessons on logging in replace the staff key completely.
+
+A snapshot isn't free. This transaction holds one of the pool's 10 connections until all three queries finish. With ten summaries running at once, the eleventh waits. That's fine for a screen opened once a shift, but not for every list request.
 
 ## Seeing one snapshot
 <!-- bite: 18c509cc-f571-452d-8f86-8c85e3c5730c -->
@@ -301,11 +478,11 @@ The same three queries, with order 13 committed after the first one.
 ## The Java in this lesson
 <!-- bite: 28e39ab4-7102-4608-8c9d-0d63ece8c333 -->
 
-1. **`@Transactional` on a service method**: Spring's proxy begins the transaction before your code runs and commits or rolls back after, by exception type — runtime rolls back, checked commits unless `rollbackFor` names it. Public methods on beans, called from outside: those are the calls a proxy can see.
-2. **`Isolation.REPEATABLE_READ` as an attribute**: The level travels as a typed enum on the annotation, applied by the transaction manager to the pinned connection. No request text can reach it — the allow-list is the type itself.
-3. **`readOnly = true`**: Marks the boundary read-only for the manager and the database. One snapshot, no writes, and (Isolation 2's lesson) nothing for Postgres to refuse.
-4. **`OptionalInt` from `adjustPortions`**: The price-or-nothing answer without boxing an `Integer` into an `Optional`. Empty means the guard matched nothing; a present value is the dish's current price, read by the statement that moved the portions.
-5. **`FOR UPDATE` inside the boundary**: The lock's lifetime is the transaction's. The same `SELECT` outside one locks until the statement ends and protects nothing — the annotation and the lock are one mechanism, not two features.
+1. **`@Transactional` on a service method**: Spring's proxy begins the transaction before your code runs, and commits or rolls back after. A runtime exception rolls back. A checked one commits, unless `rollbackFor` names it. The proxy only sees calls from other classes.
+2. **`Isolation.REPEATABLE_READ` as an attribute**: The level is an enum (a fixed list of names), so a typing mistake doesn't compile, and nothing a client sends can change it.
+3. **`readOnly = true`**: Tells Postgres this transaction only reads. A write inside it fails.
+4. **`OptionalInt` from `adjustPortions`**: An `Optional` made for `int`. Empty means the `UPDATE` matched no row. Otherwise it holds the dish's price now, read by the same statement that moved the portions.
+5. **`FOR UPDATE` inside the boundary**: The lock lasts as long as the transaction. Outside a transaction, it ends with its own statement and protects nothing.
 
 ## Your project so far
 <!-- bite: c15b126a-f38d-4427-8ad7-53461aabacff -->
@@ -333,6 +510,8 @@ mama-put/
         └── OrdersController.java              ← PATCH /{orderId}, GET /summary
 ```
 
+In `src/test/java/`, the fake store in `OrdersServiceTest` gained `restock`.
+
 Only the changed and new files are shown. Every fix so far locked a row that already existed — the dish, the order. Part 2 is about the row that does not exist yet.
 
 ## Common pitfalls
@@ -343,7 +522,7 @@ Only the changed and new files are shown. Every fix so far locked a row that alr
 3. **Locking outside a transaction.** The lock ends with its statement and protects nothing. The annotation must actually be in effect — public method, called through the proxy.
 4. **Related numbers read at Read Committed.** Each is true; together they may not be. One Repeatable Read, read-only boundary for the set.
 5. **Assuming checked exceptions roll back.** They commit. Business refusals here are runtime exceptions by design; `rollbackFor` is the named exception to that rule, used deliberately or not at all.
-6. **Self-invocation.** Calling your own `@Transactional` method from another method of the same bean bypasses the proxy — no transaction, no lock lifetime, no rollback. Isolation 2 builds the explicit form for exactly this reason.
+6. **Self-invocation.** Calling your own `@Transactional` method from another method of the same class skips the proxy: no transaction, no lasting lock, no rollback. Part 2 uses a helper class for this reason.
 
 ## Check your understanding
 <!-- bite: 488987fc-7948-48ad-9604-92c14a2a44ea -->
@@ -419,21 +598,21 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The row is committed — checked exceptions commit by default, so the write survives even though the method failed. The client sees the 500 door's problem (the exception reaches the advice). The fix is `@Transactional(rollbackFor = IOException.class)` — or, as this subject does, keeping business refusals as runtime exceptions so the default rule is the wanted one.
+   The row is committed — checked exceptions commit by default, so the write survives even though the method failed. The client sees the 500 door's problem (the exception reaches `ApiErrors`). The fix is `@Transactional(rollbackFor = IOException.class)`. Mama Put avoids the problem by using runtime exceptions for every refusal.
 
    </details>
 
 8. <!-- q: mcq id="d91be7dc" -->
-   Why can the isolation level here be an annotation attribute, when the sibling Express lesson splices one of three fixed strings into its `BEGIN`?
+   Why is it safe to write the isolation level as `Isolation.REPEATABLE_READ`?
 
-   - [x] Spring's `Isolation` enum is a typed allow-list on the boundary; there is no text for a request to influence, and the transaction manager applies it to the pinned connection
+   - [x] It is one of a fixed list of names that Java checks, and nothing a client sends can change it
    - [ ] Annotations are always safer than strings
    - [ ] Postgres only accepts isolation levels written in Java
-   - [ ] The enum value is concatenated into the SQL by the service
+   - [ ] The service pastes it into the SQL
 
    <details><summary>Answer</summary>
 
-   The type is the guard: `Isolation.REPEATABLE_READ` is one of four enum constants the compiler knows, and the manager applies it as a connection setting. Express, with no such type on its helper, keeps the same safety with a three-value union type instead.
+   `Isolation` is an enum: a fixed list. A typing mistake doesn't compile, and no text from a request ever reaches it.
 
    </details>
 
@@ -465,5 +644,5 @@ Every fix so far locked a row that already existed. But Mama has a new rule: the
 ## About this lesson
 <!-- bite: 8710bb00-def8-4b61-a46e-2d71e9a5eeb0 -->
 
-- **Not run yet:** written from [[backend/frameworks/express/02-the-core-backend/015-transactions-and-isolation-1|Transactions and Isolation 1]] in Spring idiom (a `@Transactional` service boundary where Express options its `inTransaction` helper, `Isolation.REPEATABLE_READ` as a typed attribute instead of an allow-listed string, rollback-by-runtime-exception tied back to Errors 1's hierarchy), against the part-3 state Data with PostgreSQL 3 created, and not run as a whole. Every class printed here was compiled while writing against hand-written Spring stubs with the local Java 21 as the full tree of this lesson's end state, and the SQL shapes were exercised on the labelled scratch `postgres:16-alpine` (relative restocks land on 18 from 3, a below-zero correction is refused by the `CHECK`, the delta edit arithmetic takes exactly one portion, and a Repeatable Read transaction reads one snapshot across a concurrent insert) — proxy behaviour, isolation application to pooled connections, and every HTTP answer are not observed and are on this batch's live-check list. Lessons pin `postgres:17`.
-- **Level:** Intermediate. Lesson 16, part 1 of 2 on transactions and isolation, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers isolation levels, lost updates from client-side arithmetic and the relative update that fixes them, `SELECT ... FOR UPDATE` for read-decide-write inside a service transaction, editing a pending order safely, rollback honesty for checked exceptions, and a read-only Repeatable Read snapshot for the kitchen summary.
+- **Run:** 2026-12-24, on Spring Boot 4.2.1, Java 21.0.13 and PostgreSQL 18.6. Two restocks sent together added 15 in all 10 tries, and two edits sent together left the pot matching the order in all 10 tries. 300 summaries taken while 100 orders arrived all agreed with themselves. Then the fixes were taken out on purpose. Without `FOR UPDATE`, two edits took 3 portions in all 10 tries, whether the order ended at 3 plates or 4. Without `REPEATABLE_READ`, some summaries were one plate out. The rules for checked exceptions, `rollbackFor`, self-calls and `readOnly` were each tested too. Practice task 3 was half tried: the summary without the staff key answers 401, but it wasn't asked for with the key. Not run: the in-memory versions, which were only compiled.
+- **Level:** Intermediate. Lesson 16, part 1 of 2 on transactions and isolation, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers isolation levels, lost updates from client-side arithmetic and the relative update that fixes them, `SELECT ... FOR UPDATE` for read-decide-write inside a service transaction, editing a pending order safely, when a transaction rolls back and when it commits, and a read-only Repeatable Read snapshot for the kitchen summary.

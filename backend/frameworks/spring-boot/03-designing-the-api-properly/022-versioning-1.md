@@ -14,7 +14,7 @@ You should have the list endpoints from [[backend/frameworks/spring-boot/03-desi
 After this lesson you will be able to:
 
 1. Tell a breaking change from a safe one.
-2. Name the four ways a client can say which version it wants, and what each costs — and choose Spring's mechanism out loud.
+2. Name the four ways a client can say which version it wants, and what each costs.
 3. Show one `Dish` two ways, with a typed presenter record per version over one shared service.
 
 ## What API versioning is
@@ -22,12 +22,12 @@ After this lesson you will be able to:
 
 The phone team wants prices in kobo, as `{ amount, currency }`. But last month's app, still on thousands of phones, reads `priceNaira`. So how do you change an API's shape without breaking the apps already using it? You have seen this from the other side every time an app said "please update to keep using this". Somewhere behind it, a backend was serving two versions while people moved over.
 
-This is part 1 of 2. Here we decide when a new version is needed, choose how clients ask for one (in Spring's idiom, with the operation-count consequence stated for the documentation lessons), and write the presenters that show each version. Part 2 runs v1 and v2 side by side and retires v1 properly.
+This is part 1 of 2. Here we decide when a new version is needed, choose how clients ask for one, and write the presenters that show each version. Part 2 runs v1 and v2 side by side and retires v1 properly.
 
 ## Where we stopped
 <!-- bite: ccae6574-f2b9-4feb-85cf-e69f1a6e4715 -->
 
-Indexes and Query Plans 2 ended with a happy problem. Paystack, which we use for payments in a later arc, counts money in **kobo** (₦1 = 100 kobo), and the phone app team wants prices like this:
+Indexes and Query Plans 2 ended with a happy problem. Paystack, which we use for payments in later lessons, counts money in **kobo** (₦1 = 100 kobo), and the phone app team wants prices like this:
 
 ```json
 { "price": { "amount": 150000, "currency": "NGN" } }
@@ -77,7 +77,7 @@ Before choosing *how* to version, know *when* you need to. Most changes do not n
 2. Changing a field's type or meaning (`price` in naira → `price` in kobo, even with the same name, and that one is the most dangerous, because nothing *looks* broken).
 3. Making an optional input field required.
 4. Making validation stricter, like names now at most 40 characters.
-5. Changing status codes, error codes, or the response envelope — Errors and Structured Responses 2's whole table is a client contract.
+5. Changing status codes, error codes, or the response envelope — clients depend on those too.
 6. Changing what a filter or sort means.
 
 A good habit: **add, don't change.** If you can give clients the new thing *next to* the old thing, you do not need a new version. Here we could add `price` alongside `priceNaira` in v1. Often that is the right call. We will do a real v2 anyway, because one day you will need it, and because v2 also lets new clients send kobo when they *create* dishes.
@@ -94,34 +94,36 @@ A good habit: **add, don't change.** If you can give clients the new thing *next
 
 There is a fifth style worth knowing: **dated versions**, like Stripe's `Stripe-Version: 2026-11-01`. Every breaking change gets a date, and each client is pinned to the date it signed up. It is powerful and a lot of work, best for big public APIs.
 
-## Step 3: choosing the mechanism, out loud — and what it does to the count
+## Step 3: choosing the path
 <!-- bite: 94e03911-fe27-444b-a09d-5564ab3788d7 -->
 
-For Mama Put we choose **the path**, as the sibling subjects do — and in Spring the choice has a concrete spelling this lesson pins now, because the documentation lessons will count operations from it:
+For Mama Put we choose **the path**. You can see it in every line of the log, test it with a plain `curl`, and caches can't mix the versions up. In Spring, that means **one controller class per version**: `MenuV1Controller` at `/v1/menu`, `MenuV2Controller` at `/v2/menu`, and the old `MenuController` still at `/menu` for last month's app. All three are thin, and all three call the same `MenuService`.
 
-1. **One controller class per mount.** `MenuController` keeps serving the legacy `/menu` paths as the v1 alias, and part 2 adds `MenuV1Controller` at `/v1/menu` and `MenuV2Controller` at `/v2/menu` — three thin classes over the one `MenuService`, each presenting through its own view records. Named and rejected: *one* controller whose mapping carries a version path variable (`/{version}/menu`) with a switch inside — the version would arrive as data, every handler would branch, `Location` headers and per-version field lists would tangle into one class, and the documentation would describe a variable segment where clients need to see the two literal mounts. Also rejected: copying the service or repository per version (every bug fixed twice).
-2. **Not Spring's mapping-version attribute.** Recent Spring MVC offers version-aware mappings chosen by header, query parameter or media type. Named here so you know it exists; not chosen, because this subject's canon is the path — visible in every access-log line this app already prints (`GET /v1/menu/1 -> 200` from `LogRequestsFilter`, which part 2 counts to retire v1), testable with a bare `curl`, and needing no `Vary` education for caches. Whether that attribute's resolvers and its documentation interplay behave as they appear to is on this batch's live-check list; the path choice needs no such faith.
-3. **Orders are not versioned in this arc.** Their shape does not break between v1 and v2 (the sibling Flask subject made the same cut, where Express mounted orders under both prefixes; stated so the divergence is a choice you can disagree with knowingly). One `OrdersController` keeps serving `/orders`.
+Two other ways, and why we don't use them:
 
-**The counting consequence, pinned for API Docs 2:** springdoc-openapi (next lessons) enumerates *operations* — one method on one path. Three menu mounts times the menu's eight operations, plus orders' six, is the pin: **8 × 3 + 6 = 30**. Had we chosen one variable-segment controller, the same pin would read 8 + 6 = 14 with the versions hidden inside one path pattern — a number that describes neither mount. The derivation is printed in full in API Docs 2 and verified by counting this subject's own mappings; it is not borrowed from any sibling's count, FastAPI's included.
+1. **One controller at `/{version}/menu`, with an `if` inside.** Every method would have to ask which version it's in, and one class would hold both shapes.
+2. **Spring's own API versioning.** Since Spring 7, a mapping can carry a version, as in `@GetMapping(path = "/menu", version = "2")`, and Spring picks the method from a header, a query parameter, the media type or the path. It's worth knowing for a big API. We do it by hand here, because two controllers are easy to follow and you'll see how each way really works.
 
-## Step 4: one service, two presenters — as typed records
+Orders stay as they are. Their shape doesn't change between v1 and v2, so one `OrdersController` keeps serving `/orders`.
+
+## Step 4: one service, two presenters
 <!-- bite: 3c0c3ee1-44a5-4149-b26a-9052c9042763 -->
 
 Here is the key idea: **versions differ at the edge, not inside.** v1 and v2 share the same `MenuService`, the same rules, the same repository and the same database. Only two things change per version: how a `Dish` is **shown** (the presenter) and how a request body is **read** (the input record).
 
-The presenter mechanism, chosen aloud for Spring: a **typed view record per version**, with a static `of(Dish)` factory. The rejected alternative is presenting into `LinkedHashMap`s, Listing 1's `pick()` style — workable, and the JSON would look the same, but then no type anywhere lists v2's fields: the documentation generator of the next lessons reads *types*, so a map presenter would be documented as a generic object, and a renamed field would drift silently. A record's component list *is* the field list — Jackson serialises it (Errors and Structured Responses 2 established records as JSON), the compiler checks the factory fills every component, and the docs lessons get a shape to describe. `menu/DishV1View.java` and `menu/DishV2View.java`, with the money shape shared as its own record in `menu/Money.java`:
+Each presenter is a small record, one per version, with a static `of(Dish)` method. We could fill a map instead, like `pick` did, and the JSON would look the same. But a record *lists* its fields. Java checks that you filled them all, and in two lessons' time a tool will read that list and write our documentation from it. First the money shape, `menu/Money.java`, then the two views:
 
 ```java
 package com.mamaput.mamaput.menu;
 
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Pattern;
 
 public record Money(
         @Min(1) @Max(10_000_000) int amount,
-        @Pattern(regexp = "NGN") String currency) {
+        @NotNull @Pattern(regexp = "NGN") String currency) {
 }
 ```
 
@@ -152,7 +154,7 @@ public record DishV2View(
 }
 ```
 
-The bounds on `Money` are input bounds (the door for creating dishes, below); on the way out they describe a shape we ourselves produce. `amount` at most 10,000,000 because price itself tops out at 100,000 naira in `NewDish` — times 100, in integer arithmetic (`priceNaira` is an `int`, and `1500 * 100 = 150000` exactly; no floating point ever touches money here).
+The limits on `Money` are for input, when someone creates a dish. `amount` stops at 10,000,000 kobo because `NewDish` stops at 100,000 naira. Everything is a whole number, so `1500 * 100` is exactly `150000`.
 
 The input side, `menu/NewDishV2.java`, reads v2's shape and translates it into the same `NewDish` the service has always taken:
 
@@ -160,18 +162,17 @@ The input side, `menu/NewDishV2.java`, reads v2's shape and translates it into t
 package com.mamaput.mamaput.menu;
 
 import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
-import com.mamaput.mamaput.shared.ApiException;
-import com.mamaput.mamaput.shared.ErrorKind;
 import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record NewDishV2(
         @NotBlank @Size(max = 80) String name,
-        @Valid Money price,
+        @NotNull @Valid Money price,
         @Min(0) @Max(500) int portionsLeft) {
 
     public NewDish toNewDish() {
@@ -181,18 +182,27 @@ public record NewDishV2(
         return new NewDish(name, price.amount() / 100, portionsLeft);
     }
 }
+```
 
-class BadDishException extends ApiException {
+The `@NotNull` on `price` matters: without it, a body with no `price` would reach `toNewDish` and crash with a `NullPointerException`, a 500. The refusal gets its own file, `menu/BadDishException.java`:
 
-    BadDishException(String message) {
+```java
+package com.mamaput.mamaput.menu;
+
+import com.mamaput.mamaput.shared.ApiException;
+import com.mamaput.mamaput.shared.ErrorKind;
+
+public class BadDishException extends ApiException {
+
+    public BadDishException(String message) {
         super(ErrorKind.INVALID, "invalid-request", message);
     }
 }
 ```
 
-(`BadDishException` lives in its own file `menu/BadDishException.java` in the project, printed here with its only caller to save a second code block — same shape as `BadListQueryException` from Listing 1, door vocabulary and all.) The service never learns that v2 exists. That is the whole trick: each version is a translator at the edge — a view record on the way out, an input record that converts on the way in.
+The service never learns that v2 exists. That is the whole trick: each version is a translator at the edge — a view record on the way out, an input record that converts on the way in.
 
-(Notice the honest limit in `toNewDish`. Our database still stores whole naira, so v2 can *show* kobo but only *accept* whole naira for now. The real fix is a migration that stores kobo and after it both presenters read from kobo. That is part 2's Practice. Versioning the API first, and the storage second, is a normal and safe order.)
+Notice the limit in `toNewDish`. Our database still stores whole naira, so v2 can *show* kobo but only *accept* whole naira for now. The real fix is to store kobo, and part 2's Practice tries that. Changing the API first and the storage later is a normal, safe order.
 
 ## Seeing one dish, two ways
 <!-- bite: 9ddbf528-593e-474c-8c9a-cc9e07bb4a20 -->
@@ -204,10 +214,9 @@ Here is jollof rice at ₦1,500 going out through both presenters.
 ## The Java in this lesson
 <!-- bite: eef1bde4-78a4-4c2f-a628-228483e54807 -->
 
-1. **A record per view, with a static `of` factory**: The component list is the contract, checked by the compiler — add a component and every `of` factory fails to compile until it supplies the new field. `ListMenuQuery.of` from Listing 1 is the same pattern at the door.
-2. **`@Valid` on a nested record component**: Cascades validation into `Money`, so the amount bounds and the `NGN` pattern are checked as part of the same `400 invalid-request` door as the outer record's rules.
-3. **Integer kobo arithmetic**: `priceNaira * 100` and `amount / 100` are exact for whole naira. The `% 100` refusal in `toNewDish` is what keeps the division honest until storage moves to kobo.
-4. **A package-private exception beside its record**: `BadDishException` needs no public API — its only caller is `NewDishV2` in the same package, and the advice door cares only that it extends `ApiException` with the `INVALID` kind.
+1. **A record per view, with a static `of` factory**: Add a field to the record, and `of` won't compile until you fill it.
+2. **`@Valid` on a nested record component**: Without it, Java would check `NewDishV2`'s own rules and ignore the ones inside `Money`.
+3. **Integer kobo arithmetic**: `priceNaira * 100` and `amount / 100` are exact for whole naira. The `% 100` check in `toNewDish` makes sure nothing is lost in the division.
 
 ## Your project so far
 <!-- bite: fb46eb1d-b04d-488e-84db-b72f7e5a22c7 -->
@@ -230,7 +239,7 @@ Only the new files are shown. No route uses them yet; part 2 gives each version 
 1. **Versioning for every change.** Adding a field is not breaking. Save new versions for real breaks, and prefer "add, don't change".
 2. **Copying the whole app per version.** Two copies of every service means every bug fix twice. Versions differ at the edge: presenters and input records.
 3. **Changing the meaning of a field without renaming it.** `price` silently switching from naira to kobo makes every old client charge 100 times too much. Change the name, or change the version.
-4. **Presenting into maps when the docs generator needs types.** The JSON looks right today and the generated document describes a generic object tomorrow. Typed view records keep presenter, compiler and documentation describing the same shape.
+4. **Presenting into maps when the docs generator needs types.** The JSON looks right, but the documentation only says "an object". A record lists its fields for everyone.
 
 ## Check your understanding
 <!-- bite: b9656b1f-d459-452f-98ae-df6da40d6ba7 -->
@@ -295,14 +304,14 @@ Try each one before you open the answer.
 6. <!-- q: mcq id="9ca4f7f80c64" -->
    Why did this lesson choose typed view records over map presenters?
 
-   - [x] The component list is compiler-checked and is the shape the documentation generator reads — a map would be documented as a generic object and could drift silently
+   - [x] A record lists its fields, so Java checks them and the documentation tool can read them
    - [ ] Records serialise faster than maps
    - [ ] Jackson cannot serialise maps
    - [ ] Maps cannot hold nested money objects
 
    <details><summary>Answer</summary>
 
-   One declaration serves as presenter type, compiler-checked field list and documentation input. A map presenter produces identical JSON today and an undescribed object in the generated document tomorrow.
+   The JSON would be the same either way. But a map doesn't say which fields it holds, so neither Java nor the documentation tool can help you.
 
    </details>
 
@@ -310,14 +319,14 @@ Try each one before you open the answer.
 <!-- bite: 88d5b6dc-2c81-4446-92fc-b8af533c9b0c -->
 
 1. Classify each change as breaking or safe, and write one line why: (a) `limit`'s maximum goes from 100 to 50; (b) a new optional `spiceLevel` field on dishes; (c) `GET /orders` starts returning newest first instead of oldest first; (d) names may now be up to 120 characters instead of 80.
-2. In a scratch main, pass one dish through `DishV1View.of` and `DishV2View.of` and print both records.
+2. In a small `main` method, pass one dish through `DishV1View.of` and `DishV2View.of` and print both records.
 
 **Done when** you have marked (a) and (c) breaking and (b) and (d) safe, and the two printed shapes match the picture above for your dish.
 
 ## Before moving on
 <!-- bite: 9b14dc42-f6c2-4fa6-9881-558d702999c6 -->
 
-You can tell when a change breaks clients, you know the four ways to ask for a version, this subject's mechanism is chosen and its counting consequence pinned, and one `Dish` can now be shown two ways.
+You can tell when a change breaks clients, you know the four ways to ask for a version, we chose the path, and one `Dish` can now be shown two ways.
 
 But nothing serves v2 yet, and nothing tells v1's users it is going away.
 
@@ -332,5 +341,5 @@ But nothing serves v2 yet, and nothing tells v1's users it is going away.
 ## About this lesson
 <!-- bite: 85857d1f-0903-47a4-8305-61987bc70a75 -->
 
-- **Not run yet:** Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/03-designing-the-api-properly/021-versioning-1|Versioning 1: Breaking Changes and Presenters]]. Written from that lesson in Spring idiom (typed view records with static factories where the siblings present into maps or functions — chosen aloud for the compiler check and the documentation shape — separate controller classes per mount where Boot's scan makes that the natural spelling, orders left unversioned as in Flask), and not run as a whole. Every class printed here was compiled while writing against hand-written Spring stubs with the local Java 21 as the full tree of this lesson's end state, and the presenter and conversion arithmetic was executed in a scratch harness (1500 × 100 = 150000, whole-naira refusal and division) — Spring's mapping-version resolvers and their documentation interplay are named-not-chosen and on this batch's live-check list, as is every HTTP answer. Lessons pin `postgres:17`.
-- **Level:** Intermediate. Lesson 22, part 1 of 2 on versioning, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers breaking versus non-breaking changes, path, header, media-type, query and dated versioning, the Spring mechanism chosen aloud with its operation-count consequence pinned at 30, and typed presenter records per version over one shared service.
+- **Run:** 2026-12-24, on Spring Boot 4.2.1, Java 21.0.13 and PostgreSQL 18.6. This lesson's five files were compiled and the app still answered as before. Lesson 023 puts them to work: there, jollof showed as `1500` in v1 and `150000` kobo in v2, and v2 refused 90,050 kobo, another currency, and a missing price, each with a 400. Not run: the practice tasks, and Spring's own API versioning.
+- **Level:** Intermediate. Lesson 22, part 1 of 2 on versioning, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers breaking versus non-breaking changes, path, header, media-type, query and dated versioning, one controller per version, and typed presenter records per version over one shared service.

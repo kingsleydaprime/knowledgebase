@@ -16,6 +16,7 @@ Requests for a new stage go in requests_for(). Projects are built in target/, wh
 
 Needs Java 21 and PostgreSQL's initdb and pg_ctl. The Maven wrapper downloads Maven and the libraries once.
 """
+import base64
 import concurrent.futures as cf
 import contextlib
 import glob
@@ -41,6 +42,7 @@ SKIP = {"target", ".git", "HELP.md"}
 SEED = "stages/012/seed.sql"
 KEY = {"X-Staff-Key": "jollof123"}
 PROBLEM = "application/problem+json"
+SUNSET = "2099-06-01T00:00:00Z"  # instead of the lesson's 2027 date, so these checks still pass after it
 
 
 def spec() -> dict:
@@ -134,13 +136,19 @@ def send(port: int, method: str, path: str, body=None, headers=None):
                                      headers={"Content-Type": "application/json", **(headers or {})})
     try:
         with urllib.request.urlopen(request, timeout=15) as answer:
-            return answer.status, answer.read().decode(), answer.headers.get("Content-Type")
+            return answer.status, answer.read().decode(), answer.headers
     except urllib.error.HTTPError as answer:
-        return answer.code, answer.read().decode(), answer.headers.get("Content-Type")
+        return answer.code, answer.read().decode(), answer.headers
 
 
-def requests_for(stage: str, ok, race, sql) -> None:
-    """ok(method, path, status, *texts the answer must contain, b=body, h=headers, ct=content type)."""
+def requests_for(stage: str, ok, race, sql, together, get, same, plan) -> None:
+    """ok(method, path, status, *texts the answer must contain, b=body, h=headers to send, ct=content type,
+    hd=headers the answer must have).
+
+    together(*(method, path, body)) sends all of them at the same moment, with the staff key, and returns the statuses.
+    get(path) returns the answer's JSON. same(what, got, wanted) reports a difference.
+    plan(query, *has, no=text) runs EXPLAIN ANALYZE and looks at the plan.
+    """
     if stage == "002":
         ok("GET", "/", 200, "Mama Put is open!")
         ok("GET", "/menu", 200, "Jollof")
@@ -227,6 +235,181 @@ def requests_for(stage: str, ok, race, sql) -> None:
             race(portions=5, orders=20)
         ok("GET", "/orders/1", 200, "createdAt")
         ok("POST", "/orders", 422, "not-enough-portions", b={"dishId": 1, "quantity": 3})
+    elif stage == "016":
+        for _ in range(10):
+            before = get("/menu/1")["data"]["portionsLeft"]
+            together(("POST", "/menu/1/restock", {"add": 10}), ("POST", "/menu/1/restock", {"add": 5}))
+            same("two restocks at once", get("/menu/1")["data"]["portionsLeft"] - before, 15)
+        ok("POST", "/menu/1/restock", 401, "kitchen-only", b={"add": 1})
+        ok("POST", "/menu/1/restock", 400, "invalid-request", b={"add": 0}, h=KEY)
+        ok("POST", "/menu/1/restock", 400, '"path":"add"', b={"add": 201}, h=KEY)
+        ok("POST", "/menu/2/restock", 422, "not-enough-portions", b={"add": -26}, h=KEY)
+        ok("POST", "/menu/99/restock", 404, "dish-not-found", b={"add": 1}, h=KEY)
+        for order in range(1, 11):
+            ok("POST", "/orders", 201, f'"id":{order},', b={"dishId": 1, "quantity": 2})
+            before = get("/menu/1")["data"]["portionsLeft"]
+            edits = together(*(("PATCH", f"/orders/{order}", {"quantity": q}) for q in (3, 4)))
+            same("two edits at once", edits, [200, 200])
+            moved = before - get("/menu/1")["data"]["portionsLeft"]
+            same("portions moved by the edits", moved, get(f"/orders/{order}")["data"]["quantity"] - 2)
+        ok("PATCH", "/orders/1", 200, '"quantity":1,"totalNaira":1500', b={"quantity": 1})
+        ok("PATCH", "/orders/1", 400, b={"quantity": 0})
+        ok("PATCH", "/orders/1", 422, "bad-quantity", b={"quantity": 21})
+        ok("PATCH", "/orders/1/status", 200, b={"status": "ready"})
+        ok("PATCH", "/orders/1", 409, "order-not-pending", b={"quantity": 2})
+        ok("PATCH", "/orders/99", 404, "order-not-found", b={"quantity": 2})
+        ok("GET", "/orders/summary", 200, '"pendingOrders":9', '"name":"Beans and plantain","portionsLeft":25')
+        # Plates waiting plus jollof left never changes while jollof is ordered, unless the numbers disagree.
+        def total():
+            data = get("/orders/summary")["data"]
+            return data["pendingPlates"] + next(d["portionsLeft"] for d in data["dishes"] if d["name"] == "Jollof rice")
+        fixed = total()
+        with cf.ThreadPoolExecutor(12) as pool:
+            for _ in range(100):
+                pool.submit(together, ("POST", "/orders", {"dishId": 1, "quantity": 1}))
+            totals = {job.result() for job in [pool.submit(total) for _ in range(300)]}
+        same("summaries taken while orders arrive", totals, {fixed})
+    elif stage == "017":
+        ok("POST", "/orders", 201, b={"dishId": 1, "quantity": 20})
+        ok("POST", "/orders", 201, b={"dishId": 2, "quantity": 8})
+        for _ in range(8):
+            answers = together(*(("POST", "/orders", {"dishId": 1 + i % 2, "quantity": 2}) for i in range(10)))
+            same("orders let in with room for one", answers.count(201), 1)
+            same("answers to ten orders at once", set(answers) - {201, 409, 422}, set())
+            same("plates waiting", get("/orders/summary")["data"]["pendingPlates"], 30)
+            sql("UPDATE orders SET status = 'collected' WHERE quantity = 2", "")
+        together(("PATCH", "/orders/2", {"quantity": 10}), ("POST", "/orders", {"dishId": 1, "quantity": 2}))
+        same("plates after an edit and an order at once", get("/orders/summary")["data"]["pendingPlates"], 30)
+        ok("POST", "/orders", 422, "kitchen-full", b={"dishId": 1, "quantity": 1})
+        sql("UPDATE orders SET status = 'pending'", "")
+        ok("PATCH", "/orders/1", 200, '"quantity":19', b={"quantity": 19})
+        ok("PATCH", "/orders/1", 422, "kitchen-full", b={"quantity": 20})
+        batch = [{"dishId": 1, "add": 3}, {"dishId": 2, "add": 4}]
+        for _ in range(10):
+            both = together(("POST", "/menu/restock", {"items": batch}), ("POST", "/menu/restock", {"items": batch[::-1]}))
+            same("opposite batches at once", both, [200, 200])
+        ok("POST", "/menu/restock", 401, b={"items": batch})
+        before = get("/menu/1")
+        ok("POST", "/menu/restock", 404, "dish-not-found", b={"items": batch + [{"dishId": 99, "add": 1}]}, h=KEY)
+        ok("POST", "/menu/restock", 422, "not-enough-portions", b={"items": [batch[0], {"dishId": 2, "add": -200}]}, h=KEY)
+        same("jollof after two refused batches", get("/menu/1"), before)
+        ok("POST", "/menu/restock", 400, "invalid-request", b={"items": [{"dishId": 1, "add": 0}]}, h=KEY)
+        ok("POST", "/menu/restock", 400, '"path":"items"', b={}, h=KEY)
+        ok("POST", "/menu/restock", 400, "items[0].add", b={"items": [{"dishId": 1, "add": 999}]}, h=KEY)
+    elif stage == "018":
+        ok("GET", "/menu", 200, '"meta":{', '"total":3', '"totalPages":1')
+        ok("GET", "/menu?maxPrice=2000&sort=priceNaira&limit=2", 200, "Beans", '"total":2', '"limit":2')
+        ok("GET", "/menu?q=EGUSI", 200, "Pounded yam", '"total":1')
+        ok("GET", "/menu?page=9", 200, '"data":[]', '"total":3', '"totalPages":1')
+        ok("GET", "/menu?fields=name,,priceNaira&q=jollof", 200, '"data":[{"id":1,"name":"Jollof rice","priceNaira":1500}]')
+        same("dearest first", [d["id"] for d in get("/menu?sort=-priceNaira")["data"]], [3, 1, 2])
+        same("a sort of only commas", get("/menu?sort=,")["data"], get("/menu")["data"])
+        for bad in ("sort=password", "sort=-price_naira", "sort=1;DROP%20TABLE%20dishes", "fields=password",
+                    "fields=-name", "minPrice=9&maxPrice=8", "limit=101", "limit=0", "page=0", "page=10001",
+                    "available=maybe", "q=" + "a" * 51):
+            ok("GET", f"/menu?{bad}", 400, "invalid-request")
+        ok("POST", "/menu", 201, b={"name": "100% rice special", "priceNaira": 900, "portionsLeft": 5}, h=KEY)
+        ok("POST", "/menu", 201, b={"name": "1000 grains", "priceNaira": 900, "portionsLeft": 5}, h=KEY)
+        ok("GET", "/menu?q=100%25", 200, "100% rice special", '"total":1')
+        sql("INSERT INTO dishes (name, price_naira) SELECT 'Test dish', 1000 FROM generate_series(1, 32)", "")
+        pages = [get(f"/menu?sort=priceNaira&page={n}&limit=20") for n in (1, 2)]
+        same("rows on two pages", [len(p["data"]) for p in pages], [20, 17])
+        same("meta", pages[1]["meta"], {"page": 2, "limit": 20, "total": 37, "totalPages": 2})
+        small = [d["id"] for n in range(1, 9) for d in get(f"/menu?sort=priceNaira&page={n}&limit=5")["data"]]
+        same("different dishes on eight small pages", len(set(small)), 37)
+    elif stage == "019":
+        sql("INSERT INTO orders (dish_id, quantity, total_naira, created_at) "
+            "SELECT 1, 1, 1500, now() + n * interval '1 minute' + interval '123 microseconds' "
+            "FROM generate_series(1, 45) n", "")
+        route = "/orders?status=pending&limit=20"
+        first = get(route)
+        same("first page", [o["id"] for o in first["data"]], list(range(1, 21)))
+        ok("PATCH", "/orders/7/status", 200, b={"status": "ready"})
+        sql("SELECT id FROM orders WHERE status = 'pending' ORDER BY created_at, id LIMIT 1 OFFSET 20", "22")
+        second = get(f"{route}&cursor={first['meta']['nextCursor']}")
+        same("second page", [o["id"] for o in second["data"]], list(range(21, 41)))
+        third = get(f"{route}&cursor={second['meta']['nextCursor']}")
+        same("last page", ([o["id"] for o in third["data"]], third["meta"]), (list(range(41, 46)), {"limit": 20, "nextCursor": None}))
+        sql("UPDATE orders SET created_at = '2026-01-01'", "")  # equal times: only the id can order them
+        seen, cursor = [], ""
+        while cursor is not None:
+            page = get("/orders?limit=7" + (f"&cursor={cursor}" if cursor else ""))
+            seen, cursor = seen + [o["id"] for o in page["data"]], page["meta"]["nextCursor"]
+        same("45 orders with equal times", seen, list(range(1, 46)))
+        far = base64.urlsafe_b64encode(b'{"t":"+999999999-01-01T00:00:00Z","id":1}').decode().rstrip("=")
+        for bad in ("garbage", "e30", far):
+            ok("GET", f"/orders?cursor={bad}", 400, "bad-cursor")
+        ok("GET", "/orders?status=eaten", 400, "status must be pending, ready or collected")
+        ok("GET", "/orders?limit=101", 400, "invalid-request")
+        ok("GET", "/orders/summary", 200, "pendingOrders")
+        sql("SELECT count(*) FROM pg_indexes WHERE indexname = 'orders_status_created_id_idx'", "1")
+    elif stage in ("020", "021"):
+        sql((STAGES / "020/scripts/seed-orders.sql").read_text(), "")
+        sql("SELECT count(*), count(*) FILTER (WHERE status = 'pending') FROM orders", "500000|500")
+        orders = "SELECT * FROM orders"
+        pending = f"{orders} WHERE status = 'pending' ORDER BY created_at, id LIMIT 21"
+        everything = f"{orders} ORDER BY created_at, id LIMIT 21"
+        plan(pending, "Index Scan using orders_status_created_id_idx", "actual rows=21", no="Sort")
+        if stage == "020":
+            plan(pending, "Seq Scan", "Rows Removed by Filter: 499500", "top-N heapsort",
+                 before="BEGIN; DROP INDEX orders_status_created_id_idx;", after="ROLLBACK")
+            plan(everything, "Seq Scan", "Sort")
+            plan(everything, "Index Scan using orders_created_id_idx", no="Sort",
+                 before="BEGIN; CREATE INDEX orders_created_id_idx ON orders (created_at, id);", after="ROLLBACK")
+        else:
+            sql("SELECT indisvalid FROM pg_index WHERE indexrelid = 'orders_created_id_idx'::regclass", "t")
+            plan(everything, "Index Scan using orders_created_id_idx", no="Sort")
+            plan("SELECT * FROM dishes WHERE price_naira <= 2000 ORDER BY price_naira, id", "Seq Scan",
+                 before="BEGIN; CREATE INDEX dishes_price_idx ON dishes (price_naira);", after="ROLLBACK")
+            plan("SELECT * FROM dishes WHERE name ILIKE '%egusi%'", "Bitmap Index Scan on dishes_name_trgm_idx",
+                 before="BEGIN; CREATE EXTENSION pg_trgm; CREATE INDEX dishes_name_trgm_idx ON dishes "
+                        "USING gin (name gin_trgm_ops); SET LOCAL enable_seqscan = off;", after="ROLLBACK")
+        same("orders on a page", len(get("/orders?status=pending&limit=20")["data"]), 20)
+        ok("POST", "/orders", 422, "kitchen-full", b={"dishId": 1, "quantity": 1})
+    elif stage == "022":
+        ok("GET", "/menu/1", 200, '"priceNaira":1500')
+    elif stage in ("023", "024", "025"):
+        v1, v2 = '"priceNaira":1500', '"price":{"amount":150000,"currency":"NGN"}'
+        old = {"Deprecation": "@1796083200", "Sunset": "Mon, 01 Jun 2099 00:00:00 GMT",
+               "Link": '<https://mamaput.ng/docs/moving-to-v2>; rel="deprecation"'}
+        ok("GET", "/v1/menu/1", 200, v1, hd=old)
+        ok("GET", "/v2/menu/1", 200, v2, hd={"Sunset": "", "Vary": ""})
+        ok("GET", "/menu/1", 200, v1, hd=old | {"Vary": "Api-Version, Accept"})
+        ok("GET", "/menu/1", 200, v2, h={"Api-Version": "2"})
+        ok("GET", "/menu/1", 200, v2, h={"Accept": "application/vnd.mamaput.v2+json"})
+        ok("GET", "/menu/1?api-version=2", 200, v2)
+        ok("GET", "/menu/1", 400, "unsupported-version", "Use one of: 1, 2.", h={"Api-Version": "3"}, ct=PROBLEM)
+        new1 = {"name": "Ofada", "priceNaira": 2000, "portionsLeft": 5}
+        new2 = {"name": "Suya", "price": {"amount": 90000, "currency": "NGN"}, "portionsLeft": 5}
+        for path, body in (("/menu", new1), ("/v1/menu", new1), ("/v2/menu", new2)):
+            ok("POST", path, 401, "kitchen-only", b=body)
+            together(("POST", path, body))
+            made = get(f"{path}?q={body['name']}")["data"][0]["id"]
+            ok("GET", f"{path}/{made}", 200, body["name"])
+            ok("GET", f"{path}?limit=101", 400, "invalid-request", '"path":"limit"')
+            ok("GET", f"{path}?fields=name&q=jollof", 200, '"data":[{"id":1,"name":"Jollof rice"}]')
+            ok("GET", f"{path}/specials", 200, '"meta":{"count":')
+            ok("POST", f"{path}/1/restock", 200, '"portionsLeft"', b={"add": 1}, h=KEY)
+            ok("POST", f"{path}/restock", 200, '"count":1', b={"items": [{"dishId": 1, "add": 1}]}, h=KEY)
+            ok("PATCH", f"{path}/{made}", 200, "Asun", b={"name": "Asun"}, h=KEY)
+            ok("DELETE", f"{path}/{made}", 401)
+            ok("DELETE", f"{path}/{made}", 204, h=KEY)
+        for bad in ({"amount": 90050, "currency": "NGN"}, {"amount": 90000, "currency": "USD"}, {"amount": 90000}, None):
+            ok("POST", "/v2/menu", 400, "invalid-request", b=new2 | {"price": bad}, h=KEY)
+        ok("POST", "/orders", 201, b={"dishId": 1, "quantity": 1}, hd={"Location": "/orders/1"})
+        if stage != "023":
+            document = get("/v3/api-docs")
+            operations = [(p, m) for p, ms in document["paths"].items() for m in ms]
+            same("operations in the document", len(operations), 30)
+            schemas = document["components"]["schemas"]
+            same("v2 price", schemas["DishV2View"]["properties"]["price"], {"$ref": "#/components/schemas/Money"})
+            same("amount", schemas["Money"]["properties"]["amount"], {
+                "type": "integer", "format": "int32", "description": "In kobo. 150000 is ₦1,500.",
+                "example": 150000, "minimum": 1, "maximum": 10000000})
+            ok("GET", "/swagger-ui.html", 200, "Swagger UI")
+        if stage == "025":
+            same("deprecated", {p.split("/")[1] for p, m in operations if document["paths"][p][m].get("deprecated")}, {"menu", "v1"})
+            same("staff key", document["components"]["securitySchemes"]["staffKey"]["name"], "X-Staff-Key")
     elif stage != "001":
         raise SystemExit(f"no requests written for stage {stage}: add them to requests_for()")
 
@@ -237,6 +420,7 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
     assemble(stage, project)
     env = {k: v for k, v in os.environ.items() if not k.startswith(("SPRING_", "POSTGRES_", "DATABASE_"))}
     # Short-lived programs: skip the slow, thorough compiling Java does for servers that run for days.
+    env["MAMAPUT_V1_SUNSET"] = SUNSET
     env["JAVA_TOOL_OPTIONS"] = "-XX:TieredStopAtLevel=1 -XX:+UseSerialGC"
     if database:
         for db in (f"test_{name}", f"run_{name}"):
@@ -262,11 +446,13 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
     with log.open("w") as out:
         app = subprocess.Popen(["java", "-Xmx256m", "-jar", jar], env=env, stdout=out, stderr=subprocess.STDOUT)
 
-    def ok(method, path, want, *has, b=None, h=None, ct=None):
+    def ok(method, path, want, *has, b=None, h=None, ct=None, hd=None):
         nonlocal count
         count += 1
-        status, text, kind = send(port, method, path, b, h)
+        status, text, headers = send(port, method, path, b, h)
+        kind = headers.get("Content-Type")
         missing = [x for x in has if x not in text]
+        missing += [f"{k}: {v}" for k, v in (hd or {}).items() if ", ".join(headers.get_all(k) or []) != v]
         if status != want or missing or (ct and kind != ct):
             problems.append(f"{stage}: {method} {path} gave {status} {kind} {text[:200]} (wanted {want} {missing})")
 
@@ -287,6 +473,27 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
         if got != [201] * portions + [422] * (orders - portions):
             problems.append(f"{stage}: {orders} orders for {portions} portions gave {got}")
 
+    def together(*calls):
+        with cf.ThreadPoolExecutor(len(calls)) as pool:
+            return [job.result()[0] for job in [pool.submit(send, port, *call, KEY) for call in calls]]
+
+    def get(path):
+        return json.loads(send(port, "GET", path)[1])
+
+    def same(what, got, wanted):
+        nonlocal count
+        count += 1
+        if got != wanted:
+            problems.append(f"{stage}: {what}: got {got}, wanted {wanted}")
+
+    def plan(query, *has, no="nothing", before="", after=""):
+        nonlocal count
+        count += 1
+        text = psql(pg, f"run_{name}", "-c", "SET max_parallel_workers_per_gather = 0;" + before
+                    + "EXPLAIN (ANALYZE, COSTS OFF, TIMING OFF, SUMMARY OFF) " + query + ";" + after)
+        if no in text or any(x not in text for x in has):
+            problems.append(f"{stage}: the plan of {query} was {text}")
+
     try:
         deadline = time.monotonic() + 60
         while "Started MamaPutApplication" not in log.read_text():
@@ -295,7 +502,7 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
             time.sleep(0.2)
         if database:
             psql(pg, f"run_{name}", "-f", str(HERE / SEED))
-        requests_for(stage, ok, race, sql)
+        requests_for(stage, ok, race, sql, together, get, same, plan)
     except Exception as error:  # one broken stage must not hide the others
         problems.append(f"{stage}: {type(error).__name__}: {error} {getattr(error, 'stderr', '') or ''}")
     finally:

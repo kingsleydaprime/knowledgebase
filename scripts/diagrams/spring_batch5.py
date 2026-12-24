@@ -83,10 +83,10 @@ def gated_sets():
 def overview_patterns():
     assert inventory('base') == 30         # the pin 024-025 derived; 026 links it, never re-derives
     graph('overview-patterns', 'The overview note as a map: seven kept sections, each naming where '
-          'this subject already uses the pattern, from the outbound RestTemplate bean and the runtime '
+          'this subject already uses the pattern, from the outbound RestClient bean and the runtime '
           'error catalogue through config fallback, enum validation shims and business codes, to '
           'springdoc generating the OpenAPI document this arc counted at 30 operations', f'''
-      out [label="RestTemplate: one @Bean outbound caller\\nwebhooks and provider calls later"];
+      out [label="RestClient: one @Bean outbound caller\\nwebhooks and provider calls later"];
       errs [label="the runtime error catalogue\\nadvice doors in Errors 1-2 name most rows"];
       cfg [label="config fallback: caller wins, gaps filled\\nper-request over registered defaults"];
       enm [label="enum validation + migration shims\\nStatusChange, Role, Action in this arc"];

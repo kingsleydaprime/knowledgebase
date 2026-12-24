@@ -38,7 +38,7 @@ Part 1 gave us `DishV1View`, `DishV2View`, `Money` and `NewDishV2`. Right now ev
 ## Step 1: controllers that take a version
 <!-- bite: 9d0466d3-7f34-4860-a807-af84b9ac151e -->
 
-Spring has no blueprint factory to parameterise, so part 1's mechanism decision becomes literal: one controller class per mount, in subpackages `menu/v1` and `menu/v2`, each a thin delegation to the one `MenuService` presenting through its own records. Here is v1 complete — eight operations, the same eight the menu has always had:
+Each version gets its own controller class, in its own package: `menu/v1` and `menu/v2`. Both are thin. They call the one `MenuService` and show the answer through their own record. Here is v1, with the same eight operations the menu has always had:
 
 ```java
 package com.mamaput.mamaput.menu.v1;
@@ -61,6 +61,7 @@ import jakarta.validation.constraints.Size;
 import java.util.List;
 import java.util.Map;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -73,6 +74,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/v1/menu")
+@Validated
 public class MenuV1Controller {
 
     private static final String MOUNT = "/v1/menu";
@@ -107,7 +109,7 @@ public class MenuV1Controller {
     @GetMapping("/specials")
     public Envelope<List<DishV1View>> specials() {
         List<DishV1View> data = menuService.specials().stream().map(DishV1View::of).toList();
-        return new Envelope<>(data, null);
+        return new Envelope<>(data, Map.of("count", data.size()));
     }
 
     @GetMapping("/{dishId}")
@@ -127,7 +129,7 @@ public class MenuV1Controller {
     public Envelope<List<DishV1View>> restockMany(@Valid @RequestBody RestockBatch input) {
         List<DishV1View> updated = menuService.restockMany(input.items()).stream()
                 .map(DishV1View::of).toList();
-        return new Envelope<>(updated, null);
+        return new Envelope<>(updated, Map.of("count", updated.size()));
     }
 
     @PostMapping("/{dishId}/restock")
@@ -148,14 +150,14 @@ public class MenuV1Controller {
 }
 ```
 
-Two notes before v2. First, field selection now runs *after* presenting, on the view: `ViewPick.pick` converts the presented record to an ordered map (Jackson, via `convertValue`) and keeps `id` plus the requested fields. One wart, named: the `fields` allow-list is still Listing 1's v1 list in every mount, so `fields=price` on v1 (or `fields=priceNaira` on v2) is refused or dropped against the wrong list until the Practice gives each version its own. Second, the `Location` on a created dish is built from the controller's own mount constant, so each version points into itself — the job `req.baseUrl` did for the sibling Express routers.
+Two notes before v2. First, `@Validated` on the class makes the limits (`@Min`, `@Max`) give our own `invalid-request` problem; without it, the client only hears "Validation failure" and not which parameter was wrong. Second, a new dish's `Location` starts with this controller's own address, so v1 always points to v1.
 
-`ViewPick`, the small helper both versioned controllers share (in `menu/ViewPick.java` — field selection after presenting, on the version's own shape; `public`, because the versioned controllers live in the `menu.v1` and `menu.v2` subpackages and Java package-private access does not cross packages):
+`fields` now works on the version's own shape: first we present the dish, then we pick the fields. `ViewPick` in `menu/ViewPick.java` does that for all three controllers, so the old `pick` method in `MenuController` goes away. It is `public` because the controllers are in other packages:
 
 ```java
 package com.mamaput.mamaput.menu;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -168,11 +170,11 @@ public final class ViewPick {
     }
 
     public static Object pick(Object view, List<String> fields) {
-        if (fields == null || fields.isEmpty()) {
+        if (fields.isEmpty()) {
             return view;
         }
-        Map<String, Object> presented = MAPPER.convertValue(view, LinkedHashMap.class);
-        LinkedHashMap<String, Object> picked = new LinkedHashMap<>();
+        Map<?, ?> presented = MAPPER.convertValue(view, Map.class);
+        Map<String, Object> picked = new LinkedHashMap<>();
         picked.put("id", presented.get("id"));
         for (String field : fields) {
             if (presented.containsKey(field)) {
@@ -184,7 +186,7 @@ public final class ViewPick {
 }
 ```
 
-v2 is the same eight delegations with its view and input records — printed in full, compactly, so the shape is checkable line by line:
+v2 has the same eight operations, with its own view and input records:
 
 ```java
 package com.mamaput.mamaput.menu.v2;
@@ -207,6 +209,7 @@ import jakarta.validation.constraints.Size;
 import java.util.List;
 import java.util.Map;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PatchMapping;
@@ -219,6 +222,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 @RestController
 @RequestMapping("/v2/menu")
+@Validated
 public class MenuV2Controller {
 
     private static final String MOUNT = "/v2/menu";
@@ -253,7 +257,7 @@ public class MenuV2Controller {
     @GetMapping("/specials")
     public Envelope<List<DishV2View>> specials() {
         List<DishV2View> data = menuService.specials().stream().map(DishV2View::of).toList();
-        return new Envelope<>(data, null);
+        return new Envelope<>(data, Map.of("count", data.size()));
     }
 
     @GetMapping("/{dishId}")
@@ -273,7 +277,7 @@ public class MenuV2Controller {
     public Envelope<List<DishV2View>> restockMany(@Valid @RequestBody RestockBatch input) {
         List<DishV2View> updated = menuService.restockMany(input.items()).stream()
                 .map(DishV2View::of).toList();
-        return new Envelope<>(updated, null);
+        return new Envelope<>(updated, Map.of("count", updated.size()));
     }
 
     @PostMapping("/{dishId}/restock")
@@ -294,12 +298,13 @@ public class MenuV2Controller {
 }
 ```
 
-And the legacy `MenuController` — Listing 1's class, `@RequestMapping("/menu")` unchanged, its eight methods v1's with one difference: the presenter is chosen per request by the header interceptor of Step 2, which stamps its decision as a request attribute. Its list, get and add methods show the shape; the other five are v1's methods with `present(request, dish)` in place of `DishV1View.of(dish)`:
+One thing is still wrong: the list of allowed `fields` is v1's in every version, so v2 refuses `fields=price`. Practice task 2 fixes that.
+
+Last month's app still calls plain `/menu`, so the old `MenuController` stays. Step 2 will let its clients ask for a version in a header, and this small method shows the dish in the version they asked for:
 
 ```java
     private Object present(HttpServletRequest request, Dish dish) {
-        String asked = (String) request.getAttribute("apiVersion");
-        return "2".equals(asked) ? DishV2View.of(dish) : DishV1View.of(dish);
+        return "2".equals(request.getAttribute("apiVersion")) ? DishV2View.of(dish) : DishV1View.of(dish);
     }
 
     @GetMapping
@@ -324,12 +329,14 @@ And the legacy `MenuController` — Listing 1's class, `@RequestMapping("/menu")
     }
 
     @GetMapping("/{dishId}")
-    public Envelope<?> getDish(HttpServletRequest request, @PathVariable long dishId) {
+    public Envelope<Object> getDish(HttpServletRequest request, @PathVariable long dishId) {
         return new Envelope<>(present(request, menuService.getOrThrow(dishId)), null);
     }
 ```
 
-(Handlers that need the request take an `HttpServletRequest request` parameter — Spring injects it.) One more legacy honesty note: the header choice chooses how dishes are *shown* on this mount; creation through the legacy paths still reads the v1 `NewDish` body even when `Api-Version: 2` presents the answer in v2 shape. Then every mount answers at once:
+Do the same to the other methods: add `HttpServletRequest request` as the first parameter (Spring fills it in), and write `present(request, dish)` where v1 has `DishV1View.of(dish)`. `removeDish` shows no dish, so it stays the same. Creating a dish at `/menu` still takes v1's body, whatever the header says.
+
+Now every address answers:
 
 ```bash
 curl -s http://localhost:8080/v1/menu/1
@@ -339,10 +346,10 @@ curl -s http://localhost:8080/v2/menu/1
 # {"data":{"id":1,"name":"Jollof rice","price":{"amount":150000,"currency":"NGN"},...}}
 
 curl -s http://localhost:8080/menu/1
-# {"data":{"id":1,"name":"Jollof rice","priceNaira":1500,...}}   (legacy alias: v1 by default)
+# {"data":{"id":1,"name":"Jollof rice","priceNaira":1500,...}}   (the old address: v1 unless you ask)
 ```
 
-Same dish, same database row, two shapes. Old phones keep working; new phones get kobo. What about the old, unversioned paths like `/menu` that last month's app calls? The legacy controller above *is* that alias, serving v1 shape by default, so nothing breaks today. Registration order does not arise: `/menu`, `/v1/menu` and `/v2/menu` are different prefixes entirely, not rivals for one path.
+Same dish, same database row, two shapes. Old phones keep working, and new phones get kobo.
 
 ## Seeing the mounts
 <!-- bite: 6b3d059a-730b-45ed-9589-bb36eba731a1 -->
@@ -354,7 +361,7 @@ Three menu controllers over one shared service, and orders deliberately untouche
 ## Step 2: the header way
 <!-- bite: dce6917f-9bdd-4b76-9438-078b3902231d -->
 
-If you would rather keep URLs clean, the same choice can ride the headers. A small interceptor decides, stamps its decision as a request attribute, and tells caches the answer depends on it — Middleware's guard home, doing a second kind of work:
+If you'd rather keep URLs clean, the client can say the version in a header. We try it on the old `/menu` address. A small interceptor reads the version, leaves it on the request for `present` to find, and warns caches:
 
 ```java
 package com.mamaput.mamaput.shared;
@@ -364,8 +371,10 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
 
+@Component
 public class ChooseVersionInterceptor implements HandlerInterceptor {
 
     private static final List<String> SUPPORTED = List.of("1", "2");
@@ -396,7 +405,7 @@ public class ChooseVersionInterceptor implements HandlerInterceptor {
 }
 ```
 
-with its refusal in the door's vocabulary:
+And its refusal:
 
 ```java
 package com.mamaput.mamaput.shared;
@@ -408,19 +417,43 @@ public class UnsupportedVersionException extends ApiException {
                 "API version " + asked + " is not supported. Use one of: 1, 2.");
     }
 }
-``` It reads the header way, the media type way and the query way, in that order, and falls back to **"1"**. That one interceptor covers three of the four styles. It is registered in `WebConfig` for the legacy mount only (the path mounts need no choosing — the class *is* the choice), after the existing kitchen guard and after Step 3's deprecation interceptor, so a retired mount refuses as retired whatever header arrived, and only surviving requests reach a presenter choice:
-
-```java
-        registry.addInterceptor(kitchenOnlyInterceptor)
-                .addPathPatterns("/menu", "/menu/**", "/v1/menu", "/v1/menu/**",
-                        "/v2/menu", "/v2/menu/**", "/orders", "/orders/**");
-        registry.addInterceptor(deprecationInterceptor)
-                .addPathPatterns("/v1/menu", "/v1/menu/**", "/menu", "/menu/**");
-        registry.addInterceptor(chooseVersionInterceptor)
-                .addPathPatterns("/menu", "/menu/**");
 ```
 
-(The kitchen guard's registration widens to the new prefixes in the same edit — guards that only cover the old paths would leave `/v2/menu` writes open, which is exactly the kind of hole versioning must not open.)
+It looks at the `Api-Version` header, then at `Accept`, then at `?api-version=`, and falls back to **"1"**. So one interceptor covers three of the four ways.
+
+Now `WebConfig`, which needs all three interceptors. Replace the class with this (`DeprecationInterceptor` comes in Step 3):
+
+```java
+@Configuration
+public class WebConfig implements WebMvcConfigurer {
+
+    private final KitchenOnlyInterceptor kitchenOnlyInterceptor;
+    private final DeprecationInterceptor deprecationInterceptor;
+    private final ChooseVersionInterceptor chooseVersionInterceptor;
+
+    public WebConfig(KitchenOnlyInterceptor kitchenOnlyInterceptor,
+                     DeprecationInterceptor deprecationInterceptor,
+                     ChooseVersionInterceptor chooseVersionInterceptor) {
+        this.kitchenOnlyInterceptor = kitchenOnlyInterceptor;
+        this.deprecationInterceptor = deprecationInterceptor;
+        this.chooseVersionInterceptor = chooseVersionInterceptor;
+    }
+
+    @Override
+    public void addInterceptors(InterceptorRegistry registry) {
+        registry.addInterceptor(kitchenOnlyInterceptor)
+                .addPathPatterns("/menu/**", "/v1/menu/**", "/v2/menu/**");
+        registry.addInterceptor(deprecationInterceptor)
+                .addPathPatterns("/menu/**", "/v1/menu/**");
+        registry.addInterceptor(chooseVersionInterceptor)
+                .addPathPatterns("/menu/**");
+    }
+}
+```
+
+**Look at the first rule.** The kitchen guard now covers all three addresses. If it still covered only `/menu/**`, anyone could add or delete dishes through `/v2/menu` with no key. We tried it, and `POST /v2/menu` answered 201. A new version is also a new door, so check every lock.
+
+The order matters too: a retired version should say it's retired, whatever version header came with it.
 
 `addHeader("Vary", ...)` matters more than it looks. It adds a `Vary` header to the response, telling any cache in between (a CDN, a proxy, the phone's own cache) "the answer depends on this request header". Without it, a cache could store the v2 answer for `GET /menu/1` and hand it to a v1 client, whose app then looks for `priceNaira` and shows "₦undefined". With path versioning you do not need `Vary`, because the URLs are different. That is one of the quiet reasons path versioning is popular.
 
@@ -431,18 +464,19 @@ What should the default be when a client sends no version? **The oldest supporte
 
 A version you never retire is a version you maintain forever. Retiring one well is four things.
 
-**1. Tell clients, in every response.** Two standard headers do this. `Deprecation` says when the version was deprecated (as `@<epoch seconds>`), and `Sunset` says when it stops working (as an HTTP date). A `Link` points to the migration guide. In Spring these ride an interceptor in the Middleware guard home — registered above for the `/v1` mount and the legacy alias, never for `/v2` or `/orders`:
+**1. Tell clients, in every response.** Two standard headers do this. `Deprecation` says when the version was deprecated (as `@<epoch seconds>`), and `Sunset` says when it stops working (as an HTTP date). A `Link` points to the migration guide. An interceptor adds them to every answer from `/v1/menu` and `/menu`:
 
 ```java
 package com.mamaput.mamaput.shared;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import java.time.Instant;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.util.Locale;
+import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
 import org.springframework.web.servlet.HandlerInterceptor;
@@ -451,42 +485,43 @@ import org.springframework.web.servlet.HandlerInterceptor;
 public class DeprecationInterceptor implements HandlerInterceptor {
 
     private static final Instant DEPRECATED_AT = Instant.parse("2026-12-01T00:00:00Z");
-    private static final Instant SUNSET_AT = Instant.parse("2027-06-01T00:00:00Z");
     private static final String GUIDE = "https://mamaput.ng/docs/moving-to-v2";
 
-    // HTTP-date day is two digits; Java's RFC_1123_DATE_TIME leaves it unpadded
-    // ("Tue, 1 Jun 2027 ..."), which the header grammar does not allow. Hence the pattern.
+    // The day needs two digits. Java's own RFC_1123_DATE_TIME writes "Tue, 1 Jun 2027".
     private static final DateTimeFormatter SUNSET_FORMAT =
             DateTimeFormatter.ofPattern("EEE, dd MMM yyyy HH:mm:ss 'GMT'", Locale.ENGLISH)
                     .withZone(ZoneOffset.UTC);
 
     private final ObjectMapper objectMapper;
+    private final Instant sunsetAt;
 
-    public DeprecationInterceptor(ObjectMapper objectMapper) {
+    public DeprecationInterceptor(ObjectMapper objectMapper,
+                                  @Value("${mamaput.v1.sunset}") Instant sunsetAt) {
         this.objectMapper = objectMapper;
+        this.sunsetAt = sunsetAt;
     }
 
     @Override
     public boolean preHandle(HttpServletRequest request,
                              HttpServletResponse response,
                              Object handler) throws Exception {
-        if (!Instant.now().isBefore(SUNSET_AT)) {
+        if (!Instant.now().isBefore(sunsetAt)) {
             Object id = request.getAttribute("requestId");
             Problem body = new Problem(
                     "https://mamaput.ng/problems/version-retired",
                     "Version retired",
                     HttpStatus.GONE.value(),
-                    "This API version stopped working on 2027-06-01. See " + GUIDE,
+                    "This API version has been switched off. See " + GUIDE,
                     "version-retired",
                     id == null ? null : id.toString(),
                     null);
             response.setStatus(HttpStatus.GONE.value());
             response.setContentType("application/problem+json");
-            objectMapper.writeValue(response.getWriter(), body);
+            objectMapper.writeValue(response.getOutputStream(), body);
             return false;
         }
         response.setHeader("Deprecation", "@" + DEPRECATED_AT.getEpochSecond());
-        response.setHeader("Sunset", SUNSET_FORMAT.format(SUNSET_AT));
+        response.setHeader("Sunset", SUNSET_FORMAT.format(sunsetAt));
         response.setHeader("Link", "<" + GUIDE + ">; rel=\"deprecation\"");
         System.out.println("deprecated-version-used v1 " + request.getRequestURI());
         return true;
@@ -494,29 +529,44 @@ public class DeprecationInterceptor implements HandlerInterceptor {
 }
 ```
 
-Read the sunset refusal with Errors and Structured Responses 2 open: an interceptor returning `false` owns a complete answer (status, content type, body — request ID included from the filter's attribute), exactly the kitchen guard's shape, because the advice never sees a refusal. The sunset date format is a verified catch from scratch while writing: `DateTimeFormatter.RFC_1123_DATE_TIME` prints `Tue, 1 Jun 2027 00:00:00 GMT` — day unpadded — while the HTTP-date grammar wants `01`. The pattern above prints the legal form; the same scratch check pinned the epoch: `@1796083200` for 2026-12-01.
+The date that v1 stops is a setting, not a number hidden in the code. Add it to `application.properties`:
+
+```properties
+mamaput.v1.sunset=2027-06-01T00:00:00Z
+```
+
+**Use your own date, about six months from the day you do this lesson.** After that date, `/menu` and `/v1/menu` answer 410, just as they should, and the tests that call `/menu` fail too. If that happens to you in a later lesson, move the date.
+
+When `preHandle` returns `false`, Spring stops there, so the interceptor has to write the whole answer itself, as the kitchen guard does.
 
 ```bash
 curl -si http://localhost:8080/v1/menu/1 | head -8
-# HTTP/1.1 200 OK
+# HTTP/1.1 200
+# (some lines left out)
 # Deprecation: @1796083200
 # Sunset: Tue, 01 Jun 2027 00:00:00 GMT
 # Link: <https://mamaput.ng/docs/moving-to-v2>; rel="deprecation"
 ```
 
-**2. Measure who is still on it — from the access lines this app already prints.** `LogRequestsFilter` (Middleware) logs every request as `GET /v1/menu/1 -> 200 (2 ms)`, version inside the path. That is this subject's counter until Observability 2 (a metrics arc) — there is no metrics registry yet, and access lines are honest counts today:
+**2. Measure who is still on it.** `LogRequestsFilter` already writes a line for every request, like `GET /v1/menu/1 -> 200 (83 ms)`, and the version is in the path. So you can count:
 
 ```bash
-grep -c "GET /v1/menu" server.log    # v1 path-mount callers
-grep -c "GET /menu" server.log       # legacy alias callers (note: also matches /v1 and /v2 lines)
-grep -c "GET /v2/menu" server.log    # v2 path-mount callers
+grep -c "GET /v1/menu" server.log    # v1
+grep -c "GET /menu" server.log       # the old address
+grep -c "GET /v2/menu" server.log    # v2
 ```
 
-(Count the legacy mount as `GET /menu/` with the trailing slash, or anchor the pattern — `GET /menu` is a substring of the other two, and a retirement decision deserves exact counts. The deprecation interceptor's own `deprecated-version-used` line above corroborates per request.) You switch v1 off when these numbers are near zero, not when the calendar says so.
+(To save the log in a file, start the app with `./mvnw spring-boot:run > server.log`.) You switch v1 off when these numbers are near zero, not when the calendar says so.
 
 **3. Tell people directly.** Headers are for programs. Humans need an email, a changelog entry, a note in the docs. If the phone app is yours, ship an update that moves to v2 *before* the sunset, and maybe a "please update" screen when v1 calls start returning deprecation headers.
 
-**4. Switch it off kindly.** After the sunset date, the interceptor above answers **410 Gone** with a problem that says what happened and where to go. A clear 410 is far better than a confusing 404 or, worse, quietly returning v2 data to a v1 client.
+**4. Switch it off kindly.** After the sunset date, the interceptor answers **410 Gone** and says where to go. We set the date in the past, and `/v1/menu` answered:
+
+```json
+{"type":"https://mamaput.ng/problems/version-retired","title":"Version retired","status":410,"detail":"This API version has been switched off. See https://mamaput.ng/docs/moving-to-v2","code":"version-retired","requestId":"0fb9fab4-2381-4d89-8ac6-568b5a0713cf"}
+```
+
+A clear 410 is far better than a confusing 404 or, worse, quietly returning v2 data to a v1 client.
 
 ## Seeing v1 retired
 <!-- bite: fb251f8c-6fd5-4c9c-8d2c-3856351f144b -->
@@ -530,18 +580,18 @@ The dates Mama Put uses, as a timeline.
 
 Versioning is not only for REST routes. Anything other programs depend on has a shape, and shapes need versions:
 
-1. **Webhooks you send** (the payments arc): partners' code reads your payloads, so version them too.
+1. **Webhooks you send** (the payments lessons): partners' code reads your payloads, so version them too.
 2. **Events between services** (Splitting Out a Microservice): the notifications service reads `order.placed`. Change its shape, and you break it. Events carry a version number.
 3. **gRPC** (gRPC 2): Protocol Buffers have their own rules for safe changes, and you will see they are the same rules as part 1's Step 1.
 
 ## The Java in this lesson
 <!-- bite: b8f059d6-24bb-483d-b45c-4451c8e4dd55 -->
 
-1. **`implements HandlerInterceptor` with default methods**: Spring's interceptor interface lets `preHandle` stand alone — `postHandle` and `afterCompletion` keep their no-op defaults. The kitchen guard and both new interceptors use the same one-method shape.
-2. **`request.setAttribute` / `getAttribute`**: Request-scoped scratch space, the same mechanism Errors and Structured Responses 2 used for the request ID stamp. The version choice travels from interceptor to handler without a parameter in every signature.
-3. **`response.addHeader("Vary", ...)` twice**: Two `Vary` lines, one per deciding header — the servlet API's way to say the representation varies on both.
-4. **`Instant.parse("2026-12-01T00:00:00Z")` and `getEpochSecond()`**: `java.time` instants format the `Deprecation` header's `@<seconds>` directly. The sunset HTTP-date needs the explicit pattern (see Step 3) — `withZone(ZoneOffset.UTC)` pins the `GMT` zone the grammar wants, on any server timezone.
-5. **`HttpServletRequest` as a handler parameter**: Spring injects the current request into any handler that declares it — the legacy controller's presenter choice needs nothing more.
+1. **`implements HandlerInterceptor` with default methods**: You only write `preHandle`. The interface already has empty versions of the other methods.
+2. **`request.setAttribute` / `getAttribute`**: A place to leave a note on the request. The interceptor leaves the version there, and the controller reads it. The request ID travels the same way.
+3. **`response.addHeader("Vary", ...)` twice**: `addHeader` adds a second line; `setHeader` would replace the first.
+4. **`Instant.parse("2026-12-01T00:00:00Z")` and `getEpochSecond()`**: An `Instant` is one exact moment. `getEpochSecond()` counts the seconds from 1970 to it.
+5. **`@Value("${mamaput.v1.sunset}") Instant sunsetAt`**: Puts a setting from `application.properties` into the constructor, and turns the text into an `Instant`.
 
 ## Your project so far
 <!-- bite: f308990d-9012-49c8-8c77-cfc9117983e2 -->
@@ -553,25 +603,25 @@ mama-put/
     │   ├── ChooseVersionInterceptor.java   ← NEW: Api-Version / Accept / api-version, default 1, Vary
     │   ├── UnsupportedVersionException.java ← NEW: INVALID unsupported-version
     │   ├── DeprecationInterceptor.java     ← NEW: headers now, 410 after sunset
-    │   └── WebConfig.java                  ← kitchen guard widened; deprecation and choose registered
+    │   └── WebConfig.java                  ← the kitchen guard covers all three; two new interceptors
     └── menu/
-        ├── MenuController.java             ← legacy /menu: present() per request (header way)
-        ├── ViewPick.java                   ← NEW: pick presented views by fields
+        ├── MenuController.java             ← old address: present() picks the version
+        ├── ViewPick.java                   ← NEW: keeps only the fields asked for
         ├── v1/MenuV1Controller.java        ← NEW: /v1/menu, DishV1View throughout
         └── v2/MenuV2Controller.java        ← NEW: /v2/menu, DishV2View + NewDishV2
 ```
 
-Only the changed and new files are shown. `OrdersController` is untouched — orders carry no version in this arc.
+`application.properties` also gained `mamaput.v1.sunset`. Only the changed and new files are shown.
 
 ## Common pitfalls
 <!-- bite: 61ee4071-3955-4c49-84a9-af63dc6f7e8e -->
 
 1. **Defaulting to the latest version.** Clients that send no version break on every release. Default to the oldest supported one.
 2. **Header versioning without `Vary`.** Caches serve one version's answer to the other version's clients.
-3. **Guard registrations left on the old paths.** Widening mounts without widening the kitchen guard's path patterns leaves `/v2/menu` writes open. Versioning edits are also security edits — check every registration.
+3. **Guard registrations left on the old paths.** A new address without the kitchen guard is open to everyone. Check every guard when you add one.
 4. **No sunset date.** "Deprecated" with no end date means nobody moves.
-5. **Switching off a version nobody measured.** Count per mount from the access lines, and look before you pull the plug.
-6. **Counting `GET /menu` by substring.** It matches the `/v1` and `/v2` lines too. Anchor retirement counts.
+5. **Switching off a version nobody measured.** Count the log lines first.
+6. **Changing v1 while you build v2.** v1 is a promise. Even dropping `count` from the specials' `meta` would break it.
 
 ## Check your understanding
 <!-- bite: 0af1b29e-6db7-440c-ac01-f0adf850fa98 -->
@@ -597,7 +647,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The deprecation interceptor answers 410 Gone with a `version-retired` problem explaining v1 was retired, and links the migration guide — written by the interceptor itself, request ID included, in the kitchen guard's shape.
+   The deprecation interceptor answers 410 Gone with a `version-retired` problem explaining v1 was retired, and links the migration guide .
 
    </details>
 
@@ -629,7 +679,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   So you know who is still on it. Switching off a version nobody measured strands real customers; the `LogRequestsFilter` lines put the version in every path, so the counts (`GET /v1/menu`, anchored `GET /menu/`) tell you when it is safe, or who to contact first. No metrics arc exists yet in this subject — access lines are the honest counter today.
+   So you know who is still on it. Switching off a version nobody measured strands real customers; the log has the version in every path, so the counts tell you when it's safe, or who to contact first.
 
    </details>
 
@@ -643,25 +693,25 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Verified on scratch while writing: the built-in formatter gave `Tue, 1 Jun 2027 00:00:00 GMT`; the grammar wants two digits, so `EEE, dd MMM yyyy HH:mm:ss 'GMT'` in `Locale.ENGLISH` at UTC prints `Tue, 01 Jun 2027 00:00:00 GMT`.
+   The built-in formatter gives `Tue, 1 Jun 2027 00:00:00 GMT`. The HTTP rules want two digits, so `EEE, dd MMM yyyy HH:mm:ss 'GMT'` in `Locale.ENGLISH` at UTC prints `Tue, 01 Jun 2027 00:00:00 GMT`.
 
    </details>
 
 ## Practice
 <!-- bite: bd46f4ab-7690-4e4b-b465-0dc914b38b37 -->
 
-1. Move prices to kobo for real. Write `V005__price_kobo.sql` that adds `price_kobo integer`, fills it with `price_naira * 100`, makes it `NOT NULL`, and drops `price_naira`. Do the same for orders (`total_naira` → `total_kobo`, `Order.totalKobo`). Change `Dish` to carry kobo, update both view presenters (v1 divides by 100, v2 shows it as is), and drop `NewDishV2`'s whole-naira refusal. From here on, the lessons use kobo.
+1. In a **copy** of the project, move prices to kobo for real. Write `V006__price_kobo.sql` that adds `price_kobo integer`, fills it with `price_naira * 100`, makes it `NOT NULL`, and drops `price_naira`. Do the same for orders (`total_naira` → `total_kobo`, `Order.totalKobo`). Change `Dish` to carry kobo, update both view presenters (v1 divides by 100, v2 shows it as is), and drop `NewDishV2`'s whole-naira refusal. Keep it as a copy: the lessons after this one still store whole naira.
 2. Give each version its own allowed `fields` and sort fields (`priceNaira` in v1, `price` in v2 — the sort needs its translation into `SORT_COLUMNS` at the same time), so `GET /v2/menu?fields=priceNaira` is a 400.
-3. Try all three header styles against the legacy mount: `-H "Api-Version: 2"`, `-H "Accept: application/vnd.mamaput.v2+json"`, and `?api-version=2`. Then set the sunset to yesterday in a scratch copy and confirm v1 answers 410 while v2 still answers 200.
+3. Try all three header styles against the legacy mount: `-H "Api-Version: 2"`, `-H "Accept: application/vnd.mamaput.v2+json"`, and `?api-version=2`. Then start the app with yesterday as the sunset (`MAMAPUT_V1_SUNSET=... ./mvnw spring-boot:run`; Spring reads settings from variables like this too) and check that v1 answers 410 while v2 still answers 200.
 
-**Done when** v1 and v2 show the same dish correctly after the kobo migration, ₦1,499.50 can be created through v2 and shows as 1499.5 in v1, v1 responses carry `Deprecation` and `Sunset` headers, and the counts from the access lines separate the three mounts cleanly.
+**Done when**, in the copy, v1 and v2 show the same dish correctly after the kobo migration, ₦1,499.50 can be created through v2 and shows as 1499.5 in v1, v1 responses carry `Deprecation` and `Sunset` headers, and the counts from the log show each of the three addresses on its own.
 
 ## Before moving on
 <!-- bite: a3cdeacd-0537-4c2f-b904-489963e51b5f -->
 
 Mama Put API can now change without breaking anyone: breaking changes go in a new version, versions differ only at the edge, and old versions are announced, measured and retired properly.
 
-But how does the phone app team *know* what v2 looks like? Right now they read our code, or ask us on WhatsApp. Every field, every query parameter, every error code exists only in Java files they cannot see. They need documentation, and it must never fall out of date with the code. That is OpenAPI — and in this subject it is generated by scanning the very controllers we just built.
+But how does the phone app team *know* what v2 looks like? Right now they read our code, or ask us on WhatsApp. Every field, every query parameter, every error code exists only in Java files they cannot see. They need documentation, and it must never fall out of date with the code. That is OpenAPI, and a tool can write it by reading the controllers we just built.
 
 **Next:** [[backend/frameworks/spring-boot/03-designing-the-api-properly/024-api-docs-1|API Docs with OpenAPI 1]]. The records learn to describe themselves, so the document can be printed from the code.
 
@@ -675,5 +725,5 @@ But how does the phone app team *know* what v2 looks like? Right now they read o
 ## About this lesson
 <!-- bite: bf2feab7-8669-4381-88b6-7ec4c47464ce -->
 
-- **Not run yet:** Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/03-designing-the-api-properly/022-versioning-2|Versioning 2: Running Two Versions and Retiring One]]. Written from that lesson in Spring idiom (three controller classes over the one service where Express mounts routers, an interceptor pair in the Middleware guard home where Express uses middleware, caller counting from `LogRequestsFilter` access lines because this subject has no metrics yet), and not run as a whole. Every class printed here was compiled while writing against hand-written Spring stubs with the local Java 21 as the full tree of this lesson's end state, and the date arithmetic was executed in a scratch harness (the `RFC_1123_DATE_TIME` unpadded-day catch, the pattern's `Tue, 01 Jun 2027 00:00:00 GMT`, epoch 1796083200, 182 days) — interceptor ordering and header persistence into handler-written responses, the advice's handling of an interceptor-thrown `ApiException`, Jackson's record-to-map conversion and every HTTP answer are not observed and are on this batch's live-check list. Lessons pin `postgres:17`.
+- **Run:** 2026-12-24, on Spring Boot 4.2.1, Java 21.0.13 and PostgreSQL 18.6. All eight operations were tried on all three addresses, with and without the staff key, along with the three ways of asking for v2 and the three headers. With the sunset in the past, `/menu` and `/v1/menu` answered 410 and `/v2/menu` answered 200. Two things were taken out on purpose: with the guard only on `/menu/**`, strangers could write to v1 and v2; without `@Validated`, a bad `limit` got a 400 that didn't say what was wrong. Not run: practice tasks 1 and 2.
 - **Level:** Intermediate. Lesson 23, part 2 of 2 on versioning, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers a controller per version over one shared service, choosing a version from headers with `Vary`, defaulting to the oldest version, the `Deprecation`, `Sunset` and `Link` headers, usage counted from access-log lines, and 410 after the sunset date.

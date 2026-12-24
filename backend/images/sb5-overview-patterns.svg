@@ -1,57 +1,57 @@
-<svg role="img" width="1810pt" height="73pt"
- viewBox="0.00 0.00 1810.00 73.00" xmlns="http://www.w3.org/2000/svg">
-<title>The overview note as a map: seven kept sections, each naming where this subject already uses the pattern, from the outbound RestTemplate bean and the runtime error catalogue through config fallback, enum validation shims and business codes, to springdoc generating the OpenAPI document this arc counted at 30 operations</title>
+<svg role="img" width="1792pt" height="73pt"
+ viewBox="0.00 0.00 1792.00 73.00" xmlns="http://www.w3.org/2000/svg">
+<title>The overview note as a map: seven kept sections, each naming where this subject already uses the pattern, from the outbound RestClient bean and the runtime error catalogue through config fallback, enum validation shims and business codes, to springdoc generating the OpenAPI document this arc counted at 30 operations</title>
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 1791.85,-55.08 1791.85,18 -18,18"/>
+<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 1773.85,-55.08 1773.85,18 -18,18"/>
 <g id="node1" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M263.85,-37.08C263.85,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 263.85,0 263.85,0 269.85,0 275.85,-6 275.85,-12 275.85,-12 275.85,-25.08 275.85,-25.08 275.85,-31.08 269.85,-37.08 263.85,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="137.92" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">RestTemplate: one @Bean outbound caller</text>
-<text xml:space="preserve" text-anchor="middle" x="137.92" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">webhooks and provider calls later</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M245.85,-37.08C245.85,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 245.85,0 245.85,0 251.85,0 257.85,-6 257.85,-12 257.85,-12 257.85,-25.08 257.85,-25.08 257.85,-31.08 251.85,-37.08 245.85,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="128.92" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">RestClient: one @Bean outbound caller</text>
+<text xml:space="preserve" text-anchor="middle" x="128.92" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">webhooks and provider calls later</text>
 </g>
 <g id="node2" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M571.7,-37.08C571.7,-37.08 319.85,-37.08 319.85,-37.08 313.85,-37.08 307.85,-31.08 307.85,-25.08 307.85,-25.08 307.85,-12 307.85,-12 307.85,-6 313.85,0 319.85,0 319.85,0 571.7,0 571.7,0 577.7,0 583.7,-6 583.7,-12 583.7,-12 583.7,-25.08 583.7,-25.08 583.7,-31.08 577.7,-37.08 571.7,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="445.77" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the runtime error catalogue</text>
-<text xml:space="preserve" text-anchor="middle" x="445.77" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">advice doors in Errors 1&#45;2 name most rows</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M553.7,-37.08C553.7,-37.08 301.85,-37.08 301.85,-37.08 295.85,-37.08 289.85,-31.08 289.85,-25.08 289.85,-25.08 289.85,-12 289.85,-12 289.85,-6 295.85,0 301.85,0 301.85,0 553.7,0 553.7,0 559.7,0 565.7,-6 565.7,-12 565.7,-12 565.7,-25.08 565.7,-25.08 565.7,-31.08 559.7,-37.08 553.7,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="427.77" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the runtime error catalogue</text>
+<text xml:space="preserve" text-anchor="middle" x="427.77" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">advice doors in Errors 1&#45;2 name most rows</text>
 </g>
 <g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M276.19,-18.54C283.45,-18.54 290.76,-18.54 298.04,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="297.74,-21.34 305.74,-18.54 297.74,-15.74 297.74,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M258.4,-18.54C265.67,-18.54 273.01,-18.54 280.34,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="280.1,-21.34 288.1,-18.54 280.1,-15.74 280.1,-21.34"/>
 </g>
 <g id="node3" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M847.3,-37.08C847.3,-37.08 627.7,-37.08 627.7,-37.08 621.7,-37.08 615.7,-31.08 615.7,-25.08 615.7,-25.08 615.7,-12 615.7,-12 615.7,-6 621.7,0 627.7,0 627.7,0 847.3,0 847.3,0 853.3,0 859.3,-6 859.3,-12 859.3,-12 859.3,-25.08 859.3,-25.08 859.3,-31.08 853.3,-37.08 847.3,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="737.5" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">config fallback: caller wins, gaps filled</text>
-<text xml:space="preserve" text-anchor="middle" x="737.5" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">per&#45;request over registered defaults</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M829.3,-37.08C829.3,-37.08 609.7,-37.08 609.7,-37.08 603.7,-37.08 597.7,-31.08 597.7,-25.08 597.7,-25.08 597.7,-12 597.7,-12 597.7,-6 603.7,0 609.7,0 609.7,0 829.3,0 829.3,0 835.3,0 841.3,-6 841.3,-12 841.3,-12 841.3,-25.08 841.3,-25.08 841.3,-31.08 835.3,-37.08 829.3,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="719.5" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">config fallback: caller wins, gaps filled</text>
+<text xml:space="preserve" text-anchor="middle" x="719.5" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">per&#45;request over registered defaults</text>
 </g>
 <g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M584,-18.54C591.3,-18.54 598.63,-18.54 605.91,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="605.58,-21.34 613.58,-18.54 605.58,-15.74 605.58,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M566,-18.54C573.3,-18.54 580.63,-18.54 587.91,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="587.58,-21.34 595.58,-18.54 587.58,-15.74 587.58,-21.34"/>
 </g>
 <g id="node4" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M1123.65,-37.08C1123.65,-37.08 903.3,-37.08 903.3,-37.08 897.3,-37.08 891.3,-31.08 891.3,-25.08 891.3,-25.08 891.3,-12 891.3,-12 891.3,-6 897.3,0 903.3,0 903.3,0 1123.65,0 1123.65,0 1129.65,0 1135.65,-6 1135.65,-12 1135.65,-12 1135.65,-25.08 1135.65,-25.08 1135.65,-31.08 1129.65,-37.08 1123.65,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="1013.47" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">enum validation + migration shims</text>
-<text xml:space="preserve" text-anchor="middle" x="1013.47" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">StatusChange, Role, Action in this arc</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M1105.65,-37.08C1105.65,-37.08 885.3,-37.08 885.3,-37.08 879.3,-37.08 873.3,-31.08 873.3,-25.08 873.3,-25.08 873.3,-12 873.3,-12 873.3,-6 879.3,0 885.3,0 885.3,0 1105.65,0 1105.65,0 1111.65,0 1117.65,-6 1117.65,-12 1117.65,-12 1117.65,-25.08 1117.65,-25.08 1117.65,-31.08 1111.65,-37.08 1105.65,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="995.47" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">enum validation + migration shims</text>
+<text xml:space="preserve" text-anchor="middle" x="995.47" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">StatusChange, Role, Action in this arc</text>
 </g>
 <g id="edge3" class="edge">
-<path fill="none" stroke="#1f2933" d="M859.87,-18.54C867.11,-18.54 874.42,-18.54 881.7,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="881.39,-21.34 889.39,-18.54 881.39,-15.74 881.39,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M841.87,-18.54C849.11,-18.54 856.42,-18.54 863.7,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="863.39,-21.34 871.39,-18.54 863.39,-15.74 863.39,-21.34"/>
 </g>
 <g id="node5" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M1433.75,-37.08C1433.75,-37.08 1179.65,-37.08 1179.65,-37.08 1173.65,-37.08 1167.65,-31.08 1167.65,-25.08 1167.65,-25.08 1167.65,-12 1167.65,-12 1167.65,-6 1173.65,0 1179.65,0 1179.65,0 1433.75,0 1433.75,0 1439.75,0 1445.75,-6 1445.75,-12 1445.75,-12 1445.75,-25.08 1445.75,-25.08 1445.75,-31.08 1439.75,-37.08 1433.75,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="1306.7" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">business codes over raw status</text>
-<text xml:space="preserve" text-anchor="middle" x="1306.7" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">for APIs that already speak them (sandbox)</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M1415.75,-37.08C1415.75,-37.08 1161.65,-37.08 1161.65,-37.08 1155.65,-37.08 1149.65,-31.08 1149.65,-25.08 1149.65,-25.08 1149.65,-12 1149.65,-12 1149.65,-6 1155.65,0 1161.65,0 1161.65,0 1415.75,0 1415.75,0 1421.75,0 1427.75,-6 1427.75,-12 1427.75,-12 1427.75,-25.08 1427.75,-25.08 1427.75,-31.08 1421.75,-37.08 1415.75,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="1288.7" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">business codes over raw status</text>
+<text xml:space="preserve" text-anchor="middle" x="1288.7" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">for APIs that already speak them (sandbox)</text>
 </g>
 <g id="edge4" class="edge">
-<path fill="none" stroke="#1f2933" d="M1136.29,-18.54C1143.53,-18.54 1150.84,-18.54 1158.16,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="1157.92,-21.34 1165.92,-18.54 1157.92,-15.74 1157.92,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M1118.29,-18.54C1125.53,-18.54 1132.84,-18.54 1140.16,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="1139.92,-21.34 1147.92,-18.54 1139.92,-15.74 1139.92,-21.34"/>
 </g>
 <g id="node6" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M1761.85,-37.08C1761.85,-37.08 1489.75,-37.08 1489.75,-37.08 1483.75,-37.08 1477.75,-31.08 1477.75,-25.08 1477.75,-25.08 1477.75,-12 1477.75,-12 1477.75,-6 1483.75,0 1489.75,0 1489.75,0 1761.85,0 1761.85,0 1767.85,0 1773.85,-6 1773.85,-12 1773.85,-12 1773.85,-25.08 1773.85,-25.08 1773.85,-31.08 1767.85,-37.08 1761.85,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="1625.8" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">springdoc + OpenAPI: generated, pinned at 30</text>
-<text xml:space="preserve" text-anchor="middle" x="1625.8" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Swagger UI and portals consume one spec</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M1743.85,-37.08C1743.85,-37.08 1471.75,-37.08 1471.75,-37.08 1465.75,-37.08 1459.75,-31.08 1459.75,-25.08 1459.75,-25.08 1459.75,-12 1459.75,-12 1459.75,-6 1465.75,0 1471.75,0 1471.75,0 1743.85,0 1743.85,0 1749.85,0 1755.85,-6 1755.85,-12 1755.85,-12 1755.85,-25.08 1755.85,-25.08 1755.85,-31.08 1749.85,-37.08 1743.85,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="1607.8" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">springdoc + OpenAPI: generated, pinned at 30</text>
+<text xml:space="preserve" text-anchor="middle" x="1607.8" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Swagger UI and portals consume one spec</text>
 </g>
 <g id="edge5" class="edge">
-<path fill="none" stroke="#1f2933" d="M1446.32,-18.54C1453.53,-18.54 1460.79,-18.54 1468.05,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="1467.72,-21.34 1475.72,-18.54 1467.72,-15.74 1467.72,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M1428.32,-18.54C1435.53,-18.54 1442.79,-18.54 1450.05,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="1449.72,-21.34 1457.72,-18.54 1449.72,-15.74 1449.72,-21.34"/>
 </g>
 </g>
 </svg>

@@ -138,5 +138,106 @@
       "src/main/java/com/mamaput/mamaput/orders/OrdersRepository.java",
       "src/main/java/com/mamaput/mamaput/orders/PgOrdersRepository.java"
     ]
+  },
+  "016": {
+    "base": "014",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/menu/BadRestockException.java",
+      "src/main/java/com/mamaput/mamaput/menu/Restock.java",
+      "src/main/java/com/mamaput/mamaput/menu/RestockBelowZeroException.java",
+      "src/main/java/com/mamaput/mamaput/orders/ChangeQuantity.java",
+      "src/main/java/com/mamaput/mamaput/orders/DishStock.java",
+      "src/main/java/com/mamaput/mamaput/orders/KitchenSummary.java",
+      "src/main/java/com/mamaput/mamaput/orders/OrderNotPendingException.java"
+    ]
+  },
+  "017": {
+    "base": "016",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/menu/RestockBatch.java",
+      "src/main/java/com/mamaput/mamaput/menu/RestockItem.java",
+      "src/main/java/com/mamaput/mamaput/orders/BusyTryAgainException.java",
+      "src/main/java/com/mamaput/mamaput/orders/KitchenFullException.java",
+      "src/main/java/com/mamaput/mamaput/shared/Transactions.java",
+      "src/test/java/com/mamaput/mamaput/orders/KitchenLimitRaceTest.java"
+    ]
+  },
+  "018": {
+    "base": "017",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/menu/BadListQueryException.java",
+      "src/main/java/com/mamaput/mamaput/menu/ListMenuQuery.java",
+      "src/main/java/com/mamaput/mamaput/menu/SortSpec.java",
+      "src/main/java/com/mamaput/mamaput/shared/Page.java"
+    ]
+  },
+  "019": {
+    "base": "018",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/orders/BadCursorException.java",
+      "src/main/java/com/mamaput/mamaput/orders/CursorPage.java",
+      "src/main/java/com/mamaput/mamaput/orders/ListOrdersQuery.java",
+      "src/main/java/com/mamaput/mamaput/orders/OrderCursor.java",
+      "src/main/resources/db/migration/V004__orders_listing_indexes.sql"
+    ]
+  },
+  "020": {
+    "base": "019",
+    "remove": [],
+    "embedded": [
+      "scripts/seed-orders.sql"
+    ]
+  },
+  "021": {
+    "base": "020",
+    "remove": [],
+    "embedded": [
+      "src/main/resources/db/migration/V005__orders_created_index.sql"
+    ]
+  },
+  "022": {
+    "base": "021",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/menu/BadDishException.java",
+      "src/main/java/com/mamaput/mamaput/menu/DishV1View.java",
+      "src/main/java/com/mamaput/mamaput/menu/DishV2View.java",
+      "src/main/java/com/mamaput/mamaput/menu/Money.java",
+      "src/main/java/com/mamaput/mamaput/menu/NewDishV2.java"
+    ]
+  },
+  "023": {
+    "base": "022",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/menu/ViewPick.java",
+      "src/main/java/com/mamaput/mamaput/menu/v1/MenuV1Controller.java",
+      "src/main/java/com/mamaput/mamaput/menu/v2/MenuV2Controller.java",
+      "src/main/java/com/mamaput/mamaput/shared/ChooseVersionInterceptor.java",
+      "src/main/java/com/mamaput/mamaput/shared/DeprecationInterceptor.java",
+      "src/main/java/com/mamaput/mamaput/shared/UnsupportedVersionException.java"
+    ]
+  },
+  "024": {
+    "base": "023",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/menu/DishV1View.java",
+      "src/main/java/com/mamaput/mamaput/menu/DishV2View.java",
+      "src/main/java/com/mamaput/mamaput/menu/Money.java"
+    ]
+  },
+  "025": {
+    "base": "024",
+    "remove": [],
+    "embedded": [
+      "scripts/write-openapi.sh",
+      "src/main/java/com/mamaput/mamaput/shared/OpenApiConfig.java",
+      "src/test/java/com/mamaput/mamaput/OpenApiContractTest.java"
+    ]
   }
 }

@@ -1,6 +1,6 @@
 <svg role="img" width="602pt" height="135pt"
  viewBox="0.00 0.00 602.00 135.00" xmlns="http://www.w3.org/2000/svg">
-<title>Adding orders_created_id_idx on (created_at, id) to the seeded 500,000-row orders table at lunchtime: a plain CREATE INDEX held the write lock for its whole build (300 ms on the scratch machine; orders placed meanwhile wait), while CREATE INDEX CONCURRENTLY read the table twice, picked up the rows written meanwhile, and let the same orders go straight in (640 ms on scratch, slower and never blocking)</title>
+<title>Adding orders_created_id_idx on (created_at, id) to the seeded 500,000-row orders table at lunchtime: a plain CREATE INDEX held the write lock for its whole build (under 200 ms here; orders placed meanwhile wait), while CREATE INDEX CONCURRENTLY read the table twice, picked up the rows written meanwhile, and let the same orders go straight in (about 250 to 330 ms here, slower and never blocking)</title>
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 117.08)">
 <polygon fill="white" stroke="none" points="-18,18 -18,-117.08 583.7,-117.08 583.7,18 -18,18"/>
 <g id="node1" class="node">

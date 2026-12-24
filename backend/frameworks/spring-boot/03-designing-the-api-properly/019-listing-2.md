@@ -27,7 +27,7 @@ This is part 2 of 2. We break offset pagination on purpose, build cursors for th
 ## Where we stopped
 <!-- bite: 01d8c886-883c-4d24-9267-544dd7b5d5f0 -->
 
-Part 1 gave the menu page numbers, and the menu rarely changes, so they work. The kitchen screen is different: it shows pending orders, oldest first, 20 at a time, while new orders arrive and old ones are marked ready. It has no list route at all yet — `OrdersController` can place, fetch, patch and summarise, but cannot page. This lesson adds that route, with a bookmark instead of a page number, for reasons the next step makes concrete.
+Part 1 gave the menu page numbers, and the menu rarely changes, so they work. The kitchen screen is different: it shows pending orders, oldest first, 20 at a time, while new orders arrive and old ones are marked ready. It has no list route at all yet. This lesson adds one, with a bookmark instead of a page number.
 
 ## Terms used in this lesson
 <!-- bite: e2fdd9b8-447d-4158-ad99-9ae5495b69fa -->
@@ -49,7 +49,7 @@ There is a second, slower problem. `OFFSET 50000` makes Postgres read and throw 
 ## Seeing the skipped order
 <!-- bite: 6b7c2ef0-883d-49e3-b2e8-22b24700d8fa -->
 
-Here is the kitchen's list from the step above, worked through: 45 pending orders, 20 per page. (The SQL behind these numbers was exercised on a scratch table while writing: offset page 2 really does start at order 22, and the cursor page below really does start at 21.)
+Here is the kitchen's list from the step above, worked through: 45 pending orders, 20 per page.
 
 ![On a changing list offset pagination skips: the cook sees pending orders 1 to 20, order 7 is marked ready, and page 2 (skip 20) starts at order 22 so order 21 is never cooked, while a cursor saying after order 20 starts at order 21.](../../../images/sb4-offset-vs-cursor.svg)
 
@@ -58,7 +58,7 @@ Here is the kitchen's list from the step above, worked through: 45 pending order
 
 The fix: instead of "skip 20", say "after the last one I saw".
 
-The kitchen sorts by `created_at`, oldest first, with `id` as the tie-breaker — Listing 1's rule that every paginated order ends with a unique key, now carrying the whole sort. That sort is fixed by the kitchen's job, not chosen by the client: there is no `sort` parameter here, which is Listing 1's allow-list principle at its strictest (an allow-list of one fixed order). The bookmark is the `created_at` and `id` of the last order on the page. The next page is "orders that come after that pair", written with Listing 1's named binds:
+The kitchen always sorts by `created_at`, oldest first, with `id` as the tie-breaker. So there's no `sort` parameter here. The bookmark is the `created_at` and `id` of the last order on the page. The next page is "orders that come after that pair":
 
 ```sql
 SELECT id, dish_id, quantity, total_naira, status, created_at FROM orders
@@ -70,7 +70,7 @@ SELECT id, dish_id, quantity, total_naira, status, created_at FROM orders
 
 `(created_at, id) > (:afterT, :afterId)` compares the pair, like comparing dates first, then the id when dates are equal. No skipping, no counting. Orders marked ready behind the bookmark do not move it. New orders arrive *after* it, so they will show up when the cook gets there. And it is just as fast on page 5,000 as on page 1, with the right index (Step 3).
 
-The client should not have to care what is inside the bookmark, so we pack it into one opaque piece of text. In Java that packing needs no library beyond the JDK (the Java development kit): `java.util.Base64` writes the URL-safe form, and `OffsetDateTime` already carries the column's microseconds (Step 3 explains why that last point saves us a migration the sibling subjects needed). `orders/OrderCursor.java`:
+The client shouldn't have to care what's inside the bookmark, so we pack it into one opaque piece of text. Java has everything we need built in. `orders/OrderCursor.java`:
 
 ```java
 package com.mamaput.mamaput.orders;
@@ -84,7 +84,7 @@ import java.util.regex.Pattern;
 public record OrderCursor(OffsetDateTime t, long id) {
 
     private static final Pattern SHAPE =
-            Pattern.compile("^\\{\"t\":\"([^\"]+)\",\"id\":(\\d+)\\}$");
+            Pattern.compile("^\\{\"t\":\"(\\d{4}-[^\"]+)\",\"id\":(\\d+)\\}$");
 
     public String encode() {
         String json = "{\"t\":\"" + t.toString() + "\",\"id\":" + id + "}";
@@ -114,7 +114,7 @@ public record OrderCursor(OffsetDateTime t, long id) {
 }
 ```
 
-A cursor is the JSON text `{"t":"2026-11-21T12:20:00.123456Z","id":20}` in **base64url**, a way of writing any data as letters, digits, `-` and `_` so it is safe in a URL — here `eyJ0IjoiMjAyNi0xMS0yMVQxMjoyMDowMC4xMjM0NTZaIiwiaWQiOjIwfQ`, the bookmark after order 20 in the worked example. It is not secret (anyone can decode it), but it is *opaque*: clients just pass it back. The shape is checked strictly — our own encoder's exact layout, a positive id, a parseable timestamp — and anything else is a clean `400 bad-cursor`, raised as the door's vocabulary, following `BadListQueryException`'s shape from Listing 1:
+A cursor is the JSON text `{"t":"2026-11-21T12:20:00.123456Z","id":20}` in **base64url**, a way of writing any data as letters, digits, `-` and `_` so it is safe in a URL — here `eyJ0IjoiMjAyNi0xMS0yMVQxMjoyMDowMC4xMjM0NTZaIiwiaWQiOjIwfQ`, the bookmark after order 20 in the worked example. It is not secret (anyone can decode it), but it is *opaque*: clients just pass it back. `decode` only accepts text in exactly this shape, and anything else is a `400 bad-cursor`. The `\\d{4}-` part asks for a four-digit year. Without it, a client could send the year 999999999: Java accepts that, Postgres doesn't, and the answer is a 500. The refusal is one more small exception:
 
 ```java
 package com.mamaput.mamaput.orders;
@@ -131,7 +131,7 @@ public class BadCursorException extends ApiException {
 }
 ```
 
-The orders query contract is small: a status filter, a page size, and the bookmark. Status reuses the word-list `StatusChange` already carries from Input Validation 1, as a `@Pattern` at the parameter door; the cursor arrives as text and is decoded once, into a checked record, by a factory in Listing 1's pattern:
+The query has three parts: a status, a page size, and the bookmark. The bookmark arrives as text and is decoded once:
 
 ```java
 package com.mamaput.mamaput.orders;
@@ -168,10 +168,10 @@ public record CursorPage(List<Order> items, OrderCursor next) {
     }
 ```
 
-## Step 3: the repository, the route, and honest meta
+## Step 3: the repository, the route and the meta
 <!-- bite: 852a7fe2-0a03-426f-9be9-284ae93625ac -->
 
-In `PgOrdersRepository`, the query is Listing 1's named-bind builder again — a parameter map filled only for the binds actually present — with the fixed order written by us, never by the client:
+In `PgOrdersRepository`, the query is built the same way as in part 1:
 
 ```java
     @Override
@@ -209,7 +209,35 @@ In `PgOrdersRepository`, the query is Listing 1's named-bind builder again — a
 
 The trick in that last part: we ask for **one more** than the limit. If 21 rows come back for a limit of 20, we know there is another page without a second count query, we send back 20, and the 20th becomes the next bookmark. If 20 or fewer come back, this was the last page and `next` is `null`.
 
-The in-memory implementation does the same work in plain code — filter by status, sort by `(createdAt, id)`, keep only the pairs after the bookmark, take `limit + 1`, then trim the same way. The route, in `OrdersController` (the class gains `@Validated`, as the menu controller carries since Listing 1, so the parameter constraints below reach the door):
+The in-memory version does the same in plain Java:
+
+<details><summary>The in-memory listOldestFirst</summary>
+
+```java
+    @Override
+    public synchronized CursorPage listOldestFirst(ListOrdersQuery query) {
+        List<Order> rows = orders.stream()
+                .filter(order -> query.status() == null || order.status().equals(query.status()))
+                .filter(order -> query.after() == null || isAfter(order, query.after()))
+                .sorted(Comparator.comparing(Order::createdAt).thenComparing(Order::id))
+                .limit(query.limit() + 1)
+                .toList();
+        if (rows.size() <= query.limit()) {
+            return new CursorPage(rows, null);
+        }
+        Order last = rows.get(query.limit() - 1);
+        return new CursorPage(rows.subList(0, query.limit()), new OrderCursor(last.createdAt(), last.id()));
+    }
+
+    private static boolean isAfter(Order order, OrderCursor cursor) {
+        int byTime = order.createdAt().compareTo(cursor.t());
+        return byTime > 0 || (byTime == 0 && order.id() > cursor.id());
+    }
+```
+
+</details>
+
+Now the route. Add `@Validated` to the `OrdersController` class first (from `org.springframework.validation.annotation`), so that a bad `limit` gives our own `invalid-request` problem:
 
 ```java
     @GetMapping
@@ -228,9 +256,9 @@ The in-memory implementation does the same work in plain code — filter by stat
     }
 ```
 
-Read `meta` honestly, because it is deliberately poorer than Listing 1's. Listing 1's menu answers carry `page`, `limit`, `total` and `totalPages`, bought with `count(*) OVER ()` on every row plus a fallback count on an empty page. A cursor list has no cheap total worth printing: counting all pending orders on every kitchen refresh costs a scan (or an index count that is stale the moment it is read), and "page 9 of 12" is a promise a bookmark list cannot keep anyway. So this route's `meta` carries exactly two keys: the `limit` it honoured, and `nextCursor` — the encoded bookmark, or a JSON `null` on the last page. The `null` is written into the map on purpose (a `LinkedHashMap`, because `Map.of` refuses null values): clients check one key and learn "no more pages" the same way on every page, instead of guessing whether a missing key means the end or a bug. That is the trade, stated plainly: cursors give you correct, fast "next, next, next", which is exactly what a kitchen screen needs; offset gives you "page 9 of 12", which suits a menu that rarely changes.
+This `meta` holds less than the menu's. There's no `total`, because counting all the orders on every refresh costs time, and the number is old a moment later anyway. It has just two keys: the `limit`, and `nextCursor`, which is `null` on the last page. That's the trade. Cursors give you a correct and fast "next, next, next", which is what a kitchen screen needs. Page numbers give you "page 9 of 12", which suits a menu that rarely changes.
 
-One guard note, carried from Transactions and Isolation 1: this route is a `GET`, and `KitchenOnlyInterceptor` passes every read, so the kitchen list is readable by anyone who can reach the app — the same divergence that lesson named for `GET /orders/summary`. The who-can-do-what arc replaces the stand-in guard wholesale; until then, know that this screen is open.
+One warning: `KitchenOnlyInterceptor` lets every `GET` pass, so for now anyone can read this list. The lessons on logging in close it.
 
 ```bash
 curl -s "http://localhost:8080/orders?status=pending&limit=2"
@@ -250,7 +278,7 @@ The same 45 pending orders, walked by bookmark at 20 per page. Each fetch asks f
 ## Step 4: indexes, so it stays fast
 <!-- bite: 07577524-8256-4739-a71f-08ae87ee12f4 -->
 
-A filter or sort with no index makes Postgres read the whole table. At 50 rows you will not notice. At 500,000 you will — Indexes and Query Plans 1 proves it with plans. Flyway's next numbered file, `src/main/resources/db/migration/V003__orders_listing_indexes.sql`:
+A filter or sort with no index makes Postgres read the whole table. At 50 rows you will not notice. At 500,000 you will — the next lesson shows it. `V003` is already taken (Data with PostgreSQL 1 added the dish description), so this is `src/main/resources/db/migration/V004__orders_listing_indexes.sql`:
 
 ```sql
 CREATE INDEX orders_status_created_id_idx ON orders (status, created_at, id);
@@ -258,16 +286,18 @@ CREATE INDEX orders_status_created_id_idx ON orders (status, created_at, id);
 
 The index matches the kitchen's query exactly: filter by `status`, then walk in `created_at, id` order from the bookmark. Postgres can jump straight to the bookmark and read the next 21 entries.
 
-Now the precision question, where this subject diverges from Express on evidence. Postgres stores `timestamptz` to the **microsecond** (`12:20:00.123456`). Express's bookmark passed through a JavaScript `Date`, which keeps only **milliseconds**, so its Listing 2 had to narrow the column with `ALTER COLUMN ... TYPE timestamptz(3)` or every page would repeat its last order. Java needs no such alter: `Order.createdAt` is an `OffsetDateTime` read from the column at full precision (Data with PostgreSQL 3's mapping), `OffsetDateTime.toString()` prints the microseconds, and `OffsetDateTime.parse` in `decode` reads them back exactly — verified while writing by encoding a cursor for a row stamped `.123456` and decoding it to the identical instant. The bookmark and the column hold exactly the same value, so `(created_at, id) > bookmark` is false for the bookmark's own row, as a bookmark requires. Same rule as the siblings — *the cursor's precision must match the column's* — discharged by the platform instead of by a migration. (The `ILIKE '%egusi%'` search still cannot use an ordinary index, because the match can start anywhere in the name. For a menu of 3 dishes that is fine; Indexes and Query Plans 2 tries the trigram answer and decides by counting.)
+One detail matters here: **the bookmark must be as exact as the column.** Postgres stores times down to the **microsecond** (`12:20:00.123456`). If the bookmark kept only milliseconds (`.123`), the last order of each page would look *newer* than its own bookmark, and every page would repeat it. Java's `OffsetDateTime` keeps all the microseconds, so nothing is lost.
+
+An index like this can't help the menu's search, `ILIKE '%egusi%'`, because the match can start anywhere in the name. Indexes and Query Plans 2 comes back to that.
 
 ## The Java in this lesson
 <!-- bite: 3f0816ec-b5b2-427b-b999-b2311b2dbb18 -->
 
-1. **`Base64.getUrlEncoder().withoutPadding()`**: The JDK's URL-safe base64 — letters, digits, `-` and `_`, no `+`, `/` or `=` padding to upset a query string. The decoder (`getUrlDecoder()`) accepts the unpadded form back.
-2. **`Pattern` + `Matcher.matches()`**: The decoded JSON must match our encoder's exact shape before anything is parsed out of it. A hand-rolled shape check plus `OffsetDateTime.parse` is the whole decoder — no JSON library needed for a format we ourselves emit, and every other shape is `bad-cursor` by construction.
-3. **`catch (BadCursorException e) { throw e; } catch (RuntimeException e)`**: The tested refusals (wrong shape, non-positive id) are rethrown as themselves; every other runtime failure of decoding — bad base64, unparseable timestamp, overflowing id — becomes the same polite `400`. The client hears one sentence either way.
-4. **`rows.subList(0, query.limit())`**: A view on the fetched list, not a copy — exactly right here, because the extra row is dropped by simply not sending it.
-5. **A `LinkedHashMap` for `meta`**: Insertion-ordered, and one of the map kinds that permits a `null` value (`Map.of` does not). The `null` nextCursor is a deliberate, documented part of the shape.
+1. **`Base64.getUrlEncoder().withoutPadding()`**: Writes base64 with only letters, digits, `-` and `_`, so it's safe in a URL. `getUrlDecoder()` reads it back.
+2. **`Pattern` + `Matcher.matches()`**: The decoded text must match our own shape exactly before we read anything from it.
+3. **`catch (BadCursorException e) { throw e; } catch (RuntimeException e)`**: Our own refusals go straight through. Every other failure (bad base64, a time that isn't a time, an id too big) becomes the same `400`.
+4. **`rows.subList(0, query.limit())`**: The first `limit` rows, without the extra one.
+5. **A `LinkedHashMap` for `meta`**: Keeps its keys in the order you added them, and allows a `null` value. `Map.of` doesn't.
 
 ## Your project so far
 <!-- bite: 9ed6bc4b-0088-47d1-8586-9c300d995447 -->
@@ -291,7 +321,7 @@ Only the changed and new files are shown, plus the migration:
 
 ```text
 src/main/resources/db/migration/
-└── V003__orders_listing_indexes.sql   ← NEW: (status, created_at, id)
+└── V004__orders_listing_indexes.sql   ← NEW: (status, created_at, id)
 ```
 
 Orders list now pages by bookmark. The menu keeps its page numbers — different lists, different jobs.
@@ -301,9 +331,9 @@ Orders list now pages by bookmark. The menu keeps its page numbers — different
 
 1. **Offset pagination on a list that changes all the time.** Items get skipped or repeated. Use a cursor.
 2. **Cursors that leak or can be forged into something harmful.** Decode and validate them like any other input; a tampered cursor is a `400`, never a query.
-3. **A cursor less precise than the column.** Microseconds in the database, milliseconds in the cursor, and every page repeats its last item. Make them match — here the platform matches them for you, but only because `OffsetDateTime` carries the full value end to end.
+3. **A cursor less precise than the column.** Microseconds in the database, milliseconds in the cursor, and every page repeats its last item. Make them match. In Java, `OffsetDateTime` does it for you.
 4. **Filters with no index.** Fast on your laptop, slow in production. Add the index with the filter.
-5. **Printing a `total` the bookmark list cannot honour.** A count fetched per page costs a scan and is stale on arrival. `nextCursor: null` is the honest end-of-list signal.
+5. **Sending a `total` with every page of a bookmark list.** Counting costs time, and the number is soon wrong. `nextCursor: null` already says "that was the last page".
 6. **Building `meta` with `Map.of` and a null.** `Map.of` throws on null values. A documented `null` needs a map that allows one.
 
 ## Check your understanding
@@ -355,7 +385,7 @@ Try each one before you open the answer.
 5. <!-- q: mcq id="f2f7dff0af1d" -->
    A client sends `GET /orders?cursor=garbage`. What happens?
 
-   - [x] `400 bad-cursor`, from `BadCursorException` at the door — no SQL runs
+   - [x] `400 bad-cursor`, from `BadCursorException`, before any SQL runs
    - [ ] `500`: the base64 decoder's exception escapes to the catch-all
    - [ ] An empty page with `nextCursor: null`
    - [ ] The first page again, silently
@@ -371,7 +401,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Listing 1 buys its total cheaply with `count(*) OVER ()` riding on the page's own rows (plus a fallback count on empty pages). The cursor route fetches `limit + 1` rows precisely to avoid counting, and a separate count per refresh would cost a scan and be stale by the time it arrived. The honest end signal is `nextCursor: null`.
+   The menu gets its total from `count(*) OVER ()`, on rows it reads anyway. Here we fetch `limit + 1` rows so that we never have to count. `nextCursor: null` says where the list ends.
 
    </details>
 
@@ -402,5 +432,5 @@ But "fast with the right index" is a promise made at 40 orders. Nobody has seen 
 ## About this lesson
 <!-- bite: 4a0ba320-b5f9-4d71-8c39-83e7fecf01ba -->
 
-- **Not run yet:** Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/03-designing-the-api-properly/018-listing-2|Pagination, Filtering, Searching, Sorting and Field Selection 2: Cursors for the Kitchen]]. Written from that lesson in Spring idiom (named binds and a fixed kitchen order where Express parameterises positions, a JDK-only `Base64` cursor codec where Express uses `Buffer` and zod, `LinkedHashMap` meta where Express writes `null` freely), against the Listing 1 state, and not run as a whole. Every class printed here was compiled while writing against hand-written Spring stubs with the local Java 21 as the full tree of this lesson's end state, the cursor codec and the limit-plus-one trimming were executed in a scratch harness (including the microsecond round-trip: `.123456` out and back, equal), and the SQL shapes were exercised on the labelled scratch `postgres:16-alpine` over a 45-order table (offset page 2 starting at 22 after order 7 leaves, cursor page starting at 21 and fetching 21-then-5 at the end) — `@Validated` handling on the new route, template behaviour and every HTTP answer are not observed and are on this batch's live-check list. Lessons pin `postgres:17`.
-- **Level:** Intermediate. Lesson 19, part 2 of 2 on listing, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers where offset pagination breaks on a changing list, keyset (cursor) pagination with an opaque JDK-encoded bookmark and `limit + 1`, honest cursor `meta` with no total, matching cursor precision to the column, and the kitchen index.
+- **Run:** 2026-12-24, on Spring Boot 4.2.1, Java 21.0.13 and PostgreSQL 18.6. With 45 pending orders and order 7 marked ready after page 1, `OFFSET 20` started at order 22 and the cursor page started at 21. The last page held 5 orders and a `null` cursor. 45 orders with exactly the same time still came back once each, in order. Then two things were changed on purpose. Comparing only `created_at` lost 38 of those 45 orders, and dropping the four-digit year check turned a bad cursor into a 500. Not run: the practice tasks, and the in-memory version, which was only compiled.
+- **Level:** Intermediate. Lesson 19, part 2 of 2 on listing, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers where offset pagination breaks on a changing list, keyset (cursor) pagination with an opaque JDK-encoded bookmark and `limit + 1`, a `meta` with no total, matching cursor precision to the column, and the kitchen index.

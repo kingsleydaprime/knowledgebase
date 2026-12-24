@@ -1,0 +1,64 @@
+package com.mamaput.mamaput.orders;
+
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import com.mamaput.mamaput.menu.Dish;
+import com.mamaput.mamaput.menu.MenuRepository;
+import com.mamaput.mamaput.menu.MenuService;
+import java.util.List;
+import java.util.Optional;
+import org.junit.jupiter.api.Test;
+
+class OrdersServiceTest {
+
+    // A fake menu store: dish 9 exists, but it is finished.
+    static class FakeMenuRepository implements MenuRepository {
+
+        @Override
+        public List<Dish> list() {
+            return List.of();
+        }
+
+        @Override
+        public Optional<Dish> findById(long dishId) {
+            return dishId == 9
+                    ? Optional.of(new Dish(9, "Ofada", 2000, false, 0))
+                    : Optional.empty();
+        }
+
+        @Override
+        public Dish create(String name, int priceNaira, int portionsLeft) {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override
+        public boolean replace(Dish dish) {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override
+        public boolean remove(long dishId) {
+            throw new UnsupportedOperationException();
+        }
+
+        @Override
+        public Optional<Dish> restock(long dishId, int add) {
+            throw new UnsupportedOperationException();
+        }
+    }
+
+    private final OrdersService orders = new OrdersService(
+            new InMemoryOrdersRepository(new FakeMenuRepository()), new MenuService(new FakeMenuRepository()));
+
+    @Test
+    void cannotOrderAFinishedDish() {
+        assertThrows(DishUnavailableException.class,
+                () -> orders.place(new PlaceOrder(9, 1)));
+    }
+
+    @Test
+    void cannotOrderTwentyOnePlates() {
+        assertThrows(BadQuantityException.class,
+                () -> orders.place(new PlaceOrder(9, 21)));
+    }
+}

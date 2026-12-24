@@ -49,32 +49,62 @@ Neither waiter moved the other's plates. Neither did anything wrong by their own
 ## Step 1: the kitchen limit, and how it breaks
 <!-- bite: d097bd4c-ce02-4151-bd73-353d276d3c78 -->
 
-The rule goes into `placeTakingPortions` from part 3, before the guarded update, inside the same template transaction. The constant lives with the job it guards, and the refusal is a named exception — the repository throwing a business refusal is already this codebase's pattern (`DishHasOrdersException` in part 2):
+The rule goes into `placeTakingPortions` from [[backend/frameworks/spring-boot/02-the-core-backend/014-data-with-postgres-3|Data with PostgreSQL 3]], before the guarded update. First, the refusal:
 
 ```java
-// orders/KitchenFullException.java (kind RULE_BROKEN, code kitchen-full)
+package com.mamaput.mamaput.orders;
+
+import com.mamaput.mamaput.shared.ApiException;
+import com.mamaput.mamaput.shared.ErrorKind;
+
 public class KitchenFullException extends ApiException {
 
     public KitchenFullException() {
-        super(ErrorKind.RULE_BROKEN, "kitchen-full",
-                "The kitchen is full right now. Try again in a few minutes.");
+        super(ErrorKind.RULE_BROKEN, "kitchen-full", "The kitchen is full right now. Try again in a few minutes.");
     }
 }
 ```
 
+Two places will need the limit and the number of plates waiting, so both go in the `OrdersRepository` interface:
+
 ```java
-    private static final int KITCHEN_LIMIT = 30;
-    // inside placeTakingPortions, first statement of the lambda:
-        long waiting = jdbc.queryForObject(
-                "SELECT coalesce(sum(quantity), 0) FROM orders WHERE status = 'pending'",
-                Map.of(), Long.class);
-        if (waiting + quantity > KITCHEN_LIMIT) {
-            throw new KitchenFullException();
-        }
-        // ... the guarded UPDATE and the INSERT, exactly as in Data with PostgreSQL 3
+    /** The most plates that may wait at once. */
+    int KITCHEN_LIMIT = 30;
+
+    /** How many plates are waiting, over all pending orders. */
+    long pendingPlates();
 ```
 
-The service does not change: the exception is a runtime `ApiException`, so the template rolls the (so-far empty) transaction back as it escapes, and the advice answers 422 `kitchen-full`. The in-memory implementation checks the same sum over its own list before taking portions, inside its synchronized job.
+In `PgOrdersRepository`, count the plates with one query, and check the limit as the first thing inside the transaction:
+
+```java
+    @Override
+    public long pendingPlates() {
+        return jdbc.queryForObject(
+                "SELECT coalesce(sum(quantity), 0) FROM orders WHERE status = 'pending'",
+                Map.of(), Long.class);
+    }
+```
+
+```java
+    // first lines inside placeTakingPortions's transaction
+    if (pendingPlates() + quantity > KITCHEN_LIMIT) {
+        throw new KitchenFullException();
+    }
+    // ... then the guarded UPDATE and the INSERT, as before
+```
+
+The exception is a runtime `ApiException`, so the transaction rolls back and the client gets 422 `kitchen-full`. `InMemoryOrdersRepository` makes the same check just before it takes the portions, with its own count:
+
+```java
+    @Override
+    public synchronized long pendingPlates() {
+        return orders.stream()
+                .filter(order -> order.status().equals("pending"))
+                .mapToLong(Order::quantity)
+                .sum();
+    }
+```
 
 Now the lunch rush. 28 plates are waiting. Ada orders 2 jollof and Bayo orders 2 rice, at the same moment, in two transactions:
 
@@ -97,7 +127,7 @@ Ada's and Bayo's orders against the 30-plate limit, first as they break it, then
 
 At **Serializable**, Postgres watches what each transaction read and what each one wrote. If Ada's writes change what Bayo read (his sum), and the two cannot be put in an order that gives the same result, it refuses one of them with state `40001`. Nothing of that transaction is saved. That refusal is not a bug; it is Postgres saying "run me again" — and when Bayo's transaction *does* run again, Ada's order has committed, the sum says 30, and he gets `kitchen-full`. Correct.
 
-So Serializable always comes with a retry, and a retry is where the annotation from part 1 reaches its limit. `@Transactional(isolation = SERIALIZABLE)` on a service method would faithfully begin, and faithfully start over never: when `40001` escapes, the proxy rolls back and the exception goes to the client. Retrying means *starting a fresh transaction and running the whole body again*, which from inside the proxy is a self-call — and self-calls bypass proxies entirely (part 1's pitfall 6, now with consequences). The explicit form is the template from part 3, in a small shared helper. `shared/Transactions.java`:
+So Serializable always comes with a retry, and a retry is where the annotation from part 1 reaches its limit. `@Transactional(isolation = Isolation.SERIALIZABLE)` begins one transaction and never tries again: on `40001` the proxy rolls back, and the client gets the error. A retry has to start a *new* transaction and run the whole method again. If the method called itself to do that, the call would skip the proxy (part 1's pitfall 6). So we use the `TransactionTemplate` from Data with PostgreSQL 3, inside a small helper, `shared/Transactions.java`:
 
 ```java
 package com.mamaput.mamaput.shared;
@@ -171,13 +201,51 @@ public class Transactions {
 }
 ```
 
-Read the retry with the rules in mind, because each line is one:
+The retry follows five rules:
 
-1. **The whole transaction runs again, from the start.** The loop re-executes `work` against a fresh transaction — the sum is read again, or the retry would decide from the old 28 and break the rule it exists to save.
-2. **Only `40001` and `40P01` retry.** A `KitchenFullException` carries no SQLSTATE, so it fails the `RETRYABLE` test and propagates on the first attempt — correctly: retrying a full kitchen just fills it three times. Any other database failure propagates too.
-3. **Nothing outside the database happens inside `work`.** No email, no payment call, no queue message. A retried transaction would do it twice. Side effects happen after the commit returns (the jobs and events arcs show the safe shapes).
+1. **The whole transaction runs again, from the start.** The loop runs `work` again in a new transaction, so the plates are counted again. Without that, the retry would decide from the old 28.
+2. **Only `40001` and `40P01` retry.** A `KitchenFullException` has no database code, so it goes straight to the client. Asking a full kitchen three times doesn't help. Any other database error goes straight out too.
+3. **Nothing outside the database happens inside `work`.** No email, no payment call, no queue message. A retried transaction would do it twice. Do those things after the commit.
 4. **Few tries, growing random wait.** Two busy transactions retrying at the same instant clash again; the base wait doubles (40 ms, then 80 ms) and the random 0–19 ms keeps them apart.
-5. **Every transaction that can break the rule must be Serializable.** Postgres only checks Serializable transactions against each other. `placeTakingPortions` switches its template for this helper — one constructor change in `PgOrdersRepository`, from `TransactionTemplate` to `Transactions`, and the lambda calls `transactions.inSerializable(...)` instead of `transactions.execute(...)`. And `changeQuantity`, which can also add plates, leaves its `@Transactional` behind for the same helper:
+5. **Every transaction that can break the rule must be Serializable.** Postgres only checks Serializable transactions against each other.
+
+So both methods that can add plates now use the helper. In `PgOrdersRepository`, the constructor takes `Transactions` instead of `TransactionTemplate`, and the whole method becomes:
+
+```java
+    @Override
+    public Optional<Order> placeTakingPortions(long dishId, int quantity) {
+        try {
+            return transactions.inSerializable(() -> {
+                if (pendingPlates() + quantity > KITCHEN_LIMIT) {
+                    throw new KitchenFullException();
+                }
+                List<Integer> taken = jdbc.query(
+                        "UPDATE dishes SET portions_left = portions_left - :quantity "
+                                + "WHERE id = :dishId AND available AND portions_left >= :quantity "
+                                + "RETURNING price_naira",
+                        Map.of("dishId", dishId, "quantity", quantity),
+                        (rs, rowNum) -> rs.getInt("price_naira"));
+                if (taken.isEmpty()) {
+                    return Optional.<Order>empty();
+                }
+                int priceNaira = taken.get(0);
+                return Optional.of(jdbc.queryForObject(
+                        "INSERT INTO orders (dish_id, quantity, total_naira) "
+                                + "VALUES (:dishId, :quantity, :totalNaira) RETURNING " + COLUMNS,
+                        Map.of("dishId", dishId, "quantity", quantity,
+                                "totalNaira", priceNaira * quantity),
+                        (rs, rowNum) -> toOrder(rs)));
+            });
+        } catch (RuntimeException ex) {
+            if ("40001".equals(Transactions.sqlStateOf(ex))) {
+                throw new BusyTryAgainException();
+            }
+            throw ex;
+        }
+    }
+```
+
+`OrdersService` also takes `Transactions` as a third constructor argument, saved in a field like the other two. `changeQuantity` can add plates as well, so it loses its `@Transactional` and uses the helper:
 
 ```java
     public Order changeQuantity(long orderId, int quantity) {
@@ -192,11 +260,11 @@ Read the retry with the rules in mind, because each line is one:
                     throw new OrderNotPendingException();
                 }
                 int delta = quantity - order.quantity();
-                if (delta != 0 && ordersRepository.pendingPlates() + delta > KITCHEN_LIMIT) {
-                    throw new KitchenFullException();
-                }
                 if (delta == 0) {
                     return order;
+                }
+                if (delta > 0 && ordersRepository.pendingPlates() + delta > OrdersRepository.KITCHEN_LIMIT) {
+                    throw new KitchenFullException();
                 }
                 int priceNaira = ordersRepository.adjustPortions(order.dishId(), delta)
                         .orElseThrow(() -> new NotEnoughPortionsException(
@@ -214,18 +282,67 @@ Read the retry with the rules in mind, because each line is one:
     }
 ```
 
-`pendingPlates()` is one more primitive on `OrdersRepository` (the sum query above; a list sum in memory). The kitchen marking an order ready only *lowers* the load, so `updateStatus` stays at Read Committed — Serializable is spent only where a rule can break.
+The limit is only checked when plates are *added* (`delta > 0`). A customer who asks for fewer plates must always be let through, even when the kitchen is over its limit. Marking an order ready also only lowers the number, so `updateStatus` stays at Read Committed.
 
-If all three attempts are refused, the last `40001` escapes the helper. Both call sites above translate it — the pattern is shown on `changeQuantity`; `placeTakingPortions` in `PgOrdersRepository` does the same around its helper call — into `BusyTryAgainException` (kind `CONFLICT`, code `busy-try-again`: "Lots of orders right now. Please try again."), a 409 the client can simply retry. Refusals at Serializable are normal traffic, not errors to hide in a 500.
+If all three tries are refused, the last `40001` leaves the helper, and both methods turn it into a 409 that the client can simply send again:
 
-There is a second way to protect this rule, named here so the choice is conscious: keep one row holding the number of pending plates, and change it with part 3's trick (`UPDATE kitchen SET pending = pending + :n WHERE pending + :n <= 30`). Then the rule lives on one row and plain row locks suffice, faster under heavy load — but every path that changes pending plates must remember to update that row, forever. Serializable needs no extra bookkeeping. For Mama Put's traffic, Serializable is the simpler choice; the counter row is the documented alternative when the refusals come often enough to measure.
+```java
+package com.mamaput.mamaput.orders;
+
+import com.mamaput.mamaput.shared.ApiException;
+import com.mamaput.mamaput.shared.ErrorKind;
+
+public class BusyTryAgainException extends ApiException {
+
+    public BusyTryAgainException() {
+        super(ErrorKind.CONFLICT, "busy-try-again", "Lots of orders right now. Please try again.");
+    }
+}
+```
+
+**Update the test too.** `OrdersService` has a new constructor argument, so `OrdersServiceTest` must pass one. Its tests never start a transaction, so `null` is enough:
+
+```java
+    // null: these tests never start a transaction.
+    private final OrdersService orders = new OrdersService(
+            new InMemoryOrdersRepository(new FakeMenuRepository()),
+            new MenuService(new FakeMenuRepository()), null);
+```
+
+There is a second way to protect this rule: keep one row that holds the number of plates waiting, and change it with a guarded update (`UPDATE kitchen SET pending = pending + :n WHERE pending + :n <= 30`). Then the rule lives on one row, and ordinary row locks are enough. It's faster when very many orders arrive at once. But every piece of code that changes the number of plates must remember to update that row, forever. Serializable needs no extra row, so it's the simpler choice for Mama Put.
 
 ## Step 3: two transactions waiting for each other
 <!-- bite: 802a4fdd-f957-4627-a92e-860ade22b3dd -->
 
 The kitchen tablet now restocks several dishes at once at the start of a shift: `POST /menu/restock` with a list of changes, in one transaction, one relative update per dish. Tunde's tablet sends jollof then rice. Kemi's sends rice then jollof. At the same moment: Tunde locks jollof (id 1) and holds it; Kemi locks rice (id 2) and holds it; Tunde now wants rice and waits; Kemi now wants jollof and waits. Each waits for the other, forever — a **deadlock**. Postgres checks for one after a second of waiting (its `deadlock_timeout`), finds the circle, and stops one transaction with `40P01`. The other carries on.
 
-The retry helper would cope — `40P01` is in `RETRYABLE` — but better is never to deadlock. A deadlock needs two transactions taking the same locks **in different orders**, so the fix is to always take them in the same order. Sorting the batch by dish id before touching any row:
+The retry helper would try again after a `40P01`, but it's better never to deadlock. A deadlock needs two transactions taking the same locks **in different orders**. So always take them in the same order: sort the batch by dish id first.
+
+The input is two records:
+
+```java
+package com.mamaput.mamaput.menu;
+
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+
+public record RestockItem(long dishId, @Min(-200) @Max(200) int add) {
+}
+```
+
+```java
+package com.mamaput.mamaput.menu;
+
+import jakarta.validation.Valid;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
+import java.util.List;
+
+public record RestockBatch(@NotNull @Size(min = 1, max = 50) List<@Valid RestockItem> items) {
+}
+```
+
+`MenuRepository` gains `List<Dish> restockMany(List<RestockItem> items);`. In `PgMenuRepository`, add a `Transactions` argument to the constructor and save it in a field. You can also delete the class's own `sqlStateOf` and call `Transactions.sqlStateOf` instead. Then:
 
 ```java
     @Override
@@ -236,22 +353,60 @@ The retry helper would cope — `40P01` is in `RETRYABLE` — but better is neve
         return transactions.inTransaction(() -> {
             List<Dish> updated = new ArrayList<>();
             for (RestockItem item : sorted) {
-                List<Dish> rows = jdbc.query(
-                        "UPDATE dishes SET portions_left = portions_left + :add WHERE id = :dishId "
-                                + "RETURNING " + COLUMNS,
-                        Map.of("dishId", item.dishId(), "add", item.add()),
-                        (rs, rowNum) -> toDish(rs));
-                if (rows.isEmpty()) {
-                    throw new DishNotFoundException(item.dishId());
-                }
-                updated.add(rows.get(0));
+                updated.add(restock(item.dishId(), item.add())
+                        .orElseThrow(() -> new DishNotFoundException(item.dishId())));
             }
             return updated;
         });
     }
 ```
 
-This is `PgMenuRepository`'s new method (the constructor gains the `Transactions` helper beside its template — injecting the helper, not a second template, keeps one place that knows how boundaries are drawn). Now both tablets lock jollof first. Kemi's transaction waits *at jollof, before it holds rice*, so Tunde can finish. Waiting is not deadlocking. The records are two lines in `menu/` (`RestockItem(long dishId, int add)`, `RestockBatch(List<RestockItem> items)`), the service validates each `add` is nonzero with part 1's `BadRestockException`, and a missing dish aborts the batch — the thrown `DishNotFoundException` is runtime, so the helper's transaction rolls every earlier update in the batch back with it. All-or-nothing, in the direction a kitchen tablet sending a shift's restock would want. (The sibling Express lesson, by contrast, silently skips a missing dish and answers 200 with the rest; stated here so the divergence is a choice you can disagree with knowingly.) The in-memory implementation sorts and applies under its one synchronized lock, validating the whole batch before changing any row.
+Each item goes through part 1's `restock`, so a pot that would drop below zero is still a clear 422. Now both tablets lock jollof first. Kemi's transaction waits *at jollof, before it holds rice*, so Tunde can finish. Waiting isn't deadlocking.
+
+If one dish is missing, `DishNotFoundException` leaves the helper and every restock in the batch is undone: all or nothing. The in-memory version does the same by putting the old list back:
+
+<details><summary>The in-memory restockMany</summary>
+
+```java
+    public synchronized List<Dish> restockMany(List<RestockItem> items) {
+        List<Dish> before = List.copyOf(dishes);
+        try {
+            List<Dish> updated = new ArrayList<>();
+            for (RestockItem item : items) {
+                updated.add(restock(item.dishId(), item.add())
+                        .orElseThrow(() -> new DishNotFoundException(item.dishId())));
+            }
+            return updated;
+        } catch (RuntimeException ex) {
+            dishes.clear();
+            dishes.addAll(before);
+            throw ex;
+        }
+    }
+```
+
+</details>
+
+The service refuses a change of zero, and the controller adds the route:
+
+```java
+    public List<Dish> restockMany(List<RestockItem> items) {
+        if (items.stream().anyMatch(item -> item.add() == 0)) {
+            throw new BadRestockException();
+        }
+        return menuRepository.restockMany(items);
+    }
+```
+
+```java
+    @PostMapping("/restock")
+    public Envelope<List<Dish>> restockMany(@Valid @RequestBody RestockBatch input) {
+        List<Dish> dishes = menuService.restockMany(input.items());
+        return new Envelope<>(dishes, Map.of("count", dishes.size()));
+    }
+```
+
+**The test's fake store needs this method as well:** in `OrdersServiceTest`, add `restockMany` to `FakeMenuRepository`, throwing `UnsupportedOperationException` like the others, and import `RestockItem`.
 
 ## Seeing the deadlock
 <!-- bite: 0c4971ca-da71-4fb5-b9ad-aec8d221d062 -->
@@ -263,22 +418,24 @@ Two batch restocks, in opposite orders and in the same order.
 ## Step 4: testing a race
 <!-- bite: bb537f85-faa7-4b7b-98b2-3f37857b2126 -->
 
-A race needs two connections and a pause in the middle, or it passes by luck. Testing 2 sets up database tests properly; for now, one test that interleaves two connections on a single thread — deterministic, because the test itself decides the order of statements — in `orders/KitchenLimitRaceTest.java`:
+A race needs two connections and a pause in the middle, or the test passes by luck. This test uses two connections in one thread, so the test itself decides the order of every statement. Put it in `src/test/java/`, in `orders/KitchenLimitRaceTest.java`:
 
 ```java
 package com.mamaput.mamaput.orders;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.sql.Statement;
 import javax.sql.DataSource;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
 
 @SpringBootTest
 class KitchenLimitRaceTest {
@@ -286,27 +443,38 @@ class KitchenLimitRaceTest {
     @Autowired
     DataSource dataSource;
 
-    private static final String SUM =
-            "SELECT coalesce(sum(quantity), 0) FROM orders WHERE status = 'pending'";
+    @Autowired
+    JdbcTemplate jdbc;
+
+    long dishId;
+
+    @BeforeEach
+    void addADish() {
+        dishId = jdbc.queryForObject("INSERT INTO dishes (name, price_naira, portions_left) "
+                + "VALUES ('Race test rice', 1000, 10) RETURNING id", Long.class);
+    }
+
+    @AfterEach
+    void cleanUp() {
+        jdbc.update("DELETE FROM orders WHERE dish_id = ?", dishId);
+        jdbc.update("DELETE FROM dishes WHERE id = ?", dishId);
+    }
 
     @Test
-    void serializableRefusesTheSecondOrderThatBreaksTheLimit() throws Exception {
+    void serializableRefusesTheSecondOrder() throws Exception {
         try (Connection ada = dataSource.getConnection();
              Connection bayo = dataSource.getConnection()) {
             ada.setAutoCommit(false);
             bayo.setAutoCommit(false);
             ada.setTransactionIsolation(Connection.TRANSACTION_SERIALIZABLE);
             bayo.setTransactionIsolation(Connection.TRANSACTION_SERIALIZABLE);
-            try (var s1 = ada.createStatement(); var s2 = bayo.createStatement()) {
-                assertEquals(28, sumOn(s1));
-                assertEquals(28, sumOn(s2));                 // both have now read the load
-                s1.executeUpdate("INSERT INTO orders (dish_id, quantity, total_naira) "
-                        + "VALUES (1, 2, 3000)");
+            try (Statement s1 = ada.createStatement(); Statement s2 = bayo.createStatement()) {
+                assertEquals(platesWaiting(s1), platesWaiting(s2));   // both have now counted
+                s1.executeUpdate(insertOrder());
                 ada.commit();
                 // Bayo's insert or his commit is refused: Postgres may notice at either one.
                 SQLException refused = assertThrows(SQLException.class, () -> {
-                    s2.executeUpdate("INSERT INTO orders (dish_id, quantity, total_naira) "
-                            + "VALUES (2, 2, 2400)");
+                    s2.executeUpdate(insertOrder());
                     bayo.commit();
                 });
                 assertEquals("40001", refused.getSQLState());
@@ -315,24 +483,37 @@ class KitchenLimitRaceTest {
         }
     }
 
-    private int sumOn(Statement statement) throws Exception {
-        var rs = statement.executeQuery(SUM);
+    private String insertOrder() {
+        return "INSERT INTO orders (dish_id, quantity, total_naira) VALUES (" + dishId + ", 2, 2000)";
+    }
+
+    private int platesWaiting(Statement statement) throws SQLException {
+        var rs = statement.executeQuery(
+                "SELECT coalesce(sum(quantity), 0) FROM orders WHERE status = 'pending'");
         rs.next();
         return rs.getInt(1);
     }
 }
 ```
 
-The two begins and the two sums happen before either insert, exactly the moment the race needs; whichever of Bayo's two statements Postgres refuses, the assertion passes. Run the beginnings at Read Committed (change both `setTransactionIsolation` calls) and the assertion fails: both commit, and 32 plates wait. That failing version is worth seeing once. (The test assumes 28 plates pending and a dish 2 to order against, and leaves Ada's order behind — Testing 2 gives each test a clean database. The `sumOn` helper is written out rather than clever, because in a race test the boring code is the readable code.)
+Both transactions count the plates before either one inserts. That's exactly the moment the race needs. The test adds its own dish and removes it afterwards, so it works on any database, and it doesn't need 28 plates waiting: Postgres refuses the second order because its count is out of date, whatever the count was.
+
+Now change both `setTransactionIsolation` calls to `TRANSACTION_READ_COMMITTED` and run it again. It fails, because nothing stops Bayo:
+
+```text
+Expected java.sql.SQLException to be thrown, but nothing was thrown.
+```
+
+Seeing it fail once proves the test can notice the problem. Put Serializable back.
 
 ## The Java in this lesson
 <!-- bite: 81b68025-771c-48c1-86c5-c30dc57966aa -->
 
-1. **`Supplier<T> work` and `template.execute(status -> work.get())`**: The helper takes the caller's body as a supplier and hands it to a fresh template per attempt. `Supplier` cannot throw checked exceptions — which fits, because business refusals here are runtime exceptions, and a checked one inside a retry loop would be a design smell worth a compile error.
-2. **`new TransactionTemplate(transactionManager, definition)` per relationship**: `DefaultTransactionDefinition` carries the isolation choice; building the template inside `inSerializable` (rather than mutating a shared one) is what keeps concurrent retries from sharing definitions. The injected `PlatformTransactionManager` is Boot's auto-configured one — the same bean behind the `@Transactional` proxies of part 1.
-3. **`sqlStateOf` walking `getCause()`**: Spring translates the driver's `40001` into its own exception family on the way up; the state code survives in the cause chain. The retry decision reads the *database's* verdict, not the translation's name — the same walk part 2 built for `23503`, now shared.
-4. **`ThreadLocalRandom` jitter and interrupt restore**: Randomising the wait keeps two refused transactions from colliding on every retry; restoring the interrupt flag before rethrowing is the etiquette a sleeping library owes its caller.
-5. **The interleaved test**: Two connections, one thread, statements in an order the test chooses. Races become deterministic the moment the interleaving is written down — which is also why production races, whose interleavings nobody wrote down, are the hard ones.
+1. **`Supplier<T> work` and `template.execute(status -> work.get())`**: A `Supplier` is a piece of code you can pass around and run later. The helper can run it more than once, which is all a retry is. A `Supplier` can't throw checked exceptions, and ours are all runtime ones.
+2. **`new TransactionTemplate(transactionManager, definition)`**: `DefaultTransactionDefinition` holds the isolation level. The `PlatformTransactionManager` is the object that really begins and commits. Spring Boot makes it for you, and `@Transactional` uses the same one.
+3. **`sqlStateOf` walking `getCause()`**: Spring wraps the database's error in its own exception. Following `getCause()` finds the original, with the code Postgres gave.
+4. **`ThreadLocalRandom`**: Gives each wait a random extra, so two refused transactions don't clash again at the same instant. If the thread is told to stop while it sleeps, `interrupt()` passes that message on.
+5. **`@BeforeEach` and `@AfterEach`**: JUnit runs the first before every test and the second after it, even when the test fails. Here they add a dish and clean up.
 
 ## Your project so far
 <!-- bite: fca2d1f6-e7d1-4a8a-b548-4bc024c9d6ad -->
@@ -345,16 +526,23 @@ mama-put/
     ├── menu/
     │   ├── RestockItem.java, RestockBatch.java  ← NEW: the batch records
     │   ├── MenuRepository.java            ← + restockMany(items)
+    │   ├── InMemoryMenuRepository.java    ← the same, puts the old list back on a refusal
+    │   ├── MenuService.java               ← restockMany: no zero changes
     │   ├── PgMenuRepository.java          ← sorted batch, one transaction, all-or-nothing
     │   └── MenuController.java            ← POST /restock (staff-guarded write)
     └── orders/
         ├── KitchenFullException.java      ← NEW: RULE_BROKEN kitchen-full
         ├── BusyTryAgainException.java     ← NEW: CONFLICT busy-try-again (retries exhausted)
-        ├── OrdersRepository.java          ← + pendingPlates()
+        ├── OrdersRepository.java          ← + KITCHEN_LIMIT, pendingPlates()
         ├── PgOrdersRepository.java        ← limit check inside inSerializable; 40001 -> busy
         ├── InMemoryOrdersRepository.java  ← same limit; synchronized
-        ├── OrdersService.java             ← changeQuantity via inSerializable (no annotation)
-        └── KitchenLimitRaceTest.java      ← NEW: two connections, one refused 40001
+        └── OrdersService.java             ← changeQuantity via inSerializable (no annotation)
+
+mama-put/
+└── src/test/java/com/mamaput/mamaput/
+    └── orders/
+        ├── KitchenLimitRaceTest.java      ← NEW: two connections, one refused 40001
+        └── OrdersServiceTest.java         ← new constructor argument, restockMany in the fake
 ```
 
 Only the changed and new files are shown. Mama Put now keeps rules that span many rows — and the orders keep coming.
@@ -402,7 +590,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Run the whole transaction again. Nothing was saved, and the retry must re-read the sum: it will now see Ada's order, count 30, and answer `kitchen-full` — the correct refusal, reached the honest way.
+   Run the whole transaction again. Nothing was saved, and the retry must re-read the sum: it will now see Ada's order, count 30, and answer `kitchen-full` . That is the right answer.
 
    </details>
 
@@ -450,14 +638,14 @@ Try each one before you open the answer.
 8. <!-- q: mcq id="9f3825d8" -->
    `changeQuantity` kept its logic but lost its `@Transactional` annotation in this lesson. Why was the annotation not enough, however correct it was in part 1?
 
-   - [x] A retry must start a fresh transaction and rerun the whole body; a self-call from inside the proxied method bypasses the proxy, so the annotation cannot restart itself
+   - [x] A retry must start a fresh transaction and rerun the whole body; a call from inside the same class skips the proxy, so the annotation cannot restart itself
    - [ ] Annotations cannot set isolation levels
    - [ ] `@Transactional` only works on controllers
    - [ ] Serializable requires the template API, by the specification
 
    <details><summary>Answer</summary>
 
-   The annotation begins one transaction and rolls it back on `40001` — faithfully, and once. Retrying is a new beginning, which only code outside the proxied call (the helper's loop) can perform. That is the granularity the template exists for.
+   The annotation begins one transaction, and on `40001` it rolls back once. A retry is a new beginning, so the loop has to sit outside the transaction. That's what the helper does.
 
    </details>
 
@@ -474,7 +662,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: 07666a8f-8c67-440b-b8d9-b2c1a84b0dac -->
 
-Mama Put now keeps rules that span many rows: the kitchen never has more than 30 plates waiting even at the lunch rush, batch restocks never deadlock, and refusals at Serializable become correct answers on retry instead of errors.
+Mama Put now keeps rules that span many rows: the kitchen never has more than 30 plates waiting even at the lunch rush, batch restocks never deadlock, and an order Postgres refuses is tried again instead of failing.
 
 Meanwhile the orders keep coming. Soon there are thousands, and the kitchen screen still asks for every order at once.
 
@@ -490,5 +678,5 @@ Meanwhile the orders keep coming. Soon there are thousands, and the kitchen scre
 ## About this lesson
 <!-- bite: 26d7364b-314b-46f3-845e-c4e23d373123 -->
 
-- **Not run yet:** written from [[backend/frameworks/express/02-the-core-backend/016-transactions-and-isolation-2|Transactions and Isolation 2]] in Spring idiom (a `TransactionTemplate`-based retry helper where Express loops its `inTransaction`, because a `@Transactional` proxy cannot restart itself, the kitchen limit thrown as a business exception from inside the repository job following part 2's `DishHasOrdersException` precedent), against the part-1 state Transactions and Isolation 1 created, and not run as a whole. Every class printed here was compiled while writing against hand-written Spring stubs with the local Java 21 as the full tree of this lesson's end state (including the race test against stub JUnit), and the SQL behaviours were exercised on the labelled scratch `postgres:16-alpine` (Read Committed write skew lands on 32, Serializable refuses the second committer with state `40001` leaving 30, opposite-order restocks deadlock with `40P01`, and sorted-order restocks both complete) — proxy and template behaviour, backoff timing under real contention, and every HTTP answer are not observed and are on this batch's live-check list. Lessons pin `postgres:17`.
+- **Run:** 2026-12-24, on Spring Boot 4.2.1, Java 21.0.13 and PostgreSQL 18.6. With 28 plates waiting, ten orders of 2 sent together let in exactly one, in all 8 tries; the rest got 409 or 422, and 30 plates were waiting. Two opposite batches sent together both got 200 in all 10 tries. The race test passes. Then the fixes were taken out on purpose. At Read Committed, the same ten orders let in as many as five, and 38 plates were waiting. Without the sort (and with a short pause between the updates), one of the two batches got a 500 every time. The in-memory versions were only compiled.
 - **Level:** Intermediate to Advanced. Lesson 17, part 2 of 2 on transactions and isolation, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers write skew on a rule across many rows (the 30-plate kitchen limit), Serializable with a whole-transaction retry and its rules, why the retry forces the template boundary, the single-counter-row alternative, deadlocks and locking in a fixed order, and testing a race with two connections.
