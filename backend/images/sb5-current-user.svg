@@ -1,39 +1,53 @@
-<svg role="img" width="961pt" height="135pt"
- viewBox="0.00 0.00 961.00 135.00" xmlns="http://www.w3.org/2000/svg">
-<title>Finding the current user and proving no route forgot: the authenticate filter verifies a Bearer token when one is sent, attaches the AuthUser (role re-read from the database) as a request attribute, and stashes a bad-token marker; the gate interceptor reads the handler annotation and throws into the advice (401 login-required or invalid-token with WWW-Authenticate); a handler argument resolver supplies the typed AuthUser; and the audit test enumerates the startup route inventory (35 operations: 30 + 5 auth) and fails when an expected gated handler lacks its annotation</title>
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 117.08)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-117.08 943.3,-117.08 943.3,18 -18,18"/>
+<svg role="img" width="437pt" height="245pt"
+ viewBox="0.00 0.00 437.00 245.00" xmlns="http://www.w3.org/2000/svg">
+<title>Three requests to a route that needs a login: the filter reads the token and writes down what it found; the gate refuses a request with no token (401 login-required) or a bad one (401 invalid-token); only the request with a good token reaches the route, which gets the user as a parameter</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 226.99)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-226.99 418.73,-226.99 418.73,18 -18,18"/>
 <g id="node1" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M326.1,-99.08C326.1,-99.08 12,-99.08 12,-99.08 6,-99.08 0,-93.08 0,-87.08 0,-87.08 0,-74 0,-74 0,-68 6,-62 12,-62 12,-62 326.1,-62 326.1,-62 332.1,-62 338.1,-68 338.1,-74 338.1,-74 338.1,-87.08 338.1,-87.08 338.1,-93.08 332.1,-99.08 326.1,-99.08"/>
-<text xml:space="preserve" text-anchor="middle" x="169.05" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">AuthenticateFilter (every request)</text>
-<text xml:space="preserve" text-anchor="middle" x="169.05" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no header = anonymous; bad token = marker stashed</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M263.6,-208.99C263.6,-208.99 90.5,-208.99 90.5,-208.99 84.5,-208.99 78.5,-202.99 78.5,-196.99 78.5,-196.99 78.5,-183.91 78.5,-183.91 78.5,-177.91 84.5,-171.91 90.5,-171.91 90.5,-171.91 263.6,-171.91 263.6,-171.91 269.6,-171.91 275.6,-177.91 275.6,-183.91 275.6,-183.91 275.6,-196.99 275.6,-196.99 275.6,-202.99 269.6,-208.99 263.6,-208.99"/>
+<text xml:space="preserve" text-anchor="middle" x="177.05" y="-191.6" font-family="Helvetica,Arial,sans-serif" font-size="13.00">The filter reads the token</text>
+<text xml:space="preserve" text-anchor="middle" x="177.05" y="-178.1" font-family="Helvetica,Arial,sans-serif" font-size="13.00">and writes down what it found</text>
 </g>
 <g id="node2" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M656.45,-68.08C656.45,-68.08 382.1,-68.08 382.1,-68.08 376.1,-68.08 370.1,-62.08 370.1,-56.08 370.1,-56.08 370.1,-43 370.1,-43 370.1,-37 376.1,-31 382.1,-31 382.1,-31 656.45,-31 656.45,-31 662.45,-31 668.45,-37 668.45,-43 668.45,-43 668.45,-56.08 668.45,-56.08 668.45,-62.08 662.45,-68.08 656.45,-68.08"/>
-<text xml:space="preserve" text-anchor="middle" x="519.27" y="-50.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GateInterceptor reads @RequiresLogin</text>
-<text xml:space="preserve" text-anchor="middle" x="519.27" y="-37.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">absent user = 401 login&#45;required (advice door)</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M250.1,-117.41C250.1,-117.41 104,-117.41 104,-117.41 98,-117.41 92,-111.41 92,-105.41 92,-105.41 92,-92.33 92,-92.33 92,-86.33 98,-80.33 104,-80.33 104,-80.33 250.1,-80.33 250.1,-80.33 256.1,-80.33 262.1,-86.33 262.1,-92.33 262.1,-92.33 262.1,-105.41 262.1,-105.41 262.1,-111.41 256.1,-117.41 250.1,-117.41"/>
+<text xml:space="preserve" text-anchor="middle" x="177.05" y="-100.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">The gate decides</text>
+<text xml:space="preserve" text-anchor="middle" x="177.05" y="-86.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(this route needs a login)</text>
 </g>
 <g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M338.55,-65.54C345.82,-64.89 353.09,-64.25 360.33,-63.6"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="360.25,-66.42 367.97,-62.92 359.75,-60.84 360.25,-66.42"/>
+<path fill="none" stroke="#1f2933" d="M177.05,-171.32C177.05,-158.69 177.05,-141.62 177.05,-127.33"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="179.85,-127.48 177.05,-119.48 174.25,-127.48 179.85,-127.48"/>
+<text xml:space="preserve" text-anchor="start" x="177.05" y="-145.46" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> &#160;nobody, a bad token, or</text>
+<text xml:space="preserve" text-anchor="start" x="177.05" y="-134.21" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> &#160;Ada + her role from the database</text>
 </g>
 <g id="node3" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M913.3,-68.08C913.3,-68.08 712.45,-68.08 712.45,-68.08 706.45,-68.08 700.45,-62.08 700.45,-56.08 700.45,-56.08 700.45,-43 700.45,-43 700.45,-37 706.45,-31 712.45,-31 712.45,-31 913.3,-31 913.3,-31 919.3,-31 925.3,-37 925.3,-43 925.3,-43 925.3,-56.08 925.3,-56.08 925.3,-62.08 919.3,-68.08 913.3,-68.08"/>
-<text xml:space="preserve" text-anchor="middle" x="812.88" y="-50.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">handler parameter AuthUser</text>
-<text xml:space="preserve" text-anchor="middle" x="812.88" y="-37.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">resolved from the request attribute</text>
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M92.1,-37.08C92.1,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 92.1,0 92.1,0 98.1,0 104.1,-6 104.1,-12 104.1,-12 104.1,-25.08 104.1,-25.08 104.1,-31.08 98.1,-37.08 92.1,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="52.05" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">401</text>
+<text xml:space="preserve" text-anchor="middle" x="52.05" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">login&#45;required</text>
 </g>
 <g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M669.06,-49.54C676.37,-49.54 683.67,-49.54 690.88,-49.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="690.45,-52.34 698.45,-49.54 690.45,-46.74 690.45,-52.34"/>
+<path fill="none" stroke="#1f2933" d="M148.06,-79.7C130.39,-68.63 107.65,-54.38 88.73,-42.53"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="90.43,-40.29 82.17,-38.41 87.46,-45.03 90.43,-40.29"/>
+<text xml:space="preserve" text-anchor="middle" x="141.16" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">nobody </text>
 </g>
 <g id="node4" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M303.22,-37.08C303.22,-37.08 34.87,-37.08 34.87,-37.08 28.87,-37.08 22.87,-31.08 22.87,-25.08 22.87,-25.08 22.87,-12 22.87,-12 22.87,-6 28.87,0 34.87,0 34.87,0 303.22,0 303.22,0 309.22,0 315.22,-6 315.22,-12 315.22,-12 315.22,-25.08 315.22,-25.08 315.22,-31.08 309.22,-37.08 303.22,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="169.05" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">route audit test over the handler inventory</text>
-<text xml:space="preserve" text-anchor="middle" x="169.05" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">35 operations; expected gated set must match</text>
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M212.6,-37.08C212.6,-37.08 141.5,-37.08 141.5,-37.08 135.5,-37.08 129.5,-31.08 129.5,-25.08 129.5,-25.08 129.5,-12 129.5,-12 129.5,-6 135.5,0 141.5,0 141.5,0 212.6,0 212.6,0 218.6,0 224.6,-6 224.6,-12 224.6,-12 224.6,-25.08 224.6,-25.08 224.6,-31.08 218.6,-37.08 212.6,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="177.05" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">401</text>
+<text xml:space="preserve" text-anchor="middle" x="177.05" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">invalid&#45;token</text>
 </g>
 <g id="edge3" class="edge">
-<path fill="none" stroke="#1f2933" d="M315.71,-31.51C330.45,-32.82 345.47,-34.16 360.33,-35.48"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="359.83,-38.25 368.05,-36.17 360.33,-32.67 359.83,-38.25"/>
+<path fill="none" stroke="#1f2933" d="M177.05,-79.7C177.05,-70.01 177.05,-57.89 177.05,-47.07"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="179.85,-47.12 177.05,-39.12 174.25,-47.12 179.85,-47.12"/>
+<text xml:space="preserve" text-anchor="middle" x="202.18" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> bad token</text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M388.73,-37.08C388.73,-37.08 261.38,-37.08 261.38,-37.08 255.38,-37.08 249.38,-31.08 249.38,-25.08 249.38,-25.08 249.38,-12 249.38,-12 249.38,-6 255.38,0 261.38,0 261.38,0 388.73,0 388.73,0 394.73,0 400.73,-6 400.73,-12 400.73,-12 400.73,-25.08 400.73,-25.08 400.73,-31.08 394.73,-37.08 388.73,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="325.05" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">The route runs with</text>
+<text xml:space="preserve" text-anchor="middle" x="325.05" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">AuthUser currentUser</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M211.38,-79.7C232.58,-68.48 259.95,-54 282.52,-42.05"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="283.81,-44.53 289.57,-38.32 281.19,-39.58 283.81,-44.53"/>
+<text xml:space="preserve" text-anchor="middle" x="274.16" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> &#160;&#160;Ada</text>
 </g>
 </g>
 </svg>

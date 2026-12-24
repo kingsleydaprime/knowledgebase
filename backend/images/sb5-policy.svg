@@ -1,39 +1,33 @@
-<svg role="img" width="1324pt" height="73pt"
- viewBox="0.00 0.00 1324.00 73.00" xmlns="http://www.w3.org/2000/svg">
-<title>One policy, seven actions, three roles: the table agreed with Mama becomes a Java enum Action and an exhaustive switch expression can() (a missing case is a compile error); the gate interceptor asks can() with the role alone before a menu write runs (15 write mappings across the three menu mounts), and ordersService asks it again with the loaded order inside the service in the next lesson</title>
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 1305.9,-55.08 1305.9,18 -18,18"/>
+<svg role="img" width="512pt" height="167pt"
+ viewBox="0.00 0.00 512.00 167.00" xmlns="http://www.w3.org/2000/svg">
+<title>One policy, two callers: the gate asks with only the user before the route runs; the orders service asks with the user and the owner of the order after loading it; both are answered by the same Policy class, the table agreed with Mama</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 148.91)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-148.91 494.35,-148.91 494.35,18 -18,18"/>
 <g id="node1" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M275.1,-37.08C275.1,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 275.1,0 275.1,0 281.1,0 287.1,-6 287.1,-12 287.1,-12 287.1,-25.08 287.1,-25.08 287.1,-31.08 281.1,-37.08 275.1,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="143.55" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the table: 7 actions x customer / staff / admin</text>
-<text xml:space="preserve" text-anchor="middle" x="143.55" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">menu:write staff+, change&#45;role admin only</text>
-</g>
-<g id="node2" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M611.45,-37.08C611.45,-37.08 331.1,-37.08 331.1,-37.08 325.1,-37.08 319.1,-31.08 319.1,-25.08 319.1,-25.08 319.1,-12 319.1,-12 319.1,-6 325.1,0 331.1,0 331.1,0 611.45,0 611.45,0 617.45,0 623.45,-6 623.45,-12 623.45,-12 623.45,-25.08 623.45,-25.08 623.45,-31.08 617.45,-37.08 611.45,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="471.27" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">enum Action + exhaustive switch can()</text>
-<text xml:space="preserve" text-anchor="middle" x="471.27" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">adding an action without a case will not compile</text>
-</g>
-<g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M287.42,-18.54C294.69,-18.54 302.01,-18.54 309.33,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="309.09,-21.34 317.09,-18.54 309.09,-15.74 309.09,-21.34"/>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M192.6,-124.16C192.6,-124.16 12,-124.16 12,-124.16 6,-124.16 0,-118.16 0,-112.16 0,-112.16 0,-99.08 0,-99.08 0,-93.08 6,-87.08 12,-87.08 12,-87.08 192.6,-87.08 192.6,-87.08 198.6,-87.08 204.6,-93.08 204.6,-99.08 204.6,-99.08 204.6,-112.16 204.6,-112.16 204.6,-118.16 198.6,-124.16 192.6,-124.16"/>
+<text xml:space="preserve" text-anchor="middle" x="102.3" y="-106.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">The gate, before the route runs</text>
+<text xml:space="preserve" text-anchor="middle" x="102.3" y="-93.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">knows only the user</text>
 </g>
 <g id="node3" class="node">
-<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M987.55,-37.08C987.55,-37.08 667.45,-37.08 667.45,-37.08 661.45,-37.08 655.45,-31.08 655.45,-25.08 655.45,-25.08 655.45,-12 655.45,-12 655.45,-6 661.45,0 667.45,0 667.45,0 987.55,0 987.55,0 993.55,0 999.55,-6 999.55,-12 999.55,-12 999.55,-25.08 999.55,-25.08 999.55,-31.08 993.55,-37.08 987.55,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="827.5" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">@RequiresPermission(MENU_WRITE) on menu writes</text>
-<text xml:space="preserve" text-anchor="middle" x="827.5" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">15 mappings: 5 writes x 3 mounts</text>
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M318.73,-37.08C318.73,-37.08 135.88,-37.08 135.88,-37.08 129.88,-37.08 123.88,-31.08 123.88,-25.08 123.88,-25.08 123.88,-12 123.88,-12 123.88,-6 129.88,0 135.88,0 135.88,0 318.73,0 318.73,0 324.73,0 330.73,-6 330.73,-12 330.73,-12 330.73,-25.08 330.73,-25.08 330.73,-31.08 324.73,-37.08 318.73,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="227.3" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Policy</text>
+<text xml:space="preserve" text-anchor="middle" x="227.3" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the table we agreed with Mama</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M124.59,-86.49C137.51,-76.27 154.24,-63.5 169.8,-53.08 175.21,-49.45 181.03,-45.8 186.81,-42.3"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="187.89,-44.92 193.33,-38.43 185.02,-40.11 187.89,-44.92"/>
+<text xml:space="preserve" text-anchor="middle" x="245.55" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">may Tunde change the menu? &#160;</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" stroke-dasharray="5,2" d="M463.23,-130.91C463.23,-130.91 241.38,-130.91 241.38,-130.91 235.38,-130.91 229.38,-124.91 229.38,-118.91 229.38,-118.91 229.38,-92.33 229.38,-92.33 229.38,-86.33 235.38,-80.33 241.38,-80.33 241.38,-80.33 463.23,-80.33 463.23,-80.33 469.23,-80.33 475.23,-86.33 475.23,-92.33 475.23,-92.33 475.23,-118.91 475.23,-118.91 475.23,-124.91 469.23,-130.91 463.23,-130.91"/>
+<text xml:space="preserve" text-anchor="middle" x="352.3" y="-113.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">OrdersService, after loading the order</text>
+<text xml:space="preserve" text-anchor="middle" x="352.3" y="-100.02" font-family="Helvetica,Arial,sans-serif" font-size="13.00">knows the user and the owner</text>
+<text xml:space="preserve" text-anchor="middle" x="352.3" y="-86.52" font-family="Helvetica,Arial,sans-serif" font-size="13.00">(next lesson)</text>
 </g>
 <g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M624.04,-18.54C631.24,-18.54 638.49,-18.54 645.75,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="645.43,-21.34 653.43,-18.54 645.43,-15.74 645.43,-21.34"/>
-</g>
-<g id="node4" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M1275.9,-37.08C1275.9,-37.08 1043.55,-37.08 1043.55,-37.08 1037.55,-37.08 1031.55,-31.08 1031.55,-25.08 1031.55,-25.08 1031.55,-12 1031.55,-12 1031.55,-6 1037.55,0 1043.55,0 1043.55,0 1275.9,0 1275.9,0 1281.9,0 1287.9,-6 1287.9,-12 1287.9,-12 1287.9,-25.08 1287.9,-25.08 1287.9,-31.08 1281.9,-37.08 1275.9,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="1159.72" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ordersService asks can() with the order</text>
-<text xml:space="preserve" text-anchor="middle" x="1159.72" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the ownership half, next lesson</text>
-</g>
-<g id="edge3" class="edge">
-<path fill="none" stroke="#1f2933" d="M999.9,-18.54C1007.3,-18.54 1014.68,-18.54 1021.98,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="1021.68,-21.34 1029.68,-18.54 1021.68,-15.74 1021.68,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M342.82,-79.73C338.17,-70.29 331.72,-60.13 323.3,-53.08 318.18,-48.79 312.48,-45.04 306.48,-41.76"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="307.9,-39.34 299.5,-38.25 305.39,-44.34 307.9,-39.34"/>
+<text xml:space="preserve" text-anchor="middle" x="404.72" y="-53.88" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> &#160;may Ada read Bayo&#39;s order?</text>
 </g>
 </g>
 </svg>

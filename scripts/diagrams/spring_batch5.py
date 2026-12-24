@@ -10,8 +10,8 @@ anything is drawn, so a picture cannot disagree with its lesson.
 
 Authoring note (2026-12-14): no Maven and no Spring jars were available locally and no network
 installs were made, so every Spring Security Crypto, JOSE, filter, interceptor and springdoc
-behaviour pictured here is this subject's chosen shape, not observed framework behaviour. Every
-such behaviour is on this batch's live-check entry, LIVE-RUNS-TODO 154.
+behaviour pictured here was this subject's chosen shape. Update 2026-12-24: lessons 027-031 have been run
+on Boot 4.2.1 (backend/frameworks/spring-boot/labs/java), and the 028-031 pictures redrawn to match.
 """
 import datetime
 import hashlib
@@ -156,16 +156,17 @@ def token_times():
 
 def token_refresh():
     token_times()
-    graph('token-refresh', 'Access and refresh tokens: login gives a 15-minute signed access token '
-          '(expiresIn 900 seconds) and a 30-day refresh token stored only as its SHA-256 hash; every '
-          'request sends the access token; refreshing marks the old refresh token used in one guarded '
-          'statement and returns a new pair; replaying an old refresh token revokes every refresh '
-          'token for that user and answers 401 refresh-token-reused', f'''
-      login [label="login: access token (900 s) + refresh token (30 d)\\nonly the refresh hash is stored"];
-      use [label="every request: Authorization Bearer access token\\nverified, then the user row re-read"];
-      ref [label="refresh: mark old token used (one row)\\nnew access + new refresh token"];
-      reuse [label="replay of an old refresh token\\nrevoke all for the user, 401 refresh-token-reused", fillcolor="#fee2e2"];
-      login -> use -> ref -> reuse;''')
+    ok, bad = FILL['ok'], '#fee2e2'
+    graph('token-refresh', 'The life of a refresh token: login gives an access token for 15 minutes and refresh token 1; '
+          'the first use marks it used and gives a new pair; a second use means two people have it, so every refresh token '
+          'of that user is cancelled and the answer is 401 refresh-token-reused', f'''
+      login [label="Ada logs in"];
+      one [label="access token (15 minutes)\\nrefresh token 1 (30 days)", fillcolor="{ok}"];
+      two [label="new access token\\nrefresh token 2", fillcolor="{ok}"];
+      alarm [label="Two people have token 1!\\nAll of Ada's refresh tokens are cancelled\\n401 refresh-token-reused", fillcolor="{bad}"];
+      login -> one;
+      one -> two [label="  token 1 is sent:\\l  mark it used\\l"];
+      two -> alarm [label="  token 1 is sent again\\l"];''', rankdir='TB')
 
 
 # ---------------------------------------------------------------- 029 current user + audit
@@ -174,19 +175,19 @@ def current_user():
     login_029, _, _, _ = gated_sets()
     assert inventory('auth') == 35
     assert len(login_029) == 2             # GET /auth/me and POST /orders at this stage
-    graph('current-user', 'Finding the current user and proving no route forgot: the authenticate '
-          'filter verifies a Bearer token when one is sent, attaches the AuthUser (role re-read from '
-          'the database) as a request attribute, and stashes a bad-token marker; the gate interceptor '
-          'reads the handler annotation and throws into the advice (401 login-required or invalid-token '
-          'with WWW-Authenticate); a handler argument resolver supplies the typed AuthUser; and the '
-          'audit test enumerates the startup route inventory (35 operations: 30 + 5 auth) and fails '
-          'when an expected gated handler lacks its annotation', f'''
-      flt [label="AuthenticateFilter (every request)\\nno header = anonymous; bad token = marker stashed"];
-      gate [label="GateInterceptor reads @RequiresLogin\\nabsent user = 401 login-required (advice door)"];
-      res [label="handler parameter AuthUser\\nresolved from the request attribute"];
-      aud [label="route audit test over the handler inventory\\n35 operations; expected gated set must match"];
-      flt -> gate -> res;
-      aud -> gate;''')
+    ok, bad = FILL['ok'], '#fee2e2'
+    graph('current-user', 'Three requests to a route that needs a login: the filter reads the token and writes down what it '
+          'found; the gate refuses a request with no token (401 login-required) or a bad one (401 invalid-token); only the '
+          'request with a good token reaches the route, which gets the user as a parameter', f'''
+      flt [label="The filter reads the token\\nand writes down what it found"];
+      gate [label="The gate decides\\n(this route needs a login)"];
+      r1 [label="401\\nlogin-required", fillcolor="{bad}"];
+      r2 [label="401\\ninvalid-token", fillcolor="{bad}"];
+      r3 [label="The route runs with\\nAuthUser currentUser", fillcolor="{ok}"];
+      flt -> gate [label="  nobody, a bad token, or\\l  Ada + her role from the database\\l"];
+      gate -> r1 [label="nobody "];
+      gate -> r2 [label=" bad token"];
+      gate -> r3 [label="   Ada"];''', rankdir='TB')
 
 
 # ---------------------------------------------------------------- 030 policy
@@ -230,16 +231,14 @@ def policy_model():
 
 def policy():
     policy_model()
-    graph('policy', 'One policy, seven actions, three roles: the table agreed with Mama becomes a '
-          'Java enum Action and an exhaustive switch expression can() (a missing case is a compile '
-          'error); the gate interceptor asks can() with the role alone before a menu write runs '
-          '(15 write mappings across the three menu mounts), and ordersService asks it again with the '
-          'loaded order inside the service in the next lesson', f'''
-      tbl [label="the table: 7 actions x customer / staff / admin\\nmenu:write staff+, change-role admin only"];
-      sw [label="enum Action + exhaustive switch can()\\nadding an action without a case will not compile"];
-      gate [label="@RequiresPermission(MENU_WRITE) on menu writes\\n15 mappings: 5 writes x 3 mounts", fillcolor="{FILL['ok']}"];
-      svc [label="ordersService asks can() with the order\\nthe ownership half, next lesson"];
-      tbl -> sw -> gate -> svc;''')
+    graph('policy', 'One policy, two callers: the gate asks with only the user before the route runs; the orders service '
+          'asks with the user and the owner of the order after loading it; both are answered by the same Policy class, '
+          'the table agreed with Mama', f'''
+      gate [label="The gate, before the route runs\\nknows only the user"];
+      svc [label="OrdersService, after loading the order\\nknows the user and the owner\\n(next lesson)", style="rounded,filled,dashed"];
+      pol [label="Policy\\nthe table we agreed with Mama", fillcolor="{FILL['ok']}"];
+      gate -> pol [label="may Tunde change the menu?  "];
+      svc -> pol [label="  may Ada read Bayo's order?"];''', rankdir='TB')
 
 
 # ---------------------------------------------------------------- 031 ownership
@@ -262,16 +261,19 @@ def refusal_model():
 
 def ownership():
     refusal_model()
-    graph('ownership', 'Choosing the refusal: not logged in is 401 login-required; logged in but the '
-          'thing is public and the action forbidden is 403 not-allowed (a customer deleting a dish, or '
-          'reading the kitchen summary); someone else\'s private order is 404 order-not-found, so its '
-          'existence is never confirmed; the owner and staff read at 200; and the admin role route '
-          'brings the document pin to 36 operations', f'''
-      anon [label="no login: 401 login-required\\nthe app sends the user to log in"];
-      pub [label="public thing, forbidden action: 403 not-allowed\\ndeleting a dish, the kitchen summary"];
-      priv [label="someone else's order: 404 order-not-found\\nas far as you are concerned it does not exist", fillcolor="#fee2e2"];
-      own [label="your own order, or staff reading any: 200", fillcolor="{FILL['ok']}"];
-      anon -> pub -> priv -> own;''')
+    ok, bad = FILL['ok'], '#fee2e2'
+    graph('ownership', 'Choosing the answer with three questions: do we know who you are (no: 401), may you know that this '
+          'exists (no: 404), may you do this to it (no: 403), and if all are yes, 200', f'''
+      q1 [label="1. Do we know who you are?"];
+      q2 [label="2. May you know\\nthat this thing exists?"];
+      q3 [label="3. May you do this to it?"];
+      a1 [label="401\\nplease log in", fillcolor="{bad}"];
+      a2 [label="404 no such order\\nAda asks for Bayo's order", fillcolor="{bad}"];
+      a3 [label="403 not allowed\\nAda deletes a dish", fillcolor="{bad}"];
+      yes [label="200\\nAda reads her own order", fillcolor="{ok}"];
+      {{ rank=same; q1; a1 }} {{ rank=same; q2; a2 }} {{ rank=same; q3; a3 }}
+      q1 -> a1 [label=" no "]; q2 -> a2 [label=" no "]; q3 -> a3 [label=" no "];
+      q1 -> q2 [label="  yes"]; q2 -> q3 [label="  yes"]; q3 -> yes [label="  yes"];''', rankdir='TB')
 
 
 if __name__ == '__main__':

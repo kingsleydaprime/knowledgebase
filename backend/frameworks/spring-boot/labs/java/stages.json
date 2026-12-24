@@ -291,5 +291,81 @@
       "src/main/resources/db/migration/V008__orders_belong_to_customers.sql",
       "src/test/java/com/mamaput/mamaput/auth/PasswordConfigTest.java"
     ]
+  },
+  "028": {
+    "base": "027",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/auth/AccessTokens.java",
+      "src/main/java/com/mamaput/mamaput/auth/AccessTokensConfig.java",
+      "src/main/java/com/mamaput/mamaput/auth/AuthService.java",
+      "src/main/java/com/mamaput/mamaput/auth/AuthUser.java",
+      "src/main/java/com/mamaput/mamaput/auth/EmailTakenException.java",
+      "src/main/java/com/mamaput/mamaput/auth/InMemoryRefreshTokensRepository.java",
+      "src/main/java/com/mamaput/mamaput/auth/InMemoryUsersRepository.java",
+      "src/main/java/com/mamaput/mamaput/auth/InvalidRefreshTokenException.java",
+      "src/main/java/com/mamaput/mamaput/auth/InvalidTokenException.java",
+      "src/main/java/com/mamaput/mamaput/auth/LimitedPasswordEncoder.java",
+      "src/main/java/com/mamaput/mamaput/auth/LoginBusyException.java",
+      "src/main/java/com/mamaput/mamaput/auth/LoginRequest.java",
+      "src/main/java/com/mamaput/mamaput/auth/PgRefreshTokensRepository.java",
+      "src/main/java/com/mamaput/mamaput/auth/PgUsersRepository.java",
+      "src/main/java/com/mamaput/mamaput/auth/RefreshRequest.java",
+      "src/main/java/com/mamaput/mamaput/auth/RefreshToken.java",
+      "src/main/java/com/mamaput/mamaput/auth/RefreshTokens.java",
+      "src/main/java/com/mamaput/mamaput/auth/RefreshTokensRepository.java",
+      "src/main/java/com/mamaput/mamaput/auth/SignupRequest.java",
+      "src/main/java/com/mamaput/mamaput/auth/TokenPair.java",
+      "src/main/java/com/mamaput/mamaput/auth/UsersRepository.java",
+      "src/main/java/com/mamaput/mamaput/auth/WrongEmailOrPasswordException.java",
+      "src/test/java/com/mamaput/mamaput/auth/AccessTokensTest.java",
+      "src/test/java/com/mamaput/mamaput/auth/AuthServiceTest.java",
+      "src/test/java/com/mamaput/mamaput/auth/LimitedPasswordEncoderTest.java",
+      "src/test/resources/config/application.properties"
+    ]
+  },
+  "029": {
+    "base": "028",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/auth/AuthController.java",
+      "src/main/java/com/mamaput/mamaput/auth/AuthenticateFilter.java",
+      "src/main/java/com/mamaput/mamaput/auth/BadAuthorizationHeaderException.java",
+      "src/main/java/com/mamaput/mamaput/auth/CurrentUserArgumentResolver.java",
+      "src/main/java/com/mamaput/mamaput/auth/GateInterceptor.java",
+      "src/main/java/com/mamaput/mamaput/auth/LoginRequiredException.java",
+      "src/main/java/com/mamaput/mamaput/auth/MeView.java",
+      "src/main/java/com/mamaput/mamaput/auth/RequiresLogin.java",
+      "src/main/java/com/mamaput/mamaput/orders/Order.java",
+      "src/main/java/com/mamaput/mamaput/shared/OpenApiConfig.java",
+      "src/main/java/com/mamaput/mamaput/shared/WebConfig.java",
+      "src/test/java/com/mamaput/mamaput/RouteAuditTest.java"
+    ]
+  },
+  "030": {
+    "base": "029",
+    "remove": [
+      "src/main/java/com/mamaput/mamaput/shared/KitchenOnlyInterceptor.java"
+    ],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/auth/Action.java",
+      "src/main/java/com/mamaput/mamaput/auth/GateInterceptor.java",
+      "src/main/java/com/mamaput/mamaput/auth/NotAllowedException.java",
+      "src/main/java/com/mamaput/mamaput/auth/Policy.java",
+      "src/main/java/com/mamaput/mamaput/auth/RequiresPermission.java",
+      "src/test/java/com/mamaput/mamaput/auth/PolicyTest.java"
+    ]
+  },
+  "031": {
+    "base": "030",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/admin/AdminController.java",
+      "src/main/java/com/mamaput/mamaput/admin/AdminService.java",
+      "src/main/java/com/mamaput/mamaput/admin/CannotDemoteSelfException.java",
+      "src/main/java/com/mamaput/mamaput/admin/RoleChange.java",
+      "src/main/java/com/mamaput/mamaput/admin/UserNotFoundException.java",
+      "src/test/java/com/mamaput/mamaput/orders/OrderOwnershipTest.java"
+    ]
   }
 }

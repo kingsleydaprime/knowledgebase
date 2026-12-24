@@ -20,6 +20,8 @@ import base64
 import concurrent.futures as cf
 import contextlib
 import glob
+import hashlib
+import hmac
 import json
 import os
 import pathlib
@@ -43,6 +45,7 @@ SEED = "stages/012/seed.sql"
 KEY = {"X-Staff-Key": "jollof123"}
 PROFILES = {"015a": "jpa", "015b": "jpa", "015c": "jooq", "015d": "jooq"}  # every other stage uses postgres
 PROBLEM = "application/problem+json"
+JWT_SECRET = "only-for-these-checks-0123456789-0123456789"
 SUNSET = "2099-06-01T00:00:00Z"  # instead of the lesson's 2027 date, so these checks still pass after it
 
 
@@ -142,12 +145,129 @@ def send(port: int, method: str, path: str, body=None, headers=None):
         return answer.code, answer.read().decode(), answer.headers
 
 
-def requests_for(stage: str, ok, race, sql, together, get, same, plan) -> None:
+def bearer(token: str) -> dict:
+    return {"Authorization": f"Bearer {token}"}
+
+
+def make_token(alg="HS256", **changes) -> str:
+    """An access token for user 1, signed with the app's own secret, with some claims changed."""
+    claims = {"iss": "mama-put-api", "aud": "mama-put-app", "sub": "1", "role": "customer",
+              "exp": int(time.time()) + 900} | changes
+    encode = lambda raw: base64.urlsafe_b64encode(raw).decode().rstrip("=")
+    signed = ".".join(encode(json.dumps(part).encode()) for part in ({"alg": alg}, claims))
+    seal = hmac.new(JWT_SECRET.encode(), signed.encode(), hashlib.sha256).digest() if alg == "HS256" else b""
+    return f"{signed}.{encode(seal)}"
+
+
+def sign_up(ok, email: str, **more) -> dict:
+    body = {"email": email, "name": "Ada", "password": "jollof-is-life"} | more
+    return json.loads(ok("POST", "/auth/signup", 201, '"expiresIn":900', b=body))["data"]
+
+
+def account_requests(ok, sql, together, same) -> None:
+    refused = {"WWW-Authenticate": 'Bearer realm="mama-put"'}
+    pair = sign_up(ok, " Ada@Example.com ", role="admin")
+    ada = bearer(pair["accessToken"])
+    same("my account", json.loads(ok("GET", "/auth/me", 200, h=ada))["data"],
+         {"id": 1, "email": "ada@example.com", "name": "Ada", "role": "customer"})
+    sql("SELECT left(password_hash, 39) FROM users WHERE id = 1", "{argon2}$argon2id$v=19$m=65536,t=3,p=4$")
+    again = {"email": "ADA@example.com", "name": "Ada", "password": "jollof-is-life"}
+    ok("POST", "/auth/signup", 409, "email-taken", b=again)
+    for bad in ({"password": "short"}, {"password": "a" * 129}, {"email": "ada"}, {"name": " "}):
+        ok("POST", "/auth/signup", 400, "invalid-request", next(iter(bad)), b=again | {"email": "new@example.com"} | bad)
+    twins = together(*[("POST", "/auth/signup", again | {"email": "twin@example.com"})] * 2)
+    same("two sign-ups with one email", sorted(twins), [201, 409])
+
+    ok("GET", "/auth/me", 401, "login-required", hd=refused, ct=PROBLEM)
+    ok("GET", "/auth/me", 401, "bad-authorization-header", h={"Authorization": "Basic YWRh"}, hd=refused)
+    ok("GET", "/auth/me", 200, h=bearer(make_token()))
+    ok("GET", "/auth/me", 200, h=bearer(make_token(exp=int(time.time()) - 20)))   # one minute of grace for slow clocks
+    changed = {"exp": int(time.time()) - 90}, {"iss": "okada"}, {"aud": "okada-app"}, {"sub": "ada"}, {"sub": "999"}, {"role": "boss"}, {"alg": "none"}
+    for bad in changed:
+        ok("GET", "/auth/me", 401, "invalid-token", h=bearer(make_token(**bad)), hd=refused)
+    ok("GET", "/menu", 401, "invalid-token", h=bearer("jollof"))
+    ok("POST", "/orders", 401, "login-required", b={"dishId": 1, "quantity": 1}, hd=refused)
+
+    for email, password in (("ada@example.com", "wrong-password"), ("nobody@example.com", "jollof-is-life")):
+        ok("POST", "/auth/login", 401, "wrong-email-or-password", "The email or password is wrong.",
+           b={"email": email, "password": password})
+    sql("CREATE EXTENSION pgcrypto; UPDATE users SET password_hash = '{bcrypt}' || crypt('jollof-is-life', gen_salt('bf'))"
+        " WHERE id = 1", "")
+    login = "POST", "/auth/login", {"email": "ada@example.com", "password": "jollof-is-life"}
+    ok("POST", "/auth/login", 200, "accessToken", b=login[2])
+    sql("SELECT left(password_hash, 8) FROM users WHERE id = 1", "{argon2}")
+    # On a busy computer some of them may be told to try again. None may crash (the app has 256 MB).
+    answers = together(*[login] * 20)
+    same("answers to twenty logins at once", set(answers) - {200, 503}, set())
+    same("most of them got in", answers.count(200) >= 5, True)
+
+    first = {"refreshToken": pair["refreshToken"]}
+    second = {"refreshToken": json.loads(ok("POST", "/auth/refresh", 200, b=first))["data"]["refreshToken"]}
+    same("one refresh token sent five times at once",
+         sorted(together(*[("POST", "/auth/refresh", second)] * 5)), [200, 401, 401, 401, 401])
+    ok("POST", "/auth/refresh", 401, "invalid-refresh-token", b=first)   # that raised the alarm, which ended this one too
+    third = {"refreshToken": json.loads(ok("POST", "/auth/login", 200, b=login[2]))["data"]["refreshToken"]}
+    fourth = {"refreshToken": json.loads(ok("POST", "/auth/refresh", 200, b=third))["data"]["refreshToken"]}
+    ok("POST", "/auth/refresh", 401, "refresh-token-reused", b=third)
+    ok("POST", "/auth/refresh", 401, "invalid-refresh-token", b=fourth)
+    out = {"refreshToken": json.loads(ok("POST", "/auth/login", 200, b=login[2]))["data"]["refreshToken"]}
+    ok("POST", "/auth/logout", 204, b=out)
+    ok("POST", "/auth/refresh", 401, "invalid-refresh-token", b=out)
+    sql("SELECT count(*) FROM refresh_tokens WHERE length(token_hash) <> 64", "0")
+    sql("UPDATE users SET role = 'staff' WHERE id = 1", "")
+    ok("GET", "/auth/me", 200, '"role":"staff"', h=ada)   # the same token, with the role from the database
+    sql("UPDATE users SET role = 'customer' WHERE id = 1", "")
+
+
+def ownership_requests(ok, sql, same) -> None:
+    ada, tunde, mama, bayo = (bearer(make_token(sub=n)) for n in ("1", "100", "101", "102"))
+    data = lambda path, who: json.loads(ok("GET", path, 200, h=who))["data"]
+    sql("INSERT INTO orders (dish_id, quantity, total_naira) VALUES (1, 1, 1500)", "")   # nobody's: from before the accounts
+    ok("POST", "/orders", 201, '"customerId":102', b={"dishId": 1, "quantity": 2}, h=bayo)   # order 3
+    ok("GET", "/orders/1", 401, "login-required")
+    for path, who, status in (("/orders/1", ada, 200), ("/orders/3", ada, 404), ("/orders/2", ada, 404),
+                              ("/orders/3", bayo, 200), ("/orders/2", tunde, 200), ("/orders/3", mama, 200)):
+        ok("GET", path, status, "order-not-found" if status == 404 else '"totalNaira"', h=who)
+    lists = [[order["id"] for order in data("/orders?limit=100", who)] for who in (ada, bayo, tunde, mama)]
+    same("whose orders each one sees", lists, [[1], [3], [1, 2, 3], [1, 2, 3]])
+    ok("GET", "/orders", 401, "login-required")
+    ok("PATCH", "/orders/3", 404, "order-not-found", b={"quantity": 9}, h=ada)
+    ok("PATCH", "/orders/3", 200, '"quantity":3', '"customerId":102', b={"quantity": 3}, h=bayo)
+    ok("PATCH", "/orders/3", 401, b={"quantity": 9})
+    for method, path, body in (("GET", "/orders/summary", None), ("PATCH", "/orders/1/status", {"status": "ready"})):
+        ok(method, path, 401, "login-required", b=body)
+        ok(method, path, 403, "not-allowed", b=body, h=ada)
+        ok(method, path, 200, b=body, h=tunde)
+
+    # Only the kitchen sees how many plates are left.
+    for path in ("/menu/1", "/v1/menu/1", "/v2/menu/1"):
+        same("fields for each reader", ["portionsLeft" in data(path, who) for who in (None, ada, tunde)], [False, False, True])
+    for path in ("/menu", "/v1/menu", "/v2/menu", "/menu/specials", "/v1/menu/specials", "/v2/menu/specials"):
+        same("lists for each reader", [any("portionsLeft" in d for d in data(path, who)) for who in (None, ada, tunde)], [False, False, True])
+    same("asking for the field by name", data("/v2/menu?fields=portionsLeft&q=jollof", ada), [{"id": 1}])
+
+    role = "/admin/users/102/role"
+    ok("PATCH", role, 401, b={"role": "staff"})
+    for who in (ada, tunde):
+        ok("PATCH", role, 403, "not-allowed", b={"role": "staff"}, h=who)
+    ok("PATCH", role, 400, "role must be customer, staff or admin", b={"role": "boss"}, h=mama)
+    ok("PATCH", role, 400, "invalid-request", b={}, h=mama)
+    sql("INSERT INTO refresh_tokens (user_id, token_hash, expires_at) VALUES (102, 'x', now() + interval '1 day')", "")
+    ok("PATCH", role, 200, '{"data":{"id":102,"email":"bayo@example.com","role":"staff"}}', b={"role": "staff"}, h=mama)
+    sql("SELECT count(*) FROM refresh_tokens WHERE user_id = 102 AND revoked_at IS NULL", "0")
+    ok("GET", "/orders/summary", 200, h=bayo)   # the token he already had
+    ok("PATCH", role, 200, b={"role": "customer"}, h=mama)
+    ok("GET", "/orders/summary", 403, h=bayo)
+    ok("PATCH", "/admin/users/101/role", 422, "cannot-demote-self", b={"role": "staff"}, h=mama)
+    ok("PATCH", "/admin/users/999/role", 404, "user-not-found", b={"role": "staff"}, h=mama)
+
+
+def requests_for(stage: str, ok, race, sql, together, get, same, plan, port) -> None:
     """ok(method, path, status, *texts the answer must contain, b=body, h=headers to send, ct=content type,
     hd=headers the answer must have).
 
     together(*(method, path, body)) sends all of them at the same moment, with the staff key, and returns the statuses.
-    get(path) returns the answer's JSON. same(what, got, wanted) reports a difference.
+    ok returns the answer's text. get(path) returns the answer's JSON. same(what, got, wanted) reports a difference.
     plan(query, *has, no=text) runs EXPLAIN ANALYZE and looks at the plan.
     """
     if stage == "002":
@@ -404,7 +524,7 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan) -> None:
         ok("POST", "/orders", 422, "kitchen-full", b={"dishId": 1, "quantity": 1})
     elif stage == "022":
         ok("GET", "/menu/1", 200, '"priceNaira":1500')
-    elif stage in ("023", "024", "025", "027"):
+    elif stage in ("023", "024", "025", "027", "028", "029", "030", "031"):
         v1, v2 = '"priceNaira":1500', '"price":{"amount":150000,"currency":"NGN"}'
         old = {"Deprecation": "@1796083200", "Sunset": "Mon, 01 Jun 2099 00:00:00 GMT",
                "Link": '<https://mamaput.ng/docs/moving-to-v2>; rel="deprecation"'}
@@ -417,26 +537,44 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan) -> None:
         ok("GET", "/menu/1", 400, "unsupported-version", "Use one of: 1, 2.", h={"Api-Version": "3"}, ct=PROBLEM)
         new1 = {"name": "Ofada", "priceNaira": 2000, "portionsLeft": 5}
         new2 = {"name": "Suya", "price": {"amount": 90000, "currency": "NGN"}, "portionsLeft": 5}
+        staff, stranger = KEY, "kitchen-only"
+        if stage >= "030":  # both tokens say "customer": the role must come from the database
+            sql("INSERT INTO users (id, email, name, password_hash, role) OVERRIDING SYSTEM VALUE VALUES "
+                "(100, 'tunde@example.com', 'Tunde', 'x', 'staff'), (101, 'mama@example.com', 'Mama', 'x', 'admin'), "
+                "(102, 'bayo@example.com', 'Bayo', 'x', 'customer')", "")
+            staff, stranger = bearer(make_token(sub="100")), "login-required"
         for path, body in (("/menu", new1), ("/v1/menu", new1), ("/v2/menu", new2)):
-            ok("POST", path, 401, "kitchen-only", b=body)
-            together(("POST", path, body))
+            ok("POST", path, 401, stranger, b=body)
+            together(("POST", path, body), h=staff)
             made = get(f"{path}?q={body['name']}")["data"][0]["id"]
             ok("GET", f"{path}/{made}", 200, body["name"])
             ok("GET", f"{path}?limit=101", 400, "invalid-request", '"path":"limit"')
             ok("GET", f"{path}?fields=name&q=jollof", 200, '"data":[{"id":1,"name":"Jollof rice"}]')
             ok("GET", f"{path}/specials", 200, '"meta":{"count":')
-            ok("POST", f"{path}/1/restock", 200, '"portionsLeft"', b={"add": 1}, h=KEY)
-            ok("POST", f"{path}/restock", 200, '"count":1', b={"items": [{"dishId": 1, "add": 1}]}, h=KEY)
-            ok("PATCH", f"{path}/{made}", 200, "Asun", b={"name": "Asun"}, h=KEY)
+            ok("POST", f"{path}/1/restock", 200, '"portionsLeft"', b={"add": 1}, h=staff)
+            ok("POST", f"{path}/restock", 200, '"count":1', b={"items": [{"dishId": 1, "add": 1}]}, h=staff)
+            ok("PATCH", f"{path}/{made}", 200, "Asun", b={"name": "Asun"}, h=staff)
             ok("DELETE", f"{path}/{made}", 401)
-            ok("DELETE", f"{path}/{made}", 204, h=KEY)
+            if stage >= "030":
+                same("answers to a customer and to the old staff key", [
+                    [send(port, method, f"{path}{rest}", change, who)[0] for method, rest, change in (
+                        ("POST", "", body), ("POST", "/restock", {"items": [{"dishId": 1, "add": 1}]}),
+                        ("POST", "/1/restock", {"add": 1}), ("PATCH", "/1", {"name": "Air"}), ("DELETE", "/1", None))]
+                    for who in (bearer(make_token(sub="102")), KEY)], [[403] * 5, [401] * 5])
+                ok("DELETE", f"{path}/{made}", 403, "not-allowed", h=bearer(make_token(sub="102")), ct=PROBLEM)
+            ok("DELETE", f"{path}/{made}", 204, h=staff)
         for bad in ({"amount": 90050, "currency": "NGN"}, {"amount": 90000, "currency": "USD"}, {"amount": 90000}, None):
-            ok("POST", "/v2/menu", 400, "invalid-request", b=new2 | {"price": bad}, h=KEY)
-        ok("POST", "/orders", 201, b={"dishId": 1, "quantity": 1}, hd={"Location": "/orders/1"})
+            ok("POST", "/v2/menu", 400, "invalid-request", b=new2 | {"price": bad}, h=staff)
+        if stage >= "029":
+            account_requests(ok, sql, together, same)
+        me = bearer(make_token()) if stage >= "029" else None
+        ok("POST", "/orders", 201, b={"dishId": 1, "quantity": 1}, h=me, hd={"Location": "/orders/1"})
+        if stage >= "029":
+            sql("SELECT customer_id FROM orders", "1")
         if stage != "023":
             document = get("/v3/api-docs")
             operations = [(p, m) for p, ms in document["paths"].items() for m in ms]
-            same("operations in the document", len(operations), 30)
+            same("operations in the document", len(operations), 36 if stage >= "031" else 35 if stage >= "029" else 30)
             schemas = document["components"]["schemas"]
             same("v2 price", schemas["DishV2View"]["properties"]["price"], {"$ref": "#/components/schemas/Money"})
             same("amount", schemas["Money"]["properties"]["amount"], {
@@ -445,7 +583,13 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan) -> None:
             ok("GET", "/swagger-ui.html", 200, "Swagger UI")
         if stage >= "025":
             same("deprecated", {p.split("/")[1] for p, m in operations if document["paths"][p][m].get("deprecated")}, {"menu", "v1"})
-            same("staff key", document["components"]["securitySchemes"]["staffKey"]["name"], "X-Staff-Key")
+            same("locks", sorted(document["components"]["securitySchemes"]),
+                 [*["bearerAuth"] * (stage >= "029"), *["staffKey"] * (stage < "030")])
+        if stage >= "029":
+            same("the user is not a parameter", "currentUser" in json.dumps(document), False)
+            locked = {p for p, m in operations if "security" in document["paths"][p][m]}
+            same("routes with a lock in the docs", len(locked), {"029": 2, "030": 14, "031": 18}[stage])
+            same("login on orders", document["paths"]["/orders"]["post"]["security"], [{"bearerAuth": []}])
         if stage == "027":
             refused = "DO $$ BEGIN {}; RAISE 'it was let in'; EXCEPTION WHEN {} THEN NULL; END $$"
             add = "INSERT INTO users (email, name, password_hash{}) VALUES ('{}', 'Ada', 'x'{})"
@@ -459,6 +603,8 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan) -> None:
             sql("UPDATE orders SET customer_id = 1", "")
             sql(refused.format("DELETE FROM users", "foreign_key_violation"), "")
             sql("UPDATE orders SET customer_id = NULL; DELETE FROM users; SELECT count(*) FROM refresh_tokens", "0")
+        if stage >= "031":
+            ownership_requests(ok, sql, same)
     elif stage != "001":
         raise SystemExit(f"no requests written for stage {stage}: add them to requests_for()")
 
@@ -469,8 +615,10 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
     assemble(stage, project)
     env = {k: v for k, v in os.environ.items() if not k.startswith(("SPRING_", "POSTGRES_", "DATABASE_"))}
     # Short-lived programs: skip the slow, thorough compiling Java does for servers that run for days.
-    env["MAMAPUT_V1_SUNSET"] = SUNSET
-    env["JAVA_TOOL_OPTIONS"] = "-XX:TieredStopAtLevel=1 -XX:+UseSerialGC"
+    env["MAMAPUT_V1_SUNSET"], env["JWT_SECRET"] = SUNSET, JWT_SECRET
+    env["JAVA_TOOL_OPTIONS"] = "-XX:+UseSerialGC"
+    if stage < "027":  # from 027 on, that thorough compiling is what makes password hashing quick
+        env["JAVA_TOOL_OPTIONS"] += " -XX:TieredStopAtLevel=1"
     if database:
         for db in (f"test_{name}", f"run_{name}"):
             psql(pg, "postgres", "-c", f"CREATE DATABASE {db}")
@@ -512,6 +660,7 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
         missing += [f"{k}: {v}" for k, v in (hd or {}).items() if ", ".join(headers.get_all(k) or []) != v]
         if status != want or missing or (ct and kind != ct):
             problems.append(f"{stage}: {method} {path} gave {status} {kind} {text[:200]} (wanted {want} {missing})")
+        return text
 
     def sql(query, want):
         nonlocal count
@@ -530,9 +679,9 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
         if got != [201] * portions + [422] * (orders - portions):
             problems.append(f"{stage}: {orders} orders for {portions} portions gave {got}")
 
-    def together(*calls):
+    def together(*calls, h=KEY):
         with cf.ThreadPoolExecutor(len(calls)) as pool:
-            return [job.result()[0] for job in [pool.submit(send, port, *call, KEY) for call in calls]]
+            return [job.result()[0] for job in [pool.submit(send, port, *call, h) for call in calls]]
 
     def get(path):
         return json.loads(send(port, "GET", path)[1])
@@ -559,7 +708,7 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
             time.sleep(0.2)
         if database:
             psql(pg, f"run_{name}", "-f", str(HERE / SEED))
-        requests_for(stage, ok, race, sql, together, get, same, plan)
+        requests_for(stage, ok, race, sql, together, get, same, plan, port)
     except Exception as error:  # one broken stage must not hide the others
         problems.append(f"{stage}: {type(error).__name__}: {error} {getattr(error, 'stderr', '') or ''}")
     finally:

@@ -1,0 +1,41 @@
+package com.mamaput.mamaput.auth;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.stereotype.Component;
+import org.springframework.web.method.HandlerMethod;
+import org.springframework.web.servlet.HandlerInterceptor;
+
+@Component
+public class GateInterceptor implements HandlerInterceptor {
+
+    private final Policy policy;
+
+    public GateInterceptor(Policy policy) {
+        this.policy = policy;
+    }
+
+    @Override
+    public boolean preHandle(HttpServletRequest request,
+                             HttpServletResponse response,
+                             Object handler) {
+        if (!(handler instanceof HandlerMethod method)) {
+            return true;
+        }
+        Object failure = request.getAttribute(AuthenticateFilter.AUTH_FAILURE);
+        if (failure != null) {
+            throw failure.equals("bad-authorization-header")
+                    ? new BadAuthorizationHeaderException()
+                    : new InvalidTokenException();
+        }
+        AuthUser currentUser = (AuthUser) request.getAttribute(AuthenticateFilter.CURRENT_USER);
+        RequiresPermission permission = method.getMethodAnnotation(RequiresPermission.class);
+        if (currentUser == null && (permission != null || method.hasMethodAnnotation(RequiresLogin.class))) {
+            throw new LoginRequiredException();
+        }
+        if (permission != null && !policy.can(currentUser, permission.value())) {
+            throw new NotAllowedException();
+        }
+        return true;
+    }
+}

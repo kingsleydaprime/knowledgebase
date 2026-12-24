@@ -9,69 +9,77 @@ id: 795b7acd-702b-45f9-aa2a-f3406048e350
 ## Before you start
 <!-- bite: 96d69cd7-a204-4b89-b945-323ec84ae18a -->
 
-You should have accounts, access tokens, `AuthUser` parameters and the gate interceptor from [[backend/frameworks/spring-boot/04-who-can-do-what/029-authentication-3|Authentication 3]], including its Practice task that promoted a user to `"staff"` in the database.
+You should have accounts, access tokens and the gate from [[backend/frameworks/spring-boot/04-who-can-do-what/029-authentication-3|Authentication 3]].
 
 After this lesson you will be able to:
 
-1. Describe who may do what as a small set of roles and permissions, written in one place.
-2. Turn that table into a typed policy whose gaps the compiler catches — Java's exhaustive switch doing the job other subjects' `Record` types and runtime tests do.
-3. Check "may this person call this route at all?" with a permission annotation, and retire the shared staff key for good.
+1. Write down who may do what, in one place, so that Mama herself could check it.
+2. Turn that table into code that doesn't compile while a rule is missing.
+3. Protect a route with one line, and throw away the shared staff key.
 
 ## What authorization is
 <!-- bite: af0090e6-a1cd-48a3-b960-3e46ed105434 -->
 
-We know who's calling now. But knowing it's Ada doesn't say what Ada may do. So where do the rules about who may do what live, and how does a route check them? Authentication asked "who are you?"; authorization asks "and are *you* allowed to do *this*?". In a shared document, it's the difference between "you're logged in to Google" and "you can view this doc but not edit it".
+Think of a shared document. Logging in tells Google who you are. Whether you may *edit* the document, or only read it, is a second question. Authentication answers the first one: "who are you?" Authorization answers the second: "may you do this?"
 
-This is part 1 of 2. Here we write the policy and check it at the door of each route. Part 2 checks the particular order, inside the service, and chooses the right refusal.
+So where do these rules live? If every route has its own `if`, soon nobody knows all the rules, and one route forgets. We'll write them once, and let every route ask.
+
+This is part 1 of 2. Here we check at the door: may this person use this route at all? Part 2 looks at the thing itself: is this *their* order?
 
 ## Where we stopped
 <!-- bite: 6c7d9ceb-0182-499e-9d39-efa22322f475 -->
 
-Authentication 3 ended with two holes:
+Two holes are open:
 
-1. **Ada can read Bayo's order.** She's logged in, so `GET /orders/7` works for her, even though order 7 is Bayo's. (Part 2's hole.)
-2. **Every staff member can do everything.** The cook who started yesterday can delete the whole menu, or (once we add it) make himself an admin.
+1. **One key for the whole kitchen.** Whoever knows `jollof123` can change the menu, and we can't tell who did it. When a cook leaves, the key goes with them.
+2. **Everybody can read Bayo's order.** `GET /orders/7` answers anybody who asks. Changing the number in an address until you see other people's things is so common that it has a name: **broken object level authorization**. It is number one on the list of API security risks kept by OWASP, the Open Web Application Security Project.
 
-The first hole has a famous name. When an API checks that you're logged in, but not that the *thing* you asked for is yours, attackers just change the id in the URL and walk through everyone's data. It's called **broken object level authorization**, and it's the number one risk on OWASP's (Open Web Application Security Project's) list of API security risks. Real companies have leaked millions of records this way, by counting `/orders/1`, `/orders/2`, `/orders/3`.
+This lesson closes the first hole, and part 2 closes the second.
 
 ## Think of it like this
 <!-- bite: dc3e2c84-365b-4e8f-b159-a56fd7126e9d -->
 
-At Mama Put, everyone who comes in has a wristband now (Authentication 1–3). But wristbands have colours:
+The wristbands get colours:
 
-1. **Green** for customers. You can order food and ask about **your own** order.
-2. **Blue** for kitchen staff. You can see every order, mark them ready, and change the menu.
-3. **Gold** for Mama herself. Everything, including giving people blue wristbands.
+1. **Green** for customers. You can order, and ask about **your own** order.
+2. **Blue** for kitchen staff. You see every order, mark them ready, and change the menu.
+3. **Gold** for Mama. She can do everything, including giving somebody a blue band.
 
-When Ada (green) asks "where's order 7?", the helper doesn't just check she has *a* wristband. She checks the colour, and then checks that order 7 is Ada's. If it's Bayo's, she says "I don't know any order 7", so Ada doesn't even learn it exists.
+At the kitchen door, the helper only looks at the colour. That's this lesson. When Ada asks about order 7, the colour isn't enough: the helper has to look at the order too. That's the next one.
 
-**Where the picture stops working.** A helper might forget to check once, on a busy day. In code we make forgetting hard, by building the check into the only way to reach the data — and by making the policy itself impossible to leave half-written (Step 1).
+**Where the picture stops working.** On a busy day, a helper forgets to look. Code doesn't get tired, but the person writing it does, so we want the compiler and the tests to do the remembering.
 
 ## Terms used in authorization
 <!-- bite: 5bad8600-b8dc-481a-89c9-4104d7606fb8 -->
 
-1. **Role**: This is a named group of permissions, like `customer`, `staff` or `admin`. Each user has one.
-2. **Permission**: This is also called an **action**. It's one thing someone may do, written like `order:read` or `menu:write`.
-3. **Role-based access control**: This is also called **RBAC**. It means deciding permissions by role: "staff may write the menu".
-4. **Policy**: This is the written-down set of rules: who may do what, under which conditions. Ours is one file.
-5. **Default deny**: This is the rule that anything not explicitly allowed is refused.
+1. **Role**: This is a named group of people with the same rights: `customer`, `staff` or `admin`. Each user has one.
+2. **Permission**: This is also called an **action**. It's one thing somebody may do, like `menu:write`.
+3. **Role-based access control**: This is also called **RBAC**. It means the role decides: "staff may change the menu".
+4. **Policy**: This is the whole set of rules, written down.
+5. **Default deny**: This means that whatever isn't clearly allowed is refused.
 
-## Step 1: write the policy down, in one place
+## Step 1: write the table
 <!-- bite: 832ddd3c-0698-48b8-afd1-7081fa032490 -->
 
-Before code, write the table. This is the conversation to have with Mama, not with the compiler:
+Before any code, sit down with Mama and fill in a table:
 
 | Action | customer | staff | admin |
 |---|---|---|---|
-| read the menu | yes (even logged out) | yes | yes |
-| `menu:write` (add, change, remove dishes) | no | yes | yes |
+| read the menu | yes, even without a login | yes | yes |
+| `menu:write` add, change and remove dishes | no | yes | yes |
 | `order:place` | yes | yes | yes |
-| `order:read` one order | **only their own** | yes | yes |
-| `order:list` | **only their own** | all | all |
+| `order:read` open one order | **only their own** | yes | yes |
+| `order:list` list orders | yes, **their own** | yes | yes |
+| `order:list-all` list everybody's orders | no | yes | yes |
 | `order:update-status` | no | yes | yes |
 | `user:change-role` | no | no | yes |
 
-Then turn the table into code, exactly. The actions are an enum — its constants *are* the action vocabulary, each carrying its wire spelling (the same shape `Role` already uses):
+Anybody can read this and say "no, that's wrong". That's much harder with rules spread over ten files.
+
+## Step 1: turn the table into code
+<!-- bite: 67ecce8b-b40b-4f70-83d4-3b9cf56640c5 -->
+
+The actions become an enum, `auth/Action.java`:
 
 ```java
 package com.mamaput.mamaput.auth;
@@ -97,7 +105,7 @@ public enum Action {
 }
 ```
 
-And the rules, as one switch expression — the Java spelling of the siblings' policy tables. Read what the compiler does for us here, because it replaces two different mechanisms in two sibling subjects: Express's `Record<Action, Rule>` (a missing rule is a type error) and Flask's runtime `policy_gaps()` test (Python has no such type, so a test enumerates the gaps). A switch *expression* over an enum must cover every constant or it does not compile — add `REFUND("order:refund")` to `Action` and forget its case, and `./mvnw compile` refuses the project. Java gives this subject the compile-time gate for free; the audit test in Step 2 is still needed for the *route* layer, which no switch can see.
+and the rules become one `switch`, in `auth/Policy.java`:
 
 ```java
 package com.mamaput.mamaput.auth;
@@ -132,29 +140,75 @@ public class Policy {
 }
 ```
 
-Three things make this good:
+Three things to notice:
 
-1. **It's the table.** Mama could read the switch and check it against what she said. When she changes her mind, one case changes.
-2. **The switch expression cannot have gaps.** An unhandled action is a compile error, caught before anything runs — the exhaustive-switch equivalent of Express's `Record<Action, Rule>`, arrived at by Java's own rules rather than a checked mapping type.
-3. **`owns` is careful about `null`.** Orders placed before Authentication 3 have no `customerId`. No real user has an empty id today, so comparing would *probably* be fine. But a permission rule should never rest on "that can't happen". If the order has no owner, `owns` says no, out loud. (The owner travels as a plain `Long`, not the `Order` record: `auth/` asking about an order's owner need not depend on `orders/`'s whole shape — the service passes `order.customerId()`.)
+1. **It is the table.** When Mama changes her mind, one line changes.
+2. **It can't have holes.** Because we *return* the switch, Java insists on an answer for every action. We deleted the `USER_CHANGE_ROLE` line to see, and the build stopped: `the switch expression does not cover all possible input values`.
+3. **`owns` is careful about `null`.** Old orders have no owner. No owner means not yours, so the answer is no.
 
-Note the two `can` shapes already: the role-only half the route gate uses in this lesson, and the owner-aware half part 2's services will use. `ORDER_LIST` answers `true` here for any logged-in actor — scoping a customer's list to their own rows is the service's query job (part 2), not this switch's.
+There are two `can` methods. The short one is for the door, where we only know the person. The long one also takes the owner of the order, for part 2. If you ask the short one about `ORDER_READ`, a customer gets "no", because nobody told it whose order it is. When in doubt, refuse.
 
 ## Seeing the policy
 <!-- bite: 1d01f987-2b54-4da4-abd6-235d8f7651de -->
 
-One table, one file, asked from two places. This lesson builds the left path; part 2 builds the right one.
+One set of rules, and two places that ask. This lesson builds the left one.
 
-![One policy asked from two places: the table agreed with Mama becomes an Action enum and an exhaustive switch in Policy, the gate interceptor asks can() with the role alone before a menu write runs across its fifteen mappings, and ordersService will ask it again with the loaded order inside the service in the next lesson.](../../../images/sb5-policy.svg)
+![One policy with two callers. On the left, the gate asks with only the user, before the route runs, for example whether this person may change the menu. On the right, the orders service asks with the user and the owner of the order, after loading the order. Both get their answer from the same Policy class, which is the table agreed with Mama.](../../../images/sb5-policy.svg)
 
-## Step 2: route-level checks, as an annotation — and the staff key retired
-<!-- bite: 5d59c9b2-c474-4bdc-98ab-7d7479bc65f3 -->
+## Step 1: test the table
+<!-- bite: 9fa71621-05c5-4af6-9e67-defeff8bdd80 -->
 
-Some checks only need the role: "may this person write the menu at all?". Those fit the gate interceptor from Authentication 3, which gains a second annotation to read (`auth/RequiresPermission.java`, carrying the action as an enum value — not a string someone can mistype):
+Save this as `PolicyTest.java` in the `auth` test folder. It says the table once more, in a different way, so a slip in one of them shows:
 
 ```java
 package com.mamaput.mamaput.auth;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.util.EnumSet;
+import java.util.Set;
+import java.util.stream.Collectors;
+import org.junit.jupiter.api.Test;
+
+class PolicyTest {
+
+    private final Policy policy = new Policy();
+
+    /** Everything a role may do when it asks about nobody's order in particular. */
+    private Set<Action> allowed(Role role) {
+        return EnumSet.allOf(Action.class).stream()
+                .filter(action -> policy.can(new AuthUser(1, role), action))
+                .collect(Collectors.toSet());
+    }
+
+    @Test
+    void matchesTheTableWeAgreedWithMama() {
+        assertEquals(Set.of(Action.ORDER_PLACE, Action.ORDER_LIST), allowed(Role.CUSTOMER));
+        assertEquals(EnumSet.complementOf(EnumSet.of(Action.USER_CHANGE_ROLE)), allowed(Role.STAFF));
+        assertEquals(EnumSet.allOf(Action.class), allowed(Role.ADMIN));
+    }
+
+    @Test
+    void customersReadOnlyTheirOwnOrders() {
+        AuthUser ada = new AuthUser(1, Role.CUSTOMER);
+        assertTrue(policy.can(ada, Action.ORDER_READ, 1L));
+        assertFalse(policy.can(ada, Action.ORDER_READ, 2L));
+        assertFalse(policy.can(ada, Action.ORDER_READ, null));   // an old order that belongs to nobody
+    }
+}
+```
+
+## Step 2: check it at the gate
+<!-- bite: 5d59c9b2-c474-4bdc-98ab-7d7479bc65f3 -->
+
+`auth/RequiresPermission.java` is a second mark for route methods. This one also says *which* permission:
+
+```java
+package com.mamaput.mamaput.auth;
+
+import io.swagger.v3.oas.annotations.security.SecurityRequirement;
 import java.lang.annotation.ElementType;
 import java.lang.annotation.Retention;
 import java.lang.annotation.RetentionPolicy;
@@ -162,28 +216,61 @@ import java.lang.annotation.Target;
 
 @Target(ElementType.METHOD)
 @Retention(RetentionPolicy.RUNTIME)
+@SecurityRequirement(name = "bearerAuth")
 public @interface RequiresPermission {
     Action value();
 }
 ```
 
-The gate's new branch (the interceptor gains `Policy` by constructor injection; the login branch and the bad-token stash from Authentication 3 are unchanged):
+The value is an `Action`, not a text, so `"menu-write"` instead of `"menu:write"` can't happen.
+
+The gate learns to read it. `auth/GateInterceptor.java` is now:
 
 ```java
-        AuthUser currentUser =
-                (AuthUser) request.getAttribute(AuthenticateFilter.CURRENT_USER);
-        RequiresPermission permission = method.getMethodAnnotation(RequiresPermission.class);
-        if (permission != null) {
-            if (currentUser == null) {
-                throw new LoginRequiredException();
-            }
-            if (!policy.can(currentUser, permission.value())) {
-                throw new NotAllowedException();
-            }
+package com.mamaput.mamaput.auth;
+
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+import org.springframework.stereotype.Component;
+import org.springframework.web.method.HandlerMethod;
+import org.springframework.web.servlet.HandlerInterceptor;
+
+@Component
+public class GateInterceptor implements HandlerInterceptor {
+
+    private final Policy policy;
+
+    public GateInterceptor(Policy policy) {
+        this.policy = policy;
+    }
+
+    @Override
+    public boolean preHandle(HttpServletRequest request,
+                             HttpServletResponse response,
+                             Object handler) {
+        if (!(handler instanceof HandlerMethod method)) {
+            return true;
         }
+        Object failure = request.getAttribute(AuthenticateFilter.AUTH_FAILURE);
+        if (failure != null) {
+            throw failure.equals("bad-authorization-header")
+                    ? new BadAuthorizationHeaderException()
+                    : new InvalidTokenException();
+        }
+        AuthUser currentUser = (AuthUser) request.getAttribute(AuthenticateFilter.CURRENT_USER);
+        RequiresPermission permission = method.getMethodAnnotation(RequiresPermission.class);
+        if (currentUser == null && (permission != null || method.hasMethodAnnotation(RequiresLogin.class))) {
+            throw new LoginRequiredException();
+        }
+        if (permission != null && !policy.can(currentUser, permission.value())) {
+            throw new NotAllowedException();
+        }
+        return true;
+    }
+}
 ```
 
-with the refusal in the door's vocabulary — kind `FORBIDDEN` was declared in Errors 1 beside `UNAUTHENTICATED`, and this is its first spend:
+`auth/NotAllowedException.java`:
 
 ```java
 package com.mamaput.mamaput.auth;
@@ -199,26 +286,36 @@ public class NotAllowedException extends ApiException {
 }
 ```
 
-And on the handlers — one representative from `MenuV2Controller` (the pattern repeats on all five write methods of all three menu controllers, fifteen mappings in all):
+So there are two different refusals. **401** means "I don't know who you are, please log in". **403** means "I know who you are, and you may not do this". Logging in again won't help with a 403.
+
+## Step 2: mark the routes, and throw the staff key away
+<!-- bite: de12e68a-61d3-4a9c-a2da-151da23db327 -->
+
+Each of the three menu controllers has five methods that change something: add, restock many, restock one, change and remove. Put the mark on all fifteen, like this one in `MenuV2Controller`:
 
 ```java
     @PostMapping
     @RequiresPermission(Action.MENU_WRITE)
-    public ResponseEntity<Envelope<DishV2View>> addDish(@Valid @RequestBody NewDishV2 input) { /* ... */ }
+    public ResponseEntity<Envelope<DishV2View>> addDish(@Valid @RequestBody NewDishV2 input) {
 ```
 
-Read the route and the permission is right there. Anyone reviewing the code can see what protects it.
+Now the shared key has no job left:
 
-Finally, the stand-in guard is **deleted**, in this same change:
+1. Delete `shared/KitchenOnlyInterceptor.java`.
+2. In `WebConfig`, delete its field, its constructor parameter and its `addInterceptor` lines.
+3. In `OpenApiConfig`, delete the `staffKey` scheme. The docs shouldn't describe a lock we don't have.
 
-1. `KitchenOnlyInterceptor.java` goes (its `X-Staff-Key` check and its write-it-yourself 401 body with it), along with `WebConfig`'s registration of it. Interceptors remaining: the gate (`/**`), deprecation, choose-version — in that registration order (gate first now: an unauthenticated call to a retired v1 write learns "login first", not "version retired"; the order is a stated choice, visible in one file).
-2. The retirement is a **breaking change for clients, said out loud**: the code `kitchen-only` no longer exists. A cook with no token now gets `401 login-required`; a customer with a token gets `403 not-allowed`. The phone team updates its handling in this change, not after it.
-3. `OpenApiConfig` loses the `staffKey` scheme in the same edit (the document never describes a guard the code no longer has) and the menu writes' `@SecurityRequirement` names `bearerAuth` instead. The operation pin does not move — no operations are added — but the contract test's scheme expectations change with the document.
+**This breaks the old clients, so tell them first.** The code `kitchen-only` no longer exists, and `X-Staff-Key` does nothing. The kitchen's screen must log in with a real staff account. In a live app you would accept both for a while, and remove the key when nobody uses it any more.
 
-The route audit grows to match, in the same commit: the permission-annotated handlers are a second expected set (all fifteen menu-write mappings, enumerated from the inventory), required disjoint from the login set, with every handler still classified exactly once:
+How do the first staff accounts get their role? For now by hand, in the database. Part 2 gives Mama a route for it.
+
+## Step 3: the tests
+<!-- bite: 1dfebdf6-0a24-4401-8756-8a0e968682a1 -->
+
+**`RouteAuditTest`** should know about the new mark. Add the expected routes:
 
 ```java
-    private static final Set<String> EXPECTED_PERMISSION = Set.of(
+    private static final Set<String> CHANGES_THE_MENU = Set.of(
             "POST /menu", "POST /menu/restock", "POST /menu/{dishId}/restock",
             "PATCH /menu/{dishId}", "DELETE /menu/{dishId}",
             "POST /v1/menu", "POST /v1/menu/restock", "POST /v1/menu/{dishId}/restock",
@@ -227,50 +324,79 @@ The route audit grows to match, in the same commit: the permission-annotated han
             "PATCH /v2/menu/{dishId}", "DELETE /v2/menu/{dishId}");
 ```
 
-5 writes × 3 mounts = 15. Remove one annotation and the audit names the mapping; add a sixth write operation to one menu controller and the count (35) *and* both sets redden until the change is classified deliberately.
+Next to `login`, make a map that collects the routes for each permission:
+
+```java
+        Map<Action, Set<String>> permissions = new EnumMap<>(Action.class);
+```
+
+Fill it under the `if` that fills `login`:
+
+```java
+                    RequiresPermission permission = handler.getMethodAnnotation(RequiresPermission.class);
+                    if (permission != null) {
+                        permissions.computeIfAbsent(permission.value(), action -> new TreeSet<>())
+                                .add(method + " " + path);
+                    }
+```
+
+and compare it at the end:
+
+```java
+        assertEquals(Map.of(Action.MENU_WRITE, CHANGES_THE_MENU), permissions);
+```
+
+**`MenuControllerTest`** needs the policy, because the gate asks it. Use the real one, by adding a line under `@WebMvcTest`:
+
+```java
+@WebMvcTest(MenuController.class)
+@Import(Policy.class)   // the gate needs the real policy
+```
+
+`@Import` comes from `org.springframework.context.annotation`. The number of routes stays 35.
 
 ## The Java in this lesson
 <!-- bite: 2ef950a9-fb59-4fa3-8b71-3e6dc6476431 -->
 
-1. **An exhaustive switch expression over an enum**: `return switch (action) { ... }` must cover every constant — Java 21 refuses to compile a partial one. That is the completeness gate (the statement-switch spelling, by contrast, may fall through silently, which is why the expression form matters).
-2. **`case MENU_WRITE, ORDER_UPDATE_STATUS, ORDER_LIST_ALL -> isStaff(actor)`**: Multiple constants per branch — the table's repeated "staff and up" rows written once. Enum constants compare by identity, so `==` on `Role` is the correct, null-safe test.
-3. **`customerId.longValue() == actor.id()`**: Unboxing made explicit where a `Long` meets a `long` — the `null` case is already excluded by the `&&` short-circuit, and this spelling says where.
-4. **`Action` as the annotation value type**: `@RequiresPermission(Action.MENU_WRITE)` cannot be mistyped into a string no rule handles; the annotation's value set is the enum, checked at compile time.
+1. **`return switch (action) { … };`**: A switch that gives back a value must have an answer for every enum constant. Don't add a `default` line: it would answer for new actions too, and the compiler would stop warning you.
+2. **`case A, B, C -> …`**: Several cases can share one answer.
+3. **Two methods called `can`**: Java picks one by the number of parameters. This is called **overloading**.
+4. **`customerId.longValue() == actor.id()`**: Comparing two `Long` objects with `==` asks whether they are the same *object*, which can be false for equal numbers. `longValue()` gives the plain number.
+5. **`EnumSet` and `EnumMap`**: A set and a map made for enums. `EnumSet.complementOf(x)` is "all the constants that are not in x".
 
 ## Your project so far
 <!-- bite: 15841e6a-fb66-4b4c-a508-2b838e5db5e9 -->
 
 ```text
 mama-put/
-├── openapi/openapi.json          ← regenerated: staffKey scheme removed, bearerAuth named
+├── openapi/openapi.json                    ← made again: no staffKey
 └── src/
-    ├── test/java/com/mamaput/mamaput/
-    │   └── RouteAuditTest.java   ← + EXPECTED_PERMISSION (15 menu writes), sets disjoint
-    └── main/java/com/mamaput/mamaput/
-        ├── shared/
-        │   ├── WebConfig.java             ← kitchen registration DELETED; gate first
-        │   └── KitchenOnlyInterceptor.java ← DELETED (staff key retired)
-        ├── auth/
-        │   ├── Action.java                ← NEW: the seven-action enum
-        │   ├── Policy.java                ← NEW: exhaustive switch can(actor, action[, owner])
-        │   ├── RequiresPermission.java    ← NEW: the gate's second annotation
-        │   ├── NotAllowedException.java   ← NEW: FORBIDDEN not-allowed
-        │   └── GateInterceptor.java       ← + permission branch (Policy injected)
-        └── menu/
-            ├── MenuController.java · v1/MenuV1Controller.java · v2/MenuV2Controller.java
-            │                            ← @RequiresPermission(MENU_WRITE) on all 15 writes
+    ├── main/java/com/mamaput/mamaput/
+    │   ├── auth/
+    │   │   ├── Action.java                 ← NEW: the seven actions
+    │   │   ├── Policy.java                 ← NEW: the table
+    │   │   ├── RequiresPermission.java     ← NEW: the second mark
+    │   │   ├── NotAllowedException.java    ← NEW: 403
+    │   │   └── GateInterceptor.java        ← also checks permissions
+    │   ├── menu/                           ← 15 methods marked, in 3 controllers
+    │   └── shared/
+    │       ├── KitchenOnlyInterceptor.java ← DELETED
+    │       ├── OpenApiConfig.java          ← staffKey gone
+    │       └── WebConfig.java              ← its lines gone
+    └── test/java/com/mamaput/mamaput/
+        ├── auth/PolicyTest.java            ← NEW
+        ├── RouteAuditTest.java             ← + the 15 menu routes
+        └── menu/MenuControllerTest.java    ← + @Import(Policy.class)
 ```
-
-Only the new, changed and deleted files are shown.
 
 ## Common pitfalls
 <!-- bite: 295f2f55-5105-4e3a-9639-20a5b8898921 -->
 
-1. **Checks scattered through route files.** Write the policy once, and have the gate and the services ask it.
-2. **Trusting the role from the request body.** `{"role": "admin"}` in a signup body must be ignored (unknown-field stripping does this). Roles come only from your database.
-3. **A statement switch where an expression switch was needed.** `switch (action) { case ... }` as a statement compiles with missing cases and falls through; the *expression* is exhaustive or refuses. The completeness gate is the spelling.
-4. **Permission strings at call sites.** `"menu:write"` typed in fifteen places drifts into `"menu-write"` in the sixteenth. The enum value is checked at compile time; the string never appears outside `Action`.
-5. **Deleting a guard and leaving its description.** The `staffKey` OpenAPI scheme, the docs, and any client handling of `kitchen-only` must change in the same commit as the interceptor's deletion, or the document advertises a door that no longer exists.
+1. **An `if` about roles in every route.** Write the rules once, and let the gate and the services ask.
+2. **Believing a role that the client sends.** `"role": "admin"` in a sign-up is ignored. Roles come only from our database.
+3. **A `default` line in the policy.** Then a new action quietly gets an answer that nobody thought about.
+4. **Mixing up 401 and 403.** If a customer gets 401 for changing the menu, the phone sends them to log in again, and again.
+5. **Removing a lock but leaving it in the docs.** Change both together.
 
 ## Check your understanding
 <!-- bite: 94eefa13-e1c9-44ab-a511-96d5e45ea1b8 -->
@@ -278,21 +404,21 @@ Only the new, changed and deleted files are shown.
 Try each one before you open the answer.
 
 1. <!-- q: mcq id="fa39a07e" -->
-   A developer adds `ORDER_REFUND("order:refund")` to the `Action` enum but forgets its switch case. What happens?
+   A developer adds `ORDER_REFUND("order:refund")` to the `Action` enum, but forgets the line in the policy's switch. What happens?
 
-   - [x] `./mvnw compile` refuses the project: the switch expression is not exhaustive
-   - [ ] Refunds are allowed for everyone
-   - [ ] Refunds are refused for everyone at run time
-   - [ ] Nothing until someone calls the route
+   - [x] The project doesn't compile
+   - [ ] Everybody may refund
+   - [ ] Nobody may refund, and nothing warns us
+   - [ ] Nothing, until somebody calls the route
 
    <details><summary>Answer</summary>
 
-   A switch expression over an enum must cover every constant. The missing case is a compile error — Java's spelling of Express's `Record<Action, Rule>` completeness, without Flask's runtime gaps test.
+   A switch that returns a value must cover every constant, so the compiler stops and points at it.
 
    </details>
 
 2. <!-- q: gap id="5cfb1150" answers="deny" -->
-   Anything the policy doesn't explicitly allow is refused. This rule is called default ___.
+   Whatever the policy doesn't clearly allow is refused. This rule is called default ___.
 
    <details><summary>Answer</summary>
 
@@ -301,67 +427,68 @@ Try each one before you open the answer.
    </details>
 
 3. <!-- q: mcq id="cfa9b2b0" -->
-   In the policy table, which roles may do `menu:write`?
+   In Mama's table, which roles may do `menu:write`?
 
    - [x] staff and admin
    - [ ] admin only
-   - [ ] everyone logged in
+   - [ ] everybody who is logged in
    - [ ] customer and staff
 
    <details><summary>Answer</summary>
 
-   Staff and admin may change the menu; customers may only read it (`isStaff`).
+   Staff and admin change the menu. Customers only read it.
 
    </details>
 
 4. <!-- q: open id="db73f968" -->
-   Why write the policy as one table in one file, instead of an `if (role == STAFF)` in each route that needs it?
+   Why do we write the policy in one file, instead of an `if (role == STAFF)` in each route that needs it?
 
    <details><summary>Answer</summary>
 
-   So the rules are in one place you can read, check with Mama, and change once. Checks scattered through route files get missed, drift apart, and can't be reviewed as a whole.
+   In one file you can read all the rules, check them with Mama, and change them once. Spread over many routes, one gets forgotten, and nobody can see the whole picture.
 
    </details>
 
 5. <!-- q: mcq id="15f1844f" -->
-   A signup body arrives with `{"email": "...", "password": "...", "role": "admin"}`. What role does the new user get?
+   Somebody signs up with `{"email": "...", "name": "...", "password": "...", "role": "admin"}`. What role do they get?
 
-   - [x] customer: the record declares no `role`, unknown fields are stripped, and new users start as customers
-   - [ ] admin, as asked
-   - [ ] `400`, because role is not allowed in the body
-   - [ ] staff, as a middle ground
+   - [x] customer
+   - [ ] admin, as they asked
+   - [ ] none: the answer is `400`
+   - [ ] staff
 
    <details><summary>Answer</summary>
 
-   `SignupRequest` has no `role` component and strips unknown fields; `UsersRepository.create` always writes `customer`. Roles come only from our database.
+   `SignupRequest` has no `role`, so that part is ignored. The database gives every new user the role `customer`.
 
    </details>
 
 6. <!-- q: exact id="1e596051" answer="15" -->
-   Menu writes carry `@RequiresPermission(MENU_WRITE)` on every mount. How many handler mappings does the audit's permission set pin?
+   Five methods change the menu: add, restock many, restock one, change and remove. Each exists under `/menu`, `/v1/menu` and `/v2/menu`. How many routes need `@RequiresPermission(Action.MENU_WRITE)`?
 
    <details><summary>Answer</summary>
 
-   15: five write operations (add, restock batch, restock one, change, remove) under each of the legacy, v1 and v2 mounts.
+   5 × 3 = 15.
 
    </details>
 
 ## Practice
 <!-- bite: 8ee1f238-d8fa-4a59-8645-85233d2ed190 -->
 
-1. Add `ORDER_CANCEL` handling to the policy's vocabulary only if you can also write its case — then remove the case (keep the constant) and watch `./mvnw compile` refuse the project. Restore, then remove both.
-2. Log in as a customer and call `POST /v2/menu` (token in hand, no staff key anywhere). Then promote the same user to staff in the database and call it again with the *same* token.
+1. Add `ORDER_CANCEL("order:cancel")` to `Action`, and nothing else. Run `./mvnw compile` and read the error. Remove it again.
+2. Log in as a customer and call `DELETE /v2/menu/1`. Make yourself staff in the database, and send `POST /v2/menu/1/restock` with the **same** token. Try the old `X-Staff-Key` too.
+3. Remove the mark from one of the fifteen methods and run `RouteAuditTest`. Does the failure tell you which one? Put it back.
 
-**Done when** the compile refusal in step 1 is observed and restored, the customer gets `403 not-allowed`, and the promoted user's existing token writes successfully — re-read role, observed end to end.
+**Done when** you have seen the build stop, a 403 for the customer, a success for the staff member and a 401 for the old key.
 
 ## Before moving on
 <!-- bite: 3340cd37-6e10-4058-81e5-f6e25a9470b3 -->
 
-The rules are written down once, typed so they can't have gaps, and checked at the door of every route that needs a role. The staff key is deleted; `401` means "log in", `403` means "not you".
+The rules are written once, they can't have holes, and the gate checks them. The shared key is gone.
 
-But the biggest hole is still open: Ada can read Bayo's order. A gate interceptor can't see whose order it is, because it runs before the order is loaded.
+But the biggest hole is still open: anybody can read Bayo's order. The gate can't help here. It runs *before* the order is loaded, so it can't know whose it is.
 
-**Next:** [[backend/frameworks/spring-boot/04-who-can-do-what/031-authorization-2|Authorization 2: Whose Order Is It?]]. Ownership checks inside services that demand the actor, lists scoped in the database, and the choice between 401, 403 and 404.
+**Next:** [[backend/frameworks/spring-boot/04-who-can-do-what/031-authorization-2|Authorization 2: Whose Order Is It?]]. We check the owner where the order is loaded, and choose between 401, 403 and 404.
 
 ## Related
 <!-- bite: 6b2e16aa-fda8-4b75-8ad8-7723dfa472cc -->
@@ -372,5 +499,5 @@ But the biggest hole is still open: Ada can read Bayo's order. A gate intercepto
 ## About this lesson
 <!-- bite: 4f1ca105-d0a1-4733-ab48-22485a913bf9 -->
 
-- **Not run yet:** Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/04-who-can-do-what/028-authorization-1|Authorization 1: One Policy, Checked at the Door]]. Written from that lesson in Spring idiom (the policy table as an `Action` enum plus an exhaustive switch expression — Java's compile-time completeness replacing Express's `Record<Action, Rule>` and Flask's runtime `policy_gaps()` test, stated aloud — route checks as a `@RequiresPermission` annotation read by the gate interceptor, the fifteen menu-write mappings across three mounts enumerated in the startup audit, and `KitchenOnlyInterceptor` deleted in the same change as its OpenAPI scheme), against the post-Authentication-3 state, and not run as a whole. Every class printed here was compiled while writing against hand-written Spring stubs with the local Java 21 (the exhaustive-switch refusal itself exercised in the scratch harness: a switch missing a case does not compile), and the 21 policy cells and 15-mapping permission set were modelled in the batch diagram script — but no Maven compile in anger, no interceptor dispatch, no HTTP answer and no audit run against a real context was observed, there being no Spring jars locally and no network installs. Lessons pin `postgres:17`.
-- **Level:** Intermediate → Advanced. Lesson 30, part 1 of 2 on authorization, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers roles and permissions, a typed policy with compile-time completeness via exhaustive switch, default deny, permission annotations on routes, the staff-key retirement, and the audit's permission set.
+- **Run:** 2026-12-24, on Spring Boot 4.2.1, Java 21.0.13 and PostgreSQL 18.6. All the tests pass. All fifteen routes were called as a customer (403), with the old staff key (401) and as staff (they work). The compile error is from a real build. Practice task 1 is the same error, seen by removing a line instead of adding an action; tasks 2 and 3 were run.
+- **Level:** Intermediate. Lesson 30, part 1 of 2 on authorization, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers roles and permissions, one policy the compiler keeps complete, permission marks on routes, and replacing the shared staff key.

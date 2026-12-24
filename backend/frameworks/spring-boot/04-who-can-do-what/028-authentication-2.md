@@ -9,38 +9,41 @@ id: 779e0f6b-f40c-414d-9072-5a807c0df484
 ## Before you start
 <!-- bite: 3d835a91-f0a9-4894-9bbe-9b6252d3952a -->
 
-You should have the delegating password encoder, the `users` and `refresh_tokens` tables (`V006`–`V008`), and the `Role`/`User` shapes from [[backend/frameworks/spring-boot/04-who-can-do-what/027-authentication-1|Authentication 1]].
+You should have the password encoder, the `users` and `refresh_tokens` tables and the `User` and `Role` types from [[backend/frameworks/spring-boot/04-who-can-do-what/027-authentication-1|Authentication 1]].
 
 After this lesson you will be able to:
 
-1. Sign and check access tokens with Spring's JOSE support, with the algorithm, issuer and audience pinned.
-2. Make refresh tokens that are random, stored only as hashes, and single-use.
-3. Build sign-up, log-in, refresh and log-out, with rotation and reuse detection.
+1. Sign an access token, and refuse every token you didn't sign.
+2. Make refresh tokens that work once, and notice when a stolen one is used.
+3. Write sign-up, login, refresh and logout, without letting a crowd of logins crash the server.
 
 ## What access and refresh tokens are
 <!-- bite: e60547c7-94af-4c3c-9bc1-7ffa1a2f1a65 -->
 
-In part 1 we chose tokens and built the tables. So how does a server sign a token nobody can forge, and how does the phone stay logged in for days with a token that lasts only 15 minutes? Together they keep someone logged in for weeks while any one stolen access token is useful for only 15 minutes.
+Remember the wristband and the card from part 1? The wristband lasts until evening, and the card gets you a new wristband without showing your face again.
 
-This is part 2 of 3. We sign and check access tokens, make refresh tokens, and write the auth service that hands out both.
+So how does Mama know a wristband is really hers, and not one Bayo made at home? She stamps it with a stamp only she has. Our server does the same: it **signs** the access token with a secret key. And how does Ada's phone stay logged in for weeks, when each access token lasts only 15 minutes? It hands in the card, the refresh token, and gets a fresh pair.
+
+This is part 2 of 3. We write everything behind the login. Part 3 adds the routes that use it.
 
 ## Where we stopped
 <!-- bite: b403cf78-3161-48a9-83b4-a2c1d29cbe49 -->
 
-Part 1 left us with hashed passwords and empty tables. Nothing can issue a token yet, and `X-Staff-Key` is still the only lock.
+Part 1 left us with a way to store passwords, and empty tables. It also left us with a promise. Hashing one password needs 64 MB of memory, so many logins at once could crash the app. We said part 2 would put a limit on it, in the same lesson that writes the login. That is Step 3.
 
 ## Terms used in this lesson
 <!-- bite: 65b7a1c4-27d0-4458-9ac1-30f6a68d9aa9 -->
 
-1. **JWT**: This stands for **JSON Web Token**. It's a token that carries information (like "user 42, role customer, expires at 3pm") plus a signature, so the server can check it wasn't changed without looking anything up.
-2. **Access token**: This is a short-lived token (ours lasts 15 minutes) sent with every request.
-3. **Refresh token**: This is a long-lived, single-use token used only to get a new access token, so the customer doesn't have to log in every 15 minutes.
-4. **JOSE**: This stands for **JSON Object Signing and Encryption**, the family of standards behind JWT signing and checking. Spring's JOSE support is the `spring-security-oauth2-jose` library (Nimbus under the hood) this lesson adds.
+1. **JWT**: This stands for **JSON Web Token**. It's a small piece of information ("user 42, customer, until 3 pm") with a signature on it.
+2. **Claim**: This is one fact inside a JWT, like `"role": "customer"`.
+3. **Signature**: This is a code worked out from the token's text and our secret key. Change one letter of the text and the code no longer fits.
+4. **Rotation**: This means giving out a new refresh token every time one is used, so each works only once.
+5. **Semaphore**: This is a counter of free places. You take a place before you start and give it back when you finish. If none is free, you wait.
 
-## Step 1: signing and checking access tokens
-<!-- bite: c132df3f-cd54-4de7-8587-bdf2379997c0 -->
+## Step 1: the signing library and the secret key
+<!-- bite: d005ba1e-e0bc-4331-bd1b-dbd969ace204 -->
 
-The signing library, chosen aloud. This subject already borrowed Spring Security Crypto in part 1 and deliberately not the whole starter; the token half of that same library family is `spring-security-oauth2-jose` — Spring's own JOSE wrapper over Nimbus, the implementation the ecosystem standardised on. The rejected alternative is a standalone JWT library of your own (the `jjwt` family and kin): perfectly good code, but a second, Boot-unmanaged version line to keep in step with the parent, and a second dialect of builder spellings for the next reader to learn. Boot's parent manages the JOSE library's version alongside the rest of Spring Security, so the block again declares no `<version>`:
+Signing needs a library. Spring Security has one, and Boot already knows which version to use, so we give none. Add it to `pom.xml`, next to `spring-security-crypto`:
 
 ```xml
 <dependency>
@@ -49,7 +52,63 @@ The signing library, chosen aloud. This subject already borrowed Spring Security
 </dependency>
 ```
 
-`auth/AuthUser.java` — the identity every later lesson passes around, deliberately tiny:
+The key is a long random text. Make one, and keep it for this terminal:
+
+```bash
+export JWT_SECRET="$(openssl rand -base64 48)"
+```
+
+Anyone who has this key can make a token for any user, even an admin. So treat it like the database password: it never goes into git. The app reads it from the environment, through this line in `application.properties`:
+
+```properties
+mama.put.jwt-secret=${JWT_SECRET:}
+```
+
+Our tests need a key too. Give them a fake one in a new file, `src/test/resources/config/application.properties`:
+
+```properties
+mama.put.jwt-secret=only-for-tests-0123456789-0123456789
+```
+
+Mind the `config` folder. Spring reads that file *as well as* the main one. Without the folder, the test file would hide the main one, and the database settings would be gone.
+
+`auth/AccessTokensConfig.java` builds the signer and the checker from the key:
+
+```java
+package com.mamaput.mamaput.auth;
+
+import java.nio.charset.StandardCharsets;
+import javax.crypto.SecretKey;
+import javax.crypto.spec.SecretKeySpec;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
+import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
+import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
+
+@Configuration
+public class AccessTokensConfig {
+
+    @Bean
+    public AccessTokens accessTokens(@Value("${mama.put.jwt-secret}") String secret) {
+        if (secret.length() < 32) {
+            throw new IllegalStateException("JWT_SECRET must be set, and at least 32 characters long");
+        }
+        SecretKey key = new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), "HmacSHA256");
+        return new AccessTokens(
+                NimbusJwtEncoder.withSecretKey(key).algorithm(MacAlgorithm.HS256).build(),
+                NimbusJwtDecoder.withSecretKey(key).macAlgorithm(MacAlgorithm.HS256).build());
+    }
+}
+```
+
+If the key is missing or short, the app refuses to start: `JWT_SECRET must be set, and at least 32 characters long`. That's better than starting with a key that somebody can guess.
+
+## Step 1: sign a token, and check one
+<!-- bite: c132df3f-cd54-4de7-8587-bdf2379997c0 -->
+
+`auth/AuthUser.java` is what we learn from a token: who, and which role.
 
 ```java
 package com.mamaput.mamaput.auth;
@@ -58,22 +117,21 @@ public record AuthUser(long id, Role role) {
 }
 ```
 
-`auth/AccessTokens.java` — sign with the encoder, check with a decoder pinned to one algorithm, then our own claim checks on top:
+`auth/AccessTokens.java` signs and checks:
 
 ```java
 package com.mamaput.mamaput.auth;
 
-import java.time.Duration;
 import java.time.Instant;
 import java.util.List;
 import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
+import org.springframework.security.oauth2.jwt.JwsHeader;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.jwt.JwtClaimsSet;
 import org.springframework.security.oauth2.jwt.JwtDecoder;
 import org.springframework.security.oauth2.jwt.JwtEncoder;
 import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
 import org.springframework.security.oauth2.jwt.JwtException;
-import org.springframework.security.oauth2.jwt.JwsHeader;
 
 public class AccessTokens {
 
@@ -97,96 +155,28 @@ public class AccessTokens {
                 .subject(Long.toString(user.id()))
                 .claim("role", user.role().wire())
                 .issuedAt(now)
-                .expiresAt(now.plus(Duration.ofSeconds(ACCESS_TOKEN_SECONDS)))
+                .expiresAt(now.plusSeconds(ACCESS_TOKEN_SECONDS))
                 .build();
         JwsHeader header = JwsHeader.with(MacAlgorithm.HS256).build();
         return encoder.encode(JwtEncoderParameters.from(header, claims)).getTokenValue();
     }
 
     public AuthUser verify(String token) {
-        Jwt jwt;
         try {
-            jwt = decoder.decode(token);
-        } catch (JwtException ex) {
-            throw new InvalidTokenException();
-        }
-        if (!ISSUER.equals(jwt.getIssuer()) || !jwt.getAudience().contains(AUDIENCE)) {
-            throw new InvalidTokenException();
-        }
-        String roleText = jwt.getClaimAsString("role");
-        try {
-            return new AuthUser(Long.parseLong(jwt.getSubject()), Role.of(roleText));
-        } catch (RuntimeException ex) {
-            throw new InvalidTokenException();
+            Jwt jwt = decoder.decode(token);   // checks the algorithm, the signature and the expiry
+            // Not jwt.getIssuer(): that one only accepts a web address, and ours is a plain name.
+            if (!ISSUER.equals(jwt.getClaimAsString("iss")) || !jwt.getAudience().contains(AUDIENCE)) {
+                throw new InvalidTokenException();
+            }
+            return new AuthUser(Long.parseLong(jwt.getSubject()), Role.of(jwt.getClaimAsString("role")));
+        } catch (JwtException | IllegalArgumentException | NullPointerException ex) {
+            throw new InvalidTokenException();   // refused, or a claim is missing or has the wrong shape
         }
     }
 }
 ```
 
-Read the honesty note on those spellings before the code: `JwtClaimsSet.builder()`, `JwsHeader.with(MacAlgorithm.HS256)`, `JwtEncoderParameters.from(...)`, `NimbusJwtDecoder.withSecretKey(...)` in the config below — these are written from the Spring Security 6.x JOSE API as this subject understands it, and every name is first on this batch's live-check list. If a builder differs on the pinned line, keep the shape (encoder parameters in, decoder pinned to one algorithm, claims checked by hand below) and correct the spelling; the lessons never claim these names were run. That is also why the decoder is built in configuration, beside the secret, and handed in:
-
-```java
-package com.mamaput.mamaput.auth;
-
-import com.nimbusds.jose.ImmutableSecret;
-import java.nio.charset.StandardCharsets;
-import javax.crypto.spec.SecretKeySpec;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
-import org.springframework.security.oauth2.jwt.JwtDecoder;
-import org.springframework.security.oauth2.jwt.JwtEncoder;
-import org.springframework.security.oauth2.jwt.NimbusJwtDecoder;
-import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
-
-@Configuration
-public class AccessTokensConfig {
-
-    @Bean
-    public AccessTokens accessTokens(
-            @Value("${mama.put.jwt-secret:}") String secret) {
-        if (secret == null || secret.length() < 32) {
-            throw new IllegalStateException(
-                    "mama.put.jwt-secret (from JWT_SECRET) must be set, at least 32 characters");
-        }
-        SecretKeySpec key = new SecretKeySpec(secret.getBytes(StandardCharsets.UTF_8), "HmacSHA256");
-        JwtEncoder encoder = new NimbusJwtEncoder(new ImmutableSecret<>(key));
-        JwtDecoder decoder = NimbusJwtDecoder.withSecretKey(key)
-                .macAlgorithm(MacAlgorithm.HS256)
-                .build();
-        return new AccessTokens(encoder, decoder);
-    }
-}
-```
-
-( `ImmutableSecret` is Nimbus's secret holder the encoder constructor accepts. All of these spellings are LIVE to verify, as above.)
-
-The setting it reads, in `src/main/resources/application.properties` beside the datasource lines from Data with PostgreSQL 1:
-
-```properties
-mama.put.jwt-secret=${JWT_SECRET:}
-```
-
-Environment first, nothing second: unset or short, and the app refuses to start naming the variable (never printing its value). Anyone with this secret can make tokens for any user, including admins. Treat it like the database password. Make a long random one:
-
-```bash
-openssl rand -base64 48
-```
-
-```text
-export JWT_SECRET=<paste it here>
-```
-
-A JWT is three pieces of base64url joined by dots: a **header** (`{"alg":"HS256"}`), a **payload** (`{"sub":"42","role":"customer","exp":...}`) and a **signature**. The signature is made from the first two plus our secret key. Change one letter of the payload (`"role":"admin"`) and the signature no longer matches, so the decoder refuses it. Paste a token into a JWT decoder website and you'll see the payload in plain text. **A JWT is signed, not encrypted.** Never put anything secret in it. A user id and a role are fine.
-
-Each pin closes a real hole, and HS256 (HMAC (hash-based message authentication code) with SHA-256, one shared secret) is the right algorithm *at this stage*: one service issues and verifies. When a second service (or gateway) later verifies tokens with a public key, asymmetric signing becomes the conversation (Calling Other Services Safely 3).
-
-1. **`macAlgorithm(MacAlgorithm.HS256)` on the decoder**: only accept the one algorithm we use. Some old libraries accepted a token that said `"alg": "none"` and skipped the check entirely; a decoder pinned to HS256 refuses anything else before claims are even read.
-2. **Issuer and audience checks in `verify`**: only accept tokens *we* made *for this app*. When there's a second service with its own tokens, this stops one service's tokens working at another — the symmetric-secret equivalent of checking `iss`/`aud` explicitly, since the decoder alone proves only "someone with the key signed this".
-3. **Expiry**: the decoder checks `exp` (its timestamp validation runs on every decode); a token from yesterday is refused as a `JwtException`, which `verify` folds into our one `401 invalid-token` (below). The explicit subject/role parse after it is the same belt as the siblings' schema check: the signature proves *we* made it; the parse proves it has the shape our code expects.
-
-The `401` itself, in the door's vocabulary from [[backend/frameworks/spring-boot/02-the-core-backend/010-errors-1|Errors and Structured Responses 1]] — one small exception class, kind `UNAUTHENTICATED` (declared there for exactly this day):
+Whatever is wrong with a token, the caller hears the same thing. `auth/InvalidTokenException.java`:
 
 ```java
 package com.mamaput.mamaput.auth;
@@ -203,10 +193,113 @@ public class InvalidTokenException extends ApiException {
 }
 ```
 
+A token is three parts with dots between them. We signed one for Ada and decoded the first two parts:
+
+```text
+{"kid":"ROWYjGt6ozJj3A4CpsUZtLozmkFaZ8gXThJYIgCr4UY","alg":"HS256"}
+{"iss":"mama-put-api","sub":"1","aud":"mama-put-app","role":"customer","exp":1798119820,"iat":1798118920}
+```
+
+The third part is the signature. Notice that we read the other two without any key. **A JWT is signed, not encrypted.** Anybody holding it can read it, so a user id and a role are fine in there, and a secret never is.
+
+## Step 1: what the check refuses
+<!-- bite: 78a9eee1-4536-4585-9761-2cd188dfe46b -->
+
+`verify` asks four questions, and each one closes a real hole:
+
+1. **Is it signed the way we sign?** We accept `HS256` and nothing else. Some old libraries accepted a token that said `"alg": "none"`, which means "no signature, trust me".
+2. **Does the signature fit?** If Ada changes `customer` to `admin`, it doesn't.
+3. **Is it still in time?** The decoder looks at `exp`. It allows one extra minute, because two computers' clocks are never exactly the same.
+4. **Did *we* make it, for *this* app?** `iss` is who made it, and `aud` is who it's for. When we have a second service with its own tokens, this stops one service's token from opening the other.
+
+One trap in that code: `Jwt` has a `getIssuer()` method, but it only accepts a web address. Ours is the plain name `mama-put-api`, so we read the claim as text instead.
+
+Save this as `AccessTokensTest.java` in the `auth` test folder. It tries to cheat in every one of those ways:
+
+```java
+package com.mamaput.mamaput.auth;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import java.nio.charset.StandardCharsets;
+import java.time.Instant;
+import java.util.Base64;
+import java.util.List;
+import java.util.function.Consumer;
+import javax.crypto.spec.SecretKeySpec;
+import org.junit.jupiter.api.Test;
+import org.springframework.security.oauth2.jose.jws.MacAlgorithm;
+import org.springframework.security.oauth2.jwt.JwsHeader;
+import org.springframework.security.oauth2.jwt.JwtClaimsSet;
+import org.springframework.security.oauth2.jwt.JwtEncoderParameters;
+import org.springframework.security.oauth2.jwt.NimbusJwtEncoder;
+
+class AccessTokensTest {
+
+    private static final String SECRET = "a-test-secret-of-at-least-32-characters";
+
+    private final AccessTokens tokens = new AccessTokensConfig().accessTokens(SECRET);
+
+    @Test
+    void readsBackWhatItSigned() {
+        AuthUser ada = new AuthUser(42, Role.CUSTOMER);
+        assertEquals(ada, tokens.verify(tokens.sign(ada)));
+    }
+
+    @Test
+    void refusesAChangedToken() {
+        String[] parts = tokens.sign(new AuthUser(42, Role.CUSTOMER)).split("\\.");
+        String payload = new String(Base64.getUrlDecoder().decode(parts[1]), StandardCharsets.UTF_8);
+        String asAdmin = base64(payload.replace("customer", "admin"));
+        refused(parts[0] + "." + asAdmin + "." + parts[2]);
+        refused(base64("{\"alg\":\"none\"}") + "." + asAdmin + ".");
+        refused("jollof");
+    }
+
+    @Test
+    void refusesOurSignatureWithTheWrongClaims() {
+        assertEquals(42, tokens.verify(signed(claims -> { })).id());   // the claims below are the only difference
+        refused(signed(claims -> claims.issuer("okada-riders")));
+        refused(signed(claims -> claims.audience(List.of("okada-app"))));
+        refused(signed(claims -> claims.claims(all -> all.remove("aud"))));
+        refused(signed(claims -> claims.subject("ada")));
+        refused(signed(claims -> claims.claim("role", "boss")));
+        refused(signed(claims -> claims.issuedAt(Instant.now().minusSeconds(1000))
+                .expiresAt(Instant.now().minusSeconds(100))));
+    }
+
+    @Test
+    void refusesAShortSecret() {
+        assertThrows(IllegalStateException.class, () -> new AccessTokensConfig().accessTokens("jollof123"));
+    }
+
+    private void refused(String token) {
+        assertThrows(InvalidTokenException.class, () -> tokens.verify(token));
+    }
+
+    private static String base64(String text) {
+        return Base64.getUrlEncoder().withoutPadding().encodeToString(text.getBytes(StandardCharsets.UTF_8));
+    }
+
+    /** A token signed with our own secret, with some of its claims changed. */
+    private static String signed(Consumer<JwtClaimsSet.Builder> change) {
+        JwtClaimsSet.Builder claims = JwtClaimsSet.builder()
+                .issuer(AccessTokens.ISSUER).audience(List.of(AccessTokens.AUDIENCE))
+                .subject("42").claim("role", "customer")
+                .expiresAt(Instant.now().plusSeconds(900));
+        change.accept(claims);
+        var key = new SecretKeySpec(SECRET.getBytes(StandardCharsets.UTF_8), "HmacSHA256");
+        return NimbusJwtEncoder.withSecretKey(key).build().encode(JwtEncoderParameters.from(
+                JwsHeader.with(MacAlgorithm.HS256).build(), claims.build())).getTokenValue();
+    }
+}
+```
+
 ## Step 2: refresh tokens
 <!-- bite: 7fd894cb-ee1e-44bf-8562-68a171ee539d -->
 
-A refresh token doesn't need to carry information, it just needs to be impossible to guess. So it's 32 random bytes, and we keep only its hash — `auth/RefreshTokens.java`:
+A refresh token carries no information. It only has to be impossible to guess, so it's 32 random bytes. `auth/RefreshTokens.java` makes one, and hashes it for storing:
 
 ```java
 package com.mamaput.mamaput.auth;
@@ -242,9 +335,9 @@ public final class RefreshTokens {
 }
 ```
 
-Wait, didn't Step 1 say "never use a fast hash" for passwords? For **passwords**, yes, because people choose guessable passwords and an attacker can try millions. A refresh token is 32 *random* bytes: there are more possible tokens than atoms in the planet, so guessing is hopeless however fast the hash. A fast hash is right here, and it lets us look the token up by its hash in one indexed query.
+Wait, didn't part 1 say never to use a fast hash like SHA-256? For **passwords**, yes, because people choose passwords that can be guessed. Nobody can guess 32 random bytes, however fast the hash is. And a fast hash without salt always gives the same answer, so we can find the token in the table by its hash.
 
-The row shape and its repository — `auth/RefreshToken.java`, `auth/RefreshTokensRepository.java`, and the PostgreSQL implementation following [[backend/frameworks/spring-boot/02-the-core-backend/013-data-with-postgres-2|Data with PostgreSQL 2]]'s named-bind shape (the in-memory twin is the `@Profile("!postgres")` list version, `synchronized` where the SQL is guarded):
+`auth/RefreshToken.java` is one row of the table:
 
 ```java
 package com.mamaput.mamaput.auth;
@@ -257,21 +350,71 @@ public record RefreshToken(long id, long userId, String tokenHash,
 }
 ```
 
+and `auth/RefreshTokensRepository.java` is what we can do with it:
+
 ```java
+package com.mamaput.mamaput.auth;
+
+import java.time.OffsetDateTime;
+import java.util.Optional;
+
 public interface RefreshTokensRepository {
 
-    RefreshToken create(long userId, String tokenHash, OffsetDateTime expiresAt);
+    void create(long userId, String tokenHash, OffsetDateTime expiresAt);
 
     Optional<RefreshToken> findByHash(String tokenHash);
 
-    /** One guarded statement: only an unused row can become used. False means already used. */
+    /** Only an unused token can become used. False means somebody used it before. */
     boolean markUsed(long id);
 
     void revokeAllForUser(long userId);
 }
 ```
 
+On PostgreSQL, in `auth/PgRefreshTokensRepository.java`:
+
 ```java
+package com.mamaput.mamaput.auth;
+
+import java.time.OffsetDateTime;
+import java.util.Map;
+import java.util.Optional;
+import org.springframework.context.annotation.Profile;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.stereotype.Repository;
+
+@Repository
+@Profile("postgres")
+public class PgRefreshTokensRepository implements RefreshTokensRepository {
+
+    private final NamedParameterJdbcTemplate jdbc;
+
+    public PgRefreshTokensRepository(NamedParameterJdbcTemplate jdbc) {
+        this.jdbc = jdbc;
+    }
+
+    @Override
+    public void create(long userId, String tokenHash, OffsetDateTime expiresAt) {
+        jdbc.update("INSERT INTO refresh_tokens (user_id, token_hash, expires_at) "
+                        + "VALUES (:userId, :tokenHash, :expiresAt)",
+                Map.of("userId", userId, "tokenHash", tokenHash, "expiresAt", expiresAt));
+    }
+
+    @Override
+    public Optional<RefreshToken> findByHash(String tokenHash) {
+        return jdbc.query(
+                "SELECT id, user_id, token_hash, expires_at, used_at, revoked_at "
+                        + "FROM refresh_tokens WHERE token_hash = :tokenHash",
+                Map.of("tokenHash", tokenHash),
+                (rs, rowNum) -> new RefreshToken(
+                        rs.getLong("id"),
+                        rs.getLong("user_id"),
+                        rs.getString("token_hash"),
+                        rs.getObject("expires_at", OffsetDateTime.class),
+                        rs.getObject("used_at", OffsetDateTime.class),
+                        rs.getObject("revoked_at", OffsetDateTime.class))).stream().findFirst();
+    }
+
     @Override
     public boolean markUsed(long id) {
         int changed = jdbc.update(
@@ -279,20 +422,34 @@ public interface RefreshTokensRepository {
                 Map.of("id", id));
         return changed == 1;
     }
+
+    @Override
+    public void revokeAllForUser(long userId) {
+        jdbc.update("UPDATE refresh_tokens SET revoked_at = now() "
+                + "WHERE user_id = :userId AND revoked_at IS NULL", Map.of("userId", userId));
+    }
+}
 ```
 
-Recognise it? It's the last-plate trick from [[backend/frameworks/spring-boot/02-the-core-backend/014-data-with-postgres-3|Data with PostgreSQL 3]]. If two requests try to use the same refresh token at the same moment, only one `UPDATE` matches `used_at IS NULL`. The other gets `false`.
+Look at `markUsed`. It's the last-plate trick from [[backend/frameworks/spring-boot/02-the-core-backend/014-data-with-postgres-3|Data with PostgreSQL 3]]. If five requests bring the same token at the same moment, only one of them finds `used_at IS NULL`. We tried it with five: one got new tokens, and four were refused.
 
-`auth/UsersRepository.java` (with its PostgreSQL and in-memory implementations) carries the account side — find by normalised email, find by id, create, role change, password-hash update for the upgrade path:
+## Step 2: the users
+<!-- bite: b6a75853-03db-4ef8-89a8-4f893b0b814d -->
+
+`auth/UsersRepository.java`:
 
 ```java
+package com.mamaput.mamaput.auth;
+
+import java.util.Optional;
+
 public interface UsersRepository {
 
     Optional<User> findByEmail(String email);
 
     Optional<User> findById(long id);
 
-    /** SQLSTATE 23505 (the lower(email) race) surfaces as EmailTakenException. */
+    /** Throws EmailTakenException if the email has an account already. */
     User create(String email, String name, String passwordHash);
 
     Optional<User> updateRole(long id, Role role);
@@ -301,12 +458,406 @@ public interface UsersRepository {
 }
 ```
 
-`EmailTakenException` is kind `CONFLICT`, code `email-taken` — "An account with this email already exists. Try logging in." The PostgreSQL implementation translates `23505` the way `PgMenuRepository.remove` translates `23503` (walk the cause chain to the `SQLException`, read its state), so the friendly check in the service and the database's backstop answer identically.
+`auth/PgUsersRepository.java`:
 
-## Step 3: the auth service
-<!-- bite: 18306eb4-ee1e-44bf-8562-68a171ee539d -->
+```java
+package com.mamaput.mamaput.auth;
 
-The input records, Bean Validation at the door ([[backend/frameworks/spring-boot/02-the-core-backend/008-validation-1|Input Validation 1]] and its 400 door). Email normalisation rides on the record itself — a compact constructor reassigns its parameters before the fields are set, so every receiver sees the trimmed, lowercased address:
+import java.sql.ResultSet;
+import java.sql.SQLException;
+import java.util.Map;
+import java.util.Optional;
+import org.springframework.context.annotation.Profile;
+import org.springframework.dao.DuplicateKeyException;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.stereotype.Repository;
+
+@Repository
+@Profile("postgres")
+public class PgUsersRepository implements UsersRepository {
+
+    private static final String COLUMNS = "id, email, name, password_hash, role";
+
+    private final NamedParameterJdbcTemplate jdbc;
+
+    public PgUsersRepository(NamedParameterJdbcTemplate jdbc) {
+        this.jdbc = jdbc;
+    }
+
+    private static User toUser(ResultSet rs, int rowNum) throws SQLException {
+        return new User(rs.getLong("id"), rs.getString("email"), rs.getString("name"),
+                rs.getString("password_hash"), Role.of(rs.getString("role")));
+    }
+
+    @Override
+    public Optional<User> findByEmail(String email) {
+        return jdbc.query("SELECT " + COLUMNS + " FROM users WHERE lower(email) = lower(:email)",
+                Map.of("email", email), PgUsersRepository::toUser).stream().findFirst();
+    }
+
+    @Override
+    public Optional<User> findById(long id) {
+        return jdbc.query("SELECT " + COLUMNS + " FROM users WHERE id = :id",
+                Map.of("id", id), PgUsersRepository::toUser).stream().findFirst();
+    }
+
+    @Override
+    public User create(String email, String name, String passwordHash) {
+        try {
+            return jdbc.queryForObject("INSERT INTO users (email, name, password_hash) "
+                            + "VALUES (:email, :name, :passwordHash) RETURNING " + COLUMNS,
+                    Map.of("email", email, "name", name, "passwordHash", passwordHash),
+                    PgUsersRepository::toUser);
+        } catch (DuplicateKeyException ex) {   // two sign-ups at once: the unique index refused the second
+            throw new EmailTakenException();
+        }
+    }
+
+    @Override
+    public Optional<User> updateRole(long id, Role role) {
+        return jdbc.query("UPDATE users SET role = :role WHERE id = :id RETURNING " + COLUMNS,
+                Map.of("id", id, "role", role.wire()), PgUsersRepository::toUser).stream().findFirst();
+    }
+
+    @Override
+    public void updatePasswordHash(long id, String passwordHash) {
+        jdbc.update("UPDATE users SET password_hash = :passwordHash WHERE id = :id",
+                Map.of("id", id, "passwordHash", passwordHash));
+    }
+}
+```
+
+The service will check whether an email is taken before it creates the account. But two sign-ups can pass that check together. Then the unique index from part 1 refuses the second one, and `create` turns that into the same friendly answer. `auth/EmailTakenException.java`:
+
+```java
+package com.mamaput.mamaput.auth;
+
+import com.mamaput.mamaput.shared.ApiException;
+import com.mamaput.mamaput.shared.ErrorKind;
+
+public class EmailTakenException extends ApiException {
+
+    public EmailTakenException() {
+        super(ErrorKind.CONFLICT, "email-taken",
+                "An account with this email already exists. Try logging in.");
+    }
+}
+```
+
+### The same two, in memory
+
+As with dishes and orders, the app also runs without the `postgres` profile, and our quick tests use that. `auth/InMemoryUsersRepository.java`:
+
+```java
+package com.mamaput.mamaput.auth;
+
+import java.util.LinkedHashMap;
+import java.util.Map;
+import java.util.Optional;
+import org.springframework.context.annotation.Profile;
+import org.springframework.stereotype.Repository;
+
+@Repository
+@Profile("!postgres")
+public class InMemoryUsersRepository implements UsersRepository {
+
+    private final Map<Long, User> users = new LinkedHashMap<>();
+
+    @Override
+    public synchronized Optional<User> findByEmail(String email) {
+        return users.values().stream().filter(user -> user.email().equalsIgnoreCase(email)).findFirst();
+    }
+
+    @Override
+    public synchronized Optional<User> findById(long id) {
+        return Optional.ofNullable(users.get(id));
+    }
+
+    @Override
+    public synchronized User create(String email, String name, String passwordHash) {
+        if (findByEmail(email).isPresent()) {
+            throw new EmailTakenException();
+        }
+        User user = new User(users.size() + 1, email, name, passwordHash, Role.CUSTOMER);
+        users.put(user.id(), user);
+        return user;
+    }
+
+    @Override
+    public synchronized Optional<User> updateRole(long id, Role role) {
+        return Optional.ofNullable(users.computeIfPresent(id, (key, user) ->
+                new User(id, user.email(), user.name(), user.passwordHash(), role)));
+    }
+
+    @Override
+    public synchronized void updatePasswordHash(long id, String passwordHash) {
+        users.computeIfPresent(id, (key, user) ->
+                new User(id, user.email(), user.name(), passwordHash, user.role()));
+    }
+}
+```
+
+`auth/InMemoryRefreshTokensRepository.java`:
+
+```java
+package com.mamaput.mamaput.auth;
+
+import java.time.OffsetDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Optional;
+import org.springframework.context.annotation.Profile;
+import org.springframework.stereotype.Repository;
+
+@Repository
+@Profile("!postgres")
+public class InMemoryRefreshTokensRepository implements RefreshTokensRepository {
+
+    private final List<RefreshToken> tokens = new ArrayList<>();
+    private long nextId = 1;
+
+    @Override
+    public synchronized void create(long userId, String tokenHash, OffsetDateTime expiresAt) {
+        tokens.add(new RefreshToken(nextId++, userId, tokenHash, expiresAt, null, null));
+    }
+
+    @Override
+    public synchronized Optional<RefreshToken> findByHash(String tokenHash) {
+        return tokens.stream().filter(token -> token.tokenHash().equals(tokenHash)).findFirst();
+    }
+
+    @Override
+    public synchronized boolean markUsed(long id) {
+        for (int i = 0; i < tokens.size(); i++) {
+            RefreshToken token = tokens.get(i);
+            if (token.id() == id && token.usedAt() == null) {
+                tokens.set(i, new RefreshToken(id, token.userId(), token.tokenHash(), token.expiresAt(),
+                        OffsetDateTime.now(), token.revokedAt()));
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
+    public synchronized void revokeAllForUser(long userId) {
+        tokens.replaceAll(token -> token.userId() != userId || token.revokedAt() != null ? token
+                : new RefreshToken(token.id(), userId, token.tokenHash(), token.expiresAt(),
+                        token.usedAt(), OffsetDateTime.now()));
+    }
+}
+```
+
+`synchronized` lets one thread in at a time, so here too only one request can use up a token.
+
+## Step 3: only two hashes at a time
+<!-- bite: 92447d1b-9f80-46c3-8f1f-27c1004b643c -->
+
+Now the promise from part 1. Think of a kitchen with two burners. However many pots arrive, only two cook at once, and the others wait their turn.
+
+`auth/LimitedPasswordEncoder.java` stands in front of the real encoder:
+
+```java
+package com.mamaput.mamaput.auth;
+
+import java.time.Duration;
+import java.util.concurrent.Semaphore;
+import java.util.concurrent.TimeUnit;
+import java.util.function.Supplier;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+/** Passes every hash on to another encoder, but only a few at a time. */
+public class LimitedPasswordEncoder implements PasswordEncoder {
+
+    private final PasswordEncoder encoder;
+    private final Semaphore turns;
+    private final Duration longestWait;
+
+    public LimitedPasswordEncoder(PasswordEncoder encoder, int atOnce, Duration longestWait) {
+        this.encoder = encoder;
+        this.turns = new Semaphore(atOnce, true);   // true: first come, first served
+        this.longestWait = longestWait;
+    }
+
+    @Override
+    public String encode(CharSequence password) {
+        return inTurn(() -> encoder.encode(password));
+    }
+
+    @Override
+    public boolean matches(CharSequence password, String stored) {
+        return inTurn(() -> encoder.matches(password, stored));
+    }
+
+    @Override
+    public boolean upgradeEncoding(String stored) {
+        return encoder.upgradeEncoding(stored);   // only reads the text, so it needs no turn
+    }
+
+    private <T> T inTurn(Supplier<T> work) {
+        try {
+            if (!turns.tryAcquire(longestWait.toMillis(), TimeUnit.MILLISECONDS)) {
+                throw new LoginBusyException();
+            }
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+            throw new LoginBusyException();
+        }
+        try {
+            return work.get();
+        } finally {
+            turns.release();
+        }
+    }
+}
+```
+
+In `PasswordConfig`, wrap the encoder. Add these two lines under the other settings:
+
+```java
+    // Each hash needs 64 MB while it runs, so two at once need 128 MB at most.
+    private static final int HASHES_AT_ONCE = 2;
+    private static final Duration LONGEST_WAIT = Duration.ofSeconds(10);
+```
+
+and change the method:
+
+```java
+    @Bean
+    public PasswordEncoder passwordEncoder() {
+        PasswordEncoder encoder = new DelegatingPasswordEncoder("argon2", Map.of(
+                "argon2", new Argon2PasswordEncoder(ARGON2_SALT_LENGTH, ARGON2_HASH_LENGTH,
+                        ARGON2_PARALLELISM, ARGON2_MEMORY_KIB, ARGON2_ITERATIONS),
+                "bcrypt", new BCryptPasswordEncoder()));
+        return new LimitedPasswordEncoder(encoder, HASHES_AT_ONCE, LONGEST_WAIT);
+    }
+```
+
+The rest of the app only ever asks for a `PasswordEncoder`, so every hash now takes a turn: sign-up, login, wrong passwords, all of them. Nobody can forget the limit, because nobody can reach the encoder behind it.
+
+Someone who has waited 10 seconds is told to try again. That is a new kind of answer: the request was fine, and the server is busy. In `ErrorKind`, add `BUSY(503)` after `RULE_BROKEN(422)`, and create `auth/LoginBusyException.java`:
+
+```java
+package com.mamaput.mamaput.auth;
+
+import com.mamaput.mamaput.shared.ApiException;
+import com.mamaput.mamaput.shared.ErrorKind;
+
+public class LoginBusyException extends ApiException {
+
+    public LoginBusyException() {
+        super(ErrorKind.BUSY, "login-busy", "Many people are logging in right now. Please try again.");
+    }
+}
+```
+
+## Step 3: did the limit work?
+<!-- bite: 5739f472-894c-4e85-8973-deca961a976f -->
+
+We gave Java 256 MB and sent 20 logins at the same moment:
+
+| | Logged in | Failed | Time for all 20 |
+|---|---|---|---|
+| Without the limit | 2 | 18, with `OutOfMemoryError` | 7.3 seconds |
+| With the limit | 20 | 0 | 4.5 seconds |
+
+It's even faster with the limit, because Java isn't fighting for memory. In part 1 we expected about 3 seconds. The real number is higher, because two hashes running side by side slow each other down a little.
+
+**What does the limit cost us?** Waiting. And it can't tell Ada from an attacker. We sent 120 wrong logins together: 38 were answered, and 82 waited 10 seconds and got `503 login-busy`. If Ada had logged in at that moment, she might have been one of the 82. But the rest of the app kept working: `GET /menu` answered in 233 ms during the flood. So the limit turns "the whole app crashes" into "logging in is slow for a while". Stopping the flood itself is another job, and [[backend/frameworks/spring-boot/04-who-can-do-what/032-security-1|Security 1]] does it, with a limit on how many tries each person gets.
+
+Save this as `LimitedPasswordEncoderTest.java` in the `auth` test folder. It uses a pretend encoder that counts, so it needs no memory and takes about a second:
+
+```java
+package com.mamaput.mamaput.auth;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import java.time.Duration;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.junit.jupiter.api.Test;
+import org.springframework.security.crypto.password.PasswordEncoder;
+
+class LimitedPasswordEncoderTest {
+
+    /** Hashes nothing. It takes 50 ms, and remembers the most hashes it ever had at once. */
+    static class CountingEncoder implements PasswordEncoder {
+
+        final AtomicInteger running = new AtomicInteger();
+        final AtomicInteger most = new AtomicInteger();
+        final AtomicInteger finished = new AtomicInteger();
+
+        @Override
+        public String encode(CharSequence password) {
+            most.accumulateAndGet(running.incrementAndGet(), Math::max);
+            try {
+                Thread.sleep(50);
+            } catch (InterruptedException ex) {
+                throw new IllegalStateException(ex);
+            }
+            running.decrementAndGet();
+            finished.incrementAndGet();
+            return "hash";
+        }
+
+        @Override
+        public boolean matches(CharSequence password, String stored) {
+            return encode(password).equals(stored);
+        }
+    }
+
+    @Test
+    void neverRunsMoreThanTwoAtOnce() {
+        CountingEncoder counting = new CountingEncoder();
+        PasswordEncoder limited = new LimitedPasswordEncoder(counting, 2, Duration.ofSeconds(30));
+
+        try (var threads = Executors.newFixedThreadPool(20)) {
+            for (int i = 0; i < 10; i++) {
+                threads.submit(() -> limited.encode("jollof-is-life"));
+                threads.submit(() -> limited.matches("jollof-is-life", "hash"));
+            }
+        }   // the closing bracket waits for all twenty
+
+        assertEquals(20, counting.finished.get());
+        assertEquals(2, counting.most.get());
+    }
+
+    @Test
+    void refusesWhenTheWaitIsTooLong() throws Exception {
+        CountDownLatch started = new CountDownLatch(1);
+        CountDownLatch letGo = new CountDownLatch(1);
+        PasswordEncoder stuck = new CountingEncoder() {
+            @Override
+            public String encode(CharSequence password) {
+                started.countDown();
+                try {
+                    letGo.await();
+                } catch (InterruptedException ex) {
+                    throw new IllegalStateException(ex);
+                }
+                return "hash";
+            }
+        };
+        PasswordEncoder limited = new LimitedPasswordEncoder(stuck, 1, Duration.ofMillis(20));
+
+        try (var threads = Executors.newFixedThreadPool(1)) {
+            var first = threads.submit(() -> limited.encode("jollof-is-life"));
+            started.await();
+            assertThrows(LoginBusyException.class, () -> limited.encode("jollof-is-life"));
+            letGo.countDown();
+            assertEquals("hash", first.get());
+        }
+        assertEquals("hash", limited.encode("jollof-is-life"));   // the turn was given back
+    }
+}
+```
+
+## Step 4: what the client sends and gets
+<!-- bite: 79b97550-4ca7-4c51-89d9-62ee71871ceb -->
+
+`auth/SignupRequest.java`:
 
 ```java
 package com.mamaput.mamaput.auth;
@@ -315,6 +866,7 @@ import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
+import java.util.Locale;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
 public record SignupRequest(
@@ -323,15 +875,50 @@ public record SignupRequest(
         @NotBlank @Size(min = 10, max = 128) String password) {
 
     public SignupRequest {
-        email = email == null ? null : email.trim().toLowerCase();
+        email = email == null ? null : email.trim().toLowerCase(Locale.ROOT);
         name = name == null ? null : name.trim();
     }
 }
 ```
 
-Notice the password has a **maximum**, 128. Hashing is deliberately slow, so a 10-megabyte "password" would tie up a Tomcat thread. Length rules: at least 10, at most 128, and no silly "must contain a symbol" rules. Length beats complexity. (`LoginRequest` is email + a capped password; `RefreshRequest` is one `@NotBlank @Size(max = 200) String refreshToken`. Neither declares a `role` — unknown fields are stripped by the annotation above, which is why a signup body carrying `"role":"admin"` still creates a customer. Roles come only from our database.)
+The braces inside the record run before its values are stored, so ` Ada@Example.com ` becomes `ada@example.com` once, here, for everybody.
 
-And the outcome record — the exact JSON the phone consumes (`expiresIn` in seconds, the number a client schedules its refresh from):
+The password must have at least 10 characters. There's no "must contain a symbol" rule, because length protects more. It also has a **maximum** of 128, so nobody can send a password of many megabytes to keep our server busy.
+
+The record has no `role`. If somebody adds `"role": "admin"` to their sign-up, it's ignored, and they become a customer like everyone else.
+
+`auth/LoginRequest.java`, `auth/RefreshRequest.java`, and the answer, `auth/TokenPair.java`:
+
+```java
+package com.mamaput.mamaput.auth;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+import java.util.Locale;
+
+@JsonIgnoreProperties(ignoreUnknown = true)
+public record LoginRequest(
+        @NotBlank @Size(max = 254) String email,
+        @NotBlank @Size(max = 128) String password) {
+
+    public LoginRequest {
+        email = email == null ? null : email.trim().toLowerCase(Locale.ROOT);
+    }
+}
+```
+
+```java
+package com.mamaput.mamaput.auth;
+
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
+
+@JsonIgnoreProperties(ignoreUnknown = true)
+public record RefreshRequest(@NotBlank @Size(max = 200) String refreshToken) {
+}
+```
 
 ```java
 package com.mamaput.mamaput.auth;
@@ -340,7 +927,46 @@ public record TokenPair(String accessToken, String refreshToken, int expiresIn) 
 }
 ```
 
-`auth/AuthService.java` — a `@Service` bean with the constructor-injection shape every service in this subject already uses:
+`expiresIn` is in seconds. The phone uses it to know when to ask for a new token.
+
+## Step 4: the auth service
+<!-- bite: 18306eb4-ee1e-44bf-8562-68a171ee539d -->
+
+Two more refusals first. `auth/WrongEmailOrPasswordException.java` and `auth/InvalidRefreshTokenException.java`:
+
+```java
+package com.mamaput.mamaput.auth;
+
+import com.mamaput.mamaput.shared.ApiException;
+import com.mamaput.mamaput.shared.ErrorKind;
+
+public class WrongEmailOrPasswordException extends ApiException {
+
+    public WrongEmailOrPasswordException() {
+        super(ErrorKind.UNAUTHENTICATED, "wrong-email-or-password",
+                "The email or password is wrong.");
+    }
+}
+```
+
+```java
+package com.mamaput.mamaput.auth;
+
+import com.mamaput.mamaput.shared.ApiException;
+import com.mamaput.mamaput.shared.ErrorKind;
+
+public class InvalidRefreshTokenException extends ApiException {
+
+    // code is "invalid-refresh-token" or "refresh-token-reused" — the one exception
+    // here whose code varies by construction, because rotation's two refusals must
+    // stay distinguishable to the client.
+    public InvalidRefreshTokenException(String code) {
+        super(ErrorKind.UNAUTHENTICATED, code, "Please log in again.");
+    }
+}
+```
+
+And `auth/AuthService.java`, which brings everything together:
 
 ```java
 package com.mamaput.mamaput.auth;
@@ -425,123 +1051,164 @@ public class AuthService {
 }
 ```
 
-With its remaining refusals, all in the kind vocabulary so the advice door answers each in one shape (three small files in `auth/`, same pattern as `InvalidTokenException` above):
+Don't put `@Transactional` on these methods. In `refresh`, throwing the exception would undo the `revokeAllForUser` just before it, and the thief would keep the tokens. In `login`, everyone waiting for a turn would hold on to a database connection, and we only have 10.
+
+## Step 4: the four attacks it stops
+<!-- bite: 22465fb1-c0da-4936-b73d-c84e3decd68b -->
+
+1. **Finding out who our customers are.** "No account with that email" would tell a stranger that Ada isn't a customer. So a wrong email and a wrong password get the same answer. (Sign-up does still say when an email is taken. Many apps accept that, because the honest customer needs to know.)
+2. **Finding it out with a stopwatch.** If we answered straight away for an unknown email, the quick reply would give it away. So we check the password against a **dummy hash** anyway. We timed both: 317 ms for a wrong password, 318 ms for an unknown email.
+3. **Using a stolen refresh token later.** Each one works once. When Ada's phone refreshes, the copy the thief has is dead.
+4. **Using a stolen refresh token first.** Then Ada's phone arrives with a token that is *already used*. Two people have it, and we can't tell who is who. So we cancel **all** of that user's refresh tokens. Ada logs in again with her password, and the thief can't.
+
+**The price of number 4.** Sometimes there's no thief. Ada's phone refreshes, the network drops, and our answer never arrives. The phone tries again with the old token, and Ada is logged out. It's annoying, but safe.
+
+**Logging out** cancels all of that user's refresh tokens too, so logging out on one phone logs out the others. An access token that's already out keeps working until it expires, at most about 15 minutes later.
+
+## Step 4: test the service
+<!-- bite: a9b06680-5742-4a9e-8c2a-2e173478da63 -->
+
+Save this as `AuthServiceTest.java` in the `auth` test folder:
 
 ```java
 package com.mamaput.mamaput.auth;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
 import com.mamaput.mamaput.shared.ApiException;
-import com.mamaput.mamaput.shared.ErrorKind;
+import org.junit.jupiter.api.Test;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 
-public class WrongEmailOrPasswordException extends ApiException {
+class AuthServiceTest {
 
-    public WrongEmailOrPasswordException() {
-        super(ErrorKind.UNAUTHENTICATED, "wrong-email-or-password",
-                "The email or password is wrong.");
+    private final PasswordEncoder encoder = new PasswordConfig().passwordEncoder();
+    private final AccessTokens accessTokens =
+            new AccessTokensConfig().accessTokens("a-test-secret-of-at-least-32-characters");
+    private final UsersRepository users = new InMemoryUsersRepository();
+    private final AuthService auth =
+            new AuthService(users, new InMemoryRefreshTokensRepository(), accessTokens, encoder);
+
+    private TokenPair signUpAda() {
+        return auth.signup(new SignupRequest(" Ada@Example.com ", "Ada", "jollof-is-life"));
+    }
+
+    private void refused(String code, Runnable work) {
+        assertEquals(code, assertThrows(ApiException.class, work::run).code());
+    }
+
+    @Test
+    void signsUpAndLogsIn() {
+        AuthUser ada = accessTokens.verify(signUpAda().accessToken());
+        assertEquals(new AuthUser(1, Role.CUSTOMER), ada);
+        assertEquals(ada, accessTokens.verify(
+                auth.login(new LoginRequest("ADA@example.com", "jollof-is-life")).accessToken()));
+
+        refused("email-taken", this::signUpAda);
+        refused("wrong-email-or-password", () -> auth.login(new LoginRequest("ada@example.com", "wrong-password")));
+        refused("wrong-email-or-password", () -> auth.login(new LoginRequest("bayo@example.com", "jollof-is-life")));
+    }
+
+    @Test
+    void aRefreshTokenWorksOnce() {
+        String first = signUpAda().refreshToken();
+        String second = auth.refresh(first).refreshToken();
+        assertNotEquals(first, second);
+
+        refused("refresh-token-reused", () -> auth.refresh(first));
+        refused("invalid-refresh-token", () -> auth.refresh(second));   // the theft alarm ended this one too
+        refused("invalid-refresh-token", () -> auth.refresh("made-up"));
+    }
+
+    @Test
+    void loggingOutEndsTheRefreshToken() {
+        String token = signUpAda().refreshToken();
+        auth.logout(token);
+        refused("invalid-refresh-token", () -> auth.refresh(token));
+    }
+
+    @Test
+    void loggingInUpgradesAnOldHash() {
+        users.create("bayo@example.com", "Bayo", "{bcrypt}" + new BCryptPasswordEncoder().encode("amala-forever"));
+        auth.login(new LoginRequest("bayo@example.com", "amala-forever"));
+        assertTrue(users.findByEmail("bayo@example.com").orElseThrow().passwordHash().startsWith("{argon2}"));
+        auth.login(new LoginRequest("bayo@example.com", "amala-forever"));
     }
 }
 ```
+
+Also add one line at the start of the test in `PasswordConfigTest`, with an import for `assertInstanceOf`. It fails if anybody removes the limit:
 
 ```java
-package com.mamaput.mamaput.auth;
-
-import com.mamaput.mamaput.shared.ApiException;
-import com.mamaput.mamaput.shared.ErrorKind;
-
-public class InvalidRefreshTokenException extends ApiException {
-
-    // code is "invalid-refresh-token" or "refresh-token-reused" — the one exception
-    // here whose code varies by construction, because rotation's two refusals must
-    // stay distinguishable to the client.
-    public InvalidRefreshTokenException(String code) {
-        super(ErrorKind.UNAUTHENTICATED, code, "Please log in again.");
-    }
-}
+        assertInstanceOf(LimitedPasswordEncoder.class, encoder);
 ```
 
-```java
-package com.mamaput.mamaput.auth;
+Run them all:
 
-import com.mamaput.mamaput.shared.ApiException;
-import com.mamaput.mamaput.shared.ErrorKind;
-
-public class EmailTakenException extends ApiException {
-
-    public EmailTakenException() {
-        super(ErrorKind.CONFLICT, "email-taken",
-                "An account with this email already exists. Try logging in.");
-    }
-}
+```bash
+./mvnw test -Dtest='AccessTokensTest,LimitedPasswordEncoderTest,AuthServiceTest,PasswordConfigTest'
 ```
-
-Four careful decisions are hiding in there. Each one is a real attack being stopped.
-
-**1. Login never says which part was wrong.** "No account with that email" tells an attacker which emails are customers. So both cases give the same answer: "The email or password is wrong."
-
-**2. Login takes the same time either way.** If the email doesn't exist and we answered straight away, it would reply in 2 ms; a real account with a wrong password takes the hash's time, because `matches` runs. An attacker can *time* the answer and learn which emails exist anyway. So when there's no user, we still run `matches` against a **dummy hash**, made once at startup (the constructor's last line). Both paths take the same time.
-
-**3. Refresh tokens are single-use, and they rotate.** Every refresh gives back a *new* refresh token and marks the old one used. So a stolen refresh token stops working the moment the real app uses it.
-
-**4. Reuse means theft.** If a refresh token that's *already been used* comes back, two people have it: the real app and a thief. We can't tell which is which, so we revoke **every** refresh token that user has. Both get logged out; the real customer logs in again with their password, and the thief can't. This is called **refresh token rotation with reuse detection**.
-
-Note where the role in a refreshed token comes from: `users.findById(record.userId())` re-reads the row, so a refreshed token carries the current role. (Part 3 goes further for already-live access tokens; the exact freshness trade is argued there.)
 
 ## Seeing the two tokens
 <!-- bite: 03613d51-a06e-46a6-aee0-2533ec5b0b9b -->
 
-Here is the life of both tokens, including what happens when a thief replays an old refresh token.
+Follow one refresh token, number 1, from the login until somebody uses it a second time.
 
-![Access and refresh tokens: login gives a 15-minute signed access token (expiresIn 900) and a 30-day refresh token stored as a SHA-256 hash; every request sends the access token; refreshing marks the old refresh token used and gives a new pair; an old refresh token used again revokes every refresh token for that user with 401 refresh-token-reused.](../../../images/sb5-token-refresh.svg)
+![The life of a refresh token. Login gives an access token for 15 minutes and refresh token 1. Sending refresh token 1 the first time marks it used and gives a new access token and refresh token 2. Sending refresh token 1 a second time means two people have it, so every refresh token of that user is cancelled and the answer is 401 refresh-token-reused.](../../../images/sb5-token-refresh.svg)
 
 ## The Java in this lesson
 <!-- bite: 278c4461-148f-4312-be8a-e3edbdbfbce5 -->
 
-1. **`JwtClaimsSet.builder()...build()`**: A builder accumulating claims (issuer, audience, subject, expiry) into an immutable claims object the encoder signs. Each selector reads as the claim it sets.
-2. **`decoder.decode(token)` throwing `JwtException`**: One catch folds every decoder refusal — bad signature, wrong algorithm, expired — into this subject's one `401 invalid-token`. Library dialect stays inside `AccessTokens`; services see business words.
-3. **`catch (RuntimeException ex)` around the claim parse**: A well-signed token with an unparseable subject or unknown role is still refused as `invalid-token`. Signature proves origin; parse proves shape.
-4. **`SecureRandom` + `Base64.getUrlEncoder().withoutPadding()`**: The JDK's cryptographic random source and URL-safe text form — the same encoder family Listing 2's cursor used, now carrying 32 random bytes (43 characters, inside the refresh input's 200 cap).
-5. **A compact constructor on `SignupRequest`**: Parameters are reassigned (`email.trim().toLowerCase()`) before fields are set, so normalisation happens once, at the boundary every caller shares.
-6. **`users.findByEmail(...).orElse(null)` feeding the dummy hash**: `Optional` at the repository boundary, a plain value inside the service where the branch is the logic being read.
+1. **`implements PasswordEncoder` around another `PasswordEncoder`**: The class has the same methods as the thing it holds, and adds something on the way. This is called a **decorator**. Nothing else in the app has to change.
+2. **`tryAcquire(...)` and `release()`**: Take a place, waiting at most this long, and give it back. `release` sits in `finally`, so the place comes back even when the hash fails. Without that, two failures would close the login for good.
+3. **`Supplier<T>`**: This is a piece of work handed over as a value: `() -> encoder.encode(password)`. It lets `inTurn` wrap both `encode` and `matches`.
+4. **`catch (A | B | C ex)`**: One `catch` for three kinds of exception. A missing claim, a broken number and a bad signature all become `InvalidTokenException`.
+5. **`SecureRandom`**: This is the random generator for secrets. Plain `Random` can be predicted.
+6. **`Locale.ROOT` in `toLowerCase`**: Some languages lower-case letters differently. In Turkish, `I` doesn't become `i`. `ROOT` means "the same everywhere".
 
 ## Your project so far
 <!-- bite: e1becc2c-e39a-4d61-9f13-bbb3b4a29f57 -->
 
 ```text
 mama-put/
-├── pom.xml                                  ← + spring-security-oauth2-jose (Boot-managed version)
-├── src/main/resources/
-│   └── application.properties               ← + mama.put.jwt-secret=${JWT_SECRET:}
-└── src/main/java/com/mamaput/mamaput/
-    └── auth/
-        ├── AccessTokens.java                ← NEW: HS256 sign/verify, iss/aud pinned, 900 s
-        ├── AccessTokensConfig.java          ← NEW: encoder/decoder beans, secret length asserted
-        ├── AuthUser.java                    ← NEW: (id, role) identity record
-        ├── AuthService.java                 ← NEW: signup, login (+upgrade), refresh rotation, logout
-        ├── RefreshTokens.java               ← NEW: random tokens + SHA-256 hashes (JDK only)
-        ├── RefreshToken.java                ← NEW: the stored row shape
-        ├── RefreshTokensRepository.java     ← NEW: create / findByHash / markUsed / revokeAll
-        ├── PgRefreshTokensRepository.java   ← NEW: named binds, guarded markUsed
-        ├── InMemoryRefreshTokensRepository.java ← NEW: synchronized twin
-        ├── UsersRepository.java             ← NEW: findByEmail / findById / create / updateRole
-        ├── PgUsersRepository.java           ← NEW: 23505 → email-taken
-        ├── InMemoryUsersRepository.java     ← NEW: synchronized twin
-        ├── SignupRequest.java · LoginRequest.java · RefreshRequest.java ← NEW: door records
-        ├── TokenPair.java                   ← NEW: accessToken / refreshToken / expiresIn
-        └── ...Exception.java                ← NEW: invalid-token, wrong-email-or-password,
-                                               invalid-refresh-token/-reused, email-taken
+├── pom.xml                                       ← + spring-security-oauth2-jose
+└── src/
+    ├── main/
+    │   ├── resources/application.properties      ← + mama.put.jwt-secret
+    │   └── java/com/mamaput/mamaput/
+    │       ├── shared/ErrorKind.java             ← + BUSY(503)
+    │       └── auth/
+    │           ├── PasswordConfig.java           ← two hashes at a time
+    │           ├── LimitedPasswordEncoder.java   ← NEW
+    │           ├── AccessTokens.java · AccessTokensConfig.java · AuthUser.java        ← NEW
+    │           ├── RefreshTokens.java · RefreshToken.java                             ← NEW
+    │           ├── RefreshTokensRepository.java · Pg… · InMemory…                     ← NEW
+    │           ├── UsersRepository.java · Pg… · InMemory…                             ← NEW
+    │           ├── SignupRequest · LoginRequest · RefreshRequest · TokenPair          ← NEW
+    │           ├── AuthService.java              ← NEW: sign-up, login, refresh, logout
+    │           └── five …Exception.java files    ← NEW
+    └── test/
+        ├── resources/config/application.properties   ← NEW: a fake key for tests
+        └── java/com/mamaput/mamaput/auth/
+            ├── AccessTokensTest · LimitedPasswordEncoderTest · AuthServiceTest        ← NEW
+            └── PasswordConfigTest.java               ← + checks the limit is there
 ```
 
-Only `auth/` changed (plus the properties line). No route calls the service yet; part 3 adds the routes.
+No route calls the service yet. Part 3 adds them.
 
 ## Common pitfalls
 <!-- bite: 88cf99dd-e3ff-4672-8951-62d8c3a4ab15 -->
 
-1. **"No account with that email."** It tells attackers who your customers are. One message for both cases, and the same timing (the dummy hash).
-2. **Secrets in JWTs.** They're readable by anyone. Ids and roles only.
-3. **Accepting any algorithm, issuer or audience.** Pin the algorithm on the decoder (`HS256`), and check issuer and audience in `verify` — a valid signature from the wrong service is still the wrong service.
-4. **Long-lived access tokens.** A stolen 30-day token is a 30-day problem. Keep access short (900 s here) and refresh with rotation.
-5. **Refresh tokens stored in plain text.** Store their SHA-256 hashes (64 hex characters); the token itself exists only in the response and the phone.
-6. **A weak or committed `JWT_SECRET`.** Anyone with it can become admin. Long, random, from the environment, never in git — and the startup refusal names the variable without printing its value.
+1. **Saying "no account with that email".** Give one answer for both mistakes, and take the same time over both.
+2. **Putting secrets in a JWT.** Anybody holding it can read it.
+3. **Checking only the signature.** Pin the algorithm, and check who made the token and who it's for.
+4. **Access tokens that last for days.** A stolen one works until it expires. Keep it short, and refresh.
+5. **Storing refresh tokens as they are.** Store the hash. The token itself lives only on the phone.
+6. **Waiting for ever for a turn.** Without a longest wait, a crowd just makes an endless queue. After 10 seconds, say "try again".
+7. **Forgetting `JWT_SECRET` in a new terminal.** `export` lasts only for that terminal. A new key also makes all the old access tokens invalid.
 
 ## Check your understanding
 <!-- bite: 04c3889d-9729-4f73-a2ca-9f0af06a6db0 -->
@@ -553,39 +1220,39 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Passwords are chosen by people and often guessable, so each guess must be slow and expensive. Refresh tokens are 32 random bytes, impossible to guess however fast the hash, so a fast hash is fine and lets us look them up quickly by the stored hash.
+   People choose passwords that can be guessed, so each guess must be slow and expensive. A refresh token is 32 random bytes, which nobody can guess however fast the hash is. A fast hash also lets us find the token in the table by its hash.
 
    </details>
 
 2. <!-- q: open id="499793bd" -->
-   A thief copies Ada's refresh token. Ada's app refreshes first. What happens when the thief tries to use it?
+   A thief copies Ada's refresh token. Ada's phone refreshes first. What happens when the thief tries to use his copy?
 
    <details><summary>Answer</summary>
 
-   Ada's refresh marked that token used and gave her a new one. The thief's attempt finds a used token (`markUsed` returns false), so it's treated as theft: every refresh token for Ada is revoked and the thief gets `401 refresh-token-reused`. Ada logs in again with her password; the thief can't.
+   Ada's refresh marked that token as used and gave her a new one. The thief brings a used token, so we treat it as theft: all of Ada's refresh tokens are cancelled, and he gets `401 refresh-token-reused`. Ada logs in again with her password. The thief can't.
 
    </details>
 
 3. <!-- q: mcq id="95f50833" -->
    Someone decodes their access token, changes `"role":"customer"` to `"role":"admin"`, and sends it. What happens?
 
-   - [x] `401 invalid-token`: the signature no longer matches, so the decoder refuses it
+   - [x] `401 invalid-token`: the signature no longer fits the text
    - [ ] They become an admin until the token expires
-   - [ ] `400`, because the role isn't in the schema
+   - [ ] `400`, because the role isn't allowed in the request
    - [ ] It works until the next refresh
 
    <details><summary>Answer</summary>
 
-   The signature no longer matches the changed payload, so `decoder.decode` throws a `JwtException`, folded into `InvalidTokenException`. Without the secret, nobody can sign the changed token.
+   The signature was worked out from the old text. For the new text you need a new signature, and only somebody with our secret key can make one.
 
    </details>
 
 4. <!-- q: open id="3e6f6c28" -->
-   Why does login run `matches` against a dummy hash when there's no user with that email?
+   Why does login check the password against a dummy hash when there's no user with that email?
 
    <details><summary>Answer</summary>
 
-   So "no such email" and "wrong password" take the same time. Otherwise an attacker could time the answers and learn which emails have accounts.
+   So that "no such email" and "wrong password" take the same time. Otherwise a stranger could time the answers and find out which emails have accounts.
 
    </details>
 
@@ -594,40 +1261,55 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   15 × 60 = 900 — `AccessTokens.ACCESS_TOKEN_SECONDS`, the same constant the signer stamps into `exp`.
+   15 × 60 = 900.
 
    </details>
 
 6. <!-- q: mcq id="f24fb827" -->
-   A token arrives whose header says `"alg":"none"` with an empty signature. The decoder was built with `.macAlgorithm(MacAlgorithm.HS256)`. What happens?
+   A token arrives whose first part says `"alg":"none"`, with no signature. The decoder was built with `.macAlgorithm(MacAlgorithm.HS256)`. What happens?
 
-   - [x] The decoder refuses it before claims are read: only HS256 is accepted
-   - [ ] It verifies, because the payload is well-formed JSON
-   - [ ] It verifies only on routes that allow anonymous callers
-   - [ ] Spring upgrades it to HS256 automatically
+   - [x] It's refused, because only HS256 is accepted
+   - [ ] It's accepted, because the JSON is correct
+   - [ ] It's accepted on routes that need no login
+   - [ ] Spring signs it with HS256 for us
 
    <details><summary>Answer</summary>
 
-   Pinning the decoder's algorithm is the check: `none`-algorithm tokens are refused at decode time, never reaching the issuer/audience/role parse in `verify`.
+   The token doesn't get to choose how it's checked. We decide: HS256, or refused.
+
+   </details>
+
+7. <!-- q: mcq id="b7d04c51" -->
+   Only two passwords may be hashed at once, and each hash needs 64 MB. Fifty people log in at the same moment. How much memory do the hashes need at most?
+
+   - [x] 128 MB
+   - [ ] 64 MB
+   - [ ] 3,200 MB
+   - [ ] It depends on how long the passwords are
+
+   <details><summary>Answer</summary>
+
+   Two at a time × 64 MB = 128 MB, however many people are waiting. Without the limit it could reach 50 × 64 = 3,200 MB.
 
    </details>
 
 ## Practice
 <!-- bite: 7af114aa-3fb3-4ab2-886b-38d0f5964be7 -->
 
-1. In a scratch test, sign an access token for user 1 with `AccessTokens`, then split it at the dots and base64url-decode the middle part.
-2. Change one character of the token and call `verify`. Then encode one password twice with the delegating encoder from part 1 and print both texts.
+1. In a test, sign a token for user 1 and print it. Split it at the dots, and decode the middle part with `Base64.getUrlDecoder()`. Read what anybody could read.
+2. In `LimitedPasswordEncoderTest`, change the first test to allow 3 at once. What will the failure say? Guess, then run it. Put it back.
+3. Delete the line `refreshTokens.revokeAllForUser(record.userId());` from `refresh`, and run `AuthServiceTest`. Which test notices, and which attack is open again? Put it back.
 
-**Done when** the decoded middle shows the user id and role in plain JSON (which is why secrets never go in a JWT), the changed token is refused as `invalid-token`, and the two encoded texts differ while both `matches` the right password.
+**Done when** you have read the role inside your own token, both failures said what you expected, and all the tests pass again.
 
 ## Before moving on
 <!-- bite: 04413393-cf28-4115-83ff-26d68b70411e -->
 
-We can sign up, log in, refresh with rotation, catch a stolen refresh token, and log out, all inside the auth service.
+We can sign up, log in, refresh, catch a stolen refresh token and log out, and a crowd of logins can't crash us.
 
-But no route calls it, and no request carries a user yet. `POST /orders` still has no idea who's ordering.
+But no route calls any of it. `POST /orders` still has no idea who is ordering.
 
-**Next:** [[backend/frameworks/spring-boot/04-who-can-do-what/029-authentication-3|Authentication 3: The Current User and the Routes]]. A filter that attaches the current user to every request, a gate interceptor for the routes that need one, and the auth routes themselves.
+**Next:** [[backend/frameworks/spring-boot/04-who-can-do-what/029-authentication-3|Authentication 3: The Current User and the Routes]]. We read the token on every request, and give the routes the user it belongs to.
 
 ## Related
 <!-- bite: 838851e2-0c2a-48c7-b046-6ff0b0ce83bf -->
@@ -638,5 +1320,5 @@ But no route calls it, and no request carries a user yet. `POST /orders` still h
 ## About this lesson
 <!-- bite: 8ad421b7-6872-4c2c-8861-02fe6cb57542 -->
 
-- **Not run yet:** Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/04-who-can-do-what/026-authentication-2|Authentication 2: Access and Refresh Tokens]]. Written from that lesson in Spring idiom (Spring's JOSE support — `spring-security-oauth2-jose` over Nimbus — chosen aloud over a standalone JWT library, HS256 pinned on the decoder with issuer/audience checked in `verify`, refresh tokens as JDK `SecureRandom` values hashed with SHA-256, the guarded `markUsed` statement from Data with PostgreSQL 3 reused as the rotation claim), against the part-1 tables and encoder bean, and not run as a whole. Every class printed here was compiled while writing against hand-written Spring stubs with the local Java 21 (including stub JOSE/encoder/config classes), and the token arithmetic (900 s, 30 days), the SHA-256 hex length and the route counts were modelled in the batch diagram script — but no Maven resolution, no Nimbus signing or decoding, no builder spelling and no HTTP answer was observed, there being no Spring jars locally and no network installs; the JOSE builder/constructor names (`JwtClaimsSet.builder`, `JwsHeader.with`, `JwtEncoderParameters.from`, `ImmutableSecret`, `NimbusJwtDecoder.withSecretKey(...).macAlgorithm(...)`) and the Boot parent's management of the JOSE artifact's version head this batch's live-check list. Lessons pin `postgres:17`.
-- **Level:** Intermediate → Advanced. Lesson 28, part 2 of 3 on authentication, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers JOSE signing and verification with pinned algorithm, issuer and audience, random refresh tokens stored as hashes, rotation with reuse detection, dummy-hash login timing, and password-hash upgrading on login.
+- **Run:** 2026-12-24, on Spring Boot 4.2.1 (Spring Security 7.2.1), Java 21.0.13 and PostgreSQL 18.6. All the tests here pass, and the numbers are from real runs: 20 logins at once with Java limited to 256 MB, with and without the limit, and 120 wrong logins through the routes of part 3. The PostgreSQL repositories were tested through those routes too. Practice tasks 2 and 3 were run; task 1 was done with a small script, not in a test.
+- **Level:** Intermediate. Lesson 28, part 2 of 3 on authentication, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers signing and checking JWTs, refresh tokens with rotation and reuse detection, the dummy hash, upgrading old password hashes, and limiting how many passwords are hashed at once.
