@@ -1,143 +1,236 @@
 ---
-id: 8fc65234-de3a-45db-8a70-a1879961569c
+id: dc943114-0848-4a13-a584-7df51d713796
 kind: exam
 minutes: 120
-choose: 4
+choose: 3
 ---
 
-# SSG 511 Mock Exam 2
+# SSG 511 Mock Exam 2: The 2024/25 Paper
 
-A full practice paper in the format of the real SSG 511 exam, with new questions. Take it after Mock 1, closed book, on paper, with a calculator and graph paper, in one go.
+This is the real 2024/2025 SSG 511 (Computer Graphics) exam, set out as a timed paper. Take it after Mock 1. Sit it closed book, on paper, with a calculator and graph paper, in one go. Question 5 is the exception: it is done at a computer.
 
-**Instructions:** answer **Question 1 and any other three** questions. Question 1 carries 35 marks and the others 10 each, so the paper is out of 65 marks. Time allowed: **2 hours**. Draw neat diagrams where a question asks for one. The worked answers and marking scheme open after you submit; mark your own long answers against them honestly. (The app counts your best four questions, so answer Question 1: it is worth the most.)
+**Instructions:** answer **Question 1 and any other two questions**. Question 1 carries 30 marks and the others 15 each, so the paper is out of 60 marks. Time allowed: **2 hours**. Show all your working, because most of the marks are for the steps. Draw neat diagrams where a question asks for one. The app counts your best three questions, so answer Question 1: it is worth the most. Worked answers open after you submit; mark your long answers against them honestly.
 
 ## Question 1
 
-### (a) Antialiasing
-<!-- q: open id="2262d650" marks="5" -->
+### (a) Why line algorithms matter, and why Bresenham
+<!-- q: open id="3194f820" marks="5" -->
 
-What is antialiasing? Describe three methods of antialiasing a line, and state the price you pay for a smoother line. (5 marks)
+Why are line and curve drawing algorithms important in computer graphics? State three reasons why Bresenham's algorithm is preferred over the digital differential analyser (DDA) for practical applications. (5 marks)
 
 <details><summary>Solution</summary>
 
-**Definition (1 mark).** Aliasing is the staircase ("jaggies") a line gets because each pixel can only be fully on or fully off. Antialiasing is any method that reduces this, usually by giving the edge pixels in-between intensities.
+**Why they matter (2 marks).** A screen is a grid of pixels, so it can't hold a true line or curve. Every edge, chart, letter and CAD drawing must first be turned into a set of pixels, and line and curve algorithms do that job. They run millions of times a second, so they must be **accurate** (no gaps, pixels close to the true line) and **fast**.
 
-**Methods (1 mark each, any three):**
+**Three reasons for Bresenham (3 marks), one mark each:**
 
-1. **Higher resolution:** more, smaller pixels make smaller steps; it costs memory and time.
-2. **Area sampling:** set each pixel's intensity in proportion to how much of it the line covers, so a pixel 30% covered gets 30% intensity (Wu's algorithm is the well-known example).
-3. **Supersampling:** compute several samples per pixel (say a 2 × 2 grid) and average them; MSAA is the cheaper hardware form that only does this near edges.
-4. **Pixel phasing:** the display shifts pixel positions by fractions of a pixel so lines and curves land more exactly.
+1. **Whole numbers only.** It adds, subtracts and compares integers. DDA adds a decimal and rounds it at every step.
+2. **No build-up of error.** DDA adds a slope that may already be rounded, so on a long line the error grows. Bresenham's decision parameter is exact, so the last pixel is always the end point.
+3. **Faster and cheaper.** Integer steps take less time than decimal steps with rounding, and they are simple enough to build into hardware.
 
-**The price (1 mark).** Antialiased lines look smoother but also softer (a little fuzzy), and they need more computation.
-
-**Revise:** [[computer-graphics/08-line-drawing-and-antialiasing-6|Line Drawing 6: Antialiasing]].
+**Revise:** [[computer-graphics/03-line-drawing-and-antialiasing-1|Line Drawing 1]], [[computer-graphics/04-line-drawing-and-antialiasing-2|Line Drawing 2]], [[computer-graphics/05-line-drawing-and-antialiasing-3|Line Drawing 3]].
 
 </details>
 
-### (b) Bresenham for gentle slopes
-<!-- q: open id="1a345cc9" marks="15" -->
+### (b) The decision parameter for gentle slopes
+<!-- q: open id="ea169c30" marks="10" -->
 
-With illustration, derive the decision parameter and its update for Bresenham's line algorithm when $0 < m < 1$. Given the end points $A(2,3)$ and $B(12,7)$, construct a table and produce the plot to rasterise $AB$. (15 marks)
+The figure shows one step of Bresenham's line scan conversion algorithm. The slope of the line is $m$, the last pixel plotted is $(x_k, y_k)$, and the next pixel is either the lower candidate $(x_k + 1, y_k)$ or the upper candidate $(x_k + 1, y_k + 1)$.
+
+![At column x_k + 1 the true line sits at height y between the lower pixel y_k and the upper pixel y_k + 1; d_lower is the gap down to y_k and d_upper the gap up to y_k + 1](../../computer-graphics/images/bresenham-two-distances.svg)
+
+Show that for a line segment with $0 \le m \le 1$ or $-1 \le m \le 0$, the decision parameter is given by
+
+$$p_{k+1} = \begin{cases} p_k + 2\Delta y, & p_k < 0 \\ p_k + 2\Delta y - 2\Delta x, & p_k > 0 \end{cases}$$
+
+(10 marks)
 
 <details><summary>Solution</summary>
 
-**The derivation (8 marks).** For $0 < m < 1$, **step in $x$** by 1 and decide whether $y$ moves.
+Start with $0 \le m \le 1$. The line runs more than it rises, so $x$ goes up by 1 at every step, and we only decide whether $y$ moves.
 
-1. **Set up (1 mark).** At $(x_k, y_k)$, the next column is $x_k + 1$, where the true line is at $y = m(x_k + 1) + b$. The candidates are $y_k$ (stay) and $y_k + 1$ (move up).
-2. **The two distances (2 marks).** $d_1 = y - y_k = m(x_k + 1) + b - y_k$ and $d_2 = (y_k + 1) - y = y_k + 1 - m(x_k + 1) - b$. Draw one column with the two candidate pixels, the true line between them, and $d_1$ and $d_2$ marked.
-3. **The difference (1 mark).** $d_1 - d_2 = 2m(x_k + 1) - 2y_k + 2b - 1$. Negative means the lower pixel is nearer.
-4. **Clear the fraction (2 marks).** Multiply by $dx > 0$: $p_k = dx(d_1 - d_2) = 2dy\,x_k - 2dx\,y_k + c$. $p_k < 0$: keep $y_k$; $p_k \ge 0$: move to $y_k + 1$.
-5. **The update (1 mark).** $p_{k+1} = p_k + 2dy$ if $y$ stayed, $p_{k+1} = p_k + 2dy - 2dx$ if $y$ moved.
-6. **The start (1 mark).** $p_0 = 2dy - dx$.
+**Step 1: the height of the true line at the next column (1 mark).**
 
-**The table (4 marks).** $dx = 10$, $dy = 4$, so $2dy = 8$, $2dy - 2dx = -12$, $p_0 = 8 - 10 = -2$.
+$$\begin{aligned}
+y &= mx + b &&\text{put } x_k + 1 \text{ in for } x \\
+y &= m(x_k + 1) + b
+\end{aligned}$$
 
-| $k$ | $p_k$ | $y$ moves? | Next pixel | $p_{k+1}$ |
-|---|---|---|---|---|
-| start | | | (2, 3) | |
-| 0 | −2 | no | (3, 3) | 6 |
-| 1 | 6 | yes | (4, 4) | −6 |
-| 2 | −6 | no | (5, 4) | 2 |
-| 3 | 2 | yes | (6, 5) | −10 |
-| 4 | −10 | no | (7, 5) | −2 |
-| 5 | −2 | no | (8, 5) | 6 |
-| 6 | 6 | yes | (9, 6) | −6 |
-| 7 | −6 | no | (10, 6) | 2 |
-| 8 | 2 | yes | (11, 7) | −10 |
-| 9 | −10 | no | (12, 7) | −2 |
+**Step 2: the two gaps (2 marks).**
 
-**The plot (3 marks).**
+$$\begin{aligned}
+d_{lower} &= y - y_k &&\text{put step 1 in for } y \\
+d_{lower} &= m(x_k + 1) + b - y_k
+\end{aligned}$$
 
-![Bresenham from (2,3) to (12,7), slope 0.4: x steps every time; p is written under each column and y moves only on the columns outlined in orange, where p was 0 or more](../../computer-graphics/images/paper-m2-bresenham-2-3-to-12-7.svg)
+$$\begin{aligned}
+d_{upper} &= (y_k + 1) - y &&\text{put step 1 in for } y \\
+d_{upper} &= (y_k + 1) - [m(x_k + 1) + b] &&\text{open the brackets} \\
+d_{upper} &= y_k + 1 - m(x_k + 1) - b
+\end{aligned}$$
 
-**What to check in your drawing:**
+**Step 3: the difference between the gaps (1 mark).**
 
-- The illustration shows one column $x_k + 1$, the two candidates, the true line and $d_1$, $d_2$.
-- The table starts at $p_0 = -2$, and $y$ moves exactly 4 times ($dy = 4$).
-- The plot has 11 pixels, one in each column from $x = 2$ to 12, ending exactly on $(12, 7)$.
+$$\begin{aligned}
+D &= d_{lower} - d_{upper} &&\text{put step 2 in} \\
+D &= [m(x_k + 1) + b - y_k] - [y_k + 1 - m(x_k + 1) - b] &&\text{open the brackets} \\
+D &= m(x_k + 1) + b - y_k - y_k - 1 + m(x_k + 1) + b &&\text{collect like terms} \\
+D &= 2m(x_k + 1) - 2y_k + 2b - 1
+\end{aligned}$$
 
-**Revise:** [[computer-graphics/05-line-drawing-and-antialiasing-3|Line Drawing 3: Bresenham for Gentle Slopes]].
+If $D$ is negative, the lower pixel is nearer. If $D$ is positive, the upper pixel is nearer.
+
+**Step 4: clear the fraction (2 marks).** The slope $m = \dfrac{\Delta y}{\Delta x}$ is a fraction. $\Delta x$ is positive, so multiplying $D$ by it does not change the sign. Call the result $p_k$.
+
+$$\begin{aligned}
+p_k &= \Delta x \, D &&\text{put step 3 in for } D \\
+p_k &= \Delta x\,[2m(x_k + 1) - 2y_k + 2b - 1] &&\text{put } \tfrac{\Delta y}{\Delta x} \text{ in for } m \\
+p_k &= \Delta x\left[2\tfrac{\Delta y}{\Delta x}(x_k + 1) - 2y_k + 2b - 1\right] &&\text{multiply by } \Delta x \\
+p_k &= 2\Delta y(x_k + 1) - 2\Delta x\,y_k + \Delta x(2b - 1) &&\text{open the first bracket} \\
+p_k &= 2\Delta y\,x_k + 2\Delta y - 2\Delta x\,y_k + \Delta x(2b - 1) &&\text{call the parts that never change } c \\
+p_k &= 2\Delta y\,x_k - 2\Delta x\,y_k + c
+\end{aligned}$$
+
+Here $c = 2\Delta y + \Delta x(2b - 1)$.
+
+**Step 5: how $p$ changes in one step (2 marks).** Write step 4 again for the next pixel, then take $p_k$ away. $c$ is the same in both, so it cancels.
+
+$$\begin{aligned}
+p_{k+1} - p_k &= [2\Delta y\,x_{k+1} - 2\Delta x\,y_{k+1} + c] - [2\Delta y\,x_k - 2\Delta x\,y_k + c] &&\text{open the brackets} \\
+p_{k+1} - p_k &= 2\Delta y\,x_{k+1} - 2\Delta x\,y_{k+1} + c - 2\Delta y\,x_k + 2\Delta x\,y_k - c &&\text{cancel } c \\
+p_{k+1} - p_k &= 2\Delta y\,x_{k+1} - 2\Delta x\,y_{k+1} - 2\Delta y\,x_k + 2\Delta x\,y_k &&\text{group the } x \text{ and } y \text{ terms} \\
+p_{k+1} - p_k &= 2\Delta y(x_{k+1} - x_k) - 2\Delta x(y_{k+1} - y_k) &&x \text{ moves by 1, so put 1 in} \\
+p_{k+1} - p_k &= 2\Delta y - 2\Delta x(y_{k+1} - y_k) &&\text{add } p_k \text{ to both sides} \\
+p_{k+1} &= p_k + 2\Delta y - 2\Delta x(y_{k+1} - y_k)
+\end{aligned}$$
+
+**Step 6: the two cases (1 mark).**
+
+- $p_k < 0$: the lower pixel is chosen, so $y_{k+1} - y_k = 0$ and $p_{k+1} = p_k + 2\Delta y$.
+- $p_k > 0$: the upper pixel is chosen, so $y_{k+1} - y_k = 1$ and $p_{k+1} = p_k + 2\Delta y - 2\Delta x$.
+
+If $p_k = 0$ the two pixels are equally near. Either is correct, and the usual choice is the upper one.
+
+**Step 7: slopes from $-1$ to $0$ (1 mark).** Turn the picture upside down. The falling line becomes a rising line with slope between 0 and 1, and all the gaps stay the same size. So the same rule works, with $\Delta y$ taken as the positive size of the fall, $|y_{end} - y_{start}|$, and $y$ going **down** by 1 where it went up before.
+
+![Bresenham on a line rising with slope 0.4 and on its mirror image falling with slope -0.4: x steps by 1 on both, the p values are the same on both, -1, 3, -3, 1, -5, and y moves by one pixel, up on the first and down on the second, after p = 3 and p = 1](../../computer-graphics/images/ssg511-bresenham-two-slopes.svg)
+
+**Revise:** [[computer-graphics/05-line-drawing-and-antialiasing-3|Line Drawing 3: Bresenham for Gentle Slopes]], [[computer-graphics/06-line-drawing-and-antialiasing-4|Line Drawing 4]] (every direction).
 
 </details>
 
-### (c)(i) A particle in the plane: control points
-<!-- q: open id="15315cb0" marks="6" -->
+### (c)(i) The particle: equations and control points
+<!-- q: open id="64263798" marks="6" -->
 
-A particle moves in $\mathbb{R}^2$ along a cubic Bézier curve $B(t)$, $0 \le t \le 1$. At $t = 0$ it is at $(1,2)$ with velocity $(9,3)$; at $t = 1$ it is at $(10,2)$ with velocity $(3,-6)$. Write the equations for its position and velocity, and find the four control points. (6 marks)
+A particle is animated in $\mathbb{R}^3$ so that it starts at $(0, 0, 0)$ at time $t = 0$ and arrives at $(4, 0, 2)$ at time $t = 1$. The initial velocity (at time $t = 0$) is $(6, 0, 0)$ and its final velocity (at time $t = 1$) is $(0, 0, 3)$. The motion is modelled with a degree-three Bézier curve $B(t)$. Derive the equations for computing the position and velocity of the particle, and give the control points $P_1$ and $P_2$. (6 marks)
 
 <details><summary>Solution</summary>
 
-**Position and velocity (2 marks).** $B(t) = (1-t)^3P_0 + 3t(1-t)^2P_1 + 3t^2(1-t)P_2 + t^3P_3$ and $B'(t) = 3\left[(1-t)^2(P_1 - P_0) + 2t(1-t)(P_2 - P_1) + t^2(P_3 - P_2)\right]$, so $B'(0) = 3(P_1 - P_0)$ and $B'(1) = 3(P_3 - P_2)$.
+**Position (1 mark).** A degree-three Bézier curve has four control points:
 
-**Control points (4 marks).**
+$$B(t) = (1-t)^3P_0 + 3t(1-t)^2P_1 + 3t^2(1-t)P_2 + t^3P_3$$
 
-- $P_0 = (1,2)$ and $P_3 = (10,2)$, the end points.
-- $P_1 = P_0 + \tfrac13(9,3) = (4,3)$.
-- $P_2 = P_3 - \tfrac13(3,-6) = (10,2) - (1,-2) = (9,4)$.
+**Velocity (2 marks).** Velocity is how fast the position changes, so differentiate with respect to $t$ and group the terms:
 
-![The particle path: control points P0(1,2), P1(4,3), P2(9,4), P3(10,2) with the control polygon dashed; the curve leaves P0 towards P1 and arrives at P3 from P2, passing B(1/2) = (6.25, 3.125)](../../computer-graphics/images/paper-m2-q1c-particle.svg)
+$$B'(t) = 3(1-t)^2(P_1 - P_0) + 6t(1-t)(P_2 - P_1) + 3t^2(P_3 - P_2)$$
+
+At the two ends only one term is left: $B'(0) = 3(P_1 - P_0)$ and $B'(1) = 3(P_3 - P_2)$.
+
+**What we know:** $P_0 = (0, 0, 0)$, $P_3 = (4, 0, 2)$, $B'(0) = (6, 0, 0)$, $B'(1) = (0, 0, 3)$. **What we want:** $P_1 = ?$ and $P_2 = ?$
+
+**The first control point (1 mark):**
+
+$$\begin{aligned}
+B'(0) &= 3(P_1 - P_0) &&\text{divide both sides by 3} \\
+\tfrac13 B'(0) &= P_1 - P_0 &&\text{add } P_0 \text{ to both sides} \\
+P_1 &= P_0 + \tfrac13 B'(0) &&\text{put the values in} \\
+P_1 &= (0, 0, 0) + \tfrac13(6, 0, 0) &&\text{multiply} \\
+P_1 &= (0, 0, 0) + (2, 0, 0) &&\text{add} \\
+P_1 &= \mathbf{(2, 0, 0)}
+\end{aligned}$$
+
+**The second control point (1 mark):**
+
+$$\begin{aligned}
+B'(1) &= 3(P_3 - P_2) &&\text{divide both sides by 3} \\
+\tfrac13 B'(1) &= P_3 - P_2 &&\text{add } P_2 \text{ to both sides} \\
+P_2 + \tfrac13 B'(1) &= P_3 &&\text{subtract } \tfrac13 B'(1) \text{ from both sides} \\
+P_2 &= P_3 - \tfrac13 B'(1) &&\text{put the values in} \\
+P_2 &= (4, 0, 2) - \tfrac13(0, 0, 3) &&\text{multiply} \\
+P_2 &= (4, 0, 2) - (0, 0, 1) &&\text{subtract} \\
+P_2 &= \mathbf{(4, 0, 1)}
+\end{aligned}$$
+
+**The particle's own equations (1 mark).** Put the four points into $B(t)$ and collect the powers of $t$:
+
+- position: $B(t) = (6t - 2t^3,\ 0,\ 3t^2 - t^3)$
+- velocity: $B'(t) = (6 - 6t^2,\ 0,\ 6t - 3t^2)$
+
+Check: the velocity is $(6, 0, 0)$ at $t = 0$ and $(0, 0, 3)$ at $t = 1$, as the question says.
 
 **Revise:** [[computer-graphics/21-curves-3|Curves 3: The Cubic Bézier: Velocity and End Conditions]].
 
 </details>
 
 ### (c)(ii) The position at t = ½
-<!-- q: gap id="08fb197b" marks="3" answers="6.25|25/4;3.125|25/8" -->
+<!-- q: gap id="15f12c09" marks="3" answers="2.75|11/4;0;0.625|5/8" -->
 
-A cubic Bézier curve has control points $P_0 = (1,2)$, $P_1 = (4,3)$, $P_2 = (9,4)$ and $P_3 = (10,2)$. Find $B(\tfrac12)$. (3 marks)
+A particle moves on the cubic Bézier curve with control points $P_0 = (0, 0, 0)$, $P_1 = (2, 0, 0)$, $P_2 = (4, 0, 1)$ and $P_3 = (4, 0, 2)$. Find the position of the particle at time $t = \tfrac12$. (3 marks)
 
-$B(\tfrac12) = ($ ___ , ___ $)$
+$B(\tfrac12) = ($ ___ , ___ , ___ $)$
 
 <details><summary>Solution</summary>
 
-$$B\!\left(\tfrac12\right) = \frac{P_0 + 3P_1 + 3P_2 + P_3}{8} = \frac{(1 + 12 + 27 + 10,\ 2 + 9 + 12 + 2)}{8} = \frac{(50, 25)}{8} = (6.25,\ 3.125).$$
+**Put $t = \tfrac12$ in the position equation (1 mark), then work it out (2 marks):**
+
+$$\begin{aligned}
+B(t) &= (1-t)^3P_0 + 3t(1-t)^2P_1 + 3t^2(1-t)P_2 + t^3P_3 &&\text{put } \tfrac12 \text{ in for } t \\
+B(\tfrac12) &= \tfrac18P_0 + \tfrac38P_1 + \tfrac38P_2 + \tfrac18P_3 &&\text{take out } \tfrac18 \\
+B(\tfrac12) &= \tfrac18(P_0 + 3P_1 + 3P_2 + P_3) &&\text{put the points in} \\
+B(\tfrac12) &= \tfrac18[(0, 0, 0) + 3(2, 0, 0) + 3(4, 0, 1) + (4, 0, 2)] &&\text{multiply} \\
+B(\tfrac12) &= \tfrac18[(0, 0, 0) + (6, 0, 0) + (12, 0, 3) + (4, 0, 2)] &&\text{add} \\
+B(\tfrac12) &= \tfrac18(22, 0, 5) &&\text{divide by 8} \\
+B(\tfrac12) &= \mathbf{(2.75, 0, 0.625)}
+\end{aligned}$$
 
 **Revise:** [[computer-graphics/21-curves-3|Curves 3]].
 
 </details>
 
-### (c)(iii) The second half as a Bézier curve
-<!-- q: open id="d434d9f1" marks="6" -->
+### (c)(iii) The first half as a Bézier curve
+<!-- q: open id="d07e652d" marks="6" -->
 
-A cubic Bézier curve has control points $P_0 = (1,2)$, $P_1 = (4,3)$, $P_2 = (9,4)$ and $P_3 = (10,2)$. The part of the curve for $\tfrac12 \le t \le 1$ is also a cubic Bézier curve. Find its four control points. (6 marks)
+A particle moves on the cubic Bézier curve $B(t)$ with control points $P_0 = (0, 0, 0)$, $P_1 = (2, 0, 0)$, $P_2 = (4, 0, 1)$ and $P_3 = (4, 0, 2)$. The "first half" of the curve is $B_1(t) = B(t/2)$. Express $B_1(t)$ as a degree-three Bézier curve by giving its four control points. (6 marks)
 
 <details><summary>Solution</summary>
 
-de Casteljau at $t = \tfrac12$ (each new point is the midpoint of two neighbours):
+**The method (1 mark):** run de Casteljau at $t = \tfrac12$. Each new point is the midpoint of two neighbours in the row above:
+
+$$\begin{aligned}
+M &= \tfrac12(P_0 + P_1) &&\text{put the points in} \\
+M &= \tfrac12[(0, 0, 0) + (2, 0, 0)] &&\text{add} \\
+M &= \tfrac12(2, 0, 0) &&\text{multiply} \\
+M &= (1, 0, 0)
+\end{aligned}$$
+
+**Do the same for every pair (3 marks):**
 
 | Level | Points |
 |---|---|
-| 0 | (1,2), (4,3), (9,4), (10,2) |
-| 1 | (2.5,2.5), (6.5,3.5), (9.5,3) |
-| 2 | (4.5,3), (8,3.25) |
-| 3 | (6.25,3.125) |
+| 0 | $(0, 0, 0)$, $(2, 0, 0)$, $(4, 0, 1)$, $(4, 0, 2)$ |
+| 1 | $(1, 0, 0)$, $(3, 0, 0.5)$, $(4, 0, 1.5)$ |
+| 2 | $(2, 0, 0.25)$, $(3.5, 0, 1)$ |
+| 3 | $(2.75, 0, 0.625)$ |
 
-**The second half is the right edge, read bottom to top (1 mark each, plus 2 for the working):**
+**Read the first point of each level (2 marks).** These are the control points of the first half:
 
-$$R_0 = (6.25,\ 3.125),\quad R_1 = (8,\ 3.25),\quad R_2 = (9.5,\ 3),\quad R_3 = (10,\ 2).$$
+$$Q_0 = (0, 0, 0),\quad Q_1 = (1, 0, 0),\quad Q_2 = (2, 0, 0.25),\quad Q_3 = (2.75, 0, 0.625)$$
 
-Check: $R_0$ is $B(\tfrac12)$ and $R_3$ is $P_3$, so the piece starts where the first half ended and ends where the whole curve does.
+Check: $Q_3$ is $B(\tfrac12)$, the end of the first half.
+
+![The particle from the side, x across and z up: control points P0(0,0), P1(2,0), P2(4,1), P3(4,2); the first half, in green, has its own control points (0,0), Q1(1,0), Q2(2,0.25), Q3(2.75,0.625)](../../computer-graphics/images/ssg511-particle-2425.svg)
+
+$y$ is 0 all the way, so this side view shows the whole path.
 
 **Revise:** [[computer-graphics/22-curves-4|Curves 4: de Casteljau, Splitting and Drawing with Lines]].
 
@@ -145,203 +238,428 @@ Check: $R_0$ is $B(\tfrac12)$ and $R_3$ is $P_3$, so the piece starts where the 
 
 ## Question 2
 
-A triangle has vertices $P(1,1)$, $Q(4,1)$ and $R(1,3)$. Points are row vectors $[x\ y\ 1]$, multiplied on the right by the matrix. Draw the image of the triangle under each matrix, applied to the original triangle each time (not one after another), and name the transformation.
+### (a) Homogeneous transformations in 2D and 3D
+<!-- q: open id="9e861b56" marks="5" -->
 
-### (a) The first matrix
-<!-- q: sketch id="0ebbafa5" marks="4" -->
-
-$$\begin{pmatrix}0&1&0\\1&0&0\\0&0&1\end{pmatrix}$$ (4 marks)
+Explain, with appropriate illustration and derivation, the different types of homogeneous transformation that exist for both 2D and 3D. Is there any similarity or distinction? (5 marks)
 
 <details><summary>Solution</summary>
 
-$[x\ y\ 1]$ times this gives $(y, x)$: a **reflection in the line $y = x$**. $P'(1,1)$, $Q'(1,4)$, $R'(3,1)$. $P$ lies on the mirror line, so it stays put.
+**What homogeneous means (1 mark).** We add one extra number, 1, to every point: $(x, y)$ becomes $(x, y, 1)$ and $(x, y, z)$ becomes $(x, y, z, 1)$. With the extra 1, moving a point can also be written as a matrix multiplication, so every transformation has the same form, $p' = Mp$, and several can be multiplied into one matrix.
 
-![The triangle P(1,1), Q(4,1), R(1,3), dashed grey, and its image in green: (a) reflected in the line y = x to (1,1), (1,4), (3,1); (b) sheared in x by half of y to (1.5,1), (4.5,1), (2.5,3); (c) reflected in the line x = 2 to (3,1), (0,1), (3,3)](../../computer-graphics/images/paper-m2-q2-triangle.svg)
+**The types, with the equations each matrix comes from (2 marks):**
 
-**What to check in your drawing (panel a):**
+| Type | 2D equations | 2D matrix | In 3D |
+|---|---|---|---|
+| **Translation** (move) | $x' = x + t_x$, $y' = y + t_y$ | $\begin{pmatrix}1&0&t_x\\0&1&t_y\\0&0&1\end{pmatrix}$ | add $z' = z + t_z$ |
+| **Scaling** (resize) | $x' = s_xx$, $y' = s_yy$ | $\begin{pmatrix}s_x&0&0\\0&s_y&0\\0&0&1\end{pmatrix}$ | add $z' = s_zz$ |
+| **Rotation** (turn) | $x' = x\cos\theta - y\sin\theta$, $y' = x\sin\theta + y\cos\theta$ | $\begin{pmatrix}\cos\theta&-\sin\theta&0\\\sin\theta&\cos\theta&0\\0&0&1\end{pmatrix}$ | one matrix for each axis: $R_x$, $R_y$, $R_z$ |
+| **Reflection** (flip) | $x' = -x$, $y' = y$ | $\begin{pmatrix}-1&0&0\\0&1&0\\0&0&1\end{pmatrix}$ | flip across a plane |
+| **Shear** (slant) | $x' = x + ky$, $y' = y$ | $\begin{pmatrix}1&k&0\\0&1&0\\0&0&1\end{pmatrix}$ | slant by one or two of the other coordinates |
 
-- The image corners are $(1,1)$, $(1,4)$, $(3,1)$, labelled $P'$, $Q'$, $R'$.
-- The transformation is named as a reflection in $y = x$, and the original triangle is shown for comparison.
+![Five basic transforms of a small house shape: translate, scale, rotate, shear and reflect; grey is the original, blue is the result](../../computer-graphics/images/basic-transforms.svg)
 
-**Revise:** [[computer-graphics/14-2d-and-3d-transformations-1|2D and 3D Transformations 1]].
+**Where the rotation comes from.** A point at distance $r$ and angle $\alpha$ is $x = r\cos\alpha$, $y = r\sin\alpha$. Turn it by $\theta$:
+
+$$\begin{aligned}
+x' &= r\cos(\alpha + \theta) &&\text{open the bracket} \\
+x' &= r\cos\alpha\cos\theta - r\sin\alpha\sin\theta &&\text{put } x \text{ and } y \text{ back in} \\
+x' &= x\cos\theta - y\sin\theta
+\end{aligned}$$
+
+$y' = r\sin(\alpha + \theta)$ gives $y' = x\sin\theta + y\cos\theta$ in the same way.
+
+**Similarities (1 mark).** Both have the same five types. Both use $p' = Mp$ with column vectors, both join steps by multiplying matrices, and in both the order matters.
+
+**Distinctions (1 mark).** 2D matrices are $3 \times 3$ and 3D ones are $4 \times 4$. A 2D rotation turns about a **point**, so it has one matrix; a 3D rotation turns about an **axis**, so it has three basic ones. 2D reflects in a line, 3D in a plane.
+
+![The three 3D rotations, each by 90 degrees. Rotating about z turns the x direction into y. Rotating about x turns y into z. Rotating about y turns z into x](../../computer-graphics/images/sweep-3d-rotations.svg)
+
+**What to check in your drawing:** each type has a before and an after shape, and the 3D rotations show which axis the turn is about.
+
+**Revise:** [[computer-graphics/14-2d-and-3d-transformations-1|2D and 3D Transformations 1]], [[computer-graphics/17-2d-and-3d-transformations-2|2D and 3D Transformations 2]].
 
 </details>
 
-### (b) The second matrix
-<!-- q: sketch id="bcc780da" marks="3" -->
+### (b) The black spot on the sphere
+<!-- q: open id="3462ee5a" marks="10" -->
 
-$$\begin{pmatrix}1&0&0\\0.5&1&0\\0&0&1\end{pmatrix}$$ (3 marks)
-
-<details><summary>Solution</summary>
-
-$[x\ y\ 1]$ times this gives $(x + 0.5y,\ y)$: a **shear in $x$**, by half of $y$. $P'(1.5,1)$, $Q'(4.5,1)$, $R'(2.5,3)$ (panel b of the picture above). Every point moves right by half its height, so the base slides 0.5 and the top corner slides 1.5; the area stays 3.
-
-**What to check in your drawing (panel b):**
-
-- The base is still horizontal at $y = 1$, now from $x = 1.5$ to 4.5.
-- The top corner is at $(2.5, 3)$, and the transformation is named as an $x$-shear.
-
-**Revise:** [[computer-graphics/14-2d-and-3d-transformations-1|2D and 3D Transformations 1]].
-
-</details>
-
-### (c) The third matrix
-<!-- q: sketch id="75c03ac5" marks="3" -->
-
-$$\begin{pmatrix}-1&0&0\\0&1&0\\4&0&1\end{pmatrix}$$ (3 marks)
+Consider a circular track of radius 4 units, centred at the origin, with negligible width. The track is placed on the XZ plane. A sphere of unit radius is initially resting on the track with its centre on the +Z axis and a black spot on it at $(0, 0, 6)$. When pushed, the sphere rotates around its own axis (parallel to the Y axis) at a speed of 1° per minute, as well as along the track (a complete rotation around the track requires 6 hours). Assume all rotations are anticlockwise. Suppose an observer is present at $(3, 0, 7)$. Will the black spot be visible to the observer after the sphere rotates and slides for an hour and a half? Give a schematic illustration of the problem. (10 marks)
 
 <details><summary>Solution</summary>
 
-$[x\ y\ 1]$ times this gives $(4 - x,\ y)$: a **reflection in the vertical line $x = 2$** (flip about $x = 0$, then translate 4 to the right). $P'(3,1)$, $Q'(0,1)$, $R'(3,3)$ (panel c of the picture above). With row vectors the translation sits in the bottom row.
+**Where the sphere starts (1 mark).** Its centre is on the $+Z$ axis, its radius is 1 and the spot is at $(0, 0, 6)$, so the centre is $(0, 0, 5)$. It touches the track at $(0, 0, 4)$.
 
-**What to check in your drawing (panel c):**
+**The two angles (2 marks).** An hour and a half is 90 minutes. About its own axis:
 
-- The image corners are $(3,1)$, $(0,1)$, $(3,3)$: the triangle now points left.
-- The mirror line $x = 2$ is named or drawn.
+$$\begin{aligned}
+\text{angle} &= \text{speed} \times \text{time} &&\text{put the values in} \\
+\text{angle} &= 1 \times 90 &&\text{multiply} \\
+\text{angle} &= 90°
+\end{aligned}$$
 
-**Revise:** [[computer-graphics/14-2d-and-3d-transformations-1|2D and 3D Transformations 1]] (recognising a matrix by its pattern).
+Along the track, one full turn is 360° in 6 hours, which is 360 minutes:
+
+$$\begin{aligned}
+\text{angle} &= \frac{360}{\text{time for one turn}} \times \text{time} &&\text{put the values in} \\
+\text{angle} &= \frac{360}{360} \times 90 &&\text{divide} \\
+\text{angle} &= 1 \times 90 &&\text{multiply} \\
+\text{angle} &= 90°
+\end{aligned}$$
+
+**The transformations, in order (2 marks).** With column vectors:
+
+1. Turn the sphere 90° about its own axis. The axis passes through $(0, 0, 5)$, not the origin, so move the centre to the origin, turn, and move it back: $T(0, 0, 5)\,R_y(90°)\,T(0, 0, -5)$.
+2. Take the sphere 90° round the track, which is a turn about the Y axis through the origin: $R_y(90°)$.
+
+$$M = R_y(90°)\;T(0, 0, 5)\;R_y(90°)\;T(0, 0, -5)$$
+
+**Where the spot ends (2 marks).** $R_y(90°)$ sends $(x, y, z)$ to $(z, y, -x)$, because $\cos90° = 0$ and $\sin90° = 1$. Follow the spot and the centre, one matrix at a time from the right:
+
+| Step | Spot | Centre |
+|---|---|---|
+| start | $(0, 0, 6)$ | $(0, 0, 5)$ |
+| $T(0, 0, -5)$ | $(0, 0, 1)$ | $(0, 0, 0)$ |
+| $R_y(90°)$ | $(1, 0, 0)$ | $(0, 0, 0)$ |
+| $T(0, 0, 5)$ | $(1, 0, 5)$ | $(0, 0, 5)$ |
+| $R_y(90°)$ | $\mathbf{(5, 0, -1)}$ | $\mathbf{(5, 0, 0)}$ |
+
+**Can the observer see it? (2 marks)** Call the spot $S$, the centre $C$ and the observer $O$. The arrow $S - C$ points straight out of the sphere at the spot. The spot is visible only if the arrow to the observer, $O - S$, points outwards too, so their dot product must be positive.
+
+$$\begin{aligned}
+S - C &= (5, 0, -1) - (5, 0, 0) &&\text{subtract} \\
+S - C &= (0, 0, -1)
+\end{aligned}$$
+
+$$\begin{aligned}
+O - S &= (3, 0, 7) - (5, 0, -1) &&\text{subtract} \\
+O - S &= (-2, 0, 8)
+\end{aligned}$$
+
+$$\begin{aligned}
+(O - S) \cdot (S - C) &= (-2, 0, 8) \cdot (0, 0, -1) &&\text{multiply the matching parts} \\
+(O - S) \cdot (S - C) &= 0 + 0 - 8 &&\text{add} \\
+(O - S) \cdot (S - C) &= \mathbf{-8}
+\end{aligned}$$
+
+It is negative, so the spot is on the far side. **No, the black spot is not visible to the observer.**
+
+**The schematic (1 mark):**
+
+![The track seen from above, x to the right and z down the page: a circle of radius 4 about the origin. The sphere starts centred at (0, 0, 5) with its spot at (0, 0, 6); after 90 minutes it is centred at (5, 0, 0) with the spot at (5, 0, -1), on the far side from the observer at (3, 0, 7)](../../computer-graphics/images/ssg511-sphere.svg)
+
+**What to check in your drawing:**
+
+- The track has radius 4, and the sphere's centre is 5 from the origin.
+- The spot is at $(0, 0, 6)$ before and $(5, 0, -1)$ after.
+- The line from the observer to the spot passes through the sphere.
+
+If you took the 1° per minute as the sphere's whole turn, so that going round the track does not turn it any more, the spot ends at $(6, 0, 0)$. The dot product is then $-3$, so the answer is still no.
+
+**Revise:** [[computer-graphics/17-2d-and-3d-transformations-2|2D and 3D Transformations 2]] (rotation about an axis that misses the origin), [[computer-graphics/24-visible-surface-detection|Visible Surface Detection]].
 
 </details>
 
 ## Question 3
-<!-- q: open id="0c1faba9" marks="10" -->
+<!-- q: open id="a4370ca7" marks="15" -->
 
-Describe the chain of transformations that carries a vertex from the model's own coordinates to a pixel on the screen, saying what the model, view and projection matrices each do, where clipping happens, and what the perspective divide is for. After projection, vertex $A$ has clip coordinates $(x, y, z, w) = (4, -2, 1, 2)$ and vertex $B$ has $(1, -0.5, 1.5, 2)$. Which one is inside the view volume? For the one that is, find its normalised device coordinates and its pixel on a $1920 \times 1080$ screen, using $x_{px} = \frac{x_{ndc} + 1}{2} \times 1920$ and $y_{px} = \frac{1 - y_{ndc}}{2} \times 1080$ (pixel rows counted from the top). (10 marks)
+Figure (a) shows an object, the rectangle ABCD with length 2 units and height 1 unit, in its local coordinates. This object is used to define the chimney of the house in Figure (b), in the world coordinate scene. What transformations are required to achieve the new object vertices A′B′C′D′, and in what order should they be performed? Write down the product of the individual transformation matrices. (15 marks)
+
+![Left, (a): the rectangle A(2,0), B(2,1), C(0,1), D(0,0), 2 long and 1 high. Right, (b): a house whose chimney is the square A'B'C'D' of side 1, with D' at (5, 5) on the roof](../../computer-graphics/images/ssg511-chimney-question.svg)
 
 <details><summary>Solution</summary>
 
-**The chain (4 marks).** $v_{clip} = P\,V\,M\,v_{model}$, then divide by $w$, then the viewport transform.
+**Compare the two shapes (3 marks).** Both are upright, so there is no rotation.
 
-- **Model matrix $M$** places the object in the world (its scale, rotation and position); one per object.
-- **View matrix $V$** moves the whole world so the camera sits at the origin looking down $-z$; it is the inverse of the camera's own placement.
-- **Projection matrix $P$** maps the viewing volume to clip space and puts the depth into $w$, so that distant things will shrink.
-- **Viewport transform** maps the $[-1, 1]$ square to pixels.
+| | Before | After |
+|---|---|---|
+| Length (along $x$) | 2 | 1 |
+| Height (along $y$) | 1 | 1 |
+| Corner D | $(0, 0)$ | $(5, 5)$ |
 
-**Clipping and the divide (2 marks).** Clipping happens in clip space, before the divide: a point is visible when $-w \le x, y, z \le w$. It must come first because dividing by $w \le 0$ (points behind the camera) gives nonsense. Dividing by $w$ then gives normalised device coordinates; it is what makes far things smaller (perspective).
+**First, scale (3 marks).** The scale factor is the new size over the old size:
 
-**The two vertices (4 marks).**
+$$\begin{aligned}
+s_x &= \frac{\text{new length}}{\text{old length}} &&\text{put the values in} \\
+s_x &= \frac12
+\end{aligned}$$
 
-- $A = (4, -2, 1, 2)$: $x = 4 > w = 2$, so **$A$ is outside** (it would be at $x_{ndc} = 2$, off the right of the screen). It is clipped.
-- $B = (1, -0.5, 1.5, 2)$: every coordinate lies between $-2$ and 2, so **$B$ is inside**. NDC: $(1/2,\ -0.5/2,\ 1.5/2) = (0.5,\ -0.25,\ 0.75)$. Pixel: $x_{px} = \frac{1.5}{2} \times 1920 = 1440$, $y_{px} = \frac{1.25}{2} \times 1080 = 675$, so **pixel (1440, 675)**, right of centre and a little below the middle.
+$$\begin{aligned}
+s_y &= \frac{\text{new height}}{\text{old height}} &&\text{put the values in} \\
+s_y &= \frac11 &&\text{divide} \\
+s_y &= 1
+\end{aligned}$$
 
-**Revise:** [[computer-graphics/28-the-transform-pipeline|The Transform Pipeline]], [[computer-graphics/25-how-rendering-works|How Rendering Works]].
+So the first transformation is $S(\tfrac12, 1)$. D is at the origin, so scaling leaves it there.
+
+**Second, translate (2 marks).** D must go from $(0, 0)$ to $(5, 5)$, so the second transformation is $T(5, 5)$.
+
+**The order matters (2 marks).** Scale first, translate second. If you translate first, the scaling also halves the distance from the origin, and D lands at $(2.5, 5)$, off the roof.
+
+**The product (3 marks).** With column vectors, the first transformation is written on the right:
+
+$$\begin{aligned}
+M &= T(5, 5)\;S(\tfrac12, 1) &&\text{write the matrices} \\
+M &= \begin{pmatrix}1&0&5\\0&1&5\\0&0&1\end{pmatrix}\begin{pmatrix}\tfrac12&0&0\\0&1&0\\0&0&1\end{pmatrix} &&\text{multiply} \\
+M &= \begin{pmatrix}\tfrac12&0&5\\0&1&5\\0&0&1\end{pmatrix}
+\end{aligned}$$
+
+**Check all four corners (2 marks).** The matrix says $x' = \tfrac12x + 5$ and $y' = y + 5$:
+
+| Corner | Before | $x' = \tfrac12x + 5$ | $y' = y + 5$ | After |
+|---|---|---|---|---|
+| A | $(2, 0)$ | $1 + 5 = 6$ | $0 + 5 = 5$ | A′ $(6, 5)$ |
+| B | $(2, 1)$ | $1 + 5 = 6$ | $1 + 5 = 6$ | B′ $(6, 6)$ |
+| C | $(0, 1)$ | $0 + 5 = 5$ | $1 + 5 = 6$ | C′ $(5, 6)$ |
+| D | $(0, 0)$ | $0 + 5 = 5$ | $0 + 5 = 5$ | D′ $(5, 5)$ |
+
+![The rectangle, 2 by 1 at the origin in grey, is first scaled to a 1 by 1 square at the origin in orange, then translated by (5, 5) to the chimney A'(6,5), B'(6,6), C'(5,6), D'(5,5) in blue](../../computer-graphics/images/ssg511-chimney.svg)
+
+**Revise:** [[computer-graphics/14-2d-and-3d-transformations-1|2D and 3D Transformations 1]] (composing transformations).
 
 </details>
 
 ## Question 4
-<!-- q: open id="2c61d30b" marks="10" -->
 
-A cylinder of radius 1 and height 2 stands on the origin: its base is centred at $(0,0,0)$ and its axis runs up the $y$-axis to $(0,2,0)$. Transform it so that it lies along the $x$-axis direction with its base centred at $(3,1,2)$, its top centred at $(7,1,2)$, and a radius of 0.5. What transformations are needed, in what order? Write down the product of the matrices (column vectors, $p' = Mp$). (10 marks)
+### (a) Cohen–Sutherland
+<!-- q: open id="90ee8c15" marks="6" -->
+
+Give a detailed description of how Cohen–Sutherland can be used to clip a straight-line segment against a rectangle. (6 marks)
 
 <details><summary>Solution</summary>
 
-**The target (2 marks).** The new axis runs from $(3,1,2)$ to $(7,1,2)$: length 4, along $+x$. So the height goes from 2 to 4 (factor 2 along the axis) and the radius from 1 to 0.5 (factor 0.5 across it).
+1. **Give each end point a region code (2 marks).** The code has 4 bits, in the order Top, Bottom, Right, Left. Top is 1 if $y > y_{max}$, Bottom is 1 if $y < y_{min}$, Right is 1 if $x > x_{max}$, Left is 1 if $x < x_{min}$. A point inside the window has the code 0000.
+2. **Accept (1 mark).** If both codes are 0000, both ends are inside. Keep the whole line.
+3. **Reject (1 mark).** AND the two codes. If the answer is not 0000, both ends are outside on the same side. Throw the whole line away.
+4. **Otherwise, cut (2 marks).** Take an end point that is outside and one of its 1 bits. Move the point to where the line meets that edge. For a left or right edge, $x$ is the edge and $y = y_1 + m(x - x_1)$. For a top or bottom edge, $y$ is the edge and $x = x_1 + \dfrac{y - y_1}{m}$. Work out its new code and go back to step 2, until the line is accepted or rejected.
 
-**The steps, in order (5 marks):**
+![The three classes of line against the window x from 2 to 8, y from 2 to 6. The line from (3, 3) to (6, 5) has both ends inside, code 0000, so it is drawn as is. The line from (0, 0) to (1, 5) has both ends beyond the left edge, so it is rejected at once. The line from (0, 4) to (6, 8) has its ends out on different sides, so it needs clipping](../../computer-graphics/images/sweep-clip-classes.svg)
 
-1. **Scale** at the origin: $S(0.5,\ 2,\ 0.5)$. The top centre is now at $(0,4,0)$.
-2. **Rotate** the axis from $+y$ to $+x$: $R_z(-90°)$, a 90° clockwise turn about $z$, because $R_z(\theta)$ sends $(0,1,0)$ to $(-\sin\theta, \cos\theta, 0)$, which is $(1,0,0)$ when $\theta = -90°$. The top centre goes to $(4,0,0)$.
-3. **Translate** the base centre to $(3,1,2)$: $T(3,1,2)$. The top centre lands on $(7,1,2)$.
+**Revise:** [[computer-graphics/15-clipping-1|Clipping 1]].
 
-**The product (3 marks):** $M = T(3,1,2)\,R_z(-90°)\,S(0.5, 2, 0.5)$:
+</details>
 
-$$M = \begin{pmatrix}1&0&0&3\\0&1&0&1\\0&0&1&2\\0&0&0&1\end{pmatrix}\begin{pmatrix}0&1&0&0\\-1&0&0&0\\0&0&1&0\\0&0&0&1\end{pmatrix}\begin{pmatrix}0.5&0&0&0\\0&2&0&0\\0&0&0.5&0\\0&0&0&1\end{pmatrix} = \begin{pmatrix}0&2&0&3\\-0.5&0&0&1\\0&0&0.5&2\\0&0&0&1\end{pmatrix}$$
+### (b) Two lines against a window
+<!-- q: open id="f7a740bc" marks="6" -->
 
-**Check:** $M(0,0,0,1)^T = (3,1,2,1)^T$ and $M(0,2,0,1)^T = (7,1,2,1)^T$; a rim point $(1,0,0)$ goes to $(3, 0.5, 2)$, 0.5 from the base centre. Scale first, while the cylinder is still on the origin, or the scaling would also move it.
+Apply the Cohen–Sutherland algorithm to clip two lines, $P_1(3, 3)$ to $P_2(5, 2)$ and $P_3(1, 3)$ to $P_4(5, 2)$, against a window $A(2, 2)$, $B(4, 2)$, $C(4, 4)$ and $D(2, 4)$. (6 marks)
 
-**Revise:** [[computer-graphics/17-2d-and-3d-transformations-2|2D and 3D Transformations 2]].
+<details><summary>Solution</summary>
+
+**The window:** $x_{min} = 2$, $x_{max} = 4$, $y_{min} = 2$, $y_{max} = 4$.
+
+**The codes (2 marks),** in the order Top, Bottom, Right, Left. A point *on* an edge counts as inside, so $y = 2$ is not below the window.
+
+| Line | First end | Second end | AND | Decision |
+|---|---|---|---|---|
+| $P_1P_2$ | $(3, 3)$: 0000 | $(5, 2)$: 0010 | 0000 | cut |
+| $P_3P_4$ | $(1, 3)$: 0001 | $(5, 2)$: 0010 | 0000 | cut |
+
+**Clip $P_1P_2$ (2 marks).** $P_2$ is out on the right. First the slope:
+
+$$\begin{aligned}
+m &= \frac{y_2 - y_1}{x_2 - x_1} &&\text{put the values in} \\
+m &= \frac{2 - 3}{5 - 3} &&\text{subtract} \\
+m &= -\frac12
+\end{aligned}$$
+
+Then the height where the line meets the right edge, $x = 4$:
+
+$$\begin{aligned}
+y &= y_1 + m(x - x_1) &&\text{put the values in} \\
+y &= 3 - \tfrac12(4 - 3) &&\text{subtract in the bracket} \\
+y &= 3 - \tfrac12(1) &&\text{multiply} \\
+y &= 3 - 0.5 &&\text{subtract} \\
+y &= 2.5
+\end{aligned}$$
+
+$(4, 2.5)$ has the code 0000, so accept. Kept: **$(3, 3)$ to $(4, 2.5)$**.
+
+**Clip $P_3P_4$ (2 marks).** Both ends are out, so there are two cuts.
+
+$$\begin{aligned}
+m &= \frac{y_4 - y_3}{x_4 - x_3} &&\text{put the values in} \\
+m &= \frac{2 - 3}{5 - 1} &&\text{subtract} \\
+m &= -\frac14
+\end{aligned}$$
+
+Left edge, $x = 2$:
+
+$$\begin{aligned}
+y &= y_3 + m(x - x_3) &&\text{put the values in} \\
+y &= 3 - \tfrac14(2 - 1) &&\text{subtract in the bracket} \\
+y &= 3 - \tfrac14(1) &&\text{multiply} \\
+y &= 3 - 0.25 &&\text{subtract} \\
+y &= 2.75
+\end{aligned}$$
+
+Right edge, $x = 4$:
+
+$$\begin{aligned}
+y &= y_3 + m(x - x_3) &&\text{put the values in} \\
+y &= 3 - \tfrac14(4 - 1) &&\text{subtract in the bracket} \\
+y &= 3 - \tfrac14(3) &&\text{multiply} \\
+y &= 3 - 0.75 &&\text{subtract} \\
+y &= 2.25
+\end{aligned}$$
+
+Both new points have the code 0000, so accept. Kept: **$(2, 2.75)$ to $(4, 2.25)$**.
+
+![The window from (2,2) to (4,4) with two dashed lines; the kept parts in green: P1P2 from (3,3) to (4,2.5), and P3P4 from (2,2.75) to (4,2.25)](../../computer-graphics/images/ssg511-clip-2425.svg)
+
+**Revise:** [[computer-graphics/15-clipping-1|Clipping 1]].
+
+</details>
+
+### (c) A curve through two points with given slopes
+<!-- q: open id="3462cd89" marks="3" -->
+
+Find a formula for a Bézier curve that goes through the point $(1, 3)$ with a slope of $-2$ and through the point $(5, 3)$ with a slope of $-1$. Sketch the curve. (3 marks)
+
+<details><summary>Solution</summary>
+
+**The control points (1 mark).** Use a cubic, with $P_0 = (1, 3)$ and $P_3 = (5, 3)$. A curve leaves $P_0$ towards $P_1$ and reaches $P_3$ from $P_2$. So $P_1$ must be on the line of slope $-2$ through $P_0$, and $P_2$ on the line of slope $-1$ through $P_3$. How far along is our choice; take 1 unit in $x$.
+
+$$\begin{aligned}
+P_1 &= P_0 + 1(1, -2) &&\text{put the point in} \\
+P_1 &= (1, 3) + (1, -2) &&\text{add} \\
+P_1 &= (2, 1)
+\end{aligned}$$
+
+$$\begin{aligned}
+P_2 &= P_3 - 1(1, -1) &&\text{put the point in} \\
+P_2 &= (5, 3) - (1, -1) &&\text{subtract} \\
+P_2 &= (4, 4)
+\end{aligned}$$
+
+**The formula (1 mark):**
+
+$$B(t) = (1-t)^3(1, 3) + 3t(1-t)^2(2, 1) + 3t^2(1-t)(4, 4) + t^3(5, 3),\qquad 0 \le t \le 1$$
+
+Multiplied out, this is $x = 1 + 3t + 3t^2 - 2t^3$ and $y = 3 - 6t + 15t^2 - 9t^3$. Halfway along, $B(\tfrac12) = (3, 2.625)$.
+
+**The sketch (1 mark):**
+
+![The cubic Bezier with control points P0(1,3), P1(2,1), P2(4,4), P3(5,3): it leaves P0 going down towards P1 with slope -2, passes (3, 2.625), and comes down into P3 from P2 with slope -1](../../computer-graphics/images/ssg511-slope-curve.svg)
+
+**What to check in your drawing:**
+
+- The curve starts at $(1, 3)$ going steeply down, and ends at $(5, 3)$ also going down.
+- To do both, it must dip first and then rise above $y = 3$ before the end.
+- If you chose other distances, your curve is different and still correct, as long as both slopes are right.
+
+**Revise:** [[computer-graphics/21-curves-3|Curves 3]] (a curve through two points with given slopes).
 
 </details>
 
 ## Question 5
+<!-- q: open id="d1645e8c" marks="15" -->
 
-### (a) Liang–Barsky
-<!-- q: open id="0b0ca77f" marks="6" -->
-
-Describe the Liang–Barsky line-clipping algorithm, and say why it is usually faster than Cohen–Sutherland. (6 marks)
+**Do this question at a computer, not on paper.** Write a code to implement Bresenham's algorithm in OpenGL using Code::Blocks. The program should be tested on a relevant software platform. (In the exam, the program was submitted on a USB drive.) (15 marks)
 
 <details><summary>Solution</summary>
 
-1. **Write the line with one parameter (1 mark):** $x = x_0 + t\,dx$, $y = y_0 + t\,dy$, $0 \le t \le 1$.
-2. **Four inequalities (2 marks).** Being inside the window means $p_k t \le q_k$ for each edge: $p_1 = -dx,\ q_1 = x_0 - x_{min}$ (left), $p_2 = dx,\ q_2 = x_{max} - x_0$ (right), $p_3 = -dy,\ q_3 = y_0 - y_{min}$ (bottom), $p_4 = dy,\ q_4 = y_{max} - y_0$ (top).
-3. **Read each one (2 marks).** $p_k = 0$: the line is parallel to that edge; if $q_k < 0$ it is outside, reject. $p_k < 0$: the line enters across that edge at $t = q_k/p_k$, so $t_E = \max(0, \text{those})$. $p_k > 0$: it leaves at $t = q_k/p_k$, so $t_L = \min(1, \text{those})$.
-4. **Decide (1 mark).** If $t_E > t_L$, reject; otherwise the visible piece runs from $t_E$ to $t_L$.
+**Set up the project (2 marks).** In Code::Blocks choose File → New → Project → **GLUT project** and select C++. GLUT is the small library that opens a window for OpenGL to draw in. The project must link three libraries: on Windows `freeglut`, `opengl32` and `glu32`; on Linux `glut`, `GLU` and `GL`. Replace everything in `main.cpp` with this:
 
-**Why faster:** it computes the two end values of $t$ directly, with no repeated intersect-and-recode loop, and only works out actual intersection points once, at the end.
+```cpp
+#include <GL/glut.h>
+#include <cstdlib>
+#include <iostream>
+#include <utility>
+#include <vector>
 
-**Revise:** [[computer-graphics/16-clipping-2|Clipping 2]].
+std::vector<std::pair<int, int>> pixels;   // the pixels of the line
 
-</details>
+// Bresenham's line algorithm: whole numbers only, any slope, any direction
+std::vector<std::pair<int, int>> bresenham(int x0, int y0, int x1, int y1) {
+    int dx = std::abs(x1 - x0), dy = std::abs(y1 - y0);
+    int sx = (x1 >= x0) ? 1 : -1;          // which way x moves
+    int sy = (y1 >= y0) ? 1 : -1;          // which way y moves
+    int x = x0, y = y0;
+    std::vector<std::pair<int, int>> out;
+    out.push_back({x, y});
 
-### (b) A Liang–Barsky clip
-<!-- q: open id="53007c71" marks="4" -->
+    if (dx >= dy) {                        // gentle slope: x moves every time
+        int p = 2 * dy - dx;
+        for (int k = 0; k < dx; k++) {
+            x += sx;
+            if (p >= 0) {
+                y += sy;
+                p += 2 * dy - 2 * dx;
+            } else {
+                p += 2 * dy;
+            }
+            out.push_back({x, y});
+        }
+    } else {                               // steep slope: y moves every time
+        int p = 2 * dx - dy;
+        for (int k = 0; k < dy; k++) {
+            y += sy;
+            if (p >= 0) {
+                x += sx;
+                p += 2 * dx - 2 * dy;
+            } else {
+                p += 2 * dx;
+            }
+            out.push_back({x, y});
+        }
+    }
+    return out;
+}
 
-Use Liang–Barsky to clip the line from $(-1,7)$ to $(11,1)$ against the window $0 \le x \le 8$, $2 \le y \le 6$. Give $t_E$, $t_L$ and the end points of the visible part. (4 marks)
+void display() {
+    glClear(GL_COLOR_BUFFER_BIT);
+    glColor3f(0.2f, 0.5f, 1.0f);
+    glPointSize(18.0f);                    // big points, so each pixel is easy to see
+    glBegin(GL_POINTS);
+    for (auto &px : pixels)
+        glVertex2i(px.first, px.second);
+    glEnd();
+    glFlush();
+}
 
-<details><summary>Solution</summary>
+int main(int argc, char **argv) {
+    int x0, y0, x1, y1;
+    std::cout << "x0 y0 x1 y1 (0 to 24): ";
+    if (!(std::cin >> x0 >> y0 >> x1 >> y1)) {
+        std::cout << "Please type four whole numbers.\n";
+        return 1;
+    }
 
-$dx = 12$, $dy = -6$.
+    pixels = bresenham(x0, y0, x1, y1);
+    for (auto &px : pixels)
+        std::cout << "(" << px.first << ", " << px.second << ")\n";
 
-| $k$ | $p_k$ | $q_k$ | $q_k/p_k$ | Kind |
-|---|---|---|---|---|
-| 1 (left) | −12 | −1 | 1/12 | entering |
-| 2 (right) | 12 | 9 | 3/4 | leaving |
-| 3 (bottom) | 6 | 5 | 5/6 | leaving |
-| 4 (top) | −6 | −1 | 1/6 | entering |
-
-$t_E = \max(0, \tfrac1{12}, \tfrac16) = \tfrac16$ and $t_L = \min(1, \tfrac34, \tfrac56) = \tfrac34$. Since $t_E < t_L$ the line is visible from $t = \tfrac16$, the point $(-1 + 2,\ 7 - 1) = (1, 6)$ on the top edge, to $t = \tfrac34$, the point $(-1 + 9,\ 7 - 4.5) = (8, 2.5)$ on the right edge.
-
-![Liang-Barsky on the line from (-1,7) to (11,1) against the window x 0 to 8, y 2 to 6: it enters at t = 1/6, the point (1, 6) on the top edge, and leaves at t = 3/4, the point (8, 2.5) on the right edge](../../computer-graphics/images/paper-m2-q5-liang-barsky.svg)
-
-**Revise:** [[computer-graphics/16-clipping-2|Clipping 2]].
-
-</details>
-
-## Question 6
-<!-- q: open id="caa5b848" marks="10" -->
-
-Develop a program that draws a circle of radius $r$ about a centre $(x_c, y_c)$ with the midpoint circle algorithm, using only integer arithmetic and eight-way symmetry. Justify your results with **three** use cases. (10 marks)
-
-<details><summary>Solution</summary>
-
-**The program (6 marks):** compute one octant from $(0, r)$, and plot all eight mirror images of each point about the centre.
-
-```python
-def circle(xc, yc, r):
-    pixels = set()
-
-    def plot8(x, y):
-        for a, b in ((x, y), (y, x), (-x, y), (-y, x), (x, -y), (y, -x), (-x, -y), (-y, -x)):
-            pixels.add((xc + a, yc + b))
-
-    x, y, p = 0, r, 1 - r
-    plot8(x, y)
-    while x < y:
-        x += 1
-        if p < 0:
-            p += 2 * x + 1
-        else:
-            y -= 1
-            p += 2 * (x - y) + 1
-        if x <= y:
-            plot8(x, y)
-    return sorted(pixels)
-
-xc, yc, r = map(int, input("xc yc r: ").split())
-for px in circle(xc, yc, r):
-    print(px)
+    glutInit(&argc, argv);
+    glutInitDisplayMode(GLUT_SINGLE | GLUT_RGB);
+    glutInitWindowSize(500, 500);
+    glutCreateWindow("Bresenham's line");
+    glClearColor(1.0f, 1.0f, 1.0f, 1.0f);
+    gluOrtho2D(-0.5, 24.5, -0.5, 24.5);    // 25 by 25 grid, 20 screen pixels per square
+    glutDisplayFunc(display);
+    glutMainLoop();
+    return 0;
+}
 ```
 
-**Three use cases (4 marks):**
+**The algorithm (7 marks):** whole numbers only, one loop for gentle slopes and one for steep ones, and $s_x$, $s_y$ for the direction.
 
-1. **$r = 5$ about $(0,0)$:** the octant is $(0,5), (1,5), (2,5), (3,4)$ ($p$ = −4, −1, 4), and the mirrors complete a round outline that passes through $(5,0)$, $(0,-5)$ and $(-5,0)$.
-2. **$r = 5$ about $(20,15)$:** the same shape moved by $(20,15)$, for example $(20,20)$ and $(23,19)$: this checks the centre is added after the symmetry, not before.
-3. **$r = 1$:** the loop runs once and stops, giving only $(0,1)$ and its mirrors, the four pixels $(1,0)$, $(0,1)$, $(-1,0)$, $(0,-1)$: this checks the edge case of a tiny circle.
+**The drawing (3 marks):** `gluOrtho2D` sets the grid, `glBegin(GL_POINTS)` with `glVertex2i` draws one point for each pixel, and `glFlush` sends them to the screen.
 
-**Revise:** [[computer-graphics/09-circle-drawing|Circle Drawing]].
+**The tests (3 marks).** Press F9 to build and run, type the numbers, and compare the printed pixels with these:
+
+1. Gentle, `2 3 12 8`: (2, 3), (3, 4), (4, 4), (5, 5), (6, 5), (7, 6), (8, 6), (9, 7), (10, 7), (11, 8), (12, 8)
+2. Steep, `3 2 6 12`: (3, 2), (3, 3), (4, 4), (4, 5), (4, 6), (5, 7), (5, 8), (5, 9), (5, 10), (6, 11), (6, 12)
+3. Falling, `2 9 10 5`: (2, 9), (3, 8), (4, 8), (5, 7), (6, 7), (7, 6), (8, 6), (9, 5), (10, 5)
+
+Each list ends on the end point you typed, with no gaps. For the first test the window should show this pattern of squares, without the red line:
+
+![The window the program should show for the line from (2,3) to (12,8): one square pixel in each column from x = 2 to 12, rising to the end point](../../computer-graphics/images/ssg511-opengl-2425.svg)
+
+**Revise:** [[computer-graphics/06-line-drawing-and-antialiasing-4|Line Drawing 4]] (the integer-only program for every slope).
 
 </details>
 
-## About this paper
+## About this mock exam
 
-New questions in the exact format of the SSG 511 exam: Question 1 (35 marks, compulsory) on a line algorithm and a cubic Bézier, then five 10-mark questions on transformations, rendering, 3D transformation, clipping and a program. Question 3 stands in for the real paper's COMSOL question with Part 2 of the course (the transform pipeline), so the mocks cover the whole subject. Every number in the worked answers, and every answer picture, is computed and checked by `scripts/diagrams/cg_papers.py`.
+These are the questions and marks of the 2024/2025 SSG 511 paper, with its three figures drawn again. The paper printed the first half of the curve as $B_1(t) = B(1/2)$, which is a single point, so it is written here as $B(t/2)$. `scripts/diagrams/ssg511_mocks.py` works every number out again and draws the pictures.

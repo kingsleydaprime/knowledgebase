@@ -7,9 +7,9 @@ kind: reference
 
 Extra practice questions for the Computer Graphics subject, grouped by topic, each with a worked solution. Use it alongside the quizzes at the end of each lesson, the three checkpoints and the mock exams. Each question points to the lesson that teaches the method, and the solution is hidden under **Solution**, so you attempt it first.
 
-**How to use this:** when you finish a topic, try its questions closed-book, on paper, with a calculator and graph paper. Open the solution only after you have an answer, then compare step by step. For timed practice on the real SSG 511 paper, sit [[old-unilag-systems-engineering/500l/ssg-511-mock-exam-1|SSG 511 Mock Exam 1]]; its six questions aren't repeated here.
+**How to use this:** when you finish a topic, try its questions closed-book, on paper, with a calculator and graph paper. Open the solution only after you have an answer, then compare step by step. For timed practice on the real SSG 511 papers, sit [[old-unilag-systems-engineering/500l/ssg-511-mock-exam-1|Mock Exam 1]] (2025/26), [[old-unilag-systems-engineering/500l/ssg-511-mock-exam-2|Mock Exam 2]] (2024/25) and [[old-unilag-systems-engineering/500l/ssg-511-mock-exam-3|Mock Exam 3]] (2023/24).
 
-**Where the questions come from:** the SSG 511 (2025/26) assignment, Parts A and B, and the supplementary questions, labelled with their number; plus new questions written from the lessons, with no label. Four assignment questions are left out because the figures or matrices they need weren't in the source: B-2, B-4(iii), B-5 and B-6(a). [[computer-graphics/37-ssg-511-question-bank|Note 37]] keeps every SSG 511 question, unsolved, for a first attempt.
+**Where the questions come from:** the SSG 511 (2025/26) assignment, Parts A and B, and the supplementary questions, labelled with their number; plus new questions written from the lessons, with no label. Four assignment questions are left out because the figures or matrices they need weren't in the source: B-2 (the 2023/24 paper asks the same kind of question with its figure: Mock Exam 3, Question 3), B-4(iii), B-5 and B-6(a). [[computer-graphics/37-ssg-511-question-bank|Note 37]] keeps every SSG 511 question, unsolved, for a first attempt.
 
 ## 01. Screens and display hardware
 
@@ -64,7 +64,7 @@ Each program is written out and run in the lessons, so type them from there:
 
 - **A-1:** the DDA program in Line Drawing 1. It steps along the longer axis, $\text{steps} = \max(|dx|, |dy|)$, and rounds each point.
 - **A-2 and A-4:** the Bresenham program in Line Drawing 4. The $|m| \le 1$ branch alone is A-2. The signs $s_x$, $s_y$ and the second branch (step in $y$) make it A-4.
-- **A-3:** call both functions on the same end points and plot one set in red and the other in blue. [[old-unilag-systems-engineering/500l/ssg-511-mock-exam-3|Mock Exam 3]], Question 6, has the comparison program and a line where the two differ.
+- **A-3:** call both functions on the same end points and plot one set in red and the other in blue. [[old-unilag-systems-engineering/500l/ssg-511-mock-exam-5|Mock Exam 5]], Question 6, has the comparison program and a line where the two differ.
 - **A-5:** the polygon function in Line Drawing 5: draw from `vertices[i]` to `vertices[(i + 1) % n]` for every `i`; the `% n` closes the shape.
 
 **Test cases to run:** a gentle line, a steep line, a line drawn right to left, a horizontal and a vertical line, and a single point (both end points equal).
@@ -248,7 +248,7 @@ Region codes, Cohen–Sutherland and Liang–Barsky.
 
 <details><summary>Solution</summary>
 
-**(1) and (2): Cohen–Sutherland.** Give each end point a 4-bit region code (Top, Bottom, Right, Left). Both codes 0000: accept. Codes AND to non-zero: reject. Otherwise cut the line at an edge an outside end is beyond, recode that end, and test again. Mock Exam 3, Question 5(a), has the full marking scheme. Liang–Barsky is the other good answer for (1): write the line as $P(t)$ and find the entering and leaving $t$ values directly.
+**(1) and (2): Cohen–Sutherland.** Give each end point a 4-bit region code (Top, Bottom, Right, Left). Both codes 0000: accept. Codes AND to non-zero: reject. Otherwise cut the line at an edge an outside end is beyond, recode that end, and test again. Mock Exam 5, Question 5(a), has the full marking scheme. Liang–Barsky is the other good answer for (1): write the line as $P(t)$ and find the entering and leaving $t$ values directly.
 
 **(3) The frustum.** Use 6 bits, one per plane: left, right, bottom, top, near, far. In clip space a point is inside when $-w \le x, y, z \le w$, so each plane test is one comparison, and the line is cut at the plane where its parametric $t$ makes the test an equality. The accept and reject tests are the same as in 2D.
 

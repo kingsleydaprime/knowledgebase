@@ -3,7 +3,7 @@
     python3 scripts/diagrams/cg_papers.py      # run from the vault root
 
 Every number in computer-graphics/question-bank.md, checkpoint-1..3.md and
-mock-exam-1..3.md is computed here with the methods the lessons teach, and
+SSG 511 Mock Exams 1, 4 and 5 (old-unilag-systems-engineering/500l/) is computed here with the methods the lessons teach, and
 asserted, so a typo in a paper fails this script. It also draws the answer
 pictures for the drawing questions (files prefixed paper-).
 Output: computer-graphics/images/paper-*.svg.
@@ -364,10 +364,10 @@ def mock1():
 
 
 # ======================================================================
-# MOCK EXAM 2
+# MOCK EXAM 4 (its pictures keep their old paper-m2- names)
 # ======================================================================
 
-def mock2():
+def mock4():
     # Q1(b): Bresenham 0 < m < 1, A(2,3) to B(12,7)
     pts, ps, moved = bresenham_trace(2, 3, 12, 7)
     assert ps == [-2, 6, -6, 2, -10, -2, 6, -6, 2, -10], ps
@@ -460,14 +460,14 @@ def mock2():
     # Q6: midpoint circle use cases
     assert [(x, y) for x, y, _ in midpoint_circle_trace(5)] == [(0, 5), (1, 5), (2, 5), (3, 4)]
     assert [(x, y) for x, y, _ in midpoint_circle_trace(1)] == [(0, 1)]
-    print('mock 2 ok')
+    print('mock 4 ok')
 
 
 # ======================================================================
-# MOCK EXAM 3
+# MOCK EXAM 5 (its pictures keep their old paper-m3- names)
 # ======================================================================
 
-def mock3():
+def mock5():
     # Q1(b): midpoint circle r = 11, centre (3, 4)
     rows = midpoint_circle_trace(11)
     assert rows == [(0, 11, -10), (1, 11, -7), (2, 11, -2), (3, 11, 5), (4, 10, -6), (5, 10, 5),
@@ -565,7 +565,7 @@ def mock3():
     assert bresenham_trace(4, 2, 0, 0)[1] == [0, -4, 0, -4]
     assert sorted(dda_points(0, 0, 4, 2)[0]) == sorted(d)          # DDA backwards = DDA forwards
     assert sorted(bresenham_trace(0, 0, 4, 2)[0]) == sorted(d) != sorted(b)
-    print('mock 3 ok')
+    print('mock 5 ok')
 
 
 # ======================================================================
@@ -781,7 +781,7 @@ def bank():
 
 if __name__ == '__main__':
     mock1()
-    mock2()
-    mock3()
+    mock4()
+    mock5()
     checkpoints()
     bank()

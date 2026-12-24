@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 330" width="550" height="330" role="img">
+<title>The unit square A(0,1), B(0,0), C(1,0), D(1,1) and its image A'B'C'D', a square of side 2 with B' at (3, 2) and the side B'A' turned 60 degrees clockwise from the vertical; A' is (4.732, 3), C' is (4, 0.268) and D' is (5.732, 1.268)</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="45.0" y1="285.0" x2="45.0" y2="45.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="45.0" y="300.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="105.0" y1="285.0" x2="105.0" y2="45.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="105.0" y="300.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="165.0" y1="285.0" x2="165.0" y2="45.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="165.0" y="300.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="225.0" y1="285.0" x2="225.0" y2="45.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="225.0" y="300.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="285.0" y1="285.0" x2="285.0" y2="45.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="285.0" y="300.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="345.0" y1="285.0" x2="345.0" y2="45.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="345.0" y="300.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="405.0" y1="285.0" x2="405.0" y2="45.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="405.0" y="300.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="465.0" y1="285.0" x2="465.0" y2="45.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="465.0" y="300.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<line x1="45.0" y1="285.0" x2="465.0" y2="285.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="38.0" y="289.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="45.0" y1="225.0" x2="465.0" y2="225.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="38.0" y="229.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="45.0" y1="165.0" x2="465.0" y2="165.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="38.0" y="169.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="45.0" y1="105.0" x2="465.0" y2="105.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="38.0" y="109.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="45.0" y1="45.0" x2="465.0" y2="45.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="38.0" y="49.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<path d="M 45.0 225.0 L 45.0 285.0 L 105.0 285.0 L 105.0 225.0 Z" stroke="#1f2933" stroke-width="2" fill="#e5e7eb"/>
+<path d="M 328.9 105.0 L 225.0 165.0 L 285.0 268.9 L 388.9 208.9 Z" stroke="#3b82f6" stroke-width="2.4" fill="#dbeafe"/>
+<line x1="225.0" y1="165.0" x2="225.0" y2="69.0" stroke="#9aa5b1" stroke-width="1.5" stroke-dasharray="5 4"/>
+<path d="M 225.0 132.0 L 227.3 132.1 L 229.6 132.3 L 231.9 132.7 L 234.1 133.3 L 236.3 134.0 L 238.4 134.9 L 240.5 135.9 L 242.5 137.0 L 244.4 138.3 L 246.2 139.7 L 247.9 141.3 L 249.5 142.9 L 251.0 144.7 L 252.4 146.5 L 253.6 148.5" stroke="#f59e0b" stroke-width="1.8" fill="none"/>
+<text x="246.0" y="123.0" font-size="13" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">60°</text>
+<circle cx="45.0" cy="225.0" r="3.5" fill="#1f2933" stroke="none"/>
+<text x="51.0" y="219.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">A</text>
+<circle cx="45.0" cy="285.0" r="3.5" fill="#1f2933" stroke="none"/>
+<text x="51.0" y="279.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">B</text>
+<circle cx="105.0" cy="285.0" r="3.5" fill="#1f2933" stroke="none"/>
+<text x="111.0" y="279.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">C</text>
+<circle cx="105.0" cy="225.0" r="3.5" fill="#1f2933" stroke="none"/>
+<text x="110.0" y="219.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">D</text>
+<circle cx="328.9" cy="105.0" r="4" fill="#3b82f6" stroke="none"/>
+<text x="328.9" y="95.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A' (4.732, 3)</text>
+<circle cx="225.0" cy="165.0" r="4" fill="#3b82f6" stroke="none"/>
+<text x="217.0" y="169.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">B' (3, 2)</text>
+<circle cx="285.0" cy="268.9" r="4" fill="#3b82f6" stroke="none"/>
+<text x="275.0" y="272.9" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">C' (4, 0.268)</text>
+<circle cx="388.9" cy="208.9" r="4" fill="#3b82f6" stroke="none"/>
+<text x="396.9" y="212.9" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">D' (5.732, 1.268)</text>
+</svg>

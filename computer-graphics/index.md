@@ -113,7 +113,7 @@ Read Part 2 in order too. 25 gives the map: the two ways to draw a 3D scene. 26 
 - [[computer-graphics/question-bank|Computer Graphics Question Bank]]: the SSG 511 assignment and supplementary questions solved, plus new ones for each topic. No timer, no points.
 - **Checkpoint exams**: 1-hour papers after lessons 08, 17, 24 and 34, each covering everything so far. Each sits in the lesson list above at the end of its lessons: [[computer-graphics/checkpoint-1|Checkpoint 1]], [[computer-graphics/checkpoint-2|Checkpoint 2]], [[computer-graphics/checkpoint-3|Checkpoint 3]] and [[computer-graphics/checkpoint-4|Checkpoint 4]].
 
-The 3 mock exams in the real exam's format are on the course page, [[old-unilag-systems-engineering/500l/ssg-511-computer-graphics|SSG 511 Computer Graphics]], because they follow that course's paper.
+The 5 mock exams (three real papers and two of our own) are on the course page, [[old-unilag-systems-engineering/500l/ssg-511-computer-graphics|SSG 511 Computer Graphics]], because they follow that course's paper.
 
 ## Key ideas to remember
 

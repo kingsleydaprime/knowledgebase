@@ -7,7 +7,7 @@ kind: reference
 
 > **[Intermediate]** · Every exam and assignment question from SSG 511 (Computer Graphics, Systems Engineering, first semester 2025/2026) in one place, **left unsolved on purpose.** Each one points to the note that teaches the method. Where a figure or matrix was missing from the source text, that is flagged — the question can't be answered without it.
 
-**Worked answers** are in two places: the exam paper is [[old-unilag-systems-engineering/500l/ssg-511-mock-exam-1|SSG 511 Mock Exam 1]], and the assignment and supplementary questions are solved in the [[computer-graphics/question-bank|Computer Graphics Question Bank]].
+**Worked answers** are in two places: the 2025/26 exam paper is [[old-unilag-systems-engineering/500l/ssg-511-mock-exam-1|SSG 511 Mock Exam 1]] (the 2024/25 and 2023/24 papers are [[old-unilag-systems-engineering/500l/ssg-511-mock-exam-2|Mock Exam 2]] and [[old-unilag-systems-engineering/500l/ssg-511-mock-exam-3|Mock Exam 3]]), and the assignment and supplementary questions are solved in the [[computer-graphics/question-bank|Computer Graphics Question Bank]].
 
 **How to use this:** attempt closed-book, then check with the runnable code in the linked note (the Bresenham, Liang–Barsky and de Casteljau scripts are independent checks on hand work). **Answers are deliberately not here** — the value is in the attempt.
 
@@ -89,7 +89,7 @@ All in the line drawing notes, [[computer-graphics/03-line-drawing-and-antialias
 
 **B-1.** Draw the figure's image under each of (i), (ii), (iii) individually, not cumulatively. The square is $A(-1,1)$, $B(1,1)$, $C(1,-1)$, $D(-1,-1)$; (i) is a 30° rotation, (ii) is $\begin{pmatrix}1&0&0\\1&2&0\\0&0&1\end{pmatrix}$. ⚠️ *(iii)'s matrix was not in the source text.* → note 14 (part (i) is worked there)
 
-**B-2.** Fig. 1 shows a complicated 2D transformation applied to a unit square. Describe it in terms of simpler transformations, give a homogeneous matrix for each, and use them to find the image $A'$ of point $A$. ⚠️ *Figure not in the source text.* → note 14
+**B-2.** Fig. 1 shows a complicated 2D transformation applied to a unit square. Describe it in terms of simpler transformations, give a homogeneous matrix for each, and use them to find the image $A'$ of point $A$. ⚠️ *Figure not in the source text.* The 2023/24 paper asks the same kind of question with its figure: [[old-unilag-systems-engineering/500l/ssg-511-mock-exam-3|Mock Exam 3]], Question 3. → note 14
 
 **B-3.** A triangle with vertices $(0,0)$, $(1,0)$, $(0,1)$ as homogeneous column vectors $a = [0,0,1]^T$, $b = [1,0,1]^T$, $c = [0,1,1]^T$, in an orthonormal basis (first unit vector right, second up). → note 14
 - a. A matrix that translates the triangle 5 units to the left.

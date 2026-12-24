@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 558 460" width="558" height="460" role="img">
+<title>The particle from the side, x across and z up: control points P0(1,1), P1(3,1), P2(5,3), P3(5,4); the first half, in green, has its own control points (1,1), Q1(2,1), Q2(3,1.5), Q3(3.75,2.125)</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="45.0" y1="415.0" x2="45.0" y2="25.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="45.0" y="430.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="123.0" y1="415.0" x2="123.0" y2="25.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="123.0" y="430.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="201.0" y1="415.0" x2="201.0" y2="25.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="201.0" y="430.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="279.0" y1="415.0" x2="279.0" y2="25.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="279.0" y="430.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="357.0" y1="415.0" x2="357.0" y2="25.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="357.0" y="430.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="435.0" y1="415.0" x2="435.0" y2="25.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="435.0" y="430.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="513.0" y1="415.0" x2="513.0" y2="25.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="513.0" y="430.0" font-size="10" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="45.0" y1="415.0" x2="513.0" y2="415.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="38.0" y="419.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="45.0" y1="337.0" x2="513.0" y2="337.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="38.0" y="341.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="45.0" y1="259.0" x2="513.0" y2="259.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="38.0" y="263.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="45.0" y1="181.0" x2="513.0" y2="181.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="38.0" y="185.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="45.0" y1="103.0" x2="513.0" y2="103.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="38.0" y="107.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="45.0" y1="25.0" x2="513.0" y2="25.0" stroke="#eef2f6" stroke-width="1"/>
+<text x="38.0" y="29.0" font-size="10" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<path d="M 123.0 337.0 L 279.0 337.0 L 435.0 181.0 L 435.0 103.0" stroke="#9aa5b1" stroke-width="1.5" fill="none" stroke-dasharray="5 4"/>
+<path d="M 123.0 337.0 L 128.8 336.9 L 134.7 336.7 L 140.5 336.4 L 146.4 335.9 L 152.2 335.2 L 158.0 334.5 L 163.8 333.6 L 169.6 332.6 L 175.4 331.4 L 181.2 330.1 L 186.9 328.8 L 192.7 327.3 L 198.4 325.6 L 204.1 323.9 L 209.7 322.1 L 215.4 320.2 L 221.0 318.1 L 226.5 316.0 L 232.1 313.7 L 237.6 311.4 L 243.0 309.0 L 248.5 306.5 L 253.8 303.9 L 259.2 301.2 L 264.5 298.4 L 269.7 295.6 L 275.0 292.7 L 280.1 289.7 L 285.2 286.6 L 290.3 283.5 L 295.3 280.3 L 300.2 277.1 L 305.1 273.8 L 309.9 270.4 L 314.7 267.0 L 319.4 263.6 L 324.0 260.0 L 328.6 256.5 L 333.1 252.9 L 337.5 249.2 L 341.9 245.6 L 346.1 241.9 L 350.3 238.1 L 354.4 234.4 L 358.5 230.6 L 362.4 226.8 L 366.3 222.9 L 370.1 219.1 L 373.8 215.2 L 377.4 211.3 L 380.9 207.4 L 384.4 203.5 L 387.7 199.6 L 390.9 195.7 L 394.1 191.8 L 397.1 187.9 L 400.0 184.1 L 402.9 180.2 L 405.6 176.3 L 408.2 172.5 L 410.7 168.6 L 413.1 164.8 L 415.4 161.0 L 417.5 157.3 L 419.6 153.6 L 421.5 149.9 L 423.3 146.2 L 425.0 142.6 L 426.6 139.0 L 428.0 135.4 L 429.3 132.0 L 430.5 128.5 L 431.5 125.1 L 432.4 121.8 L 433.2 118.5 L 433.8 115.3 L 434.4 112.1 L 434.7 109.0 L 434.9 106.0 L 435.0 103.0" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+<path d="M 123.0 337.0 L 125.9 337.0 L 128.8 336.9 L 131.8 336.8 L 134.7 336.7 L 137.6 336.6 L 140.5 336.4 L 143.5 336.1 L 146.4 335.9 L 149.3 335.6 L 152.2 335.2 L 155.1 334.9 L 158.0 334.5 L 160.9 334.0 L 163.8 333.6 L 166.7 333.1 L 169.6 332.6 L 172.5 332.0 L 175.4 331.4 L 178.3 330.8 L 181.2 330.1 L 184.1 329.5 L 186.9 328.8 L 189.8 328.0 L 192.7 327.3 L 195.5 326.5 L 198.4 325.6 L 201.2 324.8 L 204.1 323.9 L 206.9 323.0 L 209.7 322.1 L 212.5 321.1 L 215.4 320.2 L 218.2 319.1 L 221.0 318.1 L 223.7 317.1 L 226.5 316.0 L 229.3 314.9 L 232.1 313.7 L 234.8 312.6 L 237.6 311.4 L 240.3 310.2 L 243.0 309.0 L 245.7 307.7 L 248.5 306.5 L 251.2 305.2 L 253.8 303.9 L 256.5 302.5 L 259.2 301.2 L 261.8 299.8 L 264.5 298.4 L 267.1 297.0 L 269.7 295.6 L 272.4 294.2 L 275.0 292.7 L 277.5 291.2 L 280.1 289.7 L 282.7 288.2 L 285.2 286.6 L 287.8 285.1 L 290.3 283.5 L 292.8 281.9 L 295.3 280.3 L 297.8 278.7 L 300.2 277.1 L 302.7 275.5 L 305.1 273.8 L 307.5 272.1 L 309.9 270.4 L 312.3 268.7 L 314.7 267.0 L 317.0 265.3 L 319.4 263.6 L 321.7 261.8 L 324.0 260.0 L 326.3 258.3 L 328.6 256.5 L 330.8 254.7 L 333.1 252.9 L 335.3 251.1 L 337.5 249.2" stroke="#059669" stroke-width="5" fill="none"/>
+<path d="M 123.0 337.0 L 201.0 337.0 L 279.0 298.0 L 337.5 249.2" stroke="#f59e0b" stroke-width="1.5" fill="none" stroke-dasharray="3 3"/>
+<circle cx="123.0" cy="337.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="131.0" y="353.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">P0</text>
+<circle cx="279.0" cy="337.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="287.0" y="353.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">P1</text>
+<circle cx="435.0" cy="181.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="443.0" y="175.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">P2</text>
+<circle cx="435.0" cy="103.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="443.0" y="97.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">P3</text>
+<circle cx="201.0" cy="337.0" r="4" fill="#f59e0b" stroke="none"/>
+<text x="208.0" y="354.0" font-size="12" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Q1</text>
+<circle cx="279.0" cy="298.0" r="4" fill="#f59e0b" stroke="none"/>
+<text x="286.0" y="315.0" font-size="12" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Q2</text>
+<circle cx="337.5" cy="249.2" r="4" fill="#f59e0b" stroke="none"/>
+<text x="344.5" y="266.2" font-size="12" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Q3</text>
+<text x="279.0" y="454.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">x across, z up. Green: the first half, with its own control points in orange.</text>
+</svg>

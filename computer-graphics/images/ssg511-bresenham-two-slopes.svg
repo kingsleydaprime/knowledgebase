@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 235" width="640" height="235" role="img">
+<title>Bresenham on a line rising with slope 0.4 and on its mirror image falling with slope -0.4: x steps by 1 on both, the p values are the same on both, -1, 3, -3, 1, -5, and y moves by one pixel, up on the first and down on the second, after p = 3 and p = 1</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="169.0" y="24.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">slope 0.4: y goes up</text>
+<line x1="55.0" y1="40.0" x2="55.0" y2="154.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="93.0" y1="40.0" x2="93.0" y2="154.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="131.0" y1="40.0" x2="131.0" y2="154.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="169.0" y1="40.0" x2="169.0" y2="154.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="207.0" y1="40.0" x2="207.0" y2="154.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="245.0" y1="40.0" x2="245.0" y2="154.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="283.0" y1="40.0" x2="283.0" y2="154.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="55.0" y1="40.0" x2="283.0" y2="40.0" stroke="#cbd2d9" stroke-width="1"/>
+<text x="47.0" y="139.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="55.0" y1="78.0" x2="283.0" y2="78.0" stroke="#cbd2d9" stroke-width="1"/>
+<text x="47.0" y="101.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="55.0" y1="116.0" x2="283.0" y2="116.0" stroke="#cbd2d9" stroke-width="1"/>
+<text x="47.0" y="63.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="55.0" y1="154.0" x2="283.0" y2="154.0" stroke="#cbd2d9" stroke-width="1"/>
+<rect x="56.5" y="117.5" width="35.0" height="35.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="74.0" y="170.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="74.0" y="194.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">-1</text>
+<rect x="94.5" y="117.5" width="35.0" height="35.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="112.0" y="170.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<text x="112.0" y="194.0" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">3</text>
+<rect x="132.5" y="79.5" width="35.0" height="35.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="132.0" y="79.0" width="36.0" height="36.0" fill="none" stroke="#f59e0b" stroke-width="2.5" fill-opacity="1"/>
+<text x="150.0" y="170.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<text x="150.0" y="194.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">-3</text>
+<rect x="170.5" y="79.5" width="35.0" height="35.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="188.0" y="170.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<text x="188.0" y="194.0" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<rect x="208.5" y="41.5" width="35.0" height="35.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="208.0" y="41.0" width="36.0" height="36.0" fill="none" stroke="#f59e0b" stroke-width="2.5" fill-opacity="1"/>
+<text x="226.0" y="170.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<text x="226.0" y="194.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">-5</text>
+<rect x="246.5" y="41.5" width="35.0" height="35.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="264.0" y="170.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<text x="47.0" y="194.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">p</text>
+<line x1="74.0" y1="135.0" x2="264.0" y2="59.0" stroke="#dc2626" stroke-width="2"/>
+<text x="489.0" y="24.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">slope -0.4: y goes down</text>
+<line x1="375.0" y1="40.0" x2="375.0" y2="154.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="413.0" y1="40.0" x2="413.0" y2="154.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="451.0" y1="40.0" x2="451.0" y2="154.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="489.0" y1="40.0" x2="489.0" y2="154.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="527.0" y1="40.0" x2="527.0" y2="154.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="565.0" y1="40.0" x2="565.0" y2="154.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="603.0" y1="40.0" x2="603.0" y2="154.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="375.0" y1="40.0" x2="603.0" y2="40.0" stroke="#cbd2d9" stroke-width="1"/>
+<text x="367.0" y="139.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">-2</text>
+<line x1="375.0" y1="78.0" x2="603.0" y2="78.0" stroke="#cbd2d9" stroke-width="1"/>
+<text x="367.0" y="101.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">-1</text>
+<line x1="375.0" y1="116.0" x2="603.0" y2="116.0" stroke="#cbd2d9" stroke-width="1"/>
+<text x="367.0" y="63.0" font-size="11" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="375.0" y1="154.0" x2="603.0" y2="154.0" stroke="#cbd2d9" stroke-width="1"/>
+<rect x="376.5" y="41.5" width="35.0" height="35.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="394.0" y="170.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="394.0" y="194.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">-1</text>
+<rect x="414.5" y="41.5" width="35.0" height="35.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="432.0" y="170.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<text x="432.0" y="194.0" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">3</text>
+<rect x="452.5" y="79.5" width="35.0" height="35.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="452.0" y="79.0" width="36.0" height="36.0" fill="none" stroke="#f59e0b" stroke-width="2.5" fill-opacity="1"/>
+<text x="470.0" y="170.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<text x="470.0" y="194.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">-3</text>
+<rect x="490.5" y="79.5" width="35.0" height="35.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="508.0" y="170.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<text x="508.0" y="194.0" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<rect x="528.5" y="117.5" width="35.0" height="35.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="528.0" y="117.0" width="36.0" height="36.0" fill="none" stroke="#f59e0b" stroke-width="2.5" fill-opacity="1"/>
+<text x="546.0" y="170.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<text x="546.0" y="194.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">-5</text>
+<rect x="566.5" y="117.5" width="35.0" height="35.0" fill="#3b82f6" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="584.0" y="170.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<text x="367.0" y="194.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">p</text>
+<line x1="394.0" y1="59.0" x2="584.0" y2="135.0" stroke="#dc2626" stroke-width="2"/>
+<text x="320.0" y="222.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Orange: p was 0 or more, so y moved.</text>
+</svg>

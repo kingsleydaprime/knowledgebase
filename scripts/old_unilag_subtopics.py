@@ -494,9 +494,11 @@ SUBTOPICS.update({
 
 PAPERS.update({
   "SSG 511": [
-    ("Mock Exam 1: the real SSG 511 2025/26 paper", "old-unilag-systems-engineering/500l/ssg-511-mock-exam-1"),
+    ("Mock Exam 1: the real 2025/26 paper", "old-unilag-systems-engineering/500l/ssg-511-mock-exam-1"),
+    ("Mock Exam 2: the real 2024/25 paper", "old-unilag-systems-engineering/500l/ssg-511-mock-exam-2"),
+    ("Mock Exam 3: the real 2023/24 paper", "old-unilag-systems-engineering/500l/ssg-511-mock-exam-3"),
+    ("Mock Exam 4", "old-unilag-systems-engineering/500l/ssg-511-mock-exam-4"), ("Mock Exam 5", "old-unilag-systems-engineering/500l/ssg-511-mock-exam-5"),
     ("The SSG 511 question bank: exam, assignments and supplementary questions", "computer-graphics/37-ssg-511-question-bank"),
-    ("Mock Exam 2", "old-unilag-systems-engineering/500l/ssg-511-mock-exam-2"), ("Mock Exam 3", "old-unilag-systems-engineering/500l/ssg-511-mock-exam-3"),
     ("Checkpoint 1: screens and lines", "computer-graphics/checkpoint-1"),
     ("Checkpoint 2: circles, clipping, vectors and transformations", "computer-graphics/checkpoint-2"),
     ("Checkpoint 3: curves and visible surfaces", "computer-graphics/checkpoint-3"),

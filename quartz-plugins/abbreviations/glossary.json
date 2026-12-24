@@ -500,6 +500,7 @@
   "GJK": "Gilbert–Johnson–Keerthi, the algorithm testing convex shapes for collision via the Minkowski difference",
   "GLM": "a C++ mathematics library for graphics, OpenGL Mathematics",
   "GLSL": "OpenGL Shading Language, the language GPU shader programs are written in",
+  "GLUT": "OpenGL Utility Toolkit, a small library that opens a window for OpenGL to draw in",
   "GM": "gain margin (control): how many times the loop gain can grow before the loop goes unstable; also geometric mean, as in the AM–GM inequality",
   "GMM": "Gaussian mixture model",
   "GMT": "Greenwich Mean Time, the UTC time zone named in HTTP dates such as the Sunset header",
