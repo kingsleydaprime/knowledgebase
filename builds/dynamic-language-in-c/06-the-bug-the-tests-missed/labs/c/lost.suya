@@ -1,0 +1,9 @@
+fn count_plates() {
+    let i = 0;
+    while i < 10000 {
+        let plate = "plate";
+        i = i + 1;
+    }
+    return i;
+}
+print "plates: " + count_plates();

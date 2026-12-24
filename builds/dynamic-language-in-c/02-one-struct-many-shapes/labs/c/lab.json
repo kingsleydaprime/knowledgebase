@@ -1,0 +1,26 @@
+{
+  "lesson": "builds/dynamic-language-in-c/02-one-struct-many-shapes/index.md",
+  "run": [
+    [
+      "make",
+      "test"
+    ],
+    [
+      "./suya",
+      "price.suya"
+    ],
+    [
+      "make",
+      "clean"
+    ]
+  ],
+  "embedded": [
+    "memory.c",
+    "memory.h",
+    "parser.c",
+    "parser.h",
+    "test.sh",
+    "tree.c",
+    "tree.h"
+  ]
+}

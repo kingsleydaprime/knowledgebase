@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 220" width="620" height="220" role="img">
+<title>A list of five objects, three of them marked. After the sweep only the three are left</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="16.0" y="22.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">before: a tick means marked</text>
+<rect x="16.0" y="34.0" width="86.0" height="46.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="59.0" y="63.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A ✓</text>
+<line x1="102.0" y1="57.0" x2="136.0" y2="57.0" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M 130 52 L 136 57 L 130 62" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<rect x="138.0" y="34.0" width="86.0" height="46.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="181.0" y="63.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">B </text>
+<line x1="224.0" y1="57.0" x2="258.0" y2="57.0" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M 252 52 L 258 57 L 252 62" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<rect x="260.0" y="34.0" width="86.0" height="46.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="303.0" y="63.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">C ✓</text>
+<line x1="346.0" y1="57.0" x2="380.0" y2="57.0" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M 374 52 L 380 57 L 374 62" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<rect x="382.0" y="34.0" width="86.0" height="46.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="425.0" y="63.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">D </text>
+<line x1="468.0" y1="57.0" x2="502.0" y2="57.0" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M 496 52 L 502 57 L 496 62" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<rect x="504.0" y="34.0" width="86.0" height="46.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="547.0" y="63.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">E ✓</text>
+<text x="16.0" y="126.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">after: the marks are wiped off too</text>
+<rect x="16.0" y="138.0" width="86.0" height="46.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="59.0" y="167.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A</text>
+<line x1="102.0" y1="161.0" x2="258.0" y2="161.0" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M 252 156 L 258 161 L 252 166" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<rect x="260.0" y="138.0" width="86.0" height="46.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="303.0" y="167.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">C</text>
+<line x1="346.0" y1="161.0" x2="502.0" y2="161.0" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M 496 156 L 502 161 L 496 166" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<rect x="504.0" y="138.0" width="86.0" height="46.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="547.0" y="167.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">E</text>
+</svg>

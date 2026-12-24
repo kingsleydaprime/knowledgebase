@@ -1,0 +1,65 @@
+<svg role="img" width="860pt" height="180pt"
+ viewBox="0.00 0.00 860.00 180.00" xmlns="http://www.w3.org/2000/svg">
+<title>The root reaches four objects in green. A scope and a function in red point only to each other and are not reached</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 162.34)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-162.34 841.5,-162.34 841.5,18 -18,18"/>
+<g id="node1" class="node">
+<ellipse fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" cx="79.25" cy="-38.34" rx="27" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="79.25" y="-32.54" font-family="Helvetica,Arial,sans-serif" font-size="14.00">root</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M348,-56.34C348,-56.34 255.5,-56.34 255.5,-56.34 249.5,-56.34 243.5,-50.34 243.5,-44.34 243.5,-44.34 243.5,-32.34 243.5,-32.34 243.5,-26.34 249.5,-20.34 255.5,-20.34 255.5,-20.34 348,-20.34 348,-20.34 354,-20.34 360,-26.34 360,-32.34 360,-32.34 360,-44.34 360,-44.34 360,-50.34 354,-56.34 348,-56.34"/>
+<text xml:space="preserve" text-anchor="middle" x="301.75" y="-32.54" font-family="Helvetica,Arial,sans-serif" font-size="14.00">outermost scope</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M106.85,-38.34C138.05,-38.34 190.94,-38.34 233.6,-38.34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="233.58,-41.14 241.58,-38.34 233.58,-35.54 233.58,-41.14"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M496.5,-56.34C496.5,-56.34 431,-56.34 431,-56.34 425,-56.34 419,-50.34 419,-44.34 419,-44.34 419,-32.34 419,-32.34 419,-26.34 425,-20.34 431,-20.34 431,-20.34 496.5,-20.34 496.5,-20.34 502.5,-20.34 508.5,-26.34 508.5,-32.34 508.5,-32.34 508.5,-44.34 508.5,-44.34 508.5,-50.34 502.5,-56.34 496.5,-56.34"/>
+<text xml:space="preserve" text-anchor="middle" x="463.75" y="-32.54" font-family="Helvetica,Arial,sans-serif" font-size="14.00">function add</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M360.51,-38.34C376.3,-38.34 393.35,-38.34 408.91,-38.34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="408.87,-41.14 416.87,-38.34 408.87,-35.54 408.87,-41.14"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M663,-56.34C663,-56.34 579.5,-56.34 579.5,-56.34 573.5,-56.34 567.5,-50.34 567.5,-44.34 567.5,-44.34 567.5,-32.34 567.5,-32.34 567.5,-26.34 573.5,-20.34 579.5,-20.34 579.5,-20.34 663,-20.34 663,-20.34 669,-20.34 675,-26.34 675,-32.34 675,-32.34 675,-44.34 675,-44.34 675,-50.34 669,-56.34 663,-56.34"/>
+<text xml:space="preserve" text-anchor="middle" x="621.25" y="-32.54" font-family="Helvetica,Arial,sans-serif" font-size="14.00">its home scope</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M508.89,-38.34C523.98,-38.34 541.16,-38.34 557.43,-38.34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="557.37,-41.14 565.37,-38.34 557.37,-35.54 557.37,-41.14"/>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M570.35,-19.71C551.29,-13.51 529.16,-7.41 508.5,-4.34 469.16,1.52 458.38,1.3 419,-4.34 400.74,-6.95 381.35,-11.77 363.74,-16.97"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="363,-14.26 356.16,-19.27 364.63,-19.62 363,-14.26"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M811.5,-56.34C811.5,-56.34 746,-56.34 746,-56.34 740,-56.34 734,-50.34 734,-44.34 734,-44.34 734,-32.34 734,-32.34 734,-26.34 740,-20.34 746,-20.34 746,-20.34 811.5,-20.34 811.5,-20.34 817.5,-20.34 823.5,-26.34 823.5,-32.34 823.5,-32.34 823.5,-44.34 823.5,-44.34 823.5,-50.34 817.5,-56.34 811.5,-56.34"/>
+<text xml:space="preserve" text-anchor="middle" x="778.75" y="-32.54" font-family="Helvetica,Arial,sans-serif" font-size="14.00">text: Table 1</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M675.33,-38.34C691.14,-38.34 708.47,-38.34 724.31,-38.34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="723.92,-41.14 731.92,-38.34 723.92,-35.54 723.92,-41.14"/>
+</g>
+<g id="node6" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M146.5,-144.34C146.5,-144.34 12,-144.34 12,-144.34 6,-144.34 0,-138.34 0,-132.34 0,-132.34 0,-120.34 0,-120.34 0,-114.34 6,-108.34 12,-108.34 12,-108.34 146.5,-108.34 146.5,-108.34 152.5,-108.34 158.5,-114.34 158.5,-120.34 158.5,-120.34 158.5,-132.34 158.5,-132.34 158.5,-138.34 152.5,-144.34 146.5,-144.34"/>
+<text xml:space="preserve" text-anchor="middle" x="79.25" y="-120.54" font-family="Helvetica,Arial,sans-serif" font-size="14.00">a finished block&#39;s scope</text>
+</g>
+<g id="node7" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M325.12,-144.34C325.12,-144.34 278.38,-144.34 278.38,-144.34 272.38,-144.34 266.38,-138.34 266.38,-132.34 266.38,-132.34 266.38,-120.34 266.38,-120.34 266.38,-114.34 272.38,-108.34 278.38,-108.34 278.38,-108.34 325.12,-108.34 325.12,-108.34 331.12,-108.34 337.12,-114.34 337.12,-120.34 337.12,-120.34 337.12,-132.34 337.12,-132.34 337.12,-138.34 331.12,-144.34 325.12,-144.34"/>
+<text xml:space="preserve" text-anchor="middle" x="301.75" y="-120.54" font-family="Helvetica,Arial,sans-serif" font-size="14.00">function f</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M158.92,-126.34C191.67,-126.34 228.48,-126.34 256.39,-126.34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="256.35,-129.14 264.35,-126.34 256.35,-123.54 256.35,-129.14"/>
+<text xml:space="preserve" text-anchor="middle" x="201" y="-127.14" font-family="Helvetica,Arial,sans-serif" font-size="11.00">holds</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" d="M265.79,-116.7C250.22,-112.89 231.58,-108.97 214.5,-107.09 199.44,-105.43 183.46,-105.82 167.98,-107.33"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="168.08,-104.51 160.44,-108.18 168.7,-110.07 168.08,-104.51"/>
+<text xml:space="preserve" text-anchor="middle" x="201" y="-107.89" font-family="Helvetica,Arial,sans-serif" font-size="11.00">home</text>
+</g>
+</g>
+</svg>

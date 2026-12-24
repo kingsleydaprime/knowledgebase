@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 170" width="600" height="170" role="img">
+<title>A number value holds 3000 in place. A text value holds an address, and the text lives elsewhere with its length and a 0 at the end</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="16.0" y="20.0" width="140.0" height="46.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="86.0" y="48.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">kind = NUMBER</text>
+<rect x="156.0" y="20.0" width="100.0" height="46.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="206.0" y="48.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3000</text>
+<rect x="16.0" y="100.0" width="140.0" height="46.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="86.0" y="128.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">kind = TEXT</text>
+<rect x="156.0" y="100.0" width="100.0" height="46.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="206.0" y="128.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">address</text>
+<text x="270.0" y="48.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">the value is right here</text>
+<line x1="256.0" y1="123.0" x2="326.0" y2="123.0" stroke="#059669" stroke-width="1.8"/>
+<path d="M 320 118 L 326 123 L 320 128" stroke="#059669" stroke-width="1.8" fill="none"/>
+<rect x="330.0" y="100.0" width="96.0" height="46.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="378.0" y="128.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">length = 7</text>
+<rect x="426.0" y="100.0" width="110.0" height="46.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="481.0" y="128.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦3000</text>
+<rect x="536.0" y="100.0" width="34.0" height="46.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="553.0" y="128.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="450.0" y="164.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">asked for with malloc</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg role="img" width="475pt" height="144pt"
+ viewBox="0.00 0.00 475.00 144.00" xmlns="http://www.w3.org/2000/svg">
+<title>The roots reach the scopes in use. The variable left in C points to the text, but the collector cannot see that arrow</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 126)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-126 456.5,-126 456.5,18 -18,18"/>
+<g id="node1" class="node">
+<ellipse fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" cx="64.25" cy="-18" rx="29.9" ry="18"/>
+<text xml:space="preserve" text-anchor="middle" x="64.25" y="-12.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">roots</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M426.5,-36C426.5,-36 329.5,-36 329.5,-36 323.5,-36 317.5,-30 317.5,-24 317.5,-24 317.5,-12 317.5,-12 317.5,-6 323.5,0 329.5,0 329.5,0 426.5,0 426.5,0 432.5,0 438.5,-6 438.5,-12 438.5,-12 438.5,-24 438.5,-24 438.5,-30 432.5,-36 426.5,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="378" y="-12.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">the scopes in use</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M94.58,-18C143,-18 240.95,-18 307.77,-18"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="307.47,-20.8 315.47,-18 307.47,-15.2 307.47,-20.8"/>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" stroke-dasharray="5,2" d="M116.5,-108C116.5,-108 12,-108 12,-108 6,-108 0,-102 0,-96 0,-96 0,-84 0,-84 0,-78 6,-72 12,-72 12,-72 116.5,-72 116.5,-72 122.5,-72 128.5,-78 128.5,-84 128.5,-84 128.5,-96 128.5,-96 128.5,-102 122.5,-108 116.5,-108"/>
+<text xml:space="preserve" text-anchor="middle" x="64.25" y="-84.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">left, a variable in C</text>
+</g>
+<g id="node4" class="node">
+<path fill="#fee2e2" stroke="#dc2626" stroke-width="1.3" d="M408.5,-108C408.5,-108 347.5,-108 347.5,-108 341.5,-108 335.5,-102 335.5,-96 335.5,-96 335.5,-84 335.5,-84 335.5,-78 341.5,-72 347.5,-72 347.5,-72 408.5,-72 408.5,-72 414.5,-72 420.5,-78 420.5,-84 420.5,-84 420.5,-96 420.5,-96 420.5,-102 414.5,-108 408.5,-108"/>
+<text xml:space="preserve" text-anchor="middle" x="378" y="-84.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">text: plates:</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M129.09,-90C187.23,-90 272,-90 325.81,-90"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="325.64,-92.8 333.64,-90 325.64,-87.2 325.64,-92.8"/>
+<text xml:space="preserve" text-anchor="middle" x="223" y="-90.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00">the collector can&#39;t see this</text>
+</g>
+</g>
+</svg>

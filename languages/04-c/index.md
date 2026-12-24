@@ -98,6 +98,7 @@ C's remaining unassailable niches: **the ABI everything speaks**, targets with n
 - **Not covered yet:** concurrency (pthreads, C11 `<threads.h>`, atomics and the memory model; partly in [[os/fundamentals|OS Fundamentals]]); signals and async-signal-safety; embedded C (freestanding builds, linker scripts, `volatile` registers; next to [[hardware/index|hardware/]]); C23 in depth.
 
 ## Related
+- [[builds/dynamic-language-in-c/index|A Dynamic Language in C]] — use C to build a small programming language and its garbage collector, in six lessons
 - [[languages/03-rust/index|Rust]] — the language built to replace this one
 - [[languages/index|Languages]] — the language/framework split rule
 - [[os/index|Operating Systems]] — written in C, all of them

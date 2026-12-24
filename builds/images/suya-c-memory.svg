@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 130" width="600" height="130" role="img">
+<title>Memory used by busy.suya: 95,780 KB without a collector and 2,660 KB with one</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="126.0" y="43.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">no collector</text>
+<rect x="138.0" y="20.0" width="360.0" height="34.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="508.0" y="43.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">95,780 KB</text>
+<text x="126.0" y="93.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">with a collector</text>
+<rect x="138.0" y="70.0" width="10.0" height="34.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="158.0" y="93.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">2,660 KB</text>
+</svg>

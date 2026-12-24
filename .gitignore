@@ -18,6 +18,8 @@ templates/
 **/labs/**/.import_linter_cache/
 **/labs/**/*.sqlite3
 **/labs/**/shop.db
+**/labs/c/suya
+**/labs/c/suya-stress
 
 # Python bytecode caches (rebuilt on every run)
 __pycache__/

@@ -1,0 +1,1 @@
+fn link(old) { fn f() { return old; } return f; } let c = nil; let i = 0; while i < 300000 { c = link(c); i = i + 1; } print "ok";

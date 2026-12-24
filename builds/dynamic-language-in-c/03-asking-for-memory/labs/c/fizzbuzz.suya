@@ -1,0 +1,9 @@
+# FizzBuzz, with suya and pepper
+let i = 1;
+while i <= 15 {
+    if i % 15 == 0 { print "suya pepper"; }
+    else if i % 3 == 0 { print "suya"; }
+    else if i % 5 == 0 { print "pepper"; }
+    else { print i; }
+    i = i + 1;
+}

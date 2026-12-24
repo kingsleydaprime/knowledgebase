@@ -1,0 +1,37 @@
+<svg role="img" width="482pt" height="72pt"
+ viewBox="0.00 0.00 482.00 72.00" xmlns="http://www.w3.org/2000/svg">
+<title>A block points to its first statement, let, whose next is print, whose next is NULL</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 54)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-54 464,-54 464,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M42,-36C42,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 42,0 42,0 48,0 54,-6 54,-12 54,-12 54,-24 54,-24 54,-30 48,-36 42,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-12.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">block</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M182.25,-36C182.25,-36 137.75,-36 137.75,-36 131.75,-36 125.75,-30 125.75,-24 125.75,-24 125.75,-12 125.75,-12 125.75,-6 131.75,0 137.75,0 137.75,0 182.25,0 182.25,0 188.25,0 194.25,-6 194.25,-12 194.25,-12 194.25,-24 194.25,-24 194.25,-30 188.25,-36 182.25,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="160" y="-12.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">let a = 1;</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M54.51,-18C72.19,-18 95.84,-18 116.17,-18"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="116.02,-20.8 124.02,-18 116.02,-15.2 116.02,-20.8"/>
+<text xml:space="preserve" text-anchor="middle" x="89.88" y="-18.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00">child</text>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M309.75,-36C309.75,-36 276.5,-36 276.5,-36 270.5,-36 264.5,-30 264.5,-24 264.5,-24 264.5,-12 264.5,-12 264.5,-6 270.5,0 276.5,0 276.5,0 309.75,0 309.75,0 315.75,0 321.75,-6 321.75,-12 321.75,-12 321.75,-24 321.75,-24 321.75,-30 315.75,-36 309.75,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="293.12" y="-12.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">print a;</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M194.77,-18C213.12,-18 235.86,-18 254.74,-18"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="254.71,-20.8 262.71,-18 254.71,-15.2 254.71,-20.8"/>
+<text xml:space="preserve" text-anchor="middle" x="229.38" y="-18.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00">next</text>
+</g>
+<g id="node4" class="node">
+<text xml:space="preserve" text-anchor="middle" x="419" y="-12.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">NULL</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M322.23,-18C340.19,-18 363.61,-18 382.8,-18"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="382.6,-20.8 390.6,-18 382.6,-15.2 382.6,-20.8"/>
+<text xml:space="preserve" text-anchor="middle" x="356.88" y="-18.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00">next</text>
+</g>
+</g>
+</svg>
