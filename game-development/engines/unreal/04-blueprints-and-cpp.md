@@ -4,7 +4,7 @@ id: b71cfc13-98f5-49b0-8f7a-393c965ef67d
 
 # Blueprints and C++
 
-**Unreal games are written twice over: systems in C++, gameplay composed in Blueprints, code drawn as boxes and wires.** Ada's walk-right behaviour from lesson 03 now exists in both languages. Writing it both ways is how you learn what each one is for.
+**In Unreal you can program with boxes and wires, or with typed code.**
 
 ## Before you start
 <!-- bite: 5e9e34b5-9287-4550-9172-75bb73caff26 -->
@@ -20,11 +20,13 @@ After this lesson you will be able to:
 ## What Blueprints and C++ are each for
 <!-- bite: ccb927c6-e637-4433-a093-1635aa49ee6d -->
 
-Why does Unreal have two languages?
+Why does Unreal have two languages? The boxes and wires are **Blueprints**, and the typed code is **C++**.
 
 Blueprints are fast to change and impossible to type-check: a misspelled node or a wrong pin type fails quietly or not at all, and a big graph becomes spaghetti that diffs as binary noise in version control. C++ is the opposite: slow to compile, unreadable to a designer, but typed, searchable, and fast.
 
 Real Unreal projects use both, on purpose: programmers write the system in C++ — movement, spawning from files, save formats — expose hooks to Blueprints, and designers assemble behaviour in graphs without waiting for a compile. This subject follows that split: Builders and systems in C++, characters and UI in Blueprints.
+
+Ada's walk to the right from lesson 03 gets written in both, which is the quickest way to learn what each one is for.
 
 ## Terms used in this lesson
 <!-- bite: 0ab5eb3e-a585-4b71-8840-4f4f1a4cc44b -->

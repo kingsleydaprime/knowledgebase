@@ -4,7 +4,7 @@ id: 0173dd7e-5832-4fbc-b579-6a509f73e2ee
 
 # Actors, Components and the Game Loop
 
-**An Actor is a thing in the level, built from Components: a mesh to draw, a body to move, a script to behave.** The loose cube from lesson 02 becomes `BP_Ada`, a Blueprint Actor with a mesh component, and it learns to move every frame with `Tick`.
+**An Actor is built from parts, and each part does one job.**
 
 ## Before you start
 <!-- bite: 4aec35d0-fe78-4917-a2ed-fd0607db60c1 -->
@@ -19,6 +19,8 @@ After this lesson you will be able to:
 
 ## What changes when Ada is her own Actor
 <!-- bite: c9391768-814b-41c7-832c-b1ad2d6c999f -->
+
+The parts are called **Components**: a mesh to draw, a body to move, a script to behave. Here the loose cube from lesson 02 becomes `BP_Ada`, a Blueprint Actor with a mesh component.
 
 A loose cube in the level is one-off: its settings live in the level, and copying it copies data, not behaviour. A Blueprint Actor is a *class*: save the behaviour once, place as many instances as you like, and every instance runs the same script.
 

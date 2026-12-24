@@ -4,7 +4,7 @@ id: 22074a29-e5de-4f67-afaf-533f4b135f49
 
 # Shipping Rooftop Runner
 
-**The finished game becomes two builds: a Windows executable with the game embedded in one file, and a web export that plays in a browser on itch.io.** Export presets are saved next to the project, so shipping again next month is two clicks.
+**One project can become a desktop game and a browser game.**
 
 ## Before you start
 <!-- bite: 6e049cb9-b201-48ac-aca0-aebe8b6fd8fb -->
@@ -23,6 +23,8 @@ After this lesson you will be able to:
 ![The shipping pipeline: export preset picks the platform, the build packs game and engine pieces, then the player runs it](../../images/gd-ship-pipeline.svg)
 
 Godot separates the **editor** (what you build in) from the **export templates** (the runtime pieces packed into a build). An **export preset** is a saved recipe — platform, product name, output path, options — listed in Project → Export. Two presets, Windows and Web, cover this game's whole audience: a double-click executable for desktop, and an HTML5 build for browsers. The renderer chosen back in lesson 01 (Compatibility) is what makes the web build possible at all.
+
+The Windows build packs the whole game into one file, and the web build goes on itch.io. The presets are saved with the project, so shipping again next month is two clicks.
 
 ## Terms used in this lesson
 <!-- bite: cd28c06c-c5a9-40ae-95f3-a1731029ad60 -->

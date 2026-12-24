@@ -4,7 +4,7 @@ id: 9a55578c-ebfa-4df3-b8c1-e46d988e0f69
 
 # Sound and Volume
 
-**Ada gets four sounds and a music loop, generated as wave files and mixed through two sound classes — SFX at full volume, Music turned down to a quarter.** No audio to record or licence: we synthesize the tones, import them, and route them.
+**A game sounds better when the music sits quietly under everything else.**
 
 ## Before you start
 <!-- bite: d20bd91f-1a1a-4c46-815f-daa7742324e0 -->
@@ -25,6 +25,8 @@ How do you turn the music down without touching the effects?
 ![Two sound classes under the master bus: Music carries the loop, SFX carries one-shot effects, each with its own volume](../../images/gd-audio-buses.svg)
 
 A **bus** is a channel every sound on it passes through together. Turn the Music bus down and the music gets quieter; the jump sound on SFX does not change. Unreal calls the channels **sound classes**, grouped by a **sound mix** that sets each class's volume. The shape is identical to the other builds': two named channels, one knob each.
+
+SFX stays at full volume and Music goes down to a quarter. There is no audio to record or license: we make the four sounds and the music loop as wave files and import them.
 
 ## Terms used in this lesson
 <!-- bite: d8684b5b-c622-4c75-998f-66d06e46f3f9 -->

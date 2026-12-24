@@ -4,7 +4,7 @@ id: 737ca880-959c-424a-a146-0689529d5333
 
 # Performance and Shipping Market Maze
 
-**The finished game gets measured, then its one real cost is removed: 126 stall Actors become six instanced draws, the frame stats prove it, and the project ships to itch.io.** Performance work in Unreal is the same discipline as everywhere — baseline first, one change, re-measure — with `stat unit` and Unreal Insights as the instruments.
+**Make one change at a time, and measure before and after each one.**
 
 ## Before you start
 <!-- bite: 366dc4c1-e228-47b4-97c7-cb39cc9f60f8 -->
@@ -27,6 +27,8 @@ Why do 126 little meshes cost so much?
 Lesson 15 spawned every stall as its own Actor — 63 bodies and 63 awnings, each a separate draw call: the graphics thread issues 126 near-identical drawing commands per frame for cubes. The market does not need 126 commands; it needs the same cube 126 times. An **Instanced Static Mesh** component holds a list of transforms for one mesh and draws them all in one call per material. Three stall colours and three awning colours make six components — six draws for the whole built market.
 
 ![The frame budget: at 60 frames a second the whole frame — game, draw and GPU — must fit in about 16.7 ms](../../images/gd-frame-budget.svg)
+
+`stat unit` and Unreal Insights do the measuring. After that, the project goes on itch.io.
 
 ## Terms used in this lesson
 <!-- bite: fd6643ac-6f9f-41dd-b4af-1ab77463b51e -->

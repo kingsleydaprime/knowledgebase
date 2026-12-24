@@ -4,7 +4,7 @@ id: c0a45cdc-cdbd-442c-a415-269d2397c8d8
 
 # The Level as a TileMap
 
-**Now the real level replaces the test floor: a Tilemap filled at startup from `level1.txt`, the same 40 × 11 file every other build of Rooftop Runner uses.** Ada runs and jumps on actual rooftops, with pits to fall into.
+**One text file can hold the whole level.**
 
 ## Before you start
 <!-- bite: 5cd122f7-b971-4754-8166-8e7bea2ea92c -->
@@ -25,6 +25,8 @@ A **Tilemap** is a GameObject that paints a grid of tiles. Which tiles exist —
 You can paint a level in the editor: make tile assets from texture files, open the Tile Palette, then brush tiles onto the map. It is a fine way to work, and the result is the same Tilemap. These lessons build the level from `level1.txt` instead, for two reasons: the level is then the identical file Canvas, Pygame and raylib build from, so you can diff and compare builds; and it is a text file that versions in git next to the code. Painting is an editor skill you can add afterwards — nothing about Ada's script changes either way.
 
 One axis flips from the Godot build: Unity's Tilemap is **y-up**. File row 0 is the *top* row of the level, so file row $r$ becomes cell $y = 10 - r$ (11 rows, 0–10). Forgetting the flip puts the level upside down — rooftops hanging from the sky.
+
+The file is 40 tiles wide and 11 tiles high, and it's read when the game starts. It replaces the test floor, so Ada now runs and jumps on real rooftops, with pits to fall into.
 
 ## Terms used in this lesson
 <!-- bite: ea22bab1-cd99-4e3f-925b-e99582b346ab -->

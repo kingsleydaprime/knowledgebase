@@ -4,7 +4,7 @@ id: 3c4e7430-832a-4cff-897e-20577a25f553
 
 # Installing and Setting Up Godot
 
-**Godot is a free, open-source game engine under the MIT licence: no fee and no share of your sales, ever.**
+**You can have Godot running a few minutes after you download it.**
 
 ## Before you start
 <!-- bite: 02c22aec-26f2-48ed-8d02-afbe765052b0 -->
@@ -23,6 +23,8 @@ After this lesson you will be able to:
 In the library subjects we install a language and a library, then write everything ourselves. An engine is one big program with an editor, and the game runs inside it. So how do we get Godot, and how do we set up a project before building anything? You build a game in its editor from **nodes**, small pieces that each do one job, and give them behaviour with **GDScript** scripts. The whole engine is one download of around 100 MB, with nothing else to install.
 
 There are two builds: the **standard** one (GDScript) and the **.NET** one (adds C#). These lessons use the standard build.
+
+Godot is free and open-source under the MIT licence: no fee and no share of your sales, ever.
 
 ## Seeing the set-up
 <!-- bite: d05db5e1-cf8a-4827-a6aa-0717e89a8518 -->

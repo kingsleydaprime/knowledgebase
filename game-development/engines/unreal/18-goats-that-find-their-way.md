@@ -4,7 +4,7 @@ id: d1c97764-52a3-4bc8-8ac0-ba6b088b38f0
 
 # Goats That Find Their Way
 
-**The market gets its goat: a Character steered over a baked navigation mesh by an AI Controller — it wanders the aisles, chases Ada inside 10 m, bumps her, then runs home for 3 s.** The stalls are runtime-spawned, so the bake happens at runtime too: the builder calls the navigation system's Build after the last stall lands.
+**A goat needs to know where the floor is before it can chase anyone.**
 
 ## Before you start
 <!-- bite: 33d22647-a6e8-43b2-976b-ba803301b34c -->
@@ -29,6 +29,8 @@ A navigation mesh is the floor plan of everywhere an agent can walk, simplified 
 ![The goat's behaviour selector: run home if it just bumped Ada, else chase inside 10 m, else wander](../../images/gd3-behaviour-tree.svg)
 
 The wander/chase/home choice is a **selector**: first true branch wins. This lesson writes it as Tick logic in the AI Controller. Lesson 19 moves the identical selector into a Behaviour Tree asset — same rules, Unreal's own editor.
+
+Chasing starts when Ada is inside 10 m, and running home lasts 3 seconds after a bump.
 
 ## Terms used in this lesson
 <!-- bite: 3d781946-f2af-4cbd-b4db-a00a3c212aeb -->

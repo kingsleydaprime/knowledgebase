@@ -4,7 +4,7 @@ id: 0eb6e7bc-1740-4dc5-bd51-e6237064dd27
 
 # The Shopping List and the Clock
 
-**Market Maze becomes a game with rules: five items to collect, a green exit to reach with them all, a 120-second clock, and −10 seconds every time the goat bumps Ada.** The rules live in a GameMode, the items spawn from lesson 15's builder data, and the goat's bump — printed in lesson 18, a tree branch in lesson 19 — finally costs something.
+**The goat only matters when being bumped costs you something.**
 
 ## Before you start
 <!-- bite: ef0192cf-54d5-4b0f-9e7e-baf4f03b2809 -->
@@ -25,6 +25,8 @@ What ends a round of Market Maze?
 ![The goat's behaviour and the round rules share one picture's worth of constants: 120 seconds, minus 10 per bump, items then exit](../../images/gd3-behaviour-tree.svg)
 
 Three states. **Shopping**: clock runs, items collect, goat bumps cost 10 s. **Won**: reached the exit with the full list. **Lost**: clock hit zero. Everything else — HUD text, exit behaviour, the penalty — checks the state before acting. The items themselves are dumb triggers; the GameMode is the only thing that knows the rules.
+
+There are five items on the list, the exit is a green pad, and the clock starts at 120 seconds. The items are placed from the data lesson 15's builder saved.
 
 ## Terms used in this lesson
 <!-- bite: efc11ebe-a825-45ce-8063-7c9f35e00d3a -->

@@ -4,7 +4,7 @@ id: 6d3faf4d-04f1-4e17-977c-5364ff841526
 
 # Input and Running
 
-**Ada gets a capsule body and keys to steer her: hold right and she accelerates to running speed, let go and she stops.** Unreal supplies the two hard parts — the `Character` class with its movement component, and Enhanced Input — and we wire A/D to them.
+**Running well means speeding up, holding a top speed, and braking.**
 
 ## Before you start
 <!-- bite: 071d6712-c173-4066-a3e3-dbb26a9ea5e0 -->
@@ -23,6 +23,8 @@ After this lesson you will be able to:
 `ACharacter` is Unreal's ready-made moving body: a capsule that collides, a `CharacterMovementComponent` that accelerates, brakes, falls and jumps, and a pawn wrapper controllers can possess. We do not write velocity or collision ourselves this time; we set the movement component's numbers (the same numbers every build uses) and feed it a direction.
 
 Enhanced Input is the input system that replaced the legacy key-event nodes. You make **actions** ("move", "jump") with a value type, then a **mapping context** that binds keys to those actions. Game code listens to actions, never to raw keys — so rebinding a key later touches one asset, not every script.
+
+What's left for us is to wire the A and D keys to those actions.
 
 ## Terms used in this lesson
 <!-- bite: 93f95b0a-0350-4ead-8660-5d3b73abb128 -->

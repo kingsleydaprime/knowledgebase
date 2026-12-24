@@ -4,7 +4,7 @@ id: addb035e-6e3c-4e42-ab24-8f1470317e08
 
 # Sprites and Animation
 
-**Ada stops being a blue box: an `AnimatedSprite2D` plays frames cut from her sprite sheet — idle, run, jump, fall — chosen by what her body is doing this tick.** The frames are built in code at startup from atlas regions, so the sheet's layout lives in one helper function you can read.
+**A handful of small pictures is enough to make Ada run, jump and fall.**
 
 ## Before you start
 <!-- bite: 9567978b-5d0e-491c-93da-b92f6c5f1a69 -->
@@ -24,7 +24,9 @@ After this lesson you will be able to:
 
 `ada-sheet.svg` is one image holding every pose: 6 columns × 4 rows of 32 × 32 frames, 192 × 128 px in all. Row 0 is idle (2 frames), row 1 is run (6 frames), row 2 is jump (1 frame), row 3 is fall (1 frame). An animation is just "this row, these frames, at this speed" — the same data the Canvas build keeps in its `ANIMS` table.
 
-Godot can build that in the editor's SpriteFrames panel, clicking through twelve frames. Here we build it in code instead: `AtlasTexture` regions name the squares, a helper loops over a row, and the sheet layout ends up readable in one place. In a shipped game you would normally save the resource from the editor; the code version is easier to check and to change.
+Godot can build that in the editor's SpriteFrames panel, clicking through ten frames. Here we build it in code instead: `AtlasTexture` regions name the squares, a helper loops over a row, and the sheet layout ends up readable in one place. In a shipped game you would normally save the resource from the editor; the code version is easier to check and to change.
+
+Ada stops being a blue box here. An `AnimatedSprite2D` plays the frames, and what her body is doing on each tick chooses between idle, run, jump and fall.
 
 ## Terms used in this lesson
 <!-- bite: 22140144-c414-4d62-b6c9-f431764ccc2b -->

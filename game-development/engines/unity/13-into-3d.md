@@ -4,7 +4,7 @@ id: e8499149-6c41-4e5f-adc1-0c15df57e9da
 
 # Into 3D
 
-**Market Maze begins as a second scene in the same project: a lit 3D world with a sky, a sun, and one spinning cube.** Rooftop Runner stays the startup scene; this scene runs on its own (open it, press Play) until it is a game worth shipping.
+**A 3D world can't be seen without a camera standing in it.**
 
 ## Before you start
 <!-- bite: aa2559f9-9a2a-4e7b-8bec-b0dc75d3d8a9 -->
@@ -19,6 +19,8 @@ After this lesson you will be able to:
 
 ## What changes in 3D
 <!-- bite: e1e606f8-6ed3-47de-b0b0-21f0ace742d2 -->
+
+Market Maze begins as a second scene in the same project, with a sky, a sun and one spinning cube. Rooftop Runner stays the scene the game starts with. To run the new one, open it and press Play.
 
 ![The 3D rendering pipeline: from a corner in the world through the camera to a pixel on the screen](../../images/gd3-pipeline.svg)
 

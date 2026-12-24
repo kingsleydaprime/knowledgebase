@@ -4,7 +4,7 @@ id: 9f17ffe2-8c83-4508-8530-29dce1daa139
 
 # Goats That Find Their Way
 
-**The market gets its goat: a `CharacterBody3D` steered by a baked navigation mesh — it wanders the aisles, chases Ada inside 10 m, bumps her, then runs home for 3 seconds.** [[game-development/27-game-ai-1-pathfinding|Core lesson 27]] taught A* on a grid; Godot's navigation server bakes the walkable surface from your collision geometry and answers "how do I get there" at runtime.
+**A goat that knows the market can chase Ada round any corner.**
 
 ## Before you start
 <!-- bite: d5a95a9e-7d59-4dd6-96f2-fa835340983e -->
@@ -29,6 +29,8 @@ A navigation mesh is the floor plan of everywhere an agent can walk, simplified 
 The behaviour on top is the Canvas round's, unchanged: bumped Ada within the last 3 seconds → run home; Ada within 10 m → chase; else wander to a random floor cell. A selector over three branches, tried in order.
 
 ![The goat's behaviour selector: run home if it just bumped Ada, else chase inside 10 m, else wander](../../images/gd3-behaviour-tree.svg)
+
+[[game-development/27-game-ai-1-pathfinding|Core lesson 27]] found paths with A* on a grid. Here Godot's navigation server finds the path for you while the game runs.
 
 ## Terms used in this lesson
 <!-- bite: 465379f1-cc6b-4020-b7cd-dd844142968b -->

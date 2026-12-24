@@ -4,7 +4,7 @@ id: 72b0f74e-d480-4036-9e5b-0162a827354d
 
 # Into 3D with the Third Person Template
 
-**Market Maze starts from Unreal's ready-made third-person character and camera, in a fresh project made from the Third Person template.** The template's mannequin already walks camera-relative, jumps, and carries a spring-arm camera that steers the input — the machinery lessons pay for in the other engines, here it is the starting line.
+**Starting from a template means starting with a character who can already walk.**
 
 ## Before you start
 <!-- bite: 6643323a-313a-44c7-8367-5a6fd2f4a5a0 -->
@@ -27,6 +27,8 @@ Everything from the 2D lessons survives — Actors, components, Tick, Blueprints
 - **Z is still up**, and the other two horizontal axes are $x$ (forward, by convention) and $y$ (right). Units are still centimetres: a person is about 180 cm tall, a market cell 200 cm.
 - Bodies are **skeletal meshes** driven by an animation blueprint, or capsules with a stand-in mesh — the template ships the mannequin so you never model a person to start.
 - The camera is a **spring arm**: a telescoping boom from the character's shoulder, as long as nothing blocks it. It points the view, and movement is relative to where it points.
+
+Market Maze gets a fresh project made from the **Third Person** template, so the walking, the jumping and the spring-arm camera are there from the first minute. In the other engines we build those ourselves.
 
 ## Terms used in this lesson
 <!-- bite: cdec089f-2928-4ad4-b26b-6c8bf2b74e2a -->

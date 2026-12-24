@@ -4,7 +4,7 @@ id: 5ff130fa-f2a5-4476-8393-979dbfbdee2e
 
 # The Level as a TileMap
 
-**Now the real level replaces the test floor: a `TileMapLayer` filled at startup from `level1.txt`, the same 40 × 11 file every other build of Rooftop Runner uses.** Ada runs and jumps on actual rooftops, with pits to fall into.
+**A tile map draws a whole level out of a few small squares.**
 
 ## Before you start
 <!-- bite: 0c6f39c5-1ab7-4dbd-b8f3-6dc8fad8b9cf -->
@@ -23,6 +23,8 @@ After this lesson you will be able to:
 A `TileMapLayer` is a node that paints a grid of tiles. Which tiles exist — their pictures, their size, and what collides — lives in a separate resource, the **TileSet**. A tile can carry physics shapes, so the floor Ada stands on is the tiles themselves, not a separate body per platform.
 
 You can paint a level in the editor: make a TileSet from texture files, then brush tiles onto the layer. It is a fine way to work, and the result is the same node and the same TileSet. These lessons build the level from `level1.txt` instead, for two reasons: the level is then the identical file Canvas, Pygame and raylib build from, so you can diff and compare builds; and it is a text file Godot can version in git next to the code. Painting is an editor skill you can add afterwards — nothing about Ada's script changes either way.
+
+The file is 40 tiles wide and 11 tiles high, and it's read when the game starts. It replaces the test floor, so Ada now runs and jumps on real rooftops, with pits to fall into.
 
 ## Terms used in this lesson
 <!-- bite: 2cf05396-f205-44bf-8548-e6d85fbc732f -->

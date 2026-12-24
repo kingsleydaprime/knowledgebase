@@ -4,7 +4,7 @@ id: 832a1960-a108-4bb4-b79d-12114c0cb504
 
 # The Market from a Map
 
-**The empty ground becomes the real market: a small C++ builder Actor reads `market.txt` and spawns a ground slab, 63 solid stalls with awnings, and records where Ada, the goat, the exit and every shopping item belong.** This is lesson 04's split paying off — a loop over a text file is C++ work, and the Level Blueprint just calls it.
+**Repeating the same job sixty-three times is work for code, not for hands.**
 
 ## Before you start
 <!-- bite: af579a42-1ec0-4cf1-adf2-52cdcbbd076f -->
@@ -25,6 +25,8 @@ How does one text file become a 3D market?
 ![The market map as a 12 by 10 grid: 63 stalls, 5 shopping items, Ada's start, the goat and the exit](../../images/gd3-market-map.svg)
 
 `market.txt` is 12 columns × 10 rows. `#` is a stall (63 of them), `.` open floor, `P` Ada's start, `G` the goat, `E` the exit, and `T`, `Y`, `O`, `R`, `F` the five shopping items. Each cell is 2 m square (200 cm, the same CELL the Canvas build uses), so the market is $24 \times 20$ m, centred on the origin: cell $(c, r)$ becomes world $x = (c + 0.5) \times 200 - 1200$, $y = (r + 0.5) \times 200 - 1000$, $z$ up from the floor. In Unreal's axes the map's rows run along $+y$ — the conversion is a naming choice, kept identical in every lesson that touches this map.
+
+A small C++ builder Actor reads the file, and the Level Blueprint only calls it. That is the split from lesson 04 at work.
 
 ## Terms used in this lesson
 <!-- bite: 1c0bfef8-72b1-44de-8669-65f0ca184b45 -->

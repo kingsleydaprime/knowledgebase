@@ -4,7 +4,7 @@ id: f1269540-b607-4802-99d5-ec8a8c50d5a4
 
 # Nodes, Scenes and the Game Loop
 
-**Now Ada becomes a scene of her own: a `CharacterBody2D` node with a blue rectangle child, instanced into the main scene, and moved every physics tick.** This is the move games make thousands of times — the goat, the puff-puff and the flag will each be their own scene too — so it is worth doing slowly.
+**Ada is worth building once and using many times.**
 
 ## Before you start
 <!-- bite: 1672e1fb-9189-48be-a8c6-099daf0f0544 -->
@@ -27,6 +27,8 @@ A scene of her own fixes that. `player.tscn` holds the `Player` root and its `Bo
 ![The game loop: read input, update the world, draw, then go round again, about 60 times a second](../../images/gd-game-loop.svg)
 
 Godot runs that loop for you, in two flavours. `_process(delta)` runs once per rendered frame — as fast as the monitor draws, 60, 144 or whatever the screen does. `_physics_process(delta)` runs a fixed 60 times a second (Project Settings → Physics → Common → `physics_ticks_per_second`). Bodies that collide with the world belong in the physics tick, so their movement steps are always the same size. That is the fixed timestep from [[game-development/04-the-fixed-timestep|core lesson 04]], built into the engine.
+
+Ada's root is a `CharacterBody2D`, so she moves in `_physics_process`. The goat, the puff-puff and the flag will each be their own scene too, so take this one slowly.
 
 ## Terms used in this lesson
 <!-- bite: 47038dba-93bb-49c1-8775-86c44ef836f5 -->

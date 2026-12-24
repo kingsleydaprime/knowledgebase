@@ -4,7 +4,7 @@ id: 1ae54d0e-9d5f-4201-8612-d598271832e4
 
 # Your First Scene
 
-**A scene is a collection of GameObjects saved in one file, and Unity builds every game out of scenes.** The template scene from lesson 01, `SampleScene`, is an empty world with a camera in it. Now we put something in it: a sky-blue background, a box for Ada, and a C# script that says hello.
+**A scene is where everything in a Unity game lives.**
 
 ## Before you start
 <!-- bite: f4fad1bb-35c9-4937-827f-7d4dbe6a2567 -->
@@ -20,7 +20,9 @@ After this lesson you will be able to:
 ## What a scene is
 <!-- bite: cbc32b78-2353-446f-9027-7e3e696873ee -->
 
-Unity's editor is a **Hierarchy** editor. The Hierarchy panel is the list of GameObjects in the open scene: the Main Camera, a Global Light 2D from the template, and nothing else yet. Saving the scene writes that list, with every object's components and settings, into one binary file. Running the game means Unity loads that list in memory and starts every script in it.
+The template scene from lesson 01, `SampleScene`, is an empty world with a camera in it. Now we put something in it: a sky-blue background, a box for Ada, and a C# script that says hello.
+
+Unity's editor is a **Hierarchy** editor. The Hierarchy panel is the list of GameObjects in the open scene: the Main Camera, a Global Light 2D from the template, and nothing else yet. Saving the scene writes that list, with every object's components and settings, into one file. Running the game means Unity loads that list in memory and starts every script in it.
 
 Drawing happens per GameObject. A GameObject on its own draws nothing — it is an empty container with a **Transform** (position, rotation, scale). To draw, it needs a **SpriteRenderer** component holding a **Sprite** (a picture). So "draw the sky and Ada" becomes "colour the camera's background, and give one GameObject a sprite".
 

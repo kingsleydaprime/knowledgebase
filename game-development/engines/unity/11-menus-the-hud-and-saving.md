@@ -4,7 +4,7 @@ id: 6529fc4c-ae0b-419b-a221-54a1ad7f01f7
 
 # Menus, the HUD and Saving
 
-**The game gets a title screen, an on-screen score and lives, a pause menu, a flag to finish at, and a best-score save file in `Application.persistentDataPath`.** Underneath, GameManager becomes what it secretly always was: a small state machine — title, playing, paused, over — with `Time.timeScale` pausing and resuming the world around it.
+**A game isn't finished until it can start, pause and end.**
 
 ## Before you start
 <!-- bite: dce00f2e-12e4-40e5-a411-a19117e6f434 -->
@@ -27,6 +27,8 @@ What decides whether the world moves or the pause menu shows?
 Four states, and every transition is a named function in GameManager: `StartGame()`, the pause toggle, `GameOver(result)`, `RestartGame()`. The screens are UI panels shown or hidden by state; the score and lives are labels updated by `UpdateHud()`. Nothing in Player, Goat or LevelBuilder changes its behaviour — they already announce events, and GameManager now has somewhere visible to put them.
 
 Unity's pause is one number: `Time.timeScale`. At 0 the fixed steps stop (physics and `FixedUpdate` halt, the world freezes mid-jump), `Update` still runs with `deltaTime` 0, and UI input still works, so menus stay clickable while the world sleeps. AudioSources are unaffected — the music plays through the title screen, as intended here.
+
+The player also gets a flag to finish at, and the best score is saved to a file in `Application.persistentDataPath`, so it's still there the next time the game opens.
 
 ## Terms used in this lesson
 <!-- bite: e3882043-67ab-4f7f-b818-7aa6de2696e9 -->

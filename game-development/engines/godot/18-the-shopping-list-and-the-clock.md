@@ -4,7 +4,7 @@ id: a9ea4b99-8847-407d-9f9c-4dbc5c23132b
 
 # The Shopping List and the Clock
 
-**Market Maze becomes a game with rules: five items to collect, a green exit to reach with them all, a 120-second clock, and −10 seconds every time the goat bumps you.** The round logic is [[game-development/28-game-ai-2-behaviour-trees-and-utility|core lesson 28]]'s state machine and the Canvas round lab's, word for word in behaviour — carried here by signals from items, the exit and the goat into `market.gd`.
+**A clock turns a walk round the market into a game.**
 
 ## Before you start
 <!-- bite: e103eb8e-e4ea-44f6-a836-2148b79e2f3b -->
@@ -25,6 +25,8 @@ What ends a round of Market Maze?
 ![The goat's behaviour and the round rules share one picture's worth of constants: 120 seconds, minus 10 per bump, items then exit](../../images/gd3-behaviour-tree.svg)
 
 Three states. **Shopping**: clock runs, items collect, goat bumps cost 10 s. **Won**: reached the exit with the full list. **Lost**: clock hit zero. Everything that can happen — item collected, exit entered, goat bumped, clock ticked — is a signal or a timer line arriving in `market.gd`, which owns the state, the remaining list, and the HUD text. The goat already runs home after a bump (lesson 17); the penalty is just Main listening properly.
+
+There are five items on the list, the exit is a green pad, and the clock starts at 120 seconds. These are the same rules as [[game-development/28-game-ai-2-behaviour-trees-and-utility|core lesson 28]].
 
 ## Terms used in this lesson
 <!-- bite: f6bbbc37-c8eb-4154-b80d-bd2dfe89d86f -->

@@ -4,7 +4,7 @@ id: c7dc4a42-28a3-4299-903c-0f5e3f9685ef
 
 # Your First Scene
 
-**A scene is a tree of nodes saved in one file, and Godot builds every game out of scenes.** The scene you saved in lesson 01, `main.tscn`, is an empty tree with one node in it. Now we put something in the tree: a sky, a box for Ada, and a script that says hello.
+**In Godot, every game is built out of scenes.**
 
 ## Before you start
 <!-- bite: 3569a74e-2858-4006-84f7-88651adf7160 -->
@@ -20,7 +20,9 @@ After this lesson you will be able to:
 ## What a scene is
 <!-- bite: b718015d-9c66-4a3c-8224-7c1d8b996758 -->
 
-Godot's editor is a tree editor. The **Scene** panel on the top left is the tree: the root node at the top, and every node hanging under the node it belongs to. Saving the scene writes that whole tree into one text file, `main.tscn`. Running the game means Godot builds the tree in memory and starts it.
+A scene is a tree of nodes saved in one file. The one you saved in lesson 01, `main.tscn`, has a single node in it. Now we add a sky, a box for Ada, and a script that says hello.
+
+Godot's editor is a tree editor. The **Scene** panel on the top left is the tree: the root node at the top, and every node hanging under the node it belongs to. Saving the scene writes that whole tree into `main.tscn`, which is a text file. Running the game means Godot builds the tree in memory and starts it.
 
 Drawing happens in the same tree. A node that knows how to draw — a `ColorRect` is one — paints itself wherever its parent puts it. So "draw the sky and Ada" is really "add two coloured rectangles to the tree, in the right places".
 

@@ -4,7 +4,7 @@ id: 80befa7d-92b0-4603-bd89-2b87fba9d078
 
 # The Camera
 
-**The camera becomes a Cinemachine camera following Ada automatically, with a dead zone so small movements don't drag the view, damping so it eases instead of snapping, and a confiner clamped inside the level so the view never shows the void beyond it.** Almost no follow code to write — the virtual camera reads Ada's Transform every frame instead of you moving the real camera.
+**The camera should follow Ada without copying every small step she takes.**
 
 ## Before you start
 <!-- bite: 3e09acd2-21ea-4d3f-a4d5-eee61d1b5ae1 -->
@@ -23,6 +23,8 @@ After this lesson you will be able to:
 Nothing about Ada changes. The camera is a second window onto the same world: the world is 12.8 units wide, the viewport shows 6.4 units of it, and the camera decides *which* 6.4. Cinemachine splits the job in two: a **virtual camera** (a plain GameObject with camera rules — follow this target, stay in this area) and the **CinemachineBrain** on the real Main Camera, which copies the virtual camera's result onto the real one every frame. You never move the Main Camera again; you edit the virtual one.
 
 [[game-development/11-cameras|Core lesson 11]] used a **dead zone**: the camera only moves once Ada crosses a box around screen centre. Cinemachine's Follow component has exactly that, in world units, plus **damping**: instead of snapping to the ideal position it eases toward it, so direction changes trail softly. Two different mechanisms, same goal — a view that does not jerk at every step.
+
+A third piece, the **confiner**, keeps the view inside the level, so the player never sees the empty space beyond it. Cinemachine does all three jobs, so there is almost no follow code to write.
 
 ## Terms used in this lesson
 <!-- bite: 44996dc5-c299-4d1a-bf31-2ef39c37ad98 -->

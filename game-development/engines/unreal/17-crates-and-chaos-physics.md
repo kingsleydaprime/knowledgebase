@@ -4,7 +4,7 @@ id: d82ec123-87bc-44a4-a372-0afd964bade7
 
 # Crates and Chaos Physics
 
-**Market Maze gets its physics playground: six simulated crates stacked by Ada's spawn that tumble, bounce and settle — and Ada can shove them by walking into them.** Chaos is Unreal's physics engine, and the market now demonstrates all three body kinds at once.
+**Not everything in a game should be able to move.**
 
 ## Before you start
 <!-- bite: 30b6e98c-92b8-402e-8636-3c523f9cd5f4 -->
@@ -24,9 +24,11 @@ Why does a crate fall when a stall doesn't?
 
 ![Three kinds of body: static stalls that never move, a kinematic character your code moves, and dynamic crates gravity moves](../../images/gd3-body-types.svg)
 
-**StaticMeshActor stalls** never move: mobility Static, collision baked, the physics engine treats them as immovable facts. **The Character** is moved by its movement component — kinematic in spirit: code (and input) decides where it goes, and it collides its way there. **Simulated crates** are dynamic bodies: Chaos integrates their velocity, gravity, spinning and collisions every step; nobody tells them where to be.
+**StaticMeshActor stalls** never move: mobility Static, collision baked, the physics engine treats them as immovable facts. **The Character** is moved by its movement component — kinematic in spirit: code (and input) decides where it goes, and it collides its way there. **Simulated crates** are dynamic bodies: Chaos, Unreal's physics engine, works out their velocity, gravity, spinning and collisions every step; nobody tells them where to be.
 
 The crate is the new kind. Everything about it is settings: simulate physics on, a mass, a surface with bounce and friction. Chaos does the rest, including sleeping — settled crates cost nothing until something touches them.
+
+There are six crates, stacked near the place where Ada starts, and she can shove them by walking into them.
 
 ## Terms used in this lesson
 <!-- bite: 1e4cb0c2-4a8e-4dd2-91a1-21b693582de9 -->

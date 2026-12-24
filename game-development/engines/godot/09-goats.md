@@ -4,7 +4,7 @@ id: 3668ad1b-3580-4af4-ad57-79ea265abc4e
 
 # Goats
 
-**Now the level moves back: a goat scene with patrol and chase states, puff-puff pickups, and stomp-or-hurt collisions, all wired to Ada by signals.** This is [[game-development/13-enemy-state-machines|core lesson 13]] and [[game-development/14-character-collisions|core lesson 14]] in Godot form — same speeds, same notice distances, same stomp rule.
+**A goat that can't see the edge of the roof walks off it.**
 
 ## Before you start
 <!-- bite: afbf0f38-b796-4721-9b9b-797869356adb -->
@@ -29,6 +29,8 @@ A patrolling goat has to answer two questions every tick: *is there a wall ahead
 ![The goat state machine: patrol becomes chase when Ada is within 160 px on its level; chase goes back to patrol past 240 px, and the gap between 160 and 240 is what stops flickering](../../images/gd-goat-states.svg)
 
 Both rays sit under a `Facing` node whose $x$ scale is $1$ or $-1$, so turning the goat flips both rays without moving any of them. Collisions between Ada and the goat are the `Area2D` child's job, not the body's: overlap events arrive as signals, and the stomp rule decides what they mean.
+
+The speeds, the notice distances and the stomp rule are the ones from [[game-development/13-enemy-state-machines|core lesson 13]] and [[game-development/14-character-collisions|core lesson 14]]. The puff-puff pickups use signals in the same way.
 
 ## Terms used in this lesson
 <!-- bite: 1018d5c8-ff8a-47d3-9917-3f1aa8abdca6 -->

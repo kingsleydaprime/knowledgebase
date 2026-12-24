@@ -4,7 +4,7 @@ id: 89b6c181-cb3f-4bcc-94cc-25aaff67ec65
 
 # GameObjects, Components and the Game Loop
 
-**Now Ada becomes a prefab of her own: a `Player` root with a drawn child, instanced into the main scene, and moved every physics step.** This is the move games make thousands of times — the goat, the puff-puff and the flag will each be their own prefab too — so it is worth doing slowly.
+**In Unity, anything a game needs more than one of becomes a prefab.**
 
 ## Before you start
 <!-- bite: b02d3caf-76e4-437f-b1d9-d058331d2693 -->
@@ -29,6 +29,8 @@ A prefab of her own fixes that. `Player.prefab` holds the `Player` root and its 
 Unity runs that loop for you, in two flavours. `Update()` runs once per rendered frame — as fast as the monitor draws, 60, 144 or whatever the screen does. `FixedUpdate()` runs on a **fixed timestep** you set in Project Settings → Time (*Fixed Timestep*), the physics rate. Bodies that collide with the world belong in the fixed step, so their movement steps are always the same size. That is the fixed timestep from [[game-development/04-the-fixed-timestep|core lesson 04]], built into the engine.
 
 One deliberate deviation from Unity's default: its Fixed Timestep ships at 0.02 s (50 steps a second), but every build of this game in this vault steps at 60 Hz so the jump numbers compare across engines. Step 2 sets it to $1/60$ s.
+
+So Ada becomes a `Player` root with a drawn child, placed in the main scene and moved every physics step. The goat, the puff-puff and the flag will each be their own prefab too, so take this one slowly.
 
 ## Terms used in this lesson
 <!-- bite: 1ea79e93-f34f-404f-945a-22b31e2ce1d6 -->

@@ -4,7 +4,7 @@ id: b32333cf-b150-4fa1-b22d-308f34f7c9c3
 
 # Flipbooks and Animation
 
-**Ada stops being a blue cube: a Paper2D flipbook plays frames cut from her sprite sheet — idle, run, jump, fall — chosen by what her body is doing this tick.** The cube was a placeholder for her $20 \times 28$ collision box; the sprite is what you actually look at.
+**A flipbook makes still pictures look alive by showing them quickly, one after another.**
 
 ## Before you start
 <!-- bite: a0f42ecf-03c1-4a30-8d5c-eb039b4331a8 -->
@@ -22,9 +22,11 @@ After this lesson you will be able to:
 
 ![Ada's sprite sheet: 6 columns by 4 rows of 32 by 32 frames; rows are idle, run, jump and fall](../../images/gd-sprite-sheet.svg)
 
-`ada-sheet.svg` is one image holding every pose: 6 columns × 4 rows of 32 × 32 frames, 192 × 128 px in all. Row 0 is idle (2 frames), row 1 is run (6 frames), row 2 is jump (1 frame), row 3 is fall (1 frame). One texture, twelve frames, four named animations.
+`ada-sheet.svg` is one image holding every pose: 6 columns × 4 rows of 32 × 32 frames, 192 × 128 px in all. Row 0 is idle (2 frames), row 1 is run (6 frames), row 2 is jump (1 frame), row 3 is fall (1 frame). One texture, ten frames, four named animations.
 
 Paper2D's answer to an animation is a **flipbook**: an asset that lists frames (sub-rectangles of a texture), a frames-per-second speed, and whether it loops. A `PaperFlipbookComponent` plays one flipbook; swapping the component's flipbook swaps the pose. That swap, driven by velocity, is the whole animation system for a 2D character.
+
+The blue cube was a stand-in for Ada's $20 \times 28$ collision box. The box still does the colliding, and the sprite is what the player sees.
 
 ## Terms used in this lesson
 <!-- bite: 2e67684a-3559-4feb-bca1-2a5bd7a508c2 -->

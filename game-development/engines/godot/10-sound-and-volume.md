@@ -4,7 +4,7 @@ id: 67c71a15-1ac6-4e23-bf9a-1e252348de35
 
 # Sound and Volume
 
-**Ada gets four sounds and a music loop, generated as data in code and mixed through two buses — SFX at full volume, Music turned down 12 dB.** No audio files to record or licence: a sine wave, a sample count, and `AudioStreamWav` are the whole instrument.
+**A computer can make its own sounds out of numbers.**
 
 ## Before you start
 <!-- bite: 058c4341-afe2-4aaa-b458-ce87d5aaa1f2 -->
@@ -25,6 +25,8 @@ How do you turn the music down without touching the effects?
 ![Two buses under the Master bus: Music carries the loop, SFX carries one-shot effects, each with its own volume](../../images/gd-audio-buses.svg)
 
 A **bus** is a channel every sound on it passes through together. Turn the Music bus down and the music gets quieter; the jump sound on SFX does not change. That is the whole point of [[game-development/15-game-audio|core lesson 15]]'s buses: mix by group, not by hunting every sound. Godot ships one bus, `Master`, which everything must pass through; we add two under it.
+
+SFX stays at full volume and Music goes down 12 dB. There are no audio files to record or license: the four sounds and the music loop are made in code, from a sine wave, a sample count and `AudioStreamWav`.
 
 ## Terms used in this lesson
 <!-- bite: bf252a7d-a9a8-426a-af41-023d174d76b9 -->

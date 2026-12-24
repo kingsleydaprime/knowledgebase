@@ -4,7 +4,7 @@ id: 3cda0996-774a-4d91-bcda-0277f3ebc51c
 
 # Shipping Rooftop Runner
 
-**Shipping means packaging the project into a standalone build other people can run — no editor, no Unreal install on their machine.** Unreal cooks the assets, compiles the game module in Shipping configuration, and bundles the engine runtime next to the game. We zip it for Windows and Linux, test it outside the editor, and put it on itch.io as a download.
+**Players don't need Unreal to play a game made with it.**
 
 ## Before you start
 <!-- bite: 3ce907b9-90d0-49ec-8b52-e5f036e94d81 -->
@@ -25,6 +25,8 @@ After this lesson you will be able to:
 Pressing Play in the editor proves the *editor* can run your game from source content. Shipping is a stricter test: **cooking** packs only the assets the level actually uses into `.pak` files, the C++ module compiles in **Shipping** configuration (optimised, logging stripped), and the engine runtime ships beside the game. Anything that only worked because the editor had it open — an uncooked asset, a Development-only path — fails here and nowhere else. That is why the packaged build gets its own test.
 
 Unreal 5 has no web export. The itch.io page is therefore a **download**, which suits a desktop engine: the zip contains the game and its runtime, and the player's machine needs only the OS version on the page.
+
+We zip one build for Windows and one for Linux.
 
 ## Terms used in this lesson
 <!-- bite: fc5c2105-b060-42a0-8bc1-d2bf8f36015e -->

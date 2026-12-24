@@ -4,7 +4,7 @@ id: 41961d59-6171-4fef-81f3-d5f5895f9cfa
 
 # Your First Level
 
-**A level is a saved collection of Actors placed in the world, and Unreal builds every game out of levels.** The empty level you made in lesson 01 already exists. Now we put something in it: a sky backdrop, a box for Ada, and a Blueprint that says hello.
+**An Unreal level is a place, and you fill it with Actors.**
 
 ## Before you start
 <!-- bite: 42f6ee1b-bb2d-4471-8119-518063a201b1 -->
@@ -19,6 +19,8 @@ After this lesson you will be able to:
 
 ## What a level is
 <!-- bite: 819d02d5-a4b0-4814-b10f-04c063e4aa0b -->
+
+The empty level from lesson 01 already exists. Now we put something in it: a sky backdrop, a box for Ada, and a Blueprint that says hello.
 
 Unreal's editor is a world editor. The **Viewport** in the centre is the world, seen from wherever the camera floats. The **Outliner** (top right) lists every Actor in the level, and selecting one shows its components and settings in **Details** (bottom right). Saving the level writes all of those Actors — their classes, positions and settings — into one map file under `Content/`.
 

@@ -4,7 +4,7 @@ id: d2c193bc-7dd9-4ff7-83fa-088e08268eb1
 
 # Crates and Physics
 
-**Market Maze gets its physics playground: six rigidbody crates stacked by Ada's spawn that tumble, bounce and settle — and Ada can shove them by walking into them.** One new body type, `Rigidbody`, and the difference between the three body kinds is suddenly concrete.
+**Crates make the market feel real because Ada can knock them about.**
 
 ## Before you start
 <!-- bite: 93f0c9b4-a1c8-46f6-b02d-0c56ceb6c9f5 -->
@@ -25,6 +25,8 @@ Why does a crate fall when a stall doesn't?
 ![Three kinds of body: static stalls that never move, a kinematic character your code moves, and dynamic crates gravity moves](../../images/gd3-body-types.svg)
 
 The market now demonstrates all three Unity body arrangements at once. **Static colliders** (stalls, ground — a collider with no rigidbody) never move. The **CharacterController** Ada moves only where her code (`Move`) puts her — kinematic by hand. A **Rigidbody** crate is moved by the physics engine itself — gravity, collisions, impulses — and your code only influences it. That third kind is what makes a crate tumble when dropped and bounce when it lands, for free.
+
+There are six crates, stacked near the place where Ada starts, and she can shove them by walking into them.
 
 ## Terms used in this lesson
 <!-- bite: 69fe7658-e810-46c1-91a2-a789a5f043cd -->

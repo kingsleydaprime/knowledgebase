@@ -4,7 +4,7 @@ id: c7237cb4-a8ac-4965-8046-0bf6a3830faa
 
 # Installing and Setting Up Unity
 
-**Unity is a game engine you program in C#.**
+**Unity Hub keeps every version of Unity you install in one place.**
 
 ## Before you start
 <!-- bite: 69eaf949-e36f-4277-ace3-e7d670945af1 -->

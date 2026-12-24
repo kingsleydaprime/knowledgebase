@@ -4,7 +4,7 @@ id: 3e7e1518-df3d-4db0-aa10-f0fc31164094
 
 # Jumping That Feels Good
 
-**A jump is three decisions: gravity pulling down, an upward velocity when you leave the floor, and small forgiving timers for the player's imperfect timing.** Unreal's movement component supplies the first two as settings; coyote time, jump buffering and the jump cut are ours to add.
+**Unreal can make Ada jump, but it can't make the jump feel good by itself.**
 
 ## Before you start
 <!-- bite: 0ca434bc-04ed-4721-b3eb-b6840b5edf20 -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 
 Unreal does not have a "jump" feature either: it has a body, a velocity, and the question "is anything under you?" `IsFalling` on the movement component answers that from the capsule's contact with the floor. A jump is setting the upward velocity once, at the moment the body leaves the ground, and letting gravity take it back.
 
-Everything after that is timing forgiveness, because real players press jump a few hundredths of a second early or late and blame the game. The next section names the three pieces; the engine owns one of them outright.
+Everything after that is timing forgiveness, because real players press jump a few hundredths of a second early or late and blame the game. The next section names the three pieces: coyote time, jump buffering and the jump cut. The engine does the jump cut for us, and the other two are ours to add. Gravity and the upward speed are just settings on the movement component.
 
 ![The jump arc step by step: the formula says 106.8, the stepped game reaches about 102 after 20 steps, at gravity 1800](../../images/gd-jump-arc.svg)
 

@@ -4,7 +4,7 @@ id: 9a9dd65a-5f82-4e94-b917-87c5530c47e8
 
 # Goats
 
-**Now the level moves back: a goat prefab with patrol and chase states, puff-puff pickups, and stomp-or-hurt collisions, all wired to Ada by C# events.** This is [[game-development/13-enemy-state-machines|core lesson 13]] and [[game-development/14-character-collisions|core lesson 14]] in Unity form — same speeds, same notice distances, same stomp rule.
+**Whether Ada beats the goat or gets hurt depends on how they touch.**
 
 ## Before you start
 <!-- bite: fb2de52b-f463-40b9-a9a6-f2d7eb39fdd4 -->
@@ -29,6 +29,8 @@ A patrolling goat has to answer two questions every step: *is there a wall ahead
 ![The goat state machine: patrol becomes chase when Ada is within 160 px on its level; chase goes back to patrol past 240 px, and the gap between 160 and 240 is what stops flickering](../../images/gd-goat-states.svg)
 
 Both rays originate from offsets multiplied by the goat's facing direction, so turning flips both sensors without moving any GameObject. Collisions between Ada and the goat are a separate **trigger collider**'s job, not the body's: overlap events arrive as `OnTriggerEnter2D`, and the stomp rule decides what they mean. Where Godot used signals, Unity code uses C# **events** — same announcement shape, same direction of travel: the goat announces, the game manager decides.
+
+The speeds, the notice distances and the stomp rule are the ones from [[game-development/13-enemy-state-machines|core lesson 13]] and [[game-development/14-character-collisions|core lesson 14]]. The puff-puff pickups use events in the same way.
 
 ## Terms used in this lesson
 <!-- bite: 37ec608c-062c-4695-b1dc-bb9577773ae3 -->

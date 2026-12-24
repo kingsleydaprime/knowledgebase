@@ -4,7 +4,7 @@ id: 21c49588-27eb-458d-9d04-8800e436d470
 
 # Into 3D
 
-**Market Maze begins as a second scene in the same project: a `Node3D` world with a sky, a sun, and one spinning box.** Rooftop Runner stays the main scene; this scene runs on its own with F6 until it is a game worth shipping.
+**3D adds one more direction: depth.**
 
 ## Before you start
 <!-- bite: 616f57f4-9d70-4f1a-9f56-34250d5e2b4d -->
@@ -19,6 +19,8 @@ After this lesson you will be able to:
 
 ## What changes in 3D
 <!-- bite: e341cae9-162c-4d8d-8166-a1554d73216e -->
+
+Market Maze begins as a second scene in the same project, with a sky, a sun and one spinning box under a `Node3D` root. Rooftop Runner stays the main scene, and F6 runs the new one on its own.
 
 ![The 3D rendering pipeline: from a corner in the world through the camera to a pixel on the screen](../../images/gd3-pipeline.svg)
 

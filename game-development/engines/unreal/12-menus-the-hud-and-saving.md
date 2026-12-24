@@ -4,7 +4,7 @@ id: c1f95618-26ab-477b-b78b-76a2c8812565
 
 # Menus, the HUD and Saving
 
-**The game gets a title screen, an on-screen score and lives, a pause menu, a flag to finish at, and a best-score save — and a GameMode to own the states.** Underneath, the rules move out of the level and into `BP_GameMode`, the class Unreal invented for exactly this job.
+**Something has to remember whether the game is running, paused or over.**
 
 ## Before you start
 <!-- bite: 95c9b7d6-e356-4538-9a85-944325900212 -->
@@ -27,6 +27,8 @@ What decides whether the world moves or the pause menu shows?
 Four states, and every transition is a named function on the GameMode: `StartGame`, `TogglePause`/`ResumeGame`, `GameOver`, `RestartGame`. The screens are UMG widgets the GameMode creates and shows; the world itself pauses with **Set Game Paused** while a menu is up.
 
 Ada already announces the things the GameMode needs — `Hurt`, `CollectPuff`. This lesson adds Event Dispatchers to those announcements so the GameMode can *listen* instead of polling, the same upward-announcement direction as lesson 10.
+
+That job belongs to `BP_GameMode`, so the rules move out of the level and into it. The player also gets a flag to finish at, and a best score that is saved.
 
 ## Terms used in this lesson
 <!-- bite: a5118a58-bc43-4903-80d2-8801557f2c15 -->

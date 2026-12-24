@@ -4,7 +4,7 @@ id: 7775d516-1073-4c76-856b-0bb69ccb25a9
 
 # Input and Running
 
-**Ada gets a collision shape and keys to steer her: hold right and she accelerates to running speed, let go and she stops.** The engine supplies the two hard parts — a shape the physics world can test, and `move_and_slide()` to move it without tunnelling through walls. Your code supplies the decisions.
+**A character with no shape walks straight through walls.**
 
 ## Before you start
 <!-- bite: 27f91a19-1b54-4e35-9df7-497fecb48991 -->
@@ -25,6 +25,8 @@ Lesson 03 moved Ada with `position += ...`. That teleports her shape a few pixel
 Now she gains the two things every Godot character has: a **shape** (the rectangle the physics server collides with — the same 20 × 28 box idea as [[game-development/08-collision-detection|core lesson 08]]) and **`move_and_slide()`**, which moves the body by its `velocity × delta`, stops it at whatever it hits, and remembers what it hit (`is_on_floor()` next lesson). The sliding along walls part is the engine doing [[game-development/09-collision-response|core lesson 09]] for us.
 
 Keys stop being raw keycodes too. The **Input Map** turns physical keys into named **actions** — `move_left` can mean the A key today and a gamepad stick tomorrow, and the code never changes. That is [[game-development/05-input-and-actions|core lesson 05]]: keys into actions.
+
+What's left for your code is the decisions. Hold right and Ada speeds up to her running speed; let go and she slows to a stop.
 
 ## Terms used in this lesson
 <!-- bite: 2c04867d-bef4-4d5f-862a-95ace68ab6b6 -->

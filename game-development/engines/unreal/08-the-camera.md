@@ -4,7 +4,7 @@ id: 1b53b6fc-aac4-452f-910b-0c8813178667
 
 # The Camera
 
-**The camera is its own Blueprint Actor that follows Ada every tick: it eases toward her instead of snapping, and is clamped inside the level so the view never shows outside the rooftops.** Nothing about Ada changes; the window onto the world just learns to move.
+**A game camera should never show what lies outside the level.**
 
 ## Before you start
 <!-- bite: 45f8a692-bb59-452b-a2bf-2cfc474d4688 -->
@@ -25,6 +25,8 @@ Nothing about Ada changes. The camera is a window: the world is 1280 cm wide, th
 [[game-development/11-cameras|Core lesson 11]] used a **dead zone**: the camera only moves once Ada crosses a box around screen centre. Unreal's usual alternative is **smoothing**: every tick, ease the camera part-way toward where it should be. The camera trails a moving player slightly and settles when she stops — a gentle rubber-band instead of a waiting game.
 
 ![A dead zone around the centre of the screen: the Canvas build waits until Ada crosses it, while smoothing eases the camera toward her every tick instead](../../images/gd-dead-zone.svg)
+
+The camera is its own Blueprint Actor, and its position is clamped so the view stops at the level's edges.
 
 ## Terms used in this lesson
 <!-- bite: 62546663-ead3-4450-b8df-a5cea8c73eca -->

@@ -4,7 +4,7 @@ id: aa469685-f6ff-43f8-b5ae-d55f61df101a
 
 # Shipping Rooftop Runner
 
-**The finished game becomes two builds: a Windows executable with the game packed beside it, and a WebGL build that plays in a browser on itch.io.** Build Profiles are saved next to the project, so shipping again next month is a click per profile.
+**Nobody can play your game until you build it.**
 
 ## Before you start
 <!-- bite: 6e577fb8-5f13-4954-b58b-788692f16eb4 -->
@@ -25,6 +25,8 @@ After this lesson you will be able to:
 Unity separates the **editor** (what you build in) from the **player** (the runtime packed into a build). A **Build Profile** is a saved recipe — platform, scenes, output path, options — listed in the Build Profiles window (File → Build Profiles). Two profiles, Windows and Web, cover this game's whole audience: a double-click executable for desktop, and an HTML5/WebGL build for browsers. The renderer chosen in lesson 01 (Universal 2D) is a URP renderer, which WebGL supports; what WebGL cannot do is ship a game that needs compute shaders or multithreaded physics assumptions — neither of which this game has, by design.
 
 Everything under `Assets` travels into the build automatically: `level1.txt` as a TextAsset, the sprite sheet, the mixer, the prefabs. That is a real difference from the library builds, where data files had to be copied next to the code by hand.
+
+The web build is the one that goes on itch.io. The profiles are saved with the project, so shipping again next month is one click per profile.
 
 ## Terms used in this lesson
 <!-- bite: 1112c7d3-fcdb-4533-82c5-1dd4e41bfd2c -->

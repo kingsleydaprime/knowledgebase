@@ -4,7 +4,7 @@ id: 95f550a5-564c-47a2-be8f-4eaa32e7f809
 
 # A Third-Person Character and Camera
 
-**Ada gets a 3D body and a spring-arm camera rig: WASD runs her around the market relative to where the camera faces, her body turns toward movement, and the camera swings in behind her — pulled in automatically when a stall blocks it.** [[game-development/22-3d-cameras-and-character-controllers|Core lesson 22]] taught the theory; Godot's `SpringArm3D` is the engine doing the follow-camera easing for you.
+**A third-person camera has to move out of the way of walls.**
 
 ## Before you start
 <!-- bite: 3928169a-70e5-4b5d-94bf-accf3cb6031b -->
@@ -25,6 +25,8 @@ When you press W, which way should Ada go?
 ![A third-person follow camera: the camera sits behind and above the player, eased toward its target position](../../images/gd3-follow-camera.svg)
 
 In 3D, "run forward" cannot mean a fixed world direction, because the camera itself turns. [[game-development/22-3d-cameras-and-character-controllers|Core lesson 22]]'s answer: read input in the **camera's frame**. The rig here is a `Yaw` node that smoothly turns to face Ada's heading; movement input is rotated by that yaw, so **W always runs away from the camera**, whatever direction that currently is. Ada's visible body turns faster than the camera rig, so she snaps to her heading while the camera swings behind her more lazily — the same lag Canvas lesson 23 tuned with damping.
+
+The camera hangs on a `SpringArm3D`, which pulls it in when a stall blocks its view of Ada.
 
 ## Terms used in this lesson
 <!-- bite: 56330aba-a5dc-4f8b-b825-d75b19c7e089 -->

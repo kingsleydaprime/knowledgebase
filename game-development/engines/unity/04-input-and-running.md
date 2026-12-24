@@ -4,7 +4,7 @@ id: 00222bf9-51fd-497e-af67-2506a8907e9e
 
 # Input and Running
 
-**Ada gets a collider and keys to steer her: hold right and she accelerates to running speed, let go and she stops.** The engine supplies the two hard parts — a shape the physics world can test, and a Rigidbody2D that sweeps it through the world without tunnelling. Your code supplies the decisions.
+**Holding a key tells Ada which way to go, and your code decides how fast.**
 
 ## Before you start
 <!-- bite: 293f2cc1-eaae-4d1d-b86f-fad6cd0b0779 -->
@@ -25,6 +25,8 @@ Lesson 03 moved Ada with `position += ...`. That teleports her a few hundredths 
 Now she gains the two things every Unity character has: a **collider** (the rectangle the physics engine collides with — the same 20 × 28 box idea as [[game-development/08-collision-detection|core lesson 08]], here 0.2 × 0.28 units) and a **Rigidbody2D**, the body the physics engine moves for you. You set the velocity you want each step; the engine sweeps the shape, stops it at collisions, slides it along surfaces, and reports what it hit. That sliding is [[game-development/09-collision-response|core lesson 09]] done for us.
 
 Keys stop being raw keycodes too. The **Input System** package turns physical keys into named **actions** — `move_left` can mean the A key today and a gamepad stick tomorrow, and the code never changes. That is [[game-development/05-input-and-actions|core lesson 05]]: keys into actions. These lessons build the actions in code rather than as an `.inputactions` asset in the editor, for the same reason as lesson 03's sprite: the layout is then readable text in one file, and diffable in git. The editor asset is the same actions drawn as a tree; everything after this lesson reads actions identically either way.
+
+What's left for your code is the decisions. Hold right and Ada speeds up to her running speed; let go and she slows to a stop.
 
 ## Terms used in this lesson
 <!-- bite: 118475a9-514e-4bcd-97c9-c594fd1d6b32 -->

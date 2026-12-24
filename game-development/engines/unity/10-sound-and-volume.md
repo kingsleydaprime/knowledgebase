@@ -4,7 +4,7 @@ id: 9eb1091c-864a-4ce2-a49b-b0d38adda6f1
 
 # Sound and Volume
 
-**Ada gets four sounds and a music loop, generated as data in code and mixed through two AudioMixer groups — SFX at full volume, Music turned down 12 dB.** No audio files to record or licence: a sine wave, a sample count, and `AudioClip.Create` are the whole instrument.
+**Music and sound effects each need their own volume.**
 
 ## Before you start
 <!-- bite: 14c68a4b-70ee-4124-8032-33fa7ee97a8e -->
@@ -25,6 +25,8 @@ How do you turn the music down without touching the effects?
 ![Two buses under the Master bus: Music carries the loop, SFX carries one-shot effects, each with its own volume](../../images/gd-audio-buses.svg)
 
 A **mixer group** is a channel every sound routed to it passes through together (the Godot build's bus, by Unity's name). Turn the Music group down and the music gets quieter; the jump sound on SFX does not change. That is the whole point of [[game-development/15-game-audio|core lesson 15]]'s buses: mix by group, not by hunting every sound. Unity ships one group, `Master`, which everything must pass through; we add two under it.
+
+SFX stays at full volume and Music goes down 12 dB. There are no audio files to record or license: the four sounds and the music loop are made in code, from a sine wave, a sample count and `AudioClip.Create`.
 
 ## Terms used in this lesson
 <!-- bite: 5b36d0b7-67ab-4986-9f5b-f6055db61451 -->

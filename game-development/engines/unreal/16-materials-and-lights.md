@@ -4,7 +4,7 @@ id: 3e4d523c-01f1-46f3-88ad-0a28d1b89ea5
 
 # Materials and Lights
 
-**The market gets its surface and its sun: roughness on the stall materials, a directional light with shadows, a sky, and Lumen's real-time bounce.** Lesson 15's stalls are solid but flat-lit; this lesson is the difference between a model and a place.
+**Light is what turns a model into a place.**
 
 ## Before you start
 <!-- bite: 7178d1cf-a923-4bd2-a5c7-bed9dc5aa17d -->

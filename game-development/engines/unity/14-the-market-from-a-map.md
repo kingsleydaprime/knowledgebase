@@ -4,7 +4,7 @@ id: 88620109-1e36-463a-9f33-ef01f8954d71
 
 # The Market from a Map
 
-**The empty ground becomes the real market: `Market.cs` reads `market.txt` and instances a ground slab, 63 solid stalls with awnings from a prefab, and records where Ada, the goat, the shopping items and the exit belong.** Same text-map pattern as Rooftop Runner's level, one dimension up.
+**Drawing the market as letters is quicker than placing every stall by hand.**
 
 ## Before you start
 <!-- bite: 024e4263-a203-48a1-9521-6901268abff0 -->
@@ -29,6 +29,8 @@ How does one text file become a 3D market?
 Each cell is 2 m square ([[game-development/27-game-ai-1-pathfinding|the same CELL the Canvas build uses]]), so the market is 24 m × 20 m, centred on the origin: cell $(x, y)$ maps to world $(2x + 1 - 12,\ 0,\ 2y + 1 - 10)$ metres — the $+1$ is the half-cell to the cell's centre, and the $-12$, $-10$ are half the map's size in metres.
 
 Where the Godot build constructs every stall body in code, Unity's idiom is a **prefab**: define the stall once in the editor (its meshes, collider, awning), then instance it 63 times and vary only what varies — position and shared material. Prefab instances and code-built `StaticBody3D`s are the same idea at different grain; the prefab is the Unity-native spelling.
+
+`Market.cs` does the reading. It's the same text-map pattern as Rooftop Runner's level, with one more dimension.
 
 ## Terms used in this lesson
 <!-- bite: 2a70a908-92ac-4bad-867c-657195d3f938 -->

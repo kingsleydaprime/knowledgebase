@@ -4,7 +4,7 @@ id: ef442bb2-4b35-4322-b370-699658f378d4
 
 # A Third-Person Character and Camera
 
-**Ada gets a 3D body and a Cinemachine follow rig: WASD runs her around the market relative to where the camera faces, her body turns toward movement, and the camera swings in behind her — pulled in automatically when a stall blocks it.** [[game-development/22-3d-cameras-and-character-controllers|Core lesson 22]] taught the theory; Cinemachine's collision handling is the engine doing the follow-camera easing for you.
+**In a third-person game you see your character from behind.**
 
 ## Before you start
 <!-- bite: 797aec33-8a19-41ac-905f-888c82e9f30e -->
@@ -25,6 +25,8 @@ When you press W, which way should Ada go?
 ![A third-person follow camera: the camera sits behind and above the player, eased toward its target position](../../images/gd3-follow-camera.svg)
 
 In 3D, "run forward" cannot mean a fixed world direction, because the camera itself turns. [[game-development/22-3d-cameras-and-character-controllers|Core lesson 22]]'s answer: read input in the **camera's frame**. The rig here is a `Yaw` node that smoothly turns to face Ada's heading; movement input is rotated by that yaw, so **W always runs away from the camera**, whatever direction that currently is. Ada's visible body turns faster than the camera rig, so she snaps to her heading while the camera swings behind her more lazily — the same lag the Canvas lesson 23 tuned with damping.
+
+The rig is built with Cinemachine, which also pulls the camera in when a stall blocks its view of Ada.
 
 ## Terms used in this lesson
 <!-- bite: 0b5db643-50c4-47b5-88cc-bd5b30ed02a3 -->

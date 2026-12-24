@@ -4,7 +4,7 @@ id: db8a989d-68d9-4d48-89b6-181ee4d25ba7
 
 # The Level as a Tile Map
 
-**Now the real level replaces the test floor: a Paper2D tile map, 40 × 11 tiles of 32 cm, painted from the same `level1.txt` every other build of Rooftop Runner uses.** The tile set carries the collision, the tile map carries the painting, and Ada's jump from lesson 06 suddenly has rooftops to land on.
+**A level can be painted, one square at a time.**
 
 ## Before you start
 <!-- bite: 0c44d88a-e0f0-4939-8816-36f004c4d93d -->
@@ -23,6 +23,8 @@ After this lesson you will be able to:
 Paper2D splits the idea in two assets. A **tile set** says what tiles exist: their pictures, their size, and which ones collide. A **tile map** is one painted grid naming a tile (or nothing) in each cell. Placing the tile map asset in a level as an Actor draws the grid *and* generates collision for the tiles that have it — one Actor for the whole level, instead of a hundred loose cubes.
 
 Paper2D draws and paints in its own 2D plane (local $x$ right, local $y$ up, viewed along local $z$). Our level lives in the world $x$–$z$ plane viewed along $-y$, so the tile map Actor is rotated a quarter-turn about the world $x$ axis to lay its plane onto ours. Everything else — tile size, painting, collision — is plane-local and unaffected.
+
+Ours is 40 × 11 tiles of 32 cm, copied from the same `level1.txt` every other build of Rooftop Runner uses. It replaces the test floor, so Ada's jump from lesson 06 has rooftops to land on.
 
 ## Terms used in this lesson
 <!-- bite: 4a0ccfd3-babb-45b2-a118-074148fd8f35 -->

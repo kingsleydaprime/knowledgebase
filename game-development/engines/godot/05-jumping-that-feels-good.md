@@ -4,7 +4,7 @@ id: 69158819-d51c-492b-8afb-89f482ba2ae4
 
 # Jumping That Feels Good
 
-**A jump is three decisions: gravity pulling down, an upward velocity when you leave the floor, and small forgiving timers for the player's imperfect timing.** Godot's physics body gives you the floor test; the timers are ten lines of your own code, and they are the difference between a jump that feels fair and one that feels broken.
+**A jump is three decisions: gravity, an upward push, and a little forgiveness.**
 
 ## Before you start
 <!-- bite: dcc18bba-92b1-4bd7-98b1-183cf4331c35 -->
@@ -23,6 +23,8 @@ After this lesson you will be able to:
 Godot does not have a "jump" feature. It has a body, a velocity, and the question "is anything under you?" `is_on_floor()` answers that from the last `move_and_slide()`: true when the body is standing on a floor. So a jump is just: **if standing on the floor (or nearly) and the player asked recently, set the vertical velocity upward; then let gravity eat that velocity every tick.**
 
 Everything after that is timing forgiveness, because real players press jump a few hundredths of a second early or late and blame the game. The next sections build the plain jump first, then bolt on the three kindnesses from [[game-development/10-game-feel|core lesson 10]].
+
+Those kindnesses are about ten lines of your own code, and they are the difference between a jump that feels fair and one that feels broken.
 
 ## Terms used in this lesson
 <!-- bite: 90c45ce6-411a-4a61-9c17-7ff7b3e27e23 -->

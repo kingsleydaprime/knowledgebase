@@ -4,7 +4,7 @@ id: 72c42a1d-4386-4dcc-9dfe-24d4bae443d2
 
 # Behaviour Trees
 
-**The goat's behaviour moves from Tick branches into Unreal's Behaviour Tree editor: the same selector — home, chase, wander — drawn as a tree a designer can read and retune without touching code.** The AI Controller keeps its timers and sensing; it now *feeds* a blackboard, and the tree decides.
+**A behaviour tree lets you see how a character makes up its mind.**
 
 ## Before you start
 <!-- bite: 919dcef6-7391-4e12-948b-9d854fcab1ff -->
@@ -38,6 +38,8 @@ Selector
 ```
 
 First match wins, exactly as the Tick branches did. The difference is who can read it.
+
+The AI Controller keeps its timers and its sensing, and writes what it knows into a **blackboard** the tree reads. A designer can then change the goat without touching code.
 
 ## Terms used in this lesson
 <!-- bite: 1088514b-65e6-4d00-979a-ee4e4747804a -->

@@ -4,7 +4,7 @@ id: 375b687f-5ee7-4ae7-a6f5-96a5df7f8a75
 
 # Goats: Patrol, Chase and Stomp
 
-**Now the level moves back: a goat Blueprint with patrol and chase states, puff-puff pickups, and stomp-or-hurt collisions, all reported to Ada by custom events.** This is [[game-development/13-enemy-state-machines|core lesson 13]]'s state machine wearing Unreal's clothes: sensors in Tick, a two-state brain, and overlap events for contact.
+**An enemy only needs two moods to feel alive: calm and chasing.**
 
 ## Before you start
 <!-- bite: cd0af499-8059-45e8-9e92-4e96fa89b2a1 -->
@@ -29,6 +29,8 @@ A patrolling goat has to answer two questions every tick: *is there a wall ahead
 ![The goat state machine: patrol becomes chase when Ada is within 160 cm on its level; chase goes back to patrol past 240 cm, and the gap between 160 and 240 is what stops flickering](../../images/gd-goat-states.svg)
 
 Contact is separate from senses. A `BoxComponent` named `HurtBox` overlaps Ada without colliding with her, and its begin-overlap event is where stomp-or-hurt is judged: falling onto the goat from above bounces; touching it any other way hurts.
+
+The two states come from [[game-development/13-enemy-state-machines|core lesson 13]]. The goat and the puff-puff pickups both tell Ada what happened through **custom events**.
 
 ## Terms used in this lesson
 <!-- bite: fac5d737-6017-4753-b18a-c5712933d668 -->

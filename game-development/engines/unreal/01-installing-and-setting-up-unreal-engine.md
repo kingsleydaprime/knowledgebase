@@ -4,7 +4,7 @@ id: 3432c78a-268c-4c5b-b26a-42d9909282c8
 
 # Installing and Setting Up Unreal Engine
 
-**Unreal Engine is Epic Games' engine, known for the best-looking 3D.**
+**Installing Unreal takes patience and a lot of free disk space.**
 
 ## Before you start
 <!-- bite: 02311454-bfef-4df9-9287-62c6c1ec2ab1 -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What Unreal Engine is
 <!-- bite: 1b6c3630-8e32-48b3-9090-6f4d1744caf2 -->
 
-Unreal is the largest of the three engines: a big download, an Epic account, and a C++ toolchain if you want to write code. What do we actually need, and how do we set up a project before building anything? You build **levels** from **Actors** and program them in **C++** or in **Blueprints**, code drawn as boxes joined by wires. It's free to use; Epic takes a royalty on a game's sales above a high threshold (check its current terms).
+Unreal is made by Epic Games and known for the best-looking 3D. It is also the largest of the three engines: a big download, an Epic account, and a C++ toolchain if you want to write code. What do we actually need, and how do we set up a project before building anything? You build **levels** from **Actors** and program them in **C++** or in **Blueprints**, code drawn as boxes joined by wires. It's free to use; Epic takes a royalty on a game's sales above a high threshold (check its current terms).
 
 Unreal is 3D-first. For Rooftop Runner we turn on **Paper2D**, its built-in plugin for 2D sprites and tile maps.
 

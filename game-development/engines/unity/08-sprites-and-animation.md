@@ -4,7 +4,7 @@ id: 656575d5-8958-4abf-b43e-1dcb69123819
 
 # Sprites and Animation
 
-**Ada stops being a blue box: an Animator plays clips cut from her sprite sheet — idle, run, jump, fall — chosen by what her body is doing this step.** The clips are built from sliced sprite frames, and the state machine that picks between them is drawn in the Animator window instead of an if-chain.
+**Ada's picture should always match what her body is doing.**
 
 ## Before you start
 <!-- bite: c363ca72-300e-4d2c-8e68-90eaeede8d9a -->
@@ -25,6 +25,8 @@ After this lesson you will be able to:
 `ada-sheet.svg` is one image holding every pose: 6 columns × 4 rows of 32 × 32 frames, 192 × 128 px in all. Row 0 is idle (2 frames), row 1 is run (6 frames), row 2 is jump (1 frame), row 3 is fall (1 frame). An animation is just "this row, these frames, at this speed" — the same data the Canvas build keeps in its `ANIMS` table.
 
 The one Unity wrinkle: Godot and Pygame rasterise SVG natively, Unity does not import SVG as a sprite reliably — so the sheet is rasterised once, to PNG, as part of Step 1. One-time conversion, after which the PNG is the asset the project versions.
+
+Ada stops being a blue box here. The sheet is sliced into frames, the frames become clips, and an **Animator** picks the clip: idle, run, jump or fall. You draw that choice as a state machine in the Animator window instead of writing a chain of `if` lines.
 
 ## Terms used in this lesson
 <!-- bite: 2e95066d-2fd4-4571-b3d5-bc6cbc6b8961 -->

@@ -4,7 +4,7 @@ id: e4923ddf-fb18-4648-bfc3-fa4919a01181
 
 # The Camera
 
-**The camera is a `Camera2D` child of the Player: it follows Ada automatically, eases toward her instead of snapping, and is clamped inside the level so the view never shows the void beyond it.** No follow code to write — the camera inherits Ada's transform because it lives under her in the tree.
+**A good camera is one the player never notices.**
 
 ## Before you start
 <!-- bite: 3562c24f-848f-4fee-a344-fd33faba41aa -->
@@ -25,6 +25,8 @@ Nothing about Ada changes. The camera is a second window onto the same world: th
 [[game-development/11-cameras|Core lesson 11]] used a **dead zone**: the camera only moves once Ada crosses a box around screen centre. Godot's built-in alternative is **position smoothing**: the camera eases toward its target every frame, so it trails slightly behind a running Ada and settles when she stops. Different mechanism, same goal — a view that does not jerk at every step.
 
 ![A dead zone around the centre of the screen, 256 to 384 px in a 640-wide view: the Canvas build waits until Ada crosses it, Godot's smoothing eases the camera toward her instead](../../images/gd-dead-zone.svg)
+
+The camera is also clamped inside the level, so the view never shows the empty space beyond it.
 
 ## Terms used in this lesson
 <!-- bite: c5f894d8-23d1-4d05-b69a-ba12ea67dd28 -->

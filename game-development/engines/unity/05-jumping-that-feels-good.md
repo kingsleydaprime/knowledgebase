@@ -4,7 +4,7 @@ id: a4f832c8-532e-45fd-8e43-53de7e626ff7
 
 # Jumping That Feels Good
 
-**A jump is three decisions: gravity pulling down, an upward velocity when you leave the floor, and small forgiving timers for the player's imperfect timing.** The rigidbody gives you the floor test; the timers are ten lines of your own code, and they are the difference between a jump that feels fair and one that feels broken.
+**The same jump can feel fair or broken, and a few lines of code make the difference.**
 
 ## Before you start
 <!-- bite: 6455addb-7b36-4733-b4b5-1039861b09e5 -->
@@ -25,6 +25,8 @@ Unity does not have a "jump" feature. It has a body, a velocity, and the questio
 Everything after that is timing forgiveness, because real players press jump a few hundredths of a second early or late and blame the game. The next sections build the plain jump first, then bolt on the three kindnesses from [[game-development/10-game-feel|core lesson 10]].
 
 One Unity subtlety decides where the timers live. Input read inside `FixedUpdate` can be **missed entirely** — a press that lands between fixed steps is never seen by the next one — or seen twice. So the jump action's *events* do the remembering: the action's `started` callback sets the buffer timer the moment the key goes down (input is sampled on the render-frame clock), and `FixedUpdate` only *counts the timers down* and fires the jump. That split — events remember, fixed steps decide — is the Unity shape of the same logic other builds write inline.
+
+The timers come to about ten lines of your own code.
 
 ## Terms used in this lesson
 <!-- bite: 661e8df9-ee73-4a7a-9172-12f517106bd4 -->

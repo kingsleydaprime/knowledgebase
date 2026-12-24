@@ -4,7 +4,7 @@ id: dc1ce7b8-ca7a-4e23-850e-96e27bebb979
 
 # Goats That Find Their Way
 
-**The market gets its goat: a body steered by a baked NavMesh — it wanders the aisles, chases Ada inside 10 m, bumps her, then runs home for 3 seconds.** [[game-development/27-game-ai-1-pathfinding|Core lesson 27]] taught A\* on a grid; Unity's navigation bakes the walkable surface from your colliders and answers "how do I get there" at runtime.
+**A goat can't walk straight to Ada when there are stalls in the way.**
 
 ## Before you start
 <!-- bite: 55f156ad-2b9a-46a6-8864-fac6b026e67d -->
@@ -31,6 +31,8 @@ The behaviour on top is the Canvas round's, unchanged: bumped Ada within the las
 ![The goat's behaviour selector: run home if it just bumped Ada, else chase inside 10 m, else wander](../../images/gd3-behaviour-tree.svg)
 
 Where Godot's agent needed a separate node steering a character body, Unity's `NavMeshAgent` **is** the mover: it owns the root's position (its internal transform syncs to the mesh), so the goat prefab has no CharacterController and no velocity code of its own. The selector and the steering cadence stay identical; only the path source and the legs change.
+
+[[game-development/27-game-ai-1-pathfinding|Core lesson 27]] found paths with A\* on a grid. Here Unity finds the path for you while the game runs.
 
 ## Terms used in this lesson
 <!-- bite: 7fdce98d-8dc8-4630-8387-b4a44ce36a8f -->

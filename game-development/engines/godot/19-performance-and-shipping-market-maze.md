@@ -4,7 +4,7 @@ id: ecfec4cb-acfa-4561-9469-35ef21cb6a6c
 
 # Performance and Shipping Market Maze
 
-**63 stalls drawn as 126 little meshes become 2 draw calls, the frame gets measured in the profiler, and Market Maze ships to itch.io beside Rooftop Runner.** Same finish as lesson 12, with the one optimisation a market this size actually needs.
+**A game can look exactly the same and still run much faster.**
 
 ## Before you start
 <!-- bite: ec93b3b6-5e72-4ea0-b07c-1c1916343c97 -->
@@ -27,6 +27,8 @@ Why do 126 little meshes cost so much?
 Lesson 14 built every stall as body + collision + mesh + awning: correct, simple, and roughly 126 draw calls for the market alone — one per mesh, before crates, goat, items and player. A draw call is the CPU handing one object to the GPU; 126 tiny ones cost more in hand-off overhead than 2 big ones. **Instancing** draws many copies of one mesh in a single call: a `MultiMesh` holds the mesh plus a list of transforms, and one `MultiMeshInstance3D` node draws them all.
 
 Physics does not care: stall collision bodies stay exactly as they are. MultiMesh is purely the drawing.
+
+This is the one optimisation a market this size needs: the stalls go from 126 draw calls to 2. The profiler shows the frame before and after it, and then Market Maze goes on itch.io beside Rooftop Runner, the way lesson 12 did it.
 
 ## Terms used in this lesson
 <!-- bite: 7d839579-90ae-47d5-8c90-4ca4ed6ebf74 -->

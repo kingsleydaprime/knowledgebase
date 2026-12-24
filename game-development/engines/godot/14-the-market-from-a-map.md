@@ -4,7 +4,7 @@ id: bc153f97-0bbf-4bc6-85d4-13cd7dd492be
 
 # The Market from a Map
 
-**The empty ground becomes the real market: `market.gd` reads `market.txt` and builds a ground slab, 63 solid stalls with awnings, and records where Ada, the goat, the shopping items and the exit belong.** Same text-map pattern as Rooftop Runner's level, one dimension up.
+**To change the market, you change a few letters in a text file.**
 
 ## Before you start
 <!-- bite: 29556f64-b3c9-42a2-a053-91a6fb21181d -->
@@ -27,6 +27,8 @@ How does one text file become a 3D market?
 `market.txt` is 12 columns × 10 rows. `#` is a stall (63 of them), `.` open floor, `P` Ada's start, `G` the goat, `E` the exit, and `T`, `Y`, `O`, `R`, `F` the five shopping items. The file has to produce two things: **geometry** (stalls you can see and bump into) and **data** (positions later lessons reuse — the player's spawn, the goat's wander cells, the items). Parsing it once, at startup, into both is the whole lesson.
 
 Each cell is 2 m square ([[game-development/27-game-ai-1-pathfinding|the same CELL the Canvas build uses]]), so the market is 24 m × 20 m, centred on the origin: cell $(x, y)$ maps to world $(2x + 1 - 12,\ 0,\ 2y + 1 - 10)$ metres — the $+1$ is the half-cell to the cell's centre, and the $-12$, $-10$ are half the map's size in metres.
+
+`market.gd` does the reading, and gives every stall an awning. It's the same text-map pattern as Rooftop Runner's level, with one more dimension.
 
 ## Terms used in this lesson
 <!-- bite: 050de848-eabe-4029-a5b9-9abe9fb1b3f3 -->

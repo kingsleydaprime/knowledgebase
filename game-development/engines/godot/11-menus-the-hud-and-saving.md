@@ -4,7 +4,7 @@ id: 18c2504f-2f04-4428-bb71-3b93efd11414
 
 # Menus, the HUD and Saving
 
-**The game gets a title screen, an on-screen score and lives, a pause menu, a flag to finish at, and a best-score save file in `user://`.** Underneath, Main becomes what it secretly always was: a small state machine — title, playing, paused, over — with the world pausing and resuming around it.
+**Pausing a game means stopping the world while the menu keeps working.**
 
 ## Before you start
 <!-- bite: 094db531-2754-43b8-9281-8e9e6e08056f -->
@@ -25,6 +25,8 @@ What decides whether the world moves or the pause menu shows?
 ![The game's screens as states: title to playing, playing to paused and back, playing to game over, and restart from pause or game over](../../images/gd-modes.svg)
 
 Four states, and every transition is a named function in Main: `start_game()`, the pause toggle, `game_over(result)`, `restart_game()`. The screens are Control trees shown or hidden by state; the score and lives are labels updated by `update_hud()`. Nothing in Player or Goat changes its behaviour — they already announce events, and Main now has somewhere visible to put them.
+
+The player also gets a flag to finish at, and the best score is saved to a file in `user://`, so it's still there the next time the game opens.
 
 ## Terms used in this lesson
 <!-- bite: 6b4b17e8-8e2b-445c-9f50-2e29d2696598 -->
