@@ -4,7 +4,7 @@ id: 3ca069e6-b83c-4ffd-84d5-706a8027b2df
 
 # Hill Climbing 2: Shoulders and the Three Types
 
-Hill climbing comes in three types, and a landscape has more regions than peaks and plateaus.
+**Hill climbing comes in three types, and a landscape has more regions than peaks and plateaus.**
 
 ## Before you start
 <!-- bite: 9445b27e-65a5-4fba-92da-453034247f46 -->

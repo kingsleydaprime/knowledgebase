@@ -4,7 +4,7 @@ id: bac48a3e-290c-4098-9caa-cb89bf219fd0
 
 # Fuzzy Sets
 
-Certainty factors graded belief; fuzzy sets grade the predicates themselves, by membership degree.
+**In a fuzzy set, a thing can belong a little, a lot or completely, instead of just in or out.**
 
 ## Before you start
 <!-- bite: 10f931fd-7096-49d9-973f-015c070f552c -->

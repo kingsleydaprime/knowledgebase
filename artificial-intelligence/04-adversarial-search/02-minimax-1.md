@@ -4,7 +4,7 @@ id: caa57c70-cae2-4993-a4e5-0cdede17b3e8
 
 # Minimax 1: Choosing the Best Move
 
-Minimax chooses the move with the best result for you, assuming your opponent always replies with the move that's worst for you.
+**Minimax chooses the move with the best result for you, assuming your opponent always replies with the move that's worst for you.**
 
 ## Before you start
 <!-- bite: 417b9fb9-af74-4702-9d3f-2b75bbe75e9f -->

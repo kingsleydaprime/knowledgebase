@@ -4,7 +4,7 @@ id: 227ee0a8-7cee-4803-88a5-221647737aab
 
 # Module: Heaps & Priority Queues (Extreme Value Tracking)
 
-Welcome to the **Heaps & Priority Queues** module.
+**In a heap, the smallest item, or the biggest, always sits at the very top.**
 
 ---
 

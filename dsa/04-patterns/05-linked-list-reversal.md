@@ -4,7 +4,7 @@ id: f98b2184-bcd1-42c2-a711-0ff7f85eb04d
 
 # Pattern: Linked List In-place Reversal
 
-Linked list reversal is flipping the order of a linked list by turning each link around, without making a new list.
+**Linked list reversal is flipping the order of a linked list by turning each link around, without making a new list.**
 
 ## Before you start
 <!-- bite: 51a5fdbc-4d0d-4ac2-9852-5adfcbddb0bd -->
@@ -24,7 +24,7 @@ Linked list reversal is flipping the order of a linked list by turning each link
 ## What linked list reversal is
 <!-- bite: 0071d9e1-4801-42dd-b987-e7bb384fcca5 -->
 
-Linked list reversal turns a chain of items around so the last comes first, by changing the links rather than copying. A linked list is a chain of items where each item points to the next. It is like a queue of people where each person turns to face the person who was behind them.
+A linked list is a chain of items where each item points to the next. Reversing it makes the last item come first. It is like a queue of people where each person turns to face the person who was behind them.
 
 ---
 

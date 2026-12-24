@@ -4,7 +4,7 @@ id: 0aa8cd36-1459-4b70-a4b8-9e79a44a109f
 
 # Module: Algorithms & Complexity Analysis (Big-O, Bounds & Space)
 
-An **Algorithm** is a finite, well-defined sequence of instructions designed to transform an input into a desired output.
+**An algorithm is a clear list of steps that turns an input into the output you want.**
 
 ## Before you start
 <!-- bite: b6397289-751e-4296-be18-cb69c1e590f0 -->
@@ -28,8 +28,6 @@ An **Algorithm** is a finite, well-defined sequence of instructions designed to 
 <!-- bite: fd849ff2-c062-4b67-945e-9514c097d147 -->
 
 Complexity analysis is how we measure the cost of an algorithm as its input grows.
-
-Welcome to the **Algorithms & Complexity Analysis** module.
 
 This module introduces the mathematical vocabulary—**Big-O**, **Big-$\Omega$**, and **Big-$\Theta$**—used by computer scientists to evaluate, compare, and optimize software performance across all engineering disciplines.
 

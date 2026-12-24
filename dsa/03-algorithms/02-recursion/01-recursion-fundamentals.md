@@ -4,7 +4,7 @@ id: 9e819432-f9e3-4a80-897c-196889474d09
 
 # Module: Recursion Fundamentals (Solving a Problem With a Smaller Copy of Itself)
 
-Recursion is solving a problem by calling the same function on a smaller copy of it.
+**Recursion is solving a problem by calling the same function on a smaller copy of it.**
 
 ## Before you start
 <!-- bite: 0eace6b9-70e5-425b-845b-1f7c1fbd42b4 -->

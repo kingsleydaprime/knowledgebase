@@ -4,7 +4,7 @@ id: 1b90a5e2-a255-4511-930e-f6604c0a47ec
 
 # Module: A\* Search (Dijkstra That Knows Where It Is Going)
 
-A\* is Dijkstra's algorithm with a sense of where the goal is.
+**A\* is Dijkstra's algorithm with a sense of where the goal is.**
 
 ---
 

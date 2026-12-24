@@ -4,7 +4,7 @@ id: cb9553b1-652d-40a8-b2f9-cc5532a98f1d
 
 # Module: Searching Algorithms (Linear & Binary Search)
 
-Searching is the process of locating a specific target value within a data structure.
+**Searching a long sorted list is far faster than searching an unsorted one.**
 
 ## Before you start
 <!-- bite: 6bd4bc74-37de-4877-b73e-2623de929946 -->
@@ -28,8 +28,6 @@ Searching is the process of locating a specific target value within a data struc
 <!-- bite: 8a394a3a-da7f-4454-9dda-d9be5c21ddd0 -->
 
 Searching means finding where a value sits in your data, or finding out that it is not there.
-
-Welcome to the **Searching Algorithms** module.
 
 The choice of search algorithm depends entirely on one fundamental question: **Is the data sorted?**
 

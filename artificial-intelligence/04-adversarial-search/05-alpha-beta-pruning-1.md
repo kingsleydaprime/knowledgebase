@@ -4,7 +4,7 @@ id: 93d3c846-17ce-462e-b7a5-96b7e26fb521
 
 # Alpha-Beta Pruning 1: Skipping What Can't Matter
 
-Alpha-beta pruning makes minimax faster by not exploring branches that cannot affect the final decision, and it always gives exactly the same answer as minimax.
+**Alpha-beta pruning makes minimax faster by skipping branches that can't change the final decision.**
 
 ## Before you start
 <!-- bite: 5d7218bd-d86f-4ad9-925a-639d490b5986 -->
@@ -20,8 +20,6 @@ After this lesson you will be able to:
 
 ## What alpha-beta pruning is
 <!-- bite: dac19045-28f9-4534-b68b-ce6ed75614ce -->
-
-In one sentence: alpha-beta pruning enhances the minimax algorithm by eliminating branches that do not affect the final decision.
 
 Go back to the example tree. Minimax looked at all eight leaves. But some of those leaves never had a chance of mattering, and you can tell *before looking at them*. Alpha-beta spots those moments and skips the rest of the branch. That's called **pruning**, like cutting branches off a tree.
 

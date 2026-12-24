@@ -4,7 +4,7 @@ id: e8ddad3e-efad-4791-8c70-0f0f98897de5
 
 # Comparing Uninformed Search Methods
 
-The six uninformed search methods differ only in which node they expand next, and that one choice decides everything else.
+**The six uninformed search methods differ only in which node they expand next, and that one choice decides everything else.**
 
 ## Before you start
 <!-- bite: 2e29daec-22cf-42c6-88c4-20a505925456 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What this lesson does
 <!-- bite: 5ab9a86c-5b99-4b1a-907c-104ab5609888 -->
 
-You now have six methods, and each one answered the question "which node next?" differently. That's a lot to keep straight in an exam. This lesson is the summary page: one table of properties, one table of results on our map, and a set of rules for choosing.
+You now have six methods. That's a lot to keep straight in an exam. This lesson is the summary page: one table of properties, one table of results on our map, and a set of rules for choosing.
 
 There's nothing new to learn here, only things to connect. If any row of the table surprises you, go back to that method's lesson.
 

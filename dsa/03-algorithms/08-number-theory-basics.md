@@ -4,7 +4,7 @@ id: a42d0d3e-b2af-40dd-b641-5a48f0c54bef
 
 # Module: Number Theory Basics (Primes, Sieves & GCD)
 
-Number theory is the branch of mathematics and computer science that deals with the properties of integers.
+**Number theory is the part of maths that deals with whole numbers.**
 
 ## Before you start
 <!-- bite: 224feda9-9a56-4ef0-837d-a75cfcb9ddd6 -->
@@ -26,9 +26,7 @@ Number theory is the branch of mathematics and computer science that deals with 
 ## What number theory is
 <!-- bite: d84b41c0-e3d6-40fa-8c7d-b15957978979 -->
 
-Number theory studies whole numbers: primes, divisors, and the factors numbers share.
-
-Welcome to the **Number Theory Basics** module.
+The main ideas in number theory are primes, divisors, and the factors numbers share.
 
 Understanding prime numbers, factorization, and greatest common divisors is essential for modern software engineering—powering everything from **RSA Encryption (HTTPS/SSH)** to hash table distribution and computer graphics algorithms.
 

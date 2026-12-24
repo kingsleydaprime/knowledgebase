@@ -4,7 +4,7 @@ id: 7dbc8107-956d-498c-a71f-9c1ac6bab1dd
 
 # Heuristics for the 8-Puzzle
 
-The 8-puzzle has two classic admissible heuristics, and the one closer to the truth makes A\* far faster.
+**The 8-puzzle has two well-known heuristics, and the one closer to the truth makes A\* far faster.**
 
 ## Before you start
 <!-- bite: 1cf58b3f-89bf-4762-8522-6bb8e10e61bd -->

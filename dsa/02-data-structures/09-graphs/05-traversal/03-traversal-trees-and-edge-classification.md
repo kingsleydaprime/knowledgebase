@@ -4,7 +4,7 @@ id: b766693d-6fa9-4acc-93cc-81289603a304
 
 # Module: Traversal Trees and Edge Classification (What the Search Leaves Behind)
 
-A traversal tree is the record a search leaves of how it reached each vertex.
+**A traversal tree is the record a search leaves of how it reached each vertex.**
 
 ---
 

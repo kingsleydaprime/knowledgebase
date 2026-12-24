@@ -4,7 +4,7 @@ id: 3918047a-c73c-4c4d-aa92-db467026c0c3
 
 # Module: What a Graph Is
 
-A graph is a set of things, called vertices, joined by links, called edges.
+**A graph is a set of things, called vertices, joined by links, called edges.**
 
 ## Before you start
 <!-- bite: 513fc576-cb6a-4250-ac09-bf0abdd0e03d -->
@@ -26,7 +26,7 @@ A graph is a set of things, called vertices, joined by links, called edges.
 ## What a graph is
 <!-- bite: 956eec98-cadc-4b57-9a62-f782aea3cbf1 -->
 
-A graph stores things and the links between them. It is the way to store anything that is about connections. Your contacts on WhatsApp, roads between towns on Google Maps and links between web pages are all graphs.
+A graph is the way to store anything that is about connections. Your contacts on WhatsApp, roads between towns on Google Maps and links between web pages are all graphs.
 
 ## Why this exists
 <!-- bite: f9a60d11-bfd6-439a-a81a-8eb4c32ce4af -->

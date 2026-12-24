@@ -4,7 +4,7 @@ id: 3a43339a-c35c-4a02-90a6-c8f4c0fd1229
 
 # Module: Tries / Prefix Trees (Shared Prefix Search)
 
-Welcome to the **Trie** (pronounced *"try"*, short for re**TRIE**val) module.
+**A trie stores words letter by letter, so words that start the same way share the same path.**
 
 ---
 
@@ -26,7 +26,7 @@ Welcome to the **Trie** (pronounced *"try"*, short for re**TRIE**val) module.
 ## What a trie is
 <!-- bite: 57e45f33-72ee-4a34-8172-5b44f85466cb -->
 
-A Trie is a tree-based data structure optimized for storing strings by sharing common letter prefixes.
+A trie (said *"try"*, from re**TRIE**val) is a kind of tree made for storing strings.
 
 Tries trade extra memory to grant a superpower that [[03-hash-maps|Hash Maps]] cannot match: **answering "Does any word start with this prefix?" in $O(L)$ time**, where $L$ is the length of the prefix, regardless of whether the dictionary contains 10 words or 10,000,000 words!
 

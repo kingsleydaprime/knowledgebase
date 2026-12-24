@@ -4,7 +4,7 @@ id: 2b1d6684-a301-434a-8190-f41fb401fb79
 
 # Pattern: Sliding Window
 
-A sliding window is a technique where you look at a run of items next to each other in a list, and slide that run along one step at a time instead of starting again each time.
+**A sliding window is a technique where you look at a run of items next to each other in a list, and slide that run along one step at a time instead of starting again each time.**
 
 ## Before you start
 <!-- bite: 267fc1cb-0f4a-46cd-a7c3-4f7a5add016d -->
@@ -25,7 +25,7 @@ A sliding window is a technique where you look at a run of items next to each ot
 ## What a sliding window is
 <!-- bite: 674cd714-9edf-4de3-8c0b-34dad46f5365 -->
 
-A sliding window is a run of neighbouring items that moves along a list one step at a time. It is useful for questions like "what is the best total over any 7 days?". A fitness app showing your step count for the last 7 days, updated each day, works this way.
+A sliding window is useful for questions like "what is the best total over any 7 days?". A fitness app showing your step count for the last 7 days, updated each day, works this way.
 
 ---
 

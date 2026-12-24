@@ -4,7 +4,7 @@ id: 4632e607-8973-4e38-94af-048897744481
 
 # Reasoning with Knowledge
 
-Last lesson checked sentences against a given world; this lesson derives new sentences from a knowledge base, step by step.
+**Reasoning with knowledge means working out new facts from the ones you already have, one sure step at a time.**
 
 ## Before you start
 <!-- bite: 2f4f6508-3415-43ad-bdd9-1a2042fa0f14 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What reasoning with knowledge is
 <!-- bite: d4bb0695-cdf4-40fd-8ca5-35c3419e28ab -->
 
-Reasoning is inference: getting new facts from known ones. A knowledge base **entails** a sentence $\phi$, written $\text{KB} \models \phi$, when every model of the knowledge base is also a model of $\phi$ — there is no world where the knowledge base holds and $\phi$ fails. Entailment is about all worlds at once; it is stronger than "$\phi$ happened to be true in the one world we checked last lesson".
+Another name for this is **inference**. A knowledge base **entails** a sentence $\phi$, written $\text{KB} \models \phi$, when every model of the knowledge base is also a model of $\phi$ — there is no world where the knowledge base holds and $\phi$ fails. Entailment is about all worlds at once; it is stronger than "$\phi$ happened to be true in the one world we checked last lesson".
 
 An **inference rule** is a step pattern, such as modus ponens: from $P$ and $P \to Q$, infer $Q$. A rule is **sound** when it never produces a sentence that is not entailed — true premises in, entailed conclusion out, every time. A **proof** is a chain of sound steps from the knowledge base to the goal. Soundness protects the steps; it cannot protect the knowledge base itself, which may simply be wrong about the world.
 

@@ -4,7 +4,7 @@ id: 625c7fd3-907e-4e9d-9368-67407533fdef
 
 # Genetic Algorithms
 
-A genetic algorithm evolves a population of candidate solutions using selection, crossover and mutation, guided by a fitness score, so that good solutions breed better ones.
+**A genetic algorithm evolves a population of candidate solutions using selection, crossover and mutation, guided by a fitness score, so that good solutions breed better ones.**
 
 ## Before you start
 <!-- bite: ecc93e2a-89bb-418d-9769-7dfa4c4a9522 -->
@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 Hill climbing and simulated annealing improve one state. Local beam search kept $k$ states. A **genetic algorithm** keeps a whole **population** of states, and makes new ones by *combining* good old ones, the way living things pass on their genes.
 
-In one line: genetic algorithms evolve a population of candidate solutions using selection, crossover and mutation, guided by a fitness score. They belong to the **metaheuristics**: approximate methods for solving complex problems. And lesson 03 of section 01 mentioned their history: evolutionary computing goes back to Friedberg's work in 1958.
+Genetic algorithms belong to the **metaheuristics**: approximate methods for solving complex problems. And lesson 03 of section 01 mentioned their history: evolutionary computing goes back to Friedberg's work in 1958.
 
 ## Think of it like this
 <!-- bite: 75b96195-df1a-4a95-97a7-76fd15a5864d -->

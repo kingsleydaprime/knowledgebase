@@ -4,7 +4,7 @@ id: aca7f83c-8f8e-4fd1-bde6-43185c246a8d
 
 # Module: Non-Comparison Sorts
 
-Non-comparison sorts are ways of sorting that never compare two items directly.
+**Non-comparison sorts are ways of sorting that never compare two items directly.**
 
 ## Before you start
 <!-- bite: 76e1df6a-bf28-408c-a148-ed0448350534 -->
@@ -26,9 +26,7 @@ Non-comparison sorts are ways of sorting that never compare two items directly.
 ## What non-comparison sorts are
 <!-- bite: c02fc383-6220-48c7-92c9-775c54bc4088 -->
 
-Non-comparison sorts put items in order using the values themselves, not comparisons.
-
-Instead they use the items' values, such as their digits, to drop them straight into place. Sorting exam scripts into piles by first letter of the surname, then putting the piles together, is the same idea.
+Non-comparison sorts use the items' values, such as their digits, to drop them straight into place. Sorting exam scripts into piles by first letter of the surname, then putting the piles together, is the same idea.
 
 ## 1. Why this exists
 <!-- bite: 4da3afe2-87f6-46e4-aca7-19fae47bf7d6 -->

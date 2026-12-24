@@ -4,7 +4,7 @@ id: 22229f96-98de-46a9-b7ff-95ff315dfe04
 
 # Pattern: Prefix Sum
 
-Preprocess an [[01-arrays|array]] once so that any range-sum query afterward is O(1) instead of O(n).
+**A prefix sum lets you add up any stretch of a list with one subtraction.**
 
 ## Before you start
 <!-- bite: ed4bd44c-0aed-4fd8-9652-24f2269d3499 -->

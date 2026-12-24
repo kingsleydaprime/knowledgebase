@@ -4,7 +4,7 @@ id: b974940e-8eec-45d5-a629-40b970781b5b
 
 # Module: Sorting and the $\Omega(n\log n)$ Lower Bound
 
-Sorting is putting items in order, such as numbers from smallest to largest or names from A to Z.
+**Sorting is putting items in order, such as numbers from smallest to largest or names from A to Z.**
 
 ## Before you start
 <!-- bite: 46be0e7e-5ea9-4062-8c8d-938e9e644aed -->

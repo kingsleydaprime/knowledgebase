@@ -4,7 +4,7 @@ id: 58bb3661-ca88-4ad1-acc2-b906647ab930
 
 # Module: Leader Algorithm & Boyer-Moore Voting (Majority Element)
 
-The Leader (or **Majority Element**) problem asks: given a sequence, find the single value that appears in **more than half** of the positions—or determine that no such element exists.
+**The leader, also known as the majority element, is the value that fills more than half of a list.**
 
 ## Before you start
 <!-- bite: 3efccd61-b387-4d0e-8ecf-5af0016ecc40 -->
@@ -26,9 +26,7 @@ The Leader (or **Majority Element**) problem asks: given a sequence, find the si
 ## What the leader problem is
 <!-- bite: 22f2c3d9-81b5-42c7-b4d8-9c5b9a99afc3 -->
 
-The leader of a list is the value that fills more than half of it.
-
-Welcome to the **Leader Algorithm** module.
+Not every list has a leader, so "there isn't one" can be the right answer.
 
 This problem is a masterclass in progressive algorithmic thinking. We'll walk through three genuinely different solutions, each teaching a distinct idea rather than being a minor tweak of the last.
 

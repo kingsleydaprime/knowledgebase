@@ -4,7 +4,7 @@ id: a64df711-648f-4a7e-9bd4-01d5692ff761
 
 # Module: Greedy Selection and Scheduling (Sort by the Right Key, Then Sweep)
 
-Nearly every algorithm here has the same shape: **sort by one key, then sweep once.**
+**Most greedy problems are solved the same way: sort by one key, then go through the list once.**
 
 ## Before you start
 <!-- bite: b6394871-de7a-4c0b-be1d-9773b14f8e0d -->

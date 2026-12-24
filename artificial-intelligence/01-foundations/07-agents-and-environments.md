@@ -4,7 +4,7 @@ id: 269d0527-54b1-4e83-8652-9b5f684670fd
 
 # Agents and Environments
 
-An agent is anything that perceives its environment through sensors and acts on that environment through actuators.
+**An agent is anything that takes in what is around it and does something in response.**
 
 ## Before you start
 <!-- bite: a1af5ba3-3590-4b5b-a6bc-04ea1308ed1e -->
@@ -23,9 +23,13 @@ After this lesson you will be able to:
 
 In lesson 3 we said this subject builds rational agents. Now let's say exactly what an agent is.
 
-An agent is anything that takes in information about its surroundings and does something in response. You are an agent: your eyes and ears take things in, and your hands, legs and voice act. A thermostat is an agent: its thermometer takes in the temperature, and its switch acts on the heater. And the map app is an agent: it takes in your location and destination, and it acts by showing a route.
+You are an agent: your eyes and ears take things in, and your hands, legs and voice act. A thermostat is an agent: its thermometer takes in the temperature, and its switch acts on the heater. And the map app is an agent: it takes in your location and destination, and it acts by showing a route.
 
-In one line: **an agent is an entity that perceives and acts.** The rest of this lesson builds that line out into something you can design with.
+The standard definition is:
+
+> **An agent is anything that perceives its environment through sensors and acts on that environment through actuators.**
+
+The rest of this lesson builds that line out into something you can design with.
 
 ## Think of it like this
 <!-- bite: 4c596c6a-7e1c-4f57-b6a6-bfe789509b89 -->

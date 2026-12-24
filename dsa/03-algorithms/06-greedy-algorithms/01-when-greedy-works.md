@@ -4,7 +4,7 @@ id: 4b27d3f4-feda-44c5-870a-f6d564bc62fd
 
 # Module: Greedy Algorithms (Locally Optimal, Globally Correct)
 
-A greedy algorithm builds a solution step-by-step by always making the **locally best choice** at each step—with no backtracking and no reconsidering past decisions.
+**A greedy algorithm builds its answer step by step, always taking the best-looking choice and never going back.**
 
 ## Before you start
 <!-- bite: 5694ba97-690d-44a6-8d81-e47280de7f01 -->
@@ -27,11 +27,7 @@ A greedy algorithm builds a solution step-by-step by always making the **locally
 ## What a greedy algorithm is
 <!-- bite: 5c1c834c-7eff-46bb-9b00-5593e0dce126 -->
 
-A greedy algorithm makes the choice that looks best right now and never goes back on it.
-
-Welcome to the **Greedy Algorithms** module.
-
-The appeal is speed: greedy solutions are often dramatically faster than dynamic programming or brute-force alternatives. The critical caveat: **greedy is only correct for some problems**, and applying it where it doesn't hold produces a wrong answer *without error or warning*.
+The appeal of a greedy algorithm is speed: greedy solutions are often dramatically faster than dynamic programming or brute-force alternatives. The critical caveat: **greedy is only correct for some problems**, and applying it where it doesn't hold produces a wrong answer *without error or warning*.
 
 ## 1. Real-World Motivation & Physical Metaphors
 <!-- bite: 5477bf46-bedf-45df-b4a6-e2a366f57956 -->

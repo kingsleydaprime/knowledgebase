@@ -4,7 +4,7 @@ id: 5cf87f33-119e-4bb8-811c-d1a97a62fd3f
 
 # Pattern: Overlapping Intervals
 
-Overlapping intervals is a pattern for problems about time ranges or number ranges that may overlap, like merging them or finding clashes.
+**Overlapping intervals is a pattern for problems about time ranges or number ranges that may overlap, like merging them or finding clashes.**
 
 ## Before you start
 <!-- bite: 513dfb36-1a76-43a2-b206-a4da49e46a39 -->
@@ -24,7 +24,7 @@ Overlapping intervals is a pattern for problems about time ranges or number rang
 ## What overlapping intervals is
 <!-- bite: 11032c86-66c6-42fb-abb8-96d4c25d9dbd -->
 
-Overlapping intervals is about ranges, each with a start and an end, that may run into each other. The usual trick is to sort the ranges by their start first. A calendar app spotting that two meetings clash, or a school timetable checking room bookings, is solving this.
+The usual trick with overlapping intervals is to sort the ranges by their start first. A calendar app spotting that two meetings clash, or a school timetable checking room bookings, is solving this.
 
 ---
 

@@ -4,7 +4,7 @@ id: 40de7dab-20fa-4aa1-81cd-94d6211856d2
 
 # Pattern: Dynamic Programming
 
-Dynamic programming is solving a big problem by breaking it into smaller problems, solving each small one once and saving the answer to reuse.
+**Dynamic programming never works out the same small answer twice.**
 
 ## Before you start
 <!-- bite: 876a605e-69ed-40df-81e9-f037c36eac48 -->
@@ -24,7 +24,7 @@ Dynamic programming is solving a big problem by breaking it into smaller problem
 ## What dynamic programming is
 <!-- bite: 1b2e929e-16dc-47a9-b136-aa3f59a65913 -->
 
-Dynamic programming means saving the answers to small problems so a big problem never works the same thing out twice. It turns slow solutions that repeat the same work into fast ones. Working out the cheapest way to make change with coins, or the fewest edits to turn one word into another as autocorrect does, are classic examples.
+Dynamic programming turns slow solutions that repeat the same work into fast ones. Working out the cheapest way to make change with coins, or the fewest edits to turn one word into another as autocorrect does, are classic examples.
 
 ---
 

@@ -4,7 +4,7 @@ id: 948e2ead-7478-4db6-9cd3-bdfc8a76dfa2
 
 # Module: Minimum Spanning Tree (Prim's & Kruskal's)
 
-Welcome to the **Minimum Spanning Tree (MST)** module.
+**A minimum spanning tree is like the cheapest set of roads that still connects every town.**
 
 ---
 

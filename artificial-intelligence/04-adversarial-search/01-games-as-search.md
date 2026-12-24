@@ -4,7 +4,7 @@ id: 6ebcffcd-0229-4304-8cd5-8ec7aed5e33d
 
 # Games as Search
 
-Adversarial search is search in a world with an opponent, someone whose moves you don't control and who is trying to make you lose.
+**Adversarial search is search against an opponent who is trying to make you lose.**
 
 ## Before you start
 <!-- bite: 53067f41-ec7c-4e6c-bc83-6729819dbcfc -->

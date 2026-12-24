@@ -4,7 +4,7 @@ id: b8be6e19-e3a0-458a-af51-25f64ccbacc9
 
 # History of AI 2: From Expert Systems to Deep Learning
 
-From 1980 to today, each new kind of AI came along because the one before it hit a wall.
+**From 1980 to today, each new kind of AI came along because the one before it hit a wall.**
 
 ## Before you start
 <!-- bite: 0020c130-96e8-41f8-b1bc-bb0c01575a71 -->
@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 The first lesson ended with a field in trouble. Search was a good idea, but on real problems there were far too many possibilities to try.
 
-This lesson follows the three ways out that AI tried, one after another. Each one worked for a while, hit its own wall, and was overtaken by the next. That's the pattern to watch for: **a new method appears because an old one stopped being enough.**
+This lesson follows the three ways out that AI tried, one after another. For each one, watch for two things: what it fixed, and what stopped it.
 
 ## Think of it like this
 <!-- bite: 504f8244-b566-478a-8694-193b89edf4b2 -->

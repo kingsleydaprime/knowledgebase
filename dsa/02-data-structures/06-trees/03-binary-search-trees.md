@@ -4,7 +4,7 @@ id: 9acff01d-a26b-49c0-b370-2825a447bdeb
 
 # Module: Binary Search Trees (Ordering Makes It Searchable)
 
-A binary search tree is a binary tree kept in order: everything to the left of an item is smaller, and everything to the right is bigger.
+**A binary search tree keeps its items in order, so each step of a search can skip a whole side of the tree.**
 
 ## Before you start
 <!-- bite: 437b322e-1ac0-4f1e-878b-a922ed36d599 -->

@@ -4,7 +4,7 @@ id: 9de349ed-e3ba-4157-81e5-e66208c6ca7a
 
 # Types of Problems and Techniques
 
-AI problems are classified by whether a wrong step can be ignored, undone, or never undone.
+**AI problems fall into three types: a wrong step can be ignored, can be undone, or can never be undone.**
 
 ## Before you start
 <!-- bite: c4d4e9a8-63b5-403b-90af-580ff798e4e2 -->
@@ -24,7 +24,7 @@ In the last lesson, every problem looked the same: five parts, then search. But 
 
 Take three cases. A maths proof: if you write down a fact you didn't need, no harm done, you just ignore it. The 8-puzzle: if you slide a tile the wrong way, you slide it back. Chess: once you've moved your queen and your opponent has taken it, you can't take that move back.
 
-In AI, problems are classified by exactly this: what their characteristics are and how they affect the problem-solving process. There are three main types.
+Those three cases are the three main types of problem. The type decides how careful the solver has to be.
 
 ## Think of it like this
 <!-- bite: ac26da63-22b8-4cf8-a6c3-a80ac1fce226 -->

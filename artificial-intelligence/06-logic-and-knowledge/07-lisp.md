@@ -4,7 +4,7 @@ id: 59ee2f9e-ffc6-4dd3-821f-5dc404616039
 
 # Lisp
 
-Prolog searched with clauses; Lisp computes with lists — take them apart with car and cdr, rebuild with cons.
+**Lisp programs work by taking lists apart and putting them back together.**
 
 ## Before you start
 <!-- bite: 55bc3f6b-02ce-42d9-a82c-655be557d37e -->

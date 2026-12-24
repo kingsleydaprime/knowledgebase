@@ -4,7 +4,7 @@ id: d55c0f4c-2cfb-4005-93b9-4bcddb284cd8
 
 # Module: Quicksort
 
-Quicksort is a way of sorting a list by picking one item, called the pivot, putting smaller items to its left and bigger ones to its right, then doing the same to each side.
+**Quicksort is a way of sorting a list by picking one item, called the pivot, putting smaller items to its left and bigger ones to its right, then doing the same to each side.**
 
 ## Before you start
 <!-- bite: 27c8504a-df9e-4336-9c53-ca03a5a27295 -->

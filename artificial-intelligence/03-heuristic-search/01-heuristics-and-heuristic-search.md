@@ -4,7 +4,7 @@ id: b098433b-5405-4bbf-9858-fd8ee1ab2683
 
 # Heuristics and Heuristic Search
 
-A heuristic is a function that estimates how close a state is to the goal, and heuristic search uses it to look at the most promising states first.
+**A heuristic is an estimate of how close you are to the goal, and heuristic search uses it to try the most promising states first.**
 
 ## Before you start
 <!-- bite: 49962794-f01d-4f65-af17-b2ebfc2fa02e -->

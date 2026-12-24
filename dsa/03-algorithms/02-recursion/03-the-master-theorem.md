@@ -4,7 +4,7 @@ id: 2c203e4f-8051-4a70-9e5f-3367b3252822
 
 # Module: The Master Theorem (The Shortcut, and Exactly When It Fails)
 
-The Master Theorem is a shortcut that solves most divide-and-conquer recurrences in one step.
+**The Master Theorem is a shortcut that solves most divide-and-conquer recurrences in one step.**
 
 ## Before you start
 <!-- bite: 08c23a83-7aab-4f21-9fb6-b7cbb25cf8de -->

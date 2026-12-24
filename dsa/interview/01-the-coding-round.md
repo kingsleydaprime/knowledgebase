@@ -5,7 +5,9 @@ kind: reference
 
 # DSA Interview — The Coding Round
 
-From [[dsa/index|the DSA course]]. **This note is about method, not problems.** The problems are in [[dsa/neetcode-150/interview-playbook|the NeetCode playbook]]; what most people are actually missing is the process around them.
+**In a coding interview, how you work matters as much as whether you solve the problem.**
+
+The problems are in [[dsa/neetcode-150/interview-playbook|the NeetCode playbook]]; what most people are actually missing is the process around them. This sits alongside [[dsa/index|the DSA course]].
 
 ---
 

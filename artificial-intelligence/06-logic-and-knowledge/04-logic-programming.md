@@ -4,7 +4,7 @@ id: 58200c2c-f5e3-475a-aa24-8055fd9c7bed
 
 # Logic Programming
 
-Last lesson derived facts by hand; logic programming makes that deriving the program itself, answers included.
+**In logic programming, you write down facts and rules, and the computer works out the answers.**
 
 ## Before you start
 <!-- bite: 0493cc0a-6a65-4a12-a610-3e5dcb941b40 -->

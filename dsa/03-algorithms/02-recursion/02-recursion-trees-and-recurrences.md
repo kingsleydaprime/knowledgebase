@@ -4,7 +4,7 @@ id: fa2dce3b-4d5d-4e28-a898-62f5bda02744
 
 # Module: Recursion Trees and Recurrences (Getting a Complexity Out of Recursive Code)
 
-A recurrence is an equation that gives the cost of a recursive function in terms of its own cost on smaller inputs.
+**A recurrence is an equation that gives the cost of a recursive function in terms of its own cost on smaller inputs.**
 
 ## Before you start
 <!-- bite: 99e16fe6-cb48-4368-bda0-259389e28a82 -->

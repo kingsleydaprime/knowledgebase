@@ -4,7 +4,7 @@ id: fa65f351-e152-4ece-9a40-c5c8735b4e73
 
 # Beam Search
 
-Beam search explores level by level like breadth-first search, but at each level it keeps only the $k$ most promising states, judged by a heuristic, and throws the rest away.
+**Beam search goes level by level, but keeps only the $k$ most promising states on each level and throws the rest away.**
 
 ## Before you start
 <!-- bite: bb45e260-5918-40bf-bcf3-cddaf48bc196 -->
@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 Hill climbing kept just one state. Breadth-first search kept every state on the next level. One uses too little memory to be safe; the other uses too much to be practical.
 
-Beam search picks a number in between. Like BFS, it goes level by level. But when it has generated all the states on the next level, it sorts them by the heuristic and keeps only the best $k$. The rest are dropped for good. The number $k$ is called the **beam width**.
+Beam search picks a number in between. That number, $k$, is called the **beam width**. The heuristic decides who stays: the states on the new level are sorted by it, and any state below the first $k$ is dropped for good.
 
 The name comes from a torch beam: you only light up a narrow strip of the search space, the strip that looks most promising.
 

@@ -4,7 +4,7 @@ id: 7973937d-8e4a-4b00-af86-d5bd0de0b57b
 
 # A* Search 2: The Road Trip and When A* Is Optimal
 
-On the Lagos-to-Abuja map, A\* finds the 790 km route, and it's guaranteed to find the optimal route whenever its heuristic never overestimates the true cost.
+**A\* is guaranteed to find the cheapest route whenever its heuristic never guesses too high.**
 
 ## Before you start
 <!-- bite: 010298e7-4b04-4439-9a8a-dffd92271ac6 -->
@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 In part 1, A\* beat greedy search and uniform-cost search on the small example graph. Now two questions. First, does it find the 790 km route on our map? Second, and more important: can we *trust* it? Greedy search used a heuristic too, and got the wrong answer. What makes A\* different?
 
-The answer is one rule about the heuristic, called **admissibility**. In one line: if $h(n)$ is admissible, A\* is both complete and optimal; it will find the shortest path if one exists.
+The answer is one rule about the heuristic, called **admissibility**. An admissible $h(n)$ makes A\* both complete and optimal.
 
 ## Think of it like this
 <!-- bite: 145b3bd9-e085-49ef-a061-613428deb4cc -->

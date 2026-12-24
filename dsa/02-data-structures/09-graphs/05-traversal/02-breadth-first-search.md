@@ -4,7 +4,7 @@ id: 05d97cc5-ada4-48d1-90e1-205671a108ba
 
 # Module: Breadth-First Search (BFS) (Level-by-Level & Shortest Path)
 
-Welcome to the **Breadth-First Search (BFS)** module.
+**When every link in a graph costs the same, breadth-first search always finds the shortest route.**
 
 ---
 

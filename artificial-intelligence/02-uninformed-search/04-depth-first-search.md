@@ -4,7 +4,7 @@ id: c6cac64d-c425-46a1-bdb8-bb752963b9c2
 
 # Depth-First Search
 
-Depth-first search picks one path and follows it as deep as it can go; when it hits a dead end, it goes back to the last crossroads and tries the other path.
+**Depth-first search picks one path and follows it as deep as it can go; when it hits a dead end, it goes back to the last crossroads and tries the other path.**
 
 ## Before you start
 <!-- bite: 512ca7bc-1044-4583-81da-74e9a44e1eb6 -->
@@ -24,8 +24,6 @@ After this lesson you will be able to:
 BFS took the *oldest* node off the frontier. Depth-first search takes the *newest*. That one change flips the whole search around.
 
 The node just generated is the deepest one, so DFS always goes one level deeper if it can. It runs straight down one branch until it reaches the bottom. Only then does it come back up to the last node that still has an untried child, and go down that one.
-
-Basically, you pick one path and follow it as far as you can. When you hit a dead end, you go back to the crossroads and try the other path.
 
 ## Think of it like this
 <!-- bite: fa199110-0a0b-4cd7-b5d7-6e08680a78ac -->

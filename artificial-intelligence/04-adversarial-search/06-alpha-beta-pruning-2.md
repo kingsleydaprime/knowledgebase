@@ -4,7 +4,7 @@ id: 8adaa0c1-ae14-483c-98d1-ffb3740891e4
 
 # Alpha-Beta Pruning 2: Move Ordering and How Much It Saves
 
-How much alpha-beta prunes depends on the order in which moves are examined: with the best moves first, it can search about twice as deep as minimax in the same time.
+**With the best moves examined first, alpha-beta can search about twice as deep as minimax in the same time.**
 
 ## Before you start
 <!-- bite: e92e4daf-2ce1-4816-b8b8-a8a223ad8966 -->

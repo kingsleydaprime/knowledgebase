@@ -4,7 +4,7 @@ id: e07aa085-e133-4d6f-8e44-59caf7a6ddae
 
 # Module: Dijkstra's Algorithm (Weighted Shortest Path)
 
-Welcome to the **Dijkstra's Algorithm** module.
+**Dijkstra's algorithm always goes next to the closest point it hasn't finished with yet.**
 
 ---
 

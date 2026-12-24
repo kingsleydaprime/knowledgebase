@@ -4,7 +4,7 @@ id: d77e4426-89c0-4c23-af07-7e68f9e17959
 
 # Module: Depth-First Traversals (Pre-order, In-order, Post-order)
 
-A depth-first traversal is a way of visiting every item in a tree by going as far down one branch as you can before coming back up to try the next.
+**A depth-first traversal is a way of visiting every item in a tree by going as far down one branch as you can before coming back up to try the next.**
 
 ## Before you start
 <!-- bite: 5f1722bb-a086-412e-a350-1886745cc411 -->

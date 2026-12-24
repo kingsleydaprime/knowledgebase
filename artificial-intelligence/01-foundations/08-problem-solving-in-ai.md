@@ -4,7 +4,7 @@ id: 08571b7d-e392-4ee8-8562-d089b1ca1d73
 
 # Problem Solving in AI
 
-Problem solving in AI is a systematic process in which an agent identifies a challenge, describes it precisely, works out a plan and carries it out to reach a goal.
+**Problem solving in AI means turning a real task into an exact description, then finding a plan and carrying it out.**
 
 ## Before you start
 <!-- bite: 55d46801-a0fd-4cc0-8e2b-307b4394bd3e -->
@@ -22,7 +22,11 @@ After this lesson you will be able to:
 
 At the end of the last lesson, a goal-based agent had to look ahead through sequences of actions. But a computer can't look ahead through "drive to Abuja". It needs the task written down exactly: where am I, what can I do, what happens when I do it, how do I know I've arrived, and what does it cost?
 
-Problem solving in AI is the process of getting from a messy real-world task to that exact description, then finding and carrying out a plan. It involves designing agents that analyse their environment, define their goals, and use algorithms to get from an initial state to the outcome they want.
+The standard definition is:
+
+> **Problem solving in AI is a systematic process in which an agent identifies a challenge, describes it precisely, works out a plan and carries it out to reach a goal.**
+
+It involves designing agents that analyse their environment, define their goals, and use algorithms to get from an initial state to the outcome they want.
 
 This lesson does it for the example we'll carry through the whole subject: driving from Lagos to Abuja.
 

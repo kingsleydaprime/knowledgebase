@@ -4,7 +4,7 @@ id: b6d2f3ae-18a7-4a39-8013-6020fd37817d
 
 # Minimax 2: Cost, Cut-offs and Evaluation Functions
 
-Minimax searches the whole game tree, so real games cut it off early and estimate the positions there.
+**Real game programs stop minimax early and estimate how good each position is, because the whole game tree is far too big.**
 
 ## Before you start
 <!-- bite: ee3ffffb-6917-42cd-8a6a-f5ddab11417a -->
@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 In part 1 you backed up values through a tree by hand, level by level. A program does the same thing, but recursively: to value a node, value its children first. That makes minimax a depth-first search, and it tells us what minimax costs.
 
-The cost is the problem. For chess, the tree has about $10^{154}$ positions. So this lesson also covers the fix every real game program uses: stop at a fixed depth, and *estimate* the positions there instead of playing them out to the end.
+The cost is the problem. For chess, the tree has about $10^{154}$ positions, so no computer can play every line out to the end.
 
 ## Think of it like this
 <!-- bite: 5109f5c3-1208-4233-a951-dfb5c44e95f8 -->

@@ -4,7 +4,7 @@ id: bc15fa74-801c-4736-ab32-9381cb647588
 
 # Breadth-First Search
 
-Breadth-first search starts from the root node, explores all the neighbouring nodes first, then moves on to the next level of neighbours.
+**Breadth-first search starts from the root node, explores all the neighbouring nodes first, then moves on to the next level of neighbours.**
 
 ## Before you start
 <!-- bite: 72928e4a-9866-454e-bade-19ac6ffcebcb -->
@@ -25,7 +25,7 @@ Back in the general search loop, the only question was "which node comes off the
 
 That one rule makes the search spread out level by level. It checks everything one step from the start, then everything two steps away, then three, like ripples spreading out from a stone dropped in water.
 
-Put simply: it starts from the root node, explores the neighbouring nodes first, then moves towards the next-level neighbours. You explore all the nodes at the same distance before moving to the next distance. A tip for remembering the name: the *breadth* of a rectangle is how wide it is, so breadth-first means going across, horizontally, before going down.
+A tip for remembering the name: the *breadth* of a rectangle is how wide it is, so breadth-first means going across, horizontally, before going down.
 
 ## Think of it like this
 <!-- bite: 7f201270-060f-4485-9d61-017b9bf4a44e -->

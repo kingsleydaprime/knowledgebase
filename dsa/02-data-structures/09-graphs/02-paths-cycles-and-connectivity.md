@@ -4,7 +4,7 @@ id: 5aa8a260-20da-41cc-9a41-2e59dbce1979
 
 # Module: Paths, Cycles and Connectivity
 
-A path is a route from one vertex in a graph to another along its edges.
+**A path is a route from one vertex in a graph to another along its edges.**
 
 ## Before you start
 <!-- bite: c7251a90-599a-4599-b2dd-f88deeeb07f3 -->

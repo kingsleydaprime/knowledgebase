@@ -4,7 +4,7 @@ id: 799a1dac-c75c-4a83-8b4c-e1b73918862d
 
 # Pattern: Two Pointers
 
-Two pointers is a technique where you keep two positions in a list and move them towards each other, or in the same direction, to solve a problem in one pass.
+**Two pointers is a technique where you keep two positions in a list and move them towards each other, or in the same direction, to solve a problem in one pass.**
 
 ## Before you start
 <!-- bite: 374f1843-1572-4f29-8142-4f99c1d0efcf -->
@@ -24,7 +24,7 @@ Two pointers is a technique where you keep two positions in a list and move them
 ## What two pointers is
 <!-- bite: 31bc4f29-7835-479c-89cf-ffb1eec0966c -->
 
-Two pointers means walking through a list with two positions at once, instead of one loop inside another. It often replaces a slow check of every pair. It is like two people searching a row of shelves from both ends and meeting in the middle.
+Two pointers often replaces a slow check of every pair, which needs one loop inside another. It is like two people searching a row of shelves from both ends and meeting in the middle.
 
 ---
 

@@ -4,7 +4,7 @@ id: dba37137-d3ad-4f98-9bdb-fded0c7c9794
 
 # Module: Depth-First Search (DFS) (Deep Exploration & Backtracking)
 
-Welcome to the **Depth-First Search (DFS)** module.
+**Depth-first search can explore a whole graph and find any loops hiding in it.**
 
 ---
 

@@ -4,7 +4,7 @@ id: 1ce9d8e7-3cef-4d44-b6ed-d48ccd9f8194
 
 # Uniform-Cost Search 2: The Road Trip and When to Stop
 
-On the Lagos-to-Abuja map, uniform-cost search finds the cheapest route, 790 km, and the trace shows why it must wait until the goal comes off the frontier before stopping.
+**On the Lagos-to-Abuja map, uniform-cost search finds the cheapest route, which is 790 km long.**
 
 ## Before you start
 <!-- bite: d3be5029-4514-47c0-8d94-24dd8d6f5e68 -->

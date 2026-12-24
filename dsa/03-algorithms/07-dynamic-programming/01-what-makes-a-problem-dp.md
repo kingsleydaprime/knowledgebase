@@ -4,7 +4,7 @@ id: 7b43a2db-aec8-4730-a3df-b1a709fc8b69
 
 # Module: What Makes a Problem Dynamic Programming (The Two Properties)
 
-Dynamic programming is solving a problem by solving each smaller subproblem once and reusing the stored answers.
+**A problem suits dynamic programming when the same smaller problems keep coming up inside it.**
 
 ## Before you start
 <!-- bite: 556f3165-eef3-422a-9bde-7e280fd11b7e -->

@@ -4,7 +4,7 @@ id: 59fa5e2c-8239-443c-9a8c-23af24860226
 
 # The Case for Logic
 
-Last lesson's propositions could not talk about objects; first-order logic can, and that is why logic suits knowledge.
+**First-order logic can talk about things and how they are related, which plain true-or-false sentences cannot do.**
 
 ## Before you start
 <!-- bite: 978a8f79-f22e-4bf5-b9e1-be7af88eda57 -->

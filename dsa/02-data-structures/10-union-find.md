@@ -4,7 +4,7 @@ id: f8f55879-29c4-401a-a87f-cdf2d6d339db
 
 # Module: Union-Find / Disjoint Set Union (Dynamic Connectivity)
 
-Welcome to the **Union-Find** module (also known as **Disjoint Set Union / DSU**).
+**Union-find, also known as disjoint set union (DSU), tells you whether two things are in the same group.**
 
 ---
 

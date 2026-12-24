@@ -4,7 +4,7 @@ id: 503fcc50-e4d1-4b18-9b71-cd8a56041950
 
 # Constraint Satisfaction Problems
 
-A constraint satisfaction problem gives every variable a value so that every rule is satisfied, like colouring a map.
+**A constraint satisfaction problem asks you to give every variable a value without breaking any rule.**
 
 ## Before you start
 <!-- bite: a367eba9-1fff-4f5e-aacd-6d1ba66e5bd5 -->

@@ -4,7 +4,7 @@ id: 6eefbe18-295c-4ff5-8925-0d0b2cafa796
 
 # Prolog
 
-Lesson 04 built the search in Python; Prolog is that same search as a language of facts, rules and queries.
+**In Prolog, a program is a list of facts and rules, and you run it by asking a question.**
 
 ## Before you start
 <!-- bite: f4c2a97c-a587-47fb-aa8e-0e55b2a3499b -->

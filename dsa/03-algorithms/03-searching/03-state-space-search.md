@@ -4,7 +4,7 @@ id: 5f039e41-a0ec-49b0-bb1e-1dbf3565c4e9
 
 # Module: State-Space Search (Searching a Space That Was Never Built)
 
-State-space search is finding a path through a space of states that the search builds step by step, instead of one stored in advance.
+**State-space search is finding a path through a space of states that the search builds step by step, instead of one stored in advance.**
 
 ## Before you start
 <!-- bite: e7f9a4d2-ff6c-4820-8c0d-9adac91e06fb -->

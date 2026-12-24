@@ -4,7 +4,7 @@ id: fb4c77dc-9537-40fe-9d90-60cfc60cffc0
 
 # Pattern: Modified Binary Search
 
-Modified binary search is using the idea of binary search, cutting the search area in half each step, on problems that are not a plain sorted list.
+**Modified binary search is using the idea of binary search, cutting the search area in half each step, on problems that are not a plain sorted list.**
 
 ## Before you start
 <!-- bite: d011f6d4-0657-4557-a6ab-32b2ab64cc1e -->
@@ -24,7 +24,7 @@ Modified binary search is using the idea of binary search, cutting the search ar
 ## What modified binary search is
 <!-- bite: 3a42d088-90be-46af-9e7c-1347e55066d7 -->
 
-Modified binary search keeps the halving idea of binary search but bends it to fit trickier problems. Examples include a sorted list that has been rotated, or finding the first place a condition becomes true. It is like guessing a number between 1 and 100 when someone tells you "higher" or "lower" each time.
+Modified binary search works on problems such as a sorted list that has been rotated, or finding the first place a condition becomes true. It is like guessing a number between 1 and 100 when someone tells you "higher" or "lower" each time.
 
 ---
 

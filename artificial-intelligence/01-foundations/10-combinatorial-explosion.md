@@ -4,7 +4,7 @@ id: a45b70d9-1455-4341-b990-b009c518ffed
 
 # Combinatorial Explosion
 
-Combinatorial explosion is the way the number of possibilities in a problem grows so fast, as the problem gets bigger, that checking them all becomes impossible.
+**Combinatorial explosion is when the number of possibilities in a problem grows so fast that checking them all becomes impossible.**
 
 ## Before you start
 <!-- bite: 40a55d35-7da4-434d-a2a3-bf223f21996a -->

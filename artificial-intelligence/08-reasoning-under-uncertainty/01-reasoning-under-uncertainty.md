@@ -4,7 +4,7 @@ id: ccc01a5e-099b-4866-912f-88f1ae62490b
 
 # Reasoning Under Uncertainty
 
-True or false is not enough for real evidence; probability measures belief, and Bayes' rule updates it.
+**Bayes' rule tells you how much to change your mind when new evidence arrives.**
 
 ## Before you start
 <!-- bite: 09b87ddf-7da6-4b74-a675-f48c54ae765e -->

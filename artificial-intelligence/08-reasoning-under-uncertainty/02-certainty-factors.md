@@ -4,7 +4,7 @@ id: 903202a7-5265-4f78-8c47-98c9c886457c
 
 # Certainty Factors
 
-Bayes demanded priors nobody had; MYCIN graded belief in rules directly, as certainty factors.
+**MYCIN, a medical expert system, scored its beliefs with certainty factors instead of probabilities.**
 
 ## Before you start
 <!-- bite: 6c08cb9c-9825-4716-a54c-cca7bec76cb1 -->

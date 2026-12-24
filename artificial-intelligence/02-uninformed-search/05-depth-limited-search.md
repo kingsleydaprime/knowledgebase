@@ -4,7 +4,7 @@ id: 557d7055-0338-4632-8743-8b9e64a6289b
 
 # Depth-Limited Search
 
-Depth-limited search is depth-first search with a predetermined limit: it never goes deeper than a fixed depth, which stops it from running down an infinite path.
+**Depth-limited search is depth-first search that never goes deeper than a fixed depth.**
 
 ## Before you start
 <!-- bite: 571db131-54cf-4a37-8bcc-475165a6117d -->
@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 The last lesson ended with DFS's worst habit: on an infinite branch, it goes down forever and never comes back. Depth-limited search fixes that with a simple rule.
 
-Pick a number $\ell$, the **depth limit**. DLS runs exactly like DFS, except that a node at depth $\ell$ is treated as if it has no children. The search never goes below that line. In one sentence:
+Pick a number $\ell$, the **depth limit**. DLS runs exactly like DFS, except that a node at depth $\ell$ is treated as if it has no children. That fixed line is what keeps it off an endless path.
 
 A one-sentence version for an exam: DLS is just DFS with a maximum depth. It sets a boundary to prevent an infinite path.
 

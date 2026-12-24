@@ -4,7 +4,7 @@ id: e0855fb7-9346-4a5b-bb87-c83cdd3cea53
 
 # Hill Climbing 1: Climbing to the Nearest Peak
 
-Hill climbing is a local search method that keeps one current state and repeatedly moves to the best neighbouring state, stopping when no neighbour is better.
+**Hill climbing keeps one state and keeps moving to the best neighbour, stopping when no neighbour is better.**
 
 ## Before you start
 <!-- bite: e0726768-c02a-4682-94d6-e802e591b4e3 -->

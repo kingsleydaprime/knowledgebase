@@ -4,7 +4,7 @@ id: c886559f-6339-431b-9e47-ec162f172993
 
 # Greedy Best-First Search
 
-Greedy best-first search always expands the node that appears to be closest to the goal, judged only by the heuristic: $f(n) = h(n)$.
+**Greedy best-first search always goes next to the node that looks closest to the goal.**
 
 ## Before you start
 <!-- bite: e17586d6-4772-4368-a733-7567f331f512 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What greedy best-first search is
 <!-- bite: 911b1a56-ac9c-4e90-9d4e-217628c35c20 -->
 
-It expands the node that appears to be closest to the goal, based solely on the heuristic value. Its goal is to find a solution quickly, even if it isn't the shortest path.
+Greedy best-first search judges a node only by its heuristic value. The aim is to find a solution quickly, even if it isn't the shortest path.
 
 It's called **greedy** because it grabs whatever looks best *right now*, without thinking about what it has already spent. It's the uniform-cost search loop with one change: the priority queue is ordered by $h(n)$ instead of $g(n)$.
 

@@ -4,7 +4,7 @@ id: 7a3b6d6e-54e3-4512-a8a8-db73c44da9e4
 
 # What Artificial Intelligence Is
 
-Artificial intelligence is the field of building computer systems that do things we would call intelligent if a person did them.
+**Artificial intelligence is the field of building computer systems that do things we would call intelligent if a person did them.**
 
 ## Before you start
 <!-- bite: b3a99c6d-77ce-42c1-92d8-77794a0c7724 -->

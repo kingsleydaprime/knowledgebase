@@ -4,7 +4,7 @@ id: dff49ed4-4c5c-4a0e-9481-5d167fe3bfd3
 
 # Uniform-Cost Search 1: The Cheapest Path First
 
-Uniform-cost search finds the cheapest path to a goal by always expanding the node with the lowest total cost so far.
+**Uniform-cost search finds the cheapest path to a goal by always expanding the node with the lowest total cost so far.**
 
 ## Before you start
 <!-- bite: 7b60aa9d-3b94-43a2-bde4-43dbc4b059dd -->

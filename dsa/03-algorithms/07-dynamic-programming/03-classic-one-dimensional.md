@@ -4,7 +4,7 @@ id: 4b4d92aa-21e2-4ba4-85a9-1326a3cce932
 
 # Module: Classic One-Dimensional DP (The State Is a Single Index)
 
-One-dimensional DP problems are ones where each cell of the table is named by a single index.
+**One-dimensional DP problems are ones where each cell of the table is named by a single index.**
 
 ## Before you start
 <!-- bite: 79921f97-22e1-4e66-af42-baf1da03d648 -->

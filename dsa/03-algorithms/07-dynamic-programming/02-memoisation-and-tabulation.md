@@ -4,7 +4,7 @@ id: e423d630-179b-4905-bc56-bad4dae22cc8
 
 # Module: Memoisation and Tabulation (Writing the DP)
 
-Memoisation and tabulation are the two ways to write a dynamic programming solution as code.
+**Memoisation and tabulation are the two ways to write a dynamic programming solution as code.**
 
 ## Before you start
 <!-- bite: 15fcc338-bb1f-45e0-85fe-9c57b0de7c37 -->

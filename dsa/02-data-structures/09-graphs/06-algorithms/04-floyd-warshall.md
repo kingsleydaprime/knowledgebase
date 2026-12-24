@@ -4,7 +4,7 @@ id: 6036e266-bac3-4e0f-a429-34afd8bd84d8
 
 # Module: Floyd–Warshall (Every Shortest Path, in Three Lines)
 
-Floyd–Warshall is a method for finding the shortest route between every pair of points in a graph at once.
+**Floyd–Warshall is a method for finding the shortest route between every pair of points in a graph at once.**
 
 ## Before you start
 <!-- bite: 9b6b850c-ff61-48c1-afda-a8477d268d93 -->
@@ -27,7 +27,7 @@ Floyd–Warshall is a method for finding the shortest route between every pair o
 ## What Floyd–Warshall is
 <!-- bite: edfdc76d-4c25-4f77-930e-8ae41e160fba -->
 
-Floyd–Warshall answers every shortest-route question in a graph in one go. It works by slowly allowing more points to be used as stops along the way. A table of travel times between every pair of cities, like the ones printed in old road atlases, is the kind of answer it produces.
+Floyd–Warshall works by slowly allowing more points to be used as stops along the way. A table of travel times between every pair of cities, like the ones printed in old road atlases, is the kind of answer it produces.
 
 ## 1. Why this exists: the all-pairs question
 <!-- bite: d5bc63b8-7c40-48aa-8051-1136e908e9b9 -->

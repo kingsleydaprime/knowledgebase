@@ -4,7 +4,7 @@ id: a6d87bbb-34da-4b90-af2d-c09c6b1e2273
 
 # Implementing Expert Systems
 
-Lesson 03's forward chainer, plus elicited rules and explanations, makes a plant-disease expert system.
+**An expert system can explain its answer by showing the rules it used.**
 
 ## Before you start
 <!-- bite: 5d7a0453-de3f-4038-bf06-d11068630efd -->

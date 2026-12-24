@@ -4,7 +4,7 @@ id: 1a2f13ff-4086-4d38-a3d7-e4b01a93ef44
 
 # Module: Binary Search on the Answer (When There Is No Array to Search)
 
-Binary search on the answer is binary search over the range of possible answers, not over an array.
+**Binary search on the answer is binary search over the range of possible answers, not over an array.**
 
 ## Before you start
 <!-- bite: 861b41ed-52ff-4e56-a612-221d04a7cd1a -->

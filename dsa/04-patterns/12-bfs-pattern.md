@@ -4,7 +4,7 @@ id: d6c87cdf-af9d-4d21-8b19-739106e9b996
 
 # Pattern: BFS as a Problem-Solving Pattern
 
-BFS (breadth-first search) as a pattern is solving problems by exploring everything one step away first, then everything two steps away, and so on.
+**BFS (breadth-first search) as a pattern is solving problems by exploring everything one step away first, then everything two steps away, and so on.**
 
 ## Before you start
 <!-- bite: 5f01b464-797f-43b6-8a6b-0f4202009302 -->
@@ -24,7 +24,7 @@ BFS (breadth-first search) as a pattern is solving problems by exploring everyth
 ## What the BFS pattern is
 <!-- bite: 075d4ad3-b41b-44f3-a9e0-b350ad733442 -->
 
-The BFS pattern means spreading out in rings from a starting point, nearest first. That makes it the natural way to find the shortest number of steps between two points. "People you may know" on social apps, which starts with friends of your friends, works like this.
+The BFS pattern is the natural way to find the shortest number of steps between two points. "People you may know" on social apps, which starts with friends of your friends, works like this.
 
 ---
 

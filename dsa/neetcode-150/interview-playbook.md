@@ -1,6 +1,8 @@
 # The interview playbook — how to run a problem
 
-The [[dsa/neetcode-150/index|pattern cheat-sheet]] tells you *which tool* a problem shape wants. This note is the layer above it: **how to run the whole interview**, and how to **reverse-engineer the intended approach from the clues** before you've solved anything. In a real interview, *how* you get to the answer is graded as heavily as the answer — a clean process under a hard problem beats a lucky guess.
+**A clear, spoken process beats a lucky guess in a coding interview.**
+
+The [[dsa/neetcode-150/index|pattern cheat-sheet]] tells you *which tool* a problem shape wants. This note is the layer above it: **how to run the whole interview**, and how to **reverse-engineer the intended approach from the clues** before you've solved anything.
 
 Two halves: a repeatable **process** (what to do, in order) and a set of **signals** (how to read the problem for hints).
 

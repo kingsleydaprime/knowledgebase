@@ -4,7 +4,7 @@ id: 4d201ac2-53f1-4ba3-a52f-f5a86d4d01c6
 
 # Module: Maximum Slice Problem — Kadane's Algorithm
 
-The problem: given a sequence of integers (which may include negative numbers), find the **contiguous subarray (slice)** with the largest possible sum.
+**The max slice problem asks for the unbroken stretch of a list with the biggest total.**
 
 ## Before you start
 <!-- bite: 2a1ff399-9444-4267-affc-19f82c6685a6 -->
@@ -26,9 +26,7 @@ The problem: given a sequence of integers (which may include negative numbers), 
 ## What the max slice problem is
 <!-- bite: 58f3711c-f76b-44a6-a431-8b2bbb334f30 -->
 
-The max slice problem asks for the unbroken stretch of a list with the biggest total.
-
-Welcome to the **Maximum Slice** module.
+The numbers can be negative, and that is what makes the max slice problem interesting: a longer stretch isn't always a bigger one.
 
 This is one of the most elegant problems in computer science, illustrating how a **dynamic programming insight** can slash a naïve $O(n^3)$ solution all the way down to a single-pass $O(n)$ algorithm.
 

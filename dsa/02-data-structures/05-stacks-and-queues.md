@@ -4,7 +4,7 @@ id: 817cc78c-875a-4dd5-9e37-3bea25812127
 
 # Module: Stacks and Queues (LIFO & FIFO Collections)
 
-Welcome to the **Stacks and Queues** module.
+**A stack gives back the newest item first, and a queue gives back the oldest item first.**
 
 ---
 

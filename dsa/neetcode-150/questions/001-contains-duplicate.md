@@ -1,6 +1,6 @@
 # Contains Duplicate (LeetCode 217)
 
-Welcome to the **Arrays & Hashing** series. In this module, we explore the core building blocks of array manipulation and lookup optimization.
+**A list contains a duplicate when at least one value appears in it more than once.**
 
 ---
 

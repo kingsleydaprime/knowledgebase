@@ -4,7 +4,7 @@ id: 7e9c10aa-339b-45be-8012-a721555bb7bb
 
 # Pattern: DFS as a Problem-Solving Pattern
 
-DFS (depth-first search) as a pattern is solving problems by following one path as far as it goes, then backing up to try the next.
+**DFS (depth-first search) as a pattern is solving problems by following one path as far as it goes, then backing up to try the next.**
 
 ## Before you start
 <!-- bite: ec7d0aa8-a10c-4cbd-a65c-7f08238557ab -->
@@ -24,7 +24,7 @@ DFS (depth-first search) as a pattern is solving problems by following one path 
 ## What the DFS pattern is
 <!-- bite: bbedf351-e40a-48fb-b7ac-1abe6f223ed2 -->
 
-The DFS pattern means going deep down one path before trying any other. Many problems about graphs, grids and choices are really this one idea. It is how you would find your way out of a maze by trying one corridor all the way before turning back.
+Many problems about graphs, grids and choices are really the DFS pattern. It is how you would find your way out of a maze by trying one corridor all the way before turning back.
 
 ---
 

@@ -4,7 +4,7 @@ id: 1f862f6f-2457-4435-85c3-f0ee5991d76b
 
 # Module: Divide and Conquer (Split, Solve, Combine — and the Combine Is Everything)
 
-The headline: split the problem, solve the pieces recursively, combine the answers.
+**Divide and conquer splits a problem into smaller ones, solves each of them, then combines their answers.**
 
 ## Before you start
 <!-- bite: f5b48e00-5223-4ab2-b3e6-53def5a0ef81 -->
@@ -27,9 +27,7 @@ The headline: split the problem, solve the pieces recursively, combine the answe
 ## What divide and conquer is
 <!-- bite: 321921a6-880c-4a6d-8e25-607e327a38c4 -->
 
-Divide and conquer is a way to design algorithms by splitting a problem into smaller copies of itself.
-
-The part that actually matters, and the part beginners skip: **the combine step decides the complexity, and a cheaper combine is usually where the algorithm is won.**
+The part of divide and conquer that actually matters, and the part beginners skip: **the combine step decides the complexity, and a cheaper combine is usually where the algorithm is won.**
 
 ## 1. Why this exists: the combine step is the algorithm
 <!-- bite: e9c014b8-cff2-4ab3-9b21-a00a02a20142 -->

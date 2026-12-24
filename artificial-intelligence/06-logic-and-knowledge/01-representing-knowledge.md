@@ -4,7 +4,7 @@ id: 4b4e36ba-fe93-4cc6-a5a1-eed399e9e47c
 
 # Representing Knowledge
 
-Constraint satisfaction wrote a problem as variables and constraints; representing knowledge writes what a program knows as sentences it can reason with.
+**Representing knowledge means writing what a program knows as sentences it can reason with.**
 
 ## Before you start
 <!-- bite: f42b3847-8076-4c76-8764-7ef92533c214 -->

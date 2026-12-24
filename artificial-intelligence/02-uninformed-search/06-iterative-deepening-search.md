@@ -4,7 +4,7 @@ id: 3bd4a4ea-b515-480a-9bd1-4e065c3d006f
 
 # Iterative Deepening Search
 
-Iterative deepening search runs depth-limited search with a limit of 0, then 1, then 2, and so on, increasing the limit by one each time until it finds a solution.
+**Iterative deepening search runs depth-limited search with a limit of 0, then 1, then 2, and so on until it finds a solution.**
 
 ## Before you start
 <!-- bite: 8ef31ebc-d74a-477a-97fe-c0a4f68745a1 -->
@@ -21,9 +21,9 @@ After this lesson you will be able to:
 ## What iterative deepening search is
 <!-- bite: 4d6d8507-bb2a-408a-a018-8090fe3785bf -->
 
-DLS left us with one problem: you have to guess the limit, and you usually can't. Iterative deepening removes the guess. It just tries every limit in turn, starting from 0.
+DLS left us with one problem: you have to guess the limit, and you usually can't. Iterative deepening removes the guess.
 
-Think of it as a depth-limited search that "evolves". It runs DLS with a limit; if the solution isn't found, it increases the limit by 1 and runs again; and so on. The full name is **iterative deepening depth-first search**, because each round is a depth-first search, and the depth grows with each round (each **iteration**).
+Think of it as a depth-limited search that "evolves". The full name is **iterative deepening depth-first search**, because each round is a depth-first search, and the depth grows with each round (each **iteration**).
 
 Here's why it matters: it **combines the best parts of BFS and DFS.** It finds the shallowest goal like BFS, and uses tiny memory like DFS.
 

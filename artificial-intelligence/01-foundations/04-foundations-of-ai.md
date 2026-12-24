@@ -4,7 +4,7 @@ id: 25ab4e43-35bb-4fa7-9e81-6176153090d4
 
 # Foundations of AI
 
-AI is built on ideas borrowed from six older fields, and people were dreaming of thinking machines long before there was a computer to build one on.
+**AI is built on ideas borrowed from six older fields.**
 
 ## Before you start
 <!-- bite: a29087e1-d076-4b56-b7b3-de578e82b611 -->

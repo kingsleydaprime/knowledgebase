@@ -4,7 +4,7 @@ id: 7fe1740b-a8fa-4e34-bba0-89e1fb6f321f
 
 # Planning
 
-Search asked what follows; planning asks which sequence of actions gets from start state to goal.
+**Planning means finding a list of actions that takes you from where things stand now to your goal.**
 
 ## Before you start
 <!-- bite: e9804b41-af13-4a2f-90ca-291c82c57a71 -->

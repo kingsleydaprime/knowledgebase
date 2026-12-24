@@ -4,7 +4,7 @@ id: 938440c2-4bf6-461c-b7d6-6b432308a819
 
 # A* Search 1: Cost So Far Plus Estimate to Go
 
-A\* search expands the node with the lowest $f(n) = g(n) + h(n)$: the actual cost spent to reach it plus the estimated cost from it to the goal.
+**A\* search picks its next node by adding what the path has cost so far to an estimate of what is still left.**
 
 ## Before you start
 <!-- bite: 2baa92bb-e194-4356-a291-ef5647f90bec -->
@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 Greedy search looked only ahead, at $h$, and ignored what it had paid. Uniform-cost search looked only behind, at $g$, and had no idea where the goal was. Each one is blind on one side.
 
-A\* looks both ways. It's called the "gold standard" of pathfinding: it combines the actual cost spent to reach a node with the estimated cost to the goal.
+A\* looks both ways, which is why it's called the "gold standard" of pathfinding. Its evaluation function is:
 
 $$f(n) = g(n) + h(n)$$
 

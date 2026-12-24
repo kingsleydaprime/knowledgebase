@@ -4,7 +4,7 @@ id: 599fc080-1dce-40a0-b4e7-bc9ef059fdb8
 
 # Generate and Test
 
-Generate and test is the simplest search method: generate a possible solution, test whether it really is a solution, and if not, generate another.
+**Generate and test is the simplest search method: make a guess, check it, and guess again if it's wrong.**
 
 ## Before you start
 <!-- bite: 7edfa783-75a8-4035-87fc-1a4d09423c2d -->

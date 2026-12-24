@@ -4,7 +4,7 @@ id: fffe6653-4a59-4fd2-918d-4b778b18eeeb
 
 # Simulated Annealing
 
-Simulated annealing is hill climbing that sometimes accepts a worse move, less and less often as a "temperature" cools.
+**Simulated annealing is hill climbing that sometimes accepts a worse move, less and less often as a "temperature" cools.**
 
 ## Before you start
 <!-- bite: cd8e544f-5ac0-4484-99f0-8bc7ce207be0 -->
@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 Hill climbing got stuck on the small hill at state 2, value 6. Every step from there goes down, so it stopped, even though the highest point, 11, is just a few steps further on. To get there, it would have to go *down* first.
 
-Simulated annealing does exactly that, but carefully. In one sentence: it sometimes accepts a worse move, with a probability that falls as the "temperature" cools. This helps it escape local maxima.
+Simulated annealing is willing to do that, which is how it escapes local maxima. The chance of going down depends on the temperature.
 
 Early on, it's adventurous and takes plenty of downhill steps, exploring widely. As time goes on, it gets more and more careful, until at the end it behaves just like hill climbing and settles on a peak.
 

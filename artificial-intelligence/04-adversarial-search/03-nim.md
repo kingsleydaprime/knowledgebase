@@ -4,7 +4,7 @@ id: f345a751-86d8-4513-a417-6957c2736cf8
 
 # Nim: Solving a Whole Game with Minimax
 
-Nim is a small two-player game you can solve completely with minimax, to find who wins with perfect play.
+**Nim is a small two-player game you can solve completely with minimax, to find who wins with perfect play.**
 
 ## Before you start
 <!-- bite: f70ae1b3-69e1-4f08-8763-63b90141e3bb -->

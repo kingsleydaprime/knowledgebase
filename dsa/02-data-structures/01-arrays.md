@@ -4,7 +4,7 @@ id: 8f9d4bf9-19f8-4cfb-af1f-f82882153088
 
 # Module: Arrays (Contiguous Memory & Fast Access)
 
-Welcome to the **Arrays** module.
+**An array stores its items side by side in memory, so the computer can jump straight to any of them.**
 
 ---
 

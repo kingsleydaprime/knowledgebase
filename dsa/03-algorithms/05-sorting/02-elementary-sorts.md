@@ -4,7 +4,7 @@ id: 11b79531-74ec-4930-aba2-544bb3a0b6e0
 
 # Module: Elementary Sorts
 
-Elementary sorts are the simplest ways of putting a list in order: selection sort, bubble sort and insertion sort.
+**Elementary sorts are the simplest ways of putting a list in order: selection sort, bubble sort and insertion sort.**
 
 ## Before you start
 <!-- bite: 434d27df-a416-424a-8e17-4f94283556f2 -->
@@ -26,9 +26,7 @@ Elementary sorts are the simplest ways of putting a list in order: selection sor
 ## What elementary sorts are
 <!-- bite: e5355b6e-5f52-46e3-9bba-a804d7a3bac0 -->
 
-Elementary sorts are the three simple sorts most people meet first.
-
-They are slow on big lists but easy to understand and often fine for small ones. Insertion sort is how most people sort a hand of playing cards, by sliding each new card into its right place.
+Elementary sorts are slow on big lists but easy to understand and often fine for small ones. Insertion sort is how most people sort a hand of playing cards, by sliding each new card into its right place.
 
 ## 1. Why this exists
 <!-- bite: ddf3dc74-f8bd-4cc9-a471-cd2e8e2541e3 -->

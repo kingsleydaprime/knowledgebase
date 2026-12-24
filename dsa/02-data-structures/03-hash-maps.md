@@ -4,7 +4,7 @@ id: d6553b79-ff9f-4f2f-be5c-c107d017de97
 
 # Module: Hash Maps & Hash Sets (Instant Key-Value Lookups)
 
-Welcome to the **Hash Maps** module.
+**A hash map turns a key, such as a name, into the place where its value is kept.**
 
 ---
 

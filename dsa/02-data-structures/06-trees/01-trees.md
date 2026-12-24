@@ -4,7 +4,7 @@ id: 2f6e925f-ca3a-4bf6-ae8f-631fbce165b8
 
 # Module: Trees (Hierarchy, and the Shapes It Comes In)
 
-A tree is a way of storing data where each item sits under one parent and can have items of its own underneath, like branches.
+**A tree is a way of storing data where each item sits under one parent and can have items of its own underneath, like branches.**
 
 ## Before you start
 <!-- bite: 9ea484fc-0c4e-42a4-8538-6e580f862509 -->

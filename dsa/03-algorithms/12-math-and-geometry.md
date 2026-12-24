@@ -4,7 +4,7 @@ id: bf14d9c1-885c-4e2d-a1bf-79d23c90faa7
 
 # Module: Math & Geometry (In-Place Grids & Number Tricks)
 
-Math and geometry problems are solved by working directly with numbers and grid positions, often without extra memory.
+**Math and geometry problems are solved by working directly with numbers and grid positions, often without extra memory.**
 
 ## Before you start
 <!-- bite: 3849aa9d-735d-40fb-b0a9-47cf8ecd44ff -->
@@ -26,9 +26,7 @@ Math and geometry problems are solved by working directly with numbers and grid 
 ## What math and geometry problems are
 <!-- bite: 3ab52dc0-af58-408c-9b9d-63c891843146 -->
 
-This lesson covers problems you solve with arithmetic and grid reasoning, not with a data structure.
-
-Welcome to the **Math & Geometry** module. This module covers problems where the solution hinges on **direct number manipulation or precise grid coordinate reasoning**, often in-place and with arithmetic tricks that eliminate the need for extra memory.
+Turning a picture by 90 degrees and walking round a grid in a spiral are two typical math and geometry problems. The trick is usually a bit of arithmetic on the row and column numbers, not a clever data structure.
 
 These problems test whether you understand *how computation works*, not just which data structure to reach for.
 

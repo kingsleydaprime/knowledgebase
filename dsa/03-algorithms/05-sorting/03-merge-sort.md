@@ -4,7 +4,7 @@ id: 596f3b69-4967-4cfb-b574-efbe3dc1be08
 
 # Module: Merge Sort
 
-Merge sort is a way of sorting a list by splitting it into halves, sorting each half, then merging the two sorted halves back together.
+**Merge sort is a way of sorting a list by splitting it into halves, sorting each half, then merging the two sorted halves back together.**
 
 ## Before you start
 <!-- bite: 337f0fc3-fdbf-4fc1-aa39-1be57cf66b21 -->

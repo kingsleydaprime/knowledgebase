@@ -4,7 +4,7 @@ id: e3d80aab-4cb2-4922-b566-1d14e43c1775
 
 # AI Applications of Logic Programming
 
-Last lesson ran Prolog-shaped programs in Python; this lesson spends them on grammars, databases, planners and expert systems.
+**Logic programming is used in AI for grammars, databases, planning and expert systems.**
 
 ## Before you start
 <!-- bite: 0597a765-e778-4a9d-90bf-0e92bdc39504 -->

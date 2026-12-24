@@ -4,7 +4,7 @@ id: ce621aa7-d0d8-4723-b21f-c8f7a1433d56
 
 # Puzzles as Search: Water Jugs and the Tower of Hanoi
 
-The water-jug puzzle and the Tower of Hanoi are two more puzzles you solve by writing them as a state space and searching it.
+**The water-jug puzzle and the Tower of Hanoi are both solved by writing them as states and searching through them.**
 
 ## Before you start
 <!-- bite: 84e5cff2-60a8-4fa3-a076-28ff31960a2a -->

@@ -4,7 +4,7 @@ id: 3cc17631-efda-4b7e-9668-eb851ce9cb6d
 
 # Module: Bit Manipulation (Binary Operations & Space Optimization)
 
-Every integer in a computer is stored as a sequence of binary digits (bits)—zeros and ones.
+**Every whole number in a computer is stored as a row of zeros and ones.**
 
 ## Before you start
 <!-- bite: dafbb222-41c7-4fc8-908d-e6a95b72e183 -->
@@ -28,7 +28,7 @@ Every integer in a computer is stored as a sequence of binary digits (bits)—ze
 
 Bit manipulation means working directly on the zeros and ones that make up a number.
 
-Welcome to the **Bit Manipulation** module.  Bit manipulation operates *directly* on those binary digits using special bitwise operators, bypassing the usual arithmetic layer entirely.
+It uses special bitwise operators, bypassing the usual arithmetic layer entirely.
 
 Mastering bit manipulation lets you solve problems with **$O(1)$ space** that would otherwise need hash sets or extra arrays, and unlocks powerful tricks for parity checking, power-of-two detection, and encoding subsets.
 

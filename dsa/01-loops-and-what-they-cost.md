@@ -4,7 +4,7 @@ id: 134aefda-ab9a-41aa-8b69-740ebc02ca9f
 
 # Module: Loops and What They Cost (Counting Computer Work)
 
-Welcome to the foundation of **Data Structures & Algorithms**.
+**A loop inside a loop can turn a fast program into a very slow one.**
 
 ## What loop counting is
 <!-- bite: 66ed6cb7-3d84-4323-aac4-204e035967a3 -->

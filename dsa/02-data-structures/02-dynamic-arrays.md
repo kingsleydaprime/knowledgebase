@@ -4,7 +4,7 @@ id: 06fb66a4-062b-4081-b15c-04e2d5850196
 
 # Module: Dynamic Arrays (Resizable Contiguous Storage)
 
-Welcome to the **Dynamic Arrays** module.
+**A dynamic array makes itself bigger when it runs out of room.**
 
 ---
 
@@ -26,7 +26,7 @@ Welcome to the **Dynamic Arrays** module.
 ## What a dynamic array is
 <!-- bite: 5070e640-1de3-4ff9-917d-d33795833d54 -->
 
-A dynamic array is a static [[01-arrays|array]] with a smart management layer built around it. It provides the lightning-fast $O(1)$ access speed of a static array, while automatically growing in size whenever it fills up.
+A dynamic array is a static [[01-arrays|array]] with a smart management layer built around it. It provides the lightning-fast $O(1)$ access speed of a static array, and you never have to choose its size in advance.
 
 Dynamic arrays are what high-level languages hand you by default: Python's `list`, JavaScript's `Array`, C++'s `std::vector`, and Java's `ArrayList`.
 

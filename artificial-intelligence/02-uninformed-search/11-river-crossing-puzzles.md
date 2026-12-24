@@ -4,7 +4,7 @@ id: 234c60fa-1d88-42b2-b99e-61b6b69b2119
 
 # River-Crossing Puzzles: Formulating and Solving with Search
 
-River-crossing puzzles are small problems you solve by writing them as a state space and searching it with breadth-first search.
+**River-crossing puzzles are small problems you solve by writing them as a state space and searching it with breadth-first search.**
 
 ## Before you start
 <!-- bite: 6ddd6285-c76e-4250-aba5-8d505bea48ee -->

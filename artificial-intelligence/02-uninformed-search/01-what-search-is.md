@@ -4,7 +4,7 @@ id: e2e6e53d-745a-4630-820b-468e1b65aa9e
 
 # What Search Is
 
-Search is a method computers use to examine a problem space, state by state, to find a path from the start state to a goal state.
+**Search is how a computer looks for a path from the start to the goal, one state at a time.**
 
 ## Before you start
 <!-- bite: 8f2b2a34-de68-401f-bfe1-f4fe770b2f6c -->
@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 In the last section you formulated the road trip: start in Lagos, drive along roads, stop when you're in Abuja, add up the kilometres. That told the computer *what* the problem is. It didn't tell it *how* to find the answer.
 
-Search is the *how*: the step-by-step method the computer follows to find the path. Formulation describes the puzzle; search is the plan for solving it. Put formally:
+Search is that *how*. Formulation describes the puzzle; search is the plan for solving it.
 
 A one-sentence version for an exam: search is a method that can be used by computers to examine a problem space to find a goal. It is the systematic examination of states to find a path from the start (root) state to the goal state.
 

@@ -4,7 +4,7 @@ id: dd6635a8-221d-49a4-a92e-ced2a6b74cf6
 
 # Module: Graph Representations
 
-A graph representation is the way a graph is actually stored in a computer's memory.
+**A graph representation is the way a graph is actually stored in a computer's memory.**
 
 ## Before you start
 <!-- bite: 1021c1bb-53d2-4da1-90ea-967dad9d22fa -->
@@ -26,7 +26,7 @@ A graph representation is the way a graph is actually stored in a computer's mem
 ## What a graph representation is
 <!-- bite: b72662ff-fafa-40f6-bec1-12cc69a025dd -->
 
-A representation is a concrete way to store a graph, such as a list of each vertex's neighbours or a grid of yes and no values. Different ways make different jobs fast or slow. Picking one is like choosing between a contact list and a big table of who knows whom.
+Two common graph representations are a list of each vertex's neighbours and a grid of yes and no values. Different ways make different jobs fast or slow. Picking one is like choosing between a contact list and a big table of who knows whom.
 
 ## Why this exists
 <!-- bite: 5ae2084b-08fb-423d-be87-038be2f9602d -->

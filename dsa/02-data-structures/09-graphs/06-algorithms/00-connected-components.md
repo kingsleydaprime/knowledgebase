@@ -4,7 +4,7 @@ id: fb4a14f2-e228-42c7-a647-ccabee1c283a
 
 # Module: Connected Components (How Many Separate Groups Are There?)
 
-A connected component is a group of vertices that can all reach one another.
+**A connected component is a group of vertices that can all reach one another.**
 
 ---
 

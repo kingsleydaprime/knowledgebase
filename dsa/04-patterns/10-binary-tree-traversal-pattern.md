@@ -4,7 +4,7 @@ id: 0b0cf7d0-254a-43c1-8c7c-f1c1c0c89d57
 
 # Pattern: Binary Tree Traversal
 
-The binary tree traversal pattern is solving tree problems by visiting every item in a fixed order and doing a small job at each one.
+**The binary tree traversal pattern is solving tree problems by visiting every item in a fixed order and doing a small job at each one.**
 
 ## Before you start
 <!-- bite: 887d5ab9-b375-41b9-8245-db683c458ba3 -->
@@ -24,7 +24,7 @@ The binary tree traversal pattern is solving tree problems by visiting every ite
 ## What the binary tree traversal pattern is
 <!-- bite: 9f03b7bf-3d25-45c5-ab2b-856b3feaa0a9 -->
 
-The binary tree traversal pattern is about choosing the order in which you visit a tree's nodes. Most tree questions, like finding the height or adding up the values, become easy once you pick the right order. It is the same skill as the traversals lesson, used to solve problems.
+Most tree questions, like finding the height or adding up the values, become easy once you pick the right order to visit the nodes in. It is the same skill as the traversals lesson, used to solve problems.
 
 ---
 

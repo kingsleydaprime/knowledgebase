@@ -4,7 +4,7 @@ id: 5aaf4aa1-8edc-4b8d-9515-6a7307e4779d
 
 # Module: Topological Sort (Dependency Ordering & Cycle Detection)
 
-Welcome to the **Topological Sort** module.
+**Topological sort only works when no task ends up waiting for itself.**
 
 ---
 

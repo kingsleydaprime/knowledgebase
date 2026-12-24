@@ -4,7 +4,7 @@ id: fed2a43a-10e2-4b26-ad52-ba487ee0ca87
 
 # Pattern: Matrix Traversal
 
-Matrix traversal is moving through a grid of cells, row by row or from one cell to its neighbours, to solve a problem.
+**Matrix traversal is moving through a grid of cells, row by row or from one cell to its neighbours, to solve a problem.**
 
 ## Before you start
 <!-- bite: 6fecbe87-b97a-4097-8a28-fdab4c7659c5 -->
@@ -24,7 +24,7 @@ Matrix traversal is moving through a grid of cells, row by row or from one cell 
 ## What matrix traversal is
 <!-- bite: e0dc9719-1913-4437-ba7a-852e69384fca -->
 
-Matrix traversal treats a grid as a map of cells, where each cell can step to the cells beside it. Many puzzles are grids underneath. Counting islands on a map, filling an area with colour in a paint app and moving pieces in a board game are all matrix traversal.
+Many puzzles are grids underneath. Counting islands on a map, filling an area with colour in a paint app and moving pieces in a board game are all matrix traversal.
 
 ---
 

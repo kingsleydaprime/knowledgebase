@@ -4,7 +4,7 @@ id: 058c7025-5047-4f1b-a2d0-e25c92242299
 
 # Bidirectional Search
 
-Bidirectional search runs two searches at once, one forward from the start and one backward from the goal, and stops when they meet in the middle.
+**Bidirectional search runs two searches at once, one from the start and one from the goal, until they meet in the middle.**
 
 ## Before you start
 <!-- bite: 773953aa-8a94-433f-8627-cb665e740673 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What bidirectional search is
 <!-- bite: 6db47ebd-76c9-4791-902c-0f2da992380d -->
 
-Here's the idea: instead of searching from the start all the way to the goal, one search starts at the start node and moves forward, while another starts at the goal node and moves backward, and they meet in the middle.
+Two friends at opposite ends of a long road find each other faster if both of them walk. Bidirectional search uses the same trick.
 
 It joins the two directions from lesson 1. The forward half is data-driven search, from the start. The backward half is goal-driven search, from the goal. Run them together, and each only has to cover half the distance.
 

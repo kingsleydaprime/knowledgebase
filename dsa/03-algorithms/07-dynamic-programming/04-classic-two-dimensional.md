@@ -4,7 +4,7 @@ id: f82ba550-ddf7-49f7-9f2e-94333e899107
 
 # Module: Classic Two-Dimensional DP (The State Is a Pair of Indices)
 
-Two-dimensional DP problems are ones where each cell of the table is named by a pair of indices.
+**Two-dimensional DP problems are ones where each cell of the table is named by a pair of indices.**
 
 ## Before you start
 <!-- bite: 8cfd4b0b-f4e8-43ff-a128-f594131c940c -->

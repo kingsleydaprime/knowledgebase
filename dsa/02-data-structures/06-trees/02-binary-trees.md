@@ -4,7 +4,7 @@ id: 562ce51e-f94a-4331-9dba-87b79ef261c3
 
 # Module: Binary Trees (At Most Two Children)
 
-A binary tree is a tree where each item has at most two children, called the left child and the right child.
+**A binary tree is a tree where each item has at most two children, called the left child and the right child.**
 
 ## Before you start
 <!-- bite: f2c326fd-23a0-47a0-95b5-111129e4ca97 -->
@@ -26,9 +26,9 @@ A binary tree is a tree where each item has at most two children, called the lef
 ## What a binary tree is
 <!-- bite: 7b04359a-a06e-42e1-89d8-3a4d6af20bfa -->
 
-A **binary tree** is a tree in which every node has **at most two** children. They are named the **left child** and the **right child**, and the distinction matters — swapping them gives a different tree, even with the same values present.
+In a **binary tree**, left and right matter. Swapping the two children gives a different tree, even with the same values present.
 
-That small limit makes it easy to store and search. Many of the faster structures later in the course, like binary search trees and heaps, are binary trees with extra rules.
+The limit of two makes a binary tree easy to store and search. Many of the faster structures later in the course, like binary search trees and heaps, are binary trees with extra rules.
 
 That is the whole definition. There is no rule about the values, no ordering requirement and no balance requirement. Those come later: ordering is what makes a [[03-binary-search-trees|binary search tree]], and balance is what makes it fast.
 

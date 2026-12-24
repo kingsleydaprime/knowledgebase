@@ -4,7 +4,7 @@ id: 36cc1d03-1799-476b-986f-a76ee90593a2
 
 # Ways of Knowing: Recall, Calculation and Reasoning
 
-You know things in three ways (recall, calculation and reasoning), and only reasoning really needs intelligence.
+**You know things in three ways (recall, calculation and reasoning), and only reasoning really needs intelligence.**
 
 ## Before you start
 <!-- bite: cf24f020-7e30-4609-abe0-e2d6454ef644 -->
@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 Ask a friend three questions. "What's your mother's maiden name?" She just remembers. "What's 37 times 12?" She works it out with a method she learned in primary school. "If the road to Ibadan is flooded and the bus is full, how will you get to the wedding?" Now she has to *think*: combine what she knows in a way nobody taught her for this exact case.
 
-Those are the three ways of knowing from your SSG 503 notes: **recall**, **calculation** and **reasoning**. They come up in almost every SSG 503 exam, because they explain what AI is actually trying to copy.
+Those are **recall**, **calculation** and **reasoning**, in that order. They come up in almost every SSG 503 exam, because they explain what AI is actually trying to copy.
 
 ## Think of it like this
 <!-- bite: 43752673-8e00-47f0-bc4f-eafc9861e978 -->

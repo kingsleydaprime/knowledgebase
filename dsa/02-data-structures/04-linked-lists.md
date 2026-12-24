@@ -4,7 +4,7 @@ id: 86c17f41-0a44-4cbb-bbba-981b8bb8669a
 
 # Module: Linked Lists (Pointer-Based Nodes)
 
-Welcome to the **Linked Lists** module.
+**A linked list can add or remove an item at the front without moving any of the others.**
 
 ---
 
