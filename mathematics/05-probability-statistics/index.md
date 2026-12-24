@@ -15,7 +15,7 @@ Strictly sequential. Inference needs distributions, which need probability, whic
 1. [[01-descriptive-statistics/01-descriptive-statistics|01 — Descriptive Statistics]] — mean, median, mode, grouped data, and **Anscombe's quartet**: four datasets agreeing on every statistic and looking nothing alike
 2. [[02-dispersion-and-cumulative-frequency/01-dispersion|02 — Dispersion and Cumulative Frequency]] — range, IQR, variance, ogives, outliers, and **why the variance formula divides by $n-1$**, demonstrated rather than asserted
 3. [[02-dispersion-and-cumulative-frequency/02-frequency-tables-by-hand|03 — Frequency Tables by Hand]] — grouped data, interpolated median and quartiles, skewness and kurtosis
-4. [[03-probability/01-probability|04 — Probability]] — **[Beginner → Intermediate]** — sample spaces, the rules, conditional probability, Bayes, and why a **99%-accurate test is wrong 91% of the time it fires**
+4. [[03-probability/01-probability|04 — Probability]] — sample spaces, the rules, conditional probability, Bayes, and why a **99%-accurate test is wrong 91% of the time it fires**
 5. [[03-probability/02-probability-by-hand|05 — Probability by Hand]] — counting, events as subsets, Bayes, switching networks
 6. [[04-random-variables-and-distributions/01-distributions|06 — Random Variables and Distributions]] — expectation, variance, and the five distributions worth knowing, each tied to the mechanism that produces it
 7. [[04-random-variables-and-distributions/02-random-variables-by-hand|07 — Random Variables by Hand]] — pdf, cdf, moments and percentiles worked on paper

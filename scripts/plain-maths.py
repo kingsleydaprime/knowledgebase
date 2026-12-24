@@ -24,8 +24,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 SKIP_FILES = {"BUILD-PLAN.md", "COURSE-STANDARD.md"}
 # terms that look like maths but are names: W^X (write xor execute), and
-# mechatronics tutorial sheets named T_4, T_5, T_6 in the UNILAG source
-NOT_MATHS = re.compile(r"\bW\^X\b|\bT_\d\b")
+# mechatronics tutorial sheets named T_4, T_5, T_6 in the UNILAG source, and
+# Unreal asset names (BP_Ada, M_Sky, IA_Move, BB_Goat, BT_Goat)
+NOT_MATHS = re.compile(r"\bW\^X\b|\bT_\d\b|\b(?:BP|BB|BT|IA|IMC|M)_[A-Z][a-z]{2,}\b")
 SKIP_DIRS = {".agents", "quartz", "quartz-plugins", "node_modules", ".git", "templates",
              "journals", "projects", "sources", "tools", "kanban", "scripts"}
 
