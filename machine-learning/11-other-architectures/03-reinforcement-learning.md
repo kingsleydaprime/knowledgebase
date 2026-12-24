@@ -16,6 +16,7 @@ After this lesson you will be able to:
 - name the agent, environment, state, action, reward and policy;
 - compute a discounted return;
 - make one Q-learning update by hand;
+- fill in a small table of Q-values over several tries;
 - work out the probabilities in ε-greedy exploration.
 
 ## What reinforcement learning is
@@ -112,6 +113,72 @@ Check: $0.925 + 3 \times 0.025 = 1$. The agent mostly uses what it knows, but ev
 One tall bar, three short ones that never reach zero.
 
 ![With ε = 0.1 and four actions, the best action is chosen with probability 0.925 and each other action with 0.025.](../images/rl-ex3-epsilon.svg)
+
+## Worked example 4: Ada learns the way to the buka
+<!-- bite: 2580451a-26a5-4a5f-a978-441acdebebfd -->
+
+One update is a single nudge. What do many nudges build? Ada is new in town. Her street has three stops in a row, and a buka at the far end. Reaching the buka gives a reward of 10. Every other step gives 0.
+
+She keeps one number for each stop: how good is "go right" from here? All three start at 0, because she knows nothing. Take $\gamma = 0.8$ and $\alpha = 0.5$. The trip ends at the buka, so nothing comes after it.
+
+**Trip 1.** From stops 1 and 2 she gets reward 0, and the next stop is worth 0, so nothing changes. From stop 3 she reaches the buka:
+
+$$
+Q(3) = 0 + 0.5 \times (10 - 0) = 5
+$$
+
+**Trip 2.** Stop 1 looks at stop 2, which is still 0, so it stays 0. Stop 2 now has something to look at:
+
+$$
+Q(2) = 0 + 0.5 \times (0 + 0.8 \times 5 - 0) = 2
+$$
+
+$$
+Q(3) = 5 + 0.5 \times (10 - 5) = 7.5
+$$
+
+**Trip 3.** The news reaches stop 1:
+
+$$
+Q(1) = 0 + 0.5 \times (0 + 0.8 \times 2 - 0) = 0.8
+$$
+
+$$
+Q(2) = 2 + 0.5 \times (0 + 0.8 \times 7.5 - 2) = 4
+$$
+
+$$
+Q(3) = 7.5 + 0.5 \times (10 - 7.5) = 8.75
+$$
+
+## Seeing example 4
+<!-- bite: 948ed6df-27f1-4dc5-b964-f83750da9ff9 -->
+
+Read it from top to bottom. The reward is at the end of the street, and its value moves back one stop per trip. This is how Q-learning gives credit to early steps that earned nothing themselves.
+
+![The value of going right at stops 1, 2 and 3. Start: 0, 0, 0. After trip 1: 0, 0, 5. After trip 2: 0, 2, 7.5. After trip 3: 0.8, 4, 8.75.](../images/rl-ex4-street.svg)
+
+If she keeps making the trip, the numbers settle at 6.4, 8 and 10. Each stop is worth 0.8 of the next one, because it is one step further from the food.
+
+## Worked example 5: what if Ada turns back?
+<!-- bite: c7a681ba-9e72-401e-93ea-1c7ad47dded7 -->
+
+So far she only went right. On her next trip she reaches stop 3 and explores: she goes left, back to stop 2. That action has its own Q-value, which starts at 0.
+
+**What we know:** the reward is 0, and the best value at stop 2 is 4 (going right).
+
+$$
+Q(3, \text{left}) = 0 + 0.5 \times (0 + 0.8 \times 4 - 0) = 1.6
+$$
+
+Going left is not worth 0, because she can still turn round and reach the buka from stop 2. But it is worth much less than going right, which is 8.75.
+
+## Seeing example 5
+<!-- bite: e8967dfd-8d40-4baa-a4c0-33ca3ee1ecd3 -->
+
+The policy comes straight from the table: at each stop, pick the action with the biggest Q-value.
+
+![At stop 3, going right is worth 8.75 and going left is worth 1.6, so Ada goes right.](../images/rl-ex5-left-or-right.svg)
 
 ## Where RL is used — and its catch
 <!-- bite: c0968575-1f90-4323-abc6-9ade18da3798 -->
@@ -217,6 +284,15 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+4. <!-- q: exact id="a94c1e37" answer="1" -->
+   A robot drives from A to B, then from B to its charger. Reaching the charger gives reward 8, and every other step gives 0. All Q-values start at 0, with $\gamma = 0.5$ and $\alpha = 0.5$. It makes the trip twice, updating A first and then B each time. What is the Q-value of driving forward from A after the second trip?
+
+   <details><summary>Answer</summary>
+
+   1. On trip 1, A stays 0 and B becomes $0 + 0.5 \times (8 - 0) = 4$. On trip 2, A becomes $0 + 0.5 \times (0 + 0.5 \times 4 - 0) = 1$.
+
+   </details>
+
 ## Before moving on
 <!-- bite: cbbc859d-6734-40e7-9a64-70f0d3fd7de0 -->
 
@@ -234,4 +310,4 @@ In reinforcement learning one agent learns on its own. **Next:** [[machine-learn
 
 **Level:** reference. **Covers:** from the roadmap.sh `machine-learning` roadmap. A fundamentally different learning paradigm — and the one behind the RLHF that makes LLMs usable.
 
-Three worked examples (discounted return, a Q-learning update, ε-greedy) and calculation questions were added; their numbers are asserted by `scripts/diagrams/ml_other_examples.py`.
+Five worked examples (discounted return, a Q-learning update, ε-greedy, and a street learned over several trips) and calculation questions were added; their numbers are asserted by `scripts/diagrams/ml_other_examples.py`.

@@ -253,6 +253,62 @@ def rl():
     s.save('rl-ex3-epsilon.svg', OUT)
 
 
+def rl_street():
+    """Worked examples 4 and 5: Q-learning over several trips along one street."""
+    alpha, gm, reward = 0.5, 0.8, 10
+    q = {1: 0.0, 2: 0.0, 3: 0.0}          # value of "go right" at each stop; stop 4 is the buka
+    table = []
+    for _ in range(3):
+        for st in (1, 2, 3):
+            target = reward if st == 3 else gm * q[st + 1]
+            q[st] += alpha * (target - q[st])
+        table.append([r(q[k], 4) for k in (1, 2, 3)])
+    assert table == [[0, 0, 5], [0, 2, 7.5], [0.8, 4, 8.75]]
+    left = 0 + alpha * (0 + gm * max(q[2], 0) - 0)
+    assert r(left, 4) == 1.6
+    long = dict(q)
+    for _ in range(200):
+        for st in (1, 2, 3):
+            long[st] += alpha * ((reward if st == 3 else gm * long[st + 1]) - long[st])
+    assert [r(long[k], 3) for k in (1, 2, 3)] == [6.4, 8, 10]
+    # quiz: A -> B -> charger, reward 8, gamma 0.5, alpha 0.5, two trips
+    a = b = 0.0
+    for _ in range(2):
+        a += 0.5 * (0.5 * b - a)
+        b += 0.5 * (8 - b)
+    assert (a, b) == (1, 6)
+
+    def street(s, y, vals, size=64):
+        names = ['stop 1', 'stop 2', 'stop 3', 'buka']
+        for k, nm in enumerate(names):
+            x = 100 + k * 120
+            v = vals[k] if k < 3 else None
+            fill = '#fff7ed' if k == 3 else ('#dcfce7' if v else '#f8fafc')
+            s.rect(x, y, size + 16, 40, fill, ORANGE if k == 3 else FAINT, 1.2)
+            s.text(x + 40, y + 16, nm, 10, GREY)
+            s.text(x + 40, y + 32, 'reward 10' if k == 3 else f'{v:g}', 12, ORANGE if k == 3 else INK, 'middle', 'bold')
+            if k < 3:
+                s.line(x + 84, y + 20, x + 112, y + 20, ACCENT, 1.8)
+                s.line(x + 112, y + 20, x + 106, y + 15, ACCENT, 1.8)
+                s.line(x + 112, y + 20, x + 106, y + 25, ACCENT, 1.8)
+
+    s = Svg(580, 290, 'Reinforcement example 4: the value of going right at stops 1, 2 and 3 after each trip to the buka. '
+                      'Trip 1: 0, 0, 5. Trip 2: 0, 2, 7.5. Trip 3: 0.8, 4, 8.75')
+    s.text(290, 26, 'The value of "go right" at each stop', 12, INK, 'middle', 'bold')
+    for k, vals in enumerate([[0, 0, 0]] + table):
+        y = 44 + k * 54
+        s.text(84, y + 25, 'start' if k == 0 else f'trip {k}', 12, INK, 'end', 'bold')
+        street(s, y, vals)
+    s.text(290, 276, 'Green stops know something. The news moves back one stop on every trip.', 11, GREY)
+    s.save('rl-ex4-street.svg', OUT)
+
+    s = Svg(540, 170, 'Reinforcement example 5: at stop 3, going right is worth 8.75 and going left is worth 1.6')
+    s.text(270, 28, 'At stop 3, after trying both ways', 12, INK, 'middle', 'bold')
+    hbars(s, 130, 52, [('go right', 8.75, ACCENT), ('go left', r(left, 4), GREY)], 38)
+    s.text(270, 150, 'The bigger value wins, so Ada goes right.', 11, GREY)
+    s.save('rl-ex5-left-or-right.svg', OUT)
+
+
 # ---------- Self-organising systems 2 ----------
 
 def som():
@@ -430,6 +486,7 @@ if __name__ == '__main__':
     autoencoders()
     recsys()
     rl()
+    rl_street()
     som()
     rdm1()
     rdm2()
