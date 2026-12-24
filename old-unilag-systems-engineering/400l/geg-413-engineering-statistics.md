@@ -157,10 +157,13 @@ Read the topics in order. Under each topic is every part you read, in the order 
 
 For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
 
-- [[mathematics/05-probability-statistics/geg-413-question-bank#2025/26 paper|2025/26 paper]]
-- [[mathematics/05-probability-statistics/geg-413-question-bank#2024/25 paper|2024/25 paper]]
-- [[mathematics/05-probability-statistics/geg-413-question-bank#2019/20 paper|2019/20 paper]]
-- [[mathematics/05-probability-statistics/geg-413-question-bank#Undated paper|Undated paper]]
+- [[old-unilag-systems-engineering/400l/geg-413-mock-exam-1|Mock Exam 1: the real 2025/26 paper]]
+- [[old-unilag-systems-engineering/400l/geg-413-mock-exam-2|Mock Exam 2: the real 2024/25 paper]]
+- [[old-unilag-systems-engineering/400l/geg-413-mock-exam-3|Mock Exam 3: the real 2019/20 paper]]
+- [[old-unilag-systems-engineering/400l/geg-413-mock-exam-4|Mock Exam 4: a real older paper, year not known]]
+- [[old-unilag-systems-engineering/400l/geg-413-mock-exam-5|Mock Exam 5: grouped data, multinomial, gamma, confidence intervals and joint distributions]]
+- [[old-unilag-systems-engineering/400l/geg-413-mock-exam-6|Mock Exam 6: skewness, networks, regression, tests and payoff tables]]
+- [[mathematics/05-probability-statistics/geg-413-question-bank|The GEG 413 question bank: the four past papers with short answers]]
 
 ## About this page
 

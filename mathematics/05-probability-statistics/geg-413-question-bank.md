@@ -9,6 +9,8 @@ Past questions for GEG 413 Engineering Statistics (in 2019/20 titled Advanced En
 
 **How to use this:** attempt each question closed-book, on paper, then open the Check block. If you are off, go to the linked lesson. Keep four significant figures in probabilities.
 
+**To sit a whole paper against the clock:** the four papers are also [[old-unilag-systems-engineering/400l/geg-413-mock-exam-1|Mock Exam 1]] (2025/26), [[old-unilag-systems-engineering/400l/geg-413-mock-exam-2|Mock Exam 2]] (2024/25), [[old-unilag-systems-engineering/400l/geg-413-mock-exam-3|Mock Exam 3]] (2019/20) and [[old-unilag-systems-engineering/400l/geg-413-mock-exam-4|Mock Exam 4]] (the undated paper), with full working and marks.
+
 **Paper format:** 2 to 2½ hours. Up to 2024/25: Question 1 (compulsory) and any three others. 2025/26: any five of seven.
 
 **What comes up every year:** a frequency table or pdf to summarise; a conditional-probability or Bayes question; binomial and Poisson probabilities; a lifetime pdf applied to several independent components; and one of joint distributions, transformations, estimation, hypothesis tests, regression or ANOVA.

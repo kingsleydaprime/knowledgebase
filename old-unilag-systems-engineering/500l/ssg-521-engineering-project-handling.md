@@ -135,6 +135,8 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/20-cost-estimation-2#B2. Capacity factoring (power-sizing model)|Capacity factoring]]
    - [[engineering-economics/20-cost-estimation-2#Worked example 2 continued: scaling up, then down|Worked example 2 continued: scaling up, then down]]
    - [[engineering-economics/20-cost-estimation-2#Economies of scale|Economies of scale]]
+   - [[engineering-economics/20-cost-estimation-2#Internal and external economies of scale|Internal and external economies of scale]]
+   - [[engineering-economics/20-cost-estimation-2#Telling internal from external|Telling internal from external]]
    - [[engineering-economics/20-cost-estimation-2#C. Detailed (bottom-up) estimation|C. Detailed (bottom-up) estimation]]
    - [[engineering-economics/20-cost-estimation-2#Worked example 3: building a detailed estimate bottom-up|Worked examples]] (2)
    - [[engineering-economics/20-cost-estimation-2#Adjusting old costs for inflation (cost index method)|Cost indexes]]

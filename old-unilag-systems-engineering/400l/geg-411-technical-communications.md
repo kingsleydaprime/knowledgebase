@@ -255,6 +255,8 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/36-capital-budgeting-2#The feasibility study|The feasibility study]]
    - [[engineering-economics/36-capital-budgeting-2#Objective of capital budgeting|Objective of capital budgeting]]
    - [[engineering-economics/36-capital-budgeting-2#Worked example 3: same total profit, different timing, different wealth|Worked example 3: same total profit, different timing, different wealth]]
+   - [[engineering-economics/36-capital-budgeting-2#The profitability index (PI)|The profitability index (PI)]]
+   - [[engineering-economics/36-capital-budgeting-2#Worked example 4: a cold room|Worked examples]] (3)
    - [[engineering-economics/36-capital-budgeting-2#Common weaknesses in capital budgeting|Common weaknesses in capital budgeting]]
    - [[engineering-economics/36-capital-budgeting-2#Is efficient capital allocation the most important finance function?|Is efficient capital allocation the most important finance function?]]
 

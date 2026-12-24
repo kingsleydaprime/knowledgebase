@@ -35,6 +35,8 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/04-time-value-of-money-1#The cash flow diagram|The cash flow diagram]]
    - [[engineering-economics/04-time-value-of-money-1#Start of the year or end of the year?|Start of the year or end of the year?]]
    - [[engineering-economics/04-time-value-of-money-1#Worked example 3: a two-year loan|Worked examples]] (3)
+   - [[engineering-economics/04-time-value-of-money-1#Two kinds of cash flow diagram|Two kinds of cash flow diagram]]
+   - [[engineering-economics/04-time-value-of-money-1#Worked example 6: the barber and the school|Worked example 6: the barber and the school]]
    - [[engineering-economics/05-time-value-of-money-2#What simple and compound interest are|What simple and compound interest are]]
    - [[engineering-economics/05-time-value-of-money-2#Simple interest|Simple interest]]
    - [[engineering-economics/05-time-value-of-money-2#Worked example 1: simple interest on a loan|Worked example 1: simple interest on a loan]]
@@ -198,6 +200,8 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/18-depreciation-4#Worked example 4: the oven is sold early|Worked example 4: the oven is sold early]]
    - [[engineering-economics/18-depreciation-4#When prices rise|When prices rise]]
    - [[engineering-economics/18-depreciation-4#Worked example 5: the saving that gets weaker|Worked example 5: the saving that gets weaker]]
+   - [[engineering-economics/18-depreciation-4#The accounting rate of return (ARR)|The accounting rate of return (ARR)]]
+   - [[engineering-economics/18-depreciation-4#Worked example 6: is the van worth it?|Worked examples]] (2)
 13. **[[engineering-economics/09-inflation-1|Inflation]]**
    - [[engineering-economics/09-inflation-1#What inflation is|What inflation is]]
    - [[engineering-economics/09-inflation-1#Measuring inflation|Measuring inflation]]

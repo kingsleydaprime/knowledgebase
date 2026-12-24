@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 280" width="620" height="280" role="img">
+<title>Venn diagram with A only 0.4, both 0.1, B only 0.2 and neither 0.3</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="30.0" y="20.0" width="560.0" height="240.0" fill="#f9fafb" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<circle cx="240" cy="140" r="95" fill="#2563eb" fill-opacity="0.2" stroke="#2563eb" stroke-width="2"/>
+<circle cx="375" cy="140" r="72" fill="#f59e0b" fill-opacity="0.2" stroke="#f59e0b" stroke-width="2"/>
+<text x="210.0" y="146.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.4</text>
+<text x="319.0" y="146.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.1</text>
+<text x="395.0" y="146.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.2</text>
+<text x="555.0" y="245.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0.3</text>
+<text x="170.0" y="50.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A: 0.5</text>
+<text x="440.0" y="65.0" font-size="15" fill="#b45309" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">B: 0.3</text>
+</svg>

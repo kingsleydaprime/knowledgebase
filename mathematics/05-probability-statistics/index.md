@@ -44,7 +44,7 @@ Strictly sequential. Inference needs distributions, which need probability, whic
 30. [[06-stochastic-processes/08-renewal-processes|30 — Renewal Processes]] — coming soon — events that restart a clock, and the renewal equation
 31. [[06-stochastic-processes/09-replacement-models|31 — Replacement Models]] — coming soon — when to replace equipment that wears out or fails
 
-**Practice:** [[geg-413-question-bank|GEG 413 question bank]] — four past papers with worked answers, each linked to its lesson.
+**Practice:** [[geg-413-question-bank|GEG 413 question bank]] — four past papers with worked answers, each linked to its lesson. Six timed mock exams, four of them those real papers, are on the course page, [[old-unilag-systems-engineering/400l/geg-413-engineering-statistics|GEG 413 Engineering Statistics]].
 **Practice:** [[06-stochastic-processes/ssg-411-question-bank|SSG 411 question bank]] — four past papers on Markov chains and the Poisson process, with worked answers, each linked to its lesson.
 
 ## Where the two curricula meet

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 340" width="620" height="340" role="img">
+<title>Fuel against load with the line 8.7 + 0.51x</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="80.0" y1="30.0" x2="80.0" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="80.0" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="163.3" y1="30.0" x2="163.3" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="163.3" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="246.7" y1="30.0" x2="246.7" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="246.7" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="330.0" y1="30.0" x2="330.0" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="330.0" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">30</text>
+<line x1="413.3" y1="30.0" x2="413.3" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="413.3" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<line x1="496.7" y1="30.0" x2="496.7" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="496.7" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">50</text>
+<line x1="580.0" y1="30.0" x2="580.0" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="580.0" y="286.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">60</text>
+<line x1="80.0" y1="270.0" x2="580.0" y2="270.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="274.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="80.0" y1="210.0" x2="580.0" y2="210.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="214.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="80.0" y1="150.0" x2="580.0" y2="150.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="154.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="80.0" y1="90.0" x2="580.0" y2="90.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="94.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">30</text>
+<line x1="80.0" y1="30.0" x2="580.0" y2="30.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="34.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<line x1="80.0" y1="270.0" x2="580.0" y2="270.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="80.0" y1="30.0" x2="80.0" y2="270.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="330.0" y="306.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">load (kW)</text>
+<text x="34.0" y="150.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 34.0 150.0)">litres an hour</text>
+<path d="M 163.3 187.2 L 496.7 64.8" stroke="#059669" stroke-width="3" fill="none"/>
+<line x1="163.3" y1="186.0" x2="163.3" y2="187.2" stroke="#dc2626" stroke-width="2"/>
+<circle cx="163.3" cy="186.0" r="6" fill="#2563eb" stroke="#ffffff"/>
+<line x1="246.7" y1="156.0" x2="246.7" y2="156.6" stroke="#dc2626" stroke-width="2"/>
+<circle cx="246.7" cy="156.0" r="6" fill="#2563eb" stroke="#ffffff"/>
+<line x1="330.0" y1="132.0" x2="330.0" y2="126.0" stroke="#dc2626" stroke-width="2"/>
+<circle cx="330.0" cy="132.0" r="6" fill="#2563eb" stroke="#ffffff"/>
+<line x1="413.3" y1="90.0" x2="413.3" y2="95.4" stroke="#dc2626" stroke-width="2"/>
+<circle cx="413.3" cy="90.0" r="6" fill="#2563eb" stroke="#ffffff"/>
+<line x1="496.7" y1="66.0" x2="496.7" y2="64.8" stroke="#dc2626" stroke-width="2"/>
+<circle cx="496.7" cy="66.0" r="6" fill="#2563eb" stroke="#ffffff"/>
+<text x="100.0" y="54.0" font-size="15" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">ŷ = 8.7 + 0.51x</text>
+<text x="574.0" y="256.0" font-size="12" fill="#dc2626" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">red: the errors</text>
+</svg>

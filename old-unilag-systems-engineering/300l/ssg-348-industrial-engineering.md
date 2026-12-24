@@ -54,6 +54,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/02-cost-concepts-1#Worked example 1: reading a cost equation|Worked examples]] (5)
    - [[engineering-economics/02-cost-concepts-1#Other cost classifications (from the textbook material)|Other cost classifications (from the textbook material)]]
    - [[engineering-economics/02-cost-concepts-1#Relevant, irrelevant and real cost|Relevant, irrelevant and real cost]]
+   - [[engineering-economics/02-cost-concepts-1#Explicit and implicit cost|Explicit and implicit cost]]
 8. **[[engineering-economics/04-time-value-of-money-1|The time value of money]]**
    - [[engineering-economics/04-time-value-of-money-1#What the time value of money is|What the time value of money is]]
    - [[engineering-economics/04-time-value-of-money-1#Four reasons money has time value|Four reasons money has time value]]
@@ -63,6 +64,8 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/04-time-value-of-money-1#The cash flow diagram|The cash flow diagram]]
    - [[engineering-economics/04-time-value-of-money-1#Start of the year or end of the year?|Start of the year or end of the year?]]
    - [[engineering-economics/04-time-value-of-money-1#Worked example 3: a two-year loan|Worked examples]] (3)
+   - [[engineering-economics/04-time-value-of-money-1#Two kinds of cash flow diagram|Two kinds of cash flow diagram]]
+   - [[engineering-economics/04-time-value-of-money-1#Worked example 6: the barber and the school|Worked example 6: the barber and the school]]
 9. **[[engineering-economics/06-interest-factors-1|Interest equations]]**
    - [[engineering-economics/06-interest-factors-1#What interest factors are|What interest factors are]]
    - [[engineering-economics/06-interest-factors-1#How to read a factor|How to read a factor]]

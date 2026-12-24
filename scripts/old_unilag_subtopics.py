@@ -1221,10 +1221,13 @@ PAPERS.update({
 })
 
 
-PSB = "mathematics/05-probability-statistics/geg-413-question-bank#"
+_M413 = "old-unilag-systems-engineering/400l/geg-413-mock-exam-"
 PAPERS.update({
-  "GEG 413": [("2025/26 paper", PSB + "2025/26 paper"), ("2024/25 paper", PSB + "2024/25 paper"),
-              ("2019/20 paper", PSB + "2019/20 paper"), ("Undated paper", PSB + "Undated paper")],
+  "GEG 413": [("Mock Exam 1: the real 2025/26 paper", _M413 + "1"), ("Mock Exam 2: the real 2024/25 paper", _M413 + "2"),
+              ("Mock Exam 3: the real 2019/20 paper", _M413 + "3"), ("Mock Exam 4: a real older paper, year not known", _M413 + "4"),
+              ("Mock Exam 5: grouped data, multinomial, gamma, confidence intervals and joint distributions", _M413 + "5"),
+              ("Mock Exam 6: skewness, networks, regression, tests and payoff tables", _M413 + "6"),
+              ("The GEG 413 question bank: the four past papers with short answers", "mathematics/05-probability-statistics/geg-413-question-bank")],
 })
 
 

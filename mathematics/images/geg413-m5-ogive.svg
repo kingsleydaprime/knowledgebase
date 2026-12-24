@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 350" width="620" height="350" role="img">
+<title>Ogive of cube strength, with the median read off at about 32.1</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="30.0" x2="70.0" y2="280.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="70.0" y="296.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="168.1" y1="30.0" x2="168.1" y2="280.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="168.1" y="296.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">25</text>
+<line x1="266.2" y1="30.0" x2="266.2" y2="280.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="266.2" y="296.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">30</text>
+<line x1="364.2" y1="30.0" x2="364.2" y2="280.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="364.2" y="296.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">35</text>
+<line x1="462.3" y1="30.0" x2="462.3" y2="280.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="462.3" y="296.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<line x1="560.4" y1="30.0" x2="560.4" y2="280.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="560.4" y="296.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">45</text>
+<line x1="70.0" y1="280.0" x2="580.0" y2="280.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="284.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="70.0" y1="220.5" x2="580.0" y2="220.5" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="224.5" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="70.0" y1="161.0" x2="580.0" y2="161.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="165.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="70.0" y1="101.4" x2="580.0" y2="101.4" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="105.4" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">30</text>
+<line x1="70.0" y1="41.9" x2="580.0" y2="41.9" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="45.9" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<line x1="70.0" y1="280.0" x2="580.0" y2="280.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="30.0" x2="70.0" y2="280.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="325.0" y="316.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">strength (MPa)</text>
+<text x="24.0" y="155.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 24.0 155.0)">cumulative frequency</text>
+<path d="M 70.0 280.0 L 168.1 256.2 L 266.2 196.7 L 364.2 113.3 L 462.3 65.7 L 560.4 41.9" stroke="#2563eb" stroke-width="3" fill="none"/>
+<circle cx="70.0" cy="280.0" r="5" fill="#2563eb" stroke="#ffffff"/>
+<text x="60.0" y="272.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">0</text>
+<circle cx="168.1" cy="256.2" r="5" fill="#2563eb" stroke="#ffffff"/>
+<text x="158.1" y="248.2" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">4</text>
+<circle cx="266.2" cy="196.7" r="5" fill="#2563eb" stroke="#ffffff"/>
+<text x="256.2" y="188.7" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">14</text>
+<circle cx="364.2" cy="113.3" r="5" fill="#2563eb" stroke="#ffffff"/>
+<text x="354.2" y="105.3" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">28</text>
+<circle cx="462.3" cy="65.7" r="5" fill="#2563eb" stroke="#ffffff"/>
+<text x="452.3" y="57.7" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">36</text>
+<circle cx="560.4" cy="41.9" r="5" fill="#2563eb" stroke="#ffffff"/>
+<text x="550.4" y="33.9" font-size="12" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">40</text>
+<path d="M 70.0 161.0 L 308.2 161.0 L 308.2 280.0" stroke="#dc2626" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
+<text x="314.2" y="250.2" font-size="13" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">median 32.1</text>
+</svg>
