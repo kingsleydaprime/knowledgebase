@@ -182,6 +182,13 @@ Try each one before you open the answer.
 
    </details>
 
+## Before moving on
+<!-- bite: 93c167aa-134b-4af7-a891-3050fb8d8278 -->
+
+You're ready when you can name four branches and the constraint that defines each one.
+
+**Next:** [[software-engineering/05-why-companies-change-languages|Why Companies Change Languages]]. The branches use different languages, and that lesson shows when a company should swap one for another.
+
 ## Related
 <!-- bite: d63af190-7d6b-4758-a3ee-b32e2eb20cc2 -->
 - [[software-engineering/03-the-engineering-roles|the engineering roles]] — the same field cut by product area

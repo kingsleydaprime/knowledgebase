@@ -75,6 +75,10 @@ Lessons 3, 4 and 5 are the hard part and everything after assumes them. Don't sk
 
 ### → **[[backend/frameworks/axum/index|backend/frameworks/axum/]]** — Axum, Actix Web, `tower`
 
+## Where Rust shines
+
+Rust is worth its cost when the program's own work is the slow part, when a pause hurts, or when a memory mistake is dangerous. For an ordinary backend that mostly waits for a database, it changes little. [[software-engineering/05-why-companies-change-languages|Why Companies Change Languages]] works through the numbers and four real moves.
+
 ## Rust vs Go
 
 They're often presented as competitors and mostly aren't.

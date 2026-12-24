@@ -27,6 +27,8 @@ These courses teach the language itself and its core tools. Web frameworks built
 - **TypeScript:** JavaScript with types checked before it runs — the default for serious web apps. Learn JavaScript first.
 - **Solidity:** smart contracts on Ethereum and other EVM blockchains. Learn the web3 basics first.
 
+To see why companies move programs between these languages, read [[software-engineering/05-why-companies-change-languages|Why Companies Change Languages]].
+
 If you're unsure, start with Python, and learn a second language once you're comfortable. The second one is much faster to learn than the first.
 
 ## The courses
@@ -34,20 +36,20 @@ If you're unsure, start with Python, and learn a second language once you're com
 Every course goes from beginner to advanced.
 
 1. [[languages/01-java/index|Java]]: the language, then how the Java Virtual Machine runs it, tools, working with databases, and real systems built from two internship projects.
-2. [[languages/02-go/index|Go]]: 13 notes. Go's simple type system, handling errors as ordinary values, and running many tasks at once with goroutines and channels.
-3. [[languages/03-rust/index|Rust]]: 18 notes. Ownership (Rust's rules for who owns each piece of memory, the hard part), handling errors, traits, and safe concurrency.
-4. [[languages/04-c/index|C]]: 13 notes. How C code is compiled, pointers, managing memory by hand, and the mistakes C doesn't protect you from.
-5. [[languages/05-cpp/index|C++]]: 15 notes. Automatic clean-up of resources (RAII, the central idea), smart pointers, templates, the standard library, and which parts of modern C++ to actually use.
-6. [[languages/06-python/index|Python]]: 14 notes. How Python really stores values (the source of most Python surprises), its built-in collections and their costs, generators, decorators, type hints, and why Python is slow at some things.
-7. [[languages/07-csharp/index|C#]]: 13 notes. The .NET platform, LINQ for querying data, async code, and memory. Written because C# is Unity's language.
-8. [[languages/08-swift/index|Swift]]: 12 notes. Optionals (values that might be missing), memory management, protocols, and safe concurrency. The language for iOS.
-9. [[languages/09-kotlin/index|Kotlin]]: 8 notes. What carries over from Java, safety from missing values, and coroutines. Short, because the Java course covers the shared platform.
-10. [[languages/10-dart/index|Dart]]: 6 notes. How hot reload works, safety from missing values, and how Dart runs several things at once. Written for Flutter.
-11. [[languages/11-matlab/index|MATLAB]]: 7 lessons, all coming soon. The environment, m-files, programming, plotting, toolboxes and symbolic maths, from the SSG 340 outline.
-12. [[languages/12-r/index|R]]: 4 lessons, all coming soon. The R lab for engineering statistics: basics, sampling, probability by simulation and modelling real data, from the GEG 222 outline.
-13. [[languages/13-javascript/index|JavaScript]]: 24 lessons (00–23). Values, coercion, closures, prototypes and classes — and the event loop, promises and the runtime underneath, with the caveats taught as first-class content and every example run on Node. The language of the web and of half the backends in this vault.
-14. [[languages/14-typescript/index|TypeScript]]: 17 lessons. A typed layer over JavaScript that vanishes at compile time — structural typing, narrowing, generics, conditional types — with every claim compiled and checked before it was printed. Assumes the JavaScript course.
-15. [[languages/15-solidity/index|Solidity]]: 14 lessons (00–13). Installing Foundry, then the language for the EVM: types and checked arithmetic, storage versus memory, visibility and modifiers, events, inheritance, tokens and proxies written in Solidity, gas, and fuzz and invariant testing, with a three-part MamaTill capstone. Builds on [[web3/index|web3]], whose core lessons teach the ideas without code.
+2. [[languages/02-go/index|Go]]: 17 lessons. Go's simple type system, handling errors as ordinary values, and running many tasks at once with goroutines and channels.
+3. [[languages/03-rust/index|Rust]]: 22 lessons. Ownership (Rust's rules for who owns each piece of memory, the hard part), handling errors, traits, and safe concurrency.
+4. [[languages/04-c/index|C]]: 18 lessons. How C code is compiled, pointers, managing memory by hand, and the mistakes C doesn't protect you from.
+5. [[languages/05-cpp/index|C++]]: 17 lessons. Automatic clean-up of resources (RAII, the central idea), smart pointers, templates, the standard library, and which parts of modern C++ to actually use.
+6. [[languages/06-python/index|Python]]: 23 lessons. How Python really stores values (the source of most Python surprises), its built-in collections and their costs, generators, decorators, type hints, and why Python is slow at some things.
+7. [[languages/07-csharp/index|C#]]: 17 lessons. The .NET platform, LINQ for querying data, async code, and memory. Written because C# is Unity's language.
+8. [[languages/08-swift/index|Swift]]: 16 lessons. Optionals (values that might be missing), memory management, protocols, and safe concurrency. The language for iOS.
+9. [[languages/09-kotlin/index|Kotlin]]: 9 lessons. What carries over from Java, safety from missing values, and coroutines. Short, because the Java course covers the shared platform.
+10. [[languages/10-dart/index|Dart]]: 10 lessons. How hot reload works, safety from missing values, and how Dart runs several things at once. Written for Flutter.
+11. [[languages/11-matlab/index|MATLAB]]: 11 lessons. The environment, m-files, programming, plotting, toolboxes and symbolic maths, from the SSG 340 outline.
+12. [[languages/12-r/index|R]]: 10 lessons, some still to come. The R lab for engineering statistics: basics, sampling, probability by simulation and modelling real data, from the GEG 222 outline.
+13. [[languages/13-javascript/index|JavaScript]]: 27 lessons. Values, coercion, closures, prototypes and classes — and the event loop, promises and the runtime underneath, with the caveats taught as first-class content and every example run on Node. The language of the web and of half the backends in this vault.
+14. [[languages/14-typescript/index|TypeScript]]: 21 lessons. A typed layer over JavaScript that vanishes at compile time — structural typing, narrowing, generics, conditional types — with every claim compiled and checked before it was printed. Assumes the JavaScript course.
+15. [[languages/15-solidity/index|Solidity]]: 14 lessons. Installing Foundry, then the language for the EVM: types and checked arithmetic, storage versus memory, visibility and modifiers, events, inheritance, tokens and proxies written in Solidity, gas, and fuzz and invariant testing, with a three-part MamaTill capstone. Builds on [[web3/index|web3]], whose core lessons teach the ideas without code.
 
 ## Practice
 
