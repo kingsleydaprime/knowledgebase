@@ -4,7 +4,7 @@ id: bd30329a-4556-4614-a39f-050836b5f1d7
 
 # Cutting and Editing
 
-Cutting is removing every word that doesn't add meaning, and editing is rewriting what's left so it says exactly what you want the reader to know or do.
+**Most first drafts get better when you take words out.**
 
 ## Before you start
 <!-- bite: 2181d18e-76f7-4ef8-bc1f-64fd1c618c12 -->

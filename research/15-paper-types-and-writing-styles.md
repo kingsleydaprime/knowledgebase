@@ -4,7 +4,7 @@ id: 53df4959-d002-4e27-8d1d-82d695d34e5b
 
 # Paper Types and Writing Styles
 
-A paper type is the kind of contribution a paper makes, and a writing style is the shape, tone and length a field and a venue expect for it.
+**A paper type is the kind of contribution a paper makes, and a writing style is the shape, tone and length a field and a venue expect for it.**
 
 ## Before you start
 <!-- bite: 3ee3253b-fe76-49a0-9fa6-1bbcd97747aa -->

@@ -4,7 +4,7 @@ id: 249f9236-b3ea-49f1-a08b-e67db02693cd
 
 # SIWES and Internship Reports
 
-A SIWES report is the account of your industrial training: where you worked, what you did, what you learned and what got in the way, built from the logbook you kept during the placement.
+**A SIWES report tells the story of your industrial training: where you worked, what you did and what you learned.**
 
 ## Before you start
 <!-- bite: f100f9b2-84f4-4508-8e7c-46369d34b356 -->

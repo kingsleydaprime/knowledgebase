@@ -4,7 +4,7 @@ id: 99998b5c-b2a1-4a9e-a32e-a5585607b295
 
 # Chaikin's Algorithm: Corner Cutting
 
-Chaikin's algorithm turns a sharp, jagged polygon into a smooth curve by repeatedly cutting off every corner at the quarter and three-quarter marks.
+**Chaikin's algorithm makes a smooth curve by cutting the corners off a jagged shape again and again.**
 
 ## Before you start
 <!-- bite: 380dda1b-93a6-4dca-b464-aac7475846fc -->
@@ -22,7 +22,7 @@ That formula is all this lesson needs: every new point below is the line formula
 ## What Chaikin's algorithm is
 <!-- bite: be07e96b-2113-47b6-8b21-efbddc238396 -->
 
-Chaikin's algorithm (George Chaikin, 1974) is a way of turning a chain of straight edges into a smooth curve by repeatedly cutting off every corner and throwing the old points away. One round does no curve work at all: on every edge it marks the quarter and three-quarter points, with the line formula, then joins those new points in order. Repeat, and the corners keep shrinking until the polyline looks smooth; the limit is a quadratic uniform B-spline ([[computer-graphics/23-curves-5|Curves 5]]), though nothing in this lesson needs that fact to run the rounds.
+George Chaikin published this algorithm in 1974. The shape starts as a chain of straight edges, and the old points are thrown away each time. One round does no curve work at all: on every edge it marks the quarter and three-quarter points, with the line formula, then joins those new points in order. Repeat, and the corners keep shrinking until the polyline looks smooth; the limit is a quadratic uniform B-spline ([[computer-graphics/23-curves-5|Curves 5]]), though nothing in this lesson needs that fact to run the rounds.
 
 You may see it headed "curve drawing algorithm: George Chaikin's algorithm". It cuts corners at the standard quarter and three-quarter marks.
 

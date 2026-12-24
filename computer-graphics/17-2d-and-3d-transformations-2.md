@@ -4,7 +4,7 @@ id: bd70e1e2-e039-4df7-9339-41dd98c22d6b
 
 # 2D and 3D Transformations 2: Matrices in 3D
 
-3D transformations are the 2D ones with one more coordinate: 4 × 4 matrices instead of 3 × 3.
+**3D transformations work like 2D ones, with one more coordinate.**
 
 ## Before you start
 <!-- bite: e36af743-1cf8-4926-8d2c-d8ae41aa0a29 -->
@@ -22,7 +22,7 @@ This lesson teaches each basic 3D transform the same way as Transformations 1 di
 ## What a 3D transformation is
 <!-- bite: b1bd1387-e108-4f8a-be9b-a6af97d2f719 -->
 
-A 3D transformation moves, resizes or turns an object in space, written as a 4 × 4 matrix. It is the same idea as in 2D: the extra coordinate makes translation a multiplication, so a whole chain of moves becomes one matrix. Every 3D game moves every object, every frame, this way.
+A 3D transformation moves, resizes or turns an object in space, written as a 4 × 4 matrix. The extra number $w$ makes translation a multiplication, so a whole chain of moves becomes one matrix. Every 3D game moves every object, every frame, this way.
 
 Next: an everyday picture, then the words you need.
 

@@ -4,7 +4,7 @@ id: 44a7788b-0d98-45c6-88c6-7135851dc35c
 
 # Finding a Problem and the Literature Review
 
-Finding a problem means choosing a question worth a study, and the literature review is the argument that shows nobody has answered it yet.
+**The best research questions sit in a gap that nobody has filled yet.**
 
 ## Before you start
 <!-- bite: 8d36e0f8-7df6-4124-8767-5c3e8fb85641 -->

@@ -4,7 +4,7 @@ id: c940f367-9c9d-4020-908b-e48cd31b7d46
 
 # Reading Papers
 
-Reading research papers well means reading the right parts, in the right order, for what you need, instead of every word from start to finish.
+**Reading a research paper well means reading the right parts in the right order.**
 
 ## Before you start
 <!-- bite: 6188ab4d-5013-4f11-a5b5-24ae5457b9e7 -->

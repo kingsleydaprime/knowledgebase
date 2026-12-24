@@ -5,7 +5,9 @@ kind: reference
 
 # SSG 511 Formula Sheet
 
-> **Lookup reference** for Part 1 (notes 01–24). Every key formula on one page, for revision and for checking hand work. **Matrices use column vectors** ($p' = Mp$); for row vectors ($P' = PT$, as in the SSG 511 assignment) transpose each one. The explanation of each formula lives in the linked note — this page is for after you have understood it.
+**Every key formula from the first 24 lessons fits on one page.**
+
+Use it for revision and for checking hand work. **Matrices use column vectors** ($p' = Mp$); for row vectors ($P' = PT$, as in the SSG 511 assignment) transpose each one. Each formula is explained in the lesson linked beside it.
 
 ## Display → [[computer-graphics/02-graphics-systems-and-display-hardware|note 02]]
 

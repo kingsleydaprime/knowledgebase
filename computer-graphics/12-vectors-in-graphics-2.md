@@ -4,7 +4,7 @@ id: 35b54ee3-7d93-47db-b75a-633756ad42ab
 
 # Vectors in Graphics 2: Lerp, Rays and Triangles
 
-Graphics uses the line formula $P(t) = A + t(B - A)$ to draw strokes, blend colours, aim rays and fill triangles.
+**One line formula does four jobs in graphics: drawing strokes, blending colours, aiming rays and filling triangles.**
 
 ## Before you start
 <!-- bite: 9c73bc7a-8f0f-4fe3-902c-3b3b25b977aa -->
@@ -20,7 +20,7 @@ This lesson uses the line formula without teaching it again. You need [[mathemat
 ## What this lesson is
 <!-- bite: 48d98929-d14f-42be-aba3-854beca4c754 -->
 
-Maths Vectors 2 gave you one formula, $P(t) = A + t(B - A)$, and its blend form, $(1 - t)A + tB$. Graphics uses that formula more than any other. This lesson goes through its four big jobs: drawing part of a line, blending colours, aiming rays, and filling triangles.
+Maths Vectors 2 gave you one formula, $P(t) = A + t(B - A)$, and its blend form, $(1 - t)A + tB$. Graphics uses that formula more than any other.
 
 ## Where part of the range is used
 <!-- bite: 349b10ab-36a8-4156-a190-11857cd1abb1 -->

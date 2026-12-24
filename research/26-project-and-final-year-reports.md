@@ -4,7 +4,7 @@ id: 0eb11096-02ae-4eba-a723-4391f8585daa
 
 # Project and Final-Year Reports
 
-A final-year project report is the full, chaptered account of a substantial project: why it was done, what was already known, how it was done, what was found, and what it means, written to be examined and defended.
+**A final-year project report is the full account of one big project, written to be examined and defended.**
 
 ## Before you start
 <!-- bite: faa0943b-e23e-4fe2-a577-1f57d92b1178 -->

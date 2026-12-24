@@ -4,7 +4,7 @@ id: 2b3eee8b-2e65-4ceb-ad47-8f5e204b927f
 
 # Vectors in Graphics 3: Lighting, Normals and the Camera
 
-Graphics uses the dot product to light surfaces and the cross product to find which way triangles and cameras face.
+**Graphics uses the dot product to light surfaces and the cross product to find which way triangles and cameras face.**
 
 ## Before you start
 <!-- bite: 535d1127-8b10-4e19-b7ac-5c07ef9508d5 -->
@@ -20,7 +20,7 @@ This lesson uses the dot and cross products without teaching them again. You nee
 ## What this lesson is
 <!-- bite: 17fe7097-0990-4478-a580-9930224a80ca -->
 
-Maths Vectors 3 gave you two products. The dot product says how much two vectors point the same way; the cross product finds a direction at right angles to two others. Graphics runs on both: the dot product decides how bright every surface is, and the cross product decides which way every triangle and the camera face.
+Maths Vectors 3 gave you two products. The dot product says how much two vectors point the same way; the cross product finds a direction at right angles to two others. Graphics runs on both.
 
 ## Why it matters: lighting
 <!-- bite: 892e01a0-d8c7-4c75-bd6a-4a1daafc9e10 -->

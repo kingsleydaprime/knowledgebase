@@ -4,7 +4,7 @@ id: 70d610a1-5bd5-467f-a423-21c1f715a2e4
 
 # Venues and the Publication Process
 
-A venue is where a paper is published or presented, such as a journal, a conference or a workshop, and the publication process is the path from your finished file to a paper the world can read and cite.
+**Finishing a paper and publishing it are two separate jobs.**
 
 ## Before you start
 <!-- bite: b571632f-8792-418b-95be-aa04b17bd6bc -->

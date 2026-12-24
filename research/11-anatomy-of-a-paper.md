@@ -4,7 +4,7 @@ id: b7f6d868-3d16-483f-8da4-9084e3d4caea
 
 # The Anatomy of a Paper
 
-A research paper is a short, structured argument for one contribution, laid out in standard sections so any reader knows where to find what they need.
+**Almost every research paper has the same sections in the same order.**
 
 ## Before you start
 <!-- bite: 2b35a1d6-4571-4e6c-ad8b-c089cb97d61a -->
@@ -24,7 +24,7 @@ After this lesson you will be able to:
 
 You've done the research. Now it has to reach other people, and for research that means a **paper**: usually 4 to 12 pages that argue for one contribution and give the evidence.
 
-The surprise for most new writers is that a paper isn't a report of what you did, in the order you did it. It's a **case** you make to a sceptical expert, and it uses the same sections in the same order as almost every other paper, so the reader can find what they need fast. This lesson is about those two ideas: the argument, and the sections.
+The surprise for most new writers is that a paper isn't a report of what you did, in the order you did it. It's a **case** you make to a sceptical expert, and the fixed order of its sections lets the reader find what they need fast. This lesson is about those two ideas: the argument, and the sections.
 
 ## Where we stopped
 <!-- bite: 3302d3b8-c72d-4c5d-a913-9b37a51f0dd7 -->

@@ -4,7 +4,7 @@ id: 2398a968-48d1-42eb-89ab-0bceec43eab7
 
 # Textures and Sampling
 
-Shading needs a colour per point, and real surfaces change colour across their area. A texture is an image wrapped onto a 3D surface; sampling is reading colours from it.
+**Real surfaces change colour from place to place, and textures are how graphics copies that.**
 
 ## Before you start
 <!-- bite: 719debad-2396-4ed6-a15d-f62eebdbc031 -->

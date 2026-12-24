@@ -4,7 +4,7 @@ id: c490cd6d-d712-421a-840e-47c5e69a7cb8
 
 # Line Drawing and Antialiasing 1: Slopes and the DDA Algorithm
 
-Line drawing is choosing which pixels to light up so they look like a straight line.
+**Line drawing is choosing which pixels to light up so they look like a straight line.**
 
 ## Before you start
 <!-- bite: bbde384e-3893-4547-9e76-0988ecb49731 -->
@@ -19,7 +19,7 @@ You can use `setpixel(x, y, colour)` on a grid ([[computer-graphics/02-graphics-
 ## What line drawing and antialiasing are
 <!-- bite: d2c131ee-a342-4f1b-aff2-33ac1d7ffba9 -->
 
-Line drawing is the job of choosing which pixels on the screen's grid to light up so that together they look like a straight line. Antialiasing is softening the jagged, staircase edges that this leaves, which is why lines and text on your phone look smooth instead of blocky.
+Antialiasing is softening the jagged, staircase edges that line drawing leaves, which is why lines and text on your phone look smooth instead of blocky.
 
 Turning any shape into pixels is called **rasterisation**, and a line is the simplest shape to rasterise. So everything in these six parts, and the circles and filled polygons in [[computer-graphics/09-circle-drawing|notes 09]]–[[computer-graphics/10-polygon-filling|10]], is rasterisation. [[computer-graphics/29-rasterisation|Note 29]] does the same job for the triangles that 3D games are made of.
 

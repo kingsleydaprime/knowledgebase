@@ -4,7 +4,7 @@ id: 17cf40d9-5495-4ca1-b527-76a0f363f850
 
 # Paragraphs
 
-A paragraph is a group of sentences about one idea, usually opening with a topic sentence that states that idea, so the reader can follow your thinking one step at a time.
+**A paragraph is a group of sentences about one idea.**
 
 ## Before you start
 <!-- bite: 3b71abc8-b5e1-4950-95f3-46dd4cb86b4b -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What a paragraph is
 <!-- bite: 7278b3b1-0f75-4694-826c-712bcfa6f88e -->
 
-A paragraph is a unit of thought. Each one makes one point, and the gap between paragraphs tells the reader "new point coming". A page with no breaks is tiring to read and hides its structure; a page where every sentence is its own paragraph looks like a list of unconnected thoughts.
+The gap between paragraphs tells the reader "new point coming". A page with no breaks is tiring to read and hides its structure; a page where every sentence is its own paragraph looks like a list of unconnected thoughts.
 
 A good paragraph usually opens with its point (the **topic sentence**), then supports it, then, if needed, leads to the next paragraph. Readers in a hurry read only the first sentence of each paragraph, so if your topic sentences alone tell the story, your writing works even for them.
 

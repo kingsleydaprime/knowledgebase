@@ -4,7 +4,7 @@ id: 643834d1-0ce1-4b4c-961c-3aedb666813a
 
 # Lab Reports
 
-A lab report is the write-up of one practical: what you set out to find, how you measured it, what you got, and what the results mean, written so the reader could repeat it.
+**A lab report is the write-up of one practical, clear enough for the reader to repeat it.**
 
 ## Before you start
 <!-- bite: 926544cb-21a8-41af-91ef-0e6d8c9fc873 -->

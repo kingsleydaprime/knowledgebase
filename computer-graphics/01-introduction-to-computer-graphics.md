@@ -4,7 +4,7 @@ id: d6395cf5-aa05-429b-90e7-db03d00eabfc
 
 # Introduction to Computer Graphics
 
-Computer graphics is the field of making a computer create, store, change and display pictures on a screen, using programming.
+**Computer graphics is the field of making a computer create, store, change and display pictures on a screen, using programming.**
 
 ## What computer graphics is
 <!-- bite: 43fede41-0eeb-49fe-a45c-eff7c9de36a4 -->

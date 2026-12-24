@@ -4,7 +4,7 @@ id: 3827d50b-a6e6-4f94-acdc-bffa47c84c08
 
 # Choosing Words
 
-Choosing words well means using the plainest word that says exactly what you mean, avoiding pairs that are easily confused, and picking expressions every reader will understand.
+**The plainest word that says exactly what you mean is usually the best one.**
 
 ## Before you start
 <!-- bite: e0b610d6-95e5-44e2-91a9-5450c3110248 -->

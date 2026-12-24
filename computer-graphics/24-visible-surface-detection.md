@@ -4,7 +4,7 @@ id: 703bb147-2c89-40b0-861b-9225c41838c5
 
 # Visible Surface Detection
 
-Visible surface detection works out which surfaces the viewer can actually see.
+**Visible surface detection works out which surfaces the viewer can actually see.**
 
 ## Before you start
 <!-- bite: becefebf-75dd-48fd-b7c4-9421e88fc3e7 -->
@@ -20,7 +20,7 @@ You can take a dot product ([[mathematics/04-linear-algebra/02-vectors/03-vector
 ## What visible surface detection is
 <!-- bite: d3db8553-1352-4b13-ab22-9d996ab12a51 -->
 
-Visible surface detection is working out which surfaces in a 3D scene the viewer can actually see, and which are hidden behind something else. In a game, the wall in front of you has to cover the room behind it, and this lesson shows the methods that make that happen.
+Some surfaces in a 3D scene are hidden behind others. In a game, the wall in front of you has to cover the room behind it, and this lesson shows the methods that make that happen.
 
 Next: an everyday picture, then the words you need.
 

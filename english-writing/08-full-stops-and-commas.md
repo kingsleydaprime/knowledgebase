@@ -4,7 +4,7 @@ id: 44723ffe-995a-4aa7-8100-81b32cc0c4f2
 
 # Full Stops and Commas
 
-A full stop ends a sentence; a comma marks a short pause inside one, to separate items, set off extra information, or join two sentences together with a joining word.
+**A comma in the wrong place can change what a sentence means.**
 
 ## Before you start
 <!-- bite: f1124d0d-4103-4ded-846e-3acbd3bf16f1 -->

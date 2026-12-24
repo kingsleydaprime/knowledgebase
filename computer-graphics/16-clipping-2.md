@@ -4,7 +4,7 @@ id: 4f8fe5a8-0f6b-429e-b3c8-98c33e4aabfc
 
 # Clipping 2: Cyrus–Beck and Liang–Barsky
 
-Parametric clipping finds the visible part of a line as a range of one number, $t$, in one pass.
+**Parametric clipping finds both ends of the visible part of a line in one go.**
 
 ## Before you start
 <!-- bite: eb2ce9a2-b39d-4c70-9839-9d112d2bed8c -->
@@ -20,7 +20,7 @@ You can clip a line with Cohen–Sutherland ([[computer-graphics/15-clipping-1|C
 ## What parametric clipping is
 <!-- bite: 8ab807e5-fe89-4207-b8a7-c6688cd5f80b -->
 
-Parametric clipping writes the line with a number $t$ that runs from 0 at one end to 1 at the other, and turns every window edge into a limit on $t$. The visible part is whatever range of $t$ is left once all the limits are applied. Unlike [[computer-graphics/15-clipping-1|Cohen–Sutherland]], it never cuts and re-tests: both ends are found in one pass.
+Parametric clipping writes the line with a number $t$ that runs from 0 at one end to 1 at the other, and turns every window edge into a limit on $t$. The visible part is whatever range of $t$ is left once all the limits are applied. Unlike [[computer-graphics/15-clipping-1|Cohen–Sutherland]], it never cuts and re-tests.
 
 Next: an everyday picture, then the words you need.
 

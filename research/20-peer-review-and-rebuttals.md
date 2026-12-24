@@ -4,7 +4,7 @@ id: 34ba67ec-982e-426b-a352-2389fb055789
 
 # Peer Review and Rebuttals
 
-Peer review is other experts judging a paper before it's published, and a rebuttal (or response letter) is the author's reply, answering each point the reviewers raised.
+**Before a paper is published, other experts in the field check it.**
 
 ## Before you start
 <!-- bite: fb2603cd-fda2-48a6-8102-e229c29b4d01 -->

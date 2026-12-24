@@ -4,7 +4,7 @@ id: 0c22bf76-fcde-420b-8bf0-0ba415592edb
 
 # Capitals, Numbers and Abbreviations
 
-Capitals mark the start of sentences and the names of particular people, places and things; numbers, units and abbreviations follow a few conventions that careful writers keep the same throughout a piece.
+**Careful writers treat capitals, numbers and units the same way all through a piece.**
 
 ## Before you start
 <!-- bite: 4a98f7b3-248f-4023-820f-78291fb51cef -->

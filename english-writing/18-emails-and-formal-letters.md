@@ -4,7 +4,7 @@ id: bf312d6f-53fb-410d-86ea-0f56e3f41953
 
 # Emails and Formal Letters
 
-A formal email or letter is a short piece written to someone you don't know well, or who has authority, to inform, ask or apply, in a fixed shape that makes the request easy to see and to answer.
+**A formal email or letter has a fixed shape, so the reader can quickly see what you're asking for.**
 
 ## Before you start
 <!-- bite: 86026606-3c70-40d8-9436-2e99d435e867 -->

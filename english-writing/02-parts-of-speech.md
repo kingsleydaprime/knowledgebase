@@ -4,7 +4,7 @@ id: 2c8deb1c-a5fd-4034-b0c9-d326020fb464
 
 # Parts of Speech
 
-The parts of speech are the jobs words do in a sentence: naming things, saying what happens, describing, joining and pointing.
+**The parts of speech are the names for the jobs that words do in a sentence.**
 
 ## Before you start
 <!-- bite: c7cf6839-f41d-40b7-a9b7-d7c853df825d -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What parts of speech are
 <!-- bite: 63f3937f-49f1-4066-b2ae-c69e152f50c6 -->
 
-Every word in a sentence is doing a job. Some name things (*hostel*, *Ada*), some say what happens (*carried*, *is*), some describe (*heavy*, *quickly*), some join (*and*, *because*) and some point (*the*, *this*). These jobs are called **parts of speech**.
+Some words name things (*hostel*, *Ada*), some say what happens (*carried*, *is*), some describe (*heavy*, *quickly*), some join (*and*, *because*) and some point (*the*, *this*).
 
 You don't need them to speak well. You need them to **fix** writing: "the verb doesn't agree with its subject" or "that adjective should be an adverb" only helps if you can find the verb, the subject and the adverb. So this lesson gives you the names the rest of the subject uses.
 

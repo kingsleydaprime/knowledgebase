@@ -4,7 +4,7 @@ id: 0a12d375-a69e-4c7f-83ab-2e7ace58b885
 
 # Apostrophes, Quotation Marks and Hyphens
 
-An apostrophe shows a missing letter or ownership; quotation marks surround someone's exact words; a hyphen joins words that work together as one.
+**One small mark in the wrong place can change what a word means.**
 
 ## Before you start
 <!-- bite: 4725dd8e-eb52-4c6d-a8fd-445899a8d474 -->

@@ -4,7 +4,7 @@ id: 09a2b807-ccc8-4146-9259-457acaf24f95
 
 # Technical Reports
 
-A technical report sets out findings for someone who has to make a decision, giving the answer and the recommendation first and the evidence after.
+**A technical report helps someone make a decision.**
 
 ## Before you start
 <!-- bite: effd011a-5478-43ba-ad16-0cf16d27583f -->

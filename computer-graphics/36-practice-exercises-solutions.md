@@ -5,9 +5,9 @@ kind: reference
 
 # Practice Exercises — Solutions
 
-> **[Intermediate → Advanced]** · Worked answers to [[computer-graphics/35-practice-exercises|note 35]].
+**In graphics the code is short, and the reason behind it is the hard part.**
 
-**These are explanations, not code dumps** — graphics is a domain where the code is short and the *reason* is the hard part.
+These are worked answers to [[computer-graphics/35-practice-exercises|the practice exercises]], written as explanations, not code dumps.
 
 ---
 

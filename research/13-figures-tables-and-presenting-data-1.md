@@ -4,7 +4,7 @@ id: 9baa1dac-26e9-404c-8cd3-d4203dd2b764
 
 # Figures, Tables and Presenting Data 1: Choosing a Form and Drawing It Honestly
 
-Presenting data is choosing how your results meet the reader's eye: which ones become figures, which become tables, and how to draw them so they show the truth at a glance. This part chooses the form and makes the drawing honest.
+**A good chart shows the reader the truth at a glance.**
 
 ## Before you start
 <!-- bite: 3e312859-3757-4bbf-b7cf-0193d06ab127 -->

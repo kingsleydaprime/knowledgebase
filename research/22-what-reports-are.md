@@ -4,7 +4,7 @@ id: 3f455b61-02e8-4c57-9877-e64531fce196
 
 # What Reports Are
 
-A report is a document that tells a particular reader what was done, what was found and, often, what to do next, laid out so that reader can find what they need quickly.
+**A report tells one particular reader what was done, what was found and what to do next.**
 
 ## Before you start
 <!-- bite: 22bfd12d-393f-47e9-8ee3-ec8e7031c599 -->

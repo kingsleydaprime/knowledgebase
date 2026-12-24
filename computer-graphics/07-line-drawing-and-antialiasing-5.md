@@ -4,7 +4,7 @@ id: 375629d4-8134-4c83-89e7-b53ab1fa7bdd
 
 # Line Drawing and Antialiasing 5: The Midpoint View and Drawing Shapes
 
-The midpoint algorithm is Bresenham seen another way: test the point halfway between the two candidate pixels, and see which side of the line it falls on.
+**The midpoint algorithm is Bresenham seen another way: test the point halfway between the two candidate pixels, and see which side of the line it falls on.**
 
 ## Before you start
 <!-- bite: 934f540f-3e3b-4865-acfa-67c7f77a628d -->

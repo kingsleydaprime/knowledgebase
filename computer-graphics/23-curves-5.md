@@ -4,7 +4,7 @@ id: ff6f5a4d-5f18-4557-8cd8-4b5c03c6f036
 
 # Curves 5: B-splines and Other Curve Families
 
-A B-spline is a chain of curve pieces joined smoothly, so you can have many control points and moving one only changes the curve nearby.
+**In a B-spline, moving one control point only changes the curve near it.**
 
 ## Before you start
 <!-- bite: 4679eb30-d914-4b7a-a33a-5a09159c9639 -->

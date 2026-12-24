@@ -4,7 +4,7 @@ id: b15a5174-b22e-490d-94a6-409fa1ff734d
 
 # COMSOL: Modelling Ink Jet Breakup
 
-This lesson builds a COMSOL model that predicts how an ink jet breaks into droplets.
+**An ink jet breaks into droplets, and a COMSOL model can predict how.**
 
 ## What this model is
 <!-- bite: 17c84535-8a7a-493f-b07b-c79e724ca134 -->

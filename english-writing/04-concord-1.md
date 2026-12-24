@@ -4,7 +4,7 @@ id: 87ee61f3-b07a-4488-ad2e-e8bbd54f9ea9
 
 # Concord 1
 
-Concord (subject–verb agreement) means the verb matches its subject: a singular subject takes a singular verb, and a plural subject a plural one.
+**Concord, also known as subject–verb agreement, means the verb matches its subject.**
 
 ## Before you start
 <!-- bite: 0c7871e8-6150-4575-b77c-ee978e1b9335 -->

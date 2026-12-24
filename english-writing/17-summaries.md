@@ -4,7 +4,7 @@ id: 8add5e5c-5c16-4b2a-b1b7-aaab08b569cd
 
 # Summaries
 
-A summary is a short version of a passage in your own words, keeping its main idea and key points and leaving out examples, details and repetition.
+**A summary is a short version of a passage in your own words.**
 
 ## Before you start
 <!-- bite: f3341ee0-b663-48fd-99f3-e720975a70d1 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What a summary is
 <!-- bite: dbeb6553-ac74-45b8-973a-7df2b94a6ffd -->
 
-A summary shrinks a passage to its core: the main idea and the points that support it. It drops examples, illustrations, repetition and scene-setting. And it's in **your own words**: copying the best sentences isn't summarising, it's selecting.
+A summary shrinks a passage to its core: the main idea and the points that support it. It drops examples, illustrations, repetition and scene-setting. Copying the best sentences isn't summarising, it's selecting.
 
 You'll summarise constantly: the "summary" question in English exams, literature reviews in research, abstracts and executive summaries in reports, the "so what did the meeting decide?" message to your group. It's also the best test of whether you understood something: if you can't summarise it, you didn't get it yet.
 

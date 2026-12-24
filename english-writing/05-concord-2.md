@@ -4,7 +4,7 @@ id: 85ae1066-18f1-4d32-897d-749c13ee3963
 
 # Concord 2
 
-Some subjects are hard to count: words like *each* and *neither*, groups, amounts, and phrases like "one of the students who". This lesson gives the rule for each, and covers pronouns that must agree too.
+**Some subjects look plural but count as one.**
 
 ## Before you start
 <!-- bite: d13b0477-fd9e-42d2-8a10-7c4c150e7f86 -->

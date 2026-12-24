@@ -4,7 +4,7 @@ id: df3c0f85-5e9a-48ce-81d4-a53c13127342
 
 # The Sentence
 
-A sentence is a group of words with a subject and a verb that makes a complete statement, question or command on its own.
+**A sentence says something complete that can stand on its own.**
 
 ## Before you start
 <!-- bite: b56987ac-d45c-4850-9e76-0e33305e1d13 -->

@@ -4,7 +4,7 @@ id: 2d32215d-d958-4a2d-a7c6-e3000dbb052e
 
 # Line Drawing and Antialiasing 6: Antialiasing
 
-Antialiasing is softening the jagged, staircase edges of lines and shapes drawn on a pixel grid, so they look smooth.
+**Antialiasing is softening the jagged, staircase edges of lines and shapes drawn on a pixel grid, so they look smooth.**
 
 ## Before you start
 <!-- bite: ec4d1417-46bf-4588-a4f4-1796634476cc -->

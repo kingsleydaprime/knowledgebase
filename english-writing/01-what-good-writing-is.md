@@ -4,7 +4,7 @@ id: 85df5398-4082-4219-af53-c53e4b4a603d
 
 # What Good Writing Is
 
-Good writing is writing a reader understands the first time, without having to guess what you meant.
+**Good writing is writing a reader understands the first time, without having to guess what you meant.**
 
 ## Before you start
 <!-- bite: a9d35462-a0b8-4f30-8436-3959fae42f3c -->

@@ -4,7 +4,7 @@ id: c88db868-0547-4adb-9460-2373252641e6
 
 # 2D and 3D Transformations 1: Matrices in 2D
 
-A transformation moves, resizes, turns, slants or flips a shape, written as a matrix.
+**A transformation moves, resizes, turns, slants or flips a shape.**
 
 ## Before you start
 <!-- bite: 6f698ca3-b8d0-498c-8417-faa14923f3a3 -->
@@ -21,7 +21,7 @@ This lesson teaches each basic transform the same way: the matrix, one point wor
 ## What a transformation is
 <!-- bite: c06be02c-93cc-4df9-9810-c37c08f862c2 -->
 
-A transformation is a way of moving, resizing, turning, slanting or flipping a shape, and in graphics each one is written as a matrix, a small table of numbers. Every time you pinch to zoom a photo or a game character turns around, the computer is applying transformations. This lesson does it in 2D; [[computer-graphics/17-2d-and-3d-transformations-2|Transformations 2]] adds the third dimension.
+In graphics, each transformation is written as a matrix, a small table of numbers. Every time you pinch to zoom a photo or a game character turns around, the computer is applying transformations. This lesson does it in 2D; [[computer-graphics/17-2d-and-3d-transformations-2|Transformations 2]] adds the third dimension.
 
 Remember [[computer-graphics/11-vectors-in-graphics-1|Vectors in Graphics 1]]? There, $w = 1$ marked a point and $w = 0$ marked a direction, so a move picked up a point and left a direction alone. That same extra number is about to become a whole third coordinate — and it is what lets a move be written as a matrix at all.
 

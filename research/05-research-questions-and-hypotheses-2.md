@@ -4,7 +4,7 @@ id: 81617fd7-c96b-4138-9de3-d3bc1c9ef622
 
 # Research Questions and Hypotheses 2: Variables, Falsifiable Hypotheses and a Dated Plan
 
-A research question is a precise thing you can measure your way to an answer for, and a hypothesis is the answer you predict before you look, stated so that the data could prove it wrong. This part names the variables and writes that hypothesis, dated.
+**A prediction only counts if you write it down and date it before the data comes in.**
 
 ## Before you start
 <!-- bite: 7d4fceec-a07c-4e0c-954a-70b65627c696 -->

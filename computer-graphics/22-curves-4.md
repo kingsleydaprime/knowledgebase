@@ -4,7 +4,7 @@ id: fde8507f-8697-4903-9b04-85923d54a9a9
 
 # Curves 4: de Casteljau, Splitting and Drawing with Lines
 
-de Casteljau's algorithm finds a Bézier point by repeated line steps, and the same steps split the curve so it can be drawn with lines.
+**de Casteljau's algorithm finds a point on a Bézier curve by repeating one simple line step.**
 
 ## Before you start
 <!-- bite: 5e87a314-f986-4d38-9d66-0904a266c15e -->

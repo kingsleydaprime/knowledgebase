@@ -4,7 +4,7 @@ id: ed3388fe-a08e-4faf-9b70-75b6d5a47cda
 
 # Line Drawing and Antialiasing 4: Bresenham for Steep Slopes and Every Direction
 
-A steep line is drawn the same way as a gentle one, with the roles of x and y swapped: step y by 1 and decide whether x moves.
+**A steep line is drawn the same way as a gentle one, with $x$ and $y$ swapped.**
 
 ## Before you start
 <!-- bite: 5adb00df-f806-4152-a703-699bfb88ec51 -->

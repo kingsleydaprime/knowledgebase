@@ -4,7 +4,7 @@ id: db5f44aa-0372-4ec8-a0bc-220abd74a4d2
 
 # Curves 2: The Bézier Formula and Pascal's Triangle
 
-The Bézier formula gives a curve point in one line, as a weighted mix of the control points whose weights come from Pascal's triangle.
+**The Bézier formula is a weighted mix of the control points, with weights that come from Pascal's triangle.**
 
 ## Before you start
 <!-- bite: ecabf7d3-59da-44f4-8d60-ce256a50e17c -->

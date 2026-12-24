@@ -4,7 +4,7 @@ id: adeaf9a3-adec-4dd6-82fc-0e804e95387e
 
 # Analysing and Interpreting Results 2: Saying Only What You Showed
 
-Analysing results means working out what your data really shows, separating real differences from luck, and saying exactly that much and no more. This part does the second job: saying only what you showed.
+**A difference can be real and still be too small to matter.**
 
 ## Before you start
 <!-- bite: 92d68e41-a256-40a3-98ae-4c43c8685bad -->

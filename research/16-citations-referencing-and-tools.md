@@ -4,7 +4,7 @@ id: 6d6e0a8d-0563-43a9-96a9-13947cefc87a
 
 # Citations, Referencing and Tools
 
-A citation is a short pointer in your text to a source you used, and a reference is that source's full details in the list at the end, so any reader can find it.
+**Every idea, number or sentence you borrow needs its source beside it.**
 
 ## Before you start
 <!-- bite: cd5fa5bc-c980-4f37-b834-1ca0fb3aa511 -->

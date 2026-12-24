@@ -4,7 +4,7 @@ id: 2624171f-c76c-4e6a-ae26-47942b23dede
 
 # Vectors in Graphics 1: Points, Directions and w
 
-Graphics stores almost everything as vectors, and it adds a fourth number, $w$, so the computer can tell a point from a direction.
+**Graphics stores almost everything as vectors, and it adds a fourth number, $w$, so the computer can tell a point from a direction.**
 
 ## Before you start
 <!-- bite: 6edcc4f6-bfcc-4b8d-b4ce-5f953f439853 -->

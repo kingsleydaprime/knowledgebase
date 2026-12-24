@@ -4,7 +4,7 @@ id: 2235c3b0-eaea-4420-ab8d-1ebdff8171f3
 
 # Tenses 1
 
-A tense is the form of a verb that shows when something happens (past, present or future) and how it's seen: as a simple fact, as in progress, or as finished before a point.
+**The tense of a verb tells the reader when something happens.**
 
 ## Before you start
 <!-- bite: eb32a55c-c4ec-4373-9c98-74cac2fc1998 -->

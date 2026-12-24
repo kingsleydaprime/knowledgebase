@@ -4,7 +4,7 @@ id: 68c0567c-8164-47bf-be28-ca1fb3e96e68
 
 # Your Finished Piece
 
-A finished piece is one you've edited fully, checked against its reader and purpose, had someone else read, and shared with the people it was written for.
+**A piece of writing is finished when it does its job for the reader, not when it is perfect.**
 
 ## Before you start
 <!-- bite: 87410bf2-f2bc-480c-bf3e-e62bfdf81c2b -->
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What finishing means
 <!-- bite: b00dbf22-5426-4f1e-aa8a-6eed766646eb -->
 
-A piece is never perfect, but it can be finished: it does its job for its reader, and further edits would change little. Finishing is a decision, and it needs three checks: it meets its purpose, an outside reader understands it, and it reaches the reader it was for.
+You could go on editing for ever, but after a while each edit changes very little. Finishing is a decision, and it needs three checks: it meets its purpose, an outside reader understands it, and it reaches the reader it was for.
 
 This lesson also looks back. Your error log now holds months of your own mistakes, by kind. That's more useful than any grammar book, because it tells you exactly what to check in everything you write from now on.
 

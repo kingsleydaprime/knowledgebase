@@ -4,7 +4,7 @@ id: a147a0a8-d863-49b8-92d0-bf988ba61369
 
 # Methodology and Experiment Design 2: Validity, Threats and the Pilot
 
-Methodology is the exact plan for how you'll collect your data, designed so that the result can only be explained by the thing you're testing. This part names how the study could still be wrong, and pilots it before the real collection.
+**A small trial run finds the problems in your study before they can ruin it.**
 
 ## Before you start
 <!-- bite: 884eee1f-fca3-4ea1-a3ba-8bc8878f6e51 -->

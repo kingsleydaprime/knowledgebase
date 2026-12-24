@@ -4,7 +4,7 @@ id: 9a7f0e3c-2fd3-49d2-8dd8-b4fef6b8ee75
 
 # Polygon Filling
 
-Filling a polygon means colouring every pixel inside its outline.
+**Filling a polygon means colouring every pixel inside its outline.**
 
 ## Before you start
 <!-- bite: e8e9d815-51ec-40d2-93d1-b8cff965d7c9 -->
@@ -19,7 +19,7 @@ You have drawn lines ([[computer-graphics/05-line-drawing-and-antialiasing-3|not
 ## What polygon filling is
 <!-- bite: 437d646b-f9df-49ad-8d87-7e959839bf1d -->
 
-Polygon filling is colouring in the inside of a shape once its outline is drawn. Every coloured shape in a drawing program, and every "paint bucket" click, is a fill. There are two ways to do it, and this lesson works through both.
+Every coloured shape in a drawing program, and every "paint bucket" click, is a polygon fill. There are two ways to do it, and this lesson works through both.
 
 Next: an everyday picture, then the words you need.
 

@@ -5,7 +5,7 @@ id: 3fa15e8f-2aea-4532-89b2-14ad3c3394c6
 
 # Line Drawing and Antialiasing 2: Where DDA Goes Wrong
 
-DDA draws short lines perfectly, but it drifts off long ones and spends floating-point work on every pixel.
+**DDA can draw a short line perfectly and still go wrong on a long one.**
 
 ## Before you start
 <!-- bite: 77f0aa99-7158-4649-ad7f-1c2708154253 -->

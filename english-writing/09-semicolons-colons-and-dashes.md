@@ -4,7 +4,7 @@ id: 34552cb4-af72-4b47-9ec4-436fccd341a0
 
 # Semicolons, Colons and Dashes
 
-A semicolon joins two closely linked complete sentences; a colon points ahead to an explanation or a list; a dash sets off an aside with emphasis.
+**Semicolons, colons and dashes show how two ideas are connected.**
 
 ## Before you start
 <!-- bite: ea7f9f95-bf89-4cf4-b0ba-c6ae92cc63c9 -->

@@ -4,7 +4,7 @@ id: 277de2bf-5aa6-4864-a228-42f3e3360c44
 
 # Authoring Tools
 
-An authoring tool is the program you write a document in, and using it well means letting it handle the formatting, numbering and references, so you only write.
+**A good authoring tool does the formatting, so you only have to write.**
 
 ## Before you start
 <!-- bite: efa36bd1-8f36-40b7-bdf3-22f94df04ca7 -->

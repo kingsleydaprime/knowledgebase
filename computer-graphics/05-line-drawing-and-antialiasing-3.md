@@ -4,7 +4,7 @@ id: cb357298-082e-4ce3-ad6e-9bab2d5199c6
 
 # Line Drawing and Antialiasing 3: Bresenham for Gentle Slopes
 
-Bresenham's algorithm draws a line using whole numbers only, by asking at every step which of two pixels is closer to the true line.
+**Bresenham's algorithm draws a line using whole numbers only, by asking at every step which of two pixels is closer to the true line.**
 
 ## Before you start
 <!-- bite: 7ae93a55-9d86-46e8-919c-03193b35eae2 -->

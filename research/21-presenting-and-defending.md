@@ -4,7 +4,7 @@ id: 3c92d4ca-1629-4cc1-84ae-2e36d53cd077
 
 # Presenting and Defending
 
-Presenting research is telling a live audience about your work so they understand its one big idea, and defending it is answering their hardest questions honestly.
+**Presenting means helping a live audience understand your work, and defending it means answering their hardest questions honestly.**
 
 ## Before you start
 <!-- bite: b1755cb1-9105-4adf-98c3-f38dcabae1af -->

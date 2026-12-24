@@ -4,7 +4,7 @@ id: a8af12a3-4346-4cbd-af18-9b92f24b082e
 
 # Reading for Meaning
 
-Reading for meaning is working out what a passage actually says: its main idea, how it supports it, which parts are fact and which opinion, and what it implies without saying.
+**Reading for meaning is working out what a passage actually says, and what it only hints at.**
 
 ## Before you start
 <!-- bite: a347857a-6b05-40ec-9501-2feb47a0fddd -->

@@ -4,7 +4,7 @@ id: 46c04c76-d89f-45a1-bd31-66be60606708
 
 # Scientific Writing Craft
 
-Scientific writing craft is the skill of turning a correct but hard-to-read draft into one a reader follows the first time.
+**Scientific writing craft turns a correct but hard-to-read draft into one that reads easily.**
 
 ## Before you start
 <!-- bite: b7319762-4e34-430d-a3fb-bfcdab79c2d2 -->

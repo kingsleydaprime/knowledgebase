@@ -4,7 +4,7 @@ id: 1b047209-1df7-4f02-b444-6745e7fec132
 
 # Sentence Length and Structure
 
-A clear sentence carries one main idea, puts its subject and verb early, and is short enough to read in one go.
+**A clear sentence carries one main idea and is short enough to read in one go.**
 
 ## Before you start
 <!-- bite: b1137772-7734-41ee-9ae9-3dbfe48adf0b -->

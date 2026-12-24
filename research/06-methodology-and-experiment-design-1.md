@@ -4,7 +4,7 @@ id: 9c7f2d52-eadd-43a4-8920-2d2d631d2d56
 
 # Methodology and Experiment Design 1: Changing Only What You Test
 
-Methodology is the exact plan for how you'll collect your data, designed so that the result can only be explained by the thing you're testing. This part designs the fair comparison and what it is measured against.
+**A fair comparison changes one thing and keeps everything else the same.**
 
 ## Before you start
 <!-- bite: 1e85b9cc-4655-4568-9aa8-e98c41b98bf6 -->

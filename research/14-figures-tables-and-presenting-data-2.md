@@ -4,7 +4,7 @@ id: be90a532-d6a1-492a-8207-767531a5897a
 
 # Figures, Tables and Presenting Data 2: Readable Figures, Drawn from Data
 
-A figure nobody can read, or that goes stale when a number changes, carries no argument. This part makes your figures readable by everyone and draws them from your data, so they can be redrawn in seconds.
+**A figure that nobody can read can't help your argument.**
 
 ## Before you start
 <!-- bite: d7f1365f-67f9-491b-b770-d225e6b3b43d -->

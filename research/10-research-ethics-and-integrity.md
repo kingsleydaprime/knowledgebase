@@ -4,7 +4,7 @@ id: a3537b96-3b38-4504-89ea-8ef108c7b440
 
 # Research Ethics and Integrity
 
-Research integrity means reporting exactly what you did and found, crediting everyone whose work you used, and protecting anyone your study touches.
+**Research integrity means reporting exactly what you did and found, crediting everyone whose work you used, and protecting anyone your study touches.**
 
 ## Before you start
 <!-- bite: bd963430-c57e-47ef-9d42-731d378c22e8 -->

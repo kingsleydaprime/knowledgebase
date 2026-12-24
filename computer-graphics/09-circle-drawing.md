@@ -4,7 +4,7 @@ id: b638438e-35cc-4fa8-b880-be87378ae2df
 
 # Circle Drawing
 
-A circle has to be drawn on the pixel grid with whole numbers, just like a line.
+**A circle has to be drawn on the pixel grid with whole numbers, just like a line.**
 
 ## Before you start
 <!-- bite: 40f55116-6732-497e-ade9-a693e2726f24 -->
@@ -20,7 +20,7 @@ You can trace a Bresenham line table ([[computer-graphics/05-line-drawing-and-an
 ## What circle drawing is
 <!-- bite: cb3f1606-77aa-47e1-8c83-06b1c017270d -->
 
-Circle drawing is choosing which pixels to light so that they look like a circle, using only whole numbers. Every round button in an app and every wheel in a game needs it. The next lesson, [[computer-graphics/10-polygon-filling|Polygon Filling]], colours in the inside of shapes.
+Circle drawing is choosing which pixels to light so that they look like a circle. Every round button in an app and every wheel in a game needs it. The next lesson, [[computer-graphics/10-polygon-filling|Polygon Filling]], colours in the inside of shapes.
 
 Next: an everyday picture, then the words you need.
 

@@ -4,7 +4,7 @@ id: 334cfbf8-259d-4263-aa4a-2536fd72d847
 
 # Ray Tracing and Path Tracing
 
-Lesson 25 looped over pixels instead of triangles. Ray tracing follows rays of light from the camera into the scene; path tracing follows them as they bounce.
+**Ray tracing makes realistic pictures by copying the way light travels.**
 
 ## Before you start
 <!-- bite: 8ad64726-6933-4ddf-b83f-99acfa56f4e2 -->

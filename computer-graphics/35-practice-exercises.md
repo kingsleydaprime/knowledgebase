@@ -4,7 +4,7 @@ id: 2dd72d46-cd09-4aa3-8146-80bce93c1b50
 
 # Practice Exercises
 
-These exercises turn the graphics notes into pictures you make yourself.
+**These exercises turn the graphics notes into pictures you make yourself.**
 
 ## What these exercises are
 <!-- bite: 5e0f88ff-30a6-44df-962a-529593636a1d -->

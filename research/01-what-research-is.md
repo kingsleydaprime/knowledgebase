@@ -4,7 +4,7 @@ id: d88eaf6d-6639-44b2-a264-88260dcfda88
 
 # What Research Is
 
-Research is finding out something nobody knew yet, and explaining it so carefully that other people can check it and build on it.
+**Research is finding out something nobody knew yet, and explaining it so carefully that other people can check it and build on it.**
 
 ## Before you start
 <!-- bite: 57091cff-fcf0-4e99-bae8-08949372b9c7 -->

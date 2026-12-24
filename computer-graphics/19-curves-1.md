@@ -4,7 +4,7 @@ id: be1d995d-6d6f-43ca-8926-a000e64d5d64
 
 # Curves 1: Bézier Curves from Straight Lines
 
-A Bézier curve is a smooth curve defined by a few control points, traced out by a number $t$ running from 0 to 1.
+**A Bézier curve is a smooth curve shaped by a few control points.**
 
 ## Before you start
 <!-- bite: 9607999c-6cce-454e-be29-d67fe64a98de -->
@@ -19,7 +19,7 @@ You can use the line formula $P(t) = A + t(B - A) = (1 - t)A + tB$ and say what 
 ## What Bézier curves are
 <!-- bite: b0591f52-77ae-44c9-b818-f71dc2a07371 -->
 
-Bézier curves are a way of describing smooth curves with a few guide points that you can drag to change the shape. The pen tool in design apps like Figma, Illustrator and Photoshop uses them, and so do the outlines of the letters in every font on your phone, SVG paths, logos, and the "ease-in, ease-out" timing of animations.
+You change a Bézier curve by dragging its control points. The pen tool in design apps like Figma, Illustrator and Photoshop uses these curves, and so do the outlines of the letters in every font on your phone, SVG paths, logos, and the "ease-in, ease-out" timing of animations.
 
 You already know the 2-point version. $P(t) = (1 - t)A + tB$ is a Bézier curve with 2 points, which is just a straight line. **Add more points and the curve bends.** This lesson shows how, using nothing but the line formula you already have.
 

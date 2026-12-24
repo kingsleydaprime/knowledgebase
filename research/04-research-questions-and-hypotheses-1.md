@@ -4,7 +4,7 @@ id: ee065a7a-e5ea-4c16-b04d-7dfec371413b
 
 # Research Questions and Hypotheses 1: Turning Fuzzy Words into Measurements
 
-A research question is a precise thing you can measure your way to an answer for, and a hypothesis is the answer you predict before you look, stated so that the data could prove it wrong. This part turns fuzzy words into measurements.
+**Fuzzy words like "good" and "accurate" have to become measurements before a study can start.**
 
 ## Before you start
 <!-- bite: 39eb8dbf-3272-491e-b881-57ae3a9af050 -->

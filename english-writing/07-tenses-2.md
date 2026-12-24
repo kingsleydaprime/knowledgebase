@@ -4,7 +4,7 @@ id: 730d27c9-018a-4620-a643-058e2b3600f5
 
 # Tenses 2
 
-Tenses work together across a whole piece: you choose a main time for the writing, keep to it, and change tense only when the time really changes.
+**Tenses work together across a whole piece of writing.**
 
 ## Before you start
 <!-- bite: c96e3787-8089-4e56-9182-dd9b7c822e26 -->

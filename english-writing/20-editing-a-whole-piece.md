@@ -4,7 +4,7 @@ id: b10af9f6-57c3-4b35-a21e-edf98c6dbb6d
 
 # Editing a Whole Piece
 
-Editing a whole piece means going through it several times, each time looking for one kind of problem, from the biggest (structure) down to the smallest (a missing comma).
+**Editing works best in several passes, each looking for one kind of problem.**
 
 ## Before you start
 <!-- bite: a80dea6d-f4e5-458c-91a8-eaff80c73045 -->
@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 Each lesson so far fixed one kind of problem. Real editing has to catch them all, and the order matters. If you polish every comma first and then decide to cut a paragraph, the polishing was wasted. If you fix structure last, you may move sentences that no longer connect.
 
-So editors work **from big to small**: structure first, then paragraphs, then sentences, then words, then grammar, then punctuation, then a final proofread. Each pass looks for one thing only, which is how you notice it.
+So editors work **from big to small**: structure first, then paragraphs, then sentences, then words, then grammar, then punctuation, then a final proofread.
 
 ## Where we stopped
 <!-- bite: 619007a4-7599-4ef4-9610-b217159196ee -->

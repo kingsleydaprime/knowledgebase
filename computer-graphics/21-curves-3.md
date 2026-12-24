@@ -4,7 +4,7 @@ id: f0600014-2441-4f41-a01c-52c1f6fa9f74
 
 # Curves 3: The Cubic Bézier: Velocity and End Conditions
 
-The cubic Bézier is the 4-point curve, and when $t$ is time its derivative is the velocity of whatever moves along it.
+**The cubic Bézier is the 4-point curve, and when $t$ is time its derivative is the velocity of whatever moves along it.**
 
 ## Before you start
 <!-- bite: 43d15198-7137-40fd-a004-2f2255904a44 -->

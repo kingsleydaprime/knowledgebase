@@ -4,7 +4,7 @@ id: 7b5ea37c-d0b2-457a-92c7-195e30f8808e
 
 # Graphics Systems and Display Hardware
 
-Before we draw anything, we need to know what we’re drawing on.
+**Before we draw anything, we need to know what we’re drawing on.**
 
 ## What display hardware is
 <!-- bite: 74cc2562-c350-4338-9e6c-7400118c21e8 -->
