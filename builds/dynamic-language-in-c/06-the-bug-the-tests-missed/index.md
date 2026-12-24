@@ -514,4 +514,4 @@ You're ready when you can say the rule about `protect` from memory, and explain 
 ## About this lesson
 <!-- bite: 0474e270-6ab1-460e-b23f-c046a641b72e -->
 
-**Level:** Advanced. Part 6 of 6 on writing a language in C. **Checked:** all the code ran with GCC 16.2 on Linux, and the output is what it printed. Times, memory and stack sizes were measured on one laptop on 2026-12-24, so yours will differ.
+**Level:** Advanced. Part 6 of 6 on writing a language in C. **Checked:** all the code ran with GCC 16.2 on Linux, and the output is what it printed. The finished version was also clean under AddressSanitizer and Valgrind. Times, memory and stack sizes were measured on one laptop on 2026-12-24, so yours will differ.
