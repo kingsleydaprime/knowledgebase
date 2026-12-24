@@ -47,7 +47,7 @@ No! Before the borehole, each family bought water every day. Now they don't. Add
 2. **Disbenefit**: This is a bad effect of the project on the people, such as noise or lost farmland.
 3. **Incremental BCR**: This is the extra benefit divided by the extra cost, when you move to the bigger project.
 4. **Payback period**: This is how long a project takes to give back its first cost.
-5. **Return on investment (ROI)**: This is also called the accounting rate of return. It is the yearly profit as a percentage of the money invested.
+5. **Return on investment (ROI)**: This is also called the accounting rate of return (ARR). It is the yearly profit as a percentage of the money invested.
 6. **Payout time**: This is a payback that also counts the start-up cost.
 
 ## Benefit, disbenefit or cost?
@@ -278,6 +278,8 @@ $$ROI = \frac{\text{yearly profit}}{\text{fixed capital}} \times 100$$
 The second is a payback that remembers the **start-up cost**, which is what you spend to get going, such as training and test runs:
 
 $$\text{Payout time} = \frac{\text{fixed capital} + \text{start-up cost}}{\text{yearly cash flow}}$$
+
+Many exam questions want the ARR after depreciation and tax. [[engineering-economics/18-depreciation-4|Depreciation 4]] does that one, once you have met both.
 
 Both forget that money today is worth more than money later. Use them for a quick look, not for the final decision.
 
@@ -535,6 +537,7 @@ You can judge a road by its benefit-cost ratio, find how long a machine takes to
 ## Related
 <!-- bite: 52dd4a4a-2d2c-442f-a3eb-fe295e3f0180 -->
 
+- [[engineering-economics/36-capital-budgeting-2|Capital Budgeting 2]]: the profitability index, which is the same idea as the BCR for a business.
 - [[engineering-economics/35-capital-budgeting-1|Capital Budgeting 1]]: why the benefits of big public projects are hard to measure.
 - [[engineering-economics/index|Engineering Economics]]: all the lessons in order.
 

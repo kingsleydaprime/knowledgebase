@@ -28,12 +28,12 @@ If you're revising for the GEG 501 exam, the [[engineering-economics/geg-501-que
 ### Part 1: The basics
 
 1. [[engineering-economics/01-introduction-to-engineering-economics|01 — Introduction to Engineering Economics]]: what it is, what it covers, and the seven steps of a decision.
-2. [[engineering-economics/02-cost-concepts-1|02 — Cost Concepts 1: The Types of Cost]]: fixed, variable, sunk, opportunity and the other kinds of cost.
+2. [[engineering-economics/02-cost-concepts-1|02 — Cost Concepts 1: The Types of Cost]]: fixed, variable, sunk, opportunity, explicit and implicit, and the other kinds of cost.
 3. [[engineering-economics/03-cost-concepts-2|03 — Cost Concepts 2: Average Cost, Marginal Cost and the Cost Sheet]]: cost per unit, the cost of one more unit, and building up a total.
 
 ### Part 2: The time value of money
 
-4. [[engineering-economics/04-time-value-of-money-1|04 — Time Value of Money 1: Why Money Has Time Value]]: why a naira today beats a naira next year, and drawing cash flows.
+4. [[engineering-economics/04-time-value-of-money-1|04 — Time Value of Money 1: Why Money Has Time Value]]: why a naira today beats a naira next year, and drawing the two kinds of cash flow diagram.
 5. [[engineering-economics/05-time-value-of-money-2|05 — Time Value of Money 2: Simple Interest, Compound Interest and Equivalence]]: how money grows, and when two sums are worth the same.
 6. [[engineering-economics/06-interest-factors-1|06 — Interest Factors 1: The Six Factors]]: six ready-made numbers that move money through time in one step.
 7. [[engineering-economics/07-interest-factors-2|07 — Interest Factors 2: Gradient Series and Using the Factors]]: costs that rise by the same amount every year.
@@ -54,13 +54,13 @@ If you're revising for the GEG 501 exam, the [[engineering-economics/geg-501-que
 15. [[engineering-economics/15-depreciation-1|15 — Depreciation 1: What It Is, Why We Depreciate, and Depletion]]: spreading an asset's cost over its life, why it matters, and what happens to a quarry.
 16. [[engineering-economics/16-depreciation-2|16 — Depreciation 2: Straight Line and Declining Balance]]: the same amount every year, or most in the early years, and where to stop.
 17. [[engineering-economics/17-depreciation-3|17 — Depreciation 3: Sum-of-the-Years Digits, Units of Production and Others]]: two more methods, and all of them compared on one asset.
-18. [[engineering-economics/18-depreciation-4|18 — Depreciation 4: Depreciation, Tax and Cash Flow]]: how depreciation lowers tax and raises cash flow.
+18. [[engineering-economics/18-depreciation-4|18 — Depreciation 4: Depreciation, Tax and Cash Flow]]: how depreciation lowers tax and raises cash flow, and the accounting rate of return.
 
 ### Part 5: Cost estimation
 
 19. [[engineering-economics/19-cost-estimation-1|19 — Cost Estimation 1: Estimating From Experience and Past Costs]]: what cost estimation is for, and estimating from experts, similar projects and past years.
 - [[engineering-economics/checkpoint-2|Checkpoint 2: Comparing Alternatives, Depreciation and Estimation]]: a 1-hour test on lessons 01–19.
-20. [[engineering-economics/20-cost-estimation-2|20 — Cost Estimation 2: Parametric, Capacity and Detailed Estimates]]: estimating from formulas, from plant size, and part by part.
+20. [[engineering-economics/20-cost-estimation-2|20 — Cost Estimation 2: Parametric, Capacity and Detailed Estimates]]: estimating from formulas, from plant size, and part by part, with internal and external economies of scale.
 21. [[engineering-economics/21-cost-estimation-3|21 — Cost Estimation 3: The Learning Curve, Errors and Best Practices]]: why costs fall with practice, and why estimates go wrong.
 
 ### Part 6: Risk and uncertainty
@@ -89,7 +89,7 @@ If you're revising for the GEG 501 exam, the [[engineering-economics/geg-501-que
 ### Part 9: Capital budgeting and projects
 
 35. [[engineering-economics/35-capital-budgeting-1|35 — Capital Budgeting 1: Why It Matters and Its Six Phases]]: how firms decide to spend big money, from idea to review.
-36. [[engineering-economics/36-capital-budgeting-2|36 — Capital Budgeting 2: Project Analysis and Its Objective]]: the five sides of a project study, and what the decision is trying to achieve.
+36. [[engineering-economics/36-capital-budgeting-2|36 — Capital Budgeting 2: Project Analysis and Its Objective]]: the five sides of a project study, what the decision is trying to achieve, and the profitability index.
 37. [[engineering-economics/37-projects-1|37 — Projects 1: Projects, the Project Cycle and Planning]]: what a project is, its life from idea to review, and planning it.
 38. [[engineering-economics/38-projects-2|38 — Projects 2: Tools, Roles, Charters and Contracts]]: the charts, people and documents that keep a project on track.
 

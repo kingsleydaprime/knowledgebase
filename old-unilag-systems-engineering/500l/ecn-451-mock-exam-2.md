@@ -318,7 +318,7 @@ ARR &\approx 18.06\%
 
 Some books divide by the first cost instead. That gives 21,667 ÷ 200,000 = 10.83%. Both are used, so write down which one you chose.
 
-**Revise:** [[engineering-economics/17-depreciation-3|17 — Depreciation 3]], [[engineering-economics/18-depreciation-4|18 — Depreciation 4]], and return on investment in [[engineering-economics/14-comparing-alternatives-4|14 — Comparing Alternatives 4]].
+**Revise:** the accounting rate of return in [[engineering-economics/18-depreciation-4|18 — Depreciation 4]], and sum-of-the-years digits in [[engineering-economics/17-depreciation-3|17 — Depreciation 3]].
 
 </details>
 
@@ -408,7 +408,7 @@ With relevant example, differentiate between explicit cost and implicit costs. (
 | Accounting profit | taken off | left out |
 | Economic profit | taken off | taken off |
 
-**Revise:** [[engineering-economics/02-cost-concepts-1|02 — Cost Concepts 1]].
+**Revise:** explicit and implicit cost in [[engineering-economics/02-cost-concepts-1|02 — Cost Concepts 1]].
 
 </details>
 
@@ -532,7 +532,7 @@ Economies of scale means that the cost of each unit falls as more is produced.
 
 **External economies come from the whole industry or area growing (1 mark).** Every firm there gains, even one that stays small. **Example (1 mark):** many computer sellers gather in Ikeja's Computer Village. Suppliers, repairers and trained workers come to them, so each shop's costs fall.
 
-**Revise:** [[engineering-economics/20-cost-estimation-2|20 — Cost Estimation 2]].
+**Revise:** internal and external economies of scale in [[engineering-economics/20-cost-estimation-2|20 — Cost Estimation 2]].
 
 </details>
 
@@ -592,7 +592,7 @@ Compare and contrast revenue-dominated and cost-dominated cash flow diagrams. Pr
 
 ![Two cash flow diagrams. The bus: 10 million down at year 0, then 4 million up in each of years 1 to 4. The generator: 10 million down at year 0, 2 million down in each of years 1 to 4, and only 1 million up, the salvage value in year 4](../../engineering-economics/images/ecn451-m2-two-diagrams.svg)
 
-**Revise:** [[engineering-economics/04-time-value-of-money-1|04 — Time Value of Money 1]].
+**Revise:** the two kinds of cash flow diagram in [[engineering-economics/04-time-value-of-money-1|04 — Time Value of Money 1]].
 
 </details>
 
@@ -648,7 +648,7 @@ PI &\approx 1.25
 
 **Step 6: what it means (1 mark).** The PI is above 1, so **accept the project**. Each ₦1 invested brings back about ₦1.25 in today's money. That agrees with the NPV, which is 225,717 − 180,000 = +₦45,717.
 
-**Revise:** [[engineering-economics/11-comparing-alternatives-1|11 — Comparing Alternatives 1]], and the benefit-cost ratio in [[engineering-economics/14-comparing-alternatives-4|14 — Comparing Alternatives 4]], which is the same idea.
+**Revise:** the profitability index in [[engineering-economics/36-capital-budgeting-2|36 — Capital Budgeting 2]], and present worth in [[engineering-economics/11-comparing-alternatives-1|11 — Comparing Alternatives 1]].
 
 </details>
 

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 172" width="700" height="172" role="img">
+<title>The total income of 1,200,000 naira over 3 years: 720,000 is depreciation, 144,000 is tax and 336,000 is profit after tax</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">The grinding machine, all 3 years together</text>
+<text x="20.0" y="60.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Income before depreciation and tax</text>
+<rect x="20.0" y="70.0" width="288.0" height="36.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="164.0" y="93.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">depreciation 720,000</text>
+<rect x="308.0" y="70.0" width="57.6" height="36.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="336.8" y="93.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">tax</text>
+<rect x="365.6" y="70.0" width="134.4" height="36.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="432.8" y="93.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">profit 336,000</text>
+<text x="510.0" y="94.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">₦1,200,000</text>
+<text x="20.0" y="152.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Tax is 144,000. Average profit = 336,000 ÷ 3 = 112,000 a year</text>
+</svg>

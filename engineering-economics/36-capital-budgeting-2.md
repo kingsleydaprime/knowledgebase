@@ -15,7 +15,8 @@ After this lesson you will be able to:
 
 1. describe the five facets of project analysis and the question each one answers;
 2. explain what a feasibility study covers;
-3. state the objective of capital budgeting, say why profit maximisation is a weaker goal, list common weaknesses in capital budgeting, and argue whether efficient capital allocation is the most important finance function.
+3. state the objective of capital budgeting, say why profit maximisation is a weaker goal, list common weaknesses in capital budgeting, and argue whether efficient capital allocation is the most important finance function;
+4. find a profitability index, and use it to share out limited money.
 
 ## What project analysis is
 <!-- bite: ecf45076-7dd1-4165-bbf2-eccf5f0626cf -->
@@ -125,6 +126,134 @@ This links to part 6: **return and risk go together**. Higher return usually com
 
 ![Why profit maximisation ignores timing: 50,000 naira of profit in year 1 is worth 45,455 naira today at 10 percent, while the same expected 50,000 spread as 5,000 a year for 10 years is worth only 30,723 naira today, before any risk difference](images/ee-36-timing-bars.svg)
 
+## The profitability index (PI)
+<!-- bite: 65f0b9a4-69e4-4efa-b75b-6b2aadcb1510 -->
+
+To make shareholders richer, take the projects with the highest net present value (NPV). That works when there is money for all of them. But what if the money can't go round? Then you need to know how much each naira earns.
+
+> **The profitability index (PI) is the present value of the money a project brings in, divided by the money put in at the start.**
+
+$$PI = \frac{PV}{\text{investment}}$$
+
+$PV$ is the present value of everything that comes in after the start, with the yearly running costs taken off.
+
+1. **PI above 1:** accept. The project brings in more than it costs.
+2. **PI equal to 1:** it only just gives back its cost.
+3. **PI below 1:** reject.
+
+A PI of 1.25 means that each ₦1 invested brings back ₦1.25 in today's money.
+
+You have met this idea before. The benefit-cost ratio in [[engineering-economics/14-comparing-alternatives-4|Comparing Alternatives 4]] asks the same question about a road. There, the people gain. Here, the business does.
+
+**It always agrees with NPV on yes or no.** $NPV = PV - \text{investment}$. So if the PI is above 1, $PV$ is bigger than the investment, and the NPV is above 0.
+
+## Worked example 4: a cold room
+<!-- bite: c563a9ef-01b5-4b61-841c-7ce992a0794d -->
+
+**The question.** A fish seller spends ₦2,000,000 on a cold room. It brings in ₦700,000 a year for 5 years, and costs ₦100,000 a year to run. At the end of year 5 it is sold for ₦300,000. The rate is 10%. Find the PI and say what it means.
+
+**The formula.** $PI = \dfrac{PV}{\text{investment}}$
+
+**What we know:** investment = ₦2,000,000, $(P/A, 10\%, 5)$ = 3.7908 and $(P/F, 10\%, 5)$ = 0.6209. **What we want:** $PI$ = ?
+
+**Step 1: the net money each year.**
+
+$$\begin{aligned}
+A &= \text{money in} - \text{running cost} &&\text{put the values in} \\
+A &= 700{,}000 - 100{,}000 &&\text{subtract} \\
+A &= 600{,}000
+\end{aligned}$$
+
+**Step 2: the present value of the five years.**
+
+$$\begin{aligned}
+PV_1 &= A \times (P/A, 10\%, 5) &&\text{put the values in} \\
+PV_1 &= 600{,}000 \times 3.7908 &&\text{multiply} \\
+PV_1 &= 2{,}274{,}480
+\end{aligned}$$
+
+**Step 3: the present value of the sale.**
+
+$$\begin{aligned}
+PV_2 &= S \times (P/F, 10\%, 5) &&\text{put the values in} \\
+PV_2 &= 300{,}000 \times 0.6209 &&\text{multiply} \\
+PV_2 &= 186{,}270
+\end{aligned}$$
+
+**Step 4: the total.**
+
+$$\begin{aligned}
+PV &= PV_1 + PV_2 &&\text{put the values in} \\
+PV &= 2{,}274{,}480 + 186{,}270 &&\text{add} \\
+PV &= 2{,}460{,}750
+\end{aligned}$$
+
+**Step 5: the PI.**
+
+$$\begin{aligned}
+PI &= \frac{PV}{\text{investment}} &&\text{put the values in} \\
+PI &= \frac{2{,}460{,}750}{2{,}000{,}000} &&\text{divide} \\
+PI &\approx \mathbf{1.23}
+\end{aligned}$$
+
+![The cold room costs 2,000,000 naira. What it brings in is worth 2,460,750 naira today: 2,274,480 from the five years and 186,270 from the sale.](images/ecn451-cold-room-pi.svg)
+
+It is above 1, so **accept it**. Each ₦1 brings back about ₦1.23 in today's money. The NPV agrees: 2,460,750 − 2,000,000 = +₦460,750.
+
+## Worked example 5: a project that only looks good
+<!-- bite: 028544c4-8ec1-4821-b2ee-0da1addb5365 -->
+
+**The question.** A car wash costs ₦900,000 and brings in ₦250,000 a year, after its running costs, for 4 years. It has no salvage value, and the rate is 12%. Should it be built?
+
+**The formula.** $PI = \dfrac{PV}{\text{investment}}$
+
+**What we know:** investment = ₦900,000, $A$ = ₦250,000, $(P/A, 12\%, 4)$ = 3.0373. **What we want:** $PI$ = ?
+
+$$\begin{aligned}
+PV &= A \times (P/A, 12\%, 4) &&\text{put the values in} \\
+PV &= 250{,}000 \times 3.0373 &&\text{multiply} \\
+PV &= 759{,}325
+\end{aligned}$$
+
+$$\begin{aligned}
+PI &= \frac{PV}{\text{investment}} &&\text{put the values in} \\
+PI &= \frac{759{,}325}{900{,}000} &&\text{divide} \\
+PI &\approx \mathbf{0.84}
+\end{aligned}$$
+
+![The car wash costs 900,000 naira. The 1,000,000 naira it brings in over 4 years is worth only 759,325 naira today.](images/ecn451-car-wash-pi.svg)
+
+It is below 1, so **reject it**. Without discounting, 4 × 250,000 = ₦1,000,000 looks bigger than ₦900,000. But each ₦1 brings back only about 84 kobo in today's money.
+
+## Worked example 6: only ₦10 million to share
+<!-- bite: 638d3ea7-68a7-4294-acb4-0bb0c24a40c6 -->
+
+**The question.** A firm has ₦10 million, and three good projects. Each one must be done in full or not at all. Which should it choose?
+
+| Project | Investment (₦ million) | PV (₦ million) |
+| --- | --- | --- |
+| A | 10 | 13 |
+| B | 6 | 8.4 |
+| C | 4 | 5.4 |
+
+**The formulas.** $PI = \dfrac{PV}{\text{investment}}$ and $NPV = PV - \text{investment}$
+
+**What we want:** the choice with the highest total NPV = ?
+
+| Project | PI | NPV (₦ million) |
+| --- | --- | --- |
+| A | 13 ÷ 10 = 1.30 | 13 − 10 = 3 |
+| B | 8.4 ÷ 6 = **1.40** | 8.4 − 6 = 2.4 |
+| C | 5.4 ÷ 4 = 1.35 | 5.4 − 4 = 1.4 |
+
+A has the highest NPV, so it looks like the winner. But it takes all the money! Go by the PI instead: B first, then C. Together they cost 6 + 4 = ₦10 million, and their NPV is 2.4 + 1.4 = **₦3.8 million**. That beats A's ₦3 million.
+
+![What 10 million naira earns. Project A: an NPV of 3 million. Projects B and C together: 2.4 million and 1.4 million, 3.8 million in all.](images/ecn451-share-ten-million.svg)
+
+**So choose B and C.** If the firm had ₦20 million, it would do all three.
+
+**Be careful with ranking.** The PI says how hard each naira works, not how much you earn in all. If money is not short and you can pick only one project, pick the highest NPV. And if some money would be left over, compare the total NPV of each group you can afford.
+
 ## Common weaknesses in capital budgeting
 <!-- bite: ce857363-e260-4e95-8636-35c1d003693c -->
 
@@ -156,6 +285,7 @@ Capital budgeting looks at projects from the money side. Lessons 37 and 38 look 
 4. **Maximising profit or EPS and calling it wealth.** Both ignore timing and risk (worked example 3 prices the timing half: ₦14,731.71 on ₦50,000).
 5. **Letting divisions use different assumptions.** Growth, inflation and cost-of-capital assumptions differing by division (weakness 5) make projects incomparable however fine each study looks.
 6. **Ignoring side effects and future options.** A project that cannibalises an existing product, or burns the option to expand later, is mispriced by its own cash flows alone (weaknesses 4 and 6).
+7. **Picking one project by the highest PI when money is not short.** A small project can have a high PI and a small NPV. Use the PI when money is limited (worked example 6).
 
 ## Limits: five facets, still estimates
 <!-- bite: 7e468394-8662-48e1-8a8a-6b1368ba2012 -->
@@ -280,10 +410,39 @@ Try each one before you open the answer.
 
    </details>
 
+10. <!-- q: exact id="4afb7fec" answer="0.95" sigfigs="2" tolerance="0.005" accept="0.951" -->
+   A firm invests ₦400,000 in a machine that brings in ₦150,000 a year for 4 years and costs ₦30,000 a year to run. It has no salvage value. The rate is 10%, and (P/A, 10%, 4) = 3.1699. What is its profitability index, to 2 decimal places?
+
+   <details><summary>Answer</summary>
+
+   $PI = \dfrac{PV}{\text{investment}}$
+
+   - Net money each year = 150,000 − 30,000 = ₦120,000
+   - $PV$ = 120,000 × 3.1699 = ₦380,388
+   - 380,388 ÷ 400,000 = **0.95**
+
+   It is below 1, so reject it.
+
+   </details>
+
+11. <!-- q: mcq id="9e4beb83" -->
+   A firm has only ₦6 million. Each project must be done in full or not at all. P costs ₦6 million and its inflows have a present value of ₦7.8 million. Q costs ₦3 million, with a present value of ₦4.2 million. R costs ₦3 million, with a present value of ₦4.05 million. What should it do?
+
+   - [ ] P, because it has the highest net present value
+   - [ ] Q only, because it has the highest profitability index
+   - [x] Q and R, because together they add the most value
+   - [ ] None, because the money can't cover all three
+
+   <details><summary>Answer</summary>
+
+   Q and R. Their profitability indexes are 4.2 ÷ 3 = 1.40 and 4.05 ÷ 3 = 1.35, and P's is 7.8 ÷ 6 = 1.30. Q and R use the whole ₦6 million and have a total net present value of 1.2 + 1.05 = ₦2.25 million. P gives only ₦1.8 million.
+
+   </details>
+
 ## Before moving on
 <!-- bite: 176128f1-5134-498c-a7f2-5b87beb52148 -->
 
-You can describe the five facets of project analysis and the feasibility study, state the objective of capital budgeting and its weaknesses, and argue the importance of capital allocation. **Next:** [[engineering-economics/37-projects-1|Projects 1]]: projects, the project cycle and planning.
+You can describe the five facets of project analysis and the feasibility study, state the objective of capital budgeting and its weaknesses, use a profitability index, and argue the importance of capital allocation. **Next:** [[engineering-economics/37-projects-1|Projects 1]]: projects, the project cycle and planning.
 
 ## Related
 <!-- bite: 200bc253-a2f6-4aae-aeb0-32903d616d80 -->
@@ -294,7 +453,7 @@ You can describe the five facets of project analysis and the feasibility study, 
 ## About this lesson
 <!-- bite: b16456bf-228b-4eaa-8436-8beb2618de7d -->
 
-**Level:** Beginner. **Covers:** the five facets, shadow prices, the feasibility study, the objective of capital budgeting, profit's weaknesses, common weaknesses, and the capital-allocation essay, in three traced worked examples (a mini-hydro dam examined facet by facet, shadow-priced labour ₦75M market against ₦45M economic, and equal ₦50,000 profits valued ₦14,731.71 apart on timing alone), each pictured where numeric, with pitfalls and limits bites and three added quiz questions.
+**Level:** Beginner. **Covers:** the five facets, shadow prices, the feasibility study, the objective of capital budgeting, profit's weaknesses, the profitability index, common weaknesses, and the capital-allocation essay, in six worked examples (a mini-hydro dam examined facet by facet, shadow-priced labour ₦75M market against ₦45M economic, and equal ₦50,000 profits valued ₦14,731.71 apart on timing alone, then a profitability index above 1, one below 1, and ₦10 million shared between three projects), each pictured where numeric, with pitfalls and limits bites and three added quiz questions.
 
 **Where it sits:** lesson 36 of 38, part 2 of 2 on capital budgeting.
 

@@ -15,7 +15,8 @@ After this lesson you will be able to:
 
 1. define fixed, variable, sunk, opportunity and incremental cost, with an example of each;
 2. read the fixed and variable parts from a cost equation like y = 10 + 5x;
-3. describe the other classifications: semi-variable, direct and indirect, product and period, relevant and irrelevant, and real cost.
+3. describe the other classifications: semi-variable, direct and indirect, product and period, relevant and irrelevant, and real cost;
+4. tell an explicit cost from an implicit one, and find the accounting and economic profit.
 
 ## What cost concepts are
 <!-- bite: ebc7375c-c00b-48ca-80c7-1e5d7610c2ec -->
@@ -147,6 +148,28 @@ The textbook sorts costs in a few more ways. Each pair answers a different quest
 
 Notice that sunk cost is the classic irrelevant cost: it's gone, whatever you choose.
 
+## Explicit and implicit cost
+<!-- bite: d08d3604-8c85-437e-b6e7-d64892fd5b57 -->
+
+A tailor leaves a job that paid ₦150,000 a month and opens a shop. Every month customers pay ₦400,000. Rent is ₦50,000 and an assistant is paid ₦80,000. Is the shop doing well?
+
+> **An explicit cost is money the business actually pays out to someone else.**
+
+Here it is the rent and the assistant. It has a receipt and goes in the accounts.
+
+> **An implicit cost is the value of something the owner already has and uses in the business, so no money is paid.**
+
+Here it is the ₦150,000 salary the tailor gave up. Nobody sends a bill for it, but it is a real cost: the opportunity cost of the tailor's time.
+
+So there are two profits:
+
+1. **Accounting profit** takes off only the explicit costs: 400,000 − 50,000 − 80,000 = **₦270,000**.
+2. **Economic profit** takes off the implicit costs too: 270,000 − 150,000 = **₦120,000**.
+
+![The tailor's 400,000 naira of sales, twice. Accounting profit: 130,000 of explicit cost and 270,000 of profit. Economic profit: 130,000 of explicit cost, 150,000 of implicit cost and 120,000 of profit.](images/ecn451-two-profits.svg)
+
+The shop beats the old job by ₦120,000 a month.
+
 ## Common pitfalls
 <!-- bite: da876a3c-a49a-442e-9c6e-0520540d2acd -->
 
@@ -244,6 +267,33 @@ Try each one before you open the answer.
 
    </details>
 
+7. <!-- q: mcq id="f224515d" -->
+   A woman runs a bakery in a building she owns. She could rent the building out for ₦200,000 a month. What kind of cost is that ₦200,000 to the bakery?
+
+   - [ ] An explicit cost
+   - [x] An implicit cost
+   - [ ] A sunk cost
+   - [ ] It is not a cost, because she pays nobody
+
+   <details><summary>Answer</summary>
+
+   An implicit cost. She pays no rent, so it isn't in the accounts, but she gives up ₦200,000 a month by using the building herself.
+
+   </details>
+
+8. <!-- q: open id="a5d5a50b" -->
+   With an example of each, differentiate between explicit and implicit costs. (4 marks)
+
+   <details><summary>Answer</summary>
+
+   An **explicit cost** is money the business actually pays out to someone else, so it is in the accounts. Example: a farmer pays ₦60,000 for fertiliser.
+
+   An **implicit cost** is the value of something the owner already has and uses in the business, so no money is paid and it is not in the accounts. Example: the farmer uses their own tractor, which they could have hired out for ₦90,000.
+
+   Accounting profit takes off only explicit costs. Economic profit takes off both.
+
+   </details>
+
 ## Check your understanding: worked problems
 <!-- bite: cccab47c-9ebc-4b0d-86aa-b5add0c234f2 -->
 
@@ -290,10 +340,23 @@ Work each one out on paper first, then type your answer.
 
    </details>
 
+5. <!-- q: exact id="341ac924" answer="150000" accept="150,000|₦150,000" -->
+   A fish farm sells ₦900,000 of fish in a season. It pays ₦500,000 for feed and workers. The owner uses their own land, which could be rented out for ₦150,000, and gave up a job paying ₦100,000 for the season. What is the economic profit, in naira?
+
+   <details><summary>Answer</summary>
+
+   $\text{Economic profit} = \text{sales} - \text{explicit costs} - \text{implicit costs}$
+
+   - Implicit costs = 150,000 + 100,000 = ₦250,000
+   - 900,000 − 500,000 = ₦400,000, which is the accounting profit
+   - 400,000 − 250,000 = **₦150,000**
+
+   </details>
+
 ## Before moving on
 <!-- bite: 07950c10-c09b-4af6-8a8d-729c048f0a28 -->
 
-You can name and define the basic cost types, read fixed and variable cost from a cost equation, and say which costs are relevant to a decision. **Next:** [[engineering-economics/03-cost-concepts-2|Cost Concepts 2]]: average cost, marginal cost and the cost sheet.
+You can name and define the basic cost types, read fixed and variable cost from a cost equation, say which costs are relevant to a decision, and count the implicit costs that nobody sends a bill for. **Next:** [[engineering-economics/03-cost-concepts-2|Cost Concepts 2]]: average cost, marginal cost and the cost sheet.
 
 ## Related
 <!-- bite: 400cd98a-49ba-4fd8-bd3c-31e5ce8b38a4 -->
@@ -304,7 +367,7 @@ You can name and define the basic cost types, read fixed and variable cost from 
 ## About this lesson
 <!-- bite: b314aee5-c2b6-405e-be01-b37963bc6212 -->
 
-**Level:** Beginner. **Covers:** fixed, variable, sunk, opportunity and incremental cost, the cost equation, and the textbook's other classifications (semi-variable, direct and indirect, product and period, relevant and irrelevant, real cost), in four formula-first worked examples (reading a cost equation, zero output, sunk money not voting, and splitting a semi-variable bill), each pictured, with pitfalls extended to six, a limits bite, and a worked-problems quiz.
+**Level:** Beginner. **Covers:** fixed, variable, sunk, opportunity and incremental cost, the cost equation, and the textbook's other classifications (semi-variable, direct and indirect, product and period, relevant and irrelevant, real cost), explicit and implicit cost with accounting and economic profit, in four formula-first worked examples (reading a cost equation, zero output, sunk money not voting, and splitting a semi-variable bill), each pictured, with pitfalls extended to six, a limits bite, and a worked-problems quiz.
 
 **Where it sits:** lesson 02 of 38, part 1 of 2 on cost concepts.
 

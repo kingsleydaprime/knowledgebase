@@ -15,7 +15,8 @@ By the end of this lesson you can:
 
 1. say what the time value of money is, and give the four reasons for it;
 2. move money one year forward, and one year back;
-3. draw a cash flow diagram, for either side of a deal.
+3. draw a cash flow diagram, for either side of a deal;
+4. tell a revenue-dominated diagram from a cost-dominated one.
 
 ## What the time value of money is
 <!-- bite: 6276757f-3724-4143-987e-bb9317500d4d -->
@@ -255,6 +256,39 @@ Look at the two ends. At 0 you only pay, and at 3 you only collect.
 
 **Does it matter if we put the rent at the end of the year?** Yes! Paying ₦120,000 one year later lets you save it first. At 10%, that is 0.10 × 120,000 = ₦12,000 of interest. So the wrong drawing makes the shop look cheaper than it is.
 
+## Two kinds of cash flow diagram
+<!-- bite: e00b838e-de56-45dc-8a5f-1bb41e4ac3b5 -->
+
+The shop earned money every year. But some things never earn a naira, and you still have to buy them:
+
+> **In a revenue-dominated cash flow diagram, most of the arrows point up, because the project earns money.**
+
+> **In a cost-dominated cash flow diagram, most or all of the arrows point down, and the only money in may be the salvage value.**
+
+![Two cash flow diagrams. The bus: 10 million down at year 0, then 4 million up in each of years 1 to 4. The generator: 10 million down at year 0, 2 million down in each of years 1 to 4, and only 1 million up, the salvage value in year 4](images/ecn451-m2-two-diagrams.svg)
+
+**Alike:** both have a time line, up for in and down for out, and usually a large cost at 0.
+
+**Different:** a bus collects fares every year, so pick the bus worth **the most** in today's money. A hospital's standby generator only eats fuel, so pick the one that costs **the least** in today's money.
+
+## Worked example 6: the barber and the school
+<!-- bite: fa8c2ca7-3883-45ae-92ad-55a6ac418e31 -->
+
+**The question.** Two people each spend ₦600,000 today, and both plan for 4 years. A barber buys chairs and clippers and collects ₦250,000 at the end of each year. A school buys water tanks, pays ₦50,000 at the end of each year to clean them, and sells them for ₦100,000 at the end of year 4. Which kind of diagram does each one have?
+
+**Step 1: ask what comes in.** The barber earns every year. The school gets money only once, from the sale.
+
+**Step 2: draw both.**
+
+![Two cash flow diagrams. The barber: 600,000 naira down at 0, then 250,000 up in each of years 1 to 4. The school: 600,000 down at 0, 50,000 down in each of years 1 to 4, and 100,000 up in year 4](images/ecn451-barber-school.svg)
+
+**The answer.** The barber's is **revenue-dominated** and the school's is **cost-dominated**.
+
+Two things can trick you here:
+
+1. The barber's *longest* arrow points down. That doesn't matter, because the first cost is a big arrow in nearly every project.
+2. The school has an arrow pointing up. But selling old tanks is not earning. It is only salvage value.
+
 ## Common pitfalls
 <!-- bite: b25c7a1f-8692-4fbf-90ef-0d2b75b4424d -->
 
@@ -264,6 +298,7 @@ Look at the two ends. At 0 you only pay, and at 3 you only collect.
 4. **Not saying whose side it is.** The borrower's arrows and the bank's arrows are opposite.
 5. **Putting rent at the end of the year.** Rent, lease and insurance go at the start.
 6. **Joining two arrows into one.** If revenue and salvage value come in the same year, draw both.
+7. **Calling a project cost-dominated because of its first cost.** Look at what happens in the years after it.
 
 ## Limits: what we can't do yet
 <!-- bite: 161a73c0-f380-4d8a-b446-8b5d532d44b3 -->
@@ -346,6 +381,33 @@ Try each one before you open the answer.
 
    </details>
 
+6. <!-- q: mcq id="d602be6f" -->
+   A street buys a transformer for ₦5,000,000, pays ₦200,000 a year to service it, and sells it for ₦400,000 after 10 years. What kind of cash flow diagram is this?
+
+   - [ ] Revenue-dominated, because the sale brings money in
+   - [x] Cost-dominated, because the only money in is the salvage value
+   - [ ] Revenue-dominated, because the street benefits from the light
+   - [ ] Neither, because it has arrows both up and down
+
+   <details><summary>Answer</summary>
+
+   Cost-dominated. Money goes out at the start and every year, and the one arrow up is the salvage value.
+
+   </details>
+
+7. <!-- q: open id="4ebf3131" -->
+   Compare and contrast revenue-dominated and cost-dominated cash flow diagrams, with an example of each. (4 marks)
+
+   <details><summary>Answer</summary>
+
+   **Alike:** both show money on a time line, up for money in and down for money out, and both usually start with a large cost at year 0.
+
+   **Different:** in a revenue-dominated diagram most arrows point up because the project earns money, so we pick the option with the highest present worth. In a cost-dominated diagram most or all arrows point down, and the only money in may be the salvage value, so we pick the option with the lowest cost.
+
+   **Examples:** a cinema that sells tickets every year is revenue-dominated. A fire engine that a town buys and maintains is cost-dominated.
+
+   </details>
+
 ## Check your understanding: worked problems
 <!-- bite: d859575b-16d1-4a4d-a535-b3aa36c12b7c -->
 
@@ -422,7 +484,7 @@ Take a pen and paper for these.
 ## Before moving on
 <!-- bite: 1f798ed2-768a-4e8d-903f-83dfc7cf6634 -->
 
-You can say why today's naira is worth more, move money one year forward or back, and draw a cash flow diagram. If you can give the four reasons without looking, move on.
+You can say why today's naira is worth more, move money one year forward or back, draw a cash flow diagram, and say which of the two kinds it is. If you can give the four reasons without looking, move on.
 
 **Next:** [[engineering-economics/05-time-value-of-money-2|Time Value of Money 2]]. What if the money stays in the bank for 5 years, not one? In year 2, does the bank pay you interest on last year's interest too? That one question separates simple interest from compound interest.
 
@@ -437,6 +499,6 @@ You can say why today's naira is worth more, move money one year forward or back
 
 **Level:** Beginner.
 
-**Covers:** the meaning of the time value of money, its four reasons, the terms, moving money by one year, the five kinds of project cash flow and the cash flow diagram, with five worked examples: a gift, a promise to pay, a loan, the same loan from both sides, and a rented shop.
+**Covers:** the meaning of the time value of money, its four reasons, the terms, moving money by one year, the five kinds of project cash flow, the cash flow diagram and its two kinds (revenue-dominated and cost-dominated), with six worked examples: a gift, a promise to pay, a loan, the same loan from both sides, a rented shop, and a barber beside a school.
 
 **Source:** the author's own GEG 501 note, section 3. The amounts in the worked examples are made-up numbers.

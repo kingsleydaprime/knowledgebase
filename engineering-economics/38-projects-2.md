@@ -162,7 +162,7 @@ These appear in the 2017/2018 multiple-choice questions.
 
 - **Time preference for money:** a person offered ₦1,000,000 now or later prefers it now, because money has time value (lesson 04).
 - **Internal rate of return:** the rate that equates the present value of cash inflows with the present value of cash outflows (lesson 13).
-- **Two criteria that fully recognise the timing of cash flows:** net present value and internal rate of return. The accounting rate of return and the payback period do not (lesson 14).
+- **Two criteria that fully recognise the timing of cash flows:** net present value and internal rate of return. The accounting rate of return and the payback period do not (lessons 14 and 18).
 
 That's the whole course. Part 9 has taken you from "should we spend this money?" to "how do we run the project once we do?". The [[engineering-economics/geg-501-question-bank|question bank]] is the best next step: try every past question closed-book.
 

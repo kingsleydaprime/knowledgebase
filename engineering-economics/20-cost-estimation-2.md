@@ -14,7 +14,7 @@ You should know what cost estimation is and the judgement-based techniques from 
 After this lesson you will be able to:
 
 1. use a parametric cost equation C = aX^b;
-2. scale a plant's cost with the capacity factoring (power-sizing) model, and explain economies of scale;
+2. scale a plant's cost with the capacity factoring (power-sizing) model, and explain economies of scale, both internal and external;
 3. build a detailed estimate, and adjust an old cost for inflation with a cost index.
 
 ## What the quantitative techniques are
@@ -97,6 +97,28 @@ The slip case runs the same formula *downhill*: a $300$ MW plant costing ₦450B
 Look at that answer again. Doubling the size does not double the cost: twice the power for about 1.5 times the money. That is the idea of **economies of scale**.
 
 Why? A plant twice as big doesn't need twice the control room, twice the engineers or twice the access road. Many costs grow more slowly than capacity. Because n is less than 1, the formula builds that in. (Analogy estimation in lesson 19 assumes n = 1, which is why it overestimates big projects.)
+
+## Internal and external economies of scale
+<!-- bite: a838d2e6-8bfa-48d6-b8ed-34e8bfe0d333 -->
+
+Bigger is cheaper, but who has to get bigger? There are two answers.
+
+> **Internal economies of scale are the falls in unit cost that come from the firm itself growing.**
+
+**Unit cost** is the cost of each thing you make. These savings belong to that firm alone. A cement company buys limestone in bulk at a lower price, and spreads the cost of one large kiln (the big oven that makes cement) over more bags. The power plant above is this kind too.
+
+> **External economies of scale are the falls in unit cost that come from the whole industry or area growing.**
+
+An **industry** is all the firms doing the same kind of work. Every firm there gains, even one that stays small. Think of Ikeja's Computer Village. So many shops sell computers there that suppliers, repairers and trained workers come to them. A shop with one table pays less for all of that than it would pay alone in a far-away town.
+
+## Telling internal from external
+<!-- bite: 9432bc9c-b9a3-4d48-86cf-da527ca3b391 -->
+
+![Two boxes. Internal: one cement firm grows, it buys in bulk and spreads one kiln over more bags, and only that firm's unit cost falls. External: many computer shops gather in one area, suppliers, repairers and trained workers come, and every shop's unit cost falls.](images/ecn451-internal-external.svg)
+
+To tell them apart, ask: **if this firm stayed the same size, would its costs still fall?** If yes, it is external.
+
+Capacity factoring counts only the internal kind, because $Q$ is the size of one plant. Now, what if you want a more accurate cost than any formula can give? Then you count every part.
 
 ## C. Detailed (bottom-up) estimation
 <!-- bite: 6cf5b3db-00c0-4fa9-bd0c-dc43b02417d4 -->
@@ -240,6 +262,31 @@ Try each one before you open the answer.
 
    </details>
 
+7. <!-- q: mcq id="b9027f6b" -->
+   Fifty shoemakers now work on one street, so a leather seller opens a shop there and leather gets cheaper for all of them. One of the shoemakers still makes only 10 pairs a day, as before. What lowered that shoemaker's costs?
+
+   - [ ] Internal economies of scale
+   - [x] External economies of scale
+   - [ ] A lower cost-capacity exponent
+   - [ ] Nothing, because a small firm can't gain from scale
+
+   <details><summary>Answer</summary>
+
+   External economies of scale. The shoemaker's own firm did not grow. The area around it did, and every shoemaker there gains.
+
+   </details>
+
+8. <!-- q: open id="e75a5e27" -->
+   Briefly distinguish between internal and external economies of scale, with an example of each. (4 marks)
+
+   <details><summary>Answer</summary>
+
+   **Internal economies** are falls in unit cost that come from the firm itself growing, and they belong to that firm alone. Example: a bakery that doubles its output buys flour by the truck at a lower price.
+
+   **External economies** are falls in unit cost that come from the whole industry or area growing, and every firm there gains, even a small one. Example: many fish farms open in one town, so a feed supplier and a cold store open there too.
+
+   </details>
+
 ## Check your understanding: worked problems
 <!-- bite: e1f08e87-ce0a-498f-a264-f16171f840a4 -->
 
@@ -284,7 +331,7 @@ Work each one out on paper first, then type your answer.
 ## Before moving on
 <!-- bite: a9b74229-d6af-41f9-ad89-dd38fa53304e -->
 
-You can use a parametric equation, scale a plant's cost by capacity, build a detailed estimate and adjust an old cost with an index. **Next:** [[engineering-economics/21-cost-estimation-3|Cost Estimation 3]]: the learning curve, and why estimates go wrong.
+You can use a parametric equation, scale a plant's cost by capacity, tell internal economies of scale from external ones, build a detailed estimate and adjust an old cost with an index. **Next:** [[engineering-economics/21-cost-estimation-3|Cost Estimation 3]]: the learning curve, and why estimates go wrong.
 
 ## Related
 <!-- bite: 46d1bdd9-18b9-4a0a-809e-ae696a7a34f6 -->
@@ -295,7 +342,7 @@ You can use a parametric equation, scale a plant's cost by capacity, build a det
 ## About this lesson
 <!-- bite: 63c9403b-8149-466b-8563-2768cefeaa7d -->
 
-**Level:** Beginner. **Covers:** parametric estimation, capacity factoring and economies of scale, detailed (bottom-up) estimation, and the cost index method, in four formula-first worked examples (the fitted parametric curve, capacity scaling up and down, a fresh bottom-up build-up, and index adjustment), each pictured, with pitfalls and limits bites and a worked-problems quiz.
+**Level:** Beginner. **Covers:** parametric estimation, capacity factoring, economies of scale (internal and external), detailed (bottom-up) estimation, and the cost index method, in four formula-first worked examples (the fitted parametric curve, capacity scaling up and down, a fresh bottom-up build-up, and index adjustment), each pictured, with pitfalls and limits bites and a worked-problems quiz.
 
 **Where it sits:** lesson 20 of 38, part 2 of 3 on cost estimation.
 

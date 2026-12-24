@@ -95,7 +95,7 @@ An engineering project has a current cost estimate of ₦4 million. The expected
 
 ### Question 3 (2024/2025)
 
-- **(a)** A project costs ₦200,000 and has a scrap value of ₦40,000. The income before depreciation and taxes is ₦70,000, ₦90,000 and ₦100,000 for the first three years. The tax rate is 35%, and depreciation uses the sum of the years' digits. Calculate the ARR (accounting rate of return). *(10 marks)* → [[engineering-economics/17-depreciation-3|17 — Depreciation 3]], [[engineering-economics/18-depreciation-4|18 — Depreciation 4]] and return on investment in [[engineering-economics/14-comparing-alternatives-4|14 — Comparing Alternatives 4]]
+- **(a)** A project costs ₦200,000 and has a scrap value of ₦40,000. The income before depreciation and taxes is ₦70,000, ₦90,000 and ₦100,000 for the first three years. The tax rate is 35%, and depreciation uses the sum of the years' digits. Calculate the ARR (accounting rate of return). *(10 marks)* → [[engineering-economics/18-depreciation-4|18 — Depreciation 4]] and [[engineering-economics/17-depreciation-3|17 — Depreciation 3]]
 - **(b)** A project needs ₦400,000 and brings in ₦120,000, ₦150,000, ₦170,000 and ₦100,000 in Years 1 to 4. It costs ₦30,000 a year to run. (i) Calculate the payback period. *(6 marks)* (ii) How does it change if an unexpected cost of ₦50,000 arises in Year 2? *(4 marks)* → [[engineering-economics/14-comparing-alternatives-4|14 — Comparing Alternatives 4]]
 
 ### Question 4 (2024/2025)
@@ -109,7 +109,7 @@ An engineering project has a current cost estimate of ₦4 million. The expected
 
 - **(a)** What is break-even analysis, and how can it be used to determine the sustainability of a business? Give a numerical example. *(6 marks)* → [[engineering-economics/26-break-even-analysis-1|26 — Break-Even Analysis 1]]
 - **(b)** Compare and contrast revenue-dominated and cost-dominated cash flow diagrams, with an example of each. *(4 marks)* → [[engineering-economics/04-time-value-of-money-1|04 — Time Value of Money 1]]
-- **(c)** A firm invests ₦180,000 in a project with cash inflows of ₦55,000 a year for six years, maintenance of ₦10,000 a year and a salvage value of ₦40,000 at the end of year 6. The discount rate is 9%. Compute the profitability index (PI) and interpret it. *(10 marks)* → [[engineering-economics/11-comparing-alternatives-1|11 — Comparing Alternatives 1]], and the benefit-cost ratio in [[engineering-economics/14-comparing-alternatives-4|14 — Comparing Alternatives 4]]
+- **(c)** A firm invests ₦180,000 in a project with cash inflows of ₦55,000 a year for six years, maintenance of ₦10,000 a year and a salvage value of ₦40,000 at the end of year 6. The discount rate is 9%. Compute the profitability index (PI) and interpret it. *(10 marks)* → [[engineering-economics/36-capital-budgeting-2|36 — Capital Budgeting 2]]
 
 ---
 

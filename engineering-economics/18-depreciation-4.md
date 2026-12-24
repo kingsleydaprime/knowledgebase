@@ -9,7 +9,7 @@ id: efa7ed65-3d80-4da0-a3fe-0e82e206eaf5
 ## Before you start
 <!-- bite: be80b4e3-3275-4689-b4b8-78484c02362c -->
 
-You should have read [[engineering-economics/16-depreciation-2|Depreciation 2]], because we use its two methods on the oven again. Present worth and the MARR come from [[engineering-economics/11-comparing-alternatives-1|Comparing Alternatives 1]].
+You should have read [[engineering-economics/16-depreciation-2|Depreciation 2]], because we use its two methods on the oven again. One example uses the sum-of-the-years digits from [[engineering-economics/17-depreciation-3|Depreciation 3]]. Present worth and the MARR come from [[engineering-economics/11-comparing-alternatives-1|Comparing Alternatives 1]].
 
 By the end of this lesson you can:
 
@@ -17,7 +17,8 @@ By the end of this lesson you can:
 2. find the cash flow of a project after tax;
 3. explain how the depreciation method changes cash flow, NPV and tax;
 4. find the tax when you sell a machine for more than its book value;
-5. say what rising prices do to the tax saving.
+5. say what rising prices do to the tax saving;
+6. find the accounting rate of return (ARR) of a project.
 
 ## What depreciation does to tax
 <!-- bite: a9f60f66-99fa-4b1b-8366-0431b7766d12 -->
@@ -268,6 +269,136 @@ She still counts ₦132,000 in year 3. But it buys only what **₦99,174** buys 
 
 This is one more reason to like the methods that save tax early.
 
+## The accounting rate of return (ARR)
+<!-- bite: c22f82a6-408c-4b3b-a836-a6fbc7d38bde -->
+
+You can now find the profit after depreciation and tax. Is it big or small for the money you tied up?
+
+> **The accounting rate of return (ARR) is the average yearly profit after depreciation and tax, as a percentage of the average money tied up in the project.**
+
+$$ARR = \frac{\text{average profit}}{\text{average investment}} \times 100$$
+
+**Average profit** is the total profit after tax, divided by the number of years.
+
+**Average investment** is the middle value. A van costs ₦5,000,000, and its value falls until you sell it for ₦1,000,000, its **scrap value** (another name for salvage value):
+
+$$\text{Average investment} = \frac{\text{cost} + \text{scrap}}{2}$$
+
+![The value of a van falls in a straight line from 5,000,000 naira to 1,000,000 naira over 4 years. The middle, 3,000,000 naira, is the average investment.](images/ecn451-average-investment.svg)
+
+Accept the project if its ARR is higher than the rate the business has set for itself. The return on investment in lesson 14 was the quick version of this.
+
+## Worked example 6: is the van worth it?
+<!-- bite: abed2786-02ba-4e2d-996d-7be120b8857e -->
+
+**The question.** A delivery van costs ₦5,000,000, lasts 4 years and has a scrap value of ₦1,000,000. It brings in ₦1,800,000 a year before depreciation and tax. Depreciation is straight line and the tax rate is 30%. Find the ARR.
+
+**The formula.** $ARR = \dfrac{\text{average profit}}{\text{average investment}} \times 100$
+
+**What we know:** cost = ₦5,000,000, scrap = ₦1,000,000, $n$ = 4, income = ₦1,800,000, $T$ = 0.30. **What we want:** $ARR$ = ?
+
+**Step 1: the depreciation of each year.**
+
+$$\begin{aligned}
+D &= \frac{\text{cost} - \text{scrap}}{n} &&\text{put the values in} \\
+D &= \frac{5{,}000{,}000 - 1{,}000{,}000}{4} &&\text{subtract} \\
+D &= \frac{4{,}000{,}000}{4} &&\text{divide} \\
+D &= 1{,}000{,}000
+\end{aligned}$$
+
+**Step 2: the profit after tax.** Every year is the same, so one year is also the average.
+
+$$\begin{aligned}
+\text{Taxable profit} &= \text{income} - D &&\text{put the values in} \\
+\text{Taxable profit} &= 1{,}800{,}000 - 1{,}000{,}000 &&\text{subtract} \\
+\text{Taxable profit} &= 800{,}000
+\end{aligned}$$
+
+$$\begin{aligned}
+\text{Tax} &= \text{taxable profit} \times T &&\text{put the values in} \\
+\text{Tax} &= 800{,}000 \times 0.30 &&\text{multiply} \\
+\text{Tax} &= 240{,}000
+\end{aligned}$$
+
+$$\begin{aligned}
+\text{Average profit} &= \text{taxable profit} - \text{tax} &&\text{put the values in} \\
+\text{Average profit} &= 800{,}000 - 240{,}000 &&\text{subtract} \\
+\text{Average profit} &= 560{,}000
+\end{aligned}$$
+
+**Step 3: the average investment.**
+
+$$\begin{aligned}
+\text{Average investment} &= \frac{\text{cost} + \text{scrap}}{2} &&\text{put the values in} \\
+\text{Average investment} &= \frac{5{,}000{,}000 + 1{,}000{,}000}{2} &&\text{add} \\
+\text{Average investment} &= \frac{6{,}000{,}000}{2} &&\text{divide} \\
+\text{Average investment} &= 3{,}000{,}000
+\end{aligned}$$
+
+**Step 4: the ARR.**
+
+$$\begin{aligned}
+ARR &= \frac{\text{average profit}}{\text{average investment}} \times 100 &&\text{put the values in} \\
+ARR &= \frac{560{,}000}{3{,}000{,}000} \times 100 &&\text{divide} \\
+ARR &= 0.1867 \times 100 &&\text{multiply} \\
+ARR &= \mathbf{18.67\%}
+\end{aligned}$$
+
+![The average profit of 560,000 naira a year beside the average investment of 3,000,000 naira.](images/ecn451-van-arr.svg)
+
+**Which investment?** Some books divide by the first cost instead: 560,000 ÷ 5,000,000 = 11.2%. Both are used, so write down which one you chose.
+
+## Worked example 7: a first year that makes a loss
+<!-- bite: 64caa2bf-8bb9-41e9-9058-8031a503f2e7 -->
+
+**The question.** A grinding machine costs ₦900,000, lasts 3 years and has a scrap value of ₦180,000. Its income before depreciation and tax is ₦300,000, ₦400,000 and ₦500,000. Depreciation is by sum-of-the-years digits (SYD), and the tax rate is 30%. Find the ARR.
+
+**The formula.** $ARR = \dfrac{\text{average profit}}{\text{average investment}} \times 100$
+
+**What we know:** cost = ₦900,000, scrap = ₦180,000, $n$ = 3, $T$ = 0.30 and the three incomes. **What we want:** $ARR$ = ?
+
+**Step 1: the depreciation.** The digits add up to 3 + 2 + 1 = 6. The amount to share is 900,000 − 180,000 = ₦720,000. The biggest share goes first: 3/6, then 2/6, then 1/6.
+
+**Step 2: the profit of each year.** Work down each column:
+
+| | Year 1 | Year 2 | Year 3 | Total |
+| --- | --- | --- | --- | --- |
+| Income | 300,000 | 400,000 | 500,000 | 1,200,000 |
+| Depreciation | 360,000 | 240,000 | 120,000 | 720,000 |
+| Profit before tax | −60,000 | 160,000 | 380,000 | 480,000 |
+| Tax at 30% | −18,000 | 48,000 | 114,000 | 144,000 |
+| Profit after tax | −42,000 | 112,000 | 266,000 | **336,000** |
+
+Year 1 is a loss. The minus sign on its tax means that the loss saves ₦18,000 of tax. If the business has to wait and use the loss in year 2, the total tax is still ₦144,000, so the ARR doesn't change.
+
+**Step 3: the average profit.**
+
+$$\begin{aligned}
+\text{Average profit} &= \frac{\text{total profit after tax}}{n} &&\text{put the values in} \\
+\text{Average profit} &= \frac{336{,}000}{3} &&\text{divide} \\
+\text{Average profit} &= 112{,}000
+\end{aligned}$$
+
+**Step 4: the average investment.**
+
+$$\begin{aligned}
+\text{Average investment} &= \frac{\text{cost} + \text{scrap}}{2} &&\text{put the values in} \\
+\text{Average investment} &= \frac{900{,}000 + 180{,}000}{2} &&\text{add} \\
+\text{Average investment} &= \frac{1{,}080{,}000}{2} &&\text{divide} \\
+\text{Average investment} &= 540{,}000
+\end{aligned}$$
+
+**Step 5: the ARR.**
+
+$$\begin{aligned}
+ARR &= \frac{\text{average profit}}{\text{average investment}} \times 100 &&\text{put the values in} \\
+ARR &= \frac{112{,}000}{540{,}000} \times 100 &&\text{divide} \\
+ARR &= 0.2074 \times 100 &&\text{multiply} \\
+ARR &= \mathbf{20.74\%}
+\end{aligned}$$
+
+![The total income of 1,200,000 naira over 3 years: 720,000 is depreciation, 144,000 is tax and 336,000 is profit after tax.](images/ecn451-grinder-arr.svg)
+
 ## Common pitfalls
 <!-- bite: 010b6ef8-ab12-47cd-8df7-b78d4bf5893f -->
 
@@ -277,6 +408,7 @@ This is one more reason to like the methods that save tax early.
 4. **Saying one method saves more tax in total.** The total is the same. Only the timing and the present worth change.
 5. **Taxing the whole selling price.** Tax only the part above the book value.
 6. **Raising depreciation when prices rise.** It stays with the old price.
+7. **Putting cash flow in the ARR.** The ARR uses profit, so depreciation stays out. Don't add $D$ back.
 
 ## Limits: the shield needs a profit
 <!-- bite: 1fa51ba6-a5d9-49b5-9e0e-e48d14fa5a2b -->
@@ -284,6 +416,7 @@ This is one more reason to like the methods that save tax early.
 1. **No profit, no saving.** If the baker makes a loss this year, there is no tax to reduce. The law may let her use the depreciation in a later year, but late money is worth less.
 2. **The tax rate can change.** If it goes up later, a method that saves early may not be the best one.
 3. **The tax office has its own rules.** In Nigeria, the depreciation in your books is not used for tax. The law gives its own version, called a **capital allowance**, with its own rates. The idea is the same, so use the numbers your question gives you.
+4. **The ARR ignores time.** It averages the years, so ₦1 of profit in year 3 counts the same as ₦1 in year 1. Use NPV or IRR for the final decision.
 
 ## Check your understanding
 <!-- bite: 71599502-989c-48d1-b7b2-40f7c930b813 -->
@@ -353,6 +486,20 @@ Try each one before you open the answer.
    1. **Cash flow timing:** more depreciation is deducted early, so tax is lower and cash flow is higher in the early years, and the opposite in the later years.
    2. **Net present value:** the total tax saved is the same, but it comes earlier, so the NPV is higher.
    3. **Tax liability:** the total tax over the life is the same if the tax rate doesn't change. Some of it is only paid later.
+
+   </details>
+
+6. <!-- q: mcq id="81e9d8d2" -->
+   Two projects have the same cost, scrap value and life. Project X makes nearly all its profit in year 1, and project Y makes nearly all of it in year 5. Their total profits after tax are equal. What does the accounting rate of return (ARR) say?
+
+   - [ ] X is better, because its profit comes early
+   - [ ] Y is better, because its profit comes late
+   - [x] They are equal, because the ARR only looks at the average profit
+   - [ ] The ARR can't be found when the yearly profits are different
+
+   <details><summary>Answer</summary>
+
+   They are equal. The ARR averages the profit over the years, so it can't see that X's money comes earlier and is worth more. NPV and IRR can.
 
    </details>
 
@@ -452,10 +599,43 @@ Take a pen, a paper and a calculator for these.
 
    </details>
 
+7. <!-- q: exact id="fc5c7602" answer="18" accept="18%" -->
+   A machine costs ₦800,000, lasts 3 years and has a scrap value of ₦200,000. It brings in ₦350,000 a year before depreciation and tax. Depreciation is straight line and the tax rate is 40%. What is the accounting rate of return on the average investment, in percent?
+
+   <details><summary>Answer</summary>
+
+   $ARR = \dfrac{\text{average profit}}{\text{average investment}} \times 100$
+
+   - $D$ = (800,000 − 200,000) ÷ 3 = ₦200,000
+   - Taxable profit = 350,000 − 200,000 = ₦150,000
+   - Tax = 150,000 × 0.40 = ₦60,000
+   - Average profit = 150,000 − 60,000 = ₦90,000
+   - Average investment = (800,000 + 200,000) ÷ 2 = ₦500,000
+   - 90,000 ÷ 500,000 × 100 = **18%**
+
+   </details>
+
+8. <!-- q: exact id="3a50d008" answer="30.33" sigfigs="3" tolerance="0.1" accept="30.33%|30.3%" -->
+   A press costs ₦600,000, lasts 3 years and has no scrap value. Its income before depreciation and tax is ₦320,000, ₦330,000 and ₦340,000. Depreciation is by sum-of-the-years digits and the tax rate is 30%. What is the accounting rate of return on the average investment, in percent?
+
+   <details><summary>Answer</summary>
+
+   $ARR = \dfrac{\text{average profit}}{\text{average investment}} \times 100$
+
+   - The digits add up to 6, so depreciation is ₦300,000, ₦200,000 and ₦100,000
+   - Profit before tax = ₦20,000, ₦130,000 and ₦240,000, which is ₦390,000 in all
+   - Tax = 390,000 × 0.30 = ₦117,000
+   - Total profit after tax = 390,000 − 117,000 = ₦273,000
+   - Average profit = 273,000 ÷ 3 = ₦91,000
+   - Average investment = (600,000 + 0) ÷ 2 = ₦300,000
+   - 91,000 ÷ 300,000 × 100 = **30.33%**
+
+   </details>
+
 ## Before moving on
 <!-- bite: 173b79d0-f7df-49c8-ba0b-bde82f9d89dc -->
 
-You can find the tax saving, build a cash flow after tax, and say why an early saving is better. If you can explain why we subtract $D$ and then add it back, move on.
+You can find the tax saving, build a cash flow after tax, say why an early saving is better, and find an accounting rate of return. If you can explain why we subtract $D$ and then add it back, move on.
 
 **Next:** [[engineering-economics/19-cost-estimation-1|Cost Estimation 1]]. In all these lessons, somebody handed us the first cost and the yearly cost. But who worked them out, before anything was built?
 
@@ -471,6 +651,6 @@ You can find the tax saving, build a cash flow after tax, and say why an early s
 
 **Level:** Beginner.
 
-**Covers:** the tax saving from depreciation, cash flow after tax, how the method affects cash flow, NPV and tax, tax on selling an asset, tax credits, and rising prices, with five worked examples: the baker's oven, a block factory, the oven by two methods, the oven sold early, and a tax saving that loses value.
+**Covers:** the tax saving from depreciation, cash flow after tax, how the method affects cash flow, NPV and tax, tax on selling an asset, tax credits, rising prices, and the accounting rate of return, with seven worked examples: the baker's oven, a block factory, the oven by two methods, the oven sold early, a tax saving that loses value, a delivery van, and a grinding machine with a loss in its first year.
 
 **Source:** the author's own GEG 501 note, sections 7 and 14.5. The comparison of two methods, the sale of the oven and the three-part answer on cash flow, NPV and tax were added for this lesson. The amounts are made-up numbers.
