@@ -9,7 +9,7 @@ id: e7024ec0-e2e3-4e67-b864-f98b7e41e4ec
 ## Before you start
 <!-- bite: 6db92618-1fcd-4c52-88f6-a19264640b79 -->
 
-You should have read [[control-theory/74-optimal-control-5|74 — Optimal Control 5: The Discrete Riccati Equation]], and be able to solve first-order linear differential equations such as $\dot{x} = -x + e^{t}$ ([[mathematics/06-calculus/05-ode|ODEs]]).
+You should have read [[control-theory/74-optimal-control-5|74 — Optimal Control 5: The Discrete Riccati Equation]], and be able to solve first-order linear differential equations such as $\dot{x} = -x + e^{t}$ ([[mathematics/06-calculus/05-ode/02-first-order-odes-1|First-Order ODEs 1]]).
 
 After this lesson you will be able to:
 

@@ -120,7 +120,7 @@ Besides the quiz at the end of every lesson, the subject has two ways to test yo
 - [[artificial-intelligence/question-bank|AI question bank]]: extra practice questions for every section, each solved step by step, including the ones that keep coming back in the older SSG 503 papers. Try a section's questions when you finish it.
 - **Checkpoint exams**: 1-hour papers after sections 01, 02 and 03, each covering everything so far. All three are ready, and each sits in the lesson list above at the end of its section: [[artificial-intelligence/checkpoint-1|Checkpoint 1: Foundations]], [[artificial-intelligence/checkpoint-2|Checkpoint 2: Uninformed Search]] and [[artificial-intelligence/checkpoint-3|Checkpoint 3: Heuristic Search]].
 
-The mock exams (three real papers, from 2025/26, 2019/20 and 2016/17, and three of ours in the real exam's format) are on the course page, [[old-unilag-systems-engineering/500l/ssg-518-artificial-intelligence-ii|SSG 518 Artificial Intelligence II]], because they follow that course's papers.
+The mock exams (five real papers, from 2025/26, 2019/20, 2016/17, 2015/16 and 2014/15, and three of ours in the real exam's format) are on the course page, [[old-unilag-systems-engineering/500l/ssg-518-artificial-intelligence-ii|SSG 518 Artificial Intelligence II]], because they follow that course's papers.
 
 ## SSG 518 week by week
 

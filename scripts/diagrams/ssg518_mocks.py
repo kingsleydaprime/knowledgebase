@@ -2,8 +2,8 @@
 
     python3 scripts/diagrams/ssg518_mocks.py      # run from the vault root
 
-The papers are old-unilag-systems-engineering/500l/ssg-518-mock-exam-2.md (2019/2020) and -3.md (2016/2017). Mock 1
-(2025/2026) is checked by ai_question_bank.py, and Mocks 6 to 8 (ours) by ai_mocks.py.
+The papers are old-unilag-systems-engineering/500l/ssg-518-mock-exam-2.md (2019/2020), -3.md (2016/2017),
+-4.md (2015/2016) and -5.md (2014/2015). Mock 1 (2025/2026) is checked by ai_question_bank.py, and Mocks 6 to 8 (ours) by ai_mocks.py.
 Output: artificial-intelligence/images/ssg518-m*.svg.
 """
 import heapq
@@ -11,11 +11,11 @@ import os
 import re
 import sys
 from fractions import Fraction as Fr
-from math import log2
+from math import dist, factorial, log2
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from ai_games import alphabeta, leaves_seen, pruned  # noqa: E402
-from ai_question_bank import PAPER_1920, TREE_1920, coin, crypt, nim_moves, nim_value, table_info  # noqa: E402
+from ai_question_bank import PAPER_1920, TREE1516, TREE_1920, coin, crypt, nim_moves, nim_value, table_info  # noqa: E402
 from artificial_intelligence import OUT  # noqa: E402
 from svgkit import ACCENT, FONT, INK, PIX, TRUE, Svg, save_dot  # noqa: E402
 from systems_simulation import Plot  # noqa: E402
@@ -330,6 +330,224 @@ def check_mock3(text):
             assert f'| {a} | {b} | {a ^ b} | {a * b} | {a + b - 2 * a * b} |' in text
 
 
+# ================================================================ Mock 4 (2015/2016)
+
+POS4 = {'A': (165, 60), 'B': (95, 115), 'C': (245, 115), 'D': (50, 170), 'E': (130, 170), 'G': (210, 170), 'H': (290, 170),
+        'F': (50, 225), 'I': (260, 225), 'J': (320, 225), 'K': (20, 280), 'L': (85, 280)}
+
+
+def trace(kind):
+    """Expand the 2015/2016 tree with no visited list. Returns [(node, g, waiting nodes after it is expanded)]."""
+    wait, out = [('A', 0)], []
+    while wait:
+        name, g = wait.pop(0)
+        new = [(k, g + c) for k, c in TREE1516.get(name, [])] if name != 'G' else []
+        wait = new + wait if kind == 'dfs' else wait + new
+        if kind == 'ucs':
+            wait.sort(key=lambda w: (w[1], w[0]))
+        out.append((name, g, list(wait)))
+        if name == 'G':
+            return out
+
+
+def limited(limit):
+    out = []
+
+    def go(name, d):
+        out.append(name)
+        return name == 'G' or (d < limit and any(go(k, d + 1) for k, _ in TREE1516.get(name, [])))
+    return go('A', 0), out
+
+
+def order_picture(name, head, order, note, cost=None, limit=None):
+    s = Svg(350, 330, f'{head}: the states are expanded in the order {", ".join(order)}')
+    s.text(170, 24, head, size=15, weight='bold')
+    num = {n: i for i, n in enumerate(order, 1)}
+    if limit is not None:
+        y = 60 + 55 * limit + 17
+        s.line(8, y, 342, y, color=ACCENT, width=1.5, dash='6 4')
+    for par, ks in TREE1516.items():
+        for kid, c in ks:
+            (x1, y1), (x2, y2) = POS4[par], POS4[kid]
+            s.line(x1, y1, x2, y2, width=2)
+            mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+            s.rect(mx - 8, my - 8, 16, 16, '#ffffff')
+            s.text(mx, my + 4, c, size=12)
+    for n, (x, y) in POS4.items():
+        s.circle(x, y, 14, SUN if n == 'G' else '#dbeafe' if n in num else '#ffffff', INK)
+        s.text(x, y + 5, n, size=14, weight='bold')
+        if n in num:
+            side = -1 if n in 'BDFK' else 1
+            anchor = 'start' if side > 0 else 'end'
+            s.text(x + 16 * side, y - 9, num[n], size=14, color=TRUE, weight='bold', anchor=anchor)
+            if cost:
+                s.text(x + 17 * side, y + 6, f'cost {cost[n]}', size=11, color=ACCENT, anchor=anchor)
+    s.text(170, 318, note, size=12, color='#374151')
+    s.save(name, OUT)
+
+
+def orders():
+    b, d, u = trace('bfs'), trace('dfs'), trace('ucs')
+    assert [''.join(r[0] for r in t) for t in (b, d, u)] == ['ABCDEG', 'ABDFKLECG', 'ABDECFG']
+    assert [limited(k) for k in range(3)] == [(False, ['A']), (False, list('ABC')), (True, list('ABDECG'))]
+    note = 'red = order of expanding, yellow = goal'
+    order_picture('ssg518-m4-bfs.svg', 'Breadth-first', [r[0] for r in b], note)
+    order_picture('ssg518-m4-dfs.svg', 'Depth-first', [r[0] for r in d], note)
+    order_picture('ssg518-m4-ucs.svg', 'Uniform-cost', [r[0] for r in u], note, {r[0]: r[1] for r in u})
+    order_picture('ssg518-m4-ids.svg', 'Iterative deepening, last round', limited(2)[1], note + ', dashed = limit 2', limit=2)
+
+
+def search_vs_game():
+    s = Svg(640, 270, 'Left, a state space search: one path A, C, F from the start to the goal. Right, a game tree: the end '
+                      'positions 3, 5, 2 and 9 are scored, MIN takes 3 and 2, and MAX takes 3')
+    pos = {'A': (150, 70), 'B': (85, 135), 'C': (215, 135), 'D': (50, 200), 'E': (120, 200), 'F': (180, 200), 'G': (250, 200)}
+    s.text(150, 26, 'State space search: find a path', size=14, weight='bold')
+    s.text(480, 26, 'Game tree: find the best move', size=14, weight='bold')
+    path = {('A', 'C'), ('C', 'F')}
+    lab = {'A': 'MAX 3', 'B': 'MIN 3', 'C': 'MIN 2', 'D': '3', 'E': '5', 'F': '2', 'G': '9'}
+    assert max(min(3, 5), min(2, 9)) == 3
+    for x0, game in ((0, False), (330, True)):
+        for a, b in ('AB', 'AC', 'BD', 'BE', 'CF', 'CG'):
+            hot = (a, b) == ('A', 'B') if game else (a, b) in path
+            s.line(x0 + pos[a][0], pos[a][1], x0 + pos[b][0], pos[b][1], width=4 if hot else 2, color=TRUE if hot else INK)
+        for n, (x, y) in pos.items():
+            if game and n in 'ABC':
+                s.rect(x0 + x - 32, y - 15, 64, 30, '#dbeafe' if n == 'A' else SUN, INK)
+            else:
+                s.circle(x0 + x, y, 16, SUN if n == 'F' and not game else '#ffffff', INK)
+            s.text(x0 + x, y + 5, lab[n] if game else n, size=14, weight='bold')
+    s.text(150, 250, 'answer: the path A, C, F', size=13, color=TRUE, weight='bold')
+    s.text(480, 250, 'answer: play left, worth 3', size=13, color=TRUE, weight='bold')
+    s.save('ssg518-m4-search-vs-game.svg', OUT)
+
+
+def backtracking():
+    b, m = 3, 3
+    assert (1 + b * m, 1 + m) == (10, 4)
+    s = Svg(640, 320, 'Nodes in memory with 3 children per node and depth 3. Ordinary depth-first search keeps 10: the path and '
+                      'all the brothers and sisters. Backtracking keeps only the 4 nodes on the path')
+    for x0, head, foot, full in ((0, 'Ordinary depth-first', 'keeps 1 + 3 × 3 = 10 nodes', True),
+                                 (320, 'Backtracking', 'keeps 1 + 3 = 4 nodes', False)):
+        s.text(x0 + 160, 26, head, size=14, weight='bold')
+        x, y, count = x0 + 230, 60, 1
+        dots = [(x, y, True)]
+        for _ in range(m):
+            for j in range(b):
+                kx, ky = x - 60 + 60 * j, y + 65
+                keep = j == 0 or full
+                s.line(x, y, kx, ky, width=3 if j == 0 else 1.5, dash=None if keep else '4 4', color=INK if keep else '#9ca3af')
+                dots.append((kx, ky, keep))
+                count += keep
+            x, y = x - 60, y + 65
+        for kx, ky, keep in dots:
+            s.circle(kx, ky, 13, PIX if keep else '#ffffff', INK if keep else '#9ca3af')
+        assert count == (10 if full else 4)
+        s.text(x0 + 160, 300, foot, size=13, color=ACCENT, weight='bold')
+    s.save('ssg518-m4-backtracking.svg', OUT)
+
+
+def years(n):
+    return n / 1e6 / 3.15576e7
+
+
+def check_mock4(text):
+    sec = dict(zip(('bfs', 'dfs', 'ucs'), re.split(r'^### \([abcd]\) .*\n', text.split('## Question 2')[0], flags=re.M)[1:4]))
+    for kind, body in sec.items():
+        for i, (n, g, wait) in enumerate(trace(kind), 1):
+            cell = ', '.join(f'{w} ({c})' if kind == 'ucs' else w for w, c in wait)
+            row = f'| {i} | {n} | stop |' if n == 'G' else f'| {i} | {n} | {cell} |'
+            if kind == 'ucs':
+                row = row.replace(f'| {n} |', f'| {n} ({g}) |', 1)
+            assert row in body, (kind, row)
+        assert f"**{', '.join(r[0] for r in trace(kind))}**" in body, kind
+    for k in range(3):
+        assert f"| {k} | {', '.join(limited(k)[1])} |" in text
+    for n, t in ((10, '0.18 seconds'), (15, '12 hours'), (20, '1,900 years')):
+        assert f'| {n} | {factorial(n - 1) // 2:,} | about {t} |' in text, n
+    assert round(factorial(14) / 2 / 1e6 / 3600) == 12 and round(years(factorial(19) / 2), -2) == 1900
+    assert '1 + 3 \\times 3 = 10' in text and '1 + 3 = 4' in text
+
+
+# ================================================================ Mock 5 (2014/2015)
+
+CHART = {1: [(8.5, 12), (10, 12.5), (13, 12.5), (12.5, 12), (8.5, 11), (9.5, 11), (10.5, 11), (8.5, 10), (10, 9.5), (11, 9)],
+         2: [(10, 4.5), (10.5, 4), (10, 3.5), (12.5, 4.5), (13, 4.5), (12.5, 3.5), (13.5, 4), (14, 5.5), (14.5, 5)],
+         3: [(28, 14.5), (28, 15), (28.5, 15), (30, 15), (29, 16.5), (29.5, 17), (30, 17), (33, 16), (36.5, 17), (35, 19)]}
+SAMPLES = {'a': (14, 6.5), 'b': (10, 13.5), 'c': (35, 18)}
+CENTRE = {k: (round(sum(x for x, _ in v) / len(v), 2), round(sum(y for _, y in v) / len(v), 2)) for k, v in CHART.items()}
+
+
+def mark(s, k, x, y):
+    if k == 1:
+        cross(s, x, y, PIX)
+    elif k == 2:
+        s.circle(x, y, 6, INK)
+    else:
+        s.path(f'M {x - 7} {y + 6} l 14 0 l -7 -13 Z', '#ea580c', 1, fill='#ea580c')
+
+
+def chart(solved):
+    s = Svg(680, 420, 'Feature 2 against feature 1 for three classes: crosses near (10, 11), dots near (12, 4) and triangles near '
+                      '(31, 16)' + (', with the three samples and the centre of each class' if solved else ''))
+    p = Plot(s, 60, 30, 580, 300, 0, 40, 0, 20)
+    p.axes(range(0, 41, 2), range(0, 21, 2), 'feature 1 (mm)', 'feature 2 (mm)')
+    for k, pts in CHART.items():
+        for q in pts:
+            mark(s, k, *p.P(*q))
+    for k in CHART:
+        mark(s, k, 170 + 130 * (k - 1), 392)
+        s.text(184 + 130 * (k - 1), 397, f'Class {k}', size=13, anchor='start')
+    if solved:
+        for k, c in CENTRE.items():
+            x, y = p.P(*c)
+            s.rect(x - 7, y - 7, 14, 14, SUN, INK, 2)
+        for n, q in SAMPLES.items():
+            x, y = p.P(*q)
+            s.circle(x, y, 8, TRUE, INK)
+            s.text(x + 13, y - 6, n, size=16, color=TRUE, weight='bold', anchor='start')
+        s.text(350, 414, 'red = sample, yellow square = centre of the class', size=12, color='#374151')
+    s.save('ssg518-m5-chart-solved.svg' if solved else 'ssg518-m5-chart.svg', OUT)
+
+
+def ridge():
+    def v(x, y):
+        return 10 + x + y - 3 * abs(x - y)
+    assert v(2, 2) == 14 and v(3, 3) == 16
+    assert sorted((v(1, 2), v(3, 2), v(2, 1), v(2, 3))) == [10, 10, 12, 12]
+    s = Svg(420, 330, 'A grid of heights with a ridge along the diagonal: 10, 12, 14, 16, 18. From 14 the four allowed steps lead '
+                      'to 12, 12, 10 and 10, though 16 is one diagonal step away')
+    for x in range(5):
+        for y in range(5):
+            px, py = 85 + 50 * x, 230 - 50 * y
+            here, step = (x, y) == (2, 2), abs(x - 2) + abs(y - 2) == 1
+            s.rect(px, py, 50, 50, SUN if here else '#fecaca' if step else '#dbeafe' if x == y else '#ffffff', INK)
+            s.text(px + 25, py + 31, v(x, y), size=16, weight='bold' if x == y else 'normal')
+    s.text(210, 302, 'yellow = you are here, pink = the four steps allowed', size=12, color='#374151')
+    s.text(210, 320, 'blue = the rest of the ridge', size=12, color='#374151')
+    s.save('ssg518-m5-ridge.svg', OUT)
+
+
+def check_mock5(text):
+    assert crypt(['RED', 'ROE'], 'DEER') == [{'D': 1, 'E': 8, 'O': 0, 'R': 9}]
+    for m in (1, 2, 10):
+        assert f'{6 ** m:,}' in text
+    assert 6 ** 10 == 60466176 and 4 ** 10 == 1048576 and round(6 ** 10 / 4 ** 10) == 58 and '58 times' in text
+    assert (6 ** 3 - 1) / 5 == 1 + 6 + 36 == 43
+    for n, t in ((4, '0.01 seconds'), (8, '100 seconds'), (12, '12 days'), (16, '320 years')):
+        assert f'| {n} | {10 ** n:,} | about {t} |' in text, n
+    assert round(1e12 / 1e6 / 86400) == 12 and round(years(1e16), -1) == 320
+    assert CENTRE == {1: (10.2, 11.05), 2: (12.28, 4.33), 3: (30.75, 16.2)}, CENTRE
+    for k, pts in CHART.items():
+        sx, sy = sum(x for x, _ in pts), sum(y for _, y in pts)
+        assert f'| {k} | {len(pts)} | {sx:g} | {sy:g} | ({CENTRE[k][0]:g}, {CENTRE[k][1]:g}) |' in text, (k, len(pts), sx, sy, CENTRE[k])
+    for (n, q), win, body in zip(SAMPLES.items(), (2, 1, 3), re.split(r'^### \([abc]\) ', text.split('## Question 6')[1], flags=re.M)[1:]):
+        near = {k: min(pts, key=lambda c: dist(c, q)) for k, pts in CHART.items()}
+        assert min(near, key=lambda k: dist(near[k], q)) == min(CENTRE, key=lambda k: dist(CENTRE[k], q)) == win
+        for k in CHART:
+            row = f'| {k} | ({near[k][0]:g}, {near[k][1]:g}) | {dist(near[k], q):.2f} | {dist(CENTRE[k], q):.2f} |'
+            assert row in body.replace('**', ''), (n, row)
+
+
 # ================================================================ the paper itself
 
 def check_paper(name, minutes, choose, total, marks):
@@ -346,7 +564,7 @@ def check_paper(name, minutes, choose, total, marks):
     assert len(parts) == len(ids)
     for m, body, sol in parts:
         assert re.findall(r'\((\d+) marks?\)', body) == [m], body[:80]
-        given = [int(x) for x in re.findall(r'\((\d+) marks?[):]', sol)]
+        given = [int(x) for x in re.findall(r'\((\d+) marks?[):,]', sol)]
         assert sum(given) == int(m), (body[:80], given)
         assert '**Revise:**' in sol, body[:80]
         for block in re.findall(r'\\begin\{aligned\}\n(.*?)\n\\end', sol, re.S):
@@ -374,4 +592,11 @@ if __name__ == '__main__':
         draw()
     check_mock3(check_paper('ssg-518-mock-exam-3.md', 180, 4, 100, [
         [5, 10, 7, 3, 3, 3, 3], [6, 8, 2, 2, 2, 2], [8, 4, 10], [6, 5, 7, 4], [6, 8, 8], [4, 8, 4, 6]]))
-    print('all SSG 518 Mock 2 and 3 numbers check out')
+    for draw in (orders, search_vs_game, backtracking, ridge):
+        draw()
+    check_mock4(check_paper('ssg-518-mock-exam-4.md', 180, 4, 100, [[8, 9, 9, 8], [11, 11], [12, 10], [12, 5, 5], [9, 5, 8], [5, 9, 8]]))
+    for solved in (False, True):
+        chart(solved)
+    check_mock5(check_paper('ssg-518-mock-exam-5.md', 180, 4, 100, [
+        [10, 6, 7, 6, 5], [11, 11], [10, 12], [14, 8], [4, 3, 3, 3, 3, 3, 3], [10, 6, 6]]))
+    print('all SSG 518 Mock 2 to 5 numbers check out')

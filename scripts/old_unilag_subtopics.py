@@ -284,6 +284,8 @@ PAPERS = {
     ("Mock Exam 1: the real SSG 518 2025/26 paper", "old-unilag-systems-engineering/500l/ssg-518-mock-exam-1"),
     ("Mock Exam 2: the real 2019/2020 paper (set as SSG 503)", "old-unilag-systems-engineering/500l/ssg-518-mock-exam-2"),
     ("Mock Exam 3: the real 2016/2017 paper (set as SSG 503)", "old-unilag-systems-engineering/500l/ssg-518-mock-exam-3"),
+    ("Mock Exam 4: the real 2015/2016 paper (set as SSG 503)", "old-unilag-systems-engineering/500l/ssg-518-mock-exam-4"),
+    ("Mock Exam 5: the real 2014/2015 paper (set as SSG 503)", "old-unilag-systems-engineering/500l/ssg-518-mock-exam-5"),
     ("Mock Exam 6: classifiers, A*, mutual information and alpha-beta", "old-unilag-systems-engineering/500l/ssg-518-mock-exam-6"),
     ("Mock Exam 7: drawing questions, Gaussian and Parzen classifiers, hill climbing", "old-unilag-systems-engineering/500l/ssg-518-mock-exam-7"),
     ("Mock Exam 8: ROC curves, search trees, water jugs and Nim", "old-unilag-systems-engineering/500l/ssg-518-mock-exam-8"),

@@ -181,7 +181,7 @@ You can draw a vector field, build isoclines and read a portrait. **Next:** [[co
 
 
 - [[control-theory/56-state-space-1|56 — State Space 1: States and the State Equation]]: the suspension's trajectory.
-- [[mathematics/06-calculus/05-ode|Differential equations]]
+- [[mathematics/06-calculus/05-ode/01-what-differential-equations-are|What Differential Equations Are]]
 - [[control-theory/index|Control theory map]]
 
 ## About this lesson

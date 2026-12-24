@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 270" width="640" height="270" role="img">
+<title>Left, a state space search: one path A, C, F from the start to the goal. Right, a game tree: the end positions 3, 5, 2 and 9 are scored, MIN takes 3 and 2, and MAX takes 3</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="150.0" y="26.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">State space search: find a path</text>
+<text x="480.0" y="26.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Game tree: find the best move</text>
+<line x1="150.0" y1="70.0" x2="85.0" y2="135.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="150.0" y1="70.0" x2="215.0" y2="135.0" stroke="#dc2626" stroke-width="4"/>
+<line x1="85.0" y1="135.0" x2="50.0" y2="200.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="85.0" y1="135.0" x2="120.0" y2="200.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="215.0" y1="135.0" x2="180.0" y2="200.0" stroke="#dc2626" stroke-width="4"/>
+<line x1="215.0" y1="135.0" x2="250.0" y2="200.0" stroke="#1f2933" stroke-width="2"/>
+<circle cx="150.0" cy="70.0" r="16" fill="#ffffff" stroke="#1f2933"/>
+<text x="150.0" y="75.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A</text>
+<circle cx="85.0" cy="135.0" r="16" fill="#ffffff" stroke="#1f2933"/>
+<text x="85.0" y="140.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">B</text>
+<circle cx="215.0" cy="135.0" r="16" fill="#ffffff" stroke="#1f2933"/>
+<text x="215.0" y="140.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">C</text>
+<circle cx="50.0" cy="200.0" r="16" fill="#ffffff" stroke="#1f2933"/>
+<text x="50.0" y="205.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">D</text>
+<circle cx="120.0" cy="200.0" r="16" fill="#ffffff" stroke="#1f2933"/>
+<text x="120.0" y="205.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">E</text>
+<circle cx="180.0" cy="200.0" r="16" fill="#fde68a" stroke="#1f2933"/>
+<text x="180.0" y="205.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">F</text>
+<circle cx="250.0" cy="200.0" r="16" fill="#ffffff" stroke="#1f2933"/>
+<text x="250.0" y="205.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">G</text>
+<line x1="480.0" y1="70.0" x2="415.0" y2="135.0" stroke="#dc2626" stroke-width="4"/>
+<line x1="480.0" y1="70.0" x2="545.0" y2="135.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="415.0" y1="135.0" x2="380.0" y2="200.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="415.0" y1="135.0" x2="450.0" y2="200.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="545.0" y1="135.0" x2="510.0" y2="200.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="545.0" y1="135.0" x2="580.0" y2="200.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="448.0" y="55.0" width="64.0" height="30.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="480.0" y="75.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">MAX 3</text>
+<rect x="383.0" y="120.0" width="64.0" height="30.0" fill="#fde68a" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="415.0" y="140.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">MIN 3</text>
+<rect x="513.0" y="120.0" width="64.0" height="30.0" fill="#fde68a" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="545.0" y="140.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">MIN 2</text>
+<circle cx="380.0" cy="200.0" r="16" fill="#ffffff" stroke="#1f2933"/>
+<text x="380.0" y="205.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">3</text>
+<circle cx="450.0" cy="200.0" r="16" fill="#ffffff" stroke="#1f2933"/>
+<text x="450.0" y="205.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">5</text>
+<circle cx="510.0" cy="200.0" r="16" fill="#ffffff" stroke="#1f2933"/>
+<text x="510.0" y="205.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2</text>
+<circle cx="580.0" cy="200.0" r="16" fill="#ffffff" stroke="#1f2933"/>
+<text x="580.0" y="205.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">9</text>
+<text x="150.0" y="250.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">answer: the path A, C, F</text>
+<text x="480.0" y="250.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">answer: play left, worth 3</text>
+</svg>
