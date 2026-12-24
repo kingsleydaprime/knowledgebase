@@ -1,30 +1,48 @@
-<svg role="img" width="933pt" height="73pt"
- viewBox="0.00 0.00 933.00 73.00" xmlns="http://www.w3.org/2000/svg">
-<title>Payment, paid_at and receipt job in one transaction: settling flips the payment with the conditional update, sets paid_at, then enqueues send_receipt on the same transaction with dedupe key receipt payment id, so a crash anywhere rolls all of it back and a paid order without its receipt job cannot exist.</title>
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 914.8,-55.08 914.8,18 -18,18"/>
+<svg role="img" width="770pt" height="125pt"
+ viewBox="0.00 0.00 770.00 125.00" xmlns="http://www.w3.org/2000/svg">
+<title>One transaction does three things: the payment becomes succeeded, the order gets paid_at, and the job send-receipt is written down. If any of them fails, none of them is saved. A second webhook finds the payment succeeded and adds nothing</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 107)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-107 752.25,-107 752.25,18 -18,18"/>
+<g id="clust1" class="cluster">
+<path fill="white" stroke="#1f2933" stroke-dasharray="5,2" d="M174.1,-8C174.1,-8 578.9,-8 578.9,-8 584.9,-8 590.9,-14 590.9,-20 590.9,-20 590.9,-69 590.9,-69 590.9,-75 584.9,-81 578.9,-81 578.9,-81 174.1,-81 174.1,-81 168.1,-81 162.1,-75 162.1,-69 162.1,-69 162.1,-20 162.1,-20 162.1,-14 168.1,-8 174.1,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="376.5" y="-65.6" font-family="Helvetica,Arial,sans-serif" font-size="12.00">one transaction: all three, or none</text>
+</g>
 <g id="node1" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M219.6,-37.08C219.6,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 219.6,0 219.6,0 225.6,0 231.6,-6 231.6,-12 231.6,-12 231.6,-25.08 231.6,-25.08 231.6,-31.08 225.6,-37.08 219.6,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="115.8" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">markSucceeded transaction begins</text>
-<text xml:space="preserve" text-anchor="middle" x="115.8" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">conditional payment update wins</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M122.1,-52C122.1,-52 12,-52 12,-52 6,-52 0,-46 0,-40 0,-40 0,-28 0,-28 0,-22 6,-16 12,-16 12,-16 122.1,-16 122.1,-16 128.1,-16 134.1,-22 134.1,-28 134.1,-28 134.1,-40 134.1,-40 134.1,-46 128.1,-52 122.1,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="67.05" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">webhook: Ada paid</text>
 </g>
 <g id="node2" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M533.45,-37.08C533.45,-37.08 275.6,-37.08 275.6,-37.08 269.6,-37.08 263.6,-31.08 263.6,-25.08 263.6,-25.08 263.6,-12 263.6,-12 263.6,-6 269.6,0 275.6,0 275.6,0 533.45,0 533.45,0 539.45,0 545.45,-6 545.45,-12 545.45,-12 545.45,-25.08 545.45,-25.08 545.45,-31.08 539.45,-37.08 533.45,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="404.52" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders.paid_at set where still null</text>
-<text xml:space="preserve" text-anchor="middle" x="404.52" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">row count 1 means this caller paid the order</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M298.95,-52C298.95,-52 182.1,-52 182.1,-52 176.1,-52 170.1,-46 170.1,-40 170.1,-40 170.1,-28 170.1,-28 170.1,-22 176.1,-16 182.1,-16 182.1,-16 298.95,-16 298.95,-16 304.95,-16 310.95,-22 310.95,-28 310.95,-28 310.95,-40 310.95,-40 310.95,-46 304.95,-52 298.95,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="240.52" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">payment succeeded</text>
 </g>
-<g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M232.18,-18.54C239.4,-18.54 246.72,-18.54 254.07,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="253.86,-21.34 261.86,-18.54 253.86,-15.74 253.86,-21.34"/>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M134.35,-34C142.86,-34 151.64,-34 160.33,-34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="160.2,-36.8 168.2,-34 160.2,-31.2 160.2,-36.8"/>
 </g>
 <g id="node3" class="node">
-<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M884.8,-37.08C884.8,-37.08 589.45,-37.08 589.45,-37.08 583.45,-37.08 577.45,-31.08 577.45,-25.08 577.45,-25.08 577.45,-12 577.45,-12 577.45,-6 583.45,0 589.45,0 589.45,0 884.8,0 884.8,0 890.8,0 896.8,-6 896.8,-12 896.8,-12 896.8,-25.08 896.8,-25.08 896.8,-31.08 890.8,-37.08 884.8,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="737.12" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">enqueue send_receipt on the same transaction</text>
-<text xml:space="preserve" text-anchor="middle" x="737.12" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">dedupe key receipt&#45;17: crash rolls everything back</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M417.3,-52C417.3,-52 358.95,-52 358.95,-52 352.95,-52 346.95,-46 346.95,-40 346.95,-40 346.95,-28 346.95,-28 346.95,-22 352.95,-16 358.95,-16 358.95,-16 417.3,-16 417.3,-16 423.3,-16 429.3,-22 429.3,-28 429.3,-28 429.3,-40 429.3,-40 429.3,-46 423.3,-52 417.3,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="388.12" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">order paid</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M311.34,-34C320.14,-34 329,-34 337.41,-34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="337.16,-36.8 345.16,-34 337.16,-31.2 337.16,-36.8"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M570.9,-52C570.9,-52 477.3,-52 477.3,-52 471.3,-52 465.3,-46 465.3,-40 465.3,-40 465.3,-28 465.3,-28 465.3,-22 471.3,-16 477.3,-16 477.3,-16 570.9,-16 570.9,-16 576.9,-16 582.9,-22 582.9,-28 582.9,-28 582.9,-40 582.9,-40 582.9,-46 576.9,-52 570.9,-52"/>
+<text xml:space="preserve" text-anchor="middle" x="524.1" y="-28.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">job send&#45;receipt</text>
 </g>
 <g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M545.73,-18.54C552.97,-18.54 560.27,-18.54 567.59,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="567.34,-21.34 575.34,-18.54 567.34,-15.74 567.34,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M429.69,-34C437.83,-34 446.6,-34 455.38,-34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="455.37,-36.8 463.37,-34 455.37,-31.2 455.37,-36.8"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M722.25,-52.54C722.25,-52.54 630.9,-52.54 630.9,-52.54 624.9,-52.54 618.9,-46.54 618.9,-40.54 618.9,-40.54 618.9,-27.46 618.9,-27.46 618.9,-21.46 624.9,-15.46 630.9,-15.46 630.9,-15.46 722.25,-15.46 722.25,-15.46 728.25,-15.46 734.25,-21.46 734.25,-27.46 734.25,-27.46 734.25,-40.54 734.25,-40.54 734.25,-46.54 728.25,-52.54 722.25,-52.54"/>
+<text xml:space="preserve" text-anchor="middle" x="676.58" y="-35.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">later: a worker</text>
+<text xml:space="preserve" text-anchor="middle" x="676.58" y="-21.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sends the email</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M583.28,-34C591.78,-34 600.59,-34 609.24,-34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="609.03,-36.8 617.03,-34 609.03,-31.2 609.03,-36.8"/>
 </g>
 </g>
 </svg>

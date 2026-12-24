@@ -4,105 +4,363 @@ id: f5cca3d9-5f49-46dc-81b3-8959c3106fa5
 
 # Background Jobs and Queues 2: Using Jobs Safely
 
-**Using a job safely means every producer enqueues at its honest moment under a dedupe key, every delayed or lost piece of work is still findable in Postgres, and every worker can be stopped without losing the job in its hands.**
+**A job is safe when it can come late, run twice or run after the world has changed, and still do no harm.**
 
 ## Before you start
 <!-- bite: 0dfc86f0-20de-402f-a0f2-47f78410b53c -->
 
-You should have the Postgres queue, the `Jobs` door, the processors and the worker profile from [[backend/frameworks/spring-boot/05-what-real-products-need/041-background-jobs-1|Background Jobs and Queues 1: Queues and a Worker]].
+You should have the queue and the worker from [[backend/frameworks/spring-boot/05-what-real-products-need/041-background-jobs-1|Background Jobs 1]].
 
 After this lesson you will be able to:
 
-1. Delay jobs with `available_at` and schedule maintenance kinds with a planner tick whose dedupe keys name the slot.
-2. Close the crash gap between two writes with a sweeper that re-derives lost work from Postgres truth — and reclaim stuck `running` rows by lease expiry.
-3. Stop workers politely on context close, watch queue counts behind a permission gate, and test processors as plain methods against fakes and a fake clock.
+1. Write down a job that should run in an hour.
+2. Make a job for every hour, exactly one, even with five workers.
+3. Do heavy work, like making photos smaller, without hurting the shop.
+4. See at a glance if the queue is stuck.
 
 ## What using a job safely means
 <!-- bite: c26c1d22-8f7a-47ed-ae05-fa66a0cebaf6 -->
 
-The queue and worker run. So how do jobs get scheduled for later, what happens to work lost between two writes, how do workers stop politely, and how do we know the queues are healthy? The queue mechanics from part 1 are the easy half; this lesson is the discipline around them.
+A receipt goes out a second after the payment. In a second, not much changes. But a job that waits for an hour wakes up in a different world. The order may be cancelled. The dish may have a new photo.
 
-This is part 2 of 3. Part 3 makes the daily timetable trustworthy.
+So such a job carries no orders like "send this email". It carries a question: "Is it still right to do this?" It looks into the database first, and then decides.
 
 ## Where we stopped
 <!-- bite: 13e63018-7ddc-4ddb-887f-10f7756c7a20 -->
 
-Part 1 left three producers half-wired: the receipt rides in its transaction, but the delivery wakeup and the photo job enqueue after their main writes, and nothing runs later or on a timetable. Crash between those two writes and the work is gone — the one gap the Postgres queue didn't close by itself.
+The worker sends receipts and webhooks. Three things are still open:
+
+1. Mama would like to ask her guests how the food was.
+2. Photos from a phone are far too big for the menu.
+3. If a webhook from Paystack gets lost and Ada never comes back, nobody asks about her payment.
 
 ## Terms used in this lesson
 <!-- bite: a45b1a17-e7eb-4925-8081-d2d5695db83b -->
 
-1. **Delayed job**: This is a job whose `available_at` is in the future. It sits in the table, invisible to claims, until its time arrives.
-2. **Planner tick**: This is a small periodic check that enqueues scheduled kinds for the current slot. Naming the slot in the dedupe key is what stops five workers enqueueing five copies.
-3. **Sweeper**: This is a scheduled job that compares Postgres truth against the queue and re-enqueues anything missing, under the same dedupe keys, so repeats are no-ops.
+1. **Delayed job**: A job that nobody may take before a certain time.
+2. **Planner**: A piece of code that writes down jobs because the clock says so.
+3. **Backlog**: Jobs that should have run already.
+4. **Decompression bomb**: A small file that becomes gigantic when you open it.
 
-## Step 1: using the jobs (the producers, finished)
+## Step 1: three new kinds
 <!-- bite: 600a3aa8-89c8-46d8-90ad-810b4efc441e -->
 
-Three producers now call the one door from part 1, `Jobs`, and each at its honest moment:
+In `JobKind`:
 
 ```java
-// payments settle (inside markSucceeded's transaction, from Background Jobs 1):
-jobsStore.enqueue("send_receipt", "{\"payment_id\":" + payment.id() + "}",
-        "receipt-" + payment.id(), 0);
-
-// orders ready (updateStatus, after the status change):
-UUID deliveryId = deliveries.enqueue("okada-riders", deliveryUrl, "order.ready", Map.of(...));
-jobs.deliverWebhook(deliveryId);                       // wakeup, dedupe webhook-<id>
-
-// photo upload (Security 2's route, after the save):
-jobs.processPhoto(dishId, fileName);                   // dedupe photo-<file_name>
+    SEND_WEBHOOK("send-webhook", 10, 15),
+    ASK_FOR_REVIEW("ask-for-review", 5, 5),
+    SHRINK_PHOTO("shrink-photo", 1, 3),       // hard work for the processor, so one at a time
+    CHECK_PAYMENTS("check-payments", 1, 3);
 ```
 
-The receipt enqueue is the special one: it happens **inside the settle transaction**, so the job and the paid order commit or roll back together. The other two are ordinary enqueues after their own writes — and the sweeper in Step 3 exists precisely because "after" can crash.
+Look at the first number. Sending an email is mostly waiting, so five at once are fine. Making a photo smaller keeps the processor busy, and needs a lot of memory. Five at once would only get in each other's way.
 
-## Step 2: later, and on a timetable
+## Step 2: in an hour
 <!-- bite: 199721cb-f2d1-4254-ab34-6bad5d55ea70 -->
 
-**Delayed jobs.** Some work should happen later. Say Mama wants a "how was your food?" email an hour after an order is collected. When the kitchen marks an order `collected`, the service enqueues with a delay — the `Jobs` door gains one method, and `OrdersService`'s ready branch gains its sibling:
+When an order is `collected`, we write down a job for later. `OrdersService` gets a `JobsStore` as its last argument, and `changeStatus` learns one more thing, right after the part about `ready`:
 
 ```java
-    // in Jobs.java / PgJobs.java (this lesson's addition to the door):
-    void sendReviewRequest(long orderId);
+            if ("collected".equals(status)) {
+                jobs.add(JobKind.ASK_FOR_REVIEW, String.valueOf(orderId), Duration.ofHours(1));
+            }
 ```
 
+(`OrdersServiceTest` and `OrderOwnershipTest` need one more `null`.)
+
+There's no timer anywhere that counts an hour. The row just has a `run_at` in the future, and no worker takes it before that. You can restart everything in between.
+
+`orders/ReviewJob.java`:
+
 ```java
+package com.mamaput.mamaput.orders;
+
+import com.mamaput.mamaput.auth.User;
+import com.mamaput.mamaput.auth.UsersRepository;
+import com.mamaput.mamaput.jobs.JobHandler;
+import com.mamaput.mamaput.jobs.JobKind;
+import com.mamaput.mamaput.shared.Mailer;
+import org.springframework.stereotype.Component;
+
+@Component
+public class ReviewJob implements JobHandler {
+
+    private final OrdersRepository orders;
+    private final UsersRepository users;
+    private final Mailer mailer;
+
+    public ReviewJob(OrdersRepository orders, UsersRepository users, Mailer mailer) {
+        this.orders = orders;
+        this.users = users;
+        this.mailer = mailer;
+    }
+
     @Override
-    public void sendReviewRequest(long orderId) {
-        store.enqueue("send_review_request", payload(Map.of("order_id", orderId)),
-                "review-" + orderId, 3600);
+    public JobKind kind() {
+        return JobKind.ASK_FOR_REVIEW;
+    }
+
+    @Override
+    public void run(String orderId) {
+        Order order = orders.findById(Long.parseLong(orderId)).orElseThrow();
+        if (order.customerId() == null || !order.status().equals("collected")) {
+            return;   // an hour is long: maybe the cook tapped the wrong order, and changed it back
+        }
+        User customer = users.findById(order.customerId()).orElseThrow();
+        mailer.send(customer.email(), "How was your food?",
+                "Hello " + customer.name() + ", tell Mama how order " + order.id() + " was.");
+    }
+}
+```
+
+If all workers are off for a night, this email comes in the morning. Late is fine here. It wouldn't be fine for "your food is ready". For a job like that, look at the time inside the handler, and do nothing if it's too late.
+
+If this job runs twice, Ada gets two emails. We don't write down that it was sent, because it's only a friendly question. For a receipt we did. You decide each time how bad "twice" is.
+
+## Seeing a delayed job
+<!-- bite: 75cb058c-4b42-448d-96d6-173a35fcd014 -->
+
+![An order is collected at 13:00. In the same transaction a job is written down with run_at 14:00. Until then no worker can take it, and restarting changes nothing. At 14:00 a worker takes it, checks that the order is still collected, and sends the email.](../../../images/sb7-delayed.svg)
+
+## Step 3: photos on a diet
+<!-- bite: 6abe023c-c75f-489b-85cd-9acc27c185b3 -->
+
+A phone makes photos of 4000 by 3000 dots. The menu shows them as wide as your hand. Every guest downloads megabytes for nothing.
+
+The upload stays quick. It saves the big photo, shows it, and writes down a job. In `PhotoService`, which gets a `JobsStore`:
+
+```java
+    @Transactional
+    public Dish setPhoto(long dishId, byte[] photo) {
+        if (menuRepository.findById(dishId).isEmpty()) {
+            throw new DishNotFoundException(dishId);   // before we save anything
+        }
+        String name = storage.save(photo, realType(photo));
+        Dish dish = menuRepository.setPhoto(dishId, name)
+                .orElseThrow(() -> new DishNotFoundException(dishId));
+        jobs.add(JobKind.SHRINK_PHOTO, name, Duration.ZERO);
+        return dish;
     }
 ```
 
+`@Transactional` does the same as our `Transactions` helper: the dish and the job are saved together, or neither.
+
+`PhotoStorage` can only save so far. Add:
+
 ```java
-        if ("collected".equals(status)) {
-            jobs.sendReviewRequest(updated.id());
-        }
+    public byte[] read(String name) throws IOException {
+        return Files.readAllBytes(folder.resolve(name));
+    }
 ```
 
-The job sits in `jobs` with `available_at` an hour out, `status='queued'`, invisible to `claimDue` until the clock passes. A restart loses nothing — it's a row. (The review-request processor itself is a `sendReceipt`-shaped method: read the order and its customer, mail them. It earns no new machinery, and its two lookups are why `Processors` gains the orders and users repositories in this lesson.)
+`menu/PhotoJob.java`:
 
-**Scheduled jobs.** Payments and Webhooks 2's safety net: once an hour, check every payment still `started` after 15 minutes; every ten minutes, sweep for lost enqueues. In our Postgres shape there is no broker scheduler to upsert into; instead the worker runs a **planner tick** — a small `@Scheduled` method beside the claim poll that, every 60 seconds, asks "which scheduled slots became due?" and enqueues one job per slot, deduped by slot name. `jobs/Planner.java`, this lesson's version (part 3 makes the daily half of it trustworthy):
+```java
+package com.mamaput.mamaput.menu;
+
+import com.mamaput.mamaput.jobs.JobHandler;
+import com.mamaput.mamaput.jobs.JobKind;
+import java.io.IOException;
+import java.io.UncheckedIOException;
+import java.util.Optional;
+import org.springframework.stereotype.Component;
+
+@Component
+public class PhotoJob implements JobHandler {
+
+    private final PhotoStorage storage;
+    private final MenuRepository menuRepository;
+
+    public PhotoJob(PhotoStorage storage, MenuRepository menuRepository) {
+        this.storage = storage;
+        this.menuRepository = menuRepository;
+    }
+
+    @Override
+    public JobKind kind() {
+        return JobKind.SHRINK_PHOTO;
+    }
+
+    @Override
+    public void run(String photo) {
+        Optional<byte[]> small;
+        try {
+            small = PhotoShrinker.shrink(storage.read(photo));
+        } catch (IOException ex) {
+            throw new UncheckedIOException(ex);
+        }
+        if (small.isPresent()) {
+            // Twice? Then the first small one is a file that nobody shows.
+            menuRepository.swapPhoto(photo, storage.save(small.get(), "jpg"));
+        }
+    }
+}
+```
+
+The worker and the app must see the same folder. On one computer they do. With several, the photos need a shared place, and that's a later lesson.
+
+## Step 3: a newer photo wins
+<!-- bite: b377772d-e985-494f-94d7-b60190dcfed1 -->
+
+While the job works, Mama may upload a better photo. If the job then wrote "photo = the small one", her new photo would be gone. So it says which photo it means to replace. In `PgMenuRepository`:
+
+```java
+    @Override
+    public void swapPhoto(String oldPhoto, String newPhoto) {
+        jdbc.update("UPDATE dishes SET photo = :new WHERE photo = :old", Map.of("new", newPhoto, "old", oldPhoto));
+    }
+```
+
+If no dish shows the old photo any more, nothing happens. This also makes a second run harmless. Add the method to `MenuRepository`, and the twin in memory:
+
+```java
+    public synchronized void swapPhoto(String oldPhoto, String newPhoto) {
+        List.copyOf(dishes).stream().filter(dish -> oldPhoto.equals(dish.photo()))
+                .forEach(dish -> setPhoto(dish.id(), newPhoto));
+    }
+```
+
+`FakeMenuRepository` in `OrdersServiceTest` needs it too. It may just throw, like its other methods.
+
+## Step 4: opening a stranger's picture
+<!-- bite: 92e81103-82ab-4ca0-9a64-1e7e05795b8f -->
+
+`menu/PhotoShrinker.java`:
+
+```java
+package com.mamaput.mamaput.menu;
+
+import java.awt.Color;
+import java.awt.Graphics2D;
+import java.awt.RenderingHints;
+import java.awt.geom.AffineTransform;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
+import java.nio.charset.StandardCharsets;
+import java.util.Iterator;
+import java.util.Optional;
+import javax.imageio.ImageIO;
+import javax.imageio.ImageReader;
+import javax.imageio.stream.ImageInputStream;
+
+/** Makes a big photo small enough for a phone. */
+final class PhotoShrinker {
+
+    static final int LONGEST_SIDE = 1024;
+    static final long MOST_PIXELS = 25_000_000;   // about 100 MB of memory, once it's unpacked
+
+    private PhotoShrinker() {
+    }
+
+    /** The smaller photo as a JPEG. Empty if we can't read it, or if it's small already. */
+    static Optional<byte[]> shrink(byte[] photo) throws IOException {
+        try (ImageInputStream input = ImageIO.createImageInputStream(new ByteArrayInputStream(photo))) {
+            Iterator<ImageReader> readers = ImageIO.getImageReaders(input);
+            if (!readers.hasNext()) {
+                return Optional.empty();   // WebP: Java can't open it by itself
+            }
+            ImageReader reader = readers.next();
+            try {
+                reader.setInput(input);
+                long width = reader.getWidth(0);   // this only reads the beginning of the file
+                long height = reader.getHeight(0);
+                if (width * height > MOST_PIXELS || Math.max(width, height) <= LONGEST_SIDE) {
+                    return Optional.empty();
+                }
+                return Optional.of(draw(reader.read(0), quarterTurns(photo)));
+            } finally {
+                reader.dispose();
+            }
+        }
+    }
+
+    private static byte[] draw(BufferedImage big, int turns) throws IOException {
+        double scale = (double) LONGEST_SIDE / Math.max(big.getWidth(), big.getHeight());
+        double width = big.getWidth() * scale;
+        double height = big.getHeight() * scale;
+        boolean onItsSide = turns % 2 == 1;
+        BufferedImage small = new BufferedImage((int) Math.max(1, onItsSide ? height : width),
+                (int) Math.max(1, onItsSide ? width : height), BufferedImage.TYPE_INT_RGB);
+        Graphics2D pen = small.createGraphics();
+        pen.setColor(Color.WHITE);   // see-through parts of a PNG would turn black
+        pen.fillRect(0, 0, small.getWidth(), small.getHeight());
+        pen.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_BILINEAR);
+        AffineTransform place = AffineTransform.getTranslateInstance(small.getWidth() / 2.0, small.getHeight() / 2.0);
+        place.quadrantRotate(turns);
+        place.scale(scale, scale);
+        place.translate(-big.getWidth() / 2.0, -big.getHeight() / 2.0);
+        pen.drawImage(big, place, null);
+        pen.dispose();
+        ByteArrayOutputStream jpeg = new ByteArrayOutputStream();
+        ImageIO.write(small, "jpg", jpeg);
+        return jpeg.toByteArray();
+    }
+
+    /**
+     * Phones often save a photo lying on its side, with a note inside the file: "turn me".
+     * Our small copy has no such note, so we turn it ourselves. Returns how many quarter turns to the right.
+     */
+    static int quarterTurns(byte[] photo) {
+        String start = new String(photo, 0, Math.min(photo.length, 65_536), StandardCharsets.ISO_8859_1);
+        int note = start.indexOf("Exif\0\0") + 6;
+        if (note < 6 || note + 8 > start.length()) {
+            return 0;
+        }
+        ByteBuffer exif = ByteBuffer.wrap(photo, note, start.length() - note).slice();
+        exif.order(start.startsWith("II", note) ? ByteOrder.LITTLE_ENDIAN : ByteOrder.BIG_ENDIAN);
+        try {
+            int list = exif.getInt(4);
+            for (int i = 0; i < exif.getShort(list); i++) {
+                int entry = list + 2 + i * 12;
+                if (exif.getShort(entry) == 0x0112) {   // the number of the note about turning
+                    return switch (exif.getShort(entry + 8)) {
+                        case 6 -> 1;
+                        case 3 -> 2;
+                        case 8 -> 3;
+                        default -> 0;
+                    };
+                }
+            }
+        } catch (IndexOutOfBoundsException ex) {
+            return 0;   // the notes are broken, so we don't believe them
+        }
+        return 0;
+    }
+}
+```
+
+**The bomb.** Our limit from [[backend/frameworks/spring-boot/04-who-can-do-what/033-security-2|Security 2]] checks how big the *file* is. But a picture of 50,000 by 50,000 white dots fits in a tiny file, and needs 10 GB when it's opened. So we first read only the size, from the beginning of the file. Too many dots, and we don't open it.
+
+**The photo on its side.** Many phones save the photo as the sensor sees it, and add a note: "turn me a quarter". Our small copy doesn't have that note, so without `quarterTurns` the jollof would stand on its edge. This is the hardest code of the lesson. If you like, take it as it is.
+
+**What stays big.** Java can't open WebP by itself, so those photos stay as they are. Everything in the menu still works. It's just heavier.
+
+The note has one good side: it often also says *where* the photo was taken. The small copy doesn't carry that any more. The big original stays in the folder, though.
+
+## Step 5: every hour, once
+<!-- bite: 5c4d033d-b5b5-43c8-9449-01e5572d34ba -->
+
+`jobs/Planner.java`:
 
 ```java
 package com.mamaput.mamaput.jobs;
 
 import java.time.Clock;
-import java.time.Instant;
-import java.time.ZoneOffset;
-import java.time.format.DateTimeFormatter;
+import java.time.Duration;
+import java.time.temporal.ChronoUnit;
 import org.springframework.context.annotation.Profile;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
+/** Writes down the jobs that nobody asks for, because the clock does. */
 @Component
 @Profile("worker")
 public class Planner {
-
-    private static final DateTimeFormatter HOUR_SLOT =
-            DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH").withZone(ZoneOffset.UTC);
-    private static final DateTimeFormatter TEN_MINUTE_SLOT =
-            DateTimeFormatter.ofPattern("yyyy-MM-dd'T'HH:mm").withZone(ZoneOffset.UTC);
 
     private final JobsStore store;
     private final Clock clock;
@@ -112,283 +370,313 @@ public class Planner {
         this.clock = clock;
     }
 
-    @Scheduled(fixedDelay = 60000)
-    public void tick() {
-        plan(clock.instant());
-    }
-
-    public void plan(Instant now) {
-        store.enqueue("check_unsettled", "{}",
-                "check-unsettled-" + HOUR_SLOT.format(now), 0);
-        Instant bucket = now.minusSeconds(now.getEpochSecond() % 600);
-        store.enqueue("sweep_lost", "{}",
-                "sweep-lost-" + TEN_MINUTE_SLOT.format(bucket), 0);
+    /** Every minute, in every worker. The job is named after the hour, so each hour has one. */
+    @Scheduled(fixedRate = 60_000)
+    public void plan() {
+        String hour = clock.instant().truncatedTo(ChronoUnit.HOURS).toString();   // 2026-12-24T10:00:00Z
+        store.add(JobKind.CHECK_PAYMENTS, hour, Duration.ZERO);
     }
 }
 ```
 
-(Five workers ticking at once enqueue the same slot key five times; the partial unique index admits one. That is the whole trick — naming the slot *is* the schedule's memory. And notice what a missed hour means in this version: while every worker is down, no tick runs, so those slots are simply never enqueued. Part 3 fixes exactly that hole with run claims and catch-up policies; here, the dedupe key alone prevents duplicates among living workers.)
+Every worker does this every minute. So at 14:00, 14:01, 14:02… they all write down "check-payments, 14:00". And because `(kind, about)` is unique, only the very first one counts.
 
-The worker's kind table gains the two maintenance kinds, one edited line in `WorkerLoop.CONCURRENCY` (the `Map.of` grows from three entries to five: `check_unsettled` capped at 1, `sweep_lost` at 1 — maintenance is serial by nature, and a second sweeper instance would only contend for the same rows):
+That's the whole trick: **give the job the name of its hour**. We don't need to choose a boss among the workers. And if the one that planned it dies, any other can do the job.
 
-```java
-    static final Map<String, Integer> CONCURRENCY = Map.of(
-            "send_receipt", 5,
-            "deliver_webhook", 10,
-            "process_photo", 1,
-            "check_unsettled", 1,
-            "sweep_lost", 1);
-```
-
-and `WorkerLoop.runOne`'s switch gains the two cases calling the new processors below.
-
-## Worked example 1: the review request that waits an hour
-<!-- bite: 57493efa-44e2-4e12-bb52-1275025fce64 -->
-
-Order 42 is collected at 14:00. `sendReviewRequest(42)` enqueues with delay 3600 seconds and dedupe key `review-42`:
-
-| Moment | `available_at` | A claim then sees |
-|---|---|---|
-| 14:00 + 0 s | 15:00 | nothing — row invisible |
-| 14:30 | 15:00 | nothing — and a restart here loses nothing, the row is in Postgres |
-| 15:00 exactly | 15:00 | the row (`available_at <= now()`) |
-| 15:00 + 1 s | 15:00 | the row, runs, customer mailed an hour late rather than never |
-
-Re-enqueue at 14:10 (a retried status change): the dedupe key already exists, the insert is a no-op, and there is still exactly one review request. "Late is fine" is this job's policy, written down; part 3 examines the jobs where late is wrong.
-
-## Seeing a delayed job
-<!-- bite: 75cb058c-4b42-448d-96d6-173a35fcd014 -->
-
-The hour from the worked example, and why being down for it changes nothing.
-
-![A delayed job: enqueue sets available_at one hour ahead with a dedupe key, claims before that moment cannot see the row, a worker restart loses nothing because the row waits in Postgres, and the first claim after the hour runs it late rather than never.](../../../images/sb7-delayed.svg)
-
-## Step 3: the gap that remains, and the sweeper
-<!-- bite: 5c4d033d-b5b5-43c8-9449-01e5572d34ba -->
-
-With the queue in Postgres, the classic two-database gap (commit in Postgres, enqueue in a broker, crash between) is mostly gone — the receipt job literally shares `markSucceeded`'s transaction. What remains is every *other* producer: the delivery wakeup enqueued after the status change, the photo job after the upload. Crash between those writes and the work is lost.
-
-The fix is the same reasoning as before: let **Postgres be the truth** and check it now and then. Everything a job is about is already written down: a paid payment with no `receipt_sent_at`, a webhook delivery with no `delivered_at`. So every ten minutes the sweeper (Step 2's scheduled job) looks for those and queues them again. The two maintenance processors, added to `Processors` (its constructor gains, appended after the `Clock`: `PaymentsService`, `PaymentProvider`, the `Jobs` door, the orders repository and the users repository — the tool-belt grows again, and the container wires it the same way; the class also gains a logger for the check's failures below):
-
-```java
-    public String checkUnsettled(Job job) {
-        int checked = 0;
-        for (Payment payment : payments.startedBetween(15, 24)) {
-            try {
-                paymentsService.settle(payment.reference(), provider.verify(payment.reference()));
-                checked++;
-            } catch (Exception ex) {
-                LOGGER.log(Level.WARNING, "unsettled check failed for {0}: {1}",
-                        payment.reference(), ex.getClass().getSimpleName());
-            }
-        }
-        return "checked=" + checked;
-    }
-
-    public String sweepLost(Job job) {
-        var receipts = payments.paidWithoutReceiptSent(10);
-        receipts.forEach(jobs::sendReceipt);
-        var lostDeliveries = deliveries.undeliveredOlderThan(10);
-        lostDeliveries.forEach(jobs::deliverWebhook);
-        return "receipts=" + receipts.size() + ",webhooks=" + lostDeliveries.size();
-    }
-```
-
-with the two new repository queries joining `PaymentsRepository` in this lesson (`startedBetween`: `status = 'started'` with `created_at` between `now() - make_interval(hours => :maxHours)` and `now() - make_interval(mins => :minMinutes)`; `paidWithoutReceiptSent`: `status = 'succeeded' AND receipt_sent_at IS NULL AND settled_at < now() - make_interval(mins => :minutes)` — PostgreSQL and in-memory twin alike), and `Processors` gaining a logger for the check's failures. Every payment goes through the same `settle` as the webhook and the verify route. That's three doors into one room, and the room is safe to enter twice.
-
-This is safe because of the dedupe keys from Background Jobs 1. If the job does exist (it's just waiting for its next retry), enqueueing again with the same key does nothing. If it was really lost, now it exists. The "older than 10 minutes" stops the sweeper from racing with work queued a second ago and about to run. (Both queries also exclude terminal rows: `undeliveredOlderThan` leaves out deliveries given up on — parked at `9999-01-01` — so the sweeper doesn't resurrect them every ten minutes. The same shape, re-queueing `requested` refunds older than ten minutes under their dedupe key, is how the refunds work later in the money arc will defend itself.)
-
-Two different recoveries live in this step, and keeping them apart matters:
-
-1. **Stuck `running` rows** — a worker died mid-job. No sweeper job is needed: `claimDue` already includes rows whose lease expired (`status = 'running' AND lease_expires_at < now()`), so the next poll anywhere reclaims them. The lease expiry *is* the reclaim.
-2. **Never-enqueued work** — a crash between two writes. No lease exists to expire; only the sweeper, re-deriving from Postgres truth, can restore it.
-
-## Worked example 2: the wakeup that was lost, restored once
-<!-- bite: 818176ac-6b9a-416a-ac9d-87042a0f8526 -->
-
-Walk the crash from Step 3 with real rows. Order 42 is marked ready; the delivery row `d-1` is written; the app is killed before `jobs.deliverWebhook(d-1)` runs. Ten minutes later the sweeper ticks:
-
-| Moment | Postgres truth | Sweeper action |
-|---|---|---|
-| t=0 | delivery `d-1` undelivered, no job row | — (crash) |
-| t=10 min | `undeliveredOlderThan(10)` returns `d-1` | enqueue `deliver_webhook`, key `webhook-d-1` → inserted |
-| t=20 min | same row still undelivered (worker busy, or delivery retrying) | enqueue again, same key → **no-op**, insert returns false |
-| t≈21 min | worker claims the one job | sends `d-1` once, marks delivered |
-
-One delivery, one wakeup, however many times the sweeper asks — because asking twice is the normal case, not an error. The batch diagram script models exactly this sequence (too-young at 4 minutes, requeued at 11, already-there at 21; one key in the set at the end).
-
-## Seeing the sweeper
+## Seeing the planner
 <!-- bite: 109f16a5-20c7-483a-9bc4-f9be4641d153 -->
 
-The crash from the worked example, and how the sweeper fills the gap.
+![Three workers look at the clock every minute and all write down check-payments for 14:00. The database keeps the first and ignores the others, because kind and about are unique. One worker takes the job and asks Paystack about every payment that is still open.](../../../images/sb7-sweeper.svg)
 
-![Closing the crash gap: the delivery wakeup is lost between the status write and the enqueue, every ten minutes the sweeper finds paid payments with no receipt sent and undelivered webhooks older than ten minutes from Postgres truth and requeues them under their dedupe keys, so a repeat is ignored and the lost one is restored once.](../../../images/sb7-sweeper.svg)
+## Step 5: asking about forgotten payments
+<!-- bite: 818176ac-6b9a-416a-ac9d-87042a0f8526 -->
 
-## Step 4: stopping workers politely (the rest of the story)
-<!-- bite: 7633a9ef-27cd-4fd7-9336-a98512382bf0 -->
-
-Background Jobs 1's `WorkerLoop.stop()` already wires the drain: the context closing runs `@PreDestroy`, the poll claims nothing new, the executor awaits in-flight jobs for up to 30 seconds, and only then does the process let go. This lesson's job is to make you trust it, and to know its edges:
-
-1. **Finish in hand, take nothing new.** `stopping` is checked before every claim, and `awaitTermination` runs the photo to completion and stops its heartbeat rather than cancelling it mid-write. Nothing half-sends. The planner's `@Scheduled` methods stop with the context — the scheduler is Boot's to shut down, and a tick in flight simply does not enqueue its second slot.
-2. **The lease is the backstop, not the plan.** If a worker is killed outright anyway, its running jobs' leases expire within a minute and another worker reclaims them (Step 3's first recovery). Polite shutdown is the common case; the lease is the guarantee.
-3. **Jobs must be fairly short.** A job that takes twenty minutes can't finish politely inside a deploy's grace period. Split long work into many small jobs. The production lessons do the same dance for the web server.
-4. **A second stop signal means "now" — and it still drains first.** The context-close hook runs once; pressing stop again does not call `stop()` twice, and only a hard kill cancels mid-job, where the lease story applies. That is acceptable *because* every processor here is idempotent-safe (send-then-mark where duplication is benign, delivery-row state where it isn't).
-
-## Step 5: watching the queues
-<!-- bite: 090dba27-18b1-4f5a-bf74-1afcad760df0 -->
-
-You'll want to know: how many jobs are waiting? Which failed, and why? A queue that's quietly growing is a problem you want to see on Tuesday, not discover on Friday.
-
-1. **Counts.** One query over the table you already have — `JobsStore.counts()` from part 1, `GROUP BY kind, status`. Expose it on the admin controller behind a permission of its own. This subject's policy is an enum with an exhaustive switch, so the honest addition is a new action, decided aloud against reusing an orders one: `ORDER_LIST_ALL` says "this staff member may list every order"; it does not say "this staff member may read the job queues", and reusing it would silently widen queue visibility if the order rule ever changed. `Action` gains `JOBS_READ("jobs:read")`, the switch's staff branch gains it in the same edit (the compiler refuses the enum without the case — Authorization 1's completeness habit, still paying rent), and the policy cells grow from 21 to 24 (3 roles × 8 actions), each corner decided by the same switch row-write:
+Which ones do we ask about? In `PaymentsRepository`:
 
 ```java
-public enum Action {
-    // ...the seven from Authorization 1, unchanged...
-    JOBS_READ("jobs:read");
+    /** Started 15 minutes to a day ago, and not paid yet. At most 100, the oldest first. */
+    List<Payment> unfinished();
+```
+
+and in `PgPaymentsRepository`:
+
+```java
+    @Override
+    public List<Payment> unfinished() {
+        return jdbc.query("SELECT " + COLUMNS + " FROM payments WHERE status <> 'succeeded' "
+                + "AND created_at BETWEEN now() - interval '1 day' AND now() - interval '15 minutes' "
+                + "ORDER BY id LIMIT 100", (rs, rowNum) -> toPayment(rs));
+    }
+```
+
+The twin in memory gives back all that didn't succeed.
+
+`payments/CheckPaymentsJob.java`:
+
+```java
+package com.mamaput.mamaput.payments;
+
+import com.mamaput.mamaput.jobs.JobHandler;
+import com.mamaput.mamaput.jobs.JobKind;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.stereotype.Component;
+
+/** The safety net under Paystack's webhooks: asks about every payment that we've heard nothing of. */
+@Component
+public class CheckPaymentsJob implements JobHandler {
+
+    private static final Logger LOG = LoggerFactory.getLogger(CheckPaymentsJob.class);
+
+    private final PaymentsRepository payments;
+    private final PaymentsService service;
+    private final PaymentProvider provider;
+
+    public CheckPaymentsJob(PaymentsRepository payments, PaymentsService service, PaymentProvider provider) {
+        this.payments = payments;
+        this.service = service;
+        this.provider = provider;
+    }
+
+    @Override
+    public JobKind kind() {
+        return JobKind.CHECK_PAYMENTS;
+    }
+
+    @Override
+    public void run(String hour) {
+        int found = 0;
+        int noAnswer = 0;
+        for (Payment payment : payments.unfinished()) {
+            try {
+                if (service.settle(payment.reference(), provider.verify(payment.reference())) == Outcome.PAID) {
+                    found++;
+                }
+            } catch (PaymentCompanyException ex) {
+                if (++noAnswer == 5) {
+                    throw ex;   // Paystack is down, so asking about the others is no use. Try all this again later.
+                }
+            }
+        }
+        LOG.info("checked payments: {} were paid and we didn't know", found);
+    }
 }
 ```
+
+It counts nothing itself. It asks, and gives the answer to `settle`, the one place for that. So it doesn't matter if the webhook comes in the same second.
+
+One payment that gets no answer doesn't stop the others. But if Paystack doesn't answer five times, it's probably down. Then the job fails, and the worker tries again later.
+
+**The limit of 100** has a price. If more than 100 people start to pay and stop, on the same day, the newest ones wait. For Mama that's plenty.
+
+## Step 6: watching the queue
+<!-- bite: 090dba27-18b1-4f5a-bf74-1afcad760df0 -->
+
+If nobody starts the worker, nothing looks broken. Customers order and pay, and only the emails are missing. So Mama's helpers need to see it.
+
+`jobs/QueueCount.java`:
+
+```java
+package com.mamaput.mamaput.jobs;
+
+/** lateSeconds: how long the oldest of them has been due. 0 if none is late. */
+public record QueueCount(String kind, String status, long count, long lateSeconds) {
+}
+```
+
+In `JobsStore`, add `List<QueueCount> counts();`. In `PgJobsStore`:
+
+```java
+    @Override
+    public List<QueueCount> counts() {
+        return jdbc.query("""
+                SELECT kind, status, count(*) AS count,
+                       coalesce(max(extract(epoch FROM now() - run_at)) FILTER (WHERE status = 'waiting'), 0) AS late
+                FROM jobs GROUP BY kind, status ORDER BY kind, status""",
+                (rs, rowNum) -> new QueueCount(rs.getString("kind"), rs.getString("status"),
+                        rs.getLong("count"), Math.max(0, rs.getLong("late"))));
+    }
+```
+
+The twin in memory groups its rows the same way:
+
+```java
+    @Override
+    public synchronized List<QueueCount> counts() {
+        Map<String, List<Row>> groups = rows.stream()
+                .collect(Collectors.groupingBy(row -> row.job.kind().wire() + " " + row.status, TreeMap::new, Collectors.toList()));
+        return groups.values().stream().map(group -> {
+            Row first = group.get(0);
+            long late = !first.status.equals("waiting") ? 0 : group.stream()
+                    .mapToLong(row -> Duration.between(row.runAt, clock.instant()).toSeconds()).max().orElse(0);
+            return new QueueCount(first.job.kind().wire(), first.status, group.size(), Math.max(0, late));
+        }).toList();
+    }
+```
+
+`Action` gets `JOBS_READ("jobs:read")`, and in `Policy` it stands with the other rights of the staff:
 
 ```java
             case MENU_WRITE, ORDER_UPDATE_STATUS, ORDER_LIST_ALL, JOBS_READ -> isStaff(actor);
 ```
 
-2. **The route.** In `jobs/AdminQueuesController.java` (a jobs-package home for a jobs question; the admin users route keeps its own controller):
+`jobs/QueuesController.java`:
 
 ```java
 package com.mamaput.mamaput.jobs;
 
 import com.mamaput.mamaput.auth.Action;
-import com.mamaput.mamaput.auth.AuthUser;
 import com.mamaput.mamaput.auth.RequiresPermission;
 import com.mamaput.mamaput.shared.Envelope;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
 import java.util.List;
 import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+@Tag(name = "Admin")
 @RestController
-@RequestMapping("/admin")
-public class AdminQueuesController {
+public class QueuesController {
 
     private final JobsStore store;
 
-    public AdminQueuesController(JobsStore store) {
+    public QueuesController(JobsStore store) {
         this.store = store;
     }
 
-    @GetMapping("/queues")
+    @Operation(summary = "How many jobs wait, run, are done or failed")
+    @GetMapping("/admin/queues")
     @RequiresPermission(Action.JOBS_READ)
-    public Envelope<List<JobsStore.JobCount>> queues(AuthUser currentUser) {
+    public Envelope<List<QueueCount>> queues() {
         return new Envelope<>(store.counts(), null);
     }
 }
 ```
 
-The handler takes the resolved `AuthUser` like every gated handler in this subject (the gate has already refused anonymous and customer callers before it runs; the parameter documents who asked, and the audit counts the mapping in the permission set).
+Look at `lateSeconds` first, not at `count`. A thousand jobs that wait for tomorrow are fine. One job that's an hour late means that no worker is running, or that it can't keep up. And `failed` should always be 0.
 
-3. **A dashboard** would be a ready-made page listing queues and jobs with a retry button. It shows job payloads and errors, so it must only ever be reachable by staff, never on the open internet — one more reason job data holds ids, not personal details. Ours is the counts route above until the need is proven.
-
-(This route adds one operation: pin 42 → **43**, permission set 21 → **22** (14 public + 7 login + 22 permission), derived in the open and moved in the contract test in the same change.)
-
-## Step 6: testing jobs
+## Step 7: the tests
 <!-- bite: 2f003ee0-9c2f-43d4-b568-dc05dd352b9e -->
 
-**Processors are plain methods**, so they're tested like services, with no worker at all — hand fakes at the seams, from Testing 1's discipline:
+`menu/PhotoJobTest.java` paints its own pictures, and builds a small bomb:
 
 ```java
-package com.mamaput.mamaput.jobs;
+package com.mamaput.mamaput.menu;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.mamaput.mamaput.payments.Payment;
-import com.mamaput.mamaput.payments.PaymentStatus;
-import com.mamaput.mamaput.payments.PaymentsRepository;
-import com.mamaput.mamaput.payments.ReceiptDetails;
-import com.mamaput.mamaput.shared.Mailer;
-import java.time.OffsetDateTime;
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
+import java.awt.image.BufferedImage;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.nio.ByteBuffer;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Path;
+import java.util.zip.CRC32;
+import javax.imageio.ImageIO;
+import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
-class ProcessorsTest {
+class PhotoJobTest {
 
-    static final class FakeMailer implements Mailer {
+    private static final int RED = 0xFF0000;
 
-        final List<String> sentTo = new ArrayList<>();
+    @TempDir
+    Path folder;
 
-        @Override
-        public void send(String to, String subject, String text) {
-            sentTo.add(to);
-        }
+    private final InMemoryMenuRepository menu = new InMemoryMenuRepository();
+    private PhotoStorage storage;
+    private PhotoJob job;
+
+    @BeforeEach
+    void setUp() {
+        storage = new PhotoStorage(folder);
+        job = new PhotoJob(storage, menu);
     }
 
-    static final class FakePayments implements PaymentsRepository {
-
-        boolean receiptSent;
-
-        @Override
-        public Payment create(long orderId, String reference, int amountKobo) {
-            throw new UnsupportedOperationException();
+    /** White, with a red half on the left. */
+    private static byte[] picture(int width, int height, String type) throws IOException {
+        BufferedImage image = new BufferedImage(width, height, BufferedImage.TYPE_INT_RGB);
+        for (int x = 0; x < width; x++) {
+            for (int y = 0; y < height; y++) {
+                image.setRGB(x, y, x < width / 2 ? RED : 0xFFFFFF);
+            }
         }
+        ByteArrayOutputStream bytes = new ByteArrayOutputStream();
+        ImageIO.write(image, type, bytes);
+        return bytes.toByteArray();
+    }
 
-        @Override
-        public Optional<Payment> findByReference(String reference) {
-            throw new UnsupportedOperationException();
-        }
+    /** The same photo, with a phone's note in it: "turn me a quarter to the right". */
+    private static byte[] withTurnNote(byte[] jpeg) {
+        byte[] note = "Exif\0\0MM\0*\0\0\0\10\0\1\1\22\0\3\0\0\0\1\0\6\0\0\0\0\0\0".getBytes(StandardCharsets.ISO_8859_1);
+        return ByteBuffer.allocate(jpeg.length + note.length + 4).put(jpeg, 0, 2)
+                .putShort((short) 0xFFE1).putShort((short) (note.length + 2)).put(note)
+                .put(jpeg, 2, jpeg.length - 2).array();
+    }
 
-        @Override
-        public boolean markFailed(String reference) {
-            throw new UnsupportedOperationException();
-        }
+    private BufferedImage shown() throws IOException {
+        return ImageIO.read(folder.resolve(menu.findById(1).orElseThrow().photo()).toFile());
+    }
 
-        @Override
-        public String markSucceeded(String reference) {
-            throw new UnsupportedOperationException();
-        }
-
-        @Override
-        public Optional<ReceiptDetails> receiptDetails(long paymentId) {
-            return Optional.of(new ReceiptDetails(paymentId, 42, "ada@example.com", "Ada", 300000,
-                    receiptSent ? OffsetDateTime.now() : null));
-        }
-
-        @Override
-        public void markReceiptSent(long paymentId) {
-            receiptSent = true;
-        }
-
-        @Override
-        public List<Payment> startedBetween(int minMinutesAgo, int maxHoursAgo) {
-            return List.of();
-        }
-
-        @Override
-        public List<Long> paidWithoutReceiptSent(int minutesAgo) {
-            return List.of();
-        }
+    private static boolean isRed(int color) {
+        return (color >> 16 & 255) > 200 && (color & 255) < 60;
     }
 
     @Test
-    void sendReceiptSendsOnceThenSkips() throws Exception {
-        FakeMailer mailer = new FakeMailer();
-        FakePayments payments = new FakePayments();
-        // Processors is built with the remaining collaborators as nulls this test never
-        // touches: the fake-isolation rule, stated plainly rather than hidden in a mock.
-        Processors processors = new Processors(payments, null, null, null, mailer, null,
-                new com.fasterxml.jackson.databind.ObjectMapper(), "uploads/photos",
-                java.time.Clock.systemUTC(),
-                null, null, null, null, null);   // + PaymentsService, PaymentProvider, Jobs, orders, users
-        Job job = new Job(17, "send_receipt", "{\"payment_id\":17}", 1);
+    void aBigPhotoBecomesASmallOne() throws IOException {
+        String big = storage.save(picture(3000, 1500, "png"), "png");
+        menu.setPhoto(1, big);
+        job.run(big);
+        assertEquals(1024, shown().getWidth());
+        assertEquals(512, shown().getHeight());
+        assertTrue(isRed(shown().getRGB(100, 256)));
+        assertTrue(menu.findById(1).orElseThrow().photo().endsWith(".jpg"));
+    }
 
-        assertEquals("sent", processors.sendReceipt(job));
-        assertEquals("skipped", processors.sendReceipt(job));
-        assertEquals(List.of("ada@example.com"), mailer.sentTo);
+    @Test
+    void aPhotoOnItsSideIsTurned() throws IOException {
+        String big = storage.save(withTurnNote(picture(2000, 1000, "jpg")), "jpg");
+        menu.setPhoto(1, big);
+        job.run(big);
+        assertEquals(512, shown().getWidth());
+        assertEquals(1024, shown().getHeight());
+        assertTrue(isRed(shown().getRGB(256, 100)));    // the left half is on top now
+        assertTrue(!isRed(shown().getRGB(256, 900)));
+    }
+
+    @Test
+    void aNewerPhotoStays() throws IOException {
+        String first = storage.save(picture(2000, 1000, "png"), "png");
+        menu.setPhoto(1, "newer.png");
+        job.run(first);
+        assertEquals("newer.png", menu.findById(1).orElseThrow().photo());
+        assertNotEquals("newer.png", first);
+    }
+
+    @Test
+    void smallStrangeAndEnormousPhotosStayAsTheyAre() throws IOException {
+        assertTrue(PhotoShrinker.shrink(picture(1024, 1000, "png")).isEmpty());
+        assertTrue(PhotoShrinker.shrink("RIFF1234WEBPVP8 ".getBytes(StandardCharsets.ISO_8859_1)).isEmpty());
+        assertTrue(PhotoShrinker.shrink(bomb()).isEmpty());
+    }
+
+    /** A tiny PNG that says: "I'm 50,000 pixels wide and 50,000 high." Unpacked, that's 10 GB. */
+    private static byte[] bomb() {
+        ByteBuffer header = ByteBuffer.allocate(17).put("IHDR".getBytes(StandardCharsets.US_ASCII))
+                .putInt(50_000).putInt(50_000).put(new byte[] {8, 6, 0, 0, 0});
+        CRC32 check = new CRC32();
+        check.update(header.array());
+        return ByteBuffer.allocate(45).put(new byte[] {(byte) 0x89, 'P', 'N', 'G', '\r', '\n', 0x1A, '\n'})
+                .putInt(13).put(header.array()).putInt((int) check.getValue())
+                .putInt(0).put("IDAT".getBytes(StandardCharsets.US_ASCII)).putInt(0x35AF061E).array();
     }
 }
 ```
 
-**Delayed work is tested against the fake clock**, Testing 1's `MutableClock` driving the in-memory store — no sleeping, no wall-clock races:
+`jobs/LaterJobsTest.java` lets two hours pass in no time:
 
 ```java
 package com.mamaput.mamaput.jobs;
@@ -396,73 +684,178 @@ package com.mamaput.mamaput.jobs;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
-import com.mamaput.mamaput.shared.MutableClock;
-import java.time.Instant;
+import com.mamaput.mamaput.shared.FakeClock;
+import java.time.Duration;
 import java.util.List;
 import org.junit.jupiter.api.Test;
 
-class DelayedJobTest {
+class LaterJobsTest {
+
+    private final FakeClock clock = new FakeClock();   // it starts at 12:00
+    private final InMemoryJobsStore store = new InMemoryJobsStore(clock);
 
     @Test
-    void aDelayedJobBecomesClaimableOnlyAfterItsHour() {
-        MutableClock clock = new MutableClock(Instant.parse("2026-12-15T14:00:00Z"));
-        InMemoryJobsStore store = new InMemoryJobsStore(clock);
+    void aJobForLaterWaitsForItsTime() {
+        store.add(JobKind.ASK_FOR_REVIEW, "42", Duration.ofHours(1));
+        clock.forward(Duration.ofMinutes(59));
+        assertTrue(store.claim(JobKind.ASK_FOR_REVIEW, 1).isEmpty());
+        clock.forward(Duration.ofMinutes(1));
+        assertEquals("42", store.claim(JobKind.ASK_FOR_REVIEW, 1).get(0).about());
+    }
 
-        assertTrue(store.enqueue("send_review_request", "{\"order_id\":42}", "review-42", 3600));
-        assertTrue(store.claimDue(List.of("send_review_request"), 10, 60).isEmpty());
+    @Test
+    void threePlannersMakeOneJobAnHour() {
+        List<Planner> planners = List.of(new Planner(store, clock), new Planner(store, clock), new Planner(store, clock));
+        for (int minute = 0; minute < 120; minute++) {
+            planners.forEach(Planner::plan);
+            clock.forward(Duration.ofMinutes(1));
+        }
+        assertEquals(List.of("2026-01-01T12:00:00Z", "2026-01-01T13:00:00Z"),
+                store.claim(JobKind.CHECK_PAYMENTS, 100).stream().map(Job::about).toList());
+    }
 
-        clock.advanceSeconds(3601);
-        var due = store.claimDue(List.of("send_review_request"), 10, 60);
-        assertEquals(1, due.size());
-        assertEquals("send_review_request", due.get(0).kind());
+    @Test
+    void theCountsSayHowLateWeAre() {
+        store.add(JobKind.SEND_RECEIPT, "1", Duration.ZERO);
+        store.add(JobKind.SEND_RECEIPT, "2", Duration.ofHours(9));
+        clock.forward(Duration.ofMinutes(5));
+        assertEquals(List.of(new QueueCount("send-receipt", "waiting", 2, 300)), store.counts());
     }
 }
 ```
 
-**HTTP/service tests use a recording `Jobs`.** A fake `Jobs` that appends `(method, argument)` pairs to a list — the door is an interface precisely so tests can hold a recording one — then a test can check "settling a payment three times still queues one receipt" without a worker ever running. And the real `SKIP LOCKED` claim gets one integration outing in Testing 2's style against a container database: six due jobs, two claims, disjoint batches — the exact run this batch's scratch SQL observed, waiting for its first live container run.
+`payments/CheckPaymentsJobTest.java`:
+
+```java
+package com.mamaput.mamaput.payments;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.when;
+
+import org.junit.jupiter.api.Test;
+
+class CheckPaymentsJobTest {
+
+    private static final SeenPayment PAID = new SeenPayment("success", 100_000, "NGN");
+
+    private final InMemoryPaymentsRepository payments = new InMemoryPaymentsRepository();
+    private final PaymentsService service = mock(PaymentsService.class);
+    private final PaymentProvider provider = mock(PaymentProvider.class);
+    private final CheckPaymentsJob job = new CheckPaymentsJob(payments, service, provider);
+
+    private void startPayments(int count) {
+        for (int i = 1; i <= count; i++) {
+            payments.create(i, "mp-" + i, 100_000);
+        }
+    }
+
+    @Test
+    void oneSilentAnswerDoesNotStopTheOthers() {
+        startPayments(3);
+        when(provider.verify(anyString())).thenReturn(PAID);
+        when(provider.verify("mp-2")).thenThrow(new PaymentCompanyException());
+        job.run("this hour");
+        verify(service).settle("mp-1", PAID);
+        verify(service).settle("mp-3", PAID);
+        verify(service, times(2)).settle(any(), any());
+    }
+
+    @Test
+    void stopsAskingWhenPaystackIsDown() {
+        startPayments(100);
+        when(provider.verify(anyString())).thenThrow(new PaymentCompanyException());
+        assertThrows(PaymentCompanyException.class, () -> job.run("this hour"));
+        verify(provider, times(5)).verify(anyString());
+        verify(service, never()).settle(any(), any());
+        assertEquals(100, payments.unfinished().size());
+    }
+}
+```
+
+In `PhotoServiceTest`, the service needs a store now. Give it this, and check that the job was written down:
+
+```java
+    private final InMemoryJobsStore jobs = new InMemoryJobsStore(Clock.systemUTC());
+```
+
+```java
+        assertEquals(dish.photo(), jobs.claim(JobKind.SHRINK_PHOTO, 1).get(0).about());
+```
+
+One new route makes 43, in `RouteAuditTest` (under `Action.JOBS_READ`) and `OpenApiContractTest`. And in `PermissionsTableTest`:
+
+```text
+            GET    /admin/queues               | 401    | 403      | in    | in
+```
+
+## Trying it
+<!-- bite: 57493efa-44e2-4e12-bb52-1275025fce64 -->
+
+We uploaded a photo of 4000 by 3000 dots, and paid for an order with the fake on `silent`. We set the payment's time back by 20 minutes. We also made seven payments that Paystack has never heard of. No worker was running, so `GET /admin/queues` said:
+
+```json
+{"data":[{"kind":"shrink-photo","status":"waiting","count":1,"lateSeconds":1}]}
+```
+
+Then we started the worker:
+
+| Job | What came of it |
+|---|---|
+| `shrink-photo` | 1,385,973 bytes became 86,746, and 4000 × 3000 became 1024 × 768 |
+| `check-payments` | `checked payments: 1 were paid and we didn't know` |
+| `send-receipt` | came right after, because `settle` wrote it down |
+| `ask-for-review` | after `collected`, it waited with 3600 seconds to go |
+
+We didn't sit there for an hour. We set `run_at` to now, and the email came: `Hello Ada, tell Mama how order 1 was.`
+
+Ada herself gets 403 for `/admin/queues`.
 
 ## The Java in this lesson
 <!-- bite: b154bc84-8123-4b96-b21c-4e62bd79ac85 -->
 
-1. **`@Scheduled(fixedDelay = 60000)` on the planner tick**: The tally wakes once a minute and enqueues by slot name; the tick itself is three lines because the dedupe key carries the memory.
-2. **`now.minusSeconds(now.getEpochSecond() % 600)`**: Bucketing an instant to its ten-minute floor by epoch arithmetic — the slot name for "the 14:10 sweep". (Zone-honest daily slots are part 3; maintenance slots are instants, named in UTC, and the lesson says so.)
-3. **`JOBS_READ` as a new enum constant**: Adding an `Action` forces the policy switch to grow a case or the project stops compiling — the completeness the compiler enforced in Authorization 1, doing the same work here.
-4. **`receipts.forEach(jobs::sendReceipt)`**: The sweeper talks to the door, never to the store — producers and sweepers enqueue through one method per kind, so dedupe keys live in exactly one place.
-5. **`claimDue`'s expired-running branch, reused as the reclaim**: No new sweep job for stuck rows; the claim query's second disjunct has been the reclaim since part 1, waiting for this lesson to name it.
-6. **A fake `Mailer` with a plain `send`**: Test doubles for this subject's interfaces are hand-written classes, not mock-framework expectations — the behaviour asserted is "Ada was mailed once", never "send was called once on a mock".
+1. **`ImageIO`** and **`BufferedImage`**: Java's own tools for pictures. A `BufferedImage` holds every dot in memory.
+2. **`Graphics2D`**: A pen that draws into a picture. We use it to draw the big one into the small one.
+3. **`Optional<byte[]>`**: "Maybe a smaller photo." Empty means: leave it as it is.
+4. **`ByteBuffer`**: Reads numbers out of raw bytes.
+5. **`truncatedTo(ChronoUnit.HOURS)`**: Cuts off the minutes and seconds.
+6. **`@Scheduled(fixedRate = 60_000)`**: Every minute, and the first time right after the start.
 
 ## Your project so far
 <!-- bite: d14e0a3e-7a10-4c29-8614-4308c6bc6dd6 -->
 
 ```text
-mama-put/
-└── src/main/java/com/mamaput/mamaput/
-    ├── auth/
-    │   ├── Action.java                     ← + JOBS_READ("jobs:read")
-    │   └── Policy.java                     ← staff branch gains JOBS_READ (cells 21 → 24)
-    ├── orders/
-    │   └── OrdersService.java              ← collected enqueues the delayed review request
-    ├── payments/
-    │   └── PaymentsRepository.java         ← + startedBetween, paidWithoutReceiptSent
-    └── jobs/
-        ├── Jobs.java · PgJobs.java         ← + sendReviewRequest(orderId), delayed 3600 s
-        ├── Planner.java                    ← NEW @Profile("worker"): slot-named maintenance ticks
-        ├── Processors.java                 ← + checkUnsettled, sweepLost, sendReviewRequest
-        ├── WorkerLoop.java                 ← CONCURRENCY gains the two maintenance kinds
-        └── AdminQueuesController.java      ← NEW: GET /admin/queues behind JOBS_READ (pin 43)
+mama-put/src/
+├── main/java/com/mamaput/mamaput/
+│   ├── jobs/
+│   │   ├── Planner.java                      ← NEW
+│   │   ├── QueuesController.java · QueueCount.java   ← NEW
+│   │   └── JobKind.java · JobsStore.java · Pg… · InMemory…
+│   ├── menu/PhotoJob.java · PhotoShrinker.java       ← NEW
+│   ├── orders/ReviewJob.java                 ← NEW
+│   ├── payments/CheckPaymentsJob.java        ← NEW
+│   └── auth/Action.java · Policy.java        ← + jobs:read
+└── test/java/com/mamaput/mamaput/
+    ├── jobs/LaterJobsTest.java               ← NEW
+    ├── menu/PhotoJobTest.java                ← NEW
+    └── payments/CheckPaymentsJobTest.java    ← NEW
 ```
-
-Only the new and changed files are shown.
 
 ## Common pitfalls
 <!-- bite: 69e29b8e-311a-4b8e-9146-ad709cadd55b -->
 
-1. **Scheduled jobs via `while` loops in N workers.** N copies enqueue N times. Name the slot; dedupe on it.
-2. **A sweeper without dedupe keys.** It becomes a duplicator. Every re-queue path must use the same key the original used — `receipt-<id>`, `webhook-<id>`, never a fresh random name.
-3. **Sweeping too eagerly.** "Older than 10 minutes" is what stops the sweeper racing live work. Younger thresholds re-send in-flight jobs.
-4. **Cancelling in-flight jobs on shutdown.** Drain first (`awaitTermination`), close last. Leases are the backstop for a hard kill, not the plan.
-5. **Testing processors only through the worker.** Plain-method processors test in milliseconds with fakes and a fake clock; the worker loop needs one integration outing, not a unit suite.
-6. **Reusing an orders permission for the queues.** `ORDER_LIST_ALL` would silently widen with any future change to the order rule. Name the permission the route actually checks.
+1. **`Thread.sleep` for an hour.** A restart, and the hour is gone, and so is the email.
+2. **Doing what was right an hour ago.** Look again before you act.
+3. **Overwriting what's newer.** Say which old value you mean to replace.
+4. **Checking only the size of the file.** What counts is how big it gets when it's opened.
+5. **A timer in every worker that does the work itself.** With three workers, everything happens three times. Let the timers write jobs, with the hour as the name.
+6. **A queue that nobody looks at.** It can be stuck for weeks.
 
 ## Check your understanding
 <!-- bite: 9e1642c9-15a3-43fc-9058-b5a1ba5e17d7 -->
@@ -470,92 +863,96 @@ Only the new and changed files are shown.
 Try each one before you open the answer.
 
 1. <!-- q: open id="bf1f8131" -->
-   A review-request email should go out one hour after collection. How is that expressed in this queue, and what happens if every worker — and every web copy, since enqueues happen there — is down for that hour?
+   A question about the food should go out an hour after the order was collected. All workers are off during that hour. What happens?
 
    <details><summary>Answer</summary>
 
-   Enqueue with `available_at` an hour out (delay 3600 seconds) and dedupe key `review-<order_id>`. If everything is down, the row simply waits in Postgres; the first claim after recovery picks it up late, not never — which is the behaviour a review request wants (part 3 examines when "late" is wrong).
+   The row waits in the database. As soon as a worker is back, it sees that `run_at` has passed, and sends the email. It's late, but not lost.
 
    </details>
 
 2. <!-- q: mcq id="486e9b2f" -->
-   The sweeper finds a paid payment whose receipt job exists (queued 11 minutes ago, worker busy). It enqueues `send_receipt` again. What happens?
+   The hourly check finds that a payment succeeded. In the same second, Paystack's webhook arrives after all. How many receipts does Ada get?
 
-   - [x] Nothing: the dedupe key `receipt-<payment_id>` already exists, so the insert is a no-op
-   - [ ] A second job queues and Ada gets two receipts
-   - [ ] The existing job is cancelled and replaced
-   - [ ] Postgres errors and the sweeper fails
+   - [x] One. Both go through `settle`, and only the first one changes the payment
+   - [ ] Two, one from each
+   - [ ] None, because they block each other
+   - [ ] That depends on which was faster
 
    <details><summary>Answer</summary>
 
-   The partial unique index on `dedupe_key` swallows the duplicate. That is what makes sweeping safe to run blindly every 10 minutes.
+   Only the one that changes the row to `succeeded` writes the receipt job down. The other one stops.
 
    </details>
 
 3. <!-- q: open id="9e03785b" -->
-   A deploy closes the worker's context while a photo job is mid-thumbnail. Walk through what each layer does, in order.
+   The worker makes Monday's photo of the jollof smaller. Meanwhile Mama uploads a new one. Why isn't hers overwritten?
 
    <details><summary>Answer</summary>
 
-   `@PreDestroy stop()` flips `stopping`; the poll claims nothing new; the executor drain (`awaitTermination`) runs the photo to completion and stops its heartbeat; only then does the process exit and the pool close. If the process were killed outright instead, the job's lease would expire in a minute and another worker would redo the thumbnail — wasted work, not lost work.
+   The `UPDATE` only touches a dish that still shows Monday's big photo. The dish shows the new one by now, so nothing changes. The new photo has a job of its own.
 
    </details>
 
 4. <!-- q: mcq id="da1dbe95" -->
-   Counts show `deliver_webhook` failed = 40 and growing, others zero. What is the counts route for, in one sentence?
+   `/admin/queues` shows 300 jobs `send-receipt`, `waiting`, with `lateSeconds` 5400. What's the most likely reason?
 
-   - [x] Seeing a quietly growing failure backlog on Tuesday instead of discovering it Friday — per-kind, per-status numbers behind the jobs permission
-   - [ ] Replacing the worker's retry logic
-   - [ ] Letting customers retry their own jobs
-   - [ ] Proving the queue is Postgres-backed
+   - [x] No worker is running
+   - [ ] The receipts are planned for tomorrow
+   - [ ] Everything is fine, 300 is a normal number
+   - [ ] The customers have no email address
 
    <details><summary>Answer</summary>
 
-   `GET /admin/queues` groups `jobs` by kind and status; a growing failed count with a reason in `last_error` is the earliest warning a partner or a processor is broken.
+   Receipts are due at once, and the oldest has waited for an hour and a half. Jobs that fail would wait too, but they'd have tries and errors, so look into the worker's log next.
 
    </details>
 
 5. <!-- q: open id="af510176" -->
-   Why test processors as plain methods with recording fakes instead of only through a running worker?
+   Why do we read the width and height of a photo before we open it, although we already limit the size of the file?
 
    <details><summary>Answer</summary>
 
-   The processor owns the rule ("send once, skip if sent"); the worker owns transport (claim, retry, shutdown). Testing the rule directly is milliseconds-fast and pinpoints failures; the worker loop gets one integration test for the transport. Testing everything through the worker would tangle the two and slow the suite to the queue's pace.
+   A small file can hold a gigantic picture. Opened, it needs 4 bytes for every dot, and that can be more memory than the worker has.
 
    </details>
 
 6. <!-- q: exact id="eb6808ea" answer="1" accept="one" -->
-   Five worker processes each run the planner tick for the 14:00 slot. How many `check_unsettled` jobs exist for 14:00 afterwards?
+   Five workers run the planner every minute. How many jobs `check-payments` are there for the hour of 14:00?
 
    <details><summary>Answer</summary>
 
-   1: the dedupe key `check-unsettled-<date>T14` admits a single insert, the other four are no-ops — the same partial-unique-index trick as the idempotency keys, now naming time slots instead of requests.
+   1. They all use the same name for it, and the database keeps only the first.
 
    </details>
 
 ## Practice
 <!-- bite: 3728292a-bc2c-44c2-82fd-d3adb6fbdc37 -->
 
-1. Point the review-request delay at a real collected order: enqueue, watch `available_at` in `psql`, confirm the job runs only after the delay (use 10 seconds while practising, not an hour).
-2. Simulate the crash gap: stop the worker, settle a payment via webhook (receipt job queued in-transaction), then delete the delivery wakeup job row by hand (`DELETE FROM jobs WHERE kind='deliver_webhook'`). Restart the worker and watch the sweeper re-queue it within its tick, exactly once.
+1. Upload a photo from your phone, held upright. Is it upright in the menu after the job? How much smaller is the file?
+2. After the job, the big photo stays in the folder, and nobody shows it. Write a job that deletes it a day later. Why not right away?
+3. Pay with the fake on `silent`, set the payment's `created_at` back by 20 minutes in the database, and delete this hour's `check-payments` job. Watch what the planner does.
 
-**Done when** the delayed job demonstrably waits for its `available_at`, the deleted wakeup job is resurrected by the sweeper exactly once (one delivery, `webhooks: 1` in its return), and `/admin/queues` shows the counts moving.
+**Done when** your own photo gets small and stays upright, a lost webhook is found without anybody asking, and `/admin/queues` shows it when you stop the worker.
 
 ## Before moving on
 <!-- bite: 8aba9caf-3717-48fd-8e85-d1a47a5cf411 -->
 
-Jobs are delayed, scheduled, swept, watched and politely stopped. The remaining scheduling hole is the daily kind: a summary that must run once per Lagos day, survive outages without losing days or doubling, and be able to answer "did Tuesday's run happen?".
+Jobs can wait for an hour, or come back every hour. If the workers sleep through an hour, that's fine for the payments: the next check covers a whole day.
 
-**Next:** [[backend/frameworks/spring-boot/05-what-real-products-need/043-background-jobs-3|Background Jobs and Queues 3: A Scheduler You Can Trust]]. Lagos time by zone name, one run per slot claimed in Postgres, catch-up policies, and schedules as code.
+But Mama also wants a summary of each day in the morning. If the workers are off on Tuesday, then Wednesday's summary doesn't replace Tuesday's.
+
+**Next:** [[backend/frameworks/spring-boot/05-what-real-products-need/043-background-jobs-3|Background Jobs and Queues 3: A Scheduler You Can Trust]]. A timetable that knows which days it missed.
 
 ## Related
 <!-- bite: 588a8be3-56ef-4fdb-a733-84569daf14e0 -->
 
-- [[backend/frameworks/spring-boot/05-what-real-products-need/041-background-jobs-1|Previous: Background Jobs and Queues 1]]
-- [[backend/frameworks/spring-boot/04-who-can-do-what/036-testing-1|Testing 1]] — the fake-clock and hand-fake discipline the job tests reuse
+- [[backend/frameworks/spring-boot/05-what-real-products-need/041-background-jobs-1|Previous: Background Jobs 1]]
+- [[backend/frameworks/spring-boot/05-what-real-products-need/039-payments-and-webhooks-2|Payments and Webhooks 2]]: `settle`, which the hourly check uses
+- [[backend/frameworks/spring-boot/04-who-can-do-what/033-security-2|Security 2]]: the limits for uploads
 
 ## About this lesson
 <!-- bite: b51f148e-d100-47a4-aa93-c1d17190d1b3 -->
 
-- **Not run yet:** Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/05-what-real-products-need/040-background-jobs-2|Background Jobs and Queues 2: Using Jobs Safely]]. Written from that lesson in Spring idiom (delayed work as `available_at` plus the door's 3600-second review method; the timetable as a `@Scheduled` planner tick on the `Clock` seam naming slots in dedupe keys, with the missed-while-down hole left explicitly open for part 3; the sweeper re-deriving lost enqueues from Postgres truth under the same keys, with lease-expiry reclaim of stuck `running` rows named as the claim query's second disjunct rather than a separate job; `@PreDestroy` draining taught in depth against lease backstop; `JOBS_READ` added as a new policy action — the exhaustive switch forcing its case, cells 21 → 24 — argued aloud against reusing `ORDER_LIST_ALL`; processors tested as plain methods with hand fakes and `MutableClock`-driven delayed claims), against the post-Background-Jobs-1 state (pin 42 → 43, permission set 21 → 22), and not run as a whole. Every class printed here was compiled while writing against hand-written Spring stubs with the local Java 21, and the slot-naming, sweeper-restore and delayed-claim counts were modelled in the batch diagram script (`scripts/diagrams/spring_batch7.py`, asserted before drawing) — but no Maven resolution, no planner tick, no `@PreDestroy` drain timing, no sweep against a live database and no HTTP answer was observed, there being no Spring jars locally and no network installs; epoch-bucket slot naming, scheduler lifecycle on context close, and the policy-switch growth head this batch's live-check list. Lessons pin `postgres:17`; sweep and claim SQL shapes were exercised on a labelled scratch `postgres:16-alpine`.
-- **Level:** Intermediate → Advanced. Lesson 42, part 2 of 3 on background jobs, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers using jobs from every producer, delayed jobs, a slot-named planner tick, the sweeper for lost enqueues and lease reclaim for stuck rows, polite worker shutdown, the staff-gated queue counts behind a new `JOBS_READ` action, and testing processors and delayed claims with fakes and a fake clock.
+- **Run:** 2026-12-24, on Spring Boot 4.2.1, Java 21.0.13 and PostgreSQL 18.6. All tests pass, and the app and the worker ran as two programs for the table under "Trying it". The turned photo and the bomb were made by the test, so no photo from a real phone was tried. No real email was sent, and the real Paystack was never called. We broke it on purpose five times (a newer photo is overwritten, the bomb is opened, the turn is ignored, one silent answer stops the check, a job for each minute), and the tests noticed each one.
+- **Level:** Advanced. Lesson 42, part 2 of 3 on background jobs, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers delayed jobs, one job per hour with many workers, heavy work with pictures, and a page that shows a stuck queue.

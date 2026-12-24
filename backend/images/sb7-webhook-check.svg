@@ -1,39 +1,73 @@
-<svg role="img" width="1348pt" height="73pt"
- viewBox="0.00 0.00 1348.00 73.00" xmlns="http://www.w3.org/2000/svg">
-<title>Receiving Paystack webhook: the raw bytes are verified against the HMAC SHA512 signature in constant time before any parsing, only signed bytes are parsed, unhandled events are acked 200 fast, and a signature mismatch is refused 401 before any lookup happens.</title>
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 1329.9,-55.08 1329.9,18 -18,18"/>
+<svg role="img" width="686pt" height="197pt"
+ viewBox="0.00 0.00 686.00 197.00" xmlns="http://www.w3.org/2000/svg">
+<title>A webhook arrives. First we make the signature ourselves from the raw bytes and compare. Wrong or missing: 401, and we stop. Right: we read the JSON. Not JSON: 400. Another kind of news: 200, and nothing else. charge.success: settle, then 200</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 179.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-179.08 667.9,-179.08 667.9,18 -18,18"/>
 <g id="node1" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M269.85,-37.08C269.85,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 269.85,0 269.85,0 275.85,0 281.85,-6 281.85,-12 281.85,-12 281.85,-25.08 281.85,-25.08 281.85,-31.08 275.85,-37.08 269.85,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="140.92" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">raw body bytes arrive</text>
-<text xml:space="preserve" text-anchor="middle" x="140.92" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no Jackson binding has parsed anything yet</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M102.6,-62.54C102.6,-62.54 12,-62.54 12,-62.54 6,-62.54 0,-56.54 0,-50.54 0,-50.54 0,-38.54 0,-38.54 0,-32.54 6,-26.54 12,-26.54 12,-26.54 102.6,-26.54 102.6,-26.54 108.6,-26.54 114.6,-32.54 114.6,-38.54 114.6,-38.54 114.6,-50.54 114.6,-50.54 114.6,-56.54 108.6,-62.54 102.6,-62.54"/>
+<text xml:space="preserve" text-anchor="middle" x="57.3" y="-38.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">raw bytes arrive</text>
 </g>
 <g id="node2" class="node">
-<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M659.45,-37.08C659.45,-37.08 325.85,-37.08 325.85,-37.08 319.85,-37.08 313.85,-31.08 313.85,-25.08 313.85,-25.08 313.85,-12 313.85,-12 313.85,-6 319.85,0 325.85,0 325.85,0 659.45,0 659.45,0 665.45,0 671.45,-6 671.45,-12 671.45,-12 671.45,-25.08 671.45,-25.08 671.45,-31.08 665.45,-37.08 659.45,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="492.65" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">HMAC SHA512 over exact bytes, MessageDigest.isEqual</text>
-<text xml:space="preserve" text-anchor="middle" x="492.65" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">mismatch: 401 bad&#45;webhook&#45;signature</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M253.45,-63.08C253.45,-63.08 163.6,-63.08 163.6,-63.08 157.6,-63.08 151.6,-57.08 151.6,-51.08 151.6,-51.08 151.6,-38 151.6,-38 151.6,-32 157.6,-26 163.6,-26 163.6,-26 253.45,-26 253.45,-26 259.45,-26 265.45,-32 265.45,-38 265.45,-38 265.45,-51.08 265.45,-51.08 265.45,-57.08 259.45,-63.08 253.45,-63.08"/>
+<text xml:space="preserve" text-anchor="middle" x="208.52" y="-45.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">is the</text>
+<text xml:space="preserve" text-anchor="middle" x="208.52" y="-32.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">signature right?</text>
 </g>
 <g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M282.41,-18.54C289.55,-18.54 296.78,-18.54 304.03,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="303.72,-21.34 311.72,-18.54 303.72,-15.74 303.72,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M115.14,-44.54C123.94,-44.54 133.1,-44.54 142.07,-44.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="141.82,-47.34 149.82,-44.54 141.82,-41.74 141.82,-47.34"/>
 </g>
 <g id="node3" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M988.3,-37.08C988.3,-37.08 715.45,-37.08 715.45,-37.08 709.45,-37.08 703.45,-31.08 703.45,-25.08 703.45,-25.08 703.45,-12 703.45,-12 703.45,-6 709.45,0 715.45,0 715.45,0 988.3,0 988.3,0 994.3,0 1000.3,-6 1000.3,-12 1000.3,-12 1000.3,-25.08 1000.3,-25.08 1000.3,-31.08 994.3,-37.08 988.3,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="851.87" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">only now parse event and charge</text>
-<text xml:space="preserve" text-anchor="middle" x="851.87" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">signed but malformed: 400 bad&#45;webhook&#45;body</text>
-</g>
-<g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M672,-18.54C679.31,-18.54 686.61,-18.54 693.87,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="693.52,-21.34 701.52,-18.54 693.52,-15.74 693.52,-21.34"/>
-</g>
-<g id="node4" class="node">
-<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M1299.9,-37.08C1299.9,-37.08 1044.3,-37.08 1044.3,-37.08 1038.3,-37.08 1032.3,-31.08 1032.3,-25.08 1032.3,-25.08 1032.3,-12 1032.3,-12 1032.3,-6 1038.3,0 1044.3,0 1044.3,0 1299.9,0 1299.9,0 1305.9,0 1311.9,-6 1311.9,-12 1311.9,-12 1311.9,-25.08 1311.9,-25.08 1311.9,-31.08 1305.9,-37.08 1299.9,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="1172.1" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">unknown event: fast 200, nothing done</text>
-<text xml:space="preserve" text-anchor="middle" x="1172.1" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">charge.success: settle then record, fast 200</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M415.3,-98.54C415.3,-98.54 329.95,-98.54 329.95,-98.54 323.95,-98.54 317.95,-92.54 317.95,-86.54 317.95,-86.54 317.95,-74.54 317.95,-74.54 317.95,-68.54 323.95,-62.54 329.95,-62.54 329.95,-62.54 415.3,-62.54 415.3,-62.54 421.3,-62.54 427.3,-68.54 427.3,-74.54 427.3,-74.54 427.3,-86.54 427.3,-86.54 427.3,-92.54 421.3,-98.54 415.3,-98.54"/>
+<text xml:space="preserve" text-anchor="middle" x="372.62" y="-74.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">read the JSON</text>
 </g>
 <g id="edge3" class="edge">
-<path fill="none" stroke="#1f2933" d="M1000.81,-18.54C1008.11,-18.54 1015.45,-18.54 1022.75,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="1022.47,-21.34 1030.47,-18.54 1022.47,-15.74 1022.47,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M265.76,-57.03C279.49,-60.08 294.27,-63.36 308.3,-66.48"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="307.5,-69.17 315.92,-68.17 308.72,-63.7 307.5,-69.17"/>
+<text xml:space="preserve" text-anchor="middle" x="291.7" y="-75.67" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">yes</text>
+<text xml:space="preserve" text-anchor="middle" x="291.7" y="-64.42" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
+</g>
+<g id="node4" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M412.3,-37.08C412.3,-37.08 332.95,-37.08 332.95,-37.08 326.95,-37.08 320.95,-31.08 320.95,-25.08 320.95,-25.08 320.95,-12 320.95,-12 320.95,-6 326.95,0 332.95,0 332.95,0 412.3,0 412.3,0 418.3,0 424.3,-6 424.3,-12 424.3,-12 424.3,-25.08 424.3,-25.08 424.3,-31.08 418.3,-37.08 412.3,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="372.62" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">401</text>
+<text xml:space="preserve" text-anchor="middle" x="372.62" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">bad&#45;signature</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M266.08,-25.73C271.9,-24.28 277.76,-23 283.45,-22.04 292.4,-20.53 301.93,-19.53 311.29,-18.88"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="311.23,-21.69 319.06,-18.44 310.91,-16.1 311.23,-21.69"/>
+<text xml:space="preserve" text-anchor="middle" x="291.7" y="-34.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">no</text>
+<text xml:space="preserve" text-anchor="middle" x="291.7" y="-22.84" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M632.65,-161.08C632.65,-161.08 554.8,-161.08 554.8,-161.08 548.8,-161.08 542.8,-155.08 542.8,-149.08 542.8,-149.08 542.8,-136 542.8,-136 542.8,-130 548.8,-124 554.8,-124 554.8,-124 632.65,-124 632.65,-124 638.65,-124 644.65,-130 644.65,-136 644.65,-136 644.65,-149.08 644.65,-149.08 644.65,-155.08 638.65,-161.08 632.65,-161.08"/>
+<text xml:space="preserve" text-anchor="middle" x="593.72" y="-143.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">400</text>
+<text xml:space="preserve" text-anchor="middle" x="593.72" y="-130.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">bad&#45;webhook</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M416.42,-99.19C425.83,-102.91 435.82,-106.58 445.3,-109.54 473.87,-118.45 506.26,-125.97 533.39,-131.58"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="532.49,-134.25 540.89,-133.1 533.61,-128.76 532.49,-134.25"/>
+<text xml:space="preserve" text-anchor="middle" x="482.42" y="-140.19" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">not JSON</text>
+<text xml:space="preserve" text-anchor="middle" x="482.42" y="-128.94" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M631.15,-99.08C631.15,-99.08 556.3,-99.08 556.3,-99.08 550.3,-99.08 544.3,-93.08 544.3,-87.08 544.3,-87.08 544.3,-74 544.3,-74 544.3,-68 550.3,-62 556.3,-62 556.3,-62 631.15,-62 631.15,-62 637.15,-62 643.15,-68 643.15,-74 643.15,-74 643.15,-87.08 643.15,-87.08 643.15,-93.08 637.15,-99.08 631.15,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="593.72" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">200</text>
+<text xml:space="preserve" text-anchor="middle" x="593.72" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">nothing to do</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M427.78,-80.54C460.22,-80.54 501.44,-80.54 534.56,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="534.16,-83.34 542.16,-80.54 534.16,-77.74 534.16,-83.34"/>
+<text xml:space="preserve" text-anchor="middle" x="482.42" y="-92.59" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">other news</text>
+<text xml:space="preserve" text-anchor="middle" x="482.42" y="-81.34" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
+</g>
+<g id="node7" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M637.9,-36.54C637.9,-36.54 549.55,-36.54 549.55,-36.54 543.55,-36.54 537.55,-30.54 537.55,-24.54 537.55,-24.54 537.55,-12.54 537.55,-12.54 537.55,-6.54 543.55,-0.54 549.55,-0.54 549.55,-0.54 637.9,-0.54 637.9,-0.54 643.9,-0.54 649.9,-6.54 649.9,-12.54 649.9,-12.54 649.9,-24.54 649.9,-24.54 649.9,-30.54 643.9,-36.54 637.9,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="593.72" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">settle, then 200</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M417.21,-61.96C426.39,-58.4 436.09,-54.9 445.3,-52.04 472.1,-43.72 502.22,-36.51 528.22,-30.93"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="528.5,-33.73 535.75,-29.34 527.34,-28.25 528.5,-33.73"/>
+<text xml:space="preserve" text-anchor="middle" x="482.42" y="-64.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">charge.success</text>
+<text xml:space="preserve" text-anchor="middle" x="482.42" y="-52.84" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
 </g>
 </g>
 </svg>

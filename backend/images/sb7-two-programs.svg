@@ -1,30 +1,52 @@
-<svg role="img" width="865pt" height="73pt"
- viewBox="0.00 0.00 865.00 73.00" xmlns="http://www.w3.org/2000/svg">
-<title>Two programs and one Postgres queue: the web app answers fast and writes jobs rows, the worker profile claims due jobs with SKIP LOCKED under per-kind limits and a heartbeat lease, reads fresh data by id, and retries a failed job after 20, 40, 80 and 160 seconds before failing it for good at five attempts.</title>
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 847.3,-55.08 847.3,18 -18,18"/>
+<svg role="img" width="783pt" height="135pt"
+ viewBox="0.00 0.00 783.00 135.00" xmlns="http://www.w3.org/2000/svg">
+<title>Two programs share one PostgreSQL. The app answers customers and writes jobs. The worker takes jobs that are due, does them, and marks them done. It renews its lease every 20 seconds. If it dies, the lease runs out after a minute and another worker takes the job</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 117.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-117.08 765.4,-117.08 765.4,18 -18,18"/>
 <g id="node1" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M217.35,-37.08C217.35,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 217.35,0 217.35,0 223.35,0 229.35,-6 229.35,-12 229.35,-12 229.35,-25.08 229.35,-25.08 229.35,-31.08 223.35,-37.08 217.35,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="114.67" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">web profile: answers requests</text>
-<text xml:space="preserve" text-anchor="middle" x="114.67" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">writes jobs rows, never sends inline</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M124.35,-68.08C124.35,-68.08 12,-68.08 12,-68.08 6,-68.08 0,-62.08 0,-56.08 0,-56.08 0,-43 0,-43 0,-37 6,-31 12,-31 12,-31 124.35,-31 124.35,-31 130.35,-31 136.35,-37 136.35,-43 136.35,-43 136.35,-56.08 136.35,-56.08 136.35,-62.08 130.35,-68.08 124.35,-68.08"/>
+<text xml:space="preserve" text-anchor="middle" x="68.17" y="-50.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the app, port 8080</text>
+<text xml:space="preserve" text-anchor="middle" x="68.17" y="-37.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">answers customers</text>
 </g>
 <g id="node2" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M502.7,-37.08C502.7,-37.08 273.35,-37.08 273.35,-37.08 267.35,-37.08 261.35,-31.08 261.35,-25.08 261.35,-25.08 261.35,-12 261.35,-12 261.35,-6 267.35,0 273.35,0 273.35,0 502.7,0 502.7,0 508.7,0 514.7,-6 514.7,-12 514.7,-12 514.7,-25.08 514.7,-25.08 514.7,-31.08 508.7,-37.08 502.7,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="388.02" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">jobs table: kind, id payload, dedupe key</text>
-<text xml:space="preserve" text-anchor="middle" x="388.02" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">status queued, running, done or failed</text>
+<path fill="#ffffff" stroke="#1f2933" stroke-width="1.3" d="M316.95,-70.4C316.95,-72.96 295.97,-75.03 270.15,-75.03 244.33,-75.03 223.35,-72.96 223.35,-70.4 223.35,-70.4 223.35,-28.68 223.35,-28.68 223.35,-26.12 244.33,-24.05 270.15,-24.05 295.97,-24.05 316.95,-26.12 316.95,-28.68 316.95,-28.68 316.95,-70.4 316.95,-70.4"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M316.95,-70.4C316.95,-67.84 295.97,-65.76 270.15,-65.76 244.33,-65.76 223.35,-67.84 223.35,-70.4"/>
+<text xml:space="preserve" text-anchor="middle" x="270.15" y="-50.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PostgreSQL</text>
+<text xml:space="preserve" text-anchor="middle" x="270.15" y="-37.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">table jobs</text>
 </g>
 <g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M229.97,-18.54C237.2,-18.54 244.51,-18.54 251.82,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="251.56,-21.34 259.56,-18.54 251.56,-15.74 251.56,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M136.88,-49.54C161.89,-49.54 189.91,-49.54 213.71,-49.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="213.43,-52.34 221.43,-49.54 213.43,-46.74 213.43,-52.34"/>
+<text xml:space="preserve" text-anchor="middle" x="179.85" y="-61.59" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">writes jobs</text>
+<text xml:space="preserve" text-anchor="middle" x="179.85" y="-50.34" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
 </g>
 <g id="node3" class="node">
-<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M817.3,-37.08C817.3,-37.08 558.7,-37.08 558.7,-37.08 552.7,-37.08 546.7,-31.08 546.7,-25.08 546.7,-25.08 546.7,-12 546.7,-12 546.7,-6 552.7,0 558.7,0 558.7,0 817.3,0 817.3,0 823.3,0 829.3,-6 829.3,-12 829.3,-12 829.3,-25.08 829.3,-25.08 829.3,-31.08 823.3,-37.08 817.3,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="688" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">worker profile: claim, cap per kind, heartbeat</text>
-<text xml:space="preserve" text-anchor="middle" x="688" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">done, or retry with growing waits</text>
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M571.8,-99.08C571.8,-99.08 412.95,-99.08 412.95,-99.08 406.95,-99.08 400.95,-93.08 400.95,-87.08 400.95,-87.08 400.95,-74 400.95,-74 400.95,-68 406.95,-62 412.95,-62 412.95,-62 571.8,-62 571.8,-62 577.8,-62 583.8,-68 583.8,-74 583.8,-74 583.8,-87.08 583.8,-87.08 583.8,-93.08 577.8,-99.08 571.8,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="492.37" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">worker 1</text>
+<text xml:space="preserve" text-anchor="middle" x="492.37" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">died: lease runs out in 60 s</text>
 </g>
 <g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M514.96,-18.54C522.22,-18.54 529.55,-18.54 536.89,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="536.67,-21.34 544.67,-18.54 536.67,-15.74 536.67,-21.34"/>
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M317.5,-56.08C323.37,-56.91 329.3,-57.74 334.95,-58.54 353.07,-61.09 372.37,-63.81 391.01,-66.43"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="390.58,-69.2 398.89,-67.54 391.36,-63.65 390.58,-69.2"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M571.05,-37.08C571.05,-37.08 413.7,-37.08 413.7,-37.08 407.7,-37.08 401.7,-31.08 401.7,-25.08 401.7,-25.08 401.7,-12 401.7,-12 401.7,-6 407.7,0 413.7,0 413.7,0 571.05,0 571.05,0 577.05,0 583.05,-6 583.05,-12 583.05,-12 583.05,-25.08 583.05,-25.08 583.05,-31.08 577.05,-37.08 571.05,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="492.37" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">worker 2</text>
+<text xml:space="preserve" text-anchor="middle" x="492.37" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">renews its lease every 20 s</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M317.54,-34.05C323.36,-32.5 329.26,-31.11 334.95,-30.04 353.24,-26.62 372.9,-24.2 391.91,-22.5"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="391.94,-25.31 399.67,-21.85 391.47,-19.73 391.94,-25.31"/>
+<text xml:space="preserve" text-anchor="middle" x="358.95" y="-42.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">takes jobs</text>
+<text xml:space="preserve" text-anchor="middle" x="358.95" y="-30.84" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
+</g>
+<g id="node5" class="node">
+<path fill="#ffffff" stroke="#1f2933" stroke-width="1.3" d="M735.4,-36.54C735.4,-36.54 632.8,-36.54 632.8,-36.54 626.8,-36.54 620.8,-30.54 620.8,-24.54 620.8,-24.54 620.8,-12.54 620.8,-12.54 620.8,-6.54 626.8,-0.54 632.8,-0.54 632.8,-0.54 735.4,-0.54 735.4,-0.54 741.4,-0.54 747.4,-6.54 747.4,-12.54 747.4,-12.54 747.4,-24.54 747.4,-24.54 747.4,-30.54 741.4,-36.54 735.4,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="684.1" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">emails, webhooks</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M583.51,-18.54C592.74,-18.54 602.02,-18.54 611.02,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="610.76,-21.34 618.76,-18.54 610.76,-15.74 610.76,-21.34"/>
 </g>
 </g>
 </svg>

@@ -9,163 +9,232 @@ id: 537079fe-f6fb-4753-9356-5219f518c735
 ## Before you start
 <!-- bite: ac331154-e08d-4c3b-ad97-94bb5f8e9976 -->
 
-You should have the tested, idempotent orders from [[backend/frameworks/spring-boot/04-who-can-do-what/037-testing-2|Testing 2]], with prices still stored as whole naira — so payments convert to kobo at the Paystack boundary instead, exactly once.
+You should have the orders and the tests from [[backend/frameworks/spring-boot/04-who-can-do-what/037-testing-2|Testing 2]].
 
 After this lesson you will be able to:
 
-1. Explain why a payment can't be finished inside one request, and why the redirect back to your site can't be trusted.
-2. Wrap Paystack in one small client over Spring's synchronous `RestClient` — built as a bean in a configuration class, injected, with explicit timeouts and checked responses.
-3. Start a Paystack checkout with a reference we control and an amount in kobo taken from our own order row — and make a double-tapped Pay return the same checkout instead of a second payment.
+1. Say why a payment can't be finished inside one request.
+2. Call another company's API from Spring, with time limits and a clear answer when it fails.
+3. Start a payment with a price that comes from your own database.
+4. Work on payments without real money, with a small fake Paystack on your own computer.
 
 ## What a webhook is
 <!-- bite: 5c5d757c-df51-42d2-aaa3-353a0697ae48 -->
 
-Orders are tested and safe to retry, but nobody pays for them. So how does an API take money, when the paying happens on someone else's website, in someone else's time? Instead of you asking "has Ada paid yet?" every few seconds, the payment company calls you and says "Ada just paid". Payments are where you meet webhooks first, because a payment finishes on someone else's website, in someone else's time, and the only reliable way to hear about it is for them to tell you.
+When Ada pays with her card, she does it on the website of a payment company. We can't see that website. How do we find out that she paid?
 
-This is part 1 of 3. Here we plan the payment, build the payments table, and start a checkout. Part 2 receives Paystack's webhook and marks the order paid exactly once; part 3 sends our own webhooks to a delivery partner.
+We could ask the company every few seconds: "Has she paid? And now?" It's better the other way round. *They* call *us* when the money has come in. For once, our server isn't the one that asks. It's the one that gets told.
+
+This is part 1 of 3. Today we send Ada to the payment page. In part 2 we receive the webhook. In part 3 we send webhooks ourselves.
 
 ## Where we stopped
 <!-- bite: 1820d495-99f6-46d1-ab44-cc2448fda5d4 -->
 
-Right now, placing an order writes a row and takes the portions. Nobody pays. Ada could order twenty plates of jollof and walk away.
+Ada can place an order, and it takes the plates from the pot. But nobody pays. She could order twenty plates of jollof and never come.
 
-Mama wants it simple: you order, you pay, and only then does the kitchen cook. And when the food is ready, the okada riders from **Okada Riders** (the delivery company Mama works with) should hear about it straight away, without anyone phoning them.
-
-So this lesson has two directions:
-
-1. **Webhooks coming in**: Paystack telling us "this payment succeeded".
-2. **Webhooks going out**: us telling Okada Riders "order 42 is ready for pickup".
+Mama wants it like this: you order, you pay, and only then does she cook.
 
 ## Think of it like this
 <!-- bite: a028547c-0c9b-439e-8a5c-d4250a0f3d7e -->
 
-Ada buys a plate, but she pays at the bank across the road, not at Mama's table. Mama can't see the bank.
+Ada buys a plate, but she pays at the bank across the road. Mama can't see the bank from her table.
 
-Ada comes back and says "I've paid, see?" and waves a paper. Should Mama believe the paper? Anyone can write on paper.
+Ada comes back, waves a piece of paper and says "I've paid!" Should Mama believe it? Anyone can write on a piece of paper.
 
-So Mama and the bank agree on a better way. When someone pays, the bank sends its own messenger to Mama, with a note sealed with a stamp only the bank has. Mama checks the stamp, and then she believes it. If the messenger comes twice with the same note, she doesn't cook twice.
+So Mama makes a deal with the bank. When somebody pays, the bank sends its own messenger. He brings a note with a stamp that only the bank has. Mama checks the stamp, and then she cooks.
 
-The messenger is the webhook. The stamp is the signature. Ada's paper is the redirect back to our website, and we never trust it by itself.
+The messenger is the webhook. Ada's piece of paper is her browser coming back to our website. It's nice to see, but it proves nothing.
 
-**Where the picture stops working.** A real messenger knows when he has delivered the note. A webhook doesn't always: the request can be lost, or our server can be down. So the bank keeps sending the same note until Mama says "got it", and Mama must be ready to receive the same note many times.
+**Where the picture stops working.** A messenger who gets lost would tell the bank. A webhook can get lost without a sound. So the bank sends it again and again until Mama says "got it", and Mama may hear the same news twice.
 
 ## Terms used in payments and webhooks
 <!-- bite: 3c6ecca4-c6a6-4c36-9d40-df15a8e8595c -->
 
-1. **Payment provider**: This is the company that takes the card or bank transfer and moves the money, here **Paystack**. We never touch card numbers ourselves; the customer types them on Paystack's page.
-2. **Checkout**: This is Paystack's payment page. We ask Paystack to start one, and it gives us a link to send the customer to.
-3. **Reference**: This is a unique name we give each payment attempt, like `mp-42-0c9e…`. It's how we and Paystack talk about the same payment.
-4. **Verify call**: This is an API call we make to Paystack, asking "what really happened to payment `mp-42-…`?" It's our backup when we haven't heard a webhook.
+1. **Payment company**: Takes the card or the bank transfer and moves the money. Ours is **Paystack**, which works in Nigeria. Ada types her card number on their page, so we never see it.
+2. **Checkout**: The page where she pays. We ask Paystack for one, and get back a link.
+3. **Reference**: Our own name for one try to pay, like `mp-42-0c9e…`. We and Paystack both use it to talk about the same payment.
+4. **Kobo**: The small coin of the naira. ₦1 is 100 kobo. Paystack counts in kobo.
 
-## Step 1: why paying can't happen in one request
+## Step 1: why one request isn't enough
 <!-- bite: 6a97fcc4-bab7-4b74-bf62-aa8ed92999d8 -->
 
-Every request so far went: request in, work, answer out, done. A payment can't work like that, because the middle part happens somewhere we can't see:
+Here's everything that has to happen:
 
-1. Ada asks us to pay for order 42.
-2. We ask Paystack to start a checkout. Paystack gives us a link.
-3. We send Ada the link. Her app opens Paystack's page.
-4. Ada types her card details, and maybe a one-time code from her bank. This could take ten seconds or ten minutes. She might give up.
-5. Paystack sends Ada's browser back to our site.
-6. Separately, Paystack sends us a webhook: `charge.success` for `mp-42-…`.
+1. Ada taps **Pay**. Her app calls our API.
+2. We ask Paystack for a checkout, and give her the link.
+3. She types her card number on Paystack's page. Maybe the bank sends a code to her phone.
+4. Paystack sends her browser back to our website.
+5. Paystack tells our server what happened.
 
-Step 5 is tempting. Ada's browser lands on `https://mamaput.example/payment-done?reference=mp-42-…`, so why not mark the order paid right there?
+Step 3 takes as long as Ada takes: a minute, or ten. We can't keep a request open for that. So paying is several requests, and we need a place to remember where we are.
 
-Because anyone can type that URL. Ada (or someone less honest than Ada) can visit it without paying a kobo. And the opposite also happens: Ada pays, closes the tab before the redirect, and never lands on step 5 at all. The redirect is just the browser, and the browser is the customer's.
+Step 4 can't be trusted. Ada could type that address herself. Or she pays, and her battery dies before she comes back. Only step 5 counts.
 
-So, the rule for the whole lesson: **an order becomes paid only when Paystack itself says so**: through a signed webhook, or through a verify call we make to Paystack ourselves.
-
-## Step 2: the table
+## Step 2: a table for payments
 <!-- bite: e80d6def-57c9-4e06-8e64-f243264fbabc -->
 
-Flyway continues this subject's sequence (`V001`–`V010` already ran; V010 was Idempotency 1's keys and backstop). The next number is V011, for this lesson's table. `src/main/resources/db/migration/V011__payments.sql`:
+`src/main/resources/db/migration/V011__payments.sql`:
 
 ```sql
 CREATE TABLE payments (
-  id          bigint  GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  order_id    bigint  NOT NULL REFERENCES orders (id),
-  reference   text    NOT NULL UNIQUE,
-  amount_kobo integer NOT NULL CHECK (amount_kobo > 0),
-  status      text    NOT NULL DEFAULT 'started'
+  id          bigint      GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  order_id    bigint      NOT NULL REFERENCES orders (id),
+  reference   text        NOT NULL UNIQUE,
+  amount_kobo integer     NOT NULL CHECK (amount_kobo > 0),
+  status      text        NOT NULL DEFAULT 'started'
               CHECK (status IN ('started', 'succeeded', 'failed')),
   created_at  timestamptz NOT NULL DEFAULT now(),
   settled_at  timestamptz
 );
 CREATE INDEX payments_order_id_idx ON payments (order_id);
+
 ALTER TABLE orders ADD COLUMN paid_at timestamptz;
 ```
 
-Why a separate `payments` table, instead of a `paid` column on the order? Because one order can have **several payment attempts**. Ada starts paying, her card is declined, she tries another card. Each attempt gets its own row and its own reference. The order is paid when one of them succeeds, and `orders.paid_at` records when.
+Why isn't this just a column in `orders`? Because Ada may need more than one try. Her first card is refused, so she takes another. That's one order with two payments, and each has its own reference.
 
-`amount_kobo` is copied onto the payment when it starts. That's the amount we asked for, and part 2 checks Paystack collected exactly that.
+`paid_at` in `orders` answers the kitchen's question: may I cook this?
 
-The `Order` record gains the nullable column as its last component, and both row mappers (PostgreSQL and in-memory) read it, so the kitchen rule in part 2 and the already-paid check below can read it:
+Every `Order` in Java now needs that column too. Add `OffsetDateTime paidAt` as the last field of the record `Order`. The compiler then shows you every place that builds one. In `PgOrdersRepository`, add `paid_at` to `COLUMNS`, and this line to `toOrder`:
 
 ```java
-public record Order(long id, long dishId, int quantity, int totalNaira, String status,
-                    OffsetDateTime createdAt, Long customerId, OffsetDateTime paidAt) {
+                rs.getObject("paid_at", OffsetDateTime.class));
 ```
 
-with `import java.time.OffsetDateTime;` where the record doesn't already carry it, and `"paidAt"` stamped `null` on every new in-memory order.
+A new order gets `null` there. Everywhere else, pass on `paidAt()` of the old one.
 
-## Step 3: talking to Paystack — the client, decided out loud
-<!-- bite: db42d5a0-200e-47fa-be4c-5fd9255367db -->
+## Step 3: settings, and a bean that can call Paystack
+<!-- bite: 25afd6cf-f8be-426f-8708-cc97419d3e84 -->
 
-Every outside service gets one small file that knows how to talk to it, and the rest of the app talks to that file through a type we own. It's the same idea as the repositories: the orders service doesn't know about SQL, and the payments service won't know about Paystack's URLs.
+In `application.properties`:
 
-Three honest ways to make the HTTP calls offer themselves, and the choice is this lesson's first decision:
+```properties
+mama.put.paystack-url=${PAYSTACK_URL:http://localhost:9090}
+mama.put.paystack-secret=${PAYSTACK_SECRET_KEY:}
+mama.put.website=${WEBSITE:https://mamaput.example}
+```
 
-1. **Spring's `RestClient`** (this subject's choice). Boot 3.5's synchronous client for servlet applications: `RestClient.Builder` is auto-configured by Boot, so the bean below is configuration, not plumbing. It blocks like every other call in this subject's request threads, its response handling is plain methods (`body(Class)`, exceptions on error statuses), and — the testable part — `MockRestServiceServer` can stand in for Paystack in tests, no socket and no network.
-2. **The JDK's `HttpClient`**. It works, and it asks for no Spring wiring at all — which is exactly its cost here: no Boot-configured builder, timeouts set per request by hand, JSON written and read by hand around every call. Nothing about it is wrong; it just rebuilds, in our code, the small conveniences `RestClient` already has, and invents a second HTTP vocabulary beside the one every handler in this subject already speaks.
-3. **`WebClient`**. The reactive client. It would pull a reactive stack (Reactor and its Netty transport) into a subject that is servlet and blocking from the first lesson to this one, and then ask us to block on its answers anyway at every call site. A reactive mismatch buys nothing here: there is no reactive chain to compose, only "call Paystack, get an answer, continue".
+Look at the first line. If you set nothing, the app talks to your own computer, and not to the real Paystack. That's on purpose. Forgetting a setting should never move real money.
 
-The sibling subjects made the matching choice in their own idioms — a synchronous `httpx` client in Flask, an async one in FastAPI, `fetch` in Express — judged here only on the shape: **one client, built once by the composition root, injected, with a timeout, never a static or a per-request client.** In Spring-land the composition root is a `@Configuration` class and the container owns the bean's lifetime, so there is no `atexit` or lifespan hook to remember: Boot closes the context at process end, and the client with it.
+The secret key is different. It has no default, and without it the app doesn't start. Tests need one as well, so put `mama.put.paystack-secret=only-for-tests` into the test settings from Testing 2.
 
-Timeouts are explicit, on the request factory: 5 seconds to connect, 10 to read. Without them, a hanging Paystack hangs Ada's request with it, and every request queued behind hers.
-
-The beans, in `payments/PaystackConfig.java`:
+`payments/PaystackConfig.java`:
 
 ```java
 package com.mamaput.mamaput.payments;
 
+import java.net.http.HttpClient;
 import java.time.Duration;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.http.HttpHeaders;
-import org.springframework.http.MediaType;
-import org.springframework.http.client.SimpleClientHttpRequestFactory;
+import org.springframework.http.client.JdkClientHttpRequestFactory;
 import org.springframework.web.client.RestClient;
 
 @Configuration
 public class PaystackConfig {
 
     @Bean
-    RestClient paystackRestClient(RestClient.Builder builder,
-                                  @Value("${mama.put.paystack-secret-key:}") String secretKey) {
-        SimpleClientHttpRequestFactory factory = new SimpleClientHttpRequestFactory();
-        factory.setConnectTimeout(Duration.ofSeconds(5));
-        factory.setReadTimeout(Duration.ofSeconds(10));
-        return builder
-                .baseUrl("https://api.paystack.co")
-                .defaultHeader(HttpHeaders.AUTHORIZATION, "Bearer " + secretKey)
-                .defaultHeader(HttpHeaders.CONTENT_TYPE, MediaType.APPLICATION_JSON_VALUE)
-                .requestFactory(factory)
+    public RestClient paystackRestClient(@Value("${mama.put.paystack-url}") String url,
+                                         @Value("${mama.put.paystack-secret}") String secret) {
+        if (secret.isBlank()) {
+            throw new IllegalStateException("PAYSTACK_SECRET_KEY must be set");
+        }
+        var connection = new JdkClientHttpRequestFactory(
+                HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(3)).build());
+        connection.setReadTimeout(Duration.ofSeconds(10));
+        return RestClient.builder()
+                .baseUrl(url)
+                .defaultHeader("Authorization", "Bearer " + secret)
+                .requestFactory(connection)
                 .build();
     }
 }
 ```
 
-with the settings beside the datasource lines in `application.properties`, the secret arriving from the environment and never committed:
+`RestClient` is Spring's tool for calling other servers. The two time limits matter most. Without them, one slow answer from Paystack would hold our request for minutes, and a few hundred of those would hold everything.
 
-```properties
-mama.put.paystack-secret-key=${PAYSTACK_SECRET_KEY:}
-mama.put.public-url=${PUBLIC_URL:http://localhost:8080}
+## Step 4: the client
+<!-- bite: db42d5a0-200e-47fa-be4c-5fd9255367db -->
+
+The rest of our app shouldn't know about Paystack. It only knows this, `payments/PaymentProvider.java`:
+
+```java
+package com.mamaput.mamaput.payments;
+
+/** The company that takes the money. Nobody else in the app knows which one it is. */
+public interface PaymentProvider {
+
+    /** Returns the address of the page where the customer pays. */
+    String startCheckout(String email, int amountKobo, String reference);
+}
 ```
 
-(The `Duration` overloads of the timeout setters and the auto-configured `RestClient.Builder` bean are settings to assert on the pinned line — they head this batch's live-check list, and the shape above is this subject's honest spelling of it.)
+`payments/PaystackClient.java` is the only class that knows their addresses and their JSON:
 
-First, one new kind of error. So far every error was the client's fault or a broken rule. Now there's a third case: Paystack is down, or slow, or answers nonsense. That's nobody's fault in the request, and the usual status is **502 Bad Gateway**. `ErrorKind` gains `UPSTREAM(502)` — the third new constant this subject has declared in the open, after Security's 429 and 413 — and `UpstreamException` speaks it, with a calm message and our code, never Paystack's text:
+```java
+package com.mamaput.mamaput.payments;
+
+import com.fasterxml.jackson.annotation.JsonProperty;
+import java.util.Map;
+import java.util.function.Supplier;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.MediaType;
+import org.springframework.stereotype.Component;
+import org.springframework.web.client.RestClient;
+import org.springframework.web.client.RestClientException;
+
+@Component
+public class PaystackClient implements PaymentProvider {
+
+    private static final Logger LOG = LoggerFactory.getLogger(PaystackClient.class);
+
+    private final RestClient paystack;
+    private final String website;
+
+    public PaystackClient(RestClient paystackRestClient, @Value("${mama.put.website}") String website) {
+        this.paystack = paystackRestClient;
+        this.website = website;
+    }
+
+    // Paystack puts every answer into the same envelope: {"status": true, "message": "…", "data": {…}}
+    record StartAnswer(StartData data) {
+    }
+
+    record StartData(@JsonProperty("authorization_url") String authorizationUrl) {
+    }
+
+    @Override
+    public String startCheckout(String email, int amountKobo, String reference) {
+        StartAnswer answer = ask(() -> paystack.post()
+                .uri("/transaction/initialize")
+                .contentType(MediaType.APPLICATION_JSON)
+                .body(Map.of("email", email, "amount", amountKobo, "currency", "NGN",
+                        "reference", reference, "callback_url", website + "/payment-done"))
+                .retrieve()
+                .body(StartAnswer.class));
+        if (answer == null || answer.data() == null || answer.data().authorizationUrl() == null) {
+            LOG.warn("Paystack started {} without a link", reference);
+            throw new PaymentCompanyException();
+        }
+        return answer.data().authorizationUrl();
+    }
+
+    /** Too slow, not there, an error, or not JSON: for our customer it's all the same problem. */
+    private static <T> T ask(Supplier<T> question) {
+        try {
+            return question.get();
+        } catch (RestClientException ex) {
+            LOG.warn("Paystack call failed: {}", ex.getClass().getSimpleName());   // not their text, and never the key
+            throw new PaymentCompanyException();
+        }
+    }
+}
+```
+
+And our own error, `payments/PaymentCompanyException.java`:
 
 ```java
 package com.mamaput.mamaput.payments;
@@ -173,412 +242,201 @@ package com.mamaput.mamaput.payments;
 import com.mamaput.mamaput.shared.ApiException;
 import com.mamaput.mamaput.shared.ErrorKind;
 
-public class UpstreamException extends ApiException {
+public class PaymentCompanyException extends ApiException {
 
-    public UpstreamException(String code) {
-        super(ErrorKind.UPSTREAM, code, "We couldn't reach the payment service. Please try again.");
+    public PaymentCompanyException() {
+        super(ErrorKind.BAD_GATEWAY, "payment-company-problem",
+                "We couldn't reach the payment company. Please try again in a moment.");
     }
 }
 ```
 
-The seam the rest of the app talks to — our own type, with Paystack's vocabulary kept inside the client:
+`BAD_GATEWAY(502)` is new in the enum `ErrorKind`. 502 says: "I'm fine, but somebody behind me isn't."
 
-```java
-package com.mamaput.mamaput.payments;
+## Step 4: reading the client
+<!-- bite: 356562f1-9198-4a1d-ae85-d0e75d36fc51 -->
 
-public record SeenPayment(boolean succeeded, int amountKobo, String currency, Integer feesKobo) {
-}
-```
+Everything that can go wrong ends up in one place, `ask`. Paystack is too slow, or not there, or answers 500, or sends something that isn't JSON: Spring throws a `RestClientException` for each of these. Ada can't do anything about the difference, so she gets one clear answer.
 
-```java
-package com.mamaput.mamaput.payments;
+We log only the *name* of the error. The full text could hold parts of the request, and logs are read by many people.
 
-public interface PaymentProvider {
+Then there's the `if`. An answer can be perfect JSON and still have no link in it. Never pass on something from outside without looking at it.
 
-    String startCheckout(String email, int amountKobo, String reference, String callbackUrl);
+**We don't try again by ourselves.** It's tempting, but Ada is waiting, and three tries of 10 seconds are half a minute. She can tap again.
 
-    SeenPayment verify(String reference);
-}
-```
-
-And the client itself. One funnel instinct, kept small: each method calls, checks the answer has the shape we need, and translates every transport or status failure into `UpstreamException` at this boundary, so no caller ever sees a Spring web-client exception type:
-
-```java
-package com.mamaput.mamaput.payments;
-
-import java.util.Map;
-import org.springframework.http.MediaType;
-import org.springframework.stereotype.Component;
-import org.springframework.web.client.ResourceAccessException;
-import org.springframework.web.client.RestClient;
-import org.springframework.web.client.RestClientResponseException;
-
-@Component
-public class PaystackClient implements PaymentProvider {
-
-    private final RestClient restClient;
-
-    public PaystackClient(RestClient paystackRestClient) {
-        this.restClient = paystackRestClient;
-    }
-
-    record InitializeData(String authorizationUrl, String reference) {
-    }
-
-    record InitializeResponse(boolean status, InitializeData data) {
-    }
-
-    record VerifyData(String status, int amount, String currency, Integer fees) {
-    }
-
-    record VerifyResponse(boolean status, VerifyData data) {
-    }
-
-    @Override
-    public String startCheckout(String email, int amountKobo, String reference, String callbackUrl) {
-        try {
-            InitializeResponse body = restClient.post()
-                    .uri("/transaction/initialize")
-                    .contentType(MediaType.APPLICATION_JSON)
-                    .body(Map.of("email", email, "amount", amountKobo,
-                            "reference", reference, "callback_url", callbackUrl))
-                    .retrieve()
-                    .body(InitializeResponse.class);
-            if (body == null || body.data() == null || body.data().authorizationUrl() == null) {
-                throw new UpstreamException("payment-provider-bad-response");
-            }
-            return body.data().authorizationUrl();
-        } catch (UpstreamException ex) {
-            throw ex;
-        } catch (ResourceAccessException | RestClientResponseException ex) {
-            throw new UpstreamException("payment-provider-error");
-        }
-    }
-
-    @Override
-    public SeenPayment verify(String reference) {
-        try {
-            VerifyResponse body = restClient.get()
-                    .uri("/transaction/verify/{reference}", reference)
-                    .retrieve()
-                    .body(VerifyResponse.class);
-            if (body == null || body.data() == null) {
-                throw new UpstreamException("payment-provider-bad-response");
-            }
-            return new SeenPayment(body.data().status().equals("success"),
-                    body.data().amount(), body.data().currency(), body.data().fees());
-        } catch (UpstreamException ex) {
-            throw ex;
-        } catch (ResourceAccessException | RestClientResponseException ex) {
-            throw new UpstreamException("payment-provider-error");
-        }
-    }
-}
-```
-
-Three habits in there, and they matter for every outside service, not just Paystack:
-
-1. **A timeout on every call.** The config's factory gives up after 5 seconds connecting and 10 reading. Without it, if Paystack hangs, Ada's request hangs with it.
-2. **Validate what comes back.** The nested records are the shape we accept. If Paystack ever changes its response, we get a clear `payment-provider-bad-response`, not a `NullPointerException` somewhere deep in our code.
-3. **Don't pass their errors to our customers.** Paystack's error messages are written for us, not for Ada, and can mention things she shouldn't see. She gets a calm problem pointing at no internal detail. (And the secret itself never reaches a log line: the logger from Middleware prints method, path, status, duration and request ID, and this client logs nothing at all — Security 2's secret-free rule, kept by construction.)
-
-`amount` is in kobo. Our stored prices are whole naira (`totalNaira`), so the conversion happens exactly once, here at the boundary in Step 4: an order totalling ₦3,000 is `300000`. Send `3000` and Ada is asked to pay ₦30.
-
-Testing the client needs no Paystack and no network: `MockRestServiceServer` binds to the same `RestClient` bean and answers from a script:
-
-```java
-package com.mamaput.mamaput.payments;
-
-import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertThrows;
-import static org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo;
-import static org.springframework.test.web.client.response.MockRestResponseCreators.withStatus;
-import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
-
-import org.junit.jupiter.api.Test;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.MediaType;
-import org.springframework.test.web.client.MockRestServiceServer;
-import org.springframework.web.client.RestClient;
-
-class PaystackClientTest {
-
-    @Test
-    void initializeReturnsTheCheckoutUrl() {
-        RestClient restClient = RestClient.create("https://api.paystack.co");
-        MockRestServiceServer server = MockRestServiceServer.createServer(restClient);
-        server.expect(requestTo("https://api.paystack.co/transaction/initialize"))
-                .andRespond(withSuccess(
-                        "{\"status\":true,\"data\":{\"authorization_url\":\"https://checkout.paystack.com/abc\",\"reference\":\"mp-42-x\"}}",
-                        MediaType.APPLICATION_JSON));
-
-        String url = new PaystackClient(restClient)
-                .startCheckout("ada@example.com", 300000, "mp-42-x", "http://localhost:8080/payment-done");
-
-        assertEquals("https://checkout.paystack.com/abc", url);
-        server.verify();
-    }
-
-    @Test
-    void aProviderErrorBecomesAnUpstreamError() {
-        RestClient restClient = RestClient.create("https://api.paystack.co");
-        MockRestServiceServer server = MockRestServiceServer.createServer(restClient);
-        server.expect(requestTo("https://api.paystack.co/transaction/initialize"))
-                .andRespond(withStatus(HttpStatus.INTERNAL_SERVER_ERROR));
-
-        PaystackClient client = new PaystackClient(restClient);
-        assertThrows(UpstreamException.class, () -> client.startCheckout(
-                "ada@example.com", 300000, "mp-42-x", "http://localhost:8080/payment-done"));
-        server.verify();
-    }
-}
-```
-
-(`createServer` against a built `RestClient`, and the matchers' exact names, are on the live-check list; the test's job is fixed either way: the client speaks JSON to the right URL and turns a 500 into our 502 problem, with no socket opened. Card data never appears in any of this — the customer types it on Paystack's own page, and our payloads carry email, amount, reference and callback only.)
-
-## Step 4: starting a checkout
+## Step 5: starting a payment
 <!-- bite: beb6cc5d-0d2e-4c9c-a8a7-64a35659cde5 -->
 
-The customer flow is a new route: "pay for this order". It creates a payment attempt, asks Paystack for a checkout link, and gives the link back.
-
-The payment record and its status vocabulary, in `payments/Payment.java` and `payments/PaymentStatus.java` (the wire strings are the table's, the enum is ours):
+First the row in Java, `payments/Payment.java`:
 
 ```java
 package com.mamaput.mamaput.payments;
 
-public enum PaymentStatus {
-
-    STARTED("started"), SUCCEEDED("succeeded"), FAILED("failed");
-
-    private final String wire;
-
-    PaymentStatus(String wire) {
-        this.wire = wire;
-    }
-
-    public String wire() {
-        return wire;
-    }
-
-    public static PaymentStatus of(String wire) {
-        for (PaymentStatus status : values()) {
-            if (status.wire.equals(wire)) {
-                return status;
-            }
-        }
-        throw new IllegalArgumentException("unknown payment status: " + wire);
-    }
+/** One try to pay for one order. An order can have several. */
+public record Payment(long id, long orderId, String reference, int amountKobo, String status) {
 }
 ```
 
-```java
-package com.mamaput.mamaput.payments;
-
-import java.time.OffsetDateTime;
-
-public record Payment(long id, long orderId, String reference, int amountKobo,
-                      PaymentStatus status, OffsetDateTime settledAt) {
-}
-```
-
-The repository behind the usual interface pair — PostgreSQL on `NamedParameterJdbcTemplate`, an in-memory twin for the no-database profile — with `markSucceeded` as the method that matters:
+The repository has one method for now, `payments/PaymentsRepository.java`:
 
 ```java
 package com.mamaput.mamaput.payments;
-
-import java.util.Optional;
 
 public interface PaymentsRepository {
 
     Payment create(long orderId, String reference, int amountKobo);
-
-    Optional<Payment> findByReference(String reference);
-
-    boolean markFailed(String reference);
-
-    /** "paid", "already-settled" or "order-was-already-paid" — see the walk-through. */
-    String markSucceeded(String reference);
 }
 ```
 
 ```java
 package com.mamaput.mamaput.payments;
 
-import java.util.List;
+import java.sql.ResultSet;
+import java.sql.SQLException;
 import java.util.Map;
-import java.util.Optional;
 import org.springframework.context.annotation.Profile;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
-import org.springframework.jdbc.core.RowMapper;
 import org.springframework.stereotype.Repository;
-import org.springframework.transaction.support.TransactionTemplate;
 
 @Repository
 @Profile("postgres")
 public class PgPaymentsRepository implements PaymentsRepository {
 
-    private static final RowMapper<Payment> ROW_MAPPER = (rs, rowNum) -> new Payment(
-            rs.getLong("id"),
-            rs.getLong("order_id"),
-            rs.getString("reference"),
-            rs.getInt("amount_kobo"),
-            PaymentStatus.of(rs.getString("status")),
-            rs.getObject("settled_at", java.time.OffsetDateTime.class));
+    private static final String COLUMNS = "id, order_id, reference, amount_kobo, status";
 
     private final NamedParameterJdbcTemplate jdbc;
-    private final TransactionTemplate transactions;
 
-    public PgPaymentsRepository(NamedParameterJdbcTemplate jdbc, TransactionTemplate transactions) {
+    public PgPaymentsRepository(NamedParameterJdbcTemplate jdbc) {
         this.jdbc = jdbc;
-        this.transactions = transactions;
+    }
+
+    private static Payment toPayment(ResultSet rs) throws SQLException {
+        return new Payment(rs.getLong("id"), rs.getLong("order_id"), rs.getString("reference"),
+                rs.getInt("amount_kobo"), rs.getString("status"));
     }
 
     @Override
     public Payment create(long orderId, String reference, int amountKobo) {
         return jdbc.queryForObject(
                 "INSERT INTO payments (order_id, reference, amount_kobo) "
-                        + "VALUES (:orderId, :reference, :amountKobo) RETURNING *",
+                        + "VALUES (:orderId, :reference, :amountKobo) RETURNING " + COLUMNS,
                 Map.of("orderId", orderId, "reference", reference, "amountKobo", amountKobo),
-                ROW_MAPPER);
-    }
-
-    @Override
-    public Optional<Payment> findByReference(String reference) {
-        List<Payment> found = jdbc.query(
-                "SELECT * FROM payments WHERE reference = :reference",
-                Map.of("reference", reference), ROW_MAPPER);
-        return found.isEmpty() ? Optional.empty() : Optional.of(found.get(0));
-    }
-
-    @Override
-    public boolean markFailed(String reference) {
-        return jdbc.update(
-                "UPDATE payments SET status = 'failed', settled_at = now() "
-                        + "WHERE reference = :reference AND status = 'started'",
-                Map.of("reference", reference)) == 1;
-    }
-
-    @Override
-    public String markSucceeded(String reference) {
-        return transactions.execute(status -> {
-            List<Long> paid = jdbc.query(
-                    "UPDATE payments SET status = 'succeeded', settled_at = now() "
-                            + "WHERE reference = :reference AND status = 'started' RETURNING order_id",
-                    Map.of("reference", reference), Long.class);
-            if (paid.isEmpty()) {
-                return "already-settled";
-            }
-            int orders = jdbc.update(
-                    "UPDATE orders SET paid_at = now() WHERE id = :orderId AND paid_at IS NULL",
-                    Map.of("orderId", paid.get(0)));
-            return orders == 1 ? "paid" : "order-was-already-paid";
-        });
+                (rs, rowNum) -> toPayment(rs));
     }
 }
 ```
 
-The same trick three times now: a conditional `UPDATE`. `WHERE status = 'started'` means only the **first** caller changes the row. If the webhook arrives twice at the same instant, Postgres locks the row for the first, and the second finds the status already `succeeded` and updates nothing. No double counting, without any "check, then update" race. The `TransactionTemplate` (Data with PostgreSQL 3's boundary, inside the repository job) makes sure the payment and the order change together, or not at all.
+```java
+package com.mamaput.mamaput.payments;
 
-The in-memory twin (`@Profile("!postgres")`, a synchronized map keyed by reference) mirrors the same four methods for Testing 1's HTTP tests, and its `markSucceeded` flips the order through a new `OrdersRepository.markPaid(orderId)` — one guarded `UPDATE orders SET paid_at = now() WHERE id = :id AND paid_at IS NULL` in PostgreSQL returning whether this caller set it, the record replaced in the in-memory twin. The interface grows by that one method in this same change.
+import java.util.LinkedHashMap;
+import java.util.Map;
+import org.springframework.context.annotation.Profile;
+import org.springframework.stereotype.Repository;
 
-Now the service. `settle` is written here in full because part 2's webhook and verify call both end up in it, and it is safe to call many times:
+@Repository
+@Profile("!postgres")
+public class InMemoryPaymentsRepository implements PaymentsRepository {
+
+    private final Map<String, Payment> byReference = new LinkedHashMap<>();
+    private long nextId = 1;
+
+    @Override
+    public synchronized Payment create(long orderId, String reference, int amountKobo) {
+        Payment payment = new Payment(nextId++, orderId, reference, amountKobo, "started");
+        byReference.put(reference, payment);
+        return payment;
+    }
+}
+```
+
+`orders/OrderAlreadyPaidException.java`:
+
+```java
+package com.mamaput.mamaput.orders;
+
+import com.mamaput.mamaput.shared.ApiException;
+import com.mamaput.mamaput.shared.ErrorKind;
+
+public class OrderAlreadyPaidException extends ApiException {
+
+    public OrderAlreadyPaidException() {
+        super(ErrorKind.CONFLICT, "order-already-paid", "This order is already paid.");
+    }
+}
+```
+
+What we send back, `payments/CheckoutStarted.java`:
+
+```java
+package com.mamaput.mamaput.payments;
+
+public record CheckoutStarted(String reference, String checkoutUrl) {
+}
+```
+
+And the work itself, `payments/PaymentsService.java`:
 
 ```java
 package com.mamaput.mamaput.payments;
 
 import com.mamaput.mamaput.auth.AuthUser;
 import com.mamaput.mamaput.auth.UsersRepository;
+import com.mamaput.mamaput.orders.Order;
 import com.mamaput.mamaput.orders.OrderAlreadyPaidException;
 import com.mamaput.mamaput.orders.OrdersService;
-import java.lang.System.Logger;
-import java.lang.System.Logger.Level;
 import java.util.UUID;
-import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 
 @Service
 public class PaymentsService {
 
-    private static final Logger LOGGER = System.getLogger(PaymentsService.class.getName());
-
     private final PaymentsRepository payments;
     private final OrdersService orders;
     private final UsersRepository users;
     private final PaymentProvider provider;
-    private final String publicUrl;
 
-    public PaymentsService(PaymentsRepository payments, OrdersService orders, UsersRepository users,
-                           PaymentProvider provider,
-                           @Value("${mama.put.public-url:http://localhost:8080}") String publicUrl) {
+    public PaymentsService(PaymentsRepository payments, OrdersService orders,
+                           UsersRepository users, PaymentProvider provider) {
         this.payments = payments;
         this.orders = orders;
         this.users = users;
         this.provider = provider;
-        this.publicUrl = publicUrl;
-    }
-
-    public record CheckoutStarted(String reference, String checkoutUrl) {
     }
 
     public CheckoutStarted startCheckout(AuthUser actor, long orderId) {
-        var order = orders.get(actor, orderId);          // 404, and already scoped, if it isn't Ada's
+        Order order = orders.get(actor, orderId);   // 404 if it's somebody else's
         if (order.paidAt() != null) {
             throw new OrderAlreadyPaidException();
         }
-        var user = users.findById(actor.id())
-                .orElseThrow(() -> new AccountMissingException());
-        String reference = "mp-" + order.id() + "-" + UUID.randomUUID();
-        int amountKobo = order.totalNaira() * 100;       // stored naira to kobo, at the boundary
-        payments.create(order.id(), reference, amountKobo);
-        String checkoutUrl = provider.startCheckout(
-                user.email(), amountKobo, reference, publicUrl + "/payment-done");
-        return new CheckoutStarted(reference, checkoutUrl);
-    }
-
-    // The ONE place that marks a payment as succeeded. Both the webhook and the
-    // verify call end up here, and it is safe to call many times.
-    public String settle(String reference, SeenPayment seen) {
-        var found = payments.findByReference(reference);
-        if (found.isEmpty()) {
-            LOGGER.log(Level.WARNING, "payment for an unknown reference: {0}", reference);
-            return "unknown";
-        }
-        Payment payment = found.get();
-        if (!seen.succeeded()) {
-            payments.markFailed(reference);
-            return "failed";
-        }
-        if (!"NGN".equals(seen.currency()) || seen.amountKobo() != payment.amountKobo()) {
-            LOGGER.log(Level.WARNING,
-                    "PAYMENT AMOUNT MISMATCH {0}: expected {1}, got {2} {3}",
-                    reference, payment.amountKobo(), seen.amountKobo(), seen.currency());
-            return "mismatch";
-        }
-        String result = payments.markSucceeded(reference);
-        if (result.equals("order-was-already-paid")) {
-            LOGGER.log(Level.WARNING,
-                    "order paid twice, refund needed: {0} order {1}", reference, payment.orderId());
-        }
-        return result;
+        String email = users.findById(actor.id()).orElseThrow().email();
+        String reference = "mp-" + orderId + "-" + UUID.randomUUID();
+        int amountKobo = order.totalNaira() * 100;
+        payments.create(orderId, reference, amountKobo);   // first our own note, then the call
+        return new CheckoutStarted(reference, provider.startCheckout(email, amountKobo, reference));
     }
 }
 ```
 
-with the two refusals in the established shape — `OrderAlreadyPaidException` in `orders/` (kind `CONFLICT`, code `order-already-paid`, "This order is already paid.") and `AccountMissingException` in `payments/` (kind `CONFLICT`, code `account-missing`, "Your account no longer exists."). The hand-built service tests from Testing 1 grow their constructions in this same change: the orders service test's fakes are untouched, and a payments test builds `PaymentsService` with a fake `PaymentProvider` returning a fixed URL, which is the whole point of the seam.
+## Seeing a payment
+<!-- bite: 01ff3c18-4bbc-4a05-9258-1ec3e9155fdf -->
 
-Look at what `startCheckout` reuses. `orders.get(actor, orderId)` already hides other customers' orders as 404 (Authorization 2), so Bayo can't start paying for Ada's order. The amount comes from **our** database, never from the request: a client that sends `{ "amount": 100 }` has nowhere to put it.
+![Starting a payment for order 42. The app saves a payments row, asks Paystack for a checkout with the amount in kobo, and gives the link to Ada. She pays on Paystack's page. Her browser comes back, which proves nothing. Then Paystack's webhook tells our server, and that is what counts.](../../../images/sb7-checkout.svg)
 
-The reference is `mp-` + the order id + a random UUID. Paystack only allows letters, digits, `-`, `.` and `=` in a reference, which is why it's dashes and not underscores. The order id makes it readable in Paystack's dashboard; the random part makes every attempt unique, so Ada's second try doesn't clash with her first.
+Three decisions in the service are worth a second look.
 
-Now `settle`, the most important function in this lesson. It checks three things before believing a "success":
+**The price comes from our order.** The app never sends us an amount. If it did, somebody would send 1 kobo.
 
-1. **We know this reference.** A webhook for a payment we never started gets logged and ignored.
-2. **The currency and amount are exactly what we asked for.** If someone found a way to pay ₦30 for a ₦3,000 order, this is where it stops. A mismatch is logged loudly, because it should never happen and someone must look.
-3. **It hasn't already been counted.** That's inside `markSucceeded` above.
+**We write first and call second.** Say it were the other way round, and our app crashed in between. Then Paystack would have a payment that we know nothing about. This way, the worst case is a row that says `started`, and nobody ever pays it. That's harmless.
 
-And at the end, one awkward case. Ada opens checkout in two tabs and pays in both. Both succeed at Paystack; she's paid twice. Our database can't undo that, so we log "refund needed" for now — an automatic refund path is later money work, deliberately not smuggled into this lesson. (Also noted honestly: `startCheckout` writes the `started` row before calling Paystack, so a checkout whose initialize call fails 502 leaves a `started` row behind. That is an expired attempt, not a charge — the reference was never handed to a customer — and part 3's hourly safety net will not chase rows younger than the check's window. Writing the row first is still right: the reference must exist before Paystack could ever mention it.)
+**The call isn't inside a transaction.** A transaction holds a database connection. Paystack may take 10 seconds, and we only have a few connections. Ten slow payments would then stop the whole shop.
 
-The route, in `payments/PaymentsController.java`, registered once — this subject's orders were never versioned, so payments follows them, one mount, no legacy/v1/v2 triple:
+Whoever may see an order may also pay for it. So Tunde from the kitchen can pay for Ada. Nobody has ever complained that somebody else paid.
+
+## Step 6: the route, and the double tap
+<!-- bite: a8d0d2cc-6aef-423c-b22d-d71bb1dc53ca -->
+
+`payments/PaymentsController.java`:
 
 ```java
 package com.mamaput.mamaput.payments;
@@ -586,12 +444,20 @@ package com.mamaput.mamaput.payments;
 import com.mamaput.mamaput.auth.AuthUser;
 import com.mamaput.mamaput.auth.RequiresLogin;
 import com.mamaput.mamaput.shared.Envelope;
+import com.mamaput.mamaput.shared.IdempotencyFilter;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.constraints.Pattern;
 import org.springframework.http.ResponseEntity;
+import org.springframework.validation.annotation.Validated;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestHeader;
 import org.springframework.web.bind.annotation.RestController;
 
+@Tag(name = "Payments")
 @RestController
+@Validated
 public class PaymentsController {
 
     private final PaymentsService paymentsService;
@@ -600,146 +466,397 @@ public class PaymentsController {
         this.paymentsService = paymentsService;
     }
 
+    @Operation(summary = "Start paying for an order. Send the customer to checkoutUrl.")
     @PostMapping("/orders/{orderId}/payments")
     @RequiresLogin
-    public ResponseEntity<Envelope<PaymentsService.CheckoutStarted>> startCheckout(
-            AuthUser currentUser, @PathVariable long orderId) {
-        var started = paymentsService.startCheckout(currentUser, orderId);
-        return ResponseEntity.status(201)
-                .header("Location", "/orders/" + orderId + "/payments/" + started.reference())
-                .body(new Envelope<>(started, null));
+    public ResponseEntity<Envelope<CheckoutStarted>> startCheckout(AuthUser currentUser,
+            @PathVariable long orderId,
+            @RequestHeader(IdempotencyFilter.KEY)
+            @Pattern(regexp = "[A-Za-z0-9_-]{8,128}",
+                    message = "Idempotency-Key must be 8 to 128 letters, digits, - or _") String idempotencyKey) {
+        CheckoutStarted started = paymentsService.startCheckout(currentUser, orderId);
+        return ResponseEntity.status(201).body(new Envelope<>(started, null));
     }
 }
 ```
 
-One step before it works end to end, and it is Idempotency 2's filter doing its job: a double-tapped "Pay" must return the same checkout link, not start a second payment, so the filter's scope widens by one pattern. The scope check at the top of `IdempotencyFilter.doFilterInternal` becomes:
+Ada taps **Pay** twice, because the page is slow. We don't want two payments for that. We already have a tool for it: the filter from [[backend/frameworks/spring-boot/04-who-can-do-what/035-idempotency-2|Idempotency 2]]. It only knows `/orders`, so teach it a second route. In `IdempotencyFilter`:
 
 ```java
-        if (!"POST".equals(request.getMethod())
-                || !("/orders".equals(request.getRequestURI())
-                        || request.getRequestURI().matches("/orders/\\d+/payments"))) {
-            chain.doFilter(request, response);
-            return;
-        }
+    // The POSTs that must not happen twice: placing an order, and starting to pay for one.
+    private static final Pattern ROUTES = Pattern.compile("/orders|/orders/\\d+/payments");
 ```
 
-The rest of the filter — identity by the stashed `AuthUser` attribute, raw-byte fingerprint, release on any answer of 400 or more, replay with `Idempotent-Replayed` — is unchanged, and a checkout that 502s upstream releases its key, so the retry can try again. Note what the widening does not do: the webhook route in the next lesson is deliberately **not** in this scope, because Paystack sends no `Idempotency-Key` and no bearer token.
-
-The pin moves with the route table, derived in the open: **39 + 1 (the checkout operation) = 40**, and the audit's login set grows by its mapping (13 public, 6 login, 21 permission now). The contract test's count moves in this same change, exactly as Security 2 moved it:
+and in the big `if`, `!ROUTES.contains(...)` becomes:
 
 ```java
-        assertEquals(40, countOperations(document));   // 39 (Security 2) + 1 checkout operation
+        if (key == null || !request.getMethod().equals("POST") || !ROUTES.matcher(request.getRequestURI()).matches()
 ```
 
-```bash
-curl -X POST http://localhost:8080/orders/42/payments \
-  -H "Authorization: Bearer $TOKEN" \
-  -H "Idempotency-Key: pay-42-first-try"
-```
-
-```json
-{
-  "data": {
-    "reference": "mp-42-0c9e2b7e-3f4a-4d61-9a55-1d2b8e6f7a10",
-    "checkout_url": "https://checkout.paystack.com/abc123xyz"
-  }
-}
-```
-
-Open that link in a browser and you'll see Paystack's test checkout. Paystack's docs list the test cards that succeed or fail. Pay with a successful one. Paystack now wants to tell us about it, which brings us to the webhook.
-
-## Worked example 1: starting order 42's checkout
-<!-- bite: c3d428d5-e594-4c9d-980a-c02def3eca2e -->
-
-Walk the numbers through, one operation at a time. Order 42 is Ada's, 2 plates at ₦1,500 each, so the stored row says `total_naira` is 3000.
-
-| Step | Working | Result |
-|---|---|---|
-| Stored total | 2 plates × 1500 naira | **3000 naira** |
-| Convert, once, at the boundary | 3000 × 100 | **300000 kobo** |
-| Reference | `mp-` + 42 + `-` + a random UUID | `mp-42-0c9e…` |
-| Row written | `payments.create(42, reference, 300000)` | one `started` row |
-| Provider call | email, `amount` 300000, reference, callback URL | the checkout link |
-
-Predict before the call: if we sent `3000` instead of `300000`, what would Ada be asked to pay? ₦30 — the conversion is the whole ballgame, which is why it lives in exactly one line of `startCheckout` and nowhere else in the app.
-
-## Seeing a payment
-<!-- bite: 01ff3c18-4bbc-4a05-9258-1ec3e9155fdf -->
-
-The whole journey of one payment, numbered. This part builds steps 1 to 3; part 2 builds the webhook.
-
-![Paying for order 42: the app records a payments row as started with our reference and the amount in kobo, asks Paystack through a synchronous RestClient with explicit timeouts for a checkout link and answers 201 with it, Ada pays on Paystack page seconds to minutes later, and the redirect back is never trusted while Paystack own signed webhook or our verify call is what settles the payment exactly once.](../../../images/sb7-checkout.svg)
-
-## Worked example 2: the double-tapped Pay button
-<!-- bite: a8d0d2cc-6aef-423c-b22d-d71bb1dc53ca -->
-
-Ada taps "Pay" twice — or her phone retries after a tunnel, exactly the Idempotency 2 story, now with money behind it. Same `Idempotency-Key`, same bytes (this route reads no body at all, so the fingerprint is method, path and the empty body):
-
-1. First tap: the filter claims `(Ada, pay-42-first-try)`, `startCheckout` writes the payment row, Paystack answers, the 201 with reference `mp-42-aaa` is stored.
-2. Second tap, same key and bytes: the filter finds the finished claim and replays the stored 201 — same reference, same link, `Idempotent-Replayed: true`. `payments` still holds **one** row.
-3. A genuinely new tap (Ada declined, taps again, new key): a second `started` row with a new reference `mp-42-bbb`. Two attempts, one order — the table's whole reason for existing.
-
-And if the first tap's Paystack call fails 502? The filter releases the key (release on 400 or more, pinned in Idempotency 2), so the retry under the same key tries again instead of replaying the failure. The `started` row from the failed attempt stays as the record of the try.
+`\\d+` means "one or more digits".
 
 ## Seeing the double tap
 <!-- bite: 96e301a4-e156-4aab-a690-e5a3f757ce98 -->
 
-The same payment, tapped twice, settled once at the door.
+![Two taps on Pay. The same key: the second tap gets the saved answer again, so there is one row in payments and one reference. A new key: a second row with its own reference, which is right when the first card was refused.](../../../images/sb7-checkout-retry.svg)
 
-![A double-tapped Pay button: the idempotency filter scope widens to the payments route, so the same key and same bytes replay the stored 201 with one payments row and one reference, while a genuinely new tap makes a second attempt row with a new reference.](../../../images/sb7-checkout-retry.svg)
+## Step 7: the tests
+<!-- bite: de46b731-e84f-4295-a155-97d4214b7a90 -->
+
+The first test needs no fake server. `MockRestServiceServer` sits inside the `RestClient` and answers for Paystack. `payments/PaystackClientTest.java`:
+
+```java
+package com.mamaput.mamaput.payments;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.springframework.test.web.client.match.MockRestRequestMatchers.content;
+import static org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo;
+import static org.springframework.test.web.client.response.MockRestResponseCreators.withServerError;
+import static org.springframework.test.web.client.response.MockRestResponseCreators.withSuccess;
+
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+import org.springframework.http.MediaType;
+import org.springframework.test.web.client.MockRestServiceServer;
+import org.springframework.web.client.RestClient;
+
+class PaystackClientTest {
+
+    private final RestClient.Builder builder = RestClient.builder().baseUrl("https://paystack.test");
+    private final MockRestServiceServer paystack = MockRestServiceServer.bindTo(builder).build();
+    private final PaystackClient client = new PaystackClient(builder.build(), "https://mamaput.example");
+
+    private String start() {
+        return client.startCheckout("ada@example.com", 300_000, "mp-42-x");
+    }
+
+    @Test
+    void sendsTheAmountAndReturnsTheLink() {
+        paystack.expect(requestTo("https://paystack.test/transaction/initialize"))
+                .andExpect(content().json("""
+                        {"email": "ada@example.com", "amount": 300000, "reference": "mp-42-x"}"""))
+                .andRespond(withSuccess("""
+                        {"status": true, "data": {"authorization_url": "https://pay.test/abc"}}""",
+                        MediaType.APPLICATION_JSON));
+        assertEquals("https://pay.test/abc", start());
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"{}", "{\"data\": {}}", "not JSON", ""})
+    void aStrangeAnswerIsOurOwnError(String answer) {
+        paystack.expect(requestTo("https://paystack.test/transaction/initialize"))
+                .andRespond(withSuccess(answer, MediaType.APPLICATION_JSON));
+        assertThrows(PaymentCompanyException.class, this::start);
+    }
+
+    @Test
+    void theirErrorIsOurOwnError() {
+        paystack.expect(requestTo("https://paystack.test/transaction/initialize")).andRespond(withServerError());
+        assertThrows(PaymentCompanyException.class, this::start);
+    }
+}
+```
+
+The second one checks the price. Here the whole client is replaced. `payments/StartPaymentTest.java`:
+
+```java
+package com.mamaput.mamaput.payments;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.anyInt;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
+
+import com.mamaput.mamaput.TestUsers;
+import com.mamaput.mamaput.auth.AuthUser;
+import com.mamaput.mamaput.auth.Role;
+import com.mamaput.mamaput.orders.Order;
+import com.mamaput.mamaput.orders.OrderNotFoundException;
+import com.mamaput.mamaput.orders.OrdersService;
+import com.mamaput.mamaput.orders.PlaceOrder;
+import java.util.UUID;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+
+@SpringBootTest
+class StartPaymentTest {
+
+    @Autowired
+    PaymentsService payments;
+
+    @Autowired
+    OrdersService orders;
+
+    @Autowired
+    TestUsers testUsers;
+
+    @MockitoBean
+    PaymentProvider provider;
+
+    AuthUser ada;
+    Order order;
+
+    @BeforeEach
+    void adaOrders() {
+        ada = testUsers.add(Role.CUSTOMER);
+        order = orders.place(ada, new PlaceOrder(1, 1), UUID.randomUUID().toString());
+    }
+
+    @Test
+    void asksForOurPriceInKobo() {
+        when(provider.startCheckout(anyString(), anyInt(), anyString())).thenReturn("https://pay.test/abc");
+        CheckoutStarted started = payments.startCheckout(ada, order.id());
+        assertEquals("https://pay.test/abc", started.checkoutUrl());
+        assertTrue(started.reference().startsWith("mp-" + order.id() + "-"));
+        verify(provider).startCheckout(anyString(), eq(order.totalNaira() * 100), eq(started.reference()));
+    }
+
+    @Test
+    void nobodyPaysForAnotherCustomersOrder() {
+        AuthUser bayo = testUsers.add(Role.CUSTOMER);
+        assertThrows(OrderNotFoundException.class, () -> payments.startCheckout(bayo, order.id()));
+        verifyNoInteractions(provider);
+    }
+}
+```
+
+`@MockitoBean` has a price. Spring keeps a started app for the next test class, but only if that class needs exactly the same one. Every new combination starts one more app, and each app opens 10 database connections right away. PostgreSQL allows 100, and our tests ran out of them. The error was `FATAL: sorry, too many clients already`. So let the tests open a connection only when they need it. Add this to the test settings:
+
+```properties
+spring.datasource.hikari.minimum-idle=0
+```
+
+There's one new route, so three older tests must hear about it:
+
+1. **`RouteAuditTest`**: Add `"POST /orders/{orderId}/payments"` to the routes that need a login. There are 40 now.
+2. **`OpenApiContractTest`**: 40 operations.
+3. **`PermissionsTableTest`**: One more line in the table:
+
+```text
+            POST   /orders/{orderId}/payments  | 401    | in       | in    | in
+```
+
+## Trying it, with a Paystack of your own
+<!-- bite: c3d428d5-e594-4c9d-980a-c02def3eca2e -->
+
+Paystack gives every shop a test key, and with it you can try payments without real money. For this course we don't even need that. We write a tiny Paystack ourselves. It works without internet, and it can do something the real one can't: be slow or broken when we want it to.
+
+Make the folder `tools` next to `src`, and save this as `tools/FakePaystack.java`. It's a toy, so you may copy it without studying every line:
+
+```java
+import com.sun.net.httpserver.HttpExchange;
+import com.sun.net.httpserver.HttpServer;
+import java.io.IOException;
+import java.net.InetSocketAddress;
+import java.nio.charset.StandardCharsets;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.Executors;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
+/** A toy Paystack for your own computer. No money, no internet. Start it with: java tools/FakePaystack.java */
+public class FakePaystack {
+
+    record Sale(String email, int amount, String status) {
+    }
+
+    static final int PORT = Integer.parseInt(setting("FAKE_PAYSTACK_PORT", "9090"));
+    static final String SECRET = setting("PAYSTACK_SECRET_KEY", "demo-paystack-secret");
+    static final Map<String, Sale> SALES = new ConcurrentHashMap<>();
+    static volatile String mood = "normal";   // or "slow", or "broken"
+
+    public static void main(String[] args) throws IOException {
+        HttpServer server = HttpServer.create(new InetSocketAddress("127.0.0.1", PORT), 0);
+        server.setExecutor(Executors.newVirtualThreadPerTaskExecutor());
+        server.createContext("/transaction/initialize", FakePaystack::initialize);
+        server.createContext("/pay/", FakePaystack::pay);
+        server.createContext("/mood/", call -> {
+            mood = lastPart(call);
+            answer(call, 200, "text/plain", "I'm " + mood + " now\n");
+        });
+        server.start();
+        System.out.println("Fake Paystack listens on http://localhost:" + PORT);
+    }
+
+    static void initialize(HttpExchange call) throws IOException {
+        if (refused(call)) {
+            return;
+        }
+        String body = new String(call.getRequestBody().readAllBytes(), StandardCharsets.UTF_8);
+        String reference = field(body, "reference");
+        Sale sale = new Sale(field(body, "email"), Integer.parseInt(field(body, "amount")), "abandoned");
+        if (SALES.putIfAbsent(reference, sale) != null) {
+            answer(call, 400, "application/json", "{\"status\":false,\"message\":\"Duplicate Transaction Reference\"}");
+            return;
+        }
+        answer(call, 200, "application/json", """
+                {"status":true,"message":"Authorization URL created","data":{
+                "authorization_url":"http://localhost:%d/pay/%s","reference":"%s"}}""".formatted(PORT, reference, reference));
+    }
+
+    /** GET shows the page. POST is the customer pressing a button: ?card=good or ?card=bad. */
+    static void pay(HttpExchange call) throws IOException {
+        String reference = lastPart(call);
+        Sale sale = SALES.get(reference);
+        if (sale == null) {
+            answer(call, 404, "text/plain", "I don't know this payment\n");
+            return;
+        }
+        if (call.getRequestMethod().equals("POST")) {
+            boolean good = "card=good".equals(call.getRequestURI().getQuery());
+            SALES.put(reference, new Sale(sale.email(), sale.amount(), good ? "success" : "failed"));
+            answer(call, 200, "text/html", "<h1>Card " + (good ? "accepted" : "declined") + "</h1>\n");
+            return;
+        }
+        answer(call, 200, "text/html", """
+                <h1>Fake Paystack: no real money</h1>
+                <p>%s pays %.2f naira</p>
+                <form method="post" action="?card=good"><button>Pay with a good card</button></form>
+                <form method="post" action="?card=bad"><button>Pay with a bad card</button></form>
+                """.formatted(sale.email(), sale.amount() / 100.0));
+    }
+
+    /** True if we already answered: the key is wrong, or we're in a bad mood. */
+    static boolean refused(HttpExchange call) throws IOException {
+        if (mood.equals("slow")) {
+            try {
+                Thread.sleep(30_000);
+            } catch (InterruptedException ex) {
+                Thread.currentThread().interrupt();
+            }
+        }
+        if (mood.equals("broken")) {
+            answer(call, 500, "text/html", "<h1>Something broke at our side</h1>");
+            return true;
+        }
+        if (!("Bearer " + SECRET).equals(call.getRequestHeaders().getFirst("Authorization"))) {
+            answer(call, 401, "application/json", "{\"status\":false,\"message\":\"Invalid key\"}");
+            return true;
+        }
+        return false;
+    }
+
+    /** Good enough for a toy: finds "name":"value" or "name":123. A real program uses a JSON library. */
+    static String field(String json, String name) {
+        Matcher found = Pattern.compile("\"" + name + "\"\\s*:\\s*\"?([^\",}]*)").matcher(json);
+        return found.find() ? found.group(1) : "";
+    }
+
+    static String lastPart(HttpExchange call) {
+        String path = call.getRequestURI().getPath();
+        return path.substring(path.lastIndexOf('/') + 1);
+    }
+
+    static void answer(HttpExchange call, int status, String type, String text) throws IOException {
+        byte[] bytes = text.getBytes(StandardCharsets.UTF_8);
+        call.getResponseHeaders().set("Content-Type", type + "; charset=utf-8");
+        call.sendResponseHeaders(status, bytes.length);
+        call.getResponseBody().write(bytes);
+        call.close();
+        System.out.println(call.getRequestMethod() + " " + call.getRequestURI() + " -> " + status);
+    }
+
+    static String setting(String name, String otherwise) {
+        String value = System.getenv(name);
+        return value == null || value.isBlank() ? otherwise : value;
+    }
+}
+```
+
+It isn't part of our app. Maven doesn't build it, and it never goes to a real server. Java can run a single file directly:
+
+```bash
+java tools/FakePaystack.java
+```
+
+Leave it running in one terminal. In another one, start the app with the same key:
+
+```bash
+export PAYSTACK_SECRET_KEY=demo-paystack-secret
+./mvnw spring-boot:run -Dspring-boot.run.profiles=postgres
+```
+
+Place an order for 2 plates as before. Then pay for it:
+
+```bash
+curl -i -X POST http://localhost:8080/orders/1/payments \
+  -H "Authorization: Bearer $TOKEN" -H "Idempotency-Key: $(uuidgen)"
+```
+
+This is what came back the first time and the second time, when we sent the same key twice:
+
+```text
+HTTP/1.1 201
+{"data":{"reference":"mp-1-c6dc64fc-f276-499e-95b3-5ac80dff0336","checkoutUrl":"http://localhost:9090/pay/mp-1-c6dc64fc-f276-499e-95b3-5ac80dff0336"}}
+
+HTTP/1.1 201        Idempotent-Replayed: true
+{"data":{"reference":"mp-1-c6dc64fc-f276-499e-95b3-5ac80dff0336","checkoutUrl":"http://localhost:9090/pay/mp-1-c6dc64fc-f276-499e-95b3-5ac80dff0336"}}
+```
+
+The same reference, and one row in `payments`. Here's what else we tried:
+
+| What we did | What came back |
+|---|---|
+| a new key | 201, and a new reference |
+| Bayo pays for Ada's order | 404 `order-not-found` |
+| no key | 400 `missing-header` |
+| the fake answers 500 | 502 `payment-company-problem` |
+| the fake is slow | the same 502, after 10 seconds |
+| the key of a failed try, once the fake is well again | 201 |
+| the fake is switched off | 502 at once |
+
+Open the `checkoutUrl` in your browser, and you see a page with two buttons and the right price: 3000.00 naira.
+
+Pressing a button changes nothing in our app yet. The fake knows that Ada paid, and we don't. That's the next lesson.
 
 ## The Java in this lesson
 <!-- bite: ae6676bc-25e7-47ec-bacc-5dea2f97f0d8 -->
 
-1. **`RestClient.Builder` as a bean dependency**: Boot auto-configures the builder, and `builder.baseUrl(...).defaultHeader(...).requestFactory(...).build()` is the whole client configuration in one method. The builder is the seam tests replace.
-2. **`SimpleClientHttpRequestFactory` with `Duration` timeouts**: Connect and read timeouts as two separate budgets on the factory every request from this client shares. (The `Duration` overloads are a live-check spelling on the pinned line.)
-3. **`retrieve().body(InitializeResponse.class)`**: Synchronous binding to a nested record, with Jackson doing the JSON. A non-2xx status throws before `body(...)` returns, which is why the catch translates `RestClientResponseException` and `ResourceAccessException` — transport failure and HTTP failure, two exception families, one upstream answer.
-4. **`"mp-" + order.id() + "-" + UUID.randomUUID()`**: Our reference, provider-legal characters only. The order id is for humans reading Paystack's dashboard; the UUID is what makes attempts collide-proof.
-5. **`transactions.execute(status -> ...)` returning the conditional-update verdict**: The repository job's boundary is the lambda body, and the row-count answers ("paid" / "already-settled") come back out of the transaction as its result.
-6. **`request.getRequestURI().matches("/orders/\\d+/payments")` in the filter scope**: The one widened pattern. Scope is still an allow-list of exact shapes — widening it to "all POSTs" would claim keys for routes that never asked.
+1. **`Supplier<T>`**: A piece of work that gives back a `T`. We hand the call itself to `ask`, and `ask` runs it inside its `try`.
+2. **`@JsonProperty("authorization_url")`**: Their JSON writes names with `_`, and Java doesn't. This connects the two.
+3. **`300_000`**: The same number as `300000`. The line is only there for your eyes.
+4. **`@Value` in a method of a `@Configuration` class**: Works as in a constructor. Spring fills in the setting.
 
 ## Your project so far
 <!-- bite: 29659699-f15e-487f-83f0-ae9bc8e3fd0a -->
 
 ```text
 mama-put/
-├── src/main/resources/
-│   ├── db/migration/
-│   │   └── V011__payments.sql            ← NEW: payments; orders.paid_at
-│   └── application.properties            ← + paystack secret (env), public-url
-└── src/main/java/com/mamaput/mamaput/
-    ├── shared/
-    │   ├── ErrorKind.java                ← + UPSTREAM(502)
-    │   └── IdempotencyFilter.java        ← scope widens to /orders/{id}/payments
-    ├── orders/
-    │   ├── Order.java                    ← + nullable paidAt (last component)
-    │   ├── OrderAlreadyPaidException.java ← NEW: conflict order-already-paid
-    │   └── OrdersRepository.java         ← + markPaid(orderId)
-    └── payments/
-        ├── Payment.java · PaymentStatus.java ← NEW: attempt record, status vocabulary
-        ├── SeenPayment.java              ← NEW: what the provider says it saw
-        ├── PaymentProvider.java          ← NEW: the seam services talk to
-        ├── PaystackClient.java           ← NEW: RestClient calls, upstream translation
-        ├── PaystackConfig.java           ← NEW: RestClient bean, timeouts, bearer secret
-        ├── PaymentsRepository.java       ← NEW: create/find/markFailed/markSucceeded
-        ├── PgPaymentsRepository.java     ← NEW @Profile("postgres"): conditional settle tx
-        ├── InMemoryPaymentsRepository.java ← NEW @Profile("!postgres"): synchronized twin
-        ├── PaymentsService.java          ← NEW: startCheckout, settle
-        ├── AccountMissingException.java · UpstreamException.java ← NEW
-        └── PaymentsController.java       ← NEW: POST /orders/{orderId}/payments (pin 40)
+├── tools/FakePaystack.java                   ← NEW: only for your computer
+└── src/
+    ├── main/java/com/mamaput/mamaput/
+    │   ├── payments/                         ← NEW
+    │   │   ├── PaymentsController.java · PaymentsService.java
+    │   │   ├── PaymentProvider.java · PaystackClient.java · PaystackConfig.java
+    │   │   ├── Payment.java · PaymentsRepository.java · Pg… · InMemory…
+    │   │   └── CheckoutStarted.java · PaymentCompanyException.java
+    │   ├── orders/Order.java                 ← + paidAt
+    │   ├── orders/OrderAlreadyPaidException.java   ← NEW
+    │   └── shared/IdempotencyFilter.java · ErrorKind.java
+    ├── main/resources/db/migration/V011__payments.sql   ← NEW
+    └── test/java/…/payments/
+        └── PaystackClientTest.java · StartPaymentTest.java   ← NEW
 ```
-
-Only the new and changed files are shown.
 
 ## Common pitfalls
 <!-- bite: f8b606d7-4d66-41fc-a81f-e2f5439f2a29 -->
 
-1. **Trusting the redirect.** Anyone can type `payment-done?reference=…`. The order becomes paid only through Paystack's signed webhook or our own verify call.
-2. **A static or per-request HTTP client.** Its lifetime is invisible and tests can't swap it. Build the `RestClient` once as a bean in the configuration class, inject it, and let the container own it.
-3. **No timeout.** A hanging Paystack hangs Ada's request and every request queued behind hers. Connect and read timeouts on the factory, always.
-4. **Passing Paystack's error text to customers.** It was written for us. Ours is a calm problem pointing at no internal detail, 502 with our codes.
-5. **Sending naira where kobo belongs.** The conversion happens once, at this boundary. Everywhere else the app speaks stored naira.
-6. **Starting a second payment on a double tap.** The filter's scope must cover the payments route, and the service must refuse an already-paid order — the door and the rule, both.
+1. **Taking the amount from the app.** Then the customer decides the price.
+2. **Sending naira.** 3000 kobo is ₦30. Mama would sell two plates of jollof for the price of a sachet of water.
+3. **No time limit.** It works for months, until Paystack has one bad evening, and your shop stops with it.
+4. **Believing the browser when it comes back.** Anybody can open that address.
+5. **The secret key in the code or in the log.** Whoever has it can act as your shop. Set it from outside, and never write it down in the project.
 
 ## Check your understanding
 <!-- bite: e55a45ea-24fd-4e78-bb07-b20edfbbed2a -->
@@ -747,94 +864,95 @@ Only the new and changed files are shown.
 Try each one before you open the answer.
 
 1. <!-- q: open id="690c8376" -->
-   Ada pays, then closes the tab before Paystack redirects her back. Is her order marked paid? How?
+   Ada pays, and then her battery dies before Paystack sends her back to our website. Can we still find out that she paid?
 
    <details><summary>Answer</summary>
 
-   Yes. The redirect never happens, but Paystack still sends the `charge.success` webhook to our server, and that's what marks it paid. The redirect was never part of the truth.
+   Yes. Paystack also tells our server directly, with a webhook. Her browser was never needed for that.
 
    </details>
 
 2. <!-- q: exact id="fc3dfdbc" answer="250000" accept="250,000" -->
-   Bayo's order is 1 plate at ₦2,500. Paystack counts in kobo (₦1 = 100 kobo). What `amount` do we send when starting the checkout?
+   Bayo's order is 1 plate for ₦2,500. Which `amount` do we send to Paystack?
 
    <details><summary>Answer</summary>
 
-   ₦2,500 = 250,000 kobo — our stored `totalNaira` (2500) converted once at the provider boundary: $2500 \times 100 = 250000$.
+   250000. Paystack counts in kobo, and $2500 \times 100 = 250000$.
 
    </details>
 
 3. <!-- q: mcq id="f92d867a" -->
-   Why does each payment attempt get a reference we make, like `mp-42-0c9e…`, instead of using the order id?
+   Why does each payment get its own reference, instead of just using the order's number?
 
-   - [x] One order can have several payment attempts, and each needs its own name
+   - [x] One order can have several tries to pay, and each needs its own name
    - [ ] Paystack refuses numbers
-   - [ ] It hides the order id from Ada
+   - [ ] It hides the order's number from Ada
    - [ ] It makes the amount harder to change
 
    <details><summary>Answer</summary>
 
-   One order can have several attempts (a card declined, then a transfer). Our own unique reference names each attempt, and it's how we and Paystack talk about the same one.
+   Her first card may be refused, and then she tries another one. Those are two payments for one order.
 
    </details>
 
 4. <!-- q: mcq id="1fe2e93a" -->
-   Paystack takes 30 seconds to answer `initialize`. What should our Paystack client do?
+   Paystack needs 30 seconds to answer. What does our app do?
 
-   - [x] Give up at its read timeout and raise an upstream error, answered 502
-   - [ ] Wait as long as it takes
-   - [ ] Answer 201 and hope
-   - [ ] Retry in a loop until it answers
+   - [x] It stops waiting after 10 seconds and answers 502
+   - [ ] It waits for as long as it takes
+   - [ ] It answers 201 and hopes
+   - [ ] It asks again and again until there's an answer
 
    <details><summary>Answer</summary>
 
-   A call to an outside service gets timeouts (5 seconds connect, 10 reading, on the request factory) and a clear error, here our `UPSTREAM` kind, answered 502.
+   Every call to somebody else's server needs a time limit. 502 says that the problem is behind us, and Ada can try again.
 
    </details>
 
 5. <!-- q: open id="5bae609e" -->
-   Why does only `PaystackClient` know Paystack's URLs, with the rest of the app talking to a `PaymentProvider` interface?
+   Why does only `PaystackClient` know Paystack's addresses, while everybody else uses the interface `PaymentProvider`?
 
    <details><summary>Answer</summary>
 
-   So switching or faking the provider touches one file. Tests hand the service a fake provider, or bind a `MockRestServiceServer` to the real client, and the rest of the app never learns Paystack's details. It's the repository idea again, for an outside service — with the `RestClient` itself a bean, never static.
+   If Mama changes to another company, we write one new class and the rest stays. And a test can put something else in its place, so it never calls anybody.
 
    </details>
 
-6. <!-- q: exact id="70c47959" answer="40" -->
-   The pin was 39 operations after Security 2. This lesson adds the checkout route on one unversioned mount, login-gated. What does the contract test assert now, and what happens to the counts?
+6. <!-- q: open id="70c47959" -->
+   Our app crashes right after `payments.create(...)`, before it calls Paystack. What's left behind, and is it a problem?
 
    <details><summary>Answer</summary>
 
-   40 = 39 + 1, with the login set growing 5 to 6 (13 public + 6 login + 21 permission), derived in the same change that adds the handler.
+   A row that says `started`, for a payment that nobody can make, because there's no page for it. That's harmless. Ada taps again and gets a new one. The other order, first the call and then the row, could leave a real payment that we know nothing about.
 
    </details>
 
 ## Practice
 <!-- bite: 95ca26cf-7113-49a5-85d7-226de542e87a -->
 
-1. Write the in-memory payments repository's four methods for this lesson, mirroring `PgPaymentsRepository` over a synchronized map, including the `markPaid` flip through the orders twin.
-2. With a Paystack **test** secret key in the environment, start a checkout for one of your orders and open the link.
+1. Tell the fake to be slow with `curl -X POST http://localhost:9090/mood/slow`, and start a payment. How long does it take? Then do it with `broken`, and with the fake stopped.
+2. Stop the app and start it without `PAYSTACK_SECRET_KEY`. What does it say?
+3. Mama sells drinks for ₦0.50 one day. What would have to change? Look at what our tables count in.
 
-**Done when** `POST /orders/{orderId}/payments` returns a Paystack checkout link, the `payments` table has one `started` row with the amount in kobo, a second attempt for the same order makes a second row with a new reference, and a retried tap with the same `Idempotency-Key` returns the same reference.
+**Done when** you've opened the payment page of your own order, you know what Ada sees when Paystack is slow, broken or gone, and the same `Idempotency-Key` gives you the same reference.
 
 ## Before moving on
 <!-- bite: bbc669ec-8f01-42a7-8339-452f26fe6037 -->
 
-A customer can now start paying: a payment row with our own reference, a checkout link from Paystack, and an amount in kobo.
+Ada can get to the payment page now. But when she has paid, our order still says "not paid".
 
-But when Ada finishes paying, nothing on our side changes. The order stays unpaid.
+There's one more loose end. Her order took two plates from the pot, whether she pays or not. For now those plates are simply gone. We'll give them back in a later lesson, when we cancel orders that nobody paid for.
 
-**Next:** [[backend/frameworks/spring-boot/05-what-real-products-need/039-payments-and-webhooks-2|Payments and Webhooks 2: Receiving Paystack's Webhook]]. Reading the raw body, checking the signature, and marking the order paid exactly once, however many times the webhook arrives.
+**Next:** [[backend/frameworks/spring-boot/05-what-real-products-need/039-payments-and-webhooks-2|Payments and Webhooks 2: Receiving Paystack's Webhook]]. The messenger with the stamp comes to our door.
 
 ## Related
 <!-- bite: 5d104570-c58a-42bf-a52b-fbd19e8a2fd5 -->
 
 - [[backend/frameworks/spring-boot/04-who-can-do-what/037-testing-2|Previous: Testing 2]]
-- [[backend/frameworks/spring-boot/04-who-can-do-what/035-idempotency-2|Idempotency 2]] — the filter whose scope this lesson widens
+- [[backend/frameworks/spring-boot/04-who-can-do-what/035-idempotency-2|Idempotency 2]]: the filter that catches the double tap
 
 ## About this lesson
 <!-- bite: 8f47be63-a629-495a-9f7b-ce68cc2cef76 -->
 
-- **Not run yet:** Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/05-what-real-products-need/036-payments-and-webhooks-1|Payments and Webhooks 1: Starting a Checkout]]. Written from that lesson in Spring idiom (Spring's synchronous `RestClient` as a Boot-configured bean chosen aloud over the JDK `HttpClient` and over reactive `WebClient`, with factory timeouts and `MockRestServiceServer` tests; `UPSTREAM(502)` added to `ErrorKind`; `V011__payments` continuing the Flyway sequence after `V010`; `settle` written whole here as the one exactly-once door; the payments route widening Idempotency 2's filter scope by one pattern), against the post-Testing-2 state (pin 39 → 40, login set 5 → 6), and not run as a whole. Every class printed here was compiled while writing against hand-written Spring stubs with the local Java 21, and the kobo arithmetic, pin derivation and double-tap counts were modelled in the batch diagram script (`scripts/diagrams/spring_batch7.py`, asserted before drawing) — but no Maven resolution, no `RestClient` call, no `MockRestServiceServer` binding and no HTTP answer was observed, there being no Spring jars locally and no network installs; `RestClient.Builder` auto-configuration, the `Duration` timeout overloads, `createServer` against a built client and the matcher names head this batch's live-check list. Lessons pin `postgres:17`; the `V011` SQL was also run on a labelled scratch `postgres:16-alpine` (the official `postgres:17` run is queued live).
-- **Level:** Intermediate → Advanced. Lesson 38, part 1 of 3 on payments and webhooks, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers why a payment spans several requests and why the redirect can't be trusted, payment attempts with our own references, a `RestClient` Paystack client with timeouts and checked responses chosen aloud over `HttpClient` and `WebClient`, and starting a checkout behind login and idempotency.
+- **Run:** 2026-12-24, on Spring Boot 4.2.1, Java 21.0.13 and PostgreSQL 18.6. All tests pass, and everything under "Trying it" was sent to the running app. **No call went to the real Paystack, and no real key was used.** The fake answers in the shape we know from Paystack's documentation, but only a try with a real test key can show that they fit. We broke it on purpose twice (naira instead of kobo, and no look at Paystack's answer), and the tests noticed both.
+- **Level:** Advanced. Lesson 38, part 1 of 3 on payments and webhooks, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers why a payment takes several requests, a client for another company's API with time limits, our own references, and starting a checkout that a double tap can't repeat.

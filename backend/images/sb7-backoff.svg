@@ -1,39 +1,72 @@
-<svg role="img" width="1179pt" height="73pt"
- viewBox="0.00 0.00 1179.00 73.00" xmlns="http://www.w3.org/2000/svg">
-<title>The retry schedule for one webhook delivery: waits double from 30 seconds and are capped at 6 hours, each wait gains up to 20 percent jitter from a uniform draw, and after 15 failed attempts the delivery is parked far in the future with its last error kept for a person.</title>
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 1161.15,-55.08 1161.15,18 -18,18"/>
+<svg role="img" width="918pt" height="77pt"
+ viewBox="0.00 0.00 918.00 77.00" xmlns="http://www.w3.org/2000/svg">
+<title>The waits between tries double from 30 seconds: 30 s, 1 min, 2 min, 4 min and so on, up to 6 hours. Luck adds up to a fifth. After the fifteenth failure the sender stops, about 32 and a half hours after the first try</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 59.04)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-59.04 899.55,-59.04 899.55,18 -18,18"/>
 <g id="node1" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M264.6,-37.08C264.6,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 264.6,0 264.6,0 270.6,0 276.6,-6 276.6,-12 276.6,-12 276.6,-25.08 276.6,-25.08 276.6,-31.08 270.6,-37.08 264.6,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="138.3" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">attempt 1 fails: wait 30 s plus jitter up to 6 s</text>
-<text xml:space="preserve" text-anchor="middle" x="138.3" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">attempt 2: 60 s, then 120 s, 240 s, 480 s</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M42,-36.54C42,-36.54 12,-36.54 12,-36.54 6,-36.54 0,-30.54 0,-24.54 0,-24.54 0,-12.54 0,-12.54 0,-6.54 6,-0.54 12,-0.54 12,-0.54 42,-0.54 42,-0.54 48,-0.54 54,-6.54 54,-12.54 54,-12.54 54,-24.54 54,-24.54 54,-30.54 48,-36.54 42,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="27" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">try 1</text>
 </g>
 <g id="node2" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M547.7,-37.08C547.7,-37.08 320.6,-37.08 320.6,-37.08 314.6,-37.08 308.6,-31.08 308.6,-25.08 308.6,-25.08 308.6,-12 308.6,-12 308.6,-6 314.6,0 320.6,0 320.6,0 547.7,0 547.7,0 553.7,0 559.7,-6 559.7,-12 559.7,-12 559.7,-25.08 559.7,-25.08 559.7,-31.08 553.7,-37.08 547.7,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="434.15" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">waits keep doubling</text>
-<text xml:space="preserve" text-anchor="middle" x="434.15" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">960 s, 1920 s, 3840 s, 7680 s, 15360 s</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M152.25,-36.54C152.25,-36.54 122.25,-36.54 122.25,-36.54 116.25,-36.54 110.25,-30.54 110.25,-24.54 110.25,-24.54 110.25,-12.54 110.25,-12.54 110.25,-6.54 116.25,-0.54 122.25,-0.54 122.25,-0.54 152.25,-0.54 152.25,-0.54 158.25,-0.54 164.25,-6.54 164.25,-12.54 164.25,-12.54 164.25,-24.54 164.25,-24.54 164.25,-30.54 158.25,-36.54 152.25,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="137.25" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">try 2</text>
 </g>
 <g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M277.19,-18.54C284.43,-18.54 291.69,-18.54 298.91,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="298.52,-21.34 306.52,-18.54 298.52,-15.74 298.52,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M54.48,-18.54C68.24,-18.54 85.26,-18.54 100.2,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="100.15,-21.34 108.15,-18.54 100.15,-15.74 100.15,-21.34"/>
+<text xml:space="preserve" text-anchor="middle" x="82.12" y="-30.59" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">30 s</text>
+<text xml:space="preserve" text-anchor="middle" x="82.12" y="-19.34" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
 </g>
 <g id="node3" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M870.55,-37.08C870.55,-37.08 603.7,-37.08 603.7,-37.08 597.7,-37.08 591.7,-31.08 591.7,-25.08 591.7,-25.08 591.7,-12 591.7,-12 591.7,-6 597.7,0 603.7,0 603.7,0 870.55,0 870.55,0 876.55,0 882.55,-6 882.55,-12 882.55,-12 882.55,-25.08 882.55,-25.08 882.55,-31.08 876.55,-37.08 870.55,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="737.12" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">base capped at 6 hours</text>
-<text xml:space="preserve" text-anchor="middle" x="737.12" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">attempts 11 to 15 each wait 6 hours plus jitter</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M268.5,-36.54C268.5,-36.54 238.5,-36.54 238.5,-36.54 232.5,-36.54 226.5,-30.54 226.5,-24.54 226.5,-24.54 226.5,-12.54 226.5,-12.54 226.5,-6.54 232.5,-0.54 238.5,-0.54 238.5,-0.54 268.5,-0.54 268.5,-0.54 274.5,-0.54 280.5,-6.54 280.5,-12.54 280.5,-12.54 280.5,-24.54 280.5,-24.54 280.5,-30.54 274.5,-36.54 268.5,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="253.5" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">try 3</text>
 </g>
 <g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M560.18,-18.54C567.44,-18.54 574.79,-18.54 582.15,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="581.96,-21.34 589.96,-18.54 581.96,-15.74 581.96,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M164.75,-18.54C180.18,-18.54 199.84,-18.54 216.64,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="216.63,-21.34 224.63,-18.54 216.63,-15.74 216.63,-21.34"/>
+<text xml:space="preserve" text-anchor="middle" x="195.38" y="-30.59" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">1 min</text>
+<text xml:space="preserve" text-anchor="middle" x="195.38" y="-19.34" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
 </g>
 <g id="node4" class="node">
-<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M1131.15,-37.08C1131.15,-37.08 926.55,-37.08 926.55,-37.08 920.55,-37.08 914.55,-31.08 914.55,-25.08 914.55,-25.08 914.55,-12 914.55,-12 914.55,-6 920.55,0 926.55,0 926.55,0 1131.15,0 1131.15,0 1137.15,0 1143.15,-6 1143.15,-12 1143.15,-12 1143.15,-25.08 1143.15,-25.08 1143.15,-31.08 1137.15,-37.08 1131.15,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="1028.85" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">attempt 15 fails: park at year 9999</text>
-<text xml:space="preserve" text-anchor="middle" x="1028.85" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">last error kept, never claimed again</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M384.75,-36.54C384.75,-36.54 354.75,-36.54 354.75,-36.54 348.75,-36.54 342.75,-30.54 342.75,-24.54 342.75,-24.54 342.75,-12.54 342.75,-12.54 342.75,-6.54 348.75,-0.54 354.75,-0.54 354.75,-0.54 384.75,-0.54 384.75,-0.54 390.75,-0.54 396.75,-6.54 396.75,-12.54 396.75,-12.54 396.75,-24.54 396.75,-24.54 396.75,-30.54 390.75,-36.54 384.75,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="369.75" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">try 4</text>
 </g>
 <g id="edge3" class="edge">
-<path fill="none" stroke="#1f2933" d="M882.99,-18.54C890.35,-18.54 897.71,-18.54 904.99,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="904.66,-21.34 912.66,-18.54 904.66,-15.74 904.66,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M281,-18.54C296.43,-18.54 316.09,-18.54 332.89,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="332.88,-21.34 340.88,-18.54 332.88,-15.74 332.88,-21.34"/>
+<text xml:space="preserve" text-anchor="middle" x="311.62" y="-30.59" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">2 min</text>
+<text xml:space="preserve" text-anchor="middle" x="311.62" y="-19.34" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M549.6,-36.54C549.6,-36.54 518.25,-36.54 518.25,-36.54 512.25,-36.54 506.25,-30.54 506.25,-24.54 506.25,-24.54 506.25,-12.54 506.25,-12.54 506.25,-6.54 512.25,-0.54 518.25,-0.54 518.25,-0.54 549.6,-0.54 549.6,-0.54 555.6,-0.54 561.6,-6.54 561.6,-12.54 561.6,-12.54 561.6,-24.54 561.6,-24.54 561.6,-30.54 555.6,-36.54 549.6,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="533.92" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">try 11</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M397.17,-18.54C424.14,-18.54 466.21,-18.54 496.37,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="496.19,-21.34 504.19,-18.54 496.19,-15.74 496.19,-21.34"/>
+<text xml:space="preserve" text-anchor="middle" x="451.5" y="-30.59" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">4 min, 8 min, ...</text>
+<text xml:space="preserve" text-anchor="middle" x="451.5" y="-19.34" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M705.45,-36.54C705.45,-36.54 674.1,-36.54 674.1,-36.54 668.1,-36.54 662.1,-30.54 662.1,-24.54 662.1,-24.54 662.1,-12.54 662.1,-12.54 662.1,-6.54 668.1,-0.54 674.1,-0.54 674.1,-0.54 705.45,-0.54 705.45,-0.54 711.45,-0.54 717.45,-6.54 717.45,-12.54 717.45,-12.54 717.45,-24.54 717.45,-24.54 717.45,-30.54 711.45,-36.54 705.45,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="689.77" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">try 15</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M562.08,-18.54C587.16,-18.54 624.6,-18.54 652.29,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="652.12,-21.34 660.12,-18.54 652.12,-15.74 652.12,-21.34"/>
+<text xml:space="preserve" text-anchor="middle" x="611.85" y="-30.59" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">6 h each time</text>
+<text xml:space="preserve" text-anchor="middle" x="611.85" y="-19.34" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
+</g>
+<g id="node7" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M869.55,-37.08C869.55,-37.08 784.2,-37.08 784.2,-37.08 778.2,-37.08 772.2,-31.08 772.2,-25.08 772.2,-25.08 772.2,-12 772.2,-12 772.2,-6 778.2,0 784.2,0 784.2,0 869.55,0 869.55,0 875.55,0 881.55,-6 881.55,-12 881.55,-12 881.55,-25.08 881.55,-25.08 881.55,-31.08 875.55,-37.08 869.55,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="826.88" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">stop</text>
+<text xml:space="preserve" text-anchor="middle" x="826.88" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a person looks</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M717.79,-18.54C730.73,-18.54 746.81,-18.54 762.59,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="762.3,-21.34 770.3,-18.54 762.3,-15.74 762.3,-21.34"/>
+<text xml:space="preserve" text-anchor="middle" x="744.82" y="-30.59" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">fails</text>
+<text xml:space="preserve" text-anchor="middle" x="744.82" y="-19.34" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
 </g>
 </g>
 </svg>

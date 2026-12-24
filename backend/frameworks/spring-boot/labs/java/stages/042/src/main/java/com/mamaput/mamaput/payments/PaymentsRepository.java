@@ -1,0 +1,23 @@
+package com.mamaput.mamaput.payments;
+
+import java.util.List;
+import java.util.Optional;
+
+public interface PaymentsRepository {
+
+    Payment create(long orderId, String reference, int amountKobo);
+
+    Optional<Payment> findById(long id);
+
+    Optional<Payment> findByReference(String reference);
+
+    /** Started 15 minutes to a day ago, and not paid yet. At most 100, the oldest first. */
+    List<Payment> unfinished();
+
+    /** True only for the first caller. A payment that failed before can still succeed. */
+    boolean markSucceeded(String reference);
+
+    void markFailed(String reference);
+
+    void markReceiptSent(long id);
+}

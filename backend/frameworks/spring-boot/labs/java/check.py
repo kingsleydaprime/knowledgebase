@@ -14,17 +14,19 @@ stage each one builds on (`base`), what it deletes (`remove`), and which files i
 Stages with a word after the number (004-nospecials) are experiments from inside a lesson, not lesson ends.
 Requests for a new stage go in requests_for(). Projects are built in target/, which git ignores.
 
-Needs Java 21 and PostgreSQL's initdb and pg_ctl. The Maven wrapper downloads Maven and the libraries once.
+Needs Java 21, PostgreSQL's initdb and pg_ctl, and ImageMagick from 042 on. The Maven wrapper downloads Maven and the libraries once.
 """
 import base64
 import concurrent.futures as cf
 import contextlib
+import datetime
 import glob
 import hashlib
 import hmac
 import json
 import os
 import pathlib
+import re
 import shutil
 import signal
 import socket
@@ -35,6 +37,7 @@ import time
 import urllib.error
 import urllib.request
 import uuid
+import zoneinfo
 
 HERE = pathlib.Path(__file__).resolve().parent
 SUBJECT = HERE.parent.parent
@@ -48,6 +51,7 @@ PROFILES = {"015a": "jpa", "015b": "jpa", "015c": "jooq", "015d": "jooq"}  # eve
 PROBLEM = "application/problem+json"
 JWT_SECRET = "only-for-these-checks-0123456789-0123456789"
 LIMITS = {"REQUESTS_PER_ADDRESS": "2000", "PASSWORDS_PER_ADDRESS": "100"}  # these checks send more than a customer does
+SECRETS = {"PAYSTACK_SECRET_KEY": "demo-paystack-secret", "OKADA_WEBHOOK_SECRET": "demo-okada-secret"}
 SUNSET = "2099-06-01T00:00:00Z"  # instead of the lesson's 2027 date, so these checks still pass after it
 
 
@@ -225,7 +229,7 @@ def account_requests(stage, ok, sql, together, same) -> None:
     sql("UPDATE users SET role = 'customer' WHERE id = 1", "")
 
 
-def ownership_requests(ok, sql, same) -> None:
+def ownership_requests(stage, ok, sql, same) -> None:
     ada, tunde, mama, bayo = (bearer(make_token(sub=n)) for n in ("1", "100", "101", "102"))
     data = lambda path, who: json.loads(ok("GET", path, 200, h=who))["data"]
     sql("INSERT INTO orders (dish_id, quantity, total_naira) VALUES (1, 1, 1500)", "")   # nobody's: from before the accounts
@@ -240,6 +244,9 @@ def ownership_requests(ok, sql, same) -> None:
     ok("PATCH", "/orders/3", 404, "order-not-found", b={"quantity": 9}, h=ada)
     ok("PATCH", "/orders/3", 200, '"quantity":3', '"customerId":102', b={"quantity": 3}, h=bayo)
     ok("PATCH", "/orders/3", 401, b={"quantity": 9})
+    if stage >= "039":
+        ok("PATCH", "/orders/1/status", 422, "order-not-paid", b={"status": "ready"}, h=tunde)
+        sql("UPDATE orders SET paid_at = now() WHERE id = 1", "")
     for method, path, body in (("GET", "/orders/summary", None), ("PATCH", "/orders/1/status", {"status": "ready"})):
         ok(method, path, 401, "login-required", b=body)
         ok(method, path, 403, "not-allowed", b=body, h=ada)
@@ -346,6 +353,166 @@ def repeat_requests(ok, sql, same, port) -> None:
     same("no portions taken again", left(), 31)
 
 
+def wait_for(happens, seconds=20) -> bool:
+    end = time.monotonic() + seconds
+    while not happens():
+        if time.monotonic() > end:
+            return False
+        time.sleep(0.1)
+    return True
+
+
+def visit(url: str, method="POST") -> str:
+    """What a customer's browser does on the payment page, or a person who changes a fake's mood."""
+    with urllib.request.urlopen(urllib.request.Request(url, method=method), timeout=15) as answer:
+        return answer.read().decode()
+
+
+def payment_requests(stage, ok, sql, same, port, photos, start) -> None:
+    """Orders and payments of user 1, against the fakes in the stage's own tools folder. Sending needs a worker from 041 on."""
+    ada, bayo, tunde = (bearer(make_token(sub=n)) for n in ("1", "102", "100"))
+    keyed = lambda key: ada | {"Idempotency-Key": key}
+    _, till = start("FakePaystack")
+    paystack = "http://localhost:" + re.search(r"localhost:(\d+)", till.read_text())[1]
+    sql("UPDATE orders SET status = 'collected'; UPDATE dishes SET portions_left = 40, available = true WHERE id = 1; "
+        "DELETE FROM dishes WHERE id = 99", "")
+
+    def new_order() -> int:
+        return json.loads(ok("POST", "/orders", 201, '"paidAt":null', b={"dishId": 1, "quantity": 2}, h=ada))["data"]["id"]
+
+    def new_payment(order: int) -> str:
+        return json.loads(ok("POST", f"/orders/{order}/payments", 201, paystack, h=keyed(str(uuid.uuid4()))))["data"]["reference"]
+
+    order = new_order()
+    route = f"/orders/{order}/payments"
+    first = ok("POST", route, 201, f'"reference":"mp-{order}-', f'"checkoutUrl":"{paystack}/pay/mp-{order}-', h=keyed("pay-0001"))
+    same("a second tap", ok("POST", route, 201, h=keyed("pay-0001"), hd={"Idempotent-Replayed": "true"}), first)
+    sql(f"SELECT count(*), max(amount_kobo), max(status) FROM payments WHERE order_id = {order}", "1|300000|started")
+    ok("POST", route, 401, "login-required", h={"Idempotency-Key": "pay-0002"})
+    ok("POST", route, 400, "missing-header", h=ada)
+    ok("POST", route, 404, "order-not-found", h=bayo | {"Idempotency-Key": "pay-0002"})
+    visit(f"{paystack}/mood/broken")
+    ok("POST", route, 502, "payment-company-problem", h=keyed("pay-0003"), ct=PROBLEM)
+    visit(f"{paystack}/mood/slow")
+    began = time.monotonic()
+    ok("POST", route, 502, "payment-company-problem", h=keyed("pay-0004"))
+    same("seconds until we stop waiting", 9 < time.monotonic() - began < 14, True)
+    visit(f"{paystack}/mood/normal")
+    ok("POST", route, 201, h=keyed("pay-0003"), hd={"Idempotent-Replayed": ""})   # a failed try frees its key
+    reference = json.loads(first)["data"]["reference"]
+    same("the page names the price", "3000.00 naira" in visit(f"{paystack}/pay/{reference}", "GET"), True)
+    if stage < "039":
+        return
+
+    state = f"SELECT p.status, o.paid_at IS NOT NULL FROM payments p JOIN orders o ON o.id = order_id WHERE reference = '{reference}'"
+    ok("GET", f"/payments/{reference}", 200, '"status":"started"', h=ada)   # she hasn't pressed a button yet
+    ok("PATCH", f"/orders/{order}/status", 422, "order-not-paid", b={"status": "collected"}, h=tunde)
+    visit(f"{paystack}/pay/{reference}?card=bad")
+    ok("GET", f"/payments/{reference}", 200, '"status":"failed"', h=ada)
+    visit(f"{paystack}/pay/{reference}?card=good")   # another card, and the webhook comes before the page does
+    sql(state, "succeeded|t")
+    visit(f"{paystack}/pay/{reference}?card=good")
+    same("webhooks we thanked for", till.read_text().count("the shop said 200"), 2)
+    ok("POST", route, 409, "order-already-paid", h=keyed("pay-0005"))
+    ok("PATCH", f"/orders/{order}", 409, "order-already-paid", b={"quantity": 20}, h=ada)
+    for path, who, status in (("mp-nobody", ada, 404), (reference, bayo, 404), (reference, {}, 401), (reference, tunde, 200)):
+        ok("GET", f"/payments/{path}", status, "payment-not-found" if status == 404 else "", h=who)
+
+    def webhook(status, body, signed=None, **more):
+        seal = hmac.new(SECRETS["PAYSTACK_SECRET_KEY"].encode(), (signed or body).encode(), hashlib.sha512).hexdigest()
+        ok("POST", "/webhooks/paystack", status, b=body, h={"x-paystack-signature": seal} | more)
+
+    news = lambda ref, amount=300000: json.dumps({"event": "charge.success", "data": {
+        "reference": ref, "status": "success", "amount": amount, "currency": "NGN"}})
+    webhook(200, news(reference))
+    webhook(401, news(reference, 300001), signed=news(reference))
+    ok("POST", "/webhooks/paystack", 401, "bad-signature", b=news(reference), ct=PROBLEM)
+    webhook(400, "not JSON")
+    webhook(200, '{"event": "transfer.success", "data": 5}')
+    webhook(200, news("mp-nobody"))
+    cheap = new_payment(new_order())
+    webhook(200, news(cheap, 3000))
+    sql(f"SELECT status FROM payments WHERE reference = '{cheap}'", "started")
+    grows = new_order()
+    old_price = new_payment(grows)
+    ok("PATCH", f"/orders/{grows}", 200, b={"quantity": 5}, h=ada)
+    webhook(200, news(old_price))
+    sql(f"SELECT paid_at IS NULL FROM orders WHERE id = {grows}", "t")
+    visit(f"{paystack}/mood/silent")   # Paystack takes the money, but its webhook gets lost
+    lost = new_payment(new_order())
+    visit(f"{paystack}/pay/{lost}?card=good")
+    sql(f"SELECT status FROM payments WHERE reference = '{lost}'", "started")
+    ok("GET", f"/payments/{lost}", 200, '"status":"succeeded"', h=ada)
+    if stage < "040":
+        return
+
+    if stage >= "042":
+        forgotten = new_payment(new_order())
+        visit(f"{paystack}/pay/{forgotten}?card=good")
+        sql(f"UPDATE payments SET created_at = now() - interval '20 minutes' WHERE reference = '{forgotten}'", "")
+        sql("INSERT INTO payments (order_id, reference, amount_kobo, created_at) SELECT 1, 'mp-never-' || n, 100, now() - interval '1 hour' "
+            "FROM generate_series(1, 7) n", "")
+        big = subprocess.run(["magick", "-size", "3000x2000", "gradient:red-blue", "jpg:-"], capture_output=True, check=True).stdout
+        photo = json.loads(ok("POST", "/v2/menu/1/photo", 200, **upload(big, tunde)))["data"]["photo"]
+    if stage >= "043":
+        lagos = datetime.datetime.now(zoneinfo.ZoneInfo("Africa/Lagos"))
+        last = lagos.date() - datetime.timedelta(days=2 if lagos.hour < 6 else 1)
+        sql(f"UPDATE orders SET paid_at = '{last} 23:59:00+01' WHERE id = {order}", "")
+        ok("GET", "/admin/schedules", 200, f'"kind":"daily-summary","lastDue":"{last}","lastDone":null,"behind":true', h=tunde)
+    _, rider = start("FakeOkada")
+    okada = "http://localhost:" + re.search(r"localhost:(\d+)", rider.read_text())[1]
+    visit(f"{okada}/mood/broken")
+    if stage == "040":   # the app itself sends here, and it tried one before Okada was there
+        sql("UPDATE webhook_deliveries SET attempts = 0, next_attempt_at = now()", "")
+    for _ in range(2):   # the second tap tells nobody anything
+        ok("PATCH", f"/orders/{order}/status", 200, '"status":"ready"', b={"status": "ready"}, h=tunde)
+    sql("SELECT count(*) FROM webhook_deliveries WHERE body LIKE '%order.ready%'", "2")   # one is from the ownership checks
+    program = printed = None
+    if stage >= "041":
+        sql("SELECT count(*) FILTER (WHERE kind = 'send-receipt'), count(*) FILTER (WHERE kind = 'send-webhook') FROM jobs",
+            "2|2")
+        program, printed = start("worker")
+    same("Okada is asked, and is broken", wait_for(lambda: rider.read_text().count("500 broken") == 2), True)
+    time.sleep(1)
+    table, due, waiting = ("jobs", "run_at", "status = 'waiting' AND kind = 'send-webhook'") if stage >= "041" else (
+        "webhook_deliveries", "next_attempt_at", "delivered_at IS NULL")
+    sql(f"SELECT count(*), min(attempts), bool_and({due} - now() BETWEEN interval '20 s' AND interval '36 s') FROM {table} WHERE {waiting}", "2|1|t")
+    visit(f"{okada}/mood/normal")
+    sql(f"UPDATE {table} SET {due} = now() WHERE {waiting}", "")
+    same("Okada hears it", wait_for(lambda: rider.read_text().count("200 send a rider") == 2), True)
+    wait_for(lambda: False, 1)
+    sql("SELECT count(*) FROM webhook_deliveries WHERE delivered_at IS NULL", "0")
+    same("nobody hears it twice", (rider.read_text().count("already"), rider.read_text().count("401")), (0, 0))
+    if stage < "041":
+        return
+
+    receipts = lambda: printed.read_text().count("Your receipt for order")
+    wait_for(lambda: receipts() >= (3 if stage >= "042" else 2))
+    if stage >= "042":
+        same("the hourly check finds the lost payment", "1 were paid and we didn't know" in printed.read_text(), True)
+        sql(f"SELECT status FROM payments WHERE reference = '{forgotten}'", "succeeded")
+        small = json.loads(ok("GET", "/v2/menu/1", 200))["data"]["photo"]
+        same("the menu shows a small photo", small != photo and small.endswith(".jpg"), True)
+        size = subprocess.run(["magick", "identify", "-format", "%wx%h", photos / small.split("/")[-1]], capture_output=True, text=True).stdout
+        same("its size", size, "1024x682")
+        ok("PATCH", f"/orders/{order}/status", 200, b={"status": "collected"}, h=tunde)
+        sql("SELECT count(*), bool_and(run_at - now() > interval '59 minutes') FROM jobs WHERE kind = 'ask-for-review'", "1|t")
+        sql("UPDATE jobs SET run_at = now() WHERE kind = 'ask-for-review'", "")
+        same("she's asked", wait_for(lambda: f"tell Mama how order {order} was" in printed.read_text()), True)
+        ok("GET", "/admin/queues", 401)
+        ok("GET", "/admin/queues", 403, h=ada)
+        ok("GET", "/admin/queues", 200, '{"kind":"ask-for-review","status":"done","count":1,"lateSeconds":0}', h=tunde)
+    if stage >= "043":
+        same("a summary for each of seven days", wait_for(lambda: printed.read_text().count("EMAIL to mama@example.com") == 7), True)
+        same("the last day", f"Mama Put on {last} | Paid orders: 1. Money: ₦3,000" in printed.read_text(), True)
+        ok("GET", "/admin/schedules", 200, f'"lastDue":"{last}","lastDone":"{last}","behind":false', h=tunde)
+        ok("GET", "/admin/schedules", 403, h=ada)
+    same("receipts", receipts(), 3 if stage >= "042" else 2)
+    program.send_signal(signal.SIGTERM)
+    program.wait(timeout=40)
+    sql("SELECT count(*) FROM jobs WHERE status IN ('running', 'failed')", "0")
+
+
 def security_requests(ok, together, same, port) -> None:
     """Last of all: this uses up what the limits allow."""
     ok("GET", "/v2/menu/1", 200, hd={"X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Cache-Control": "no-store",
@@ -379,13 +546,15 @@ def security_requests(ok, together, same, port) -> None:
     ok("GET", "/v2/menu/1", 429, "too-many-requests", "requestId", h={"Origin": kitchen}, hd={allow: kitchen}, ct=PROBLEM)
 
 
-def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, photos) -> None:
+def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, photos, start) -> None:
     """ok(method, path, status, *texts the answer must contain, b=body, h=headers to send, ct=content type,
     hd=headers the answer must have).
 
     together(*(method, path, body)) sends all of them at the same moment, with the staff key, and returns the statuses.
     ok returns the answer's text. get(path) returns the answer's JSON. same(what, got, wanted) reports a difference.
     plan(query, *has, no=text) runs EXPLAIN ANALYZE and looks at the plan.
+    start("FakePaystack"), start("FakeOkada") and start("worker") run a second program until the stage is over.
+    They return the program and the file with everything it printed.
     """
     if stage == "002":
         ok("GET", "/", 200, "Mama Put is open!")
@@ -641,7 +810,8 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
         ok("POST", "/orders", 422, "kitchen-full", b={"dishId": 1, "quantity": 1})
     elif stage == "022":
         ok("GET", "/menu/1", 200, '"priceNaira":1500')
-    elif stage in ("023", "024", "025", "027", "028", "029", "030", "031", "032", "033", "034", "035", "036", "037"):
+    elif stage in ("023", "024", "025", "027", "028", "029", "030", "031", "032", "033", "034", "035", "036", "037",
+                   "038", "039", "040", "041", "042", "043"):
         v1, v2 = '"priceNaira":1500', '"price":{"amount":150000,"currency":"NGN"}'
         old = {"Deprecation": "@1796083200", "Sunset": "Mon, 01 Jun 2099 00:00:00 GMT",
                "Link": '<https://mamaput.ng/docs/moving-to-v2>; rel="deprecation"'}
@@ -692,7 +862,8 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
         if stage != "023":
             document = get("/v3/api-docs")
             operations = [(p, m) for p, ms in document["paths"].items() for m in ms]
-            same("operations in the document", len(operations), 39 if stage >= "033" else 36 if stage >= "031" else 35 if stage >= "029" else 30)
+            same("operations in the document", len(operations),
+                 {"038": 40, "039": 42, "040": 42, "041": 42, "042": 43, "043": 44}.get(stage) or 39 if stage >= "033" else 36 if stage >= "031" else 35 if stage >= "029" else 30)
             schemas = document["components"]["schemas"]
             same("v2 price", schemas["DishV2View"]["properties"]["price"], {"$ref": "#/components/schemas/Money"})
             same("amount", schemas["Money"]["properties"]["amount"], {
@@ -706,7 +877,7 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
         if stage >= "029":
             same("the user is not a parameter", "currentUser" in json.dumps(document), False)
             locked = {p for p, m in operations if "security" in document["paths"][p][m]}
-            same("routes with a lock in the docs", len(locked), {"029": 2, "030": 14}.get(stage, 21 if stage >= "033" else 18))
+            same("routes with a lock in the docs", len(locked), {"029": 2, "030": 14, "038": 22, "039": 23, "040": 23, "041": 23, "042": 24, "043": 25}.get(stage, 21 if stage >= "033" else 18))
             same("login on orders", document["paths"]["/orders"]["post"]["security"], [{"bearerAuth": []}])
         if stage == "027":
             refused = "DO $$ BEGIN {}; RAISE 'it was let in'; EXCEPTION WHEN {} THEN NULL; END $$"
@@ -722,7 +893,7 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
             sql(refused.format("DELETE FROM users", "foreign_key_violation"), "")
             sql("UPDATE orders SET customer_id = NULL; DELETE FROM users; SELECT count(*) FROM refresh_tokens", "0")
         if stage >= "031":
-            ownership_requests(ok, sql, same)
+            ownership_requests(stage, ok, sql, same)
         if stage >= "033":
             photo_requests(ok, sql, same, port, photos)
         if stage >= "035":
@@ -730,6 +901,8 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
         if stage >= "034":
             sql("INSERT INTO idempotency_keys (user_id, key, fingerprint) VALUES (102, 'table', 'x')", "")
             sql("SELECT status IS NULL, now() - claimed_at < interval '1 minute' FROM idempotency_keys WHERE key = 'table'", "t|t")
+        if stage >= "038":
+            payment_requests(stage, ok, sql, same, port, photos, start)
         if stage >= "032":
             security_requests(ok, together, same, port)
     elif stage != "001":
@@ -742,7 +915,7 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
     assemble(stage, project)
     env = {k: v for k, v in os.environ.items() if not k.startswith(("SPRING_", "POSTGRES_", "DATABASE_"))}
     # Short-lived programs: skip the slow, thorough compiling Java does for servers that run for days.
-    env |= LIMITS | {"MAMAPUT_V1_SUNSET": SUNSET, "JWT_SECRET": JWT_SECRET}
+    env |= LIMITS | SECRETS | {"MAMAPUT_V1_SUNSET": SUNSET, "JWT_SECRET": JWT_SECRET}
     env["JAVA_TOOL_OPTIONS"] = "-XX:+UseSerialGC"
     if stage < "027":  # from 027 on, that thorough compiling is what makes password hashing quick
         env["JAVA_TOOL_OPTIONS"] += " -XX:TieredStopAtLevel=1"
@@ -773,6 +946,12 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
     shutil.rmtree(photos, ignore_errors=True)
     env["PHOTO_FOLDER"] = str(photos)
     env["SERVER_PORT"] = str(port)
+    env |= {"FAKE_PAYSTACK_PORT": str(free_port()), "FAKE_OKADA_PORT": str(free_port()), "WORKER_PORT": str(free_port())}
+    env["PAYSTACK_URL"] = f"http://localhost:{env['FAKE_PAYSTACK_PORT']}"
+    env["OKADA_URL"] = f"http://localhost:{env['FAKE_OKADA_PORT']}/hooks/mama-put"
+    env["SHOP_WEBHOOK_URL"] = f"http://localhost:{port}/webhooks/paystack"
+    env |= {"WEBHOOK_PAUSE": "500ms", "JOB_PAUSE": "200ms"}   # so that these checks wait less
+    others = []
     if database:
         env["DATABASE_URL"] = f"jdbc:postgresql://127.0.0.1:{pg}/run_{name}"
         if stage != "012":
@@ -791,6 +970,20 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
         if status != want or missing or (ct and kind != ct):
             problems.append(f"{stage}: {method} {path} gave {status} {kind} {text[:200]} (wanted {want} {missing})")
         return text
+
+    def start(name):
+        command, extra, ready = ["java", project / "tools" / f"{name}.java"], {}, "listens on"
+        if name == "worker":   # its clock is in New York, but its days must be days in Lagos
+            command, ready = ["java", "-Xmx256m", "-jar", jar], "Started MamaPutApplication"
+            extra = {"SPRING_PROFILES_ACTIVE": "postgres,worker", "SERVER_PORT": env["WORKER_PORT"], "TZ": "America/New_York"}
+        output = BUILD / f"{stage}-{name}.txt"
+        with output.open("w") as out:
+            program = subprocess.Popen(command, env=env | extra, stdout=out, stderr=subprocess.STDOUT)
+        others.append(program)
+        wait_for(lambda: ready in output.read_text() or program.poll() is not None, 60)
+        if program.poll() is not None:
+            raise RuntimeError(f"{name} did not start, see {output}")
+        return program, output
 
     def sql(query, want):
         nonlocal count
@@ -838,12 +1031,14 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
             time.sleep(0.2)
         if database:
             psql(pg, f"run_{name}", "-f", str(HERE / SEED))
-        requests_for(stage, ok, race, sql, together, get, same, plan, port, photos)
+        requests_for(stage, ok, race, sql, together, get, same, plan, port, photos, start)
     except Exception as error:  # one broken stage must not hide the others
         problems.append(f"{stage}: {type(error).__name__}: {error} {getattr(error, 'stderr', '') or ''}")
     finally:
-        app.send_signal(signal.SIGTERM)
-        app.wait(timeout=30)
+        for program in [*others, app]:
+            program.send_signal(signal.SIGTERM)
+        for program in [*others, app]:
+            program.wait(timeout=40)
     return count, problems
 
 

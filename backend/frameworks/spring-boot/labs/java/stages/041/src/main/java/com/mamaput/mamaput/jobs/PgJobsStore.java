@@ -1,0 +1,70 @@
+package com.mamaput.mamaput.jobs;
+
+import java.time.Duration;
+import java.util.List;
+import java.util.Map;
+import org.springframework.context.annotation.Profile;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.stereotype.Repository;
+
+@Repository
+@Profile("postgres")
+public class PgJobsStore implements JobsStore {
+
+    /** Still ours? If another worker took the job over, it counted one more try. */
+    private static final String OURS = " WHERE id = :id AND status = 'running' AND attempts = :attempts";
+
+    private final NamedParameterJdbcTemplate jdbc;
+
+    public PgJobsStore(NamedParameterJdbcTemplate jdbc) {
+        this.jdbc = jdbc;
+    }
+
+    @Override
+    public boolean add(JobKind kind, String about, Duration delay) {
+        return jdbc.update("""
+                INSERT INTO jobs (kind, about, run_at) VALUES (:kind, :about, now() + make_interval(secs => :delay))
+                ON CONFLICT (kind, about) DO NOTHING""",
+                Map.of("kind", kind.wire(), "about", about, "delay", delay.toSeconds())) == 1;
+    }
+
+    @Override
+    public List<Job> claim(JobKind kind, int most) {
+        return jdbc.query("""
+                UPDATE jobs
+                SET status = 'running', attempts = attempts + 1, run_at = now() + make_interval(secs => :lease)
+                WHERE id IN (
+                    SELECT id FROM jobs
+                    WHERE kind = :kind AND status IN ('waiting', 'running') AND run_at <= now()
+                    ORDER BY run_at
+                    LIMIT :most
+                    FOR UPDATE SKIP LOCKED)
+                RETURNING id, about, attempts""",
+                Map.of("kind", kind.wire(), "most", most, "lease", LEASE.toSeconds()),
+                (rs, rowNum) -> new Job(rs.getLong("id"), kind, rs.getString("about"), rs.getInt("attempts")));
+    }
+
+    @Override
+    public void done(Job job) {
+        jdbc.update("UPDATE jobs SET status = 'done', finished_at = now(), last_error = NULL" + OURS,
+                Map.of("id", job.id(), "attempts", job.attempts()));
+    }
+
+    @Override
+    public void failed(Job job, String error, Duration pause) {
+        if (pause == null) {
+            jdbc.update("UPDATE jobs SET status = 'failed', finished_at = now(), last_error = :error" + OURS,
+                    Map.of("id", job.id(), "attempts", job.attempts(), "error", error));
+        } else {
+            jdbc.update("UPDATE jobs SET status = 'waiting', last_error = :error, "
+                            + "run_at = now() + make_interval(secs => :pause)" + OURS,
+                    Map.of("id", job.id(), "attempts", job.attempts(), "error", error, "pause", pause.toSeconds()));
+        }
+    }
+
+    @Override
+    public void extend(Job job) {
+        jdbc.update("UPDATE jobs SET run_at = now() + make_interval(secs => :lease)" + OURS,
+                Map.of("id", job.id(), "attempts", job.attempts(), "lease", LEASE.toSeconds()));
+    }
+}

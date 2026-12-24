@@ -1,0 +1,119 @@
+package com.mamaput.mamaput.orders;
+
+import com.mamaput.mamaput.auth.Action;
+import com.mamaput.mamaput.auth.AuthUser;
+import com.mamaput.mamaput.auth.NotAllowedException;
+import com.mamaput.mamaput.auth.Policy;
+import com.mamaput.mamaput.shared.Transactions;
+import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.annotation.Isolation;
+import com.mamaput.mamaput.menu.Dish;
+import com.mamaput.mamaput.menu.MenuService;
+import java.util.Optional;
+import org.springframework.stereotype.Service;
+
+@Service
+public class OrdersService {
+
+    private final OrdersRepository ordersRepository;
+    private final MenuService menuService;
+    private final Transactions transactions;
+    private final Policy policy;
+
+    public OrdersService(OrdersRepository ordersRepository, MenuService menuService,
+                         Transactions transactions, Policy policy) {
+        this.ordersRepository = ordersRepository;
+        this.menuService = menuService;
+        this.transactions = transactions;
+        this.policy = policy;
+    }
+
+    public Order place(AuthUser actor, PlaceOrder input, String key) {
+        Optional<Order> already = ordersRepository.findByKey(actor.id(), key);
+        if (already.isPresent()) {
+            return already.get();   // before the rules: the dish may have sold out since
+        }
+        if (input.quantity() < 1 || input.quantity() > 20) {
+            throw new BadQuantityException();
+        }
+        Dish dish = menuService.getOrThrow(input.dishId());
+        if (!dish.available()) {
+            throw new DishUnavailableException();
+        }
+        return ordersRepository.placeTakingPortions(input.dishId(), input.quantity(), actor.id(), key)
+                .orElseThrow(() -> new NotEnoughPortionsException(dish.name(), input.quantity()));
+    }
+
+    public Order get(AuthUser actor, long orderId) {
+        return ordersRepository.findById(orderId)
+                .filter(order -> policy.can(actor, Action.ORDER_READ, order.customerId()))
+                .orElseThrow(() -> new OrderNotFoundException(orderId));
+    }
+
+    public Order changeStatus(AuthUser actor, long orderId, String status) {
+        if (!policy.can(actor, Action.ORDER_UPDATE_STATUS)) {
+            throw new NotAllowedException();
+        }
+        Order order = ordersRepository.findById(orderId).orElseThrow(() -> new OrderNotFoundException(orderId));
+        if (!"pending".equals(status) && order.paidAt() == null) {
+            throw new OrderNotPaidException();   // no money, no food
+        }
+        return ordersRepository.updateStatus(orderId, status)
+                .orElseThrow(() -> new OrderNotFoundException(orderId));
+    }
+
+    public Order changeQuantity(AuthUser actor, long orderId, int quantity) {
+        if (quantity < 1 || quantity > 20) {
+            throw new BadQuantityException();
+        }
+        try {
+            return transactions.inSerializable(() -> {
+                Order order = ordersRepository.findByIdForUpdate(orderId)
+                        .filter(found -> policy.can(actor, Action.ORDER_READ, found.customerId()))
+                        .orElseThrow(() -> new OrderNotFoundException(orderId));
+                if (!"pending".equals(order.status())) {
+                    throw new OrderNotPendingException();
+                }
+                if (order.paidAt() != null) {
+                    throw new OrderAlreadyPaidException();   // or she'd pay for one plate and get twenty
+                }
+                int delta = quantity - order.quantity();
+                if (delta == 0) {
+                    return order;
+                }
+                if (delta > 0 && ordersRepository.pendingPlates() + delta > OrdersRepository.KITCHEN_LIMIT) {
+                    throw new KitchenFullException();
+                }
+                int priceNaira = ordersRepository.adjustPortions(order.dishId(), delta)
+                        .orElseThrow(() -> new NotEnoughPortionsException(
+                                menuService.getOrThrow(order.dishId()).name(), quantity));
+                ordersRepository.setQuantity(orderId, quantity, priceNaira * quantity);
+                return new Order(orderId, order.dishId(), quantity, priceNaira * quantity,
+                        order.status(), order.createdAt(), order.customerId(), order.paidAt());
+            });
+        } catch (RuntimeException ex) {
+            if ("40001".equals(Transactions.sqlStateOf(ex))) {
+                throw new BusyTryAgainException();
+            }
+            throw ex;
+        }
+    }
+
+    /** Not for a route: only a payment that we checked may call this. */
+    public boolean markPaid(long orderId, int paidNaira) {
+        return ordersRepository.markPaid(orderId, paidNaira);
+    }
+
+    @Transactional(isolation = Isolation.REPEATABLE_READ, readOnly = true)
+    public KitchenSummary summary(AuthUser actor) {
+        if (!policy.can(actor, Action.ORDER_LIST_ALL)) {
+            throw new NotAllowedException();
+        }
+        return ordersRepository.summary();
+    }
+
+    public CursorPage listOldestFirst(AuthUser actor, ListOrdersQuery query) {
+        Long customerId = policy.can(actor, Action.ORDER_LIST_ALL) ? null : actor.id();
+        return ordersRepository.listOldestFirst(query, customerId);
+    }
+}

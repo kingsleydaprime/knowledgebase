@@ -1,30 +1,56 @@
-<svg role="img" width="1032pt" height="73pt"
- viewBox="0.00 0.00 1032.00 73.00" xmlns="http://www.w3.org/2000/svg">
-<title>Sending order.ready to Okada Riders: the ready branch writes a webhook_deliveries row first, the sender claims due rows with SKIP LOCKED and a one minute lease, signs timestamp.body with HMAC SHA256 and posts with a stable event id, a 2xx marks it delivered and anything else schedules the next try with backoff and jitter.</title>
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 1013.8,-55.08 1013.8,18 -18,18"/>
+<svg role="img" width="973pt" height="94pt"
+ viewBox="0.00 0.00 973.00 94.00" xmlns="http://www.w3.org/2000/svg">
+<title>Tunde marks order 42 as ready. The order and a row in webhook_deliveries are saved in one transaction, and his tap is answered. Every few seconds the sender takes one due row, signs it and sends it. If they answer 2xx it is delivered. If not, it gets a later time and is tried again</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 75.65)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-75.65 955,-75.65 955,18 -18,18"/>
 <g id="node1" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M281.85,-37.08C281.85,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 281.85,0 281.85,0 287.85,0 293.85,-6 293.85,-12 293.85,-12 293.85,-25.08 293.85,-25.08 293.85,-31.08 287.85,-37.08 281.85,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="146.92" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">kitchen marks order 42 ready</text>
-<text xml:space="preserve" text-anchor="middle" x="146.92" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">delivery row written, ids only, no personal data</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M113.1,-53.15C113.1,-53.15 12,-53.15 12,-53.15 6,-53.15 0,-47.15 0,-41.15 0,-41.15 0,-29.15 0,-29.15 0,-23.15 6,-17.15 12,-17.15 12,-17.15 113.1,-17.15 113.1,-17.15 119.1,-17.15 125.1,-23.15 125.1,-29.15 125.1,-29.15 125.1,-41.15 125.1,-41.15 125.1,-47.15 119.1,-53.15 113.1,-53.15"/>
+<text xml:space="preserve" text-anchor="middle" x="62.55" y="-29.55" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Tunde taps ready</text>
 </g>
 <g id="node2" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M689.45,-37.08C689.45,-37.08 337.85,-37.08 337.85,-37.08 331.85,-37.08 325.85,-31.08 325.85,-25.08 325.85,-25.08 325.85,-12 325.85,-12 325.85,-6 331.85,0 337.85,0 337.85,0 689.45,0 689.45,0 695.45,0 701.45,-6 701.45,-12 701.45,-12 701.45,-25.08 701.45,-25.08 701.45,-31.08 695.45,-37.08 689.45,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="513.65" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sender wakes every 5 seconds and claims due rows</text>
-<text xml:space="preserve" text-anchor="middle" x="513.65" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SKIP LOCKED plus lease: two senders take disjoint batches</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M339.7,-53.69C339.7,-53.69 174.1,-53.69 174.1,-53.69 168.1,-53.69 162.1,-47.69 162.1,-41.69 162.1,-41.69 162.1,-28.61 162.1,-28.61 162.1,-22.61 168.1,-16.61 174.1,-16.61 174.1,-16.61 339.7,-16.61 339.7,-16.61 345.7,-16.61 351.7,-22.61 351.7,-28.61 351.7,-28.61 351.7,-41.69 351.7,-41.69 351.7,-47.69 345.7,-53.69 339.7,-53.69"/>
+<text xml:space="preserve" text-anchor="middle" x="256.9" y="-36.3" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one transaction:</text>
+<text xml:space="preserve" text-anchor="middle" x="256.9" y="-22.8" font-family="Helvetica,Arial,sans-serif" font-size="13.00">order ready + delivery saved</text>
 </g>
 <g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M294.43,-18.54C301.61,-18.54 308.85,-18.54 316.13,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="315.85,-21.34 323.85,-18.54 315.85,-15.74 315.85,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M125.73,-35.15C134.29,-35.15 143.25,-35.15 152.31,-35.15"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="152.25,-37.95 160.25,-35.15 152.25,-32.35 152.25,-37.95"/>
 </g>
 <g id="node3" class="node">
-<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M983.8,-37.08C983.8,-37.08 745.45,-37.08 745.45,-37.08 739.45,-37.08 733.45,-31.08 733.45,-25.08 733.45,-25.08 733.45,-12 733.45,-12 733.45,-6 739.45,0 745.45,0 745.45,0 983.8,0 983.8,0 989.8,0 995.8,-6 995.8,-12 995.8,-12 995.8,-25.08 995.8,-25.08 995.8,-31.08 989.8,-37.08 983.8,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="864.62" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">POST signed t.body, event id unchanged</text>
-<text xml:space="preserve" text-anchor="middle" x="864.62" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">500: retry scheduled; 200: delivered</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M589.3,-53.69C589.3,-53.69 492.7,-53.69 492.7,-53.69 486.7,-53.69 480.7,-47.69 480.7,-41.69 480.7,-41.69 480.7,-28.61 480.7,-28.61 480.7,-22.61 486.7,-16.61 492.7,-16.61 492.7,-16.61 589.3,-16.61 589.3,-16.61 595.3,-16.61 601.3,-22.61 601.3,-28.61 601.3,-28.61 601.3,-41.69 601.3,-41.69 601.3,-47.69 595.3,-53.69 589.3,-53.69"/>
+<text xml:space="preserve" text-anchor="middle" x="541" y="-36.3" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the sender takes</text>
+<text xml:space="preserve" text-anchor="middle" x="541" y="-22.8" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one due delivery</text>
 </g>
 <g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M701.91,-18.54C709.3,-18.54 716.66,-18.54 723.93,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="723.58,-21.34 731.58,-18.54 723.58,-15.74 723.58,-21.34"/>
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M352.23,-35.15C391.04,-35.15 435.18,-35.15 470.91,-35.15"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="470.76,-37.95 478.76,-35.15 470.76,-32.35 470.76,-37.95"/>
+<text xml:space="preserve" text-anchor="middle" x="416.2" y="-47.2" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">a few seconds later</text>
+<text xml:space="preserve" text-anchor="middle" x="416.2" y="-35.95" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M796.9,-53.15C796.9,-53.15 715.3,-53.15 715.3,-53.15 709.3,-53.15 703.3,-47.15 703.3,-41.15 703.3,-41.15 703.3,-29.15 703.3,-29.15 703.3,-23.15 709.3,-17.15 715.3,-17.15 715.3,-17.15 796.9,-17.15 796.9,-17.15 802.9,-17.15 808.9,-23.15 808.9,-29.15 808.9,-29.15 808.9,-41.15 808.9,-41.15 808.9,-47.15 802.9,-53.15 796.9,-53.15"/>
+<text xml:space="preserve" text-anchor="middle" x="756.1" y="-29.55" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sign and send</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M601.86,-42.81C607.75,-43.36 613.63,-43.82 619.3,-44.15 648.58,-45.85 656.03,-46.03 685.3,-44.15 687.99,-43.98 690.73,-43.77 693.49,-43.53"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="693.75,-46.32 701.45,-42.76 693.21,-40.74 693.75,-46.32"/>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M720.54,-16.55C709.59,-11.59 697.22,-6.91 685.3,-4.4 656.6,1.64 648.11,1.12 619.3,-4.4 609.73,-6.23 599.84,-9.24 590.46,-12.66"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="589.52,-10.02 583.06,-15.51 591.53,-15.25 589.52,-10.02"/>
+<text xml:space="preserve" text-anchor="middle" x="652.3" y="-27.7" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">anything else:</text>
+<text xml:space="preserve" text-anchor="middle" x="652.3" y="-16.45" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">wait longer</text>
+<text xml:space="preserve" text-anchor="middle" x="652.3" y="-5.2" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M925,-53.15C925,-53.15 873.4,-53.15 873.4,-53.15 867.4,-53.15 861.4,-47.15 861.4,-41.15 861.4,-41.15 861.4,-29.15 861.4,-29.15 861.4,-23.15 867.4,-17.15 873.4,-17.15 873.4,-17.15 925,-17.15 925,-17.15 931,-17.15 937,-23.15 937,-29.15 937,-29.15 937,-41.15 937,-41.15 937,-47.15 931,-53.15 925,-53.15"/>
+<text xml:space="preserve" text-anchor="middle" x="899.2" y="-29.55" font-family="Helvetica,Arial,sans-serif" font-size="13.00">delivered</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M809.24,-35.15C823.14,-35.15 838.08,-35.15 851.66,-35.15"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="851.3,-37.95 859.3,-35.15 851.3,-32.35 851.3,-37.95"/>
+<text xml:space="preserve" text-anchor="middle" x="835.15" y="-47.2" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">2xx</text>
+<text xml:space="preserve" text-anchor="middle" x="835.15" y="-35.95" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
 </g>
 </g>
 </svg>

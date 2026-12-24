@@ -1,39 +1,42 @@
-<svg role="img" width="1117pt" height="73pt"
- viewBox="0.00 0.00 1117.00 73.00" xmlns="http://www.w3.org/2000/svg">
-<title>One run per Lagos day: worker A claims the daily-summary slot, a second worker's claim finds the lease held and skips, A dies and after the lease expires B takes over as attempt two and finishes, a stale finish from A matches no row, and any claim after finish finds the slot done forever.</title>
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 1098.9,-55.08 1098.9,18 -18,18"/>
+<svg role="img" width="724pt" height="88pt"
+ viewBox="0.00 0.00 724.00 88.00" xmlns="http://www.w3.org/2000/svg">
+<title>Two workers plan at the same moment, and both write down daily-summary for 9 December. The database keeps one. Worker A takes it and dies. Its lease runs out after a minute, and worker B takes the same job as its second try and finishes it</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 70.29)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-70.29 705.65,-70.29 705.65,18 -18,18"/>
 <g id="node1" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M299.1,-37.08C299.1,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 299.1,0 299.1,0 305.1,0 311.1,-6 311.1,-12 311.1,-12 311.1,-25.08 311.1,-25.08 311.1,-31.08 305.1,-37.08 299.1,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="155.55" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">A inserts the slot row</text>
-<text xml:space="preserve" text-anchor="middle" x="155.55" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">daily&#45;summary 2026&#45;12&#45;09, attempt 1, lease held</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M173.1,-37.08C173.1,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 173.1,0 173.1,0 179.1,0 185.1,-6 185.1,-12 185.1,-12 185.1,-25.08 185.1,-25.08 185.1,-31.08 179.1,-37.08 173.1,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="92.55" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">A and B both plan</text>
+<text xml:space="preserve" text-anchor="middle" x="92.55" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">daily&#45;summary, 9 December</text>
 </g>
 <g id="node2" class="node">
-<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M577.7,-37.08C577.7,-37.08 355.1,-37.08 355.1,-37.08 349.1,-37.08 343.1,-31.08 343.1,-25.08 343.1,-25.08 343.1,-12 343.1,-12 343.1,-6 349.1,0 355.1,0 355.1,0 577.7,0 577.7,0 583.7,0 589.7,-6 589.7,-12 589.7,-12 589.7,-25.08 589.7,-25.08 589.7,-31.08 583.7,-37.08 577.7,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="466.4" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">B claims a minute later: nothing</text>
-<text xml:space="preserve" text-anchor="middle" x="466.4" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">lease still running, job reports skipped</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M314.95,-37.08C314.95,-37.08 234.1,-37.08 234.1,-37.08 228.1,-37.08 222.1,-31.08 222.1,-25.08 222.1,-25.08 222.1,-12 222.1,-12 222.1,-6 228.1,0 234.1,0 234.1,0 314.95,0 314.95,0 320.95,0 326.95,-6 326.95,-12 326.95,-12 326.95,-25.08 326.95,-25.08 326.95,-31.08 320.95,-37.08 314.95,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="274.52" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the database</text>
+<text xml:space="preserve" text-anchor="middle" x="274.52" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">keeps one job</text>
 </g>
 <g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M311.43,-18.54C318.84,-18.54 326.24,-18.54 333.58,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="333.32,-21.34 341.32,-18.54 333.32,-15.74 333.32,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M185.65,-18.54C194.79,-18.54 203.91,-18.54 212.62,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="212.38,-21.34 220.38,-18.54 212.38,-15.74 212.38,-21.34"/>
 </g>
 <g id="node3" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M863.8,-37.08C863.8,-37.08 633.7,-37.08 633.7,-37.08 627.7,-37.08 621.7,-31.08 621.7,-25.08 621.7,-25.08 621.7,-12 621.7,-12 621.7,-6 627.7,0 633.7,0 633.7,0 863.8,0 863.8,0 869.8,0 875.8,-6 875.8,-12 875.8,-12 875.8,-25.08 875.8,-25.08 875.8,-31.08 869.8,-37.08 863.8,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="748.75" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">lease expires, B takes over, attempt 2</text>
-<text xml:space="preserve" text-anchor="middle" x="748.75" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">A late finish: holder name differs, no&#45;op</text>
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M462.05,-37.08C462.05,-37.08 375.95,-37.08 375.95,-37.08 369.95,-37.08 363.95,-31.08 363.95,-25.08 363.95,-25.08 363.95,-12 363.95,-12 363.95,-6 369.95,0 375.95,0 375.95,0 462.05,0 462.05,0 468.05,0 474.05,-6 474.05,-12 474.05,-12 474.05,-25.08 474.05,-25.08 474.05,-31.08 468.05,-37.08 462.05,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="419" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">A takes it: try 1</text>
+<text xml:space="preserve" text-anchor="middle" x="419" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">and dies</text>
 </g>
 <g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M589.96,-18.54C597.21,-18.54 604.53,-18.54 611.83,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="611.55,-21.34 619.55,-18.54 611.55,-15.74 611.55,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M327.36,-18.54C336.1,-18.54 345.27,-18.54 354.27,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="354.05,-21.34 362.05,-18.54 354.05,-15.74 354.05,-21.34"/>
 </g>
 <g id="node4" class="node">
-<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M1068.9,-37.08C1068.9,-37.08 919.8,-37.08 919.8,-37.08 913.8,-37.08 907.8,-31.08 907.8,-25.08 907.8,-25.08 907.8,-12 907.8,-12 907.8,-6 913.8,0 919.8,0 919.8,0 1068.9,0 1068.9,0 1074.9,0 1080.9,-6 1080.9,-12 1080.9,-12 1080.9,-25.08 1080.9,-25.08 1080.9,-31.08 1074.9,-37.08 1068.9,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="994.35" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">B finishes: finished_at set</text>
-<text xml:space="preserve" text-anchor="middle" x="994.35" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">later claims refuse forever</text>
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M675.65,-37.08C675.65,-37.08 589.55,-37.08 589.55,-37.08 583.55,-37.08 577.55,-31.08 577.55,-25.08 577.55,-25.08 577.55,-12 577.55,-12 577.55,-6 583.55,0 589.55,0 589.55,0 675.65,0 675.65,0 681.65,0 687.65,-6 687.65,-12 687.65,-12 687.65,-25.08 687.65,-25.08 687.65,-31.08 681.65,-37.08 675.65,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="632.6" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">B takes it: try 2</text>
+<text xml:space="preserve" text-anchor="middle" x="632.6" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">done</text>
 </g>
 <g id="edge3" class="edge">
-<path fill="none" stroke="#1f2933" d="M876.19,-18.54C883.6,-18.54 890.99,-18.54 898.25,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="897.85,-21.34 905.85,-18.54 897.85,-15.74 897.85,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M474.49,-18.54C502.89,-18.54 537.79,-18.54 567.48,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="567.41,-21.34 575.41,-18.54 567.41,-15.74 567.41,-21.34"/>
+<text xml:space="preserve" text-anchor="middle" x="525.8" y="-41.84" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">lease runs out</text>
+<text xml:space="preserve" text-anchor="middle" x="525.8" y="-30.59" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">after 60 s</text>
+<text xml:space="preserve" text-anchor="middle" x="525.8" y="-19.34" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
 </g>
 </g>
 </svg>

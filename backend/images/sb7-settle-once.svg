@@ -1,30 +1,45 @@
-<svg role="img" width="1048pt" height="73pt"
- viewBox="0.00 0.00 1048.00 73.00" xmlns="http://www.w3.org/2000/svg">
-<title>Settling exactly once: the first caller flips the payment from started to succeeded with a conditional update and sets paid_at in the same transaction, while duplicate webhooks and a racing verify call find the status already succeeded, update nothing, and are acked 200 without counting the payment twice.</title>
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 1030.3,-55.08 1030.3,18 -18,18"/>
+<svg role="img" width="619pt" height="164pt"
+ viewBox="0.00 0.00 619.00 164.00" xmlns="http://www.w3.org/2000/svg">
+<title>The same news arrives twice. The first one changes the payment from started to succeeded and marks the order paid, both in one transaction. The second one finds the status succeeded already, changes no row, and stops</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 145.54)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-145.54 601.3,-145.54 601.3,18 -18,18"/>
+<g id="clust1" class="cluster">
+<path fill="white" stroke="#1f2933" stroke-dasharray="5,2" d="M207.48,-8C207.48,-8 563.3,-8 563.3,-8 569.3,-8 575.3,-14 575.3,-20 575.3,-20 575.3,-70 575.3,-70 575.3,-76 569.3,-82 563.3,-82 563.3,-82 207.48,-82 207.48,-82 201.48,-82 195.48,-76 195.48,-70 195.48,-70 195.48,-20 195.48,-20 195.48,-14 201.48,-8 207.48,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="385.39" y="-66.6" font-family="Helvetica,Arial,sans-serif" font-size="12.00">one transaction</text>
+</g>
 <g id="node1" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M323.1,-37.08C323.1,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 323.1,0 323.1,0 329.1,0 335.1,-6 335.1,-12 335.1,-12 335.1,-25.08 335.1,-25.08 335.1,-31.08 329.1,-37.08 323.1,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="167.55" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">first delivery: UPDATE where status is started</text>
-<text xml:space="preserve" text-anchor="middle" x="167.55" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">payment succeeded and paid_at set, one transaction</text>
-</g>
-<g id="node2" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M648.95,-37.08C648.95,-37.08 379.1,-37.08 379.1,-37.08 373.1,-37.08 367.1,-31.08 367.1,-25.08 367.1,-25.08 367.1,-12 367.1,-12 367.1,-6 373.1,0 379.1,0 379.1,0 648.95,0 648.95,0 654.95,0 660.95,-6 660.95,-12 660.95,-12 660.95,-25.08 660.95,-25.08 660.95,-31.08 654.95,-37.08 648.95,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="514.02" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">duplicate deliveries: status already succeeded</text>
-<text xml:space="preserve" text-anchor="middle" x="514.02" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no row changes, fast 200</text>
-</g>
-<g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M335.74,-18.54C342.97,-18.54 350.22,-18.54 357.42,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="357.01,-21.34 365.01,-18.54 357.01,-15.74 357.01,-21.34"/>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M126.6,-53C126.6,-53 19.5,-53 19.5,-53 13.5,-53 7.5,-47 7.5,-41 7.5,-41 7.5,-29 7.5,-29 7.5,-23 13.5,-17 19.5,-17 19.5,-17 126.6,-17 126.6,-17 132.6,-17 138.6,-23 138.6,-29 138.6,-29 138.6,-41 138.6,-41 138.6,-47 132.6,-53 126.6,-53"/>
+<text xml:space="preserve" text-anchor="middle" x="73.05" y="-29.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the news, first time</text>
 </g>
 <g id="node3" class="node">
-<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M1000.3,-37.08C1000.3,-37.08 704.95,-37.08 704.95,-37.08 698.95,-37.08 692.95,-31.08 692.95,-25.08 692.95,-25.08 692.95,-12 692.95,-12 692.95,-6 698.95,0 704.95,0 704.95,0 1000.3,0 1000.3,0 1006.3,0 1012.3,-6 1012.3,-12 1012.3,-12 1012.3,-25.08 1012.3,-25.08 1012.3,-31.08 1006.3,-37.08 1000.3,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="852.62" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">racing verify call: same settle path</text>
-<text xml:space="preserve" text-anchor="middle" x="852.62" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">same conditional update, same exactly&#45;once result</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M336.08,-53.54C336.08,-53.54 215.48,-53.54 215.48,-53.54 209.48,-53.54 203.48,-47.54 203.48,-41.54 203.48,-41.54 203.48,-28.46 203.48,-28.46 203.48,-22.46 209.48,-16.46 215.48,-16.46 215.48,-16.46 336.08,-16.46 336.08,-16.46 342.08,-16.46 348.08,-22.46 348.08,-28.46 348.08,-28.46 348.08,-41.54 348.08,-41.54 348.08,-47.54 342.08,-53.54 336.08,-53.54"/>
+<text xml:space="preserve" text-anchor="middle" x="275.78" y="-36.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">payment: started</text>
+<text xml:space="preserve" text-anchor="middle" x="275.78" y="-22.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">becomes succeeded</text>
 </g>
 <g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M661.19,-18.54C668.49,-18.54 675.85,-18.54 683.2,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="683,-21.34 691,-18.54 683,-15.74 683,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M139.22,-35C156.57,-35 175.53,-35 193.62,-35"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="193.48,-37.8 201.48,-35 193.48,-32.2 193.48,-37.8"/>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M134.1,-127C134.1,-127 12,-127 12,-127 6,-127 0,-121 0,-115 0,-115 0,-103 0,-103 0,-97 6,-91 12,-91 12,-91 134.1,-91 134.1,-91 140.1,-91 146.1,-97 146.1,-103 146.1,-103 146.1,-115 146.1,-115 146.1,-121 140.1,-127 134.1,-127"/>
+<text xml:space="preserve" text-anchor="middle" x="73.05" y="-103.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the same news again</text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M357.45,-127.54C357.45,-127.54 194.1,-127.54 194.1,-127.54 188.1,-127.54 182.1,-121.54 182.1,-115.54 182.1,-115.54 182.1,-102.46 182.1,-102.46 182.1,-96.46 188.1,-90.46 194.1,-90.46 194.1,-90.46 357.45,-90.46 357.45,-90.46 363.45,-90.46 369.45,-96.46 369.45,-102.46 369.45,-102.46 369.45,-115.54 369.45,-115.54 369.45,-121.54 363.45,-127.54 357.45,-127.54"/>
+<text xml:space="preserve" text-anchor="middle" x="275.78" y="-110.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">status is succeeded already</text>
+<text xml:space="preserve" text-anchor="middle" x="275.78" y="-96.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">0 rows change, stop</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M146.52,-109C154.93,-109 163.62,-109 172.34,-109"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="172.28,-111.8 180.28,-109 172.28,-106.2 172.28,-111.8"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M555.3,-53C555.3,-53 417.45,-53 417.45,-53 411.45,-53 405.45,-47 405.45,-41 405.45,-41 405.45,-29 405.45,-29 405.45,-23 411.45,-17 417.45,-17 417.45,-17 555.3,-17 555.3,-17 561.3,-17 567.3,-23 567.3,-29 567.3,-29 567.3,-41 567.3,-41 567.3,-47 561.3,-53 555.3,-53"/>
+<text xml:space="preserve" text-anchor="middle" x="486.38" y="-29.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">order 42: paid_at = now</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M348.56,-35C363.73,-35 379.93,-35 395.67,-35"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="395.36,-37.8 403.36,-35 395.36,-32.2 395.36,-37.8"/>
 </g>
 </g>
 </svg>

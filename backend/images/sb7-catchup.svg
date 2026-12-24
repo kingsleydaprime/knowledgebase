@@ -1,39 +1,66 @@
-<svg role="img" width="1309pt" height="73pt"
- viewBox="0.00 0.00 1309.00 73.00" xmlns="http://www.w3.org/2000/svg">
-<title>Catch-up after an outage in Lagos time: workers return Friday at 10:00 after being down since Tuesday, the last due day is Thursday, the planner finds the four unfinished due days Monday to Thursday and enqueues each oldest first with its own day in the payload, capped at seven days however long the outage lasted.</title>
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 1290.9,-55.08 1290.9,18 -18,18"/>
+<svg role="img" width="489pt" height="316pt"
+ viewBox="0.00 0.00 489.00 316.00" xmlns="http://www.w3.org/2000/svg">
+<title>The workers were off from Tuesday early until Friday at 10:00. The last summary that was sent is for Sunday. On Friday the summaries for Monday, Tuesday, Wednesday and Thursday are due, and each is sent once. The clean-up runs only once, for Thursday</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 298)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-298 470.95,-298 470.95,18 -18,18"/>
 <g id="node1" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M265.35,-37.08C265.35,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 265.35,0 265.35,0 271.35,0 277.35,-6 277.35,-12 277.35,-12 277.35,-25.08 277.35,-25.08 277.35,-31.08 271.35,-37.08 265.35,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="138.67" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">workers down Tue 05:00 to Fri 10:00 Lagos</text>
-<text xml:space="preserve" text-anchor="middle" x="138.67" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">06:00 slots pass unclaimed</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M104.1,-158.54C104.1,-158.54 12,-158.54 12,-158.54 6,-158.54 0,-152.54 0,-146.54 0,-146.54 0,-133.46 0,-133.46 0,-127.46 6,-121.46 12,-121.46 12,-121.46 104.1,-121.46 104.1,-121.46 110.1,-121.46 116.1,-127.46 116.1,-133.46 116.1,-133.46 116.1,-146.54 116.1,-146.54 116.1,-152.54 110.1,-158.54 104.1,-158.54"/>
+<text xml:space="preserve" text-anchor="middle" x="58.05" y="-141.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Sun</text>
+<text xml:space="preserve" text-anchor="middle" x="58.05" y="-127.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sent on Monday</text>
 </g>
 <g id="node2" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M627.2,-37.08C627.2,-37.08 321.35,-37.08 321.35,-37.08 315.35,-37.08 309.35,-31.08 309.35,-25.08 309.35,-25.08 309.35,-12 309.35,-12 309.35,-6 315.35,0 321.35,0 321.35,0 627.2,0 627.2,0 633.2,0 639.2,-6 639.2,-12 639.2,-12 639.2,-25.08 639.2,-25.08 639.2,-31.08 633.2,-37.08 627.2,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="474.27" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">last due day is Thursday</text>
-<text xml:space="preserve" text-anchor="middle" x="474.27" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">finished through Sunday, missing Mon Tue Wed Thu</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M306.7,-165.29C306.7,-165.29 165.1,-165.29 165.1,-165.29 159.1,-165.29 153.1,-159.29 153.1,-153.29 153.1,-153.29 153.1,-126.71 153.1,-126.71 153.1,-120.71 159.1,-114.71 165.1,-114.71 165.1,-114.71 306.7,-114.71 306.7,-114.71 312.7,-114.71 318.7,-120.71 318.7,-126.71 318.7,-126.71 318.7,-153.29 318.7,-153.29 318.7,-159.29 312.7,-165.29 306.7,-165.29"/>
+<text xml:space="preserve" text-anchor="middle" x="235.9" y="-147.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Friday 10:00</text>
+<text xml:space="preserve" text-anchor="middle" x="235.9" y="-134.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a worker is back</text>
+<text xml:space="preserve" text-anchor="middle" x="235.9" y="-120.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">which days are missing?</text>
 </g>
 <g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M277.77,-18.54C284.95,-18.54 292.21,-18.54 299.49,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="299.19,-21.34 307.19,-18.54 299.19,-15.74 299.19,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M116.63,-140C125.18,-140 134.16,-140 143.2,-140"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="143.11,-142.8 151.11,-140 143.11,-137.2 143.11,-142.8"/>
 </g>
 <g id="node3" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M964.3,-37.08C964.3,-37.08 683.2,-37.08 683.2,-37.08 677.2,-37.08 671.2,-31.08 671.2,-25.08 671.2,-25.08 671.2,-12 671.2,-12 671.2,-6 677.2,0 683.2,0 683.2,0 964.3,0 964.3,0 970.3,0 976.3,-6 976.3,-12 976.3,-12 976.3,-25.08 976.3,-25.08 976.3,-31.08 970.3,-37.08 964.3,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="823.75" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">plan on startup and every minute</text>
-<text xml:space="preserve" text-anchor="middle" x="823.75" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">four jobs oldest first, dedupe key names the day</text>
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M440.95,-280C440.95,-280 410.95,-280 410.95,-280 404.95,-280 398.95,-274 398.95,-268 398.95,-268 398.95,-256 398.95,-256 398.95,-250 404.95,-244 410.95,-244 410.95,-244 440.95,-244 440.95,-244 446.95,-244 452.95,-250 452.95,-256 452.95,-256 452.95,-268 452.95,-268 452.95,-274 446.95,-280 440.95,-280"/>
+<text xml:space="preserve" text-anchor="middle" x="425.95" y="-256.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Mon</text>
 </g>
 <g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M639.6,-18.54C646.88,-18.54 654.19,-18.54 661.46,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="661.15,-21.34 669.15,-18.54 661.15,-15.74 661.15,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M276.78,-165.87C310.57,-187.8 358.52,-218.9 390.63,-239.73"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="388.93,-241.97 397.16,-243.97 391.97,-237.27 388.93,-241.97"/>
+<text xml:space="preserve" text-anchor="middle" x="358.83" y="-244.57" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">summary</text>
+<text xml:space="preserve" text-anchor="middle" x="358.83" y="-233.32" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
 </g>
 <g id="node4" class="node">
-<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M1260.9,-37.08C1260.9,-37.08 1020.3,-37.08 1020.3,-37.08 1014.3,-37.08 1008.3,-31.08 1008.3,-25.08 1008.3,-25.08 1008.3,-12 1008.3,-12 1008.3,-6 1014.3,0 1020.3,0 1020.3,0 1260.9,0 1260.9,0 1266.9,0 1272.9,-6 1272.9,-12 1272.9,-12 1272.9,-25.08 1272.9,-25.08 1272.9,-31.08 1266.9,-37.08 1260.9,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="1140.6" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">keep seven days at most</text>
-<text xml:space="preserve" text-anchor="middle" x="1140.6" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">older missed days stay a human decision</text>
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M440.95,-219C440.95,-219 410.95,-219 410.95,-219 404.95,-219 398.95,-213 398.95,-207 398.95,-207 398.95,-195 398.95,-195 398.95,-189 404.95,-183 410.95,-183 410.95,-183 440.95,-183 440.95,-183 446.95,-183 452.95,-189 452.95,-195 452.95,-195 452.95,-207 452.95,-207 452.95,-213 446.95,-219 440.95,-219"/>
+<text xml:space="preserve" text-anchor="middle" x="425.95" y="-195.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Tue</text>
 </g>
 <g id="edge3" class="edge">
-<path fill="none" stroke="#1f2933" d="M976.64,-18.54C983.94,-18.54 991.25,-18.54 998.52,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="998.18,-21.34 1006.18,-18.54 998.18,-15.74 998.18,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M316.65,-165.87C342,-174.09 368.76,-182.77 389.34,-189.45"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="388.42,-192.1 396.9,-191.9 390.15,-186.77 388.42,-192.1"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M440.95,-158C440.95,-158 410.95,-158 410.95,-158 404.95,-158 398.95,-152 398.95,-146 398.95,-146 398.95,-134 398.95,-134 398.95,-128 404.95,-122 410.95,-122 410.95,-122 440.95,-122 440.95,-122 446.95,-122 452.95,-128 452.95,-134 452.95,-134 452.95,-146 452.95,-146 452.95,-152 446.95,-158 440.95,-158"/>
+<text xml:space="preserve" text-anchor="middle" x="425.95" y="-134.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Wed</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M319.11,-140C343.74,-140 369.47,-140 389.39,-140"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="389.16,-142.8 397.16,-140 389.16,-137.2 389.16,-142.8"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M440.95,-97C440.95,-97 410.95,-97 410.95,-97 404.95,-97 398.95,-91 398.95,-85 398.95,-85 398.95,-73 398.95,-73 398.95,-67 404.95,-61 410.95,-61 410.95,-61 440.95,-61 440.95,-61 446.95,-61 452.95,-67 452.95,-73 452.95,-73 452.95,-85 452.95,-85 452.95,-91 446.95,-97 440.95,-97"/>
+<text xml:space="preserve" text-anchor="middle" x="425.95" y="-73.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Thu</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M316.65,-114.13C342,-105.91 368.76,-97.23 389.34,-90.55"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="390.15,-93.23 396.9,-88.1 388.42,-87.9 390.15,-93.23"/>
+</g>
+<g id="node7" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M440.95,-36C440.95,-36 410.95,-36 410.95,-36 404.95,-36 398.95,-30 398.95,-24 398.95,-24 398.95,-12 398.95,-12 398.95,-6 404.95,0 410.95,0 410.95,0 440.95,0 440.95,0 446.95,0 452.95,-6 452.95,-12 452.95,-12 452.95,-24 452.95,-24 452.95,-30 446.95,-36 440.95,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="425.95" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Thu</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M268.85,-114.26C288.02,-99.29 313.18,-80.49 336.7,-65.5 353.82,-54.59 373.66,-43.76 390.19,-35.2"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="391.31,-37.77 397.15,-31.63 388.76,-32.79 391.31,-37.77"/>
+<text xml:space="preserve" text-anchor="middle" x="358.83" y="-77.55" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">clean&#45;up</text>
+<text xml:space="preserve" text-anchor="middle" x="358.83" y="-66.3" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> </text>
 </g>
 </g>
 </svg>

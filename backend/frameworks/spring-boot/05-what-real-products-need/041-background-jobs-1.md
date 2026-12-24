@@ -4,151 +4,197 @@ id: ed733cc0-88f5-4f20-aa59-7a0ee847784c
 
 # Background Jobs and Queues 1: Queues and a Worker
 
-**A background job is a piece of work written down to be done later by another program, instead of inside the request that noticed it needed doing.**
+**A background job is work that is written down now and done a little later by another program.**
 
 ## Before you start
 <!-- bite: c3dd92bf-32a2-418e-b70b-8db8547341d1 -->
 
-You should have signed outgoing webhooks from [[backend/frameworks/spring-boot/05-what-real-products-need/040-payments-and-webhooks-3|Payments and Webhooks 3: Sending Our Own Webhooks]], including its hand-made sender, because this lesson replaces that loop.
+You should have the webhook sender from [[backend/frameworks/spring-boot/05-what-real-products-need/040-payments-and-webhooks-3|Payments and Webhooks 3]].
 
 After this lesson you will be able to:
 
-1. Decide what belongs in a job with one question, and say what must never be one.
-2. Keep the queue in Postgres — this subject's choice, argued aloud against an in-process shortcut and an external broker — with dedupe keys, leases and heartbeats.
-3. Enqueue the receipt email inside the payment transaction, and run it from the worker profile of the same app, claimed with `FOR UPDATE SKIP LOCKED`.
+1. Decide which work belongs in a job.
+2. Build a queue out of one PostgreSQL table.
+3. Run a second program, a worker, that empties the queue.
+4. Say what happens to a job when its worker is killed.
 
 ## What a background job is
 <!-- bite: 0292ab59-c0d4-49ed-acc8-51262050ae99 -->
 
-Payments 3 ended with a hand-made sender loop. Mama now wants a receipt email after every payment, the hourly check on stuck payments, photo thumbnails, and refunds later. So what belongs in a job, where does the queue live, and how does a second program run the work? The request's whole job becomes "write the job down"; a worker picks jobs up, runs them, and marks them done — surviving restarts, deploys, and the worker being down for an hour, because the queue is a table, not a memory.
+Ada has paid, and she should get a receipt by email. Sending an email can take two seconds, and sometimes it fails. Paystack's webhook is waiting for our quick 200, so we can't do it there.
 
-This is part 1 of 3. We choose the queue, build the store and the one door into it, put the receipt job inside the payment transaction, and start the worker. Part 2 adds delayed and scheduled kinds, a sweeper for lost enqueues, polite shutdown in depth, queue watching and tests. Part 3 makes schedules trustworthy.
+In the last lesson we solved this for one kind of news: write it down, and send it later. Receipts need the same, and so will photos and reminders. So we build it once, for every kind of work.
+
+This is part 1 of 3. Here we build the queue and the worker. Part 2 uses them for work that comes later, or every hour. Part 3 makes a daily timetable that never skips a day.
 
 ## Where we stopped
 <!-- bite: 6aef8c7a-ab6c-421c-963e-41aaa506d53b -->
 
-Payments 3's sender loop works, for exactly one kind of work. Meanwhile Ada pays and nobody emails her a receipt; the kitchen uploads a dish photo and no thumbnail is made; a payment whose webhook was lost sits `started` until someone remembers the verify route. Each of those wants its own little loop, its own retry policy, its own claim logic. That's a job queue wearing a trench coat. Time to build the general one.
+Webhooks have their own table with tries and times, and a sender that runs inside the app. Nobody sends receipts.
 
 ## Think of it like this
 <!-- bite: d32fea26-ae91-46f2-b7b9-7dfcb2047a7c -->
 
-Mama's kitchen has two jobs: cooking lunch, and everything else. When the lunch rush hits, nobody should stop cooking to go buy more yams. Instead, someone writes "buy yams" on the order pad by the door — what, how much — and the runner at the market works down the pad between trips.
+Mama stands at the table and serves. When somebody orders a crate of drinks for a party, she doesn't run to the market. She writes it on a notepad, and serves the next guest.
 
-The web app is the cook: it must answer every request fast. The worker is the runner: it takes the pad (the `jobs` table), does the fetching and carrying in the background, and ticks each line off. A line stays on the pad until it's done, so a runner going home early loses nothing.
+Behind the kitchen there's a runner. He looks at the pad, takes the first line, and puts his mark next to it. When he's back, he crosses it out. On busy days there are two runners, and because of the marks they never go for the same crate.
 
-**Where the picture stops working.** A pad line can be read by two runners at once, and a runner can forget what he already fetched. So the pad needs rules a kitchen never needed — a name for each line so it can't be written twice, and a time limit on holding a line — which is exactly the queue mechanics below.
+The pad is the queue. A line is a job. The runner is the worker.
+
+**Where the picture stops working.** If a runner falls ill on the way, somebody notices. If a program dies, nobody does. So our runners must renew their mark every few seconds. A mark that gets old means that the job is free again.
 
 ## Terms used in background jobs
 <!-- bite: 4121af7f-d01e-45dd-a949-0e7a3644ee0a -->
 
-1. **Job**: This is one named piece of later work: a kind (`send_receipt`), a small payload of ids, and a status.
-2. **Queue**: This is where waiting jobs live, here a Postgres table. Jobs wait there until a worker claims them.
-3. **Worker**: This is a second program that claims jobs and runs them, beside the web app. Ours is the same app under the `worker` profile, in its own terminal.
-4. **Lease**: This is a claim with an expiry. A claimed job is `running` until its lease time; a heartbeat renews it while work continues, and an expired lease makes the job claimable again by anyone.
-5. **Dedupe key**: This is a unique name we choose for a piece of work (`receipt-17`). Queueing it twice is harmless because the second insert does nothing.
+1. **Queue**: The list of work that's waiting.
+2. **Worker**: A program that takes jobs from the queue and does them.
+3. **Handler**: The piece of code that knows how to do one kind of job.
+4. **Heartbeat**: A sign of life. The worker says "I'm still on it" every 20 seconds.
+5. **At least once**: A job is done once, or in rare cases twice. It's never forgotten.
 
 ## Step 1: what goes in a job?
 <!-- bite: bc0487d6-8eb8-4c1e-8b55-fc38c4f479de -->
 
-Ask one question about every piece of work in a request: **does the customer need the result in this answer?** — sharpened by two more signs from the payments lessons: is it slow or retryable (a partner or inbox that can be down), and must it survive a restart (written down, not remembered)? All three must hold; the first question alone is the test, the other two are its usual reasons.
+Ask two questions about each piece of work.
 
-| Work | Needs it now? | Where it goes |
-|---|---|---|
-| Check the order, take the portions, write the row | Yes: the answer says "order placed" | In the request |
-| Mark the payment paid (from the webhook) | Yes: it is the webhook's job | In the request |
-| Send the receipt email | No | A job |
-| Tell Okada Riders the order is ready | No | A job (already `webhook_deliveries`, generalised here) |
-| Re-encode a photo and make a thumbnail | No: show the original until it's done | A job |
-| Check payments stuck in `started` | Nobody asked; it's on a timer | A scheduled job (part 2) |
+**Does the customer need the result right now?** Whether the plates are left: yes, so that stays in the request. The receipt: no.
 
-Two more signs something should be a job:
+**Can it be slow, or fail for reasons that aren't ours?** Emails and other companies' servers: yes. That's a job.
 
-1. **It talks to a service that can be slow or down.** Email providers, partners' servers. You don't want their bad day to become your customer's error.
-2. **It's heavy.** Resizing an image uses the CPU. In this app a heavy synchronous step inside a request delays that customer's answer by seconds for work they never asked to wait on.
+And something that's quick and always needed, like marking the order as paid, is not a job. It would only make things harder to follow.
 
-And one sign it should **not**: if the work failing must make the request fail. "Take the portions" can't be a job, because if it fails, Ada must hear "sorry, finished", not "order placed".
-
-## Step 2: the queue lives in Postgres — decided out loud
+## Step 2: why PostgreSQL?
 <!-- bite: 1cc9d5bf-c143-405f-a626-460364f0765f -->
 
-Three honest homes for later work offer themselves:
+There are programs made only for queues, like RabbitMQ or Redis. Why don't we take one?
 
-1. **In-process, with `@Async` or a scheduled method and a memory queue.** One annotation and no table. It loses on the lesson's own test: restart the app — a deploy does this every day — and everything in memory is gone, including the receipt Ada was owed and the webhook Okada Riders never got. "Must survive restart" was not decorative.
-2. **An external broker** (Redis with BullMQ, RabbitMQ, Kafka). Express's subject chose BullMQ on Redis here, and it is the right tool at real scale: no polling, priorities, fan-out. It loses today on this subject's facts, stated plainly: it is a second system to run, back up and explain, this subject has no Redis until the caching lessons, and it re-opens the two-database crash gap — commit in Postgres, enqueue in the broker, crash between — that the receipt transaction below exists to close.
-3. **Postgres, a `jobs` table in the database already standing** (this subject's choice, and the Flask and FastAPI siblings' line). **For:** the queue is in the same database as the effects it describes, so a payment and its receipt job commit in one transaction; claiming is `FOR UPDATE SKIP LOCKED`, already taught twice; nothing new to operate. **Against, honestly:** polling every 500 ms is wasted queries at scale; Postgres is not a broker — no priorities beyond ordering, throughput capped by claim contention. The revisit trigger is named, not vague: when job volume or latency demands it, the broker replaces the table behind the same store interface below, and the processors do not change. The shape — enqueue small payloads, claim with leases, dedupe keys, processors as plain methods — is identical either way, which is why this subject teaches it on the database already standing.
+Because of the moment Ada pays. We want "the order is paid" and "a receipt must be sent" to be saved together, or not at all. If both are in the same database, that's one transaction. With a queue somewhere else, our app can crash between the two, and no receipt is ever sent.
 
-The bookkeeping to add (migration `V014__jobs.sql`, the next number after `V013__webhook_deliveries.sql` — four migrations into this arc, each in its own lesson: payments, received events, deliveries, now jobs):
+It's also one program less to install, back up and watch.
+
+The price: every worker asks the database for work once a second, and each job writes its row a few times. For a food shop, that's nothing. If you have thousands of jobs per second, look at the special programs again.
+
+`V014__jobs.sql`:
 
 ```sql
 CREATE TABLE jobs (
-  id               bigint GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-  kind             text NOT NULL,
-  payload          jsonb NOT NULL DEFAULT '{}'::jsonb,
-  dedupe_key       text,
-  status           text NOT NULL DEFAULT 'queued'
-                   CHECK (status IN ('queued', 'running', 'done', 'failed')),
-  attempts         integer NOT NULL DEFAULT 0,
-  available_at     timestamptz NOT NULL DEFAULT now(),
-  lease_expires_at timestamptz,
-  last_error       text,
-  created_at       timestamptz NOT NULL DEFAULT now(),
-  finished_at      timestamptz
+  id          bigint      GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+  kind        text        NOT NULL,
+  about       text        NOT NULL,
+  status      text        NOT NULL DEFAULT 'waiting'
+              CHECK (status IN ('waiting', 'running', 'done', 'failed')),
+  attempts    integer     NOT NULL DEFAULT 0,
+  run_at      timestamptz NOT NULL DEFAULT now(),
+  last_error  text,
+  created_at  timestamptz NOT NULL DEFAULT now(),
+  finished_at timestamptz,
+  UNIQUE (kind, about)
 );
-CREATE UNIQUE INDEX jobs_dedupe_idx ON jobs (dedupe_key) WHERE dedupe_key IS NOT NULL;
-CREATE INDEX jobs_due_idx ON jobs (available_at) WHERE status IN ('queued', 'running');
+CREATE INDEX jobs_due_idx ON jobs (kind, run_at) WHERE status IN ('waiting', 'running');
+
 ALTER TABLE payments ADD COLUMN receipt_sent_at timestamptz;
-ALTER TABLE dishes ADD COLUMN thumbnail text;
+
+-- The webhooks that still wait move to the new queue. From now on it counts their tries.
+INSERT INTO jobs (kind, about, attempts, run_at)
+  SELECT 'send-webhook', id::text, attempts, next_attempt_at
+  FROM webhook_deliveries WHERE next_attempt_at IS NOT NULL;
+ALTER TABLE webhook_deliveries
+  DROP COLUMN attempts, DROP COLUMN next_attempt_at, DROP COLUMN last_error;
 ```
 
-`receipt_sent_at` is how the receipt processor knows "already sent" (Step 4); `thumbnail` is the processed photo's file name (Step 6). The prayerful detail is the **partial** unique index: many jobs may carry a `NULL` dedupe key, but a named one exists at most once.
+`about` says what the job is for, like the id of a payment. And `UNIQUE (kind, about)` is our friend: one receipt per payment, however often somebody writes it down.
 
-## Step 3: the store, and one door into it
+The last part moves the webhooks into the new queue. It takes over the ones that are still waiting, with their times and tries.
+
+**Careful if you did this with a live app.** The old version still wants the columns that we drop here. You would stop the old one first, or drop them one release later.
+
+## Step 3: the queue in Java
 <!-- bite: defd8697-9f15-4b6b-a7c2-28e65d790591 -->
 
-`jobs/JobsStore.java` — the queue mechanics, and nothing else — behind the subject's usual pair. `PgJobsStore` is printed; `InMemoryJobsStore` (`@Profile("!postgres")`, a synchronized list driven by the injected `Clock`, the same dedupe and due rules) mirrors it for the no-database tests, the Idempotency 1 twin discipline. A claimed job, as a record, in `jobs/Job.java`:
+Everything goes into a new package, `jobs`.
+
+`jobs/JobKind.java`:
 
 ```java
 package com.mamaput.mamaput.jobs;
 
-public record Job(long id, String kind, String payloadJson, int attempts) {
+public enum JobKind {
+
+    SEND_RECEIPT("send-receipt", 5, 5),
+    SEND_WEBHOOK("send-webhook", 10, 15);
+
+    private final String wire;
+    private final int atOnce;
+    private final int mostTries;
+
+    JobKind(String wire, int atOnce, int mostTries) {
+        this.wire = wire;
+        this.atOnce = atOnce;
+        this.mostTries = mostTries;
+    }
+
+    public String wire() {
+        return wire;
+    }
+
+    /** How many of these one worker does at the same time. */
+    public int atOnce() {
+        return atOnce;
+    }
+
+    public int mostTries() {
+        return mostTries;
+    }
 }
 ```
 
+`jobs/Job.java`:
+
 ```java
 package com.mamaput.mamaput.jobs;
 
-import java.time.OffsetDateTime;
+/** about says which thing the job is for, like a payment's id. attempts counts this try too. */
+public record Job(long id, JobKind kind, String about, int attempts) {
+}
+```
+
+`jobs/JobsStore.java`:
+
+```java
+package com.mamaput.mamaput.jobs;
+
+import java.time.Duration;
 import java.util.List;
 
 public interface JobsStore {
 
-    record JobCount(String kind, String status, long count) {
-    }
+    /** How long a worker keeps a job to itself, unless it asks for more. */
+    Duration LEASE = Duration.ofMinutes(1);
 
-    /** True if this call inserted the row; false if the dedupe key already existed. */
-    boolean enqueue(String kind, String payloadJson, String dedupeKey, long delaySeconds);
+    /** False if this job was written down before. Then nothing changes. */
+    boolean add(JobKind kind, String about, Duration delay);
 
-    List<Job> claimDue(List<String> kinds, int limit, int leaseSeconds);
+    List<Job> claim(JobKind kind, int most);
 
-    void complete(long id);
+    void done(Job job);
 
-    void fail(long id, String error, OffsetDateTime nextAttemptAt, boolean giveUp);
+    /** Tries again after pause, or never again if pause is null. */
+    void failed(Job job, String error, Duration pause);
 
-    void heartbeat(long id, int leaseSeconds);
-
-    List<JobCount> counts();
+    /** "I'm still busy with it": a new minute from now. */
+    void extend(Job job);
 }
 ```
+
+`jobs/PgJobsStore.java`:
 
 ```java
 package com.mamaput.mamaput.jobs;
 
-import java.sql.Timestamp;
-import java.time.OffsetDateTime;
+import java.time.Duration;
 import java.util.List;
 import java.util.Map;
 import org.springframework.context.annotation.Profile;
-import org.springframework.jdbc.core.RowMapper;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Repository;
 
@@ -156,14 +202,8 @@ import org.springframework.stereotype.Repository;
 @Profile("postgres")
 public class PgJobsStore implements JobsStore {
 
-    private static final RowMapper<Job> JOB_MAPPER = (rs, rowNum) -> new Job(
-            rs.getLong("id"),
-            rs.getString("kind"),
-            rs.getString("payload"),
-            rs.getInt("attempts"));
-
-    private static final RowMapper<JobCount> COUNT_MAPPER = (rs, rowNum) -> new JobCount(
-            rs.getString("kind"), rs.getString("status"), rs.getLong("count"));
+    /** Still ours? If another worker took the job over, it counted one more try. */
+    private static final String OURS = " WHERE id = :id AND status = 'running' AND attempts = :attempts";
 
     private final NamedParameterJdbcTemplate jdbc;
 
@@ -172,591 +212,1135 @@ public class PgJobsStore implements JobsStore {
     }
 
     @Override
-    public boolean enqueue(String kind, String payloadJson, String dedupeKey, long delaySeconds) {
-        List<Long> inserted = jdbc.query(
-                "INSERT INTO jobs (kind, payload, dedupe_key, available_at) "
-                        + "VALUES (:kind, CAST(:payload AS jsonb), :dedupeKey, "
-                        + "now() + make_interval(secs => :delaySeconds)) "
-                        + "ON CONFLICT (dedupe_key) WHERE dedupe_key IS NOT NULL DO NOTHING "
-                        + "RETURNING id",
-                Map.of("kind", kind, "payload", payloadJson, "dedupeKey", dedupeKey,
-                        "delaySeconds", delaySeconds),
-                Long.class);
-        return !inserted.isEmpty();
+    public boolean add(JobKind kind, String about, Duration delay) {
+        return jdbc.update("""
+                INSERT INTO jobs (kind, about, run_at) VALUES (:kind, :about, now() + make_interval(secs => :delay))
+                ON CONFLICT (kind, about) DO NOTHING""",
+                Map.of("kind", kind.wire(), "about", about, "delay", delay.toSeconds())) == 1;
     }
 
     @Override
-    public List<Job> claimDue(List<String> kinds, int limit, int leaseSeconds) {
-        return jdbc.query(
-                "UPDATE jobs "
-                        + "SET status = 'running', attempts = attempts + 1, "
-                        + "lease_expires_at = now() + make_interval(secs => :leaseSeconds) "
-                        + "WHERE id IN ("
-                        + "  SELECT id FROM jobs "
-                        + "  WHERE kind IN (:kinds) "
-                        + "  AND ((status = 'queued' AND available_at <= now()) "
-                        + "       OR (status = 'running' AND lease_expires_at < now())) "
-                        + "  ORDER BY available_at LIMIT :limit FOR UPDATE SKIP LOCKED"
-                        + ") RETURNING *",
-                Map.of("kinds", kinds, "limit", limit, "leaseSeconds", leaseSeconds),
-                JOB_MAPPER);
+    public List<Job> claim(JobKind kind, int most) {
+        return jdbc.query("""
+                UPDATE jobs
+                SET status = 'running', attempts = attempts + 1, run_at = now() + make_interval(secs => :lease)
+                WHERE id IN (
+                    SELECT id FROM jobs
+                    WHERE kind = :kind AND status IN ('waiting', 'running') AND run_at <= now()
+                    ORDER BY run_at
+                    LIMIT :most
+                    FOR UPDATE SKIP LOCKED)
+                RETURNING id, about, attempts""",
+                Map.of("kind", kind.wire(), "most", most, "lease", LEASE.toSeconds()),
+                (rs, rowNum) -> new Job(rs.getLong("id"), kind, rs.getString("about"), rs.getInt("attempts")));
     }
 
     @Override
-    public void complete(long id) {
-        jdbc.update(
-                "UPDATE jobs SET status = 'done', finished_at = now(), lease_expires_at = NULL "
-                        + "WHERE id = :id AND status = 'running'",
-                Map.of("id", id));
+    public void done(Job job) {
+        jdbc.update("UPDATE jobs SET status = 'done', finished_at = now(), last_error = NULL" + OURS,
+                Map.of("id", job.id(), "attempts", job.attempts()));
     }
 
     @Override
-    public void fail(long id, String error, OffsetDateTime nextAttemptAt, boolean giveUp) {
-        if (giveUp) {
-            jdbc.update(
-                    "UPDATE jobs SET status = 'failed', last_error = :error, lease_expires_at = NULL "
-                            + "WHERE id = :id",
-                    Map.of("id", id, "error", error));
+    public void failed(Job job, String error, Duration pause) {
+        if (pause == null) {
+            jdbc.update("UPDATE jobs SET status = 'failed', finished_at = now(), last_error = :error" + OURS,
+                    Map.of("id", job.id(), "attempts", job.attempts(), "error", error));
         } else {
-            jdbc.update(
-                    "UPDATE jobs SET status = 'queued', last_error = :error, lease_expires_at = NULL, "
-                            + "available_at = :next WHERE id = :id",
-                    Map.of("id", id, "error", error,
-                            "next", Timestamp.from(nextAttemptAt.toInstant())));
+            jdbc.update("UPDATE jobs SET status = 'waiting', last_error = :error, "
+                            + "run_at = now() + make_interval(secs => :pause)" + OURS,
+                    Map.of("id", job.id(), "attempts", job.attempts(), "error", error, "pause", pause.toSeconds()));
         }
     }
 
     @Override
-    public void heartbeat(long id, int leaseSeconds) {
-        jdbc.update(
-                "UPDATE jobs SET lease_expires_at = now() + make_interval(secs => :leaseSeconds) "
-                        + "WHERE id = :id AND status = 'running'",
-                Map.of("id", id, "leaseSeconds", leaseSeconds));
-    }
-
-    @Override
-    public List<JobCount> counts() {
-        return jdbc.query(
-                "SELECT kind, status, count(*) AS count FROM jobs GROUP BY kind, status "
-                        + "ORDER BY kind, status",
-                Map.of(), COUNT_MAPPER);
+    public void extend(Job job) {
+        jdbc.update("UPDATE jobs SET run_at = now() + make_interval(secs => :lease)" + OURS,
+                Map.of("id", job.id(), "attempts", job.attempts(), "lease", LEASE.toSeconds()));
     }
 }
 ```
 
-Read the claim with Payments and Webhooks 3's `claimDue` in mind: same `SKIP LOCKED` subquery, same lease push-forward, now over a list of kinds — named-parameter collection expansion (`kind IN (:kinds)`) is what lets one claim query serve every kind — and including *expired running* jobs, so a dead worker's job becomes claimable without anyone sweeping it by hand. The lease *is* the sweep for running jobs; part 2's sweeper covers the different gap, work never enqueued at all. `enqueue` returns whether *this* call inserted, which callers mostly ignore: dedupe means "queue it again" is always safe to attempt.
-
-Then the door the rest of the app knocks on — `jobs/Jobs.java`, one method per job kind, the payments service's `PaymentProvider` shape pointed inward:
+`jobs/InMemoryJobsStore.java`, for the tests:
 
 ```java
 package com.mamaput.mamaput.jobs;
 
-import java.util.UUID;
-
-public interface Jobs {
-
-    void sendReceipt(long paymentId);
-
-    void deliverWebhook(UUID deliveryId);
-
-    void processPhoto(long dishId, String fileName);
-}
-```
-
-```java
-package com.mamaput.mamaput.jobs;
-
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import java.util.Map;
-import java.util.UUID;
-import org.springframework.stereotype.Component;
-
-@Component
-public class PgJobs implements Jobs {
-
-    private final JobsStore store;
-    private final ObjectMapper objectMapper;
-
-    public PgJobs(JobsStore store, ObjectMapper objectMapper) {
-        this.store = store;
-        this.objectMapper = objectMapper;
-    }
-
-    private String payload(Map<String, Object> values) {
-        try {
-            return objectMapper.writeValueAsString(values);
-        } catch (JsonProcessingException ex) {
-            throw new IllegalStateException("job payload unserialisable", ex);
-        }
-    }
-
-    @Override
-    public void sendReceipt(long paymentId) {
-        store.enqueue("send_receipt", payload(Map.of("payment_id", paymentId)),
-                "receipt-" + paymentId, 0);
-    }
-
-    @Override
-    public void deliverWebhook(UUID deliveryId) {
-        store.enqueue("deliver_webhook", payload(Map.of("delivery_id", deliveryId.toString())),
-                "webhook-" + deliveryId, 0);
-    }
-
-    @Override
-    public void processPhoto(long dishId, String fileName) {
-        store.enqueue("process_photo",
-                payload(Map.of("dish_id", dishId, "file_name", fileName)),
-                "photo-" + fileName, 0);
-    }
-}
-```
-
-Two habits here that matter more than they look.
-
-**Every job has a dedupe key we choose.** The partial unique index won't add a job whose key already exists. So if the payment webhook arrives twice and both try to queue Ada's receipt, the second enqueue does nothing. Same idea as the idempotency keys in Idempotency 1: a name for the work makes "add it again" harmless.
-
-**The job data is tiny: ids, not objects.** `sendReceipt` carries `{"payment_id": 17}`, not Ada's email address and her order. Three reasons:
-
-1. **Freshness.** The job might run a minute later, or (after retries) an hour later. Ada might have changed her email by then. The worker reads the current data from Postgres when it runs.
-2. **Privacy.** Job data sits in the database (and may end up in logs when a job fails). An id there tells nobody anything. An email address and a phone number tell them a lot.
-3. **Size.** A million small ids is fine; a million copies of order details isn't.
-
-## Step 4: the receipt job, inside the payment transaction
-<!-- bite: a17cdc38-9e3c-47cf-8548-25dab87addf2 -->
-
-`PgPaymentsRepository.markSucceeded` from Payments and Webhooks 1 gains its second sentence. Its constructor gains the `JobsStore`, and inside its existing transaction — when the order flips to paid — the receipt job is inserted on the same transaction. In Spring the "same connection" is not a parameter to pass, as it was in the siblings' hand-held connections: every statement on this `JdbcTemplate` inside `transactions.execute` joins the thread-bound transaction automatically, which is the framework doing quietly what the siblings did by hand:
-
-```java
-    @Override
-    public String markSucceeded(String reference) {
-        return transactions.execute(status -> {
-            List<Payment> paid = jdbc.query(
-                    "UPDATE payments SET status = 'succeeded', settled_at = now() "
-                            + "WHERE reference = :reference AND status = 'started' RETURNING *",
-                    Map.of("reference", reference), ROW_MAPPER);
-            if (paid.isEmpty()) {
-                return "already-settled";
-            }
-            Payment payment = paid.get(0);
-            int orders = jdbc.update(
-                    "UPDATE orders SET paid_at = now() WHERE id = :orderId AND paid_at IS NULL",
-                    Map.of("orderId", payment.orderId()));
-            if (orders == 1) {
-                jobsStore.enqueue("send_receipt",
-                        "{\"payment_id\":" + payment.id() + "}",
-                        "receipt-" + payment.id(), 0);
-            }
-            return orders == 1 ? "paid" : "order-was-already-paid";
-        });
-    }
-```
-
-Crash anywhere in that transaction and nothing is half-visible: no paid order without its receipt job, no receipt job for an unpaid payment. That is the Postgres-queue dividend from Step 2, spent deliberately. (The repository, not the service, reaches for the store here because the transaction lives in the repository — the same place the ledger will post when refunds arrive. The in-memory payments twin enqueues through the in-memory jobs store in its synchronized `markSucceeded`, same visible effect.)
-
-The processor is a plain method, no queue vocabulary in it. `jobs/Processors.java` (one class holding every processor; the worker below dispatches by kind):
-
-```java
-package com.mamaput.mamaput.jobs;
-
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.mamaput.mamaput.menu.MenuRepository;
-import com.mamaput.mamaput.payments.PaymentsRepository;
-import com.mamaput.mamaput.payments.ReceiptDetails;
-import com.mamaput.mamaput.shared.Mailer;
-import com.mamaput.mamaput.webhooks.Backoff;
-import com.mamaput.mamaput.webhooks.WebhookDeliveries;
-import com.mamaput.mamaput.webhooks.WebhookSender;
-import java.nio.file.Path;
 import java.time.Clock;
-import java.time.OffsetDateTime;
-import java.util.Random;
-import java.util.UUID;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.stereotype.Component;
+import java.time.Duration;
+import java.time.Instant;
+import java.util.ArrayList;
+import java.util.List;
+import org.springframework.context.annotation.Profile;
+import org.springframework.stereotype.Repository;
 
-@Component
-public class Processors {
+@Repository
+@Profile("!postgres")
+public class InMemoryJobsStore implements JobsStore {
 
-    private final PaymentsRepository payments;
-    private final WebhookDeliveries deliveries;
-    private final WebhookSender sender;
-    private final JobsStore jobsStore;
-    private final Mailer mailer;
-    private final MenuRepository menu;
-    private final ObjectMapper objectMapper;
-    private final Path photosFolder;
-    private final Random random = new Random();
+    private static class Row {
+        Job job;
+        String status = "waiting";
+        Instant runAt;
+    }
+
+    private final List<Row> rows = new ArrayList<>();
     private final Clock clock;
 
-    public Processors(PaymentsRepository payments, WebhookDeliveries deliveries,
-                      WebhookSender sender, JobsStore jobsStore, Mailer mailer,
-                      MenuRepository menu, ObjectMapper objectMapper,
-                      @Value("${mama.put.photo-folder:uploads/photos}") String photosFolder,
-                      Clock clock) {
-        this.payments = payments;
-        this.deliveries = deliveries;
-        this.sender = sender;
-        this.jobsStore = jobsStore;
-        this.mailer = mailer;
-        this.menu = menu;
-        this.objectMapper = objectMapper;
-        this.photosFolder = Path.of(photosFolder);
+    public InMemoryJobsStore(Clock clock) {
         this.clock = clock;
     }
 
-    public String sendReceipt(Job job) throws Exception {
-        long paymentId = objectMapper.readTree(job.payloadJson()).get("payment_id").asLong();
-        var receipt = payments.receiptDetails(paymentId);
-        if (receipt.isEmpty() || receipt.get().receiptSentAt() != null) {
-            return "skipped";                    // gone, or already sent
+    @Override
+    public synchronized boolean add(JobKind kind, String about, Duration delay) {
+        if (rows.stream().anyMatch(row -> row.job.kind() == kind && row.job.about().equals(about))) {
+            return false;
         }
-        ReceiptDetails details = receipt.get();
-        mailer.send(details.email(),
-                "Mama Put receipt for order " + details.orderId(),
-                "Thank you, " + details.name() + "! We received ₦"
-                        + (details.amountKobo() / 100) + " for order " + details.orderId() + ".");
-        payments.markReceiptSent(paymentId);
-        return "sent";
+        Row row = new Row();
+        row.job = new Job(rows.size() + 1, kind, about, 0);
+        row.runAt = clock.instant().plus(delay);
+        rows.add(row);
+        return true;
     }
-    // deliverWebhook and processPhoto follow below, under Steps 4 and 6.
+
+    @Override
+    public synchronized List<Job> claim(JobKind kind, int most) {
+        List<Job> claimed = new ArrayList<>();
+        for (Row row : rows) {
+            boolean open = row.status.equals("waiting") || row.status.equals("running");
+            if (claimed.size() < most && open && row.job.kind() == kind && !row.runAt.isAfter(clock.instant())) {
+                row.job = new Job(row.job.id(), kind, row.job.about(), row.job.attempts() + 1);
+                row.status = "running";
+                row.runAt = clock.instant().plus(LEASE);
+                claimed.add(row.job);
+            }
+        }
+        return claimed;
+    }
+
+    @Override
+    public void done(Job job) {
+        change(job, "done", Duration.ZERO);
+    }
+
+    @Override
+    public void failed(Job job, String error, Duration pause) {
+        change(job, pause == null ? "failed" : "waiting", pause == null ? Duration.ZERO : pause);
+    }
+
+    @Override
+    public void extend(Job job) {
+        change(job, "running", LEASE);
+    }
+
+    private synchronized void change(Job job, String status, Duration untilRun) {
+        for (Row row : rows) {
+            if (row.job.equals(job) && row.status.equals("running")) {   // equal only with the same attempts
+                row.status = status;
+                row.runAt = clock.instant().plus(untilRun);
+            }
+        }
+    }
+
+    /** For tests: waiting, running, done or failed. */
+    synchronized String statusOf(long id) {
+        return rows.get((int) id - 1).status;
+    }
 }
 ```
 
-(`receiptDetails` joins payments, orders and users to get what the email needs — `payments/ReceiptDetails.java`: `record ReceiptDetails(long paymentId, long orderId, String email, String name, int amountKobo, OffsetDateTime receiptSentAt)` — and `markReceiptSent` sets the new column; both join `PaymentsRepository` in this same change, PostgreSQL and twin alike. The `Mailer` is a one-method interface in `shared/`; the console implementation prints the email in development, and production swaps in whichever email service Mama picks — injected like every other dependency. Nine collaborators is a long constructor, and it is the honest signal that this class is the worker's tool-belt, built once per composition root, exactly as the siblings' `Deps` dataclass was.)
+A job only carries an id, and not Ada's name and address. Say she corrects her email while the job waits. The worker looks it up when it does the work, and finds the new one.
 
-Now the question you must ask of **every** job: *what if it runs twice?*
+## Step 4: the receipt, written down with the payment
+<!-- bite: a17cdc38-9e3c-47cf-8548-25dab87addf2 -->
 
-Jobs run at-least-once: a worker can send the email and crash before marking the job done, and the lease expires and another worker runs it again. Ada gets two receipts.
-
-Can we stop that completely? Not here: we can't send an email and write to Postgres as one atomic step. So we choose which way to be wrong:
-
-1. **Mark sent, then send**: a crash in between means Ada gets **no** receipt.
-2. **Send, then mark sent** (what we do): a crash in between means Ada gets **two**.
-
-For a receipt, two is far better than none, so we send first. The `receiptSentAt` check at the top still stops every *normal* repeat (the dedupe key already stopped most of them). For money, opposite choices apply — the guarded `UPDATE` in Payments and Webhooks 2 made "twice" impossible there, and refunds will choose mark-before-send on purpose when they arrive. Every job deserves this question, and the answer depends on what "twice" costs.
-
-The webhook delivery processor keeps Payments and Webhooks 3's division of labour, pinned in that lesson: the *delivery row* owns attempts and backoff, the *job* is just a wakeup:
+Give `PaymentsService` a `JobsStore` in its constructor. Then change the end of the transaction in `settle`:
 
 ```java
-    public String deliverWebhook(Job job) throws Exception {
-        JsonNode payload = objectMapper.readTree(job.payloadJson());
-        UUID deliveryId = UUID.fromString(payload.get("delivery_id").asText());
-        var found = deliveries.findById(deliveryId);
-        if (found.isEmpty() || found.get().deliveredAt() != null) {
-            return "skipped";
-        }
-        var delivery = found.get();
-        try {
-            sender.send(delivery);
-        } catch (Exception ex) {
-            // delivery.attempts() already counts this claim (claimDue increments it).
-            int attempts = delivery.attempts();
-            boolean giveUp = attempts >= WebhookSender.MAX_ATTEMPTS;
-            long wait = Backoff.delaySeconds(attempts, random.nextDouble());
-            java.time.OffsetDateTime next = giveUp ? null
-                    : OffsetDateTime.now(clock).plusSeconds(wait);
-            deliveries.markFailed(delivery.id(), ex.getClass().getSimpleName() + ": " + ex.getMessage(), next);
-            if (!giveUp) {
-                jobsStore.enqueue("deliver_webhook", job.payloadJson(), null, wait);
+            if (!orders.markPaid(payment.orderId(), payment.amountKobo() / 100)) {
+                return Outcome.NEEDS_A_PERSON;
             }
-            return giveUp ? "gave-up" : "retry-scheduled";
-        }
-        deliveries.markDelivered(delivery.id());
-        return "sent";
+            jobs.add(JobKind.SEND_RECEIPT, String.valueOf(payment.id()), Duration.ZERO);
+            return Outcome.PAID;
+```
+
+`Payment` gets a last field, `boolean receiptSent`. In `PgPaymentsRepository`:
+
+```java
+    private static final String COLUMNS = "id, order_id, reference, amount_kobo, status, "
+            + "receipt_sent_at IS NOT NULL AS receipt_sent";
+```
+
+In `toPayment`, read it with `rs.getBoolean("receipt_sent")`. `PaymentsRepository` gets `findById` and `markReceiptSent`:
+
+```java
+    @Override
+    public Optional<Payment> findById(long id) {
+        return jdbc.query("SELECT " + COLUMNS + " FROM payments WHERE id = :id",
+                Map.of("id", id), (rs, rowNum) -> toPayment(rs)).stream().findFirst();
+    }
+
+    @Override
+    public void markReceiptSent(long id) {
+        jdbc.update("UPDATE payments SET receipt_sent_at = now() WHERE id = :id", Map.of("id", id));
     }
 ```
 
-Note the processor returns outcomes instead of raising for delivery failures: the delivery row *is* the retry state from Payments and Webhooks 3, so the job layer doesn't keep a second, competing attempt counter. (For jobs where the job row itself is the state — receipts, refunds — the worker's retry is the mechanism, next step.) One wrinkle to see honestly: the retry wakeup above is enqueued with a **null dedupe key**, deliberately. The delivery row's `next_attempt_at` is the state; the wakeup is a fresh timer each time and must not be swallowed by the previous wakeup's key still sitting in the table. Keyless jobs are always new — the partial index's other half, doing its job.
+Write the same two for the in-memory twin.
 
-## Worked example 1: the receipt, inside the transaction, crashing
-<!-- bite: ad66fb88-385f-42a5-9934-1e2fcc85438c -->
-
-Settle payment 17 (₦3,000, order 42) and walk the transaction:
-
-| Statement | Effect |
-|---|---|
-| `UPDATE payments … WHERE status='started' RETURNING *` | 1 row: payment 17, order 42 |
-| `UPDATE orders SET paid_at… WHERE paid_at IS NULL` | 1 row |
-| `enqueue send_receipt`, key `receipt-17`, same transaction | 1 job row |
-| Commit | all three visible together |
-
-Now crash the process after the second statement, before commit — or make the enqueue raise (drop the `jobs` table permission, in a scratch). The transaction rolls back as one: payment back to `started`, `paid_at` back to null, no job row. There is no interleaving of these statements, in any crash, that leaves a paid order without its receipt job or a receipt job for an unpaid payment — that sentence is the whole reason the queue lives in Postgres, and it is worth more than it costs in polling queries.
-
-## Seeing the receipt inside the transaction
+## Seeing the receipt job
 <!-- bite: dfb4d9fd-1215-42a5-9934-1e2fcc85438c -->
 
-The dividend, in one picture: the job and the effect it describes commit together or not at all.
+![One transaction does three things: the payment becomes succeeded, the order gets paid_at, and the job send-receipt is written down. If any of them fails, none of them is saved. A second webhook finds the payment succeeded and adds nothing.](../../../images/sb7-receipt-tx.svg)
 
-![Payment, paid_at and receipt job in one transaction: settling flips the payment with the conditional update, sets paid_at, then enqueues send_receipt on the same transaction with dedupe key receipt payment id, so a crash anywhere rolls all of it back and a paid order without its receipt job cannot exist.](../../../images/sb7-receipt-tx.svg)
+## Step 5: handlers
+<!-- bite: ad66fb88-385f-42a5-9934-1e2fcc85438c -->
 
-## Step 5: the worker program — a profile, not a second jar
-<!-- bite: 25fafda6-e110-44c8-a355-5aa917f2a035 -->
-
-The worker is a **second program**, in the only sense that matters operationally: its own process, its own composition root, its own lifetime — but the same jar and the same code, selected by a Spring profile. `WorkerLoop` exists only under `@Profile("worker")`, so the web copies never claim a job, and a worker copy never opens a port for requests it does not serve (it still boots the web layer; the honest cost of the profile shape, stated rather than hidden — a dedicated worker entry point class is the named upgrade when the services part of the course splits the app apart). Why separate at all? Because the two pull in different directions: the web server must answer every request quickly; a worker resizing photos hogs the CPU. Separate, you can run three web copies and one worker, or one web copy and five workers at lunchtime, and a crashing photo job can never take the website down with it.
-
-`jobs/WorkerLoop.java` — a `@Scheduled` poll (the same waking mechanism as the sender's in part 3, now pointed at the general queue), a thread pool, a semaphore per kind, and a heartbeat per running job:
+`jobs/JobHandler.java`:
 
 ```java
 package com.mamaput.mamaput.jobs;
 
-import jakarta.annotation.PreDestroy;
-import java.lang.System.Logger;
-import java.lang.System.Logger.Level;
+/** Knows how to do one kind of job. Every job may run twice, so ask what happens then. */
+public interface JobHandler {
+
+    JobKind kind();
+
+    /** Throwing means: it didn't work, try again later. */
+    void run(String about);
+}
+```
+
+We don't have a real email service yet. `shared/Mailer.java`, and a version that only prints:
+
+```java
+package com.mamaput.mamaput.shared;
+
+public interface Mailer {
+
+    void send(String to, String subject, String text);
+}
+```
+
+```java
+package com.mamaput.mamaput.shared;
+
+import org.springframework.stereotype.Component;
+
+/** For your own computer: prints the email instead of sending it. */
+@Component
+public class ConsoleMailer implements Mailer {
+
+    @Override
+    public void send(String to, String subject, String text) {
+        System.out.println("EMAIL to " + to + " | " + subject + " | " + text);
+    }
+}
+```
+
+It prints Ada's email address, so it's only for your own computer. In a real log, that would be a leak.
+
+`payments/ReceiptJob.java`:
+
+```java
+package com.mamaput.mamaput.payments;
+
+import com.mamaput.mamaput.auth.User;
+import com.mamaput.mamaput.auth.UsersRepository;
+import com.mamaput.mamaput.jobs.JobHandler;
+import com.mamaput.mamaput.jobs.JobKind;
+import com.mamaput.mamaput.orders.Order;
+import com.mamaput.mamaput.orders.OrdersRepository;
+import com.mamaput.mamaput.shared.Mailer;
+import org.springframework.stereotype.Component;
+
+@Component
+public class ReceiptJob implements JobHandler {
+
+    private final PaymentsRepository payments;
+    private final OrdersRepository orders;
+    private final UsersRepository users;
+    private final Mailer mailer;
+
+    public ReceiptJob(PaymentsRepository payments, OrdersRepository orders, UsersRepository users, Mailer mailer) {
+        this.payments = payments;
+        this.orders = orders;
+        this.users = users;
+        this.mailer = mailer;
+    }
+
+    @Override
+    public JobKind kind() {
+        return JobKind.SEND_RECEIPT;
+    }
+
+    @Override
+    public void run(String paymentId) {
+        Payment payment = payments.findById(Long.parseLong(paymentId)).orElseThrow();
+        Order order = orders.findById(payment.orderId()).orElseThrow();
+        if (payment.receiptSent() || order.customerId() == null) {
+            return;
+        }
+        User customer = users.findById(order.customerId()).orElseThrow();
+        mailer.send(customer.email(), "Your receipt for order " + order.id(),
+                "Thank you, " + customer.name() + "! We got ₦" + "%,d".formatted(payment.amountKobo() / 100) + ".");
+        payments.markReceiptSent(payment.id());   // only after sending: two receipts are better than none
+    }
+}
+```
+
+**Send first, or write "sent" first?** We can't do both in one step, because an email can't be rolled back. If we send first and die, Ada gets two receipts. If we write first and die, she gets none. Two is better.
+
+The webhook sender becomes a handler too. Delete `WebhookSender` and its test. `webhooks/WebhookJob.java`:
+
+```java
+package com.mamaput.mamaput.webhooks;
+
+import com.mamaput.mamaput.jobs.JobHandler;
+import com.mamaput.mamaput.jobs.JobKind;
+import com.mamaput.mamaput.shared.Signatures;
+import java.nio.charset.StandardCharsets;
 import java.time.Clock;
-import java.time.OffsetDateTime;
+import java.util.UUID;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.http.HttpStatusCode;
+import org.springframework.http.MediaType;
+import org.springframework.stereotype.Component;
+import org.springframework.web.client.RestClient;
+
+@Component
+public class WebhookJob implements JobHandler {
+
+    private final WebhookDeliveries deliveries;
+    private final RestClient partner;
+    private final Clock clock;
+    private final String secret;
+
+    public WebhookJob(WebhookDeliveries deliveries, RestClient partnerRestClient, Clock clock,
+                      @Value("${mama.put.okada-secret}") String secret) {
+        if (secret.isBlank()) {
+            throw new IllegalStateException("OKADA_WEBHOOK_SECRET must be set");
+        }
+        this.deliveries = deliveries;
+        this.partner = partnerRestClient;
+        this.clock = clock;
+        this.secret = secret;
+    }
+
+    @Override
+    public JobKind kind() {
+        return JobKind.SEND_WEBHOOK;
+    }
+
+    @Override
+    public void run(String deliveryId) {
+        Delivery delivery = deliveries.findById(UUID.fromString(deliveryId)).orElseThrow();
+        if (delivery.delivered()) {
+            return;
+        }
+        long now = clock.instant().getEpochSecond();
+        byte[] signed = (now + "." + delivery.body()).getBytes(StandardCharsets.UTF_8);
+        HttpStatusCode status = partner.post()
+                .uri(delivery.url())
+                .contentType(MediaType.APPLICATION_JSON)
+                .header("MamaPut-Signature", "t=" + now + ",v1=" + Signatures.sign("HmacSHA256", secret, signed))
+                .body(delivery.body().getBytes(StandardCharsets.UTF_8))   // the same bytes that we signed
+                .retrieve()
+                .toBodilessEntity()   // throws on 4xx, on 5xx, and when nobody answers
+                .getStatusCode();
+        if (!status.is2xxSuccessful()) {
+            throw new IllegalStateException("they answered " + status.value());   // a redirect is no thanks
+        }
+        deliveries.markDelivered(delivery.id());
+    }
+}
+```
+
+It's much shorter now. Waiting, trying again and giving up are the worker's business.
+
+`Delivery` only holds the message now, and `WebhookDeliveries` only keeps it:
+
+```java
+package com.mamaput.mamaput.webhooks;
+
+import java.util.UUID;
+
+/** One webhook that a partner should get. */
+public record Delivery(UUID id, String url, String body, boolean delivered) {
+}
+```
+
+```java
+package com.mamaput.mamaput.webhooks;
+
+import java.util.Optional;
+import java.util.UUID;
+
+public interface WebhookDeliveries {
+
+    void add(UUID id, String url, String body);
+
+    Optional<Delivery> findById(UUID id);
+
+    void markDelivered(UUID id);
+}
+```
+
+```java
+package com.mamaput.mamaput.webhooks;
+
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+import org.springframework.context.annotation.Profile;
+import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
+import org.springframework.stereotype.Repository;
+
+@Repository
+@Profile("postgres")
+public class PgWebhookDeliveries implements WebhookDeliveries {
+
+    private final NamedParameterJdbcTemplate jdbc;
+
+    public PgWebhookDeliveries(NamedParameterJdbcTemplate jdbc) {
+        this.jdbc = jdbc;
+    }
+
+    @Override
+    public void add(UUID id, String url, String body) {
+        jdbc.update("INSERT INTO webhook_deliveries (id, url, body) VALUES (:id, :url, :body)",
+                Map.of("id", id, "url", url, "body", body));
+    }
+
+    @Override
+    public Optional<Delivery> findById(UUID id) {
+        return jdbc.query("SELECT url, body, delivered_at IS NOT NULL AS delivered FROM webhook_deliveries WHERE id = :id",
+                Map.of("id", id),
+                (rs, rowNum) -> new Delivery(id, rs.getString("url"), rs.getString("body"), rs.getBoolean("delivered")))
+                .stream().findFirst();
+    }
+
+    @Override
+    public void markDelivered(UUID id) {
+        jdbc.update("UPDATE webhook_deliveries SET delivered_at = now() WHERE id = :id", Map.of("id", id));
+    }
+}
+```
+
+```java
+package com.mamaput.mamaput.webhooks;
+
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import org.springframework.context.annotation.Profile;
+import org.springframework.stereotype.Repository;
+
+@Repository
+@Profile("!postgres")
+public class InMemoryWebhookDeliveries implements WebhookDeliveries {
+
+    private final Map<UUID, Delivery> deliveries = new ConcurrentHashMap<>();
+
+    @Override
+    public void add(UUID id, String url, String body) {
+        deliveries.put(id, new Delivery(id, url, body, false));
+    }
+
+    @Override
+    public Optional<Delivery> findById(UUID id) {
+        return Optional.ofNullable(deliveries.get(id));
+    }
+
+    @Override
+    public void markDelivered(UUID id) {
+        deliveries.computeIfPresent(id, (same, old) -> new Delivery(id, old.url(), old.body(), true));
+    }
+}
+```
+
+`PartnerWebhooks` gets a `JobsStore` too. After `deliveries.add(...)`, it writes the job down:
+
+```java
+        jobs.add(JobKind.SEND_WEBHOOK, id.toString(), Duration.ZERO);
+```
+
+Take `@EnableScheduling` out of `WebhooksConfig`. The app that serves customers doesn't need a timer any more. In the settings, `webhook-pause` goes, and this one comes:
+
+```properties
+mama.put.job-pause=${JOB_PAUSE:1s}
+```
+
+## Step 6: the worker
+<!-- bite: 25fafda6-e110-44c8-a355-5aa917f2a035 -->
+
+The worker is the same jar, started with one more profile. That way it knows all our classes, and we only build one thing.
+
+`application-worker.properties`. It must not use port 8080, because the app has it. And nobody from outside should talk to it:
+
+```properties
+server.port=${WORKER_PORT:8081}
+server.address=127.0.0.1
+```
+
+`jobs/WorkerConfig.java` switches the timers on, but only here:
+
+```java
+package com.mamaput.mamaput.jobs;
+
+import org.springframework.context.annotation.Configuration;
+import org.springframework.context.annotation.Profile;
+import org.springframework.scheduling.annotation.EnableScheduling;
+
+@Configuration
+@Profile("worker")
+@EnableScheduling
+public class WorkerConfig {
+}
+```
+
+`jobs/Worker.java`:
+
+```java
+package com.mamaput.mamaput.jobs;
+
+import com.mamaput.mamaput.shared.Backoff;
+import jakarta.annotation.PreDestroy;
+import java.time.Duration;
+import java.util.EnumMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.Semaphore;
+import java.util.concurrent.ThreadLocalRandom;
 import java.util.concurrent.TimeUnit;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.context.annotation.Profile;
 import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Component;
 
 @Component
 @Profile("worker")
-public class WorkerLoop {
+public class Worker {
 
-    static final Map<String, Integer> CONCURRENCY = Map.of(
-            "send_receipt", 5,
-            "deliver_webhook", 10,
-            "process_photo", 1);
-    static final int MAX_JOB_ATTEMPTS = 5;
-    static final int LEASE_SECONDS = 60;
-    static final int HEARTBEAT_SECONDS = 20;
-
-    private static final Logger LOGGER = System.getLogger(WorkerLoop.class.getName());
+    private static final Logger LOG = LoggerFactory.getLogger(Worker.class);
 
     private final JobsStore store;
-    private final Processors processors;
-    private final Clock clock;
-    private final ExecutorService executor = Executors.newFixedThreadPool(10);
-    private final ScheduledExecutorService heartbeats = Executors.newScheduledThreadPool(2);
-    private final Map<String, Semaphore> semaphores;
-
+    private final List<JobHandler> handlers;
+    private final Map<JobKind, Semaphore> places = new EnumMap<>(JobKind.class);
+    private final Set<Job> inHand = ConcurrentHashMap.newKeySet();
+    private final ExecutorService threads = Executors.newVirtualThreadPerTaskExecutor();
     private volatile boolean stopping;
 
-    public WorkerLoop(JobsStore store, Processors processors, Clock clock) {
+    public Worker(JobsStore store, List<JobHandler> handlers) {
         this.store = store;
-        this.processors = processors;
-        this.clock = clock;
-        this.semaphores = CONCURRENCY.entrySet().stream()
-                .collect(java.util.stream.Collectors.toMap(
-                        Map.Entry::getKey, e -> new Semaphore(e.getValue())));
+        this.handlers = handlers;
+        handlers.forEach(handler -> places.put(handler.kind(), new Semaphore(handler.kind().atOnce())));
     }
 
-    /** Job-layer retry: 10 x 2^attempts seconds, capped at 300. Attempts is runs-so-far. */
-    static long retryDelaySeconds(int attempts) {
-        return Math.min(10L << attempts, 300L);
-    }
-
-    @Scheduled(fixedDelay = 500)
-    public void poll() {
-        if (stopping) {
-            return;
+    /** Once a second: take as many jobs as we have free places, and not one more. */
+    @Scheduled(fixedDelayString = "${mama.put.job-pause}")
+    public void takeJobs() {
+        for (JobHandler handler : handlers) {
+            Semaphore free = places.get(handler.kind());
+            int room = stopping ? 0 : free.drainPermits();
+            int taken = 0;
+            try {
+                for (Job job : room == 0 ? List.<Job>of() : store.claim(handler.kind(), room)) {
+                    taken++;
+                    inHand.add(job);
+                    threads.submit(() -> {
+                        try {
+                            run(handler, job);
+                        } finally {
+                            inHand.remove(job);
+                            free.release();
+                        }
+                    });
+                }
+            } finally {
+                free.release(room - taken);   // the places we didn't need
+            }
         }
-        for (Job job : store.claimDue(List.copyOf(CONCURRENCY.keySet()), 20, LEASE_SECONDS)) {
-            executor.submit(() -> runOne(job));
-        }
     }
 
-    private void runOne(Job job) {
-        Semaphore semaphore = semaphores.get(job.kind());
-        boolean acquired = false;
-        ScheduledFuture<?> beat = null;
+    void run(JobHandler handler, Job job) {
+        String name = job.kind().wire() + " " + job.about();
         try {
-            semaphore.acquire();
-            acquired = true;
-            beat = heartbeats.scheduleAtFixedRate(
-                    () -> store.heartbeat(job.id(), LEASE_SECONDS),
-                    HEARTBEAT_SECONDS, HEARTBEAT_SECONDS, TimeUnit.SECONDS);
-            String outcome = switch (job.kind()) {
-                case "send_receipt" -> processors.sendReceipt(job);
-                case "deliver_webhook" -> processors.deliverWebhook(job);
-                case "process_photo" -> processors.processPhoto(job);
-                default -> throw new IllegalStateException("unknown job kind: " + job.kind());
-            };
-            store.complete(job.id());
-            LOGGER.log(Level.INFO, "job {0} ({1}): {2}", job.id(), job.kind(), outcome);
-        } catch (InterruptedException ex) {
-            Thread.currentThread().interrupt();
-            store.fail(job.id(), "interrupted", OffsetDateTime.now(clock), false);
+            if (job.attempts() > job.kind().mostTries()) {
+                throw new IllegalStateException("the worker died every time");
+            }
+            handler.run(job.about());
+            store.done(job);
+            LOG.info("{}: done", name);
         } catch (Exception ex) {
-            boolean giveUp = job.attempts() >= MAX_JOB_ATTEMPTS;
-            OffsetDateTime next = giveUp ? null
-                    : OffsetDateTime.now(clock).plusSeconds(retryDelaySeconds(job.attempts()));
-            store.fail(job.id(), ex.getClass().getSimpleName() + ": " + ex.getMessage(), next, giveUp);
-            LOGGER.log(Level.WARNING, "job {0} ({1}) {2}, attempts={3}, error={4}",
-                    job.id(), job.kind(), giveUp ? "failed for good" : "failed, will retry",
-                    job.attempts(), ex.getClass().getSimpleName());
-        } finally {
-            if (beat != null) {
-                beat.cancel(false);
-            }
-            if (acquired) {
-                semaphore.release();
+            boolean giveUp = job.attempts() >= job.kind().mostTries();
+            Duration pause = giveUp ? null
+                    : Backoff.pause(job.attempts(), ThreadLocalRandom.current().nextDouble());
+            store.failed(job, ex.toString(), pause);
+            if (giveUp) {
+                LOG.error("{}: GIVEN UP after {} tries, {}", name, job.attempts(), ex.getClass().getSimpleName());
+            } else {
+                LOG.warn("{}: failed, {}, again in {} s", name, ex.getClass().getSimpleName(), pause.toSeconds());
             }
         }
     }
 
+    @Scheduled(fixedRate = 20_000)
+    public void keepOurJobs() {
+        inHand.forEach(store::extend);
+    }
+
+    /** Spring calls this when the program is asked to stop: no new jobs, and half a minute to finish the old ones. */
     @PreDestroy
-    public void stop() {
+    public void stop() throws InterruptedException {
         stopping = true;
-        executor.shutdown();
-        try {
-            if (!executor.awaitTermination(30, TimeUnit.SECONDS)) {
-                executor.shutdownNow();
-            }
-        } catch (InterruptedException ex) {
-            executor.shutdownNow();
-            Thread.currentThread().interrupt();
+        threads.shutdown();
+        LOG.info("stopping, {} jobs in hand", inHand.size());
+        if (!threads.awaitTermination(30, TimeUnit.SECONDS)) {
+            LOG.warn("not finished in time: {}", inHand);
         }
-        heartbeats.shutdownNow();
     }
 }
 ```
 
-Concurrency is chosen per kind: emails and webhooks mostly *wait* on the network, so 5–10 at once is useful; photos are CPU work, one at a time is right on a small server. Two photo jobs at once just take twice as long each. The heartbeat is what makes a long photo job safe: without it, a job running past its 60-second lease would look dead and be claimed again mid-thumbnail; with it, the lease keeps moving while the work honestly continues. The heartbeat tasks die with the process, and the lease they were renewing simply expires — which is the recovery story anyway.
-
-Things to notice:
-
-1. **Shutdown is polite by construction.** `@PreDestroy stop()` runs when the Spring context closes: the poll claims nothing new (`stopping` first), `executor.shutdown()` plus a 30-second await drains in-flight jobs, and only then does the process let go of the pool behind the `JdbcTemplate`. A deploy's SIGTERM mid-photo lets that one finish instead of stranding it — and even if it didn't, the lease would expire and another worker would redo it. (Exactly when Boot closes the context on SIGTERM, and whether the drain finishes inside the platform's grace period, heads this batch's live-check list; part 2 teaches the rest of the shutdown story.)
-2. **Processors raise, the loop decides.** A processor that raises is a job failure: `runOne` records it, backs off (20 s, 40 s, 80 s, 160 s, capped at 300), and gives up after five attempts with a log line a person can find. A processor that *returns* an outcome string (like `deliverWebhook`'s `"retry-scheduled"`) is a job that handled its own failure — the delivery row owns that retry state, deliberately, from Payments and Webhooks 3.
-3. **The web app's sender loop from Payments and Webhooks 3 retires.** Webhook sending now happens only through `deliver_webhook` jobs in this worker; delete `WebhookSender.tick()` and its `@Scheduled` import (the `send` method and `runOnce`'s bookkeeping survive inside the processor above, with `send` unchanged). One queue, one worker shape, three job kinds — that was the point of this lesson. The wakeup enqueue joins the ready branch alongside the delivery row, so `OrdersService` gains the `Jobs` door by constructor injection:
-
-```java
-        if ("ready".equals(status)) {
-            UUID deliveryId = deliveries.enqueue("okada-riders", deliveryUrl, "order.ready", Map.of(
-                    "orderId", updated.id(),
-                    "readyAt", OffsetDateTime.now(clock).toString(),
-                    "quantity", updated.quantity(),
-                    "dishId", updated.dishId()));
-            jobs.deliverWebhook(deliveryId);
-        }
-```
-
-Run the two programs in two terminals (the worker needs the real database profile too — an in-memory jobs store in a worker process would be a pad only that process can read):
-
-```bash
-./mvnw spring-boot:run -Dspring-boot.run.profiles=postgres          # terminal 1: the web app
-./mvnw spring-boot:run -Dspring-boot.run.profiles=postgres,worker   # terminal 2: the worker
-```
-
-## Worked example 2: two workers, one pad, and a job that keeps failing
+## Step 6: reading the worker
 <!-- bite: 53f3d514-5af0-4f94-904e-28a210f2cf75 -->
 
-Six `send_receipt` jobs sit due. Worker A polls and claims 4 (its limit); worker B polls a breath later and claims the remaining 2 — while A is still inside its claim transaction, B's `SKIP LOCKED` subquery simply does not see A's rows. Disjoint batches, no double-send, no waiting: the batch diagram script models the count (4 + 2 = 6 claimed, 0 overlap), and the scratch run of this exact claim SQL against a real database observed the same split, 4 held by one session and 2 handed to the second.
+**Places.** A `Semaphore` is a bowl with tokens. Each kind has its own bowl: five for receipts, ten for webhooks. No token, no job. So a slow partner can fill the webhook places, and receipts still go out.
 
-Then one of A's jobs — a receipt whose mailbox keeps refusing — fails. The claim already counted it, so the delays run: attempt 1 fails → wait $10 \times 2^1$ = **20 s**; attempt 2 → **40 s**; attempt 3 → **80 s**; attempt 4 → **160 s**; attempt 5 fails → `failed`, terminal, with the last error on the row. Five runs, four waits, one visible corpse — and a fifth run's processor never touches Ada's inbox, because the loop, not the processor, owns the giving-up.
+**Only what fits.** `drainPermits` takes all free tokens, and we ask for exactly that many jobs. If we took more, they'd wait in our hand while their minute runs out, and another worker would do them a second time.
+
+**Heartbeat.** `keepOurJobs` runs every 20 seconds and gives each job in hand a new minute. So a job may take an hour, and still nobody steals it. When the worker dies, the heartbeats stop, and a minute later the job is free.
+
+**A job that kills.** Some jobs are so bad that the whole program dies. Then nobody writes "failed". But the try was counted when we took it. When it comes back too often, the worker gives up without touching it.
+
+**Stopping.** When you press Ctrl+C or put a new version live, Spring calls `stop`. The worker takes nothing new, and has half a minute to finish what it holds.
+
+**Whose job is it?** In `PgJobsStore` there's a text called `OURS`: `status = 'running' AND attempts = :attempts`.
+
+Imagine worker A takes a job, as try number 1. Then A's computer hangs for two minutes. The lease runs out, and worker B takes the job as try number 2. Now A wakes up and says "done!" But B is still in the middle of it.
+
+With `OURS`, A's message changes nothing, because the row says 2 and A says 1. Only the worker with the latest number may speak about a job.
 
 ## Seeing the two programs
 <!-- bite: f93ec66c-ce86-490e-b0a6-500c4521ed68 -->
 
-How the web app, the queue table and the worker fit together.
+![Two programs share one PostgreSQL. The app answers customers and writes jobs. The worker takes jobs that are due, does them, and marks them done. It renews its lease every 20 seconds. If it dies, the lease runs out after a minute and another worker takes the job.](../../../images/sb7-two-programs.svg)
 
-![Two programs and one Postgres queue: the web app answers fast and writes jobs rows, the worker profile claims due jobs with SKIP LOCKED under per-kind limits and a heartbeat lease, reads fresh data by id, and retries a failed job after 20, 40, 80 and 160 seconds before failing it for good at five attempts.](../../../images/sb7-two-programs.svg)
+## Step 7: the tests
+<!-- bite: 70175f8e-19d4-4121-bbbd-e7eee764d0ce -->
 
-## Step 6: photo processing, the CPU job
-<!-- bite: c3ed8ce1-aa5a-4dab-97be-3aa025c4d894 -->
-
-The third processor earns the separate worker: `processPhoto` makes a thumbnail with the JDK's `ImageIO` — no new dependency (`java.desktop` ships with the JDK this subject already pins), drawn down to at most 512 × 512:
+`shared/FakeClock.java` in the test folder, a clock that we move ourselves:
 
 ```java
-    public String processPhoto(Job job) throws Exception {
-        JsonNode payload = objectMapper.readTree(job.payloadJson());
-        long dishId = payload.get("dish_id").asLong();
-        String fileName = payload.get("file_name").asText();
+package com.mamaput.mamaput.shared;
 
-        java.awt.image.BufferedImage image = javax.imageio.ImageIO.read(photosFolder.resolve(fileName).toFile());
-        if (image == null) {
-            throw new IllegalStateException("unreadable photo: " + fileName);
-        }
-        double scale = Math.min(1.0, 512.0 / Math.max(image.getWidth(), image.getHeight()));
-        int width = Math.max(1, (int) Math.round(image.getWidth() * scale));
-        int height = Math.max(1, (int) Math.round(image.getHeight() * scale));
-        java.awt.image.BufferedImage thumb =
-                new java.awt.image.BufferedImage(width, height, java.awt.image.BufferedImage.TYPE_INT_RGB);
-        java.awt.Graphics2D graphics = thumb.createGraphics();
-        graphics.drawImage(image, 0, 0, width, height, null);
-        graphics.dispose();
+import java.time.Clock;
+import java.time.Duration;
+import java.time.Instant;
+import java.time.ZoneId;
+import java.time.ZoneOffset;
 
-        int dot = fileName.lastIndexOf('.');
-        String thumbName = (dot > 0 ? fileName.substring(0, dot) : fileName) + "-thumb.png";
-        javax.imageio.ImageIO.write(thumb, "png", photosFolder.resolve(thumbName).toFile());
-        menu.setThumbnail(dishId, thumbName);
-        return "done";
+/** A clock that stands still until a test moves it. */
+public class FakeClock extends Clock {
+
+    private Instant now = Instant.parse("2026-01-01T12:00:00Z");
+
+    public void forward(Duration time) {
+        now = now.plus(time);
     }
+
+    @Override
+    public Instant instant() {
+        return now;
+    }
+
+    @Override
+    public ZoneId getZone() {
+        return ZoneOffset.UTC;
+    }
+
+    @Override
+    public Clock withZone(ZoneId zone) {
+        return this;
+    }
+}
 ```
 
-The upload route from Security 2 enqueues it after saving (its dedupe key is `photo-<file_name>`, hyper-specific per upload, so a replayed enqueue can never collide with a different photo) — `MenuService.setPhoto` gains the `Jobs` door by constructor injection and enqueues after the store write, the menu service's existing policy-and-size checks unchanged:
+The worker with the store in memory, `jobs/WorkerTest.java`:
 
 ```java
-        String fileName = photoStorage.save(data);
-        Dish saved = menuRepository.setPhoto(dishId, fileName)
-                .orElseThrow(() -> new DishNotFoundException(dishId));
-        jobs.processPhoto(dishId, fileName);
-        return saved;
+package com.mamaput.mamaput.jobs;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.mamaput.mamaput.shared.FakeClock;
+import java.time.Duration;
+import java.util.List;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Consumer;
+import org.junit.jupiter.api.Test;
+
+class WorkerTest {
+
+    private static final JobKind KIND = JobKind.SEND_RECEIPT;   // five at once, five tries
+
+    private final FakeClock clock = new FakeClock();
+    private final InMemoryJobsStore store = new InMemoryJobsStore(clock);
+
+    private static JobHandler handler(Consumer<String> work) {
+        return new JobHandler() {
+            @Override
+            public JobKind kind() {
+                return KIND;
+            }
+
+            @Override
+            public void run(String about) {
+                work.accept(about);
+            }
+        };
+    }
+
+    @Test
+    void aJobThatNeverWorksIsTriedFiveTimes() {
+        AtomicInteger tries = new AtomicInteger();
+        JobHandler broken = handler(about -> {
+            tries.incrementAndGet();
+            throw new IllegalStateException("no mail today");
+        });
+        Worker worker = new Worker(store, List.of(broken));
+        store.add(KIND, "17", Duration.ZERO);
+        for (int hour = 0; hour < 10; hour++) {
+            store.claim(KIND, 1).forEach(job -> worker.run(broken, job));
+            assertTrue(store.claim(KIND, 1).isEmpty());   // it has to wait first
+            clock.forward(Duration.ofHours(1));
+        }
+        assertEquals(5, tries.get());
+        assertEquals("failed", store.statusOf(1));
+    }
+
+    @Test
+    void aJobThatKillsTheWorkerIsGivenUpToo() {
+        store.add(KIND, "17", Duration.ZERO);
+        for (int i = 0; i < 5; i++) {
+            assertEquals(1, store.claim(KIND, 1).size());   // and then the computer goes dark
+            clock.forward(JobsStore.LEASE);
+        }
+        JobHandler never = handler(about -> {
+            throw new AssertionError("it must not run a sixth time");
+        });
+        store.claim(KIND, 1).forEach(job -> new Worker(store, List.of(never)).run(never, job));
+        assertEquals("failed", store.statusOf(1));
+    }
+
+    @Test
+    void takesOnlyWhatItCanDoNowAndFinishesItBeforeStopping() throws Exception {
+        CountDownLatch started = new CountDownLatch(5);
+        CountDownLatch goOn = new CountDownLatch(1);
+        Worker worker = new Worker(store, List.of(handler(about -> {
+            started.countDown();
+            try {
+                goOn.await();
+            } catch (InterruptedException ex) {
+                throw new IllegalStateException(ex);
+            }
+        })));
+        for (int i = 0; i < 8; i++) {
+            store.add(KIND, "payment " + i, Duration.ZERO);
+        }
+        worker.takeJobs();
+        worker.takeJobs();   // all five places are full
+        started.await();
+        assertEquals(3, store.claim(KIND, 100).size());   // the others are free for another worker
+        Thread stopping = Thread.ofVirtual().start(() -> {
+            try {
+                worker.stop();
+            } catch (InterruptedException ex) {
+                Thread.currentThread().interrupt();
+            }
+        });
+        goOn.countDown();
+        stopping.join();
+        for (int id = 1; id <= 5; id++) {
+            assertEquals("done", store.statusOf(id));
+        }
+    }
+}
 ```
 
-Until the job runs, the dish shows the original — the processor is an improvement, not a gate, which is exactly the "needs it now? No" test from Step 1. (`Dish` gains the nullable `thumbnail` as its last component in this same change, both mappers reading the V014 column; the menu views do not grow a thumbnail field in this lesson — presenting it is a viewer's question for later, and the column is the worker's stamp.)
+The queue on the real database, `jobs/JobsStoreTest.java`:
+
+```java
+package com.mamaput.mamaput.jobs;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import java.time.Duration;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.stream.Stream;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.context.ActiveProfiles;
+
+@SpringBootTest
+@ActiveProfiles("postgres")
+class JobsStoreTest {
+
+    private static final JobKind KIND = JobKind.SEND_RECEIPT;
+
+    @Autowired
+    JobsStore store;
+
+    @Autowired
+    JdbcTemplate jdbc;
+
+    @BeforeEach
+    void emptyQueue() {
+        jdbc.update("DELETE FROM jobs");
+    }
+
+    private Job claimOne() {
+        List<Job> jobs = store.claim(KIND, 1);
+        assertEquals(1, jobs.size());
+        return jobs.get(0);
+    }
+
+    private String status() {
+        return jdbc.queryForObject("SELECT status FROM jobs", String.class);
+    }
+
+    @Test
+    void theSameJobIsWrittenDownOnce() {
+        assertTrue(store.add(KIND, "17", Duration.ZERO));
+        assertFalse(store.add(KIND, "17", Duration.ZERO));
+        store.done(claimOne());
+        assertFalse(store.add(KIND, "17", Duration.ZERO));   // not even after it's done
+        assertTrue(store.claim(KIND, 1).isEmpty());
+    }
+
+    @Test
+    void aSlowWorkerCannotSpoilTheJobOfTheNextOne() {
+        store.add(KIND, "17", Duration.ZERO);
+        Job slow = claimOne();
+        assertTrue(store.claim(KIND, 1).isEmpty());
+        jdbc.update("UPDATE jobs SET run_at = now()");   // its minute is over
+        Job next = claimOne();
+        assertEquals(2, next.attempts());
+        store.done(slow);
+        store.failed(slow, "too late", null);
+        assertEquals("running", status());
+        store.done(next);
+        assertEquals("done", status());
+    }
+
+    @Test
+    void aBusyWorkerKeepsItsJob() {
+        store.add(KIND, "17", Duration.ZERO);
+        Job job = claimOne();
+        jdbc.update("UPDATE jobs SET run_at = now()");
+        store.extend(job);
+        assertTrue(store.claim(KIND, 1).isEmpty());
+    }
+
+    @Test
+    void fourWorkersNeverTakeTheSameJob() throws Exception {
+        for (int i = 0; i < 100; i++) {
+            store.add(KIND, "payment " + i, Duration.ZERO);
+        }
+        List<Future<List<Long>>> workers = new ArrayList<>();
+        try (var threads = Executors.newFixedThreadPool(4)) {
+            for (int i = 0; i < 4; i++) {
+                workers.add(threads.submit(() -> Stream.generate(() -> store.claim(KIND, 3))
+                        .takeWhile(jobs -> !jobs.isEmpty()).flatMap(List::stream).map(Job::id).toList()));
+            }
+        }
+        List<Long> taken = new ArrayList<>();
+        for (Future<List<Long>> worker : workers) {
+            taken.addAll(worker.get());
+        }
+        assertEquals(100, taken.size());
+        assertEquals(100, taken.stream().distinct().count());
+    }
+}
+```
+
+Payment and receipt together, `payments/ReceiptTest.java`:
+
+```java
+package com.mamaput.mamaput.payments;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.anyString;
+import static org.mockito.ArgumentMatchers.contains;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.times;
+import static org.mockito.Mockito.verify;
+
+import com.mamaput.mamaput.TestUsers;
+import com.mamaput.mamaput.auth.AuthUser;
+import com.mamaput.mamaput.auth.Role;
+import com.mamaput.mamaput.jobs.JobsStore;
+import com.mamaput.mamaput.orders.Order;
+import com.mamaput.mamaput.orders.OrdersService;
+import com.mamaput.mamaput.orders.PlaceOrder;
+import com.mamaput.mamaput.shared.Mailer;
+import java.util.UUID;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
+import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
+
+@SpringBootTest
+@ActiveProfiles("postgres")
+class ReceiptTest {
+
+    private static final SeenPayment PAID = new SeenPayment("success", 200_000, "NGN");
+
+    @Autowired
+    PaymentsService service;
+
+    @Autowired
+    PaymentsRepository payments;
+
+    @Autowired
+    OrdersService orders;
+
+    @Autowired
+    ReceiptJob receiptJob;
+
+    @Autowired
+    TestUsers testUsers;
+
+    @Autowired
+    JdbcTemplate jdbc;
+
+    @MockitoBean
+    Mailer mailer;
+
+    @MockitoSpyBean
+    JobsStore jobs;
+
+    AuthUser ada;
+    long dishId;
+    Order order;
+    Payment payment;
+
+    @BeforeEach
+    void adaStartsToPay() {
+        ada = testUsers.add(Role.CUSTOMER);
+        dishId = jdbc.queryForObject("INSERT INTO dishes (name, price_naira, portions_left) "
+                + "VALUES ('Receipt test rice', 1000, 10) RETURNING id", Long.class);
+        order = orders.place(ada, new PlaceOrder(dishId, 2), UUID.randomUUID().toString());
+        payment = payments.create(order.id(), "mp-" + UUID.randomUUID(), 200_000);
+    }
+
+    @AfterEach
+    void cleanUp() {
+        jdbc.update("DELETE FROM payments WHERE order_id = ?", order.id());
+        jdbc.update("DELETE FROM orders WHERE dish_id = ?", dishId);
+        jdbc.update("DELETE FROM dishes WHERE id = ?", dishId);
+        jdbc.update("DELETE FROM users WHERE email LIKE '%@test.example'");
+    }
+
+    private int receiptJobs() {
+        return jdbc.queryForObject("SELECT count(*) FROM jobs WHERE kind = 'send-receipt' AND about = ?",
+                Integer.class, String.valueOf(payment.id()));
+    }
+
+    @Test
+    void threeWebhooksMakeOneReceipt() {
+        for (int i = 0; i < 3; i++) {
+            service.settle(payment.reference(), PAID);
+        }
+        assertEquals(1, receiptJobs());
+        receiptJob.run(String.valueOf(payment.id()));
+        receiptJob.run(String.valueOf(payment.id()));
+        verify(mailer, times(1)).send(anyString(), anyString(), contains("₦2,000"));
+    }
+
+    @Test
+    void paidAndReceiptComeTogetherOrNotAtAll() {
+        doThrow(new IllegalStateException("crash")).when(jobs).add(any(), any(), any());
+        assertThrows(IllegalStateException.class, () -> service.settle(payment.reference(), PAID));
+        assertNull(orders.get(ada, order.id()).paidAt());
+        assertEquals("started", payments.findById(payment.id()).orElseThrow().status());
+    }
+
+    @Test
+    void noMailMeansNotSent() {
+        service.settle(payment.reference(), PAID);
+        doThrow(new IllegalStateException("mail is down")).when(mailer).send(any(), any(), any());
+        assertThrows(IllegalStateException.class, () -> receiptJob.run(String.valueOf(payment.id())));
+        assertEquals(false, payments.findById(payment.id()).orElseThrow().receiptSent());
+    }
+}
+```
+
+And the webhook handler, `webhooks/WebhookJobTest.java`:
+
+```java
+package com.mamaput.mamaput.webhooks;
+
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.springframework.test.web.client.match.MockRestRequestMatchers.content;
+import static org.springframework.test.web.client.match.MockRestRequestMatchers.header;
+import static org.springframework.test.web.client.match.MockRestRequestMatchers.requestTo;
+import static org.springframework.test.web.client.response.MockRestResponseCreators.withStatus;
+
+import com.mamaput.mamaput.shared.FakeClock;
+import com.mamaput.mamaput.shared.Signatures;
+import java.nio.charset.StandardCharsets;
+import java.util.UUID;
+import org.junit.jupiter.api.Test;
+import org.springframework.http.HttpStatus;
+import org.springframework.test.web.client.MockRestServiceServer;
+import org.springframework.web.client.RestClient;
+
+class WebhookJobTest {
+
+    private static final String URL = "https://okada.test/hooks";
+    private static final String BODY = "{\"event\":\"order.ready\"}";
+
+    private final FakeClock clock = new FakeClock();
+    private final InMemoryWebhookDeliveries deliveries = new InMemoryWebhookDeliveries();
+    private final RestClient.Builder builder = RestClient.builder();
+    private final MockRestServiceServer okada = MockRestServiceServer.bindTo(builder).build();
+    private final WebhookJob job = new WebhookJob(deliveries, builder.build(), clock, "a-test-secret");
+
+    /** What Okada must see now: the same body, signed with this moment. */
+    private void expectOneTry(HttpStatus answer) {
+        okada.reset();
+        long now = clock.instant().getEpochSecond();
+        String seal = Signatures.sign("HmacSHA256", "a-test-secret", (now + "." + BODY).getBytes(StandardCharsets.UTF_8));
+        okada.expect(requestTo(URL)).andExpect(content().string(BODY))
+                .andExpect(header("MamaPut-Signature", "t=" + now + ",v1=" + seal))
+                .andRespond(withStatus(answer));
+    }
+
+    @Test
+    void onlyAThankYouCounts() {
+        UUID id = UUID.randomUUID();
+        deliveries.add(id, URL, BODY);
+        for (HttpStatus answer : new HttpStatus[]{HttpStatus.INTERNAL_SERVER_ERROR, HttpStatus.FOUND}) {
+            expectOneTry(answer);
+            assertThrows(RuntimeException.class, () -> job.run(id.toString()));
+            assertFalse(deliveries.findById(id).orElseThrow().delivered());
+        }
+        expectOneTry(HttpStatus.OK);
+        job.run(id.toString());
+        job.run(id.toString());   // a job may run twice, but only one request was allowed
+        okada.verify();
+        assertTrue(deliveries.findById(id).orElseThrow().delivered());
+    }
+}
+```
+
+`OrderReadyWebhookTest` loses `fourSendersNeverTakeTheSameOne`, because `JobsStoreTest` does that now. Its other test counts the jobs too:
+
+```java
+        assertEquals(1, jdbc.queryForObject("SELECT count(*) FROM jobs JOIN webhook_deliveries d ON d.id::text = about "
+                + "WHERE kind = 'send-webhook'", Integer.class));
+```
+
+Take `webhook-pause` out of the test settings. There are still 42 routes.
+
+## Trying it
+<!-- bite: 9dbac7a7-23f0-43c1-937e-7cac8ced6fc0 -->
+
+Start the fakes and the app as before. Then the worker, in one more terminal, with the same secrets:
+
+```bash
+./mvnw spring-boot:run -Dspring-boot.run.profiles=postgres,worker
+```
+
+Pay for an order. The worker's terminal shows:
+
+```text
+EMAIL to ada@example.com | Your receipt for order 1 | Thank you, Ada! We got ₦3,000.
+… INFO … com.mamaput.mamaput.jobs.Worker : send-receipt 1: done
+```
+
+What we tried:
+
+| What we did | What happened |
+|---|---|
+| four payments and one webhook, with no worker | five jobs, all `waiting` |
+| then started the worker | all five `done`, each on its first try |
+| asked it to stop while Okada took 4 seconds to answer | `stopping, 1 jobs in hand`, then `done`. It took 3.5 seconds |
+| killed it with `kill -9` in the middle of a webhook | the job said `running` |
+| then started another worker | after 63 seconds it did the job, as try 2. Okada said `I know … already` |
+
+Look at the last line. The first worker had sent the webhook, but couldn't write it down. So it went out twice, and the `id` saved us from a second motorbike. That's "at least once" in real life.
 
 ## The Java in this lesson
 <!-- bite: 6e096329-1987-49d7-a0c4-ffb8ac90d63b -->
 
-1. **`ON CONFLICT (dedupe_key) WHERE dedupe_key IS NOT NULL DO NOTHING`**: The partial unique index must be named in the conflict target with its predicate, or Postgres cannot infer it. Keyless jobs (the delivery retry wakeups) never conflict — many `NULL`s are allowed by the index.
-2. **`kind IN (:kinds)` with a `List` parameter**: `NamedParameterJdbcTemplate` expands a collection-valued named parameter into the `IN` list, so one claim query serves every kind the worker handles.
-3. **`@Profile("worker")` on the loop component**: The same jar runs as web app or as worker by profile, and the loser program's components simply do not exist in the other's context — Spring's composition-root swap doing the second-program job.
-4. **`Semaphore` per kind**: Caps each kind's concurrency without a queue per kind. A claimed photo job waits for the photo semaphore inside its thread; the claim is already held, heartbeat running, so waiting is safe.
-5. **`scheduleAtFixedRate` heartbeat, cancelled in `finally`**: The lease renews only while the job honestly runs; a cancelled heartbeat on a finished job is the difference between "keepalive" and "zombie renewal".
-6. **`@PreDestroy` drain**: Context close runs `stop()`: no new claims, in-flight jobs awaited up to 30 seconds, then forced. The lease remains the backstop for a SIGKILL, exactly as the siblings' signal-drain shape taught.
+1. **`Semaphore`**: Counts free places. `release()` puts one back.
+2. **`volatile`**: One thread changes `stopping`, and all the others see it at once.
+3. **`Executors.newVirtualThreadPerTaskExecutor()`**: Every job gets its own light thread.
+4. **`@Profile("worker")`**: This class only exists if the program was started with that profile.
+5. **`List<JobHandler>` in a constructor**: Spring gives us every handler there is. A new kind of job needs no change in `Worker`.
+6. **An `enum` with values**: Each `JobKind` carries its name for the database and its two limits.
 
 ## Your project so far
 <!-- bite: b4f5fb05-0a38-4461-b36d-c2e6eaa45cba -->
 
 ```text
-mama-put/
-├── src/main/resources/db/migration/
-│   └── V014__jobs.sql                    ← NEW: jobs; payments.receipt_sent_at; dishes.thumbnail
-├── src/main/java/com/mamaput/mamaput/
-│   ├── shared/
-│   │   └── Mailer.java                   ← NEW: one-method mail door (+ console dev impl)
-│   ├── menu/
-│   │   ├── Dish.java                     ← + nullable thumbnail (last component)
-│   │   └── MenuService.java              ← setPhoto also enqueues process_photo
-│   ├── orders/
-│   │   └── OrdersService.java            ← ready also enqueues the deliver_webhook wakeup
-│   ├── payments/
-│   │   ├── ReceiptDetails.java           ← NEW: join row for the receipt mail
-│   │   ├── PaymentsRepository.java       ← + receiptDetails, markReceiptSent
-│   │   └── PgPaymentsRepository.java     ← markSucceeded enqueues send_receipt in its tx
-│   ├── webhooks/
-│   │   └── WebhookSender.java            ← tick() retired; send() now called by the processor
-│   └── jobs/
-│       ├── Job.java                      ← NEW: id, kind, payload json, attempts
-│       ├── JobsStore.java                ← NEW: enqueue/claim/complete/fail/heartbeat/counts
-│       ├── PgJobsStore.java              ← NEW @Profile("postgres"): SKIP LOCKED claims
-│       ├── InMemoryJobsStore.java        ← NEW @Profile("!postgres"): synchronized twin
-│       ├── Jobs.java · PgJobs.java       ← NEW: the one door (sendReceipt/deliver/processPhoto)
-│       ├── Processors.java               ← NEW: sendReceipt, deliverWebhook, processPhoto
-│       └── WorkerLoop.java               ← NEW @Profile("worker"): poll, caps, heartbeat, drain
+mama-put/src/
+├── main/
+│   ├── java/com/mamaput/mamaput/
+│   │   ├── jobs/                             ← NEW
+│   │   │   ├── JobKind.java · Job.java · JobHandler.java
+│   │   │   ├── JobsStore.java · PgJobsStore.java · InMemoryJobsStore.java
+│   │   │   └── Worker.java · WorkerConfig.java
+│   │   ├── payments/ReceiptJob.java          ← NEW
+│   │   ├── webhooks/WebhookJob.java          ← instead of WebhookSender
+│   │   └── shared/Mailer.java · ConsoleMailer.java   ← NEW
+│   └── resources/
+│       ├── application-worker.properties     ← NEW
+│       └── db/migration/V014__jobs.sql       ← NEW
+└── test/java/com/mamaput/mamaput/
+    ├── jobs/WorkerTest.java · JobsStoreTest.java     ← NEW
+    ├── payments/ReceiptTest.java · webhooks/WebhookJobTest.java   ← NEW
+    └── shared/FakeClock.java                 ← NEW
 ```
-
-Only the new and changed files are shown. No new route this lesson, so the pin stays at 42.
 
 ## Common pitfalls
 <!-- bite: bc8fbd18-a1e5-410a-be72-cf14cb243038 -->
 
-1. **Stuffing objects into payloads.** Carry ids and read fresh data in the processor; a queued email address is stale data and a privacy leak in one.
-2. **Forgetting the dedupe key.** "Enqueue again" must be harmless, because crashes and sweeps make it happen. Name the work. (The one deliberate exception is a retry wakeup whose row owns the state — and even there, the null key is a decision, stated in Step 4, not an oversight.)
-3. **Doing the enqueue in a second transaction.** The receipt job's whole value is sharing `markSucceeded`'s transaction; enqueued afterwards, the crash gap is back.
-4. **One global concurrency number.** Ten email jobs and ten photo jobs are different loads. Cap per kind.
-5. **Long leases instead of heartbeats — or neither.** A fixed lease alone makes long honest jobs look dead; no lease at all strands a killed worker's jobs forever. Lease plus heartbeat is the pair.
-6. **Two retry owners.** If the job layer and the delivery row both count attempts for one webhook, give-up becomes whichever counter shouts first. The row owns it; the job returns an outcome.
+1. **Writing the job down after the transaction.** One crash in between, and it never existed.
+2. **Putting the whole order into the job.** By the time it runs, it's old.
+3. **Thinking that every job runs once.** Ask of each handler: what if it runs twice?
+4. **Taking more jobs than you can do.** They get old in your hand.
+5. **Forgetting to start the worker.** Everything looks fine, and no email ever goes out. In part 2 we'll make that visible.
+6. **Starting the worker without the `postgres` profile.** Then it has a queue of its own in memory, and that one is always empty.
 
 ## Check your understanding
 <!-- bite: ec433ba5-f062-4122-b3f7-6480c5fe832c -->
@@ -764,99 +1348,95 @@ Only the new and changed files are shown. No new route this lesson, so the pin s
 Try each one before you open the answer.
 
 1. <!-- q: open id="49538fb3" -->
-   The receipt job is enqueued inside `markSucceeded`'s transaction, but the webhook wakeup job is enqueued after the delivery row, in its own query. Why the difference, and what covers the second one's gap?
+   Why do we write the receipt job down inside the same transaction that marks the order as paid?
 
    <details><summary>Answer</summary>
 
-   The receipt job describes the very payment being committed, so sharing the transaction removes its crash gap entirely. The wakeup describes a delivery row from a different write; a crash between them still loses the wakeup, and the sweeper in the next lesson — checking Postgres truth every 10 minutes — re-queues it under the same dedupe key.
+   So there's never one without the other. If the app crashes, either both are saved, or neither is, and then Paystack's next webhook does both.
 
    </details>
 
 2. <!-- q: mcq id="ecf655f2" -->
-   A worker sends Ada's receipt email, then is killed before marking the job done. What happens?
+   A worker sends Ada's receipt and is killed before it can mark that. What happens?
 
-   - [x] The lease expires, another worker re-runs the job, and Ada may get a second receipt — chosen deliberately over losing the first
-   - [ ] The email is guaranteed exactly-once
-   - [ ] The job is lost forever
-   - [ ] Postgres rolls the email back
+   - [x] Another worker does the job again, and Ada may get two receipts
+   - [ ] Nothing, every job runs exactly once
+   - [ ] The receipt is lost
+   - [ ] PostgreSQL takes the email back
 
    <details><summary>Answer</summary>
 
-   Email cannot commit atomically with Postgres, so at-least-once is the ceiling. Send-then-mark chooses a possible duplicate receipt over a possible missing one; the `receiptSentAt` check stops every repeat that isn't a crash.
+   An email can't be taken back, and the database can't know that it went out. We chose two over none.
 
    </details>
 
-3. <!-- q: exact id="1329a9f3" answer="80" -->
-   A job fails on its third run, so its row now reads attempts = 3. The worker retries with $\min(10 \times 2^{attempts}, 300)$ seconds. How many seconds until the retry?
+3. <!-- q: exact id="1329a9f3" answer="60" -->
+   A worker is killed right after it took a job. How many seconds does it take at most until another worker may take it?
 
    <details><summary>Answer</summary>
 
-   80 seconds: $10 \times 2^3 = 80$. The sequence by runs-so-far is 20, 40, 80, 160, then the 300 cap — and the fifth failure is terminal instead of retried.
+   60. The lease is one minute, and a dead worker can't renew it.
 
    </details>
 
 4. <!-- q: open id="d7bf672f" -->
-   Why heartbeat a lease instead of just making leases long enough for the longest job?
+   Why do we use a heartbeat, instead of simply giving each job a lease of one hour?
 
    <details><summary>Answer</summary>
 
-   A long fixed lease delays recovery from a genuinely dead worker by that whole window, and the longest job keeps growing. A heartbeat separates the two cases: alive workers keep renewing, dead ones stop, and their jobs become claimable within one ordinary lease.
+   With one hour, the jobs of a dead worker would wait for up to an hour. With the heartbeat, a living worker keeps its job as long as it likes, and a dead one loses it after a minute.
 
    </details>
 
 5. <!-- q: mcq id="a003cf2a" -->
-   Why is the worker a separate program (the `worker` profile in its own terminal) rather than a thread in the web app?
+   Why is the worker its own program, and not a part of the app that serves customers?
 
-   - [x] It has its own composition root and lifetime: CPU work never delays a request, it scales independently of the web copies, and a crashing photo job cannot take the website down
-   - [ ] Spring forbids background threads in web apps
-   - [ ] Profiles are required for `@Scheduled` methods
-   - [ ] Threads cannot use the connection pool
+   - [x] Heavy or broken jobs can't slow down or stop the shop, and we can start more workers when we need them
+   - [ ] Spring doesn't allow threads in a web app
+   - [ ] `@Scheduled` only works in a second program
+   - [ ] Two programs can't share a database
 
    <details><summary>Answer</summary>
 
-   The web app must answer fast and the worker must finish jobs; coupled, a photo job delays customers and a deploy restarts both. Separate processes scale and die independently, and the profile is this subject's honest spelling of "second program, same jar".
+   If a job eats all the memory, only the worker dies. Customers can still order.
 
    </details>
 
-6. <!-- q: mcq id="befb57c2" -->
-   The deliveries processor returns `"retry-scheduled"` instead of raising when Okada Riders is down. Why doesn't the worker's own retry also fire?
-
-   - [x] Two retry owners would compete: the delivery row's backoff (Payments and Webhooks 3) and the job row's attempts; returning an outcome marks the job done and leaves exactly one retry state — the delivery's
-   - [ ] The worker ignores all exceptions from processors
-   - [ ] The delivery row is deleted on failure
-   - [ ] Backoff only applies to jobs, never deliveries
+6. <!-- q: open id="befb57c2" -->
+   Worker A hangs for two minutes in the middle of a job. Worker B takes the job over. Then A wakes up and calls `done(job)`. What happens in the database?
 
    <details><summary>Answer</summary>
 
-   Returning an outcome is the processor handling its own failure deliberately: it records the delivery's backoff and enqueues a delayed wakeup. The worker's retry machinery stays for jobs whose row is the state — receipts and photos.
+   Nothing. A's job says try 1, and the row says try 2, so the `UPDATE` finds no row. Only B can finish it.
 
    </details>
 
 ## Practice
 <!-- bite: b0c85442-28d0-4930-9714-a52c7ccf2d4e -->
 
-1. Enqueue `send_receipt` for a settled payment by hand, watch the worker terminal claim it, print the console mail, and mark `receipt_sent_at`. Run the processor again directly: it returns `"skipped"`.
-2. Break the mailer (raise in `send`), run the worker, and watch the job retry at 20, 40 seconds… then fix the mailer and watch it complete. Use a scratch claim with `attempts` set high to see the give-up at five.
+1. Pay for two orders without a worker, and look into the table `jobs`. Then start a worker, and look again.
+2. Put Okada on `slow`, mark an order as `ready`, and kill the worker with `kill -9` while it waits. Start a new one, and take the time until the job is done.
+3. Add a kind of job that greets every new customer by email. Where do you write it down, so that nobody is forgotten? What happens if it runs twice?
 
-**Done when** a paid payment's receipt job exists in the same commit as `paid_at`, the worker sends and marks it exactly once across two runs, a failing job retries with growing gaps and gives up loudly at five attempts, and the web app's sender tick is gone.
+**Done when** jobs wait patiently without a worker, a killed worker's job is done by the next one, and every new customer gets a greeting.
 
 ## Before moving on
 <!-- bite: 2bf8f816-bd7b-4897-be18-38307a649028 -->
 
-Jobs are written down in Postgres, claimed with leases and heartbeats, deduped by name, and run by a second program that stops politely. The receipt rides inside the payment transaction.
+One table and one worker now do all the slow work, and a new kind of job is one small class.
 
-What remains: work that should happen later or on a timetable, the enqueues a crash can still lose between two writes, watching the queues before they surprise you, and testing processors without a worker at all.
+So far every job starts because somebody did something. But who asks about payments whose webhook got lost? Nobody taps a button for that.
 
-**Next:** [[backend/frameworks/spring-boot/05-what-real-products-need/042-background-jobs-2|Background Jobs and Queues 2: Using Jobs Safely]]. Delayed jobs, a planner tick, the sweeper, polite shutdown in depth, queue counts, and processor tests.
+**Next:** [[backend/frameworks/spring-boot/05-what-real-products-need/042-background-jobs-2|Background Jobs and Queues 2: Using Jobs Safely]]. Jobs for later, jobs for every hour, and a page that shows what's stuck.
 
 ## Related
 <!-- bite: a505c8eb-2133-42ba-8f95-93ab51517489 -->
 
 - [[backend/frameworks/spring-boot/05-what-real-products-need/040-payments-and-webhooks-3|Previous: Payments and Webhooks 3]]
-- [[backend/frameworks/spring-boot/04-who-can-do-what/035-idempotency-2|Idempotency 2]] — dedupe keys and conditional updates, the queue's two load-bearing ideas
+- [[backend/frameworks/spring-boot/02-the-core-backend/017-transactions-and-isolation-2|Transactions and Isolation 2]]: why both are saved or neither
 
 ## About this lesson
 <!-- bite: a222f51a-f2a7-4dcb-8a67-72d70237c0e9 -->
 
-- **Not run yet:** Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/05-what-real-products-need/039-background-jobs-1|Background Jobs and Queues 1: Queues and a Worker]]. Written from that lesson in Spring idiom (the Postgres queue of the Flask and FastAPI siblings chosen aloud over an in-process `@Async` memory queue — lost on restart, the lesson's own test — and over an external broker, named as the scale-out revisit behind the same store interface; the worker as a second program spelled as a `@Profile("worker")` component claiming on a `@Scheduled` poll, decided aloud against the siblings' separate entry-point files; the receipt enqueued inside `markSucceeded`'s `TransactionTemplate`, where Spring's thread-bound transaction participation replaces the siblings' hand-passed connection; per-kind semaphores, heartbeat leases and a `@PreDestroy` drain), against the post-Payments-3 state (pin 42, unchanged), and not run as a whole. Every class printed here was compiled while writing against hand-written Spring stubs with the local Java 21, and the dedupe insert, disjoint two-session `SKIP LOCKED` claims (4 held by one session, 2 handed to the second, 0 overlap), retry delays (20, 40, 80, 160, 300 cap) and pin arithmetic were modelled in the batch diagram script and exercised on a labelled scratch `postgres:16-alpine` (`scripts/diagrams/spring_batch7.py`) — but no Maven resolution, no profile boot, no `@Scheduled`/`@PreDestroy` lifecycle behaviour, no `ImageIO` run and no HTTP answer was observed, there being no Spring jars locally and no network installs; named-collection expansion in `IN (:kinds)`, `make_interval` binding, profile activation from the command line, and SIGTERM-to-context-close timing head this batch's live-check list. Lessons pin `postgres:17`.
-- **Level:** Advanced. Lesson 41, part 1 of 3 on background jobs, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers what belongs in a job, the Postgres-queue decision argued against in-process and broker alternatives, the store and one door into it with dedupe keys and tiny id payloads, the receipt job inside the payment transaction with send-then-mark chosen aloud, the delivery row retaining retry ownership under a wakeup job, and the worker as a second program by profile with leases, heartbeats and a draining stop.
+- **Run:** 2026-12-24, on Spring Boot 4.2.1, Java 21.0.13 and PostgreSQL 18.6. All tests pass. The app and the worker ran as two programs, and every line of the table under "Trying it" comes from that. The move of old webhooks into the new table was tried with one that was waiting and one that was delivered. No real email was sent. We broke it on purpose five times (a slow worker may finish another's job, no `SKIP LOCKED`, taking too many jobs, a killer job that comes back for ever, the receipt outside the transaction), and the tests noticed each one.
+- **Level:** Advanced. Lesson 41, part 1 of 3 on background jobs, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers what belongs in a job, a queue in PostgreSQL, a worker as a second program, leases with a heartbeat, and stopping politely.

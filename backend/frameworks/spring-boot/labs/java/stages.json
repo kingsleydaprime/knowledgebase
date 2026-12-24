@@ -433,5 +433,133 @@
       "src/test/java/com/mamaput/mamaput/PermissionsTableTest.java",
       "src/test/java/com/mamaput/mamaput/orders/LastPlatesTest.java"
     ]
+  },
+  "038": {
+    "base": "037",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/orders/OrderAlreadyPaidException.java",
+      "src/main/java/com/mamaput/mamaput/payments/CheckoutStarted.java",
+      "src/main/java/com/mamaput/mamaput/payments/InMemoryPaymentsRepository.java",
+      "src/main/java/com/mamaput/mamaput/payments/Payment.java",
+      "src/main/java/com/mamaput/mamaput/payments/PaymentCompanyException.java",
+      "src/main/java/com/mamaput/mamaput/payments/PaymentProvider.java",
+      "src/main/java/com/mamaput/mamaput/payments/PaymentsController.java",
+      "src/main/java/com/mamaput/mamaput/payments/PaymentsRepository.java",
+      "src/main/java/com/mamaput/mamaput/payments/PaymentsService.java",
+      "src/main/java/com/mamaput/mamaput/payments/PaystackClient.java",
+      "src/main/java/com/mamaput/mamaput/payments/PaystackConfig.java",
+      "src/main/java/com/mamaput/mamaput/payments/PgPaymentsRepository.java",
+      "src/main/resources/db/migration/V011__payments.sql",
+      "src/test/java/com/mamaput/mamaput/payments/PaystackClientTest.java",
+      "src/test/java/com/mamaput/mamaput/payments/StartPaymentTest.java",
+      "tools/FakePaystack.java"
+    ]
+  },
+  "039": {
+    "base": "038",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/orders/OrderNotPaidException.java",
+      "src/main/java/com/mamaput/mamaput/payments/BadSignatureException.java",
+      "src/main/java/com/mamaput/mamaput/payments/BadWebhookException.java",
+      "src/main/java/com/mamaput/mamaput/payments/Outcome.java",
+      "src/main/java/com/mamaput/mamaput/payments/PaymentNotFoundException.java",
+      "src/main/java/com/mamaput/mamaput/payments/PaymentView.java",
+      "src/main/java/com/mamaput/mamaput/payments/PaystackWebhookController.java",
+      "src/main/java/com/mamaput/mamaput/payments/SeenPayment.java",
+      "src/main/java/com/mamaput/mamaput/shared/Signatures.java",
+      "src/main/resources/db/migration/V012__paid_orders_index.sql",
+      "src/test/java/com/mamaput/mamaput/payments/PaystackWebhookTest.java",
+      "src/test/java/com/mamaput/mamaput/payments/SettleTest.java"
+    ]
+  },
+  "040": {
+    "base": "039",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/shared/Backoff.java",
+      "src/main/java/com/mamaput/mamaput/shared/ClockConfig.java",
+      "src/main/java/com/mamaput/mamaput/webhooks/Delivery.java",
+      "src/main/java/com/mamaput/mamaput/webhooks/InMemoryWebhookDeliveries.java",
+      "src/main/java/com/mamaput/mamaput/webhooks/PartnerWebhooks.java",
+      "src/main/java/com/mamaput/mamaput/webhooks/PgWebhookDeliveries.java",
+      "src/main/java/com/mamaput/mamaput/webhooks/WebhookDeliveries.java",
+      "src/main/java/com/mamaput/mamaput/webhooks/WebhookSender.java",
+      "src/main/java/com/mamaput/mamaput/webhooks/WebhooksConfig.java",
+      "src/main/resources/db/migration/V013__webhook_deliveries.sql",
+      "src/test/java/com/mamaput/mamaput/shared/BackoffTest.java",
+      "src/test/java/com/mamaput/mamaput/webhooks/OrderReadyWebhookTest.java",
+      "src/test/java/com/mamaput/mamaput/webhooks/WebhookSenderTest.java",
+      "tools/FakeOkada.java"
+    ]
+  },
+  "041": {
+    "base": "040",
+    "remove": [
+      "src/main/java/com/mamaput/mamaput/webhooks/WebhookSender.java",
+      "src/test/java/com/mamaput/mamaput/webhooks/WebhookSenderTest.java"
+    ],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/jobs/InMemoryJobsStore.java",
+      "src/main/java/com/mamaput/mamaput/jobs/Job.java",
+      "src/main/java/com/mamaput/mamaput/jobs/JobHandler.java",
+      "src/main/java/com/mamaput/mamaput/jobs/JobKind.java",
+      "src/main/java/com/mamaput/mamaput/jobs/JobsStore.java",
+      "src/main/java/com/mamaput/mamaput/jobs/PgJobsStore.java",
+      "src/main/java/com/mamaput/mamaput/jobs/Worker.java",
+      "src/main/java/com/mamaput/mamaput/jobs/WorkerConfig.java",
+      "src/main/java/com/mamaput/mamaput/payments/ReceiptJob.java",
+      "src/main/java/com/mamaput/mamaput/shared/ConsoleMailer.java",
+      "src/main/java/com/mamaput/mamaput/shared/Mailer.java",
+      "src/main/java/com/mamaput/mamaput/webhooks/Delivery.java",
+      "src/main/java/com/mamaput/mamaput/webhooks/InMemoryWebhookDeliveries.java",
+      "src/main/java/com/mamaput/mamaput/webhooks/PgWebhookDeliveries.java",
+      "src/main/java/com/mamaput/mamaput/webhooks/WebhookDeliveries.java",
+      "src/main/java/com/mamaput/mamaput/webhooks/WebhookJob.java",
+      "src/main/resources/application-worker.properties",
+      "src/main/resources/db/migration/V014__jobs.sql",
+      "src/test/java/com/mamaput/mamaput/jobs/JobsStoreTest.java",
+      "src/test/java/com/mamaput/mamaput/jobs/WorkerTest.java",
+      "src/test/java/com/mamaput/mamaput/payments/ReceiptTest.java",
+      "src/test/java/com/mamaput/mamaput/webhooks/WebhookJobTest.java"
+    ]
+  },
+  "042": {
+    "base": "041",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/jobs/Planner.java",
+      "src/main/java/com/mamaput/mamaput/jobs/QueueCount.java",
+      "src/main/java/com/mamaput/mamaput/jobs/QueuesController.java",
+      "src/main/java/com/mamaput/mamaput/menu/PhotoJob.java",
+      "src/main/java/com/mamaput/mamaput/menu/PhotoShrinker.java",
+      "src/main/java/com/mamaput/mamaput/orders/ReviewJob.java",
+      "src/main/java/com/mamaput/mamaput/payments/CheckPaymentsJob.java",
+      "src/test/java/com/mamaput/mamaput/jobs/LaterJobsTest.java",
+      "src/test/java/com/mamaput/mamaput/menu/PhotoJobTest.java",
+      "src/test/java/com/mamaput/mamaput/payments/CheckPaymentsJobTest.java"
+    ]
+  },
+  "043": {
+    "base": "042",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/jobs/CatchUp.java",
+      "src/main/java/com/mamaput/mamaput/jobs/CleanUpJob.java",
+      "src/main/java/com/mamaput/mamaput/jobs/InMemoryJobsStore.java",
+      "src/main/java/com/mamaput/mamaput/jobs/Planner.java",
+      "src/main/java/com/mamaput/mamaput/jobs/Schedule.java",
+      "src/main/java/com/mamaput/mamaput/jobs/ScheduleStatus.java",
+      "src/main/java/com/mamaput/mamaput/orders/DailySummaries.java",
+      "src/main/java/com/mamaput/mamaput/orders/DailySummary.java",
+      "src/main/java/com/mamaput/mamaput/orders/DailySummaryJob.java",
+      "src/main/java/com/mamaput/mamaput/orders/DayTotal.java",
+      "src/main/java/com/mamaput/mamaput/orders/InMemoryDailySummaries.java",
+      "src/main/java/com/mamaput/mamaput/orders/PgDailySummaries.java",
+      "src/main/resources/db/migration/V015__daily_summaries.sql",
+      "src/test/java/com/mamaput/mamaput/jobs/ScheduleTest.java",
+      "src/test/java/com/mamaput/mamaput/orders/DailySummaryJobTest.java"
+    ]
   }
 }

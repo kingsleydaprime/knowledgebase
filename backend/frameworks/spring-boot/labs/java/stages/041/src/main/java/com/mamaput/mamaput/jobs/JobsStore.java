@@ -1,0 +1,23 @@
+package com.mamaput.mamaput.jobs;
+
+import java.time.Duration;
+import java.util.List;
+
+public interface JobsStore {
+
+    /** How long a worker keeps a job to itself, unless it asks for more. */
+    Duration LEASE = Duration.ofMinutes(1);
+
+    /** False if this job was written down before. Then nothing changes. */
+    boolean add(JobKind kind, String about, Duration delay);
+
+    List<Job> claim(JobKind kind, int most);
+
+    void done(Job job);
+
+    /** Tries again after pause, or never again if pause is null. */
+    void failed(Job job, String error, Duration pause);
+
+    /** "I'm still busy with it": a new minute from now. */
+    void extend(Job job);
+}

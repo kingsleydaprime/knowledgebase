@@ -1,30 +1,49 @@
-<svg role="img" width="1078pt" height="73pt"
- viewBox="0.00 0.00 1078.00 73.00" xmlns="http://www.w3.org/2000/svg">
-<title>A double-tapped Pay button: the idempotency filter scope widens to the payments route, so the same key and same bytes replay the stored 201 with one payments row and one reference, while a genuinely new tap makes a second attempt row with a new reference.</title>
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 1060.3,-55.08 1060.3,18 -18,18"/>
+<svg role="img" width="326pt" height="197pt"
+ viewBox="0.00 0.00 326.00 197.00" xmlns="http://www.w3.org/2000/svg">
+<title>Two taps on Pay. The same key: the second tap gets the saved answer again, so there is one row in payments and one reference. A new key: a second row with its own reference, which is right when the first card was refused</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 179.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-179.08 307.95,-179.08 307.95,18 -18,18"/>
 <g id="node1" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M302.1,-37.08C302.1,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 302.1,0 302.1,0 308.1,0 314.1,-6 314.1,-12 314.1,-12 314.1,-25.08 314.1,-25.08 314.1,-31.08 308.1,-37.08 302.1,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="157.05" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">first tap: claim the key and start the checkout</text>
-<text xml:space="preserve" text-anchor="middle" x="157.05" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">answer stored under 400 only, released on errors</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M102.23,-161.08C102.23,-161.08 26.63,-161.08 26.63,-161.08 20.63,-161.08 14.63,-155.08 14.63,-149.08 14.63,-149.08 14.63,-136 14.63,-136 14.63,-130 20.63,-124 26.63,-124 26.63,-124 102.23,-124 102.23,-124 108.23,-124 114.23,-130 114.23,-136 114.23,-136 114.23,-149.08 114.23,-149.08 114.23,-155.08 108.23,-161.08 102.23,-161.08"/>
+<text xml:space="preserve" text-anchor="middle" x="64.43" y="-143.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ada taps Pay</text>
+<text xml:space="preserve" text-anchor="middle" x="64.43" y="-130.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">key A</text>
 </g>
 <g id="node2" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M662.45,-37.08C662.45,-37.08 358.1,-37.08 358.1,-37.08 352.1,-37.08 346.1,-31.08 346.1,-25.08 346.1,-25.08 346.1,-12 346.1,-12 346.1,-6 352.1,0 358.1,0 358.1,0 662.45,0 662.45,0 668.45,0 674.45,-6 674.45,-12 674.45,-12 674.45,-25.08 674.45,-25.08 674.45,-31.08 668.45,-37.08 662.45,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="510.28" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">same key, same bytes: replay</text>
-<text xml:space="preserve" text-anchor="middle" x="510.28" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">same reference, same checkout link, no second row</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M276.82,-161.08C276.82,-161.08 177.97,-161.08 177.97,-161.08 171.97,-161.08 165.97,-155.08 165.97,-149.08 165.97,-149.08 165.97,-136 165.97,-136 165.97,-130 171.97,-124 177.97,-124 177.97,-124 276.82,-124 276.82,-124 282.82,-124 288.82,-130 288.82,-136 288.82,-136 288.82,-149.08 288.82,-149.08 288.82,-155.08 282.82,-161.08 276.82,-161.08"/>
+<text xml:space="preserve" text-anchor="middle" x="227.4" y="-143.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">payment 1</text>
+<text xml:space="preserve" text-anchor="middle" x="227.4" y="-130.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">its own reference</text>
 </g>
 <g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M314.66,-18.54C321.86,-18.54 329.11,-18.54 336.35,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="336,-21.34 344,-18.54 336,-15.74 336,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M114.6,-142.54C127.79,-142.54 142.32,-142.54 156.41,-142.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="156.08,-145.34 164.08,-142.54 156.08,-139.74 156.08,-145.34"/>
 </g>
 <g id="node3" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M1030.3,-37.08C1030.3,-37.08 718.45,-37.08 718.45,-37.08 712.45,-37.08 706.45,-31.08 706.45,-25.08 706.45,-25.08 706.45,-12 706.45,-12 706.45,-6 712.45,0 718.45,0 718.45,0 1030.3,0 1030.3,0 1036.3,0 1042.3,-6 1042.3,-12 1042.3,-12 1042.3,-25.08 1042.3,-25.08 1042.3,-31.08 1036.3,-37.08 1030.3,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="874.38" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">new tap, new key: a second attempt</text>
-<text xml:space="preserve" text-anchor="middle" x="874.38" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">new reference, the first attempt simply expires unpaid</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M101.85,-99.08C101.85,-99.08 27,-99.08 27,-99.08 21,-99.08 15,-93.08 15,-87.08 15,-87.08 15,-74 15,-74 15,-68 21,-62 27,-62 27,-62 101.85,-62 101.85,-62 107.85,-62 113.85,-68 113.85,-74 113.85,-74 113.85,-87.08 113.85,-87.08 113.85,-93.08 107.85,-99.08 101.85,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="64.43" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a second tap</text>
+<text xml:space="preserve" text-anchor="middle" x="64.43" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">key A again</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M277.95,-99.08C277.95,-99.08 176.85,-99.08 176.85,-99.08 170.85,-99.08 164.85,-93.08 164.85,-87.08 164.85,-87.08 164.85,-74 164.85,-74 164.85,-68 170.85,-62 176.85,-62 176.85,-62 277.95,-62 277.95,-62 283.95,-62 289.95,-68 289.95,-74 289.95,-74 289.95,-87.08 289.95,-87.08 289.95,-93.08 283.95,-99.08 277.95,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="227.4" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the saved answer</text>
+<text xml:space="preserve" text-anchor="middle" x="227.4" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no new row</text>
 </g>
 <g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M674.85,-18.54C682.09,-18.54 689.38,-18.54 696.66,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="696.35,-21.34 704.35,-18.54 696.35,-15.74 696.35,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M114.16,-80.54C127.02,-80.54 141.16,-80.54 154.95,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="154.9,-83.34 162.9,-80.54 154.9,-77.74 154.9,-83.34"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M116.85,-37.08C116.85,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 116.85,0 116.85,0 122.85,0 128.85,-6 128.85,-12 128.85,-12 128.85,-25.08 128.85,-25.08 128.85,-31.08 122.85,-37.08 116.85,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="64.43" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">later, another card</text>
+<text xml:space="preserve" text-anchor="middle" x="64.43" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">key B</text>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M273.82,-37.08C273.82,-37.08 180.97,-37.08 180.97,-37.08 174.97,-37.08 168.97,-31.08 168.97,-25.08 168.97,-25.08 168.97,-12 168.97,-12 168.97,-6 174.97,0 180.97,0 180.97,0 273.82,0 273.82,0 279.82,0 285.82,-6 285.82,-12 285.82,-12 285.82,-25.08 285.82,-25.08 285.82,-31.08 279.82,-37.08 273.82,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="227.4" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">payment 2</text>
+<text xml:space="preserve" text-anchor="middle" x="227.4" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a new reference</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M129.05,-18.54C138.9,-18.54 149.11,-18.54 159.05,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="158.96,-21.34 166.96,-18.54 158.96,-15.74 158.96,-21.34"/>
 </g>
 </g>
 </svg>
