@@ -61,6 +61,25 @@ Each guide works in any programming language, and follows the same plan:
 22. [[build-your-own-shit/22-your-own-ray-tracer|Ray Tracer]]: a program that draws realistic 3D pictures by following rays of light.
 23. [[build-your-own-shit/23-your-own-debugger|Debugger]]: pause a running program, step through its code and read its variables. `gdb` is there to check against at every step.
 24. [[build-your-own-shit/24-your-own-llm|LLM]]: a small language model, from splitting text into tokens to generating text. The sequel to guide 10.
+25. [[build-your-own-shit/25-your-own-mcp-server|MCP Server]]: coming soon — a server that an AI app can connect to and use.
+26. [[build-your-own-shit/26-your-own-reverse-proxy|Reverse Proxy and Load Balancer]]: coming soon — the server that stands in front of other servers.
+27. [[build-your-own-shit/27-your-own-message-queue|Message Queue]]: coming soon — a server that keeps jobs safe until a worker takes them.
+28. [[build-your-own-shit/28-your-own-dns-resolver|DNS Resolver]]: coming soon — the program that turns a website name into an address.
+29. [[build-your-own-shit/29-your-own-login-server|Login Server]]: coming soon — your own "Sign in with…" button.
+30. [[build-your-own-shit/30-your-own-search-engine|Search Engine]]: coming soon — search over a folder of documents.
+31. [[build-your-own-shit/31-your-own-vector-database|Vector Database]]: coming soon — search by meaning instead of by exact words.
+32. [[build-your-own-shit/32-your-own-collaborative-editor|Collaborative Editor]]: coming soon — a text editor two people can type in at once, like Google Docs.
+33. [[build-your-own-shit/33-your-own-spreadsheet|Spreadsheet]]: coming soon — a small Excel.
+34. [[build-your-own-shit/34-your-own-game-engine|2D Game Engine]]: coming soon — the engine under a small game.
+35. [[build-your-own-shit/35-your-own-rasteriser|Software Rasteriser]]: coming soon — 3D drawing without a graphics card.
+36. [[build-your-own-shit/36-your-own-jpeg-codec|JPEG Encoder and Decoder]]: coming soon — your own program for making and opening JPEG photos.
+37. [[build-your-own-shit/37-your-own-qr-code-generator|QR Code Generator]]: coming soon — QR codes that a real phone can scan.
+38. [[build-your-own-shit/38-your-own-synthesiser|Audio Synthesiser]]: coming soon — an instrument made of code.
+39. [[build-your-own-shit/39-your-own-ai-agent|AI Agent]]: coming soon — a program that uses a language model and tools to finish a task.
+40. [[build-your-own-shit/40-your-own-ci-runner|CI Runner]]: coming soon — the program that tests your code on every push, like GitHub Actions.
+41. [[build-your-own-shit/41-your-own-container-orchestrator|Container Orchestrator]]: coming soon — a tiny Kubernetes.
+42. [[build-your-own-shit/42-your-own-drone-simulator|Drone Simulator]]: coming soon — a drone on your screen that holds its height in the wind.
+43. [[build-your-own-shit/43-your-own-fuzzer|Fuzzer]]: coming soon — a program that breaks other programs with strange input.
 
 ## Related
 
@@ -72,6 +91,6 @@ Each guide works in any programming language, and follows the same plan:
 
 ## About this section
 
-- **The rule for what gets a guide:** build a small version of something you rely on, so the real thing stops being opaque. All 24 guides are written. Since December 2026 the full step-by-step builds are subjects of their own, in [[builds/index|Builds]].
+- **The rule for what gets a guide:** build a small version of something you rely on, so the real thing stops being opaque. Guides 0 to 24 are written, and 25 to 43 are planned. Since December 2026 the full step-by-step builds are subjects of their own, in [[builds/index|Builds]].
 - **How it grew:** the first guides came with the original courses. In August 2026 came the neural network, memory allocator, physics engine and React guides, plus three for the web3 course. In September 2026 six more (TCP/IP, Raft, compressor, ray tracer, debugger and LLM) gave courses that had no build guide one.
 - **Considered and not written:** a text editor (overlaps the shell), a BitTorrent client (more plumbing than insight), a web browser (too big to finish), and projects that are really just following a tutorial. A CHIP-8 emulator is left out because guide 17's Python emulator already covers it.

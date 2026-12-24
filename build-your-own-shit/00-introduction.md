@@ -23,7 +23,7 @@ By the end of this lesson you can:
 
 This series gives you one build at a time: you make a simple version of something you use every day, watch it work in small steps, and learn what the real thing is doing underneath.
 
-This is a build-a-tool-per-guide series. There are 24 guides, and every one is written. Each guide builds a small version of a tool you may already rely on, such as a web server, a shell, a database or even a processor, in whatever programming language you choose. Everywhere else in the vault is mostly reading. Here, reading turns into building, because you write the small version yourself, step by step.
+This is a build-a-tool-per-guide series. Guides 1 to 24 are written, and more are planned. Each guide builds a small version of a tool you may already rely on, such as a web server, a shell, a database or even a processor, in whatever programming language you choose. Everywhere else in the vault is mostly reading. Here, reading turns into building, because you write the small version yourself, step by step.
 
 Each guide follows the same plan. It says what you are building and what you are deliberately leaving out. It names what you need to know first, with links. Then it gives a build order of small steps, each of which is meant to run and be tested, so you always have something working. It notes what common languages give you, warns in advance about what will trip you up, says how to know the build works, usually by checking it against the real tool, and says where to stop.
 
@@ -37,7 +37,7 @@ Think of an apprentice who learns about hammers by making one. Reading about ham
 ## What you'll learn in this subject
 <!-- bite: 8098a07e-4c88-4fd7-a335-98ce1df783e8 -->
 
-You do not have to build all 24 in order. Pick by what you are curious about. The guides fall into these groups:
+You do not have to build them all in order. Pick by what you are curious about. The guides fall into these groups:
 
 - **Web Server**, **Git** and **Redis**: everyday tools you can run or connect to and compare with the real thing.
 - **Programming Language**, **Database** and **Shell**: the tools that run and store programs themselves.
