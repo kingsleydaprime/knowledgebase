@@ -1,0 +1,4 @@
+{
+  "lesson": "backend/frameworks/spring-boot/index.md",
+  "run": [["python3", "check.py"]]
+}

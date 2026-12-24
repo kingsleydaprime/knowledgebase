@@ -1,0 +1,142 @@
+{
+  "001": {
+    "base": null,
+    "remove": [],
+    "embedded": [
+      "src/main/resources/application.properties"
+    ]
+  },
+  "002": {
+    "base": "001",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/Dish.java",
+      "src/main/java/com/mamaput/mamaput/MenuController.java"
+    ]
+  },
+  "003": {
+    "base": "002",
+    "remove": [],
+    "embedded": []
+  },
+  "004": {
+    "base": "003",
+    "remove": [],
+    "embedded": []
+  },
+  "004-nospecials": {
+    "base": "004",
+    "remove": [],
+    "embedded": []
+  },
+  "005": {
+    "base": "004",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/DishNotFoundException.java",
+      "src/main/java/com/mamaput/mamaput/shared/ApiErrors.java",
+      "src/main/java/com/mamaput/mamaput/shared/KitchenOnlyInterceptor.java",
+      "src/main/java/com/mamaput/mamaput/shared/LogRequestsFilter.java",
+      "src/main/java/com/mamaput/mamaput/shared/Problem.java",
+      "src/main/java/com/mamaput/mamaput/shared/WebConfig.java"
+    ]
+  },
+  "006": {
+    "base": "005",
+    "remove": [
+      "src/main/java/com/mamaput/mamaput/Dish.java",
+      "src/main/java/com/mamaput/mamaput/MenuController.java",
+      "src/main/java/com/mamaput/mamaput/DishNotFoundException.java"
+    ],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/menu/Dish.java",
+      "src/main/java/com/mamaput/mamaput/menu/DishChanges.java",
+      "src/main/java/com/mamaput/mamaput/menu/DishNotFoundException.java",
+      "src/main/java/com/mamaput/mamaput/menu/InMemoryMenuRepository.java",
+      "src/main/java/com/mamaput/mamaput/menu/MenuController.java",
+      "src/main/java/com/mamaput/mamaput/menu/MenuRepository.java",
+      "src/main/java/com/mamaput/mamaput/menu/MenuService.java",
+      "src/main/java/com/mamaput/mamaput/menu/NewDish.java",
+      "src/main/java/com/mamaput/mamaput/orders/BadQuantityException.java",
+      "src/main/java/com/mamaput/mamaput/orders/DishUnavailableException.java",
+      "src/main/java/com/mamaput/mamaput/orders/InMemoryOrdersRepository.java",
+      "src/main/java/com/mamaput/mamaput/orders/Order.java",
+      "src/main/java/com/mamaput/mamaput/orders/OrderNotFoundException.java",
+      "src/main/java/com/mamaput/mamaput/orders/OrdersController.java",
+      "src/main/java/com/mamaput/mamaput/orders/OrdersRepository.java",
+      "src/main/java/com/mamaput/mamaput/orders/OrdersService.java",
+      "src/main/java/com/mamaput/mamaput/orders/PlaceOrder.java",
+      "src/main/java/com/mamaput/mamaput/orders/StatusChange.java"
+    ]
+  },
+  "007": {
+    "base": "006",
+    "remove": [],
+    "embedded": [
+      "src/test/java/com/mamaput/mamaput/menu/MenuControllerTest.java",
+      "src/test/java/com/mamaput/mamaput/orders/OrdersServiceTest.java"
+    ]
+  },
+  "008": {
+    "base": "007",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/menu/DishChanges.java",
+      "src/main/java/com/mamaput/mamaput/menu/NewDish.java",
+      "src/main/java/com/mamaput/mamaput/orders/PlaceOrder.java",
+      "src/main/java/com/mamaput/mamaput/orders/StatusChange.java"
+    ]
+  },
+  "009": {
+    "base": "008",
+    "remove": [],
+    "embedded": []
+  },
+  "010": {
+    "base": "009",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/menu/DishNotFoundException.java",
+      "src/main/java/com/mamaput/mamaput/orders/BadQuantityException.java",
+      "src/main/java/com/mamaput/mamaput/shared/ApiException.java",
+      "src/main/java/com/mamaput/mamaput/shared/ErrorKind.java",
+      "src/main/java/com/mamaput/mamaput/shared/InputIssue.java",
+      "src/main/java/com/mamaput/mamaput/shared/Problem.java"
+    ]
+  },
+  "011": {
+    "base": "010",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/shared/Envelope.java"
+    ]
+  },
+  "012": {
+    "base": "011",
+    "remove": [],
+    "embedded": [
+      "seed.sql",
+      "src/main/resources/db/migration/V001__create_dishes.sql",
+      "src/main/resources/db/migration/V002__create_orders.sql",
+      "src/main/resources/db/migration/V003__add_dish_description.sql"
+    ]
+  },
+  "013": {
+    "base": "012",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/menu/DishHasOrdersException.java",
+      "src/main/java/com/mamaput/mamaput/menu/PgMenuRepository.java"
+    ]
+  },
+  "014": {
+    "base": "013",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/orders/NotEnoughPortionsException.java",
+      "src/main/java/com/mamaput/mamaput/orders/Order.java",
+      "src/main/java/com/mamaput/mamaput/orders/OrdersRepository.java",
+      "src/main/java/com/mamaput/mamaput/orders/PgOrdersRepository.java"
+    ]
+  }
+}

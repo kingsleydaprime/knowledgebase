@@ -24,6 +24,14 @@ A lab **fails** if any of its commands exits non-zero, **or** if a file it lists
 - **Podman** (or Docker) for C# labs: they run inside the official .NET SDK image, so .NET doesn't need installing. The first run downloads the image, about 1 GB.
 - **uv** for the Python labs. Each command declares its own packages (`uv run --no-project --with django ...`), so there is no virtualenv to manage. The first run needs a network connection to fetch them.
 
+## One lab for a whole framework
+
+Spring Boot builds one project over many lessons, so it has one lab for the subject: `backend/frameworks/spring-boot/labs/java/`. `stages/<lesson>/` holds the files that lesson adds or changes, and `check.py` puts a lesson's whole project together, runs its tests and sends it the lesson's requests. The top of `check.py` lists its commands. It needs Java 21 and PostgreSQL (`initdb`, `pg_ctl`); the first run downloads Maven and the libraries. Checked with PostgreSQL 18.6.
+
+```bash
+python3 labs/run.py spring-boot/java
+```
+
 ## Adding a lab
 
 1. Turn the lesson into a folder if it isn't one (`<lesson>.md` → `<lesson>/index.md`, fixing links to it), then put the code and its tests in `<lesson>/labs/<language>/`.
