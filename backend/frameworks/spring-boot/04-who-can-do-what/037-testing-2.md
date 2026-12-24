@@ -257,7 +257,7 @@ That is the lock the docs arc promised, now covering guards as well as shapes: d
 ## Step 3: integration tests on a real database — Testcontainers, decided out loud
 <!-- bite: ca53c9d1-4654-4682-accc-7ffd0b587a1e -->
 
-Some bugs only exist in SQL: a typo in a column name, a missing constraint, a race. For those, nothing replaces a real PostgreSQL. The subject's path is **Testcontainers**: the test class starts its own `postgres:17` container (the same pin every lesson prints), Boot wires the datasource into it, and Flyway migrates `V001`–`V009` against it before the first test runs. Decided aloud against the alternative the sibling subjects used (a hand-made `mama_put_test` database on your dev server, emptied by `TRUNCATE` between tests):
+Some bugs only exist in SQL: a typo in a column name, a missing constraint, a race. For those, nothing replaces a real PostgreSQL. The subject's path is **Testcontainers**: the test class starts its own `postgres:17` container (the same pin every lesson prints), Boot wires the datasource into it, and Flyway migrates `V001`–`V010` against it before the first test runs. Decided aloud against the alternative the sibling subjects used (a hand-made `mama_put_test` database on your dev server, emptied by `TRUNCATE` between tests):
 
 1. **Lifecycle is owned by the suite.** No "is Docker up, which database, whose data" drift between machines; the container is created, migrated and thrown away per class, on every machine identically.
 2. **The pin is the test's**, not folklore: `postgres:17` in the test is the image production will run — a version-skew surprise (the scratch `postgres:16-alpine` this batch's SQL was checked against, labelled scratch) cannot hide in tests.

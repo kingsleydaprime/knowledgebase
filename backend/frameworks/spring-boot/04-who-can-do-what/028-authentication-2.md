@@ -9,7 +9,7 @@ id: 779e0f6b-f40c-414d-9072-5a807c0df484
 ## Before you start
 <!-- bite: 3d835a91-f0a9-4894-9bbe-9b6252d3952a -->
 
-You should have the delegating password encoder, the `users` and `refresh_tokens` tables (`V005`–`V007`), and the `Role`/`User` shapes from [[backend/frameworks/spring-boot/04-who-can-do-what/027-authentication-1|Authentication 1]].
+You should have the delegating password encoder, the `users` and `refresh_tokens` tables (`V006`–`V008`), and the `Role`/`User` shapes from [[backend/frameworks/spring-boot/04-who-can-do-what/027-authentication-1|Authentication 1]].
 
 After this lesson you will be able to:
 

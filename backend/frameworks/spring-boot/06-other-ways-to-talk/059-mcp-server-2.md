@@ -227,7 +227,7 @@ mama-put/
         └── MenuMcpTools.java                ← + todaysMenu resource, plan_lunch prompt
 ```
 
-Only the new and changed files are shown. Pin **58**, inventory **60**, no migration — V018 remains last, for the reasons derived in Step 2.
+Only the new and changed files are shown. Pin **58**, inventory **60**, no migration — V019 remains last, for the reasons derived in Step 2.
 
 ## Common pitfalls
 <!-- bite: df2caf92-2c00-40f7-990b-2e7d907fb70f -->

@@ -7,7 +7,7 @@ Paystack HMAC-SHA512 signature over exact raw bytes, the outgoing HMAC-SHA256 si
 timestamp.body, settling exactly once over duplicate deliveries, the capped backoff schedule
 with jitter, disjoint SKIP LOCKED claims, dedupe-key enqueueing, the job retry delays, the
 scheduled-run slot claim with one winner, Lagos slot dates over a DST-less week, the Flyway
-numbering V010 to V014 and the operations pin moving 39 to 44), the claim is worked out here
+numbering V011 to V015 and the operations pin moving 39 to 44), the claim is worked out here
 by a tiny model and asserted before anything is drawn, so a picture cannot disagree with
 its lesson.
 
@@ -64,12 +64,12 @@ def pin_model():
 
 
 def migration_model():
-    """Flyway continues this subject's sequence: V009 was batch 6's last number."""
-    migrations = ['V010 payments', 'V011 webhook_events_received', 'V012 webhook_deliveries',
-                  'V013 jobs', None, 'V014 scheduled_runs']   # 042 needs no migration
+    """Flyway continues this subject's sequence: V010 was batch 6's last number."""
+    migrations = ['V011 payments', 'V012 webhook_events_received', 'V013 webhook_deliveries',
+                  'V014 jobs', None, 'V015 scheduled_runs']   # 042 needs no migration
     numbers = [int(m.split()[0][1:]) for m in migrations if m]
-    assert numbers == [10, 11, 12, 13, 14], numbers
-    assert 9 + 5 == 14                                       # five migrations across six lessons
+    assert numbers == [11, 12, 13, 14, 15], numbers
+    assert 10 + 5 == 15                                      # five migrations across six lessons
 
 
 # ---------------------------------------------------------------- 038 checkout amounts
@@ -461,4 +461,4 @@ if __name__ == '__main__':
     sweeper()
     slot_claim()
     catchup()
-    print('sb7 pin 39 -> 44;', pin_model(), '; migrations V010-V014; models passed')
+    print('sb7 pin 39 -> 44;', pin_model(), '; migrations V011-V015; models passed')

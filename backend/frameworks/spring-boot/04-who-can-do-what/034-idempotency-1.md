@@ -103,7 +103,7 @@ Here is Ada's tunnel again, with a key. The second request does no work at all.
 ## Step 3: the table
 <!-- bite: a81d8db5-fbac-41f9-a7e7-197af232a470 -->
 
-Flyway continues this subject's sequence (`V001`–`V008` already ran; V008 added the dish photo in Security 2). `src/main/resources/db/migration/V009__idempotency_keys.sql`:
+Flyway continues this subject's sequence (`V001`–`V009` already ran; V009 added the dish photo in Security 2). `src/main/resources/db/migration/V010__idempotency_keys.sql`:
 
 ```sql
 CREATE TABLE idempotency_keys (
@@ -295,7 +295,7 @@ public class PgIdempotencyStore implements IdempotencyStore {
 mama-put/
 └── src/
     ├── main/resources/db/migration/
-    │   └── V009__idempotency_keys.sql   ← NEW: idempotency_keys; orders.idempotency_key, unique per customer
+    │   └── V010__idempotency_keys.sql   ← NEW: idempotency_keys; orders.idempotency_key, unique per customer
     └── main/java/com/mamaput/mamaput/
         └── shared/
             ├── IdempotencyStore.java          ← NEW: claim/complete/release, sealed Claim outcomes
@@ -387,7 +387,7 @@ Try each one before you open the answer.
 ## Practice
 <!-- bite: 4f39b91c-9f0e-4c38-ae9f-78516da6dc2d -->
 
-1. Run `./mvnw flyway:migrate` (or `./mvnw spring-boot:run` and let Boot migrate) to apply `V009`.
+1. Run `./mvnw flyway:migrate` (or `./mvnw spring-boot:run` and let Boot migrate) to apply `V010`.
 2. In a scratch test, call the store's `claim` twice in a row with the same user and key, then once with a different user and the same key, and print each result.
 
 **Done when** the first claim says `Claimed`, the second says `Existing` (in progress), and the different user's claim says `Claimed` too.
@@ -410,5 +410,5 @@ But nothing calls the store yet. A retry still makes a second order.
 ## About this lesson
 <!-- bite: 6bb7c6f3-09f4-44e9-be37-4186c6639ad8 -->
 
-- **Not run yet:** Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/04-who-can-do-what/032-idempotency-1|Idempotency 1: Keys and the Store]]. Written from that lesson in Spring idiom (a PostgreSQL store behind a profile-selected interface pair — this subject has no Redis yet, so the counterparts' shared-store shape becomes a JDBC store — with the claim outcome as a sealed interface, the 60-second stale takeover carried from the Flask sibling's store aloud against Express's wait-for-cleanup, raw-text stored answers for byte-identical replays, and both database layers in one `V009` migration), against the post-Security-2 state (pin 39, unchanged), and not run as a whole. Every class printed here was compiled while writing against hand-written Spring stubs with the local Java 21, and the key, fingerprint and inventory claims were modelled in the batch diagram script (`scripts/diagrams/spring_batch6.py`, asserted before drawing) — but no Maven resolution, no `NamedParameterJdbcTemplate` execution, no `ON CONFLICT` row count and no stored-answer round trip was observed, there being no Spring jars locally and no network installs; the `jsonb` text cast and the sealed-interface spellings head this batch's live-check list. The SQL for `V009` (and `V008` before it) was also run on a labelled scratch `postgres:16-alpine` (the official `postgres:17` run is queued live). Lessons pin `postgres:17`.
+- **Not run yet:** Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/04-who-can-do-what/032-idempotency-1|Idempotency 1: Keys and the Store]]. Written from that lesson in Spring idiom (a PostgreSQL store behind a profile-selected interface pair — this subject has no Redis yet, so the counterparts' shared-store shape becomes a JDBC store — with the claim outcome as a sealed interface, the 60-second stale takeover carried from the Flask sibling's store aloud against Express's wait-for-cleanup, raw-text stored answers for byte-identical replays, and both database layers in one `V010` migration), against the post-Security-2 state (pin 39, unchanged), and not run as a whole. Every class printed here was compiled while writing against hand-written Spring stubs with the local Java 21, and the key, fingerprint and inventory claims were modelled in the batch diagram script (`scripts/diagrams/spring_batch6.py`, asserted before drawing) — but no Maven resolution, no `NamedParameterJdbcTemplate` execution, no `ON CONFLICT` row count and no stored-answer round trip was observed, there being no Spring jars locally and no network installs; the `jsonb` text cast and the sealed-interface spellings head this batch's live-check list. The SQL for `V010` (and `V009` before it) was also run on a labelled scratch `postgres:16-alpine` (the official `postgres:17` run is queued live). Lessons pin `postgres:17`.
 - **Level:** Advanced. Lesson 34, part 1 of 2 on idempotency, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers idempotent and non-idempotent methods, the `Idempotency-Key` header, keys scoped to the user, and a key store claimed atomically with `INSERT … ON CONFLICT DO NOTHING` plus stale takeover.

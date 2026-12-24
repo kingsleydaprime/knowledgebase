@@ -41,7 +41,7 @@ Sending a webhook is more than one `RestClient` call. Everything we needed from 
 
 When the order becomes ready, we don't call Okada Riders right there. We write the webhook into a deliveries table and move on. A separate sender picks it up.
 
-Flyway's next number after V011 is V012: `src/main/resources/db/migration/V012__webhook_deliveries.sql`:
+Flyway's next number after V012 is V013: `src/main/resources/db/migration/V013__webhook_deliveries.sql`:
 
 ```sql
 CREATE TABLE webhook_deliveries (
@@ -633,7 +633,7 @@ Then assert what a receiver would assert: the `MamaPut-Signature` recomputes ove
 mama-put/
 ├── src/main/resources/
 │   ├── db/migration/
-│   │   └── V012__webhook_deliveries.sql   ← NEW: deliveries, subscriber, due index
+│   │   └── V013__webhook_deliveries.sql   ← NEW: deliveries, subscriber, due index
 │   └── application.properties             ← + okada url, per-subscriber webhook secret (env)
 └── src/main/java/com/mamaput/mamaput/
     ├── orders/

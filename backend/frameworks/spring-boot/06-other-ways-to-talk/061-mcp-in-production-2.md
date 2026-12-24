@@ -379,12 +379,12 @@ The layers from Step 4, from the first call to the money.
 
 ![No spending on a guess: prepare order checks the dish and saves a quote for 2 plates at 300000 kobo for 5 minutes, place order takes that one quote once, the person confirms outside the model, and the unpaid order waits for Bayo to pay himself.](../../../images/sb10-quote-confirm.svg)
 
-## Step 5: unpaid orders cleared away — migration V020, derived aloud
+## Step 5: unpaid orders cleared away — migration V021, derived aloud
 <!-- bite: 15c47964-6bc6-4c8c-abf1-e548c93f5563 -->
 
 A confused or abandoned AI must not take the pot off the menu either. Unpaid orders are cancelled after 30 minutes with their portions returned, by a maintenance job in the Postgres queue Background Jobs built.
 
-Two schema facts are needed first. The last migration is `V019__mcp_identity` (MCP in Production 1), so the next number is **V020**, `src/main/resources/db/migration/V020__mcp_orders.sql`:
+Two schema facts are needed first. The last migration is `V020__mcp_identity` (MCP in Production 1), so the next number is **V021**, `src/main/resources/db/migration/V021__mcp_orders.sql`:
 
 ```sql
 ALTER TABLE orders ADD COLUMN placed_via text;
@@ -490,7 +490,7 @@ The walk from Worked example 2.
 
 1. **Quotes.** `InMemoryQuotes` over a fake clock: save at t=0, take at t=100 returns the quote; a second take returns empty; another user's take returns empty; a take at t=301 returns empty. The Redis twin's `SET` with expiry and `GETDEL` shapes are exercised against a real Redis in the live run.
 2. **The tools, with doors faked.** `PersonConfirmation` is an interface, so tests inject `YES`, `NO` and `UNSUPPORTED` implementations over a fake orders service and a fake payments service: `YES` places exactly the quoted dish and quantity with key `mcp-<quoteId>` and origin `("mcp", clientId)`; `NO` places nothing and the quote is spent; `UNSUPPORTED` places on the quote alone; quantity 6 is refused at `prepare_order` before any save.
-3. **The sweep.** Over the in-memory twin at a fake t=1,900: one cancellation, portions back from 38 to 40, the paid order untouched — Worked example 2 as assertions. The PostgreSQL form, V020 and the `SKIP LOCKED` loop included, runs on the labelled scratch database while writing and queues for the official image in the live checks.
+3. **The sweep.** Over the in-memory twin at a fake t=1,900: one cancellation, portions back from 38 to 40, the paid order untouched — Worked example 2 as assertions. The PostgreSQL form, V021 and the `SKIP LOCKED` loop included, runs on the labelled scratch database while writing and queues for the official image in the live checks.
 
 ## The Java, step by step
 <!-- bite: 9aaa1eea-4ee9-4e21-bdf8-6c3aa820bcbe -->
@@ -507,7 +507,7 @@ The walk from Worked example 2.
 ```text
 mama-put/
 ├── src/main/resources/db/migration/
-│   └── V020__mcp_orders.sql               ← NEW: placed_via/client; status gains 'cancelled'
+│   └── V021__mcp_orders.sql               ← NEW: placed_via/client; status gains 'cancelled'
 └── src/main/java/com/mamaput/mamaput/
     ├── mcp/
     │   ├── Quotes.java · RedisQuotes.java · InMemoryQuotes.java ← NEW: 5-minute quotes, GETDEL take
@@ -525,7 +525,7 @@ mama-put/
         └── Processors.java                  ← + cancelStaleUnpaid: sweep, bump the menu cache
 ```
 
-Only the new and changed files are shown. No route moves: pin **59**, inventory **61**, cells **33** — the tools ride the framework-held `/mcp` door counted in MCP in Production 1. The one migration is V020, derived in Step 5 as V019 + 1.
+Only the new and changed files are shown. No route moves: pin **59**, inventory **61**, cells **33** — the tools ride the framework-held `/mcp` door counted in MCP in Production 1. The one migration is V021, derived in Step 5 as V020 + 1.
 
 ## Common pitfalls
 <!-- bite: 747e72b1-cf83-4e34-940a-24dff0bdef9a -->
@@ -655,7 +655,7 @@ Work each one before you open the answer. Fresh numbers; the method is the lesso
 ## Practice
 <!-- bite: c8a8b66b-daa2-4f50-bccd-ef93f3dfc64d -->
 
-1. Add V020, the quote door with both twins, the confirmation door, and the two tools.
+1. Add V021, the quote door with both twins, the confirmation door, and the two tools.
 2. Add the sweep job (processor, planner slot, worker kind) and the `place` overload recording the origin.
 3. Run the Step 6 tests: quote lifecycle over the fake clock, the three confirmation answers, and the sweep counts.
 
@@ -688,5 +688,5 @@ The last dangers do not come from Bayo or the model alone. They come from text s
 ## About this lesson
 <!-- bite: d15e1a9d-96c5-4e2d-8cd4-8a94d1b2b88e -->
 
-- **Not run yet:** Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/06-other-ways-to-talk/059-mcp-in-production-2|MCP in Production 2: No Spending on a Guess]]. Written from that lesson in Spring idiom (the quote behind a `Quotes` door on the limits Redis with `getAndDelete`, argued aloud against the evicting cache Redis and against a Postgres quote table; elicitation behind a `PersonConfirmation` door returning `YES`/`NO`/`UNSUPPORTED`, the framework exchange consumed inside the door so hosts without elicitation degrade to the quote lock rather than failing; `prepare_order`/`place_order` split with the five-plate tool-door limit, take-before-confirm ordering, and the `mcp-<quoteId>` idempotency key over Idempotency 2's constraint; payment kept with the person through `PaymentsService.startCheckout`; the unpaid sweep as a queue job with `FOR UPDATE SKIP LOCKED` inside the orders transaction, portions returned and the menu generation bumped), against the post-MCP-in-Production-1 state (pin stays 59, inventory 61, cells 33; migration V020 derived aloud as V019 + 1 — origin columns plus the `cancelled` status), and not run as a whole. Every class printed here was compiled while writing against hand-written Spring/Spring AI/Redis stubs with the local Java 21, and the quote arithmetic (2 × ₦1,500 = 300,000 kobo, five-minute life, 1,800-second sweep line, portions 38 + 2 = 40) was modelled in the batch diagram script (`scripts/diagrams/spring_batch10.py`, asserted before drawing); the V020 SQL and the sweep statements were run verbatim on a labelled scratch `postgres:16-alpine` and the quote `SET`/`GETDEL` shapes on a labelled scratch `redis:7-alpine` — but no elicitation dialog, no exchange injection, no tool call over HTTP, no checkout and no worker sweep was observed, there being no Spring AI jars locally and no network installs; exchange-parameter injection, elicitation request/result shapes and client-capability access, `getAndDelete` on the limits template, and the planner slot addition head this batch's live-check list (LIVE 169). Lessons pin `postgres:17` and `redis:7`.
+- **Not run yet:** Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/06-other-ways-to-talk/059-mcp-in-production-2|MCP in Production 2: No Spending on a Guess]]. Written from that lesson in Spring idiom (the quote behind a `Quotes` door on the limits Redis with `getAndDelete`, argued aloud against the evicting cache Redis and against a Postgres quote table; elicitation behind a `PersonConfirmation` door returning `YES`/`NO`/`UNSUPPORTED`, the framework exchange consumed inside the door so hosts without elicitation degrade to the quote lock rather than failing; `prepare_order`/`place_order` split with the five-plate tool-door limit, take-before-confirm ordering, and the `mcp-<quoteId>` idempotency key over Idempotency 2's constraint; payment kept with the person through `PaymentsService.startCheckout`; the unpaid sweep as a queue job with `FOR UPDATE SKIP LOCKED` inside the orders transaction, portions returned and the menu generation bumped), against the post-MCP-in-Production-1 state (pin stays 59, inventory 61, cells 33; migration V021 derived aloud as V020 + 1 — origin columns plus the `cancelled` status), and not run as a whole. Every class printed here was compiled while writing against hand-written Spring/Spring AI/Redis stubs with the local Java 21, and the quote arithmetic (2 × ₦1,500 = 300,000 kobo, five-minute life, 1,800-second sweep line, portions 38 + 2 = 40) was modelled in the batch diagram script (`scripts/diagrams/spring_batch10.py`, asserted before drawing); the V021 SQL and the sweep statements were run verbatim on a labelled scratch `postgres:16-alpine` and the quote `SET`/`GETDEL` shapes on a labelled scratch `redis:7-alpine` — but no elicitation dialog, no exchange injection, no tool call over HTTP, no checkout and no worker sweep was observed, there being no Spring AI jars locally and no network installs; exchange-parameter injection, elicitation request/result shapes and client-capability access, `getAndDelete` on the limits template, and the planner slot addition head this batch's live-check list (LIVE 169). Lessons pin `postgres:17` and `redis:7`.
 - **Level:** Advanced. Lesson 61, part 2 of 3 on MCP in production, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers why one order-and-pay tool is wrong, per-person quotes taken once, confirmation through elicitation behind a door, tighter AI limits, payment kept with the person, and cancelling unpaid orders.

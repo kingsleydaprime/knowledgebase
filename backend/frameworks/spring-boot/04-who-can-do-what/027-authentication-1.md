@@ -9,7 +9,7 @@ id: 021880e3-91f3-41a0-9e35-6ee854e4ff1b
 ## Before you start
 <!-- bite: fa37ebe6-61b0-4843-a67f-64f91d902d43 -->
 
-You should have the documented v1 and v2 API from [[backend/frameworks/spring-boot/03-designing-the-api-properly/025-api-docs-2|API Docs with OpenAPI 2]], on Postgres, with Flyway at `V004`.
+You should have the documented v1 and v2 API from [[backend/frameworks/spring-boot/03-designing-the-api-properly/025-api-docs-2|API Docs with OpenAPI 2]], on Postgres, with Flyway at `V005`.
 
 After this lesson you will be able to:
 
@@ -162,7 +162,7 @@ Mama Put's main client is a **phone app**, and we'll soon have more than one ser
 ## Step 3: the tables
 <!-- bite: bd7ca438-692e-4529-b1be-6fd35d75048a -->
 
-Flyway continues this subject's sequence (`V001`–`V004` already ran). `src/main/resources/db/migration/V005__create_users.sql`:
+Flyway continues this subject's sequence (`V001`–`V005` already ran). `src/main/resources/db/migration/V006__create_users.sql`:
 
 ```sql
 CREATE TABLE users (
@@ -181,7 +181,7 @@ CREATE UNIQUE INDEX users_email_idx ON users (lower(email));
 
 The unique index is on `lower(email)`, so `Ada@Example.com` and `ada@example.com` can't be two accounts.
 
-`src/main/resources/db/migration/V006__create_refresh_tokens.sql`:
+`src/main/resources/db/migration/V007__create_refresh_tokens.sql`:
 
 ```sql
 CREATE TABLE refresh_tokens (
@@ -195,7 +195,7 @@ CREATE TABLE refresh_tokens (
 );
 ```
 
-`src/main/resources/db/migration/V007__orders_belong_to_customers.sql`:
+`src/main/resources/db/migration/V008__orders_belong_to_customers.sql`:
 
 ```sql
 ALTER TABLE orders ADD COLUMN customer_id bigint REFERENCES users (id);
@@ -261,9 +261,9 @@ mama-put/
 ├── pom.xml                                  ← + spring-security-crypto (Boot-managed version)
 └── src/main/
     ├── resources/db/migration/
-    │   ├── V005__create_users.sql            ← NEW: users, roles, unique lower(email)
-    │   ├── V006__create_refresh_tokens.sql   ← NEW: hashed, expiring, single-use refresh tokens
-    │   └── V007__orders_belong_to_customers.sql ← NEW: orders.customer_id
+    │   ├── V006__create_users.sql            ← NEW: users, roles, unique lower(email)
+    │   ├── V007__create_refresh_tokens.sql   ← NEW: hashed, expiring, single-use refresh tokens
+    │   └── V008__orders_belong_to_customers.sql ← NEW: orders.customer_id
     └── java/com/mamaput/mamaput/
         └── auth/
             ├── PasswordConfig.java           ← NEW: delegating encoder bean (argon2 default)
@@ -377,5 +377,5 @@ But nobody can log in yet. There's no token, nothing signs one, and nothing chec
 ## About this lesson
 <!-- bite: 5b740a79-1862-4c4d-9176-5efb34d1b162 -->
 
-- **Not run yet:** Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/04-who-can-do-what/025-authentication-1|Authentication 1: Passwords, Sessions and Tokens]]. Written from that lesson in Spring idiom (a `DelegatingPasswordEncoder` bean defaulting to argon2id over Spring Security Crypto, chosen aloud against BCrypt-alone and a hand-wired outside hasher; sessions versus tokens with the full security starter explicitly not adopted, its filter-chain and `SecurityContextHolder` costs named), against the post-API-Docs state (`V004` current, orders still ownerless), and not run as a whole. Every class printed here was compiled while writing against hand-written Spring stubs with the local Java 21, and the hash-text shape, settings arithmetic and route claims were modelled in the batch diagram script (`scripts/diagrams/spring_batch5.py`, asserted before drawing) — but no Maven resolution, no encoder behaviour, no emitted hash string and no migration run was observed, there being no Spring jars locally and no network installs; the `Argon2PasswordEncoder` constructor, units and PHC prefix spellings, and the Boot parent's management of `spring-security-crypto`'s version, head this batch's live-check list. The sibling subjects' measured hash timings are quoted as a class, not as measurements of this subject. Lessons pin `postgres:17`.
+- **Not run yet:** Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/04-who-can-do-what/025-authentication-1|Authentication 1: Passwords, Sessions and Tokens]]. Written from that lesson in Spring idiom (a `DelegatingPasswordEncoder` bean defaulting to argon2id over Spring Security Crypto, chosen aloud against BCrypt-alone and a hand-wired outside hasher; sessions versus tokens with the full security starter explicitly not adopted, its filter-chain and `SecurityContextHolder` costs named), against the post-API-Docs state (`V005` current, orders still ownerless), and not run as a whole. Every class printed here was compiled while writing against hand-written Spring stubs with the local Java 21, and the hash-text shape, settings arithmetic and route claims were modelled in the batch diagram script (`scripts/diagrams/spring_batch5.py`, asserted before drawing) — but no Maven resolution, no encoder behaviour, no emitted hash string and no migration run was observed, there being no Spring jars locally and no network installs; the `Argon2PasswordEncoder` constructor, units and PHC prefix spellings, and the Boot parent's management of `spring-security-crypto`'s version, head this batch's live-check list. The sibling subjects' measured hash timings are quoted as a class, not as measurements of this subject. Lessons pin `postgres:17`.
 - **Level:** Intermediate. Lesson 27, part 1 of 3 on authentication, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers password hashing with a delegating argon2id encoder (chosen aloud over BCrypt alone), sessions versus tokens and the no-starter decision, and the users, refresh-token and order-ownership tables.

@@ -3,7 +3,7 @@
     python3 scripts/diagrams/spring_batch9.py      # run from the vault root
 
 Output: backend/images/sb9-*.svg. Where a picture makes a claim the lessons also make (the
-operations pin moving 52 to 57 and migrations V018, polling counts against events, snapshot
+operations pin moving 52 to 57 and migrations V019, polling counts against events, snapshot
 recovery after a drop, one-use tickets, one Redis subscription per server, judging by chat
 sequence numbers and resends, channels per chat, buffer growth to the close limit, the
 GraphQL call count, DataLoader batching and depth/cost), the claim is worked out here by a
@@ -75,11 +75,11 @@ def framework_handler_model():
 
 
 def migration_model():
-    """Flyway continues this subject's sequence: V017 was lesson 048's number."""
-    migrations = [None, None, 'V018 riders_and_chat', None, None, None]
+    """Flyway continues this subject's sequence: V018 was lesson 048's number."""
+    migrations = [None, None, 'V019 riders_and_chat', None, None, None]
     numbers = [int(m.split()[0][1:]) for m in migrations if m]
-    assert numbers == [18], numbers
-    assert 17 + 1 == 18                                         # 049-051 and 053-055 need none
+    assert numbers == [19], numbers
+    assert 18 + 1 == 19                                         # 049-051 and 053-055 need none
 
 
 # ---------------------------------------------------------------- 050 polling, SSE, snapshot
@@ -537,4 +537,4 @@ if __name__ == '__main__':
     one_request()
     dataloader()
     cost_limit()
-    print('sb9 pin 52 -> 58;', pin_model(), '; cells 30 -> 33; framework handlers 59; migration V018; models passed')
+    print('sb9 pin 52 -> 58;', pin_model(), '; cells 30 -> 33; framework handlers 59; migration V019; models passed')

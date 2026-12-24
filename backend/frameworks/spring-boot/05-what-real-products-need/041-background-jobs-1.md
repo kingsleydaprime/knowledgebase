@@ -77,7 +77,7 @@ Three honest homes for later work offer themselves:
 2. **An external broker** (Redis with BullMQ, RabbitMQ, Kafka). Express's subject chose BullMQ on Redis here, and it is the right tool at real scale: no polling, priorities, fan-out. It loses today on this subject's facts, stated plainly: it is a second system to run, back up and explain, this subject has no Redis until the caching lessons, and it re-opens the two-database crash gap — commit in Postgres, enqueue in the broker, crash between — that the receipt transaction below exists to close.
 3. **Postgres, a `jobs` table in the database already standing** (this subject's choice, and the Flask and FastAPI siblings' line). **For:** the queue is in the same database as the effects it describes, so a payment and its receipt job commit in one transaction; claiming is `FOR UPDATE SKIP LOCKED`, already taught twice; nothing new to operate. **Against, honestly:** polling every 500 ms is wasted queries at scale; Postgres is not a broker — no priorities beyond ordering, throughput capped by claim contention. The revisit trigger is named, not vague: when job volume or latency demands it, the broker replaces the table behind the same store interface below, and the processors do not change. The shape — enqueue small payloads, claim with leases, dedupe keys, processors as plain methods — is identical either way, which is why this subject teaches it on the database already standing.
 
-The bookkeeping to add (migration `V013__jobs.sql`, the next number after `V012__webhook_deliveries.sql` — four migrations into this arc, each in its own lesson: payments, received events, deliveries, now jobs):
+The bookkeeping to add (migration `V014__jobs.sql`, the next number after `V013__webhook_deliveries.sql` — four migrations into this arc, each in its own lesson: payments, received events, deliveries, now jobs):
 
 ```sql
 CREATE TABLE jobs (
@@ -703,7 +703,7 @@ The upload route from Security 2 enqueues it after saving (its dedupe key is `ph
         return saved;
 ```
 
-Until the job runs, the dish shows the original — the processor is an improvement, not a gate, which is exactly the "needs it now? No" test from Step 1. (`Dish` gains the nullable `thumbnail` as its last component in this same change, both mappers reading the V013 column; the menu views do not grow a thumbnail field in this lesson — presenting it is a viewer's question for later, and the column is the worker's stamp.)
+Until the job runs, the dish shows the original — the processor is an improvement, not a gate, which is exactly the "needs it now? No" test from Step 1. (`Dish` gains the nullable `thumbnail` as its last component in this same change, both mappers reading the V014 column; the menu views do not grow a thumbnail field in this lesson — presenting it is a viewer's question for later, and the column is the worker's stamp.)
 
 ## The Java in this lesson
 <!-- bite: 6e096329-1987-49d7-a0c4-ffb8ac90d63b -->
@@ -721,7 +721,7 @@ Until the job runs, the dish shows the original — the processor is an improvem
 ```text
 mama-put/
 ├── src/main/resources/db/migration/
-│   └── V013__jobs.sql                    ← NEW: jobs; payments.receipt_sent_at; dishes.thumbnail
+│   └── V014__jobs.sql                    ← NEW: jobs; payments.receipt_sent_at; dishes.thumbnail
 ├── src/main/java/com/mamaput/mamaput/
 │   ├── shared/
 │   │   └── Mailer.java                   ← NEW: one-method mail door (+ console dev impl)

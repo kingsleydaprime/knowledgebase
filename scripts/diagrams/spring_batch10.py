@@ -4,7 +4,7 @@
 
 Output: backend/images/sb10-*.svg. Where a picture makes a claim the lessons also make (the
 operations pin staying 58 through gRPC and the MCP endpoint counting as framework-held, the
-metadata operation moving the pin to 59, policy cells staying 33, migrations V019 and V020,
+metadata operation moving the pin to 59, policy cells staying 33, migrations V020 and V021,
 the proto wire size against the JSON fragment, the 100-id batch cap, the deadline arithmetic,
 the portions stream sequence, the naira formatting and available combination in MCP summaries,
 the stateless endpoint discarding a server per POST, the OAuth check table, the scope-plus-
@@ -72,12 +72,12 @@ def cells_model():
 
 
 def migration_model():
-    """V018 was lesson 052's migration; V019 arrives in 060 and V020 in 061, each derived aloud."""
-    migrations = [None, None, None, None, 'V019 mcp_identity', 'V020 cancelled_orders']
+    """V019 was lesson 052's migration; V020 arrives in 060 and V021 in 061, each derived aloud."""
+    migrations = [None, None, None, None, 'V020 mcp_identity', 'V021 cancelled_orders']
     numbers = [int(m.split()[0][1:]) for m in migrations if m]
-    assert numbers == [19, 20], numbers
-    assert 18 + 1 == 19 and 19 + 1 == 20
-    assert 18 + 2 == 20                                             # two migrations in the batch
+    assert numbers == [20, 21], numbers
+    assert 19 + 1 == 20 and 20 + 1 == 21
+    assert 19 + 2 == 21                                             # two migrations in the batch
 
 
 # ---------------------------------------------------------------- 056 proto wire and batch cap
@@ -501,4 +501,4 @@ if __name__ == '__main__':
     scope_lock()
     quote_confirm()
     unpaid_cancel()
-    print('sb10 pin 58 -> 59;', pin_model(), '; cells 33; inventory 59 -> 61; migrations V019 V020; models passed')
+    print('sb10 pin 58 -> 59;', pin_model(), '; cells 33; inventory 59 -> 61; migrations V020 V021; models passed')

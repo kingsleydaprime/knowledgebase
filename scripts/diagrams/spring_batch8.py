@@ -5,7 +5,7 @@
 Output: backend/images/sb8-*.svg. Where a picture makes a claim the lessons also make (each
 ledger movement adding to zero and the full-refund mama_put total, the refund-left arithmetic,
 Lagos days against UTC times and the five-payment reconciliation sorting, the operations pin
-moving 44 to 52 and migrations V015 to V017, base 62 from a sequence, cache-aside single-flight
+moving 44 to 52 and migrations V016 to V018, base 62 from a sequence, cache-aside single-flight
 counts and TTL jitter, generation bumps orphaning keys, an ETag fingerprint deciding 304, the
 shared login bucket's five tries against three copies' fifteen, the hot link's 18,000 redirects
 reaching Redis 6 times and Postgres once, and 3 click flushes a second against 300), the claim
@@ -64,12 +64,12 @@ def pin_model():
 
 
 def migration_model():
-    """Flyway continues this subject's sequence: V014 was lesson 043's number."""
-    migrations = ['V015 ledger_and_refunds', 'V016 reconciliation_reports', None, None,
-                  'V017 links', None]                            # 046, 047 and 049 need none
+    """Flyway continues this subject's sequence: V015 was lesson 043's number."""
+    migrations = ['V016 ledger_and_refunds', 'V017 reconciliation_reports', None, None,
+                  'V018 links', None]                            # 046, 047 and 049 need none
     numbers = [int(m.split()[0][1:]) for m in migrations if m]
-    assert numbers == [15, 16, 17], numbers
-    assert 14 + 3 == 17                                           # three migrations across six lessons
+    assert numbers == [16, 17, 18], numbers
+    assert 15 + 3 == 18                                           # three migrations across six lessons
 
 
 # ---------------------------------------------------------------- 044 ledger and refunds
@@ -553,4 +553,4 @@ if __name__ == '__main__':
     redirect_answers()
     hot_link()
     click_flush()
-    print('sb8 pin 44 -> 52;', pin_model(), '; migrations V015-V017; models passed')
+    print('sb8 pin 44 -> 52;', pin_model(), '; migrations V016-V018; models passed')

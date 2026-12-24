@@ -373,7 +373,7 @@ def test_db():
           'transaction so two real connections really commit and the serializable refusal '
           'for the 32nd plate can be observed', f'''
       cont [label="Testcontainers: postgres 17, started per class\\nno shared development database to empty"];
-      mig [label="Flyway runs V001 to V009\\nthe schema the tests race against"];
+      mig [label="Flyway runs V001 to V010\\nthe schema the tests race against"];
       tx [label="the trap: a test-managed transaction hides commits\\nthe race test opts out so both connections commit"];
       race [label="28 pending + 2 + 2 = 32 over the 30 limit\\nexactly one refusal, SQLSTATE 40001", fillcolor="#fee2e2"];
       cont -> mig -> tx -> race;''')

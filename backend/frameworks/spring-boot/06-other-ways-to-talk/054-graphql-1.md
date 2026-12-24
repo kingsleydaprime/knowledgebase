@@ -680,7 +680,7 @@ mama-put/
         └── ApiGraphQlErrors.java          ← NEW: ApiException → extensions code/kind/status
 ```
 
-Only the new and changed files are shown. No migration: the schema is code, and every table it reads already exists (the migration derivation is "none needed" — V018 remains the last).
+Only the new and changed files are shown. No migration: the schema is code, and every table it reads already exists (the migration derivation is "none needed" — V019 remains the last).
 
 ## Common pitfalls
 <!-- bite: 8f099a14-5d65-4b6c-b73a-2c717bc641c6 -->

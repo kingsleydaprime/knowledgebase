@@ -78,7 +78,7 @@ So, the rule for the whole lesson: **an order becomes paid only when Paystack it
 ## Step 2: the table
 <!-- bite: e80d6def-57c9-4e06-8e64-f243264fbabc -->
 
-Flyway continues this subject's sequence (`V001`–`V009` already ran; V009 was Idempotency 1's keys and backstop). The next number is V010, for this lesson's table. `src/main/resources/db/migration/V010__payments.sql`:
+Flyway continues this subject's sequence (`V001`–`V010` already ran; V010 was Idempotency 1's keys and backstop). The next number is V011, for this lesson's table. `src/main/resources/db/migration/V011__payments.sql`:
 
 ```sql
 CREATE TABLE payments (
@@ -705,7 +705,7 @@ The same payment, tapped twice, settled once at the door.
 mama-put/
 ├── src/main/resources/
 │   ├── db/migration/
-│   │   └── V010__payments.sql            ← NEW: payments; orders.paid_at
+│   │   └── V011__payments.sql            ← NEW: payments; orders.paid_at
 │   └── application.properties            ← + paystack secret (env), public-url
 └── src/main/java/com/mamaput/mamaput/
     ├── shared/
@@ -836,5 +836,5 @@ But when Ada finishes paying, nothing on our side changes. The order stays unpai
 ## About this lesson
 <!-- bite: 8f47be63-a629-495a-9f7b-ce68cc2cef76 -->
 
-- **Not run yet:** Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/05-what-real-products-need/036-payments-and-webhooks-1|Payments and Webhooks 1: Starting a Checkout]]. Written from that lesson in Spring idiom (Spring's synchronous `RestClient` as a Boot-configured bean chosen aloud over the JDK `HttpClient` and over reactive `WebClient`, with factory timeouts and `MockRestServiceServer` tests; `UPSTREAM(502)` added to `ErrorKind`; `V010__payments` continuing the Flyway sequence after `V009`; `settle` written whole here as the one exactly-once door; the payments route widening Idempotency 2's filter scope by one pattern), against the post-Testing-2 state (pin 39 → 40, login set 5 → 6), and not run as a whole. Every class printed here was compiled while writing against hand-written Spring stubs with the local Java 21, and the kobo arithmetic, pin derivation and double-tap counts were modelled in the batch diagram script (`scripts/diagrams/spring_batch7.py`, asserted before drawing) — but no Maven resolution, no `RestClient` call, no `MockRestServiceServer` binding and no HTTP answer was observed, there being no Spring jars locally and no network installs; `RestClient.Builder` auto-configuration, the `Duration` timeout overloads, `createServer` against a built client and the matcher names head this batch's live-check list. Lessons pin `postgres:17`; the `V010` SQL was also run on a labelled scratch `postgres:16-alpine` (the official `postgres:17` run is queued live).
+- **Not run yet:** Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/05-what-real-products-need/036-payments-and-webhooks-1|Payments and Webhooks 1: Starting a Checkout]]. Written from that lesson in Spring idiom (Spring's synchronous `RestClient` as a Boot-configured bean chosen aloud over the JDK `HttpClient` and over reactive `WebClient`, with factory timeouts and `MockRestServiceServer` tests; `UPSTREAM(502)` added to `ErrorKind`; `V011__payments` continuing the Flyway sequence after `V010`; `settle` written whole here as the one exactly-once door; the payments route widening Idempotency 2's filter scope by one pattern), against the post-Testing-2 state (pin 39 → 40, login set 5 → 6), and not run as a whole. Every class printed here was compiled while writing against hand-written Spring stubs with the local Java 21, and the kobo arithmetic, pin derivation and double-tap counts were modelled in the batch diagram script (`scripts/diagrams/spring_batch7.py`, asserted before drawing) — but no Maven resolution, no `RestClient` call, no `MockRestServiceServer` binding and no HTTP answer was observed, there being no Spring jars locally and no network installs; `RestClient.Builder` auto-configuration, the `Duration` timeout overloads, `createServer` against a built client and the matcher names head this batch's live-check list. Lessons pin `postgres:17`; the `V011` SQL was also run on a labelled scratch `postgres:16-alpine` (the official `postgres:17` run is queued live).
 - **Level:** Intermediate → Advanced. Lesson 38, part 1 of 3 on payments and webhooks, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers why a payment spans several requests and why the redirect can't be trusted, payment attempts with our own references, a `RestClient` Paystack client with timeouts and checked responses chosen aloud over `HttpClient` and `WebClient`, and starting a checkout behind login and idempotency.
