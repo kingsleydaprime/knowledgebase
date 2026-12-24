@@ -4,7 +4,7 @@ id: c25322c4-5d3e-445d-aa19-13e93dd11c80
 
 # Vectors 3: The Dot and Cross Products
 
-The dot product turns two vectors into one number that says how much they point the same way, and the cross product turns them into a third vector at right angles to both.
+**Multiplying two vectors isn't like multiplying two numbers.**
 
 ## Before you start
 <!-- bite: e5c76de5-168a-4922-bb25-0be309940b70 -->

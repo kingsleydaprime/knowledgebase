@@ -4,7 +4,7 @@ id: 8a21710f-0ded-4cd6-9d07-63fd98c81782
 
 # Modelling 5: Translational Mechanical Systems
 
-A mechanical system moving in straight lines is built from masses, springs and dampers, and writing Newton's law at each moving point gives its transfer function.
+**Masses, springs and dampers are enough to model almost any machine that moves in a straight line.**
 
 ## Before you start
 <!-- bite: 0c06ea5a-e55d-462b-8ba8-7ec852350ed7 -->

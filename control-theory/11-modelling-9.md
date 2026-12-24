@@ -4,7 +4,7 @@ id: db499012-db77-472f-9aae-a9c3a1d256c0
 
 # Modelling 9: Thermal Systems
 
-A heated block warming up and a tank filling up obey the same first-order lag as an RC circuit — only the units change.
+**A block of metal warming up and a tank of water filling up follow the same equation as a charging capacitor.**
 
 ## Before you start
 <!-- bite: b5388258-1fc2-462e-9191-99ee4f8a1376 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What this lesson covers
 <!-- bite: f46551cf-9543-44b4-8d44-f8658d2367e2 -->
 
-[[control-theory/03-modelling-1|Lesson 03]] to [[control-theory/10-modelling-8|lesson 10]] modelled cars, circuits, suspensions and motors. Two big families of plant are still missing: things that heat up and cool down, and things that fill and drain. They matter because process control — the chemical plant, the air conditioner, the water tank — is mostly thermal and fluid, and because their equations are the first-order lag of [[control-theory/10-modelling-8|lesson 10]] wearing different units. Nothing new needs inventing: a balance law, a storage term, a resistance, and the same transform as [[control-theory/03-modelling-1|lesson 03]].
+[[control-theory/03-modelling-1|Lesson 03]] to [[control-theory/10-modelling-8|lesson 10]] modelled cars, circuits, suspensions and motors. Two big families of plant are still missing: things that heat up and cool down, and things that fill and drain. They matter because process control — the chemical plant, the air conditioner, the water tank — is mostly thermal and fluid. Nothing new needs inventing: a balance law, a storage term, a resistance, and the same transform as [[control-theory/03-modelling-1|lesson 03]].
 
 ## Think of it like this
 <!-- bite: 1a4033dc-5d3b-40cf-9e55-207eca0f80cc -->

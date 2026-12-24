@@ -4,7 +4,7 @@ id: 23717f93-deaf-43d8-ac66-234761194ba7
 
 # Wallets and Connection
 
-A crypto wallet is an app that keeps your secret keys and uses them to sign the things you send to a blockchain. Despite the name, it does not hold your coins; those are recorded on the chain itself. This lesson shows how wallets work and how a website connects to one when you click "Connect wallet".
+**When you click "Connect wallet", the website never gets your secret keys.**
 
 ## What a wallet is
 <!-- bite: 5598962f-d712-43c6-9fe8-2d3cc702622c -->

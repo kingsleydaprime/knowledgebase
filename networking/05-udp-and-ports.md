@@ -4,12 +4,12 @@ id: a8d81f2f-bce7-40c5-94b8-ee4b187764fa
 
 # UDP & Ports — The Minimum Viable Transport
 
-A port is a number that says which app on a device a message is for, and UDP is the simplest way of sending messages to that app. Your phone runs many apps at once, so it needs a way to hand each message to the right one. Online games and voice calls often use UDP because it is quick.
+**Online games and voice calls often use UDP because it is quick.**
 
 ## What UDP is
 <!-- bite: 62329b1c-4c0c-4ff4-8fdf-cc0378383c41 -->
 
-Eight bytes of header. That's the entire protocol:
+A **port** is a number that says which app on a device a message is for. **UDP** is the simplest way of sending a message to that app. Its header is eight bytes, and that's the entire protocol:
 
 ```text
  0                   16                  32

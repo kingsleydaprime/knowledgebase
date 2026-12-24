@@ -4,12 +4,12 @@ id: 1291ce41-a7bc-4a4b-bbb8-5631985413c5
 
 # Web Servers & Proxies
 
-A web server is a program that receives requests from browsers and apps and sends back pages or data. A proxy is a program that sits in the middle and passes requests along on someone's behalf. In most real setups, a web server like Nginx sits in front of the app and handles security, traffic and caching for it.
+**Nearly every website you open has a web server standing in front of it, like a receptionist.**
 
 ## What a web server does
 <!-- bite: 32e10085-05cb-49d4-ac30-ffee00de9afb -->
 
-A web server accepts HTTP(S) requests and either serves static files or hands the request to an application. In almost every real deployment it does far more than "serve files" — it **terminates TLS**, **reverse-proxies** to app processes, **load-balances**, and **caches**. Understanding those four jobs is the point of this note.
+A web server accepts HTTP(S) requests and either serves static files or hands the request to an application. A **proxy** is a program that sits in the middle and passes requests along on someone's behalf. In almost every real deployment, a web server does far more than "serve files" — it **terminates TLS**, **reverse-proxies** to app processes, **load-balances**, and **caches**. Understanding those four jobs is the point of this note.
 
 ## Forward proxy vs reverse proxy
 <!-- bite: b4746eae-1826-4daa-b45a-ac00ae7be519 -->

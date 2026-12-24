@@ -4,9 +4,14 @@ id: b2687fd3-d3a8-4ff8-8711-074e029c69e0
 
 # DevSecOps
 
+**DevSecOps builds security checks into every step of making software, instead of leaving them for the end.**
+
+## What DevSecOps is
+<!-- bite: cf2a72d5-feb4-404c-88af-03f7027c80ff -->
+
 Security's traditional shape was a **gate**: build for months, hand the finished thing to a security team, wait for a review, fix what comes back. That works at one release a quarter. It does not survive forty deploys a day — the gate is either bypassed or it becomes the [[devops/12-sre-and-platform-engineering/01-how-delivery-practice-evolved|bottleneck]], and in practice it becomes both.
 
-**DevSecOps is the same move DevOps made, applied to security: stop treating it as a phase owned by another team, distribute it across the pipeline, and automate the parts a machine can do.**
+DevSecOps is the move DevOps made, applied to security: every team shares the work, and a machine does the parts a machine can do.
 
 The slogan is *shift left* — move security checks earlier, where defects are cheap. A vulnerability caught in the editor costs minutes. The same vulnerability caught in production costs an incident, a disclosure, and possibly a regulator.
 

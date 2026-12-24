@@ -1,5 +1,9 @@
 # Concurrency Exercises
 
+**You learn concurrency by writing code that many threads hit at the same time.**
+
+## What the exercises are
+
 Two unsolved exercises to build the reps that [[languages/01-java/02-jvm-and-concurrency/02-concurrency|Concurrency]] only gives you the vocabulary for. Each folder has a stub class (every method throws `UnsupportedOperationException("implement me")`) and a test file that exercises correctness under single-threaded use, blocking behavior, and concurrent load. No JUnit, no build tool — just the JDK.
 
 **These are deliberately unsolved.** No reference implementation lives in this vault or anywhere in this repo's history — writing the solution yourself is the entire point. If you want to check your understanding against a known-correct implementation afterward, do that as a separate step once you've got your own passing.

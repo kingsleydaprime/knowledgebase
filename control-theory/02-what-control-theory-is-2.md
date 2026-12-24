@@ -4,7 +4,7 @@ id: 30283b40-e0c0-43bc-8883-eb15bf4c7375
 
 # What Control Theory Is 2: Costs, Feedforward and Requirements
 
-Feedback has a price, a partner called feedforward, and a list of numbers that say whether a loop is good.
+**Feedback isn't free: it can make a calm system shake itself apart.**
 
 ## Before you start
 <!-- bite: cad0d58f-e293-4e01-a0d3-e729ac15324e -->

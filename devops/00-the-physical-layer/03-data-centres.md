@@ -4,12 +4,14 @@ id: 51142678-9287-4890-9321-8767b851977b
 
 # Data Centres
 
-A server has to live somewhere. Under a desk works until it doesn't — until the cleaner unplugs it, the room hits 40°C in August, or the building loses power for six hours. **A data centre is a building whose entire purpose is to remove those failure modes**, and it is more interesting than it sounds, because its constraints leak upward into things you'll actually configure.
+**A data centre is a building whose whole job is to keep servers running.**
 
 ## What the building is actually for
 <!-- bite: 4e899d37-9f37-473a-833f-45542230b1d5 -->
 
-Four things, in rough order of how much they cost:
+A server has to live somewhere. Under a desk works until it doesn't: the cleaner unplugs it, the room hits 40°C in August, or the building loses power for six hours. The building takes those problems away, and its limits show up later in things you'll configure yourself.
+
+It gives you four things, in rough order of how much they cost:
 
 1. **Power that doesn't stop** — mains, plus UPS batteries for the seconds-to-minutes gap, plus diesel generators for the hours-to-days gap
 2. **Heat removal** — a fully loaded rack dissipates 5–20 kW as heat, and a hall has hundreds of racks

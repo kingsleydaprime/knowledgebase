@@ -4,7 +4,7 @@ id: 1c975e42-a461-4bc8-85ce-d9596af388a4
 
 # Modelling 1: From Physics to Transfer Functions
 
-A transfer function is a short formula that says how a system's output follows its input, built from the physics of the system.
+**A transfer function is a short formula that says how a system's output follows its input, built from the physics of the system.**
 
 ## Before you start
 <!-- bite: e5ede509-7bf8-4b9a-b8e0-dc2cf127b654 -->

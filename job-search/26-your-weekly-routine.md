@@ -4,7 +4,7 @@ id: cc395a41-de19-4382-9616-073bf88be0d3
 
 # Your Weekly Routine
 
-You've learned every step. Now comes the part most people skip: doing them again next week, and the week after, until an offer lands.
+**Job offers come from doing the same few steps every week, not from doing them once.**
 
 ## Before you start
 <!-- bite: d3b3501a-2d36-4823-9a9a-91e25de230a1 -->
@@ -22,9 +22,11 @@ After this lesson you will be able to:
 ## What a weekly routine is
 <!-- bite: b0256dee-e798-4c5a-9b65-a0194b185f2b -->
 
+You've learned every step. Now each one needs a day of the week.
+
 **A weekly routine is a fixed pattern of job search work you repeat every week: finding and qualifying opportunities on some days, and researching, applying and reaching out on others, with every action recorded in your tracker.**
 
-It turns the method from "something I did once" into a habit, so the search keeps moving whether you feel like it or not.
+It keeps the search moving whether you feel like it or not.
 
 ## Think of it like this
 <!-- bite: 49d4027b-352d-4ad4-add7-15e54b9bba45 -->

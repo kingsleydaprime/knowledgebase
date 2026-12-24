@@ -4,7 +4,7 @@ id: 2a596762-12d7-4466-bc24-5baacafc05e9
 
 # Block Diagrams 1: Connections and the Feedback Rule
 
-A block diagram draws a system as boxes of transfer functions joined by arrows, and three connection rules combine them.
+**A block diagram is a map of a system: boxes for the parts, arrows for the signals.**
 
 ## Before you start
 <!-- bite: fafae28f-3e8e-4e52-9eb7-635810e9fa99 -->

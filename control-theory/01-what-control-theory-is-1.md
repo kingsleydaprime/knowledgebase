@@ -4,7 +4,7 @@ id: 99b31524-be89-4cfa-be92-04c78db7f2be
 
 # What Control Theory Is 1: The Feedback Loop
 
-Control theory is the maths of making a system do what you want, automatically, by measuring it and correcting it over and over.
+**Control theory is the maths of making a system do what you want, automatically, by measuring it and correcting it over and over.**
 
 ## Before you start
 <!-- bite: 48351add-5965-4389-8b2d-aff723d9f11f -->
@@ -29,7 +29,7 @@ The obvious way is to work out the right input and apply it: press the accelerat
 3. **Things drift.** Tyres wear, batteries sag, parts heat up.
 4. **Some systems are unstable.** A drone or a balancing robot falls over without constant correction.
 
-Control theory is the maths of making a system behave in spite of all four. Its main tool is the **feedback loop**: measure, compare, correct, again and again.
+Control theory deals with all four using one main tool, the **feedback loop**: what the system actually did is fed back to help decide the next push.
 
 ## Think of it like this
 <!-- bite: 8157d00a-f4fc-4447-b893-1371b921d562 -->

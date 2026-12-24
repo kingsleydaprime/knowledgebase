@@ -4,10 +4,12 @@ id: ad5b1e71-f46d-4769-a7e0-32541b2a2e6b
 
 # Arithmetic, Precision and Rounding
 
-Arithmetic and rounding bugs are mistakes in how a smart contract does maths, such as dividing and quietly losing the remainder. Solidity has no decimal numbers, so 7 divided by 2 gives 3. Small rounding errors like that can be repeated many times to drain real money, and this lesson shows how to avoid them.
+**Small rounding errors in a smart contract can be repeated until real money is gone.**
 
 ## What changed in 0.8, and what didn't
 <!-- bite: 1a2d25e8-d87c-4553-b9ec-1b297feb1040 -->
+
+Arithmetic and rounding bugs are mistakes in how a smart contract does maths, such as dividing and quietly losing the remainder. Solidity has no decimal numbers, so these are easy to make.
 
 **Solidity 0.8+ checks overflow and underflow automatically.** SafeMath is obsolete; tutorials that import it predate 2021.
 

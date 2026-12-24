@@ -4,7 +4,7 @@ id: 2b3ab492-f12a-43ca-befe-815c91f7e5c4
 
 # Vectors 2: The Line Between Two Points
 
-The line between two points is every place you can reach by starting at one point and walking part of the way to the other.
+**The line between two points is every place you can reach by starting at one point and walking part of the way to the other.**
 
 ## Before you start
 <!-- bite: f789e966-7a8d-48e9-bb90-bf2fa1727feb -->

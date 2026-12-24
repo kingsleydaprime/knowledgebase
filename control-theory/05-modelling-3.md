@@ -4,7 +4,7 @@ id: 126ae950-2150-427e-be0f-b8415c8ae56d
 
 # Modelling 3: Transfer Functions of Electrical Circuits
 
-Electrical circuits get their transfer functions straight from impedances: each component becomes an expression in $s$, and circuit rules you already know do the rest.
+**You can get a circuit's transfer function without writing a single differential equation.**
 
 ## Before you start
 <!-- bite: 82b492bf-20df-473a-84ed-01a7810da005 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What this lesson covers
 <!-- bite: c9e10d86-c978-43af-abd1-932a81e5f416 -->
 
-[[control-theory/03-modelling-1|Lesson 03]] built the car's transfer function from a differential equation. For circuits there's a quicker road: write each component as an **impedance** in $s$, and treat it like a resistor. Then voltage dividers, loop equations and op-amp formulas give the transfer function directly, with no differential equation in sight.
+[[control-theory/03-modelling-1|Lesson 03]] built the car's transfer function from a differential equation. For circuits there's a quicker road: write each component as an **impedance** in $s$, and treat it like a resistor. Then voltage dividers, loop equations and op-amp formulas give the transfer function directly.
 
 ## Think of it like this
 <!-- bite: 1fc4b386-1400-4d6d-a77c-e24efc67e36d -->

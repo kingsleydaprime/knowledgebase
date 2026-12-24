@@ -4,7 +4,7 @@ id: 4afcaeaf-20a5-4cd6-aace-de5f0201b37a
 
 # Vectors 1: Points, Vectors and the Journey from A to B
 
-A vector is a quantity with a size and a direction, like "walk 3 steps right and 4 steps up".
+**"Walk 3 steps right and 4 steps up" is a vector.**
 
 ## Before you start
 <!-- bite: 2bd52e96-e21b-4511-a991-bcf8be143b1e -->

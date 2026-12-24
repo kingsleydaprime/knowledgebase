@@ -4,7 +4,7 @@ id: 2eb5b75c-8a2a-4576-9fc5-98efe345b5b7
 
 # Modelling 6: Rotational Systems, Gears and the DC Motor
 
-Rotating systems follow the same laws as straight-line ones, with torque, angle and inertia, and gears and a DC motor complete the plant.
+**Newton's law works for spinning things too: force becomes torque, and distance becomes angle.**
 
 ## Before you start
 <!-- bite: fa8d9adb-2b7e-45fb-86a3-4d68bcd8d650 -->

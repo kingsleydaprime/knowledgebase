@@ -4,7 +4,7 @@ id: 00e55378-18ca-45e6-aaab-7a42974e54e0
 
 # Making Your Plan
 
-Twenty-five lessons, more than twenty jobs. Now you choose, and write it down.
+**After more than twenty jobs, the hard part is choosing one.**
 
 ## Before you start
 <!-- bite: d39c87db-ab82-41a5-bdfa-6bcdaaff53cd -->

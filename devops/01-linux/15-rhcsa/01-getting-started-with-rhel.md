@@ -4,16 +4,12 @@ id: 41a43a42-9725-4b7d-b69e-05c00d72341c
 
 # Getting Started with Red Hat Enterprise Linux
 
-> RHCSA V10
-
-Part of [[devops/01-linux/15-rhcsa/index|RHCSA V10]].
-
----
+**Red Hat Enterprise Linux starts life as Fedora, a free Linux anyone can install.**
 
 ## What RHEL actually is
 <!-- bite: 3692db4d-253d-44c8-93ba-f854e1c21709 -->
 
-Red Hat Enterprise Linux is the commercial, enterprise-support Linux distribution from Red Hat (owned by IBM since 2019). The product isn't really the software — RHEL's source is public — the product is the **support contract, certification, and stability guarantee**. Companies pay for RHEL because when something breaks in production, there's a phone number to call and a guaranteed fix timeline — an **SLA (Service Level Agreement)**, a contractual promise like "critical issues get a first response within 1 hour, resolved within 4."
+Red Hat Enterprise Linux (RHEL), the system taught in [[devops/01-linux/15-rhcsa/index|RHCSA V10]], is the commercial, enterprise-support Linux distribution from Red Hat (owned by IBM since 2019). The product isn't really the software — RHEL's source is public — the product is the **support contract, certification, and stability guarantee**. Companies pay for RHEL because when something breaks in production, there's a phone number to call and a guaranteed fix timeline — an **SLA (Service Level Agreement)**, a contractual promise like "critical issues get a first response within 1 hour, resolved within 4."
 
 This is the single biggest mental shift coming from Ubuntu/Debian: on your personal machine, "free and community-supported" is fine. In an enterprise data center running a bank's core systems, someone needs to be contractually liable when it breaks.
 

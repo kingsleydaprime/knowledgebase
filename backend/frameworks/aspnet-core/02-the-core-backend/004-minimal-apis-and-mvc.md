@@ -4,7 +4,7 @@ id: 113ac0f5-ac06-4949-84ef-28726c3c5d22
 
 # Minimal APIs and MVC
 
-Routing left every menu declaration as a call on the app, written inline in one program. But ASP.NET Core offers a second way to declare the same endpoints — as controller classes — and the subject must choose which way its apps will speak. Both are ASP.NET Core; choosing is this lesson's job.
+**Every endpoint in ASP.NET Core can be written in two styles, and a project is easier to read when it picks one.**
 
 ## Before you start
 <!-- bite: a5ab8111-784b-40f3-b6c1-0b57508bfd4a -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What the two styles are
 <!-- bite: a645dc17-b6c9-4acf-aafc-65390dddd6ed -->
 
-**Minimal APIs and MVC are two declaration styles inside one framework.** A Minimal API declares an endpoint where you stand, as a call like `menu.MapGet("/{dishId:int}", handler)`. An MVC controller declares endpoints as methods on a class, each method's route written as an attribute above it. Underneath, both feed the same routing engine, the same dependency injection and the same pipeline — the index is explicit that they are styles within ASP.NET Core, not competing frameworks, so this subject has one subject and one decision, not two subjects.
+Routing left every menu declaration as a call on the app, written inline in one program. That is the first style, the **Minimal API**: you declare an endpoint where you stand, as a call like `menu.MapGet("/{dishId:int}", handler)`. The second style is the **MVC controller**: it declares endpoints as methods on a class, each method's route written as an attribute above it. Underneath, both feed the same routing engine, the same dependency injection and the same pipeline, so you are choosing a style, not a framework.
 
 That shared underneath is what makes the choice a declaration choice rather than a capability cliff. Nothing in routing's pin, statuses or journeys changes when the declaration changes; what changes is how much ceremony stands between the reader and the handler, and who imposes the application's structure — the framework or you.
 

@@ -4,7 +4,7 @@ id: 57f2340d-077a-4563-8712-654b1245c9bd
 
 # Block Diagrams 3: Multiple Inputs and Disturbances
 
-When a system has several inputs, such as a reference and a disturbance, superposition finds the output: take one input at a time, reduce, and add the results.
+**When several inputs act on a linear system at once, you can work out each one alone and add the answers.**
 
 ## Before you start
 <!-- bite: 848f3a8c-f337-4a61-bed3-23b5af625955 -->

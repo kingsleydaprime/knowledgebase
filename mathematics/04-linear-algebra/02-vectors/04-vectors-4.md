@@ -4,7 +4,7 @@ id: 599b14c1-fca7-4ebd-9047-900ca1bb9036
 
 # Vectors 4: Vectors with Any Number of Parts
 
-A vector can have any number of parts, like a document stored as how often each of 50,000 words appears, and every rule from parts 1 to 3 still works on it.
+**A vector can have thousands of parts and still follow the same rules as one with two.**
 
 ## Before you start
 <!-- bite: f27822a4-c826-4657-9b94-1d6079b88f3c -->
@@ -23,7 +23,7 @@ You can add and scale vectors and find their length ([[mathematics/04-linear-alg
 
 In parts 1 to 3 every vector had 2 or 3 parts, so you could draw it as an arrow. Plenty of useful vectors have far more.
 
-A document can be stored as how often each word in the dictionary appears in it: one part per word, so maybe 50,000 parts. An AI model stores the meaning of a sentence as a list of 1,536 numbers. Neither can be drawn. But the **rules** don't change: you can still add them, scale them, take dot products, measure angles, and ask whether two point the same way.
+A document can be stored as how often each word in the dictionary appears in it: one part per word, so maybe 50,000 parts. An AI model stores the meaning of a sentence as a list of 1,536 numbers. Neither can be drawn, but you can still add them, scale them, take dot products, measure angles, and ask whether two point the same way.
 
 That's this lesson. Everything is done with formulas on the parts, so nothing depends on being able to picture it.
 

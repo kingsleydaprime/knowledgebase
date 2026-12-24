@@ -4,10 +4,12 @@ id: aff30812-3cf7-41d5-bab0-73039122ef81
 
 # Components and Composition
 
-A component is a small, named piece of a user interface, like a button, a card or a chat bubble, that you can reuse. Composition is building bigger screens by putting components together. A feed in Instagram, for example, is the same post component repeated with different content.
+**An Instagram feed is one post component, repeated with different content.**
 
 ## What a component is for
 <!-- bite: 61b81424-4c98-4a26-aa90-4a7e450e2f15 -->
+
+A **component** is a small, named piece of a user interface, like a button, a card or a chat bubble, that you can reuse. **Composition** is building bigger screens by putting components together.
 
 **A component is a boundary**: a name, a contract (props), and something you can reason about without reading its insides. **Same move as a function** → [[programming-fundamentals/08-functions|functions]].
 

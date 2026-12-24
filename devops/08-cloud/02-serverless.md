@@ -4,12 +4,12 @@ id: 56409702-5165-4d25-bc84-aad4fbdc2f4a
 
 # Serverless
 
-Serverless is a way of running code where the cloud company looks after the servers for you. You give it a function or a container, and it runs it only when it is needed, scales it up when busy and charges you per use. There are still servers; you just never manage them.
+**Serverless still uses servers; you just never look after them.**
 
 ## What serverless means
 <!-- bite: 2873240c-ab2a-464d-93b6-5f28fca8ca59 -->
 
-"Serverless" doesn't mean no servers — it means *you* don't manage them. You hand the provider a function (or a container), and it runs, scales, and bills per-invocation, scaling to **zero** when idle. The name is marketing; the real properties are: no server management, automatic scaling, and pay-per-use with no idle cost.
+You hand the cloud provider a function (or a container), and it runs, scales, and bills per-invocation, scaling to **zero** when idle. The name is marketing; the real properties are: no server management, automatic scaling, and pay-per-use with no idle cost.
 
 The two main flavors:
 

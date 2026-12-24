@@ -4,12 +4,14 @@ id: 7393d50c-1e00-471d-bd9d-48317b0db733
 
 # Digital Filters
 
-A digital filter is a calculation on a signal's numbers that lets some frequencies through and blocks others. It is how a computer removes hum, cuts noise or boosts bass. The bass boost on a speaker and the background-noise removal on a video call are digital filters.
+**The bass boost on a speaker and the noise removal on a video call are both digital filters.**
 
 ## What a filter is
 <!-- bite: d99eef22-a6e3-4f66-ba1a-5b5127fbdd33 -->
 
-By type of what it passes:
+> **A digital filter is a calculation on a signal's numbers that lets some frequencies through and blocks others.**
+
+Filters are named after what they let through:
 
 ```text
    low-pass    ▔▔▔╲___     keep low frequencies, cut high   (smoothing, anti-alias)

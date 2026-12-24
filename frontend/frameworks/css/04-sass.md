@@ -4,7 +4,7 @@ id: 43e8af41-c264-4d53-b49c-0b56a928cf41
 
 # Sass
 
-> **[Intermediate]** · What it gave CSS, how much of that is now native, and whether to start a new project with it.
+**Sass is a language that turns into ordinary CSS before the browser sees it.**
 
 ## What it was for
 <!-- bite: d1485e18-0e14-41e2-bb17-5df3a8854f7f -->

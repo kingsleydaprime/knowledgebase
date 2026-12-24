@@ -4,7 +4,7 @@ id: 42201742-234e-48de-b770-7a4ee9d5d41c
 
 # Block Diagrams 2: Reduction Rules
 
-Any single-input, single-output block diagram reduces to one block by combining connections and moving points past blocks.
+**Any block diagram with one input and one output, however tangled, can be squeezed into a single block.**
 
 ## Before you start
 <!-- bite: b0b18c96-45cb-4e77-a0f7-283899328f88 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What block diagram reduction is
 <!-- bite: 6b1fff2d-5283-4c51-9eea-32bd9fed9241 -->
 
-Real diagrams aren't one tidy loop. A motor drive has a current loop inside a speed loop inside a position loop; a feedback path may start in the middle of the forward path. The three rules of lesson Block Diagrams 1 only apply when blocks are *already* in series, parallel or a single loop. **Reduction** rearranges the diagram, without changing what it does, until those rules apply, ending in the canonical single loop and then one block.
+Real diagrams aren't one tidy loop. A motor drive has a current loop inside a speed loop inside a position loop; a feedback path may start in the middle of the forward path. The three rules of lesson Block Diagrams 1 only apply when blocks are *already* in series, parallel or a single loop. **Reduction** rearranges the diagram, without changing what it does, until those rules apply.
 
 ## Think of it like this
 <!-- bite: 806c8df3-499f-4147-8a95-78d47e717af2 -->

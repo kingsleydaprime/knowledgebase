@@ -4,10 +4,12 @@ id: 10b8e179-8380-4c9e-a3fd-f4df9a0c689c
 
 # MEV, Front-Running and Transaction Ordering
 
-Front-running is when someone sees your transaction waiting to run and pushes their own transaction in ahead of it to profit from yours. On a blockchain, your trade sits in public view for a few seconds before it runs. You still get your trade, just at a worse price, and this lesson explains how that happens and how to protect yourself.
+**On a public blockchain, other people can usually see your trade before it runs.**
 
 ## What MEV is
 <!-- bite: 8dd15dc3-5499-4935-9dbd-e76a249b44ae -->
+
+**Front-running** is when someone sees your transaction waiting to run and pushes their own in ahead of it to profit from yours. You still get your trade, just at a worse price. Front-running is one way to collect MEV.
 
 **Maximal Extractable Value**: profit obtainable by including, excluding, or reordering transactions within a block, beyond the ordinary block reward and fees.
 

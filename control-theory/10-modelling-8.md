@@ -4,7 +4,7 @@ id: 8d76bc56-1650-45b3-9235-468b2493c0d0
 
 # Modelling 8: Linearisation and System Identification
 
-Linearisation makes a curved plant straight near one operating point, identification measures a model you can't derive, and most results come out in one of two standard forms.
+**Zoom in close enough on a smooth curve and it looks like a straight line.**
 
 ## Before you start
 <!-- bite: 1fc7c658-7460-4f05-9ce0-abea541ebbd5 -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What this lesson covers
 <!-- bite: 63fbfb3b-f0f0-4d01-8a0b-c50240901c5f -->
 
-Every modelling lesson so far assumed the plant was linear and that we knew its numbers. Neither is quite true. Real drag isn't a straight line in speed, and some plants are too messy to write down at all. Linearisation and identification are how engineers get a usable transfer function anyway.
+Every modelling lesson so far assumed the plant was linear and that we knew its numbers. Neither is quite true. Real drag isn't a straight line in speed, and some plants are too messy to write down at all. Engineers get a usable transfer function anyway, in two ways: **linearisation** makes a curved plant straight near one operating point, and **identification** measures a model you can't derive.
 
 ## Think of it like this
 <!-- bite: 3947b1e9-73bd-4899-95ad-2499d24ea02e -->

@@ -1,5 +1,9 @@
 # Skill Files and Their Frontmatter
 
+**A skill teaches an AI agent how to do one kind of job.**
+
+## What a skill file is
+
 An **agent skill** is a folder containing a `SKILL.md`: a markdown file with a
 YAML frontmatter block on top and instructions below it. The agent reads the
 frontmatter of every installed skill up front, and loads a skill's *body* only

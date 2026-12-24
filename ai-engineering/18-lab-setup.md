@@ -4,10 +4,12 @@ id: a35d9866-466c-4236-ae76-15a2cd3896c3
 
 # Lab Setup
 
-Notes 1–17 are the map. This is where the reps start. The same pattern as [[cybersecurity/02-ethical-hacking/05-home-lab-setup|the ethical-hacking home lab]] and the [[devops/01-linux/15-rhcsa/15-practice-exercises|RHCSA practice set]]: stand the lab up once, then work through the exercises against it.
+**You set the lab up once, then do every exercise in it.**
 
 ## What you need
 <!-- bite: 5bd2263a-5d1b-4a60-bb57-c30885ed8110 -->
+
+If you've used [[cybersecurity/02-ethical-hacking/05-home-lab-setup|the ethical-hacking home lab]] or the [[devops/01-linux/15-rhcsa/15-practice-exercises|RHCSA practice set]], this one works the same way.
 
 | | |
 |---|---|

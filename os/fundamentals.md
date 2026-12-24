@@ -1,5 +1,7 @@
 # Operating Systems
 
+**Every program on your computer runs with the operating system's permission.**
+
 ## What is an operating system?
 In my words, an OS is the middle man between an application software and the hardware and manages everything.
 

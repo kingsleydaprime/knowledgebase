@@ -4,12 +4,12 @@ id: fe91a0eb-cee4-4eeb-8281-8a6be5ece40a
 
 # Cloud Fundamentals
 
-The cloud is computers in someone else's data centre that you rent by the hour and control over the internet. Instead of buying servers, a company pays only for what it uses. Most apps on your phone, from banking to music streaming, run on cloud computers from companies like AWS, Azure or Google.
+**Most apps on your phone, from banking to music, run on computers their makers rent instead of own.**
 
 ## What "the cloud" actually is
 <!-- bite: aee49e04-0c83-4bca-a21c-1885614bbc2e -->
 
-The cloud is someone else's computers, rented by the hour (or the millisecond), with an API in front of them. You trade capital expense (buying servers) for operating expense (paying for use), and you trade control for speed — you can have a database or a fleet of machines in minutes instead of weeks, but you're now depending on a provider's abstractions and pricing.
+The cloud is someone else's computers, rented by the hour (or the millisecond), with an API in front of them. The big companies renting them out are AWS, Azure and Google. You trade capital expense (buying servers) for operating expense (paying for use), and you trade control for speed — you can have a database or a fleet of machines in minutes instead of weeks, but you're now depending on a provider's abstractions and pricing.
 
 The three service models, by how much the provider manages:
 

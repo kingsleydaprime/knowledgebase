@@ -4,7 +4,7 @@ id: 856560ef-f876-45b7-a4a7-5451df707d6c
 
 # Cyber Security Engineer
 
-Every system you've met in this subject can be attacked. Security engineers stop that. And AI has just given attackers new targets.
+**Every system a company runs can be attacked, and stopping that is somebody's job.**
 
 ## Before you start
 <!-- bite: 26adf622-4997-47c6-a916-858ef1dc9bee -->

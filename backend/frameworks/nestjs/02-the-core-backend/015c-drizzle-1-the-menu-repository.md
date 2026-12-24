@@ -4,7 +4,7 @@ id: 98700fbd-47cc-49a0-85df-f6a836ee713b
 
 # Optional 015c: Drizzle 1 — The Menu Repository
 
-Prisma put a generated client between you and the SQL; Drizzle refuses that distance. This lesson builds the Drizzle menu repository.
+**Drizzle lets you write SQL in TypeScript, and the compiler catches a misspelt column name.**
 
 ## Before you start
 <!-- bite: 91e0fcdf-92d2-427d-85be-51fca7be723b -->
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What Drizzle is, in this lesson
 <!-- bite: 89ba68ee-46b5-4298-b30c-085c3d7006ee -->
 
-Drizzle ORM is a schema-plus-query-builder pair. The schema is TypeScript objects describing tables; queries are a fluent builder that mirrors SQL (`db.select().from(dishes).where(...)`); `drizzle-kit` is its companion CLI, generating migration SQL files from schema changes. There is no generated client and no separate schema language to learn — the schema *is* code in your project, type-checked like any other. Its relational API (asking for an order "with" its dish) is an optional layer on top, which 015d visits after the hand-written joins.
+Prisma put a generated client between you and the SQL; Drizzle refuses that distance. Drizzle ORM is a schema-plus-query-builder pair. The schema is TypeScript objects describing tables; queries are a fluent builder that mirrors SQL (`db.select().from(dishes).where(...)`); `drizzle-kit` is its companion CLI, generating migration SQL files from schema changes. There is no generated client and no separate schema language to learn — the schema *is* code in your project, type-checked like any other. Its relational API (asking for an order "with" its dish) is an optional layer on top, which 015d visits after the hand-written joins.
 
 ## Where we stopped
 <!-- bite: 4180ab0f-94d8-4946-8bb8-d676226c0445 -->

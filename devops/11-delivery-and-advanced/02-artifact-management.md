@@ -4,12 +4,12 @@ id: b19cdb23-4296-45c2-b47a-2383a5f73e96
 
 # Artifact Management
 
-An artifact is the finished, packaged result of a build, such as a container image or an app package, ready to deploy. Artifact management is storing those packages in one place with clear version numbers. That way the exact package that passed the tests is the one that goes live.
+**The exact package that passed the tests should be the one that goes live.**
 
 ## What an artifact is
 <!-- bite: 46b112ef-219f-4069-9fd9-b7049fbdc2f8 -->
 
-An **artifact** is a build output — the packaged, deployable result of your CI pipeline: a container image, a `.jar`/`.war`, an npm/PyPI package, a compiled binary, a Helm chart. The [[devops/05-ci-cd/01-ci-cd-concepts|CI/CD principle "build once, promote the artifact"]] only works if there's somewhere to *store* that one build and pull it into each environment — that somewhere is an artifact repository.
+An **artifact** is a build output — the packaged, deployable result of your CI pipeline: a container image, a `.jar`/`.war`, an npm/PyPI package, a compiled binary, a Helm chart. The [[devops/05-ci-cd/01-ci-cd-concepts|CI/CD principle "build once, promote the artifact"]] only works if there's somewhere to *store* that one build and pull it into each environment — that somewhere is an artifact repository. **Artifact management** is keeping those packages in one place, with clear version numbers.
 
 ## Why a dedicated repository
 <!-- bite: f67dcbbe-bea3-4332-97fe-081445f2e9a3 -->

@@ -4,10 +4,12 @@ id: 17f6fc49-6ead-4afa-89fa-602221dd4735
 
 # Type Systems and Checking
 
-A type system is the set of rules a language uses to say what kind of value everything is and which operations are allowed on it. It is what stops you from adding a word to a number by mistake. This lesson covers how a compiler checks types and how it can work them out on its own.
+**A type system stops a program from doing things that make no sense, like adding a word to a number.**
 
 ## What a type system is
 <!-- bite: a97813f3-8d8a-4e49-97c5-bb5072d31244 -->
+
+A **type system** is the set of rules a language uses to say what kind of value everything is and which operations are allowed on it. Its formal definition is much tighter:
 
 > A type system is a **decidable, syntactic, conservative** method for proving the absence of certain program behaviours. — roughly, Benjamin Pierce
 

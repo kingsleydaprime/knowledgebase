@@ -4,9 +4,14 @@ id: ffc8bbbe-5986-432a-ae18-d2b8b1b50e60
 
 # What Desktop Development Is
 
+**A desktop app is a program installed on the computer itself, not a page opened in a browser.**
+
+## What desktop development is
+<!-- bite: c9ed983e-d9c0-4e60-8780-2a893aab637c -->
+
 Desktop applications were the default, then the web took nearly everything, and then a specific set of things came back: **editors, design tools, developer tooling, communication apps, media production, and anything that needs the filesystem, hardware, or to work offline.**
 
-VS Code, Figma's desktop app, Discord, Slack, Docker Desktop, Obsidian — the vault you're reading this in is a desktop app.
+VS Code, Figma's desktop app, Discord, Slack, Docker Desktop and Obsidian are all desktop apps. **Desktop development** is building programs like these.
 
 ## What actually differs from the web
 <!-- bite: fff12b3d-8354-454d-b87e-8ddde1124e66 -->
