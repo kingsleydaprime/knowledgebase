@@ -207,6 +207,8 @@ Controllers wrap; services never hear about it. `menu/MenuController.java` chang
 ## Trying every door
 <!-- bite: c8edaf6e-efcd-4308-ac62-31a988ea8953 -->
 
+First bring the test along. The list now sits inside `data`, so in `MenuControllerTest` change `$[0].name` to `$.data[0].name`. Then send these:
+
 ```bash
 curl -s http://localhost:8080/menu/2
 # {"data":{"id":2,"name":"Beans and plantain","priceNaira":1200,"available":true}}
@@ -393,5 +395,5 @@ But all our data still lives in lists that vanish on every restart. Mama added o
 ## About this lesson
 <!-- bite: 9366d6ae-c7de-4319-9417-bec86f8203ef -->
 
-- **Not run yet:** written from [[backend/frameworks/express/02-the-core-backend/010-errors-2|Errors and Structured Responses 2: One Error Handler]] in Spring idiom (the filter stamping a request ID the advice reads through `RequestContextHolder`, named doors by exception specificity instead of one middleware's branches, the interceptor keeping its own aligned answer, envelopes as controller return types), against the kind-vocabulary state Errors 1 created, and not run as a whole. The classes printed here were compiled while writing against hand-written Spring stubs with the local Java 21 as the full tree of this lesson's end state (30 files), and the refusal logic was executed in a scratch harness — the filter's reach, holder visibility during dispatch, Jackson's generic-record rendering, and every HTTP answer are not observed and are on this batch's live-check list.
+- **Run:** 2026-12-24, on Spring Boot 4.2.1 and Java 21.0.13. All six requests answered with the statuses and codes shown, each error with its own `requestId`, and the tests passed.
 - **Level:** Intermediate. Lesson 11, part 2 of 2 on errors, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers request-ID stamping and reading, completing the advice door table (route-not-found rename, method-not-allowed), aligning the write-it-yourself guard, and the `{ data, meta }` envelope on every success.

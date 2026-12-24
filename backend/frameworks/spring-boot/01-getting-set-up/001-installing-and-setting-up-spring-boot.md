@@ -43,7 +43,7 @@ Here's everything we'll install and check, in order. The blue boxes are the chec
 4. **Maven**: Maven is the build tool this project uses: it compiles the code, downloads the libraries the project declares, runs tests and packages the result. Its settings live in one file, `pom.xml`.
 5. **Wrapper**: The **Maven wrapper** is three small files (`mvnw`, `mvnw.cmd` and the files under `.mvn/`) committed with the project, which download and pin the exact Maven version the project needs on first run. With the wrapper there is no global Maven to install, and every developer builds with the same Maven.
 6. **pom.xml**: This is Maven's project file, short for **project object model**. It names the project, declares the Spring Boot parent whose versions everything inherits, and lists the dependencies, one per starter this app needs.
-7. **Starter**: A starter is a curated bundle of libraries plus the Boot auto-configuration that wires them. `spring-boot-starter-web` is the one that brings Spring MVC (model-view-controller, Spring's web layer) and the embedded Tomcat server.
+7. **Starter**: A starter is a curated bundle of libraries plus the Boot auto-configuration that wires them. `spring-boot-starter-webmvc` is the one that brings Spring MVC (model-view-controller, Spring's web layer) and the embedded Tomcat server.
 8. **Docker**: Docker runs programs in **containers**, small sealed boxes with everything the program needs. We use it to run PostgreSQL without installing it on your laptop.
 9. **Image**: An image is the packed-up program a container starts from, like `postgres:17`. You download it once and start as many containers from it as you like.
 
@@ -85,7 +85,7 @@ Now the project folder. Every lesson after this one works inside it, and the fol
 We generate it with **Spring Initializr** (start.spring.io), the official project generator, for two reasons: it writes a `pom.xml` whose versions agree with each other, and it commits the **Maven wrapper**, so nobody installs Maven globally. The choices, made aloud:
 
 - **Project:** Maven. (Gradle is the other common build tool; this subject follows Maven, for the predictability reasons in [[languages/01-java/03-tooling/01-build-tools|Build Tools]], and the wrapper pins its version either way.)
-- **Language:** Java. **Spring Boot:** the current 3.x line — the generator offers the newest patch in it today, and these lessons write `3.5.x` in prose and `3.5.0` in the `pom.xml` below as the line's starting patch; the exact patch you pick is a live check for this batch, not a claim. Spring Boot 3.x needs Java 17 or newer, and we are on 21 LTS because the vault's Java course is.
+- **Language:** Java. **Spring Boot:** 4.2. These lessons were run on `4.2.1`. If the page offers a newer 4.2 number, pick that: the last number only goes up for fixes. Spring Boot 4 needs Java 17 or newer, and we use 21 because the Java course does.
 - **Packaging:** Jar. **Java:** 21.
 - **Dependencies:** **Spring Web**, and nothing else yet. No Lombok, no database driver, no actuator: each arrives in the lesson that first uses it. (What a starter is, is term 7 above.)
 - **Group:** `com.mamaput`. **Artifact:** `mama-put`. **Name:** `mama-put`. That makes the generated package `com.mamaput.mamaput` — repetitive, and the standard result of those two fields, so we keep it rather than fighting the generator.
@@ -96,7 +96,7 @@ Generate and unzip it, move into the folder, and open `pom.xml`. The part that m
 <parent>
     <groupId>org.springframework.boot</groupId>
     <artifactId>spring-boot-starter-parent</artifactId>
-    <version>3.5.0</version>
+    <version>4.2.1</version>
 </parent>
 
 <properties>
@@ -106,14 +106,19 @@ Generate and unzip it, move into the folder, and open `pom.xml`. The part that m
 <dependencies>
     <dependency>
         <groupId>org.springframework.boot</groupId>
-        <artifactId>spring-boot-starter-web</artifactId>
+        <artifactId>spring-boot-starter-webmvc</artifactId>
+    </dependency>
+    <dependency>
+        <groupId>org.springframework.boot</groupId>
+        <artifactId>spring-boot-starter-webmvc-test</artifactId>
+        <scope>test</scope>
     </dependency>
 </dependencies>
 ```
 
-Read it as three decisions. The **parent** is where the versions come from: the web starter declares no version of its own, because the parent pins every library version for the whole project — one place to change, and the reason a beginner's `pom.xml` can be this short. The `java.version` property says which Java compiles the code. The single **dependency** is the starter you picked in the generator; everything MVC and Tomcat is its transitive baggage. `src/main/resources/application.properties` holds one generated line, `spring.application.name=mama-put`, and `src/main/java/com/mamaput/mamaput/MamaPutApplication.java` holds the generated application class whose `main` the next lesson opens.
+Read it as three decisions. The **parent** is where the versions come from: the web starter declares no version of its own, because the parent pins every library version for the whole project — one place to change, and the reason a beginner's `pom.xml` can be this short. The `java.version` property says which Java compiles the code. The first **dependency** is the starter you picked in the generator, and it brings Spring MVC and Tomcat with it. The second one is for tests, and the generator adds it for you. (Older projects and tutorials call the first one `spring-boot-starter-web`. Spring Boot 4 renamed it.) `src/main/resources/application.properties` holds one generated line, `spring.application.name=mama-put`, and `src/main/java/com/mamaput/mamaput/MamaPutApplication.java` holds the generated application class whose `main` the next lesson opens.
 
-**Done when** the `mama-put` folder exists, `pom.xml` shows the Boot parent, `java.version` 21 and the one web starter dependency, and `mvnw` sits in the project root.
+**Done when** the `mama-put` folder exists, `pom.xml` shows the Boot parent, `java.version` 21, the web starter and its test starter, and `mvnw` sits in the project root.
 
 ## Step 4: check that it all runs
 <!-- bite: afd08d26-9c90-4255-959b-8a8eb5c9b19b -->
@@ -298,7 +303,7 @@ Try each one before you open the answer.
    </details>
 
 7. <!-- q: mcq id="cb16b941" -->
-   The `spring-boot-starter-web` dependency in `pom.xml` declares no `<version>`. Where does its version come from?
+   The `spring-boot-starter-webmvc` dependency in `pom.xml` declares no `<version>`. Where does its version come from?
 
    - [x] The `spring-boot-starter-parent` declared at the top of `pom.xml`, which pins the library versions for the whole project
    - [ ] Maven downloads the newest starter it finds
@@ -348,6 +353,6 @@ You're done when `java -version` and `javac -version` printed 21, `javac Check.j
 ## About this lesson
 <!-- bite: bd6debab-d2e7-4a56-9603-d213213061b0 -->
 
-- **Not run yet:** written from the install steps of Temurin 21, Spring Initializr, Docker Desktop and Docker Engine, and not run on a fresh machine, so menu names, generated files and printed versions may differ a little. What was run while writing, on the author's machine: `java -version` and `javac -version` printed Temurin 21.0.13, the `Check.java` above compiled and printed its line, and the `String dish = 42` change was refused by `javac` with the error quoted. There was no Maven and no `postgres:17` image on that machine and nothing was downloaded to get them, so the wrapper, `spring-boot:run` and Docker checks are on this batch's live-check list.
+- **Run:** 2026-12-24, on Spring Boot 4.2.1 and Java 21.0.13. A project from Spring Initializr was unpacked, `./mvnw -v` printed Maven 3.10.2 with Java 21, the generated test passed, and an app with no matching route answered the 404 shown. **Not run:** the install steps on a fresh computer, and the Docker commands.
 - **Level:** Beginner. Lesson 01 of [[backend/frameworks/spring-boot/index|Spring Boot]]: installing and setting up, before the project is built from Spring Boot & Scheduling.
-- **Written:** 2026-12-14. Planned as a stub from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10. Pins decided aloud in step 3, because no toolchain was pinned in the existing Spring notes: Java 21 LTS (the Java course's pin), a Spring Boot 3.5.x line with `3.5.0` printed in the `pom.xml` as the line's starting patch (the exact newest patch is a live check, not a claim), Maven through the wrapper rather than a global install, and `postgres:17`. The project folder is `mama-put`, correcting the index blurb's `mama-put-api`, as every later lesson uses it.
+- **Written:** 2026-12-14. Planned as a stub from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10. Pins decided aloud in step 3, because no toolchain was pinned in the existing Spring notes: Java 21 LTS (the Java course's pin), Spring Boot 4.2 (moved from 3.5 on 2026-12-24, because free updates for 3.5 ended in June 2026), Maven through the wrapper rather than a global install, and `postgres:17`. The project folder is `mama-put`, correcting the index blurb's `mama-put-api`, as every later lesson uses it.

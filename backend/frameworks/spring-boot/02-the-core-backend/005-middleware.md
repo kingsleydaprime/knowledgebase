@@ -101,7 +101,7 @@ No registration code: a `@Component` filter is picked up by Boot and ordered aro
 ```text
 GET /menu -> 200 (2 ms)
 GET /menu/99 -> 404 (0 ms)
-PATCH /menu/2 -> 405 (0 ms)
+POST /menu/2 -> 405 (0 ms)
 ```
 
 (The numbers are illustrative — a duration is whatever your machine measures.) Read the shape slowly, because it shows the in-and-out idea from the everyday picture:
@@ -166,12 +166,12 @@ Read the trade as Spring reads it: `findDish` now throws a type that carries bus
 ## Middleware you guard with: `KitchenOnlyInterceptor`
 <!-- bite: a1d297b2-bf82-49ab-b89b-a6845683bd96 -->
 
-Not everything should run for every request, and the staff check belongs on the write routes only, as an interceptor — inside MVC, where the handler is already matched. Its refusal is problem details from the start, written with the app's `ObjectMapper` (Jackson's entry point, which Boot registers as a bean):
+Not everything should run for every request, and the staff check belongs on the write routes only, as an interceptor — inside MVC, where the handler is already matched. Its refusal is problem details from the start, written with the app's `ObjectMapper` (the main tool of Jackson, the library that turns Java objects into JSON; Boot makes one for you). Its import starts with `tools.jackson`, the new name in Jackson 3. Older tutorials show `com.fasterxml.jackson.databind`, which doesn't compile here:
 
 ```java
 package com.mamaput.mamaput.shared;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
+import tools.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.http.HttpStatus;
@@ -205,13 +205,13 @@ public class KitchenOnlyInterceptor implements HandlerInterceptor {
                 "kitchen-only");
         response.setStatus(HttpStatus.UNAUTHORIZED.value());
         response.setContentType("application/problem+json");
-        objectMapper.writeValue(response.getWriter(), body);
+        objectMapper.writeValue(response.getOutputStream(), body);
         return false;
     }
 }
 ```
 
-Three reading notes. First, `preHandle` returning `false` is the short-circuit: Spring does not call the handler, does not call later interceptors' `preHandle`, and does not call this interceptor's `afterCompletion`. What the interceptor wrote to the response *is* the answer, which is why it must write a complete problem body itself — the advice never sees a refusal, because no exception was thrown. Second, the method check belongs *inside* the interceptor, because the interceptor is registered for the resources' paths as a whole: reads pass, writes are checked. Third, `"jollof123".equals(...)` rather than `header.equals(...)` — the constant-first comparison makes a missing header a refused request instead of a `NullPointerException`.
+Four reading notes. First, `preHandle` returning `false` is the short-circuit: Spring does not call the handler, does not call later interceptors' `preHandle`, and does not call this interceptor's `afterCompletion`. What the interceptor wrote to the response *is* the answer, which is why it must write a complete problem body itself — the advice never sees a refusal, because no exception was thrown. Second, the method check belongs *inside* the interceptor, because the interceptor is registered for the resources' paths as a whole: reads pass, writes are checked. Third, `"jollof123".equals(...)` rather than `header.equals(...)` — the constant-first comparison makes a missing header a refused request instead of a `NullPointerException`. Fourth, the body goes to `getOutputStream()`, not `getWriter()`. The writer would label the answer with an old alphabet, `ISO-8859-1`, which has no `₦` in it.
 
 Register it where paths are decided, in a configuration class whose only job today is this list:
 
@@ -234,12 +234,12 @@ public class WebConfig implements WebMvcConfigurer {
     @Override
     public void addInterceptors(InterceptorRegistry registry) {
         registry.addInterceptor(kitchenOnlyInterceptor)
-                .addPathPatterns("/menu/**", "/orders/**");
+                .addPathPatterns("/menu/**");
     }
 }
 ```
 
-The patterns are PathPattern syntax (Boot 3.x's parser): `/menu/**` covers `/menu` and everything under it, which is why no bare-path twin is needed. (A secret header is not real security. It's a stand-in until we do proper logins in [[backend/frameworks/spring-boot/04-who-can-do-what/027-authentication-1|Authentication 1]].)
+The pattern `/menu/**` covers `/menu` and everything under it, so one pattern is enough. Orders are left out on purpose: customers place orders, and customers don't have the staff key. (A secret header is not real security. It's a stand-in until we do proper logins in [[backend/frameworks/spring-boot/04-who-can-do-what/027-authentication-1|Authentication 1]].)
 
 ## The app's own 404 and 500: one advice class
 <!-- bite: 5b7bda45-e67a-4bc7-94a4-5f6a8bb22541 -->
@@ -336,7 +336,7 @@ Read the two 404s slowly: our exception's message became the dish problem's deta
 2. **Putting app-wide work in an interceptor.** Interceptors only run when a handler matched. A logger or stamper that must also cover no-route 404s belongs in the filter — the `/nope` curl in "Order is behaviour" is the test.
 3. **Expecting `postHandle` to run after a failure.** It does not: a throwing handler skips it, the advice answers instead, and only `afterCompletion` (for interceptors whose `preHandle` passed) sees the way out, exception in hand.
 4. **Letting an interceptor refuse without writing a body.** `preHandle` returning `false` with nothing written sends whatever status and empty body the response happens to hold. The refusal must be a complete answer — here, a problem body — because the advice never sees it.
-5. **Path patterns that miss the bare path.** In the older Ant-style matching, `/menu/**` missed `/menu` itself and needed a twin pattern. Boot 3.x's PathPattern parser covers both with the one pattern; if a move between Boot lines ever changes which paths get guarded, this is the first place behaviour silently shifts.
+5. **Path patterns that miss the bare path.** In the older Ant-style matching, `/menu/**` missed `/menu` itself and needed a twin pattern. The parser Boot uses now covers both with the one pattern; if a move between Boot lines ever changes which paths get guarded, this is the first place behaviour silently shifts.
 6. **A catch-all handler that hides real errors from yourself.** The 500 problem answers the client politely, but the printed/logged exception line is yours to keep and read. A silent catch-all turns every bug into a mystery 500.
 7. **Registered paths vs checked methods drifting apart.** The interceptor covers `/menu/**` and checks methods itself. Add a public write route under `/menu` later and it is guarded without anyone deciding — registration breadth is a policy, review it like one.
 
@@ -493,7 +493,7 @@ mama-put/
 │   │   │       ├── ApiErrors.java            ← @RestControllerAdvice: both 404s, status errors, 500
 │   │   │       ├── LogRequestsFilter.java    ← @Component filter: stamp + log, outermost
 │   │   │       ├── KitchenOnlyInterceptor.java ← the write-route guard, 401 problem
-│   │   │       └── WebConfig.java            ← registers the interceptor for /menu/**, /orders/**
+│   │   │       └── WebConfig.java            ← registers the interceptor for /menu/**
 │   │   └── resources/
 │   │       └── application.properties    ← spring.application.name=mama-put, servlet stack
 │   └── test/java/com/mamaput/mamaput/
@@ -519,5 +519,5 @@ But our flat package is getting crowded. The dishes list, two controllers, an ex
 ## About this lesson
 <!-- bite: f404b5f9-3d8e-4e84-8697-47be427e9164 -->
 
-- **Not run yet:** written from [[backend/frameworks/express/02-the-core-backend/004-middleware|Middleware]] in Spring idiom (a servlet filter, handler interceptors and a `@ControllerAdvice`, where Express has one `next()` chain), against the flat-package state Routing created, and not run as a whole. Compiled while writing against hand-written Spring stubs with the local Java 21: the filter, interceptor, config and the advice as printed all type-check, as does every class in the lessons through Structuring a Spring Boot App. Claims on the live-check list: the filter's reach over unmatched paths (header stamped and logged on the `/nope` 404), `NoResourceFoundException` as the no-route type on the pinned Boot line and `MediaType.APPLICATION_PROBLEM_JSON` as named, the interceptor chain moments (refusal, postHandle skip, afterCompletion), and the PathPattern coverage of `/menu/**` for the bare path. The log durations printed are illustrative.
+- **Run:** 2026-12-24, on Spring Boot 4.2.1 and Java 21.0.13. Every request in the lesson was sent. The 401, the two 404s and the staff-key check answered as shown, and the filter logged the `/nope` 404 too. Until Input Validation 2 and Errors 2 add their handlers, broken JSON, `?available=maybe` and a wrong method all answer 500, from the catch-all. The milliseconds in the log are examples. **Not run:** the Practice.
 - **Level:** Beginner → Intermediate. Lesson 05 of [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers servlet filters (`OncePerRequestFilter`, the chain, `try/finally` logging and stamping), handler interceptors (`preHandle`/`postHandle`/`afterCompletion`, registration in `WebMvcConfigurer`), and `@ControllerAdvice` problem-details errors including both 404 kinds.

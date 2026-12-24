@@ -147,9 +147,9 @@ curl http://localhost:8080/menu
 curl "http://localhost:8080/menu?available=true"
 ```
 
-Two things to notice, both Spring-honest. First, the conversion is yours to declare and Spring's to perform: `available` arrives as a `Boolean`, so `?available=true` is the boolean `true` in your method, and `available == null` means the key was absent — `required = false` is what makes the same route answer both requests. Ask for `?available=maybe` and there is no boolean to convert to, so Spring answers **400** before your method runs — where Flask's subject silently treated it as false. That refusal is asserted in this subject's diagram script and is a live check to re-confirm on the pinned Boot line, but it is the designed behaviour of typed parameters: bad shapes are refused at the door, good shapes arrive typed.
+Two things to notice, both Spring-honest. First, the conversion is yours to declare and Spring's to perform: `available` arrives as a `Boolean`, so `?available=true` is the boolean `true` in your method, and `available == null` means the key was absent — `required = false` is what makes the same route answer both requests. Ask for `?available=maybe` and there is no boolean to convert to, so Spring answers **400** before your method runs — where Flask's subject silently treated it as false. That is what typed parameters are for: bad shapes are refused at the door, good shapes arrive typed.
 
-Second, the `DishChanges` record in the controller above uses boxed types — `Integer`, `Boolean` — because for PATCH, "not sent" must be distinguishable from a sent value, and only a reference type can be `null`. The primitive `int priceNaira` in `NewDish` makes the opposite choice on purpose: a missing price binds as `0`, a hole Input Validation 1 names and closes. Types are policy here; choose them like it.
+Second, the `DishChanges` record in the controller above uses boxed types — `Integer`, `Boolean` — because for PATCH, "not sent" must be distinguishable from a sent value, and only a reference type can be `null`. The primitive `int priceNaira` in `NewDish` makes the opposite choice on purpose: an `int` can't be empty, so a dish sent with no price is refused with a **400**. But a price of `0`, or a dish with no name, still gets in. Input Validation 1 closes that hole. (On Spring Boot 3, a missing price quietly became `0`. Boot 4 uses a newer JSON library, Jackson 3, which refuses it.) Types are policy here; choose them like it.
 
 ## Reading a path variable: one dish
 <!-- bite: 91b46db3-7c75-4299-bc4d-947dcd8ca8f3 -->
@@ -399,16 +399,16 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   A primitive cannot be absent: a missing JSON field binds as `0`, indistinguishable from a sent `0`. Boxed types carry `null` for absent, and the merge logic checks for exactly that. The cost, named in the lesson: PATCH then cannot deliberately null a field out.
+   A primitive cannot be absent: a missing JSON field is refused with a 400, so a PATCH that only sends a name would fail. Boxed types carry `null` for absent, and the merge logic checks for exactly that. The cost, named in the lesson: PATCH then cannot deliberately null a field out.
 
    </details>
 
 9. <!-- q: open id="ba42e018" -->
-   A `POST /menu` sends `{}` — valid JSON, no fields. What is stored, and which later lesson owns the refusal?
+   A `POST /menu` sends `{"priceNaira": 0}` — valid JSON, but no name. What is stored, and which later lesson owns the refusal?
 
    <details><summary>Answer</summary>
 
-   A dish with a `null` name and a `0` price: Jackson binds what is there, missing reference fields arrive as `null` and the missing primitive as `0`, and binding checks shape, not sense. Input Validation 1 owns refusing it; here the hole is named, not hidden.
+   A dish with a `null` name and a price of `0`. The missing name arrives as `null`, and `0` is a perfectly good `int`: reading the JSON checks its shape, not its sense. Input Validation 1 refuses it. (Send `{}` instead and you get a 400, because the missing price can't become an `int`.)
 
    </details>
 
@@ -481,4 +481,4 @@ But look at what we keep repeating. Every route that takes an ID does the same "
 ## About this lesson
 <!-- bite: 551d8bf5-23d7-4666-9738-280e57d7c9d4 -->
 
-- **Not run yet:** written from [[backend/frameworks/express/02-the-core-backend/003-routing|Routing]] in Spring idiom, against the flat controller Spring Boot & Scheduling created, and not run as a whole. The code shown was compiled while writing against hand-written Spring stubs with the local Java 21 (the full controller, records and `ResponseEntity` sentences all type-check), but no real Boot app ran: the route-ranking claim (literal segment beats typed variable in either order), the typed-conversion refusals (`?available=maybe` and `/menu/specials` against a `long` variable, both designed as 400s), the malformed/missing-body 400, and the `null`-name storage hole are modelled in `scripts/diagrams/spring_batch1.py` and are first on this batch's live-check list to confirm against the pinned Boot line. The `synchronized` handlers as printed are the scratch-compiled shape with `getDish` synchronized likewise.
+- **Run:** 2026-12-24, on Spring Boot 4.2.1 and Java 21.0.13. The controller was put together from the blocks above, and every request in the lesson was sent. `/menu/specials` answered the specials list, and answered 400 when the specials method was taken out. `?available=maybe` and a missing price answered 400.

@@ -1,39 +1,39 @@
-<svg role="img" width="405pt" height="280pt"
- viewBox="0.00 0.00 405.00 280.00" xmlns="http://www.w3.org/2000/svg">
+<svg role="img" width="419pt" height="280pt"
+ viewBox="0.00 0.00 419.00 280.00" xmlns="http://www.w3.org/2000/svg">
 <title>The stack under every Spring Boot web app, top to bottom: your controllers, then Spring MVC with its DispatcherServlet doing the routing, then Spring Boot auto-configuration with the embedded Tomcat server Spring Web brings, then JVM threads, one per request at a time</title>
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 262.32)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-262.32 386.85,-262.32 386.85,18 -18,18"/>
+<polygon fill="white" stroke="none" points="-18,18 -18,-262.32 401.1,-262.32 401.1,18 -18,18"/>
 <g id="node1" class="node">
-<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M278.1,-244.32C278.1,-244.32 90.75,-244.32 90.75,-244.32 84.75,-244.32 78.75,-238.32 78.75,-232.32 78.75,-232.32 78.75,-219.24 78.75,-219.24 78.75,-213.24 84.75,-207.24 90.75,-207.24 90.75,-207.24 278.1,-207.24 278.1,-207.24 284.1,-207.24 290.1,-213.24 290.1,-219.24 290.1,-219.24 290.1,-232.32 290.1,-232.32 290.1,-238.32 284.1,-244.32 278.1,-244.32"/>
-<text xml:space="preserve" text-anchor="middle" x="184.43" y="-226.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">your controllers</text>
-<text xml:space="preserve" text-anchor="middle" x="184.43" y="-213.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the menu and orders handlers...</text>
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M285.23,-244.32C285.23,-244.32 97.88,-244.32 97.88,-244.32 91.88,-244.32 85.88,-238.32 85.88,-232.32 85.88,-232.32 85.88,-219.24 85.88,-219.24 85.88,-213.24 91.88,-207.24 97.88,-207.24 97.88,-207.24 285.23,-207.24 285.23,-207.24 291.23,-207.24 297.23,-213.24 297.23,-219.24 297.23,-219.24 297.23,-232.32 297.23,-232.32 297.23,-238.32 291.23,-244.32 285.23,-244.32"/>
+<text xml:space="preserve" text-anchor="middle" x="191.55" y="-226.93" font-family="Helvetica,Arial,sans-serif" font-size="13.00">your controllers</text>
+<text xml:space="preserve" text-anchor="middle" x="191.55" y="-213.43" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the menu and orders handlers...</text>
 </g>
 <g id="node2" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M356.85,-175.24C356.85,-175.24 12,-175.24 12,-175.24 6,-175.24 0,-169.24 0,-163.24 0,-163.24 0,-150.16 0,-150.16 0,-144.16 6,-138.16 12,-138.16 12,-138.16 356.85,-138.16 356.85,-138.16 362.85,-138.16 368.85,-144.16 368.85,-150.16 368.85,-150.16 368.85,-163.24 368.85,-163.24 368.85,-169.24 362.85,-175.24 356.85,-175.24"/>
-<text xml:space="preserve" text-anchor="middle" x="184.43" y="-157.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SPRING MVC</text>
-<text xml:space="preserve" text-anchor="middle" x="184.43" y="-144.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">DispatcherServlet: routing, argument binding, JSON writing</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M363.98,-175.24C363.98,-175.24 19.12,-175.24 19.12,-175.24 13.12,-175.24 7.12,-169.24 7.12,-163.24 7.12,-163.24 7.12,-150.16 7.12,-150.16 7.12,-144.16 13.12,-138.16 19.12,-138.16 19.12,-138.16 363.98,-138.16 363.98,-138.16 369.98,-138.16 375.98,-144.16 375.98,-150.16 375.98,-150.16 375.98,-163.24 375.98,-163.24 375.98,-169.24 369.98,-175.24 363.98,-175.24"/>
+<text xml:space="preserve" text-anchor="middle" x="191.55" y="-157.85" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SPRING MVC</text>
+<text xml:space="preserve" text-anchor="middle" x="191.55" y="-144.35" font-family="Helvetica,Arial,sans-serif" font-size="13.00">DispatcherServlet: routing, argument binding, JSON writing</text>
 </g>
 <g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M184.43,-206.8C184.43,-200.04 184.43,-192.18 184.43,-184.77"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="187.23,-185.24 184.43,-177.24 181.63,-185.24 187.23,-185.24"/>
+<path fill="none" stroke="#1f2933" d="M191.55,-206.8C191.55,-200.04 191.55,-192.18 191.55,-184.77"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="194.35,-185.24 191.55,-177.24 188.75,-185.24 194.35,-185.24"/>
 </g>
 <g id="node3" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M352.35,-106.16C352.35,-106.16 16.5,-106.16 16.5,-106.16 10.5,-106.16 4.5,-100.16 4.5,-94.16 4.5,-94.16 4.5,-81.08 4.5,-81.08 4.5,-75.08 10.5,-69.08 16.5,-69.08 16.5,-69.08 352.35,-69.08 352.35,-69.08 358.35,-69.08 364.35,-75.08 364.35,-81.08 364.35,-81.08 364.35,-94.16 364.35,-94.16 364.35,-100.16 358.35,-106.16 352.35,-106.16"/>
-<text xml:space="preserve" text-anchor="middle" x="184.43" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SPRING BOOT + EMBEDDED TOMCAT</text>
-<text xml:space="preserve" text-anchor="middle" x="184.43" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">auto&#45;configuration; spring&#45;boot&#45;starter&#45;web brings Tomcat</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M371.1,-106.16C371.1,-106.16 12,-106.16 12,-106.16 6,-106.16 0,-100.16 0,-94.16 0,-94.16 0,-81.08 0,-81.08 0,-75.08 6,-69.08 12,-69.08 12,-69.08 371.1,-69.08 371.1,-69.08 377.1,-69.08 383.1,-75.08 383.1,-81.08 383.1,-81.08 383.1,-94.16 383.1,-94.16 383.1,-100.16 377.1,-106.16 371.1,-106.16"/>
+<text xml:space="preserve" text-anchor="middle" x="191.55" y="-88.77" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SPRING BOOT + EMBEDDED TOMCAT</text>
+<text xml:space="preserve" text-anchor="middle" x="191.55" y="-75.27" font-family="Helvetica,Arial,sans-serif" font-size="13.00">auto&#45;configuration; spring&#45;boot&#45;starter&#45;webmvc brings Tomcat</text>
 </g>
 <g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M184.43,-137.72C184.43,-130.96 184.43,-123.1 184.43,-115.69"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="187.23,-116.16 184.43,-108.16 181.63,-116.16 187.23,-116.16"/>
+<path fill="none" stroke="#1f2933" d="M191.55,-137.72C191.55,-130.96 191.55,-123.1 191.55,-115.69"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="194.35,-116.16 191.55,-108.16 188.75,-116.16 194.35,-116.16"/>
 </g>
 <g id="node4" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M288.6,-37.08C288.6,-37.08 80.25,-37.08 80.25,-37.08 74.25,-37.08 68.25,-31.08 68.25,-25.08 68.25,-25.08 68.25,-12 68.25,-12 68.25,-6 74.25,0 80.25,0 80.25,0 288.6,0 288.6,0 294.6,0 300.6,-6 300.6,-12 300.6,-12 300.6,-25.08 300.6,-25.08 300.6,-31.08 294.6,-37.08 288.6,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="184.43" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">JVM THREADS</text>
-<text xml:space="preserve" text-anchor="middle" x="184.43" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one thread per request, from a pool</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M295.73,-37.08C295.73,-37.08 87.38,-37.08 87.38,-37.08 81.38,-37.08 75.38,-31.08 75.38,-25.08 75.38,-25.08 75.38,-12 75.38,-12 75.38,-6 81.38,0 87.38,0 87.38,0 295.73,0 295.73,0 301.73,0 307.73,-6 307.73,-12 307.73,-12 307.73,-25.08 307.73,-25.08 307.73,-31.08 301.73,-37.08 295.73,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="191.55" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">JVM THREADS</text>
+<text xml:space="preserve" text-anchor="middle" x="191.55" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one thread per request, from a pool</text>
 </g>
 <g id="edge3" class="edge">
-<path fill="none" stroke="#1f2933" d="M184.43,-68.64C184.43,-61.88 184.43,-54.02 184.43,-46.61"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="187.23,-47.08 184.43,-39.08 181.63,-47.08 187.23,-47.08"/>
+<path fill="none" stroke="#1f2933" d="M191.55,-68.64C191.55,-61.88 191.55,-54.02 191.55,-46.61"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="194.35,-47.08 191.55,-39.08 188.75,-47.08 194.35,-47.08"/>
 </g>
 </g>
 </svg>

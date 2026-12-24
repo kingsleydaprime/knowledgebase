@@ -263,15 +263,6 @@ Registration, in `WebConfig` beside the existing interceptors — the gate cover
 }
 ```
 
-One transitional edit, named so nobody mistakes it for permanent: `POST /orders` becomes login-gated in this lesson, but `KitchenOnlyInterceptor` (still registered for `/orders/**`, still refusing writes without the staff key) would refuse a customer's order placement before the gate ever runs. Its `preHandle` gains two lines for exactly this route, deleted with the whole guard in Authorization 1:
-
-```java
-        // Transitional (Authentication 3): order placement is owned by the login gate now.
-        if ("POST".equals(request.getMethod()) && "/orders".equals(request.getRequestURI())) {
-            return true;
-        }
-```
-
 Menu writes stay staff-key guarded until Authorization 1 replaces the guard with the permission annotation; order *reads* stay as Listing 2 left them (open) until Authorization 2 scopes them. Both are named holes with named closing lessons, not oversights.
 
 ## Seeing the current user
@@ -504,7 +495,6 @@ mama-put/
     └── main/java/com/mamaput/mamaput/
         ├── shared/
         │   ├── WebConfig.java             ← gate interceptor (/**) + argument resolver registered
-        │   ├── KitchenOnlyInterceptor.java ← transitional /orders POST pass (deleted next lesson)
         │   └── ApiErrors.java             ← WWW-Authenticate on every unauthenticated answer
         ├── auth/
         │   ├── AuthenticateFilter.java    ← NEW: verify-and-stash, role re-read per request
@@ -528,7 +518,6 @@ Only the new and changed files are shown.
 3. **Trusting the token's role claim for authorization.** Ours re-reads the user row per request; if you shortcut to the claim, role changes wait for token expiry (the Express trade — know which one you took).
 4. **Throwing from the filter.** Exceptions outside the DispatcherServlet never reach the advice; the client gets the container's error page. Verify-and-stash in the filter, throw in the interceptor.
 5. **401 without `WWW-Authenticate`.** Clients need the hint; the advice door sets it for every `unauthenticated` answer.
-6. **Leaving the transitional kitchen pass forever.** The two-line `POST /orders` exemption in `KitchenOnlyInterceptor` exists only until Authorization 1 deletes the guard; a permanent bypass in a guard is a hole with a comment on it.
 
 ## Check your understanding
 <!-- bite: c86730cf-d391-49a3-989d-32bd0eb45682 -->

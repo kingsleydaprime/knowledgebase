@@ -251,6 +251,8 @@ Imports to add: `java.time.OffsetDateTime`, `java.util.Optional`, `com.mamaput.m
 ## Step 5: the service gives the empty its meaning
 <!-- bite: 08abb7a6-c238-448a-adb1-afc597c87e97 -->
 
+The constructor changed, so the test changes too: in `OrdersServiceTest`, write `new InMemoryOrdersRepository(new FakeMenuRepository())`.
+
 `OrdersService` shrinks to its rules and loses its arithmetic. `place` keeps the two friendly pre-checks — the 20-plate business limit and the dish lookup, whose answered price the service no longer uses for the total — and deliberately does **not** compare portions itself:
 
 ```java
@@ -467,5 +469,5 @@ Mama Put's data now survives restarts, two copies of the app agree, and the last
 ## About this lesson
 <!-- bite: 4451d20d-a707-4a2b-af56-93f1683447d3 -->
 
-- **Not run yet:** written from [[backend/frameworks/express/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]] in Spring idiom (a `TransactionTemplate` boundary inside the orders repository job where Express wraps `inTransaction`, the `@Profile("postgres")` swap counted honestly against the index blurb's "one line", `createdAt` joining `Order` from the existing `V002` column), against the part-2 state Data with PostgreSQL 2 created, and not run as a whole. Every class printed here was compiled while writing against hand-written Spring stubs with the local Java 21 as the full tree of this lesson's end state, and the guarded-take arithmetic was exercised on the labelled scratch `postgres:16-alpine` (the conditional update returns the price once and nothing the second time, a rolled-back insert restores the pot, a bad dish id is refused `23503`) — template participation of the named template, profile activation from the environment, and every HTTP answer are not observed and are on this batch's live-check list. Lessons pin `postgres:17`.
+- **Run:** 2026-12-24, on Spring Boot 4.2.1 and Java 21.0.13. On PostgreSQL 18.6, two orders racing for one plate gave one 201 and one 422 in all 5 tries, and twenty racing for five plates gave five 201s and fifteen 422s in all 3 tries. With the `portions_left >= :quantity` check taken out on purpose, the database's own rule stopped the overselling, but the fifteen losers got a 500 instead of a clear 422.
 - **Level:** Intermediate. Lesson 14, part 3 of 3 on PostgreSQL, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers the check-then-act race, the conditional `UPDATE ... RETURNING` fix inside a transaction, the orders repository redesign around `placeTakingPortions`, the in-memory job behind the same interface, and the completed profile swap.

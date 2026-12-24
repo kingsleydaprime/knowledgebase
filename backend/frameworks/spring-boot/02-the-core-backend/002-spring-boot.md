@@ -78,12 +78,12 @@ A Spring Boot server is Mama for the internet. A request comes in ("give me the 
 ## Step 1: see the starter you already have
 <!-- bite: d0dec2b5-a12b-46be-aa7f-f9cec923cbda -->
 
-In Installing and Setting Up Spring Boot, Initializr put one dependency in `pom.xml`. Nothing is added in this lesson, which is itself a Boot lesson: the starter *is* the server. Open `pom.xml` and find:
+In Installing and Setting Up Spring Boot, Initializr put the web starter in `pom.xml` (and a second one, for tests). Nothing is added in this lesson, which is itself a Boot lesson: the starter *is* the server. Open `pom.xml` and find:
 
 ```xml
 <dependency>
     <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-web</artifactId>
+    <artifactId>spring-boot-starter-webmvc</artifactId>
 </dependency>
 ```
 
@@ -572,6 +572,6 @@ Right now the menu is two records written straight into a method, and a client c
 ## About this lesson
 <!-- bite: 0ba99a11-57e4-49a1-9270-89831bfc5762 -->
 
-- **Not run yet:** brought to the standard on 2026-12-14 (question line, "What a first Spring Boot server is" bite, pictures, tagged quiz, named lesson links; all twelve overview sections and their bite ids kept, bodies lightly trimmed and corrected where the sandbox code had dated — the interceptor example now answers 401 in this subject's shape instead of the sandbox's 200-with-a-code, the interceptor pattern note reflects the Boot 3.x path parser, and `@Async` now says `@EnableAsync` is required). Compiled while writing against hand-written Spring stubs with the local Java 21: the controller and record above, and every class in the lessons through Structuring a Spring Boot App, type-check; the service rules (price times quantity, the unavailable and bad-quantity refusals) also ran in a scratch harness. No Maven, Spring jars or network were available, so `./mvnw spring-boot:run`, the 404/405 claims and every printed response here are on this batch's live-check list, not observations.
+- **Run:** 2026-12-24, on Spring Boot 4.2.1 and Java 21.0.13. The app was built from the code blocks above, and `GET /`, `GET /menu`, `GET /suya` (404) and `POST /` (405) answered as shown. **Not run:** the kept overview sections on `@Async`, `@Scheduled` and the retry state machine.
 - **Level:** Beginner → Intermediate. Lesson 02 of the [[backend/frameworks/spring-boot/index|Spring Boot]] subject. Covers the four layers under a Boot web app, the first `@RestController`, returning records as JSON, Boot's free 404 and 405, constructor injection without Lombok, and the kept sandbox overview: layering, validation in preview, `ResponseEntity`, header forms, interceptors, `@Async`, `@Scheduled` and the retry state machine. The setup moved to Installing and Setting Up Spring Boot.
 - **Written:** 2026-12-14, from the overview note that sat in this slot (merged originally from a payments sandbox's Spring notes). *Source: the kept sections above, retold against the Mama Put project this subject builds.*

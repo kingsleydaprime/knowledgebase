@@ -211,7 +211,7 @@ Read the route and the permission is right there. Anyone reviewing the code can 
 
 Finally, the stand-in guard is **deleted**, in this same change:
 
-1. `KitchenOnlyInterceptor.java` goes (its `X-Staff-Key` check, its write-it-yourself 401 body, and Authentication 3's transitional `POST /orders` pass with it), along with `WebConfig`'s registration of it. Interceptors remaining: the gate (`/**`), deprecation, choose-version — in that registration order (gate first now: an unauthenticated call to a retired v1 write learns "login first", not "version retired"; the order is a stated choice, visible in one file).
+1. `KitchenOnlyInterceptor.java` goes (its `X-Staff-Key` check and its write-it-yourself 401 body with it), along with `WebConfig`'s registration of it. Interceptors remaining: the gate (`/**`), deprecation, choose-version — in that registration order (gate first now: an unauthenticated call to a retired v1 write learns "login first", not "version retired"; the order is a stated choice, visible in one file).
 2. The retirement is a **breaking change for clients, said out loud**: the code `kitchen-only` no longer exists. A cook with no token now gets `401 login-required`; a customer with a token gets `403 not-allowed`. The phone team updates its handling in this change, not after it.
 3. `OpenApiConfig` loses the `staffKey` scheme in the same edit (the document never describes a guard the code no longer has) and the menu writes' `@SecurityRequirement` names `bearerAuth` instead. The operation pin does not move — no operations are added — but the contract test's scheme expectations change with the document.
 

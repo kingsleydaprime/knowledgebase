@@ -28,7 +28,7 @@ This subject builds on **Spring MVC**, decided aloud here: Mama Put's data layer
 ## Terms used in this lesson
 <!-- bite: b9168420-1798-466f-aed8-56fef784d58a -->
 
-1. **Spring MVC**: This stands for **model-view-controller**, Spring's original web layer: a DispatcherServlet, handler methods, and a thread per request. It is the stack `spring-boot-starter-web` brings.
+1. **Spring MVC**: This stands for **model-view-controller**, Spring's original web layer: a DispatcherServlet, handler methods, and a thread per request. It is the stack `spring-boot-starter-webmvc` brings.
 2. **Spring WebFlux**: Spring's reactive web stack, built on Project Reactor. Handlers typically return `Mono` or `Flux` — types meaning "zero or one result, eventually" and "a stream of results" — and run on an event loop.
 3. **Event loop**: A single thread (or a few) that waits for work, runs one piece at a time, and never blocks: while one request waits on the network, the loop serves another. The cost is that blocking work anywhere on the loop stalls everything behind it.
 4. **Servlet container**: The server program that accepts HTTP (hypertext transfer protocol) connections and hands requests to Java web code by the servlet standard. Tomcat is the one embedded here.
@@ -130,7 +130,7 @@ Mama Put inherits the same reasoning, with the workload named: a long-running re
 Try each one before you open the answer.
 
 1. <!-- q: mcq id="67e0562f" -->
-   A project's `pom.xml` swaps `spring-boot-starter-web` for `spring-boot-starter-webflux`. What changed, underneath the same `@RestController` annotations?
+   A project's `pom.xml` swaps `spring-boot-starter-webmvc` for `spring-boot-starter-webflux`. What changed, underneath the same `@RestController` annotations?
 
    - [x] The server and threading model: Netty event loops instead of embedded Tomcat threads, and database calls must no longer block
    - [ ] Nothing; the starters are aliases that Boot treats identically
@@ -286,6 +286,6 @@ Next, the menu stops being read-only. One dish by its ID, a new dish, a changed 
 ## About this lesson
 <!-- bite: 39f9b6fe-9597-4412-abdb-dd89f9905512 -->
 
-- **Not run yet:** brought to the standard on 2026-12-14 (question line, "What the choice actually is" bite, picture, tagged quiz, named lesson links; the landscape, drivers and sandbox sections kept, their startup claims qualified and the virtual-threads claim corrected in-lesson — the index's "without a code change" is true of the code and needs the `spring.threads.virtual.enabled=true` property, demonstrated in step 2). The `servlet` property and Tomcat log line are written from Boot's documented behaviour and are on this batch's live-check list; the virtual-threads restart was not run against a real Boot app by the author (no Maven or Spring jars locally), only the property's existence and semantics checked against the Boot 3.x line.
+- **Run:** 2026-12-24, on Spring Boot 4.2.1 and Java 21.0.13. The app started with both properties, and the Tomcat line appeared. With `spring.threads.virtual.enabled=true`, a handler that prints its own thread answered `VirtualThread[#39,tomcat-handler-0]`. Without the property it answered `Thread[#36,http-nio-...-exec-1]`, an ordinary thread. WebFlux is only described, not run.
 - **Level:** Beginner → Intermediate. Lesson 03 of [[backend/frameworks/spring-boot/index|Spring Boot]]: the web-stack choice (MVC servlet on embedded Tomcat versus reactive WebFlux), virtual threads with their property, and the Java framework landscape the choice sits in.
 - **Written:** 2026-12-14, from the landscape note that sat in this slot.

@@ -27,7 +27,7 @@ This subject builds one app, step by step: the Mama Put API in Java.
 
 Spring Boot exists because building the same server scaffolding in every Java project is wasted work. It sits on the older Spring Framework and adds the defaults: instead of writing server code, dependency wiring, and configuration file by file, you declare what you need and Boot assembles and starts it. In the installing lesson, that declaration is a single web starter.
 
-Its concurrency model is thread-per-request. Spring’s web layer gives every request its own operating-system thread, which is simple to reason about and expensive at scale. From Java 21, virtual threads turn that into green threads without a code change. These lessons use Java 21, and they work in the Spring Boot 3.5 line, using 3.5.0 as the starting example in the installing lesson.
+Its concurrency model is thread-per-request. Spring’s web layer gives every request its own operating-system thread, which is simple to reason about and expensive at scale. From Java 21, virtual threads turn that into green threads without a code change. These lessons use Java 21, and Spring Boot 4.2, starting from 4.2.1 in the installing lesson.
 
 People choose Spring Boot when they are doing backend work in Java. It is the framework most Java companies use for web servers and APIs, and the deepest framework section here. If you are learning Java backends, this is where to start.
 

@@ -27,7 +27,7 @@ This is part 1 of 2. Here the records learn to describe themselves and springdoc
 ## Choosing the generator, out loud
 <!-- bite: a8911300-8234-4245-812d-43923d86ac56 -->
 
-Boot generates **no** OpenAPI document by itself — `spring-boot-starter-web` serves routes, not descriptions of them. The three honest options, as this subject sees them:
+Boot generates **no** OpenAPI document by itself — `spring-boot-starter-webmvc` serves routes, not descriptions of them. The three honest options, as this subject sees them:
 
 1. **springdoc-openapi (this subject's choice).** Boot's ecosystem incumbent: one dependency, and at startup it scans the `@RestController` mappings, reads handler parameters and `@RequestBody` records, turns Bean Validation constraints into JSON Schema limits, and serves the assembled document at `/v3/api-docs` with Swagger UI at `/swagger-ui.html`. It is generation *from the route table* — add a handler method and the document grows it — which is the property that matters. Its costs are real and named below: the document exists only while the app runs (part 2 snapshots it to a file for review), schemas for `Map`-typed corners stay vague, and the exact emitted keys are a live check on this batch's list.
 2. **A hand-maintained spec builder** (a function returning the whole document as data, as the Express subject does). Total control, no dependency — and every shape is a second copy maintained by memory. It has one virtue springdoc lacks: the document is one readable file with hand-written error meanings per operation. It loses on the property above: nothing connects it to the handler mappings, so a forgotten route is a silently missing page.

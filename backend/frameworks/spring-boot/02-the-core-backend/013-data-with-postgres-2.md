@@ -251,6 +251,8 @@ The swap Wiring Dependencies previewed, now executed. `InMemoryMenuRepository` g
 public class InMemoryMenuRepository implements MenuRepository {
 ```
 
+The tests must follow. In `OrdersServiceTest`, the fake's `create` gains `int portionsLeft` and its Ofada dish gains a last value, `0`. In `MenuControllerTest`, the jollof dish gains `40`.
+
 Run with the profile:
 
 ```bash
@@ -258,7 +260,7 @@ export SPRING_PROFILES_ACTIVE=postgres
 ./mvnw spring-boot:run
 ```
 
-Boot activates the `postgres` profile from the environment (relaxed binding again: `SPRING_PROFILES_ACTIVE` onto `spring.profiles.active`), so `PgMenuRepository` is the one scanned candidate and the in-memory class is not instantiated at all. Unset the variable and restart: the lists are back, seeded as always, no database needed to boot. Exactly one candidate per run — the ambiguity failure from Wiring Dependencies cannot occur in either mode.
+Boot activates the `postgres` profile from the environment (relaxed binding again: `SPRING_PROFILES_ACTIVE` onto `spring.profiles.active`), so `PgMenuRepository` is the one scanned candidate and the in-memory class is not instantiated at all. Unset the variable and restart: the lists are back, seeded as always. PostgreSQL must still be running, though. Flyway checks the tables every time the app starts, whichever profile is on. Exactly one candidate per run — the ambiguity failure from Wiring Dependencies cannot occur in either mode.
 
 Say the hybrid state plainly: orders still run on their in-memory list, because the orders repository is part 3's work (its transaction is the hard half). For one lesson the app is half database, half lists, and `POST /orders` still validates dishes against whichever menu profile is active — the menu service does not know or care. The sibling Express subject defers *both* swaps to its part 3, because its composition root is one function switched in one place; a profile per bean lets Boot switch menu first, orders in part 3 with the same one-line move. Different mechanism, same seam, stated so the difference reads as design rather than drift.
 
@@ -468,5 +470,5 @@ The menu has a real repository on Postgres behind the same interface the list ha
 ## About this lesson
 <!-- bite: 6da8bf4a-eaf8-4c88-a6d0-8c89885f5ab7 -->
 
-- **Not run yet:** written from [[backend/frameworks/express/02-the-core-backend/012-data-with-postgres-2|Data with PostgreSQL 2: The Pool and a Real Repository]] in Spring idiom (Hikari auto-configured with a stated cap instead of a hand-built pool, `NamedParameterJdbcTemplate` named binds, explicit row mapping, profiles as the composition-root swap, `23503` bridged to the conflict kind), against the migrated-tables state Data with PostgreSQL 1 created, and not run as a whole. Every class printed here was compiled while writing against hand-written Spring stubs with the local Java 21 as the full tree of this lesson's end state (30 files), and the row mapping, service refusals and portion-merge were executed in a scratch harness — Hikari sizing behaviour, template exception translation and its SQLSTATE cause chain, profile activation from the environment, and every HTTP answer are not observed and are on this batch's live-check list. The SQL shapes were additionally exercised on the labelled scratch `postgres:16-alpine`; lessons pin `postgres:17`.
+- **Run:** 2026-12-24, on Spring Boot 4.2.1 and Java 21.0.13. On PostgreSQL 18.6 with the `postgres` profile, the menu came from the database, a new dish got its id from it, a dish with orders was refused with 409, and one without was deleted. **Not run:** the wait when all ten connections are busy.
 - **Level:** Intermediate. Lesson 13, part 2 of 3 on PostgreSQL, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers the auto-configured pool and its per-process arithmetic, `portionsLeft` arriving on records and both repositories, a `NamedParameterJdbcTemplate` menu repository with explicit row mapping, named-bind injection safety, the profile swap, and foreign-key refusal as a 409 conflict.

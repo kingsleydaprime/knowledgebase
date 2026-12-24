@@ -31,7 +31,7 @@ Part 1 pinned the door status at **400** for all three, following Express and Fl
 ## Where we stopped
 <!-- bite: 9c974a8c-1134-4c25-a69d-f914a5248c1c -->
 
-Part 1 ended with descriptions that protect the bodies not at all: the no-name, price-0 dish still stores, because nothing asks the validator. The query door is half-switched already (`@Validated` is live), its refusal still wearing Boot's default body — the named wart. By the end of this lesson the bad dish gets a 400 naming both problems, nothing reaches the service, and the remaining wart moves to Errors 1.
+Part 1 ended with descriptions that protect the bodies not at all: the no-name, price-0 dish still stores, because nothing asks the validator. The query door is half-switched already (`@Validated` is live), but its refusal still comes out as a 500 — the named wart. By the end of this lesson the bad dish gets a 400 naming both problems, nothing reaches the service, and the remaining wart moves to Errors 1.
 
 ## Step 1: three handlers, one door each
 <!-- bite: 56299cb8-5b93-4a59-ba0e-a66e5f236e47 -->
@@ -63,7 +63,7 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
     @ExceptionHandler(HttpMessageNotReadableException.class)
     public ResponseEntity<Problem> unreadable(HttpMessageNotReadableException ex) {
         return problem(400, "malformed-json", "Malformed JSON",
-                "The request body is not valid JSON.");
+                "The request body is not valid JSON, or a value is missing or has the wrong type.");
     }
 ```
 
@@ -131,9 +131,9 @@ curl -s "http://localhost:8080/menu?maxPrice=cheap"
 # "Parameter maxPrice has the wrong type."
 ```
 
-(The exact validator wording in the first detail can vary by library version; the shape — every problem, field first — is ours and stays.)
+(The two problems in the first answer can come in either order. A dish sent with no price at all also gets the second answer: an `int` can't be empty, so reading the JSON fails before any rule is checked.)
 
-And the `available=maybe` question from part 1, carried honestly into its second lesson: if the pinned Boot line's `Boolean` converter refuses that text, it throws exactly the type-mismatch exception above and the client gets the third curl's shape with `available` named. If the converter instead yields `null`, the list comes back unfiltered and Routing's 400 sentence was wrong. This lesson prints neither outcome as fact — the curl is the first item on this batch's live-check list, and whichever answer your run gives, the handler table above is the correct handling for one of the two. The `?maxPrice=0` wart (converted fine, broken `@Min`) still answers Boot's default body today; Errors 1 gives that exception — `ConstraintViolationException` — its problem door.
+What about `?available=maybe`? Spring can't turn that text into true or false, so it gets the same kind of answer as the third request: 400, "Parameter available has the wrong type." The `?maxPrice=0` problem is still open: it converts to a number, breaks `@Min`, and falls to the catch-all as a 500. Errors 1 gives that exception, `ConstraintViolationException`, its own door.
 
 ## Validation is not business rules
 <!-- bite: cadd7039-641b-4a78-846d-bf08f438d8e1 -->
@@ -279,21 +279,21 @@ Try each one before you open the answer.
 8. <!-- q: mcq id="097d6468" -->
    Today, `GET /menu?maxPrice=0` converts cleanly and breaks `@Min(1)`. Who answers it, and what closes the wart?
 
-   - [x] Boot's default error handling answers it today; Errors 1 adds a `ConstraintViolationException` handler in our problem shape
+   - [x] The catch-all answers it today, with a 500; Errors 1 adds a `ConstraintViolationException` handler in our problem shape
    - [ ] The new validation handler, because all validation failures share one exception type
    - [ ] The menu service, which re-checks the range
    - [ ] Nobody — the request is refused by Tomcat
 
    <details><summary>Answer</summary>
 
-   Parameter constraints throw `ConstraintViolationException`, a different type from the body door's, and no handler names it yet — Boot's default body answers. Errors 1 names that type and routes it to the same 400 `invalid-request` problem, with the issue listed in `in`, `path` and `message` form.
+   Parameter constraints throw `ConstraintViolationException`, a different type from the body door's, and no handler names it yet, so the catch-all answers 500. Errors 1 names that type and routes it to the same 400 `invalid-request` problem, with the issue listed in `in`, `path` and `message` form.
 
    </details>
 
 ## Practice
 <!-- bite: ccfadc02-9d1d-47cb-862e-21154b7f2ec2 -->
 
-1. Run the six curls from this lesson (`priceNaira: 0`, `priceNaira: "free"`, `maxPrice=cheap`, `quantity: -3`, `quantity: 21`, dish 99) and predict each status and code before looking. Include `?available=maybe` in your run and write down what your Boot line actually does — that answer belongs to the live checks, and this lesson's table covers the refusal case.
+1. Run the six curls from this lesson (`priceNaira: 0`, `priceNaira: "free"`, `maxPrice=cheap`, `quantity: -3`, `quantity: 21`, dish 99) and predict each status and code before looking. Include `?available=maybe` in your run and check that it answers 400.
 2. Audit the switch: `grep -rn "@RequestBody" src/main/java` and confirm every occurrence carries `@Valid` on the same parameter. Fix any miss and re-run the matching curl.
 
 **Done when** all six curls give the predicted status and code, the audit grep shows no unvalidated body parameter, and your `available=maybe` answer is written down somewhere you will find it at live-check time.
@@ -330,5 +330,5 @@ Nothing gets past the door now without matching its record, and what gets throug
 ## About this lesson
 <!-- bite: 7798793a-8ad5-4515-a28f-a6994e031563 -->
 
-- **Not run yet:** written from [[backend/frameworks/express/02-the-core-backend/008-validation-2|Input Validation 2: Checking Every Request]] in Spring idiom (`@Valid` as the one-word switch, three named binding doors in the advice mapping to 400, the service's 422 line unchanged), against the annotated-record state Input Validation 1 created, and not run as a whole. The handlers and controller changes printed here were compiled while writing against hand-written Spring stubs with the local Java 21 (the full tree as of this lesson, 23 files) — the exception types' real shapes, Boot's default bodies they replace, validator message wording, and the `available=maybe` converter outcome are not observed and are on this batch's live-check list, first in line. The `?maxPrice=0` wart is named in-lesson and closed in Errors 1.
+- **Run:** 2026-12-24, on Spring Boot 4.2.1 and Java 21.0.13. All six requests answered with the statuses shown, and so did `?available=maybe` (400) and `?maxPrice=0` (500).
 - **Level:** Intermediate. Lesson 09, part 2 of 2 on input validation, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers `@Valid` switching, the `MethodArgumentNotValidException` / type-mismatch / unreadable-body handler table at 400, listing every problem, and the validation-versus-business-rule status line with worked cases.

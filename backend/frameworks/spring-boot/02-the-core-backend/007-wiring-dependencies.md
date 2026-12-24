@@ -77,17 +77,17 @@ The graph the container builds, and the by-hand graph a test builds instead.
 ## Step 1: add the test starter
 <!-- bite: 658f6874-a742-4ab0-b6bb-5ed7e08b2746 -->
 
-The project from Setting Up carries only the web starter. Tests want their own libraries — a test runner, assertions, a mock maker — and Boot packages them as a starter too. Add `spring-boot-starter-test` to `pom.xml`, scoped to tests so it never reaches the running app:
+Tests need their own libraries: something to run the tests, something to check the answers, and something to make stand-ins. Boot packs them in a starter too, and Initializr already added it when you made the project. Open `pom.xml` and find it (add it if it isn't there):
 
 ```xml
 <dependency>
     <groupId>org.springframework.boot</groupId>
-    <artifactId>spring-boot-starter-test</artifactId>
+    <artifactId>spring-boot-starter-webmvc-test</artifactId>
     <scope>test</scope>
 </dependency>
 ```
 
-The `scope` says these libraries exist only while compiling and running tests. The parent manages every version, as it does for the web starter, so the block names no version. What arrives: JUnit 5 (the test runner and assertions), Mockito (the mock maker), AssertJ (fluent assertions), and Spring's test support including MockMvc for HTTP-level tests. You will not use most of it today. One starter, added once, is the whole point of the exercise.
+The `scope` says these libraries exist only while compiling and running tests. The parent manages every version, as it does for the web starter, so the block names no version. What arrives: JUnit 5 (the test runner and assertions), Mockito (the mock maker), AssertJ (fluent assertions), and Spring's test support including MockMvc for HTTP-level tests. You will not use most of it today.
 
 ## Step 2: a first test with a fake repository
 <!-- bite: 352fc267-fa63-4fc7-8d9e-d959b769b726 -->
@@ -171,7 +171,7 @@ Notice what the fake replaces and what it does not. The menu *rules* under test 
 ## Step 3: the other lever, a context-slice test
 <!-- bite: 8ad6376d-d3c7-4f8a-8b76-b0abf971e776 -->
 
-Later lessons test controllers over HTTP, and Boot offers a narrower tool for that: a **slice test**, which loads only the web layer (controllers, advice, filters) and replaces the services with mocks. `@WebMvcTest` names the slice; `@MockBean` supplies the mock the controller's constructor asks for:
+Later lessons test controllers over HTTP, and Boot offers a narrower tool for that: a **slice test**, which loads only the web layer (controllers, advice, filters) and replaces the services with mocks. `@WebMvcTest` names the slice; `@MockitoBean` supplies the mock (the stand-in) the controller's constructor asks for. Older tutorials call it `@MockBean`, which Boot 4 no longer has:
 
 ```java
 package com.mamaput.mamaput.menu;
@@ -184,8 +184,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.boot.test.autoconfigure.web.servlet.WebMvcTest;
-import org.springframework.boot.test.mock.mockito.MockBean;
+import org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest;
+import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.web.servlet.MockMvc;
 
 @WebMvcTest(MenuController.class)
@@ -194,7 +194,7 @@ class MenuControllerTest {
     @Autowired
     private MockMvc mockMvc;
 
-    @MockBean
+    @MockitoBean
     private MenuService menuService;
 
     @Test
@@ -216,7 +216,7 @@ Say the honesty out loud, because this is the Flask and FastAPI audit-test cavea
 1. **A nested static fake class**: `static class FakeMenuRepository` inside the test class needs no instance of the outer test to exist. `@Override` on each method makes the compiler check the fake really satisfies the interface — add a method to `MenuRepository` tomorrow and this fake stops compiling until it grows that method. That is the compile gate's honest scope: shapes, not behaviour.
 2. **`assertThrows(Type.class, executable)`**: JUnit's way to say "this call must throw this type". The lambda is the call under test; if nothing throws, or the wrong type throws, the test fails with both types named.
 3. **`@WebMvcTest(MenuController.class)`**: The argument scopes the slice to one controller. Without it the slice loads every controller in the app.
-4. **`@MockBean`**: Instructs the slice context to put a Mockito mock where the real bean would go. The controller's constructor cannot tell the difference — which is precisely the point, and precisely the caveat.
+4. **`@MockitoBean`**: Instructs the slice context to put a Mockito mock where the real bean would go. The controller's constructor cannot tell the difference — which is precisely the point, and precisely the caveat.
 5. **`when(...).thenReturn(...)`**: Mockito's stubbing sentence, read as English: "when the service is called this way, return this". Unstubbed calls return empty answers (`null`, empty collections), a default that fails quietly enough to teach reading mock setups carefully.
 
 ## Common pitfalls
@@ -271,7 +271,7 @@ Try each one before you open the answer.
    </details>
 
 4. <!-- q: mcq id="a06cc83c" -->
-   `@WebMvcTest(MenuController.class)` runs green with a `@MockBean` service. What has it actually proved?
+   `@WebMvcTest(MenuController.class)` runs green with a `@MockitoBean` service. What has it actually proved?
 
    - [x] The controller answers the HTTP contract correctly for the answers the mock was stubbed to return
    - [ ] The real menu service returns correct dishes
@@ -339,7 +339,7 @@ Try each one before you open the answer.
 
 ```text
 mama-put/
-├── pom.xml                           ← now also spring-boot-starter-test (test scope)
+├── pom.xml                           ← spring-boot-starter-webmvc-test, there since the set-up lesson
 └── src/
     ├── main/java/com/mamaput/mamaput/
     │   ├── menu/                     ← unchanged: container-built beans
@@ -372,5 +372,5 @@ Now remember the hole from [[backend/frameworks/spring-boot/02-the-core-backend/
 ## About this lesson
 <!-- bite: 8a28e95d-71b5-4784-9a8a-5b8038d97086 -->
 
-- **Not run yet:** written from [[backend/frameworks/express/02-the-core-backend/006-wiring-dependencies|Wiring Dependencies]] in Spring idiom (the container as composition root, hand-built tests with a fake at the repository seam, a `@WebMvcTest` slice named with its caveat), against the stereotype-bean state Structuring created, and not run as a whole. The test classes printed here were compiled while writing against hand-written Spring stubs with the local Java 21, and the service refusals they assert were executed in a scratch harness (finished dish and quantity 21 refused by name) — the constructors' logic is observed, the container and JUnit behaviour around them are not: scan-and-inject startup, `./mvnw test`, and the slice test's mock defaults are on this batch's live-check list.
+- **Run:** 2026-12-24, on Spring Boot 4.2.1 and Java 21.0.13. `./mvnw test` ran both printed test classes and the generated one: 4 tests, all passing.
 - **Level:** Intermediate. Lesson 07 of [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers the application context as composition root, stereotype beans versus explicit `@Bean` methods, the one-candidate rule and profiles as the deliberate choice, a first hand-built unit test with a fake repository, and context-slice honesty.

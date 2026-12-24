@@ -62,7 +62,7 @@ def four_layers():
           'server Spring Web brings, then JVM threads, one per request at a time', f'''
       h [label="your controllers\\nthe menu and orders handlers...", fillcolor="{FILL['ok']}"];
       m [label="SPRING MVC\\nDispatcherServlet: routing, argument binding, JSON writing"];
-      b [label="SPRING BOOT + EMBEDDED TOMCAT\\nauto-configuration; spring-boot-starter-web brings Tomcat"];
+      b [label="SPRING BOOT + EMBEDDED TOMCAT\\nauto-configuration; spring-boot-starter-webmvc brings Tomcat"];
       j [label="JVM THREADS\\none thread per request, from a pool"];
       h -> m -> b -> j;''', rankdir='TB')
 

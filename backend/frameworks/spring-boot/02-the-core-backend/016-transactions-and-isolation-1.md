@@ -287,7 +287,7 @@ The Spring spelling of one snapshot is the annotation carrying its level, on the
 
 `KitchenSummary` and `DishStock` are two small records in `orders/`. The takings boundary does the Lagos-day conversion in SQL — `now()` in the database's zone, truncated to its day start, converted back so the comparison against `timestamptz` is about Lagos midnights, not server midnights. The in-memory implementation computes the same three answers from its lists (today's takings by each order's `createdAt` date in `Africa/Lagos` — the one place the fake does date work the database does for real).
 
-The route is `GET /orders/summary` in `OrdersController`, delegating to the service. Two honest notes. First, the literal path wins over `GET /orders/{orderId}` — Routing's ranking rule, which is why "summary" needs no escaping. Second, the guard: `KitchenOnlyInterceptor` passes every `GET`, so this screen is readable by anyone who can reach the app, where the sibling subject puts its summary behind the staff middleware on the route. That divergence is the interceptor's method-based design (Middleware's lesson: reads pass, writes are checked) showing through — the who-can-do-what arc replaces the stand-in guard wholesale, and Practice below asks you to close this one explicitly if it bothers you.
+The route is `GET /orders/summary` in `OrdersController`, delegating to the service. Two honest notes. First, the literal path wins over `GET /orders/{orderId}` — Routing's ranking rule, which is why "summary" needs no escaping. Second, the guard: `KitchenOnlyInterceptor` only watches `/menu/**`, and lets every `GET` pass, so anyone who can reach the app can read this screen. The sibling subject keeps its summary for staff. The who-can-do-what arc replaces the stand-in guard wholesale, and Practice below asks you to close this one explicitly if it bothers you.
 
 And the pool arithmetic from part 3, carried: this read-only transaction pins one of the 10 connections for the three queries' duration. Ten concurrent summaries pin all ten; the eleventh waits. A snapshot is not free — it is a connection held open, which is exactly why it belongs on a shift-start screen and not on every list request.
 
@@ -442,7 +442,7 @@ Try each one before you open the answer.
 
 1. Two staff tablets, sent as changes this time: fire `POST /menu/1/restock` with `add` 10 and 5 in parallel (`&` backgrounding), ten times over. Count the final portions each run — it must always rise by exactly 15.
 2. Double-edit one pending order (2 plates, edited to 3 and to 4 in parallel). Confirm the pot moved by exactly 2 portions, and that editing after the kitchen marks it `ready` answers 409 `order-not-pending`.
-3. Close the summary guard explicitly: make `KitchenOnlyInterceptor.preHandle` also require the staff key when the request URI is exactly `/orders/summary`, then verify the no-key call answers 401 and the keyed call answers the summary.
+3. Close the summary guard explicitly: add `"/orders/summary"` to the interceptor's paths in `WebConfig`, and make `KitchenOnlyInterceptor.preHandle` also require the staff key when the request URI is exactly `/orders/summary`, then verify the no-key call answers 401 and the keyed call answers the summary.
 
 **Done when** ten parallel restock pairs always add 15, the parallel edits leave the pot matching the final quantity, the ready order refuses edits 409, and the summary is staff-gated by your interceptor change.
 

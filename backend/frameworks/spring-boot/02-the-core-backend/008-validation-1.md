@@ -35,7 +35,7 @@ curl -X POST http://localhost:8080/menu \
   -d '{"priceNaira": 0, "available": "maybe", "id": 99}'
 ```
 
-Predict what lands on the menu, then look. A dish with no name (`null`) and a price of 0 naira is stored happily, because Boot binds what it can — a missing name becomes `null`, a missing price becomes `0` — and nothing yet checks the sense of the values. The extra fields are Boot's default handling for today; this lesson pins their fate on the record explicitly, so the answer stops depending on a default nobody chose. Now imagine that dish reaching a receipt, or a payment for "free" naira. Wiring cleaned the inside of the app. Validation guards the door.
+Predict what lands on the menu, then look. A dish with no name (`null`) and a price of 0 naira is stored happily, because Boot only checks that the values fit their types. A missing name becomes `null`, `0` is a fine `int`, and nothing yet asks whether they make sense. The extra fields are Boot's default handling for today; this lesson pins their fate on the record explicitly, so the answer stops depending on a default nobody chose. Now imagine that dish reaching a receipt, or a payment for "free" naira. Wiring cleaned the inside of the app. Validation guards the door.
 
 ## Think of it like this
 <!-- bite: fa8c42e2-f585-471a-95a5-6a70e513ecd8 -->
@@ -124,7 +124,7 @@ public record NewDish(
 Three decisions are packed in here, each worth slowing down for:
 
 1. **The record is the schema and the type, in one declaration.** Express derives a type from a schema object; here the record components carry both. Add a component and both the shape and the type change together — they cannot drift, because there is only one place to change. That is the Java-shaped version of "one schema, one type".
-2. **`@Min(1)` closes Routing's hole mechanically.** A missing price binds as `0` (that is what an absent JSON field means for a primitive `int`), and `0` now breaks `@Min(1)`. The hole was never in the binding; it was that nothing ever looked at the bound value. Next lesson makes the looking happen.
+2. **`@Min(1)` closes Routing's hole mechanically.** A price of `0` is a real `int`, so reading the JSON lets it through, and `@Min(1)` is the rule that says no. (A price that is missing altogether is refused earlier, while the JSON is being read.) A rule only works when something checks it, and the next lesson switches the checking on.
 3. **Trimming is the compact constructor's job.** Bean Validation has no "trim" constraint — `@Size` measures the string as sent, spaces included. Express's schema trimmed during parsing; the Java-native place for the same normalisation is the record's compact constructor, which runs on every construction, from Jackson or from your own `new`. The null guard is load-bearing: a missing name must survive binding as `null` so `@NotBlank` can refuse it by name, not crash on the way in.
 
 And `@JsonIgnoreProperties(ignoreUnknown = true)` pins **stripping** on the record: fields the record does not declare are dropped by Jackson instead of reaching your code, whatever the Boot default would have done. That shuts down **mass assignment** — a client sneaking in `"id": 99` or, later, `"role": "admin"` — by declaration, in the one place a reader looks for what this input accepts. Say the difference aloud against the siblings: zod strips by default and refuses nothing; Spring's binder must be told, per record. We tell it, per record, every input record from here on.
@@ -231,11 +231,13 @@ public List<Dish> list(Boolean onlyAvailable, Integer maxPrice) {
 }
 ```
 
+The method now takes two values, so the test from Wiring Dependencies must match. In `MenuControllerTest`, change `menuService.list(null)` to `menuService.list(null, null)`, or `./mvnw test` stops compiling.
+
 `?maxPrice=cheap` never reaches validation: the text cannot convert to `Integer`, and binding refuses it (part 2 gives that refusal our shape). `?maxPrice=0` converts fine and breaks `@Min(1)` — validation's job, answered through a *different* exception than a body's, which part 2 maps to the same door. That split is worth knowing now: body constraints fail as one exception type, parameter constraints as another, and a handler that knows only one of them leaves a door half-covered.
 
 **One case this lesson deliberately does not settle in print.** Routing claimed `?available=maybe` answers 400, because no boolean converts from that text. Spring's `Boolean` converter is the one converter whose answer for unrecognised text is not obvious from the type alone — it may refuse, or it may produce `null` and mean "no filter". This subject does not guess: the question is first on this batch's live-check list, and part 2's handler covers the refusal case if that is what the pinned Boot line does. Run the curl when you do the live checks, and let the answer correct Routing's sentence if needed. (For `Integer` text like `cheap`, conversion failure is certain — numbers have no second reading.)
 
-And a named wart, Flask-style: `?maxPrice=0` today breaks `@Min(1)` and, with no handler for that exception type yet, answers Boot's default error body rather than our problem shape. Part 2 covers the body door; Errors and Structured Responses 1 gives parameter refusals their problem shape. Named here, fixed there, not hidden.
+And a named wart, Flask-style: `?maxPrice=0` today breaks `@Min(1)` and, with no handler for that exception type yet, falls into Middleware's catch-all and answers **500**, as if the mistake were ours. Part 2 covers the body door; Errors and Structured Responses 1 gives parameter refusals their problem shape. Named here, fixed there, not hidden.
 
 ## One record, one type
 <!-- bite: 311e7dcc-50fd-49be-b9b1-e867ea3f211a -->
@@ -361,9 +363,9 @@ Try each one before you open the answer.
 <!-- bite: 5dd5a96c-3f6c-44c5-8db8-15328d9bb9d2 -->
 
 1. Prove the compact constructor with the test starter from Wiring Dependencies. Add a plain unit test (no Spring context) constructing `new NewDish("  Ofada rice ", 2000)` and asserting the trimmed name. Run `./mvnw test`.
-2. Predict, then run, today's behaviour before Part 2: the no-name price-0 dish from Where we stopped (still stored — annotations describe, nothing enforces yet); `GET /menu?maxPrice=0` (Boot's default error body — the named wart above); `GET /menu?maxPrice=1500` (a working filter of dishes at or below 1500).
+2. Predict, then run, today's behaviour before Part 2: the no-name price-0 dish from Where we stopped (still stored — annotations describe, nothing enforces yet); `GET /menu?maxPrice=0` (a 500 from the catch-all — the named wart above); `GET /menu?maxPrice=1500` (a working filter of dishes at or below 1500).
 
-**Done when** your trim test passes under `./mvnw test`, the price-0 dish prediction matches what the menu shows afterwards, and `?maxPrice=0` shows the default error body you predicted — the wart Part 2 and Errors 1 remove.
+**Done when** your trim test passes under `./mvnw test`, the price-0 dish prediction matches what the menu shows afterwards, and `?maxPrice=0` shows the 500 you predicted — the wart Part 2 and Errors 1 remove.
 
 ## Your project so far
 <!-- bite: 0c45f6dd-2a36-45bd-9266-ed7143953b06 -->
@@ -401,5 +403,5 @@ Good input now has a written description on every record: blank names, zero pric
 ## About this lesson
 <!-- bite: 35fa29b7-58ba-4552-9aff-01a958cc4da4 -->
 
-- **Not run yet:** written from [[backend/frameworks/express/02-the-core-backend/007-validation-1|Input Validation 1: Schemas with zod]] in Spring idiom (constraint annotations on records as the schema, the compact constructor trimming where zod trimmed, stripping pinned per record), against the wired state Wiring Dependencies created, and not run as a whole. The records and controller/service changes printed here were compiled while writing against hand-written Spring and validation stubs with the local Java 21, and the trim was executed in a scratch harness — annotation semantics, Jackson's record binding, Boot's unknown-field default, fractional JSON binding to `int`, and the `Boolean` converter's answer for `maybe` are **not** observed and are first on this batch's live-check list; Routing's `maybe` sentence stands corrected or confirmed there. The `?maxPrice=0` default-body wart is named in-lesson.
+- **Run:** 2026-12-24, on Spring Boot 4.2.1 and Java 21.0.13. The no-name dish with a price of 0 was stored (201), `?maxPrice=0` answered 500, and `?maxPrice=1500` filtered the list. **Not run:** the trim test in the Practice.
 - **Level:** Intermediate. Lesson 08, part 1 of 2 on input validation, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers Bean Validation choosing aloud over manual checks and Jackson-only binding, the 400 door pinned against FastAPI's 422, constraints on records closing the missing-price hole, per-record stripping, conversion versus validation for query parameters, and the honestly open `available=maybe` question.

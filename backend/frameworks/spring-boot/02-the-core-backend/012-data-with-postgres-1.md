@@ -124,8 +124,8 @@ Add the three dependencies to `pom.xml` first — the JDBC starter, the driver i
     <scope>runtime</scope>
 </dependency>
 <dependency>
-    <groupId>org.flywaydb</groupId>
-    <artifactId>flyway-core</artifactId>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-flyway</artifactId>
 </dependency>
 <dependency>
     <groupId>org.flywaydb</groupId>
@@ -133,7 +133,9 @@ Add the three dependencies to `pom.xml` first — the JDBC starter, the driver i
 </dependency>
 ```
 
-The driver is `runtime` scope: needed to run, managed in version by the Boot parent like everything else. The two Flyway blocks are Boot's idiomatic pair — the engine plus its PostgreSQL module — and the exact module coordinates on the pinned Boot line are a live check for this batch, because Flyway's packaging changed across major versions; if your resolve disagrees, the live list is where the correction belongs.
+The driver is `runtime` scope: the app needs it to run, but your code never names it. Flyway needs two blocks. The first is Boot's Flyway starter, which runs your migrations when the app starts. The second teaches Flyway to speak to PostgreSQL.
+
+**Take care with the first one.** Older tutorials add `flyway-core` instead. On Spring Boot 4 that is a silent trap: the app starts normally, prints no error, and never creates your tables.
 
 Now the files. Flyway reads `src/main/resources/db/migration/` by default, in version order. `V001__create_dishes.sql`:
 
@@ -181,7 +183,7 @@ Start the app:
 ./mvnw spring-boot:run
 ```
 
-Flyway runs during startup, before the first request. You should see it validate and apply the two migrations and log success for each — the exact log wording is Flyway's, and yours may differ by line; the shape to look for is "2 migrations applied" (or, on a later start, "0 migrations" / schema up to date). Then prove it from the database side, with the client ritual worth memorising:
+Flyway runs during startup, before the first request. You should see it validate and apply the two migrations and log success for each — the exact log wording is Flyway's, and yours may differ by line; the line to look for says `Successfully applied 2 migrations`. If you see no line with the word Flyway in it, check the dependency above. Then prove it from the database side, with the client ritual worth memorising:
 
 ```bash
 docker exec -it mama-put-db psql -U postgres -d mama_put
@@ -189,21 +191,21 @@ docker exec -it mama-put-db psql -U postgres -d mama_put
 
 ```text
 \d dishes
-                                               Table "public.dishes"
-      Column      |           Type           | Collation | Nullable | Default
-------------------+--------------------------+-----------+----------+---------
- id               | bigint                   | not null   |          | generated always as identity
- name             | text                     | not null   |
- price_naira      | integer                  | not null   |
- available        | boolean                  | not null   | true
- portions_left    | integer                  | not null   | 0
- created_at       | timestamp with time zone | not null   | now()
+                                     Table "public.dishes"
+    Column     |           Type           | Collation | Nullable |           Default            
+---------------+--------------------------+-----------+----------+------------------------------
+ id            | bigint                   |           | not null | generated always as identity
+ name          | text                     |           | not null | 
+ price_naira   | integer                  |           | not null | 
+ available     | boolean                  |           | not null | true
+ portions_left | integer                  |           | not null | 0
+ created_at    | timestamp with time zone |           | not null | now()
 
 SELECT version, description, success FROM flyway_schema_history ORDER BY installed_rank;
- version |    description     | success
----------+--------------------+---------
- 1       | create dishes      | t
- 2       | create orders      | t
+ version |  description  | success 
+---------+---------------+---------
+ 001     | create dishes | t
+ 002     | create orders | t
 ```
 
 Stop the app and start it again. Predict before you look: Flyway finds both versions in its history table and applies nothing. That second no-op start is the whole migration contract working — **never edit a migration that has already run anywhere else.** To change a table, write the next numbered file. Editing `V001` would leave your database and a teammate's silently different, with no record of why.
@@ -406,5 +408,5 @@ Postgres is running in its container, its tables are built by numbered migration
 ## About this lesson
 <!-- bite: 9c2beb83-8cf9-4e40-beeb-34446ea8302a -->
 
-- **Not run yet:** written from [[backend/frameworks/express/02-the-core-backend/011-data-with-postgres-1|Data with PostgreSQL 1: Tables and Migrations]] in Spring idiom (Spring JDBC and Flyway chosen aloud over raw JDBC, an ORM-now, and a hand-written runner; env-backed datasource settings with relaxed binding instead of a loaded `.env`), against the problem-shaped state Errors 2 created, and not run as a whole. The SQL printed here was syntax-checked while writing against the locally present `postgres:16-alpine` image as labelled scratch (both migrations apply, the guarded seed inserts 3 then 0, the foreign-key delete is refused with state 23503) — lessons pin `postgres:17`, which was not present and was not pulled; Maven, Flyway's startup behaviour and module coordinates on the pinned Boot line, relaxed-binding overrides, and psql ritual outputs are not observed and are on this batch's live-check list.
+- **Run:** 2026-12-24, on Spring Boot 4.2.1 and Java 21.0.13. Flyway created both tables on PostgreSQL 18.6, and the seed added 3 rows the first time and none the second. With `flyway-core` in place of the starter, the app started and made no tables. **Not run:** the Docker commands, which use PostgreSQL 17.
 - **Level:** Intermediate. Lesson 12, part 1 of 3 on PostgreSQL, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers the Spring JDBC and Flyway decisions argued aloud, Postgres in a container, env-backed datasource configuration, tables with constraints and a foreign key as numbered migrations starting at `V001`, startup application and history-table proof, and a guarded development seed.
