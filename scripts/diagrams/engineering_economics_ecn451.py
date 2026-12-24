@@ -813,7 +813,7 @@ def check_09():
     assert round(500_000 / 1.1 ** 3) == 375_657 and round(500_000 * 1.06 ** 3) == 595_508
     assert round(nominal_rate(0.10, 0.06), 6) == 0.166 and round(595_508 / 1.166 ** 3) == 375_657
     assert round(500_000 / 1.166 ** 3) == 315_409 and 375_657 - 315_409 == 60_248
-    # the quiz, and mock exam 3's nominal 600,000
+    # the quiz, and mock exam 4's nominal 600,000
     assert (275 - 250) / 250 == 0.1 and 100_000 / 1.25 == 80_000 and round(M * 1.2 ** 3) == 1_728_000
     assert round(real_rate(0.15, 0.09), 7) == 0.0550459 and round(nominal_rate(0.08, 0.05), 6) == 0.134
     assert round(1.155 ** 2, 6) == 1.334025 and round(750_000 / 1.155 ** 2) == 562_208 and real_rate(0.12, 0.18) < 0

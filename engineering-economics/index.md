@@ -104,10 +104,10 @@ If you're revising for the GEG 501 exam, the [[engineering-economics/geg-501-que
 
 ## Test yourself
 
-- [[engineering-economics/geg-501-question-bank|GEG 501 question bank]]: the 2025/2026 and 2017/2018 papers and the practice booklet's questions, unsolved, each pointing to the lesson that teaches it — plus solved practice questions by part.
+- [[engineering-economics/geg-501-question-bank|GEG 501 question bank]]: the 2025/2026, 2024/2025 and 2017/2018 papers and the practice booklet's questions, unsolved, each pointing to the lesson that teaches it — plus solved practice questions by part.
 - Checkpoints 1–3 sit after lessons 10, 19 and 29 in the lists above: 1-hour tests covering everything so far.
 
-The 3 mock exams in the real exam's format are on the course page, [[old-unilag-systems-engineering/500l/ecn-451-engineering-economics|ECN 451 Engineering Economics]], because they follow that course's paper.
+The 4 mock exams in the real exam's format (two are the real 2025/2026 and 2024/2025 papers) are on the course page, [[old-unilag-systems-engineering/500l/ecn-451-engineering-economics|ECN 451 Engineering Economics]], because they follow that course's paper.
 
 ## Key ideas to remember
 

@@ -1,5 +1,5 @@
 ---
-id: 6e432478-7fac-4aa3-96b6-5d299b555b78
+id: a1f943d8-e113-48ca-be75-374ccc424f48
 kind: exam
 minutes: 120
 choose: 3
@@ -7,99 +7,97 @@ choose: 3
 
 # ECN 451 Mock Exam 3
 
-A full 2-hour paper in the genuine GEG 501 format (Question 1 compulsory, then any two others), with fresh numbers throughout and a wider spread across the subject than Mocks 1–2. Sit it closed-book, on paper, in one go.
+A full 2-hour paper in the genuine GEG 501 format (the 2025/2026 paper: Question 1 compulsory, then any two others), with fresh numbers throughout. Sit it closed-book, on paper, in one go.
 
 **Instructions:** answer **Question 1 and any two other questions**. Question 1 carries 25 marks and the others 20 each, so the paper is out of 65 marks. Time allowed: **2 hours**. The app counts your best three questions, so answer Question 1: it is worth the most. For the longer parts, write on paper, then mark yourself against the worked answers after you submit.
 
 ## Question 1
 
 ### (a) Short notes on any two (2.5 marks each)
-<!-- q: open id="edc184a2" marks="5" -->
-Write short notes on any **two** of: (i) the MARR and what it depends on; (ii) why IRR and PW can rank mutually exclusive projects differently; (iii) the learning curve and its managerial implications. (5 marks)
+<!-- q: open id="5442d518" marks="5" -->
+Write short notes on any **two** of: (i) gradient series; (ii) relevant and sunk costs in project comparison; (iii) the limitations of the payback period. (5 marks)
 
 <details><summary>Solution</summary>
 
 **Any two complete notes score 5 (2.5 each). Model points:**
 
-(i) **MARR (2.5).** Minimum attractive rate of return (hurdle/cut-off/required rate): the lowest return an organisation accepts. Depends on cost of capital, expected inflation, project risk and opportunity cost. Set differently by organisation and project certainty (governments lower than competitive firms). Judging rule: PW at MARR > 0, or IRR ≥ MARR.
+(i) **Gradient series (2.5).** A cash flow rising by a constant $G$ every period from zero in year 1: split into a level base annuity plus the gradient, valued with A/G (equal yearly amount) or P/G (present worth). Used for rising maintenance, labour or fuel costs. Factors: $(A/G,i,n) = \frac{1}{i} - \frac{n}{(1+i)^n-1}$.
 
-(ii) **IRR vs PW rankings (2.5).** IRR is scale-blind (a percentage): 30% on ₦1,000 adds less wealth than 25% on ₦2,000, so PW can rank the bigger project first while IRR ranks the smaller. Timing assumptions also differ (IRR reinvests at IRR, PW at MARR). Cure: incremental IRR on the difference cash flow, checked against the MARR — it agrees with PW.
+(ii) **Relevant and sunk costs (2.5).** Relevant costs change with the decision (incremental, opportunity, out-of-pocket); irrelevant costs do not and are ignored. Sunk costs — already committed, unrecoverable — are the classic irrelevant cost: the same in every future, so they cannot sway a comparison.
 
-(iii) **Learning curve (2.5).** Unit cost falls as cumulative output grows, $Y = aX^{b}$, $b<0$; e.g. 80% curve: each doubling cuts unit cost to 80%. Managers: budget later units with the curve, not unit 1's cost; experienced firms bid lower profitably; labour needs fall as production continues; cumulative volume is a competitive barrier. Limits: flattens, assumes stable product/crew/process, rate is an estimate.
+(iii) **Payback limits (2.5).** Simple payback ignores the time value of money and everything after the payback year; discounted payback fixes timing but still ignores post-payback flows and gives no profitability measure. It is a liquidity screen, never a verdict alone — PW/IRR/BCR decide, payback screens.
 
-**Revise:** [[engineering-economics/11-comparing-alternatives-1|11 — Comparing Alternatives 1]], [[engineering-economics/13-comparing-alternatives-3|13 — Comparing Alternatives 3]], [[engineering-economics/21-cost-estimation-3|21 — Cost Estimation 3]].
+**Revise:** [[engineering-economics/07-interest-factors-2|07 — Interest Factors 2]], [[engineering-economics/02-cost-concepts-1|02 — Cost Concepts 1]], [[engineering-economics/14-comparing-alternatives-4|14 — Comparing Alternatives 4]].
 
 </details>
 
-### (b) Present worth
-<!-- q: open id="472bf40f" marks="5" -->
-A firm considers a line costing ₦60 million, returning ₦15 million a year for 5 years with salvage ₦8 million. MARR 10%. Determine the present worth. (5 marks)
+### (b) Present worth of a new line
+<!-- q: open id="556a77ae" marks="5" -->
+A firm considers a new line costing ₦45 million, returning ₦12 million a year for 6 years with salvage ₦5 million at year 6. MARR 12%. Determine the present worth. (5 marks)
 
 <details><summary>Solution</summary>
 
 **Formula (1 mark).** $PW = -C_0 + A(P/A,i,n) + S(P/F,i,n)$.
 
-**Factors (2 marks).** $(P/A,10\%,5) = 3.790787$; $(P/F,10\%,5) = 0.620921$.
+**Factors (2 marks).** $(P/A,12\%,6) = 4.111407$; $(P/F,12\%,6) = 0.506631$.
 
-**Values (2 marks).** $PW = -60 + 15(3.790787) + 8(0.620921) = -60 + 56.862 + 4.967 = \mathbf{+₦1.83}$m (1.829 before rounding).
+**Values (2 marks).** $PW = -45 + 12(4.111407) + 5(0.506631) = -45 + 49.337 + 2.533 = \mathbf{+₦6.87}$ million (6.870 before rounding).
 
 **Revise:** [[engineering-economics/11-comparing-alternatives-1|11 — Comparing Alternatives 1]].
 
 </details>
 
 ### (c) Annual worth
-<!-- q: open id="d2147db8" marks="5" -->
-Compute the equivalent annual worth of the line in part (b) at 10%. (5 marks)
+<!-- q: open id="f9e28b9b" marks="5" -->
+Compute the equivalent annual worth of the line in part (b) at 12%. (5 marks)
 
 <details><summary>Solution</summary>
 
 **Formula (2 marks).** $AW = PW \times (A/P,i,n)$.
 
-**Factor (1 mark).** $(A/P,10\%,5) = 0.263797$.
+**Factor (1 mark).** $(A/P,12\%,6) = 0.243227$.
 
-**Values (2 marks).** $AW = 1.829172 \times 0.263797 = \mathbf{₦0.48}$m a year (0.4825 before rounding) — positive, agreeing with PW.
+**Values (2 marks).** $AW = 6.870043 \times 0.243227 = \mathbf{₦1.67}$ million a year (1.6710 before rounding) — positive, agreeing with PW.
 
 **Revise:** [[engineering-economics/12-comparing-alternatives-2|12 — Comparing Alternatives 2]].
 
 </details>
 
 ### (d) Internal rate of return
-<!-- q: open id="c5347436" marks="5" -->
+<!-- q: open id="bf08ea13" marks="5" -->
 Determine the IRR of the line in part (b) by trial and interpolation. (5 marks)
 
 <details><summary>Solution</summary>
 
-**Bracketing trials (3 marks).** At 10%: PW $= +₦1.83$m (part (b)). At 12%: $(P/A,12\%,5) = 3.604776$, $(P/F,12\%,5) = 0.567427$, PW $= -60 + 15(3.604776) + 8(0.567427) = -60 + 54.072 + 4.539 = -₦1.39$m. Sign change, so IRR lies between 10% and 12%.
+**Bracketing trials (3 marks).** At 12%: PW $= +₦6.87$m (part (b)). At 18%: $(P/A,18\%,6) = 3.497604$, $(P/F,18\%,6) = 0.370432$,PW $= -45 + 12(3.497604) + 5(0.370432) = -45 + 41.971 + 1.852 = -₦1.18$m. Sign change, so IRR lies between 15%… check 15% first: PW $= -45 + 12(3.784483) + 5(0.497177) = +₦2.90$m — still positive, so bracket 15–18%.
 
-**Interpolation (2 marks).** $IRR \approx 10 + 2 \times \frac{1.83}{1.83+1.39} = 10 + 1.14 = \mathbf{11.14\%}$ (exact IRR ≈ 11.12%).
+**Interpolation (2 marks).** $IRR \approx 15 + 3 \times \frac{2.90}{2.90+1.18} = 15 + 2.13 = \mathbf{17.13\%}$ (exact IRR ≈ 17.02%).
 
 **Revise:** [[engineering-economics/13-comparing-alternatives-3|13 — Comparing Alternatives 3]].
 
 </details>
 
 ### (e) Advice
-<!-- q: open id="2e89b07c" marks="2" -->
+<!-- q: open id="733871a4" marks="2" -->
 Advise whether the line should be accepted. (2 marks)
 
 <details><summary>Solution</summary>
 
-**Accept, marginally (2 marks).** PW positive (+₦1.83m on ₦60m outlay, 3%), AW positive, IRR 11.1% above the 10% MARR — every criterion passes, but the cushion is thin: sensitivity-test the ₦15m inflow before committing (a fall of more than about 3% flips PW negative).
+**Accept (2 marks).** PW positive (+₦6.87m), AW positive (+₦1.67m/yr) and IRR ≈17% comfortably above the 12% MARR — all three criteria agree, with a healthier margin than Mock 1's project.
 
 **Revise:** [[engineering-economics/14-comparing-alternatives-4|14 — Comparing Alternatives 4]].
 
 </details>
 
-### (f) Ranking conflicts
-<!-- q: open id="bc89815b" marks="3" -->
-Explain briefly why IRR and PW can conflict for mutually exclusive projects, and how to resolve the conflict. (3 marks)
+### (f) The IRR-alone error
+<!-- q: open id="f6946382" marks="3" -->
+A colleague ranks two mutually exclusive projects by IRR alone and picks the higher percentage. Explain the error and the correct procedure. (3 marks)
 
 <details><summary>Solution</summary>
 
-**Size (1 mark).** IRR is a percentage and ignores scale: high % on a small outlay can add less wealth than a lower % on a large one, which PW (naira at the MARR) sees correctly.
+**Size blindness (1 mark).** IRR is a percentage: a small project can earn 30% on ₦1m (adding ₦182 of PW at 10%) while a bigger one earns 25% on ₦2m (adding ₦273) — lesson 13's example. Ranking by % picks less wealth.
 
-**Timing/reinvestment (1 mark).** IRR assumes inflows reinvested at the IRR; PW assumes reinvestment at the MARR. Differing timing profiles can therefore rank differently.
-
-**Resolution (1 mark).** Incremental IRR on the difference cash flow against the MARR — agrees with PW whenever the increment's sign pattern is conventional.
+**Procedure (2 marks).** Ensure both projects are acceptable first (IRR ≥ MARR/PW > 0), then apply *incremental* IRR: form the difference cash flow (bigger − smaller), and accept the bigger project only if the incremental IRR beats the MARR. Incremental IRR and PW always agree.
 
 **Revise:** [[engineering-economics/13-comparing-alternatives-3|13 — Comparing Alternatives 3]].
 
@@ -107,229 +105,234 @@ Explain briefly why IRR and PW can conflict for mutually exclusive projects, and
 
 ## Question 2
 
-Machine A costs ₦3,000,000, earns ₦900,000 a year for 5 years, salvage ₦200,000. Pumps for the same job (MARR 10% throughout): X costs ₦24,000, lasts 4 years, runs ₦3,000 a year; Y costs ₦30,000, lasts 8 years, runs ₦2,400 a year; $(A/P,10\%,4) = 0.3155$, $(A/P,10\%,8) = 0.1874$. A real amount of ₦600,000 is due in 3 years; real rate 8%, inflation 6%.
+A company buys equipment for ₦84 million, 6-year life, zero salvage. Tax rate 30%, inflation 7% a year, real MARR 9%.
 
-### (a)(i) Present worth of Machine A
-<!-- q: exact id="ff891ddb" marks="4" answer="357784" sigfigs="4" tolerance="20" accept="357,784" -->
-At a 12% MARR, $(P/A,12\%,5) = 3.604776$ and $(P/F,12\%,5) = 0.567427$, what is Machine A's present worth, in naira? (4 marks)
+### (a)(i) Straight-line depreciation
+<!-- q: exact id="a1b9827a" marks="4" answer="14000000" accept="14,000,000|₦14M|14M" -->
+Find the annual depreciation using straight line. (4 marks)
 
 <details><summary>Solution</summary>
 
-$PW = -3{,}000{,}000 + 900{,}000(3.604776) + 200{,}000(0.567427) = -3{,}000{,}000 + 3{,}244{,}298 + 113{,}485 = \mathbf{₦357{,}784}$.
+$D = 84/6 = \mathbf{₦14}$m a year (14,000,000).
 
-**Revise:** [[engineering-economics/11-comparing-alternatives-1|11 — Comparing Alternatives 1]].
+**Revise:** [[engineering-economics/16-depreciation-2|16 — Depreciation 2]].
 
 </details>
 
-### (a)(ii) Annual worth of Machine A
-<!-- q: exact id="e873eed6" marks="4" answer="99253" sigfigs="4" tolerance="20" accept="99,253" -->
-What is Machine A's annual worth at 12%, with $(A/P,12\%,5) = 0.277410$? (4 marks)
+### (a)(ii) Sum-of-the-years digits, year 1
+<!-- q: exact id="531839cb" marks="4" answer="24000000" accept="24,000,000|₦24M|24M" -->
+Find the year-1 depreciation using sum-of-the-years digits. (4 marks)
 
 <details><summary>Solution</summary>
 
-$AW = 357{,}784 \times 0.277410 = \mathbf{₦99{,}253}$ a year (99,252.75 unrounded).
+SYD $= 21$; year 1 fraction $6/21$: $D_1 = \frac{6}{21} \times 84 = \mathbf{₦24}$m (24,000,000) — accelerated against straight line's ₦14m.
 
-**Revise:** [[engineering-economics/12-comparing-alternatives-2|12 — Comparing Alternatives 2]].
+**Revise:** [[engineering-economics/17-depreciation-3|17 — Depreciation 3]].
 
 </details>
 
-### (b) Cheaper pump per year
-<!-- q: exact id="44da68bc" marks="4" answer="8022" accept="8,022" -->
-What is pump Y's equivalent annual cost, in naira? (4 marks)
+### (b) Year-1 tax savings under both
+<!-- q: gap id="fcd195bd" marks="4" answers="4200000;7200000" -->
+Find the year-1 tax saving from depreciation under straight line and under SYD, in naira. Straight line: ___. SYD: ___. (4 marks)
 
 <details><summary>Solution</summary>
 
-$EAC(Y) = 30{,}000(0.1874) + 2{,}400 = 5{,}622 + 2{,}400 = \mathbf{₦8{,}022}$ a year — below X's $24{,}000(0.3155) + 3{,}000 = ₦10{,}572$, so Y is cheaper per year despite different lives.
+Saving $= D \times 0.30$: straight line $14\text{m} \times 0.30 = \mathbf{₦4{,}200{,}000}$; SYD year 1 $24\text{m} \times 0.30 = \mathbf{₦7{,}200{,}000}$. Same ₦25.2m total shield over the life; SYD simply collects it sooner — worth more today.
 
-**Revise:** [[engineering-economics/12-comparing-alternatives-2|12 — Comparing Alternatives 2]].
+**Revise:** [[engineering-economics/18-depreciation-4|18 — Depreciation 4]].
 
 </details>
 
-### (c) Discounting a nominal amount
-<!-- q: exact id="4d831657" marks="3" answer="399910" sigfigs="4" tolerance="20" accept="399,910" -->
-A contract will pay a nominal ₦600,000 in 3 years. The real rate is 8% and inflation is 6%. Discount it at the combined (nominal) rate. What is its present worth, in naira? (3 marks)
+### (c) Nominal MARR
+<!-- q: exact id="e221d6c3" marks="3" answer="0.1663" sigfigs="3" accept="16.63%|16.6%" -->
+Convert the real MARR to nominal using the Fisher equation, as a decimal. (3 marks)
 
 <details><summary>Solution</summary>
 
-Combined $d = 0.08 + 0.06 + 0.08 \times 0.06 = 0.1448$. $P = 600{,}000/1.1448^3 = \mathbf{₦399{,}910}$ (399,910.11 unrounded).
+$1 + i_{\text{nominal}} = 1.09 \times 1.07 = 1.1663$, so $i_{\text{nominal}} = \mathbf{0.1663}$, or 16.63%.
 
 **Revise:** [[engineering-economics/09-inflation-1|09 — Inflation 1]].
 
 </details>
 
-### (d) Different lives, honestly
-<!-- q: open id="e673160f" marks="3" -->
-Explain why present worth over each pump's own life is unfair here, and what annual worth assumes instead. (3 marks)
+### (d) Method, timing, NPV and tax
+<!-- q: open id="b750c2fe" marks="3" -->
+Explain how the depreciation method affects (i) cash-flow timing, (ii) net present value, (iii) tax liability. (3 marks)
 
 <details><summary>Solution</summary>
 
-**Unfair PW (1 mark).** X's 4-year PW and Y's 8-year PW cover different spans of service, so the totals are not comparable (ground rule 2, lesson 11).
+**(i) Timing (1 mark).** SYD deducts ₦24m in year 1 against straight line's ₦14m: tax lower and cash higher early, reversed later — deferred tax, an interest-free government loan.
 
-**AW assumption (2 marks).** EAC compares cost *per year*, assuming X is replaced by an identical pump at year 4 (repeatability) — the standard assumption, stated openly in part (b)'s method. If no replacement will ever be bought, the comparison itself must change.
+**(ii) NPV (1 mark).** Identical ₦25.2m total saving, but SYD's arrives earlier, so its present value — and the project's NPV — is higher at any positive MARR.
 
-**Revise:** [[engineering-economics/12-comparing-alternatives-2|12 — Comparing Alternatives 2]].
+**(iii) Tax liability (1 mark).** At a constant 30% rate the life-total tax is the same under both methods; only its timing across years 1–6 changes.
+
+**Revise:** [[engineering-economics/18-depreciation-4|18 — Depreciation 4]].
 
 </details>
 
-### (e) Pairing real and nominal
-<!-- q: open id="2b1c77af" marks="2" -->
-State the rule for pairing cash flows with discount rates under inflation. (2 marks)
+### (e) Inflation consistency
+<!-- q: open id="113a6e39" marks="2" -->
+Discuss why real-versus-nominal consistency is critical under inflation in project evaluation. (2 marks)
 
 <details><summary>Solution</summary>
 
-**Real flows at real rates, nominal flows at nominal rates (2 marks)** — Fisher-linked. Mixing them deducts inflation twice (real flows at nominal) or counts it as gain (nominal at real); depreciation, fixed nominally, must enter a nominal analysis uninflated.
+**Pairing rule (1 mark).** Nominal (inflation-inclusive) flows must be discounted at nominal rates (16.63% here), real flows at real rates (9%). Mixing them counts inflation twice or drops it entirely, corrupting PW either way.
 
-**Revise:** [[engineering-economics/09-inflation-1|09 — Inflation 1]].
+**Depreciation care (1 mark).** Depreciation is fixed on historical cost in nominal naira; in a nominal analysis it stays uninflated, so its real shield erodes each year — a frequent forecast error.
+
+**Revise:** [[engineering-economics/09-inflation-1|09 — Inflation 1]], [[engineering-economics/18-depreciation-4|18 — Depreciation 4]].
 
 </details>
 
 ## Question 3
 
-A firm can choose Low, Medium or High market-entry strategies. Returns (%) by state:
-
-| Strategy | Boom | Normal | Slump |
-| --- | --- | --- | --- |
-| Low | 10 | 12 | 8 |
-| Medium | 25 | 15 | −5 |
-| High | 45 | 10 | −25 |
-
-### (a) Expected value under known probabilities
-<!-- q: exact id="c2249af9" marks="5" answer="10" accept="10%" -->
-With probabilities Boom 0.25, Normal 0.50, Slump 0.25, what is the High strategy's expected return, in percent? (5 marks)
+### (a) Five CVP assumptions
+<!-- q: open id="43588be3" marks="5" -->
+Identify and discuss briefly five assumptions underlying cost-volume-profit analysis. (5 marks)
 
 <details><summary>Solution</summary>
 
-$E = 0.25(45) + 0.50(10) + 0.25(-25) = 11.25 + 5 - 6.25 = \mathbf{10\%}$.
+1. Selling price constant per unit at all volumes.
+2. Costs linear: cleanly separable into fixed (constant total) and variable (constant per unit) parts.
+3. Fixed costs constant in total, variable cost per unit constant, within the relevant range.
+4. Sales mix constant in a multi-product firm.
+5. Production equals sales (inventories unchanged). (1 mark each with brief discussion.)
 
-**Revise:** [[engineering-economics/23-risk-and-uncertainty-2|23 — Risk and Uncertainty 2]].
+**Revise:** [[engineering-economics/26-break-even-analysis-1|26 — Break-Even Analysis 1]].
 
 </details>
 
-### (b) Wald choice
-<!-- q: mcq id="d63ea53d" marks="3" -->
-Which strategy does the Wald (maximin) rule choose on this table?
-
-- [ ] High, because its best payoff is 45
-- [ ] Medium, because its average is highest
-- [x] Low, because its worst payoff (8) is the best worst case
+### (b) A break-even built from raw costs
+<!-- q: exact id="1c4ce155" marks="3" answer="105" accept="₦105" -->
+A product sells for ₦150. Per unit: materials ₦40, labour ₦35, variable overhead ₦25, delivery ₦5. Fixed factory cost ₦900,000, administration ₦250,000. The selling and distribution total is ₦500,000 at a budget of 10,000 units, including that ₦5 delivery. (i) Variable cost per unit, in naira? (3 marks)
 
 <details><summary>Solution</summary>
 
-Low. Worst payoffs: Low 8, Medium −5, High −25; the best of the worsts is 8 (Low) — Wald guards the downside above all.
+Variable cost $= 40 + 35 + 25 + 5 = \mathbf{₦105}$ per unit (system sorting first: every per-unit item in, whatever its account name).
 
-**Revise:** [[engineering-economics/24-risk-and-uncertainty-3|24 — Risk and Uncertainty 3]].
+**Revise:** [[engineering-economics/27-break-even-analysis-2|27 — Break-Even Analysis 2]].
 
 </details>
 
-### (c) Savage maximum regret
-<!-- q: exact id="ab9219a9" marks="3" answer="20" -->
-What is the Medium strategy's maximum regret under the Savage rule, in percent? (3 marks)
+### (b)(ii) Total fixed cost
+<!-- q: exact id="9abed826" marks="3" answer="1600000" accept="1,600,000|₦1,600,000" -->
+Using the figures in part (b), what is total fixed cost, in naira? (3 marks)
 
 <details><summary>Solution</summary>
 
-Column bests: Boom 45, Normal 15, Slump 8. Medium regrets: $45-25=20$, $15-15=0$, $8-(-5)=13$; maximum $= \mathbf{20\%}$. (For reference: Low's maximum regret is 35 — regrets 35, 3, 0 — and High's is 33 — regrets 0, 5, 33 — so Savage picks Medium, the smallest maximum regret.)
+Split the mixed selling cost: variable part $5 \times 10{,}000 = ₦50{,}000$, fixed part $500{,}000 - 50{,}000 = ₦450{,}000$. Fixed total $= 900{,}000 + 450{,}000 + 250{,}000 = \mathbf{₦1{,}600{,}000}$.
 
-**Revise:** [[engineering-economics/24-risk-and-uncertainty-3|24 — Risk and Uncertainty 3]].
+**Revise:** [[engineering-economics/27-break-even-analysis-2|27 — Break-Even Analysis 2]].
 
 </details>
 
-### (d) Hurwicz score
-<!-- q: exact id="b1cb2eae" marks="3" answer="17" -->
-With optimism index $\alpha = 0.6$, what is the High strategy's Hurwicz score, in percent? (3 marks)
+### (b)(iii) Break-even units
+<!-- q: exact id="6c38189b" marks="3" answer="35556" sigfigs="4" tolerance="2" accept="35,556" -->
+Using the figures in part (b), what is the break-even point in units? (3 marks)
 
 <details><summary>Solution</summary>
 
-$0.6 \times 45 + 0.4 \times (-25) = 27 - 10 = \mathbf{17\%}$ — the optimistic Hurwicz choice (Medium scores 13, Low 9.2).
+Contribution $= 150 - 105 = ₦45$. BEP $= 1{,}600{,}000/45 = 35{,}555.6 \to \mathbf{35{,}556}$ units (round up: 35,555 units still loses money).
 
-**Revise:** [[engineering-economics/24-risk-and-uncertainty-3|24 — Risk and Uncertainty 3]].
+**Revise:** [[engineering-economics/26-break-even-analysis-1|26 — Break-Even Analysis 1]].
 
 </details>
 
-### (e) Equilibrium sketch
-<!-- q: sketch id="ee47f437" marks="6" -->
-On one axes, sketch demand $Q_d = 120 - 3P$ and supply $Q_s = 30 + 2P$, and mark the equilibrium price and quantity. (6 marks)
+### (b)(iv) Units for a target profit
+<!-- q: exact id="1c7e6d45" marks="3" answer="40000" accept="40,000" -->
+Using the figures in part (b), how many units give a profit of ₦200,000? (3 marks)
 
 <details><summary>Solution</summary>
 
-![Equilibrium sketch answer for demand Qd equals 120 minus 3P and supply Qs equals 30 plus 2P: the curves cross at price 18 and quantity 66](../../engineering-economics/images/ee-mock3-equilibrium.svg)
+Units $= \frac{1{,}600{,}000 + 200{,}000}{45} = \mathbf{40{,}000}$ units.
+
+**Revise:** [[engineering-economics/26-break-even-analysis-1|26 — Break-Even Analysis 1]].
+
+</details>
+
+### (b)(v) The break-even chart
+<!-- q: sketch id="60883e06" marks="3" -->
+Draw the break-even chart for the product in part (b) (price ₦150, variable cost ₦105, fixed cost ₦1,600,000), marking break-even and the 40,000-unit target point. (3 marks)
+
+<details><summary>Solution</summary>
+
+![Break-even chart answer for price 150, variable cost 105 and fixed cost 1,600,000 naira: revenue and total cost cross at 35,556 units (35,555.6 exactly), with the target-profit point for 200,000 naira profit at 40,000 units beyond it](../../engineering-economics/images/ee-mock2-be-chart.svg)
 
 What to check in your drawing:
 
-- Demand sloping down ($Q_d = 120 - 3P$, intercepts 120 units / ₦40), supply sloping up ($Q_s = 30 + 2P$).
-- Crossing point labelled **P = 18, Q = 66** (check both: $120-54=66$ and $30+36=66$).
-- Axes labelled (quantity horizontal, price vertical) with the intersection dot on both lines.
+- Fixed-cost line flat at ₦1,600,000; total-cost line rising ₦105 a unit from it; revenue from the origin at ₦150 a unit.
+- Crossing labelled at **35,556 units** (the rounded-up whole-unit break-even from part (iii)).
+- Target point at **40,000 units** (from part (iv)) sitting beyond break-even, profit growing thereafter.
 
-**Revise:** [[engineering-economics/33-supply-and-market-equilibrium|33 — Supply and Market Equilibrium]].
+**Revise:** [[engineering-economics/26-break-even-analysis-1|26 — Break-Even Analysis 1]].
 
 </details>
 
 ## Question 4
 
-### (a) Price elasticity from two points
-<!-- q: exact id="38b07aab" marks="4" answer="2" sigfigs="2" -->
-Price rises 25% and quantity demanded falls 50%. What is the price elasticity of demand (absolute value)? (4 marks)
+A firm sells P at ₦20 (variable cost ₦11) and Q at ₦26 (variable cost ₦14) in the ratio 3P:2Q. Fixed costs are ₦90,000 and budgeted revenue is ₦260,000.
+
+### (i) Margin of safety, amount and percentage
+<!-- q: exact id="096bc800" marks="4" answer="62320" accept="62,320" -->
+Calculate the margin of safety in sales revenue, in naira. (4 marks)
 
 <details><summary>Solution</summary>
 
-$e_p = \frac{50\%}{25\%} = \mathbf{2.0}$ — relatively elastic.
+Contribution per mix $= 3(9) + 2(12) = 51$; mixes $= 90{,}000/51 = 1{,}764.7 \to 1{,}765$; revenue per mix $= 3(20) + 2(26) = 112$; break-even revenue $= 1{,}765 \times 112 = ₦197{,}680$. MOS $= 260{,}000 - 197{,}680 = \mathbf{₦62{,}320}$.
 
-**Revise:** [[engineering-economics/30-demand-2|30 — Demand 2]].
+**Revise:** [[engineering-economics/28-break-even-analysis-3|28 — Break-Even Analysis 3]].
 
 </details>
 
-### (b) Switching benefit
-<!-- q: exact id="69d10118" marks="4" answer="14.51" sigfigs="3" tolerance="0.05" -->
-A project costs ₦55 million and returns an equal benefit for 5 years at 10% MARR, $(P/A,10\%,5) = 3.790787$. What is the break-even annual benefit, in millions of naira? (4 marks)
+### (ii) Contribution per mix
+<!-- q: exact id="50d534f4" marks="4" answer="51" -->
+Calculate the contribution per mix, in naira. (4 marks)
 
 <details><summary>Solution</summary>
 
-Set PW $= 0$: $A = 55/3.790787 = \mathbf{₦14.51}$m a year (14.509 before rounding).
+P contribution $= 20 - 11 = 9$; Q $= 26 - 14 = 12$. Per mix $(3\text{P} + 2\text{Q}) = 3(9) + 2(12) = \mathbf{₦51}$.
 
-**Revise:** [[engineering-economics/25-sensitivity-analysis|25 — Sensitivity Analysis]].
+**Revise:** [[engineering-economics/28-break-even-analysis-3|28 — Break-Even Analysis 3]].
 
 </details>
 
-### (c) Reading a spider diagram
-<!-- q: mcq id="38114300" marks="4" -->
-On a spider diagram, the "selling price" line is steepest and crosses zero at −8%, while "interest rate" is nearly flat. What is the correct reading?
-
-- [ ] Selling price is the most likely variable to change
-- [x] The decision is most sensitive to selling price, and an 8% fall alone would flip it
-- [ ] Interest rate should be ignored in the study
-- [ ] The project must be rejected
+### (iii) Break-even mixes
+<!-- q: exact id="e00ad4ba" marks="4" answer="1765" accept="1,765" -->
+Calculate the break-even point in mixes. (4 marks)
 
 <details><summary>Solution</summary>
 
-Steepest line = most sensitive variable, and its zero crossing is its switching value: selling price can fall only 8% before PW hits zero. Likelihood is a separate question sensitivity analysis never answers.
+Mixes $= 90{,}000/51 = 1{,}764.7 \to \mathbf{1{,}765}$ mixes (round up).
 
-**Revise:** [[engineering-economics/25-sensitivity-analysis|25 — Sensitivity Analysis]].
+**Revise:** [[engineering-economics/28-break-even-analysis-3|28 — Break-Even Analysis 3]].
 
 </details>
 
-### (d) Income elasticity
-<!-- q: exact id="3556c6e0" marks="4" answer="0.5" sigfigs="2" accept="+0.5" -->
-Household income rises 40% and bread bought rises 20%. What is the income elasticity of demand for bread? (4 marks)
+### (iv) Break-even units
+<!-- q: gap id="009cc325" marks="4" answers="5295;3530" -->
+Calculate break-even units of P and of Q. P: ___, Q: ___. (4 marks)
 
 <details><summary>Solution</summary>
 
-$e_i = \frac{+20\%}{+40\%} = \mathbf{+0.5}$ — positive, so bread is a normal (necessity-leaning) good here.
+$1{,}765 \times 3 = \mathbf{5{,}295}$ P; $1{,}765 \times 2 = \mathbf{3{,}530}$ Q.
 
-**Revise:** [[engineering-economics/30-demand-2|30 — Demand 2]].
+**Revise:** [[engineering-economics/28-break-even-analysis-3|28 — Break-Even Analysis 3]].
 
 </details>
 
-### (e) Worst-case present worth
-<!-- q: exact id="4fb90a57" marks="4" answer="0.65" sigfigs="2" tolerance="0.05" accept="0.65m|₦0.65m" -->
-A project costs ₦55 million (part (b)) with expected benefit ₦18 million a year for 5 years. In a worst case, benefit falls 10%, cost rises 5%, and MARR rises to 12% with $(P/A,12\%,5) = 3.604776$. What is the worst-case PW, in millions of naira? (4 marks)
+### (v) Margin of safety percentage
+<!-- q: exact id="be8887c8" marks="4" answer="23.97" sigfigs="3" tolerance="0.1" accept="24%|23.97%" -->
+Calculate the margin of safety as a percentage of budgeted revenue. (4 marks)
 
 <details><summary>Solution</summary>
 
-Worst-case benefit $= 18 \times 0.9 = 16.2$; cost $= 55 \times 1.05 = 57.75$. $PW = -57.75 + 16.2 \times 3.604776 = -57.75 + 58.40 = \mathbf{+₦0.65}$m — still (barely) acceptable even compounded.
+MOS\% $= \frac{62{,}320}{260{,}000} \times 100 = \mathbf{23.97\%}$ — sales can fall by almost a quarter before this firm loses money.
 
-**Revise:** [[engineering-economics/25-sensitivity-analysis|25 — Sensitivity Analysis]].
+**Revise:** [[engineering-economics/28-break-even-analysis-3|28 — Break-Even Analysis 3]].
 
 </details>
 
 ## About this mock exam
 
-Fresh paper in the genuine GEG 501 format (Question 1 compulsory at 25 marks, any two others at 20 each, 2 hours), written for this course with a wider spread — risk decisions, equilibrium and elasticity join the comparing-alternatives core. Every number is asserted in `check_sweep_numbers_30_38()` in `scripts/diagrams/engineering_economics_sweep.py`; the sketch answer picture (`ee-mock3-equilibrium.svg`) is drawn by the same script. Question 3(c)'s solution spells out all three maximum regrets (Low 35, Medium 20, High 33) so the Savage winner, Medium, is checkable at a glance.
+Fresh paper in the 2025/2026 GEG 501 format (Question 1 compulsory at 25 marks, any two others at 20 each, 2 hours), written for this course. Every number is asserted in `check_sweep_numbers_30_38()` in `scripts/diagrams/engineering_economics_sweep.py`; the sketch answer picture (`ee-mock2-be-chart.svg`) is drawn by the same script.

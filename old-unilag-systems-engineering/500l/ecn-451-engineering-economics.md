@@ -262,9 +262,10 @@ Read the topics in order. Under each topic is every part you read, in the order 
 For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
 
 - [[old-unilag-systems-engineering/500l/ecn-451-mock-exam-1|Mock Exam 1: the real 2025/2026 paper (set as GEG 501)]]
-- [[engineering-economics/geg-501-question-bank|The GEG 501 question bank: the 2025/2026 and 2017/2018 papers and the practice booklet]]
-- [[old-unilag-systems-engineering/500l/ecn-451-mock-exam-2|Mock Exam 2]]
-- [[old-unilag-systems-engineering/500l/ecn-451-mock-exam-3|Mock Exam 3]]
+- [[old-unilag-systems-engineering/500l/ecn-451-mock-exam-2|Mock Exam 2: the real 2024/2025 paper (set as GEG 501)]]
+- [[old-unilag-systems-engineering/500l/ecn-451-mock-exam-3|Mock Exam 3: comparing projects, depreciation and break-even]]
+- [[old-unilag-systems-engineering/500l/ecn-451-mock-exam-4|Mock Exam 4: comparing projects, risk, equilibrium and elasticity]]
+- [[engineering-economics/geg-501-question-bank|The GEG 501 question bank: the 2025/2026, 2024/2025 and 2017/2018 papers and the practice booklet]]
 
 ## About this page
 

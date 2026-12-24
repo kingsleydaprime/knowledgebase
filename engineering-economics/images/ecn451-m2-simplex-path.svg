@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 400" width="620" height="400" role="img">
+<title>The allowed region and the path of the simplex method: (0, 0) with Z 0, then (4, 0) with Z 20, then (3, 1.5) with Z 21</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="40.0" x2="70.0" y2="330.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="70.0" y="346.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="172.0" y1="40.0" x2="172.0" y2="330.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="172.0" y="346.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="274.0" y1="40.0" x2="274.0" y2="330.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="274.0" y="346.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="376.0" y1="40.0" x2="376.0" y2="330.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="376.0" y="346.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="478.0" y1="40.0" x2="478.0" y2="330.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="478.0" y="346.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="580.0" y1="40.0" x2="580.0" y2="330.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="580.0" y="346.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="70.0" y1="330.0" x2="580.0" y2="330.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="334.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="70.0" y1="233.3" x2="580.0" y2="233.3" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="237.3" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="70.0" y1="136.7" x2="580.0" y2="136.7" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="140.7" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="70.0" y1="40.0" x2="580.0" y2="40.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="64.0" y="44.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="70.0" y1="330.0" x2="580.0" y2="330.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="40.0" x2="70.0" y2="330.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="325.0" y="366.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">X₁</text>
+<text x="24.0" y="185.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 24.0 185.0)">X₂</text>
+<path d="M 70.0 330.0 L 478.0 330.0 L 376.0 185.0 L 274.0 136.7 L 172.0 136.7 L 70.0 233.3 Z" stroke="#3b82f6" stroke-width="2" fill="#dbeafe"/>
+<path d="M 70.0 330.0 L 478.0 330.0 L 376.0 185.0" stroke="#059669" stroke-width="5" fill="none"/>
+<circle cx="70.0" cy="330.0" r="7" fill="#059669" stroke="#ffffff"/>
+<text x="82.0" y="316.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">1. Z = 0</text>
+<circle cx="478.0" cy="330.0" r="7" fill="#059669" stroke="#ffffff"/>
+<text x="490.0" y="316.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">2. Z = 20</text>
+<circle cx="376.0" cy="185.0" r="7" fill="#dc2626" stroke="#ffffff"/>
+<text x="390.0" y="177.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">3. Z = 21</text>
+<text x="390.0" y="195.0" font-size="12" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">best: (3, 1.5)</text>
+<text x="202.6" y="233.3" font-size="13" fill="#1d4ed8" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">allowed answers</text>
+</svg>

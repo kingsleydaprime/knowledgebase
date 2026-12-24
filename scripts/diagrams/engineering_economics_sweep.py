@@ -1425,8 +1425,8 @@ def check_sweep_numbers_30_38():
     assert (3000 + 420, 3000 + 210) == (3420, 3210)  # CP1 cash-flow sketch loan
     assert [round(v, 2) for v in book_values_check(10000000, straight_line(10000000, 2000000, 5))] == [10000000, 8400000, 6800000, 5200000, 3600000, 2000000]
     assert double_declining(10000000, 2000000, 5) == [4000000, 2400000, 1440000, 160000, 0]
-    assert 70000 / 35 == 2000 and 110000 / 55 == 2000  # CP3 / Mock2 BE sketches
-    assert close((120 - 30) / 5, 18, 1e-9) and 120 - 3 * 18 == 66  # Mock3 equilibrium sketch
+    assert 70000 / 35 == 2000 and 110000 / 55 == 2000  # CP3 / Mock 3 BE sketches
+    assert close((120 - 30) / 5, 18, 1e-9) and 120 - 3 * 18 == 66  # Mock 4 equilibrium sketch
     # question bank new questions
     assert (15000 + 6000, 21000 + 4500, 25500 + 2800, 28300 + 2200, 38000 - 30500) == (21000, 25500, 28300, 30500, 7500)
     assert (18000 + 42 * 300, (18000 + 42 * 300) / 300) == (30600, 102.0)
@@ -1485,7 +1485,7 @@ def check_sweep_numbers_30_38():
     assert (120 / 6, 120 * 2 / 6) == (20.0, 40.0)
     assert close(1.10 * 1.09 - 1, 0.199, 1e-9)
     assert close(43000 / 79.8, 538.85, 0.01) and math.ceil(43000 / 79.8) == 539 and 539 * 124 == 66836
-    # mock 2 fresh numbers (same format)
+    # mock 3 fresh numbers (same format); its picture keeps the name ee-mock2-. Mock 2 is in ecn451_mocks.py
     assert close(-45 + 12 * pa(.12, 6) + 5 * pf(.12, 6), 6.87, 0.01)
     assert close((-45 + 12 * pa(.12, 6) + 5 * pf(.12, 6)) * ap(.12, 6), 1.67, 0.01)
     m2 = [-45] + [12] * 5 + [17]
@@ -1495,7 +1495,7 @@ def check_sweep_numbers_30_38():
     assert (40 + 35 + 25 + 5, 150 - 105, 900000 + (500000 - 50000) + 250000) == (105, 45, 1600000)
     assert close(1600000 / 45, 35555.56, 0.01) and math.ceil(1600000 / 45) == 35556 and 1800000 / 45 == 40000
     assert close(1765 * 112, 197680, 1e-9) and close((260000 - 197680) / 260000 * 100, 23.97, 0.01)
-    # mock 3 fresh numbers (same format)
+    # mock 4 fresh numbers (same format); its picture keeps the name ee-mock3-
     assert close(-60 + 15 * pa(.1, 5) + 8 * pf(.1, 5), 1.83, 0.005)
     assert close((-60 + 15 * pa(.1, 5) + 8 * pf(.1, 5)) * ap(.1, 5), 0.48, 0.005)
     m3 = [-60] + [15] * 4 + [23]

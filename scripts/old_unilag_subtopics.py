@@ -1137,8 +1137,10 @@ PAPERS.update({
   ],
   "ECN 451": [
     ("Mock Exam 1: the real 2025/2026 paper (set as GEG 501)", _G + "ecn-451-mock-exam-1"),
-    ("The GEG 501 question bank: the 2025/2026 and 2017/2018 papers and the practice booklet", "engineering-economics/geg-501-question-bank"),
-    ("Mock Exam 2", _G + "ecn-451-mock-exam-2"), ("Mock Exam 3", _G + "ecn-451-mock-exam-3"),
+    ("Mock Exam 2: the real 2024/2025 paper (set as GEG 501)", _G + "ecn-451-mock-exam-2"),
+    ("Mock Exam 3: comparing projects, depreciation and break-even", _G + "ecn-451-mock-exam-3"),
+    ("Mock Exam 4: comparing projects, risk, equilibrium and elasticity", _G + "ecn-451-mock-exam-4"),
+    ("The GEG 501 question bank: the 2025/2026, 2024/2025 and 2017/2018 papers and the practice booklet", "engineering-economics/geg-501-question-bank"),
   ],
 })
 

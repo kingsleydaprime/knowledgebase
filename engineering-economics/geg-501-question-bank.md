@@ -5,7 +5,7 @@ kind: reference
 
 # GEG 501 Question Bank
 
-Every past question from GEG 501 (Engineering Economics) that the author collected, in one place: the 2025/2026 exam, the 2017/2018 exam and the ESCA practice booklet. The questions are left unsolved on purpose, and each one points to the lesson that teaches it.
+Every past question from GEG 501 (Engineering Economics) that the author collected, in one place: the 2025/2026, 2024/2025 and 2017/2018 exams and the ESCA practice booklet. The past questions are left unsolved here on purpose, and each one points to the lesson that teaches it.
 
 **How to use this:** attempt each question closed-book, on paper, as if in the exam. Then open the linked lesson and compare. The value is in the attempt.
 
@@ -72,6 +72,44 @@ BA produces and sells two products. W sells for ₦8 per unit with a total varia
 → [[engineering-economics/28-break-even-analysis-3|28 — Break-Even Analysis 3]]
 
 > The scan does not show the budgeted sales figure for part (i), so your paper may have given it separately. If it did not, state the figure you assume. Note too that the fixed cost here (₦43,000) differs from a similar worked example (₦43,890), so the number of mixes won't come out whole.
+
+---
+
+## First semester 2024/2025 exam, ECN 471 / GEG 501 (2 hours)
+
+**Instructions on the paper:** answer Question 1 and any other two. Question 1 carries 30 marks and the others 20 each. The whole paper is solved as [[old-unilag-systems-engineering/500l/ecn-451-mock-exam-2|Mock Exam 2]].
+
+### Question 1 (2024/2025)
+
+- **(i)** What is linear programming? *(2 marks)* → [[operations-research/02-formulating-linear-programs|Formulating Linear Programs]]
+- **(ii)** Identify and explain the basic steps in solving a linear programming problem using the simplex method. *(8 marks)* → [[operations-research/04-the-simplex-method|The Simplex Method]]
+- **(iii)** Use the simplex method to maximise $Z = 5X_1 + 4X_2$ subject to $6X_1 + 4X_2 \le 24$, $X_1 + 2X_2 \le 6$, $-X_1 + X_2 \le 1$, $X_2 \le 2$ and $X_1, X_2 \ge 0$. *(20 marks)* → [[operations-research/04-the-simplex-method|The Simplex Method]]
+
+### Question 2 (2024/2025)
+
+An engineering project has a current cost estimate of ₦4 million. The expected net cash flows for the first 5 years are ₦900,000, ₦1.3 million, ₦1.2 million, ₦1.5 million and ₦900,000, with a discount rate of 12%. Maintenance costs are ₦120,000 a year (for all years) and the salvage value is ₦600,000 in the final year.
+
+- **(a)(i)** Calculate the net present value (NPV) and state whether the project is viable. *(10 marks)* → [[engineering-economics/11-comparing-alternatives-1|11 — Comparing Alternatives 1]]
+- **(a)(ii)** If ₦250,000 is spent in the first year and ₦500,000 in the third year, will the project remain viable? *(4 marks)* → [[engineering-economics/11-comparing-alternatives-1|11 — Comparing Alternatives 1]]
+- **(b)** An organisation invests ₦50 million now and receives ₦70 million in 5 years. What is the IRR? *(6 marks)* → [[engineering-economics/13-comparing-alternatives-3|13 — Comparing Alternatives 3]]
+
+### Question 3 (2024/2025)
+
+- **(a)** A project costs ₦200,000 and has a scrap value of ₦40,000. The income before depreciation and taxes is ₦70,000, ₦90,000 and ₦100,000 for the first three years. The tax rate is 35%, and depreciation uses the sum of the years' digits. Calculate the ARR (accounting rate of return). *(10 marks)* → [[engineering-economics/17-depreciation-3|17 — Depreciation 3]], [[engineering-economics/18-depreciation-4|18 — Depreciation 4]] and return on investment in [[engineering-economics/14-comparing-alternatives-4|14 — Comparing Alternatives 4]]
+- **(b)** A project needs ₦400,000 and brings in ₦120,000, ₦150,000, ₦170,000 and ₦100,000 in Years 1 to 4. It costs ₦30,000 a year to run. (i) Calculate the payback period. *(6 marks)* (ii) How does it change if an unexpected cost of ₦50,000 arises in Year 2? *(4 marks)* → [[engineering-economics/14-comparing-alternatives-4|14 — Comparing Alternatives 4]]
+
+### Question 4 (2024/2025)
+
+- **(a)** With an example, differentiate between explicit and implicit costs. *(4 marks)* → [[engineering-economics/02-cost-concepts-1|02 — Cost Concepts 1]]
+- **(b)** Given $AC = 1.6Q^2 + 4Q + \frac{6}{Q}$, derive the AFC, AVC and MC. *(6 marks)* → [[engineering-economics/32-production-2|32 — Production 2]]
+- **(c)** Given $TC = Q^3 - 21Q^2 + 500Q$, demonstrate that $MC = AC$ when AC is at its minimum. *(6 marks)* → [[engineering-economics/32-production-2|32 — Production 2]]
+- **(d)** Distinguish between internal and external economies of scale. *(4 marks)* → [[engineering-economics/20-cost-estimation-2|20 — Cost Estimation 2]]
+
+### Question 5 (2024/2025)
+
+- **(a)** What is break-even analysis, and how can it be used to determine the sustainability of a business? Give a numerical example. *(6 marks)* → [[engineering-economics/26-break-even-analysis-1|26 — Break-Even Analysis 1]]
+- **(b)** Compare and contrast revenue-dominated and cost-dominated cash flow diagrams, with an example of each. *(4 marks)* → [[engineering-economics/04-time-value-of-money-1|04 — Time Value of Money 1]]
+- **(c)** A firm invests ₦180,000 in a project with cash inflows of ₦55,000 a year for six years, maintenance of ₦10,000 a year and a salvage value of ₦40,000 at the end of year 6. The discount rate is 9%. Compute the profitability index (PI) and interpret it. *(10 marks)* → [[engineering-economics/11-comparing-alternatives-1|11 — Comparing Alternatives 1]], and the benefit-cost ratio in [[engineering-economics/14-comparing-alternatives-4|14 — Comparing Alternatives 4]]
 
 ---
 
@@ -366,6 +404,6 @@ Fixed price: seller keeps $80{,}000{,}000 - 74{,}000{,}000 = \mathbf{₦6{,}000{
 
 ## About this question bank
 
-- **Source:** section 16 of the author's GEG 501 full note, which lists every past paper he collected.
-- **Not covered:** linear programming came up in one source file, but none of these questions uses it.
+- **Source:** section 16 of the author's GEG 501 full note, and a scan of the 2024/2025 paper.
+- **Linear programming:** only the 2024/2025 paper asks for it. It is taught in the Operations Research subject.
 - **Practice questions by part (added in wave 6):** the "Part 1–9" sections above hold new solved questions written from the lessons (fresh numbers, asserted in `scripts/diagrams/engineering_economics_sweep.py`), each ending with a **Revise:** link. The past-paper questions above remain unsolved by design, exactly as collected.
