@@ -11,6 +11,8 @@ Past questions for GEG 411 Technical Communications, with model answers. Each qu
 
 **Paper format:** 60 minutes to 2 hours. 2021/22: any three of four. 2023/24 and 2024/25: Question 1 and any other one. 2025/26: Section A (Question 1 and any two others) and Section B (objective questions).
 
+**To sit a whole paper against the clock:** the four papers are also Mock Exams 1 to 4 on [[old-unilag-systems-engineering/400l/geg-411-technical-communications|the GEG 411 course page]], with full model answers.
+
 **What comes up every year:** a scenario that asks for a report outline or a professional message; audience analysis; referencing and plagiarism; and, since 2023/24, crisis and public communication (outages, recalls, a factory fire).
 
 ---

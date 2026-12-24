@@ -262,12 +262,12 @@ Read the topics in order. Under each topic is every part you read, in the order 
 
 For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
 
-- [[old-unilag-systems-engineering/400l/geg-411-mock-exam-1|Mock Exam 1: the real GEG 411 2025/26 paper]]
-- [[old-unilag-systems-engineering/400l/geg-411-mock-exam-2|Mock Exam 2]]
-- [[old-unilag-systems-engineering/400l/geg-411-mock-exam-3|Mock Exam 3]]
-- [[research/geg-411-question-bank#2024/25 paper|2024/25 paper]]
-- [[research/geg-411-question-bank#2023/24 paper|2023/24 paper]]
-- [[research/geg-411-question-bank#2021/22 paper|2021/22 paper]]
+- [[old-unilag-systems-engineering/400l/geg-411-mock-exam-1|Mock Exam 1: the real 2025/26 paper]]
+- [[old-unilag-systems-engineering/400l/geg-411-mock-exam-2|Mock Exam 2: the real 2024/25 paper]]
+- [[old-unilag-systems-engineering/400l/geg-411-mock-exam-3|Mock Exam 3: the real 2023/24 paper]]
+- [[old-unilag-systems-engineering/400l/geg-411-mock-exam-4|Mock Exam 4: the real 2021/22 paper]]
+- [[old-unilag-systems-engineering/400l/geg-411-mock-exam-5|Mock Exam 5]]
+- [[old-unilag-systems-engineering/400l/geg-411-mock-exam-6|Mock Exam 6]]
 
 ## About this page
 

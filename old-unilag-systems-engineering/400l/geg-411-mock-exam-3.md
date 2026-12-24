@@ -1,951 +1,355 @@
 ---
-id: 78572d94-ec82-50cd-9570-321a8b63e1da
+id: 8492f9fe-919f-5d3f-875b-5d4fef9adfd6
 kind: exam
-minutes: 120
-choose: 4
+minutes: 90
+choose: 3
 ---
 
-# GEG 411 Mock Exam 3
+# GEG 411 Mock Exam 3: The 2023/24 Paper
 
-This is a second full practice paper in the format of the 2025/2026 GEG 411 (Technical Communications) exam, with new questions. Take it after Mock 2. Sit it closed book, on paper, with a calculator, in one go.
+This is the real 2023/2024 GEG 411 (Technical Communications) exam, set out as a timed paper. Take it after Mock 2. Sit it closed book, on paper, in one go.
 
-**Instructions:** the paper has two sections. In **Section A** (Questions 1 to 5), answer **Question 1 and any other two**. In **Section B** (Question 6), answer **all 30 objective questions**. Questions 1 to 5 carry 20 marks each, and Section B carries 30. The paper is out of 90 marks. Time allowed: **2 hours**: about 1 hour 30 minutes for Section A and 30 minutes for Section B. Write your Section A answers on paper. The app counts your best four questions, so make sure two of your four are Questions 1 and 6. Worked answers open after you submit; mark your written answers against them honestly.
+**Instructions:** answer **any 3 questions out of 4**. Each question carries 30 marks, so the paper is out of 90 marks. Time allowed: **1 hour 30 minutes**, about 30 minutes a question. The app counts your best three questions. Worked answers open after you submit; mark your written answers against them honestly.
 
 ## Question 1
 
-Your project group is building a low-cost sensor that sends a text message when a hostel's water tank is nearly empty. At present the tank runs dry about twice a week, and nobody knows until the taps stop.
+Your team has developed a user-friendly ventilator, a machine that helps a person breathe, for patients who are cared for at home.
 
-### (a) Aim and objectives
-<!-- q: open id="780fcc51" marks="6" -->
+### (a) The technical report
+<!-- q: open id="ee1628e6" marks="15" -->
 
-Write a problem statement of one or two sentences, one aim, and four objectives for this project. (6 marks)
-
-<details><summary>Solution</summary>
-
-**Problem statement (1 mark).** "The hostel's tank runs dry about twice a week, and nobody knows until the taps stop, so students are left without water and without warning."
-
-**Aim (1 mark).** "To design and build a low-cost sensor that warns the hostel staff before the water tank is empty."
-
-**Objectives (1 mark each).**
-
-1. To measure how the tank's water level changes over 14 days.
-2. To design and build a sensor that reads the level and sends a text message.
-3. To test how accurate the sensor is against a measuring stick.
-4. To compare the number of dry-tank days before and after the sensor is fitted.
-
-The aim is one goal. Each objective starts with an action verb and can be checked.
-
-**Revise:** [[research/26-project-and-final-year-reports|Project and Final-Year Reports]].
-
-</details>
-
-### (b) The first three chapters
-<!-- q: open id="ed1d9356" marks="8" -->
-
-Outline Chapters 1, 2 and 3 of the project report. For each chapter, give its headings and say what this project would put under them. (8 marks)
+Give the key sections of your technical report and what each one contains. (15 marks)
 
 <details><summary>Solution</summary>
 
-**Chapter 1, Introduction (3 marks).** Background (water supply in hostels); problem statement; aim and objectives; scope (one tank, one hostel); significance (students and staff who gain); definition of terms.
-
-**Chapter 2, Literature review (2 marks).** Conceptual review (how level sensors and text-message modules work); empirical review (what other water-level projects did and found, grouped by theme); the gap this project fills, such as low cost or working without internet.
-
-**Chapter 3, Methodology (3 marks).** System description with a block diagram; the parts and the circuit; the program, as a flowchart; how the level data will be collected; how the sensor will be tested, and what counts as a pass.
-
-**Revise:** [[research/26-project-and-final-year-reports|Project and Final-Year Reports]].
-
-</details>
-
-### (c) A request by email
-<!-- q: open id="144a81bb" marks="6" -->
-
-Write an email to the Hall Warden, Mrs Danladi, asking to fit the sensor on the tank for 14 days from Monday 5 October. Use not more than 120 words, not counting the subject line. (6 marks)
-
-<details><summary>Solution</summary>
-
-**A model answer:**
-
-**Subject:** Request: permission to fit a water-level sensor, 5 to 18 October
-
-> Dear Mrs Danladi,
->
-> We are asking for permission to fit a small sensor on the hostel's water tank for 14 days, from Monday 5 October to Sunday 18 October.
->
-> The tank runs dry about twice a week. Our final-year project is a sensor that sends your staff a text message before that happens, and we need to test it on a real tank.
->
-> The sensor clips to the rim and does not touch the pipes. We will fit it, check it daily and remove it ourselves.
->
-> May we show it to you this week, at a time that suits you?
->
-> Yours sincerely,
-> Bola Ade
-> For Project Group 6, Systems Engineering
-
-**Marks (1 each):** a clear subject line; a polite greeting; the request with its dates in the first sentence; a short, factual reason; an answer to the warden's likely worry; one closing question and a full sign-off, within 120 words.
-
-**Revise:** [[english-writing/19-memos-netiquette-agendas-and-minutes|Memos, Netiquette, Agendas and Minutes]].
-
-</details>
-
-## Question 2
-
-### (a) Reviewing an article
-<!-- q: open id="725c1a48" marks="8" -->
-
-Describe the three passes used to read an article for a review, with the question each pass answers. Then list the five C's that you should be able to answer after the first pass. (8 marks)
-
-<details><summary>Solution</summary>
-
-**The three passes (1 mark each):**
-
-1. **The flyover (5 to 10 minutes):** read the title, abstract, introduction, headings and conclusion. *Should I read this at all?*
-2. **The walk-through (about an hour):** read the whole article but skip the proofs, and study the figures and tables. *What did they actually do?*
-3. **The deep dive (several hours):** work through every step and test each choice. *Could I have done this, and is it right?*
-
-**The five C's (1 mark each):**
-
-1. **Category:** what kind of article is it?
-2. **Context:** what other work does it build on?
-3. **Correctness:** do its assumptions look reasonable?
-4. **Contributions:** what does it claim to add?
-5. **Clarity:** is it well written?
-
-**Revise:** [[research/02-reading-papers|Reading Papers]].
-
-</details>
-
-### (b) A search plan
-<!-- q: open id="221808c5" marks="6" -->
-
-You must find what has been written about water leaks in Nigerian towns. Outline a search plan in six steps, starting from Google Scholar. (6 marks)
-
-<details><summary>Solution</summary>
-
-1 mark for each step, up to 6:
-
-1. **Choose search words,** and other words for the same idea: "water leak", "pipe loss", "non-revenue water", with "Nigeria".
-2. **Search Google Scholar,** and look for a survey paper first, because it maps the field.
-3. **Do a quick first pass** on the results, and keep only the useful ones.
-4. **Follow citations backward,** through the reference lists, and **forward,** through "Cited by".
-5. **Save each source** in a reference manager, with a note on what it shows.
-6. **Set a Google Scholar alert,** so that new articles reach you by email.
-
-Checking the university library for books and theses also earns a mark. A wiki can give you a first idea, but check each fact in the original source and cite that.
-
-**Revise:** [[research/02-reading-papers|Reading Papers]], [[research/03-finding-a-problem-and-literature-review|Finding a Problem and the Literature Review]].
-
-</details>
-
-### (c) Types of publication
-<!-- q: open id="71691d0c" marks="6" -->
-
-Which type of publication does each of these describe? (i) It proves a theorem. (ii) It repeats an earlier study to see if the result holds. (iii) It argues one point of view in connected paragraphs, from an introduction to a conclusion. (iv) It explains a settled subject in chapters, for learners. (v) It reports an experiment, with methods and results. (vi) It explains the design of something the authors built, then measures how well it works. (6 marks)
-
-<details><summary>Solution</summary>
-
-1 mark each:
-
-- (i) A theory paper.
-- (ii) A reproduction paper.
-- (iii) An essay.
-- (iv) A textbook.
-- (v) An empirical paper.
-- (vi) A systems paper.
-
-**Revise:** [[research/15-paper-types-and-writing-styles|Paper Types and Writing Styles]].
-
-</details>
-
-## Question 3
-
-### (a) The writing process
-<!-- q: sketch id="8462a980" marks="6" -->
-
-Draw a labelled diagram of the five steps of the writing process, with a short note on what happens in each. Show where a writer often goes back. (6 marks)
-
-<details><summary>Solution</summary>
-
-1 mark for each step with its note, and 1 mark for the arrow going back:
-
-1. **Plan:** decide the purpose, the reader and the key message, and make an outline.
-2. **Draft:** write it all down without stopping to polish.
-3. **Revise:** fix the whole document: its order, its gaps and its sections.
-4. **Edit:** fix the sentences: grammar, words and tone.
-5. **Proofread:** catch the last typing and number errors.
-
-Revising often sends the writer back to drafting.
-
-![The writing process as five boxes in a row, plan, draft, revise, edit and proofread, with an arrow from revise back to draft](../../english-writing/images/geg411-writing-process.svg)
-
-**What to check in your drawing:**
-
-- All five steps are there, in this order.
-- Each step has a note, and revising is not confused with editing or proofreading.
-- An arrow goes back from revising to drafting.
-
-**Revise:** [[english-writing/26-pre-writing|Pre-Writing and the Writing Process]].
-
-</details>
-
-### (b) Plain words
-<!-- q: open id="be34bc0f" marks="6" -->
-
-Rewrite each sentence clearly:
-
-1. "The commencement of the installation of the equipment will be undertaken by the technicians on Tuesday."
-2. "It is not impossible that a reduction in pressure may have been experienced by the pump."
-3. "In the event that a fire should occur, utilization of the lift must not be undertaken by staff." (6 marks)
-
-<details><summary>Solution</summary>
-
-2 marks each: 1 for the same meaning and 1 for plain, direct words.
-
-1. "The technicians will start installing the equipment on Tuesday."
-2. "The pump may have lost pressure."
-3. "If there is a fire, do not use the lift."
-
-Each rewrite says who does what, and turns heavy nouns such as "commencement" and "utilization" back into verbs.
-
-**Revise:** [[english-writing/13-choosing-words|Choosing Words]].
-
-</details>
-
-### (c) A memo
-<!-- q: open id="966be0e2" marks="8" -->
-
-As Head of Safety at an invented firm, Harbour Tools Ltd, write a memo to all workshop staff. From Monday 2 November, everyone must sign the tool register before taking a power tool. Four tools went missing in September. The register will be at the store window, and Mr Eze will check it every Friday. The body must not be more than 80 words. (8 marks)
-
-<details><summary>Solution</summary>
-
-**A model answer:**
-
-**HARBOUR TOOLS LTD: INTERNAL MEMO**
-
-- **To:** All workshop staff
-- **From:** Head of Safety
-- **Date:** 26 October
-- **Subject:** Sign the tool register from 2 November
-
-> From Monday 2 November, sign the tool register before you take any power tool, and sign again when you return it.
->
-> Four tools went missing in September. The register will show us where each tool is.
->
-> You will find the register at the store window. Mr Eze will check it every Friday.
->
-> If you have a question, please ask Mr Eze at the store.
-
-**Marks (1 each):** To and From; a date; a subject line that says what the memo is about; the main point first; the reason; where and who; what to do with questions; no greeting or sign-off, a professional tone and not more than 80 words.
-
-**Revise:** [[english-writing/19-memos-netiquette-agendas-and-minutes|Memos, Netiquette, Agendas and Minutes]].
-
-</details>
-
-## Question 4
-
-A water company opened a store of spare parts so that repairs would be quicker. This is the average time to repair a pump, in hours:
-
-| Station | Before the store | After the store |
-| :--- | :--- | :--- |
-| Agege | 9 | 6 |
-| Ketu | 12 | 9 |
-| Yaba | 15 | 9 |
-
-### (a) A ten-minute talk
-<!-- q: open id="39ab7067" marks="6" -->
-
-You have ten minutes, questions included, to present this result to the company's managers. Give a plan for the talk, with the minutes for each part, and state two things you will do to keep the audience with you. (6 marks)
-
-<details><summary>Solution</summary>
-
-**The plan (4 marks, 1 for each part with a sensible time):**
-
-| Part | Minutes | What you say |
-| :--- | :--- | :--- |
-| Opening | 1 | The problem and the main point: the store cut repair time by a third |
-| Body | 6 | Three points of 2 minutes each: how long repairs took before, what the store changed, what it costs |
-| Close | 1 | Repeat the main point, and ask the managers to open a second store |
-| Questions | 2 | Answer briefly |
-
-The parts add up to $1 + 6 + 1 + 2 = 10$ minutes.
-
-![A bar divided into the ten minutes of the talk: opening 1, three points of 2 minutes each, close 1 and questions 2](../../research/images/geg411-m3-talk.svg)
-
-**Keeping the audience (1 mark each, any two):** look at the people, not at the screen; put one idea on each slide; speak slowly and pause after key points; don't read the slides aloud; rehearse so that you keep to time.
-
-**Revise:** [[english-writing/30-public-speaking|Public Speaking]].
-
-</details>
-
-### (b) The chart
-<!-- q: sketch id="14e3bde3" marks="8" -->
-
-Find the average repair time before and after the store opened, and the fraction by which it fell. Then sketch one chart for the talk that compares the three stations before and after. Give it a headline that states the finding. (8 marks)
-
-<details><summary>Solution</summary>
-
-**Averages (2 marks).**
-
-- Before: $(9 + 12 + 15)/3 = 36/3 = \mathbf{12\ \text{hours}}$
-- After: $(6 + 9 + 9)/3 = 24/3 = \mathbf{8\ \text{hours}}$
-
-**The fall (1 mark).** $(12 - 8)/12 = 4/12 = \mathbf{\tfrac13}$, a third.
-
-**The chart (5 marks: see the list below, 1 mark each).** A bar chart, because it compares separate stations.
-
-![A bar chart of repair times at Agege, Ketu and Yaba: 9, 12 and 15 hours before, and 6, 9 and 9 hours after, with an axis that starts at 0 and a headline saying the store cut repair time by a third](../../research/images/geg411-m3-repairs.svg)
-
-**What to check in your drawing:**
-
-- The headline states the finding, such as "The spare-parts store cut repair time by a third", not just "Results".
-- There are two bars for each station, with the six heights right.
-- The upright axis starts at 0.
-- The axis is labelled with the quantity and the unit, such as "Average repair time (hours)".
-- A key, or labels, shows which bars are "before" and which are "after", without relying on colour alone.
-
-**Revise:** [[english-writing/30-public-speaking|Public Speaking]], [[engineering-design-and-prototyping/36-technical-communication|Technical Communication]].
-
-</details>
-
-### (c) The logo on the slides
-<!-- q: open id="d5218c71" marks="6" -->
-
-The company's logo is a raster picture, 400 pixels wide and 300 pixels high, with 3 bytes for each pixel. (i) Find its size in bytes without compression. (ii) Find the size of a raster picture 5 times as wide and 5 times as high. (iii) Say which Adobe program should be used to redraw the logo so that it stays sharp at every size, and which one makes the PDF of the slides. (6 marks)
-
-<details><summary>Solution</summary>
-
-**Formula.** Bytes = width × height × bytes for each pixel.
-
-**(i) (2 marks)** $400 \times 300 \times 3 = \mathbf{360{,}000\ \text{bytes}}$
-
-**(ii) (2 marks)** The new picture is $2000 \times 1500$ pixels:
-
-$$2000 \times 1500 \times 3 = \mathbf{9{,}000{,}000\ \text{bytes}}$$
-
-That is 25 times as big, because both the width and the height grew 5 times.
-
-**(iii) (2 marks)** **Adobe Illustrator** redraws the logo as a vector picture, stored as lines and curves, so it stays sharp at any size. **Adobe Acrobat** makes the PDF.
-
-**Revise:** [[computer-graphics/39-adobe-graphics-packages|Adobe Graphics Packages]].
-
-</details>
-
-## Question 5
-
-You are the secretary of an engineering team at a bottled-water factory. The team meets on Wednesday 4 November from 10:00 a.m. to 10:45 a.m.
-
-### (a) Agenda and minutes
-<!-- q: open id="66521f59" marks="8" -->
-
-Prepare an agenda for the meeting, with five items, a person to lead each, and times that fill the 45 minutes. Then write one item of the minutes, in which the team decides to replace a worn seal on Filler 2. (8 marks)
-
-<details><summary>Solution</summary>
-
-**The agenda (5 marks: 1 for the date, time and place, 1 for who attends, 1 for five sensible items, 1 for a leader for each, 1 for times that add up).**
-
-**Engineering team meeting: Wednesday 4 November, 10:00 to 10:45 a.m., Meeting Room 1.** Present: chair, secretary and all team members.
-
-| Item | Led by | Minutes |
-| :--- | :--- | :--- |
-| 1. Welcome and apologies | Chair | 5 |
-| 2. Actions from the last meeting | Secretary | 10 |
-| 3. Leak at Filler 2 | Maintenance lead | 15 |
-| 4. Safety training dates | Safety officer | 10 |
-| 5. Any other business and next meeting | Chair | 5 |
-
-The times add up to $5 + 10 + 15 + 10 + 5 = 45$ minutes.
-
-**The minutes (3 marks: the summary, the decision, and the action with a name and a date).** "**3. Leak at Filler 2.** The maintenance lead reported that a worn seal is causing the leak. The team agreed to replace it. **Action:** the maintenance lead will fit a new seal by Friday 6 November."
-
-**Revise:** [[english-writing/19-memos-netiquette-agendas-and-minutes|Memos, Netiquette, Agendas and Minutes]].
-
-</details>
-
-### (b) The missing test
-<!-- q: open id="4bf8ff84" marks="6" -->
-
-One batch of bottles failed a cleanliness test. The production manager asks you to leave this out of the monthly report "so that nobody panics". Name two ethical principles this would break, say what harm could follow, and explain how you would respond. (6 marks)
-
-<details><summary>Solution</summary>
-
-**Principles (1 mark each, any two):** *honesty*, because the report would be incomplete; *responsibility*, because people could be hurt; *fairness* to customers, who can't protect themselves from a danger they don't know about.
-
-**Harm (1 mark).** Customers could fall ill. The company could then face penalties and lose the public's trust.
-
-**Response (1 mark each, any three):**
-
-- Refuse politely, and explain why the result must stay in.
-- Put the concern in writing, with the test result attached.
-- Offer a better way to keep people calm: report the failure together with what is being done, such as holding the batch back and testing it again.
-- If the manager insists, take it to the quality or safety head.
-- Never sign a report you know is misleading.
-
-**Revise:** [[engineering-design-and-prototyping/37-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]], [[research/10-research-ethics-and-integrity|Research Ethics and Integrity]].
-
-</details>
-
-### (c) The rumour
-<!-- q: open id="7a111f0d" marks="6" -->
-
-The company holds back the failed batch, number 214, before any of it is sold. Even so, a post online says "All their water is poisoned!" Write a reply for the company's page in not more than 80 words, then name two other channels you would use, with the reader each one reaches. (6 marks)
-
-<details><summary>Solution</summary>
-
-**A model reply:**
-
-> Your safety comes first, so here are the facts. On Tuesday, one batch, number 214, failed a cleanliness test in our factory. We held it back, and none of it was sold. All the batches in the shops passed their tests. We are cleaning the line and will share the new results here at 5 p.m. tomorrow. We are sorry for the worry. Questions? Call 0800 000 0000.
-
-**Marks for the reply (4):** the exact false claim corrected with a fact (1); what is being done (1); the time of the next update and a contact (1); a calm, caring tone within 80 words (1).
-
-**Channels (1 mark each, any two):** a phone call or letter to shops and distributors; a formal report to the food-safety regulator; a staff briefing or memo to workers; a press release to the media.
-
-**Revise:** [[english-writing/31-crisis-and-public-communication|Crisis and Public Communication]].
-
-</details>
-
-## Question 6
-
-**Section B: objective questions.** Answer all 30. Each carries 1 mark, and only one option is correct.
-
-### (1) Types of document
-<!-- q: mcq id="0b167641" marks="1" -->
-
-A laptop's datasheet, which lists its size, weight and memory, is which type of technical document?
-
-- [ ] Instructional
-- [x] Descriptive
-- [ ] Analytical
-- [ ] Persuasive
-
-<details><summary>Solution</summary>
-
-It describes the features of an object. It doesn't teach a task or argue for a choice.
-
-**Revise:** [[engineering-design-and-prototyping/37-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]].
-
-</details>
-
-### (2) Writing for a manager
-<!-- q: mcq id="cb3a750e" marks="1" -->
-
-You are writing for a busy executive. What should come first?
-
-- [ ] The history of the problem
-- [ ] A list of definitions
-- [x] The bottom line: the result and what you recommend
-- [ ] The full calculations
-
-<details><summary>Solution</summary>
-
-Executives decide on cost, time and risk, so they need the answer first.
-
-**Revise:** [[engineering-design-and-prototyping/37-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]].
-
-</details>
-
-### (3) Writing for the public
-<!-- q: mcq id="077aaf86" marks="1" -->
-
-Which strategy suits laypersons best?
-
-- [ ] Standard abbreviations without definitions
-- [ ] New data and theory only
-- [x] Simple words, with every technical term explained
-- [ ] Detailed circuit drawings
-
-<details><summary>Solution</summary>
-
-Laypersons have little technical background, so you explain each term and compare it with everyday things.
-
-**Revise:** [[engineering-design-and-prototyping/37-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]].
-
-</details>
-
-### (4) Noise
-<!-- q: mcq id="7cb009f0" marks="1" -->
-
-In the communication process, noise is
-
-- [ ] the person who sends the message
-- [ ] the receiver's reply
-- [ ] only a loud sound
-- [x] anything that distorts the message
-
-<details><summary>Solution</summary>
-
-A bad phone line is noise, and so are jargon, a crowded slide and a tired reader.
-
-**Revise:** [[english-writing/28-types-and-goals-of-communication|Types and Goals of Communication]].
-
-</details>
-
-### (5) A fair word
-<!-- q: mcq id="d9433a5d" marks="1" -->
-
-Which word is the best neutral replacement for "fireman"?
-
-- [ ] Fire person man
-- [x] Firefighter
-- [ ] Fire boy
-- [ ] Lady fireman
-
-<details><summary>Solution</summary>
-
-"Firefighter" names the job without assuming the person is a man.
-
-**Revise:** [[english-writing/28-types-and-goals-of-communication|Types and Goals of Communication]].
-
-</details>
-
-### (6) Getting ideas
-<!-- q: mcq id="c15e8698" marks="1" -->
-
-Writing down every idea as fast as you can, without judging any, is called
-
-- [ ] editing
-- [ ] proofreading
-- [ ] referencing
-- [x] brainstorming
-
-<details><summary>Solution</summary>
-
-You collect ideas first and choose among them later, in the outline.
-
-**Revise:** [[english-writing/26-pre-writing|Pre-Writing and the Writing Process]].
-
-</details>
-
-### (7) The final check
-<!-- q: mcq id="bbd1e026" marks="1" -->
-
-Which error should proofreading catch?
-
-- [ ] The wrong audience
-- [ ] A recommendation buried on page 6
-- [x] "15 m" typed where "1.5 m" was meant
-- [ ] A missing chapter
-
-<details><summary>Solution</summary>
-
-Proofreading catches typing and number slips. The other three are found when you revise.
-
-**Revise:** [[english-writing/26-pre-writing|Pre-Writing and the Writing Process]].
-
-</details>
-
-### (8) The claim in an article
-<!-- q: mcq id="465ea096" marks="1" -->
-
-What is the most common flaw to look for when you review an article?
-
-- [x] It claims more than its evidence shows
-- [ ] It uses short sentences
-- [ ] It has too many figures
-- [ ] It was written by two people
-
-<details><summary>Solution</summary>
-
-Over-claiming is very common, so put the claim in one sentence and compare it with the evidence.
-
-**Revise:** [[research/02-reading-papers|Reading Papers]].
-
-</details>
-
-### (9) A literature review
-<!-- q: mcq id="1226c57e" marks="1" -->
-
-How should the works in a literature review be organised?
-
-- [x] By theme, ending in the gap
-- [ ] By the length of each work
-- [ ] By the colour of the cover
-- [ ] In alphabetical order of titles
-
-<details><summary>Solution</summary>
-
-Grouping by theme shows what the works say together, and leads to what is still missing.
-
-**Revise:** [[research/03-finding-a-problem-and-literature-review|Finding a Problem and the Literature Review]].
-
-</details>
-
-### (10) Searching the web
-<!-- q: mcq id="85547c75" marks="1" -->
-
-Which search is most likely to find academic articles on battery life in Nigeria?
-
-- [x] "battery life" Nigeria, in Google Scholar
-- [ ] battery, in an online shop
-- [ ] Nigeria, in a music app
-- [ ] good batteries pls, in a chat app
-
-<details><summary>Solution</summary>
-
-Google Scholar searches academic work, and exact search words narrow the results.
-
-**Revise:** [[research/03-finding-a-problem-and-literature-review|Finding a Problem and the Literature Review]], [[research/02-reading-papers|Reading Papers]].
-
-</details>
-
-### (11) Alerts
-<!-- q: mcq id="e2c44180" marks="1" -->
-
-What does a Google Scholar alert send you?
-
-- [ ] Corrections to your grammar
-- [ ] Your exam results
-- [x] New articles that match your search
-- [ ] A warning when your battery is low
-
-<details><summary>Solution</summary>
-
-You set the search once, and new matches reach you by email.
-
-**Revise:** [[research/03-finding-a-problem-and-literature-review|Finding a Problem and the Literature Review]].
-
-</details>
-
-### (12) A question and answer site
-<!-- q: mcq id="40d439c7" marks="1" -->
-
-You find a useful fact on a question-and-answer website such as Answers.com. What should you do before you use it in a report?
-
-- [x] Check it against a reliable source and cite that source
-- [ ] Change two words and call it your own
-- [ ] Use it with no citation
-- [ ] Cite the search engine
-
-<details><summary>Solution</summary>
-
-Anyone may have written the answer. A search engine only finds pages, so it isn't a source either.
-
-**Revise:** [[research/16-citations-referencing-and-tools|Citations, Referencing and Tools]], [[research/03-finding-a-problem-and-literature-review|Finding a Problem and the Literature Review]].
-
-</details>
-
-### (13) Made-up data
-<!-- q: mcq id="8e4f4ee5" marks="1" -->
-
-A student missed a reading and writes in a number they think is about right. This is
-
-- [x] fabrication
-- [ ] plagiarism
-- [ ] a fair estimate
-- [ ] falsification
-
-<details><summary>Solution</summary>
-
-Fabrication is making up data. The honest choice is to leave the reading blank and say why.
-
-**Revise:** [[research/10-research-ethics-and-integrity|Research Ethics and Integrity]].
-
-</details>
-
-### (14) Cherry-picking
-<!-- q: mcq id="c4d0ddfd" marks="1" -->
-
-Reporting only the best of ten test runs, without mentioning the others, is
-
-- [ ] paraphrasing
-- [ ] peer review
-- [x] cherry-picking
-- [ ] calibration
-
-<details><summary>Solution</summary>
-
-It makes the work look stronger than it is. Report all ten.
-
-**Revise:** [[research/10-research-ethics-and-integrity|Research Ethics and Integrity]].
-
-</details>
-
-### (15) Newest results
-<!-- q: mcq id="b58477b1" marks="1" -->
-
-Where do new research results usually appear first?
-
-- [ ] In dictionaries
-- [ ] In user manuals
-- [x] In conference papers and journal articles
-- [ ] In textbooks
-
-<details><summary>Solution</summary>
-
-Books take longer to write, so they hold knowledge that is already settled.
-
-**Revise:** [[research/15-paper-types-and-writing-styles|Paper Types and Writing Styles]].
-
-</details>
-
-### (16) An essay's body
-<!-- q: mcq id="bae0313d" marks="1" -->
-
-In the body of an essay, each paragraph should
-
-- [ ] introduce a new, unrelated topic
-- [x] develop one point that supports the main argument
-- [ ] contain only references
-- [ ] repeat the title
-
-<details><summary>Solution</summary>
-
-One point for each paragraph lets the reader follow the argument to its conclusion.
-
-**Revise:** [[research/15-paper-types-and-writing-styles|Paper Types and Writing Styles]].
-
-</details>
-
-### (17) Citing a book
-<!-- q: mcq id="33b6cefc" marks="1" -->
-
-Which detail belongs in the reference for a book but not for a journal article?
-
-- [x] The publisher
-- [ ] The year
-- [ ] The author
-- [ ] The title
-
-<details><summary>Solution</summary>
-
-A book's entry names its publisher. An article's entry names the journal, the volume and the pages.
-
-**Revise:** [[research/16-citations-referencing-and-tools|Citations, Referencing and Tools]].
-
-</details>
-
-### (18) Psychology
-<!-- q: mcq id="5f5938f2" marks="1" -->
-
-A student writes a report for a psychology course. Which style is most likely?
-
-- [ ] IEEE
-- [x] APA
-- [ ] MLA
-- [ ] Vancouver
-
-<details><summary>Solution</summary>
-
-APA stands for the American Psychological Association.
-
-**Revise:** [[research/17-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]].
-
-</details>
-
-### (19) EndNote
-<!-- q: mcq id="7fb5b492" marks="1" -->
-
-EndNote is a program for
-
-- [ ] recording meetings
-- [x] storing references and formatting citations
-- [ ] checking the weather
-- [ ] drawing logos
-
-<details><summary>Solution</summary>
-
-It is a reference manager, like Zotero and Mendeley.
-
-**Revise:** [[research/17-referencing-styles-plagiarism-and-endnote|Referencing Styles, Plagiarism and EndNote]].
-
-</details>
-
-### (20) Caption numbers
-<!-- q: mcq id="05bce008" marks="1" -->
-
-You add a new figure near the start of a long Word document. Why do the captions and cross-references still show the right numbers after an update?
-
-- [ ] The numbers were typed by hand
-- [ ] The figures have no numbers
-- [x] The program works the numbers out as fields
-- [ ] Word asks the author each time
-
-<details><summary>Solution</summary>
-
-Insert Caption and Cross-reference put in fields. The program counts them again when the document is updated.
-
-**Revise:** [[research/18-authoring-tools|Authoring Tools]].
-
-</details>
-
-### (21) A template
-<!-- q: mcq id="6d6b5fb7" marks="1" -->
-
-What is a template in Microsoft Word or OpenOffice?
-
-- [ ] A list of spelling mistakes
-- [x] A ready-made document with the layout and styles set up
-- [ ] A folder of old reports
-- [ ] A password for the file
-
-<details><summary>Solution</summary>
-
-You put your own text into it, and the layout is already done.
-
-**Revise:** [[research/18-authoring-tools|Authoring Tools]].
-
-</details>
-
-### (22) Figures in a report
-<!-- q: mcq id="1b1a21c1" marks="1" -->
-
-Which is the best sentence to go with a figure in a report?
-
-- [x] "Figure 3 shows that the pump's flow fell after June."
-- [ ] "Figure."
-- [ ] "See the picture."
-- [ ] "The graph is nice."
-
-<details><summary>Solution</summary>
-
-It names the figure by its number and tells the reader what to see in it.
-
-**Revise:** [[engineering-design-and-prototyping/36-technical-communication|Technical Communication]].
-
-</details>
-
-### (23) The order of a report
-<!-- q: mcq id="198d410e" marks="1" -->
-
-Why does a technical report often give its recommendation at the start?
-
-- [ ] It is the least important part
-- [x] The reader needs it to make a decision
-- [ ] The results are secret
-- [ ] The writer may forget it later
-
-<details><summary>Solution</summary>
-
-Many readers stop after the first page, so the answer goes there.
+**1 mark for each section and up to 1 more for what it holds, to a limit of 15:**
+
+1. **Title page:** the title, the team, the organisation and the date.
+2. **Abstract:** the problem, what was built, the main result and the recommendation, in one paragraph.
+3. **Contents:** the sections, figures and tables, with page numbers.
+4. **Introduction:** why families need a ventilator they can use at home, the objectives and the scope.
+5. **Design and method:** how it works, the parts chosen and why, with drawings, and how it was tested.
+6. **Results:** the measurements, such as air pressure, noise and battery life, in tables and graphs.
+7. **Discussion:** what the results mean, how safe the machine is, and its limits.
+8. **Conclusion and recommendations:** whether it met its objectives, and what to do next.
+9. **References and appendices:** the sources used, then the full drawings, the parts list and the raw data.
 
 **Revise:** [[research/24-technical-reports|Technical Reports]].
 
 </details>
 
-### (24) Chapter 5
-<!-- q: mcq id="1afeb2c8" marks="1" -->
+### (b) Three qualities
+<!-- q: open id="8e1d843c" marks="6" -->
 
-What belongs in the last chapter of a final-year project report?
-
-- [ ] The review of other people's work
-- [ ] The circuit design
-- [ ] The background of the study
-- [x] The conclusion for each objective, and recommendations
+Give three crucial qualities of effective technical writing. (6 marks)
 
 <details><summary>Solution</summary>
 
-Chapter 5 looks back at the objectives and says which were met. The others belong in Chapters 1, 2 and 3.
+**1 mark for each quality and 1 for explaining it:**
 
-**Revise:** [[research/26-project-and-final-year-reports|Project and Final-Year Reports]].
+1. **Clarity:** each sentence has one meaning, so nobody has to guess.
+2. **Accuracy:** the facts, numbers and units are right and can be checked.
+3. **Fit for the reader:** the words and the detail suit the person who will use the document.
+
+Being concise, well organised or objective also earns marks, if you explain it.
+
+**Revise:** [[engineering-design-and-prototyping/37-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]].
 
 </details>
 
-### (25) The budget
-<!-- q: mcq id="d34b4019" marks="1" -->
+### (c) Worried users
+<!-- q: open id="75a36cdb" marks="9" -->
 
-Which question does the budget section of a technical proposal answer?
-
-- [ ] Which font was used?
-- [ ] What did the test show?
-- [ ] Who read the last report?
-- [x] What will it cost, and why?
+The people who use the ventilator at home will be anxious. Give the writing pitfalls to avoid in the user's manual. (9 marks)
 
 <details><summary>Solution</summary>
 
-It lists labour, materials, equipment and overheads, with a total and the reasons for it.
+**Any three pitfalls: 1 mark for the pitfall, 1 for why it hurts an anxious reader, 1 for what to do instead.**
 
-**Revise:** [[research/27-technical-proposals|Technical Proposals]].
+| Pitfall | Why it hurts | Do this instead |
+| :--- | :--- | :--- |
+| Technical words, such as "tidal volume" | The reader feels lost and stops reading | Use plain words, such as "the air in each breath" |
+| Vague steps, such as "adjust as needed" | They don't know if they have done it right | Give numbered steps, with what they should see after each one |
+| Warnings buried in a paragraph | A danger is missed | Put each warning before the step, in a box |
+| A frightening tone | Panic, so they make mistakes | Stay calm: say what the alarm means and what to do |
+| Long blocks of text with no pictures | Nobody can read them in an emergency | Use short lines, pictures and a one-page quick guide |
+| Two names for one part | They look for a part that isn't there | Use the same name every time, and the same name as on the machine |
+
+The manual should also say whom to call at any hour.
+
+**Revise:** [[engineering-design-and-prototyping/37-technical-communication-and-audience-analysis|Technical Communication and Audience Analysis]].
 
 </details>
 
-### (26) Netiquette
-<!-- q: mcq id="fd1ee5aa" marks="1" -->
+## Question 2
 
-Why should you avoid writing a work email in ALL CAPITALS?
+A critical software update has caused a widespread outage that affects millions of people.
 
-- [ ] It uses more electricity
-- [ ] It hides the subject
-- [ ] It is a referencing error
-- [x] It reads as shouting
+### (a) Talking to everyone
+<!-- q: open id="54afb2bb" marks="10" -->
 
-<details><summary>Solution</summary>
-
-Netiquette is good manners online, and capitals look angry.
-
-**Revise:** [[english-writing/19-memos-netiquette-agendas-and-minutes|Memos, Netiquette, Agendas and Minutes]].
-
-</details>
-
-### (27) The first message in a crisis
-<!-- q: mcq id="d55257b2" marks="1" -->
-
-A factory has a fire, and the cause is not yet known. What should the company do in the first hour?
-
-- [ ] Say nothing until the investigation ends
-- [ ] Blame the supplier
-- [x] Give a short statement of what is known, and the time of the next update
-- [ ] Guess the cause to calm people
+How should the engineering team communicate with the public and with stakeholders? (10 marks)
 
 <details><summary>Solution</summary>
 
-Silence lets rumours grow, and a guess may prove false. A short holding statement avoids both.
+**2 marks for each of five points: 1 for the point and 1 for explaining it.**
+
+1. **Speak early.** Say that you know about the outage, even before you know the cause. If you are silent, rumours fill the gap.
+2. **Be honest.** Say what you know, what you don't know yet, and that you are sorry.
+3. **Say what is being done, and when.** Give an expected time, and change it openly if it moves.
+4. **Update at fixed times.** For example, every hour, even when there is nothing new.
+5. **Use one voice on many channels.** One spokesperson and one set of facts, on the status page, social media, email and in the press. Call the biggest customers directly.
+
+Listening and replying to comments also earns marks.
 
 **Revise:** [[english-writing/31-crisis-and-public-communication|Crisis and Public Communication]].
 
 </details>
 
-### (28) A feasibility study
-<!-- q: mcq id="b90b28b7" marks="1" -->
+### (b) When it goes badly
+<!-- q: open id="6d459d3a" marks="5" -->
 
-When is a feasibility study carried out?
-
-- [ ] During the opening ceremony
-- [ ] Only when the project fails
-- [ ] After the project is finished
-- [x] Before the project is approved
+What are the consequences of failing to communicate effectively? (5 marks)
 
 <details><summary>Solution</summary>
 
-Its job is to help people decide whether to spend the money.
+**1 mark for each, up to 5:**
 
-**Revise:** [[engineering-economics/36-capital-budgeting-2|Capital Budgeting 2]].
+1. People stop trusting the company.
+2. Rumours and false stories spread.
+3. Customers leave.
+4. Regulators may fine the company, or customers may sue.
+5. The share price falls.
+6. Staff become anxious, because they have no answers to give.
+
+**Revise:** [[english-writing/31-crisis-and-public-communication|Crisis and Public Communication]].
 
 </details>
 
-### (29) Will anybody buy it?
-<!-- q: mcq id="eeb73be3" marks="1" -->
+### (c) The press release
+<!-- q: open id="471088c2" marks="15" -->
 
-In a feasibility study, "How many people will buy it?" belongs to which facet?
-
-- [ ] Ecological
-- [ ] Economic
-- [ ] Technical
-- [x] Market
+Draft a press release about the outage. (15 marks)
 
 <details><summary>Solution</summary>
 
-The market facet looks at the demand for a product and the share the project can win.
+**A model answer** (the company and its details are invented):
 
-**Revise:** [[engineering-economics/36-capital-budgeting-2|Capital Budgeting 2]].
+> **FOR IMMEDIATE RELEASE**
+>
+> **PayQuick restores service after a faulty update**
+>
+> LAGOS, 14 September. PayQuick's payment app stopped working for about six million customers at 7 a.m. today, after a software update failed. Service returned at 1 p.m.
+>
+> No money was lost, and no customer's details were seen by anyone else. Our engineers removed the faulty update and are checking every payment made this morning.
+>
+> **What customers should do.** Open the app and check your balance. If a payment is missing, call our free helpline. We will never ask for your PIN.
+>
+> "We are sorry. People could not pay for transport or food this morning, and that is our fault," said Amina Sule, Chief Executive. "From today, every update will be tried on a small group first."
+>
+> **Next update:** 6 p.m. today, on our website.
+>
+> **About PayQuick:** PayQuick is a payment company based in Lagos.
+>
+> **Media contact:** the PayQuick press office.
+>
+> \#\#\#
+
+**Marks:**
+
+- "FOR IMMEDIATE RELEASE" and a headline with the news (2 marks)
+- the city, the date and a first paragraph that says who, what, when, where and why (3 marks)
+- how people are affected and what is being done (3 marks)
+- what customers should do (2 marks)
+- an apology and a quote from a senior person (2 marks)
+- the time of the next update (1 mark)
+- "About the company", a media contact and the end mark (2 marks)
+
+![The parts of a crisis press release, top to bottom: FOR IMMEDIATE RELEASE, headline, city and date with the lead paragraph, impact and action, what customers should do, apology and quote, next update, about the company, media contact](../../english-writing/images/geg411-press-release.svg)
+
+**Revise:** [[english-writing/31-crisis-and-public-communication|Crisis and Public Communication]].
 
 </details>
 
-### (30) Macromedia
-<!-- q: mcq id="c760dfb0" marks="1" -->
+## Question 3
 
-Why can't you rely on Macromedia Flash for a new website today?
+A company has found a safety problem in one of its products and must recall it, which means asking customers to bring it back.
 
-- [ ] Flash works only on paper
-- [x] Adobe, which bought Macromedia, stopped supporting Flash Player in 2020
-- [ ] Flash is a referencing style
-- [ ] Flash can only make PDF files
+### (a) Announcing the recall
+<!-- q: open id="271b7ad2" marks="10" -->
+
+How should the company communicate the recall and keep people safe? (10 marks)
 
 <details><summary>Solution</summary>
 
-Adobe bought Macromedia in 2005 and ended Flash Player at the end of 2020. Web browsers no longer run it.
+**2 marks for each of five points: 1 for the point and 1 for explaining it.**
 
-**Revise:** [[computer-graphics/39-adobe-graphics-packages|Adobe Graphics Packages]].
+1. **Tell people at once,** on every channel they use: SMS, radio, social media, posters in shops and the company's website.
+2. **Name the danger in plain words.** "The battery can catch fire", not "a potential thermal event".
+3. **Say exactly which products are affected:** the model, the batch numbers and the dates of sale, with a picture that shows where to find the number.
+4. **Say what to do now:** stop using it, unplug it, and how to return it. Say what they get back: a refund, a repair or a new one.
+5. **Work with the regulator and keep updating** until most of the products are back. Give a free helpline.
+
+**Revise:** [[english-writing/31-crisis-and-public-communication|Crisis and Public Communication]].
+
+</details>
+
+### (b) Doing right
+<!-- q: open id="b9e93992" marks="5" -->
+
+Give two ethical considerations in a recall. (5 marks)
+
+<details><summary>Solution</summary>
+
+**2 marks for each of two points, and 1 for a clear example:**
+
+1. **Safety before profit.** Tell people everything you know as soon as you know it, even though it costs money. For example, don't wait until the festive sales are over.
+2. **Fairness and honesty.** Don't make the danger sound small, don't blame the users, and give every buyer the same remedy.
+
+Protecting customers' details, and using languages that all your customers can read, also earn marks.
+
+**Revise:** [[english-writing/31-crisis-and-public-communication|Crisis and Public Communication]], [[research/10-research-ethics-and-integrity|Research Ethics and Integrity]].
+
+</details>
+
+### (c) A release that builds trust
+<!-- q: open id="a6e41685" marks="15" -->
+
+Draft a press release that builds trust with anxious or angry customers. (15 marks)
+
+<details><summary>Solution</summary>
+
+**A model answer** (the company and its details are invented):
+
+> **FOR IMMEDIATE RELEASE**
+>
+> **BrightHome recalls its K2 electric kettle: please stop using it today**
+>
+> IBADAN, 21 October. BrightHome is recalling every K2 kettle sold since June, because the handle can become hot enough to burn. Three people have been burned. We are sorry, and we are paying for their treatment.
+>
+> **Is yours affected?** Look under the kettle. If the label says K2, it is.
+>
+> **What to do now.** Unplug it and stop using it. Take it to any shop that sells BrightHome products. You will get your money back the same day, and you don't need a receipt.
+>
+> "You trusted us in your kitchen and we let you down," said Femi Adeyemi, Managing Director. "We have stopped making the K2, and an independent laboratory is testing all our kettles."
+>
+> **Next update:** Friday 23 October, on our website and on radio.
+>
+> **Helpline:** free, open day and night.
+>
+> **About BrightHome:** BrightHome makes kitchen appliances in Ibadan.
+>
+> **Media contact:** the BrightHome press office.
+>
+> \#\#\#
+
+**Marks:**
+
+- "FOR IMMEDIATE RELEASE" and a headline that tells people to stop (2 marks)
+- the danger and the affected product in the first paragraph (3 marks)
+- how to check, and what to do now (3 marks)
+- a fair remedy that is easy to get (2 marks)
+- a real apology that doesn't blame the customer (2 marks)
+- what is being done so that it doesn't happen again (1 mark)
+- the next update, a helpline and a media contact (2 marks)
+
+**Revise:** [[english-writing/31-crisis-and-public-communication|Crisis and Public Communication]].
+
+</details>
+
+## Question 4
+
+A nationwide grid failure has left much of Lagos without power. The electricity distribution company posts this message:
+
+> We are aware of the ongoing power outage affecting various parts of Lagos. Our team is working diligently to identify the cause and restore power as soon as possible. We apologize for any inconvenience caused.
+
+Customers complain that there is no time for the power to return, that there are no updates, and that the company isn't being open.
+
+### (a) Judging the post
+<!-- q: open id="31866af4" marks="10" -->
+
+Give the strengths and the weaknesses of the post. (10 marks)
+
+<details><summary>Solution</summary>
+
+**Strengths (4 marks, 1 each):**
+
+1. It admits that there is a problem.
+2. It says that work is going on.
+3. It apologises.
+4. It is short and polite.
+
+**Weaknesses (6 marks, 1 each):**
+
+1. It doesn't give the cause, although the whole grid has failed.
+2. "Various parts of Lagos" doesn't say which areas.
+3. "As soon as possible" gives no time.
+4. It doesn't say when the next update will come.
+5. It gives no helpline and no safety advice.
+6. "Any inconvenience" sounds like a copied line. People have lost food, work and sleep.
+
+**Revise:** [[english-writing/31-crisis-and-public-communication|Crisis and Public Communication]].
+
+</details>
+
+### (b) Doing better
+<!-- q: open id="7d16cc79" marks="10" -->
+
+Give strategies to improve the company's communication. (10 marks)
+
+<details><summary>Solution</summary>
+
+**2 marks for each of five strategies: 1 for the strategy and 1 for how to do it here.**
+
+1. **Give the facts.** Say that the national grid failed, and list the areas without power.
+2. **Give a time.** Even a wide one helps, such as "between 8 p.m. and midnight". Correct it openly if it changes.
+3. **Update on a timetable.** Post every two hours, and keep to it.
+4. **Help people.** Give a helpline, and safety advice such as keeping generators outside.
+5. **Answer people and show you understand.** Reply to comments, and name what people are going through.
+
+Using SMS and radio as well, for people whose phones are nearly flat, also earns marks.
+
+**Revise:** [[english-writing/31-crisis-and-public-communication|Crisis and Public Communication]].
+
+</details>
+
+### (c) The new post
+<!-- q: open id="03124f47" marks="10" -->
+
+Draft a revised post. (10 marks)
+
+<details><summary>Solution</summary>
+
+**A model answer** (the times and areas are examples):
+
+> **Power cut in Lagos: update at 4 p.m.**
+>
+> The national grid failed at 2.10 p.m. today. Ikeja, Yaba, Surulere and Lekki have no power.
+>
+> We are sorry. We know that food is spoiling and that many of you can't work.
+>
+> **When will power return?** Hospitals first, by 6 p.m. Homes between 8 p.m. and midnight. If this changes, we will tell you here.
+>
+> **Stay safe.** Keep generators outside, and switch off irons and cookers until the power is back.
+>
+> **Need help?** Call our helpline or send us a message here.
+>
+> **Next update: 6 p.m.**
+
+**Marks:**
+
+- the cause and the areas (2 marks)
+- a time for the power to return (2 marks)
+- a sincere apology (1 mark)
+- safety advice (1 mark)
+- a way to get help (1 mark)
+- the time of the next update (1 mark)
+- short, plain and easy to read on a phone (2 marks)
+
+**Revise:** [[english-writing/31-crisis-and-public-communication|Crisis and Public Communication]].
 
 </details>
 
 ## About this mock exam
 
-The questions are ours, in the format of the 2025/2026 paper: a compulsory Question 1, any two of four others, and 30 objective questions. The 2-hour total is our estimate, because the paper gives a time only for Section A. Every topic in the GEG 411 outline is tested at least once. The firms, the people and the repair times are invented. Every number, word limit and picture is checked by `scripts/diagrams/geg411_mocks.py` (`checks_mock3`).
+These are the questions of the 2023/2024 GEG 411 paper, from [[research/geg-411-question-bank|the GEG 411 question bank]]. The marks are the paper's. The real paper lasted 60 minutes and asked for Question 1 and any other one. This mock asks for any three, so the time is longer at the same pace. The companies, people and times in the model answers are invented, and `scripts/diagrams/geg411_mocks.py` checks the marks and the dates.

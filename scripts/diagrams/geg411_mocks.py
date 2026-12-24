@@ -2,7 +2,7 @@
 
     python3 scripts/diagrams/geg411_mocks.py      # run from the vault root
 
-The papers are old-unilag-systems-engineering/400l/geg-411-mock-exam-1.md to -3.md. The checks read the papers,
+The papers are old-unilag-systems-engineering/400l/geg-411-mock-exam-1.md to -6.md. The checks read the papers,
 so a changed figure or a model answer that grows past its word limit fails here.
 Output: research/images/geg411-m*.svg. (The lesson pictures the papers reuse come from techcomm_geg411.py.)
 """
@@ -101,8 +101,40 @@ def checks_mock1():
     assert sum(int(m) for m in re.findall(r'\((\d) marks', chapters.split('Solution')[1])) == 20
 
 
-def checks_mock2():
-    t = paper(2)
+def check_real(n, per_question, best):
+    """A real four-question paper, any three answered: marks per question, the marks in each part, and the dates."""
+    t = paper(n)
+    questions = re.split(r'^## Question \d\n', t, flags=re.M)[1:]
+    assert len(questions) == 4 and 'choose: 3' in t and f'out of {best} marks' in t and 3 * per_question == best
+    for q in questions:
+        q = q.split('## About this mock exam')[0]
+        total = 0
+        for p in re.split(r'^### ', q, flags=re.M)[1:]:
+            m = int(re.search(r'marks="(\d+)"', p).group(1))
+            asked, solved = p.split('<details>')
+            assert f'({m} marks)' in asked, p[:50]
+            steps = [int(k) for k in re.findall(r'\((\d+) marks?\)$', solved, re.M)]      # a scheme written as a list
+            assert not steps or sum(steps) == m, (n, p[:50], steps)
+            total += m
+        assert total == per_question, (n, q[:50], total)
+    check_dates(t)
+    return t
+
+
+def checks_mocks_2_to_4():
+    check_real(2, 30, 90)
+    check_real(3, 30, 90)
+    t = check_real(4, 20, 60)
+    words = part(t, 'Words that are fair to everyone')
+    passage, table = words.split('<details>')
+    fair = re.findall(r'\*([a-z ]+)\*', passage)
+    assert len(fair) == 9
+    for w in fair:
+        assert f'| {w} |' in table, w
+
+
+def checks_mock5():
+    t = paper(5)
     check_shape(t, [20] * 5 + [30])
     check_dates(t)
     check_topics(t)
@@ -130,8 +162,8 @@ def checks_mock2():
     assert 11 - 7 == 4                                     # street light: four more hours a night
 
 
-def checks_mock3():
-    t = paper(3)
+def checks_mock6():
+    t = paper(6)
     check_shape(t, [20] * 5 + [30])
     check_dates(t)
     check_topics(t)
@@ -172,7 +204,7 @@ def draw_m1_chapters():
     s.save('geg411-m1-chapters.svg', RES)
 
 
-def draw_m2_matrix():
+def draw_m5_matrix():
     s = Svg(720, 360, 'Weighted totals for the generator, solar and inverter under two sets of weights: 2.8, 4.0 and '
                       '3.2 at first, then 3.4, 3.4 and 3.2')
     base, scale = 290, 48
@@ -191,10 +223,10 @@ def draw_m2_matrix():
         s.text(225 + g * 310, base + 44, label, size=13, weight='bold')
     s.text(225, 28, 'solar wins clearly', size=12.5, color=GREEN, weight='bold')
     s.text(535, 28, 'solar and the generator tie', size=12.5, color=RED, weight='bold')
-    s.save('geg411-m2-matrix.svg', RES)
+    s.save('geg411-m5-matrix.svg', RES)
 
 
-def draw_m2_process():
+def draw_m5_process():
     s = Svg(720, 340, 'The communication process for the lab email: technologist, encoding with short forms, message, '
                       'email and first-year students, with jargon as noise and no feedback')
     s.rect(12, 34, 696, 262, '#ffffff', stroke=GREY, width=1)
@@ -214,10 +246,10 @@ def draw_m2_process():
     arrowhead(s, 84, 206, -1.5708, GREY, 2.2)
     s.text(360, 280, 'Feedback: none came back', size=12.5, color=RED, weight='bold')
     s.text(360, 322, 'With no feedback, the technologist didn’t know the message had failed until Monday.', size=12.5)
-    s.save('geg411-m2-process.svg', RES)
+    s.save('geg411-m5-process.svg', RES)
 
 
-def draw_m3_talk():
+def draw_m6_talk():
     s = Svg(720, 170, 'The ten minutes of the talk: opening 1, three points of 2 minutes each, close 1 and questions 2')
     cols = [BLUE, GREEN, GREEN, GREEN, PURPLE, ORANGE]
     x, unit = 30, 66
@@ -232,10 +264,10 @@ def draw_m3_talk():
         s.line(30 + t * unit, 110, 30 + t * unit, 118, color=GREY, width=1)
         s.text(30 + t * unit, 134, t, size=12, color=GREY)
     s.text(360, 158, 'minutes from the start', size=12, color=GREY)
-    s.save('geg411-m3-talk.svg', RES)
+    s.save('geg411-m6-talk.svg', RES)
 
 
-def draw_m3_repairs():
+def draw_m6_repairs():
     s = Svg(720, 390, 'Bar chart of average repair time in hours at Agege, Ketu and Yaba: 9, 12 and 15 before the '
                       'store, and 6, 9 and 9 after')
     s.text(360, 28, 'The spare-parts store cut repair time by a third (12 h to 8 h on average)', size=15, weight='bold')
@@ -252,13 +284,14 @@ def draw_m3_repairs():
             s.text(x + 32, base - v * scale - 7, v, size=14, weight='bold')
             s.text(x + 32, base + 18, name, size=12)
         s.text(183 + i * 200, base + 42, station, size=13.5, weight='bold')
-    s.save('geg411-m3-repairs.svg', RES)
+    s.save('geg411-m6-repairs.svg', RES)
 
 
 def main():
     checks_mock1()
-    checks_mock2()
-    checks_mock3()
+    checks_mocks_2_to_4()
+    checks_mock5()
+    checks_mock6()
     for name in sorted(globals()):
         if name.startswith('draw_m') and name[6].isdigit():
             globals()[name]()
