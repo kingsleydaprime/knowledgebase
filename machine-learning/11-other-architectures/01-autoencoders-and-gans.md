@@ -9,7 +9,7 @@ id: 0e9f66cc-3aa4-4bb3-a07e-6e69a9d82164
 ## Before you start
 <!-- bite: 90eba8ba-2d79-46bf-b38c-5acd27cb4a2a -->
 
-You should know dense layers and how to count their parameters ([[machine-learning/08-deep-learning/01-neural-network-fundamentals-1|Neural Network Fundamentals 1]]), MSE ([[machine-learning/05-model-evaluation/05-evaluation-metrics-5|Evaluation Metrics 5]]) and log loss ([[machine-learning/05-model-evaluation/03-evaluation-metrics-3|Evaluation Metrics 3]]).
+You should know dense layers and how to count their parameters ([[machine-learning/08-deep-learning/04-neural-network-fundamentals-1|Neural Network Fundamentals 1]]), MSE ([[machine-learning/05-model-evaluation/05-evaluation-metrics-5|Evaluation Metrics 5]]) and log loss ([[machine-learning/05-model-evaluation/03-evaluation-metrics-3|Evaluation Metrics 3]]).
 
 After this lesson you will be able to:
 
@@ -225,7 +225,7 @@ An autoencoder squeezes data into a few numbers, the same idea as an embedding. 
 <!-- bite: 1378fcc1-66e9-474a-8830-cf63a29bc178 -->
 - [[machine-learning/06-classical-ml/27-clustering-1|Clustering & PCA]] — the linear version of dimensionality reduction
 - [[ai-engineering/09-multimodal/index|Multimodal AI]] — diffusion models, the current generative frontier
-- [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1|Neural Network Fundamentals 1]] — the building blocks
+- [[machine-learning/08-deep-learning/04-neural-network-fundamentals-1|Neural Network Fundamentals 1]] — the building blocks
 
 ## About this lesson
 <!-- bite: 3ff20df3-aadf-4d10-b9d2-54daf3d2a3fb -->

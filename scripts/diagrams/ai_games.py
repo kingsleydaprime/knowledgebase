@@ -125,6 +125,26 @@ def ttt_value(b, player):
 
 # ---------- assertions ----------
 
+WINDOW = [[6, 3, 8], [2, 9, 4], [7, 5, 9]]
+
+
+def l_room():
+    """The L-shaped room in Ways of Knowing: a 5 by 2 rectangle under a 3 by 2 one."""
+    s = Svg(460, 300, 'An L-shaped room cut into two rectangles: 5 by 2 is 10 squares and 3 by 2 is 6 squares, 16 in all')
+    count = 0
+    for x0, y0, w, h, col in ((0, 0, 5, 2, '#dbeafe'), (0, 2, 3, 2, '#fde68a')):
+        for i in range(w):
+            for j in range(h):
+                s.rect(70 + 50 * (x0 + i), 190 - 50 * (y0 + j), 50, 50, col, '#9ca3af')
+                count += 1
+        s.rect(70 + 50 * x0, 240 - 50 * (y0 + h), 50 * w, 50 * h, 'none', INK, 3)
+    assert count == 5 * 2 + 3 * 2 == 16
+    s.text(145, 96, '3 × 2 = 6', size=17, weight='bold')
+    s.text(195, 196, '5 × 2 = 10', size=17, weight='bold')
+    s.text(230, 275, '10 + 6 = 16 squares', size=15, weight='bold')
+    s.save('gp-l-room.svg', OUT)
+
+
 def check():
     # Lesson 01: tic-tac-toe size, chess estimate.
     assert math.factorial(9) == 362_880
@@ -167,6 +187,11 @@ def check():
     v, log = alphabeta(qb)
     assert v == 4 and leaves_seen(log) == [5, 2, 7, 1, 6, 4, 9] and len(leaves_seen(log)) == 7
     assert minimax([[[3, 7], [8, 1]], [[2, 6], [4, 5]]]) == 7          # minimax-1 quiz
+    # Alpha-Beta 2: window search.
+    for lo, hi, seen, back in ((-INF, INF, [6, 3, 8, 2, 7, 5, 9], 5), (4, 6, [6, 3, 2, 7, 5, 9], 5), (6, 8, [6, 2, 7, 5], 6)):
+        v, log = alphabeta(WINDOW, alpha=lo, beta=hi)
+        assert leaves_seen(log) == seen and v == back, (lo, hi, v, leaves_seen(log))
+    assert minimax(WINDOW) == 5 and [min(k) for k in WINDOW] == [3, 2, 5]
     # Complexity numbers.
     assert 35 ** 4 == 1_500_625 and 35 ** 8 == 2_251_875_390_625
 
@@ -278,5 +303,10 @@ if __name__ == '__main__':
     draw_game_tree(CLASSIC_ORDERED, 'gm-classic-ordered.svg',
                    'The same tree with the third MIN node\'s leaves reordered to 2, 5, 14: now 4, 6, 5 and 14 are all pruned, '
                    'and only five leaves are examined', values=abvals, pruned_paths=pruned(log), xgap=56)
+    v, log = alphabeta(WINDOW, alpha=4, beta=6)
+    draw_game_tree(WINDOW, 'gm-window.svg', 'Window search from 4 to 6 on a MAX root with MIN children 6, 3, 8; 2, 9, 4; and 7, 5, 9: '
+                   'the leaves 8, 9 and 4 are pruned and the root is 5', values={e[1]: e[4] for e in log if e[0] == 'node'},
+                   pruned_paths=pruned(log), xgap=56)
+    l_room()
     draw_board('gm-ttt-eval.svg', 'A tic-tac-toe board with O in the top-left corner and X in the centre; X has 5 open lines, '
                'O has 4, so the evaluation is 5 minus 4, which is 1', 'O...X....', 'X: 5 open lines, O: 4, Eval = 1')

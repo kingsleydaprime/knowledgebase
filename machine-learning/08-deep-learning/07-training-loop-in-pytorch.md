@@ -9,7 +9,7 @@ id: 97b942fd-5ea6-4b09-9c04-d0f45e2c5c88
 ## Before you start
 <!-- bite: f2d26d85-6031-47ca-b2b6-81563eb461aa -->
 
-Read [[machine-learning/08-deep-learning/02-neural-network-fundamentals-2|Neural Network Fundamentals 2]] first. You need derivatives and gradient descent ([[machine-learning/07-linear-algebra-calculus-and-optimisation/02-calculus/01-derivatives|Derivatives]] and [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization|Optimization]]).
+Read [[machine-learning/08-deep-learning/05-neural-network-fundamentals-2|Neural Network Fundamentals 2]] first. You need derivatives and gradient descent ([[machine-learning/07-linear-algebra-calculus-and-optimisation/02-calculus/01-derivatives|Derivatives]] and [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization|Optimization]]).
 
 After this lesson you will be able to:
 

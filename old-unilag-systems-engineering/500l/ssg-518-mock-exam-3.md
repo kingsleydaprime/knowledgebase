@@ -479,7 +479,7 @@ A **perceptron** is a single artificial neuron. It multiplies each input by a we
 2. **It sorts objects into two classes, with labelled examples to learn from (2 marks).** The output has only two values, such as ripe or unripe. The perceptron learns by comparing its answer with the correct one.
 3. **The two classes are linearly separable (2 marks).** One straight line (or a flat surface, with more than two features) must be able to put all of one class on one side. If so, the algorithm always finds such a line. If not, its weights never settle.
 
-**Revise:** [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1|Neural Network Fundamentals 1]].
+**Revise:** [[machine-learning/08-deep-learning/03-the-perceptron-3|The Perceptron 3]].
 
 </details>
 
@@ -515,7 +515,7 @@ If only a few points are on the wrong side because of noise, you can also keep t
 
 The last column is 1 for class 1 and 0 for class 0. So the flat plane $x_1 + x_2 - 2x_3 = 0.5$ separates them.
 
-**Revise:** [[machine-learning/06-classical-ml/25-kernel-machines-1|Kernel Machines 1]], [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1|Neural Network Fundamentals 1]].
+**Revise:** [[machine-learning/06-classical-ml/25-kernel-machines-1|Kernel Machines 1]], [[machine-learning/08-deep-learning/03-the-perceptron-3|The Perceptron 3]].
 
 </details>
 
@@ -573,7 +573,7 @@ The score is above 0, so (5, 4) is in class 1. The object (1, 1) scores $-12 + 2
 
 ![The line with intercept 4 on the x2 axis, falling 2 for every 3 across. The point (5, 4) is above it with a score of 10, in class 1, and (1, 1) is below it with a score of minus 7, in class 2](../../artificial-intelligence/images/ssg518-m3-line.svg)
 
-**Revise:** [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1|Neural Network Fundamentals 1]].
+**Revise:** [[machine-learning/08-deep-learning/01-the-perceptron-1|The Perceptron 1]].
 
 </details>
 

@@ -16,7 +16,8 @@ After this lesson you will be able to:
 1. trace alpha-beta on a tree with three moves at each node;
 2. show with an example that move ordering changes how much is pruned, but never the answer;
 3. state alpha-beta's best-case time, $O(b^{m/2})$, and explain what it means for search depth;
-4. write alpha-beta as a recursive function.
+4. write alpha-beta as a recursive function;
+5. use window search, and say what to do when the guess is wrong.
 
 ## What this lesson covers
 <!-- bite: 2a5e16b9-fb74-4ef2-8d8f-d58e10aaeb44 -->
@@ -120,6 +121,43 @@ function alphabeta(state, alpha, beta, player):
 call it as alphabeta(root, −∞, +∞, MAX)
 ```
 
+## Window search
+<!-- bite: 3120eab2-7e15-4101-85e0-f3b8a3966feb -->
+
+Alpha-beta starts with $\alpha = -\infty$ and $\beta = +\infty$, which says "the answer could be anything". But often you have a good guess. If the last search said the position was worth 5, it is probably still close to 5. So why not start closer?
+
+> **Window search is alpha-beta search that starts with a small range of values, called the window, instead of $-\infty$ to $+\infty$.**
+
+It is also called **aspiration search**. The bounds start tight, so more branches are cut. There are three ways it can end:
+
+1. **The value is inside the window.** It is the true value. You are done, with less work.
+2. **The value is at or below the bottom.** The guess was too high. You only know that the true value is no bigger than what came back, so search again with a lower window.
+3. **The value is at or above the top.** The guess was too low. Search again with a higher window.
+
+It is like looking for a dropped coin. You look near your feet first, and only widen the circle if it isn't there.
+
+## Worked example: a good guess and a bad one
+<!-- bite: 3ccccc46-b364-48c9-8c84-d9397908316a -->
+
+A MAX root has three MIN nodes with the leaves 6, 3, 8; 2, 9, 4; and 7, 5, 9. The MIN nodes are worth 3, 2 and 5, so the true value is **5**.
+
+| Search | Start | Leaves examined | What comes back |
+| --- | --- | --- | --- |
+| Plain alpha-beta | $\alpha = -\infty$, $\beta = +\infty$ | 6, 3, 8, 2, 7, 5, 9: **7** | 5 |
+| Good guess | $\alpha = 4$, $\beta = 6$ | 6, 3, 2, 7, 5, 9: **6** | 5, inside the window: done |
+| Bad guess | $\alpha = 6$, $\beta = 8$ | 6, 2, 7, 5: **4** | 6 or less: search again |
+
+**Good guess.** At the first MIN node, leaf 3 makes $\beta = 3$. Already $\alpha = 4 \ge 3$, so leaf 8 is pruned. Plain alpha-beta had no $\alpha$ yet, so it had to look at 8.
+
+**Bad guess.** Every MIN node falls to 6 or below, so nothing beats $\alpha = 6$. The 4 leaves were cheap, but you must search again, so the work adds up.
+
+## Seeing the good guess
+<!-- bite: 85c57c05-ef55-474e-8e4d-690b9cc7253c -->
+
+![The tree searched with the window from 4 to 6: the leaf 8 under the first MIN node and the leaves 9 and 4 under the second are pruned, and the root is 5](../images/gm-window.svg)
+
+On this tiny tree the window saves one leaf. On a big tree it can save a lot, as long as most guesses are good.
+
 ## Minimax, alpha-beta and heuristics together
 <!-- bite: e766818e-702d-41f3-bfec-62f6d530a482 -->
 
@@ -137,12 +175,14 @@ That's how Deep Blue beat the world chess champion in 1997: minimax with alpha-b
 1. **Move ordering**: This is the order in which a node's moves are examined. It changes how much alpha-beta prunes, but never the result.
 2. **Perfect ordering**: This means examining each player's best move first: the highest-valued move at MAX nodes, the lowest at MIN nodes. Alpha-beta then examines about $O(b^{m/2})$ nodes.
 3. **Effective branching factor**: This is the branching factor a search behaves as if it had. Perfect ordering cuts it from $b$ to about $\sqrt{b}$, roughly 6 instead of 35 for chess.
+4. **Window search**: This is also called **aspiration search**. It is alpha-beta that starts with a small range of values around a guess. If the answer falls outside the range, you search again with another one.
 
 ## Common pitfalls and traps
 <!-- bite: cb8c9074-2f14-446b-a65a-77b06744d15b -->
 
 - **Thinking reordering changes the best move.** It changes only how many leaves are examined. The root value and best move are the same in every order.
 - **Thinking alpha-beta always halves the work.** The $O(b^{m/2})$ figure is the *best* case, with perfect ordering. With bad ordering it saves nothing.
+- **Trusting a value from outside the window.** If window search returns a value at or beyond either end, it is only a limit, not the answer. Search again.
 - **Forgetting the bounds on the way down.** In step 3, the third MIN node could prune only because it received $\alpha = 3$ from the root.
 
 ## Check your understanding
@@ -205,12 +245,26 @@ Try each one before you open the answer.
 
    </details>
 
+6. <!-- q: mcq id="f2ddb1d2" -->
+   You run window search with a window from 10 to 14, and it returns 14 or more. What do you do?
+
+   - [ ] Take 14 as the answer
+   - [ ] Take 12, the middle of the window
+   - [x] Search again with a higher window
+   - [ ] Search again with a lower window
+
+   <details><summary>Answer</summary>
+
+   Search again with a higher window. The value came back at the top of the window, so the true value is at least 14, but you don't know how much more.
+
+   </details>
+
 ## Before moving on
 <!-- bite: ad5a7c44-39bf-4f34-886c-a7c723928d06 -->
 
 You're done when you can trace alpha-beta on a tree with three moves per node, show with a reordering that the work changes but the answer doesn't, and explain what $O(b^{m/2})$ means for depth.
 
-Recap: on the 3-by-3 tree, alpha-beta examines 7 of 9 leaves in the natural order and 5 of 9 with the third node's best reply first, returning 3 both times. Move ordering never changes the answer but decides the saving. With perfect ordering alpha-beta costs about $O(b^{m/2})$, letting it search twice as deep as minimax. Minimax, alpha-beta and heuristic evaluation together are how real game programs play.
+Recap: on the 3-by-3 tree, alpha-beta examines 7 of 9 leaves in the natural order and 5 of 9 with the third node's best reply first, returning 3 both times. Move ordering never changes the answer but decides the saving. Window search starts with a small range around a guess, and searches again if the guess was wrong. With perfect ordering alpha-beta costs about $O(b^{m/2})$, letting it search twice as deep as minimax. Minimax, alpha-beta and heuristic evaluation together are how real game programs play.
 
 That's the end of section 04. **Next:** [[artificial-intelligence/05-constraint-satisfaction/01-constraint-satisfaction-problems|Constraint Satisfaction Problems]] starts constraint satisfaction, where the answer must satisfy every rule at once instead of beating an opponent.
 
@@ -222,6 +276,6 @@ That's the end of section 04. **Next:** [[artificial-intelligence/05-constraint-
 ## About this lesson
 <!-- bite: faba7bc1-c54e-431b-be2d-794709f43a7a -->
 
-**Level:** intermediate. Lesson 6 of section 04 (adversarial search), part 2 of 2 on alpha-beta pruning. It covers a trace on a tree with three moves per node, move ordering, best-case complexity, pseudocode, and how minimax, alpha-beta and heuristics work together.
+**Level:** intermediate. Lesson 6 of section 04 (adversarial search), part 2 of 2 on alpha-beta pruning. It covers a trace on a tree with three moves per node, move ordering, best-case complexity, pseudocode, window search, and how minimax, alpha-beta and heuristics work together.
 
 **Source:** University of Lagos SSG 518 class notes, *The Minimax and Alpha-Beta Algorithms and Heuristic Approaches to State Space Search Problem* (10/03/26). The 3-by-3 tree is the standard textbook example (Russell and Norvig). Every value, pruned leaf and leaf count, in both orders, is computed and asserted by `scripts/diagrams/ai_games.py`.

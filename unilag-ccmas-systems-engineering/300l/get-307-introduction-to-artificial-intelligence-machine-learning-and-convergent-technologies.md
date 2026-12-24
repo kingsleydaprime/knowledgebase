@@ -101,13 +101,13 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[machine-learning/10-sequence-models-and-nlp/01-nlp-and-embeddings#Embeddings — representing meaning|Embeddings — representing meaning]]
    - [[machine-learning/10-sequence-models-and-nlp/01-nlp-and-embeddings#Why embeddings matter downstream|Why embeddings matter downstream]]
    - [[machine-learning/10-sequence-models-and-nlp/01-nlp-and-embeddings#Modern NLP|Modern NLP]]
-11. **[[machine-learning/08-deep-learning/01-neural-network-fundamentals-1|Neural networks and deep learning]]**
-   - [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1#What a neural network is|What a neural network is]]
-   - [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1#The perceptron — one neuron|The perceptron — one neuron]]
-   - [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1#The multi-layer perceptron (MLP)|The multi-layer perceptron (MLP)]]
-   - [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1#Worked example 1: counting a network's parameters|Worked example 1: counting a network's parameters]]
-   - [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1#Activation functions — where non-linearity comes from|Activation functions — where non-linearity comes from]]
-   - [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1#Worked example 2: one neuron, two activations|Worked example 2: one neuron, two activations]]
+11. **[[machine-learning/08-deep-learning/04-neural-network-fundamentals-1|Neural networks and deep learning]]**
+   - [[machine-learning/08-deep-learning/04-neural-network-fundamentals-1#What a neural network is|What a neural network is]]
+   - [[machine-learning/08-deep-learning/04-neural-network-fundamentals-1#The perceptron — one neuron|The perceptron — one neuron]]
+   - [[machine-learning/08-deep-learning/04-neural-network-fundamentals-1#The multi-layer perceptron (MLP)|The multi-layer perceptron (MLP)]]
+   - [[machine-learning/08-deep-learning/04-neural-network-fundamentals-1#Worked example 1: counting a network's parameters|Worked example 1: counting a network's parameters]]
+   - [[machine-learning/08-deep-learning/04-neural-network-fundamentals-1#Activation functions — where non-linearity comes from|Activation functions — where non-linearity comes from]]
+   - [[machine-learning/08-deep-learning/04-neural-network-fundamentals-1#Worked example 2: one neuron, two activations|Worked example 2: one neuron, two activations]]
 12. **[[machine-learning/01-foundations-of-ml/09-the-ml-toolkit/index|Python AI libraries]]**
    - [[machine-learning/01-foundations-of-ml/09-the-ml-toolkit/index#What the ML toolkit is|What the ML toolkit is]]
    - [[machine-learning/01-foundations-of-ml/09-the-ml-toolkit/index#Where we stopped|Where we stopped]]

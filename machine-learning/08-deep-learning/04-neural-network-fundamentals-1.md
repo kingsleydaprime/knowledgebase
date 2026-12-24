@@ -9,7 +9,7 @@ id: d5e0f6c0-ce55-478d-b4ce-9e1ca2c82d4c
 ## Before you start
 <!-- bite: 1c883f64-5c42-454b-907a-0e8d7ae6ca87 -->
 
-You should know the dot product ([[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/03-dot-product|The Dot Product]]).
+You should know how one neuron works and why XOR needs more than one ([[machine-learning/08-deep-learning/03-the-perceptron-3|The Perceptron 3]]), and the dot product ([[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/03-dot-product|The Dot Product]]).
 
 After this lesson you will be able to:
 
@@ -23,18 +23,18 @@ After this lesson you will be able to:
 
 Stacked together, these simple steps can learn very complex patterns. Neural networks are behind voice assistants, photo filters on your phone and chat apps like ChatGPT.
 
-Next: one neuron on its own, the perceptron.
+Next: a quick look back at one neuron, the perceptron.
 
 ## The perceptron — one neuron
 <!-- bite: 8d119349-dc14-4686-86cb-8448ed0c41d5 -->
 
-The building block: a neuron takes inputs, multiplies each by a weight, sums them, adds a bias, and passes the result through an **activation function**:
+Remember the perceptron from the last three lessons? It is the building block here too: a neuron takes inputs, multiplies each by a weight, sums them, adds a bias (written $b$ here, $w_0$ before), and passes the result through an **activation function**. The perceptron's activation was "1 if above 0, else 0"; other neurons use smoother ones:
 
 ```text
 output = activation( w₁x₁ + w₂x₂ + … + b )
 ```
 
-That weighted sum is a [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/03-dot-product|dot product]] — the same operation everywhere in ML. A single perceptron is just a linear classifier (it can only draw a straight boundary); its famous limitation is that it can't learn XOR. The fix is stacking neurons into layers.
+That weighted sum is a [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/03-dot-product|dot product]] — the same operation everywhere in ML. A single perceptron is just a linear classifier (it can only draw a straight boundary); it can't learn XOR, as [[machine-learning/08-deep-learning/03-the-perceptron-3|The Perceptron 3]] proved. The fix is stacking neurons into layers.
 
 ## The multi-layer perceptron (MLP)
 <!-- bite: b5d9689d-f4c3-4e7f-8e92-7d9fea8583b3 -->
@@ -59,7 +59,7 @@ The network in the picture above has layers of 3, 4, 4 and 2 neurons. Every line
 
 **Parameters:** $36 + 10 = 46$ numbers for training to learn.
 
-In general, a dense layer from $m$ neurons to $n$ neurons has $m \times n + n$ parameters. The PyTorch model in [[machine-learning/08-deep-learning/04-training-loop-in-pytorch|The Training Loop in PyTorch]] has layers of 10, 32 and 1: $10 \times 32 + 32 = 352$ and $32 \times 1 + 1 = 33$, so 385.
+In general, a dense layer from $m$ neurons to $n$ neurons has $m \times n + n$ parameters. The PyTorch model in [[machine-learning/08-deep-learning/07-training-loop-in-pytorch|The Training Loop in PyTorch]] has layers of 10, 32 and 1: $10 \times 32 + 32 = 352$ and $32 \times 1 + 1 = 33$, so 385.
 
 ## Seeing example 1
 <!-- bite: c6c58f49-fa22-4267-b9bb-86dfe0fc8892 -->
@@ -200,9 +200,9 @@ Work each one out on paper first, then type your answer.
 
 A neuron multiplies its inputs by weights, adds a bias, and passes the sum through an activation. Layers of neurons make an MLP, a dense layer from $m$ neurons to $n$ has $m \times n + n$ parameters, and the non-linear activations between layers are what let a network learn curved patterns.
 
-**Next:** [[machine-learning/08-deep-learning/02-neural-network-fundamentals-2|Neural Network Fundamentals 2]]. You know what one neuron does. Next: running data through a whole network, scoring its answer, and learning from the mistake.
+**Next:** [[machine-learning/08-deep-learning/05-neural-network-fundamentals-2|Neural Network Fundamentals 2]]. You know what one neuron does. Next: running data through a whole network, scoring its answer, and learning from the mistake.
 
 ## About this lesson
 <!-- bite: fefb238d-c553-42b6-b689-9d9930d49ef6 -->
 
-**Level:** reference. **Covers:** from the roadmap.sh `machine-learning` roadmap. The perceptron, layers and the MLP, and activation functions, with two worked examples (counting parameters, and one neuron with two activations). Part 1 of 2 on neural network fundamentals. The worked examples and checks were added. The worked examples' numbers are asserted by `scripts/diagrams/ml_dl_examples.py`. Split from the longer lesson on 2026-12-04, so each part fits one sitting.
+**Level:** reference. **Covers:** from the roadmap.sh `machine-learning` roadmap. A recap of the perceptron, layers and the MLP, and activation functions, with two worked examples (counting parameters, and one neuron with two activations). Part 1 of 2 on neural network fundamentals. The worked examples and checks were added. The worked examples' numbers are asserted by `scripts/diagrams/ml_dl_examples.py`. Split from the longer lesson on 2026-12-04, so each part fits one sitting.

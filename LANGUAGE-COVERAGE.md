@@ -749,7 +749,7 @@ By area: backend 394 · dsa 67 · machine-learning 43 · game-development 41 · 
 | other | [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/04-matrix-multiplication\|machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/04-matrix-multiplication]] | Python | — |
 | other | [[machine-learning/07-linear-algebra-calculus-and-optimisation/02-calculus/02-gradients\|machine-learning/07-linear-algebra-calculus-and-optimisation/02-calculus/02-gradients]] | Python | — |
 | other | [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization\|machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization]] | Python | — |
-| other | [[machine-learning/08-deep-learning/04-training-loop-in-pytorch\|machine-learning/08-deep-learning/04-training-loop-in-pytorch]] | Python | — |
+| other | [[machine-learning/08-deep-learning/07-training-loop-in-pytorch\|machine-learning/08-deep-learning/07-training-loop-in-pytorch]] | Python | — |
 | other | [[machine-learning/09-computer-vision/01-cnns\|machine-learning/09-computer-vision/01-cnns]] | Python | — |
 | other | [[machine-learning/09-computer-vision/02-image-data-and-augmentation\|machine-learning/09-computer-vision/02-image-data-and-augmentation]] | Python | — |
 | other | [[machine-learning/09-computer-vision/03-transfer-learning\|machine-learning/09-computer-vision/03-transfer-learning]] | Python | — |

@@ -9,7 +9,7 @@ id: 39ab129f-2e08-42f2-b02b-a8c189b6ac87
 ## Before you start
 <!-- bite: 4f2fd882-3b57-40ca-8d32-f00e91573fcc -->
 
-Read [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1|Neural Network Fundamentals 1]] first. You also need the chain rule ([[machine-learning/07-linear-algebra-calculus-and-optimisation/02-calculus/03-chain-rule|The Chain Rule]]), log loss ([[machine-learning/05-model-evaluation/03-evaluation-metrics-3|Evaluation Metrics 3]]) and MSE ([[machine-learning/05-model-evaluation/05-evaluation-metrics-5|Evaluation Metrics 5]]).
+Read [[machine-learning/08-deep-learning/04-neural-network-fundamentals-1|Neural Network Fundamentals 1]] first. You also need the chain rule ([[machine-learning/07-linear-algebra-calculus-and-optimisation/02-calculus/03-chain-rule|The Chain Rule]]), log loss ([[machine-learning/05-model-evaluation/03-evaluation-metrics-3|Evaluation Metrics 3]]) and MSE ([[machine-learning/05-model-evaluation/05-evaluation-metrics-5|Evaluation Metrics 5]]).
 
 After this lesson you will be able to:
 
@@ -95,7 +95,7 @@ The core algorithm of deep learning. After the forward pass computes the loss, *
 forward pass → compute loss → backpropagate (chain rule → gradients) → optimizer updates weights → repeat
 ```
 
-That loop, run over many batches for many epochs, _is_ training. Everything fancier — CNNs, transformers — is this same forward/backward/update loop with different layer types. Seeing it as real code is the whole point of the [[machine-learning/08-deep-learning/04-training-loop-in-pytorch|PyTorch training loop]] note.
+That loop, run over many batches for many epochs, _is_ training. Everything fancier — CNNs, transformers — is this same forward/backward/update loop with different layer types. Seeing it as real code is the whole point of the [[machine-learning/08-deep-learning/07-training-loop-in-pytorch|PyTorch training loop]] note.
 
 ## Key training concepts
 <!-- bite: 5f3949cf-76f3-485a-93c4-614875ec025a -->
@@ -174,12 +174,12 @@ Work each one out on paper first, then type your answer.
 
 Training is a forward pass, a loss, backpropagation and an update, repeated over many batches and epochs. Softmax turns the output scores into probabilities, and cross-entropy punishes a low probability on the true class.
 
-**Next:** [[machine-learning/08-deep-learning/03-backpropagation-by-hand|03 — Backpropagation by Hand]] does one full backpropagation step with numbers.
+**Next:** [[machine-learning/08-deep-learning/06-backpropagation-by-hand|06 — Backpropagation by Hand]] does one full backpropagation step with numbers.
 
 ## Related
 <!-- bite: bd074feb-df4c-4e1f-b0b7-a2057f84d4db -->
 
-- [[machine-learning/08-deep-learning/04-training-loop-in-pytorch|Training Loop in PyTorch]] — this as runnable code
+- [[machine-learning/08-deep-learning/07-training-loop-in-pytorch|Training Loop in PyTorch]] — this as runnable code
 - [[machine-learning/07-linear-algebra-calculus-and-optimisation/02-calculus/03-chain-rule|Chain Rule]] — the calculus backprop is built on
 - [[machine-learning/07-linear-algebra-calculus-and-optimisation/03-optimization|Optimization]] — the gradient descent that updates weights
 

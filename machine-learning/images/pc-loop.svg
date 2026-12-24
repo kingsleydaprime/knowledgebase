@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 210" width="700" height="210" role="img">
+<title>The learning loop: take one example, work out the answer, compare it with the correct class, and if it is wrong move the weights; then take the next example</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="50.0" width="130.0" height="60.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="85.0" y="76.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Take one</text>
+<text x="85.0" y="96.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">example</text>
+<rect x="190.0" y="50.0" width="130.0" height="60.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="255.0" y="76.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Work out</text>
+<text x="255.0" y="96.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">its answer</text>
+<rect x="360.0" y="50.0" width="130.0" height="60.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="425.0" y="76.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Right</text>
+<text x="425.0" y="96.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">answer?</text>
+<rect x="530.0" y="50.0" width="130.0" height="60.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="595.0" y="76.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Move the</text>
+<text x="595.0" y="96.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">weights</text>
+<line x1="150.0" y1="80.0" x2="188.0" y2="80.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 190 80 l -10 -6 l 0 12 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<line x1="320.0" y1="80.0" x2="358.0" y2="80.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 360 80 l -10 -6 l 0 12 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<line x1="490.0" y1="80.0" x2="528.0" y2="80.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 530 80 l -10 -6 l 0 12 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<text x="508.0" y="70.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">no</text>
+<path d="M 595 110 L 595 170 L 85 170 L 85 120" stroke="#1f2933" stroke-width="2" fill="none"/>
+<line x1="425.0" y1="110.0" x2="425.0" y2="170.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 85 111 l -6 10 l 12 0 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<text x="440.0" y="140.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">yes</text>
+<text x="255.0" y="190.0" font-size="13" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">next example, until a whole round has no mistake</text>
+</svg>

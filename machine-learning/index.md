@@ -45,7 +45,7 @@ Start at section 01 and go in order. Each section uses only what came before it,
 5. [[machine-learning/05-model-evaluation/index|05 — Model Evaluation]] — the confusion matrix and classification metrics, regression metrics, overfitting, cross-validation and tuning
 6. [[machine-learning/06-classical-ml/index|06 — Classical ML]] — the classic models, one topic at a time: KNN (four parts), distance measures, LVQ (two parts), decision trees (in eight parts), naive Bayes (four parts, with a spam filter built by hand), Bayesian networks, linear models, kernel machines, clustering (three parts), PCA, inductive logic programming and pattern recognition
 7. [[machine-learning/07-linear-algebra-calculus-and-optimisation/index|07 — Linear Algebra, Calculus and Optimisation]] — vectors and matrices, derivatives and the chain rule, and gradient descent, the maths deep learning needs
-8. [[machine-learning/08-deep-learning/index|08 — Deep Learning]] — neural network fundamentals (perceptron/MLP, backprop, activations, losses) and a real PyTorch training loop
+8. [[machine-learning/08-deep-learning/index|08 — Deep Learning]] — the perceptron, neural network fundamentals (MLP, backprop, activations, losses) and a real PyTorch training loop
 9. [[machine-learning/09-computer-vision/index|09 — Computer Vision]] — CNNs, image data and augmentation, transfer learning
 10. [[machine-learning/10-sequence-models-and-nlp/index|10 — Sequence Models & NLP]] — NLP and embeddings (text as numbers), RNN/LSTM/GRU, transformers and attention
 11. [[machine-learning/11-other-architectures/index|11 — Other Architectures]] — autoencoders and GANs, recommendation systems, reinforcement learning, self-organising systems (SSG 518), and rational decision making (SSG 518)

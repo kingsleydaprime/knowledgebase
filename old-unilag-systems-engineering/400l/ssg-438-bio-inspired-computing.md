@@ -66,19 +66,19 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[bio-inspired-computing/03-biological-neural-networks#How networks learn|How networks learn]]
    - [[bio-inspired-computing/03-biological-neural-networks#Worked example 3: Hebb's rule|Worked example 3: Hebb's rule]]
    - [[bio-inspired-computing/03-biological-neural-networks#Your turn: design a neuron|Your turn: design a neuron]]
-9. **[[machine-learning/08-deep-learning/01-neural-network-fundamentals-1|Artificial neural networks]]**
-   - [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1#What a neural network is|What a neural network is]]
-   - [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1#The perceptron — one neuron|The perceptron — one neuron]]
-   - [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1#The multi-layer perceptron (MLP)|The multi-layer perceptron (MLP)]]
-   - [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1#Worked example 1: counting a network's parameters|Worked example 1: counting a network's parameters]]
-   - [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1#Activation functions — where non-linearity comes from|Activation functions — where non-linearity comes from]]
-   - [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1#Worked example 2: one neuron, two activations|Worked example 2: one neuron, two activations]]
-10. **[[machine-learning/08-deep-learning/03-backpropagation-by-hand|Backpropagation by hand]]**
-   - [[machine-learning/08-deep-learning/03-backpropagation-by-hand#What backpropagation by hand is|What backpropagation by hand is]]
-   - [[machine-learning/08-deep-learning/03-backpropagation-by-hand#The network|The network]]
-   - [[machine-learning/08-deep-learning/03-backpropagation-by-hand#Worked example 1: the forward pass|Worked examples]] (5)
-   - [[machine-learning/08-deep-learning/03-backpropagation-by-hand#Your turn: a different target|Your turn: a different target]]
-   - [[machine-learning/08-deep-learning/03-backpropagation-by-hand#The learning rate, and its limits|The learning rate, and its limits]]
+9. **[[machine-learning/08-deep-learning/04-neural-network-fundamentals-1|Artificial neural networks]]**
+   - [[machine-learning/08-deep-learning/04-neural-network-fundamentals-1#What a neural network is|What a neural network is]]
+   - [[machine-learning/08-deep-learning/04-neural-network-fundamentals-1#The perceptron — one neuron|The perceptron — one neuron]]
+   - [[machine-learning/08-deep-learning/04-neural-network-fundamentals-1#The multi-layer perceptron (MLP)|The multi-layer perceptron (MLP)]]
+   - [[machine-learning/08-deep-learning/04-neural-network-fundamentals-1#Worked example 1: counting a network's parameters|Worked example 1: counting a network's parameters]]
+   - [[machine-learning/08-deep-learning/04-neural-network-fundamentals-1#Activation functions — where non-linearity comes from|Activation functions — where non-linearity comes from]]
+   - [[machine-learning/08-deep-learning/04-neural-network-fundamentals-1#Worked example 2: one neuron, two activations|Worked example 2: one neuron, two activations]]
+10. **[[machine-learning/08-deep-learning/06-backpropagation-by-hand|Backpropagation by hand]]**
+   - [[machine-learning/08-deep-learning/06-backpropagation-by-hand#What backpropagation by hand is|What backpropagation by hand is]]
+   - [[machine-learning/08-deep-learning/06-backpropagation-by-hand#The network|The network]]
+   - [[machine-learning/08-deep-learning/06-backpropagation-by-hand#Worked example 1: the forward pass|Worked examples]] (5)
+   - [[machine-learning/08-deep-learning/06-backpropagation-by-hand#Your turn: a different target|Your turn: a different target]]
+   - [[machine-learning/08-deep-learning/06-backpropagation-by-hand#The learning rate, and its limits|The learning rate, and its limits]]
 11. **[[machine-learning/11-other-architectures/01-autoencoders-and-gans|Neural networks for dimensionality reduction]]**
    - [[machine-learning/11-other-architectures/01-autoencoders-and-gans#What autoencoders and GANs are|What autoencoders and GANs are]]
    - [[machine-learning/11-other-architectures/01-autoencoders-and-gans#Autoencoders — learning compressed representations|Autoencoders — learning compressed representations]]

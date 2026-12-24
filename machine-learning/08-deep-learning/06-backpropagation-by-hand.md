@@ -9,7 +9,7 @@ id: 4adf5091-aa22-4bdf-b331-7acc9b5ea30b
 ## Before you start
 <!-- bite: d6bb9459-c09f-4373-9929-5c0ee2e76a82 -->
 
-You should have read [[machine-learning/08-deep-learning/02-neural-network-fundamentals-2|02 — Neural Network Fundamentals 2]]: forward propagation and the idea of backpropagation.
+You should have read [[machine-learning/08-deep-learning/05-neural-network-fundamentals-2|05 — Neural Network Fundamentals 2]]: forward propagation and the idea of backpropagation.
 
 After this lesson you will be able to:
 
@@ -208,12 +208,12 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: 2bec6bf4-b11e-4c55-9b04-da9e8a14d18e -->
 
-You can do a forward pass, compute the deltas, update every weight and check that the error fell. **Next:** [[machine-learning/08-deep-learning/04-training-loop-in-pytorch|04 — Training Loop in PyTorch]], where code does the same steps.
+You can do a forward pass, compute the deltas, update every weight and check that the error fell. **Next:** [[machine-learning/08-deep-learning/07-training-loop-in-pytorch|07 — Training Loop in PyTorch]], where code does the same steps.
 
 ## Related
 <!-- bite: 023cd628-6ba2-49ac-9e41-31a7898bb633 -->
 
-- Previous: [[machine-learning/08-deep-learning/02-neural-network-fundamentals-2|02 — Neural Network Fundamentals 2]].
+- Previous: [[machine-learning/08-deep-learning/05-neural-network-fundamentals-2|05 — Neural Network Fundamentals 2]].
 - [[bio-inspired-computing/03-biological-neural-networks|Biological Neural Networks]]: the real neurons these units copy.
 - [[machine-learning/08-deep-learning/index|Deep learning]]
 
@@ -222,6 +222,6 @@ You can do a forward pass, compute the deltas, update every weight and check tha
 
 **Level:** Intermediate. **Covers:** the forward pass, output and hidden deltas, weight updates, the Gaussian activation, the learning rate, momentum and local minima.
 
-**Where it sits:** lesson 03 of section 08 (deep learning), after [[machine-learning/08-deep-learning/02-neural-network-fundamentals-2|02]].
+**Where it sits:** lesson 06 of section 08 (deep learning), after [[machine-learning/08-deep-learning/05-neural-network-fundamentals-2|05]].
 
 **Source:** the author's SSG 438 study notes on artificial neural networks (the backpropagation recipe, the Gaussian activation and momentum). The worked examples use fresh numbers. Every number is asserted in `scripts/diagrams/bio_inspired_ssg438.py`, which also draws the pictures.

@@ -46,7 +46,7 @@ Some figures on the paper could not be read. Where that happens the question say
 ### Question 2: artificial neural networks
 
 - **(a)** Compare feedforward and feedback networks, and supervised and unsupervised training, and match the parts of a biological neuron to an artificial one. → [[bio-inspired-computing/03-biological-neural-networks|03 — Biological Neural Networks]]
-- **(b)** A 2-2-1 network has inputs $I_1 = 2$, $I_2 = -1$ and weights $W_1 = 0.35$ ($I_1 \to H_1$), $W_2 = 0.42$ ($I_2 \to H_1$), $W_3 = 0.54$ ($I_1 \to H_2$), $W_4 = 0.13$ ($I_2 \to H_2$), $W_5 = 0.38$ ($H_1 \to O$), $W_6 = 0.55$ ($H_2 \to O$), as read from the figure. Find the output with a Gaussian activation ($a = 2$, $b = 2.6$, $c = 1.5$) and with a sigmoid. → [[machine-learning/08-deep-learning/03-backpropagation-by-hand|03 — Backpropagation by Hand]]
+- **(b)** A 2-2-1 network has inputs $I_1 = 2$, $I_2 = -1$ and weights $W_1 = 0.35$ ($I_1 \to H_1$), $W_2 = 0.42$ ($I_2 \to H_1$), $W_3 = 0.54$ ($I_1 \to H_2$), $W_4 = 0.13$ ($I_2 \to H_2$), $W_5 = 0.38$ ($H_1 \to O$), $W_6 = 0.55$ ($H_2 \to O$), as read from the figure. Find the output with a Gaussian activation ($a = 2$, $b = 2.6$, $c = 1.5$) and with a sigmoid. → [[machine-learning/08-deep-learning/06-backpropagation-by-hand|06 — Backpropagation by Hand]]
 
   <details><summary>Check</summary>
 
@@ -54,7 +54,7 @@ Some figures on the paper could not be read. Where that happens the question say
 
   </details>
 
-- **(c)** With the sigmoid and a target of 1, find the error and do one backpropagation step (take the learning rate as 1). → [[machine-learning/08-deep-learning/03-backpropagation-by-hand|03]]
+- **(c)** With the sigmoid and a target of 1, find the error and do one backpropagation step (take the learning rate as 1). → [[machine-learning/08-deep-learning/06-backpropagation-by-hand|06]]
 
   <details><summary>Check</summary>
 

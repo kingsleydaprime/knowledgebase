@@ -16,7 +16,8 @@ After this lesson you will be able to:
 1. explain why intelligence is defined by intelligent behaviour rather than exactly;
 2. name the three ways of knowing and say which demands intelligence, and why;
 3. relate them to how people sense, perceive and act on the world;
-4. explain the data–information–knowledge continuum, and what a concept is and why it makes us efficient.
+4. explain the data–information–knowledge continuum, and what a concept is and why it makes us efficient;
+5. explain the difference between knowing and understanding.
 
 ## What ways of knowing are
 <!-- bite: 7a52cf2e-6d09-43e9-9df9-37d3b0eba65d -->
@@ -106,6 +107,28 @@ The exams also ask you to explain the three ways of knowing "in the light of the
 
 Now connect the continuum to the three ways of knowing. Recall mostly brings back stored **data**. Calculation turns data into **information**. Reasoning turns information into **knowledge** that can be applied to situations nobody planned for. The further along the continuum you go, the more intelligence it takes.
 
+## Knowing and understanding
+<!-- bite: 562b7ee4-6d88-4388-bad2-48a0bf131260 -->
+
+Two pupils both know that the area of a rectangle is length times width. Give them an L-shaped room. The first one is stuck, because no rule was given for an L. The second one cuts the L into two rectangles and adds them. The first **knows**. The second **understands**.
+
+> **Knowing is having a fact or a method in your mind. Understanding is seeing why it is true and how it connects to other things, so that you can use it in a new case.**
+
+| | Knowing | Understanding |
+| --- | --- | --- |
+| Answers | "what?" and "how?" | "why?" |
+| Comes from | recall or calculation | reasoning |
+| In a new case | often fails | still works |
+
+## Seeing the L-shaped room
+<!-- bite: c375ffd0-e5cd-483a-963e-111671a1545e -->
+
+![An L-shaped room cut into two rectangles: 5 by 2 is 10 squares and 3 by 2 is 6 squares, so the room is 16 squares](../images/gp-l-room.svg)
+
+The formula was only for rectangles. Knowing **why** it works (it counts rows of small squares) is what lets you use it here: $5 \times 2 + 3 \times 2 = 16$.
+
+A computer can store every fact in a library, so it knows a lot. That doesn't mean it understands any of it.
+
 ## Concepts and cognitive efficiency
 <!-- bite: 1c67d210-cadd-4ae7-a24e-74e1a8925c26 -->
 
@@ -141,6 +164,7 @@ A 2017/18 question asks why we take a cue from humans in solving some engineerin
 10. **Concept**: This is a meaningful representation of a class of like objects, based on their core features, such as "fruit".
 11. **Proposition**: This is a statement connecting two or more concepts, such as "birds can fly".
 12. **Cognitive efficiency**: This is the ability to know a lot from the little you know.
+13. **Understanding**: This is seeing why something is true and how it connects to other things, so that you can use it in a new case.
 
 ## Common pitfalls and traps
 <!-- bite: 5b050b8e-a2e5-447f-a9f7-e116fd18610b -->
@@ -209,12 +233,21 @@ Try each one before you open the answer.
 
    </details>
 
+6. <!-- q: open id="c324b361" -->
+   A cook can follow a jollof rice recipe perfectly, but is lost when there are no fresh tomatoes. Another cook uses tomato paste and a little more water. Use them to explain the difference between knowing and understanding.
+
+   <details><summary>Answer</summary>
+
+   The first cook knows: they have the method in their mind and can recall each step. The second cook understands: they see why the tomatoes are there (for taste, colour and liquid), so they can replace them. Knowing comes from recall or a fixed method and often fails in a new case. Understanding comes from reasoning and still works.
+
+   </details>
+
 ## Before moving on
 <!-- bite: 3a8c4589-5dfc-4959-9960-9049d94aedcb -->
 
 You're done when you can say why intelligence is defined by behaviour, name the three ways of knowing and pick the one that needs intelligence, draw the sensing-to-action chain and the data–information–knowledge chain, and explain concepts and cognitive efficiency.
 
-Recap: intelligence is recognised by intelligent behaviour, not defined exactly. We know by recall (a database can do it), calculation (a calculator can do it) or reasoning (symbolic manipulation, which needs intelligence). Sensing, perception and cognition lead to decisions and actions. Data becomes information when processed, and knowledge when it comes with rules for applying it. Concepts let us know a lot from a little, but every concept has exceptions.
+Recap: intelligence is recognised by intelligent behaviour, not defined exactly. We know by recall (a database can do it), calculation (a calculator can do it) or reasoning (symbolic manipulation, which needs intelligence). Sensing, perception and cognition lead to decisions and actions. Data becomes information when processed, and knowledge when it comes with rules for applying it. Knowing a fact is not the same as understanding why it is true: only understanding carries over to a new case. Concepts let us know a lot from a little, but every concept has exceptions.
 
 **Next:** [[artificial-intelligence/01-foundations/03-the-four-approaches-to-ai|The Four Approaches to AI]] sorts the definitions of AI by whether they judge a system by how it thinks or by how it acts.
 
@@ -226,6 +259,6 @@ Recap: intelligence is recognised by intelligent behaviour, not defined exactly.
 ## About this lesson
 <!-- bite: 7bbeba52-37e2-46f8-bccb-ba9fd8cb99ca -->
 
-**Level:** introductory, no maths. Lesson 2 of section 01 (foundations). It covers defining intelligence, the three ways of knowing, sensing, perception and cognition, the data–information–knowledge continuum, concepts and cognitive efficiency.
+**Level:** introductory, no maths. Lesson 2 of section 01 (foundations). It covers defining intelligence, the three ways of knowing, sensing, perception and cognition, the data–information–knowledge continuum, knowing against understanding, concepts and cognitive efficiency. The L-shaped room is drawn and checked by `scripts/diagrams/ai_games.py`.
 
 **Source:** University of Lagos SSG 503 (Artificial Intelligence) class notes, first note (intelligence, ways of knowing, problems of recall, reasoning, data, information and knowledge, concepts and cognitive efficiency), and the SSG 503 past papers 2012/13 to 2017/18, which ask about these every year (see the [[artificial-intelligence/question-bank|AI question bank]]). The notes' example of a bird that can't fly ("pigeon") is replaced with penguins and ostriches, which really can't.

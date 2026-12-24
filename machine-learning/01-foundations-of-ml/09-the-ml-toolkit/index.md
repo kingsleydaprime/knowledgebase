@@ -65,7 +65,7 @@ Here are the libraries in one table, to come back to. Each one is used on real d
 | **pandas** | tables: the `DataFrame`, a spreadsheet you control with code, for loading, cleaning and changing data ([[machine-learning/03-working-with-data/index\|working with data]]) |
 | **Matplotlib** | charts: drawing your data so you can see what's going on. **Seaborn** is an add-on that makes common charts in fewer lines |
 | **scikit-learn** | classic ML: one way of working for [[machine-learning/06-classical-ml/index\|regression, trees, clustering, PCA]] and many more, plus tools to prepare data and score models. The workhorse for everything that isn't deep learning |
-| **PyTorch** | deep learning: neural networks, on the CPU or GPU ([[machine-learning/08-deep-learning/02-training-loop-in-pytorch\|training loop]]) |
+| **PyTorch** | deep learning: neural networks, on the CPU or GPU ([[machine-learning/08-deep-learning/07-training-loop-in-pytorch\|training loop]]) |
 | **TensorFlow / Keras** | deep learning too: Google's framework, with Keras as its easier front end. Still common in phone apps and older systems ([[machine-learning/13-mlops/04-monitoring-and-edge\|edge]]) |
 
 ## Step 1: make Mama Put's data
@@ -344,7 +344,7 @@ So it's the same shape of problem as Mama Put's, just with different columns: sa
 ## PyTorch vs TensorFlow, the short version
 <!-- bite: 0f3b7c20-ea13-4ecc-8d09-3f5ecc90be6f -->
 
-One row of the core stack table is still a puzzle: why are there two deep learning libraries? Both do deep learning, and these days they can do mostly the same things. **PyTorch** is what most researchers use, and more and more companies too; its code reads like ordinary Python. **TensorFlow** is still strong for putting models inside phone apps (with a tool called TFLite). For learning, PyTorch is the practical pick, and this subject uses it from section 08. Easier wrappers on top of each (PyTorch Lightning, Keras) save typing once you understand the [[machine-learning/08-deep-learning/04-training-loop-in-pytorch|plain training loop]] underneath.
+One row of the core stack table is still a puzzle: why are there two deep learning libraries? Both do deep learning, and these days they can do mostly the same things. **PyTorch** is what most researchers use, and more and more companies too; its code reads like ordinary Python. **TensorFlow** is still strong for putting models inside phone apps (with a tool called TFLite). For learning, PyTorch is the practical pick, and this subject uses it from section 08. Easier wrappers on top of each (PyTorch Lightning, Keras) save typing once you understand the [[machine-learning/08-deep-learning/07-training-loop-in-pytorch|plain training loop]] underneath.
 
 ## The environment, in one paragraph
 <!-- bite: 46e6d963-7a50-423c-a901-e3ef8c4e6680 -->

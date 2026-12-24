@@ -206,7 +206,11 @@ SUBTOPICS = {
       ("The steps of pattern recognition", DT + "32-pattern-recognition-1#The steps of pattern recognition", "Collect the data, choose the features, choose the model, train the classifier, then evaluate it.", True),
       ("Statistical models and the nearest mean", DT + "33-pattern-recognition-2#Worked example 1: a nearest-mean model", "A new point goes to the class whose average point is closest.", True),
       ("Structural and neural models", DT + "34-pattern-recognition-3#Model 2: structural models", "Structural models describe a pattern by its parts and how they join; neural models learn the features themselves.", False),
+      ("The perceptron and its line", "machine-learning/08-deep-learning/01-the-perceptron-1#Deriving the slope and intercept", "A perceptron is one neuron that splits two classes with a straight line; its weights give the slope and intercept.", True),
+      ("How a perceptron learns", "machine-learning/08-deep-learning/02-the-perceptron-2#The learning rule", "After each mistake, every weight moves by the learning rate times the error times its input.", False),
+      ("Linear separability and XOR", "machine-learning/08-deep-learning/03-the-perceptron-3#What linear separability is", "Two classes are linearly separable if one straight line can split them; XOR is not.", True),
     ], past=[
+      ("2016/17 exam Q5: the perceptron, linear separability and its line", "old-unilag-systems-engineering/500l/ssg-518-mock-exam-3#Question 5"),
       ("Classifying leaves by nearest neighbour and centroid", AIB + "Classifying leaves by nearest neighbour and centroid (SSG 503, 2012/13, 2014/15)"),
       ("2025/26 exam Q1(a): the pattern recognition system and its steps", AM1 + "(a) The pattern recognition system and its steps"),
       ("2025/26 exam Q1(b): design a plant disease detection system", AM1 + "(b) Design a plant disease detection system"),

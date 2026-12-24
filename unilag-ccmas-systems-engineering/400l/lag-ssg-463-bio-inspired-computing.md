@@ -74,13 +74,13 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[bio-inspired-computing/03-biological-neural-networks#How networks learn|How networks learn]]
    - [[bio-inspired-computing/03-biological-neural-networks#Worked example 3: Hebb's rule|Worked example 3: Hebb's rule]]
    - [[bio-inspired-computing/03-biological-neural-networks#Your turn: design a neuron|Your turn: design a neuron]]
-9. **[[machine-learning/08-deep-learning/01-neural-network-fundamentals-1|Artificial neural networks]]**
-   - [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1#What a neural network is|What a neural network is]]
-   - [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1#The perceptron — one neuron|The perceptron — one neuron]]
-   - [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1#The multi-layer perceptron (MLP)|The multi-layer perceptron (MLP)]]
-   - [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1#Worked example 1: counting a network's parameters|Worked example 1: counting a network's parameters]]
-   - [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1#Activation functions — where non-linearity comes from|Activation functions — where non-linearity comes from]]
-   - [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1#Worked example 2: one neuron, two activations|Worked example 2: one neuron, two activations]]
+9. **[[machine-learning/08-deep-learning/04-neural-network-fundamentals-1|Artificial neural networks]]**
+   - [[machine-learning/08-deep-learning/04-neural-network-fundamentals-1#What a neural network is|What a neural network is]]
+   - [[machine-learning/08-deep-learning/04-neural-network-fundamentals-1#The perceptron — one neuron|The perceptron — one neuron]]
+   - [[machine-learning/08-deep-learning/04-neural-network-fundamentals-1#The multi-layer perceptron (MLP)|The multi-layer perceptron (MLP)]]
+   - [[machine-learning/08-deep-learning/04-neural-network-fundamentals-1#Worked example 1: counting a network's parameters|Worked example 1: counting a network's parameters]]
+   - [[machine-learning/08-deep-learning/04-neural-network-fundamentals-1#Activation functions — where non-linearity comes from|Activation functions — where non-linearity comes from]]
+   - [[machine-learning/08-deep-learning/04-neural-network-fundamentals-1#Worked example 2: one neuron, two activations|Worked example 2: one neuron, two activations]]
 10. **[[machine-learning/06-classical-ml/30-dimensionality-reduction-pca|Applications: clustering and dimensionality reduction]]**
    - [[machine-learning/06-classical-ml/30-dimensionality-reduction-pca#What PCA is|What PCA is]]
    - [[machine-learning/06-classical-ml/30-dimensionality-reduction-pca#PCA — dimensionality reduction|PCA — dimensionality reduction]]

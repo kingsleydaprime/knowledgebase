@@ -139,6 +139,8 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[artificial-intelligence/04-adversarial-search/06-alpha-beta-pruning-2#The better order, pictured|The better order, pictured]]
    - [[artificial-intelligence/04-adversarial-search/06-alpha-beta-pruning-2#How much alpha-beta can save|How much alpha-beta can save]]
    - [[artificial-intelligence/04-adversarial-search/06-alpha-beta-pruning-2#Alpha-beta as a recursive function|Alpha-beta as a recursive function]]
+   - [[artificial-intelligence/04-adversarial-search/06-alpha-beta-pruning-2#Window search|Window search]]
+   - [[artificial-intelligence/04-adversarial-search/06-alpha-beta-pruning-2#Worked example: a good guess and a bad one|Worked example: a good guess and a bad one]]
    - [[artificial-intelligence/04-adversarial-search/06-alpha-beta-pruning-2#Minimax, alpha-beta and heuristics together|Minimax, alpha-beta and heuristics together]]
 6. **[[machine-learning/06-classical-ml/32-pattern-recognition-1|Pattern recognition]]**
    - [[machine-learning/06-classical-ml/32-pattern-recognition-1#What pattern recognition is|What pattern recognition is]] *(asked in past papers)*
@@ -157,6 +159,11 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[machine-learning/06-classical-ml/34-pattern-recognition-3#Structural models: advantages and disadvantages|Structural models: advantages and disadvantages]]
    - [[machine-learning/06-classical-ml/34-pattern-recognition-3#Model 3: neural network models|Model 3: neural network models]]
    - [[machine-learning/06-classical-ml/34-pattern-recognition-3#Choosing a kind of model|Choosing a kind of model]]
+   - [[machine-learning/08-deep-learning/01-the-perceptron-1#Deriving the slope and intercept|The perceptron and its line]] *(asked in past papers)*
+   - [[machine-learning/08-deep-learning/01-the-perceptron-1#Worked example 2: draw the mango line|Worked example 2: draw the mango line]]
+   - [[machine-learning/08-deep-learning/02-the-perceptron-2#The learning rule|How a perceptron learns]]
+   - [[machine-learning/08-deep-learning/02-the-perceptron-2#Worked example 1: the score was too low|Worked examples]] (5)
+   - [[machine-learning/08-deep-learning/03-the-perceptron-3#What linear separability is|Linear separability and XOR]] *(asked in past papers)*
 7. **[[machine-learning/06-classical-ml/35-parametric-and-non-parametric-classifiers-1|Parametric and non-parametric training of pattern classifiers]]**
    - [[machine-learning/06-classical-ml/35-parametric-and-non-parametric-classifiers-1#The standard definition|Parametric and non-parametric]] *(asked in past papers)*
    - [[machine-learning/06-classical-ml/35-parametric-and-non-parametric-classifiers-1#Where the course's tree disagrees|Where the course's tree disagrees]]

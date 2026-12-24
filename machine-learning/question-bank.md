@@ -902,7 +902,7 @@ Neurons, layers and the training loop.
 
 ### One neuron and a small network
 
-→ [[machine-learning/08-deep-learning/01-neural-network-fundamentals-1|Neural Network Fundamentals 1]] and [[machine-learning/08-deep-learning/02-neural-network-fundamentals-2|Neural Network Fundamentals 2]]
+→ [[machine-learning/08-deep-learning/04-neural-network-fundamentals-1|Neural Network Fundamentals 1]] and [[machine-learning/08-deep-learning/05-neural-network-fundamentals-2|Neural Network Fundamentals 2]]
 
 **(a) A neuron has weights $(0.5, 1, -0.5)$ and bias 1. Its input is $(2, -1, 3)$. Find its weighted sum $z$, and its output with a ReLU activation and with a sigmoid, $\sigma(z) = \frac{1}{1 + e^{-z}}$. (b) A fully connected network has 4 inputs, one hidden layer of 8 neurons and 3 outputs. How many weights and biases does it have?**
 
@@ -916,7 +916,7 @@ Neurons, layers and the training loop.
 
 ### Training a network
 
-→ [[machine-learning/08-deep-learning/04-training-loop-in-pytorch|The Training Loop in PyTorch]]
+→ [[machine-learning/08-deep-learning/07-training-loop-in-pytorch|The Training Loop in PyTorch]]
 
 **List the steps of one training iteration of a neural network, and say what an epoch is.**
 
