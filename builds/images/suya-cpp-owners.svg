@@ -1,0 +1,56 @@
+<svg role="img" width="236pt" height="322pt"
+ viewBox="0.00 0.00 236.00 322.00" xmlns="http://www.w3.org/2000/svg">
+<title>The program owns plus. Plus owns 1 and times. Times owns 2 and 3. Every piece has exactly one owner</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 303.75)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-303.75 217.5,-303.75 217.5,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M133,-285.75C133,-285.75 12,-285.75 12,-285.75 6,-285.75 0,-279.75 0,-273.75 0,-273.75 0,-261.75 0,-261.75 0,-255.75 6,-249.75 12,-249.75 12,-249.75 133,-249.75 133,-249.75 139,-249.75 145,-255.75 145,-261.75 145,-261.75 145,-273.75 145,-273.75 145,-279.75 139,-285.75 133,-285.75"/>
+<text xml:space="preserve" text-anchor="middle" x="72.5" y="-261.95" font-family="Helvetica,Arial,sans-serif" font-size="14.00">the program: a vector</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M87.5,-202.5C87.5,-202.5 57.5,-202.5 57.5,-202.5 51.5,-202.5 45.5,-196.5 45.5,-190.5 45.5,-190.5 45.5,-178.5 45.5,-178.5 45.5,-172.5 51.5,-166.5 57.5,-166.5 57.5,-166.5 87.5,-166.5 87.5,-166.5 93.5,-166.5 99.5,-172.5 99.5,-178.5 99.5,-178.5 99.5,-190.5 99.5,-190.5 99.5,-196.5 93.5,-202.5 87.5,-202.5"/>
+<text xml:space="preserve" text-anchor="middle" x="72.5" y="-178.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">+</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M72.5,-249.12C72.5,-238.37 72.5,-224.41 72.5,-212.31"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="75.3,-212.61 72.5,-204.61 69.7,-212.61 75.3,-212.61"/>
+<text xml:space="preserve" text-anchor="middle" x="86.75" y="-221.3" font-family="Helvetica,Arial,sans-serif" font-size="11.00"> owns</text>
+</g>
+<g id="node3" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M142.5,-119.25C142.5,-119.25 112.5,-119.25 112.5,-119.25 106.5,-119.25 100.5,-113.25 100.5,-107.25 100.5,-107.25 100.5,-95.25 100.5,-95.25 100.5,-89.25 106.5,-83.25 112.5,-83.25 112.5,-83.25 142.5,-83.25 142.5,-83.25 148.5,-83.25 154.5,-89.25 154.5,-95.25 154.5,-95.25 154.5,-107.25 154.5,-107.25 154.5,-113.25 148.5,-119.25 142.5,-119.25"/>
+<text xml:space="preserve" text-anchor="middle" x="127.5" y="-95.45" font-family="Helvetica,Arial,sans-serif" font-size="14.00">*</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M84.43,-165.87C92,-154.69 101.91,-140.05 110.32,-127.63"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="112.57,-129.29 114.74,-121.1 107.94,-126.15 112.57,-129.29"/>
+<text xml:space="preserve" text-anchor="middle" x="117.54" y="-138.05" font-family="Helvetica,Arial,sans-serif" font-size="11.00"> owns</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M52.5,-119.25C52.5,-119.25 22.5,-119.25 22.5,-119.25 16.5,-119.25 10.5,-113.25 10.5,-107.25 10.5,-107.25 10.5,-95.25 10.5,-95.25 10.5,-89.25 16.5,-83.25 22.5,-83.25 22.5,-83.25 52.5,-83.25 52.5,-83.25 58.5,-83.25 64.5,-89.25 64.5,-95.25 64.5,-95.25 64.5,-107.25 64.5,-107.25 64.5,-113.25 58.5,-119.25 52.5,-119.25"/>
+<text xml:space="preserve" text-anchor="middle" x="37.5" y="-95.45" font-family="Helvetica,Arial,sans-serif" font-size="14.00">1</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M55.05,-165.87C50.8,-160.65 46.7,-154.68 44,-148.5 41.34,-142.41 39.72,-135.48 38.74,-128.87"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="41.54,-128.7 37.89,-121.05 35.97,-129.31 41.54,-128.7"/>
+<text xml:space="preserve" text-anchor="middle" x="58.25" y="-138.05" font-family="Helvetica,Arial,sans-serif" font-size="11.00">owns </text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M97.5,-36C97.5,-36 67.5,-36 67.5,-36 61.5,-36 55.5,-30 55.5,-24 55.5,-24 55.5,-12 55.5,-12 55.5,-6 61.5,0 67.5,0 67.5,0 97.5,0 97.5,0 103.5,0 109.5,-6 109.5,-12 109.5,-12 109.5,-24 109.5,-24 109.5,-30 103.5,-36 97.5,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="82.5" y="-12.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">2</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M111.46,-82.94C107.01,-77.54 102.46,-71.39 99,-65.25 95.49,-59.02 92.51,-51.91 90.09,-45.16"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="92.8,-44.44 87.61,-37.74 87.49,-46.21 92.8,-44.44"/>
+<text xml:space="preserve" text-anchor="middle" x="113.25" y="-54.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00">owns </text>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M187.5,-36C187.5,-36 157.5,-36 157.5,-36 151.5,-36 145.5,-30 145.5,-24 145.5,-24 145.5,-12 145.5,-12 145.5,-6 151.5,0 157.5,0 157.5,0 187.5,0 187.5,0 193.5,0 199.5,-6 199.5,-12 199.5,-12 199.5,-24 199.5,-24 199.5,-30 193.5,-36 187.5,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="172.5" y="-12.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">3</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M137.26,-82.62C143.4,-71.55 151.41,-57.08 158.25,-44.73"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="160.59,-46.27 162.02,-37.92 155.7,-43.56 160.59,-46.27"/>
+<text xml:space="preserve" text-anchor="middle" x="166.94" y="-54.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00"> owns</text>
+</g>
+</g>
+</svg>

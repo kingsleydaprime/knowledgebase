@@ -1,0 +1,51 @@
+<svg role="img" width="363pt" height="280pt"
+ viewBox="0.00 0.00 363.00 280.00" xmlns="http://www.w3.org/2000/svg">
+<title>While make runs its scope has two owners, the call and the function up. After make returns only up owns it, and the scope stays</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 262)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-262 344.5,-262 344.5,18 -18,18"/>
+<g id="clust1" class="cluster">
+<polygon fill="white" stroke="#e5e7eb" points="22.62,-8 22.62,-93 318.5,-93 318.5,-8 22.62,-8"/>
+<text xml:space="preserve" text-anchor="middle" x="170.56" y="-76.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">after make returns</text>
+</g>
+<g id="clust2" class="cluster">
+<polygon fill="white" stroke="#e5e7eb" points="8,-101 8,-236 318.5,-236 318.5,-101 8,-101"/>
+<text xml:space="preserve" text-anchor="middle" x="163.25" y="-219.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">while make runs</text>
+</g>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M100.62,-59C100.62,-59 42.62,-59 42.62,-59 36.62,-59 30.62,-53 30.62,-47 30.62,-47 30.62,-35 30.62,-35 30.62,-29 36.62,-23 42.62,-23 42.62,-23 100.62,-23 100.62,-23 106.62,-23 112.62,-29 112.62,-35 112.62,-35 112.62,-47 112.62,-47 112.62,-53 106.62,-59 100.62,-59"/>
+<text xml:space="preserve" text-anchor="middle" x="71.62" y="-35.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">function up</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M298.5,-60C298.5,-60 232.25,-60 232.25,-60 226.25,-60 220.25,-54 220.25,-48 220.25,-48 220.25,-34 220.25,-34 220.25,-28 226.25,-22 232.25,-22 232.25,-22 298.5,-22 298.5,-22 304.5,-22 310.5,-28 310.5,-34 310.5,-34 310.5,-48 310.5,-48 310.5,-54 304.5,-60 298.5,-60"/>
+<text xml:space="preserve" text-anchor="middle" x="265.38" y="-42.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">scope: n = 0</text>
+<text xml:space="preserve" text-anchor="middle" x="265.38" y="-27.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">owners: 1</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M112.82,-41C141.19,-41 179.5,-41 210.51,-41"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="210.36,-43.8 218.36,-41 210.36,-38.2 210.36,-43.8"/>
+<text xml:space="preserve" text-anchor="middle" x="173.75" y="-53.05" font-family="Helvetica,Arial,sans-serif" font-size="11.00">home</text>
+<text xml:space="preserve" text-anchor="middle" x="173.75" y="-41.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00"> </text>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M100.62,-145C100.62,-145 42.62,-145 42.62,-145 36.62,-145 30.62,-139 30.62,-133 30.62,-133 30.62,-121 30.62,-121 30.62,-115 36.62,-109 42.62,-109 42.62,-109 100.62,-109 100.62,-109 106.62,-109 112.62,-115 112.62,-121 112.62,-121 112.62,-133 112.62,-133 112.62,-139 106.62,-145 100.62,-145"/>
+<text xml:space="preserve" text-anchor="middle" x="71.62" y="-121.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">function up</text>
+</g>
+<g id="node5" class="node">
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M298.5,-177C298.5,-177 232.25,-177 232.25,-177 226.25,-177 220.25,-171 220.25,-165 220.25,-165 220.25,-151 220.25,-151 220.25,-145 226.25,-139 232.25,-139 232.25,-139 298.5,-139 298.5,-139 304.5,-139 310.5,-145 310.5,-151 310.5,-151 310.5,-165 310.5,-165 310.5,-171 304.5,-177 298.5,-177"/>
+<text xml:space="preserve" text-anchor="middle" x="265.38" y="-159.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">scope: n = 0</text>
+<text xml:space="preserve" text-anchor="middle" x="265.38" y="-144.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">owners: 2</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M112.82,-133.5C141.19,-138.08 179.5,-144.28 210.51,-149.29"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="210.04,-152.05 218.38,-150.56 210.93,-146.52 210.04,-152.05"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M115.25,-206C115.25,-206 28,-206 28,-206 22,-206 16,-200 16,-194 16,-194 16,-182 16,-182 16,-176 22,-170 28,-170 28,-170 115.25,-170 115.25,-170 121.25,-170 127.25,-176 127.25,-182 127.25,-182 127.25,-194 127.25,-194 127.25,-200 121.25,-206 115.25,-206"/>
+<text xml:space="preserve" text-anchor="middle" x="71.62" y="-182.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">the call to make</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M127.83,-179.36C153.84,-175.29 184.76,-170.46 210.59,-166.41"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="210.89,-169.2 218.36,-165.2 210.03,-163.67 210.89,-169.2"/>
+</g>
+</g>
+</svg>

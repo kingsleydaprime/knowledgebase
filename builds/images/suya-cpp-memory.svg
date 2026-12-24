@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 180" width="640" height="180" role="img">
+<title>Memory used by busy.suya: 95,780 KB in C with nothing freed, 2,660 KB in C with a collector, 4,100 KB in C++ with destructors</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="166.0" y="43.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">C, nothing freed</text>
+<rect x="178.0" y="20.0" width="360.0" height="34.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="548.0" y="43.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">95,780 KB</text>
+<text x="166.0" y="93.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">C, with a collector</text>
+<rect x="178.0" y="70.0" width="10.0" height="34.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="198.0" y="93.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">2,660 KB</text>
+<text x="166.0" y="143.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">C++, destructors</text>
+<rect x="178.0" y="120.0" width="15.4" height="34.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="203.4" y="143.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">4,100 KB</text>
+</svg>

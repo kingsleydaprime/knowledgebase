@@ -20,6 +20,9 @@ templates/
 **/labs/**/shop.db
 **/labs/c/suya
 **/labs/c/suya-stress
+**/labs/cpp/suya
+**/labs/cpp/suya-check
+**/labs/cpp/*.o
 
 # Python bytecode caches (rebuilt on every run)
 __pycache__/

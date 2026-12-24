@@ -31,7 +31,7 @@ By the end **you will run a non-trivial program written in your own language.** 
 
 **[Crafting Interpreters](https://craftinginterpreters.com) is the companion to this guide.** It builds exactly this — a tree-walker in Java, then a bytecode VM in C — and it's free. This guide is the language-agnostic map; that book is the detailed walkthrough.
 
-**Want every line shown and explained?** [[builds/dynamic-language-in-go/index|A Dynamic Language in Go]], [[builds/dynamic-language-in-rust/index|A Dynamic Language in Rust]] and [[builds/dynamic-language-in-c/index|A Dynamic Language in C]] each build milestones 1 to 7 of this guide, a few files at a time. Pick the language you know.
+**Want every line shown and explained?** [[builds/dynamic-language-in-go/index|A Dynamic Language in Go]], [[builds/dynamic-language-in-rust/index|A Dynamic Language in Rust]], [[builds/dynamic-language-in-c/index|A Dynamic Language in C]] and [[builds/dynamic-language-in-cpp/index|A Dynamic Language in C++]] each build milestones 1 to 7 of this guide, a few files at a time. Pick the language you know.
 
 ## The build order
 <!-- bite: 8f371632-44d4-46c2-866b-abb5f402c98b -->

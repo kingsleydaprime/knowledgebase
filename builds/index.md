@@ -28,6 +28,7 @@ You build a small language called Suya, with variables, choices, loops and funct
 - [[builds/dynamic-language-in-go/index|A Dynamic Language in Go]]: 4 lessons. The quickest way in, because Go looks after memory for you.
 - [[builds/dynamic-language-in-rust/index|A Dynamic Language in Rust]]: 5 lessons. The same language, where the compiler checks your work and memory is your business.
 - [[builds/dynamic-language-in-c/index|A Dynamic Language in C]]: 6 lessons. The same language, where nobody looks after memory, so you write the garbage collector yourself.
+- [[builds/dynamic-language-in-cpp/index|A Dynamic Language in C++]]: 5 lessons. The same language, where things are freed at the closing brace, until a function needs one of them later.
 
 ## Related
 

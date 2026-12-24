@@ -1,0 +1,31 @@
+{
+  "lesson": "builds/dynamic-language-in-cpp/03-cleaning-up-at-the-brace/index.md",
+  "run": [
+    [
+      "make",
+      "test"
+    ],
+    [
+      "make",
+      "check"
+    ],
+    [
+      "./suya",
+      "fizzbuzz.suya"
+    ],
+    [
+      "make",
+      "clean"
+    ]
+  ],
+  "embedded": [
+    "busy.suya",
+    "fizzbuzz.suya",
+    "interp.cpp",
+    "interp.h",
+    "scope.cpp",
+    "scope.h",
+    "value.cpp",
+    "value.h"
+  ]
+}
