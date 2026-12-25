@@ -104,6 +104,13 @@ $(u_kv_k)_{,i} = u_{k,i}v_k + u_kv_{k,i}$. The first term is $(\operatorname{gra
 
 **Right side:** $3(4, 1, 2) + (8, -6, 5) = (20, -3, 11)$. Computing $\operatorname{curl}(\phi\mathbf{v})$ directly gives the same, $(20, -3, 11)$. Similarly $\operatorname{div}(\phi\mathbf{v}) = \operatorname{grad}\phi\cdot\mathbf{v} + \phi\operatorname{div}\mathbf{v} = (-2 + 2 - 8) + 3 \cdot 1 = -5$.
 
+## Seeing the numbers at one point
+<!-- bite: 4ab11c79-e8a8-4ff1-b917-e6d1960de593 -->
+
+![Contours of φ = x₁x₂ + x₃² in the plane x₂ = 2, with gradient arrows crossing them at right angles. At the point (1, 2, −1), marked in red, φ = 3 and the arrow shows the x₁ and x₃ parts of grad φ = (2, 1, −2). There curl v = (4, 1, 2) and curl(φv) = (12, 3, 6) + (8, −6, 5) = (20, −3, 11).](images/cn-curl-check.svg)
+
+**Read it:** along each grey curve $\phi$ keeps the same value. The red arrow leaves its curve at a right angle, two parts along $x_1$ and two parts down $x_3$. The third part of the gradient, 1 along $x_2$, points out of the page, so the picture can't show it.
+
 ## More identities
 <!-- bite: 160d0206-aa6b-4058-b776-ae0d73d567eb -->
 

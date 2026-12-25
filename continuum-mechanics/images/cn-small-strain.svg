@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" role="img">
+<title>A unit square before (grey) and after (blue) the displacement u₁ = 0.002x₁, u₂ = 0.001x₁, drawn 100 times too big. The left edge stays put. The right edge moves right by 0.002 and up by 0.001, so the bottom edge gets longer and tilts. ε₁₁ = 0.002, ε₂₂ = 0 and ε₁₂ = 0.0005, half the tilt</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 80.0 290.0 L 308.0 271.0 L 308.0 81.0 L 80.0 100.0 Z" stroke="#2563eb" stroke-width="2" fill="#dbeafe"/>
+<path d="M 80 290 L 270 290 L 270 100 L 80 100 Z" stroke="#6b7280" stroke-width="2" fill="none" stroke-dasharray="6 4"/>
+<line x1="270.0" y1="290.0" x2="308.0" y2="271.0" stroke="#dc2626" stroke-width="2.6"/>
+<path d="M 308.0 271.0 L 301.5 278.6 L 298.0 271.6 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<text x="318.0" y="277.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">(0.002, 0.001)</text>
+<text x="175.0" y="314.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">drawn 100 times too big</text>
+<text x="460.0" y="90.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">ε₁₁ = 0.002: longer in x₁</text>
+<text x="460.0" y="114.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">ε₂₂ = 0: same height</text>
+<text x="460.0" y="138.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">tilt of the bottom edge = 0.001</text>
+<text x="460.0" y="162.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">ε₁₂ = 0.001/2 = 0.0005</text>
+</svg>

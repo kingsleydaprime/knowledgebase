@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" role="img">
+<title>The shear flow v₁ = 2x₂. Arrows show the speed at six heights, from 0 at the bottom, x₂ = 0, to 2 at x₂ = 1. Each layer slides over the one below it. The rate of deformation is D₁₂ = 1 and the spin is W₁₂ = 1</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="90.0" y1="290.0" x2="490.0" y2="290.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="90.0" y1="290.0" x2="90.0" y2="70.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="80.0" y="294.0" font-size="12" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.0</text>
+<text x="80.0" y="250.0" font-size="12" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.2</text>
+<line x1="90.0" y1="246.0" x2="162.0" y2="246.0" stroke="#f59e0b" stroke-width="2.4"/>
+<path d="M 162.0 246.0 L 152.8 249.9 L 152.8 242.1 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<text x="80.0" y="206.0" font-size="12" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.4</text>
+<line x1="90.0" y1="202.0" x2="234.0" y2="202.0" stroke="#f59e0b" stroke-width="2.4"/>
+<path d="M 234.0 202.0 L 224.8 205.9 L 224.8 198.1 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<text x="80.0" y="162.0" font-size="12" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.6</text>
+<line x1="90.0" y1="158.0" x2="306.0" y2="158.0" stroke="#f59e0b" stroke-width="2.4"/>
+<path d="M 306.0 158.0 L 296.8 161.9 L 296.8 154.1 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<text x="80.0" y="118.0" font-size="12" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.8</text>
+<line x1="90.0" y1="114.0" x2="378.0" y2="114.0" stroke="#f59e0b" stroke-width="2.4"/>
+<path d="M 378.0 114.0 L 368.8 117.9 L 368.8 110.1 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<text x="80.0" y="74.0" font-size="12" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1.0</text>
+<line x1="90.0" y1="70.0" x2="450.0" y2="70.0" stroke="#f59e0b" stroke-width="2.4"/>
+<path d="M 450.0 70.0 L 440.8 73.9 L 440.8 66.1 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<text x="80.0" y="50.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">height x₂</text>
+<text x="270.0" y="316.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">arrow length = speed v₁ = 2x₂</text>
+<text x="530.0" y="100.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">top layer: v₁ = 2</text>
+<text x="530.0" y="124.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">D₁₂ = ½(2 + 0) = 1</text>
+<text x="530.0" y="148.0" font-size="13" fill="#f59e0b" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">W₁₂ = ½(2 − 0) = 1</text>
+</svg>

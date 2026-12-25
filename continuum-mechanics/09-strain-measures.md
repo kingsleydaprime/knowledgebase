@@ -6,12 +6,32 @@ id: 713c1f40-a8ef-489c-b2b6-93acf5485d19
 
 **Strain is a measure of how much a material has been stretched, squashed or bent out of shape, compared with how it started.**
 
+## Before you start
+<!-- bite: 5c5fa4c9-8151-4d18-85fe-381c5b29af4e -->
+
+You should have worked through [[continuum-mechanics/08-kinematics-of-deformation|08 — Kinematics of Deformation]], where $\mathbf{F}$ and its split into stretch and rotation come from.
+
+After this lesson you will be able to:
+
+1. say why a strain measure must give zero for a pure rotation;
+2. write the Green–Lagrange and the small-strain tensors from $\mathbf{F}$ or from the displacement;
+3. find small strains from a displacement field, and turn $\varepsilon_{12}$ into $\gamma_{12}$;
+4. compare engineering, true and Green–Lagrange strain for the same stretch;
+5. say when small strain gives a wrong answer.
+
 ## What strain is
 <!-- bite: d20c40d4-be79-46de-a339-3e1b54dfa70a -->
 
 How much has it really stretched?
 
 Moving or turning an object must count as zero strain, and that simple rule is why there are several ways of measuring it.
+
+## Think of it like this
+<!-- bite: de9b900b-44ab-4223-aa7c-1d22a057c087 -->
+
+Draw a small square on a balloon with a pen. Carry the balloon to another room, or turn it upside down, and the square is still the same square. Blow the balloon up and the square grows. Strain is what happened to the square, not where the balloon went.
+
+Where it stops matching: a balloon's square changes a lot, and you can see it. In steel the change is about a thousandth of the length, so you need a gauge to notice it.
 
 ## The requirement
 <!-- bite: cb821e46-669d-4cf3-956b-ed3ea5e465b6 -->
@@ -60,7 +80,10 @@ $$E_{IJ} = \tfrac{1}{2}\left(\frac{\partial u_I}{\partial X_J} + \frac{\partial 
 
 **The third term is the nonlinear one**, and it's the entire difference between finite and small-strain theory. Drop it and you get the infinitesimal strain tensor.
 
-**Properties:** referred to the reference configuration (material), symmetric, exactly zero under rigid rotation, and **energy-conjugate to the second Piola–Kirchhoff stress** — meaning $\mathbf{S}:\dot{\mathbf{E}}$ is the stress power, which is what makes the pair useful. → [[continuum-mechanics/11-stress|Stress]]
+## What Green–Lagrange strain is good for
+<!-- bite: 281018d4-e2b4-4d1f-afe1-609fd5455680 -->
+
+Green–Lagrange strain is referred to the reference configuration (material), symmetric, exactly zero under rigid rotation, and **energy-conjugate to the second Piola–Kirchhoff stress** — meaning $\mathbf{S}:\dot{\mathbf{E}}$ is the stress power, which is what makes the pair useful. → [[continuum-mechanics/11-stress|Stress]]
 
 The spatial counterpart is the **Almansi–Euler strain** $\mathbf{e} = \tfrac{1}{2}(\mathbf{I} - \mathbf{b}^{-1})$, used when working in the current configuration.
 
@@ -80,17 +103,21 @@ $$\varepsilon_{12} = \tfrac{1}{2}\left(\frac{\partial u_1}{\partial x_2} + \frac
 
 **Dimensionless.** Usually reported in microstrain ($\mu\varepsilon = 10^{-6}$), because real strains in metals are tiny — steel yields around 0.2%, i.e. 2000 $\mu\varepsilon$.
 
-### The engineering shear strain trap
+## The engineering shear strain trap
+<!-- bite: cb95ffb2-e5e7-4972-9890-30000f3e9b9c -->
+
+Two different numbers are both called shear strain:
 
 $$\gamma_{12} = 2\varepsilon_{12}$$
 
 **Engineering shear strain $\gamma$ is twice the tensor shear strain $\varepsilon_{12}$.**
 
-$\gamma$ is the *total* angle change between two initially perpendicular fibres, which is the physically intuitive quantity and what a strain gauge rosette reports. $\varepsilon_{12}$ is the tensor component, which is half of it because the tensor splits the angle change symmetrically between the two directions.
+$\gamma$ is the *total* angle change between two initially perpendicular fibres, which is the physically intuitive quantity and what the usual strain gauge rosette formulas give. $\varepsilon_{12}$ is the tensor component, which is half of it because the tensor splits the angle change symmetrically between the two directions.
 
-> **This factor of two causes more errors than anything else in elasticity.** It's why Voigt notation (which packs the symmetric tensor into a 6-vector for matrix computation) uses $[\varepsilon_{11}, \varepsilon_{22}, \varepsilon_{33}, \gamma_{23}, \gamma_{13}, \gamma_{12}]$ with $\gamma$ not $\varepsilon$ in the shear slots — and why the compliance and stiffness matrices in Voigt form are *not* simple inverses of each other unless you're careful. Check the convention of any formula, table, or FE code you use.
+> **This factor of two causes more errors than anything else in elasticity.** It's why Voigt notation (which packs the symmetric tensor into a 6-vector for matrix computation) uses $[\varepsilon_{11}, \varepsilon_{22}, \varepsilon_{33}, \gamma_{23}, \gamma_{13}, \gamma_{12}]$ with $\gamma$ not $\varepsilon$ in the shear slots — and why mixing the two conventions puts the shear entries of the stiffness matrix out by a factor of two. Check the convention of any formula, table, or FE code you use.
 
-### Where infinitesimal strain breaks
+## Where infinitesimal strain breaks
+<!-- bite: d9313ca0-0284-4cb7-8e3e-cc75f2d74ae3 -->
 
 The important failure, and it's not where people expect. Consider a **pure rigid rotation** by angle $\theta$ about the 3-axis:
 
@@ -102,7 +129,31 @@ Infinitesimal strain gives $\varepsilon_{11} = \cos\theta - 1 \approx -\theta^2/
 
 **Spurious compressive strain, purely from rotating.** At $\theta = 0.1$ rad (5.7°) that's $-5000\ \mu\varepsilon$ — larger than the yield strain of steel, from a rotation that deformed nothing.
 
-**So the criterion is small *rotations*, not just small strains.** A cantilever beam whose tip deflects 20% of its length has strains under 1% and rotations of ~0.2 rad — small strain gets it visibly wrong. That's a common and genuinely surprising failure, and it's why FE codes have a "large displacement / nonlinear geometry" switch that you should turn on more often than you might think.
+**So the criterion is small *rotations*, not just small strains.** A cantilever beam whose tip deflects 20% of its length has strains under 1% and a tip rotation of about 0.3 rad — small strain gets it visibly wrong. That's a common and genuinely surprising failure, and it's why FE codes have a "large displacement / nonlinear geometry" switch that you should turn on more often than you might think.
+
+## Worked example: strain from a displacement field
+<!-- bite: f2499213-7b8a-42cc-bdaf-0ec5afb44af4 -->
+
+**What we know:** $u_1 = 0.002x_1$ and $u_2 = 0.001x_1$.
+
+1. **Stretch along $x_1$:** $\varepsilon_{11} = \partial u_1/\partial x_1 = 0.002$.
+2. **Stretch along $x_2$:** $\varepsilon_{22} = \partial u_2/\partial x_2 = 0$.
+3. **Shear:** $\varepsilon_{12} = \tfrac12\left(\partial u_1/\partial x_2 + \partial u_2/\partial x_1\right)$
+   - $= \tfrac12(0 + 0.001)$
+   - $= 0.0005$.
+4. **Engineering shear:** $\gamma_{12} = 2\varepsilon_{12} = 0.001$.
+5. **What we left out:** $E_{11} = \varepsilon_{11} + \tfrac12\left[(\partial u_1/\partial x_1)^2 + (\partial u_2/\partial x_1)^2\right]$
+   - $= 0.002 + \tfrac12(0.002^2 + 0.001^2)$
+   - $= 0.0020025$.
+
+The extra term changes the answer by about 0.1%, so small strain is good enough here.
+
+## Seeing the small strain
+<!-- bite: 1e03dbea-4e28-458d-9201-7666f0cc1de1 -->
+
+![A unit square before (grey) and after (blue) the displacement u₁ = 0.002x₁, u₂ = 0.001x₁, drawn 100 times too big. The left edge stays put. The right edge moves right by 0.002 and up by 0.001, so the bottom edge gets longer and tilts. ε₁₁ = 0.002, ε₂₂ = 0 and ε₁₂ = 0.0005, half the tilt.](images/cn-small-strain.svg)
+
+**Read it:** the bottom edge tilts by 0.001, which is $\gamma_{12}$. The tensor entry $\varepsilon_{12}$ is half of that.
 
 ## The other measures
 <!-- bite: e855437c-e8cf-4afd-98c6-da64013d3bcb -->
@@ -125,6 +176,9 @@ All agree to first order for small strain. They diverge fast:
 | 1.1 | 0.100 | 0.095 | 0.105 |
 | 1.5 | 0.500 | 0.405 | 0.625 |
 | 2.0 | 1.000 | 0.693 | 1.500 |
+
+## Why plasticity uses true strain
+<!-- bite: 6a328031-8a8d-4d94-a504-2adfb183577c -->
 
 **True strain is additive and symmetric**, which is why plasticity uses it. Stretch from 1 to 2 then back to 1: true strain gives $+0.693$ then $-0.693$, summing to zero. Engineering strain gives $+1.0$ then $-0.5$, which doesn't. For a process with many increments — rolling, drawing, forging — that additivity is essential.
 
@@ -159,17 +213,83 @@ Volume change plus shape change. **Metals yield on $e_{ij}$ alone** — hydrosta
 
 Strain is one of the few quantities here you measure directly.
 
-**Strain gauges** — a foil resistor bonded to the surface; stretching it changes resistance. Reports strain in one direction, so a **rosette** (three gauges at 0°/45°/90°) is needed to reconstruct the in-plane state. Reads $\gamma$, not $\varepsilon_{12}$ — the factor-of-two trap again. → [[hardware/01-electricity|Hardware: Electricity]] for the Wheatstone bridge that makes the tiny resistance change measurable.
+**Strain gauges** — a foil resistor bonded to the surface; stretching it changes resistance. Reports strain in one direction, so a **rosette** (three gauges at 0°/45°/90°) is needed to reconstruct the in-plane state. Each gauge reads a normal strain, and the shear is worked out from the three readings. The usual formula gives $\gamma_{12}$, not $\varepsilon_{12}$: the factor-of-two trap again. → [[hardware/01-electricity|Hardware: Electricity]] for the Wheatstone bridge that makes the tiny resistance change measurable.
 
 **Digital image correlation (DIC)** — spray a speckle pattern, photograph before and after, and track the pattern computationally. Gives a **full field** rather than points, and it's become the standard experimental method.
 
 **Extensometers** — direct length measurement across a gauge length. What a tensile test uses.
 
+## Stress is worked out from strain
+<!-- bite: d6f428c1-2619-468b-bf46-86b49777ec7d -->
+
 **You cannot measure stress.** You measure strain (or force and area) and *infer* stress through a constitutive model. That inference is where the modelling assumption enters, and it's worth being conscious of — a "measured stress" is always a computed one. → [[continuum-mechanics/13-constitutive-models|Constitutive Models]]
 
-**Next:** [[continuum-mechanics/10-kinematics-and-strain-by-hand|10 — Kinematics and Strain by Hand]]: the deformation gradient and strain worked through with numbers.
+## Common pitfalls
+<!-- bite: c207dbb9-0069-4303-83f7-8091d72ebc9b -->
 
----
+1. **Mixing up $\gamma_{12}$ and $\varepsilon_{12}$.** $\gamma_{12} = 2\varepsilon_{12}$. Check which one a formula wants.
+2. **Using small strain when the body turns a lot.** The strains can be tiny and the answer still wrong, because the rotation shows up as false strain.
+3. **Comparing strains of different kinds.** At $\lambda = 2$ the same bar has strain 1, 0.693 or 1.5, depending on the measure. Always say which one it is.
+4. **Forgetting the $-\mathbf{I}$.** $\mathbf{C} = \mathbf{I}$ means no deformation, so $\mathbf{E} = \tfrac12(\mathbf{C} - \mathbf{I})$, not $\tfrac12\mathbf{C}$.
+
+## Check your understanding
+<!-- bite: 44ba91fb-c2a0-421e-a211-1a53372b8816 -->
+
+1. <!-- q: mcq id="4d382b27-3727-4127-8960-bb4fe003d0a7" -->
+   A displacement field is $u_1 = 0.004x_2$, $u_2 = 0$. What is $\varepsilon_{12}$?
+
+   - [ ] $0.004$
+   - [x] $0.002$
+   - [ ] $0.008$
+   - [ ] $0$
+
+   <details><summary>Answer</summary>
+
+   $\varepsilon_{12} = \tfrac12(0.004 + 0) = 0.002$. The engineering shear strain is twice that, $\gamma_{12} = 0.004$.
+
+   </details>
+
+2. <!-- q: mcq id="0590cf30-66ad-4277-b0f3-6cbe08596162" -->
+   A bar is stretched to 1.5 times its length. What is its Green–Lagrange strain along the bar?
+
+   - [ ] $0.5$
+   - [ ] $0.405$
+   - [x] $0.625$
+   - [ ] $1.25$
+
+   <details><summary>Answer</summary>
+
+   $E = \tfrac12(\lambda^2 - 1) = \tfrac12(2.25 - 1) = 0.625$. The engineering strain is 0.5 and the true strain is $\ln 1.5 = 0.405$.
+
+   </details>
+
+3. <!-- q: mcq id="b375d643-fd0c-42af-bbb5-81373945c18f" -->
+   A steel ruler is turned through 90° without bending. Which strain measure wrongly says that it has deformed?
+
+   - [ ] Green–Lagrange strain
+   - [ ] true strain
+   - [ ] all of them
+   - [x] infinitesimal strain
+
+   <details><summary>Answer</summary>
+
+   Infinitesimal strain gives $\varepsilon_{11} = \cos 90° - 1 = -1$. Green–Lagrange uses $\mathbf{F}^\mathsf{T}\mathbf{F} = \mathbf{I}$ and gives zero. The length hasn't changed, so $\lambda = 1$ and the true strain is zero too.
+
+   </details>
+
+4. <!-- q: open id="aba4e08d-ecb2-48ab-b327-ad3503b307c4" -->
+   A bar is stretched to twice its length and then pushed back to its first length. Show that true strain adds up to zero over the two steps and engineering strain doesn't.
+
+   <details><summary>Answer</summary>
+
+   True strain: $\ln 2 = 0.693$ on the way out, $\ln\tfrac12 = -0.693$ on the way back, total 0. Engineering strain: $(2 - 1)/1 = 1$ on the way out, $(1 - 2)/2 = -0.5$ on the way back, total 0.5, although the bar is back where it started.
+
+   </details>
+
+## Before moving on
+<!-- bite: e1b55c09-3fcd-4933-9d57-c91dbabe8a34 -->
+
+You can turn $\mathbf{F}$ or a displacement field into a strain, and you know which measure to trust. **Next:** [[continuum-mechanics/10-kinematics-and-strain-by-hand|10 — Kinematics and Strain by Hand]]: the deformation gradient and strain worked through with numbers.
 
 ## Related
 <!-- bite: 10b34a9d-aae4-456a-955f-babc212a2dc8 -->

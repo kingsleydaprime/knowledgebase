@@ -121,6 +121,13 @@ $\dfrac{\partial\det\mathbf{S}}{\partial\mathbf{S}} = \mathbf{S}^c = (\det\mathb
 
 **Logarithm:** by the chain rule, $\dfrac{\partial\log\det\mathbf{T}}{\partial\mathbf{T}} = \dfrac{1}{\det\mathbf{T}}(\det\mathbf{T})\mathbf{T}^{-\mathsf{T}} = \mathbf{T}^{-\mathsf{T}}$.
 
+## Seeing the determinant's slope
+<!-- bite: 35f23f99-4d17-4a55-bd09-50ec2ced9b2c -->
+
+![The determinant of S + αH for S = diag(2, 3) and H = I: f(α) = (2 + α)(3 + α) = 6 + 5α + α². The slope at α = 0 is 5, and that slope is the Gateaux differential D det(S)[H] = 5. The cofactor matrix of S is diag(3, 2), and 3×1 + 2×1 = 5.](images/cn-det-deriv.svg)
+
+**Read it:** the tangent (dashed) at α = 0 has slope 5. Walk S one step in the direction H = I and det grows by 5 per unit step — the cofactor formula prices that walk without you taking it.
+
 ## Traces of products
 <!-- bite: ecf3aea1-fd6f-4a58-8632-c6d9cfa29986 -->
 

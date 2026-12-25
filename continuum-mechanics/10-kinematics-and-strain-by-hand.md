@@ -58,6 +58,13 @@ It is upper triangular, so $J = \det\mathbf{F}$ is the product of the diagonal, 
 
 **Quick check:** at $t = 0$ both displacement forms give $\mathbf{u} = \mathbf{0}$, as they must.
 
+## Seeing the motion at t = 0.5
+<!-- bite: 9ad13a6d-c5ca-43d8-b3dc-032784a77c3c -->
+
+![Worked example 1 at t = 0.5, drawn in the X₁–X₃ plane: x₁ = X₁eᵗ + X₃(eᵗ − 1), x₃ = X₃, with e^0.5 = 1.649. Left, particles on a grid in the reference configuration. Right, the same particles: each x₁ has stretched by 1.649 and shifted right by 0.649 per unit X₃. Reading the picture backwards is the inverse motion.](images/cn-inverting-motion.svg)
+
+**Read it:** the right-hand grid is the left-hand grid stretched in x₁ and sheared by X₃. The inverse you wrote above is exactly the walk back from right to left.
+
 ## Worked example 2: a sheared block (2025/26 Q6c)
 <!-- bite: 17863e42-b39b-409a-8a77-ea2ad15ba9c6 -->
 
@@ -84,6 +91,13 @@ It is upper triangular, so $J = \det\mathbf{F}$ is the product of the diagonal, 
 3. $\mathbf{E} = \tfrac12(\mathbf{C} - \mathbf{I}) = \mathbf{0}$.
 
 **Why:** the motion is a rigid turn about $\mathbf{e}_3$. Lengths and angles do not change, so there is no strain, which is exactly the requirement [[continuum-mechanics/09-strain-measures|lesson 09]] starts from.
+
+## Seeing a rotation with no strain
+<!-- bite: 7d5046ca-f42d-4d73-ae7a-1d92fc977abd -->
+
+![A unit square turned 30° as a rigid body, with no stretching at all. The Green–Lagrange strain E = ½(FᵀF − I) is exactly zero. The small-strain measure ε = ½(F + Fᵀ) − I is not: it wrongly reports strain where there is only turning.](images/cm-rigid-rotation.svg)
+
+**Read it:** the square is turned, not stretched — every edge keeps its length. That is the whole of worked example 3: $\mathbf{C} = \mathbf{F}^\mathsf{T}\mathbf{F}$ comes back as $\mathbf{I}$ however large α is.
 
 ## Worked example 4: strain of a simple shear
 <!-- bite: 2eca1e4c-6762-4912-acc6-e309f42c0573 -->
@@ -121,6 +135,13 @@ It is upper triangular, so $J = \det\mathbf{F}$ is the product of the diagonal, 
 3. $\mathbf{W} = \tfrac12(\mathbf{L} - \mathbf{L}^\mathsf{T})$ has $W_{12} = 1$, $W_{21} = -1$: a spin.
 
 **Reading it:** a shear flow is half stretching and half spinning. A paddle wheel in it turns, and a viscous fluid resists only the $\mathbf{D}$ part.
+
+## Seeing the shear flow
+<!-- bite: a7fbd17c-c12d-42d2-a29f-ed17b60dba9c -->
+
+![The shear flow v₁ = 2x₂. Arrows show the speed at six heights, from 0 at the bottom to 2 at x₂ = 1. Each layer slides over the one below it. The rate of deformation is D₁₂ = 1 and the spin is W₁₂ = 1.](images/cn-shear-flow.svg)
+
+**Read it:** neighbouring layers slide past each other. A small square dropped in would both stretch along the diagonal and turn — D₁₂ = 1 is the stretching, W₁₂ = 1 the turning.
 
 ## Your turn: a uniform stretch
 <!-- bite: ce6f457f-9523-4aa0-8d8e-bc7cdb74a31d -->
