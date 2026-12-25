@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 190" width="660" height="190" role="img">
+<title>The whole cost over 5 years</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="100.0" y="60.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">Generator</text>
+<rect x="110.0" y="35.0" width="74.5" height="38.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.8"/>
+<rect x="184.5" y="35.0" width="335.5" height="38.0" fill="#d97706" stroke="none" stroke-width="1" fill-opacity="0.8"/>
+<rect x="520.0" y="35.0" width="0.0" height="38.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="0.8"/>
+<text x="529.0" y="60.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">₦2,200,000</text>
+<text x="100.0" y="125.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">Solar</text>
+<rect x="110.0" y="100.0" width="279.5" height="38.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.8"/>
+<rect x="389.5" y="100.0" width="37.3" height="38.0" fill="#d97706" stroke="none" stroke-width="1" fill-opacity="0.8"/>
+<rect x="426.8" y="100.0" width="5.6" height="38.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="0.8"/>
+<text x="441.4" y="125.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">₦1,730,000</text>
+<rect x="130.0" y="160.0" width="15.0" height="15.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.8"/>
+<text x="152.0" y="172.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">buying</text>
+<rect x="250.0" y="160.0" width="15.0" height="15.0" fill="#d97706" stroke="none" stroke-width="1" fill-opacity="0.8"/>
+<text x="272.0" y="172.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">running</text>
+<rect x="380.0" y="160.0" width="15.0" height="15.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="0.8"/>
+<text x="402.0" y="172.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">disposal</text>
+<text x="480.0" y="172.0" font-size="12" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">(before selling it at the end)</text>
+</svg>

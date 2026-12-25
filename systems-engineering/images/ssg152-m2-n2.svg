@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 340" width="640" height="340" role="img">
+<title>The N-squared diagram of a tank that fills itself</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="95.0" y="45.0" width="128.0" height="66.0" fill="#d1fae5" stroke="#059669" stroke-width="1.8" fill-opacity="1"/>
+<text x="159.0" y="83.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Sensor</text>
+<rect x="227.0" y="45.0" width="128.0" height="66.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" fill-opacity="1"/>
+<text x="291.0" y="83.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">water level</text>
+<rect x="359.0" y="45.0" width="128.0" height="66.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" fill-opacity="1"/>
+<text x="423.0" y="83.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif"></text>
+<rect x="491.0" y="45.0" width="128.0" height="66.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" fill-opacity="1"/>
+<text x="555.0" y="83.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif"></text>
+<rect x="95.0" y="115.0" width="128.0" height="66.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" fill-opacity="1"/>
+<text x="159.0" y="153.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif"></text>
+<rect x="227.0" y="115.0" width="128.0" height="66.0" fill="#d1fae5" stroke="#059669" stroke-width="1.8" fill-opacity="1"/>
+<text x="291.0" y="153.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Controller</text>
+<rect x="359.0" y="115.0" width="128.0" height="66.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" fill-opacity="1"/>
+<text x="423.0" y="153.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">start or stop</text>
+<rect x="491.0" y="115.0" width="128.0" height="66.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" fill-opacity="1"/>
+<text x="555.0" y="153.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">water level</text>
+<rect x="95.0" y="185.0" width="128.0" height="66.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" fill-opacity="1"/>
+<text x="159.0" y="223.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif"></text>
+<rect x="227.0" y="185.0" width="128.0" height="66.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" fill-opacity="1"/>
+<text x="291.0" y="223.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">running or not</text>
+<rect x="359.0" y="185.0" width="128.0" height="66.0" fill="#d1fae5" stroke="#059669" stroke-width="1.8" fill-opacity="1"/>
+<text x="423.0" y="223.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Pump</text>
+<rect x="491.0" y="185.0" width="128.0" height="66.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" fill-opacity="1"/>
+<text x="555.0" y="223.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif"></text>
+<rect x="95.0" y="255.0" width="128.0" height="66.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" fill-opacity="1"/>
+<text x="159.0" y="293.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif"></text>
+<rect x="227.0" y="255.0" width="128.0" height="66.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" fill-opacity="1"/>
+<text x="291.0" y="293.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">start by hand</text>
+<rect x="359.0" y="255.0" width="128.0" height="66.0" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.8" fill-opacity="1"/>
+<text x="423.0" y="293.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif"></text>
+<rect x="491.0" y="255.0" width="128.0" height="66.0" fill="#d1fae5" stroke="#059669" stroke-width="1.8" fill-opacity="1"/>
+<text x="555.0" y="293.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Phone app</text>
+<text x="48.0" y="185.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">row</text>
+<text x="48.0" y="203.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">sends</text>
+<text x="359.0" y="28.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">column receives</text>
+</svg>

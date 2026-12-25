@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 290" width="540" height="290" role="img">
+<title>4 systems, two ways to connect them</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="140.0" y1="35.0" x2="235.0" y2="130.0" stroke="#d97706" stroke-width="2"/>
+<line x1="140.0" y1="35.0" x2="140.0" y2="225.0" stroke="#d97706" stroke-width="2"/>
+<line x1="140.0" y1="35.0" x2="45.0" y2="130.0" stroke="#d97706" stroke-width="2"/>
+<line x1="235.0" y1="130.0" x2="140.0" y2="225.0" stroke="#d97706" stroke-width="2"/>
+<line x1="235.0" y1="130.0" x2="45.0" y2="130.0" stroke="#d97706" stroke-width="2"/>
+<line x1="140.0" y1="225.0" x2="45.0" y2="130.0" stroke="#d97706" stroke-width="2"/>
+<circle cx="140.0" cy="35.0" r="10" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="235.0" cy="130.0" r="10" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="140.0" cy="225.0" r="10" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="45.0" cy="130.0" r="10" fill="#2563eb" stroke="#ffffff"/>
+<text x="140.0" y="263.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">every pair: 6</text>
+<line x1="400.0" y1="35.0" x2="400.0" y2="130.0" stroke="#059669" stroke-width="2"/>
+<line x1="495.0" y1="130.0" x2="400.0" y2="130.0" stroke="#059669" stroke-width="2"/>
+<line x1="400.0" y1="225.0" x2="400.0" y2="130.0" stroke="#059669" stroke-width="2"/>
+<line x1="305.0" y1="130.0" x2="400.0" y2="130.0" stroke="#059669" stroke-width="2"/>
+<rect x="387.0" y="117.0" width="26.0" height="26.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<circle cx="400.0" cy="35.0" r="10" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="495.0" cy="130.0" r="10" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="400.0" cy="225.0" r="10" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="305.0" cy="130.0" r="10" fill="#2563eb" stroke="#ffffff"/>
+<text x="400.0" y="263.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">shared standard: 4</text>
+</svg>

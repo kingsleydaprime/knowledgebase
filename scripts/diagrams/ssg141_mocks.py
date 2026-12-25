@@ -25,8 +25,8 @@ TOPICS = ('01-inequalities-in-one', '02-systems-of-ineq', '05-induction', '01-ma
           '07-mean-value', '01-riemann', '02-quadrature', '03-the-geometry', 'statics/07')
 
 
-def paper(n, course='ssg-141', topics=TOPICS):
-    t = open(f'old-unilag-systems-engineering/100l/{course}-mock-exam-{n}.md').read()
+def paper(n, course='ssg-141', topics=TOPICS, guide='old-unilag'):
+    t = open(f'{guide}-systems-engineering/100l/{course}-mock-exam-{n}.md').read()
     out, totals = {}, {}
     for q, body in re.findall(r'^## Question (\d)\n(.*?)(?=^## )', t, re.M | re.S):
         for p in re.split(r'^### ', body, flags=re.M)[1:]:

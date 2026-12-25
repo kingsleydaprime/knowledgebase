@@ -84,6 +84,19 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[systems-engineering/11-risk-and-failure-analysis#Hazard analysis and safety|Hazard analysis and safety]]
    - [[systems-engineering/11-risk-and-failure-analysis#The cognitive part|The cognitive part]]
 9. **[[systems-engineering/13-software-systems-engineering|Software systems engineering]]**
+   - [[systems-engineering/13-software-systems-engineering#What software systems engineering is|What software systems engineering is]]
+   - [[systems-engineering/13-software-systems-engineering#One example: the bus card|One example: the bus card]]
+   - [[systems-engineering/13-software-systems-engineering#What makes software different|What makes software different]]
+   - [[systems-engineering/13-software-systems-engineering#If it doesn't wear out, why does it get worse?|If it doesn't wear out, why does it get worse?]]
+   - [[systems-engineering/13-software-systems-engineering#Which part should do the job?|Which part should do the job?]]
+   - [[systems-engineering/13-software-systems-engineering#Sharing out the time|Sharing out the time]]
+   - [[systems-engineering/13-software-systems-engineering#Worked example 1: does the tap fit?|Worked examples]] (4)
+   - [[systems-engineering/13-software-systems-engineering#So what do you do instead?|So what do you do instead?]]
+   - [[systems-engineering/13-software-systems-engineering#Agree on the units|Agree on the units]]
+   - [[systems-engineering/13-software-systems-engineering#Old software in a new place|Old software in a new place]]
+   - [[systems-engineering/13-software-systems-engineering#Test in layers|Test in layers]]
+   - [[systems-engineering/13-software-systems-engineering#After people start using it|After people start using it]]
+   - [[systems-engineering/13-software-systems-engineering#Which versions go together?|Which versions go together?]]
 10. **[[systems-engineering/09-verification-and-validation|System integration, verification and validation]]**
    - [[systems-engineering/09-verification-and-validation#What verification and validation are|What verification and validation are]]
    - [[systems-engineering/09-verification-and-validation#The four methods|The four methods]]
@@ -95,7 +108,44 @@ Read the topics in order. Under each topic is every part you read, in the order 
 11. **[[systems-engineering/06-the-lifecycle-and-the-v-model|Production, deployment, operations and disposal]]**
    - Taught together with The systems engineering process and the system development life cycle above: [[systems-engineering/06-the-lifecycle-and-the-v-model|read the same lesson]]
 12. **[[systems-engineering/14-specialty-engineering|Specialty engineering]]**
+   - [[systems-engineering/14-specialty-engineering#What specialty engineering is|What specialty engineering is]]
+   - [[systems-engineering/14-specialty-engineering#Will it keep working?|Will it keep working?]]
+   - [[systems-engineering/14-specialty-engineering#Will it treat people well?|Will it treat people well?]]
+   - [[systems-engineering/14-specialty-engineering#Every part must work: multiply|Every part must work: multiply]]
+   - [[systems-engineering/14-specialty-engineering#Worked example 1: one reader, three parts|Worked example 1: one reader, three parts]]
+   - [[systems-engineering/14-specialty-engineering#A spare: multiply the chances of failing|A spare: multiply the chances of failing]]
+   - [[systems-engineering/14-specialty-engineering#Worked example 2: two batteries|Worked examples]] (2)
+   - [[systems-engineering/14-specialty-engineering#Ready for use: availability|Ready for use: availability]]
+   - [[systems-engineering/14-specialty-engineering#Worked example 4: how often is it ready?|Worked examples]] (2)
+   - [[systems-engineering/14-specialty-engineering#Safety: which measure comes first?|Safety: which measure comes first?]]
+   - [[systems-engineering/14-specialty-engineering#When it fails, fail safely|When it fails, fail safely]]
+   - [[systems-engineering/14-specialty-engineering#Human factors: fit the person|Human factors: fit the person]]
+   - [[systems-engineering/14-specialty-engineering#Security: think like a thief|Security: think like a thief]]
+   - [[systems-engineering/14-specialty-engineering#When the experts disagree|When the experts disagree]]
+   - [[systems-engineering/14-specialty-engineering#Bring them in early|Bring them in early]]
 13. **[[systems-engineering/15-systems-of-systems-and-agile-systems-engineering|Systems of systems, enterprise systems and agile systems engineering]]**
+   - [[systems-engineering/15-systems-of-systems-and-agile-systems-engineering#What a system of systems is|What a system of systems is]]
+   - [[systems-engineering/15-systems-of-systems-and-agile-systems-engineering#The city that moves|The city that moves]]
+   - [[systems-engineering/15-systems-of-systems-and-agile-systems-engineering#Is it one, or just a big system?|Is it one, or just a big system?]]
+   - [[systems-engineering/15-systems-of-systems-and-agile-systems-engineering#Who is in charge?|Who is in charge?]]
+   - [[systems-engineering/15-systems-of-systems-and-agile-systems-engineering#Agree on the joins|Agree on the joins]]
+   - [[systems-engineering/15-systems-of-systems-and-agile-systems-engineering#Counting the connections|Counting the connections]]
+   - [[systems-engineering/15-systems-of-systems-and-agile-systems-engineering#Worked example 1: four systems|Worked examples]] (3)
+   - [[systems-engineering/15-systems-of-systems-and-agile-systems-engineering#What goes wrong|What goes wrong]]
+   - [[systems-engineering/15-systems-of-systems-and-agile-systems-engineering#An enterprise|An enterprise]]
+   - [[systems-engineering/15-systems-of-systems-and-agile-systems-engineering#Four things that must change together|Four things that must change together]]
+   - [[systems-engineering/15-systems-of-systems-and-agile-systems-engineering#Agile systems engineering|Agile systems engineering]]
+   - [[systems-engineering/15-systems-of-systems-and-agile-systems-engineering#One cycle|One cycle]]
+   - [[systems-engineering/15-systems-of-systems-and-agile-systems-engineering#Worked example 4: how many cycles?|Worked example 4: how many cycles?]]
+   - [[systems-engineering/15-systems-of-systems-and-agile-systems-engineering#When short cycles fit|When short cycles fit]]
+
+## Whole papers and mock exams
+
+For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
+
+- [[unilag-ccmas-systems-engineering/100l/lag-ssg-152-mock-exam-1|Mock Exam 1: the vaccine fridge, three batteries and a drawing of the V-model]]
+- [[unilag-ccmas-systems-engineering/100l/lag-ssg-152-mock-exam-2|Mock Exam 2: a tank that fills itself, rain at the market and how the lights go out]]
+- [[unilag-ccmas-systems-engineering/100l/lag-ssg-152-mock-exam-3|Mock Exam 3: the ambulance, the cheap generator and the gate that opens by itself]]
 
 ## About this page
 

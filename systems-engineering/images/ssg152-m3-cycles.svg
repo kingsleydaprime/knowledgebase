@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 300" width="580" height="300" role="img">
+<title>Points left after each cycle</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="202.0" x2="490.0" y2="202.0" stroke="#e5e7eb" stroke-width="1.5"/>
+<text x="50.0" y="207.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="60.0" y1="154.0" x2="490.0" y2="154.0" stroke="#e5e7eb" stroke-width="1.5"/>
+<text x="50.0" y="159.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<line x1="60.0" y1="106.0" x2="490.0" y2="106.0" stroke="#e5e7eb" stroke-width="1.5"/>
+<text x="50.0" y="111.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">60</text>
+<line x1="60.0" y1="58.0" x2="490.0" y2="58.0" stroke="#e5e7eb" stroke-width="1.5"/>
+<text x="50.0" y="63.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">80</text>
+<text x="60.0" y="268.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="120.0" y="268.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<text x="180.0" y="268.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<text x="240.0" y="268.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<text x="300.0" y="268.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<text x="360.0" y="268.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<text x="420.0" y="268.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<text x="480.0" y="268.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<line x1="60.0" y1="250.0" x2="490.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="60.0" y1="250.0" x2="60.0" y2="30.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="270.0" y="290.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">cycles finished</text>
+<text x="60.0" y="20.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">points left</text>
+<line x1="60.0" y1="48.4" x2="120.0" y2="72.4" stroke="#2563eb" stroke-width="3"/>
+<line x1="120.0" y1="72.4" x2="180.0" y2="101.2" stroke="#2563eb" stroke-width="3"/>
+<line x1="180.0" y1="101.2" x2="240.0" y2="134.8" stroke="#2563eb" stroke-width="3"/>
+<line x1="240.0" y1="134.8" x2="300.0" y2="163.6" stroke="#6b7280" stroke-width="3" stroke-dasharray="7 6"/>
+<line x1="300.0" y1="163.6" x2="360.0" y2="192.4" stroke="#6b7280" stroke-width="3" stroke-dasharray="7 6"/>
+<line x1="360.0" y1="192.4" x2="420.0" y2="221.2" stroke="#6b7280" stroke-width="3" stroke-dasharray="7 6"/>
+<line x1="420.0" y1="221.2" x2="480.0" y2="250.0" stroke="#6b7280" stroke-width="3" stroke-dasharray="7 6"/>
+<circle cx="60.0" cy="48.4" r="5" fill="#2563eb" stroke="none"/>
+<text x="69.0" y="39.4" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">84</text>
+<circle cx="120.0" cy="72.4" r="5" fill="#2563eb" stroke="none"/>
+<text x="129.0" y="63.4" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">74</text>
+<circle cx="180.0" cy="101.2" r="5" fill="#2563eb" stroke="none"/>
+<text x="189.0" y="92.2" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">62</text>
+<circle cx="240.0" cy="134.8" r="5" fill="#2563eb" stroke="none"/>
+<text x="249.0" y="125.8" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">48</text>
+<circle cx="300.0" cy="163.6" r="5" fill="#6b7280" stroke="none"/>
+<circle cx="360.0" cy="192.4" r="5" fill="#6b7280" stroke="none"/>
+<circle cx="420.0" cy="221.2" r="5" fill="#6b7280" stroke="none"/>
+<circle cx="480.0" cy="250.0" r="5" fill="#6b7280" stroke="none"/>
+<text x="378.0" y="166.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">12 each cycle</text>
+</svg>

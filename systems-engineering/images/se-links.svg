@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 290" width="540" height="290" role="img">
+<title>5 systems, two ways to connect them</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="140.0" y1="35.0" x2="230.4" y2="100.6" stroke="#d97706" stroke-width="2"/>
+<line x1="140.0" y1="35.0" x2="195.8" y2="206.9" stroke="#d97706" stroke-width="2"/>
+<line x1="140.0" y1="35.0" x2="84.2" y2="206.9" stroke="#d97706" stroke-width="2"/>
+<line x1="140.0" y1="35.0" x2="49.6" y2="100.6" stroke="#d97706" stroke-width="2"/>
+<line x1="230.4" y1="100.6" x2="195.8" y2="206.9" stroke="#d97706" stroke-width="2"/>
+<line x1="230.4" y1="100.6" x2="84.2" y2="206.9" stroke="#d97706" stroke-width="2"/>
+<line x1="230.4" y1="100.6" x2="49.6" y2="100.6" stroke="#d97706" stroke-width="2"/>
+<line x1="195.8" y1="206.9" x2="84.2" y2="206.9" stroke="#d97706" stroke-width="2"/>
+<line x1="195.8" y1="206.9" x2="49.6" y2="100.6" stroke="#d97706" stroke-width="2"/>
+<line x1="84.2" y1="206.9" x2="49.6" y2="100.6" stroke="#d97706" stroke-width="2"/>
+<circle cx="140.0" cy="35.0" r="10" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="230.4" cy="100.6" r="10" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="195.8" cy="206.9" r="10" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="84.2" cy="206.9" r="10" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="49.6" cy="100.6" r="10" fill="#2563eb" stroke="#ffffff"/>
+<text x="140.0" y="263.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">every pair: 10</text>
+<line x1="400.0" y1="35.0" x2="400.0" y2="130.0" stroke="#059669" stroke-width="2"/>
+<line x1="490.4" y1="100.6" x2="400.0" y2="130.0" stroke="#059669" stroke-width="2"/>
+<line x1="455.8" y1="206.9" x2="400.0" y2="130.0" stroke="#059669" stroke-width="2"/>
+<line x1="344.2" y1="206.9" x2="400.0" y2="130.0" stroke="#059669" stroke-width="2"/>
+<line x1="309.6" y1="100.6" x2="400.0" y2="130.0" stroke="#059669" stroke-width="2"/>
+<rect x="387.0" y="117.0" width="26.0" height="26.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<circle cx="400.0" cy="35.0" r="10" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="490.4" cy="100.6" r="10" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="455.8" cy="206.9" r="10" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="344.2" cy="206.9" r="10" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="309.6" cy="100.6" r="10" fill="#2563eb" stroke="#ffffff"/>
+<text x="400.0" y="263.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">shared standard: 5</text>
+</svg>

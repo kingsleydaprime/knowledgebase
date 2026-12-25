@@ -38,9 +38,9 @@ Read in order. Notes 01–06 set the frame, 04–05 are about design, and 06–0
 10. [[systems-engineering/10-mbse-and-modelling|MBSE and Modelling]]: describing a system as a model instead of documents, the SysML language, and "digital twins".
 11. [[systems-engineering/11-risk-and-failure-analysis|Risk and Failure Analysis]]: tables of how each part can fail, fault trees, failures that hit several parts at once, and how warning signs become normal until disaster.
 12. [[systems-engineering/12-case-study-of-an-operational-system|Case Study of an Operational System]]: coming soon — one real system followed through its whole life with the subject's tools.
-13. [[systems-engineering/13-software-systems-engineering|Software Systems Engineering]]: coming soon — systems engineering for systems that are mostly software.
-14. [[systems-engineering/14-specialty-engineering|Specialty Engineering]]: coming soon — reliability, safety, human factors and the other specialities a system needs.
-15. [[systems-engineering/15-systems-of-systems-and-agile-systems-engineering|Systems of Systems and Agile Systems Engineering]]: coming soon — systems of systems, enterprise systems and agile systems engineering.
+13. [[systems-engineering/13-software-systems-engineering|Software Systems Engineering]]: how software differs from metal and wires, sharing out a time limit, why nobody can test everything, and keeping versions together.
+14. [[systems-engineering/14-specialty-engineering|Specialty Engineering]]: the experts who each look after one quality of the whole system, such as reliability, safety, security and human factors.
+15. [[systems-engineering/15-systems-of-systems-and-agile-systems-engineering|Systems of Systems and Agile Systems Engineering]]: whole systems with different owners working together, what an enterprise is, and building in short cycles.
 
 ## Key ideas to remember
 

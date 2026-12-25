@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 260" width="660" height="260" role="img">
+<title>Hardware wears out, software is changed</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="40.0" y1="215.0" x2="300.0" y2="215.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="40.0" y1="215.0" x2="40.0" y2="45.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="170.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Hardware</text>
+<text x="170.0" y="240.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">time</text>
+<text x="46.0" y="58.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">failures</text>
+<line x1="370.0" y1="215.0" x2="630.0" y2="215.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="370.0" y1="215.0" x2="370.0" y2="45.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="500.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Software</text>
+<text x="500.0" y="240.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">time</text>
+<text x="376.0" y="58.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">failures</text>
+<path d="M 40.0 81.0 L 42.5 95.4 L 45.1 107.8 L 47.6 118.7 L 50.2 128.1 L 52.8 136.4 L 55.3 143.5 L 57.9 149.7 L 60.4 155.1 L 63.0 159.8 L 65.5 163.8 L 68.0 167.4 L 70.6 170.5 L 73.2 173.1 L 75.7 175.5 L 78.2 177.5 L 80.8 179.2 L 83.3 180.8 L 85.9 182.1 L 88.5 183.2 L 91.0 184.2 L 93.5 185.1 L 96.1 185.8 L 98.7 186.5 L 101.2 187.1 L 103.8 187.5 L 106.3 188.0 L 108.8 188.3 L 111.4 188.6 L 114.0 188.9 L 116.5 189.1 L 119.0 189.3 L 121.6 189.5 L 124.2 189.6 L 126.7 189.7 L 129.2 189.8 L 131.8 189.9 L 134.3 190.0 L 136.9 190.0 L 139.4 190.0 L 142.0 190.1 L 144.6 190.1 L 147.1 190.1 L 149.7 190.0 L 152.2 190.0 L 154.8 190.0 L 157.3 189.9 L 159.8 189.8 L 162.4 189.8 L 164.9 189.7 L 167.5 189.6 L 170.1 189.5 L 172.6 189.4 L 175.2 189.2 L 177.7 189.1 L 180.2 188.9 L 182.8 188.7 L 185.3 188.5 L 187.9 188.3 L 190.4 188.0 L 193.0 187.8 L 195.6 187.5 L 198.1 187.1 L 200.7 186.8 L 203.2 186.4 L 205.8 185.9 L 208.3 185.5 L 210.8 184.9 L 213.4 184.4 L 215.9 183.7 L 218.5 183.1 L 221.1 182.3 L 223.6 181.5 L 226.2 180.6 L 228.7 179.6 L 231.2 178.6 L 233.8 177.4 L 236.3 176.1 L 238.9 174.7 L 241.4 173.2 L 244.0 171.5 L 246.6 169.7 L 249.1 167.6 L 251.7 165.4 L 254.2 163.0 L 256.8 160.4 L 259.3 157.5 L 261.9 154.4 L 264.4 150.9 L 266.9 147.2 L 269.5 143.0 L 272.1 138.5 L 274.6 133.6 L 277.1 128.2 L 279.7 122.2 L 282.2 115.8 L 284.8 108.7 L 287.4 100.9 L 289.9 92.4 L 292.4 83.2 L 295.0 73.0" stroke="#2563eb" stroke-width="3" fill="none"/>
+<text x="282.0" y="105.0" font-size="13" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">wears out</text>
+<line x1="434.0" y1="108.0" x2="434.0" y2="135.0" stroke="#dc2626" stroke-width="2"/>
+<path d="M 434.0 135.0 L 438.5 125.0 L 429.5 125.0 Z" fill="#dc2626"/>
+<line x1="498.0" y1="108.0" x2="498.0" y2="135.0" stroke="#dc2626" stroke-width="2"/>
+<path d="M 498.0 135.0 L 502.5 125.0 L 493.5 125.0 Z" fill="#dc2626"/>
+<line x1="562.0" y1="108.0" x2="562.0" y2="135.0" stroke="#dc2626" stroke-width="2"/>
+<path d="M 562.0 135.0 L 566.5 125.0 L 557.5 125.0 Z" fill="#dc2626"/>
+<path d="M 370.0 80.0 L 373.2 95.0 L 376.4 108.1 L 379.6 119.4 L 382.8 129.2 L 386.0 137.7 L 389.2 145.0 L 392.4 151.4 L 395.6 157.0 L 398.8 161.8 L 402.0 165.9 L 405.2 169.5 L 408.4 172.6 L 411.6 175.4 L 414.8 177.7 L 418.0 179.7 L 421.2 181.5 L 424.4 183.0 L 427.6 184.4 L 430.8 185.5 L 434.0 140.0 L 437.2 147.1 L 440.4 153.2 L 443.6 158.5 L 446.8 163.1 L 450.0 167.1 L 453.2 170.5 L 456.4 173.5 L 459.6 176.1 L 462.8 178.3 L 466.0 180.3 L 469.2 182.0 L 472.4 183.5 L 475.6 184.7 L 478.8 185.8 L 482.0 186.8 L 485.2 187.6 L 488.4 188.3 L 491.6 188.9 L 494.8 189.5 L 498.0 140.0 L 501.2 147.1 L 504.4 153.2 L 507.6 158.5 L 510.8 163.1 L 514.0 167.1 L 517.2 170.5 L 520.4 173.5 L 523.6 176.1 L 526.8 178.3 L 530.0 180.3 L 533.2 182.0 L 536.4 183.5 L 539.6 184.7 L 542.8 185.8 L 546.0 186.8 L 549.2 187.6 L 552.4 188.3 L 555.6 188.9 L 558.8 189.5 L 562.0 140.0 L 565.2 147.1 L 568.4 153.2 L 571.6 158.5 L 574.8 163.1 L 578.0 167.1 L 581.2 170.5 L 584.4 173.5 L 587.6 176.1 L 590.8 178.3 L 594.0 180.3 L 597.2 182.0 L 600.4 183.5 L 603.6 184.7 L 606.8 185.8 L 610.0 186.8 L 613.2 187.6 L 616.4 188.3 L 619.6 188.9 L 622.8 189.5" stroke="#d97706" stroke-width="3" fill="none"/>
+<text x="498.0" y="98.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">each change</text>
+</svg>

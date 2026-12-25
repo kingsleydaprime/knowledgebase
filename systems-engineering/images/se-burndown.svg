@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 300" width="580" height="300" role="img">
+<title>Points left after each cycle</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="180.0" x2="490.0" y2="180.0" stroke="#e5e7eb" stroke-width="1.5"/>
+<text x="50.0" y="185.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="60.0" y1="110.0" x2="490.0" y2="110.0" stroke="#e5e7eb" stroke-width="1.5"/>
+<text x="50.0" y="115.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<line x1="60.0" y1="40.0" x2="490.0" y2="40.0" stroke="#e5e7eb" stroke-width="1.5"/>
+<text x="50.0" y="45.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">60</text>
+<text x="60.0" y="268.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="120.0" y="268.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<text x="180.0" y="268.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<text x="240.0" y="268.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<text x="300.0" y="268.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<text x="360.0" y="268.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<text x="420.0" y="268.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<text x="480.0" y="268.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<line x1="60.0" y1="250.0" x2="490.0" y2="250.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="60.0" y1="250.0" x2="60.0" y2="25.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="270.0" y="290.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">cycles finished</text>
+<text x="66.0" y="22.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">points left</text>
+<path d="M 60 40.0 L 120 82.0 L 180 124.0 L 240 166.0 L 300 208.0 L 360 250.0" stroke="#2563eb" stroke-width="3" fill="none"/>
+<circle cx="60.0" cy="40.0" r="4.5" fill="#2563eb" stroke="none"/>
+<circle cx="120.0" cy="82.0" r="4.5" fill="#2563eb" stroke="none"/>
+<circle cx="180.0" cy="124.0" r="4.5" fill="#2563eb" stroke="none"/>
+<circle cx="240.0" cy="166.0" r="4.5" fill="#2563eb" stroke="none"/>
+<circle cx="300.0" cy="208.0" r="4.5" fill="#2563eb" stroke="none"/>
+<circle cx="360.0" cy="250.0" r="4.5" fill="#2563eb" stroke="none"/>
+<text x="192.0" y="204.5" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">plan: 12 each</text>
+<path d="M 60 40.0 L 120 71.5 L 180 103.0 L 240 134.5 L 300 166.0 L 360 197.5 L 420 229.0 L 480 250.0" stroke="#dc2626" stroke-width="3" fill="none"/>
+<circle cx="60.0" cy="40.0" r="4.5" fill="#dc2626" stroke="none"/>
+<circle cx="120.0" cy="71.5" r="4.5" fill="#dc2626" stroke="none"/>
+<circle cx="180.0" cy="103.0" r="4.5" fill="#dc2626" stroke="none"/>
+<circle cx="240.0" cy="134.5" r="4.5" fill="#dc2626" stroke="none"/>
+<circle cx="300.0" cy="166.0" r="4.5" fill="#dc2626" stroke="none"/>
+<circle cx="360.0" cy="197.5" r="4.5" fill="#dc2626" stroke="none"/>
+<circle cx="420.0" cy="229.0" r="4.5" fill="#dc2626" stroke="none"/>
+<circle cx="480.0" cy="250.0" r="4.5" fill="#dc2626" stroke="none"/>
+<text x="330.0" y="148.5" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">real: 9 each</text>
+</svg>

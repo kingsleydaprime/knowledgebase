@@ -30,6 +30,7 @@ og.MANUAL = set()
 # whole papers and mock exams listed on a course page: code -> [(label, page)]
 _M112 = "unilag-ccmas-systems-engineering/100l/lag-get-112-mock-exam-"
 _M102 = "unilag-ccmas-systems-engineering/100l/mth-102-mock-exam-"
+_M152 = "unilag-ccmas-systems-engineering/100l/lag-ssg-152-mock-exam-"
 PAPERS = {
   "LAG-GET 112": [("Mock Exam 1: a leaking bottle, seeds, rice bags and a shop in Excel", _M112 + "1"),
                   ("Mock Exam 2: plate numbers, a medical test, a game of dice and PCA from the data", _M112 + "2"),
@@ -37,6 +38,9 @@ PAPERS = {
   "MTH 102": [("Mock Exam 1: the biggest box, a cubic, and an area and a volume", _M102 + "1"),
               ("Mock Exam 2: broken curves, a fence, a W-shaped curve and a car's distance", _M102 + "2"),
               ("Mock Exam 3: the cheapest tin, a sliding ladder and a slant asymptote", _M102 + "3")],
+  "LAG-SSG 152": [("Mock Exam 1: the vaccine fridge, three batteries and a drawing of the V-model", _M152 + "1"),
+                  ("Mock Exam 2: a tank that fills itself, rain at the market and how the lights go out", _M152 + "2"),
+                  ("Mock Exam 3: the ambulance, the cheap generator and the gate that opens by itself", _M152 + "3")],
 }
 
 ROOT = og.ROOT

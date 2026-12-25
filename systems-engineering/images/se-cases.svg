@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" role="img">
+<title>Every question doubles the cases</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="280.0" y1="40.0" x2="152.0" y2="115.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="202.0" y="68.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">yes</text>
+<line x1="280.0" y1="40.0" x2="408.0" y2="115.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="358.0" y="68.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">no</text>
+<circle cx="280.0" cy="40.0" r="9" fill="#2563eb" stroke="none"/>
+<text x="8.0" y="45.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<line x1="152.0" y1="115.0" x2="88.0" y2="190.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="152.0" y1="115.0" x2="216.0" y2="190.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="408.0" y1="115.0" x2="344.0" y2="190.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="408.0" y1="115.0" x2="472.0" y2="190.0" stroke="#6b7280" stroke-width="1.5"/>
+<circle cx="152.0" cy="115.0" r="9" fill="#2563eb" stroke="none"/>
+<circle cx="408.0" cy="115.0" r="9" fill="#2563eb" stroke="none"/>
+<text x="8.0" y="120.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<line x1="88.0" y1="190.0" x2="56.0" y2="265.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="88.0" y1="190.0" x2="120.0" y2="265.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="216.0" y1="190.0" x2="184.0" y2="265.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="216.0" y1="190.0" x2="248.0" y2="265.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="344.0" y1="190.0" x2="312.0" y2="265.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="344.0" y1="190.0" x2="376.0" y2="265.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="472.0" y1="190.0" x2="440.0" y2="265.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="472.0" y1="190.0" x2="504.0" y2="265.0" stroke="#6b7280" stroke-width="1.5"/>
+<circle cx="88.0" cy="190.0" r="9" fill="#2563eb" stroke="none"/>
+<circle cx="216.0" cy="190.0" r="9" fill="#2563eb" stroke="none"/>
+<circle cx="344.0" cy="190.0" r="9" fill="#2563eb" stroke="none"/>
+<circle cx="472.0" cy="190.0" r="9" fill="#2563eb" stroke="none"/>
+<text x="8.0" y="195.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<circle cx="56.0" cy="265.0" r="9" fill="#059669" stroke="none"/>
+<circle cx="120.0" cy="265.0" r="9" fill="#059669" stroke="none"/>
+<circle cx="184.0" cy="265.0" r="9" fill="#059669" stroke="none"/>
+<circle cx="248.0" cy="265.0" r="9" fill="#059669" stroke="none"/>
+<circle cx="312.0" cy="265.0" r="9" fill="#059669" stroke="none"/>
+<circle cx="376.0" cy="265.0" r="9" fill="#059669" stroke="none"/>
+<circle cx="440.0" cy="265.0" r="9" fill="#059669" stroke="none"/>
+<circle cx="504.0" cy="265.0" r="9" fill="#059669" stroke="none"/>
+<text x="8.0" y="270.0" font-size="16" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">8</text>
+</svg>

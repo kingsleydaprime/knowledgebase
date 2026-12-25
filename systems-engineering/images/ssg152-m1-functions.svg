@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 270" width="680" height="270" role="img">
+<title>What a vaccine fridge does</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="340.0" y1="62.0" x2="340.0" y2="89.0" stroke="#6b7280" stroke-width="2"/>
+<line x1="90.0" y1="89.0" x2="591.0" y2="89.0" stroke="#6b7280" stroke-width="2"/>
+<line x1="90.0" y1="89.0" x2="90.0" y2="115.0" stroke="#6b7280" stroke-width="2"/>
+<line x1="257.0" y1="89.0" x2="257.0" y2="115.0" stroke="#6b7280" stroke-width="2"/>
+<line x1="424.0" y1="89.0" x2="424.0" y2="115.0" stroke="#6b7280" stroke-width="2"/>
+<line x1="591.0" y1="89.0" x2="591.0" y2="115.0" stroke="#6b7280" stroke-width="2"/>
+<rect x="235.0" y="15.0" width="210.0" height="47.0" fill="#d1fae5" stroke="#059669" stroke-width="2" fill-opacity="1"/>
+<text x="340.0" y="43.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Keep vaccines cold</text>
+<line x1="90.0" y1="162.0" x2="90.0" y2="205.0" stroke="#6b7280" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="15.0" y="115.0" width="150.0" height="47.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2" fill-opacity="1"/>
+<text x="90.0" y="143.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Collect energy</text>
+<rect x="30.0" y="205.0" width="120.0" height="42.0" fill="#ffedd5" stroke="#d97706" stroke-width="2" fill-opacity="1"/>
+<text x="90.0" y="231.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">solar panel</text>
+<line x1="257.0" y1="162.0" x2="257.0" y2="205.0" stroke="#6b7280" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="182.0" y="115.0" width="150.0" height="47.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2" fill-opacity="1"/>
+<text x="257.0" y="143.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Store energy</text>
+<rect x="197.0" y="205.0" width="120.0" height="42.0" fill="#ffedd5" stroke="#d97706" stroke-width="2" fill-opacity="1"/>
+<text x="257.0" y="231.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">battery</text>
+<line x1="424.0" y1="162.0" x2="424.0" y2="205.0" stroke="#6b7280" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="349.0" y="115.0" width="150.0" height="47.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2" fill-opacity="1"/>
+<text x="424.0" y="143.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Take heat out</text>
+<rect x="364.0" y="205.0" width="120.0" height="42.0" fill="#ffedd5" stroke="#d97706" stroke-width="2" fill-opacity="1"/>
+<text x="424.0" y="231.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">cooler</text>
+<line x1="591.0" y1="162.0" x2="591.0" y2="205.0" stroke="#6b7280" stroke-width="2" stroke-dasharray="5 4"/>
+<rect x="516.0" y="115.0" width="150.0" height="47.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2" fill-opacity="1"/>
+<text x="591.0" y="143.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Warn the nurse</text>
+<rect x="531.0" y="205.0" width="120.0" height="42.0" fill="#ffedd5" stroke="#d97706" stroke-width="2" fill-opacity="1"/>
+<text x="591.0" y="231.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">alarm</text>
+</svg>

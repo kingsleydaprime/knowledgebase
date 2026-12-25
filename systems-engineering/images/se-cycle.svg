@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 300" width="560" height="300" role="img">
+<title>One agile cycle</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="200.0" y="15.0" width="160.0" height="60.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2" fill-opacity="1"/>
+<text x="280.0" y="41.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Choose</text>
+<text x="280.0" y="59.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">from the backlog</text>
+<rect x="390.0" y="120.0" width="160.0" height="60.0" fill="#ffedd5" stroke="#d97706" stroke-width="2" fill-opacity="1"/>
+<text x="470.0" y="146.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Build</text>
+<text x="470.0" y="164.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">and test it</text>
+<rect x="200.0" y="225.0" width="160.0" height="60.0" fill="#d1fae5" stroke="#059669" stroke-width="2" fill-opacity="1"/>
+<text x="280.0" y="251.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Show</text>
+<text x="280.0" y="269.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">to real users</text>
+<rect x="10.0" y="120.0" width="160.0" height="60.0" fill="#fee2e2" stroke="#dc2626" stroke-width="2" fill-opacity="1"/>
+<text x="90.0" y="146.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Learn</text>
+<text x="90.0" y="164.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">change the list</text>
+<line x1="362.0" y1="50.0" x2="460.0" y2="116.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 460.0 116.0 L 454.2 106.7 L 449.2 114.1 Z" fill="#1f2933"/>
+<line x1="460.0" y1="184.0" x2="364.0" y2="250.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 364.0 250.0 L 374.8 248.0 L 369.7 240.6 Z" fill="#1f2933"/>
+<line x1="198.0" y1="250.0" x2="95.0" y2="184.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 95.0 184.0 L 101.0 193.2 L 105.9 185.6 Z" fill="#1f2933"/>
+<line x1="95.0" y1="116.0" x2="196.0" y2="50.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 196.0 50.0 L 185.1 51.7 L 190.0 59.2 Z" fill="#1f2933"/>
+<text x="280.0" y="145.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">one cycle:</text>
+<text x="280.0" y="165.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2 weeks</text>
+</svg>

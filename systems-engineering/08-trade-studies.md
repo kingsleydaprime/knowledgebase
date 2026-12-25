@@ -41,7 +41,7 @@ B wins. **Now be suspicious of it**, because this table has four well-known ways
 ## How the matrix lies
 <!-- bite: ad8ade37-84fd-4d8a-a83c-4386fd513b5d -->
 
-**1. The weights carry the answer.** Nudge cost from 0.25 to 0.30 and take it from energy density, and A wins. Whoever sets the weights has effectively made the decision, and weights are usually chosen with far less rigour than scores.
+**1. The weights carry the answer.** Move 0.07 from cost to energy density (0.37 and 0.18), and A wins, 7.29 to 7.24. Whoever sets the weights has effectively made the decision, and weights are usually chosen with far less rigour than scores.
 
 *Defence: sensitivity analysis.* Vary each weight ±20% and see if the ranking holds. **If the winner changes under small perturbations, your study says the options are equivalent — not that B is best.** That's a real and useful finding, and it means you should decide on something the matrix isn't capturing.
 
@@ -64,7 +64,7 @@ The thing that separates a real trade study from a decorated opinion:
 
 - **Vary the weights** — does the ranking survive?
 - **Vary uncertain scores** — score C's supply risk 3 or 6; does it matter?
-- **Find the break-even** — *"A wins if energy density is worth more than 34% of the decision."* That's a far more useful output than a total, because it's a statement a stakeholder can actually rule on
+- **Find the break-even** — *"A wins if energy density is worth more than 36% of the decision."* That's a far more useful output than a total, because it's a statement a stakeholder can actually rule on
 
 **Report the break-even, not just the winner.** It converts an engineering result into a decision someone can own.
 

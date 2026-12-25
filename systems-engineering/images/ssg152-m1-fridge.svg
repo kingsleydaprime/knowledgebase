@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 190" width="700" height="190" role="img">
+<title>The fridge with two batteries</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="15.0" y1="95.0" x2="235.0" y2="95.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="420.0" y1="95.0" x2="600.0" y2="95.0" stroke="#1f2933" stroke-width="2.5"/>
+<rect x="50.0" y="65.0" width="130.0" height="60.0" fill="#ffedd5" stroke="#d97706" stroke-width="2" fill-opacity="1"/>
+<text x="115.0" y="91.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Solar panel</text>
+<text x="115.0" y="109.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.96</text>
+<line x1="235.0" y1="53.0" x2="235.0" y2="137.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="420.0" y1="53.0" x2="420.0" y2="137.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="235.0" y1="53.0" x2="420.0" y2="53.0" stroke="#1f2933" stroke-width="2.5"/>
+<rect x="270.0" y="28.0" width="115.0" height="50.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2" fill-opacity="1"/>
+<text x="327.5" y="49.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Battery</text>
+<text x="327.5" y="67.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.90</text>
+<line x1="235.0" y1="137.0" x2="420.0" y2="137.0" stroke="#1f2933" stroke-width="2.5"/>
+<rect x="270.0" y="112.0" width="115.0" height="50.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2" fill-opacity="1"/>
+<text x="327.5" y="133.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Battery</text>
+<text x="327.5" y="151.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.90</text>
+<rect x="455.0" y="65.0" width="115.0" height="60.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2" fill-opacity="1"/>
+<text x="512.5" y="91.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Cooler</text>
+<text x="512.5" y="109.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.95</text>
+<text x="610.0" y="101.0" font-size="18" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">= 0.903</text>
+</svg>
