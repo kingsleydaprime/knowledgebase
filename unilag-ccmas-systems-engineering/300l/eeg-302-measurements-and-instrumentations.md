@@ -70,10 +70,16 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/09-strain-measures#The requirement|The requirement]]
    - [[continuum-mechanics/09-strain-measures#The Cauchy–Green tensors|The Cauchy–Green tensors]]
    - [[continuum-mechanics/09-strain-measures#Green–Lagrange strain|Green–Lagrange strain]]
+   - [[continuum-mechanics/09-strain-measures#What Green–Lagrange strain is good for|What Green–Lagrange strain is good for]]
    - [[continuum-mechanics/09-strain-measures#Infinitesimal strain|Infinitesimal strain]]
+   - [[continuum-mechanics/09-strain-measures#The engineering shear strain trap|The engineering shear strain trap]]
+   - [[continuum-mechanics/09-strain-measures#Where infinitesimal strain breaks|Where infinitesimal strain breaks]]
+   - [[continuum-mechanics/09-strain-measures#Worked example: strain from a displacement field|Worked example: strain from a displacement field]]
    - [[continuum-mechanics/09-strain-measures#The other measures|The other measures]]
+   - [[continuum-mechanics/09-strain-measures#Why plasticity uses true strain|Why plasticity uses true strain]]
    - [[continuum-mechanics/09-strain-measures#Reading a strain state|Reading a strain state]]
    - [[continuum-mechanics/09-strain-measures#Measuring it|Measuring it]]
+   - [[continuum-mechanics/09-strain-measures#Stress is worked out from strain|Stress is worked out from strain]]
 12. **[[electrical-measurement-and-instrumentation/15-capacitive-and-inductive-transducers-and-the-lvdt|Capacitive and inductive transducers; the LVDT]]**
 13. **[[mechatronics/09-measuring-temperature|Temperature transducers: thermocouples, thermistors and RTDs]]**
    - [[mechatronics/09-measuring-temperature#What measuring temperature is|What measuring temperature is]]

@@ -34,42 +34,60 @@ Read the topics in order. Under each topic is every part you read, in the order 
 2. **[[continuum-mechanics/08-kinematics-of-deformation|Kinematics: describing motion and deformation]]**
    - [[continuum-mechanics/08-kinematics-of-deformation#What kinematics of deformation is|What kinematics of deformation is]]
    - [[continuum-mechanics/08-kinematics-of-deformation#The two configurations|The two configurations]]
+   - [[continuum-mechanics/08-kinematics-of-deformation#Labels, the motion and the displacement|Labels, the motion and the displacement]]
    - [[continuum-mechanics/08-kinematics-of-deformation#Lagrangian vs Eulerian|Lagrangian vs Eulerian]]
    - [[continuum-mechanics/08-kinematics-of-deformation#The material derivative|The material derivative]]
+   - [[continuum-mechanics/08-kinematics-of-deformation#Acceleration, and steady flow that still accelerates|Acceleration, and steady flow that still accelerates]]
+   - [[continuum-mechanics/08-kinematics-of-deformation#Worked example: following a particle through a temperature field|Worked example: following a particle through a temperature field]]
    - [[continuum-mechanics/08-kinematics-of-deformation#The deformation gradient|The deformation gradient]]
+   - [[continuum-mechanics/08-kinematics-of-deformation#Indices, displacement form and the Jacobian|Indices, displacement form and the Jacobian]]
    - [[continuum-mechanics/08-kinematics-of-deformation#Polar decomposition|Polar decomposition]]
+   - [[continuum-mechanics/08-kinematics-of-deformation#Why strain measures drop the rotation|Why strain measures drop the rotation]]
    - [[continuum-mechanics/08-kinematics-of-deformation#The velocity gradient|The velocity gradient]]
+   - [[continuum-mechanics/08-kinematics-of-deformation#Vorticity|Vorticity]]
    - [[continuum-mechanics/08-kinematics-of-deformation#Compatibility|Compatibility]]
    - [[continuum-mechanics/08-kinematics-of-deformation#The small-strain simplification|The small-strain simplification]]
 3. **[[continuum-mechanics/11-stress|Internal forces, surface tractions and body forces]]**
    - [[continuum-mechanics/11-stress#Traction|Traction]]
    - [[continuum-mechanics/11-stress#Cauchy's theorem|Cauchy's theorem]]
+   - [[continuum-mechanics/11-stress#Worked example 1: the traction on a cut|Worked example 1: the traction on a cut]]
    - [[continuum-mechanics/11-stress#Reading the components|Reading the components]]
    - [[continuum-mechanics/11-stress#Symmetry|Symmetry]]
 4. **[[continuum-mechanics/11-stress|Cauchy stress]]**
    - [[continuum-mechanics/11-stress#What stress is|What stress is]]
 5. **[[continuum-mechanics/11-stress|Principal stresses and stress invariants]]**
    - [[continuum-mechanics/11-stress#Principal stresses|Principal stresses]]
+   - [[continuum-mechanics/11-stress#What principal stresses predict|What principal stresses predict]]
    - [[continuum-mechanics/11-stress#The volumetric/deviatoric split|The volumetric/deviatoric split]]
+   - [[continuum-mechanics/11-stress#Worked example 2: splitting a stress|Worked example 2: splitting a stress]]
    - [[continuum-mechanics/11-stress#Three stress tensors|Three stress tensors]]
-   - [[continuum-mechanics/11-stress#You cannot measure stress|You cannot measure stress]]
 6. **[[continuum-mechanics/11-stress|Stresses near a surface]]**
    - Taught together with Cauchy stress above: the same parts
 7. **[[continuum-mechanics/11-stress|Piola–Kirchhoff stresses]]**
-   - Taught together with Cauchy stress above: the same parts
+   - [[continuum-mechanics/11-stress#The third one: second Piola–Kirchhoff|The third one: second Piola–Kirchhoff]]
+   - [[continuum-mechanics/11-stress#You cannot measure stress|You cannot measure stress]]
 8. **[[continuum-mechanics/11-stress|Static equilibrium]]**
    - [[continuum-mechanics/11-stress#Equilibrium|Equilibrium]]
+   - [[continuum-mechanics/11-stress#Worked example 3: is this field in equilibrium?|Worked example 3: is this field in equilibrium?]]
 9. **[[continuum-mechanics/12-conservation-laws|Conservation of mass]]**
    - [[continuum-mechanics/12-conservation-laws#What a conservation law is|What a conservation law is]]
    - [[continuum-mechanics/12-conservation-laws#The pattern|The pattern]]
+   - [[continuum-mechanics/12-conservation-laws#The pattern: two tools it needs|The pattern: two tools it needs]]
    - [[continuum-mechanics/12-conservation-laws#1. Conservation of mass|1. Conservation of mass]]
+   - [[continuum-mechanics/12-conservation-laws#1. Conservation of mass: when the volume can't change|1. Conservation of mass: when the volume can't change]]
+   - [[continuum-mechanics/12-conservation-laws#Worked example 1: does this flow keep its volume?|Worked example 1: does this flow keep its volume?]]
 10. **[[continuum-mechanics/12-conservation-laws|Linear and angular momentum]]**
    - [[continuum-mechanics/12-conservation-laws#2. Balance of linear momentum|2. Balance of linear momentum]]
+   - [[continuum-mechanics/12-conservation-laws#2. Balance of linear momentum: what it turns into|2. Balance of linear momentum: what it turns into]]
+   - [[continuum-mechanics/12-conservation-laws#Worked example 2: the pressure in still water|Worked example 2: the pressure in still water]]
    - [[continuum-mechanics/12-conservation-laws#3. Balance of angular momentum|3. Balance of angular momentum]]
    - [[continuum-mechanics/12-conservation-laws#4. Conservation of energy|4. Conservation of energy]]
+   - [[continuum-mechanics/12-conservation-laws#4. Conservation of energy: when you need it|4. Conservation of energy: when you need it]]
+   - [[continuum-mechanics/12-conservation-laws#Worked example 3: oil that heats itself|Worked example 3: oil that heats itself]]
 11. **[[continuum-mechanics/12-conservation-laws|The first and second laws of thermodynamics for continua]]**
    - [[continuum-mechanics/12-conservation-laws#The second law|The second law]]
    - [[continuum-mechanics/12-conservation-laws#Counting: why the system is underdetermined|Counting: why the system is underdetermined]]
+   - [[continuum-mechanics/12-conservation-laws#Counting: the six missing equations|Counting: the six missing equations]]
    - [[continuum-mechanics/12-conservation-laws#Boundary and initial conditions|Boundary and initial conditions]]
 12. **[[continuum-mechanics/13-constitutive-models|Transforming field quantities under a change of reference frame]]**
    - [[continuum-mechanics/13-constitutive-models#What a constitutive model is|What a constitutive model is]]
