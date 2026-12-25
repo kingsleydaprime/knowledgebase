@@ -29,10 +29,14 @@ og.MANUAL = set()
 
 # whole papers and mock exams listed on a course page: code -> [(label, page)]
 _M112 = "unilag-ccmas-systems-engineering/100l/lag-get-112-mock-exam-"
+_M102 = "unilag-ccmas-systems-engineering/100l/mth-102-mock-exam-"
 PAPERS = {
   "LAG-GET 112": [("Mock Exam 1: a leaking bottle, seeds, rice bags and a shop in Excel", _M112 + "1"),
                   ("Mock Exam 2: plate numbers, a medical test, a game of dice and PCA from the data", _M112 + "2"),
                   ("Mock Exam 3: three suppliers, late buses, exam scores and probability in Excel", _M112 + "3")],
+  "MTH 102": [("Mock Exam 1: the biggest box, a cubic, and an area and a volume", _M102 + "1"),
+              ("Mock Exam 2: broken curves, a fence, a W-shaped curve and a car's distance", _M102 + "2"),
+              ("Mock Exam 3: the cheapest tin, a sliding ladder and a slant asymptote", _M102 + "3")],
 }
 
 ROOT = og.ROOT
@@ -204,10 +208,10 @@ COURSES = [
     ("Techniques of differentiation", ["mathematics/06-calculus/02-calculus-1/07-derivative-rules/01-rules"]),
     ("Maxima and minima", ["mathematics/06-calculus/02-calculus-1/08-applications/01-related-rates"]),
     ("Curve sketching", ["mathematics/06-calculus/02-calculus-1/10-curve-sketching/01-curve-sketching"]),
-    ("Integration and definite integrals", ["mathematics/06-calculus/03-calculus-2/01-integration-by-parts"]),
+    ("Integration, its methods, and definite integrals", ["mathematics/06-calculus/03-calculus-2/01-integration-by-parts", "mathematics/06-calculus/03-calculus-2/04-change-of-variables-and-special-methods", "mathematics/06-calculus/03-calculus-2/02-partial-fractions"]),
     ("Reduction formulae", ["mathematics/06-calculus/03-calculus-2/06-reduction-formulae"]),
     ("Areas and volumes", ["mathematics/06-calculus/03-calculus-2/03-applications"]),
-    ("Approximate integration: the trapezium and Simpson's rules", ["mathematics/07-applied-and-computational/01-numerical-methods/15-numerical-integration/02-quadrature-rules-1"]),
+    ("Approximate integration: the trapezium and Simpson's rules", ["mathematics/07-applied-and-computational/01-numerical-methods/15-numerical-integration/01-riemann-sums", "mathematics/07-applied-and-computational/01-numerical-methods/15-numerical-integration/02-quadrature-rules-1"]),
   ]),
   C(100, 2, "PHY 102", "General Physics II", "3", "C", topics=[
     ("Heat, temperature and temperature scales", ['physics/04-heat-and-temperature']),

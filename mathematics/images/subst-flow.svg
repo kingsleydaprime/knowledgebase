@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 130" width="740" height="130" role="img">
+<title>Swap, integrate, swap back</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="12.0" y="45.0" width="128.0" height="46.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" fill-opacity="1"/>
+<text x="76.0" y="73.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2x(x² + 1)³ dx</text>
+<line x1="142.0" y1="68.0" x2="192.0" y2="68.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 186 62 L 196 68 L 186 74" stroke="#1f2933" stroke-width="2" fill="none"/>
+<text x="169.0" y="116.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">swap in u</text>
+<rect x="200.0" y="45.0" width="128.0" height="46.0" fill="#ffedd5" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<text x="264.0" y="73.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">u³ du</text>
+<line x1="330.0" y1="68.0" x2="380.0" y2="68.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 374 62 L 384 68 L 374 74" stroke="#1f2933" stroke-width="2" fill="none"/>
+<text x="357.0" y="116.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">integrate</text>
+<rect x="388.0" y="45.0" width="128.0" height="46.0" fill="#ffedd5" stroke="#d97706" stroke-width="1.6" fill-opacity="1"/>
+<text x="452.0" y="73.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">u⁴/4</text>
+<line x1="518.0" y1="68.0" x2="568.0" y2="68.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 562 62 L 572 68 L 562 74" stroke="#1f2933" stroke-width="2" fill="none"/>
+<text x="545.0" y="116.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">swap back</text>
+<rect x="576.0" y="45.0" width="128.0" height="46.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6" fill-opacity="1"/>
+<text x="640.0" y="73.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">(x² + 1)⁴/4</text>
+</svg>

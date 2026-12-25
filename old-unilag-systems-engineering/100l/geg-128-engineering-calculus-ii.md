@@ -41,8 +41,27 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/06-calculus/03-calculus-2/03-applications#6. Probability|6. Probability]]
    - [[mathematics/06-calculus/03-calculus-2/03-applications#7. Practice — problems|7. Practice — problems]]
 5. **[[mathematics/06-calculus/03-calculus-2/04-change-of-variables-and-special-methods|Change of variables and special methods of integration]]**
+   - [[mathematics/06-calculus/03-calculus-2/04-change-of-variables-and-special-methods#What substitution is|What substitution is]]
+   - [[mathematics/06-calculus/03-calculus-2/04-change-of-variables-and-special-methods#Why dx must change too|Why dx must change too]]
+   - [[mathematics/06-calculus/03-calculus-2/04-change-of-variables-and-special-methods#The rule for changing dx|The rule for changing dx]]
+   - [[mathematics/06-calculus/03-calculus-2/04-change-of-variables-and-special-methods#Why it works|Why it works]]
+   - [[mathematics/06-calculus/03-calculus-2/04-change-of-variables-and-special-methods#The steps|The steps]]
+   - [[mathematics/06-calculus/03-calculus-2/04-change-of-variables-and-special-methods#Worked example 1: a power of a bracket|Worked examples]] (6)
+   - [[mathematics/06-calculus/03-calculus-2/04-change-of-variables-and-special-methods#Special swap 1: the square root of a² − x²|Special swap 1: the square root of a² − x²]]
+   - [[mathematics/06-calculus/03-calculus-2/04-change-of-variables-and-special-methods#The three changes for √(a² − x²)|The three changes for √(a² − x²)]]
+   - [[mathematics/06-calculus/03-calculus-2/04-change-of-variables-and-special-methods#Worked example 7: a quarter of a circle|Worked example 7: a quarter of a circle]]
+   - [[mathematics/06-calculus/03-calculus-2/04-change-of-variables-and-special-methods#Special swap 2: a² + x² at the bottom|Special swap 2: a² + x² at the bottom]]
+   - [[mathematics/06-calculus/03-calculus-2/04-change-of-variables-and-special-methods#Special swap 3: the half-angle|Special swap 3: the half-angle]]
+   - [[mathematics/06-calculus/03-calculus-2/04-change-of-variables-and-special-methods#Which method should you try?|Which method should you try?]]
 6. **[[mathematics/06-calculus/03-calculus-2/05-improper-integrals|Improper integrals]]**
 7. **[[mathematics/06-calculus/03-calculus-2/06-reduction-formulae|Reduction formulae]]**
+   - [[mathematics/06-calculus/03-calculus-2/06-reduction-formulae#What a reduction formula is|What a reduction formula is]]
+   - [[mathematics/06-calculus/03-calculus-2/06-reduction-formulae#The name we give the integral|The name we give the integral]]
+   - [[mathematics/06-calculus/03-calculus-2/06-reduction-formulae#How to build one|How to build one]]
+   - [[mathematics/06-calculus/03-calculus-2/06-reduction-formulae#Worked example 1: build one for xⁿeˣ|Worked examples]] (5)
+   - [[mathematics/06-calculus/03-calculus-2/06-reduction-formulae#The famous case: from 0 to π/2|The famous case: from 0 to π/2]]
+   - [[mathematics/06-calculus/03-calculus-2/06-reduction-formulae#Where the even and odd powers land|Where the even and odd powers land]]
+   - [[mathematics/06-calculus/03-calculus-2/06-reduction-formulae#Worked example 5: an odd power|Worked examples]] (3)
 8. **[[mathematics/06-calculus/03-calculus-2/07-mean-value-theorems-for-integrals|Mean value theorems for integrals]]**
 9. **[[mathematics/07-applied-and-computational/01-numerical-methods/15-numerical-integration/02-quadrature-rules-1|Numerical techniques for definite integrals]]**
    - [[mathematics/07-applied-and-computational/01-numerical-methods/15-numerical-integration/02-quadrature-rules-1#What quadrature is|What quadrature is]]

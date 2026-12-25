@@ -80,6 +80,15 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/06-calculus/02-calculus-1/08-applications/01-related-rates#5. Practice — problems|5. Practice — problems]]
 12. **[[mathematics/06-calculus/02-calculus-1/09-mean-value-theorems/01-mean-value-theorems|The mean value theorems]]**
 13. **[[mathematics/06-calculus/02-calculus-1/10-curve-sketching/01-curve-sketching|Curve sketching]]**
+   - [[mathematics/06-calculus/02-calculus-1/10-curve-sketching/01-curve-sketching#What curve sketching is|What curve sketching is]]
+   - [[mathematics/06-calculus/02-calculus-1/10-curve-sketching/01-curve-sketching#What the first derivative tells you|What the first derivative tells you]]
+   - [[mathematics/06-calculus/02-calculus-1/10-curve-sketching/01-curve-sketching#What the second derivative tells you|What the second derivative tells you]]
+   - [[mathematics/06-calculus/02-calculus-1/10-curve-sketching/01-curve-sketching#Where the bend changes|Where the bend changes]]
+   - [[mathematics/06-calculus/02-calculus-1/10-curve-sketching/01-curve-sketching#Finding a point of inflection|Finding a point of inflection]]
+   - [[mathematics/06-calculus/02-calculus-1/10-curve-sketching/01-curve-sketching#What an asymptote is|What an asymptote is]]
+   - [[mathematics/06-calculus/02-calculus-1/10-curve-sketching/01-curve-sketching#Finding the asymptotes|Finding the asymptotes]]
+   - [[mathematics/06-calculus/02-calculus-1/10-curve-sketching/01-curve-sketching#The steps|The steps]]
+   - [[mathematics/06-calculus/02-calculus-1/10-curve-sketching/01-curve-sketching#Worked example 1: a parabola|Worked examples]] (7)
 14. **[[mathematics/06-calculus/02-calculus-1/11-lhopitals-rule/01-lhopitals-rule|L'Hôpital's rule]]**
 15. **[[mathematics/06-calculus/07-vector-calculus/01-vector-functions|Differentiating vector functions]]**
 16. **[[mathematics/06-calculus/08-real-analysis/04-taylor-and-maclaurin-series|Maclaurin and Taylor series]]**

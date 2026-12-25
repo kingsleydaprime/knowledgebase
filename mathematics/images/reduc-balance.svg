@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 190" width="600" height="190" role="img">
+<title>Moving Iₙ to the left</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="15.0" y="25.0" width="185.0" height="42.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1" fill-opacity="1"/>
+<text x="107.0" y="52.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Iₙ</text>
+<text x="222.0" y="52.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">=</text>
+<rect x="245.0" y="25.0" width="340.0" height="42.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1" fill-opacity="1"/>
+<text x="415.0" y="52.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">finished part + (n − 1)Iₙ₋₂ − (n − 1)Iₙ</text>
+<rect x="15.0" y="115.0" width="185.0" height="42.0" fill="#d1fae5" stroke="#059669" stroke-width="1" fill-opacity="1"/>
+<text x="107.0" y="142.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Iₙ + (n − 1)Iₙ = nIₙ</text>
+<text x="222.0" y="142.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">=</text>
+<rect x="245.0" y="115.0" width="340.0" height="42.0" fill="#d1fae5" stroke="#059669" stroke-width="1" fill-opacity="1"/>
+<text x="415.0" y="142.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">finished part + (n − 1)Iₙ₋₂</text>
+<text x="300.0" y="98.0" font-size="13.5" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">↓  add (n − 1)Iₙ to both sides  ↓</text>
+</svg>

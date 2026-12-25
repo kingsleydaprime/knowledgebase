@@ -82,7 +82,7 @@ Read in order; each lesson names what it needs.
 7. [[mathematics/06-calculus/02-calculus-1/07-derivative-rules/01-rules|Derivative Rules]]: the shortcuts, including the chain rule that machine learning is built on.
 8. [[mathematics/06-calculus/02-calculus-1/08-applications/01-related-rates|Applications]]: linked rates of change, and finding the biggest or smallest value.
 9. [[mathematics/06-calculus/02-calculus-1/09-mean-value-theorems/01-mean-value-theorems|The Mean Value Theorems]]: coming soon — Rolle's theorem and the mean value theorem, and what they guarantee.
-10. [[mathematics/06-calculus/02-calculus-1/10-curve-sketching/01-curve-sketching|Curve Sketching]]: coming soon — using derivatives to find turning points, concavity and asymptotes, and sketching the graph.
+10. [[mathematics/06-calculus/02-calculus-1/10-curve-sketching/01-curve-sketching|Curve Sketching]]: using derivatives to find turning points, concavity and asymptotes, and sketching the graph.
 11. [[mathematics/06-calculus/02-calculus-1/11-lhopitals-rule/01-lhopitals-rule|L'Hôpital's Rule]]: coming soon — limits of the form 0/0 and ∞/∞.
 
 **Calculus 2: integration**
@@ -90,9 +90,9 @@ Read in order; each lesson names what it needs.
 12. [[mathematics/06-calculus/03-calculus-2/01-integration-by-parts|Integration and Integration by Parts]]: adding up infinitely many tiny pieces, and how it reverses differentiation.
 13. [[mathematics/06-calculus/03-calculus-2/02-partial-fractions|Partial Fractions]]: breaking fractions apart so they can be integrated.
 14. [[mathematics/06-calculus/03-calculus-2/03-applications|Applications of Integration]]: volumes, lengths of curves, averages and probability.
-15. [[mathematics/06-calculus/03-calculus-2/04-change-of-variables-and-special-methods|Change of Variables and Special Methods]]: coming soon — integration by substitution and the special substitutions.
+15. [[mathematics/06-calculus/03-calculus-2/04-change-of-variables-and-special-methods|Change of Variables and Special Methods]]: integration by substitution and the special substitutions.
 16. [[mathematics/06-calculus/03-calculus-2/05-improper-integrals|Improper Integrals]]: coming soon — integrals over infinite ranges or past a break in the function.
-17. [[mathematics/06-calculus/03-calculus-2/06-reduction-formulae|Reduction Formulae]]: coming soon — integrals that reduce step by step to simpler ones.
+17. [[mathematics/06-calculus/03-calculus-2/06-reduction-formulae|Reduction Formulae]]: integrals that reduce step by step to simpler ones.
 18. [[mathematics/06-calculus/03-calculus-2/07-mean-value-theorems-for-integrals|Mean Value Theorems for Integrals]]: coming soon — the average value of a function and the integral mean value theorem.
 
 **Sequences and series**
