@@ -1404,3 +1404,14 @@ PAPERS.update({
              ("Mock Exam 2: what 1914 made, a mono-product country, and a custom to judge", _M103N + "2"),
              ("Mock Exam 3: weighing colonial rule, a chocolate question, and the student and the clerk", _M103N + "3")],
 })
+
+_M122P = "old-unilag-systems-engineering/100l/phs-122-mock-exam-"
+_MF112 = "old-unilag-systems-engineering/100l/fsc-112-mock-exam-"
+PAPERS.update({
+ "FSC 112": [("Mock Exam 1: the gas in a lighter, washing soda, and a cylinder of oxygen", _MF112 + "1"),
+             ("Mock Exam 2: a lamp under a beaker, the buffer in your blood, and a silver spoon", _MF112 + "2"),
+             ("Mock Exam 3: from red stone to iron, hydrogen over water, and a fertiliser factory", _MF112 + "3")],
+ "PHS 122": [("Mock Exam 1: a bat and its echo, a danfo and a pothole, and two pairs of sunglasses", _M122P + "1"),
+             ("Mock Exam 2: a microscope, a fire engine, and one block under another", _M122P + "2"),
+             ("Mock Exam 3: the resonance tube, rice on a sieve, and Grandma's glasses", _M122P + "3")],
+})

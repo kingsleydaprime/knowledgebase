@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 368 250" width="368" height="250" role="img">
+<title>Hydrogen over water</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-46.0 -3.6)">
+<rect x="60.0" y="150.0" width="260.0" height="90.0" fill="#bae6fd" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="150.0" y="40.0" width="80.0" height="160.0" fill="#ffffff" stroke="#1f2933" stroke-width="2.4" fill-opacity="1"/>
+<rect x="151.5" y="120.0" width="77.0" height="81.0" fill="#bae6fd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 400 90 L 360 90 L 360 222 L 190 222 L 190 206" stroke="#1f2933" stroke-width="4" fill="none"/>
+<circle cx="190.0" cy="190.0" r="5" fill="#ffffff" stroke="#1f2933"/>
+<circle cx="182.0" cy="168.0" r="5" fill="#ffffff" stroke="#1f2933"/>
+<circle cx="198.0" cy="148.0" r="5" fill="#ffffff" stroke="#1f2933"/>
+<circle cx="188.0" cy="130.0" r="5" fill="#ffffff" stroke="#1f2933"/>
+<text x="190.0" y="84.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H₂</text>
+<text x="190.0" y="28.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">and water vapour</text>
+<text x="90.0" y="200.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">water</text>
+</g>
+</svg>

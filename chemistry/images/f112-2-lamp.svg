@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 333 291" width="333" height="291" role="img">
+<title>A spirit lamp</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-56.0 -8.8)">
+<rect x="90.0" y="80.0" width="150.0" height="70.0" fill="#bae6fd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 84 50 L 90 56 L 90 150 L 240 150 L 240 56 L 246 50" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<line x1="70.0" y1="154.0" x2="260.0" y2="154.0" stroke="#1f2933" stroke-width="4"/>
+<line x1="80.0" y1="154.0" x2="70.0" y2="286.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="250.0" y1="154.0" x2="260.0" y2="286.0" stroke="#1f2933" stroke-width="3"/>
+<path d="M 165 222 Q 151.0 208.0 165 182.0 Q 179.0 208.0 165 222 Z" stroke="#d97706" stroke-width="2" fill="#fde047"/>
+<path d="M 130 286 L 130 252 L 158 236 L 172 236 L 200 252 L 200 286 Z" stroke="#1f2933" stroke-width="2" fill="#e9d5ff"/>
+<line x1="200.0" y1="24.0" x2="200.0" y2="128.0" stroke="#dc2626" stroke-width="4"/>
+<circle cx="200.0" cy="130.0" r="6" fill="#dc2626" stroke="none"/>
+<text x="270.0" y="100.0" font-size="15" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">200 g of water</text>
+<text x="270.0" y="270.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">ethanol</text>
+<text x="212.0" y="34.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">28.0 °C, then 53.0 °C</text>
+</g>
+</svg>
