@@ -1372,3 +1372,21 @@ PAPERS.update({
               ("Mock Exam 2: a kite, a box from a square, and a lorry caught by arithmetic", _M132 + "2"),
               ("Mock Exam 3: the cheapest tin, a curve like a W, and a stone from a cliff", _M132 + "3")],
 })
+
+_M105 = "old-unilag-systems-engineering/100l/gst-105-mock-exam-"
+_M113 = "old-unilag-systems-engineering/100l/geg-113-mock-exam-"
+PAPERS.update({
+  "GEG 113": [("Mock Exam 1: a drone on a spiral, a canopy bar, and a tall roof frame", _M113 + "1"),
+              ("Mock Exam 2: a laser on a wall, a man in a lift, and an acrobat on a rope", _M113 + "2"),
+              ("Mock Exam 3: two skew pipes, a small train, and a diving board", _M113 + "3")],
+  "GST 105": [("Mock Exam 1: a night guard who reads, a photocopy shop and nurses who never shout", _M105 + "1"),
+              ("Mock Exam 2: a bridge of ropes, a borrowed song and rice for the city", _M105 + "2"),
+              ("Mock Exam 3: a lamp seller, a bag of mangoes and noise in the street", _M105 + "3")],
+})
+
+_M115 = "old-unilag-systems-engineering/100l/fsc-115-mock-exam-"
+PAPERS.update({
+  "FSC 115": [("Mock Exam 1: a trembling drop, a bee in a room, and a grindstone", _M115 + "1"),
+              ("Mock Exam 2: a windmill, a boat across a river, and a jump onto a roundabout", _M115 + "2"),
+              ("Mock Exam 3: a disc on a nail, a stone off a cliff, and a firework", _M115 + "3")],
+})

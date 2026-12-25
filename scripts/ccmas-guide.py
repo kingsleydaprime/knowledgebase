@@ -33,9 +33,17 @@ _M112 = "unilag-ccmas-systems-engineering/100l/lag-get-112-mock-exam-"
 _M102 = "unilag-ccmas-systems-engineering/100l/mth-102-mock-exam-"
 _M152 = "unilag-ccmas-systems-engineering/100l/lag-ssg-152-mock-exam-"
 _M_G101 = "unilag-ccmas-systems-engineering/100l/get-101-mock-exam-"
+_M111 = "unilag-ccmas-systems-engineering/100l/gst-111-mock-exam-"
 _M107 = "unilag-ccmas-systems-engineering/100l/phy-107-mock-exam-"
 _M103 = "unilag-ccmas-systems-engineering/100l/lag-get-103-mock-exam-"
+_M_P101 = "unilag-ccmas-systems-engineering/100l/phy-101-mock-exam-"
 PAPERS = {
+  "PHY 101": [("Mock Exam 1: rain on a walker, a bullet in a block, and a wheel that won't fall", _M_P101 + "1"),
+              ("Mock Exam 2: a satellite, the spread of a blast, and a parachute", _M_P101 + "2"),
+              ("Mock Exam 3: a scale in a lift, a walk in a canoe, and a comet", _M_P101 + "3")],
+  "GST 111": [("Mock Exam 1: a drum maker, a borrowed logo and snakes without feathers", _M111 + "1"),
+              ("Mock Exam 2: two sisters at a well, old pilots and a missing umbrella", _M111 + "2"),
+              ("Mock Exam 3: a clock that lied, goats and eggs, and three stoves", _M111 + "3")],
   "LAG-GET 103": [("Mock Exam 1: a satellite dish, a sewing machine needle, and two balls", _M103 + "1"),
                   ("Mock Exam 2: a zip line, a whispering room, and a clock on the Moon", _M103 + "2"),
                   ("Mock Exam 3: a drone, a bang at night, and bumper cars", _M103 + "3")],
@@ -83,15 +91,15 @@ COURSES = [
     ("Word classes", ["english-writing/02-parts-of-speech"]),
     ("Word formation", ['english-writing/23-word-formation']),
     ("The sentence and its types", ["english-writing/03-the-sentence"]),
-    ("Tense", ["english-writing/06-tenses-1"]),
-    ("Concord", ["english-writing/04-concord-1"]),
+    ("Tense", ["english-writing/06-tenses-1", "english-writing/07-tenses-2"]),
+    ("Concord", ["english-writing/04-concord-1", "english-writing/05-concord-2"]),
     ("Modality", ['english-writing/24-modality']),
     ("Reading and comprehension skills", ["english-writing/16-reading-for-meaning"]),
     ("Logical and critical thinking: syllogisms, inductive and deductive argument", ['engineers-in-society/06-logic-and-arguments', 'engineers-in-society/07-syllogisms']),
     ("Ethics, copyright and infringement", ['engineers-in-society/11-ethics-copyright-and-infringement']),
     ("Pre-writing: brainstorming and outlining", ['english-writing/26-pre-writing']),
     ("Paragraphing", ["english-writing/14-paragraphs"]),
-    ("Punctuation", ["english-writing/08-full-stops-and-commas"]),
+    ("Punctuation", ["english-writing/08-full-stops-and-commas", "english-writing/09-semicolons-colons-and-dashes", "english-writing/10-apostrophes-quotation-marks-and-hyphens"]),
     ("Editing and proofreading", ["english-writing/15-cutting-and-editing"]),
     ("Writing a summary", ["english-writing/17-summaries"]),
     ("Writing letters", ["english-writing/18-emails-and-formal-letters"]),
@@ -151,7 +159,7 @@ COURSES = [
     ("Rotational motion, torque and angular momentum", ["rigid-body-dynamics/10-angular-velocity-and-angular-momentum"]),
     ("Moments of inertia", ["rigid-body-dynamics/08-moments-and-products-of-inertia"]),
     ("Gyroscopes and precession", ["rigid-body-dynamics/15-spinning-tops-and-gyrostats"]),
-    ("Gravitation, Kepler's laws, escape velocity and orbits", ["astronomy/06-gravity-and-relativity"]),
+    ("Gravitation, Kepler's laws, escape velocity and orbits", ["rigid-body-dynamics/23-gravitation-and-orbits", "astronomy/06-gravity-and-relativity"]),
   ]),
   C(100, 1, "PHY 107", "General Physics Practical I", "1", "C", topics=[
     ("The treatment of measurement errors", ["mathematics/05-probability-statistics/04-random-variables-and-distributions/11-the-theory-of-errors", "mathematics/05-probability-statistics/04-random-variables-and-distributions/12-the-theory-of-errors-2"]),
@@ -412,7 +420,7 @@ COURSES = [
     ("Equilibrium of structural systems", ["statics/04-equilibrium-of-rigid-bodies"]),
     ("Stress-strain relations and the generalised Hooke's law", ["continuum-mechanics/14-linear-elasticity"]),
     ("Composite members and stresses from loading and temperature changes", ['statics/11-composite-members-and-thermal-stresses']),
-    ("Shear force and bending moment in beams", ["statics/09-beams-and-cables"]),
+    ("Shear force and bending moment in beams", ["statics/09-beams-and-cables/01-shear-force-and-bending-moment"]),
     ("Bending stresses: beam theory", ["continuum-mechanics/15-beams-and-structures"]),
     ("Torsion of circular members", ["continuum-mechanics/15-beams-and-structures"]),
     ("Stress and strain transformation and Mohr's circle", ["continuum-mechanics/11-stress"]),

@@ -40,7 +40,7 @@ COURSES = [
   # ---------------- 100 Level, first semester ----------------
   dict(level=100, sem=1, code="GEG 113", title="Engineering Applied Mathematics I", units="3", status="Compulsory", topics=[
     ("Lines and planes in space", ["mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/01-lines-and-planes"]),
-    ("Spheres", ["mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/02-quadric-surfaces"]),
+    ("Spheres", ["mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/03-spheres"]),
     ("Representing vectors", ["mathematics/04-linear-algebra/02-vectors/01-vectors-1"]),
     ("The resultant of several vectors", ["mathematics/04-linear-algebra/02-vectors/01-vectors-1"]),
     ("The dot and cross products", ["mathematics/04-linear-algebra/02-vectors/03-vectors-3"]),
@@ -55,7 +55,7 @@ COURSES = [
     ("Centroids and centres of gravity", ["statics/06-centroids-and-centres-of-gravity"]),
     ("Moments of inertia", ["statics/07-moments-of-inertia"]),
     ("Analysis of structures and trusses", ["statics/08-trusses-and-structures"]),
-    ("Forces in beams and cables", ["statics/09-beams-and-cables"]),
+    ("Forces in beams and cables", ["statics/09-beams-and-cables/01-shear-force-and-bending-moment", "statics/09-beams-and-cables/02-cables"]),
     ("Friction", ["statics/10-friction"]),
   ]),
   dict(level=100, sem=1, code="GEG 115", title="Engineering Algebra I", units="2", status="Compulsory", topics=[
