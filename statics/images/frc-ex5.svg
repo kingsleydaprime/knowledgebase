@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 330" width="600" height="330" role="img">
+<title>Machine and wedge apart</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 80.0 150.0 L 230.0 123.6 L 230.0 50.0 L 80.0 50.0 Z" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="76.0" y1="40.0" x2="76.0" y2="170.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="76.0" y1="40.0" x2="67.0" y2="50.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="76.0" y1="54.0" x2="67.0" y2="64.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="76.0" y1="68.0" x2="67.0" y2="78.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="76.0" y1="82.0" x2="67.0" y2="92.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="76.0" y1="96.0" x2="67.0" y2="106.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="76.0" y1="110.0" x2="67.0" y2="120.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="76.0" y1="124.0" x2="67.0" y2="134.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="76.0" y1="138.0" x2="67.0" y2="148.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="76.0" y1="152.0" x2="67.0" y2="162.0" stroke="#6b7280" stroke-width="1"/>
+<text x="155.0" y="80.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">machine</text>
+<line x1="200.0" y1="24.0" x2="200.0" y2="48.0" stroke="#dc2626" stroke-width="3.2"/>
+<path d="M 195.7 37.9 L 200.0 48.0 L 204.3 37.9" stroke="#dc2626" stroke-width="3.2" fill="none"/>
+<text x="200.0" y="16.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2000 N</text>
+<line x1="195.7" y1="228.3" x2="155.0" y2="137.0" stroke="#2563eb" stroke-width="3.2"/>
+<path d="M 163.0 144.5 L 155.0 137.0 L 155.2 148.0" stroke="#2563eb" stroke-width="3.2" fill="none"/>
+<line x1="155.0" y1="137.0" x2="155.0" y2="237.0" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="5 4"/>
+<text x="209.7" y="242.3" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">R1 = 2190 N</text>
+<text x="126.0" y="214.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">24.04°</text>
+<path d="M 340.0 220.0 L 540.0 220.0 L 540.0 184.7 Z" fill="#fca5a5" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="401.3" y1="115.6" x2="440.0" y2="202.4" stroke="#2563eb" stroke-width="3.2"/>
+<path d="M 432.0 194.9 L 440.0 202.4 L 439.8 191.4" stroke="#2563eb" stroke-width="3.2" fill="none"/>
+<text x="388.0" y="96.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">R1</text>
+<line x1="602.0" y1="208.0" x2="546.0" y2="208.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 556.1 203.7 L 546.0 208.0 L 556.1 212.3" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="576.0" y="190.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">P</text>
+<line x1="420.0" y1="290.0" x2="420.0" y2="224.0" stroke="#059669" stroke-width="3"/>
+<path d="M 424.3 234.1 L 420.0 224.0 L 415.7 234.1" stroke="#059669" stroke-width="3" fill="none"/>
+<text x="420.0" y="308.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2000 N</text>
+<line x1="450.0" y1="232.0" x2="512.0" y2="232.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 501.9 236.3 L 512.0 232.0 L 501.9 227.7" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<text x="521.0" y="237.0" font-size="14" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">500 N</text>
+</svg>

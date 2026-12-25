@@ -24,14 +24,13 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/01-lines-and-planes#5. Planes|5. Planes]]
    - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/01-lines-and-planes#6. Skew lines|6. Skew lines]]
    - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/01-lines-and-planes#Worked example — runnable|Worked example — runnable]]
-2. **[[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/02-quadric-surfaces|Spheres]]**
-   - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/02-quadric-surfaces#What a quadric surface is|What a quadric surface is]]
-   - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/02-quadric-surfaces#1. Why this exists|1. Why this exists]]
-   - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/02-quadric-surfaces#2. Terminology|2. Terminology]]
-   - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/02-quadric-surfaces#3. The classification|3. The classification]]
-   - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/02-quadric-surfaces#4. Ruled surfaces|4. Ruled surfaces]]
-   - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/02-quadric-surfaces#5. The saddle, and why it matters|5. The saddle, and why it matters]]
-   - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/02-quadric-surfaces#Worked example — runnable|Worked example — runnable]]
+2. **[[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/03-spheres|Spheres]]**
+   - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/03-spheres#What a sphere is|What a sphere is]]
+   - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/03-spheres#Inside, on, or outside?|Inside, on, or outside?]]
+   - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/03-spheres#The general equation|The general equation]]
+   - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/03-spheres#Planes that touch, and planes that cut|Planes that touch, and planes that cut]]
+   - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/03-spheres#The method on one page|The method on one page]]
+   - [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/03-spheres#Worked example 1: from the centre and the radius|Worked examples]] (6)
 3. **[[mathematics/04-linear-algebra/02-vectors/01-vectors-1|Representing vectors]]**
    - [[mathematics/04-linear-algebra/02-vectors/01-vectors-1#What vectors are|What vectors are]]
    - [[mathematics/04-linear-algebra/02-vectors/01-vectors-1#The four parts of vectors|The four parts of vectors]]
@@ -77,6 +76,17 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/06-calculus/07-vector-calculus/01-vector-functions#When the length never changes|When the length never changes]]
    - [[mathematics/06-calculus/07-vector-calculus/01-vector-functions#Worked example 3: up a spiral staircase|Worked examples]] (4)
 8. **[[statics/01-forces-and-newtons-laws|Newton's laws of motion]]**
+   - [[statics/01-forces-and-newtons-laws#What a force is|What a force is]]
+   - [[statics/01-forces-and-newtons-laws#The forces you will meet|The forces you will meet]]
+   - [[statics/01-forces-and-newtons-laws#Newton's first law|Newton's first law]]
+   - [[statics/01-forces-and-newtons-laws#Moving needs no force|Moving needs no force]]
+   - [[statics/01-forces-and-newtons-laws#Newton's second law|Newton's second law]]
+   - [[statics/01-forces-and-newtons-laws#Reading F = ma|Reading F = ma]]
+   - [[statics/01-forces-and-newtons-laws#Mass and weight are different|Mass and weight are different]]
+   - [[statics/01-forces-and-newtons-laws#Newton's third law|Newton's third law]]
+   - [[statics/01-forces-and-newtons-laws#Which pair is which?|Which pair is which?]]
+   - [[statics/01-forces-and-newtons-laws#The method on one page|The method on one page]]
+   - [[statics/01-forces-and-newtons-laws#Worked example 1: at rest, and at a steady speed|Worked examples]] (5)
 9. **[[statics/02-equilibrium-of-coplanar-forces|Conditions for equilibrium of coplanar forces]]**
    - [[statics/02-equilibrium-of-coplanar-forces#What a force is|What a force is]]
    - [[statics/02-equilibrium-of-coplanar-forces#Forces on one flat sheet|Forces on one flat sheet]]
@@ -100,6 +110,12 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[statics/03-lamis-theorem-and-the-polygon-of-forces#What the polygon of forces is|What the polygon of forces is]]
    - [[statics/03-lamis-theorem-and-the-polygon-of-forces#Worked example 5: a resultant by drawing|Worked examples]] (2)
 12. **[[statics/04-equilibrium-of-rigid-bodies|Static equilibrium of particles and rigid bodies]]**
+   - [[statics/04-equilibrium-of-rigid-bodies#Particle or rigid body?|Particle or rigid body?]]
+   - [[statics/04-equilibrium-of-rigid-bodies#What a support can do|What a support can do]]
+   - [[statics/04-equilibrium-of-rigid-bodies#The free-body diagram|The free-body diagram]]
+   - [[statics/04-equilibrium-of-rigid-bodies#Can three equations do it?|Can three equations do it?]]
+   - [[statics/04-equilibrium-of-rigid-bodies#The method on one page|The method on one page]]
+   - [[statics/04-equilibrium-of-rigid-bodies#Worked example 1: a particle on a crane|Worked examples]] (6)
 13. **[[statics/05-distributed-forces|Distributed forces]]**
    - [[statics/05-distributed-forces#What a distributed force is|What a distributed force is]]
    - [[statics/05-distributed-forces#The load diagram|The load diagram]]
@@ -128,8 +144,53 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[statics/07-moments-of-inertia#When a mass is turning|When a mass is turning]]
    - [[statics/07-moments-of-inertia#Worked example 7: a rod, and two buckets|Worked example 7: a rod, and two buckets]]
 16. **[[statics/08-trusses-and-structures|Analysis of structures and trusses]]**
-17. **[[statics/09-beams-and-cables|Forces in beams and cables]]**
+   - [[statics/08-trusses-and-structures#Why triangles|Why triangles]]
+   - [[statics/08-trusses-and-structures#What a truss is|What a truss is]]
+   - [[statics/08-trusses-and-structures#Can this truss be solved?|Can this truss be solved?]]
+   - [[statics/08-trusses-and-structures#The method of joints on one page|The method of joints on one page]]
+   - [[statics/08-trusses-and-structures#Worked example 1: a roof frame|Worked examples]] (3)
+   - [[statics/08-trusses-and-structures#Bars that carry nothing|Bars that carry nothing]]
+   - [[statics/08-trusses-and-structures#The method of sections on one page|The method of sections on one page]]
+   - [[statics/08-trusses-and-structures#Worked example 4: one cut through a long bridge|Worked example 4: one cut through a long bridge]]
+   - [[statics/08-trusses-and-structures#Frames: when bars also bend|Frames: when bars also bend]]
+   - [[statics/08-trusses-and-structures#Worked example 5: a stepladder|Worked example 5: a stepladder]]
+17. **[[statics/09-beams-and-cables/01-shear-force-and-bending-moment|Forces in beams and cables]]**
+   - [[statics/09-beams-and-cables/01-shear-force-and-bending-moment#Look inside the beam|Look inside the beam]]
+   - [[statics/09-beams-and-cables/01-shear-force-and-bending-moment#What shear force and bending moment are|What shear force and bending moment are]]
+   - [[statics/09-beams-and-cables/01-shear-force-and-bending-moment#Which way is positive?|Which way is positive?]]
+   - [[statics/09-beams-and-cables/01-shear-force-and-bending-moment#How the two are related|How the two are related]]
+   - [[statics/09-beams-and-cables/01-shear-force-and-bending-moment#The method on one page|The method on one page]]
+   - [[statics/09-beams-and-cables/01-shear-force-and-bending-moment#Worked example 1: one load|Worked examples]] (5)
+   - [[statics/09-beams-and-cables/02-cables#What a cable does|What a cable does]]
+   - [[statics/09-beams-and-cables/02-cables#The one fact behind every cable|The one fact behind every cable]]
+   - [[statics/09-beams-and-cables/02-cables#Cables with point loads: the method|Cables with point loads: the method]]
+   - [[statics/09-beams-and-cables/02-cables#Worked example 1: tight or slack?|Worked examples]] (2)
+   - [[statics/09-beams-and-cables/02-cables#A cable that carries a level road|A cable that carries a level road]]
+   - [[statics/09-beams-and-cables/02-cables#The shape is a parabola|The shape is a parabola]]
+   - [[statics/09-beams-and-cables/02-cables#Worked example 3: a footbridge|Worked examples]] (2)
+   - [[statics/09-beams-and-cables/02-cables#A cable under its own weight|A cable under its own weight]]
+   - [[statics/09-beams-and-cables/02-cables#The catenary's formulas|The catenary's formulas]]
+   - [[statics/09-beams-and-cables/02-cables#Worked example 5: a hanging chain|Worked example 5: a hanging chain]]
+   - [[statics/09-beams-and-cables/02-cables#Which formula do I need?|Which formula do I need?]]
 18. **[[statics/10-friction|Friction]]**
+   - [[statics/10-friction#What friction is|What friction is]]
+   - [[statics/10-friction#It pushes back only as hard as it needs|It pushes back only as hard as it needs]]
+   - [[statics/10-friction#The laws of dry friction|The laws of dry friction]]
+   - [[statics/10-friction#The angle of friction|The angle of friction]]
+   - [[statics/10-friction#The method on one page|The method on one page]]
+   - [[statics/10-friction#Worked example 1: will the crate move?|Worked examples]] (4)
+   - [[statics/10-friction#What a wedge does|What a wedge does]]
+   - [[statics/10-friction#Worked example 5: lifting with a wedge|Worked example 5: lifting with a wedge]]
+   - [[statics/10-friction#A rope round a post|A rope round a post]]
+   - [[statics/10-friction#Worked example 6: the cow and the tree|Worked examples]] (2)
+
+## Whole papers and mock exams
+
+For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
+
+- [[old-unilag-systems-engineering/100l/geg-113-mock-exam-1|Mock Exam 1: a drone on a spiral, a canopy bar, and a tall roof frame]]
+- [[old-unilag-systems-engineering/100l/geg-113-mock-exam-2|Mock Exam 2: a laser on a wall, a man in a lift, and an acrobat on a rope]]
+- [[old-unilag-systems-engineering/100l/geg-113-mock-exam-3|Mock Exam 3: two skew pipes, a small train, and a diving board]]
 
 ## About this page
 

@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 220" width="520" height="220" role="img">
+<title>Walking</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="40.0" y1="150.0" x2="480.0" y2="150.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="50.0" y1="150.0" x2="40.0" y2="159.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="64.0" y1="150.0" x2="54.0" y2="159.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="78.0" y1="150.0" x2="68.0" y2="159.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="92.0" y1="150.0" x2="82.0" y2="159.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="106.0" y1="150.0" x2="96.0" y2="159.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="120.0" y1="150.0" x2="110.0" y2="159.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="134.0" y1="150.0" x2="124.0" y2="159.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="148.0" y1="150.0" x2="138.0" y2="159.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="162.0" y1="150.0" x2="152.0" y2="159.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="176.0" y1="150.0" x2="166.0" y2="159.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="190.0" y1="150.0" x2="180.0" y2="159.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="204.0" y1="150.0" x2="194.0" y2="159.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="218.0" y1="150.0" x2="208.0" y2="159.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="232.0" y1="150.0" x2="222.0" y2="159.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="246.0" y1="150.0" x2="236.0" y2="159.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="260.0" y1="150.0" x2="250.0" y2="159.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="274.0" y1="150.0" x2="264.0" y2="159.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="288.0" y1="150.0" x2="278.0" y2="159.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="302.0" y1="150.0" x2="292.0" y2="159.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="316.0" y1="150.0" x2="306.0" y2="159.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="330.0" y1="150.0" x2="320.0" y2="159.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="344.0" y1="150.0" x2="334.0" y2="159.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="358.0" y1="150.0" x2="348.0" y2="159.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="372.0" y1="150.0" x2="362.0" y2="159.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="386.0" y1="150.0" x2="376.0" y2="159.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="400.0" y1="150.0" x2="390.0" y2="159.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="414.0" y1="150.0" x2="404.0" y2="159.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="428.0" y1="150.0" x2="418.0" y2="159.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="442.0" y1="150.0" x2="432.0" y2="159.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="456.0" y1="150.0" x2="446.0" y2="159.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="470.0" y1="150.0" x2="460.0" y2="159.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="270.0" y1="20.0" x2="250.0" y2="80.0" stroke="#a16207" stroke-width="16"/>
+<line x1="250.0" y1="80.0" x2="215.0" y2="138.0" stroke="#a16207" stroke-width="14"/>
+<path d="M 205.0 132.0 L 250.0 140.0 L 262.0 150.0 L 205.0 150.0 Z" fill="#374151" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="205.0" y1="172.0" x2="95.0" y2="172.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 105.1 167.7 L 95.0 172.0 L 105.1 176.3" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<text x="130.0" y="198.0" font-size="13" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">foot pushes ground</text>
+<line x1="262.0" y1="138.0" x2="372.0" y2="138.0" stroke="#059669" stroke-width="2.8"/>
+<path d="M 361.9 142.3 L 372.0 138.0 L 361.9 133.7" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="370.0" y="126.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ground pushes foot</text>
+</svg>

@@ -9,7 +9,7 @@ id: 240e6e20-673c-4820-84a7-cfc78b3f1a4a
 ## Before you start
 <!-- bite: a440e4d4-3753-485e-9a59-440172797363 -->
 
-Refresh the mathematics the lessons will lean on: basic algebra, and [[mathematics/03-geometry-trigonometry/index|geometry and trigonometry]] for angles and resolving forces into parts. [[mathematics/04-linear-algebra/index|Linear algebra]] vectors may also help later, but [[statics/02-equilibrium-of-coplanar-forces|lesson 02]] stays in one flat plane, so plane geometry and trigonometry come first.
+Refresh the mathematics the lessons will lean on: basic algebra, and [[mathematics/03-geometry-trigonometry/index|geometry and trigonometry]] for angles and resolving forces into parts. [[mathematics/04-linear-algebra/index|Linear algebra]] vectors may also help later, but the early lessons stay in one flat plane, so plane geometry and trigonometry come first.
 
 By the end of this lesson you can:
 
@@ -34,16 +34,16 @@ Think of a ladder leaning against a wall with someone standing on it. The ladder
 ## What you'll learn in this subject
 <!-- bite: dabe4cdd-6255-4587-82b3-7b0f1994a92b -->
 
-- **Forces and Newton's laws** — coming soon: what a force is, and Newton's three laws of motion.
+- **Forces and Newton's laws**: what a force is, and Newton's three laws of motion.
 - **Equilibrium of coplanar forces**: the conditions for forces in one plane to balance.
 - **Lami's theorem and the polygon of forces**: three balanced forces, and finding a resultant by drawing.
-- **Equilibrium of rigid bodies** — coming soon: moments, free-body diagrams and solving for unknown forces and reactions.
+- **Equilibrium of rigid bodies**: moments, free-body diagrams and solving for unknown forces and reactions.
 - **Distributed forces**: loads spread along a length or over an area, and their resultant.
 - **Centroids and centres of gravity**: finding the balance point of shapes and bodies.
 - **Moments of inertia**: second moments of area, the parallel-axis theorem and the radius of gyration.
-- **Trusses and structures** — coming soon: the method of joints and the method of sections.
-- **Beams and cables** — coming soon: shear force and bending moment in beams, and forces in hanging cables.
-- **Friction** — coming soon: dry friction, the angle of friction, and wedges and belts.
+- **Trusses and structures**: the method of joints and the method of sections.
+- **Beams and cables**: shear force and bending moment in beams, and forces in hanging cables.
+- **Friction**: dry friction, the angle of friction, and wedges and belts.
 
 By the end of the subject, you will be able to draw the forces on a still body, use balance conditions to find unknown forces and reactions, and reason about loads spread out, balance points, truss members, beams, cables and friction.
 
@@ -89,7 +89,7 @@ Try each one before you open the answer.
 
 Done when you can summarise this subject in your own words: what statics is, one still thing it would analyse, and the order from forces to friction.
 
-A body stays still only when every push and pull on it cancels. **Next:** [[statics/02-equilibrium-of-coplanar-forces|02 — Equilibrium of Coplanar Forces]], which shows how to check that with numbers. (Lesson 01, on Newton's laws, is coming soon; lesson 02 explains what a force is before it uses one.)
+A body stays still only when every push and pull on it cancels. **Next:** [[statics/01-forces-and-newtons-laws|01 — Forces and Newton's Laws]], which says what a force is and what it does.
 
 ## Related
 <!-- bite: 3b91a134-d8b9-4696-92de-972e56a37569 -->

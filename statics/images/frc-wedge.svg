@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" width="560" height="330" role="img">
+<title>A wedge</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="30.0" y1="250.0" x2="530.0" y2="250.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="40.0" y1="250.0" x2="30.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="54.0" y1="250.0" x2="44.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="68.0" y1="250.0" x2="58.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="82.0" y1="250.0" x2="72.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="96.0" y1="250.0" x2="86.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="110.0" y1="250.0" x2="100.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="124.0" y1="250.0" x2="114.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="138.0" y1="250.0" x2="128.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="152.0" y1="250.0" x2="142.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="166.0" y1="250.0" x2="156.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="180.0" y1="250.0" x2="170.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="194.0" y1="250.0" x2="184.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="208.0" y1="250.0" x2="198.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="222.0" y1="250.0" x2="212.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="236.0" y1="250.0" x2="226.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="250.0" y1="250.0" x2="240.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="264.0" y1="250.0" x2="254.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="278.0" y1="250.0" x2="268.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="292.0" y1="250.0" x2="282.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="306.0" y1="250.0" x2="296.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="320.0" y1="250.0" x2="310.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="334.0" y1="250.0" x2="324.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="348.0" y1="250.0" x2="338.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="362.0" y1="250.0" x2="352.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="376.0" y1="250.0" x2="366.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="390.0" y1="250.0" x2="380.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="404.0" y1="250.0" x2="394.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="418.0" y1="250.0" x2="408.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="432.0" y1="250.0" x2="422.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="446.0" y1="250.0" x2="436.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="460.0" y1="250.0" x2="450.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="474.0" y1="250.0" x2="464.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="488.0" y1="250.0" x2="478.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="502.0" y1="250.0" x2="492.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="516.0" y1="250.0" x2="506.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<path d="M 150.0 250.0 L 410.0 250.0 L 410.0 185.2 Z" fill="#fca5a5" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 210.0 235.0 L 380.0 192.7 L 380.0 90.0 L 210.0 90.0 Z" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="335.0" y="130.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">load</text>
+<line x1="500.0" y1="228.0" x2="420.0" y2="228.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 430.1 223.7 L 420.0 228.0 L 430.1 232.3" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="460.0" y="214.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">P</text>
+<line x1="295.0" y1="213.8" x2="278.1" y2="145.9" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="295.0" y1="213.8" x2="254.0" y2="142.8" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 262.8 149.5 L 254.0 142.8 L 255.4 153.7" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<text x="237.0" y="139.8" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">R1</text>
+<line x1="290.0" y1="250.0" x2="290.0" y2="310.0" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="5 4"/>
+<line x1="271.8" y1="313.4" x2="290.0" y2="252.0" stroke="#059669" stroke-width="3"/>
+<path d="M 291.2 262.9 L 290.0 252.0 L 283.0 260.5" stroke="#059669" stroke-width="3" fill="none"/>
+<text x="256.0" y="318.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">R2</text>
+<text x="264.0" y="135.8" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">λ</text>
+<text x="280.0" y="300.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">λ</text>
+</svg>

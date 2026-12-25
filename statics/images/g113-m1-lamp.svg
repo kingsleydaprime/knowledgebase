@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 270" width="420" height="270" role="img">
+<title>A lamp on two ropes</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="85.0" y1="40.0" x2="323.5" y2="40.0" stroke="#1f2933" stroke-width="4"/>
+<line x1="220.0" y1="150.0" x2="110.0" y2="40.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="220.0" y1="150.0" x2="283.5" y2="40.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="220.0" y1="150.0" x2="167.0" y2="97.0" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 177.2 101.1 L 167.0 97.0 L 171.1 107.2" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<line x1="220.0" y1="150.0" x2="265.0" y2="72.1" stroke="#059669" stroke-width="2.8"/>
+<path d="M 263.6 83.0 L 265.0 72.1 L 256.2 78.7" stroke="#059669" stroke-width="2.8" fill="none"/>
+<line x1="220.0" y1="150.0" x2="220.0" y2="225.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 215.7 214.9 L 220.0 225.0 L 224.3 214.9" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="220.0" y="245.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">120 N</text>
+<circle cx="220.0" cy="150.0" r="6" fill="#1f2933" stroke="none"/>
+<text x="146.0" y="116.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">T1</text>
+<text x="278.0" y="100.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">T2</text>
+<text x="146.0" y="60.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">45°</text>
+<text x="254.0" y="60.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">60°</text>
+</svg>

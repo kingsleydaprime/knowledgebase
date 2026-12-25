@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img">
+<title>A rope round a post</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="230.0" cy="130.0" r="60" fill="#d6a94a" stroke="#1f2933" stroke-width="2"/>
+<path d="M 167 130 A 63 63 0 0 1 293 130" stroke="#1f2933" stroke-width="5" fill="none"/>
+<line x1="167.0" y1="130.0" x2="167.0" y2="190.0" stroke="#059669" stroke-width="2.8"/>
+<path d="M 162.7 179.9 L 167.0 190.0 L 171.3 179.9" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="167.0" y="210.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">T2</text>
+<line x1="293.0" y1="130.0" x2="293.0" y2="248.0" stroke="#dc2626" stroke-width="4"/>
+<path d="M 288.7 237.9 L 293.0 248.0 L 297.3 237.9" stroke="#dc2626" stroke-width="4" fill="none"/>
+<text x="293.0" y="268.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">T1</text>
+<path d="M 264.0 130.0 L 263.9 127.3 L 263.6 124.7 L 263.1 122.1 L 262.3 119.5 L 261.4 117.0 L 260.3 114.6 L 259.0 112.2 L 257.5 110.0 L 255.9 107.9 L 254.0 106.0 L 252.1 104.1 L 250.0 102.5 L 247.8 101.0 L 245.4 99.7 L 243.0 98.6 L 240.5 97.7 L 237.9 96.9 L 235.3 96.4 L 232.7 96.1 L 230.0 96.0 L 227.3 96.1 L 224.7 96.4 L 222.1 96.9 L 219.5 97.7 L 217.0 98.6 L 214.6 99.7 L 212.2 101.0 L 210.0 102.5 L 207.9 104.1 L 206.0 106.0 L 204.1 107.9 L 202.5 110.0 L 201.0 112.2 L 199.7 114.6 L 198.6 117.0 L 197.7 119.5 L 196.9 122.1 L 196.4 124.7 L 196.1 127.3 L 196.0 130.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<line x1="196.4" y1="124.7" x2="196.0" y2="130.0" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M 192.5 119.6 L 196.0 130.0 L 201.1 120.2" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<text x="230.0" y="86.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">θ</text>
+<line x1="170.0" y1="130.0" x2="290.0" y2="130.0" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5 4"/>
+</svg>

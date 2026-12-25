@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 230" width="560" height="230" role="img">
+<title>Inertia</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="60.0" y="50.0" width="330.0" height="115.0" fill="#fde047" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="20.0" y1="192.0" x2="540.0" y2="192.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="30.0" y1="192.0" x2="20.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="44.0" y1="192.0" x2="34.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="58.0" y1="192.0" x2="48.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="72.0" y1="192.0" x2="62.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="86.0" y1="192.0" x2="76.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="100.0" y1="192.0" x2="90.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="114.0" y1="192.0" x2="104.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="128.0" y1="192.0" x2="118.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="142.0" y1="192.0" x2="132.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="156.0" y1="192.0" x2="146.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="170.0" y1="192.0" x2="160.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="184.0" y1="192.0" x2="174.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="198.0" y1="192.0" x2="188.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="212.0" y1="192.0" x2="202.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="226.0" y1="192.0" x2="216.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="240.0" y1="192.0" x2="230.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="254.0" y1="192.0" x2="244.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="268.0" y1="192.0" x2="258.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="282.0" y1="192.0" x2="272.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="296.0" y1="192.0" x2="286.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="310.0" y1="192.0" x2="300.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="324.0" y1="192.0" x2="314.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="338.0" y1="192.0" x2="328.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="352.0" y1="192.0" x2="342.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="366.0" y1="192.0" x2="356.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="380.0" y1="192.0" x2="370.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="394.0" y1="192.0" x2="384.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="408.0" y1="192.0" x2="398.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="422.0" y1="192.0" x2="412.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="436.0" y1="192.0" x2="426.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="450.0" y1="192.0" x2="440.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="464.0" y1="192.0" x2="454.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="478.0" y1="192.0" x2="468.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="492.0" y1="192.0" x2="482.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="506.0" y1="192.0" x2="496.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="520.0" y1="192.0" x2="510.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="534.0" y1="192.0" x2="524.0" y2="201.0" stroke="#6b7280" stroke-width="1"/>
+<circle cx="125.0" cy="170.0" r="22" fill="#4b5563" stroke="#1f2933" stroke-width="2"/>
+<circle cx="325.0" cy="170.0" r="22" fill="#4b5563" stroke="#1f2933" stroke-width="2"/>
+<rect x="170.0" y="66.0" width="60.0" height="44.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="290.0" y="66.0" width="60.0" height="44.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<circle cx="208.0" cy="84.0" r="11" fill="#a16207" stroke="#1f2933" stroke-width="2"/>
+<line x1="204.0" y1="95.0" x2="188.0" y2="145.0" stroke="#1f2933" stroke-width="7"/>
+<line x1="222.0" y1="84.0" x2="342.0" y2="84.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 331.9 88.3 L 342.0 84.0 L 331.9 79.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="330.0" y="40.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">body carries on</text>
+<line x1="478.0" y1="130.0" x2="396.0" y2="130.0" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 406.1 125.7 L 396.0 130.0 L 406.1 134.3" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<text x="480.0" y="118.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">bus slows down</text>
+</svg>

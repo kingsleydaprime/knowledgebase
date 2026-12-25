@@ -51,7 +51,8 @@ The dependencies are real. The angle-sum proof needs parallel lines; the circle 
 ### 07 — Analytic geometry in space *(university Year 1)*
 
 15. [[07-analytic-geometry-3d/01-lines-and-planes|15 — Lines and Planes in Space]] — vectors replace gradient, and **skew** lines appear: neither parallel nor meeting
-16. [[07-analytic-geometry-3d/02-quadric-surfaces|16 — Quadric Surfaces]] — classification by signs, the saddle, and a curved surface built entirely from straight lines
+16. [[07-analytic-geometry-3d/03-spheres|16 — Spheres]] — centre and radius from the equation, tangent planes, and cuts by lines and planes
+17. [[07-analytic-geometry-3d/02-quadric-surfaces|17 — Quadric Surfaces]] — classification by signs, the saddle, and a curved surface built entirely from straight lines
 
 ## Where the two curricula meet
 

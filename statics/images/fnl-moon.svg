@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" width="560" height="260" role="img">
+<title>Mass and weight</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="30.0" y="105.0" width="220.0" height="14.0" fill="#bbf7d0" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<path d="M 100.0 46.0 L 180.0 46.0 L 180.0 104.0 L 100.0 104.0 Z" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="140.0" y="80.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">50 kg</text>
+<line x1="140.0" y1="104.0" x2="140.0" y2="224.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 135.7 213.9 L 140.0 224.0 L 144.3 213.9" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="140.0" y="244.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">500 N</text>
+<text x="140.0" y="28.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Earth</text>
+<rect x="310.0" y="105.0" width="220.0" height="14.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<path d="M 380.0 46.0 L 460.0 46.0 L 460.0 104.0 L 380.0 104.0 Z" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="420.0" y="80.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">50 kg</text>
+<line x1="420.0" y1="104.0" x2="420.0" y2="126.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 415.7 115.9 L 420.0 126.0 L 424.3 115.9" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="420.0" y="146.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">80 N</text>
+<text x="420.0" y="28.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Moon</text>
+</svg>

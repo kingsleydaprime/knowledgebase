@@ -10,6 +10,7 @@ id: b106054d-3f3c-469f-85a8-2078e042b02b
 <!-- bite: 196f84fd-0920-45f1-a020-c64e71d3809a -->
 
 - You can work with planes, normals and the dot product — [[01-lines-and-planes|lines and planes in space]].
+- You know the sphere and its equation — [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/03-spheres|spheres]].
 - You know the circle and its equation, and completing the square — [[03-coordinate-geometry/01-coordinate-geometry|coordinate geometry]].
 - Helpful: Cavalieri's slicing argument — [[02-solids|solids]]. The method of traces is the same idea used to *identify* rather than measure.
 

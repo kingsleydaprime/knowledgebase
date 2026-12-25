@@ -16,6 +16,17 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[statics/01-forces-and-newtons-laws|Fundamentals of mechanics]]**
+   - [[statics/01-forces-and-newtons-laws#What a force is|What a force is]]
+   - [[statics/01-forces-and-newtons-laws#The forces you will meet|The forces you will meet]]
+   - [[statics/01-forces-and-newtons-laws#Newton's first law|Newton's first law]]
+   - [[statics/01-forces-and-newtons-laws#Moving needs no force|Moving needs no force]]
+   - [[statics/01-forces-and-newtons-laws#Newton's second law|Newton's second law]]
+   - [[statics/01-forces-and-newtons-laws#Reading F = ma|Reading F = ma]]
+   - [[statics/01-forces-and-newtons-laws#Mass and weight are different|Mass and weight are different]]
+   - [[statics/01-forces-and-newtons-laws#Newton's third law|Newton's third law]]
+   - [[statics/01-forces-and-newtons-laws#Which pair is which?|Which pair is which?]]
+   - [[statics/01-forces-and-newtons-laws#The method on one page|The method on one page]]
+   - [[statics/01-forces-and-newtons-laws#Worked example 1: at rest, and at a steady speed|Worked examples]] (5)
 2. **[[statics/02-equilibrium-of-coplanar-forces|Forces in a plane and equivalent systems of forces]]**
    - [[statics/02-equilibrium-of-coplanar-forces#What a force is|What a force is]]
    - [[statics/02-equilibrium-of-coplanar-forces#Forces on one flat sheet|Forces on one flat sheet]]
@@ -28,6 +39,12 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[statics/02-equilibrium-of-coplanar-forces#The method on one page|The method on one page]]
    - [[statics/02-equilibrium-of-coplanar-forces#Worked example 2: a lamp and two strings|Worked examples]] (5)
 3. **[[statics/04-equilibrium-of-rigid-bodies|Equilibrium of rigid bodies in two and three dimensions]]**
+   - [[statics/04-equilibrium-of-rigid-bodies#Particle or rigid body?|Particle or rigid body?]]
+   - [[statics/04-equilibrium-of-rigid-bodies#What a support can do|What a support can do]]
+   - [[statics/04-equilibrium-of-rigid-bodies#The free-body diagram|The free-body diagram]]
+   - [[statics/04-equilibrium-of-rigid-bodies#Can three equations do it?|Can three equations do it?]]
+   - [[statics/04-equilibrium-of-rigid-bodies#The method on one page|The method on one page]]
+   - [[statics/04-equilibrium-of-rigid-bodies#Worked example 1: a particle on a crane|Worked examples]] (6)
 4. **[[statics/05-distributed-forces|Distributed forces]]**
    - [[statics/05-distributed-forces#What a distributed force is|What a distributed force is]]
    - [[statics/05-distributed-forces#The load diagram|The load diagram]]
@@ -45,7 +62,27 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[statics/06-centroids-and-centres-of-gravity#Worked example 7: the L hangs crooked|Worked example 7: the L hangs crooked]]
    - [[statics/06-centroids-and-centres-of-gravity#When does it topple?|When does it topple?]]
 6. **[[statics/08-trusses-and-structures|Analysis of simple structures and machine parts]]**
+   - [[statics/08-trusses-and-structures#Why triangles|Why triangles]]
+   - [[statics/08-trusses-and-structures#What a truss is|What a truss is]]
+   - [[statics/08-trusses-and-structures#Can this truss be solved?|Can this truss be solved?]]
+   - [[statics/08-trusses-and-structures#The method of joints on one page|The method of joints on one page]]
+   - [[statics/08-trusses-and-structures#Worked example 1: a roof frame|Worked examples]] (3)
+   - [[statics/08-trusses-and-structures#Bars that carry nothing|Bars that carry nothing]]
+   - [[statics/08-trusses-and-structures#The method of sections on one page|The method of sections on one page]]
+   - [[statics/08-trusses-and-structures#Worked example 4: one cut through a long bridge|Worked example 4: one cut through a long bridge]]
+   - [[statics/08-trusses-and-structures#Frames: when bars also bend|Frames: when bars also bend]]
+   - [[statics/08-trusses-and-structures#Worked example 5: a stepladder|Worked example 5: a stepladder]]
 7. **[[statics/10-friction|Friction]]**
+   - [[statics/10-friction#What friction is|What friction is]]
+   - [[statics/10-friction#It pushes back only as hard as it needs|It pushes back only as hard as it needs]]
+   - [[statics/10-friction#The laws of dry friction|The laws of dry friction]]
+   - [[statics/10-friction#The angle of friction|The angle of friction]]
+   - [[statics/10-friction#The method on one page|The method on one page]]
+   - [[statics/10-friction#Worked example 1: will the crate move?|Worked examples]] (4)
+   - [[statics/10-friction#What a wedge does|What a wedge does]]
+   - [[statics/10-friction#Worked example 5: lifting with a wedge|Worked example 5: lifting with a wedge]]
+   - [[statics/10-friction#A rope round a post|A rope round a post]]
+   - [[statics/10-friction#Worked example 6: the cow and the tree|Worked examples]] (2)
 8. **[[statics/07-moments-of-inertia|Moments of inertia]]**
    - [[statics/07-moments-of-inertia#What a moment of inertia is|What a moment of inertia is]]
    - [[statics/07-moments-of-inertia#The balance point|The balance point]]

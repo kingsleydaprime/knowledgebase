@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 240" width="520" height="240" role="img">
+<title>About to tip</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="50.0" y="110.0" width="400.0" height="12.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<path d="M 56.0 126.0 L 43.0 148.0 L 69.0 148.0 Z" fill="#e5e7eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 330.0 122.0 L 317.0 144.0 L 343.0 144.0 Z" fill="#e5e7eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="330.0" y="162.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<text x="30.0" y="118.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<line x1="250.0" y1="62.0" x2="250.0" y2="108.0" stroke="#dc2626" stroke-width="3.2"/>
+<path d="M 245.7 97.9 L 250.0 108.0 L 254.3 97.9" stroke="#dc2626" stroke-width="3.2" fill="none"/>
+<text x="250.0" y="54.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">160 N</text>
+<line x1="370.0" y1="36.0" x2="370.0" y2="108.0" stroke="#dc2626" stroke-width="3.2"/>
+<path d="M 365.7 97.9 L 370.0 108.0 L 374.3 97.9" stroke="#dc2626" stroke-width="3.2" fill="none"/>
+<text x="370.0" y="28.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">320 N</text>
+<line x1="250.0" y1="195.0" x2="330.0" y2="195.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="250.0" y1="190.0" x2="250.0" y2="200.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="330.0" y1="190.0" x2="330.0" y2="200.0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="290.0" y="215.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1 m</text>
+<line x1="330.0" y1="195.0" x2="370.0" y2="195.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="330.0" y1="190.0" x2="330.0" y2="200.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="370.0" y1="190.0" x2="370.0" y2="200.0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="350.0" y="215.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.5 m</text>
+</svg>

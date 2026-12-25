@@ -444,7 +444,7 @@ You are done with this lesson when you can:
 
 **Recap for later lookup:** $\mathbf{a}\cdot\mathbf{b} = \lvert\mathbf{a}\rvert\lvert\mathbf{b}\rvert\cos\theta$, zero iff perpendicular; $\lvert\mathbf{a}\times\mathbf{b}\rvert = \lvert\mathbf{a}\rvert\lvert\mathbf{b}\rvert\sin\theta$, zero iff parallel, direction perpendicular to both; line $\mathbf{r} = \mathbf{a} + t\mathbf{d}$; plane $\mathbf{n}\cdot\mathbf{r} = d$, coefficients are the normal; point-plane distance $\frac{\lvert\mathbf{n}\cdot\mathbf{p} - d\rvert}{\lvert\mathbf{n}\rvert}$; lines are skew iff not parallel and $(\mathbf{a}_2-\mathbf{a}_1)\cdot(\mathbf{d}_1\times\mathbf{d}_2)\neq 0$.
 
-**Next:** [[02-quadric-surfaces|Quadric Surfaces]] — what second-degree equations describe in space, and a surface curved everywhere that is nonetheless built from straight lines.
+A plane is flat. The simplest curved surface is a ball. **Next:** [[mathematics/03-geometry-trigonometry/07-analytic-geometry-3d/03-spheres|Spheres]], where the distance formula and the plane come together.
 
 ## Related
 <!-- bite: 69b245ec-8303-4426-b0e3-2d904767fecb -->

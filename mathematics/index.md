@@ -279,7 +279,7 @@ Every topic in both curricula, and the folder it belongs to. ✅ means written; 
 | `04-trigonometry/` ✅ | sine, cosine, tangent, graphs, elevation and depression, sine and cosine rules, bearings, hyperbolic functions | SS1 T3, SS2 T3, Uni Y1S1 |
 | `05-mensuration/` ✅ | perimeter and area of plane shapes, surface area and volume of solids | SS1 T3 |
 | `06-latitude-and-longitude/` ✅ | great circles, parallels of latitude, distances | SS3 T1 |
-| `07-analytic-geometry-3d/` ✅ | lines and planes in space, quadric surfaces | Uni Y1S2 |
+| `07-analytic-geometry-3d/` ✅ | lines and planes in space, spheres, quadric surfaces | Uni Y1S2 |
 
 ### `04-linear-algebra`
 

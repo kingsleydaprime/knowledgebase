@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 340" width="440" height="340" role="img">
+<title>Two pulls on a post</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="180.0" y1="210.0" x2="300.0" y2="50.0" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 297.3 60.7 L 300.0 50.0 L 290.5 55.5" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<text x="305.4" y="42.8" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">50 N</text>
+<line x1="180.0" y1="210.0" x2="140.0" y2="306.0" stroke="#059669" stroke-width="2.8"/>
+<path d="M 139.9 295.0 L 140.0 306.0 L 147.9 298.3" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="136.5" y="325.3" font-size="14" fill="#059669" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">26 N</text>
+<line x1="180.0" y1="210.0" x2="260.0" y2="146.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 254.8 155.7 L 260.0 146.0 L 249.4 149.0" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="267.0" y="140.4" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">25.6 N</text>
+<circle cx="180.0" cy="210.0" r="9" fill="#ffffff" stroke="#1f2933" stroke-width="2"/>
+</svg>

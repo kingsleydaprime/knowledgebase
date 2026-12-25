@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 330" width="470" height="330" role="img">
+<title>A roof frame</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="100.0" y1="250.0" x2="370.0" y2="250.0" stroke="#2563eb" stroke-width="5"/>
+<text x="235.0" y="240.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">450 T</text>
+<line x1="100.0" y1="250.0" x2="235.0" y2="70.0" stroke="#dc2626" stroke-width="5"/>
+<text x="177.5" y="164.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">750 C</text>
+<line x1="235.0" y1="70.0" x2="370.0" y2="250.0" stroke="#dc2626" stroke-width="5"/>
+<text x="312.5" y="164.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">750 C</text>
+<circle cx="100.0" cy="250.0" r="6" fill="#1f2933" stroke="none"/>
+<text x="86.0" y="270.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<circle cx="370.0" cy="250.0" r="6" fill="#1f2933" stroke="none"/>
+<text x="356.0" y="270.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">B</text>
+<circle cx="235.0" cy="70.0" r="6" fill="#1f2933" stroke="none"/>
+<text x="221.0" y="60.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<line x1="235.0" y1="28.0" x2="235.0" y2="62.0" stroke="#d97706" stroke-width="3.2"/>
+<path d="M 230.7 51.9 L 235.0 62.0 L 239.3 51.9" stroke="#d97706" stroke-width="3.2" fill="none"/>
+<text x="235.0" y="20.0" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1200 N</text>
+<line x1="104.0" y1="308.0" x2="104.0" y2="260.0" stroke="#059669" stroke-width="3"/>
+<path d="M 108.3 270.1 L 104.0 260.0 L 99.7 270.1" stroke="#059669" stroke-width="3" fill="none"/>
+<text x="104.0" y="324.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">600 N</text>
+<line x1="370.0" y1="308.0" x2="370.0" y2="260.0" stroke="#059669" stroke-width="3"/>
+<path d="M 374.3 270.1 L 370.0 260.0 L 365.7 270.1" stroke="#059669" stroke-width="3" fill="none"/>
+<text x="370.0" y="324.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">600 N</text>
+</svg>

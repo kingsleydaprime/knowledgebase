@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 210" width="580" height="210" role="img">
+<title>Two pushes</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="20.0" y1="130.0" x2="280.0" y2="130.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="30.0" y1="130.0" x2="20.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="44.0" y1="130.0" x2="34.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="58.0" y1="130.0" x2="48.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="72.0" y1="130.0" x2="62.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="86.0" y1="130.0" x2="76.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="100.0" y1="130.0" x2="90.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="114.0" y1="130.0" x2="104.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="128.0" y1="130.0" x2="118.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="142.0" y1="130.0" x2="132.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="156.0" y1="130.0" x2="146.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="170.0" y1="130.0" x2="160.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="184.0" y1="130.0" x2="174.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="198.0" y1="130.0" x2="188.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="212.0" y1="130.0" x2="202.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="226.0" y1="130.0" x2="216.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="240.0" y1="130.0" x2="230.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="254.0" y1="130.0" x2="244.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="268.0" y1="130.0" x2="258.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<path d="M 92.0 75.0 L 168.0 75.0 L 168.0 129.0 L 92.0 129.0 Z" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="130.0" y="107.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">200 N</text>
+<line x1="168.0" y1="102.0" x2="208.0" y2="102.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 197.9 106.3 L 208.0 102.0 L 197.9 97.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="217.0" y="107.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">50 N</text>
+<line x1="92.0" y1="122.0" x2="52.0" y2="122.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 62.1 117.7 L 52.0 122.0 L 62.1 126.3" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<text x="43.0" y="127.0" font-size="14" fill="#d97706" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">50 N</text>
+<text x="130.0" y="185.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">stays</text>
+<line x1="300.0" y1="130.0" x2="560.0" y2="130.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="310.0" y1="130.0" x2="300.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="324.0" y1="130.0" x2="314.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="338.0" y1="130.0" x2="328.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="352.0" y1="130.0" x2="342.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="366.0" y1="130.0" x2="356.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="380.0" y1="130.0" x2="370.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="394.0" y1="130.0" x2="384.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="408.0" y1="130.0" x2="398.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="422.0" y1="130.0" x2="412.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="436.0" y1="130.0" x2="426.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="450.0" y1="130.0" x2="440.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="464.0" y1="130.0" x2="454.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="478.0" y1="130.0" x2="468.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="492.0" y1="130.0" x2="482.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="506.0" y1="130.0" x2="496.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="520.0" y1="130.0" x2="510.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="534.0" y1="130.0" x2="524.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="548.0" y1="130.0" x2="538.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<path d="M 372.0 75.0 L 448.0 75.0 L 448.0 129.0 L 372.0 129.0 Z" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="410.0" y="107.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">200 N</text>
+<line x1="448.0" y1="102.0" x2="528.0" y2="102.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 517.9 106.3 L 528.0 102.0 L 517.9 97.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="537.0" y="107.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">100 N</text>
+<line x1="372.0" y1="122.0" x2="324.0" y2="122.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 334.1 117.7 L 324.0 122.0 L 334.1 126.3" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<text x="315.0" y="127.0" font-size="14" fill="#d97706" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">60 N</text>
+<text x="410.0" y="185.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">slides</text>
+</svg>

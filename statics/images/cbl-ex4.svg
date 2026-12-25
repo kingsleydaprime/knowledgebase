@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 200" width="560" height="200" role="img">
+<title>A power line</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="40.0" y1="30.0" x2="40.0" y2="185.0" stroke="#b45309" stroke-width="8"/>
+<line x1="520.0" y1="30.0" x2="520.0" y2="185.0" stroke="#b45309" stroke-width="8"/>
+<path d="M 40.0 44.0 L 49.6 46.4 L 59.2 48.6 L 68.8 50.8 L 78.4 52.8 L 88.0 54.8 L 97.6 56.7 L 107.2 58.4 L 116.8 60.1 L 126.4 61.7 L 136.0 63.2 L 145.6 64.6 L 155.2 65.9 L 164.8 67.1 L 174.4 68.2 L 184.0 69.2 L 193.6 70.1 L 203.2 70.9 L 212.8 71.6 L 222.4 72.3 L 232.0 72.8 L 241.6 73.2 L 251.2 73.6 L 260.8 73.8 L 270.4 74.0 L 280.0 74.0 L 289.6 74.0 L 299.2 73.8 L 308.8 73.6 L 318.4 73.2 L 328.0 72.8 L 337.6 72.3 L 347.2 71.6 L 356.8 70.9 L 366.4 70.1 L 376.0 69.2 L 385.6 68.2 L 395.2 67.1 L 404.8 65.9 L 414.4 64.6 L 424.0 63.2 L 433.6 61.7 L 443.2 60.1 L 452.8 58.4 L 462.4 56.7 L 472.0 54.8 L 481.6 52.8 L 491.2 50.8 L 500.8 48.6 L 510.4 46.4 L 520.0 44.0" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<line x1="40.0" y1="44.0" x2="520.0" y2="44.0" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5 4"/>
+<text x="290.0" y="64.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">1 m</text>
+<line x1="40.0" y1="150.0" x2="520.0" y2="150.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="40.0" y1="145.0" x2="40.0" y2="155.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="520.0" y1="145.0" x2="520.0" y2="155.0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="280.0" y="169.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">50 m</text>
+<text x="280.0" y="98.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">8 N/m</text>
+</svg>

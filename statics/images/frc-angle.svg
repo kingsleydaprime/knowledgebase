@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 310" width="600" height="310" role="img">
+<title>The angle of friction</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="30.0" y1="195.0" x2="260.0" y2="195.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="40.0" y1="195.0" x2="30.0" y2="204.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="54.0" y1="195.0" x2="44.0" y2="204.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="68.0" y1="195.0" x2="58.0" y2="204.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="82.0" y1="195.0" x2="72.0" y2="204.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="96.0" y1="195.0" x2="86.0" y2="204.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="110.0" y1="195.0" x2="100.0" y2="204.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="124.0" y1="195.0" x2="114.0" y2="204.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="138.0" y1="195.0" x2="128.0" y2="204.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="152.0" y1="195.0" x2="142.0" y2="204.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="166.0" y1="195.0" x2="156.0" y2="204.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="180.0" y1="195.0" x2="170.0" y2="204.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="194.0" y1="195.0" x2="184.0" y2="204.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="208.0" y1="195.0" x2="198.0" y2="204.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="222.0" y1="195.0" x2="212.0" y2="204.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="236.0" y1="195.0" x2="226.0" y2="204.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="250.0" y1="195.0" x2="240.0" y2="204.0" stroke="#6b7280" stroke-width="1"/>
+<path d="M 98.0 148.0 L 182.0 148.0 L 182.0 194.0 L 98.0 194.0 Z" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="140.0" y1="195.0" x2="140.0" y2="75.0" stroke="#059669" stroke-width="2.8"/>
+<path d="M 144.3 85.1 L 140.0 75.0 L 135.7 85.1" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="140.0" y="66.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">N</text>
+<line x1="140.0" y1="195.0" x2="81.5" y2="195.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 91.6 190.7 L 81.5 195.0 L 91.6 199.3" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<text x="100.0" y="221.0" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">μN</text>
+<line x1="140.0" y1="195.0" x2="81.5" y2="75.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 89.8 82.2 L 81.5 75.0 L 82.1 86.0" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="66.0" y="79.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">R</text>
+<path d="M 140.0 135.0 L 139.3 135.0 L 138.6 135.0 L 138.0 135.0 L 137.3 135.1 L 136.6 135.1 L 135.9 135.1 L 135.2 135.2 L 134.6 135.2 L 133.9 135.3 L 133.2 135.4 L 132.5 135.5 L 131.9 135.6 L 131.2 135.7 L 130.5 135.8 L 129.8 135.9 L 129.2 136.0 L 128.5 136.1 L 127.8 136.2 L 127.2 136.4 L 126.5 136.5 L 125.8 136.7 L 125.2 136.9 L 124.5 137.0 L 123.9 137.2 L 123.2 137.4 L 122.6 137.6 L 121.9 137.8 L 121.3 138.0 L 120.6 138.2 L 120.0 138.4 L 119.3 138.7 L 118.7 138.9 L 118.1 139.2 L 117.4 139.4 L 116.8 139.7 L 116.2 139.9 L 115.5 140.2 L 114.9 140.5 L 114.3 140.8 L 113.7 141.1" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<text x="123.0" y="123.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">λ</text>
+<path d="M 560.0 250.0 L 320.0 250.0 L 320.0 132.9 Z" fill="#e5e7eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 518.7 229.8 L 518.4 230.3 L 518.2 230.8 L 518.0 231.3 L 517.8 231.7 L 517.6 232.2 L 517.4 232.7 L 517.2 233.2 L 517.0 233.7 L 516.8 234.2 L 516.6 234.6 L 516.5 235.1 L 516.3 235.6 L 516.1 236.1 L 516.0 236.6 L 515.8 237.1 L 515.7 237.6 L 515.6 238.1 L 515.4 238.6 L 515.3 239.1 L 515.2 239.7 L 515.1 240.2 L 515.0 240.7 L 514.9 241.2 L 514.8 241.7 L 514.7 242.2 L 514.6 242.7 L 514.5 243.2 L 514.4 243.8 L 514.4 244.3 L 514.3 244.8 L 514.2 245.3 L 514.2 245.8 L 514.1 246.4 L 514.1 246.9 L 514.1 247.4 L 514.0 247.9 L 514.0 248.4 L 514.0 249.0 L 514.0 249.5 L 514.0 250.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<text x="499.6" y="241.1" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">λ</text>
+<path d="M 424.3 138.2 L 480.0 165.4 L 462.5 201.3 L 406.7 174.1 Z" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="440.0" y="290.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">about to slide</text>
+</svg>

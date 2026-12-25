@@ -16,6 +16,12 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[statics/04-equilibrium-of-rigid-bodies|Equilibrium of structural systems]]**
+   - [[statics/04-equilibrium-of-rigid-bodies#Particle or rigid body?|Particle or rigid body?]]
+   - [[statics/04-equilibrium-of-rigid-bodies#What a support can do|What a support can do]]
+   - [[statics/04-equilibrium-of-rigid-bodies#The free-body diagram|The free-body diagram]]
+   - [[statics/04-equilibrium-of-rigid-bodies#Can three equations do it?|Can three equations do it?]]
+   - [[statics/04-equilibrium-of-rigid-bodies#The method on one page|The method on one page]]
+   - [[statics/04-equilibrium-of-rigid-bodies#Worked example 1: a particle on a crane|Worked examples]] (6)
 2. **[[continuum-mechanics/14-linear-elasticity|Stress-strain relations and the generalised Hooke's law]]**
    - [[continuum-mechanics/14-linear-elasticity#What linear elasticity is|What linear elasticity is]]
    - [[continuum-mechanics/14-linear-elasticity#The assumptions|The assumptions]]
@@ -28,7 +34,13 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/14-linear-elasticity#Strain energy|Strain energy]]
    - [[continuum-mechanics/14-linear-elasticity#Uniqueness|Uniqueness]]
 3. **[[statics/11-composite-members-and-thermal-stresses|Composite members and stresses from loading and temperature changes]]**
-4. **[[statics/09-beams-and-cables|Shear force and bending moment in beams]]**
+4. **[[statics/09-beams-and-cables/01-shear-force-and-bending-moment|Shear force and bending moment in beams]]**
+   - [[statics/09-beams-and-cables/01-shear-force-and-bending-moment#Look inside the beam|Look inside the beam]]
+   - [[statics/09-beams-and-cables/01-shear-force-and-bending-moment#What shear force and bending moment are|What shear force and bending moment are]]
+   - [[statics/09-beams-and-cables/01-shear-force-and-bending-moment#Which way is positive?|Which way is positive?]]
+   - [[statics/09-beams-and-cables/01-shear-force-and-bending-moment#How the two are related|How the two are related]]
+   - [[statics/09-beams-and-cables/01-shear-force-and-bending-moment#The method on one page|The method on one page]]
+   - [[statics/09-beams-and-cables/01-shear-force-and-bending-moment#Worked example 1: one load|Worked examples]] (5)
 5. **[[continuum-mechanics/15-beams-and-structures|Bending stresses: beam theory]]**
    - [[continuum-mechanics/15-beams-and-structures#What a beam is|What a beam is]]
    - [[continuum-mechanics/15-beams-and-structures#The idea|The idea]]

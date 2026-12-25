@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 220" width="620" height="220" role="img">
+<title>Three planes</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="110" cy="115" r="60" fill="#dbeafe" fill-opacity=".6" stroke="#1f2933" stroke-width="2"/>
+<ellipse cx="110" cy="115" rx="60" ry="16.8" fill="none" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="20.0" y1="27.0" x2="200.0" y2="27.0" stroke="#d97706" stroke-width="4"/>
+<text x="110.0" y="205.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">misses</text>
+<line x1="110.0" y1="115.0" x2="110.0" y2="27.0" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="122.0" y="74.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">p</text>
+<circle cx="310" cy="115" r="60" fill="#dbeafe" fill-opacity=".6" stroke="#1f2933" stroke-width="2"/>
+<ellipse cx="310" cy="115" rx="60" ry="16.8" fill="none" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="220.0" y1="55.0" x2="400.0" y2="55.0" stroke="#d97706" stroke-width="4"/>
+<text x="310.0" y="205.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">touches</text>
+<line x1="310.0" y1="115.0" x2="310.0" y2="55.0" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="322.0" y="88.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">p</text>
+<circle cx="310.0" cy="55.0" r="6" fill="#dc2626" stroke="none"/>
+<circle cx="510" cy="115" r="60" fill="#dbeafe" fill-opacity=".6" stroke="#1f2933" stroke-width="2"/>
+<ellipse cx="510" cy="115" rx="60" ry="16.8" fill="none" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="420.0" y1="83.0" x2="600.0" y2="83.0" stroke="#d97706" stroke-width="4"/>
+<text x="510.0" y="205.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">cuts</text>
+<line x1="510.0" y1="115.0" x2="510.0" y2="83.0" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="4 3"/>
+<text x="522.0" y="102.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">p</text>
+<line x1="459.2" y1="83.0" x2="560.8" y2="83.0" stroke="#dc2626" stroke-width="5"/>
+</svg>
