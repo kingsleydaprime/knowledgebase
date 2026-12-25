@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>The bill</title>
+<style>
+  body { font: 20px system-ui, sans-serif; margin: 20px; max-width: 380px; }
+  label, output { display: block; margin: 12px 0; }
+  input { font: inherit; width: 7em; float: right; }
+  button { font: inherit; padding: 6px 20px; }
+  output { font-size: 26px; font-weight: bold; }
+  pre { font-size: 18px; }
+</style>
+
+<h1>The receipt</h1>
+<label>Name <input id="name" value="Adunni"></label>
+<label>Prices <input id="prices" value="1500 800 500"></label>
+<button id="go">Print</button>
+<output id="answer"></output>
+<pre id="bytes"></pre>
+
+<script type="module">
+  import { makeReceipt } from "./receipt.mjs";
+
+  const find = (id) => document.getElementById(id);
+  const { instance } = await WebAssembly.instantiateStreaming(fetch("receipt.wasm"));
+  const { receipt, look } = makeReceipt(instance.exports);
+
+  find("go").onclick = () => {
+    try {
+      const prices = find("prices").value.trim().split(/\s+/).map(Number);
+      const { thanks, total } = receipt(find("name").value, prices);
+      find("answer").textContent = `${thanks}: ₦${total}`;
+      find("bytes").textContent = [0, 8, 16, 256, 264].map(look).join("\n");
+    } catch (problem) {
+      find("answer").textContent = problem;
+    }
+  };
+</script>
+</html>

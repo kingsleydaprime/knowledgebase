@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>The bill</title>
+<style>
+  body { font: 20px system-ui, sans-serif; margin: 20px; max-width: 380px; }
+  label, output { display: block; margin: 12px 0; }
+  input { font: inherit; width: 7em; float: right; }
+  button { font: inherit; padding: 6px 20px; }
+  output { font-size: 26px; font-weight: bold; }
+</style>
+
+<h1>The bill</h1>
+<label>Price of a plate <input id="price" type="number" value="1550"></label>
+<label>How many plates <input id="plates" type="number" value="10"></label>
+<label>People sharing <input id="people" type="number" value="7"></label>
+<button id="go">Work it out</button>
+<output id="answer"></output>
+
+<script type="module">
+  const find = (id) => document.getElementById(id);
+  const number = (id) => Number(find(id).value);
+  const { instance } = await WebAssembly.instantiateStreaming(fetch("bill.wasm"));
+  const { total, each, left } = instance.exports;
+
+  find("go").onclick = () => {
+    try {
+      const sum = total(number("price"), number("plates"));
+      find("answer").textContent = `Total: ₦${sum}`;
+      const people = number("people");
+      find("answer").textContent += `, each pays ₦${each(sum, people)}, ₦${left(sum, people)} is left`;
+    } catch (problem) {
+      find("answer").textContent = problem;
+    }
+  };
+</script>
+</html>

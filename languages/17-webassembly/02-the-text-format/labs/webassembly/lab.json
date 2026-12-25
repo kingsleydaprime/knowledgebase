@@ -1,0 +1,39 @@
+{
+  "lesson": "languages/17-webassembly/02-the-text-format/index.md",
+  "run": [
+    [
+      "node",
+      "make.mjs"
+    ],
+    [
+      "wat2wasm",
+      "add.wat",
+      "-o",
+      "again.wasm"
+    ],
+    [
+      "cmp",
+      "add.wasm",
+      "again.wasm"
+    ],
+    [
+      "wat2wasm",
+      "bill.wat"
+    ],
+    [
+      "node",
+      "bill.mjs"
+    ],
+    [
+      "node",
+      "--test"
+    ]
+  ],
+  "embedded": [
+    "add.wat",
+    "bill.wat",
+    "bill.mjs",
+    "index.html",
+    "bill.test.mjs"
+  ]
+}

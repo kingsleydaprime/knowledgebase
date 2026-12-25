@@ -1,0 +1,24 @@
+{
+  "lesson": "languages/17-webassembly/01-a-module-typed-by-hand/index.md",
+  "run": [
+    [
+      "node",
+      "make.mjs"
+    ],
+    [
+      "node",
+      "run.mjs"
+    ],
+    [
+      "node",
+      "--test"
+    ]
+  ],
+  "embedded": [
+    "make.mjs",
+    "run.mjs",
+    "serve.mjs",
+    "index.html",
+    "add.test.mjs"
+  ]
+}

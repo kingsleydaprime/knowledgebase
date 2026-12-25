@@ -1,0 +1,29 @@
+{
+  "lesson": "languages/17-webassembly/03-memory/index.md",
+  "run": [
+    [
+      "wat2wasm",
+      "receipt.wat"
+    ],
+    [
+      "node",
+      "print.mjs"
+    ],
+    [
+      "node",
+      "grow.mjs"
+    ],
+    [
+      "node",
+      "--test"
+    ]
+  ],
+  "embedded": [
+    "receipt.wat",
+    "receipt.mjs",
+    "print.mjs",
+    "grow.mjs",
+    "index.html",
+    "receipt.test.mjs"
+  ]
+}

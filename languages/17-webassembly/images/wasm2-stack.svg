@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 180" width="640" height="180" role="img">
+<title>After local.get $a the stack holds 1500. After local.get $b it holds 1500 with 800 on top. After i32.add it holds only 2300</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="106.7" y="26.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">local.get $a</text>
+<line x1="14.0" y1="132.0" x2="199.3" y2="132.0" stroke="#1f2933" stroke-width="3"/>
+<rect x="24.0" y="92.0" width="165.3" height="37.0" fill="#fef3c7" stroke="#ea580c" stroke-width="2" fill-opacity="1"/>
+<text x="106.7" y="117.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1500</text>
+<text x="106.7" y="160.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">put on 1500</text>
+<text x="320.0" y="26.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">local.get $b</text>
+<line x1="227.3" y1="132.0" x2="412.7" y2="132.0" stroke="#1f2933" stroke-width="3"/>
+<rect x="237.3" y="92.0" width="165.3" height="37.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="320.0" y="117.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1500</text>
+<rect x="237.3" y="52.0" width="165.3" height="37.0" fill="#fef3c7" stroke="#ea580c" stroke-width="2" fill-opacity="1"/>
+<text x="320.0" y="77.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">800</text>
+<text x="320.0" y="160.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">put on 800</text>
+<text x="533.3" y="26.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">i32.add</text>
+<line x1="440.7" y1="132.0" x2="626.0" y2="132.0" stroke="#1f2933" stroke-width="3"/>
+<rect x="450.7" y="92.0" width="165.3" height="37.0" fill="#fef3c7" stroke="#ea580c" stroke-width="2" fill-opacity="1"/>
+<text x="533.3" y="117.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2300</text>
+<text x="533.3" y="160.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">take two, put on one</text>
+</svg>

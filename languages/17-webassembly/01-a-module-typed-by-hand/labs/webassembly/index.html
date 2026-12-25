@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>The bill</title>
+<style>
+  body { font: 20px system-ui, sans-serif; margin: 20px; max-width: 380px; }
+  label, output { display: block; margin: 12px 0; }
+  input { font: inherit; width: 7em; float: right; }
+  button { font: inherit; padding: 6px 20px; }
+  output { font-size: 26px; font-weight: bold; }
+</style>
+
+<h1>The bill</h1>
+<label>First plate, in naira <input id="first" type="number" value="1500"></label>
+<label>Second plate, in naira <input id="second" type="number" value="800"></label>
+<button id="go">Add</button>
+<output id="answer"></output>
+
+<script type="module">
+  const find = (id) => document.getElementById(id);
+  try {
+    const { instance } = await WebAssembly.instantiateStreaming(fetch("add.wasm"));
+    find("go").onclick = () => {
+      const sum = instance.exports.add(Number(find("first").value), Number(find("second").value));
+      find("answer").textContent = `₦${sum}`;
+    };
+  } catch (problem) {
+    find("answer").textContent = problem;
+  }
+</script>
+</html>

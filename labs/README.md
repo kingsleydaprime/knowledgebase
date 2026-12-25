@@ -23,6 +23,7 @@ A lab **fails** if any of its commands exits non-zero, **or** if a file it lists
 - **PostgreSQL 16 or later** (`initdb`, `pg_ctl`) for the database labs: `labs/shared/with-postgres.sh` beside each lesson starts a throwaway cluster in a temporary folder, on a socket and a random port of 127.0.0.1, and deletes it afterwards. Checked with PostgreSQL 18.6.
 - **Podman** (or Docker) for C# labs: they run inside the official .NET SDK image, so .NET doesn't need installing. The first run downloads the image, about 1 GB.
 - **uv** for the Python labs. Each command declares its own packages (`uv run --no-project --with django ...`), so there is no virtualenv to manage. The first run needs a network connection to fetch them.
+- **wabt** (`wat2wasm`) for the WebAssembly labs. Checked with wabt 1.0.39. Their pages are checked, and their screenshots taken, by `node scripts/screenshots/webassembly.mjs`, which also needs Firefox and ImageMagick.
 
 ## One lab for a whole framework
 

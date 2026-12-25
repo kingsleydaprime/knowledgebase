@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 250" width="640" height="250" role="img">
+<title>br_if $done jumps down past the end of the block. br $again jumps up to the word loop</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="40.0" y="34.0" font-size="17" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">block $done</text>
+<text x="62.0" y="62.0" font-size="17" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">loop $again</text>
+<text x="84.0" y="90.0" font-size="17" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">nothing left?</text>
+<text x="84.0" y="118.0" font-size="17" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">br_if $done</text>
+<text x="84.0" y="146.0" font-size="17" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">. . .</text>
+<text x="84.0" y="174.0" font-size="17" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">br $again</text>
+<text x="62.0" y="202.0" font-size="17" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">end</text>
+<text x="40.0" y="230.0" font-size="17" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">end</text>
+<path d="M 192 168 C 370 168, 370 56, 184 56" stroke="#059669" stroke-width="2.5" fill="none"/>
+<path d="M 194 49 L 182 56 L 194 63" stroke="#059669" stroke-width="2.5" fill="none"/>
+<text x="334.0" y="92.0" font-size="16" fill="#059669" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">to a loop: jump up to its top</text>
+<path d="M 206 112 C 500 116, 480 242, 88 242" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+<path d="M 98 235 L 86 242 L 98 249" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+<text x="410.0" y="200.0" font-size="16" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">to a block: jump past its end</text>
+</svg>

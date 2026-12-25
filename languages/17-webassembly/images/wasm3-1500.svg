@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 190" width="640" height="190" role="img">
+<title>The four bytes dc 05 00 00 make a number: 220 + 1,280 = 1,500</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="14.0" y="20.0" width="144.0" height="50.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="86.0" y="53.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">dc</text>
+<text x="86.0" y="100.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">220 × 1</text>
+<text x="86.0" y="130.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">= 220</text>
+<rect x="170.0" y="20.0" width="144.0" height="50.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="242.0" y="53.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">05</text>
+<text x="242.0" y="100.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5 × 256</text>
+<text x="242.0" y="130.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">= 1,280</text>
+<rect x="326.0" y="20.0" width="144.0" height="50.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="398.0" y="53.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">00</text>
+<text x="398.0" y="100.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0 × 65,536</text>
+<text x="398.0" y="130.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">= 0</text>
+<rect x="482.0" y="20.0" width="144.0" height="50.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="554.0" y="53.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">00</text>
+<text x="554.0" y="100.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0 × 16,777,216</text>
+<text x="554.0" y="130.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">= 0</text>
+<text x="320.0" y="172.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">220 + 1,280 = 1,500</text>
+</svg>

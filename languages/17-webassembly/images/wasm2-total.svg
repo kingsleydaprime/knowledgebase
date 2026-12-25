@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 180" width="640" height="180" role="img">
+<title>Inside the if: local.get $sum puts 15500 on the stack, i32.const 500 puts 500 on top, i32.sub leaves 15000, and local.set $sum takes it off</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="80.0" y="26.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">local.get $sum</text>
+<line x1="14.0" y1="132.0" x2="146.0" y2="132.0" stroke="#1f2933" stroke-width="3"/>
+<rect x="24.0" y="92.0" width="112.0" height="37.0" fill="#fef3c7" stroke="#ea580c" stroke-width="2" fill-opacity="1"/>
+<text x="80.0" y="117.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">15500</text>
+<text x="80.0" y="160.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">put on 15500</text>
+<text x="240.0" y="26.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">i32.const 500</text>
+<line x1="174.0" y1="132.0" x2="306.0" y2="132.0" stroke="#1f2933" stroke-width="3"/>
+<rect x="184.0" y="92.0" width="112.0" height="37.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="240.0" y="117.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">15500</text>
+<rect x="184.0" y="52.0" width="112.0" height="37.0" fill="#fef3c7" stroke="#ea580c" stroke-width="2" fill-opacity="1"/>
+<text x="240.0" y="77.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">500</text>
+<text x="240.0" y="160.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">put on 500</text>
+<text x="400.0" y="26.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">i32.sub</text>
+<line x1="334.0" y1="132.0" x2="466.0" y2="132.0" stroke="#1f2933" stroke-width="3"/>
+<rect x="344.0" y="92.0" width="112.0" height="37.0" fill="#fef3c7" stroke="#ea580c" stroke-width="2" fill-opacity="1"/>
+<text x="400.0" y="117.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">15000</text>
+<text x="400.0" y="160.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">15500 − 500</text>
+<text x="560.0" y="26.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">local.set $sum</text>
+<line x1="494.0" y1="132.0" x2="626.0" y2="132.0" stroke="#1f2933" stroke-width="3"/>
+<text x="560.0" y="118.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">empty</text>
+<text x="560.0" y="160.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">take it off</text>
+</svg>
