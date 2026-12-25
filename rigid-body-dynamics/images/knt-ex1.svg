@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 190" width="460" height="190" role="img">
+<title>A loaded wheelbarrow</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="30.0" y1="140.0" x2="430.0" y2="140.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="40.0" y1="140.0" x2="30.0" y2="149.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="54.0" y1="140.0" x2="44.0" y2="149.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="68.0" y1="140.0" x2="58.0" y2="149.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="82.0" y1="140.0" x2="72.0" y2="149.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="96.0" y1="140.0" x2="86.0" y2="149.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="110.0" y1="140.0" x2="100.0" y2="149.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="124.0" y1="140.0" x2="114.0" y2="149.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="138.0" y1="140.0" x2="128.0" y2="149.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="152.0" y1="140.0" x2="142.0" y2="149.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="166.0" y1="140.0" x2="156.0" y2="149.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="180.0" y1="140.0" x2="170.0" y2="149.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="194.0" y1="140.0" x2="184.0" y2="149.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="208.0" y1="140.0" x2="198.0" y2="149.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="222.0" y1="140.0" x2="212.0" y2="149.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="236.0" y1="140.0" x2="226.0" y2="149.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="250.0" y1="140.0" x2="240.0" y2="149.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="264.0" y1="140.0" x2="254.0" y2="149.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="278.0" y1="140.0" x2="268.0" y2="149.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="292.0" y1="140.0" x2="282.0" y2="149.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="306.0" y1="140.0" x2="296.0" y2="149.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="320.0" y1="140.0" x2="310.0" y2="149.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="334.0" y1="140.0" x2="324.0" y2="149.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="348.0" y1="140.0" x2="338.0" y2="149.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="362.0" y1="140.0" x2="352.0" y2="149.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="376.0" y1="140.0" x2="366.0" y2="149.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="390.0" y1="140.0" x2="380.0" y2="149.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="404.0" y1="140.0" x2="394.0" y2="149.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="418.0" y1="140.0" x2="408.0" y2="149.0" stroke="#6b7280" stroke-width="1"/>
+<path d="M 190.0 75.0 L 270.0 75.0 L 270.0 125.0 L 190.0 125.0 Z" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="230.0" y="105.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">40 kg</text>
+<circle cx="260.0" cy="130.0" r="10" fill="#9ca3af" stroke="#1f2933" stroke-width="2"/>
+<line x1="270.0" y1="95.0" x2="370.0" y2="95.0" stroke="#059669" stroke-width="2.8"/>
+<path d="M 359.9 99.3 L 370.0 95.0 L 359.9 90.7" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="379.0" y="100.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">100 N</text>
+<line x1="190.0" y1="95.0" x2="160.0" y2="95.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 170.1 90.7 L 160.0 95.0 L 170.1 99.3" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<text x="151.0" y="100.0" font-size="14" fill="#d97706" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">20 N</text>
+<line x1="200.0" y1="50.0" x2="270.0" y2="50.0" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 259.9 54.3 L 270.0 50.0 L 259.9 45.7" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<text x="279.0" y="55.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">a = ?</text>
+</svg>

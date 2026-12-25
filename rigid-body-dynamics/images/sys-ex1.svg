@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 190" width="540" height="190" role="img">
+<title>Three on a line</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="40.0" y1="110.0" x2="510.0" y2="110.0" stroke="#1f2933" stroke-width="3"/>
+<circle cx="60.0" cy="96.0" r="14" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<text x="60.0" y="101.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<text x="60.0" y="134.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">x = 0</text>
+<circle cx="200.0" cy="94.0" r="16" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<text x="200.0" y="99.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<text x="200.0" y="134.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">x = 2</text>
+<circle cx="480.0" cy="90.0" r="20" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<text x="480.0" y="95.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5</text>
+<text x="480.0" y="134.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">x = 6</text>
+<path d="M 312.0 112.0 L 298.0 140.0 L 326.0 140.0 Z" fill="#d97706" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="312.0" y="162.0" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">G: 3.6 m</text>
+</svg>

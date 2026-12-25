@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 230" width="640" height="230" role="img">
+<title>Two motions in one</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="100.0" cy="115.0" r="58" fill="#dbeafe" stroke="#1f2933" stroke-width="2"/>
+<circle cx="100.0" cy="115.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="100.0" y="215.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">translation</text>
+<circle cx="320.0" cy="115.0" r="58" fill="#dbeafe" stroke="#1f2933" stroke-width="2"/>
+<circle cx="320.0" cy="115.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="320.0" y="215.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">rotation about G</text>
+<circle cx="540.0" cy="115.0" r="58" fill="#dbeafe" stroke="#1f2933" stroke-width="2"/>
+<circle cx="540.0" cy="115.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="540.0" y="215.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">rolling</text>
+<text x="210.0" y="122.0" font-size="26" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+</text>
+<text x="430.0" y="122.0" font-size="26" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">=</text>
+<line x1="100.0" y1="57.0" x2="145.0" y2="57.0" stroke="#059669" stroke-width="2.8"/>
+<path d="M 134.9 61.3 L 145.0 57.0 L 134.9 52.7" stroke="#059669" stroke-width="2.8" fill="none"/>
+<line x1="100.0" y1="115.0" x2="145.0" y2="115.0" stroke="#059669" stroke-width="2.8"/>
+<path d="M 134.9 119.3 L 145.0 115.0 L 134.9 110.7" stroke="#059669" stroke-width="2.8" fill="none"/>
+<line x1="100.0" y1="173.0" x2="145.0" y2="173.0" stroke="#059669" stroke-width="2.8"/>
+<path d="M 134.9 177.3 L 145.0 173.0 L 134.9 168.7" stroke="#059669" stroke-width="2.8" fill="none"/>
+<line x1="320.0" y1="57.0" x2="365.0" y2="57.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 354.9 61.3 L 365.0 57.0 L 354.9 52.7" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<line x1="320.0" y1="173.0" x2="275.0" y2="173.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 285.1 168.7 L 275.0 173.0 L 285.1 177.3" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<line x1="540.0" y1="57.0" x2="628.0" y2="57.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 617.9 61.3 L 628.0 57.0 L 617.9 52.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<line x1="540.0" y1="115.0" x2="585.0" y2="115.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 574.9 119.3 L 585.0 115.0 L 574.9 110.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<circle cx="540.0" cy="173.0" r="5" fill="#dc2626" stroke="none"/>
+</svg>

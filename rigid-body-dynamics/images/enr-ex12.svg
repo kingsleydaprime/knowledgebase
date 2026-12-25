@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 310" width="420" height="310" role="img">
+<title>Round the corner</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="220.0" y1="260.0" x2="370.0" y2="260.0" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 359.9 264.3 L 370.0 260.0 L 359.9 255.7" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<text x="300.0" y="282.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">before: 6</text>
+<line x1="220.0" y1="260.0" x2="220.0" y2="60.0" stroke="#059669" stroke-width="2.8"/>
+<path d="M 224.3 70.1 L 220.0 60.0 L 215.7 70.1" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="210.0" y="170.0" font-size="14" fill="#059669" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">after: 8</text>
+<line x1="370.0" y1="260.0" x2="223.0" y2="64.0" stroke="#dc2626" stroke-width="3"/>
+<path d="M 232.5 69.5 L 223.0 64.0 L 225.7 74.7" stroke="#dc2626" stroke-width="3" fill="none"/>
+<text x="310.0" y="155.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">impulse: 10 N s</text>
+<path d="M 349.6 232.8 L 349.0 233.3 L 348.4 233.8 L 347.8 234.3 L 347.2 234.8 L 346.6 235.3 L 346.0 235.9 L 345.5 236.5 L 344.9 237.0 L 344.4 237.6 L 343.9 238.2 L 343.4 238.8 L 342.9 239.4 L 342.4 240.1 L 342.0 240.7 L 341.6 241.4 L 341.1 242.0 L 340.7 242.7 L 340.3 243.4 L 340.0 244.1 L 339.6 244.8 L 339.2 245.5 L 338.9 246.2 L 338.6 246.9 L 338.3 247.7 L 338.0 248.4 L 337.8 249.2 L 337.5 249.9 L 337.3 250.7 L 337.1 251.4 L 336.9 252.2 L 336.7 253.0 L 336.6 253.7 L 336.4 254.5 L 336.3 255.3 L 336.2 256.1 L 336.1 256.9 L 336.1 257.6 L 336.0 258.4 L 336.0 259.2 L 336.0 260.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<text x="312.0" y="248.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">53.1°</text>
+</svg>

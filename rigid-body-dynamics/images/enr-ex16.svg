@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 220" width="500" height="220" role="img">
+<title>A steady jet</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="360.0" y1="30.0" x2="360.0" y2="190.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="360.0" y1="30.0" x2="369.0" y2="40.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="360.0" y1="44.0" x2="369.0" y2="54.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="360.0" y1="58.0" x2="369.0" y2="68.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="360.0" y1="72.0" x2="369.0" y2="82.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="360.0" y1="86.0" x2="369.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="360.0" y1="100.0" x2="369.0" y2="110.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="360.0" y1="114.0" x2="369.0" y2="124.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="360.0" y1="128.0" x2="369.0" y2="138.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="360.0" y1="142.0" x2="369.0" y2="152.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="360.0" y1="156.0" x2="369.0" y2="166.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="360.0" y1="170.0" x2="369.0" y2="180.0" stroke="#6b7280" stroke-width="1"/>
+<rect x="120.0" y="95.0" width="236.0" height="16.0" fill="#60a5fa" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="344.0" y="95.0" width="12.0" height="85.0" fill="#60a5fa" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="40.0" y="85.0" width="80.0" height="36.0" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="80.0" y="108.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">hose</text>
+<text x="235.0" y="80.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5 kg every second, 12 m/s</text>
+<line x1="375.0" y1="103.0" x2="435.0" y2="103.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 424.9 107.3 L 435.0 103.0 L 424.9 98.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="444.0" y="108.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">60 N</text>
+</svg>

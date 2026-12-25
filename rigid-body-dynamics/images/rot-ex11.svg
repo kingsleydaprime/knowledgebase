@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" width="560" height="260" role="img">
+<title>The great race</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 520.0 225.0 L 40.0 225.0 L 40.0 42.6 Z" fill="#e5e7eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 477.0 208.7 L 476.9 209.1 L 476.7 209.4 L 476.6 209.8 L 476.4 210.2 L 476.3 210.6 L 476.2 211.0 L 476.0 211.4 L 475.9 211.8 L 475.8 212.2 L 475.7 212.6 L 475.6 213.0 L 475.5 213.4 L 475.4 213.8 L 475.3 214.2 L 475.2 214.6 L 475.1 215.1 L 475.0 215.5 L 474.9 215.9 L 474.8 216.3 L 474.8 216.7 L 474.7 217.1 L 474.6 217.5 L 474.5 217.9 L 474.5 218.3 L 474.4 218.8 L 474.4 219.2 L 474.3 219.6 L 474.3 220.0 L 474.2 220.4 L 474.2 220.8 L 474.2 221.2 L 474.1 221.7 L 474.1 222.1 L 474.1 222.5 L 474.0 222.9 L 474.0 223.3 L 474.0 223.7 L 474.0 224.2 L 474.0 224.6 L 474.0 225.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<text x="459.0" y="218.8" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">θ</text>
+<circle cx="438.7" cy="171.6" r="20" fill="#fcd34d" stroke="#1f2933" stroke-width="2"/>
+<text x="446.7" y="141.6" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ball</text>
+<circle cx="362.0" cy="142.5" r="20" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<text x="370.0" y="112.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">disc</text>
+<circle cx="362.0" cy="142.5" r="3" fill="#1f2933" stroke="none"/>
+<circle cx="256.4" cy="102.4" r="20" fill="#ffffff" stroke="#1f2933" stroke-width="2"/>
+<text x="264.4" y="72.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">hoop</text>
+<ellipse cx="432.7" cy="163.6" rx="7" ry="4" fill="#ffffff"/>
+</svg>

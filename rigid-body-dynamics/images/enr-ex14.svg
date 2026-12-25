@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 220" width="520" height="220" role="img">
+<title>Stepping off a canoe</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 120 140 L 330 140 L 305 172 L 145 172 Z" stroke="#1f2933" stroke-width="2" fill="#fde68a"/>
+<line x1="20.0" y1="165.0" x2="500.0" y2="165.0" stroke="#60a5fa" stroke-width="4"/>
+<text x="225.0" y="160.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">120 kg</text>
+<circle cx="360.0" cy="62.0" r="12" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<line x1="360.0" y1="74.0" x2="360.0" y2="112.0" stroke="#1f2933" stroke-width="5"/>
+<line x1="360.0" y1="112.0" x2="345.0" y2="142.0" stroke="#1f2933" stroke-width="5"/>
+<line x1="360.0" y1="112.0" x2="380.0" y2="138.0" stroke="#1f2933" stroke-width="5"/>
+<line x1="385.0" y1="90.0" x2="455.0" y2="90.0" stroke="#059669" stroke-width="2.8"/>
+<path d="M 444.9 94.3 L 455.0 90.0 L 444.9 85.7" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="464.0" y="95.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">2 m/s</text>
+<line x1="112.0" y1="140.0" x2="74.0" y2="140.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 84.1 135.7 L 74.0 140.0 L 84.1 144.3" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="65.0" y="145.0" font-size="14" fill="#dc2626" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">1 m/s</text>
+<text x="360.0" y="38.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">60 kg</text>
+</svg>

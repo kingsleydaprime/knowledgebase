@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 350" width="540" height="350" role="img">
+<title>Up the ramp</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 500.0 300.0 L 160.0 300.0 L 160.0 45.0 Z" fill="#e5e7eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 463.2 272.4 L 462.8 273.0 L 462.3 273.6 L 461.9 274.2 L 461.5 274.8 L 461.1 275.4 L 460.7 276.1 L 460.3 276.7 L 460.0 277.4 L 459.6 278.0 L 459.3 278.7 L 458.9 279.3 L 458.6 280.0 L 458.3 280.6 L 458.0 281.3 L 457.7 282.0 L 457.4 282.7 L 457.1 283.4 L 456.9 284.1 L 456.6 284.8 L 456.4 285.5 L 456.1 286.2 L 455.9 286.9 L 455.7 287.6 L 455.5 288.3 L 455.3 289.0 L 455.2 289.7 L 455.0 290.4 L 454.9 291.2 L 454.7 291.9 L 454.6 292.6 L 454.5 293.4 L 454.4 294.1 L 454.3 294.8 L 454.2 295.6 L 454.1 296.3 L 454.1 297.0 L 454.1 297.8 L 454.0 298.5 L 454.0 299.3 L 454.0 300.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<text x="441.2" y="285.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">θ</text>
+<path d="M 316.8 102.6 L 372.8 144.6 L 344.0 183.0 L 288.0 141.0 Z" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="302.4" y1="121.8" x2="238.4" y2="73.8" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 249.1 76.5 L 238.4 73.8 L 243.9 83.3" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<text x="278.4" y="78.8" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">100 N</text>
+<line x1="330.4" y1="142.8" x2="330.4" y2="242.8" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 326.1 232.7 L 330.4 242.8 L 334.7 232.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="330.4" y="262.8" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">100 N</text>
+<line x1="344.8" y1="123.6" x2="386.8" y2="67.6" stroke="#059669" stroke-width="2.8"/>
+<path d="M 384.1 78.3 L 386.8 67.6 L 377.3 73.1" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="392.2" y="60.4" font-size="14" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">N = 80 N</text>
+<line x1="347.6" y1="178.2" x2="387.6" y2="208.2" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 376.9 205.5 L 387.6 208.2 L 382.1 198.7" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<text x="403.6" y="195.2" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">20 N</text>
+</svg>

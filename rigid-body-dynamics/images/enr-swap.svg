@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 270" width="600" height="270" role="img">
+<title>Energy changes its form</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 40 40.0 L 45 45.7 L 50 51.3 L 55 56.8 L 60 62.2 L 65 67.5 L 70 72.6 L 75 77.7 L 80 82.6 L 85 87.4 L 90 92.1 L 95 96.7 L 100 101.2 L 105 105.6 L 110 109.9 L 115 114.1 L 120 118.1 L 125 122.0 L 130 125.9 L 135 129.6 L 140 133.2 L 145 136.7 L 150 140.1 L 155 143.3 L 160 146.5 L 165 149.6 L 170 152.5 L 175 155.3 L 180 158.0 L 185 160.7 L 190 163.2 L 195 165.5 L 200 167.8 L 205 170.0 L 210 172.0 L 215 174.0 L 220 175.8 L 225 177.5 L 230 179.1 L 235 180.6 L 240 182.0 L 245 183.3 L 250 184.5 L 255 185.5 L 260 186.4 L 265 187.3 L 270 188.0 L 275 188.6 L 280 189.1 L 285 189.5 L 290 189.8 L 295 189.9 L 300 190.0 L 305 189.9 L 310 189.8 L 315 189.5 L 320 189.1 L 325 188.6 L 330 188.0 L 335 187.3 L 340 186.4 L 345 185.5 L 350 184.5 L 355 183.3 L 360 182.0 L 365 180.6 L 370 179.1 L 375 177.5 L 380 175.8 L 385 174.0 L 390 172.0 L 395 170.0 L 400 167.8 L 405 165.5 L 410 163.2 L 415 160.7 L 420 158.0 L 425 155.3 L 430 152.5 L 435 149.6 L 440 146.5 L 445 143.3 L 450 140.1 L 455 136.7 L 460 133.2 L 465 129.6 L 470 125.9 L 475 122.0 L 480 118.1 L 485 114.1 L 490 109.9 L 495 105.6 L 500 101.2 L 505 96.7 L 510 92.1 L 515 87.4 L 520 82.6 L 525 77.7 L 530 72.6 L 535 67.5 L 540 62.2 L 545 56.8 L 550 51.3 L 555 45.7 L 560 40.0" stroke="#1f2933" stroke-width="2.5" fill="none"/>
+<circle cx="78.0" cy="61.6" r="9" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<rect x="56.0" y="214.0" width="28.0" height="48.0" fill="#2563eb" stroke="#1f2933" stroke-width="1" fill-opacity="0.6"/>
+<rect x="56.0" y="214.0" width="28.0" height="0.0" fill="#d97706" stroke="#1f2933" stroke-width="1" fill-opacity="0.6"/>
+<circle cx="178.0" cy="141.5" r="9" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<rect x="156.0" y="246.7" width="28.0" height="15.3" fill="#2563eb" stroke="#1f2933" stroke-width="1" fill-opacity="0.6"/>
+<rect x="156.0" y="214.0" width="28.0" height="32.7" fill="#d97706" stroke="#1f2933" stroke-width="1" fill-opacity="0.6"/>
+<circle cx="300.0" cy="179.0" r="9" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<rect x="286.0" y="262.0" width="28.0" height="0.0" fill="#2563eb" stroke="#1f2933" stroke-width="1" fill-opacity="0.6"/>
+<rect x="286.0" y="214.0" width="28.0" height="48.0" fill="#d97706" stroke="#1f2933" stroke-width="1" fill-opacity="0.6"/>
+<text x="400.0" y="232.0" font-size="13" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">orange: kinetic, ½mv²</text>
+<text x="400.0" y="254.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">blue: potential, mgh</text>
+</svg>

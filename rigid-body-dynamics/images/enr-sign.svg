@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 190" width="600" height="190" role="img">
+<title>The sign of work</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="15.0" y1="130.0" x2="185.0" y2="130.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="25.0" y1="130.0" x2="15.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="39.0" y1="130.0" x2="29.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="53.0" y1="130.0" x2="43.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="67.0" y1="130.0" x2="57.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="81.0" y1="130.0" x2="71.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="95.0" y1="130.0" x2="85.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="109.0" y1="130.0" x2="99.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="123.0" y1="130.0" x2="113.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="137.0" y1="130.0" x2="127.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="151.0" y1="130.0" x2="141.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="165.0" y1="130.0" x2="155.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="179.0" y1="130.0" x2="169.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<path d="M 75.0 81.0 L 125.0 81.0 L 125.0 129.0 L 75.0 129.0 Z" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="126.0" y1="105.0" x2="174.0" y2="105.0" stroke="#059669" stroke-width="2.8"/>
+<path d="M 163.9 109.3 L 174.0 105.0 L 163.9 100.7" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="183.0" y="110.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">F</text>
+<text x="100.0" y="172.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">helps: W = Fs</text>
+<line x1="70.0" y1="20.0" x2="130.0" y2="20.0" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 119.9 24.3 L 130.0 20.0 L 119.9 15.7" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<text x="62.0" y="25.0" font-size="14" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">s</text>
+<line x1="215.0" y1="130.0" x2="385.0" y2="130.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="225.0" y1="130.0" x2="215.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="239.0" y1="130.0" x2="229.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="253.0" y1="130.0" x2="243.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="267.0" y1="130.0" x2="257.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="281.0" y1="130.0" x2="271.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="295.0" y1="130.0" x2="285.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="309.0" y1="130.0" x2="299.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="323.0" y1="130.0" x2="313.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="337.0" y1="130.0" x2="327.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="351.0" y1="130.0" x2="341.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="365.0" y1="130.0" x2="355.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="379.0" y1="130.0" x2="369.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<path d="M 275.0 81.0 L 325.0 81.0 L 325.0 129.0 L 275.0 129.0 Z" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="300.0" y1="79.0" x2="300.0" y2="45.0" stroke="#6b7280" stroke-width="2.8"/>
+<path d="M 304.3 55.1 L 300.0 45.0 L 295.7 55.1" stroke="#6b7280" stroke-width="2.8" fill="none"/>
+<text x="300.0" y="36.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">F</text>
+<text x="300.0" y="172.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">across: W = 0</text>
+<line x1="270.0" y1="20.0" x2="330.0" y2="20.0" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 319.9 24.3 L 330.0 20.0 L 319.9 15.7" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<text x="262.0" y="25.0" font-size="14" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">s</text>
+<line x1="415.0" y1="130.0" x2="585.0" y2="130.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="425.0" y1="130.0" x2="415.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="439.0" y1="130.0" x2="429.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="453.0" y1="130.0" x2="443.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="467.0" y1="130.0" x2="457.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="481.0" y1="130.0" x2="471.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="495.0" y1="130.0" x2="485.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="509.0" y1="130.0" x2="499.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="523.0" y1="130.0" x2="513.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="537.0" y1="130.0" x2="527.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="551.0" y1="130.0" x2="541.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="565.0" y1="130.0" x2="555.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="579.0" y1="130.0" x2="569.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<path d="M 475.0 81.0 L 525.0 81.0 L 525.0 129.0 L 475.0 129.0 Z" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="474.0" y1="105.0" x2="426.0" y2="105.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 436.1 100.7 L 426.0 105.0 L 436.1 109.3" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="417.0" y="110.0" font-size="14" fill="#dc2626" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">F</text>
+<text x="500.0" y="172.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">against: W = −Fs</text>
+<line x1="470.0" y1="20.0" x2="530.0" y2="20.0" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 519.9 24.3 L 530.0 20.0 L 519.9 15.7" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<text x="462.0" y="25.0" font-size="14" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">s</text>
+</svg>

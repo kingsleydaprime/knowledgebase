@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 345" width="560" height="345" role="img">
+<title>A block pulled across a table</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 30.0 170.0 L 400.0 170.0 L 400.0 190.0 L 30.0 190.0 Z" fill="#e5e7eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="60.0" y1="190.0" x2="60.0" y2="320.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="370.0" y1="190.0" x2="370.0" y2="320.0" stroke="#1f2933" stroke-width="3"/>
+<circle cx="415.0" cy="150.0" r="17" fill="#e5e7eb" stroke="#1f2933" stroke-width="2"/>
+<circle cx="415.0" cy="150.0" r="3" fill="#1f2933" stroke="none"/>
+<path d="M 160.0 115.0 L 240.0 115.0 L 240.0 169.0 L 160.0 169.0 Z" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="200.0" y="147.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">6 kg</text>
+<line x1="240.0" y1="133.0" x2="415.0" y2="133.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="432.0" y1="150.0" x2="432.0" y2="225.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 404.0 225.0 L 460.0 225.0 L 460.0 271.0 L 404.0 271.0 Z" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="432.0" y="253.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4 kg</text>
+<line x1="200.0" y1="170.0" x2="200.0" y2="250.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 195.7 239.9 L 200.0 250.0 L 204.3 239.9" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="200.0" y="270.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">60 N</text>
+<line x1="200.0" y1="115.0" x2="200.0" y2="45.0" stroke="#059669" stroke-width="2.8"/>
+<path d="M 204.3 55.1 L 200.0 45.0 L 195.7 55.1" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="200.0" y="36.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">N</text>
+<line x1="242.0" y1="133.0" x2="322.0" y2="133.0" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 311.9 137.3 L 322.0 133.0 L 311.9 128.7" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<text x="290.0" y="122.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">T</text>
+<line x1="160.0" y1="160.0" x2="90.0" y2="160.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 100.1 155.7 L 90.0 160.0 L 100.1 164.3" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<text x="81.0" y="165.0" font-size="14" fill="#d97706" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">friction</text>
+<line x1="432.0" y1="271.0" x2="432.0" y2="307.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 427.7 296.9 L 432.0 307.0 L 436.3 296.9" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="432.0" y="327.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">40 N</text>
+<line x1="438.0" y1="224.0" x2="438.0" y2="179.0" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 442.3 189.1 L 438.0 179.0 L 433.7 189.1" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<text x="450.0" y="206.5" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">T</text>
+</svg>

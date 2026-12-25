@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 250" width="460" height="250" role="img">
+<title>Angular momentum of a particle</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="180.0" cy="200.0" r="5" fill="#1f2933" stroke="none"/>
+<text x="180.0" y="224.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<line x1="40.0" y1="70.0" x2="420.0" y2="70.0" stroke="#6b7280" stroke-width="1.5" stroke-dasharray="6 5"/>
+<circle cx="320.0" cy="70.0" r="11" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<line x1="309.0" y1="70.0" x2="219.0" y2="70.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 229.1 65.7 L 219.0 70.0 L 229.1 74.3" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="264.0" y="61.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mv</text>
+<line x1="180.0" y1="200.0" x2="180.0" y2="70.0" stroke="#2563eb" stroke-width="2.4"/>
+<text x="168.0" y="140.0" font-size="14" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">d</text>
+<line x1="180.0" y1="82.0" x2="192.0" y2="82.0" stroke="#1f2933" stroke-width="1.3"/>
+<line x1="192.0" y1="82.0" x2="192.0" y2="70.0" stroke="#1f2933" stroke-width="1.3"/>
+<path d="M 217.6 186.3 L 216.7 184.1 L 215.6 181.8 L 214.5 179.7 L 213.2 177.6 L 211.7 175.6 L 210.2 173.8 L 208.5 172.0 L 206.8 170.3 L 204.9 168.7 L 202.9 167.2 L 200.9 165.9 L 198.8 164.7 L 196.6 163.6 L 194.3 162.7 L 192.0 161.9 L 189.7 161.2 L 187.3 160.7 L 184.9 160.3 L 182.4 160.1 L 180.0 160.0 L 177.6 160.1 L 175.1 160.3 L 172.7 160.7 L 170.3 161.2 L 168.0 161.9 L 165.7 162.7 L 163.4 163.6 L 161.2 164.7 L 159.1 165.9 L 157.1 167.2 L 155.1 168.7 L 153.2 170.3 L 151.5 172.0 L 149.8 173.8 L 148.3 175.6 L 146.8 177.6 L 145.5 179.7 L 144.4 181.8 L 143.3 184.1 L 142.4 186.3" stroke="#059669" stroke-width="1.8" fill="none"/>
+<line x1="144.4" y1="181.8" x2="142.4" y2="186.3" stroke="#059669" stroke-width="1.8"/>
+<path d="M 142.5 175.3 L 142.4 186.3 L 150.4 178.7" stroke="#059669" stroke-width="1.8" fill="none"/>
+</svg>

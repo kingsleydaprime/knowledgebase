@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 230" width="560" height="230" role="img">
+<title>Two trucks lock together</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="95.0" x2="540.0" y2="95.0" stroke="#1f2933" stroke-width="2"/>
+<text x="14.0" y="75.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">before</text>
+<path d="M 105.0 46.0 L 195.0 46.0 L 195.0 92.0 L 105.0 92.0 Z" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="150.0" y="74.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3 t</text>
+<path d="M 351.0 58.0 L 409.0 58.0 L 409.0 92.0 L 351.0 92.0 Z" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="380.0" y="80.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1 t</text>
+<line x1="70.0" y1="205.0" x2="540.0" y2="205.0" stroke="#1f2933" stroke-width="2"/>
+<text x="14.0" y="185.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">after</text>
+<path d="M 215.0 156.0 L 305.0 156.0 L 305.0 202.0 L 215.0 202.0 Z" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="260.0" y="184.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3 t</text>
+<path d="M 306.0 168.0 L 364.0 168.0 L 364.0 202.0 L 306.0 202.0 Z" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="335.0" y="190.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1 t</text>
+<line x1="198.0" y1="69.0" x2="258.0" y2="69.0" stroke="#059669" stroke-width="2.8"/>
+<path d="M 247.9 73.3 L 258.0 69.0 L 247.9 64.7" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="267.0" y="74.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">4 m/s</text>
+<text x="380.0" y="45.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">at rest</text>
+<line x1="368.0" y1="185.0" x2="416.0" y2="185.0" stroke="#059669" stroke-width="2.8"/>
+<path d="M 405.9 189.3 L 416.0 185.0 L 405.9 180.7" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="425.0" y="190.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">3 m/s</text>
+</svg>

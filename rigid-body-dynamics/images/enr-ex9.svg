@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 170" width="520" height="170" role="img">
+<title>A free kick</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="20.0" y1="130.0" x2="500.0" y2="130.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="30.0" y1="130.0" x2="20.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="44.0" y1="130.0" x2="34.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="58.0" y1="130.0" x2="48.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="72.0" y1="130.0" x2="62.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="86.0" y1="130.0" x2="76.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="100.0" y1="130.0" x2="90.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="114.0" y1="130.0" x2="104.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="128.0" y1="130.0" x2="118.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="142.0" y1="130.0" x2="132.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="156.0" y1="130.0" x2="146.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="170.0" y1="130.0" x2="160.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="184.0" y1="130.0" x2="174.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="198.0" y1="130.0" x2="188.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="212.0" y1="130.0" x2="202.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="226.0" y1="130.0" x2="216.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="240.0" y1="130.0" x2="230.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="254.0" y1="130.0" x2="244.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="268.0" y1="130.0" x2="258.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="282.0" y1="130.0" x2="272.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="296.0" y1="130.0" x2="286.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="310.0" y1="130.0" x2="300.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="324.0" y1="130.0" x2="314.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="338.0" y1="130.0" x2="328.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="352.0" y1="130.0" x2="342.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="366.0" y1="130.0" x2="356.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="380.0" y1="130.0" x2="370.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="394.0" y1="130.0" x2="384.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="408.0" y1="130.0" x2="398.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="422.0" y1="130.0" x2="412.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="436.0" y1="130.0" x2="426.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="450.0" y1="130.0" x2="440.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="464.0" y1="130.0" x2="454.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="478.0" y1="130.0" x2="468.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="492.0" y1="130.0" x2="482.0" y2="139.0" stroke="#6b7280" stroke-width="1"/>
+<circle cx="130.0" cy="114.0" r="15" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<text x="130.0" y="84.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">at rest</text>
+<line x1="40.0" y1="114.0" x2="108.0" y2="114.0" stroke="#dc2626" stroke-width="5"/>
+<path d="M 97.9 118.3 L 108.0 114.0 L 97.9 109.7" stroke="#dc2626" stroke-width="5" fill="none"/>
+<text x="70.0" y="98.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">8 N s</text>
+<circle cx="320.0" cy="114.0" r="15" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<line x1="338.0" y1="114.0" x2="423.0" y2="114.0" stroke="#059669" stroke-width="2.8"/>
+<path d="M 412.9 118.3 L 423.0 114.0 L 412.9 109.7" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="432.0" y="119.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">20 m/s</text>
+<text x="130.0" y="40.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">before</text>
+<text x="340.0" y="40.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">after</text>
+</svg>

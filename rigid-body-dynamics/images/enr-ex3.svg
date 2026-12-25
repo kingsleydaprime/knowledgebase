@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 220" width="560" height="220" role="img">
+<title>Fired by a spring</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="30.0" y1="85.0" x2="530.0" y2="85.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="40.0" y1="85.0" x2="30.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="54.0" y1="85.0" x2="44.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="68.0" y1="85.0" x2="58.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="82.0" y1="85.0" x2="72.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="96.0" y1="85.0" x2="86.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="110.0" y1="85.0" x2="100.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="124.0" y1="85.0" x2="114.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="138.0" y1="85.0" x2="128.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="152.0" y1="85.0" x2="142.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="166.0" y1="85.0" x2="156.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="180.0" y1="85.0" x2="170.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="194.0" y1="85.0" x2="184.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="208.0" y1="85.0" x2="198.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="222.0" y1="85.0" x2="212.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="236.0" y1="85.0" x2="226.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="250.0" y1="85.0" x2="240.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="264.0" y1="85.0" x2="254.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="278.0" y1="85.0" x2="268.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="292.0" y1="85.0" x2="282.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="306.0" y1="85.0" x2="296.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="320.0" y1="85.0" x2="310.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="334.0" y1="85.0" x2="324.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="348.0" y1="85.0" x2="338.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="362.0" y1="85.0" x2="352.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="376.0" y1="85.0" x2="366.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="390.0" y1="85.0" x2="380.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="404.0" y1="85.0" x2="394.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="418.0" y1="85.0" x2="408.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="432.0" y1="85.0" x2="422.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="446.0" y1="85.0" x2="436.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="460.0" y1="85.0" x2="450.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="474.0" y1="85.0" x2="464.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="488.0" y1="85.0" x2="478.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="502.0" y1="85.0" x2="492.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="516.0" y1="85.0" x2="506.0" y2="94.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="40.0" y1="30.0" x2="40.0" y2="85.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="40.0" y1="30.0" x2="31.0" y2="40.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="40.0" y1="44.0" x2="31.0" y2="54.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="40.0" y1="58.0" x2="31.0" y2="68.0" stroke="#6b7280" stroke-width="1"/>
+<path d="M 40 63 L 44.4 51 L 53.1 75 L 61.9 51 L 70.6 75 L 79.4 51 L 88.1 75 L 96.9 51 L 105.6 75 L 110 63" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<text x="400.0" y="40.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">squeezed: ½kx² = 4 J</text>
+<path d="M 110.0 42.0 L 154.0 42.0 L 154.0 84.0 L 110.0 84.0 Z" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="30.0" y1="190.0" x2="530.0" y2="190.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="40.0" y1="190.0" x2="30.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="54.0" y1="190.0" x2="44.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="68.0" y1="190.0" x2="58.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="82.0" y1="190.0" x2="72.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="96.0" y1="190.0" x2="86.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="110.0" y1="190.0" x2="100.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="124.0" y1="190.0" x2="114.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="138.0" y1="190.0" x2="128.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="152.0" y1="190.0" x2="142.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="166.0" y1="190.0" x2="156.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="180.0" y1="190.0" x2="170.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="194.0" y1="190.0" x2="184.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="208.0" y1="190.0" x2="198.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="222.0" y1="190.0" x2="212.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="236.0" y1="190.0" x2="226.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="250.0" y1="190.0" x2="240.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="264.0" y1="190.0" x2="254.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="278.0" y1="190.0" x2="268.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="292.0" y1="190.0" x2="282.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="306.0" y1="190.0" x2="296.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="320.0" y1="190.0" x2="310.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="334.0" y1="190.0" x2="324.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="348.0" y1="190.0" x2="338.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="362.0" y1="190.0" x2="352.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="376.0" y1="190.0" x2="366.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="390.0" y1="190.0" x2="380.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="404.0" y1="190.0" x2="394.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="418.0" y1="190.0" x2="408.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="432.0" y1="190.0" x2="422.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="446.0" y1="190.0" x2="436.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="460.0" y1="190.0" x2="450.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="474.0" y1="190.0" x2="464.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="488.0" y1="190.0" x2="478.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="502.0" y1="190.0" x2="492.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="516.0" y1="190.0" x2="506.0" y2="199.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="40.0" y1="135.0" x2="40.0" y2="190.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="40.0" y1="135.0" x2="31.0" y2="145.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="40.0" y1="149.0" x2="31.0" y2="159.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="40.0" y1="163.0" x2="31.0" y2="173.0" stroke="#6b7280" stroke-width="1"/>
+<path d="M 40 168 L 47.5 156 L 62.5 180 L 77.5 156 L 92.5 180 L 107.5 156 L 122.5 180 L 137.5 156 L 152.5 180 L 160 168" stroke="#1f2933" stroke-width="2.2" fill="none"/>
+<text x="400.0" y="145.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">let go: ½mv² = 4 J</text>
+<path d="M 238.0 147.0 L 282.0 147.0 L 282.0 189.0 L 238.0 189.0 Z" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="285.0" y1="168.0" x2="345.0" y2="168.0" stroke="#059669" stroke-width="2.8"/>
+<path d="M 334.9 172.3 L 345.0 168.0 L 334.9 163.7" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="354.0" y="173.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">4 m/s</text>
+</svg>

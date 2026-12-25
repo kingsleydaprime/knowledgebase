@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 230" width="600" height="230" role="img">
+<title>Head-on</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="18.0" y="80.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">before</text>
+<line x1="75.0" y1="100.0" x2="585.0" y2="100.0" stroke="#1f2933" stroke-width="2"/>
+<circle cx="150.0" cy="73.0" r="27" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<text x="150.0" y="78.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3 kg</text>
+<line x1="180.0" y1="73.0" x2="234.0" y2="73.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 223.9 77.3 L 234.0 73.0 L 223.9 68.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="243.0" y="78.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">4 m/s</text>
+<circle cx="450.0" cy="83.0" r="17" fill="#dbeafe" stroke="#1f2933" stroke-width="2"/>
+<text x="450.0" y="88.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<line x1="430.0" y1="83.0" x2="376.0" y2="83.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 386.1 78.7 L 376.0 83.0 L 386.1 87.3" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="367.0" y="88.0" font-size="13" fill="#dc2626" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">4 m/s</text>
+<text x="18.0" y="190.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">after</text>
+<line x1="75.0" y1="210.0" x2="585.0" y2="210.0" stroke="#1f2933" stroke-width="2"/>
+<circle cx="230.0" cy="183.0" r="27" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<text x="230.0" y="188.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3 kg</text>
+<line x1="260.0" y1="183.0" x2="284.0" y2="183.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 273.9 187.3 L 284.0 183.0 L 273.9 178.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="293.0" y="188.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">1 m/s</text>
+<circle cx="380.0" cy="193.0" r="17" fill="#dbeafe" stroke="#1f2933" stroke-width="2"/>
+<text x="380.0" y="198.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<line x1="400.0" y1="193.0" x2="464.0" y2="193.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 453.9 197.3 L 464.0 193.0 L 453.9 188.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="473.0" y="198.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">5 m/s</text>
+</svg>

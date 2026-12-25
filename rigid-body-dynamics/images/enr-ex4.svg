@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 290" width="440" height="290" role="img">
+<title>A twisting slide</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="30.0" y1="250.0" x2="420.0" y2="250.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="40.0" y1="250.0" x2="30.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="54.0" y1="250.0" x2="44.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="68.0" y1="250.0" x2="58.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="82.0" y1="250.0" x2="72.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="96.0" y1="250.0" x2="86.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="110.0" y1="250.0" x2="100.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="124.0" y1="250.0" x2="114.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="138.0" y1="250.0" x2="128.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="152.0" y1="250.0" x2="142.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="166.0" y1="250.0" x2="156.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="180.0" y1="250.0" x2="170.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="194.0" y1="250.0" x2="184.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="208.0" y1="250.0" x2="198.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="222.0" y1="250.0" x2="212.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="236.0" y1="250.0" x2="226.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="250.0" y1="250.0" x2="240.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="264.0" y1="250.0" x2="254.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="278.0" y1="250.0" x2="268.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="292.0" y1="250.0" x2="282.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="306.0" y1="250.0" x2="296.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="320.0" y1="250.0" x2="310.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="334.0" y1="250.0" x2="324.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="348.0" y1="250.0" x2="338.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="362.0" y1="250.0" x2="352.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="376.0" y1="250.0" x2="366.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="390.0" y1="250.0" x2="380.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="404.0" y1="250.0" x2="394.0" y2="259.0" stroke="#6b7280" stroke-width="1"/>
+<path d="M 90 50 C 200 50 60 130 170 140 S 160 215 260 225 S 330 248 390 248" stroke="#2563eb" stroke-width="6" fill="none"/>
+<line x1="80.0" y1="50.0" x2="80.0" y2="250.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="50.0" y1="50.0" x2="50.0" y2="250.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="55.0" y1="50.0" x2="45.0" y2="50.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="55.0" y1="250.0" x2="45.0" y2="250.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="40.0" y="155.0" font-size="13.5" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">5 m</text>
+<circle cx="95.0" cy="38.0" r="9" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<line x1="330.0" y1="225.0" x2="390.0" y2="225.0" stroke="#059669" stroke-width="2.8"/>
+<path d="M 379.9 229.3 L 390.0 225.0 L 379.9 220.7" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="360.0" y="214.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">10 m/s</text>
+</svg>

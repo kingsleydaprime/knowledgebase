@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 190" width="640" height="190" role="img">
+<title>Five bodies</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="70" cy="80" r="38" fill="none" stroke="#1f2933" stroke-width="6"/>
+<circle cx="70.0" cy="80.0" r="4" fill="#dc2626" stroke="none"/>
+<circle cx="190.0" cy="80.0" r="40" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<circle cx="190.0" cy="80.0" r="4" fill="#1f2933" stroke="none"/>
+<circle cx="190.0" cy="80.0" r="4" fill="#dc2626" stroke="none"/>
+<circle cx="310.0" cy="80.0" r="40" fill="#fcd34d" stroke="#1f2933" stroke-width="2"/>
+<ellipse cx="298" cy="66" rx="14" ry="9" fill="#ffffff" fill-opacity="0.7"/>
+<circle cx="310.0" cy="80.0" r="4" fill="#dc2626" stroke="none"/>
+<line x1="385.0" y1="80.0" x2="485.0" y2="80.0" stroke="#1f2933" stroke-width="7"/>
+<circle cx="435.0" cy="80.0" r="5" fill="#dc2626" stroke="none"/>
+<line x1="525.0" y1="80.0" x2="625.0" y2="80.0" stroke="#1f2933" stroke-width="7"/>
+<circle cx="525.0" cy="80.0" r="5" fill="#dc2626" stroke="none"/>
+<text x="70.0" y="150.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">hoop</text>
+<text x="70.0" y="173.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mr²</text>
+<text x="190.0" y="150.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">disc</text>
+<text x="190.0" y="173.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">½mr²</text>
+<text x="310.0" y="150.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">solid ball</text>
+<text x="310.0" y="173.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">⅖mr²</text>
+<text x="435.0" y="150.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">rod, middle</text>
+<text x="435.0" y="173.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ml²/12</text>
+<text x="572.0" y="150.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">rod, end</text>
+<text x="572.0" y="173.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ml²/3</text>
+</svg>

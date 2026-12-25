@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 350" width="520" height="350" role="img">
+<title>A box on a rough slope</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 480.0 300.0 L 140.0 300.0 L 140.0 45.0 Z" fill="#e5e7eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 443.2 272.4 L 442.8 273.0 L 442.3 273.6 L 441.9 274.2 L 441.5 274.8 L 441.1 275.4 L 440.7 276.1 L 440.3 276.7 L 440.0 277.4 L 439.6 278.0 L 439.3 278.7 L 438.9 279.3 L 438.6 280.0 L 438.3 280.6 L 438.0 281.3 L 437.7 282.0 L 437.4 282.7 L 437.1 283.4 L 436.9 284.1 L 436.6 284.8 L 436.4 285.5 L 436.1 286.2 L 435.9 286.9 L 435.7 287.6 L 435.5 288.3 L 435.3 289.0 L 435.2 289.7 L 435.0 290.4 L 434.9 291.2 L 434.7 291.9 L 434.6 292.6 L 434.5 293.4 L 434.4 294.1 L 434.3 294.8 L 434.2 295.6 L 434.1 296.3 L 434.1 297.0 L 434.1 297.8 L 434.0 298.5 L 434.0 299.3 L 434.0 300.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<text x="421.2" y="285.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">θ</text>
+<path d="M 296.8 102.6 L 352.8 144.6 L 324.0 183.0 L 268.0 141.0 Z" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="310.4" y1="142.8" x2="310.4" y2="262.8" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 306.1 252.7 L 310.4 262.8 L 314.7 252.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="310.4" y="282.8" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">100 N</text>
+<line x1="310.4" y1="142.8" x2="396.0" y2="207.0" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 385.3 204.3 L 396.0 207.0 L 390.5 197.5" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<text x="403.2" y="223.4" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">60 N</text>
+<line x1="310.4" y1="142.8" x2="252.8" y2="219.6" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 255.5 208.9 L 252.8 219.6 L 262.3 214.1" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<text x="247.4" y="237.8" font-size="14" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">80 N</text>
+<line x1="324.8" y1="123.6" x2="372.8" y2="59.6" stroke="#059669" stroke-width="2.8"/>
+<path d="M 370.1 70.3 L 372.8 59.6 L 363.3 65.1" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="378.2" y="52.4" font-size="14" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">N = 80 N</text>
+<line x1="272.8" y1="134.6" x2="224.8" y2="98.6" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 235.5 101.3 L 224.8 98.6 L 230.3 108.1" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<text x="235.6" y="84.2" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">40 N</text>
+</svg>

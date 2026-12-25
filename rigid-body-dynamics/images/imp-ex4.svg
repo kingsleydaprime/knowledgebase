@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 270" width="420" height="270" role="img">
+<title>Energy before and after</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="50.0" y1="230.0" x2="380.0" y2="230.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="90.0" y="50.0" width="80.0" height="180.0" fill="#2563eb" stroke="#1f2933" stroke-width="1.5" fill-opacity="0.55"/>
+<text x="130.0" y="145.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">36 J</text>
+<rect x="240.0" y="185.0" width="100.0" height="45.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.5" fill-opacity="0.55"/>
+<text x="290.0" y="212.5" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2 kg: 9 J</text>
+<rect x="240.0" y="95.0" width="100.0" height="90.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="0.55"/>
+<text x="290.0" y="145.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1 kg: 18 J</text>
+<rect x="240.0" y="50.0" width="100.0" height="45.0" fill="#dc2626" stroke="#1f2933" stroke-width="1.5" fill-opacity="0.55"/>
+<text x="290.0" y="77.5" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">lost: 9 J</text>
+<text x="130.0" y="252.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">before</text>
+<text x="290.0" y="252.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">after</text>
+</svg>

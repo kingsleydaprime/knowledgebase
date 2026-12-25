@@ -22,7 +22,7 @@ By the end of this lesson you can:
 
 Statics asks what keeps a still thing still. This subject asks the moving version: given forces on a particle or solid body, how will it move? The planned route begins with a single particle, then turns to rigid bodies, their inertia, angular momentum, rotation, rolling, free spinning motion and spinning tops.
 
-The subject exists because moving machines cannot be designed from still pictures alone. Wheels roll, arms swing, satellites spin, and tops precess; each needs a way to connect forces to motion over time. The two lessons on kinematics are written, and the rest are coming soon.
+The subject exists because moving machines cannot be designed from still pictures alone. Wheels roll, arms swing, satellites spin, and tops precess; each needs a way to connect forces to motion over time. The lessons on particles, on systems, and on turning and rolling in a plane are written, and the rest are coming soon.
 
 ## Think of it like this
 <!-- bite: 7bf6d686-2993-42ce-9a62-5e1f0885b660 -->
@@ -34,25 +34,25 @@ Think of throwing a ball, then a spinning top. A ball can be pictured, roughly, 
 ## What you'll learn in this subject
 <!-- bite: 869f4fab-71c6-40ea-96ec-5db530a33b2e -->
 
-The first topic is written. The others are planned and coming soon.
+The topics without a note are written. The others are coming soon.
 
 - **[[rigid-body-dynamics/01-kinematics-of-a-particle/01-kinematics-of-a-particle-1|Kinematics of a particle]]**: position, velocity and acceleration along straight and curved paths.
-- **Kinetics of a particle** — coming soon: forces and acceleration, writing the equations of motion.
-- **Energy and momentum methods** — coming soon: work and energy, and impulse and momentum, as shortcuts to motion.
-- **Impulsive motion** — coming soon: sudden blows and collisions.
+- **Kinetics of a particle**: forces and acceleration, writing the equations of motion.
+- **Energy and momentum methods**: work and energy, and impulse and momentum, as shortcuts to motion.
+- **Impulsive motion**: sudden blows and collisions.
 - **Particle dynamics and moving axes** — coming soon: a review of particle motion, using a three-dimensional projectile to introduce moving axes.
 - **Motion in an electromagnetic field** — coming soon: a charged particle in general electric and magnetic fields.
 - **Rigid bodies and the key theorems** — coming soon: what makes a body rigid, and the theorems its motion rests on.
 - **Moments and products of inertia** — coming soon: how mass spread about an axis resists turning.
 - **The inertia tensor** — coming soon: all those moments and products in one matrix, and principal axes.
 - **Angular velocity and angular momentum** — coming soon: spin as a vector, and the momentum it carries.
-- **Systems of particles and rigid bodies** — coming soon: the rate of change of angular momentum for many particles and for a rigid body.
-- **Rotation about a fixed axis and plane motion** — coming soon: a rigid body turning about a fixed axis, and moving in a plane.
+- **Systems of particles and rigid bodies**: the rate of change of angular momentum for many particles and for a rigid body.
+- **Rotation about a fixed axis and plane motion**: a rigid body turning about a fixed axis, and moving in a plane.
 - **Rolling** — coming soon: wheels, balls and cylinders rolling without slipping.
 - **Motion under no forces** — coming soon: a body spinning freely, and Euler's equations.
 - **Spinning tops and gyrostats** — coming soon: precession and nutation of tops and gyroscopes.
 
-By the end of the planned subject, you would be expected to describe particle motion, write equations of motion, use energy and momentum methods, and then describe a rigid body's turning and spinning with inertia, angular momentum, rolling and free motion. That is where the subject is going. Today you can read the first step.
+By the end of the planned subject, you would be expected to describe particle motion, write equations of motion, use energy and momentum methods, and then describe a rigid body's turning and spinning with inertia, angular momentum, rolling and free motion. The particle part, and turning in a plane, are ready to read today.
 
 Read in order; the route moves from particles to rigid bodies, so early stops prepare later ones.
 

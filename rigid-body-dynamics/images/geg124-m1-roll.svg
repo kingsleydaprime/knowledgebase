@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" width="520" height="270" role="img">
+<title>A cylinder on a slope</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 480.0 230.0 L 100.0 230.0 L 100.0 10.6 Z" fill="#e5e7eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 440.2 207.0 L 439.9 207.5 L 439.6 208.1 L 439.3 208.6 L 439.0 209.1 L 438.7 209.7 L 438.5 210.2 L 438.2 210.7 L 438.0 211.3 L 437.7 211.8 L 437.5 212.4 L 437.3 213.0 L 437.1 213.5 L 436.8 214.1 L 436.6 214.6 L 436.4 215.2 L 436.3 215.8 L 436.1 216.4 L 435.9 216.9 L 435.7 217.5 L 435.6 218.1 L 435.4 218.7 L 435.3 219.3 L 435.1 219.8 L 435.0 220.4 L 434.9 221.0 L 434.8 221.6 L 434.7 222.2 L 434.6 222.8 L 434.5 223.4 L 434.4 224.0 L 434.3 224.6 L 434.3 225.2 L 434.2 225.8 L 434.1 226.4 L 434.1 227.0 L 434.1 227.6 L 434.0 228.2 L 434.0 228.8 L 434.0 229.4 L 434.0 230.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<text x="420.1" y="219.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">30°</text>
+<circle cx="300.8" cy="80.4" r="40" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<circle cx="300.8" cy="80.4" r="4" fill="#1f2933" stroke="none"/>
+<text x="288.8" y="72.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">G</text>
+<line x1="300.8" y1="80.4" x2="300.8" y2="170.4" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 296.5 160.2 L 300.8 170.4 L 305.1 160.2" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="300.8" y="190.4" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mg</text>
+<line x1="280.8" y1="115.0" x2="220.2" y2="80.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 231.1 81.4 L 220.2 80.0 L 226.8 88.8" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<text x="246.5" y="74.4" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">F</text>
+<line x1="280.8" y1="115.0" x2="330.8" y2="28.4" stroke="#059669" stroke-width="2.8"/>
+<path d="M 329.5 39.3 L 330.8 28.4 L 322.0 35.0" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="348.1" y="38.4" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">N</text>
+</svg>
