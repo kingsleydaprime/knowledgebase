@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 561 130" width="561" height="130" role="img">
+<title>Two ways to break</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-24.6 -21.4)">
+<text x="50.0" y="53.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Cl</text>
+<text x="130.0" y="53.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Cl</text>
+<circle cx="86.0" cy="41.0" r="4" fill="#dc2626" stroke="none"/>
+<circle cx="86.0" cy="53.0" r="4" fill="#dc2626" stroke="none"/>
+<line x1="164.0" y1="46.0" x2="224.0" y2="46.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 213.9 50.3 L 224.0 46.0 L 213.9 41.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<text x="270.0" y="53.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Cl•</text>
+<text x="340.0" y="53.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">•Cl</text>
+<text x="390.0" y="52.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">homolytic: one each</text>
+<text x="50.0" y="133.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<text x="130.0" y="133.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Br</text>
+<circle cx="86.0" cy="121.0" r="4" fill="#dc2626" stroke="none"/>
+<circle cx="86.0" cy="133.0" r="4" fill="#dc2626" stroke="none"/>
+<line x1="164.0" y1="126.0" x2="224.0" y2="126.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 213.9 130.3 L 224.0 126.0 L 213.9 121.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<text x="270.0" y="133.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C⁺</text>
+<text x="340.0" y="133.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Br⁻</text>
+<text x="390.0" y="132.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">heterolytic: one takes both</text>
+</g>
+</svg>

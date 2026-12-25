@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 120" width="700" height="120" role="img">
+<title>Count</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="10.0" y="14.0" width="217.3" height="40.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="118.7" y="39.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2 in, 2 out</text>
+<rect x="10.0" y="62.0" width="217.3" height="36.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="118.7" y="85.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">substitution</text>
+<rect x="241.3" y="14.0" width="217.3" height="40.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="350.0" y="39.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2 in, 1 out</text>
+<rect x="241.3" y="62.0" width="217.3" height="36.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="350.0" y="85.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">addition: a pi bond goes</text>
+<rect x="472.7" y="14.0" width="217.3" height="40.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="581.3" y="39.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">a small one leaves</text>
+<rect x="472.7" y="62.0" width="217.3" height="36.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="581.3" y="85.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">elimination: a pi bond comes</text>
+</svg>

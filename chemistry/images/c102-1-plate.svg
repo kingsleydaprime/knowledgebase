@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 310 258" width="310" height="258" role="img">
+<title>A plate</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-46.0 -6.0)">
+<rect x="60.0" y="20.0" width="110.0" height="230.0" fill="#f8fafc" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="60.0" y1="230.0" x2="170.0" y2="230.0" stroke="#6b7280" stroke-width="1.6"/>
+<line x1="60.0" y1="41.0" x2="170.0" y2="41.0" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="115.0" cy="154.4" r="8" fill="#7c3aed" stroke="#1f2933"/>
+<line x1="196.0" y1="230.0" x2="196.0" y2="41.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="191.0" y1="230.0" x2="201.0" y2="230.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="191.0" y1="41.0" x2="201.0" y2="41.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="196.0" y="140.5" font-size="13.5" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif"></text>
+<text x="208.0" y="100.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">9.0 cm</text>
+<line x1="280.0" y1="230.0" x2="280.0" y2="154.4" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="275.0" y1="230.0" x2="285.0" y2="230.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="275.0" y1="154.4" x2="285.0" y2="154.4" stroke="#6b7280" stroke-width="1.5"/>
+<text x="280.0" y="197.2" font-size="13.5" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif"></text>
+<text x="292.0" y="198.0" font-size="15" fill="#7c3aed" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">3.6 cm</text>
+<line x1="125.0" y1="154.4" x2="280.0" y2="154.4" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4 4"/>
+</g>
+</svg>

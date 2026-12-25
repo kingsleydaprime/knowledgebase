@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 305 318" width="305" height="318" role="img">
+<title>The refinery column</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-46.0 -2.0)">
+<rect x="60.0" y="16.0" width="130.0" height="58.0" fill="#e0f2fe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<line x1="192.0" y1="45.0" x2="242.0" y2="45.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 231.9 49.3 L 242.0 45.0 L 231.9 40.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<text x="252.0" y="42.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">gas</text>
+<text x="252.0" y="60.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">below 30 °C</text>
+<rect x="60.0" y="74.0" width="130.0" height="58.0" fill="#fef9c3" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<line x1="192.0" y1="103.0" x2="242.0" y2="103.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 231.9 107.3 L 242.0 103.0 L 231.9 98.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<text x="252.0" y="100.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">petrol</text>
+<text x="252.0" y="118.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">30–180 °C</text>
+<rect x="60.0" y="132.0" width="130.0" height="58.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<line x1="192.0" y1="161.0" x2="242.0" y2="161.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 231.9 165.3 L 242.0 161.0 L 231.9 156.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<text x="252.0" y="158.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">kerosene</text>
+<text x="252.0" y="176.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">180–260 °C</text>
+<rect x="60.0" y="190.0" width="130.0" height="58.0" fill="#fbbf24" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<line x1="192.0" y1="219.0" x2="242.0" y2="219.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 231.9 223.3 L 242.0 219.0 L 231.9 214.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<text x="252.0" y="216.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">diesel</text>
+<text x="252.0" y="234.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">260–350 °C</text>
+<rect x="60.0" y="248.0" width="130.0" height="58.0" fill="#44403c" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<line x1="192.0" y1="277.0" x2="242.0" y2="277.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 231.9 281.3 L 242.0 277.0 L 231.9 272.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<text x="252.0" y="274.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">bitumen</text>
+<text x="252.0" y="292.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">above 350 °C</text>
+</g>
+</svg>

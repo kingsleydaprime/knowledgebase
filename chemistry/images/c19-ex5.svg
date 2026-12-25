@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 473 140" width="473" height="140" role="img">
+<title>Count the pi electrons</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-34.8 -24.0)">
+<path d="M 80.0 38.0 L 111.2 56.0 L 111.2 92.0 L 80.0 110.0 L 48.8 92.0 L 48.8 56.0 Z" fill="none" stroke="#1f2933" stroke-width="2.6" fill-opacity="1"/>
+<circle cx="80.0" cy="74.0" r="20.9" fill="none" stroke="#1f2933"/>
+<path d="M 220.0 44.0 L 280.0 44.0 L 280.0 104.0 L 220.0 104.0 Z" fill="none" stroke="#1f2933" stroke-width="2.6" fill-opacity="1"/>
+<line x1="227.0" y1="51.0" x2="273.0" y2="51.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="227.0" y1="97.0" x2="273.0" y2="97.0" stroke="#1f2933" stroke-width="2.2"/>
+<path d="M 400.0 38.0 L 431.2 56.0 L 431.2 92.0 L 400.0 110.0 L 368.8 92.0 L 368.8 56.0 Z" fill="none" stroke="#1f2933" stroke-width="2.6" fill-opacity="1"/>
+<circle cx="400.0" cy="74.0" r="20.9" fill="none" stroke="#1f2933"/>
+<path d="M 462.4 38.0 L 493.5 56.0 L 493.5 92.0 L 462.4 110.0 L 431.2 92.0 L 431.2 56.0 Z" fill="none" stroke="#1f2933" stroke-width="2.6" fill-opacity="1"/>
+<circle cx="462.4" cy="74.0" r="20.9" fill="none" stroke="#1f2933"/>
+<text x="80.0" y="146.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">6: yes</text>
+<text x="250.0" y="146.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4: no</text>
+<text x="431.2" y="146.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">10: yes</text>
+</g>
+</svg>

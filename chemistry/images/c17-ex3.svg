@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 112" width="620" height="112" role="img">
+<title>Surface</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="110.0" y="16.0" width="3.9" height="30.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="100.0" y="36.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="600" font-family="system-ui, sans-serif">1 cm cube</text>
+<text x="121.9" y="36.0" font-size="14.5" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">6 cm² = 0.0006 m²</text>
+<rect x="110.0" y="60.0" width="390.0" height="30.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="100.0" y="80.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="600" font-family="system-ui, sans-serif">10 nm cubes</text>
+<text x="508.0" y="80.0" font-size="14.5" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">600 m²</text>
+</svg>

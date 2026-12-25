@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 510 148" width="510" height="148" role="img">
+<title>Polymerisation</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-46.0 -11.6)">
+<text x="60.0" y="40.0" font-size="18" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₂</text>
+<line x1="95.8" y1="30.7" x2="121.8" y2="30.7" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="95.8" y1="37.1" x2="121.8" y2="37.1" stroke="#1f2933" stroke-width="2.6"/>
+<text x="125.8" y="40.0" font-size="18" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₂</text>
+<text x="230.0" y="40.0" font-size="18" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₂</text>
+<line x1="265.8" y1="30.7" x2="291.8" y2="30.7" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="265.8" y1="37.1" x2="291.8" y2="37.1" stroke="#1f2933" stroke-width="2.6"/>
+<text x="295.8" y="40.0" font-size="18" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₂</text>
+<text x="400.0" y="40.0" font-size="18" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₂</text>
+<line x1="435.8" y1="30.7" x2="461.8" y2="30.7" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="435.8" y1="37.1" x2="461.8" y2="37.1" stroke="#1f2933" stroke-width="2.6"/>
+<text x="465.8" y="40.0" font-size="18" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₂</text>
+<line x1="300.0" y1="62.0" x2="300.0" y2="98.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 295.7 87.9 L 300.0 98.0 L 304.3 87.9" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<text x="90.0" y="142.0" font-size="18" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₂</text>
+<line x1="125.8" y1="135.9" x2="147.8" y2="135.9" stroke="#1f2933" stroke-width="2.6"/>
+<text x="151.8" y="142.0" font-size="18" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₂</text>
+<line x1="187.5" y1="135.9" x2="209.5" y2="135.9" stroke="#1f2933" stroke-width="2.6"/>
+<text x="213.5" y="142.0" font-size="18" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₂</text>
+<line x1="249.3" y1="135.9" x2="271.3" y2="135.9" stroke="#1f2933" stroke-width="2.6"/>
+<text x="275.3" y="142.0" font-size="18" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₂</text>
+<line x1="311.0" y1="135.9" x2="333.0" y2="135.9" stroke="#1f2933" stroke-width="2.6"/>
+<text x="337.0" y="142.0" font-size="18" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₂</text>
+<line x1="372.8" y1="135.9" x2="394.8" y2="135.9" stroke="#1f2933" stroke-width="2.6"/>
+<text x="398.8" y="142.0" font-size="18" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₂</text>
+<line x1="62.0" y1="136.0" x2="86.0" y2="136.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="436.0" y1="136.0" x2="460.0" y2="136.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="480.0" y="142.0" font-size="15" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">… and on</text>
+</g>
+</svg>

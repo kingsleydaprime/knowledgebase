@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 457 96" width="457" height="96" role="img">
+<title>Four parts</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-6.0 -6.0)">
+<rect x="20.0" y="20.0" width="120.0" height="40.0" fill="#fecaca" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="80.0" y="46.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3-methyl</text>
+<text x="80.0" y="84.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">a branch</text>
+<rect x="150.0" y="20.0" width="81.0" height="40.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="190.5" y="46.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">but</text>
+<text x="190.5" y="84.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4 carbons</text>
+<rect x="241.0" y="20.0" width="108.0" height="40.0" fill="#bbf7d0" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="295.0" y="46.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">an</text>
+<text x="295.0" y="84.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">single bonds</text>
+<rect x="359.0" y="20.0" width="90.0" height="40.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="404.0" y="46.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">-2-ol</text>
+<text x="404.0" y="84.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">an alcohol</text>
+</g>
+</svg>

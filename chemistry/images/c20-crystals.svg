@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 579 156" width="579" height="156" role="img">
+<title>Crystals</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-10.0 -26.0)">
+<rect x="30.0" y="65.0" width="120.0" height="75.0" fill="#fde68a" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 24 40 L 30 46 L 30 140 L 150 140 L 150 46 L 156 40" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<text x="90.0" y="160.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">hot: all dissolved</text>
+<rect x="240.0" y="65.0" width="120.0" height="75.0" fill="#fef9c3" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 234 40 L 240 46 L 240 140 L 360 140 L 360 46 L 366 40" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<text x="300.0" y="160.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">cool: crystals</text>
+<path d="M 263.8 123.6 L 269.8 129.6 L 263.8 135.6 L 257.8 129.6 Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 319.2 114.1 L 325.2 120.1 L 319.2 126.1 L 313.2 120.1 Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 295.6 117.2 L 301.6 123.2 L 295.6 129.2 L 289.6 123.2 Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 309.3 122.6 L 315.3 128.6 L 309.3 134.6 L 303.3 128.6 Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 260.3 110.5 L 266.3 116.5 L 260.3 122.5 L 254.3 116.5 Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 325.5 116.9 L 331.5 122.9 L 325.5 128.9 L 319.5 122.9 Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 319.1 110.0 L 325.1 116.0 L 319.1 122.0 L 313.1 116.0 Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 291.2 121.5 L 297.2 127.5 L 291.2 133.5 L 285.2 127.5 Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 272.1 125.1 L 278.1 131.1 L 272.1 137.1 L 266.1 131.1 Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 331.3 110.5 L 337.3 116.5 L 331.3 122.5 L 325.3 116.5 Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 254.2 118.7 L 260.2 124.7 L 254.2 130.7 L 248.2 124.7 Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 334.6 116.1 L 340.6 122.1 L 334.6 128.1 L 328.6 122.1 Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 271.1 116.8 L 277.1 122.8 L 271.1 128.8 L 265.1 122.8 Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 254.6 113.5 L 260.6 119.5 L 254.6 125.5 L 248.6 119.5 Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 290.5 117.9 L 296.5 123.9 L 290.5 129.9 L 284.5 123.9 Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 272.5 113.7 L 278.5 119.7 L 272.5 125.7 L 266.5 119.7 Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 450.0 40.0 L 570.0 40.0 L 518.0 104.0 L 518.0 140.0 L 502.0 140.0 L 502.0 104.0 Z" fill="#ffffff" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 493.1 56.4 L 499.1 62.4 L 493.1 68.4 L 487.1 62.4 Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 497.4 50.3 L 503.4 56.3 L 497.4 62.3 L 491.4 56.3 Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 530.3 57.8 L 536.3 63.8 L 530.3 69.8 L 524.3 63.8 Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 518.5 52.6 L 524.5 58.6 L 518.5 64.6 L 512.5 58.6 Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 539.6 62.0 L 545.6 68.0 L 539.6 74.0 L 533.6 68.0 Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 487.3 54.7 L 493.3 60.7 L 487.3 66.7 L 481.3 60.7 Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 523.3 60.0 L 529.3 66.0 L 523.3 72.0 L 517.3 66.0 Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 536.2 55.9 L 542.2 61.9 L 536.2 67.9 L 530.2 61.9 Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 529.8 59.4 L 535.8 65.4 L 529.8 71.4 L 523.8 65.4 Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 498.2 58.2 L 504.2 64.2 L 498.2 70.2 L 492.2 64.2 Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 532.9 61.8 L 538.9 67.8 L 532.9 73.8 L 526.9 67.8 Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 510.3 58.2 L 516.3 64.2 L 510.3 70.2 L 504.3 64.2 Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="510.0" y="164.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">filter: pure crystals</text>
+<line x1="166.0" y1="90.0" x2="222.0" y2="90.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 211.9 94.3 L 222.0 90.0 L 211.9 85.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<line x1="378.0" y1="90.0" x2="434.0" y2="90.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 423.9 94.3 L 434.0 90.0 L 423.9 85.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+</g>
+</svg>

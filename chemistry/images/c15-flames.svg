@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 428 174" width="428" height="174" role="img">
+<title>Flame colours</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-36.0 -6.0)">
+<path d="M 90 130 Q 50 90 90 20 Q 130 90 90 130 Z" stroke="#1f2933" stroke-width="1.6" fill="#dc2626"/>
+<rect x="81.0" y="130.0" width="18.0" height="10.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="90.0" y="162.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">lithium</text>
+<path d="M 250 130 Q 210 90 250 20 Q 290 90 250 130 Z" stroke="#1f2933" stroke-width="1.6" fill="#facc15"/>
+<rect x="241.0" y="130.0" width="18.0" height="10.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="250.0" y="162.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">sodium</text>
+<path d="M 410 130 Q 370 90 410 20 Q 450 90 410 130 Z" stroke="#1f2933" stroke-width="1.6" fill="#c084fc"/>
+<rect x="401.0" y="130.0" width="18.0" height="10.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="410.0" y="162.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">potassium</text>
+</g>
+</svg>

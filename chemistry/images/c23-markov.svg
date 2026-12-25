@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 737 246" width="737" height="246" role="img">
+<title>Two ways</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-6.0 16.2)">
+<text x="20.0" y="120.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="59.4" y1="113.2" x2="83.4" y2="113.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="87.4" y="120.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH</text>
+<line x1="118.4" y1="110.0" x2="142.4" y2="110.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="118.4" y1="116.4" x2="142.4" y2="116.4" stroke="#1f2933" stroke-width="2.6"/>
+<text x="146.4" y="120.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₂</text>
+<line x1="190.0" y1="114.0" x2="248.3" y2="83.0" stroke="#059669" stroke-width="2.8"/>
+<path d="M 241.3 91.6 L 248.3 83.0 L 237.3 84.0" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="266.0" y="56.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="305.4" y1="49.2" x2="329.4" y2="49.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="333.4" y="56.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH</text>
+<line x1="364.4" y1="49.2" x2="388.4" y2="49.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="392.4" y="56.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<text x="348.4" y="36.0" font-size="18" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+</text>
+<text x="266.0" y="84.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">secondary: main way</text>
+<line x1="445.8" y1="50.0" x2="485.8" y2="50.0" stroke="#059669" stroke-width="2.8"/>
+<path d="M 475.7 54.3 L 485.8 50.0 L 475.7 45.7" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="497.8" y="56.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="537.2" y1="49.2" x2="561.2" y2="49.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="565.2" y="56.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH</text>
+<line x1="572.2" y1="38.8" x2="572.2" y2="18.8" stroke="#dc2626" stroke-width="2.6"/>
+<text x="565.2" y="13.8" font-size="20" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">Br</text>
+<line x1="596.2" y1="49.2" x2="620.2" y2="49.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="624.2" y="56.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="190.0" y1="114.0" x2="248.3" y2="145.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 237.3 144.0 L 248.3 145.0 L 241.3 136.4" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="266.0" y="184.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="305.4" y1="177.2" x2="329.4" y2="177.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="333.4" y="184.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₂</text>
+<line x1="372.8" y1="177.2" x2="396.8" y2="177.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="400.8" y="184.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₂</text>
+<text x="415.8" y="164.0" font-size="18" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+</text>
+<text x="266.0" y="212.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">primary: hardly</text>
+<line x1="454.2" y1="178.0" x2="494.2" y2="178.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 484.1 182.3 L 494.2 178.0 L 484.1 173.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="506.2" y="184.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="545.6" y1="177.2" x2="569.6" y2="177.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="573.6" y="184.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₂</text>
+<line x1="613.0" y1="177.2" x2="637.0" y2="177.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="641.0" y="184.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₂</text>
+<line x1="680.4" y1="177.2" x2="704.4" y2="177.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="708.4" y="184.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">Br</text>
+</g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 364 182" width="364" height="182" role="img">
+<title>Fermentation</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-41.0 -2.4)">
+<path d="M 55.0 170.0 L 185.0 170.0 L 158.5 115.4 L 81.5 115.4 Z" fill="#fde68a" stroke="#fde68a" stroke-width="1" fill-opacity="1"/>
+<path d="M 99.2 40 L 99.2 79.0 L 55.0 170 L 185.0 170 L 140.8 79.0 L 140.8 40" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<circle cx="101.0" cy="153.9" r="4" fill="#ffffff" stroke="#d97706"/>
+<circle cx="112.5" cy="151.8" r="4" fill="#ffffff" stroke="#d97706"/>
+<circle cx="88.8" cy="141.9" r="4" fill="#ffffff" stroke="#d97706"/>
+<circle cx="150.1" cy="126.0" r="4" fill="#ffffff" stroke="#d97706"/>
+<circle cx="139.1" cy="149.1" r="4" fill="#ffffff" stroke="#d97706"/>
+<circle cx="122.6" cy="146.9" r="4" fill="#ffffff" stroke="#d97706"/>
+<circle cx="96.4" cy="153.8" r="4" fill="#ffffff" stroke="#d97706"/>
+<circle cx="99.4" cy="120.9" r="4" fill="#ffffff" stroke="#d97706"/>
+<circle cx="143.7" cy="125.7" r="4" fill="#ffffff" stroke="#d97706"/>
+<circle cx="141.6" cy="150.3" r="4" fill="#ffffff" stroke="#d97706"/>
+<circle cx="106.3" cy="132.9" r="4" fill="#ffffff" stroke="#d97706"/>
+<circle cx="136.7" cy="123.8" r="4" fill="#ffffff" stroke="#d97706"/>
+<circle cx="147.4" cy="154.5" r="4" fill="#ffffff" stroke="#d97706"/>
+<circle cx="127.6" cy="131.1" r="4" fill="#ffffff" stroke="#d97706"/>
+<circle cx="120.4" cy="150.9" r="4" fill="#ffffff" stroke="#d97706"/>
+<circle cx="118.1" cy="154.4" r="4" fill="#ffffff" stroke="#d97706"/>
+<circle cx="151.3" cy="123.4" r="4" fill="#ffffff" stroke="#d97706"/>
+<circle cx="123.4" cy="146.0" r="4" fill="#ffffff" stroke="#d97706"/>
+<line x1="120.0" y1="40.0" x2="120.0" y2="24.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="120.0" y1="24.0" x2="210.0" y2="24.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="210.0" y1="24.0" x2="240.0" y2="24.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 229.9 28.3 L 240.0 24.0 L 229.9 19.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<text x="250.0" y="30.0" font-size="17" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CO₂</text>
+<text x="220.0" y="120.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">sugar + yeast, no air</text>
+<text x="220.0" y="148.0" font-size="15" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">up to about 15% ethanol</text>
+</g>
+</svg>

@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 569 186" width="569" height="186" role="img">
+<title>In and out</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-34.8 -0.4)">
+<path d="M 80.0 54.0 L 111.2 72.0 L 111.2 108.0 L 80.0 126.0 L 48.8 108.0 L 48.8 72.0 Z" fill="none" stroke="#1f2933" stroke-width="2.6" fill-opacity="1"/>
+<circle cx="80.0" cy="90.0" r="20.9" fill="none" stroke="#1f2933"/>
+<text x="80.0" y="30.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<line x1="80.0" y1="54.0" x2="80.0" y2="36.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="156.0" y="40.0" font-size="20" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">E⁺</text>
+<line x1="146.0" y1="44.0" x2="118.1" y2="63.5" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 124.0 54.2 L 118.1 63.5 L 128.9 61.2" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<line x1="170.0" y1="90.0" x2="220.0" y2="90.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 209.9 94.3 L 220.0 90.0 L 209.9 85.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<text x="196.0" y="78.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">slow</text>
+<path d="M 300.0 54.0 L 331.2 72.0 L 331.2 108.0 L 300.0 126.0 L 268.8 108.0 L 268.8 72.0 Z" fill="none" stroke="#1f2933" stroke-width="2.6" fill-opacity="1"/>
+<line x1="300.0" y1="54.0" x2="282.0" y2="32.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="300.0" y1="54.0" x2="318.0" y2="32.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="276.0" y="28.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<text x="326.0" y="28.0" font-size="17" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">E</text>
+<text x="300.0" y="104.0" font-size="22" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+</text>
+<line x1="376.0" y1="90.0" x2="426.0" y2="90.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 415.9 94.3 L 426.0 90.0 L 415.9 85.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<text x="400.0" y="78.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">fast</text>
+<path d="M 500.0 54.0 L 531.2 72.0 L 531.2 108.0 L 500.0 126.0 L 468.8 108.0 L 468.8 72.0 Z" fill="none" stroke="#1f2933" stroke-width="2.6" fill-opacity="1"/>
+<circle cx="500.0" cy="90.0" r="20.9" fill="none" stroke="#1f2933"/>
+<line x1="500.0" y1="54.0" x2="500.0" y2="38.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="500.0" y="32.0" font-size="17" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">E</text>
+<text x="570.0" y="96.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+ H⁺</text>
+<text x="80.0" y="168.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">peace</text>
+<text x="300.0" y="168.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">no peace</text>
+<text x="500.0" y="168.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">peace again</text>
+</g>
+</svg>

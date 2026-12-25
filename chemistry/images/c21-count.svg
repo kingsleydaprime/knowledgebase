@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 160" width="560" height="160" role="img">
+<title>Two centres</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="10.0" y="14.0" width="170.7" height="40.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="95.3" y="39.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">centre 1: R</text>
+<rect x="10.0" y="62.0" width="170.7" height="34.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="95.3" y="84.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">R, R</text>
+<rect x="10.0" y="104.0" width="170.7" height="34.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="95.3" y="126.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">R, S</text>
+<rect x="194.7" y="14.0" width="170.7" height="40.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="280.0" y="39.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">centre 1: S</text>
+<rect x="194.7" y="62.0" width="170.7" height="34.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="280.0" y="84.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">S, S</text>
+<rect x="194.7" y="104.0" width="170.7" height="34.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="280.0" y="126.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">S, R</text>
+<rect x="379.3" y="14.0" width="170.7" height="40.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="464.7" y="39.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">four in all</text>
+<rect x="379.3" y="62.0" width="170.7" height="34.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="464.7" y="84.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2 × 2 = 4</text>
+</svg>

@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 428 104" width="428" height="104" role="img">
+<title>The kiln</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-16.0 -16.0)">
+<rect x="30.0" y="30.0" width="400.0" height="34.0" fill="#d6d3d1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="230.0" y="53.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">CaCO₃: 25 t</text>
+<rect x="30.0" y="72.0" width="224.0" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="142.0" y="95.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">CaO: 14 t</text>
+<rect x="254.0" y="72.0" width="176.0" height="34.0" fill="#fecaca" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<text x="342.0" y="95.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">CO₂: 11 t</text>
+</g>
+</svg>

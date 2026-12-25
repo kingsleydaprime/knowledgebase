@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 646 180" width="646" height="180" role="img">
+<title>First out, then in</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(6.5 -14.4)">
+<line x1="90.0" y1="81.0" x2="90.0" y2="52.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="90.0" y="42.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="81.8" y1="93.8" x2="55.6" y2="106.1" stroke="#1f2933" stroke-width="2.6"/>
+<text x="41.1" y="118.8" font-size="17" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<path d="M 98.2 93.8 L 121.9 111.5 L 127.0 100.6 Z" fill="#1f2933" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="138.9" y="118.8" font-size="17" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">Br</text>
+<line x1="92.6" y1="102.6" x2="94.1" y2="102.2" stroke="#1f2933" stroke-width="2"/>
+<line x1="92.8" y1="106.6" x2="95.9" y2="105.7" stroke="#1f2933" stroke-width="2"/>
+<line x1="93.0" y1="110.5" x2="97.6" y2="109.3" stroke="#1f2933" stroke-width="2"/>
+<line x1="93.2" y1="114.5" x2="99.4" y2="112.8" stroke="#1f2933" stroke-width="2"/>
+<line x1="93.5" y1="118.4" x2="101.2" y2="116.3" stroke="#1f2933" stroke-width="2"/>
+<line x1="93.7" y1="122.3" x2="103.0" y2="119.9" stroke="#1f2933" stroke-width="2"/>
+<line x1="93.9" y1="126.3" x2="104.7" y2="123.4" stroke="#1f2933" stroke-width="2"/>
+<text x="104.0" y="148.2" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<text x="90.0" y="96.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<line x1="170.0" y1="90.0" x2="230.0" y2="90.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 219.9 94.3 L 230.0 90.0 L 219.9 85.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<text x="200.0" y="76.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">slow</text>
+<circle cx="330.0" cy="90.0" r="15" fill="#fecaca" stroke="#dc2626"/>
+<text x="330.0" y="96.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C⁺</text>
+<line x1="330.0" y1="75.0" x2="330.0" y2="54.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="330.0" y="44.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="317.0" y1="97.5" x2="298.8" y2="108.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="285.0" y="122.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="343.0" y1="97.5" x2="361.2" y2="108.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="375.0" y="122.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<text x="330.0" y="176.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">flat</text>
+<line x1="420.0" y1="90.0" x2="480.0" y2="90.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 469.9 94.3 L 480.0 90.0 L 469.9 85.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<text x="450.0" y="76.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">fast</text>
+<text x="500.0" y="60.0" font-size="15" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">OH from one side</text>
+<text x="500.0" y="96.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">or from the other:</text>
+<text x="500.0" y="130.0" font-size="15" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">half and half</text>
+</g>
+</svg>

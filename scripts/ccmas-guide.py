@@ -40,7 +40,19 @@ _M103 = "unilag-ccmas-systems-engineering/100l/lag-get-103-mock-exam-"
 _M_G102 = "unilag-ccmas-systems-engineering/100l/get-102-mock-exam-"
 _M_P102 = "unilag-ccmas-systems-engineering/100l/phy-102-mock-exam-"
 _M_P101 = "unilag-ccmas-systems-engineering/100l/phy-101-mock-exam-"
+_M_P104 = "unilag-ccmas-systems-engineering/100l/lag-phy-104-mock-exam-"
+_M_C101 = "unilag-ccmas-systems-engineering/100l/chm-101-mock-exam-"
+_M_C102 = "unilag-ccmas-systems-engineering/100l/chm-102-mock-exam-"
 PAPERS = {
+  "CHM 102": [("Mock Exam 1: a metal under oil, the smell of rum, and blue cobalt", _M_C102 + "1"),
+              ("Mock Exam 2: a football of carbon, a bottle without a label, and the Lucas test", _M_C102 + "2"),
+              ("Mock Exam 3: a green gem, bromine in the sun, and yellow cloth", _M_C102 + "3")],
+  "CHM 101": [("Mock Exam 1: the two kinds of copper, a silver ring, and a spirit stove", _M_C101 + "1"),
+              ("Mock Exam 2: a blue-green line, a cold pack, and the sting of an ant", _M_C101 + "2"),
+              ("Mock Exam 3: an old wooden box, a grain of salt, and the bubbles in puff-puff", _M_C101 + "3")],
+  "LAG-PHY 104": [("Mock Exam 1: two joined blocks, light in a fibre, and an okada that passes", _M_P104 + "1"),
+                  ("Mock Exam 2: a coin in a bucket, two pendulums on one string, and a telescope", _M_P104 + "2"),
+                  ("Mock Exam 3: a wave that stands still, hot spots in a microwave oven, and a door closer", _M_P104 + "3")],
   "GET 102": [("Mock Exam 1: a market stool, a hood with its chimney, and steel against aluminium", _M_G102 + "1"),
               ("Mock Exam 2: a block with two steps, a slanted pipe, and lost hostel keys", _M_G102 + "2"),
               ("Mock Exam 3: an object from its three views, a toy bucket, and a crash helmet", _M_G102 + "3")],

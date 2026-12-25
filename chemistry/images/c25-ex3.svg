@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 136" width="680" height="136" role="img">
+<title>From the burette</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="15.0" y="20.0" width="143.0" height="96.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="86.5" y="62.4" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">NaOH</text>
+<text x="86.5" y="84.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20.0 cm³, 0.50</text>
+<line x1="161.0" y1="68.0" x2="181.0" y2="68.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="181.0" y1="68.0" x2="172.4" y2="73.2" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="181.0" y1="68.0" x2="172.4" y2="62.8" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="184.0" y="20.0" width="143.0" height="96.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="255.5" y="62.4" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">moles</text>
+<text x="255.5" y="84.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.010</text>
+<line x1="330.0" y1="68.0" x2="350.0" y2="68.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="350.0" y1="68.0" x2="341.4" y2="73.2" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="350.0" y1="68.0" x2="341.4" y2="62.8" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="353.0" y="20.0" width="143.0" height="96.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="424.5" y="62.4" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mass</text>
+<text x="424.5" y="84.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.60 g</text>
+<line x1="499.0" y1="68.0" x2="519.0" y2="68.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="519.0" y1="68.0" x2="510.4" y2="73.2" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="519.0" y1="68.0" x2="510.4" y2="62.8" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="522.0" y="20.0" width="143.0" height="96.0" rx="9" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="593.5" y="62.4" font-size="15" fill="#7c3aed" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">molar mass</text>
+<text x="593.5" y="84.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">60 g/mol</text>
+</svg>

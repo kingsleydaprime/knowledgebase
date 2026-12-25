@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 472 202" width="472" height="202" role="img">
+<title>Three tests</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-34.5 2.0)">
+<path d="M 66 12 L 66 106 Q 90 140 114 106 L 114 12" stroke="#1f2933" stroke-width="2.4" fill="#ffffff"/>
+<path d="M 67.5 44 L 67.5 105 Q 90 137 112.5 105 L 112.5 44 Z" stroke="#1f2933" stroke-width="1" fill="#cbd5e1"/>
+<text x="90.0" y="162.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">silver mirror</text>
+<text x="90.0" y="182.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">aldehyde</text>
+<path d="M 246 12 L 246 106 Q 270 140 294 106 L 294 12" stroke="#1f2933" stroke-width="2.4" fill="#ffffff"/>
+<path d="M 247.5 44 L 247.5 105 Q 270 137 292.5 105 L 292.5 44 Z" stroke="#1f2933" stroke-width="1" fill="#b91c1c"/>
+<text x="270.0" y="162.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">brick-red</text>
+<text x="270.0" y="182.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">aldehyde</text>
+<path d="M 426 12 L 426 106 Q 450 140 474 106 L 474 12" stroke="#1f2933" stroke-width="2.4" fill="#ffffff"/>
+<path d="M 427.5 44 L 427.5 105 Q 450 137 472.5 105 L 472.5 44 Z" stroke="#1f2933" stroke-width="1" fill="#fde047"/>
+<text x="450.0" y="162.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">yellow solid</text>
+<text x="450.0" y="182.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">CH₃-CO-</text>
+</g>
+</svg>

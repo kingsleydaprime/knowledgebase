@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 499 146" width="499" height="146" role="img">
+<title>Which number is best</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-36.0 -6.0)">
+<rect x="50.0" y="20.0" width="50.0" height="90.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="50.0" y="110.0" width="50.0" height="0.0" fill="#d97706" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="50.0" y="20.0" width="50.0" height="90.0" fill="none" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="75.0" y="134.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<rect x="140.0" y="20.0" width="50.0" height="90.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="140.0" y="110.0" width="50.0" height="0.0" fill="#d97706" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="140.0" y="20.0" width="50.0" height="90.0" fill="none" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="165.0" y="134.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Si</text>
+<rect x="230.0" y="20.0" width="50.0" height="76.5" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="230.0" y="96.5" width="50.0" height="13.5" fill="#d97706" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="230.0" y="20.0" width="50.0" height="90.0" fill="none" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="255.0" y="134.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Ge</text>
+<rect x="320.0" y="20.0" width="50.0" height="54.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="320.0" y="74.0" width="50.0" height="36.0" fill="#d97706" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="320.0" y="20.0" width="50.0" height="90.0" fill="none" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="345.0" y="134.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Sn</text>
+<rect x="410.0" y="20.0" width="50.0" height="13.5" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="410.0" y="33.5" width="50.0" height="76.5" fill="#d97706" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="410.0" y="20.0" width="50.0" height="90.0" fill="none" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="435.0" y="134.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Pb</text>
+<text x="500.0" y="44.0" font-size="18" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">+4</text>
+<text x="500.0" y="100.0" font-size="18" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">+2</text>
+</g>
+</svg>

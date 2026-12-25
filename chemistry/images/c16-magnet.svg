@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 244" width="520" height="244" role="img">
+<title>Moments</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="80.0" y="16.0" width="93.7" height="30.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="70.0" y="36.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="600" font-family="system-ui, sans-serif">1 single</text>
+<text x="181.7" y="36.0" font-size="14.5" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">1.73 BM</text>
+<rect x="80.0" y="60.0" width="153.0" height="30.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="70.0" y="80.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="600" font-family="system-ui, sans-serif">2 single</text>
+<text x="241.0" y="80.0" font-size="14.5" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">2.83 BM</text>
+<rect x="80.0" y="104.0" width="209.5" height="30.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="70.0" y="124.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="600" font-family="system-ui, sans-serif">3 single</text>
+<text x="297.5" y="124.0" font-size="14.5" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">3.87 BM</text>
+<rect x="80.0" y="148.0" width="265.0" height="30.0" fill="#d97706" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="70.0" y="168.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="600" font-family="system-ui, sans-serif">4 single</text>
+<text x="353.0" y="168.0" font-size="14.5" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">4.90 BM</text>
+<rect x="80.0" y="192.0" width="320.0" height="30.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="70.0" y="212.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="600" font-family="system-ui, sans-serif">5 single</text>
+<text x="408.0" y="212.0" font-size="14.5" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">5.92 BM</text>
+</svg>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 138" width="440" height="138" role="img">
+<title>Sharing the charge</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-66.6 -26.1)">
+<line x1="102.0" y1="90.0" x2="118.0" y2="90.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="138.0" y1="81.1" x2="158.0" y2="58.9" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="142.8" y1="85.4" x2="162.7" y2="63.2" stroke="#1f2933" stroke-width="2.08" stroke-dasharray="5 4"/>
+<line x1="138.0" y1="98.9" x2="158.0" y2="121.1" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="133.3" y1="103.2" x2="153.2" y2="125.4" stroke="#1f2933" stroke-width="2.08" stroke-dasharray="5 4"/>
+<text x="96.0" y="97.7" font-size="22" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">R</text>
+<text x="130.0" y="97.7" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<text x="166.0" y="57.7" font-size="22" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<text x="166.0" y="137.7" font-size="22" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<text x="184.0" y="54.0" font-size="16" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">½−</text>
+<text x="184.0" y="146.0" font-size="16" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">½−</text>
+<text x="270.0" y="80.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">two oxygens share one charge</text>
+<text x="270.0" y="108.0" font-size="15" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">a content ion, so an acid</text>
+</g>
+</svg>

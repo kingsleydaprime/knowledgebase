@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 538 230" width="538" height="230" role="img">
+<title>Four roads</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-6.0 0.4)">
+<rect x="20.0" y="16.0" width="150.0" height="34.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="95.0" y="38.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">halide</text>
+<line x1="176.0" y1="34.0" x2="398.4" y2="109.4" stroke="#1f2933" stroke-width="2"/>
+<path d="M 387.5 110.2 L 398.4 109.4 L 390.2 102.1" stroke="#1f2933" stroke-width="2" fill="none"/>
+<text x="186.0" y="24.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">NH₃</text>
+<rect x="20.0" y="68.0" width="150.0" height="34.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="95.0" y="90.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">nitrile</text>
+<line x1="176.0" y1="86.0" x2="398.1" y2="111.1" stroke="#1f2933" stroke-width="2"/>
+<path d="M 387.5 114.2 L 398.1 111.1 L 388.5 105.7" stroke="#1f2933" stroke-width="2" fill="none"/>
+<text x="186.0" y="76.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">reduce</text>
+<rect x="20.0" y="120.0" width="150.0" height="34.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="95.0" y="142.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">nitro compound</text>
+<line x1="176.0" y1="138.0" x2="398.1" y2="112.9" stroke="#1f2933" stroke-width="2"/>
+<path d="M 388.5 118.3 L 398.1 112.9 L 387.5 109.8" stroke="#1f2933" stroke-width="2" fill="none"/>
+<text x="186.0" y="160.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">reduce</text>
+<rect x="20.0" y="172.0" width="150.0" height="34.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="95.0" y="194.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">amide</text>
+<line x1="176.0" y1="190.0" x2="398.4" y2="114.6" stroke="#1f2933" stroke-width="2"/>
+<path d="M 390.2 121.9 L 398.4 114.6 L 387.5 113.8" stroke="#1f2933" stroke-width="2" fill="none"/>
+<text x="186.0" y="212.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">Br₂, NaOH</text>
+<rect x="410.0" y="90.0" width="120.0" height="44.0" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="470.0" y="118.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">amine</text>
+</g>
+</svg>

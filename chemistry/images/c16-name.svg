@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 398 96" width="398" height="96" role="img">
+<title>The parts of a name</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-16.0 -6.0)">
+<rect x="30.0" y="20.0" width="70.0" height="40.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="65.0" y="46.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">hexa</text>
+<text x="65.0" y="84.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">how many</text>
+<rect x="110.0" y="20.0" width="110.0" height="40.0" fill="#bbf7d0" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="165.0" y="46.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">cyanido</text>
+<text x="165.0" y="84.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the ligand</text>
+<rect x="230.0" y="20.0" width="100.0" height="40.0" fill="#fed7aa" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="280.0" y="46.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ferrate</text>
+<text x="280.0" y="84.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the metal, −</text>
+<rect x="340.0" y="20.0" width="60.0" height="40.0" fill="#fecaca" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="370.0" y="46.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">(II)</text>
+<text x="370.0" y="84.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+2</text>
+</g>
+</svg>

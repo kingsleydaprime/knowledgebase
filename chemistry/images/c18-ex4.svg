@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 708 137" width="708" height="137" role="img">
+<title>Three with groups</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-6.0 -15.1)">
+<text x="20.0" y="84.0" font-size="18" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<text x="26.3" y="106.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<line x1="55.8" y1="77.9" x2="75.8" y2="77.9" stroke="#1f2933" stroke-width="2.6"/>
+<text x="79.8" y="84.0" font-size="18" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH</text>
+<line x1="86.1" y1="68.5" x2="86.1" y2="48.5" stroke="#dc2626" stroke-width="2.6"/>
+<text x="79.8" y="43.5" font-size="18" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<text x="86.1" y="106.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<line x1="108.0" y1="77.9" x2="128.0" y2="77.9" stroke="#1f2933" stroke-width="2.6"/>
+<text x="132.0" y="84.0" font-size="18" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH</text>
+<line x1="138.3" y1="68.5" x2="138.3" y2="48.5" stroke="#dc2626" stroke-width="2.6"/>
+<text x="132.0" y="43.5" font-size="18" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">OH</text>
+<text x="138.3" y="106.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<line x1="160.2" y1="77.9" x2="180.2" y2="77.9" stroke="#1f2933" stroke-width="2.6"/>
+<text x="184.2" y="84.0" font-size="18" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<text x="190.5" y="106.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<text x="20.0" y="134.0" font-size="15" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">3-methylbutan-2-ol</text>
+<text x="290.0" y="84.0" font-size="18" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<text x="296.3" y="106.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<line x1="325.8" y1="77.9" x2="345.8" y2="77.9" stroke="#1f2933" stroke-width="2.6"/>
+<text x="349.8" y="84.0" font-size="18" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₂</text>
+<text x="356.1" y="106.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<line x1="385.5" y1="77.9" x2="405.5" y2="77.9" stroke="#1f2933" stroke-width="2.6"/>
+<text x="409.5" y="84.0" font-size="18" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<line x1="412.6" y1="68.5" x2="412.6" y2="48.5" stroke="#dc2626" stroke-width="2.6"/>
+<line x1="419.0" y1="68.5" x2="419.0" y2="48.5" stroke="#dc2626" stroke-width="2.6"/>
+<text x="409.5" y="43.5" font-size="18" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<text x="415.8" y="106.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<line x1="425.1" y1="77.9" x2="445.1" y2="77.9" stroke="#1f2933" stroke-width="2.6"/>
+<text x="449.1" y="84.0" font-size="18" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<text x="455.4" y="106.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<text x="290.0" y="134.0" font-size="15" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">butan-2-one</text>
+<text x="530.0" y="84.0" font-size="18" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₂</text>
+<line x1="536.3" y1="68.5" x2="536.3" y2="48.5" stroke="#dc2626" stroke-width="2.6"/>
+<text x="530.0" y="43.5" font-size="18" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">Cl</text>
+<text x="536.3" y="106.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<line x1="565.8" y1="77.9" x2="585.8" y2="77.9" stroke="#1f2933" stroke-width="2.6"/>
+<text x="589.8" y="84.0" font-size="18" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₂</text>
+<text x="596.1" y="106.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<line x1="625.5" y1="77.9" x2="645.5" y2="77.9" stroke="#1f2933" stroke-width="2.6"/>
+<text x="649.5" y="84.0" font-size="18" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">COOH</text>
+<text x="655.8" y="106.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<text x="530.0" y="134.0" font-size="15" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">3-chloropropanoic acid</text>
+</g>
+</svg>

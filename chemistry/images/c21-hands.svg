@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 546 248" width="546" height="248" role="img">
+<title>Mirror images</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-24.0 4.0)">
+<path d="M 64.0 110.0 L 60.0 76.0 L 38.0 60.0 L 44.0 50.0 L 66.0 62.0 L 66.0 24.0 L 74.0 22.0 L 76.0 58.0 L 80.0 16.0 L 88.0 16.0 L 88.0 58.0 L 94.0 24.0 L 102.0 26.0 L 100.0 62.0 L 108.0 40.0 L 114.0 44.0 L 106.0 80.0 L 98.0 110.0 Z" fill="#d6a47c" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 216.0 110.0 L 220.0 76.0 L 242.0 60.0 L 236.0 50.0 L 214.0 62.0 L 214.0 24.0 L 206.0 22.0 L 204.0 58.0 L 200.0 16.0 L 192.0 16.0 L 192.0 58.0 L 186.0 24.0 L 178.0 26.0 L 180.0 62.0 L 172.0 40.0 L 166.0 44.0 L 174.0 80.0 L 182.0 110.0 Z" fill="#d6a47c" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="140.0" y1="10.0" x2="140.0" y2="210.0" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="140.0" y="226.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mirror</text>
+<line x1="350.0" y1="81.0" x2="350.0" y2="58.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="350.0" y="50.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">OH</text>
+<line x1="341.8" y1="93.8" x2="321.0" y2="103.5" stroke="#1f2933" stroke-width="2.6"/>
+<text x="308.3" y="115.4" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<path d="M 358.2 93.8 L 376.5 109.0 L 381.5 98.1 Z" fill="#1f2933" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="391.7" y="115.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<line x1="352.4" y1="101.9" x2="353.9" y2="101.4" stroke="#1f2933" stroke-width="2"/>
+<line x1="352.4" y1="105.0" x2="355.5" y2="104.2" stroke="#1f2933" stroke-width="2"/>
+<line x1="352.4" y1="108.2" x2="357.0" y2="107.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="352.4" y1="111.4" x2="358.6" y2="109.7" stroke="#1f2933" stroke-width="2"/>
+<line x1="352.4" y1="114.5" x2="360.2" y2="112.5" stroke="#1f2933" stroke-width="2"/>
+<line x1="352.5" y1="117.7" x2="361.7" y2="115.2" stroke="#1f2933" stroke-width="2"/>
+<line x1="352.5" y1="120.9" x2="363.3" y2="118.0" stroke="#1f2933" stroke-width="2"/>
+<text x="365.0" y="152.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">COOH</text>
+<text x="350.0" y="96.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<line x1="500.0" y1="81.0" x2="500.0" y2="58.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="500.0" y="50.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">OH</text>
+<line x1="508.2" y1="93.8" x2="529.0" y2="103.5" stroke="#1f2933" stroke-width="2.6"/>
+<text x="541.7" y="115.4" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<path d="M 491.8 93.8 L 468.5 98.1 L 473.5 109.0 Z" fill="#1f2933" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="458.3" y="115.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<line x1="496.1" y1="101.4" x2="497.6" y2="101.9" stroke="#1f2933" stroke-width="2"/>
+<line x1="494.5" y1="104.2" x2="497.6" y2="105.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="493.0" y1="107.0" x2="497.6" y2="108.2" stroke="#1f2933" stroke-width="2"/>
+<line x1="491.4" y1="109.7" x2="497.6" y2="111.4" stroke="#1f2933" stroke-width="2"/>
+<line x1="489.8" y1="112.5" x2="497.6" y2="114.5" stroke="#1f2933" stroke-width="2"/>
+<line x1="488.3" y1="115.2" x2="497.5" y2="117.7" stroke="#1f2933" stroke-width="2"/>
+<line x1="486.7" y1="118.0" x2="497.5" y2="120.9" stroke="#1f2933" stroke-width="2"/>
+<text x="485.0" y="152.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">COOH</text>
+<text x="500.0" y="96.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<line x1="425.0" y1="10.0" x2="425.0" y2="210.0" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 5"/>
+</g>
+</svg>

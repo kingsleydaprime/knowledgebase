@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 377 188" width="377" height="188" role="img">
+<title>Bromine water</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-17.2 -2.0)">
+<path d="M 56 16 L 56 116 Q 80 150 104 116 L 104 16" stroke="#1f2933" stroke-width="2.4" fill="#ffffff"/>
+<path d="M 57.5 50 L 57.5 115 Q 80 147 102.5 115 L 102.5 50 Z" stroke="#1f2933" stroke-width="1" fill="#b45309"/>
+<text x="80.0" y="172.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">bromine water</text>
+<path d="M 306 16 L 306 116 Q 330 150 354 116 L 354 16" stroke="#1f2933" stroke-width="2.4" fill="#ffffff"/>
+<path d="M 307.5 50 L 307.5 115 Q 330 147 352.5 115 L 352.5 50 Z" stroke="#1f2933" stroke-width="1" fill="#f8fafc"/>
+<text x="330.0" y="172.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">with an alkene</text>
+<line x1="150.0" y1="80.0" x2="250.0" y2="80.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 239.9 84.3 L 250.0 80.0 L 239.9 75.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+</g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 471 250" width="471" height="250" role="img">
+<title>The wheel of propagation</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-26.0 -4.0)">
+<circle cx="270.0" cy="130.0" r="74" fill="none" stroke="#6b7280"/>
+<circle cx="205.9" cy="93.0" r="26" fill="#ffffff" stroke="#059669"/>
+<text x="205.9" y="99.0" font-size="17" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Cl•</text>
+<circle cx="334.1" cy="167.0" r="26" fill="#ffffff" stroke="#dc2626"/>
+<text x="334.1" y="173.0" font-size="17" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">CH₃•</text>
+<line x1="302.4" y1="63.5" x2="313.5" y2="70.1" stroke="#1f2933" stroke-width="3"/>
+<line x1="313.5" y1="70.1" x2="303.5" y2="70.1" stroke="#1f2933" stroke-width="3"/>
+<line x1="313.5" y1="70.1" x2="308.8" y2="61.3" stroke="#1f2933" stroke-width="3"/>
+<line x1="237.6" y1="196.5" x2="226.5" y2="189.9" stroke="#1f2933" stroke-width="3"/>
+<line x1="226.5" y1="189.9" x2="236.5" y2="189.9" stroke="#1f2933" stroke-width="3"/>
+<line x1="226.5" y1="189.9" x2="231.2" y2="198.7" stroke="#1f2933" stroke-width="3"/>
+<text x="180.0" y="30.0" font-size="15" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">CH₄ in</text>
+<line x1="188.0" y1="28.0" x2="232.1" y2="51.5" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 221.2 50.5 L 232.1 51.5 L 225.2 42.9" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<text x="420.0" y="60.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">HCl out</text>
+<line x1="334.0" y1="76.0" x2="407.7" y2="57.6" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 398.9 64.2 L 407.7 57.6 L 396.9 55.9" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<text x="440.0" y="236.0" font-size="15" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">Cl₂ in</text>
+<line x1="434.0" y1="230.0" x2="356.7" y2="209.3" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 367.6 207.8 L 356.7 209.3 L 365.4 216.1" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<text x="130.0" y="216.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">CH₃Cl out</text>
+<line x1="216.0" y1="188.0" x2="142.7" y2="214.7" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 150.8 207.2 L 142.7 214.7 L 153.7 215.2" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<text x="40.0" y="100.0" font-size="14" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">light starts it</text>
+</g>
+</svg>

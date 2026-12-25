@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 452 166" width="452" height="166" role="img">
+<title>Glove and hand</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-34.0 -2.0)">
+<path d="M 74.0 110.0 L 70.0 76.0 L 48.0 60.0 L 54.0 50.0 L 76.0 62.0 L 76.0 24.0 L 84.0 22.0 L 86.0 58.0 L 90.0 16.0 L 98.0 16.0 L 98.0 58.0 L 104.0 24.0 L 112.0 26.0 L 110.0 62.0 L 118.0 40.0 L 124.0 44.0 L 116.0 80.0 L 108.0 110.0 Z" fill="#d6a47c" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 174.0 110.0 L 170.0 76.0 L 148.0 60.0 L 154.0 50.0 L 176.0 62.0 L 176.0 24.0 L 184.0 22.0 L 186.0 58.0 L 190.0 16.0 L 198.0 16.0 L 198.0 58.0 L 204.0 24.0 L 212.0 26.0 L 210.0 62.0 L 218.0 40.0 L 224.0 44.0 L 216.0 80.0 L 208.0 110.0 Z" fill="#93c5fd" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="140.0" y="150.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">fits</text>
+<path d="M 314.0 110.0 L 310.0 76.0 L 288.0 60.0 L 294.0 50.0 L 316.0 62.0 L 316.0 24.0 L 324.0 22.0 L 326.0 58.0 L 330.0 16.0 L 338.0 16.0 L 338.0 58.0 L 344.0 24.0 L 352.0 26.0 L 350.0 62.0 L 358.0 40.0 L 364.0 44.0 L 356.0 80.0 L 348.0 110.0 Z" fill="#d6a47c" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 446.0 110.0 L 450.0 76.0 L 472.0 60.0 L 466.0 50.0 L 444.0 62.0 L 444.0 24.0 L 436.0 22.0 L 434.0 58.0 L 430.0 16.0 L 422.0 16.0 L 422.0 58.0 L 416.0 24.0 L 408.0 26.0 L 410.0 62.0 L 402.0 40.0 L 396.0 44.0 L 404.0 80.0 L 412.0 110.0 Z" fill="#93c5fd" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="380.0" y="150.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">doesn't fit</text>
+</g>
+</svg>

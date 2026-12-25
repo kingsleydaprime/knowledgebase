@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 518 123" width="518" height="123" role="img">
+<title>What is taken and what is left</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-16.0 1.2)">
+<rect x="30.0" y="30.0" width="40.0" height="40.0" fill="#7c3aed" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="70.0" y="30.0" width="40.0" height="40.0" fill="#4f46e5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="110.0" y="30.0" width="40.0" height="40.0" fill="#0ea5e9" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="150.0" y="30.0" width="40.0" height="40.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="190.0" y="30.0" width="40.0" height="40.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="230.0" y="30.0" width="40.0" height="40.0" fill="#facc15" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="270.0" y="30.0" width="40.0" height="40.0" fill="#f97316" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="310.0" y="30.0" width="40.0" height="40.0" fill="#dc2626" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="190.0" y="24.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">510 nm is gone</text>
+<line x1="364.0" y1="50.0" x2="424.0" y2="50.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 413.9 54.3 L 424.0 50.0 L 413.9 45.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<circle cx="470.0" cy="50.0" r="28" fill="#a855f7" stroke="#1f2933"/>
+<text x="470.0" y="104.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">you see purple</text>
+</g>
+</svg>

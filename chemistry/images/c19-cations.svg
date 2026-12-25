@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 623 178" width="623" height="178" role="img">
+<title>Four carbocations</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-20.9 -8.0)">
+<line x1="80.0" y1="61.0" x2="80.0" y2="40.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="80.0" y="34.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<line x1="68.7" y1="80.5" x2="50.6" y2="91.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="40.2" y="103.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<line x1="91.3" y1="80.5" x2="109.4" y2="91.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="119.8" y="103.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<circle cx="80.0" cy="74.0" r="13" fill="#fecaca" stroke="#dc2626"/>
+<text x="80.0" y="79.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C⁺</text>
+<text x="80.0" y="150.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">methyl</text>
+<line x1="245.0" y1="61.0" x2="245.0" y2="40.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="245.0" y="34.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="233.7" y1="80.5" x2="215.6" y2="91.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="205.2" y="103.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<line x1="256.3" y1="80.5" x2="274.4" y2="91.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="284.8" y="103.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<circle cx="245.0" cy="74.0" r="13" fill="#fecaca" stroke="#dc2626"/>
+<text x="245.0" y="79.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C⁺</text>
+<text x="245.0" y="150.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">primary</text>
+<line x1="410.0" y1="61.0" x2="410.0" y2="40.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="410.0" y="34.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="398.7" y1="80.5" x2="380.6" y2="91.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="370.2" y="103.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="421.3" y1="80.5" x2="439.4" y2="91.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="449.8" y="103.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<circle cx="410.0" cy="74.0" r="13" fill="#fecaca" stroke="#dc2626"/>
+<text x="410.0" y="79.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C⁺</text>
+<text x="410.0" y="150.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">secondary</text>
+<line x1="575.0" y1="61.0" x2="575.0" y2="40.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="575.0" y="34.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="563.7" y1="80.5" x2="545.6" y2="91.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="535.2" y="103.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="586.3" y1="80.5" x2="604.4" y2="91.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="614.8" y="103.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<circle cx="575.0" cy="74.0" r="13" fill="#fecaca" stroke="#dc2626"/>
+<text x="575.0" y="79.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C⁺</text>
+<text x="575.0" y="150.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">tertiary</text>
+<line x1="60.0" y1="168.0" x2="600.0" y2="168.0" stroke="#059669" stroke-width="2.8"/>
+<path d="M 589.9 172.3 L 600.0 168.0 L 589.9 163.7" stroke="#059669" stroke-width="2.8" fill="none"/>
+</g>
+</svg>

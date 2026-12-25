@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 196" width="600" height="196" role="img">
+<title>Carbon everywhere</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="10.0" y="14.0" width="184.0" height="40.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="102.0" y="39.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">you eat</text>
+<rect x="10.0" y="62.0" width="184.0" height="32.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="102.0" y="83.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">garri: starch</text>
+<rect x="10.0" y="102.0" width="184.0" height="32.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="102.0" y="123.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">palm oil: fat</text>
+<rect x="10.0" y="142.0" width="184.0" height="32.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="102.0" y="163.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">beans: protein</text>
+<rect x="208.0" y="14.0" width="184.0" height="40.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="300.0" y="39.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">you wear</text>
+<rect x="208.0" y="62.0" width="184.0" height="32.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="300.0" y="83.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">cotton</text>
+<rect x="208.0" y="102.0" width="184.0" height="32.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="300.0" y="123.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">nylon</text>
+<rect x="208.0" y="142.0" width="184.0" height="32.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="300.0" y="163.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">leather</text>
+<rect x="406.0" y="14.0" width="184.0" height="40.0" fill="#d97706" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="498.0" y="39.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">you use</text>
+<rect x="406.0" y="62.0" width="184.0" height="32.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="498.0" y="83.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">petrol</text>
+<rect x="406.0" y="102.0" width="184.0" height="32.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="498.0" y="123.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">plastic</text>
+<rect x="406.0" y="142.0" width="184.0" height="32.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="498.0" y="163.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">paracetamol</text>
+</svg>

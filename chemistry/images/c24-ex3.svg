@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 120" width="600" height="120" role="img">
+<title>Three answers</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="10.0" y="14.0" width="184.0" height="40.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="102.0" y="39.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">propan-1-ol</text>
+<rect x="10.0" y="62.0" width="184.0" height="36.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="102.0" y="85.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">propanoic acid</text>
+<rect x="208.0" y="14.0" width="184.0" height="40.0" fill="#d97706" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="300.0" y="39.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">butan-2-ol</text>
+<rect x="208.0" y="62.0" width="184.0" height="36.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="300.0" y="85.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">butanone</text>
+<rect x="406.0" y="14.0" width="184.0" height="40.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="498.0" y="39.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2-methylpropan-2-ol</text>
+<rect x="406.0" y="62.0" width="184.0" height="36.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="498.0" y="85.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">no reaction</text>
+</svg>

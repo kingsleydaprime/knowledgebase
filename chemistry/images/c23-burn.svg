@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 345 176" width="345" height="176" role="img">
+<title>Two flames</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-42.0 -2.0)">
+<path d="M 110 126 Q 72 84 110 16 Q 148 84 110 126 Z" stroke="#3b82f6" stroke-width="3" fill="#bfdbfe"/>
+<rect x="100.0" y="126.0" width="20.0" height="10.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="110.0" y="160.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">enough air: CO₂</text>
+<path d="M 310 126 Q 272 84 310 16 Q 348 84 310 126 Z" stroke="#d97706" stroke-width="3" fill="#fde047"/>
+<rect x="300.0" y="126.0" width="20.0" height="10.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="310.0" y="160.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">too little: CO, soot</text>
+</g>
+</svg>

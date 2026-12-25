@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 682 177" width="682" height="177" role="img">
+<title>From behind</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-6.2 -21.2)">
+<text x="40.0" y="96.0" font-size="20" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">HO⁻</text>
+<line x1="74.0" y1="90.0" x2="114.0" y2="90.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 103.9 94.3 L 114.0 90.0 L 103.9 85.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<line x1="168.4" y1="81.1" x2="164.1" y2="56.5" stroke="#1f2933" stroke-width="2.6"/>
+<text x="161.7" y="48.7" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<path d="M 161.5 93.1 L 136.0 96.0 L 140.1 107.3 Z" fill="#1f2933" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="124.9" y="112.4" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<line x1="165.0" y1="101.3" x2="166.5" y2="101.9" stroke="#1f2933" stroke-width="2"/>
+<line x1="163.1" y1="104.2" x2="166.1" y2="105.3" stroke="#1f2933" stroke-width="2"/>
+<line x1="161.2" y1="107.0" x2="165.8" y2="108.7" stroke="#1f2933" stroke-width="2"/>
+<line x1="159.4" y1="109.9" x2="165.4" y2="112.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="157.5" y1="112.8" x2="165.0" y2="115.5" stroke="#1f2933" stroke-width="2"/>
+<line x1="155.6" y1="115.6" x2="164.6" y2="118.9" stroke="#1f2933" stroke-width="2"/>
+<line x1="153.7" y1="118.5" x2="164.2" y2="122.3" stroke="#1f2933" stroke-width="2"/>
+<text x="153.6" y="141.1" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<text x="170.0" y="96.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<line x1="180.0" y1="90.0" x2="212.0" y2="90.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="228.0" y="96.0" font-size="18" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Br</text>
+<line x1="250.0" y1="90.0" x2="280.0" y2="90.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 269.9 94.3 L 280.0 90.0 L 269.9 85.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<line x1="380.0" y1="81.0" x2="380.0" y2="56.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="380.0" y="48.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<path d="M 376.9 98.5 L 362.7 119.9 L 374.0 124.0 Z" fill="#1f2933" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="363.6" y="141.1" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<line x1="383.5" y1="101.9" x2="385.0" y2="101.3" stroke="#1f2933" stroke-width="2"/>
+<line x1="383.9" y1="105.3" x2="386.9" y2="104.2" stroke="#1f2933" stroke-width="2"/>
+<line x1="384.2" y1="108.7" x2="388.8" y2="107.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="384.6" y1="112.1" x2="390.6" y2="109.9" stroke="#1f2933" stroke-width="2"/>
+<line x1="385.0" y1="115.5" x2="392.5" y2="112.8" stroke="#1f2933" stroke-width="2"/>
+<line x1="385.4" y1="118.9" x2="394.4" y2="115.6" stroke="#1f2933" stroke-width="2"/>
+<line x1="385.8" y1="122.3" x2="396.3" y2="118.5" stroke="#1f2933" stroke-width="2"/>
+<text x="396.4" y="141.1" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<text x="380.0" y="96.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<line x1="330.0" y1="90.0" x2="368.0" y2="90.0" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="4 4"/>
+<line x1="392.0" y1="90.0" x2="424.0" y2="90.0" stroke="#dc2626" stroke-width="2.4" stroke-dasharray="4 4"/>
+<text x="326.0" y="96.0" font-size="18" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">HO</text>
+<text x="440.0" y="96.0" font-size="18" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Br</text>
+<line x1="466.0" y1="90.0" x2="500.0" y2="90.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 489.9 94.3 L 500.0 90.0 L 489.9 85.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<text x="530.0" y="96.0" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">HO</text>
+<line x1="546.0" y1="90.0" x2="570.0" y2="90.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="581.6" y1="81.1" x2="585.9" y2="56.5" stroke="#1f2933" stroke-width="2.6"/>
+<text x="588.3" y="48.7" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<path d="M 588.5 93.1 L 609.9 107.3 L 614.0 96.0 Z" fill="#1f2933" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="625.1" y="112.4" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<line x1="583.5" y1="101.9" x2="585.0" y2="101.3" stroke="#1f2933" stroke-width="2"/>
+<line x1="583.9" y1="105.3" x2="586.9" y2="104.2" stroke="#1f2933" stroke-width="2"/>
+<line x1="584.2" y1="108.7" x2="588.8" y2="107.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="584.6" y1="112.1" x2="590.6" y2="109.9" stroke="#1f2933" stroke-width="2"/>
+<line x1="585.0" y1="115.5" x2="592.5" y2="112.8" stroke="#1f2933" stroke-width="2"/>
+<line x1="585.4" y1="118.9" x2="594.4" y2="115.6" stroke="#1f2933" stroke-width="2"/>
+<line x1="585.8" y1="122.3" x2="596.3" y2="118.5" stroke="#1f2933" stroke-width="2"/>
+<text x="596.4" y="141.1" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<text x="580.0" y="96.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<text x="660.0" y="96.0" font-size="18" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Br⁻</text>
+<text x="170.0" y="180.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">attack from behind</text>
+<text x="380.0" y="180.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">half and half</text>
+<text x="590.0" y="180.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">flipped over</text>
+</g>
+</svg>

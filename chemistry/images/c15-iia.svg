@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 162" width="520" height="162" role="img">
+<title>Group IIA in water</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-30.0 -36.0)">
+<rect x="50.0" y="72.0" width="120.0" height="88.0" fill="#bae6fd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 44 50 L 50 56 L 50 160 L 170 160 L 170 56 L 176 50" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<text x="110.0" y="180.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">cold: nothing</text>
+<rect x="88.0" y="128.0" width="44.0" height="26.0" fill="#84cc16" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="110.0" y="147.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Mg</text>
+<rect x="230.0" y="72.0" width="120.0" height="88.0" fill="#bae6fd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 224 50 L 230 56 L 230 160 L 350 160 L 350 56 L 356 50" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<text x="290.0" y="180.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">bubbles</text>
+<rect x="268.0" y="128.0" width="44.0" height="26.0" fill="#a3a3a3" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="290.0" y="147.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Ca</text>
+<circle cx="273.8" cy="86.0" r="4" fill="#ffffff" stroke="#2563eb"/>
+<circle cx="303.9" cy="82.9" r="4" fill="#ffffff" stroke="#2563eb"/>
+<circle cx="293.3" cy="94.6" r="4" fill="#ffffff" stroke="#2563eb"/>
+<circle cx="249.3" cy="100.3" r="4" fill="#ffffff" stroke="#2563eb"/>
+<circle cx="247.4" cy="97.3" r="4" fill="#ffffff" stroke="#2563eb"/>
+<circle cx="250.4" cy="83.6" r="4" fill="#ffffff" stroke="#2563eb"/>
+<circle cx="283.1" cy="113.1" r="4" fill="#ffffff" stroke="#2563eb"/>
+<rect x="410.0" y="72.0" width="120.0" height="88.0" fill="#bae6fd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 404 50 L 410 56 L 410 160 L 530 160 L 530 56 L 536 50" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<text x="470.0" y="180.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">many bubbles</text>
+<rect x="448.0" y="128.0" width="44.0" height="26.0" fill="#a8a29e" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="470.0" y="147.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Ba</text>
+<circle cx="457.3" cy="99.2" r="4" fill="#ffffff" stroke="#2563eb"/>
+<circle cx="462.4" cy="97.9" r="4" fill="#ffffff" stroke="#2563eb"/>
+<circle cx="461.7" cy="106.3" r="4" fill="#ffffff" stroke="#2563eb"/>
+<circle cx="447.8" cy="105.4" r="4" fill="#ffffff" stroke="#2563eb"/>
+<circle cx="424.9" cy="92.1" r="4" fill="#ffffff" stroke="#2563eb"/>
+<circle cx="454.8" cy="85.7" r="4" fill="#ffffff" stroke="#2563eb"/>
+<circle cx="492.4" cy="92.4" r="4" fill="#ffffff" stroke="#2563eb"/>
+<circle cx="496.6" cy="118.2" r="4" fill="#ffffff" stroke="#2563eb"/>
+<circle cx="447.3" cy="115.7" r="4" fill="#ffffff" stroke="#2563eb"/>
+<circle cx="498.3" cy="106.7" r="4" fill="#ffffff" stroke="#2563eb"/>
+<circle cx="426.5" cy="98.3" r="4" fill="#ffffff" stroke="#2563eb"/>
+<circle cx="481.7" cy="91.8" r="4" fill="#ffffff" stroke="#2563eb"/>
+<circle cx="444.6" cy="92.4" r="4" fill="#ffffff" stroke="#2563eb"/>
+<circle cx="447.8" cy="111.5" r="4" fill="#ffffff" stroke="#2563eb"/>
+<circle cx="456.0" cy="96.9" r="4" fill="#ffffff" stroke="#2563eb"/>
+<circle cx="483.2" cy="117.9" r="4" fill="#ffffff" stroke="#2563eb"/>
+</g>
+</svg>

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 429 214" width="429" height="214" role="img">
+<title>From the name</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-16.0 -4.0)">
+<text x="30.0" y="34.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<text x="37.0" y="56.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<line x1="47.0" y1="27.2" x2="71.0" y2="27.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="75.0" y="34.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<text x="82.0" y="56.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<line x1="92.0" y1="27.2" x2="116.0" y2="27.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="120.0" y="34.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<text x="127.0" y="56.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<line x1="137.0" y1="27.2" x2="161.0" y2="27.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="165.0" y="34.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<text x="172.0" y="56.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<text x="330.0" y="34.0" font-size="16" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">butan</text>
+<text x="30.0" y="100.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">HO</text>
+<line x1="61.0" y1="93.2" x2="85.0" y2="93.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="89.0" y="100.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<line x1="106.0" y1="93.2" x2="130.0" y2="93.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="134.0" y="100.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<line x1="151.0" y1="93.2" x2="175.0" y2="93.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="179.0" y="100.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<line x1="196.0" y1="93.2" x2="220.0" y2="93.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="224.0" y="100.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<text x="330.0" y="100.0" font-size="16" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">1-ol</text>
+<text x="30.0" y="200.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">HO</text>
+<line x1="61.0" y1="193.2" x2="85.0" y2="193.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="89.0" y="200.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₂</text>
+<line x1="128.4" y1="193.2" x2="152.4" y2="193.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="156.4" y="200.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH</text>
+<line x1="163.4" y1="182.8" x2="163.4" y2="162.8" stroke="#dc2626" stroke-width="2.6"/>
+<text x="156.4" y="157.8" font-size="20" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="187.4" y1="193.2" x2="211.4" y2="193.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="215.4" y="200.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH</text>
+<line x1="222.4" y1="182.8" x2="222.4" y2="162.8" stroke="#dc2626" stroke-width="2.6"/>
+<text x="215.4" y="157.8" font-size="20" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="246.4" y1="193.2" x2="270.4" y2="193.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="274.4" y="200.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<text x="330.0" y="200.0" font-size="16" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">2,3-dimethyl</text>
+</g>
+</svg>

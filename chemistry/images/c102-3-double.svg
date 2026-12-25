@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 195 118" width="195" height="118" role="img">
+<title>E or Z?</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-50.3 -6.4)">
+<line x1="118.0" y1="60.8" x2="162.0" y2="60.8" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="118.0" y1="67.2" x2="162.0" y2="67.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="110.0" y="70.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<text x="170.0" y="70.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<line x1="101.0" y1="56.0" x2="85.0" y2="40.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="82.0" y="34.0" font-size="17" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">F</text>
+<line x1="101.0" y1="72.0" x2="85.0" y2="88.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="82.0" y="106.0" font-size="17" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">Cl</text>
+<line x1="179.0" y1="56.0" x2="195.0" y2="40.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="198.0" y="34.0" font-size="17" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="179.0" y1="72.0" x2="195.0" y2="88.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="198.0" y="106.0" font-size="17" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">Br</text>
+</g>
+</svg>

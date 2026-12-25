@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 581 141" width="581" height="141" role="img">
+<title>The carbonyl group</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-6.0 6.8)">
+<text x="20.0" y="72.0" font-size="24" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">R</text>
+<line x1="39.8" y1="63.8" x2="65.8" y2="63.8" stroke="#1f2933" stroke-width="2.6"/>
+<text x="69.8" y="72.0" font-size="24" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<line x1="75.0" y1="51.4" x2="75.0" y2="31.4" stroke="#dc2626" stroke-width="2.6"/>
+<line x1="81.4" y1="51.4" x2="81.4" y2="31.4" stroke="#dc2626" stroke-width="2.6"/>
+<text x="69.8" y="26.4" font-size="24" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<line x1="89.6" y1="63.8" x2="115.6" y2="63.8" stroke="#1f2933" stroke-width="2.6"/>
+<text x="119.6" y="72.0" font-size="24" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<text x="30.0" y="116.0" font-size="16" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">aldehyde</text>
+<text x="230.0" y="72.0" font-size="24" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">R</text>
+<line x1="249.8" y1="63.8" x2="275.8" y2="63.8" stroke="#1f2933" stroke-width="2.6"/>
+<text x="279.8" y="72.0" font-size="24" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<line x1="285.0" y1="51.4" x2="285.0" y2="31.4" stroke="#dc2626" stroke-width="2.6"/>
+<line x1="291.4" y1="51.4" x2="291.4" y2="31.4" stroke="#dc2626" stroke-width="2.6"/>
+<text x="279.8" y="26.4" font-size="24" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<line x1="299.6" y1="63.8" x2="325.6" y2="63.8" stroke="#1f2933" stroke-width="2.6"/>
+<text x="329.6" y="72.0" font-size="24" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">R'</text>
+<text x="240.0" y="116.0" font-size="16" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">ketone</text>
+<text x="440.0" y="72.0" font-size="24" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">R</text>
+<line x1="459.8" y1="63.8" x2="485.8" y2="63.8" stroke="#1f2933" stroke-width="2.6"/>
+<text x="489.8" y="72.0" font-size="24" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<line x1="495.0" y1="51.4" x2="495.0" y2="31.4" stroke="#dc2626" stroke-width="2.6"/>
+<line x1="501.4" y1="51.4" x2="501.4" y2="31.4" stroke="#dc2626" stroke-width="2.6"/>
+<text x="489.8" y="26.4" font-size="24" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<line x1="509.6" y1="63.8" x2="535.6" y2="63.8" stroke="#1f2933" stroke-width="2.6"/>
+<text x="539.6" y="72.0" font-size="24" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">OH</text>
+<text x="450.0" y="116.0" font-size="16" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">carboxylic acid</text>
+</g>
+</svg>

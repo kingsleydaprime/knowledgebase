@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 641 161" width="641" height="161" role="img">
+<title>Classes of amines</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-17.1 0.8)">
+<line x1="80.0" y1="58.0" x2="80.0" y2="36.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="80.0" y="26.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<line x1="69.6" y1="76.0" x2="50.6" y2="87.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="36.7" y="101.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<line x1="90.4" y1="76.0" x2="109.4" y2="87.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="123.3" y="101.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<text x="80.0" y="77.0" font-size="21" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">N</text>
+<circle cx="76.0" cy="86.0" r="2.6" fill="#dc2626" stroke="none"/>
+<circle cx="84.0" cy="86.0" r="2.6" fill="#dc2626" stroke="none"/>
+<text x="80.0" y="142.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ammonia</text>
+<line x1="250.0" y1="58.0" x2="250.0" y2="36.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="250.0" y="26.0" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">R</text>
+<line x1="239.6" y1="76.0" x2="220.6" y2="87.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="206.7" y="101.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<line x1="260.4" y1="76.0" x2="279.4" y2="87.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="293.3" y="101.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<text x="250.0" y="77.0" font-size="21" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">N</text>
+<circle cx="246.0" cy="86.0" r="2.6" fill="#dc2626" stroke="none"/>
+<circle cx="254.0" cy="86.0" r="2.6" fill="#dc2626" stroke="none"/>
+<text x="250.0" y="142.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">primary</text>
+<line x1="420.0" y1="58.0" x2="420.0" y2="36.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="420.0" y="26.0" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">R</text>
+<line x1="409.6" y1="76.0" x2="390.6" y2="87.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="376.7" y="101.0" font-size="16" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">R</text>
+<line x1="430.4" y1="76.0" x2="449.4" y2="87.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="463.3" y="101.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<text x="420.0" y="77.0" font-size="21" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">N</text>
+<circle cx="416.0" cy="86.0" r="2.6" fill="#dc2626" stroke="none"/>
+<circle cx="424.0" cy="86.0" r="2.6" fill="#dc2626" stroke="none"/>
+<text x="420.0" y="142.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">secondary</text>
+<line x1="590.0" y1="58.0" x2="590.0" y2="36.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="590.0" y="26.0" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">R</text>
+<line x1="579.6" y1="76.0" x2="560.6" y2="87.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="546.7" y="101.0" font-size="16" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">R</text>
+<line x1="600.4" y1="76.0" x2="619.4" y2="87.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="633.3" y="101.0" font-size="16" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">R</text>
+<text x="590.0" y="77.0" font-size="21" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">N</text>
+<circle cx="586.0" cy="86.0" r="2.6" fill="#dc2626" stroke="none"/>
+<circle cx="594.0" cy="86.0" r="2.6" fill="#dc2626" stroke="none"/>
+<text x="590.0" y="142.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">tertiary</text>
+</g>
+</svg>

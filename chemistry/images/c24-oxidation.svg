@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 608 319" width="608" height="319" role="img">
+<title>Oxidation</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-6.0 12.2)">
+<text x="20.0" y="60.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="59.4" y1="53.2" x2="83.4" y2="53.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="87.4" y="60.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₂</text>
+<line x1="126.8" y1="53.2" x2="150.8" y2="53.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="154.8" y="60.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">OH</text>
+<line x1="193.8" y1="54.0" x2="243.8" y2="54.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 233.7 58.3 L 243.8 54.0 L 233.7 49.7" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<text x="257.8" y="60.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="297.2" y1="53.2" x2="321.2" y2="53.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="325.2" y="60.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<line x1="329.0" y1="42.8" x2="329.0" y2="22.8" stroke="#dc2626" stroke-width="2.6"/>
+<line x1="335.4" y1="42.8" x2="335.4" y2="22.8" stroke="#dc2626" stroke-width="2.6"/>
+<text x="325.2" y="17.8" font-size="20" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<line x1="342.2" y1="53.2" x2="366.2" y2="53.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="370.2" y="60.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<line x1="395.2" y1="54.0" x2="445.2" y2="54.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 435.1 58.3 L 445.2 54.0 L 435.1 49.7" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<text x="459.2" y="60.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="498.6" y1="53.2" x2="522.6" y2="53.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="526.6" y="60.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<line x1="530.4" y1="42.8" x2="530.4" y2="22.8" stroke="#dc2626" stroke-width="2.6"/>
+<line x1="536.8" y1="42.8" x2="536.8" y2="22.8" stroke="#dc2626" stroke-width="2.6"/>
+<text x="526.6" y="17.8" font-size="20" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<line x1="543.6" y1="53.2" x2="567.6" y2="53.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="571.6" y="60.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">OH</text>
+<text x="20.0" y="86.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">primary</text>
+<text x="20.0" y="154.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="59.4" y1="147.2" x2="83.4" y2="147.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="87.4" y="154.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH</text>
+<line x1="94.4" y1="136.8" x2="94.4" y2="116.8" stroke="#1f2933" stroke-width="2.6"/>
+<text x="87.4" y="111.8" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">OH</text>
+<line x1="118.4" y1="147.2" x2="142.4" y2="147.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="146.4" y="154.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="193.8" y1="148.0" x2="243.8" y2="148.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 233.7 152.3 L 243.8 148.0 L 233.7 143.7" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<text x="257.8" y="154.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="297.2" y1="147.2" x2="321.2" y2="147.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="325.2" y="154.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<line x1="329.0" y1="136.8" x2="329.0" y2="116.8" stroke="#dc2626" stroke-width="2.6"/>
+<line x1="335.4" y1="136.8" x2="335.4" y2="116.8" stroke="#dc2626" stroke-width="2.6"/>
+<text x="325.2" y="111.8" font-size="20" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<line x1="342.2" y1="147.2" x2="366.2" y2="147.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="370.2" y="154.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<text x="20.0" y="180.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">secondary</text>
+<text x="20.0" y="246.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="59.4" y1="239.2" x2="83.4" y2="239.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="87.4" y="246.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<line x1="94.4" y1="228.8" x2="94.4" y2="208.8" stroke="#1f2933" stroke-width="2.6"/>
+<text x="87.4" y="203.8" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">OH</text>
+<line x1="94.4" y1="252.0" x2="94.4" y2="272.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="87.4" y="289.2" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="104.4" y1="239.2" x2="128.4" y2="239.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="132.4" y="246.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="179.8" y1="240.0" x2="229.8" y2="240.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 219.7 244.3 L 229.8 240.0 L 219.7 235.7" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<text x="245.8" y="247.0" font-size="17" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">nothing</text>
+<text x="331.8" y="247.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">tertiary</text>
+</g>
+</svg>

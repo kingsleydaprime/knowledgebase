@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 522 124" width="522" height="124" role="img">
+<title>The attack</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-15.6 -14.4)">
+<text x="50.0" y="106.0" font-size="22" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Nu⁻</text>
+<path d="M 72 96 Q 110 70 146 94" stroke="#dc2626" stroke-width="2.6" fill="none"/>
+<line x1="139.0" y1="89.0" x2="150.0" y2="98.0" stroke="#dc2626" stroke-width="2.6"/>
+<line x1="150.0" y1="98.0" x2="140.1" y2="96.6" stroke="#dc2626" stroke-width="2.6"/>
+<line x1="150.0" y1="98.0" x2="146.6" y2="88.6" stroke="#dc2626" stroke-width="2.6"/>
+<text x="166.0" y="110.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<line x1="162.8" y1="90.0" x2="162.8" y2="54.0" stroke="#dc2626" stroke-width="2.6"/>
+<line x1="169.2" y1="90.0" x2="169.2" y2="54.0" stroke="#dc2626" stroke-width="2.6"/>
+<text x="166.0" y="46.0" font-size="22" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<path d="M 176 74 Q 200 66 182 44" stroke="#dc2626" stroke-width="2.4" fill="none"/>
+<line x1="187.0" y1="51.0" x2="179.0" y2="41.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="179.0" y1="41.0" x2="188.4" y2="44.5" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="179.0" y1="41.0" x2="180.3" y2="50.9" stroke="#dc2626" stroke-width="2.4"/>
+<text x="206.0" y="120.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">δ+</text>
+<line x1="230.0" y1="90.0" x2="274.0" y2="90.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 263.9 94.3 L 274.0 90.0 L 263.9 85.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<text x="340.0" y="110.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<line x1="340.0" y1="90.0" x2="340.0" y2="56.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="344.0" y="48.0" font-size="22" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">O⁻</text>
+<line x1="314.0" y1="104.0" x2="328.0" y2="104.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="296.0" y="111.0" font-size="20" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Nu</text>
+<line x1="380.0" y1="90.0" x2="430.0" y2="90.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 419.9 94.3 L 430.0 90.0 L 419.9 85.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<text x="404.0" y="78.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H⁺</text>
+<text x="500.0" y="110.0" font-size="22" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<line x1="500.0" y1="90.0" x2="500.0" y2="56.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="508.0" y="48.0" font-size="22" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">OH</text>
+<line x1="474.0" y1="104.0" x2="488.0" y2="104.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="456.0" y="111.0" font-size="20" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Nu</text>
+</g>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 625 251" width="625" height="251" role="img">
+<title>Oxidation numbers</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-8.5 1.0)">
+<text x="30.0" y="188.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+1</text>
+<line x1="46.0" y1="183.0" x2="620.0" y2="183.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="30.0" y="161.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+2</text>
+<line x1="46.0" y1="156.0" x2="620.0" y2="156.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="30.0" y="134.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+3</text>
+<line x1="46.0" y1="129.0" x2="620.0" y2="129.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="30.0" y="107.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+4</text>
+<line x1="46.0" y1="102.0" x2="620.0" y2="102.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="30.0" y="80.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+5</text>
+<line x1="46.0" y1="75.0" x2="620.0" y2="75.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="30.0" y="53.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+6</text>
+<line x1="46.0" y1="48.0" x2="620.0" y2="48.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="30.0" y="26.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+7</text>
+<line x1="46.0" y1="21.0" x2="620.0" y2="21.0" stroke="#e2e8f0" stroke-width="1"/>
+<text x="76.0" y="232.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Sc</text>
+<circle cx="76.0" cy="129.0" r="8" fill="#2563eb" stroke="none"/>
+<text x="133.0" y="232.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Ti</text>
+<circle cx="133.0" cy="156.0" r="8" fill="#2563eb" stroke="none"/>
+<circle cx="133.0" cy="129.0" r="8" fill="#2563eb" stroke="none"/>
+<circle cx="133.0" cy="102.0" r="8" fill="#2563eb" stroke="none"/>
+<text x="190.0" y="232.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">V</text>
+<circle cx="190.0" cy="156.0" r="8" fill="#2563eb" stroke="none"/>
+<circle cx="190.0" cy="129.0" r="8" fill="#2563eb" stroke="none"/>
+<circle cx="190.0" cy="102.0" r="8" fill="#2563eb" stroke="none"/>
+<circle cx="190.0" cy="75.0" r="8" fill="#2563eb" stroke="none"/>
+<text x="247.0" y="232.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Cr</text>
+<circle cx="247.0" cy="156.0" r="8" fill="#2563eb" stroke="none"/>
+<circle cx="247.0" cy="129.0" r="8" fill="#2563eb" stroke="none"/>
+<circle cx="247.0" cy="48.0" r="8" fill="#dc2626" stroke="none"/>
+<text x="304.0" y="232.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Mn</text>
+<circle cx="304.0" cy="156.0" r="8" fill="#2563eb" stroke="none"/>
+<circle cx="304.0" cy="129.0" r="8" fill="#2563eb" stroke="none"/>
+<circle cx="304.0" cy="102.0" r="8" fill="#2563eb" stroke="none"/>
+<circle cx="304.0" cy="48.0" r="8" fill="#2563eb" stroke="none"/>
+<circle cx="304.0" cy="21.0" r="8" fill="#dc2626" stroke="none"/>
+<text x="361.0" y="232.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Fe</text>
+<circle cx="361.0" cy="156.0" r="8" fill="#2563eb" stroke="none"/>
+<circle cx="361.0" cy="129.0" r="8" fill="#2563eb" stroke="none"/>
+<text x="418.0" y="232.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Co</text>
+<circle cx="418.0" cy="156.0" r="8" fill="#2563eb" stroke="none"/>
+<circle cx="418.0" cy="129.0" r="8" fill="#2563eb" stroke="none"/>
+<text x="475.0" y="232.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Ni</text>
+<circle cx="475.0" cy="156.0" r="8" fill="#2563eb" stroke="none"/>
+<text x="532.0" y="232.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Cu</text>
+<circle cx="532.0" cy="183.0" r="8" fill="#2563eb" stroke="none"/>
+<circle cx="532.0" cy="156.0" r="8" fill="#2563eb" stroke="none"/>
+<text x="589.0" y="232.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Zn</text>
+<circle cx="589.0" cy="156.0" r="8" fill="#2563eb" stroke="none"/>
+</g>
+</svg>

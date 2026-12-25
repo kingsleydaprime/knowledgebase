@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 604 125" width="604" height="125" role="img">
+<title>Base strength</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-26.0 -14.8)">
+<line x1="40.0" y1="60.0" x2="600.0" y2="60.0" stroke="#1f2933" stroke-width="2.4"/>
+<circle cx="87.0" cy="60.0" r="6" fill="#dc2626" stroke="none"/>
+<text x="87.0" y="90.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">aniline</text>
+<circle cx="449.9" cy="60.0" r="6" fill="#dc2626" stroke="none"/>
+<text x="449.9" y="90.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ammonia</text>
+<circle cx="558.2" cy="60.0" r="6" fill="#dc2626" stroke="none"/>
+<text x="558.2" y="40.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">methylamine</text>
+<circle cx="565.1" cy="60.0" r="6" fill="#dc2626" stroke="none"/>
+<text x="565.1" y="90.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">dimethylamine</text>
+<text x="40.0" y="122.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">weaker</text>
+<text x="600.0" y="122.0" font-size="13" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">stronger</text>
+</g>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 618 170" width="618" height="170" role="img">
+<title>Primary, secondary, tertiary</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-6.0 -1.8)">
+<text x="20.0" y="74.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="59.4" y1="67.2" x2="83.4" y2="67.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="87.4" y="74.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₂</text>
+<line x1="126.8" y1="67.2" x2="150.8" y2="67.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="154.8" y="74.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">OH</text>
+<text x="20.0" y="154.0" font-size="15" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">primary: 1 neighbour</text>
+<text x="240.0" y="74.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="279.4" y1="67.2" x2="303.4" y2="67.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="307.4" y="74.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH</text>
+<line x1="314.4" y1="56.8" x2="314.4" y2="36.8" stroke="#1f2933" stroke-width="2.6"/>
+<text x="307.4" y="31.8" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="338.4" y1="67.2" x2="362.4" y2="67.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="366.4" y="74.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">OH</text>
+<text x="240.0" y="154.0" font-size="15" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">secondary: 2</text>
+<text x="470.0" y="74.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="509.4" y1="67.2" x2="533.4" y2="67.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="537.4" y="74.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<line x1="544.4" y1="56.8" x2="544.4" y2="36.8" stroke="#1f2933" stroke-width="2.6"/>
+<text x="537.4" y="31.8" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="544.4" y1="80.0" x2="544.4" y2="100.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="537.4" y="117.2" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="554.4" y1="67.2" x2="578.4" y2="67.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="582.4" y="74.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">OH</text>
+<text x="470.0" y="154.0" font-size="15" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">tertiary: 3</text>
+</g>
+</svg>

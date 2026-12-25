@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 598 124" width="598" height="124" role="img">
+<title>Making them</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-6.0 2.0)">
+<rect x="20.0" y="12.0" width="150.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="95.0" y="35.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">primary alcohol</text>
+<rect x="230.0" y="12.0" width="150.0" height="36.0" fill="#fef9c3" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="305.0" y="35.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">aldehyde</text>
+<line x1="174.0" y1="30.0" x2="224.0" y2="30.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 213.9 34.3 L 224.0 30.0 L 213.9 25.7" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<rect x="440.0" y="12.0" width="150.0" height="36.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="515.0" y="35.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">carboxylic acid</text>
+<line x1="384.0" y1="30.0" x2="434.0" y2="30.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 423.9 34.3 L 434.0 30.0 L 423.9 25.7" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<rect x="20.0" y="72.0" width="150.0" height="36.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="95.0" y="95.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">secondary alcohol</text>
+<rect x="230.0" y="72.0" width="150.0" height="36.0" fill="#fef9c3" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="305.0" y="95.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ketone</text>
+<line x1="174.0" y1="90.0" x2="224.0" y2="90.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 213.9 94.3 L 224.0 90.0 L 213.9 85.7" stroke="#d97706" stroke-width="2.8" fill="none"/>
+</g>
+</svg>

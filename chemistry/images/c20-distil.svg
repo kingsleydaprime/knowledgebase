@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 625 288" width="625" height="288" role="img">
+<title>Distillation</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(1.5 -11.6)">
+<circle cx="120.0" cy="190.0" r="48" fill="#fde68a" stroke="#1f2933"/>
+<rect x="108.0" y="66.0" width="24.0" height="80.0" fill="#ffffff" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="109.5" y="130.0" width="21.0" height="20.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="120.0" y1="30.0" x2="120.0" y2="96.0" stroke="#dc2626" stroke-width="3"/>
+<text x="134.0" y="36.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">thermometer</text>
+<path d="M 120 286 Q 106.0 272.0 120 246.0 Q 134.0 272.0 120 286 Z" stroke="#d97706" stroke-width="2" fill="#fde047"/>
+<path d="M 132.0 88.0 L 430.0 188.0 L 426.0 200.0 L 132.0 102.0 Z" fill="#ffffff" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<path d="M 200.0 92.0 L 380.0 152.0 L 368.0 198.0 L 188.0 138.0 Z" fill="none" stroke="#2563eb" stroke-width="2.4" fill-opacity="1"/>
+<text x="330.0" y="110.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">condenser: cold water</text>
+<path d="M 405.0 286.0 L 495.0 286.0 L 485.8 269.2 L 414.2 269.2 Z" fill="#bfdbfe" stroke="#bfdbfe" stroke-width="1" fill-opacity="1"/>
+<path d="M 435.6 206 L 435.6 230.0 L 405.0 286 L 495.0 286 L 464.4 230.0 L 464.4 206" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<path d="M 426 194 Q 448 196 450 214" stroke="#1f2933" stroke-width="3" fill="none"/>
+<text x="510.0" y="260.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">the lower boiler</text>
+<text x="60.0" y="150.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">mixture</text>
+</g>
+</svg>

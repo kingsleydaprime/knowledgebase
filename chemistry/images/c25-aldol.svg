@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 644 90" width="644" height="90" role="img">
+<title>The aldol reaction</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-6.0 -7.8)">
+<text x="20.0" y="80.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="59.4" y1="73.2" x2="83.4" y2="73.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="87.4" y="80.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<line x1="91.2" y1="62.8" x2="91.2" y2="42.8" stroke="#dc2626" stroke-width="2.6"/>
+<line x1="97.6" y1="62.8" x2="97.6" y2="42.8" stroke="#dc2626" stroke-width="2.6"/>
+<text x="87.4" y="37.8" font-size="20" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<line x1="104.4" y1="73.2" x2="128.4" y2="73.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="132.4" y="80.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<text x="163.4" y="80.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+</text>
+<text x="179.4" y="80.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="218.8" y1="73.2" x2="242.8" y2="73.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="246.8" y="80.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<line x1="250.6" y1="62.8" x2="250.6" y2="42.8" stroke="#dc2626" stroke-width="2.6"/>
+<line x1="257.0" y1="62.8" x2="257.0" y2="42.8" stroke="#dc2626" stroke-width="2.6"/>
+<text x="246.8" y="37.8" font-size="20" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<line x1="263.8" y1="73.2" x2="287.8" y2="73.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="291.8" y="80.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<line x1="318.8" y1="74.0" x2="368.8" y2="74.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 358.7 78.3 L 368.8 74.0 L 358.7 69.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<text x="343.8" y="62.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">base</text>
+<text x="382.8" y="80.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₃</text>
+<line x1="422.2" y1="73.2" x2="446.2" y2="73.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="450.2" y="80.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH</text>
+<line x1="457.2" y1="62.8" x2="457.2" y2="42.8" stroke="#dc2626" stroke-width="2.6"/>
+<text x="450.2" y="37.8" font-size="20" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">OH</text>
+<line x1="481.2" y1="73.2" x2="505.2" y2="73.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="509.2" y="80.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">CH₂</text>
+<line x1="548.6" y1="73.2" x2="572.6" y2="73.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="576.6" y="80.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<line x1="580.4" y1="62.8" x2="580.4" y2="42.8" stroke="#dc2626" stroke-width="2.6"/>
+<line x1="586.8" y1="62.8" x2="586.8" y2="42.8" stroke="#dc2626" stroke-width="2.6"/>
+<text x="576.6" y="37.8" font-size="20" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<line x1="593.6" y1="73.2" x2="617.6" y2="73.2" stroke="#1f2933" stroke-width="2.6"/>
+<text x="621.6" y="80.0" font-size="20" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">H</text>
+</g>
+</svg>

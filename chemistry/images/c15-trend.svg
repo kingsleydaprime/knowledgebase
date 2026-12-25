@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 242" width="480" height="242" role="img">
+<title>Falling down the group</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-44.9 -6.0)">
+<line x1="60.0" y1="146.7" x2="440.0" y2="146.7" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="78.8" y="150.7" font-size="11.5" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">200</text>
+<line x1="60.0" y1="83.3" x2="440.0" y2="83.3" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="78.8" y="87.3" font-size="11.5" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">400</text>
+<line x1="60.0" y1="210.0" x2="440.0" y2="210.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="84.8" y1="20.0" x2="84.8" y2="210.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="450.0" y="214.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif"> </text>
+<path d="M 84.8 45.3 L 167.4 52.9 L 250.0 77.3 L 332.6 82.4 L 415.2 90.9" stroke="#dc2626" stroke-width="3" fill="none"/>
+<circle cx="84.8" cy="45.3" r="4.5" fill="#dc2626" stroke="none"/>
+<circle cx="167.4" cy="52.9" r="4.5" fill="#dc2626" stroke="none"/>
+<circle cx="250.0" cy="77.3" r="4.5" fill="#dc2626" stroke="none"/>
+<circle cx="332.6" cy="82.4" r="4.5" fill="#dc2626" stroke="none"/>
+<circle cx="415.2" cy="90.9" r="4.5" fill="#dc2626" stroke="none"/>
+<text x="427.2" y="95.9" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">kJ/mol</text>
+<path d="M 84.8 152.7 L 167.4 179.0 L 250.0 190.1 L 332.6 197.7 L 415.2 201.1" stroke="#2563eb" stroke-width="3" fill="none"/>
+<circle cx="84.8" cy="152.7" r="4.5" fill="#2563eb" stroke="none"/>
+<circle cx="167.4" cy="179.0" r="4.5" fill="#2563eb" stroke="none"/>
+<circle cx="250.0" cy="190.1" r="4.5" fill="#2563eb" stroke="none"/>
+<circle cx="332.6" cy="197.7" r="4.5" fill="#2563eb" stroke="none"/>
+<circle cx="415.2" cy="201.1" r="4.5" fill="#2563eb" stroke="none"/>
+<text x="427.2" y="206.1" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">melts at, °C</text>
+<text x="84.8" y="230.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Li</text>
+<text x="167.4" y="230.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Na</text>
+<text x="250.0" y="230.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">K</text>
+<text x="332.6" y="230.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Rb</text>
+<text x="415.2" y="230.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Cs</text>
+</g>
+</svg>

@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 501 219" width="501" height="219" role="img">
+<title>A molecule and a network</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(1.9 -13.0)">
+<line x1="90.0" y1="103.2" x2="58.0" y2="103.2" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="90.0" y1="96.8" x2="58.0" y2="96.8" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="90.0" y1="96.8" x2="122.0" y2="96.8" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="90.0" y1="103.2" x2="122.0" y2="103.2" stroke="#1f2933" stroke-width="2.6"/>
+<circle cx="90.0" cy="100.0" r="20" fill="#475569" stroke="#1f2933"/>
+<text x="90.0" y="106.0" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<circle cx="58.0" cy="100.0" r="18.4" fill="#ef4444" stroke="#1f2933"/>
+<text x="58.0" y="105.5" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<circle cx="122.0" cy="100.0" r="18.4" fill="#ef4444" stroke="#1f2933"/>
+<text x="122.0" y="105.5" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<text x="90.0" y="214.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">CO₂: a small molecule</text>
+<line x1="280.0" y1="40.0" x2="344.0" y2="40.0" stroke="#1f2933" stroke-width="2.6"/>
+<circle cx="312.0" cy="40.0" r="10.1" fill="#ef4444" stroke="#1f2933"/>
+<line x1="280.0" y1="40.0" x2="280.0" y2="104.0" stroke="#1f2933" stroke-width="2.6"/>
+<circle cx="280.0" cy="72.0" r="10.1" fill="#ef4444" stroke="#1f2933"/>
+<circle cx="280.0" cy="40.0" r="13" fill="#fde68a" stroke="#1f2933"/>
+<text x="280.0" y="45.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Si</text>
+<line x1="280.0" y1="104.0" x2="344.0" y2="104.0" stroke="#1f2933" stroke-width="2.6"/>
+<circle cx="312.0" cy="104.0" r="10.1" fill="#ef4444" stroke="#1f2933"/>
+<line x1="280.0" y1="104.0" x2="280.0" y2="168.0" stroke="#1f2933" stroke-width="2.6"/>
+<circle cx="280.0" cy="136.0" r="10.1" fill="#ef4444" stroke="#1f2933"/>
+<circle cx="280.0" cy="104.0" r="13" fill="#fde68a" stroke="#1f2933"/>
+<text x="280.0" y="109.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Si</text>
+<line x1="280.0" y1="168.0" x2="344.0" y2="168.0" stroke="#1f2933" stroke-width="2.6"/>
+<circle cx="312.0" cy="168.0" r="10.1" fill="#ef4444" stroke="#1f2933"/>
+<circle cx="280.0" cy="168.0" r="13" fill="#fde68a" stroke="#1f2933"/>
+<text x="280.0" y="173.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Si</text>
+<line x1="344.0" y1="40.0" x2="408.0" y2="40.0" stroke="#1f2933" stroke-width="2.6"/>
+<circle cx="376.0" cy="40.0" r="10.1" fill="#ef4444" stroke="#1f2933"/>
+<line x1="344.0" y1="40.0" x2="344.0" y2="104.0" stroke="#1f2933" stroke-width="2.6"/>
+<circle cx="344.0" cy="72.0" r="10.1" fill="#ef4444" stroke="#1f2933"/>
+<circle cx="344.0" cy="40.0" r="13" fill="#fde68a" stroke="#1f2933"/>
+<text x="344.0" y="45.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Si</text>
+<line x1="344.0" y1="104.0" x2="408.0" y2="104.0" stroke="#1f2933" stroke-width="2.6"/>
+<circle cx="376.0" cy="104.0" r="10.1" fill="#ef4444" stroke="#1f2933"/>
+<line x1="344.0" y1="104.0" x2="344.0" y2="168.0" stroke="#1f2933" stroke-width="2.6"/>
+<circle cx="344.0" cy="136.0" r="10.1" fill="#ef4444" stroke="#1f2933"/>
+<circle cx="344.0" cy="104.0" r="13" fill="#fde68a" stroke="#1f2933"/>
+<text x="344.0" y="109.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Si</text>
+<line x1="344.0" y1="168.0" x2="408.0" y2="168.0" stroke="#1f2933" stroke-width="2.6"/>
+<circle cx="376.0" cy="168.0" r="10.1" fill="#ef4444" stroke="#1f2933"/>
+<circle cx="344.0" cy="168.0" r="13" fill="#fde68a" stroke="#1f2933"/>
+<text x="344.0" y="173.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Si</text>
+<line x1="408.0" y1="40.0" x2="472.0" y2="40.0" stroke="#1f2933" stroke-width="2.6"/>
+<circle cx="440.0" cy="40.0" r="10.1" fill="#ef4444" stroke="#1f2933"/>
+<line x1="408.0" y1="40.0" x2="408.0" y2="104.0" stroke="#1f2933" stroke-width="2.6"/>
+<circle cx="408.0" cy="72.0" r="10.1" fill="#ef4444" stroke="#1f2933"/>
+<circle cx="408.0" cy="40.0" r="13" fill="#fde68a" stroke="#1f2933"/>
+<text x="408.0" y="45.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Si</text>
+<line x1="408.0" y1="104.0" x2="472.0" y2="104.0" stroke="#1f2933" stroke-width="2.6"/>
+<circle cx="440.0" cy="104.0" r="10.1" fill="#ef4444" stroke="#1f2933"/>
+<line x1="408.0" y1="104.0" x2="408.0" y2="168.0" stroke="#1f2933" stroke-width="2.6"/>
+<circle cx="408.0" cy="136.0" r="10.1" fill="#ef4444" stroke="#1f2933"/>
+<circle cx="408.0" cy="104.0" r="13" fill="#fde68a" stroke="#1f2933"/>
+<text x="408.0" y="109.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Si</text>
+<line x1="408.0" y1="168.0" x2="472.0" y2="168.0" stroke="#1f2933" stroke-width="2.6"/>
+<circle cx="440.0" cy="168.0" r="10.1" fill="#ef4444" stroke="#1f2933"/>
+<circle cx="408.0" cy="168.0" r="13" fill="#fde68a" stroke="#1f2933"/>
+<text x="408.0" y="173.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Si</text>
+<line x1="472.0" y1="40.0" x2="472.0" y2="104.0" stroke="#1f2933" stroke-width="2.6"/>
+<circle cx="472.0" cy="72.0" r="10.1" fill="#ef4444" stroke="#1f2933"/>
+<circle cx="472.0" cy="40.0" r="13" fill="#fde68a" stroke="#1f2933"/>
+<text x="472.0" y="45.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Si</text>
+<line x1="472.0" y1="104.0" x2="472.0" y2="168.0" stroke="#1f2933" stroke-width="2.6"/>
+<circle cx="472.0" cy="136.0" r="10.1" fill="#ef4444" stroke="#1f2933"/>
+<circle cx="472.0" cy="104.0" r="13" fill="#fde68a" stroke="#1f2933"/>
+<text x="472.0" y="109.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Si</text>
+<circle cx="472.0" cy="168.0" r="13" fill="#fde68a" stroke="#1f2933"/>
+<text x="472.0" y="173.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Si</text>
+<text x="376.0" y="214.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">SiO₂: a network</text>
+</g>
+</svg>

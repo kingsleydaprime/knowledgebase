@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 156" width="640" height="156" role="img">
+<title>What each one tells</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="10.0" y="14.0" width="144.5" height="40.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="82.2" y="39.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mass</text>
+<rect x="10.0" y="62.0" width="144.5" height="32.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="82.2" y="83.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">molar mass</text>
+<rect x="10.0" y="102.0" width="144.5" height="32.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="82.2" y="123.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">pieces</text>
+<rect x="168.5" y="14.0" width="144.5" height="40.0" fill="#d97706" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="240.8" y="39.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">infrared</text>
+<rect x="168.5" y="62.0" width="144.5" height="32.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="240.8" y="83.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">functional</text>
+<rect x="168.5" y="102.0" width="144.5" height="32.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="240.8" y="123.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">groups</text>
+<rect x="327.0" y="14.0" width="144.5" height="40.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="399.2" y="39.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">NMR</text>
+<rect x="327.0" y="62.0" width="144.5" height="32.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="399.2" y="83.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the skeleton</text>
+<rect x="327.0" y="102.0" width="144.5" height="32.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="399.2" y="123.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">of C and H</text>
+<rect x="485.5" y="14.0" width="144.5" height="40.0" fill="#7c3aed" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="557.8" y="39.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">UV</text>
+<rect x="485.5" y="62.0" width="144.5" height="32.0" rx="9" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="557.8" y="83.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">double bonds</text>
+<rect x="485.5" y="102.0" width="144.5" height="32.0" rx="9" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="557.8" y="123.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">in a row</text>
+</svg>
