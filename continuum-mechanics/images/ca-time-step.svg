@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" width="760" height="270" role="img">
+<title>Two meshes of the same strip of steel. All elements 5 mm wide: a time step of 1 microsecond and 10 000 steps for a crash of 10 ms. With a single element 0.5 mm wide: 0.1 microseconds and 100 000 steps</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="50.0" y="50.0" width="50.0" height="50.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="100.0" y="50.0" width="50.0" height="50.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="150.0" y="50.0" width="50.0" height="50.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="200.0" y="50.0" width="50.0" height="50.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="250.0" y="50.0" width="50.0" height="50.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="300.0" y="50.0" width="50.0" height="50.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="350.0" y="50.0" width="50.0" height="50.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="400.0" y="50.0" width="50.0" height="50.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="470.0" y="81.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">1 µs a step, 10 000 steps</text>
+<rect x="50.0" y="150.0" width="50.0" height="50.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="100.0" y="150.0" width="50.0" height="50.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="150.0" y="150.0" width="50.0" height="50.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="200.0" y="150.0" width="50.0" height="50.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="250.0" y="150.0" width="5.0" height="50.0" fill="#fca5a5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="255.0" y="150.0" width="45.0" height="50.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="300.0" y="150.0" width="50.0" height="50.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="350.0" y="150.0" width="50.0" height="50.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="400.0" y="150.0" width="50.0" height="50.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="470.0" y="181.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">0.1 µs a step, 100 000 steps</text>
+<text x="75.0" y="40.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5 mm</text>
+<text x="252.0" y="222.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">one element of 0.5 mm</text>
+<text x="380.0" y="256.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the smallest element sets the step for all of them</text>
+</svg>

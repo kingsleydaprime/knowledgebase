@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img">
+<title>A spring with no load, with 1 kg and with 2 kg. The first weight stretches it by 2 cm and two weights stretch it by 4 cm. Take the weights off and it goes back to where it began</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="110.0" y="30.0" width="120.0" height="10.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 170.0 40.0 L 158.0 52.5 L 182.0 57.5 L 158.0 62.5 L 182.0 67.5 L 158.0 72.5 L 182.0 77.5 L 158.0 82.5 L 182.0 87.5 L 158.0 92.5 L 182.0 97.5 L 158.0 102.5 L 182.0 107.5 L 158.0 112.5 L 182.0 117.5 L 170.0 130.0" stroke="#2563eb" stroke-width="2.2" fill="none"/>
+<text x="215.0" y="122.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">start</text>
+<rect x="320.0" y="30.0" width="120.0" height="10.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 380.0 40.0 L 368.0 53.9 L 392.0 61.8 L 368.0 69.6 L 392.0 77.5 L 368.0 85.4 L 392.0 93.2 L 368.0 101.1 L 392.0 108.9 L 368.0 116.8 L 392.0 124.6 L 368.0 132.5 L 392.0 140.4 L 368.0 148.2 L 392.0 156.1 L 380.0 170.0" stroke="#2563eb" stroke-width="2.2" fill="none"/>
+<rect x="358.0" y="170.0" width="44.0" height="22.0" fill="#fca5a5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="380.0" y="186.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1 kg</text>
+<text x="425.0" y="174.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">2 cm</text>
+<rect x="530.0" y="30.0" width="120.0" height="10.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 590.0 40.0 L 578.0 55.4 L 602.0 66.1 L 578.0 76.8 L 602.0 87.5 L 578.0 98.2 L 602.0 108.9 L 578.0 119.6 L 602.0 130.4 L 578.0 141.1 L 602.0 151.8 L 578.0 162.5 L 602.0 173.2 L 578.0 183.9 L 602.0 194.6 L 590.0 210.0" stroke="#2563eb" stroke-width="2.2" fill="none"/>
+<rect x="568.0" y="210.0" width="44.0" height="22.0" fill="#fca5a5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="590.0" y="226.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1 kg</text>
+<rect x="568.0" y="234.0" width="44.0" height="22.0" fill="#fca5a5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="590.0" y="250.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1 kg</text>
+<text x="635.0" y="214.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">4 cm</text>
+<line x1="110.0" y1="130.0" x2="680.0" y2="130.0" stroke="#6b7280" stroke-width="1" stroke-dasharray="5 4"/>
+<text x="380.0" y="285.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">twice the pull, twice the stretch</text>
+</svg>

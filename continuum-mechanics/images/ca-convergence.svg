@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" role="img">
+<title>Error of the finite element answer for a hanging rod with 1, 2, 4 and 8 elements. The error in the largest stress is 50, 25, 12.5 and 6.25 %. The error in displacement is 25, 6.25, 1.56 and 0.39 %, so it falls much faster</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="280.0" x2="500.0" y2="280.0" stroke="#6b7280" stroke-width="1.5"/>
+<rect x="90.0" y="60.0" width="36.0" height="220.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="108.0" y="53.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">50</text>
+<rect x="130.0" y="170.0" width="36.0" height="110.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="148.0" y="163.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">25</text>
+<text x="128.0" y="300.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<rect x="195.0" y="170.0" width="36.0" height="110.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="213.0" y="163.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">25</text>
+<rect x="235.0" y="252.5" width="36.0" height="27.5" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="253.0" y="245.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6.25</text>
+<text x="233.0" y="300.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<rect x="300.0" y="225.0" width="36.0" height="55.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="318.0" y="218.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">12.5</text>
+<rect x="340.0" y="273.1" width="36.0" height="6.9" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="358.0" y="266.1" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1.56</text>
+<text x="338.0" y="300.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<rect x="405.0" y="252.5" width="36.0" height="27.5" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="423.0" y="245.5" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6.25</text>
+<rect x="445.0" y="278.3" width="36.0" height="1.7" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="463.0" y="271.3" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.39</text>
+<text x="443.0" y="300.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<text x="285.0" y="325.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">number of elements</text>
+<text x="530.0" y="90.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">error in %, hanging rod</text>
+<text x="530.0" y="114.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">largest stress: halves</text>
+<text x="530.0" y="138.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">displacement: a quarter</text>
+<text x="530.0" y="162.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">each time you double</text>
+<text x="530.0" y="186.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">the elements</text>
+</svg>

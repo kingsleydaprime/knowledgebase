@@ -28,10 +28,16 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/14-linear-elasticity#The assumptions|The assumptions]]
    - [[continuum-mechanics/14-linear-elasticity#Hooke's law|Hooke's law]]
    - [[continuum-mechanics/14-linear-elasticity#The engineering constants|The engineering constants]]
+   - [[continuum-mechanics/14-linear-elasticity#The engineering constants: what they tell you|The engineering constants: what they tell you]]
+   - [[continuum-mechanics/14-linear-elasticity#Worked example 1: a steel rod in tension|Worked examples]] (2)
    - [[continuum-mechanics/14-linear-elasticity#Navier's equations|Navier's equations]]
    - [[continuum-mechanics/14-linear-elasticity#The two-dimensional simplifications|The two-dimensional simplifications]]
+   - [[continuum-mechanics/14-linear-elasticity#The two-dimensional simplifications: which one?|The two-dimensional simplifications: which one?]]
+   - [[continuum-mechanics/14-linear-elasticity#Worked example 3: thin plate or long dam|Worked example 3: thin plate or long dam]]
    - [[continuum-mechanics/14-linear-elasticity#Saint-Venant's principle|Saint-Venant's principle]]
    - [[continuum-mechanics/14-linear-elasticity#Stress concentration|Stress concentration]]
+   - [[continuum-mechanics/14-linear-elasticity#Stress concentration: what it means for design|Stress concentration: what it means for design]]
+   - [[continuum-mechanics/14-linear-elasticity#Worked example 4: a hole and a slot|Worked example 4: a hole and a slot]]
    - [[continuum-mechanics/14-linear-elasticity#Strain energy|Strain energy]]
    - [[continuum-mechanics/14-linear-elasticity#Uniqueness|Uniqueness]]
 3. **[[statics/11-composite-members-and-thermal-stresses|Composite members and stresses from loading and temperature changes]]**
@@ -46,9 +52,13 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/15-beams-and-structures#What a beam is|What a beam is]]
    - [[continuum-mechanics/15-beams-and-structures#The idea|The idea]]
    - [[continuum-mechanics/15-beams-and-structures#Euler–Bernoulli beam theory|Euler–Bernoulli beam theory]]
+   - [[continuum-mechanics/15-beams-and-structures#Euler–Bernoulli beam theory: reading it|Euler–Bernoulli beam theory: reading it]]
+   - [[continuum-mechanics/15-beams-and-structures#Euler–Bernoulli beam theory: results to remember|Euler–Bernoulli beam theory: results to remember]]
+   - [[continuum-mechanics/15-beams-and-structures#Worked example 1: a steel cantilever|Worked examples]] (2)
    - [[continuum-mechanics/15-beams-and-structures#Timoshenko beam theory|Timoshenko beam theory]]
 6. **[[continuum-mechanics/15-beams-and-structures|Torsion of circular members]]**
    - [[continuum-mechanics/15-beams-and-structures#Torsion|Torsion]]
+   - [[continuum-mechanics/15-beams-and-structures#Worked example 3: slit the tube|Worked example 3: slit the tube]]
 7. **[[continuum-mechanics/11-stress|Stress and strain transformation and Mohr's circle]]**
    - [[continuum-mechanics/11-stress#What stress is|What stress is]]
    - [[continuum-mechanics/11-stress#Traction|Traction]]
@@ -67,7 +77,10 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/11-stress#Worked example 3: is this field in equilibrium?|Worked example 3: is this field in equilibrium?]]
 8. **[[continuum-mechanics/15-beams-and-structures|Elastic buckling of columns]]**
    - [[continuum-mechanics/15-beams-and-structures#Buckling|Buckling]]
+   - [[continuum-mechanics/15-beams-and-structures#Buckling: what it changes|Buckling: what it changes]]
+   - [[continuum-mechanics/15-beams-and-structures#Worked example 4: squash or buckle?|Worked example 4: squash or buckle?]]
    - [[continuum-mechanics/15-beams-and-structures#Plates and shells|Plates and shells]]
+   - [[continuum-mechanics/15-beams-and-structures#Plates and shells: the pressure vessel|Plates and shells: the pressure vessel]]
    - [[continuum-mechanics/15-beams-and-structures#Structural analysis|Structural analysis]]
    - [[continuum-mechanics/15-beams-and-structures#When these theories fail|When these theories fail]]
 

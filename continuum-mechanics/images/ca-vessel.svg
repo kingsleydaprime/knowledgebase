@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img">
+<title>A gas cylinder 500 mm in radius with a 10 mm wall, holding 2 MPa. A small square of the wall is pulled round the cylinder with 100 MPa and along it with only 50 MPa, so it splits along its length</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="110.0" y="70.0" width="320.0" height="140.0" fill="#dbeafe" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 110 70 L 430 70 A 70 70 0 0 1 430 210 L 110 210 A 70 70 0 0 1 110 70 Z" stroke="#2563eb" stroke-width="3" fill="#dbeafe"/>
+<rect x="245.0" y="115.0" width="50.0" height="50.0" fill="#ffffff" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="270.0" y1="113.0" x2="270.0" y2="78.0" stroke="#dc2626" stroke-width="3"/>
+<path d="M 270.0 78.0 L 273.9 87.2 L 266.1 87.2 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<line x1="270.0" y1="167.0" x2="270.0" y2="202.0" stroke="#dc2626" stroke-width="3"/>
+<path d="M 270.0 202.0 L 266.1 192.8 L 273.9 192.8 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<line x1="297.0" y1="140.0" x2="325.0" y2="140.0" stroke="#f59e0b" stroke-width="3"/>
+<path d="M 325.0 140.0 L 315.8 143.9 L 315.8 136.1 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="243.0" y1="140.0" x2="215.0" y2="140.0" stroke="#f59e0b" stroke-width="3"/>
+<path d="M 215.0 140.0 L 224.2 136.1 L 224.2 143.9 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<text x="270.0" y="245.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">pressure inside: 2 MPa</text>
+<text x="540.0" y="90.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">r = 500 mm, t = 10 mm</text>
+<text x="540.0" y="114.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">hoop: 2 × 500 / 10 = 100</text>
+<text x="540.0" y="138.0" font-size="13" fill="#f59e0b" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">axial: half of it = 50</text>
+<text x="540.0" y="162.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">stresses in MPa</text>
+</svg>

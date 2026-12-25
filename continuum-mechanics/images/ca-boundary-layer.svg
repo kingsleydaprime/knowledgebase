@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" role="img">
+<title>Air at 10 m/s over a flat plate. At the plate the air does not move. The speed climbs to 10 m/s inside a thin layer that gets thicker along the plate and is only 6 mm thick after 1 m. The height is drawn far too big</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="120.0" y="250.0" width="520.0" height="14.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 120.0 250.0 L 128.7 235.8 L 137.3 229.9 L 146.0 225.4 L 154.7 221.6 L 163.3 218.2 L 172.0 215.2 L 180.7 212.4 L 189.3 209.8 L 198.0 207.4 L 206.7 205.1 L 215.3 202.9 L 224.0 200.8 L 232.7 198.8 L 241.3 196.9 L 250.0 195.0 L 258.7 193.2 L 267.3 191.4 L 276.0 189.8 L 284.7 188.1 L 293.3 186.5 L 302.0 184.9 L 310.7 183.4 L 319.3 181.9 L 328.0 180.4 L 336.7 179.0 L 345.3 177.6 L 354.0 176.2 L 362.7 174.9 L 371.3 173.5 L 380.0 172.2 L 388.7 170.9 L 397.3 169.7 L 406.0 168.4 L 414.7 167.2 L 423.3 166.0 L 432.0 164.8 L 440.7 163.6 L 449.3 162.5 L 458.0 161.3 L 466.7 160.2 L 475.3 159.1 L 484.0 158.0 L 492.7 156.9 L 501.3 155.8 L 510.0 154.7 L 518.7 153.7 L 527.3 152.6 L 536.0 151.6 L 544.7 150.6 L 553.3 149.6 L 562.0 148.6 L 570.7 147.6 L 579.3 146.6 L 588.0 145.6 L 596.7 144.7 L 605.3 143.7 L 614.0 142.8 L 622.7 141.8 L 631.3 140.9 L 640.0 140.0" stroke="#2563eb" stroke-width="2.5" fill="none" stroke-dasharray="7 4"/>
+<line x1="224.0" y1="250.0" x2="224.0" y2="166.8" stroke="#1f2933" stroke-width="1"/>
+<line x1="224.0" y1="240.2" x2="245.6" y2="240.2" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 245.6 240.2 L 240.1 242.5 L 240.1 237.8 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="224.0" y1="230.3" x2="262.4" y2="230.3" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 262.4 230.3 L 256.9 232.7 L 256.9 228.0 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="224.0" y1="220.5" x2="274.4" y2="220.5" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 274.4 220.5 L 268.9 222.8 L 268.9 218.1 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="224.0" y1="210.6" x2="281.6" y2="210.6" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 281.6 210.6 L 276.1 213.0 L 276.1 208.3 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="224.0" y1="200.8" x2="284.0" y2="200.8" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 284.0 200.8 L 278.5 203.1 L 278.5 198.5 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="224.0" y1="191.0" x2="284.0" y2="191.0" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 284.0 191.0 L 278.5 193.3 L 278.5 188.6 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="406.0" y1="250.0" x2="406.0" y2="134.4" stroke="#1f2933" stroke-width="1"/>
+<line x1="406.0" y1="233.7" x2="427.6" y2="233.7" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 427.6 233.7 L 422.1 236.0 L 422.1 231.3 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="406.0" y1="217.4" x2="444.4" y2="217.4" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 444.4 217.4 L 438.9 219.7 L 438.9 215.0 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="406.0" y1="201.1" x2="456.4" y2="201.1" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 456.4 201.1 L 450.9 203.4 L 450.9 198.7 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="406.0" y1="184.7" x2="463.6" y2="184.7" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 463.6 184.7 L 458.1 187.1 L 458.1 182.4 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="406.0" y1="168.4" x2="466.0" y2="168.4" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 466.0 168.4 L 460.5 170.8 L 460.5 166.1 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="406.0" y1="152.1" x2="466.0" y2="152.1" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 466.0 152.1 L 460.5 154.4 L 460.5 149.8 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="588.0" y1="250.0" x2="588.0" y2="111.6" stroke="#1f2933" stroke-width="1"/>
+<line x1="588.0" y1="229.1" x2="609.6" y2="229.1" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 609.6 229.1 L 604.1 231.5 L 604.1 226.8 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="588.0" y1="208.3" x2="626.4" y2="208.3" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 626.4 208.3 L 620.9 210.6 L 620.9 205.9 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="588.0" y1="187.4" x2="638.4" y2="187.4" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 638.4 187.4 L 632.9 189.7 L 632.9 185.1 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="588.0" y1="166.5" x2="645.6" y2="166.5" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 645.6 166.5 L 640.1 168.9 L 640.1 164.2 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="588.0" y1="145.6" x2="648.0" y2="145.6" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 648.0 145.6 L 642.5 148.0 L 642.5 143.3 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="588.0" y1="124.8" x2="648.0" y2="124.8" stroke="#f59e0b" stroke-width="1.8"/>
+<path d="M 648.0 124.8 L 642.5 127.1 L 642.5 122.4 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="40.0" y1="70.0" x2="105.0" y2="70.0" stroke="#f59e0b" stroke-width="2"/>
+<path d="M 105.0 70.0 L 95.8 73.9 L 95.8 66.1 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="40.0" y1="100.0" x2="105.0" y2="100.0" stroke="#f59e0b" stroke-width="2"/>
+<path d="M 105.0 100.0 L 95.8 103.9 L 95.8 96.1 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<text x="72.0" y="55.0" font-size="13" fill="#f59e0b" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10 m/s</text>
+<text x="380.0" y="100.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">outside the layer: viscosity hardly matters</text>
+<text x="664.0" y="135.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">6 mm</text>
+<text x="664.0" y="152.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">after 1 m</text>
+<text x="380.0" y="290.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">at the plate the speed is 0</text>
+</svg>

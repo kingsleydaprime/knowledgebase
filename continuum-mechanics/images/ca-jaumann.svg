@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" role="img">
+<title>Shear stress in a block sheared further and further, divided by G. With the Jaumann rate it follows sin γ: up to 1, back to 0 at γ = 3.14, then negative. With the Truesdell rate it is a straight line. They agree only for small shear</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="80.0" y1="30.0" x2="80.0" y2="300.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="80.0" y="316.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="180.0" y1="30.0" x2="180.0" y2="300.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="180.0" y="316.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="280.0" y1="30.0" x2="280.0" y2="300.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="280.0" y="316.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="380.0" y1="30.0" x2="380.0" y2="300.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="380.0" y="316.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="480.0" y1="30.0" x2="480.0" y2="300.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="480.0" y="316.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="80.0" y1="300.0" x2="480.0" y2="300.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="304.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">-2</text>
+<line x1="80.0" y1="255.0" x2="480.0" y2="255.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="259.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">-1</text>
+<line x1="80.0" y1="210.0" x2="480.0" y2="210.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="214.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="80.0" y1="165.0" x2="480.0" y2="165.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="169.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="80.0" y1="120.0" x2="480.0" y2="120.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="124.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="80.0" y1="75.0" x2="480.0" y2="75.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="79.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="80.0" y1="30.0" x2="480.0" y2="30.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="34.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="80.0" y1="300.0" x2="480.0" y2="300.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="80.0" y1="30.0" x2="80.0" y2="300.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="280.0" y="336.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">shear γ</text>
+<text x="34.0" y="165.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 34.0 165.0)">shear stress ÷ G</text>
+<path d="M 80.0 210.0 L 83.3 207.0 L 86.7 204.0 L 90.0 201.1 L 93.3 198.1 L 96.7 195.3 L 100.0 192.5 L 103.3 189.8 L 106.7 187.1 L 110.0 184.6 L 113.3 182.2 L 116.7 179.9 L 120.0 177.7 L 123.3 175.7 L 126.7 173.8 L 130.0 172.1 L 133.3 170.6 L 136.7 169.2 L 140.0 168.1 L 143.3 167.1 L 146.7 166.3 L 150.0 165.7 L 153.3 165.2 L 156.7 165.0 L 160.0 165.0 L 163.3 165.2 L 166.7 165.6 L 170.0 166.2 L 173.3 167.0 L 176.7 167.9 L 180.0 169.1 L 183.3 170.4 L 186.7 171.9 L 190.0 173.6 L 193.3 175.5 L 196.7 177.5 L 200.0 179.6 L 203.3 181.9 L 206.7 184.3 L 210.0 186.8 L 213.3 189.4 L 216.7 192.1 L 220.0 194.9 L 223.3 197.8 L 226.7 200.7 L 230.0 203.6 L 233.3 206.6 L 236.7 209.6 L 240.0 212.6 L 243.3 215.6 L 246.7 218.6 L 250.0 221.5 L 253.3 224.4 L 256.7 227.2 L 260.0 229.9 L 263.3 232.6 L 266.7 235.1 L 270.0 237.5 L 273.3 239.8 L 276.7 242.0 L 280.0 244.1 L 283.3 245.9 L 286.7 247.7 L 290.0 249.2 L 293.3 250.6 L 296.7 251.8 L 300.0 252.8 L 303.3 253.6 L 306.7 254.3 L 310.0 254.7 L 313.3 255.0 L 316.7 255.0 L 320.0 254.8 L 323.3 254.5 L 326.7 253.9 L 330.0 253.2 L 333.3 252.2 L 336.7 251.1 L 340.0 249.8 L 343.3 248.3 L 346.7 246.6 L 350.0 244.8 L 353.3 242.8 L 356.7 240.7 L 360.0 238.4 L 363.3 236.0 L 366.7 233.5 L 370.0 230.9 L 373.3 228.2 L 376.7 225.4 L 380.0 222.6 L 383.3 219.7 L 386.7 216.7 L 390.0 213.7 L 393.3 210.7 L 396.7 207.7 L 400.0 204.8 L 403.3 201.8 L 406.7 198.9 L 410.0 196.0 L 413.3 193.2 L 416.7 190.4 L 420.0 187.8 L 423.3 185.2 L 426.7 182.8 L 430.0 180.4 L 433.3 178.2 L 436.7 176.2 L 440.0 174.3 L 443.3 172.5 L 446.7 171.0 L 450.0 169.6 L 453.3 168.3 L 456.7 167.3 L 460.0 166.4 L 463.3 165.8 L 466.7 165.3 L 470.0 165.1 L 473.3 165.0 L 476.7 165.1 L 480.0 165.5" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+<path d="M 80.0 210.0 L 280.0 30.0" stroke="#059669" stroke-width="2.5" fill="none"/>
+<path d="M 80.0 210.0 L 480.0 210.0" stroke="#6b7280" stroke-width="1.2" fill="none"/>
+<circle cx="280.0" cy="244.1" r="4.5" fill="#dc2626" stroke="#ffffff"/>
+<text x="270.0" y="262.1" font-size="13" fill="#dc2626" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">−0.757 at γ = 4</text>
+<text x="510.0" y="90.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Jaumann: sin γ</text>
+<text x="510.0" y="114.0" font-size="13" fill="#059669" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Truesdell: γ</text>
+<text x="510.0" y="138.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">at γ = 0.5: 0.479 and 0.5</text>
+<text x="510.0" y="162.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">pushing further cannot</text>
+<text x="510.0" y="186.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">reverse the stress</text>
+</svg>

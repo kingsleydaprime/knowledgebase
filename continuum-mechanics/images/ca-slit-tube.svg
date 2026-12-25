@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img">
+<title>A steel tube, 25 mm in radius with a wall of 2 mm, and the same tube slit along its length. Under a twist of 10 N·m each metre of the whole tube turns by 0.038°, and each metre of the slit tube by 17.8°, about 469 times more</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 275 130 A 75 75 0 1 1 125 130 A 75 75 0 1 1 275 130" stroke="#1f2933" stroke-width="10" fill="none"/>
+<text x="200.0" y="245.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">whole: turns 0.038°</text>
+<path d="M 614.7 136.5 A 75 75 0 1 1 614.7 123.5" stroke="#1f2933" stroke-width="10" fill="none"/>
+<text x="631.0" y="135.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">slit</text>
+<text x="540.0" y="245.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">slit: turns 17.8°</text>
+<text x="200.0" y="135.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">r = 25, t = 2 mm</text>
+<text x="370.0" y="280.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3(r/t)² = 3 × 12.5² = 469 times easier to twist</text>
+</svg>

@@ -93,15 +93,25 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/13-constitutive-models#What a constitutive model is|What a constitutive model is]]
    - [[continuum-mechanics/13-constitutive-models#The closure problem|The closure problem]]
    - [[continuum-mechanics/13-constitutive-models#The rules a model must obey|The rules a model must obey]]
+   - [[continuum-mechanics/13-constitutive-models#The rules: what objectivity forbids|The rules: what objectivity forbids]]
+   - [[continuum-mechanics/13-constitutive-models#The rules: the second law, and local action|The rules: the second law, and local action]]
+   - [[continuum-mechanics/13-constitutive-models#The rules: symmetry|The rules: symmetry]]
    - [[continuum-mechanics/13-constitutive-models#The classification|The classification]]
    - [[continuum-mechanics/13-constitutive-models#Elasticity|Elasticity]]
    - [[continuum-mechanics/13-constitutive-models#Viscosity|Viscosity]]
+   - [[continuum-mechanics/13-constitutive-models#Worked example 1: paint on a brush|Worked example 1: paint on a brush]]
    - [[continuum-mechanics/13-constitutive-models#Plasticity|Plasticity]]
+   - [[continuum-mechanics/13-constitutive-models#Plasticity: hardening|Plasticity: hardening]]
+   - [[continuum-mechanics/13-constitutive-models#Plasticity: the part that stays|Plasticity: the part that stays]]
+   - [[continuum-mechanics/13-constitutive-models#Worked example 2: what springs back and what stays|Worked example 2: what springs back and what stays]]
    - [[continuum-mechanics/13-constitutive-models#Viscoelasticity|Viscoelasticity]]
+   - [[continuum-mechanics/13-constitutive-models#Worked example 3: stress that fades|Worked example 3: stress that fades]]
    - [[continuum-mechanics/13-constitutive-models#Getting the parameters|Getting the parameters]]
    - [[continuum-mechanics/13-constitutive-models#The practical advice|The practical advice]]
 13. **[[continuum-mechanics/14-linear-elasticity|Work done by stresses]]**
    - [[continuum-mechanics/14-linear-elasticity#Stress concentration|Stress concentration]]
+   - [[continuum-mechanics/14-linear-elasticity#Stress concentration: what it means for design|Stress concentration: what it means for design]]
+   - [[continuum-mechanics/14-linear-elasticity#Worked example 4: a hole and a slot|Worked example 4: a hole and a slot]]
    - [[continuum-mechanics/14-linear-elasticity#Strain energy|Strain energy]]
    - [[continuum-mechanics/14-linear-elasticity#Uniqueness|Uniqueness]]
 14. **[[continuum-mechanics/14-linear-elasticity|The principle of virtual work]]**
@@ -109,8 +119,12 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/14-linear-elasticity#The assumptions|The assumptions]]
    - [[continuum-mechanics/14-linear-elasticity#Hooke's law|Hooke's law]]
    - [[continuum-mechanics/14-linear-elasticity#The engineering constants|The engineering constants]]
+   - [[continuum-mechanics/14-linear-elasticity#The engineering constants: what they tell you|The engineering constants: what they tell you]]
+   - [[continuum-mechanics/14-linear-elasticity#Worked example 1: a steel rod in tension|Worked examples]] (2)
    - [[continuum-mechanics/14-linear-elasticity#Navier's equations|Navier's equations]]
    - [[continuum-mechanics/14-linear-elasticity#The two-dimensional simplifications|The two-dimensional simplifications]]
+   - [[continuum-mechanics/14-linear-elasticity#The two-dimensional simplifications: which one?|The two-dimensional simplifications: which one?]]
+   - [[continuum-mechanics/14-linear-elasticity#Worked example 3: thin plate or long dam|Worked example 3: thin plate or long dam]]
    - [[continuum-mechanics/14-linear-elasticity#Saint-Venant's principle|Saint-Venant's principle]]
 15. **[[continuum-mechanics/20-conservation-laws-for-a-control-volume|Conservation laws for a control volume]]**
 

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 380" width="760" height="380" role="img">
+<title>A Maxwell material, a spring and a dashpot in a line, held at a strain of 1 %. The stress starts at 10 MPa, falls to 3.68 MPa after 100 s and to 1.35 MPa after 200 s</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="80.0" y1="60.0" x2="80.0" y2="310.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="80.0" y="326.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="180.0" y1="60.0" x2="180.0" y2="310.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="180.0" y="326.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<line x1="280.0" y1="60.0" x2="280.0" y2="310.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="280.0" y="326.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">200</text>
+<line x1="380.0" y1="60.0" x2="380.0" y2="310.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="380.0" y="326.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">300</text>
+<line x1="480.0" y1="60.0" x2="480.0" y2="310.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="480.0" y="326.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">400</text>
+<line x1="80.0" y1="310.0" x2="480.0" y2="310.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="314.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="80.0" y1="264.5" x2="480.0" y2="264.5" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="268.5" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="80.0" y1="219.1" x2="480.0" y2="219.1" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="223.1" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="80.0" y1="173.6" x2="480.0" y2="173.6" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="177.6" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="80.0" y1="128.2" x2="480.0" y2="128.2" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="132.2" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="80.0" y1="82.7" x2="480.0" y2="82.7" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="86.7" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="80.0" y1="310.0" x2="480.0" y2="310.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="80.0" y1="60.0" x2="80.0" y2="310.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="280.0" y="346.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">time (s)</text>
+<text x="34.0" y="185.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 34.0 185.0)">stress (MPa)</text>
+<path d="M 80.0 82.7 L 86.7 97.4 L 93.3 111.1 L 100.0 123.9 L 106.7 135.9 L 113.3 147.2 L 120.0 157.7 L 126.7 167.5 L 133.3 176.7 L 140.0 185.3 L 146.7 193.3 L 153.3 200.8 L 160.0 207.9 L 166.7 214.5 L 173.3 220.6 L 180.0 226.4 L 186.7 231.8 L 193.3 236.8 L 200.0 241.5 L 206.7 246.0 L 213.3 250.1 L 220.0 254.0 L 226.7 257.6 L 233.3 261.0 L 240.0 264.1 L 246.7 267.1 L 253.3 269.8 L 260.0 272.4 L 266.7 274.9 L 273.3 277.1 L 280.0 279.2 L 286.7 281.2 L 293.3 283.1 L 300.0 284.8 L 306.7 286.4 L 313.3 288.0 L 320.0 289.4 L 326.7 290.7 L 333.3 292.0 L 340.0 293.1 L 346.7 294.2 L 353.3 295.2 L 360.0 296.2 L 366.7 297.1 L 373.3 297.9 L 380.0 298.7 L 386.7 299.4 L 393.3 300.1 L 400.0 300.7 L 406.7 301.3 L 413.3 301.9 L 420.0 302.4 L 426.7 302.9 L 433.3 303.4 L 440.0 303.8 L 446.7 304.2 L 453.3 304.6 L 460.0 304.9 L 466.7 305.2 L 473.3 305.6 L 480.0 305.8" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+<circle cx="80.0" cy="82.7" r="4.5" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="180.0" cy="226.4" r="4.5" fill="#dc2626" stroke="#ffffff"/>
+<text x="190.0" y="218.4" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">3.68</text>
+<circle cx="280.0" cy="279.2" r="4.5" fill="#dc2626" stroke="#ffffff"/>
+<text x="290.0" y="271.2" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">1.35</text>
+<rect x="516.0" y="90.0" width="8.0" height="50.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 524.0 115.0 L 534.0 115.0 L 536.3 106.0 L 541.0 124.0 L 545.7 106.0 L 550.3 124.0 L 555.0 106.0 L 559.7 124.0 L 564.3 106.0 L 569.0 124.0 L 573.7 106.0 L 578.3 124.0 L 583.0 106.0 L 587.7 124.0 L 590.0 115.0 L 600.0 115.0" stroke="#2563eb" stroke-width="2.2" fill="none"/>
+<line x1="600.0" y1="115.0" x2="626.0" y2="115.0" stroke="#f59e0b" stroke-width="2.2"/>
+<path d="M 658.0 103 L 626.0 103 L 626.0 127 L 658.0 127" stroke="#f59e0b" stroke-width="2.2" fill="none"/>
+<line x1="646.0" y1="106.0" x2="646.0" y2="124.0" stroke="#f59e0b" stroke-width="3"/>
+<line x1="646.0" y1="115.0" x2="680.0" y2="115.0" stroke="#f59e0b" stroke-width="2.2"/>
+<circle cx="684.0" cy="115.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="562.0" y="155.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">spring E</text>
+<text x="645.0" y="155.0" font-size="13" fill="#f59e0b" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">dashpot η</text>
+<text x="510.0" y="200.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">held at 1 % strain</text>
+<text x="510.0" y="224.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">τ = η/E = 100 s</text>
+<text x="510.0" y="248.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">the dashpot creeps out,</text>
+<text x="510.0" y="272.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">so the spring relaxes</text>
+</svg>

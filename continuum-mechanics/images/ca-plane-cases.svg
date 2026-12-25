@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img">
+<title>Left, a thin plate: its faces are free, so σ₃₃ = 0 and it gets thinner, ε₃₃ = −0.000225. Right, a long dam: a slice in the middle cannot move along the length, so ε₃₃ = 0 and a stress σ₃₃ = 45 MPa appears</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 90.0 90.0 L 250.0 90.0 L 250.0 210.0 L 90.0 210.0 Z" stroke="#2563eb" stroke-width="2" fill="#dbeafe"/>
+<path d="M 90.0 90.0 L 100.0 80.0 L 260.0 80.0 L 250.0 90.0 Z" stroke="#2563eb" stroke-width="2" fill="#bfdbfe"/>
+<path d="M 250.0 90.0 L 260.0 80.0 L 260.0 200.0 L 250.0 210.0 Z" stroke="#2563eb" stroke-width="2" fill="#93c5fd"/>
+<text x="170.0" y="145.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">thin plate</text>
+<text x="170.0" y="168.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">plane stress</text>
+<path d="M 430.0 210.0 L 470.0 110.0 L 490.0 110.0 L 550.0 210.0 Z" stroke="#2563eb" stroke-width="2" fill="#dbeafe"/>
+<path d="M 490.0 110.0 L 640.0 60.0 L 700.0 160.0 L 550.0 210.0 Z" stroke="#2563eb" stroke-width="2" fill="#bfdbfe"/>
+<path d="M 470.0 110.0 L 620.0 60.0 L 640.0 60.0 L 490.0 110.0 Z" stroke="#2563eb" stroke-width="2" fill="#93c5fd"/>
+<text x="487.0" y="175.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">dam</text>
+<text x="600.0" y="140.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">plane strain</text>
+<text x="90.0" y="250.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">σ₃₃ = 0</text>
+<text x="90.0" y="274.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">ε₃₃ = −0.000225</text>
+<text x="470.0" y="250.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">ε₃₃ = 0</text>
+<text x="470.0" y="274.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">σ₃₃ = 0.3 × 150 = 45 MPa</text>
+</svg>

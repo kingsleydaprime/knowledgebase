@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" width="760" height="230" role="img">
+<title>Fatigue life used up by a crane, as a bar that is full at 1. Each year heavy lifts use 0.1 and light lifts use 0.3, so 0.4 a year. The bar is full after 2.5 years</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="70.0" y="80.0" width="60.0" height="44.0" fill="#dc2626" stroke="#ffffff" stroke-width="1" fill-opacity="0.6"/>
+<rect x="130.0" y="80.0" width="180.0" height="44.0" fill="#2563eb" stroke="#ffffff" stroke-width="1" fill-opacity="0.6"/>
+<rect x="310.0" y="80.0" width="60.0" height="44.0" fill="#dc2626" stroke="#ffffff" stroke-width="1" fill-opacity="0.6"/>
+<rect x="370.0" y="80.0" width="180.0" height="44.0" fill="#2563eb" stroke="#ffffff" stroke-width="1" fill-opacity="0.6"/>
+<rect x="550.0" y="80.0" width="60.0" height="44.0" fill="#dc2626" stroke="#ffffff" stroke-width="1" fill-opacity="0.6"/>
+<rect x="610.0" y="80.0" width="60.0" height="44.0" fill="#2563eb" stroke="#ffffff" stroke-width="1" fill-opacity="0.6"/>
+<line x1="310.0" y1="68.0" x2="310.0" y2="136.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="190.0" y="66.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">year 1</text>
+<line x1="550.0" y1="68.0" x2="550.0" y2="136.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="430.0" y="66.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">year 2</text>
+<text x="610.0" y="66.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">half of year 3</text>
+<rect x="70.0" y="80.0" width="600.0" height="44.0" fill="none" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="70.0" y="146.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="670.0" y="146.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1: breaks</text>
+<text x="260.0" y="190.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">heavy lifts: 0.1 a year</text>
+<text x="500.0" y="190.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">light lifts: 0.3 a year</text>
+</svg>

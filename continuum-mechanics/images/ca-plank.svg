@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img">
+<title>The same 200 mm by 50 mm plank laid flat and stood on edge, over a 2 m gap with 1 kN in the middle. Flat, it sags 8 mm. On edge, it sags 0.5 mm, which is 16 times less, with the same wood</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="110.0" y="150.0" width="160.0" height="40.0" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="500.0" y="40.0" width="40.0" height="160.0" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="190.0" y="140.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">200 mm</text>
+<text x="280.0" y="175.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">50 mm</text>
+<text x="550.0" y="125.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">200 mm</text>
+<text x="520.0" y="30.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">50 mm</text>
+<text x="190.0" y="225.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">flat: sags 8 mm</text>
+<text x="520.0" y="225.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">on edge: sags 0.5 mm</text>
+<text x="355.0" y="275.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4 times deeper but 4 times narrower: 4³ ÷ 4 = 16 times stiffer</text>
+</svg>

@@ -83,6 +83,6 @@ Notes 01–13 are the foundation and build strictly on each other. Notes 14 onwa
 
 ## About this course
 
-- **Size:** 13 notes, about 22,000 words, written in August 2026.
+- **Size:** 25 lessons. The last six are not written yet.
 - **Where it came from:** reference sources, not engineering practice. In a physical field that matters more than in software: a believable-looking result can still be wrong.
 - **Not covered yet:** tensor calculus in curved coordinates (needed for shells).

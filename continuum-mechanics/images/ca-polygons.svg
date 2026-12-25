@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img">
+<title>A circle covered by straight pieces. Six pieces give 3.000 for pi, twelve give 3.106 and twenty-four give 3.133. More, smaller pieces get closer to the true 3.142</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="140.0" cy="125.0" r="85" fill="#fef3c7" stroke="#f59e0b"/>
+<path d="M 140.0 40.0 L 213.6 82.5 L 213.6 167.5 L 140.0 210.0 L 66.4 167.5 L 66.4 82.5 Z" stroke="#2563eb" stroke-width="2" fill="#dbeafe"/>
+<text x="140.0" y="130.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6 pieces</text>
+<text x="140.0" y="240.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">3.000</text>
+<circle cx="380.0" cy="125.0" r="85" fill="#fef3c7" stroke="#f59e0b"/>
+<path d="M 380.0 40.0 L 422.5 51.4 L 453.6 82.5 L 465.0 125.0 L 453.6 167.5 L 422.5 198.6 L 380.0 210.0 L 337.5 198.6 L 306.4 167.5 L 295.0 125.0 L 306.4 82.5 L 337.5 51.4 Z" stroke="#2563eb" stroke-width="2" fill="#dbeafe"/>
+<text x="380.0" y="130.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">12 pieces</text>
+<text x="380.0" y="240.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">3.106</text>
+<circle cx="620.0" cy="125.0" r="85" fill="#fef3c7" stroke="#f59e0b"/>
+<path d="M 620.0 40.0 L 642.0 42.9 L 662.5 51.4 L 680.1 64.9 L 693.6 82.5 L 702.1 103.0 L 705.0 125.0 L 702.1 147.0 L 693.6 167.5 L 680.1 185.1 L 662.5 198.6 L 642.0 207.1 L 620.0 210.0 L 598.0 207.1 L 577.5 198.6 L 559.9 185.1 L 546.4 167.5 L 537.9 147.0 L 535.0 125.0 L 537.9 103.0 L 546.4 82.5 L 559.9 64.9 L 577.5 51.4 L 598.0 42.9 Z" stroke="#2563eb" stroke-width="2" fill="#dbeafe"/>
+<text x="620.0" y="130.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">24 pieces</text>
+<text x="620.0" y="240.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">3.133</text>
+<text x="380.0" y="280.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">true value: 3.142</text>
+</svg>

@@ -21,10 +21,17 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/15-beams-and-structures#What a beam is|What a beam is]]
    - [[continuum-mechanics/15-beams-and-structures#The idea|The idea]]
    - [[continuum-mechanics/15-beams-and-structures#Euler–Bernoulli beam theory|Euler–Bernoulli beam theory]]
+   - [[continuum-mechanics/15-beams-and-structures#Euler–Bernoulli beam theory: reading it|Euler–Bernoulli beam theory: reading it]]
+   - [[continuum-mechanics/15-beams-and-structures#Euler–Bernoulli beam theory: results to remember|Euler–Bernoulli beam theory: results to remember]]
+   - [[continuum-mechanics/15-beams-and-structures#Worked example 1: a steel cantilever|Worked examples]] (2)
    - [[continuum-mechanics/15-beams-and-structures#Timoshenko beam theory|Timoshenko beam theory]]
    - [[continuum-mechanics/15-beams-and-structures#Torsion|Torsion]]
+   - [[continuum-mechanics/15-beams-and-structures#Worked example 3: slit the tube|Worked example 3: slit the tube]]
    - [[continuum-mechanics/15-beams-and-structures#Buckling|Buckling]]
+   - [[continuum-mechanics/15-beams-and-structures#Buckling: what it changes|Buckling: what it changes]]
+   - [[continuum-mechanics/15-beams-and-structures#Worked example 4: squash or buckle?|Worked example 4: squash or buckle?]]
    - [[continuum-mechanics/15-beams-and-structures#Plates and shells|Plates and shells]]
+   - [[continuum-mechanics/15-beams-and-structures#Plates and shells: the pressure vessel|Plates and shells: the pressure vessel]]
    - [[continuum-mechanics/15-beams-and-structures#Structural analysis|Structural analysis]]
    - [[continuum-mechanics/15-beams-and-structures#When these theories fail|When these theories fail]]
 3. **[[mems/07-mechanical-actuation-and-sensing|Mechanical, thermal and electrostatic actuation]]**

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" role="img">
+<title>The false strain that small-strain theory reports when a body only turns. At 3° it is −0.14 %, at 10° it is −1.52 % and at 20° about −6 %. Steel yields at about 0.2 %. The true strain is 0 all along</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="80.0" y1="30.0" x2="80.0" y2="300.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="80.0" y="316.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="180.0" y1="30.0" x2="180.0" y2="300.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="180.0" y="316.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="280.0" y1="30.0" x2="280.0" y2="300.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="280.0" y="316.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="380.0" y1="30.0" x2="380.0" y2="300.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="380.0" y="316.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">15</text>
+<line x1="480.0" y1="30.0" x2="480.0" y2="300.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="480.0" y="316.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="80.0" y1="266.2" x2="480.0" y2="266.2" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="270.2" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">-6</text>
+<line x1="80.0" y1="198.8" x2="480.0" y2="198.8" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="202.8" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">-4</text>
+<line x1="80.0" y1="131.2" x2="480.0" y2="131.2" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="135.2" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">-2</text>
+<line x1="80.0" y1="63.8" x2="480.0" y2="63.8" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="67.8" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="80.0" y1="300.0" x2="480.0" y2="300.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="80.0" y1="30.0" x2="80.0" y2="300.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="280.0" y="336.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">rotation (degrees)</text>
+<text x="34.0" y="165.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 34.0 165.0)">reported strain (%)</text>
+<path d="M 80.0 63.8 L 86.7 63.8 L 93.3 64.0 L 100.0 64.3 L 106.7 64.7 L 113.3 65.2 L 120.0 65.8 L 126.7 66.5 L 133.3 67.4 L 140.0 68.4 L 146.7 69.5 L 153.3 70.7 L 160.0 72.0 L 166.7 73.4 L 173.3 74.9 L 180.0 76.6 L 186.7 78.4 L 193.3 80.2 L 200.0 82.2 L 206.7 84.3 L 213.3 86.6 L 220.0 88.9 L 226.7 91.4 L 233.3 93.9 L 240.0 96.6 L 246.7 99.4 L 253.3 102.3 L 260.0 105.3 L 266.7 108.4 L 273.3 111.7 L 280.0 115.0 L 286.7 118.5 L 293.3 122.1 L 300.0 125.8 L 306.7 129.6 L 313.3 133.5 L 320.0 137.5 L 326.7 141.6 L 333.3 145.9 L 340.0 150.3 L 346.7 154.7 L 353.3 159.3 L 360.0 164.0 L 366.7 168.8 L 373.3 173.7 L 380.0 178.8 L 386.7 183.9 L 393.3 189.1 L 400.0 194.5 L 406.7 200.0 L 413.3 205.5 L 420.0 211.2 L 426.7 217.0 L 433.3 222.9 L 440.0 228.9 L 446.7 235.1 L 453.3 241.3 L 460.0 247.6 L 466.7 254.1 L 473.3 260.6 L 480.0 267.3" stroke="#dc2626" stroke-width="2.5" fill="none"/>
+<path d="M 80.0 63.8 L 480.0 63.8" stroke="#059669" stroke-width="2.5" fill="none"/>
+<path d="M 80.0 70.5 L 480.0 70.5" stroke="#6b7280" stroke-width="1.5" fill="none" stroke-dasharray="4 3"/>
+<circle cx="280.0" cy="115.0" r="4.5" fill="#dc2626" stroke="#ffffff"/>
+<text x="272.0" y="135.0" font-size="13" fill="#dc2626" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">−1.52 % at 10°</text>
+<text x="510.0" y="90.0" font-size="13" fill="#059669" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Green–Lagrange: 0, correct</text>
+<text x="510.0" y="114.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">small strain: cos θ − 1</text>
+<text x="510.0" y="138.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">steel yields here, 0.2 %</text>
+</svg>

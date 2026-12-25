@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" role="img">
+<title>Viscosity of a paint with K = 10 and n = 0.5 against shear rate. It falls from 10 Pa·s at a rate of 1 per second, dripping slowly, to 1 Pa·s at 100 per second, under the brush. A Newtonian liquid would be a flat line</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="80.0" y1="30.0" x2="80.0" y2="300.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="80.0" y="316.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="146.7" y1="30.0" x2="146.7" y2="300.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="146.7" y="316.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="213.3" y1="30.0" x2="213.3" y2="300.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="213.3" y="316.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<line x1="280.0" y1="30.0" x2="280.0" y2="300.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="280.0" y="316.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">60</text>
+<line x1="346.7" y1="30.0" x2="346.7" y2="300.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="346.7" y="316.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">80</text>
+<line x1="413.3" y1="30.0" x2="413.3" y2="300.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="413.3" y="316.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<line x1="480.0" y1="30.0" x2="480.0" y2="300.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="480.0" y="316.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">120</text>
+<line x1="80.0" y1="300.0" x2="480.0" y2="300.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="304.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="80.0" y1="255.0" x2="480.0" y2="255.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="259.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="80.0" y1="210.0" x2="480.0" y2="210.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="214.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="80.0" y1="165.0" x2="480.0" y2="165.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="169.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="80.0" y1="120.0" x2="480.0" y2="120.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="124.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="80.0" y1="75.0" x2="480.0" y2="75.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="79.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="80.0" y1="30.0" x2="480.0" y2="30.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="34.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">12</text>
+<line x1="80.0" y1="300.0" x2="480.0" y2="300.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="80.0" y1="30.0" x2="80.0" y2="300.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="280.0" y="336.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">shear rate (per second)</text>
+<text x="34.0" y="165.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 34.0 165.0)">viscosity (Pa·s)</text>
+<path d="M 82.5 40.2 L 82.5 40.7 L 82.5 42.2 L 82.6 44.7 L 82.7 48.1 L 82.7 52.2 L 82.9 57.0 L 83.0 62.3 L 83.1 68.0 L 83.3 74.0 L 83.5 80.2 L 83.7 86.5 L 83.9 92.8 L 84.2 99.1 L 84.4 105.2 L 84.7 111.2 L 85.0 117.1 L 85.4 122.8 L 85.7 128.2 L 86.1 133.5 L 86.5 138.6 L 86.9 143.4 L 87.3 148.1 L 87.8 152.5 L 88.2 156.8 L 88.7 160.8 L 89.2 164.7 L 89.7 168.4 L 90.3 171.9 L 90.9 175.3 L 91.4 178.6 L 92.0 181.7 L 92.7 184.6 L 93.3 187.5 L 94.0 190.2 L 94.7 192.8 L 95.4 195.2 L 96.1 197.6 L 96.8 199.9 L 97.6 202.1 L 98.4 204.2 L 99.2 206.3 L 100.0 208.2 L 100.9 210.1 L 101.7 211.9 L 102.6 213.6 L 103.5 215.3 L 104.5 216.9 L 105.4 218.5 L 106.4 220.0 L 107.3 221.4 L 108.3 222.8 L 109.4 224.2 L 110.4 225.5 L 111.5 226.8 L 112.6 228.0 L 113.7 229.2 L 114.8 230.4 L 115.9 231.5 L 117.1 232.6 L 118.3 233.6 L 119.5 234.6 L 120.7 235.6 L 121.9 236.6 L 123.2 237.5 L 124.5 238.4 L 125.8 239.3 L 127.1 240.1 L 128.5 241.0 L 129.8 241.8 L 131.2 242.6 L 132.6 243.4 L 134.0 244.1 L 135.5 244.8 L 136.9 245.5 L 138.4 246.2 L 139.9 246.9 L 141.4 247.6 L 143.0 248.2 L 144.5 248.9 L 146.1 249.5 L 147.7 250.1 L 149.3 250.7 L 151.0 251.2 L 152.6 251.8 L 154.3 252.3 L 156.0 252.9 L 157.7 253.4 L 159.5 253.9 L 161.2 254.4 L 163.0 254.9 L 164.8 255.4 L 166.6 255.9 L 168.4 256.3 L 170.3 256.8 L 172.2 257.2 L 174.1 257.6 L 176.0 258.1 L 177.9 258.5 L 179.9 258.9 L 181.9 259.3 L 183.9 259.7 L 185.9 260.1 L 187.9 260.5 L 190.0 260.8 L 192.1 261.2 L 194.2 261.6 L 196.3 261.9 L 198.4 262.2 L 200.6 262.6 L 202.7 262.9 L 204.9 263.2 L 207.2 263.6 L 209.4 263.9 L 211.6 264.2 L 213.9 264.5 L 216.2 264.8 L 218.5 265.1 L 220.9 265.4 L 223.2 265.7 L 225.6 266.0 L 228.0 266.2 L 230.4 266.5 L 232.8 266.8 L 235.3 267.0 L 237.8 267.3 L 240.3 267.6 L 242.8 267.8 L 245.3 268.1 L 247.9 268.3 L 250.4 268.5 L 253.0 268.8 L 255.7 269.0 L 258.3 269.2 L 260.9 269.5 L 263.6 269.7 L 266.3 269.9 L 269.0 270.1 L 271.7 270.3 L 274.5 270.5 L 277.3 270.8 L 280.1 271.0 L 282.9 271.2 L 285.7 271.4 L 288.6 271.6 L 291.4 271.7 L 294.3 271.9 L 297.2 272.1 L 300.2 272.3 L 303.1 272.5 L 306.1 272.7 L 309.1 272.9 L 312.1 273.0 L 315.1 273.2 L 318.2 273.4 L 321.2 273.6 L 324.3 273.7 L 327.4 273.9 L 330.6 274.0 L 333.7 274.2 L 336.9 274.4 L 340.1 274.5 L 343.3 274.7 L 346.5 274.8 L 349.8 275.0 L 353.0 275.1 L 356.3 275.3 L 359.6 275.4 L 363.0 275.6 L 366.3 275.7 L 369.7 275.9 L 373.1 276.0 L 376.5 276.1 L 379.9 276.3 L 383.4 276.4 L 386.8 276.5 L 390.3 276.7 L 393.8 276.8 L 397.4 276.9 L 400.9 277.1 L 404.5 277.2 L 408.1 277.3 L 411.7 277.4 L 415.3 277.6 L 418.9 277.7 L 422.6 277.8 L 426.3 277.9 L 430.0 278.0 L 433.7 278.2 L 437.5 278.3 L 441.2 278.4 L 445.0 278.5 L 448.8 278.6 L 452.7 278.7 L 456.5 278.8 L 460.4 278.9 L 464.3 279.0 L 468.2 279.1 L 472.1 279.3 L 476.0 279.4 L 480.0 279.5" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+<path d="M 80.0 75.0 L 480.0 75.0" stroke="#6b7280" stroke-width="2.5" fill="none" stroke-dasharray="6 4"/>
+<circle cx="83.3" cy="75.0" r="4.5" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="413.3" cy="277.5" r="4.5" fill="#dc2626" stroke="#ffffff"/>
+<text x="413.3" y="263.5" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1 Pa·s</text>
+<text x="510.0" y="80.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">paint: thinner when sheared fast</text>
+<text x="510.0" y="104.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Newtonian: same at every rate</text>
+<text x="510.0" y="128.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">standing: 10 Pa·s, thick</text>
+<text x="510.0" y="152.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">under the brush: 1 Pa·s, thin</text>
+</svg>

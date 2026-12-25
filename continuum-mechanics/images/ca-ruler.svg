@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img">
+<title>Two shapes that small-change rules get wrong. Left, a rubber band stretched to twice its length, a big stretch. Right, a thin ruler bent far over: every bit of it is hardly stretched, but its end has turned a long way</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="60.0" y="90.0" width="110.0" height="20.0" fill="#fde68a" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="60.0" y="150.0" width="220.0" height="14.0" fill="#fde68a" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="115.0" y="80.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">before</text>
+<text x="170.0" y="190.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">twice as long</text>
+<text x="170.0" y="240.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">big stretch</text>
+<rect x="420.0" y="110.0" width="12.0" height="70.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 432 145 L 640 145" stroke="#6b7280" stroke-width="3" fill="none" stroke-dasharray="6 4"/>
+<path d="M 432.0 145.0 L 435.5 145.0 L 438.9 144.9 L 442.4 144.7 L 445.9 144.5 L 449.3 144.3 L 452.8 144.0 L 456.2 143.6 L 459.7 143.2 L 463.1 142.7 L 466.5 142.1 L 469.9 141.5 L 473.3 140.9 L 476.7 140.1 L 480.1 139.4 L 483.5 138.5 L 486.8 137.6 L 490.1 136.7 L 493.5 135.7 L 496.8 134.7 L 500.1 133.6 L 503.3 132.4 L 506.6 131.2 L 509.8 129.9 L 513.0 128.6 L 516.2 127.2 L 519.3 125.8 L 522.5 124.3 L 525.6 122.8 L 528.7 121.2 L 531.7 119.5 L 534.7 117.8 L 537.7 116.1 L 540.7 114.3 L 543.7 112.5 L 546.6 110.6 L 549.4 108.7 L 552.3 106.7 L 555.1 104.7 L 557.9 102.6 L 560.6 100.5 L 563.3 98.3 L 566.0 96.1 L 568.6 93.8 L 571.2 91.5 L 573.8 89.2 L 576.3 86.8 L 578.8 84.4 L 581.2 81.9 L 583.6 79.4 L 586.0 76.9 L 588.3 74.3 L 590.5 71.7 L 592.8 69.0 L 594.9 66.3 L 597.1 63.6 L 599.2 60.8 L 601.2 58.0 L 603.2 55.2 L 605.1 52.3 L 607.0 49.4" stroke="#2563eb" stroke-width="6" fill="none"/>
+<text x="622.0" y="75.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">end turned by 57°</text>
+<text x="560.0" y="240.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">big turn, tiny stretch</text>
+</svg>

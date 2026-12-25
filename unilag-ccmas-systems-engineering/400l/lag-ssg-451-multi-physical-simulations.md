@@ -58,10 +58,15 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#The Navier–Stokes equations|The Navier–Stokes equations]]
    - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#The convective term|The convective term]]
    - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#The Reynolds number|The Reynolds number]]
+   - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#The Reynolds number: what it lets you do|The Reynolds number: what it lets you do]]
+   - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#Worked example 1: water and honey in the same pipe|Worked example 1: water and honey in the same pipe]]
    - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#Boundary conditions|Boundary conditions]]
    - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#Boundary layers|Boundary layers]]
+   - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#Boundary layers: drag and separation|Boundary layers: drag and separation]]
    - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#Exact solutions|Exact solutions]]
+   - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#Worked example 2: a narrowed pipe|Worked examples]] (2)
    - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#Turbulence|Turbulence]]
+   - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#Turbulence: modelling it|Turbulence: modelling it]]
    - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#Compressible flow|Compressible flow]]
    - [[continuum-mechanics/17-viscous-fluids-and-navier-stokes#Computational fluid dynamics|Computational fluid dynamics]]
 8. **[[mathematics/06-calculus/06-pde/04-maxwells-equations|Electrodynamics and waves]]**
