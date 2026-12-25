@@ -65,6 +65,36 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/09-covariance-and-correlation#Worked example 4: red die and total|Worked examples]] (2)
    - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/09-covariance-and-correlation#Your turn: the half-normal|Your turn: the half-normal]]
 15. **[[mathematics/05-probability-statistics/04-random-variables-and-distributions/11-the-theory-of-errors|The theory of errors]]**
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/11-the-theory-of-errors#What an error is|What an error is]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/11-the-theory-of-errors#Why we write plus or minus|Why we write plus or minus]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/11-the-theory-of-errors#Systematic errors and random errors|Systematic errors and random errors]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/11-the-theory-of-errors#Accuracy is not precision|Accuracy is not precision]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/11-the-theory-of-errors#The error in one single reading|The error in one single reading]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/11-the-theory-of-errors#Three ways to say how big an error is|Three ways to say how big an error is]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/11-the-theory-of-errors#Worked example 1: a list of readings|Worked example 1: a list of readings]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/11-the-theory-of-errors#Adding and subtracting: add the errors|Adding and subtracting: add the errors]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/11-the-theory-of-errors#Worked example 2: a small difference|Worked example 2: a small difference]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/11-the-theory-of-errors#Multiplying and dividing: add the percentages|Multiplying and dividing: add the percentages]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/11-the-theory-of-errors#Worked example 3: the density of a block|Worked example 3: the density of a block]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/11-the-theory-of-errors#Powers: multiply the percentage|Powers: multiply the percentage]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/11-the-theory-of-errors#Worked example 4: the volume of a ball|Worked examples]] (2)
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/11-the-theory-of-errors#Correcting a zero error|Correcting a zero error]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/11-the-theory-of-errors#Worked example 6: a micrometer that doesn't close at 0|Worked example 6: a micrometer that doesn't close at 0]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/11-the-theory-of-errors#How many figures to write|How many figures to write]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/12-the-theory-of-errors-2#What the normal law of errors is|What the normal law of errors is]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/12-the-theory-of-errors-2#The curve and its formula|The curve and its formula]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/12-the-theory-of-errors-2#The formula of the bell|The formula of the bell]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/12-the-theory-of-errors-2#The 68, 95, 99.7 rule|The 68, 95, 99.7 rule]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/12-the-theory-of-errors-2#The standard deviation of your readings|The standard deviation of your readings]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/12-the-theory-of-errors-2#Worked example 1: five times for 20 swings|Worked examples]] (2)
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/12-the-theory-of-errors-2#The error of the mean|The error of the mean]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/12-the-theory-of-errors-2#Worked example 3: writing the final answer|Worked examples]] (2)
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/12-the-theory-of-errors-2#Combining random errors: squares and a root|Combining random errors: squares and a root]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/12-the-theory-of-errors-2#Worked example 5: two lengths|Worked examples]] (2)
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/12-the-theory-of-errors-2#Which rule should I use?|Which rule should I use?]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/12-the-theory-of-errors-2#Do two results agree?|Do two results agree?]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/12-the-theory-of-errors-2#Worked example 7: two groups, one gravity|Worked example 7: two groups, one gravity]]
+   - [[mathematics/05-probability-statistics/04-random-variables-and-distributions/12-the-theory-of-errors-2#An old name: the probable error|An old name: the probable error]]
 16. **[[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference|The De Moivre–Laplace limit theorem]]**
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference#What inference is|What inference is]]
    - [[mathematics/05-probability-statistics/05-inference-and-estimation/01-inference#1. Why this exists|1. Why this exists]]

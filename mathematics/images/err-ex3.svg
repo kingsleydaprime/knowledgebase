@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 236" width="520" height="236" role="img">
+<title>Which reading spoils the density?</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="130.0" y="44.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">mass</text>
+<rect x="140.0" y="28.0" width="13.3" height="23.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="161.3" y="44.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">0.37%</text>
+<text x="130.0" y="82.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">length</text>
+<rect x="140.0" y="66.0" width="35.8" height="23.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="183.8" y="82.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">1%</text>
+<text x="130.0" y="120.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">width</text>
+<rect x="140.0" y="104.0" width="71.7" height="23.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="219.7" y="120.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">2%</text>
+<text x="130.0" y="158.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">thickness</text>
+<rect x="140.0" y="142.0" width="179.2" height="23.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="327.2" y="158.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">5%</text>
+<text x="130.0" y="196.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">density</text>
+<rect x="140.0" y="180.0" width="300.0" height="23.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="448.0" y="196.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">8.37%</text>
+</svg>

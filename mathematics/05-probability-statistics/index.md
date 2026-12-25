@@ -27,22 +27,23 @@ Strictly sequential. Inference needs distributions, which need probability, whic
 13. [[04-random-variables-and-distributions/08-the-gamma-distribution|13 — The Gamma Distribution]] — waiting times for several events, and the gamma function
 14. [[04-random-variables-and-distributions/09-covariance-and-correlation|14 — Covariance and Correlation]] — joint, marginal and conditional distributions, and how two random variables move together
 15. [[04-random-variables-and-distributions/10-functions-of-random-variables|15 — Functions of Random Variables]] — the cdf method, Jacobians, products and polar coordinates
-16. [[04-random-variables-and-distributions/11-the-theory-of-errors|16 — The Theory of Errors]] — coming soon — random and systematic errors in measurement, the normal law of errors, and how errors combine
-17. [[05-inference-and-estimation/01-inference|17 — Inference and Estimation]] — the Central Limit Theorem, standard error, confidence intervals, hypothesis tests, and what a $p$-value is not
-18. [[05-inference-and-estimation/02-sampling-distributions-by-hand|18 — Sampling Distributions by Hand]] — the CLT, chi-square, t and F worked with numbers
-19. [[05-inference-and-estimation/03-estimation-mle-and-bayes|19 — Estimation: Maximum Likelihood and Bayes]] — two ways of turning a sample into a guess at a parameter
-20. [[05-inference-and-estimation/04-hypothesis-tests-and-decisions|20 — Hypothesis Tests and Decisions]] — acceptance and rejection regions, and weighing the two kinds of error
-21. [[05-inference-and-estimation/05-regression-analysis|21 — Regression Analysis]] — fitting a line by least squares and testing it
-22. [[05-inference-and-estimation/06-analysis-of-variance|22 — Analysis of Variance]] — testing whether several group means differ, with the F-test (ANOVA)
-23. [[06-stochastic-processes/01-markov-chains|23 — Stochastic Processes]] — Markov chains, random walks, queues, and **why the last 10% of capacity is unusable**
-24. [[06-stochastic-processes/02-stochastic-processes-and-the-bernoulli-process|24 — Stochastic Processes and the Bernoulli Process]] — families of random variables over time, and the simplest one
-25. [[06-stochastic-processes/03-markov-chains-n-step-by-hand|25 — Markov Chains: n-Step Probabilities by Hand]] — where a chain is after n steps, worked with matrices
-26. [[06-stochastic-processes/04-steady-state-and-regular-chains|26 — The Steady State and Regular Chains]] — the distribution one more step leaves unchanged
-27. [[06-stochastic-processes/05-absorbing-chains|27 — Absorbing Markov Chains]] — states a chain can enter but never leave, and how long it takes to get there
-28. [[06-stochastic-processes/06-continuous-time-stochastic-processes|28 — Continuous-Time Stochastic Processes]] — the Poisson process: counts in intervals, exponential gaps, gamma waiting times and Poisson moments
-29. [[06-stochastic-processes/07-memoryless-superposition-and-thinning|29 — Memoryless Times, Superposition and Thinning]] — splitting and merging streams, racing clocks, and the ferry waiting-time problem
-30. [[06-stochastic-processes/08-renewal-processes|30 — Renewal Processes]] — coming soon — events that restart a clock, and the renewal equation
-31. [[06-stochastic-processes/09-replacement-models|31 — Replacement Models]] — coming soon — when to replace equipment that wears out or fails
+16. [[04-random-variables-and-distributions/11-the-theory-of-errors|16 — The Theory of Errors 1: Combining Errors]] — systematic and random errors, and the error in a sum, a product and a power
+17. [[04-random-variables-and-distributions/12-the-theory-of-errors-2|17 — The Theory of Errors 2: The Normal Law of Errors]] — the bell curve, standard deviation, standard error, and combining random errors
+18. [[05-inference-and-estimation/01-inference|18 — Inference and Estimation]] — the Central Limit Theorem, standard error, confidence intervals, hypothesis tests, and what a $p$-value is not
+19. [[05-inference-and-estimation/02-sampling-distributions-by-hand|19 — Sampling Distributions by Hand]] — the CLT, chi-square, t and F worked with numbers
+20. [[05-inference-and-estimation/03-estimation-mle-and-bayes|20 — Estimation: Maximum Likelihood and Bayes]] — two ways of turning a sample into a guess at a parameter
+21. [[05-inference-and-estimation/04-hypothesis-tests-and-decisions|21 — Hypothesis Tests and Decisions]] — acceptance and rejection regions, and weighing the two kinds of error
+22. [[05-inference-and-estimation/05-regression-analysis|22 — Regression Analysis]] — fitting a line by least squares and testing it
+23. [[05-inference-and-estimation/06-analysis-of-variance|23 — Analysis of Variance]] — testing whether several group means differ, with the F-test (ANOVA)
+24. [[06-stochastic-processes/01-markov-chains|24 — Stochastic Processes]] — Markov chains, random walks, queues, and **why the last 10% of capacity is unusable**
+25. [[06-stochastic-processes/02-stochastic-processes-and-the-bernoulli-process|25 — Stochastic Processes and the Bernoulli Process]] — families of random variables over time, and the simplest one
+26. [[06-stochastic-processes/03-markov-chains-n-step-by-hand|26 — Markov Chains: n-Step Probabilities by Hand]] — where a chain is after n steps, worked with matrices
+27. [[06-stochastic-processes/04-steady-state-and-regular-chains|27 — The Steady State and Regular Chains]] — the distribution one more step leaves unchanged
+28. [[06-stochastic-processes/05-absorbing-chains|28 — Absorbing Markov Chains]] — states a chain can enter but never leave, and how long it takes to get there
+29. [[06-stochastic-processes/06-continuous-time-stochastic-processes|29 — Continuous-Time Stochastic Processes]] — the Poisson process: counts in intervals, exponential gaps, gamma waiting times and Poisson moments
+30. [[06-stochastic-processes/07-memoryless-superposition-and-thinning|30 — Memoryless Times, Superposition and Thinning]] — splitting and merging streams, racing clocks, and the ferry waiting-time problem
+31. [[06-stochastic-processes/08-renewal-processes|31 — Renewal Processes]] — coming soon — events that restart a clock, and the renewal equation
+32. [[06-stochastic-processes/09-replacement-models|32 — Replacement Models]] — coming soon — when to replace equipment that wears out or fails
 
 **Practice:** [[geg-413-question-bank|GEG 413 question bank]] — four past papers with worked answers, each linked to its lesson. Six timed mock exams, four of them those real papers, are on the course page, [[old-unilag-systems-engineering/400l/geg-413-engineering-statistics|GEG 413 Engineering Statistics]].
 **Practice:** [[06-stochastic-processes/ssg-411-question-bank|SSG 411 question bank]] — four past papers on Markov chains and the Poisson process, with worked answers, each linked to its lesson.

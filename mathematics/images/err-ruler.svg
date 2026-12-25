@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 170" width="540" height="170" role="img">
+<title>Reading a ruler between two marks</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="30.0" y="70.0" width="480.0" height="60.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<rect x="30.0" y="30.0" width="304.4" height="36.0" fill="#9ca3af" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<line x1="86.0" y1="70.0" x2="86.0" y2="86.0" stroke="#1f2933" stroke-width="1.8"/>
+<text x="86.0" y="114.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">41</text>
+<line x1="132.0" y1="70.0" x2="132.0" y2="86.0" stroke="#1f2933" stroke-width="1.8"/>
+<text x="132.0" y="114.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">42</text>
+<line x1="178.0" y1="70.0" x2="178.0" y2="86.0" stroke="#1f2933" stroke-width="1.8"/>
+<text x="178.0" y="114.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">43</text>
+<line x1="224.0" y1="70.0" x2="224.0" y2="86.0" stroke="#1f2933" stroke-width="1.8"/>
+<text x="224.0" y="114.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">44</text>
+<line x1="270.0" y1="70.0" x2="270.0" y2="96.0" stroke="#1f2933" stroke-width="1.8"/>
+<text x="270.0" y="114.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">45</text>
+<line x1="316.0" y1="70.0" x2="316.0" y2="86.0" stroke="#1f2933" stroke-width="1.8"/>
+<text x="316.0" y="114.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">46</text>
+<line x1="362.0" y1="70.0" x2="362.0" y2="86.0" stroke="#1f2933" stroke-width="1.8"/>
+<text x="362.0" y="114.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">47</text>
+<line x1="408.0" y1="70.0" x2="408.0" y2="86.0" stroke="#1f2933" stroke-width="1.8"/>
+<text x="408.0" y="114.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">48</text>
+<line x1="454.0" y1="70.0" x2="454.0" y2="86.0" stroke="#1f2933" stroke-width="1.8"/>
+<text x="454.0" y="114.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">49</text>
+<line x1="334.4" y1="20.0" x2="334.4" y2="100.0" stroke="#dc2626" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="344.4" y="45.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="600" font-family="system-ui, sans-serif">nearest mark: 46 mm</text>
+<text x="270.0" y="155.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">millimetres</text>
+</svg>

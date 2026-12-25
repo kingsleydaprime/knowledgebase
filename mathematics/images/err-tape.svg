@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 200" width="540" height="200" role="img">
+<title>A stretched tape</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="40.0" y="40.0" width="440.0" height="26.0" fill="#059669" stroke="#1f2933" stroke-width="1" fill-opacity="0.25"/>
+<line x1="40.0" y1="40.0" x2="40.0" y2="53.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="40.0" y="82.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="84.0" y1="40.0" x2="84.0" y2="53.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="84.0" y="82.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="128.0" y1="40.0" x2="128.0" y2="53.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="128.0" y="82.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="172.0" y1="40.0" x2="172.0" y2="53.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="172.0" y="82.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="216.0" y1="40.0" x2="216.0" y2="53.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="216.0" y="82.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="260.0" y1="40.0" x2="260.0" y2="53.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="260.0" y="82.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="304.0" y1="40.0" x2="304.0" y2="53.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="304.0" y="82.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="348.0" y1="40.0" x2="348.0" y2="53.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="348.0" y="82.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<line x1="392.0" y1="40.0" x2="392.0" y2="53.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="392.0" y="82.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="436.0" y1="40.0" x2="436.0" y2="53.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="436.0" y="82.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">9</text>
+<line x1="480.0" y1="40.0" x2="480.0" y2="53.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="480.0" y="82.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<text x="44.0" y="32.0" font-size="13.5" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">a good tape</text>
+<rect x="40.0" y="110.0" width="475.0" height="26.0" fill="#dc2626" stroke="#1f2933" stroke-width="1" fill-opacity="0.25"/>
+<line x1="40.0" y1="110.0" x2="40.0" y2="123.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="40.0" y="152.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="87.5" y1="110.0" x2="87.5" y2="123.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="87.5" y="152.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="135.0" y1="110.0" x2="135.0" y2="123.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="135.0" y="152.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="182.5" y1="110.0" x2="182.5" y2="123.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="182.5" y="152.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="230.0" y1="110.0" x2="230.0" y2="123.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="230.0" y="152.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="277.5" y1="110.0" x2="277.5" y2="123.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="277.5" y="152.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="325.0" y1="110.0" x2="325.0" y2="123.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="325.0" y="152.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="372.5" y1="110.0" x2="372.5" y2="123.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="372.5" y="152.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<line x1="420.0" y1="110.0" x2="420.0" y2="123.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="420.0" y="152.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="467.5" y1="110.0" x2="467.5" y2="123.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="467.5" y="152.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">9</text>
+<line x1="515.0" y1="110.0" x2="515.0" y2="123.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="515.0" y="152.0" font-size="11.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<text x="44.0" y="102.0" font-size="13.5" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">a tape that has stretched</text>
+<line x1="304.0" y1="30.0" x2="304.0" y2="145.0" stroke="#2563eb" stroke-width="2" stroke-dasharray="5 4"/>
+<text x="304.0" y="184.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">the same cloth: 6.0 on one, less on the other, every time</text>
+</svg>

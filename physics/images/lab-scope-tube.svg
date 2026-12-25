@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 250" width="560" height="250" role="img">
+<title>Inside an oscilloscope</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 40 90 L 200 90 L 440 30 L 440 210 L 200 150 L 40 150 Z" stroke="#1f2933" stroke-width="2" fill="#f8fafc"/>
+<line x1="440.0" y1="30.0" x2="440.0" y2="210.0" stroke="#22c55e" stroke-width="7"/>
+<rect x="60.0" y="105.0" width="30.0" height="30.0" fill="#fca5a5" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<line x1="150.0" y1="100.0" x2="200.0" y2="100.0" stroke="#2563eb" stroke-width="4"/>
+<line x1="150.0" y1="140.0" x2="200.0" y2="140.0" stroke="#2563eb" stroke-width="4"/>
+<line x1="225.0" y1="96.0" x2="225.0" y2="144.0" stroke="#d97706" stroke-width="4"/>
+<line x1="255.0" y1="88.0" x2="255.0" y2="152.0" stroke="#d97706" stroke-width="4"/>
+<path d="M 90 120 L 175 120 Q 215 118 440 70" stroke="#059669" stroke-width="2.5" fill="none"/>
+<circle cx="440.0" cy="70.0" r="7" fill="#22c55e" stroke="none"/>
+<text x="75.0" y="172.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">electron gun</text>
+<text x="130.0" y="70.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Y plates: up and down</text>
+<text x="215.0" y="198.0" font-size="13" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">X plates: left to right</text>
+<text x="440.0" y="232.0" font-size="13" fill="#15803d" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">screen that glows</text>
+</svg>

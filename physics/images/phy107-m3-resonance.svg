@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 330" width="520" height="330" role="img">
+<title>A resonance curve</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="85.6" y1="40.0" x2="85.6" y2="270.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="85.6" y="286.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">160</text>
+<line x1="180.1" y1="40.0" x2="180.1" y2="270.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="180.1" y="286.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">180</text>
+<line x1="274.5" y1="40.0" x2="274.5" y2="270.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="274.5" y="286.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">200</text>
+<line x1="368.9" y1="40.0" x2="368.9" y2="270.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="368.9" y="286.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">220</text>
+<line x1="463.4" y1="40.0" x2="463.4" y2="270.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="463.4" y="286.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">240</text>
+<line x1="62.0" y1="218.9" x2="487.0" y2="218.9" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="56.0" y="222.9" font-size="11.5" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="62.0" y1="167.8" x2="487.0" y2="167.8" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="56.0" y="171.8" font-size="11.5" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="62.0" y1="116.7" x2="487.0" y2="116.7" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="56.0" y="120.7" font-size="11.5" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">9</text>
+<line x1="62.0" y1="65.6" x2="487.0" y2="65.6" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="56.0" y="69.6" font-size="11.5" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">12</text>
+<line x1="62.0" y1="270.0" x2="487.0" y2="270.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="62.0" y1="40.0" x2="62.0" y2="270.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="497.0" y="274.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif"> </text>
+<path d="M 85.6 220.6 C 101.4 213.5 156.4 193.9 180.1 178.0 C 203.7 162.1 215.5 140.2 227.3 125.2 C 239.1 110.1 243.0 97.6 250.9 87.7 C 258.8 77.8 266.6 65.6 274.5 65.6 C 282.4 65.6 290.2 77.8 298.1 87.7 C 306.0 97.6 309.9 110.1 321.7 125.2 C 333.5 140.2 345.3 162.1 368.9 178.0 C 392.6 193.9 447.6 213.5 463.4 220.6" stroke="#2563eb" stroke-width="2.6" fill="none"/>
+<circle cx="85.6" cy="220.6" r="5" fill="#d97706" stroke="#ffffff"/>
+<circle cx="180.1" cy="178.0" r="5" fill="#d97706" stroke="#ffffff"/>
+<circle cx="227.3" cy="125.2" r="5" fill="#d97706" stroke="#ffffff"/>
+<circle cx="250.9" cy="87.7" r="5" fill="#d97706" stroke="#ffffff"/>
+<circle cx="274.5" cy="65.6" r="5" fill="#d97706" stroke="#ffffff"/>
+<circle cx="298.1" cy="87.7" r="5" fill="#d97706" stroke="#ffffff"/>
+<circle cx="321.7" cy="125.2" r="5" fill="#d97706" stroke="#ffffff"/>
+<circle cx="368.9" cy="178.0" r="5" fill="#d97706" stroke="#ffffff"/>
+<circle cx="463.4" cy="220.6" r="5" fill="#d97706" stroke="#ffffff"/>
+<line x1="274.5" y1="270.0" x2="274.5" y2="65.6" stroke="#059669" stroke-width="1.8" stroke-dasharray="7 5"/>
+<line x1="62.0" y1="125.5" x2="321.7" y2="125.5" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="7 5"/>
+<line x1="227.3" y1="270.0" x2="227.3" y2="125.5" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="7 5"/>
+<line x1="321.7" y1="270.0" x2="321.7" y2="125.5" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text x="333.7" y="117.5" font-size="13" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">0.707 of the top</text>
+<text x="260.0" y="316.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">frequency (Hz)</text>
+<text x="14.0" y="24.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="600" font-family="system-ui, sans-serif">response (V)</text>
+</svg>

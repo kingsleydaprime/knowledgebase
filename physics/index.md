@@ -14,7 +14,7 @@ This subject covers the 100-level physics that the engineering subjects build on
 
 - [[physics/01-units-and-dimensions|01 — Units and Dimensions]]: space, time and mass, SI units, and the dimensions of a quantity. *Coming soon.*
 - [[physics/02-dimensional-analysis|02 — Dimensional Analysis]]: checking an equation by its dimensions, and finding a formula from them. *Coming soon.*
-- [[physics/03-errors-and-graphs|03 — Errors and Graphs]]: measurement errors, plotting results, and reading a slope and intercept off a graph. *Coming soon.*
+- [[physics/03-errors-and-graphs|03 — Errors and Graphs]]: measurement errors, plotting results, and reading a slope and intercept off a graph.
 
 ### Part 2: heat
 
@@ -53,8 +53,10 @@ This subject covers the 100-level physics that the engineering subjects build on
 
 ### Part 7: the lab
 
-- [[physics/24-lab-work-1-meters-and-the-oscilloscope|24 — Lab Work 1: Meters and the Oscilloscope]]: experiments with meters and the oscilloscope, and writing up results. *Coming soon.*
-- [[physics/25-lab-work-2-mechanics-heat-light-and-viscosity|25 — Lab Work 2: Mechanics, Heat, Light and Viscosity]]: experiments with mechanical and resonant systems, light, heat and viscosity. *Coming soon.*
+- [[physics/24-lab-work-1-meters-and-the-oscilloscope|24 — Lab Work 1: Meters and the Oscilloscope]]: experiments with meters and the oscilloscope, and writing up results.
+- [[physics/25-lab-work-2-mechanics-and-resonance|25 — Lab Work 2: Mechanics and Resonance]]: the pendulum, the spring, moments, friction and the resonance tube.
+- [[physics/26-lab-work-3-heat|26 — Lab Work 3: Heat]]: specific heat capacity in two ways, and the cooling curve.
+- [[physics/27-lab-work-4-light-and-viscosity|27 — Lab Work 4: Light and Viscosity]]: the glass block, the lens and the falling ball.
 
 ## Related
 
@@ -63,4 +65,4 @@ This subject covers the 100-level physics that the engineering subjects build on
 
 ## About this subject
 
-Planned on 2026-12-17 to cover topics from PHY 101, PHY 102, PHY 107 and LAG-PHY 104 that nothing in the vault taught yet. Every lesson is still a stub.
+Planned on 2026-12-17 to cover topics from PHY 101, PHY 102, PHY 107 and LAG-PHY 104 that nothing in the vault taught yet. Written so far: lesson 03 and the lab lessons 24 to 27. The rest are still stubs.

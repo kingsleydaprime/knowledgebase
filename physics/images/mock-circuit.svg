@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 300" width="480" height="300" role="img">
+<title>The circuit for a voltage and current experiment</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 70 50 L 410 50 L 410 180 L 70 180 Z" stroke="#1f2933" stroke-width="2" fill="none"/>
+<rect x="145.0" y="47.0" width="10.0" height="6.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="145.0" y1="34.0" x2="145.0" y2="66.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="155.0" y1="42.0" x2="155.0" y2="58.0" stroke="#1f2933" stroke-width="5"/>
+<text x="150.0" y="28.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">battery</text>
+<rect x="265.0" y="40.0" width="70.0" height="20.0" fill="#ffffff" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="275.0" y1="74.0" x2="325.0" y2="26.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="325.0" y1="26.0" x2="322.4" y2="35.7" stroke="#1f2933" stroke-width="2"/>
+<line x1="325.0" y1="26.0" x2="315.2" y2="28.2" stroke="#1f2933" stroke-width="2"/>
+<text x="342.0" y="28.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">variable resistor</text>
+<circle cx="70.0" cy="115.0" r="19" fill="#ffffff" stroke="#2563eb"/>
+<circle cx="70.0" cy="115.0" r="18" fill="#ffffff" stroke="#2563eb"/>
+<text x="70.0" y="121.0" font-size="17" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<text x="98.0" y="120.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="600" font-family="system-ui, sans-serif">ammeter: in line</text>
+<rect x="205.0" y="169.0" width="80.0" height="22.0" fill="#fef3c7" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="245.0" y="185.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">R</text>
+<path d="M 185 180 L 185 240 L 305 240 L 305 180" stroke="#059669" stroke-width="2" fill="none"/>
+<circle cx="245.0" cy="240.0" r="19" fill="#ffffff" stroke="#059669"/>
+<circle cx="245.0" cy="240.0" r="18" fill="#ffffff" stroke="#059669"/>
+<text x="245.0" y="246.0" font-size="17" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">V</text>
+<text x="320.0" y="245.0" font-size="13" fill="#059669" text-anchor="start" font-weight="600" font-family="system-ui, sans-serif">voltmeter: across</text>
+<circle cx="185.0" cy="180.0" r="4" fill="#1f2933" stroke="none"/>
+<circle cx="305.0" cy="180.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="240.0" y="288.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">ammeter in series, voltmeter in parallel</text>
+</svg>

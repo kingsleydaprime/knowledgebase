@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 200" width="540" height="200" role="img">
+<title>A zero error</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="40.0" y="30.0" width="26.0" height="50.0" fill="#9ca3af" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<rect x="66.0" y="30.0" width="26.0" height="50.0" fill="#9ca3af" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<line x1="92.0" y1="55.0" x2="280.0" y2="55.0" stroke="#1f2933" stroke-width="8"/>
+<text x="300.0" y="60.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">jaws closed: it says 0.03 mm</text>
+<rect x="40.0" y="110.0" width="26.0" height="50.0" fill="#9ca3af" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<rect x="126.0" y="110.0" width="26.0" height="50.0" fill="#9ca3af" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<line x1="152.0" y1="135.0" x2="280.0" y2="135.0" stroke="#1f2933" stroke-width="8"/>
+<circle cx="96.0" cy="135.0" r="29" fill="#fcd34d" stroke="#1f2933"/>
+<text x="300.0" y="140.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">wire in the jaws: it says 1.28 mm</text>
+<text x="270.0" y="190.0" font-size="14.5" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">true diameter = 1.28 − 0.03 = 1.25 mm</text>
+</svg>

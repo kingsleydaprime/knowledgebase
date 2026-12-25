@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 320" width="500" height="320" role="img">
+<title>Light bends in a glass block</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="80.0" y="110.0" width="340.0" height="110.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="0.8"/>
+<line x1="220.0" y1="30.0" x2="220.0" y2="220.0" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="6 4"/>
+<line x1="112.7" y1="20.0" x2="220.0" y2="110.0" stroke="#dc2626" stroke-width="2.8"/>
+<line x1="220.0" y1="110.0" x2="210.1" y2="108.4" stroke="#dc2626" stroke-width="2.8"/>
+<line x1="220.0" y1="110.0" x2="216.7" y2="100.5" stroke="#dc2626" stroke-width="2.8"/>
+<line x1="220.0" y1="110.0" x2="285.3" y2="220.0" stroke="#dc2626" stroke-width="2.8"/>
+<line x1="285.3" y1="220.0" x2="368.8" y2="290.0" stroke="#dc2626" stroke-width="2.8"/>
+<line x1="368.8" y1="290.0" x2="358.9" y2="288.4" stroke="#dc2626" stroke-width="2.8"/>
+<line x1="368.8" y1="290.0" x2="365.5" y2="280.5" stroke="#dc2626" stroke-width="2.8"/>
+<line x1="285.3" y1="180.0" x2="285.3" y2="290.0" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="198.0" y="66.0" font-size="18" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">i</text>
+<text x="236.0" y="176.0" font-size="18" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">r</text>
+<text x="226.0" y="28.0" font-size="12.5" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">normal: a line at 90° to the surface</text>
+<text x="360.0" y="170.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">glass</text>
+<text x="360.0" y="90.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">air</text>
+</svg>
