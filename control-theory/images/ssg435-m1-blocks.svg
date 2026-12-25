@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 230" width="760" height="230" role="img">
+<title>Block diagram for Question 1(b). The input R meets a summing point, then a block 4, then a second summing point, then the block 1/(s + 1), then the block 5/(s + 2), then the output C. A block 2 feeds the output of 1/(s + 1) back to the second summing point with a minus sign. C is fed back to the first summing point with a minus sign</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="20.0" y1="80.0" x2="68.0" y2="80.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="68.0" y1="80.0" x2="59.9" y2="76.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="68.0" y1="80.0" x2="59.9" y2="83.9" stroke="#1f2933" stroke-width="2"/>
+<text x="26.0" y="68.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">R</text>
+<circle cx="80.0" cy="80.0" r="12" fill="white" stroke="#1f2933"/>
+<line x1="71.6" y1="71.6" x2="88.4" y2="88.4" stroke="#1f2933" stroke-width="1"/>
+<line x1="71.6" y1="88.4" x2="88.4" y2="71.6" stroke="#1f2933" stroke-width="1"/>
+<text x="62.0" y="72.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+</text>
+<text x="94.0" y="104.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">−</text>
+<line x1="92.0" y1="80.0" x2="130.0" y2="80.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="130.0" y1="80.0" x2="121.9" y2="76.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="130.0" y1="80.0" x2="121.9" y2="83.9" stroke="#1f2933" stroke-width="2"/>
+<rect x="132.0" y="58.0" width="60.0" height="44.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.8" fill-opacity="0.14"/>
+<text x="162.0" y="85.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">4</text>
+<line x1="192.0" y1="80.0" x2="248.0" y2="80.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="248.0" y1="80.0" x2="239.9" y2="76.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="248.0" y1="80.0" x2="239.9" y2="83.9" stroke="#1f2933" stroke-width="2"/>
+<circle cx="260.0" cy="80.0" r="12" fill="white" stroke="#1f2933"/>
+<line x1="251.6" y1="71.6" x2="268.4" y2="88.4" stroke="#1f2933" stroke-width="1"/>
+<line x1="251.6" y1="88.4" x2="268.4" y2="71.6" stroke="#1f2933" stroke-width="1"/>
+<text x="242.0" y="72.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+</text>
+<text x="274.0" y="104.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">−</text>
+<line x1="272.0" y1="80.0" x2="318.0" y2="80.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="318.0" y1="80.0" x2="309.9" y2="76.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="318.0" y1="80.0" x2="309.9" y2="83.9" stroke="#1f2933" stroke-width="2"/>
+<rect x="320.0" y="58.0" width="90.0" height="44.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.8" fill-opacity="0.14"/>
+<text x="365.0" y="85.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1/(s + 1)</text>
+<line x1="410.0" y1="80.0" x2="508.0" y2="80.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="508.0" y1="80.0" x2="499.9" y2="76.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="508.0" y1="80.0" x2="499.9" y2="83.9" stroke="#1f2933" stroke-width="2"/>
+<rect x="510.0" y="58.0" width="90.0" height="44.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.8" fill-opacity="0.14"/>
+<text x="555.0" y="85.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">5/(s + 2)</text>
+<line x1="600.0" y1="80.0" x2="710.0" y2="80.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="710.0" y1="80.0" x2="701.9" y2="76.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="710.0" y1="80.0" x2="701.9" y2="83.9" stroke="#1f2933" stroke-width="2"/>
+<text x="724.0" y="85.0" font-size="14" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">C</text>
+<circle cx="455.0" cy="80.0" r="3.5" fill="#1f2933" stroke="none"/>
+<line x1="455.0" y1="80.0" x2="455.0" y2="145.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="455.0" y1="145.0" x2="397.0" y2="145.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="397.0" y1="145.0" x2="405.1" y2="148.9" stroke="#1f2933" stroke-width="2"/>
+<line x1="397.0" y1="145.0" x2="405.1" y2="141.1" stroke="#1f2933" stroke-width="2"/>
+<rect x="335.0" y="125.0" width="60.0" height="40.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.8" fill-opacity="0.14"/>
+<text x="365.0" y="150.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2</text>
+<line x1="335.0" y1="145.0" x2="260.0" y2="145.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="260.0" y1="145.0" x2="260.0" y2="94.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="260.0" y1="94.0" x2="256.1" y2="102.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="260.0" y1="94.0" x2="263.9" y2="102.1" stroke="#1f2933" stroke-width="2"/>
+<circle cx="650.0" cy="80.0" r="3.5" fill="#1f2933" stroke="none"/>
+<path d="M 650 80 L 650 200 L 80 200" stroke="#1f2933" stroke-width="2" fill="none"/>
+<line x1="80.0" y1="200.0" x2="80.0" y2="94.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="80.0" y1="94.0" x2="76.1" y2="102.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="80.0" y1="94.0" x2="83.9" y2="102.1" stroke="#1f2933" stroke-width="2"/>
+</svg>

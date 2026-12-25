@@ -9,6 +9,8 @@ Every question from the SSG 435 (Control Systems Analysis) papers the author col
 
 **How to use this:** attempt each question closed-book, on paper, as if in the exam. Then open the Check block, and if you're off, go to the linked lesson. The value is in the attempt.
 
+**To sit a whole paper against the clock:** the 2024/25 paper is also [[old-unilag-systems-engineering/400l/ssg-435-mock-exam-1|Mock Exam 1]], with full working and marks.
+
 **Paper format:** the 2024/25 paper says **answer all questions** (three questions). The 2021/22 and 2023/24 papers say **answer any three**.
 
 **The most repeated items, so learn these cold:** the root locus of $s^2(s+a) + K(s+1) = 0$ (2021/22 and 2024/25), robustness and adaptive control, the effect of P, I and D on the response, lead versus lag compensation, and finding a stable range of gain with Routh.

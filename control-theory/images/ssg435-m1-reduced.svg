@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img">
+<title>The reduction in three stages. First the inner loop becomes 1/(s + 3). Then the three blocks in series become 20/((s + 2)(s + 3)). Then the unity loop closes to 20/(s squared + 5s + 26)</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="27.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">1. Close the inner loop</text>
+<line x1="60.0" y1="55.0" x2="108.0" y2="55.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="108.0" y1="55.0" x2="99.9" y2="51.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="108.0" y1="55.0" x2="99.9" y2="58.9" stroke="#1f2933" stroke-width="2"/>
+<text x="48.0" y="60.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">R</text>
+<circle cx="120.0" cy="55.0" r="12" fill="white" stroke="#1f2933"/>
+<line x1="111.6" y1="46.6" x2="128.4" y2="63.4" stroke="#1f2933" stroke-width="1"/>
+<line x1="111.6" y1="63.4" x2="128.4" y2="46.6" stroke="#1f2933" stroke-width="1"/>
+<text x="102.0" y="47.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+</text>
+<text x="134.0" y="79.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">−</text>
+<line x1="132.0" y1="55.0" x2="170.0" y2="55.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="170.0" y1="55.0" x2="161.9" y2="51.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="170.0" y1="55.0" x2="161.9" y2="58.9" stroke="#1f2933" stroke-width="2"/>
+<rect x="172.0" y="35.0" width="60.0" height="40.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.8" fill-opacity="0.14"/>
+<text x="202.0" y="60.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">4</text>
+<line x1="232.0" y1="55.0" x2="270.0" y2="55.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="270.0" y1="55.0" x2="261.9" y2="51.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="270.0" y1="55.0" x2="261.9" y2="58.9" stroke="#1f2933" stroke-width="2"/>
+<rect x="272.0" y="35.0" width="100.0" height="40.0" fill="#059669" stroke="#059669" stroke-width="1.8" fill-opacity="0.14"/>
+<text x="322.0" y="60.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1/(s + 3)</text>
+<line x1="372.0" y1="55.0" x2="410.0" y2="55.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="410.0" y1="55.0" x2="401.9" y2="51.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="410.0" y1="55.0" x2="401.9" y2="58.9" stroke="#1f2933" stroke-width="2"/>
+<rect x="412.0" y="35.0" width="100.0" height="40.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.8" fill-opacity="0.14"/>
+<text x="462.0" y="60.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">5/(s + 2)</text>
+<line x1="512.0" y1="55.0" x2="592.0" y2="55.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="592.0" y1="55.0" x2="583.9" y2="51.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="592.0" y1="55.0" x2="583.9" y2="58.9" stroke="#1f2933" stroke-width="2"/>
+<text x="606.0" y="60.0" font-size="14" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">C</text>
+<circle cx="552.0" cy="55.0" r="3.5" fill="#1f2933" stroke="none"/>
+<path d="M 552 55 L 552 100 L 120 100" stroke="#1f2933" stroke-width="2" fill="none"/>
+<line x1="120.0" y1="100.0" x2="120.0" y2="69.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="120.0" y1="69.0" x2="116.1" y2="77.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="120.0" y1="69.0" x2="123.9" y2="77.1" stroke="#1f2933" stroke-width="2"/>
+<text x="20.0" y="142.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">2. Multiply the blocks in series</text>
+<line x1="60.0" y1="170.0" x2="108.0" y2="170.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="108.0" y1="170.0" x2="99.9" y2="166.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="108.0" y1="170.0" x2="99.9" y2="173.9" stroke="#1f2933" stroke-width="2"/>
+<text x="48.0" y="175.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">R</text>
+<circle cx="120.0" cy="170.0" r="12" fill="white" stroke="#1f2933"/>
+<line x1="111.6" y1="161.6" x2="128.4" y2="178.4" stroke="#1f2933" stroke-width="1"/>
+<line x1="111.6" y1="178.4" x2="128.4" y2="161.6" stroke="#1f2933" stroke-width="1"/>
+<text x="102.0" y="162.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+</text>
+<text x="134.0" y="194.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">−</text>
+<line x1="132.0" y1="170.0" x2="170.0" y2="170.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="170.0" y1="170.0" x2="161.9" y2="166.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="170.0" y1="170.0" x2="161.9" y2="173.9" stroke="#1f2933" stroke-width="2"/>
+<rect x="172.0" y="150.0" width="200.0" height="40.0" fill="#059669" stroke="#059669" stroke-width="1.8" fill-opacity="0.14"/>
+<text x="272.0" y="175.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">20/((s + 2)(s + 3))</text>
+<line x1="372.0" y1="170.0" x2="452.0" y2="170.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="452.0" y1="170.0" x2="443.9" y2="166.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="452.0" y1="170.0" x2="443.9" y2="173.9" stroke="#1f2933" stroke-width="2"/>
+<text x="466.0" y="175.0" font-size="14" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">C</text>
+<circle cx="412.0" cy="170.0" r="3.5" fill="#1f2933" stroke="none"/>
+<path d="M 412 170 L 412 215 L 120 215" stroke="#1f2933" stroke-width="2" fill="none"/>
+<line x1="120.0" y1="215.0" x2="120.0" y2="184.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="120.0" y1="184.0" x2="116.1" y2="192.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="120.0" y1="184.0" x2="123.9" y2="192.1" stroke="#1f2933" stroke-width="2"/>
+<text x="20.0" y="262.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">3. Close the outer loop</text>
+<text x="48.0" y="295.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">R</text>
+<line x1="60.0" y1="290.0" x2="170.0" y2="290.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="170.0" y1="290.0" x2="161.9" y2="286.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="170.0" y1="290.0" x2="161.9" y2="293.9" stroke="#1f2933" stroke-width="2"/>
+<rect x="172.0" y="270.0" width="200.0" height="40.0" fill="#059669" stroke="#059669" stroke-width="1.8" fill-opacity="0.14"/>
+<text x="272.0" y="295.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">20/(s² + 5s + 26)</text>
+<line x1="372.0" y1="290.0" x2="480.0" y2="290.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="480.0" y1="290.0" x2="471.9" y2="286.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="480.0" y1="290.0" x2="471.9" y2="293.9" stroke="#1f2933" stroke-width="2"/>
+<text x="494.0" y="295.0" font-size="14" fill="#7c3aed" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">C</text>
+</svg>

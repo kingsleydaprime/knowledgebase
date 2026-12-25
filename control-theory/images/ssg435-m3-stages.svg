@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" role="img">
+<title>The two-stage problem. The Riccati numbers are worked backwards: S2 = 1, S1 = 3, S0 = 4. Then the state is run forwards: 4, 2, 2, with inputs -6 and -2</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="110.0" cy="125.0" r="34" fill="#eff6ff" stroke="#2563eb"/>
+<text x="110.0" y="131.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x₀ = 4</text>
+<text x="110.0" y="50.0" font-size="14" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">S₀ = 4</text>
+<circle cx="360.0" cy="125.0" r="34" fill="#eff6ff" stroke="#2563eb"/>
+<text x="360.0" y="131.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x₁ = 2</text>
+<text x="360.0" y="50.0" font-size="14" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">S₁ = 3</text>
+<circle cx="610.0" cy="125.0" r="34" fill="#eff6ff" stroke="#2563eb"/>
+<text x="610.0" y="131.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">x₂ = 2</text>
+<text x="610.0" y="50.0" font-size="14" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">S₂ = 1</text>
+<line x1="146.0" y1="125.0" x2="322.0" y2="125.0" stroke="#2563eb" stroke-width="2"/>
+<line x1="322.0" y1="125.0" x2="313.9" y2="121.1" stroke="#2563eb" stroke-width="2"/>
+<line x1="322.0" y1="125.0" x2="313.9" y2="128.9" stroke="#2563eb" stroke-width="2"/>
+<text x="235.0" y="150.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">u₀ = −6</text>
+<line x1="315.0" y1="45.0" x2="155.0" y2="45.0" stroke="#f59e0b" stroke-width="2"/>
+<line x1="155.0" y1="45.0" x2="163.1" y2="48.9" stroke="#f59e0b" stroke-width="2"/>
+<line x1="155.0" y1="45.0" x2="163.1" y2="41.1" stroke="#f59e0b" stroke-width="2"/>
+<text x="235.0" y="34.0" font-size="13" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">K₀ = 1.5</text>
+<line x1="396.0" y1="125.0" x2="572.0" y2="125.0" stroke="#2563eb" stroke-width="2"/>
+<line x1="572.0" y1="125.0" x2="563.9" y2="121.1" stroke="#2563eb" stroke-width="2"/>
+<line x1="572.0" y1="125.0" x2="563.9" y2="128.9" stroke="#2563eb" stroke-width="2"/>
+<text x="485.0" y="150.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">u₁ = −2</text>
+<line x1="565.0" y1="45.0" x2="405.0" y2="45.0" stroke="#f59e0b" stroke-width="2"/>
+<line x1="405.0" y1="45.0" x2="413.1" y2="48.9" stroke="#f59e0b" stroke-width="2"/>
+<line x1="405.0" y1="45.0" x2="413.1" y2="41.1" stroke="#f59e0b" stroke-width="2"/>
+<text x="485.0" y="34.0" font-size="13" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">K₁ = 1</text>
+<text x="190.0" y="210.0" font-size="12" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">first: backwards from the end</text>
+<text x="530.0" y="210.0" font-size="12" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">then: forwards from the start</text>
+</svg>

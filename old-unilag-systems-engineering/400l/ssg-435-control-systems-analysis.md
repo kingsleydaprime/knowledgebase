@@ -208,10 +208,10 @@ Read the topics in order. Under each topic is every part you read, in the order 
 
 For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
 
-- [[control-theory/ssg-435-question-bank#2024/25 paper|2024/25 paper]]
-- [[control-theory/ssg-435-question-bank#2023/24 paper|2023/24 paper]]
-- [[control-theory/ssg-435-question-bank#2021/22 paper|2021/22 paper]]
-- [[control-theory/ssg-435-question-bank#Other questions from the earlier papers|Other questions from the earlier papers]]
+- [[old-unilag-systems-engineering/400l/ssg-435-mock-exam-1|Mock Exam 1: the real 2024/25 paper]]
+- [[old-unilag-systems-engineering/400l/ssg-435-mock-exam-2|Mock Exam 2: modelling, signal flow graphs, stability, PID, optimal and adaptive control]]
+- [[old-unilag-systems-engineering/400l/ssg-435-mock-exam-3|Mock Exam 3: Bode and Nyquist plots, state space, analogue computers, lag design and LQR]]
+- [[control-theory/ssg-435-question-bank|The SSG 435 question bank: the 2024/25 paper and what we hold of 2023/24 and 2021/22, with final figures]]
 
 ## About this page
 

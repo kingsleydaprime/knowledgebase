@@ -1269,8 +1269,10 @@ PAPERS.update({
 })
 
 
-CTB = "control-theory/ssg-435-question-bank#"
+_M435 = "old-unilag-systems-engineering/400l/ssg-435-mock-exam-"
 PAPERS.update({
-  "SSG 435": [("2024/25 paper", CTB + "2024/25 paper"), ("2023/24 paper", CTB + "2023/24 paper"),
-              ("2021/22 paper", CTB + "2021/22 paper"), ("Other questions from the earlier papers", CTB + "Other questions from the earlier papers")],
+  "SSG 435": [("Mock Exam 1: the real 2024/25 paper", _M435 + "1"),
+              ("Mock Exam 2: modelling, signal flow graphs, stability, PID, optimal and adaptive control", _M435 + "2"),
+              ("Mock Exam 3: Bode and Nyquist plots, state space, analogue computers, lag design and LQR", _M435 + "3"),
+              ("The SSG 435 question bank: the 2024/25 paper and what we hold of 2023/24 and 2021/22, with final figures", "control-theory/ssg-435-question-bank")],
 })
