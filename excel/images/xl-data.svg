@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 192" width="400" height="192" role="img">
+<title>The data typed in</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="15.0" y="12.0" width="354.0" height="28.0" fill="#eef2f7" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="15.0" y="12.0" width="34.0" height="168.0" fill="#eef2f7" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="109.0" y="31.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">A</text>
+<text x="219.0" y="31.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">B</text>
+<text x="319.0" y="31.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">C</text>
+<text x="32.0" y="59.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">1</text>
+<text x="57.0" y="59.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">Item</text>
+<text x="177.0" y="59.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">Price</text>
+<text x="277.0" y="59.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">Sold</text>
+<text x="32.0" y="87.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">2</text>
+<text x="57.0" y="87.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Meat pie</text>
+<text x="261.0" y="87.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">500</text>
+<text x="361.0" y="87.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<text x="32.0" y="115.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">3</text>
+<text x="57.0" y="115.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Puff-puff</text>
+<text x="261.0" y="115.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<text x="361.0" y="115.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">150</text>
+<text x="32.0" y="143.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">4</text>
+<text x="57.0" y="143.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Chin chin</text>
+<text x="261.0" y="143.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">300</text>
+<text x="361.0" y="143.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">25</text>
+<text x="32.0" y="171.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">5</text>
+<text x="57.0" y="171.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Zobo</text>
+<text x="261.0" y="171.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">400</text>
+<text x="361.0" y="171.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">30</text>
+<line x1="15.0" y1="12.0" x2="369.0" y2="12.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="15.0" y1="40.0" x2="369.0" y2="40.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="15.0" y1="68.0" x2="369.0" y2="68.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="15.0" y1="96.0" x2="369.0" y2="96.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="15.0" y1="124.0" x2="369.0" y2="124.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="15.0" y1="152.0" x2="369.0" y2="152.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="15.0" y1="180.0" x2="369.0" y2="180.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="49.0" y1="12.0" x2="49.0" y2="180.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="169.0" y1="12.0" x2="169.0" y2="180.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="269.0" y1="12.0" x2="269.0" y2="180.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="369.0" y1="12.0" x2="369.0" y2="180.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="15.0" y1="12.0" x2="15.0" y2="180.0" stroke="#cbd2d9" stroke-width="1"/>
+</svg>

@@ -310,7 +310,7 @@ This earns (1 mark). The new area is $5 \times 4 = \mathbf{20}$ **cm²** (1 mark
 
 A 14 V battery sends a current $I_1$ through a 2 Ω resistor. The current then splits into $I_2$, through a 4 Ω resistor, and $I_3$, through an 8 Ω resistor.
 
-![A circuit: a 14 V battery and a 2 Ω resistor in series, feeding a 4 Ω and an 8 Ω resistor side by side. I1 splits into I2 and I3](geg126-m3-circuit)
+![A circuit: a 14 V battery and a 2 Ω resistor in series, feeding a 4 Ω and an 8 Ω resistor side by side. I1 splits into I2 and I3](../../mathematics/images/geg126-m3-circuit.svg)
 
 The laws of circuits give these equations:
 

@@ -17,7 +17,8 @@ id: 30182ac6-3f14-41e4-8e90-bc0df65c9307
 1. Compute and choose between **mean, median and mode**, and say which one a given situation calls for.
 2. Estimate the mean of **grouped data**, and state the assumption that makes it an estimate rather than a fact.
 3. Read and build the standard displays — bar chart, histogram, pie chart — and explain why a histogram's **area**, not its height, carries the frequency.
-4. Demonstrate that identical summary statistics can describe completely different data.
+4. Draw and read a stem-and-leaf plot and a scatter plot.
+5. Demonstrate that identical summary statistics can describe completely different data.
 
 **Study route:** read 1–5, attempt the prediction in section 4, then run the lab. Block 4 is the one that changes how you use the rest.
 
@@ -126,6 +127,49 @@ Otherwise a wide class looks far more common than it is, purely because it is wi
 ![Four classes: 0–10 with 4 values, 10–20 with 6, 20–40 with 8, 40–60 with 2. Drawn with height = frequency, 20–40 looks the most common. Drawn with height = frequency ÷ width (0.4, 0.6, 0.4, 0.1), 10–20 is the busiest. Midpoints 5, 15, 30, 50 give the estimated mean 22.5](../../images/sweep-stat-grouped.svg)
 
 Four classes, one of them twice as wide. On the left, bar height is the frequency, and the wide class 20–40 looks the most common only because it is wide. On the right, height is frequency $\div$ width, so the **area** is the frequency, and 10–20 is the busiest. Put each class at its midpoint to estimate the mean: $(5 \times 4 + 15 \times 6 + 30 \times 8 + 50 \times 2) \div 20 = 450 \div 20 = 22.5$.
+
+## Stem-and-leaf plots
+<!-- bite: e00ff097-7644-4cb6-89d5-48f8e514e2cb -->
+
+A histogram shows the shape of your data, but it hides the real numbers. What if you want to see both? Use a **stem-and-leaf plot**.
+
+> **A stem-and-leaf plot is a display that splits each value into a stem, its leading digits, and a leaf, its last digit, and lists the leaves in order beside their stem.**
+
+"Leading digits" are the ones in front. In 27, the stem is 2 and the leaf is 7. Think of a branch with several leaves growing from it: all the twenties grow from the stem 2.
+
+Thirteen students said how many minutes they take to get to campus: 23, 41, 15, 30, 27, 12, 52, 35, 21, 46, 18, 34, 23.
+
+1. **Write the stems** down the side, from the smallest to the biggest: 1, 2, 3, 4, 5.
+2. **Put each last digit** beside its stem. A value that comes twice is written twice.
+3. **Arrange the leaves** in each row from small to big.
+4. **Write a key**, so the reader knows what a leaf means.
+
+![A stem-and-leaf plot of 13 travel times. Stem 1 has leaves 2, 5, 8. Stem 2 has 1, 3, 3, 7. Stem 3 has 0, 4, 5. Stem 4 has 1, 6. Stem 5 has 2. The key says 2 | 7 means 27 minutes. The seventh leaf, 27, is the median](../../images/desc-stem-leaf.svg)
+
+Because the values are now in order, the median is easy. There are 13 of them, so the middle one is the 7th. Count along the leaves: 12, 15, 18, 21, 23, 23, **27**. The median is 27 minutes. And if you turn your head to the side, the rows look like the bars of a histogram.
+
+## Scatter plots
+<!-- bite: 72cfe5f5-93e8-4c8f-a6e2-8390b334c19d -->
+
+So far each student gave us one number. Sometimes each one gives **two**, such as the hours they read and the score they got. We want to know whether the two go together.
+
+> **A scatter plot is a graph that shows pairs of values as points, one point for each pair, to show how two quantities are related.**
+
+| Hours of reading | 1 | 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|---|
+| Score | 40 | 45 | 55 | 58 | 70 | 74 |
+
+Put one quantity on each axis, then put one dot for each student. Don't join the dots, because they are different people.
+
+![A scatter plot of score against hours of reading, with points (1, 40), (2, 45), (3, 55), (4, 58), (5, 70) and (6, 74) rising from left to right](../../images/desc-scatter.svg)
+
+Now read the picture:
+
+- The dots **rise** from left to right: more reading goes with a higher score. This is a **positive** relationship, also known as a positive correlation.
+- If they **fell**, it would be **negative**: as one goes up, the other goes down.
+- If they were scattered everywhere like spilled rice, there would be **no clear relationship**.
+
+Be careful: two things can rise together without one causing the other. Sales of ice cream and of umbrellas can both go up in the same month, but ice cream doesn't sell umbrellas.
 
 ## 5. What summaries hide
 <!-- bite: 0dfd2b5a-ae93-42b1-b8c8-32a2967552b7 -->

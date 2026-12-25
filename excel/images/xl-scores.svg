@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 290 304" width="290" height="304" role="img">
+<title>The scores of eight students</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="15.0" y="12.0" width="254.0" height="28.0" fill="#eef2f7" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="15.0" y="12.0" width="34.0" height="280.0" fill="#eef2f7" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="109.0" y="31.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">A</text>
+<text x="219.0" y="31.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">B</text>
+<text x="32.0" y="59.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">1</text>
+<text x="57.0" y="59.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">Name</text>
+<text x="177.0" y="59.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">Score</text>
+<text x="32.0" y="87.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">2</text>
+<text x="57.0" y="87.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Ada</text>
+<text x="261.0" y="87.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">62</text>
+<text x="32.0" y="115.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">3</text>
+<text x="57.0" y="115.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Bola</text>
+<text x="261.0" y="115.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">45</text>
+<text x="32.0" y="143.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">4</text>
+<text x="57.0" y="143.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Chidi</text>
+<text x="261.0" y="143.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">71</text>
+<text x="32.0" y="171.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">5</text>
+<text x="57.0" y="171.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Dayo</text>
+<text x="261.0" y="171.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">38</text>
+<text x="32.0" y="199.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">6</text>
+<text x="57.0" y="199.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Efe</text>
+<text x="261.0" y="199.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">55</text>
+<text x="32.0" y="227.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">7</text>
+<text x="57.0" y="227.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Funmi</text>
+<text x="261.0" y="227.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">45</text>
+<text x="32.0" y="255.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">8</text>
+<text x="57.0" y="255.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Gozie</text>
+<text x="261.0" y="255.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">84</text>
+<text x="32.0" y="283.0" font-size="12.5" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">9</text>
+<text x="57.0" y="283.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Hauwa</text>
+<text x="261.0" y="283.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<line x1="15.0" y1="12.0" x2="269.0" y2="12.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="15.0" y1="40.0" x2="269.0" y2="40.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="15.0" y1="68.0" x2="269.0" y2="68.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="15.0" y1="96.0" x2="269.0" y2="96.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="15.0" y1="124.0" x2="269.0" y2="124.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="15.0" y1="152.0" x2="269.0" y2="152.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="15.0" y1="180.0" x2="269.0" y2="180.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="15.0" y1="208.0" x2="269.0" y2="208.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="15.0" y1="236.0" x2="269.0" y2="236.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="15.0" y1="264.0" x2="269.0" y2="264.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="15.0" y1="292.0" x2="269.0" y2="292.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="49.0" y1="12.0" x2="49.0" y2="292.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="169.0" y1="12.0" x2="169.0" y2="292.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="269.0" y1="12.0" x2="269.0" y2="292.0" stroke="#cbd2d9" stroke-width="1"/>
+<line x1="15.0" y1="12.0" x2="15.0" y2="292.0" stroke="#cbd2d9" stroke-width="1"/>
+</svg>

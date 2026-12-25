@@ -27,6 +27,14 @@ spec.loader.exec_module(og)
 og.SUBTOPICS = {}          # no past-paper sub-topic data for this curriculum yet
 og.MANUAL = set()
 
+# whole papers and mock exams listed on a course page: code -> [(label, page)]
+_M112 = "unilag-ccmas-systems-engineering/100l/lag-get-112-mock-exam-"
+PAPERS = {
+  "LAG-GET 112": [("Mock Exam 1: a leaking bottle, seeds, rice bags and a shop in Excel", _M112 + "1"),
+                  ("Mock Exam 2: plate numbers, a medical test, a game of dice and PCA from the data", _M112 + "2"),
+                  ("Mock Exam 3: three suppliers, late buses, exam scores and probability in Excel", _M112 + "3")],
+}
+
 ROOT = og.ROOT
 SUBJ = "unilag-ccmas-systems-engineering"
 NW = None
@@ -1225,6 +1233,9 @@ def main():
         L.append("")
         if c.get("topics"):
             L += ["## Topics", "", og.INTRO, ""] + contents(c) + [""]
+        if c["code"] in PAPERS:
+            L += ["## Whole papers and mock exams", "", "For timed practice, sit a whole paper closed-book, then mark it with the worked answers.", ""]
+            L += [f"- {link(p, label)}" for label, p in PAPERS[c["code"]]] + [""]
         if c.get("note"):
             for p in re.findall(r"\[\[([^|\]]+)", c["note"]):
                 if not og.exists(p) and not p.startswith(SUBJ):

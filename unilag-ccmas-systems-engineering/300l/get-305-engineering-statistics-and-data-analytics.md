@@ -21,6 +21,8 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#2. Terminology|2. Terminology]]
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#3. The three averages|3. The three averages]]
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#4. Grouped data|4. Grouped data]]
+   - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#Stem-and-leaf plots|Stem-and-leaf plots]]
+   - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#Scatter plots|Scatter plots]]
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#5. What summaries hide|5. What summaries hide]]
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#Worked example — runnable|Worked example — runnable]]
 2. **[[mathematics/05-probability-statistics/02-dispersion-and-cumulative-frequency/01-dispersion|Populations and samples]]**

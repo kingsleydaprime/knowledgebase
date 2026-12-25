@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 280" width="430" height="280" role="img">
+<title>The density f(x) = x/2</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 60 230 L 220 230 L 220 140 Z" fill="#93c5fd" fill-opacity="0.8"/>
+<line x1="40.0" y1="230.0" x2="410.0" y2="230.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="60.0" y1="30.0" x2="60.0" y2="245.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="60.0" y1="230.0" x2="380.0" y2="50.0" stroke="#2563eb" stroke-width="2.6"/>
+<line x1="380.0" y1="50.0" x2="380.0" y2="230.0" stroke="#2563eb" stroke-width="2" stroke-dasharray="6 5"/>
+<line x1="60.0" y1="50.0" x2="380.0" y2="50.0" stroke="#cbd2d9" stroke-width="1.5" stroke-dasharray="4 4"/>
+<line x1="60.0" y1="140.0" x2="220.0" y2="140.0" stroke="#cbd2d9" stroke-width="1.5" stroke-dasharray="4 4"/>
+<text x="60.0" y="250.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="220.0" y="250.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<text x="380.0" y="250.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<text x="50.0" y="54.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<text x="50.0" y="144.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<text x="175.0" y="218.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">area 0.25</text>
+<text x="220.0" y="271.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">x (hours)</text>
+<text x="250.0" y="105.0" font-size="14" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">f(x) = x/2</text>
+</svg>

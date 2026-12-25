@@ -13,8 +13,8 @@ The practice runs on engineering problems from [[operations-research/index|Opera
 
 ### Part 1: the basics
 
-- [[excel/02-cells-formulas-and-references|02 — Cells, Formulas and References]]: entering data and formulas, and relative and absolute references. *Coming soon.*
-- [[excel/03-everyday-functions|03 — Everyday Functions]]: SUM, AVERAGE, IF, ROUND and the other functions you use daily. *Coming soon.*
+- [[excel/02-cells-formulas-and-references|02 — Cells, Formulas and References]]: entering data and formulas, and relative and absolute references.
+- [[excel/03-everyday-functions|03 — Everyday Functions]]: SUM, AVERAGE, IF, ROUND and the other functions you use daily.
 - [[excel/04-tables-sorting-and-filtering|04 — Tables, Sorting and Filtering]]: turning data into a table and finding what you need in it. *Coming soon.*
 - [[excel/05-lookups|05 — Lookups]]: XLOOKUP, VLOOKUP and INDEX-MATCH. *Coming soon.*
 - [[excel/06-charts|06 — Charts]]: choosing and making a clear chart. *Coming soon.*
@@ -39,4 +39,4 @@ The practice runs on engineering problems from [[operations-research/index|Opera
 
 ## About this subject
 
-Planned on 2026-12-17 to cover topics from LAG-GET 101/102, LAG-SSG 355 and LAG-SSG 356 that nothing in the vault taught yet. Every lesson is still a stub.
+Planned on 2026-12-17 to cover topics from LAG-GET 101/102, LAG-SSG 355 and LAG-SSG 356 that nothing in the vault taught yet. Lessons 02 and 03 are written; the rest are still to come.

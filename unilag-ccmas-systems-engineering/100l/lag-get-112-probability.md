@@ -64,6 +64,8 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#2. Terminology|2. Terminology]]
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#3. The three averages|3. The three averages]]
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#4. Grouped data|4. Grouped data]]
+   - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#Stem-and-leaf plots|Stem-and-leaf plots]]
+   - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#Scatter plots|Scatter plots]]
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#5. What summaries hide|5. What summaries hide]]
    - [[mathematics/05-probability-statistics/01-descriptive-statistics/01-descriptive-statistics#Worked example — runnable|Worked example — runnable]]
 8. **[[machine-learning/06-classical-ml/30-dimensionality-reduction-pca|Principal component analysis]]**
@@ -75,6 +77,29 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[machine-learning/06-classical-ml/30-dimensionality-reduction-pca#Why reduce dimensions|Why reduce dimensions]]
    - [[machine-learning/06-classical-ml/30-dimensionality-reduction-pca#Where these fit|Where these fit]]
 9. **[[excel/02-cells-formulas-and-references|Using Microsoft Excel]]**
+   - [[excel/02-cells-formulas-and-references#What cells and formulas are|What cells and formulas are]]
+   - [[excel/02-cells-formulas-and-references#Step 1: type in the data|Step 1: type in the data]]
+   - [[excel/02-cells-formulas-and-references#Step 2: your first formula|Step 2: your first formula]]
+   - [[excel/02-cells-formulas-and-references#Watch it change by itself|Watch it change by itself]]
+   - [[excel/02-cells-formulas-and-references#The signs, and which one goes first|The signs, and which one goes first]]
+   - [[excel/02-cells-formulas-and-references#Step 3: copy the formula down|Step 3: copy the formula down]]
+   - [[excel/02-cells-formulas-and-references#Relative references: why the formula moved|Relative references: why the formula moved]]
+   - [[excel/02-cells-formulas-and-references#When moving is a problem|When moving is a problem]]
+   - [[excel/02-cells-formulas-and-references#Absolute references: the dollar sign|Absolute references: the dollar sign]]
+   - [[excel/02-cells-formulas-and-references#Mixed references: nail only one part|Mixed references: nail only one part]]
+   - [[excel/02-cells-formulas-and-references#Worked example 1: a price table|Worked examples]] (2)
+   - [[excel/02-cells-formulas-and-references#Excel's error messages|Excel's error messages]]
+   - [[excel/03-everyday-functions#What functions are|What functions are]]
+   - [[excel/03-everyday-functions#How to write a function|How to write a function]]
+   - [[excel/03-everyday-functions#Worked example 1: SUM, and the averages|Worked examples]] (7)
+
+## Whole papers and mock exams
+
+For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
+
+- [[unilag-ccmas-systems-engineering/100l/lag-get-112-mock-exam-1|Mock Exam 1: a leaking bottle, seeds, rice bags and a shop in Excel]]
+- [[unilag-ccmas-systems-engineering/100l/lag-get-112-mock-exam-2|Mock Exam 2: plate numbers, a medical test, a game of dice and PCA from the data]]
+- [[unilag-ccmas-systems-engineering/100l/lag-get-112-mock-exam-3|Mock Exam 3: three suppliers, late buses, exam scores and probability in Excel]]
 
 ## About this page
 
