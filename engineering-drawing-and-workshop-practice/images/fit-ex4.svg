@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 240" width="560" height="240" role="img">
+<title>Sawing a thin sheet between wood</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 90.0 38.0 L 470.0 38.0 L 470.0 64.0 L 470.0 74.0 L 454.2 64.0 L 454.2 74.0 L 438.3 64.0 L 438.3 74.0 L 422.5 64.0 L 422.5 74.0 L 406.7 64.0 L 406.7 74.0 L 390.8 64.0 L 390.8 74.0 L 375.0 64.0 L 375.0 74.0 L 359.2 64.0 L 359.2 74.0 L 343.3 64.0 L 343.3 74.0 L 327.5 64.0 L 327.5 74.0 L 311.7 64.0 L 311.7 74.0 L 295.8 64.0 L 295.8 74.0 L 280.0 64.0 L 280.0 74.0 L 264.2 64.0 L 264.2 74.0 L 248.3 64.0 L 248.3 74.0 L 232.5 64.0 L 232.5 74.0 L 216.7 64.0 L 216.7 74.0 L 200.8 64.0 L 200.8 74.0 L 185.0 64.0 L 185.0 74.0 L 169.2 64.0 L 169.2 74.0 L 153.3 64.0 L 153.3 74.0 L 137.5 64.0 L 137.5 74.0 L 121.7 64.0 L 121.7 74.0 L 105.8 64.0 L 105.8 74.0 L 90.0 64.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#cbd5e1"/>
+<rect x="170.0" y="96.0" width="100.0" height="110.0" fill="#f5deb3" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="270.0" y="74.0" width="9.0" height="132.0" fill="#fb923c" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="279.0" y="96.0" width="100.0" height="110.0" fill="#f5deb3" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="170.0" y="74.0" width="100.0" height="24.0" fill="#f5deb3" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="279.0" y="74.0" width="100.0" height="24.0" fill="#f5deb3" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<line x1="90.0" y1="155.0" x2="190.0" y2="156.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="190.0" cy="156.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="90.0" y="150.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">wood</text>
+<line x1="460.0" y1="155.0" x2="360.0" y2="156.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="360.0" cy="156.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="460.0" y="150.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">wood</text>
+<line x1="440.0" y1="208.0" x2="275.0" y2="196.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="275.0" cy="196.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="440.0" y="222.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">thin sheet</text>
+<line x1="240.0" y1="22.0" x2="330.0" y2="22.0" stroke="#dc2626" stroke-width="2.6"/>
+<line x1="330.0" y1="22.0" x2="321.4" y2="27.2" stroke="#dc2626" stroke-width="2.6"/>
+<line x1="330.0" y1="22.0" x2="321.4" y2="16.8" stroke="#dc2626" stroke-width="2.6"/>
+</svg>

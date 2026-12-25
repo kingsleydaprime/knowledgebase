@@ -21,10 +21,11 @@ The rest of drawing, CAD and manufacturing is in [[engineering-design-and-protot
 
 ### Part 2: the workshop
 
-- [[engineering-drawing-and-workshop-practice/07-workshop-safety|07 — Workshop Safety]]: staying safe around tools and machines. *Coming soon.*
-- [[engineering-drawing-and-workshop-practice/08-measuring-tools|08 — Measuring Tools]]: rules, protractors, micrometers, vernier calipers and angle blocks. *Coming soon.*
-- [[engineering-drawing-and-workshop-practice/09-fitting-shop-hand-tools|09 — Fitting Shop Hand Tools]]: files, saws, chisels and the other tools of the fitting shop. *Coming soon.*
-- [[engineering-drawing-and-workshop-practice/10-wood-shop-tools|10 — Wood Shop Tools]]: the tools of the wood shop. *Coming soon.*
+- [[engineering-drawing-and-workshop-practice/07-workshop-safety|07 — Workshop Safety]]: staying safe around tools and machines.
+- [[engineering-drawing-and-workshop-practice/08-measuring-tools|08 — Measuring Tools 1: Rule, Vernier Caliper and Micrometer]]: reading lengths to a hundredth of a millimetre, and correcting a zero error.
+- [[engineering-drawing-and-workshop-practice/15-measuring-tools-2|15 — Measuring Tools 2: Angles and Gauge Blocks]]: protractors, angle blocks, slip gauges, the sine bar and the dial gauge. Read it straight after 08.
+- [[engineering-drawing-and-workshop-practice/09-fitting-shop-hand-tools|09 — Fitting Shop Hand Tools]]: files, saws, chisels and the other tools of the fitting shop.
+- [[engineering-drawing-and-workshop-practice/10-wood-shop-tools|10 — Wood Shop Tools]]: the tools of the wood shop.
 - [[engineering-drawing-and-workshop-practice/11-oxy-acetylene-welding|11 — Oxy-Acetylene Welding 1: The Equipment and the Flame]]: the gases, the parts of the set, the three flames, and how long a cylinder lasts.
 - [[engineering-drawing-and-workshop-practice/12-oxy-acetylene-welding-2|12 — Oxy-Acetylene Welding 2: Making the Weld]]: joints, edges, filler rod, faults, safety, cutting and brazing.
 - [[engineering-drawing-and-workshop-practice/13-machine-shop-machines-and-power-tools|13 — Machine Shop 1: The Lathe and the Drill]]: cutting speed and feed, the parts of each machine, and what they make.
@@ -36,4 +37,4 @@ The rest of drawing, CAD and manufacturing is in [[engineering-design-and-protot
 
 ## About this subject
 
-Planned on 2026-12-17 to cover topics from GET 102, LAG-GET 101 and LAG-GET 102 that nothing in the vault taught yet. Written so far: 06 and 11 to 14 (2026-12-25), for MEG 121. The rest are stubs.
+Planned on 2026-12-17 to cover topics from GET 102, LAG-GET 101 and LAG-GET 102 that nothing in the vault taught yet. Written so far: 06 to 15 (2026-12-25), for MEG 111 and MEG 121. The rest are stubs.

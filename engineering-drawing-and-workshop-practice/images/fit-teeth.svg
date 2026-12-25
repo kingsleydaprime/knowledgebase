@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 250" width="660" height="250" role="img">
+<title>Teeth on thick and thin metal</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 40.0 66.0 L 265.8 66.0 L 265.8 92.0 L 265.8 110.0 L 237.6 92.0 L 237.6 110.0 L 209.3 92.0 L 209.3 110.0 L 181.1 92.0 L 181.1 110.0 L 152.9 92.0 L 152.9 110.0 L 124.7 92.0 L 124.7 110.0 L 96.4 92.0 L 96.4 110.0 L 68.2 92.0 L 68.2 110.0 L 40.0 92.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#cbd5e1"/>
+<rect x="82.3" y="111.0" width="120.0" height="80.0" fill="#fb923c" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="160.0" y="226.0" font-size="15.5" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">6 mm: 4 teeth touch</text>
+<path d="M 380.0 66.0 L 605.8 66.0 L 605.8 92.0 L 605.8 110.0 L 577.6 92.0 L 577.6 110.0 L 549.3 92.0 L 549.3 110.0 L 521.1 92.0 L 521.1 110.0 L 492.9 92.0 L 492.9 110.0 L 464.7 92.0 L 464.7 110.0 L 436.4 92.0 L 436.4 110.0 L 408.2 92.0 L 408.2 110.0 L 380.0 92.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#cbd5e1"/>
+<rect x="422.3" y="111.0" width="20.0" height="80.0" fill="#fb923c" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="500.0" y="226.0" font-size="15.5" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1 mm: 1 tooth or none</text>
+<text x="330.0" y="30.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the same blade, 18 teeth to the inch</text>
+</svg>

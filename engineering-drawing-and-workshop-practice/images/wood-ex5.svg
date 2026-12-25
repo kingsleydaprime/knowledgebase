@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 330" width="700" height="330" role="img">
+<title>The stages of a stool</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 30.0 62.0 L 90.0 56.0 L 150.0 64.0 L 210.0 58.0 L 208.0 100.0 L 140.0 94.0 L 80.0 102.0 L 32.0 96.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#d6a76a"/>
+<text x="120.0" y="158.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">rough wood</text>
+<rect x="260.0" y="58.0" width="180.0" height="40.0" fill="#f5deb3" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 263 68.0 q 45 4 90 0 t 84 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<path d="M 263 78.0 q 45 -4 90 0 t 84 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<path d="M 263 88.0 q 45 4 90 0 t 84 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<line x1="260.0" y1="98.0" x2="440.0" y2="98.0" stroke="#dc2626" stroke-width="4"/>
+<text x="350.0" y="158.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1. planed</text>
+<rect x="490.0" y="58.0" width="180.0" height="40.0" fill="#f5deb3" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 493 68.0 q 45 4 90 0 t 84 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<path d="M 493 78.0 q 45 -4 90 0 t 84 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<path d="M 493 88.0 q 45 4 90 0 t 84 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<line x1="550.0" y1="54.0" x2="550.0" y2="102.0" stroke="#2563eb" stroke-width="2.4" stroke-dasharray="5 3"/>
+<line x1="610.0" y1="54.0" x2="610.0" y2="102.0" stroke="#2563eb" stroke-width="2.4" stroke-dasharray="5 3"/>
+<text x="580.0" y="158.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2. marked</text>
+<rect x="30.0" y="218.0" width="180.0" height="40.0" fill="#f5deb3" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 33 228.0 q 45 4 90 0 t 84 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<path d="M 33 238.0 q 45 -4 90 0 t 84 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<path d="M 33 248.0 q 45 4 90 0 t 84 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<rect x="87.0" y="214.0" width="7.0" height="50.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="147.0" y="214.0" width="7.0" height="50.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="120.0" y="318.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3. sawn to length</text>
+<rect x="260.0" y="226.0" width="70.0" height="36.0" fill="#f5deb3" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 263 238.0 q 18 4 35 0 t 29 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<path d="M 263 250.0 q 18 -4 35 0 t 29 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<rect x="330.0" y="238.0" width="24.0" height="12.0" fill="#f5deb3" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="384.0" y="186.0" width="34.0" height="110.0" fill="#e7b98a" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="384.0" y="238.0" width="24.0" height="12.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="350.0" y="318.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4. joints cut</text>
+<rect x="510.0" y="190.0" width="140.0" height="16.0" fill="#f5deb3" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="524.0" y="206.0" width="14.0" height="90.0" fill="#e7b98a" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="622.0" y="206.0" width="14.0" height="90.0" fill="#e7b98a" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="538.0" y="244.0" width="84.0" height="12.0" fill="#f5deb3" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="580.0" y="318.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5–7. glued and finished</text>
+</svg>

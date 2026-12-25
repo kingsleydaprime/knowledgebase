@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 230" width="660" height="230" role="img">
+<title>The grain</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="60.0" y="60.0" width="520.0" height="100.0" fill="#f5deb3" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 63 71.1 q 130 4 260 0 t 254 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<path d="M 63 82.2 q 130 -4 260 0 t 254 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<path d="M 63 93.3 q 130 4 260 0 t 254 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<path d="M 63 104.4 q 130 -4 260 0 t 254 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<path d="M 63 115.6 q 130 4 260 0 t 254 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<path d="M 63 126.7 q 130 -4 260 0 t 254 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<path d="M 63 137.8 q 130 4 260 0 t 254 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<path d="M 63 148.9 q 130 -4 260 0 t 254 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<line x1="60.0" y1="92.0" x2="580.0" y2="92.0" stroke="#dc2626" stroke-width="3" stroke-dasharray="9 5"/>
+<line x1="400.0" y1="46.0" x2="400.0" y2="174.0" stroke="#2563eb" stroke-width="3" stroke-dasharray="9 5"/>
+<text x="150.0" y="40.0" font-size="14.5" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">ripping: along the grain</text>
+<line x1="150.0" y1="46.0" x2="150.0" y2="90.0" stroke="#dc2626" stroke-width="1.2"/>
+<text x="400.0" y="200.0" font-size="14.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">cross-cutting: across the grain</text>
+</svg>

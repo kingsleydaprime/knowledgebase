@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 228" width="580" height="228" role="img">
+<title>Least counts</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="170.0" y="37.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">steel rule</text>
+<rect x="180.0" y="18.0" width="290.0" height="28.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="478.0" y="37.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">0.5 mm</text>
+<text x="170.0" y="79.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">a hair</text>
+<rect x="180.0" y="60.0" width="40.6" height="28.0" fill="#b45309" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="228.6" y="79.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">0.07 mm</text>
+<text x="170.0" y="121.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">vernier caliper</text>
+<rect x="180.0" y="102.0" width="11.6" height="28.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="199.6" y="121.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">0.02 mm</text>
+<text x="170.0" y="163.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">micrometer</text>
+<rect x="180.0" y="144.0" width="5.8" height="28.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="193.8" y="163.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">0.01 mm</text>
+<text x="290.0" y="208.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the smaller the step, the finer the tool</text>
+</svg>

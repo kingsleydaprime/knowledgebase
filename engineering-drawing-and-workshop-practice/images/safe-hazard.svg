@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 256" width="640" height="256" role="img">
+<title>Hazard and risk</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 208.0 120.0 L 200.6 126.1 L 200.4 128.0 L 205.7 136.3 L 196.9 140.1 L 196.1 141.8 L 198.8 151.4 L 189.3 152.5 L 188.1 153.9 L 188.0 163.8 L 178.5 162.3 L 177.0 163.3 L 174.1 172.8 L 165.5 168.6 L 163.7 169.1 L 158.3 177.4 L 151.2 171.0 L 149.3 171.0 L 141.7 177.4 L 136.8 169.2 L 134.9 168.7 L 125.9 172.8 L 123.4 163.5 L 121.8 162.5 L 112.0 163.8 L 112.2 154.3 L 111.0 152.8 L 101.2 151.4 L 104.1 142.2 L 103.3 140.5 L 94.3 136.3 L 99.7 128.4 L 99.4 126.5 L 92.0 120.0 L 99.4 113.9 L 99.6 112.0 L 94.3 103.7 L 103.1 99.9 L 103.9 98.2 L 101.2 88.6 L 110.7 87.5 L 111.9 86.1 L 112.0 76.2 L 121.5 77.7 L 123.0 76.7 L 125.9 67.2 L 134.5 71.4 L 136.3 70.9 L 141.7 62.6 L 148.8 69.0 L 150.7 69.0 L 158.3 62.6 L 163.2 70.8 L 165.1 71.3 L 174.1 67.2 L 176.6 76.5 L 178.2 77.5 L 188.0 76.2 L 187.8 85.7 L 189.0 87.2 L 198.8 88.6 L 195.9 97.8 L 196.7 99.5 L 205.7 103.7 L 200.3 111.6 L 200.6 113.5 Z" stroke="#1f2933" stroke-width="1.6" fill="#cbd5e1"/>
+<circle cx="150.0" cy="120.0" r="8" fill="#1f2933" stroke="none"/>
+<rect x="40.0" y="132.0" width="230.0" height="14.0" fill="#f5deb3" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="42.8" y="107.6" width="27.2" height="20.8" fill="#c68642" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="70.0" y="107.6" width="16.0" height="4.6" fill="#c68642" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="70.0" y="112.9" width="16.0" height="4.6" fill="#c68642" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="70.0" y="118.2" width="16.0" height="4.6" fill="#c68642" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="70.0" y="123.4" width="16.0" height="4.6" fill="#c68642" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="155.0" y="208.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">hazard: the blade</text>
+<text x="155.0" y="234.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">risk: high</text>
+<path d="M 528.0 120.0 L 520.6 126.1 L 520.4 128.0 L 525.7 136.3 L 516.9 140.1 L 516.1 141.8 L 518.8 151.4 L 509.3 152.5 L 508.1 153.9 L 508.0 163.8 L 498.5 162.3 L 497.0 163.3 L 494.1 172.8 L 485.5 168.6 L 483.7 169.1 L 478.3 177.4 L 471.2 171.0 L 469.3 171.0 L 461.7 177.4 L 456.8 169.2 L 454.9 168.7 L 445.9 172.8 L 443.4 163.5 L 441.8 162.5 L 432.0 163.8 L 432.2 154.3 L 431.0 152.8 L 421.2 151.4 L 424.1 142.2 L 423.3 140.5 L 414.3 136.3 L 419.7 128.4 L 419.4 126.5 L 412.0 120.0 L 419.4 113.9 L 419.6 112.0 L 414.3 103.7 L 423.1 99.9 L 423.9 98.2 L 421.2 88.6 L 430.7 87.5 L 431.9 86.1 L 432.0 76.2 L 441.5 77.7 L 443.0 76.7 L 445.9 67.2 L 454.5 71.4 L 456.3 70.9 L 461.7 62.6 L 468.8 69.0 L 470.7 69.0 L 478.3 62.6 L 483.2 70.8 L 485.1 71.3 L 494.1 67.2 L 496.6 76.5 L 498.2 77.5 L 508.0 76.2 L 507.8 85.7 L 509.0 87.2 L 518.8 88.6 L 515.9 97.8 L 516.7 99.5 L 525.7 103.7 L 520.3 111.6 L 520.6 113.5 Z" stroke="#1f2933" stroke-width="1.6" fill="#cbd5e1"/>
+<circle cx="470.0" cy="120.0" r="8" fill="#1f2933" stroke="none"/>
+<rect x="360.0" y="132.0" width="230.0" height="14.0" fill="#f5deb3" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<path d="M 398 128 A 72 72 0 0 1 542 128 Z" stroke="#d97706" stroke-width="3" fill="#fed7aa"/>
+<text x="470.0" y="100.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">guard</text>
+<rect x="346.8" y="107.6" width="27.2" height="20.8" fill="#c68642" stroke="#1f2933" stroke-width="1.2" fill-opacity="1"/>
+<rect x="374.0" y="107.6" width="16.0" height="4.6" fill="#c68642" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="374.0" y="112.9" width="16.0" height="4.6" fill="#c68642" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="374.0" y="118.2" width="16.0" height="4.6" fill="#c68642" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="374.0" y="123.4" width="16.0" height="4.6" fill="#c68642" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="475.0" y="208.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">hazard: the blade</text>
+<text x="475.0" y="234.0" font-size="16" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">risk: low</text>
+</svg>

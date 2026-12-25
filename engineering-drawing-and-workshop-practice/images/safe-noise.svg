@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 312" width="580" height="312" role="img">
+<title>Safe time and noise</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="170.0" y="37.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">85 dB</text>
+<rect x="180.0" y="18.0" width="290.0" height="28.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="478.0" y="37.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">8 h</text>
+<text x="170.0" y="79.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">88 dB</text>
+<rect x="180.0" y="60.0" width="145.0" height="28.0" fill="#84cc16" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="333.0" y="79.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">4 h</text>
+<text x="170.0" y="121.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">91 dB</text>
+<rect x="180.0" y="102.0" width="72.5" height="28.0" fill="#eab308" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="260.5" y="121.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">2 h</text>
+<text x="170.0" y="163.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">94 dB</text>
+<rect x="180.0" y="144.0" width="36.2" height="28.0" fill="#d97706" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="224.2" y="163.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">1 h</text>
+<text x="170.0" y="205.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">97 dB</text>
+<rect x="180.0" y="186.0" width="18.1" height="28.0" fill="#ea580c" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="206.1" y="205.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">0.5 h</text>
+<text x="170.0" y="247.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">100 dB</text>
+<rect x="180.0" y="228.0" width="9.1" height="28.0" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="0.85"/>
+<text x="197.1" y="247.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">0.25 h</text>
+<text x="290.0" y="292.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">every 3 dB more, half the time</text>
+</svg>

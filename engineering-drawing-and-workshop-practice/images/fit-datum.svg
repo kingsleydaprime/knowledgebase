@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 270" width="660" height="270" role="img">
+<title>Measuring from a datum</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="60.0" y="50.0" width="540.0" height="40.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<line x1="60.0" y1="38.0" x2="60.0" y2="126.0" stroke="#dc2626" stroke-width="3.4"/>
+<text x="330.0" y="38.0" font-size="14.5" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">every hole from the datum: each mistake stays alone</text>
+<path d="M 199 70 A 11 11 0 0 1 221 70 A 11 11 0 0 1 199 70" stroke="#6b7280" stroke-width="1.6" fill="#ffffff" stroke-dasharray="4 3"/>
+<path d="M 207 70 A 11 11 0 0 1 229 70 A 11 11 0 0 1 207 70" stroke="#1f2933" stroke-width="2" fill="#ffffff"/>
+<line x1="60.0" y1="102.0" x2="218.0" y2="102.0" stroke="#059669" stroke-width="1.8"/>
+<line x1="218.0" y1="102.0" x2="209.4" y2="107.2" stroke="#059669" stroke-width="1.8"/>
+<line x1="218.0" y1="102.0" x2="209.4" y2="96.8" stroke="#059669" stroke-width="1.8"/>
+<path d="M 349 70 A 11 11 0 0 1 371 70 A 11 11 0 0 1 349 70" stroke="#6b7280" stroke-width="1.6" fill="#ffffff" stroke-dasharray="4 3"/>
+<path d="M 357 70 A 11 11 0 0 1 379 70 A 11 11 0 0 1 357 70" stroke="#1f2933" stroke-width="2" fill="#ffffff"/>
+<line x1="60.0" y1="112.0" x2="368.0" y2="112.0" stroke="#059669" stroke-width="1.8"/>
+<line x1="368.0" y1="112.0" x2="359.4" y2="117.2" stroke="#059669" stroke-width="1.8"/>
+<line x1="368.0" y1="112.0" x2="359.4" y2="106.8" stroke="#059669" stroke-width="1.8"/>
+<path d="M 499 70 A 11 11 0 0 1 521 70 A 11 11 0 0 1 499 70" stroke="#6b7280" stroke-width="1.6" fill="#ffffff" stroke-dasharray="4 3"/>
+<path d="M 507 70 A 11 11 0 0 1 529 70 A 11 11 0 0 1 507 70" stroke="#1f2933" stroke-width="2" fill="#ffffff"/>
+<line x1="60.0" y1="122.0" x2="518.0" y2="122.0" stroke="#059669" stroke-width="1.8"/>
+<line x1="518.0" y1="122.0" x2="509.4" y2="127.2" stroke="#059669" stroke-width="1.8"/>
+<line x1="518.0" y1="122.0" x2="509.4" y2="116.8" stroke="#059669" stroke-width="1.8"/>
+<rect x="60.0" y="170.0" width="540.0" height="40.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<line x1="60.0" y1="158.0" x2="60.0" y2="246.0" stroke="#dc2626" stroke-width="3.4"/>
+<text x="330.0" y="158.0" font-size="14.5" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">each hole from the last one: the mistakes add up</text>
+<path d="M 199 190 A 11 11 0 0 1 221 190 A 11 11 0 0 1 199 190" stroke="#6b7280" stroke-width="1.6" fill="#ffffff" stroke-dasharray="4 3"/>
+<path d="M 209 190 A 11 11 0 0 1 231 190 A 11 11 0 0 1 209 190" stroke="#1f2933" stroke-width="2" fill="#ffffff"/>
+<line x1="60.0" y1="226.0" x2="220.0" y2="226.0" stroke="#dc2626" stroke-width="1.8"/>
+<line x1="220.0" y1="226.0" x2="211.4" y2="231.2" stroke="#dc2626" stroke-width="1.8"/>
+<line x1="220.0" y1="226.0" x2="211.4" y2="220.8" stroke="#dc2626" stroke-width="1.8"/>
+<path d="M 349 190 A 11 11 0 0 1 371 190 A 11 11 0 0 1 349 190" stroke="#6b7280" stroke-width="1.6" fill="#ffffff" stroke-dasharray="4 3"/>
+<path d="M 369 190 A 11 11 0 0 1 391 190 A 11 11 0 0 1 369 190" stroke="#1f2933" stroke-width="2" fill="#ffffff"/>
+<line x1="220.0" y1="226.0" x2="380.0" y2="226.0" stroke="#dc2626" stroke-width="1.8"/>
+<line x1="380.0" y1="226.0" x2="371.4" y2="231.2" stroke="#dc2626" stroke-width="1.8"/>
+<line x1="380.0" y1="226.0" x2="371.4" y2="220.8" stroke="#dc2626" stroke-width="1.8"/>
+<path d="M 499 190 A 11 11 0 0 1 521 190 A 11 11 0 0 1 499 190" stroke="#6b7280" stroke-width="1.6" fill="#ffffff" stroke-dasharray="4 3"/>
+<path d="M 529 190 A 11 11 0 0 1 551 190 A 11 11 0 0 1 529 190" stroke="#1f2933" stroke-width="2" fill="#ffffff"/>
+<line x1="380.0" y1="226.0" x2="540.0" y2="226.0" stroke="#dc2626" stroke-width="1.8"/>
+<line x1="540.0" y1="226.0" x2="531.4" y2="231.2" stroke="#dc2626" stroke-width="1.8"/>
+<line x1="540.0" y1="226.0" x2="531.4" y2="220.8" stroke="#dc2626" stroke-width="1.8"/>
+<text x="52.0" y="262.0" font-size="13.5" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">datum</text>
+<text x="420.0" y="262.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">dashed circle: where the hole should be</text>
+</svg>

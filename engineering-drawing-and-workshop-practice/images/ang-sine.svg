@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 330" width="620" height="330" role="img">
+<title>A sine bar</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="40.0" y="274.0" width="500.0" height="12.0" fill="#64748b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="357.8" y="94.0" width="68.0" height="180.0" fill="#bfdbfe" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 60.1 259.6 L 399.6 63.6 L 390.6 48.0 L 51.1 244.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#cbd5e1"/>
+<circle cx="80.0" cy="262.0" r="12" fill="#eab308" stroke="#1f2933"/>
+<circle cx="391.8" cy="82.0" r="12" fill="#eab308" stroke="#1f2933"/>
+<line x1="80.0" y1="262.0" x2="391.8" y2="262.0" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="6 4"/>
+<line x1="439.8" y1="94.0" x2="439.8" y2="274.0" stroke="#059669" stroke-width="1.5"/>
+<line x1="439.8" y1="274.0" x2="434.6" y2="265.4" stroke="#059669" stroke-width="1.5"/>
+<line x1="439.8" y1="274.0" x2="444.9" y2="265.4" stroke="#059669" stroke-width="1.5"/>
+<line x1="439.8" y1="274.0" x2="439.8" y2="94.0" stroke="#059669" stroke-width="1.5"/>
+<line x1="439.8" y1="94.0" x2="444.9" y2="102.6" stroke="#059669" stroke-width="1.5"/>
+<line x1="439.8" y1="94.0" x2="434.6" y2="102.6" stroke="#059669" stroke-width="1.5"/>
+<text x="447.8" y="188.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">h = 50 mm</text>
+<text x="191.9" y="124.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">L = 100 mm</text>
+<text x="168.0" y="250.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">30°</text>
+<text x="300.0" y="312.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">sin θ = height of the stack ÷ distance between the rollers</text>
+</svg>

@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 180" width="700" height="180" role="img">
+<title>6 equally spaced holes</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="50.0" y="60.0" width="600.0" height="46.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<line x1="50.0" y1="46.0" x2="50.0" y2="160.0" stroke="#dc2626" stroke-width="3.4"/>
+<circle cx="115.6" cy="83.0" r="10" fill="#ffffff" stroke="#1f2933"/>
+<line x1="115.6" y1="60.0" x2="115.6" y2="124.0" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="115.6" y="142.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">35</text>
+<circle cx="209.4" cy="83.0" r="10" fill="#ffffff" stroke="#1f2933"/>
+<line x1="209.4" y1="60.0" x2="209.4" y2="124.0" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="209.4" y="142.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">85</text>
+<circle cx="303.1" cy="83.0" r="10" fill="#ffffff" stroke="#1f2933"/>
+<line x1="303.1" y1="60.0" x2="303.1" y2="124.0" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="303.1" y="142.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">135</text>
+<circle cx="396.9" cy="83.0" r="10" fill="#ffffff" stroke="#1f2933"/>
+<line x1="396.9" y1="60.0" x2="396.9" y2="124.0" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="396.9" y="142.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">185</text>
+<circle cx="490.6" cy="83.0" r="10" fill="#ffffff" stroke="#1f2933"/>
+<line x1="490.6" y1="60.0" x2="490.6" y2="124.0" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="490.6" y="142.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">235</text>
+<circle cx="584.4" cy="83.0" r="10" fill="#ffffff" stroke="#1f2933"/>
+<line x1="584.4" y1="60.0" x2="584.4" y2="124.0" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="4 3"/>
+<text x="584.4" y="142.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">285</text>
+<line x1="115.6" y1="48.0" x2="209.4" y2="48.0" stroke="#059669" stroke-width="1.5"/>
+<line x1="209.4" y1="48.0" x2="200.8" y2="53.2" stroke="#059669" stroke-width="1.5"/>
+<line x1="209.4" y1="48.0" x2="200.8" y2="42.8" stroke="#059669" stroke-width="1.5"/>
+<line x1="209.4" y1="48.0" x2="115.6" y2="48.0" stroke="#059669" stroke-width="1.5"/>
+<line x1="115.6" y1="48.0" x2="124.2" y2="42.8" stroke="#059669" stroke-width="1.5"/>
+<line x1="115.6" y1="48.0" x2="124.2" y2="53.2" stroke="#059669" stroke-width="1.5"/>
+<text x="162.5" y="42.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">50</text>
+<line x1="209.4" y1="48.0" x2="303.1" y2="48.0" stroke="#059669" stroke-width="1.5"/>
+<line x1="303.1" y1="48.0" x2="294.6" y2="53.2" stroke="#059669" stroke-width="1.5"/>
+<line x1="303.1" y1="48.0" x2="294.6" y2="42.8" stroke="#059669" stroke-width="1.5"/>
+<line x1="303.1" y1="48.0" x2="209.4" y2="48.0" stroke="#059669" stroke-width="1.5"/>
+<line x1="209.4" y1="48.0" x2="217.9" y2="42.8" stroke="#059669" stroke-width="1.5"/>
+<line x1="209.4" y1="48.0" x2="217.9" y2="53.2" stroke="#059669" stroke-width="1.5"/>
+<text x="256.2" y="42.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">50</text>
+<line x1="303.1" y1="48.0" x2="396.9" y2="48.0" stroke="#059669" stroke-width="1.5"/>
+<line x1="396.9" y1="48.0" x2="388.3" y2="53.2" stroke="#059669" stroke-width="1.5"/>
+<line x1="396.9" y1="48.0" x2="388.3" y2="42.8" stroke="#059669" stroke-width="1.5"/>
+<line x1="396.9" y1="48.0" x2="303.1" y2="48.0" stroke="#059669" stroke-width="1.5"/>
+<line x1="303.1" y1="48.0" x2="311.7" y2="42.8" stroke="#059669" stroke-width="1.5"/>
+<line x1="303.1" y1="48.0" x2="311.7" y2="53.2" stroke="#059669" stroke-width="1.5"/>
+<text x="350.0" y="42.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">50</text>
+<line x1="396.9" y1="48.0" x2="490.6" y2="48.0" stroke="#059669" stroke-width="1.5"/>
+<line x1="490.6" y1="48.0" x2="482.1" y2="53.2" stroke="#059669" stroke-width="1.5"/>
+<line x1="490.6" y1="48.0" x2="482.1" y2="42.8" stroke="#059669" stroke-width="1.5"/>
+<line x1="490.6" y1="48.0" x2="396.9" y2="48.0" stroke="#059669" stroke-width="1.5"/>
+<line x1="396.9" y1="48.0" x2="405.4" y2="42.8" stroke="#059669" stroke-width="1.5"/>
+<line x1="396.9" y1="48.0" x2="405.4" y2="53.2" stroke="#059669" stroke-width="1.5"/>
+<text x="443.8" y="42.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">50</text>
+<line x1="490.6" y1="48.0" x2="584.4" y2="48.0" stroke="#059669" stroke-width="1.5"/>
+<line x1="584.4" y1="48.0" x2="575.8" y2="53.2" stroke="#059669" stroke-width="1.5"/>
+<line x1="584.4" y1="48.0" x2="575.8" y2="42.8" stroke="#059669" stroke-width="1.5"/>
+<line x1="584.4" y1="48.0" x2="490.6" y2="48.0" stroke="#059669" stroke-width="1.5"/>
+<line x1="490.6" y1="48.0" x2="499.2" y2="42.8" stroke="#059669" stroke-width="1.5"/>
+<line x1="490.6" y1="48.0" x2="499.2" y2="53.2" stroke="#059669" stroke-width="1.5"/>
+<text x="537.5" y="42.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">50</text>
+<line x1="584.4" y1="48.0" x2="650.0" y2="48.0" stroke="#059669" stroke-width="1.5"/>
+<line x1="650.0" y1="48.0" x2="641.4" y2="53.2" stroke="#059669" stroke-width="1.5"/>
+<line x1="650.0" y1="48.0" x2="641.4" y2="42.8" stroke="#059669" stroke-width="1.5"/>
+<line x1="650.0" y1="48.0" x2="584.4" y2="48.0" stroke="#059669" stroke-width="1.5"/>
+<line x1="584.4" y1="48.0" x2="592.9" y2="42.8" stroke="#059669" stroke-width="1.5"/>
+<line x1="584.4" y1="48.0" x2="592.9" y2="53.2" stroke="#059669" stroke-width="1.5"/>
+<text x="617.2" y="42.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">35</text>
+<text x="350.0" y="168.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">distances from the datum, in mm</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 250" width="660" height="250" role="img">
+<title>What a fire needs</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 150.0 30.0 L 270.0 220.0 L 30.0 220.0 Z" stroke="#dc2626" stroke-width="5" fill="#fed7aa"/>
+<path d="M 150 104 C 176 138 184 158 150 190 C 116 158 126 138 150 104 Z" stroke="#dc2626" stroke-width="1.5" fill="#fb923c"/>
+<text x="70.0" y="118.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">heat</text>
+<text x="242.0" y="118.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">oxygen</text>
+<text x="150.0" y="242.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">fuel</text>
+<rect x="320.0" y="36.0" width="320.0" height="50.0" fill="#e0f2fe" stroke="#2563eb" stroke-width="1" fill-opacity="1"/>
+<text x="334.0" y="57.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">cool it</text>
+<text x="334.0" y="76.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">take away the heat: water</text>
+<rect x="320.0" y="98.0" width="320.0" height="50.0" fill="#e0f2fe" stroke="#2563eb" stroke-width="1" fill-opacity="1"/>
+<text x="334.0" y="119.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">starve it</text>
+<text x="334.0" y="138.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">take away the fuel: shut the gas valve</text>
+<rect x="320.0" y="160.0" width="320.0" height="50.0" fill="#e0f2fe" stroke="#2563eb" stroke-width="1" fill-opacity="1"/>
+<text x="334.0" y="181.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">smother it</text>
+<text x="334.0" y="200.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">take away the oxygen: foam, blanket</text>
+</svg>

@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 240" width="720" height="240" role="img">
+<title>Four joints</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="20.0" y="60.0" width="90.0" height="36.0" fill="#f5deb3" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 23 72.0 q 22 4 45 0 t 39 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<path d="M 23 84.0 q 22 -4 45 0 t 39 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<rect x="110.0" y="60.0" width="30.0" height="110.0" fill="#e7b98a" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 113 115.0 q 8 4 15 0 t 9 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<text x="80.0" y="214.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">butt</text>
+<rect x="190.0" y="96.0" width="130.0" height="32.0" fill="#f5deb3" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 193 106.7 q 32 4 65 0 t 59 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<path d="M 193 117.3 q 32 -4 65 0 t 59 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<rect x="240.0" y="40.0" width="32.0" height="140.0" fill="#e7b98a" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 243 110.0 q 8 4 16 0 t 10 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<line x1="240.0" y1="96.0" x2="272.0" y2="96.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="240.0" y1="128.0" x2="272.0" y2="128.0" stroke="#dc2626" stroke-width="2.4"/>
+<text x="256.0" y="214.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">halving</text>
+<rect x="366.0" y="70.0" width="70.0" height="66.0" fill="#f5deb3" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 369 86.5 q 18 4 35 0 t 29 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<path d="M 369 103.0 q 18 -4 35 0 t 29 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<path d="M 369 119.5 q 18 4 35 0 t 29 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<rect x="436.0" y="92.0" width="34.0" height="22.0" fill="#f5deb3" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="490.0" y="40.0" width="44.0" height="140.0" fill="#e7b98a" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="490.0" y="92.0" width="34.0" height="22.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<line x1="474.0" y1="103.0" x2="488.0" y2="103.0" stroke="#dc2626" stroke-width="2"/>
+<line x1="488.0" y1="103.0" x2="479.4" y2="108.2" stroke="#dc2626" stroke-width="2"/>
+<line x1="488.0" y1="103.0" x2="479.4" y2="97.8" stroke="#dc2626" stroke-width="2"/>
+<text x="440.0" y="214.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mortise and tenon</text>
+<rect x="630.0" y="50.0" width="66.0" height="120.0" fill="#e7b98a" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 633 74.0 q 16 4 33 0 t 27 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<path d="M 633 98.0 q 16 -4 33 0 t 27 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<path d="M 633 122.0 q 16 4 33 0 t 27 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<path d="M 633 146.0 q 16 -4 33 0 t 27 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<rect x="570.0" y="50.0" width="60.0" height="120.0" fill="#f5deb3" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<path d="M 630.0 70.0 L 662.0 62.0 L 662.0 102.0 L 630.0 94.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#f5deb3"/>
+<path d="M 630.0 126.0 L 662.0 118.0 L 662.0 158.0 L 630.0 150.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#f5deb3"/>
+<text x="634.0" y="214.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">dovetail</text>
+</svg>

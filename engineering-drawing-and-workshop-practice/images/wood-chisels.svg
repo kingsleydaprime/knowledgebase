@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300" role="img">
+<title>Wood chisels and a mallet</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="30.0" y="37.0" width="110.0" height="26.0" fill="#b45309" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="140.0" y="41.0" width="16.0" height="18.0" fill="#eab308" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<path d="M 156.0 44.0 L 180.0 37.0 L 330.0 37.0 L 330.0 63.0 L 180.0 63.0 L 156.0 56.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#cbd5e1"/>
+<line x1="312.0" y1="37.0" x2="312.0" y2="63.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="180.0" y="84.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">firmer</text>
+<path d="M 376.0 56.0 L 424.0 56.0 L 424.0 44.0 L 376.0 44.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#64748b"/>
+<rect x="30.0" y="117.0" width="110.0" height="26.0" fill="#b45309" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="140.0" y="121.0" width="16.0" height="18.0" fill="#eab308" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<path d="M 156.0 124.0 L 180.0 117.0 L 330.0 117.0 L 330.0 143.0 L 180.0 143.0 L 156.0 136.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#cbd5e1"/>
+<line x1="182.0" y1="123.0" x2="330.0" y2="123.0" stroke="#1f2933" stroke-width="1"/>
+<line x1="182.0" y1="137.0" x2="330.0" y2="137.0" stroke="#1f2933" stroke-width="1"/>
+<line x1="312.0" y1="117.0" x2="312.0" y2="143.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="180.0" y="164.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">bevel-edge</text>
+<path d="M 376.0 136.0 L 424.0 136.0 L 424.0 132.0 L 412.0 124.0 L 388.0 124.0 L 376.0 132.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#64748b"/>
+<rect x="30.0" y="197.0" width="110.0" height="26.0" fill="#b45309" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="140.0" y="201.0" width="16.0" height="18.0" fill="#eab308" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<path d="M 156.0 204.0 L 180.0 202.0 L 330.0 202.0 L 330.0 218.0 L 180.0 218.0 L 156.0 216.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#cbd5e1"/>
+<line x1="312.0" y1="202.0" x2="312.0" y2="218.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="180.0" y="244.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mortise</text>
+<path d="M 388.0 226.0 L 412.0 226.0 L 412.0 194.0 L 388.0 194.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#64748b"/>
+<text x="400.0" y="24.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">end view</text>
+<rect x="540.0" y="50.0" width="110.0" height="66.0" fill="#f5deb3" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<path d="M 543 66.5 q 28 4 55 0 t 49 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<path d="M 543 83.0 q 28 -4 55 0 t 49 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<path d="M 543 99.5 q 28 4 55 0 t 49 0" stroke="#d6a76a" stroke-width="1.4" fill="none"/>
+<rect x="586.0" y="116.0" width="18.0" height="130.0" fill="#b45309" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="595.0" y="274.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mallet</text>
+</svg>

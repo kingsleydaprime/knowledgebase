@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 380" width="700" height="380" role="img">
+<title>Marking-out tools</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="40.0" y="50.0" width="110.0" height="9.0" fill="#64748b" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<path d="M 150.0 50.0 L 196.0 54.5 L 150.0 59.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#64748b"/>
+<line x1="196.0" y1="55.0" x2="196.0" y2="100.0" stroke="#dc2626" stroke-width="1.6"/>
+<line x1="60.0" y1="100.0" x2="210.0" y2="100.0" stroke="#1f2933" stroke-width="2"/>
+<text x="120.0" y="160.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">scriber</text>
+<rect x="290.0" y="30.0" width="22.0" height="90.0" fill="#64748b" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="312.0" y="30.0" width="110.0" height="16.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="330.0" y="68.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">90°</text>
+<text x="350.0" y="160.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">try square</text>
+<path d="M 580.0 30.0 L 590.0 30.0 L 550.0 124.0 L 546.0 124.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#cbd5e1"/>
+<path d="M 580.0 30.0 L 590.0 30.0 L 626.0 124.0 L 622.0 124.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#cbd5e1"/>
+<circle cx="585.0" cy="30.0" r="9" fill="#eab308" stroke="#1f2933"/>
+<path d="M 562 82 A 60 60 0 0 1 608 82" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 548 124 A 38 12 0 0 0 624 124" stroke="#dc2626" stroke-width="1.8" fill="none" stroke-dasharray="5 4"/>
+<text x="586.0" y="160.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">dividers</text>
+<path d="M 110.0 200.0 L 120.0 200.0 L 92.0 290.0 L 86.0 300.0 L 76.0 296.0 L 84.0 286.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#cbd5e1"/>
+<path d="M 110.0 200.0 L 120.0 200.0 L 152.0 296.0 L 148.0 296.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#cbd5e1"/>
+<circle cx="115.0" cy="200.0" r="9" fill="#eab308" stroke="#1f2933"/>
+<rect x="86.0" y="296.0" width="110.0" height="26.0" fill="#fb923c" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<line x1="150.0" y1="296.0" x2="150.0" y2="322.0" stroke="#dc2626" stroke-width="2.4"/>
+<text x="120.0" y="356.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">odd-leg calipers</text>
+<rect x="336.0" y="200.0" width="24.0" height="64.0" fill="#64748b" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<path d="M 336.0 264.0 L 360.0 264.0 L 348.0 296.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#64748b"/>
+<rect x="280.0" y="296.0" width="140.0" height="26.0" fill="#fb923c" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<path d="M 340.0 296.0 L 356.0 296.0 L 348.0 304.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#ffffff"/>
+<text x="350.0" y="356.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">centre punch</text>
+<rect x="500.0" y="270.0" width="170.0" height="22.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="516.0" y="292.0" width="20.0" height="32.0" fill="#64748b" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="634.0" y="292.0" width="20.0" height="32.0" fill="#64748b" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="550.0" y="222.0" width="70.0" height="48.0" fill="#fb923c" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="585.0" y="250.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">job</text>
+<text x="586.0" y="356.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">surface plate</text>
+</svg>

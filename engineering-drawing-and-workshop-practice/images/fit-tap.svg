@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 290" width="620" height="290" role="img">
+<title>A tap and a die</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(0 14) scale(0.95)">
+<rect x="50.0" y="150.0" width="90.0" height="100.0" fill="#fb923c" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="180.0" y="150.0" width="90.0" height="100.0" fill="#fb923c" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="140.0" y="150.0" width="40.0" height="100.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 144.0 90.0 L 176.0 90.0 L 176.0 190.0 L 168.0 230.0 L 152.0 230.0 L 144.0 190.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#cbd5e1"/>
+<line x1="142.0" y1="126.0" x2="178.0" y2="130.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="142.0" y1="135.0" x2="178.0" y2="139.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="142.0" y1="144.0" x2="178.0" y2="148.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="142.0" y1="153.0" x2="178.0" y2="157.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="142.0" y1="162.0" x2="178.0" y2="166.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="142.0" y1="171.0" x2="178.0" y2="175.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="142.0" y1="180.0" x2="178.0" y2="184.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="142.0" y1="189.0" x2="178.0" y2="193.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="142.0" y1="198.0" x2="178.0" y2="202.0" stroke="#1f2933" stroke-width="1.4"/>
+<rect x="152.0" y="40.0" width="16.0" height="50.0" fill="#64748b" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="80.0" y="48.0" width="160.0" height="13.0" fill="#64748b" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<path d="M 118.7 31.0 A 44 44 0 0 1 201.3 31.0" stroke="#059669" stroke-width="2.4" fill="none"/>
+<line x1="198.5" y1="24.7" x2="201.3" y2="31.0" stroke="#059669" stroke-width="2.4"/>
+<line x1="201.3" y1="31.0" x2="193.1" y2="25.3" stroke="#059669" stroke-width="2.4"/>
+<line x1="201.3" y1="31.0" x2="202.5" y2="21.0" stroke="#059669" stroke-width="2.4"/>
+<text x="160.0" y="276.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">tap: a thread inside</text>
+<rect x="440.0" y="60.0" width="34.0" height="190.0" fill="#fb923c" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<line x1="438.0" y1="66.0" x2="476.0" y2="70.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="438.0" y1="75.0" x2="476.0" y2="79.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="438.0" y1="84.0" x2="476.0" y2="88.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="438.0" y1="93.0" x2="476.0" y2="97.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="438.0" y1="102.0" x2="476.0" y2="106.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="438.0" y1="111.0" x2="476.0" y2="115.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="438.0" y1="120.0" x2="476.0" y2="124.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="438.0" y1="129.0" x2="476.0" y2="133.0" stroke="#1f2933" stroke-width="1.4"/>
+<rect x="404.0" y="138.0" width="34.0" height="30.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="476.0" y="138.0" width="34.0" height="30.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="340.0" y="147.0" width="64.0" height="12.0" fill="#64748b" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="510.0" y="147.0" width="64.0" height="12.0" fill="#64748b" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<path d="M 391.7 97.6 A 72 72 0 0 1 522.3 97.6" stroke="#059669" stroke-width="2.4" fill="none"/>
+<line x1="516.7" y1="87.7" x2="522.3" y2="97.6" stroke="#059669" stroke-width="2.4"/>
+<line x1="522.3" y1="97.6" x2="513.5" y2="92.7" stroke="#059669" stroke-width="2.4"/>
+<line x1="522.3" y1="97.6" x2="522.5" y2="87.6" stroke="#059669" stroke-width="2.4"/>
+<text x="457.0" y="276.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">die: a thread outside</text>
+</g>
+</svg>

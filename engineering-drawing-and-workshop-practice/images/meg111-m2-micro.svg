@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 200" width="680" height="200" role="img">
+<title>Two micrometer readings</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="30.0" y="42.0" width="89.6" height="76.0" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4" fill-opacity="1"/>
+<line x1="30.0" y1="80.0" x2="119.6" y2="80.0" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="50.0" y1="80.0" x2="50.0" y2="62.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="50.0" y="58.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="60.0" y1="80.0" x2="60.0" y2="92.0" stroke="#2563eb" stroke-width="2"/>
+<line x1="70.0" y1="80.0" x2="70.0" y2="68.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="80.0" y1="80.0" x2="80.0" y2="92.0" stroke="#2563eb" stroke-width="2"/>
+<line x1="90.0" y1="80.0" x2="90.0" y2="68.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="100.0" y1="80.0" x2="100.0" y2="92.0" stroke="#2563eb" stroke-width="2"/>
+<line x1="110.0" y1="80.0" x2="110.0" y2="68.0" stroke="#1f2933" stroke-width="1.4"/>
+<path d="M 119.6 34.0 L 145.6 20.0 L 249.6 20.0 L 249.6 140.0 L 145.6 140.0 L 119.6 126.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#cbd5e1"/>
+<line x1="119.6" y1="124.0" x2="132.6" y2="124.0" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="119.6" y1="113.0" x2="141.6" y2="113.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="147.6" y="117.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">45</text>
+<line x1="119.6" y1="102.0" x2="132.6" y2="102.0" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="119.6" y1="91.0" x2="132.6" y2="91.0" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="119.6" y1="80.0" x2="132.6" y2="80.0" stroke="#dc2626" stroke-width="3"/>
+<text x="147.6" y="84.0" font-size="12" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">48</text>
+<line x1="119.6" y1="69.0" x2="132.6" y2="69.0" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="119.6" y1="58.0" x2="141.6" y2="58.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="147.6" y="62.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="119.6" y1="47.0" x2="132.6" y2="47.0" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="119.6" y1="36.0" x2="132.6" y2="36.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="130.0" y="166.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">wire: 3 + 0.48 = 3.48 mm</text>
+<rect x="370.0" y="42.0" width="37.8" height="76.0" fill="#f1f5f9" stroke="#64748b" stroke-width="1.4" fill-opacity="1"/>
+<line x1="370.0" y1="80.0" x2="407.8" y2="80.0" stroke="#1f2933" stroke-width="1.6"/>
+<line x1="390.0" y1="80.0" x2="390.0" y2="62.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="390.0" y="58.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="400.0" y1="80.0" x2="400.0" y2="92.0" stroke="#2563eb" stroke-width="2"/>
+<path d="M 407.8 34.0 L 433.8 20.0 L 537.8 20.0 L 537.8 140.0 L 433.8 140.0 L 407.8 126.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#cbd5e1"/>
+<line x1="407.8" y1="124.0" x2="429.8" y2="124.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="435.8" y="128.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">35</text>
+<line x1="407.8" y1="113.0" x2="420.8" y2="113.0" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="407.8" y1="102.0" x2="420.8" y2="102.0" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="407.8" y1="91.0" x2="420.8" y2="91.0" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="407.8" y1="80.0" x2="420.8" y2="80.0" stroke="#dc2626" stroke-width="3"/>
+<text x="435.8" y="84.0" font-size="12" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">39</text>
+<line x1="407.8" y1="69.0" x2="429.8" y2="69.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="435.8" y="73.0" font-size="12" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<line x1="407.8" y1="58.0" x2="420.8" y2="58.0" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="407.8" y1="47.0" x2="420.8" y2="47.0" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="407.8" y1="36.0" x2="420.8" y2="36.0" stroke="#1f2933" stroke-width="1.2"/>
+<text x="470.0" y="166.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">sheet: 0.5 + 0.39 = 0.89 mm</text>
+</svg>

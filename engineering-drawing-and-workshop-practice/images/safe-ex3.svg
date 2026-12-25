@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 230" width="660" height="230" role="img">
+<title>Three fires</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 46 150 q 8 -12 14 0" stroke="#b45309" stroke-width="3" fill="none"/>
+<path d="M 57 145 q 8 -12 14 0" stroke="#b45309" stroke-width="3" fill="none"/>
+<path d="M 68 140 q 8 -12 14 0" stroke="#b45309" stroke-width="3" fill="none"/>
+<path d="M 79 150 q 8 -12 14 0" stroke="#b45309" stroke-width="3" fill="none"/>
+<path d="M 90 145 q 8 -12 14 0" stroke="#b45309" stroke-width="3" fill="none"/>
+<path d="M 101 140 q 8 -12 14 0" stroke="#b45309" stroke-width="3" fill="none"/>
+<path d="M 112 150 q 8 -12 14 0" stroke="#b45309" stroke-width="3" fill="none"/>
+<path d="M 123 145 q 8 -12 14 0" stroke="#b45309" stroke-width="3" fill="none"/>
+<path d="M 134 140 q 8 -12 14 0" stroke="#b45309" stroke-width="3" fill="none"/>
+<path d="M 145 150 q 8 -12 14 0" stroke="#b45309" stroke-width="3" fill="none"/>
+<path d="M 156 145 q 8 -12 14 0" stroke="#b45309" stroke-width="3" fill="none"/>
+<path d="M 167 140 q 8 -12 14 0" stroke="#b45309" stroke-width="3" fill="none"/>
+<path d="M 112 62 C 138 96 146 116 112 132 C 78 116 88 96 112 62 Z" stroke="#dc2626" stroke-width="1.4" fill="#fb923c"/>
+<rect x="262.0" y="60.0" width="130.0" height="96.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<circle cx="290.0" cy="90.0" r="9" fill="#059669" stroke="none"/>
+<circle cx="320.0" cy="90.0" r="9" fill="#dc2626" stroke="none"/>
+<rect x="276.0" y="116.0" width="60.0" height="26.0" fill="#111827" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 366 42 C 389.4 72.6 396.6 90.6 366 105.0 C 335.4 90.6 344.4 72.6 366 42 Z" stroke="#dc2626" stroke-width="1.4" fill="#fb923c"/>
+<path d="M 480.0 124.0 L 630.0 124.0 L 616.0 158.0 L 494.0 158.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#cbd5e1"/>
+<rect x="486.0" y="124.0" width="138.0" height="9.0" fill="#fde68a" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 530 58 C 554.7 90.3 562.3 109.3 530 124.5 C 497.7 109.3 507.2 90.3 530 58 Z" stroke="#dc2626" stroke-width="1.4" fill="#fb923c"/>
+<path d="M 578 64 C 600.1 92.9 606.9 109.9 578 123.5 C 549.1 109.9 557.6 92.9 578 64 Z" stroke="#dc2626" stroke-width="1.4" fill="#fb923c"/>
+<text x="112.0" y="184.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(a) wood shavings</text>
+<text x="112.0" y="210.0" font-size="17" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">water</text>
+<text x="327.0" y="184.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(b) control panel</text>
+<text x="327.0" y="210.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">carbon dioxide</text>
+<text x="555.0" y="184.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(c) petrol</text>
+<text x="555.0" y="210.0" font-size="17" fill="#b45309" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">foam</text>
+</svg>

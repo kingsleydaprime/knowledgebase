@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 440" width="520" height="440" role="img">
+<title>Protective clothing</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 226 70 A 34 34 0 0 1 294 70 Z" stroke="#1f2933" stroke-width="1.4" fill="#eab308"/>
+<rect x="218.0" y="68.0" width="84.0" height="7.0" fill="#eab308" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<circle cx="260.0" cy="92.0" r="28" fill="#c68642" stroke="#1f2933"/>
+<rect x="236.0" y="80.0" width="48.0" height="14.0" fill="#bae6fd" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="226.0" y="78.0" width="9.0" height="24.0" fill="#dc2626" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="285.0" y="78.0" width="9.0" height="24.0" fill="#dc2626" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<path d="M 244 100 L 276 100 L 270 118 L 250 118 Z" stroke="#1f2933" stroke-width="1.2" fill="#ffffff"/>
+<path d="M 222.0 130.0 L 298.0 130.0 L 306.0 270.0 L 296.0 380.0 L 266.0 380.0 L 260.0 290.0 L 254.0 380.0 L 224.0 380.0 L 214.0 270.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#60a5fa"/>
+<path d="M 222.0 132.0 L 196.0 150.0 L 176.0 236.0 L 196.0 242.0 L 222.0 176.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#60a5fa"/>
+<path d="M 298.0 132.0 L 324.0 150.0 L 344.0 236.0 L 324.0 242.0 L 298.0 176.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#60a5fa"/>
+<circle cx="184.0" cy="250.0" r="13" fill="#eab308" stroke="#1f2933"/>
+<circle cx="336.0" cy="250.0" r="13" fill="#eab308" stroke="#1f2933"/>
+<line x1="260.0" y1="130.0" x2="260.0" y2="280.0" stroke="#1f2933" stroke-width="1.2"/>
+<path d="M 214.0 380.0 L 256.0 380.0 L 256.0 408.0 L 200.0 408.0 L 200.0 396.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#78350f"/>
+<path d="M 306.0 380.0 L 264.0 380.0 L 264.0 408.0 L 320.0 408.0 L 320.0 396.0 Z" stroke="#1f2933" stroke-width="1.6" fill="#78350f"/>
+<line x1="386.0" y1="44.0" x2="288.0" y2="58.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="288.0" cy="58.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="390.0" y="48.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="600" font-family="system-ui, sans-serif">hard hat</text>
+<line x1="386.0" y1="86.0" x2="280.0" y2="87.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="280.0" cy="87.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="390.0" y="90.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="600" font-family="system-ui, sans-serif">goggles</text>
+<line x1="134.0" y1="86.0" x2="229.0" y2="90.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="229.0" cy="90.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="130.0" y="90.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="600" font-family="system-ui, sans-serif">ear defenders</text>
+<line x1="386.0" y1="126.0" x2="272.0" y2="110.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="272.0" cy="110.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="390.0" y="130.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="600" font-family="system-ui, sans-serif">dust mask</text>
+<line x1="124.0" y1="186.0" x2="218.0" y2="200.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="218.0" cy="200.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="120.0" y="190.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="600" font-family="system-ui, sans-serif">overall</text>
+<line x1="386.0" y1="251.0" x2="344.0" y2="250.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="344.0" cy="250.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="390.0" y="255.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="600" font-family="system-ui, sans-serif">gloves</text>
+<line x1="134.0" y1="396.0" x2="206.0" y2="400.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="206.0" cy="400.0" r="2.4" fill="#6b7280" stroke="none"/>
+<text x="130.0" y="400.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="600" font-family="system-ui, sans-serif">safety boots</text>
+</svg>
