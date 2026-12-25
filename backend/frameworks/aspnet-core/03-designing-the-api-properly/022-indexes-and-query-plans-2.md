@@ -209,9 +209,9 @@ Formula first, then values, one operation per line:
 
 $$\begin{aligned}
 \text{writes per order} &= 1 + \text{indexes on orders} &&\text{the row plus one entry per index} \\
-\text{indexes on orders} &= 2 &&\text{orders_pkey and orders_status_id_idx} \\
+\text{indexes on orders} &= 2 &&\text{orders\_pkey and orders\_status\_id\_idx} \\
 \text{writes per order} &= 1 + 2 = \mathbf{3} &&\text{three writes where a bare table pays one} \\
-\text{indexes on dishes before 005} &= 2 &&\text{dishes_pkey and dishes_price_idx} \\
+\text{indexes on dishes before 005} &= 2 &&\text{dishes\_pkey and dishes\_price\_idx} \\
 \text{writes per dish before} &= 1 + 2 = 3 &&\text{the idle index charging full price} \\
 \text{writes per dish after 005} &= 1 + 1 = \mathbf{2} &&\text{the row and its primary key alone} \\
 \text{status index scans, ritual} &= \mathbf{3} &&\text{three pending pages, reset then flushed} \\

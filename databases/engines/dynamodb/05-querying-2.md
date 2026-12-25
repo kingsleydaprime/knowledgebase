@@ -55,7 +55,7 @@ The answer is $\mathbf{1}$ item, Jollof rice at $1500$, and the modelled evaluat
 
 $$\begin{aligned}
 \text{partition items} &= 4 &&\text{profile plus three orders} \\
-\text{evaluated in slice} &= 3 &&\text{the ORDER# prefix only} \\
+\text{evaluated in slice} &= 3 &&\text{the ORDER\# prefix only} \\
 \text{returned} &= 3 &&\text{no filter removes any}
 \end{aligned}$$
 

@@ -134,7 +134,7 @@ E &= \mathbf{0.5} &&\text{half an expected collision}
 
 The computed cases in one picture, asserted in the diagram script before drawing. The generator runs below then measure distinctness directly, beside these expectations.
 
-![ID collision expectations computed from the birthday formula: a 4 digit space reaches half an expected collision at 100 ids and 50 expected collisions at 1000 ids, a 12 digit space reaches half an expected collision at one million ids and 4.5 at three million, and a 128 bit space stays near zero even at a trillion ids](images/java-id-collision-curves.svg)
+![ID collision expectations computed from the birthday formula: a 4 digit space reaches half an expected collision at 100 ids and 50 expected collisions at 1000 ids, a 12 digit space reaches half an expected collision at one million ids and 4.5 at three million, and a 128 bit space stays near zero even at a trillion ids](../images/java-id-collision-curves.svg)
 
 ## The birthday bound: the narrow suffix and the wide space
 <!-- bite: 0f61132e-72ee-415e-830d-b7aae0493777 -->

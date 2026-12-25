@@ -52,6 +52,11 @@ configuration:
         highlight: rgba(96, 165, 250, 0.12)
         textHighlight: "#facc1555"
 plugins:
+  # Ours: pictures linked with ../ and maths blocks that open with text on the $$ line.
+  - source: ../quartz-plugins/lesson-markdown
+    enabled: true
+    options: {}
+    order: 5
   - source: "@quartz-community/created-modified-date"
     enabled: false
     options:

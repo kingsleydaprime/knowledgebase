@@ -1,0 +1,22 @@
+{
+  "name": "quartz-plugin-lesson-markdown",
+  "version": "0.1.0",
+  "description": "Makes pictures linked with ../ and maths blocks opened with $$ and text on one line work on the Quartz site",
+  "type": "module",
+  "license": "MIT",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js"
+  },
+  "files": [
+    "index.js",
+    "fixes.js"
+  ],
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "quartz",
+    "quartz-plugin"
+  ]
+}
