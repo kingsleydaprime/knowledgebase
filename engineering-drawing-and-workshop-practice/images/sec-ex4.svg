@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 468 171" width="468" height="171" role="img">
+<title>The plate in section</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-46.0 -16.0)">
+<clipPath id="h0"><path d="M 60.0 40.0 L 126.0 40.0 L 126.0 128.0 L 60.0 128.0 Z"/></clipPath><path d="M 60.0 40.0 L 126.0 40.0 L 126.0 128.0 L 60.0 128.0 Z" fill="#e5e7eb"/>
+<path d="M -28.0 128.0 L 60.0 40.0 M -15.3 128.0 L 72.7 40.0 M -2.5 128.0 L 85.5 40.0 M 10.2 128.0 L 98.2 40.0 M 22.9 128.0 L 110.9 40.0 M 35.6 128.0 L 123.6 40.0 M 48.4 128.0 L 136.4 40.0 M 61.1 128.0 L 149.1 40.0 M 73.8 128.0 L 161.8 40.0 M 86.6 128.0 L 174.6 40.0 M 99.3 128.0 L 187.3 40.0 M 112.0 128.0 L 200.0 40.0 M 124.7 128.0 L 212.7 40.0 M 137.5 128.0 L 225.5 40.0 M 150.2 128.0 L 238.2 40.0 M 162.9 128.0 L 250.9 40.0 M 175.6 128.0 L 263.6 40.0 M 188.4 128.0 L 276.4 40.0 M 201.1 128.0 L 289.1 40.0 M 213.8 128.0 L 301.8 40.0" stroke="#6b7280" stroke-width="1.1" clip-path="url(#h0)"/>
+<path d="M 60.0 40.0 L 126.0 40.0 L 126.0 128.0 L 60.0 128.0 Z" fill="none" stroke="#1f2933" stroke-width="2.4"/>
+<clipPath id="h3"><path d="M 214.0 40.0 L 302.0 40.0 L 302.0 128.0 L 214.0 128.0 Z"/></clipPath><path d="M 214.0 40.0 L 302.0 40.0 L 302.0 128.0 L 214.0 128.0 Z" fill="#e5e7eb"/>
+<path d="M 126.0 128.0 L 214.0 40.0 M 138.7 128.0 L 226.7 40.0 M 151.5 128.0 L 239.5 40.0 M 164.2 128.0 L 252.2 40.0 M 176.9 128.0 L 264.9 40.0 M 189.6 128.0 L 277.6 40.0 M 202.4 128.0 L 290.4 40.0 M 215.1 128.0 L 303.1 40.0 M 227.8 128.0 L 315.8 40.0 M 240.6 128.0 L 328.6 40.0 M 253.3 128.0 L 341.3 40.0 M 266.0 128.0 L 354.0 40.0 M 278.7 128.0 L 366.7 40.0 M 291.5 128.0 L 379.5 40.0 M 304.2 128.0 L 392.2 40.0 M 316.9 128.0 L 404.9 40.0 M 329.6 128.0 L 417.6 40.0 M 342.4 128.0 L 430.4 40.0 M 355.1 128.0 L 443.1 40.0 M 367.8 128.0 L 455.8 40.0 M 380.6 128.0 L 468.6 40.0" stroke="#6b7280" stroke-width="1.1" clip-path="url(#h3)"/>
+<path d="M 214.0 40.0 L 302.0 40.0 L 302.0 128.0 L 214.0 128.0 Z" fill="none" stroke="#1f2933" stroke-width="2.4"/>
+<clipPath id="h6"><path d="M 434.0 40.0 L 500.0 40.0 L 500.0 128.0 L 434.0 128.0 Z"/></clipPath><path d="M 434.0 40.0 L 500.0 40.0 L 500.0 128.0 L 434.0 128.0 Z" fill="#e5e7eb"/>
+<path d="M 346.0 128.0 L 434.0 40.0 M 358.7 128.0 L 446.7 40.0 M 371.5 128.0 L 459.5 40.0 M 384.2 128.0 L 472.2 40.0 M 396.9 128.0 L 484.9 40.0 M 409.6 128.0 L 497.6 40.0 M 422.4 128.0 L 510.4 40.0 M 435.1 128.0 L 523.1 40.0 M 447.8 128.0 L 535.8 40.0 M 460.6 128.0 L 548.6 40.0 M 473.3 128.0 L 561.3 40.0 M 486.0 128.0 L 574.0 40.0 M 498.7 128.0 L 586.7 40.0 M 511.5 128.0 L 599.5 40.0 M 524.2 128.0 L 612.2 40.0 M 536.9 128.0 L 624.9 40.0 M 549.6 128.0 L 637.6 40.0 M 562.4 128.0 L 650.4 40.0 M 575.1 128.0 L 663.1 40.0 M 587.8 128.0 L 675.8 40.0" stroke="#6b7280" stroke-width="1.1" clip-path="url(#h6)"/>
+<path d="M 434.0 40.0 L 500.0 40.0 L 500.0 128.0 L 434.0 128.0 Z" fill="none" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="126.0" y1="40.0" x2="214.0" y2="40.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="126.0" y1="128.0" x2="214.0" y2="128.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="170.0" y1="30.0" x2="170.0" y2="138.0" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="14 4 3 4"/>
+<line x1="302.0" y1="40.0" x2="434.0" y2="40.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="302.0" y1="128.0" x2="434.0" y2="128.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="368.0" y1="30.0" x2="368.0" y2="138.0" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="14 4 3 4"/>
+<line x1="60.0" y1="150.0" x2="126.0" y2="150.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="60.0" y1="145.0" x2="60.0" y2="155.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="126.0" y1="145.0" x2="126.0" y2="155.0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="93.0" y="169.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">15</text>
+<line x1="126.0" y1="150.0" x2="214.0" y2="150.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="126.0" y1="145.0" x2="126.0" y2="155.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="214.0" y1="145.0" x2="214.0" y2="155.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="170.0" y="169.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">20</text>
+<line x1="214.0" y1="150.0" x2="302.0" y2="150.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="214.0" y1="145.0" x2="214.0" y2="155.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="302.0" y1="145.0" x2="302.0" y2="155.0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="258.0" y="169.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">20</text>
+<line x1="302.0" y1="150.0" x2="434.0" y2="150.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="302.0" y1="145.0" x2="302.0" y2="155.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="434.0" y1="145.0" x2="434.0" y2="155.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="368.0" y="169.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">30</text>
+<line x1="434.0" y1="150.0" x2="500.0" y2="150.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="434.0" y1="145.0" x2="434.0" y2="155.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="500.0" y1="145.0" x2="500.0" y2="155.0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="467.0" y="169.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">15</text>
+</g>
+</svg>

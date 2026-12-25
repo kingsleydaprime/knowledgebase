@@ -4,7 +4,7 @@
 
 **This subject is about what engineering materials are made of, how they behave, how to choose the right one, and what making, using and throwing them away does to the environment.**
 
-Every lesson here is planned but not written yet, so each one shows as Coming soon.
+Lesson 08 is ready. The rest are planned but not written yet, so each one shows as Coming soon.
 
 ## Where to start
 

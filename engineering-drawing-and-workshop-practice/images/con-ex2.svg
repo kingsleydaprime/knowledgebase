@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 470 313" width="470" height="313" role="img">
+<title>An oval table</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-60.0 8.0)">
+<path d="M 446.0 130.0 L 445.3 119.2 L 443.2 108.5 L 439.7 97.9 L 434.8 87.6 L 428.6 77.6 L 421.1 68.0 L 412.4 58.9 L 402.5 50.3 L 391.5 42.3 L 379.6 35.0 L 366.7 28.4 L 353.0 22.6 L 338.6 17.6 L 323.6 13.5 L 308.1 10.2 L 292.3 7.9 L 276.2 6.5 L 260.0 6.0 L 243.8 6.5 L 227.7 7.9 L 211.9 10.2 L 196.4 13.5 L 181.4 17.6 L 167.0 22.6 L 153.3 28.4 L 140.4 35.0 L 128.5 42.3 L 117.5 50.3 L 107.6 58.9 L 98.9 68.0 L 91.4 77.6 L 85.2 87.6 L 80.3 97.9 L 76.8 108.5 L 74.7 119.2 L 74.0 130.0 L 74.7 140.8 L 76.8 151.5 L 80.3 162.1 L 85.2 172.4 L 91.4 182.4 L 98.9 192.0 L 107.6 201.1 L 117.5 209.7 L 128.5 217.7 L 140.4 225.0 L 153.3 231.6 L 167.0 237.4 L 181.4 242.4 L 196.4 246.5 L 211.9 249.8 L 227.7 252.1 L 243.8 253.5 L 260.0 254.0 L 276.2 253.5 L 292.3 252.1 L 308.1 249.8 L 323.6 246.5 L 338.6 242.4 L 353.0 237.4 L 366.7 231.6 L 379.6 225.0 L 391.5 217.7 L 402.5 209.7 L 412.4 201.1 L 421.1 192.0 L 428.6 182.4 L 434.8 172.4 L 439.7 162.1 L 443.2 151.5 L 445.3 140.8 L 446.0 130.0" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<circle cx="121.4" cy="130.0" r="5" fill="#dc2626" stroke="none"/>
+<circle cx="398.6" cy="130.0" r="5" fill="#dc2626" stroke="none"/>
+<line x1="121.4" y1="148.0" x2="260.0" y2="148.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="121.4" y1="143.0" x2="121.4" y2="153.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="260.0" y1="143.0" x2="260.0" y2="153.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="190.7" y="166.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">44.7</text>
+<line x1="260.0" y1="148.0" x2="398.6" y2="148.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="260.0" y1="143.0" x2="260.0" y2="153.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="398.6" y1="143.0" x2="398.6" y2="153.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="329.3" y="166.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">44.7</text>
+<line x1="260.0" y1="6.0" x2="260.0" y2="254.0" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="6 4"/>
+<line x1="74.0" y1="270.0" x2="446.0" y2="270.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="74.0" y1="265.0" x2="74.0" y2="275.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="446.0" y1="265.0" x2="446.0" y2="275.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="260.0" y="287.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">120 cm</text>
+<line x1="466.0" y1="6.0" x2="466.0" y2="254.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="471.0" y1="6.0" x2="461.0" y2="6.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="471.0" y1="254.0" x2="461.0" y2="254.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="476.0" y="135.0" font-size="13.5" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">80 cm</text>
+</g>
+</svg>

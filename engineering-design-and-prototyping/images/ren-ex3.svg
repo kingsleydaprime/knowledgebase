@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 441 336" width="441" height="336" role="img">
+<title>A print of 10 by 7.5 inches</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(7.1 -6.0)">
+<rect x="60.0" y="20.0" width="360.0" height="270.0" fill="#bae6fd" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 60.0 290.0 L 60.0 210.0 L 160.0 130.0 L 230.0 200.0 L 310.0 110.0 L 420.0 220.0 L 420.0 290.0 Z" fill="#86efac" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<circle cx="360.0" cy="70.0" r="12.0" fill="#fde047" stroke="#d97706"/>
+<line x1="377.0" y1="70.0" x2="385.0" y2="70.0" stroke="#d97706" stroke-width="2"/>
+<line x1="372.0" y1="82.0" x2="377.7" y2="87.7" stroke="#d97706" stroke-width="2"/>
+<line x1="360.0" y1="87.0" x2="360.0" y2="95.0" stroke="#d97706" stroke-width="2"/>
+<line x1="348.0" y1="82.0" x2="342.3" y2="87.7" stroke="#d97706" stroke-width="2"/>
+<line x1="343.0" y1="70.0" x2="335.0" y2="70.0" stroke="#d97706" stroke-width="2"/>
+<line x1="348.0" y1="58.0" x2="342.3" y2="52.3" stroke="#d97706" stroke-width="2"/>
+<line x1="360.0" y1="53.0" x2="360.0" y2="45.0" stroke="#d97706" stroke-width="2"/>
+<line x1="372.0" y1="58.0" x2="377.7" y2="52.3" stroke="#d97706" stroke-width="2"/>
+<line x1="60.0" y1="306.0" x2="420.0" y2="306.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="60.0" y1="301.0" x2="60.0" y2="311.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="420.0" y1="301.0" x2="420.0" y2="311.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="240.0" y="324.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3000 pixels (10 inches)</text>
+<line x1="44.0" y1="20.0" x2="44.0" y2="290.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="49.0" y1="20.0" x2="39.0" y2="20.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="49.0" y1="290.0" x2="39.0" y2="290.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="38.0" y="160.0" font-size="13.5" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">2250</text>
+</g>
+</svg>

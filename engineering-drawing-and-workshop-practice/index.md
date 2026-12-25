@@ -12,11 +12,12 @@ The rest of drawing, CAD and manufacturing is in [[engineering-design-and-protot
 
 ### Part 1: drawing
 
-- [[engineering-drawing-and-workshop-practice/01-freehand-and-guided-sketching|01 — Freehand and Guided Sketching]]: sketching an object quickly and clearly. *Coming soon.*
-- [[engineering-drawing-and-workshop-practice/02-isometric-projection|02 — Isometric Projection]]: drawing an object in three dimensions on flat paper. *Coming soon.*
-- [[engineering-drawing-and-workshop-practice/03-sectional-views|03 — Sectional Views]]: cutting an object open on paper to show its inside. *Coming soon.*
-- [[engineering-drawing-and-workshop-practice/04-conic-sections-in-drawing|04 — Conic Sections in Drawing]]: constructing the ellipse, parabola and hyperbola. *Coming soon.*
-- [[engineering-drawing-and-workshop-practice/05-development-of-surfaces|05 — Development of Surfaces]]: unfolding a 3D shape into a flat pattern. *Coming soon.*
+- [[engineering-drawing-and-workshop-practice/01-freehand-and-guided-sketching|01 — Freehand and Guided Sketching]]: sketching an object quickly and clearly, flat and so that it looks solid.
+- [[engineering-drawing-and-workshop-practice/16-orthographic-projection|16 — Orthographic Projection]]: front, top and side views, in first and third angle. Read it straight after 01.
+- [[engineering-drawing-and-workshop-practice/02-isometric-projection|02 — Isometric Projection]]: drawing an object in three dimensions on flat paper.
+- [[engineering-drawing-and-workshop-practice/03-sectional-views|03 — Sectional Views]]: cutting an object open on paper to show its inside.
+- [[engineering-drawing-and-workshop-practice/04-conic-sections-in-drawing|04 — Conic Sections in Drawing]]: constructing the ellipse, parabola and hyperbola.
+- [[engineering-drawing-and-workshop-practice/05-development-of-surfaces|05 — Development of Surfaces]]: unfolding a 3D shape into a flat pattern.
 - [[engineering-drawing-and-workshop-practice/06-sheet-metal-and-surface-modelling|06 — Sheet Metal and Surface Modelling]]: cutting, bending and joining thin metal, and drawing surfaces in CAD.
 
 ### Part 2: the workshop
@@ -37,4 +38,4 @@ The rest of drawing, CAD and manufacturing is in [[engineering-design-and-protot
 
 ## About this subject
 
-Planned on 2026-12-17 to cover topics from GET 102, LAG-GET 101 and LAG-GET 102 that nothing in the vault taught yet. Written so far: 06 to 15 (2026-12-25), for MEG 111 and MEG 121. The rest are stubs.
+Planned on 2026-12-17 to cover topics from GET 102, LAG-GET 101 and LAG-GET 102 that nothing in the vault taught yet. Written so far: everything except the introduction (2026-12-25). 16 was added because nothing taught first and third angle projection.

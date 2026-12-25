@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 692 234" width="692" height="234" role="img">
+<title>A slanted pipe</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-36.0 -23.5)">
+<path d="M 50.0 210.0 L 170.0 210.0 L 170.0 180.0 L 50.0 60.0 Z" fill="#dbeafe" stroke="#1f2933" stroke-width="2.4" fill-opacity="1"/>
+<line x1="50.0" y1="210.0" x2="50.0" y2="60.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="58.0" y1="210.0" x2="58.0" y2="68.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="80.0" y1="210.0" x2="80.0" y2="90.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="110.0" y1="210.0" x2="110.0" y2="120.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="140.0" y1="210.0" x2="140.0" y2="150.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="162.0" y1="210.0" x2="162.0" y2="172.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="170.0" y1="210.0" x2="170.0" y2="180.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="200.0" y1="150.0" x2="240.0" y2="150.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 229.9 154.3 L 240.0 150.0 L 229.9 145.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<path d="M 280.0 210.0 L 280.0 175.5 L 287.2 175.1 L 294.5 174.0 L 301.7 172.1 L 308.9 169.5 L 316.1 166.3 L 323.4 162.3 L 330.6 157.8 L 337.8 152.7 L 345.0 147.1 L 352.3 141.0 L 359.5 134.6 L 366.7 127.8 L 373.9 120.8 L 381.2 113.7 L 388.4 106.5 L 395.6 99.3 L 402.8 92.2 L 410.1 85.2 L 417.3 78.4 L 424.5 72.0 L 431.7 65.9 L 439.0 60.3 L 446.2 55.2 L 453.4 50.7 L 460.6 46.7 L 467.9 43.5 L 475.1 40.9 L 482.3 39.0 L 489.5 37.9 L 496.8 37.5 L 504.0 37.9 L 511.2 39.0 L 518.4 40.9 L 525.7 43.5 L 532.9 46.7 L 540.1 50.7 L 547.3 55.2 L 554.6 60.3 L 561.8 65.9 L 569.0 72.0 L 576.3 78.4 L 583.5 85.2 L 590.7 92.2 L 597.9 99.3 L 605.2 106.5 L 612.4 113.7 L 619.6 120.8 L 626.8 127.8 L 634.1 134.6 L 641.3 141.0 L 648.5 147.1 L 655.7 152.7 L 663.0 157.8 L 670.2 162.3 L 677.4 166.3 L 684.6 169.5 L 691.9 172.1 L 699.1 174.0 L 706.3 175.1 L 713.5 175.5 L 713.5 210.0 Z" fill="#dbeafe" stroke="#1f2933" stroke-width="2.4" fill-opacity="1"/>
+<line x1="280.0" y1="210.0" x2="280.0" y2="175.5" stroke="#1f2933" stroke-width="1.2"/>
+<line x1="316.1" y1="210.0" x2="316.1" y2="166.3" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="352.3" y1="210.0" x2="352.3" y2="141.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="388.4" y1="210.0" x2="388.4" y2="106.5" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="424.5" y1="210.0" x2="424.5" y2="72.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="460.6" y1="210.0" x2="460.6" y2="46.7" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="496.8" y1="210.0" x2="496.8" y2="37.5" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="532.9" y1="210.0" x2="532.9" y2="46.7" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="569.0" y1="210.0" x2="569.0" y2="72.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="605.2" y1="210.0" x2="605.2" y2="106.5" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="641.3" y1="210.0" x2="641.3" y2="141.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="677.4" y1="210.0" x2="677.4" y2="166.3" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="713.5" y1="210.0" x2="713.5" y2="175.5" stroke="#1f2933" stroke-width="1.2"/>
+<text x="110.0" y="240.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">front view</text>
+<text x="490.0" y="240.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the pattern</text>
+</g>
+</svg>

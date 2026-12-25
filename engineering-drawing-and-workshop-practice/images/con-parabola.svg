@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 495 271" width="495" height="271" role="img">
+<title>The rectangle method</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-12.3 -3.6)">
+<rect x="44.0" y="36.0" width="432.0" height="216.0" fill="none" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<line x1="206.0" y1="36.0" x2="206.0" y2="252.0" stroke="#94a3b8" stroke-width="1"/>
+<line x1="260.0" y1="36.0" x2="44.0" y2="90.0" stroke="#fdba74" stroke-width="1.2"/>
+<circle cx="206.0" cy="49.5" r="4.5" fill="#dc2626" stroke="none"/>
+<text x="206.0" y="28.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<text x="30.0" y="95.0" font-size="13" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<line x1="152.0" y1="36.0" x2="152.0" y2="252.0" stroke="#94a3b8" stroke-width="1"/>
+<line x1="260.0" y1="36.0" x2="44.0" y2="144.0" stroke="#fdba74" stroke-width="1.2"/>
+<circle cx="152.0" cy="90.0" r="4.5" fill="#dc2626" stroke="none"/>
+<text x="152.0" y="28.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<text x="30.0" y="149.0" font-size="13" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<line x1="98.0" y1="36.0" x2="98.0" y2="252.0" stroke="#94a3b8" stroke-width="1"/>
+<line x1="260.0" y1="36.0" x2="44.0" y2="198.0" stroke="#fdba74" stroke-width="1.2"/>
+<circle cx="98.0" cy="157.5" r="4.5" fill="#dc2626" stroke="none"/>
+<text x="98.0" y="28.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<text x="30.0" y="203.0" font-size="13" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<line x1="44.0" y1="36.0" x2="44.0" y2="252.0" stroke="#94a3b8" stroke-width="1"/>
+<line x1="260.0" y1="36.0" x2="44.0" y2="252.0" stroke="#fdba74" stroke-width="1.2"/>
+<circle cx="44.0" cy="252.0" r="4.5" fill="#dc2626" stroke="none"/>
+<text x="44.0" y="28.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<text x="30.0" y="257.0" font-size="13" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<line x1="314.0" y1="36.0" x2="314.0" y2="252.0" stroke="#94a3b8" stroke-width="1"/>
+<line x1="260.0" y1="36.0" x2="476.0" y2="90.0" stroke="#fdba74" stroke-width="1.2"/>
+<circle cx="314.0" cy="49.5" r="4.5" fill="#dc2626" stroke="none"/>
+<text x="314.0" y="28.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<text x="490.0" y="95.0" font-size="13" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<line x1="368.0" y1="36.0" x2="368.0" y2="252.0" stroke="#94a3b8" stroke-width="1"/>
+<line x1="260.0" y1="36.0" x2="476.0" y2="144.0" stroke="#fdba74" stroke-width="1.2"/>
+<circle cx="368.0" cy="90.0" r="4.5" fill="#dc2626" stroke="none"/>
+<text x="368.0" y="28.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<text x="490.0" y="149.0" font-size="13" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<line x1="422.0" y1="36.0" x2="422.0" y2="252.0" stroke="#94a3b8" stroke-width="1"/>
+<line x1="260.0" y1="36.0" x2="476.0" y2="198.0" stroke="#fdba74" stroke-width="1.2"/>
+<circle cx="422.0" cy="157.5" r="4.5" fill="#dc2626" stroke="none"/>
+<text x="422.0" y="28.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<text x="490.0" y="203.0" font-size="13" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<line x1="476.0" y1="36.0" x2="476.0" y2="252.0" stroke="#94a3b8" stroke-width="1"/>
+<line x1="260.0" y1="36.0" x2="476.0" y2="252.0" stroke="#fdba74" stroke-width="1.2"/>
+<circle cx="476.0" cy="252.0" r="4.5" fill="#dc2626" stroke="none"/>
+<text x="476.0" y="28.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<text x="490.0" y="257.0" font-size="13" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<path d="M 44.0 252.0 L 51.2 237.8 L 58.4 224.2 L 65.6 211.0 L 72.8 198.2 L 80.0 186.0 L 87.2 174.2 L 94.4 163.0 L 101.6 152.2 L 108.8 141.8 L 116.0 132.0 L 123.2 122.6 L 130.4 113.8 L 137.6 105.4 L 144.8 97.4 L 152.0 90.0 L 159.2 83.0 L 166.4 76.6 L 173.6 70.6 L 180.8 65.0 L 188.0 60.0 L 195.2 55.4 L 202.4 51.4 L 209.6 47.8 L 216.8 44.6 L 224.0 42.0 L 231.2 39.8 L 238.4 38.2 L 245.6 37.0 L 252.8 36.2 L 260.0 36.0 L 267.2 36.2 L 274.4 37.0 L 281.6 38.2 L 288.8 39.8 L 296.0 42.0 L 303.2 44.6 L 310.4 47.8 L 317.6 51.4 L 324.8 55.4 L 332.0 60.0 L 339.2 65.0 L 346.4 70.6 L 353.6 76.6 L 360.8 83.0 L 368.0 90.0 L 375.2 97.4 L 382.4 105.4 L 389.6 113.8 L 396.8 122.6 L 404.0 132.0 L 411.2 141.8 L 418.4 152.2 L 425.6 163.0 L 432.8 174.2 L 440.0 186.0 L 447.2 198.2 L 454.4 211.0 L 461.6 224.2 L 468.8 237.8 L 476.0 252.0" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+</g>
+</svg>

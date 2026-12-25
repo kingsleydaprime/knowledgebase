@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 408 290" width="408" height="290" role="img">
+<title>An offset section</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-16.0 -10.0)">
+<rect x="80.0" y="24.0" width="280.0" height="130.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2.4" fill-opacity="1"/>
+<circle cx="150.0" cy="116.0" r="28.0" fill="#ffffff" stroke="#1f2933" stroke-width="2"/>
+<circle cx="276.0" cy="68.0" r="42.0" fill="#ffffff" stroke="#1f2933" stroke-width="2"/>
+<line x1="50.0" y1="116.0" x2="208.8" y2="116.0" stroke="#1f2933" stroke-width="1.6" stroke-dasharray="14 4 3 4"/>
+<line x1="208.8" y1="116.0" x2="208.8" y2="68.0" stroke="#1f2933" stroke-width="1.6" stroke-dasharray="14 4 3 4"/>
+<line x1="208.8" y1="68.0" x2="390.0" y2="68.0" stroke="#1f2933" stroke-width="1.6" stroke-dasharray="14 4 3 4"/>
+<line x1="50.0" y1="116.0" x2="66.0" y2="116.0" stroke="#1f2933" stroke-width="4"/>
+<line x1="50.0" y1="116.0" x2="50.0" y2="90.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="50.0" y1="90.0" x2="55.2" y2="98.6" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="50.0" y1="90.0" x2="44.8" y2="98.6" stroke="#1f2933" stroke-width="2.4"/>
+<text x="36.0" y="96.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">B</text>
+<line x1="390.0" y1="68.0" x2="374.0" y2="68.0" stroke="#1f2933" stroke-width="4"/>
+<line x1="390.0" y1="68.0" x2="390.0" y2="42.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="390.0" y1="42.0" x2="395.2" y2="50.6" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="390.0" y1="42.0" x2="384.8" y2="50.6" stroke="#1f2933" stroke-width="2.4"/>
+<text x="404.0" y="48.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">B</text>
+<clipPath id="h16"><path d="M 80.0 196.0 L 122.0 196.0 L 122.0 252.0 L 80.0 252.0 Z"/></clipPath><path d="M 80.0 196.0 L 122.0 196.0 L 122.0 252.0 L 80.0 252.0 Z" fill="#e5e7eb"/>
+<path d="M 24.0 252.0 L 80.0 196.0 M 36.7 252.0 L 92.7 196.0 M 49.5 252.0 L 105.5 196.0 M 62.2 252.0 L 118.2 196.0 M 74.9 252.0 L 130.9 196.0 M 87.6 252.0 L 143.6 196.0 M 100.4 252.0 L 156.4 196.0 M 113.1 252.0 L 169.1 196.0 M 125.8 252.0 L 181.8 196.0 M 138.6 252.0 L 194.6 196.0 M 151.3 252.0 L 207.3 196.0 M 164.0 252.0 L 220.0 196.0 M 176.7 252.0 L 232.7 196.0" stroke="#6b7280" stroke-width="1.1" clip-path="url(#h16)"/>
+<path d="M 80.0 196.0 L 122.0 196.0 L 122.0 252.0 L 80.0 252.0 Z" fill="none" stroke="#1f2933" stroke-width="2.4"/>
+<clipPath id="h19"><path d="M 178.0 196.0 L 234.0 196.0 L 234.0 252.0 L 178.0 252.0 Z"/></clipPath><path d="M 178.0 196.0 L 234.0 196.0 L 234.0 252.0 L 178.0 252.0 Z" fill="#e5e7eb"/>
+<path d="M 122.0 252.0 L 178.0 196.0 M 134.7 252.0 L 190.7 196.0 M 147.5 252.0 L 203.5 196.0 M 160.2 252.0 L 216.2 196.0 M 172.9 252.0 L 228.9 196.0 M 185.6 252.0 L 241.6 196.0 M 198.4 252.0 L 254.4 196.0 M 211.1 252.0 L 267.1 196.0 M 223.8 252.0 L 279.8 196.0 M 236.6 252.0 L 292.6 196.0 M 249.3 252.0 L 305.3 196.0 M 262.0 252.0 L 318.0 196.0 M 274.7 252.0 L 330.7 196.0 M 287.5 252.0 L 343.5 196.0" stroke="#6b7280" stroke-width="1.1" clip-path="url(#h19)"/>
+<path d="M 178.0 196.0 L 234.0 196.0 L 234.0 252.0 L 178.0 252.0 Z" fill="none" stroke="#1f2933" stroke-width="2.4"/>
+<clipPath id="h22"><path d="M 318.0 196.0 L 360.0 196.0 L 360.0 252.0 L 318.0 252.0 Z"/></clipPath><path d="M 318.0 196.0 L 360.0 196.0 L 360.0 252.0 L 318.0 252.0 Z" fill="#e5e7eb"/>
+<path d="M 262.0 252.0 L 318.0 196.0 M 274.7 252.0 L 330.7 196.0 M 287.5 252.0 L 343.5 196.0 M 300.2 252.0 L 356.2 196.0 M 312.9 252.0 L 368.9 196.0 M 325.6 252.0 L 381.6 196.0 M 338.4 252.0 L 394.4 196.0 M 351.1 252.0 L 407.1 196.0 M 363.8 252.0 L 419.8 196.0 M 376.6 252.0 L 432.6 196.0 M 389.3 252.0 L 445.3 196.0 M 402.0 252.0 L 458.0 196.0 M 414.7 252.0 L 470.7 196.0" stroke="#6b7280" stroke-width="1.1" clip-path="url(#h22)"/>
+<path d="M 318.0 196.0 L 360.0 196.0 L 360.0 252.0 L 318.0 252.0 Z" fill="none" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="122.0" y1="196.0" x2="178.0" y2="196.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="122.0" y1="252.0" x2="178.0" y2="252.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="150.0" y1="186.0" x2="150.0" y2="262.0" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="14 4 3 4"/>
+<line x1="234.0" y1="196.0" x2="318.0" y2="196.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="234.0" y1="252.0" x2="318.0" y2="252.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="276.0" y1="186.0" x2="276.0" y2="262.0" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="14 4 3 4"/>
+<text x="220.0" y="282.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">SECTION B–B</text>
+</g>
+</svg>

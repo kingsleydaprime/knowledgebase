@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 608 318" width="608" height="318" role="img">
+<title>The iceberg of cost</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(4.0 -16.0)">
+<rect x="10.0" y="110.0" width="580.0" height="210.0" fill="#bae6fd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 230.0 110.0 L 260.0 60.0 L 300.0 30.0 L 350.0 66.0 L 380.0 110.0 Z" fill="#ffffff" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 230.0 110.0 L 380.0 110.0 L 470.0 170.0 L 440.0 260.0 L 310.0 306.0 L 170.0 262.0 L 130.0 170.0 Z" fill="#e0f2fe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="10.0" y1="110.0" x2="590.0" y2="110.0" stroke="#2563eb" stroke-width="2.4"/>
+<text x="306.0" y="92.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">price</text>
+<text x="300.0" y="150.0" font-size="15" fill="#1e3a8a" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">repairs</text>
+<text x="300.0" y="180.0" font-size="15" fill="#1e3a8a" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">painting</text>
+<text x="300.0" y="210.0" font-size="15" fill="#1e3a8a" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">stoppages</text>
+<text x="300.0" y="240.0" font-size="15" fill="#1e3a8a" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">fuel and power</text>
+<text x="300.0" y="270.0" font-size="15" fill="#1e3a8a" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">disposal</text>
+</g>
+</svg>

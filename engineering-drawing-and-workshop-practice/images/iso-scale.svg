@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 497 148" width="497" height="148" role="img">
+<title>The isometric scale</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-26.0 -16.0)">
+<rect x="40.0" y="30.0" width="400.0" height="34.0" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="240.0" y="53.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">100 mm, flat on the paper</text>
+<rect x="40.0" y="96.0" width="326.4" height="34.0" fill="#fed7aa" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="203.0" y="119.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">81.6 mm, leaning away</text>
+<line x1="366.4" y1="90.0" x2="366.4" y2="150.0" stroke="#dc2626" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="480.0" y="118.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">× 0.816</text>
+</g>
+</svg>

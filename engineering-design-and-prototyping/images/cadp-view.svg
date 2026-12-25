@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 588 368" width="588" height="368" role="img">
+<title>Three viewports on a sheet</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(4.0 4.0)">
+<rect x="10.0" y="10.0" width="560.0" height="340.0" fill="#ffffff" stroke="#1f2933" stroke-width="2.4" fill-opacity="1"/>
+<rect x="30.0" y="30.0" width="320.0" height="200.0" fill="#f8fafc" stroke="#2563eb" stroke-width="1.6" fill-opacity="1"/>
+<text x="190.0" y="222.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">gate  1:20</text>
+<rect x="370.0" y="30.0" width="180.0" height="200.0" fill="#f8fafc" stroke="#2563eb" stroke-width="1.6" fill-opacity="1"/>
+<text x="460.0" y="222.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">section  1:10</text>
+<rect x="30.0" y="250.0" width="200.0" height="84.0" fill="#f8fafc" stroke="#2563eb" stroke-width="1.6" fill-opacity="1"/>
+<text x="130.0" y="326.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">hinge  1:2</text>
+<rect x="64.0" y="50.0" width="252.0" height="140.0" fill="none" stroke="#1f2933" stroke-width="2.4" fill-opacity="1"/>
+<line x1="190.0" y1="50.0" x2="190.0" y2="190.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="82.0" y1="50.0" x2="82.0" y2="190.0" stroke="#1f2933" stroke-width="1"/>
+<line x1="100.0" y1="50.0" x2="100.0" y2="190.0" stroke="#1f2933" stroke-width="1"/>
+<line x1="118.0" y1="50.0" x2="118.0" y2="190.0" stroke="#1f2933" stroke-width="1"/>
+<line x1="136.0" y1="50.0" x2="136.0" y2="190.0" stroke="#1f2933" stroke-width="1"/>
+<line x1="154.0" y1="50.0" x2="154.0" y2="190.0" stroke="#1f2933" stroke-width="1"/>
+<line x1="172.0" y1="50.0" x2="172.0" y2="190.0" stroke="#1f2933" stroke-width="1"/>
+<line x1="190.0" y1="50.0" x2="190.0" y2="190.0" stroke="#1f2933" stroke-width="1"/>
+<line x1="208.0" y1="50.0" x2="208.0" y2="190.0" stroke="#1f2933" stroke-width="1"/>
+<line x1="226.0" y1="50.0" x2="226.0" y2="190.0" stroke="#1f2933" stroke-width="1"/>
+<line x1="244.0" y1="50.0" x2="244.0" y2="190.0" stroke="#1f2933" stroke-width="1"/>
+<line x1="262.0" y1="50.0" x2="262.0" y2="190.0" stroke="#1f2933" stroke-width="1"/>
+<line x1="280.0" y1="50.0" x2="280.0" y2="190.0" stroke="#1f2933" stroke-width="1"/>
+<line x1="298.0" y1="50.0" x2="298.0" y2="190.0" stroke="#1f2933" stroke-width="1"/>
+<line x1="64.0" y1="78.0" x2="316.0" y2="78.0" stroke="#1f2933" stroke-width="1.4"/>
+<line x1="64.0" y1="162.0" x2="316.0" y2="162.0" stroke="#1f2933" stroke-width="1.4"/>
+<rect x="440.0" y="50.0" width="14.0" height="150.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="436.0" y="70.0" width="40.0" height="12.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="436.0" y="160.0" width="40.0" height="12.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<rect x="70.0" y="262.0" width="50.0" height="44.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="130.0" y="262.0" width="50.0" height="44.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="119.0" y="258.0" width="12.0" height="52.0" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="370.0" y="290.0" width="180.0" height="44.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.4" fill-opacity="1"/>
+<text x="460.0" y="308.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">SCHOOL GATE</text>
+<text x="460.0" y="325.0" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">all sizes in mm</text>
+</g>
+</svg>

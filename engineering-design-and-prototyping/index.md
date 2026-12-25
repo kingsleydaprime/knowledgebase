@@ -61,42 +61,43 @@ If you're revising for the SSG 532 exam, the [[engineering-design-and-prototypin
 ### Part 6: Detailed design
 
 20. [[engineering-design-and-prototyping/20-cad-and-simulation|20 — CAD and Simulation]]: building the design as an exact computer model, and testing it on screen before making it.
-21. [[engineering-design-and-prototyping/21-cad-packages|21 — CAD Packages]]: coming soon — AutoCAD, Inventor, Fusion 360 and Solid Edge, and what each is for.
-22. [[engineering-design-and-prototyping/22-multi-objective-design-optimisation|22 — Multi-Objective Design Optimisation]]: improving a design when you want several things at once, such as light and stiff.
-23. [[engineering-design-and-prototyping/23-engineering-drawings-and-dfma|23 — Engineering Drawings and DFMA]]: telling a factory exactly what to make, and making it easy to make.
-24. [[engineering-design-and-prototyping/24-materials-polymers-and-frames|24 — Materials: Polymers and Frames]]: two families of plastic, and picking a material for a bicycle frame.
-25. [[engineering-design-and-prototyping/25-factor-of-safety|25 — Factor of Safety]]: making parts stronger than they need to be, and by how much.
-26. [[engineering-design-and-prototyping/26-embedded-electronics-and-mechatronics|26 — Embedded Electronics and Mechatronic Integration]]: sensors, a small computer and motors working together inside one product.
+21. [[engineering-design-and-prototyping/21-cad-packages|21 — CAD Packages]]: AutoCAD, Inventor, Fusion 360, SolidWorks and Solid Edge, what each is for, and how sheets and viewports work.
+22. [[engineering-design-and-prototyping/45-rendering|45 — Rendering]]: turning a model into a picture that looks like a photo, with materials, lights and a camera.
+23. [[engineering-design-and-prototyping/22-multi-objective-design-optimisation|22 — Multi-Objective Design Optimisation]]: improving a design when you want several things at once, such as light and stiff.
+24. [[engineering-design-and-prototyping/23-engineering-drawings-and-dfma|23 — Engineering Drawings and DFMA]]: telling a factory exactly what to make, and making it easy to make.
+25. [[engineering-design-and-prototyping/24-materials-polymers-and-frames|24 — Materials: Polymers and Frames]]: two families of plastic, and picking a material for a bicycle frame.
+26. [[engineering-design-and-prototyping/25-factor-of-safety|25 — Factor of Safety]]: making parts stronger than they need to be, and by how much.
+27. [[engineering-design-and-prototyping/26-embedded-electronics-and-mechatronics|26 — Embedded Electronics and Mechatronic Integration]]: sensors, a small computer and motors working together inside one product.
 
 ### Part 7: Prototyping and fabrication
 
-27. [[engineering-design-and-prototyping/27-prototyping-and-testing-protocols|27 — Prototyping and Testing Protocols]]: rough models, real models, and the tests that decide pass or fail.
-28. [[engineering-design-and-prototyping/43-user-centred-design|43 — User-Centred Design]]: letting the people who will use a product shape it, round after round.
-29. [[engineering-design-and-prototyping/28-rapid-prototyping|28 — Rapid Prototyping]]: 3D printing, CNC machining and laser cutting, and which to use when.
-30. [[engineering-design-and-prototyping/29-cam-programming|29 — CAM Programming]]: turning a CAD model into the moves a CNC machine follows to cut the part.
+28. [[engineering-design-and-prototyping/27-prototyping-and-testing-protocols|27 — Prototyping and Testing Protocols]]: rough models, real models, and the tests that decide pass or fail.
+29. [[engineering-design-and-prototyping/43-user-centred-design|43 — User-Centred Design]]: letting the people who will use a product shape it, round after round.
+30. [[engineering-design-and-prototyping/28-rapid-prototyping|28 — Rapid Prototyping]]: 3D printing, CNC machining and laser cutting, and which to use when.
+31. [[engineering-design-and-prototyping/29-cam-programming|29 — CAM Programming]]: turning a CAD model into the moves a CNC machine follows to cut the part.
 
 ### Part 8: Making it safe and proving it works
 
-31. [[engineering-design-and-prototyping/30-failure-mode-and-effects-analysis|30 — Failure Mode and Effects Analysis]]: finding how a design could fail, and which failure to fix first.
-32. [[engineering-design-and-prototyping/31-reliability|31 — Reliability]]: how likely a product is to keep working, and how to design that in.
-33. [[engineering-design-and-prototyping/32-safety-and-risk|32 — Safety and Risk]]: finding how a product could hurt someone, and removing the danger in the right order.
-34. [[engineering-design-and-prototyping/33-verification-validation-and-testing|33 — Verification, Validation and Testing]]: proving the design meets its requirements and suits its users.
+32. [[engineering-design-and-prototyping/30-failure-mode-and-effects-analysis|30 — Failure Mode and Effects Analysis]]: finding how a design could fail, and which failure to fix first.
+33. [[engineering-design-and-prototyping/31-reliability|31 — Reliability]]: how likely a product is to keep working, and how to design that in.
+34. [[engineering-design-and-prototyping/32-safety-and-risk|32 — Safety and Risk]]: finding how a product could hurt someone, and removing the danger in the right order.
+35. [[engineering-design-and-prototyping/33-verification-validation-and-testing|33 — Verification, Validation and Testing]]: proving the design meets its requirements and suits its users.
 
 ### Part 9: Making it and working as a professional
 
-35. [[engineering-design-and-prototyping/34-manufacturing-processes|34 — Manufacturing Processes]]: moulding, casting, forging, extrusion and sheet metal, and when a mould pays for itself.
-36. [[engineering-design-and-prototyping/35-professional-practice|35 — Professional Practice]]: an engineer's duties, protecting ideas, running the project and keeping records.
-37. [[engineering-design-and-prototyping/36-technical-communication|36 — Technical Communication]]: reports, figures and presentations that the right reader can act on.
-38. [[engineering-design-and-prototyping/37-technical-communication-and-audience-analysis|37 — Technical Communication and Audience Analysis]]: definitions, characteristics, document types, ethics, and writing for experts, technicians, executives and laypersons (GEG 411).
+36. [[engineering-design-and-prototyping/34-manufacturing-processes|34 — Manufacturing Processes]]: moulding, casting, forging, extrusion and sheet metal, and when a mould pays for itself.
+37. [[engineering-design-and-prototyping/35-professional-practice|35 — Professional Practice]]: an engineer's duties, protecting ideas, running the project and keeping records.
+38. [[engineering-design-and-prototyping/36-technical-communication|36 — Technical Communication]]: reports, figures and presentations that the right reader can act on.
+39. [[engineering-design-and-prototyping/37-technical-communication-and-audience-analysis|37 — Technical Communication and Audience Analysis]]: definitions, characteristics, document types, ethics, and writing for experts, technicians, executives and laypersons (GEG 411).
 
 ### Part 10: The whole process on one problem
 
-39. [[engineering-design-and-prototyping/38-study-desk-1|38 — Study Desk 1: Defining the Problem and Choosing a Concept]]: a student study desk stand, from the problem to the chosen idea.
-40. [[engineering-design-and-prototyping/39-study-desk-2|39 — Study Desk 2: Refining, Detailing, Building and Testing]]: the same stand, from the chosen idea to the tests.
-41. [[engineering-design-and-prototyping/40-design-thinking|40 — Design Thinking]]: the five-stage version of the design process many books and teams use.
-42. [[engineering-design-and-prototyping/44-emerging-technologies-in-design|44 — Emerging Technologies in Design: AI, Big Data and 3D Printing]]: what three growing technologies change in design, and where they can go wrong.
-43. [[engineering-design-and-prototyping/41-assemblies-and-motion-constraints|41 — Assemblies and Motion Constraints]]: component-based design, and assemblies whose parts move against constraints. *Coming soon.*
-44. [[engineering-design-and-prototyping/42-constrained-motion-and-animation|42 — Constrained Motion and Animation]]: animating an assembly to check how it moves. *Coming soon.*
+40. [[engineering-design-and-prototyping/38-study-desk-1|38 — Study Desk 1: Defining the Problem and Choosing a Concept]]: a student study desk stand, from the problem to the chosen idea.
+41. [[engineering-design-and-prototyping/39-study-desk-2|39 — Study Desk 2: Refining, Detailing, Building and Testing]]: the same stand, from the chosen idea to the tests.
+42. [[engineering-design-and-prototyping/40-design-thinking|40 — Design Thinking]]: the five-stage version of the design process many books and teams use.
+43. [[engineering-design-and-prototyping/44-emerging-technologies-in-design|44 — Emerging Technologies in Design: AI, Big Data and 3D Printing]]: what three growing technologies change in design, and where they can go wrong.
+44. [[engineering-design-and-prototyping/41-assemblies-and-motion-constraints|41 — Assemblies and Motion Constraints]]: component-based design, and assemblies whose parts move against constraints. *Coming soon.*
+45. [[engineering-design-and-prototyping/42-constrained-motion-and-animation|42 — Constrained Motion and Animation]]: animating an assembly to check how it moves. *Coming soon.*
 
 ### Exam support (SSG 532)
 

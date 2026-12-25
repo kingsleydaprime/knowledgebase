@@ -40,6 +40,20 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[hardware/10-kicad-basics#9. Crystal Oscillators|9. Crystal Oscillators]]
    - [[hardware/10-kicad-basics#10. How It All Looks in a Schematic|10. How It All Looks in a Schematic]]
 5. **[[engineering-design-and-prototyping/21-cad-packages|Parametric modelling and adaptive design]]**
+   - [[engineering-design-and-prototyping/21-cad-packages#What a CAD package is|What a CAD package is]]
+   - [[engineering-design-and-prototyping/21-cad-packages#The screen|The screen]]
+   - [[engineering-design-and-prototyping/21-cad-packages#Workspaces|Workspaces]]
+   - [[engineering-design-and-prototyping/21-cad-packages#AutoCAD|AutoCAD]]
+   - [[engineering-design-and-prototyping/21-cad-packages#Inventor|Inventor]]
+   - [[engineering-design-and-prototyping/21-cad-packages#Fusion 360|Fusion 360]]
+   - [[engineering-design-and-prototyping/21-cad-packages#SolidWorks|SolidWorks]]
+   - [[engineering-design-and-prototyping/21-cad-packages#Solid Edge|Solid Edge]]
+   - [[engineering-design-and-prototyping/21-cad-packages#Side by side|Side by side]]
+   - [[engineering-design-and-prototyping/21-cad-packages#File types that travel|File types that travel]]
+   - [[engineering-design-and-prototyping/21-cad-packages#Worked example 1: choose a package|Worked example 1: choose a package]]
+   - [[engineering-design-and-prototyping/21-cad-packages#Sheets and viewports|Sheets and viewports]]
+   - [[engineering-design-and-prototyping/21-cad-packages#Worked example 2: a gate at 1:20|Worked examples]] (2)
+   - [[engineering-design-and-prototyping/21-cad-packages#Do it now: one bracket, any package|Do it now: one bracket, any package]]
 6. **[[engineering-design-and-prototyping/22-multi-objective-design-optimisation|Simulation for material optimisation]]**
    - [[engineering-design-and-prototyping/22-multi-objective-design-optimisation#What multi-objective design optimisation is|What multi-objective design optimisation is]]
    - [[engineering-design-and-prototyping/22-multi-objective-design-optimisation#Why one goal is not enough|Why one goal is not enough]]

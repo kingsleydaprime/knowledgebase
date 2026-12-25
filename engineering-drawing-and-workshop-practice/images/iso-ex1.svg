@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 250" width="540" height="250" role="img">
+<title>Drawing and projection of one box</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-7.9 -6.0)">
+<path d="M 50.0 120.0 L 153.9 180.0 L 153.9 120.0 L 50.0 60.0 Z" fill="#93c5fd" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 153.9 180.0 L 223.2 140.0 L 223.2 80.0 L 153.9 120.0 Z" fill="#60a5fa" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 50.0 60.0 L 153.9 120.0 L 223.2 80.0 L 119.3 20.0 Z" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="86.0" y="168.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">60</text>
+<text x="206.6" y="176.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">40</text>
+<text x="30.0" y="95.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">30</text>
+<text x="140.0" y="238.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">drawing: true lengths</text>
+<path d="M 380.0 120.0 L 464.8 169.0 L 464.8 120.0 L 380.0 71.0 Z" fill="#93c5fd" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 464.8 169.0 L 521.3 136.3 L 521.3 87.4 L 464.8 120.0 Z" fill="#60a5fa" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 380.0 71.0 L 464.8 120.0 L 521.3 87.4 L 436.5 38.4 Z" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="406.4" y="162.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">49.0</text>
+<text x="511.1" y="168.6" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">32.6</text>
+<text x="360.0" y="95.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">24.5</text>
+<text x="470.0" y="238.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">projection: × 0.816</text>
+</g>
+</svg>

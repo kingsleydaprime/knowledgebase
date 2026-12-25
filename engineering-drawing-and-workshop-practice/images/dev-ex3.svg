@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 673 418" width="673" height="418" role="img">
+<title>The pattern of the elbow</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-13.3 8.1)">
+<path d="M 40.0 360.0 L 40.0 221.9 L 50.3 221.3 L 60.7 219.7 L 71.0 217.0 L 81.3 213.3 L 91.7 208.6 L 102.0 203.0 L 112.3 196.5 L 122.7 189.2 L 133.0 181.2 L 143.3 172.5 L 153.7 163.3 L 164.0 153.7 L 174.3 143.7 L 184.7 133.5 L 195.0 123.2 L 205.3 112.9 L 215.7 102.7 L 226.0 92.7 L 236.3 83.0 L 246.7 73.8 L 257.0 65.2 L 267.3 57.2 L 277.7 49.8 L 288.0 43.3 L 298.3 37.7 L 308.7 33.0 L 319.0 29.3 L 329.3 26.7 L 339.7 25.0 L 350.0 24.5 L 360.3 25.0 L 370.7 26.7 L 381.0 29.3 L 391.3 33.0 L 401.7 37.7 L 412.0 43.3 L 422.3 49.8 L 432.7 57.2 L 443.0 65.2 L 453.3 73.8 L 463.7 83.0 L 474.0 92.7 L 484.3 102.7 L 494.7 112.9 L 505.0 123.2 L 515.3 133.5 L 525.7 143.7 L 536.0 153.7 L 546.3 163.3 L 556.7 172.5 L 567.0 181.2 L 577.3 189.2 L 587.7 196.5 L 598.0 203.0 L 608.3 208.6 L 618.7 213.3 L 629.0 217.0 L 639.3 219.7 L 649.7 221.3 L 660.0 221.9 L 660.0 360.0 Z" fill="#dbeafe" stroke="#1f2933" stroke-width="2.4" fill-opacity="1"/>
+<line x1="40.0" y1="360.0" x2="40.0" y2="221.9" stroke="#1f2933" stroke-width="1.2"/>
+<text x="40.0" y="212.9" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">35</text>
+<text x="40.0" y="377.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">180°</text>
+<line x1="91.7" y1="360.0" x2="91.7" y2="208.6" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="91.7" y="199.6" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">38.3</text>
+<text x="91.7" y="377.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">210°</text>
+<line x1="143.3" y1="360.0" x2="143.3" y2="172.5" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="143.3" y="163.5" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">47.5</text>
+<text x="143.3" y="377.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">240°</text>
+<line x1="195.0" y1="360.0" x2="195.0" y2="123.2" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="195.0" y="114.2" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">60</text>
+<text x="195.0" y="377.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">270°</text>
+<line x1="246.7" y1="360.0" x2="246.7" y2="73.8" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="246.7" y="64.8" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">72.5</text>
+<text x="246.7" y="377.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">300°</text>
+<line x1="298.3" y1="360.0" x2="298.3" y2="37.7" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="298.3" y="28.7" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">81.7</text>
+<text x="298.3" y="377.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">330°</text>
+<line x1="350.0" y1="360.0" x2="350.0" y2="24.5" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="350.0" y="15.5" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">85</text>
+<text x="350.0" y="377.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0°</text>
+<line x1="401.7" y1="360.0" x2="401.7" y2="37.7" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="401.7" y="28.7" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">81.7</text>
+<text x="401.7" y="377.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">30°</text>
+<line x1="453.3" y1="360.0" x2="453.3" y2="73.8" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="453.3" y="64.8" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">72.5</text>
+<text x="453.3" y="377.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">60°</text>
+<line x1="505.0" y1="360.0" x2="505.0" y2="123.2" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="505.0" y="114.2" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">60</text>
+<text x="505.0" y="377.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">90°</text>
+<line x1="556.7" y1="360.0" x2="556.7" y2="172.5" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="556.7" y="163.5" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">47.5</text>
+<text x="556.7" y="377.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">120°</text>
+<line x1="608.3" y1="360.0" x2="608.3" y2="208.6" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="608.3" y="199.6" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">38.3</text>
+<text x="608.3" y="377.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">150°</text>
+<line x1="660.0" y1="360.0" x2="660.0" y2="221.9" stroke="#1f2933" stroke-width="1.2"/>
+<text x="660.0" y="212.9" font-size="12" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">35</text>
+<text x="660.0" y="377.0" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">180°</text>
+<text x="350.0" y="392.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">seam on the shortest line; the lines are 13.1 mm apart</text>
+</g>
+</svg>

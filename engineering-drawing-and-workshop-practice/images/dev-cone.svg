@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 530 185" width="530" height="185" role="img">
+<title>A cone and its sector</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-24.0 -78.9)">
+<path d="M 38 190 A 72 20.2 0 0 0 182 190 L 110 94 Z" stroke="#1f2933" stroke-width="2" fill="#dbeafe"/>
+<path d="M 38 190 A 72 20.2 0 0 1 182 190" stroke="#6b7280" stroke-width="1.2" fill="none" stroke-dasharray="5 4"/>
+<line x1="110.0" y1="190.0" x2="110.0" y2="94.0" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="5 4"/>
+<line x1="110.0" y1="190.0" x2="182.0" y2="190.0" stroke="#059669" stroke-width="2.4"/>
+<line x1="182.0" y1="190.0" x2="110.0" y2="94.0" stroke="#dc2626" stroke-width="3"/>
+<text x="146.0" y="183.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">r</text>
+<text x="100.0" y="142.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">h</text>
+<text x="160.0" y="138.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">L</text>
+<line x1="210.0" y1="140.0" x2="256.0" y2="140.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 245.9 144.3 L 256.0 140.0 L 245.9 135.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<path d="M 305.9 92.9 L 304.3 98.3 L 302.9 103.8 L 301.8 109.4 L 300.9 115.0 L 300.4 120.6 L 300.1 126.2 L 300.0 131.9 L 300.2 137.5 L 300.7 143.2 L 301.5 148.8 L 302.5 154.3 L 303.8 159.8 L 305.3 165.3 L 307.1 170.6 L 309.1 175.9 L 311.4 181.1 L 313.9 186.2 L 316.7 191.1 L 319.7 195.9 L 322.9 200.5 L 326.3 205.0 L 330.0 209.4 L 333.8 213.5 L 337.9 217.5 L 342.1 221.2 L 346.5 224.8 L 351.0 228.2 L 355.7 231.3 L 360.5 234.2 L 365.5 236.9 L 370.6 239.4 L 375.8 241.6 L 381.1 243.5 L 386.5 245.2 L 392.0 246.7 L 397.5 247.9 L 403.1 248.8 L 408.7 249.5 L 414.3 249.9 L 420.0 250.0 L 425.7 249.9 L 431.3 249.5 L 436.9 248.8 L 442.5 247.9 L 448.0 246.7 L 453.5 245.2 L 458.9 243.5 L 464.2 241.6 L 469.4 239.4 L 474.5 236.9 L 479.5 234.2 L 484.3 231.3 L 489.0 228.2 L 493.5 224.8 L 497.9 221.2 L 502.1 217.5 L 506.2 213.5 L 510.0 209.4 L 513.7 205.0 L 517.1 200.5 L 520.3 195.9 L 523.3 191.1 L 526.1 186.2 L 528.6 181.1 L 530.9 175.9 L 532.9 170.6 L 534.7 165.3 L 536.2 159.8 L 537.5 154.3 L 538.5 148.8 L 539.3 143.2 L 539.8 137.5 L 540.0 131.9 L 539.9 126.2 L 539.6 120.6 L 539.1 115.0 L 538.2 109.4 L 537.1 103.8 L 535.7 98.3 L 534.1 92.9 L 420.0 130.0 Z" fill="#dbeafe" stroke="#1f2933" stroke-width="2.4" fill-opacity="1"/>
+<line x1="420.0" y1="130.0" x2="534.1" y2="92.9" stroke="#dc2626" stroke-width="3"/>
+<path d="M 391.5 120.7 L 390.7 123.5 L 390.2 126.2 L 390.0 129.1 L 390.1 131.9 L 390.4 134.7 L 390.9 137.5 L 391.8 140.2 L 392.9 142.8 L 394.2 145.3 L 395.7 147.6 L 397.5 149.8 L 399.5 151.9 L 401.6 153.7 L 403.9 155.3 L 406.4 156.7 L 409.0 157.9 L 411.6 158.8 L 414.4 159.5 L 417.2 159.9 L 420.0 160.0 L 422.8 159.9 L 425.6 159.5 L 428.4 158.8 L 431.0 157.9 L 433.6 156.7 L 436.1 155.3 L 438.4 153.7 L 440.5 151.9 L 442.5 149.8 L 444.3 147.6 L 445.8 145.3 L 447.1 142.8 L 448.2 140.2 L 449.1 137.5 L 449.6 134.7 L 449.9 131.9 L 450.0 129.1 L 449.8 126.2 L 449.3 123.5 L 448.5 120.7" stroke="#1f2933" stroke-width="2" fill="none"/>
+<text x="420.0" y="184.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">θ</text>
+<text x="482.8" y="131.6" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">L</text>
+<text x="420.0" y="234.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2πr</text>
+</g>
+</svg>

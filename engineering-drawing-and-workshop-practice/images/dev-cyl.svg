@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 213" width="570" height="213" role="img">
+<title>A cylinder and its rectangle</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-26.0 -4.8)">
+<path d="M 40.0 50 L 40.0 170 A 50.0 16.0 0 0 0 140.0 170 L 140.0 50" stroke="#1f2933" stroke-width="2.2" fill="#dbeafe"/>
+<path d="M 40.0 50 A 50.0 16.0 0 1 0 140.0 50 A 50.0 16.0 0 1 0 40.0 50 Z" stroke="#1f2933" stroke-width="2.2" fill="#dbeafe"/>
+<text x="90.0" y="30.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">d</text>
+<text x="152.0" y="116.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">h</text>
+<line x1="180.0" y1="110.0" x2="220.0" y2="110.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 209.9 114.3 L 220.0 110.0 L 209.9 105.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<rect x="250.0" y="50.0" width="314.0" height="120.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2.4" fill-opacity="1"/>
+<text x="407.0" y="200.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">πd</text>
+<text x="578.0" y="116.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">h</text>
+</g>
+</svg>

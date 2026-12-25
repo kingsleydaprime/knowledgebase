@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 369 378" width="369" height="378" role="img">
+<title>A ramp in its box</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(0.1 92.0)">
+<path d="M 40.0 -8.0 L 234.0 272.0 L 355.2 202.0 L 161.2 -78.0 Z" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 40.0 160.0 L 234.0 272.0 L 40.0 -8.0 Z" fill="#93c5fd" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="40.0" y1="160.0" x2="40.0" y2="-8.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="40.0" y1="160.0" x2="161.2" y2="90.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="40.0" y1="160.0" x2="234.0" y2="272.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="40.0" y1="-8.0" x2="161.2" y2="-78.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="40.0" y1="-8.0" x2="234.0" y2="104.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="161.2" y1="90.0" x2="161.2" y2="-78.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="161.2" y1="90.0" x2="355.2" y2="202.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="161.2" y1="-78.0" x2="355.2" y2="34.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="234.0" y1="272.0" x2="234.0" y2="104.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="234.0" y1="272.0" x2="355.2" y2="202.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="234.0" y1="104.0" x2="355.2" y2="34.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="355.2" y1="202.0" x2="355.2" y2="34.0" stroke="#94a3b8" stroke-width="1.2"/>
+<text x="119.0" y="236.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">80</text>
+<text x="314.6" y="255.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">50</text>
+<text x="22.0" y="81.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">60</text>
+</g>
+</svg>

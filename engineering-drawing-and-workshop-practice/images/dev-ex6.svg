@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 483 512" width="483" height="512" role="img">
+<title>The pattern of the pyramid</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-41.1 84.4)">
+<path d="M 230.0 40.0 L 65.4 -70.4 L 55.1 133.3 Z" fill="#93c5fd" stroke="#1f2933" stroke-width="2.2" fill-opacity="1"/>
+<path d="M 230.0 40.0 L 55.1 133.3 L 230.0 238.3 Z" fill="#60a5fa" stroke="#1f2933" stroke-width="2.2" fill-opacity="1"/>
+<path d="M 230.0 40.0 L 230.0 238.3 L 404.9 133.3 Z" fill="#93c5fd" stroke="#1f2933" stroke-width="2.2" fill-opacity="1"/>
+<path d="M 230.0 40.0 L 404.9 133.3 L 394.6 -70.4 Z" fill="#60a5fa" stroke="#1f2933" stroke-width="2.2" fill-opacity="1"/>
+<path d="M 230.0 238.3 L 404.9 133.3 L 509.9 308.2 L 335.0 413.2 Z" fill="#dbeafe" stroke="#1f2933" stroke-width="2.2" fill-opacity="1"/>
+<text x="369.9" y="278.2" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">base</text>
+<text x="202.0" y="140.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">58.3</text>
+<text x="128.5" y="205.8" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">60</text>
+</g>
+</svg>

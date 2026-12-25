@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 710 208" width="710" height="208" role="img">
+<title>Layers</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(4.0 -16.0)">
+<path d="M 10.0 30.0 L 200.0 30.0 L 240.0 140.0 L 50.0 140.0 Z" fill="#f1f5f9" stroke="#6b7280" stroke-width="1.4" fill-opacity="0.55"/>
+<path d="M 38.8 46.5 L 183.2 46.5 L 211.2 123.5 L 66.8 123.5 Z" fill="#ffffff" stroke="#1f2933" stroke-width="4" fill-opacity="1"/>
+<line x1="111.0" y1="46.5" x2="127.0" y2="90.5" stroke="#1f2933" stroke-width="4"/>
+<text x="130.0" y="170.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">walls</text>
+<path d="M 236.0 30.0 L 426.0 30.0 L 466.0 140.0 L 276.0 140.0 Z" fill="#fef9c3" stroke="#6b7280" stroke-width="1.4" fill-opacity="0.55"/>
+<line x1="327.0" y1="123.5" x2="313.0" y2="85.0" stroke="#d97706" stroke-width="2.5"/>
+<line x1="313.0" y1="85.0" x2="389.0" y2="85.0" stroke="#d97706" stroke-width="2.5"/>
+<line x1="389.0" y1="85.0" x2="403.0" y2="123.5" stroke="#d97706" stroke-width="2.5"/>
+<circle cx="313.0" cy="85.0" r="6" fill="#fbbf24" stroke="#1f2933"/>
+<circle cx="389.0" cy="85.0" r="6" fill="#fbbf24" stroke="#1f2933"/>
+<text x="356.0" y="170.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">wiring</text>
+<path d="M 462.0 30.0 L 652.0 30.0 L 692.0 140.0 L 502.0 140.0 Z" fill="#dcfce7" stroke="#6b7280" stroke-width="1.4" fill-opacity="0.55"/>
+<line x1="522.8" y1="134.5" x2="667.2" y2="134.5" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="522.8" y1="129.5" x2="522.8" y2="139.5" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="667.2" y1="129.5" x2="667.2" y2="139.5" stroke="#6b7280" stroke-width="1.5"/>
+<text x="595.0" y="128.5" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">6 m</text>
+<line x1="479.4" y1="46.5" x2="507.4" y2="123.5" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="484.1" y1="44.8" x2="474.7" y2="48.2" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="512.1" y1="121.8" x2="502.7" y2="125.2" stroke="#6b7280" stroke-width="1.5"/>
+<text x="504.7" y="85.9" font-size="13.5" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">4 m</text>
+<text x="582.0" y="170.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">sizes</text>
+<text x="346.0" y="206.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">put on top of one another, they make the plan</text>
+</g>
+</svg>

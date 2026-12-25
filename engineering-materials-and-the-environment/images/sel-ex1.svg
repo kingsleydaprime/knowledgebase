@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 588 233" width="588" height="233" role="img">
+<title>Screening four materials</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(4.0 -5.2)">
+<text x="230.0" y="30.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">survives 120 °C</text>
+<text x="365.0" y="30.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">stops heat</text>
+<text x="500.0" y="30.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">doesn't shatter</text>
+<rect x="10.0" y="44.0" width="560.0" height="42.0" fill="#f8fafc" stroke="#6b7280" stroke-width="1" fill-opacity="1"/>
+<text x="24.0" y="71.0" font-size="14.5" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">aluminium</text>
+<path d="M 221.0 66 L 228.0 74.0 L 241.0 57.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<path d="M 357.0 58.0 L 373.0 74.0 M 373.0 58.0 L 357.0 74.0" stroke="#dc2626" stroke-width="4.0" fill="none"/>
+<path d="M 491.0 66 L 498.0 74.0 L 511.0 57.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<rect x="10.0" y="90.0" width="560.0" height="42.0" fill="#f8fafc" stroke="#6b7280" stroke-width="1" fill-opacity="1"/>
+<text x="24.0" y="117.0" font-size="14.5" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">polyethylene</text>
+<path d="M 222.0 104.0 L 238.0 120.0 M 238.0 104.0 L 222.0 120.0" stroke="#dc2626" stroke-width="4.0" fill="none"/>
+<path d="M 356.0 112 L 363.0 120.0 L 376.0 103.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<path d="M 491.0 112 L 498.0 120.0 L 511.0 103.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<rect x="10.0" y="136.0" width="560.0" height="42.0" fill="#dcfce7" stroke="#6b7280" stroke-width="1" fill-opacity="1"/>
+<text x="24.0" y="163.0" font-size="14.5" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">phenolic</text>
+<path d="M 221.0 158 L 228.0 166.0 L 241.0 149.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<path d="M 356.0 158 L 363.0 166.0 L 376.0 149.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<path d="M 491.0 158 L 498.0 166.0 L 511.0 149.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<rect x="10.0" y="182.0" width="560.0" height="42.0" fill="#f8fafc" stroke="#6b7280" stroke-width="1" fill-opacity="1"/>
+<text x="24.0" y="209.0" font-size="14.5" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">glass</text>
+<path d="M 221.0 204 L 228.0 212.0 L 241.0 195.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<path d="M 357.0 196.0 L 373.0 212.0 M 373.0 196.0 L 357.0 212.0" stroke="#dc2626" stroke-width="4.0" fill="none"/>
+<path d="M 492.0 196.0 L 508.0 212.0 M 508.0 196.0 L 492.0 212.0" stroke="#dc2626" stroke-width="4.0" fill="none"/>
+</g>
+</svg>

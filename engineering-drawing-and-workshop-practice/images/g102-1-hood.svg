@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 641 256" width="641" height="256" role="img">
+<title>The patterns of a hood and its chimney</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(14.2 -6.0)">
+<path d="M -0.2 84.5 L 1.8 89.6 L 4.0 94.6 L 6.3 99.6 L 8.8 104.5 L 11.4 109.4 L 14.2 114.1 L 17.1 118.8 L 20.2 123.3 L 23.4 127.8 L 26.7 132.2 L 30.2 136.5 L 33.7 140.7 L 37.5 144.7 L 41.3 148.7 L 45.2 152.5 L 49.3 156.2 L 53.5 159.8 L 57.7 163.2 L 62.1 166.6 L 66.6 169.8 L 71.2 172.8 L 75.8 175.7 L 80.6 178.5 L 85.4 181.1 L 90.3 183.6 L 95.3 186.0 L 100.3 188.1 L 105.4 190.2 L 110.6 192.0 L 115.8 193.8 L 121.1 195.3 L 126.4 196.7 L 131.8 197.9 L 137.2 199.0 L 142.6 199.9 L 148.1 200.7 L 153.5 201.3 L 159.0 201.7 L 164.5 201.9 L 170.0 202.0 L 175.5 201.9 L 181.0 201.7 L 186.5 201.3 L 191.9 200.7 L 197.4 199.9 L 202.8 199.0 L 208.2 197.9 L 213.6 196.7 L 218.9 195.3 L 224.2 193.8 L 229.4 192.0 L 234.6 190.2 L 239.7 188.1 L 244.7 186.0 L 249.7 183.6 L 254.6 181.1 L 259.4 178.5 L 264.2 175.7 L 268.8 172.8 L 273.4 169.8 L 277.9 166.6 L 282.3 163.2 L 286.5 159.8 L 290.7 156.2 L 294.8 152.5 L 298.7 148.7 L 302.5 144.7 L 306.3 140.7 L 309.8 136.5 L 313.3 132.2 L 316.6 127.8 L 319.8 123.3 L 322.9 118.8 L 325.8 114.1 L 328.6 109.4 L 331.2 104.5 L 333.7 99.6 L 336.0 94.6 L 338.2 89.6 L 340.2 84.5 L 170.0 20.0 Z" fill="#dbeafe" stroke="#1f2933" stroke-width="2.4" fill-opacity="1"/>
+<text x="170.0" y="90.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">138.5°</text>
+<text x="308.2" y="56.5" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">130 mm</text>
+<rect x="370.0" y="60.0" width="243.0" height="150.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2.4" fill-opacity="1"/>
+<line x1="370.0" y1="226.0" x2="613.0" y2="226.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="370.0" y1="221.0" x2="370.0" y2="231.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="613.0" y1="221.0" x2="613.0" y2="231.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="491.5" y="244.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">324.2 mm</text>
+<text x="490.0" y="140.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">200 mm high</text>
+</g>
+</svg>

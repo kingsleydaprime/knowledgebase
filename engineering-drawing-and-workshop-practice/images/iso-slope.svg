@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 579 282" width="579" height="282" role="img">
+<title>A slope from its two ends</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-40.0 24.0)">
+<line x1="60.0" y1="120.0" x2="60.0" y2="42.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="60.0" y1="120.0" x2="150.1" y2="68.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="60.0" y1="120.0" x2="195.1" y2="198.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="60.0" y1="42.0" x2="150.1" y2="-10.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="60.0" y1="42.0" x2="195.1" y2="120.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="150.1" y1="68.0" x2="150.1" y2="-10.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="150.1" y1="68.0" x2="285.2" y2="146.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="150.1" y1="-10.0" x2="285.2" y2="68.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="195.1" y1="198.0" x2="195.1" y2="120.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="195.1" y1="198.0" x2="285.2" y2="146.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="195.1" y1="120.0" x2="285.2" y2="68.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="285.2" y1="146.0" x2="285.2" y2="68.0" stroke="#94a3b8" stroke-width="1.2"/>
+<circle cx="60.0" cy="42.0" r="6" fill="#dc2626" stroke="none"/>
+<circle cx="195.1" cy="198.0" r="6" fill="#dc2626" stroke="none"/>
+<text x="180.0" y="240.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1. mark both ends on the box</text>
+<path d="M 380.0 42.0 L 515.1 198.0 L 605.2 146.0 L 470.1 -10.0 Z" fill="#dbeafe" stroke="#1f2933" stroke-width="2.4" fill-opacity="1"/>
+<path d="M 380.0 120.0 L 515.1 198.0 L 380.0 42.0 Z" fill="#93c5fd" stroke="#1f2933" stroke-width="2.4" fill-opacity="1"/>
+<line x1="380.0" y1="120.0" x2="380.0" y2="42.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="380.0" y1="120.0" x2="470.1" y2="68.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="380.0" y1="120.0" x2="515.1" y2="198.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="380.0" y1="42.0" x2="470.1" y2="-10.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="380.0" y1="42.0" x2="515.1" y2="120.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="470.1" y1="68.0" x2="470.1" y2="-10.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="470.1" y1="68.0" x2="605.2" y2="146.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="470.1" y1="-10.0" x2="605.2" y2="68.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="515.1" y1="198.0" x2="515.1" y2="120.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="515.1" y1="198.0" x2="605.2" y2="146.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="515.1" y1="120.0" x2="605.2" y2="68.0" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="605.2" y1="146.0" x2="605.2" y2="68.0" stroke="#94a3b8" stroke-width="1.2"/>
+<circle cx="380.0" cy="42.0" r="6" fill="#dc2626" stroke="none"/>
+<circle cx="515.1" cy="198.0" r="6" fill="#dc2626" stroke="none"/>
+<text x="500.0" y="240.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2. join them</text>
+</g>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 494 283" width="494" height="283" role="img">
+<title>An arch and its drops</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-34.0 -3.6)">
+<path d="M 48.0 272.8 L 55.4 257.3 L 62.8 242.3 L 70.2 227.8 L 77.6 213.9 L 85.0 200.4 L 92.4 187.6 L 99.8 175.2 L 107.2 163.3 L 114.6 152.0 L 122.0 141.2 L 129.4 131.0 L 136.8 121.2 L 144.2 112.0 L 151.6 103.4 L 159.0 95.2 L 166.4 87.6 L 173.8 80.5 L 181.2 73.9 L 188.6 67.8 L 196.0 62.3 L 203.4 57.3 L 210.8 52.8 L 218.2 48.9 L 225.6 45.5 L 233.0 42.6 L 240.4 40.2 L 247.8 38.4 L 255.2 37.1 L 262.6 36.3 L 270.0 36.0 L 277.4 36.3 L 284.8 37.1 L 292.2 38.4 L 299.6 40.2 L 307.0 42.6 L 314.4 45.5 L 321.8 48.9 L 329.2 52.8 L 336.6 57.3 L 344.0 62.3 L 351.4 67.8 L 358.8 73.9 L 366.2 80.5 L 373.6 87.6 L 381.0 95.2 L 388.4 103.4 L 395.8 112.0 L 403.2 121.2 L 410.6 131.0 L 418.0 141.2 L 425.4 152.0 L 432.8 163.3 L 440.2 175.2 L 447.6 187.6 L 455.0 200.4 L 462.4 213.9 L 469.8 227.8 L 477.2 242.3 L 484.6 257.3 L 492.0 272.8" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<line x1="48.0" y1="272.8" x2="492.0" y2="272.8" stroke="#1f2933" stroke-width="2"/>
+<line x1="270.0" y1="36.0" x2="510.0" y2="36.0" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="6 4"/>
+<line x1="325.5" y1="36.0" x2="325.5" y2="50.8" stroke="#dc2626" stroke-width="2"/>
+<text x="331.5" y="65.4" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<text x="325.5" y="28.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">15</text>
+<line x1="381.0" y1="36.0" x2="381.0" y2="95.2" stroke="#dc2626" stroke-width="2"/>
+<text x="387.0" y="70.6" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">16</text>
+<text x="381.0" y="28.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">30</text>
+<line x1="436.5" y1="36.0" x2="436.5" y2="169.2" stroke="#dc2626" stroke-width="2"/>
+<text x="442.5" y="107.6" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">36</text>
+<text x="436.5" y="28.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">45</text>
+<line x1="492.0" y1="36.0" x2="492.0" y2="272.8" stroke="#dc2626" stroke-width="2"/>
+<text x="498.0" y="159.4" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">64</text>
+<text x="492.0" y="28.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">60</text>
+</g>
+</svg>

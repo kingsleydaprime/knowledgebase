@@ -52,8 +52,23 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-design-and-prototyping/34-manufacturing-processes#The break-even quantity|The break-even quantity]]
    - [[engineering-design-and-prototyping/34-manufacturing-processes#Reading the break-even answer|Reading the break-even answer]]
 12. **[[engineering-materials-and-the-environment/08-materials-selection-1|Why and how materials are selected]]**
+   - [[engineering-materials-and-the-environment/08-materials-selection-1#What materials selection is|What materials selection is]]
+   - [[engineering-materials-and-the-environment/08-materials-selection-1#Why the choice matters|Why the choice matters]]
+   - [[engineering-materials-and-the-environment/08-materials-selection-1#The method in five steps|The method in five steps]]
 13. **[[engineering-materials-and-the-environment/08-materials-selection-1|Cost as a basis for selection]]**
+   - Taught together with Why and how materials are selected above: the same parts
 14. **[[engineering-materials-and-the-environment/08-materials-selection-1|Setting the service requirements]]**
+   - [[engineering-materials-and-the-environment/08-materials-selection-1#Service requirements|Service requirements]]
+   - [[engineering-materials-and-the-environment/08-materials-selection-1#Musts, wants and what you are free to change|Musts, wants and what you are free to change]]
+   - [[engineering-materials-and-the-environment/08-materials-selection-1#Worked example 1: throw some out|Worked example 1: throw some out]]
+   - [[engineering-materials-and-the-environment/08-materials-selection-1#The material cost of a part|The material cost of a part]]
+   - [[engineering-materials-and-the-environment/08-materials-selection-1#Worked example 2: the same size|Worked example 2: the same size]]
+   - [[engineering-materials-and-the-environment/08-materials-selection-1#Cost for the same strength|Cost for the same strength]]
+   - [[engineering-materials-and-the-environment/08-materials-selection-1#Worked example 3: a tie bar|Worked example 3: a tie bar]]
+   - [[engineering-materials-and-the-environment/08-materials-selection-1#Cost over the whole life|Cost over the whole life]]
+   - [[engineering-materials-and-the-environment/08-materials-selection-1#Worked example 4: a railing by the sea|Worked example 4: a railing by the sea]]
+   - [[engineering-materials-and-the-environment/08-materials-selection-1#Scoring the last few|Scoring the last few]]
+   - [[engineering-materials-and-the-environment/08-materials-selection-1#Worked example 5: a bicycle basket|Worked example 5: a bicycle basket]]
 15. **[[engineering-materials-and-the-environment/09-materials-selection-2|Selecting for static strength, toughness and stiffness]]**
 16. **[[engineering-materials-and-the-environment/09-materials-selection-2|Selecting for fatigue, creep and temperature resistance]]**
 17. **[[engineering-materials-and-the-environment/10-materials-selection-3|Selecting for corrosion and wear resistance]]**

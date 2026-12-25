@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 718 172" width="718" height="172" role="img">
+<title>Three ways to open</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-6.0 -66.0)">
+<rect x="20.0" y="90.0" width="60.0" height="70.0" fill="#93c5fd" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="80.0" y="90.0" width="40.0" height="70.0" fill="#60a5fa" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="120.0" y="90.0" width="60.0" height="70.0" fill="#93c5fd" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="180.0" y="90.0" width="40.0" height="70.0" fill="#60a5fa" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 268.4 128.0 L 269.5 130.3 L 270.7 132.6 L 272.0 134.8 L 273.3 137.0 L 274.6 139.2 L 276.1 141.3 L 277.5 143.4 L 279.1 145.4 L 280.7 147.4 L 282.3 149.3 L 284.0 151.2 L 285.8 153.1 L 287.6 154.9 L 289.5 156.6 L 291.4 158.3 L 293.4 159.9 L 295.4 161.5 L 297.4 163.0 L 299.5 164.5 L 301.6 165.9 L 303.8 167.2 L 306.0 168.5 L 308.3 169.7 L 310.5 170.9 L 312.9 172.0 L 315.2 173.0 L 317.6 174.0 L 320.0 174.8 L 322.4 175.7 L 324.8 176.4 L 327.3 177.1 L 329.8 177.7 L 332.2 178.2 L 334.8 178.7 L 337.3 179.1 L 339.8 179.4 L 342.4 179.7 L 344.9 179.9 L 347.4 180.0 L 350.0 180.0 L 352.6 180.0 L 355.1 179.9 L 357.6 179.7 L 360.2 179.4 L 362.7 179.1 L 365.2 178.7 L 367.8 178.2 L 370.2 177.7 L 372.7 177.1 L 375.2 176.4 L 377.6 175.7 L 380.0 174.8 L 382.4 174.0 L 384.8 173.0 L 387.1 172.0 L 389.5 170.9 L 391.7 169.7 L 394.0 168.5 L 396.2 167.2 L 398.4 165.9 L 400.5 164.5 L 402.6 163.0 L 404.6 161.5 L 406.6 159.9 L 408.6 158.3 L 410.5 156.6 L 412.4 154.9 L 414.2 153.1 L 416.0 151.2 L 417.7 149.3 L 419.3 147.4 L 420.9 145.4 L 422.5 143.4 L 423.9 141.3 L 425.4 139.2 L 426.7 137.0 L 428.0 134.8 L 429.3 132.6 L 430.5 130.3 L 431.6 128.0 L 350.0 90.0 Z" fill="#dbeafe" stroke="#1f2933" stroke-width="2.4" fill-opacity="1"/>
+<line x1="350.0" y1="90.0" x2="292.1" y2="158.9" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="350.0" y1="90.0" x2="326.7" y2="176.9" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="350.0" y1="90.0" x2="373.3" y2="176.9" stroke="#94a3b8" stroke-width="1.2"/>
+<line x1="350.0" y1="90.0" x2="407.9" y2="158.9" stroke="#94a3b8" stroke-width="1.2"/>
+<path d="M 500.0 160.0 L 530.0 80.0 L 560.0 160.0 Z" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<path d="M 530.0 80.0 L 560.0 160.0 L 590.0 80.0 Z" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<path d="M 560.0 160.0 L 590.0 80.0 L 620.0 160.0 Z" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<path d="M 590.0 80.0 L 620.0 160.0 L 650.0 80.0 Z" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<path d="M 620.0 160.0 L 650.0 80.0 L 680.0 160.0 Z" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<path d="M 650.0 80.0 L 680.0 160.0 L 710.0 80.0 Z" fill="#dbeafe" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="120.0" y="220.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">parallel line</text>
+<text x="350.0" y="220.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">radial line</text>
+<text x="605.0" y="220.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">triangulation</text>
+</g>
+</svg>

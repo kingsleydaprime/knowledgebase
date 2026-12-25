@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 112" width="640" height="112" role="img">
+<title>Half the noise takes four times as long</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="190.0" y="16.0" width="82.5" height="30.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="180.0" y="36.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="600" font-family="system-ui, sans-serif">100 rays per pixel</text>
+<text x="280.5" y="36.0" font-size="14.5" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">30 seconds</text>
+<rect x="190.0" y="60.0" width="330.0" height="30.0" fill="#d97706" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="180.0" y="80.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="600" font-family="system-ui, sans-serif">400 rays, half the noise</text>
+<text x="528.0" y="80.0" font-size="14.5" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">120 seconds</text>
+</svg>

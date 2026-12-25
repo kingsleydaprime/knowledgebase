@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 350 262" width="350" height="262" role="img">
+<title>Four cuts by angle</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-68.6 -18.2)">
+<path d="M 90.0 240.0 L 330.0 240.0 L 210.0 32.2 Z" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 124.0 240.0 L 124.0 239.1 L 124.0 238.2 L 123.9 237.3 L 123.8 236.4 L 123.7 235.6 L 123.6 234.7 L 123.4 233.8 L 123.3 232.9 L 123.1 232.1 L 122.8 231.2 L 122.6 230.3 L 122.3 229.5 L 122.0 228.7 L 121.7 227.8 L 121.4 227.0 L 121.1 226.2 L 120.7 225.4 L 120.3 224.6 L 119.9 223.8 L 119.4 223.0 L 119.0 222.2 L 118.5 221.5 L 118.0 220.7 L 117.5 220.0 L 117.0 219.3 L 116.4 218.6 L 115.9 217.9 L 115.3 217.2 L 114.7 216.6 L 114.0 216.0 L 113.4 215.3 L 112.8 214.7 L 112.1 214.1 L 111.4 213.6 L 110.7 213.0 L 110.0 212.5 L 109.3 212.0 L 108.5 211.5 L 107.8 211.0 L 107.0 210.6" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<text x="142.0" y="226.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">60°</text>
+<line x1="150.0" y1="112.0" x2="275.0" y2="112.0" stroke="#2563eb" stroke-width="3"/>
+<text x="285.0" y="117.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif"></text>
+<line x1="132.0" y1="170.0" x2="271.3" y2="72.5" stroke="#059669" stroke-width="3"/>
+<text x="281.3" y="77.5" font-size="14" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">35° ellipse</text>
+<line x1="224.0" y1="240.0" x2="272.0" y2="156.9" stroke="#d97706" stroke-width="3"/>
+<text x="282.0" y="166.9" font-size="14" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif"></text>
+<line x1="276.0" y1="240.0" x2="300.0" y2="104.1" stroke="#dc2626" stroke-width="3"/>
+<text x="310.0" y="102.1" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">80° hyperbola</text>
+<text x="142.0" y="117.0" font-size="14" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">0° circle</text>
+<text x="216.0" y="262.0" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">60° parabola</text>
+</g>
+</svg>

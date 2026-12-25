@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 668 212" width="668" height="212" role="img">
+<title>Choosing a package</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(4.0 -0.0)">
+<rect x="10.0" y="14.0" width="290.0" height="52.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="155.0" y="45.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">floor plans of 40 flats</text>
+<line x1="304.0" y1="40.0" x2="350.0" y2="40.0" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="350.0" y1="40.0" x2="341.4" y2="45.2" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="350.0" y1="40.0" x2="341.4" y2="34.8" stroke="#2563eb" stroke-width="2.4"/>
+<rect x="356.0" y="14.0" width="150.0" height="52.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="431.0" y="45.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">AutoCAD</text>
+<text x="522.0" y="45.0" font-size="14" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">flat, with layers</text>
+<rect x="10.0" y="80.0" width="290.0" height="52.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="155.0" y="111.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">phone holder, 3D printed, one laptop</text>
+<line x1="304.0" y1="106.0" x2="350.0" y2="106.0" stroke="#059669" stroke-width="2.4"/>
+<line x1="350.0" y1="106.0" x2="341.4" y2="111.2" stroke="#059669" stroke-width="2.4"/>
+<line x1="350.0" y1="106.0" x2="341.4" y2="100.8" stroke="#059669" stroke-width="2.4"/>
+<rect x="356.0" y="80.0" width="150.0" height="52.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="431.0" y="111.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Fusion 360</text>
+<text x="522.0" y="111.0" font-size="14" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">one program for all</text>
+<rect x="10.0" y="146.0" width="290.0" height="52.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="155.0" y="177.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">foreign STEP file, thicker wall</text>
+<line x1="304.0" y1="172.0" x2="350.0" y2="172.0" stroke="#d97706" stroke-width="2.4"/>
+<line x1="350.0" y1="172.0" x2="341.4" y2="177.2" stroke="#d97706" stroke-width="2.4"/>
+<line x1="350.0" y1="172.0" x2="341.4" y2="166.8" stroke="#d97706" stroke-width="2.4"/>
+<rect x="356.0" y="146.0" width="150.0" height="52.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="431.0" y="177.8" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Solid Edge</text>
+<text x="522.0" y="177.0" font-size="14" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">pull a face</text>
+</g>
+</svg>

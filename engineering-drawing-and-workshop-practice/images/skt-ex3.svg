@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 395 232" width="395" height="232" role="img">
+<title>A radio in oblique</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-3.9 -22.1)">
+<path d="M 50.0 70.0 L 290.0 70.0 L 323.9 36.1 L 83.9 36.1 Z" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 290.0 70.0 L 323.9 36.1 L 323.9 180.1 L 290.0 214.0 Z" fill="#60a5fa" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="50.0" y="70.0" width="240.0" height="144.0" fill="#93c5fd" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<circle cx="115.0" cy="142.0" r="40" fill="#475569" stroke="#1f2933" stroke-width="2"/>
+<circle cx="240.0" cy="170.0" r="13" fill="#fde68a" stroke="#1f2933" stroke-width="2"/>
+<rect x="180.0" y="92.0" width="90.0" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<text x="170.0" y="236.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">100 mm</text>
+<text x="26.0" y="146.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">60</text>
+<text x="362.0" y="58.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">20 mm</text>
+</g>
+</svg>

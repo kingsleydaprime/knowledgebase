@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 408 236" width="408" height="236" role="img">
+<title>A shaft in a hub</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-26.0 -26.0)">
+<clipPath id="h0"><path d="M 170.0 40.0 L 290.0 40.0 L 290.0 100.0 L 170.0 100.0 Z"/></clipPath><path d="M 170.0 40.0 L 290.0 40.0 L 290.0 100.0 L 170.0 100.0 Z" fill="#e5e7eb"/>
+<path d="M 110.0 100.0 L 170.0 40.0 M 122.7 100.0 L 182.7 40.0 M 135.5 100.0 L 195.5 40.0 M 148.2 100.0 L 208.2 40.0 M 160.9 100.0 L 220.9 40.0 M 173.6 100.0 L 233.6 40.0 M 186.4 100.0 L 246.4 40.0 M 199.1 100.0 L 259.1 40.0 M 211.8 100.0 L 271.8 40.0 M 224.6 100.0 L 284.6 40.0 M 237.3 100.0 L 297.3 40.0 M 250.0 100.0 L 310.0 40.0 M 262.7 100.0 L 322.7 40.0 M 275.5 100.0 L 335.5 40.0 M 288.2 100.0 L 348.2 40.0 M 300.9 100.0 L 360.9 40.0 M 313.6 100.0 L 373.6 40.0 M 326.4 100.0 L 386.4 40.0 M 339.1 100.0 L 399.1 40.0" stroke="#6b7280" stroke-width="1.1" clip-path="url(#h0)"/>
+<path d="M 170.0 40.0 L 290.0 40.0 L 290.0 100.0 L 170.0 100.0 Z" fill="none" stroke="#1f2933" stroke-width="2.4"/>
+<clipPath id="h3"><path d="M 170.0 160.0 L 290.0 160.0 L 290.0 220.0 L 170.0 220.0 Z"/></clipPath><path d="M 170.0 160.0 L 290.0 160.0 L 290.0 220.0 L 170.0 220.0 Z" fill="#e5e7eb"/>
+<path d="M 110.0 220.0 L 170.0 160.0 M 122.7 220.0 L 182.7 160.0 M 135.5 220.0 L 195.5 160.0 M 148.2 220.0 L 208.2 160.0 M 160.9 220.0 L 220.9 160.0 M 173.6 220.0 L 233.6 160.0 M 186.4 220.0 L 246.4 160.0 M 199.1 220.0 L 259.1 160.0 M 211.8 220.0 L 271.8 160.0 M 224.6 220.0 L 284.6 160.0 M 237.3 220.0 L 297.3 160.0 M 250.0 220.0 L 310.0 160.0 M 262.7 220.0 L 322.7 160.0 M 275.5 220.0 L 335.5 160.0 M 288.2 220.0 L 348.2 160.0 M 300.9 220.0 L 360.9 160.0 M 313.6 220.0 L 373.6 160.0 M 326.4 220.0 L 386.4 160.0 M 339.1 220.0 L 399.1 160.0" stroke="#6b7280" stroke-width="1.1" clip-path="url(#h3)"/>
+<path d="M 170.0 160.0 L 290.0 160.0 L 290.0 220.0 L 170.0 220.0 Z" fill="none" stroke="#1f2933" stroke-width="2.4"/>
+<rect x="60.0" y="100.0" width="340.0" height="60.0" fill="#ffffff" stroke="#1f2933" stroke-width="2.4" fill-opacity="1"/>
+<line x1="40.0" y1="130.0" x2="420.0" y2="130.0" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="14 4 3 4"/>
+<text x="110.0" y="122.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">shaft</text>
+<text x="230.0" y="244.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">hub</text>
+</g>
+</svg>

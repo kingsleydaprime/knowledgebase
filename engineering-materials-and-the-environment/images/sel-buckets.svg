@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 277" width="600" height="277" role="img">
+<title>Three buckets</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-15.7 20.0)">
+<path d="M 68 60 L 80 144 A 30 7 0 0 0 140 144 L 152 60 Z" stroke="#1f2933" stroke-width="2" fill="#60a5fa"/>
+<path d="M 68 60 A 42 10 0 1 0 152 60 A 42 10 0 1 0 68 60 Z" stroke="#1f2933" stroke-width="2" fill="#ffffff"/>
+<path d="M 68 60 Q 110 -6 152 60" stroke="#1f2933" stroke-width="2" fill="none"/>
+<text x="110.0" y="180.0" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">plastic</text>
+<path d="M 29.7 206 L 34.6 211.6 L 43.7 199.7" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="52.0" y="211.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">light, no rust</text>
+<path d="M 30.4 228.4 L 41.6 239.6 M 41.6 228.4 L 30.4 239.6" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="52.0" y="239.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">cracks in the sun</text>
+<path d="M 293 60 L 305 144 A 30 7 0 0 0 365 144 L 377 60 Z" stroke="#1f2933" stroke-width="2" fill="#94a3b8"/>
+<path d="M 293 60 A 42 10 0 1 0 377 60 A 42 10 0 1 0 293 60 Z" stroke="#1f2933" stroke-width="2" fill="#ffffff"/>
+<path d="M 293 60 Q 335 -6 377 60" stroke="#1f2933" stroke-width="2" fill="none"/>
+<text x="335.0" y="180.0" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">steel</text>
+<path d="M 254.7 206 L 259.6 211.6 L 268.7 199.7" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="277.0" y="211.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">strong, cheap</text>
+<path d="M 255.4 228.4 L 266.6 239.6 M 266.6 228.4 L 255.4 239.6" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="277.0" y="239.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">heavy, rusts</text>
+<path d="M 518 60 L 530 144 A 30 7 0 0 0 590 144 L 602 60 Z" stroke="#1f2933" stroke-width="2" fill="#e2e8f0"/>
+<path d="M 518 60 A 42 10 0 1 0 602 60 A 42 10 0 1 0 518 60 Z" stroke="#1f2933" stroke-width="2" fill="#ffffff"/>
+<path d="M 518 60 Q 560 -6 602 60" stroke="#1f2933" stroke-width="2" fill="none"/>
+<text x="560.0" y="180.0" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">aluminium</text>
+<path d="M 479.7 206 L 484.6 211.6 L 493.7 199.7" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="502.0" y="211.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">light, no rust</text>
+<path d="M 480.4 228.4 L 491.6 239.6 M 491.6 228.4 L 480.4 239.6" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="502.0" y="239.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">dents, dearer</text>
+</g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 281 269" width="281" height="269" role="img">
+<title>Three views to read</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-56.0 3.4)">
+<rect x="70.0" y="150.0" width="130.0" height="78.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="0"/>
+<line x1="174.0" y1="228.0" x2="174.0" y2="202.0" stroke="#6b7280" stroke-width="1.8" stroke-dasharray="7 5"/>
+<line x1="70.0" y1="228.0" x2="70.0" y2="150.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="70.0" y1="228.0" x2="200.0" y2="228.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="70.0" y1="150.0" x2="122.0" y2="150.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="122.0" y1="202.0" x2="122.0" y2="150.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="122.0" y1="202.0" x2="200.0" y2="202.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="200.0" y1="228.0" x2="200.0" y2="202.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="135.0" y="248.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">front</text>
+<rect x="242.0" y="150.0" width="78.0" height="78.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="0"/>
+<line x1="242.0" y1="228.0" x2="242.0" y2="150.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="242.0" y1="228.0" x2="320.0" y2="228.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="242.0" y1="202.0" x2="320.0" y2="202.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="242.0" y1="150.0" x2="320.0" y2="150.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="268.0" y1="228.0" x2="268.0" y2="202.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="320.0" y1="228.0" x2="320.0" y2="150.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="281.0" y="248.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">from the right</text>
+<rect x="70.0" y="30.0" width="130.0" height="78.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="0"/>
+<line x1="70.0" y1="108.0" x2="70.0" y2="30.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="70.0" y1="108.0" x2="200.0" y2="108.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="70.0" y1="30.0" x2="174.0" y2="30.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="122.0" y1="108.0" x2="122.0" y2="30.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="174.0" y1="82.0" x2="174.0" y2="30.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="174.0" y1="82.0" x2="200.0" y2="82.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="200.0" y1="108.0" x2="200.0" y2="82.0" stroke="#1f2933" stroke-width="2.6"/>
+<text x="135.0" y="21.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">top</text>
+</g>
+</svg>

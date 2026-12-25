@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 383 258" width="383" height="258" role="img">
+<title>The four angles</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(5.0 -6.0)">
+<line x1="60.0" y1="135.0" x2="360.0" y2="135.0" stroke="#2563eb" stroke-width="4"/>
+<line x1="210.0" y1="20.0" x2="210.0" y2="250.0" stroke="#2563eb" stroke-width="4"/>
+<text x="130.0" y="54.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1st</text>
+<text x="290.0" y="54.0" font-size="18" fill="#94a3b8" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2nd</text>
+<text x="290.0" y="169.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3rd</text>
+<text x="130.0" y="169.0" font-size="18" fill="#94a3b8" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4th</text>
+<path d="M 105.0 85.0 L 155.0 85.0 L 155.0 115.0 L 105.0 115.0 Z" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 265.0 200.0 L 315.0 200.0 L 315.0 230.0 L 265.0 230.0 Z" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 9 100 Q 24 86 39 100 Q 24 114 9 100 Z" stroke="#1f2933" stroke-width="2" fill="#ffffff"/>
+<circle cx="28.0" cy="100.0" r="5" fill="#1f2933" stroke="none"/>
+<text x="330.0" y="126.0" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">level plane</text>
+<text x="258.0" y="34.0" font-size="12.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">upright plane</text>
+</g>
+</svg>

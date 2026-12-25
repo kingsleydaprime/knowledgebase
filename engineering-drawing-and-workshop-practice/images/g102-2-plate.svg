@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 508 152" width="508" height="152" role="img">
+<title>A plate with two holes in section</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-16.0 6.0)">
+<clipPath id="h0"><path d="M 30.0 20.0 L 110.0 20.0 L 110.0 95.0 L 30.0 95.0 Z"/></clipPath><path d="M 30.0 20.0 L 110.0 20.0 L 110.0 95.0 L 30.0 95.0 Z" fill="#e5e7eb"/>
+<path d="M -45.0 95.0 L 30.0 20.0 M -32.3 95.0 L 42.7 20.0 M -19.5 95.0 L 55.5 20.0 M -6.8 95.0 L 68.2 20.0 M 5.9 95.0 L 80.9 20.0 M 18.6 95.0 L 93.6 20.0 M 31.4 95.0 L 106.4 20.0 M 44.1 95.0 L 119.1 20.0 M 56.8 95.0 L 131.8 20.0 M 69.6 95.0 L 144.6 20.0 M 82.3 95.0 L 157.3 20.0 M 95.0 95.0 L 170.0 20.0 M 107.7 95.0 L 182.7 20.0 M 120.5 95.0 L 195.5 20.0 M 133.2 95.0 L 208.2 20.0 M 145.9 95.0 L 220.9 20.0 M 158.6 95.0 L 233.6 20.0 M 171.4 95.0 L 246.4 20.0 M 184.1 95.0 L 259.1 20.0" stroke="#6b7280" stroke-width="1.1" clip-path="url(#h0)"/>
+<path d="M 30.0 20.0 L 110.0 20.0 L 110.0 95.0 L 30.0 95.0 Z" fill="none" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="30.0" y1="110.0" x2="110.0" y2="110.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="30.0" y1="105.0" x2="30.0" y2="115.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="110.0" y1="105.0" x2="110.0" y2="115.0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="70.0" y="128.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">20</text>
+<clipPath id="h7"><path d="M 190.0 20.0 L 290.0 20.0 L 290.0 95.0 L 190.0 95.0 Z"/></clipPath><path d="M 190.0 20.0 L 290.0 20.0 L 290.0 95.0 L 190.0 95.0 Z" fill="#e5e7eb"/>
+<path d="M 115.0 95.0 L 190.0 20.0 M 127.7 95.0 L 202.7 20.0 M 140.5 95.0 L 215.5 20.0 M 153.2 95.0 L 228.2 20.0 M 165.9 95.0 L 240.9 20.0 M 178.6 95.0 L 253.6 20.0 M 191.4 95.0 L 266.4 20.0 M 204.1 95.0 L 279.1 20.0 M 216.8 95.0 L 291.8 20.0 M 229.6 95.0 L 304.6 20.0 M 242.3 95.0 L 317.3 20.0 M 255.0 95.0 L 330.0 20.0 M 267.7 95.0 L 342.7 20.0 M 280.5 95.0 L 355.5 20.0 M 293.2 95.0 L 368.2 20.0 M 305.9 95.0 L 380.9 20.0 M 318.6 95.0 L 393.6 20.0 M 331.4 95.0 L 406.4 20.0 M 344.1 95.0 L 419.1 20.0 M 356.8 95.0 L 431.8 20.0" stroke="#6b7280" stroke-width="1.1" clip-path="url(#h7)"/>
+<path d="M 190.0 20.0 L 290.0 20.0 L 290.0 95.0 L 190.0 95.0 Z" fill="none" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="190.0" y1="110.0" x2="290.0" y2="110.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="190.0" y1="105.0" x2="190.0" y2="115.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="290.0" y1="105.0" x2="290.0" y2="115.0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="240.0" y="128.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">25</text>
+<clipPath id="h14"><path d="M 450.0 20.0 L 510.0 20.0 L 510.0 95.0 L 450.0 95.0 Z"/></clipPath><path d="M 450.0 20.0 L 510.0 20.0 L 510.0 95.0 L 450.0 95.0 Z" fill="#e5e7eb"/>
+<path d="M 375.0 95.0 L 450.0 20.0 M 387.7 95.0 L 462.7 20.0 M 400.5 95.0 L 475.5 20.0 M 413.2 95.0 L 488.2 20.0 M 425.9 95.0 L 500.9 20.0 M 438.6 95.0 L 513.6 20.0 M 451.4 95.0 L 526.4 20.0 M 464.1 95.0 L 539.1 20.0 M 476.8 95.0 L 551.8 20.0 M 489.6 95.0 L 564.6 20.0 M 502.3 95.0 L 577.3 20.0 M 515.0 95.0 L 590.0 20.0 M 527.7 95.0 L 602.7 20.0 M 540.5 95.0 L 615.5 20.0 M 553.2 95.0 L 628.2 20.0 M 565.9 95.0 L 640.9 20.0 M 578.6 95.0 L 653.6 20.0" stroke="#6b7280" stroke-width="1.1" clip-path="url(#h14)"/>
+<path d="M 450.0 20.0 L 510.0 20.0 L 510.0 95.0 L 450.0 95.0 Z" fill="none" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="450.0" y1="110.0" x2="510.0" y2="110.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="450.0" y1="105.0" x2="450.0" y2="115.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="510.0" y1="105.0" x2="510.0" y2="115.0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="480.0" y="128.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">15</text>
+<line x1="110.0" y1="20.0" x2="190.0" y2="20.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="110.0" y1="95.0" x2="190.0" y2="95.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="150.0" y1="8.0" x2="150.0" y2="106.0" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="14 4 3 4"/>
+<line x1="290.0" y1="20.0" x2="450.0" y2="20.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="290.0" y1="95.0" x2="450.0" y2="95.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="370.0" y1="8.0" x2="370.0" y2="106.0" stroke="#dc2626" stroke-width="1.4" stroke-dasharray="14 4 3 4"/>
+</g>
+</svg>

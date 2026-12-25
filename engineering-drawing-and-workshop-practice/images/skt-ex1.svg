@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 359 269" width="359" height="269" role="img">
+<title>A door at 1 to 20</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-21.6 -11.0)">
+<rect x="120.0" y="25.0" width="88.0" height="220.0" fill="#fde68a" stroke="#1f2933" stroke-width="2.5" fill-opacity="1"/>
+<circle cx="196.0" cy="140.0" r="4" fill="#1f2933" stroke="none"/>
+<line x1="100.0" y1="25.0" x2="100.0" y2="245.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="105.0" y1="25.0" x2="95.0" y2="25.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="105.0" y1="245.0" x2="95.0" y2="245.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="88.0" y="140.0" font-size="13.5" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">100 mm</text>
+<line x1="120.0" y1="258.0" x2="208.0" y2="258.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="120.0" y1="253.0" x2="120.0" y2="263.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="208.0" y1="253.0" x2="208.0" y2="263.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="164.0" y="263.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif"></text>
+<text x="250.0" y="262.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">40 mm</text>
+<text x="310.0" y="110.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">real door:</text>
+<text x="310.0" y="132.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2000 by 800 mm</text>
+</g>
+</svg>

@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 112" width="640" height="112" role="img">
+<title>The same plate in two materials</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="190.0" y="16.0" width="287.8" height="30.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="180.0" y="36.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="600" font-family="system-ui, sans-serif">steel (₦1,500 per kg)</text>
+<text x="485.8" y="36.0" font-size="14.5" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">₦23,550</text>
+<rect x="190.0" y="60.0" width="330.0" height="30.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="180.0" y="71.1" font-size="14" fill="#1f2933" text-anchor="end" font-weight="600" font-family="system-ui, sans-serif">aluminium (₦5,000 per</text>
+<text x="180.0" y="89.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="600" font-family="system-ui, sans-serif">kg)</text>
+<text x="528.0" y="80.0" font-size="14.5" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">₦27,000</text>
+</svg>
