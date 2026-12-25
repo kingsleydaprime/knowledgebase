@@ -2,17 +2,8 @@
 
     python3 scripts/diagrams/spring_batch9.py      # run from the vault root
 
-Output: backend/images/sb9-*.svg. Where a picture makes a claim the lessons also make (the
-operations pin moving 52 to 57 and migrations V019, polling counts against events, snapshot
-recovery after a drop, one-use tickets, one Redis subscription per server, judging by chat
-sequence numbers and resends, channels per chat, buffer growth to the close limit, the
-GraphQL call count, DataLoader batching and depth/cost), the claim is worked out here by a
-tiny model and asserted before anything is drawn, so a picture cannot disagree with its lesson.
-
-Authoring note (2026-12-15): no Maven and no Spring jars were available locally and no network
-installs were made, so every SseEmitter, RedisMessageListenerContainer, WebSocket handshake
-and Spring for GraphQL behaviour pictured here is this subject's chosen shape, not observed
-framework behaviour. Every such behaviour is on this batch's live-check entry (LIVE 166).
+Output: backend/images/sb9-*.svg. Where a picture says a number that the lesson says too, a small model works it out
+here first, so a picture can't disagree with its lesson. The lessons' own numbers come from the running app (labs/java).
 """
 import math
 import os
@@ -35,51 +26,6 @@ def graph(name, title, body, rankdir='LR', extra=''):
            f'edge [fontname="{FONT}", fontsize=11, color="{INK}", fontcolor="#374151", arrowsize=0.8];\n'
            f'{body}\n}}')
     save_dot(src, 'sb9-' + name + '.svg', title, OUT)
-
-
-# ---------------------------------------------------------------- pin and migrations
-
-def pin_model():
-    """52 = 15 public + 7 login + 30 permission at lesson 049, then each batch-9 addition."""
-    public, login, permission = 15, 7, 30
-    assert public + login + permission == 52
-    permission += 1                                             # 050 GET /kitchen/orders/stream
-    assert (public, login, permission) == (15, 7, 31) and public + login + permission == 53
-    permission += 1                                             # 051 POST /kitchen/stream-tickets
-    login += 2                                                  # 051 POST + GET /orders/{orderId}/stream-tickets|stream
-    assert (public, login, permission) == (15, 9, 32) and public + login + permission == 56
-    permission += 1                                             # 052 POST /orders/{id}/rider
-    login += 1                                                  # 052 POST /chat-tickets
-    assert (public, login, permission) == (15, 10, 33) and public + login + permission == 58
-    assert public + login + permission == 58                    # 053 adds no route
-    assert public + login + permission == 58                    # 054: /graphql is framework-held, +0 API ops
-    assert public + login + permission == 58                    # 055 adds no route
-    # The WebSocket handshake at /chat is not an MVC handler, so it adds no operation either.
-    assert 58 + 0 == 58
-    return public, login, permission
-
-
-def cells_model():
-    """Ten actions at lesson 049 (3 roles x 10 = 30 cells); KITCHEN_WATCH makes eleven."""
-    actions = 10
-    assert 3 * actions == 30
-    actions += 1                                                # kitchen:watch, lesson 050
-    assert actions == 11 and 3 * actions == 33
-
-
-def framework_handler_model():
-    """The audit inventory gains one framework handler, counted outside the API pin."""
-    api_ops = pin_model()[0] + pin_model()[1] + pin_model()[2]
-    inventory = api_ops + 1                                     # POST /graphql by spring-graphql
-    assert api_ops == 58 and inventory == 59
-
-
-def migration_model():
-    """Flyway continues this subject's sequence: V018 was lesson 048's number."""
-    migrations = [None, None, 'V019 riders_and_chat', None, None, None]
-    numbers = [int(m.split()[0][1:]) for m in migrations if m]
-    assert numbers == [19], numbers
-    assert 18 + 1 == 19                                         # 049-051 and 053-055 need none
 
 
 # ---------------------------------------------------------------- 050 polling, SSE, snapshot
@@ -143,219 +89,63 @@ def thread_model():
     assert per_server == 84 and per_server < tomcat_threads
 
 
-# ---------------------------------------------------------------- 052 WebSocket chat on one server
+# ---------------------------------------------------------------- 052 and 053 the chat
 
-def chat_seq_model():
-    last_seq = 6
-    stored = {}
+def chat_model():
+    """ON CONFLICT (order_id, sender_id, client_id) DO NOTHING, and the next number is the highest one plus one."""
+    chat = {('old', str(n)): n for n in range(1, 7)}            # messages 1 to 6
 
-    def store(sender, client_id):
-        key = (sender, client_id)
-        if key in stored:
-            return stored[key], False
-        seq = last_seq + 1 if not stored else max(stored.values()) + 1
-        stored[key] = seq
-        return seq, True
-    assert store('ada', 'c1') == (7, True)
-    assert store('ada', 'c1') == (7, False)                     # resend: same number, no new row
-    assert store('tunde', 'c1') == (8, True)                    # same clientId, other sender: new
-    assert len(stored) == 2
+    def send(sender, client_id):
+        chat.setdefault((sender, client_id), max(chat.values()) + 1)
+        return chat[sender, client_id]
+    assert [send('ada', 'c1'), send('ada', 'c1'), send('tunde', 'c1')] == [7, 7, 8] and len(chat) == 8
 
 
-def ping_model():
-    # Ping at t=0 answered, t=30 unanswered, t=60 sweep terminates: death noticed in about 60 s.
-    assert 30 + 30 == 60
+def missed_model():
+    """A phone's thread asks for everything after the last number it sent. News that got lost costs nothing."""
+    stored, sent, got = [], 9, []
+    for number, told in ((10, False), (11, False), (12, True)):
+        stored.append(number)
+        if told:
+            new = [n for n in stored if n > sent]
+            got += new
+            sent = got[-1]
+    assert got == [10, 11, 12]
 
 
-def history_model():
-    after, available, limit = 9, 66, 50
-    sent = list(range(after + 1, after + 1 + min(limit, available)))
-    assert sent[0] == 10 and sent[-1] == 59 and len(sent) == 50
-
-
-def payload_model():
-    max_frame = 16 * 1024
-    assert max_frame == 16384
-    assert 1000 < max_frame                                     # a longest legal body fits with room
-
-
-# ---------------------------------------------------------------- 053 many servers, gaps, slow phones
-
-def bus_model():
-    server1 = {42, 43}
-    server2 = {42, 44}
-    assert server1 & server2 == {42}
-    assert 43 not in server2 and 44 not in server1              # each server hears only its chats
-
-
-def gap_model():
-    last = 9
-    held = []
-    shown = []
-
-    def receive(seq):
-        nonlocal last
-        if seq <= last:
-            return 'ignore'
-        if seq == last + 1:
-            shown.append(seq)
-            last = seq
-            return 'show'
-        held.append(seq)
-        return 'hold'
-    assert receive(12) == 'hold' and shown == []
-    assert receive(10) == 'show'
-    assert receive(11) == 'show' and held == [12]
-    shown.append(held.pop(0))
-    assert shown == [10, 11, 12]
-    assert receive(11) == 'ignore'
-
-
-def buffer_model():
-    rate = 10 * 200                                             # 10 typing updates a second, 200 bytes each
-    assert rate == 2000
-    drop_at = 64 * 1024
-    close_at = 1024 * 1024
-    assert drop_at == 65536 and close_at == 1048576
-    assert drop_at / rate == 32.768
-    assert close_at / rate == 524.288
-    assert math.floor(close_at / rate) == 524 and round(close_at / rate / 60, 1) == 8.7
-
-
-def chat_bucket_model():
-    tokens, capacity, per_second = 10.0, 10.0, 5.0
-    results = []
-    for _ in range(11):
-        results.append(tokens >= 1)
-        if tokens >= 1:
-            tokens -= 1
-    assert results == [True] * 10 + [False]
-    tokens += 0.2 * per_second                                  # 200 ms later one token has refilled
-    assert tokens == 1.0 and tokens >= 1
-
-
-def socket_limit_model():
-    per_user_limit = 5
-    assert 5 >= per_user_limit                                  # five held: the sixth is refused
-    assert 6 > per_user_limit
-
-
-def jitter_model():
-    phones = 3000
-    # Attempt-0 wait is 1000 ms scaled by a uniform 0.5 to 1.0: a 500 ms window, not one instant.
-    window_start, window_end = 500, 1000
-    assert window_end - window_start == 500
-    in_first_100ms = phones * 100 // (window_end - window_start)
-    assert in_first_100ms == 600 and in_first_100ms < phones
-
-
-# ---------------------------------------------------------------- 054 GraphQL schema and resolvers
+# ---------------------------------------------------------------- 054 and 055 GraphQL
 
 def rest_calls_model():
-    calls = {'order': 1, 'itsDish': 1, 'me': 1, 'myOrders': 1, 'dishPerRecentOrder': 3}
+    calls = {'the order': 1, 'its dish': 1, 'me': 1, 'my orders': 1, 'a dish for each of three orders': 3}
     assert sum(calls.values()) == 7
-    assert 7 == sum(calls.values()) and 1 < 7                   # one GraphQL request replaces seven
 
 
-def list_cap_model():
-    cap = 50
-    assert min(1000000, cap) == 50
-    assert min(20, cap) == 20
-    assert min(50, cap) == 50
-
-
-def money_model():
-    price_naira = 1500
-    assert price_naira * 100 == 150000                          # kobo in the GraphQL Money type
-
-
-# ---------------------------------------------------------------- 055 N+1, depth and cost
-
-def dataloader_model():
-    orders = 20
-    naive = 1 + orders
-    assert naive == 21
-    batched = 1 + 1
-    assert batched == 2
-    dish_ids = [1] * 10 + [4] * 6 + [7] * 4
-    assert len(dish_ids) == 20 and len(set(dish_ids)) == 3
-    assert 30 + 1 == 31                                         # the worked-problem numbers
-
-
-def depth(tree):
-    if not isinstance(tree, dict):
-        return 0
-    if not tree:
-        return 1
-    return 1 + max(depth(child) for child in tree.values())
-
-
-def cost_field(field, node, firsts=None):
-    """Scalar 1; object field 1 + children; a connection field multiplies its whole child sum by first."""
-    firsts = firsts or {}
-    if not isinstance(node, dict):
-        return 1
-    children = {name: cost_field(name, child, firsts) for name, child in node.items()}
-    if field in firsts:
-        return sum(children.values()) * min(firsts[field], 50)
-    return 1 + sum(children.values())
-
-
-def cost(node, firsts=None):
-    """Cost of a whole query: the sum of its root field costs, no extra root charge."""
-    return sum(cost_field(name, child, firsts) for name, child in node.items())
+def cost(fields):
+    """The same sum as CostLimit.java. A field is None, or its children, or (limit, children)."""
+    total = 0
+    for inside in fields.values():
+        limit, inside = inside if isinstance(inside, tuple) else (1, inside)
+        total += 1 + min(max(limit, 1), 50) * cost(inside or {})
+    return total
 
 
 def cost_model():
-    order_screen = {
-        'order': {'id': 1, 'status': 1, 'total': {'amount': 1, 'currency': 1},
-                  'dish': {'name': 1, 'thumbnailUrl': 1}},
-        'me': {'name': 1,
-               'orders': {'edges': {'node': {'id': 1, 'status': 1, 'dish': {'name': 1}}},
-                          'pageInfo': {'hasNextPage': 1}}},
-    }
-    # orders connection with first=3: edges = 1 + node(1 + id + status + dish(1+name)) = 6;
-    # pageInfo = 1 + 1 = 2; orders = (6 + 2) * 3 = 24; me = 1 + 1 + 24 = 26; order = 9.
-    assert cost_field('order', order_screen['order']) == 9
-    assert cost_field('me', order_screen['me'], {'orders': 3}) == 26
-    friendly = cost(order_screen, {'orders': 3})
-    assert friendly == 35 and friendly < 1000, friendly
-    hostile = {'menu': {'edges': {'node': {'orders': {'edges': {'node': {'dish': {'name': 1}}}}}}}}
-    hostile_cost = cost(hostile, {'menu': 50, 'orders': 50})
-    assert hostile_cost == 10100, hostile_cost
-    assert hostile_cost > 1000
-    plain_menu = {'menu': {'edges': {'node': {'name': 1, 'price': {'amount': 1, 'currency': 1},
-                                              'portionsLeft': 1}}}}
-    assert cost(plain_menu, {'menu': 50}) == 350 and cost(plain_menu, {'menu': 50}) <= 1000
-    assert depth(hostile) == 8, depth(hostile)                  # menu,edges,node,orders,edges,node,dish,name
-    assert depth({'order': {'dish': {'name': 1}}}) == 3
-    assert 6 < depth(hostile)                                   # max depth 6 refuses it before resolvers
+    screen = {'order': {'status': None, 'total': {'amount': None}, 'dish': {'name': None}},
+              'me': {'name': None, 'orders': (3, {'items': {'id': None, 'dish': {'name': None}}})}}
+    menu = (50, {'name': None, 'price': {'amount': None, 'currency': None}})
+    assert cost(screen) == 21 and cost({'menu': menu}) == 201
+    assert cost({f'a{i}': menu for i in range(5)}) == 1005 and cost({f'a{i}': menu for i in range(100)}) == 20100
 
 
 def all_models():
-    pin_model()
-    cells_model()
-    framework_handler_model()
-    migration_model()
     polling_model()
     snapshot_model()
     ticket_model()
     pubsub_model()
     thread_model()
-    chat_seq_model()
-    ping_model()
-    history_model()
-    payload_model()
-    bus_model()
-    gap_model()
-    buffer_model()
-    chat_bucket_model()
-    socket_limit_model()
-    jitter_model()
+    chat_model()
+    missed_model()
     rest_calls_model()
-    list_cap_model()
-    money_model()
-    dataloader_model()
     cost_model()
 
 
@@ -408,114 +198,95 @@ def pubsub():
       a1 -> sa; b1 -> sb; c1 -> sc;''')
 
 
+RED = '#fee2e2'
+
+
 def upgrade():
-    all_models()
-    graph('upgrade', 'Checks before the upgrade: the phone asks for GET chat with a one-use '
-          'ticket, the server refuses a bad Origin with 403 and a used or missing ticket with '
-          '401 by writing on the raw socket, and only then answers 101 Switching Protocols, '
-          'after which no MVC interceptor runs on the frames', f'''
-      ask [label="GET chat with Upgrade websocket\\nand a one-use ticket for this order"];
-      origin [label="Origin present and not ours: 403\\nno page check exists unless WebSockets have no CORS"];
-      ticket [label="ticket consumed once, 30 seconds\\nmissing or used: 401, socket closed"];
-      open [label="101 Switching Protocols\\nframes flow both ways from here", fillcolor="{FILL['ok']}"];
-      ask -> origin -> ticket -> open;''')
+    graph('upgrade', 'What happens before the chat is open. The phone sends an ordinary GET with a ticket, and asks to '
+          'change to a WebSocket. A page from a foreign website gets 403. A used ticket gets 401. A stranger to this order '
+          'gets 404. Whoever passes gets 101, and from then on both sides may talk', f'''
+      ask [label="GET /orders/42/chat?ticket=…\\nUpgrade: websocket"]; site [label="from our website?"];
+      who [label="is the ticket good?"]; may [label="Ada, or the rider\\nof order 42?"];
+      open [label="101\\nboth sides may talk now", fillcolor="{FILL['ok']}"];
+      a [label="403", fillcolor="{RED}"]; b [label="401", fillcolor="{RED}"]; c [label="404", fillcolor="{RED}"];
+      ask -> site; site -> who [label="yes"]; who -> may [label="yes"]; may -> open [label="yes"];
+      site -> a [label="no"]; who -> b [label="no"]; may -> c [label="no"];
+      {{rank=same; site; a}} {{rank=same; who; b}} {{rank=same; may; c}}''')
 
 
 def resend():
-    all_models()
-    graph('resend', 'A resend stored once: Ada sends with client id c1 and it is stored as '
-          'message 7, the acknowledgement is lost so her phone sends c1 again and gets 7 back '
-          'with no second row, and Tunde sends his own c1 which is a different sender and '
-          'becomes message 8, two rows in all', f'''
-      first [label="Ada sends c1: gate is on the left\\nstored once as seq 7, ack lost"];
-      again [label="Ada resends c1\\nfound already stored, acked 7, still one row"];
-      tunde [label="Tunde sends his own c1\\ndifferent sender, stored as seq 8", fillcolor="{FILL['ok']}"];
-      first -> again -> tunde;''')
+    graph('resend', 'A message that is sent twice is kept once. Ada sends c1, and it becomes message 7. Her connection '
+          'breaks before she sees it, so her phone sends c1 again. The database knows c1 from Ada, and nothing happens. '
+          'Tunde also uses the name c1, but he is somebody else, so his becomes message 8', f'''
+      t [label="Tunde sends c1"]; eight [label="kept as message 8", fillcolor="{FILL['ok']}"];
+      again [label="Ada sends c1 again\\nbecause she saw nothing"]; same [label="Ada and c1? We have that.\\nNothing happens", fillcolor="#fef9c3"];
+      a [label="Ada sends c1"]; seven [label="kept as message 7", fillcolor="{FILL['ok']}"];
+      t -> eight; again -> same; a -> seven;''')
 
 
 def chat_bus():
-    all_models()
-    graph('chat-bus', 'One Redis channel per chat: server 1 holds sockets for orders 42 and 43 '
-          'so it subscribes to chat 42 and chat 43, server 2 holds 42 and 44, a message stored '
-          'by server 2 on chat 42 reaches both servers and each passes it to its own sockets '
-          'in room 42, and the last socket leaving unsubscribes', f'''
-      join [label="first socket for order 42 joins a server\\nthat server subscribes to chat:42"];
-      store [label="Tunde on server 2: stored in Postgres as seq 11\\nthen published on chat:42"];
-      both [label="servers 1 and 2 both subscribed to chat:42\\neach fans out to its room 42 sockets"];
-      leave [label="last socket for an order leaves\\nthe server unsubscribes that channel", fillcolor="{FILL['ok']}"];
-      join -> store -> both -> leave;''')
+    graph('chat-bus', 'Two copies of the app and one chat. Tunde writes to copy B. B keeps the message in PostgreSQL, and '
+          'then sends only the number 42 through Redis. Copy A hears it, and the thread of Ada\'s phone reads the new '
+          'message from PostgreSQL', f'''
+      tunde [label="Tunde"]; b [label="copy B"]; pg [label="PostgreSQL\\nhas the messages", shape=cylinder, style=filled];
+      redis [label="Redis\\nchannel chats"]; a [label="copy A"]; ada [label="Ada", fillcolor="{FILL['ok']}"];
+      tunde -> b [label="I'm outside"]; b -> pg [label="1. keep message 11"]; b -> redis [label="2. 42"];
+      redis -> a [label="3. 42"]; pg -> a [label="4. what's after 10?", dir=both]; a -> ada [label="5. message 11"];''')
 
 
 def gap_fill():
-    all_models()
-    graph('gap-fill', 'A gap noticed and filled: the phone has shown up to message 9, message 12 '
-          'arrives so it holds 12 and asks for history after 9, 10 and 11 come back from '
-          'Postgres and are shown in order followed by the held 12, and a repeat of 11 later '
-          'is ignored', f'''
-      held12 [label="shown up to 9, then 12 arrives\\n12 is held, history after 9 requested"];
-      back [label="10 and 11 return from Postgres\\nshown 10, 11, then the held 12", fillcolor="{FILL['ok']}"];
-      repeat [label="11 arrives again later\\n11 is not after 12, so it is ignored"];
-      held12 -> back -> repeat;''')
+    graph('gap-fill', 'Lost news does no harm. This phone has message 9. The news of 10 and 11 got lost while Redis was '
+          'away. Then the news of message 12 comes, and the thread asks for everything after 9. So the phone gets 10, 11 '
+          'and 12 in the right order', f'''
+      nine [label="the phone has\\nmessage 9"]; lost [label="10 and 11 are kept\\nbut nobody tells us", fillcolor="{RED}"];
+      news [label="12 is kept\\nand we're told"]; ask [label="what comes\\nafter 9?"];
+      all [label="10, 11, 12", fillcolor="{FILL['ok']}"];
+      nine -> lost -> news -> ask -> all;''')
 
 
 def slow_phone():
-    all_models()
-    graph('slow-phone', 'A phone that stops reading: typing updates at 10 a second of 200 bytes '
-          'grow its buffer by 2000 bytes a second, typing is dropped once 65536 bytes wait at '
-          'about 33 seconds, and with the drop turned off the socket is closed with 1013 at '
-          '1048576 bytes after about 524 seconds so memory cannot grow without end', f'''
-      grow [label="phone stops reading, typing keeps coming\\nbuffer grows 2000 bytes a second"];
-      drop [label="at 65536 bytes waiting, about 33 seconds\\ntyping updates are dropped, chat kept"];
-      close [label="at 1048576 bytes, about 524 seconds\\nclosed 1013, reconnect catches up from Postgres", fillcolor="#fee2e2"];
-      grow -> drop -> close;''')
+    graph('slow-phone', 'A phone that stops reading. Its thread has at most 50 messages in its hand and waits for the '
+          'phone. All other messages stay in PostgreSQL. After about 20 seconds Tomcat gives up and the phone is let go. '
+          'The other phones have their own threads and notice nothing', f'''
+      pg [label="PostgreSQL\\nall the messages", shape=cylinder, style=filled];
+      t1 [label="Tunde's thread waits\\nwith 50 messages at most"]; p1 [label="Tunde's phone\\nis frozen", fillcolor="{RED}"];
+      gone [label="let go after 20 s"]; t2 [label="Ada's thread"]; p2 [label="Ada's phone\\nhears at once", fillcolor="{FILL['ok']}"];
+      pg -> t1 -> p1 -> gone; pg -> t2 -> p2;''')
 
 
 def doors():
-    all_models()
-    graph('doors', 'Two doors one kitchen: REST controllers and GraphQL resolvers both call the '
-          'same menu orders and payments services where every rule and permission lives, those '
-          'call the same repositories and Postgres, and a second door with its own copy of the '
-          'rules would be a second set of bugs', f'''
-      rest [label="REST controllers\\nvalidation, gate, presenters"];
-      gql [label="GraphQL resolvers at POST graphql\\ncontext carries the logged-in user"];
-      svc [label="same services, same rules\\nthe 20 plate limit lives here once", fillcolor="{FILL['ok']}"];
-      pg [label="same repositories and Postgres\\nno SQL in the GraphQL layer"];
+    graph('doors', 'Two doors and one kitchen. REST and GraphQL both call the same services. The rules are in there, for '
+          'example at most 20 plates, and who may see an order. Behind the services is the same database', f'''
+      rest [label="REST\\nmany addresses"]; gql [label="GraphQL\\nPOST /graphql"];
+      svc [label="MenuService, OrdersService\\nall the rules", fillcolor="{FILL['ok']}"]; pg [label="PostgreSQL", shape=cylinder, style=filled];
       rest -> svc; gql -> svc; svc -> pg;''')
 
 
 def one_request():
-    all_models()
-    graph('one-request', 'The order screen in one request: REST needs 7 calls for the order its '
-          'dish the customer and three more dishes, while one GraphQL query asks for exactly '
-          'the fields the screen shows and gets exactly that shape back in a single round trip', f'''
-      rest [label="REST: order, dish, me, my orders\\nplus a dish call for each of 3 orders, 7 calls"];
-      gql [label="one GraphQL query names every field\\norder dish me and recent orders together"];
-      back [label="answer has exactly the asked shape\\n1 round trip instead of 7", fillcolor="{FILL['ok']}"];
-      rest -> gql -> back;''')
+    graph('one-request', 'The same screen twice. With REST the phone asks 7 times: for the order, its dish, me, my orders, '
+          'and a dish for each of three orders. With GraphQL it asks once, and gets the fields that it named', f'''
+      b [label="with GraphQL"]; g [label="one query that names\\nevery field", fillcolor="{FILL['ok']}"]; g1 [label="1 request"];
+      a [label="with REST"]; r [label="order · its dish · me · my orders\\n3 more dishes", fillcolor="{RED}"]; r7 [label="7 requests"];
+      b -> g -> g1; a -> r -> r7;''')
 
 
 def dataloader():
-    all_models()
-    graph('dataloader', 'N plus 1 fixed by batching: 20 orders each asking for their dish run '
-          '1 query for the orders and 20 for the dishes, 21 in all, while a batch mapping '
-          'collects the 20 dish ids, 3 of them distinct, and loads them with one query, '
-          '2 queries in all', f'''
-      naive [label="20 orders, each Order dish loads alone\\n1 plus 20 queries, 21 in all", fillcolor="#fee2e2"];
-      batch [label="batch collects all dish ids in one tick\\ndistinct ids 1, 4 and 7"];
-      two [label="one findByIds query for every dish\\n2 queries in all, results mapped back by id", fillcolor="{FILL['ok']}"];
-      naive -> batch -> two;''')
+    orders, dishes = 50, 20
+    assert (orders, orders // dishes) == (50, 2)
+    graph('dataloader', 'Fifty orders that need their dishes. Before, our method ran 50 times and asked for one dish each '
+          'time. Now GraphQL collects the 50 orders and calls it once, and one SQL query gets all 20 dishes', f'''
+      b [label="now: 50 orders"]; b1 [label="our method runs once\\nwith the whole list"]; b2 [label="one SQL query\\nfor 20 dishes", fillcolor="{FILL['ok']}"];
+      a [label="before: 50 orders"]; a1 [label="our method runs 50 times\\none dish each time", fillcolor="{RED}"];
+      b -> b1 -> b2; a -> a1;''')
 
 
 def cost_limit():
-    all_models()
-    graph('cost-limit', 'Refusing expensive queries before any resolver runs: the hostile query '
-          'is 8 fields deep against a maximum of 6 and costs 10100 against a budget of 1000 '
-          'because menu times orders multiplies 50 by 50, while the phone screen query costs '
-          '35 and a plain 50 dish menu costs 350, both inside the budget', f'''
-      screens [label="order screen costs 35, plain menu 350\\nbudget is 1000, depth limit 6"];
-      hostile [label="menu 50 times orders 50 nested\\ncost 10100, depth 8", fillcolor="#fee2e2"];
-      refuse [label="refused before any resolver runs\\nalias floods pay the same cost per alias", fillcolor="{FILL['ok']}"];
-      screens -> hostile -> refuse;''')
+    graph('cost-limit', 'What a query costs is counted before it runs. The screen of the phone costs 21. The whole menu '
+          'costs 201. The menu five times costs 1005 and is refused, because the most is 1000. Nothing has asked the '
+          'database by then', f'''
+      s [label="the phone's screen: 21"]; m [label="the menu: 201"]; f [label="the menu 5 times: 1005"];
+      c [label="CostLimit\\nat most 1000"]; ok [label="runs", fillcolor="{FILL['ok']}"]; no [label="refused\\nbefore anything runs", fillcolor="{RED}"];
+      s -> c; m -> c; f -> c; c -> ok [label="21, 201"]; c -> no [label="1005"];''')
 
 
 if __name__ == '__main__':
@@ -533,4 +304,4 @@ if __name__ == '__main__':
     one_request()
     dataloader()
     cost_limit()
-    print('sb9 pin 52 -> 58;', pin_model(), '; cells 30 -> 33; framework handlers 59; migration V019; models passed')
+    print('sb9: the models agree, and the pictures are drawn')

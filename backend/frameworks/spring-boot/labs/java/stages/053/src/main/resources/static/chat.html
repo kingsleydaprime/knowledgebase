@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Mama Put: the chat</title>
+<style>
+  body { font: 1.2rem system-ui; max-width: 30rem; margin: 1.5rem auto; padding: 0 1rem; }
+  ol { list-style: none; padding: 0; } input, button { font: inherit; }
+  li { width: fit-content; max-width: 75%; margin: .4rem 0; padding: .4rem .8rem; border-radius: 1rem; background: #eee; }
+  .mine { margin-left: auto; background: #cdeccd; } .waiting { opacity: .5; }
+</style>
+
+<h1>Your order <span id="order"></span></h1>
+<p id="state">Please log in.</p>
+<form id="login">
+  <input name="email" type="email" placeholder="Email" required>
+  <input name="password" type="password" placeholder="Password" required>
+  <button>Log in</button>
+</form>
+<ol id="list"></ol>
+<form id="write" hidden>
+  <input name="text" maxlength="1000" placeholder="Write something" autocomplete="off" required>
+  <button>Send</button>
+</form>
+
+<script>
+  const PATH = `/orders/${new URLSearchParams(location.search).get('order')}/chat`;
+  const byId = (id) => document.getElementById(id);
+  const messages = [];
+  const waiting = new Map();   // written, but we haven't seen them come back yet
+  let tokens, socket, lastSign, tries = 0, lastTyping = 0, quiet;
+
+  async function post(path, body, headers = {}) {
+    const answer = await fetch(path, { method: 'POST', body: JSON.stringify(body),
+      headers: { 'Content-Type': 'application/json', ...headers } });
+    if (!answer.ok) throw new Error(`${path} says ${answer.status}`);
+    return (await answer.json()).data;
+  }
+
+  function keep(answer) {   // a new token a minute before the old one ends
+    tokens = { ...answer, until: Date.now() + (answer.expiresIn - 60) * 1000 };
+  }
+
+  async function connect() {
+    let ticket;
+    try {
+      if (Date.now() > tokens.until) keep(await post('/auth/refresh', { refreshToken: tokens.refreshToken }));
+      ({ ticket } = await post('/stream-tickets', { path: PATH }, { Authorization: `Bearer ${tokens.accessToken}` }));
+    } catch (error) {
+      return comeBack();
+    }
+    const last = messages.at(-1)?.number ?? 0;
+    socket = new WebSocket(`${location.origin.replace('http', 'ws')}${PATH}?ticket=${ticket}&after=${last}`);
+    lastSign = Date.now();
+    socket.onopen = () => { tries = 0; show('Connected'); waiting.forEach(push); };   // maybe the server never got these
+    socket.onmessage = (event) => hear(JSON.parse(event.data));
+    socket.onclose = (event) => {
+      if (event.code === 1008) return show('This chat is over.');
+      if (event.code === 1007) waiting.clear();   // the server doesn't want these, so don't send them again
+      comeBack();
+    };
+  }
+
+  function comeBack() {
+    if (socket) socket.onopen = socket.onmessage = socket.onclose = null;
+    socket?.close();
+    socket = null;
+    show('Not connected. Trying again…');
+    const wait = Math.min(30_000, 1000 * 2 ** tries++);   // 1 second, 2, 4, … and at most 30
+    setTimeout(connect, wait * (0.5 + Math.random() / 2));   // not everybody at the same moment
+  }
+
+  setInterval(() => {   // two pings are missing, so there's nobody at the other end
+    if (socket && Date.now() - lastSign > 70_000) comeBack();
+  }, 5000);
+
+  function hear(message) {
+    lastSign = Date.now();
+    if (message.type === 'typing') {
+      show('Writing…');
+      clearTimeout(quiet);
+      quiet = setTimeout(() => socket && show('Connected'), 4000);
+    }
+    if (message.type !== 'message') return;
+    if (message.mine) waiting.delete(message.clientId);
+    messages.push(message);
+    show('Connected');
+  }
+
+  function push(text, clientId) {
+    if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ type: 'send', clientId, text }));
+  }
+
+  function show(state) {
+    byId('state').textContent = state;
+    const line = (text, kind) => {
+      const item = document.createElement('li');
+      item.className = kind;
+      item.textContent = text;   // text, never HTML
+      return item;
+    };
+    byId('list').replaceChildren(...messages.map((message) => line(message.text, message.mine ? 'mine' : '')),
+      ...[...waiting.values()].map((text) => line(text, 'mine waiting')));
+  }
+
+  byId('order').textContent = new URLSearchParams(location.search).get('order');
+
+  byId('write').oninput = () => {   // tell the other one, but only every two seconds
+    if (Date.now() - lastTyping < 2000 || socket?.readyState !== WebSocket.OPEN) return;
+    lastTyping = Date.now();
+    socket.send(JSON.stringify({ type: 'typing' }));
+  };
+
+  byId('write').onsubmit = (event) => {
+    event.preventDefault();
+    const text = event.target.text.value.trim();
+    if (!text) return;
+    const clientId = crypto.randomUUID();
+    waiting.set(clientId, text);
+    push(text, clientId);
+    event.target.reset();
+    show(byId('state').textContent);
+  };
+
+  byId('login').onsubmit = async (event) => {
+    event.preventDefault();
+    try {
+      keep(await post('/auth/login', Object.fromEntries(new FormData(event.target))));
+      event.target.hidden = true;
+      byId('write').hidden = false;
+      connect();
+    } catch (error) {
+      show(error.message);
+    }
+  };
+</script>

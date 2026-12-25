@@ -25913,7 +25913,6 @@
     "ffeeb347-0382-4c35-9a55-57113cffcb0e": "backend/frameworks/spring-boot/05-what-real-products-need/052-websockets-1.md#Step 1: Mama sends a rider",
     "ca1af398-e98a-4994-99cd-c148fb2f0a84": "backend/frameworks/spring-boot/05-what-real-products-need/052-websockets-1.md#Step 1: riders and chats",
     "b7ebb4ff-b91e-4146-a1a4-6adf97174641": "backend/frameworks/spring-boot/05-what-real-products-need/052-websockets-1.md#Step 2: keep each message once",
-    "22701fd4-cd2a-4b12-be76-eb7ad6db0f3b": "backend/frameworks/spring-boot/05-what-real-products-need/052-websockets-1.md#Step 2: the chat without PostgreSQL",
     "ab97e6fd-ef6c-41d9-8697-0153b9b7b020": "backend/frameworks/spring-boot/05-what-real-products-need/052-websockets-1.md#Step 3: who may write and read",
     "9e2f043f-8176-43d1-8fdf-0fcb7085bdb7": "backend/frameworks/spring-boot/05-what-real-products-need/052-websockets-1.md#Step 4: what a phone may say",
     "3561939c-66e8-4a17-bba9-2cf36b025fd2": "backend/frameworks/spring-boot/05-what-real-products-need/052-websockets-1.md#Step 5: one phone, one thread",

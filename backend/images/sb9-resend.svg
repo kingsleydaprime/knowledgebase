@@ -1,30 +1,45 @@
-<svg role="img" width="801pt" height="73pt"
- viewBox="0.00 0.00 801.00 73.00" xmlns="http://www.w3.org/2000/svg">
-<title>A resend stored once: Ada sends with client id c1 and it is stored as message 7, the acknowledgement is lost so her phone sends c1 again and gets 7 back with no second row, and Tunde sends his own c1 which is a different sender and becomes message 8, two rows in all.</title>
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 782.8,-55.08 782.8,18 -18,18"/>
+<svg role="img" width="421pt" height="196pt"
+ viewBox="0.00 0.00 421.00 196.00" xmlns="http://www.w3.org/2000/svg">
+<title>A message that is sent twice is kept once. Ada sends c1, and it becomes message 7. Her connection breaks before she sees it, so her phone sends c1 again. The database knows c1 from Ada, and nothing happens. Tunde also uses the name c1, but he is somebody else, so his becomes message 8.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 178)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-178 402.95,-178 402.95,18 -18,18"/>
 <g id="node1" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M198.6,-37.08C198.6,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 198.6,0 198.6,0 204.6,0 210.6,-6 210.6,-12 210.6,-12 210.6,-25.08 210.6,-25.08 210.6,-31.08 204.6,-37.08 198.6,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="105.3" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ada sends c1: gate is on the left</text>
-<text xml:space="preserve" text-anchor="middle" x="105.3" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">stored once as seq 7, ack lost</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M132.22,-36C132.22,-36 40.13,-36 40.13,-36 34.13,-36 28.13,-30 28.13,-24 28.13,-24 28.13,-12 28.13,-12 28.13,-6 34.13,0 40.13,0 40.13,0 132.22,0 132.22,0 138.22,0 144.22,-6 144.22,-12 144.22,-12 144.22,-24 144.22,-24 144.22,-30 138.22,-36 132.22,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="86.18" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Tunde sends c1</text>
 </g>
 <g id="node2" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M506.45,-37.08C506.45,-37.08 254.6,-37.08 254.6,-37.08 248.6,-37.08 242.6,-31.08 242.6,-25.08 242.6,-25.08 242.6,-12 242.6,-12 242.6,-6 248.6,0 254.6,0 254.6,0 506.45,0 506.45,0 512.45,0 518.45,-6 518.45,-12 518.45,-12 518.45,-25.08 518.45,-25.08 518.45,-31.08 512.45,-37.08 506.45,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="380.52" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ada resends c1</text>
-<text xml:space="preserve" text-anchor="middle" x="380.52" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">found already stored, acked 7, still one row</text>
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M349.32,-36C349.32,-36 239.97,-36 239.97,-36 233.97,-36 227.97,-30 227.97,-24 227.97,-24 227.97,-12 227.97,-12 227.97,-6 233.97,0 239.97,0 239.97,0 349.32,0 349.32,0 355.32,0 361.32,-6 361.32,-12 361.32,-12 361.32,-24 361.32,-24 361.32,-30 355.32,-36 349.32,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="294.65" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">kept as message 8</text>
 </g>
 <g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M211.15,-18.54C218.35,-18.54 225.67,-18.54 233.03,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="232.85,-21.34 240.85,-18.54 232.85,-15.74 232.85,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M144.69,-18C167.34,-18 193.67,-18 217.83,-18"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="217.81,-20.8 225.81,-18 217.81,-15.2 217.81,-20.8"/>
 </g>
 <g id="node3" class="node">
-<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M752.8,-37.08C752.8,-37.08 562.45,-37.08 562.45,-37.08 556.45,-37.08 550.45,-31.08 550.45,-25.08 550.45,-25.08 550.45,-12 550.45,-12 550.45,-6 556.45,0 562.45,0 562.45,0 752.8,0 752.8,0 758.8,0 764.8,-6 764.8,-12 764.8,-12 764.8,-25.08 764.8,-25.08 764.8,-31.08 758.8,-37.08 752.8,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="657.62" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Tunde sends his own c1</text>
-<text xml:space="preserve" text-anchor="middle" x="657.62" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">different sender, stored as seq 8</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M160.35,-98.54C160.35,-98.54 12,-98.54 12,-98.54 6,-98.54 0,-92.54 0,-86.54 0,-86.54 0,-73.46 0,-73.46 0,-67.46 6,-61.46 12,-61.46 12,-61.46 160.35,-61.46 160.35,-61.46 166.35,-61.46 172.35,-67.46 172.35,-73.46 172.35,-73.46 172.35,-86.54 172.35,-86.54 172.35,-92.54 166.35,-98.54 160.35,-98.54"/>
+<text xml:space="preserve" text-anchor="middle" x="86.18" y="-81.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ada sends c1 again</text>
+<text xml:space="preserve" text-anchor="middle" x="86.18" y="-67.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">because she saw nothing</text>
+</g>
+<g id="node4" class="node">
+<path fill="#fef9c3" stroke="#1f2933" stroke-width="1.3" d="M372.95,-98.54C372.95,-98.54 216.35,-98.54 216.35,-98.54 210.35,-98.54 204.35,-92.54 204.35,-86.54 204.35,-86.54 204.35,-73.46 204.35,-73.46 204.35,-67.46 210.35,-61.46 216.35,-61.46 216.35,-61.46 372.95,-61.46 372.95,-61.46 378.95,-61.46 384.95,-67.46 384.95,-73.46 384.95,-73.46 384.95,-86.54 384.95,-86.54 384.95,-92.54 378.95,-98.54 372.95,-98.54"/>
+<text xml:space="preserve" text-anchor="middle" x="294.65" y="-81.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ada and c1? We have that.</text>
+<text xml:space="preserve" text-anchor="middle" x="294.65" y="-67.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Nothing happens</text>
 </g>
 <g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M519.07,-18.54C526.35,-18.54 533.62,-18.54 540.81,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="540.36,-21.34 548.36,-18.54 540.36,-15.74 540.36,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M172.95,-80C180.11,-80 187.4,-80 194.65,-80"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="194.3,-82.8 202.3,-80 194.3,-77.2 194.3,-82.8"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M125.48,-160C125.48,-160 46.88,-160 46.88,-160 40.88,-160 34.88,-154 34.88,-148 34.88,-148 34.88,-136 34.88,-136 34.88,-130 40.88,-124 46.88,-124 46.88,-124 125.48,-124 125.48,-124 131.48,-124 137.48,-130 137.48,-136 137.48,-136 137.48,-148 137.48,-148 137.48,-154 131.48,-160 125.48,-160"/>
+<text xml:space="preserve" text-anchor="middle" x="86.18" y="-136.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ada sends c1</text>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M349.32,-160C349.32,-160 239.97,-160 239.97,-160 233.97,-160 227.97,-154 227.97,-148 227.97,-148 227.97,-136 227.97,-136 227.97,-130 233.97,-124 239.97,-124 239.97,-124 349.32,-124 349.32,-124 355.32,-124 361.32,-130 361.32,-136 361.32,-136 361.32,-148 361.32,-148 361.32,-154 355.32,-160 349.32,-160"/>
+<text xml:space="preserve" text-anchor="middle" x="294.65" y="-136.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">kept as message 7</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M137.95,-142C162.09,-142 191.44,-142 218.12,-142"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="217.92,-144.8 225.92,-142 217.92,-139.2 217.92,-144.8"/>
 </g>
 </g>
 </svg>

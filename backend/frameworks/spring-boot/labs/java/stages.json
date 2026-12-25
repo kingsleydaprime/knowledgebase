@@ -702,5 +702,66 @@
       "src/test/java/com/mamaput/mamaput/auth/StreamTicketsTest.java",
       "src/test/java/com/mamaput/mamaput/kitchen/OrderStreamTest.java"
     ]
+  },
+  "052": {
+    "base": "051",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/chat/ChatChanged.java",
+      "src/main/java/com/mamaput/mamaput/chat/ChatConfig.java",
+      "src/main/java/com/mamaput/mamaput/chat/ChatDoor.java",
+      "src/main/java/com/mamaput/mamaput/chat/ChatHandler.java",
+      "src/main/java/com/mamaput/mamaput/chat/ChatMessage.java",
+      "src/main/java/com/mamaput/mamaput/chat/ChatRepository.java",
+      "src/main/java/com/mamaput/mamaput/chat/ChatService.java",
+      "src/main/java/com/mamaput/mamaput/chat/FromPhone.java",
+      "src/main/java/com/mamaput/mamaput/chat/InMemoryChatRepository.java",
+      "src/main/java/com/mamaput/mamaput/chat/PgChatRepository.java",
+      "src/main/java/com/mamaput/mamaput/chat/Phone.java",
+      "src/main/java/com/mamaput/mamaput/chat/ToPhone.java",
+      "src/main/java/com/mamaput/mamaput/orders/NewRider.java",
+      "src/main/java/com/mamaput/mamaput/orders/NotARiderException.java",
+      "src/main/java/com/mamaput/mamaput/orders/Order.java",
+      "src/main/java/com/mamaput/mamaput/orders/RidersController.java",
+      "src/main/java/com/mamaput/mamaput/orders/RidersService.java",
+      "src/main/resources/db/migration/V019__riders_and_chat.sql",
+      "src/main/resources/static/chat.html",
+      "src/test/java/com/mamaput/mamaput/chat/ChatTest.java",
+      "src/test/java/com/mamaput/mamaput/chat/TestPhone.java"
+    ]
+  },
+  "053": {
+    "base": "052",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/chat/ChatHandler.java",
+      "src/main/java/com/mamaput/mamaput/chat/FromPhone.java",
+      "src/main/java/com/mamaput/mamaput/chat/Typing.java",
+      "src/main/java/com/mamaput/mamaput/kitchen/LocalNews.java",
+      "src/main/java/com/mamaput/mamaput/kitchen/RedisNews.java",
+      "src/test/java/com/mamaput/mamaput/chat/BusyChatTest.java"
+    ]
+  },
+  "054": {
+    "base": "053",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/graphql/CurrentUserInterceptor.java",
+      "src/main/java/com/mamaput/mamaput/graphql/GraphQlErrors.java",
+      "src/main/java/com/mamaput/mamaput/graphql/MenuGraphQl.java",
+      "src/main/java/com/mamaput/mamaput/graphql/OrdersGraphQl.java",
+      "src/main/java/com/mamaput/mamaput/graphql/PlaceOrderInput.java",
+      "src/main/resources/graphql/schema.graphqls",
+      "src/test/java/com/mamaput/mamaput/graphql/Asker.java",
+      "src/test/java/com/mamaput/mamaput/graphql/GraphQlTest.java"
+    ]
+  },
+  "055": {
+    "base": "054",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/graphql/CostLimit.java",
+      "src/test/java/com/mamaput/mamaput/graphql/GraphQlWorkTest.java"
+    ]
   }
 }

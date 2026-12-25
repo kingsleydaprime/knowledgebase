@@ -1,39 +1,76 @@
-<svg role="img" width="1159pt" height="73pt"
- viewBox="0.00 0.00 1159.00 73.00" xmlns="http://www.w3.org/2000/svg">
-<title>Checks before the upgrade: the phone asks for GET chat with a one-use ticket, the server refuses a bad Origin with 403 and a used or missing ticket with 401 by writing on the raw socket, and only then answers 101 Switching Protocols, after which no MVC interceptor runs on the frames.</title>
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 1140.9,-55.08 1140.9,18 -18,18"/>
+<svg role="img" width="947pt" height="159pt"
+ viewBox="0.00 0.00 947.00 159.00" xmlns="http://www.w3.org/2000/svg">
+<title>What happens before the chat is open. The phone sends an ordinary GET with a ticket, and asks to change to a WebSocket. A page from a foreign website gets 403. A used ticket gets 401. A stranger to this order gets 404. Whoever passes gets 101, and from then on both sides may talk.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 140.54)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-140.54 929.25,-140.54 929.25,18 -18,18"/>
 <g id="node1" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M212.85,-37.08C212.85,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 212.85,0 212.85,0 218.85,0 224.85,-6 224.85,-12 224.85,-12 224.85,-25.08 224.85,-25.08 224.85,-31.08 218.85,-37.08 212.85,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="112.43" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GET chat with Upgrade websocket</text>
-<text xml:space="preserve" text-anchor="middle" x="112.43" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">and a one&#45;use ticket for this order</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M186.6,-122.54C186.6,-122.54 12,-122.54 12,-122.54 6,-122.54 0,-116.54 0,-110.54 0,-110.54 0,-97.46 0,-97.46 0,-91.46 6,-85.46 12,-85.46 12,-85.46 186.6,-85.46 186.6,-85.46 192.6,-85.46 198.6,-91.46 198.6,-97.46 198.6,-97.46 198.6,-110.54 198.6,-110.54 198.6,-116.54 192.6,-122.54 186.6,-122.54"/>
+<text xml:space="preserve" text-anchor="middle" x="99.3" y="-105.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">GET /orders/42/chat?ticket=…</text>
+<text xml:space="preserve" text-anchor="middle" x="99.3" y="-91.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Upgrade: websocket</text>
 </g>
 <g id="node2" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M602.45,-37.08C602.45,-37.08 268.85,-37.08 268.85,-37.08 262.85,-37.08 256.85,-31.08 256.85,-25.08 256.85,-25.08 256.85,-12 256.85,-12 256.85,-6 262.85,0 268.85,0 268.85,0 602.45,0 602.45,0 608.45,0 614.45,-6 614.45,-12 614.45,-12 614.45,-25.08 614.45,-25.08 614.45,-31.08 608.45,-37.08 602.45,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="435.65" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Origin present and not ours: 403</text>
-<text xml:space="preserve" text-anchor="middle" x="435.65" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">no page check exists unless WebSockets have no CORS</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M345.45,-122C345.45,-122 243.6,-122 243.6,-122 237.6,-122 231.6,-116 231.6,-110 231.6,-110 231.6,-98 231.6,-98 231.6,-92 237.6,-86 243.6,-86 243.6,-86 345.45,-86 345.45,-86 351.45,-86 357.45,-92 357.45,-98 357.45,-98 357.45,-110 357.45,-110 357.45,-116 351.45,-122 345.45,-122"/>
+<text xml:space="preserve" text-anchor="middle" x="294.52" y="-98.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">from our website?</text>
 </g>
 <g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M225.32,-18.54C232.45,-18.54 239.72,-18.54 247.07,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="246.9,-21.34 254.9,-18.54 246.9,-15.74 246.9,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M199.18,-104C206.82,-104 214.43,-104 221.84,-104"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="221.59,-106.8 229.59,-104 221.59,-101.2 221.59,-106.8"/>
 </g>
 <g id="node3" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M867.55,-37.08C867.55,-37.08 658.45,-37.08 658.45,-37.08 652.45,-37.08 646.45,-31.08 646.45,-25.08 646.45,-25.08 646.45,-12 646.45,-12 646.45,-6 652.45,0 658.45,0 658.45,0 867.55,0 867.55,0 873.55,0 879.55,-6 879.55,-12 879.55,-12 879.55,-25.08 879.55,-25.08 879.55,-31.08 873.55,-37.08 867.55,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="763" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">ticket consumed once, 30 seconds</text>
-<text xml:space="preserve" text-anchor="middle" x="763" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">missing or used: 401, socket closed</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M522.8,-122C522.8,-122 417.95,-122 417.95,-122 411.95,-122 405.95,-116 405.95,-110 405.95,-110 405.95,-98 405.95,-98 405.95,-92 411.95,-86 417.95,-86 417.95,-86 522.8,-86 522.8,-86 528.8,-86 534.8,-92 534.8,-98 534.8,-98 534.8,-110 534.8,-110 534.8,-116 528.8,-122 522.8,-122"/>
+<text xml:space="preserve" text-anchor="middle" x="470.37" y="-98.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">is the ticket good?</text>
 </g>
 <g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M615.03,-18.54C622.42,-18.54 629.76,-18.54 637,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="636.6,-21.34 644.6,-18.54 636.6,-15.74 636.6,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M357.8,-104C370.26,-104 383.47,-104 396.26,-104"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="395.97,-106.8 403.97,-104 395.97,-101.2 395.97,-106.8"/>
+<text xml:space="preserve" text-anchor="middle" x="381.7" y="-104.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">yes</text>
+</g>
+<g id="node6" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M309.52,-36C309.52,-36 279.52,-36 279.52,-36 273.52,-36 267.52,-30 267.52,-24 267.52,-24 267.52,-12 267.52,-12 267.52,-6 273.52,0 279.52,0 279.52,0 309.52,0 309.52,0 315.52,0 321.52,-6 321.52,-12 321.52,-12 321.52,-24 321.52,-24 321.52,-30 315.52,-36 309.52,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="294.52" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">403</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M294.52,-85.49C294.52,-73.88 294.52,-58.7 294.52,-45.68"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="297.33,-45.75 294.53,-37.75 291.73,-45.75 297.33,-45.75"/>
+<text xml:space="preserve" text-anchor="middle" x="285.9" y="-56.17" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">no</text>
 </g>
 <g id="node4" class="node">
-<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M1110.9,-37.08C1110.9,-37.08 923.55,-37.08 923.55,-37.08 917.55,-37.08 911.55,-31.08 911.55,-25.08 911.55,-25.08 911.55,-12 911.55,-12 911.55,-6 917.55,0 923.55,0 923.55,0 1110.9,0 1110.9,0 1116.9,0 1122.9,-6 1122.9,-12 1122.9,-12 1122.9,-25.08 1122.9,-25.08 1122.9,-31.08 1116.9,-37.08 1110.9,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="1017.23" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">101 Switching Protocols</text>
-<text xml:space="preserve" text-anchor="middle" x="1017.23" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">frames flow both ways from here</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M688.15,-122.54C688.15,-122.54 595.3,-122.54 595.3,-122.54 589.3,-122.54 583.3,-116.54 583.3,-110.54 583.3,-110.54 583.3,-97.46 583.3,-97.46 583.3,-91.46 589.3,-85.46 595.3,-85.46 595.3,-85.46 688.15,-85.46 688.15,-85.46 694.15,-85.46 700.15,-91.46 700.15,-97.46 700.15,-97.46 700.15,-110.54 700.15,-110.54 700.15,-116.54 694.15,-122.54 688.15,-122.54"/>
+<text xml:space="preserve" text-anchor="middle" x="641.72" y="-105.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ada, or the rider</text>
+<text xml:space="preserve" text-anchor="middle" x="641.72" y="-91.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">of order 42?</text>
 </g>
 <g id="edge3" class="edge">
-<path fill="none" stroke="#1f2933" d="M880.15,-18.54C887.42,-18.54 894.74,-18.54 902,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="901.65,-21.34 909.65,-18.54 901.65,-15.74 901.65,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M535.4,-104C547.79,-104 560.81,-104 573.3,-104"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="573.22,-106.8 581.22,-104 573.22,-101.2 573.22,-106.8"/>
+<text xml:space="preserve" text-anchor="middle" x="559.05" y="-104.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">yes</text>
+</g>
+<g id="node7" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M485.37,-36C485.37,-36 455.37,-36 455.37,-36 449.37,-36 443.37,-30 443.37,-24 443.37,-24 443.37,-12 443.37,-12 443.37,-6 449.37,0 455.37,0 455.37,0 485.37,0 485.37,0 491.37,0 497.37,-6 497.37,-12 497.37,-12 497.37,-24 497.37,-24 497.37,-30 491.37,-36 485.37,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="470.37" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">401</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M470.37,-85.49C470.37,-73.88 470.37,-58.7 470.37,-45.68"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="473.18,-45.75 470.38,-37.75 467.58,-45.75 473.18,-45.75"/>
+<text xml:space="preserve" text-anchor="middle" x="461.75" y="-56.17" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">no</text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M899.25,-122.54C899.25,-122.54 760.65,-122.54 760.65,-122.54 754.65,-122.54 748.65,-116.54 748.65,-110.54 748.65,-110.54 748.65,-97.46 748.65,-97.46 748.65,-91.46 754.65,-85.46 760.65,-85.46 760.65,-85.46 899.25,-85.46 899.25,-85.46 905.25,-85.46 911.25,-91.46 911.25,-97.46 911.25,-97.46 911.25,-110.54 911.25,-110.54 911.25,-116.54 905.25,-122.54 899.25,-122.54"/>
+<text xml:space="preserve" text-anchor="middle" x="829.95" y="-105.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">101</text>
+<text xml:space="preserve" text-anchor="middle" x="829.95" y="-91.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">both sides may talk now</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M700.63,-104C712.74,-104 725.79,-104 738.76,-104"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="738.66,-106.8 746.66,-104 738.66,-101.2 738.66,-106.8"/>
+<text xml:space="preserve" text-anchor="middle" x="724.4" y="-104.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">yes</text>
+</g>
+<g id="node8" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M656.72,-36C656.72,-36 626.72,-36 626.72,-36 620.72,-36 614.72,-30 614.72,-24 614.72,-24 614.72,-12 614.72,-12 614.72,-6 620.72,0 626.72,0 626.72,0 656.72,0 656.72,0 662.72,0 668.72,-6 668.72,-12 668.72,-12 668.72,-24 668.72,-24 668.72,-30 662.72,-36 656.72,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="641.72" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">404</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" d="M641.72,-84.89C641.72,-73.33 641.72,-58.38 641.72,-45.55"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="644.53,-45.75 641.73,-37.75 638.93,-45.75 644.53,-45.75"/>
+<text xml:space="preserve" text-anchor="middle" x="633.1" y="-55.91" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">no</text>
 </g>
 </g>
 </svg>

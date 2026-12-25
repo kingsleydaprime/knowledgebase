@@ -1,0 +1,64 @@
+type Query {
+    "What Mama cooks. At most 50 dishes."
+    menu(search: String, limit: Int! = 20): [Dish!]!
+    dish(id: ID!): Dish
+    "The person who is logged in, or null."
+    me: User
+    order(id: ID!): Order
+}
+
+type Mutation {
+    placeOrder(input: PlaceOrderInput!): Order
+}
+
+type Dish {
+    id: ID!
+    name: String!
+    price: Money!
+    available: Boolean!
+    photo: String
+    "Only the kitchen sees this. For everybody else it's null."
+    portionsLeft: Int
+}
+
+type Money {
+    "In kobo. 150000 is ₦1,500."
+    amount: Int!
+    currency: String!
+}
+
+type Order {
+    id: ID!
+    dish: Dish!
+    quantity: Int!
+    total: Money!
+    status: OrderStatus!
+    createdAt: String!
+    paidAt: String
+}
+
+enum OrderStatus {
+    pending
+    ready
+    collected
+}
+
+type User {
+    id: ID!
+    name: String!
+    "Oldest first, at most 50."
+    orders(status: OrderStatus, limit: Int! = 20, after: String): OrderPage
+}
+
+type OrderPage {
+    items: [Order!]!
+    "Send this as `after` to get the next page. Null on the last page."
+    nextCursor: String
+}
+
+input PlaceOrderInput {
+    dishId: ID!
+    quantity: Int!
+    "A new random value for each order. Send the same one again when you retry."
+    idempotencyKey: String!
+}

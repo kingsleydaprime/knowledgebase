@@ -1,39 +1,65 @@
-<svg role="img" width="1195pt" height="73pt"
- viewBox="0.00 0.00 1195.00 73.00" xmlns="http://www.w3.org/2000/svg">
-<title>One Redis channel per chat: server 1 holds sockets for orders 42 and 43 so it subscribes to chat 42 and chat 43, server 2 holds 42 and 44, a message stored by server 2 on chat 42 reaches both servers and each passes it to its own sockets in room 42, and the last socket leaving unsubscribes.</title>
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 1176.9,-55.08 1176.9,18 -18,18"/>
+<svg role="img" width="838pt" height="149pt"
+ viewBox="0.00 0.00 838.00 149.00" xmlns="http://www.w3.org/2000/svg">
+<title>Two copies of the app and one chat. Tunde writes to copy B. B keeps the message in PostgreSQL, and then sends only the number 42 through Redis. Copy A hears it, and the thread of Ada's phone reads the new message from PostgreSQL.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 131.03)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-131.03 820.4,-131.03 820.4,18 -18,18"/>
 <g id="node1" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M229.35,-37.08C229.35,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 229.35,0 229.35,0 235.35,0 241.35,-6 241.35,-12 241.35,-12 241.35,-25.08 241.35,-25.08 241.35,-31.08 235.35,-37.08 229.35,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="120.67" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">first socket for order 42 joins a server</text>
-<text xml:space="preserve" text-anchor="middle" x="120.67" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">that server subscribes to chat:42</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M46.35,-70.54C46.35,-70.54 12,-70.54 12,-70.54 6,-70.54 0,-64.54 0,-58.54 0,-58.54 0,-46.54 0,-46.54 0,-40.54 6,-34.54 12,-34.54 12,-34.54 46.35,-34.54 46.35,-34.54 52.35,-34.54 58.35,-40.54 58.35,-46.54 58.35,-46.54 58.35,-58.54 58.35,-58.54 58.35,-64.54 52.35,-70.54 46.35,-70.54"/>
+<text xml:space="preserve" text-anchor="middle" x="29.17" y="-46.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Tunde</text>
 </g>
 <g id="node2" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M567.95,-37.08C567.95,-37.08 285.35,-37.08 285.35,-37.08 279.35,-37.08 273.35,-31.08 273.35,-25.08 273.35,-25.08 273.35,-12 273.35,-12 273.35,-6 279.35,0 285.35,0 285.35,0 567.95,0 567.95,0 573.95,0 579.95,-6 579.95,-12 579.95,-12 579.95,-25.08 579.95,-25.08 579.95,-31.08 573.95,-37.08 567.95,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="426.65" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Tunde on server 2: stored in Postgres as seq 11</text>
-<text xml:space="preserve" text-anchor="middle" x="426.65" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">then published on chat:42</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M192.2,-70.54C192.2,-70.54 154.1,-70.54 154.1,-70.54 148.1,-70.54 142.1,-64.54 142.1,-58.54 142.1,-58.54 142.1,-46.54 142.1,-46.54 142.1,-40.54 148.1,-34.54 154.1,-34.54 154.1,-34.54 192.2,-34.54 192.2,-34.54 198.2,-34.54 204.2,-40.54 204.2,-46.54 204.2,-46.54 204.2,-58.54 204.2,-58.54 204.2,-64.54 198.2,-70.54 192.2,-70.54"/>
+<text xml:space="preserve" text-anchor="middle" x="173.15" y="-46.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">copy B</text>
 </g>
 <g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M241.81,-18.54C248.99,-18.54 256.27,-18.54 263.57,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="263.32,-21.34 271.32,-18.54 263.32,-15.74 263.32,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M58.91,-52.54C79.99,-52.54 108.88,-52.54 132.21,-52.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="131.98,-55.34 139.98,-52.54 131.98,-49.74 131.98,-55.34"/>
+<text xml:space="preserve" text-anchor="middle" x="100.22" y="-53.34" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">I&#39;m outside</text>
 </g>
 <g id="node3" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M874.3,-37.08C874.3,-37.08 623.95,-37.08 623.95,-37.08 617.95,-37.08 611.95,-31.08 611.95,-25.08 611.95,-25.08 611.95,-12 611.95,-12 611.95,-6 617.95,0 623.95,0 623.95,0 874.3,0 874.3,0 880.3,0 886.3,-6 886.3,-12 886.3,-12 886.3,-25.08 886.3,-25.08 886.3,-31.08 880.3,-37.08 874.3,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="749.12" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">servers 1 and 2 both subscribed to chat:42</text>
-<text xml:space="preserve" text-anchor="middle" x="749.12" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">each fans out to its room 42 sockets</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M463.3,-108.4C463.3,-110.96 434.09,-113.03 398.12,-113.03 362.16,-113.03 332.95,-110.96 332.95,-108.4 332.95,-108.4 332.95,-66.68 332.95,-66.68 332.95,-64.12 362.16,-62.05 398.12,-62.05 434.09,-62.05 463.3,-64.12 463.3,-66.68 463.3,-66.68 463.3,-108.4 463.3,-108.4"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M463.3,-108.4C463.3,-105.84 434.09,-103.76 398.12,-103.76 362.16,-103.76 332.95,-105.84 332.95,-108.4"/>
+<text xml:space="preserve" text-anchor="middle" x="398.12" y="-88.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">PostgreSQL</text>
+<text xml:space="preserve" text-anchor="middle" x="398.12" y="-75.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">has the messages</text>
 </g>
 <g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M580.38,-18.54C587.75,-18.54 595.14,-18.54 602.48,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="602.25,-21.34 610.25,-18.54 602.25,-15.74 602.25,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M204.69,-57.33C235.12,-62.11 283,-69.63 323.39,-75.97"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="322.85,-78.72 331.19,-77.19 323.72,-73.18 322.85,-78.72"/>
+<text xml:space="preserve" text-anchor="middle" x="268.57" y="-75" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">1. keep message 11</text>
 </g>
 <g id="node4" class="node">
-<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M1146.9,-37.08C1146.9,-37.08 930.3,-37.08 930.3,-37.08 924.3,-37.08 918.3,-31.08 918.3,-25.08 918.3,-25.08 918.3,-12 918.3,-12 918.3,-6 924.3,0 930.3,0 930.3,0 1146.9,0 1146.9,0 1152.9,0 1158.9,-6 1158.9,-12 1158.9,-12 1158.9,-25.08 1158.9,-25.08 1158.9,-31.08 1152.9,-37.08 1146.9,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="1038.6" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">last socket for an order leaves</text>
-<text xml:space="preserve" text-anchor="middle" x="1038.6" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the server unsubscribes that channel</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M438.17,-37.08C438.17,-37.08 358.07,-37.08 358.07,-37.08 352.07,-37.08 346.07,-31.08 346.07,-25.08 346.07,-25.08 346.07,-12 346.07,-12 346.07,-6 352.07,0 358.07,0 358.07,0 438.17,0 438.17,0 444.17,0 450.17,-6 450.17,-12 450.17,-12 450.17,-25.08 450.17,-25.08 450.17,-31.08 444.17,-37.08 438.17,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="398.12" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Redis</text>
+<text xml:space="preserve" text-anchor="middle" x="398.12" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">channel chats</text>
 </g>
 <g id="edge3" class="edge">
-<path fill="none" stroke="#1f2933" d="M886.71,-18.54C894.04,-18.54 901.4,-18.54 908.71,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="908.42,-21.34 916.42,-18.54 908.42,-15.74 908.42,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M204.65,-42.22C209.8,-40.73 215.12,-39.35 220.2,-38.29 258.36,-30.33 301.87,-25.42 336.2,-22.49"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="336.37,-25.28 344.11,-21.83 335.91,-19.7 336.37,-25.28"/>
+<text xml:space="preserve" text-anchor="middle" x="268.57" y="-39.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">2. 42</text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M633.9,-70.54C633.9,-70.54 595.8,-70.54 595.8,-70.54 589.8,-70.54 583.8,-64.54 583.8,-58.54 583.8,-58.54 583.8,-46.54 583.8,-46.54 583.8,-40.54 589.8,-34.54 595.8,-34.54 595.8,-34.54 633.9,-34.54 633.9,-34.54 639.9,-34.54 645.9,-40.54 645.9,-46.54 645.9,-46.54 645.9,-58.54 645.9,-58.54 645.9,-64.54 639.9,-70.54 633.9,-70.54"/>
+<text xml:space="preserve" text-anchor="middle" x="614.85" y="-46.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">copy A</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M472.81,-75.53C506.8,-69.99 545.8,-63.63 574.16,-59.01"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="472.78,-72.7 465.33,-76.75 473.68,-78.22 472.78,-72.7"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="574.41,-61.81 581.85,-57.76 573.51,-56.28 574.41,-61.81"/>
+<text xml:space="preserve" text-anchor="middle" x="523.55" y="-75" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">4. what&#39;s after 10?</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M450.45,-22.09C484.08,-25.02 528.86,-30.06 567.8,-38.29 570.02,-38.76 572.29,-39.29 574.57,-39.86"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="573.43,-42.45 581.88,-41.85 574.89,-37.05 573.43,-42.45"/>
+<text xml:space="preserve" text-anchor="middle" x="523.55" y="-39.09" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">3. 42</text>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M790.4,-70.54C790.4,-70.54 760.4,-70.54 760.4,-70.54 754.4,-70.54 748.4,-64.54 748.4,-58.54 748.4,-58.54 748.4,-46.54 748.4,-46.54 748.4,-40.54 754.4,-34.54 760.4,-34.54 760.4,-34.54 790.4,-34.54 790.4,-34.54 796.4,-34.54 802.4,-40.54 802.4,-46.54 802.4,-46.54 802.4,-58.54 802.4,-58.54 802.4,-64.54 796.4,-70.54 790.4,-70.54"/>
+<text xml:space="preserve" text-anchor="middle" x="775.4" y="-46.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ada</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M646.42,-52.54C672.74,-52.54 710.76,-52.54 738.52,-52.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="738.36,-55.34 746.36,-52.54 738.36,-49.74 738.36,-55.34"/>
+<text xml:space="preserve" text-anchor="middle" x="697.15" y="-53.34" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">5. message 11</text>
 </g>
 </g>
 </svg>

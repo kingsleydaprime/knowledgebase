@@ -1,30 +1,55 @@
-<svg role="img" width="820pt" height="73pt"
- viewBox="0.00 0.00 820.00 73.00" xmlns="http://www.w3.org/2000/svg">
-<title>Refusing expensive queries before any resolver runs: the hostile query is 8 fields deep against a maximum of 6 and costs 10100 against a budget of 1000 because menu times orders multiplies 50 by 50, while the phone screen query costs 35 and a plain 50 dish menu costs 350, both inside the budget.</title>
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 801.55,-55.08 801.55,18 -18,18"/>
+<svg role="img" width="539pt" height="194pt"
+ viewBox="0.00 0.00 539.00 194.00" xmlns="http://www.w3.org/2000/svg">
+<title>What a query costs is counted before it runs. The screen of the phone costs 21. The whole menu costs 201. The menu five times costs 1005 and is refused, because the most is 1000. Nothing has asked the database by then.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 176)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-176 520.55,-176 520.55,18 -18,18"/>
 <g id="node1" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M238.35,-37.08C238.35,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 238.35,0 238.35,0 244.35,0 250.35,-6 250.35,-12 250.35,-12 250.35,-25.08 250.35,-25.08 250.35,-31.08 244.35,-37.08 238.35,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="125.17" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">order screen costs 35, plain menu 350</text>
-<text xml:space="preserve" text-anchor="middle" x="125.17" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">budget is 1000, depth limit 6</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M146.85,-158C146.85,-158 13.5,-158 13.5,-158 7.5,-158 1.5,-152 1.5,-146 1.5,-146 1.5,-134 1.5,-134 1.5,-128 7.5,-122 13.5,-122 13.5,-122 146.85,-122 146.85,-122 152.85,-122 158.85,-128 158.85,-134 158.85,-134 158.85,-146 158.85,-146 158.85,-152 152.85,-158 146.85,-158"/>
+<text xml:space="preserve" text-anchor="middle" x="80.18" y="-134.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the phone&#39;s screen: 21</text>
 </g>
-<g id="node2" class="node">
-<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M483.95,-37.08C483.95,-37.08 294.35,-37.08 294.35,-37.08 288.35,-37.08 282.35,-31.08 282.35,-25.08 282.35,-25.08 282.35,-12 282.35,-12 282.35,-6 288.35,0 294.35,0 294.35,0 483.95,0 483.95,0 489.95,0 495.95,-6 495.95,-12 495.95,-12 495.95,-25.08 495.95,-25.08 495.95,-31.08 489.95,-37.08 483.95,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="389.15" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">menu 50 times orders 50 nested</text>
-<text xml:space="preserve" text-anchor="middle" x="389.15" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">cost 10100, depth 8</text>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M279.45,-97.54C279.45,-97.54 205.35,-97.54 205.35,-97.54 199.35,-97.54 193.35,-91.54 193.35,-85.54 193.35,-85.54 193.35,-72.46 193.35,-72.46 193.35,-66.46 199.35,-60.46 205.35,-60.46 205.35,-60.46 279.45,-60.46 279.45,-60.46 285.45,-60.46 291.45,-66.46 291.45,-72.46 291.45,-72.46 291.45,-85.54 291.45,-85.54 291.45,-91.54 285.45,-97.54 279.45,-97.54"/>
+<text xml:space="preserve" text-anchor="middle" x="242.4" y="-80.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">CostLimit</text>
+<text xml:space="preserve" text-anchor="middle" x="242.4" y="-66.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">at most 1000</text>
 </g>
 <g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M250.64,-18.54C257.97,-18.54 265.33,-18.54 272.63,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="272.32,-21.34 280.32,-18.54 272.32,-15.74 272.32,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M130.18,-121.46C140.16,-117.67 150.6,-113.71 160.35,-110 168.1,-107.05 176.27,-103.93 184.32,-100.86"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="185.09,-103.56 191.57,-98.09 183.09,-98.33 185.09,-103.56"/>
 </g>
-<g id="node3" class="node">
-<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M771.55,-37.08C771.55,-37.08 539.95,-37.08 539.95,-37.08 533.95,-37.08 527.95,-31.08 527.95,-25.08 527.95,-25.08 527.95,-12 527.95,-12 527.95,-6 533.95,0 539.95,0 539.95,0 771.55,0 771.55,0 777.55,0 783.55,-6 783.55,-12 783.55,-12 783.55,-25.08 783.55,-25.08 783.55,-31.08 777.55,-37.08 771.55,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="655.75" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">refused before any resolver runs</text>
-<text xml:space="preserve" text-anchor="middle" x="655.75" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">alias floods pay the same cost per alias</text>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M121.73,-97C121.73,-97 38.63,-97 38.63,-97 32.63,-97 26.63,-91 26.63,-85 26.63,-85 26.63,-73 26.63,-73 26.63,-67 32.63,-61 38.63,-61 38.63,-61 121.73,-61 121.73,-61 127.73,-61 133.73,-67 133.73,-73 133.73,-73 133.73,-85 133.73,-85 133.73,-91 127.73,-97 121.73,-97"/>
+<text xml:space="preserve" text-anchor="middle" x="80.18" y="-73.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the menu: 201</text>
 </g>
 <g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M496.25,-18.54C503.53,-18.54 510.92,-18.54 518.32,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="518.19,-21.34 526.19,-18.54 518.19,-15.74 518.19,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M134.08,-79C149.93,-79 167.39,-79 183.54,-79"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="183.37,-81.8 191.37,-79 183.37,-76.2 183.37,-81.8"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M148.35,-36C148.35,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 148.35,0 148.35,0 154.35,0 160.35,-6 160.35,-12 160.35,-12 160.35,-24 160.35,-24 160.35,-30 154.35,-36 148.35,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="80.18" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the menu 5 times: 1005</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M130.12,-36.63C147.2,-43.14 166.52,-50.49 184.22,-57.23"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="182.87,-59.71 191.34,-59.94 184.86,-54.48 182.87,-59.71"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M446,-128C446,-128 416,-128 416,-128 410,-128 404,-122 404,-116 404,-116 404,-104 404,-104 404,-98 410,-92 416,-92 416,-92 446,-92 446,-92 452,-92 458,-98 458,-104 458,-104 458,-116 458,-116 458,-122 452,-128 446,-128"/>
+<text xml:space="preserve" text-anchor="middle" x="431" y="-104.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">runs</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M291.94,-87.06C323.96,-92.38 365.19,-99.23 394.23,-104.06"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="393.73,-106.81 402.08,-105.36 394.65,-101.29 393.73,-106.81"/>
+<text xml:space="preserve" text-anchor="middle" x="325.45" y="-96.23" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">21, 201</text>
+</g>
+<g id="node6" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M490.55,-66.54C490.55,-66.54 371.45,-66.54 371.45,-66.54 365.45,-66.54 359.45,-60.54 359.45,-54.54 359.45,-54.54 359.45,-41.46 359.45,-41.46 359.45,-35.46 365.45,-29.46 371.45,-29.46 371.45,-29.46 490.55,-29.46 490.55,-29.46 496.55,-29.46 502.55,-35.46 502.55,-41.46 502.55,-41.46 502.55,-54.54 502.55,-54.54 502.55,-60.54 496.55,-66.54 490.55,-66.54"/>
+<text xml:space="preserve" text-anchor="middle" x="431" y="-49.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">refused</text>
+<text xml:space="preserve" text-anchor="middle" x="431" y="-35.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">before anything runs</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M291.94,-70.94C309.56,-68.01 329.97,-64.62 349.6,-61.36"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="349.93,-64.14 357.36,-60.07 349.01,-58.62 349.93,-64.14"/>
+<text xml:space="preserve" text-anchor="middle" x="325.45" y="-68.89" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">1005</text>
 </g>
 </g>
 </svg>

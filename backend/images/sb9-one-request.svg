@@ -1,30 +1,49 @@
-<svg role="img" width="877pt" height="73pt"
- viewBox="0.00 0.00 877.00 73.00" xmlns="http://www.w3.org/2000/svg">
-<title>The order screen in one request: REST needs 7 calls for the order its dish the customer and three more dishes, while one GraphQL query asks for exactly the fields the screen shows and gets exactly that shape back in a single round trip.</title>
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 859.3,-55.08 859.3,18 -18,18"/>
+<svg role="img" width="494pt" height="135pt"
+ viewBox="0.00 0.00 494.00 135.00" xmlns="http://www.w3.org/2000/svg">
+<title>The same screen twice. With REST the phone asks 7 times: for the order, its dish, me, my orders, and a dish for each of three orders. With GraphQL it asks once, and gets the fields that it named.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 117.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-117.08 476.05,-117.08 476.05,18 -18,18"/>
 <g id="node1" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M263.85,-37.08C263.85,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 263.85,0 263.85,0 269.85,0 275.85,-6 275.85,-12 275.85,-12 275.85,-25.08 275.85,-25.08 275.85,-31.08 269.85,-37.08 263.85,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="137.92" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">REST: order, dish, me, my orders</text>
-<text xml:space="preserve" text-anchor="middle" x="137.92" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">plus a dish call for each of 3 orders, 7 calls</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M91.35,-36.54C91.35,-36.54 12,-36.54 12,-36.54 6,-36.54 0,-30.54 0,-24.54 0,-24.54 0,-12.54 0,-12.54 0,-6.54 6,-0.54 12,-0.54 12,-0.54 91.35,-0.54 91.35,-0.54 97.35,-0.54 103.35,-6.54 103.35,-12.54 103.35,-12.54 103.35,-24.54 103.35,-24.54 103.35,-30.54 97.35,-36.54 91.35,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="51.68" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">with GraphQL</text>
 </g>
 <g id="node2" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M561.2,-37.08C561.2,-37.08 319.85,-37.08 319.85,-37.08 313.85,-37.08 307.85,-31.08 307.85,-25.08 307.85,-25.08 307.85,-12 307.85,-12 307.85,-6 313.85,0 319.85,0 319.85,0 561.2,0 561.2,0 567.2,0 573.2,-6 573.2,-12 573.2,-12 573.2,-25.08 573.2,-25.08 573.2,-31.08 567.2,-37.08 561.2,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="440.52" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one GraphQL query names every field</text>
-<text xml:space="preserve" text-anchor="middle" x="440.52" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">order dish me and recent orders together</text>
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M301.7,-37.08C301.7,-37.08 175.1,-37.08 175.1,-37.08 169.1,-37.08 163.1,-31.08 163.1,-25.08 163.1,-25.08 163.1,-12 163.1,-12 163.1,-6 169.1,0 175.1,0 175.1,0 301.7,0 301.7,0 307.7,0 313.7,-6 313.7,-12 313.7,-12 313.7,-25.08 313.7,-25.08 313.7,-31.08 307.7,-37.08 301.7,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="238.4" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">one query that names</text>
+<text xml:space="preserve" text-anchor="middle" x="238.4" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">every field</text>
 </g>
 <g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M276.47,-18.54C283.75,-18.54 291.07,-18.54 298.37,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="298.07,-21.34 306.07,-18.54 298.07,-15.74 298.07,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M103.64,-18.54C119.05,-18.54 136.4,-18.54 153.36,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="153.22,-21.34 161.22,-18.54 153.22,-15.74 153.22,-21.34"/>
 </g>
 <g id="node3" class="node">
-<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M829.3,-37.08C829.3,-37.08 617.2,-37.08 617.2,-37.08 611.2,-37.08 605.2,-31.08 605.2,-25.08 605.2,-25.08 605.2,-12 605.2,-12 605.2,-6 611.2,0 617.2,0 617.2,0 829.3,0 829.3,0 835.3,0 841.3,-6 841.3,-12 841.3,-12 841.3,-25.08 841.3,-25.08 841.3,-31.08 835.3,-37.08 829.3,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="723.25" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">answer has exactly the asked shape</text>
-<text xml:space="preserve" text-anchor="middle" x="723.25" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1 round trip instead of 7</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M442.68,-36.54C442.68,-36.54 388.82,-36.54 388.82,-36.54 382.82,-36.54 376.82,-30.54 376.82,-24.54 376.82,-24.54 376.82,-12.54 376.82,-12.54 376.82,-6.54 382.82,-0.54 388.82,-0.54 388.82,-0.54 442.68,-0.54 442.68,-0.54 448.68,-0.54 454.68,-6.54 454.68,-12.54 454.68,-12.54 454.68,-24.54 454.68,-24.54 454.68,-30.54 448.68,-36.54 442.68,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="415.75" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1 request</text>
 </g>
 <g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M573.67,-18.54C580.97,-18.54 588.3,-18.54 595.58,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="595.25,-21.34 603.25,-18.54 595.25,-15.74 595.25,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M314.27,-18.54C332.17,-18.54 350.79,-18.54 367.08,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="366.86,-21.34 374.86,-18.54 366.86,-15.74 366.86,-21.34"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M81.23,-98.54C81.23,-98.54 22.13,-98.54 22.13,-98.54 16.13,-98.54 10.13,-92.54 10.13,-86.54 10.13,-86.54 10.13,-74.54 10.13,-74.54 10.13,-68.54 16.13,-62.54 22.13,-62.54 22.13,-62.54 81.23,-62.54 81.23,-62.54 87.23,-62.54 93.23,-68.54 93.23,-74.54 93.23,-74.54 93.23,-86.54 93.23,-86.54 93.23,-92.54 87.23,-98.54 81.23,-98.54"/>
+<text xml:space="preserve" text-anchor="middle" x="51.68" y="-74.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">with REST</text>
+</g>
+<g id="node5" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M329.45,-99.08C329.45,-99.08 147.35,-99.08 147.35,-99.08 141.35,-99.08 135.35,-93.08 135.35,-87.08 135.35,-87.08 135.35,-74 135.35,-74 135.35,-68 141.35,-62 147.35,-62 147.35,-62 329.45,-62 329.45,-62 335.45,-62 341.45,-68 341.45,-74 341.45,-74 341.45,-87.08 341.45,-87.08 341.45,-93.08 335.45,-99.08 329.45,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="238.4" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">order · its dish · me · my orders</text>
+<text xml:space="preserve" text-anchor="middle" x="238.4" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3 more dishes</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M93.67,-80.54C103.48,-80.54 114.43,-80.54 125.78,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="125.45,-83.34 133.45,-80.54 125.45,-77.74 125.45,-83.34"/>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M446.05,-98.54C446.05,-98.54 385.45,-98.54 385.45,-98.54 379.45,-98.54 373.45,-92.54 373.45,-86.54 373.45,-86.54 373.45,-74.54 373.45,-74.54 373.45,-68.54 379.45,-62.54 385.45,-62.54 385.45,-62.54 446.05,-62.54 446.05,-62.54 452.05,-62.54 458.05,-68.54 458.05,-74.54 458.05,-74.54 458.05,-86.54 458.05,-86.54 458.05,-92.54 452.05,-98.54 446.05,-98.54"/>
+<text xml:space="preserve" text-anchor="middle" x="415.75" y="-74.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">7 requests</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M341.91,-80.54C349.43,-80.54 356.8,-80.54 363.8,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="363.56,-83.34 371.56,-80.54 363.56,-77.74 363.56,-83.34"/>
 </g>
 </g>
 </svg>

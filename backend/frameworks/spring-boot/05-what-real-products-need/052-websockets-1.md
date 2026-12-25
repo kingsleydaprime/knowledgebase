@@ -4,325 +4,50 @@ id: f54cc127-a0a0-4174-98bf-7256ab2fff5b
 
 # WebSockets 1: A Chat Between Ada and Her Rider
 
-**A WebSocket is one connection that stays open, where either side can send a message at any moment.**
+**A WebSocket is a connection that stays open and lets both sides talk whenever they want.**
 
 ## Before you start
 <!-- bite: 9c484d5c-7522-4c3b-9d6e-21de900dd87c -->
 
-You should have the kitchen and customer streams with their one-use tickets from [[backend/frameworks/spring-boot/05-what-real-products-need/051-real-time-2|Real-time Updates 2]], the actor-first services from [[backend/frameworks/spring-boot/04-who-can-do-what/031-authorization-2|Authorization 2]], and `SELECT ... FOR UPDATE` from [[backend/frameworks/spring-boot/02-the-core-backend/016-transactions-and-isolation-1|Transactions and Isolation 1]].
+You should have the tickets from [[backend/frameworks/spring-boot/05-what-real-products-need/051-real-time-2|Real-time Updates 2]], the locked order from [[backend/frameworks/spring-boot/02-the-core-backend/017-transactions-and-isolation-2|Transactions 2]], and the rule that somebody else's order is "not found" from [[backend/frameworks/spring-boot/04-who-can-do-what/031-authorization-2|Authorization 2]].
 
 After this lesson you will be able to:
 
-1. Accept a WebSocket beside Spring MVC, and decide who may connect *before* the upgrade, in a handshake interceptor.
-2. Check every message a client sends, with a typed protocol whose records validate themselves.
-3. Store each message once, numbered in order, even when a phone sends it twice, and notice dead phones with ping/pong.
+1. Open a WebSocket, and decide who may use it before it opens.
+2. Keep each message once, in the right order, even if it was sent twice.
+3. Notice a phone that's gone without a word.
 
-## What a WebSocket is
-<!-- bite: 90a22b22-b3d5-4f36-8176-74b728dc90e8 -->
-
-Mama now has her own riders. Tunde is outside Ada's estate and can't find the gate. Ada wants to type "the gate is on the left", and see "I'm outside" come back a second later. The kitchen stream only talks one way. What does a conversation need? It starts as an ordinary HTTP request asking to "upgrade"; the server answers `101 Switching Protocols`, and from then on the connection carries small messages, called frames, in both directions, with no more requests and responses. SSE is the server talking and the browser listening. A WebSocket is both talking.
-
-This is part 1 of 2. Here we build the chat on one server: who may connect, the messages, storing them in order, and noticing dead phones. Part 2 spreads it over many servers and handles slow phones and missed messages.
-
-## Where we stopped
+## What is still missing
 <!-- bite: 8817a267-216b-41ea-8427-0e4ffa36f6eb -->
 
-Real-time Updates 1 compared the options and chose SSE for the kitchen, because the kitchen only listens. It said: choose WebSockets when you really need both directions, Ada chatting with her rider, say. That's now.
+Tunde, the rider, stands in front of two gates with Ada's rice. Mama gave him Ada's number, but Ada doesn't answer calls from strangers.
 
-A chat sends many small messages both ways, each arriving in well under a second. Over SSE, every message from Ada would be a separate `POST` with headers. On a WebSocket it is a few bytes on a connection that is already open.
+So they need a chat. Our streams can't do that, because in a stream only the server talks. Ada could send a normal request for each message, and listen to a stream for the answers. That works. But a chat goes back and forth all the time, and there's something made for it: the WebSocket.
+
+It starts as an ordinary `GET` request that says: "Can we change to a WebSocket?" The server answers `101`, which means yes. From then on it's no longer HTTP. It's one open line, and each side sends small messages when it likes.
 
 ## Think of it like this
 <!-- bite: 4d58d93f-6619-4f57-bee7-d7a126b30739 -->
 
-SSE is the radio in Mama's kitchen. The station talks, everyone listens, and nobody can talk back through the radio. To ask something, you pick up the phone.
+A normal request is a letter: you write, you get one answer, done. A stream is a radio: it talks, and you listen. A WebSocket is a phone call. Both can speak at any time, also at once.
 
-A WebSocket is the phone call itself. Once Tunde answers, either of them can speak whenever they like, until one hangs up.
+And on a phone call you sometimes ask: "Hello? Are you still there?" We'll need that, too.
 
-**Where the picture stops working.** On a phone call, you know at once if the line goes dead. A WebSocket can die quietly: Tunde rides under a bridge, his phone loses signal, and our server may not find out for minutes. Step 6 is about noticing.
+**Where the picture stops working.** On a phone call, what you said is gone when the line breaks. Our messages are in the database first. Whoever calls again gets what they missed.
 
 ## Terms used in this lesson
 <!-- bite: adbb9b65-5dff-4b2e-86d1-0b0e19ed4c9c -->
 
-1. **Upgrade**: This is the HTTP request that asks to switch the connection to the WebSocket protocol. It carries `Upgrade: websocket` and is answered `101 Switching Protocols` when accepted.
-2. **Frame**: This is one WebSocket message on the wire, with a small header saying how long it is and what kind it is — text, ping, pong or close.
-3. **Room**: This is the set of connections that should receive the same messages. Here, one room per order: the customer and the rider of that order.
-4. **Acknowledgement (ack)**: This is the server's reply "I stored your message, it's number 7", so the phone knows it doesn't need to send it again.
-5. **Ping and pong**: These are tiny control frames. The server sends a ping; a live client answers pong automatically at protocol level. No pong means the connection is dead.
+1. **Upgrade** (or **handshake**): The first request, in which the phone asks to change from HTTP to a WebSocket.
+2. **Ping and pong**: "Are you still there?" and "Yes." These are part of WebSockets. A browser answers a ping by itself, and your page doesn't see it.
+3. **Close code**: The number that says why a connection was closed. We use `1001` (going away), `1007` (that makes no sense), `1008` (you may not do this) and `1011` (our mistake).
+4. **Origin**: The website that a page came from. The browser puts it into each upgrade, and the page can't change it.
+5. **Client id**: A name that the phone gives to each message. If the same message comes again, we recognise it.
 
-## Step 1: riders and chats — migration V019, derived aloud
+## Step 1: riders and chats
 <!-- bite: ca1af398-e98a-4994-99cd-c148fb2f0a84 -->
 
-The last migration this subject used was `V018__links` (Short Links 1). Lessons 049, 050 and 051 needed none — a local cache, a stream, tickets in Redis — so the next number is **V019**, `src/main/resources/db/migration/V019__riders_and_chat.sql`:
-
-```sql
-ALTER TABLE users DROP CONSTRAINT users_role_check;
-ALTER TABLE users ADD CONSTRAINT users_role_check
-  CHECK (role IN ('customer', 'staff', 'admin', 'rider'));
-
-ALTER TABLE orders ADD COLUMN rider_id bigint REFERENCES users (id);
-
-CREATE TABLE chats (
-  order_id bigint  PRIMARY KEY REFERENCES orders (id),
-  last_seq integer NOT NULL DEFAULT 0            -- locking this row puts the chat's messages in order
-);
-
-CREATE TABLE chat_messages (
-  order_id  bigint  NOT NULL REFERENCES chats (order_id),
-  seq       integer NOT NULL,
-  sender_id bigint  NOT NULL REFERENCES users (id),
-  client_id text    NOT NULL CHECK (length(client_id) BETWEEN 1 AND 64),
-  body      text    NOT NULL CHECK (length(body) BETWEEN 1 AND 1000),
-  sent_at   timestamptz NOT NULL DEFAULT now(),
-  PRIMARY KEY (order_id, seq),
-  UNIQUE (order_id, sender_id, client_id)        -- a resend is recognised, never stored twice
-);
-```
-
-Three shapes in the schema carry the lesson. The `chats` row is a lockable counter: `SELECT ... FOR UPDATE` on it serializes numbering *per chat* without serializing the whole app. The unique `(order_id, sender_id, client_id)` is Idempotency 1's key again, minted by the phone per message. And `orders.rider_id` is nullable: most orders have no rider yet, and "no rider" must be a state, not an error.
-
-The Java mirrors it. `Role` gains its fourth constant (the enum and the constraint are one fact in two languages; drift between them is a runtime `Role.of` refusal, named in testing):
-
-```java
-    RIDER("rider");
-```
-
-`Order` gains the nullable owner-of-the-moment as its last component, both row mappers reading it (existing constructions grow the component in the same change, the interface growing breaks fakes loudly as usual):
-
-```java
-public record Order(long id, long dishId, int quantity, int totalNaira, String status,
-                    OffsetDateTime createdAt, Long customerId, OffsetDateTime paidAt,
-                    Long riderId) {
-```
-
-Staff assign a rider. The route reuses `ORDER_UPDATE_STATUS` — argued aloud against a new `RIDER_ASSIGN` action: assigning who fulfils an order is part of updating its fulfilment, by the same reasoning that put status changes under one staff action; if riders ever get their own dispatch desk with different people, that is the day the action splits, and the exhaustive switch will force the policy conversation then. The service checks the rider is a rider (a customer id in the rider slot is a shape error worth a refusal, not a silent assignment):
-
-```java
-    public Order assignRider(AuthUser actor, long orderId, long riderId) {
-        if (!policy.can(actor, Action.ORDER_UPDATE_STATUS)) {
-            throw new NotAllowedException();
-        }
-        User rider = users.findById(riderId)
-                .orElseThrow(() -> new BadRiderException(riderId));
-        if (rider.role() != Role.RIDER) {
-            throw new BadRiderException(riderId);
-        }
-        Order assigned = ordersRepository.assignRider(orderId, riderId)
-                .orElseThrow(() -> new OrderNotFoundException(orderId));
-        return assigned;
-    }
-```
-
-(`BadRiderException`: kind `INVALID`, code `bad-rider`, "User <id> is not a rider Mama Put knows." — `OrdersService` gains `UsersRepository` appended for the check; hand constructions update. And the chat rule lives in the service, not a new action — the second divergence pinned in this step: Express added a `chat:join` policy entry; this subject's Authorization 2 already teaches that ownership rules needing the loaded row live in the service, so `getForChat` asks the row directly and collapses "not yours" into `404`, exactly as `get` does for orders. No new `Action`, no new policy cells — the pin arithmetic below counts only routes.)
-
-```java
-    public Order getForChat(AuthUser actor, long orderId) {
-        Order order = ordersRepository.findById(orderId)
-                .orElseThrow(() -> new OrderNotFoundException(orderId));
-        boolean theirs = order.customerId() != null
-                && order.customerId().longValue() == actor.id();
-        boolean riding = order.riderId() != null && order.riderId().longValue() == actor.id();
-        if (!theirs && !riding) {
-            throw new OrderNotFoundException(orderId);
-        }
-        return order;
-    }
-```
-
-Staff aren't in the chat. It is between Ada and Tunde; that's a privacy choice Mama made, and it is written in this method where anyone can see it. The repository's assignment writes the order and creates its chat row together (a crash between the two statements leaves a rider with no chat row — the retry of the same assignment call inserts it, since chat creation is `ON CONFLICT DO NOTHING`; stated, and the same family of gap Background Jobs 2's sweeper-thinking exists for):
-
-```java
-    @Override
-    public Optional<Order> assignRider(long orderId, long riderId) {
-        List<Order> updated = jdbc.query(
-                "UPDATE orders SET rider_id = :riderId WHERE id = :orderId RETURNING *",
-                Map.of("riderId", riderId, "orderId", orderId), ROW_MAPPER);
-        if (updated.isEmpty()) {
-            return Optional.empty();
-        }
-        jdbc.update("INSERT INTO chats (order_id) VALUES (:orderId) ON CONFLICT DO NOTHING",
-                Map.of("orderId", orderId));
-        return Optional.of(updated.get(0));
-    }
-```
-
-(in `PgOrdersRepository`; the in-memory twin sets the field on its copy and creates the chat's empty list in the same synchronized method.) The route, in `OrdersController`:
-
-```java
-    public record AssignRider(@jakarta.validation.constraints.Positive long riderId) {
-    }
-
-    @PostMapping("/{orderId}/rider")
-    @RequiresPermission(Action.ORDER_UPDATE_STATUS)
-    public Envelope<Order> assignRider(AuthUser currentUser, @PathVariable long orderId,
-                                       @Valid @RequestBody AssignRider body) {
-        return new Envelope<>(ordersService.assignRider(currentUser, orderId, body.riderId()), null);
-    }
-```
-
-## Step 2: logging in before the upgrade — the handshake interceptor
-<!-- bite: f1936b81-9729-4aae-89ca-380a2eb6079c -->
-
-A browser's `WebSocket` can't send an `Authorization` header, just like `EventSource`. So the chat reuses Real-time Updates 2's answer — an order-carrying one-use ticket — minted after the chat rule:
-
-```java
-package com.mamaput.mamaput.chat;
-
-import com.mamaput.mamaput.auth.AuthUser;
-import com.mamaput.mamaput.kitchen.StreamTickets;
-import com.mamaput.mamaput.orders.OrdersService;
-import org.springframework.stereotype.Service;
-
-@Service
-public class ChatService {
-
-    private final OrdersService orders;
-    private final StreamTickets tickets;
-
-    public ChatService(OrdersService orders, StreamTickets tickets) {
-        this.orders = orders;
-        this.tickets = tickets;
-    }
-
-    /** Returns a one-use ticket for this order's chat, or throws the 404 collapse. */
-    public String issueTicket(AuthUser actor, long orderId) {
-        orders.getForChat(actor, orderId);
-        return tickets.issue(actor, orderId);
-    }
-}
-```
-
-```java
-package com.mamaput.mamaput.chat;
-
-import com.mamaput.mamaput.auth.AuthUser;
-import com.mamaput.mamaput.auth.RequiresLogin;
-import com.mamaput.mamaput.kitchen.KitchenController;
-import com.mamaput.mamaput.shared.Envelope;
-import jakarta.validation.Valid;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RestController;
-
-@RestController
-public class ChatController {
-
-    private final ChatService chatService;
-
-    public ChatController(ChatService chatService) {
-        this.chatService = chatService;
-    }
-
-    public record ChatTicketRequest(@jakarta.validation.constraints.Positive long orderId) {
-    }
-
-    @PostMapping("/chat-tickets")
-    @RequiresLogin
-    public ResponseEntity<Envelope<KitchenController.TicketView>> ticket(
-            AuthUser currentUser, @Valid @RequestBody ChatTicketRequest body) {
-        String ticket = chatService.issueTicket(currentUser, body.orderId());
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(new Envelope<>(new KitchenController.TicketView(ticket, 30), null));
-    }
-}
-```
-
-Now the Spring divergence this lesson exists to pin. Express received the upgrade on Node's raw HTTP server, where *no* middleware runs — helmet, rate limits, request ids all absent — and hand-wrote the checks on the bare socket. Spring Boot's WebSocket support is a servlet-container endpoint registered through `WebSocketConfigurer`; the handshake arrives as an ordinary HTTP request (servlet *filters* do run: security headers, rate limiting), and the framework offers a named hook exactly where the checks belong: **`HandshakeInterceptor.beforeHandshake`**, which may refuse by returning `false` with a status set on the response, or admit by stashing attributes the handler later reads from the session. The gate interceptor still does not run — handshake handlers are not MVC handler methods — so the checks below are written here by hand, in the hook the framework provides, instead of on a raw socket. That is the honest residue of the Express lesson, kept:
-
-```java
-package com.mamaput.mamaput.chat;
-
-import com.mamaput.mamaput.kitchen.StreamTickets;
-import java.util.List;
-import java.util.Map;
-import org.springframework.beans.factory.annotation.Value;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.server.ServerHttpRequest;
-import org.springframework.http.server.ServerHttpResponse;
-import org.springframework.stereotype.Component;
-import org.springframework.web.socket.WebSocketHandler;
-import org.springframework.web.socket.server.HandshakeInterceptor;
-import org.springframework.web.util.UriComponentsBuilder;
-
-@Component
-public class ChatHandshakeInterceptor implements HandshakeInterceptor {
-
-    private final StreamTickets tickets;
-    private final List<String> allowedOrigins;
-
-    public ChatHandshakeInterceptor(
-            StreamTickets tickets,
-            @Value("${mama.put.chat-allowed-origins:https://mamaput.example}") List<String> allowedOrigins) {
-        this.tickets = tickets;
-        this.allowedOrigins = allowedOrigins;
-    }
-
-    @Override
-    public boolean beforeHandshake(ServerHttpRequest request, ServerHttpResponse response,
-                                   WebSocketHandler wsHandler, Map<String, Object> attributes) {
-        String origin = request.getHeaders().getOrigin();
-        if (origin != null && !allowedOrigins.contains(origin)) {
-            response.setStatusCode(HttpStatus.FORBIDDEN);
-            return false;
-        }
-        String ticket = UriComponentsBuilder.fromUri(request.getURI()).build()
-                .getQueryParams().getFirst("ticket");
-        var stored = tickets.consume(ticket);
-        if (stored.isEmpty() || stored.get().orderId() == null) {
-            // Missing, spent, expired — or a kitchen-stream ticket carrying no order.
-            response.setStatusCode(HttpStatus.UNAUTHORIZED);
-            return false;
-        }
-        attributes.put("userId", stored.get().user().id());
-        attributes.put("orderId", stored.get().orderId());
-        return true;
-    }
-
-    @Override
-    public void afterHandshake(ServerHttpRequest request, ServerHttpResponse response,
-                               WebSocketHandler wsHandler, Exception exception) {
-        // Nothing to do: refusal already happened, admission needs no ceremony.
-    }
-}
-```
-
-Three checks, in order, all before `101`:
-
-1. **The Origin.** A browser always sends the page's origin with a WebSocket request, and — unlike `fetch` — the WebSocket protocol has no CORS: any website can *try* to open a socket to our server from Ada's browser. Refusing unknown origins stops that. A phone app sends no `Origin`, which is why a missing one is allowed; apps are held to the ticket instead. (The registry's own `setAllowedOrigins` is deliberately *not* also set: one check site, reading one property, beats two origin policies drifting apart.)
-2. **The ticket.** Consumed here, once, 30 seconds — the same GETDEL door as the streams. A kitchen ticket (no order id) is refused: tickets are minted for one door and spent at that door.
-3. **Registration.** Only `/chat` is registered (Step 3), so no other path upgrades at all; the dispatcher answers anything else without a handshake.
-
-Registration is the whole configuration:
-
-```java
-package com.mamaput.mamaput.chat;
-
-import org.springframework.context.annotation.Configuration;
-import org.springframework.web.socket.config.annotation.EnableWebSocket;
-import org.springframework.web.socket.config.annotation.WebSocketConfigurer;
-import org.springframework.web.socket.config.annotation.WebSocketHandlerRegistry;
-
-@Configuration
-@EnableWebSocket
-public class ChatSocketConfig implements WebSocketConfigurer {
-
-    private final ChatHandler handler;
-    private final ChatHandshakeInterceptor handshake;
-
-    public ChatSocketConfig(ChatHandler handler, ChatHandshakeInterceptor handshake) {
-        this.handler = handler;
-        this.handshake = handshake;
-    }
-
-    @Override
-    public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) {
-        registry.addHandler(handler, "/chat").addInterceptors(handshake);
-    }
-}
-```
-
-The dependency behind it is one line in `pom.xml` — argued aloud against the sibling shape: Express added the `ws` *package beside* Express, a second socket library living next to the framework; Boot's `spring-boot-starter-websocket` brings the container's WebSocket support (Tomcat's, already in the process) under Spring's handler model, so there is no second server to lifecycle-manage:
+In `pom.xml`:
 
 ```xml
 <dependency>
@@ -331,113 +56,206 @@ The dependency behind it is one line in `pom.xml` — argued aloud against the s
 </dependency>
 ```
 
-## Worked example 1: five upgrade attempts, five answers
+`db/migration/V019__riders_and_chat.sql`:
+
+```sql
+ALTER TABLE users DROP CONSTRAINT users_role_check;
+ALTER TABLE users ADD CONSTRAINT users_role_check CHECK (role IN ('customer', 'staff', 'admin', 'rider'));
+
+ALTER TABLE orders ADD COLUMN rider_id bigint REFERENCES users (id);   -- empty until Mama sends somebody
+
+CREATE TABLE chat_messages (
+    order_id  bigint      NOT NULL REFERENCES orders (id) ON DELETE CASCADE,
+    number    integer     NOT NULL,                       -- 1, 2, 3 … in each chat
+    sender_id bigint      NOT NULL REFERENCES users (id),
+    client_id text        NOT NULL,                       -- the phone's own name for this message
+    text      text        NOT NULL CHECK (length(text) BETWEEN 1 AND 1000),
+    sent_at   timestamptz NOT NULL DEFAULT now(),
+    PRIMARY KEY (order_id, number),
+    UNIQUE (order_id, sender_id, client_id)               -- so nothing is kept twice
+);
+```
+
+A chat has no table of its own. It belongs to an order, so the number of the order is the number of the chat.
+
+Now the changes in Java:
+
+1. `auth/Role.java`: a fourth role, `RIDER("rider")`.
+2. `admin/RoleChange.java`: the pattern is `customer|staff|admin|rider`, and the message is "role must be customer, staff, admin or rider".
+3. `orders/Order.java` gets one more field at the end:
+
+```java
+package com.mamaput.mamaput.orders;
+
+import java.time.OffsetDateTime;
+
+public record Order(long id, long dishId, int quantity, int totalNaira, String status,
+                    OffsetDateTime createdAt, Long customerId, OffsetDateTime paidAt, Long riderId) {
+}
+```
+
+Wherever we make an `Order` from an old one, the last value is `order.riderId()`. A new order gets `null`. The compiler shows you each place. In `PgOrdersRepository.java`, `COLUMNS` ends with `paid_at, rider_id`, and `toOrder` reads one more: `rs.getObject("rider_id", Long.class)`.
+
+What may a rider do? The same as a customer. In `Policy` everybody who isn't staff or admin is one already, so nothing changes there. A rider can be hungry, too.
+
+## Step 1: Mama sends a rider
 <!-- bite: ffeeb347-0382-4c35-9a55-57113cffcb0e -->
 
-| Attempt | Origin | Ticket | Answer | Why |
-|---|---|---|---|---|
-| Ada's app reconnects | mamaput.example | fresh, order 42 | **101** | all checks pass; attributes stash user + order |
-| A stranger's website in Ada's browser | evil.example | Ada's fresh ticket | **403** | origin refused before the ticket is even consumed |
-| Second tab reuses the copied URL | mamaput.example | the same ticket | **401** | GETDEL already spent it at the first open |
-| Kitchen screen's ticket presented to chat | mamaput.example | valid, but order-less | **401** | a stream ticket is not a chat ticket |
-| GET /menu with `Upgrade: websocket` | — | — | no handshake | only `/chat` is registered; nothing upgrades |
-
-The 403 row is the order of checks earning its keep: a hostile page never gets to spend (or probe) Ada's ticket, because refusal happens first and consumes nothing.
-
-## Seeing the upgrade
-<!-- bite: 8a592205-dd81-44f7-83ec-94df3971c5d2 -->
-
-What happens between "connect" and the first message.
-
-![Checks before the upgrade: the phone asks for the chat endpoint with an order-carrying ticket; a bad Origin is refused 403 and a spent or order-less ticket 401 by the handshake interceptor setting a status and returning false; only then comes 101 Switching Protocols, after which MVC interceptors no longer run on frames.](../../../images/sb9-upgrade.svg)
-
-## Step 3: a protocol, checked — records that refuse themselves
-<!-- bite: 9e2f043f-8176-43d1-8fdf-0fcb7085bdb7 -->
-
-Once connected, the phone can send anything: garbage bytes, a 4 MB frame, a JSON object saying `{"type":"transfer-money"}`. Every message is input, so it gets a schema — but the Java spelling diverges from zod and is pinned aloud: **no annotation processor, no schema object; each message kind is a record whose compact constructor refuses invalid values**. Jackson binds the frame to the record; the record's own rules (trimmed body, 1–1000 characters, client id present) run *inside* construction, so an invalid `Send` cannot exist as a value anywhere in the handler. The sibling subjects' schema-then-class shape becomes this subject's invalid-values-unrepresentable shape:
+`OrdersRepository` gets a method `Optional<Order> assignRider(long orderId, long riderId)`. In `PgOrdersRepository.java`:
 
 ```java
-package com.mamaput.mamaput.chat;
+    @Override
+    public Optional<Order> assignRider(long orderId, long riderId) {
+        List<Order> rows = jdbc.query(
+                "UPDATE orders SET rider_id = :riderId WHERE id = :id RETURNING " + COLUMNS,
+                Map.of("id", orderId, "riderId", riderId),
+                (rs, rowNum) -> toOrder(rs));
+        return rows.stream().findFirst();
+    }
+```
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.JsonNode;
-import com.fasterxml.jackson.databind.ObjectMapper;
+And in `InMemoryOrdersRepository.java`:
 
-public sealed interface ClientMessage permits ClientMessage.Send, ClientMessage.History {
-
-    record Send(String type, String clientId, String body) implements ClientMessage {
-        public Send {
-            if (clientId == null || clientId.isBlank() || clientId.length() > 64) {
-                throw new IllegalArgumentException("clientId must be 1 to 64 characters.");
-            }
-            body = body == null ? "" : body.trim();
-            if (body.isEmpty() || body.length() > 1000) {
-                throw new IllegalArgumentException("body must be 1 to 1000 characters.");
+```java
+    @Override
+    public synchronized Optional<Order> assignRider(long orderId, long riderId) {
+        for (int i = 0; i < orders.size(); i++) {
+            Order old = orders.get(i);
+            if (old.id() == orderId) {
+                orders.set(i, new Order(orderId, old.dishId(), old.quantity(), old.totalNaira(), old.status(),
+                        old.createdAt(), old.customerId(), old.paidAt(), riderId));
+                return Optional.of(orders.get(i));
             }
         }
+        return Optional.empty();
     }
+```
 
-    record History(String type, int after) implements ClientMessage {
-        public History {
-            if (after < 0) {
-                throw new IllegalArgumentException("after must not be negative.");
-            }
-        }
-    }
+`orders/NewRider.java`:
 
-    static ClientMessage parse(ObjectMapper objectMapper, String text) throws JsonProcessingException {
-        JsonNode node = objectMapper.readTree(text);
-        String type = node.path("type").asText("");
-        return switch (type) {
-            case "send" -> objectMapper.treeToValue(node, Send.class);
-            case "history" -> objectMapper.treeToValue(node, History.class);
-            default -> throw new IllegalArgumentException("unknown message type: " + type);
-        };
+```java
+package com.mamaput.mamaput.orders;
+
+import jakarta.validation.constraints.NotNull;
+
+/** Who brings this order? */
+public record NewRider(@NotNull(message = "riderId is required") Long riderId) {
+}
+```
+
+`orders/NotARiderException.java`:
+
+```java
+package com.mamaput.mamaput.orders;
+
+import com.mamaput.mamaput.shared.ApiException;
+import com.mamaput.mamaput.shared.ErrorKind;
+
+public class NotARiderException extends ApiException {
+
+    public NotARiderException(long userId) {
+        super(ErrorKind.RULE_BROKEN, "not-a-rider", "User " + userId + " is not one of our riders.");
     }
 }
 ```
 
-`type` is read first and decides the record — the `switch` is this subject's discriminated union. A message that isn't JSON, names an unknown type, or fails a record rule raises `JsonProcessingException` or `IllegalArgumentException`, and the handler answers one `error` frame and keeps the connection: one bad message from a buggy app shouldn't hang up the call. `clientId` is minted by the phone per message (a random id), and it is how a resend is recognised in Step 4.
-
-The outbound shapes are records too — Jackson serialises their components by name, so the wire speaks the same JSON the siblings' typed frames did:
+`orders/RidersService.java`:
 
 ```java
-package com.mamaput.mamaput.chat;
+package com.mamaput.mamaput.orders;
 
-public sealed interface ServerMessage
-        permits ServerMessage.Message, ServerMessage.Ack, ServerMessage.ErrorFrame {
+import com.mamaput.mamaput.auth.Action;
+import com.mamaput.mamaput.auth.AuthUser;
+import com.mamaput.mamaput.auth.NotAllowedException;
+import com.mamaput.mamaput.auth.Policy;
+import com.mamaput.mamaput.auth.Role;
+import com.mamaput.mamaput.auth.UsersRepository;
+import org.springframework.stereotype.Service;
 
-    record Message(String type, long seq, long senderId, String body, String sentAt)
-            implements ServerMessage {
+@Service
+public class RidersService {
 
-        static Message of(ChatMessageView message) {
-            return new Message("message", message.seq(), message.senderId(),
-                    message.body(), message.sentAt().toString());
+    private final OrdersRepository orders;
+    private final UsersRepository users;
+    private final Policy policy;
+
+    public RidersService(OrdersRepository orders, UsersRepository users, Policy policy) {
+        this.orders = orders;
+        this.users = users;
+        this.policy = policy;
+    }
+
+    public Order assign(AuthUser actor, long orderId, long riderId) {
+        if (!policy.can(actor, Action.ORDER_UPDATE_STATUS)) {
+            throw new NotAllowedException();
         }
-    }
-
-    record Ack(String type, String clientId, long seq) implements ServerMessage {
-    }
-
-    record ErrorFrame(String type, String code, String message) implements ServerMessage {
+        users.findById(riderId)
+                .filter(user -> user.role() == Role.RIDER)
+                .orElseThrow(() -> new NotARiderException(riderId));
+        return orders.assignRider(orderId, riderId).orElseThrow(() -> new OrderNotFoundException(orderId));
     }
 }
 ```
 
-## Step 4: storing in order, once — the lock is the sequence
+`orders/RidersController.java`:
+
+```java
+package com.mamaput.mamaput.orders;
+
+import com.mamaput.mamaput.auth.Action;
+import com.mamaput.mamaput.auth.AuthUser;
+import com.mamaput.mamaput.auth.RequiresPermission;
+import com.mamaput.mamaput.shared.Envelope;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RestController;
+
+@Tag(name = "Orders")
+@RestController
+public class RidersController {
+
+    private final RidersService riders;
+
+    public RidersController(RidersService riders) {
+        this.riders = riders;
+    }
+
+    @Operation(summary = "Send a rider with this order, or another one than before")
+    @PostMapping("/orders/{orderId}/rider")
+    @RequiresPermission(Action.ORDER_UPDATE_STATUS)
+    public Envelope<Order> assign(AuthUser currentUser, @PathVariable long orderId,
+                                  @Valid @RequestBody NewRider input) {
+        return new Envelope<>(riders.assign(currentUser, orderId, input.riderId()), null);
+    }
+}
+```
+
+## Step 2: keep each message once
 <!-- bite: b7ebb4ff-b91e-4146-a1a4-6adf97174641 -->
 
-Every message is stored before anyone sees it, numbered within its chat. The repository contract carries its three outcomes as a sealed result, because "already stored" is a normal answer here, not an exception:
+Ada's phone sends "Blue gate". Our server keeps it. Then her connection breaks before she sees that it arrived. What should her phone do? It has to send it again, because maybe it never arrived. So the same message can come twice, and we should keep it once.
+
+That's what the client id is for. The phone makes one up for each message, and uses the same one when it sends it again. The database has a rule for it: `UNIQUE (order_id, sender_id, client_id)`.
+
+![Ada sends c1, and it becomes message 7. Her connection breaks before she sees it, so her phone sends c1 again. We know c1 from Ada, so nothing happens. Tunde also uses the name c1, but he's somebody else, so his becomes message 8.](../../../images/sb9-resend.svg)
+
+`chat/ChatMessage.java`:
 
 ```java
 package com.mamaput.mamaput.chat;
 
 import java.time.OffsetDateTime;
 
-public record ChatMessageView(long orderId, long seq, long senderId, String clientId,
-                              String body, OffsetDateTime sentAt) {
+public record ChatMessage(long orderId, int number, long senderId, String clientId, String text,
+                          OffsetDateTime sentAt) {
 }
 ```
+
+`chat/ChatRepository.java`:
 
 ```java
 package com.mamaput.mamaput.chat;
@@ -446,426 +264,1200 @@ import java.util.List;
 
 public interface ChatRepository {
 
-    sealed interface StoreResult permits StoreResult.Stored, StoreResult.Repeat, StoreResult.NoChat {
-        record Stored(ChatMessageView message) implements StoreResult {
-        }
+    /**
+     * Gives the message the next number of this chat and keeps it. If the phone sent it before, nothing happens.
+     * The order must be locked, or two messages could get the same number.
+     */
+    void save(long orderId, long senderId, String clientId, String text);
 
-        record Repeat(ChatMessageView message) implements StoreResult {
-        }
-
-        record NoChat() implements StoreResult {
-        }
-    }
-
-    StoreResult store(long orderId, long senderId, String clientId, String body);
-
-    List<ChatMessageView> history(long orderId, long after, int limit);
+    /** The next messages after this number, oldest first. */
+    List<ChatMessage> after(long orderId, int number, int limit);
 }
 ```
+
+`chat/PgChatRepository.java`:
 
 ```java
 package com.mamaput.mamaput.chat;
 
+import java.time.OffsetDateTime;
 import java.util.List;
 import java.util.Map;
-import org.springframework.jdbc.core.RowMapper;
+import org.springframework.context.annotation.Profile;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Repository;
-import org.springframework.transaction.PlatformTransactionManager;
-import org.springframework.transaction.support.TransactionTemplate;
 
 @Repository
+@Profile("postgres")
 public class PgChatRepository implements ChatRepository {
 
-    private static final String COLUMNS = "order_id, seq, sender_id, client_id, body, sent_at";
-
-    private static final RowMapper<ChatMessageView> ROW_MAPPER = (rs, rowNum) ->
-            new ChatMessageView(rs.getLong("order_id"), rs.getLong("seq"),
-                    rs.getLong("sender_id"), rs.getString("client_id"),
-                    rs.getString("body"), rs.getTimestamp("sent_at").toInstant()
-                            .atOffset(java.time.ZoneOffset.UTC));
-
     private final NamedParameterJdbcTemplate jdbc;
-    private final TransactionTemplate transactions;
 
-    public PgChatRepository(NamedParameterJdbcTemplate jdbc,
-                            PlatformTransactionManager transactionManager) {
+    public PgChatRepository(NamedParameterJdbcTemplate jdbc) {
         this.jdbc = jdbc;
-        this.transactions = new TransactionTemplate(transactionManager);
     }
 
     @Override
-    public StoreResult store(long orderId, long senderId, String clientId, String body) {
-        return transactions.execute(status -> {
-            Map<String, Object> params = Map.of(
-                    "orderId", orderId, "senderId", senderId,
-                    "clientId", clientId, "body", body);
-            List<Long> chat = jdbc.query(
-                    "SELECT last_seq FROM chats WHERE order_id = :orderId FOR UPDATE",
-                    params, Long.class);
-            if (chat.isEmpty()) {
-                return new StoreResult.NoChat();
+    public void save(long orderId, long senderId, String clientId, String text) {
+        jdbc.update("""
+                INSERT INTO chat_messages (order_id, number, sender_id, client_id, text)
+                SELECT :orderId, coalesce(max(number), 0) + 1, :senderId, :clientId, :text
+                FROM chat_messages WHERE order_id = :orderId
+                ON CONFLICT (order_id, sender_id, client_id) DO NOTHING""",
+                Map.of("orderId", orderId, "senderId", senderId, "clientId", clientId, "text", text));
+    }
+
+    @Override
+    public List<ChatMessage> after(long orderId, int number, int limit) {
+        return jdbc.query("""
+                SELECT order_id, number, sender_id, client_id, text, sent_at FROM chat_messages
+                WHERE order_id = :orderId AND number > :number ORDER BY number LIMIT :limit""",
+                Map.of("orderId", orderId, "number", number, "limit", limit),
+                (rs, rowNum) -> new ChatMessage(rs.getLong("order_id"), rs.getInt("number"), rs.getLong("sender_id"),
+                        rs.getString("client_id"), rs.getString("text"), rs.getObject("sent_at", OffsetDateTime.class)));
+    }
+}
+```
+
+The number is the highest one so far, plus 1. `DO NOTHING` takes care of a message that we have already.
+
+**What if Ada and Tunde write at the same moment?** Both would read "the highest is 8", and both would want to be 9. That's why the comment says that the order must be locked. The next step does it.
+
+Without PostgreSQL, `chat/InMemoryChatRepository.java`:
+
+```java
+package com.mamaput.mamaput.chat;
+
+import java.time.OffsetDateTime;
+import java.util.ArrayList;
+import java.util.List;
+import org.springframework.context.annotation.Profile;
+import org.springframework.stereotype.Repository;
+
+@Repository
+@Profile("!postgres")
+public class InMemoryChatRepository implements ChatRepository {
+
+    private final List<ChatMessage> messages = new ArrayList<>();
+
+    @Override
+    public synchronized void save(long orderId, long senderId, String clientId, String text) {
+        List<ChatMessage> chat = messages.stream().filter(message -> message.orderId() == orderId).toList();
+        if (chat.stream().noneMatch(old -> old.senderId() == senderId && old.clientId().equals(clientId))) {
+            messages.add(new ChatMessage(orderId, chat.size() + 1, senderId, clientId, text, OffsetDateTime.now()));
+        }
+    }
+
+    @Override
+    public synchronized List<ChatMessage> after(long orderId, int number, int limit) {
+        return messages.stream()
+                .filter(message -> message.orderId() == orderId && message.number() > number)
+                .limit(limit)
+                .toList();
+    }
+}
+```
+
+## Step 3: who may write and read
+<!-- bite: ab97e6fd-ef6c-41d9-8697-0153b9b7b020 -->
+
+`chat/ChatChanged.java`:
+
+```java
+package com.mamaput.mamaput.chat;
+
+/** There's something new in the chat of this order. */
+public record ChatChanged(long orderId) {
+}
+```
+
+`chat/ChatService.java`:
+
+```java
+package com.mamaput.mamaput.chat;
+
+import com.mamaput.mamaput.auth.AuthUser;
+import com.mamaput.mamaput.orders.Order;
+import com.mamaput.mamaput.orders.OrderNotFoundException;
+import com.mamaput.mamaput.orders.OrdersRepository;
+import com.mamaput.mamaput.shared.Transactions;
+import java.util.List;
+import java.util.Optional;
+import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.stereotype.Service;
+
+@Service
+public class ChatService {
+
+    static final int PAGE = 50;
+
+    private final ChatRepository messages;
+    private final OrdersRepository orders;
+    private final Transactions transactions;
+    private final ApplicationEventPublisher news;
+
+    public ChatService(ChatRepository messages, OrdersRepository orders, Transactions transactions,
+                       ApplicationEventPublisher news) {
+        this.messages = messages;
+        this.orders = orders;
+        this.transactions = transactions;
+        this.news = news;
+    }
+
+    /** Only the customer and the rider of this order. Not even Mama: what they write is between those two. */
+    public void check(AuthUser actor, long orderId) {
+        check(actor, orderId, orders.findById(orderId));
+    }
+
+    private static void check(AuthUser actor, long orderId, Optional<Order> order) {
+        order.filter(found -> isIt(actor, found.customerId()) || isIt(actor, found.riderId()))
+                .orElseThrow(() -> new OrderNotFoundException(orderId));
+    }
+
+    private static boolean isIt(AuthUser actor, Long userId) {
+        return userId != null && userId == actor.id();
+    }
+
+    public void send(AuthUser actor, long orderId, String clientId, String text) {
+        transactions.inTransaction(() -> {
+            check(actor, orderId, orders.findByIdForUpdate(orderId));   // locked, so one message after the other
+            messages.save(orderId, actor.id(), clientId, text);
+            news.publishEvent(new ChatChanged(orderId));   // it's told after the commit
+            return null;
+        });
+    }
+
+    /** At most 50. Whoever gets 50 asks again. */
+    public List<ChatMessage> after(AuthUser actor, long orderId, int number) {
+        check(actor, orderId);   // each time, because Mama may have sent another rider since
+        return messages.after(orderId, number, PAGE);
+    }
+}
+```
+
+1. **Only two people get in.** For everybody else there's no such order. That's true for Mama's staff, too. Maybe you want it differently, for example because Mama has to solve quarrels. Then it's one more line in `check`, and you should tell Ada and Tunde that somebody can read along.
+2. **`findByIdForUpdate` locks the order.** You know it from the transactions. The second message waits until the first one is kept, and then it reads 9 and becomes 10.
+3. **We ask again each time.** Mama may send another rider while Tunde is connected. From then on, Tunde must not read what Ada writes.
+4. **`ChatChanged` says only "there's something new".** It doesn't carry the message.
+
+## Step 4: what a phone may say
+<!-- bite: 9e2f043f-8176-43d1-8fdf-0fcb7085bdb7 -->
+
+In HTTP, the address says what you want. In a WebSocket there are no addresses, just texts. So we need our own rules for them. Each text is JSON, and its `type` says what it is:
+
+```json
+{"type": "send", "clientId": "3f1c0a52", "text": "Blue gate"}
+```
+
+`chat/FromPhone.java`:
+
+```java
+package com.mamaput.mamaput.chat;
+
+import com.fasterxml.jackson.annotation.JsonSubTypes;
+import com.fasterxml.jackson.annotation.JsonTypeInfo;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
+import jakarta.validation.constraints.Size;
+
+/** Everything that a phone may say. "type" says which kind it is. */
+@JsonTypeInfo(use = JsonTypeInfo.Id.NAME, property = "type")
+@JsonSubTypes(@JsonSubTypes.Type(value = FromPhone.Send.class, name = "send"))
+public sealed interface FromPhone {
+
+    record Send(@NotNull @Pattern(regexp = "[A-Za-z0-9-]{1,64}") String clientId,
+                @NotBlank @Size(max = 1000) @Pattern(regexp = "[^\\x00]*") String text) implements FromPhone {
+    }
+}
+```
+
+`@JsonTypeInfo` tells Jackson to look at `type` and make the right record. For any other type there's an error. `sealed` means that there are no other kinds, so a `switch` can cover them all.
+
+What the phone gets, `chat/ToPhone.java`:
+
+```java
+package com.mamaput.mamaput.chat;
+
+import java.time.OffsetDateTime;
+
+/** What a phone gets. "mine" and "clientId" tell it that its own message has arrived. */
+public record ToPhone(String type, int number, boolean mine, String clientId, String text, OffsetDateTime sentAt) {
+
+    static ToPhone of(ChatMessage message, long readerId) {
+        return new ToPhone("message", message.number(), message.senderId() == readerId, message.clientId(),
+                message.text(), message.sentAt());
+    }
+}
+```
+
+There's no extra answer like "message received". Ada's own message comes back to her with a number, and with the client id that her phone gave it. Then her phone knows that it's safe.
+
+## Step 5: one phone, one thread
+<!-- bite: 3561939c-66e8-4a17-bba9-2cf36b025fd2 -->
+
+Two threads must never send to the same phone at the same time. Spring throws an error then. And if one thread sends message 7 and another one 8, the 8 can be first.
+
+So each phone gets its own thread, and nobody else sends. The others only wake it up. `chat/Phone.java`:
+
+```java
+package com.mamaput.mamaput.chat;
+
+import com.mamaput.mamaput.auth.AuthUser;
+import com.mamaput.mamaput.orders.OrderNotFoundException;
+import java.io.IOException;
+import java.time.Duration;
+import java.util.List;
+import java.util.concurrent.Semaphore;
+import java.util.concurrent.TimeUnit;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.web.socket.CloseStatus;
+import org.springframework.web.socket.PingMessage;
+import org.springframework.web.socket.TextMessage;
+import org.springframework.web.socket.WebSocketSession;
+import tools.jackson.databind.ObjectMapper;
+
+/** One phone in a chat. Its own thread does all the sending, so everything goes out one after the other. */
+class Phone {
+
+    private static final Logger LOG = LoggerFactory.getLogger(Phone.class);
+
+    private static final TextMessage PING = new TextMessage("{\"type\":\"ping\"}");
+
+    final AuthUser user;
+    final long orderId;
+    private final WebSocketSession session;
+    private final ChatService chat;
+    private final ObjectMapper json;
+    private final long pingNanos;
+    private final Semaphore news = new Semaphore(1);   // 1, so the thread looks for messages at once
+    private int sent;   // the number of the last message that this phone got
+    private volatile boolean heard = true;
+    private volatile boolean open = true;
+
+    Phone(WebSocketSession session, AuthUser user, long orderId, int after, ChatService chat, ObjectMapper json,
+          Duration ping) {
+        this.session = session;
+        this.user = user;
+        this.orderId = orderId;
+        this.sent = after;
+        this.chat = chat;
+        this.json = json;
+        this.pingNanos = ping.toNanos();
+    }
+
+    /** There may be something new. Never waits. */
+    void tell() {
+        news.release();
+    }
+
+    /** The phone said something, or it answered a ping. So it's alive. */
+    void heard() {
+        heard = true;
+    }
+
+    void close() {
+        open = false;
+        tell();   // wakes the thread up, so that it can stop
+    }
+
+    /** Runs as long as the phone is there. */
+    void run() {
+        CloseStatus why = CloseStatus.GOING_AWAY;
+        try {
+            long nextPing = System.nanoTime() + pingNanos;
+            while (open) {
+                boolean something = news.tryAcquire(nextPing - System.nanoTime(), TimeUnit.NANOSECONDS);
+                news.drainPermits();   // told five times? We look once
+                if (open && something) {
+                    sendNew();
+                }
+                if (open && System.nanoTime() >= nextPing) {
+                    if (!heard) {
+                        LOG.debug("no answer to our ping, so this phone is gone");
+                        return;
+                    }
+                    heard = false;
+                    session.sendMessage(new PingMessage());   // the phone answers this by itself
+                    session.sendMessage(PING);   // and this one is for our page, which can't see the other
+                    nextPing = System.nanoTime() + pingNanos;
+                }
             }
-            List<ChatMessageView> again = jdbc.query(
-                    "SELECT " + COLUMNS + " FROM chat_messages "
-                            + "WHERE order_id = :orderId AND sender_id = :senderId "
-                            + "AND client_id = :clientId",
-                    params, ROW_MAPPER);
-            if (!again.isEmpty()) {
-                return new StoreResult.Repeat(again.get(0));
+        } catch (OrderNotFoundException ex) {
+            why = CloseStatus.POLICY_VIOLATION;   // it isn't this rider's order any more
+        } catch (IOException | IllegalStateException ex) {
+            LOG.debug("a phone is gone: {}", ex.getMessage());
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+        } catch (RuntimeException ex) {
+            LOG.warn("this phone has to come back", ex);
+            why = CloseStatus.SERVER_ERROR;
+        } finally {
+            hangUp(why);
+        }
+    }
+
+    private void sendNew() throws IOException {
+        List<ChatMessage> next;
+        do {
+            next = chat.after(user, orderId, sent);
+            for (ChatMessage message : next) {
+                session.sendMessage(new TextMessage(json.writeValueAsString(ToPhone.of(message, user.id()))));
+                sent = message.number();
             }
-            long seq = chat.get(0) + 1;
-            jdbc.update("UPDATE chats SET last_seq = :seq WHERE order_id = :orderId",
-                    Map.of("orderId", orderId, "seq", seq));
-            List<ChatMessageView> inserted = jdbc.query(
-                    "INSERT INTO chat_messages (order_id, seq, sender_id, client_id, body) "
-                            + "VALUES (:orderId, :seq, :senderId, :clientId, :body) RETURNING *",
-                    Map.of("orderId", orderId, "seq", seq, "senderId", senderId,
-                            "clientId", clientId, "body", body),
-                    ROW_MAPPER);
-            return new StoreResult.Stored(inserted.get(0));
+        } while (next.size() == ChatService.PAGE);
+    }
+
+    private void hangUp(CloseStatus why) {
+        try {
+            session.close(why);
+        } catch (IOException | IllegalStateException ex) {
+            LOG.debug("it was closed already: {}", ex.getMessage());
+        }
+    }
+}
+```
+
+1. **`tell()`** adds a permit to the `Semaphore`. The thread waits for one. When it wakes up, it takes all of them, so five calls make it look once.
+2. **It reads from the database** what comes after `sent`, the last number that this phone got. So it always sends in the right order and leaves nothing out.
+3. **Every 30 seconds it sends a ping.** If the phone has said nothing by the next one, not even a pong, it's gone. Why do we need this? When Tunde drives into a tunnel, his phone can't say goodbye, and we would keep the line open for a ghost.
+4. **The second ping is a normal text.** A page in a browser never sees the real one. But it also wants to know if the server is still there.
+
+It's a virtual thread, so 500 waiting phones cost next to nothing.
+
+## Step 5: the handler
+<!-- bite: 5054e98f-b0a6-4df9-8480-7403d8b7f2c5 -->
+
+Spring calls these methods when something happens on a line. `chat/ChatHandler.java`:
+
+```java
+package com.mamaput.mamaput.chat;
+
+import com.mamaput.mamaput.auth.AuthUser;
+import com.mamaput.mamaput.orders.OrderNotFoundException;
+import jakarta.validation.Validator;
+import java.io.IOException;
+import java.time.Duration;
+import java.util.Map;
+import java.util.concurrent.ConcurrentHashMap;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.event.TransactionalEventListener;
+import org.springframework.web.socket.CloseStatus;
+import org.springframework.web.socket.PongMessage;
+import org.springframework.web.socket.TextMessage;
+import org.springframework.web.socket.WebSocketSession;
+import org.springframework.web.socket.handler.TextWebSocketHandler;
+import tools.jackson.core.JacksonException;
+import tools.jackson.databind.ObjectMapper;
+
+/** Spring calls this when a phone connects, says something or goes away. */
+@Component
+public class ChatHandler extends TextWebSocketHandler {
+
+    private final Map<String, Phone> phones = new ConcurrentHashMap<>();
+    private final ChatService chat;
+    private final ObjectMapper json;
+    private final Validator validator;
+    private final Duration ping;
+
+    public ChatHandler(ChatService chat, ObjectMapper json, Validator validator,
+                       @Value("${mama.put.chat-ping}") Duration ping) {
+        this.chat = chat;
+        this.json = json;
+        this.validator = validator;
+        this.ping = ping;
+    }
+
+    @Override
+    public void afterConnectionEstablished(WebSocketSession session) {
+        Map<String, Object> known = session.getAttributes();   // from ChatDoor
+        Phone phone = new Phone(session, (AuthUser) known.get("user"), (Long) known.get("orderId"),
+                (Integer) known.get("after"), chat, json, ping);
+        phones.put(session.getId(), phone);
+        Thread.startVirtualThread(() -> {
+            try {
+                phone.run();
+            } finally {
+                phones.remove(session.getId());
+            }
         });
     }
 
     @Override
-    public List<ChatMessageView> history(long orderId, long after, int limit) {
-        return jdbc.query(
-                "SELECT " + COLUMNS + " FROM chat_messages "
-                        + "WHERE order_id = :orderId AND seq > :after "
-                        + "ORDER BY seq ASC LIMIT :limit",
-                Map.of("orderId", orderId, "after", after, "limit", limit),
-                ROW_MAPPER);
-    }
-}
-```
-
-(The `TransactionTemplate` is this subject's transaction door from Payments and Webhooks 1 onward — one boundary per use case, no annotation proxy to reason about mid-lesson. The in-memory twin is `synchronized` methods over maps keyed by `(orderId, senderId, clientId)` plus a per-order list, the same logic in plain code; it is the version every test below runs against, and the reason the pure seq arithmetic gets exercised for real in verification.) Locking the chat row makes the numbers 1, 2, 3 with no gaps, in the order stored: if Ada and Tunde send at the same instant, one transaction waits at the `FOR UPDATE`, reads the updated `last_seq`, and takes the next number. Both getting 7 is impossible by construction, not by luck.
-
-## Worked example 2: a resend, stored once
-<!-- bite: a40f7b13-4b55-443a-a106-e0bebfb46ca2 -->
-
-The chat's `last_seq` is 6. Ada sends "the gate is on the left" with phone id `c1`; the ack is lost with her signal, so her phone resends `c1`. Then Tunde sends his first message, also (coincidence) with id `c1`.
-
-| Send | Lookup `(order, sender, clientId)` | Seq | Rows stored |
-|---|---|---|---|
-| Ada, `c1`, first try | not found | 6 + 1 = **7** | 1 |
-| Ada, `c1`, resend | found → `Repeat` | **7** (acked again, not re-sent to the room) | still 1 |
-| Tunde, `c1` | different sender → not found | 7 + 1 = **8** | 2 |
-
-Two rows for three sends. The phone's random per-message id is an idempotency key in Idempotency 1's sense, minted by the client this time because the websocket has no HTTP header to carry one — and the unique constraint is the backstop if the lock discipline ever slips.
-
-## Seeing a resend
-<!-- bite: 22701fd4-cd2a-4b12-be76-eb7ad6db0f3b -->
-
-A lost ack, a resend, and Tunde's reply.
-
-![A resend stored once: Ada sends with client id c1 and it is stored as message 7, the acknowledgement is lost so she sends c1 again and gets 7 back with no second row, and Tunde sends his own c1 which is a different sender and becomes message 8.](../../../images/sb9-resend.svg)
-
-## Step 5: rooms, on one server — and the handler that ties it together
-<!-- bite: 5054e98f-b0a6-4df9-8480-7403d8b7f2c5 -->
-
-Each server keeps its connections grouped by order. Sends are serialized per session through Spring's `ConcurrentWebSocketSessionDecorator` — `WebSocketSession.sendMessage` is documented not thread-safe, and two publishers (a room fan-out meeting a history replay) must not interleave frames; the decorator serializes sends and bounds the buffered bytes, which Part 2 leans on when a phone stops reading:
-
-```java
-package com.mamaput.mamaput.chat;
-
-import java.io.IOException;
-import java.lang.System.Logger;
-import java.lang.System.Logger.Level;
-import java.util.List;
-import java.util.Set;
-import java.util.concurrent.ConcurrentHashMap;
-import org.springframework.stereotype.Component;
-import org.springframework.web.socket.TextMessage;
-import org.springframework.web.socket.WebSocketSession;
-
-@Component
-public class ChatRooms {
-
-    private static final Logger LOGGER = System.getLogger(ChatRooms.class.getName());
-
-    private final ConcurrentHashMap<Long, Set<WebSocketSession>> rooms = new ConcurrentHashMap<>();
-
-    public void join(long orderId, WebSocketSession session) {
-        rooms.computeIfAbsent(orderId, id -> ConcurrentHashMap.newKeySet()).add(session);
-    }
-
-    public void leave(long orderId, WebSocketSession session) {
-        Set<WebSocketSession> room = rooms.get(orderId);
-        if (room != null) {
-            room.remove(session);
-            if (room.isEmpty()) {
-                rooms.remove(orderId, room);
-            }
+    protected void handleTextMessage(WebSocketSession session, TextMessage message) throws IOException {
+        Phone phone = phones.get(session.getId());
+        if (phone == null) {
+            return;   // we've just hung up
         }
-    }
-
-    public void send(long orderId, String text) {
-        for (WebSocketSession session : rooms.getOrDefault(orderId, Set.of())) {
-            if (!session.isOpen()) {
-                continue;
-            }
-            try {
-                session.sendMessage(new TextMessage(text));
-            } catch (IOException | RuntimeException ex) {
-                LOGGER.log(Level.WARNING, "chat send failed for order {0}: {1}",
-                        orderId, ex.getMessage());
-            }
-        }
-    }
-
-    public List<WebSocketSession> allSessions() {
-        return rooms.values().stream().flatMap(Set::stream).toList();
-    }
-}
-```
-
-The handler. Three Spring facts to hold while reading it: callbacks (`handleTextMessage`, `afterConnectionClosed`) receive the *raw* session, so the decorator is kept in a by-id map and all our sends go through it; the handshake attributes arrive on `session.getAttributes()`; and `handlePongMessage` is where the container's automatic pong becomes visible to us (Step 6):
-
-```java
-package com.mamaput.mamaput.chat;
-
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import java.nio.ByteBuffer;
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
-import org.springframework.scheduling.annotation.Scheduled;
-import org.springframework.stereotype.Component;
-import org.springframework.web.socket.CloseStatus;
-import org.springframework.web.socket.PingMessage;
-import org.springframework.web.socket.PongMessage;
-import org.springframework.web.socket.TextMessage;
-import org.springframework.web.socket.WebSocketSession;
-import org.springframework.web.socket.handler.ConcurrentWebSocketSessionDecorator;
-import org.springframework.web.socket.handler.TextWebSocketHandler;
-import org.springframework.web.util.UriComponentsBuilder;
-
-@Component
-public class ChatHandler extends TextWebSocketHandler {
-
-    private static final int MAX_FRAME_BYTES = 16 * 1024;
-    private static final int HISTORY_PAGE = 50;
-
-    private final ChatRepository chats;
-    private final ChatRooms rooms;
-    private final ObjectMapper objectMapper;
-    private final ConcurrentHashMap<String, WebSocketSession> decoratedById =
-            new ConcurrentHashMap<>();
-    private final ConcurrentHashMap<String, Boolean> aliveById = new ConcurrentHashMap<>();
-
-    public ChatHandler(ChatRepository chats, ChatRooms rooms, ObjectMapper objectMapper) {
-        this.chats = chats;
-        this.rooms = rooms;
-        this.objectMapper = objectMapper;
-    }
-
-    @Override
-    public void afterConnectionEstablished(WebSocketSession session) throws Exception {
-        long orderId = orderIdOf(session);
-        WebSocketSession decorated = new ConcurrentWebSocketSessionDecorator(session, 10_000, 256 * 1024);
-        decoratedById.put(session.getId(), decorated);
-        aliveById.put(session.getId(), true);
-        rooms.join(orderId, decorated);
-        long after = afterOf(session);
-        for (ChatMessageView message : chats.history(orderId, after, HISTORY_PAGE)) {
-            sendFrame(decorated, ServerMessage.Message.of(message));
-        }
-    }
-
-    @Override
-    protected void handleTextMessage(WebSocketSession session, TextMessage payload) throws Exception {
-        WebSocketSession decorated = decoratedById.get(session.getId());
-        if (decorated == null) {
-            return;
-        }
-        if (payload.getPayloadLength() > MAX_FRAME_BYTES) {
-            decorated.close(CloseStatus.TOO_BIG);
-            return;
-        }
-        ClientMessage parsed;
+        phone.heard();
         try {
-            parsed = ClientMessage.parse(objectMapper, payload.getPayload());
-        } catch (JsonProcessingException | IllegalArgumentException ex) {
-            sendFrame(decorated, new ServerMessage.ErrorFrame(
-                    "error", "bad-message", "That message did not match the chat protocol."));
-            return;
-        }
-        long orderId = orderIdOf(session);
-        long userId = (Long) session.getAttributes().get("userId");
-        if (parsed instanceof ClientMessage.History history) {
-            for (ChatMessageView message : chats.history(orderId, history.after(), HISTORY_PAGE)) {
-                sendFrame(decorated, ServerMessage.Message.of(message));
+            FromPhone said = json.readValue(message.getPayload(), FromPhone.class);
+            if (said == null || !validator.validate(said).isEmpty()) {
+                session.close(CloseStatus.BAD_DATA);
+                return;
             }
-            return;
+            switch (said) {
+                case FromPhone.Send send -> chat.send(phone.user, phone.orderId, send.clientId(), send.text().strip());
+            }
+        } catch (JacksonException ex) {
+            session.close(CloseStatus.BAD_DATA);
+        } catch (OrderNotFoundException ex) {
+            session.close(CloseStatus.POLICY_VIOLATION);
         }
-        ClientMessage.Send send = (ClientMessage.Send) parsed;
-        ChatRepository.StoreResult result = chats.store(orderId, userId,
-                send.clientId(), send.body());
-        if (result instanceof ChatRepository.StoreResult.NoChat) {
-            decorated.close(CloseStatus.POLICY_VIOLATION);
-            return;
-        }
-        ChatMessageView stored = result instanceof ChatRepository.StoreResult.Stored storedOne
-                ? storedOne.message()
-                : ((ChatRepository.StoreResult.Repeat) result).message();
-        sendFrame(decorated, new ServerMessage.Ack("ack", send.clientId(), stored.seq()));
-        if (result instanceof ChatRepository.StoreResult.Stored) {
-            rooms.send(orderId, frameJson(ServerMessage.Message.of(stored)));
+    }
+
+    @Override
+    protected void handlePongMessage(WebSocketSession session, PongMessage message) {
+        Phone phone = phones.get(session.getId());
+        if (phone != null) {
+            phone.heard();
         }
     }
 
     @Override
     public void afterConnectionClosed(WebSocketSession session, CloseStatus status) {
-        cleanup(session);
+        Phone phone = phones.get(session.getId());
+        if (phone != null) {
+            phone.close();
+        }
+    }
+
+    @TransactionalEventListener(fallbackExecution = true)
+    public void tell(ChatChanged change) {
+        phones.values().stream().filter(phone -> phone.orderId == change.orderId()).forEach(Phone::tell);
+    }
+
+    public int count() {
+        return phones.size();
+    }
+}
+```
+
+1. **`BAD_DATA` is 1007.** Whoever sends nonsense isn't our page. We hang up and keep nothing.
+2. **`POLICY_VIOLATION` is 1008.** It isn't this person's order any more.
+3. **`tell` runs after the commit.** You know that from the kitchen screens. If it ran earlier, the phone's thread would look too soon and find nothing.
+
+A very long text never gets here. Tomcat takes at most 8,192 bytes in one message, and closes the line with `1009`.
+
+## Step 6: the door
+<!-- bite: f1936b81-9729-4aae-89ca-380a2eb6079c -->
+
+The gate from the lessons on logins doesn't look at WebSockets, because it's made for the methods of our controllers. If we forget this, everybody is in. So we check it ourselves, while it's still an ordinary request. `chat/ChatDoor.java`:
+
+```java
+package com.mamaput.mamaput.chat;
+
+import com.mamaput.mamaput.auth.AuthUser;
+import com.mamaput.mamaput.auth.AuthenticateFilter;
+import com.mamaput.mamaput.orders.OrderNotFoundException;
+import jakarta.servlet.http.HttpServletRequest;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.server.ServerHttpRequest;
+import org.springframework.http.server.ServerHttpResponse;
+import org.springframework.http.server.ServletServerHttpRequest;
+import org.springframework.stereotype.Component;
+import org.springframework.web.socket.WebSocketHandler;
+import org.springframework.web.socket.server.HandshakeInterceptor;
+
+/** Decides who may connect, while it's still an ordinary request. Our gate doesn't look at WebSockets. */
+@Component
+public class ChatDoor implements HandshakeInterceptor {
+
+    private static final Pattern PATH = Pattern.compile("/orders/(\\d{1,18})/chat");
+
+    private final ChatService chat;
+
+    public ChatDoor(ChatService chat) {
+        this.chat = chat;
     }
 
     @Override
-    protected void handlePongMessage(WebSocketSession session, PongMessage message) {
-        aliveById.put(session.getId(), true);
-    }
-
-    /** Every 30 s: ping the living, end the ones that stopped answering. */
-    @Scheduled(fixedDelay = 30_000)
-    public void heartbeat() {
-        for (WebSocketSession session : rooms.allSessions()) {
-            Boolean alive = aliveById.get(session.getId());
-            if (alive == null) {
-                continue;
-            }
-            if (!alive) {
-                closeQuietly(session);
-                continue;
-            }
-            aliveById.put(session.getId(), false);
-            try {
-                session.sendMessage(new PingMessage(ByteBuffer.wrap(new byte[0])));
-            } catch (Exception ex) {
-                closeQuietly(session);
-            }
+    public boolean beforeHandshake(ServerHttpRequest request, ServerHttpResponse response,
+                                   WebSocketHandler handler, Map<String, Object> attributes) {
+        HttpServletRequest http = ((ServletServerHttpRequest) request).getServletRequest();
+        Object user = http.getAttribute(AuthenticateFilter.CURRENT_USER);   // our login filter put it there
+        if (user == null) {
+            return refuse(response, HttpStatus.UNAUTHORIZED);
         }
-    }
-
-    private void cleanup(WebSocketSession session) {
-        WebSocketSession decorated = decoratedById.remove(session.getId());
-        aliveById.remove(session.getId());
-        if (decorated != null) {
-            rooms.leave(orderIdOf(session), decorated);
+        Matcher path = PATH.matcher(http.getRequestURI());
+        String after = http.getParameter("after");
+        if (!path.matches() || (after != null && !after.matches("\\d{1,9}"))) {
+            return refuse(response, HttpStatus.BAD_REQUEST);
         }
-    }
-
-    private void closeQuietly(WebSocketSession session) {
+        long orderId = Long.parseLong(path.group(1));
         try {
-            session.close(CloseStatus.GOING_AWAY);
-        } catch (Exception ex) {
-            // Already gone; the close callback will finish the bookkeeping.
+            chat.check((AuthUser) user, orderId);
+        } catch (OrderNotFoundException ex) {
+            return refuse(response, HttpStatus.NOT_FOUND);
         }
+        attributes.put("user", user);
+        attributes.put("orderId", orderId);
+        attributes.put("after", after == null ? 0 : Integer.parseInt(after));
+        return true;
     }
 
-    private void sendFrame(WebSocketSession session, ServerMessage frame) throws Exception {
-        session.sendMessage(new TextMessage(frameJson(frame)));
+    private static boolean refuse(ServerHttpResponse response, HttpStatus status) {
+        response.setStatusCode(status);
+        return false;
     }
 
-    private String frameJson(ServerMessage frame) {
+    @Override
+    public void afterHandshake(ServerHttpRequest request, ServerHttpResponse response,
+                               WebSocketHandler handler, Exception exception) {
+        // nothing to do
+    }
+}
+```
+
+Who the user is, we know from our login filter. A page can't send a token here, just like with a stream. So it gets a ticket first. Two small changes allow tickets for a chat:
+
+1. `auth/TicketRequest.java`: the pattern ends with `/orders/\\d{1,18}/(stream|chat)`.
+2. `auth/AuthenticateFilter.java`: instead of `endsWith("/stream")` it's now `matches(".*/(stream|chat)")`.
+
+## Step 6: open the chat
+<!-- bite: 8a592205-dd81-44f7-83ec-94df3971c5d2 -->
+
+`chat/ChatConfig.java`:
+
+```java
+package com.mamaput.mamaput.chat;
+
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.web.socket.config.annotation.EnableWebSocket;
+import org.springframework.web.socket.config.annotation.WebSocketConfigurer;
+import org.springframework.web.socket.config.annotation.WebSocketHandlerRegistry;
+
+@Configuration
+@EnableWebSocket
+public class ChatConfig implements WebSocketConfigurer {
+
+    private final ChatHandler handler;
+    private final ChatDoor door;
+    private final String[] websites;
+
+    public ChatConfig(ChatHandler handler, ChatDoor door,
+                      @Value("${mama.put.allowed-origins}") String[] websites) {
+        this.handler = handler;
+        this.door = door;
+        this.websites = websites;
+    }
+
+    @Override
+    public void registerWebSocketHandlers(WebSocketHandlerRegistry registry) {
+        registry.addHandler(handler, "/orders/*/chat").addInterceptors(door).setAllowedOrigins(websites);
+    }
+}
+```
+
+And in `application.properties`:
+
+```properties
+mama.put.chat-ping=${CHAT_PING:30s}
+```
+
+**Why `setAllowedOrigins`?** Browsers let any website open a WebSocket to any server. There's no rule like the one that stops foreign pages from reading our answers. So the server has to look at the `Origin` itself. Without this line, Spring lets only pages from its own address in. With it, the websites from your `ALLOWED_ORIGINS` may come, too. Our CORS filter sees the same header even earlier and says `403` to a foreign page. The ticket isn't used up by then.
+
+![The phone sends an ordinary GET with a ticket, and asks to change to a WebSocket. A page from a foreign website gets 403. A used ticket gets 401. A stranger to this order gets 404. Whoever passes gets 101, and from then on both sides may talk.](../../../images/sb9-upgrade.svg)
+
+## Step 7: the page
+<!-- bite: bf158636-9cee-476c-912d-651e82375552 -->
+
+`src/main/resources/static/chat.html`:
+
+```html
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Mama Put: the chat</title>
+<style>
+  body { font: 1.2rem system-ui; max-width: 30rem; margin: 1.5rem auto; padding: 0 1rem; }
+  ol { list-style: none; padding: 0; } input, button { font: inherit; }
+  li { width: fit-content; max-width: 75%; margin: .4rem 0; padding: .4rem .8rem; border-radius: 1rem; background: #eee; }
+  .mine { margin-left: auto; background: #cdeccd; } .waiting { opacity: .5; }
+</style>
+
+<h1>Your order <span id="order"></span></h1>
+<p id="state">Please log in.</p>
+<form id="login">
+  <input name="email" type="email" placeholder="Email" required>
+  <input name="password" type="password" placeholder="Password" required>
+  <button>Log in</button>
+</form>
+<ol id="list"></ol>
+<form id="write" hidden>
+  <input name="text" maxlength="1000" placeholder="Write something" autocomplete="off" required>
+  <button>Send</button>
+</form>
+
+<script>
+  const PATH = `/orders/${new URLSearchParams(location.search).get('order')}/chat`;
+  const byId = (id) => document.getElementById(id);
+  const messages = [];
+  const waiting = new Map();   // written, but we haven't seen them come back yet
+  let tokens, socket, lastSign;
+
+  async function post(path, body, headers = {}) {
+    const answer = await fetch(path, { method: 'POST', body: JSON.stringify(body),
+      headers: { 'Content-Type': 'application/json', ...headers } });
+    if (!answer.ok) throw new Error(`${path} says ${answer.status}`);
+    return (await answer.json()).data;
+  }
+
+  function keep(answer) {   // a new token a minute before the old one ends
+    tokens = { ...answer, until: Date.now() + (answer.expiresIn - 60) * 1000 };
+  }
+
+  async function connect() {
+    let ticket;
+    try {
+      if (Date.now() > tokens.until) keep(await post('/auth/refresh', { refreshToken: tokens.refreshToken }));
+      ({ ticket } = await post('/stream-tickets', { path: PATH }, { Authorization: `Bearer ${tokens.accessToken}` }));
+    } catch (error) {
+      return comeBack();
+    }
+    const last = messages.at(-1)?.number ?? 0;
+    socket = new WebSocket(`${location.origin.replace('http', 'ws')}${PATH}?ticket=${ticket}&after=${last}`);
+    lastSign = Date.now();
+    socket.onopen = () => { show('Connected'); waiting.forEach(push); };   // maybe the server never got these
+    socket.onmessage = (event) => hear(JSON.parse(event.data));
+    socket.onclose = (event) => {
+      if (event.code === 1008) return show('This chat is over.');
+      if (event.code === 1007) waiting.clear();   // the server doesn't want these, so don't send them again
+      comeBack();
+    };
+  }
+
+  function comeBack() {
+    if (socket) socket.onopen = socket.onmessage = socket.onclose = null;
+    socket?.close();
+    socket = null;
+    show('Not connected. Trying again…');
+    setTimeout(connect, 3000);
+  }
+
+  setInterval(() => {   // two pings are missing, so there's nobody at the other end
+    if (socket && Date.now() - lastSign > 70_000) comeBack();
+  }, 5000);
+
+  function hear(message) {
+    lastSign = Date.now();
+    if (message.type !== 'message') return;
+    if (message.mine) waiting.delete(message.clientId);
+    messages.push(message);
+    show('Connected');
+  }
+
+  function push(text, clientId) {
+    if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ type: 'send', clientId, text }));
+  }
+
+  function show(state) {
+    byId('state').textContent = state;
+    const line = (text, kind) => {
+      const item = document.createElement('li');
+      item.className = kind;
+      item.textContent = text;   // text, never HTML
+      return item;
+    };
+    byId('list').replaceChildren(...messages.map((message) => line(message.text, message.mine ? 'mine' : '')),
+      ...[...waiting.values()].map((text) => line(text, 'mine waiting')));
+  }
+
+  byId('order').textContent = new URLSearchParams(location.search).get('order');
+
+  byId('write').onsubmit = (event) => {
+    event.preventDefault();
+    const text = event.target.text.value.trim();
+    if (!text) return;
+    const clientId = crypto.randomUUID();
+    waiting.set(clientId, text);
+    push(text, clientId);
+    event.target.reset();
+    show(byId('state').textContent);
+  };
+
+  byId('login').onsubmit = async (event) => {
+    event.preventDefault();
+    try {
+      keep(await post('/auth/login', Object.fromEntries(new FormData(event.target))));
+      event.target.hidden = true;
+      byId('write').hidden = false;
+      connect();
+    } catch (error) {
+      show(error.message);
+    }
+  };
+</script>
+```
+
+1. **`waiting`** holds what Ada wrote and what hasn't come back yet. It's shown in a lighter colour. When the page connects again, it sends all of them again.
+2. **`after=${last}`** says which message the page has already. So it gets only the new ones.
+3. **`textContent`** shows a message as text. With `innerHTML`, Tunde could write a piece of a program, and Ada's browser would run it.
+
+`crypto.randomUUID()` only works on `https://` pages and on `localhost`.
+
+## Step 8: a phone for the tests
+<!-- bite: a6ed3bd6-bd75-4fe5-a737-bf625162fbb8 -->
+
+Java can open WebSockets, too. `chat/TestPhone.java`:
+
+```java
+package com.mamaput.mamaput.chat;
+
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.WebSocket;
+import java.net.http.WebSocketHandshakeException;
+import java.util.Map;
+import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.CompletionException;
+import java.util.concurrent.CompletionStage;
+import java.util.concurrent.LinkedBlockingQueue;
+import java.util.concurrent.TimeUnit;
+import tools.jackson.databind.JsonNode;
+import tools.jackson.databind.json.JsonMapper;
+
+/** A phone for tests: it connects, writes, and collects what comes in. */
+class TestPhone implements AutoCloseable {
+
+    private static final JsonMapper JSON = new JsonMapper();
+
+    private final BlockingQueue<String> heard = new LinkedBlockingQueue<>();
+    private final HttpClient client = HttpClient.newHttpClient();
+    private final boolean frozen;
+    private WebSocket socket;
+    int refused;   // the status, if we didn't get in
+
+    TestPhone(int port, String path, String header, String value) {
+        this(port, path, header, value, false);
+    }
+
+    /** A frozen phone is connected, but it never reads anything. So it never answers a ping either. */
+    TestPhone(int port, String path, String header, String value, boolean frozen) {
+        this.frozen = frozen;
         try {
-            return objectMapper.writeValueAsString(frame);
-        } catch (JsonProcessingException ex) {
-            throw new IllegalStateException("server frame could not be written", ex);
+            socket = client.newWebSocketBuilder().header(header, value)
+                    .buildAsync(URI.create("ws://localhost:" + port + path), new Ear()).join();
+        } catch (CompletionException ex) {
+            refused = ((WebSocketHandshakeException) ex.getCause()).getResponse().statusCode();
         }
     }
 
-    private static long orderIdOf(WebSocketSession session) {
-        return (Long) session.getAttributes().get("orderId");
+    private class Ear implements WebSocket.Listener {
+
+        private final StringBuilder soFar = new StringBuilder();
+
+        @Override
+        public void onOpen(WebSocket webSocket) {
+            if (!frozen) {
+                webSocket.request(Long.MAX_VALUE);
+            }
+        }
+
+        @Override
+        public CompletionStage<?> onText(WebSocket webSocket, CharSequence data, boolean last) {
+            soFar.append(data);
+            if (last) {
+                heard.add(soFar.toString());
+                soFar.setLength(0);
+            }
+            return null;
+        }
+
+        @Override
+        public CompletionStage<?> onClose(WebSocket webSocket, int code, String reason) {
+            heard.add("closed " + code);
+            return null;
+        }
+
+        @Override
+        public void onError(WebSocket webSocket, Throwable error) {
+            heard.add("cut off");
+        }
     }
 
-    private static long afterOf(WebSocketSession session) {
-        if (session.getUri() == null) {
-            return 0;
+    void raw(String text) {
+        socket.sendText(text, true).join();
+    }
+
+    void send(String clientId, String text) {
+        raw(JSON.writeValueAsString(Map.of("type", "send", "clientId", clientId, "text", text)));
+    }
+
+    /** What came in next, or "nothing" after two seconds. */
+    String next() throws InterruptedException {
+        long end = System.nanoTime() + TimeUnit.SECONDS.toNanos(2);
+        while (true) {
+            String text = heard.poll(end - System.nanoTime(), TimeUnit.NANOSECONDS);
+            if (text == null) {
+                return "nothing";
+            }
+            if (!text.equals("{\"type\":\"ping\"}")) {
+                return text;
+            }
         }
-        String after = UriComponentsBuilder.fromUri(session.getUri()).build()
-                .getQueryParams().getFirst("after");
+    }
+
+    /** The next message in short: its number, who wrote it, and the text. */
+    String message() throws InterruptedException {
+        String text = next();
+        if (!text.startsWith("{")) {
+            return text;
+        }
+        JsonNode message = JSON.readTree(text);
+        return message.path("number").asInt() + (message.path("mine").asBoolean() ? " me: " : " other: ")
+                + message.path("text").asString();
+    }
+
+    @Override
+    public void close() {
+        client.shutdownNow();
+    }
+}
+```
+
+Some old tests change a little:
+
+1. `PermissionsTableTest`: a row for `POST /orders/{orderId}/rider`. No login gets `401`, a customer `403`, staff and admins get in.
+2. `RouteAuditTest`: `ORDER_UPDATE_STATUS` has a second route, and there are 56 routes.
+3. `OpenApiContractTest`: 56, too. The chat isn't in there, because it's no ordinary route.
+4. `PolicyTest`: a rider may do the same as a customer.
+
+## Step 8: the tests
+<!-- bite: d8794ecc-a71f-4169-9b0d-2b0c9125a283 -->
+
+`chat/ChatTest.java` uses real connections and the real database:
+
+```java
+package com.mamaput.mamaput.chat;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+
+import com.mamaput.mamaput.TestUsers;
+import com.mamaput.mamaput.auth.AuthUser;
+import com.mamaput.mamaput.auth.Role;
+import com.mamaput.mamaput.auth.StreamTickets;
+import com.mamaput.mamaput.orders.NotARiderException;
+import com.mamaput.mamaput.orders.OrdersService;
+import com.mamaput.mamaput.orders.PlaceOrder;
+import com.mamaput.mamaput.orders.RidersService;
+import com.mamaput.mamaput.shared.Transactions;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+import java.util.concurrent.Executors;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.context.ActiveProfiles;
+
+/** Ada and Tunde talk, over real connections and with a real database. */
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = {
+        "mama.put.chat-ping=300ms",
+        "mama.put.limits-redis-url=${TEST_LIMITS_REDIS_URL:redis://localhost:6381}"})
+@ActiveProfiles("postgres")
+class ChatTest {
+
+    @LocalServerPort
+    int port;
+
+    @Autowired
+    OrdersService orders;
+
+    @Autowired
+    RidersService riders;
+
+    @Autowired
+    ChatService chat;
+
+    @Autowired
+    ChatHandler handler;
+
+    @Autowired
+    Transactions transactions;
+
+    @Autowired
+    StreamTickets tickets;
+
+    @Autowired
+    TestUsers testUsers;
+
+    @Autowired
+    JdbcTemplate jdbc;
+
+    AuthUser ada;
+    AuthUser tunde;
+    AuthUser cook;
+    long dishId;
+    long orderId;
+    String path;
+
+    @BeforeEach
+    void tundeBringsAdasOrder() {
+        ada = testUsers.add(Role.CUSTOMER);
+        tunde = testUsers.add(Role.RIDER);
+        cook = testUsers.add(Role.STAFF);
+        dishId = jdbc.queryForObject("INSERT INTO dishes (name, price_naira, portions_left) "
+                + "VALUES ('Chat rice', 1000, 10) RETURNING id", Long.class);
+        orderId = orders.place(ada, new PlaceOrder(dishId, 2), UUID.randomUUID().toString()).id();
+        riders.assign(cook, orderId, tunde.id());
+        path = "/orders/" + orderId + "/chat";
+    }
+
+    @AfterEach
+    void cleanUp() throws InterruptedException {
+        waitForPhones(0);
+        jdbc.update("DELETE FROM orders WHERE dish_id = ?", dishId);
+        jdbc.update("DELETE FROM dishes WHERE id = ?", dishId);
+        jdbc.update("DELETE FROM users WHERE email LIKE '%@test.example'");
+    }
+
+    private void waitForPhones(int count) throws InterruptedException {
+        for (int i = 0; i < 100 && handler.count() != count; i++) {
+            Thread.sleep(50);
+        }
+        assertEquals(count, handler.count());
+    }
+
+    private TestPhone connect(AuthUser user) {
+        return connect(user, "");
+    }
+
+    private TestPhone connect(AuthUser user, String query) {
+        return new TestPhone(port, path + query, "Authorization", testUsers.bearer(user));
+    }
+
+    @Test
+    void bothHearBoth() throws Exception {
+        try (TestPhone adas = connect(ada); TestPhone tundes = connect(tunde)) {
+            adas.send("a1", " The gate is on the left ");
+            assertEquals("1 me: The gate is on the left", adas.message());
+            assertEquals("1 other: The gate is on the left", tundes.message());
+            tundes.send("a1", "I'm outside");   // the same name, but it's his
+            assertEquals("2 other: I'm outside", adas.message());
+            assertEquals("2 me: I'm outside", tundes.message());
+        }
+    }
+
+    @Test
+    void onlyThoseTwoMayConnect() throws Exception {
+        AuthUser bayo = testUsers.add(Role.CUSTOMER);
+        AuthUser anotherRider = testUsers.add(Role.RIDER);
+        for (AuthUser user : List.of(bayo, anotherRider, cook)) {
+            try (TestPhone phone = connect(user)) {
+                assertEquals(404, phone.refused);
+            }
+        }
+        String mine = "?ticket=" + tickets.give(ada.id(), path);
+        try (TestPhone evil = new TestPhone(port, path + mine, "Origin", "https://evil.example");
+             TestPhone first = new TestPhone(port, path + mine, "Origin", "https://mamaput.example");
+             TestPhone second = new TestPhone(port, path + mine, "Origin", "https://mamaput.example")) {
+            assertEquals(List.of(403, 0, 401), List.of(evil.refused, first.refused, second.refused));
+        }
+        assertThrows(NotARiderException.class, () -> riders.assign(cook, orderId, bayo.id()));
+    }
+
+    @Test
+    void sentTwiceIsKeptOnce() throws Exception {
+        try (TestPhone adas = connect(ada); TestPhone tundes = connect(tunde)) {
+            adas.send("a1", "Blue gate");
+            adas.send("a1", "Blue gate");
+            adas.send("a2", "Hello?");
+            assertEquals(List.of("1 other: Blue gate", "2 other: Hello?", "nothing"),
+                    List.of(tundes.message(), tundes.message(), tundes.message()));
+        }
+    }
+
+    @Test
+    void everybodyHearsTheSameOrder() throws Exception {
+        try (TestPhone adas = connect(ada); TestPhone tundes = connect(tunde)) {
+            try (var threads = Executors.newFixedThreadPool(20)) {
+                for (int i = 0; i < 60; i++) {
+                    AuthUser writer = i % 2 == 0 ? ada : tunde;
+                    String id = "m" + i;
+                    threads.submit(() -> chat.send(writer, orderId, id, id));
+                }
+            }
+            List<String> right = new ArrayList<>();
+            for (int number = 1; number <= 60; number++) {
+                right.add(number + ":" + chat.after(ada, orderId, number - 1).getFirst().text());
+            }
+            for (TestPhone phone : List.of(adas, tundes)) {
+                List<String> heard = new ArrayList<>();
+                for (int i = 0; i < 60; i++) {
+                    heard.add(phone.message().replaceAll(" (me|other): ", ":"));
+                }
+                assertEquals(right, heard);
+            }
+        }
+    }
+
+    @Test
+    void nonsenseEndsTheCall() throws Exception {
+        for (String bad : List.of("hello", "null", "{}", "{\"type\":\"pay\"}", "{\"type\":\"send\",\"text\":\"Hi\"}",
+                "{\"type\":\"send\",\"clientId\":\"a1\",\"text\":\" \"}",
+                "{\"type\":\"send\",\"clientId\":\"a1\",\"text\":\"\\u0000\"}",
+                "{\"type\":\"send\",\"clientId\":\"a1\",\"text\":\"" + "a".repeat(1001) + "\"}")) {
+            try (TestPhone phone = connect(ada)) {
+                phone.raw(bad);
+                assertEquals("closed 1007", phone.next(), bad);
+            }
+        }
+        try (TestPhone phone = connect(ada)) {
+            phone.raw("a".repeat(9000));
+            assertEquals("closed 1009", phone.next());
+        }
+        assertEquals(List.of(), chat.after(ada, orderId, 0));
+    }
+
+    @Test
+    void itIsToldAfterTheCommit() throws Exception {
+        try (TestPhone phone = connect(ada)) {
+            waitForPhones(1);
+            transactions.inTransaction(() -> {
+                chat.send(tunde, orderId, "t1", "I'm outside");
+                pause(300);   // whoever looks now doesn't see it yet
+                return null;
+            });
+            assertEquals("1 other: I'm outside", phone.message());
+        }
+    }
+
+    private static void pause(long millis) {
         try {
-            return after == null ? 0 : Long.parseLong(after);
-        } catch (NumberFormatException ex) {
-            return 0;
+            Thread.sleep(millis);
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
+        }
+    }
+
+    @Test
+    void whoComesBackGetsWhatHeMissed() throws Exception {
+        for (int i = 1; i <= 120; i++) {
+            chat.send(ada, orderId, "m" + i, "message " + i);
+        }
+        try (TestPhone phone = connect(tunde, "?after=9")) {
+            for (int i = 10; i <= 120; i++) {
+                assertEquals(i + " other: message " + i, phone.message());
+            }
+            assertEquals("nothing", phone.message());
+        }
+        try (TestPhone phone = connect(tunde, "?after=nine")) {
+            assertEquals(400, phone.refused);
+        }
+    }
+
+    @Test
+    void anotherRiderTakesOver() throws Exception {
+        AuthUser bola = testUsers.add(Role.RIDER);
+        try (TestPhone tundes = connect(tunde)) {
+            chat.send(ada, orderId, "a1", "Blue gate");
+            assertEquals("1 other: Blue gate", tundes.message());
+            riders.assign(cook, orderId, bola.id());
+            chat.send(ada, orderId, "a2", "My flat is number 7");
+            assertEquals("closed 1008", tundes.next());
+            try (TestPhone bolas = connect(bola)) {
+                assertEquals("1 other: Blue gate", bolas.message());
+            }
+        }
+        try (TestPhone bolas = connect(bola, "?after=1")) {
+            assertEquals("2 other: My flat is number 7", bolas.message());
+            riders.assign(cook, orderId, tunde.id());
+            bolas.send("b1", "Still here");
+            assertEquals("closed 1008", bolas.next());
+        }
+        assertEquals(2, chat.after(ada, orderId, 0).size());   // that one wasn't kept
+    }
+
+    @Test
+    void aPhoneThatDoesNotAnswerIsGone() throws Exception {
+        try (TestPhone quiet = connect(ada);
+             TestPhone frozen = new TestPhone(port, path, "Authorization", testUsers.bearer(tunde), true)) {
+            waitForPhones(2);
+            Thread.sleep(1000);   // three pings
+            assertEquals(1, handler.count());
+            chat.send(ada, orderId, "a1", "Hello?");
+            assertEquals("1 me: Hello?", quiet.message());
         }
     }
 }
 ```
 
-A connection starts with history, like the kitchen stream starts with a snapshot: up to 50 messages after the number the phone already has (the `after` query parameter on reconnect — see the arithmetic in Check your understanding). A repeat is acked but not sent to the room again.
+`everybodyHearsTheSameOrder` is the hardest one. Twenty threads write 60 messages at the same time. Both phones have to get all of them, with the numbers 1 to 60 in a row.
 
-## Step 6: noticing dead phones
-<!-- bite: 3561939c-66e8-4a17-bba9-2cf36b025fd2 -->
+## Trying it
+<!-- bite: a40f7b13-4b55-443a-a106-e0bebfb46ca2 -->
 
-When Tunde's signal drops, his phone doesn't say goodbye. The TCP connection just goes quiet, and our server can keep the socket — and its room entry, holding the line against every message for that order — for a long time. (The SSE streams solve the same invisibility with heartbeats both ways counted as writes; a WebSocket needs the *reply* counted, because a server that only writes to a dead phone may be writing into a kernel buffer nobody reads — ping/pong proves a living peer, not just a writable socket.)
+Start PostgreSQL, both Redis servers and the app. You need two accounts, for example Ada's and Tunde's. As an admin, make Tunde a rider with `PATCH /admin/users/{userId}/role`. As a cook, send him with Ada's order:
 
-So every 30 seconds `heartbeat()` above sweeps: a socket that ponged since the last sweep is marked unproven and pinged; a socket still unproven at the next sweep is closed. Worst case, signal lost just after an answered ping: the next ping goes unanswered, and the one after — about **60 seconds** later — ends it. `closeQuietly` plus the close callback remove it from the room; nothing else holds a reference, so the entry dies with the socket. (A phone app's own automatic resize of this: browsers and the Tomcat client container answer ping with pong at protocol level, no app code on either side needs to see it — only the sweep does.)
+```bash
+curl -X POST localhost:8080/orders/42/rider -H "Authorization: Bearer $COOK" \
+  -H 'Content-Type: application/json' -d '{"riderId": 7}'
+```
 
-## The Java in this lesson
-<!-- bite: b6d74c77-8882-4154-af54-bbf550018441 -->
+Open `http://localhost:8080/chat.html?order=42` in two windows, one of them private. Log in as Ada in one and as Tunde in the other.
 
-1. **`HandshakeInterceptor.beforeHandshake(...)` returning `false` + `response.setStatusCode(...)`**: The refusal spelling. There is no `res` to write a problem body to at handshake time, and none is needed — the client sees the status (401/403) as the connection failure, and the app code fetches a fresh ticket accordingly.
-2. **Handshake attributes → `session.getAttributes()`**: The map we filled in the interceptor is the session's attributes, typed `Map<String, Object>` — hence the `(Long)` casts in the handler, the honest price of a stringly-typed handoff between two framework callbacks.
-3. **`ConcurrentWebSocketSessionDecorator(session, 10_000, 256 * 1024)`**: Serialized sends with a 10-second send limit and a 256 KiB buffer ceiling per socket. It is both the thread-safety answer for `sendMessage` and, in Part 2, the backpressure tripwire.
-4. **A record's compact constructor as the validator**: `Send`'s constructor trims and bounds-checks before the value can exist. Jackson's `treeToValue` runs it during binding, so validation rides the normal conversion path instead of a second pass the handler could forget.
-5. **`sealed interface ... permits ...`**: The message vocabularies are closed sets the compiler enumerates; the handler's `instanceof` chain is exhaustive over them (`History` handled, the remainder necessarily `Send`), and adding a kind in Part 2 breaks every switch until it is handled — the policy-switch habit, applied to protocols.
-6. **`CloseStatus.TOO_BIG` / `POLICY_VIOLATION`**: Named close codes instead of magic numbers: 1009 for the oversized frame, 1008 for "no chat exists for this order". The client can branch on the code; Part 2 adds 1013 and 1001 with the same discipline.
+![Ada's page. Tunde wrote: I'm at the gate. Is it the blue one? Ada answered: Yes, the blue one, and then b, on the left, in angle brackets, which the page shows as plain text. Tunde wrote: I see it. Two minutes! Above the messages it says: Writing.](../../../images/sb9-chat-page.png)
+
+The word "Writing…" on top comes in the next lesson.
+
+Here's what we got at the door:
+
+| Who asks | Answer |
+|---|---|
+| Ada, with a good ticket | `101`, and she's in |
+| The same ticket again | `401` |
+| A page from `evil.example`, with a good ticket | `403` |
+| Bayo, or a cook | `404` |
+| Ada, with an ordinary request that isn't an upgrade | `400` |
+
+Then we stopped the app while the page was open, wrote "I'm coming down", and started the app again. The page came back by itself, and Tunde got the message once.
 
 ## Your project so far
 <!-- bite: 0cc04e12-4046-4c69-acab-c8a313ba3083 -->
 
 ```text
-mama-put/
-├── pom.xml                                  ← + spring-boot-starter-websocket (Boot-managed)
-├── src/main/resources/db/migration/
-│   └── V019__riders_and_chat.sql          ← NEW: rider role, orders.rider_id, chats, chat_messages
-└── src/main/java/com/mamaput/mamaput/
-    ├── auth/
-    │   └── Role.java                        ← + RIDER("rider")
-    ├── orders/
-    │   ├── Order.java                       ← + riderId (last component)
-    │   ├── OrdersRepository.java          ← + assignRider(orderId, riderId)
-    │   ├── PgOrdersRepository.java        ← assign: UPDATE ... RETURNING + chat row
-    │   ├── InMemoryOrdersRepository.java  ← + assignRider twin
-    │   ├── OrdersService.java             ← + assignRider (rider check), getForChat (404 collapse)
-    │   └── OrdersController.java          ← + POST /{orderId}/rider (pin 57)
-    └── chat/
-        ├── ChatService.java               ← NEW: issueTicket = getForChat + ticket mint
-        ├── ChatController.java            ← NEW: POST /chat-tickets (pin 58; no MVC op for /chat itself)
-        ├── ChatMessageView.java           ← NEW: stored message shape
-        ├── ChatRepository.java            ← NEW: store sealed result + history door
-        ├── PgChatRepository.java          ← NEW: FOR UPDATE numbering, resend lookup, insert
-        ├── InMemoryChatRepository.java    ← NEW: synchronized twin (tests)
-        ├── ClientMessage.java             ← NEW: sealed Send/History, self-validating records
-        ├── ServerMessage.java             ← NEW: sealed Message/Ack/ErrorFrame
-        ├── ChatRooms.java                 ← NEW: per-order session sets, fan-out, allSessions
-        ├── ChatHandshakeInterceptor.java  ← NEW: Origin, then ticket, then attributes
-        ├── ChatHandler.java               ← NEW: history-first, protocol, store+ack, ping sweep
-        └── ChatSocketConfig.java          ← NEW: register /chat with the interceptor
+mama-put/src/
+├── main/java/com/mamaput/mamaput/
+│   ├── chat/                                         ← NEW
+│   │   ├── ChatConfig · ChatDoor · ChatHandler · Phone
+│   │   ├── FromPhone · ToPhone
+│   │   ├── ChatService · ChatMessage · ChatChanged
+│   │   └── ChatRepository · PgChatRepository · InMemoryChatRepository
+│   ├── orders/
+│   │   ├── RidersController · RidersService · NewRider · NotARiderException   ← NEW
+│   │   └── Order · OrdersRepository (both kinds)     ← with a rider
+│   └── auth/
+│       ├── Role.java                                 ← RIDER
+│       └── TicketRequest · AuthenticateFilter        ← tickets for a chat
+├── main/resources/
+│   ├── db/migration/V019__riders_and_chat.sql        ← NEW
+│   └── static/chat.html                              ← NEW
+└── test/java/com/mamaput/mamaput/
+    └── chat/ChatTest · TestPhone                     ← NEW
 ```
-
-Only the new and changed files are shown. The chat works on one server for now.
-
-The pin moves by two operations, derived in the open: **56 + 1 (`POST /orders/{id}/rider`, permission) + 1 (`POST /chat-tickets`, login) = 58** = 15 public + 10 login + 33 permission, cells unchanged at 33. And the deliberate non-move, argued aloud: **the WebSocket endpoint `/chat` adds zero to the operations pin**, because the pin counts MVC operations (`countOperations` over springdoc's document, and the route audit's walk over `RequestMappingHandlerMapping`) and a WebSocket handshake handler lives in a different mapping (`WebSocketHandlerMapping`) that neither walks. That invisibility is a feature with a warning label: the audit cannot see `/chat`, so the handshake checks are covered by their own tests (Step 7) and this paragraph is the classification the audit cannot do for itself. The contract test moves 56 → 58 in the same change.
-
-## Step 7: testing
-<!-- bite: d8794ecc-a71f-4169-9b0d-2b0c9125a283 -->
-
-1. **The repository twin**: store → seq 1; resend same `(sender, clientId)` → `Repeat` with seq 1 and one row; other sender same clientId → seq 2. The pure arithmetic verified for real against `InMemoryChatRepository` while writing.
-2. **The protocol**: `ClientMessage.parse` over `"not json"`, an unknown type, a 1,001-character body, and a blank clientId — each refused; a valid `send` with a padded body comes back trimmed.
-3. **The handshake**: the interceptor over fake request/response objects — evil origin `403` (ticket unconsumed), spent ticket `401`, order-less ticket `401`, valid ticket attributes stashing `userId` and `orderId`.
-4. **The sweep**: a fake session that never pongs is closed by the second `heartbeat()` call, and removed from its room — the dead-phone test, with a fake clock's worth of patience replaced by two direct calls.
 
 ## Common pitfalls
 <!-- bite: 51b787af-52b1-4792-94b0-a607687f7e58 -->
 
-1. **Checking who someone is after the upgrade.** By then they have a socket. Check in `beforeHandshake`, refuse by status, and stash only on success.
-2. **Assuming MVC middleware covers frames.** After `101`, no filter, interceptor or advice sees a message. The handler's own parse, limits and checks are the whole border — write them like it.
-3. **Forgetting Origin.** WebSockets have no CORS, so any website can try to connect from your user's browser. Check it before the ticket, so hostile pages can't spend credentials.
-4. **Trusting messages because the connection was checked.** A logged-in client can still send nonsense. Parse and validate every frame; an invalid frame gets an error reply, not a hangup.
-5. **Sending on the raw session from two threads.** `sendMessage` is not thread-safe. Decorate every session and send only through the decorator.
-6. **No heartbeat.** Dead sockets pile up in rooms forever, receiving fan-out into the void. Ping, require pong, close the silent.
+1. **Believing that the gate protects a WebSocket.** It doesn't. Check it at the door.
+2. **Not looking at the `Origin`.** Then a foreign page can open a chat with whatever login the browser sends along.
+3. **Sending from many threads.** You get errors, or message 8 before message 7.
+4. **Showing a message before it's kept.** Ada sees it, the database says no, and Tunde never gets it.
+5. **No ping.** The dead lines pile up, and nobody notices.
+6. **Checking only at the start.** A line can be open for hours. Meanwhile, Mama has sent somebody else.
 
 ## Check your understanding
 <!-- bite: c57d401b-8c1c-4382-ac19-2f228908f6bb -->
@@ -873,150 +1465,128 @@ The pin moves by two operations, derived in the open: **56 + 1 (`POST /orders/{i
 Try each one before you open the answer.
 
 1. <!-- q: mcq id="0f7c1a35" -->
-   Why does the chat use a WebSocket when the kitchen screen uses SSE?
+   Why does the chat use a WebSocket, when the kitchen screen uses a stream?
 
-   - [x] The chat needs many small messages in both directions; the kitchen only listens
-   - [ ] SSE can't carry text
-   - [ ] WebSockets work through more proxies than SSE
-   - [ ] MVC interceptors run on WebSockets but not on SSE
+   - [x] In a chat both sides talk all the time, and the kitchen screen only listens
+   - [ ] WebSockets are always faster
+   - [ ] Streams can't be used by two people
+   - [ ] A WebSocket needs no login
 
    <details><summary>Answer</summary>
 
-   Both Ada and Tunde talk, often and briefly. Over SSE every message they send would be a new HTTP request. A WebSocket carries both directions on one open connection. The kitchen only listens, so SSE — plain HTTP through the existing filters — is simpler there.
+   A stream goes in one direction. For the kitchen that's enough, and it's simpler, because it's still HTTP.
 
    </details>
 
 2. <!-- q: open id="a37117f0" -->
-   An upgrade request arrives with `Origin: https://evil.example` and a valid ticket. What does the server do, and why is the ticket not enough?
+   A page on `evil.example` asks for an upgrade, and it even has a good ticket. What happens?
 
    <details><summary>Answer</summary>
 
-   `403`, before the ticket is consumed. A page on evil.example running in Ada's browser could try to open the socket as her; WebSockets have no CORS to stop it. The Origin check refuses any page that isn't Mama Put's, and ordering it first means the hostile page never spends the ticket.
+   The browser adds `Origin: https://evil.example`, and the page can't change that. It isn't on our list, so the answer is `403`. The ticket is still good, because nobody has looked at it yet.
 
    </details>
 
 3. <!-- q: open id="3a8338f9" -->
-   The chat's `last_seq` is 6. Ada sends `c1`, loses the ack, resends `c1`. Tunde sends his own `c1`. What seqs come back, and how many rows exist?
+   The last message is number 6. Ada sends `c1`, sees nothing, and sends `c1` again. Then Tunde sends his own `c1`. Which numbers are there now?
 
    <details><summary>Answer</summary>
 
-   7, 7 and 8. Ada's resend finds `(order, Ada, c1)` stored and gets 7 back. Tunde's `c1` has a different sender, so it is new and gets 8. **Two** rows.
+   Ada's message is 7. The second time, nothing happens. Tunde's is 8, because the rule looks at the sender, too.
 
    </details>
 
 4. <!-- q: mcq id="c9abd58f" -->
-   Ada and Tunde send at the same instant. What stops both getting number 9?
+   Ada and Tunde send at the same moment. Why don't both messages get number 9?
 
-   - [x] `SELECT ... FOR UPDATE` on the chat row, so one transaction waits for the other
-   - [ ] The unique `client_id`
-   - [ ] The 30-second heartbeat
-   - [ ] The frame size limit
+   - [x] The order is locked, so the second one waits until the first one is kept
+   - [ ] Each phone counts for itself
+   - [ ] The client id is the number
+   - [ ] Redis gives out the numbers
 
    <details><summary>Answer</summary>
 
-   Each `store` locks the chat's row before reading `last_seq`. The second waits until the first commits, then reads 9 and takes 10.
+   `findByIdForUpdate` lets one in at a time. If somebody forgot the lock, the primary key would still say no, and one of the two would get an error.
 
    </details>
 
 5. <!-- q: mcq id="c03810dd" -->
-   The server pings every 30 seconds and closes sockets that didn't answer the last ping. Tunde's phone loses signal just after a ping it answered. At most how long until the server closes his socket?
+   We ping every 30 seconds. Tunde's phone answers a ping, and right after that it loses its signal. When do we hang up?
 
-   - [x] About 60 seconds
-   - [ ] About 30 seconds
-   - [ ] Never, until he reconnects
+   - [x] After about 60 seconds
    - [ ] At once
+   - [ ] After about 30 seconds
+   - [ ] Never
 
    <details><summary>Answer</summary>
 
-   About 60 seconds. The next ping, 30 seconds later, goes unanswered; the sweep after that, at about 60 seconds, finds no pong since the last ping and closes the socket.
+   The next ping goes out after 30 seconds, and nobody answers. At the one after that, 60 seconds later, we see that nothing came, and hang up.
 
    </details>
 
 6. <!-- q: open id="41fbbc57" -->
-   A phone reconnects with `after=9`. The chat holds messages up to 75. How many frames does the handler send before live messages, and which seqs?
+   A phone comes back with `after=9`. The chat has 75 messages. What does it get, and how many times do we ask the database?
 
    <details><summary>Answer</summary>
 
-   50 — the history page size. Seqs **10 through 59**. The phone then asks again with `after=59` (or sends a `history` frame) for 60–75; paging keeps one reconnect from dumping the whole chat into a weak connection.
+   Messages 10 to 75. We ask twice: 10 to 59 are the first 50, and then 60 to 75. Those are only 16, so that was the end.
 
    </details>
 
-## Check your understanding: worked problems
-<!-- bite: 6d475f02-b8cb-4d23-a604-709ccbe60fd8 -->
-
-Work each one before you open the answer. Fresh numbers; the method is the lesson's.
-
-1. <!-- q: exact id="813c75b7" answer="42" -->
-   `last_seq` is 40. Ada sends a new message `x1`, resends `x1`, and Tunde sends `x2`. What is the highest seq assigned?
+7. <!-- q: exact id="813c75b7" answer="42" -->
+   The last message is number 40. Ada sends `x1`, and sends `x1` again. Tunde sends `x2`. What's the highest number now?
 
    <details><summary>Answer</summary>
 
-   Ada's first send takes 40 + 1 = 41; her resend repeats 41 and stores nothing; Tunde's new message takes 41 + 1 = **42**. Two new messages, one resend, highest seq 42.
+   **42**. Ada's is 41, and Tunde's is 42.
 
    </details>
 
-2. <!-- q: exact id="d1acb443" answer="8" -->
-   A reconnect uses `after=2`, the chat has 10 messages, history page is 50. How many history frames are sent?
+8. <!-- q: exact id="d1acb443" answer="8" -->
+   A phone connects with `after=2`, and the chat has 10 messages. How many does it get?
 
    <details><summary>Answer</summary>
 
-   Messages 3–10 exist (8 of them), under the 50 cap: **8** frames.
+   Numbers 3 to 10, so **8**.
 
    </details>
 
-3. <!-- q: open id="3dcefcd8" -->
-   The frame limit is 16,384 bytes. A client sends a frame of 20,000 bytes, then a well-formed `send` on a new socket. What happens to the first socket, and does the second work?
+9. <!-- q: open id="3dcefcd8" -->
+   A phone sends a text of 20,000 bytes. What happens to its connection? And what if it connects again and writes a normal message?
 
    <details><summary>Answer</summary>
 
-   The handler closes the first socket with `CloseStatus.TOO_BIG` (1009) before parsing — the check is on payload length, ahead of any JSON work. The second socket is unaffected: limits are per-connection, and a refused frame ends one socket, not the service.
-
-   </details>
-
-4. <!-- q: exact id="032e79b9" answer="58" -->
-   The pin before this lesson is 56 (15 public + 9 login + 32 permission). This lesson adds the rider-assignment route (permission) and the chat-tickets route (login); the `/chat` handshake adds no MVC operation. What is the new pin?
-
-   <details><summary>Answer</summary>
-
-   56 + 1 + 1 = **58** = 15 public + 10 login + 33 permission. The WebSocket endpoint is invisible to the springdoc count and to the `RequestMappingHandlerMapping` audit by construction — classified here in prose, covered by handshake tests.
+   Tomcat takes at most 8,192 bytes and closes the line with `1009`. A new connection knows nothing about that, so the normal message is fine.
 
    </details>
 
 ## Practice
 <!-- bite: 7cac802f-c9d8-4228-9136-fd7c35973f77 -->
 
-1. Add V019, `RIDER`, `assignRider` (both twins) and `getForChat`, then the chat-ticket route and `ChatService`.
-2. Write the handshake interceptor, handler, rooms and protocol; connect two WebSocket clients in terminals (any wscat-style tool) — one holding Ada's ticket, one Tunde's.
-3. Send the same `send` frame twice from one client and confirm one stored row and two acks with the same seq; then connect with a spent ticket and record the refusal status.
+1. When should a chat end? Now, Tunde can still write to Ada a month later. Decide it, and add it to `check`. Do you want them to read the old messages then?
+2. Take the lock away: use `findById` instead of `findByIdForUpdate` in `send`. Which test fails, and with which error? Put it back.
+3. A new rider can read what Ada wrote to the old one. That's useful for "Blue gate". Would you rather hide it? What would you need in the table?
 
-**Done when** messages typed in one terminal appear in the other within a second; a used or missing ticket is refused `401`; an `Origin: https://evil.example` attempt is refused `403` with the ticket still spendable afterwards; a third user who is neither customer nor rider cannot mint a ticket for the order; and a socket whose pongs stop is closed by the second sweep.
-
-## Tradeoffs and limits
-<!-- bite: 3ea869fc-aa78-4c0e-9edd-dcc2309f4fdc -->
-
-- **One server only, stated.** Rooms are in-memory sets; Ada on server A and Tunde on server B cannot hear each other yet. Part 2's Redis bus replaces the room fan-out without touching storage or protocol — that is why `rooms.send` takes finished text.
-- **History is capped at 50 per ask.** A phone returning after a long tunnel pages repeatedly; a phone reconnecting fresh (`after=0`) receives seqs 1–50, then pages with the next `after`. The cap trades frames against catch-up completeness, and the `history` frame is the client's next page.
-- **The decorator's buffer is the slow-phone fuse, half-set.** 256 KiB per socket bounds one stuck phone's memory claim; Part 2 teaches telling typing updates from chat messages inside that bound and closing with 1013 instead of throwing on the floor.
-- **Frames bypass observability until we add counting.** No access log line exists per message; per-connection counters arrive with Part 2's limits. Until then, the room sends and the sweep are the observable surface.
+**Done when** two windows can chat, a cook gets `404`, and a message that you write while the app is stopped arrives once after it's back.
 
 ## Before moving on
 <!-- bite: 4703ee9b-e907-47e0-8ef6-7bc78258312c -->
 
-Ada and Tunde can talk. Every message is checked, stored once, numbered in order, and delivered to everyone in the chat, and dead phones are noticed within a minute.
+Ada and Tunde can talk. Each message is kept once and has its number, and whoever comes back gets what's missing.
 
-On one server. The kitchen stream already had to work across several API servers, and so must the chat: Ada and Tunde may well be connected to different ones. And Tunde rides under bridges: what does his phone miss while it's gone?
+But only if both are connected to the same copy of the app. Tunde on copy B doesn't wake up Ada's phone on copy A. And what if a phone reads very slowly, or writes a thousand messages a second?
 
-**Next:** [[backend/frameworks/spring-boot/05-what-real-products-need/053-websockets-2|WebSockets 2]]. A Redis channel per chat, filling gaps by sequence number, backpressure for slow phones, per-connection limits, and closing politely on a deploy.
+**Next:** [[backend/frameworks/spring-boot/05-what-real-products-need/053-websockets-2|WebSockets 2]]. Many copies, slow phones and fast ones.
 
 ## Related
 <!-- bite: b0dc6140-a5a6-4a63-962d-fe8c8e0e0eb4 -->
 
-- [[backend/02-networking-and-protocols/11-real-time-2/index|Real-time 2: The WebSocket Handshake by Hand]]: what `101` and the upgrade really are
-- [[backend/02-networking-and-protocols/13-real-time-4/index|Real-time 4: Keeping Connections Alive]]: heartbeats, login on connect and catching up
 - [[backend/frameworks/spring-boot/05-what-real-products-need/051-real-time-2|Previous: Real-time Updates 2]]
+- [[backend/frameworks/spring-boot/02-the-core-backend/017-transactions-and-isolation-2|Transactions 2]]: locking a row
+- [[backend/frameworks/spring-boot/04-who-can-do-what/031-authorization-2|Authorization 2]]: why somebody else's order is "not found"
 
 ## About this lesson
 <!-- bite: 1f539449-7af9-4d0d-bf19-90cf6766914a -->
 
-- **Not run yet:** Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/05-what-real-products-need/050-websockets-1|WebSockets 1: A Chat Between Ada and Her Rider]]. Written from that lesson in Spring idiom (a `HandshakeInterceptor` doing the Origin-then-ticket checks the framework hook exists for, where Express hand-wrote them on Node's raw upgrade socket — with the residue stated that MVC interceptors still do not run on frames; zod-style message schemas become self-validating sealed records whose compact constructors refuse bad values during Jackson binding; room numbering by `SELECT ... FOR UPDATE` through the subject's `TransactionTemplate`; liveness by scheduled `PingMessage` sweeps surfaced through `handlePongMessage` instead of `ws` ping/pong events; the chat rule in `OrdersService.getForChat`'s 404 collapse instead of a new policy action, and rider assignment reusing `ORDER_UPDATE_STATUS`, both argued aloud), against the post-Real-time-Updates-2 state (pin 56 → 58 = 15 public + 10 login + 33 permission, the `/chat` handshake adding no MVC operation by construction and classified here in prose; migration V019 derived aloud after V018), and not run as a whole. Every class printed here was compiled while writing against hand-written Spring stubs with the local Java 21, and the seq/resend arithmetic (7, 7, 8 over two rows), the about-60-seconds dead-socket bound and the history page (10–59 of 66) were modelled in the batch diagram script (`scripts/diagrams/spring_batch9.py`, asserted before drawing) and the in-memory chat repository exercised in the scratch harness — but no Maven resolution, no real handshake, no frame exchange and no HTTP answer was observed, there being no Spring jars locally and no network installs; `HandshakeInterceptor` refusal semantics, `ConcurrentWebSocketSessionDecorator` constructor and send serialization, `handlePongMessage` delivery by the Tomcat container, and Jackson record binding through `treeToValue` head this batch's live-check list (LIVE 166). Lessons pin `postgres:17`; V019's SQL was exercised verbatim on a labelled scratch `postgres:16-alpine` over hand-made users/orders prerequisites.
-- **Level:** Intermediate → Advanced. Lesson 52, part 1 of 2 on WebSockets, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers when a WebSocket beats SSE, checking Origin and a one-use order ticket before the upgrade, a self-validating message protocol, numbering messages with a row lock and resends made harmless by a client id, rooms, and ping/pong heartbeats.
+- **Run:** 2026-12-25, on Spring Boot 4.2.1, Java 21.0.13, PostgreSQL 18.6 and Valkey 9.0.9 (a free copy of Redis). All tests pass. The page was opened and used in a real Firefox without a window, and the app was stopped and started while it was open. We broke it on purpose twelve times (no lock, anybody may connect, an old rider reads on, an old rider writes on, kept twice, a dead phone stays, only the first 50 messages, `after` is ignored, nonsense is accepted, no login at the door, anybody can be a rider, told before the commit). The tests missed two of these at first, so we made them stricter, and now they notice each one. Not tried: real phones, a real tunnel, and Safari or Chrome.
+- **Level:** Advanced. Lesson 52, part 1 of 2 on WebSockets, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers the upgrade, tickets and `Origin`, a message protocol, one thread for each phone, keeping messages once and in order, and pings.

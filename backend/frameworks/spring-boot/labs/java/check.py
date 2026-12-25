@@ -52,7 +52,7 @@ KEY = {"X-Staff-Key": "jollof123"}
 PROFILES = {"015a": "jpa", "015b": "jpa", "015c": "jooq", "015d": "jooq"}  # every other stage uses postgres
 PROBLEM = "application/problem+json"
 JWT_SECRET = "only-for-these-checks-0123456789-0123456789"
-STREAMS = {"SCREEN_PING": "1s", "SCREEN_LIFE": "10s"}  # instead of 25 seconds and an hour
+STREAMS = {"SCREEN_PING": "1s", "SCREEN_LIFE": "10s", "CHAT_PING": "2s"}  # instead of 25 seconds and an hour
 LIMITS = {"REQUESTS_PER_ADDRESS": "2000", "PASSWORDS_PER_ADDRESS": "100"}  # these checks send more than a customer does
 SECRETS = {"PAYSTACK_SECRET_KEY": "demo-paystack-secret", "OKADA_WEBHOOK_SECRET": "demo-okada-secret"}
 KEEP_ALL = ("--maxmemory-policy", "noeviction")   # for the Redis with the limits: full means an error, not a lost key
@@ -297,7 +297,7 @@ def ownership_requests(stage, ok, sql, same) -> None:
     ok("PATCH", role, 401, b={"role": "staff"})
     for who in (ada, tunde):
         ok("PATCH", role, 403, "not-allowed", b={"role": "staff"}, h=who)
-    ok("PATCH", role, 400, "role must be customer, staff or admin", b={"role": "boss"}, h=mama)
+    ok("PATCH", role, 400, "role must be customer, staff or admin" if stage < "052" else "role must be customer, staff, admin or rider", b={"role": "boss"}, h=mama)
     ok("PATCH", role, 400, "invalid-request", b={}, h=mama)
     sql("INSERT INTO refresh_tokens (user_id, token_hash, expires_at) VALUES (102, 'x', now() + interval '1 day')", "")
     ok("PATCH", role, 200, '{"data":{"id":102,"email":"bayo@example.com","role":"staff"}}', b={"role": "staff"}, h=mama)
@@ -822,6 +822,143 @@ def news_requests(ok, sql, same, port, start, pay_for, limits_port) -> None:
         same("and nothing is missing", [o["id"] for o in wall.messages()[-1][1]], [order])
 
 
+class Phone:
+    """A WebSocket without a library: the upgrade, frames that go out masked, and a thread that reads."""
+
+    def __init__(self, port: int, path: str, headers: dict, frozen=False):
+        self.socket = socket.create_connection(("127.0.0.1", port), timeout=30)
+        lines = {"Host": f"localhost:{port}", "Upgrade": "websocket", "Connection": "Upgrade", "Sec-WebSocket-Version": "13",
+                 "Sec-WebSocket-Key": base64.b64encode(os.urandom(16)).decode()} | headers
+        self.socket.sendall(f"GET {path} HTTP/1.1\r\n{''.join(f'{k}: {v}{chr(13)}{chr(10)}' for k, v in lines.items())}\r\n".encode())
+        self.input, self.heard, self.ended = self.socket.makefile("rb"), [], None
+        self.status = int(self.input.readline().split()[1])
+        while self.input.readline().strip():
+            pass
+        if self.status == 101 and not frozen:
+            threading.Thread(target=self.read, daemon=True).start()
+
+    def frame(self, kind: int, data: bytes) -> None:
+        size = bytes([128 | len(data)]) if len(data) < 126 else bytes([254]) + len(data).to_bytes(2, "big")
+        mask = os.urandom(4)
+        self.socket.sendall(bytes([128 | kind]) + size + mask + bytes(b ^ mask[i % 4] for i, b in enumerate(data)))
+
+    def read(self) -> None:
+        with contextlib.suppress(OSError, ValueError, IndexError):
+            while self.ended is None:
+                kind, size = self.input.read(2)
+                size = int.from_bytes(self.input.read(2), "big") if size == 126 else size
+                data = self.input.read(size)
+                if kind & 15 == 1:
+                    self.heard.append(json.loads(data))
+                elif kind & 15 == 9:
+                    self.frame(10, data)
+                elif kind & 15 == 8:
+                    self.ended = int.from_bytes(data[:2], "big")
+                    self.frame(8, data[:2])
+        self.ended = self.ended or "cut off"
+
+    def write(self, client_id: str, text: str) -> None:
+        self.frame(1, json.dumps({"type": "send", "clientId": client_id, "text": text}).encode())
+
+    def messages(self) -> list:
+        return [(m["number"], m["mine"], m["text"]) for m in list(self.heard) if m["type"] == "message"]
+
+
+def chat_requests(stage, ok, sql, same, port, start, limits_port) -> None:
+    """Ada (1) and her rider (102) write to each other. Since 053 also over two copies of the app."""
+    staff, ada, rider, mama = (bearer(make_token(sub=n)) for n in ("100", "1", "102", "101"))
+    sql("UPDATE orders SET status = 'collected'; UPDATE dishes SET portions_left = 40, available = true WHERE id = 1", "")
+    ok("GET", "/chat.html", 200, "WebSocket")
+    order = json.loads(ok("POST", "/orders", 201, '"riderId":null', b={"dishId": 1, "quantity": 1}, h=ada))["data"]["id"]
+    path, assign = f"/orders/{order}/chat", f"/orders/{order}/rider"
+    ok("POST", assign, 403, "not-allowed", b={"riderId": 102}, h=ada)
+    ok("POST", assign, 422, "not-a-rider", b={"riderId": 102}, h=staff)
+    ok("PATCH", "/admin/users/102/role", 200, '"role":"rider"', b={"role": "rider"}, h=mama)
+    same("nobody's rider yet", Phone(port, path, rider).status, 404)
+    ok("POST", assign, 400, "riderId is required", b={}, h=staff)
+    ok("POST", "/orders/999999/rider", 404, "order-not-found", b={"riderId": 102}, h=staff)
+    ok("POST", assign, 200, '"riderId":102', b={"riderId": 102}, h=staff)
+    ok("GET", path, 400, h=ada)   # an ordinary request
+    page = {"Origin": "https://mamaput.example"}
+
+    with redis(limits_port, *KEEP_ALL):
+        # Whoever wasn't logged in yet can't get a ticket until the app has found this Redis.
+        wait_for(lambda: send(port, "POST", "/stream-tickets", {"path": path}, ada)[0] == 201, 9)
+        address = f"{path}?ticket=" + json.loads(ok("POST", "/stream-tickets", 201, b={"path": path}, h=ada))["data"]["ticket"]
+        same("who gets in", [Phone(port, address, {"Origin": "https://evil.example"}).status, (phone := Phone(port, address, page)).status,
+                             Phone(port, address, page).status, Phone(port, path, page).status, Phone(port, path, staff).status],
+             [403, 101, 401, 401, 404])
+        where = port
+        if stage >= "053":
+            copy, output = start("copy")
+            where = int(re.search(r"port (\d+) \(http\)", output.read_text())[1])
+            same("all copies listen", wait_for(lambda: redis_cli(limits_port, "pubsub", "numsub", "chats").endswith("\n4"), 9), True)
+        bike = Phone(where, path, rider)
+        for writer, number in ((phone, "a1"), (phone, "a1"), (bike, "a1")):
+            writer.write(number, "The gate is on the left" if writer is phone else "I'm outside")
+            time.sleep(0.4)
+        wait_for(lambda: len(phone.messages()) == len(bike.messages()) == 2, 5)   # a copy that has just started is slow at first
+        same("both have both", (phone.messages(), bike.messages()), tuple(
+            [(1, mine, "The gate is on the left"), (2, not mine, "I'm outside")] for mine in (True, False)))
+        dead = Phone(port, path, ada, frozen=True)
+        time.sleep(5)   # one ping after 2 seconds, and at the second one we hang up
+        same("a phone that never answers is told goodbye", b"\x88\x02" + (1001).to_bytes(2, "big") in dead.socket.recv(1 << 20), True)
+        dead.socket.close()
+        same("and a quiet one stays", (phone.ended, bike.ended), (None, None))
+        same("the page hears pings", {"type": "ping"} in phone.heard, True)
+        if stage >= "053":
+            bike.frame(1, b'{"type":"typing"}')
+            same("she sees him write", wait_for(lambda: {"type": "typing"} in phone.heard, 1), True)
+            same("and he doesn't", {"type": "typing"} in bike.heard, False)
+    if stage >= "053":
+        phone.write("a3", "Hello?")   # Redis is away, so the other copy doesn't hear it
+        same("kept without Redis", (wait_for(lambda: len(phone.messages()) == 3, 3), len(bike.messages())), (True, 2))
+        with redis(limits_port, *KEEP_ALL):
+            same("he gets it when Redis is back", wait_for(lambda: bike.messages()[-1] == (3, False, "Hello?"), 9), True)
+            began = time.monotonic()
+            copy.send_signal(signal.SIGTERM)
+            copy.wait(timeout=40)
+            same("a polite end", (wait_for(lambda: bike.ended, 1), bike.ended, time.monotonic() - began < 5), (True, 1001, True))
+            back = Phone(port, f"{path}?after=2", rider)
+            same("on the other copy he goes on", wait_for(lambda: back.messages() == [(3, False, "Hello?")], 3), True)
+    ok("PATCH", "/admin/users/102/role", 200, b={"role": "customer"}, h=mama)
+
+
+def graphql_requests(stage, ok, sql, same, port) -> None:
+    """The second door: the same rules as REST, and since 055 a limit on the work of one query."""
+    staff, ada, bayo = (bearer(make_token(sub=n)) for n in ("100", "1", "102"))
+
+    def ask(query, who=None, **variables) -> dict:
+        return json.loads(ok("POST", "/graphql", 200, b={"query": query, "variables": variables}, h=who, ct="application/json"))
+
+    code = lambda answer: answer["errors"][0]["extensions"].get("code")
+    sql("UPDATE orders SET status = 'collected'; UPDATE dishes SET portions_left = 40, available = true, price_naira = 1500 WHERE id = 1", "")
+    wait_for(lambda: False, 1)
+    place = "mutation($key: String!, $n: Int!) { placeOrder(input: {dishId: 1, quantity: $n, idempotencyKey: $key}) { id total { amount } } }"
+    first = ask(place, ada, key="graphql-0001", n=2)
+    order = int(first["data"]["placeOrder"]["id"])
+    same("kobo", first["data"]["placeOrder"]["total"], {"amount": 300000})
+    same("sent again", ask(place, ada, key="graphql-0001", n=2), first)
+    sql("SELECT portions_left FROM dishes WHERE id = 1", "38")
+    same("the same rules", [code(ask(place, who, key=key, n=n)) for who, key, n in (
+        (ada, "graphql-0002", 21), (None, "graphql-0002", 1), (ada, "x", 1), (ada, "graphql-0002", 0))],
+         ["bad-quantity", "login-required", "invalid-request", "invalid-request"])
+    screen = "query($id: ID!) { order(id: $id) { status dish { name portionsLeft } } me { name orders(status: pending) { items { id dish { name } } } } }"
+    mine = ask(screen, ada, id=order)
+    same("one query for the screen", mine["data"]["me"]["orders"]["items"], [{"id": str(order), "dish": {"name": "Jollof rice"}}])
+    same("who sees what is left", [mine["data"]["order"]["dish"]["portionsLeft"], ask(screen, staff, id=order)["data"]["order"]["dish"]["portionsLeft"]], [None, 38])
+    other = ask(screen, bayo, id=order)
+    same("somebody else's", (code(other), other["data"]["order"], other["data"]["me"]["orders"]["items"]), ("order-not-found", None, []))
+    same("a stranger", ask("{ me { name } menu(limit: 1) { name } }")["data"], {"me": None, "menu": [{"name": "Beans and plantain"}]})
+    ok("POST", "/graphql", 401, "invalid-token", b={"query": "{ menu { name } }"}, h=bearer("jollof"), ct=PROBLEM)
+    ok("POST", "/graphql", 400, "malformed-json", b="hello")
+    ok("GET", "/graphql", 405)
+    greedy = lambda n: "{ " + " ".join(f"a{i}: menu(limit: 50) {{ ...D }}" for i in range(n)) + " } fragment D on Dish { name price { amount currency } }"
+    same("greedy", ask(greedy(4)).get("errors"), None)
+    if stage >= "055":
+        same("too greedy", ask(greedy(5))["errors"][0]["message"], "This query costs 1005. The most is 1000.")
+
+
 def security_requests(stage, ok, together, same, port) -> None:
     """Last of all: this uses up what the limits allow."""
     ok("GET", "/v2/menu/1", 200, hd={"X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY",
@@ -1121,7 +1258,7 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
     elif stage == "022":
         ok("GET", "/menu/1", 200, '"priceNaira":1500')
     elif stage in ("023", "024", "025", "027", "028", "029", "030", "031", "032", "033", "034", "035", "036", "037",
-                   "038", "039", "040", "041", "042", "043", "044", "045", "046", "047", "048", "049", "050", "051"):
+                   "038", "039", "040", "041", "042", "043", "044", "045", "046", "047", "048", "049", "050", "051", "052", "053", "054", "055"):
         v1, v2 = '"priceNaira":1500', '"price":{"amount":150000,"currency":"NGN"}'
         old = {"Deprecation": "@1796083200", "Sunset": "Mon, 01 Jun 2099 00:00:00 GMT",
                "Link": '<https://mamaput.example/docs/moving-to-v2>; rel="deprecation"'}
@@ -1174,7 +1311,7 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
             document = get("/v3/api-docs")
             operations = [(p, m) for p, ms in document["paths"].items() for m in ms]
             same("operations in the document", len(operations),
-                 {"038": 40, "039": 42, "040": 42, "041": 42, "042": 43, "043": 44, "044": 46, "045": 48, "046": 48, "047": 48, "048": 52, "049": 52, "050": 53, "051": 55}.get(stage) or 39 if stage >= "033" else 36 if stage >= "031" else 35 if stage >= "029" else 30)
+                 {"038": 40, "039": 42, "040": 42, "041": 42, "042": 43, "043": 44, "044": 46, "045": 48, "046": 48, "047": 48, "048": 52, "049": 52, "050": 53, "051": 55, "052": 56, "053": 56, "054": 56, "055": 56}.get(stage) or 39 if stage >= "033" else 36 if stage >= "031" else 35 if stage >= "029" else 30)
             schemas = document["components"]["schemas"]
             same("v2 price", schemas["DishV2View"]["properties"]["price"], {"$ref": "#/components/schemas/Money"})
             same("amount", schemas["Money"]["properties"]["amount"], {
@@ -1188,7 +1325,7 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
         if stage >= "029":
             same("the user is not a parameter", "currentUser" in json.dumps(document), False)
             locked = {p for p, m in operations if "security" in document["paths"][p][m]}
-            same("routes with a lock in the docs", len(locked), {"029": 2, "030": 14, "038": 22, "039": 23, "040": 23, "041": 23, "042": 24, "043": 25, "044": 26, "045": 27, "046": 27, "047": 27, "048": 29, "049": 29, "050": 30, "051": 32}.get(stage, 21 if stage >= "033" else 18))
+            same("routes with a lock in the docs", len(locked), {"029": 2, "030": 14, "038": 22, "039": 23, "040": 23, "041": 23, "042": 24, "043": 25, "044": 26, "045": 27, "046": 27, "047": 27, "048": 29, "049": 29, "050": 30, "051": 32, "052": 33, "053": 33, "054": 33, "055": 33}.get(stage, 21 if stage >= "033" else 18))
             same("login on orders", document["paths"]["/orders"]["post"]["security"], [{"bearerAuth": []}])
         if stage == "027":
             refused = "DO $$ BEGIN {}; RAISE 'it was let in'; EXCEPTION WHEN {} THEN NULL; END $$"
@@ -1224,6 +1361,10 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
             stream_requests(ok, sql, same, port, start, pay_for)
         if stage >= "051":
             news_requests(ok, sql, same, port, start, pay_for, limits_port)
+        if stage >= "052":
+            chat_requests(stage, ok, sql, same, port, start, limits_port)
+        if stage >= "054":
+            graphql_requests(stage, ok, sql, same, port)
         if stage >= "032":
             security_requests(stage, ok, together, same, port)
     elif stage != "001":
