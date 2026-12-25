@@ -108,6 +108,8 @@ Define symbols before equations. Write all maths as formatted maths, never as pl
 
   **The equation is always the first line of the working block (his rule, 2026-12-24).** Every block of working starts with the equation itself, such as $\text{Total} = \text{paid} + (\text{running} \times \text{years}) - \text{salvage}$, and the line with the numbers comes under it. This holds even when the formula was written a few lines above, and it holds again for each option, case or repeat (option A and option B each start with it). Long names can be shortened inside the block so the line fits on the screen.
 
+  **Check it:** `python3 scripts/check-working.py <files>` lists every block that breaks this rule or the one-operation rule. Run it on each new lesson and mock.
+
   A value that has its own formula (such as $P_c = \frac{n_c}{n}$ inside entropy) gets the same treatment as its own step. Added 2026-12-06 at the author's request; ML Decision Trees 1–8 were the first lessons converted.
 - **Show every line of working.** Put the numbers in a small table when there are several rows (one row per point, distance or term), and bold the answer.
 - **Show the data as a table, where it helps.** Use this when an example works on a set of rows that gets split, filtered or grouped (decision trees, Naive Bayes counts, KNN neighbours, joins in databases and the like). It is not needed for an example that only has a few numbers to put into a formula.
