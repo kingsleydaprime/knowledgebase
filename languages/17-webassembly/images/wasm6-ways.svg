@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 236" width="640" height="236" role="img">
+<title>The number of ways to pay bills of 0 to 5 naira. With 1 naira only: 1 1 1 1 1 1. With 2 naira too: 1 1 2 2 3 3. With 5 naira too: 1 1 2 2 3 4</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="14.0" y="34.0" font-size="17" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">bill</text>
+<text x="250.0" y="34.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦0</text>
+<text x="316.0" y="34.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦1</text>
+<text x="382.0" y="34.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦2</text>
+<text x="448.0" y="34.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦3</text>
+<text x="514.0" y="34.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦4</text>
+<text x="580.0" y="34.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦5</text>
+<text x="14.0" y="81.0" font-size="17" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">only ₦1</text>
+<rect x="220.0" y="50.0" width="60.0" height="48.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="250.0" y="81.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<rect x="286.0" y="50.0" width="60.0" height="48.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="316.0" y="81.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<rect x="352.0" y="50.0" width="60.0" height="48.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="382.0" y="81.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<rect x="418.0" y="50.0" width="60.0" height="48.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="448.0" y="81.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<rect x="484.0" y="50.0" width="60.0" height="48.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="514.0" y="81.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<rect x="550.0" y="50.0" width="60.0" height="48.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="580.0" y="81.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<text x="14.0" y="141.0" font-size="17" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">and ₦2</text>
+<rect x="220.0" y="110.0" width="60.0" height="48.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="250.0" y="141.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<rect x="286.0" y="110.0" width="60.0" height="48.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="316.0" y="141.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<rect x="352.0" y="110.0" width="60.0" height="48.0" fill="#fef3c7" stroke="#ea580c" stroke-width="2.5" fill-opacity="1"/>
+<text x="382.0" y="141.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2</text>
+<rect x="418.0" y="110.0" width="60.0" height="48.0" fill="#fef3c7" stroke="#ea580c" stroke-width="2.5" fill-opacity="1"/>
+<text x="448.0" y="141.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2</text>
+<rect x="484.0" y="110.0" width="60.0" height="48.0" fill="#fef3c7" stroke="#ea580c" stroke-width="2.5" fill-opacity="1"/>
+<text x="514.0" y="141.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">3</text>
+<rect x="550.0" y="110.0" width="60.0" height="48.0" fill="#fef3c7" stroke="#ea580c" stroke-width="2.5" fill-opacity="1"/>
+<text x="580.0" y="141.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">3</text>
+<text x="14.0" y="201.0" font-size="17" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">and ₦5</text>
+<rect x="220.0" y="170.0" width="60.0" height="48.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="250.0" y="201.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<rect x="286.0" y="170.0" width="60.0" height="48.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="316.0" y="201.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1</text>
+<rect x="352.0" y="170.0" width="60.0" height="48.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="382.0" y="201.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2</text>
+<rect x="418.0" y="170.0" width="60.0" height="48.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="448.0" y="201.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2</text>
+<rect x="484.0" y="170.0" width="60.0" height="48.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="514.0" y="201.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">3</text>
+<rect x="550.0" y="170.0" width="60.0" height="48.0" fill="#fef3c7" stroke="#ea580c" stroke-width="2.5" fill-opacity="1"/>
+<text x="580.0" y="201.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">4</text>
+</svg>

@@ -51,5 +51,5 @@ Read them in order. Each one adds to the same folder.
 ## About this course
 
 - **Level:** beginner to intermediate for lessons 1 to 3, then intermediate.
-- **Written so far:** lessons 1 to 5, on 2026-12-25. Lessons 6 to 8 are planned.
+- **Written so far:** lessons 1 to 6, on 2026-12-25. Lessons 7 and 8 are planned.
 - **Checked:** every program ran with Node 26.15, wabt 1.0.39, clang 22.1.8, Rust 1.96.0 and wasm-bindgen 0.2.131, and every page in Firefox 162, on Linux. The screenshots are real, and `scripts/screenshots/webassembly.mjs` takes them again.

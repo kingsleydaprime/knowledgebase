@@ -39,6 +39,7 @@ def build():
     subprocess.run(['wat2wasm', 'bill.wat'], cwd=lab(2), check=True)
     subprocess.run(['wat2wasm', 'receipt.wat'], cwd=lab(3), check=True)
     subprocess.run(['sh', 'order.sh'], cwd=lab(4), check=True)
+    subprocess.run(['sh', 'race.sh'], cwd=lab(6), check=True)
 
 
 def arrow(s, x1, y1, x2, y2, color=INK, width=1.8):
@@ -333,8 +334,111 @@ def the_texts():
     text_bytes('wasm5-text-3.svg', '₦2800 café', 13)
 
 
+# What Firefox 162 measured on 2026-12-25, as in the screenshot wasm6-page.png: milliseconds, the middle of 11 rounds.
+RACES = [('add, 10,000,000 times', [('JavaScript', 30), ('WebAssembly', 141)]),
+         ('read an order, 100,000 times', [('JavaScript, split', 168), ('JavaScript, by letter', 18), ('WebAssembly', 58)]),
+         ('ways to pay ₦100,000, 100 times', [('JavaScript', 268), ('WebAssembly', 33)])]
+
+
+def the_race():
+    rows = sum(len(times) for _, times in RACES)
+    s = Svg(640, 20 + 44 * len(RACES) + 34 * rows, 'Bars for the three races in Firefox. ' + '. '.join(
+        f'{name}: ' + ', '.join(f'{who} {ms} ms' for who, ms in times) for name, times in RACES))
+    y = 14
+    for name, times in RACES:
+        s.text(14, y + 22, name, 17, anchor='start', weight='bold')
+        y += 34
+        best = min(ms for _, ms in times)
+        for who, ms in times:
+            s.text(190, y + 19, who, 15, anchor='end')
+            s.rect(200, y + 2, ms * 1.3, 24, '#a7f3d0' if ms == best else GREY, INK)
+            s.text(208 + ms * 1.3, y + 20, f'{ms} ms', 15, anchor='start', weight='bold' if ms == best else 'normal')
+            y += 34
+        y += 10
+    s.save('wasm6-race.svg', OUT)
+
+
+def the_crossings():
+    s = Svg(640, 250, 'Many tiny calls: the border is crossed for every small piece of work. One big call: it is crossed once, for a long piece of work')
+    for x, label in ((14, 'many tiny calls'), (334, 'one big call')):
+        s.text(x + 146, 24, label, 17, weight='bold')
+        s.rect(x, 40, 292, 66, YELLOW, INK)
+        s.rect(x, 150, 292, 66, PURPLE, INK)
+        s.text(x + 8, 60, 'JavaScript', 14, anchor='start')
+        s.text(x + 8, 206, 'WebAssembly', 14, anchor='start')
+    for i in range(6):
+        x = 42 + i * 45
+        arrow(s, x, 96, x, 162, ORANGE)
+        arrow(s, x + 16, 162, x + 16, 96, ORANGE)
+        s.rect(x - 2, 168, 20, 14, GREEN, INK)
+    arrow(s, 356, 96, 356, 162, ORANGE)
+    arrow(s, 604, 162, 604, 96, ORANGE)
+    s.rect(352, 168, 256, 14, GREEN, INK)
+    s.text(320, 240, 'orange: crossing the border, green: the real work', 15)
+    s.save('wasm6-crossings.svg', OUT)
+
+
+def the_ways():
+    """found[] for bills of 0 to 5, after each kind of money. The module and the loop here must agree."""
+    found, rows = [1] + [0] * 5, []
+    for money in (1, 2, 5):
+        for b in range(money, 6):
+            found[b] += found[b - money]
+        rows.append((money, found[:]))
+    assert [r for _, r in rows] == [[1, 1, 1, 1, 1, 1], [1, 1, 2, 2, 3, 3], [1, 1, 2, 2, 3, 4]]
+    assert node(6, 'race.wasm', 'return [0,1,2,3,4,5].map((b) => x.ways(b))') == found
+    s = Svg(640, 236, 'The number of ways to pay bills of 0 to 5 naira. With 1 naira only: 1 1 1 1 1 1. With 2 naira too: 1 1 2 2 3 3. With 5 naira too: 1 1 2 2 3 4')
+    s.text(14, 34, 'bill', 17, anchor='start', weight='bold')
+    for b in range(6):
+        s.text(250 + b * 66, 34, f'₦{b}', 17, weight='bold')
+    before = [0] * 6
+    for r, (money, row) in enumerate(rows):
+        y = 50 + r * 60
+        s.text(14, y + 31, ('only ₦1', 'and ₦2', 'and ₦5')[r], 17, anchor='start')
+        for b, n in enumerate(row):
+            new = r > 0 and n != before[b]
+            s.rect(220 + b * 66, y, 60, 48, YELLOW if new else BLUE, ORANGE if new else INK, 2.5 if new else 1)
+            s.text(250 + b * 66, y + 31, n, 20, weight='bold')
+        before = row
+    s.save('wasm6-ways.svg', OUT)
+
+
+def the_times():
+    """The three worked examples."""
+    assert 150 * 1_000_000 / 10_000_000 == 15 and 270 / 30 == 9 and 40 + 60 / 3 == 60
+    s = Svg(640, 120, '150 ms are 150,000,000 ns. Shared by 10,000,000 calls, each call gets 15 ns')
+    s.rect(14, 40, 380, 44, BLUE, INK)
+    for i in range(1, 20):
+        s.line(14 + i * 19, 40, 14 + i * 19, 84, INK, 0.8)
+    s.text(204, 28, '150 ms for 10,000,000 calls', 17, weight='bold')
+    s.rect(500, 40, 19, 44, YELLOW, INK)
+    arrow(s, 408, 62, 486, 62, ORANGE)
+    s.text(510, 28, 'one call', 17, weight='bold')
+    s.text(510, 108, '15 ns', 18, ACCENT, weight='bold')
+    s.save('wasm6-time-1.svg', OUT)
+
+    s = Svg(640, 130, 'A bar of 270 ms is as long as nine bars of 30 ms')
+    s.rect(110, 14, 486, 40, GREY, INK)
+    s.text(100, 40, '270 ms', 17, anchor='end', weight='bold')
+    for i in range(9):
+        s.rect(110 + i * 54, 68, 54, 40, GREEN if i == 0 else '#ffffff', INK)
+        s.text(137 + i * 54, 94, i + 1, 16)
+    s.text(100, 94, '30 ms', 17, anchor='end', weight='bold')
+    s.save('wasm6-time-2.svg', OUT)
+
+    s = Svg(640, 150, 'Before: 40 ms for the rest and 60 ms for the job, 100 ms. After: 40 ms for the rest and 20 ms for the job, 60 ms')
+    for y, label, job, total in ((20, 'before', 60, 100), (84, 'after', 20, 60)):
+        s.text(14, y + 30, label, 17, anchor='start', weight='bold')
+        s.rect(90, y, 180, 46, GREY, INK)
+        s.text(180, y + 30, 'the rest: 40 ms', 16)
+        s.rect(270, y, job * 4.5, 46, GREEN if job == 20 else YELLOW, INK)
+        s.text(270 + job * 2.25, y + 30, f'job: {job} ms', 16)
+        s.text(280 + job * 4.5, y + 30, f'{total} ms', 17, ACCENT, 'start', 'bold')
+    s.save('wasm6-time-3.svg', OUT)
+
+
 if __name__ == '__main__':
     build()
     for draw in (the_bytes, the_journey, the_wrap, the_sums, the_stack, the_total, the_days, the_loops, the_memory, the_four_bytes,
-                 the_places, the_gap, the_addresses, the_glue, the_texts):
+                 the_places, the_gap, the_addresses, the_glue, the_texts, the_race, the_crossings, the_ways, the_times):
         draw()

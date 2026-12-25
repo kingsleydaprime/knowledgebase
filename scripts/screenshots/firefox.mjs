@@ -151,14 +151,14 @@ export async function withFirefox(out, work) {
       },
       click: async (css) => send("WebDriver:ElementClick", { id: await find(css) }),
       /** Wait until the element shows `wanted` (a text or a pattern), and return what it shows. */
-      async shows(css, wanted) {
+      async shows(css, wanted, seconds = 5) {
         let text;
         const fits = () => (wanted instanceof RegExp ? wanted.test(text) : text === wanted);
         try {
           await until("the text", async () => {
             text = (await send("WebDriver:GetElementText", { id: await find(css) })).value;
             return fits();
-          }, 5);
+          }, seconds);
         } catch {
           throw new Error(`${css} shows ${JSON.stringify(text)}, but we wanted ${wanted}`);
         }

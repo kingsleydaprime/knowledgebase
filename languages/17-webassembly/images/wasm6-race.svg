@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 390" width="640" height="390" role="img">
+<title>Bars for the three races in Firefox. add, 10,000,000 times: JavaScript 30 ms, WebAssembly 141 ms. read an order, 100,000 times: JavaScript, split 168 ms, JavaScript, by letter 18 ms, WebAssembly 58 ms. ways to pay ₦100,000, 100 times: JavaScript 268 ms, WebAssembly 33 ms</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="14.0" y="36.0" font-size="17" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">add, 10,000,000 times</text>
+<text x="190.0" y="67.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">JavaScript</text>
+<rect x="200.0" y="50.0" width="39.0" height="24.0" fill="#a7f3d0" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="247.0" y="68.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">30 ms</text>
+<text x="190.0" y="101.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">WebAssembly</text>
+<rect x="200.0" y="84.0" width="183.3" height="24.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="391.3" y="102.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">141 ms</text>
+<text x="14.0" y="148.0" font-size="17" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">read an order, 100,000 times</text>
+<text x="190.0" y="179.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">JavaScript, split</text>
+<rect x="200.0" y="162.0" width="218.4" height="24.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="426.4" y="180.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">168 ms</text>
+<text x="190.0" y="213.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">JavaScript, by letter</text>
+<rect x="200.0" y="196.0" width="23.4" height="24.0" fill="#a7f3d0" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="231.4" y="214.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">18 ms</text>
+<text x="190.0" y="247.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">WebAssembly</text>
+<rect x="200.0" y="230.0" width="75.4" height="24.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="283.4" y="248.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">58 ms</text>
+<text x="14.0" y="294.0" font-size="17" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">ways to pay ₦100,000, 100 times</text>
+<text x="190.0" y="325.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">JavaScript</text>
+<rect x="200.0" y="308.0" width="348.4" height="24.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="556.4" y="326.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">268 ms</text>
+<text x="190.0" y="359.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">WebAssembly</text>
+<rect x="200.0" y="342.0" width="42.9" height="24.0" fill="#a7f3d0" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="250.9" y="360.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">33 ms</text>
+</svg>

@@ -13,18 +13,28 @@ import { withFirefox } from "./firefox.mjs";
 
 const SUBJECT = "languages/17-webassembly";
 const lab = (lesson) => `${SUBJECT}/${lesson}/labs/webassembly`;
-const [FIRST, SECOND, THIRD, FOURTH, FIFTH] = ["01-a-module-typed-by-hand", "02-the-text-format", "03-memory",
-  "04-a-module-from-c", "05-a-module-from-rust"].map(lab);
+const [FIRST, SECOND, THIRD, FOURTH, FIFTH, SIXTH] = ["01-a-module-typed-by-hand", "02-the-text-format", "03-memory",
+  "04-a-module-from-c", "05-a-module-from-rust", "06-in-a-page"].map(lab);
 const MAKE = ["node", "make.mjs"];
 const BILL = ["wat2wasm", "bill.wat"];
 const RECEIPT = ["wat2wasm", "receipt.wat"];
 const ORDER = ["sh", "order.sh"];
 const BUKA = ["sh", "buka.sh"];
+const RACE = ["sh", "race.sh"];
 execFileSync(MAKE[0], MAKE.slice(1), { cwd: FIRST });
 execFileSync(BILL[0], BILL.slice(1), { cwd: SECOND });
 execFileSync(RECEIPT[0], RECEIPT.slice(1), { cwd: THIRD });
 execFileSync(ORDER[0], ORDER.slice(1), { cwd: FOURTH });
 execFileSync(BUKA[0], BUKA.slice(1), { cwd: FIFTH, stdio: "pipe" });
+execFileSync(RACE[0], RACE.slice(1), { cwd: SIXTH });
+
+// The times differ on every run. The new ones are printed: write them in lesson 6 and in the picture's alt text.
+async function race(page, name) {
+  await page.shows("#go", "Race");
+  await page.click("#go");
+  console.log(await page.shows("#times", /^add[^]*split \d+ ms[^]*₦100,000[^]*JavaScript \d+ ms\s+WebAssembly \d+ ms$/, 60));
+  await page.picture(name);
+}
 
 const BROKEN = "wasm validation error: at offset";
 const pictures = {
@@ -134,6 +144,20 @@ const pictures = {
     await page.type("#plates", "2x1500 fish");
     await page.click("#go");
     await page.shows("#answer", "RuntimeError: unreachable executed");
+    await page.picture(name);
+  },
+  async "wasm6-page"(page, name) {
+    await page.open(`${await page.serve(SIXTH)}/race.html`);
+    await race(page, name);
+  },
+  async "wasm6-slow-build"(page, name) {
+    await page.open(`${await page.serve(page.copy(SIXTH, [["race.sh", "-O3", "-O0"]], [RACE]))}/race.html`);
+    await race(page, name);
+  },
+  async "wasm6-missing"(page, name) {
+    await page.open(`${await page.serve(page.copy(SIXTH, [], [["rm", "race.wasm"]]))}/race.html`);
+    await page.shows("#problem", "We couldn't load the race. race.wasm: the server said 404");
+    await page.shows("#go", "Not working");
     await page.picture(name);
   },
 };

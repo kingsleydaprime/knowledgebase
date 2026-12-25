@@ -1,0 +1,26 @@
+{
+  "lesson": "languages/17-webassembly/06-in-a-page/index.md",
+  "run": [
+    [
+      "sh",
+      "race.sh"
+    ],
+    [
+      "node",
+      "measure.mjs"
+    ],
+    [
+      "node",
+      "--test"
+    ]
+  ],
+  "embedded": [
+    "race.c",
+    "race.sh",
+    "plain.mjs",
+    "race.mjs",
+    "measure.mjs",
+    "race.html",
+    "race.test.mjs"
+  ]
+}
