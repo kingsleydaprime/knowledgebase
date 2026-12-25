@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 537 155" width="537" height="155" role="img">
+<title>Spring and drag</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-7.0 -23.8)">
+<line x1="30.0" y1="50.0" x2="30.0" y2="150.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="30.0" y1="50.0" x2="21.0" y2="60.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="30.0" y1="64.0" x2="21.0" y2="74.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="30.0" y1="78.0" x2="21.0" y2="88.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="30.0" y1="92.0" x2="21.0" y2="102.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="30.0" y1="106.0" x2="21.0" y2="116.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="30.0" y1="120.0" x2="21.0" y2="130.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="30.0" y1="134.0" x2="21.0" y2="144.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="30.0" y1="100.0" x2="38.0" y2="100.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="38.0" y1="100.0" x2="42.8" y2="91.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="42.8" y1="91.0" x2="52.4" y2="109.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="52.4" y1="109.0" x2="62.1" y2="91.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="62.1" y1="91.0" x2="71.7" y2="109.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="71.7" y1="109.0" x2="81.3" y2="91.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="81.3" y1="91.0" x2="90.9" y2="109.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="90.9" y1="109.0" x2="100.6" y2="91.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="100.6" y1="91.0" x2="110.2" y2="109.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="110.2" y1="109.0" x2="119.8" y2="91.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="119.8" y1="91.0" x2="129.4" y2="109.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="129.4" y1="109.0" x2="139.1" y2="91.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="139.1" y1="91.0" x2="148.7" y2="109.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="148.7" y1="109.0" x2="158.3" y2="91.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="158.3" y1="91.0" x2="167.9" y2="109.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="167.9" y1="109.0" x2="177.6" y2="91.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="177.6" y1="91.0" x2="187.2" y2="109.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="187.2" y1="109.0" x2="192.0" y2="100.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="192.0" y1="100.0" x2="200.0" y2="100.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 200.0 72.0 L 270.0 72.0 L 270.0 128.0 L 200.0 128.0 Z" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="235.0" y="105.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">m</text>
+<line x1="270.0" y1="100.0" x2="350.0" y2="100.0" stroke="#1f2933" stroke-width="5"/>
+<rect x="330.0" y="60.0" width="200.0" height="80.0" fill="#fef3c7" stroke="#1f2933" stroke-width="2.4" fill-opacity="1"/>
+<line x1="380.0" y1="72.0" x2="380.0" y2="128.0" stroke="#1f2933" stroke-width="6"/>
+<line x1="350.0" y1="100.0" x2="380.0" y2="100.0" stroke="#1f2933" stroke-width="5"/>
+<text x="465.0" y="106.0" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">oil</text>
+<line x1="225.0" y1="58.0" x2="145.0" y2="58.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 155.1 53.7 L 145.0 58.0 L 155.1 62.3" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="136.0" y="63.0" font-size="14" fill="#dc2626" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">−kx</text>
+<line x1="400.0" y1="44.0" x2="330.0" y2="44.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 340.1 39.7 L 330.0 44.0 L 340.1 48.3" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<text x="414.0" y="49.0" font-size="14" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">−bv</text>
+<line x1="235.0" y1="156.0" x2="295.0" y2="156.0" stroke="#059669" stroke-width="2.8"/>
+<path d="M 284.9 160.3 L 295.0 156.0 L 284.9 151.7" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="304.0" y="161.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">v</text>
+</g>
+</svg>

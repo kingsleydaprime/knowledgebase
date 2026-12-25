@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 567 247" width="567" height="247" role="img">
+<title>Glasses for two</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-26.0 13.2)">
+<line x1="40.0" y1="60.0" x2="560.0" y2="60.0" stroke="#6b7280" stroke-width="1.4"/>
+<path d="M 507 20 L 533 20 Q 512.2 60 533 100 L 507 100 Q 527.8 60 507 20 Z" stroke="#2563eb" stroke-width="2" fill="#dbeafe"/>
+<circle cx="566.0" cy="60.0" r="13" fill="#ffffff" stroke="#1f2933"/>
+<circle cx="570.0" cy="60.0" r="5" fill="#1f2933" stroke="none"/>
+<text x="520.0" y="12.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">−2.0 D</text>
+<line x1="320.0" y1="60.0" x2="320.0" y2="26.0" stroke="#d97706" stroke-width="4" stroke-dasharray="6 4"/>
+<path d="M 314.0 36.0 L 326.0 36.0 L 320.0 26.0 Z" fill="#d97706" stroke="#d97706" stroke-width="2" fill-opacity="1"/>
+<text x="330.0" y="84.0" font-size="13" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">image at 50 cm: Ada can see it</text>
+<line x1="110.0" y1="40.0" x2="50.0" y2="40.0" stroke="#059669" stroke-width="2.8"/>
+<path d="M 60.1 35.7 L 50.0 40.0 L 60.1 44.3" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="120.0" y="45.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">far away</text>
+<line x1="40.0" y1="180.0" x2="560.0" y2="180.0" stroke="#6b7280" stroke-width="1.4"/>
+<path d="M 520 140 Q 546 180 520 220 Q 494 180 520 140 Z" stroke="#2563eb" stroke-width="2" fill="#dbeafe"/>
+<circle cx="566.0" cy="180.0" r="13" fill="#ffffff" stroke="#1f2933"/>
+<circle cx="570.0" cy="180.0" r="5" fill="#1f2933" stroke="none"/>
+<text x="520.0" y="132.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">+3.0 D</text>
+<line x1="120.0" y1="180.0" x2="120.0" y2="146.0" stroke="#d97706" stroke-width="4" stroke-dasharray="6 4"/>
+<path d="M 114.0 156.0 L 126.0 156.0 L 120.0 146.0 Z" fill="#d97706" stroke="#d97706" stroke-width="2" fill-opacity="1"/>
+<text x="130.0" y="204.0" font-size="13" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">image at 100 cm: Papa can see it</text>
+<line x1="420.0" y1="180.0" x2="420.0" y2="166.0" stroke="#059669" stroke-width="4"/>
+<line x1="420.0" y1="166.0" x2="425.2" y2="174.6" stroke="#059669" stroke-width="4"/>
+<line x1="420.0" y1="166.0" x2="414.8" y2="174.6" stroke="#059669" stroke-width="4"/>
+<text x="420.0" y="158.0" font-size="13" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">book at 25 cm</text>
+</g>
+</svg>

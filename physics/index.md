@@ -40,22 +40,22 @@ This subject covers the 100-level physics that the engineering subjects build on
 ### Part 5: oscillations
 
 - [[physics/13-simple-harmonic-motion|13 — Simple Harmonic Motion]]: springs and pendulums, and the energy in a vibrating system.
-- [[physics/14-damping-resonance-and-transients|14 — Damping, Resonance and Transients]]: how vibrations die away, and what happens when you push at the right frequency. *Coming soon.*
-- [[physics/15-coupled-oscillators-and-normal-modes|15 — Coupled Oscillators and Normal Modes]]: two vibrating things joined together, and their normal modes. *Coming soon.*
+- [[physics/14-damping-resonance-and-transients|14 — Damping, Resonance and Transients]]: how vibrations die away, and what happens when you push at the right frequency.
+- [[physics/15-coupled-oscillators-and-normal-modes|15 — Coupled Oscillators and Normal Modes]]: two vibrating things joined together, and their normal modes.
 
 ### Part 6: waves and sound
 
-- [[physics/16-waves|16 — Waves]]: transverse and longitudinal waves, wavelength, frequency and speed. *Coming soon.*
-- [[physics/17-superposition-interference-and-diffraction|17 — Superposition, Interference and Diffraction]]: waves adding up, interference, diffraction and polarisation. *Coming soon.*
-- [[physics/18-the-wave-equation|18 — The Wave Equation]]: the wave equation in one, two and three dimensions. *Coming soon.*
-- [[physics/19-phase-and-group-velocity-beats-and-the-doppler-effect|19 — Phase and Group Velocity, Beats and the Doppler Effect]]: phase and group velocity, echoes, beats and the Doppler effect. *Coming soon.*
-- [[physics/20-sound|20 — Sound]]: sound in gases, liquids and solids. *Coming soon.*
+- [[physics/16-waves|16 — Waves]]: transverse and longitudinal waves, wavelength, frequency and speed.
+- [[physics/17-superposition-interference-and-diffraction|17 — Superposition, Interference and Diffraction]]: waves adding up, interference, diffraction and polarisation.
+- [[physics/18-the-wave-equation|18 — The Wave Equation]]: the wave equation in one, two and three dimensions.
+- [[physics/19-phase-and-group-velocity-beats-and-the-doppler-effect|19 — Phase and Group Velocity, Beats and the Doppler Effect]]: phase and group velocity, echoes, beats and the Doppler effect.
+- [[physics/20-sound|20 — Sound]]: sound in gases, liquids and solids.
 
 ### Part 7: light
 
-- [[physics/21-light-reflection-and-refraction|21 — Light, Reflection and Refraction]]: the nature of light, and the laws of reflection and refraction. *Coming soon.*
-- [[physics/22-thin-lenses-and-optical-instruments|22 — Thin Lenses and Optical Instruments]]: the lens formula, and how microscopes and telescopes work. *Coming soon.*
-- [[physics/23-wave-optics|23 — Wave Optics]]: dispersion, Huygens' principle, and interference and diffraction of light. *Coming soon.*
+- [[physics/21-light-reflection-and-refraction|21 — Light, Reflection and Refraction]]: the nature of light, and the laws of reflection and refraction.
+- [[physics/22-thin-lenses-and-optical-instruments|22 — Thin Lenses and Optical Instruments]]: the lens formula, and how microscopes and telescopes work.
+- [[physics/23-wave-optics|23 — Wave Optics]]: dispersion, Huygens' principle, and interference and diffraction of light.
 
 ### Part 8: the lab
 
@@ -71,4 +71,4 @@ This subject covers the 100-level physics that the engineering subjects build on
 
 ## About this subject
 
-Planned on 2026-12-17 to cover topics from PHY 101, PHY 102, PHY 107 and LAG-PHY 104 that nothing in the vault taught yet. Written so far: lessons 01 to 13, the lab lessons 24 to 27, and 28 to 30. Lesson 00 and lessons 14 to 23 are still stubs.
+Planned on 2026-12-17 to cover topics from PHY 101, PHY 102, PHY 107 and LAG-PHY 104 that nothing in the vault taught yet. Written so far: every lesson except 00.

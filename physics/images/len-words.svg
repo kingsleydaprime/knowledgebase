@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 498 227" width="498" height="227" role="img">
+<title>The words of a lens</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-16.0 10.4)">
+<line x1="30.0" y1="90.0" x2="500.0" y2="90.0" stroke="#6b7280" stroke-width="1.6"/>
+<path d="M 260 20 Q 286 90 260 160 Q 234 90 260 20 Z" stroke="#2563eb" stroke-width="2" fill="#dbeafe"/>
+<circle cx="260.0" cy="90.0" r="5" fill="#dc2626" stroke="none"/>
+<text x="272.0" y="82.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<circle cx="120.0" cy="90.0" r="5" fill="#2563eb" stroke="none"/>
+<text x="120.0" y="76.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">F</text>
+<circle cx="400.0" cy="90.0" r="5" fill="#2563eb" stroke="none"/>
+<text x="400.0" y="76.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">F</text>
+<line x1="260.0" y1="178.0" x2="400.0" y2="178.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="260.0" y1="173.0" x2="260.0" y2="183.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="400.0" y1="173.0" x2="400.0" y2="183.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="330.0" y="199.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">f</text>
+<text x="500.0" y="112.0" font-size="13" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">principal axis</text>
+<text x="260.0" y="14.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">lens</text>
+</g>
+</svg>

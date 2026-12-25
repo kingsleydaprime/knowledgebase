@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 587 224" width="587" height="224" role="img">
+<title>A bigger angle</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-26.0 -30.0)">
+<line x1="40.0" y1="70.0" x2="480.0" y2="70.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="460.0" cy="70.0" r="14" fill="#ffffff" stroke="#1f2933"/>
+<circle cx="464.0" cy="70.0" r="6" fill="#1f2933" stroke="none"/>
+<line x1="140.0" y1="70.0" x2="140.0" y2="44.0" stroke="#059669" stroke-width="4"/>
+<line x1="140.0" y1="44.0" x2="145.2" y2="52.6" stroke="#059669" stroke-width="4"/>
+<line x1="140.0" y1="44.0" x2="134.8" y2="52.6" stroke="#059669" stroke-width="4"/>
+<line x1="140.0" y1="44.0" x2="450.0" y2="70.0" stroke="#dc2626" stroke-width="1.8"/>
+<line x1="140.0" y1="70.0" x2="450.0" y2="70.0" stroke="#dc2626" stroke-width="1.8"/>
+<text x="490.0" y="75.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">bare eye, 25 cm</text>
+<line x1="40.0" y1="200.0" x2="480.0" y2="200.0" stroke="#6b7280" stroke-width="1.2"/>
+<circle cx="460.0" cy="200.0" r="14" fill="#ffffff" stroke="#1f2933"/>
+<circle cx="464.0" cy="200.0" r="6" fill="#1f2933" stroke="none"/>
+<path d="M 420 160 Q 446 200 420 240 Q 394 200 420 160 Z" stroke="#2563eb" stroke-width="2" fill="#dbeafe"/>
+<line x1="366.0" y1="200.0" x2="366.0" y2="174.0" stroke="#059669" stroke-width="4"/>
+<line x1="366.0" y1="174.0" x2="371.2" y2="182.6" stroke="#059669" stroke-width="4"/>
+<line x1="366.0" y1="174.0" x2="360.8" y2="182.6" stroke="#059669" stroke-width="4"/>
+<line x1="120.0" y1="200.0" x2="120.0" y2="97.9" stroke="#d97706" stroke-width="4" stroke-dasharray="6 4"/>
+<path d="M 114.0 107.9 L 126.0 107.9 L 120.0 97.9 Z" fill="#d97706" stroke="#d97706" stroke-width="2" fill-opacity="1"/>
+<line x1="120.0" y1="97.9" x2="450.0" y2="200.0" stroke="#dc2626" stroke-width="1.8"/>
+<text x="490.0" y="205.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">with a lens</text>
+</g>
+</svg>

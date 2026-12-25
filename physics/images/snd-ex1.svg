@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 469 125" width="469" height="125" role="img">
+<title>Cold and hot</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-13.8 -28.2)">
+<text x="50.0" y="55.0" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0 °C</text>
+<line x1="90.0" y1="50.0" x2="387.9" y2="50.0" stroke="#2563eb" stroke-width="5"/>
+<path d="M 377.8 54.3 L 387.9 50.0 L 377.8 45.7" stroke="#2563eb" stroke-width="5" fill="none"/>
+<text x="396.9" y="55.0" font-size="14" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">331 m/s</text>
+<text x="50.0" y="135.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">27 °C</text>
+<line x1="90.0" y1="130.0" x2="402.3" y2="130.0" stroke="#dc2626" stroke-width="5"/>
+<path d="M 392.2 134.3 L 402.3 130.0 L 392.2 125.7" stroke="#dc2626" stroke-width="5" fill="none"/>
+<text x="411.3" y="135.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">347 m/s</text>
+</g>
+</svg>

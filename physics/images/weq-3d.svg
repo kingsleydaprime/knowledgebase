@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 564 249" width="564" height="249" role="img">
+<title>Flat and round waves</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-26.0 -5.0)">
+<path d="M 40.0 60.0 L 80.0 30.0 L 80.0 170.0 L 40.0 200.0 Z" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.6" fill-opacity="0.55"/>
+<path d="M 76.0 60.0 L 116.0 30.0 L 116.0 170.0 L 76.0 200.0 Z" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.6" fill-opacity="0.55"/>
+<path d="M 112.0 60.0 L 152.0 30.0 L 152.0 170.0 L 112.0 200.0 Z" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.6" fill-opacity="0.55"/>
+<path d="M 148.0 60.0 L 188.0 30.0 L 188.0 170.0 L 148.0 200.0 Z" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.6" fill-opacity="0.55"/>
+<path d="M 184.0 60.0 L 224.0 30.0 L 224.0 170.0 L 184.0 200.0 Z" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.6" fill-opacity="0.55"/>
+<path d="M 220.0 60.0 L 260.0 30.0 L 260.0 170.0 L 220.0 200.0 Z" fill="#bfdbfe" stroke="#2563eb" stroke-width="1.6" fill-opacity="0.55"/>
+<line x1="240.0" y1="215.0" x2="300.0" y2="215.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 289.9 219.3 L 300.0 215.0 L 289.9 210.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="140.0" y="236.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">flat waves</text>
+<circle cx="480.0" cy="115.0" r="24.0" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<circle cx="480.0" cy="115.0" r="48.0" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<circle cx="480.0" cy="115.0" r="72.0" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<circle cx="480.0" cy="115.0" r="96.0" fill="none" stroke="#2563eb" stroke-width="1.8"/>
+<circle cx="480.0" cy="115.0" r="8" fill="#fbbf24" stroke="#1f2933"/>
+<text x="480.0" y="236.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">round waves</text>
+</g>
+</svg>

@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 546 214" width="546" height="214" role="img">
+<title>Signs by thinking</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(8.0 2.2)">
+<rect x="50.2" y="22.3" width="9.8" height="15.4" fill="#475569" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<path d="M 60.0 22.3 L 72.6 11.8 L 72.6 48.2 L 60.0 37.7 Z" fill="#475569" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<circle cx="200.0" cy="30.0" r="15" fill="#8d5524" stroke="#1f2933"/>
+<path d="M 194 26 Q 200 19 206 26 Q 207 33 200 36" stroke="#ffffff" stroke-width="2" fill="none"/>
+<line x1="84.0" y1="30.0" x2="118.0" y2="30.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 107.9 34.3 L 118.0 30.0 L 107.9 25.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<text x="280.0" y="35.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">source comes: higher, below v − v<tspan dy="0.3em" font-size="75%">s</tspan></text>
+<rect x="50.2" y="72.3" width="9.8" height="15.4" fill="#475569" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<path d="M 60.0 72.3 L 72.6 61.8 L 72.6 98.2 L 60.0 87.7 Z" fill="#475569" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<circle cx="200.0" cy="80.0" r="15" fill="#8d5524" stroke="#1f2933"/>
+<path d="M 194 76 Q 200 69 206 76 Q 207 83 200 86" stroke="#ffffff" stroke-width="2" fill="none"/>
+<line x1="40.0" y1="80.0" x2="6.0" y2="80.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 16.1 75.7 L 6.0 80.0 L 16.1 84.3" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<text x="280.0" y="85.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">source goes: lower, below v + v<tspan dy="0.3em" font-size="75%">s</tspan></text>
+<rect x="50.2" y="122.3" width="9.8" height="15.4" fill="#475569" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<path d="M 60.0 122.3 L 72.6 111.8 L 72.6 148.2 L 60.0 137.7 Z" fill="#475569" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<circle cx="200.0" cy="130.0" r="15" fill="#8d5524" stroke="#1f2933"/>
+<path d="M 194 126 Q 200 119 206 126 Q 207 133 200 136" stroke="#ffffff" stroke-width="2" fill="none"/>
+<line x1="178.0" y1="130.0" x2="144.0" y2="130.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 154.1 125.7 L 144.0 130.0 L 154.1 134.3" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<text x="280.0" y="135.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">you come: higher, on top v + v<tspan dy="0.3em" font-size="75%">o</tspan></text>
+<rect x="50.2" y="172.3" width="9.8" height="15.4" fill="#475569" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<path d="M 60.0 172.3 L 72.6 161.8 L 72.6 198.2 L 60.0 187.7 Z" fill="#475569" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<circle cx="200.0" cy="180.0" r="15" fill="#8d5524" stroke="#1f2933"/>
+<path d="M 194 176 Q 200 169 206 176 Q 207 183 200 186" stroke="#ffffff" stroke-width="2" fill="none"/>
+<line x1="222.0" y1="180.0" x2="256.0" y2="180.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 245.9 184.3 L 256.0 180.0 L 245.9 175.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<text x="280.0" y="185.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">you go: lower, on top v − v<tspan dy="0.3em" font-size="75%">o</tspan></text>
+</g>
+</svg>

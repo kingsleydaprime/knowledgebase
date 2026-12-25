@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 409 226" width="409" height="226" role="img">
+<title>A bell without air</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-56.0 -6.0)">
+<path d="M 90 200 L 90 90 Q 90 20 170 20 Q 250 20 250 90 L 250 200 Z" stroke="#1f2933" stroke-width="2.4" fill="#f8fafc"/>
+<rect x="70.0" y="200.0" width="200.0" height="18.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="170.0" y1="22.0" x2="170.0" y2="80.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 140 130 Q 146 80 170 80 Q 194 80 200 130 Z" stroke="#1f2933" stroke-width="2" fill="#fbbf24"/>
+<circle cx="170.0" cy="138.0" r="7" fill="#92400e" stroke="#1f2933"/>
+<text x="170.0" y="180.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">no air</text>
+<line x1="262.0" y1="80.0" x2="352.0" y2="80.0" stroke="#059669" stroke-width="2.8"/>
+<path d="M 341.9 84.3 L 352.0 80.0 L 341.9 75.7" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="361.0" y="85.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">light gets out</text>
+<line x1="262.0" y1="140.0" x2="300.0" y2="140.0" stroke="#dc2626" stroke-width="3"/>
+<text x="312.0" y="145.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">sound does not</text>
+</g>
+</svg>

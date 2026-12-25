@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 408 268" width="408" height="268" role="img">
+<title>Refraction</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-26.0 -6.0)">
+<rect x="40.0" y="140.0" width="380.0" height="120.0" fill="#dbeafe" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="40.0" y1="140.0" x2="420.0" y2="140.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="230.0" y1="20.0" x2="230.0" y2="260.0" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="6 5"/>
+<line x1="131.0" y1="41.0" x2="230.0" y2="140.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="176.3" y1="86.3" x2="182.6" y2="92.6" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="182.6" y1="92.6" x2="172.9" y2="90.2" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="182.6" y1="92.6" x2="180.2" y2="82.9" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="230.0" y1="140.0" x2="291.3" y2="254.6" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="257.8" y1="192.0" x2="262.1" y2="200.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="262.1" y1="200.0" x2="253.5" y2="194.8" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="262.1" y1="200.0" x2="262.6" y2="190.0" stroke="#dc2626" stroke-width="2.4"/>
+<path d="M 230.0 90.0 L 229.0 90.0 L 228.0 90.0 L 227.1 90.1 L 226.1 90.2 L 225.1 90.2 L 224.1 90.3 L 223.1 90.5 L 222.2 90.6 L 221.2 90.8 L 220.2 91.0 L 219.3 91.2 L 218.3 91.4 L 217.4 91.6 L 216.4 91.9 L 215.5 92.2 L 214.5 92.4 L 213.6 92.8 L 212.7 93.1 L 211.8 93.4 L 210.9 93.8 L 210.0 94.2 L 209.1 94.6 L 208.2 95.0 L 207.3 95.4 L 206.4 95.9 L 205.6 96.4 L 204.7 96.9 L 203.9 97.4 L 203.0 97.9 L 202.2 98.4 L 201.4 99.0 L 200.6 99.5 L 199.8 100.1 L 199.0 100.7 L 198.3 101.3 L 197.5 102.0 L 196.8 102.6 L 196.1 103.3 L 195.3 104.0 L 194.6 104.6" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<path d="M 230.0 190.0 L 230.6 190.0 L 231.2 190.0 L 231.8 190.0 L 232.5 189.9 L 233.1 189.9 L 233.7 189.9 L 234.3 189.8 L 234.9 189.8 L 235.5 189.7 L 236.1 189.6 L 236.7 189.5 L 237.3 189.5 L 237.9 189.4 L 238.5 189.3 L 239.2 189.2 L 239.8 189.0 L 240.4 188.9 L 241.0 188.8 L 241.6 188.6 L 242.1 188.5 L 242.7 188.3 L 243.3 188.2 L 243.9 188.0 L 244.5 187.8 L 245.1 187.7 L 245.7 187.5 L 246.3 187.3 L 246.8 187.1 L 247.4 186.9 L 248.0 186.6 L 248.6 186.4 L 249.1 186.2 L 249.7 186.0 L 250.3 185.7 L 250.8 185.5 L 251.4 185.2 L 251.9 184.9 L 252.5 184.7 L 253.0 184.4 L 253.6 184.1" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<text x="202.4" y="73.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">θ₁</text>
+<text x="222.0" y="206.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">θ₂</text>
+<text x="400.0" y="126.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">n₁</text>
+<text x="400.0" y="250.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">n₂</text>
+</g>
+</svg>

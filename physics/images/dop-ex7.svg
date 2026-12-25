@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 548 179" width="548" height="179" role="img">
+<title>A radar</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-16.0 -22.8)">
+<rect x="30.0" y="80.0" width="34.0" height="46.0" fill="#475569" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="47.0" y1="126.0" x2="47.0" y2="170.0" stroke="#1f2933" stroke-width="3"/>
+<path d="M 460.0 136.0 L 474.0 116.0 L 514.0 116.0 L 530.0 136.0 Z" fill="#bfdbfe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="450.0" y="134.0" width="100.0" height="18.0" fill="#ef4444" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<circle cx="472.0" cy="154.0" r="9.0" fill="#1f2937" stroke="#1f2933"/>
+<circle cx="528.0" cy="154.0" r="9.0" fill="#1f2937" stroke="#1f2933"/>
+<line x1="444.0" y1="120.0" x2="394.0" y2="120.0" stroke="#6b7280" stroke-width="2.8"/>
+<path d="M 404.1 115.7 L 394.0 120.0 L 404.1 124.3" stroke="#6b7280" stroke-width="2.8" fill="none"/>
+<line x1="76.0" y1="84.0" x2="416.0" y2="84.0" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 405.9 88.3 L 416.0 84.0 L 405.9 79.7" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<line x1="440.0" y1="60.0" x2="80.0" y2="60.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 90.1 55.7 L 80.0 60.0 L 90.1 64.3" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="246.0" y="106.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1.0 × 10¹⁰ Hz</text>
+<text x="250.0" y="48.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2000 Hz more</text>
+<text x="500.0" y="184.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">30 m/s</text>
+</g>
+</svg>

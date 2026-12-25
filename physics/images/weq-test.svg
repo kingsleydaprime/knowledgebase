@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 114" width="700" height="114" role="img">
+<title>Three steps</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="15.0" y="20.0" width="206.0" height="74.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="118.0" y="51.4" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1. twice with x</text>
+<text x="118.0" y="73.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">hold t still</text>
+<line x1="224.0" y1="57.0" x2="244.0" y2="57.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="244.0" y1="57.0" x2="235.4" y2="62.2" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="244.0" y1="57.0" x2="235.4" y2="51.8" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="247.0" y="20.0" width="206.0" height="74.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="350.0" y="51.4" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2. twice with t</text>
+<text x="350.0" y="73.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">hold x still</text>
+<line x1="456.0" y1="57.0" x2="476.0" y2="57.0" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="476.0" y1="57.0" x2="467.4" y2="62.2" stroke="#1f2933" stroke-width="2.2"/>
+<line x1="476.0" y1="57.0" x2="467.4" y2="51.8" stroke="#1f2933" stroke-width="2.2"/>
+<rect x="479.0" y="20.0" width="206.0" height="74.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="582.0" y="51.4" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3. divide</text>
+<text x="582.0" y="73.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">t one ÷ x one = v²</text>
+</svg>

@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 658 320" width="658" height="320" role="img">
+<title>Total internal reflection</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-1.0 -6.0)">
+<rect x="15.0" y="90.0" width="190.0" height="90.0" fill="#dbeafe" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="15.0" y1="90.0" x2="205.0" y2="90.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="110.0" y1="20.0" x2="110.0" y2="170.0" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="6 5"/>
+<line x1="73.7" y1="167.9" x2="110.0" y2="90.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="89.3" y1="134.4" x2="93.1" y2="126.3" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="93.1" y1="126.3" x2="94.1" y2="136.2" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="93.1" y1="126.3" x2="84.8" y2="131.8" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="110.0" y1="90.0" x2="160.7" y2="28.1" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="131.6" y1="63.7" x2="137.3" y2="56.7" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="137.3" y1="56.7" x2="135.8" y2="66.6" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="137.3" y1="56.7" x2="127.8" y2="60.1" stroke="#dc2626" stroke-width="2.4"/>
+<text x="110.0" y="204.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">gets out</text>
+<rect x="235.0" y="90.0" width="190.0" height="90.0" fill="#dbeafe" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="235.0" y1="90.0" x2="425.0" y2="90.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="330.0" y1="20.0" x2="330.0" y2="170.0" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="6 5"/>
+<line x1="272.7" y1="154.1" x2="330.0" y2="90.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="297.3" y1="126.5" x2="303.3" y2="119.8" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="303.3" y1="119.8" x2="301.5" y2="129.6" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="303.3" y1="119.8" x2="293.8" y2="122.8" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="330.0" y1="90.0" x2="410.0" y2="89.7" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="364.0" y1="89.9" x2="373.0" y2="89.8" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="373.0" y1="89.8" x2="364.4" y2="95.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="373.0" y1="89.8" x2="364.4" y2="84.7" stroke="#dc2626" stroke-width="2.4"/>
+<text x="330.0" y="204.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">lies flat</text>
+<rect x="455.0" y="90.0" width="190.0" height="90.0" fill="#dbeafe" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="455.0" y1="90.0" x2="645.0" y2="90.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="550.0" y1="20.0" x2="550.0" y2="170.0" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="6 5"/>
+<line x1="479.6" y1="139.3" x2="550.0" y2="90.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="509.9" y1="118.1" x2="517.2" y2="112.9" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="517.2" y1="112.9" x2="513.2" y2="122.1" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="517.2" y1="112.9" x2="507.3" y2="113.6" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="550.0" y1="90.0" x2="620.4" y2="139.3" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="580.3" y1="111.2" x2="587.7" y2="116.4" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="587.7" y1="116.4" x2="577.7" y2="115.7" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="587.7" y1="116.4" x2="583.6" y2="107.2" stroke="#dc2626" stroke-width="2.4"/>
+<text x="550.0" y="204.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">all reflected</text>
+<rect x="60.0" y="250.0" width="540.0" height="34.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2.4" fill-opacity="1"/>
+<line x1="20.0" y1="252.0" x2="60.0" y2="262.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="60.0" y1="262.0" x2="130.0" y2="284.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="130.0" y1="284.0" x2="240.0" y2="250.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="240.0" y1="250.0" x2="350.0" y2="284.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="350.0" y1="284.0" x2="460.0" y2="250.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="460.0" y1="250.0" x2="560.0" y2="284.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="560.0" y1="284.0" x2="636.0" y2="258.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="636.0" y1="258.0" x2="629.6" y2="265.7" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="636.0" y1="258.0" x2="626.2" y2="255.9" stroke="#dc2626" stroke-width="2.4"/>
+<text x="330.0" y="308.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">a glass fibre</text>
+</g>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 518 188" width="518" height="188" role="img">
+<title>Two critical angles</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-16.0 -6.0)">
+<rect x="30.0" y="50.0" width="220.0" height="100.0" fill="#dbeafe" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="30.0" y1="50.0" x2="250.0" y2="50.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="140.0" y1="20.0" x2="140.0" y2="145.0" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="6 5"/>
+<line x1="77.3" y1="120.1" x2="140.0" y2="50.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="104.7" y1="89.5" x2="110.7" y2="82.8" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="110.7" y1="82.8" x2="108.8" y2="92.6" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="110.7" y1="82.8" x2="101.1" y2="85.8" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="140.0" y1="50.0" x2="240.0" y2="50.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="184.0" y1="50.0" x2="193.0" y2="50.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="193.0" y1="50.0" x2="184.4" y2="55.2" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="193.0" y1="50.0" x2="184.4" y2="44.8" stroke="#dc2626" stroke-width="2.4"/>
+<path d="M 109.3 84.3 L 110.0 84.8 L 110.6 85.4 L 111.3 85.9 L 111.9 86.4 L 112.6 86.9 L 113.3 87.4 L 114.0 87.9 L 114.7 88.4 L 115.4 88.8 L 116.1 89.3 L 116.8 89.7 L 117.5 90.1 L 118.3 90.5 L 119.0 90.9 L 119.7 91.3 L 120.5 91.7 L 121.3 92.0 L 122.0 92.3 L 122.8 92.7 L 123.6 93.0 L 124.4 93.3 L 125.2 93.5 L 126.0 93.8 L 126.8 94.1 L 127.6 94.3 L 128.4 94.5 L 129.2 94.7 L 130.0 94.9 L 130.8 95.1 L 131.7 95.2 L 132.5 95.4 L 133.3 95.5 L 134.1 95.6 L 135.0 95.7 L 135.8 95.8 L 136.6 95.9 L 137.5 95.9 L 138.3 96.0 L 139.2 96.0 L 140.0 96.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<text x="140.0" y="176.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">glass: 41.8°</text>
+<rect x="300.0" y="50.0" width="220.0" height="100.0" fill="#dbeafe" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="300.0" y1="50.0" x2="520.0" y2="50.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="410.0" y1="20.0" x2="410.0" y2="145.0" stroke="#6b7280" stroke-width="1.4" stroke-dasharray="6 5"/>
+<line x1="371.2" y1="135.6" x2="410.0" y2="50.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="388.1" y1="98.3" x2="391.8" y2="90.1" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="391.8" y1="90.1" x2="393.0" y2="100.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="391.8" y1="90.1" x2="383.6" y2="95.7" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="410.0" y1="50.0" x2="510.0" y2="50.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="454.0" y1="50.0" x2="463.0" y2="50.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="463.0" y1="50.0" x2="454.4" y2="55.2" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="463.0" y1="50.0" x2="454.4" y2="44.8" stroke="#dc2626" stroke-width="2.4"/>
+<path d="M 391.0 91.9 L 391.4 92.1 L 391.9 92.3 L 392.3 92.5 L 392.8 92.7 L 393.3 92.8 L 393.7 93.0 L 394.2 93.2 L 394.6 93.4 L 395.1 93.5 L 395.6 93.7 L 396.0 93.8 L 396.5 94.0 L 397.0 94.1 L 397.4 94.2 L 397.9 94.4 L 398.4 94.5 L 398.8 94.6 L 399.3 94.7 L 399.8 94.9 L 400.3 95.0 L 400.8 95.1 L 401.2 95.2 L 401.7 95.2 L 402.2 95.3 L 402.7 95.4 L 403.2 95.5 L 403.7 95.6 L 404.1 95.6 L 404.6 95.7 L 405.1 95.7 L 405.6 95.8 L 406.1 95.8 L 406.6 95.9 L 407.1 95.9 L 407.6 95.9 L 408.0 96.0 L 408.5 96.0 L 409.0 96.0 L 409.5 96.0 L 410.0 96.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<text x="410.0" y="176.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">diamond: 24.4°</text>
+</g>
+</svg>

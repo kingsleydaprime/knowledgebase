@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 550 121" width="550" height="121" role="img">
+<title>Eleven fringes</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-26.0 -6.0)">
+<rect x="40.0" y="20.0" width="22.0" height="50.0" fill="#eab308" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
+<text x="51.0" y="50.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<rect x="90.0" y="20.0" width="22.0" height="50.0" fill="#eab308" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
+<text x="101.0" y="50.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<rect x="140.0" y="20.0" width="22.0" height="50.0" fill="#eab308" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
+<text x="151.0" y="50.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<rect x="190.0" y="20.0" width="22.0" height="50.0" fill="#eab308" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
+<text x="201.0" y="50.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<rect x="240.0" y="20.0" width="22.0" height="50.0" fill="#eab308" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
+<text x="251.0" y="50.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5</text>
+<rect x="290.0" y="20.0" width="22.0" height="50.0" fill="#eab308" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
+<text x="301.0" y="50.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">6</text>
+<rect x="340.0" y="20.0" width="22.0" height="50.0" fill="#eab308" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
+<text x="351.0" y="50.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">7</text>
+<rect x="390.0" y="20.0" width="22.0" height="50.0" fill="#eab308" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
+<text x="401.0" y="50.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">8</text>
+<rect x="440.0" y="20.0" width="22.0" height="50.0" fill="#eab308" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
+<text x="451.0" y="50.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">9</text>
+<rect x="490.0" y="20.0" width="22.0" height="50.0" fill="#eab308" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
+<text x="501.0" y="50.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">10</text>
+<rect x="540.0" y="20.0" width="22.0" height="50.0" fill="#eab308" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
+<text x="551.0" y="50.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">11</text>
+<line x1="51.0" y1="88.0" x2="551.0" y2="88.0" stroke="#dc2626" stroke-width="1.5"/>
+<line x1="51.0" y1="83.0" x2="51.0" y2="93.0" stroke="#dc2626" stroke-width="1.5"/>
+<line x1="551.0" y1="83.0" x2="551.0" y2="93.0" stroke="#dc2626" stroke-width="1.5"/>
+<text x="301.0" y="109.0" font-size="13.5" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">10 gaps: 22.1 mm</text>
+</g>
+</svg>
