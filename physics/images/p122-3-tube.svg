@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 360 314" width="360" height="314" role="img">
+<title>The resonance tube</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-53.0 -0.0)">
+<rect x="68.0" y="126.0" width="44.0" height="174.0" fill="#bae6fd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="68.0" y1="60.0" x2="68.0" y2="300.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="112.0" y1="60.0" x2="112.0" y2="300.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="67.0" y1="300.0" x2="113.0" y2="300.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="83.0" y1="14.0" x2="83.0" y2="40.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="97.0" y1="14.0" x2="97.0" y2="40.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="82.0" y1="40.0" x2="98.0" y2="40.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="90.0" y1="40.0" x2="90.0" y2="52.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="128.0" y1="60.0" x2="128.0" y2="126.0" stroke="#dc2626" stroke-width="1.5"/>
+<line x1="133.0" y1="60.0" x2="123.0" y2="60.0" stroke="#dc2626" stroke-width="1.5"/>
+<line x1="133.0" y1="126.0" x2="123.0" y2="126.0" stroke="#dc2626" stroke-width="1.5"/>
+<text x="136.0" y="98.0" font-size="13.5" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">0.165 m</text>
+<text x="108.0" y="30.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">500 Hz</text>
+<rect x="278.0" y="262.0" width="44.0" height="38.0" fill="#bae6fd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="278.0" y1="60.0" x2="278.0" y2="300.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="322.0" y1="60.0" x2="322.0" y2="300.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="277.0" y1="300.0" x2="323.0" y2="300.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="293.0" y1="14.0" x2="293.0" y2="40.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="307.0" y1="14.0" x2="307.0" y2="40.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="292.0" y1="40.0" x2="308.0" y2="40.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="300.0" y1="40.0" x2="300.0" y2="52.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="338.0" y1="60.0" x2="338.0" y2="262.0" stroke="#dc2626" stroke-width="1.5"/>
+<line x1="343.0" y1="60.0" x2="333.0" y2="60.0" stroke="#dc2626" stroke-width="1.5"/>
+<line x1="343.0" y1="262.0" x2="333.0" y2="262.0" stroke="#dc2626" stroke-width="1.5"/>
+<text x="346.0" y="166.0" font-size="13.5" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">0.505 m</text>
+<text x="318.0" y="30.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">500 Hz</text>
+</g>
+</svg>
