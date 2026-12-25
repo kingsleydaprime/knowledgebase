@@ -79,6 +79,20 @@ Read the topics in order. Under each topic is every part you read, in the order 
 11. **[[mathematics/06-calculus/02-calculus-1/08-applications/01-related-rates|Maximum and minimum problems]]**
    - [[mathematics/06-calculus/02-calculus-1/08-applications/01-related-rates#5. Practice — problems|5. Practice — problems]]
 12. **[[mathematics/06-calculus/02-calculus-1/09-mean-value-theorems/01-mean-value-theorems|The mean value theorems]]**
+   - [[mathematics/06-calculus/02-calculus-1/09-mean-value-theorems/01-mean-value-theorems#What Rolle's theorem is|What Rolle's theorem is]]
+   - [[mathematics/06-calculus/02-calculus-1/09-mean-value-theorems/01-mean-value-theorems#The hard words, one by one|The hard words, one by one]]
+   - [[mathematics/06-calculus/02-calculus-1/09-mean-value-theorems/01-mean-value-theorems#Why it must be true|Why it must be true]]
+   - [[mathematics/06-calculus/02-calculus-1/09-mean-value-theorems/01-mean-value-theorems#The conditions matter|The conditions matter]]
+   - [[mathematics/06-calculus/02-calculus-1/09-mean-value-theorems/01-mean-value-theorems#Worked example 1: find the c in Rolle's theorem|Worked example 1: find the c in Rolle's theorem]]
+   - [[mathematics/06-calculus/02-calculus-1/09-mean-value-theorems/01-mean-value-theorems#What the mean value theorem is|What the mean value theorem is]]
+   - [[mathematics/06-calculus/02-calculus-1/09-mean-value-theorems/01-mean-value-theorems#The tangent and the chord|The tangent and the chord]]
+   - [[mathematics/06-calculus/02-calculus-1/09-mean-value-theorems/01-mean-value-theorems#Why it is true: tilt the picture|Why it is true: tilt the picture]]
+   - [[mathematics/06-calculus/02-calculus-1/09-mean-value-theorems/01-mean-value-theorems#Worked example 2: a cubic|Worked examples]] (3)
+   - [[mathematics/06-calculus/02-calculus-1/09-mean-value-theorems/01-mean-value-theorems#What the slope tells you|What the slope tells you]]
+   - [[mathematics/06-calculus/02-calculus-1/09-mean-value-theorems/01-mean-value-theorems#Worked example 5: exactly one solution|Worked examples]] (2)
+   - [[mathematics/06-calculus/02-calculus-1/09-mean-value-theorems/01-mean-value-theorems#Two functions at once: Cauchy's version|Two functions at once: Cauchy's version]]
+   - [[mathematics/06-calculus/02-calculus-1/09-mean-value-theorems/01-mean-value-theorems#Worked example 7: Cauchy's c|Worked example 7: Cauchy's c]]
+   - [[mathematics/06-calculus/02-calculus-1/09-mean-value-theorems/01-mean-value-theorems#The theorems on one page|The theorems on one page]]
 13. **[[mathematics/06-calculus/02-calculus-1/10-curve-sketching/01-curve-sketching|Curve sketching]]**
    - [[mathematics/06-calculus/02-calculus-1/10-curve-sketching/01-curve-sketching#What curve sketching is|What curve sketching is]]
    - [[mathematics/06-calculus/02-calculus-1/10-curve-sketching/01-curve-sketching#What the first derivative tells you|What the first derivative tells you]]
@@ -90,14 +104,43 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/06-calculus/02-calculus-1/10-curve-sketching/01-curve-sketching#The steps|The steps]]
    - [[mathematics/06-calculus/02-calculus-1/10-curve-sketching/01-curve-sketching#Worked example 1: a parabola|Worked examples]] (7)
 14. **[[mathematics/06-calculus/02-calculus-1/11-lhopitals-rule/01-lhopitals-rule|L'Hôpital's rule]]**
+   - [[mathematics/06-calculus/02-calculus-1/11-lhopitals-rule/01-lhopitals-rule#What the rule is|What the rule is]]
+   - [[mathematics/06-calculus/02-calculus-1/11-lhopitals-rule/01-lhopitals-rule#Why it works|Why it works]]
+   - [[mathematics/06-calculus/02-calculus-1/11-lhopitals-rule/01-lhopitals-rule#Worked example 1: the race we started with|Worked examples]] (5)
+   - [[mathematics/06-calculus/02-calculus-1/11-lhopitals-rule/01-lhopitals-rule#The forms in disguise|The forms in disguise]]
+   - [[mathematics/06-calculus/02-calculus-1/11-lhopitals-rule/01-lhopitals-rule#Worked example 6: zero times infinity|Worked examples]] (3)
+   - [[mathematics/06-calculus/02-calculus-1/11-lhopitals-rule/01-lhopitals-rule#When you must not use it|When you must not use it]]
+   - [[mathematics/06-calculus/02-calculus-1/11-lhopitals-rule/01-lhopitals-rule#The rule on one page|The rule on one page]]
 15. **[[mathematics/06-calculus/07-vector-calculus/01-vector-functions|Differentiating vector functions]]**
-16. **[[mathematics/06-calculus/08-real-analysis/07-taylor-and-maclaurin-series|Maclaurin and Taylor series]]**
+16. **[[mathematics/06-calculus/08-real-analysis/07-taylor-and-maclaurin-series-1|Maclaurin and Taylor series]]**
+   - [[mathematics/06-calculus/08-real-analysis/07-taylor-and-maclaurin-series-1#What a Maclaurin series is|What a Maclaurin series is]]
+   - [[mathematics/06-calculus/08-real-analysis/07-taylor-and-maclaurin-series-1#Watch the copy get better|Watch the copy get better]]
+   - [[mathematics/06-calculus/08-real-analysis/07-taylor-and-maclaurin-series-1#Where the factorials come from|Where the factorials come from]]
+   - [[mathematics/06-calculus/08-real-analysis/07-taylor-and-maclaurin-series-1#Worked example 1: the easiest one|Worked examples]] (4)
+   - [[mathematics/06-calculus/08-real-analysis/07-taylor-and-maclaurin-series-1#The four to know by heart|The four to know by heart]]
+   - [[mathematics/06-calculus/08-real-analysis/07-taylor-and-maclaurin-series-1#Worked example 5: put something in for x|Worked examples]] (4)
+   - [[mathematics/06-calculus/08-real-analysis/08-taylor-and-maclaurin-series-2#What a Taylor series is|What a Taylor series is]]
+   - [[mathematics/06-calculus/08-real-analysis/08-taylor-and-maclaurin-series-2#Written with a step|Written with a step]]
+   - [[mathematics/06-calculus/08-real-analysis/08-taylor-and-maclaurin-series-2#How to find one|How to find one]]
+   - [[mathematics/06-calculus/08-real-analysis/08-taylor-and-maclaurin-series-2#Worked example 1: ln x, at last|Worked examples]] (4)
+   - [[mathematics/06-calculus/08-real-analysis/08-taylor-and-maclaurin-series-2#How far off can you be?|How far off can you be?]]
+   - [[mathematics/06-calculus/08-real-analysis/08-taylor-and-maclaurin-series-2#Worked example 5: a bound for the error|Worked examples]] (3)
+   - [[mathematics/06-calculus/08-real-analysis/08-taylor-and-maclaurin-series-2#Taylor on one page|Taylor on one page]]
 17. **[[statics/02-equilibrium-of-coplanar-forces|Conditions for equilibrium of coplanar forces]]**
 18. **[[statics/03-lamis-theorem-and-the-polygon-of-forces|Lami's theorem]]**
 19. **[[statics/03-lamis-theorem-and-the-polygon-of-forces|The polygon of forces]]**
 20. **[[statics/05-distributed-forces|Distributed forces]]**
 21. **[[statics/06-centroids-and-centres-of-gravity|Centroids and centres of gravity]]**
-22. **[[rigid-body-dynamics/01-kinematics-of-a-particle|Rectilinear motion]]**
+22. **[[rigid-body-dynamics/01-kinematics-of-a-particle/01-kinematics-of-a-particle-1|Rectilinear motion]]**
+   - [[rigid-body-dynamics/01-kinematics-of-a-particle/01-kinematics-of-a-particle-1#What kinematics is|What kinematics is]]
+   - [[rigid-body-dynamics/01-kinematics-of-a-particle/01-kinematics-of-a-particle-1#Distance is not displacement|Distance is not displacement]]
+   - [[rigid-body-dynamics/01-kinematics-of-a-particle/01-kinematics-of-a-particle-1#Velocity and acceleration|Velocity and acceleration]]
+   - [[rigid-body-dynamics/01-kinematics-of-a-particle/01-kinematics-of-a-particle-1#Worked example 1: from position down|Worked examples]] (3)
+   - [[rigid-body-dynamics/01-kinematics-of-a-particle/01-kinematics-of-a-particle-1#When the acceleration is constant|When the acceleration is constant]]
+   - [[rigid-body-dynamics/01-kinematics-of-a-particle/01-kinematics-of-a-particle-1#Which of the three?|Which of the three?]]
+   - [[rigid-body-dynamics/01-kinematics-of-a-particle/01-kinematics-of-a-particle-1#Worked example 4: braking|Worked examples]] (3)
+   - [[rigid-body-dynamics/01-kinematics-of-a-particle/01-kinematics-of-a-particle-1#When the acceleration is not a function of time|When the acceleration is not a function of time]]
+   - [[rigid-body-dynamics/01-kinematics-of-a-particle/01-kinematics-of-a-particle-1#Worked example 7: acceleration from the speed|Worked examples]] (2)
 
 ## About this page
 

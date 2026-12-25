@@ -364,13 +364,13 @@ You are done when you can, with the lesson closed:
 - [ ] Find the first four terms of $\frac{1}{1 - x - x^2}$.
 - [ ] Get the series for $\ln(1 + x)$ from the one for $\frac{1}{1 + x}$.
 
-Every series here came from $\dfrac{1}{1 - x}$. But what about $\sin x$ or $e^x$? You can't get those by substituting. There is a recipe that works for almost any smooth function, and all it needs is its derivatives at one point. **Next:** [[mathematics/06-calculus/08-real-analysis/07-taylor-and-maclaurin-series|Taylor and Maclaurin Series]].
+Every series here came from $\dfrac{1}{1 - x}$. But what about $\sin x$ or $e^x$? You can't get those by substituting. There is a recipe that works for almost any smooth function, and all it needs is its derivatives at one point. **Next:** [[mathematics/06-calculus/08-real-analysis/07-taylor-and-maclaurin-series-1|Taylor and Maclaurin Series 1]].
 
 ## Related
 <!-- bite: 350b0618-a2a7-4d1d-a4ea-8bbba0b4c299 -->
 
 - [[mathematics/06-calculus/08-real-analysis/05-power-series-1|Power Series 1]]: the first part
-- [[mathematics/06-calculus/08-real-analysis/07-taylor-and-maclaurin-series|Taylor and Maclaurin Series]]: power series for many more functions
+- [[mathematics/06-calculus/08-real-analysis/07-taylor-and-maclaurin-series-1|Taylor and Maclaurin Series 1]]: power series for many more functions
 
 ## About this lesson
 <!-- bite: 0d4630a3-c41a-4b35-81e6-cb44726ee53b -->

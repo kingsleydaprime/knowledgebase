@@ -30,7 +30,25 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/04-linear-algebra/02-vectors/01-vectors-1#Adding vectors and scaling them|Adding vectors and scaling them]]
    - [[mathematics/04-linear-algebra/02-vectors/01-vectors-1#What vectors hold|What vectors hold]]
 3. **[[mathematics/06-calculus/07-vector-calculus/01-vector-functions|Differentiating vectors: displacement, velocity and acceleration]]**
-4. **[[rigid-body-dynamics/01-kinematics-of-a-particle|Kinematics and relative motion]]**
+4. **[[rigid-body-dynamics/01-kinematics-of-a-particle/01-kinematics-of-a-particle-1|Kinematics and relative motion]]**
+   - [[rigid-body-dynamics/01-kinematics-of-a-particle/01-kinematics-of-a-particle-1#What kinematics is|What kinematics is]]
+   - [[rigid-body-dynamics/01-kinematics-of-a-particle/01-kinematics-of-a-particle-1#Distance is not displacement|Distance is not displacement]]
+   - [[rigid-body-dynamics/01-kinematics-of-a-particle/01-kinematics-of-a-particle-1#Velocity and acceleration|Velocity and acceleration]]
+   - [[rigid-body-dynamics/01-kinematics-of-a-particle/01-kinematics-of-a-particle-1#Worked example 1: from position down|Worked examples]] (3)
+   - [[rigid-body-dynamics/01-kinematics-of-a-particle/01-kinematics-of-a-particle-1#When the acceleration is constant|When the acceleration is constant]]
+   - [[rigid-body-dynamics/01-kinematics-of-a-particle/01-kinematics-of-a-particle-1#Which of the three?|Which of the three?]]
+   - [[rigid-body-dynamics/01-kinematics-of-a-particle/01-kinematics-of-a-particle-1#Worked example 4: braking|Worked examples]] (3)
+   - [[rigid-body-dynamics/01-kinematics-of-a-particle/01-kinematics-of-a-particle-1#When the acceleration is not a function of time|When the acceleration is not a function of time]]
+   - [[rigid-body-dynamics/01-kinematics-of-a-particle/01-kinematics-of-a-particle-1#Worked example 7: acceleration from the speed|Worked examples]] (2)
+   - [[rigid-body-dynamics/01-kinematics-of-a-particle/02-kinematics-of-a-particle-2#What curvilinear motion is|What curvilinear motion is]]
+   - [[rigid-body-dynamics/01-kinematics-of-a-particle/02-kinematics-of-a-particle-2#Worked example 1: a path in two parts|Worked example 1: a path in two parts]]
+   - [[rigid-body-dynamics/01-kinematics-of-a-particle/02-kinematics-of-a-particle-2#What a projectile is|What a projectile is]]
+   - [[rigid-body-dynamics/01-kinematics-of-a-particle/02-kinematics-of-a-particle-2#Worked example 2: a kicked ball|Worked examples]] (2)
+   - [[rigid-body-dynamics/01-kinematics-of-a-particle/02-kinematics-of-a-particle-2#Along the path, and across it|Along the path, and across it]]
+   - [[rigid-body-dynamics/01-kinematics-of-a-particle/02-kinematics-of-a-particle-2#Feel it in a bus|Feel it in a bus]]
+   - [[rigid-body-dynamics/01-kinematics-of-a-particle/02-kinematics-of-a-particle-2#Worked example 4: a car on a bend|Worked examples]] (2)
+   - [[rigid-body-dynamics/01-kinematics-of-a-particle/02-kinematics-of-a-particle-2#Relative motion|Relative motion]]
+   - [[rigid-body-dynamics/01-kinematics-of-a-particle/02-kinematics-of-a-particle-2#Worked example 6: two cars on one road|Worked examples]] (2)
 5. **[[statics/01-forces-and-newtons-laws|Newton's laws of motion]]**
 6. **[[rigid-body-dynamics/02-kinetics-of-a-particle|Equations of motion and applying Newtonian mechanics]]**
 7. **[[rigid-body-dynamics/03-energy-and-momentum-methods|Conservation principles: momentum, work, kinetic and potential energy]]**

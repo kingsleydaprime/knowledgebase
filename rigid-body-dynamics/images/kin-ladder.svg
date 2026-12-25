@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 200" width="540" height="200" role="img">
+<title>Down and up the ladder</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="90.0" cy="100.0" r="36" fill="#ffffff" stroke="#2563eb"/>
+<text x="90.0" y="108.0" font-size="24" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">s</text>
+<text x="90.0" y="158.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">position</text>
+<circle cx="270.0" cy="100.0" r="36" fill="#ffffff" stroke="#059669"/>
+<text x="270.0" y="108.0" font-size="24" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">v</text>
+<text x="270.0" y="158.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">velocity</text>
+<circle cx="450.0" cy="100.0" r="36" fill="#ffffff" stroke="#d97706"/>
+<text x="450.0" y="108.0" font-size="24" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">a</text>
+<text x="450.0" y="158.0" font-size="14" fill="#d97706" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">acceleration</text>
+<line x1="130.0" y1="86.0" x2="228.0" y2="86.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 217.9 90.3 L 228.0 86.0 L 217.9 81.7" stroke="#1f2933" stroke-width="2" fill="none"/>
+<line x1="228.0" y1="114.0" x2="130.0" y2="114.0" stroke="#6b7280" stroke-width="2"/>
+<path d="M 140.1 109.7 L 130.0 114.0 L 140.1 118.3" stroke="#6b7280" stroke-width="2" fill="none"/>
+<text x="179.0" y="72.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">differentiate</text>
+<text x="179.0" y="134.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">integrate, + C</text>
+<line x1="310.0" y1="86.0" x2="408.0" y2="86.0" stroke="#1f2933" stroke-width="2"/>
+<path d="M 397.9 90.3 L 408.0 86.0 L 397.9 81.7" stroke="#1f2933" stroke-width="2" fill="none"/>
+<line x1="408.0" y1="114.0" x2="310.0" y2="114.0" stroke="#6b7280" stroke-width="2"/>
+<path d="M 320.1 109.7 L 310.0 114.0 L 320.1 118.3" stroke="#6b7280" stroke-width="2" fill="none"/>
+<text x="359.0" y="72.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">differentiate</text>
+<text x="359.0" y="134.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">integrate, + C</text>
+</svg>

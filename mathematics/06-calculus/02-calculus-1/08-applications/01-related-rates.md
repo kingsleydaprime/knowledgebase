@@ -166,9 +166,7 @@ Let $x$ be the two perpendicular sides and $y$ the side parallel to the river.
 
 **Recap:** Related rates differentiate a relationship with respect to time, applying the chain rule to every variable — and the specific values must be substituted only after differentiating, or the relationship collapses to a statement about one instant. Extrema occur at critical points where $f'=0$ or is undefined, but not every critical point is an extremum; the first and second derivative tests classify them. Optimisation means expressing the target as a function of one variable, finding critical points, and comparing them against the endpoints, which the Extreme Value Theorem guarantees are candidates too.
 
-**This is the end of Calculus 1.**
-
-**Next:** [[01-integration-by-parts|Calculus 2]] — the other half of the subject, where you reverse differentiation to compute accumulated totals.
+At a maximum the slope is 0. Must a smooth curve that starts and ends at the same height have such a point? **Next:** [[mathematics/06-calculus/02-calculus-1/09-mean-value-theorems/01-mean-value-theorems|The Mean Value Theorems]].
 
 ## Related
 <!-- bite: 4ed08aff-14b8-4832-84a6-24ac028ef67e -->

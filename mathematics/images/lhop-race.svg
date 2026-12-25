@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 210" width="540" height="210" role="img">
+<title>A race</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="60.0" x2="500.0" y2="60.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="60.0" y1="60.0" x2="390.0" y2="60.0" stroke="#2563eb" stroke-width="6"/>
+<circle cx="390.0" cy="60.0" r="9" fill="#2563eb" stroke="none"/>
+<text x="75.0" y="44.0" font-size="15" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">top: 3 m every second</text>
+<line x1="60.0" y1="130.0" x2="500.0" y2="130.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="60.0" y1="130.0" x2="170.0" y2="130.0" stroke="#059669" stroke-width="6"/>
+<circle cx="170.0" cy="130.0" r="9" fill="#059669" stroke="none"/>
+<text x="75.0" y="114.0" font-size="15" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">bottom: 1 m every second</text>
+<line x1="60.0" y1="35.0" x2="60.0" y2="150.0" stroke="#1f2933" stroke-width="3"/>
+<text x="60.0" y="174.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">start: 0</text>
+<text x="290.0" y="196.0" font-size="15" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the ratio of the distances is the ratio of the speeds: 3</text>
+</svg>

@@ -1319,8 +1319,12 @@ PAPERS.update({
               ("Mock Exam 2: the cheapest feed, tickets at the gate, and a round pole", _M141 + "2"),
               ("Mock Exam 3: the carpenter, a secret code, and a T-shape", _M141 + "3")],
 })
+_M117 = "old-unilag-systems-engineering/100l/geg-117-mock-exam-"
 _M115 = "old-unilag-systems-engineering/100l/geg-115-mock-exam-"
 PAPERS.update({
+  "GEG 117": [("Mock Exam 1: filling a funnel, the cheapest tank, and two bus stops", _M117 + "1"),
+              ("Mock Exam 2: a balloon, a curve with a slanted guide, and a piston", _M117 + "2"),
+              ("Mock Exam 3: a growing shadow, the price of a plate, and a chase", _M117 + "3")],
   "GEG 115": [("Mock Exam 1: getting to school, a borehole, and a sequence built from itself", _M115 + "1"),
               ("Mock Exam 2: more proofs, three judges, and shoppers at the market", _M115 + "2"),
               ("Mock Exam 3: sixty farmers, a staircase light, and a fish pond", _M115 + "3")],

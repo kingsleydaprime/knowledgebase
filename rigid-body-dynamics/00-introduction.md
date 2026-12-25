@@ -14,15 +14,15 @@ The mathematics the plan will lean on lives in other subjects: [[mathematics/06-
 By the end of this lesson you can:
 
 1. say what rigid body dynamics is and how it differs from statics, which is also in this vault;
-2. describe the planned route in order, and say honestly that it is planned;
-3. say which mathematics to refresh before the first written lesson arrives.
+2. describe the route of the subject in order;
+3. say which mathematics to refresh before the first lesson.
 
 ## What rigid body dynamics is
 <!-- bite: 020cde22-f2cb-49e3-884d-8fb20591a481 -->
 
 Statics asks what keeps a still thing still. This subject asks the moving version: given forces on a particle or solid body, how will it move? The planned route begins with a single particle, then turns to rigid bodies, their inertia, angular momentum, rotation, rolling, free spinning motion and spinning tops.
 
-The subject exists because moving machines cannot be designed from still pictures alone. Wheels roll, arms swing, satellites spin, and tops precess; each needs a way to connect forces to motion over time. Every lesson is still coming soon, planned from university course outlines.
+The subject exists because moving machines cannot be designed from still pictures alone. Wheels roll, arms swing, satellites spin, and tops precess; each needs a way to connect forces to motion over time. The two lessons on kinematics are written, and the rest are coming soon.
 
 ## Think of it like this
 <!-- bite: 7bf6d686-2993-42ce-9a62-5e1f0885b660 -->
@@ -34,9 +34,9 @@ Think of throwing a ball, then a spinning top. A ball can be pictured, roughly, 
 ## What you'll learn in this subject
 <!-- bite: 869f4fab-71c6-40ea-96ec-5db530a33b2e -->
 
-Every lesson below is planned and coming soon.
+The first topic is written. The others are planned and coming soon.
 
-- **Kinematics of a particle** — coming soon: position, velocity and acceleration along straight and curved paths.
+- **[[rigid-body-dynamics/01-kinematics-of-a-particle/01-kinematics-of-a-particle-1|Kinematics of a particle]]**: position, velocity and acceleration along straight and curved paths.
 - **Kinetics of a particle** — coming soon: forces and acceleration, writing the equations of motion.
 - **Energy and momentum methods** — coming soon: work and energy, and impulse and momentum, as shortcuts to motion.
 - **Impulsive motion** — coming soon: sudden blows and collisions.
@@ -52,7 +52,7 @@ Every lesson below is planned and coming soon.
 - **Motion under no forces** — coming soon: a body spinning freely, and Euler's equations.
 - **Spinning tops and gyrostats** — coming soon: precession and nutation of tops and gyroscopes.
 
-By the end of the planned subject, you would be expected to describe particle motion, write equations of motion, use energy and momentum methods, and then describe a rigid body's turning and spinning with inertia, angular momentum, rolling and free motion. That is the planned destination, not a description of lessons you can read today.
+By the end of the planned subject, you would be expected to describe particle motion, write equations of motion, use energy and momentum methods, and then describe a rigid body's turning and spinning with inertia, angular momentum, rolling and free motion. That is where the subject is going. Today you can read the first step.
 
 Read in order; the route moves from particles to rigid bodies, so early stops prepare later ones.
 
@@ -84,30 +84,30 @@ Try each one before you open the answer.
 
    </details>
 
-3. <!-- q: gap id="6883b853" answers="planned" -->
-   Every lesson in this subject is currently a stub — the route is honestly ___ but not yet written.
+3. <!-- q: gap id="6883b853" answers="particle|single particle" -->
+   The route starts with the motion of a single ___, and only then turns to solid bodies.
 
    <details><summary>Answer</summary>
 
-   Planned. The lessons are not written yet.
+   Particle: a body whose size we ignore. One moving point is the simplest thing to describe.
 
    </details>
 
 ## Before moving on
 <!-- bite: df2e4716-fc78-4185-ba66-73f5f5ead660 -->
 
-Done when you can summarise this subject in your own words: what it studies, how it differs from statics, the planned order from particles to spinning tops, and the honest fact that the lessons are not written yet.
+Done when you can summarise this subject in your own words: what it studies, how it differs from statics, and the order from particles to spinning tops.
 
-**Next:** [[rigid-body-dynamics/01-kinematics-of-a-particle|01 — Kinematics of a Particle]] — the planned first lesson; expect a stub until it is written.
+**Next:** [[rigid-body-dynamics/01-kinematics-of-a-particle/01-kinematics-of-a-particle-1|Kinematics of a Particle 1]], which starts with the simplest motion there is: a straight line.
 
 ## Related
 <!-- bite: 255dd680-2d2f-4abb-869b-3166b7263e3a -->
 
-- [[rigid-body-dynamics/index|Rigid Body Dynamics]] — the subject index, with the planned route and its stub status.
-- [[rigid-body-dynamics/01-kinematics-of-a-particle|01 — Kinematics of a Particle]] — the planned [[rigid-body-dynamics/01-kinematics-of-a-particle|lesson 01]], currently a stub.
+- [[rigid-body-dynamics/index|Rigid Body Dynamics]] — every lesson, in order.
+- [[rigid-body-dynamics/01-kinematics-of-a-particle/01-kinematics-of-a-particle-1|Kinematics of a Particle 1]]: the first lesson.
 
 ## About this lesson
 <!-- bite: fcc383b5-be29-4ba5-8bd0-4cb52bf61c41 -->
 
 - **Level:** Beginner. It covers what rigid body dynamics is and the planned route.
-- **Sources:** the [[rigid-body-dynamics/index|subject index]] and [[rigid-body-dynamics/01-kinematics-of-a-particle|lesson 01]] stub. Read this first; [[rigid-body-dynamics/01-kinematics-of-a-particle|lesson 01]] is coming soon.
+- **Source:** the [[rigid-body-dynamics/index|subject index]].
