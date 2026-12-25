@@ -2,147 +2,260 @@
 id: ead69028-6ece-4a7c-904a-9a3aecfb4e20
 ---
 
-# Break-Even Analysis 2: Worked Examples and Operating Leverage
+# Break-Even Analysis 2: Sorting Costs, Two Options and Operating Leverage
 
-**Operating leverage is how much a firm's profit swings when its sales change.**
+**Most marks in a break-even question are lost before the formula, while sorting the costs.**
 
 ## Before you start
 <!-- bite: ebfa755c-5f97-4420-aecc-d1f30b2771cd -->
 
-You should know contribution, the break-even point and target profit from [[engineering-economics/26-break-even-analysis-1|Break-Even Analysis 1]].
+You should know the contribution and the break-even formula from [[engineering-economics/26-break-even-analysis-1|Break-Even Analysis 1]].
 
-After this lesson you will be able to:
+By the end of this lesson you can:
 
-1. work a single-product break-even problem from raw cost data, including splitting a mixed cost;
-2. find the break-even quantity between two options with different fixed and variable costs;
-3. calculate the degree of operating leverage and explain what it says about risk.
+1. sort a list of mixed costs into fixed and variable;
+2. answer a full break-even question from the raw list;
+3. find the quantity where two options cost the same;
+4. find the degree of operating leverage and say what it means.
 
-## What a raw cost list needs first
+## What a raw list of costs needs first
 <!-- bite: 30374ba1-0041-4b8b-9a15-baa46db88ed5 -->
 
-Exam costs never arrive sorted, so how do you find break-even from a raw list? [[engineering-economics/26-break-even-analysis-1|Lesson 26]] gave the formulas. Exam questions rarely hand you "contribution = 40" on a plate, though. They give you a list of costs and you have to sort them into fixed and variable first. That sorting is where marks are lost, so we take one exercise slowly.
+In the last lesson, somebody had already done the hard work. We were told "fixed cost ₦40,000, variable cost ₦30". Real life is not so kind. A factory gives you a page like this: materials, labour, overhead, delivery, office… and half of them have two kinds of cost inside.
+
+So before any formula, ask one question about each cost: **if I make one more unit, does this cost go up?**
+
+1. Yes: it's **variable**. Put it with the costs of one unit.
+2. No: it's **fixed**. Put it with the total fixed cost.
+3. A part of it: it's **mixed**. Split it.
+
+> **A mixed cost is a cost with a fixed part, which doesn't change with output, and a variable part, which does.**
+
+After sorting, everything is the same as [[engineering-economics/26-break-even-analysis-1|lesson 26]].
 
 ## Think of it like this
 <!-- bite: 8f478b9d-6cc0-40da-9116-8982828662b0 -->
 
-Travelling to Lagos, you can charter a car for a big fixed fee and then pay only fuel per kilometre, or take a regular bus for nothing upfront and a full fare per trip. Which is cheaper depends entirely on how many trips you make a year — there is a break-even number of trips where the lines cross. Break-even between two processes is that crossing, and operating leverage is how violently each choice's yearly profit swings when your trip count wobbles around it.
+You empty your pocket after a trip: coins, notes, receipts, sweets. To know how much money you have, you don't start adding. First you separate the money from the rest.
 
-**Where the analogy stops working.** Trips are countable and identical; factory output mixes products, overtime rates and step costs. The crossing arithmetic (set the two total costs equal) survives, but every input to it must first be sorted into fixed and variable — the sorting this lesson practises on the exercise.
+**Where the picture stops working.** A coin is a coin. A cost can be fixed this month and variable next year, so always ask about the period in the question.
 
-## Terms used in worked break-even
+## Terms used in sorting costs
 <!-- bite: 8cd17d0f-2de5-4c74-818e-d3d68f22915e -->
 
-1. **Mixed cost**: This is a cost with a fixed part and a variable part in one figure, such as selling and distribution cost including a per-unit delivery charge. Split it before using any formula.
-2. **Cost structure**: This is the proportion of fixed to variable cost in a business. High fixed share means high operating leverage.
-3. **Contribution margin (total)**: This is units sold $\times$ contribution per unit — the total amount available to cover fixed cost and profit.
-4. **Degree of operating leverage (DOL)**: This is $\frac{\text{contribution margin}}{\text{net operating income}}$. A 1% sales change moves profit by about DOL%.
-5. **Net operating income**: This is profit after fixed costs: total contribution minus fixed costs.
+1. **Variable overhead**: This is a shared cost that still rises with output, such as the power for the machines.
+2. **Cost structure**: This is how much of your cost is fixed and how much is variable.
+3. **Crossover quantity**: This is also known as the **indifference point**. It is the quantity where two options cost the same.
+4. **Operating profit**: This is also known as **net operating income**. It is what is left after both the variable and the fixed costs.
+5. **Degree of operating leverage (DOL)**: This is how many times bigger the change in profit is than the change in sales.
 
-## Worked example 1: sorting raw costs into fixed and variable
+## Worked example 1: sorting a factory's costs
 <!-- bite: 33f33082-a754-487a-97ac-dcfa507a398c -->
 
-**Formula.** Variable cost per unit $=$ sum of per-unit items; a mixed total's fixed part $=$ total $-$ per-unit part $\times$ budgeted units.
+**The question.** A factory plans to make 10,000 units and sell each at ₦129. For one unit, the materials cost ₦12, the labour ₦35, and the variable overhead is 5 hours at ₦8 an hour. The fixed factory cost is ₦120,000 and the office costs ₦80,000. Selling and distribution costs ₦160,000 in total, and that includes ₦2 of delivery for each unit. Find the contribution per unit and the total fixed cost.
 
-**Knowns:** budget $10{,}000$ units; materials $12$, direct labour $35$, variable production overhead $5$ hours $\times\ 8 = 40$, distribution $2$ a unit; fixed factory cost $120{,}000$, selling and distribution cost $160{,}000$ in total, administration $80{,}000$; selling price $129$. **Want:** variable cost per unit, contribution, and total fixed cost $=?$
+**The variable costs of one unit.** The variable overhead is 5 × 8 = ₦40.
 
-## Worked example 1 continued: adding the per-unit items
-<!-- bite: 20b21d7a-64b2-4434-83bc-44ae23dea424 -->
+$$\begin{aligned}
+\text{Variable cost} &= \text{materials} + \text{labour} + \text{overhead} + \text{delivery} &&\text{put the values in} \\
+\text{Variable cost} &= 12 + 35 + 40 + 2 &&\text{add} \\
+\text{Variable cost} &= 89
+\end{aligned}$$
 
-**Variable cost per unit:**
-- materials 12 + labour 35 + variable overhead 40 + distribution 2 = **89**.
-- So unit contribution = 129 − 89 = **40**.
+$$\begin{aligned}
+\text{Contribution} &= \text{price} - \text{variable cost} &&\text{put the values in} \\
+\text{Contribution} &= 129 - 89 &&\text{subtract} \\
+\text{Contribution} &= \mathbf{40}
+\end{aligned}$$
 
-**Fixed cost:** the 160,000 selling and distribution figure is a mixed cost. It includes the 2-a-unit distribution, which is variable, so take that out: 160,000 − 2 × 10,000 = 140,000 is fixed.
-- Fixed costs = 120,000 + 140,000 + 80,000 = **340,000**.
+**The mixed cost.** The delivery is hiding inside the ₦160,000. Take it out:
 
-![The factory exercise decomposed per unit at a price of 129 naira: materials 12, direct labour 35, variable overhead 40 and distribution 2 make variable cost 89 naira, leaving contribution of 40 naira a unit](images/ee-27-var-stack.svg)
+$$\begin{aligned}
+\text{Fixed selling cost} &= \text{total} - \text{delivery} \times \text{units} &&\text{put the values in} \\
+\text{Fixed selling cost} &= 160{,}000 - 2 \times 10{,}000 &&\text{multiply} \\
+\text{Fixed selling cost} &= 160{,}000 - 20{,}000 &&\text{subtract} \\
+\text{Fixed selling cost} &= 140{,}000
+\end{aligned}$$
 
-## Worked example 2: the factory exercise answered
+**The total fixed cost:**
+
+$$\begin{aligned}
+\text{Fixed cost} &= \text{factory} + \text{selling} + \text{office} &&\text{put the values in} \\
+\text{Fixed cost} &= 120{,}000 + 140{,}000 + 80{,}000 &&\text{add} \\
+\text{Fixed cost} &= \mathbf{340{,}000}
+\end{aligned}$$
+
+![Lecture 9 exercise 1 decomposed per unit at a price of 129 naira: materials 12, direct labour 35, variable overhead 40 and distribution 2 make variable cost 89 naira, leaving contribution of 40 naira a unit](images/ee-27-var-stack.svg)
+
+The trap was the delivery. If you use the full ₦160,000 as fixed, you count the delivery twice: once inside the 89, and again in the fixed cost.
+
+## Worked example 2: now answer the questions
 <!-- bite: 5a2c5539-1dc8-4238-8cdd-ea6696d3ae03 -->
 
-- (a) Break-even = 340,000 ÷ 40 = **8,500 units**.
-- (b) For a profit of 40,000: (340,000 + 40,000) ÷ 40 = 9,500 units, so sales of 9,500 × 129 = **1,225,500**.
+**The question.** For the same factory, find (a) the break-even point, (b) the sales value for a profit of ₦40,000, and (c) the margin of safety at 10,000 units.
 
-And the margin of safety at the 10,000-unit budget: 10,000 − 8,500 = 1,500 units, or 15%. That's the shaded gap on the break-even chart in [[engineering-economics/26-break-even-analysis-1|lesson 26]].
+**What we know:** fixed cost = ₦340,000, contribution = ₦40, price = ₦129. **What we want:** three answers.
 
-![The factory exercise quantities: break-even at 8,500 units, 9,500 units for a 40,000 naira profit, against a budget of 10,000 units, leaving a margin of safety of 1,500 units or 15 percent](images/ee-27-units-bars.svg)
+**(a) The break-even point:**
 
-## Worked example 3: break-even between two options
+$$\begin{aligned}
+\text{BEP} &= \frac{\text{fixed cost}}{\text{contribution}} &&\text{put the values in} \\
+\text{BEP} &= \frac{340{,}000}{40} &&\text{divide} \\
+\text{BEP} &= \mathbf{8{,}500}
+\end{aligned}$$
+
+**(b) A profit of ₦40,000:**
+
+$$\begin{aligned}
+\text{Units} &= \frac{\text{fixed cost} + \text{target profit}}{\text{contribution}} &&\text{put the values in} \\
+\text{Units} &= \frac{340{,}000 + 40{,}000}{40} &&\text{add} \\
+\text{Units} &= \frac{380{,}000}{40} &&\text{divide} \\
+\text{Units} &= 9{,}500
+\end{aligned}$$
+
+$$\begin{aligned}
+\text{Sales} &= \text{units} \times \text{price} &&\text{put the values in} \\
+\text{Sales} &= 9{,}500 \times 129 &&\text{multiply} \\
+\text{Sales} &= \mathbf{1{,}225{,}500}
+\end{aligned}$$
+
+**(c) The margin of safety:**
+
+$$\begin{aligned}
+\text{MOS} &= \frac{\text{budget} - \text{BEP}}{\text{budget}} \times 100 &&\text{put the values in} \\
+\text{MOS} &= \frac{10{,}000 - 8{,}500}{10{,}000} \times 100 &&\text{subtract} \\
+\text{MOS} &= \frac{1{,}500}{10{,}000} \times 100 &&\text{divide, then multiply} \\
+\text{MOS} &= \mathbf{15\%}
+\end{aligned}$$
+
+![Lecture 9 exercise 1 quantities: break-even at 8,500 units, 9,500 units for a 40,000 naira profit, against a budget of 10,000 units, leaving a margin of safety of 1,500 units or 15 percent](images/ee-27-units-bars.svg)
+
+Break-even is **8,500 units**, sales of **₦1,225,500** give the profit they want, and sales can fall by **15%** before the factory loses.
+
+## Break-even between two options
+<!-- bite: d75da843-d97e-41dc-8976-8d28a4cf65cd -->
+
+There's another use of the same idea. You have two ways of doing one job:
+
+1. **By hand:** cheap to start, but each unit costs more.
+2. **By machine:** expensive to start, but each unit costs less.
+
+For a few units, hands win. For many units, the machine wins. Somewhere in between, they cost exactly the same. That's the **crossover quantity**. To find it, make the two total costs equal:
+
+$$F_1 + v_1 x = F_2 + v_2 x$$
+
+$F$ is the fixed cost, $v$ is the variable cost of one unit, and $x$ is the quantity we're looking for. If you solve it, you get:
+
+$$x = \frac{\text{difference in fixed cost}}{\text{difference in variable cost per unit}}$$
+
+## Worked example 3: hands or a machine?
 <!-- bite: 8afbdb3f-1329-4a1e-91a6-afb3a57f968c -->
 
-Break-even also compares two ways of doing a job: one with a high fixed cost and low variable cost (a machine), one with the opposite (hand work).
+**The question.** Making a part by hand costs ₦1,000,000 for tools, plus ₦1,500 for each part. A machine costs ₦15,000,000, plus ₦500 for each part. At what quantity do they cost the same? The firm makes 5,000 parts a year, so when does it get there?
 
-**Formula.** Set the total costs equal: $F_1 + v_1x = F_2 + v_2x$, solve for the crossover quantity $x$.
+**The formula.** $F_1 + v_1 x = F_2 + v_2 x$
 
-**Knowns (FE review):** hand tools cost $\$1{,}000$ plus $\$1.50$ per unit; an automated process costs $\$15{,}000$ plus $\$0.50$ per unit; volume $5{,}000$ units a year. **Want:** crossover quantity $=?$ and time to reach it $=?$
+**What we know:** $F_1$ = 1,000,000, $v_1$ = 1,500, $F_2$ = 15,000,000, $v_2$ = 500. **What we want:** $x$ = ?
 
-## Worked example 3 continued: setting the costs equal
-<!-- bite: 6f71bf18-5184-427a-b362-1221442eb4ad -->
+$$\begin{aligned}
+x &= \frac{F_2 - F_1}{v_1 - v_2} &&\text{put the values in} \\
+x &= \frac{15{,}000{,}000 - 1{,}000{,}000}{1{,}500 - 500} &&\text{subtract} \\
+x &= \frac{14{,}000{,}000}{1{,}000} &&\text{divide} \\
+x &= \mathbf{14{,}000}
+\end{aligned}$$
 
-**Put in the values:**
+$$\begin{aligned}
+\text{Years} &= \frac{\text{crossover quantity}}{\text{parts a year}} &&\text{put the values in} \\
+\text{Years} &= \frac{14{,}000}{5{,}000} &&\text{divide} \\
+\text{Years} &= \mathbf{2.8}
+\end{aligned}$$
 
-1. $1{,}000 + 1.5x = 15{,}000 + 0.5x$, so $x = \frac{15{,}000-1{,}000}{1.5-0.5} = \mathbf{14{,}000}$ units.
-2. At 5,000 units a year that is $\frac{14{,}000}{5{,}000} = \mathbf{2.8}$ years.
+![Total cost by hand and by machine. By hand starts at 1 million naira and rises fast. The machine starts at 15 million and rises slowly. They cost the same, 22 million naira, at 14,000 parts](images/ees-27-two-options.svg)
 
-![Total cost of hand tools at 1,000 dollars plus 1.50 per unit against an automated process at 15,000 dollars plus 0.50 per unit: the lines cross at 14,000 units, beyond which automation is cheaper, reached after 2.8 years at 5,000 units a year](images/ee-27-two-options.svg)
-
-Beyond that quantity the automated process is cheaper. (This ignores interest. The lease-or-buy example in [[engineering-economics/12-comparing-alternatives-2|lesson 12]] includes it.)
+At **14,000 parts** the costs are the same, and the firm gets there after **2.8 years**. If the product will be sold for 10 years, buy the machine. If it's only for one year, use hands.
 
 ## Operating leverage
 <!-- bite: cc07abc8-b00c-47b2-b2c6-87d783642ee8 -->
 
-**Cost structure** is the proportion of fixed to variable cost in a business. The **degree of operating leverage (DOL)** measures what that structure does to profit:
+Two shops make the same profit today. One owner rents an expensive place and buys machines, so most of her cost is fixed. The other pays workers for each piece, so most of his cost is variable. Now sales rise by 10%. Who gains more?
 
-$$DOL = \frac{\text{contribution margin}}{\text{net operating income}}$$
+The one with the big fixed cost. Her rent doesn't grow, so almost all the new money becomes profit. But when sales fall, she also suffers more, because the rent doesn't shrink either.
 
-It tells you how much profit changes for a 1% change in sales. A 10% rise in sales with a DOL of 4 raises profit by about 40%.
+A lever is a long stick that lets a small push move a heavy stone. **Operating leverage** is the same: the fixed cost is the stick, and a small change in sales moves the profit a lot.
 
-DOL is not constant (it is infinite at break-even because profit is zero), so recompute it at each sales level.
+> **The degree of operating leverage (DOL) measures how sensitive operating profit is to a change in sales.**
 
-## Worked example 4: operating leverage on the factory exercise
+$$\text{DOL} = \frac{\text{total contribution}}{\text{operating profit}}$$
+
+If the DOL is 4, a 1% change in sales changes the profit by 4%.
+
+## Worked example 4: the factory's lever
 <!-- bite: f5a00850-eade-4e32-8c27-fef018779b0c -->
 
-**Formula.** $DOL = \frac{\text{total contribution}}{\text{net operating income}}$, recomputed at each sales level.
+**The question.** The factory sells 10,000 units with a contribution of ₦40 each. Its fixed cost is ₦340,000. Find the DOL. What happens to the profit if sales rise by 10%, or fall by 10%?
 
-**Knowns:** exercise 1 at its $10{,}000$-unit budget: contribution ₦40 a unit, fixed costs ₦340,000. **Want:** DOL $=?$ and profit at $\pm10\%$ sales $=?$
+**The formula.** $\text{DOL} = \dfrac{\text{total contribution}}{\text{operating profit}}$
 
-## Worked example 4 continued: contribution over profit
-<!-- bite: 263ae698-6d2d-42bc-bbd6-db7c98d8d589 -->
+$$\begin{aligned}
+\text{Total contribution} &= \text{units} \times \text{contribution} &&\text{put the values in} \\
+\text{Total contribution} &= 10{,}000 \times 40 &&\text{multiply} \\
+\text{Total contribution} &= 400{,}000
+\end{aligned}$$
 
-- Total contribution = 10,000 × 40 = 400,000.
-- Profit = 400,000 − 340,000 = 60,000.
-- DOL = 400,000 ÷ 60,000 = **6.67**.
+$$\begin{aligned}
+\text{Profit} &= \text{total contribution} - \text{fixed cost} &&\text{put the values in} \\
+\text{Profit} &= 400{,}000 - 340{,}000 &&\text{subtract} \\
+\text{Profit} &= 60{,}000
+\end{aligned}$$
 
-So a 10% rise in sales (to 11,000 units) would raise profit by about 67%, to 100,000. And a 10% fall would cut profit by 67%, to 20,000. (This DOL working was added for this lesson.)
+$$\begin{aligned}
+\text{DOL} &= \frac{\text{total contribution}}{\text{profit}} &&\text{put the values in} \\
+\text{DOL} &= \frac{400{,}000}{60{,}000} &&\text{divide} \\
+\text{DOL} &= \mathbf{6.67}
+\end{aligned}$$
 
-## Seeing worked example 4
-<!-- bite: d8f276be-677e-4154-84bc-9915b42eeb6f -->
+So a 10% change in sales changes the profit by about 6.67 × 10% = 66.7%.
+
+**Check it the long way:**
+
+1. Up 10% is 11,000 units: 11,000 × 40 − 340,000 = ₦100,000.
+2. Down 10% is 9,000 units: 9,000 × 40 − 340,000 = ₦20,000.
 
 ![Operating leverage at the 10,000-unit budget: profit is 60,000 naira at budget, about 100,000 naira after a 10 percent sales rise, and about 20,000 naira after a 10 percent sales fall, a degree of operating leverage of 6.67 swinging profit by about 67 percent either way](images/ee-27-dol-bars.svg)
 
-A firm with a high share of fixed cost has high operating leverage: more profit when sales rise, and more risk when they fall. Close to break-even, DOL is huge, so small changes in sales swing profit wildly.
+The profit goes from ₦60,000 to **₦100,000** or down to **₦20,000**. That's ₦40,000 each way, about 67% of ₦60,000. A small push, a big stone.
 
-So far there's been one product. Most firms sell several, and that's the last break-even lesson.
+## Your turn: a tailor's lever
+<!-- bite: 1db01d60-7f08-414d-a81b-53ebb636bfa0 -->
+
+A tailor makes 200 shirts a month, with a contribution of ₦1,500 each. The fixed cost is ₦200,000. Find the DOL, then say what happens to the profit if sales fall by 5%.
+
+<details><summary>Check</summary>
+
+Total contribution is 200 × 1,500 = ₦300,000. Profit is 300,000 − 200,000 = ₦100,000.
+
+DOL is 300,000 ÷ 100,000 = **3**.
+
+A fall of 5% in sales cuts the profit by about 3 × 5 = **15%**, which is ₦15,000.
+
+</details>
 
 ## Common pitfalls
 <!-- bite: 95191cbf-d009-4b99-a9aa-324cafe1ac25 -->
 
-1. **Using a mixed cost total as fixed.** Selling and distribution ₦160,000 in worked example 1 hides ₦20,000 of per-unit delivery. Split mixed costs at the budgeted volume before any BEP arithmetic.
-2. **Sorting by account name instead of behaviour.** "Labour" sounds fixed; here direct labour at ₦35 a unit is variable. Sort by how the cost *moves with units* ([[engineering-economics/02-cost-concepts-1|lesson 02]]), not by its label.
-3. **Solving a two-option crossing with signs flipped.** Set high-fixed/low-variable equal to low-fixed/high-variable and keep the algebra: worked example 3's $\frac{15{,}000-1{,}000}{1.5-0.5}$. Crossing beyond the budget range means the cheaper-now option wins at every planned volume.
-## Common pitfalls continued: leverage misread
-<!-- bite: 3320194d-b57d-4dce-a700-6d0072f62beb -->
+1. **Treating the whole selling cost as fixed.** Look for words such as "including ₦2 per unit". That part is variable.
+2. **Sorting by the name.** "Labour" isn't always variable. The guard's salary doesn't change with output.
+3. **Subtracting in different orders on top and below.** In the crossover formula, the fixed costs go machine − hand, and the variable costs go hand − machine. Both answers must be positive.
+4. **Buying the machine because it's cheaper per unit.** Check if you'll ever reach the crossover.
+5. **Using one DOL for ever.** It changes with the sales. Near break-even it's huge, because the profit is nearly zero.
+6. **Thinking a high DOL is good news.** It's good only when sales rise.
 
-4. **Treating DOL as a constant of the firm.** DOL is infinite at break-even (profit zero) and falls as sales rise. Recompute at each level — worked example 4's 6.67 is a budget-point number only.
-5. **Applying % profit swings far from budget.** "$10\%$ sales $\Rightarrow$ $67\%$ profit" is a local approximation around the budget point. At double the volume the same DOL arithmetic overstates the swing.
-6. **Reading high DOL as simply "good leverage".** It amplifies falls too (worked example 4's ₦20,000). High fixed-cost firms are exactly the ones a sales dip bankrupts.
-
-## Limits: sorted costs, straight lines
+## Limits: a quick look, not the full story
 <!-- bite: b6ee1d95-e64b-4ad3-abf8-3b28a62a0138 -->
 
-- **The sorting assumes the split stays valid.** Mixed-cost splits use budgeted volume; run far from budget and the fixed/variable pieces themselves shift (step costs, overtime).
-- **Two-option crossings ignore timing.** Worked example 3 has no interest; [[engineering-economics/12-comparing-alternatives-2|lesson 12]]'s lease-or-buy shows the same crossing with discounting, which moves the answer.
-- **DOL is a local slope, not a forecast.** It linearises profit around one sales level. Large sales changes need the full CVP recomputation, not DOL multiplied through.
+1. **The two-options method has no interest in it.** For long periods, use present worth. The lease or buy example in [[engineering-economics/12-comparing-alternatives-2|Comparing Alternatives 2]] does that.
+2. **The split depends on the budget.** We used 10,000 units to take out the delivery. For another quantity, do it again.
+3. **DOL is exact only while the price and the costs stay the same.**
 
 ## Check your understanding
 <!-- bite: 9744be1d-9936-4d8d-9cf9-23c433a59c8a -->
@@ -210,7 +323,7 @@ Try each one before you open the answer.
 ## Check your understanding: worked problems
 <!-- bite: 256a3281-5c15-41b3-883a-1b4dc081b98c -->
 
-Work each one out on paper first, then type your answer.
+Take a pen, a paper and a calculator for these.
 
 1. <!-- q: exact id="91653c09" answer="10000" accept="10,000" -->
    Process A costs ₦8,000 to set up plus ₦2 per unit. Process B costs ₦20,000 to set up plus ₦0.80 per unit. At what quantity do they cost the same?
@@ -242,19 +355,24 @@ Work each one out on paper first, then type your answer.
 ## Before moving on
 <!-- bite: 5aab27a7-1c7f-488e-924e-baf28af1a893 -->
 
-You can sort raw costs into fixed and variable, find break-even and target-profit sales, find the break-even between two processes, and use the DOL. **Next:** [[engineering-economics/28-break-even-analysis-3|Break-Even Analysis 3]]: several products.
+You can sort a messy list of costs, compare two options, and say how sharply the profit moves. If you can explain why the shop with the big rent gains more **and** loses more, move on.
+
+**Next:** [[engineering-economics/28-break-even-analysis-3|Break-Even Analysis 3]]. We've sold only one product so far. But a shop sells rice, beans, oil and more, each with its own contribution. What is one "unit" then?
 
 ## Related
 <!-- bite: b1e68999-47fd-4f4c-9055-ce935ace972a -->
 
-- Previous: [[engineering-economics/26-break-even-analysis-1|26 — Break-Even Analysis 1]] — contribution, BEP and margin of safety these examples use.
-- [[engineering-economics/index|Engineering economics map]]
+- [[engineering-economics/26-break-even-analysis-1|Break-Even Analysis 1]]: the formulas.
+- [[engineering-economics/12-comparing-alternatives-2|Comparing Alternatives 2]]: lease or buy, with interest.
+- [[engineering-economics/index|Engineering Economics]]: all the lessons in order.
 
 ## About this lesson
 <!-- bite: e2ef57af-c7e7-44bb-aed3-e4ffc36bdc9c -->
 
-**Level:** Beginner. **Covers:** lecture 9 exercise 1 in full (including the mixed selling cost), break-even between hand tools and automation, cost structure and operating leverage, in four formula-first worked examples (sorting raw costs with the per-unit decomposition pictured, the exercise answered with its quantities charted, the two-option crossover charted, and DOL's profit swing charted), with pitfalls and limits bites and a worked-problems quiz.
+Part 2 of 3 on break-even analysis.
 
-**Where it sits:** part 2 of 3 on break-even analysis.
+**Level:** Beginner.
 
-**Source:** the author's own GEG 501 note, section 10 (lecture 9 and the FE review slides). The margin of safety and DOL for exercise 1 were added for this lesson.
+**Covers:** sorting fixed, variable and mixed costs, a full factory question, the crossover between two options, and operating leverage, with four worked examples.
+
+**Source:** the author's own GEG 501 note, section 10. The two-options example keeps the shape of an engineering exam review question, with the dollars changed to naira. The margin of safety and the DOL of the factory were added here.

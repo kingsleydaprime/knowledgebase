@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 400" width="700" height="400" role="img">
+<title>The market for bricklayers. The demand line falls and the supply line rises. They cross at a wage of 5 thousand naira a day and 400 workers. At a lowest legal wage of 6 thousand, employers want 300 workers and 460 people want the job</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">The market for bricklayers in a town</text>
+<line x1="90.0" y1="320.0" x2="90.0" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="90.0" y="340.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="220.0" y1="320.0" x2="220.0" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="220.0" y="340.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">200</text>
+<line x1="350.0" y1="320.0" x2="350.0" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="350.0" y="340.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">400</text>
+<line x1="480.0" y1="320.0" x2="480.0" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="480.0" y="340.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">600</text>
+<line x1="610.0" y1="320.0" x2="610.0" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="610.0" y="340.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">800</text>
+<line x1="85.0" y1="320.0" x2="90.0" y2="320.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="81.0" y="324.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="85.0" y1="264.4" x2="90.0" y2="264.4" stroke="#1f2933" stroke-width="1.5"/>
+<text x="81.0" y="268.4" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="85.0" y1="208.9" x2="90.0" y2="208.9" stroke="#1f2933" stroke-width="1.5"/>
+<text x="81.0" y="212.9" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="85.0" y1="181.1" x2="90.0" y2="181.1" stroke="#1f2933" stroke-width="1.5"/>
+<text x="81.0" y="185.1" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="85.0" y1="153.3" x2="90.0" y2="153.3" stroke="#1f2933" stroke-width="1.5"/>
+<text x="81.0" y="157.3" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="85.0" y1="97.8" x2="90.0" y2="97.8" stroke="#1f2933" stroke-width="1.5"/>
+<text x="81.0" y="101.8" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="90.0" y1="320.0" x2="610.0" y2="320.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="90.0" y1="320.0" x2="90.0" y2="70.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="350.0" y="360.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">number of workers</text>
+<text x="30.0" y="56.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">wage a day (₦ thousand)</text>
+<path d="M 545.0 264.4 L 122.5 83.9" stroke="#2563eb" stroke-width="3" fill="none"/>
+<text x="132.5" y="85.9" font-size="14" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">demand</text>
+<path d="M 194.0 292.2 L 486.5 83.9" stroke="#f59e0b" stroke-width="3" fill="none"/>
+<text x="486.5" y="73.9" font-size="14" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">supply</text>
+<path d="M 285.0 153.3 L 389.0 153.3" stroke="#dc2626" stroke-width="3" fill="none"/>
+<text x="397.0" y="158.3" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">160 without work</text>
+<circle cx="350.0" cy="181.1" r="6" fill="#059669" stroke="none"/>
+<text x="394.0" y="186.1" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">₦5,000 and 400 workers</text>
+<circle cx="285.0" cy="153.3" r="6" fill="#dc2626" stroke="none"/>
+<text x="285.0" y="153.3" font-size="14" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif"></text>
+<circle cx="389.0" cy="153.3" r="6" fill="#dc2626" stroke="none"/>
+<text x="389.0" y="153.3" font-size="14" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif"></text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 190" width="700" height="190" role="img">
+<title>A price line. The seller accepts from 2,800 naira, the price is 3,500 and the buyer would pay up to 5,000. The seller gains 700 and the buyer gains 1,500</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">One pair of shoes</text>
+<rect x="60.0" y="70.0" width="184.5" height="44.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="244.5" y="70.0" width="395.5" height="44.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="152.3" y="97.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">seller gains ₦700</text>
+<text x="442.3" y="97.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">buyer gains ₦1,500</text>
+<line x1="60.0" y1="60.0" x2="60.0" y2="124.0" stroke="#1f2933" stroke-width="2"/>
+<text x="60.0" y="144.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦2,800</text>
+<text x="60.0" y="164.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">seller accepts</text>
+<line x1="244.5" y1="60.0" x2="244.5" y2="124.0" stroke="#1f2933" stroke-width="2"/>
+<text x="244.5" y="144.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦3,500</text>
+<text x="244.5" y="164.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the price</text>
+<line x1="640.0" y1="60.0" x2="640.0" y2="124.0" stroke="#1f2933" stroke-width="2"/>
+<text x="640.0" y="144.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦5,000</text>
+<text x="640.0" y="164.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">buyer would pay</text>
+</svg>

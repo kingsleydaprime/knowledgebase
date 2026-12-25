@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 240" width="700" height="240" role="img">
+<title>Two bars for each of size and cost. The small plant has 40 percent of the size of the big one, but 55 percent of its cost</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">The 120 MW plant, compared with the 300 MW plant</text>
+<text x="20.0" y="82.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">size</text>
+<rect x="90.0" y="56.0" width="480.0" height="40.0" fill="#d1d5db" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="90.0" y="56.0" width="192.0" height="40.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="292.0" y="82.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">40%</text>
+<text x="20.0" y="144.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">cost</text>
+<rect x="90.0" y="118.0" width="480.0" height="40.0" fill="#d1d5db" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="90.0" y="118.0" width="264.0" height="40.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="364.0" y="144.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">55%</text>
+<text x="20.0" y="218.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">It gives less than half of the power, but costs more than half of the money.</text>
+</svg>

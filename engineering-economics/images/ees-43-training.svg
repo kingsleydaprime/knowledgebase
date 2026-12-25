@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" role="img">
+<title>The market for first aid training. Alone, people buy 50 places at 200 naira thousand. When the 40 of benefit to others is added, the best number is 60</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Too little training, because others gain for free</text>
+<line x1="90.0" y1="320.0" x2="90.0" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="90.0" y="340.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="202.0" y1="320.0" x2="202.0" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="202.0" y="340.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="314.0" y1="320.0" x2="314.0" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="314.0" y="340.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<line x1="370.0" y1="320.0" x2="370.0" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="370.0" y="340.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">50</text>
+<line x1="426.0" y1="320.0" x2="426.0" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="426.0" y="340.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">60</text>
+<line x1="538.0" y1="320.0" x2="538.0" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="538.0" y="340.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">80</text>
+<line x1="650.0" y1="320.0" x2="650.0" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="650.0" y="340.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<line x1="85.0" y1="301.5" x2="90.0" y2="301.5" stroke="#1f2933" stroke-width="1.5"/>
+<text x="81.0" y="305.5" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<line x1="85.0" y1="208.9" x2="90.0" y2="208.9" stroke="#1f2933" stroke-width="1.5"/>
+<text x="81.0" y="212.9" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">200</text>
+<line x1="85.0" y1="190.4" x2="90.0" y2="190.4" stroke="#1f2933" stroke-width="1.5"/>
+<text x="81.0" y="194.4" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">220</text>
+<line x1="85.0" y1="116.3" x2="90.0" y2="116.3" stroke="#1f2933" stroke-width="1.5"/>
+<text x="81.0" y="120.3" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">300</text>
+<line x1="90.0" y1="320.0" x2="650.0" y2="320.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="90.0" y1="320.0" x2="90.0" y2="70.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="370.0" y="360.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">people trained in a month</text>
+<text x="30.0" y="56.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">₦ thousand for one person</text>
+<path d="M 90.0 116.3 L 650.0 301.5" stroke="#2563eb" stroke-width="3" fill="none"/>
+<text x="656.0" y="307.5" font-size="14" fill="#2563eb" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">gain to you</text>
+<path d="M 90.0 79.3 L 650.0 264.4" stroke="#059669" stroke-width="3" fill="none"/>
+<text x="656.0" y="264.4" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">gain to all</text>
+<path d="M 90.0 301.5 L 650.0 116.3" stroke="#f59e0b" stroke-width="3" fill="none"/>
+<text x="656.0" y="120.3" font-size="14" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">cost</text>
+<circle cx="370.0" cy="208.9" r="6" fill="#1f2933" stroke="none"/>
+<text x="370.0" y="234.9" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">the market: 50</text>
+<circle cx="426.0" cy="190.4" r="6" fill="#059669" stroke="none"/>
+<text x="426.0" y="176.4" font-size="14" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">best: 60</text>
+<text x="20.0" y="388.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Without help, 10 people too few are trained.</text>
+</svg>

@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 400" width="700" height="400" role="img">
+<title>Spider diagram of the oven. All four lines meet at our guess, about 194 thousand naira. The yearly money line is the steepest and rises. The price line is nearly as steep and falls. The interest rate line falls gently and stays above zero. The salvage value line is nearly flat</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Spider diagram of the oven</text>
+<line x1="90.0" y1="320.0" x2="90.0" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="90.0" y="340.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">−20</text>
+<line x1="220.0" y1="320.0" x2="220.0" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="220.0" y="340.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">−10</text>
+<line x1="350.0" y1="320.0" x2="350.0" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="350.0" y="340.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="480.0" y1="320.0" x2="480.0" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="480.0" y="340.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="610.0" y1="320.0" x2="610.0" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="610.0" y="340.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="85.0" y1="320.0" x2="90.0" y2="320.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="81.0" y="324.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">−400</text>
+<line x1="85.0" y1="236.7" x2="90.0" y2="236.7" stroke="#1f2933" stroke-width="1.5"/>
+<text x="81.0" y="240.7" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="85.0" y1="153.3" x2="90.0" y2="153.3" stroke="#1f2933" stroke-width="1.5"/>
+<text x="81.0" y="157.3" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">400</text>
+<line x1="85.0" y1="70.0" x2="90.0" y2="70.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="81.0" y="74.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">800</text>
+<line x1="90.0" y1="320.0" x2="610.0" y2="320.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="90.0" y1="320.0" x2="90.0" y2="70.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="90.0" y1="236.7" x2="610.0" y2="236.7" stroke="#1f2933" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="350.0" y="360.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">change in the guess (%)</text>
+<text x="30.0" y="56.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">present worth (₦ thousand)</text>
+<path d="M 90.0 301.5 L 116.0 291.0 L 142.0 280.5 L 168.0 269.9 L 194.0 259.4 L 220.0 248.9 L 246.0 238.4 L 272.0 227.9 L 298.0 217.4 L 324.0 206.9 L 350.0 196.3 L 376.0 185.8 L 402.0 175.3 L 428.0 164.8 L 454.0 154.3 L 480.0 143.8 L 506.0 133.3 L 532.0 122.7 L 558.0 112.2 L 584.0 101.7 L 610.0 91.2" stroke="#2563eb" stroke-width="3" fill="none"/>
+<text x="602.0" y="79.2" font-size="14" fill="#2563eb" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">yearly money</text>
+<path d="M 90.0 92.2 L 116.0 102.6 L 142.0 113.0 L 168.0 123.4 L 194.0 133.8 L 220.0 144.3 L 246.0 154.7 L 272.0 165.1 L 298.0 175.5 L 324.0 185.9 L 350.0 196.3 L 376.0 206.8 L 402.0 217.2 L 428.0 227.6 L 454.0 238.0 L 480.0 248.4 L 506.0 258.8 L 532.0 269.3 L 558.0 279.7 L 584.0 290.1 L 610.0 300.5" stroke="#dc2626" stroke-width="3" fill="none"/>
+<text x="618.0" y="304.5" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">price</text>
+<path d="M 90.0 159.5 L 116.0 163.3 L 142.0 167.1 L 168.0 170.9 L 194.0 174.7 L 220.0 178.4 L 246.0 182.0 L 272.0 185.7 L 298.0 189.3 L 324.0 192.8 L 350.0 196.3 L 376.0 199.8 L 402.0 203.3 L 428.0 206.7 L 454.0 210.1 L 480.0 213.4 L 506.0 216.8 L 532.0 220.0 L 558.0 223.3 L 584.0 226.5 L 610.0 229.7" stroke="#f59e0b" stroke-width="3" fill="none"/>
+<text x="618.0" y="237.7" font-size="14" fill="#f59e0b" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">interest</text>
+<path d="M 90.0 203.4 L 116.0 202.7 L 142.0 202.0 L 168.0 201.3 L 194.0 200.6 L 220.0 199.9 L 246.0 199.2 L 272.0 198.5 L 298.0 197.8 L 324.0 197.0 L 350.0 196.3 L 376.0 195.6 L 402.0 194.9 L 428.0 194.2 L 454.0 193.5 L 480.0 192.8 L 506.0 192.1 L 532.0 191.4 L 558.0 190.7 L 584.0 190.0 L 610.0 189.2" stroke="#059669" stroke-width="3" fill="none"/>
+<text x="618.0" y="187.2" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">salvage</text>
+<circle cx="350.0" cy="196.3" r="6" fill="#1f2933" stroke="none"/>
+<text x="350.0" y="196.3" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif"></text>
+<text x="20.0" y="388.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">The steepest line is the guess that matters most.</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 220" width="700" height="220" role="img">
+<title>How a used car market fails. Buyers can not tell good from bad, so they offer 3.0 million. Good cars are worth 3.5 million to their owners, so those owners leave. Only bad cars remain, and the price falls to 2.0 million</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">How the good cars disappear</text>
+<text x="20.0" y="60.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Buyers can't tell which car is good</text>
+<rect x="20.0" y="72.0" width="130.0" height="50.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" fill-opacity="1"/>
+<text x="85.0" y="104.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦3.0m</text>
+<text x="85.0" y="144.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">buyers offer this</text>
+<line x1="156.0" y1="97.0" x2="279.0" y2="97.0" stroke="#dc2626" stroke-width="3"/>
+<line x1="279.0" y1="97.0" x2="270.9" y2="93.1" stroke="#dc2626" stroke-width="3"/>
+<line x1="279.0" y1="97.0" x2="270.9" y2="100.9" stroke="#dc2626" stroke-width="3"/>
+<text x="217.5" y="84.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">too low</text>
+<rect x="285.0" y="72.0" width="130.0" height="50.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" fill-opacity="1"/>
+<text x="350.0" y="104.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦3.5m</text>
+<text x="350.0" y="144.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">good owners want</text>
+<line x1="421.0" y1="97.0" x2="544.0" y2="97.0" stroke="#dc2626" stroke-width="3"/>
+<line x1="544.0" y1="97.0" x2="535.9" y2="93.1" stroke="#dc2626" stroke-width="3"/>
+<line x1="544.0" y1="97.0" x2="535.9" y2="100.9" stroke="#dc2626" stroke-width="3"/>
+<text x="482.5" y="84.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">they leave</text>
+<rect x="550.0" y="72.0" width="130.0" height="50.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5" fill-opacity="1"/>
+<text x="615.0" y="104.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">₦2.0m</text>
+<text x="615.0" y="144.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">only bad cars left</text>
+<text x="20.0" y="202.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Nobody told a lie, but the good cars are gone.</text>
+</svg>

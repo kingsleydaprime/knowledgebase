@@ -4,201 +4,248 @@ id: fd36a509-b9fd-450f-9573-08507d33deb9
 
 # Production 2: Diminishing Returns and Returns to Scale
 
-**The law of variable proportions says that adding more of one input to fixed inputs eventually adds less and less output.**
+**In a small kitchen, the eighth cook makes less food come out, not more.**
 
 ## Before you start
 <!-- bite: 7e99bbcb-1632-43d3-9aa3-ed2c33b5a9e0 -->
 
-You should know the production function and the short and long run from [[engineering-economics/31-production-1|Production 1]], and average and marginal cost from [[engineering-economics/03-cost-concepts-2|Cost Concepts 2]].
+You should know the short run and the long run from [[engineering-economics/31-production-1|Production 1]], and average and marginal cost from [[engineering-economics/03-cost-concepts-2|Cost Concepts 2]].
 
-After this lesson you will be able to:
+By the end of this lesson you can:
 
-1. calculate total, average and marginal product from a table, and use the relationships between them;
-2. state the law of variable proportions, its assumptions and its three stages, and say why firms work in stage 2;
-3. tell constant, increasing and decreasing returns to scale apart, and use the marginal and average cost relationships.
+1. find the total, the average and the marginal product;
+2. state the law of variable proportions and its three stages;
+3. say why a sensible firm stays in stage 2;
+4. use the link between marginal and average;
+5. tell the three kinds of returns to scale apart.
 
 ## What diminishing returns are
 <!-- bite: 3d316d0b-e5d3-417f-9bff-e2603dfb5e0a -->
 
-Why does the eighth cook make *fewer* meals than seven? Picture a small kitchen with one stove. One cook makes some meals. A second cook helps a lot: one chops while the other fries. A third still helps. But by the sixth cook, they're bumping into each other around the one stove, and the seventh adds almost nothing. Put in an eighth and they get in each other's way so badly that fewer meals come out.
+A buka has one stove. One cook does everything alone, and she's slow. A second cook arrives: one chops and the other fries. Wonderful! With a third and a fourth, each does one job, and food flies out.
 
-That's the law of variable proportions. The stove is the fixed input, the cooks are the variable input.
+But there's still one stove. The sixth cook waits for her turn. The seventh only washes a spoon. And the eighth stands in everybody's way, so **less** food comes out.
+
+Nobody is lazy. There are just too many hands for one stove.
+
+> **The law of variable proportions states that as more and more units of one input are added to a fixed quantity of other inputs, the extra output from each added unit will eventually fall.**
+
+It has another name: the **law of diminishing returns**. **Diminishing** means becoming smaller. Here, the cooks are the variable input, and the stove is the fixed one.
 
 ## Think of it like this
 <!-- bite: 7bc9a5e0-7184-46dd-8d9c-876c7882e7b6 -->
 
-A football team has one pitch and one goal to attack. Extra strikers help at first — more shots, more goals. But the eleventh forward does not add an eleventh forward's worth of goals; teammates crowd the same box, and the twelfth man would be standing where the ball already is. Fixed pitch, variable forwards: output rises, then each addition adds less, then (in the kitchen version) the extra cook actively spoils the soup.
+Three people push a car that won't start. It moves. Ten people push it, and it moves faster. But 30 people? There's no space at the back. Most of them are only touching each other's shoulders.
 
-**Where the analogy stops working.** Footballers can be repositioned; inputs in this lesson cannot — the fixed stove stays fixed and every extra cook works the same cramped kitchen. That fixity is the whole law: proportions, not headcount alone, decide output.
+**Where the picture stops working.** The extra people at the car do no harm. In a kitchen or a factory, they do: they block the others.
 
 ## Terms used in diminishing returns
 <!-- bite: e0fd2e44-3817-4394-988f-f4f2f321bed1 -->
 
-1. **Total product (TP)**: This is total output from all units of the variable input, $TP(n)$ at $n$ units.
-2. **Average product (AP)**: This is output per unit of variable input: $AP = \frac{TP}{n}$.
-3. **Marginal product (MP)**: This is extra output from one more unit: $MP = TP(n) - TP(n-1)$.
-4. **Law of variable proportions**: This states that adding equal amounts of one input to fixed inputs eventually adds smaller and smaller extra output, assuming unchanged technology.
-5. **Three stages**: These are increasing returns (stage 1, AP rising), diminishing returns (stage 2, TP rising slower, MP/AP falling but positive), and negative returns (stage 3, TP falling, MP negative). Rational production is in stage 2.
-6. **Returns to scale**: This is a long-run idea about *all* inputs changing together: constant (output in same proportion), increasing (more than proportion), or decreasing (less than proportion).
+1. **Total product (TP)**: This is all the output, from all the workers together.
+2. **Average product (AP)**: This is the output for each worker. $AP = TP \div L$, where $L$ is the number of workers.
+3. **Marginal product (MP)**: This is the extra output when you add one more worker.
+4. **Returns to scale**: This is what happens to the output when **all** the inputs grow together.
 
-## Total, average and marginal product
-<!-- bite: 5708bb09-6997-4b10-9f49-f3880018cdbd -->
-
-Three numbers describe what's happening:
-
-1. **Total product (TP):** This is the total output from all the units of the variable input.
-2. **Average product (AP):** This is total product divided by the number of units of the variable input: output per cook.
-3. **Marginal product (MP):** This is the extra output from one more unit of the variable input: TP(n) − TP(n − 1).
-
-## Worked example 1: the kitchen table, TP, MP and AP
+## Worked example 1: the buka with one stove
 <!-- bite: 9f9add5e-e403-4044-97f8-b325d1e8e647 -->
 
-**Formula.** $MP = TP(L) - TP(L-1)$; $AP = \frac{TP(L)}{L}$.
+**The question.** A buka has one stove. This is the number of meals it makes in a day:
 
-**Knowns:** the kitchen, with one stove and $L$ cooks (this table was added for this lesson); $TP$ by cooks: $9, 32, 63, 96, 125, 144, 147, 128$. **Want:** MP and AP per cook, and where each peaks $=?$
+| Cooks | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Meals (TP) | 9 | 32 | 63 | 96 | 125 | 144 | 147 | 128 |
 
-## Worked example 1 continued: the eight rows
-<!-- bite: 128647b6-fbd2-44bb-9309-5256d454a36c -->
+Find the average product and the marginal product for each number of cooks.
 
-| Cooks (L) | TP (meals) | MP | AP |
+**The formulas.** $AP = \dfrac{TP}{L}$ and $MP = TP(L) - TP(L - 1)$
+
+For 5 cooks:
+
+$$\begin{aligned}
+AP &= \frac{TP}{L} &&\text{put the values in} \\
+AP &= \frac{125}{5} &&\text{divide} \\
+AP &= \mathbf{25}
+\end{aligned}$$
+
+$$\begin{aligned}
+MP &= TP(5) - TP(4) &&\text{put the values in} \\
+MP &= 125 - 96 &&\text{subtract} \\
+MP &= \mathbf{29}
+\end{aligned}$$
+
+Do the same for the others:
+
+| Cooks | TP | AP | MP |
 | --- | --- | --- | --- |
 | 1 | 9 | 9 | 9 |
-| 2 | 32 | 23 | 16 |
-| 3 | 63 | 31 | 21 |
-| 4 | 96 | 33 | 24 |
-| 5 | 125 | 29 | 25 |
-| 6 | 144 | 19 | 24 |
-| 7 | 147 | 3 | 21 |
-| 8 | 128 | −19 | 16 |
+| 2 | 32 | 16 | 23 |
+| 3 | 63 | 21 | 31 |
+| 4 | 96 | 24 | **33** |
+| 5 | 125 | **25** | 29 |
+| 6 | 144 | 24 | 19 |
+| 7 | **147** | 21 | 3 |
+| 8 | 128 | 16 | −19 |
 
-MP rises to 33, then falls. AP rises to its peak of 25 at 5 cooks, then falls. TP peaks at 7 cooks, and the 8th cook makes it fall.
+![Meals a day for 1 to 8 cooks with one stove. The total rises to 147 meals at 7 cooks and falls to 128 at 8 cooks](images/ees-32-kitchen.svg)
 
-## Worked example 2: diminishing from the very first worker
-<!-- bite: e093b20e-81f4-411b-831f-2f4484808c8e -->
+Three things to see:
 
-**Formula.** Same $MP = \Delta TP$, $AP = TP/L$, now on $TP = 12L - L^2$.
-
-**Knowns:** a workshop with $TP = 12L - L^2$ meals/output units at $L = 1$ to $6$ workers. **Want:** TP, MP and AP per worker $=?$
-
-**Put in the values:** TP runs $11, 20, 27, 32, 35, 36$; MP runs $11, 9, 7, 5, 3, 1$; AP runs $11, 10, 9, 8, 7, 6$. MP falls from the first hire and sits *below* AP throughout, dragging AP down from the start — this workshop is already in diminishing returns at $L = 1$, the slip case against assuming every table starts with rising MP like the kitchen's.
-
-![Marginal product of each worker when total product is 12L minus L squared: marginal products of 11, 9, 7, 5, 3 and 1 units for workers 1 to 6, falling from the very first worker because this production function is already in diminishing returns](images/ee-32-mp-bars.svg)
-
-## The law of variable proportions
-<!-- bite: 34fa81c1-5893-4339-9f94-e53ee4e58b91 -->
-
-This law looks at output when **one input varies and the others are fixed**. In simple words: as you keep adding equal amounts of one input to fixed inputs, after some point the extra output from each addition gets smaller.
-
-**Assumptions:** technology is unchanged, at least one input is fixed, and the inputs can be combined in different proportions.
+1. The MP is highest at **4 cooks**. From the fifth one, each cook adds less.
+2. The AP is highest at **5 cooks**.
+3. The TP is highest at **7 cooks**. The eighth takes away 19 meals.
 
 ## The three stages
 <!-- bite: 76571ef2-d8d2-4965-b1bb-1a9be7832987 -->
 
-| Stage | Name | What happens |
-| --- | --- | --- |
-| 1 | Increasing returns | Total product rises at an increasing rate. Average product rises throughout. The fixed input is too large compared to the variable input. |
-| 2 | Diminishing returns | Total product still rises but at a decreasing rate. Marginal and average products both fall but stay positive. It ends where marginal product is zero and total product is at its maximum. |
-| 3 | Negative returns | Total product falls and marginal product is negative. There is too much of the variable input. |
-
-In the kitchen: stage 1 runs up to 5 cooks (AP still rising), stage 2 from 5 to 7 cooks (MP falling but positive), and stage 3 is the 8th cook (MP negative).
-
-## The stages on a graph
-<!-- bite: bc518401-a794-433c-a268-f5bda701fc34 -->
+| Stage | Where it is | What happens | In the buka |
+| --- | --- | --- | --- |
+| **1. Increasing returns** | until the AP is highest | the AP is still rising | 1 to 5 cooks |
+| **2. Diminishing returns** | until the TP is highest | the TP rises more and more slowly, and the MP falls but is still above zero | 5 to 7 cooks |
+| **3. Negative returns** | after that | the TP falls, and the MP is below zero | the 8th cook |
 
 ![Total, average and marginal product against units of the variable input for TP equals 10 L squared minus L cubed: the top panel shows total product rising steeply, flattening and peaking near L equals 6.7 before falling; the bottom panel shows marginal product rising then falling through zero at L equals 6.7, and average product peaking at L equals 5 where marginal product crosses it; dashed lines at L equals 5 and L equals 6.7 divide stages 1, 2 and 3](images/ee-variable-proportions.svg)
 
-The dashed lines mark the stage boundaries: stage 1 ends where AP peaks (and MP crosses it), and stage 2 ends where MP hits zero and TP peaks.
+The graph has two parts, one above the other. The top is the total. The bottom is the average and the marginal. The dashed lines separate the stages.
 
-## Why firms work in stage 2
+The law has **assumptions**: the technology stays the same, at least one input is fixed, and you can combine the inputs in different proportions.
+
+## Why a firm stays in stage 2
 <!-- bite: 7ece58e3-8da2-454c-908d-27fe8443199a -->
 
-A rational producer never operates in stage 1 (the fixed input is not being used well) or stage 3 (adding more input reduces output). So production happens in **stage 2**.
+1. In **stage 1**, every cook you add raises the average. The stove isn't busy enough. Why would you stop there?
+2. In **stage 3**, you pay a cook to reduce your food. Send her on leave, with love.
+3. So the choice is in **stage 2**. Exactly where depends on the wage and on the price of a meal.
 
-This links to cost: in stage 2 each extra cook adds fewer meals, so the marginal cost of each extra meal rises. And rising marginal cost is why the supply curve slopes upward ([[engineering-economics/33-supply-and-market-equilibrium|lesson 33]]).
+[[engineering-economics/42-input-markets-and-general-equilibrium|Lesson 42]] finds the exact number of workers.
 
-## Product relationships to remember
-<!-- bite: ea4697e8-c9ab-4e19-b06e-47184d7d2c20 -->
+## Worked example 2: trouble from the first worker
+<!-- bite: e093b20e-81f4-411b-831f-2f4484808c8e -->
 
-These appear in the multiple-choice questions:
+**The question.** In a small workshop, the total product is $TP = 12L - L^2$, where $L$ is the number of workers. Find the TP for 1 to 6 workers and the marginal product of each. When do diminishing returns begin?
 
-- **MP equals zero when TP is at its maximum.**
-- MP is greater than AP while AP is rising, and **MP cuts AP at the maximum of AP**.
-- MP is highest at the point of inflexion of the TP curve (where TP stops getting steeper).
+**The formula.** Put each $L$ in $TP = 12L - L^2$, then $MP = TP(L) - TP(L - 1)$
 
-Check them on the kitchen table: TP is highest at 7 cooks, where MP is nearly zero (3). MP is above AP up to 5 cooks, and AP peaks at 5.
+For 2 workers:
 
-## Cost relationships to remember
+$$\begin{aligned}
+TP(2) &= 12L - L^2 &&\text{put the value in} \\
+TP(2) &= 12 \times 2 - 2^2 &&\text{multiply} \\
+TP(2) &= 24 - 4 &&\text{subtract} \\
+TP(2) &= 20
+\end{aligned}$$
+
+| Workers | 1 | 2 | 3 | 4 | 5 | 6 |
+| --- | --- | --- | --- | --- | --- | --- |
+| TP | 11 | 20 | 27 | 32 | 35 | 36 |
+| MP | 11 | 9 | 7 | 5 | 3 | 1 |
+
+![Marginal product of each worker when total product is 12L minus L squared: marginal products of 11, 9, 7, 5, 3 and 1 units for workers 1 to 6, falling from the very first worker because this production function is already in diminishing returns](images/ee-32-mp-bars.svg)
+
+The MP falls from **the very first worker**. So don't expect every table to rise first, as in the buka.
+
+## The marginal pulls the average
 <!-- bite: 427c83c8-7e06-49ce-ab67-7824d6cd826a -->
 
-The same pattern holds for cost:
+Your CGPA is 3.50. This semester you get 4.20. What happens to your CGPA? It rises. If you get 2.90, it falls. The new score pulls the average towards itself.
 
-- TC = TFC + TVC, so TFC = TC − TVC. Average fixed cost = TFC ÷ Q. Average variable cost = the cost per unit that varies with output.
-- When **marginal cost is below average cost**, average cost is falling. **MC cuts AC at the minimum point of AC.**
+The same rule is true for products and for costs:
 
-It's like your CGPA. If this semester's GPA (the marginal) is below your CGPA (the average), your CGPA falls. If it's above, your CGPA rises. The marginal always pulls the average towards it.
+1. If the **MP is above the AP**, the AP rises. If it's below, the AP falls.
+2. So the MP crosses the AP exactly where the AP is **highest**.
+3. If the **MC is below the AC**, the AC falls. If it's above, the AC rises.
+4. So the MC crosses the AC exactly where the AC is **lowest**.
+5. When the TP is at its **maximum**, the MP is **zero**.
 
-## Worked example 3: marginal cost pulling average cost down
+![The average cost curve falls and then rises like the letter U. The marginal cost line crosses it at its lowest point](images/ees-32-u.svg)
+
+Look at how the average cost first falls and then rises, like the letter U. It falls because the rent is shared by more units. It rises because the workers begin to crowd each other. The bottom of the U is the cheapest output for this factory.
+
+## Worked example 3: one cheap unit
 <!-- bite: ea7b2a5f-6d5f-4553-8174-eae79b96e8c9 -->
 
-**Formula.** $AC_{\text{new}} = \frac{TC_{\text{old}} + MC}{Q+1}$; while $MC < AC$, the average falls.
+**The question.** A firm makes 100 units at an average cost of ₦50. The 101st unit costs ₦35 to make. What is the new average cost?
 
-**Knowns:** average cost is ₦50 at $Q = 100$ units (so $TC = ₦5{,}000$); the 101st unit costs $MC = ₦35$ to make. **Want:** $AC$ at $101$ units $=?$
+**The formula.** $AC = \dfrac{\text{old total cost} + MC}{\text{new output}}$
 
-**Put in the values:** $AC_{101} = \frac{5{,}000 + 35}{101} = \frac{5{,}035}{101} = \mathbf{₦49.85}$ — down from ₦50.00, because the marginal unit pulled the average toward its own ₦35, exactly the CGPA logic above. While MC stays below AC, AC keeps falling; MC crosses AC at AC's minimum.
+**What we know:** the old total cost is 100 × 50 = ₦5,000, and $MC$ = ₦35. **What we want:** the new $AC$ = ?
 
-![Marginal cost pulling average cost down: average cost is 50.00 naira at 100 units, and one more unit at a marginal cost of 35 naira pulls the average at 101 units down to 49.85 naira](images/ee-32-cost-pull.svg)
+$$\begin{aligned}
+AC &= \frac{\text{old total} + MC}{\text{new output}} &&\text{put the values in} \\
+AC &= \frac{5{,}000 + 35}{101} &&\text{add} \\
+AC &= \frac{5{,}035}{101} &&\text{divide} \\
+AC &= \mathbf{49.85}
+\end{aligned}$$
+
+It fell from ₦50 to **₦49.85**. One cheap unit pulled the average down a little, just as one good result pulls up your CGPA a little.
 
 ## Returns to scale
 <!-- bite: d8f15c13-992b-4924-b751-7d0c84f26625 -->
 
-The law above changes **one** input. **Returns to scale** asks what happens when **all** inputs increase in the same proportion. It's a long-run idea.
+So far, only the cooks changed. What if you open a kitchen twice as big, with two stoves and twice the cooks? Now **all** the inputs grow, so this is the long run.
 
-- **Constant returns:** output rises in the same proportion. Doubling all inputs doubles output.
-- **Increasing returns:** output rises by more than the proportion. Doubling inputs more than doubles output.
-- **Decreasing returns:** output rises by less than the proportion. Doubling inputs gives less than double output.
+> **Returns to scale describe how output changes when all inputs are increased in the same proportion.**
 
-On an isoquant map, constant returns means equal gaps between successive isoquants along a straight line from the origin. (The constant case matters most; the other two are stated briefly.)
+If you double everything:
 
-Increasing returns to scale is the production side of the economies of scale you met in capacity factoring ([[engineering-economics/20-cost-estimation-2|lesson 20]]). Production sets cost, and cost sets what producers will supply. Supply is next.
+1. **Constant returns:** the output also doubles.
+2. **Increasing returns:** the output more than doubles. Big machines and workers with one special job each help.
+3. **Decreasing returns:** the output doesn't double. The firm is too big to control, and messages get lost.
 
-## Worked example 4: returns to scale, three traced cases
+## Worked example 4: three factories double everything
 <!-- bite: 5d64e252-dd72-4a2e-b74d-eb18ab58f60f -->
 
-**Formula.** Compare output multiplier with input multiplier when *all* inputs scale together: equal $\Rightarrow$ constant, greater $\Rightarrow$ increasing, smaller $\Rightarrow$ decreasing returns.
+**The question.** Three factories each make 1,000 units. Each one doubles all its inputs. Now A makes 2,000, B makes 2,600 and C makes 1,300. What are the returns to scale of each?
 
-**Knowns:** three factories each double every input from a base of $1{,}000$ units. **Want:** classify each $=?$
+**The formula.** $\text{Growth of output} = \dfrac{\text{new output}}{\text{old output}}$, compared with 2, because the inputs were multiplied by 2.
 
-**Put in the values:**
+$$\begin{aligned}
+\text{Factory A} &= \frac{2{,}000}{1{,}000} &&\text{divide} \\
+\text{Factory A} &= \mathbf{2}
+\end{aligned}$$
 
-## Worked example 4 continued: three factories classified
-<!-- bite: d32acb33-6dd5-47f0-a820-81363b69e928 -->
+$$\begin{aligned}
+\text{Factory B} &= \frac{2{,}600}{1{,}000} &&\text{divide} \\
+\text{Factory B} &= \mathbf{2.6}
+\end{aligned}$$
 
-| Factory | Output at ×2 inputs | Output × | Returns to scale |
-| --- | --- | --- | --- |
-| A | 2,000 | ×2.0 | Constant |
-| B | 2,600 | ×2.6 | Increasing |
-| C | 1,300 | ×1.3 | Decreasing |
+$$\begin{aligned}
+\text{Factory C} &= \frac{1{,}300}{1{,}000} &&\text{divide} \\
+\text{Factory C} &= \mathbf{1.3}
+\end{aligned}$$
 
 ![Returns to scale from a base output of 1,000 units when all inputs double: constant returns give 2,000 units, increasing returns give 2,600 units, and decreasing returns give only 1,300 units](images/ee-32-scale-bars.svg)
 
-Note the trap the quiz below springs: doubling *one* input with diminishing returns is a different law entirely. Returns to scale moves every input together.
+A has **constant** returns, B has **increasing** returns, and C has **decreasing** returns. Factory C should think twice before growing again.
+
+## Diminishing returns or decreasing returns?
+<!-- bite: 632ec012-22f4-4d9c-92f2-74c1d91d2c64 -->
+
+They sound alike, and examiners know it.
+
+| | Diminishing returns | Decreasing returns to scale |
+| --- | --- | --- |
+| What grows | one input | all the inputs |
+| Which run | the short run | the long run |
+| Example | more cooks, one stove | two full kitchens |
 
 ## Common pitfalls
 <!-- bite: 18edd450-d556-447f-b417-2265da7f1ca9 -->
 
-1. **Reading MP as TP.** MP is the *extra* output of one more unit ($\Delta TP$), not the total. The kitchen's 8th cook contributes MP $=-19$ while TP is still $128$.
-2. **Dividing TP by the wrong count.** AP divides by units of the *variable* input only (cooks), never by fixed inputs like the one stove.
-3. **Placing stage boundaries by TP alone.** Stage 1 ends where AP peaks (MP crosses AP), stage 2 where MP hits zero and TP peaks — table in worked example 1: $5$ cooks and $7$ cooks respectively.
-4. **Operating in stage 3 because TP is still large.** TP $=128$ at 8 cooks is *less* than $147$ at 7. Negative MP means the extra input destroys output, however big the total still looks.
-5. **Confusing diminishing returns with returns to scale.** One input varied (short run, worked examples 1–2) versus all inputs varied (long run, worked example 4). The quiz swaps these deliberately.
-6. **Reversing the MC–AC rule.** MC below AC pulls AC *down*; MC above AC pulls it *up*; MC $=$ AC only at AC's minimum (worked example 3).
+1. **Dividing the TP by the number of stoves.** The AP uses the **variable** input, the workers.
+2. **Reading the MP of 7 cooks as 147.** That's the total. The seventh cook added 3.
+3. **Saying that diminishing returns means the TP falls.** The TP still rises in stage 2, only more slowly.
+4. **Ending stage 1 where the MP is highest.** It ends where the **AP** is highest.
+5. **Using "diminishing returns" when all the inputs changed.** That's returns to scale.
+6. **Thinking that the AC falls only when the MC falls.** The MC may already be rising. The AC falls as long as the MC is **below** it.
 
-## Limits: fixed means fixed, until it isn't
+## Limits: fixed today isn't fixed forever
 <!-- bite: f5ad5c63-672a-4224-bf57-1a1a0a69bc38 -->
 
-- **The law holds the fixed input truly fixed.** Buy a second stove and the kitchen starts a new TP schedule — stage boundaries move with the fixed input's size.
-- **Technology is frozen by assumption.** A better recipe shifts every TP value up and can erase diminishing returns over the observed range; the law describes proportions, not inventions.
-- **Tables are discrete, curves are continuous.** The graph's peaks at $L = 5$ and $L = 6.7$ interpolate between table rows; treating $5.0$ cooks as an operational target rather than a boundary marker over-reads the model.
+1. **Buy a second stove, and the table changes.** Every number in worked example 1 is for one stove only.
+2. **A new technology moves everything.** The law assumes that the method stays the same.
+3. **It doesn't tell you when.** It only says that the extra output will fall **eventually**.
+4. **Workers are not identical.** The law treats each cook as equally good.
 
 ## Check your understanding
 <!-- bite: 8cfe7353-a4a4-4c79-901d-2f2382b3e915 -->
@@ -277,7 +324,7 @@ Try each one before you open the answer.
 ## Check your understanding: worked problems
 <!-- bite: df45ed40-2a4f-4fc7-b674-a83b1b71b594 -->
 
-Work each one out on paper first, then type your answer.
+Take a pen, a paper and a calculator for these.
 
 1. <!-- q: exact id="d6e9ee21" answer="25" -->
    A bakery's total product is 120 loaves with 5 bakers and 145 loaves with 6 bakers. What is the marginal product of the 6th baker?
@@ -307,26 +354,31 @@ Work each one out on paper first, then type your answer.
 
    <details><summary>Answer</summary>
 
-   Decreasing returns to scale: inputs ×3 but output only ×2.4 — less than proportional. (All inputs moved together, so this is returns to scale, not diminishing returns to one input.)
+   Decreasing returns to scale: inputs ×3 but output only ×2.4, less than proportional. (All inputs moved together, so this is returns to scale, not diminishing returns to one input.)
 
    </details>
 
 ## Before moving on
 <!-- bite: 1f1cc88a-0d14-43dc-9256-44cd8d6a176d -->
 
-You can work total, average and marginal product, explain the three stages and why firms choose stage 2, use the product and cost relationships, and classify returns to scale. **Next:** [[engineering-economics/33-supply-and-market-equilibrium|Supply and Market Equilibrium]].
+You can find the TP, the AP and the MP, name the three stages, and tell the two kinds of "returns" apart. If you can explain the eighth cook to your aunt who owns a buka, move on.
+
+**Next:** [[engineering-economics/33-supply-and-market-equilibrium|Supply and Market Equilibrium]]. The buyers want a low price, and the sellers want a high one. They've never held a meeting. So who decides the price of tomatoes?
 
 ## Related
 <!-- bite: a8e41dfc-690f-4f3f-8a5f-6ed7a33b4586 -->
 
-- Previous: [[engineering-economics/31-production-1|31 — Production 1]] — isoquants and MRTS, the two-input picture behind these one-input tables.
-- [[engineering-economics/index|Engineering economics map]]
+- [[engineering-economics/31-production-1|Production 1]]: isoquants, and the short and the long run.
+- [[engineering-economics/20-cost-estimation-2|Cost Estimation 2]]: economies of scale.
+- [[engineering-economics/index|Engineering Economics]]: all the lessons in order.
 
 ## About this lesson
 <!-- bite: 59542d8e-4f1c-47c7-929c-c739f70e0648 -->
 
-**Level:** Beginner. **Covers:** total, average and marginal product, the law of variable proportions with stages, why firms work in stage 2, product/cost relationships, and returns to scale, in four worked examples (the kitchen table with the existing TP/AP/MP graph, a fresh $TP=12L-L^2$ table already diminishing from worker 1, marginal cost pulling average cost down traced numerically, and three returns-to-scale cases classified), each pictured, with pitfalls and limits bites and a worked-problems quiz.
+Part 2 of 2 on production.
 
-**Where it sits:** part 2 of 2 on production.
+**Level:** Beginner.
 
-**Source:** the author's own GEG 501 note, sections 11 and 14.4. The kitchen table was added for this lesson; it and the graph come from TP = 10L² − L³ in `scripts/diagrams/engineering_economics.py`.
+**Covers:** total, average and marginal product, the law of variable proportions and its three stages, the link between marginal and average, and returns to scale, with four worked examples.
+
+**Source:** the author's own GEG 501 note, sections 11 and 14.4. The table of the buka comes from $TP = 10L^2 - L^3$, and was made for this lesson.

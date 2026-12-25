@@ -130,26 +130,27 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/19-cost-estimation-1#Time-series estimation|Time-series estimation]]
    - [[engineering-economics/19-cost-estimation-1#Worked example 5: next year's fuel|Worked example 5: next year's fuel]]
    - [[engineering-economics/19-cost-estimation-1#Limits: what these techniques can't do|Limits: what these techniques can't do]]
-   - [[engineering-economics/20-cost-estimation-2#B1. Parametric estimation|Parametric estimation]]
-   - [[engineering-economics/20-cost-estimation-2#Worked example 1 continued: the curve and a fresh equation|Worked example 1 continued: the curve and a fresh equation]]
-   - [[engineering-economics/20-cost-estimation-2#B2. Capacity factoring (power-sizing model)|Capacity factoring]]
-   - [[engineering-economics/20-cost-estimation-2#Worked example 2 continued: scaling up, then down|Worked example 2 continued: scaling up, then down]]
+   - [[engineering-economics/20-cost-estimation-2#Parametric estimation|Parametric estimation]]
+   - [[engineering-economics/20-cost-estimation-2#Worked example 1: a storage tank|Worked example 1: a storage tank]]
+   - [[engineering-economics/20-cost-estimation-2#Capacity factoring|Capacity factoring]]
+   - [[engineering-economics/20-cost-estimation-2#Worked example 2: a power plant twice as big|Worked examples]] (2)
    - [[engineering-economics/20-cost-estimation-2#Economies of scale|Economies of scale]]
    - [[engineering-economics/20-cost-estimation-2#Internal and external economies of scale|Internal and external economies of scale]]
    - [[engineering-economics/20-cost-estimation-2#Telling internal from external|Telling internal from external]]
-   - [[engineering-economics/20-cost-estimation-2#C. Detailed (bottom-up) estimation|C. Detailed (bottom-up) estimation]]
-   - [[engineering-economics/20-cost-estimation-2#Worked example 3: building a detailed estimate bottom-up|Worked examples]] (2)
-   - [[engineering-economics/20-cost-estimation-2#Adjusting old costs for inflation (cost index method)|Cost indexes]]
-   - [[engineering-economics/20-cost-estimation-2#Worked example 4 continued: scaling by the index|Worked example 4 continued: scaling by the index]]
-   - [[engineering-economics/20-cost-estimation-2#Limits: formulas fitted to the past|Limits: formulas fitted to the past]]
-   - [[engineering-economics/21-cost-estimation-3#The 80% learning curve|The learning curve]]
-   - [[engineering-economics/21-cost-estimation-3#Worked example 1 continued: hours at each doubling|Worked examples]] (3)
-   - [[engineering-economics/21-cost-estimation-3#Learning curve: managerial implications (general knowledge)|Learning curve: managerial implications (general knowledge)]]
-   - [[engineering-economics/21-cost-estimation-3#More implications, and the limits|More implications, and the limits]]
+   - [[engineering-economics/20-cost-estimation-2#Detailed estimation|Detailed estimation]]
+   - [[engineering-economics/20-cost-estimation-2#Worked example 4: adding up a small plant|Worked example 4: adding up a small plant]]
+   - [[engineering-economics/20-cost-estimation-2#Old prices, new prices|Cost indexes]]
+   - [[engineering-economics/20-cost-estimation-2#Worked example 5: a 2018 bridge today|Worked example 5: a 2018 bridge today]]
+   - [[engineering-economics/20-cost-estimation-2#Limits: formulas only know the past|Limits: formulas only know the past]]
+   - [[engineering-economics/21-cost-estimation-3#The easy way: count the doublings|The learning curve]]
+   - [[engineering-economics/21-cost-estimation-3#Worked example 1: an 85% curve|Worked example 1: an 85% curve]]
+   - [[engineering-economics/21-cost-estimation-3#The formula for any unit|The formula for any unit]]
+   - [[engineering-economics/21-cost-estimation-3#Worked example 2: the tenth unit|Worked examples]] (2)
+   - [[engineering-economics/21-cost-estimation-3#What it means for a manager|What it means for a manager]]
    - [[engineering-economics/21-cost-estimation-3#Causes of error in cost estimation|Causes of error in cost estimation]]
-   - [[engineering-economics/21-cost-estimation-3#Worked example 3: scope creep, priced|Worked examples]] (2)
+   - [[engineering-economics/21-cost-estimation-3#Worked example 4: the bungalow that grew|Worked example 4: the bungalow that grew]]
    - [[engineering-economics/21-cost-estimation-3#Best practices|Best practices]]
-   - [[engineering-economics/21-cost-estimation-3#Limits: where the curve stops learning|Limits: where the curve stops learning]]
+   - [[engineering-economics/21-cost-estimation-3#Limits: when the learning stops|Limits: when the learning stops]]
 9. **[[planning-and-scheduling/24-crashing-1|Reducing project lead time]]**
    - [[planning-and-scheduling/24-crashing-1#What crashing is|What crashing is]] *(asked in past papers)*
    - [[planning-and-scheduling/24-crashing-1#The cost slope|The cost slope]] *(asked in past papers)*

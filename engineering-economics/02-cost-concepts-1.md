@@ -4,149 +4,178 @@ id: 7956b252-296c-4ce6-a8e1-374e8041a2ae
 
 # Cost Concepts 1: The Types of Cost
 
-**A cost is a resource you give up to achieve something.**
+**Two costs can be exactly the same amount, and one of them should change your decision while the other should not.**
 
 ## Before you start
 <!-- bite: 12b0082f-3721-4e9b-8361-76ec8c4da79e -->
 
 You should have read [[engineering-economics/01-introduction-to-engineering-economics|Introduction to Engineering Economics]].
 
-After this lesson you will be able to:
+By the end of this lesson you can:
 
-1. define fixed, variable, sunk, opportunity and incremental cost, with an example of each;
-2. read the fixed and variable parts from a cost equation like y = 10 + 5x;
-3. describe the other classifications: semi-variable, direct and indirect, product and period, relevant and irrelevant, and real cost;
-4. tell an explicit cost from an implicit one, and find the accounting and economic profit.
+1. tell fixed, variable and semi-variable costs apart;
+2. read a cost equation and use it;
+3. spot a sunk cost and leave it out of a decision;
+4. explain opportunity cost and incremental cost;
+5. find the accounting profit and the economic profit of a business.
 
 ## What cost concepts are
 <!-- bite: ebc7375c-c00b-48ca-80c7-1e5d7610c2ec -->
 
-You have already paid for a design, so should it decide what you build next? Every decision in engineering economics is a comparison of costs and benefits, so you need to know the types of cost.
+Mama Put pays rent for her shop. She also buys rice, and last week she paid a man to paint a signboard that has already fallen down. All three are "money she spent". But they don't behave the same way:
 
-Why sort them into types? Because not every cost should affect every decision. A fee you've already paid can't be got back whichever option you pick, so it shouldn't sway you. A cost that rises with every unit you make matters a lot when you're deciding how much to make. This lesson gives the types, and [[engineering-economics/03-cost-concepts-2|lesson 03]] puts numbers on them.
+1. The rent is the same whether 10 people eat or 100.
+2. The rice grows with every plate.
+3. The signboard money is gone, whatever she does next.
+
+If you treat them all the same, you'll make bad decisions. So we give each kind a name.
+
+> **Cost concepts are the different ways of classifying costs, so that you can see how each cost behaves and whether it matters to a decision.**
+
+**Classifying** means putting things into groups.
 
 ## Think of it like this
 <!-- bite: 29013314-976a-446c-a5e2-f88888cdaabb -->
 
-Think of a small food shop. Rent for the shop is the same whether ten customers come or a hundred — that part does not move. Rice and oil, though, are used up plate by plate: cook more plates, buy more ingredients. And money you already spent on last month's spoiled stock is gone whatever you cook today. Separating "stays the same", "grows with every plate" and "already gone" is exactly sorting costs into types.
+You're travelling from Lagos to Ibadan in your own car. The insurance is paid for the whole year, so it doesn't care about this trip. The fuel depends on how far you go. And yesterday you bought a ticket for a bus you missed. That money is gone.
 
-**Where the analogy stops working.** Real costs are not always one or the other. An electricity bill mixes a fixed standing charge with a per-unit charge, and a cost that is fixed for a small decision can become variable if you scale the whole factory up. The questions in the picture below sort each cost for the decision in front of you, not for all time.
+So when a friend asks, "What will this trip cost you?", you count the fuel. You don't count the insurance or the lost ticket.
+
+**Where the picture stops working.** If you drive to Ibadan every day, the car wears out and the insurance may go up. A cost that doesn't change for a small decision can change for a big one.
 
 ## Terms used in costs
 <!-- bite: 0aff0d12-46eb-4289-8d14-ffcff5142ee9 -->
 
-1. **Fixed cost**: This is a cost that stays the same whatever the output. Shop rent is the example: it is due whether you sell one plate or a hundred.
-2. **Variable cost**: This is a cost that changes with the level of output. Ingredients are the example: more plates cooked means more rice bought.
-3. **Sunk cost**: This is a cost already committed that cannot be recovered, such as a fee paid before work starts. Because it is gone either way, it should not affect the next decision.
-4. **Opportunity cost**: This is the value of the next best alternative you give up. Money spent on one project cannot also be spent on another.
-5. **Incremental cost**: This is the extra cost caused by one specific action, such as expanding production. It can include a new fixed cost like a machine bought for the expansion.
-6. **Semi-variable (mixed) cost**: This is a cost with a fixed part and a variable part in one bill, like a phone bill with line rental plus charges for use.
+1. **Output**: This is how many units you make or sell in a period: plates, loaves, kilometres.
+2. **Fixed cost**: This is a cost that stays the same whatever the output. Example: shop rent.
+3. **Variable cost**: This is a cost that changes with the output. Example: rice.
+4. **Semi-variable cost**: This is also known as a **mixed cost**. It has a fixed part and a variable part. Example: a phone plan with a monthly fee plus a charge for extra calls.
+5. **Sunk cost**: This is money already spent that you can't get back. Example: the bus ticket.
+6. **Opportunity cost**: This is the value of the next best thing you gave up. Example: if you use your savings to buy a fridge, you give up the interest they would earn.
+7. **Incremental cost**: This is the extra cost that one decision brings. Example: everything you must pay to open on Sundays too.
 
-## Basic cost concepts
-<!-- bite: 011d8d29-95cb-4375-a58e-a43af4a6f4c8 -->
-
-| Cost | Meaning | Example |
-| --- | --- | --- |
-| Fixed cost | Stays the same whatever the output | Rent, salary of permanent staff, insurance |
-| Variable cost | Changes with the level of output or activity | Raw materials: build more bridges, buy more material |
-| Sunk cost | Already committed and cannot be recovered, so it should not affect future decisions | A government fee paid before you build a refinery |
-| Opportunity cost | The value of the next best alternative you give up | Money put in one project cannot be used in another |
-| Incremental cost | The extra cost of one specific action | Expanding production, adopting a new technology |
-
-## How the basic costs connect
-<!-- bite: 0f17edac-9c46-445a-87cf-ad999f4d51c4 -->
-
-A few connections between these:
-
-- Because resources are scarce, every choice has an opportunity cost. That is why opportunity cost forces engineers to think about trade-offs. It is a concept, so you usually cannot put a figure on it.
-- Variable cost can go up or down with output. Incremental cost deals only with the **increase** caused by a decision, and it can include a new fixed cost (for example buying a new machine to expand).
-- Variable cost is tied to production only. Maintaining a car is not a variable cost of production.
-- Sunk costs are ignored in comparisons because they are the same whichever option you pick. This comes back as "relevant cash flows only" when we compare alternatives in [[engineering-economics/11-comparing-alternatives-1|lesson 11]].
-
-## The simple cost equation
+## Fixed and variable cost together
 <!-- bite: 666cd161-174d-45d8-b6db-ee39eb843919 -->
 
-Total cost is the fixed cost plus the variable cost of every unit you make. In symbols:
+Add the two, and you have the total cost:
 
 $$\text{Total cost} = \text{fixed cost} + \text{variable cost per unit} \times \text{output}$$
 
-For example y = 10 + 5x has a fixed cost of 10 (the intercept) and a variable cost of 5 per unit (the slope). Making 20 units costs 10 + 5 × 20 = 110. The 10 is there even if you make nothing.
+Many books write this as $y = a + bx$. The number standing alone, $a$, is the fixed cost. The number joined to $x$ is the variable cost of one unit.
 
-Keep this straight line in your head. It comes back in break-even analysis ([[engineering-economics/26-break-even-analysis-1|lesson 26]]), where it meets a revenue line.
-
-## Seeing the simple cost equation
-<!-- bite: 1d64fb49-db3d-49a9-82f1-21e35e9e9e04 -->
-
-![Total cost line for a fresh cost equation, fixed cost 8,000 naira plus 55 naira a unit: the line starts at 8,000 on the cost axis and reaches 16,250 naira at 150 units](images/ee-lonely02-costline.svg)
-
-Read the equation as a picture: it leaves the axis at the fixed cost and climbs by the variable cost per unit — the same shape worked example 1 then reads off.
-
-## Worked example 1: reading a cost equation
-<!-- bite: ab8644c2-25f4-428a-91b0-f18d82f72353 -->
-
-**Formula.** Total cost is the fixed cost plus the variable cost of every unit: $\text{Total cost} = \text{fixed cost} + \text{variable cost per unit} \times \text{output}$.
-
-**Knowns:** $y = 10 + 5x$, so the fixed cost is $10$ (the number standing alone) and the variable cost is $5$ per unit. Output $x = 20$.
-
-**Want:** $\text{Total cost at } x = 20 = ?$
-
-**Put in the values:** $\text{Total cost} = 10 + 5 \times 20 = 10 + 100 = \mathbf{110}$.
-
-## Seeing worked example 1
-<!-- bite: e95309d7-d3e1-41cf-b79c-ea89e75d85b9 -->
+So when you see $y = 10 + 5x$, read it as: "I pay 10 even if I make nothing, and 5 more for each unit."
 
 ![Total cost line for y equals 10 plus 5x: at zero output the total cost is the fixed cost 10, the line rises by 5 for every extra unit, and making 20 units costs 110](images/ee-02-cost-equation.svg)
 
-The picture is the equation drawn: it leaves the cost axis at the fixed cost, $10$, and climbs $5$ with every unit. The marked point is worked example 1's answer.
+The line doesn't start at zero. It starts at the fixed cost. Remember this line, because it comes back in [[engineering-economics/26-break-even-analysis-1|break-even analysis]].
 
-## Worked example 2: making nothing still costs
-<!-- bite: ff7ee38b-2118-4607-a807-39f6c483df47 -->
+## Worked example 1: a snack stand
+<!-- bite: ab8644c2-25f4-428a-91b0-f18d82f72353 -->
 
-**Formula.** The same cost equation. **Knowns:** $y = 10 + 5x$ as before, but now $x = 0$. **Want:** $\text{Total cost at } x = 0 = ?$
+**The question.** A snack stand pays ₦8,000 a day for its space and ₦55 for each snack it makes. What is the total cost of a day with (a) 150 snacks and (b) no snacks at all?
 
-**Put in the values:** $\text{Total cost} = 10 + 5 \times 0 = \mathbf{10}$. The $10$ fixed cost is there even if you make nothing — that is what "fixed" means. Dropping it at zero output is the slip this example exists to catch; look at the red point where the line meets the axis in the picture above.
+**The formula.** $\text{Total cost} = \text{fixed cost} + \text{variable cost per unit} \times \text{output}$
 
-## Worked example 3: money already gone does not vote
-<!-- bite: b04dccaa-2e7d-4ebf-97fb-4584306e3323 -->
+**What we know:** fixed cost = ₦8,000, variable cost = ₦55 a snack. **What we want:** the total cost at 150 and at 0 = ?
 
-**Formula.** Sort each amount with three questions — already paid and unrecoverable? changes per unit? same however much you make? — then compare only the amounts that change with the decision.
+**(a) 150 snacks:**
 
-**Knowns:** a firm has already paid ₦2,000,000 for a design. Finishing it needs ₦7,000,000 more; abandoning it costs a ₦1,000,000 penalty. **Want:** which future amount matters, and by how much do the two futures differ?
+$$\begin{aligned}
+\text{Total cost} &= \text{fixed} + \text{variable} \times \text{output} &&\text{put the values in} \\
+\text{Total cost} &= 8{,}000 + 55 \times 150 &&\text{multiply} \\
+\text{Total cost} &= 8{,}000 + 8{,}250 &&\text{add} \\
+\text{Total cost} &= \mathbf{16{,}250}
+\end{aligned}$$
 
-## Worked example 3 continued: only future money votes
-<!-- bite: 06efd15c-78f1-4538-b613-c596fcddb6a0 -->
+**(b) No snacks:**
 
-**Put in the values:** the ₦2,000,000 is sunk — spent in both futures, so it cannot vote. The futures differ by $7{,}000{,}000 - 1{,}000{,}000 = \mathbf{₦6{,}000{,}000}$ of future money. That ₦6,000,000, not the ₦2,000,000 already gone, is what the decision should weigh.
+$$\begin{aligned}
+\text{Total cost} &= \text{fixed} + \text{variable} \times \text{output} &&\text{put the values in} \\
+\text{Total cost} &= 8{,}000 + 55 \times 0 &&\text{multiply} \\
+\text{Total cost} &= 8{,}000 + 0 &&\text{add} \\
+\text{Total cost} &= \mathbf{8{,}000}
+\end{aligned}$$
 
-![Sorting a cost with three questions: if it is already paid and cannot be recovered it is a sunk cost to ignore, if it changes with each unit made it is a variable cost to count per unit, and if it is the same however much you make it is a fixed cost to count once per period](images/ee-02-cost-sorting.svg)
+![Total cost line for a fresh cost equation, fixed cost 8,000 naira plus 55 naira a unit: the line starts at 8,000 on the cost axis and reaches 16,250 naira at 150 units](images/ee-lonely02-costline.svg)
 
-## Worked example 4: a bill with both parts in it
+It rained, nobody came, and you still paid **₦8,000**. That's what "fixed" means.
+
+## Worked example 2: an electricity bill
 <!-- bite: e839a48d-feaa-420f-a250-9b3128014c9e -->
 
-**Formula.** A semi-variable total is a fixed charge plus a per-unit charge times usage: $\text{Total} = \text{fixed charge} + \text{rate} \times \text{usage}$.
+**The question.** A shop's electricity bill has a fixed charge of ₦6,000 a month, plus ₦85 for every kilowatt-hour (kWh) used. It used 240 kWh this month. What is the bill?
 
-**Knowns:** standing charge ₦6,000 a month, ₦85 per kilowatt-hour, usage $240$ kilowatt-hours. **Want:** $\text{Total bill} = ?$
+**The formula.** $\text{Bill} = \text{fixed charge} + \text{rate} \times \text{units used}$
 
-**Put in the values:** $\text{Total} = 6{,}000 + 85 \times 240 = 6{,}000 + 20{,}400 = \mathbf{₦26{,}400}$.
+**What we know:** fixed charge = ₦6,000, rate = ₦85, units = 240. **What we want:** the bill = ?
+
+$$\begin{aligned}
+\text{Bill} &= \text{fixed charge} + \text{rate} \times \text{units} &&\text{put the values in} \\
+\text{Bill} &= 6{,}000 + 85 \times 240 &&\text{multiply} \\
+\text{Bill} &= 6{,}000 + 20{,}400 &&\text{add} \\
+\text{Bill} &= \mathbf{26{,}400}
+\end{aligned}$$
 
 ![Semi-variable electricity cost: a fixed standing charge of 6,000 naira plus 85 naira for every kilowatt-hour used, so 240 kilowatt-hours cost 26,400 naira; the line starts at 6,000 on the cost axis, not at zero](images/ee-02-semivariable.svg)
 
-## Other cost classifications (from the textbook material)
+One bill, two kinds of cost inside it. That is a **semi-variable** cost. When you see one, split it into its two parts first.
+
+## Sunk cost: money that is gone
+<!-- bite: ab7d6460-a5c5-4571-9b4c-61fe1db17b6c -->
+
+You paid ₦3,000 to watch a film. After 20 minutes you know that it's terrible. Do you stay because you paid?
+
+The ₦3,000 is gone if you stay, and it's gone if you leave. So it can't help you choose. The only question is: what is the best use of the next two hours?
+
+> **A sunk cost is a cost that has already been paid and can't be recovered, whatever you decide.**
+
+**Recovered** means got back. So the rule is: **ignore sunk costs**. Look only at what happens from today.
+
+It's easy to say and hard to do. Governments finish bad projects "because we have already spent so much". That's the film again, with more zeros.
+
+## Worked example 3: finish the building or stop?
+<!-- bite: b04dccaa-2e7d-4ebf-97fb-4584306e3323 -->
+
+**The question.** A firm paid ₦2,000,000 for the design of a warehouse. To finish the warehouse it must pay another ₦7,000,000. If it stops now, it pays a penalty of ₦1,000,000 to the builder. How much more does finishing cost than stopping?
+
+**The formula.** $\text{Extra cost of finishing} = \text{future cost of finishing} - \text{future cost of stopping}$
+
+**What we know:** finishing = ₦7,000,000 from now, stopping = ₦1,000,000 from now, and ₦2,000,000 already paid. **What we want:** the extra cost = ?
+
+The ₦2,000,000 is spent in both cases, so it's a sunk cost. Leave it out.
+
+$$\begin{aligned}
+\text{Extra cost} &= \text{finishing} - \text{stopping} &&\text{put the values in} \\
+\text{Extra cost} &= 7{,}000{,}000 - 1{,}000{,}000 &&\text{subtract} \\
+\text{Extra cost} &= \mathbf{6{,}000{,}000}
+\end{aligned}$$
+
+So the question for the firm is: is a finished warehouse worth at least **₦6,000,000** to us? If yes, finish it. If no, stop, even though it hurts.
+
+![Sorting a cost with three questions: if it is already paid and cannot be recovered it is a sunk cost to ignore, if it changes with each unit made it is a variable cost to count per unit, and if it is the same however much you make it is a fixed cost to count once per period](images/ee-02-cost-sorting.svg)
+
+## Opportunity cost and incremental cost
+<!-- bite: 3f6c57cb-fcc2-465a-8093-22a2076ab4eb -->
+
+**Opportunity cost.** You have ₦500,000. You can buy a freezer, or put the money in a savings account that pays ₦50,000 a year. You buy the freezer. Nobody sends you a bill for ₦50,000, but you've given it up. That's your opportunity cost.
+
+> **Opportunity cost is the value of the next best alternative that you give up when you make a choice.**
+
+Only the **next best** one counts, not all of them added together. It exists because money, time and space are limited. If you use them here, you can't use them there.
+
+**Incremental cost.** A bakery wants to start baking at night. It needs more flour and gas (variable), a night baker, and one more oven (a new fixed cost). Add all of them, and you have the incremental cost of that decision.
+
+So incremental cost is not the same as variable cost. It can have new fixed costs inside it.
+
+## More ways to sort costs
 <!-- bite: fafe1e3c-1031-4b76-beb4-d760f47ce6a0 -->
 
-The textbook sorts costs in a few more ways. Each pair answers a different question.
+Each pair answers a different question.
 
-- **Semi-variable (mixed) cost:** has a fixed part and a variable part. A phone bill is the usual example: a fixed line rental plus a charge for use. It moves in the same direction as output but not in direct proportion.
-- **Direct and indirect cost:** direct costs can be traced to a product (raw materials, wages of the workers who make it). Indirect costs are shared overheads (factory manager's salary, rent, supervision, security, utilities, depreciation of machines).
-- **Product and period cost:** product costs are tied to making the goods (direct materials, direct labour, variable factory overhead). Period costs are not tied to production, such as fixed costs for the period.
-
-## Relevant, irrelevant and real cost
-<!-- bite: 99160ae5-f171-4be4-a9d6-eb86319a7238 -->
-
-- **Relevant and irrelevant cost:** relevant costs change with a decision (incremental costs, opportunity costs, out-of-pocket costs). Irrelevant costs will not change whatever you decide, so you ignore them.
-- **Real cost:** the sacrifice society makes to produce something (the worker's effort, pollution, the saver's waiting), beyond the money paid. It is hard to measure, so money cost is used in practice.
-
-Notice that sunk cost is the classic irrelevant cost: it's gone, whatever you choose.
+1. **Can I trace it to one product?** Flour and the baker's wage go into the bread, so they are **direct costs**. The manager's salary, the security guard and the cleaning are shared by everything, so they are **indirect costs**. Another name for indirect costs is **overheads**.
+2. **Does it belong to the goods or to the month?** The cost of making the goods is a **product cost**. A cost that comes because time passes, such as the office rent, is a **period cost**.
+3. **Will my decision change it?** If yes, it's a **relevant cost**. If not, it's an **irrelevant cost**, and you can ignore it. Sunk cost is the most famous irrelevant cost.
+4. **Who pays it?** The **money cost** is what the firm pays. The **real cost** is what everybody gives up to make the thing: the workers' effort, the smoke in the air, the waiting of those who saved. It's hard to put in naira, so in practice we use the money cost.
 
 ## Explicit and implicit cost
 <!-- bite: d08d3604-8c85-437e-b6e7-d64892fd5b57 -->
@@ -163,35 +192,50 @@ Here it is the ₦150,000 salary the tailor gave up. Nobody sends a bill for it,
 
 So there are two profits:
 
-1. **Accounting profit** takes off only the explicit costs: 400,000 − 50,000 − 80,000 = **₦270,000**.
-2. **Economic profit** takes off the implicit costs too: 270,000 − 150,000 = **₦120,000**.
+1. **Accounting profit** takes off only the explicit costs.
+2. **Economic profit** takes off the implicit costs too.
+
+## Worked example 4: the tailor's two profits
+<!-- bite: 3e807190-a4b6-49ee-b818-827ad5bdf36e -->
+
+**The question.** The tailor's shop sells ₦400,000 a month. Rent is ₦50,000 and the assistant gets ₦80,000. The tailor gave up a salary of ₦150,000. Find the accounting profit and the economic profit.
+
+**The formulas.** $\text{Accounting profit} = \text{sales} - \text{explicit costs}$, then $\text{Economic profit} = \text{accounting profit} - \text{implicit costs}$
+
+**What we know:** sales = ₦400,000, explicit costs are 50,000 + 80,000 = ₦130,000, implicit cost = ₦150,000. **What we want:** the two profits = ?
+
+$$\begin{aligned}
+\text{Accounting profit} &= \text{sales} - \text{explicit costs} &&\text{put the values in} \\
+\text{Accounting profit} &= 400{,}000 - 130{,}000 &&\text{subtract} \\
+\text{Accounting profit} &= \mathbf{270{,}000}
+\end{aligned}$$
+
+$$\begin{aligned}
+\text{Economic profit} &= \text{accounting profit} - \text{implicit costs} &&\text{put the values in} \\
+\text{Economic profit} &= 270{,}000 - 150{,}000 &&\text{subtract} \\
+\text{Economic profit} &= \mathbf{120{,}000}
+\end{aligned}$$
 
 ![The tailor's 400,000 naira of sales, twice. Accounting profit: 130,000 of explicit cost and 270,000 of profit. Economic profit: 130,000 of explicit cost, 150,000 of implicit cost and 120,000 of profit.](images/ecn451-two-profits.svg)
 
-The shop beats the old job by ₦120,000 a month.
+The shop beats the old job by **₦120,000** a month. If the economic profit were below zero, the tailor would earn more by going back to the job.
 
 ## Common pitfalls
 <!-- bite: da876a3c-a49a-442e-9c6e-0520540d2acd -->
 
-1. **Letting a sunk cost decide.** "We've already spent ₦2 million on this design, so we must finish it" is the trap. The ₦2 million is gone either way. Compare only what happens from now on.
-2. **Calling every rising cost variable.** Variable cost is tied to production. A cost that rises because the car is getting old is not a variable cost of production.
-3. **Confusing incremental with variable.** Incremental cost is the extra cost of one decision, and it can include a new fixed cost like a machine.
+1. **Letting a sunk cost decide.** "We've already spent ₦2 million, so we must finish it." No. Compare only what happens from now on.
+2. **Forgetting the fixed cost when the output is zero.** You still pay it.
+3. **Calling every cost that rises "variable".** Variable means that it rises with the **output**. If your landlord raises the rent, it's still a fixed cost.
+4. **Thinking incremental cost is only materials.** It includes a new machine, if the decision needs one.
+5. **Adding up everything you gave up.** The opportunity cost is only the next best one.
+6. **Leaving the owner's salary out of the economic profit.** Nobody pays it, but it was given up.
 
-## Common pitfalls continued
-<!-- bite: 1fa16e5a-04bf-4d88-b2b1-09551b6aa110 -->
-
-4. **Treating opportunity cost as a bill to pay.** It is usually a concept, not a cash amount. Money locked in one project cannot be used in another — that trade-off matters even though no invoice arrives.
-5. **Reading a semi-variable bill as purely fixed or purely variable.** Split it: the standing charge is there at zero use, and the per-unit part grows from there (worked example 4).
-6. **Losing the fixed cost at zero output.** $10 + 5 \times 0$ is still $10$ (worked example 2). Fixed means fixed.
-
-So we have the types. [[engineering-economics/03-cost-concepts-2|Lesson 03]] does the arithmetic: cost per unit, the cost of one more unit, and the cost sheet that builds a total cost up in layers.
-
-## Limits: where the sorting stops being simple
+## Limits: the groups are not permanent
 <!-- bite: 147d3067-a656-4c3c-91fd-702e16840283 -->
 
-- **Fixed or variable depends on the decision and its size.** Rent is fixed when you choose how much to cook this month; it becomes a variable, step-by-step cost if you decide how many shops to open. Sort costs for the decision in front of you.
-- **The cost equation assumes a constant per-unit charge.** Real variable cost per unit can change with bulk buying or overtime rates. The straight line is a model, useful until the per-unit figure itself moves.
-- **Some costs resist a figure.** Opportunity cost and real cost (the worker's effort, pollution, the saver's waiting) are real sacrifices, but they rarely come with an exact naira value, which is why money cost is used in practice.
+1. **Fixed or variable depends on your decision.** Rent is fixed when you ask how many plates to cook this month. It's not fixed when you ask how many shops to open.
+2. **The straight line isn't always straight.** If you buy a lot of rice, each bag gets cheaper. If your workers stay late, each hour costs more.
+3. **Some costs are hard to put in naira.** Opportunity cost and real cost are true costs, but nobody hands you the exact figure.
 
 ## Check your understanding
 <!-- bite: 21a58ac3-0efc-4755-8fdc-fb960287c8ad -->
@@ -297,46 +341,63 @@ Try each one before you open the answer.
 ## Check your understanding: worked problems
 <!-- bite: cccab47c-9ebc-4b0d-86aa-b5add0c234f2 -->
 
-Work each one out on paper first, then type your answer.
+Take a pen, a paper and a calculator for these.
 
-1. <!-- q: exact id="5a498ec6" answer="12700" accept="12,700" -->
+1. <!-- q: exact id="5a498ec6" answer="12700" accept="12,700|₦12,700" -->
    A bakery's total cost is $y = 7000 + 95x$, where $x$ is the number of loaves made. What is the total cost of making 60 loaves, in naira?
 
    <details><summary>Answer</summary>
 
-   Formula: $\text{Total} = \text{fixed} + \text{variable per unit} \times x$. Knowns: fixed $7{,}000$, variable $95$, $x = 60$. Put in the values: $7{,}000 + 95 \times 60 = 7{,}000 + 5{,}700 = \mathbf{12{,}700}$.
+   $$\begin{aligned}
+   \text{Total cost} &= \text{fixed} + \text{variable} \times \text{output} &&\text{put the values in} \\
+   \text{Total cost} &= 7{,}000 + 95 \times 60 &&\text{multiply} \\
+   \text{Total cost} &= 7{,}000 + 5{,}700 &&\text{add} \\
+   \text{Total cost} &= \mathbf{12{,}700}
+   \end{aligned}$$
 
    </details>
 
-2. <!-- q: exact id="74f61609" answer="15000" accept="15,000" -->
+2. <!-- q: exact id="74f61609" answer="15000" accept="15,000|₦15,000" -->
    A printer's total cost is $y = 15000 + 120x$, where $x$ is the number of copies printed. What is the total cost if it prints nothing at all, in naira?
 
    <details><summary>Answer</summary>
 
-   $15{,}000 + 120 \times 0 = \mathbf{15{,}000}$. The fixed cost is there even at zero output — that is the slip this question checks.
+   $$\begin{aligned}
+   \text{Total cost} &= \text{fixed} + \text{variable} \times \text{output} &&\text{put the values in} \\
+   \text{Total cost} &= 15{,}000 + 120 \times 0 &&\text{multiply} \\
+   \text{Total cost} &= 15{,}000 + 0 &&\text{add} \\
+   \text{Total cost} &= \mathbf{15{,}000}
+   \end{aligned}$$
+
+   The fixed cost is there even when nothing is printed.
 
    </details>
 
-3. <!-- q: exact id="f77f4049" answer="16600" accept="16,600" -->
+3. <!-- q: exact id="f77f4049" answer="16600" accept="16,600|₦16,600" -->
    A water bill has a fixed charge of ₦4,000 plus ₦70 for every kilolitre used. A factory uses 180 kilolitres in a month. What is the bill, in naira?
 
    <details><summary>Answer</summary>
 
-   $\text{Total} = 4{,}000 + 70 \times 180 = 4{,}000 + 12{,}600 = \mathbf{16{,}600}$. It is semi-variable: a fixed part plus a per-unit part.
+   $$\begin{aligned}
+   \text{Bill} &= \text{fixed charge} + \text{rate} \times \text{units} &&\text{put the values in} \\
+   \text{Bill} &= 4{,}000 + 70 \times 180 &&\text{multiply} \\
+   \text{Bill} &= 4{,}000 + 12{,}600 &&\text{add} \\
+   \text{Bill} &= \mathbf{16{,}600}
+   \end{aligned}$$
 
    </details>
 
 4. <!-- q: mcq id="7454c25b" -->
-   A town can spend its road budget on a borehole project or on solar streetlights, but not both. The town chooses the borehole. What has the borehole decision cost the town, in the language of this lesson?
+   A town can spend its road budget on a borehole or on solar streetlights, but not both. It chooses the borehole. What is the opportunity cost of the borehole?
 
    - [ ] The borehole's construction bill
-   - [x] The opportunity cost: the streetlights given up
-   - [ ] A sunk cost
-   - [ ] The fixed cost of the town office
+   - [x] The streetlights it gave up
+   - [ ] The money already spent on planning
+   - [ ] The salary of the town's engineer
 
    <details><summary>Answer</summary>
 
-   The opportunity cost — the value of the next best alternative given up. The borehole's own bill is its cash cost; what choosing it *costs* is everything the same resources could have done instead.
+   The streetlights. Opportunity cost is the value of the next best thing given up. The construction bill is the money cost.
 
    </details>
 
@@ -356,19 +417,24 @@ Work each one out on paper first, then type your answer.
 ## Before moving on
 <!-- bite: 07950c10-c09b-4af6-8a8d-729c048f0a28 -->
 
-You can name and define the basic cost types, read fixed and variable cost from a cost equation, say which costs are relevant to a decision, and count the implicit costs that nobody sends a bill for. **Next:** [[engineering-economics/03-cost-concepts-2|Cost Concepts 2]]: average cost, marginal cost and the cost sheet.
+You can sort any cost, and you know which ones to throw out of a decision. If you can explain to a friend why they should leave a bad film, move on.
+
+**Next:** [[engineering-economics/03-cost-concepts-2|Cost Concepts 2]]. You know the total cost of a day. But what does **one** loaf cost? And what will the next one cost? Those are two different questions.
 
 ## Related
 <!-- bite: 400cd98a-49ba-4fd8-bd3c-31e5ce8b38a4 -->
 
-- Previous: [[engineering-economics/01-introduction-to-engineering-economics|01 — Introduction to Engineering Economics]] — what the subject is and the seven decision steps.
-- [[engineering-economics/index|Engineering economics map]]
+- [[engineering-economics/26-break-even-analysis-1|Break-Even Analysis 1]]: fixed and variable cost meet the selling price.
+- [[engineering-economics/39-replacement-and-retention-analysis|Replacement and Retention Analysis]]: the sunk cost trap with old machines.
+- [[engineering-economics/index|Engineering Economics]]: all the lessons in order.
 
 ## About this lesson
 <!-- bite: b314aee5-c2b6-405e-be01-b37963bc6212 -->
 
-**Level:** Beginner. **Covers:** fixed, variable, sunk, opportunity and incremental cost, the cost equation, and the textbook's other classifications (semi-variable, direct and indirect, product and period, relevant and irrelevant, real cost), explicit and implicit cost with accounting and economic profit, in four formula-first worked examples (reading a cost equation, zero output, sunk money not voting, and splitting a semi-variable bill), each pictured, with pitfalls extended to six, a limits bite, and a worked-problems quiz.
+Part 1 of 2 on cost concepts.
 
-**Where it sits:** part 1 of 2 on cost concepts.
+**Level:** Beginner.
 
-**Source:** the author's own GEG 501 note, section 2.
+**Covers:** fixed, variable, semi-variable, sunk, opportunity and incremental cost, the cost equation, direct and indirect, product and period, relevant and real cost, and explicit and implicit cost with the two profits, with four worked examples.
+
+**Source:** the author's own GEG 501 note, section 2. The amounts are made-up numbers.

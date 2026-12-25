@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 400" width="700" height="400" role="img">
+<title>Present worth of the oven against the money it brings each year. At 560,000 naira it is about 311,000 below zero, at 700,000 it is about 194,000 above zero, at 840,000 it is about 698,000 above zero. It crosses zero at about 646,000</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Present worth of the oven as the yearly money changes</text>
+<line x1="90.0" y1="320.0" x2="90.0" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="90.0" y="340.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">500</text>
+<line x1="220.0" y1="320.0" x2="220.0" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="220.0" y="340.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">600</text>
+<line x1="350.0" y1="320.0" x2="350.0" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="350.0" y="340.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">700</text>
+<line x1="480.0" y1="320.0" x2="480.0" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="480.0" y="340.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">800</text>
+<line x1="610.0" y1="320.0" x2="610.0" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="610.0" y="340.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">900</text>
+<line x1="85.0" y1="288.8" x2="90.0" y2="288.8" stroke="#1f2933" stroke-width="1.5"/>
+<text x="81.0" y="292.8" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">−400</text>
+<line x1="85.0" y1="226.2" x2="90.0" y2="226.2" stroke="#1f2933" stroke-width="1.5"/>
+<text x="81.0" y="230.2" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="85.0" y1="163.8" x2="90.0" y2="163.8" stroke="#1f2933" stroke-width="1.5"/>
+<text x="81.0" y="167.8" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">400</text>
+<line x1="85.0" y1="101.2" x2="90.0" y2="101.2" stroke="#1f2933" stroke-width="1.5"/>
+<text x="81.0" y="105.2" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">800</text>
+<line x1="90.0" y1="320.0" x2="610.0" y2="320.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="90.0" y1="320.0" x2="90.0" y2="70.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="90.0" y1="226.2" x2="610.0" y2="226.2" stroke="#1f2933" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="350.0" y="360.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">money the oven brings each year (₦ thousand)</text>
+<text x="30.0" y="56.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">present worth (₦ thousand)</text>
+<path d="M 90.0 308.7 L 610.0 83.4" stroke="#2563eb" stroke-width="3" fill="none"/>
+<circle cx="168.0" cy="274.9" r="6" fill="#1f2933" stroke="none"/>
+<text x="180.0" y="292.9" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">−20%</text>
+<circle cx="350.0" cy="196.0" r="6" fill="#1f2933" stroke="none"/>
+<text x="362.0" y="214.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">our guess</text>
+<circle cx="532.0" cy="117.1" r="6" fill="#1f2933" stroke="none"/>
+<text x="544.0" y="135.1" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">+20%</text>
+<circle cx="280.2" cy="226.2" r="6" fill="#dc2626" stroke="none"/>
+<text x="268.2" y="216.2" font-size="14" fill="#dc2626" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">₦646,299</text>
+<text x="20.0" y="388.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Left of the red dot, your yes becomes a no.</text>
+</svg>

@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 350" width="700" height="350" role="img">
+<title>Hours for each of the four gates: 50, 45, 42.31 and 40.5. A dashed line at 50 shows what you say if you forget about learning</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Hours for each gate</text>
+<rect x="60.0" y="85.0" width="80.0" height="185.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="100.0" y="182.5" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">50</text>
+<text x="100.0" y="77.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif"></text>
+<text x="100.0" y="292.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">gate 1</text>
+<rect x="210.0" y="103.5" width="80.0" height="166.5" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="250.0" y="191.8" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">45</text>
+<text x="250.0" y="95.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif"></text>
+<text x="250.0" y="292.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">gate 2</text>
+<rect x="360.0" y="113.5" width="80.0" height="156.5" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="400.0" y="196.7" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">42.31</text>
+<text x="400.0" y="105.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif"></text>
+<text x="400.0" y="292.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">gate 3</text>
+<rect x="510.0" y="120.2" width="80.0" height="149.8" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="550.0" y="200.1" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">40.5</text>
+<text x="550.0" y="112.2" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif"></text>
+<text x="550.0" y="292.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">gate 4</text>
+<line x1="40.0" y1="270.0" x2="660.0" y2="270.0" stroke="#1f2933" stroke-width="1.8"/>
+<line x1="40.0" y1="85.0" x2="660.0" y2="85.0" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="8 5"/>
+<text x="20.0" y="330.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Red line: 50 hours each, if you forget about learning.</text>
+</svg>

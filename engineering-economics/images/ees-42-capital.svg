@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300" role="img">
+<title>Five machines a business could buy, with what each earns in a year: grinder 25 percent, mixer 20, van 16, cold room 12, signboard 8. At an interest rate of 15 percent, the first three are worth buying</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">What each machine earns in a year</text>
+<text x="20.0" y="69.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">grinder</text>
+<rect x="130.0" y="48.0" width="450.0" height="30.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="590.0" y="69.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">25%</text>
+<text x="20.0" y="109.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">mixer</text>
+<rect x="130.0" y="88.0" width="360.0" height="30.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="500.0" y="109.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">20%</text>
+<text x="20.0" y="149.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">van</text>
+<rect x="130.0" y="128.0" width="288.0" height="30.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="428.0" y="149.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">16%</text>
+<text x="20.0" y="189.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">cold room</text>
+<rect x="130.0" y="168.0" width="216.0" height="30.0" fill="#d1d5db" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="356.0" y="189.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">12%</text>
+<text x="20.0" y="229.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">signboard</text>
+<rect x="130.0" y="208.0" width="144.0" height="30.0" fill="#d1d5db" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="284.0" y="229.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">8%</text>
+<line x1="400.0" y1="40.0" x2="400.0" y2="250.0" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="8 5"/>
+<text x="20.0" y="282.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Red line: the interest rate, 15%. Buy the ones that go past it.</text>
+</svg>

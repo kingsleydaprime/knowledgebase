@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 400" width="700" height="400" role="img">
+<title>P/V chart. Profit starts at a loss of 10 thousand naira. Selling X first brings it to zero at sales of 16 thousand, Y raises it to 8 and Z to 11 thousand at sales of 58 thousand. The dashed line of the normal mix crosses zero at 27.6 thousand</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Profit as the sales grow</text>
+<line x1="90.0" y1="320.0" x2="90.0" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="90.0" y="340.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="228.7" y1="320.0" x2="228.7" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="228.7" y="340.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">16</text>
+<line x1="329.2" y1="320.0" x2="329.2" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="329.2" y="340.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">27.6</text>
+<line x1="436.7" y1="320.0" x2="436.7" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="436.7" y="340.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<line x1="592.7" y1="320.0" x2="592.7" y2="325.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="592.7" y="340.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">58</text>
+<line x1="85.0" y1="300.0" x2="90.0" y2="300.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="81.0" y="304.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">−10</text>
+<line x1="85.0" y1="200.0" x2="90.0" y2="200.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="81.0" y="204.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="85.0" y1="120.0" x2="90.0" y2="120.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="81.0" y="124.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="85.0" y1="90.0" x2="90.0" y2="90.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="81.0" y="94.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">11</text>
+<line x1="90.0" y1="320.0" x2="610.0" y2="320.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="90.0" y1="320.0" x2="90.0" y2="70.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="90.0" y1="200.0" x2="610.0" y2="200.0" stroke="#1f2933" stroke-width="1.2" stroke-dasharray="3 4"/>
+<text x="350.0" y="360.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">sales (₦ thousand)</text>
+<text x="30.0" y="56.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">profit (₦ thousand)</text>
+<path d="M 90.0 200.0 L 592.7 200.0" stroke="#9ca3af" stroke-width="3" fill="none"/>
+<path d="M 90.0 300.0 L 228.7 200.0" stroke="#059669" stroke-width="3" fill="none"/>
+<path d="M 228.7 200.0 L 436.7 120.0" stroke="#2563eb" stroke-width="3" fill="none"/>
+<path d="M 436.7 120.0 L 592.7 90.0" stroke="#f59e0b" stroke-width="3" fill="none"/>
+<path d="M 90.0 300.0 L 103.0 294.6" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 116.0 289.1 L 129.0 283.7" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 142.0 278.3 L 155.0 272.8" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 168.0 267.4 L 181.0 262.0" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 194.0 256.6 L 207.0 251.1" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 220.0 245.7 L 233.0 240.3" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 246.0 234.8 L 259.0 229.4" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 272.0 224.0 L 285.0 218.5" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 298.0 213.1 L 311.0 207.7" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 324.0 202.2 L 337.0 196.8" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 350.0 191.4 L 363.0 185.9" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 376.0 180.5 L 389.0 175.1" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 402.0 169.7 L 415.0 164.2" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 428.0 158.8 L 441.0 153.4" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 454.0 147.9 L 467.0 142.5" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 480.0 137.1 L 493.0 131.6" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 506.0 126.2 L 519.0 120.8" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 532.0 115.3 L 545.0 109.9" stroke="#1f2933" stroke-width="3" fill="none"/>
+<path d="M 558.0 104.5 L 571.0 99.1" stroke="#1f2933" stroke-width="3" fill="none"/>
+<circle cx="329.2" cy="200.0" r="6" fill="#1f2933" stroke="none"/>
+<text x="339.2" y="220.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">break-even</text>
+<circle cx="159.3" cy="250.0" r="6" fill="#059669" stroke="none"/>
+<text x="149.3" y="242.0" font-size="14" fill="#059669" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">X</text>
+<circle cx="332.7" cy="160.0" r="6" fill="#2563eb" stroke="none"/>
+<text x="324.7" y="148.0" font-size="14" fill="#2563eb" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">Y</text>
+<circle cx="514.7" cy="105.0" r="6" fill="#f59e0b" stroke="none"/>
+<text x="514.7" y="91.0" font-size="14" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Z</text>
+<text x="20.0" y="388.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Dashed: the normal mix. Solid: best product first.</text>
+</svg>

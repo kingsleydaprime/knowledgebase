@@ -4,63 +4,75 @@ id: a0feeb75-3ae3-4bb1-a637-aeaba371c21d
 
 # Production 1: The Production Function and Isoquants
 
-**Production is turning inputs into output.**
+**You can dig the same hole with one machine or with twenty men.**
 
 ## Before you start
 <!-- bite: 76bf20df-2eea-431a-add5-6fad7270db84 -->
 
-You should know demand from [[engineering-economics/29-demand-1|Demand 1]] and the cost concepts from [[engineering-economics/02-cost-concepts-1|Cost Concepts 1]].
+You should have read [[engineering-economics/29-demand-1|Demand 1]], so that you can read a graph with two axes.
 
-After this lesson you will be able to:
+By the end of this lesson you can:
 
-1. define production and the production function, and explain why production links back to cost;
+1. say what production and a production function are;
 2. tell the short run from the long run;
-3. read an isoquant, calculate the marginal rate of technical substitution (MRTS), and state the three properties of isoquants.
+3. read an isoquant;
+4. find the MRTS and say why it falls;
+5. give the three properties of isoquants.
 
 ## What production is
 <!-- bite: 98ac5c6b-dc43-4f55-b375-b441d7957fbe -->
 
-How do ovens, bakers and flour become loaves, and what stops the 10th baker helping? Production includes services such as transport and banking, not only making physical goods.
+A baker takes flour, an oven and his own hands, and out comes bread. A bus driver takes a bus, fuel and his time, and out comes a journey. Both of them are producing.
 
-The **production function** is the relationship between inputs and output: put in this much labour, machinery and material, get out this much product. We study it by holding some inputs fixed and varying others.
+> **Production is the process of turning inputs into output.**
 
-Its importance: it links cost to the amount of output. Costs govern the supply of a product, and supply with demand decides price. That is why this topic connects back to the cost concepts in [[engineering-economics/02-cost-concepts-1|lesson 02]].
+**Inputs** are what you put in: workers, machines, land, materials. **Output** is what comes out: goods, or services such as transport and banking.
+
+The link between the two is called the **production function**. It's a rule that tells you how much output you get from each set of inputs. We can write it as:
+
+$$Q = f(L, K)$$
+
+Read it as "output depends on labour and capital". $Q$ is the output, $L$ is labour (workers) and $K$ is capital (machines and buildings). The $f$ just means "depends on".
+
+> **A production function is the relationship between the quantities of inputs used and the maximum output they can produce.**
+
+Why should an engineer care? Because the inputs decide the **cost**, and the cost decides what you can sell and at what price.
 
 ## Think of it like this
 <!-- bite: 814428be-6452-4978-9b39-ecc358645796 -->
 
-A cake recipe is a production function in miniature: flour, eggs and oven time go in, a cake comes out, and doubling every ingredient doubles the cake — but doubling only the eggs ruins it. Firms face the same mapping at scale: output is determined by the input bundle, and the interesting questions are what happens when one ingredient changes (next lesson) or all of them do.
+You have a big pot of beans to pick. You can do it alone in two hours, or call three cousins and finish in 30 minutes. The same beans, clean at the end. You exchanged time for people.
 
-**Where the analogy stops working.** A recipe is fixed; firms substitute — more machines, fewer bakers for the same loaves. Those substitution possibilities, drawn as isoquants below, are exactly what a single recipe cannot show.
+Every factory has this kind of choice: more of one thing, less of another, and the same output.
+
+**Where the picture stops working.** With 20 cousins in the kitchen, nobody can move. You can't exchange forever, and [[engineering-economics/32-production-2|the next lesson]] shows what goes wrong.
 
 ## Terms used in production
 <!-- bite: e11383d1-3a53-4915-a3ba-2d62dc034bb0 -->
 
-1. **Production**: This is turning inputs into output, including services such as transport and banking, not only physical goods.
-2. **Production function**: This is the relationship between inputs used and output obtained, studied by holding some inputs fixed and varying others.
-3. **Short run**: This is the period where at least one input (land, building) is fixed and others can change.
-4. **Long run**: This is the period where all inputs can change.
-5. **Isoquant**: This is also called an equal-product curve. It shows all combinations of two inputs producing the same output level.
-6. **Marginal rate of technical substitution (MRTS)**: This is the rate one input replaces another at the margin with output unchanged: $MRTS_{XY} = -\frac{\Delta Y}{\Delta X} = \frac{MP_X}{MP_Y}$.
+1. **Labour**: This is the work of people.
+2. **Capital**: Here, this is machines, tools and buildings, not money.
+3. **Fixed input**: This is an input you can't change quickly, such as the size of the building.
+4. **Variable input**: This is an input you can change quickly, such as the number of workers.
+5. **Isoquant**: This is also known as an **equal-product curve**. It joins all the pairs of inputs that give the same output. *Iso* means equal, and *quant* is from quantity.
+6. **MRTS**: This is short for **marginal rate of technical substitution**. It is how much of one input you can give up when you get one more of the other, with the same output.
 
 ## Short run and long run
 <!-- bite: 90bcb350-0112-49e3-ab61-ffe14460772e -->
 
-How many inputs can change depends on how much time you have.
+A restaurant is full every Friday. This Friday, it can call two extra waiters. But it can't build a second floor before Friday.
 
-- **Short run:** at least one input (such as the building or land) is fixed. A bakery can hire more bakers this week, but it can't build a bigger oven room by Friday.
-- **Long run:** all inputs can change. Given a year, the bakery can build that room.
+1. **The short run** is a period in which at least one input is fixed.
+2. **The long run** is a period in which every input can change.
 
-[[engineering-economics/32-production-2|Lesson 32]] uses both: the law of variable proportions is a short-run idea (one input changes), and returns to scale is a long-run idea (all inputs change).
+There's no number of days in the definition. For a woman selling roasted corn, the long run may be one week: she buys a second grill. For a power station, it may be ten years.
 
-## Isoquants (equal-product curves)
+## Isoquants
 <!-- bite: d9d3afbb-8c86-4c84-b415-3866f666f8b9 -->
 
-An **isoquant** shows all the combinations of two inputs that produce the **same level of output**. It is like an indifference curve, except that output can be measured exactly.
+Suppose that a workshop wants to make 20 chairs a day. It can use many machines and few workers, or the opposite. Here are the pairs that all give 20 chairs:
 
-**Example** for 20 units of output:
-
-| Combination | Units of X | Units of Y |
+| Choice | Machines (X) | Workers (Y) |
 | --- | --- | --- |
 | A | 1 | 12 |
 | B | 2 | 8 |
@@ -68,91 +80,142 @@ An **isoquant** shows all the combinations of two inputs that produce the **same
 | D | 4 | 3 |
 | E | 5 | 2 |
 
-Think of X as machines and Y as workers. You can make 20 units with 1 machine and 12 workers, or 5 machines and 2 workers, or anything between.
-
-## Worked example 1: reading the 20-unit isoquant
-<!-- bite: 5d3711c2-2476-48e9-9a51-8442d2cac054 -->
-
-**Formula.** $MRTS = -\frac{\Delta Y}{\Delta X}$ between neighbouring combinations.
-
-**Knowns:** combinations A–E in the table at $Q = 20$. **Want:** each step's MRTS $=?$
-
-**Put in the values:** A→B: $-\frac{8-12}{2-1} = \mathbf{4}$ workers per machine; B→C: $-\frac{5-8}{3-2} = \mathbf{3}$; C→D: $-\frac{3-5}{4-3} = \mathbf{2}$; D→E: $-\frac{2-3}{5-4} = \mathbf{1}$. The swaps shrink $4,3,2,1$ — MRTS diminishing along the curve drawn next.
-
-## Drawing the isoquant
-<!-- bite: 651641ac-0b0b-4bba-af12-c417e9b42fa8 -->
-
-Plotting the five combinations gives a curve that slopes down and bends in towards the origin.
+Put them on a graph and join them. That's an isoquant.
 
 ![Isoquant for 20 units of output with input X on the horizontal axis and input Y on the vertical axis: points A (1, 12), B (2, 8), C (3, 5), D (4, 3) and E (5, 2) joined by a curve that slopes down and is convex to the origin, with the drops in Y of 4, 3, 2 and 1 marked between neighbouring points](images/ee-isoquant.svg)
 
-Look at the drops in Y between neighbouring points: 4, then 3, then 2, then 1. Each extra unit of X replaces less Y than the one before. That shrinking swap has a name.
+> **An isoquant is a curve that shows all the combinations of two inputs that produce the same level of output.**
 
-## Worked example 2: a fresh isoquant, diminishing swaps
+Every point on it gives **20 chairs**. A curve further from the corner means more output, for example 40 chairs. Many isoquants on one graph make an **isoquant map**.
+
+## The MRTS: how many workers does one machine replace?
+<!-- bite: ee993866-a246-48e4-b809-10544bb54914 -->
+
+Move from A to B. You bring in 1 more machine, and you can do without 4 workers. So here, one machine replaces 4 workers. That's the MRTS.
+
+$$\text{MRTS} = -\frac{\text{change in Y}}{\text{change in X}}$$
+
+> **The marginal rate of technical substitution is the rate at which one input can be replaced by another while the output stays the same.**
+
+The number of workers falls, so the change in Y is negative. The minus sign in front turns the answer positive.
+
+It is also the ratio of the marginal products of the two inputs:
+
+$$\text{MRTS} = \frac{MP_X}{MP_Y}$$
+
+The **marginal product (MP)** of an input is the extra output from one more unit of it. If a machine adds 8 chairs and a worker adds 2, then a machine does the work of 8 ÷ 2 = 4 workers.
+
+## Worked example 1: walking down the isoquant
+<!-- bite: 5d3711c2-2476-48e9-9a51-8442d2cac054 -->
+
+**The question.** For the 20-chair isoquant, find the MRTS for each step from A to E.
+
+**The formula.** $\text{MRTS} = -\dfrac{\text{change in Y}}{\text{change in X}}$
+
+$$\begin{aligned}
+\text{A to B} &= -\frac{8 - 12}{2 - 1} &&\text{subtract} \\
+\text{A to B} &= -\frac{-4}{1} &&\text{divide} \\
+\text{A to B} &= \mathbf{4}
+\end{aligned}$$
+
+$$\begin{aligned}
+\text{B to C} &= -\frac{5 - 8}{3 - 2} &&\text{subtract} \\
+\text{B to C} &= -\frac{-3}{1} &&\text{divide} \\
+\text{B to C} &= \mathbf{3}
+\end{aligned}$$
+
+$$\begin{aligned}
+\text{C to D} &= -\frac{3 - 5}{4 - 3} &&\text{subtract} \\
+\text{C to D} &= -\frac{-2}{1} &&\text{divide} \\
+\text{C to D} &= \mathbf{2}
+\end{aligned}$$
+
+$$\begin{aligned}
+\text{D to E} &= -\frac{2 - 3}{5 - 4} &&\text{subtract} \\
+\text{D to E} &= -\frac{-1}{1} &&\text{divide} \\
+\text{D to E} &= \mathbf{1}
+\end{aligned}$$
+
+4, 3, 2, 1. Each new machine replaces fewer workers than the one before.
+
+## Why the MRTS falls
+<!-- bite: ee849f32-9ddf-4017-b6ed-8af9bb4504a2 -->
+
+The first machine does the heaviest work, so it can replace 4 people. The next one takes easier work. By the fifth machine, the only jobs left are the ones that need hands and eyes, such as checking and packing. Machines are bad at those, so one machine frees only one person.
+
+This is called the **diminishing MRTS**, and it's the reason why the curve bends.
+
+## Worked example 2: a steeper start
 <!-- bite: 72c9aaa5-61d1-4e06-beb1-fa6cbbda5d5f -->
 
-**Formula.** $MRTS = -\frac{\Delta Y}{\Delta X}$ step by step along the curve.
+**The question.** An isoquant for 60 units passes through these points of (machines, workers): (2, 20), (3, 15), (4, 12), (5, 10), (6, 9). Find the MRTS of the first step and of the last one. Is it diminishing?
 
-**Knowns:** an isoquant for $Q = 60$ through $(2,20)$, $(3,15)$, $(4,12)$, $(5,10)$, $(6,9)$ in (machines, workers). **Want:** each MRTS $=?$
+**The formula.** $\text{MRTS} = -\dfrac{\text{change in Y}}{\text{change in X}}$
 
-**Put in the values:** drops in workers per extra machine: $20-15 = \mathbf{5}$, $15-12 = \mathbf{3}$, $12-10 = \mathbf{2}$, $10-9 = \mathbf{1}$. MRTS falls $5,3,2,1$ — diminishing, so this isoquant also bends convex to the origin, for a different output level than worked example 1's.
+$$\begin{aligned}
+\text{First step} &= -\frac{15 - 20}{3 - 2} &&\text{subtract} \\
+\text{First step} &= -\frac{-5}{1} &&\text{divide} \\
+\text{First step} &= \mathbf{5}
+\end{aligned}$$
+
+$$\begin{aligned}
+\text{Last step} &= -\frac{9 - 10}{6 - 5} &&\text{subtract} \\
+\text{Last step} &= -\frac{-1}{1} &&\text{divide} \\
+\text{Last step} &= \mathbf{1}
+\end{aligned}$$
 
 ![A fresh isoquant for 60 units of output: combinations (2 machines, 20 workers), (3, 15), (4, 12), (5, 10) and (6, 9) joined by a convex curve, with successive drops in workers of 5, 3, 2 and 1 per extra machine giving diminishing MRTS of 5, 3, 2 and 1](images/ee-31-fresh-isoquant.svg)
 
-## Marginal rate of technical substitution (MRTS)
-<!-- bite: ee993866-a246-48e4-b809-10544bb54914 -->
+It falls from **5** to **1**, with 3 and 2 between them. **Yes**, it's diminishing, and the curve bends towards the corner.
 
-The **MRTS** is the rate at which one input can replace another at the margin while output stays the same. From the table above, moving from combination A to B swaps 4 units of Y for 1 unit of X, so MRTS = 4. Then it falls to 3, 2 and 1.
-
-It is the amount of Y given up per unit of X gained, which also equals the ratio of the two inputs' marginal products:
-
-$$MRTS_{XY} = -\frac{\Delta Y}{\Delta X} = \frac{MP_X}{MP_Y}$$
-
-The MRTS equals the slope of the isoquant (ignoring the minus sign), and equals the ratio of the marginal products of the two inputs. It **diminishes** as you substitute more X for Y.
-
-The slower it falls, the easier it is to substitute the inputs. If it stays constant, the inputs are perfect substitutes (the isoquant is a straight line).
-
-## Worked example 3: perfect substitutes, the straight-line case
+## Worked example 3: when the line is straight
 <!-- bite: ed2b3710-322c-403a-83e8-d98263d162ce -->
 
-**Formula.** Constant MRTS $\Rightarrow$ straight-line isoquant: $Y = 10 - 2X$ here.
+**The question.** A farm can weed a field with these pairs of (machines, workers): (0, 10), (1, 8), (2, 6), (3, 4), (4, 2), (5, 0). Find the MRTS of the first and the last step. What does it tell you?
 
-**Knowns:** combinations $(0,10)$, $(1,8)$, $(2,6)$, $(3,4)$, $(4,2)$, $(5,0)$ in (machines, workers), all giving the same output. **Want:** each MRTS $=?$
+**The formula.** $\text{MRTS} = -\dfrac{\text{change in Y}}{\text{change in X}}$
 
-**Put in the values:** every step drops workers by $8-10$ in magnitude $2$ per machine: MRTS $= -\frac{-2}{1} = \mathbf{2}$ at every step — never diminishing. The inputs are perfect substitutes at a constant 2-for-1 rate, and the isoquant is the straight line below, the limiting case the MRTS bite names.
+$$\begin{aligned}
+\text{First step} &= -\frac{8 - 10}{1 - 0} &&\text{subtract} \\
+\text{First step} &= -\frac{-2}{1} &&\text{divide} \\
+\text{First step} &= \mathbf{2}
+\end{aligned}$$
+
+$$\begin{aligned}
+\text{Last step} &= -\frac{0 - 2}{5 - 4} &&\text{subtract} \\
+\text{Last step} &= -\frac{-2}{1} &&\text{divide} \\
+\text{Last step} &= \mathbf{2}
+\end{aligned}$$
 
 ![Perfect substitutes: an isoquant that is a straight line from 10 workers with no machines to 5 machines with no workers, slope minus 2, because one machine always replaces exactly 2 workers at a constant MRTS of 2](images/ee-31-straight-line.svg)
 
-## Properties of isoquants
+It's **2** all the way, so the line is straight. One machine always replaces two workers. Inputs like these are called **perfect substitutes**. The farm can even do the work with only machines or only workers.
+
+## The three properties of isoquants
 <!-- bite: bf1629b4-37d5-481d-a963-a688dfd0c61c -->
 
-1. **They slope downward from left to right.** To keep output the same, more of one input means less of the other.
-2. **Two isoquants never cross.** Each one is a different output level. If they crossed, one combination of inputs would give two different outputs at once.
-3. **They are convex to the origin,** because MRTS diminishes.
+Exam questions ask for these with reasons:
 
-A curve further from the origin is a higher output, since it uses more of both inputs.
-
-Isoquants change two inputs while output stays put. Next lesson does the opposite: change one input and watch what happens to output.
+1. **They slope down from left to right.** If you use more of one input, you need less of the other to make the same output.
+2. **They never cross.** At the crossing point, one pair of inputs would give two different outputs, for example 20 chairs and 40 chairs. The same workers and the same machines can't do both.
+3. **They are convex to the origin.** The **origin** is the corner where both axes are zero, and **convex** means bent towards it. The reason is the diminishing MRTS.
 
 ## Common pitfalls
 <!-- bite: fb0c9316-666b-469f-9ae5-224130b8b963 -->
 
-1. **Reading MRTS as output gained.** MRTS $= -\Delta Y/\Delta X$ measures workers *given up* per machine gained at constant output (worked examples 1–2). Output does not change along an isoquant.
-2. **Dropping the minus sign, then misreading direction.** $\Delta Y$ is negative as $X$ rises; MRTS is reported positive. Keep the sign in the working, drop it only for the named rate.
-3. **Forgetting MRTS must diminish for a normal curved isoquant.** Constant MRTS is the perfect-substitutes straight line (worked example 3), not the typical case — convexity comes from diminishing MRTS.
-## Common pitfalls continued: curves and runs
-<!-- bite: 1ee35705-82b9-436c-b43f-278a80eb93fb -->
+1. **Losing the minus sign.** The MRTS is a positive number.
+2. **Turning it upside down.** When you ask how many workers one machine replaces, the workers go on top.
+3. **Forgetting to divide by the change in X.** If you moved from 4 machines to 6, divide by 2.
+4. **Saying the short run is "less than one year".** It's about the inputs, not the calendar.
+5. **Drawing two isoquants that cross.** That's an easy mark to lose.
+6. **Thinking that all points on an isoquant cost the same.** They give the same **output**. The cost depends on the wages and on the price of the machines.
 
-4. **Calling every fixed-input situation the short run by calendar.** Short/long run is about *which inputs can change*, not months on a clock. A firm that can alter every input next week is long-run for that decision.
-5. **Letting isoquants cross in your drawing.** Crossed isoquants claim one input bundle gives two outputs (property 2). If yours cross, you plotted two different technologies or made an arithmetic slip.
-6. **Confusing isoquant distance with efficiency.** Further from the origin means more output from more inputs — not necessarily cheaper. Cost enters only when input prices do (later lessons).
-
-## Limits: two inputs at a time
+## Limits: a factory has more than two inputs
 <!-- bite: 8ea66133-a14e-4ebd-8da5-04d7fac00ef4 -->
 
-- **Two-input isoquants are a slice, not the factory.** Real production combines many inputs; the diagram holds all others fixed. Conclusions about substitutability are local to that slice.
-- **MRTS from tables is interval arithmetic.** Worked examples 1–2 compute average swaps between listed points; the true marginal rate varies continuously along the curve between them.
-- **Perfect substitutes are a limiting fiction.** Constant MRTS (worked example 3) usefully bounds the curved cases; no real machine-worker pair swaps at one rate forever.
+1. A graph has only two axes, so we show two inputs and keep the rest fixed.
+2. A table has steps. In a real isoquant, the MRTS changes smoothly between the points.
+3. Some inputs can't replace each other at all. One bus needs one driver, and a second driver doesn't help.
 
 ## Check your understanding
 <!-- bite: da17058f-2e5b-4afc-a259-e3bb6e2e58b0 -->
@@ -230,7 +293,7 @@ Try each one before you open the answer.
 ## Check your understanding: worked problems
 <!-- bite: 3c49597c-895c-4cad-a166-08dcaf3c7bef -->
 
-Work each one out on paper first, then type your answer.
+Take a pen, a paper and a calculator for these.
 
 1. <!-- q: exact id="67f2b434" answer="2" -->
    An isoquant passes through $(4 \text{ machines}, 18 \text{ workers})$ and $(6 \text{ machines}, 14 \text{ workers})$. What is the MRTS of machines for workers between these points?
@@ -251,7 +314,7 @@ Work each one out on paper first, then type your answer.
 
    <details><summary>Answer</summary>
 
-   Convex to the origin. Diminishing MRTS — each extra machine replaces fewer workers — flattens the curve as $X$ grows (worked example 2).
+   Convex to the origin. Diminishing MRTS, each extra machine replaces fewer workers, flattens the curve as $X$ grows.
 
    </details>
 
@@ -260,7 +323,7 @@ Work each one out on paper first, then type your answer.
 
    - [ ] The long run, because bakers can change
    - [x] The short run, because the oven room (a fixed input) cannot change
-   - [ ] Neither run — bakeries are not production
+   - [ ] Neither run, bakeries are not production
 
    <details><summary>Answer</summary>
 
@@ -271,19 +334,24 @@ Work each one out on paper first, then type your answer.
 ## Before moving on
 <!-- bite: 5257d480-9eae-434c-b47c-2fec3e8e7c4b -->
 
-You can define production and the production function, tell the short run from the long run, read an isoquant, work out the MRTS and give the properties of isoquants. **Next:** [[engineering-economics/32-production-2|Production 2]]: diminishing returns and returns to scale.
+You can read an isoquant and say how many workers a machine replaces. If you can explain why the fifth machine replaces fewer people than the first, move on.
+
+**Next:** [[engineering-economics/32-production-2|Production 2]]. Here we changed two inputs together. What if the kitchen stays the same, and you only keep adding cooks?
 
 ## Related
 <!-- bite: 57d73d0e-ab14-430f-bb30-d8ee3d15ee32 -->
 
-- Previous: [[engineering-economics/30-demand-2|30 — Demand 2]] — elasticity, the buyer-side responsiveness production costs must meet.
-- [[engineering-economics/index|Engineering economics map]]
+- [[engineering-economics/02-cost-concepts-1|Cost Concepts 1]]: fixed and variable, in money.
+- [[engineering-economics/42-input-markets-and-general-equilibrium|Input Markets and General Equilibrium]]: how many workers to employ, and at what wage.
+- [[engineering-economics/index|Engineering Economics]]: all the lessons in order.
 
 ## About this lesson
 <!-- bite: bcb1324b-e169-408b-9c74-d4af2e5048c1 -->
 
-**Level:** Beginner. **Covers:** production and the production function, short/long run, isoquants, MRTS and isoquant properties, in three worked examples (a 20-unit isoquant with MRTS 4-3-2-1 read step by step, a fresh 60-unit isoquant charted with diminishing swaps, and the perfect-substitutes straight line), with pitfalls and limits bites and a worked-problems quiz.
+Part 1 of 2 on production.
 
-**Where it sits:** part 1 of 2 on production.
+**Level:** Beginner.
 
-**Source:** the author's own GEG 501 note, sections 11 and 14.4. The isoquant picture comes from `scripts/diagrams/engineering_economics.py`.
+**Covers:** production, the production function, the short and the long run, isoquants, the MRTS and the properties of isoquants, with three worked examples.
+
+**Source:** the author's own GEG 501 note, sections 11 and 14.4. The amounts are made-up numbers.

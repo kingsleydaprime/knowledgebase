@@ -4,183 +4,288 @@ id: 12768b56-1a81-474b-8e0e-a60488e6c8c4
 
 # Demand 2: Elasticity of Demand
 
-**Elasticity of demand measures how strongly the quantity demanded responds to a change in price, income or the price of another good.**
+**If the price of salt doubles tomorrow, you will still buy salt.**
 
 ## Before you start
 <!-- bite: 0f8809a4-cb35-4cc8-bbe2-234a99405bd6 -->
 
-You should know the law of demand from [[engineering-economics/29-demand-1|Demand 1]].
+You should know the law of demand from [[engineering-economics/29-demand-1|Demand 1]], and how to find a percentage change.
 
-After this lesson you will be able to:
+By the end of this lesson you can:
 
-1. calculate the price elasticity of demand and classify it from perfectly elastic to perfectly inelastic;
-2. list the factors that decide elasticity;
-3. calculate income and cross elasticity, and say what their signs mean.
+1. find the price elasticity of demand and say what it means;
+2. name the five types;
+3. tell a seller if raising the price will bring more money or less;
+4. list what makes demand elastic or inelastic;
+5. find the income elasticity and the cross elasticity, and read their signs.
 
 ## What elasticity is
 <!-- bite: 2bb6d333-9705-431e-a52d-0729b13a18c1 -->
 
-Salt barely notices a doubled price, but a TV brand loses most of its buyers. How do you measure that difference? The law of demand only gives the **direction** of change. Elasticity measures the **size** of the response.
+Pull a rubber band, and it stretches a lot. Pull a rope with the same force, and it hardly moves.
 
-If the price of salt doubles, you'll still buy about the same amount: you need it and it's cheap anyway. If the price of a particular brand of TV doubles, people will buy far fewer, or buy another brand. Both obey the law of demand, but the responses are very different. Elasticity puts a number on that difference.
+Buyers are like that. Raise the price of salt by 20%, and almost nobody notices. Raise the price of one brand of TV by 20%, and people buy another brand. The same pull, very different results.
+
+> **Elasticity of demand measures how strongly the quantity demanded responds to a change in price, in income, or in the price of another good.**
+
+**Elastic** means that it stretches: buyers react strongly. **Inelastic** means that it doesn't: buyers hardly react.
+
+Why does it matter? Because it answers a question every seller asks at night: "If I raise my price, will I make more money, or will my customers disappear?"
 
 ## Think of it like this
 <!-- bite: af61822b-6bed-4e10-a447-88442184f45f -->
 
-Double the price of your monthly data bundle and watch your usage: a heavy streamer cuts video quality and tethering within days. Double the price of salt and nobody's cooking changes. Both shoppers obey the law of demand — buy less at higher prices — but the *strength* of the reaction differs enormously. Elasticity is that strength as a number: percentage response in quantity per percentage change in price.
+Two friends hear that data is now 30% more expensive. One watches videos all day, and he starts looking for free Wi-Fi. The other uses data only to send her work reports, and she pays without a word. He is elastic. She is inelastic.
 
-**Where the analogy stops working.** A data bundle has close substitutes (another network, Wi-Fi); salt has none and takes a tiny share of income. Substitutes and budget share are exactly the factors that decide elasticity below — the analogy smuggles in the explanation.
+**Where the picture stops working.** People aren't rubber. The same friend can react a little this month, and a lot after a year, when he has found another network.
 
 ## Terms used in elasticity
 <!-- bite: df283dcc-f866-40ae-a2ad-249b62e970bc -->
 
-1. **Price elasticity of demand ($e_p$)**: This is percentage change in quantity demanded divided by percentage change in price, used as an absolute value: $e_p = \frac{\Delta q/q}{\Delta p/p}$.
-2. **Elastic demand**: This is $e_p > 1$ — quantity responds proportionally more than price, as with luxuries and durables.
-3. **Inelastic demand**: This is $e_p < 1$ — quantity responds proportionally less, as with necessities such as salt.
-4. **Unit elastic demand**: This is $e_p = 1$ — percentage changes match, and total revenue is unchanged by a price change (to first order).
-5. **Income elasticity**: This is percentage change in quantity divided by percentage change in income — positive for normal goods, negative for inferior goods.
-6. **Cross elasticity**: This is percentage change in quantity of one good divided by percentage change in price of a related good — positive for substitutes, negative for complements.
+1. **Percentage change**: This is the change divided by the old value, times 100.
+2. **Total revenue**: This is all the money from sales: price × quantity.
+3. **Absolute value**: This is a number without its minus sign. The absolute value of −1.5 is 1.5.
+4. **Normal good**: This is a good that people buy more of when they earn more. Example: shirts.
+5. **Inferior good**: This is a good that people buy less of when they earn more. Example: bus rides, when they can now take a taxi. It doesn't mean bad quality.
 
 ## Price elasticity of demand
 <!-- bite: c4b7ec21-5060-4344-9226-929c3335825c -->
 
-The **price elasticity of demand ($e_p$)** is the percentage change in quantity demanded divided by the percentage change in price:
+$$e_p = \frac{\text{percentage change in quantity}}{\text{percentage change in price}}$$
 
-$$e_p = \frac{\Delta q / q}{\Delta p / p} = \frac{\Delta q}{\Delta p} \times \frac{p}{q}$$
+> **Price elasticity of demand is the percentage change in quantity demanded divided by the percentage change in price.**
 
-Mathematically $e_p$ is negative, because quantity and price move in opposite directions. For convenience we use the absolute value, so $e_p$ = 2 means demand is more responsive than $e_p$ = 1.
+The price goes up and the quantity goes down, so the answer always comes out negative. Everybody knows that already, so we drop the minus and use the absolute value.
 
-## Worked example 1: elastic cement against inelastic salt
+Then compare it with 1:
+
+1. **More than 1: elastic.** Buyers react more strongly than the price moved.
+2. **Less than 1: inelastic.** Buyers react less strongly.
+3. **Exactly 1: unit elastic.**
+
+## Worked example 1: cement and salt
 <!-- bite: 130b4994-aec4-4fb6-b23f-ec5bf42e40b1 -->
 
-**Formula.** $e_p = \frac{\%\Delta q}{\%\Delta p}$ (absolute value).
+**The question.** The price of cement rises from ₦10,000 to ₦12,000, and sales fall from 100 bags to 70. The price of salt rises from ₦200 to ₦240, and sales fall from 500 packs to 480. Find the price elasticity of each.
 
-**Knowns:** cement price ₦10,000 → ₦12,000 ($+20\%$), sales $100 \to 70$ bags ($-30\%$); salt price ₦200 → ₦240 ($+20\%$), sales $500 \to 480$ ($-4\%$). **Want:** each $e_p = ?$
+**The formula.** $e_p = \dfrac{\text{\% change in quantity}}{\text{\% change in price}}$
 
-**Put in the values:** cement $e_p = \frac{30\%}{20\%} = \mathbf{1.5}$ — elastic. Salt $e_p = \frac{4\%}{20\%} = \mathbf{0.2}$ — inelastic. Same $20\%$ price rise, sevenfold different response. (The cement example was added for this lesson.)
+**Cement:**
+
+$$\begin{aligned}
+\text{Change in quantity} &= \frac{70 - 100}{100} \times 100 &&\text{subtract, divide, multiply} \\
+\text{Change in quantity} &= -30\%
+\end{aligned}$$
+
+$$\begin{aligned}
+\text{Change in price} &= \frac{12{,}000 - 10{,}000}{10{,}000} \times 100 &&\text{subtract, divide, multiply} \\
+\text{Change in price} &= 20\%
+\end{aligned}$$
+
+$$\begin{aligned}
+e_p &= \frac{-30}{20} &&\text{divide} \\
+e_p &= -1.5
+\end{aligned}$$
+
+Drop the minus, and it's **1.5**.
+
+**Salt:**
+
+$$\begin{aligned}
+\text{Change in quantity} &= \frac{480 - 500}{500} \times 100 &&\text{subtract, divide, multiply} \\
+\text{Change in quantity} &= -4\%
+\end{aligned}$$
+
+$$\begin{aligned}
+\text{Change in price} &= \frac{240 - 200}{200} \times 100 &&\text{subtract, divide, multiply} \\
+\text{Change in price} &= 20\%
+\end{aligned}$$
+
+$$\begin{aligned}
+e_p &= \frac{-4}{20} &&\text{divide} \\
+e_p &= -0.2
+\end{aligned}$$
+
+Drop the minus, and it's **0.2**.
 
 ![Percentage changes behind two elasticities: cement price up 20 percent with quantity down 30 percent gives elasticity 1.5, while salt price up 20 percent with quantity down only 4 percent gives elasticity 0.2, so cement demand is elastic and salt demand is inelastic](images/ee-30-pct-bars.svg)
 
-## The five types of price elasticity
+Both prices rose by 20%. Cement is **elastic** (1.5) and salt is **inelastic** (0.2).
+
+## The five types
 <!-- bite: 995af424-a6ae-4972-82b6-624ab56d1e52 -->
 
-| Type | $e_p$ | Meaning | Curve |
+| Type | $e_p$ | What happens | The curve |
 | --- | --- | --- | --- |
-| Perfectly elastic | infinity | Any price rise loses all sales | Horizontal |
-| Relatively elastic | greater than 1 | Quantity changes proportionally more than price | Flat |
-| Unit elastic | 1 | Quantity changes by the same proportion as price | Rectangular hyperbola |
-| Relatively inelastic | less than 1 | Quantity changes proportionally less than price | Steep |
-| Perfectly inelastic | 0 | Quantity does not change at all | Vertical |
+| **Perfectly inelastic** | 0 | the quantity never changes | a vertical line |
+| **Relatively inelastic** | less than 1 | it changes a little | steep |
+| **Unit elastic** | 1 | it changes by the same percentage | a smooth curve |
+| **Relatively elastic** | more than 1 | it changes a lot | flat |
+| **Perfectly elastic** | infinity (∞) | raise the price by one kobo, and everybody leaves | a horizontal line |
 
-Relatively inelastic goods are necessities such as salt. Relatively elastic goods are luxuries and durable goods such as cars.
+![Five small demand curves. Perfectly inelastic is a vertical line, relatively inelastic is steep, unit elastic bends, relatively elastic is nearly flat and perfectly elastic is a horizontal line](images/ees-30-five.svg)
 
-## Seeing the five elasticity curves
-<!-- bite: b33dd6ad-af28-4882-a74b-06b5cf00693b -->
+To remember: a standing line looks like the letter **I**, for **I**nelastic.
 
-![The five demand curves of price elasticity: perfectly elastic horizontal at the top, relatively elastic fairly flat, unit elastic as a rectangular hyperbola, relatively inelastic steep, and perfectly inelastic vertical on the right; price is vertical and quantity horizontal](images/ee-30-spectrum.svg)
+The two "perfect" ones are only ideas. Nothing you can buy is really like that, but a medicine that keeps you alive comes close to the first.
 
-Read the picture by steepness: the flatter the curve, the more quantity answers a price change, from the horizontal perfectly-elastic limit down to the vertical perfectly-inelastic one. A fresh $e_p = 0.8$ sits in the relatively-inelastic band — quantity moves, but proportionally less than price.
-
-## Elasticity and total revenue
+## Should I raise my price?
 <!-- bite: b5bdb679-dc6d-4200-80e1-19eeab577aea -->
 
-If demand is unitary elastic, a 25% rise in price gives a 25% fall in quantity, and total revenue does not change. Spending stays the same whatever the price.
+Total revenue is price × quantity. When you raise the price, one goes up and the other goes down. Who wins?
 
-The same logic tells a seller what a price change will do (general knowledge):
+1. **Elastic demand:** the buyers win. The price rises a little, but the quantity falls a lot. **Revenue falls.** So a seller of an elastic good should think of a discount.
+2. **Inelastic demand:** the price wins. **Revenue rises.** That's why governments love to tax fuel and cigarettes.
+3. **Unit elastic demand:** nobody wins. **Revenue stays the same.**
 
-- **Elastic demand:** raising the price loses so many sales that revenue falls. Cutting the price raises revenue.
-- **Inelastic demand:** raising the price loses few sales, so revenue rises.
-
-## Worked example 2: revenue verdicts from worked example 1
+## Worked example 2: the sellers count their money
 <!-- bite: b296c576-f638-4d32-bb07-29c590ac5af7 -->
 
-**Formula.** $\text{Revenue} = P \times Q$ before and after.
+**The question.** For the cement and the salt of worked example 1, find the total revenue before and after the price rise.
 
-**Knowns:** cement $₦10{,}000 \times 100$ bags $\to$ $₦12{,}000 \times 70$; salt $₦200 \times 500 \to ₦240 \times 480$. **Want:** each revenue change $=?$
+**The formula.** $\text{Total revenue} = \text{price} \times \text{quantity}$
 
-**Put in the values:** cement revenue $₦1{,}000{,}000 \to \mathbf{₦840{,}000}$ (**falls** $16\%$ — elastic, as the rule predicts). Salt revenue $₦100{,}000 \to \mathbf{₦115{,}200}$ (**rises** $15.2\%$ — inelastic, as predicted).
+**Cement:**
 
-## Seeing worked example 2
-<!-- bite: 3a81c43f-bdb3-4a0e-ad45-3f003f598ffb -->
+$$\begin{aligned}
+\text{Before} &= 10{,}000 \times 100 &&\text{multiply} \\
+\text{Before} &= 1{,}000{,}000
+\end{aligned}$$
+
+$$\begin{aligned}
+\text{After} &= 12{,}000 \times 70 &&\text{multiply} \\
+\text{After} &= \mathbf{840{,}000}
+\end{aligned}$$
+
+**Salt:**
+
+$$\begin{aligned}
+\text{Before} &= 200 \times 500 &&\text{multiply} \\
+\text{Before} &= 100{,}000
+\end{aligned}$$
+
+$$\begin{aligned}
+\text{After} &= 240 \times 480 &&\text{multiply} \\
+\text{After} &= \mathbf{115{,}200}
+\end{aligned}$$
 
 ![Total revenue before and after a 20 percent price rise: cement revenue falls from 1,000,000 naira to 840,000 naira because elastic demand loses more sales than the price gain, while salt revenue rises from 100,000 naira to 115,200 naira because inelastic demand keeps buying](images/ee-30-revenue-bars.svg)
 
-This is why the market facet of a project study ([[engineering-economics/36-capital-budgeting-2|lesson 36]]) looks at the elasticity of demand.
+The cement seller raised his price and **lost** ₦160,000. The salt seller did the same and **gained** ₦15,200. The same decision, opposite results.
 
-## Factors that decide elasticity
+## What makes demand elastic or inelastic
 <!-- bite: afabb484-d7a8-4611-a7c9-a0ff913c03fd -->
 
-1. **Nature of the product:** necessities (rice, salt) are inelastic, luxuries (TVs) are elastic.
-2. **Extent of usage:** goods with many uses (steel, aluminium, wood) are more elastic.
-3. **Availability of substitutes:** many substitutes mean elastic demand.
-4. **Income level:** high earners are less affected by price changes.
-5. **Proportion of income spent:** cheap items such as matches and salt are inelastic.
-6. **Urgency of demand:** an urgent need with no alternative is inelastic.
-7. **Durability of the product.**
+1. **Is it a necessity?** Salt and drugs are inelastic. Jewellery is elastic.
+2. **Does it have substitutes?** If there are many, demand is elastic. This is usually the strongest one.
+3. **How much of your income does it take?** A box of matches takes almost nothing, so nobody cares. Rent takes a lot.
+4. **How many uses does it have?** Electricity has many. When it gets expensive, you can cut some of them, so it's more elastic.
+5. **How rich is the buyer?** A rich person reacts less.
+6. **Is it urgent?** Nobody bargains for long in front of a hospital.
+7. **Is it durable?** You can repair your old fridge for one more year, so the demand for a new one is elastic.
 
-## Other elasticities
-<!-- bite: 429e208a-1fdd-40e4-b60c-7c7874fa9598 -->
+## Income elasticity
+<!-- bite: d13e6bce-1319-41a1-b65e-4dc4889af177 -->
 
-Here are their formulas.
+This time the price stays, and your income moves.
 
-- **Income elasticity** $=$ % change in quantity demanded $\div$ % change in income. Positive for normal goods, negative for inferior goods.
+$$e_i = \frac{\text{percentage change in quantity}}{\text{percentage change in income}}$$
 
-## Worked example 3: income elasticity, normal and inferior
+> **Income elasticity of demand is the percentage change in quantity demanded divided by the percentage change in income.**
+
+Now **keep the sign**, because the sign is the answer:
+
+1. **Positive:** a normal good. You earn more, you buy more.
+2. **Negative:** an inferior good. You earn more, you buy less.
+
+## Worked example 3: shirts and bus rides
 <!-- bite: e463153e-c9b4-4391-acf9-5b4435be6e06 -->
 
-**Formula.** $e_i = \frac{\%\Delta Q}{\%\Delta I}$.
+**The question.** (a) A man's income rises from ₦25,000 to ₦50,000, and the shirts he buys in a year rise from 2 to 4. (b) A family's income falls from ₦50,000 to ₦40,000, and its bus rides rise from 200 to 220. Find each income elasticity.
 
-**Knowns:** shirts: income ₦25,000 → ₦50,000 ($+100\%$), shirts bought $50 \to 100$ ($+100\%$). Bus rides: income ₦50,000 → ₦40,000 ($-20\%$), rides $200 \to 220$ ($+10\%$). **Want:** each $e_i = ?$
+**The formula.** $e_i = \dfrac{\text{\% change in quantity}}{\text{\% change in income}}$
 
-**Put in the values:** shirts $e_i = \frac{+100\%}{+100\%} = \mathbf{+1}$ — normal good. Bus rides $e_i = \frac{+10\%}{-20\%} = \mathbf{-0.5}$ — inferior good: poorer, people ride the bus *more*.
+**(a) Shirts.** Income goes up by 100%, and shirts go up by 100%.
 
-## Seeing worked example 3
-<!-- bite: bb48e0fb-e720-43de-9d3d-44f103d37758 -->
+$$\begin{aligned}
+e_i &= \frac{100}{100} &&\text{divide} \\
+e_i &= \mathbf{1}
+\end{aligned}$$
 
-![Income elasticity in two directions: shirts bought rise from 50 to 100 as income rises from 25,000 to 50,000 naira, an income elasticity of plus 1 for a normal good, while bus rides rise from 200 to 220 as income falls from 50,000 to 40,000 naira, an income elasticity of minus 0.5 for an inferior good](images/ee-30-income-lines.svg)
+**(b) Bus rides.** The changes are:
 
-- **Cross elasticity** $=$ % change in quantity demanded of one good $\div$ % change in the price of a related good. Positive for substitutes, negative for complements.
+$$\begin{aligned}
+\text{Change in rides} &= \frac{220 - 200}{200} \times 100 &&\text{subtract, divide, multiply} \\
+\text{Change in rides} &= 10\%
+\end{aligned}$$
 
-## Worked example 4: cross elasticity, both signs
+$$\begin{aligned}
+\text{Change in income} &= \frac{40{,}000 - 50{,}000}{50{,}000} \times 100 &&\text{subtract, divide, multiply} \\
+\text{Change in income} &= -20\%
+\end{aligned}$$
+
+$$\begin{aligned}
+e_i &= \frac{10}{-20} &&\text{divide} \\
+e_i &= \mathbf{-0.5}
+\end{aligned}$$
+
+Shirts are a **normal good**. Bus rides are an **inferior good** for this family: when they had more money, they took taxis.
+
+## Cross elasticity
+<!-- bite: fbe72e3a-8c25-43ec-afde-b02d540996bb -->
+
+Now somebody else's price moves.
+
+$$e_{xy} = \frac{\text{percentage change in quantity of X}}{\text{percentage change in price of Y}}$$
+
+> **Cross elasticity of demand is the percentage change in the quantity demanded of one good divided by the percentage change in the price of another good.**
+
+Again, keep the sign:
+
+1. **Positive:** substitutes. Tea gets expensive, so you buy more coffee.
+2. **Negative:** complements. Petrol gets expensive, so you buy fewer cars.
+3. **Zero:** they have nothing to do with each other. Think of salt and football boots.
+
+## Worked example 4: tea, coffee, petrol and cars
 <!-- bite: ed76968d-2d4a-43b1-8e16-8f644daf4f6b -->
 
-**Formula.** $e_{xy} = \frac{\%\Delta Q_x}{\%\Delta P_y}$.
+**The question.** (a) The price of tea rises by 10%, and people buy 15% more coffee. (b) The price of petrol rises by 10%, and people buy 15% fewer cars. Find each cross elasticity.
 
-**Knowns:** tea price $+10\%$, coffee bought $+15\%$; petrol price $+10\%$, cars bought $-15\%$. **Want:** each cross elasticity $=?$
+**The formula.** $e_{xy} = \dfrac{\text{\% change in quantity of X}}{\text{\% change in price of Y}}$
 
-**Put in the values:** coffee: $\frac{+15\%}{+10\%} = \mathbf{+1.5}$ — substitutes (tea dearer $\Rightarrow$ switch to coffee). Cars: $\frac{-15\%}{+10\%} = \mathbf{-1.5}$ — complements (petrol dearer $\Rightarrow$ fewer cars). Same sign logic, opposite signs: the sign *is* the relationship.
+$$\begin{aligned}
+\text{Coffee and tea} &= \frac{15}{10} &&\text{divide} \\
+\text{Coffee and tea} &= \mathbf{1.5}
+\end{aligned}$$
 
-![Cross elasticity in two panels: coffee quantity rises with the price of tea, substitutes with cross elasticity plus 1.5 when tea rises 10 percent and coffee rises 15 percent; car purchases fall as petrol price rises, complements with cross elasticity minus 1.5 when petrol rises 10 percent and car buying falls 15 percent](images/ee-30-cross-panels.svg)
+$$\begin{aligned}
+\text{Cars and petrol} &= \frac{-15}{10} &&\text{divide} \\
+\text{Cars and petrol} &= \mathbf{-1.5}
+\end{aligned}$$
 
-## Two more elasticities
-<!-- bite: 5d5d7c69-840d-4771-af99-f69ae89e79d9 -->
+![A plus sign means substitutes such as tea and coffee, a minus sign means complements such as petrol and cars](images/ees-30-signs.svg)
 
-Two more show up in the practice booklet.
+Coffee and tea are **substitutes**. Cars and petrol are **complements**. The size is the same, and only the sign tells you which is which.
 
-- **Elasticity of substitution:** the responsiveness of the ratio of two goods or inputs to a change in their relative price.
-- **Price elasticity of supply** = % change in quantity supplied ÷ % change in price. Above 1 is elastic. It comes back in [[engineering-economics/33-supply-and-market-equilibrium|lesson 33]].
-
-Demand is the buyer's side. [[engineering-economics/31-production-1|Lesson 31]] and [[engineering-economics/32-production-2|lesson 32]] turn to the producer: how inputs become output, and why that sets cost.
+There's one more that you'll meet in [[engineering-economics/33-supply-and-market-equilibrium|lesson 33]]: the **price elasticity of supply**, which asks how strongly **sellers** react to a price.
 
 ## Common pitfalls
 <!-- bite: 5ccd16a5-8b7c-4234-b54d-63b8c1adfccb -->
 
-1. **Dropping the sign, then classifying by it.** $e_p$ is computed negative (quantity down, price up) and *reported* as an absolute value. Income and cross elasticities keep their signs — there the sign is the classification (worked examples 3–4).
-2. **Using absolute changes instead of percentages.** $\Delta q = -30$ bags is not $-30\%$ until divided by the starting $100$. Every elasticity here is percent over percent.
-3. **Calling $e_p = 0.8$ elastic because it is "near 1".** Below 1 is inelastic however close; above 1 is elastic however close (worked example 2's reading).
-## Common pitfalls continued: signs and revenue
-<!-- bite: 961676d0-7141-41d1-9802-af1482ec3037 -->
+1. **Dropping the sign of income or cross elasticity.** Only price elasticity loses its minus.
+2. **Using the changes and not the percentages.** 30 bags isn't 30%, unless you started from 100.
+3. **Putting the price on top.** Quantity on top, always. The buyers' reaction is what we measure.
+4. **Dividing by the new value.** The percentage change uses the **old** value.
+5. **Thinking that a higher price always brings more money.** Ask the cement seller.
+6. **Thinking that "inferior" means bad quality.** It's only about what people do when they earn more.
 
-4. **Reversing the revenue rule.** Elastic: price up $\Rightarrow$ revenue *down* (cement $₦1{,}000{,}000 \to ₦840{,}000$). Inelastic: price up $\Rightarrow$ revenue *up* (salt). The rule flips with the classification.
-5. **Reading cross elasticity backwards.** Price of *related* good in the denominator. Coffee responding to tea's price is cross elasticity of coffee *with respect to* tea — substitutes positive.
-6. **Treating the starting point as free choice.** Percentages here use the initial value as base (worked example 1). Midpoint/arc elasticity exists for large moves; exam questions specify their base — use theirs.
-
-## Limits: one number per pair of points
+## Limits: one number, one moment
 <!-- bite: 49a6c00a-1087-4649-9ce0-3961f126d48c -->
 
-- **Point elasticity depends on where you stand.** The same curve is elastic at high prices and inelastic at low ones; a single $e_p$ summarises one measured move, not the whole curve.
-- **Unitary revenue constancy is first-order.** Exactly, $(1.25)(0.75) = 0.9375$: a $+25\%/-25\%$ move *loses* 6.25% revenue on initial-base percentages. The revenue rules above are directionally right; exact revenue needs $P \times Q$ computed, as in worked example 2.
-- **Income/cross signs classify, they do not explain.** $e_i = -0.5$ labels bus rides inferior; *why* (no car alternative at lower income) is economics the number cannot carry.
+1. **It changes along the curve.** The same good can be inelastic when it's cheap, and elastic when it's expensive.
+2. **It changes with time.** When fuel prices rise, people pay this month. Next year, they buy smaller cars.
+3. **It works best for small changes.** For very big ones, the answer depends on whether you start from the old price or the new one.
+4. **"Unit elastic keeps the revenue the same" is only roughly true for big changes.** Raise a price by 25% and lose 25% of the sales: 1.25 × 0.75 = 0.9375, so you lose about 6%.
 
 ## Check your understanding
 <!-- bite: f5d547ac-255e-4e9e-ab25-c1a226440e31 -->
@@ -264,14 +369,14 @@ Try each one before you open the answer.
 ## Check your understanding: worked problems
 <!-- bite: 0ddf0a80-87a1-48e8-b5cd-ecf41c3aa803 -->
 
-Work each one out on paper first, then type your answer.
+Take a pen, a paper and a calculator for these.
 
 1. <!-- q: exact id="bedef4c1" answer="2.5" sigfigs="2" -->
    A good's price falls by 10% and the quantity demanded rises by 25%. What is its price elasticity of demand, as an absolute value?
 
    <details><summary>Answer</summary>
 
-   $e_p = \frac{25\%}{10\%} = \mathbf{2.5}$ — relatively elastic.
+   $e_p = \frac{25\%}{10\%} = \mathbf{2.5}$. Relatively elastic.
 
    </details>
 
@@ -280,7 +385,7 @@ Work each one out on paper first, then type your answer.
 
    <details><summary>Answer</summary>
 
-   $e_i = \frac{+10\%}{-20\%} = \mathbf{-0.5}$ — negative, so bus rides are an inferior good here.
+   $e_i = \frac{+10\%}{-20\%} = \mathbf{-0.5}$. Negative, so bus rides are an inferior good here.
 
    </details>
 
@@ -289,7 +394,7 @@ Work each one out on paper first, then type your answer.
 
    <details><summary>Answer</summary>
 
-   $e_{AB} = \frac{-10\%}{-20\%} = \mathbf{+0.5}$ — positive, so A and B are substitutes (cheaper B pulls buyers from A).
+   $e_{AB} = \frac{-10\%}{-20\%} = \mathbf{+0.5}$. Positive, so A and B are substitutes (cheaper B pulls buyers from A).
 
    </details>
 
@@ -303,26 +408,31 @@ Work each one out on paper first, then type your answer.
 
    <details><summary>Answer</summary>
 
-   It rises. Inelastic demand loses few sales when price rises — the salt case in worked example 2 (₦100,000 → ₦115,200 on a 20% rise).
+   It rises. Inelastic demand loses few sales when price rises, the salt case in worked example 2 (₦100,000 → ₦115,200 on a 20% rise).
 
    </details>
 
 ## Before moving on
 <!-- bite: d817e451-7e70-4bc3-90a6-86820a0a33f1 -->
 
-You can calculate and classify price elasticity, give the factors that decide it, and calculate income and cross elasticity. **Next:** [[engineering-economics/31-production-1|Production 1]]: the production function and isoquants.
+You can measure how strongly buyers react, and you can tell a seller what a price rise will do. If you can explain why the government taxes cigarettes and not biscuits, move on.
+
+**Next:** [[engineering-economics/31-production-1|Production 1]]. That's enough about buyers. Somebody has to make the things. If a bakery needs more bread, should it buy a machine or employ two more people?
 
 ## Related
 <!-- bite: e215342c-4321-41ee-838c-0350ab0a15c6 -->
 
-- Previous: [[engineering-economics/29-demand-1|29 — Demand 1]] — the law of demand whose response size elasticity measures.
-- [[engineering-economics/index|Engineering economics map]]
+- [[engineering-economics/29-demand-1|Demand 1]]: the law of demand, and shifts of the curve.
+- [[engineering-economics/33-supply-and-market-equilibrium|Supply and Market Equilibrium]]: the elasticity of supply.
+- [[engineering-economics/index|Engineering Economics]]: all the lessons in order.
 
 ## About this lesson
 <!-- bite: b5a1f743-c8b1-4846-bf4e-759b62532ce1 -->
 
-**Level:** Beginner. **Covers:** price elasticity and its five types, elasticity and total revenue, deciding factors, income and cross elasticity, substitution and supply elasticity, in four formula-first worked examples (elastic cement against inelastic salt charted by percentages, revenue verdicts computed, income elasticity normal against inferior charted, and cross elasticity substitutes against complements paneled), with the five-curve spectrum pictured, pitfalls and limits bites, and a worked-problems quiz.
+Part 2 of 2 on demand.
 
-**Where it sits:** part 2 of 2 on demand.
+**Level:** Beginner.
 
-**Source:** the author's own GEG 501 note, sections 11 and 14.4. The income and cross elasticity formulas and the revenue rule for elastic and inelastic demand are general knowledge. The cement example was added for this lesson.
+**Covers:** price elasticity and its five types, elasticity and total revenue, what decides elasticity, income elasticity and cross elasticity, with four worked examples.
+
+**Source:** the author's own GEG 501 note, sections 11 and 14.4. The income and cross elasticity formulas and the revenue rules are general knowledge. The amounts are made-up numbers.

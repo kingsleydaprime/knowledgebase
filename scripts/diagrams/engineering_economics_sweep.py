@@ -652,15 +652,6 @@ def ee20_detailed():
                  460, '₦ million', money)
 
 
-def ee20_index():
-    assert close(240 * 315 / 175, 432, 1e-9)
-    bars('ee-20-index.svg',
-         'Adjusting an old cost by a cost index: a project costing 240 million naira when the index was 175 '
-         'costs 432 million naira when the index is 315, the old cost scaled by the ratio 315 over 175',
-         [(('Old cost', 'index 175'), 240, GREY), (('New cost', 'index 315'), 432, ACCENT)],
-         480, '₦ million', money)
-
-
 # ---------- lesson 21 ----------
 
 def ee21_curve():
@@ -702,33 +693,6 @@ def ee21_scope():
 
 # ---------- lesson 25 ----------
 
-def ee25_benefit_line():
-    assert [round(-100 + a * pa(.1, 5), 2) for a in (24, 30, 36)] == [-9.02, 13.72, 36.47]
-    s = Svg(640, 400, 'Present worth against annual benefit for a 100 million naira project over 5 years at 10 '
-                      'percent: present worth is minus 9.02 million at a benefit of 24 million, plus 13.72 '
-                      'million at the base benefit of 30 million and plus 36.47 million at 36 million, '
-                      'crossing zero at the break-even benefit of 26.38 million')
-    p = Plot(s, 105, 35, 420, 280, 20, 40, -25, 45)
-    p.axes(range(20, 41, 5), range(-20, 41, 20), 'annual benefit (₦ million)', 'present worth (₦ million)')
-    p.curve([(a, -100 + a * pa(.1, 5)) for a in range(20, 41)], PIX)
-    for a in (24, 30, 36):
-        p.dot(a, -100 + a * pa(.1, 5), ACCENT, 5)
-    be = 100 / pa(.1, 5)
-    p.dot(be, 0, TRUE, 6)
-    x, y = p.P(be, 0)
-    s.text(x - 12, y + 38, 'switching benefit 26.38m', size=12, color=TRUE, anchor='end', weight='bold')
-    s.text(*p.P(30.5, 15.5), 'base 30m: +13.72', size=12, color=ACCENT, anchor='start', weight='bold')
-    s.save('ee-25-benefit-line.svg', OUT)
-
-
-def ee25_scenario_bars():
-    assert close(-110 + 24 * pa(.12, 5), -23.49, 0.01)
-    bars('ee-25-scenario-bars.svg',
-         'A worst-case scenario for the 100 million naira project: with benefit down 20 percent to 24 million, '
-         'first cost up 10 percent to 110 million and MARR up to 12 percent all at once, the present value of '
-         'benefits is 86.5 million against the 110 million cost, a present worth of minus 23.5 million',
-         [(('PV of', 'benefits'), 86.5, ACCENT), (('First', 'cost'), 110, TRUE)],
-         125, '₦ million', lambda v: f'{v:.1f}'.rstrip('0').rstrip('.') if v else '0')
 
 
 # ---------- lesson 26 ----------
@@ -741,26 +705,6 @@ def ee26_contribution():
                  56, '₦', money)
 
 
-def ee26_purewater_chart():
-    s = Svg(660, 420, 'Break-even chart for the pure water business: revenue 50 naira a bag and total cost '
-                      '40,000 naira fixed plus 30 naira a bag cross at 2,000 bags, and the target-profit point '
-                      'for 10,000 naira profit sits at 2,500 bags, with budgeted sales of 3,000 bags beyond it')
-    p = Plot(s, 105, 35, 430, 290, 0, 3500, 0, 180000)
-    p.axes(range(0, 3501, 500), range(0, 180001, 60000), 'bags a month', 'naira', yfmt=money)
-    p.curve([(0, 40000), (3500, 40000)], GREY, dash='6 4')
-    p.curve([(x, 40000 + 30 * x) for x in (0, 3500)], TRUE)
-    p.curve([(0, 0), (3500, 50 * 3500)], PIX)
-    p.dot(2000, 100000, INK, 6)
-    p.dot(2500, 125000, ACCENT, 6)
-    x, y = p.P(2000, 100000)
-    s.text(x - 10, y - 12, 'break-even 2,000 bags', size=12, anchor='end', weight='bold')
-    x2, y2 = p.P(2500, 125000)
-    s.text(x2 + 10, y2 + 20, 'target profit 2,500', size=12, color=ACCENT, anchor='start', weight='bold')
-    s.text(*p.P(3300, 50 * 3300 - 12000), 'revenue', size=12, color=PIX, weight='bold')
-    s.text(*p.P(3300, 40000 + 30 * 3300 + 14000), 'total cost', size=12, color=TRUE, weight='bold')
-    s.save('ee-26-purewater-chart.svg', OUT)
-
-
 def ee26_mos_bars():
     bars('ee-26-mos-bars.svg',
          'Margin of safety for the pure water business in sales value: budgeted sales of 150,000 naira against '
@@ -770,29 +714,12 @@ def ee26_mos_bars():
          170000, '₦ a month', money)
 
 
-def ee26_ceil_chart():
-    assert math.ceil(55000 / 27) == 2038
-    s = Svg(640, 400, 'Profit against units near break-even for price 65, variable cost 38 and fixed cost '
-                      '55,000 naira: contribution is 27 naira a unit, profit crosses zero at 2,037.04 units, so '
-                      'the whole-unit break-even is 2,038 units, the first quantity that actually profits')
-    p = Plot(s, 105, 35, 420, 280, 1950, 2150, -1500, 1500)
-    p.axes(range(1950, 2151, 50), range(-1000, 1001, 500), 'units sold', 'profit (₦)', yfmt=money)
-    p.curve([(x, 27 * x - 55000) for x in range(1950, 2151, 10)], PIX)
-    p.dot(55000 / 27, 0, TRUE, 6)
-    p.dot(2038, 27 * 2038 - 55000, ACCENT, 6)
-    x, y = p.P(55000 / 27, 0)
-    s.text(x - 10, y + 26, 'zero at 2,037.04', size=12, color=TRUE, anchor='end', weight='bold')
-    gx, gy = p.P(2038, 26)
-    s.text(gx + 12, gy - 10, '2,038 units: +₦26', size=12, color=ACCENT, anchor='start', weight='bold')
-    s.save('ee-26-ceil-chart.svg', OUT)
-
-
 # ---------- lesson 27 ----------
 
 def ee27_var_stack():
     assert (12 + 35 + 40 + 2, 129 - 89) == (89, 40)
     stacked_bars('ee-27-var-stack.svg',
-                 'Lecture 9 exercise 1 decomposed per unit at a price of 129 naira: materials 12, direct labour '
+                 'The factory decomposed per unit at a price of 129 naira: materials 12, direct labour '
                  '35, variable overhead 40 and distribution 2 make variable cost 89 naira, leaving contribution '
                  'of 40 naira a unit',
                  [(('One unit', 'sold at ₦129'), [(12, PIX, '12'), (35, ORANGE, '35'), (40, ACCENT, '40'),
@@ -802,26 +729,10 @@ def ee27_var_stack():
 
 def ee27_units_bars():
     bars('ee-27-units-bars.svg',
-         'Lecture 9 exercise 1 quantities: break-even at 8,500 units, 9,500 units for a 40,000 naira profit, '
+         'The factory quantities: break-even at 8,500 units, 9,500 units for a 40,000 naira profit, '
          'against a budget of 10,000 units, leaving a margin of safety of 1,500 units or 15 percent',
          [(('Break-even',), 8500, TRUE), (('Target', 'profit'), 9500, ORANGE), (('Budget',), 10000, PIX)],
          11200, 'units', money)
-
-
-def ee27_two_options():
-    s = Svg(660, 420, 'Total cost of hand tools at 1,000 dollars plus 1.50 per unit against an automated '
-                      'process at 15,000 dollars plus 0.50 per unit: the lines cross at 14,000 units, beyond '
-                      'which automation is cheaper, reached after 2.8 years at 5,000 units a year')
-    p = Plot(s, 105, 35, 430, 290, 0, 20000, 0, 36000)
-    p.axes(range(0, 20001, 5000), range(0, 36001, 12000), 'units', 'total cost ($)', yfmt=money)
-    p.curve([(0, 1000), (20000, 1000 + 1.5 * 20000)], ORANGE)
-    p.curve([(0, 15000), (20000, 15000 + 0.5 * 20000)], PIX)
-    p.dot(14000, 22000, TRUE, 6)
-    x, y = p.P(14000, 22000)
-    s.text(x + 10, y - 14, 'cross at 14,000 units', size=12, color=TRUE, anchor='start', weight='bold')
-    s.text(*p.P(17000, 1000 + 1.5 * 17000 - 2500), 'hand', size=12, color=DARKORANGE, weight='bold')
-    s.text(*p.P(17000, 15000 + 0.5 * 17000 + 3000), 'automated', size=12, color=PIX, weight='bold')
-    s.save('ee-27-two-options.svg', OUT)
 
 
 def ee27_dol_bars():
@@ -839,7 +750,7 @@ def ee27_dol_bars():
 def ee28_mix_contrib():
     assert close(5 * 4.06 + 10.50, 30.80, 1e-9)
     stacked_bars('ee-28-mix-contrib.svg',
-                 'Contribution per mix for lecture 9 example 2: five units of M at contribution 4.06 give '
+                 'Contribution per mix: five units of M at contribution 4.06 give '
                  '20.30 and one unit of N at contribution 10.50 gives 10.50, totalling 30.80 per mix of '
                  '5 M plus 1 N against fixed cost 36,000',
                  [(('One mix', '5M + 1N'), [(20.3, PIX, '5×4.06'), (10.5, ACCENT, '10.50')], '30.80')],
@@ -848,7 +759,7 @@ def ee28_mix_contrib():
 
 def ee28_bep_methods():
     bars('ee-28-bep-methods.svg',
-         'Break-even sales for lecture 9 example 2 by two methods: the mix method, rounding 1,168.8 mixes up '
+         'Break-even sales by two methods: the mix method, rounding 1,168.8 mixes up '
          'to 1,169 whole mixes, gives revenue 58,450, while the average C/S ratio method gives 58,442, the '
          'small gap being rounding of whole mixes',
          [(('Mix', 'method'), 58450, PIX), (('C/S ratio', 'method'), 58442, ACCENT)],
@@ -857,7 +768,7 @@ def ee28_bep_methods():
 
 def ee28_mos_bars():
     bars('ee-28-mos-bars.svg',
-         'Margin of safety for lecture 9 example 4: break-even revenue 68,200 against budgeted sales of '
+         'Margin of safety: break-even revenue 68,200 against budgeted sales of '
          '74,400, a margin of safety of 6,200 naira or 8.3 percent of budget',
          [(('Break-even', 'revenue'), 68200, TRUE), (('Budgeted', 'sales'), 74400, PIX)],
          82000, '₦', money)
@@ -866,7 +777,7 @@ def ee28_mos_bars():
 def ee28_target_stack():
     assert (8000 * 22 + 4000 * 15 + 12000 * 19) == 464000
     stacked_bars('ee-28-target-stack.svg',
-                 'Target-profit sales revenue for lecture 9 example 5: 4,000 mixes of 2 F, 1 G and 3 H give '
+                 'Target-profit sales revenue: 4,000 mixes of 2 F, 1 G and 3 H give '
                  '8,000 F at 22, 4,000 G at 15 and 12,000 H at 19, revenues of 176,000, 60,000 and 228,000 '
                  'totalling 464,000 to cover fixed cost 80,000 plus target profit 52,000',
                  [(('Target', 'sales'), [(176000, PIX, 'F 176,000'), (60000, ORANGE, 'G 60,000'),
@@ -874,38 +785,8 @@ def ee28_target_stack():
                  520000, '₦', money)
 
 
-def ee28_cs_bars():
-    bars('ee-28-cs-bars.svg',
-         'Contribution-to-sales ratios in the multi-product chart data: X at 62.5 percent, Y at 33.3 percent '
-         'and Z at 16.7 percent, plotted highest first so the overall break-even and each product segment '
-         'can be read off',
-         [(('X',), 62.5, ACCENT), (('Y',), 33.3, PIX), (('Z',), 16.7, GREY)],
-         72, 'C/S ratio (%)', lambda v: f'{v:.1f}'.rstrip('0').rstrip('.') if v else '0')
-
-
 # ---------- lesson 29 ----------
 
-def ee29_shift():
-    d1 = [(6, 5), (9, 4), (12, 3), (15, 2), (18, 1)]
-    d2 = [(x + 4, y) for x, y in d1]
-    s = Svg(640, 400, 'Demand curves shifting and moving: the original market demand through quantities 6, 9, '
-                      '12, 15 and 18 kilograms at prices 5 to 1 naira, a rightward shift to a new curve when '
-                      'income rises, and a movement down along the original curve when the price itself falls')
-    p = Plot(s, 95, 35, 420, 280, 0, 26, 0, 6)
-    p.axes(range(0, 26, 5), range(0, 7), 'quantity (kg a week)', 'price (₦ per kg)')
-    p.curve(d1, PIX)
-    p.curve(d2, ORANGE)
-    for x, y in d1:
-        p.dot(x, y, PIX, 4)
-    for x, y in d2:
-        p.dot(x, y, ORANGE, 4)
-    s.text(*p.P(17, 1.7), 'D1', size=14, color=PIX, weight='bold')
-    s.text(*p.P(21, 1.7), 'D2 shifted right', size=13, color=DARKORANGE, weight='bold')
-    (x1, y1), (x2, y2) = p.P(12, 3), p.P(15, 2)
-    s.line(x1, y1, x2, y2, color=TRUE, width=2.5, dash='5 4')
-    s.path(f'M {x2 - 9:.1f} {y2 - 6:.1f} L {x2:.1f} {y2:.1f} L {x2 - 2:.1f} {y2 + 9:.1f}', TRUE, 2.5)
-    s.text(*p.P(7, 5.5), 'price fall: move along D1', size=12, color=TRUE, weight='bold')
-    s.save('ee-29-shift.svg', OUT)
 
 
 if __name__ == '__main__':
@@ -913,26 +794,18 @@ if __name__ == '__main__':
     ee20_param_curve()
     ee20_capacity_bars()
     ee20_detailed()
-    ee20_index()
     ee21_curve()
     ee21_doubles85()
     ee21_scope()
-    ee25_benefit_line()
-    ee25_scenario_bars()
     ee26_contribution()
-    ee26_purewater_chart()
     ee26_mos_bars()
-    ee26_ceil_chart()
     ee27_var_stack()
     ee27_units_bars()
-    ee27_two_options()
     ee27_dol_bars()
     ee28_mix_contrib()
     ee28_bep_methods()
     ee28_mos_bars()
     ee28_target_stack()
-    ee28_cs_bars()
-    ee29_shift()
 
 
 # ---------- wave 5 (lessons 30-38), appended; existing functions unchanged ----------
@@ -989,25 +862,6 @@ def ee30_pct_bars():
          34, 'percent change (absolute)', lambda v: f'{v:.0f}%')
 
 
-def ee30_spectrum():
-    s = Svg(640, 420, 'The five demand curves of price elasticity: perfectly elastic horizontal at the top, '
-                      'relatively elastic fairly flat, unit elastic as a rectangular hyperbola, relatively '
-                      'inelastic steep, and perfectly inelastic vertical on the right; price is vertical and '
-                      'quantity horizontal')
-    p = Plot(s, 95, 35, 420, 300, 0, 12, 0, 11)
-    p.axes(range(0, 13, 3), range(0, 12, 2), 'quantity', 'price')
-    p.curve([(0, 9), (12, 9)], TRUE)
-    p.curve([(0, 10), (12, 5.5)], ORANGE)
-    p.curve([(x / 2, 24 / (x / 2)) for x in range(5, 25)], PIX)
-    p.curve([(0, 4), (12, 1)], ACCENT)
-    p.curve([(8, 0), (8, 11)], GREY)
-    for lab, x, y, c, anch in [('perfectly elastic ∞', 11.8, 9.55, TRUE, 'end'), ('elastic >1', 9.5, 7.3, DARKORANGE, 'middle'),
-                               ('unit =1', 4.3, 7.0, PIX, 'middle'), ('inelastic <1', 9.5, 2.2, ACCENT, 'middle')]:
-        s.text(*p.P(x, y), lab, size=12, color=c, weight='bold', anchor=anch)
-    s.text(*p.P(7.7, 10.5), 'perfectly inelastic 0', size=12, color=GREY, anchor='end', weight='bold')
-    s.save('ee-30-spectrum.svg', OUT)
-
-
 def ee30_revenue_bars():
     bars('ee-30-revenue-bars.svg',
          'Total revenue before and after a 20 percent price rise: cement revenue falls from 1,000,000 naira to '
@@ -1016,41 +870,6 @@ def ee30_revenue_bars():
          [(('Cement', 'before ₦1,000k'), 1000, GREY), (('Cement', 'after ₦840k'), 840, TRUE),
           (('Salt', 'before ₦100k'), 100, GREY), (('Salt', 'after ₦115.2k'), 115.2, ACCENT)],
          1150, '₦ thousand', lambda v: f'{v:.0f}')
-
-
-def ee30_income_lines():
-    s = Svg(640, 400, 'Income elasticity in two directions: shirts bought rise from 50 to 100 as income rises '
-                      'from 25,000 to 50,000 naira, an income elasticity of plus 1 for a normal good, while bus '
-                      'rides rise from 200 to 220 as income falls from 50,000 to 40,000 naira, an income '
-                      'elasticity of minus 0.5 for an inferior good')
-    p = Plot(s, 100, 35, 420, 280, 20, 55, 0, 240)
-    p.axes(range(20, 56, 10), range(0, 241, 60), 'income (₦ thousand a month)', 'quantity a month',
-           xfmt=lambda v: f'{v:.0f}k')
-    p.curve([(25, 50), (50, 100)], ACCENT)
-    p.curve([(40, 220), (50, 200)], ORANGE)
-    p.dot(25, 50, ACCENT, 5); p.dot(50, 100, ACCENT, 5)
-    p.dot(40, 220, ORANGE, 5); p.dot(50, 200, ORANGE, 5)
-    s.text(*p.P(42, 128), 'shirts: normal, ei = +1', size=12, color=ACCENT, weight='bold')
-    s.text(*p.P(38, 185), 'bus rides: inferior, ei = −0.5', size=12, color=DARKORANGE, weight='bold')
-    s.save('ee-30-income-lines.svg', OUT)
-
-
-def ee30_cross_panels():
-    s = Svg(640, 560, 'Cross elasticity in two panels: coffee quantity rises with the price of tea, substitutes '
-                      'with cross elasticity plus 1.5 when tea rises 10 percent and coffee rises 15 percent; '
-                      'car purchases fall as petrol price rises, complements with cross elasticity minus 1.5 '
-                      'when petrol rises 10 percent and car buying falls 15 percent')
-    top = Plot(s, 100, 40, 420, 200, 0, 12, 0, 120)
-    top.axes(range(0, 13, 4), range(0, 121, 40), 'price of tea (index)', 'coffee bought (units)',
-             xfmt=lambda v: f'{v:.0f}')
-    top.curve([(x, 40 + 6 * x) for x in range(0, 13, 2)], ACCENT)
-    s.text(*top.P(6, 105), 'coffee vs tea price: substitutes (+)', size=13, color=ACCENT, weight='bold')
-    bot = Plot(s, 100, 300, 420, 200, 0, 12, 0, 120)
-    bot.axes(range(0, 13, 4), range(0, 121, 40), 'price of petrol (index)', 'cars bought (units)',
-             xfmt=lambda v: f'{v:.0f}')
-    bot.curve([(x, 100 - 6 * x) for x in range(0, 13, 2)], TRUE)
-    s.text(*bot.P(6, 105), 'cars vs petrol price: complements (−)', size=13, color=TRUE, weight='bold')
-    s.save('ee-30-cross-panels.svg', OUT)
 
 
 # ---------- lesson 31 ----------
@@ -1113,63 +932,8 @@ def ee32_scale_bars():
          2900, 'output (units)', money)
 
 
-def ee32_cost_pull():
-    assert close((100 * 50 + 35) / 101, 49.85, 0.01)
-    bars('ee-32-cost-pull.svg',
-         'Marginal cost pulling average cost down: average cost is 50.00 naira at 100 units, and one more unit '
-         'at a marginal cost of 35 naira pulls the average at 101 units down to 49.85 naira',
-         [(('AC at', '100 units'), 50, PIX), (('AC at', '101 units'), 49.85, ACCENT)],
-         56, '₦ per unit', lambda v: f'{v:.2f}'.rstrip('0').rstrip('.') if v else '0')
-
-
 # ---------- lesson 33 ----------
 
-def ee33_fresh_chart():
-    s = Svg(640, 400, 'Fresh equilibrium for demand Qd equals 90 minus 3P and supply Qs equals 15 plus 2P: the '
-                      'curves cross at price 15 and quantity 45, while at price 20 quantity supplied 55 exceeds '
-                      'quantity demanded 30, a surplus of 25 marked with a dashed line')
-    p = Plot(s, 95, 35, 420, 280, 0, 100, 0, 30)
-    p.axes(range(0, 101, 25), range(0, 31, 10), 'quantity', 'price')
-    p.curve([(30, 20), (90, 0)], PIX)
-    p.curve([(15, 0), (55, 20)], ORANGE)
-    p.dot(45, 15, INK, 6)
-    x, y = p.P(45, 15)
-    s.text(x - 10, y + 24, 'equilibrium (45, 15)', size=12, anchor='end', weight='bold')
-    p.curve([(30, 20), (55, 20)], TRUE, width=1.5, dash='5 4')
-    s.text(*p.P(6, 21.5), 'P=20: surplus 25', size=12, color=TRUE, weight='bold')
-    s.text(*p.P(72, 6), 'D', size=14, color=PIX, weight='bold')
-    s.text(*p.P(48, 22), 'S', size=14, color=DARKORANGE, weight='bold')
-    s.save('ee-33-fresh-chart.svg', OUT)
-
-
-def ee33_shift_chart():
-    s = Svg(640, 420, 'Demand shifting right from Qd equals 100 minus 2P to 120 minus 2P against supply '
-                      'Qs equals 20 plus 3P: equilibrium rises from price 16 quantity 68 to price 20 quantity '
-                      '80, both higher, as the shift table predicts for a demand increase')
-    p = Plot(s, 95, 35, 420, 290, 0, 130, 0, 32)
-    p.axes(range(0, 131, 25), range(0, 33, 8), 'quantity', 'price')
-    p.curve([(100, 0), (20, 40)], PIX, width=2)
-    p.curve([(120, 0), (40, 40)], ORANGE, width=2)
-    p.curve([(20, 0), (116, 32)], ACCENT, width=2)
-    p.dot(68, 16, INK, 6); p.dot(80, 20, INK, 6)
-    x, y = p.P(68, 16)
-    s.text(x - 10, y + 20, '(68,16)', size=12, anchor='end', weight='bold')
-    x2, y2 = p.P(80, 20)
-    s.text(x2 + 12, y2 - 18, '(80,20)', size=12, anchor='start', weight='bold')
-    s.text(*p.P(96, 2), 'D1', size=13, color=PIX, weight='bold')
-    s.text(*p.P(112, 4), 'D2 →', size=13, color=DARKORANGE, weight='bold')
-    s.text(*p.P(102, 26), 'S', size=13, color=ACCENT, weight='bold')
-    s.save('ee-33-shift-chart.svg', OUT)
-
-
-def ee33_surplus_bars():
-    assert (5000 - 3500, 3500 - 2800) == (1500, 700)
-    bars('ee-33-surplus-bars.svg',
-         'Consumer and producer surplus at a price of 3,500 naira: the buyer willing to pay 5,000 naira keeps '
-         '1,500 naira of consumer surplus, and the seller who would accept 2,800 naira keeps 700 naira of '
-         'producer surplus',
-         [(('Consumer', 'surplus'), 1500, ACCENT), (('Producer', 'surplus'), 700, PIX)],
-         1700, '₦', money)
 
 
 # ---------- lesson 34 ----------
@@ -1185,81 +949,8 @@ def ee34_credit_rounds():
          112, '₦ thousand deposited', lambda v: f'{v:.0f}')
 
 
-def ee34_marr_flip():
-    assert close(-5000000 + 1400000 * pa(.15, 5), -306982.86, 0.01)
-    s = Svg(640, 360, 'A project whose verdict flips with the interest rate: first cost 5,000,000 naira and '
-                      'benefits of 1,400,000 naira a year for 5 years give a present worth of minus 306,983 '
-                      'naira at a 15 percent MARR and plus 307,101 naira at 10 percent, so cheaper money alone '
-                      'makes it acceptable')
-    p = Plot(s, 120, 40, 400, 240, -450000, 450000, 0, 3)
-    p.axes([-400000, -200000, 0, 200000, 400000], [], '', '',
-           xfmt=lambda v: f'{v/1000:.0f}k')
-    # two horizontal bars manually around the zero line
-    zx, _ = p.P(0, 0)
-    for i, (lab, v, color) in enumerate([('MARR 15%: PW −306,983', -306983, TRUE),
-                                         ('MARR 10%: PW +307,101', 307101, ACCENT)]):
-        y = 110 + i * 100
-        x1, _ = p.P(v, 0)
-        lo, hi = min(zx, x1), max(zx, x1)
-        s.rect(lo, y - 18, hi - lo, 36, color, opacity=0.85)
-        s.text((lo + hi) / 2, y - 26, lab, size=13, color=color, weight='bold')
-    s.line(zx, 60, zx, 270, color=INK, width=1.8)
-    s.text(zx + 8, 78, 'PW = 0', size=12, color=INK, anchor='start', weight='bold')
-    s.save('ee-34-marr-flip.svg', OUT)
-
-
-def ee34_deposit_choice():
-    rows = [
-        'digraph { bgcolor="white"; pad=0.25; rankdir=TB; nodesep=0.3; ranksep=0.35;',
-        'node [fontname="{FONT}", fontsize=12, shape=box, style="rounded,filled", fillcolor="#dbeafe", color="{INK}", penwidth=1.2, width=3.0];',
-        'n0 [label="Many withdrawals daily, no interest needed?"];',
-        'n1 [label="CURRENT account\\n(traders, unlimited withdrawals)"];',
-        'n2 [label="Saving small amounts with withdrawal limits?\\nSAVINGS account"];',
-        'n3 [label="Lump sum locked for a period at higher interest?\\nFIXED deposit"];',
-        'n4 [label="Regular monthly instalments?\\nRECURRING deposit"];',
-        'n0 -> n1 [label="yes"]; n0 -> n2 [label="no"];',
-        'n2 -> n3 [label="no, lump sum locked"];',
-        'n2 -> n4 [label="monthly instalments"];',
-        '}',
-    ]
-    save_dot(chr(10).join(rows), 'ee-34-deposit-choice.svg',
-             'Choosing a deposit account by need: many daily withdrawals without interest point to a current account, small savings with withdrawal limits to a savings account, a lump sum locked for a period to a fixed deposit, and regular monthly instalments to a recurring deposit', OUT)
-
-def ee34_loan_choice():
-    rows = [
-        'digraph { bgcolor="white"; pad=0.25; rankdir=TB; nodesep=0.3; ranksep=0.35;',
-        'node [fontname="{FONT}", fontsize=12, shape=box, style="rounded,filled", fillcolor="#dbeafe", color="{INK}", penwidth=1.2, width=3.0];',
-        'n0 [label="How long is the money needed, and for what?"];',
-        'n1 [label="OVERDRAFT\\nbridging a short cash gap", fillcolor="#fef3c7"];',
-        'n2 [label="TERM LOAN\\nmore than one year, e.g. a machine", fillcolor="#dcfce7"];',
-        'n3 [label="MONEY AT CALL\\novernight, between banks", fillcolor="#fee2e2"];',
-        'n4 [label="CASH CREDIT\\nagainst stocks and shares", fillcolor="#ede9fe"];',
-        'n0 -> n1 [label="days/weeks gap"];',
-        'n0 -> n2 [label="over a year"];',
-        'n0 -> n3 [label="overnight, interbank"];',
-        'n0 -> n4 [label="against inventory"];',
-        '}',
-    ]
-    save_dot(chr(10).join(rows), 'ee-34-loan-choice.svg',
-             'Choosing a form of bank lending by need: a short cash gap is an overdraft, money for over a year is a term loan, overnight interbank lending is money at call, and borrowing against stocks and shares is cash credit', OUT)
-
 # ---------- lesson 35 ----------
 
-def ee35_levels():
-    src = (f'digraph {{ bgcolor="white"; pad=0.25; rankdir=TB; nodesep=0.3; ranksep=0.35;\n'
-           f'node [fontname="{FONT}", fontsize=13, shape=box, style="rounded,filled", fillcolor="#dbeafe", '
-           f'color="{INK}", penwidth=1.2, width=3.0];\n'
-           f'n0 [label="How big, how structured, how long?", shape=diamond, fillcolor="#fef3c7"];\n'
-           f'n1 [label="OPERATING\\nlower management, routine, small, short term\\nminor office equipment", fillcolor="#dcfce7"];\n'
-           f'n2 [label="ADMINISTRATIVE\\nmiddle management, semi-structured\\nbalancing equipment", fillcolor="#dbeafe"];\n'
-           f'n3 [label="STRATEGIC\\ntop management, unstructured, major, long term\\ndiversification project", fillcolor="#fee2e2"];\n'
-           f'n0 -> n1 [label="small, routine"];\n'
-           f'n0 -> n2 [label="middle"];\n'
-           f'n0 -> n3 [label="major, direction-changing"];\n}}')
-    save_dot(src, 'ee-35-levels.svg',
-             'Routing a capital decision to its level: small routine decisions go to operating management, '
-             'semi-structured ones to administrative middle management, and major direction-changing ones to '
-             'strategic top management', OUT)
 
 
 # ---------- lesson 36 ----------
@@ -1351,54 +1042,21 @@ def ee38_gantt():
     s.save('ee-38-gantt.svg', OUT)
 
 
-def ee38_contract():
-    assert (50000000 - 56000000, 56000000 * .1) == (-6000000, 5600000)
-    s = Svg(640, 360, 'Who carries a 6,000,000 naira cost overrun on a 50,000,000 naira job: under a fixed-price '
-                      'contract the seller agreed one price and loses 6,000,000 naira, while under cost-plus '
-                      'at a 10 percent fee the seller profits 5,600,000 naira and the buyer pays 61,600,000 '
-                      'naira in total')
-    p = Plot(s, 150, 40, 380, 220, -9000000, 9000000, 0, 3)
-    p.axes([-6000000, 0, 6000000], [], '', '', xfmt=lambda v: f'{v/1000000:.0f}m')
-    zx, _ = p.P(0, 0)
-    for i, (lab, v, color) in enumerate([('Fixed price: seller −₦6,000,000', -6000000, TRUE),
-                                         ('Cost-plus 10%: seller +₦5,600,000', 5600000, ACCENT)]):
-        y = 100 + i * 100
-        x1, _ = p.P(v, 0)
-        lo, hi = min(zx, x1), max(zx, x1)
-        s.rect(lo, y - 18, hi - lo, 36, color, opacity=0.85)
-        s.text((lo + hi) / 2, y - 26, lab, size=13, color=color, weight='bold')
-    s.line(zx, 60, zx, 250, color=INK, width=1.8)
-    s.text(zx, 275, 'break-even for seller', size=12, color=INK, weight='bold')
-    s.save('ee-38-contract.svg', OUT)
-
-
 if __name__ == '__main__':
     check_sweep_numbers_30_38()
     ee30_pct_bars()
-    ee30_spectrum()
     ee30_revenue_bars()
-    ee30_income_lines()
-    ee30_cross_panels()
     ee31_fresh_isoquant()
     ee31_straight_line()
     ee32_mp_bars()
     ee32_scale_bars()
-    ee32_cost_pull()
-    ee33_fresh_chart()
-    ee33_shift_chart()
-    ee33_surplus_bars()
     ee34_credit_rounds()
-    ee34_marr_flip()
-    ee34_deposit_choice()
-    ee34_loan_choice()
-    ee35_levels()
     ee36_shadow_bars()
     ee36_timing_bars()
     ee37_cycle()
     ee37_tradeoff_bars()
     ee38_wbs()
     ee38_gantt()
-    ee38_contract()
 
 
 # ---------- wave 6 (testing papers + lonely-equation sweep), appended ----------
@@ -1540,20 +1198,6 @@ def ee_lonely03():
     s.save('ee-lonely03-ac.svg', OUT)
 
 
-def ee_lonely21_curve():
-    b = math.log(.9) / math.log(2)
-    s = Svg(640, 400, 'Learning curve on a fresh 90 percent rate with first unit 250 hours: hours per unit fall '
-                      'along Y equals 250 X to the power minus 0.152, reaching about 165 hours at unit 16, '
-                      'each doubling of output cutting hours to 90 percent')
-    p = Plot(s, 100, 35, 420, 280, 1, 16, 140, 260)
-    p.axes(range(1, 17, 3), range(140, 261, 30), 'cumulative units built', 'hours per unit')
-    p.curve([(x / 2, 250 * (x / 2) ** b) for x in range(2, 33)], PIX)
-    for x in (1, 2, 4, 8, 16):
-        p.dot(x, 250 * x ** b, ACCENT, 5)
-    s.text(*p.P(10, 250 * 10 ** b + 8), 'unit 10: about 176 hours', size=12, color=ACCENT, weight='bold')
-    s.save('ee-lonely21-curve.svg', OUT)
-
-
 # ---------- sketch answer pictures for the papers ----------
 
 def ee_cp1_cashflow():
@@ -1649,7 +1293,6 @@ if __name__ == '__main__':
     check_sweep_numbers_30_38()
     ee_lonely02()
     ee_lonely03()
-    ee_lonely21_curve()
     ee_cp1_cashflow()
     ee_cp2_bv()
     ee_cp3_be_chart()

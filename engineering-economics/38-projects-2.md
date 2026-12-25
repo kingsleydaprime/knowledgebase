@@ -4,187 +4,239 @@ id: 93fb7924-f5df-4991-85d4-215eb4dfeee5
 
 # Projects 2: Tools, Roles, Charters and Contracts
 
-**Project management tools, roles, charters and contracts are what keep a project on time, on budget and to quality.**
+**Most projects that fail don't fail because of bad engineering, but because somebody didn't tell somebody.**
 
 ## Before you start
 <!-- bite: b8527f9b-5333-4dd6-a25a-db7c7eec1742 -->
 
-You should know what a project is and the levels of plan from [[engineering-economics/37-projects-1|Projects 1]].
+You should know what a project is and its three objectives from [[engineering-economics/37-projects-1|Projects 1]].
 
-After this lesson you will be able to:
+By the end of this lesson you can:
 
-1. describe the tools for planning, scheduling and control, and tell monitoring from evaluation;
-2. describe the project manager's roles, and why communication matters most;
-3. explain the project charter and the common contract types, and use the capital-budgeting terms from the 2017/2018 paper.
+1. break a project down and draw it on a Gantt chart;
+2. tell monitoring from evaluation, and find a variance;
+3. describe the roles of a project manager;
+4. say what a project charter does;
+5. say who carries the risk in each type of contract;
+6. answer the capital-budgeting terms that came out in the 2017/2018 exam.
 
-## What the tools are for
+## What project tools are
 <!-- bite: d56162f0-d7f4-45c9-a838-00da3275e365 -->
 
-A project is three objectives pulling apart. Which tools keep them together? Remember the three objectives from [[engineering-economics/37-projects-1|lesson 37]]: quality, time and cost? Every tool in this lesson exists to keep one of them on track. Some break the work down, some put it on a calendar, some say who does what, and some check progress against the plan.
+You must build a hostel. Where do you begin? The whole thing is too big to hold in your head. So you cut it into pieces, put the pieces on a calendar, give each one to a person, and check every week.
+
+That's the whole of project management: **cut, schedule, share, check**. Each has its own tool.
+
+> **Project management is the use of knowledge, skills, tools and techniques to plan, carry out and control a project so that it meets its objectives.**
 
 ## Think of it like this
 <!-- bite: 27a98839-9394-48b7-9aa9-02358448ddad -->
 
-Driving from Lagos to Kano, you break the trip into legs (WBS), pin each leg to the hours it should take (Gantt), assign who drives each leg (responsibility chart), and check the fuel gauge against the plan as you go (monitoring). Project tools are that journey discipline, formalised: break down, schedule, assign, watch. The charter is the trip approval — who authorised the journey and who is in charge — and the contract is whether the driver is paid a flat fee or by the litre.
+Your family is cooking for a party of 200. Mummy makes a list of the food, decides what to cook first, and gives each cousin a job. Then she walks around all morning, tasting and asking, "Is the rice ready?" She's a project manager, and she has never seen a Gantt chart.
 
-**Where the analogy stops working.** Roads do not add scope mid-journey; clients do. And a fuel gauge reads the present, where monitoring must also forecast the finish — variance today, projected overrun tomorrow, judgement at evaluation.
+**Where the picture stops working.** She can see everybody from the kitchen door. On a big project, people are in different towns, so everything must be written down.
 
-## Terms used in project tools and contracts
+## Terms used in project management
 <!-- bite: cf579f35-14de-4d14-9574-d851296002bd -->
 
-1. **Work breakdown structure (WBS)**: This is breaking a large project into smaller manageable units, level by level, such as hostel → foundation, walls, roof, plumbing, electrics.
-2. **Gantt (bar) chart**: This shows activities against time, used to plan and report progress.
-3. **Responsibility chart**: This is also called a responsibility matrix. It shows who is responsible for which task.
-4. **Monitoring**: This is systematic collection and analysis of information as work progresses, comparing performance with plan to find the **variance**.
-## Terms used in project tools continued: control and contracts
-<!-- bite: 4e0d273d-7d51-445c-8fa2-e66ed1c02270 -->
+1. **WBS (work breakdown structure)**: This is the project cut into smaller and smaller pieces.
+2. **Gantt chart**: This is also known as a **bar chart**. It shows each activity as a bar on a calendar.
+3. **Responsibility chart**: This is also known as a **responsibility matrix**. It is a table that shows who does what.
+4. **Critical path**: This is the longest chain of activities that must follow each other. If one of them is late, the whole project is late.
+5. **Variance**: This is the difference between what happened and what was planned.
+6. **Scope**: This is everything the project must do, and nothing more.
 
-5. **Evaluation**: This judges the worth of the activity after the fact — "was it worth it?", against monitoring's live "are we on plan?".
-6. **Project charter**: This formally authorises the project, outlines the manager's authority and refers to the project description; the detailed scope statement is separate.
-7. **Contract types**: These are fixed price/lump sum (seller carries overrun risk), cost plus (buyer pays actual costs plus a fee, carrying the risk), and time and materials (buyer pays hours and materials at agreed rates).
-
-## Tools for planning and scheduling
-<!-- bite: 7aebf15d-5e7e-4c15-8b14-a47cf7e1d6b6 -->
-
-- **Work breakdown structure (WBS):** breaks a large, complex project into smaller, more manageable units. A hostel splits into foundation, walls, roof, plumbing, electrics; each of those splits again.
-- **Gantt (bar) chart:** shows activities against time; used to plan and report progress.
-- **Responsibility (matrix) chart:** shows who is responsible for which task; useful when allocating tasks to different people in a team.
-- **PERT and CPM:** network techniques for planning and control ([[engineering-economics/35-capital-budgeting-1|lesson 35]]).
-
-## Worked example 1: breaking the hostel down (WBS)
+## Cutting the work: the WBS
 <!-- bite: 5ed01262-702d-4dac-8516-7021084b82b1 -->
 
-**Formula.** Split the project into units, then split each unit again until tasks are assignable and estimable.
+Take the hostel. Cut it into foundation, walls, roof, plumbing and electrics. Then cut the foundation again: dig, pour the concrete, protect it from water.
 
-**Knowns:** a student hostel project. **Want:** its work breakdown $=?$
+When do you stop? When you can say **who** will do the piece and **how much** it will cost.
 
-**Put in the values:** level 1 is the hostel itself; level 2 splits it into **foundation, walls, roof, plumbing, electrics** — each of those splits again (foundation → excavation, footing concrete, damp-proof course; plumbing → pipes, sanitary fittings, testing). Stop splitting when a unit has one owner and one estimable cost: that is what makes the Gantt chart and responsibility chart below possible at all.
+> **A work breakdown structure divides a large, complex project into smaller, more manageable units.**
 
 ![A work breakdown structure for a hostel project: the whole project at the top split into foundation, walls, roof, plumbing and electrics below, each of which splits further into its own tasks](images/ee-38-wbs.svg)
 
-## Worked example 2: the hostel on a Gantt chart
+Cut the **work**, not the people. "The engineering department" is not a piece of a hostel.
+
+## Worked example 1: cutting the plumbing
+<!-- bite: 29778aab-9815-4637-9c01-f1fb8c04c371 -->
+
+**The question.** One box in the hostel's WBS is "plumbing". Cut it into smaller units, and check that you can stop.
+
+**The rule.** Cut until each unit has one owner and one cost.
+
+| Unit | Who | Cost (₦) |
+| --- | --- | --- |
+| Lay the pipes | Musa | 1,200,000 |
+| Fix the toilets and sinks | Ngozi | 900,000 |
+| Test for leaks | Musa | 100,000 |
+
+Every unit has a name and a cost, so **stop here**. Now you also know the cost of the whole box:
+
+$$\begin{aligned}
+\text{Plumbing} &= \text{pipes} + \text{toilets and sinks} + \text{testing} &&\text{put the values in} \\
+\text{Plumbing} &= 1{,}200{,}000 + 900{,}000 + 100{,}000 &&\text{add} \\
+\text{Plumbing} &= \mathbf{2{,}200{,}000}
+\end{aligned}$$
+
+That's the detailed estimate of [[engineering-economics/20-cost-estimation-2|Cost Estimation 2]]. The WBS is where it comes from. And the middle column is already a small responsibility chart.
+
+## Scheduling: the Gantt chart
+<!-- bite: 50645543-76c0-4820-894c-657c9ed3e2ed -->
+
+> **A Gantt chart shows the activities of a project as bars against time, and is used to plan and report progress.**
+
+The bars start and end on their dates. Bars above each other happen at the same time.
+
+For bigger projects, there are two network methods, **PERT** (Program Evaluation and Review Technique) and **CPM** (Critical Path Method). They draw which activity must wait for which.
+
+## Worked example 2: how long will the hostel take?
 <!-- bite: 01de6608-379e-42ea-8075-36bac86d040d -->
 
-**Formula.** Plot each WBS activity against weeks; the finish date is the end of the longest dependency chain.
+**The question.** The foundation takes weeks 1 to 2, the walls weeks 3 to 6, the plumbing weeks 5 to 7, the electrics weeks 6 to 8 and the roof weeks 7 to 8. The roof must wait for the walls, and the walls for the foundation. How long is the project, and which activities decide it?
 
-**Knowns:** foundation weeks 1–2, walls 3–6, plumbing 5–7, electrics 6–8, roof 7–8. **Want:** project duration $=?$
-
-**Put in the values:** plumbing starts only once walls are partly up (week 5) and electrics overlap plumbing, but the roof cannot close until walls and electrics are done — the foundation → walls → roof chain runs $2 + 4 + 2 = \mathbf{8}$ weeks by the chart's week marks (roof finishing at the end of week 8). Slip the foundation by a week and the whole chain slips: that is what makes it critical, and what the Gantt chart exists to show at a glance.
-
-## Seeing worked example 2
-<!-- bite: b7084442-5fca-44a8-b340-b07d4174fac4 -->
+**The rule.** Find the longest chain of activities that wait for each other, and add up their weeks.
 
 ![A simple Gantt chart in weeks: foundation weeks 1 to 2, walls 3 to 6, plumbing 5 to 7, electrics 6 to 8 and roof 7 to 8, with plumbing and electrics overlapping the walls, and the foundation-to-roof chain finishing the project at week 8](images/ee-38-gantt.svg)
 
-## Tools for control
+$$\begin{aligned}
+\text{Project time} &= \text{foundation} + \text{walls} + \text{roof} &&\text{put the values in} \\
+\text{Project time} &= 2 + 4 + 2 &&\text{add} \\
+\text{Project time} &= \mathbf{8}
+\end{aligned}$$
+
+**8 weeks**, decided by the foundation, the walls and the roof. That's the **critical path**. If the foundation is one week late, the hostel is one week late. If the plumbing is one week late, it still ends in week 8, so you can breathe.
+
+## Checking: monitoring and evaluation
 <!-- bite: ae0e3288-fb32-4627-8007-c30121fe19a2 -->
 
-- **Cost control:** the process of controlling cost-related items; it follows the cost management plan and the budget.
-- **Monitoring:** a deliberate, systematic collection and analysis of information as the project progresses, to check efficiency and effectiveness. Performance is compared with the plan to find the **variance**.
-- **Evaluation:** judges the worth of the activity.
-- **Post-implementation review:** control begins early in planning and ends late with a thorough review of every step.
+1. **Monitoring** is collecting information **while** the work goes on, and comparing it with the plan. It asks, "Are we on plan?"
+2. **Evaluation** judges the worth of the work. It asks, "Was it worth it?"
+3. **Cost control** is keeping the spending inside the budget.
+4. A **post-implementation review** looks at every step again at the end.
 
-Monitoring asks "are we on plan?" while the work is going on. Evaluation asks "was it worth it?".
+When you taste the soup while it's cooking, that's monitoring. When the guests taste it, that's evaluation, and it's too late to add salt.
 
-## Worked example 3: monitoring finds the variance
+## Worked example 3: week 6
 <!-- bite: d167bd68-6b25-4ee3-88ce-02004d6794ac -->
 
-**Formula.** Variance $=$ actual $-$ planned (positive cost variance means overrunning).
+**The question.** By week 6, the plan says that ₦9,000,000 should have been spent. The team has spent ₦10,500,000. What is the variance? Is this monitoring or evaluation?
 
-**Knowns:** by week 6 the hostel plan says ₦9,000,000 should have been spent; ₦10,500,000 has actually been spent. **Want:** the cost variance $=?$, and is this monitoring or evaluation?
+**The formula.** $\text{Variance} = \text{actual} - \text{planned}$
 
-**Put in the values:** variance $= 10{,}500{,}000 - 9{,}000{,}000 = \mathbf{+₦1{,}500{,}000}$ over plan, found *during* the work — that is **monitoring** ("are we on plan?"), triggering corrective action while correction is still cheap. **Evaluation** is the later, separate judgement ("was it worth it?") at completion or review. Confusing the two — reporting variances only at the end — turns monitoring into an autopsy.
+**What we know:** actual = ₦10,500,000, planned = ₦9,000,000. **What we want:** the variance = ?
 
-## The project manager's roles
+$$\begin{aligned}
+\text{Variance} &= \text{actual} - \text{planned} &&\text{put the values in} \\
+\text{Variance} &= 10{,}500{,}000 - 9{,}000{,}000 &&\text{subtract} \\
+\text{Variance} &= \mathbf{1{,}500{,}000}
+\end{aligned}$$
+
+![At week 6 the plan is 9 million naira and the actual spending is 10.5 million, which is 1.5 million over](images/ees-38-week-six.svg)
+
+They're **₦1,500,000 over** the plan. The work is still going on, so this is **monitoring**, and there's still time to do something. (Some books subtract the other way round, so always write "over" or "under" beside your number.)
+
+## The project manager
 <!-- bite: 08fb56f8-9dea-442b-8c5d-54a00aa4b7f7 -->
 
-The project manager acts as a planner, an organiser, a coach and a leader (not a footballer!). **Leading** is a central role: working with and through others to achieve the project's objectives.
+A project manager is a planner, an organiser, a coach and a leader. The exam once offered "footballer" as an option. Don't choose it.
 
-- **Staffing** means filling the project with qualified people who can take responsibility for specific parts.
-- Managers also act as **motivator** (when the work is hard), negotiator and coordinator.
-- They must practise the art of **integration** to build a good plan: pulling every part into one whole.
-- **Functional management** controls resources and manages a business unit.
+1. **Leading:** working with people and through them to reach the goal. This is the central role.
+2. **Staffing:** finding the right people for each part.
+3. **Motivating:** keeping people going when it's hard.
+4. **Negotiating:** agreeing with suppliers, workers and the client.
+5. **Coordinating** and **integrating:** making all the parts fit into one whole.
+
+A **functional manager** is different. That person runs one department, such as accounts, all year round.
 
 ## Communication
 <!-- bite: 3e58ff75-1293-4488-b545-8a7b37659cca -->
 
-**Communication** is the most critical role for project success.
+If the exam asks for the **most critical** role for success, the answer is **communication**.
 
-**Vertical communication** passes information on policies down and gives staff a way to respond up. The greater the complexity and uncertainty, the greater the need for **information**.
+Think about how projects fail. The client changed the door, and the carpenter didn't hear about it. The mason saw a crack, but was afraid to say so.
 
-Most failed projects didn't fail for lack of engineering. Someone didn't know about a change, or a problem wasn't reported up in time.
+**Vertical communication** goes down, from managers to workers, and also **up**. The second one is the one that saves buildings. And the more complex and uncertain the project is, the more information people need.
 
 ## The project charter
 <!-- bite: b7ba0cd5-c837-4177-8f19-d2e187527521 -->
 
-The **project charter** formally authorises the project and gives it existence. It outlines the project manager's authority and refers to the project description.
+> **A project charter is the document that formally authorises a project and gives the project manager authority to use resources for it.**
 
-The detailed scope statement is a separate document, not part of the charter.
+To **authorise** means to give permission officially. Before the charter, it's only an idea that people talk about. After it, the project exists.
 
-## Contracts
+The charter mentions what the project is. The **detailed scope statement**, with everything that must be done, is a **separate** document. Examiners like that sentence.
+
+## Contracts: who carries the risk?
 <!-- bite: 1d9d1865-e5f4-4e7f-8afd-60e80ae77e5e -->
 
-Common contract types:
+The person who pays is the **buyer**. The person who does the work is the **seller**, also called the contractor or the supplier.
 
-1. **Fixed price (lump sum):** the seller agrees one price for the whole job. The seller carries the risk of overruns.
-2. **Cost plus:** the buyer pays the seller's actual costs plus a fee. The buyer carries the risk.
-3. **Time and materials:** the buyer pays for hours worked and materials used, at agreed rates.
+| Contract | What the buyer pays | Who suffers if it costs more |
+| --- | --- | --- |
+| **Fixed price** (lump sum) | one price for the whole job | the **seller** |
+| **Cost plus** | all the real costs, plus a fee | the **buyer** |
+| **Time and materials** | hours worked and materials used, at agreed prices | mostly the **buyer** |
 
-The seller is also called the contractor, service provider or supplier. The buyer is the acquiring organisation.
+When do you use each? If the job is clear, use a fixed price. If nobody knows what's under the ground, no wise seller will accept a fixed price, so use cost plus. For a small repair, use time and materials.
 
-## Worked example 4: who carries the overrun, priced
+## Worked example 4: the job that cost more
 <!-- bite: e0976932-7fee-4f96-ab61-d924ca3c20d6 -->
 
-**Formula.** Fixed price: seller keeps price minus actual cost. Cost-plus at fee $f$: buyer pays actual cost $\times (1+f)$.
+**The question.** A job was expected to cost ₦50,000,000, but it really costs ₦56,000,000. (a) With a fixed price of ₦50,000,000, what does the seller gain or lose? (b) With cost plus a fee of 10%, what does the buyer pay?
 
-**Knowns:** a ₦50,000,000 job actually costs ₦56,000,000. **Want:** seller's outcome under fixed price $=?$; buyer's total under cost-plus at 10% fee $=?$
+**The formulas.** (a) $\text{Seller's result} = \text{price} - \text{real cost}$, and (b) $\text{Buyer pays} = \text{real cost} + \text{fee}$
 
-**Put in the values:** fixed price: seller $= 50{,}000{,}000 - 56{,}000{,}000 = \mathbf{-₦6{,}000{,}000}$ — a loss, the seller carrying the overrun. Cost-plus: fee $= 0.10 \times 56{,}000{,}000 = ₦5{,}600{,}000$ profit to seller; buyer pays $56{,}000{,}000 + 5{,}600{,}000 = \mathbf{₦61{,}600{,}000}$ — the buyer carrying it. Same ₦6M overrun, opposite bearer: the contract type *is* the risk allocation.
+**(a) Fixed price:**
 
-## Seeing worked example 4
-<!-- bite: 8256676c-cbcb-462f-bd32-f18e0281a147 -->
+$$\begin{aligned}
+\text{Seller's result} &= \text{price} - \text{real cost} &&\text{put the values in} \\
+\text{Seller's result} &= 50{,}000{,}000 - 56{,}000{,}000 &&\text{subtract} \\
+\text{Seller's result} &= \mathbf{-6{,}000{,}000}
+\end{aligned}$$
 
-![Who carries a 6,000,000 naira cost overrun on a 50,000,000 naira job: under a fixed-price contract the seller agreed one price and loses 6,000,000 naira, while under cost-plus at a 10 percent fee the seller profits 5,600,000 naira and the buyer pays 61,600,000 naira in total](images/ee-38-contract.svg)
+**(b) Cost plus:** the fee is 56,000,000 × 0.10 = ₦5,600,000.
 
-## Terms from the capital-budgeting side 1
+$$\begin{aligned}
+\text{Buyer pays} &= \text{real cost} + \text{fee} &&\text{put the values in} \\
+\text{Buyer pays} &= 56{,}000{,}000 + 5{,}600{,}000 &&\text{add} \\
+\text{Buyer pays} &= \mathbf{61{,}600{,}000}
+\end{aligned}$$
+
+![The job costs 6 million naira more than expected. Fixed price: the seller loses 6 million. Cost plus 10 percent: the buyer pays 61.6 million and the seller earns 5.6 million](images/ees-38-contracts.svg)
+
+With a fixed price, the **seller loses ₦6 million**. With cost plus, the **buyer pays ₦61.6 million** and the seller still earns the fee. The extra cost didn't disappear. The contract only decides whose pocket it comes from.
+
+## Money terms from the exam
 <!-- bite: 50f89190-c321-4a49-a3ac-d970a0a1cb45 -->
 
-These appear in the 2017/2018 multiple-choice questions.
+The 2017/2018 paper mixed these with the project questions:
 
-- **Capital budgeting (capital expenditure) decision:** the firm's long-term investment decision ([[engineering-economics/35-capital-budgeting-1|lesson 35]]).
-- **Assets** are grouped as current assets (cash, accounts receivable, inventory, prepaid expenses), fixed assets and investment assets. "Recurrent asset" is not a category.
-- **Divestment:** cutting back or selling off part of an operation.
-- **Total sales:** the full value of goods or services sold to third parties (cash plus credit).
-- **Cost:** the outlay incurred to acquire an asset.
-
-## Terms from the capital-budgeting side 2
-<!-- bite: b420edae-8664-4aa8-a5d4-9db7fa29d3a8 -->
-
-- **Time preference for money:** a person offered ₦1,000,000 now or later prefers it now, because money has time value ([[engineering-economics/04-time-value-of-money-1|lesson 04]]).
-- **Internal rate of return:** the rate that equates the present value of cash inflows with the present value of cash outflows ([[engineering-economics/13-comparing-alternatives-3|lesson 13]]).
-- **Two criteria that fully recognise the timing of cash flows:** net present value and internal rate of return. The accounting rate of return and the payback period do not ([[engineering-economics/14-comparing-alternatives-4|lesson 14]] and [[engineering-economics/18-depreciation-4|lesson 18]]).
-
-That's the whole course. Part 9 has taken you from "should we spend this money?" to "how do we run the project once we do?". The [[engineering-economics/geg-501-question-bank|question bank]] is the best next step: try every past question closed-book.
+1. **Current assets** are cash, and things that will become cash within a year: money that customers owe you, goods in the store and expenses paid early.
+2. **Fixed assets** are things you use for years, such as land and machines. There are also **investment assets**, such as shares. There's **no** such thing as a "recurrent asset".
+3. **Divestment** is selling or closing a part of the business. It's the opposite of investment.
+4. **Total sales** is the value of everything sold, for cash or on credit.
+5. **Time preference for money:** people prefer ₦1,000,000 now to ₦1,000,000 later.
+6. **Internal rate of return:** the rate that makes the present value of the money coming in equal to the present value of the money going out.
+7. **Which methods respect the timing of the money?** NPV and IRR. The simple payback period and the accounting rate of return don't.
 
 ## Common pitfalls
 <!-- bite: 47268344-44f3-4ab6-88fc-10f641a25895 -->
 
-1. **Decomposing by org chart instead of by work.** A WBS splits the *work* into assignable units (worked example 1); departments are a different chart. If a box cannot be owned and estimated, split it further.
-2. **Drawing a Gantt chart with no dependencies.** Bars floating without the chain that binds them hide the critical path — worked example 2's foundation→walls→roof is the project's real duration.
-3. **Confusing the charter with the scope statement.** The charter authorises and empowers (and refers to the description); the detailed scope lives in its own document (charter bite).
-## Common pitfalls continued: control shortcuts
-<!-- bite: 7d4660cd-0696-4497-a92f-ca35e7edaa07 -->
+1. **Cutting the WBS by departments.** Cut the work.
+2. **Adding all the bars of the Gantt chart to get the time.** Bars at the same time overlap. Follow the longest chain.
+3. **Mixing up monitoring and evaluation.** During the work, or judging its worth.
+4. **Putting the detailed scope in the charter.** It's a separate document.
+5. **Mixing up who carries the risk.** Fixed price: the seller. Cost plus: the buyer.
+6. **Finding the 10% fee from the expected cost.** In cost plus, this question uses the **real** cost.
 
-4. **Reporting variance only at completion.** Monitoring is live control (worked example 3's ₦1.5M found at week 6); evaluation judges worth afterwards. Autopsy is not control.
-5. **Assuming fixed price means the buyer bears no risk.** The seller prices overrun risk into the bid, may cut corners, or may fail mid-job — risk transferred is risk transformed, as worked example 4's sign flip shows.
-6. **Blaming engineering for communication failures.** The communication bite's warning: most failed projects failed on unreported changes. Vertical channels up *and* down are a tool, not a courtesy.
-
-## Limits: tools organise, they do not deliver
+## Limits: tools don't build hostels
 <!-- bite: a532a71f-e942-49b8-9f28-7ef8da6672dd -->
 
-- **Charts show the plan, not the ground.** Gantt bars assume durations that weather, deliveries and people then revise. Replan on variance (worked example 3), or the chart becomes decoration.
-- **A charter authorises; it does not fund or staff.** Authority on paper still needs the financing phase ([[engineering-economics/35-capital-budgeting-1|lesson 35]]) and qualified people (staffing role) behind it.
-- **Contract risk allocation cuts both ways.** Worked example 4's fixed-price loss tempts corner-cutting; cost-plus tempts cost inflation. Neither type removes the overrun — it only assigns it.
+1. **A chart is a promise, not a fact.** Rain doesn't read Gantt charts. Update yours every week.
+2. **A charter gives authority, but not money or people.** You still have to find those.
+3. **Every contract has a temptation.** With a fixed price, the seller may use weak materials to save money. With cost plus, the seller has no reason to save. So whichever you choose, visit the site.
 
 ## Check your understanding
 <!-- bite: 5cf7c3ed-7286-4cba-8180-400ec646b770 -->
@@ -274,7 +326,12 @@ Try each one before you open the answer.
 
    </details>
 
-7. <!-- q: mcq id="454f1977" -->
+## Check your understanding: worked problems
+<!-- bite: ffc151ab-fad8-4dae-bab7-6f13b011f069 -->
+
+Take a pen, a paper and a calculator for these.
+
+1. <!-- q: mcq id="454f1977" -->
    A software team breaks its system into modules (login, payments, reports), each assigned to a sub-team with its own estimate. Which tool is this?
 
    - [x] Work breakdown structure
@@ -284,11 +341,11 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The work breakdown structure: large work split into smaller manageable units (worked example 1). Scheduling them is the Gantt chart's job, a different tool.
+   The work breakdown structure: large work split into smaller manageable units. Scheduling them is the Gantt chart's job, a different tool.
 
    </details>
 
-8. <!-- q: mcq id="6ff0f264" -->
+2. <!-- q: mcq id="6ff0f264" -->
    Mid-project, a weekly report compares actual spend and progress with the plan so corrective action can be taken. Which control activity is this?
 
    - [ ] Evaluation
@@ -298,36 +355,49 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Monitoring: systematic comparison with plan *during* the work to find variance (worked example 3). Evaluation judges worth afterwards.
+   Monitoring: systematic comparison with plan *during* the work to find variance. Evaluation judges worth afterwards.
 
    </details>
 
-9. <!-- q: exact id="3556c6e0" answer="88000000" accept="88,000,000|₦88M|88M" -->
+3. <!-- q: exact id="3556c6e0" answer="88000000" accept="88,000,000|₦88,000,000|₦88M|88M|₦88 million|88 million" -->
    Under a cost-plus contract with a 10% fee, a job's actual costs come to ₦80 million. What does the buyer pay in total, in naira?
 
    <details><summary>Answer</summary>
 
-   Fee $= 0.10 \times 80{,}000{,}000 = ₦8{,}000{,}000$; buyer pays $80{,}000{,}000 + 8{,}000{,}000 = \mathbf{₦88{,}000{,}000}$ — the buyer carries the cost risk (worked example 4).
+   The fee is 80,000,000 × 0.10 = ₦8,000,000.
+
+   $$\begin{aligned}
+   \text{Buyer pays} &= \text{real cost} + \text{fee} &&\text{put the values in} \\
+   \text{Buyer pays} &= 80{,}000{,}000 + 8{,}000{,}000 &&\text{add} \\
+   \text{Buyer pays} &= \mathbf{88{,}000{,}000}
+   \end{aligned}$$
 
    </details>
 
 ## Before moving on
 <!-- bite: 370269b3-14dd-4ecf-9d83-a093d3c254dc -->
 
-You can describe the planning and control tools, the project manager's roles, the project charter and the contract types, and use the capital-budgeting terms. That finishes the course. **Next:** the [[engineering-economics/geg-501-question-bank|GEG 501 question bank]].
+You can cut a project into pieces, put it on a calendar, check it, and choose a contract. If you can explain why you taste the soup before the guests do, move on.
+
+That's the end of the GEG 501 topics. To practise, open the [[engineering-economics/geg-501-question-bank|GEG 501 question bank]].
+
+**Next:** [[engineering-economics/39-replacement-and-retention-analysis|Replacement and Retention Analysis]]. Projects bring machines, and machines get old. Your generator now drinks more oil than fuel. Do you repair it again, or is it time to let it go?
 
 ## Related
 <!-- bite: a4ce6102-c7f5-43f9-9d02-9bd488548468 -->
 
-- Previous: [[engineering-economics/37-projects-1|37 — Projects 1]] — what a project is and its cycle, which these tools operate.
-- [[engineering-economics/index|Engineering economics map]]
-- [[systems-engineering/index|Systems Engineering]]: managing big engineering projects through their whole life.
+- [[engineering-economics/37-projects-1|Projects 1]]: what a project is.
+- [[engineering-economics/21-cost-estimation-3|Cost Estimation 3]]: scope creep.
+- [[engineering-economics/18-depreciation-4|Depreciation 4]]: the accounting rate of return.
+- [[engineering-economics/index|Engineering Economics]]: all the lessons in order.
 
 ## About this lesson
 <!-- bite: 0838a534-ecf8-40a6-8691-9b6a7eac3100 -->
 
-**Level:** Beginner. **Covers:** planning/scheduling/control tools, monitoring and evaluation, the manager's roles and communication, the charter, contract types and the 2017/2018 capital-budgeting terms, in four traced worked examples (hostel WBS pictured, the same hostel on a Gantt chart with its 8-week critical chain, a ₦1,500,000 monitoring variance found live, and a ₦6,000,000 overrun priced under fixed-price against cost-plus), with pitfalls and limits bites and three added quiz questions. The lesson closes the subject, handing off to the question bank as its final bite directs.
+Part 2 of 2 on projects.
 
-**Where it sits:** part 2 of 2 on projects, and the end of the course.
+**Level:** Beginner.
 
-**Source:** general knowledge, from section 14.3 of the author's GEG 501 note, written for the 2017/2018 paper. The descriptions of who carries the risk under each contract type were added for this lesson.
+**Covers:** the work breakdown structure, the Gantt chart and the critical path, monitoring and evaluation, the project manager's roles, the project charter, the types of contract and the exam's money terms, with four worked examples.
+
+**Source:** general knowledge, from section 14.3 of the author's own GEG 501 note, which was written for the 2017/2018 paper. The lecture materials don't cover this topic. The amounts are made-up numbers.

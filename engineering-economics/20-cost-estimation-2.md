@@ -4,99 +4,164 @@ id: c4219872-a374-4f0c-b2d5-862a3267cba0
 
 # Cost Estimation 2: Parametric, Capacity and Detailed Estimates
 
-**Parametric and capacity estimates work out a cost from a formula built on past data, and a detailed estimate adds up the cost of every component.**
+**A plant that is twice as big almost never costs twice as much.**
 
 ## Before you start
 <!-- bite: 0b7f59b8-b63f-4030-ae50-9c2f82c1a994 -->
 
-You should know what cost estimation is and the judgement-based techniques from [[engineering-economics/19-cost-estimation-1|Cost Estimation 1]], and inflation and price indices from [[engineering-economics/09-inflation-1|Inflation 1]].
+You should have read [[engineering-economics/19-cost-estimation-1|Cost Estimation 1]], especially analogy estimation. Your calculator needs a power key, marked $x^y$ or ^.
 
-After this lesson you will be able to:
+By the end of this lesson you can:
 
-1. use a parametric cost equation C = aX^b;
-2. scale a plant's cost with the capacity factoring (power-sizing) model, and explain economies of scale, both internal and external;
-3. build a detailed estimate, and adjust an old cost for inflation with a cost index.
+1. estimate a cost from a formula (parametric estimation);
+2. scale the cost of one plant to another size (capacity factoring);
+3. explain internal and external economies of scale;
+4. add up a detailed estimate;
+5. bring an old cost to today's prices with an index.
 
 ## What the quantitative techniques are
 <!-- bite: e1801e84-da85-4850-af9f-975388f8777c -->
 
-If doubling a plant's size does not double its cost, how do you scale a price properly? Remember the two limits of the judgement methods: they're subjective, and analogy assumes cost rises in proportion to size? The quantitative techniques fix both. They use a statistical relationship found from many past projects, so the estimate is less about one person's feeling.
+In [[engineering-economics/19-cost-estimation-1|lesson 19]] we asked experts, and we compared with a similar project. Both depend on somebody's feeling. The comparison had another weakness: it said that a pipe twice as long costs twice as much. Is that true for a power plant? No.
 
-We take them from quickest to most accurate: parametric, capacity factoring, then detailed. Then one tool every technique needs: adjusting old costs for inflation.
+So now we use numbers from past projects. There are three techniques, from the quickest to the most careful:
+
+1. **Parametric**: put one measurement into a formula.
+2. **Capacity factoring**: take a plant you know, and scale its cost to a new size.
+3. **Detailed**: list every part and add the prices.
+
+> **A quantitative estimating technique finds a cost from measured data of past projects, using a formula or a full list of the parts.**
 
 ## Think of it like this
 <!-- bite: 1fe9cc59-f9d8-4dc6-9003-274233057555 -->
 
-A painter who has priced fifty rooms knows paint needed grows with wall area — but not in a straight line she can read off one room. From all fifty jobs she fits a rule: cost $=$ constant $\times$ (area)$^{0.6}$, say. Parametric estimation is that rule, built from many past projects instead of one memory: measure the driver, raise it to a fitted power, multiply.
+You're buying a pot. The small one holds 5 litres and costs ₦6,000. The big one holds 10 litres. Will it cost ₦12,000?
 
-**Where the analogy stops working.** Her fifty rooms share paint, brushes and wage rates; past projects may span years of inflation and different technologies. The fitted constants quietly assume those conditions hold — which is why old costs must first be indexed to today (the last bite) before any formula is fitted.
+No. A pot that holds twice as much doesn't need twice the metal. And it still has one lid and two handles. So maybe it's ₦9,000.
+
+Big things are cheaper **for each litre**. These techniques tell you how much cheaper.
+
+**Where the picture stops working.** You can see the price of the big pot in the shop. Nobody has a shop for power plants, so we need a formula.
 
 ## Terms used in quantitative estimation
 <!-- bite: 8a4a0dd0-31e9-4d6f-a56a-0d5dda03f34b -->
 
-1. **Parametric estimation**: This is estimating cost from a fitted statistical relationship $C = aX^{b}$ between cost and a key parameter $X$ such as size or capacity.
-2. **Cost-driving parameter ($X$)**: This is the measured quantity that drives cost — tank volume, plant capacity, road length.
-3. **Capacity factoring**: This is also called power-sizing: $C_2 = C_1\left(\frac{Q_2}{Q_1}\right)^{n}$, scaling a known plant's cost by the capacity ratio raised to the exponent $n$ (usually $0.5$ to $0.8$).
-4. **Economies of scale**: This is cost growing more slowly than capacity because $n < 1$: doubling size multiplies cost by $2^{n}$, not by $2$.
-5. **Detailed (bottom-up) estimation**: This is breaking the project into components, estimating each, and adding up — the most accurate and slowest technique.
-6. **Cost index**: This is a price index (CPI, construction cost index CCI, or PPI) used to scale an old cost to today: $C_{\text{new}} = C_{\text{old}} \times \frac{I_{\text{new}}}{I_{\text{old}}}$.
+1. **Parameter**: This is one measured thing that decides the cost, such as the volume of a tank or the length of a road.
+2. **Capacity**: This is how much a plant can produce, such as 100 megawatts (MW).
+3. **Exponent**: This is also known as a **power**. In $16^{0.6}$, the exponent is 0.6.
+4. **Economies of scale**: This is when each unit gets cheaper because you produce more.
+5. **Cost index**: This is a number that shows the level of prices in a year. If it goes from 100 to 120, prices rose by 20%.
 
-## B1. Parametric estimation
+## Parametric estimation
 <!-- bite: 45a7c0b1-a2b9-412b-996d-2369f101c4dd -->
 
-Parametric estimation uses a statistical relationship between cost and a key parameter such as size, capacity or power. Cost is a constant times the parameter raised to a power:
+Engineers collect the costs of many past projects, and find a formula that fits them. It usually looks like this:
 
-$$C = aX^{b}$$
+$$C = aX^b$$
 
-X is the cost-driving parameter. a and b are constants found from historical data.
+1. $C$ is the cost.
+2. $X$ is the parameter, such as the volume of the tank.
+3. $a$ and $b$ are numbers found from the past projects. The question gives them to you.
 
-**Worked example 1: parametric, plain case.** **Formula.** $C = aX^{b}$.
+> **Parametric estimation finds the cost of a project from a statistical relationship between cost and one or more of its measurable features.**
 
-**Knowns:** $a = 500$, $b = 0.6$, $X = 16$. **Want:** $C = ?$
+**Statistical relationship** only means "a formula that fits the past data".
 
-## Worked example 1 continued: the curve and a fresh equation
+It's quick, and it doesn't depend on anybody's mood. But it needs good past data, and it only works for projects like those in the data.
+
+## Worked example 1: a storage tank
 <!-- bite: f5cee1b2-25e1-420e-9919-774796978086 -->
 
-**Put in the values:** $C = 500 \times 16^{0.6} = 500 \times 5.27803 = \mathbf{2{,}639}$ (in the equation's money units).
+**The question.** Past data for tanks gives $C = 500X^{0.6}$, where $X$ is the volume in cubic metres and $C$ is in thousands of naira. Estimate the cost of a tank of 16 cubic metres.
+
+**The formula.** $C = aX^b$
+
+**What we know:** $a$ = 500, $b$ = 0.6, $X$ = 16. **What we want:** $C$ = ?
+
+$$\begin{aligned}
+C &= aX^b &&\text{put the values in} \\
+C &= 500 \times 16^{0.6} &&\text{find the power first} \\
+C &= 500 \times 5.2780 &&\text{multiply} \\
+C &= \mathbf{2{,}639}
+\end{aligned}$$
 
 ![Parametric cost curve C equals 500 X to the power 0.6: cost rises with the parameter X but ever more slowly, reaching 2,639 at X equals 16 and about 5,278 at X equals 32, because the exponent 0.6 is below 1](images/ee-20-param-curve.svg)
 
-The curve bends over because $b = 0.6 < 1$: each extra unit of $X$ adds less cost than the last. A fresh fitted equation behaves identically — $C = 185X^{0.72}$ at $X = 25$ gives $185 \times 25^{0.72} = 185 \times 10.15065 = \mathbf{₦1{,}877.97}$ in its units — the arithmetic is the same, only the fitted constants change.
+About **₦2,639,000**. Look at the curve: it goes up, but it bends. At 32 cubic metres, which is twice the size, the cost is only about 4,000 and not 5,278.
 
-- **Advantages:** more objective, good for preliminary design.
-- **Limits:** needs reliable historical data and assumes stable cost relationships.
+**On the calculator:** type 16, press the power key, type 0.6, press =. Do it before you multiply by 500.
 
-## B2. Capacity factoring (power-sizing model)
+## Capacity factoring
 <!-- bite: 3a7fa548-f1fa-43c4-89d8-eb6626e9aeb4 -->
 
-Capacity factoring is used when cost scales with capacity. You take the cost of a plant you know, and scale it by the ratio of the capacities raised to a power n:
+You know the cost of one plant, and you want another size. Compare the two sizes, and raise the answer to a power:
 
-$$C_2 = C_1\left(\frac{Q_2}{Q_1}\right)^{n}$$
+$$C_2 = C_1 \left(\frac{Q_2}{Q_1}\right)^n$$
 
-n is the cost-capacity exponent, usually between 0.5 and 0.8.
+1. $C_1$ and $Q_1$ are the cost and the capacity of the plant you know.
+2. $C_2$ and $Q_2$ belong to the new plant.
+3. $n$ is the **cost-capacity exponent**. It is usually between 0.5 and 0.8.
 
-**Worked example 2: capacity factoring, scaling up — and down.** **Formula.** $C_2 = C_1\left(\frac{Q_2}{Q_1}\right)^{n}$.
+It has other names: the **power-sizing model**, and the **six-tenths rule** when $n$ is 0.6.
 
-**Knowns:** a $100$ MW plant costs $C_1 = ₦120$B; estimate $Q_2 = 200$ MW at $n = 0.6$. **Want:** $C_2 = ?$
+What does $n$ do? If $n$ is 1, a plant twice as big costs twice as much. That's the simple comparison of [[engineering-economics/19-cost-estimation-1|lesson 19]]. When $n$ is less than 1, it costs less than twice.
 
-## Worked example 2 continued: scaling up, then down
+## Worked example 2: a power plant twice as big
 <!-- bite: a32a723e-bfc3-4b9e-861f-7b444d5821d0 -->
 
-**Put in the values:** $C_2 = 120 \times \left(\frac{200}{100}\right)^{0.6} = 120 \times 2^{0.6} = 120 \times 1.51572 = \mathbf{₦181.89\text{B}}$ (about ₦182B).
+**The question.** A 100 MW power plant costs ₦120 billion. Estimate the cost of a 200 MW plant, with $n$ = 0.6.
+
+**The formula.** $C_2 = C_1 \left(\dfrac{Q_2}{Q_1}\right)^n$
+
+**What we know:** $C_1$ = 120, $Q_1$ = 100, $Q_2$ = 200, $n$ = 0.6. **What we want:** $C_2$ = ?
+
+$$\begin{aligned}
+C_2 &= C_1 \times (\frac{Q_2}{Q_1})^n &&\text{put the values in} \\
+C_2 &= 120 \times (\frac{200}{100})^{0.6} &&\text{divide} \\
+C_2 &= 120 \times 2^{0.6} &&\text{find the power} \\
+C_2 &= 120 \times 1.5157 &&\text{multiply} \\
+C_2 &= \mathbf{181.88}
+\end{aligned}$$
 
 ![Capacity factoring with exponent 0.6: a 100 MW plant costs 120 billion naira and a 200 MW plant is estimated at 182 billion naira, so doubling capacity multiplies cost by only about 1.52, the economies-of-scale effect](images/ee-20-capacity-bars.svg)
 
-The slip case runs the same formula *downhill*: a $300$ MW plant costing ₦450B scaled to $120$ MW at $n = 0.65$ gives $450 \times (120/300)^{0.65} = 450 \times 0.55124 = \mathbf{₦248.06}$B. Fractional capacities and exponents below 1 punish careless rounding of the ratio first — compute $(Q_2/Q_1)^n$ at full precision, then multiply.
+About **₦182 billion**. Twice the power, for only about 1.5 times the money.
 
-- **Advantages:** widely used, captures economies of scale.
-- **Limits:** sensitive to the exponent you choose.
+## Worked example 3: going down in size
+<!-- bite: dc8b541e-d569-429b-bf0e-39522d17a045 -->
+
+**The question.** A 300 MW plant cost ₦450 billion. Estimate the cost of a 120 MW plant, with $n$ = 0.65.
+
+**The formula.** $C_2 = C_1 \left(\dfrac{Q_2}{Q_1}\right)^n$
+
+**What we know:** $C_1$ = 450, $Q_1$ = 300, $Q_2$ = 120, $n$ = 0.65. **What we want:** $C_2$ = ?
+
+$$\begin{aligned}
+C_2 &= C_1 \times (\frac{Q_2}{Q_1})^n &&\text{put the values in} \\
+C_2 &= 450 \times (\frac{120}{300})^{0.65} &&\text{divide} \\
+C_2 &= 450 \times 0.4^{0.65} &&\text{find the power} \\
+C_2 &= 450 \times 0.55124 &&\text{multiply} \\
+C_2 &= \mathbf{248.06}
+\end{aligned}$$
+
+![Two bars for each of size and cost. The small plant has 40 percent of the size of the big one, but 55 percent of its cost](images/ees-20-smaller.svg)
+
+About **₦248 billion**. The plant is only 40% of the size, but it costs 55% of the money. Small plants are expensive for what they give you.
+
+**Remember this one:** the new capacity goes on **top**, whether it is bigger or smaller.
 
 ## Economies of scale
 <!-- bite: 4114c8c9-fdf8-4f06-bb76-34035466c11f -->
 
-Look at that answer again. Doubling the size does not double the cost: twice the power for about 1.5 times the money. That is the idea of **economies of scale**.
+Why does twice the power not cost twice the money?
 
-Why? A plant twice as big doesn't need twice the control room, twice the engineers or twice the access road. Many costs grow more slowly than capacity. Because n is less than 1, the formula builds that in. (Analogy estimation in [[engineering-economics/19-cost-estimation-1|lesson 19]] assumes n = 1, which is why it overestimates big projects.)
+1. A plant twice as big doesn't need two gates, two control rooms or two managers.
+2. If you order more, the supplier gives you a better price.
+3. A pipe that carries twice as much doesn't need twice the steel.
+
+> **Economies of scale are the falls in the cost of each unit that come from producing on a larger scale.**
+
+In capacity factoring, the exponent $n$ is where this hides. The further it is below 1, the more you gain by being big.
 
 ## Internal and external economies of scale
 <!-- bite: a838d2e6-8bfa-48d6-b8ed-34e8bfe0d333 -->
@@ -120,83 +185,91 @@ To tell them apart, ask: **if this firm stayed the same size, would its costs st
 
 Capacity factoring counts only the internal kind, because $Q$ is the size of one plant. Now, what if you want a more accurate cost than any formula can give? Then you count every part.
 
-## C. Detailed (bottom-up) estimation
+## Detailed estimation
 <!-- bite: 6cf5b3db-00c0-4fa9-bd0c-dc43b02417d4 -->
 
-Detailed estimation is the most accurate technique. Break the project into components, estimate the cost of each, and add them up.
+Take the finished design. List every item in it. Find the price of each one. Add them up.
 
-| Item | Cost (₦ million) |
-| --- | --- |
-| Equipment | 120 |
-| Installation | 40 |
-| Labour | 30 |
-| Utility | 10 |
-| **Total** | **200** |
+> **Detailed estimation, also known as bottom-up estimation, finds the cost of a project by estimating every component separately and adding them together.**
 
-- **Advantages:** high accuracy and good for final budgeting.
-- **Limits:** time-consuming and needs a detailed design.
+It's the most accurate technique, because nothing is hidden inside a formula. But it's slow, and you need a full design before you can start.
 
-So in practice a project starts with judgement or parametric estimates and moves to a detailed estimate once the design is done.
+So in a real project, you use all of them at different times:
 
-## Worked example 3: building a detailed estimate bottom-up
+1. At the idea stage: an expert, or a comparison.
+2. At the early design: parametric or capacity factoring.
+3. Before you sign the contract: a detailed estimate.
+
+## Worked example 4: adding up a small plant
 <!-- bite: e5193f6b-f076-4faa-8a57-84fbcf57bc00 -->
 
-**Formula.** $\text{Total} = \sum \text{component costs}$ — estimate every component, then add.
+**The question.** The design of a small water plant is complete. The prices are: equipment ₦260m, installation ₦75m, labour ₦48m, utilities ₦17m and testing ₦10m. What is the total estimate, and which part of it is the equipment?
 
-**Knowns:** a detailed design prices out as equipment ₦260M, installation ₦75M, labour ₦48M, utilities ₦17M and testing ₦10M. **Want:** the total estimate $=?$
+**The formula.** $\text{Total} = \text{the sum of all the components}$
 
-## Worked example 3 continued: adding the components
-<!-- bite: 2da7de95-5f30-4d5a-89f1-87eff7c69494 -->
+$$\begin{aligned}
+\text{Total} &= \text{equipment} + \text{installation} + \text{labour} + \text{utilities} + \text{testing} &&\text{put the values in} \\
+\text{Total} &= 260 + 75 + 48 + 17 + 10 &&\text{add} \\
+\text{Total} &= \mathbf{410}
+\end{aligned}$$
 
-**Put in the values:** $\text{Total} = 260 + 75 + 48 + 17 + 10 = \mathbf{₦410M}$.
+$$\begin{aligned}
+\text{Share of equipment} &= \frac{\text{equipment}}{\text{total}} \times 100 &&\text{put the values in} \\
+\text{Share of equipment} &= \frac{260}{410} \times 100 &&\text{divide, then multiply} \\
+\text{Share of equipment} &= \mathbf{63.4\%}
+\end{aligned}$$
 
 ![A detailed bottom-up estimate totalling 410 million naira: equipment 260, installation 75, labour 48, utilities 17 and testing 10, each component costed separately and added up](images/ee-20-detailed.svg)
 
-Same arithmetic as the table above (120+40+30+10 = 200) with fresh components — the method is the addition, the accuracy comes from the design behind each line, not from the summing.
+The total is **₦410 million**. And 63% of it is equipment, so that is the price to negotiate first.
 
-## Adjusting old costs for inflation (cost index method)
+## Old prices, new prices
 <!-- bite: 89fec76d-5471-4f9c-a046-5df64219347c -->
 
-All these techniques use historical cost data, but prices have changed since then, so you adjust with an index. The new cost is the old cost scaled by how much the index has risen:
+All these techniques use costs from the past. But the past had other prices! In 2018, a bag of cement was much cheaper. So bring every old cost to today first:
 
-$$C_{new} = C_{old} \times \frac{I_{new}}{I_{old}}$$
+$$C_{\text{new}} = C_{\text{old}} \times \frac{I_{\text{new}}}{I_{\text{old}}}$$
 
-**Worked example 4: adjusting an old cost.** **Formula.** $C_{\text{new}} = C_{\text{old}} \times \frac{I_{\text{new}}}{I_{\text{old}}}$.
+$I$ is the cost index of the year. The usual ones are the consumer price index (CPI) for what families buy, the producer price index (PPI) for what factories sell, and the construction cost index (CCI) for building work. For a bridge, use the construction index.
 
-**Knowns:** a project cost ₦80M in 2018 when the index was $150$; in 2024 the index is $210$. **Want:** today's cost $=?$
-
-## Worked example 4 continued: scaling by the index
+## Worked example 5: a 2018 bridge today
 <!-- bite: 7ed026d1-fb88-499c-9cde-0c85a4ef7511 -->
 
-**Put in the values:** $C_{\text{new}} = 80 \times \frac{210}{150} = 80 \times 1.4 = \mathbf{₦112M}$.
+**The question.** A bridge cost ₦80 million when the construction cost index was 150. The index is now 210. What would the same bridge cost today?
 
-## Seeing worked example 4
-<!-- bite: 2ac16e8f-5520-4e3c-adf9-02f2f42849d0 -->
+**The formula.** $C_{\text{new}} = C_{\text{old}} \times \dfrac{I_{\text{new}}}{I_{\text{old}}}$
 
-![Adjusting an old cost by a cost index: a project costing 240 million naira when the index was 175 costs 432 million naira when the index is 315, the old cost scaled by the ratio 315 over 175](images/ee-20-index.svg)
+**What we know:** $C_{\text{old}}$ = 80, $I_{\text{old}}$ = 150, $I_{\text{new}}$ = 210. **What we want:** $C_{\text{new}}$ = ?
 
-Fresh figures, identical step: ₦240M at index $175$, index now $315$: $240 \times \frac{315}{175} = 240 \times 1.8 = \mathbf{₦432M}$ — the picture's pair. Always divide new by old in that order; reversing the ratio deflates a cost that inflation has raised.
+$$\begin{aligned}
+\text{New cost} &= \text{old cost} \times \frac{\text{new index}}{\text{old index}} &&\text{put the values in} \\
+\text{New cost} &= 80 \times \frac{210}{150} &&\text{divide} \\
+\text{New cost} &= 80 \times 1.4 &&\text{multiply} \\
+\text{New cost} &= \mathbf{112}
+\end{aligned}$$
 
-Common indexes: consumer price index (CPI), construction cost index (CCI) and producer price index (PPI). This connects to inflation in [[engineering-economics/09-inflation-1|lesson 09]].
+![The same bridge cost 80 million naira when the index was 150 and costs 112 million now that it is 210](images/ees-20-bridge.svg)
 
-Every technique so far assumes the cost per unit is fixed. But a factory gets faster at a job the more times it does it, so the 100th unit costs less than the 1st. That's the learning curve, in the next lesson.
+About **₦112 million**. Same bridge, same size. Only the prices moved.
+
+If you must change the size **and** the year, do both, one after the other.
 
 ## Common pitfalls
 <!-- bite: 59081f13-77e0-4efa-a794-8c4a572e0a52 -->
 
-1. **Confusing the exponent with the multiplier.** In $C = aX^{b}$ the fitted $b$ (often $0.5$–$0.8$) is not a percentage markup; $16^{0.6} \approx 5.28$, not $16 \times 0.6$.
-2. **Scaling by capacity ratio alone (analogy, $n=1$) when the data says otherwise.** Doubling capacity at $n=0.6$ costs $\times1.52$, not $\times2$ — worked example 2. [[engineering-economics/19-cost-estimation-1|Lesson 19]]'s straight proportion is the $n=1$ special case.
-3. **Rounding the ratio or the power early.** $(200/100)^{0.6}$ rounded to $1.5$ before multiplying moves the answer by percent-level amounts on billion-naira plants. Full precision until the final figure.
-4. **Indexing in the wrong direction.** $C_{\text{new}} = C_{\text{old}} \times I_{\text{new}}/I_{\text{old}}$ — new over old. Reversed, an inflation-raised cost gets deflated.
-5. **Mixing indices.** CPI, CCI and PPI measure different baskets. A construction estimate adjusted by CPI inherits consumer-goods inflation, not building-cost inflation.
-6. **Calling a parametric fit "detailed".** A fitted curve is only as good as its historical data range. Extrapolating $C=aX^b$ far beyond the observed $X$ values is analogy in disguise.
+1. **Multiplying by the exponent.** $16^{0.6}$ is 5.28. It's not 16 × 0.6.
+2. **Multiplying before finding the power.** Power first, then multiply.
+3. **Putting the old capacity on top.** It's always new over old.
+4. **Using the simple comparison for a plant.** It says "twice the size, twice the cost", and it will scare your client.
+5. **Turning the index upside down.** New over old again. If prices rose, your answer must be bigger.
+6. **Using a formula far outside its data.** A formula made from tanks of 5 to 50 cubic metres knows nothing about a tank of 5,000.
 
-## Limits: formulas fitted to the past
+## Limits: formulas only know the past
 <!-- bite: bd441c00-7dd1-46de-bebb-2f16d786d4e0 -->
 
-- **Parametric and capacity methods assume the past relationship holds.** Stable technology, similar sites, indexed prices. Break any of those and the fitted constants quietly expire.
-- **The exponent is the sensitive choice.** Capacity factoring's answer moves with $n$: at $n=0.5$ doubling costs $\times1.41$, at $n=0.8$ it costs $\times1.74$. State the $n$ and where it came from, every time.
-- **Detailed estimation buys accuracy with time and design.** It is the right tool at contract stage and an expensive pretence at idea stage, when there is nothing detailed to bottom-up yet.
+1. **The world must stay similar.** If a new technology comes, the old formula is wrong.
+2. **The exponent changes the answer a lot.** Doubling a plant costs 1.41 times as much with $n$ = 0.5, and 1.74 times with $n$ = 0.8. So say which $n$ you used and where you got it.
+3. **A detailed estimate at the idea stage is a lie with decimal places.** You can't price parts that nobody has designed.
 
 ## Check your understanding
 <!-- bite: efd3cb37-d72f-48c1-ad62-24f05e741126 -->
@@ -290,7 +363,7 @@ Try each one before you open the answer.
 ## Check your understanding: worked problems
 <!-- bite: e1f08e87-ce0a-498f-a264-f16171f840a4 -->
 
-Work each one out on paper first, then type your answer.
+Take a pen, a paper and a calculator for these.
 
 1. <!-- q: exact id="1b4f4b56" answer="2726.88" sigfigs="4" tolerance="2" -->
    A fitted cost equation is $C = 420X^{0.55}$, with $X$ the tank volume in cubic metres. What is the estimated cost of a $30$ cubic metre tank, in the equation's money units?
@@ -331,19 +404,25 @@ Work each one out on paper first, then type your answer.
 ## Before moving on
 <!-- bite: a9b74229-d6af-41f9-ad89-dd38fa53304e -->
 
-You can use a parametric equation, scale a plant's cost by capacity, tell internal economies of scale from external ones, build a detailed estimate and adjust an old cost with an index. **Next:** [[engineering-economics/21-cost-estimation-3|Cost Estimation 3]]: the learning curve, and why estimates go wrong.
+You can estimate from a formula, scale a plant up or down, add a detailed estimate, and bring old prices to today. If you can explain why the big pot is not twice the price, move on.
+
+**Next:** [[engineering-economics/21-cost-estimation-3|Cost Estimation 3]]. We've said that a bigger plant makes each unit cheaper. But the same workers in the same plant also make each unit cheaper, only by doing it again and again. How much cheaper?
 
 ## Related
 <!-- bite: 46d1bdd9-18b9-4a0a-809e-ae696a7a34f6 -->
 
-- Previous: [[engineering-economics/19-cost-estimation-1|19 — Cost Estimation 1]] — judgement-based estimates that these formulas objectify.
-- [[engineering-economics/index|Engineering economics map]]
+- [[engineering-economics/19-cost-estimation-1|Cost Estimation 1]]: experts, comparisons and time series.
+- [[engineering-economics/09-inflation-1|Inflation 1]]: how price indexes work.
+- [[engineering-economics/32-production-2|Production 2]]: what economies of scale do to the average cost curve.
+- [[engineering-economics/index|Engineering Economics]]: all the lessons in order.
 
 ## About this lesson
 <!-- bite: 63c9403b-8149-466b-8563-2768cefeaa7d -->
 
-**Level:** Beginner. **Covers:** parametric estimation, capacity factoring, economies of scale (internal and external), detailed (bottom-up) estimation, and the cost index method, in four formula-first worked examples (the fitted parametric curve, capacity scaling up and down, a fresh bottom-up build-up, and index adjustment), each pictured, with pitfalls and limits bites and a worked-problems quiz.
+Part 2 of 3 on cost estimation.
 
-**Where it sits:** part 2 of 3 on cost estimation.
+**Level:** Beginner.
 
-**Source:** the author's own GEG 501 note, section 8.
+**Covers:** parametric estimation, capacity factoring, economies of scale (internal and external), detailed estimation and the cost index, with five worked examples.
+
+**Source:** the author's own GEG 501 note, section 8. The amounts are made-up numbers.

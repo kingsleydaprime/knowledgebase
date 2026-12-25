@@ -2,186 +2,282 @@
 id: 2b072286-26ea-4bcf-b1f8-f99cdb82f63e
 ---
 
-# Break-Even Analysis 3: Several Products
+# Break-Even Analysis 3: Many Products
 
-**Multi-product break-even treats a fixed mix of products as a single bundle, and finds how many bundles cover the fixed cost.**
+**When you sell many products, you can still find one break-even point, if you count baskets and not items.**
 
 ## Before you start
 <!-- bite: db01e4df-a8ce-4fa4-9261-a1fd127dc974 -->
 
-You should know contribution, the C/S ratio and the margin of safety from [[engineering-economics/26-break-even-analysis-1|Break-Even Analysis 1]].
+You should know the break-even formulas from [[engineering-economics/26-break-even-analysis-1|Break-Even Analysis 1]].
 
-After this lesson you will be able to:
+By the end of this lesson you can:
 
-1. find the break-even point for several products sold in a constant mix, in mixes, units and revenue;
-2. find it a second way with the average C/S ratio, and work the margin of safety and target profit for a mix;
-3. describe multi-product charts, and the limitations and advantages of CVP analysis.
+1. find the break-even point of a firm with two or more products;
+2. do it by the mix method and by the average C/S ratio;
+3. find the margin of safety and a target profit for many products;
+4. read a multi-product P/V chart;
+5. give the limits and the advantages of CVP analysis.
 
 ## What multi-product break-even is
 <!-- bite: b3841a10-e46f-462c-b4b3-b875ddbaee8f -->
 
-If customers always buy five of one product for every one of another, what exactly is the "unit" at break-even? With one product, break-even = fixed cost ÷ contribution per unit. With two products there's a problem: whose contribution? Each product has its own.
+With one product, you divided the fixed cost by the contribution of one unit. Now a shop sells bread and cake. Bread gives ₦100, and cake gives ₦1,000. Which one do you divide by?
 
-The trick is the **mix**. If the firm always sells 5 units of M for every 1 unit of N, treat "5 M + 1 N" as one bundle, called a mix. A mix has one contribution, so the old formula works again with "mix" in place of "unit". This is assumption 3 of CVP from [[engineering-economics/26-break-even-analysis-1|lesson 26]]: the sales mix is constant.
+Neither. Look at how people buy. If for every 5 breads the shop sells 1 cake, then put 5 breads and 1 cake in a basket. That basket is your new "unit". Find the contribution of one basket, and use the old formula.
+
+> **The sales mix is the proportion in which a firm sells its products, and multi-product break-even treats one set of that mix as a single unit.**
+
+It works only if the proportion stays the same. That was one of the assumptions in [[engineering-economics/26-break-even-analysis-1|lesson 26]].
 
 ## Think of it like this
 <!-- bite: 54c217d1-6f46-4a95-a984-ee811b56443d -->
 
-Mama Put sells a set plate — rice, meat and plantain in fixed amounts — for one dressed price. Nobody asks what break-even is for rice alone; the plate is the unit of sale. A constant sales mix works identically: "5 M + 1 N" is one plate, with one price and one contribution, and break-even counts plates before it counts anything else.
+A caterer sells a party pack: 1 drink, 1 meat pie and 2 pieces of chicken. She doesn't ask, "How many pieces of chicken must I sell to break even?" She asks, "How many **packs**?" When she knows the packs, she can find the chicken.
 
-**Where the analogy stops working.** Real customers unbundle plates: they buy extra meat, skip plantain, change the mix daily. The whole method leans on the mix holding still (CVP assumption 3, [[engineering-economics/26-break-even-analysis-1|lesson 26]]) — and lesson 28's limits bite below is what happens when it does not.
+**Where the picture stops working.** The pack is sealed, so everybody buys the same thing. In a shop, customers choose, and the mix can change every week.
 
 ## Terms used in multi-product break-even
 <!-- bite: ded4d509-e730-4dd8-938d-9103377d8051 -->
 
-1. **Sales mix**: This is the fixed proportion in which products sell, such as $5$ M to every $1$ N. CVP assumes it constant.
-2. **Mix (bundle)**: This is one selling of the mix in its ratio — here $5\text{ M} + 1\text{ N}$ treated as a single unit.
-3. **Contribution per mix**: This is the mix's total contribution, here $5 \times 4.06 + 10.50 = 30.80$. Break-even mixes $=$ fixed cost $\div$ contribution per mix.
-4. **Average C/S ratio**: This is contribution per mix $\div$ revenue per mix, used to get break-even sales value directly: $\frac{\text{fixed}}{\text{average C/S}}$.
-5. **Margin of safety (mix)**: This is budgeted sales minus break-even sales for the whole mix, in naira or percent.
+1. **Mix**: This is also known as a **bundle** or a **basket**. It is one set of products in their usual proportion, such as 5 M and 1 N.
+2. **Contribution per mix**: This is all the contribution inside one basket.
+3. **Revenue per mix**: This is the money from selling one basket.
+4. **Average C/S ratio**: This is the contribution per mix divided by the revenue per mix.
 
-## Worked example 1: two products in a mix
+## The method
+<!-- bite: 9c3469a4-001c-4444-a0a2-9d7adce17100 -->
+
+Follow these steps every time:
+
+1. Find the contribution of one unit of each product.
+2. Find the contribution of one mix.
+3. Divide the fixed cost by it. That gives the number of mixes, rounded up.
+4. Multiply back to get the units of each product.
+5. Multiply by the prices to get the sales in naira.
+
+## Worked example 1: products M and N
 <!-- bite: bc15a297-5ef6-4d09-8567-b1b73d760b9d -->
 
-**Formula.** $\text{Contribution per mix} = \sum (\text{mix qty} \times \text{unit contribution})$; $\text{BEP mixes} = \frac{\text{fixed cost}}{\text{contribution per mix}}$, rounded **up** to whole mixes.
+This question came out in the 2025/2026 exam, with N called A.
 
-**Knowns:** product M sells at $7$ with variable cost $2.94$; product N sells at $15$ with variable cost $4.50$; ratio $5$ M to $1$ N; fixed cost $36{,}000$. **Want:** contribution per mix, break-even mixes, units and revenue $=?$
+**The question.** Product M sells at ₦7 and its variable cost is ₦2.94. Product N sells at ₦15 and its variable cost is ₦4.50. The firm sells 5 M for every 1 N. The fixed cost is ₦36,000. Find the break-even point in units and in naira.
 
-**Put in the values:**
+**The formula.** $\text{BEP in mixes} = \dfrac{\text{fixed cost}}{\text{contribution per mix}}$
 
-## Worked example 1 continued: contribution per mix
-<!-- bite: f4478229-0e6c-4ed8-82ee-329af7288997 -->
+**Step 1.** M gives 7 − 2.94 = ₦4.06, and N gives 15 − 4.50 = ₦10.50.
 
-1. Contribution per unit: M $= 7 - 2.94 = 4.06$, N $= 15 - 4.50 = 10.50$.
-2. Contribution per mix $(5\text{ M} + 1\text{ N}) = 5 \times 4.06 + 10.50 = \mathbf{30.80}$.
-3. Mixes to break even $= 36{,}000 \div 30.80 = 1{,}168.8 \to \mathbf{1{,}169}$ mixes (round up: $1{,}168$ mixes contribute only $35{,}974.40$, still short).
-4. Units: $1{,}169 \times 5 = 5{,}845$ of M and $1{,}169$ of N.
-5. Revenue $= 5{,}845 \times 7 + 1{,}169 \times 15 = 40{,}915 + 17{,}535 = \mathbf{58{,}450}$.
+**Step 2.**
 
-## Seeing worked example 1
-<!-- bite: 3985d575-e918-4766-88b0-d00f4a65905b -->
+$$\begin{aligned}
+\text{Contribution per mix} &= 5 \times \text{M} + 1 \times \text{N} &&\text{put the values in} \\
+\text{Contribution per mix} &= 5 \times 4.06 + 1 \times 10.50 &&\text{multiply} \\
+\text{Contribution per mix} &= 20.30 + 10.50 &&\text{add} \\
+\text{Contribution per mix} &= 30.80
+\end{aligned}$$
 
-![Contribution per mix for worked example 2: five units of M at contribution 4.06 give 20.30 and one unit of N at contribution 10.50 gives 10.50, totalling 30.80 per mix of 5 M plus 1 N against fixed cost 36,000](images/ee-28-mix-contrib.svg)
+![Contribution per mix: five units of M at contribution 4.06 give 20.30 and one unit of N at contribution 10.50 gives 10.50, totalling 30.80 per mix of 5 M plus 1 N against fixed cost 36,000](images/ee-28-mix-contrib.svg)
 
-This is the exact question on the 2025/2026 exam paper (with N called A), so make sure you can do it without looking.
+**Step 3.**
 
-## Worked example 2: the same example by average C/S ratio
+$$\begin{aligned}
+\text{Mixes} &= \frac{\text{fixed cost}}{\text{contribution per mix}} &&\text{put the values in} \\
+\text{Mixes} &= \frac{36{,}000}{30.80} &&\text{divide} \\
+\text{Mixes} &= 1{,}168.83
+\end{aligned}$$
+
+Round up to **1,169 mixes**.
+
+**Step 4.** M is 1,169 × 5 = **5,845 units**, and N is 1,169 × 1 = **1,169 units**.
+
+**Step 5.**
+
+$$\begin{aligned}
+\text{Sales} &= \text{units of M} \times \text{price} + \text{units of N} \times \text{price} &&\text{put the values in} \\
+\text{Sales} &= 5{,}845 \times 7 + 1{,}169 \times 15 &&\text{multiply} \\
+\text{Sales} &= 40{,}915 + 17{,}535 &&\text{add} \\
+\text{Sales} &= \mathbf{58{,}450}
+\end{aligned}$$
+
+## Worked example 2: the shorter way
 <!-- bite: a24e1a3e-f3a3-434b-b7bf-ba8a44c0e0f6 -->
 
-**Formula.** $\text{Average C/S} = \frac{\text{contribution per mix}}{\text{revenue per mix}}$; $\text{BEP sales} = \frac{\text{fixed cost}}{\text{average C/S}}$.
+If the question asks only for the sales in naira, you don't need the units. Use the average C/S ratio.
 
-**Knowns:** worked example 1's mix: contribution per mix $30.80$, $5\times7 + 15$ revenue per mix, fixed $36{,}000$. **Want:** BEP sales $=?$
+**The question.** For the same firm, find the break-even sales in naira, using the C/S ratio.
 
-**Put in the values:**
+**The formulas.** $\text{Average C/S ratio} = \dfrac{\text{contribution per mix}}{\text{revenue per mix}}$, then $\text{BEP in naira} = \dfrac{\text{fixed cost}}{\text{average C/S ratio}}$
 
-## Worked example 2 continued: dividing by revenue per mix
-<!-- bite: 105d0b08-eeba-45c8-9fd3-691c401ada7a -->
+$$\begin{aligned}
+\text{Revenue per mix} &= 5 \times \text{price of M} + 1 \times \text{price of N} &&\text{put the values in} \\
+\text{Revenue per mix} &= 5 \times 7 + 1 \times 15 &&\text{multiply} \\
+\text{Revenue per mix} &= 35 + 15 &&\text{add} \\
+\text{Revenue per mix} &= 50
+\end{aligned}$$
 
-- Revenue per mix $= 5 \times 7 + 15 = 50$.
-- Average C/S ratio $= 30.80 \div 50 = 61.6\%$.
-- Break-even sales $= 36{,}000 \div 0.616 = \mathbf{58{,}442}$ (58,441.56 before rounding).
+$$\begin{aligned}
+\text{C/S ratio} &= \frac{\text{contribution per mix}}{\text{revenue per mix}} &&\text{put the values in} \\
+\text{C/S ratio} &= \frac{30.80}{50} &&\text{divide} \\
+\text{C/S ratio} &= 0.616
+\end{aligned}$$
 
-![Break-even sales for worked example 2 by two methods: the mix method, rounding 1,168.8 mixes up to 1,169 whole mixes, gives revenue 58,450, while the average C/S ratio method gives 58,442, the small gap being rounding of whole mixes](images/ee-28-bep-methods.svg)
+$$\begin{aligned}
+\text{BEP in naira} &= \frac{\text{fixed cost}}{\text{C/S ratio}} &&\text{put the values in} \\
+\text{BEP in naira} &= \frac{36{,}000}{0.616} &&\text{divide} \\
+\text{BEP in naira} &= \mathbf{58{,}441.56}
+\end{aligned}$$
 
-That matches, apart from rounding (the first method rounded 1,168.8 mixes up to 1,169).
+![Break-even sales by two methods: the mix method, rounding 1,168.8 mixes up to 1,169 whole mixes, gives revenue 58,450, while the average C/S ratio method gives 58,442, the small gap being rounding of whole mixes](images/ee-28-bep-methods.svg)
 
-## Worked example 3: margin of safety for several products
+It was ₦58,450 before, and now it's ₦58,441.56. Neither is wrong. The first method rounded up to a whole basket. The second didn't.
+
+## Worked example 3: the margin of safety
 <!-- bite: 97c06eb0-4783-4c0d-8616-d19aa60960a3 -->
 
-**Formula.** Mixes $= \frac{\text{fixed}}{\text{contribution per mix}}$; MOS $=$ budgeted $-$ break-even, in naira and $\%$.
+**The question.** W sells at ₦8 with a variable cost of ₦3.80. R sells at ₦14 with a variable cost of ₦4.20. The mix is 5 W to 6 R. The fixed cost is ₦43,890 and the budgeted sales are ₦74,400. Find the break-even sales and the margin of safety.
 
-**Knowns (example 4):** fixed cost $43{,}890$; W: price $8$, variable $3.80$ (contribution $4.20$); R: price $14$, variable $4.20$ (contribution $9.80$); ratio $5$ W to $6$ R; budgeted sales $74{,}400$. **Want:** mixes, break-even revenue, MOS $=?$
+**The formulas.** $\text{BEP in mixes} = \dfrac{\text{fixed cost}}{\text{contribution per mix}}$ and $\text{MOS} = \text{budgeted sales} - \text{break-even sales}$
 
-**Put in the values:**
+W gives 8 − 3.80 = ₦4.20, and R gives 14 − 4.20 = ₦9.80.
 
-## Worked example 3 continued: mixes to margin of safety
-<!-- bite: 48bdb228-75cb-4287-9af0-24b458fae2b3 -->
+$$\begin{aligned}
+\text{Contribution per mix} &= 5 \times 4.20 + 6 \times 9.80 &&\text{multiply} \\
+\text{Contribution per mix} &= 21 + 58.80 &&\text{add} \\
+\text{Contribution per mix} &= 79.80
+\end{aligned}$$
 
-1. Contribution per mix $= 5 \times 4.20 + 6 \times 9.80 = 21 + 58.80 = 79.80$.
-2. Mixes $= 43{,}890 \div 79.80 = \mathbf{550}$.
-3. Break-even units: $550 \times 5 = 2{,}750$ of W and $550 \times 6 = 3{,}300$ of R.
-4. Break-even revenue $= 2{,}750 \times 8 + 3{,}300 \times 14 = 22{,}000 + 46{,}200 = \mathbf{68{,}200}$.
-5. Margin of safety $= 74{,}400 - 68{,}200 = \mathbf{6{,}200}$, or $\frac{6{,}200}{74{,}400}\times100 = \mathbf{8.3\%}$ of budget — a thin cushion, and the chart below shows how thin.
+$$\begin{aligned}
+\text{Mixes} &= \frac{43{,}890}{79.80} &&\text{divide} \\
+\text{Mixes} &= 550
+\end{aligned}$$
 
-## Seeing worked example 3
-<!-- bite: df822da1-bd7a-45a5-8ec4-2048c1bcb3e2 -->
+The units are 550 × 5 = 2,750 of W and 550 × 6 = 3,300 of R.
 
-![Margin of safety for worked example 4: break-even revenue 68,200 against budgeted sales of 74,400, a margin of safety of 6,200 naira or 8.3 percent of budget](images/ee-28-mos-bars.svg)
+$$\begin{aligned}
+\text{Break-even sales} &= 2{,}750 \times 8 + 3{,}300 \times 14 &&\text{multiply} \\
+\text{Break-even sales} &= 22{,}000 + 46{,}200 &&\text{add} \\
+\text{Break-even sales} &= \mathbf{68{,}200}
+\end{aligned}$$
 
-## Worked example 4: target profit for several products
+$$\begin{aligned}
+\text{MOS} &= \text{budgeted sales} - \text{break-even sales} &&\text{put the values in} \\
+\text{MOS} &= 74{,}400 - 68{,}200 &&\text{subtract} \\
+\text{MOS} &= \mathbf{6{,}200}
+\end{aligned}$$
+
+$$\begin{aligned}
+\text{MOS as a percentage} &= \frac{6{,}200}{74{,}400} \times 100 &&\text{divide, then multiply} \\
+\text{MOS as a percentage} &= \mathbf{8.3\%}
+\end{aligned}$$
+
+![Margin of safety: break-even revenue 68,200 against budgeted sales of 74,400, a margin of safety of 6,200 naira or 8.3 percent of budget](images/ee-28-mos-bars.svg)
+
+Only **8.3%**. One bad month, and this firm is losing money.
+
+## Worked example 4: a target profit with three products
 <!-- bite: be3c31a7-13da-4aee-a7c8-84f9803f28b1 -->
 
-**Formula.** $\text{Mixes} = \frac{\text{fixed} + \text{target profit}}{\text{contribution per mix}}$.
+**The question.** F, G and H are sold in the mix 2 : 1 : 3. Their prices are ₦22, ₦15 and ₦19, and their variable costs are ₦16, ₦12 and ₦13. The fixed cost is ₦80,000. What sales give a profit of ₦52,000?
 
-**Knowns (example 5):** products F, G, H in ratio $2{:}1{:}3$; prices $22, 15, 19$; variable costs $16, 12, 13$; fixed cost $80{,}000$, target profit $52{,}000$. **Want:** mixes, units and sales revenue $=?$
+**The formula.** $\text{Mixes} = \dfrac{\text{fixed cost} + \text{target profit}}{\text{contribution per mix}}$
 
-**Put in the values:**
+The contributions are F: 22 − 16 = 6, G: 15 − 12 = 3 and H: 19 − 13 = 6.
 
-## Worked example 4 continued: mixes for the target
-<!-- bite: 541716dc-e958-4d4d-abad-a9976a35bf2c -->
+$$\begin{aligned}
+\text{Contribution per mix} &= 2 \times 6 + 1 \times 3 + 3 \times 6 &&\text{multiply} \\
+\text{Contribution per mix} &= 12 + 3 + 18 &&\text{add} \\
+\text{Contribution per mix} &= 33
+\end{aligned}$$
 
-- Contribution per unit: F $= 6$, G $= 3$, H $= 6$.
-- Contribution per mix $= 2 \times 6 + 1 \times 3 + 3 \times 6 = \mathbf{33}$.
-- Mixes needed $= \frac{80{,}000 + 52{,}000}{33} = \mathbf{4{,}000}$.
-- Units: F $8{,}000$, G $4{,}000$, H $12{,}000$. Sales revenue $= 176{,}000 + 60{,}000 + 228{,}000 = \mathbf{464{,}000}$.
+$$\begin{aligned}
+\text{Mixes} &= \frac{\text{fixed cost} + \text{target profit}}{\text{contribution per mix}} &&\text{put the values in} \\
+\text{Mixes} &= \frac{80{,}000 + 52{,}000}{33} &&\text{add} \\
+\text{Mixes} &= \frac{132{,}000}{33} &&\text{divide} \\
+\text{Mixes} &= \mathbf{4{,}000}
+\end{aligned}$$
 
-## Seeing worked example 4
-<!-- bite: 7f11edb4-cb31-4f6c-bd4e-1f0de1f9db8e -->
+| Product | Units | Price (₦) | Sales (₦) |
+| --- | --- | --- | --- |
+| F | 4,000 × 2 = 8,000 | 22 | 176,000 |
+| G | 4,000 × 1 = 4,000 | 15 | 60,000 |
+| H | 4,000 × 3 = 12,000 | 19 | 228,000 |
+| **Total** | | | **464,000** |
 
-![Target-profit sales revenue for worked example 5: 4,000 mixes of 2 F, 1 G and 3 H give 8,000 F at 22, 4,000 G at 15 and 12,000 H at 19, revenues of 176,000, 60,000 and 228,000 totalling 464,000 to cover fixed cost 80,000 plus target profit 52,000](images/ee-28-target-stack.svg)
+![Target-profit sales revenue: 4,000 mixes of 2 F, 1 G and 3 H give 8,000 F at 22, 4,000 G at 15 and 12,000 H at 19, revenues of 176,000, 60,000 and 228,000 totalling 464,000 to cover fixed cost 80,000 plus target profit 52,000](images/ee-28-target-stack.svg)
 
-> **Watch out:** G's variable cost is 12 (contribution 3), not 19.
+The firm must sell **₦464,000**.
 
-If the mix changes, the contribution per mix and the break-even point change too. A shift toward products with a lower contribution raises the break-even point and cuts profit.
+## If the mix changes
+<!-- bite: 7464ca36-62ea-4c5f-a430-0680e307589b -->
 
-## Worked example 5: the multi-product chart data
+Suppose customers of M and N begin to buy more M, which gives ₦4.06, and less N, which gives ₦10.50. The shop looks just as busy. But each basket now brings less, so you need more baskets to fill the same hole. **The break-even point goes up, and the profit falls.**
+
+It works the other way too. That's why the seller always asks, "Won't you take a cold drink with that?" The drink has a better contribution.
+
+## The multi-product P/V chart
+<!-- bite: 651a9543-331a-49f5-8898-289a0d93c933 -->
+
+A **P/V chart** shows the profit as the sales grow. With many products, you draw one after the other, starting from the one with the **highest C/S ratio**.
+
+## Worked example 5: three products on one chart
 <!-- bite: e6adfa60-c248-4d9b-94df-742cbc6b2028 -->
 
-With a constant mix you can draw one chart for the whole range in three ways: output in sales value, products plotted in sequence, or output as a percentage of forecast sales.
+**The question.** Three products have these budgets. The fixed cost is ₦10,000. Find the overall C/S ratio and the break-even sales.
 
-**Formula.** $\text{Overall C/S} = \frac{\text{budgeted revenue} - \text{budgeted variable cost}}{\text{budgeted revenue}}$; $\text{BEP sales} = \frac{\text{fixed}}{\text{overall C/S}}$.
+| Product | Sales (₦) | Contribution (₦) | C/S ratio |
+| --- | --- | --- | --- |
+| X | 16,000 | 10,000 | 62.5% |
+| Y | 24,000 | 8,000 | 33.3% |
+| Z | 18,000 | 3,000 | 16.7% |
+| **Total** | **58,000** | **21,000** | |
 
-## Worked example 5 continued: overall ratio and break-even
-<!-- bite: 7029aa14-dd30-4fad-931c-5e7b35994625 -->
+**The formulas.** $\text{Overall C/S ratio} = \dfrac{\text{total contribution}}{\text{total sales}}$, then $\text{BEP in naira} = \dfrac{\text{fixed cost}}{\text{overall C/S ratio}}$
 
-**Knowns:** X, Y, Z with budgeted revenue $58{,}000$, variable cost $37{,}000$, fixed cost $10{,}000$. **Want:** overall C/S, break-even sales, MOS $=?$
+$$\begin{aligned}
+\text{Overall C/S ratio} &= \frac{21{,}000}{58{,}000} &&\text{divide} \\
+\text{Overall C/S ratio} &= \mathbf{0.36207}
+\end{aligned}$$
 
-**Put in the values:** overall C/S $= \frac{58{,}000-37{,}000}{58{,}000} = \frac{21{,}000}{58{,}000} = \mathbf{36.21\%}$, so break-even sales $= \frac{10{,}000}{0.3621} = \mathbf{27{,}619}$ (about 27,500 if you round early) and MOS $= 58{,}000 - 27{,}619 = \mathbf{30{,}381}$.
+$$\begin{aligned}
+\text{BEP in naira} &= \frac{10{,}000}{0.36207} &&\text{divide} \\
+\text{BEP in naira} &= \mathbf{27{,}619}
+\end{aligned}$$
 
-## Seeing worked example 5
-<!-- bite: c2840e2f-cd3f-430d-a637-8de2948b6329 -->
+![P/V chart. Profit starts at a loss of 10 thousand naira. Selling X first brings it to zero at sales of 16 thousand, Y raises it to 8 and Z to 11 thousand at sales of 58 thousand. The dashed line of the normal mix crosses zero at 27.6 thousand](images/ees-28-pv.svg)
 
-![Contribution-to-sales ratios in the multi-product chart data: X at 62.5 percent, Y at 33.3 percent and Z at 16.7 percent, plotted highest first so the overall break-even and each product segment can be read off](images/ee-28-cs-bars.svg)
+The dashed line is the whole firm, selling its normal mix. It crosses zero at about **₦27,600**. The solid line sells X first, then Y, then Z. The steepest part is X, so X earns the fastest, and Z is almost flat.
 
-A **multi-product P/V chart** plots products from left to right in order of C/S ratio (highest first), here X (62.5%), Y (33.3%), Z (16.7%). It shows the overall break-even point, which products to expand or drop, and the effect of price or volume changes.
+So the chart tells a manager which product to push (X), and which to think about again (Z).
+
+## Limits and advantages of CVP analysis
+<!-- bite: f58a5012-f45b-4b5a-a34c-eaf635d18f18 -->
+
+The exam likes both lists.
+
+**The limits:**
+
+1. It says that the price stays the same. To sell more, you often reduce it.
+2. It says that costs move in straight lines. Fixed costs jump, and big orders get discounts.
+3. It says that everything you make is sold.
+4. It says that the mix doesn't change.
+5. It's true only near your normal level of output. This is called the **relevant range**.
+6. It treats guesses as if they were certain.
+
+**The advantages:**
+
+1. It's simple, and people who don't know accounting can read the chart.
+2. It shows the profit or loss at any level of sales.
+3. The margin of safety shows how risky the business is.
+4. It helps you decide on prices, on products and on machines.
 
 ## Common pitfalls
 <!-- bite: a0b8e9e3-cd2d-4a4c-885c-a65a0c291263 -->
 
-1. **Averaging contributions per unit instead of per mix.** Worked example 1's $30.80$ weights M by its $5$ in the mix. A plain average of $4.06$ and $10.50$ answers a mix nobody sells.
-2. **Forgetting to round mixes up.** $1{,}168$ mixes contribute ₦35,974.40 — still ₦25.60 short of fixed cost. Whole mixes round **up** (worked example 1).
-3. **Using one product's C/S for the whole firm.** The average C/S must be mix-weighted (worked example 2's $61.6\%$). A single product's ratio quietly assumes the mix is all that product.
-4. **Computing MOS from mixes instead of sales.** MOS % is on *sales value* (worked example 3: $6{,}200/74{,}400$). Mix counts and naira gaps answer different questions.
-5. **Adding target profit to revenue instead of to fixed cost in the numerator.** Mixes $= \frac{\text{fixed} + \text{target}}{\text{contribution per mix}}$ (worked example 4). Target profit rides with fixed cost, never with price.
-6. **Assuming the mix survives a price change.** Changing one price changes both its contribution and (usually) the mix itself. Recompute the mix from the new ratio; do not just reprice the old bundle.
-
-## Limitations of CVP analysis
-<!-- bite: f58a5012-f45b-4b5a-a34c-eaf635d18f18 -->
-
-- It assumes fixed cost stays the same in total and variable cost per unit stays the same. In reality fixed costs come in steps, and unit variable cost falls with economies of scale and later rises.
-- It is valid only in the normal (relevant) range of output.
-- It assumes the price is constant, but a higher volume may need a lower price.
-- It assumes production equals sales, so changes in inventory are ignored.
-- It treats estimates of cost as certain.
-
-## Advantages of CVP analysis
-<!-- bite: 296f1e6a-b8ad-494f-9790-a6364feb4880 -->
-
-- Charts are easy for non-finance managers to understand.
-- It shows profit or loss at any level of activity within the valid range.
-- The break-even point and margin of safety give a feel for risk.
-
-That finishes part 7. Notice that the limits keep saying "in reality, price falls when you sell more" and "costs change with scale". Part 8 explains why: demand, production and markets.
+1. **Adding the contributions and forgetting the mix.** Multiply each one by its number in the basket first.
+2. **Finding a separate break-even for each product.** They share one fixed cost.
+3. **Averaging the C/S ratios.** (62.5 + 33.3 + 16.7) ÷ 3 is wrong, because the products don't sell equally. Use the totals.
+4. **Stopping at the mixes.** The question usually wants the units or the naira.
+5. **Rounding the units.** Round the **mixes** up, and then multiply.
 
 ## Check your understanding
 <!-- bite: b807c121-1713-4655-a224-e93f4cfe13ec -->
@@ -249,7 +345,7 @@ Try each one before you open the answer.
 ## Check your understanding: worked problems
 <!-- bite: 5970b36a-1380-4ccb-b965-f7d8fdddf7e8 -->
 
-Work each one out on paper first, then type your answer.
+Take a pen, a paper and a calculator for these.
 
 1. <!-- q: exact id="f7b1a7aa" answer="31" accept="₦31" -->
    Product A sells for ₦14 with variable cost ₦9. Product B sells for ₦19 with variable cost ₦12. They sell in the ratio $2$ A to $3$ B. What is the contribution per mix, in naira?
@@ -281,19 +377,24 @@ Work each one out on paper first, then type your answer.
 ## Before moving on
 <!-- bite: a58bd26e-f8aa-461f-95e1-2da01cc51ceb -->
 
-You can find the break-even point of a product mix in mixes, units and revenue, use the average C/S ratio, work the margin of safety and target profit for a mix, and give CVP's limits and advantages. **Next:** [[engineering-economics/29-demand-1|Demand 1]]: what demand is and the law of demand.
+You can find one break-even point for a whole shop. If you can explain why the seller offers you a cold drink, move on.
+
+**Next:** [[engineering-economics/29-demand-1|Demand 1]]. In all three lessons we said, "The price stays the same, and people will buy." But will they? What happens to your customers when you add ₦10 to the price?
 
 ## Related
 <!-- bite: 4713304d-06d1-4ad3-a094-492ae134e22c -->
 
-- Previous: [[engineering-economics/27-break-even-analysis-2|27 — Break-Even Analysis 2]] — single-product sorting and operating leverage these mixes extend.
-- [[engineering-economics/index|Engineering economics map]]
+- [[engineering-economics/26-break-even-analysis-1|Break-Even Analysis 1]]: one product, and the assumptions.
+- [[engineering-economics/27-break-even-analysis-2|Break-Even Analysis 2]]: sorting costs, and operating leverage.
+- [[engineering-economics/index|Engineering Economics]]: all the lessons in order.
 
 ## About this lesson
 <!-- bite: d5b4e267-9fa5-4f72-9575-5f912cd08cb6 -->
 
-**Level:** Beginner. **Covers:** break-even for a constant product mix, the average C/S method, margin of safety and target profit for a mix, multi-product charts, and CVP's limits and advantages, in five formula-first worked examples (lecture example 2 by mixes and by C/S ratio, example 4's margin of safety, example 5's target profit, and the X/Y/Z chart data), each pictured, with a pitfalls bite and a worked-problems quiz.
+Part 3 of 3 on break-even analysis.
 
-**Where it sits:** part 3 of 3 on break-even analysis, and the end of part 7.
+**Level:** Beginner.
 
-**Source:** the author's own GEG 501 note, section 10 (lecture 9), with a correction from section 15 of the note.
+**Covers:** the sales mix, break-even by mixes and by the average C/S ratio, the margin of safety, a target profit, the multi-product P/V chart, and the limits and advantages of CVP analysis, with five worked examples.
+
+**Source:** the author's own GEG 501 note, section 10, with a correction from section 15. In worked example 5, the note gives the totals and the three ratios. The sales of each product were worked out here to match them.

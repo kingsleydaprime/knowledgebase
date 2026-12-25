@@ -249,16 +249,17 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - Taught together with Adobe Acrobat: [[computer-graphics/39-adobe-graphics-packages|read the same lesson]]
 25. **[[engineering-economics/36-capital-budgeting-2|Feasibility studies]]**
    - [[engineering-economics/36-capital-budgeting-2#What project analysis is|What project analysis is]]
-   - [[engineering-economics/36-capital-budgeting-2#The five facets of project analysis|The five facets of project analysis]]
-   - [[engineering-economics/36-capital-budgeting-2#What each facet looks at|What each facet looks at]]
-   - [[engineering-economics/36-capital-budgeting-2#Worked example 1: five facets traced on a mini-hydro dam|Worked examples]] (2)
+   - [[engineering-economics/36-capital-budgeting-2#The five facets|The five facets]]
+   - [[engineering-economics/36-capital-budgeting-2#Worked example 1: five questions about a small dam|Worked example 1: five questions about a small dam]]
+   - [[engineering-economics/36-capital-budgeting-2#Shadow prices|Shadow prices]]
+   - [[engineering-economics/36-capital-budgeting-2#Worked example 2: two prices for the same workers|Worked example 2: two prices for the same workers]]
    - [[engineering-economics/36-capital-budgeting-2#The feasibility study|The feasibility study]]
-   - [[engineering-economics/36-capital-budgeting-2#Objective of capital budgeting|Objective of capital budgeting]]
-   - [[engineering-economics/36-capital-budgeting-2#Worked example 3: same total profit, different timing, different wealth|Worked example 3: same total profit, different timing, different wealth]]
+   - [[engineering-economics/36-capital-budgeting-2#What are we trying to achieve?|What are we trying to achieve?]]
+   - [[engineering-economics/36-capital-budgeting-2#Worked example 3: the same profit, not the same wealth|Worked example 3: the same profit, not the same wealth]]
    - [[engineering-economics/36-capital-budgeting-2#The profitability index (PI)|The profitability index (PI)]]
    - [[engineering-economics/36-capital-budgeting-2#Worked example 4: a cold room|Worked examples]] (3)
    - [[engineering-economics/36-capital-budgeting-2#Common weaknesses in capital budgeting|Common weaknesses in capital budgeting]]
-   - [[engineering-economics/36-capital-budgeting-2#Is efficient capital allocation the most important finance function?|Is efficient capital allocation the most important finance function?]]
+   - [[engineering-economics/36-capital-budgeting-2#Is capital allocation the most important finance function?|Is capital allocation the most important finance function?]]
 
 ## Whole papers and mock exams
 

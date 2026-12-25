@@ -4,169 +4,256 @@ id: d50c3aba-20f6-4fec-bc5a-b8dff264e570
 
 # Break-Even Analysis 1: Contribution and the Break-Even Point
 
-**Break-even analysis, part of cost-volume-profit (CVP) analysis, finds how much a firm must sell before it stops losing money.**
+**A business can be busy from morning till night and still lose money.**
 
 ## Before you start
 <!-- bite: e01b5720-09d9-4c26-a76c-5f053cc5e2c2 -->
 
-You should know fixed and variable cost and the cost equation from [[engineering-economics/02-cost-concepts-1|Cost Concepts 1]].
+You should know fixed cost and variable cost from [[engineering-economics/02-cost-concepts-1|Cost Concepts 1]].
 
-After this lesson you will be able to:
+By the end of this lesson you can:
 
-1. state the assumptions of CVP analysis;
-2. calculate contribution per unit, the C/S ratio, the break-even point in units and in sales value, and the sales needed for a target profit;
-3. calculate the margin of safety, and read a break-even chart.
+1. find the contribution of one unit and the C/S ratio;
+2. find the break-even point in units and in naira;
+3. find the sales you need for the profit you want;
+4. find the margin of safety;
+5. read a break-even chart, and list the assumptions behind it.
 
 ## What break-even analysis is
 <!-- bite: 2cd24baf-3374-4ae4-9014-d8c960499a65 -->
 
-How many bags must the water seller move before the rent stops mattering? Break-even analysis answers that with the fixed and variable costs from [[engineering-economics/02-cost-concepts-1|lesson 02]]. It also shows how risky a project is, which links to part 6.
+Iya Bola sells pure water. Every month she pays ₦40,000 for the shop and the machine, even if nobody buys one bag. That's her fixed cost. Each bag also costs her ₦30 for water, nylon and power. That's her variable cost. She sells a bag at ₦50.
 
-Think of a small pure water business. Every month you pay rent and the machine loan whether you sell one bag or a thousand: that's fixed cost. Every bag also costs you water, nylon and power: that's variable cost. Each bag you sell for more than its variable cost chips away at the fixed cost. Sell enough bags and the fixed cost is covered. That number of bags is your break-even point.
+So how many bags must she sell before she stops losing money?
+
+That number has a name: the **break-even point**. Below it, she loses. Above it, she gains. Exactly on it, she has worked all month for nothing, but at least she hasn't lost.
+
+> **Break-even analysis finds the level of sales at which total revenue equals total cost, so that there is neither profit nor loss.**
+
+**Total revenue** is all the money that comes in from sales. Its other name is **cost-volume-profit (CVP) analysis**, because it shows how the cost, the number of units and the profit move together.
+
+It helps you answer:
+
+1. How many must I sell to survive?
+2. How many must I sell to earn what I want?
+3. If sales fall, how far can they fall before I'm in trouble?
+4. Is a machine worth buying? Is an advert worth paying for?
 
 ## Think of it like this
 <!-- bite: d7c7cce3-461a-445b-9b06-957182d3b74b -->
 
-A popcorn seller pays a fixed pitch fee at the stadium every matchday, win or draw. Each bag also costs kernels, oil and the bag itself. The pitch fee is paid before the first bag sells; every bag after that chips its contribution out of the fee. Sell enough bags and the fee is covered — that count is break-even, and every bag beyond it is profit in a bag.
+Your fixed cost is a hole in the ground. Every sale throws a little sand into it. At first you can't see any profit, because the sand is still filling the hole. When the hole is full, that's break-even. After that, every bit of sand makes a hill, and the hill is your profit.
 
-**Where the analogy stops working.** Pitch fees come in steps (a bigger pitch costs more), prices get discounted late in a match, and unsold popcorn is wasted — all violations of the straight-line CVP assumptions below. The model is a ruler for the relevant range, not a law of stadiums.
+**Where the picture stops working.** A hole stays the same size. Your fixed cost can jump, for example when you need a second machine.
 
 ## Terms used in break-even analysis
 <!-- bite: c6bb423c-2160-4c6a-b605-375e4e3f45e8 -->
 
-1. **Cost-volume-profit (CVP) analysis**: This is also called break-even analysis. It studies how sales volume, price, cost structure and profit affect one another.
-2. **Contribution per unit**: This is also called unit CM. It is selling price minus variable cost per unit — what each unit contributes towards fixed cost and profit.
-3. **Contribution to sales ratio (C/S ratio)**: This is also called the P/V or profit-volume ratio, or CM ratio: $\text{C/S} = \frac{\text{contribution}}{\text{sales}}$, equal to $1$ minus the variable cost ratio.
-4. **Break-even point (BEP)**: This is the activity level where there is neither profit nor loss. In units, $\frac{\text{fixed costs}}{\text{contribution per unit}}$; in sales value, $\frac{\text{fixed costs}}{\text{C/S ratio}}$.
-5. **Margin of safety (MOS)**: This is how far budgeted sales stand above break-even sales, in money or as a percentage of budget.
-6. **P/V chart**: This is the profit-against-sales chart that starts at a loss equal to fixed cost and crosses zero at break-even.
+1. **Contribution per unit**: This is the selling price minus the variable cost of one unit. It's the sand that one sale throws into the hole.
+2. **C/S ratio**: This is also known as the **contribution margin ratio** or the **P/V ratio** (profit-volume ratio). It is the contribution divided by the selling price.
+3. **Break-even point (BEP)**: This is the sales level with no profit and no loss.
+4. **Target profit**: This is the profit you want to make.
+5. **Margin of safety (MOS)**: This is how far your sales can fall before you begin to lose.
+6. **Budgeted sales**: This is what you plan to sell.
 
-## What CVP analysis answers
-<!-- bite: 98bbd21a-9267-4d44-a0b3-a88703f9a077 -->
+## Contribution comes first
+<!-- bite: ee76dafb-9877-49d2-bbf6-3fcda6165481 -->
 
-CVP analysis looks at how sales volume, selling price, cost structure and profit affect one another. It helps answer:
+$$\text{Contribution per unit} = \text{selling price} - \text{variable cost per unit}$$
 
-- how many units to sell to break even;
-- how many to earn a target profit;
-- whether to invest in automation;
-- whether more advertising pays.
+$$\text{C/S ratio} = \frac{\text{contribution per unit}}{\text{selling price}}$$
 
-## Assumptions
-<!-- bite: 7cdecda1-3b7f-4631-9092-ad98d2776018 -->
+It's called a contribution because each sale **contributes** to paying the fixed cost. When the fixed cost is finished, it contributes to your profit.
 
-- Selling price is constant.
-- Costs are linear and can be split into variable and fixed parts.
-- In a multi-product firm, the sales mix is constant.
-- Inventories do not change (what is produced is sold).
+Notice that the fixed cost isn't in the formula at all. It waits for the next step.
 
-The 2025/2026 exam asked for five assumptions. A fifth that follows from the second: fixed costs stay the same in total, and variable cost per unit stays the same, over the range of output being studied.
-
-## Worked example 1: contribution and the C/S ratio
+## Worked example 1: what one bag gives
 <!-- bite: c9aed9d4-de87-4ec8-bcde-37fce031027b -->
 
-- **Profit = Sales − variable expenses − fixed expenses.**
-- **Contribution per unit (unit CM)** $=$ selling price $-$ variable cost per unit. It is what each unit contributes towards fixed cost and profit.
-- **Contribution to sales ratio (C/S ratio, also called the P/V or profit-volume ratio, or CM ratio)** $=$ contribution $\div$ sales $\times 100\%$. It equals $1 -$ the variable cost ratio.
+**The question.** Iya Bola sells a bag for ₦50, and it costs her ₦30. What is the contribution of a bag? What is the C/S ratio?
 
-**Formula.** $\text{Contribution} = P - V$ per unit; $\text{C/S} = \frac{\text{contribution}}{P}$.
+**The formulas.** $\text{Contribution} = \text{price} - \text{variable cost}$, then $\text{C/S ratio} = \dfrac{\text{contribution}}{\text{price}}$
 
-**Knowns:** in the pure water example, a bag sells for ₦50 and costs ₦30 to make. **Want:** contribution per bag $=?$ and C/S $=?$
+**What we know:** price = ₦50, variable cost = ₦30. **What we want:** the contribution and the C/S ratio = ?
 
-## Worked example 1 continued: twenty naira a bag
-<!-- bite: 8731dda0-7c20-4282-b05e-f84baa4e4033 -->
+$$\begin{aligned}
+\text{Contribution} &= \text{price} - \text{variable cost} &&\text{put the values in} \\
+\text{Contribution} &= 50 - 30 &&\text{subtract} \\
+\text{Contribution} &= \mathbf{20}
+\end{aligned}$$
 
-**Put in the values:** contribution $= 50 - 30 = \mathbf{₦20}$ a bag; C/S $= \frac{20}{50} = \mathbf{40\%}$: 40 kobo of every naira of sales is contribution.
+$$\begin{aligned}
+\text{C/S ratio} &= \frac{\text{contribution}}{\text{price}} &&\text{put the values in} \\
+\text{C/S ratio} &= \frac{20}{50} &&\text{divide} \\
+\text{C/S ratio} &= \mathbf{0.40}
+\end{aligned}$$
 
 ![One pure-water bag decomposed: price 50 naira is variable cost 30 naira plus contribution 20 naira, the amount each bag contributes towards the 40,000 naira monthly fixed cost](images/ee-26-contribution.svg)
 
-## Worked example 2: the break-even point, units and sales value
+Each bag gives **₦20**. The ratio **0.40**, or 40%, says the same thing in another way: from every naira a customer pays, 40 kobo is contribution.
+
+## The break-even point
+<!-- bite: d30468d8-adb3-481f-bf82-4f49ab2404f1 -->
+
+How many times must you throw ₦20 to fill a hole of ₦40,000? You divide.
+
+$$\text{BEP in units} = \frac{\text{fixed cost}}{\text{contribution per unit}}$$
+
+$$\text{BEP in naira} = \frac{\text{fixed cost}}{\text{C/S ratio}}$$
+
+Use the first when they ask for units, and the second when they ask for sales value.
+
+Where does the first one come from? At break-even, all the contributions together equal the fixed cost:
+
+$$\text{units} \times \text{contribution per unit} = \text{fixed cost}$$
+
+Divide both sides by the contribution per unit, and you have it.
+
+## Worked example 2: filling the hole
 <!-- bite: 0c17a430-7162-4cf9-8e01-f55835d15891 -->
 
-The **break-even point** is the activity level where there is neither profit nor loss. Sales equal total cost, or total contribution equals fixed cost.
+**The question.** The fixed cost is ₦40,000 a month, the contribution is ₦20 a bag and the C/S ratio is 0.40. Find the break-even point in bags and in naira.
 
-So you ask how many contributions it takes to cover the fixed cost. In units, divide by the contribution per unit. In naira of sales, divide by the C/S ratio:
+**The formulas.** $\text{BEP in units} = \dfrac{\text{fixed cost}}{\text{contribution}}$ and $\text{BEP in naira} = \dfrac{\text{fixed cost}}{\text{C/S ratio}}$
 
-$$\text{BEP (units)} = \frac{\text{Fixed costs}}{\text{Contribution per unit}} \qquad \text{BEP (sales value)} = \frac{\text{Fixed costs}}{\text{C/S ratio}}$$
+$$\begin{aligned}
+\text{BEP in units} &= \frac{\text{fixed cost}}{\text{contribution}} &&\text{put the values in} \\
+\text{BEP in units} &= \frac{40{,}000}{20} &&\text{divide} \\
+\text{BEP in units} &= \mathbf{2{,}000}
+\end{aligned}$$
 
-**Knowns:** pure water again — fixed cost ₦40,000 a month, contribution ₦20 a bag and C/S $40\%$ from worked example 1. **Want:** BEP in units $=?$ and in sales value $=?$
+$$\begin{aligned}
+\text{BEP in naira} &= \frac{\text{fixed cost}}{\text{C/S ratio}} &&\text{put the values in} \\
+\text{BEP in naira} &= \frac{40{,}000}{0.40} &&\text{divide} \\
+\text{BEP in naira} &= \mathbf{100{,}000}
+\end{aligned}$$
 
-## Worked example 2 continued: covering the fixed cost
-<!-- bite: 3f17aadb-4c2e-4afb-88c4-04a1fa620d4f -->
+**Check:** 2,000 bags at ₦50 each is 2,000 × 50 = ₦100,000. The two answers agree.
 
-**Put in the values:** BEP $= \frac{40{,}000}{20} = \mathbf{2{,}000}$ bags, or $\frac{40{,}000}{0.40} = \mathbf{₦100{,}000}$ of sales. Check: $2{,}000 \times ₦50 = ₦100{,}000$. ✓
+![Break-even chart for pure water. Money coming in rises from zero, total cost rises from 40,000 naira, and they meet at 2,000 bags and 100,000 naira. Selling 2,500 bags gives a profit of 10,000 naira](images/ees-26-chart.svg)
 
-![Break-even chart for the pure water business: revenue 50 naira a bag and total cost 40,000 naira fixed plus 30 naira a bag cross at 2,000 bags, and the target-profit point for 10,000 naira profit sits at 2,500 bags, with budgeted sales of 3,000 bags beyond it](images/ee-26-purewater-chart.svg)
+Look at the picture. The blue line is the money coming in, and it starts from zero. The orange line is the total cost, and it starts from ₦40,000. They meet at **2,000 bags**. Before that, the cost is on top. After it, the money coming in is on top.
 
-## Worked example 3: sales for a target profit
+## How to draw the chart
+<!-- bite: 65ad67fe-b777-419a-8730-0d2dd6a0929f -->
+
+In an exam, draw it in this order:
+
+1. Draw the two axes: units along the bottom, naira up the side.
+2. Draw the **fixed cost**: a flat line.
+3. Draw the **total cost**: start where the fixed cost touches the side, and go up.
+4. Draw the **total revenue**: start from zero, and go up more steeply.
+5. Mark where they cross. That's the break-even point.
+6. Mark the budgeted sales. The space between them is the margin of safety.
+
+![Break-even chart for the lecture 9 exercise: units from 0 to 12,000 on the horizontal axis and naira on the vertical axis, a flat fixed cost line at 340,000, a total cost line rising from 340,000 at 89 naira per unit, and a revenue line rising from zero at 129 naira per unit, crossing total cost at the break-even point of 8,500 units; budgeted sales of 10,000 units are marked, with the gap from 8,500 to 10,000 shaded as the margin of safety](images/ee-break-even-chart.svg)
+
+This one is for a factory that we'll meet in the next lesson. There is also a **P/V chart**, which shows only the profit. It starts below zero, at a loss equal to the fixed cost, and crosses zero at the break-even point.
+
+## Worked example 3: I want ₦10,000
 <!-- bite: 1c9a5254-b529-423f-8bab-2ddd41a9dd5c -->
 
-Break-even is the special case where the target profit is zero. For any target profit, the contributions must cover the fixed cost *and* the profit:
+**The question.** Iya Bola wants a profit of ₦10,000 a month. How many bags must she sell? Her fixed cost is ₦40,000 and the contribution is ₦20 a bag.
 
-$$\text{Units for target profit} = \frac{\text{Fixed costs} + \text{Target profit}}{\text{Contribution per unit}} \qquad \text{Sales value} = \frac{\text{Fixed costs} + \text{Target profit}}{\text{C/S ratio}}$$
+Now the hole is bigger. The sales must cover the fixed cost **and** the profit.
 
-**Knowns:** pure water again — fixed cost ₦40,000, contribution ₦20 a bag, target profit ₦10,000 a month (the green dot on the chart above). **Want:** units for target profit $=?$
+**The formula.** $\text{Units} = \dfrac{\text{fixed cost} + \text{target profit}}{\text{contribution per unit}}$
 
-**Put in the values:** $\frac{40{,}000 + 10{,}000}{20} = \mathbf{2{,}500}$ bags. Check: profit $= 2{,}500 \times 20 - 40{,}000 = ₦10{,}000$. ✓
+$$\begin{aligned}
+\text{Units} &= \frac{\text{fixed cost} + \text{target profit}}{\text{contribution}} &&\text{put the values in} \\
+\text{Units} &= \frac{40{,}000 + 10{,}000}{20} &&\text{add} \\
+\text{Units} &= \frac{50{,}000}{20} &&\text{divide} \\
+\text{Units} &= \mathbf{2{,}500}
+\end{aligned}$$
 
-## Worked example 4: margin of safety
+**2,500 bags.** Only 500 more than break-even, because after 2,000 every ₦20 belongs to her.
+
+If they ask for sales in naira, divide by the C/S ratio instead: 50,000 ÷ 0.40 = ₦125,000.
+
+## Worked example 4: how far can sales fall?
 <!-- bite: a9740af9-c562-442b-ab0b-22cc2a2c2592 -->
 
-The **margin of safety** is how far sales can fall before you make a loss. It's the gap between what you plan to sell and break-even, in naira or as a percentage of the budget:
+**The question.** Iya Bola plans to sell 3,000 bags. Her break-even point is 2,000 bags. Find the margin of safety in bags and as a percentage.
 
-$$\text{Margin of safety} = \text{Budgeted sales} - \text{Break-even sales} \qquad \text{MOS \%} = \frac{\text{Budgeted sales} - \text{Break-even sales}}{\text{Budgeted sales}} \times 100$$
+**The formulas.** $\text{MOS} = \text{budgeted sales} - \text{break-even sales}$, then $\text{MOS\%} = \dfrac{\text{MOS}}{\text{budgeted sales}} \times 100$
 
-## Worked example 4 continued: how far sales can fall
-<!-- bite: a890d294-0927-42be-9ace-b8cba1b5db96 -->
+$$\begin{aligned}
+\text{MOS} &= \text{budgeted sales} - \text{break-even sales} &&\text{put the values in} \\
+\text{MOS} &= 3{,}000 - 2{,}000 &&\text{subtract} \\
+\text{MOS} &= \mathbf{1{,}000}
+\end{aligned}$$
 
-**Knowns:** pure water budgets $3{,}000$ bags (sales $3{,}000 \times ₦50 = ₦150{,}000$); break-even is $2{,}000$ bags / ₦100,000 from worked example 2. **Want:** MOS in bags and $\%$ $=?$
-
-**Put in the values:** MOS $= 3{,}000 - 2{,}000 = \mathbf{1{,}000}$ bags; MOS $\% = \frac{1{,}000}{3{,}000} \times 100 = \mathbf{33.3\%}$. Sales can fall by a third before it loses money.
+$$\begin{aligned}
+\text{MOS as a percentage} &= \frac{\text{MOS}}{\text{budgeted sales}} \times 100 &&\text{put the values in} \\
+\text{MOS as a percentage} &= \frac{1{,}000}{3{,}000} \times 100 &&\text{divide, then multiply} \\
+\text{MOS as a percentage} &= \mathbf{33.3\%}
+\end{aligned}$$
 
 ![Margin of safety for the pure water business in sales value: budgeted sales of 150,000 naira against break-even sales of 100,000 naira, a margin of safety of 50,000 naira, one third of budget, so sales can fall by a third before losses start](images/ee-26-mos-bars.svg)
 
-Two methods give the same answers: the **equation method** (sales = variable cost + fixed cost + profit) and the **contribution method** (the formulas above).
+If another seller opens next door and takes one third of her customers, she only just survives. A small margin of safety means you should be worried **today**.
 
-## Worked example 5: break-even that is not a whole number
+Always divide by the **budgeted** sales, not by the break-even sales.
+
+## Worked example 5: when it isn't a whole number
 <!-- bite: 5ac2cf87-b3ac-4eb7-af49-18480f2292a0 -->
 
-**Formula.** $\text{BEP units} = \frac{\text{fixed costs}}{\text{contribution}}$ — then round **up** to whole units, because you cannot sell $0.04$ of a unit and $2{,}037$ units still loses money.
+**The question.** A product sells for ₦65 and its variable cost is ₦38. The fixed cost is ₦55,000. How many units must be sold to stop losing money?
 
-**Knowns:** price ₦65, variable cost ₦38 a unit (contribution ₦27), fixed costs ₦55,000. **Want:** exact BEP $=?$ and whole-unit BEP $=?$
+**The formulas.** $\text{Contribution} = \text{price} - \text{variable cost}$, then $\text{BEP} = \dfrac{\text{fixed cost}}{\text{contribution}}$
 
-## Worked example 5 continued: rounding up to whole units
-<!-- bite: 43a62304-4319-464b-b5b6-7c7a36a8a659 -->
+$$\begin{aligned}
+\text{Contribution} &= \text{price} - \text{variable cost} &&\text{put the values in} \\
+\text{Contribution} &= 65 - 38 &&\text{subtract} \\
+\text{Contribution} &= 27
+\end{aligned}$$
 
-**Put in the values:** exact BEP $= \frac{55{,}000}{27} = 2{,}037.04$ units. At $2{,}037$ units profit $= 2{,}037 \times 27 - 55{,}000 = -₦1$ (a $1$ naira loss). Whole-unit break-even is therefore $\mathbf{2{,}038}$ units, first profit $2{,}038 \times 27 - 55{,}000 = +₦26$.
+$$\begin{aligned}
+\text{BEP} &= \frac{\text{fixed cost}}{\text{contribution}} &&\text{put the values in} \\
+\text{BEP} &= \frac{55{,}000}{27} &&\text{divide} \\
+\text{BEP} &= 2{,}037.04
+\end{aligned}$$
 
-![Profit against units near break-even for price 65, variable cost 38 and fixed cost 55,000 naira: contribution is 27 naira a unit, profit crosses zero at 2,037.04 units, so the whole-unit break-even is 2,038 units, the first quantity that actually profits](images/ee-26-ceil-chart.svg)
+You can't sell 0.04 of a unit. So which one is it, 2,037 or 2,038?
 
-## Break-even chart (graphical method)
-<!-- bite: 65ad67fe-b777-419a-8730-0d2dd6a0929f -->
+1. With 2,037 units: 2,037 × 27 = ₦54,999. You're ₦1 short.
+2. With 2,038 units: 2,038 × 27 = ₦55,026. The fixed cost is covered.
 
-Plot sales value or units on the horizontal axis and money on the vertical axis. Draw the fixed cost line (flat), then add variable cost to get the total cost line, then draw the total revenue line from the origin. They cross at the break-even point.
+![With 2,037 units the contribution is 54,999 naira, 1 naira too small. With 2,038 units it is 55,026 naira, enough](images/ees-26-round-up.svg)
 
-![Break-even chart for a factory exercise: units from 0 to 12,000 on the horizontal axis and naira on the vertical axis, a flat fixed cost line at 340,000, a total cost line rising from 340,000 at 89 naira per unit, and a revenue line rising from zero at 129 naira per unit, crossing total cost at the break-even point of 8,500 units; budgeted sales of 10,000 units are marked, with the gap from 8,500 to 10,000 shaded as the margin of safety](images/ee-break-even-chart.svg)
+So the answer is **2,038 units**. For break-even, always round **up**, even when the decimal is small.
 
-The gap between revenue and total cost is profit (or loss), and the gap from the break-even point to the budgeted sales level is the margin of safety. [[engineering-economics/27-break-even-analysis-2|Lesson 27]] works through this exercise in full.
+## The assumptions
+<!-- bite: 7cdecda1-3b7f-4631-9092-ad98d2776018 -->
 
-The **P/V chart** plots profit against sales instead, starting at a loss equal to the fixed cost, and crosses zero at break-even.
+The exam asks for these, so know at least five:
+
+1. **The selling price stays the same,** however many you sell.
+2. **The variable cost of each unit stays the same.**
+3. **The total fixed cost stays the same.**
+4. **Every cost can be split** into fixed and variable.
+5. **Everything you make is sold.** Nothing stays in the store.
+6. **If you sell many products, the mix doesn't change.** [[engineering-economics/28-break-even-analysis-3|Break-Even Analysis 3]] is about this one.
+
+These are what make both lines straight.
 
 ## Common pitfalls
 <!-- bite: ba3ff89a-2851-42ab-8088-0702c7ea2cf4 -->
 
-1. **Subtracting fixed cost in contribution.** Contribution is price minus *variable* cost only (worked example 1). Fixed cost is what total contribution must cover, never a per-unit deduction here.
-2. **Dividing fixed cost by price instead of contribution.** BEP units $=$ fixed $\div$ contribution per unit (worked example 2). Price alone would understate the bags needed.
-3. **Mixing units and sales value.** BEP in units uses contribution per unit; BEP in naira uses the C/S ratio. Crossing them (fixed $\div$ C/S per unit) corrupts both.
-4. **Quoting fractional break-even units as the answer.** $2{,}037.04$ units loses ₦1; the whole-unit answer rounds **up** (worked example 5).
-5. **Computing MOS from profit instead of sales.** MOS $=$ budgeted $-$ break-even *sales* (worked example 4), in units or naira consistently — never from profit figures.
-6. **Trusting BEP outside the relevant range.** Step fixed costs, bulk discounts and price cuts for volume all break the straight lines. CVP answers hold only where costs truly stay linear.
+1. **Taking the fixed cost out of the contribution.** Only the variable cost comes out.
+2. **Dividing the fixed cost by the price.** Divide by the **contribution**. The full ₦50 isn't yours: ₦30 of it is for the bag.
+3. **Rounding down.** One unit too few is still a loss.
+4. **Mixing units and naira.** Units need the contribution, and naira needs the C/S ratio.
+5. **Taking the target profit away from the fixed cost.** Add it.
+6. **Writing the C/S ratio as 40 inside the formula.** Use 0.40.
 
-## Limits: straight lines, relevant range
+## Limits: real lines bend
 <!-- bite: 99f7b284-df7a-4cfc-aea3-870c64e37f39 -->
 
-- **Linearity is assumed, rarely granted.** Fixed costs step up with capacity, unit variable cost falls with bulk buying and rises with overtime. The break-even chart is honest only inside the range where those stay put.
-- **Constant price and mix are modelling choices.** Discounting to sell more, or a shifting product mix ([[engineering-economics/28-break-even-analysis-3|lesson 28]]), bends both lines and moves the crossing.
-- **Production is assumed sold.** With inventory build-up, profit from the equation method and cash from sales part company — CVP sees neither warehouse.
+1. **Discounts.** To sell more, you often have to reduce the price.
+2. **Fixed costs jump.** When the machine is full, you need another one, and a new hole opens.
+3. **It ignores time.** ₦1 this month and ₦1 next year are the same here, and you know that's not true.
+4. **It tells you how many you must sell, not whether anybody will buy.**
 
 ## Check your understanding
 <!-- bite: f938176e-7f15-47cc-ac26-c07d7f929e3c -->
@@ -234,7 +321,7 @@ Try each one before you open the answer.
 ## Check your understanding: worked problems
 <!-- bite: 7defad64-a939-43c9-af80-6684f0f5fca4 -->
 
-Work each one out on paper first, then type your answer.
+Take a pen, a paper and a calculator for these.
 
 1. <!-- q: exact id="6602c6ae" answer="45" accept="₦45" -->
    A product sells for ₦120 with a variable cost of ₦75 per unit. What is its contribution per unit, in naira?
@@ -275,19 +362,24 @@ Work each one out on paper first, then type your answer.
 ## Before moving on
 <!-- bite: 29b916a8-001a-4b1f-8a05-d3bdcce8a5a3 -->
 
-You can state the CVP assumptions, and calculate contribution, the C/S ratio, the break-even point, target-profit sales and the margin of safety. **Next:** [[engineering-economics/27-break-even-analysis-2|Break-Even Analysis 2]]: worked examples and operating leverage.
+You can find the contribution, the break-even point, the sales for a target profit and the margin of safety. If you can explain the hole and the sand to somebody who sells things, move on.
+
+**Next:** [[engineering-economics/27-break-even-analysis-2|Break-Even Analysis 2]]. Iya Bola's costs came already sorted. In the exam, they give you a long list of costs, all mixed together. How do you sort them?
 
 ## Related
 <!-- bite: 6f9cd94d-c9bb-4c34-908a-810c5d5fbff5 -->
 
-- Previous: [[engineering-economics/25-sensitivity-analysis|25 — Sensitivity Analysis]] — switching values, break-even's present-worth cousin.
-- [[engineering-economics/index|Engineering economics map]]
+- [[engineering-economics/02-cost-concepts-1|Cost Concepts 1]]: fixed and variable cost.
+- [[engineering-economics/25-sensitivity-analysis|Sensitivity Analysis]]: asking "how wrong can I be?" for a whole project.
+- [[engineering-economics/index|Engineering Economics]]: all the lessons in order.
 
 ## About this lesson
 <!-- bite: 1fdcf28a-02a0-4ea4-aa38-232cb1b94444 -->
 
-**Level:** Beginner. **Covers:** what CVP answers, its assumptions, contribution, the C/S ratio, break-even, target profit, margin of safety, equation/contribution methods and the break-even/P-V charts, in five formula-first worked examples (per-bag contribution decomposed, BEP in units and sales value charted, target-profit units, margin of safety, and a fractional break-even rounded up to whole units), with the lecture chart retained, pitfalls and limits bites, and a worked-problems quiz.
+Part 1 of 3 on break-even analysis.
 
-**Where it sits:** part 1 of 3 on break-even analysis.
+**Level:** Beginner.
 
-**Source:** the author's own GEG 501 note, section 10 (lecture 9). The pure water example was added for this lesson. The chart comes from `scripts/diagrams/engineering_economics.py`.
+**Covers:** contribution, the C/S ratio, the break-even point in units and in naira, target profit, the margin of safety, the break-even chart and the assumptions, with five worked examples.
+
+**Source:** the author's own GEG 501 note, section 10. The pure water business is a made-up example.

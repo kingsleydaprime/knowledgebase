@@ -4,177 +4,238 @@ id: 9e6ef1b4-1787-470b-a7db-e129aa6f8266
 
 # Supply and Market Equilibrium
 
-**Supply is the quantity producers are willing and able to sell at a given price, and equilibrium is where it equals the quantity demanded.**
+**Nobody in the market is in charge of the price of tomatoes, and still it finds its place every morning.**
 
 ## Before you start
 <!-- bite: 79e4f8ea-5503-42b4-9865-dd65786247ac -->
 
-You should know demand and the movement-versus-shift idea from [[engineering-economics/29-demand-1|Demand 1]], and why marginal cost rises in stage 2 from [[engineering-economics/32-production-2|Production 2]].
+You should know the demand curve, and a movement against a shift, from [[engineering-economics/29-demand-1|Demand 1]]. You also need to solve a small equation, such as 100 − 2P = 20 + 3P.
 
-After this lesson you will be able to:
+By the end of this lesson you can:
 
-1. state the law of supply and the determinants of supply, and tell a movement along the supply curve from a shift;
-2. find the equilibrium price and quantity from demand and supply equations, and explain surpluses and shortages;
-3. predict what happens to price and quantity when the curves shift, and explain consumer and producer surplus.
+1. state the law of supply and say what shifts supply;
+2. find the equilibrium price and quantity;
+3. find a surplus or a shortage;
+4. say what happens to the price when a curve shifts;
+5. find the consumer surplus and the producer surplus.
 
 ## What supply is
 <!-- bite: 1a991be4-dc9e-413d-8caa-9311cf6f3de3 -->
 
-Why does the price of tomatoes settle where buyers and farmers both stop pushing?
+In the last lessons, we stood with the buyers. Now cross to the other side of the table.
 
-**Supply**, like demand, always refers to a price and a period of time. It mirrors demand: demand is the buyer's side of the market, supply is the seller's.
+A tomato farmer hears that the price in the market is very low. She says, "For that money? Let me leave them on the farm." When the price is high, she wakes up at 4 a.m. and even brings the ones from her neighbour's farm.
+
+So for sellers, a higher price means **more**.
+
+> **Supply is the quantity of a good that producers are willing and able to sell at a given price in a given period of time.**
+
+And when the quantity that buyers want is the same as the quantity that sellers bring, the market is quiet. That's **equilibrium**, and we'll get to it soon.
 
 ## Think of it like this
 <!-- bite: 11b82041-65c7-44bd-b484-4a3b2b53c721 -->
 
-A pure-water seller at the motor park loads more bags on a hot day when the price per bag is high, and fewer when it is low — not from stubbornness, but because each extra bag costs effort and the higher price finally pays for it. That is the seller's side of the market: quantity supplied rises with price. Demand ([[engineering-economics/29-demand-1|lesson 29]]) is the buyer's mirror image. Equilibrium is the price where the seller's loaded bags exactly meet the buyers' wanted bags, neither piling up unsold nor running out.
+Two children are on a seesaw. If one side is heavier, the seesaw moves. It stops only when the two are equal.
 
-**Where the analogy stops working.** One seller's loading decision is a movement *along* a supply curve; a new borehole raising every seller's supply shifts the whole curve. Keeping those two events apart is the exam trap this lesson keeps springing and disarming.
+The buyers are on one side and the sellers on the other. The price moves until they're equal.
+
+**Where the picture stops working.** A seesaw gets there in a second. A market can take months, for example when farmers must wait for the next harvest.
 
 ## Terms used in supply and equilibrium
 <!-- bite: d7202014-3901-43c9-a46d-21627742a30c -->
 
-1. **Supply**: This is the quantity producers are willing and able to sell at a given price per unit of time — the seller's counterpart to demand.
-2. **Law of supply**: This states that, other things equal, higher price brings higher quantity supplied and lower price brings lower, because rising price covers rising marginal cost ([[engineering-economics/32-production-2|lesson 32]], stage 2).
-3. **Quantity supplied vs supply**: This is the movement-along versus shift distinction for sellers: own price changes quantity supplied (movement); input costs, technology, seller numbers and taxes shift supply itself.
-4. **Equilibrium price and quantity**: This is where $Q_d = Q_s$; at that price neither surplus nor shortage pushes it away.
-## Terms used in supply continued: equilibrium gaps
-<!-- bite: b19eabad-7620-474f-849c-ad0101c24f7d -->
-
-5. **Surplus**: This is quantity supplied exceeding quantity demanded at a price above equilibrium, pushing price down.
-6. **Shortage**: This is quantity demanded exceeding quantity supplied below equilibrium, pushing price up.
-7. **Consumer surplus**: This is willingness to pay minus price paid — the area below demand and above price.
-8. **Producer surplus**: This is price received minus the lowest price sellers would accept — the area above supply and below price.
+1. **Supply curve**: This is the line that shows the quantity sellers offer at each price. It goes **up** from left to right.
+2. **Equilibrium price**: This is also known as the **market price**. It is the price where the quantity demanded equals the quantity supplied.
+3. **Surplus**: This is also known as **excess supply**. It is when sellers bring more than buyers want.
+4. **Shortage**: This is also known as **excess demand**. It is when buyers want more than sellers bring.
+5. **Consumer surplus**: This is what a buyer was ready to pay minus what they really paid.
+6. **Producer surplus**: This is what a seller received minus the lowest price they would have accepted.
+7. **$Q_d$ and $Q_s$**: These are the quantity demanded and the quantity supplied.
 
 ## The law of supply
 <!-- bite: 9dc40bcd-3cb4-4af4-ba10-6ed5f82d4cc7 -->
 
-**Law of supply:** other things equal, when the price rises, the quantity supplied rises, and when the price falls, the quantity supplied falls. The supply curve slopes **upward**.
+> **The law of supply states that, other things being equal, when the price of a good rises, the quantity supplied rises, and when the price falls, the quantity supplied falls.**
 
-Why? Higher prices make production more profitable and let producers cover higher marginal cost. That links back to stage 2 of the law of variable proportions: each extra unit costs more to make, so producers only make it if the price is higher.
+Why? Remember the cooks and the stove in [[engineering-economics/32-production-2|lesson 32]]. In stage 2, each extra unit costs more to make than the one before. So a seller makes the extra unit only if the price can pay for it.
 
 ## What shifts supply
 <!-- bite: 8984ee98-88bf-442f-8ac9-6521228c2b4a -->
 
-**Determinants of supply** (a change in any of these shifts the whole curve): cost of inputs, technology, number of sellers, prices of related goods, taxes and subsidies, government rules, and expectations.
+It's the same trap as in demand:
 
-**Movement vs shift:** a change in the good's **own price** moves you along the curve (a change in quantity supplied). A change in any other factor **shifts** the curve (a change in supply). It's the same rule as for demand.
+1. If the **good's own price** changes, you **move along** the supply curve.
+2. If something else changes, the **whole curve shifts**. To the right is more supply, and to the left is less.
 
-- Better technology or cheaper inputs: supply rises, the curve moves right.
-- Higher cost of production: supply falls, the curve moves left.
+These shift supply:
 
-**Price elasticity of supply** = % change in quantity supplied ÷ % change in price. It is positive. It is higher when producers can raise output easily (spare capacity, storable goods, a long time to adjust).
+1. **The cost of inputs.** Cement gets expensive, so block makers make fewer blocks: left.
+2. **Technology.** A better machine: right.
+3. **The number of sellers.** New sellers come: right.
+4. **Taxes and subsidies.** A tax moves it left. A **subsidy**, which is money from the government to the producer, moves it right.
+5. **The prices of other goods.** If maize pays better, farmers leave cassava.
+6. **Weather, and what sellers expect.** A good rain moves it right.
 
-## Equilibrium price
+The **price elasticity of supply** is the percentage change in quantity supplied divided by the percentage change in price. It's positive. It's high if the seller has goods in the store, or time to make more. Fresh tomatoes this afternoon? Very low.
+
+## Equilibrium
 <!-- bite: e70f3d2c-2dd3-4b74-8cf5-ed4d8bb86115 -->
 
-The market is in **equilibrium** where quantity demanded equals quantity supplied. The price at that point is the **equilibrium price** and the quantity is the **equilibrium quantity**.
+> **Market equilibrium is the point at which the quantity demanded equals the quantity supplied, so that there is no pressure for the price to change.**
 
-- If the price is **above** equilibrium, supply exceeds demand (a **surplus**), so sellers cut prices.
-- If the price is **below** equilibrium, demand exceeds supply (a **shortage**), so prices rise.
+What happens at other prices?
 
-Either way the price is pushed back towards equilibrium. That's why it's called equilibrium: once there, nothing pushes it away.
+1. **The price is too high.** Sellers bring a lot and buyers take little. There's a surplus. The tomatoes begin to get soft, so sellers reduce the price.
+2. **The price is too low.** Buyers want a lot and sellers bring little. There's a shortage. Buyers fight for the last basket, and the price goes up.
 
-## Worked example 1: finding the equilibrium
+Both push the price back to the middle.
+
+## Worked example 1: where do they meet?
 <!-- bite: 4d2de16b-836c-45d2-a4d7-c97bc7ba163a -->
 
-**Formula.** Set $Q_d = Q_s$ and solve for $P$, then substitute back for $Q$.
+**The question.** In a market, demand is $Q_d = 100 - 2P$ and supply is $Q_s = 20 + 3P$. Find the equilibrium price and quantity.
 
-**Knowns:** demand $Q_d = 100 - 2P$ and supply $Q_s = 20 + 3P$. **Want:** equilibrium $P = ?$ and $Q = ?$
+**The formula.** At equilibrium, $Q_d = Q_s$
 
-1. Set Qd = Qs: 100 − 2P = 20 + 3P.
-2. So 80 = 5P and P = **16**.
-3. Then Q = 100 − 2(16) = **68** (check: 20 + 3 × 16 = 68).
+Put the two equal, then collect the $P$ on one side and the numbers on the other:
 
-At a price of 20 instead: Qd = 100 − 40 = 60 and Qs = 20 + 60 = 80, a surplus of 20. Sellers can't sell 20 units, so they cut the price back towards 16. (The surplus working was added for this lesson.)
+$$\begin{aligned} 100 - 2P &= 20 + 3P \\ 100 - 20 &= 3P + 2P \\ 80 &= 5P \\ P &= \mathbf{16} \end{aligned}$$
 
-## Seeing the equilibrium
-<!-- bite: 847cae46-a890-4941-9b70-3fb484750edf -->
+Now put 16 in the demand equation:
+
+$$\begin{aligned}
+Q &= 100 - 2P &&\text{put the value in} \\
+Q &= 100 - 2 \times 16 &&\text{multiply} \\
+Q &= 100 - 32 &&\text{subtract} \\
+Q &= \mathbf{68}
+\end{aligned}$$
+
+**Check with supply:** 20 + 3 × 16 = 68. They agree.
 
 ![Demand and supply curves for Qd equals 100 minus 2P and Qs equals 20 plus 3P, with quantity on the horizontal axis and price on the vertical axis: the downward demand line and upward supply line cross at the equilibrium of quantity 68 and price 16; a dashed line at price 20 shows quantity demanded 60 and quantity supplied 80, a surplus of 20](images/ee-supply-demand.svg)
 
-## Worked example 2: fresh curves, surplus and shortage
+The price is **16** and the quantity is **68**. Always do the check. It takes five seconds, and it catches almost every mistake.
+
+## Worked example 2: the price is wrong
 <!-- bite: 5d39b46f-17f7-45c1-a5bb-87bfb612fe19 -->
 
-**Formula.** Same setting-equal step on fresh curves, then evaluate both sides at off-equilibrium prices.
+**The question.** Demand is $Q_d = 90 - 3P$ and supply is $Q_s = 15 + 2P$. The equilibrium price is 15. What happens if the price is held at (a) 20 and (b) 10?
 
-**Knowns:** $Q_d = 90 - 3P$, $Q_s = 15 + 2P$. **Want:** equilibrium $(P,Q) = ?$; surplus at $P = 20$ $=?$; shortage at $P = 10$ $=?$
+**The formulas.** $\text{Surplus} = Q_s - Q_d$ and $\text{Shortage} = Q_d - Q_s$
 
-**Put in the values:** $90 - 3P = 15 + 2P \Rightarrow 75 = 5P \Rightarrow P = \mathbf{15}$, $Q = 90 - 45 = \mathbf{45}$ (check supply: $15 + 30 = 45$ ✓). At $P = 20$: $Q_d = 30$, $Q_s = 55$, a **surplus of 25** pushing price down. At $P = 10$: $Q_d = 60$, $Q_s = 35$, a **shortage of 25** pushing price up.
+**(a) At a price of 20,** the quantity demanded is 90 − 3 × 20 = 30, and the quantity supplied is 15 + 2 × 20 = 55.
 
-![Fresh equilibrium for demand Qd equals 90 minus 3P and supply Qs equals 15 plus 2P: the curves cross at price 15 and quantity 45, while at price 20 quantity supplied 55 exceeds quantity demanded 30, a surplus of 25 marked with a dashed line](images/ee-33-fresh-chart.svg)
+$$\begin{aligned}
+\text{Surplus} &= Q_s - Q_d &&\text{put the values in} \\
+\text{Surplus} &= 55 - 30 &&\text{subtract} \\
+\text{Surplus} &= \mathbf{25}
+\end{aligned}$$
 
-## When the curves shift
+**(b) At a price of 10,** the quantity demanded is 90 − 3 × 10 = 60, and the quantity supplied is 15 + 2 × 10 = 35.
+
+$$\begin{aligned}
+\text{Shortage} &= Q_d - Q_s &&\text{put the values in} \\
+\text{Shortage} &= 60 - 35 &&\text{subtract} \\
+\text{Shortage} &= \mathbf{25}
+\end{aligned}$$
+
+![Demand and supply cross at a price of 15 and a quantity of 45. At a price of 20 there is a surplus of 25, and at a price of 10 there is a shortage of 25](images/ees-33-gaps.svg)
+
+Above 15, there's a **surplus of 25**, and the price will fall. Below 15, there's a **shortage of 25**, and the price will rise.
+
+## When a curve shifts
 <!-- bite: fa798f2d-6432-425f-9595-54668836a4f9 -->
 
-| Change | Price | Quantity |
+| What happens | Price | Quantity |
 | --- | --- | --- |
-| Demand rises (right) | Rises | Rises |
-| Demand falls (left) | Falls | Falls |
-| Supply rises (right): lower input cost, better technology | Falls | Rises |
-| Supply falls (left): higher cost of production | Rises | Falls |
-| Supply rises more than demand rises | Falls | Rises |
+| Demand rises (right) | rises | rises |
+| Demand falls (left) | falls | falls |
+| Supply rises (right) | falls | rises |
+| Supply falls (left) | rises | falls |
 
-If price and quantity both rise together, the most likely cause is an increase in demand. If both curves move at once, one of price or quantity is certain and the other depends on which shift is bigger. A tax on a good is meant to discourage its use.
+Don't learn the table by heart. Draw a cross, move one line, and look at the new crossing point. It takes ten seconds in an exam.
 
-This links to inflation in [[engineering-economics/09-inflation-1|lesson 09]]: a demand-pull rise in prices is demand growing faster than supply.
+There's a pattern. When **demand** moves, the price and the quantity go the **same way**. When **supply** moves, they go **opposite ways**. So if you hear that both the price and the quantity of laptops rose, think of demand first.
 
-## Worked example 3: predicting shifts on the lesson market
+If both curves move together, one of the two answers depends on which moved more.
+
+## Worked example 3: salaries rise, then inputs get cheaper
 <!-- bite: 5c0def54-83dc-4a37-bcfd-23fba8bc0154 -->
 
-**Formula.** Shift one curve, re-solve $Q_d = Q_s$, read price and quantity against the old equilibrium $(16, 68)$ from worked example 1.
+**The question.** We start with the market of worked example 1: $Q_d = 100 - 2P$, $Q_s = 20 + 3P$, a price of 16 and a quantity of 68. Find the new equilibrium if (a) salaries rise and demand becomes $Q_d = 120 - 2P$, or (b) inputs get cheaper and supply becomes $Q_s = 40 + 3P$.
 
-**Knowns:** base market $Q_d = 100 - 2P$, $Q_s = 20 + 3P$. Case A: income rises, demand becomes $Q_d' = 120 - 2P$. Case B: cheaper inputs, supply becomes $Q_s' = 40 + 3P$. **Want:** each new equilibrium $=?$
+**The formula.** At equilibrium, $Q_d = Q_s$
 
-## Worked example 3 continued: re-solving each shift
-<!-- bite: bc3984c7-44fe-49f2-af0b-e6c9368e8ef9 -->
+**(a) Salaries rise:**
 
-**Put in the values:** Case A: $120 - 2P = 20 + 3P \Rightarrow P = \mathbf{20}$, $Q = \mathbf{80}$ — price **and** quantity rise, the demand-rise row of the table above. Case B: $100 - 2P = 40 + 3P \Rightarrow 60 = 5P \Rightarrow P = \mathbf{12}$, $Q = 100 - 24 = \mathbf{76}$ — price **falls**, quantity rises, the supply-rise row. Same table, both rows earned by algebra rather than memorised.
+$$\begin{aligned} 120 - 2P &= 20 + 3P \\ 100 &= 5P \\ P &= \mathbf{20} \end{aligned}$$
 
-![Demand shifting right from Qd equals 100 minus 2P to 120 minus 2P against supply Qs equals 20 plus 3P: equilibrium rises from price 16 quantity 68 to price 20 quantity 80, both higher, as the shift table predicts for a demand increase](images/ee-33-shift-chart.svg)
+The quantity is 120 − 2 × 20 = **80**. The price and the quantity both **rose**.
 
-## Consumer and producer surplus
+**(b) Inputs get cheaper:**
+
+$$\begin{aligned} 100 - 2P &= 40 + 3P \\ 60 &= 5P \\ P &= \mathbf{12} \end{aligned}$$
+
+The quantity is 100 − 2 × 12 = **76**. The price **fell** and the quantity **rose**.
+
+![When salaries rise the demand line moves right, and the crossing point moves from a price of 16 and a quantity of 68 to a price of 20 and a quantity of 80](images/ees-33-shift.svg)
+
+Both agree with the table.
+
+## Consumer surplus and producer surplus
 <!-- bite: fff2a362-8c41-465a-b0cb-74411f985dd3 -->
 
-- **Consumer surplus:** the gap between what buyers would be willing to pay and what they actually pay. It is the area below the demand curve and above the price.
-- **Producer surplus:** the gap between the price sellers receive and the lowest price they would accept. It is the area above the supply curve and below the price.
+You were ready to pay ₦5,000 for a pair of shoes. The seller said ₦3,500, and you kept a straight face and paid quickly. You feel that you gained ₦1,500. That's your consumer surplus.
 
-## Worked example 4: surplus traced to naira
+But the seller would have accepted ₦2,800! So she also gained, and she's smiling too.
+
+> **Consumer surplus is the difference between what buyers are willing to pay and what they actually pay.**
+
+> **Producer surplus is the difference between what sellers receive and the lowest amount they would accept.**
+
+On the graph, the consumer surplus is the area **below the demand curve and above the price**. The producer surplus is the area **above the supply curve and below the price**.
+
+## Worked example 4: who gained from the shoes?
 <!-- bite: cf90e3f7-a857-4727-8945-d9a412696f9f -->
 
-**Formula.** Consumer surplus $=$ willingness to pay $-$ price paid; producer surplus $=$ price received $-$ lowest acceptable.
+**The question.** A buyer is ready to pay ₦5,000 for shoes. The seller would accept ₦2,800. They agree on ₦3,500. Find each one's surplus, and the total gain.
 
-**Knowns:** a buyer would happily pay ₦1,500 for a plate of rice costing ₦1,000; separately, a buyer willing to pay ₦5,000 pays ₦3,500 for shoes a seller would let go for ₦2,800. **Want:** each surplus $=?$
+**The formulas.** $\text{Consumer surplus} = \text{ready to pay} - \text{price}$ and $\text{Producer surplus} = \text{price} - \text{lowest accepted}$
 
-**Put in the values:** rice consumer surplus $= 1{,}500 - 1{,}000 = \mathbf{₦500}$. Shoes: consumer surplus $= 5{,}000 - 3{,}500 = \mathbf{₦1{,}500}$ and producer surplus $= 3{,}500 - 2{,}800 = \mathbf{₦700}$ — both sides gain from the same trade at the same price, which is why markets persist.
+$$\begin{aligned}
+\text{Consumer surplus} &= \text{ready to pay} - \text{price} &&\text{put the values in} \\
+\text{Consumer surplus} &= 5{,}000 - 3{,}500 &&\text{subtract} \\
+\text{Consumer surplus} &= \mathbf{1{,}500}
+\end{aligned}$$
 
-## Seeing worked example 4
-<!-- bite: 74bb345a-878b-4723-aea0-36a3d242a67f -->
+$$\begin{aligned}
+\text{Producer surplus} &= \text{price} - \text{lowest accepted} &&\text{put the values in} \\
+\text{Producer surplus} &= 3{,}500 - 2{,}800 &&\text{subtract} \\
+\text{Producer surplus} &= \mathbf{700}
+\end{aligned}$$
 
-![Consumer and producer surplus at a price of 3,500 naira: the buyer willing to pay 5,000 naira keeps 1,500 naira of consumer surplus, and the seller who would accept 2,800 naira keeps 700 naira of producer surplus](images/ee-33-surplus-bars.svg)
+![A price line. The seller accepts from 2,800 naira, the price is 3,500 and the buyer would pay up to 5,000. The seller gains 700 and the buyer gains 1,500](images/ees-33-shoes.svg)
 
-If demand increases (the curve shifts right), the equilibrium price and quantity both rise, so both consumer surplus and producer surplus can rise.
-
-Prices and quantities in markets set the revenues and costs of projects. The last lesson of part 8 looks at the market for money itself: banking.
+The total gain is 1,500 + 700 = **₦2,200**. Bargaining only decides who takes the bigger part. That's why both people can leave the market happy.
 
 ## Common pitfalls
 <!-- bite: 1de7df49-c565-4c44-a85d-272b21f8bb45 -->
 
-1. **Solving equilibrium from one equation alone.** $Q_d = 60$ at some price is not equilibrium until $Q_s$ matches it there (worked examples 1–2 check both sides every time).
-2. **Calling a surplus a shortage (or vice versa).** Above equilibrium supply wins $\Rightarrow$ surplus $\Rightarrow$ price falls. Below it demand wins $\Rightarrow$ shortage $\Rightarrow$ price rises. The price pressure always points *toward* equilibrium.
-3. **Shifting for an own-price change.** Price up along supply is a movement (the determinants bite), not a supply shift. Only non-price causes shift either curve.
-## Common pitfalls continued: curves misread
-<!-- bite: 0b6fc034-8e9a-4eba-8fdf-6d1cdf5202fd -->
+1. **Stopping at the price.** The question usually wants the quantity too.
+2. **A sign mistake when you collect the $P$.** −2P crosses the equals sign and becomes +2P.
+3. **Mixing up surplus and shortage.** The price is too **high**: surplus. Too **low**: shortage.
+4. **Drawing the supply curve downwards.** Supply goes **up**.
+5. **Shifting supply because the price rose.** That's a movement along the curve.
+6. **Mixing up "surplus" and "consumer surplus".** One is a pile of goods nobody bought. The other is a buyer's gain.
 
-4. **Predicting quantity from a shift table without checking both curves.** When both shift, one of price/quantity is certain and the other depends on relative sizes — the table above says so, and worked example 3 earns its rows by algebra instead.
-5. **Measuring surplus from the price alone.** Consumer surplus needs willingness to pay; producer surplus needs the accept floor (worked example 4). Price by itself is neither.
-6. **Forgetting supply slopes up for a reason.** Rising price covers rising marginal cost in stage 2 ([[engineering-economics/32-production-2|lesson 32]]). A downward supply curve in your sketch answers a different (rare) market, not this lesson's.
-
-## Limits: equilibrium is a point, markets are processes
+## Limits: real markets are noisier
 <!-- bite: c66d7617-f526-49e1-923a-35c1fa607ce5 -->
 
-- **Linear curves are local approximations.** Worked examples' straight lines solve cleanly; real demand/supply bend, kink at capacity, and jump at thresholds. Treat solved prices as centres of ranges, not oracles.
-- **Adjustment takes time and can overshoot.** Surpluses clear by price cuts only if sellers can cut; perishables, contracts and sticky prices delay or distort the return to equilibrium.
+1. **Straight lines are a simplification.** Real curves bend.
+2. **It takes time.** You can't grow tomatoes this afternoon.
+3. **Sometimes the government holds the price,** as with a lowest legal wage. Then the surplus or the shortage stays.
+4. **It assumes many buyers and many sellers.** If there's only one seller, that seller chooses the price.
+5. **It can miss other people's losses,** such as smoke from a factory. [[engineering-economics/43-externalities-public-goods-and-asymmetric-information|Lesson 43]] is about that.
 
 ## Check your understanding
 <!-- bite: df5132cc-0d0a-4e7a-8882-8a73618393ac -->
@@ -253,7 +314,7 @@ Try each one before you open the answer.
 ## Check your understanding: worked problems
 <!-- bite: f4bb5380-36cc-4764-bc32-5d3edfef76c2 -->
 
-Work each one out on paper first, then type your answer.
+Take a pen, a paper and a calculator for these.
 
 1. <!-- q: gap id="10f7e713" answers="14;52" -->
    In a market, demand is $Q_d = 80 - 2P$ and supply is $Q_s = 10 + 3P$. Fill in the gaps. The equilibrium price is ___ and the equilibrium quantity is ___.
@@ -269,7 +330,7 @@ Work each one out on paper first, then type your answer.
 
    <details><summary>Answer</summary>
 
-   $Q_d = 80 - 36 = 44$; $Q_s = 10 + 54 = 64$. Surplus $= 64 - 44 = \mathbf{20}$ units — price is above equilibrium (14), so sellers will cut it.
+   $Q_d = 80 - 36 = 44$; $Q_s = 10 + 54 = 64$. Surplus $= 64 - 44 = \mathbf{20}$ units, price is above equilibrium (14), so sellers will cut it.
 
    </details>
 
@@ -285,19 +346,22 @@ Work each one out on paper first, then type your answer.
 ## Before moving on
 <!-- bite: 70e25d47-ebac-412c-badb-11d27bf19e58 -->
 
-You can state the law of supply and its determinants, find an equilibrium and explain surpluses and shortages, predict the effect of shifts, and explain consumer and producer surplus. **Next:** [[engineering-economics/34-banking|Banking]].
+You can find where buyers and sellers meet, and say where the price will go when something changes. If you can explain the soft tomatoes at 6 p.m., move on.
+
+**Next:** [[engineering-economics/34-banking|Banking]]. Money itself has a market, with buyers, sellers and a price. The price is the interest rate. Who sells money?
 
 ## Related
 <!-- bite: 5839005d-03a9-4d1e-99c2-2d4286ed9379 -->
 
-- Previous: [[engineering-economics/32-production-2|32 — Production 2]] — why marginal cost rises, the supply slope's foundation.
-- [[engineering-economics/index|Engineering economics map]]
+- [[engineering-economics/29-demand-1|Demand 1]]: the buyers' side.
+- [[engineering-economics/42-input-markets-and-general-equilibrium|Input Markets and General Equilibrium]]: what happens when one market pushes another.
+- [[engineering-economics/index|Engineering Economics]]: all the lessons in order.
 
 ## About this lesson
 <!-- bite: 5bf4a4e9-5fcf-4fb3-b049-c1c52ed77a37 -->
 
-**Level:** Beginner. **Covers:** supply, the law of supply, determinants, movement versus shift, elasticity of supply, equilibrium, surplus/shortage, curve shifts, and consumer/producer surplus, in four formula-first worked examples (the lesson equilibrium with its diagram, fresh curves with surplus and shortage priced, demand- and supply-shift predictions solved and charted, and surplus traced to naira on both sides), with pitfalls and limits bites and a worked-problems quiz.
+**Level:** Beginner.
 
-**Where it sits:** lesson 33 of 38, the supply and markets lesson of part 8.
+**Covers:** the law of supply, what shifts supply, equilibrium, surplus and shortage, the effect of shifts, and consumer and producer surplus, with four worked examples.
 
-**Source:** general knowledge, plus the ESCA practice booklet points in section 14.4 of the author's GEG 501 note. The lecture materials have no section on supply or equilibrium. The diagram comes from `scripts/diagrams/engineering_economics.py`.
+**Source:** general knowledge, plus the practice booklet points in section 14.4 of the author's own GEG 501 note. The lecture materials have no section on supply or equilibrium. The amounts are made-up numbers.

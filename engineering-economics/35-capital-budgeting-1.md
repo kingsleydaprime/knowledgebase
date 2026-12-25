@@ -4,166 +4,192 @@ id: a537437e-a21d-48d2-9182-83136c06f89a
 
 # Capital Budgeting 1: Why It Matters and Its Six Phases
 
-**Capital budgeting is how a firm decides whether to spend a large sum on a long-term project.**
+**You can return a shirt that doesn't fit, but you can't return a steel plant.**
 
 ## Before you start
 <!-- bite: a1e8dfe4-f828-4137-bf7a-b46bcc4f0619 -->
 
-You should know the comparison methods from part 3, ending with [[engineering-economics/14-comparing-alternatives-4|Comparing Alternatives 4]].
+You should know present worth from [[engineering-economics/11-comparing-alternatives-1|Comparing Alternatives 1]].
 
-After this lesson you will be able to:
+By the end of this lesson you can:
 
-1. explain why capital investment decisions matter and why they are difficult;
-2. classify capital investments by form, impact and purpose;
-3. describe the six phases of capital budgeting and the three levels of decision.
+1. say what capital budgeting is and why it matters;
+2. give the three reasons why it's difficult;
+3. sort investments by form, by impact and by purpose;
+4. describe the six phases in order;
+5. say who in the company should make each decision.
 
 ## What capital budgeting is
 <!-- bite: ade72adb-cca4-4770-a1df-b7841671d1f5 -->
 
-A steel plant costs billions and lasts decades, so how does a firm decide something it cannot undo? Everything so far (cost, time value, comparing alternatives, depreciation, risk) comes together when a firm decides whether to spend a large sum on a project. This part is the big picture.
+A company has ₦500 million. It can build a new factory, buy 20 trucks, or start selling a new product. Whatever it chooses will decide its life for the next 20 years. That's not like buying paper for the office.
 
-The **capital budgeting (capital expenditure) decision** is the firm's long-term investment decision. Building a new plant, buying a fleet of trucks, launching a product line: each is a capital budgeting decision.
+> **Capital budgeting is the process by which a firm decides which long-term investments to make.**
+
+**Capital** here means a big amount of money that will be used for a long time. **Budgeting** means planning how to spend it. Another name is **capital expenditure decision**. **Expenditure** is only a long word for spending.
+
+Everything you've learnt meets here: costs, time value, comparing projects, depreciation and risk.
 
 ## Think of it like this
 <!-- bite: f6898d78-8b4d-4661-9dee-c97c20e7bbdb -->
 
-Building the family shop extension: the money is gone into blocks and roofing within weeks, the building then earns (or fails to earn) for thirty years, and nobody buys a half-built shop back at a fair price when you regret it. Scale that irreversibility and duration up to a plant or a fleet, and you have capital budgeting — deciding, in advance and with numbers, whether the thirty years repay the weeks.
+You buy lunch without thinking. But before you build a house, you ask your family, look at the land, count your money, and ask a friend who has built before. If lunch is bad, you've lost one afternoon. If the house is bad, you live in it for 30 years.
 
-**Where the analogy stops working.** A family shop extension is one decision by one owner; capital budgeting runs six phases with market studies, financing and review boards, and the feedback from review into the next round of planning. The diagram in the phases bite is that machinery, not just the choosing.
+Capital budgeting is how a company buys a house.
+
+**Where the picture stops working.** You build the house once. A company does this again and again, so it can learn from the last one.
 
 ## Terms used in capital budgeting
 <!-- bite: 85b5d487-6b66-4ff5-a722-83c323042ca3 -->
 
-1. **Capital budgeting decision**: This is also called the capital expenditure decision — the firm's long-term investment decision, from idea to review.
-2. **Irreversibility**: This is why such decisions matter: used or custom equipment has a poor resale market, so a wrong plant cannot be undone without big loss. Ajaokuta Steel is the textbook case below.
-3. **Strategic investment**: This is an investment by impact that changes the firm's direction, such as entering a new product line. Its opposite is tactical, carrying out the current strategy.
-4. **Mandatory investment**: This is an investment by purpose needed to meet the law, such as pollution-control equipment.
-5. **Six phases**: These are planning, analysis, selection, financing, implementation and review, in that order with feedback loops.
-6. **Levels of decision**: These are operating (lower management, routine), administrative (middle management, semi-structured) and strategic (top management, unstructured, major).
+1. **Investment**: This is money you spend now to get more later.
+2. **Outlay**: This is the money you pay out at the beginning.
+3. **Irreversible**: This means you can't go back.
+4. **Strategic**: This is something that changes the direction of the whole company.
+5. **Tactical**: This is something that helps the company to do better what it already does.
+6. **Mandatory**: This is something you must do, because the law says so.
+7. **NPV**: This is short for **net present value**. It's another name for present worth.
 
-## Why capital investment decisions matter
+## Why these decisions matter
 <!-- bite: 9f4142ce-e849-48ec-86a7-1ddffe9e160a -->
 
-- **Long-term effects:** the results last many years and shape the firm's character.
-- **Irreversibility:** the market for used or custom equipment is poor, so a wrong decision often cannot be undone without a big loss.
-- **Substantial outlays:** an integrated steel plant costs thousands of millions, and costs rise with advanced technology.
+1. **They last long.** The factory you build today decides what you can sell in 2045.
+2. **They're hard to reverse.** Who will buy a used steel plant? If you do find a buyer, he'll pay a small part of what it cost you.
+3. **They're big.** One mistake can close the company.
 
-Think of Ajaokuta Steel: a huge outlay, decades long, and very hard to reverse. That's what's at stake in capital budgeting.
+Nigeria has a painful example: **Ajaokuta Steel**. Billions went in, the years passed, and nobody could turn back.
 
 ## Why they are difficult
 <!-- bite: 4514e132-f185-44a0-abe6-5508eeff809a -->
 
-1. **Measurement problems:** costs and benefits are hard to identify, especially when the project affects other products or has intangible effects such as worker morale.
-2. **Uncertainty:** the benefits extend far into the future.
-3. **Temporal spread:** costs and benefits spread over 10 to 20 years for industry and 20 to 50 years for infrastructure, which makes discount rates and equivalence harder.
+1. **Measurement.** Some costs and benefits are hard to count. How many naira is a worker's happiness? And will the new product steal customers from your old one?
+2. **Uncertainty.** You must guess prices and customers for many years.
+3. **Temporal spread.** **Temporal** means about time. The benefits are spread over 10 to 20 years for a factory, and 20 to 50 years for a bridge or a dam. So a small change in the interest rate changes everything.
 
-Each difficulty points back to a part of the course: measurement to cost estimation (part 5), uncertainty to risk (part 6), temporal spread to the time value of money (part 2).
+## Worked example 1: a benefit 40 years away
+<!-- bite: 4083fdd2-fa4a-4d58-b32a-544899ae05cf -->
 
-## Types of capital investment
+**The question.** A bridge will give a benefit of ₦100,000,000 in year 40. What is that benefit worth today at 5%, and at 10%? From the tables, $(P/F, 5\%, 40)$ = 0.1420 and $(P/F, 10\%, 40)$ = 0.0221.
+
+**The formula.** $P = F \times (P/F, i, n)$
+
+$$\begin{aligned}
+\text{At 5\%} &= F \times (P/F) &&\text{put the values in} \\
+\text{At 5\%} &= 100{,}000{,}000 \times 0.1420 &&\text{multiply} \\
+\text{At 5\%} &= \mathbf{14{,}200{,}000}
+\end{aligned}$$
+
+$$\begin{aligned}
+\text{At 10\%} &= F \times (P/F) &&\text{put the values in} \\
+\text{At 10\%} &= 100{,}000{,}000 \times 0.0221 &&\text{multiply} \\
+\text{At 10\%} &= \mathbf{2{,}210{,}000}
+\end{aligned}$$
+
+![100 million naira in year 40 is worth 14.2 million naira today at 5 percent, but only 2.21 million at 10 percent](images/ees-35-forty-years.svg)
+
+The rate only doubled, but the value fell to less than one sixth. So two honest engineers can use two sensible rates and disagree completely about the same bridge. That's temporal spread.
+
+## Three ways to sort investments
 <!-- bite: 30e52ae2-b8e4-472b-9d4d-b104fe9d6900 -->
 
-- **By form:** physical (land, plant, machinery), monetary (deposits, bonds, shares) or intangible (R&D, training, market development).
-- **By impact:** strategic (changes the firm's direction, such as entering a new product line) or tactical (carries out the current strategy, such as replacing an old machine).
-- **By purpose:** mandatory (needed to meet law, such as pollution control), replacement, expansion, diversification, research and development, and miscellaneous.
+You can ask three different questions about the same investment:
 
-## Worked example 1: classifying five investments, traced
+1. **What is it made of? (form)** **Physical:** land, buildings, machines. **Monetary:** deposits, bonds and shares. **Intangible:** things you can't touch, such as training and research.
+2. **Does it change the direction? (impact)** **Strategic:** yes, such as entering a new business. **Tactical:** no, such as replacing an old machine.
+3. **Why are we doing it? (purpose)** **Mandatory** (the law), **replacement**, **expansion** (more of the same), **diversification** (something new), **research and development**, or **miscellaneous** (everything else).
+
+## Worked example 2: sorting five investments
 <!-- bite: 29ce2f98-514b-4cf4-8629-987c4e973cb2 -->
 
-**Formula.** Ask the three classification questions in order: by form (physical/monetary/intangible), by impact (strategic/tactical), by purpose (mandatory/replacement/expansion/diversification/R&D/miscellaneous).
+**The question.** Sort these by form, by impact and by purpose. (a) Buying bonds with spare cash. (b) Training the staff. (c) Building a plant for a new kind of product. (d) Replacing an old lathe. (e) Filters for smoke, because of a new law.
 
-**Knowns:** (a) buying treasury bonds with surplus cash; (b) a staff training programme; (c) launching a brand-new product line; (d) replacing a worn-out lathe; (e) fitting pollution filters a new law requires. **Want:** each classification $=?$
+**The rule.** Ask the three questions one after the other. Each has its own answer.
 
-**Put in the values:**
-
-## Worked example 1 continued: five investments classified
-<!-- bite: bf8c569c-1204-469a-90a9-a1f1822a5358 -->
-
-| Case | By form | By impact | By purpose |
+| | Form | Impact | Purpose |
 | --- | --- | --- | --- |
-| (a) Bonds | Monetary | Tactical (preserves strategy) | Miscellaneous |
-| (b) Training | Intangible | Tactical | Research & development family |
-| (c) New product line | Physical (plant for it) | **Strategic** | Diversification/expansion |
-| (d) Lathe replacement | Physical | Tactical | Replacement |
-| (e) Pollution filters | Physical | Tactical | **Mandatory** |
+| (a) Bonds | monetary | tactical | miscellaneous |
+| (b) Training | intangible | tactical | miscellaneous |
+| (c) New product | physical | **strategic** | diversification |
+| (d) Lathe | physical | tactical | replacement |
+| (e) Filters | physical | tactical | **mandatory** |
 
-One investment, three independent answers — the classifications describe different faces of the same spend, and exam answers should give the face asked for.
+If the exam asks "by purpose", answer only by purpose. "Strategic" isn't a purpose.
 
-## Six phases of capital budgeting
+## The six phases
 <!-- bite: 0e2162f0-5d8d-4d4f-b417-c0cd371910e6 -->
-
-The phases generally follow one another, but there are feedback loops, so the process repeats.
 
 ![The six phases of capital budgeting in order: planning, analysis, selection, financing, implementation and review, with a dashed arrow from review back to planning because what is learned feeds the next round](images/ee-capital-budgeting-phases.svg)
 
-## Phases 1 to 3: planning, analysis and selection
-<!-- bite: f508046e-fe77-4037-8079-8c65e6d0b4ed -->
+> **The six phases of capital budgeting are planning, analysis, selection, financing, implementation and review.**
 
-1. **Planning:** set the broad investment strategy, generate project ideas and screen them. A quick preliminary analysis asks if the idea is worth a full study.
-2. **Analysis:** a detailed study of the market, technical, financial, economic and ecological sides ([[engineering-economics/36-capital-budgeting-2|lesson 36]]).
-3. **Selection:** choose projects using criteria such as NPV and IRR (part 3).
+1. **Planning.** Collect ideas and throw away the bad ones quickly. Does it fit our plan? Is it worth studying?
+2. **Analysis.** Study the good ones deeply: the market, the machines, the money, the society and the environment. The next lesson is about this phase.
+3. **Selection.** Choose with NPV, IRR and the other tools you know.
+4. **Financing.** Find the money: the owners' own money, or loans?
+5. **Implementation.** Design it, sign the contracts, build it, train the people and start it. This is where delays happen, and delays cost money. Good planning, clear responsibility, and network methods such as PERT and CPM help.
+6. **Review.** Some time later, compare what happened with what you promised. Where were we wrong? Were we too optimistic?
 
-## Phases 4 to 6: financing, implementation and review
-<!-- bite: 70e9387a-bb4a-4d21-b9e2-65648f29fda5 -->
+Look at the dashed arrow. What you learn in the review goes back to planning. A company that skips the review makes the same mistake with a new building.
 
-4. **Financing:** arrange the money.
-5. **Implementation:** project and engineering design, negotiation and contracting, construction, training, and plant commissioning. Delays cause cost overruns ([[engineering-economics/19-cost-estimation-1|lesson 19]]). Helpful steps: formulate the project well, assign responsibility to project managers, and use network techniques (PERT and CPM) for planning and control.
-6. **Review:** compare actual with expected performance. It tests the assumptions, builds a log of experience, suggests corrective action, shows judgement bias and encourages caution.
+To remember the order: **P**lease **A**sk **S**omeone **F**or **I**ce **R**ice. (Nobody eats ice rice. That's why you'll remember it.)
 
-Review is where the loop closes: what you learn about your estimates makes the next round of planning better.
+## Worked example 3: which phase are we in?
+<!-- bite: 259845e6-c7a5-41f3-a110-1ba42d4d1e37 -->
 
-## Worked example 2: Ajaokuta Steel through the six phases
-<!-- bite: 9bafa923-dce5-4c90-9a3f-c2ff2cbc9b2a -->
+**The question.** A company wants a cement plant. Name the phase for each event. (a) A team counts how much cement the region buys. (b) The board compares the NPV of three sites. (c) A bank agrees to lend ₦20 billion. (d) Two years after opening, they find that repairs cost twice what they expected. (e) A manager says, "Let's make our own cement." (f) Workers pour the foundation.
 
-**Formula.** Trace one huge, irreversible project through planning → analysis → selection → financing → implementation → review (the diagram above), naming what each phase must produce.
+**The rule.** Ask what they're doing: having an idea, studying, choosing, finding money, building or looking back?
 
-**Knowns:** the integrated steel plant of the "Why it matters" bite — thousands of millions outlaid, decades-long life, poor resale market. **Want:** each phase's job $=?$
+1. **(a)** Studying: **analysis**.
+2. **(b)** Choosing: **selection**.
+3. **(c)** Finding money: **financing**.
+4. **(d)** Looking back: **review**.
+5. **(e)** Having an idea: **planning**.
+6. **(f)** Building: **implementation**.
 
-**Put in the values:** **Planning** screens the idea (steel capacity, ore and power sources) before any full study. **Analysis** studies market, technical, financial, economic and ecological facets ([[engineering-economics/36-capital-budgeting-2|lesson 36]]). **Selection** applies NPV/IRR criteria (part 3) against the MARR. **Financing** arranges the enormous capital raised. **Implementation** designs, contracts and builds — where delays breed the cost overruns of [[engineering-economics/19-cost-estimation-1|lesson 19]]. **Review** compares actual steel output and cost with the analysis assumptions, and its lessons feed the next planning round. Every "why it matters" property shows up as a phase risk: long effects (analysis horizon), irreversibility (selection must be right), substantial outlays (financing feasibility).
+In the right order, it's (e), (a), (b), (c), (f), (d).
 
-## Levels of decision
+## Who decides?
 <!-- bite: 01719888-e87e-4a98-8b04-80376cbd75bb -->
 
-Not every capital decision goes to the board.
+Not every decision goes to the top.
 
-1. **Operating:** lower management, routine, small, short term. Example: minor office equipment.
-2. **Administrative:** middle management, semi-structured. Example: balancing equipment.
-3. **Strategic:** top management, unstructured, major, long term. Example: a diversification project.
+![Three levels of decision. Operating: small and regular, lower managers. Administrative: medium, middle managers. Strategic: big, new and long, top management](images/ees-35-levels.svg)
 
-Phase 2, analysis, is the heart of it. The next lesson opens it up into its five facets.
+1. **Operating decisions:** small and regular. Lower managers make them.
+2. **Administrative decisions:** medium. Middle managers make them.
+3. **Strategic decisions:** big, new and long. Only top management makes them.
 
-## Worked example 3: routing decisions to their level
+The books use the word **structured**. A structured decision has clear rules to follow. A strategic one is **unstructured**: nobody has a rule for it, so it needs judgement.
+
+## Worked example 4: send it to the right desk
 <!-- bite: 45c985a8-c28e-4da4-a319-a6e8008cfde2 -->
 
-**Formula.** Size + structure + horizon $\Rightarrow$ level: routine/small/short $\to$ operating; semi-structured middle $\to$ administrative; major/unstructured/long $\to$ strategic.
+**The question.** Who should decide each one? (a) A new printer for the office. (b) One more machine to balance a production line. (c) Entering the insurance business.
 
-**Knowns:** (a) minor office equipment purchase; (b) balancing equipment for a production line, middle-management decision; (c) a diversification into a new business. **Want:** each level $=?$
+**The rule.** Ask how big, how new and how long.
 
-**Put in the values:** (a) **operating** — lower management, routine, small, short term. (b) **administrative** — middle management, semi-structured. (c) **strategic** — top management, unstructured, major, long term. Misrouting is the failure mode: boards rubber-stamping strategic gambles, or executives micromanaging office equipment.
+1. **(a)** Small and regular: **operating**, a lower manager.
+2. **(b)** Medium size, with some rules: **administrative**, a middle manager.
+3. **(c)** Big, new and long: **strategic**, top management.
 
-## Seeing worked example 3
-<!-- bite: 05a7933f-bad3-46c0-bbe2-f67a581cefc9 -->
-
-![Routing a capital decision to its level: small routine decisions go to operating management, semi-structured ones to administrative middle management, and major direction-changing ones to strategic top management](images/ee-35-levels.svg)
+If the board spends its morning on printers, nobody is thinking about (c).
 
 ## Common pitfalls
 <!-- bite: 86dd42c2-1250-40ec-a473-5da66b0cdcea -->
 
-1. **Treating capital budgeting as only the NPV calculation.** Selection is phase 3 of 6. Planning, financing, implementation and review each kill projects the arithmetic loved.
-2. **Ignoring irreversibility at selection.** Poor resale markets for custom plant mean the review phase cannot rescue a bad pick cheaply — the Ajaokuta warning.
-3. **Mixing classification axes.** Form, impact and purpose are independent questions (worked example 1). "Strategic" does not mean "physical", and mandatory does not mean strategic.
-## Common pitfalls continued: phases misused
-<!-- bite: 7e34a2ff-a809-4cff-9bf3-6715fcd4ea5c -->
+1. **Thinking that capital budgeting is only the NPV.** That's phase 3 of six.
+2. **Mixing up the three ways of sorting.** Form, impact and purpose are three separate questions.
+3. **Putting financing before selection.** First choose, then find the money.
+4. **Skipping the review,** because "the plant is already built".
+5. **Forgetting that "tactical" can be physical and expensive.** Replacing a big old machine is still tactical.
 
-4. **Skipping review because the plant is built.** Review tests assumptions and feeds planning (the diagram's dashed loop). Unreviewed forecasts repeat their biases next round.
-5. **Routing every decision upward.** Operating-level items need speed at low management; strategic items need the board. Worked example 3's routing prevents both bottlenecks and rubber stamps.
-6. **Underestimating temporal spread in the discount rate.** 20–50-year infrastructure benefits make equivalence hypersensitive to $i$; a point MARR presented without sensitivity is false precision.
-
-## Limits: phases describe, they do not guarantee
+## Limits: the phases are a guide
 <!-- bite: 6ae7394c-8bff-4e0d-abe0-67fa59b5c9e2 -->
 
-- **The six phases are a general scaffold.** Real projects loop, stall and skip phases under pressure; the diagram's feedback arrow is a minimum honesty about that, not a complete map of organisational behaviour.
-- **Classification does not value.** Calling an investment strategic or mandatory never says whether it passes NPV/IRR — part 3's criteria still decide, and [[engineering-economics/36-capital-budgeting-2|lesson 36]]'s facets still must be studied.
-- **Difficulties persist through the phases.** Measurement problems, uncertainty and temporal spread (above) are managed by the process, not eliminated by it: better studies shrink them, never to zero.
+1. Real projects jump back. The bank refuses, and you return to selection.
+2. The names change from book to book, but the idea is the same.
+3. The process makes mistakes smaller. It can't remove them, because the future is still the future.
 
 ## Check your understanding
 <!-- bite: 738305f2-0616-40e6-9eb0-3231f06ec953 -->
@@ -244,7 +270,12 @@ Try each one before you open the answer.
 
    </details>
 
-7. <!-- q: mcq id="ee1edb20" -->
+## Check your understanding: worked problems
+<!-- bite: a7fe306c-4d08-4d35-9747-1468c3e43ae3 -->
+
+Read each story twice before you choose.
+
+1. <!-- q: mcq id="ee1edb20" -->
    A firm parks surplus cash in treasury bonds. By form, what kind of capital investment is this?
 
    - [ ] Physical
@@ -254,11 +285,11 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Monetary: deposits, bonds and shares are the monetary form. Physical is land/plant/machinery; intangible is R&D, training and market development (worked example 1).
+   Monetary: deposits, bonds and shares are the monetary form. Physical is land/plant/machinery; intangible is R&D, training and market development.
 
    </details>
 
-8. <!-- q: mcq id="413b437e" -->
+2. <!-- q: mcq id="413b437e" -->
    After a plant opens, the firm compares actual output and cost with the analysis forecasts and revises its estimating assumptions. Which phase is this, and what does it feed?
 
    - [ ] Selection, feeding financing
@@ -268,11 +299,11 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Review, feeding planning. The dashed loop on the phases diagram is review's lessons returning to planning (worked example 2).
+   Review, feeding planning. The dashed loop on the phases diagram is review's lessons returning to planning.
 
    </details>
 
-9. <!-- q: mcq id="4daf26aa" -->
+3. <!-- q: mcq id="4daf26aa" -->
    A bridge's benefits spread over 40 years, making its present worth extremely sensitive to the discount rate chosen. Which difficulty of capital decisions is this?
 
    - [ ] Measurement problems only
@@ -282,26 +313,31 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Temporal spread: costs and benefits over 20–50 years for infrastructure make discount rates and equivalence harder — distinct from measurement problems (intangible effects) and from irreversibility.
+   Temporal spread: costs and benefits over 20–50 years for infrastructure make discount rates and equivalence harder, distinct from measurement problems (intangible effects) and from irreversibility.
 
    </details>
 
 ## Before moving on
 <!-- bite: f5663eca-682d-4b41-aeec-9afb56e5635f -->
 
-You can explain why capital decisions matter and why they're hard, classify investments, and describe the six phases and three levels of decision. **Next:** [[engineering-economics/36-capital-budgeting-2|Capital Budgeting 2]]: the five facets of project analysis and the objective.
+You can say why these decisions are dangerous, and name the six phases in order. If you still remember the ice rice, move on.
+
+**Next:** [[engineering-economics/36-capital-budgeting-2|Capital Budgeting 2]]. A dam can make a lot of money and still be a terrible idea. What questions would show you that before it's built?
 
 ## Related
 <!-- bite: 1bf740ed-3d3b-4afe-9678-777582ce7288 -->
 
-- Previous: [[engineering-economics/34-banking|34 — Banking]] — the money market whose rates feed the MARR these decisions use.
-- [[engineering-economics/index|Engineering economics map]]
+- [[engineering-economics/14-comparing-alternatives-4|Comparing Alternatives 4]]: the tools for the selection phase.
+- [[engineering-economics/37-projects-1|Projects 1]]: running the project after you choose it.
+- [[engineering-economics/index|Engineering Economics]]: all the lessons in order.
 
 ## About this lesson
 <!-- bite: 44400c3e-3d02-447e-b1e2-c7573501cd49 -->
 
-**Level:** Beginner. **Covers:** why capital investment decisions matter and are difficult, the types of capital investment, the six phases and the levels of decision, in three traced worked examples (classifying five investments on all three axes, Ajaokuta Steel walked through the six phases, and routing decisions to operating/administrative/strategic levels with a flowchart), with pitfalls and limits bites and three added quiz questions.
+Part 1 of 2 on capital budgeting.
 
-**Where it sits:** part 1 of 2 on capital budgeting, and the start of part 9.
+**Level:** Beginner.
 
-**Source:** the author's own GEG 501 note, section 13 (Chandra's capital budgeting chapter in the ECN 471 material). The diagram comes from `scripts/diagrams/engineering_economics.py`.
+**Covers:** what capital budgeting is, why it matters and why it's difficult, the types of investment, the six phases and the levels of decision, with four worked examples.
+
+**Source:** the author's own GEG 501 note, section 13, which follows Chandra's book. The amounts are made-up numbers.

@@ -893,10 +893,10 @@ SUBTOPICS.update({
     ]),
     "Project cost estimation": dict(subs=[
       S("Expert judgement and analogy", EE + "19-cost-estimation-1#A2. Analogy (comparative) estimation", "Estimating from experience, or from the cost of a similar past project."),
-      S("Parametric estimation", EE + "20-cost-estimation-2#B1. Parametric estimation", "Cost worked out from a formula in measurable features, such as cost per square metre."),
-      S("Capacity factoring", EE + "20-cost-estimation-2#B2. Capacity factoring (power-sizing model)", "Scaling a known plant's cost to a new size with an exponent, usually about 0.6."),
-      S("Cost indexes", EE + "20-cost-estimation-2#Adjusting old costs for inflation (cost index method)", "Bringing an old cost up to today's prices with a ratio of cost indexes."),
-      S("The learning curve", EE + "21-cost-estimation-3#The 80% learning curve", "Each time output doubles, the time per unit falls to a fixed percentage, such as 80%."),
+      S("Parametric estimation", EE + "20-cost-estimation-2#Parametric estimation", "Cost worked out from a formula in measurable features, such as cost per square metre."),
+      S("Capacity factoring", EE + "20-cost-estimation-2#Capacity factoring", "Scaling a known plant's cost to a new size with an exponent, usually about 0.6."),
+      S("Cost indexes", EE + "20-cost-estimation-2#Old prices, new prices", "Bringing an old cost up to today's prices with a ratio of cost indexes."),
+      S("The learning curve", EE + "21-cost-estimation-3#The easy way: count the doublings", "Each time output doubles, the time per unit falls to a fixed percentage, such as 80%."),
     ]),
     "Developing a project plan": dict(subs=[s for s in _513("Project definition") if "process groups" in s[0] or "knowledge areas" in s[0]]),
     "Risk management": dict(subs=[

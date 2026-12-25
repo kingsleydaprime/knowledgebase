@@ -17,7 +17,9 @@ By the end you will be able to:
 - estimate what a project will cost, and test how risky the decision is;
 - find how much a firm must sell before it stops losing money;
 - explain demand, supply, production and banking, the economics behind costs and prices;
-- describe how firms plan, choose and manage big projects.
+- describe how firms plan, choose and manage big projects;
+- decide when to replace an old machine, and compare projects after tax;
+- explain when markets fail, and what can be done.
 
 ## Where to start
 
@@ -73,8 +75,8 @@ If you're revising for the GEG 501 exam, the [[engineering-economics/geg-501-que
 ### Part 7: Break-even analysis
 
 26. [[engineering-economics/26-break-even-analysis-1|26 — Break-Even Analysis 1: Contribution and the Break-Even Point]]: how much you must sell before you stop losing money.
-27. [[engineering-economics/27-break-even-analysis-2|27 — Break-Even Analysis 2: Worked Examples and Operating Leverage]]: break-even for one product and between two options, and how fixed cost raises risk.
-28. [[engineering-economics/28-break-even-analysis-3|28 — Break-Even Analysis 3: Several Products]]: break-even when a firm sells a mix of products.
+27. [[engineering-economics/27-break-even-analysis-2|27 — Break-Even Analysis 2: Sorting Costs, Two Options and Operating Leverage]]: sorting a messy list of costs, choosing between two ways of doing a job, and how fixed cost raises risk.
+28. [[engineering-economics/28-break-even-analysis-3|28 — Break-Even Analysis 3: Many Products]]: break-even when a firm sells a mix of products.
 
 ### Part 8: Demand, production and markets
 
@@ -95,11 +97,11 @@ If you're revising for the GEG 501 exam, the [[engineering-economics/geg-501-que
 
 ### Further decisions
 
-39. [[engineering-economics/39-replacement-and-retention-analysis|39 — Replacement and Retention Analysis]]: when to replace an asset, and its economic service life. *Coming soon.*
-40. [[engineering-economics/40-after-tax-economic-analysis|40 — After-Tax Economic Analysis]]: bringing tax into an economic comparison. *Coming soon.*
-41. [[engineering-economics/41-software-for-engineering-economics|41 — Software for Engineering Economics]]: doing these analyses in a spreadsheet and other software. *Coming soon.*
-42. [[engineering-economics/42-input-markets-and-general-equilibrium|42 — Input Markets and General Equilibrium]]: markets for labour and capital, and general equilibrium analysis. *Coming soon.*
-43. [[engineering-economics/43-externalities-public-goods-and-asymmetric-information|43 — Externalities, Public Goods and Asymmetric Information]]: when markets fail, and why. *Coming soon.*
+39. [[engineering-economics/39-replacement-and-retention-analysis|39 — Replacement and Retention Analysis]]: when to replace an asset, and its economic service life.
+40. [[engineering-economics/40-after-tax-economic-analysis|40 — After-Tax Economic Analysis]]: bringing tax into an economic comparison.
+41. [[engineering-economics/41-software-for-engineering-economics|41 — Software for Engineering Economics]]: doing these analyses in a spreadsheet and other software.
+42. [[engineering-economics/42-input-markets-and-general-equilibrium|42 — Input Markets and General Equilibrium]]: markets for labour and capital, and general equilibrium analysis.
+43. [[engineering-economics/43-externalities-public-goods-and-asymmetric-information|43 — Externalities, Public Goods and Asymmetric Information]]: when markets fail, and why.
 
 
 ## Test yourself
@@ -132,10 +134,10 @@ Once you've read the lessons, these are the points worth keeping. Each links to 
 
 ## About this course
 
-- **Size:** 38 lessons and a question bank.
-- **History:** written in November 2026 from the author's own GEG 501 full note, which merges his handwritten lectures, class notes, slides and textbook material (including Chandra's capital budgeting chapter from the ECN 471 material).
-- **Corrections:** the note found 19 mistakes in the source handouts and slides. Each one is shown as a "Correction" in the lesson it affects, and the lessons use the corrected figures. The 2019 material's declining balance table also had typos; lesson 16 uses freshly worked tables instead.
-- **Not in the lecture materials:** lesson 33 (supply and equilibrium), the central bank and money market parts of lesson 34, lessons 37 and 38 (projects), the managerial implications of the learning curve in lesson 21, the Hurwicz rule in lesson 24, and the incremental BCR caution in lesson 14 are general knowledge, added because the past questions need them. Worked examples marked "added for this lesson" are new too. Check them against your lecturer's wording.
+- **Size:** 43 lessons, 3 checkpoints and a question bank.
+- **History:** written in November 2026 from the author's own GEG 501 full note, which merges his handwritten lectures, class notes, slides and textbook material (including Chandra's capital budgeting chapter from the ECN 471 material). Lessons 39 to 43 were added, and all the lessons rewritten in simple words, in December 2026.
+- **Corrections:** the note found 19 mistakes in the source handouts and slides. The lessons use the corrected figures. The 2019 material's declining balance table also had typos; lesson 16 uses freshly worked tables instead.
+- **Not in the lecture materials:** lesson 33 (supply and equilibrium), the central bank and money market parts of lesson 34, lessons 37 and 38 (projects), the managerial implications of the learning curve in lesson 21, the Hurwicz rule in lesson 24, and the incremental BCR caution in lesson 14 are general knowledge, added because the past questions need them. Most amounts in the worked examples are made up, and each lesson's Source line says what came from the note. Check them against your lecturer's wording.
 - **Open questions:** the machine's first cost in the lecture 6 units-of-production exercise (₦15,000,000 from a classmate's note), and whether mutually exclusive projects should be ranked by the highest BCR or by the incremental BCR.
 - **Left out:** linear programming came up in one source file, but no past question uses it.
-- **Diagrams** come from `scripts/diagrams/engineering_economics.py`, which also checks the worked numbers in the lessons.
+- **Diagrams** come from the `scripts/diagrams/engineering_economics*.py` scripts, which also check the worked numbers in the lessons.

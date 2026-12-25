@@ -4,192 +4,237 @@ id: 51847064-b350-4fa6-885f-c1b649982ac7
 
 # Demand 1: Demand and the Law of Demand
 
-**The demand for a commodity is the quantity people will buy at a given price, per unit of time.**
+**Wanting something is free, but demand needs money in your pocket.**
 
 ## Before you start
 <!-- bite: e2867430-e80c-4588-bc06-fb4dffa8cd89 -->
 
-You should know the cost concepts from [[engineering-economics/02-cost-concepts-1|Cost Concepts 1]]. Parts 2 to 7 are not needed for part 8.
+You should have read [[engineering-economics/01-introduction-to-engineering-economics|Introduction to Engineering Economics]], especially the part on scarcity.
 
-After this lesson you will be able to:
+By the end of this lesson you can:
 
-1. tell microeconomics from macroeconomics, and name the central problems of an economy;
-2. define demand, build individual and market demand schedules, and draw a demand curve;
-3. state the law of demand, its three causes, its assumptions and its exceptions, and tell a movement along the curve from a shift.
+1. tell microeconomics from macroeconomics;
+2. say what demand is, and why wanting isn't enough;
+3. build a market demand schedule and draw a demand curve;
+4. state the law of demand, its causes and its exceptions;
+5. tell a movement along the curve from a shift of the curve.
 
 ## What demand is
 <!-- bite: 96ef6a16-19f0-4625-a0e9-856345531af1 -->
 
-If mangoes were ₦100 instead of ₦200, how many more would you buy? The earlier lessons treat cost and benefit as given. This part explains where they come from: what buyers want (demand), how producers turn inputs into output (production), and how the two meet in a market. It also ties back to cost, because production decides cost.
+You want a new iPhone. So do millions of people. Will the shop order millions of iPhones? No. The shop counts only the people who want it, **can** pay for it and **will** pay for it.
 
-Two things follow from the meaning of **demand**: it always refers to a price (saying demand for mangoes is 100 kg means nothing without a price), and it always refers to a time period (a day, a week, a month).
+So demand has three parts:
+
+1. **Desire:** you want it.
+2. **Ability:** you have the money.
+3. **Willingness:** you're ready to spend the money on this.
+
+Take one away, and there's no demand. A rich man who doesn't like fish has no demand for fish. Neither does a hungry man with no money.
+
+> **The demand for a good is the quantity that buyers are willing and able to buy at a given price in a given period of time.**
+
+A **good** is anything people buy. Notice the end of the definition: a price and a period. "Demand for mangoes is 100 kg" says nothing. "Demand for mangoes is 100 kg a week at ₦500 a kg" says everything.
 
 ## Think of it like this
 <!-- bite: 0f495443-b405-4242-8150-6038bf3760d0 -->
 
-Ask your friend what she would pay for a phone: "₦150,000 — and at ₦100,000 I would grab two for the children; at ₦200,000 I would repair the old one instead." That little list, quantity against price, is her personal demand schedule, and it changes the moment someone asks "per what period?" — two phones this month is a different answer from two over a year. Demand is always a schedule with a price and a clock attached.
+Ask your sister how many meat pies she'll buy. She'll ask you, "How much?" At ₦200, three. At ₦500, one. At ₦2,000, "God forbid."
 
-**Where the analogy stops working.** Your friend's list is honest only while her income, taste and the price of alternatives hold still — the "other things equal" behind the law of demand below. Change her salary and the whole list shifts, which is a different event from moving along it.
+She didn't give you one number. She gave you a list: a price, and a quantity for it. That list is her demand.
+
+**Where the picture stops working.** She only answered a question. When it's time to bring out the money, people often buy less than they said.
 
 ## Terms used in demand
 <!-- bite: 2d803b60-6574-4996-a059-381ed836ffbd -->
 
-1. **Demand**: This is the quantity people will buy at a given price, per unit of time. Without a price and a period, "demand" is incomplete.
-2. **Individual demand schedule**: This is one person's quantities at different prices, such as $1$ kg at ₦5 rising to $5$ kg at ₦1.
-3. **Market demand schedule**: This is all buyers added together at each price. With buyers A, B and C the totals are $6, 9, 12, 15, 18$ kg at ₦5 down to ₦1.
-4. **Law of demand**: This states that, other things equal, when price falls quantity demanded rises, and when price rises it falls — opposite directions, no fixed proportion.
-## Terms used in demand continued: movements and shifts
-<!-- bite: 7b7f761d-17eb-4626-994d-265b8cc6a4b5 -->
-
-5. **Movement along the curve**: This is a change in *quantity demanded* caused only by the good's own price changing.
-6. **Shift of the curve**: This is a change in *demand* caused by anything else — income, taste, related prices, expectations, number of buyers.
-7. **Microeconomics**: This studies single decision makers — households and firms — and how prices of single goods are set.
-8. **Macroeconomics**: This studies the whole economy together: aggregate demand, output and inflation.
-
-## Desire is not demand
-<!-- bite: 1e1ad192-3a55-44a3-8b0c-43a8c4a12acb -->
-
-A desire becomes demand only when you have the means and are willing to spend. Wanting a fan is a desire. Having the money and being ready to pay for it is demand.
-
-So demand has three parts: the **desire** for the good, the **resources** (ability to pay) and the **willingness** to pay.
+1. **Demand schedule**: This is a table of prices, and the quantity bought at each one.
+2. **Demand curve**: This is the same table drawn on a graph. We call it a curve even when it's a straight line.
+3. **Market demand**: This is the demand of all the buyers added together.
+4. **Substitutes**: These are goods that can replace each other, such as tea and coffee.
+5. **Complements**: These are goods used together, such as cars and petrol.
+6. **Income**: This is the money you earn in a period.
 
 ## Micro and macro
 <!-- bite: a96e5771-ef1d-488a-a9b6-a0d312552c54 -->
 
-Demand belongs to one half of economics.
+Economics has two halves:
 
-- **Microeconomics** studies single decision makers: households and firms, how prices of goods are set, and how resources are shared between different goods.
-- **Macroeconomics** studies the whole economy (aggregate demand, output, inflation): households, firms and government together.
+1. **Microeconomics** looks at one person, one firm or one market. What will happen to the price of tomatoes in Mile 12?
+2. **Macroeconomics** looks at the whole country. Why are all prices rising? How many people have no job?
 
-The central problems of any economy are **what to produce, how to produce and for whom to produce**. They exist because wants are unlimited, resources are scarce and scarce resources have alternative uses. (Scarcity again, from [[engineering-economics/01-introduction-to-engineering-economics|lesson 01]].) Maximising private profit is not one of the central problems.
+*Micro* means small and *macro* means large. Demand for one good is micro.
 
-## The demand schedule
+Both of them come from the same problem: people want more than there is. So every country must answer three questions, called the **central problems of an economy**: **what** to produce, **how** to produce it, and **for whom**.
+
+## The demand schedule and the demand curve
 <!-- bite: e32f6e87-d7bb-42fc-8a71-ad0cc1967641 -->
 
-A **demand schedule** is a table of the quantities demanded at different prices.
+Here is the demand of three buyers for a small market, added together:
 
-- **Individual** demand schedule: one person's demand. Example: 1 kg at ₦5, 2 kg at ₦4, 3 kg at ₦3, 4 kg at ₦2, 5 kg at ₦1.
-- **Market** demand schedule: add up all buyers at each price. With three buyers A, B and C the market totals are 6, 9, 12, 15 and 18 kg at ₦5, 4, 3, 2 and 1.
+| Price (₦ a kg) | 5 | 4 | 3 | 2 | 1 |
+| --- | --- | --- | --- | --- | --- |
+| Quantity (kg) | 6 | 9 | 12 | 15 | 18 |
 
-**Why the demand schedule matters:** it shows how demand changes when price changes, it is the base for elasticity, it explains the law of demand, and together with the supply schedule it decides the market price. Businesses use it to forecast the rise in sales from a price cut.
+To draw the curve, put the **price up the side** and the **quantity along the bottom**.
 
-## Worked example 1: building a market schedule from four buyers
+![Market demand curve from the lecture's schedule: price in naira on the vertical axis from 0 to 6 and quantity in kilograms on the horizontal axis from 0 to 20, with points at 6 kg for 5 naira, 9 kg for 4 naira, 12 kg for 3 naira, 15 kg for 2 naira and 18 kg for 1 naira, joined by a straight line sloping down to the right](images/ee-demand-curve.svg)
+
+It goes down from left to right. A lower price, a bigger quantity.
+
+Why do firms care about this table? Because it shows how many they can sell at each price, so they can choose a price and plan how much to make.
+
+## Worked example 1: adding four buyers
 <!-- bite: 25f94761-6b4a-4b8d-b5b8-b28eb7a4ac91 -->
 
-**Formula.** Market quantity at each price $=$ sum of all buyers' quantities at that price. (The three-buyer version above totals $6,9,12,15,18$ kg the same way.)
+**The question.** Four buyers want tomatoes each week:
 
-**Knowns:** four buyers A–D, quantities (kg a week) at prices ₦120/100/80/60: A $1,2,3,4$; B $2,3,4,5$; C $2,2,2,2$; D $3,5,7,9$. **Want:** the market quantity at each price $=?$
+| Price (₦ a kg) | A | B | C | D |
+| --- | --- | --- | --- | --- |
+| 120 | 1 | 2 | 2 | 3 |
+| 100 | 2 | 3 | 2 | 5 |
+| 80 | 3 | 4 | 2 | 7 |
+| 60 | 4 | 5 | 2 | 9 |
 
-**Put in the values:**
+Find the market demand at each price.
 
-| Price (₦/kg) | A | B | C | D | Market |
-| --- | --- | --- | --- | --- | --- |
-| 120 | 1 | 2 | 2 | 3 | **8** |
-| 100 | 2 | 3 | 2 | 5 | **12** |
-| 80 | 3 | 4 | 2 | 7 | **16** |
-| 60 | 4 | 5 | 2 | 9 | **20** |
+**The formula.** $\text{Market demand} = \text{A} + \text{B} + \text{C} + \text{D}$, all at the **same** price.
 
-Buyer C takes $2$ kg at every price — a necessity buyer whose schedule barely moves, the exception-in-miniature the assumptions bite names. Everyone else slides down their own schedule as price falls, and the market totals inherit that slide: $8 \to 12 \to 16 \to 20$ kg as price runs ₦120 down to ₦60.
+$$\begin{aligned}
+\text{At 120} &= 1 + 2 + 2 + 3 &&\text{add} \\
+\text{At 120} &= \mathbf{8}
+\end{aligned}$$
 
-## The demand curve
-<!-- bite: 02885281-5c29-42f4-aa44-0ac5ade35865 -->
+$$\begin{aligned}
+\text{At 100} &= 2 + 3 + 2 + 5 &&\text{add} \\
+\text{At 100} &= \mathbf{12}
+\end{aligned}$$
 
-Plotting price on the vertical axis and quantity on the horizontal axis gives a downward-sloping **demand curve**. The market curve is the sum of individual curves.
+$$\begin{aligned}
+\text{At 80} &= 3 + 4 + 2 + 7 &&\text{add} \\
+\text{At 80} &= \mathbf{16}
+\end{aligned}$$
 
-![Market demand curve from the three-buyer schedule: price in naira on the vertical axis from 0 to 6 and quantity in kilograms on the horizontal axis from 0 to 20, with points at 6 kg for 5 naira, 9 kg for 4 naira, 12 kg for 3 naira, 15 kg for 2 naira and 18 kg for 1 naira, joined by a straight line sloping down to the right](images/ee-demand-curve.svg)
+$$\begin{aligned}
+\text{At 60} &= 4 + 5 + 2 + 9 &&\text{add} \\
+\text{At 60} &= \mathbf{20}
+\end{aligned}$$
 
-The curve slopes down: the lower the price, the more people buy. That's the law of demand.
+![The market demand curve of the four buyers: 8 kg at 120 naira, 12 at 100, 16 at 80 and 20 at 60](images/ees-29-market.svg)
 
-## Worked example 2: the law of demand, traced on the schedule
-<!-- bite: c7f18163-5235-4b83-942f-bceb513a37d7 -->
-
-**Formula.** Read two rows of worked example 1's market schedule: quantity rises as the good's own price falls, other things equal.
-
-**Knowns:** market quantity $12$ kg a week at ₦100/kg, and $16$ kg at ₦80/kg. **Want:** the direction of movement $=?$
-
-**Put in the values:** price falls ₦100 $\to$ ₦80 ($-20\%$), quantity rises $12 \to 16$ kg ($+33\%$) — opposite directions, exactly the law stated next. Note there is no fixed proportion: a $20\%$ price fall produced a $33\%$ quantity rise here, which is why [[engineering-economics/30-demand-2|lesson 30]] needs elasticity rather than a percentage-copying rule. On a diagram this is a movement *down along* the curve, caused by the good's own price alone.
+Look at C: 2 kg at every price. C must have tomatoes for the stew, whatever happens. Next lesson has a name for that.
 
 ## The law of demand
 <!-- bite: d19190d7-9941-4cd7-a27c-43fc15e4cb6a -->
 
-**Other things being equal, when the price of a good falls, the quantity demanded rises, and when the price rises, the quantity demanded falls.**
+> **The law of demand states that, other things being equal, when the price of a good falls, the quantity demanded rises, and when the price rises, the quantity demanded falls.**
 
-Price and quantity move in opposite directions. There is no fixed proportion: a 10% fall in price does not necessarily give a 10% rise in demand. (How big the response is, is elasticity, in [[engineering-economics/30-demand-2|lesson 30]].)
+**Other things being equal** means that only the price moved. Your salary, your taste and the prices of other goods stayed the same. (In Latin it's *ceteris paribus*, and examiners enjoy writing it.)
 
-## Why it happens: three causes
+The law tells you the direction. It doesn't tell you how much.
+
+## Worked example 2: does this market obey the law?
+<!-- bite: c7f18163-5235-4b83-942f-bceb513a37d7 -->
+
+**The question.** The price of tomatoes falls from ₦100 to ₦80, and the quantity rises from 12 kg to 16 kg. Find the percentage change in each. Does the market obey the law of demand?
+
+**The formula.** $\text{Percentage change} = \dfrac{\text{new} - \text{old}}{\text{old}} \times 100$
+
+$$\begin{aligned}
+\text{Change in price} &= \frac{80 - 100}{100} \times 100 &&\text{subtract} \\
+\text{Change in price} &= \frac{-20}{100} \times 100 &&\text{divide, then multiply} \\
+\text{Change in price} &= \mathbf{-20\%}
+\end{aligned}$$
+
+$$\begin{aligned}
+\text{Change in quantity} &= \frac{16 - 12}{12} \times 100 &&\text{subtract} \\
+\text{Change in quantity} &= \frac{4}{12} \times 100 &&\text{divide, then multiply} \\
+\text{Change in quantity} &= \mathbf{33.3\%}
+\end{aligned}$$
+
+One went down and the other went up, so **yes**, it obeys the law. The two percentages are not equal, and they don't have to be.
+
+## Why we buy more when the price falls
 <!-- bite: e374130e-2b2b-472b-ac5d-8eacb8cba785 -->
 
-1. **Diminishing marginal utility:** each extra unit gives less satisfaction, so a buyer will only take more at a lower price. **Marginal utility (MU)** is the extra satisfaction from one more unit.
-2. **Income effect:** when the price falls, your real income rises, so you can buy more.
-3. **Substitution effect:** when the price of a good falls, it becomes cheaper than substitutes, so people switch to it.
+1. **Diminishing marginal utility.** On a hot day, your first bottle of cold zobo is heaven. The second is nice. The third is okay. By the fourth, somebody must pay you to drink it. Each extra bottle gives you less joy, so you'll buy it only if it's cheaper. **Utility** means the satisfaction you get. **Marginal** means from one more.
+2. **The income effect.** When the price falls, your money goes further. It's as if you became a little richer.
+3. **The substitution effect.** When fish gets cheaper and meat doesn't, some people leave meat and buy fish.
 
-Your first cold bottle of zobo on a hot afternoon is heaven. The second is nice. By the fourth you don't want it even free. That falling satisfaction is diminishing marginal utility.
-
-## Assumptions and exceptions
+## When the law fails
 <!-- bite: 43c6b0e6-a70c-4275-af93-57f0e3244344 -->
 
-**Assumptions (the "other things equal"):** the buyer's income is unchanged, tastes are unchanged, prices of substitutes and complements are unchanged, no new close substitute appears, and the good has no prestige value.
+The law has assumptions. It needs your income, your taste and the prices of other goods to stay the same. And even then, there are exceptions:
 
-**Exceptions (where the law seems to fail):**
+1. **Necessities.** Salt or medicine: you buy about the same amount at any price.
+2. **Fear of tomorrow.** If people hear that fuel will be more expensive next week, they rush to buy today, even at a higher price.
+3. **Show-off goods.** Some people buy a gold watch **because** it's expensive. If it were cheap, they wouldn't want it.
+4. **Giffen goods.** These are very basic foods that poor people buy **more** of when the price rises. When bread gets expensive, a poor family can't afford meat any more, so they fill the space with even more bread. They're named after Sir Robert Giffen.
+5. **Ignorance.** Some buyers think that a higher price means better quality.
+6. **Habit.** A smoker keeps smoking.
 
-- Changes in habit, custom or income.
-- Necessities of life such as flour: demand hardly changes with price.
-- Fear of a future shortage or a future price rise makes people buy more now at today's price.
-- Articles of distinction (prestige goods): a higher price raises demand.
-- **Giffen goods:** very basic inferior goods, named after Sir Robert Giffen, who observed low-paid workers buying more bread after its price rose, because they could no longer afford meat. Less is bought when the price falls and more when it rises.
-- Ignorance: a buyer who does not know the old price may buy more after a rise.
-
-## Movement along the curve, or a shift
+## Moving along the curve, or shifting it
 <!-- bite: e46d8fee-9e55-40a5-9d92-f7d334bba164 -->
 
-This is a favourite exam trap.
+This is the examiner's favourite trap. Two sentences sound the same, but they are not:
 
-- **Movement along the curve** (a change in *quantity demanded*) is caused only by a change in the good's own price.
-- **A shift of the curve** (a change in *demand*) is caused by anything else: income, taste, the price of related goods (substitutes and complements), expected future prices or the number of buyers.
+1. "The **quantity demanded** rose." The price of the good itself fell. You **move along** the same curve.
+2. "The **demand** rose." Something else changed. The **whole curve shifts**.
 
-A change in the *supply* of the good does not shift the demand curve.
+What can shift it?
 
-If garri gets cheaper, you move down the garri demand curve. If your salary rises, the whole garri demand curve shifts. Demand tells us how buyers react to price. [[engineering-economics/30-demand-2|Lesson 30]] measures how strongly.
+1. **Income.** Salaries rise, so people buy more at every price.
+2. **Taste.** A celebrity wears it, and suddenly everybody wants it.
+3. **The price of a related good.** If coffee gets expensive, the demand for tea rises.
+4. **What people expect.** "It will be scarce next month."
+5. **The number of buyers.** A new university opens in the town.
 
-## Worked example 3: movement against shift, three traced cases
+Right is more, left is less.
+
+![Two small graphs. Left: the price of garri falls and the point slides down along the same curve. Right: salaries rise and the whole curve moves to the right](images/ees-29-two-moves.svg)
+
+## Worked example 3: three stories about garri
 <!-- bite: 764a8046-3548-45c5-b3d5-dd9a671231be -->
 
-**Formula.** Own price changed $\Rightarrow$ movement along the curve. Anything else changed $\Rightarrow$ shift of the whole curve.
+**The question.** In each story, does the demand curve for garri move or not? (a) The price of garri falls. (b) Workers get a higher salary, and they buy more garri at every price. (c) Farmers have a very good harvest of cassava.
 
-**Knowns:** (a) garri price falls; (b) salaries rise across the market; (c) garri supply increases. **Want:** movement or shift for each $=?$
+**The rule.** Ask one question: what changed first? If it's the price of garri, you move along the curve. If it's something else about the **buyers**, the curve shifts.
 
-**Put in the values:**
+1. **(a)** The price of garri changed. **Move along** the curve, down and to the right. The quantity demanded rises.
+2. **(b)** The buyers' income changed. The whole curve **shifts to the right**.
+3. **(c)** The harvest is about the **sellers**. It shifts the supply curve, not the demand curve. Then the price falls, and buyers **move along** their curve.
 
-## Worked example 3 continued: three cases traced
-<!-- bite: 84cee8e5-85af-40a2-bc8a-9d151b897e78 -->
+Story (c) catches many people. A good harvest never shifts demand.
 
-1. **Garri gets cheaper:** own price down $\Rightarrow$ buyers move **down along** the garri demand curve (worked example 2's event). Quantity demanded rises; demand itself is unchanged.
-2. **Salaries rise:** income up $\Rightarrow$ buyers want more garri *at every price*, so the whole curve **shifts right** (D1 → D2 below). At the unchanged price, quantity is higher than the old curve allowed at any point — no movement along D1 reaches it.
-3. **Garri supply increases:** supply does not move demand at all. The demand curve stays put; the market price falls *because* the supply curve moved ([[engineering-economics/33-supply-and-market-equilibrium|lesson 33]]), and only then do buyers walk down along D1.
+## Your turn: noodles and bread
+<!-- bite: 806aa6f3-f917-4e17-afb1-e0e9bc43c8dd -->
 
-## Seeing worked example 3
-<!-- bite: c60b6ad1-7e4a-4697-846f-5dfd67b8bc6e -->
+The price of bread rises, and people begin to buy more noodles. What happens to the demand curve for noodles? What happens on the demand curve for bread?
 
-![Demand curves shifting and moving: the original market demand through quantities 6, 9, 12, 15 and 18 kilograms at prices 5 to 1 naira, a rightward shift to a new curve when income rises, and a movement down along the original curve when the price itself falls](images/ee-29-shift.svg)
+<details><summary>Check</summary>
 
-Case 3 is the classic trap: supply changes never shift demand. If your answer moves the demand curve for a supply story, redraw it.
+**Noodles:** the price of a substitute changed, not the price of noodles. So the demand curve for noodles **shifts to the right**.
+
+**Bread:** its own price changed. So you **move along** the demand curve for bread, up and to the left.
+
+</details>
 
 ## Common pitfalls
 <!-- bite: 78f995e6-c024-4114-8bfb-94aa09da38fc -->
 
-1. **Stating demand without price or period.** "Demand for mangoes is 100 kg" is meaningless until price and time are attached (worked example 1's schedule header carries both).
-2. **Calling desire demand.** Wanting a fan without money or willingness is desire only (the bite above). All three parts must be present.
-3. **Adding schedules at different prices.** Market totals sum buyers *at the same price* (worked example 1's columns). Summing across prices builds a number with no meaning.
-4. **Expecting a fixed proportion.** A 20% price fall giving 33% more quantity (worked example 2) breaks no law — proportionality is elasticity's territory ([[engineering-economics/30-demand-2|lesson 30]]).
-5. **Shifting the curve for an own-price change.** Price down $\Rightarrow$ movement along (worked example 3, case 1). Only non-price causes shift.
-6. **Shifting demand for a supply change.** Supply moves its own curve and the market price; demand curve stays (worked example 3, case 3). Exam favourite, still missed.
+1. **Giving demand without a price and a period.**
+2. **Calling a wish demand.** No money, no demand.
+3. **Adding quantities at different prices.** Add across one row of the table.
+4. **Putting the price along the bottom of the graph.** In economics, it goes up the side.
+5. **Shifting the curve because the good's own price changed.** That's a movement along it.
+6. **Shifting demand because of a harvest or a factory.** That's supply.
 
 ## Limits: other things are never equal
 <!-- bite: 3ae6bdac-a2ae-47db-8cfa-98a48ea85991 -->
 
-- **Ceteris paribus is a modelling cage.** Income, tastes and related prices move together in reality, so the clean movement-versus-shift split is an accounting device for causes, not a claim that only one moves at a time.
-- **Schedules are snapshots of stated intentions.** Surveyed quantities demanded may not survive contact with a real purchase; the exceptions list (habit, prestige, Giffen goods, shortage fears) marks where the downward slope itself can fail.
-- **Aggregation hides the buyers.** Worked example 1's buyer C never moves; the market curve averages her stubbornness with D's responsiveness. Policy aimed at "the market" from the total alone can miss who actually responds to a price.
+1. In real life, many things change on the same day. Prices rise, salaries rise and the taste changes, so it's hard to see which one moved the buyers.
+2. A demand schedule is often made by asking people. People say one thing and do another.
+3. The market curve hides the people. It can fall smoothly while buyer C never changes at all.
 
 ## Check your understanding
 <!-- bite: 02f11364-3cb4-42dc-aafb-ae3f00ebc7a9 -->
@@ -271,14 +316,14 @@ Try each one before you open the answer.
 ## Check your understanding: worked problems
 <!-- bite: 306898e8-42d3-4a47-8ad1-08724fb8f926 -->
 
-Work each one out on paper first, then type your answer.
+Take a pen, a paper and a calculator for these.
 
 1. <!-- q: exact id="31e470f1" answer="28" -->
    At a price of ₦250, buyer A wants 5 loaves, B wants 9, C wants 11 and D wants 3. They are the only buyers. What is the market quantity demanded at ₦250?
 
    <details><summary>Answer</summary>
 
-   $5 + 9 + 11 + 3 = \mathbf{28}$ loaves — add all buyers *at the same price*.
+   $5 + 9 + 11 + 3 = \mathbf{28}$ loaves, add all buyers *at the same price*.
 
    </details>
 
@@ -287,7 +332,7 @@ Work each one out on paper first, then type your answer.
 
    <details><summary>Answer</summary>
 
-   $42 - 30 = \mathbf{12}$ kg a week — a movement along the curve, caused by the good's own price.
+   $42 - 30 = \mathbf{12}$ kg a week, a movement along the curve, caused by the good's own price.
 
    </details>
 
@@ -297,30 +342,34 @@ Work each one out on paper first, then type your answer.
    - [ ] A movement up along the curve
    - [x] The curve shifts to the right
    - [ ] The curve shifts to the left
-   - [ ] Nothing — tastes never shift demand
+   - [ ] Nothing, tastes never shift demand
 
    <details><summary>Answer</summary>
 
-   The curve shifts right. Taste is a non-price cause, so demand itself changes at every price (worked example 3, case 2's logic).
+   The curve shifts right. Taste is a non-price cause, so demand itself changes at every price.
 
    </details>
 
 ## Before moving on
 <!-- bite: 31ceedfa-dd55-4013-8ab7-2afc8c813b4c -->
 
-You can define demand, build and draw demand schedules, state the law of demand with its causes, assumptions and exceptions, and tell a movement from a shift. **Next:** [[engineering-economics/30-demand-2|Demand 2]]: elasticity of demand.
+You can say what demand is, draw it, and tell a movement from a shift. If you can explain why a good cassava harvest doesn't shift demand, move on.
+
+**Next:** [[engineering-economics/30-demand-2|Demand 2]]. The law says that people buy less when the price rises. But buyer C never moved, and buyer D ran away. How do you measure how strongly people react?
 
 ## Related
 <!-- bite: 69a5d170-d98d-4bba-84e6-f1d4e7f7942f -->
 
-- Previous: [[engineering-economics/28-break-even-analysis-3|28 — Break-Even Analysis 3]] — CVP's constant-price world, which demand now explains.
-- [[engineering-economics/index|Engineering economics map]]
+- [[engineering-economics/33-supply-and-market-equilibrium|Supply and Market Equilibrium]]: the sellers' side, and where the two meet.
+- [[engineering-economics/index|Engineering Economics]]: all the lessons in order.
 
 ## About this lesson
 <!-- bite: beebc177-4ab2-401f-8e45-bcb8e70a0c7e -->
 
-**Level:** Beginner. **Covers:** micro and macro, the central problems, the definition and parts of demand, demand schedules and curves, the law of demand with causes, assumptions and exceptions, and movements versus shifts, in three traced worked examples (building a four-buyer market schedule, the law traced on that schedule against the lecture curve, and movement-versus-shift cases including the supply trap, pictured with shifted curves), with pitfalls and limits bites and a worked-problems set.
+Part 1 of 2 on demand.
 
-**Where it sits:** part 1 of 2 on demand, and the start of part 8.
+**Level:** Beginner.
 
-**Source:** the author's own GEG 501 note, sections 11 and 14.4 (textbook material and the ESCA practice booklet). The demand curve comes from `scripts/diagrams/engineering_economics.py`.
+**Covers:** micro and macro, the central problems of an economy, demand, the demand schedule and curve, the law of demand with its causes and exceptions, and movement against shift, with three worked examples.
+
+**Source:** the author's own GEG 501 note, sections 11 and 14.4. The amounts are made-up numbers.

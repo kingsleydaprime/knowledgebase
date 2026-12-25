@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 380" width="700" height="380" role="img">
+<title>Average cost a year of the new generator if kept 1 to 6 years, without interest. Loss of value a year falls: 400, 300, 250, 212.5, 190, 167 thousand. Running cost a year rises: 200, 220, 247, 290, 344, 407 thousand. The total is lowest, 496,667 naira, at 3 years</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Average cost a year, if you keep it for…</text>
+<rect x="20.0" y="42.0" width="16.0" height="16.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="44.0" y="55.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">value it loses</text>
+<rect x="190.0" y="42.0" width="16.0" height="16.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="214.0" y="55.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">running it</text>
+<rect x="40.0" y="170.0" width="80.0" height="140.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="40.0" y="100.0" width="80.0" height="70.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="80.0" y="92.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">600,000</text>
+<text x="80.0" y="332.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1 year</text>
+<rect x="145.0" y="205.0" width="80.0" height="105.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="145.0" y="128.0" width="80.0" height="77.0" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="185.0" y="120.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">520,000</text>
+<text x="185.0" y="332.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2 years</text>
+<rect x="250.0" y="222.5" width="80.0" height="87.5" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="250.0" y="136.2" width="80.0" height="86.3" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="290.0" y="128.2" font-size="14" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">496,667</text>
+<text x="290.0" y="332.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3 years</text>
+<rect x="355.0" y="235.6" width="80.0" height="74.4" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="355.0" y="134.1" width="80.0" height="101.5" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="395.0" y="126.1" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">502,500</text>
+<text x="395.0" y="332.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4 years</text>
+<rect x="460.0" y="243.5" width="80.0" height="66.5" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="460.0" y="123.1" width="80.0" height="120.4" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="500.0" y="115.1" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">534,000</text>
+<text x="500.0" y="332.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5 years</text>
+<rect x="565.0" y="251.7" width="80.0" height="58.3" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="565.0" y="109.3" width="80.0" height="142.3" fill="#f59e0b" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="605.0" y="101.3" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">573,333</text>
+<text x="605.0" y="332.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6 years</text>
+<line x1="30.0" y1="310.0" x2="670.0" y2="310.0" stroke="#1f2933" stroke-width="1.8"/>
+<text x="20.0" y="364.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">Blue shrinks, orange grows. The lowest column is 3 years.</text>
+</svg>

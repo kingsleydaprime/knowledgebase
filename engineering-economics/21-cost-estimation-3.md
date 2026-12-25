@@ -4,165 +4,244 @@ id: bfac501b-cf97-4c86-87dd-a576a0d0324b
 
 # Cost Estimation 3: The Learning Curve, Errors and Best Practices
 
-**The learning curve, also called the experience curve, describes how the cost per unit falls as production experience grows.**
+**The first one you make is always the slowest and the most expensive.**
 
 ## Before you start
 <!-- bite: d2a8cada-8024-4ab5-8417-b879213982b6 -->
 
-You should know parametric estimation, C = aX^b, from [[engineering-economics/20-cost-estimation-2|Cost Estimation 2]].
+You should know powers and the formula $C = aX^b$ from [[engineering-economics/20-cost-estimation-2|Cost Estimation 2]].
 
-After this lesson you will be able to:
+By the end of this lesson you can:
 
-1. explain the learning curve and what an 80% learning curve means, and work out the cost of a later unit;
-2. give the managerial implications of the learning curve;
-3. list the causes of error in cost estimation, including scope creep, and the best practices that reduce them.
+1. find the hours for any unit on a learning curve;
+2. say what the learning curve means for a manager;
+3. list the causes of error in cost estimation, including scope creep;
+4. list the best practices that make an estimate safer.
 
 ## What the learning curve is
 <!-- bite: bdd26dd8-c25a-4d6b-a66b-3a93f8535688 -->
 
-Why does the 100th identical unit take much less labour than the 1st? Think of the first time you tied a tie, or cooked egusi soup on your own. Slow, many mistakes. By the tenth time you're fast. Factories are the same: workers learn the job, find shortcuts and make fewer errors, so each unit takes less time than the one before.
+Do you remember the first time you cooked egusi soup alone? You checked the phone after every step, and it took you two hours. By the tenth time, you were also talking to somebody and washing plates.
 
-The learning curve has the same shape as the parametric equation from [[engineering-economics/20-cost-estimation-2|lesson 20]], but now the power is negative, so cost falls as output rises:
+Factories are the same. The first unit is slow, because the workers are still learning. Then they find shortcuts and make fewer mistakes, so each unit takes less time.
 
-$$Y = aX^{b} \quad (b < 0)$$
+> **The learning curve shows that the labour time or cost of each unit falls by a fixed percentage every time the total number of units made doubles.**
 
-Y is the cost per unit, X is the cumulative output, and a is the cost of the first unit.
+Read the end again: every time the total **doubles**. From 1 to 2, from 2 to 4, from 4 to 8. Not for every new unit.
 
-## Seeing the learning curve formula
-<!-- bite: 9c02f903-b4c3-4c63-b2fe-0500da97c49b -->
-
-![Learning curve on a fresh 90 percent rate with first unit 250 hours: hours per unit fall along Y equals 250 X to the power minus 0.152, reaching about 165 hours at unit 16, each doubling of output cutting hours to 90 percent](images/ee-lonely21-curve.svg)
-
-The formula above drawn: $Y = aX^{b}$ with $b < 0$ falls steeply at first, then flattens — practice pays most on the earliest units.
+So if you estimate a job of 100 units with the time of the first one, your price will be far too high, and somebody else will get the contract.
 
 ## Think of it like this
 <!-- bite: bf42879b-5994-4496-a341-703f4d1b7034 -->
 
-Learning to ride a bicycle: the first wobbly circuit of the yard takes concentration, corrections, a fall or two. By the tenth circuit you are barely thinking. Factories repeat the same trick at production scale — early units are slow and error-prone, later units roll off faster, because the crew has practised the identical job thousands of times.
+When you got your first phone, you typed with one finger. After 10 messages you were better. After 20, better again. After 1,000 messages you typed fast. And from 1,000 to 1,010? No difference at all.
 
-**Where the analogy stops working.** A bicycle circuit's improvement slows and levels off at comfortable speed; so does a learning curve, flattening after many units. And the curve assumes the *same* job repeated by a stable crew — redesign the bicycle mid-practice and the learning resets.
+You improve a lot at the beginning, and then slowly. That's why we count in doubles.
+
+**Where the picture stops working.** Your fingers are always yours. In a factory, workers leave, and the new ones start learning again.
 
 ## Terms used in the learning curve
 <!-- bite: 1f46a3f9-137b-4090-bc62-b9c47f20ad90 -->
 
-1. **Learning curve**: This is also called the experience curve. It describes cost per unit falling as cumulative output grows: $Y = aX^{b}$ with $b < 0$, where $Y$ is cost per unit, $X$ cumulative output and $a$ the first unit's cost.
-2. **Learning rate**: This is the percentage unit cost falls to at each doubling of cumulative output — $80\%$ means each doubling costs $80\%$ of the previous unit's cost. The exponent is $b = \frac{\log(\text{rate})}{\log 2}$.
-3. **Scope creep**: This is a project quietly growing beyond what was planned and costed — small additions, none estimated, together blowing the budget.
-4. **Contingency allowance**: This is an extra amount added to an estimate for unnamed things going wrong.
+1. **Learning rate**: This is the percentage that remains after each doubling. With an 80% learning rate, the next one takes 80% of the time, so it falls **by** 20%.
+2. **Cumulative output**: This is all the units you've made since the beginning, added together.
+3. **Scope**: This is everything that the project has agreed to do.
+4. **Scope creep**: This is when the project grows little by little, and nobody adds the cost.
+5. **Contingency allowance**: This is extra money in the estimate for things that you can't name yet.
 
-## The 80% learning curve
+## The easy way: count the doublings
 <!-- bite: f4fc9423-233d-46cd-a000-40907ec12c32 -->
 
-If labour hours fall 20% each time output doubles, an **80% learning curve** applies. Each time cumulative output doubles, the cost of the next unit is 80% of what it was.
+If the learning rate is 80% and the first unit takes 100 hours:
 
-**Worked example 1: hours at each doubling, and at any unit.** **Formula.** At doublings, hours multiply by $0.80$ each time; at any unit $X$, $Y = aX^{b}$ with $b = \frac{\log 0.8}{\log 2}$.
-
-**Knowns:** first unit $a = 100$ hours, learning rate $80\%$. **Want:** hours at units $2$, $4$, $8$ $=?$ and at unit $10$ $=?$
-
-## Worked example 1 continued: hours at each doubling
-<!-- bite: 55301dda-ac16-43dc-92c5-d308764e79a0 -->
-
-| Unit | Hours |
-| --- | --- |
-| 1 | 100 |
-| 2 | 80 |
-| 4 | 64 |
-| 8 | 51.2 |
-
-The exponent is $b = \frac{\log 0.8}{\log 2} = -0.322$, so you can find any unit, not just doubles: unit 10 takes $100 \times 10^{-0.322} \approx \mathbf{47.7}$ hours. This worked table was added for this lesson.
-
-## Seeing worked example 1
-<!-- bite: 7d0c7d39-c56a-4f31-8f53-1170e872f28d -->
+| Unit | Working | Hours |
+| --- | --- | --- |
+| 1 | | 100 |
+| 2 | 100 × 0.80 | 80 |
+| 4 | 80 × 0.80 | 64 |
+| 8 | 64 × 0.80 | 51.2 |
 
 ![Learning curve on an 80 percent rate with first unit 100 hours: hours per unit fall to 80 at unit 2, 64 at unit 4 and 51.2 at unit 8, following Y equals 100 X to the power minus 0.322, flattening as cumulative output grows](images/ee-21-curve.svg)
 
-It is used in manufacturing, defence projects and aircraft production.
+Look at the shape. It falls fast, and then it becomes nearly flat.
 
-## Worked example 2: an 85% curve, by doublings and by exponent
+So for unit 2, 4, 8, 16 and so on, count how many times you doubled, and multiply by the rate that many times.
+
+## Worked example 1: an 85% curve
 <!-- bite: 4ba9e66b-3f21-4bfe-91ab-fc30c8efdc6f -->
 
-**Formula.** Doublings: multiply by the learning rate each doubling. Any unit: $Y = aX^{b}$, $b = \frac{\log(\text{rate})}{\log 2}$.
+**The question.** The first unit of a machine takes 400 hours, and the learning rate is 85%. How many hours does unit 16 take?
 
-**Knowns:** first unit $a = 400$ hours, learning rate $85\%$. **Want:** hours at units $2$, $4$, $8$, $16$ $=?$ and at unit $10$ $=?$
+**The formula.** $\text{Hours} = a \times r^{\,\text{number of doublings}}$
 
-## Worked example 2 continued: doublings and the exponent
-<!-- bite: b6fc8022-330d-4459-aa63-8a7b15bff05f -->
+**What we know:** $a$ = 400, $r$ = 0.85. **What we want:** the hours of unit 16 = ?
 
-**Put in the values:** unit 2: $400 \times 0.85 = 340$; unit 4: $340 \times 0.85 = 289$; unit 8: $289 \times 0.85 = 245.65$; unit 16: $245.65 \times 0.85 = \mathbf{208.80}$ hours. By exponent, $b = \frac{\log 0.85}{\log 2} = -0.2345$, so unit 10: $400 \times 10^{-0.2345} = \mathbf{233.13}$ hours — between the unit-8 and unit-16 doublings, exactly where the curve in worked example 1 would put it.
+Count the doublings: 1 → 2 → 4 → 8 → 16. That's **4**.
+
+$$\begin{aligned}
+\text{Hours} &= a \times r^4 &&\text{put the values in} \\
+\text{Hours} &= 400 \times 0.85^4 &&\text{find the power} \\
+\text{Hours} &= 400 \times 0.52201 &&\text{multiply} \\
+\text{Hours} &= \mathbf{208.80}
+\end{aligned}$$
 
 ![An 85 percent learning curve with first unit 400 hours: hours fall to 340 at unit 2, 289 at unit 4, 245.65 at unit 8 and 208.80 at unit 16, each doubling of cumulative output cutting hours to 85 percent of what they were](images/ee-21-doubles85.svg)
 
-## Learning curve: managerial implications (general knowledge)
+**208.8 hours**, about half of the first one.
+
+## The formula for any unit
+<!-- bite: c097f9bd-5a2c-42e2-868b-27b1fea906a3 -->
+
+What about unit 10? You can't reach 10 by doubling. For that there is a formula:
+
+$$Y = aX^b, \qquad b = \frac{\log r}{\log 2}$$
+
+1. $Y$ is the hours (or cost) of unit number $X$.
+2. $a$ is the hours of the first unit.
+3. $r$ is the learning rate as a decimal.
+4. $b$ comes out **negative**, because the hours fall.
+
+Don't be afraid of the log. It's a key on your calculator. Type log 0.8, divide by log 2, and you get −0.3219. You don't need to know more than that here.
+
+It's the parametric formula of [[engineering-economics/20-cost-estimation-2|lesson 20]], with a minus power.
+
+## Worked example 2: the tenth unit
+<!-- bite: 84df1d7b-a2f5-4426-a30f-98f51ffebdd0 -->
+
+**The question.** The first unit takes 100 hours, and the learning rate is 80%. How many hours does unit 10 take?
+
+**The formulas.** $b = \dfrac{\log r}{\log 2}$, then $Y = aX^b$
+
+**What we know:** $a$ = 100, $r$ = 0.80, $X$ = 10. **What we want:** $Y$ = ?
+
+$$\begin{aligned}
+b &= \frac{\log r}{\log 2} &&\text{put the value in} \\
+b &= \frac{\log 0.80}{\log 2} &&\text{use the log key} \\
+b &= \frac{-0.09691}{0.30103} &&\text{divide} \\
+b &= -0.3219
+\end{aligned}$$
+
+$$\begin{aligned}
+Y &= aX^b &&\text{put the values in} \\
+Y &= 100 \times 10^{-0.3219} &&\text{find the power} \\
+Y &= 100 \times 0.47654 &&\text{multiply} \\
+Y &= \mathbf{47.65}
+\end{aligned}$$
+
+![The 80 percent learning curve. Unit 8 takes 51.2 hours, unit 10 takes 47.7 hours and unit 16 takes 41 hours](images/ees-21-tenth.svg)
+
+**About 47.7 hours.** Does it make sense? Unit 8 took 51.2 hours, and unit 16 will take 51.2 × 0.80 = 40.96. Our answer is between them. Good.
+
+## Worked example 3: pricing the whole order
+<!-- bite: c3308203-de8e-49cd-88cc-afac2843ad72 -->
+
+**The question.** A workshop must build 4 identical gates. The first takes 50 hours and the learning rate is 90%. Labour costs ₦2,000 an hour. Unit 3 takes 42.31 hours. What is the labour cost of the whole order? What would you say if you forgot about learning?
+
+**The formula.** $\text{Labour cost} = \text{total hours} \times \text{cost of an hour}$
+
+**What we know:** unit 1 = 50 hours, unit 3 = 42.31 hours. **What we want:** the total = ?
+
+1. Unit 2 is one doubling: 50 × 0.90 = 45
+2. Unit 4 is two doublings: 45 × 0.90 = 40.5
+
+$$\begin{aligned}
+\text{Total hours} &= \text{unit 1} + \text{unit 2} + \text{unit 3} + \text{unit 4} &&\text{put the values in} \\
+\text{Total hours} &= 50 + 45 + 42.31 + 40.5 &&\text{add} \\
+\text{Total hours} &= 177.81
+\end{aligned}$$
+
+$$\begin{aligned}
+\text{Labour cost} &= \text{total hours} \times \text{cost of an hour} &&\text{put the values in} \\
+\text{Labour cost} &= 177.81 \times 2{,}000 &&\text{multiply} \\
+\text{Labour cost} &= \mathbf{355{,}620}
+\end{aligned}$$
+
+![Hours for each of the four gates: 50, 45, 42.31 and 40.5. A dashed line at 50 shows what you say if you forget about learning](images/ees-21-gates.svg)
+
+If you forget about learning, you say 4 × 50 = 200 hours, which is 200 × 2,000 = ₦400,000. That is ₦44,380 too much, and your competitor may win the job with that difference.
+
+## What it means for a manager
 <!-- bite: 0946b832-5830-4c0d-96b1-d821ef834ec6 -->
 
-A question on the learning curve usually also asks what it means for managers:
+Examiners love this part.
 
-- **Cost estimating and budgeting:** do not use the cost of the first unit for the whole job. Estimate later units using the curve.
-- **Pricing and bidding:** a firm that is further down the curve can bid lower and still earn a profit. Some firms price low early to win volume and move down the curve faster.
-- **Labour planning and scheduling:** hours needed per unit fall, so fewer workers or less time are needed as production continues.
-- **Competitive strategy:** a larger market share means more cumulative output, so lower unit cost, which is a barrier to new competitors.
-
-## More implications, and the limits
-<!-- bite: 5a8d1dc2-d1fb-4428-a4d8-b3c3acdaf06a -->
-
-- **Make or buy and capacity:** the saving from repetition helps decide whether to produce in-house.
-- **Training and motivation:** training, good supervision and stable crews speed up learning.
-- **Limits:** the curve flattens after many units; it assumes the same product, stable workers and no major change in process; and the learning rate (80%, 90%) is an estimate.
+1. **Estimating:** don't use the first unit's cost for the whole job.
+2. **Pricing:** a firm that has made many units can offer a lower price and still make a profit. Some firms start with a low price on purpose, to sell more and learn faster.
+3. **Planning workers:** later units need fewer hours. So you need fewer workers, or you can promise an earlier date.
+4. **Competition:** a new competitor starts at the top of the curve, with a higher cost. Your experience protects you.
+5. **Make or buy:** if you'll make thousands, learn to make it yourself. If you need three, buy it.
+6. **Training:** good training and workers who stay make the learning faster.
 
 ## Causes of error in cost estimation
 <!-- bite: 1b3fd44b-27c3-41eb-8bc7-0e7914aacde7 -->
 
-Even with good techniques, estimates go wrong. The five usual causes:
+Even with good formulas, estimates go wrong. These are the usual five:
 
-1. Ignoring inflation.
-2. Over-optimism bias.
-3. Poor data quality.
-4. **Scope creep:** the project quietly grows beyond what was planned and costed.
-5. Technological uncertainty.
+1. **Ignoring inflation.** Using last year's price for next year's work.
+2. **Too much optimism.** "Rain won't fall. Nobody will be sick."
+3. **Poor data.** The old records are incomplete, or for a different kind of project.
+4. **Scope creep.** The project grows quietly.
+5. **New technology.** Nobody has done it before, so there is nothing to compare with.
 
-Scope creep is worth a picture. A client asks for a 3-bedroom bungalow. Halfway through: "add a boys' quarters". Then "make the kitchen bigger", then "a small borehole sef". Each request is small, but none was in the estimate, and together they blow the budget.
+Scope creep deserves a closer look, because it always arrives smiling. "Just a small boys' quarters at the back." "Can the kitchen be a little bigger?" "A small borehole, sef."
 
-## Worked example 3: scope creep, priced
+## Worked example 4: the bungalow that grew
 <!-- bite: e8f05737-85b6-44af-9aaa-d2ccc3160f04 -->
 
-**Formula.** Final cost $=$ estimated base $+$ every addition, costed or not; overrun $\% = \frac{\text{additions}}{\text{base}} \times 100$.
+**The question.** A bungalow was estimated at ₦85 million. During the work, the client adds a boys' quarters (₦12 million), a bigger kitchen (₦6.5 million) and a borehole (₦3.8 million). What is the final cost, and by what percentage did it pass the estimate?
 
-**Knowns:** a bungalow estimated at ₦85M. Mid-build the client adds a boys' quarters (₦12M), a bigger kitchen (₦6.5M) and a borehole (₦3.8M) — none in the estimate. **Want:** final cost $=?$ and overrun $=?$
+**The formulas.** $\text{Final cost} = \text{estimate} + \text{additions}$, then $\text{Overrun} = \dfrac{\text{additions}}{\text{estimate}} \times 100$
 
-## Worked example 3 continued: adding the additions
-<!-- bite: 4bbda865-4db3-4bbd-9fbd-52e412ec99f3 -->
+$$\begin{aligned}
+\text{Additions} &= \text{quarters} + \text{kitchen} + \text{borehole} &&\text{put the values in} \\
+\text{Additions} &= 12 + 6.5 + 3.8 &&\text{add} \\
+\text{Additions} &= 22.3
+\end{aligned}$$
 
-**Put in the values:** final cost $= 85 + 12 + 6.5 + 3.8 = \mathbf{₦107.3M}$; overrun $= \frac{22.3}{85} \times 100 = \mathbf{26.2\%}$. No single addition looks fatal; together they add a quarter to the budget — which is why scope changes must be re-estimated and re-approved, not absorbed politely.
+$$\begin{aligned}
+\text{Final cost} &= \text{estimate} + \text{additions} &&\text{put the values in} \\
+\text{Final cost} &= 85 + 22.3 &&\text{add} \\
+\text{Final cost} &= \mathbf{107.3}
+\end{aligned}$$
+
+$$\begin{aligned}
+\text{Overrun} &= \frac{\text{additions}}{\text{estimate}} \times 100 &&\text{put the values in} \\
+\text{Overrun} &= \frac{22.3}{85} \times 100 &&\text{divide, then multiply} \\
+\text{Overrun} &= \mathbf{26.2\%}
+\end{aligned}$$
 
 ![Scope creep on a bungalow budget: the estimated 85 million naira house grows by a boys quarters at 12 million, a bigger kitchen at 6.5 million and a borehole at 3.8 million, reaching 107.3 million naira, a 26.2 percent overrun from additions nobody estimated](images/ee-21-scope.svg)
+
+**₦107.3 million**, which is 26.2% more. No single addition looked dangerous. So each time the client says "just", stop, price it, and get a signature.
 
 ## Best practices
 <!-- bite: 7e99b592-2d20-4ad9-ac8b-0baec9a606b4 -->
 
-Use several methods, update estimates as the project evolves, document your adjustments clearly, include contingency allowances, and carry out sensitivity analysis.
-
-A **contingency allowance** is an extra amount added to the estimate to cover things that will go wrong but can't be named yet. Sensitivity analysis gets its own lesson (25).
-
-**Main takeaways:** cost estimation is the foundation of engineering economics. Detailed estimation gives accuracy while parametric methods give speed. Adjusting for inflation and scale is essential. Reliable estimates reduce financial project risk.
-
-That last word, risk, is where part 6 starts. An estimate is a guess about the future, and the future is not certain.
+1. **Use more than one technique,** and compare the answers. If they're far apart, find out why.
+2. **Update the estimate** as the design becomes clearer.
+3. **Write down where every number came from,** and every change you made to it.
+4. **Add a contingency allowance,** such as 10%, for the things you can't name yet.
+5. **Test it.** Ask what happens if a number is wrong. That's [[engineering-economics/25-sensitivity-analysis|sensitivity analysis]].
+6. **Control the scope.** No addition without a price.
 
 ## Common pitfalls
 <!-- bite: 4e44b7a4-388c-4e17-895f-7b207b141a33 -->
 
-1. **Costing every unit at the first unit's hours.** The curve exists precisely because unit 100 is not unit 1. Budget with the curve (worked examples 1–2) or overstate labour badly.
-2. **Applying the learning rate per unit instead of per doubling.** An 80% curve multiplies by $0.8$ when output *doubles* (1→2→4→8), not for every single unit built.
-3. **Reading the rate backwards.** 80% means hours fall **to 80%** (a 20% fall) each doubling. "Falls by 80%" would be a $0.2$ multiplier and a fantasy factory.
-4. **Absorbing scope additions without re-estimating.** Worked example 3's ₦22.3M arrived ₦12M, ₦6.5M, ₦3.8M at a time. Each addition needs its own estimate and approval.
-5. **Omitting contingency because the curve looks precise.** The fitted rate is itself an estimate (limits below). Contingency is the allowance for the curve being wrong, among other things.
-6. **Extrapolating the curve forever.** Flattening, crew turnover and process changes end the free learning. A curve fitted on units 1–16 does not promise unit 10,000.
+1. **Multiplying by the rate for every unit.** The rate is for every **doubling**.
+2. **Reading 80% as "falls by 80%".** It falls **to** 80%, so it falls by 20%.
+3. **Losing the minus in $b$.** If your hours go up, this is what happened.
+4. **Multiplying the hours of the last unit by the number of units.** Each unit has its own hours, so add them.
+5. **Treating contingency as free money.** It's for surprises, not for the bigger kitchen.
+6. **Expecting the curve to fall forever.** It becomes nearly flat.
 
-## Limits: where the curve stops learning
+## Limits: when the learning stops
 <!-- bite: 9bece21c-85e7-4ef6-bcf9-d56af63f11a7 -->
 
-- **It flattens.** After many units the crew approaches the job's physical floor; doublings stop buying $20\%$ improvements.
-- **It assumes sameness and stability.** Same product, stable workers, no major process change. Redesigns, new materials or a replaced crew reset or bend the curve.
-- **The rate is estimated.** 80% versus 85% versus 90% changes later-unit costs substantially (worked example 2 against the quiz's 90% pumps). Sensitivity-test the rate before bidding on it.
+1. **It becomes flat.** Paint still needs its time to dry, however clever you are.
+2. **The work must stay the same.** Change the design, and you start learning again.
+3. **The workers must stay.** If they leave, the experience leaves with them.
+4. **The learning rate is a guess.** An 80% rate and a 90% rate give very different prices. Test both before you sign.
+5. **Machines don't learn.** If a machine does most of the work, the curve is nearly flat from the start.
 
 ## Check your understanding
 <!-- bite: 4e7a8558-6b2a-4fa1-a575-03509f56c2e0 -->
@@ -235,7 +314,7 @@ Try each one before you open the answer.
 ## Check your understanding: worked problems
 <!-- bite: 21588eec-5f14-4b68-9bb1-e6fa4d510689 -->
 
-Work each one out on paper first, then type your answer.
+Take a pen, a paper and a calculator for these.
 
 1. <!-- q: exact id="42cc6149" answer="184.24" sigfigs="4" tolerance="0.1" -->
    The first unit of a new pump takes 300 labour hours, and production follows an 85% learning curve. How many hours does the 8th unit take?
@@ -267,19 +346,24 @@ Work each one out on paper first, then type your answer.
 ## Before moving on
 <!-- bite: a6b95867-88e2-4cd1-a10f-14d864999e4f -->
 
-You can work out a learning-curve cost, explain what it means for managers, and list the causes of estimation error and the best practices. **Next:** [[engineering-economics/22-risk-and-uncertainty-1|Risk and Uncertainty 1]]: what risk and uncertainty are, and the five categories of risk.
+You can find the time of any unit on a learning curve, and you know what makes estimates fail. If you can explain why the word "just" is expensive, move on.
+
+**Next:** [[engineering-economics/22-risk-and-uncertainty-1|Risk and Uncertainty 1]]. Even the best estimate is a guess about the future, and the future has its own plans. How do we deal with that?
 
 ## Related
 <!-- bite: 4b56ea3a-2cdf-4949-9b13-7e2f6d7878a3 -->
 
-- Previous: [[engineering-economics/20-cost-estimation-2|20 — Cost Estimation 2]] — parametric $C=aX^b$, whose negative-power twin this lesson is.
-- [[engineering-economics/index|Engineering economics map]]
+- [[engineering-economics/20-cost-estimation-2|Cost Estimation 2]]: formulas, plant size and detailed estimates.
+- [[engineering-economics/38-projects-2|Projects 2]]: the documents that stop scope creep.
+- [[engineering-economics/index|Engineering Economics]]: all the lessons in order.
 
 ## About this lesson
 <!-- bite: 690176f3-e57a-4ccc-be3b-7aed9f131db7 -->
 
-**Level:** Beginner. **Covers:** the learning curve and the 80% curve, managerial implications and limits, causes of estimation error including scope creep, and best practices with contingency, in three worked examples (the 80% doubling table charted as a curve, a fresh 85% curve by doublings and exponent, and scope creep priced at ₦107.3M against an ₦85M estimate), with pitfalls and limits bites and a worked-problems quiz.
+Part 3 of 3 on cost estimation.
 
-**Where it sits:** part 3 of 3 on cost estimation.
+**Level:** Beginner.
 
-**Source:** the author's own GEG 501 note, sections 8 and 14.2. The managerial implications are general knowledge, not from the lecture materials. The worked learning curve table and the scope creep example were added for this lesson.
+**Covers:** the learning curve by doublings and by formula, what it means for managers, the causes of error, scope creep and best practices, with four worked examples.
+
+**Source:** the author's own GEG 501 note, sections 8 and 14.2. What the curve means for managers is general knowledge, not from the lecture materials. The amounts are made-up numbers.

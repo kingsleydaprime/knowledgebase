@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300" role="img">
+<title>A spreadsheet with the oven. A1 to B5 hold the price 2,500,000, the money a year 700,000, the years 5, the interest rate 12 percent and the salvage value 300,000. B6 shows the present worth, 193,571</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">The oven in a spreadsheet</text>
+<rect x="20.0" y="44.0" width="414.0" height="30.0" fill="#e5e7eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="20.0" y="44.0" width="34.0" height="210.0" fill="#e5e7eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="37.0" y="94.0" font-size="13" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<text x="62.0" y="94.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Price</text>
+<text x="426.0" y="94.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2,500,000</text>
+<text x="37.0" y="124.0" font-size="13" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<text x="62.0" y="124.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Money a year</text>
+<text x="426.0" y="124.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">700,000</text>
+<text x="37.0" y="154.0" font-size="13" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<text x="62.0" y="154.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Years</text>
+<text x="426.0" y="154.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<text x="37.0" y="184.0" font-size="13" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<text x="62.0" y="184.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Interest rate</text>
+<text x="426.0" y="184.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">12%</text>
+<text x="37.0" y="214.0" font-size="13" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<text x="62.0" y="214.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Salvage value</text>
+<text x="426.0" y="214.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">300,000</text>
+<text x="37.0" y="244.0" font-size="13" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<text x="62.0" y="244.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Present worth</text>
+<rect x="274.0" y="224.0" width="160.0" height="30.0" fill="#bbf7d0" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="426.0" y="244.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">193,571</text>
+<text x="164.0" y="64.0" font-size="13" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">A</text>
+<text x="354.0" y="64.0" font-size="13" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">B</text>
+<line x1="20.0" y1="44.0" x2="20.0" y2="254.0" stroke="#6b7280" stroke-width="0.7"/>
+<line x1="54.0" y1="44.0" x2="54.0" y2="254.0" stroke="#6b7280" stroke-width="0.7"/>
+<line x1="274.0" y1="44.0" x2="274.0" y2="254.0" stroke="#6b7280" stroke-width="0.7"/>
+<line x1="434.0" y1="44.0" x2="434.0" y2="254.0" stroke="#6b7280" stroke-width="0.7"/>
+<line x1="20.0" y1="44.0" x2="434.0" y2="44.0" stroke="#6b7280" stroke-width="0.7"/>
+<line x1="20.0" y1="74.0" x2="434.0" y2="74.0" stroke="#6b7280" stroke-width="0.7"/>
+<line x1="20.0" y1="104.0" x2="434.0" y2="104.0" stroke="#6b7280" stroke-width="0.7"/>
+<line x1="20.0" y1="134.0" x2="434.0" y2="134.0" stroke="#6b7280" stroke-width="0.7"/>
+<line x1="20.0" y1="164.0" x2="434.0" y2="164.0" stroke="#6b7280" stroke-width="0.7"/>
+<line x1="20.0" y1="194.0" x2="434.0" y2="194.0" stroke="#6b7280" stroke-width="0.7"/>
+<line x1="20.0" y1="224.0" x2="434.0" y2="224.0" stroke="#6b7280" stroke-width="0.7"/>
+<line x1="20.0" y1="254.0" x2="434.0" y2="254.0" stroke="#6b7280" stroke-width="0.7"/>
+<text x="20.0" y="282.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">B6 holds a formula. Change any cell above it and B6 changes.</text>
+</svg>

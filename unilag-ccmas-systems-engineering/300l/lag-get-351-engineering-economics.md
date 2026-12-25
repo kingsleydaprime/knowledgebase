@@ -34,6 +34,8 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/04-time-value-of-money-1#The cash flow diagram|The cash flow diagram]]
    - [[engineering-economics/04-time-value-of-money-1#Start of the year or end of the year?|Start of the year or end of the year?]]
    - [[engineering-economics/04-time-value-of-money-1#Worked example 3: a two-year loan|Worked examples]] (3)
+   - [[engineering-economics/04-time-value-of-money-1#Two kinds of cash flow diagram|Two kinds of cash flow diagram]]
+   - [[engineering-economics/04-time-value-of-money-1#Worked example 6: the barber and the school|Worked example 6: the barber and the school]]
    - [[engineering-economics/05-time-value-of-money-2#What simple and compound interest are|What simple and compound interest are]]
    - [[engineering-economics/05-time-value-of-money-2#Simple interest|Simple interest]]
    - [[engineering-economics/05-time-value-of-money-2#Worked example 1: simple interest on a loan|Worked example 1: simple interest on a loan]]
@@ -146,6 +148,18 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/14-comparing-alternatives-4#Worked example 5: a soap factory|Worked example 5: a soap factory]]
    - [[engineering-economics/14-comparing-alternatives-4#Quick guide: which method?|Quick guide: which method?]]
 11. **[[engineering-economics/39-replacement-and-retention-analysis|Replacement and retention analysis: economic service life]]**
+   - [[engineering-economics/39-replacement-and-retention-analysis#What replacement analysis is|What replacement analysis is]]
+   - [[engineering-economics/39-replacement-and-retention-analysis#Why machines get replaced|Why machines get replaced]]
+   - [[engineering-economics/39-replacement-and-retention-analysis#Two costs that fight each other|Two costs that fight each other]]
+   - [[engineering-economics/39-replacement-and-retention-analysis#Worked example 1: how long to keep a generator|Worked example 1: how long to keep a generator]]
+   - [[engineering-economics/39-replacement-and-retention-analysis#Adding interest|Adding interest]]
+   - [[engineering-economics/39-replacement-and-retention-analysis#Worked example 2: the same generator at 10%|Worked example 2: the same generator at 10%]]
+   - [[engineering-economics/39-replacement-and-retention-analysis#Defender against challenger|Defender against challenger]]
+   - [[engineering-economics/39-replacement-and-retention-analysis#Worked example 3: replace the old generator?|Worked example 3: replace the old generator?]]
+   - [[engineering-economics/39-replacement-and-retention-analysis#The sunk cost trap|The sunk cost trap]]
+   - [[engineering-economics/39-replacement-and-retention-analysis#The trade-in trap|The trade-in trap]]
+   - [[engineering-economics/39-replacement-and-retention-analysis#Worked example 4: not now, but when?|Worked example 4: not now, but when?]]
+   - [[engineering-economics/39-replacement-and-retention-analysis#Your turn|Your turn]]
 12. **[[engineering-economics/15-depreciation-1|Depreciation and depletion]]**
    - [[engineering-economics/15-depreciation-1#What depreciation is|What depreciation is]]
    - [[engineering-economics/15-depreciation-1#Causes of depreciation|Causes of depreciation]]
@@ -197,6 +211,8 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/18-depreciation-4#Worked example 4: the oven is sold early|Worked example 4: the oven is sold early]]
    - [[engineering-economics/18-depreciation-4#When prices rise|When prices rise]]
    - [[engineering-economics/18-depreciation-4#Worked example 5: the saving that gets weaker|Worked example 5: the saving that gets weaker]]
+   - [[engineering-economics/18-depreciation-4#The accounting rate of return (ARR)|The accounting rate of return (ARR)]]
+   - [[engineering-economics/18-depreciation-4#Worked example 6: is the van worth it?|Worked examples]] (2)
 13. **[[engineering-economics/09-inflation-1|Inflation]]**
    - [[engineering-economics/09-inflation-1#What inflation is|What inflation is]]
    - [[engineering-economics/09-inflation-1#Measuring inflation|Measuring inflation]]
@@ -211,6 +227,18 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/09-inflation-1#Which rate goes with which money?|Which rate goes with which money?]]
    - [[engineering-economics/09-inflation-1#Worked example 6: one payment, two right ways|Worked example 6: one payment, two right ways]]
 14. **[[engineering-economics/40-after-tax-economic-analysis|After-tax economic analysis]]**
+   - [[engineering-economics/40-after-tax-economic-analysis#What after-tax analysis is|What after-tax analysis is]]
+   - [[engineering-economics/40-after-tax-economic-analysis#From before tax to after tax|From before tax to after tax]]
+   - [[engineering-economics/40-after-tax-economic-analysis#Worked example 1: the oven after tax|Worked example 1: the oven after tax]]
+   - [[engineering-economics/40-after-tax-economic-analysis#The after-tax MARR|The after-tax MARR]]
+   - [[engineering-economics/40-after-tax-economic-analysis#Worked example 2: what the oven earns after tax|Worked example 2: what the oven earns after tax]]
+   - [[engineering-economics/40-after-tax-economic-analysis#When you sell for more or less|When you sell for more or less]]
+   - [[engineering-economics/40-after-tax-economic-analysis#Worked example 3: closing the bakery early|Worked example 3: closing the bakery early]]
+   - [[engineering-economics/40-after-tax-economic-analysis#Comparing two options after tax|Comparing two options after tax]]
+   - [[engineering-economics/40-after-tax-economic-analysis#Worked example 4: solar pump or diesel pump?|Worked example 4: solar pump or diesel pump?]]
+   - [[engineering-economics/40-after-tax-economic-analysis#Borrowed money and tax|Borrowed money and tax]]
+   - [[engineering-economics/40-after-tax-economic-analysis#Worked example 5: what a 20% loan really costs|Worked example 5: what a 20% loan really costs]]
+   - [[engineering-economics/40-after-tax-economic-analysis#Your turn|Your turn]]
 15. **[[engineering-economics/22-risk-and-uncertainty-1|Decisions under risk and uncertainty]]**
    - [[engineering-economics/22-risk-and-uncertainty-1#What risk and uncertainty are|What risk and uncertainty are]]
    - [[engineering-economics/22-risk-and-uncertainty-1#Getting a probability from records|Getting a probability from records]]
@@ -247,14 +275,28 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-economics/24-risk-and-uncertainty-3#Four ways to manage risk|Four ways to manage risk]]
 16. **[[engineering-economics/25-sensitivity-analysis|Sensitivity analysis]]**
    - [[engineering-economics/25-sensitivity-analysis#What sensitivity analysis is|What sensitivity analysis is]]
-   - [[engineering-economics/25-sensitivity-analysis#How to do it|How to do it]]
-   - [[engineering-economics/25-sensitivity-analysis#Worked example 1: varying the annual benefit|Worked examples]] (3)
+   - [[engineering-economics/25-sensitivity-analysis#The steps|The steps]]
+   - [[engineering-economics/25-sensitivity-analysis#Worked example 1: what if the oven brings less money?|Worked example 1: what if the oven brings less money?]]
+   - [[engineering-economics/25-sensitivity-analysis#How wrong can it be?|How wrong can it be?]]
+   - [[engineering-economics/25-sensitivity-analysis#Worked example 2: the two switching values that matter|Worked examples]] (2)
    - [[engineering-economics/25-sensitivity-analysis#The spider diagram|The spider diagram]]
-   - [[engineering-economics/25-sensitivity-analysis#Reading the spider diagram|Reading the spider diagram]]
+   - [[engineering-economics/25-sensitivity-analysis#Worked example 4: what if the oven dies early?|Worked example 4: what if the oven dies early?]]
    - [[engineering-economics/25-sensitivity-analysis#Scenario analysis|Scenario analysis]]
-   - [[engineering-economics/25-sensitivity-analysis#Worked example 4: the worst case, all at once|Worked examples]] (2)
+   - [[engineering-economics/25-sensitivity-analysis#Worked example 5: three stories about one oven|Worked example 5: three stories about one oven]]
    - [[engineering-economics/25-sensitivity-analysis#Advantages and limits|Advantages and limits]]
 17. **[[engineering-economics/41-software-for-engineering-economics|Software for engineering economic analysis]]**
+   - [[engineering-economics/41-software-for-engineering-economics#What the software does for you|What the software does for you]]
+   - [[engineering-economics/41-software-for-engineering-economics#The functions you need|The functions you need]]
+   - [[engineering-economics/41-software-for-engineering-economics#The minus sign rule|The minus sign rule]]
+   - [[engineering-economics/41-software-for-engineering-economics#Worked example 1: the oven in six cells|Worked example 1: the oven in six cells]]
+   - [[engineering-economics/41-software-for-engineering-economics#The famous NPV mistake|The famous NPV mistake]]
+   - [[engineering-economics/41-software-for-engineering-economics#Worked example 2: the rates of return|Worked examples]] (3)
+   - [[engineering-economics/41-software-for-engineering-economics#Let the computer find the switching value|Let the computer find the switching value]]
+   - [[engineering-economics/41-software-for-engineering-economics#Worked example 5: the economic service life|Worked example 5: the economic service life]]
+   - [[engineering-economics/41-software-for-engineering-economics#Depreciation and interest functions|Depreciation and interest functions]]
+   - [[engineering-economics/41-software-for-engineering-economics#How to build a sheet people can trust|How to build a sheet people can trust]]
+   - [[engineering-economics/41-software-for-engineering-economics#Other software|Other software]]
+   - [[engineering-economics/41-software-for-engineering-economics#Your turn|Your turn]]
 
 ## About this page
 

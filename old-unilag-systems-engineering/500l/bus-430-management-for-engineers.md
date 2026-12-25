@@ -112,15 +112,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
 12. **[[human-factors-and-ergonomics/01-what-ergonomics-is|Human factors and environmental impact in project design]]**
 13. **[[engineering-economics/37-projects-1|The project business case: financial, technical and social feasibility]]**
    - [[engineering-economics/37-projects-1#What a project is|What a project is]]
-   - [[engineering-economics/37-projects-1#Worked example 1: project, operations, or programme — traced|Worked example 1: project, operations, or programme — traced]]
-   - [[engineering-economics/37-projects-1#Basic definitions 1|Basic definitions 1]]
-   - [[engineering-economics/37-projects-1#Basic definitions 2|Basic definitions 2]]
-   - [[engineering-economics/37-projects-1#Worked example 2: one hostel through the project cycle|Worked example 2: one hostel through the project cycle]]
-   - [[engineering-economics/37-projects-1#The three objectives of a project|The three objectives of a project]]
-   - [[engineering-economics/37-projects-1#Worked example 3: buying time, priced — the three objectives collide|Worked example 3: buying time, priced — the three objectives collide]]
+   - [[engineering-economics/37-projects-1#Worked example 1: project, operations or programme?|Worked example 1: project, operations or programme?]]
+   - [[engineering-economics/37-projects-1#The project cycle|The project cycle]]
+   - [[engineering-economics/37-projects-1#Worked example 2: a hostel goes round the cycle|Worked example 2: a hostel goes round the cycle]]
+   - [[engineering-economics/37-projects-1#The three objectives|The three objectives]]
+   - [[engineering-economics/37-projects-1#Worked example 3: should we buy time?|Worked example 3: should we buy time?]]
    - [[engineering-economics/37-projects-1#Planning|Planning]]
    - [[engineering-economics/37-projects-1#Vision, mission and succession|Vision, mission and succession]]
-   - [[engineering-economics/37-projects-1#Worked example 4: vision against mission, classified|Worked example 4: vision against mission, classified]]
+   - [[engineering-economics/37-projects-1#Worked example 4: vision or mission?|Worked example 4: vision or mission?]]
 14. **[[planning-and-scheduling/40-leadership-and-project-management|Leadership and project teams]]**
    - [[planning-and-scheduling/40-leadership-and-project-management#What a project manager does as a leader|What a project manager does as a leader]]
    - [[planning-and-scheduling/40-leadership-and-project-management#Who commissions the work and who leads it|Who commissions the work and who leads it]]

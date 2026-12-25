@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 300" width="700" height="300" role="img">
+<title>A what-if table in the spreadsheet. Changes of minus 20, minus 10, 0, plus 10 and plus 20 percent give present worths of minus 311,097, minus 58,763, 193,571, 445,906 and 698,240</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="20.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">One formula, copied down</text>
+<rect x="20.0" y="44.0" width="394.0" height="30.0" fill="#e5e7eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="20.0" y="44.0" width="34.0" height="210.0" fill="#e5e7eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="37.0" y="94.0" font-size="13" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<text x="62.0" y="94.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Change</text>
+<text x="222.0" y="94.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Present worth</text>
+<text x="37.0" y="124.0" font-size="13" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<text x="206.0" y="124.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">−20%</text>
+<text x="406.0" y="124.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">−311,097</text>
+<text x="37.0" y="154.0" font-size="13" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<text x="206.0" y="154.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">−10%</text>
+<text x="406.0" y="154.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">−58,763</text>
+<text x="37.0" y="184.0" font-size="13" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<text x="206.0" y="184.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0%</text>
+<rect x="214.0" y="164.0" width="200.0" height="30.0" fill="#bbf7d0" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="406.0" y="184.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">193,571</text>
+<text x="37.0" y="214.0" font-size="13" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<text x="206.0" y="214.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">10%</text>
+<text x="406.0" y="214.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">445,906</text>
+<text x="37.0" y="244.0" font-size="13" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<text x="206.0" y="244.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">20%</text>
+<text x="406.0" y="244.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">698,240</text>
+<text x="134.0" y="64.0" font-size="13" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">A</text>
+<text x="314.0" y="64.0" font-size="13" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">B</text>
+<line x1="20.0" y1="44.0" x2="20.0" y2="254.0" stroke="#6b7280" stroke-width="0.7"/>
+<line x1="54.0" y1="44.0" x2="54.0" y2="254.0" stroke="#6b7280" stroke-width="0.7"/>
+<line x1="214.0" y1="44.0" x2="214.0" y2="254.0" stroke="#6b7280" stroke-width="0.7"/>
+<line x1="414.0" y1="44.0" x2="414.0" y2="254.0" stroke="#6b7280" stroke-width="0.7"/>
+<line x1="20.0" y1="44.0" x2="414.0" y2="44.0" stroke="#6b7280" stroke-width="0.7"/>
+<line x1="20.0" y1="74.0" x2="414.0" y2="74.0" stroke="#6b7280" stroke-width="0.7"/>
+<line x1="20.0" y1="104.0" x2="414.0" y2="104.0" stroke="#6b7280" stroke-width="0.7"/>
+<line x1="20.0" y1="134.0" x2="414.0" y2="134.0" stroke="#6b7280" stroke-width="0.7"/>
+<line x1="20.0" y1="164.0" x2="414.0" y2="164.0" stroke="#6b7280" stroke-width="0.7"/>
+<line x1="20.0" y1="194.0" x2="414.0" y2="194.0" stroke="#6b7280" stroke-width="0.7"/>
+<line x1="20.0" y1="224.0" x2="414.0" y2="224.0" stroke="#6b7280" stroke-width="0.7"/>
+<line x1="20.0" y1="254.0" x2="414.0" y2="254.0" stroke="#6b7280" stroke-width="0.7"/>
+<text x="20.0" y="282.0" font-size="14" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">The yes becomes a no somewhere between −10% and 0%.</text>
+</svg>

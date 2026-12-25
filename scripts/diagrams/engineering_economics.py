@@ -298,35 +298,6 @@ def naira(v):
 
 # ---------- pictures ----------
 
-def spider():
-    base = dict(C=100, A=30, n=5, i=.10)
-
-    def pw(C, A, n, i):
-        return -C + A * pa(i, n)
-
-    variables = [('annual benefit', 'A', ACCENT), ('first cost', 'C', TRUE), ('interest rate (MARR)', 'i', PIX)]
-    s = Svg(600, 400, 'Spider diagram for a 100 million naira project returning 30 million a year for 5 years at 10 '
-                      'percent: present worth against percentage change from minus 20 to plus 20 percent, with a steep '
-                      'rising line for annual benefit that crosses zero near minus 12 percent, a falling line for first '
-                      'cost that crosses zero near plus 14 percent, and a gentle falling line for the interest rate '
-                      'that stays positive')
-    p = Plot(s, 90, 30, 330, 290, -20, 20, -20, 40)
-    p.axes(range(-20, 21, 10), range(-20, 41, 10), 'change in the estimate (%)', 'present worth (₦ million)',
-           xfmt=lambda v: f'{v:+d}%' if v else '0')
-    for k, (label, key, color) in enumerate(variables):
-        pts = []
-        for pct in range(-20, 21, 2):
-            d = dict(base)
-            d[key] = base[key] * (1 + pct / 100)
-            pts.append((pct, pw(**d)))
-        p.curve(pts, color)
-        y = 70 + k * 26
-        s.line(435, y - 4, 460, y - 4, color=color, width=3)
-        s.text(466, y, label, size=12, color=color, anchor='start', weight='bold')
-    p.dot(0, pw(**base), INK, 5)
-    x, y = p.P(0, pw(**base))
-    s.text(x + 8, y - 8, f'base PW {pw(**base):.2f}', size=11, anchor='start')
-    s.save('ee-spider-diagram.svg', OUT)
 
 
 def break_even_chart():
@@ -469,7 +440,6 @@ def capital_budgeting_phases():
 
 if __name__ == '__main__':
     check_lessons()
-    spider()
     break_even_chart()
     demand_curve()
     isoquant()
