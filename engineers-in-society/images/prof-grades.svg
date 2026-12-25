@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img">
+<title>Six grades of NSE membership</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="12.0" y="202.0" width="120.0" height="60.0" fill="#f1f5f9" stroke="#6b7280" stroke-width="2" fill-opacity="1"/>
+<text x="72.0" y="235.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Student</text>
+<rect x="135.0" y="174.0" width="120.0" height="88.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2" fill-opacity="1"/>
+<text x="195.0" y="207.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Graduate</text>
+<rect x="258.0" y="146.0" width="120.0" height="116.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2" fill-opacity="1"/>
+<text x="318.0" y="179.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Associate</text>
+<rect x="381.0" y="118.0" width="120.0" height="144.0" fill="#dcfce7" stroke="#059669" stroke-width="2" fill-opacity="1"/>
+<text x="441.0" y="141.9" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Corporate</text>
+<text x="441.0" y="160.5" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">MNSE</text>
+<rect x="504.0" y="90.0" width="120.0" height="172.0" fill="#ffedd5" stroke="#d97706" stroke-width="2" fill-opacity="1"/>
+<text x="564.0" y="113.9" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Fellow</text>
+<text x="564.0" y="132.5" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">FNSE</text>
+<rect x="627.0" y="62.0" width="120.0" height="200.0" fill="#ede9fe" stroke="#7c3aed" stroke-width="2" fill-opacity="1"/>
+<text x="687.0" y="95.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Honorary fellow</text>
+<path d="M 63.9 200 L 65.7 169.4 M 80.1 200 L 78.3 169.4" stroke="#1f2933" stroke-width="5.4" fill="none"/>
+<path d="M 56.7 173.0 L 59.4 144.2 Q 72 137.0 84.6 144.2 L 87.3 173.0 Z" stroke="#1f2933" stroke-width="1.2" fill="#2563eb"/>
+<circle cx="72.0" cy="128.9" r="10.8" fill="#6b3e1f" stroke="#1f2933"/>
+<circle cx="68.4" cy="127.1" r="1.4" fill="#ffffff" stroke="none"/>
+<circle cx="75.6" cy="127.1" r="1.4" fill="#ffffff" stroke="none"/>
+<path d="M 67.5 132.5 Q 72 137.0 76.5 132.5" stroke="#ffffff" stroke-width="1.35" fill="none"/>
+<text x="180.0" y="35.4" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">You can start here today</text>
+<line x1="100.0" y1="46.0" x2="82.0" y2="102.0" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="82.0" y1="102.0" x2="79.7" y2="92.3" stroke="#2563eb" stroke-width="2.4"/>
+<line x1="82.0" y1="102.0" x2="89.5" y2="95.4" stroke="#2563eb" stroke-width="2.4"/>
+</svg>

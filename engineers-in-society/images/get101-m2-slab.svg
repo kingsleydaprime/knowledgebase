@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 230" width="620" height="230" role="img">
+<title>Checking a mass</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 40 130 L 110 70 L 340 70 L 270 130 Z" stroke="#1f2933" stroke-width="1.6" fill="#cbd5e1"/>
+<path d="M 40 130 L 270 130 L 270 164 L 40 164 Z" stroke="#1f2933" stroke-width="1.6" fill="#94a3b8"/>
+<path d="M 270 130 L 340 70 L 340 104 L 270 164 Z" stroke="#1f2933" stroke-width="1.6" fill="#64748b"/>
+<text x="155.0" y="188.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2 m</text>
+<text x="322.0" y="146.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">1 m</text>
+<text x="155.0" y="152.0" font-size="14.5" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0.2 m thick</text>
+<rect x="410.0" y="30.0" width="196.0" height="66.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="508.0" y="57.4" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">9600 kg</text>
+<text x="508.0" y="79.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the program said</text>
+<rect x="410.0" y="124.0" width="196.0" height="66.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="508.0" y="151.4" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">960 kg</text>
+<text x="508.0" y="173.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the check says</text>
+<path d="M 380.0 54.0 L 396.0 70.0 M 396.0 54.0 L 380.0 70.0" stroke="#dc2626" stroke-width="4.0" fill="none"/>
+<path d="M 379.0 156 L 386.0 164.0 L 399.0 147.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+</svg>

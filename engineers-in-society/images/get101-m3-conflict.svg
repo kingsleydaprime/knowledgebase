@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 190" width="640" height="190" role="img">
+<title>A conflict of interest</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 309.2 150 L 311.6 109.2 M 330.8 150 L 328.4 109.2" stroke="#1f2933" stroke-width="7.199999999999999" fill="none"/>
+<path d="M 299.6 114.0 L 303.2 75.60000000000001 Q 320 66.0 336.8 75.60000000000001 L 340.4 114.0 Z" stroke="#1f2933" stroke-width="1.2" fill="#2563eb"/>
+<circle cx="320.0" cy="55.2" r="14.4" fill="#6b3e1f" stroke="#1f2933"/>
+<circle cx="315.2" cy="52.8" r="1.8" fill="#ffffff" stroke="none"/>
+<circle cx="324.8" cy="52.8" r="1.8" fill="#ffffff" stroke="none"/>
+<path d="M 314.0 60.0 Q 320 55.2 326.0 60.0" stroke="#ffffff" stroke-width="1.7999999999999998" fill="none"/>
+<line x1="290.0" y1="92.0" x2="214.0" y2="92.0" stroke="#059669" stroke-width="4"/>
+<line x1="214.0" y1="92.0" x2="222.6" y2="86.8" stroke="#059669" stroke-width="4"/>
+<line x1="214.0" y1="92.0" x2="222.6" y2="97.2" stroke="#059669" stroke-width="4"/>
+<line x1="350.0" y1="92.0" x2="426.0" y2="92.0" stroke="#dc2626" stroke-width="4"/>
+<line x1="426.0" y1="92.0" x2="417.4" y2="97.2" stroke="#dc2626" stroke-width="4"/>
+<line x1="426.0" y1="92.0" x2="417.4" y2="86.8" stroke="#dc2626" stroke-width="4"/>
+<rect x="14.0" y="56.0" width="190.0" height="76.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="109.0" y="79.0" font-size="15.5" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Duty to the state</text>
+<text x="109.0" y="101.6" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">choose fairly for the</text>
+<text x="109.0" y="120.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">public</text>
+<rect x="436.0" y="56.0" width="190.0" height="76.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="531.0" y="88.3" font-size="15.5" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Family</text>
+<text x="531.0" y="110.9" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">my uncle would gain</text>
+</svg>

@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 260" width="640" height="260" role="img">
+<title>Newton: one law for the fruit and the Moon</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="180.0" cy="250.0" r="90" fill="#93c5fd" stroke="#1f2933"/>
+<text x="180.0" y="215.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Earth</text>
+<rect x="100.0" y="92.0" width="9.0" height="84.0" fill="#a16207" stroke="none" stroke-width="1" fill-opacity="1"/>
+<circle cx="104.0" cy="80.0" r="32" fill="#4d7c0f" stroke="#1f2933"/>
+<circle cx="150.0" cy="92.0" r="9" fill="#dc2626" stroke="#1f2933"/>
+<line x1="150.0" y1="106.0" x2="156.0" y2="146.0" stroke="#dc2626" stroke-width="3"/>
+<line x1="156.0" y1="146.0" x2="149.6" y2="138.3" stroke="#dc2626" stroke-width="3"/>
+<line x1="156.0" y1="146.0" x2="159.8" y2="136.8" stroke="#dc2626" stroke-width="3"/>
+<path d="M 380 252 Q 440 130 350 24" stroke="#6b7280" stroke-width="1.8" fill="none" stroke-dasharray="6 4"/>
+<circle cx="410.0" cy="128.0" r="22" fill="#cbd5e1" stroke="#1f2933"/>
+<text x="446.0" y="122.0" font-size="15" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">Moon</text>
+<line x1="388.0" y1="140.0" x2="318.0" y2="182.0" stroke="#dc2626" stroke-width="3"/>
+<line x1="318.0" y1="182.0" x2="322.7" y2="173.2" stroke="#dc2626" stroke-width="3"/>
+<line x1="318.0" y1="182.0" x2="328.0" y2="182.0" stroke="#dc2626" stroke-width="3"/>
+<text x="520.0" y="205.4" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">The same pull acts on both.</text>
+<text x="166.0" y="90.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">fruit</text>
+</svg>

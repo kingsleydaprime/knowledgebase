@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 260" width="680" height="260" role="img">
+<title>Three stones under each pot</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 101 62 Q 91 146 175 146 Q 259 146 249 62 Z" stroke="#1f2933" stroke-width="2" fill="#475569"/>
+<text x="175.0" y="106.1" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Generator</text>
+<path d="M 37 196 Q 39 148 77 148 Q 115 148 117 196 Z" stroke="#1f2933" stroke-width="1.6" fill="#fee2e2"/>
+<text x="77.0" y="186.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">People</text>
+<path d="M 69.0 208.0 L 85.0 224.0 M 85.0 208.0 L 69.0 224.0" stroke="#dc2626" stroke-width="4.0" fill="none"/>
+<path d="M 135 196 Q 137 148 175 148 Q 213 148 215 196 Z" stroke="#1f2933" stroke-width="1.6" fill="#fee2e2"/>
+<text x="175.0" y="186.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">Planet</text>
+<path d="M 167.0 208.0 L 183.0 224.0 M 183.0 208.0 L 167.0 224.0" stroke="#dc2626" stroke-width="4.0" fill="none"/>
+<path d="M 233 196 Q 235 148 273 148 Q 311 148 313 196 Z" stroke="#1f2933" stroke-width="1.6" fill="#dcfce7"/>
+<text x="273.0" y="186.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">Money</text>
+<path d="M 264.0 216 L 271.0 224.0 L 284.0 207.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<path d="M 431 62 Q 421 146 505 146 Q 589 146 579 62 Z" stroke="#1f2933" stroke-width="2" fill="#475569"/>
+<text x="505.0" y="106.1" font-size="17" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Solar</text>
+<path d="M 367 196 Q 369 148 407 148 Q 445 148 447 196 Z" stroke="#1f2933" stroke-width="1.6" fill="#dcfce7"/>
+<text x="407.0" y="186.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">People</text>
+<path d="M 398.0 216 L 405.0 224.0 L 418.0 207.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<path d="M 465 196 Q 467 148 505 148 Q 543 148 545 196 Z" stroke="#1f2933" stroke-width="1.6" fill="#dcfce7"/>
+<text x="505.0" y="186.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">Planet</text>
+<path d="M 496.0 216 L 503.0 224.0 L 516.0 207.0" stroke="#059669" stroke-width="4.0" fill="none"/>
+<path d="M 563 196 Q 565 148 603 148 Q 641 148 643 196 Z" stroke="#1f2933" stroke-width="1.6" fill="#fee2e2"/>
+<text x="603.0" y="186.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">Money</text>
+<path d="M 595.0 208.0 L 611.0 224.0 M 611.0 208.0 L 595.0 224.0" stroke="#dc2626" stroke-width="4.0" fill="none"/>
+<text x="175.0" y="251.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">costly to run</text>
+<text x="505.0" y="251.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">high price on the first day</text>
+</svg>

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 252" width="620" height="252" role="img">
+<title>A job and a profession</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="10.0" y="14.0" width="293.0" height="40.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="156.5" y="39.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A job needs</text>
+<rect x="10.0" y="62.0" width="293.0" height="36.0" rx="9" fill="#f1f5f9" stroke="#6b7280" stroke-width="1.8"/>
+<text x="156.5" y="85.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">a skill</text>
+<rect x="317.0" y="14.0" width="293.0" height="40.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="463.5" y="39.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A profession also needs</text>
+<rect x="317.0" y="62.0" width="293.0" height="36.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="463.5" y="85.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">long special training</text>
+<rect x="317.0" y="106.0" width="293.0" height="36.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="463.5" y="129.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">a code of conduct</text>
+<rect x="317.0" y="150.0" width="293.0" height="36.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="463.5" y="173.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">a register: who may practise</text>
+<rect x="317.0" y="194.0" width="293.0" height="36.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="463.5" y="217.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">a duty to the public</text>
+</svg>

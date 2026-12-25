@@ -4,96 +4,102 @@ id: 84c102ee-3e09-4e05-8352-f88c781c9d43
 
 # Introduction to Engineers in Society
 
-**Engineers in Society is about where engineering knowledge comes from and what engineers owe the society they build for.**
+**Engineers in Society asks two questions: how do we know that something is true, and what do engineers owe the people they build for?**
 
 ## Before you start
 <!-- bite: 9dbf1f2a-f3c1-495a-ac09-de296e8a5caf -->
 
-The preparation is a willingness to ask two plain questions: how do we claim to know something, and what does a builder for everyone owe everyone. If you have spent time with [[systems-engineering/index|Systems Engineering]], that neighbour subject may help, but it is not required here.
+- You need no maths and no engineering. If you have ever asked "Who built this, and will it fall?", you are ready.
 
-By the end of this lesson you can:
+**What you will be able to do after this lesson:**
 
-- say what this subject is about, in one plain sentence;
-- name its two planned lessons and their order;
-- explain why the first comes before the second;
-- state honestly that both planned lessons are stubs for now.
+1. Say what the subject is about.
+2. Name its four parts.
+3. Choose where to start.
 
-## What engineers in society is
+## What Engineers in Society is
 <!-- bite: df4aa4f0-c39d-499f-aad9-439cf34a2cd4 -->
 
-This short introduction orients you to those two questions, while being clear that the two lessons themselves are still to be written.
+In every other engineering subject you ask, "How do I build it?" This one asks everything **around** that question. Should it be built at all? Who will use it? Who gets hurt if I'm wrong? How do I know that I'm right?
 
-The subject asks two questions: where engineering knowledge comes from, and what engineers owe the society they build for. Each question gets one planned lesson.
+> **Engineers in Society is the study of where engineering knowledge comes from, and of the duties that engineers have to the people around them.**
 
-The first planned lesson is the philosophy of science — observation, theory, falsification and paradigms. The second is engineers in nation building, with Nigerian examples. Knowledge first, contribution second.
+A **duty** is something that you must do, even when nobody is watching.
+
+![A bridge in the middle, with four questions around it: is it true, is it safe, is it fair, and who answers for it?](images/intro-questions.svg)
 
 ## Think of it like this
 <!-- bite: 5ac005ed-e88d-46f5-9774-85bc3c7074d7 -->
 
-Think of a bridge builder in a town. Sound knowledge makes the bridge stand, but does not settle whether it is the right gift to the town, where it should cross, or who it might leave out. The town needs it to serve real lives.
+A town asks for a bridge. Your sums can make it **stand**. They can't tell you **where** it should cross, whose market it will close, or what you should do when the contractor offers you money to keep quiet about weak cement.
 
-Where the analogy stops working is that a country is larger than one bridge, and what engineers owe society cannot be measured like a load. This subject starts with how knowledge is claimed, then asks what engineers contribute to development.
+This subject is about the second half of that story.
 
-## What you'll learn in this subject
+**Where the picture stops working.** A bridge is one thing in one place. A phone app or a robot reaches millions of people at once, and nobody can see where it "stands".
+
+## The four parts
 <!-- bite: 248a3f32-9308-46e7-ada3-1cfe58d39da3 -->
 
-Read the list as a map of intent, not as finished teaching.
+![Four boxes in a line: knowledge, profession, reasoning and ethics.](images/intro-parts.svg)
 
-1. **The Philosophy of Science** (planned) — how science claims to know things: observation, theory, falsification and paradigms.
-2. **Engineers in Nation Building** (planned) — what engineers contribute to a country's development, with Nigerian examples.
+1. **Knowledge:** how science works, and how science and engineering grew.
+2. **Profession:** what engineers do for a country, who may call themselves an engineer, and which skills they need.
+3. **Reasoning:** arguments, and how to catch a bad one. Creative thinking, and the big questions of philosophy.
+4. **Ethics:** honest work, right and wrong in technology, and who is responsible when a machine decides.
 
-Until the stubs are written, treat both steps as planned.
+You can start any part on its own. If you are new, begin with the first.
 
 ## Check your understanding
 <!-- bite: bf8ffb00-b17c-4ff1-bb1f-9419f04a2e29 -->
 
-Try each one before you open the answer.
+1. <!-- q: mcq id="76e46b84" -->
+   Which question belongs to this subject?
 
-1. <!-- q: mcq id="bd9e9188" -->
-   Which pairing matches this subject?
-
-   - [x] Where engineering knowledge comes from, and what engineers owe the society they build for
-   - [ ] How to lay out a factory, and how to staff it
-   - [ ] How to measure materials, and how to choose between them
+   - [x] What should an engineer do when a client asks for something unsafe?
+   - [ ] How thick must this beam be?
+   - [ ] What is the speed of light?
+   - [ ] How do I weld a corner?
 
    <details><summary>Answer</summary>
 
-   The first pairing. The subject is defined by those two questions, and its two lessons follow them in order.
+   The others are about calculation, physics and skill of hand. This one is about duty.
 
    </details>
 
-2. <!-- q: gap id="33270166" answers="observation" -->
-   The first planned lesson covers how science claims to know things, through ___, theory, falsification and paradigms.
+2. <!-- q: gap id="5d979fb8" answers="knowledge;reasoning" -->
+   The four parts are ___, profession, ___ and ethics.
 
    <details><summary>Answer</summary>
 
-   Observation. Observation comes first among the ways science claims to know things.
+   Knowledge comes first, and reasoning comes third.
 
    </details>
 
-3. <!-- q: open id="e7fcfe3d" -->
-   In your own words, why does the planned route put the philosophy of science before nation building?
+3. <!-- q: open id="5b002857" -->
+   A bridge is strong, and the sums are perfect. Give one reason why it could still be a bad bridge.
 
    <details><summary>Answer</summary>
 
-   Model answer: the subject first asks where engineering knowledge comes from and how science justifies its claims, and only then asks what engineers contribute to a country's development. Knowledge questions come before contribution questions. Both lessons are still stubs, so this is the planned order rather than finished teaching.
+   Many answers are good. It may cross at a place where nobody needs it, or cut a village off from its farm. It may cost so much that the clinic is never built. Perfect sums answer "Will it stand?" and not "Should it be here?"
 
    </details>
 
 ## Before moving on
 <!-- bite: c09a2347-bab9-4da0-87ab-986055a5cc53 -->
 
-Done when you can summarise, in your own words, the two questions this subject asks, name its two planned lessons in order, and state honestly that both are stubs for now rather than finished material.
+You are done when you can, with the lesson closed:
 
-**Next:** [[engineers-in-society/01-the-philosophy-of-science|01 — The Philosophy of Science]] — because how science claims to know things is the planned starting point before nation building, even though that lesson is presently a stub showing the intent.
+- [ ] Say in one sentence what the subject is about.
+- [ ] Name its four parts.
+
+Everything in the subject rests on one thing: knowing when to believe a claim. Before that, meet the people who made asking into a craft. **Next:** [[engineers-in-society/18-what-philosophy-is|What Philosophy Is]].
 
 ## Related
 <!-- bite: 240d98b7-56ff-44a1-89d8-6cd7c354e5f6 -->
 
-- [[engineers-in-society/index|Engineers in Society]] — the subject map with the planned route.
-- [[engineers-in-society/01-the-philosophy-of-science|01 — The Philosophy of Science]] — the first planned lesson after this introduction.
+- [[engineers-in-society/index|Engineers in Society]]: all the lessons in order
 
 ## About this lesson
 <!-- bite: 8b65707f-90de-4290-83cc-e953ef8833f4 -->
 
-**Level:** Beginner. **Covers:** the two questions this subject asks, the planned two-lesson route, its stub status, and what to read first. **Sources:** the Engineers in Society subject index, planned on 2026-12-05 from the GEG 228 outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide, and lesson 01 in this subject.
+**Level:** Beginner. **Covers:** what the subject asks, and its four parts. Pictures: `scripts/diagrams/engineers_society.py`.

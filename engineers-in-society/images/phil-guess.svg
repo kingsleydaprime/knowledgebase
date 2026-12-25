@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 280" width="620" height="280" role="img">
+<title>The chance of guessing right halves with each bucket</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="40.0" y="30.0" width="76.0" height="200.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="78.0" y="22.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1 in 2</text>
+<text x="78.0" y="250.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1 bucket</text>
+<rect x="152.0" y="130.0" width="76.0" height="100.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="190.0" y="122.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1 in 4</text>
+<text x="190.0" y="250.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2 buckets</text>
+<rect x="264.0" y="180.0" width="76.0" height="50.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="302.0" y="172.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1 in 8</text>
+<text x="302.0" y="250.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3 buckets</text>
+<rect x="376.0" y="205.0" width="76.0" height="25.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="414.0" y="197.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1 in 16</text>
+<text x="414.0" y="250.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4 buckets</text>
+<rect x="488.0" y="217.5" width="76.0" height="12.5" fill="#dc2626" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="526.0" y="209.5" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1 in 32</text>
+<text x="526.0" y="250.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5 buckets</text>
+<line x1="28.0" y1="230.0" x2="600.0" y2="230.0" stroke="#1f2933" stroke-width="2"/>
+<text x="310.0" y="272.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">Chance of getting all of them right only by guessing</text>
+</svg>

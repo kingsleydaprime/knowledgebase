@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 170" width="700" height="170" role="img">
+<title>Three hundred days of food and then day 301</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="16.0" y="24.0" width="76.0" height="92.0" fill="#dcfce7" stroke="#059669" stroke-width="2" fill-opacity="1"/>
+<text x="54.0" y="50.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">day 1</text>
+<path d="M 42.3 86 L 51.4 96.4 L 68.3 74.3" stroke="#059669" stroke-width="5.2" fill="none"/>
+<rect x="101.0" y="24.0" width="76.0" height="92.0" fill="#dcfce7" stroke="#059669" stroke-width="2" fill-opacity="1"/>
+<text x="139.0" y="50.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">day 2</text>
+<path d="M 127.3 86 L 136.4 96.4 L 153.3 74.3" stroke="#059669" stroke-width="5.2" fill="none"/>
+<rect x="186.0" y="24.0" width="76.0" height="92.0" fill="#dcfce7" stroke="#059669" stroke-width="2" fill-opacity="1"/>
+<text x="224.0" y="50.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">day 3</text>
+<path d="M 212.3 86 L 221.4 96.4 L 238.3 74.3" stroke="#059669" stroke-width="5.2" fill="none"/>
+<rect x="271.0" y="24.0" width="76.0" height="92.0" fill="#dcfce7" stroke="#059669" stroke-width="2" fill-opacity="1"/>
+<text x="309.0" y="50.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">day 4</text>
+<path d="M 297.3 86 L 306.4 96.4 L 323.3 74.3" stroke="#059669" stroke-width="5.2" fill="none"/>
+<text x="394.0" y="80.0" font-size="26" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">...</text>
+<rect x="441.0" y="24.0" width="76.0" height="92.0" fill="#dcfce7" stroke="#059669" stroke-width="2" fill-opacity="1"/>
+<text x="479.0" y="50.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">day 299</text>
+<path d="M 467.3 86 L 476.4 96.4 L 493.3 74.3" stroke="#059669" stroke-width="5.2" fill="none"/>
+<rect x="526.0" y="24.0" width="76.0" height="92.0" fill="#dcfce7" stroke="#059669" stroke-width="2" fill-opacity="1"/>
+<text x="564.0" y="50.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">day 300</text>
+<path d="M 552.3 86 L 561.4 96.4 L 578.3 74.3" stroke="#059669" stroke-width="5.2" fill="none"/>
+<rect x="611.0" y="24.0" width="76.0" height="92.0" fill="#fee2e2" stroke="#dc2626" stroke-width="2" fill-opacity="1"/>
+<text x="649.0" y="50.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">day 301</text>
+<path d="M 638.6 75.6 L 659.4 96.4 M 659.4 75.6 L 638.6 96.4" stroke="#dc2626" stroke-width="5.2" fill="none"/>
+<text x="300.0" y="148.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">food comes: 300 cases that agree</text>
+<text x="640.0" y="148.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">dinner</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 200" width="740" height="200" role="img">
+<title>Engineering in modern Nigeria</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="14.0" y1="100.0" x2="728.0" y2="100.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="728.0" y1="100.0" x2="719.4" y2="105.2" stroke="#1f2933" stroke-width="3"/>
+<line x1="728.0" y1="100.0" x2="719.4" y2="94.8" stroke="#1f2933" stroke-width="3"/>
+<line x1="86.7" y1="100.0" x2="86.7" y2="78.0" stroke="#6b7280" stroke-width="2"/>
+<circle cx="86.7" cy="100.0" r="6" fill="#6b7280" stroke="#1f2933"/>
+<text x="86.7" y="36.0" font-size="14.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1901</text>
+<text x="86.7" y="53.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Lagos railway reaches</text>
+<text x="86.7" y="69.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Ibadan</text>
+<line x1="200.0" y1="100.0" x2="200.0" y2="122.0" stroke="#1f2933" stroke-width="2"/>
+<circle cx="200.0" cy="100.0" r="6" fill="#1f2933" stroke="#1f2933"/>
+<text x="200.0" y="138.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1956</text>
+<text x="200.0" y="155.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">oil at Oloibiri</text>
+<line x1="313.3" y1="100.0" x2="313.3" y2="78.0" stroke="#2563eb" stroke-width="2"/>
+<circle cx="313.3" cy="100.0" r="6" fill="#2563eb" stroke="#1f2933"/>
+<text x="313.3" y="52.0" font-size="14.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1958</text>
+<text x="313.3" y="69.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">NSE founded</text>
+<line x1="426.7" y1="100.0" x2="426.7" y2="122.0" stroke="#059669" stroke-width="2"/>
+<circle cx="426.7" cy="100.0" r="6" fill="#059669" stroke="#1f2933"/>
+<text x="426.7" y="138.0" font-size="14.5" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1968</text>
+<text x="426.7" y="155.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Kainji Dam opens</text>
+<line x1="540.0" y1="100.0" x2="540.0" y2="78.0" stroke="#d97706" stroke-width="2"/>
+<circle cx="540.0" cy="100.0" r="6" fill="#d97706" stroke="#1f2933"/>
+<text x="540.0" y="52.0" font-size="14.5" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1990</text>
+<text x="540.0" y="69.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Third Mainland Bridge</text>
+<line x1="653.3" y1="100.0" x2="653.3" y2="122.0" stroke="#7c3aed" stroke-width="2"/>
+<circle cx="653.3" cy="100.0" r="6" fill="#7c3aed" stroke="#1f2933"/>
+<text x="653.3" y="138.0" font-size="14.5" fill="#7c3aed" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2003</text>
+<text x="653.3" y="155.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">NigeriaSat-1 in space</text>
+</svg>

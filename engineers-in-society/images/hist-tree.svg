@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img">
+<title>The branches of engineering grow like a tree</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 340 310 L 348 190 L 372 190 L 380 310 Z" stroke="#1f2933" stroke-width="1.5" fill="#a16207"/>
+<path d="M 360 210 Q 227.5 230 95 200" stroke="#a16207" stroke-width="6" fill="none"/>
+<path d="M 360 210 Q 240.0 125 120 95" stroke="#a16207" stroke-width="6" fill="none"/>
+<path d="M 360 210 Q 360.0 80 360 50" stroke="#a16207" stroke-width="6" fill="none"/>
+<path d="M 360 210 Q 480.0 125 600 95" stroke="#a16207" stroke-width="6" fill="none"/>
+<path d="M 360 210 Q 492.5 230 625 200" stroke="#a16207" stroke-width="6" fill="none"/>
+<rect x="13.0" y="164.0" width="164.0" height="58.0" rx="9" fill="#f1f5f9" stroke="#6b7280" stroke-width="1.8"/>
+<text x="95.0" y="187.6" font-size="14.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Mechanical</text>
+<text x="95.0" y="208.9" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">steam</text>
+<rect x="38.0" y="59.0" width="164.0" height="58.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="120.0" y="82.6" font-size="14.5" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Electrical</text>
+<text x="120.0" y="103.9" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">electricity</text>
+<rect x="278.0" y="14.0" width="164.0" height="58.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="360.0" y="37.6" font-size="14.5" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Chemical</text>
+<text x="360.0" y="58.9" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">oil, factories</text>
+<rect x="518.0" y="59.0" width="164.0" height="58.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="600.0" y="82.6" font-size="14.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Computer</text>
+<text x="600.0" y="103.9" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the computer</text>
+<rect x="543.0" y="164.0" width="164.0" height="58.0" rx="9" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+<text x="625.0" y="187.6" font-size="14.5" fill="#7c3aed" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Systems</text>
+<text x="625.0" y="208.9" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">very big projects</text>
+<rect x="295.0" y="160.0" width="130.0" height="50.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="360.0" y="190.6" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Civil</text>
+<rect x="270.0" y="270.0" width="180.0" height="46.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="360.0" y="298.6" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Military</text>
+</svg>

@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 184" width="760" height="184" role="img">
+<title>Five things sorted</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="10.0" y="14.0" width="237.3" height="40.0" fill="#2563eb" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="128.7" y="39.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Science</text>
+<rect x="10.0" y="62.0" width="237.3" height="46.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="128.7" y="90.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(a) Light can make electricity</text>
+<rect x="10.0" y="116.0" width="237.3" height="46.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="128.7" y="144.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(d) Why bread rises</text>
+<rect x="261.3" y="14.0" width="237.3" height="40.0" fill="#d97706" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="380.0" y="39.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Engineering</text>
+<rect x="261.3" y="62.0" width="237.3" height="46.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="380.0" y="81.1" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(b) Choosing and fixing panels for</text>
+<text x="380.0" y="99.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">a clinic</text>
+<rect x="512.7" y="14.0" width="237.3" height="40.0" fill="#059669" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="631.3" y="39.4" font-size="15" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Technology</text>
+<rect x="512.7" y="62.0" width="237.3" height="46.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="631.3" y="90.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(c) The solar panel</text>
+<rect x="512.7" y="116.0" width="237.3" height="46.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="631.3" y="144.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(e) The pestle and mortar</text>
+</svg>

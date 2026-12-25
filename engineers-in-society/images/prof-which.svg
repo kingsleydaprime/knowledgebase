@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 250" width="720" height="250" role="img">
+<title>Which body to go to</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="12.0" y="14.0" width="290.0" height="48.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="157.0" y="43.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(a) approve a new course</text>
+<line x1="306.0" y1="38.0" x2="494.0" y2="65.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="494.0" y1="65.0" x2="484.8" y2="68.9" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="494.0" y1="65.0" x2="486.3" y2="58.7" stroke="#dc2626" stroke-width="2.4"/>
+<rect x="12.0" y="72.0" width="290.0" height="48.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="157.0" y="101.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(b) student meets engineers</text>
+<line x1="306.0" y1="96.0" x2="494.0" y2="171.0" stroke="#059669" stroke-width="2.4"/>
+<line x1="494.0" y1="171.0" x2="484.1" y2="172.6" stroke="#059669" stroke-width="2.4"/>
+<line x1="494.0" y1="171.0" x2="488.0" y2="163.0" stroke="#059669" stroke-width="2.4"/>
+<rect x="12.0" y="130.0" width="290.0" height="48.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="157.0" y="159.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(c) bad design, wall fell</text>
+<line x1="306.0" y1="154.0" x2="494.0" y2="79.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="494.0" y1="79.0" x2="488.0" y2="87.0" stroke="#dc2626" stroke-width="2.4"/>
+<line x1="494.0" y1="79.0" x2="484.1" y2="77.4" stroke="#dc2626" stroke-width="2.4"/>
+<rect x="12.0" y="188.0" width="290.0" height="48.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="157.0" y="217.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(d) give a talk</text>
+<line x1="306.0" y1="212.0" x2="494.0" y2="185.0" stroke="#059669" stroke-width="2.4"/>
+<line x1="494.0" y1="185.0" x2="486.3" y2="191.3" stroke="#059669" stroke-width="2.4"/>
+<line x1="494.0" y1="185.0" x2="484.8" y2="181.1" stroke="#059669" stroke-width="2.4"/>
+<rect x="500.0" y="36.0" width="200.0" height="72.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="600.0" y="66.3" font-size="15.5" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">COREN</text>
+<text x="600.0" y="88.9" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the law</text>
+<rect x="500.0" y="142.0" width="200.0" height="72.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="600.0" y="172.3" font-size="15.5" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">NSE</text>
+<text x="600.0" y="194.9" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the members</text>
+</svg>

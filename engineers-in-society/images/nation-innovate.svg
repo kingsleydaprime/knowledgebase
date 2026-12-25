@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 220" width="640" height="220" role="img">
+<title>An invention and an innovation</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="60.0" y="80.0" width="180.0" height="92.0" fill="#a16207" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="72.0" y="96.0" width="156.0" height="60.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<circle cx="150.0" cy="118.0" r="15" fill="#e5e7eb" stroke="#1f2933"/>
+<rect x="144.0" y="131.0" width="12.0" height="11.0" fill="#6b7280" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="150.0" y="39.6" font-size="15.5" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Invention: new, but in the drawer</text>
+<rect x="350.0" y="162.0" width="270.0" height="12.0" fill="#94a3b8" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="400.0" y1="162.0" x2="400.0" y2="90.0" stroke="#1f2933" stroke-width="3"/>
+<circle cx="400.0" cy="66.0" r="15" fill="#fde047" stroke="#1f2933"/>
+<rect x="394.0" y="79.0" width="12.0" height="11.0" fill="#6b7280" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<line x1="420.0" y1="66.0" x2="429.0" y2="66.0" stroke="#d97706" stroke-width="2"/>
+<line x1="414.1" y1="80.1" x2="420.5" y2="86.5" stroke="#d97706" stroke-width="2"/>
+<line x1="400.0" y1="86.0" x2="400.0" y2="95.0" stroke="#d97706" stroke-width="2"/>
+<line x1="385.9" y1="80.1" x2="379.5" y2="86.5" stroke="#d97706" stroke-width="2"/>
+<line x1="380.0" y1="66.0" x2="371.0" y2="66.0" stroke="#d97706" stroke-width="2"/>
+<line x1="385.9" y1="51.9" x2="379.5" y2="45.5" stroke="#d97706" stroke-width="2"/>
+<line x1="400.0" y1="46.0" x2="400.0" y2="37.0" stroke="#d97706" stroke-width="2"/>
+<line x1="414.1" y1="51.9" x2="420.5" y2="45.5" stroke="#d97706" stroke-width="2"/>
+<line x1="570.0" y1="162.0" x2="570.0" y2="90.0" stroke="#1f2933" stroke-width="3"/>
+<circle cx="570.0" cy="66.0" r="15" fill="#fde047" stroke="#1f2933"/>
+<rect x="564.0" y="79.0" width="12.0" height="11.0" fill="#6b7280" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<line x1="590.0" y1="66.0" x2="599.0" y2="66.0" stroke="#d97706" stroke-width="2"/>
+<line x1="584.1" y1="80.1" x2="590.5" y2="86.5" stroke="#d97706" stroke-width="2"/>
+<line x1="570.0" y1="86.0" x2="570.0" y2="95.0" stroke="#d97706" stroke-width="2"/>
+<line x1="555.9" y1="80.1" x2="549.5" y2="86.5" stroke="#d97706" stroke-width="2"/>
+<line x1="550.0" y1="66.0" x2="541.0" y2="66.0" stroke="#d97706" stroke-width="2"/>
+<line x1="555.9" y1="51.9" x2="549.5" y2="45.5" stroke="#d97706" stroke-width="2"/>
+<line x1="570.0" y1="46.0" x2="570.0" y2="37.0" stroke="#d97706" stroke-width="2"/>
+<line x1="584.1" y1="51.9" x2="590.5" y2="45.5" stroke="#d97706" stroke-width="2"/>
+<path d="M 443.52 162 L 444.96 137.52 M 456.48 162 L 455.04 137.52" stroke="#1f2933" stroke-width="4.32" fill="none"/>
+<path d="M 437.76 140.4 L 439.92 117.36 Q 450 111.6 460.08 117.36 L 462.24 140.4 Z" stroke="#1f2933" stroke-width="1.2" fill="#2563eb"/>
+<circle cx="450.0" cy="105.1" r="8.6" fill="#8d5524" stroke="#1f2933"/>
+<circle cx="447.1" cy="103.7" r="1.1" fill="#ffffff" stroke="none"/>
+<circle cx="452.9" cy="103.7" r="1.1" fill="#ffffff" stroke="none"/>
+<path d="M 446.4 108.0 Q 450 111.6 453.6 108.0" stroke="#ffffff" stroke-width="1.08" fill="none"/>
+<path d="M 477.52 162 L 478.96 137.52 M 490.48 162 L 489.04 137.52" stroke="#1f2933" stroke-width="4.32" fill="none"/>
+<path d="M 471.76 140.4 L 473.92 117.36 Q 484 111.6 494.08 117.36 L 496.24 140.4 Z" stroke="#1f2933" stroke-width="1.2" fill="#059669"/>
+<circle cx="484.0" cy="105.1" r="8.6" fill="#6b3e1f" stroke="#1f2933"/>
+<circle cx="481.1" cy="103.7" r="1.1" fill="#ffffff" stroke="none"/>
+<circle cx="486.9" cy="103.7" r="1.1" fill="#ffffff" stroke="none"/>
+<path d="M 480.4 108.0 Q 484 111.6 487.6 108.0" stroke="#ffffff" stroke-width="1.08" fill="none"/>
+<path d="M 511.52 162 L 512.96 137.52 M 524.48 162 L 523.04 137.52" stroke="#1f2933" stroke-width="4.32" fill="none"/>
+<path d="M 505.76 140.4 L 507.92 117.36 Q 518 111.6 528.08 117.36 L 530.24 140.4 Z" stroke="#1f2933" stroke-width="1.2" fill="#7c3aed"/>
+<circle cx="518.0" cy="105.1" r="8.6" fill="#a86b3c" stroke="#1f2933"/>
+<circle cx="515.1" cy="103.7" r="1.1" fill="#ffffff" stroke="none"/>
+<circle cx="520.9" cy="103.7" r="1.1" fill="#ffffff" stroke="none"/>
+<path d="M 514.4 108.0 Q 518 111.6 521.6 108.0" stroke="#ffffff" stroke-width="1.08" fill="none"/>
+<text x="485.0" y="29.6" font-size="15.5" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Innovation: put to use</text>
+<text x="485.0" y="205.2" font-size="14.5" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">now it helps people</text>
+<text x="150.0" y="205.2" font-size="14.5" fill="#6b7280" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">nobody uses it yet</text>
+</svg>

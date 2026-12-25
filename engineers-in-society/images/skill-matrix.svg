@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 330" width="660" height="330" role="img">
+<title>The four squares</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="110.0" y="40.0" width="262.0" height="132.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="241.0" y="100.3" font-size="15.5" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Do it now</text>
+<text x="241.0" y="122.9" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">a fire, a deadline tonight</text>
+<rect x="382.0" y="40.0" width="262.0" height="132.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="513.0" y="100.3" font-size="15.5" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Plan a time</text>
+<text x="513.0" y="122.9" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">learning, exercise, maintenance</text>
+<rect x="110.0" y="182.0" width="262.0" height="132.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="241.0" y="242.3" font-size="15.5" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Hand over, or keep it short</text>
+<text x="241.0" y="264.9" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">many calls and messages</text>
+<rect x="382.0" y="182.0" width="262.0" height="132.0" rx="9" fill="#f1f5f9" stroke="#6b7280" stroke-width="1.8"/>
+<text x="513.0" y="242.3" font-size="15.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Drop it</text>
+<text x="513.0" y="264.9" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">things that only eat time</text>
+<text x="241.0" y="28.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Urgent</text>
+<text x="513.0" y="28.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Not urgent</text>
+<text x="56.0" y="111.6" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Important</text>
+<text x="56.0" y="253.6" font-size="15.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Not important</text>
+</svg>

@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 300" width="740" height="300" role="img">
+<title>One message, three listeners</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="12.0" y="112.0" width="150.0" height="76.0" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+<text x="87.0" y="135.5" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Weak beam</text>
+<text x="87.0" y="157.5" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">carries 70% of its</text>
+<text x="87.0" y="175.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">load</text>
+<line x1="166.0" y1="150.0" x2="232.0" y2="54.0" stroke="#d97706" stroke-width="2.6"/>
+<line x1="232.0" y1="54.0" x2="231.4" y2="64.0" stroke="#d97706" stroke-width="2.6"/>
+<line x1="232.0" y1="54.0" x2="222.9" y2="58.1" stroke="#d97706" stroke-width="2.6"/>
+<path d="M 254.8 94 L 256.4 66.8 M 269.2 94 L 267.6 66.8" stroke="#1f2933" stroke-width="4.800000000000001" fill="none"/>
+<path d="M 248.4 70.0 L 250.8 44.4 Q 262 38.0 273.2 44.4 L 275.6 70.0 Z" stroke="#1f2933" stroke-width="1.2" fill="#d97706"/>
+<circle cx="262.0" cy="30.8" r="9.6" fill="#8d5524" stroke="#1f2933"/>
+<circle cx="258.8" cy="29.2" r="1.2" fill="#ffffff" stroke="none"/>
+<circle cx="265.2" cy="29.2" r="1.2" fill="#ffffff" stroke="none"/>
+<path d="M 258.0 34.0 Q 262 38.0 266.0 34.0" stroke="#ffffff" stroke-width="1.2000000000000002" fill="none"/>
+<path d="M 249.2 26.0 L 274.8 26.0 L 271.6 24.39999999999999 Q 262 10.0 252.4 24.39999999999999 Z" stroke="#1f2933" stroke-width="1.2" fill="#ffffff"/>
+<rect x="296.0" y="12.0" width="432.0" height="84.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="512.0" y="48.3" font-size="15.5" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Foreman: what to do</text>
+<text x="512.0" y="70.9" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">"Stop work under B3. Put props now."</text>
+<line x1="166.0" y1="150.0" x2="232.0" y2="150.0" stroke="#2563eb" stroke-width="2.6"/>
+<line x1="232.0" y1="150.0" x2="223.4" y2="155.2" stroke="#2563eb" stroke-width="2.6"/>
+<line x1="232.0" y1="150.0" x2="223.4" y2="144.8" stroke="#2563eb" stroke-width="2.6"/>
+<path d="M 254.8 190 L 256.4 162.8 M 269.2 190 L 267.6 162.8" stroke="#1f2933" stroke-width="4.800000000000001" fill="none"/>
+<path d="M 248.4 166.0 L 250.8 140.4 Q 262 134.0 273.2 140.4 L 275.6 166.0 Z" stroke="#1f2933" stroke-width="1.2" fill="#2563eb"/>
+<circle cx="262.0" cy="126.8" r="9.6" fill="#6b3e1f" stroke="#1f2933"/>
+<circle cx="258.8" cy="125.2" r="1.2" fill="#ffffff" stroke="none"/>
+<circle cx="265.2" cy="125.2" r="1.2" fill="#ffffff" stroke="none"/>
+<path d="M 258.0 130.0 Q 262 134.0 266.0 130.0" stroke="#ffffff" stroke-width="1.2000000000000002" fill="none"/>
+<rect x="296.0" y="108.0" width="432.0" height="84.0" rx="9" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+<text x="512.0" y="144.3" font-size="15.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Head teacher: what it means</text>
+<text x="512.0" y="166.9" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">"Keep children out of that block. More news by Friday."</text>
+<line x1="166.0" y1="150.0" x2="232.0" y2="246.0" stroke="#059669" stroke-width="2.6"/>
+<line x1="232.0" y1="246.0" x2="222.9" y2="241.9" stroke="#059669" stroke-width="2.6"/>
+<line x1="232.0" y1="246.0" x2="231.4" y2="236.0" stroke="#059669" stroke-width="2.6"/>
+<path d="M 254.8 286 L 256.4 258.8 M 269.2 286 L 267.6 258.8" stroke="#1f2933" stroke-width="4.800000000000001" fill="none"/>
+<path d="M 248.4 262.0 L 250.8 236.4 Q 262 230.0 273.2 236.4 L 275.6 262.0 Z" stroke="#1f2933" stroke-width="1.2" fill="#059669"/>
+<circle cx="262.0" cy="222.8" r="9.6" fill="#a86b3c" stroke="#1f2933"/>
+<circle cx="258.8" cy="221.2" r="1.2" fill="#ffffff" stroke="none"/>
+<circle cx="265.2" cy="221.2" r="1.2" fill="#ffffff" stroke="none"/>
+<path d="M 258.0 226.0 Q 262 230.0 266.0 226.0" stroke="#ffffff" stroke-width="1.2000000000000002" fill="none"/>
+<path d="M 249.2 218.0 L 274.8 218.0 L 271.6 216.39999999999998 Q 262 202.0 252.4 216.39999999999998 Z" stroke="#1f2933" stroke-width="1.2" fill="#ffffff"/>
+<rect x="296.0" y="204.0" width="432.0" height="84.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="512.0" y="240.3" font-size="15.5" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Senior engineer: the facts</text>
+<text x="512.0" y="262.9" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">"B3 took 70% of design load. Testing three more tomorrow."</text>
+</svg>

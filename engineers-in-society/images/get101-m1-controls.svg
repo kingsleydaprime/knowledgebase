@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 250" width="700" height="250" role="img">
+<title>The hierarchy of controls</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="110.0" y="10.0" width="480.0" height="40.0" fill="#dcfce7" stroke="#059669" stroke-width="2" fill-opacity="1"/>
+<text x="350.0" y="35.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1. Eliminate: take the danger away</text>
+<rect x="110.0" y="56.0" width="410.0" height="40.0" fill="#dcfce7" stroke="#059669" stroke-width="2" fill-opacity="1"/>
+<text x="315.0" y="81.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2. Substitute: use something safer</text>
+<rect x="110.0" y="102.0" width="340.0" height="40.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2" fill-opacity="1"/>
+<text x="280.0" y="127.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3. Engineering: a guard, a cover</text>
+<rect x="110.0" y="148.0" width="270.0" height="40.0" fill="#ffedd5" stroke="#d97706" stroke-width="2" fill-opacity="1"/>
+<text x="245.0" y="173.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4. Administrative: training, signs</text>
+<rect x="110.0" y="194.0" width="200.0" height="40.0" fill="#fee2e2" stroke="#dc2626" stroke-width="2" fill-opacity="1"/>
+<text x="210.0" y="219.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5. PPE</text>
+<line x1="60.0" y1="20.0" x2="60.0" y2="230.0" stroke="#6b7280" stroke-width="3"/>
+<line x1="60.0" y1="230.0" x2="54.8" y2="221.4" stroke="#6b7280" stroke-width="3"/>
+<line x1="60.0" y1="230.0" x2="65.2" y2="221.4" stroke="#6b7280" stroke-width="3"/>
+<text x="60.0" y="14.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">best</text>
+<text x="60.0" y="247.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">weakest</text>
+</svg>

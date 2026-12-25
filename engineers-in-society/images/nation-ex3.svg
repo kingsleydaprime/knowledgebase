@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 300" width="600" height="300" role="img">
+<title>New or not, used or not</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="90.0" y="20.0" width="235.0" height="112.0" rx="9" fill="#ffedd5" stroke="#d97706" stroke-width="1.8"/>
+<text x="207.5" y="62.2" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">new, not used:</text>
+<text x="207.5" y="81.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">INVENTION</text>
+<text x="207.5" y="100.6" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(a) cassava battery</text>
+<rect x="335.0" y="20.0" width="235.0" height="112.0" rx="9" fill="#dcfce7" stroke="#059669" stroke-width="1.8"/>
+<text x="452.5" y="62.2" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">new and used:</text>
+<text x="452.5" y="81.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">INNOVATION</text>
+<text x="452.5" y="100.6" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(b) phone fares</text>
+<rect x="90.0" y="142.0" width="235.0" height="112.0" rx="9" fill="#f1f5f9" stroke="#6b7280" stroke-width="1.8"/>
+<text x="207.5" y="203.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">not new, not used</text>
+<rect x="335.0" y="142.0" width="235.0" height="112.0" rx="9" fill="#f1f5f9" stroke="#6b7280" stroke-width="1.8"/>
+<text x="452.5" y="184.2" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">not new, used:</text>
+<text x="452.5" y="203.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">NEITHER</text>
+<text x="452.5" y="222.6" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(c) blue walls</text>
+<text x="210.0" y="284.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">not used by people</text>
+<text x="455.0" y="284.0" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">used by people</text>
+<text x="44.0" y="81.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">new idea</text>
+<text x="44.0" y="203.2" font-size="14.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">not new</text>
+</svg>

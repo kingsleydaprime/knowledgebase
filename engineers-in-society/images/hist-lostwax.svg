@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 240" width="760" height="240" role="img">
+<title>Four stages of lost-wax casting</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 71 160 L 77 138 Q 57 96 95 80 Q 133 96 113 138 L 119 160 Z" stroke="#1f2933" stroke-width="2" fill="#fef3c7"/>
+<text x="95.0" y="227.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1. Make it in wax</text>
+<line x1="167.0" y1="116.0" x2="209.0" y2="116.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="209.0" y1="116.0" x2="200.4" y2="121.2" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="209.0" y1="116.0" x2="200.4" y2="110.8" stroke="#1f2933" stroke-width="2.4"/>
+<rect x="227" y="52" width="116" height="126" rx="26" fill="#c2703d" stroke="#1f2933" stroke-width="1.6"/>
+<rect x="279.0" y="50.0" width="12.0" height="36.0" fill="#fef3c7" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 261 160 L 267 138 Q 247 96 285 80 Q 323 96 303 138 L 309 160 Z" stroke="#1f2933" stroke-width="2" fill="#fef3c7"/>
+<text x="285.0" y="227.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2. Cover it with clay</text>
+<line x1="357.0" y1="116.0" x2="399.0" y2="116.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="399.0" y1="116.0" x2="390.4" y2="121.2" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="399.0" y1="116.0" x2="390.4" y2="110.8" stroke="#1f2933" stroke-width="2.4"/>
+<rect x="417" y="52" width="116" height="126" rx="26" fill="#c2703d" stroke="#1f2933" stroke-width="1.6"/>
+<rect x="469.0" y="50.0" width="12.0" height="36.0" fill="#ffffff" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 451 160 L 457 138 Q 437 96 475 80 Q 513 96 493 138 L 499 160 Z" stroke="#1f2933" stroke-width="2" fill="#ffffff"/>
+<rect x="470.0" y="158.0" width="10.0" height="24.0" fill="#fef3c7" stroke="none" stroke-width="1" fill-opacity="1"/>
+<circle cx="475.0" cy="188.0" r="4" fill="#fde68a" stroke="#1f2933"/>
+<circle cx="475.0" cy="197.0" r="4" fill="#fde68a" stroke="#1f2933"/>
+<text x="475.0" y="227.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3. Heat: the wax runs out</text>
+<line x1="547.0" y1="116.0" x2="589.0" y2="116.0" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="589.0" y1="116.0" x2="580.4" y2="121.2" stroke="#1f2933" stroke-width="2.4"/>
+<line x1="589.0" y1="116.0" x2="580.4" y2="110.8" stroke="#1f2933" stroke-width="2.4"/>
+<rect x="607" y="52" width="116" height="126" rx="26" fill="#c2703d" stroke="#1f2933" stroke-width="1.6"/>
+<rect x="659.0" y="50.0" width="12.0" height="36.0" fill="#eab308" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 641 160 L 647 138 Q 627 96 665 80 Q 703 96 683 138 L 689 160 Z" stroke="#1f2933" stroke-width="2" fill="#eab308"/>
+<line x1="665.0" y1="22.0" x2="665.0" y2="48.0" stroke="#d97706" stroke-width="3"/>
+<line x1="665.0" y1="48.0" x2="659.8" y2="39.4" stroke="#d97706" stroke-width="3"/>
+<line x1="665.0" y1="48.0" x2="670.2" y2="39.4" stroke="#d97706" stroke-width="3"/>
+<text x="665.0" y="227.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4. Pour in the bronze</text>
+</svg>

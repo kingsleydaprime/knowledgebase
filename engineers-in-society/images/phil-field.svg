@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 270" width="720" height="270" role="img">
+<title>An unfair field test and a fair one</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 30 50 Q 60 120 34 220 L 74 220 Q 100 120 70 50 Z" stroke="#2563eb" stroke-width="1" fill="#60a5fa"/>
+<rect x="92.0" y="60.0" width="100.0" height="140.0" fill="#4d7c0f" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="230.0" y="60.0" width="100.0" height="140.0" fill="#d9c27a" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="142.0" y="126.1" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">fertiliser AND</text>
+<text x="142.0" y="144.0" font-size="14" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">water</text>
+<text x="280.0" y="135.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">none, and dry</text>
+<text x="180.0" y="33.6" font-size="15.5" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Not fair: two differences</text>
+<rect x="430.0" y="48.0" width="40.0" height="40.0" fill="#d9c27a" stroke="#ffffff" stroke-width="1" fill-opacity="1"/>
+<rect x="430.0" y="88.0" width="40.0" height="40.0" fill="#4d7c0f" stroke="#ffffff" stroke-width="1" fill-opacity="1"/>
+<rect x="430.0" y="128.0" width="40.0" height="40.0" fill="#d9c27a" stroke="#ffffff" stroke-width="1" fill-opacity="1"/>
+<rect x="430.0" y="168.0" width="40.0" height="40.0" fill="#4d7c0f" stroke="#ffffff" stroke-width="1" fill-opacity="1"/>
+<rect x="470.0" y="48.0" width="40.0" height="40.0" fill="#4d7c0f" stroke="#ffffff" stroke-width="1" fill-opacity="1"/>
+<rect x="470.0" y="88.0" width="40.0" height="40.0" fill="#d9c27a" stroke="#ffffff" stroke-width="1" fill-opacity="1"/>
+<rect x="470.0" y="128.0" width="40.0" height="40.0" fill="#4d7c0f" stroke="#ffffff" stroke-width="1" fill-opacity="1"/>
+<rect x="470.0" y="168.0" width="40.0" height="40.0" fill="#d9c27a" stroke="#ffffff" stroke-width="1" fill-opacity="1"/>
+<rect x="510.0" y="48.0" width="40.0" height="40.0" fill="#d9c27a" stroke="#ffffff" stroke-width="1" fill-opacity="1"/>
+<rect x="510.0" y="88.0" width="40.0" height="40.0" fill="#4d7c0f" stroke="#ffffff" stroke-width="1" fill-opacity="1"/>
+<rect x="510.0" y="128.0" width="40.0" height="40.0" fill="#d9c27a" stroke="#ffffff" stroke-width="1" fill-opacity="1"/>
+<rect x="510.0" y="168.0" width="40.0" height="40.0" fill="#4d7c0f" stroke="#ffffff" stroke-width="1" fill-opacity="1"/>
+<rect x="550.0" y="48.0" width="40.0" height="40.0" fill="#4d7c0f" stroke="#ffffff" stroke-width="1" fill-opacity="1"/>
+<rect x="550.0" y="88.0" width="40.0" height="40.0" fill="#d9c27a" stroke="#ffffff" stroke-width="1" fill-opacity="1"/>
+<rect x="550.0" y="128.0" width="40.0" height="40.0" fill="#4d7c0f" stroke="#ffffff" stroke-width="1" fill-opacity="1"/>
+<rect x="550.0" y="168.0" width="40.0" height="40.0" fill="#d9c27a" stroke="#ffffff" stroke-width="1" fill-opacity="1"/>
+<rect x="590.0" y="48.0" width="40.0" height="40.0" fill="#d9c27a" stroke="#ffffff" stroke-width="1" fill-opacity="1"/>
+<rect x="590.0" y="88.0" width="40.0" height="40.0" fill="#4d7c0f" stroke="#ffffff" stroke-width="1" fill-opacity="1"/>
+<rect x="590.0" y="128.0" width="40.0" height="40.0" fill="#d9c27a" stroke="#ffffff" stroke-width="1" fill-opacity="1"/>
+<rect x="590.0" y="168.0" width="40.0" height="40.0" fill="#4d7c0f" stroke="#ffffff" stroke-width="1" fill-opacity="1"/>
+<rect x="630.0" y="48.0" width="40.0" height="40.0" fill="#4d7c0f" stroke="#ffffff" stroke-width="1" fill-opacity="1"/>
+<rect x="630.0" y="88.0" width="40.0" height="40.0" fill="#d9c27a" stroke="#ffffff" stroke-width="1" fill-opacity="1"/>
+<rect x="630.0" y="128.0" width="40.0" height="40.0" fill="#4d7c0f" stroke="#ffffff" stroke-width="1" fill-opacity="1"/>
+<rect x="630.0" y="168.0" width="40.0" height="40.0" fill="#d9c27a" stroke="#ffffff" stroke-width="1" fill-opacity="1"/>
+<text x="550.0" y="33.6" font-size="15.5" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Fair: one field, one difference</text>
+<rect x="440.0" y="226.0" width="18.0" height="18.0" fill="#4d7c0f" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="464.0" y="240.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">fertiliser</text>
+<rect x="560.0" y="226.0" width="18.0" height="18.0" fill="#d9c27a" stroke="none" stroke-width="1" fill-opacity="1"/>
+<text x="584.0" y="240.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">none</text>
+<text x="180.0" y="241.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Which one helped the maize?</text>
+</svg>

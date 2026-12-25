@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 290" width="640" height="290" role="img">
+<title>A 10 cubic metre tank beside a 1000 cubic metre tank</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="20.0" y1="262.0" x2="620.0" y2="262.0" stroke="#1f2933" stroke-width="2"/>
+<rect x="120.0" y="214.6" width="47.4" height="47.4" fill="#2563eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="300.0" y="42.0" width="220.0" height="220.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 86.34130434782608 262 L 87.15434782608696 248.1782608695652 M 93.65869565217392 262 L 92.84565217391304 248.1782608695652" stroke="#1f2933" stroke-width="2.4391304347826086" fill="none"/>
+<path d="M 83.0891304347826 249.80434782608697 L 84.30869565217391 236.79565217391306 Q 90 233.54347826086956 95.69130434782609 236.79565217391306 L 96.9108695652174 249.80434782608697 Z" stroke="#1f2933" stroke-width="1.2" fill="#d97706"/>
+<circle cx="90.0" cy="229.9" r="4.9" fill="#6b3e1f" stroke="#1f2933"/>
+<circle cx="88.4" cy="229.1" r="0.6" fill="#ffffff" stroke="none"/>
+<circle cx="91.6" cy="229.1" r="0.6" fill="#ffffff" stroke="none"/>
+<path d="M 87.96739130434783 231.51086956521738 Q 90 233.54347826086956 92.03260869565217 231.51086956521738" stroke="#ffffff" stroke-width="0.6097826086956522" fill="none"/>
+<path d="M 281.3413043478261 262 L 282.15434782608696 248.1782608695652 M 288.6586956521739 262 L 287.84565217391304 248.1782608695652" stroke="#1f2933" stroke-width="2.4391304347826086" fill="none"/>
+<path d="M 278.0891304347826 249.80434782608697 L 279.3086956521739 236.79565217391306 Q 285 233.54347826086956 290.6913043478261 236.79565217391306 L 291.9108695652174 249.80434782608697 Z" stroke="#1f2933" stroke-width="1.2" fill="#d97706"/>
+<circle cx="285.0" cy="229.9" r="4.9" fill="#6b3e1f" stroke="#1f2933"/>
+<circle cx="283.4" cy="229.1" r="0.6" fill="#ffffff" stroke="none"/>
+<circle cx="286.6" cy="229.1" r="0.6" fill="#ffffff" stroke="none"/>
+<path d="M 282.9673913043478 231.51086956521738 Q 285 233.54347826086956 287.0326086956522 231.51086956521738" stroke="#ffffff" stroke-width="0.6097826086956522" fill="none"/>
+<text x="144.0" y="173.8" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">10 m³</text>
+<text x="144.0" y="193.0" font-size="15" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2.2 m on each side</text>
+<text x="410.0" y="147.2" font-size="20" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1000 m³</text>
+<text x="410.0" y="175.4" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">10 m on each side</text>
+<text x="320.0" y="284.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">drawn to scale, with a person 1.7 m tall</text>
+</svg>

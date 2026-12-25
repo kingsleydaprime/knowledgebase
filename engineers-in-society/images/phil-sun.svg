@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" width="720" height="320" role="img">
+<title>The old picture with the Earth in the middle and the new one with the Sun in the middle</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="180" cy="165" r="105" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="180" cy="165" r="62" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="180.0" y="31.6" font-size="15.5" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Old: the Earth in the middle</text>
+<circle cx="540" cy="165" r="105" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="5 4"/>
+<circle cx="540" cy="165" r="62" fill="none" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="5 4"/>
+<text x="540.0" y="31.6" font-size="15.5" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">New: the Sun in the middle</text>
+<circle cx="180.0" cy="165.0" r="20" fill="#2563eb" stroke="#1f2933"/>
+<text x="180.0" y="202.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Earth</text>
+<circle cx="242.0" cy="165.0" r="15" fill="#facc15" stroke="#1f2933"/>
+<text x="242.0" y="195.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Sun</text>
+<circle cx="106" cy="91" r="24" fill="none" stroke="#dc2626" stroke-width="2"/>
+<circle cx="106.0" cy="67.0" r="8" fill="#dc2626" stroke="#1f2933"/>
+<text x="22.0" y="60.0" font-size="14" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">planet</text>
+<text x="180.0" y="303.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">small extra circles repair the picture</text>
+<circle cx="540.0" cy="165.0" r="26" fill="#facc15" stroke="#1f2933"/>
+<text x="540.0" y="210.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Sun</text>
+<circle cx="602.0" cy="165.0" r="11" fill="#2563eb" stroke="#1f2933"/>
+<text x="602.0" y="194.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Earth</text>
+<circle cx="466.0" cy="91.0" r="9" fill="#dc2626" stroke="#1f2933"/>
+<text x="454.0" y="82.0" font-size="14" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">planet</text>
+<text x="540.0" y="303.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">simple circles, no repairs</text>
+</svg>

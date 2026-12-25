@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 210" width="560" height="210" role="img">
+<title>Two lines of the same length that look different</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="130.0" y1="65.0" x2="430.0" y2="65.0" stroke="#1f2933" stroke-width="4"/>
+<line x1="130.0" y1="65.0" x2="152.0" y2="45.0" stroke="#1f2933" stroke-width="4"/>
+<line x1="130.0" y1="65.0" x2="152.0" y2="85.0" stroke="#1f2933" stroke-width="4"/>
+<line x1="430.0" y1="65.0" x2="408.0" y2="45.0" stroke="#1f2933" stroke-width="4"/>
+<line x1="430.0" y1="65.0" x2="408.0" y2="85.0" stroke="#1f2933" stroke-width="4"/>
+<line x1="130.0" y1="145.0" x2="430.0" y2="145.0" stroke="#1f2933" stroke-width="4"/>
+<line x1="130.0" y1="145.0" x2="108.0" y2="125.0" stroke="#1f2933" stroke-width="4"/>
+<line x1="130.0" y1="145.0" x2="108.0" y2="165.0" stroke="#1f2933" stroke-width="4"/>
+<line x1="430.0" y1="145.0" x2="452.0" y2="125.0" stroke="#1f2933" stroke-width="4"/>
+<line x1="430.0" y1="145.0" x2="452.0" y2="165.0" stroke="#1f2933" stroke-width="4"/>
+<line x1="130.0" y1="30.0" x2="130.0" y2="180.0" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4"/>
+<line x1="430.0" y1="30.0" x2="430.0" y2="180.0" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="280.0" y="199.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">the red lines show that both are the same length</text>
+</svg>
