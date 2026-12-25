@@ -1,0 +1,10 @@
+{
+  "lesson": "languages/17-webassembly/08-suya-in-a-page/index.md",
+  "run": [
+    ["sh", "suya.sh"],
+    ["node", "room.mjs"],
+    ["node", "--test"],
+    ["env", "RUST_MIN_STACK=67108864", "cargo", "test", "--quiet", "--manifest-path", "suya/Cargo.toml"]
+  ],
+  "embedded": ["suya/Cargo.toml", "suya/src/lib.rs", "suya.sh", "worker.mjs", "suya.html", "suya.test.mjs", "room.mjs"]
+}

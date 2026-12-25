@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 214" width="640" height="214" role="img">
+<title>The page sends a program to the worker, and the worker gives it to the module with Suya inside. Printed lines come back the same way. The page can stop the worker at any time</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="222.0" y="14.0" width="404.0" height="150.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="424.0" y="188.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">beside the page</text>
+<rect x="14.0" y="44.0" width="130.0" height="90.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="79.0" y="84.0" font-size="19" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">the page</text>
+<text x="79.0" y="110.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">box and buttons</text>
+<rect x="240.0" y="44.0" width="140.0" height="90.0" fill="#fef3c7" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="310.0" y="84.0" font-size="19" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">the worker</text>
+<text x="310.0" y="110.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">worker.mjs</text>
+<rect x="476.0" y="44.0" width="134.0" height="90.0" fill="#d1fae5" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="543.0" y="84.0" font-size="19" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">the module</text>
+<text x="543.0" y="110.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">Suya</text>
+<line x1="148.0" y1="70.0" x2="236.0" y2="70.0" stroke="#ea580c" stroke-width="2.5"/>
+<path d="M 229 65 L 236 70 L 229 75" stroke="#ea580c" stroke-width="2.5" fill="none"/>
+<text x="184.0" y="60.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">program</text>
+<line x1="236.0" y1="110.0" x2="148.0" y2="110.0" stroke="#059669" stroke-width="2.5"/>
+<path d="M 155 105 L 148 110 L 155 115" stroke="#059669" stroke-width="2.5" fill="none"/>
+<text x="192.0" y="130.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">lines</text>
+<line x1="384.0" y1="70.0" x2="472.0" y2="70.0" stroke="#ea580c" stroke-width="2.5"/>
+<path d="M 465 65 L 472 70 L 465 75" stroke="#ea580c" stroke-width="2.5" fill="none"/>
+<text x="420.0" y="60.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">program</text>
+<line x1="472.0" y1="110.0" x2="384.0" y2="110.0" stroke="#059669" stroke-width="2.5"/>
+<path d="M 391 105 L 384 110 L 391 115" stroke="#059669" stroke-width="2.5" fill="none"/>
+<text x="428.0" y="130.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">lines</text>
+</svg>

@@ -495,9 +495,53 @@ def the_fuel():
     some_fuel('wasm7-fuel-3.svg', 8, 3600, 100)
 
 
+def the_map():
+    s = Svg(640, 214, 'The page sends a program to the worker, and the worker gives it to the module with Suya inside. Printed lines come back the same way. The page can stop the worker at any time')
+    s.rect(222, 14, 404, 150, GREY, INK)
+    s.text(424, 188, 'beside the page', 15)
+    for x, w, label, small, fill in ((14, 130, 'the page', 'box and buttons', BLUE), (240, 140, 'the worker', 'worker.mjs', YELLOW), (476, 134, 'the module', 'Suya', GREEN)):
+        s.rect(x, 44, w, 90, fill, INK, 2)
+        s.text(x + w / 2, 84, label, 19, weight='bold')
+        s.text(x + w / 2, 110, small, 15)
+    for x1, x2, there in ((148, 236, 'program'), (384, 472, 'program')):
+        arrow(s, x1, 70, x2, 70, ORANGE, 2.5)
+        s.text((x1 + x2) / 2 - 8, 60, there, 15)
+        arrow(s, x2, 110, x1, 110, ACCENT, 2.5)
+        s.text((x1 + x2) / 2, 130, 'lines', 15)
+    s.save('wasm8-map.svg', OUT)
+
+
+FIRST_CALL, ROOM = 1064, 1024 * 1024
+
+
+def some_room(name, calls, each, total, alt, past=None):
+    assert FIRST_CALL + each * (calls - 1) == total <= ROOM
+    s = Svg(640, 112, alt)
+    wide = 480 / ROOM
+    if past:
+        s.rect(14, 40, past * wide, 40, RED, TRUE, 1.5)
+        s.text(14 + past * wide, 104, '1,000 calls', 15, TRUE, 'end')
+    s.rect(14, 40, 480, 40, '#ffffff', INK, 2)
+    s.rect(14, 40, total * wide, 40, GREEN, INK, 2)
+    s.text(14, 28, f'{calls} calls: {total:,} bytes', 18, ACCENT, 'start', 'bold')
+    s.text(494, 28, 'room: 1,048,576', 15, INK, 'end')
+    s.save(name, OUT)
+
+
+def the_rooms():
+    """The bytes come from room.mjs, which paints the stack and looks how much paint is gone."""
+    subprocess.run(['sh', 'suya.sh'], cwd=lab(8), check=True, capture_output=True)
+    said = subprocess.run(['node', 'room.mjs'], cwd=lab(8), check=True, capture_output=True, text=True).stdout
+    assert '101 calls: 44264 bytes, or 130664 ' in said and '500 calls: 216632 bytes, or 647768 ' in said
+    assert (ROOM - FIRST_CALL) // 1296 + 1 == 809
+    some_room('wasm8-room-1.svg', 101, 432, 44264, '101 small calls fill 44,264 of the 1,048,576 bytes')
+    some_room('wasm8-room-2.svg', 500, 1296, 647768, '500 heavy calls fill 647,768 of the 1,048,576 bytes')
+    some_room('wasm8-room-3.svg', 809, 1296, FIRST_CALL + 1296 * 808, '809 heavy calls fill the whole room of 1,048,576 bytes, and 1,000 calls would go past its end', FIRST_CALL + 1296 * 999)
+
+
 if __name__ == '__main__':
     build()
     for draw in (the_bytes, the_journey, the_wrap, the_sums, the_stack, the_total, the_days, the_loops, the_memory, the_four_bytes,
                  the_places, the_gap, the_addresses, the_glue, the_texts, the_race, the_crossings, the_ways, the_times,
-                 the_doors, the_hosts, the_fuel):
+                 the_doors, the_hosts, the_fuel, the_map, the_rooms):
         draw()

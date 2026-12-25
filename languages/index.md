@@ -51,7 +51,7 @@ Every course goes from beginner to advanced.
 13. [[languages/13-javascript/index|JavaScript]]: 27 lessons. Values, coercion, closures, prototypes and classes — and the event loop, promises and the runtime underneath, with the caveats taught as first-class content and every example run on Node. The language of the web and of half the backends in this vault.
 14. [[languages/14-typescript/index|TypeScript]]: 21 lessons. A typed layer over JavaScript that vanishes at compile time — structural typing, narrowing, generics, conditional types — with every claim compiled and checked before it was printed. Assumes the JavaScript course.
 15. [[languages/15-solidity/index|Solidity]]: 14 lessons. Installing Foundry, then the language for the EVM: types and checked arithmetic, storage versus memory, visibility and modifiers, events, inheritance, tokens and proxies written in Solidity, gas, and fuzz and invariant testing, with a three-part MamaTill capstone. Builds on [[web3/index|web3]], whose core lessons teach the ideas without code.
-16. [[languages/17-webassembly/index|WebAssembly]]: 8 lessons, 5 still to come. The instructions that let C and Rust run in a web page: typed by hand first, then the text format and memory, with every page shown in a real screenshot.
+16. [[languages/17-webassembly/index|WebAssembly]]: 8 lessons. The instructions that let C and Rust run in a web page: typed by hand first, then from C and Rust, and at the end your own language runs in a page.
 
 ## Practice
 

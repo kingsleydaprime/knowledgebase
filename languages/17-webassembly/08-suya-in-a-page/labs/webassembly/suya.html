@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Suya</title>
+<style>
+  body { font: 20px system-ui, sans-serif; margin: 20px; max-width: 420px; }
+  textarea { font: 17px ui-monospace, monospace; width: 100%; height: 11em; box-sizing: border-box; }
+  button { font: inherit; padding: 6px 20px; margin: 10px 10px 0 0; }
+  pre { font: 18px ui-monospace, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+  #problem { color: #b00020; }
+</style>
+
+<h1>Suya</h1>
+<textarea id="program" aria-label="Your program" spellcheck="false">
+fn cost(plates, price) {
+  return plates * price;
+}
+
+let bill = cost(2, 1500) + cost(1, 800);
+print "The bill: ₦" + bill;
+if bill > 3000 {
+  print "Free zobo for you!";
+}
+</textarea>
+<button id="go" disabled>Loading…</button>
+<button id="stop" disabled>Stop</button>
+<p id="problem"></p>
+<pre id="output"></pre>
+
+<script type="module">
+  const MOST = 1000;  // messages from one program
+  const find = (id) => document.getElementById(id);
+  let worker, printed;
+
+  function waiting(yes) {
+    find("go").disabled = !yes;
+    find("stop").disabled = yes;
+  }
+
+  function hire() {
+    worker = new Worker("worker.mjs", { type: "module" });
+    worker.onmessage = ({ data }) => {
+      if (data.ready) {
+        find("go").textContent = "Run";
+        waiting(true);
+      } else if (data.missing) {
+        find("go").textContent = "Not working";
+        find("problem").textContent = `We couldn't load Suya. ${data.missing}`;
+      } else if (data.print) {
+        find("output").append(data.print);
+        printed += 1;
+        if (printed === MOST) replace(`Stopped after ${MOST} lines.`);
+      } else if (data.crash) {
+        replace(`Suya itself fell over. ${data.crash}`);
+      } else {
+        find("problem").textContent = data.end;
+        waiting(true);
+      }
+    };
+  }
+
+  // Send this worker home, whatever it's doing, and start with a new one.
+  function replace(why) {
+    worker.onmessage = null;
+    worker.terminate();
+    find("problem").textContent = why;
+    find("go").disabled = find("stop").disabled = true;
+    hire();
+  }
+
+  find("go").onclick = () => {
+    printed = 0;
+    find("output").textContent = "";
+    find("problem").textContent = "";
+    waiting(false);
+    worker.postMessage(find("program").value);
+  };
+  find("stop").onclick = () => replace("You stopped the program.");
+  hire();
+</script>
+</html>

@@ -13,20 +13,23 @@ import { withFirefox } from "./firefox.mjs";
 
 const SUBJECT = "languages/17-webassembly";
 const lab = (lesson) => `${SUBJECT}/${lesson}/labs/webassembly`;
-const [FIRST, SECOND, THIRD, FOURTH, FIFTH, SIXTH] = ["01-a-module-typed-by-hand", "02-the-text-format", "03-memory",
-  "04-a-module-from-c", "05-a-module-from-rust", "06-in-a-page"].map(lab);
+const [FIRST, SECOND, THIRD, FOURTH, FIFTH, SIXTH, EIGHTH] = ["01-a-module-typed-by-hand", "02-the-text-format", "03-memory",
+  "04-a-module-from-c", "05-a-module-from-rust", "06-in-a-page",
+  "08-suya-in-a-page"].map(lab);
 const MAKE = ["node", "make.mjs"];
 const BILL = ["wat2wasm", "bill.wat"];
 const RECEIPT = ["wat2wasm", "receipt.wat"];
 const ORDER = ["sh", "order.sh"];
 const BUKA = ["sh", "buka.sh"];
 const RACE = ["sh", "race.sh"];
+const SUYA = ["sh", "suya.sh"];
 execFileSync(MAKE[0], MAKE.slice(1), { cwd: FIRST });
 execFileSync(BILL[0], BILL.slice(1), { cwd: SECOND });
 execFileSync(RECEIPT[0], RECEIPT.slice(1), { cwd: THIRD });
 execFileSync(ORDER[0], ORDER.slice(1), { cwd: FOURTH });
 execFileSync(BUKA[0], BUKA.slice(1), { cwd: FIFTH, stdio: "pipe" });
 execFileSync(RACE[0], RACE.slice(1), { cwd: SIXTH });
+execFileSync(SUYA[0], SUYA.slice(1), { cwd: EIGHTH, stdio: "pipe" });
 
 // The times differ on every run. The new ones are printed: write them in lesson 6 and in the picture's alt text.
 async function race(page, name) {
@@ -34,6 +37,13 @@ async function race(page, name) {
   await page.click("#go");
   console.log(await page.shows("#times", /^add[^]*split \d+ ms[^]*₦100,000[^]*JavaScript \d+ ms\s+WebAssembly \d+ ms$/, 60));
   await page.picture(name);
+}
+
+async function suya(page, folder, program) {
+  await page.open(`${await page.serve(folder)}/suya.html`);
+  await page.shows("#go", "Run");
+  if (program) await page.type("#program", program);
+  await page.click("#go");
 }
 
 const BROKEN = "wasm validation error: at offset";
@@ -159,6 +169,39 @@ const pictures = {
     await page.shows("#problem", "We couldn't load the race. race.wasm: the server said 404");
     await page.shows("#go", "Not working");
     await page.picture(name);
+  },
+  async "wasm8-page"(page, name) {
+    await suya(page, EIGHTH);
+    await page.shows("#output", "The bill: ₦3800\nFree zobo for you!");
+    await page.picture(name);
+  },
+  async "wasm8-mistake"(page, name) {
+    await suya(page, EIGHTH, 'print "Rice: ₦" + 1500;\nprint "Fish: ₦" + fish;');
+    await page.shows("#problem", "line 2: I don't know the name fish");
+    await page.shows("#output", "Rice: ₦1500");
+    await page.picture(name);
+  },
+  async "wasm8-stopped"(page, name) {
+    await suya(page, EIGHTH, "while true {}");
+    await page.click("#stop");
+    await page.shows("#problem", "You stopped the program.");
+    await page.shows("#go", "Run");
+    await page.picture(name);
+    // Not in the picture: the new worker works, and a flood of lines is stopped too.
+    await page.type("#program", "let i = 0;\nwhile true { i = i + 1; print i; }");
+    await page.click("#go");
+    await page.shows("#problem", "Stopped after 1000 lines.");
+    await page.shows("#output", /^1\n2\n[^]*\n1000$/);
+  },
+  async "wasm8-too-deep"(page, name) {
+    const deep = "fn f(n) {\n  if n == 0 { return 0; }\n  while true { if true { return 1 + (1 * (0 + f(n - 1))); } }\n}\nprint f(999);";
+    await suya(page, page.copy(EIGHTH, [["suya/src/interp.rs", "MAX_DEPTH: usize = 500;", "MAX_DEPTH: usize = 1000;"]], [SUYA]), deep);
+    await page.shows("#problem", "Suya itself fell over. InternalError: too much recursion");
+    await page.picture(name);
+    await suya(page, EIGHTH, deep);
+    await page.shows("#problem", "line 3: f called itself too many times");
+    await suya(page, EIGHTH, deep.replace("999", "499"));
+    await page.shows("#output", "499");
   },
 };
 

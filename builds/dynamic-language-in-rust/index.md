@@ -29,6 +29,7 @@ Read them in order. Each one adds files to the same project.
 
 ## Related
 
+- [[languages/17-webassembly/08-suya-in-a-page/index|Capstone: Suya in a Web Page]]: this language, running in a browser.
 - [[build-your-own-shit/04-your-own-language|Programming Language guide]]: what any language must cover, and where to go after closures.
 - [[builds/index|Builds]]: this language built in other languages.
 - [[build-your-own-shit/18-your-own-compiler|Compiler guide]]: turning a language into machine code.

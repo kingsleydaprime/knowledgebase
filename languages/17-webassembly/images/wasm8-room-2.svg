@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 112" width="640" height="112" role="img">
+<title>500 heavy calls fill 647,768 of the 1,048,576 bytes</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="14.0" y="40.0" width="480.0" height="40.0" fill="#ffffff" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="14.0" y="40.0" width="296.5" height="40.0" fill="#d1fae5" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="14.0" y="28.0" font-size="18" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">500 calls: 647,768 bytes</text>
+<text x="494.0" y="28.0" font-size="15" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">room: 1,048,576</text>
+</svg>
