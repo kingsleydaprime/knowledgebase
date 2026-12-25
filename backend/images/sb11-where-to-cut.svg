@@ -1,0 +1,59 @@
+<svg role="img" width="506pt" height="197pt"
+ viewBox="0.00 0.00 506.00 197.00" xmlns="http://www.w3.org/2000/svg">
+<title>Where to cut. Payments and the menu must answer while somebody orders, so they stay together. Nobody waits for an email, so the emails can leave.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 179.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-179.08 488.05,-179.08 488.05,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fef9c3" stroke="#1f2933" stroke-width="1.3" d="M92.85,-99.08C92.85,-99.08 12,-99.08 12,-99.08 6,-99.08 0,-93.08 0,-87.08 0,-87.08 0,-74 0,-74 0,-68 6,-62 12,-62 12,-62 92.85,-62 92.85,-62 98.85,-62 104.85,-68 104.85,-74 104.85,-74 104.85,-87.08 104.85,-87.08 104.85,-93.08 98.85,-99.08 92.85,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="52.43" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">does an order</text>
+<text xml:space="preserve" text-anchor="middle" x="52.43" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">wait for it?</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M255.2,-161.08C255.2,-161.08 159.35,-161.08 159.35,-161.08 153.35,-161.08 147.35,-155.08 147.35,-149.08 147.35,-149.08 147.35,-136 147.35,-136 147.35,-130 153.35,-124 159.35,-124 159.35,-124 255.2,-124 255.2,-124 261.2,-124 267.2,-130 267.2,-136 267.2,-136 267.2,-149.08 267.2,-149.08 267.2,-155.08 261.2,-161.08 255.2,-161.08"/>
+<text xml:space="preserve" text-anchor="middle" x="207.28" y="-143.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the menu: yes</text>
+<text xml:space="preserve" text-anchor="middle" x="207.28" y="-130.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">is there rice left?</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M100.53,-99.65C116.37,-106.07 134.18,-113.3 150.61,-119.96"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="149.19,-122.41 157.66,-122.82 151.3,-117.22 149.19,-122.41"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M248.08,-99.08C248.08,-99.08 166.48,-99.08 166.48,-99.08 160.48,-99.08 154.48,-93.08 154.48,-87.08 154.48,-87.08 154.48,-74 154.48,-74 154.48,-68 160.48,-62 166.48,-62 166.48,-62 248.08,-62 248.08,-62 254.08,-62 260.08,-68 260.08,-74 260.08,-74 260.08,-87.08 260.08,-87.08 260.08,-93.08 254.08,-99.08 248.08,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="207.28" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">payments: yes</text>
+<text xml:space="preserve" text-anchor="middle" x="207.28" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">is it paid?</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M105.17,-80.54C117.86,-80.54 131.56,-80.54 144.65,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="144.55,-83.34 152.55,-80.54 144.55,-77.74 144.55,-83.34"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M265.7,-37.08C265.7,-37.08 148.85,-37.08 148.85,-37.08 142.85,-37.08 136.85,-31.08 136.85,-25.08 136.85,-25.08 136.85,-12 136.85,-12 136.85,-6 142.85,0 148.85,0 148.85,0 265.7,0 265.7,0 271.7,0 277.7,-6 277.7,-12 277.7,-12 277.7,-25.08 277.7,-25.08 277.7,-31.08 271.7,-37.08 265.7,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="207.28" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">emails: no</text>
+<text xml:space="preserve" text-anchor="middle" x="207.28" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">a minute later is fine</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M100.53,-61.43C116.37,-55.01 134.18,-47.78 150.61,-41.12"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="151.3,-43.86 157.66,-38.26 149.19,-38.67 151.3,-43.86"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M435.18,-129.54C435.18,-129.54 344.57,-129.54 344.57,-129.54 338.57,-129.54 332.57,-123.54 332.57,-117.54 332.57,-117.54 332.57,-105.54 332.57,-105.54 332.57,-99.54 338.57,-93.54 344.57,-93.54 344.57,-93.54 435.18,-93.54 435.18,-93.54 441.18,-93.54 447.18,-99.54 447.18,-105.54 447.18,-105.54 447.18,-117.54 447.18,-117.54 447.18,-123.54 441.18,-129.54 435.18,-129.54"/>
+<text xml:space="preserve" text-anchor="middle" x="389.88" y="-105.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">stays in the app</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M267.66,-132.35C285.35,-129.31 304.83,-125.97 322.91,-122.86"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="323.31,-125.63 330.72,-121.52 322.36,-120.12 323.31,-125.63"/>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M260.51,-89.51C279.94,-92.84 302.23,-96.67 322.74,-100.19"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="322.17,-102.93 330.52,-101.52 323.11,-97.41 322.17,-102.93"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M458.05,-36.54C458.05,-36.54 321.7,-36.54 321.7,-36.54 315.7,-36.54 309.7,-30.54 309.7,-24.54 309.7,-24.54 309.7,-12.54 309.7,-12.54 309.7,-6.54 315.7,-0.54 321.7,-0.54 321.7,-0.54 458.05,-0.54 458.05,-0.54 464.05,-0.54 470.05,-6.54 470.05,-12.54 470.05,-12.54 470.05,-24.54 470.05,-24.54 470.05,-30.54 464.05,-36.54 458.05,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="389.88" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">can be its own program</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M278.1,-18.54C285.29,-18.54 292.66,-18.54 300.02,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="299.8,-21.34 307.8,-18.54 299.8,-15.74 299.8,-21.34"/>
+</g>
+</g>
+</svg>

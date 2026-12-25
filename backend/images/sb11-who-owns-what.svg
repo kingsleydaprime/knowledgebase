@@ -1,0 +1,48 @@
+<svg role="img" width="456pt" height="186pt"
+ viewBox="0.00 0.00 456.00 186.00" xmlns="http://www.w3.org/2000/svg">
+<title>Two programs, two databases. The app owns orders, payments, the menu and the customers. Notifications owns the list of sent messages. The app tells it what happened. Neither of them reads the database of the other.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 167.88)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-167.88 437.85,-167.88 437.85,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M66.6,-149.88C66.6,-149.88 12,-149.88 12,-149.88 6,-149.88 0,-143.88 0,-137.88 0,-137.88 0,-124.8 0,-124.8 0,-118.8 6,-112.8 12,-112.8 12,-112.8 66.6,-112.8 66.6,-112.8 72.6,-112.8 78.6,-118.8 78.6,-124.8 78.6,-124.8 78.6,-137.88 78.6,-137.88 78.6,-143.88 72.6,-149.88 66.6,-149.88"/>
+<text xml:space="preserve" text-anchor="middle" x="39.3" y="-132.49" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the app</text>
+<text xml:space="preserve" text-anchor="middle" x="39.3" y="-118.99" font-family="Helvetica,Arial,sans-serif" font-size="13.00">port 8080</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M372.98,-149.88C372.98,-149.88 305.62,-149.88 305.62,-149.88 299.62,-149.88 293.62,-143.88 293.62,-137.88 293.62,-137.88 293.62,-124.8 293.62,-124.8 293.62,-118.8 299.62,-112.8 305.62,-112.8 305.62,-112.8 372.98,-112.8 372.98,-112.8 378.98,-112.8 384.98,-118.8 384.98,-124.8 384.98,-124.8 384.98,-137.88 384.98,-137.88 384.98,-143.88 378.98,-149.88 372.98,-149.88"/>
+<text xml:space="preserve" text-anchor="middle" x="339.3" y="-132.49" font-family="Helvetica,Arial,sans-serif" font-size="13.00">notifications</text>
+<text xml:space="preserve" text-anchor="middle" x="339.3" y="-118.99" font-family="Helvetica,Arial,sans-serif" font-size="13.00">port 8082</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M79.14,-131.34C131.71,-131.34 224.53,-131.34 283.91,-131.34"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="283.63,-134.14 291.63,-131.34 283.63,-128.54 283.63,-134.14"/>
+<text xml:space="preserve" text-anchor="middle" x="186.11" y="-135.14" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">order 42 is paid</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M131.6,-63.23C131.6,-66.71 103.23,-69.55 68.3,-69.55 33.37,-69.55 5,-66.71 5,-63.23 5,-63.23 5,-6.32 5,-6.32 5,-2.83 33.37,0 68.3,0 103.23,0 131.6,-2.83 131.6,-6.32 131.6,-6.32 131.6,-63.23 131.6,-63.23"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M131.6,-63.23C131.6,-59.74 103.23,-56.9 68.3,-56.9 33.37,-56.9 5,-59.74 5,-63.23"/>
+<text xml:space="preserve" text-anchor="middle" x="68.3" y="-42.67" font-family="Helvetica,Arial,sans-serif" font-size="13.00">mama_put</text>
+<text xml:space="preserve" text-anchor="middle" x="68.3" y="-29.17" font-family="Helvetica,Arial,sans-serif" font-size="13.00">orders, payments,</text>
+<text xml:space="preserve" text-anchor="middle" x="68.3" y="-15.67" font-family="Helvetica,Arial,sans-serif" font-size="13.00">menu, customers</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M44.75,-112.55C47.68,-103 51.43,-90.78 55.07,-78.91"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="57.71,-79.86 57.38,-71.39 52.35,-78.22 57.71,-79.86"/>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#b91c1c" stroke-dasharray="5,2" d="M293.02,-114.19C251.32,-99.64 189.33,-78.01 141.01,-61.15"/>
+<polygon fill="#b91c1c" stroke="#b91c1c" points="142.06,-58.55 133.59,-58.56 140.22,-63.84 142.06,-58.55"/>
+<text xml:space="preserve" text-anchor="middle" x="255.54" y="-86.35" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#b91c1c">no entry</text>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M419.85,-55.63C419.85,-58.19 383.75,-60.27 339.3,-60.27 294.85,-60.27 258.75,-58.19 258.75,-55.63 258.75,-55.63 258.75,-13.92 258.75,-13.92 258.75,-11.36 294.85,-9.28 339.3,-9.28 383.75,-9.28 419.85,-11.36 419.85,-13.92 419.85,-13.92 419.85,-55.63 419.85,-55.63"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M419.85,-55.63C419.85,-53.07 383.75,-51 339.3,-51 294.85,-51 258.75,-53.07 258.75,-55.63"/>
+<text xml:space="preserve" text-anchor="middle" x="339.3" y="-35.92" font-family="Helvetica,Arial,sans-serif" font-size="13.00">mama_put_notifications</text>
+<text xml:space="preserve" text-anchor="middle" x="339.3" y="-22.42" font-family="Helvetica,Arial,sans-serif" font-size="13.00">sent messages</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M339.3,-112.55C339.3,-100.53 339.3,-84.26 339.3,-69.8"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="342.1,-70.13 339.3,-62.13 336.5,-70.13 342.1,-70.13"/>
+</g>
+</g>
+</svg>

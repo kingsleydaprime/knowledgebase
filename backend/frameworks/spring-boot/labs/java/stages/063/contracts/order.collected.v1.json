@@ -1,0 +1,7 @@
+{
+  "id": "0b0f6d0e-5c1e-4c86-9d43-6f0a4f0c2b11",
+  "type": "order.collected",
+  "version": 1,
+  "occurredAt": "2026-12-25T11:40:03Z",
+  "data": {"orderId": 42, "customerId": 7}
+}

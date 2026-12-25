@@ -1,0 +1,65 @@
+<svg role="img" width="569pt" height="135pt"
+ viewBox="0.00 0.00 569.00 135.00" xmlns="http://www.w3.org/2000/svg">
+<title>Two ways that go wrong. First save and then send: a crash in between, and nobody hears of the payment. First send and then save: a crash in between, and everybody hears of a payment that does not exist.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 117.08)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-117.08 551.4,-117.08 551.4,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M113.1,-36.54C113.1,-36.54 12,-36.54 12,-36.54 6,-36.54 0,-30.54 0,-24.54 0,-24.54 0,-12.54 0,-12.54 0,-6.54 6,-0.54 12,-0.54 12,-0.54 113.1,-0.54 113.1,-0.54 119.1,-0.54 125.1,-6.54 125.1,-12.54 125.1,-12.54 125.1,-24.54 125.1,-24.54 125.1,-30.54 119.1,-36.54 113.1,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="62.55" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">save the payment</text>
+</g>
+<g id="node2" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M203.45,-36.54C203.45,-36.54 169.1,-36.54 169.1,-36.54 163.1,-36.54 157.1,-30.54 157.1,-24.54 157.1,-24.54 157.1,-12.54 157.1,-12.54 157.1,-6.54 163.1,-0.54 169.1,-0.54 169.1,-0.54 203.45,-0.54 203.45,-0.54 209.45,-0.54 215.45,-6.54 215.45,-12.54 215.45,-12.54 215.45,-24.54 215.45,-24.54 215.45,-30.54 209.45,-36.54 203.45,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="186.27" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">crash!</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M125.48,-18.54C132.99,-18.54 140.48,-18.54 147.49,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="147.19,-21.34 155.19,-18.54 147.19,-15.74 147.19,-21.34"/>
+</g>
+<g id="node3" class="node">
+<path fill="none" stroke="#1f2933" stroke-width="1.3" stroke-dasharray="5,2" d="M352.3,-36.54C352.3,-36.54 267.7,-36.54 267.7,-36.54 261.7,-36.54 255.7,-30.54 255.7,-24.54 255.7,-24.54 255.7,-12.54 255.7,-12.54 255.7,-6.54 261.7,-0.54 267.7,-0.54 267.7,-0.54 352.3,-0.54 352.3,-0.54 358.3,-0.54 364.3,-6.54 364.3,-12.54 364.3,-12.54 364.3,-24.54 364.3,-24.54 364.3,-30.54 358.3,-36.54 352.3,-36.54"/>
+<text xml:space="preserve" text-anchor="middle" x="310" y="-12.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">send the event</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M215.81,-18.54C224.94,-18.54 235.44,-18.54 246.03,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="245.8,-21.34 253.8,-18.54 245.8,-15.74 245.8,-21.34"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fef9c3" stroke="#1f2933" stroke-width="1.3" d="M521.4,-37.08C521.4,-37.08 416.55,-37.08 416.55,-37.08 410.55,-37.08 404.55,-31.08 404.55,-25.08 404.55,-25.08 404.55,-12 404.55,-12 404.55,-6 410.55,0 416.55,0 416.55,0 521.4,0 521.4,0 527.4,0 533.4,-6 533.4,-12 533.4,-12 533.4,-25.08 533.4,-25.08 533.4,-31.08 527.4,-37.08 521.4,-37.08"/>
+<text xml:space="preserve" text-anchor="middle" x="468.97" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">paid,</text>
+<text xml:space="preserve" text-anchor="middle" x="468.97" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">but nobody knows</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M364.58,-18.54C374.31,-18.54 384.6,-18.54 394.77,-18.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="394.55,-21.34 402.55,-18.54 394.55,-15.74 394.55,-21.34"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M104.85,-98.54C104.85,-98.54 20.25,-98.54 20.25,-98.54 14.25,-98.54 8.25,-92.54 8.25,-86.54 8.25,-86.54 8.25,-74.54 8.25,-74.54 8.25,-68.54 14.25,-62.54 20.25,-62.54 20.25,-62.54 104.85,-62.54 104.85,-62.54 110.85,-62.54 116.85,-68.54 116.85,-74.54 116.85,-74.54 116.85,-86.54 116.85,-86.54 116.85,-92.54 110.85,-98.54 104.85,-98.54"/>
+<text xml:space="preserve" text-anchor="middle" x="62.55" y="-74.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">send the event</text>
+</g>
+<g id="node6" class="node">
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M203.45,-98.54C203.45,-98.54 169.1,-98.54 169.1,-98.54 163.1,-98.54 157.1,-92.54 157.1,-86.54 157.1,-86.54 157.1,-74.54 157.1,-74.54 157.1,-68.54 163.1,-62.54 169.1,-62.54 169.1,-62.54 203.45,-62.54 203.45,-62.54 209.45,-62.54 215.45,-68.54 215.45,-74.54 215.45,-74.54 215.45,-86.54 215.45,-86.54 215.45,-92.54 209.45,-98.54 203.45,-98.54"/>
+<text xml:space="preserve" text-anchor="middle" x="186.27" y="-74.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">crash!</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M117.29,-80.54C127.32,-80.54 137.6,-80.54 147.03,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="147,-83.34 155,-80.54 147,-77.74 147,-83.34"/>
+</g>
+<g id="node7" class="node">
+<path fill="none" stroke="#1f2933" stroke-width="1.3" stroke-dasharray="5,2" d="M360.55,-98.54C360.55,-98.54 259.45,-98.54 259.45,-98.54 253.45,-98.54 247.45,-92.54 247.45,-86.54 247.45,-86.54 247.45,-74.54 247.45,-74.54 247.45,-68.54 253.45,-62.54 259.45,-62.54 259.45,-62.54 360.55,-62.54 360.55,-62.54 366.55,-62.54 372.55,-68.54 372.55,-74.54 372.55,-74.54 372.55,-86.54 372.55,-86.54 372.55,-92.54 366.55,-98.54 360.55,-98.54"/>
+<text xml:space="preserve" text-anchor="middle" x="310" y="-74.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">save the payment</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M215.81,-80.54C222.51,-80.54 229.94,-80.54 237.6,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="237.51,-83.34 245.51,-80.54 237.51,-77.74 237.51,-83.34"/>
+</g>
+<g id="node8" class="node">
+<path fill="#fef9c3" stroke="#1f2933" stroke-width="1.3" d="M519.9,-99.08C519.9,-99.08 418.05,-99.08 418.05,-99.08 412.05,-99.08 406.05,-93.08 406.05,-87.08 406.05,-87.08 406.05,-74 406.05,-74 406.05,-68 412.05,-62 418.05,-62 418.05,-62 519.9,-62 519.9,-62 525.9,-62 531.9,-68 531.9,-74 531.9,-74 531.9,-87.08 531.9,-87.08 531.9,-93.08 525.9,-99.08 519.9,-99.08"/>
+<text xml:space="preserve" text-anchor="middle" x="468.97" y="-81.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">everybody knows,</text>
+<text xml:space="preserve" text-anchor="middle" x="468.97" y="-68.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">but it&#39;s not paid</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M373.04,-80.54C380.66,-80.54 388.49,-80.54 396.23,-80.54"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="396.1,-83.34 404.1,-80.54 396.1,-77.74 396.1,-83.34"/>
+</g>
+</g>
+</svg>

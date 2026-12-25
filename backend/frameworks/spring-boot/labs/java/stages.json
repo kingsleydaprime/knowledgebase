@@ -837,5 +837,51 @@
       "src/test/java/com/mamaput/mamaput/mcp/QuotesTest.java",
       "src/test/java/com/mamaput/mamaput/payments/CancelUnpaidTest.java"
     ]
+  },
+  "062": {
+    "base": "061",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/mcp/AssistantLimits.java",
+      "src/main/java/com/mamaput/mamaput/mcp/Diary.java",
+      "src/main/java/com/mamaput/mamaput/mcp/DiaryEntry.java",
+      "src/main/java/com/mamaput/mamaput/mcp/PlainText.java",
+      "src/main/resources/db/migration/V022__assistant_diary.sql",
+      "src/test/java/com/mamaput/mamaput/mcp/AssistantLimitsTest.java",
+      "src/test/java/com/mamaput/mamaput/mcp/DiaryTest.java",
+      "src/test/java/com/mamaput/mamaput/mcp/PlainTextTest.java"
+    ]
+  },
+  "063": {
+    "base": "062",
+    "remove": [],
+    "embedded": [
+      "contracts/order.paid.v1.json",
+      "notifications/pom.xml",
+      "notifications/setup.sql",
+      "notifications/src/main/java/com/mamaput/notifications/HealthController.java",
+      "notifications/src/main/java/com/mamaput/notifications/NotificationsApplication.java",
+      "notifications/src/main/java/com/mamaput/notifications/events/Event.java",
+      "notifications/src/main/java/com/mamaput/notifications/events/EventReader.java",
+      "notifications/src/main/java/com/mamaput/notifications/events/OrderNews.java",
+      "notifications/src/main/java/com/mamaput/notifications/events/OrderPaid.java",
+      "notifications/src/main/resources/application.properties",
+      "notifications/src/main/resources/db/migration/V001__sent_messages.sql",
+      "notifications/src/test/java/com/mamaput/notifications/events/ContractsTest.java",
+      "src/main/java/com/mamaput/mamaput/events/Event.java",
+      "src/main/java/com/mamaput/mamaput/events/EventData.java",
+      "src/test/java/com/mamaput/mamaput/events/ContractsTest.java"
+    ]
+  },
+  "064": {
+    "base": "063",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/events/Outbox.java",
+      "src/main/java/com/mamaput/mamaput/events/PgOutbox.java",
+      "src/main/java/com/mamaput/mamaput/events/Relay.java",
+      "src/main/resources/db/migration/V023__outbox.sql",
+      "src/test/java/com/mamaput/mamaput/events/OutboxTest.java"
+    ]
   }
 }
