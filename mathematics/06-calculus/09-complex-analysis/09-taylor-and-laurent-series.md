@@ -9,7 +9,7 @@ id: e5b97dc8-768c-4530-8b99-cb0621715c00
 ## Before you start
 <!-- bite: 7297b0fc-a273-43d2-8c3c-b29a07946ef0 -->
 
-You should have worked through [[mathematics/06-calculus/09-complex-analysis/08-cauchys-integral-formula|Cauchy's Integral Formula]], and know the geometric series and the [[mathematics/01-core/02-algebra/09-binomial-theorem/01-the-binomial-theorem|binomial theorem]].
+You should have worked through [[mathematics/06-calculus/09-complex-analysis/08-cauchys-integral-formula|Cauchy's Integral Formula]], and know the geometric series and the [[mathematics/01-core/02-algebra/09-binomial-theorem/01-the-binomial-theorem-1|binomial theorem]].
 
 After this lesson you will be able to:
 

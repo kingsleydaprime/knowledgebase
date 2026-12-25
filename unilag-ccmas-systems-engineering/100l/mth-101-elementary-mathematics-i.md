@@ -73,8 +73,50 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/06-calculus/08-real-analysis/04-series-and-convergence-tests-2#Absolute and conditional convergence|Absolute and conditional convergence]]
    - [[mathematics/06-calculus/08-real-analysis/04-series-and-convergence-tests-2#Worked example 3: absolute, conditional or neither|Worked examples]] (2)
    - [[mathematics/06-calculus/08-real-analysis/04-series-and-convergence-tests-2#Choosing a test|Choosing a test]]
-6. **[[mathematics/01-core/02-algebra/04-quadratic-equations/01-the-theory-of-quadratic-equations|The theory of quadratic equations]]**
-7. **[[mathematics/01-core/02-algebra/09-binomial-theorem/01-the-binomial-theorem|The binomial theorem]]**
+6. **[[mathematics/01-core/02-algebra/04-quadratic-equations/01-the-theory-of-quadratic-equations-1|The theory of quadratic equations]]**
+   - [[mathematics/01-core/02-algebra/04-quadratic-equations/01-the-theory-of-quadratic-equations-1#What a quadratic equation is|What a quadratic equation is]]
+   - [[mathematics/01-core/02-algebra/04-quadratic-equations/01-the-theory-of-quadratic-equations-1#What a root is|What a root is]]
+   - [[mathematics/01-core/02-algebra/04-quadratic-equations/01-the-theory-of-quadratic-equations-1#Way 1: factorising|Way 1: factorising]]
+   - [[mathematics/01-core/02-algebra/04-quadratic-equations/01-the-theory-of-quadratic-equations-1#Worked example 1: the plain case|Worked examples]] (3)
+   - [[mathematics/01-core/02-algebra/04-quadratic-equations/01-the-theory-of-quadratic-equations-1#Way 2: completing the square|Way 2: completing the square]]
+   - [[mathematics/01-core/02-algebra/04-quadratic-equations/01-the-theory-of-quadratic-equations-1#The missing corner|The missing corner]]
+   - [[mathematics/01-core/02-algebra/04-quadratic-equations/01-the-theory-of-quadratic-equations-1#Worked example 4: an even middle number|Worked examples]] (3)
+   - [[mathematics/01-core/02-algebra/04-quadratic-equations/01-the-theory-of-quadratic-equations-1#Way 3: the quadratic formula|Way 3: the quadratic formula]]
+   - [[mathematics/01-core/02-algebra/04-quadratic-equations/01-the-theory-of-quadratic-equations-1#What the formula says|What the formula says]]
+   - [[mathematics/01-core/02-algebra/04-quadratic-equations/01-the-theory-of-quadratic-equations-1#Worked example 7: using the formula|Worked examples]] (3)
+   - [[mathematics/01-core/02-algebra/04-quadratic-equations/01-the-theory-of-quadratic-equations-1#Solving quadratics on one page|Solving quadratics on one page]]
+   - [[mathematics/01-core/02-algebra/04-quadratic-equations/02-the-theory-of-quadratic-equations-2#What the discriminant is|What the discriminant is]]
+   - [[mathematics/01-core/02-algebra/04-quadratic-equations/02-the-theory-of-quadratic-equations-2#The three cases|The three cases]]
+   - [[mathematics/01-core/02-algebra/04-quadratic-equations/02-the-theory-of-quadratic-equations-2#Two more things D tells you|Two more things D tells you]]
+   - [[mathematics/01-core/02-algebra/04-quadratic-equations/02-the-theory-of-quadratic-equations-2#Worked example 1: three equations, three answers|Worked examples]] (3)
+   - [[mathematics/01-core/02-algebra/04-quadratic-equations/02-the-theory-of-quadratic-equations-2#The sum and the product of the roots|The sum and the product of the roots]]
+   - [[mathematics/01-core/02-algebra/04-quadratic-equations/02-the-theory-of-quadratic-equations-2#Reading them off the equation|Reading them off the equation]]
+   - [[mathematics/01-core/02-algebra/04-quadratic-equations/02-the-theory-of-quadratic-equations-2#Worked example 4: read them off|Worked example 4: read them off]]
+   - [[mathematics/01-core/02-algebra/04-quadratic-equations/02-the-theory-of-quadratic-equations-2#Turning everything into sums and products|Turning everything into sums and products]]
+   - [[mathematics/01-core/02-algebra/04-quadratic-equations/02-the-theory-of-quadratic-equations-2#Worked example 5: squares and fractions|Worked examples]] (2)
+   - [[mathematics/01-core/02-algebra/04-quadratic-equations/02-the-theory-of-quadratic-equations-2#Building an equation from its roots|Building an equation from its roots]]
+   - [[mathematics/01-core/02-algebra/04-quadratic-equations/02-the-theory-of-quadratic-equations-2#Worked example 7: from two known roots|Worked examples]] (4)
+   - [[mathematics/01-core/02-algebra/04-quadratic-equations/02-the-theory-of-quadratic-equations-2#The theory on one page|The theory on one page]]
+7. **[[mathematics/01-core/02-algebra/09-binomial-theorem/01-the-binomial-theorem-1|The binomial theorem]]**
+   - [[mathematics/01-core/02-algebra/09-binomial-theorem/01-the-binomial-theorem-1#What the binomial theorem is|What the binomial theorem is]]
+   - [[mathematics/01-core/02-algebra/09-binomial-theorem/01-the-binomial-theorem-1#Pascal's triangle|Pascal's triangle]]
+   - [[mathematics/01-core/02-algebra/09-binomial-theorem/01-the-binomial-theorem-1#Worked example 1: the plain case|Worked examples]] (3)
+   - [[mathematics/01-core/02-algebra/09-binomial-theorem/01-the-binomial-theorem-1#Coefficients without the triangle|Coefficients without the triangle]]
+   - [[mathematics/01-core/02-algebra/09-binomial-theorem/01-the-binomial-theorem-1#Working out n choose r|Working out n choose r]]
+   - [[mathematics/01-core/02-algebra/09-binomial-theorem/01-the-binomial-theorem-1#The theorem|The theorem]]
+   - [[mathematics/01-core/02-algebra/09-binomial-theorem/01-the-binomial-theorem-1#What each row adds up to|What each row adds up to]]
+   - [[mathematics/01-core/02-algebra/09-binomial-theorem/01-the-binomial-theorem-1#The general term|The general term]]
+   - [[mathematics/01-core/02-algebra/09-binomial-theorem/01-the-binomial-theorem-1#Finding one term|Finding one term]]
+   - [[mathematics/01-core/02-algebra/09-binomial-theorem/01-the-binomial-theorem-1#Worked example 4: one coefficient|Worked examples]] (5)
+   - [[mathematics/01-core/02-algebra/09-binomial-theorem/01-the-binomial-theorem-1#The binomial theorem on one page|The binomial theorem on one page]]
+   - [[mathematics/01-core/02-algebra/09-binomial-theorem/02-the-binomial-theorem-2#What the binomial series is|What the binomial series is]]
+   - [[mathematics/01-core/02-algebra/09-binomial-theorem/02-the-binomial-theorem-2#The formula for any power|The formula for any power]]
+   - [[mathematics/01-core/02-algebra/09-binomial-theorem/02-the-binomial-theorem-2#When does it work?|When does it work?]]
+   - [[mathematics/01-core/02-algebra/09-binomial-theorem/02-the-binomial-theorem-2#The range of validity|The range of validity]]
+   - [[mathematics/01-core/02-algebra/09-binomial-theorem/02-the-binomial-theorem-2#Worked example 1: a negative power|Worked examples]] (3)
+   - [[mathematics/01-core/02-algebra/09-binomial-theorem/02-the-binomial-theorem-2#When the bracket doesn't start with 1|When the bracket doesn't start with 1]]
+   - [[mathematics/01-core/02-algebra/09-binomial-theorem/02-the-binomial-theorem-2#Worked example 4: a root of 4 + x|Worked examples]] (5)
+   - [[mathematics/01-core/02-algebra/09-binomial-theorem/02-the-binomial-theorem-2#Any power on one page|Any power on one page]]
 8. **[[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers|Complex numbers, their algebra and the Argand diagram]]**
    - [[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers#What complex numbers are|What complex numbers are]]
    - [[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers#Arithmetic|Arithmetic]]
@@ -96,6 +138,8 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity#Roots of unity|Roots of unity]]
    - [[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity#Your turn: fourth roots of −16|Your turn: fourth roots of −16]]
 10. **[[mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities|Circular measure, the unit circle and trigonometric functions of any angle]]**
+   - [[mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities#What trigonometric graphs and identities are|What trigonometric graphs and identities are]]
+   - [[mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities#1. Why this exists|1. Why this exists]]
    - [[mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities#2. The unit circle definition|2. The unit circle definition]]
    - [[mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities#3. Signs by quadrant|3. Signs by quadrant]]
    - [[mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities#4. The graphs|4. The graphs]]
@@ -105,6 +149,24 @@ Read the topics in order. Under each topic is every part you read, in the order 
 11. **[[mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities|Trigonometric identities: addition and factor formulae]]**
    - [[mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities#What trigonometric graphs and identities are|What trigonometric graphs and identities are]]
    - [[mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities#1. Why this exists|1. Why this exists]]
+   - [[mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities#2. The unit circle definition|2. The unit circle definition]]
+   - [[mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities#3. Signs by quadrant|3. Signs by quadrant]]
+   - [[mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities#4. The graphs|4. The graphs]]
+   - [[mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities#5. The identities, derived|5. The identities, derived]]
+   - [[mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities#6. Solving trigonometric equations|6. Solving trigonometric equations]]
+   - [[mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities#Worked example — runnable|Worked example — runnable]]
+   - [[mathematics/03-geometry-trigonometry/04-trigonometry/06-the-factor-formulae#What the factor formulae are|What the factor formulae are]]
+   - [[mathematics/03-geometry-trigonometry/04-trigonometry/06-the-factor-formulae#Halfway and half the gap|Halfway and half the gap]]
+   - [[mathematics/03-geometry-trigonometry/04-trigonometry/06-the-factor-formulae#The four formulae|The four formulae]]
+   - [[mathematics/03-geometry-trigonometry/04-trigonometry/06-the-factor-formulae#Worked example 1: an exact value|Worked examples]] (4)
+
+## Whole papers and mock exams
+
+For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
+
+- [[unilag-ccmas-systems-engineering/100l/mth-101-mock-exam-1|Mock Exam 1: sports day, a bouncing ball and the cube roots of −8]]
+- [[unilag-ccmas-systems-engineering/100l/mth-101-mock-exam-2|Mock Exam 2: a tide, a square root by hand and the fifth roots of 1]]
+- [[unilag-ccmas-systems-engineering/100l/mth-101-mock-exam-3|Mock Exam 3: breakfast at the junction, the price of an orange and a rolling wheel]]
 
 ## About this page
 

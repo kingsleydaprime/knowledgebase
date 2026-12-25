@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 230" width="440" height="230" role="img">
+<title>A sector of 150°</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 240 185 L 380 185 A 140 140 0 0 0 118.8 115.0 Z" stroke="#2563eb" stroke-width="2.4" fill="#dbeafe"/>
+<path d="M 268.0 185.0 A 28 28 0 0 0 215.8 171.0" stroke="#d97706" stroke-width="2" fill="none"/>
+<text x="254.0" y="147.0" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">150° = 5π/6</text>
+<text x="310.0" y="205.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">12 cm</text>
+<text x="245.0" y="100.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">area 60π cm²</text>
+<text x="368.0" y="67.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">arc 10π cm</text>
+</svg>

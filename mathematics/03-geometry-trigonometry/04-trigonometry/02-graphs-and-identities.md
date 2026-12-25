@@ -505,6 +505,7 @@ You are done with this lesson when you can:
 <!-- bite: 5f41ad2a-c568-4bbc-bc68-cd3b62b56341 -->
 
 - [[01-ratios-and-right-triangles|Trigonometric Ratios]] — the definition this one extends
+- [[mathematics/03-geometry-trigonometry/04-trigonometry/06-the-factor-formulae|The Factor Formulae]] — sums of sines and cosines turned into products
 - [[03-coordinate-geometry/01-coordinate-geometry|Coordinate Geometry]] — the circle equation and distance formula used in the derivation
 - **Complex Numbers** *(reserved)* — where the addition formulas turn out to be multiplication
 

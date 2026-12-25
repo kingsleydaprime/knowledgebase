@@ -44,10 +44,12 @@ The order matters more here than anywhere else in the vault: each subject depend
 - [[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers|Complex Numbers]]: the complex number system, the Argand diagram, polar form and complex arithmetic.
 - [[mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity|De Moivre's Theorem and Roots of Unity]]: powers and roots of complex numbers.
 - [[mathematics/01-core/02-algebra/02-linear-equations/01-linear-equations|Linear Equations]]: solving equations, including two at once.
-- [[mathematics/01-core/02-algebra/04-quadratic-equations/01-the-theory-of-quadratic-equations|The Theory of Quadratic Equations]]: solving quadratics, the nature of the roots, and sums and products of roots. *Coming soon.*
+- [[mathematics/01-core/02-algebra/04-quadratic-equations/01-the-theory-of-quadratic-equations-1|The Theory of Quadratic Equations 1]]: three ways to solve a quadratic equation: factorising, completing the square and the formula.
+- [[mathematics/01-core/02-algebra/04-quadratic-equations/02-the-theory-of-quadratic-equations-2|The Theory of Quadratic Equations 2]]: what kind of roots an equation has, what they add up to and multiply to, and building an equation from its roots.
 - [[mathematics/01-core/02-algebra/06-inequalities/01-inequalities-in-one-unknown|Inequalities 1: One Unknown]]: the four signs, number lines, when the sign turns round, modulus and quadratic inequalities.
 - [[mathematics/01-core/02-algebra/06-inequalities/02-systems-of-inequalities|Inequalities 2: Systems with Two Unknowns]]: shading regions on a graph, finding their corners, and word problems.
-- [[mathematics/01-core/02-algebra/09-binomial-theorem/01-the-binomial-theorem|The Binomial Theorem]]: coming soon — expanding a bracket raised to a power, Pascal's triangle and the general term.
+- [[mathematics/01-core/02-algebra/09-binomial-theorem/01-the-binomial-theorem-1|The Binomial Theorem 1]]: opening a bracket raised to a whole-number power, Pascal's triangle, and finding one term.
+- [[mathematics/01-core/02-algebra/09-binomial-theorem/02-the-binomial-theorem-2|The Binomial Theorem 2]]: negative and fractional powers, where the expansion works, and estimating roots by hand.
 
 ### 3. Discrete mathematics
 
@@ -57,7 +59,7 @@ The part computing uses most.
 
 ### 4. Geometry and trigonometry
 
-- [[mathematics/03-geometry-trigonometry/index|Geometry and Trigonometry]]: 16 lessons on shapes and measurement, from angles and circles to trigonometry, areas and volumes, latitude and longitude, and shapes in 3D.
+- [[mathematics/03-geometry-trigonometry/index|Geometry and Trigonometry]]: 18 lessons on shapes and measurement, from angles and circles to trigonometry, areas and volumes, latitude and longitude, and shapes in 3D.
 
 ### 5. Linear algebra
 
@@ -227,7 +229,7 @@ Read in order; each lesson names what it needs.
 ## About this course
 
 - **What's written:** foundations, number bases, discrete maths, geometry and trigonometry, linear algebra, probability and statistics, Calculus 1–3 and numerical methods are written in full, with worked examples and problems.
-- **Not written yet:** most of school algebra (variation, quadratics, sequences, the binomial theorem), modular arithmetic at school level (the university version is in discrete maths), surds, abstract algebra, the SS3 calculus introduction, differential equations, vector calculus, most of real analysis, Fourier series and transforms, and the WAEC/NECO and JAMB practice papers. The empty folders are kept so the full shape stays visible.
+- **Not written yet:** most of school algebra (variation, sequences, algebraic fractions, polynomials), modular arithmetic at school level (the university version is in discrete maths), surds, abstract algebra, the SS3 calculus introduction, differential equations, vector calculus, most of real analysis, Fourier series and transforms, and the WAEC/NECO and JAMB practice papers. The empty folders are kept so the full shape stays visible.
 - **The two curricula:** [[mathematics/ss1-ss3-course-outline|Senior Secondary (SS1–SS3)]], the Nigerian NERDC syllabus, and [[mathematics/uni-math-course-outline|University Mathematics]], a combined pure and applied degree.
 
 ## The full topic map

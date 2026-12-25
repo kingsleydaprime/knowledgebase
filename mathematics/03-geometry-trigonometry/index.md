@@ -32,6 +32,7 @@ The dependencies are real. The angle-sum proof needs parallel lines; the circle 
 
 7. [[04-trigonometry/01-ratios-and-right-triangles|07 — Trigonometric Ratios]] — why a ratio of sides depends only on an angle, and measuring a tree you cannot climb
 8. [[04-trigonometry/02-graphs-and-identities|08 — Graphs and Identities]] — the unit circle extends the ratios to every angle; the addition formula **derived**, not stated
+8. [[04-trigonometry/06-the-factor-formulae|The Factor Formulae]] — sums of sines and cosines turned into products, for exact values, equations and identities
 9. [[04-trigonometry/03-sine-and-cosine-rules|09 — Sine and Cosine Rules]] — triangles without a right angle, and the ambiguous case worked through in full
 10. [[04-trigonometry/04-bearings|10 — Bearings]] — navigation angles, and solving one journey two ways as a check
 11. [[04-trigonometry/05-hyperbolic-functions|11 — Hyperbolic Functions]] — the hanging chain that Galileo got wrong, and the family that parametrises a hyperbola instead of a circle

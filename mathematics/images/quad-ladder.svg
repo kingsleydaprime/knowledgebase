@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 260" width="460" height="260" role="img">
+<title>A ladder of 13 metres</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="60.0" y1="220.0" x2="60.0" y2="30.0" stroke="#1f2933" stroke-width="5"/>
+<line x1="40.0" y1="220.0" x2="420.0" y2="220.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="60.0" y1="50.0" x2="130.8" y2="220.0" stroke="#d97706" stroke-width="5"/>
+<text x="31.0" y="138.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">x + 7</text>
+<text x="96.0" y="244.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">x</text>
+<text x="118.0" y="128.0" font-size="16" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">13 m</text>
+<text x="200.0" y="110.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">x² + (x + 7)² = 13²</text>
+</svg>

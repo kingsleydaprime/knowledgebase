@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 210" width="480" height="210" role="img">
+<title>A cube of 1003</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="70.0" y="60.0" width="100.0" height="100.0" fill="#ffffff" stroke="#2563eb" stroke-width="2.2" fill-opacity="1"/>
+<path d="M 70 60 l 28 -28 h 100 v 100 l -28 28 M 170 60 l 28 -28" stroke="#2563eb" stroke-width="2.2" fill="none"/>
+<text x="120.0" y="116.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1000</text>
+<text x="120.0" y="184.0" font-size="14.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">edge 10</text>
+<rect x="290.0" y="60.0" width="104.0" height="104.0" fill="#ffffff" stroke="#d97706" stroke-width="2.2" fill-opacity="1"/>
+<path d="M 290 60 l 28 -28 h 104 v 104 l -28 28 M 394 60 l 28 -28" stroke="#d97706" stroke-width="2.2" fill="none"/>
+<text x="342.0" y="116.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1003</text>
+<text x="342.0" y="184.0" font-size="14.5" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">edge 10.01</text>
+</svg>

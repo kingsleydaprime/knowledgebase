@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 270" width="580" height="270" role="img">
+<title>Picking one letter from each bracket</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="290.0" y="30.0" font-size="19" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">(a + b)(a + b)(a + b)</text>
+<rect x="22.0" y="55.0" width="116.0" height="140.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" fill-opacity="1"/>
+<text x="80.0" y="122.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">aaa</text>
+<text x="80.0" y="184.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1 way</text>
+<text x="80.0" y="225.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">a³</text>
+<rect x="162.0" y="55.0" width="116.0" height="140.0" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" fill-opacity="1"/>
+<text x="220.0" y="90.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">aab</text>
+<text x="220.0" y="122.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">aba</text>
+<text x="220.0" y="154.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">baa</text>
+<text x="220.0" y="184.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3 ways</text>
+<text x="220.0" y="225.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3a²b</text>
+<rect x="302.0" y="55.0" width="116.0" height="140.0" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8" fill-opacity="1"/>
+<text x="360.0" y="90.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">abb</text>
+<text x="360.0" y="122.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">bab</text>
+<text x="360.0" y="154.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">bba</text>
+<text x="360.0" y="184.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3 ways</text>
+<text x="360.0" y="225.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3ab²</text>
+<rect x="442.0" y="55.0" width="116.0" height="140.0" fill="#fef3c7" stroke="#d97706" stroke-width="1.8" fill-opacity="1"/>
+<text x="500.0" y="122.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">bbb</text>
+<text x="500.0" y="184.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1 way</text>
+<text x="500.0" y="225.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">b³</text>
+<text x="290.0" y="257.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">together: a³ + 3a²b + 3ab² + b³</text>
+</svg>

@@ -28,10 +28,14 @@ og.SUBTOPICS = {}          # no past-paper sub-topic data for this curriculum ye
 og.MANUAL = set()
 
 # whole papers and mock exams listed on a course page: code -> [(label, page)]
+_M101 = "unilag-ccmas-systems-engineering/100l/mth-101-mock-exam-"
 _M112 = "unilag-ccmas-systems-engineering/100l/lag-get-112-mock-exam-"
 _M102 = "unilag-ccmas-systems-engineering/100l/mth-102-mock-exam-"
 _M152 = "unilag-ccmas-systems-engineering/100l/lag-ssg-152-mock-exam-"
 PAPERS = {
+  "MTH 101": [("Mock Exam 1: sports day, a bouncing ball and the cube roots of −8", _M101 + "1"),
+              ("Mock Exam 2: a tide, a square root by hand and the fifth roots of 1", _M101 + "2"),
+              ("Mock Exam 3: breakfast at the junction, the price of an orange and a rolling wheel", _M101 + "3")],
   "LAG-GET 112": [("Mock Exam 1: a leaking bottle, seeds, rice bags and a shop in Excel", _M112 + "1"),
                   ("Mock Exam 2: plate numbers, a medical test, a game of dice and PCA from the data", _M112 + "2"),
                   ("Mock Exam 3: three suppliers, late buses, exam scores and probability in Excel", _M112 + "3")],
@@ -116,12 +120,12 @@ COURSES = [
     ("Mathematical induction", ["mathematics/02-discrete-math/05-induction-and-recursion"]),
     ("Real sequences", ["mathematics/06-calculus/08-real-analysis/01-sequences-and-convergence-1", "mathematics/06-calculus/08-real-analysis/02-sequences-and-convergence-2"]),
     ("Series", ["mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1", "mathematics/06-calculus/08-real-analysis/04-series-and-convergence-tests-2"]),
-    ("The theory of quadratic equations", ['mathematics/01-core/02-algebra/04-quadratic-equations/01-the-theory-of-quadratic-equations']),
-    ("The binomial theorem", ['mathematics/01-core/02-algebra/09-binomial-theorem/01-the-binomial-theorem']),
+    ("The theory of quadratic equations", ["mathematics/01-core/02-algebra/04-quadratic-equations/01-the-theory-of-quadratic-equations-1", "mathematics/01-core/02-algebra/04-quadratic-equations/02-the-theory-of-quadratic-equations-2"]),
+    ("The binomial theorem", ["mathematics/01-core/02-algebra/09-binomial-theorem/01-the-binomial-theorem-1", "mathematics/01-core/02-algebra/09-binomial-theorem/02-the-binomial-theorem-2"]),
     ("Complex numbers, their algebra and the Argand diagram", ["mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers"]),
     ("De Moivre's theorem and nth roots of unity", ["mathematics/01-core/01-numbers/06-complex-numbers/02-de-moivres-theorem-and-roots-of-unity"]),
     ("Circular measure, the unit circle and trigonometric functions of any angle", ["mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities"]),
-    ("Trigonometric identities: addition and factor formulae", ["mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities"]),
+    ("Trigonometric identities: addition and factor formulae", ["mathematics/03-geometry-trigonometry/04-trigonometry/02-graphs-and-identities", "mathematics/03-geometry-trigonometry/04-trigonometry/06-the-factor-formulae"]),
   ]),
   C(100, 1, "PHY 101", "General Physics I", "3", "C", topics=[
     ("Space, time, units and dimensions", ['physics/01-units-and-dimensions', 'physics/02-dimensional-analysis']),

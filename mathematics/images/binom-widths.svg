@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 175" width="560" height="175" role="img">
+<title>Three widths</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="19.0" y1="45.0" x2="541.0" y2="45.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="222.0" y1="45.0" x2="338.0" y2="45.0" stroke="#2563eb" stroke-width="8"/>
+<text x="19.0" y="34.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">(1 + x)ⁿ: |x| &lt; 1</text>
+<line x1="19.0" y1="83.0" x2="541.0" y2="83.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="260.7" y1="83.0" x2="299.3" y2="83.0" stroke="#d97706" stroke-width="8"/>
+<text x="19.0" y="72.0" font-size="13" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">(1 − 3x)ⁿ: |x| &lt; ⅓</text>
+<line x1="19.0" y1="121.0" x2="541.0" y2="121.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="48.0" y1="121.0" x2="512.0" y2="121.0" stroke="#059669" stroke-width="8"/>
+<text x="19.0" y="110.0" font-size="13" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">(4 + x)ⁿ: |x| &lt; 4</text>
+<text x="48.0" y="158.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">−4</text>
+<text x="106.0" y="158.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">−3</text>
+<text x="164.0" y="158.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">−2</text>
+<text x="222.0" y="158.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">−1</text>
+<text x="280.0" y="158.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="338.0" y="158.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<text x="396.0" y="158.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<text x="454.0" y="158.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<text x="512.0" y="158.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+</svg>

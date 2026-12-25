@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 540 220" width="540" height="220" role="img">
+<title>A rolling wheel</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="20.0" y1="180.0" x2="520.0" y2="180.0" stroke="#1f2933" stroke-width="2.5"/>
+<circle cx="110.0" cy="110.0" r="70" fill="#dbeafe" stroke="#6b7280"/>
+<path d="M 170.6 75.0 A 70 70 0 1 0 110.0 180.0" stroke="#d97706" stroke-width="5" fill="none"/>
+<line x1="110.0" y1="110.0" x2="110.0" y2="180.0" stroke="#2563eb" stroke-width="2.2"/>
+<line x1="110.0" y1="110.0" x2="170.6" y2="75.0" stroke="#2563eb" stroke-width="2.2"/>
+<path d="M 125.6 101.0 A 18 18 0 1 0 110.0 128.0" stroke="#d97706" stroke-width="2" fill="none"/>
+<text x="74.0" y="92.0" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">240°</text>
+<text x="138.0" y="152.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">35 cm</text>
+<line x1="110.0" y1="180.0" x2="403.2" y2="180.0" stroke="#d97706" stroke-width="5"/>
+<circle cx="403.2" cy="110.0" r="70" fill="none" stroke="#6b7280"/>
+<text x="266.6" y="206.0" font-size="14.5" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">rolls 146.6 cm</text>
+</svg>
