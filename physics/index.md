@@ -8,7 +8,7 @@ This subject covers the 100-level physics that the engineering subjects build on
 
 ### Getting started
 
-- [[physics/00-introduction-to-physics|00 — Introduction to Physics]]: what physics is, what this subject covers, and how it feeds the engineering subjects. *Coming soon.*
+- [[physics/00-introduction-to-physics|00 — Introduction to Physics]]: what physics is, what this subject covers, and how it feeds the engineering subjects.
 
 ### Part 1: measuring
 
@@ -71,4 +71,4 @@ This subject covers the 100-level physics that the engineering subjects build on
 
 ## About this subject
 
-Planned on 2026-12-17 to cover topics from PHY 101, PHY 102, PHY 107 and LAG-PHY 104 that nothing in the vault taught yet. Written so far: every lesson except 00.
+Planned on 2026-12-17 to cover topics from PHY 101, PHY 102, PHY 107 and LAG-PHY 104 that nothing in the vault taught yet. Every lesson is written.

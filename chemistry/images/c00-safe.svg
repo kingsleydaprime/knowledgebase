@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 724 208" width="724" height="208" role="img">
+<title>Three dangers</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(2.0 2.0)">
+<rect x="12.0" y="12.0" width="224.0" height="180.0" fill="#fef2f2" stroke="#dc2626" stroke-width="2" fill-opacity="1"/>
+<text x="124.0" y="180.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">water into acid</text>
+<rect x="248.0" y="12.0" width="224.0" height="180.0" fill="#fef2f2" stroke="#dc2626" stroke-width="2" fill-opacity="1"/>
+<text x="360.0" y="180.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">bleach + toilet cleaner</text>
+<rect x="484.0" y="12.0" width="224.0" height="180.0" fill="#fef2f2" stroke="#dc2626" stroke-width="2" fill-opacity="1"/>
+<text x="596.0" y="180.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">generator indoors</text>
+<rect x="90.0" y="119.0" width="74.0" height="35.0" fill="#fde68a" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 84 84 L 90 90 L 90 154 L 164 154 L 164 90 L 170 84" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<text x="127.0" y="142.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">acid</text>
+<path d="M 176 44 Q 134 46 130 108" stroke="#2563eb" stroke-width="5" fill="none"/>
+<line x1="113.3" y1="106.0" x2="101.7" y2="74.1" stroke="#d97706" stroke-width="2"/>
+<path d="M 109.2 82.1 L 101.7 74.1 L 101.1 85.0" stroke="#d97706" stroke-width="2" fill="none"/>
+<line x1="102.4" y1="106.0" x2="81.4" y2="79.2" stroke="#d97706" stroke-width="2"/>
+<path d="M 91.1 84.6 L 81.4 79.2 L 84.3 89.8" stroke="#d97706" stroke-width="2" fill="none"/>
+<line x1="151.6" y1="106.0" x2="172.6" y2="79.2" stroke="#d97706" stroke-width="2"/>
+<path d="M 169.7 89.8 L 172.6 79.2 L 162.9 84.6" stroke="#d97706" stroke-width="2" fill="none"/>
+<line x1="140.7" y1="106.0" x2="152.3" y2="74.1" stroke="#d97706" stroke-width="2"/>
+<path d="M 152.9 85.0 L 152.3 74.1 L 144.8 82.1" stroke="#d97706" stroke-width="2" fill="none"/>
+<rect x="308.0" y="96.0" width="34.0" height="50.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="318.0" y="84.0" width="14.0" height="12.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="325.0" y="162.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">bleach</text>
+<rect x="384.0" y="96.0" width="34.0" height="50.0" fill="#bbf7d0" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="394.0" y="84.0" width="14.0" height="12.0" fill="#bbf7d0" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="401.0" y="162.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">cleaner</text>
+<line x1="346.0" y1="104.0" x2="360.0" y2="79.8" stroke="#1f2933" stroke-width="2"/>
+<path d="M 358.6 90.7 L 360.0 79.8 L 351.2 86.4" stroke="#1f2933" stroke-width="2" fill="none"/>
+<line x1="380.0" y1="104.0" x2="366.0" y2="79.8" stroke="#1f2933" stroke-width="2"/>
+<path d="M 374.8 86.4 L 366.0 79.8 L 367.4 90.7" stroke="#1f2933" stroke-width="2" fill="none"/>
+<text x="363.0" y="62.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">chlorine gas</text>
+<path d="M 508.0 86.0 L 596.0 34.0 L 684.0 86.0 Z" fill="#fecaca" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="520.0" y="86.0" width="152.0" height="72.0" fill="#ffffff" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="536.0" y="118.0" width="58.0" height="32.0" fill="#fbbf24" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="630.0" y="112.0" font-size="20" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">CO</text>
+<text x="630.0" y="136.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">no smell</text>
+</g>
+</svg>

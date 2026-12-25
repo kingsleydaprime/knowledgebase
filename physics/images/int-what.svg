@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 628 198" width="628" height="198" role="img">
+<title>Matter and energy</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-6.0 -6.0)">
+<rect x="20.0" y="20.0" width="220.0" height="170.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2" fill-opacity="1"/>
+<text x="130.0" y="46.0" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">matter</text>
+<rect x="400.0" y="20.0" width="220.0" height="170.0" fill="#fef3c7" stroke="#d97706" stroke-width="2" fill-opacity="1"/>
+<text x="510.0" y="46.0" font-size="18" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">energy</text>
+<circle cx="66.0" cy="120.0" r="22" fill="#94a3b8" stroke="#1f2933"/>
+<text x="66.0" y="168.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">stone</text>
+<rect x="108.0" y="112.0" width="44.0" height="30.0" fill="#bae6fd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<path d="M 102 92 L 108 98 L 108 142 L 152 142 L 152 98 L 158 92" stroke="#1f2933" stroke-width="2.4" fill="none"/>
+<text x="130.0" y="168.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">water</text>
+<path d="M 191.25 146 L 192.75 120.5 M 204.75 146 L 203.25 120.5" stroke="#1f2933" stroke-width="4.5" fill="none"/>
+<path d="M 185.25 123.5 L 187.5 99.5 Q 198 93.5 208.5 99.5 L 210.75 123.5 Z" stroke="#1f2933" stroke-width="1.2" fill="#2563eb"/>
+<circle cx="198.0" cy="86.8" r="9.0" fill="#8d5524" stroke="#1f2933"/>
+<circle cx="195.0" cy="85.2" r="1.1" fill="#ffffff" stroke="none"/>
+<circle cx="201.0" cy="85.2" r="1.1" fill="#ffffff" stroke="none"/>
+<path d="M 194.25 89.75 Q 198 93.5 201.75 89.75" stroke="#ffffff" stroke-width="1.125" fill="none"/>
+<text x="198.0" y="168.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">you</text>
+<path d="M 446 142 Q 425.0 121.0 446 82.0 Q 467.0 121.0 446 142 Z" stroke="#d97706" stroke-width="2" fill="#fde047"/>
+<text x="446.0" y="168.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">heat</text>
+<circle cx="510.0" cy="112.0" r="16" fill="#fde047" stroke="#d97706"/>
+<text x="510.0" y="168.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">light</text>
+<path d="M 552.0 128.3 L 559.7 117.3 L 581.7 117.3 L 590.5 128.3 Z" fill="#bfdbfe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<rect x="546.5" y="127.2" width="55.0" height="9.9" fill="#ef4444" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<circle cx="558.6" cy="138.2" r="4.95" fill="#1f2937" stroke="#1f2933"/>
+<circle cx="589.4" cy="138.2" r="4.95" fill="#1f2937" stroke="#1f2933"/>
+<text x="574.0" y="168.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">motion</text>
+<line x1="392.0" y1="88.0" x2="252.0" y2="88.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 262.1 83.7 L 252.0 88.0 L 262.1 92.3" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<line x1="248.0" y1="128.0" x2="388.0" y2="128.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 377.9 132.3 L 388.0 128.0 L 377.9 123.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<text x="320.0" y="76.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">heats, moves</text>
+<text x="320.0" y="152.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">stores, carries</text>
+</g>
+</svg>

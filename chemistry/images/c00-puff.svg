@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 658 198" width="658" height="198" role="img">
+<title>Puff-puff</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-24.0 -10.0)">
+<path d="M 48 112 Q 110 84 172 112 Z" stroke="#1f2933" stroke-width="2" fill="#fef3c7"/>
+<path d="M 38 112 L 182 112 Q 170 164 110 166 Q 50 164 38 112 Z" stroke="#1f2933" stroke-width="2.4" fill="#93c5fd"/>
+<text x="110.0" y="190.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">mixed</text>
+<path d="M 268 112 Q 330 24 392 112 Z" stroke="#1f2933" stroke-width="2" fill="#fef3c7"/>
+<path d="M 258 112 L 402 112 Q 390 164 330 166 Q 270 164 258 112 Z" stroke="#1f2933" stroke-width="2.4" fill="#93c5fd"/>
+<text x="330.0" y="190.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">risen: full of gas</text>
+<circle cx="300.0" cy="100.0" r="4" fill="#ffffff" stroke="#6b7280"/>
+<circle cx="322.0" cy="88.0" r="4" fill="#ffffff" stroke="#6b7280"/>
+<circle cx="346.0" cy="96.0" r="4" fill="#ffffff" stroke="#6b7280"/>
+<circle cx="334.0" cy="104.0" r="4" fill="#ffffff" stroke="#6b7280"/>
+<circle cx="364.0" cy="104.0" r="4" fill="#ffffff" stroke="#6b7280"/>
+<line x1="200.0" y1="130.0" x2="244.0" y2="130.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 233.9 134.3 L 244.0 130.0 L 233.9 125.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<line x1="420.0" y1="130.0" x2="464.0" y2="130.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 453.9 134.3 L 464.0 130.0 L 453.9 125.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<circle cx="520.0" cy="140.0" r="21" fill="#b45309" stroke="#1f2933"/>
+<circle cx="562.0" cy="142.0" r="21" fill="#b45309" stroke="#1f2933"/>
+<circle cx="604.0" cy="140.0" r="21" fill="#b45309" stroke="#1f2933"/>
+<circle cx="541.0" cy="108.0" r="21" fill="#b45309" stroke="#1f2933"/>
+<circle cx="583.0" cy="108.0" r="21" fill="#b45309" stroke="#1f2933"/>
+<text x="562.0" y="190.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">fried: new brown substances</text>
+</g>
+</svg>

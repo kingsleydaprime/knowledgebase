@@ -8,7 +8,7 @@ This subject covers 100-level general and organic chemistry, the base for engine
 
 ### Getting started
 
-- [[chemistry/00-introduction-to-chemistry|00 — Introduction to Chemistry]]: what chemistry is and what this subject covers. *Coming soon.*
+- [[chemistry/00-introduction-to-chemistry|00 — Introduction to Chemistry]]: what chemistry is and what this subject covers.
 
 ### Part 1: atoms and bonds
 
@@ -54,4 +54,4 @@ This subject covers 100-level general and organic chemistry, the base for engine
 
 ## About this subject
 
-Planned on 2026-12-17 to cover topics from CHM 101 and CHM 102 that nothing in the vault taught yet. Written so far: every lesson except 00.
+Planned on 2026-12-17 to cover topics from CHM 101 and CHM 102 that nothing in the vault taught yet. Every lesson is written.

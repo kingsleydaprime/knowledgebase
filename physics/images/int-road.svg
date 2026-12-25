@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 718 222" width="718" height="222" role="img">
+<title>The road ahead</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(-1.0 -6.2)">
+<rect x="15.0" y="168.0" width="98.6" height="46.0" fill="#6b7280" stroke="#ffffff" stroke-width="2" fill-opacity="1"/>
+<text x="64.3" y="190.0" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<text x="64.3" y="160.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">measuring</text>
+<rect x="113.6" y="146.6" width="98.6" height="67.4" fill="#dc2626" stroke="#ffffff" stroke-width="2" fill-opacity="1"/>
+<text x="162.9" y="168.6" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<text x="162.9" y="138.6" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">heat</text>
+<rect x="212.1" y="125.1" width="98.6" height="88.9" fill="#2563eb" stroke="#ffffff" stroke-width="2" fill-opacity="1"/>
+<text x="261.4" y="147.1" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+<text x="261.4" y="85.1" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">solids</text>
+<text x="261.4" y="101.1" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">and</text>
+<text x="261.4" y="117.1" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">fluids</text>
+<rect x="310.7" y="103.7" width="98.6" height="110.3" fill="#7c3aed" stroke="#ffffff" stroke-width="2" fill-opacity="1"/>
+<text x="360.0" y="125.7" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">4</text>
+<text x="360.0" y="95.7" font-size="14" fill="#7c3aed" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">oscillations</text>
+<rect x="409.3" y="82.3" width="98.6" height="131.7" fill="#059669" stroke="#ffffff" stroke-width="2" fill-opacity="1"/>
+<text x="458.6" y="104.3" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">5</text>
+<text x="458.6" y="42.3" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">waves</text>
+<text x="458.6" y="58.3" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">and</text>
+<text x="458.6" y="74.3" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">sound</text>
+<rect x="507.9" y="60.9" width="98.6" height="153.1" fill="#d97706" stroke="#ffffff" stroke-width="2" fill-opacity="1"/>
+<text x="557.1" y="82.9" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">6</text>
+<text x="557.1" y="52.9" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">light</text>
+<rect x="606.4" y="39.4" width="98.6" height="174.6" fill="#1f2933" stroke="#ffffff" stroke-width="2" fill-opacity="1"/>
+<text x="655.7" y="61.4" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">7</text>
+<text x="655.7" y="31.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">the lab</text>
+</g>
+</svg>

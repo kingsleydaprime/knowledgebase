@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 724 188" width="724" height="188" role="img">
+<title>Three questions of chemistry</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(2.0 2.0)">
+<rect x="12.0" y="12.0" width="224.0" height="160.0" fill="#f8fafc" stroke="#2563eb" stroke-width="2" fill-opacity="1"/>
+<text x="124.0" y="40.0" font-size="16" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">What is in it?</text>
+<rect x="248.0" y="12.0" width="224.0" height="160.0" fill="#f8fafc" stroke="#7c3aed" stroke-width="2" fill-opacity="1"/>
+<text x="360.0" y="40.0" font-size="16" fill="#7c3aed" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">How is it joined?</text>
+<rect x="484.0" y="12.0" width="224.0" height="160.0" fill="#f8fafc" stroke="#dc2626" stroke-width="2" fill-opacity="1"/>
+<text x="596.0" y="40.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">How does it change?</text>
+<circle cx="70.0" cy="106.0" r="12.4" fill="#f8fafc" stroke="#1f2933"/>
+<text x="70.0" y="109.7" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<circle cx="114.0" cy="106.0" r="12.4" fill="#f8fafc" stroke="#1f2933"/>
+<text x="114.0" y="109.7" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<circle cx="174.0" cy="106.0" r="18.4" fill="#ef4444" stroke="#1f2933"/>
+<text x="174.0" y="111.5" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<line x1="360.0" y1="94.0" x2="326.0" y2="122.0" stroke="#1f2933" stroke-width="2.6"/>
+<line x1="360.0" y1="94.0" x2="394.0" y2="122.0" stroke="#1f2933" stroke-width="2.6"/>
+<circle cx="360.0" cy="94.0" r="18.4" fill="#ef4444" stroke="#1f2933"/>
+<text x="360.0" y="99.5" font-size="16" fill="#ffffff" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">O</text>
+<circle cx="326.0" cy="122.0" r="12.4" fill="#f8fafc" stroke="#1f2933"/>
+<text x="326.0" y="125.7" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<circle cx="394.0" cy="122.0" r="12.4" fill="#f8fafc" stroke="#1f2933"/>
+<text x="394.0" y="125.7" font-size="11" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">H</text>
+<line x1="520.0" y1="130.0" x2="566.0" y2="86.0" stroke="#94a3b8" stroke-width="9"/>
+<text x="540.0" y="158.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">iron</text>
+<line x1="580.0" y1="108.0" x2="614.0" y2="108.0" stroke="#1f2933" stroke-width="2.8"/>
+<path d="M 603.9 112.3 L 614.0 108.0 L 603.9 103.7" stroke="#1f2933" stroke-width="2.8" fill="none"/>
+<line x1="634.0" y1="130.0" x2="680.0" y2="86.0" stroke="#b45309" stroke-width="9"/>
+<text x="656.0" y="158.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">rust</text>
+</g>
+</svg>

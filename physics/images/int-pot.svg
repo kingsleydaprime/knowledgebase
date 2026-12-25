@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 571 310" width="571" height="310" role="img">
+<title>A pot on the fire</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<g transform="translate(24.0 38.0)">
+<rect x="250.0" y="130.0" width="140.0" height="80.0" fill="#94a3b8" stroke="#1f2933" stroke-width="2.4" fill-opacity="1"/>
+<rect x="256.0" y="150.0" width="128.0" height="54.0" fill="#bae6fd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="228.0" y1="148.0" x2="250.0" y2="148.0" stroke="#1f2933" stroke-width="7"/>
+<line x1="390.0" y1="148.0" x2="412.0" y2="148.0" stroke="#1f2933" stroke-width="7"/>
+<path d="M 244.0 112.0 L 396.0 100.0 L 396.0 108.0 L 244.0 120.0 Z" fill="#64748b" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<circle cx="319.0" cy="98.0" r="7" fill="#1f2937" stroke="#1f2933"/>
+<path d="M 284 256 Q 270.0 242.0 284 216.0 Q 298.0 242.0 284 256 Z" stroke="#d97706" stroke-width="2" fill="#fde047"/>
+<path d="M 320 256 Q 306.0 242.0 320 216.0 Q 334.0 242.0 320 256 Z" stroke="#d97706" stroke-width="2" fill="#fde047"/>
+<path d="M 356 256 Q 342.0 242.0 356 216.0 Q 370.0 242.0 356 256 Z" stroke="#d97706" stroke-width="2" fill="#fde047"/>
+<line x1="230.0" y1="258.0" x2="410.0" y2="258.0" stroke="#1f2933" stroke-width="5"/>
+<line x1="362.0" y1="190.0" x2="432.0" y2="70.0" stroke="#cbd5e1" stroke-width="7"/>
+<text x="446.0" y="66.0" font-size="15" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">hot spoon</text>
+<path d="M 222 116 q -10 -12 0 -24 q 10 -12 0 -24" stroke="#6b7280" stroke-width="2.6" fill="none"/>
+<path d="M 206 116 q -10 -12 0 -24 q 10 -12 0 -24" stroke="#6b7280" stroke-width="2.6" fill="none"/>
+<text x="196.0" y="58.0" font-size="15" fill="#6b7280" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">steam pushes</text>
+<path d="M 442 107.2 q 6.3 10.799999999999999 0 21.599999999999998" stroke="#7c3aed" stroke-width="2.6" fill="none"/>
+<path d="M 454 100.0 q 10.5 18.0 0 36.0" stroke="#7c3aed" stroke-width="2.6" fill="none"/>
+<path d="M 466 92.8 q 14.7 25.2 0 50.4" stroke="#7c3aed" stroke-width="2.6" fill="none"/>
+<text x="486.0" y="124.0" font-size="15" fill="#7c3aed" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">sound</text>
+<line x1="150.0" y1="236.0" x2="240.0" y2="236.0" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 229.9 240.3 L 240.0 236.0 L 229.9 231.7" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<text x="140.0" y="241.0" font-size="15" fill="#d97706" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">heat goes in</text>
+<line x1="410.0" y1="236.0" x2="490.0" y2="236.0" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 479.9 240.3 L 490.0 236.0 L 479.9 231.7" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<text x="500.0" y="241.0" font-size="15" fill="#2563eb" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">light</text>
+</g>
+</svg>
