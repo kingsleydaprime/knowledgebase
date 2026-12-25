@@ -285,7 +285,7 @@ python scaled_knn.py
 Expect roughly this (KNN breaks ties between equally close days in its own way, so the last digit of yours may differ):
 
 ```text
-    KNN, raw: 9.8 plates off on an average day
+    KNN, raw: 9.7 plates off on an average day
  KNN, scaled: 8.3 plates off on an average day
 temp_c mean the scaler learned: 30.1
 ```
@@ -337,7 +337,7 @@ mama-put-ml/
 ├── first_model.py
 ├── make_data.py
 ├── requirements.txt
-└── scaled_knn.py       NEW: temperature added; KNN raw vs scaled in a pipeline (about 9.8 vs 8.3)
+└── scaled_knn.py       NEW: temperature added; KNN raw vs scaled in a pipeline (about 9.7 vs 8.3)
 ```
 
 That's section 01 done. You have a workspace, a dataset, a first model that found the hidden rule, and a fair way to compare models.
