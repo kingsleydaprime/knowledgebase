@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img">
+<title>Stresses of 90, 30 and 0 MPa split into two parts. The even part is 40 in every direction and changes the volume. The rest is 50, −10 and −40, adds up to zero, and changes the shape</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="70.0" y="80.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">90</text>
+<text x="130.0" y="80.0" font-size="18" fill="#9ca3af" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="190.0" y="80.0" font-size="18" fill="#9ca3af" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="70.0" y="120.0" font-size="18" fill="#9ca3af" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="130.0" y="120.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">30</text>
+<text x="190.0" y="120.0" font-size="18" fill="#9ca3af" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="70.0" y="160.0" font-size="18" fill="#9ca3af" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="130.0" y="160.0" font-size="18" fill="#9ca3af" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="190.0" y="160.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">0</text>
+<line x1="35.0" y1="52.0" x2="35.0" y2="178.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="225.0" y1="52.0" x2="225.0" y2="178.0" stroke="#1f2933" stroke-width="2"/>
+<text x="130.0" y="215.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">the stress</text>
+<text x="130.0" y="238.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif"></text>
+<text x="320.0" y="80.0" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">40</text>
+<text x="380.0" y="80.0" font-size="18" fill="#9ca3af" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="440.0" y="80.0" font-size="18" fill="#9ca3af" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="320.0" y="120.0" font-size="18" fill="#9ca3af" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="380.0" y="120.0" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">40</text>
+<text x="440.0" y="120.0" font-size="18" fill="#9ca3af" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="320.0" y="160.0" font-size="18" fill="#9ca3af" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="380.0" y="160.0" font-size="18" fill="#9ca3af" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="440.0" y="160.0" font-size="18" fill="#2563eb" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">40</text>
+<line x1="285.0" y1="52.0" x2="285.0" y2="178.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="475.0" y1="52.0" x2="475.0" y2="178.0" stroke="#1f2933" stroke-width="2"/>
+<text x="380.0" y="215.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">even part</text>
+<text x="380.0" y="238.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">changes the volume</text>
+<text x="570.0" y="80.0" font-size="18" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">50</text>
+<text x="630.0" y="80.0" font-size="18" fill="#9ca3af" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="690.0" y="80.0" font-size="18" fill="#9ca3af" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="570.0" y="120.0" font-size="18" fill="#9ca3af" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="630.0" y="120.0" font-size="18" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">−10</text>
+<text x="690.0" y="120.0" font-size="18" fill="#9ca3af" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="570.0" y="160.0" font-size="18" fill="#9ca3af" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="630.0" y="160.0" font-size="18" fill="#9ca3af" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="690.0" y="160.0" font-size="18" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">−40</text>
+<line x1="535.0" y1="52.0" x2="535.0" y2="178.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="725.0" y1="52.0" x2="725.0" y2="178.0" stroke="#1f2933" stroke-width="2"/>
+<text x="630.0" y="215.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">the rest</text>
+<text x="630.0" y="238.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">changes the shape</text>
+<text x="255.0" y="125.0" font-size="24" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">=</text>
+<text x="505.0" y="125.0" font-size="24" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">+</text>
+</svg>

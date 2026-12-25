@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" width="760" height="360" role="img">
+<title>True stress and engineering stress for a metal that follows 500 times strain to the power 0.2. The true stress keeps climbing. The engineering stress, load over first area, reaches its top of 297 MPa at a true strain of 0.2 and then falls, because the bar thins at a neck</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="80.0" y1="30.0" x2="80.0" y2="300.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="80.0" y="316.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="160.0" y1="30.0" x2="160.0" y2="300.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="160.0" y="316.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.1</text>
+<line x1="240.0" y1="30.0" x2="240.0" y2="300.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="240.0" y="316.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.2</text>
+<line x1="320.0" y1="30.0" x2="320.0" y2="300.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="320.0" y="316.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.3</text>
+<line x1="400.0" y1="30.0" x2="400.0" y2="300.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="400.0" y="316.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.4</text>
+<line x1="480.0" y1="30.0" x2="480.0" y2="300.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="480.0" y="316.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="80.0" y1="300.0" x2="480.0" y2="300.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="304.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="80.0" y1="246.0" x2="480.0" y2="246.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="250.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<line x1="80.0" y1="192.0" x2="480.0" y2="192.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="196.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">200</text>
+<line x1="80.0" y1="138.0" x2="480.0" y2="138.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="142.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">300</text>
+<line x1="80.0" y1="84.0" x2="480.0" y2="84.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="88.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">400</text>
+<line x1="80.0" y1="30.0" x2="480.0" y2="30.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="34.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">500</text>
+<line x1="80.0" y1="300.0" x2="480.0" y2="300.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="80.0" y1="30.0" x2="80.0" y2="300.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="280.0" y="336.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">true strain</text>
+<text x="34.0" y="165.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 34.0 165.0)">stress (MPa)</text>
+<path d="M 80.0 262.7 L 80.2 250.8 L 80.4 242.2 L 80.6 235.1 L 81.0 229.1 L 81.4 223.7 L 82.0 218.9 L 82.6 214.4 L 83.2 210.3 L 84.0 206.4 L 84.8 202.8 L 85.8 199.3 L 86.8 196.1 L 87.8 192.9 L 89.0 189.9 L 90.2 187.1 L 91.6 184.3 L 93.0 181.6 L 94.4 179.0 L 96.0 176.5 L 97.6 174.1 L 99.4 171.7 L 101.2 169.4 L 103.0 167.2 L 105.0 165.0 L 107.0 162.9 L 109.2 160.8 L 111.4 158.7 L 113.6 156.7 L 116.0 154.8 L 118.4 152.9 L 121.0 151.0 L 123.6 149.1 L 126.2 147.3 L 129.0 145.6 L 131.8 143.8 L 134.8 142.1 L 137.8 140.4 L 140.8 138.7 L 144.0 137.1 L 147.2 135.5 L 150.6 133.9 L 154.0 132.3 L 157.4 130.7 L 161.0 129.2 L 164.6 127.7 L 168.4 126.2 L 172.2 124.8 L 176.0 123.3 L 180.0 121.9 L 184.0 120.4 L 188.2 119.0 L 192.4 117.7 L 196.6 116.3 L 201.0 114.9 L 205.4 113.6 L 210.0 112.3 L 214.6 111.0 L 219.2 109.7 L 224.0 108.4 L 228.8 107.1 L 233.8 105.9 L 238.8 104.6 L 243.8 103.4 L 249.0 102.2 L 254.2 100.9 L 259.6 99.7 L 265.0 98.6 L 270.4 97.4 L 276.0 96.2 L 281.6 95.0 L 287.4 93.9 L 293.2 92.8 L 299.0 91.6 L 305.0 90.5 L 311.0 89.4 L 317.2 88.3 L 323.4 87.2 L 329.6 86.1 L 336.0 85.0 L 342.4 84.0 L 349.0 82.9 L 355.6 81.8 L 362.2 80.8 L 369.0 79.7 L 375.8 78.7 L 382.8 77.7 L 389.8 76.7 L 396.8 75.7 L 404.0 74.7 L 411.2 73.7 L 418.6 72.7 L 426.0 71.7 L 433.4 70.7 L 441.0 69.7 L 448.6 68.8 L 456.4 67.8 L 464.2 66.8 L 472.0 65.9 L 480.0 65.0" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+<path d="M 80.0 262.7 L 80.2 250.9 L 80.4 242.2 L 80.6 235.2 L 81.0 229.2 L 81.4 223.9 L 82.0 219.1 L 82.6 214.7 L 83.2 210.6 L 84.0 206.9 L 84.8 203.4 L 85.8 200.1 L 86.8 196.9 L 87.8 194.0 L 89.0 191.2 L 90.2 188.5 L 91.6 186.0 L 93.0 183.5 L 94.4 181.2 L 96.0 179.0 L 97.6 176.8 L 99.4 174.8 L 101.2 172.8 L 103.0 171.0 L 105.0 169.2 L 107.0 167.4 L 109.2 165.8 L 111.4 164.2 L 113.6 162.6 L 116.0 161.2 L 118.4 159.8 L 121.0 158.4 L 123.6 157.1 L 126.2 155.9 L 129.0 154.7 L 131.8 153.6 L 134.8 152.5 L 137.8 151.5 L 140.8 150.5 L 144.0 149.6 L 147.2 148.7 L 150.6 147.9 L 154.0 147.1 L 157.4 146.4 L 161.0 145.7 L 164.6 145.0 L 168.4 144.4 L 172.2 143.8 L 176.0 143.3 L 180.0 142.8 L 184.0 142.3 L 188.2 141.9 L 192.4 141.6 L 196.6 141.2 L 201.0 140.9 L 205.4 140.7 L 210.0 140.4 L 214.6 140.2 L 219.2 140.1 L 224.0 140.0 L 228.8 139.9 L 233.8 139.8 L 238.8 139.8 L 243.8 139.8 L 249.0 139.8 L 254.2 139.9 L 259.6 140.0 L 265.0 140.1 L 270.4 140.3 L 276.0 140.5 L 281.6 140.7 L 287.4 141.0 L 293.2 141.2 L 299.0 141.5 L 305.0 141.9 L 311.0 142.2 L 317.2 142.6 L 323.4 143.0 L 329.6 143.4 L 336.0 143.9 L 342.4 144.4 L 349.0 144.9 L 355.6 145.4 L 362.2 146.0 L 369.0 146.5 L 375.8 147.1 L 382.8 147.7 L 389.8 148.4 L 396.8 149.0 L 404.0 149.7 L 411.2 150.4 L 418.6 151.1 L 426.0 151.8 L 433.4 152.6 L 441.0 153.4 L 448.6 154.1 L 456.4 154.9 L 464.2 155.8 L 472.0 156.6 L 480.0 157.4" stroke="#f59e0b" stroke-width="2.5" fill="none"/>
+<circle cx="240.0" cy="139.8" r="4.5" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="160.0" cy="129.6" r="4.5" fill="#2563eb" stroke="#ffffff"/>
+<text x="240.0" y="163.8" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">neck starts</text>
+<text x="154.0" y="117.6" font-size="13" fill="#2563eb" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">315</text>
+<text x="510.0" y="100.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">true: 500 ε^0.2</text>
+<text x="510.0" y="124.0" font-size="13" fill="#f59e0b" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">engineering: load ÷ first area</text>
+<text x="510.0" y="148.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">top at ε = n = 0.2</text>
+</svg>

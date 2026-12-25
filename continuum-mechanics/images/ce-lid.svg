@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 270" width="760" height="270" role="img">
+<title>A tight metal lid on a glass jar. Under hot water the metal grows more than the glass, so the lid gets loose</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="150.0" y="95.0" width="100.0" height="115.0" fill="#ecfeff" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 148.0 112 L 148.0 78 L 252.0 78 L 252.0 112" stroke="#6b7280" stroke-width="7" fill="none"/>
+<text x="200.0" y="238.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">cold</text>
+<text x="200.0" y="258.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">tight</text>
+<rect x="490.0" y="95.0" width="100.0" height="115.0" fill="#ecfeff" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 479.0 112 L 479.0 78 L 601.0 78 L 601.0 112" stroke="#dc2626" stroke-width="7" fill="none"/>
+<text x="540.0" y="238.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">under hot water</text>
+<text x="540.0" y="258.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">loose</text>
+<path d="M 520 25 q 6 10 0 20 q -6 10 0 20" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+<path d="M 540 25 q 6 10 0 20 q -6 10 0 20" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+<path d="M 560 25 q 6 10 0 20 q -6 10 0 20" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+<text x="370.0" y="95.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">metal grows</text>
+<text x="370.0" y="113.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">more than glass</text>
+</svg>

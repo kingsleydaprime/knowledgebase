@@ -102,6 +102,17 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/14-linear-elasticity#Strain energy|Strain energy]]
    - [[continuum-mechanics/14-linear-elasticity#Uniqueness|Uniqueness]]
 6. **[[continuum-mechanics/25-simple-anisotropic-materials|Simple anisotropic extensions]]**
+   - [[continuum-mechanics/25-simple-anisotropic-materials#What an anisotropic material is|What an anisotropic material is]]
+   - [[continuum-mechanics/25-simple-anisotropic-materials#Symmetry decides how many numbers you need|Symmetry decides how many numbers you need]]
+   - [[continuum-mechanics/25-simple-anisotropic-materials#Hooke's law for a thin sheet|Hooke's law for a thin sheet]]
+   - [[continuum-mechanics/25-simple-anisotropic-materials#Worked example 1: along and across|Worked examples]] (2)
+   - [[continuum-mechanics/25-simple-anisotropic-materials#Where the numbers come from: mixing|Where the numbers come from: mixing]]
+   - [[continuum-mechanics/25-simple-anisotropic-materials#Worked example 3: carbon in plastic|Worked example 3: carbon in plastic]]
+   - [[continuum-mechanics/25-simple-anisotropic-materials#Pulling at an angle|Pulling at an angle]]
+   - [[continuum-mechanics/25-simple-anisotropic-materials#Worked example 4: 45° to the fibres|Worked example 4: 45° to the fibres]]
+   - [[continuum-mechanics/25-simple-anisotropic-materials#Stacking sheets|Stacking sheets]]
+   - [[continuum-mechanics/25-simple-anisotropic-materials#Strength depends on direction too|Strength depends on direction too]]
+   - [[continuum-mechanics/25-simple-anisotropic-materials#Direction on one page|Direction on one page]]
 7. **[[finite-element-method/01-what-the-finite-element-method-is|Finite element formulation: weighted residuals, stiffness and thermoelastic matrices]]**
 8. **[[finite-element-method/02-truss-elements|Thermoelastic truss elements and thermal body loads]]**
 9. **[[finite-element-method/08-fea-of-heat-transfer|Thermal conductivity and heat transfer by finite elements]]**

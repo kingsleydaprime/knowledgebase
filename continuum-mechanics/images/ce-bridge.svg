@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 290" width="760" height="290" role="img">
+<title>A river seen in two ways. A person in a boat follows one bit of water as it moves: the material view. A person on a bridge watches one place while different water passes: the spatial view</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="30.0" y="130.0" width="700.0" height="90.0" fill="#dbeafe" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="60.0" y1="150.0" x2="130.0" y2="150.0" stroke="#93c5fd" stroke-width="1.8"/>
+<path d="M 130.0 150.0 L 123.6 152.7 L 123.6 147.3 Z" stroke="#93c5fd" stroke-width="1" fill="#93c5fd"/>
+<line x1="240.0" y1="150.0" x2="310.0" y2="150.0" stroke="#93c5fd" stroke-width="1.8"/>
+<path d="M 310.0 150.0 L 303.6 152.7 L 303.6 147.3 Z" stroke="#93c5fd" stroke-width="1" fill="#93c5fd"/>
+<line x1="420.0" y1="150.0" x2="490.0" y2="150.0" stroke="#93c5fd" stroke-width="1.8"/>
+<path d="M 490.0 150.0 L 483.6 152.7 L 483.6 147.3 Z" stroke="#93c5fd" stroke-width="1" fill="#93c5fd"/>
+<line x1="600.0" y1="150.0" x2="670.0" y2="150.0" stroke="#93c5fd" stroke-width="1.8"/>
+<path d="M 670.0 150.0 L 663.6 152.7 L 663.6 147.3 Z" stroke="#93c5fd" stroke-width="1" fill="#93c5fd"/>
+<line x1="60.0" y1="175.0" x2="130.0" y2="175.0" stroke="#93c5fd" stroke-width="1.8"/>
+<path d="M 130.0 175.0 L 123.6 177.7 L 123.6 172.3 Z" stroke="#93c5fd" stroke-width="1" fill="#93c5fd"/>
+<line x1="240.0" y1="175.0" x2="310.0" y2="175.0" stroke="#93c5fd" stroke-width="1.8"/>
+<path d="M 310.0 175.0 L 303.6 177.7 L 303.6 172.3 Z" stroke="#93c5fd" stroke-width="1" fill="#93c5fd"/>
+<line x1="420.0" y1="175.0" x2="490.0" y2="175.0" stroke="#93c5fd" stroke-width="1.8"/>
+<path d="M 490.0 175.0 L 483.6 177.7 L 483.6 172.3 Z" stroke="#93c5fd" stroke-width="1" fill="#93c5fd"/>
+<line x1="600.0" y1="175.0" x2="670.0" y2="175.0" stroke="#93c5fd" stroke-width="1.8"/>
+<path d="M 670.0 175.0 L 663.6 177.7 L 663.6 172.3 Z" stroke="#93c5fd" stroke-width="1" fill="#93c5fd"/>
+<line x1="60.0" y1="200.0" x2="130.0" y2="200.0" stroke="#93c5fd" stroke-width="1.8"/>
+<path d="M 130.0 200.0 L 123.6 202.7 L 123.6 197.3 Z" stroke="#93c5fd" stroke-width="1" fill="#93c5fd"/>
+<line x1="240.0" y1="200.0" x2="310.0" y2="200.0" stroke="#93c5fd" stroke-width="1.8"/>
+<path d="M 310.0 200.0 L 303.6 202.7 L 303.6 197.3 Z" stroke="#93c5fd" stroke-width="1" fill="#93c5fd"/>
+<line x1="420.0" y1="200.0" x2="490.0" y2="200.0" stroke="#93c5fd" stroke-width="1.8"/>
+<path d="M 490.0 200.0 L 483.6 202.7 L 483.6 197.3 Z" stroke="#93c5fd" stroke-width="1" fill="#93c5fd"/>
+<line x1="600.0" y1="200.0" x2="670.0" y2="200.0" stroke="#93c5fd" stroke-width="1.8"/>
+<path d="M 670.0 200.0 L 663.6 202.7 L 663.6 197.3 Z" stroke="#93c5fd" stroke-width="1" fill="#93c5fd"/>
+<path d="M 130.0 160.0 L 215.0 160.0 L 200.0 182.0 L 145.0 182.0 Z" stroke="#1f2933" stroke-width="2" fill="#fde68a"/>
+<circle cx="172.0" cy="143.0" r="8" fill="#1f2933" stroke="none"/>
+<line x1="172.0" y1="150.0" x2="172.0" y2="162.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="225.0" y1="172.0" x2="300.0" y2="172.0" stroke="#dc2626" stroke-width="3"/>
+<path d="M 300.0 172.0 L 290.8 175.9 L 290.8 168.1 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<rect x="520.0" y="100.0" width="26.0" height="150.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="1"/>
+<circle cx="533.0" cy="78.0" r="8" fill="#1f2933" stroke="none"/>
+<line x1="533.0" y1="85.0" x2="533.0" y2="102.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="533.0" y1="90.0" x2="533.0" y2="175.0" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="4 3"/>
+<circle cx="533.0" cy="175.0" r="5" fill="#dc2626" stroke="none"/>
+<text x="180.0" y="60.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">in the boat: one bit of water</text>
+<text x="180.0" y="82.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">material (Lagrangian)</text>
+<text x="533.0" y="35.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">on the bridge: one place</text>
+<text x="533.0" y="57.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">spatial (Eulerian)</text>
+</svg>

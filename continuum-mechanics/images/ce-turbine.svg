@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img">
+<title>A steam turbine inside a control volume. Each second 5 kg of steam enters with 3200 kJ/kg at 50 m/s and leaves with 2400 kJ/kg at 150 m/s. 100 kW leaks out as heat and 3850 kW comes out at the shaft</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 290.0 120.0 L 470.0 70.0 L 470.0 230.0 L 290.0 180.0 Z" stroke="#1f2933" stroke-width="2" fill="#dbeafe"/>
+<path d="M 250 45 L 510 45 L 510 250 L 250 250 Z" stroke="#dc2626" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<line x1="130.0" y1="150.0" x2="288.0" y2="150.0" stroke="#2563eb" stroke-width="4"/>
+<path d="M 288.0 150.0 L 278.8 153.9 L 278.8 146.1 Z" stroke="#2563eb" stroke-width="1" fill="#2563eb"/>
+<line x1="472.0" y1="210.0" x2="630.0" y2="210.0" stroke="#2563eb" stroke-width="4"/>
+<path d="M 630.0 210.0 L 620.8 213.9 L 620.8 206.1 Z" stroke="#2563eb" stroke-width="1" fill="#2563eb"/>
+<line x1="472.0" y1="130.0" x2="630.0" y2="130.0" stroke="#059669" stroke-width="5"/>
+<path d="M 630.0 130.0 L 620.8 133.9 L 620.8 126.1 Z" stroke="#059669" stroke-width="1" fill="#059669"/>
+<line x1="380.0" y1="95.0" x2="380.0" y2="30.0" stroke="#f59e0b" stroke-width="3"/>
+<path d="M 380.0 30.0 L 383.9 39.2 L 376.1 39.2 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<text x="140.0" y="110.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5 kg/s of steam</text>
+<text x="140.0" y="130.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3200 kJ/kg, 50 m/s</text>
+<text x="640.0" y="205.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">2400 kJ/kg</text>
+<text x="640.0" y="223.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">150 m/s</text>
+<text x="640.0" y="135.0" font-size="13" fill="#059669" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">shaft: 3850 kW</text>
+<text x="392.0" y="34.0" font-size="13" fill="#f59e0b" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">heat lost: 100 kW</text>
+<text x="380.0" y="155.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">turbine</text>
+<text x="380.0" y="282.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">5 × (3200 − 2400 − 10) − 100 = 3850</text>
+</svg>

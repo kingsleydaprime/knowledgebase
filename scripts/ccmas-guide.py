@@ -542,7 +542,7 @@ COURSES = [
   ]),
   C(300, 1, "SSG 321", "Continuum Mechanics I", "2", "E", prereq="GET 301, GET 302", topics=[
     ("Linear independence, basis vectors and dimension", ["mathematics/04-linear-algebra/04-vector-spaces/01-vector-spaces"]),
-    ("Index notation and tensors: the summation convention, products, tensors as linear transformations, invariants and decompositions", ["continuum-mechanics/02-index-notation-and-tensors"]),
+    ("Index notation and tensors: the summation convention, products, tensors as linear transformations, invariants and decompositions", ["continuum-mechanics/02-index-notation-and-tensors-1", "continuum-mechanics/02-index-notation-and-tensors-2", "continuum-mechanics/02-index-notation-and-tensors-3"]),
     ("Cartesian and curvilinear orthogonal coordinates", ['mathematics/06-calculus/07-vector-calculus/05-orthogonal-curvilinear-coordinates']),
     ("Differentiating vectors and tensors: gradient, divergence and curl", ["mathematics/06-calculus/07-vector-calculus/02-vector-fields-divergence-and-curl"]),
     ("The integral theorems of Stokes and Gauss", ['mathematics/06-calculus/07-vector-calculus/07-gauss-divergence-theorem', 'mathematics/06-calculus/07-vector-calculus/08-stokes-theorem']),
@@ -804,7 +804,7 @@ COURSES = [
     ("Programming bio-inspired algorithms in Python, Go or Java", ['bio-inspired-computing/09-programming-bio-inspired-algorithms']),
   ]),
   C(400, 1, "LAG-SSG 451", "Multi-physical Simulations", "3", "E", options=[1], topics=[
-    ("Tensor analysis and notation", ["continuum-mechanics/02-index-notation-and-tensors"]),
+    ("Tensor analysis and notation", ["continuum-mechanics/02-index-notation-and-tensors-1", "continuum-mechanics/02-index-notation-and-tensors-2", "continuum-mechanics/02-index-notation-and-tensors-3"]),
     ("Partial differential equations and boundary conditions", ["mathematics/06-calculus/06-pde/01-boundary-value-problems"]),
     ("Simplifying problems by symmetry of constitution and loading", ['continuum-mechanics/22-simplifying-by-symmetry']),
     ("Mechanics: stress and strain analysis", ["continuum-mechanics/11-stress"]),

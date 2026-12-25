@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" role="img">
+<title>A sheet of carbon fibre pulled in two directions. Along the fibres it takes 280 MPa to stretch it by 0.002. Across them 20 MPa is enough. That is 14 times easier</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="80.0" y="90.0" width="220.0" height="100.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="83.0" y1="102.5" x2="297.0" y2="102.5" stroke="#1f2933" stroke-width="3"/>
+<line x1="83.0" y1="115.0" x2="297.0" y2="115.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="83.0" y1="127.5" x2="297.0" y2="127.5" stroke="#1f2933" stroke-width="3"/>
+<line x1="83.0" y1="140.0" x2="297.0" y2="140.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="83.0" y1="152.5" x2="297.0" y2="152.5" stroke="#1f2933" stroke-width="3"/>
+<line x1="83.0" y1="165.0" x2="297.0" y2="165.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="83.0" y1="177.5" x2="297.0" y2="177.5" stroke="#1f2933" stroke-width="3"/>
+<line x1="304.0" y1="140.0" x2="355.0" y2="140.0" stroke="#dc2626" stroke-width="4"/>
+<path d="M 355.0 140.0 L 345.8 143.9 L 345.8 136.1 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<line x1="76.0" y1="140.0" x2="25.0" y2="140.0" stroke="#dc2626" stroke-width="4"/>
+<path d="M 25.0 140.0 L 34.2 136.1 L 34.2 143.9 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<rect x="470.0" y="90.0" width="180.0" height="100.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="473.0" y1="102.5" x2="647.0" y2="102.5" stroke="#1f2933" stroke-width="3"/>
+<line x1="473.0" y1="115.0" x2="647.0" y2="115.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="473.0" y1="127.5" x2="647.0" y2="127.5" stroke="#1f2933" stroke-width="3"/>
+<line x1="473.0" y1="140.0" x2="647.0" y2="140.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="473.0" y1="152.5" x2="647.0" y2="152.5" stroke="#1f2933" stroke-width="3"/>
+<line x1="473.0" y1="165.0" x2="647.0" y2="165.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="473.0" y1="177.5" x2="647.0" y2="177.5" stroke="#1f2933" stroke-width="3"/>
+<line x1="560.0" y1="86.0" x2="560.0" y2="45.0" stroke="#dc2626" stroke-width="3"/>
+<path d="M 560.0 45.0 L 563.9 54.2 L 556.1 54.2 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<line x1="560.0" y1="194.0" x2="560.0" y2="235.0" stroke="#dc2626" stroke-width="3"/>
+<path d="M 560.0 235.0 L 556.1 225.8 L 563.9 225.8 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<text x="190.0" y="70.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">along: 280 MPa</text>
+<text x="575.0" y="62.0" font-size="14" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">across: 20 MPa</text>
+<text x="190.0" y="265.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">stretch 0.002</text>
+<text x="560.0" y="265.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">stretch 0.002</text>
+<text x="380.0" y="300.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">140 GPa against 10 GPa: 14 times stiffer along the fibres</text>
+</svg>

@@ -28,7 +28,10 @@ Notes 01–13 are the foundation and build strictly on each other. Notes 14 onwa
 ### The foundation
 
 1. [[continuum-mechanics/01-what-continuum-mechanics-is|What Continuum Mechanics Is]]: treating materials as smooth, when that breaks down, and why solids and fluids are one theory.
-2. [[continuum-mechanics/02-index-notation-and-tensors|Index Notation and Tensors]]: the shorthand the subject is written in, and what a tensor is (a way of describing quantities that change with direction, like stress).
+2. The language, in three parts:
+   - [[continuum-mechanics/02-index-notation-and-tensors-1|Index Notation and Tensors 1]]: the shorthand the subject is written in.
+   - [[continuum-mechanics/02-index-notation-and-tensors-2|Index Notation and Tensors 2]]: the three ways to multiply vectors, and what changes when you turn the axes.
+   - [[continuum-mechanics/02-index-notation-and-tensors-3|Index Notation and Tensors 3]]: what a tensor is, a way of describing quantities that change with direction, like stress.
 3. [[continuum-mechanics/03-index-notation-by-hand|Index Notation by Hand]]: the summation rules, the Kronecker delta and the alternating symbol, with proofs such as BAC–CAB.
 4. [[continuum-mechanics/04-dyads-components-and-decompositions|Dyads, Components and Decompositions]]: dyads, chains of dyads, symmetric, skew, spherical and deviatoric parts, and the vector cross.
 5. [[continuum-mechanics/05-invariants-eigenvalues-and-orthogonal-tensors|Invariants, Eigenvalues and Orthogonal Tensors]]: principal invariants, principal stresses, Cayley–Hamilton and rotations.
@@ -49,12 +52,12 @@ Notes 01–13 are the foundation and build strictly on each other. Notes 14 onwa
 17. [[continuum-mechanics/17-viscous-fluids-and-navier-stokes|Viscous Fluids and Navier–Stokes]]: the equations of fluid flow, the thin layer next to surfaces, and where turbulence comes from.
 18. [[continuum-mechanics/18-failure-and-yield|Failure and Yield]]: predicting when a material gives way, and why most real failures come from repeated loading.
 19. [[continuum-mechanics/19-computational-methods-and-fem|Computational Methods and FEM]]: how simulation software solves these problems, and how a believable result can still be wrong.
-20. [[continuum-mechanics/20-conservation-laws-for-a-control-volume|Conservation Laws for a Control Volume]]: coming soon — mass, momentum and energy balances for a fixed region that material flows through.
-21. [[continuum-mechanics/21-material-and-spatial-time-derivatives|Material and Spatial Time Derivatives]]: coming soon — the material derivative, and time derivatives and gradients in the two descriptions of motion.
-22. [[continuum-mechanics/22-simplifying-by-symmetry|Simplifying by Symmetry]]: coming soon — using symmetry of shape and loading to make a problem smaller.
-23. [[continuum-mechanics/23-thermal-stress-and-strain|Thermal Stress and Strain]]: coming soon — thermo-mechanics: stress and strain caused by temperature changes.
-24. [[continuum-mechanics/24-plasticity-and-rheology|Plasticity and Rheology]]: coming soon — permanent deformation and the flow of solids.
-25. [[continuum-mechanics/25-simple-anisotropic-materials|Simple Anisotropic Materials]]: coming soon — extending the models to materials whose properties change with direction.
+20. [[continuum-mechanics/20-conservation-laws-for-a-control-volume|Conservation Laws for a Control Volume]]: mass, momentum and energy balances for a fixed region that material flows through.
+21. [[continuum-mechanics/21-material-and-spatial-time-derivatives|Material and Spatial Time Derivatives]]: rates and slopes seen from a fixed place and from a moving particle, and why a steady flow can still speed up.
+22. [[continuum-mechanics/22-simplifying-by-symmetry|Simplifying by Symmetry]]: solving half a problem, or a quarter, and when that misleads you.
+23. [[continuum-mechanics/23-thermal-stress-and-strain|Thermal Stress and Strain]]: stress that comes from heat when a part has no room to grow.
+24. [[continuum-mechanics/24-plasticity-and-rheology|Plasticity and Rheology]]: shapes that change for good, beams that turn into hinges, toothpaste and creep.
+25. [[continuum-mechanics/25-simple-anisotropic-materials|Simple Anisotropic Materials]]: wood, carbon fibre and other materials that are stronger one way than another.
 
 ## Practice
 
@@ -83,6 +86,6 @@ Notes 01–13 are the foundation and build strictly on each other. Notes 14 onwa
 
 ## About this course
 
-- **Size:** 25 lessons. The last six are not written yet.
+- **Size:** 25 lessons. Lesson 02 has three parts.
 - **Where it came from:** reference sources, not engineering practice. In a physical field that matters more than in software: a believable-looking result can still be wrong.
 - **Not covered yet:** tensor calculus in curved coordinates (needed for shells).

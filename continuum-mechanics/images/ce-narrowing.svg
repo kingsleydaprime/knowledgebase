@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 280" width="760" height="280" role="img">
+<title>Water going from a pipe 100 mm wide into one 50 mm wide. It enters at 1.5 m/s and leaves at 6 m/s, because the area is four times smaller. 11.8 kg crosses each end every second. The dashed box is the control volume</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 60.0 70.0 L 330.0 70.0 L 420.0 105.0 L 700.0 105.0 L 700.0 165.0 L 420.0 165.0 L 330.0 200.0 L 60.0 200.0 Z" stroke="#1f2933" stroke-width="2.5" fill="#dbeafe"/>
+<path d="M 130 60 L 630 60 L 630 210 L 130 210 Z" stroke="#dc2626" stroke-width="2" fill="none" stroke-dasharray="7 5"/>
+<line x1="80.0" y1="95.0" x2="112.0" y2="95.0" stroke="#f59e0b" stroke-width="2.6"/>
+<path d="M 112.0 95.0 L 102.8 98.9 L 102.8 91.1 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="80.0" y1="135.0" x2="112.0" y2="135.0" stroke="#f59e0b" stroke-width="2.6"/>
+<path d="M 112.0 135.0 L 102.8 138.9 L 102.8 131.1 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="80.0" y1="175.0" x2="112.0" y2="175.0" stroke="#f59e0b" stroke-width="2.6"/>
+<path d="M 112.0 175.0 L 102.8 178.9 L 102.8 171.1 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="560.0" y1="120.0" x2="670.0" y2="120.0" stroke="#f59e0b" stroke-width="2.6"/>
+<path d="M 670.0 120.0 L 660.8 123.9 L 660.8 116.1 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="560.0" y1="135.0" x2="670.0" y2="135.0" stroke="#f59e0b" stroke-width="2.6"/>
+<path d="M 670.0 135.0 L 660.8 138.9 L 660.8 131.1 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="560.0" y1="150.0" x2="670.0" y2="150.0" stroke="#f59e0b" stroke-width="2.6"/>
+<path d="M 670.0 150.0 L 660.8 153.9 L 660.8 146.1 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<text x="215.0" y="140.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">100 mm, 1.5 m/s</text>
+<text x="490.0" y="140.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">50 mm, 6 m/s</text>
+<text x="380.0" y="48.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">control volume</text>
+<text x="380.0" y="250.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">11.8 kg in and 11.8 kg out, every second</text>
+</svg>

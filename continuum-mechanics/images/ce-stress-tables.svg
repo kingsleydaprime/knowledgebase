@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" role="img">
+<title>One pull of 100 MPa seen from two sets of axes. Along the pull, the table is 100, 0, 0, 0. In axes turned by 45° it is 50, −50, −50, 50. The state of the material is the same; only the table has changed</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="125.0" y="60.0" width="90.0" height="90.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2" fill-opacity="1"/>
+<line x1="218.0" y1="105.0" x2="280.0" y2="105.0" stroke="#dc2626" stroke-width="3.5"/>
+<path d="M 280.0 105.0 L 270.8 108.9 L 270.8 101.1 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<line x1="122.0" y1="105.0" x2="60.0" y2="105.0" stroke="#dc2626" stroke-width="3.5"/>
+<path d="M 60.0 105.0 L 69.2 101.1 L 69.2 108.9 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<line x1="170.0" y1="105.0" x2="250.0" y2="105.0" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M 250.0 105.0 L 240.8 108.9 L 240.8 101.1 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<text x="270.0" y="123.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">x₁</text>
+<line x1="170.0" y1="105.0" x2="170.0" y2="25.0" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M 170.0 25.0 L 173.9 34.2 L 166.1 34.2 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<text x="170.0" y="15.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">x₂</text>
+<text x="142.0" y="225.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<text x="198.0" y="225.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="142.0" y="255.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<text x="198.0" y="255.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="110.0" y1="203.0" x2="110.0" y2="265.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="230.0" y1="203.0" x2="230.0" y2="265.0" stroke="#1f2933" stroke-width="2"/>
+<text x="170.0" y="300.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">axes along the pull</text>
+<rect x="515.0" y="60.0" width="90.0" height="90.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2" fill-opacity="1"/>
+<line x1="608.0" y1="105.0" x2="670.0" y2="105.0" stroke="#dc2626" stroke-width="3.5"/>
+<path d="M 670.0 105.0 L 660.8 108.9 L 660.8 101.1 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<line x1="512.0" y1="105.0" x2="450.0" y2="105.0" stroke="#dc2626" stroke-width="3.5"/>
+<path d="M 450.0 105.0 L 459.2 101.1 L 459.2 108.9 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<line x1="560.0" y1="105.0" x2="616.6" y2="48.4" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M 616.6 48.4 L 612.8 57.7 L 607.3 52.2 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<text x="625.1" y="41.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">x₁′</text>
+<line x1="560.0" y1="105.0" x2="503.4" y2="48.4" stroke="#1f2933" stroke-width="1.8"/>
+<path d="M 503.4 48.4 L 512.7 52.2 L 507.2 57.7 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<text x="494.9" y="41.9" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">x₂′</text>
+<text x="532.0" y="225.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">50</text>
+<text x="588.0" y="225.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">−50</text>
+<text x="532.0" y="255.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">−50</text>
+<text x="588.0" y="255.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">50</text>
+<line x1="500.0" y1="203.0" x2="500.0" y2="265.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="620.0" y1="203.0" x2="620.0" y2="265.0" stroke="#1f2933" stroke-width="2"/>
+<text x="560.0" y="300.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">axes turned by 45°</text>
+<text x="365.0" y="240.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">same stress</text>
+</svg>

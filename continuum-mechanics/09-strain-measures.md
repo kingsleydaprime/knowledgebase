@@ -192,7 +192,7 @@ It's also why a **true stress–true strain** curve keeps rising past the ultima
 ## Reading a strain state
 <!-- bite: 4b2d4a06-0dad-4647-8da2-52c53990bba9 -->
 
-The same tools as any symmetric tensor. → [[continuum-mechanics/02-index-notation-and-tensors|note 02]]
+The same tools as any symmetric tensor. → [[continuum-mechanics/02-index-notation-and-tensors-3|Index Notation and Tensors 3]]
 
 **Principal strains** — eigenvalues of $\boldsymbol{\varepsilon}$. In principal directions there is **no shear**, only stretching. Brittle materials crack perpendicular to the maximum principal strain, so those directions predict crack orientation.
 

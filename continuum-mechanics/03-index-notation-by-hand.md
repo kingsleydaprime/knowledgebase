@@ -9,7 +9,7 @@ id: 11806a5e-992f-4807-9003-006f8e813f5a
 ## Before you start
 <!-- bite: 87453c5c-9de5-4536-b39c-08cc66092d1c -->
 
-You should have read [[continuum-mechanics/02-index-notation-and-tensors|Index Notation and Tensors]], which defines the summation convention, $\delta_{ij}$ and $\epsilon_{ijk}$.
+You should have read [[continuum-mechanics/02-index-notation-and-tensors-1|Index Notation and Tensors 1]], which defines the summation convention, $\delta_{ij}$ and $\epsilon_{ijk}$.
 
 After this lesson you will be able to:
 
@@ -190,7 +190,7 @@ You can manipulate $\delta_{ij}$ and $\epsilon_{ijk}$ and prove identities with 
 ## Related
 <!-- bite: c694c83a-8215-4611-bdcd-16d6f897dbb3 -->
 
-- [[continuum-mechanics/02-index-notation-and-tensors|Index Notation and Tensors]]: the definitions this lesson practises
+- [[continuum-mechanics/02-index-notation-and-tensors-1|Index Notation and Tensors 1]]: the definitions this lesson practises
 - [[continuum-mechanics/ssg-431-question-bank|SSG 431 question bank]]: the past questions
 
 ## About this lesson

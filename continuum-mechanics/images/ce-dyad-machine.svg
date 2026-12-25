@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 260" width="760" height="260" role="img">
+<title>A dyad as a machine. The vector c = (3, 1, 0) goes in. The machine measures it against b and gets the number 5. Out comes 5 times a, which is (10, 5, 0)</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="230.0" y="60.0" width="300.0" height="120.0" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="60.0" y1="120.0" x2="226.0" y2="120.0" stroke="#2563eb" stroke-width="4"/>
+<path d="M 226.0 120.0 L 216.8 123.9 L 216.8 116.1 Z" stroke="#2563eb" stroke-width="1" fill="#2563eb"/>
+<line x1="534.0" y1="120.0" x2="700.0" y2="120.0" stroke="#dc2626" stroke-width="4"/>
+<path d="M 700.0 120.0 L 690.8 123.9 L 690.8 116.1 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<text x="140.0" y="100.0" font-size="15" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">c = (3, 1, 0)</text>
+<text x="618.0" y="100.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">(10, 5, 0)</text>
+<text x="380.0" y="88.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">a ⊗ b</text>
+<text x="380.0" y="118.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1. measure: b · c = 5</text>
+<text x="380.0" y="145.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2. give back 5 × a</text>
+<text x="380.0" y="220.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">whatever goes in, the answer points along a</text>
+</svg>

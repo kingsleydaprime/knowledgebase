@@ -447,7 +447,7 @@ COURSES = [
     ("Lagrange's equations and their applications", ["mechatronics/35-robot-dynamics"]),
   ]),
   dict(level=300, sem=2, code="SSG 321", title="Introduction to Continuum Mechanics", units="2", status="Compulsory", topics=[
-    ("Vectors and tensors", ["continuum-mechanics/02-index-notation-and-tensors"]),
+    ("Vectors and tensors", ["continuum-mechanics/02-index-notation-and-tensors-1", "continuum-mechanics/02-index-notation-and-tensors-2", "continuum-mechanics/02-index-notation-and-tensors-3"]),
     ("Kinematics: describing motion and deformation", ["continuum-mechanics/08-kinematics-of-deformation"]),
     ("Internal forces, surface tractions and body forces", ["continuum-mechanics/11-stress"]),
     ("Cauchy stress", ["continuum-mechanics/11-stress"]),
@@ -736,7 +736,7 @@ COURSES = [
     ("Continuous system simulation languages", ["systems-simulation/48-continuous-system-simulation-languages"]),
   ]),
   dict(level=400, sem=1, code="SSG 431", title="Continuum Mechanics II", units="2", status=f"Elective ({AEMC})", topics=[
-    ("Index notation and the summation convention", ["continuum-mechanics/02-index-notation-and-tensors", "continuum-mechanics/03-index-notation-by-hand"]),
+    ("Index notation and the summation convention", ["continuum-mechanics/02-index-notation-and-tensors-1", "continuum-mechanics/03-index-notation-by-hand"]),
     ("Tensors, dyads and their decompositions", ["continuum-mechanics/04-dyads-components-and-decompositions"]),
     ("Invariants, eigenvalues and principal stresses", ["continuum-mechanics/05-invariants-eigenvalues-and-orthogonal-tensors"]),
     ("Orthogonal tensors and the Cayley–Hamilton theorem", ["continuum-mechanics/05-invariants-eigenvalues-and-orthogonal-tensors"]),
@@ -1148,7 +1148,7 @@ COURSES = [
     ("Computerised layout approaches", ["facility-planning/05-computerised-layout-approaches"]),
   ]),
   dict(level=500, sem=2, code="SSG 526", title="Mechanics of the Continua", units="2", status=f"Elective ({AEMC})", topics=[
-    ("Tensors in different coordinate systems", ["continuum-mechanics/02-index-notation-and-tensors"]),
+    ("Tensors in different coordinate systems", ["continuum-mechanics/02-index-notation-and-tensors-1", "continuum-mechanics/02-index-notation-and-tensors-2", "continuum-mechanics/02-index-notation-and-tensors-3"]),
     ("Eulerian and Lagrangian descriptions", ["continuum-mechanics/08-kinematics-of-deformation"]),
     ("Analysis of deformation", ["continuum-mechanics/08-kinematics-of-deformation"]),
     ("Analysis of stress", ["continuum-mechanics/11-stress"]),

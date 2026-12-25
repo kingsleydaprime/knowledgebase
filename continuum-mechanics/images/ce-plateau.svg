@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 350" width="760" height="350" role="img">
+<title>Density measured in boxes of growing size, from a computer experiment with 200 000 scattered points. In tiny boxes the answer jumps about wildly. In larger boxes it settles on one steady value: that is the plateau</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="80.0" y1="290.0" x2="500.0" y2="290.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="294.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="80.0" y1="238.0" x2="500.0" y2="238.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="242.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="80.0" y1="186.0" x2="500.0" y2="186.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="190.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="80.0" y1="134.0" x2="500.0" y2="134.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="138.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1.5</text>
+<line x1="80.0" y1="82.0" x2="500.0" y2="82.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="86.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="80.0" y1="30.0" x2="500.0" y2="30.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="34.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2.5</text>
+<line x1="80.0" y1="290.0" x2="500.0" y2="290.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="80.0" y1="30.0" x2="80.0" y2="290.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="290.0" y="326.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">size of the box, small to large</text>
+<text x="34.0" y="160.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 34.0 160.0)">measured density ÷ true density</text>
+<path d="M 80.0 30.0 L 84.7 30.0 L 89.3 33.4 L 94.0 63.0 L 98.7 89.2 L 103.3 112.4 L 108.0 133.0 L 112.7 151.1 L 117.3 167.2 L 122.0 181.4 L 126.7 193.9 L 131.3 205.0 L 136.0 214.8 L 140.7 223.5 L 145.3 231.2 L 150.0 186.0 L 154.7 198.0 L 159.3 208.6 L 164.0 218.0 L 168.7 194.5 L 173.3 121.2 L 178.0 115.8 L 182.7 113.9 L 187.3 134.3 L 192.0 152.2 L 196.7 168.2 L 201.3 141.8 L 206.0 135.1 L 210.7 153.0 L 215.3 140.9 L 220.0 141.7 L 224.7 151.5 L 229.3 161.1 L 234.0 176.0 L 238.7 184.1 L 243.3 178.5 L 248.0 183.5 L 252.7 178.4 L 257.3 185.1 L 262.0 189.0 L 266.7 186.2 L 271.3 181.1 L 276.0 189.9 L 280.7 183.1 L 285.3 182.2 L 290.0 175.1 L 294.7 176.8 L 299.3 179.7 L 304.0 182.5 L 308.7 186.1 L 313.3 189.6 L 318.0 190.0 L 322.7 187.2 L 327.3 183.9 L 332.0 181.4 L 336.7 180.2 L 341.3 178.4 L 346.0 180.8 L 350.7 182.8 L 355.3 180.7 L 360.0 181.9 L 364.7 183.3 L 369.3 183.0 L 374.0 183.6 L 378.7 183.1 L 383.3 181.6 L 388.0 181.5 L 392.7 182.0 L 397.3 182.0 L 402.0 182.0 L 406.7 184.2 L 411.3 183.8 L 416.0 183.7 L 420.7 184.2 L 425.3 183.8 L 430.0 183.1 L 434.7 183.6 L 439.3 184.7 L 444.0 185.2 L 448.7 184.8 L 453.3 184.5 L 458.0 184.5 L 462.7 184.4 L 467.3 185.1 L 472.0 185.2 L 476.7 185.1 L 481.3 185.0 L 486.0 185.7 L 490.7 185.4 L 495.3 185.1 L 500.0 185.1" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+<path d="M 80.0 186.0 L 500.0 186.0" stroke="#6b7280" stroke-width="1.5" fill="none" stroke-dasharray="6 4"/>
+<text x="150.0" y="50.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">a few molecules</text>
+<text x="400.0" y="160.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">the plateau</text>
+<text x="525.0" y="90.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">air, box 10 nm wide:</text>
+<text x="525.0" y="114.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">about 25 molecules, ± 20 %</text>
+<text x="525.0" y="138.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">air, box 1 µm wide:</text>
+<text x="525.0" y="162.0" font-size="13" fill="#059669" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">25 million molecules, ± 0.02 %</text>
+</svg>

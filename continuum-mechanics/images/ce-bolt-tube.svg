@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" width="760" height="310" role="img">
+<title>A steel bolt through an aluminium tube, warmed by 50 °C. The aluminium wants to grow more, so it pulls the bolt longer and is squeezed back itself. The bolt is pulled with 55 MPa and the tube squeezed with 19 MPa</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="130.0" y="70.0" width="330.0" height="28.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="130.0" y="152.0" width="330.0" height="28.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="96.0" y="112.0" width="398.0" height="26.0" fill="#dbeafe" stroke="#2563eb" stroke-width="2" fill-opacity="1"/>
+<rect x="100.0" y="55.0" width="30.0" height="140.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="460.0" y="55.0" width="30.0" height="140.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="280.0" y1="125.0" x2="200.0" y2="125.0" stroke="#dc2626" stroke-width="3"/>
+<path d="M 200.0 125.0 L 209.2 121.1 L 209.2 128.9 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<line x1="310.0" y1="125.0" x2="390.0" y2="125.0" stroke="#dc2626" stroke-width="3"/>
+<path d="M 390.0 125.0 L 380.8 128.9 L 380.8 121.1 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<line x1="140.0" y1="84.0" x2="210.0" y2="84.0" stroke="#f59e0b" stroke-width="3"/>
+<path d="M 210.0 84.0 L 200.8 87.9 L 200.8 80.1 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="450.0" y1="84.0" x2="380.0" y2="84.0" stroke="#f59e0b" stroke-width="3"/>
+<path d="M 380.0 84.0 L 389.2 80.1 L 389.2 87.9 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="140.0" y1="166.0" x2="210.0" y2="166.0" stroke="#f59e0b" stroke-width="3"/>
+<path d="M 210.0 166.0 L 200.8 169.9 L 200.8 162.1 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="450.0" y1="166.0" x2="380.0" y2="166.0" stroke="#f59e0b" stroke-width="3"/>
+<path d="M 380.0 166.0 L 389.2 162.1 L 389.2 169.9 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<text x="295.0" y="89.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">aluminium</text>
+<text x="295.0" y="171.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">aluminium</text>
+<text x="295.0" y="220.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">steel bolt inside</text>
+<text x="520.0" y="90.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">force in each: 7700 N</text>
+<text x="520.0" y="114.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">bolt: +55 MPa</text>
+<text x="520.0" y="138.0" font-size="13" fill="#f59e0b" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">tube: −19.25 MPa</text>
+<text x="520.0" y="162.0" font-size="13" fill="#6b7280" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">both end up the same length</text>
+</svg>

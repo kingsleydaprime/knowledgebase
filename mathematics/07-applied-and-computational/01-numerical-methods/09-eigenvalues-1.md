@@ -28,7 +28,7 @@ Because the eigenvalues say how a system behaves when it is left to run:
 | Where | What the eigenvalues are |
 |---|---|
 | [[control-theory/56-state-space-1\|Control theory]] | the poles of $A$: they decide stability |
-| [[continuum-mechanics/02-index-notation-and-tensors\|Continuum mechanics]] | principal stresses and strains |
+| [[continuum-mechanics/02-index-notation-and-tensors-3\|Continuum mechanics]] | principal stresses and strains |
 | Structural analysis | natural frequencies of vibration |
 | [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index\|PCA]] | the variances along the covariance matrix's eigenvectors |
 | [[mathematics/02-discrete-math/07-graph-theory\|Graphs]] | PageRank is the top eigenvector of the link matrix |

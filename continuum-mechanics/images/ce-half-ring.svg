@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" width="760" height="310" role="img">
+<title>Half of a pipe, cut along its middle. The pressure pushes up on a width of 2r, and the two cut walls pull down, each t thick. Balance gives a stress of 75 MPa</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 110 210 A 130 130 0 0 1 370 210" stroke="#1f2933" stroke-width="12" fill="none"/>
+<line x1="150.0" y1="205.0" x2="150.0" y2="150.0" stroke="#2563eb" stroke-width="2.4"/>
+<path d="M 150.0 150.0 L 153.9 159.2 L 146.1 159.2 Z" stroke="#2563eb" stroke-width="1" fill="#2563eb"/>
+<line x1="195.0" y1="205.0" x2="195.0" y2="150.0" stroke="#2563eb" stroke-width="2.4"/>
+<path d="M 195.0 150.0 L 198.9 159.2 L 191.1 159.2 Z" stroke="#2563eb" stroke-width="1" fill="#2563eb"/>
+<line x1="240.0" y1="205.0" x2="240.0" y2="150.0" stroke="#2563eb" stroke-width="2.4"/>
+<path d="M 240.0 150.0 L 243.9 159.2 L 236.1 159.2 Z" stroke="#2563eb" stroke-width="1" fill="#2563eb"/>
+<line x1="285.0" y1="205.0" x2="285.0" y2="150.0" stroke="#2563eb" stroke-width="2.4"/>
+<path d="M 285.0 150.0 L 288.9 159.2 L 281.1 159.2 Z" stroke="#2563eb" stroke-width="1" fill="#2563eb"/>
+<line x1="330.0" y1="205.0" x2="330.0" y2="150.0" stroke="#2563eb" stroke-width="2.4"/>
+<path d="M 330.0 150.0 L 333.9 159.2 L 326.1 159.2 Z" stroke="#2563eb" stroke-width="1" fill="#2563eb"/>
+<line x1="110.0" y1="214.0" x2="110.0" y2="272.0" stroke="#dc2626" stroke-width="3.5"/>
+<path d="M 110.0 272.0 L 106.1 262.8 L 113.9 262.8 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<line x1="370.0" y1="214.0" x2="370.0" y2="272.0" stroke="#dc2626" stroke-width="3.5"/>
+<path d="M 370.0 272.0 L 366.1 262.8 L 373.9 262.8 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<text x="240.0" y="230.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">pressure 1.5 MPa</text>
+<text x="240.0" y="268.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the two walls pull equally</text>
+<text x="460.0" y="90.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">push: p × 2r</text>
+<text x="460.0" y="114.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">pull: σ × 2t</text>
+<text x="460.0" y="138.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">σ = pr/t</text>
+<text x="460.0" y="162.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">  = 1.5 × 300 / 6</text>
+<text x="460.0" y="186.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">  = 75 MPa</text>
+</svg>

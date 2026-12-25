@@ -1053,6 +1053,7 @@
   "RHEL": "Red Hat Enterprise Linux, a Linux distribution",
   "RHS": "right-hand side: the number after the equals or inequality sign",
   "RIP": "the 64-bit x86 instruction pointer, the register holding the address of the next instruction to run",
+  "REV": "representative elementary volume, a volume big enough to average over many molecules and small enough to count as a point",
   "RK4": "Runge–Kutta 4, a fourth-order ODE integrator: accurate per step, drifts in energy over long runs",
   "RLP": "Recursive Length Prefix, Ethereum's encoding for nested lists such as a transaction or a CREATE address derivation",
   "RL": "reinforcement learning; also resistor-inductor, as in an RL circuit",

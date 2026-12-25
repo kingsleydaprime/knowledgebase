@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" width="760" height="310" role="img">
+<title>Steady flow in a narrowing pipe, with speed 2 + 3x. At any fixed place the speed never changes, yet each bit of water speeds up as it moves along. At x = 1 it goes at 5 m/s and gains 15 m/s every second</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 70.0 55.0 L 76.5 58.3 L 83.0 61.3 L 89.5 64.1 L 96.0 66.7 L 102.5 69.2 L 109.0 71.5 L 115.5 73.7 L 122.0 75.8 L 128.5 77.7 L 135.0 79.5 L 141.5 81.3 L 148.0 82.9 L 154.5 84.5 L 161.0 86.0 L 167.5 87.4 L 174.0 88.8 L 180.5 90.0 L 187.0 91.3 L 193.5 92.4 L 200.0 93.6 L 206.5 94.7 L 213.0 95.7 L 219.5 96.7 L 226.0 97.6 L 232.5 98.5 L 239.0 99.4 L 245.5 100.3 L 252.0 101.1 L 258.5 101.9 L 265.0 102.6 L 271.5 103.4 L 278.0 104.1 L 284.5 104.8 L 291.0 105.4 L 297.5 106.1 L 304.0 106.7 L 310.5 107.3 L 317.0 107.9 L 323.5 108.5 L 330.0 109.0 L 336.5 109.5 L 343.0 110.0 L 349.5 110.6 L 356.0 111.0 L 362.5 111.5 L 369.0 112.0 L 375.5 112.4 L 382.0 112.9 L 388.5 113.3 L 395.0 113.7 L 401.5 114.1 L 408.0 114.5 L 414.5 114.9 L 421.0 115.2 L 427.5 115.6 L 434.0 116.0 L 440.5 116.3 L 447.0 116.7 L 453.5 117.0 L 460.0 117.3 L 460.0 172.7 L 453.5 173.0 L 447.0 173.3 L 440.5 173.7 L 434.0 174.0 L 427.5 174.4 L 421.0 174.8 L 414.5 175.1 L 408.0 175.5 L 401.5 175.9 L 395.0 176.3 L 388.5 176.7 L 382.0 177.1 L 375.5 177.6 L 369.0 178.0 L 362.5 178.5 L 356.0 179.0 L 349.5 179.4 L 343.0 180.0 L 336.5 180.5 L 330.0 181.0 L 323.5 181.5 L 317.0 182.1 L 310.5 182.7 L 304.0 183.3 L 297.5 183.9 L 291.0 184.6 L 284.5 185.2 L 278.0 185.9 L 271.5 186.6 L 265.0 187.4 L 258.5 188.1 L 252.0 188.9 L 245.5 189.7 L 239.0 190.6 L 232.5 191.5 L 226.0 192.4 L 219.5 193.3 L 213.0 194.3 L 206.5 195.3 L 200.0 196.4 L 193.5 197.6 L 187.0 198.7 L 180.5 200.0 L 174.0 201.2 L 167.5 202.6 L 161.0 204.0 L 154.5 205.5 L 148.0 207.1 L 141.5 208.7 L 135.0 210.5 L 128.5 212.3 L 122.0 214.2 L 115.5 216.3 L 109.0 218.5 L 102.5 220.8 L 96.0 223.3 L 89.5 225.9 L 83.0 228.7 L 76.5 231.7 L 70.0 235.0 Z" stroke="#1f2933" stroke-width="2.5" fill="#dbeafe"/>
+<line x1="83.0" y1="145.0" x2="106.7" y2="145.0" stroke="#f59e0b" stroke-width="3"/>
+<path d="M 106.7 145.0 L 97.4 148.9 L 97.4 141.1 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="174.0" y1="145.0" x2="209.2" y2="145.0" stroke="#f59e0b" stroke-width="3"/>
+<path d="M 209.2 145.0 L 200.0 148.9 L 200.0 141.1 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="265.0" y1="145.0" x2="311.8" y2="145.0" stroke="#f59e0b" stroke-width="3"/>
+<path d="M 311.8 145.0 L 302.5 148.9 L 302.5 141.1 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="356.0" y1="145.0" x2="414.3" y2="145.0" stroke="#f59e0b" stroke-width="3"/>
+<path d="M 414.3 145.0 L 405.1 148.9 L 405.1 141.1 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="330.0" y1="90.0" x2="330.0" y2="210.0" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4 3"/>
+<text x="330.0" y="232.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">x = 1: 5 m/s</text>
+<text x="500.0" y="80.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">fixed place: ∂v/∂t = 0</text>
+<text x="500.0" y="104.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">moving along: v ∂v/∂x</text>
+<text x="500.0" y="128.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">  = 5 × 3 = 15 m/s²</text>
+<text x="265.0" y="280.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">steady does not mean no acceleration</text>
+</svg>

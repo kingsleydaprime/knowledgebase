@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 320" width="760" height="320" role="img">
+<title>Toothpaste in a tube 10 mm wide pushed with 16 000 Pa. The shear stress is 0 in the middle and 400 Pa at the wall. Where it is under 200 Pa, within 2.5 mm of the middle, the paste moves as one solid plug. Only the outside layer flows</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="60.0" y="50.0" width="330.0" height="14.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="60.0" y="224.0" width="330.0" height="14.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="60.0" y="104.0" width="330.0" height="80.0" fill="#fde68a" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="90.0" y1="74.0" x2="155.6" y2="74.0" stroke="#f59e0b" stroke-width="2"/>
+<path d="M 155.6 74.0 L 149.2 76.7 L 149.2 71.3 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="90.0" y1="84.0" x2="202.5" y2="84.0" stroke="#f59e0b" stroke-width="2"/>
+<path d="M 202.5 84.0 L 196.1 86.7 L 196.1 81.3 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="90.0" y1="94.0" x2="230.6" y2="94.0" stroke="#f59e0b" stroke-width="2"/>
+<path d="M 230.6 94.0 L 224.2 96.7 L 224.2 91.3 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="90.0" y1="104.0" x2="240.0" y2="104.0" stroke="#dc2626" stroke-width="2"/>
+<path d="M 240.0 104.0 L 233.6 106.7 L 233.6 101.3 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<line x1="90.0" y1="114.0" x2="240.0" y2="114.0" stroke="#dc2626" stroke-width="2"/>
+<path d="M 240.0 114.0 L 233.6 116.7 L 233.6 111.3 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<line x1="90.0" y1="124.0" x2="240.0" y2="124.0" stroke="#dc2626" stroke-width="2"/>
+<path d="M 240.0 124.0 L 233.6 126.7 L 233.6 121.3 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<line x1="90.0" y1="134.0" x2="240.0" y2="134.0" stroke="#dc2626" stroke-width="2"/>
+<path d="M 240.0 134.0 L 233.6 136.7 L 233.6 131.3 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<line x1="90.0" y1="144.0" x2="240.0" y2="144.0" stroke="#dc2626" stroke-width="2"/>
+<path d="M 240.0 144.0 L 233.6 146.7 L 233.6 141.3 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<line x1="90.0" y1="154.0" x2="240.0" y2="154.0" stroke="#dc2626" stroke-width="2"/>
+<path d="M 240.0 154.0 L 233.6 156.7 L 233.6 151.3 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<line x1="90.0" y1="164.0" x2="240.0" y2="164.0" stroke="#dc2626" stroke-width="2"/>
+<path d="M 240.0 164.0 L 233.6 166.7 L 233.6 161.3 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<line x1="90.0" y1="174.0" x2="240.0" y2="174.0" stroke="#dc2626" stroke-width="2"/>
+<path d="M 240.0 174.0 L 233.6 176.7 L 233.6 171.3 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<line x1="90.0" y1="184.0" x2="240.0" y2="184.0" stroke="#dc2626" stroke-width="2"/>
+<path d="M 240.0 184.0 L 233.6 186.7 L 233.6 181.3 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<line x1="90.0" y1="194.0" x2="230.6" y2="194.0" stroke="#f59e0b" stroke-width="2"/>
+<path d="M 230.6 194.0 L 224.2 196.7 L 224.2 191.3 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="90.0" y1="204.0" x2="202.5" y2="204.0" stroke="#f59e0b" stroke-width="2"/>
+<path d="M 202.5 204.0 L 196.1 206.7 L 196.1 201.3 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="90.0" y1="214.0" x2="155.6" y2="214.0" stroke="#f59e0b" stroke-width="2"/>
+<path d="M 155.6 214.0 L 149.2 216.7 L 149.2 211.3 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<text x="320.0" y="149.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">solid plug</text>
+<text x="320.0" y="86.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">flows here</text>
+<text x="320.0" y="211.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">flows here</text>
+<line x1="480.0" y1="64.0" x2="480.0" y2="224.0" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M 640.0 64.0 L 480.0 144.0 L 640.0 224.0" stroke="#2563eb" stroke-width="2.5" fill="none"/>
+<line x1="560.0" y1="64.0" x2="560.0" y2="224.0" stroke="#dc2626" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="560.0" y="246.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">200 Pa: it yields</text>
+<text x="640.0" y="52.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">400 Pa</text>
+<text x="570.0" y="280.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">shear stress across the tube</text>
+<text x="225.0" y="280.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">speed across the tube</text>
+</svg>

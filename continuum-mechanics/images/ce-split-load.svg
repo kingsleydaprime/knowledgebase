@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 390" width="760" height="390" role="img">
+<title>A lopsided load of 12 kN at a quarter of the span, split into two easy cases. Two loads of 6 kN pushing down give supports 6 and 6. One load down and one up give 3 and −3. Added together they give 9 and 3</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="200.0" y="70.0" width="400.0" height="10.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<line x1="300.0" y1="21.2" x2="300.0" y2="68.0" stroke="#dc2626" stroke-width="3"/>
+<path d="M 300.0 68.0 L 296.1 58.8 L 303.9 58.8 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<text x="310.0" y="29.2" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">12 kN</text>
+<path d="M 200.0 81.0 L 191.0 97.0 L 209.0 97.0 Z" stroke="#1f2933" stroke-width="1.5" fill="#6b7280"/>
+<text x="200.0" y="114.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">9</text>
+<path d="M 600.0 81.0 L 591.0 97.0 L 609.0 97.0 Z" stroke="#1f2933" stroke-width="1.5" fill="#6b7280"/>
+<text x="600.0" y="114.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">3</text>
+<text x="90.0" y="78.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">the real load</text>
+<rect x="200.0" y="190.0" width="400.0" height="10.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<line x1="300.0" y1="155.6" x2="300.0" y2="188.0" stroke="#dc2626" stroke-width="3"/>
+<path d="M 300.0 188.0 L 296.1 178.8 L 303.9 178.8 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<text x="310.0" y="163.6" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">6 kN</text>
+<line x1="500.0" y1="155.6" x2="500.0" y2="188.0" stroke="#dc2626" stroke-width="3"/>
+<path d="M 500.0 188.0 L 496.1 178.8 L 503.9 178.8 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<text x="510.0" y="163.6" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">6 kN</text>
+<path d="M 200.0 201.0 L 191.0 217.0 L 209.0 217.0 Z" stroke="#1f2933" stroke-width="1.5" fill="#6b7280"/>
+<text x="200.0" y="234.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">6</text>
+<path d="M 600.0 201.0 L 591.0 217.0 L 609.0 217.0 Z" stroke="#1f2933" stroke-width="1.5" fill="#6b7280"/>
+<text x="600.0" y="234.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">6</text>
+<text x="90.0" y="198.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">even part</text>
+<rect x="200.0" y="310.0" width="400.0" height="10.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1.5" fill-opacity="1"/>
+<line x1="300.0" y1="275.6" x2="300.0" y2="308.0" stroke="#dc2626" stroke-width="3"/>
+<path d="M 300.0 308.0 L 296.1 298.8 L 303.9 298.8 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<text x="310.0" y="283.6" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">6 kN</text>
+<line x1="500.0" y1="356.4" x2="500.0" y2="323.0" stroke="#dc2626" stroke-width="3"/>
+<path d="M 500.0 323.0 L 503.9 332.2 L 496.1 332.2 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<text x="510.0" y="354.4" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">6 kN</text>
+<path d="M 200.0 321.0 L 191.0 337.0 L 209.0 337.0 Z" stroke="#1f2933" stroke-width="1.5" fill="#6b7280"/>
+<text x="200.0" y="354.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">3</text>
+<path d="M 600.0 321.0 L 591.0 337.0 L 609.0 337.0 Z" stroke="#1f2933" stroke-width="1.5" fill="#6b7280"/>
+<text x="600.0" y="354.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">−3</text>
+<text x="90.0" y="318.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">odd part</text>
+<text x="90.0" y="135.0" font-size="24" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">=</text>
+<text x="90.0" y="255.0" font-size="24" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">+</text>
+</svg>

@@ -204,7 +204,7 @@ You can work with dyads, components and the standard splits. **Next:** [[continu
 ## Related
 <!-- bite: 696c77d5-460f-4ca3-95c7-1e9c260cc517 -->
 
-- [[continuum-mechanics/02-index-notation-and-tensors|Index Notation and Tensors]]: dyads and the splits in brief
+- [[continuum-mechanics/02-index-notation-and-tensors-2|Index Notation and Tensors 2]]: dyads and the splits in brief
 - [[continuum-mechanics/ssg-431-question-bank|SSG 431 question bank]]: questions 1(b), 2(c) and 5(a)
 
 ## About this lesson

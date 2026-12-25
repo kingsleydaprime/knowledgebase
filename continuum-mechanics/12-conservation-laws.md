@@ -48,7 +48,7 @@ And every one is derived the same way:
 3. Collect everything under one integral
 4. Argue that since the volume is *arbitrary*, the integrand must vanish pointwise
 
-Step 4 is the move that converts a global statement into a PDE. **Learn the pattern once and all four derivations are the same exercise.** → [[continuum-mechanics/02-index-notation-and-tensors|Index Notation]]
+Step 4 is the move that converts a global statement into a PDE. **Learn the pattern once and all four derivations are the same exercise.** → [[continuum-mechanics/02-index-notation-and-tensors-3|Index Notation and Tensors 3]]
 
 ## The pattern: two tools it needs
 <!-- bite: a6fae32b-0da8-4f21-bed7-28e3751583ce -->

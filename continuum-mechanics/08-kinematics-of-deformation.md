@@ -9,7 +9,7 @@ id: 4761e608-6ee5-40b1-b5cd-c88350658aaa
 ## Before you start
 <!-- bite: 2ced0a95-78a7-43eb-95b0-c2d6dbb7ee93 -->
 
-You should have worked through [[continuum-mechanics/07-field-identities-in-index-notation|07 — Field Identities in Index Notation]] and [[continuum-mechanics/02-index-notation-and-tensors|02 — Index Notation and Tensors]]. You need ordinary partial derivatives; nothing here asks what caused the motion.
+You should have worked through [[continuum-mechanics/07-field-identities-in-index-notation|07 — Field Identities in Index Notation]] and [[continuum-mechanics/02-index-notation-and-tensors-3|02 — Index Notation and Tensors 3]]. You need ordinary partial derivatives; nothing here asks what caused the motion.
 
 After this lesson you will be able to:
 
@@ -195,7 +195,7 @@ The rate-based counterpart, and the one fluids need:
 
 $$L_{ij} = \frac{\partial v_i}{\partial x_j} = \dot{\mathbf{F}}\mathbf{F}^{-1}$$
 
-Split it, using the symmetric/antisymmetric decomposition from [[continuum-mechanics/02-index-notation-and-tensors|note 02]]:
+Split it, using the symmetric/antisymmetric decomposition from [[continuum-mechanics/02-index-notation-and-tensors-3|Index Notation and Tensors 3]]:
 
 $$\mathbf{L} = \underbrace{\mathbf{D}}_{\text{rate of deformation}} + \underbrace{\mathbf{W}}_{\text{spin}}$$
 

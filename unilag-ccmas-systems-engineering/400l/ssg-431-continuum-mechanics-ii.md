@@ -48,7 +48,26 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/09-strain-measures#Measuring it|Measuring it]]
    - [[continuum-mechanics/09-strain-measures#Stress is worked out from strain|Stress is worked out from strain]]
 3. **[[continuum-mechanics/21-material-and-spatial-time-derivatives|Material and spatial time derivatives and gradients]]**
+   - [[continuum-mechanics/21-material-and-spatial-time-derivatives#What the two time derivatives are|What the two time derivatives are]]
+   - [[continuum-mechanics/21-material-and-spatial-time-derivatives#The two descriptions|The two descriptions]]
+   - [[continuum-mechanics/21-material-and-spatial-time-derivatives#The material derivative of a spatial field|The material derivative of a spatial field]]
+   - [[continuum-mechanics/21-material-and-spatial-time-derivatives#Worked example 1: the thermometer in the car|Worked examples]] (3)
+   - [[continuum-mechanics/21-material-and-spatial-time-derivatives#Two gradients|Two gradients]]
+   - [[continuum-mechanics/21-material-and-spatial-time-derivatives#Worked example 4: one slope, two rulers|Worked example 4: one slope, two rulers]]
+   - [[continuum-mechanics/21-material-and-spatial-time-derivatives#How fast F and J change|How fast F and J change]]
+   - [[continuum-mechanics/21-material-and-spatial-time-derivatives#The derivatives on one page|The derivatives on one page]]
 4. **[[continuum-mechanics/20-conservation-laws-for-a-control-volume|The Leibniz-Reynolds transport theorem]]**
+   - [[continuum-mechanics/20-conservation-laws-for-a-control-volume#What a control volume is|What a control volume is]]
+   - [[continuum-mechanics/20-conservation-laws-for-a-control-volume#Derivatives of integrals with moving ends|Derivatives of integrals with moving ends]]
+   - [[continuum-mechanics/20-conservation-laws-for-a-control-volume#Worked example 1: a moving end|Worked example 1: a moving end]]
+   - [[continuum-mechanics/20-conservation-laws-for-a-control-volume#The Reynolds transport theorem|The Reynolds transport theorem]]
+   - [[continuum-mechanics/20-conservation-laws-for-a-control-volume#Mass: what comes in must go out or stay|Mass: what comes in must go out or stay]]
+   - [[continuum-mechanics/20-conservation-laws-for-a-control-volume#Worked example 2: a pipe that narrows|Worked examples]] (2)
+   - [[continuum-mechanics/20-conservation-laws-for-a-control-volume#Momentum: force is the change in momentum flow|Momentum: force is the change in momentum flow]]
+   - [[continuum-mechanics/20-conservation-laws-for-a-control-volume#Worked example 4: a jet on a plate and in a cup|Worked example 4: a jet on a plate and in a cup]]
+   - [[continuum-mechanics/20-conservation-laws-for-a-control-volume#Energy: the steady flow energy equation|Energy: the steady flow energy equation]]
+   - [[continuum-mechanics/20-conservation-laws-for-a-control-volume#Worked example 5: a steam turbine|Worked example 5: a steam turbine]]
+   - [[continuum-mechanics/20-conservation-laws-for-a-control-volume#Control volumes on one page|Control volumes on one page]]
 5. **[[continuum-mechanics/11-stress|Stress: Cauchy's lemma and Cauchy's stress law]]**
    - [[continuum-mechanics/11-stress#What stress is|What stress is]]
    - [[continuum-mechanics/11-stress#Traction|Traction]]

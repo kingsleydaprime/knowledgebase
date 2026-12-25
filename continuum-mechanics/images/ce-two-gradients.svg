@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img">
+<title>A sheet before and after it is stretched to twice its length, with a pattern of stripes on it. Before, the stripes are close together: the pattern climbs by 6 per unit. After, they are twice as far apart: 3 per unit</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="60.0" y="80.0" width="144.0" height="110.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="84.0" y1="80.0" x2="84.0" y2="190.0" stroke="#dc2626" stroke-width="2"/>
+<line x1="108.0" y1="80.0" x2="108.0" y2="190.0" stroke="#dc2626" stroke-width="2"/>
+<line x1="132.0" y1="80.0" x2="132.0" y2="190.0" stroke="#dc2626" stroke-width="2"/>
+<line x1="156.0" y1="80.0" x2="156.0" y2="190.0" stroke="#dc2626" stroke-width="2"/>
+<line x1="180.0" y1="80.0" x2="180.0" y2="190.0" stroke="#dc2626" stroke-width="2"/>
+<text x="132.0" y="60.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">before: measured in X</text>
+<text x="132.0" y="220.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">climbs 6 per unit</text>
+<rect x="330.0" y="80.0" width="288.0" height="110.0" fill="#dbeafe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="378.0" y1="80.0" x2="378.0" y2="190.0" stroke="#dc2626" stroke-width="2"/>
+<line x1="426.0" y1="80.0" x2="426.0" y2="190.0" stroke="#dc2626" stroke-width="2"/>
+<line x1="474.0" y1="80.0" x2="474.0" y2="190.0" stroke="#dc2626" stroke-width="2"/>
+<line x1="522.0" y1="80.0" x2="522.0" y2="190.0" stroke="#dc2626" stroke-width="2"/>
+<line x1="570.0" y1="80.0" x2="570.0" y2="190.0" stroke="#dc2626" stroke-width="2"/>
+<text x="474.0" y="60.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">after: measured in x</text>
+<text x="474.0" y="220.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">climbs 3 per unit</text>
+<line x1="225.0" y1="135.0" x2="310.0" y2="135.0" stroke="#1f2933" stroke-width="2.5"/>
+<path d="M 310.0 135.0 L 300.8 138.9 L 300.8 131.1 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<text x="268.0" y="122.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">× 2</text>
+<text x="380.0" y="270.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">same pattern, same material: the ruler changed</text>
+</svg>

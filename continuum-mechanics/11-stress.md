@@ -100,7 +100,7 @@ So symmetry is forced, and it reduces nine components to **six independent** one
 ## Principal stresses
 <!-- bite: 7665d236-5486-4333-805c-5da42af8be27 -->
 
-Because $\boldsymbol\sigma$ is symmetric, it has three real eigenvalues and orthogonal eigenvectors. → [[continuum-mechanics/02-index-notation-and-tensors|note 02]]
+Because $\boldsymbol\sigma$ is symmetric, it has three real eigenvalues and orthogonal eigenvectors. → [[continuum-mechanics/02-index-notation-and-tensors-3|Index Notation and Tensors 3]]
 
 $$\sigma_{ij}n_j = \sigma\,n_i$$
 

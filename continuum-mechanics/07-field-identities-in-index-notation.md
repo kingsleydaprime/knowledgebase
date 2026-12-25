@@ -190,7 +190,7 @@ You can write and prove field identities in index notation. **Next:** [[continuu
 ## Related
 <!-- bite: ff9298a1-c6bd-4489-ab20-1d08e3af37d1 -->
 
-- [[continuum-mechanics/02-index-notation-and-tensors|Index Notation and Tensors]]: the comma convention and the divergence theorem
+- [[continuum-mechanics/02-index-notation-and-tensors-3|Index Notation and Tensors 3]]: the comma convention and the divergence theorem
 - [[continuum-mechanics/ssg-431-question-bank|SSG 431 question bank]]: question 2
 
 ## About this lesson

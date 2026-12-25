@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 310" width="760" height="310" role="img">
+<title>A water jet at 20 m/s on two shapes. On a flat plate it spreads sideways and pushes with 400 N. In a cup it is turned right back and pushes with 800 N</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="40.0" y="135.0" width="200.0" height="24.0" fill="#93c5fd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<rect x="240.0" y="50.0" width="14.0" height="195.0" fill="#6b7280" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="90.0" y1="147.0" x2="200.0" y2="147.0" stroke="#1f2933" stroke-width="2.5"/>
+<path d="M 200.0 147.0 L 190.8 150.9 L 190.8 143.1 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<path d="M 215.0 135.0 L 228.0 117.0 L 229.0 67.0" stroke="#2563eb" stroke-width="5" fill="none"/>
+<path d="M 215.0 159.0 L 228.0 177.0 L 229.0 227.0" stroke="#2563eb" stroke-width="5" fill="none"/>
+<line x1="256.0" y1="147.0" x2="330.0" y2="147.0" stroke="#dc2626" stroke-width="4"/>
+<path d="M 330.0 147.0 L 320.8 150.9 L 320.8 143.1 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<text x="300.0" y="132.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">400 N</text>
+<text x="180.0" y="275.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">flat plate</text>
+<rect x="420.0" y="135.0" width="160.0" height="24.0" fill="#93c5fd" stroke="none" stroke-width="1" fill-opacity="1"/>
+<line x1="440.0" y1="147.0" x2="540.0" y2="147.0" stroke="#1f2933" stroke-width="2.5"/>
+<path d="M 540.0 147.0 L 530.8 150.9 L 530.8 143.1 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<path d="M 560 80 C 640 80 640 147 600 147 C 640 147 640 214 560 214" stroke="#6b7280" stroke-width="8" fill="none"/>
+<line x1="570.0" y1="90.0" x2="470.0" y2="90.0" stroke="#2563eb" stroke-width="4"/>
+<path d="M 470.0 90.0 L 479.2 86.1 L 479.2 93.9 Z" stroke="#2563eb" stroke-width="1" fill="#2563eb"/>
+<line x1="570.0" y1="204.0" x2="470.0" y2="204.0" stroke="#2563eb" stroke-width="4"/>
+<path d="M 470.0 204.0 L 479.2 200.1 L 479.2 207.9 Z" stroke="#2563eb" stroke-width="1" fill="#2563eb"/>
+<line x1="632.0" y1="147.0" x2="712.0" y2="147.0" stroke="#dc2626" stroke-width="4"/>
+<path d="M 712.0 147.0 L 702.8 150.9 L 702.8 143.1 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<text x="680.0" y="132.0" font-size="15" fill="#dc2626" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">800 N</text>
+<text x="560.0" y="275.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">cup: turned right back</text>
+</svg>

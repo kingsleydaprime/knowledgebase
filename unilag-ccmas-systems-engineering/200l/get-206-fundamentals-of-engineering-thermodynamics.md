@@ -21,6 +21,17 @@ Read the topics in order. Under each topic is every part you read, in the order 
 4. **[[thermodynamics/08-ideal-gases-and-specific-heats|The ideal gas, specific heats and polytropic processes]]**
 5. **[[thermodynamics/03-energy-heat-and-work|The first law for closed and open systems: heat and work]]**
 6. **[[continuum-mechanics/20-conservation-laws-for-a-control-volume|The steady flow energy equation]]**
+   - [[continuum-mechanics/20-conservation-laws-for-a-control-volume#What a control volume is|What a control volume is]]
+   - [[continuum-mechanics/20-conservation-laws-for-a-control-volume#Derivatives of integrals with moving ends|Derivatives of integrals with moving ends]]
+   - [[continuum-mechanics/20-conservation-laws-for-a-control-volume#Worked example 1: a moving end|Worked example 1: a moving end]]
+   - [[continuum-mechanics/20-conservation-laws-for-a-control-volume#The Reynolds transport theorem|The Reynolds transport theorem]]
+   - [[continuum-mechanics/20-conservation-laws-for-a-control-volume#Mass: what comes in must go out or stay|Mass: what comes in must go out or stay]]
+   - [[continuum-mechanics/20-conservation-laws-for-a-control-volume#Worked example 2: a pipe that narrows|Worked examples]] (2)
+   - [[continuum-mechanics/20-conservation-laws-for-a-control-volume#Momentum: force is the change in momentum flow|Momentum: force is the change in momentum flow]]
+   - [[continuum-mechanics/20-conservation-laws-for-a-control-volume#Worked example 4: a jet on a plate and in a cup|Worked example 4: a jet on a plate and in a cup]]
+   - [[continuum-mechanics/20-conservation-laws-for-a-control-volume#Energy: the steady flow energy equation|Energy: the steady flow energy equation]]
+   - [[continuum-mechanics/20-conservation-laws-for-a-control-volume#Worked example 5: a steam turbine|Worked example 5: a steam turbine]]
+   - [[continuum-mechanics/20-conservation-laws-for-a-control-volume#Control volumes on one page|Control volumes on one page]]
 7. **[[thermodynamics/11-the-second-law|The second law, heat cycles and efficiencies]]**
 8. **[[thermodynamics/13-the-carnot-cycle|Ideal gas cycles: Carnot, steam and gas turbines, refrigeration]]**
 

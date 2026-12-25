@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" role="img">
+<title>The area under f = xt from 0 to a moving end at 2t, at t = 1 and shortly after. The area grows in two ways: the line lifts, at a rate of 2, and the end moves out and sweeps in a new strip, at a rate of 4. Total 6</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 80.0 280.0 L 333.3 280.0 L 333.3 155.0 Z" stroke="#2563eb" stroke-width="2" fill="#dbeafe"/>
+<path d="M 80.0 280.0 L 333.3 155.0 L 333.3 136.2 Z" stroke="#059669" stroke-width="2" fill="#a7f3d0"/>
+<path d="M 333.3 280.0 L 371.3 280.0 L 371.3 114.7 L 333.3 136.2 Z" stroke="#f59e0b" stroke-width="2" fill="#fde68a"/>
+<line x1="80.0" y1="30.0" x2="80.0" y2="280.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="80.0" y="296.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="206.7" y1="30.0" x2="206.7" y2="280.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="206.7" y="296.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="333.3" y1="30.0" x2="333.3" y2="280.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="333.3" y="296.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="460.0" y1="30.0" x2="460.0" y2="280.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="460.0" y="296.0" font-size="11" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="80.0" y1="280.0" x2="460.0" y2="280.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="284.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="80.0" y1="217.5" x2="460.0" y2="217.5" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="221.5" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="80.0" y1="155.0" x2="460.0" y2="155.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="159.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="80.0" y1="92.5" x2="460.0" y2="92.5" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="96.5" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="80.0" y1="30.0" x2="460.0" y2="30.0" stroke="#cbd2d9" stroke-width="0.8"/>
+<text x="74.0" y="34.0" font-size="11" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="80.0" y1="280.0" x2="460.0" y2="280.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="80.0" y1="30.0" x2="80.0" y2="280.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="270.0" y="316.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">x</text>
+<text x="34.0" y="155.0" font-size="12" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 34.0 155.0)">f</text>
+<line x1="344.3" y1="223.8" x2="392.3" y2="223.8" stroke="#dc2626" stroke-width="2.5"/>
+<path d="M 392.3 223.8 L 383.1 227.6 L 383.1 219.9 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<text x="490.0" y="90.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">area at t = 1</text>
+<text x="490.0" y="114.0" font-size="13" fill="#059669" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">line lifts: rate 2</text>
+<text x="490.0" y="138.0" font-size="13" fill="#f59e0b" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">end moves: rate 4</text>
+<text x="490.0" y="162.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">total rate = 6</text>
+</svg>

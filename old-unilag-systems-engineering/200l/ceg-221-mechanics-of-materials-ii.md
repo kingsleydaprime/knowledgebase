@@ -50,6 +50,16 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/15-beams-and-structures#Structural analysis|Structural analysis]]
    - [[continuum-mechanics/15-beams-and-structures#When these theories fail|When these theories fail]]
 3. **[[continuum-mechanics/23-thermal-stress-and-strain|Thermal stress and strain]]**
+   - [[continuum-mechanics/23-thermal-stress-and-strain#What thermal stress and strain are|What thermal stress and strain are]]
+   - [[continuum-mechanics/23-thermal-stress-and-strain#Free to grow|Free to grow]]
+   - [[continuum-mechanics/23-thermal-stress-and-strain#Two strains that add|Two strains that add]]
+   - [[continuum-mechanics/23-thermal-stress-and-strain#Worked example 1: a rail on a hot day|Worked examples]] (2)
+   - [[continuum-mechanics/23-thermal-stress-and-strain#Two materials joined together|Two materials joined together]]
+   - [[continuum-mechanics/23-thermal-stress-and-strain#Worked example 3: a steel bolt in an aluminium tube|Worked example 3: a steel bolt in an aluminium tube]]
+   - [[continuum-mechanics/23-thermal-stress-and-strain#Hooke's law with temperature|Hooke's law with temperature]]
+   - [[continuum-mechanics/23-thermal-stress-and-strain#Worked example 4: cold water on hot glass|Worked example 4: cold water on hot glass]]
+   - [[continuum-mechanics/23-thermal-stress-and-strain#Where does the temperature come from?|Where does the temperature come from?]]
+   - [[continuum-mechanics/23-thermal-stress-and-strain#Thermal stress on one page|Thermal stress on one page]]
 4. **[[continuum-mechanics/18-failure-and-yield|Failure and yield criteria]]**
    - [[continuum-mechanics/18-failure-and-yield#What failure and yield are|What failure and yield are]]
    - [[continuum-mechanics/18-failure-and-yield#The problem|The problem]]
@@ -69,6 +79,20 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/18-failure-and-yield#Safety factors|Safety factors]]
    - [[continuum-mechanics/18-failure-and-yield#The practical checklist|The practical checklist]]
 5. **[[continuum-mechanics/24-plasticity-and-rheology|Plasticity]]**
+   - [[continuum-mechanics/24-plasticity-and-rheology#What plasticity and rheology are|What plasticity and rheology are]]
+   - [[continuum-mechanics/24-plasticity-and-rheology#Why metals change shape for good|Why metals change shape for good]]
+   - [[continuum-mechanics/24-plasticity-and-rheology#True stress and true strain|True stress and true strain]]
+   - [[continuum-mechanics/24-plasticity-and-rheology#Worked example 1: a bar pulled a long way|Worked example 1: a bar pulled a long way]]
+   - [[continuum-mechanics/24-plasticity-and-rheology#Hardening, and where the neck starts|Hardening, and where the neck starts]]
+   - [[continuum-mechanics/24-plasticity-and-rheology#Worked example 2: a point on the curve|Worked example 2: a point on the curve]]
+   - [[continuum-mechanics/24-plasticity-and-rheology#Which way does it flow?|Which way does it flow?]]
+   - [[continuum-mechanics/24-plasticity-and-rheology#A beam that turns into a hinge|A beam that turns into a hinge]]
+   - [[continuum-mechanics/24-plasticity-and-rheology#Worked example 3: first yield and full hinge|Worked example 3: first yield and full hinge]]
+   - [[continuum-mechanics/24-plasticity-and-rheology#Rheology: how things flow|Rheology: how things flow]]
+   - [[continuum-mechanics/24-plasticity-and-rheology#Worked example 4: toothpaste in a tube|Worked example 4: toothpaste in a tube]]
+   - [[continuum-mechanics/24-plasticity-and-rheology#Creep: flowing slowly for years|Creep: flowing slowly for years]]
+   - [[continuum-mechanics/24-plasticity-and-rheology#Worked example 5: a little more stress|Worked example 5: a little more stress]]
+   - [[continuum-mechanics/24-plasticity-and-rheology#Which model do I need?|Which model do I need?]]
 
 ## About this page
 

@@ -1035,11 +1035,11 @@ SUBTOPICS.update({
   },
   "SSG 526": {
     "Tensors in different coordinate systems": dict(subs=[
-      S("The summation convention", CM + "02-index-notation-and-tensors#The summation convention", "A repeated index means add over it, so long sums are written short."),
-      S("The Kronecker delta and Levi-Civita symbol", CM + "02-index-notation-and-tensors#The Levi-Civita (alternating) symbol", "Two symbols that write dot products, cross products and determinants in index form."),
-      S("Changing basis", CM + "02-index-notation-and-tensors#Changing basis: coordinate transformations", "When the axes rotate, a tensor's components change by a fixed rule."),
-      S("What a tensor actually is", CM + "02-index-notation-and-tensors#What a tensor actually is", "A tensor is a quantity whose components transform by that rule, so it means the same thing in any axes."),
-      S("Principal values and invariants", CM + "02-index-notation-and-tensors#Eigenvalues, principal values, invariants", "Every symmetric tensor has three principal values and directions, and invariants that no rotation changes."),
+      S("The summation convention", CM + "02-index-notation-and-tensors-1#The summation convention", "A repeated index means add over it, so long sums are written short."),
+      S("The Kronecker delta and Levi-Civita symbol", CM + "02-index-notation-and-tensors-1#The Levi-Civita (alternating) symbol", "Two symbols that write dot products, cross products and determinants in index form."),
+      S("Changing basis", CM + "02-index-notation-and-tensors-2#Changing basis: coordinate transformations", "When the axes rotate, a tensor's components change by a fixed rule."),
+      S("What a tensor actually is", CM + "02-index-notation-and-tensors-3#What a tensor actually is", "A tensor is a quantity whose components transform by that rule, so it means the same thing in any axes."),
+      S("Principal values and invariants", CM + "02-index-notation-and-tensors-3#Eigenvalues, principal values, invariants", "Every symmetric tensor has three principal values and directions, and invariants that no rotation changes."),
     ]),
     "Analysis of stress": dict(subs=[
       S("Traction and Cauchy's theorem", CM + "11-stress#Cauchy's theorem", "The force per area on any surface is the stress tensor times the surface's normal."),
