@@ -1,6 +1,6 @@
 """Draw the pictures for languages/17-webassembly.
 
-    python3 scripts/diagrams/webassembly.py    # run from the vault root (a few seconds; needs node, wabt, clang and lld)
+    python3 scripts/diagrams/webassembly.py    # run from the vault root (a few seconds; needs node, wabt, clang, lld and wasmtime)
 
 Output: languages/17-webassembly/images/wasm*.svg. The numbers in each picture are asserted against the lessons' own
 labs first. The screenshots (wasm*.png) in the same folder come from scripts/screenshots/webassembly.mjs instead.
@@ -437,8 +437,67 @@ def the_times():
     s.save('wasm6-time-3.svg', OUT)
 
 
+WASMTIME = os.environ | {'PATH': os.path.expanduser('~/.wasmtime/bin') + os.pathsep + os.environ['PATH']}
+
+
+def the_doors():
+    s = Svg(640, 268, 'The module sits in a closed room. The door to the orders folder is open, because we gave it. The doors to your other files, your settings, other programs and the internet are shut')
+    s.rect(14, 70, 210, 130, PURPLE, INK, 2)
+    s.text(119, 128, 'shop.wasm', 20, weight='bold')
+    s.text(119, 156, 'in its closed room', 15)
+    for i, (label, open_) in enumerate((('the folder orders', True), ('your other files', False), ('your settings', False), ('other programs', False), ('the internet', False))):
+        y = 14 + i * 50
+        s.rect(400, y, 226, 38, GREEN if open_ else RED, INK)
+        s.text(513, y + 25, label, 17)
+        s.line(224, 90 + i * 22, 330, y + 19, ACCENT if open_ else '#9aa5b1', 2.5 if open_ else 1.5)
+        s.text(362, y + 25, 'open' if open_ else 'shut', 16, ACCENT if open_ else TRUE, weight='bold')
+    s.save('wasm7-doors.svg', OUT)
+
+
+def the_hosts():
+    s = Svg(640, 190, 'One file, shop.wasm, is made once from main.rs, and then runs in Wasmtime and in Node')
+    for x, y, w, label, fill in ((14, 70, 130, 'main.rs', BLUE), (220, 70, 150, 'shop.wasm', YELLOW), (450, 20, 176, 'Wasmtime', GREEN), (450, 120, 176, 'Node', GREEN)):
+        s.rect(x, y, w, 48, fill, INK)
+        s.text(x + w / 2, y + 31, label, 19, weight='bold')
+    arrow(s, 148, 94, 214, 94, ORANGE, 2.5)
+    s.text(181, 60, 'build once', 15)
+    s.line(374, 88, 446, 50, ORANGE, 2.5)
+    s.line(374, 100, 446, 138, ORANGE, 2.5)
+    s.text(295, 146, 'the same bytes in both', 15)
+    s.save('wasm7-hosts.svg', OUT)
+
+
+def days_with(fuel, goal):
+    done = subprocess.run(['wasmtime', 'run', '-W', f'fuel={fuel}', '--invoke', 'days', 'bill.wasm', str(goal), '100'], cwd=lab(2), capture_output=True, text=True, env=WASMTIME)
+    return int(done.stdout) if done.returncode == 0 else None
+
+
+def some_fuel(name, rounds, goal, total):
+    """2 to start and 14 for every round after the first. One less, and Wasmtime must stop it."""
+    assert 2 + 14 * (rounds - 1) == total
+    assert days_with(total, goal) == rounds and days_with(total - 1, goal) is None
+    s = Svg(640, 100, f'{rounds} rounds need 2 to start and {rounds - 1} times 14 more, {total} in all')
+    s.rect(14, 34, 30, 44, YELLOW, INK)
+    s.text(29, 62, 2, 17, weight='bold')
+    wide = min(100, 500 / (rounds - 1))
+    for i in range(rounds - 1):
+        s.rect(50 + i * wide, 34, wide - 4, 44, GREEN, INK)
+        s.text(48 + (i + 0.5) * wide, 62, 14, 17, weight='bold')
+        s.text(48 + (i + 0.5) * wide, 24, i + 2, 14, '#6b7280')
+    s.text(29, 24, 1, 14, '#6b7280')
+    s.text(56 + (rounds - 1) * wide, 63, f'= {total}', 19, ACCENT, 'start', 'bold')
+    s.save(name, OUT)
+
+
+def the_fuel():
+    some_fuel('wasm7-fuel-1.svg', 4, 1000, 44)
+    some_fuel('wasm7-fuel-2.svg', 5, 1500, 58)
+    some_fuel('wasm7-fuel-3.svg', 8, 3600, 100)
+
+
 if __name__ == '__main__':
     build()
     for draw in (the_bytes, the_journey, the_wrap, the_sums, the_stack, the_total, the_days, the_loops, the_memory, the_four_bytes,
-                 the_places, the_gap, the_addresses, the_glue, the_texts, the_race, the_crossings, the_ways, the_times):
+                 the_places, the_gap, the_addresses, the_glue, the_texts, the_race, the_crossings, the_ways, the_times,
+                 the_doors, the_hosts, the_fuel):
         draw()

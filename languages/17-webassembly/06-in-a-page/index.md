@@ -152,6 +152,12 @@ export function ways(bill) {
 }
 ```
 
+Three small things in there may look strange:
+
+1. **`| 0`** keeps the answer a whole number of 32 bits, like the i32 in the module.
+2. **`charCodeAt(i)`** gives the number of the letter at place `i`. `x` is 120, a space is 32, and `0` is 48.
+3. **`Uint32Array`** is a list that holds only whole numbers from 0 up, 4 bytes each, like `found` in the C.
+
 There are two ways to read an order here. `totalSplit` is what most of us would write first. `total` goes letter by letter, exactly like the C. We race both, because a race against a slow runner proves nothing.
 
 ## Step 3: rules for a fair race
@@ -225,6 +231,8 @@ export function run({ name, runners }) {
 ```
 
 `performance.now()` is the stopwatch. It gives the time in milliseconds.
+
+`i & 7` gives the numbers 0 to 7, again and again. So `add` gets a new number each time, and nobody can guess the answer without doing the work.
 
 Look at the WebAssembly runner that reads an order. Every time, it turns the text into bytes and writes them into the memory, because a module can't see a JavaScript text. That's part of the job, so it counts.
 
@@ -357,7 +365,7 @@ These are the same times as bars:
 
 ![Bars for the three races in Firefox. JavaScript is shortest for add with 30 ms and for reading an order by letter with 18 ms. WebAssembly is shortest for the ways to pay with 33 ms](../images/wasm6-race.svg)
 
-The same runners win as in Node, but not by the same amount. Every browser has its own engine. So measure in the browsers that your visitors use, and on a cheap phone too if you can.
+The same runners win as in Node, but not by the same amount. Every browser has its own **engine**, the part that runs JavaScript and WebAssembly. So measure in the browsers that your visitors use, and on a cheap phone too if you can.
 
 Did you try to scroll during the race? The page was frozen. A long job blocks the page, in WebAssembly just like in JavaScript. For really long jobs there's a **Web Worker**, which is a second program that runs beside the page.
 
@@ -699,7 +707,7 @@ Try each one before you open the answer.
 Add a fourth race: a **stamp** for an order, one big number made from all its letters. Change one letter, and the stamp is completely different.
 
 1. Start with the number 14695981039346656037.
-2. For each letter, XOR its code into the number (`^` in C and in JavaScript).
+2. For each letter, mix its code into the number with `^`, in C and in JavaScript. This is called **XOR**. It compares two numbers bit by bit, and gives 1 where the bits are different and 0 where they're the same. So `5 ^ 1` is 4, because `101` and `001` differ only in the first bit.
 3. Then multiply by 1099511628211, and keep only the lowest 64 bits.
 
 In C, use `unsigned long long`, which keeps 64 bits by itself. In JavaScript these numbers are too big for a normal number. Use `BigInt`, and `& 0xffffffffffffffffn` after multiplying.

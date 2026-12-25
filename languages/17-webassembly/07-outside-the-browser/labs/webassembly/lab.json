@@ -1,0 +1,32 @@
+{
+  "lesson": "languages/17-webassembly/07-outside-the-browser/index.md",
+  "run": [
+    [
+      "sh",
+      "shop.sh"
+    ],
+    [
+      "wasmtime",
+      "--dir",
+      "orders",
+      "shop.wasm",
+      "orders/monday.txt"
+    ],
+    [
+      "node",
+      "wasi.mjs"
+    ],
+    [
+      "node",
+      "--test"
+    ]
+  ],
+  "embedded": [
+    "shop/Cargo.toml",
+    "shop/src/main.rs",
+    "orders/monday.txt",
+    "shop.sh",
+    "wasi.mjs",
+    "shop.test.mjs"
+  ]
+}

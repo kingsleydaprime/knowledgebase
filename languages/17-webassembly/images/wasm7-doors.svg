@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 268" width="640" height="268" role="img">
+<title>The module sits in a closed room. The door to the orders folder is open, because we gave it. The doors to your other files, your settings, other programs and the internet are shut</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="14.0" y="70.0" width="210.0" height="130.0" fill="#ede9fe" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="119.0" y="128.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">shop.wasm</text>
+<text x="119.0" y="156.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">in its closed room</text>
+<rect x="400.0" y="14.0" width="226.0" height="38.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="513.0" y="39.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the folder orders</text>
+<line x1="224.0" y1="90.0" x2="330.0" y2="33.0" stroke="#059669" stroke-width="2.5"/>
+<text x="362.0" y="39.0" font-size="16" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">open</text>
+<rect x="400.0" y="64.0" width="226.0" height="38.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="513.0" y="89.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">your other files</text>
+<line x1="224.0" y1="112.0" x2="330.0" y2="83.0" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="362.0" y="89.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">shut</text>
+<rect x="400.0" y="114.0" width="226.0" height="38.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="513.0" y="139.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">your settings</text>
+<line x1="224.0" y1="134.0" x2="330.0" y2="133.0" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="362.0" y="139.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">shut</text>
+<rect x="400.0" y="164.0" width="226.0" height="38.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="513.0" y="189.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">other programs</text>
+<line x1="224.0" y1="156.0" x2="330.0" y2="183.0" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="362.0" y="189.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">shut</text>
+<rect x="400.0" y="214.0" width="226.0" height="38.0" fill="#fee2e2" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="513.0" y="239.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the internet</text>
+<line x1="224.0" y1="178.0" x2="330.0" y2="233.0" stroke="#9aa5b1" stroke-width="1.5"/>
+<text x="362.0" y="239.0" font-size="16" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">shut</text>
+</svg>

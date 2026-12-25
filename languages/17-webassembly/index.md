@@ -19,7 +19,7 @@ You'll have made a folder called `bill`: a page that works out what a food order
 
 You need some [[languages/13-javascript/index|JavaScript]]: functions, arrays and `await`. You need to have seen a simple [[frontend/01-foundations/00-your-first-web-page|web page]]. Lesson 4 needs a little [[languages/04-c/index|C]], and lesson 5 a little [[languages/03-rust/index|Rust]].
 
-For lesson 1 you only need Node and a browser. Lessons 2, 4 and 5 show how to install the rest.
+For lesson 1 you only need Node and a browser. Lessons 2, 4, 5 and 7 show how to install the rest.
 
 ## Lessons
 
@@ -51,5 +51,5 @@ Read them in order. Each one adds to the same folder.
 ## About this course
 
 - **Level:** beginner to intermediate for lessons 1 to 3, then intermediate.
-- **Written so far:** lessons 1 to 6, on 2026-12-25. Lessons 7 and 8 are planned.
-- **Checked:** every program ran with Node 26.15, wabt 1.0.39, clang 22.1.8, Rust 1.96.0 and wasm-bindgen 0.2.131, and every page in Firefox 162, on Linux. The screenshots are real, and `scripts/screenshots/webassembly.mjs` takes them again.
+- **Written so far:** lessons 1 to 7, on 2026-12-25. Lesson 8 is planned.
+- **Checked:** every program ran with Node 26.15, wabt 1.0.39, clang 22.1.8, Rust 1.96.0, wasm-bindgen 0.2.131 and Wasmtime 52.0.1, and every page in Firefox 162, on Linux. The screenshots are real, and `scripts/screenshots/webassembly.mjs` takes them again.

@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 190" width="640" height="190" role="img">
+<title>One file, shop.wasm, is made once from main.rs, and then runs in Wasmtime and in Node</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="14.0" y="70.0" width="130.0" height="48.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="79.0" y="101.0" font-size="19" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">main.rs</text>
+<rect x="220.0" y="70.0" width="150.0" height="48.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="295.0" y="101.0" font-size="19" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">shop.wasm</text>
+<rect x="450.0" y="20.0" width="176.0" height="48.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="538.0" y="51.0" font-size="19" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Wasmtime</text>
+<rect x="450.0" y="120.0" width="176.0" height="48.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="538.0" y="151.0" font-size="19" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Node</text>
+<line x1="148.0" y1="94.0" x2="214.0" y2="94.0" stroke="#ea580c" stroke-width="2.5"/>
+<path d="M 207 89 L 214 94 L 207 99" stroke="#ea580c" stroke-width="2.5" fill="none"/>
+<text x="181.0" y="60.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">build once</text>
+<line x1="374.0" y1="88.0" x2="446.0" y2="50.0" stroke="#ea580c" stroke-width="2.5"/>
+<line x1="374.0" y1="100.0" x2="446.0" y2="138.0" stroke="#ea580c" stroke-width="2.5"/>
+<text x="295.0" y="146.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the same bytes in both</text>
+</svg>
