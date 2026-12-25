@@ -23,6 +23,7 @@ import datetime
 import glob
 import hashlib
 import hmac
+import http.client
 import json
 import os
 import pathlib
@@ -33,6 +34,7 @@ import socket
 import subprocess
 import sys
 import tempfile
+import threading
 import time
 import urllib.error
 import urllib.request
@@ -50,6 +52,7 @@ KEY = {"X-Staff-Key": "jollof123"}
 PROFILES = {"015a": "jpa", "015b": "jpa", "015c": "jooq", "015d": "jooq"}  # every other stage uses postgres
 PROBLEM = "application/problem+json"
 JWT_SECRET = "only-for-these-checks-0123456789-0123456789"
+STREAMS = {"SCREEN_PING": "1s", "SCREEN_LIFE": "10s"}  # instead of 25 seconds and an hour
 LIMITS = {"REQUESTS_PER_ADDRESS": "2000", "PASSWORDS_PER_ADDRESS": "100"}  # these checks send more than a customer does
 SECRETS = {"PAYSTACK_SECRET_KEY": "demo-paystack-secret", "OKADA_WEBHOOK_SECRET": "demo-okada-secret"}
 KEEP_ALL = ("--maxmemory-policy", "noeviction")   # for the Redis with the limits: full means an error, not a lost key
@@ -712,6 +715,112 @@ def payment_requests(stage, ok, sql, same, port, photos, start) -> None:
     program.wait(timeout=40)
     sql("SELECT count(*) FROM jobs WHERE status IN ('running', 'failed')", "0")
 
+    def pay_for() -> int:
+        """Places an order for two plates of jollof and pays it, the way a customer does."""
+        order = new_order()
+        visit(f"{paystack}/pay/{new_payment(order)}?card=good")
+        return order
+
+    visit(f"{paystack}/mood/normal")
+    return pay_for
+
+
+
+class Stream:
+    """A screen that listens: every line with the second it came in."""
+
+    def __init__(self, port: int, path: str, headers: dict):
+        self.connection = http.client.HTTPConnection("127.0.0.1", port, timeout=30)
+        self.connection.request("GET", path, headers={"Accept": "text/event-stream"} | headers)
+        self.answer = self.connection.getresponse()
+        self.lines, self.began, self.ended = [], time.monotonic(), None
+        threading.Thread(target=self.read, daemon=True).start()
+
+    def read(self) -> None:
+        with contextlib.suppress(OSError, ValueError, AttributeError, http.client.HTTPException):
+            for line in self.answer:
+                self.lines.append((time.monotonic() - self.began, line.decode().rstrip()))
+        self.ended = time.monotonic() - self.began
+
+    def text(self) -> str:
+        return "\n".join(line for _, line in list(self.lines))
+
+    def messages(self) -> list:
+        return [(name, json.loads(data)) for name, data in re.findall(r"^event: ?(\S+)\n(?:retry:.*\n)?data: ?(.*)$", self.text(), re.M) if name != "ping"]
+
+
+def stream_requests(ok, sql, same, port, start, pay_for) -> None:
+    """The kitchen's screen hears about a paid order at once, and the app can still stop."""
+    staff, path = bearer(make_token(sub="100")), "/kitchen/orders/stream"
+    ok("GET", path, 401, "login-required", h={"Accept": "text/event-stream"}, ct=PROBLEM)
+    ok("GET", path, 403, "not-allowed", h=bearer(make_token(sub="102")) | {"Accept": "text/event-stream"}, ct=PROBLEM)
+    sql("UPDATE orders SET status = 'collected'; UPDATE dishes SET portions_left = 40, available = true WHERE id = 1", "")
+    screen = Stream(port, path, staff)
+    got = screen.answer.headers
+    same("a stream", (screen.answer.status, got["Content-Type"], got["Cache-Control"], got["X-Accel-Buffering"]), (200, "text/event-stream", "no-store", "no"))
+    same("nothing to cook", wait_for(lambda: screen.messages() == [("all-orders", [])], 5), True)
+    order = pay_for()
+    same("heard within a second", wait_for(lambda: len(screen.messages()) == 2, 1), True)
+    name, news = screen.messages()[-1]
+    same("the news", (name, sorted(news), news["id"], news["dish"], news["quantity"], news["status"]),
+         ("order", ["dish", "id", "paidAt", "quantity", "status"], order, "Jollof rice", 2, "pending"))
+    late = Stream(port, path, staff)
+    same("who comes later sees it", wait_for(lambda: [o["id"] for _, o in late.messages()[:1] for o in o] == [order], 5), True)
+    ok("PATCH", f"/orders/{order}/status", 200, b={"status": "ready"}, h=staff)
+    same("both hear that it's ready", wait_for(lambda: all(s.messages()[-1][1]["status"] == "ready" for s in (screen, late)), 2), True)
+    same("a ping when it's quiet", wait_for(lambda: "event:ping" in screen.text(), 5), True)
+    same("the end after its life", (wait_for(lambda: screen.ended, 15), 9 < (screen.ended or 0) < 13), (True, True))
+    copy, output = start("copy")
+    other = Stream(int(re.search(r"port (\d+) \(http\)", output.read_text())[1]), path, staff)
+    began = time.monotonic()
+    copy.send_signal(signal.SIGTERM)
+    copy.wait(timeout=40)
+    same("an open screen doesn't hold up the stop", (time.monotonic() - began < 5, wait_for(lambda: other.ended, 2)), (True, True))
+
+
+def news_requests(ok, sql, same, port, start, pay_for, limits_port) -> None:
+    """Two copies of the app: tickets and news from one reach the other, also after Redis was away."""
+    staff, ada, bayo, kitchen = *(bearer(make_token(sub=n)) for n in ("100", "1", "102")), "/kitchen/orders/stream"
+    ok("GET", "/kitchen.html", 200, "EventSource")
+    ok("POST", "/stream-tickets", 503, "no-tickets", b={"path": kitchen}, h=staff)
+    _, output = start("copy")
+    other = int(re.search(r"port (\d+) \(http\)", output.read_text())[1])
+    sql("UPDATE orders SET status = 'collected'; UPDATE dishes SET portions_left = 40, available = true WHERE id = 1", "")
+
+    def ticket(path, who):
+        return json.loads(ok("POST", "/stream-tickets", 201, '"expiresIn":30', b={"path": path}, h=who))["data"]["ticket"]
+
+    def numbers(stream):
+        return [m["id"] for name, m in stream.messages() if name == "order"]
+
+    with redis(limits_port, *KEEP_ALL):
+        # These two, and the copy from limits_requests(): each one listens once, however often Redis was away.
+        same("each copy listens once", wait_for(lambda: redis_cli(limits_port, "pubsub", "numsub", "orders-changed").endswith("\n3"), 9), True)
+        ok("POST", "/stream-tickets", 401, "login-required", b={"path": kitchen})
+        for bad in ("/menu", "/orders/1/stream/", "/orders/../kitchen", None):
+            ok("POST", "/stream-tickets", 400, "invalid-request", b={"path": bad}, h=staff)
+        address = f"{kitchen}?ticket={ticket(kitchen, staff)}"   # from one copy, for the other
+        wall = Stream(other, address, {})
+        same("a ticket of one copy opens a stream on the other", wall.answer.status, 200)
+        ok("GET", address, 401, "bad-ticket", ct=PROBLEM)
+        ok("GET", f"/orders?ticket={ticket(kitchen, staff)}", 401, "login-required")
+        order = pay_for()
+        same("paid here, seen there", wait_for(lambda: order in numbers(wall), 1), True)
+        own = f"/orders/{order}/stream"
+        phone = Stream(port, f"{own}?ticket={ticket(own, ada)}", {})
+        ok("GET", f"{own}?ticket={ticket(own, bayo)}", 404, "order-not-found", ct=PROBLEM)
+        ok("GET", f"{own}?ticket={ticket(kitchen, ada)}", 401, "bad-ticket")
+        ok("GET", f"{kitchen}?ticket={ticket(kitchen, ada)}", 403, "not-allowed")
+        same("ready on one copy", send(other, "PATCH", f"/orders/{order}/status", {"status": "ready"}, staff)[0], 200)
+        same("her phone hears it on the other", wait_for(lambda: phone.messages()[-1][1] and '"ready"' in phone.text(), 1), True)
+    wall = Stream(other, kitchen, staff)
+    here = Stream(port, kitchen, staff)
+    order = pay_for()   # Redis is away, so only this copy hears it
+    same("heard without Redis", (wait_for(lambda: order in numbers(here), 3), numbers(wall)), (True, []))
+    with redis(limits_port, *KEEP_ALL):
+        same("all start over", wait_for(lambda: all([n for n, _ in s.messages()].count("all-orders") == 2 for s in (here, wall)), 9), True)
+        same("and nothing is missing", [o["id"] for o in wall.messages()[-1][1]], [order])
+
 
 def security_requests(stage, ok, together, same, port) -> None:
     """Last of all: this uses up what the limits allow."""
@@ -1012,7 +1121,7 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
     elif stage == "022":
         ok("GET", "/menu/1", 200, '"priceNaira":1500')
     elif stage in ("023", "024", "025", "027", "028", "029", "030", "031", "032", "033", "034", "035", "036", "037",
-                   "038", "039", "040", "041", "042", "043", "044", "045", "046", "047", "048", "049"):
+                   "038", "039", "040", "041", "042", "043", "044", "045", "046", "047", "048", "049", "050", "051"):
         v1, v2 = '"priceNaira":1500', '"price":{"amount":150000,"currency":"NGN"}'
         old = {"Deprecation": "@1796083200", "Sunset": "Mon, 01 Jun 2099 00:00:00 GMT",
                "Link": '<https://mamaput.example/docs/moving-to-v2>; rel="deprecation"'}
@@ -1065,7 +1174,7 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
             document = get("/v3/api-docs")
             operations = [(p, m) for p, ms in document["paths"].items() for m in ms]
             same("operations in the document", len(operations),
-                 {"038": 40, "039": 42, "040": 42, "041": 42, "042": 43, "043": 44, "044": 46, "045": 48, "046": 48, "047": 48, "048": 52, "049": 52}.get(stage) or 39 if stage >= "033" else 36 if stage >= "031" else 35 if stage >= "029" else 30)
+                 {"038": 40, "039": 42, "040": 42, "041": 42, "042": 43, "043": 44, "044": 46, "045": 48, "046": 48, "047": 48, "048": 52, "049": 52, "050": 53, "051": 55}.get(stage) or 39 if stage >= "033" else 36 if stage >= "031" else 35 if stage >= "029" else 30)
             schemas = document["components"]["schemas"]
             same("v2 price", schemas["DishV2View"]["properties"]["price"], {"$ref": "#/components/schemas/Money"})
             same("amount", schemas["Money"]["properties"]["amount"], {
@@ -1079,7 +1188,7 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
         if stage >= "029":
             same("the user is not a parameter", "currentUser" in json.dumps(document), False)
             locked = {p for p, m in operations if "security" in document["paths"][p][m]}
-            same("routes with a lock in the docs", len(locked), {"029": 2, "030": 14, "038": 22, "039": 23, "040": 23, "041": 23, "042": 24, "043": 25, "044": 26, "045": 27, "046": 27, "047": 27, "048": 29, "049": 29}.get(stage, 21 if stage >= "033" else 18))
+            same("routes with a lock in the docs", len(locked), {"029": 2, "030": 14, "038": 22, "039": 23, "040": 23, "041": 23, "042": 24, "043": 25, "044": 26, "045": 27, "046": 27, "047": 27, "048": 29, "049": 29, "050": 30, "051": 32}.get(stage, 21 if stage >= "033" else 18))
             same("login on orders", document["paths"]["/orders"]["post"]["security"], [{"bearerAuth": []}])
         if stage == "027":
             refused = "DO $$ BEGIN {}; RAISE 'it was let in'; EXCEPTION WHEN {} THEN NULL; END $$"
@@ -1104,13 +1213,17 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
             sql("INSERT INTO idempotency_keys (user_id, key, fingerprint) VALUES (102, 'table', 'x')", "")
             sql("SELECT status IS NULL, now() - claimed_at < interval '1 minute' FROM idempotency_keys WHERE key = 'table'", "t|t")
         if stage >= "038":
-            payment_requests(stage, ok, sql, same, port, photos, start)
+            pay_for = payment_requests(stage, ok, sql, same, port, photos, start)
         if stage >= "046":
             cache_requests(stage, ok, sql, same, port, redis_port)
         if stage >= "047":
             limits_requests(ok, same, port, start, limits_port)
         if stage >= "048":
             link_requests(stage, ok, sql, same, port)
+        if stage >= "050":
+            stream_requests(ok, sql, same, port, start, pay_for)
+        if stage >= "051":
+            news_requests(ok, sql, same, port, start, pay_for, limits_port)
         if stage >= "032":
             security_requests(stage, ok, together, same, port)
     elif stage != "001":
@@ -1123,7 +1236,7 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
     assemble(stage, project)
     env = {k: v for k, v in os.environ.items() if not k.startswith(("SPRING_", "POSTGRES_", "DATABASE_"))}
     # Short-lived programs: skip the slow, thorough compiling Java does for servers that run for days.
-    env |= LIMITS | SECRETS | {"MAMAPUT_V1_SUNSET": SUNSET, "JWT_SECRET": JWT_SECRET}
+    env |= LIMITS | SECRETS | STREAMS | {"MAMAPUT_V1_SUNSET": SUNSET, "JWT_SECRET": JWT_SECRET}
     env["JAVA_TOOL_OPTIONS"] = "-XX:+UseSerialGC"
     if stage < "027":  # from 027 on, that thorough compiling is what makes password hashing quick
         env["JAVA_TOOL_OPTIONS"] += " -XX:TieredStopAtLevel=1"

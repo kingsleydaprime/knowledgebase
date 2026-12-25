@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Mama Put: the kitchen</title>
+<style>
+  body { font: 1.3rem system-ui; max-width: 34rem; margin: 2rem auto; padding: 0 1rem; }
+  li { display: flex; justify-content: space-between; padding: .7rem 0; border-top: 1px solid #ccc; }
+  ul { padding: 0; } input, button { font: inherit; }
+</style>
+
+<h1>To cook</h1>
+<p id="state">Please log in.</p>
+<form id="login">
+  <input name="email" type="email" placeholder="Email" required>
+  <input name="password" type="password" placeholder="Password" required>
+  <button>Log in</button>
+</form>
+<ul id="list"></ul>
+
+<script>
+  const PATH = '/kitchen/orders/stream';
+  const byId = (id) => document.getElementById(id);
+  const orders = new Map();
+  let tokens, stream, lastSign;
+
+  async function post(path, body, headers = {}, method = 'POST') {
+    const answer = await fetch(path, { method, body: JSON.stringify(body),
+      headers: { 'Content-Type': 'application/json', ...headers } });
+    if (!answer.ok) throw new Error(`${path} says ${answer.status}`);
+    return (await answer.json()).data;
+  }
+
+  async function withLogin(path, body, method) {
+    if (Date.now() > tokens.until) keep(await post('/auth/refresh', { refreshToken: tokens.refreshToken }));
+    return post(path, body, { Authorization: `Bearer ${tokens.accessToken}` }, method);
+  }
+
+  function keep(answer) {   // a new token a minute before the old one ends
+    tokens = { ...answer, until: Date.now() + (answer.expiresIn - 60) * 1000 };
+  }
+
+  async function connect() {
+    try {
+      const { ticket } = await withLogin('/stream-tickets', { path: PATH });   // a new one each time
+      stream = new EventSource(`${PATH}?ticket=${ticket}`);
+    } catch (error) {
+      return comeBack();
+    }
+    lastSign = Date.now();
+    stream.addEventListener('ping', () => { lastSign = Date.now(); });
+    stream.addEventListener('all-orders', (event) => {
+      orders.clear();   // what we knew before may be wrong by now
+      JSON.parse(event.data).forEach(put);
+      show('Connected');
+    });
+    stream.addEventListener('order', (event) => { put(JSON.parse(event.data)); show('Connected'); });
+    stream.onerror = comeBack;
+  }
+
+  function comeBack() {
+    stream?.close();   // or the browser tries again with the old ticket
+    stream = null;
+    show('Not connected. Trying again…');
+    setTimeout(connect, 3000);
+  }
+
+  setInterval(() => {   // two pings are missing, so there's nobody at the other end
+    if (stream && Date.now() - lastSign > 60_000) comeBack();
+  }, 5000);
+
+  function put(order) {
+    if (order.status === 'pending') orders.set(order.id, order);
+    else orders.delete(order.id);
+  }
+
+  function show(state) {
+    byId('state').textContent = state;
+    byId('list').replaceChildren(...[...orders.values()].map((order) => {
+      const line = document.createElement('li');
+      line.append(`${order.id}: ${order.quantity} × ${order.dish}`);   // text, never HTML
+      const ready = document.createElement('button');
+      ready.textContent = 'Ready';
+      ready.onclick = () => withLogin(`/orders/${order.id}/status`, { status: 'ready' }, 'PATCH')
+        .catch((error) => show(error.message));
+      line.append(ready);
+      return line;
+    }));
+  }
+
+  byId('login').onsubmit = async (event) => {
+    event.preventDefault();
+    try {
+      keep(await post('/auth/login', Object.fromEntries(new FormData(event.target))));
+      event.target.hidden = true;
+      connect();
+    } catch (error) {
+      show(error.message);
+    }
+  };
+</script>

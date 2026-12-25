@@ -664,5 +664,43 @@
       "src/main/java/com/mamaput/mamaput/links/LinkCopies.java",
       "src/test/java/com/mamaput/mamaput/links/PopularLinkTest.java"
     ]
+  },
+  "050": {
+    "base": "049",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/kitchen/KitchenController.java",
+      "src/main/java/com/mamaput/mamaput/kitchen/KitchenOrder.java",
+      "src/main/java/com/mamaput/mamaput/kitchen/Screen.java",
+      "src/main/java/com/mamaput/mamaput/kitchen/Screens.java",
+      "src/main/java/com/mamaput/mamaput/kitchen/TooManyScreensException.java",
+      "src/main/java/com/mamaput/mamaput/orders/OrderChanged.java",
+      "src/test/java/com/mamaput/mamaput/kitchen/KitchenStreamTest.java",
+      "src/test/java/com/mamaput/mamaput/kitchen/Listener.java",
+      "src/test/java/com/mamaput/mamaput/kitchen/ScreenTest.java"
+    ]
+  },
+  "051": {
+    "base": "050",
+    "remove": [
+      "src/main/java/com/mamaput/mamaput/kitchen/KitchenController.java"
+    ],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/auth/BadTicketException.java",
+      "src/main/java/com/mamaput/mamaput/auth/InMemoryStreamTickets.java",
+      "src/main/java/com/mamaput/mamaput/auth/NoTicketsException.java",
+      "src/main/java/com/mamaput/mamaput/auth/RedisStreamTickets.java",
+      "src/main/java/com/mamaput/mamaput/auth/StreamTickets.java",
+      "src/main/java/com/mamaput/mamaput/auth/StreamTicketsController.java",
+      "src/main/java/com/mamaput/mamaput/auth/TicketRequest.java",
+      "src/main/java/com/mamaput/mamaput/auth/TicketView.java",
+      "src/main/java/com/mamaput/mamaput/kitchen/LocalNews.java",
+      "src/main/java/com/mamaput/mamaput/kitchen/RedisNews.java",
+      "src/main/java/com/mamaput/mamaput/kitchen/StreamsController.java",
+      "src/main/java/com/mamaput/mamaput/shared/SafeRedis.java",
+      "src/main/resources/static/kitchen.html",
+      "src/test/java/com/mamaput/mamaput/auth/StreamTicketsTest.java",
+      "src/test/java/com/mamaput/mamaput/kitchen/OrderStreamTest.java"
+    ]
   }
 }

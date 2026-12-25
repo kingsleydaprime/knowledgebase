@@ -4,156 +4,265 @@ id: c42edd4b-abb8-41cf-b135-8a25b9f2f7ae
 
 # Real-time Updates 2: Logins, Many Servers and Customers
 
-**Publish/subscribe (pub/sub) is a way of sending messages where the sender publishes to a named channel and every subscriber to that channel gets a copy, without the sender knowing who's listening.**
+**When an app runs several times, the news has to reach every copy, because each copy knows only its own screens.**
 
 ## Before you start
 <!-- bite: f97bf861-002a-4637-b670-18c8ae60f385 -->
 
-You should have the kitchen stream from [[backend/frameworks/spring-boot/05-what-real-products-need/050-real-time-1|Real-time Updates 1]], the gate and its request-attribute user from [[backend/frameworks/spring-boot/04-who-can-do-what/029-authentication-3|Authentication 3]] and [[backend/frameworks/spring-boot/04-who-can-do-what/030-authorization-1|Authorization 1]], and both Redis servers from [[backend/frameworks/spring-boot/05-what-real-products-need/047-caching-2|Caching with Redis 2]].
+You should have the kitchen stream from [[backend/frameworks/spring-boot/05-what-real-products-need/050-real-time-1|Real-time Updates 1]], and the second Redis (the one on port 6381 that never throws a key away) from [[backend/frameworks/spring-boot/05-what-real-products-need/047-caching-2|Caching with Redis 2]].
 
 After this lesson you will be able to:
 
-1. Log a browser in to a stream when `EventSource` can't send an `Authorization` header, through a `HandlerInterceptor` the existing gate then trusts.
-2. Make events cross servers with Redis pub/sub — one subscription per server, however many screens.
-3. Stream an order's progress to the customer who placed it, filtered to her order only, and test streams for leaks.
+1. Open a stream from a browser, without putting a token into an address.
+2. Pass news on from one copy of the app to all the others.
+3. Let Ada follow her own order, and nobody else's.
 
-## What pub/sub is
+## What is still missing
 <!-- bite: 8c1055f7-1a2f-4e20-8a33-9634485410e5 -->
 
-The kitchen stream works on one server for a client that can send a header. But the browser can't send our login header, and with two servers the payment can land on one while the screen listens on the other. So how do events reach every screen, safely? Redis has it built in, and Spring Data Redis wraps it in `RedisMessageListenerContainer` — the container being this subject's spelling of the sibling subjects' hand-managed subscribe connection.
+Our stream works with `curl`. In real life there are three problems:
 
-This is part 2 of 2. We add one-use stream tickets, move the events onto Redis pub/sub, add a customer stream, and test it all.
-
-## Where we stopped
-<!-- bite: 7e24f090-56a9-426c-b6f9-8f600f862be8 -->
-
-Part 1 streams orders to the kitchen with an in-memory set of listeners, and Part 1 was honest about its two limits: `curl` works because `curl` can send a header, and a browser's `EventSource` cannot; and `InMemoryKitchenEvents` only knows its own server's screens.
+1. **The browser can't log in.** A page opens a stream with `new EventSource(address)`. You can give it an address and nothing else. There's no place for our `Authorization` header.
+2. **The app may run twice.** The screen is connected to copy A. Paystack's message about Ada's payment reaches copy B. B has no kitchen screen, and A has heard nothing.
+3. **Ada has no stream.**
 
 ## Think of it like this
 <!-- bite: a6bdad56-4616-4aa6-b2b1-4bd702506c87 -->
 
-Mama has three waiters and one kitchen. When an order is ready, she doesn't run to each waiter's ear separately. She posts one message in the "Kitchen Orders" WhatsApp group, and every waiter's phone buzzes at once — including the phone of the waiter who just walked in.
+Mama now has two shops. Each has its own waiters, and a waiter only hears what's shouted in his shop. So Mama makes a WhatsApp group for the shops. Whoever hears some news writes it there, and then somebody in each shop shouts it out loud.
 
-For the tablet on the wall, the ticket is like a wristband at a party: collected at the door with your ID (the normal login), worn to get in, and worthless to anyone who picks it up off the floor afterwards — it was checked once, at the door.
+And the ticket? At a party you show your ID once, at the door, and get a paper ticket. It gets you into the hall. Then it's torn, and if somebody finds it on the floor, it's worth nothing.
 
-**Where the picture stops working.** A WhatsApp group keeps its history; a new waiter scrolling up sees yesterday's messages. Redis pub/sub keeps nothing — a waiter who joins late sees no old posts, which is why Part 1's snapshot ("here is everything open right now") is sent to every screen the moment it connects, party wristband or not.
+**Where the picture stops working.** WhatsApp keeps old messages. If your phone was off, you read them later. Redis keeps nothing here. Whoever isn't listening at that moment will never hear it.
 
 ## Terms used in this lesson
 <!-- bite: 7963fde4-5b84-424a-9d8a-423dee23dbcb -->
 
-1. **Publish/subscribe (pub/sub)**: This is a messaging style where publishers send messages to a named channel, and every subscriber to that channel receives them. Redis keeps nothing: published while nobody listens means gone, which Part 1's snapshot already forgives.
-2. **Fan-out**: This is one event being sent to many listeners — here, one channel message becoming writes onto ten held streams.
-3. **Stream ticket**: This is a short-lived, one-use secret a logged-in screen trades its access token for, then presents in the stream URL. It is worthless after 30 seconds or one use, which is what makes a URL safe to carry it.
-4. **GETDEL**: This is the Redis command that reads a key and deletes it in one step, so two requests can never both spend the same ticket.
+1. **`EventSource`**: The part of every browser that opens a stream, reads the messages, and comes back when the connection drops.
+2. **Ticket**: A secret that opens one stream, once, within 30 seconds.
+3. **Publish and subscribe (pub/sub)**: Somebody sends a message to a **channel**, and everybody who listens to that channel gets it. The sender doesn't know who listens.
+4. **`GETDEL`**: A Redis command that reads a key and deletes it in one step.
 
-## Step 1: logging in a browser stream — three ways out, one chosen
+## Step 1: a ticket for the browser
 <!-- bite: b4de57ed-cc81-42b9-ba42-0e39e48ea732 -->
 
-Every route uses `Authorization: Bearer <token>`, resolved by `AuthenticateFilter` into the `currentUser` request attribute the gate reads. The browser's `EventSource` **can't send custom headers**; its only inputs are the URL it opens. Three ways out:
+Why don't we just put the access token into the address, like `…/stream?token=eyJ…`? Because addresses get written down everywhere: in the logs of servers, and in the history of the browser. Whoever reads such a log could be Ada for 15 minutes.
 
-1. **Put the access token in the URL** (`?token=eyJ...`). Named and refused: URLs land in server logs, proxy logs and browser history, and the token is a 15-minute key to the account, refresh rights included. A log line should never be a credential.
-2. **A fetch-based SSE client** in the browser, which can send headers. It works, and some teams prefer it. You lose `EventSource`'s built-in reconnection unless the library rebuilds it — and then the reconnect-and-resnapshot dance of Part 1 is hand-written client code forever.
-3. **A short-lived, one-use stream ticket** (this subject's choice, the siblings' choice). The screen asks for a ticket with its normal token — a normal, gate-checked `POST` — then opens the stream with the ticket. `EventSource` keeps its reconnection, and the thing in the URL is worthless in 30 seconds or one use.
+So the page does it in two steps:
 
-The ticket store is a door with two twins, because the tickets must survive across servers exactly when pub/sub below does. `kitchen/StreamTickets.java`:
+1. It sends a normal `POST` request, with the token in the header as always, and gets a ticket.
+2. It opens the stream with `?ticket=…`.
+
+The ticket may be in a log, too. But by then somebody has used it, so it's worth nothing. `auth/StreamTickets.java`:
 
 ```java
-package com.mamaput.mamaput.kitchen;
+package com.mamaput.mamaput.auth;
 
-import com.mamaput.mamaput.auth.AuthUser;
+import java.time.Duration;
 import java.util.Optional;
 
+/** A ticket opens one stream, once, and only for a short time. That's why it may be in an address. */
 public interface StreamTickets {
 
-    record StoredTicket(AuthUser user, Long orderId) {
-    }
+    Duration GOOD_FOR = Duration.ofSeconds(30);
 
-    String issue(AuthUser user, Long orderId);
+    String give(long userId, String path);
 
-    Optional<StoredTicket> consume(String ticket);
+    /** Whose ticket this is. Empty if we don't know it, or if it's for another path. Either way it's used up now. */
+    Optional<Long> take(String ticket, String path);
 }
 ```
 
-The Redis twin lives on the **limits Redis** (`mama.put.limits-redis-url`, 6379, `noeviction`) — argued aloud against the cache Redis: the cache server is allowed to evict under pressure (`allkeys-lru`, Caching 1), and an evicted ticket is a screen refused for no reason anyone can see in a log; the limits server evicts nothing, which is also why pub/sub below shares it. One GETDEL consumes atomically:
+![The page sends a POST with its normal token and gets a ticket for one stream. It opens the stream with the ticket in the address. Redis reads the ticket and deletes it in one step. If somebody uses the same ticket again, or after 30 seconds, or for another stream, the answer is 401.](../../../images/sb9-ticket.svg)
+
+## Step 1: where the tickets are
+<!-- bite: be48fb81-1a3c-4168-befa-4970bb040bdc -->
+
+Copy A may give the ticket, and copy B may get it back. So they belong in a Redis. But in which one? The first one throws keys away when it's full, and then a screen would be refused for no reason. So we take the second one, where the wrong passwords are counted.
+
+So far, `RedisBuckets` had that connection for itself. We move it into its own class, `shared/SafeRedis.java`:
 
 ```java
-package com.mamaput.mamaput.kitchen;
+package com.mamaput.mamaput.shared;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.mamaput.mamaput.auth.AuthUser;
-import java.lang.System.Logger;
-import java.lang.System.Logger.Level;
-import java.security.SecureRandom;
+import io.lettuce.core.resource.ClientResources;
+import io.lettuce.core.resource.Delay;
 import java.time.Duration;
-import java.util.Base64;
-import java.util.Optional;
+import org.springframework.beans.factory.DisposableBean;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.context.annotation.Profile;
+import org.springframework.data.redis.connection.lettuce.LettuceClientConfiguration;
+import org.springframework.data.redis.connection.lettuce.LettuceConnectionFactory;
 import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.stereotype.Component;
 
-public class RedisStreamTickets implements StreamTickets {
+/** The Redis that never throws a key away. The other one, for copies, belongs to RedisCache. */
+@Component
+@Profile("postgres")
+public class SafeRedis implements DisposableBean {
 
-    private static final Logger LOGGER = System.getLogger(RedisStreamTickets.class.getName());
-    private static final Duration TICKET_TTL = Duration.ofSeconds(30);
+    // When Redis is away, look for it every second. By itself, the client waits longer each time, up to 30 seconds.
+    private final ClientResources resources =
+            ClientResources.builder().reconnectDelay(Delay.constant(Duration.ofSeconds(1))).build();
+    private final LettuceConnectionFactory connection;
+    private final StringRedisTemplate commands;
 
-    private final StringRedisTemplate redis;
-    private final ObjectMapper objectMapper;
-    private final SecureRandom random = new SecureRandom();
+    public SafeRedis(@Value("${mama.put.limits-redis-url}") String url) {
+        connection = new LettuceConnectionFactory(LettuceConnectionFactory.createRedisConfiguration(url),
+                LettuceClientConfiguration.builder().clientResources(resources)
+                        .commandTimeout(Duration.ofMillis(200)).build());
+        connection.afterPropertiesSet();
+        connection.start();
+        commands = new StringRedisTemplate(connection);
+    }
 
-    public RedisStreamTickets(StringRedisTemplate redis, ObjectMapper objectMapper) {
-        this.redis = redis;
-        this.objectMapper = objectMapper;
+    public LettuceConnectionFactory connection() {
+        return connection;
+    }
+
+    public StringRedisTemplate commands() {
+        return commands;
     }
 
     @Override
-    public String issue(AuthUser user, Long orderId) {
+    public void destroy() {
+        connection.destroy();
+        resources.shutdown();
+    }
+}
+```
+
+**Why every second?** Without that line, the Redis client waits longer after each try: 1 second, 2, 4, 8, and in the end 30. Redis was back, and our kitchen still got no tickets for half a minute.
+
+In `shared/RedisBuckets.java`, the connection, its settings and `destroy` go away. This is what's left at the top:
+
+```java
+    private final StringRedisTemplate redis;
+    private final TokenBuckets own = new TokenBuckets();   // what this copy of the app has allowed
+
+    public RedisBuckets(SafeRedis redis) {
+        this.redis = redis.commands();
+```
+
+Now the tickets, `auth/RedisStreamTickets.java`:
+
+```java
+package com.mamaput.mamaput.auth;
+
+import com.mamaput.mamaput.shared.SafeRedis;
+import java.security.SecureRandom;
+import java.util.Base64;
+import java.util.Optional;
+import org.springframework.context.annotation.Profile;
+import org.springframework.dao.DataAccessException;
+import org.springframework.stereotype.Component;
+
+@Component
+@Profile("postgres")
+public class RedisStreamTickets implements StreamTickets {
+
+    private final SafeRedis redis;
+    private final SecureRandom random = new SecureRandom();
+
+    public RedisStreamTickets(SafeRedis redis) {
+        this.redis = redis;
+    }
+
+    @Override
+    public String give(long userId, String path) {
         byte[] bytes = new byte[24];
         random.nextBytes(bytes);
-        String ticket = Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
+        String ticket = Base64.getUrlEncoder().encodeToString(bytes);
         try {
-            redis.opsForValue().set("stream-ticket:" + ticket,
-                    objectMapper.writeValueAsString(new StoredTicket(user, orderId)), TICKET_TTL);
-        } catch (JsonProcessingException ex) {
-            throw new IllegalStateException("stream ticket could not be written", ex);
+            redis.commands().opsForValue().set("ticket:" + ticket, userId + " " + path, GOOD_FOR);
+        } catch (DataAccessException ex) {
+            throw new NoTicketsException();
         }
         return ticket;
     }
 
     @Override
-    public Optional<StoredTicket> consume(String ticket) {
-        if (ticket == null || ticket.isBlank()) {
-            return Optional.empty();
-        }
-        String stored = redis.opsForValue().getAndDelete("stream-ticket:" + ticket);
-        if (stored == null) {
-            return Optional.empty();
-        }
+    public Optional<Long> take(String ticket, String path) {
+        String found;
         try {
-            return Optional.ofNullable(objectMapper.readValue(stored, StoredTicket.class));
-        } catch (JsonProcessingException ex) {
-            LOGGER.log(Level.WARNING, "stream ticket unreadable: {0}", ex.getMessage());
+            found = redis.commands().opsForValue().getAndDelete("ticket:" + ticket);   // one step, so it works once
+        } catch (DataAccessException ex) {
+            throw new NoTicketsException();
+        }
+        if (found == null || !found.endsWith(" " + path)) {
             return Optional.empty();
         }
+        return Optional.of(Long.valueOf(found.substring(0, found.indexOf(' '))));
     }
 }
 ```
 
-`getAndDelete` is GETDEL in Spring Data Redis spelling: one command, so a double-opened tab or a retried request can spend a ticket only once. The in-memory twin is the same contract over a `ConcurrentHashMap` with the injected `Clock` judging expiry on consume — it is what every test uses, and what a server runs when the limits Redis property is unset (Step 3's configuration says so out loud rather than silently).
+**Why one step?** If we first read the ticket and then deleted it, 20 people could all read it before the first one deletes it. We tried it, and all 20 got in.
 
-No migration is derived here, argued in one breath: a ticket is an ephemeral 30-second secret, and the honest places for it are a TTL store or — the rejected alternative — a Postgres table needing a sweeper job to delete its corpses and a `GETDEL`-equivalent `DELETE ... RETURNING` to stay atomic. Redis already does both natively; adding a table would buy durability a 30-second secret cannot spend.
+**Why is the path in there?** Then a ticket for order 42 doesn't open order 43.
 
-The marker annotation and its refusal, in the door's established shapes:
+## Step 1: tickets without Redis
+<!-- bite: c0cee797-617f-42c8-b27b-15cadd4fce90 -->
+
+`auth/InMemoryStreamTickets.java`, for when you run the app without PostgreSQL:
 
 ```java
 package com.mamaput.mamaput.auth;
 
-import java.lang.annotation.ElementType;
-import java.lang.annotation.Retention;
-import java.lang.annotation.RetentionPolicy;
-import java.lang.annotation.Target;
+import java.time.Clock;
+import java.time.Instant;
+import java.util.Map;
+import java.util.Optional;
+import java.util.UUID;
+import java.util.concurrent.ConcurrentHashMap;
+import org.springframework.context.annotation.Profile;
+import org.springframework.stereotype.Component;
 
-@Target(ElementType.METHOD)
-@Retention(RetentionPolicy.RUNTIME)
-public @interface RequiresStreamTicket {
+@Component
+@Profile("!postgres")
+public class InMemoryStreamTickets implements StreamTickets {
+
+    private record Ticket(long userId, String path, Instant end) {
+    }
+
+    private final Map<String, Ticket> tickets = new ConcurrentHashMap<>();
+    private final Clock clock;
+
+    public InMemoryStreamTickets(Clock clock) {
+        this.clock = clock;
+    }
+
+    @Override
+    public String give(long userId, String path) {
+        Instant now = clock.instant();
+        tickets.values().removeIf(ticket -> !now.isBefore(ticket.end()));   // nobody used these in time
+        String ticket = UUID.randomUUID().toString();
+        tickets.put(ticket, new Ticket(userId, path, now.plus(GOOD_FOR)));
+        return ticket;
+    }
+
+    @Override
+    public Optional<Long> take(String ticket, String path) {
+        return Optional.ofNullable(tickets.remove(ticket))
+                .filter(found -> clock.instant().isBefore(found.end()) && found.path().equals(path))
+                .map(Ticket::userId);
+    }
+}
+```
+
+And two errors, `auth/BadTicketException.java` and `auth/NoTicketsException.java`:
+
+```java
+package com.mamaput.mamaput.auth;
+
+import com.mamaput.mamaput.shared.ApiException;
+import com.mamaput.mamaput.shared.ErrorKind;
+
+public class BadTicketException extends ApiException {
+
+    public BadTicketException() {
+        super(ErrorKind.UNAUTHENTICATED, "bad-ticket", "This ticket is used, too old or for something else. Ask for a new one.");
+    }
 }
 ```
 
@@ -163,490 +272,877 @@ package com.mamaput.mamaput.auth;
 import com.mamaput.mamaput.shared.ApiException;
 import com.mamaput.mamaput.shared.ErrorKind;
 
-public class BadStreamTicketException extends ApiException {
+public class NoTicketsException extends ApiException {
 
-    public BadStreamTicketException() {
-        super(ErrorKind.UNAUTHENTICATED, "bad-stream-ticket", "Ask for a new stream ticket.");
+    public NoTicketsException() {
+        super(ErrorKind.BUSY, "no-tickets", "We can't open streams right now. Try again in a moment.");
     }
 }
 ```
 
-## Step 2: the ticket interceptor — in front of the gate, not instead of it
-<!-- bite: b86aa08d-a793-41b6-be7e-f407fe8a3ea4 -->
+## Step 1: the route for tickets
+<!-- bite: 180a5ce5-2046-4bd3-805a-66a5796b9b79 -->
 
-Here is this subject's nicest divergence from the siblings, pinned: **Express needed a whole middleware replacing `requireUser` on stream routes; Spring needs one `HandlerInterceptor` registered *before* the existing gate, after which the gate cannot tell a ticket login from a header login.** The interceptor consumes the ticket and stashes the user under the same `AuthenticateFilter.CURRENT_USER` attribute the header path uses; `GateInterceptor` then applies `@RequiresPermission` / `@RequiresLogin` exactly as it does everywhere else, untouched:
+`auth/TicketRequest.java`. Only our two kinds of streams are allowed:
 
 ```java
 package com.mamaput.mamaput.auth;
 
-import jakarta.servlet.http.HttpServletRequest;
-import jakarta.servlet.http.HttpServletResponse;
-import java.util.Optional;
-import com.mamaput.mamaput.kitchen.StreamTickets;
-import org.springframework.stereotype.Component;
-import org.springframework.web.method.HandlerMethod;
-import org.springframework.web.servlet.HandlerInterceptor;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Pattern;
 
-@Component
-public class StreamTicketInterceptor implements HandlerInterceptor {
+/** Which stream do you want to open? */
+public record TicketRequest(
+        @NotNull(message = "path is required")
+        @Pattern(regexp = "/kitchen/orders/stream|/orders/\\d{1,18}/stream", message = "there's no such stream")
+        String path) {
+}
+```
 
-    /** The order a customer ticket was issued for, when it carries one. */
-    public static final String STREAM_ORDER_ID = "streamOrderId";
+`auth/TicketView.java`:
+
+```java
+package com.mamaput.mamaput.auth;
+
+public record TicketView(String ticket, long expiresIn) {
+}
+```
+
+`auth/StreamTicketsController.java`:
+
+```java
+package com.mamaput.mamaput.auth;
+
+import com.mamaput.mamaput.shared.Envelope;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.ResponseStatus;
+import org.springframework.web.bind.annotation.RestController;
+
+@Tag(name = "Streams")
+@RestController
+public class StreamTicketsController {
 
     private final StreamTickets tickets;
 
-    public StreamTicketInterceptor(StreamTickets tickets) {
+    public StreamTicketsController(StreamTickets tickets) {
         this.tickets = tickets;
     }
 
-    @Override
-    public boolean preHandle(HttpServletRequest request,
-                             HttpServletResponse response,
-                             Object handler) {
-        if (!(handler instanceof HandlerMethod method)) {
-            return true;
-        }
-        if (method.getMethodAnnotation(RequiresStreamTicket.class) == null) {
-            return true;                                    // ordinary route: not our business
-        }
-        Optional<StreamTickets.StoredTicket> stored = tickets.consume(request.getParameter("ticket"));
-        if (stored.isEmpty()) {
-            throw new BadStreamTicketException();           // 401 bad-stream-ticket, via the advice
-        }
-        request.setAttribute(AuthenticateFilter.CURRENT_USER, stored.get().user());
-        if (stored.get().orderId() != null) {
-            request.setAttribute(STREAM_ORDER_ID, stored.get().orderId());
-        }
-        return true;
+    @Operation(summary = "A ticket for a browser, which can't send a token when it opens a stream")
+    @PostMapping("/stream-tickets")
+    @ResponseStatus(HttpStatus.CREATED)
+    @RequiresLogin
+    public Envelope<TicketView> give(AuthUser currentUser, @Valid @RequestBody TicketRequest input) {
+        String ticket = tickets.give(currentUser.id(), input.path());
+        return new Envelope<>(new TicketView(ticket, StreamTickets.GOOD_FOR.toSeconds()), null);
     }
 }
 ```
 
-Registration is one line in the order that matters — ticket interceptor *before* the gate, both on the existing interceptor chain:
+We don't ask here whether this person may see that stream. Why not? Because we ask when the stream is opened. The ticket only says who you are.
+
+## Step 2: let the ticket in
+<!-- bite: b86aa08d-a793-41b6-be7e-f407fe8a3ea4 -->
+
+The login filter gets a second way in. In `auth/AuthenticateFilter.java`, the constructor takes the `StreamTickets` as well, and then:
 
 ```java
-        registry.addInterceptor(streamTicketInterceptor);
-        registry.addInterceptor(gateInterceptor);
+    protected void doFilterInternal(HttpServletRequest request,
+                                    HttpServletResponse response,
+                                    FilterChain chain) throws ServletException, IOException {
+        String header = request.getHeader("Authorization");
+        if (header != null) {
+            authenticate(request, header);
+        } else if (request.getMethod().equals("GET") && request.getRequestURI().endsWith("/stream")
+                && request.getParameter("ticket") != null) {
+            authenticateByTicket(request);
+        }
+        chain.doFilter(request, response);
 ```
-
-(The line above extends `WebConfig.addInterceptors`; the gate's own registration is unchanged, and because the ticket interceptor no-ops on unannotated handlers it is safe on the global chain.) Two consequences worth naming. First, the stream handlers keep their gate annotations — `@RequiresPermission(Action.KITCHEN_WATCH)` on the kitchen stream, `@RequiresLogin` on the customer stream — so the route audit classifies them into the *same* three sets as every other handler, with no fourth "ticket" bucket and no unclassified gap for an auditor to miss. Second, `AuthenticateFilter` runs first and finds no header on an `EventSource` request: no stash, no failure, and the gate would refuse with `login-required` if the ticket interceptor somehow ran second. Order is the mechanism; say it in the code review.
-
-The ticket-issuing route is an ordinary gated `POST` in `KitchenController` (its constructor gains the `StreamTickets` door). This is the one new permission operation of the lesson's pair:
 
 ```java
-    public record TicketView(String ticket, int expiresInSeconds) {
-    }
-
-    @PostMapping("/stream-tickets")
-    @RequiresPermission(Action.KITCHEN_WATCH)
-    public ResponseEntity<Envelope<TicketView>> ticket(AuthUser currentUser) {
-        String ticket = tickets.issue(currentUser, null);
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(new Envelope<>(new TicketView(ticket, 30), null));
+    private void authenticate(HttpServletRequest request, String header) {
+        if (!header.startsWith("Bearer ") || header.length() == "Bearer ".length()) {
+            request.setAttribute(AUTH_FAILURE, "bad-authorization-header");
+            return;
+        }
+        try {
+            AuthUser claims = accessTokens.verify(header.substring("Bearer ".length()));
+            letIn(request, Optional.of(claims.id()), "invalid-token");
+        } catch (InvalidTokenException ex) {
+            request.setAttribute(AUTH_FAILURE, "invalid-token");
+        }
     }
 ```
 
-(with `import org.springframework.http.HttpStatus;`, `org.springframework.http.ResponseEntity;` and `com.mamaput.mamaput.shared.Envelope;` joining the controller's imports). Rate limiting rides along free: opening streams is one request each through `RateLimitFilter`, and ticket minting is a normal POST behind the general bucket — a script minting thousands of tickets meets the same 600-per-900-seconds wall as any other caller.
+```java
+    private void authenticateByTicket(HttpServletRequest request) {
+        letIn(request, tickets.take(request.getParameter("ticket"), request.getRequestURI()), "bad-ticket");
+    }
+```
 
-When `EventSource` reconnects after a drop it reuses the same URL — with the ticket already spent — and gets `401 bad-stream-ticket`. So the screen's code listens for the error, fetches a new ticket, and opens a new `EventSource`. That client dance is three lines of browser JavaScript and is deliberately not printed as app code here: the *contract* it must honour (new ticket per reconnect, snapshot-first redraw) is what Part 1 already established.
+```java
+    private void letIn(HttpServletRequest request, Optional<Long> userId, String otherwise) {
+        Optional<User> row = userId.flatMap(users::findById);
+        if (row.isEmpty()) {
+            request.setAttribute(AUTH_FAILURE, otherwise);
+            return;
+        }
+        // The role comes from the freshly read row, not from the token's claim.
+        request.setAttribute(CURRENT_USER, new AuthUser(row.get().id(), row.get().role()));
+    }
+```
 
-## Worked example 1: one ticket, one use, thirty seconds
-<!-- bite: be48fb81-1a3c-4168-befa-4970bb040bdc -->
+After this filter, nobody can see the difference between a ticket and a token any more. The gate checks the permission as always, and so a customer with a real ticket for the kitchen still gets `403`.
 
-| Moment | Event | Result |
-|---|---|---|
-| t = 0 s | Screen POSTs `/kitchen/stream-tickets` with its Bearer token | ticket stored, TTL 30 s |
-| t = 5 s | `EventSource` opens with `?ticket=...` | GETDEL spends it; stream opens |
-| t = 6 s | A second tab opens with the same ticket (copied URL) | GETDEL finds nothing → `401 bad-stream-ticket` |
-| t = 10 s | Screen fetches a fresh ticket after a reconnect | stored, expires t = 40 s |
-| t = 41 s | A slow reconnect finally presents it | expired → `401 bad-stream-ticket` |
+In `auth/GateInterceptor.java`, there's one more thing that can go wrong:
 
-Read the t = 6 row twice: it is why the ticket may sit in a URL at all. A logged URL carries a secret that was single-use and is now dead — the log is harmless. A *token* in that logged URL would have been a 15-minute account key.
+```java
+            throw switch ((String) failure) {
+                case "bad-authorization-header" -> new BadAuthorizationHeaderException();
+                case "bad-ticket" -> new BadTicketException();
+                default -> new InvalidTokenException();
+            };
+```
 
-## Seeing a ticket spent
-<!-- bite: c0cee797-617f-42c8-b27b-15cadd4fce90 -->
-
-The ticket's whole life, which is short on purpose.
-
-![One-use stream tickets: the screen asks with its normal Bearer token and opens the stream with a 30 second single-use ticket; GETDEL spends it atomically so a second use or a presentation 31 seconds later gets 401; after a drop the screen asks for a fresh ticket.](../../../images/sb9-ticket.svg)
-
-## Step 3: more than one server — the container, not a raw connection
+## Step 3: tell all copies
 <!-- bite: 02804c3b-5dd8-44bb-a1f4-b75549640a68 -->
 
-Now the second limit. Two servers behind a load balancer: the tablet is connected to **server A**; Paystack's webhook for Ada's payment lands on **server B**; B's `settle` publishes into B's in-memory listener set, which the tablet is not in. Each server knows only its own connections, so the news must travel through something they all share: Redis pub/sub on the `kitchen` channel.
-
-The Spring divergence, argued aloud. Express hand-managed a publisher connection and a subscriber connection (a subscribing Redis connection can do nothing else, so ioredis needed two). Spring Data Redis offers the same raw material through `RedisMessageListenerContainer` — already on the classpath via the Redis starter Caching 1 added — which owns the subscribing connection, re-subscribes after drops, and accepts listeners at runtime. Three spellings offered themselves:
-
-1. **`RedisMessageListenerContainer`** (this subject's choice). One container per server, one listener for the channel, fans out to our in-memory listener set. Reconnection and resubscription are the container's problem, stated in its contract, not ours.
-2. **A raw Lettuce pub/sub connection** (`RedisPubSubConnection` listened to by hand) — named and rejected: it is the Express shape rebuilt in Java, including owning the "resubscribe after a drop" bookkeeping the container exists to own.
-3. **A Redis Stream instead of pub/sub** — named and deferred, honestly: Streams *keep* events, so a reconnecting screen could replay from `Last-Event-ID`. Part 1 already chose snapshot-over-replay for a thirty-order kitchen; Streams earn their complexity in the microservices part of the course, where events cross service boundaries. Deferred is not dismissed — it is queued behind its trigger.
-
-The twin behind the same `KitchenEvents` door:
+`kitchen/RedisNews.java`:
 
 ```java
 package com.mamaput.mamaput.kitchen;
 
-import com.fasterxml.jackson.core.JsonProcessingException;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import java.lang.System.Logger;
-import java.lang.System.Logger.Level;
-import java.time.Clock;
-import java.util.Set;
-import java.util.UUID;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.Consumer;
+import com.mamaput.mamaput.orders.OrderChanged;
+import com.mamaput.mamaput.shared.SafeRedis;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.beans.factory.DisposableBean;
+import org.springframework.boot.context.event.ApplicationReadyEvent;
+import org.springframework.context.annotation.Profile;
+import org.springframework.context.event.EventListener;
+import org.springframework.dao.DataAccessException;
 import org.springframework.data.redis.connection.Message;
-import org.springframework.data.redis.core.StringRedisTemplate;
+import org.springframework.data.redis.connection.MessageListener;
+import org.springframework.data.redis.connection.SubscriptionListener;
 import org.springframework.data.redis.listener.ChannelTopic;
 import org.springframework.data.redis.listener.RedisMessageListenerContainer;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.event.TransactionalEventListener;
 
-public class RedisKitchenEvents implements KitchenEvents {
+/** Tells every copy of the app which order changed. Each copy tells its own screens. */
+@Component
+@Profile("postgres")
+public class RedisNews implements MessageListener, SubscriptionListener, DisposableBean {
 
-    private static final Logger LOGGER = System.getLogger(RedisKitchenEvents.class.getName());
-    private static final String CHANNEL = "kitchen";
+    private static final Logger LOG = LoggerFactory.getLogger(RedisNews.class);
+    private static final String CHANNEL = "orders-changed";
 
-    private final StringRedisTemplate redis;
-    private final ObjectMapper objectMapper;
-    private final Clock clock;
-    private final Set<Consumer<KitchenEvent>> listeners = ConcurrentHashMap.newKeySet();
-    private final RedisMessageListenerContainer container;
+    private final SafeRedis redis;
+    private final Screens screens;
+    private final RedisMessageListenerContainer container = new RedisMessageListenerContainer();
+    private volatile boolean stopped;
 
-    public RedisKitchenEvents(StringRedisTemplate redis, ObjectMapper objectMapper, Clock clock) {
+    public RedisNews(SafeRedis redis, Screens screens) {
         this.redis = redis;
-        this.objectMapper = objectMapper;
-        this.clock = clock;
-        this.container = new RedisMessageListenerContainer();
-        this.container.setConnectionFactory(redis.getConnectionFactory());
-        this.container.addMessageListener(this::onMessage, ChannelTopic.of(CHANNEL));
-        this.container.afterPropertiesSet();
+        this.screens = screens;
+        container.setConnectionFactory(redis.connection());
+        container.addMessageListener(this, ChannelTopic.of(CHANNEL));   // one line to Redis, however many screens
+        container.afterPropertiesSet();
     }
 
-    @Override
-    public void publish(String type, Object data) {
-        KitchenEvent event = new KitchenEvent(
-                clock.millis() + "-" + UUID.randomUUID().toString().substring(0, 8), type, data);
-        try {
-            redis.convertAndSend(CHANNEL, objectMapper.writeValueAsString(event));
-        } catch (JsonProcessingException | RuntimeException ex) {
-            // Best-effort by design (Part 1): the order is in Postgres; the next snapshot carries it.
-            LOGGER.log(Level.WARNING, "kitchen publish failed for {0}: {1}", type, ex.getMessage());
-        }
-    }
-
-    @Override
-    public Runnable subscribe(Consumer<KitchenEvent> listener) {
-        listeners.add(listener);
-        return () -> listeners.remove(listener);
-    }
-
-    private void onMessage(Message message, byte[] pattern) {
-        KitchenEvent event;
-        try {
-            event = objectMapper.readValue(message.getBody(), KitchenEvent.class);
-        } catch (JsonProcessingException ex) {
-            LOGGER.log(Level.WARNING, "kitchen message unreadable: {0}", ex.getMessage());
-            return;
-        }
-        for (Consumer<KitchenEvent> listener : listeners) {
-            try {
-                listener.accept(event);
-            } catch (RuntimeException ex) {
-                LOGGER.log(Level.WARNING, "kitchen listener failed for {0}: {1}",
-                        event.type(), ex.getMessage());
+    @EventListener(ApplicationReadyEvent.class)
+    public void listen() {
+        Thread.startVirtualThread(() -> {   // the app starts without Redis, too
+            while (!stopped) {
+                try {
+                    container.start();
+                    return;   // from now on, the container comes back by itself
+                } catch (RuntimeException ex) {
+                    LOG.warn("Redis doesn't answer, so we only hear our own news. We try again in 5 seconds.");
+                    container.stop();   // without this, the next start does nothing, and says nothing
+                    pause();
+                }
             }
+        });
+    }
+
+    private static void pause() {
+        try {
+            Thread.sleep(5000);
+        } catch (InterruptedException ex) {
+            Thread.currentThread().interrupt();
         }
     }
 
-    @jakarta.annotation.PreDestroy
-    public void close() {
+    @TransactionalEventListener(fallbackExecution = true)
+    public void tell(OrderChanged change) {
+        try {
+            redis.commands().convertAndSend(CHANNEL, String.valueOf(change.orderId()));
+        } catch (DataAccessException ex) {
+            LOG.warn("Redis can't pass on that order {} changed: {}", change.orderId(), ex.getClass().getSimpleName());
+            screens.orderChanged(change.orderId());   // at least the screens that are connected to us
+        }
+    }
+
+    @Override
+    public void onMessage(Message message, byte[] pattern) {
+        screens.orderChanged(Long.parseLong(new String(message.getBody())));
+    }
+
+    /** Also runs when the connection is back after a break. Redis kept nothing for us, so everybody starts over. */
+    @Override
+    public void onChannelSubscribed(byte[] channel, long count) {
+        LOG.info("listening to {}", CHANNEL);
+        screens.startOver();
+    }
+
+    @Override
+    public void destroy() throws Exception {
+        stopped = true;
         container.destroy();
     }
 }
 ```
 
-Read the shape, not the lines: publishing is one `convertAndSend`; receiving is the container calling `onMessage`, which is Part 1's fan-out loop verbatim. **One subscription per server, however many screens**: the container subscribes once to `kitchen`; each screen is an entry in `listeners`. A hundred screens are a hundred set entries, not a hundred Redis subscriptions — Worked example 2 counts it.
+1. **Only the number of the order goes through Redis.** Each copy looks the order up itself. So there's no name or price in Redis, and nobody can get something old.
+2. **One line for each copy of the app**, not for each screen. With 3 copies and 10 screens, Redis sends each message 3 times, and each copy passes it on to its own screens.
+3. **When Redis is away**, we tell at least our own screens. The payment itself doesn't fail because of it.
+4. **When Redis is back**, we don't know what we've missed. So `onChannelSubscribed` gives everybody the whole list again.
+5. **`container.stop()` before the next try.** We found this one the hard way. After a start that failed, `start()` simply did nothing. There was no error, and there was no news either.
 
-Note also what the round trip does to `data`: a `KitchenOrderView` record published on server B arrives here as a Jackson `Map`. `SseEmitter`'s `data(Object)` conversion serialises a map to the same one-line JSON, so the screen cannot tell which server published — and Step 4's customer filter below is written to accept both shapes for exactly this reason.
+The background worker is the same program, so it tells the others, too. Until now, when *it* found a payment that Paystack had forgotten to tell us about, no screen heard of it.
 
-Which process publishes? `settle` runs in the web process (webhook, verify) *and* in the worker (the sweeper's re-check from Background Jobs 2). Both boot this same configuration — the worker is the same jar under the `worker` profile — so both publish to the same channel, and every web server passes it on. Anything that can publish can reach the kitchen.
+![Paystack's message reaches copy B, which has no kitchen screen. B saves the payment and then sends the number of the order to the channel orders-changed. Redis passes it on to A, B and C, one line each. A tells its 5 screens, B its 3, and C its 2.](../../../images/sb9-pubsub.svg)
 
-Configuration chooses the twin, and says so in a log line when it falls back — the conditional-presence switch Caching 2 built for the bucket store, reused:
+## Step 3: what changes around it
+<!-- bite: 40cd5499-5dce-45a5-8f41-a5ebf5c4e841 -->
+
+Without PostgreSQL there's only one copy, and no Redis. `kitchen/LocalNews.java`:
 
 ```java
 package com.mamaput.mamaput.kitchen;
 
-import com.fasterxml.jackson.databind.ObjectMapper;
-import java.lang.System.Logger;
-import java.lang.System.Logger.Level;
-import java.time.Clock;
-import org.springframework.beans.factory.annotation.Qualifier;
-import org.springframework.context.annotation.Bean;
-import org.springframework.context.annotation.Configuration;
-import org.springframework.data.redis.core.StringRedisTemplate;
-import org.springframework.beans.factory.ObjectProvider;
+import com.mamaput.mamaput.orders.OrderChanged;
+import org.springframework.context.annotation.Profile;
+import org.springframework.stereotype.Component;
+import org.springframework.transaction.event.TransactionalEventListener;
 
-@Configuration
-public class StreamConfig {
+/** Without PostgreSQL the orders are in this one program's memory, so nobody else has screens for them. */
+@Component
+@Profile("!postgres")
+public class LocalNews {
 
-    private static final Logger LOGGER = System.getLogger(StreamConfig.class.getName());
+    private final Screens screens;
 
-    @Bean
-    KitchenEvents kitchenEvents(
-            ObjectProvider<@Qualifier("limitsRedisTemplate") StringRedisTemplate> limits,
-            ObjectMapper objectMapper, Clock clock) {
-        StringRedisTemplate template = limits.getIfAvailable();
-        if (template == null) {
-            LOGGER.log(Level.WARNING,
-                    "limits Redis not configured: kitchen events run single-server in memory");
-            return new InMemoryKitchenEvents(clock);
-        }
-        return new RedisKitchenEvents(template, objectMapper, clock);
+    public LocalNews(Screens screens) {
+        this.screens = screens;
     }
 
-    @Bean
-    StreamTickets streamTickets(
-            ObjectProvider<@Qualifier("limitsRedisTemplate") StringRedisTemplate> limits,
-            ObjectMapper objectMapper, Clock clock) {
-        StringRedisTemplate template = limits.getIfAvailable();
-        if (template == null) {
-            return new InMemoryStreamTickets(clock);
-        }
-        return new RedisStreamTickets(template, objectMapper);
+    @TransactionalEventListener(fallbackExecution = true)
+    public void tell(OrderChanged change) {
+        screens.orderChanged(change.orderId());
     }
 }
 ```
 
-(`InMemoryKitchenEvents` loses its `@Component` annotation in this same change — two beans of one type is the ambiguity this configuration exists to prevent — and it gains nothing else; the hand-built tests keep constructing it directly.) The fallback is a *single-server mode*, stated in the log at boot, not a failure: Part 1's behaviour, honestly labelled. A production deployment that sets `mama.put.limits-redis-url` gets the multi-server feed; one that forgets gets the warning line and a kitchen that silently only works within a server — which is why the warning is there.
+In `kitchen/Screens.java`, `orderChanged` isn't a listener any more. It just gets the number. And there's a second method:
 
-## Worked example 2: ten screens, three servers, one subscription each
-<!-- bite: 88c5c31e-3ebf-4c4c-af82-9b56ac41f9bb -->
+```java
+    public void orderChanged(long orderId) {
+        screens.forEach(screen -> screen.tell(orderId));
+    }
+```
 
-Screens per server: A holds 5, B holds 3, C holds 2 — 10 screens. One `order.paid` is published by the server that settled it.
+```java
+    /** We may have missed something, so every screen gets its whole list again. */
+    public void startOver() {
+        screens.forEach(Screen::startOver);
+    }
+```
 
-| Question | Working | Answer |
-|---|---|---|
-| Redis subscriptions, subscribe-per-screen (rejected) | 10 screens | 10 |
-| Redis subscriptions, this design | 1 per server with screens | **3** (one per server, however many screens) |
-| Copies Redis delivers for one publish | one per subscribed server | 3 |
-| Stream writes for one publish | fan-out per server | **10** (5 + 3 + 2) |
-
-The design keeps Redis connections fixed while screens grow: subscribing is a per-server cost, writing is a per-screen cost, and only the cheap-linear one scales with audience.
-
-## Seeing pub/sub
-<!-- bite: 40cd5499-5dce-45a5-8f41-a5ebf5c4e841 -->
-
-The trace from Step 3, as a picture.
-
-![Pub/sub across servers: the tablet on server A hears nothing until server B publishes order paid on the Redis kitchen channel; each server holds one subscription and fans the event out to its own screens, so ten screens on three servers cost three subscriptions.](../../../images/sb9-pubsub.svg)
-
-## Step 4: limits on long-lived connections, counted
-<!-- bite: b298ae2e-f80a-4c60-95d9-425cd7cc87cf -->
-
-A stream holds a connection — and, in the servlet model, a Tomcat thread — for hours. The arithmetic from Part 1, now with customers:
-
-1. **Threads.** 250 customers watching their own orders (next step) spread over 3 servers is 84 held threads per server against Tomcat's default 200 — comfortable. 1,000 on one server is not. The mitigation order, when that day comes: raise the pool deliberately, then async dispatch for the stream handlers, then a reactive stream package. Named now so nobody discovers it during a launch.
-2. **Timeouts.** `server.requestTimeout`, where set, bounds how long a *request* may take to arrive; a bodyless GET arrives at once. What closes streams in practice is proxy idle timeouts — the 25-second heartbeat is the defence, and `SseEmitter(0L)` removes our own timeout from the fight.
-3. **Compression.** Nothing in this subject compresses responses, and the rule travels: never buffer `text/event-stream` behind a compressor; if a proxy compresses, exempt the stream content type there.
-4. **Counting.** `KitchenStreamService.openStreamCount()` is the number: up on open, down on close, graphed by observability. A line that only goes up is a leak with a graph attached.
-5. **Shutdown.** `closeAll()` at `@PreDestroy` (Part 1) completes every emitter so screens reconnect to healthy servers with fresh snapshots, instead of waiting out proxy timeouts.
-
-## Step 5: a stream for customers too
+## Step 4: a stream for Ada
 <!-- bite: 6a87c201-70a0-4f68-8e40-0f2238578574 -->
 
-Ada would like to see "being cooked… ready!" on her phone. Same building blocks, one new rule: her ticket carries the order id, and she may only watch her own order. The ticket-issuing route grows a sibling in `OrdersController` — login-gated, whose service check is Authorization 2's ownership collapse: `orders.get(actor, orderId)` throws `OrderNotFoundException` for anyone else's order, so Ada probing Bayo's id learns nothing but "not found". The ticket itself is minted only after that check:
+Her phone is a screen, too. It only wants to hear about one order. Three methods in `kitchen/Screens.java` take the place of `open`:
 
 ```java
-    @PostMapping("/{orderId}/stream-tickets")
-    @RequiresLogin
-    public ResponseEntity<Envelope<KitchenController.TicketView>> orderTicket(
-            AuthUser currentUser, @PathVariable long orderId) {
-        orders.get(currentUser, orderId);              // 404 unless ORDER_READ allows it
-        String ticket = tickets.issue(currentUser, orderId);
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(new Envelope<>(new KitchenController.TicketView(ticket, 30), null));
+    /** For the wall in the kitchen: all orders to cook. */
+    public SseEmitter openKitchen(AuthUser actor) {
+        return open(actor, most, orderId -> true, () -> orders.toCook(actor));
     }
 ```
 
-(`OrdersController` gains the `StreamTickets` door by constructor injection for this method; the nested `TicketView` record is reused rather than copied — one ticket shape, two minting routes.)
-
-The customer stream handler carries both annotations — ticket first (interceptor order from Step 2), gate second — and the ticket's order must match the path's, checked before any emitter exists:
-
 ```java
-    @GetMapping("/{orderId}/stream")
-    @RequiresLogin
-    @RequiresStreamTicket
-    public SseEmitter streamMine(AuthUser currentUser, HttpServletRequest request,
-                                  @PathVariable long orderId) {
-        Object ticketOrder = request.getAttribute(StreamTicketInterceptor.STREAM_ORDER_ID);
-        if (!(ticketOrder instanceof Long id) || id.longValue() != orderId) {
-            throw new BadStreamTicketException();
-        }
-        return streams.openCustomer(currentUser, orderId);
+    /** For the phone of the customer: this one order. A tenth of the places always stays free for the kitchen. */
+    public SseEmitter openOrder(AuthUser actor, long orderId) {
+        orders.get(actor, orderId);   // 404 if it's somebody else's
+        return open(actor, most * 9 / 10, changed -> changed == orderId, () -> List.of(orders.get(actor, orderId)));
     }
 ```
 
-`KitchenStreamService` lifts Part 1's subscribe-first machinery into one private helper in this change — `open()` becomes three lines over it — and the customer stream is its second caller, filtering by payload id and completing itself once the order is collected (there is nothing more to say). The id extraction accepts both the in-memory record payload and the Redis round-tripped `Map` from Step 3. (`KitchenStreamService` gains `import com.mamaput.mamaput.orders.Order;` and `import com.mamaput.mamaput.orders.OrderStatusView;` for the snapshot and filter lines; Part 1's `open()` is otherwise rewritten as `openBuffered(() -> orders.openForKitchen(actor).stream().map(KitchenOrderView::of).toList(), event -> true, event -> false)` returning the handle's emitter.)
-
 ```java
-    public SseEmitter openCustomer(AuthUser actor, long orderId) {
-        Order order = orders.get(actor, orderId);       // 404 collapse, again, inside the service
-        StreamHandle handle = openBuffered(
-                () -> new OrderStatusView(order.id(), order.status()),
-                event -> eventOrderId(event) == orderId,
-                event -> "collected".equals(eventStatus(event)));
-        if ("collected".equals(order.status())) {
-            handle.connection().complete();
+    private SseEmitter open(AuthUser actor, int places, LongPredicate wanted, Supplier<List<Order>> allOrders) {
+        long theirs = screens.stream().filter(screen -> screen.ownerId() == actor.id()).count();
+        if (screens.size() >= places || theirs >= MOST_PER_PERSON) {
+            throw new TooManyScreensException();   // each one costs memory, and that's not endless
         }
-        return handle.emitter();
-    }
-
-    private record StreamHandle(SseEmitter emitter, KitchenStreamConnection connection) {
-    }
-
-    private StreamHandle openBuffered(java.util.function.Supplier<Object> snapshotSource,
-                                      java.util.function.Predicate<KitchenEvent> keep,
-                                      java.util.function.Predicate<KitchenEvent> finishAfter) {
-        SseEmitter emitter = new SseEmitter(0L);
-        Object lock = new Object();
-        List<KitchenEvent> buffered = new ArrayList<>();
-        boolean[] live = {false};
-        Runnable[] unsubscribe = new Runnable[1];
-        KitchenStreamConnection[] self = new KitchenStreamConnection[1];
-
-        Consumer<KitchenEvent> listener = event -> {
-            synchronized (lock) {
-                if (!keep.test(event)) {
-                    return;
-                }
-                if (!live[0]) {
-                    buffered.add(event);
-                    return;
-                }
-                if (self[0].sendEvent(event) && finishAfter.test(event)) {
-                    self[0].complete();
-                }
+        SseEmitter emitter = new SseEmitter(life.toMillis());
+        Screen screen = new Screen(actor.id(), wanted, emitter, ping,
+                () -> allOrders.get().stream().map(this::view).toList(),
+                orderId -> view(orders.get(actor, orderId)));
+        emitter.onTimeout(emitter::complete);
+        emitter.onCompletion(screen::close);
+        screens.add(screen);   // first we listen, and only then the thread looks into the database
+        Thread.startVirtualThread(() -> {
+            try {
+                screen.run();
+            } finally {
+                screens.remove(screen);
             }
-        };
-
-        KitchenStreamConnection connection = new KitchenStreamConnection(emitter, () -> {
-            Runnable undo = unsubscribe[0];
-            if (undo != null) {
-                undo.run();
-            }
-            connections.remove(self[0]);
         });
-        self[0] = connection;
-        unsubscribe[0] = events.subscribe(listener);
-        connections.add(connection);
-
-        Object snapshot = snapshotSource.get();
-        synchronized (lock) {
-            connection.sendSnapshot(snapshot);
-            for (KitchenEvent event : buffered) {
-                if (connection.sendEvent(event) && finishAfter.test(event)) {
-                    connection.complete();
-                    break;
-                }
-            }
-            buffered.clear();
-            live[0] = true;
-        }
-        return new StreamHandle(emitter, connection);
-    }
-
-    private static long eventOrderId(KitchenEvent event) {
-        if (event.data() instanceof KitchenOrderView view) {
-            return view.id();
-        }
-        if (event.data() instanceof com.mamaput.mamaput.orders.OrderStatusView view) {
-            return view.id();
-        }
-        if (event.data() instanceof java.util.Map<?, ?> map
-                && map.get("id") instanceof Number number) {
-            return number.longValue();
-        }
-        return -1;
-    }
-
-    private static String eventStatus(KitchenEvent event) {
-        if (event.data() instanceof KitchenOrderView view) {
-            return view.status();
-        }
-        if (event.data() instanceof com.mamaput.mamaput.orders.OrderStatusView view) {
-            return view.status();
-        }
-        if (event.data() instanceof java.util.Map<?, ?> map
-                && map.get("status") instanceof String status) {
-            return status;
-        }
-        return null;
+        return emitter;
     }
 ```
 
-Filtering by id on each server is fine at Mama Put's size; a very large system would publish per-order channels (`order:42`) so servers only receive what their listeners care about — WebSockets 2 makes exactly that move for chat, where the count is higher.
+At the top of the class:
 
-The pin moves by three operations, derived in the open by replacing each count as its route lands:
+```java
+    private static final int MOST_PER_PERSON = 10;
+```
 
-- `POST /kitchen/stream-tickets` — `@RequiresPermission(KITCHEN_WATCH)`: permission 31 → 32.
-- `POST /orders/{orderId}/stream-tickets` — `@RequiresLogin`, ownership in the service: login 7 → 8.
-- `GET /orders/{orderId}/stream` — `@RequiresLogin` with the ticket interceptor in front: login 8 → 9.
+1. **`orders.get(actor, orderId)`** is the check that we've had since Authorization 2. If it's somebody else's order, the answer is `404`.
+2. **At most 10 for one person.** Otherwise somebody could open 500 streams and take every place.
+3. **A tenth is always kept for the kitchen.** On a busy Friday, 450 phones may be connected. The cook must still get in.
 
-Part 1 ended at 53 = 15 public + 7 login + 31 permission. This lesson: 53 + 1 + 1 + 1 = **56** = 15 public + 9 login + 32 permission, policy cells unchanged at 33 (no new action: the ticket route reuses `KITCHEN_WATCH`, ownership stays in the services). The contract test moves in the same change: `assertEquals(56, countOperations(document))`, and `RouteAuditTest`'s sets gain the three mappings in their buckets — both stream routes carry `@RequiresLogin`, so they land in the login set, with a comment naming the ticket interceptor as the stream's second lock.
+In `kitchen/Screen.java`, the constructor takes two more things, and `tell` asks first:
 
-## Step 6: testing
+```java
+    Screen(long ownerId, LongPredicate wanted, SseEmitter emitter, Duration ping,
+           Supplier<Object> allOrders, LongFunction<Object> oneOrder) {
+        this.ownerId = ownerId;
+        this.wanted = wanted;
+        this.emitter = emitter;
+        this.ping = ping;
+        this.allOrders = allOrders;
+        this.oneOrder = oneOrder;
+        startOver();
+```
+
+```java
+    /** Never waits. If this screen is far behind, it gets the whole list again instead. */
+    synchronized void tell(long orderId) {
+        if (wanted.test(orderId) && !news.offer(orderId)) {
+            startOver();
+        }
+    }
+```
+
+It also gets the two fields, `private final long ownerId;` and `private final LongPredicate wanted;`, and a method `ownerId()` that gives the first one back.
+
+`KitchenController` now has a stream for customers in it, so we call it `kitchen/StreamsController.java`:
+
+```java
+package com.mamaput.mamaput.kitchen;
+
+import com.mamaput.mamaput.auth.Action;
+import com.mamaput.mamaput.auth.AuthUser;
+import com.mamaput.mamaput.auth.RequiresLogin;
+import com.mamaput.mamaput.auth.RequiresPermission;
+import io.swagger.v3.oas.annotations.Operation;
+import io.swagger.v3.oas.annotations.tags.Tag;
+import org.springframework.http.MediaType;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
+
+@Tag(name = "Streams")
+@RestController
+public class StreamsController {
+
+    private final Screens screens;
+
+    public StreamsController(Screens screens) {
+        this.screens = screens;
+    }
+
+    @Operation(summary = "The orders to cook, and then every change, for as long as you stay connected")
+    @GetMapping(path = "/kitchen/orders/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    @RequiresPermission(Action.ORDER_LIST_ALL)
+    public ResponseEntity<SseEmitter> streamAll(AuthUser currentUser) {
+        return stream(screens.openKitchen(currentUser));
+    }
+
+    @Operation(summary = "One order, and then every change of it")
+    @GetMapping(path = "/orders/{orderId}/stream", produces = MediaType.TEXT_EVENT_STREAM_VALUE)
+    @RequiresLogin
+    public ResponseEntity<SseEmitter> streamOne(AuthUser currentUser, @PathVariable long orderId) {
+        return stream(screens.openOrder(currentUser, orderId));
+    }
+
+    private static ResponseEntity<SseEmitter> stream(SseEmitter emitter) {
+        return ResponseEntity.ok()
+                .header("X-Accel-Buffering", "no")   // tells nginx to pass each line on at once
+                .body(emitter);
+    }
+}
+```
+
+## Step 5: the page
+<!-- bite: b298ae2e-f80a-4c60-95d9-425cd7cc87cf -->
+
+Spring Boot shows every file in `src/main/resources/static/` to the browser. So this page is our kitchen screen, `static/kitchen.html`:
+
+```html
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>Mama Put: the kitchen</title>
+<style>
+  body { font: 1.3rem system-ui; max-width: 34rem; margin: 2rem auto; padding: 0 1rem; }
+  li { display: flex; justify-content: space-between; padding: .7rem 0; border-top: 1px solid #ccc; }
+  ul { padding: 0; } input, button { font: inherit; }
+</style>
+
+<h1>To cook</h1>
+<p id="state">Please log in.</p>
+<form id="login">
+  <input name="email" type="email" placeholder="Email" required>
+  <input name="password" type="password" placeholder="Password" required>
+  <button>Log in</button>
+</form>
+<ul id="list"></ul>
+
+<script>
+  const PATH = '/kitchen/orders/stream';
+  const byId = (id) => document.getElementById(id);
+  const orders = new Map();
+  let tokens, stream, lastSign;
+
+  async function post(path, body, headers = {}, method = 'POST') {
+    const answer = await fetch(path, { method, body: JSON.stringify(body),
+      headers: { 'Content-Type': 'application/json', ...headers } });
+    if (!answer.ok) throw new Error(`${path} says ${answer.status}`);
+    return (await answer.json()).data;
+  }
+
+  async function withLogin(path, body, method) {
+    if (Date.now() > tokens.until) keep(await post('/auth/refresh', { refreshToken: tokens.refreshToken }));
+    return post(path, body, { Authorization: `Bearer ${tokens.accessToken}` }, method);
+  }
+
+  function keep(answer) {   // a new token a minute before the old one ends
+    tokens = { ...answer, until: Date.now() + (answer.expiresIn - 60) * 1000 };
+  }
+
+  async function connect() {
+    try {
+      const { ticket } = await withLogin('/stream-tickets', { path: PATH });   // a new one each time
+      stream = new EventSource(`${PATH}?ticket=${ticket}`);
+    } catch (error) {
+      return comeBack();
+    }
+    lastSign = Date.now();
+    stream.addEventListener('ping', () => { lastSign = Date.now(); });
+    stream.addEventListener('all-orders', (event) => {
+      orders.clear();   // what we knew before may be wrong by now
+      JSON.parse(event.data).forEach(put);
+      show('Connected');
+    });
+    stream.addEventListener('order', (event) => { put(JSON.parse(event.data)); show('Connected'); });
+    stream.onerror = comeBack;
+  }
+
+  function comeBack() {
+    stream?.close();   // or the browser tries again with the old ticket
+    stream = null;
+    show('Not connected. Trying again…');
+    setTimeout(connect, 3000);
+  }
+
+  setInterval(() => {   // two pings are missing, so there's nobody at the other end
+    if (stream && Date.now() - lastSign > 60_000) comeBack();
+  }, 5000);
+
+  function put(order) {
+    if (order.status === 'pending') orders.set(order.id, order);
+    else orders.delete(order.id);
+  }
+
+  function show(state) {
+    byId('state').textContent = state;
+    byId('list').replaceChildren(...[...orders.values()].map((order) => {
+      const line = document.createElement('li');
+      line.append(`${order.id}: ${order.quantity} × ${order.dish}`);   // text, never HTML
+      const ready = document.createElement('button');
+      ready.textContent = 'Ready';
+      ready.onclick = () => withLogin(`/orders/${order.id}/status`, { status: 'ready' }, 'PATCH')
+        .catch((error) => show(error.message));
+      line.append(ready);
+      return line;
+    }));
+  }
+
+  byId('login').onsubmit = async (event) => {
+    event.preventDefault();
+    try {
+      keep(await post('/auth/login', Object.fromEntries(new FormData(event.target))));
+      event.target.hidden = true;
+      connect();
+    } catch (error) {
+      show(error.message);
+    }
+  };
+</script>
+```
+
+1. **A new ticket each time.** By itself, `EventSource` would come back to the same address. But that ticket is used. So on an error we close it, wait for 3 seconds, and start again with a new one.
+2. **`orders.clear()`** when the whole list comes. We trust it more than what we knew before.
+3. **We watch the pings.** If the Wi-Fi dies, the browser may not notice it for many minutes, because it's only waiting. When there was no sign for a minute, we connect again.
+4. **`line.append(text)`** and never `innerHTML`. If somebody calls a dish `<script>`, the page shows just that word.
+
+![The kitchen page in Firefox. It says "To cook" and "Connected", and shows two orders: 1, two plates of jollof rice, and 2, one plate of beans and plantain. Each one has a button that says "Ready".](../../../images/sb9-kitchen-page.png)
+
+## Step 6: the tests
 <!-- bite: 67cb5a67-7e61-45a9-bbc0-c6f3f7f3d3e5 -->
 
-1. **Tickets**: the in-memory twin with a fake clock — issue, consume works; second consume is empty; consume at +31 seconds is empty; the Redis twin's shape (GETDEL) is a live-check item, not a unit promise.
-2. **The interceptor before the gate**: a handler carrying `@RequiresStreamTicket` + `@RequiresPermission(KITCHEN_WATCH)` with no header and a valid ticket reaches the handler with `currentUser` stashed; with a spent ticket it answers `401 bad-stream-ticket` and the permission branch never runs.
-3. **Pub/sub fan-out**: `RedisKitchenEvents` over a fake template seam (or the in-memory twin for the fan-out loop itself): publish aggregates to every listener, one throwing listener does not starve the rest, and `openStreamCount()` returns to 0 after completion — Part 1's leak test, now across the Redis path.
-4. **The customer stream**: Ada's ticket for order 42 cannot open order 43's stream (ticket-order mismatch, `401`); Bayo's ticket request for Ada's order answers `404`.
+`auth/StreamTicketsTest.java` runs against the real second Redis:
 
-## The Java in this lesson
-<!-- bite: 7effaeb5-3e5d-4e5f-84ee-06f21b7833ef -->
+```java
+package com.mamaput.mamaput.auth;
 
-1. **`HandlerInterceptor` registered before the gate**: Interceptors run in registration order for `preHandle`. Stashing under the header path's own attribute name is what buys the untouched gate — the mechanism is ordering plus a shared constant, both visible in `WebConfig`.
-2. **`opsForValue().getAndDelete(key)`**: GETDEL — read-and-delete in one Redis command, so the one-use property is atomic rather than a get-then-delete race two tabs could win together.
-3. **`@Qualifier` + `ObjectProvider` for the optional Redis template**: The same presence switch Caching 2 used for the shared bucket — property set selects Redis, unset selects in-memory, and the choice is made in one `@Configuration` class.
-4. **`RedisMessageListenerContainer.addMessageListener(listener, ChannelTopic)`**: The container owns the subscribing connection and resubscription; our listener is a two-argument lambda receiving the raw `Message`. One container holds the one channel subscription per server.
-5. **`convertAndSend(...)` on `StringRedisTemplate`**: Publish is a template call beside the cache commands already used; its failure shape is `DataAccessException`, caught wide because a publish failure must degrade to "snapshot will carry it", never fail the payment that triggered it.
-6. **`@PreDestroy close()` on the Redis twin**: The container's shutdown is our `close()` calling `container.destroy()` — the subscription is released with the context instead of outliving it into a half-dead process. (The annotation lives on the Redis class, not a `destroyMethod` on the bean, because the in-memory twin has no container to destroy and a named destroy method would be demanded of both.)
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertThrows;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.mamaput.mamaput.shared.FakeClock;
+import com.mamaput.mamaput.shared.SafeRedis;
+import java.time.Duration;
+import java.util.Optional;
+import java.util.concurrent.Executors;
+import java.util.concurrent.atomic.AtomicInteger;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
+
+class StreamTicketsTest {
+
+    private static final String KITCHEN = "/kitchen/orders/stream";
+
+    private final SafeRedis redis = new SafeRedis(
+            System.getenv().getOrDefault("TEST_LIMITS_REDIS_URL", "redis://localhost:6381"));
+    private final FakeClock clock = new FakeClock();
+
+    @AfterEach
+    void cleanUp() {
+        redis.destroy();
+    }
+
+    private StreamTickets tickets(String kind) {
+        return kind.equals("redis") ? new RedisStreamTickets(redis) : new InMemoryStreamTickets(clock);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"redis", "memory"})
+    void aTicketWorksOnce(String kind) {
+        StreamTickets tickets = tickets(kind);
+        String ticket = tickets.give(7, KITCHEN);
+        assertEquals(Optional.of(7L), tickets.take(ticket, KITCHEN));
+        assertEquals(Optional.empty(), tickets.take(ticket, KITCHEN));
+        assertEquals(Optional.empty(), tickets.take("made-up", KITCHEN));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"redis", "memory"})
+    void aTicketForOneOrderOpensNoOther(String kind) {
+        StreamTickets tickets = tickets(kind);
+        String ticket = tickets.give(7, "/orders/42/stream");
+        assertEquals(Optional.empty(), tickets.take(ticket, "/orders/43/stream"));
+        assertEquals(Optional.empty(), tickets.take(tickets.give(7, "/orders/42/stream"), KITCHEN));
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {"redis", "memory"})
+    void twentyAtOnceAndOneGetsIn(String kind) {
+        StreamTickets tickets = tickets(kind);
+        String ticket = tickets.give(7, KITCHEN);
+        AtomicInteger in = new AtomicInteger();
+        try (var threads = Executors.newFixedThreadPool(20)) {
+            for (int i = 0; i < 20; i++) {
+                threads.submit(() -> tickets.take(ticket, KITCHEN).ifPresent(user -> in.incrementAndGet()));
+            }
+        }
+        assertEquals(1, in.get());
+    }
+
+    @Test
+    void afterThirtySecondsItIsWorthNothing() {
+        StreamTickets memory = tickets("memory");
+        String ticket = memory.give(7, KITCHEN);
+        clock.forward(Duration.ofSeconds(30));
+        assertEquals(Optional.empty(), memory.take(ticket, KITCHEN));
+
+        String inRedis = tickets("redis").give(7, KITCHEN);
+        long seconds = redis.commands().getExpire("ticket:" + inRedis);
+        assertTrue(seconds > 25 && seconds <= 30, seconds + " seconds");
+    }
+
+    @Test
+    void withoutRedisWeSaySo() {
+        SafeRedis nobody = new SafeRedis("redis://localhost:1");
+        try {
+            assertThrows(NoTicketsException.class, () -> new RedisStreamTickets(nobody).give(7, KITCHEN));
+        } finally {
+            nobody.destroy();
+        }
+    }
+}
+```
+
+## Step 6: the tests for Ada's stream
+<!-- bite: 88c5c31e-3ebf-4c4c-af82-9b56ac41f9bb -->
+
+`kitchen/OrderStreamTest.java`:
+
+```java
+package com.mamaput.mamaput.kitchen;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
+
+import com.mamaput.mamaput.TestUsers;
+import com.mamaput.mamaput.auth.AuthUser;
+import com.mamaput.mamaput.auth.Role;
+import com.mamaput.mamaput.auth.StreamTickets;
+import com.mamaput.mamaput.orders.Order;
+import com.mamaput.mamaput.orders.OrdersService;
+import com.mamaput.mamaput.orders.PlaceOrder;
+import com.mamaput.mamaput.shared.Transactions;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.UUID;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.web.server.LocalServerPort;
+import org.springframework.jdbc.core.JdbcTemplate;
+import org.springframework.test.context.ActiveProfiles;
+
+/** Ada follows her own order, with a ticket and with a real Redis. */
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = {
+        "mama.put.screen-ping=100ms", "mama.put.most-screens=20",
+        "mama.put.limits-redis-url=${TEST_LIMITS_REDIS_URL:redis://localhost:6381}"})
+@ActiveProfiles("postgres")
+class OrderStreamTest {
+
+    @LocalServerPort
+    int port;
+
+    @Autowired
+    OrdersService orders;
+
+    @Autowired
+    StreamTickets tickets;
+
+    @Autowired
+    Screens screens;
+
+    @Autowired
+    Transactions transactions;
+
+    @Autowired
+    TestUsers testUsers;
+
+    @Autowired
+    JdbcTemplate jdbc;
+
+    AuthUser ada;
+    AuthUser bayo;
+    AuthUser cook;
+    long dishId;
+    Order adas;
+    Order bayos;
+
+    @BeforeEach
+    void bothOrder() {
+        ada = testUsers.add(Role.CUSTOMER);
+        bayo = testUsers.add(Role.CUSTOMER);
+        cook = testUsers.add(Role.STAFF);
+        dishId = jdbc.queryForObject("INSERT INTO dishes (name, price_naira, portions_left) "
+                + "VALUES ('Order stream rice', 1000, 10) RETURNING id", Long.class);
+        adas = orders.place(ada, new PlaceOrder(dishId, 2), UUID.randomUUID().toString());
+        bayos = orders.place(bayo, new PlaceOrder(dishId, 1), UUID.randomUUID().toString());
+    }
+
+    @AfterEach
+    void cleanUp() throws InterruptedException {
+        for (int i = 0; i < 100 && screens.count() > 0; i++) {
+            Thread.sleep(50);   // the next test wants all places
+        }
+        jdbc.update("DELETE FROM orders WHERE dish_id = ?", dishId);
+        jdbc.update("DELETE FROM dishes WHERE id = ?", dishId);
+        jdbc.update("DELETE FROM users WHERE email LIKE '%@test.example'");
+    }
+
+    private Listener withTicket(AuthUser user, String path) throws Exception {
+        return new Listener(port, path + "?ticket=" + tickets.give(user.id(), path), null);
+    }
+
+    private static String path(Order order) {
+        return "/orders/" + order.id() + "/stream";
+    }
+
+    private void pay(Order order) {
+        transactions.inTransaction(() -> orders.markPaid(order.id(), order.totalNaira()));
+    }
+
+    @Test
+    void adaHearsAboutHerOrderAndNoOther() throws Exception {
+        try (Listener phone = withTicket(ada, path(adas))) {
+            assertTrue(phone.message().startsWith("all-orders [{\"id\":" + adas.id() + ","));
+            pay(bayos);
+            assertEquals("nothing", phone.message());
+            pay(adas);
+            orders.changeStatus(cook, adas.id(), "ready");
+            String last = phone.message();   // two changes this close together may both show the newest state
+            if (last.contains("pending")) {
+                last = phone.message();
+            }
+            assertTrue(last.startsWith("order {\"id\":" + adas.id() + ",") && last.contains("\"status\":\"ready\""), last);
+        }
+    }
+
+    @Test
+    void aTicketOpensOnlyWhatItsOwnerMaySee() throws Exception {
+        String path = path(adas);
+        try (Listener spy = withTicket(bayo, path)) {
+            assertEquals(404, spy.response.statusCode());
+        }
+        try (Listener customer = withTicket(ada, "/kitchen/orders/stream")) {
+            assertEquals(403, customer.response.statusCode());
+        }
+        try (Listener nobody = new Listener(port, path + "?ticket=made-up", null)) {
+            assertEquals(401, nobody.response.statusCode());
+            assertTrue(nobody.next().contains("bad-ticket"));
+        }
+        String ticket = tickets.give(ada.id(), path);
+        try (Listener first = new Listener(port, path + "?ticket=" + ticket, null);
+             Listener second = new Listener(port, path + "?ticket=" + ticket, null)) {
+            assertEquals(200, first.response.statusCode());
+            assertEquals(401, second.response.statusCode());
+        }
+    }
+
+    @Test
+    void customersCannotTakeEveryPlace() throws Exception {
+        List<Listener> open = new ArrayList<>();
+        try {
+            for (AuthUser user : List.of(ada, bayo)) {   // 20 places: 18 for customers, and 10 for one person
+                for (int i = 0; i < 10; i++) {
+                    open.add(withTicket(user, path(user == ada ? adas : bayos)));
+                }
+            }
+            assertEquals(18, open.stream().filter(phone -> phone.response.statusCode() == 200).count());
+            open.add(withTicket(cook, "/kitchen/orders/stream"));
+            assertEquals(200, open.getLast().response.statusCode());
+        } finally {
+            open.forEach(Listener::close);
+        }
+    }
+
+    @Test
+    void onePersonGetsTenPlaces() throws Exception {
+        List<Listener> open = new ArrayList<>();
+        try {
+            for (int i = 0; i < 11; i++) {
+                open.add(withTicket(ada, path(adas)));
+            }
+            assertEquals(503, open.removeLast().response.statusCode());
+            assertTrue(open.stream().allMatch(phone -> phone.response.statusCode() == 200));
+        } finally {
+            open.forEach(Listener::close);
+        }
+    }
+}
+```
+
+Some old tests change a little:
+
+1. `RedisBucketsTest`: one `SafeRedis` takes the place of its own connection, and both `RedisBuckets` get it.
+2. `ScreenTest`: `new Screen(1, orderId -> orderId != 13, emitter, …)`. So this screen doesn't want to hear about order 13, and it takes 101 orders to fill the queue.
+3. `MenuControllerTest`: a `@MockitoBean StreamTickets`, because the login filter needs it.
+4. `RouteAuditTest` and `OpenApiContractTest`: 55 routes. `POST /stream-tickets` and `GET /orders/{orderId}/stream` need a login.
+5. `PermissionsTableTest`: two more rows.
+
+`KitchenStreamTest` stays as it is. It runs without Redis, so now it also shows that our own screens hear the news then.
+
+## Trying it
+<!-- bite: b8a34f11-6799-4034-a85c-4a0c5ba36df0 -->
+
+Start both Redis servers and the app. Log in as somebody from the staff on `http://localhost:8080/kitchen.html`. Now pay an order. It's on the page.
+
+Then start the app a second time on another port, with the same settings:
+
+```bash
+SERVER_PORT=8082 java -jar target/mama-put-0.0.1-SNAPSHOT.jar
+```
+
+Open the page of the second one, and pay again through the first. Both pages show it.
+
+This is what we saw when we stopped the second Redis and started it again:
+
+| What we did | The screen |
+|---|---|
+| Started the app without this Redis | gets the list (with a token, because there are no tickets) |
+| "Ready" on the same copy | hears it |
+| Started Redis | gets the whole list again after 3 seconds |
+| Stopped Redis, and "ready" on the same copy | hears it |
+| Started Redis again | gets the whole list again after 1 second |
+
+We also stopped the app while the page was open in Firefox. It said "Not connected. Trying again…", and when the app was back, so was the page. Nobody had to touch it.
 
 ## Your project so far
 <!-- bite: e1eb90c4-12b6-40e9-a816-09b2c742ab6d -->
 
 ```text
-mama-put/
-└── src/main/java/com/mamaput/mamaput/
-    ├── kitchen/
-    │   ├── StreamTickets.java            ← NEW: issue/consume door, StoredTicket(user, orderId)
-    │   ├── RedisStreamTickets.java       ← NEW: 30 s TTL, GETDEL consume, on the limits Redis
-    │   ├── InMemoryStreamTickets.java    ← NEW: clock-judged twin for tests and Redis-less runs
-    │   ├── RedisKitchenEvents.java       ← NEW: one container subscription, fan-out in memory
-    │   ├── StreamConfig.java             ← NEW: twin selection + boot-time fallback warning
-    │   ├── InMemoryKitchenEvents.java    ← − @Component (config now chooses the twin)
-    │   ├── KitchenStreamService.java     ← + openCustomer (shared openBuffered helper)
-    │   └── KitchenController.java        ← + POST /stream-tickets (permission)
-    ├── orders/
-    │   └── OrdersController.java         ← + POST /{orderId}/stream-tickets, GET /{orderId}/stream (pin 56)
-    └── auth/
-        ├── RequiresStreamTicket.java     ← NEW: marker the interceptor reads
-        ├── BadStreamTicketException.java ← NEW: 401 bad-stream-ticket
-        └── StreamTicketInterceptor.java  ← NEW: consume, stash CURRENT_USER, before the gate
-    └── shared/
-        └── WebConfig.java                ← + ticket interceptor registered before gate
+mama-put/src/
+├── main/java/com/mamaput/mamaput/
+│   ├── auth/
+│   │   ├── StreamTickets · RedisStreamTickets · InMemoryStreamTickets        ← NEW
+│   │   ├── StreamTicketsController · TicketRequest · TicketView              ← NEW
+│   │   ├── BadTicketException · NoTicketsException                           ← NEW
+│   │   └── AuthenticateFilter · GateInterceptor      ← a ticket is a login, too
+│   ├── kitchen/
+│   │   ├── RedisNews · LocalNews                     ← NEW
+│   │   ├── StreamsController.java                    ← was KitchenController
+│   │   └── Screens · Screen                          ← one order, places for the kitchen
+│   └── shared/
+│       ├── SafeRedis.java                            ← NEW
+│       └── RedisBuckets.java                         ← uses it
+├── main/resources/static/kitchen.html                ← NEW
+└── test/java/com/mamaput/mamaput/
+    └── auth/StreamTicketsTest · kitchen/OrderStreamTest                      ← NEW
 ```
-
-Only the new and changed files are shown.
 
 ## Common pitfalls
 <!-- bite: 661bb652-85ea-42de-8109-89f33a3b76c1 -->
 
-1. **Access tokens in the URL.** They end up in logs for 15 minutes of account access. A one-use 30-second ticket is worthless by the time anyone reads the log.
-2. **Ticket check *after* the gate.** The gate sees no header user and refuses everything. The ticket interceptor stashes the user first; ordering is the mechanism.
-3. **In-memory events with more than one server.** The event happens on one server and the screen is on another. Go through Redis, and let the snapshot forgive publish failures.
-4. **One Redis subscription per screen.** Subscribe once per server through the container and fan out in memory; connections stay fixed as screens grow.
-5. **Reusing the access token's lifetime for the ticket.** A ticket should die in seconds and on first use; "it expires with the token" is how logged URLs become keys.
-6. **Sending more than the screen needs.** A wall tablet is a public place: order numbers and dishes, no names, no totals, no phone numbers.
+1. **A token in an address.** It ends up in logs, and it's good for 15 minutes.
+2. **Letting `EventSource` come back alone.** It uses the old ticket again, and gets `401`.
+3. **News only in the memory of one copy.** On your laptop all is well. With two copies, half of the orders don't show up.
+4. **Believing that pub/sub keeps messages.** After a break, start over with the whole list.
+5. **Many tabs.** With the older HTTP/1.1, a browser opens only 6 connections to one address at a time, and each open stream takes one. In the seventh tab, nothing loads any more. HTTP/2 doesn't have this limit.
 
 ## Check your understanding
 <!-- bite: b96d16bd-3a3e-4f6f-bba9-096842ac55ee -->
@@ -654,150 +1150,110 @@ Only the new and changed files are shown.
 Try each one before you open the answer.
 
 1. <!-- q: open id="3de553e7" -->
-   The tablet is on server A; the payment webhook arrives at server B. Trace how the order reaches the tablet.
+   The screen is connected to copy A, and Paystack's message reaches copy B. How does the order get to the screen?
 
    <details><summary>Answer</summary>
 
-   B's `settle` returns `"paid"` and publishes `order.paid` on the Redis `kitchen` channel. Redis delivers it to every subscribed server, including A's one container subscription. A fans it out to its in-memory listeners, and the tablet's connection writes it into its held response.
+   B saves the payment. After the commit it sends the number of the order to the channel. A listens to it, and puts the number into the queue of each of its screens. The screen's thread looks the order up and sends it.
 
    </details>
 
 2. <!-- q: mcq id="c9541765" -->
-   Why can't the stream route rely on the header alone, as every other route does?
+   Why does the browser need a ticket?
 
-   - [x] `EventSource` can't send an `Authorization` header
+   - [x] `EventSource` can't send our `Authorization` header, and a token doesn't belong in an address
    - [ ] Streams don't need a login
-   - [ ] The header is too long for a stream URL
-   - [ ] The gate is too slow for long-lived connections
+   - [ ] The token is too long for an address
+   - [ ] The login filter is too slow for streams
 
    <details><summary>Answer</summary>
 
-   `AuthenticateFilter` reads the `Authorization` header, and `EventSource` has no way to send one. The screen trades its normal token for a one-use, 30-second ticket; the ticket interceptor stashes the same `currentUser` attribute, and the gate proceeds unchanged.
+   `EventSource` only takes an address. A ticket may be in there, because it's worth nothing after the first use.
 
    </details>
 
-3. <!-- q: exact id="a0b4c489" answer="1" -->
-   A server has 40 kitchen and customer screens connected. With one container subscription per server, how many Redis subscriptions does that server hold for the `kitchen` channel?
+3. <!-- q: exact id="a0b4c489" answer="4" -->
+   The app runs 4 times. 40 screens are connected. An order changes. How many times does Redis send the message?
 
    <details><summary>Answer</summary>
 
-   **1**. Each screen is a listener entry in the server's set; the container's single subscription feeds them all.
+   **4** times, once to each copy of the app. The copies pass it on to the 40 screens.
 
    </details>
 
-4. <!-- q: open id="54119c6c" -->
-   Why does `consume` use GETDEL (`getAndDelete`) rather than a get followed by a delete?
+4. <!-- q: mcq id="54119c6c" -->
+   Two tabs open a stream with the same ticket at the same moment. What happens?
+
+   - [x] One gets in, and the other one gets `401`
+   - [ ] Both get in
+   - [ ] Nobody gets in
+   - [ ] The second one waits for 30 seconds
 
    <details><summary>Answer</summary>
 
-   Get-then-delete has a race: two requests with the same ticket could both read before either deletes, and both open streams. GETDEL is one atomic command — only the first caller receives the value.
+   Redis reads and deletes the ticket in one step. So only one of them can get it.
 
    </details>
 
 5. <!-- q: mcq id="41c83cd5" -->
-   The limits Redis property is unset in a two-server deployment. What happens, and what tells you?
+   The second Redis is away for five minutes. What happens to a screen that is already connected?
 
-   - [x] Both servers fall back to in-memory events (single-server feeds) with a boot warning logged
-   - [ ] The app refuses to boot
-   - [ ] The cache Redis silently takes over the channel
-   - [ ] Tickets are stored in Postgres instead
+   - [x] It hears what its own copy of the app changes, and gets the whole list when Redis is back
+   - [ ] It's disconnected at once
+   - [ ] It hears everything, because PostgreSQL passes the news on
+   - [ ] It hears nothing, and those orders never show up
 
    <details><summary>Answer</summary>
 
-   `StreamConfig` selects the in-memory twins and logs the fallback at warning level. Feeds then work only within each server — the failure mode is named at boot, not discovered by a missing order.
+   Each copy still tells its own screens. What it missed from the others comes with the whole list, as soon as it can listen again.
 
    </details>
 
 6. <!-- q: open id="b1f7f27c" -->
-   Ada's phone presents a valid ticket issued for order 42 to `GET /orders/43/stream`. What answers, and which two checks produce it?
+   Ada asks for a ticket for `/kitchen/orders/stream`, and she gets one. Is that a mistake? What happens when she uses it?
 
    <details><summary>Answer</summary>
 
-   `401 bad-stream-ticket`. The ticket interceptor consumes it and stashes order 42; the handler compares the stashed order to the path order before creating any emitter and refuses the mismatch. (Her own ticket for 43 would additionally need `orders.get`'s ownership check inside the service.)
+   It's no mistake. The ticket only says who she is. When she opens the stream, the gate asks for the permission, and the answer is `403`.
 
    </details>
 
-## Check your understanding: worked problems
-<!-- bite: d294ed95-8241-4ecb-9372-98ffae0314c8 -->
-
-Work each one before you open the answer. Fresh numbers; the method is the lesson's.
-
-1. <!-- q: exact id="c5a4e17e" answer="6" -->
-   Six servers run the app with the Redis bus configured, but only five have any screen connected this hour. How many `kitchen` channel subscriptions exist across the fleet?
+7. <!-- q: exact id="c5a4e17e" answer="360" -->
+   Another shop sets `mama.put.most-screens` to 400. How many customers can be connected to one copy of its app at the same time, if each has one phone?
 
    <details><summary>Answer</summary>
 
-   **6** — one per server process, because the container subscribes at construction, screens or no screens. Five of them deliver to screens this hour; the sixth maintains its subscription and fans out to an empty listener set. Subscriptions are per-server state, never per-screen.
-
-   </details>
-
-2. <!-- q: exact id="0c7ee7e3" answer="30" -->
-   A ticket is issued at t = 100 (seconds on the store's clock), TTL 30 seconds. At what t does it stop being spendable?
-
-   <details><summary>Answer</summary>
-
-   100 + 30 = **130**. A presentation at t = 131 finds nothing — expiry and GETDEL both answer the same empty.
-
-   </details>
-
-3. <!-- q: mcq id="ca769b8e" -->
-   4 servers, screens split 7 / 0 / 3 / 10. One publish on `kitchen`. What happens?
-
-   - [x] Redis delivers to the subscribed servers; 20 screens receive it, the 0-screen server's listeners write to nobody
-   - [ ] 20 Redis subscriptions are consumed, one per screen
-   - [ ] Only the publishing server's 7 screens receive it
-   - [ ] Nothing until every screen reconnects
-
-   <details><summary>Answer</summary>
-
-   One subscription per server (the container on each), fan-out in memory: 7 + 3 + 10 = **20** writes, from 4 channel deliveries at most. Per-screen subscriptions would have cost 20 Redis subscriptions for the same outcome.
-
-   </details>
-
-4. <!-- q: exact id="717139a3" answer="56" -->
-   The pin after Real-time Updates 1 is 53 (15 public + 7 login + 31 permission). This lesson adds the kitchen ticket route (permission), the customer ticket route (login) and the customer stream (login). What is the pin now?
-
-   <details><summary>Answer</summary>
-
-   53 + 1 + 1 + 1 = **56** = 15 public + 9 login + 32 permission.
+   A tenth is kept for the kitchen: 400 × 9 ÷ 10 = **360**.
 
    </details>
 
 ## Practice
 <!-- bite: 93d6b1c2-a046-4031-a1a5-561d202f4785 -->
 
-1. Add the ticket door (both twins), `StreamTicketInterceptor`, its registration, and `RedisKitchenEvents` with `StreamConfig`.
-2. Add the customer stream with the ticket-order check and close-on-collected.
-3. Run the limits Redis (`--maxmemory-policy noeviction`, port 6379) and two app copies on different ports sharing the same `.env`; connect the kitchen stream to copy A and settle a payment through copy B.
+1. Make a page for Ada, `static/order.html?id=42`. Start from the kitchen page. It shows one line, and it stops when her order is `collected`.
+2. Take `container.stop()` out and start the app without the second Redis. Start Redis after ten seconds. What does the page show when you pay through the other copy? Put it back.
+3. Put `<b>rice</b>` into the name of a dish and look at the kitchen page. Why is it not bold?
 
-**Done when** a test payment makes the card appear on the screen connected to the other copy within a second, a used ticket gets `401 bad-stream-ticket`, Ada's stream shows her order moving pending → ready → collected and then ends, and `openStreamCount()` returns to zero after every tab closes.
-
-## Tradeoffs and limits
-<!-- bite: 3d5e3dd4-3629-4e53-a0d1-d58c40be83b3 -->
-
-- **Pub/sub forgets.** A publish during a Redis restart is gone; the snapshot on reconnect is the forgiveness. Real-time systems that must replay missed slices need stored events (Redis Streams), deferred here by name, not by oversight.
-- **The fallback mode is silent at runtime.** Unsetting the limits Redis still serves streams — per-server. The boot warning is the only alarm; a deployment checklist that greps for it is worth more than code that refuses to boot.
-- **Tickets in URLs, still.** Shortened to worthlessness (30 seconds, one use), but a ticket in a *screenshot* shared within its 30 seconds is spendable by whoever opens it first — and GETDEL then refuses the real screen, which fetches a new one. Acceptable for a kitchen feed; never reuse this pattern for account-scoped secrets with longer lives.
-- **Threads are the ceiling.** Counted in Step 4: held streams are held threads in the servlet model, and the 200-thread default is a real wall at customer-stream scale.
+**Done when** an order that's paid through one copy of the app shows up on a page of the other one, a used ticket gets `401`, and Ada can't open Bayo's stream.
 
 ## Before moving on
 <!-- bite: b63e3a58-641a-4170-a1f2-1872649b9e59 -->
 
-The kitchen now hears about every paid order the moment it happens, across any number of servers, and never misses one, because each connection starts from the truth. Customers watch their own order move.
+The kitchen and the customers hear everything as it happens, no matter which copy of the app they're connected to.
 
-Mama now has riders of her own, and customers want to talk to them: "the gate is on the left", "I'm outside". A stream only talks one way. A conversation needs both directions on one connection.
+But they only listen. Mama now has riders, and they stand in front of the wrong gate and want to ask: "Is it the blue one?" Ada wants to answer. For that, both sides have to talk.
 
-**Next:** [[backend/frameworks/spring-boot/05-what-real-products-need/052-websockets-1|WebSockets 1]]. Checking who may connect before the upgrade, a typed message protocol, messages numbered once, and heartbeats that find dead phones.
+**Next:** [[backend/frameworks/spring-boot/05-what-real-products-need/052-websockets-1|WebSockets 1]]. A chat between Ada and her rider.
 
 ## Related
 <!-- bite: 77021c82-c9a7-4cc5-85fb-a387918ee5bf -->
 
 - [[backend/frameworks/spring-boot/05-what-real-products-need/050-real-time-1|Previous: Real-time Updates 1]]
-- [[backend/frameworks/spring-boot/05-what-real-products-need/046-caching-1|Caching with Redis 1]] — the other Redis, and why the feed doesn't use it
-- [[backend/frameworks/spring-boot/04-who-can-do-what/030-authorization-1|Authorization 1]] — `KITCHEN_WATCH` joins the policy table
+- [[backend/frameworks/spring-boot/05-what-real-products-need/047-caching-2|Caching with Redis 2]]: the second Redis, and why it never throws a key away
+- [[backend/frameworks/spring-boot/04-who-can-do-what/031-authorization-2|Authorization 2]]: why somebody else's order is "not found"
 
 ## About this lesson
 <!-- bite: 61c29238-8a05-4411-9b71-946c7b17ace0 -->
 
-- **Not run yet:** Planned from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10, so every framework builds Mama Put in the same order. The Express version is [[backend/frameworks/express/05-what-real-products-need/049-real-time-2|Real-time Updates 2: Logins, Many Servers and Customers]]. Written from that lesson in Spring idiom (a `HandlerInterceptor` consuming the ticket and stashing the same `currentUser` attribute `AuthenticateFilter` uses, so the existing gate and its annotations apply unchanged — where Express needed a replacement middleware; `RedisMessageListenerContainer` owning the one per-server subscription instead of a hand-managed subscriber connection, argued against raw Lettuce and against Redis Streams deferred by name; `getAndDelete` GETDEL, `convertAndSend`, and the `ObjectProvider` presence switch for the optional limits Redis twin selection), against the post-Real-time-Updates-1 state (pin 53 → 56 = 15 public + 9 login + 32 permission: kitchen ticket route permission, customer ticket route and customer stream login; no migration — tickets are 30-second TTL secrets in Redis, a Postgres ticket table argued and refused), and not run as a whole. Every class printed here was compiled while writing against hand-written Spring stubs with the local Java 21, and the subscription counts (3 subscriptions for 10 screens), thread count (84 per server) and ticket lifecycle (used at t = 5 s, dead at t = 31 s) were modelled in the batch diagram script (`scripts/diagrams/spring_batch9.py`, asserted before drawing) — but no Maven resolution, no interceptor ordering against a real dispatch, no Redis round trip and no HTTP answer was observed, there being no Spring jars locally and no network installs; `getAndDelete` availability/typing on `ValueOperations`, container listener registration and destroy lifecycle, and `convertAndSend` failure shapes head this batch's live-check list (LIVE 166). Lessons pin `postgres:17` and `redis:7`.
-- **Level:** Advanced. Lesson 51, part 2 of 2 on real-time updates, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers one-use tickets consumed in front of the gate, Redis pub/sub with one subscription per server, long-lived-connection limits, and the customer stream.
+- **Run:** 2026-12-25, on Spring Boot 4.2.1, Java 21.0.13, PostgreSQL 18.6 and Valkey 9.0.9 (a free copy of Redis). All tests pass. Two copies of the app ran at the same time, and the Redis was stopped and started again. The page was opened, clicked and photographed in a real Firefox without a window. We broke it on purpose ten times (a ticket for any path, a ticket that works twice, read and then delete, a ticket without an end, a screen that hears all orders, customers take every place, one person takes every place, somebody else's order, told before the commit, silent without Redis), and the tests noticed each one. Not tried: a phone, Wi-Fi that really dies, three copies of the app, and the limit of 6 connections, which is what browsers are known to do.
+- **Level:** Advanced. Lesson 51, part 2 of 2 on real-time updates, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers one-use tickets, Redis pub/sub between copies of the app, starting over after a break, a stream for each customer, and a page with `EventSource`.

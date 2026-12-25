@@ -1,39 +1,82 @@
-<svg role="img" width="1160pt" height="73pt"
- viewBox="0.00 0.00 1160.00 73.00" xmlns="http://www.w3.org/2000/svg">
-<title>Two servers one feed: the tablet listens on server A while Paystack webhook lands on server B, B publishes order paid on the Redis kitchen channel after storing it, each server holds one subscription and fans the event out to its own screens, ten screens on three servers cost three subscriptions.</title>
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 1142.4,-55.08 1142.4,18 -18,18"/>
+<svg role="img" width="758pt" height="194pt"
+ viewBox="0.00 0.00 758.00 194.00" xmlns="http://www.w3.org/2000/svg">
+<title>News for every copy of the app. The payment reaches copy B. After the commit B sends the order number to the channel orders-changed, and Redis passes it on to A, B and C once each. A tells its 5 screens, B its 3 and C its 2.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 176)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-176 739.75,-176 739.75,18 -18,18"/>
 <g id="node1" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M238.35,-37.08C238.35,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 238.35,0 238.35,0 244.35,0 250.35,-6 250.35,-12 250.35,-12 250.35,-25.08 250.35,-25.08 250.35,-31.08 244.35,-37.08 238.35,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="125.18" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">webhook lands on server B</text>
-<text xml:space="preserve" text-anchor="middle" x="125.18" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">settle marks the order paid in Postgres</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M119.1,-97.54C119.1,-97.54 12,-97.54 12,-97.54 6,-97.54 0,-91.54 0,-85.54 0,-85.54 0,-72.46 0,-72.46 0,-66.46 6,-60.46 12,-60.46 12,-60.46 119.1,-60.46 119.1,-60.46 125.1,-60.46 131.1,-66.46 131.1,-72.46 131.1,-72.46 131.1,-85.54 131.1,-85.54 131.1,-91.54 125.1,-97.54 119.1,-97.54"/>
+<text xml:space="preserve" text-anchor="middle" x="65.55" y="-80.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Paystack: order 42</text>
+<text xml:space="preserve" text-anchor="middle" x="65.55" y="-66.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">is paid</text>
 </g>
 <g id="node2" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M541.7,-37.08C541.7,-37.08 294.35,-37.08 294.35,-37.08 288.35,-37.08 282.35,-31.08 282.35,-25.08 282.35,-25.08 282.35,-12 282.35,-12 282.35,-6 288.35,0 294.35,0 294.35,0 541.7,0 541.7,0 547.7,0 553.7,-6 553.7,-12 553.7,-12 553.7,-25.08 553.7,-25.08 553.7,-31.08 547.7,-37.08 541.7,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="418.03" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">B publishes order.paid on channel kitchen</text>
-<text xml:space="preserve" text-anchor="middle" x="418.03" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">publish once, Redis fans out</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M279.45,-97.54C279.45,-97.54 176.1,-97.54 176.1,-97.54 170.1,-97.54 164.1,-91.54 164.1,-85.54 164.1,-85.54 164.1,-72.46 164.1,-72.46 164.1,-66.46 170.1,-60.46 176.1,-60.46 176.1,-60.46 279.45,-60.46 279.45,-60.46 285.45,-60.46 291.45,-66.46 291.45,-72.46 291.45,-72.46 291.45,-85.54 291.45,-85.54 291.45,-91.54 285.45,-97.54 279.45,-97.54"/>
+<text xml:space="preserve" text-anchor="middle" x="227.77" y="-80.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">copy B</text>
+<text xml:space="preserve" text-anchor="middle" x="227.77" y="-66.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">saves it, then tells</text>
 </g>
 <g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M250.79,-18.54C258.05,-18.54 265.38,-18.54 272.72,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="272.48,-21.34 280.48,-18.54 272.48,-15.74 272.48,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M131.72,-79C139.09,-79 146.64,-79 154.1,-79"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="153.97,-81.8 161.97,-79 153.97,-76.2 153.97,-81.8"/>
 </g>
 <g id="node3" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M807.55,-37.08C807.55,-37.08 597.7,-37.08 597.7,-37.08 591.7,-37.08 585.7,-31.08 585.7,-25.08 585.7,-25.08 585.7,-12 585.7,-12 585.7,-6 591.7,0 597.7,0 597.7,0 807.55,0 807.55,0 813.55,0 819.55,-6 819.55,-12 819.55,-12 819.55,-25.08 819.55,-25.08 819.55,-31.08 813.55,-37.08 807.55,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="702.62" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">A and B each hold one subscription</text>
-<text xml:space="preserve" text-anchor="middle" x="702.62" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3 subscriptions for 10 screens</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M489.8,-97.54C489.8,-97.54 347.45,-97.54 347.45,-97.54 341.45,-97.54 335.45,-91.54 335.45,-85.54 335.45,-85.54 335.45,-72.46 335.45,-72.46 335.45,-66.46 341.45,-60.46 347.45,-60.46 347.45,-60.46 489.8,-60.46 489.8,-60.46 495.8,-60.46 501.8,-66.46 501.8,-72.46 501.8,-72.46 501.8,-85.54 501.8,-85.54 501.8,-91.54 495.8,-97.54 489.8,-97.54"/>
+<text xml:space="preserve" text-anchor="middle" x="418.62" y="-80.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Redis</text>
+<text xml:space="preserve" text-anchor="middle" x="418.62" y="-66.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">channel orders&#45;changed</text>
 </g>
 <g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M554.12,-18.54C561.4,-18.54 568.71,-18.54 575.96,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="575.59,-21.34 583.59,-18.54 575.59,-15.74 575.59,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M291.92,-79C302.84,-79 314.38,-79 325.87,-79"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="325.55,-81.8 333.55,-79 325.55,-76.2 325.55,-81.8"/>
+<text xml:space="preserve" text-anchor="middle" x="313.45" y="-79.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">42</text>
 </g>
 <g id="node4" class="node">
-<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M1112.4,-37.08C1112.4,-37.08 863.55,-37.08 863.55,-37.08 857.55,-37.08 851.55,-31.08 851.55,-25.08 851.55,-25.08 851.55,-12 851.55,-12 851.55,-6 857.55,0 863.55,0 863.55,0 1112.4,0 1112.4,0 1118.4,0 1124.4,-6 1124.4,-12 1124.4,-12 1124.4,-25.08 1124.4,-25.08 1124.4,-31.08 1118.4,-37.08 1112.4,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="987.98" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">tablet on A gets the event at once</text>
-<text xml:space="preserve" text-anchor="middle" x="987.98" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">holds no state the snapshot cannot rebuild</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M596.27,-158C596.27,-158 558.17,-158 558.17,-158 552.17,-158 546.17,-152 546.17,-146 546.17,-146 546.17,-134 546.17,-134 546.17,-128 552.17,-122 558.17,-122 558.17,-122 596.27,-122 596.27,-122 602.27,-122 608.27,-128 608.27,-134 608.27,-134 608.27,-146 608.27,-146 608.27,-152 602.27,-158 596.27,-158"/>
+<text xml:space="preserve" text-anchor="middle" x="577.22" y="-134.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">copy A</text>
 </g>
 <g id="edge3" class="edge">
-<path fill="none" stroke="#1f2933" d="M820.1,-18.54C827.29,-18.54 834.57,-18.54 841.86,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="841.59,-21.34 849.59,-18.54 841.59,-15.74 841.59,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M468.74,-98.13C490.78,-106.72 516.41,-116.7 537.12,-124.77"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="536.08,-127.37 544.55,-127.66 538.11,-122.15 536.08,-127.37"/>
+<text xml:space="preserve" text-anchor="middle" x="523.8" y="-121.07" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">42</text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M596.27,-97C596.27,-97 558.17,-97 558.17,-97 552.17,-97 546.17,-91 546.17,-85 546.17,-85 546.17,-73 546.17,-73 546.17,-67 552.17,-61 558.17,-61 558.17,-61 596.27,-61 596.27,-61 602.27,-61 608.27,-67 608.27,-73 608.27,-73 608.27,-85 608.27,-85 608.27,-91 602.27,-97 596.27,-97"/>
+<text xml:space="preserve" text-anchor="middle" x="577.22" y="-73.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">copy B</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M502.05,-79C514.01,-79 525.84,-79 536.43,-79"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="536.25,-81.8 544.25,-79 536.25,-76.2 536.25,-81.8"/>
+<text xml:space="preserve" text-anchor="middle" x="523.8" y="-79.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">42</text>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M596.65,-36C596.65,-36 557.8,-36 557.8,-36 551.8,-36 545.8,-30 545.8,-24 545.8,-24 545.8,-12 545.8,-12 545.8,-6 551.8,0 557.8,0 557.8,0 596.65,0 596.65,0 602.65,0 608.65,-6 608.65,-12 608.65,-12 608.65,-24 608.65,-24 608.65,-30 602.65,-36 596.65,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="577.22" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">copy C</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M468.74,-59.87C490.62,-51.34 516.05,-41.44 536.67,-33.41"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="537.64,-36.03 544.08,-30.52 535.61,-30.82 537.64,-36.03"/>
+<text xml:space="preserve" text-anchor="middle" x="523.8" y="-40.27" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151">42</text>
+</g>
+<g id="node7" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M709.75,-158C709.75,-158 653.65,-158 653.65,-158 647.65,-158 641.65,-152 641.65,-146 641.65,-146 641.65,-134 641.65,-134 641.65,-128 647.65,-122 653.65,-122 653.65,-122 709.75,-122 709.75,-122 715.75,-122 721.75,-128 721.75,-134 721.75,-134 721.75,-146 721.75,-146 721.75,-152 715.75,-158 709.75,-158"/>
+<text xml:space="preserve" text-anchor="middle" x="681.7" y="-134.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">5 screens</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M608.69,-140C615.91,-140 623.78,-140 631.59,-140"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="631.52,-142.8 639.52,-140 631.52,-137.2 631.52,-142.8"/>
+</g>
+<g id="node8" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M709.75,-97C709.75,-97 653.65,-97 653.65,-97 647.65,-97 641.65,-91 641.65,-85 641.65,-85 641.65,-73 641.65,-73 641.65,-67 647.65,-61 653.65,-61 653.65,-61 709.75,-61 709.75,-61 715.75,-61 721.75,-67 721.75,-73 721.75,-73 721.75,-85 721.75,-85 721.75,-91 715.75,-97 709.75,-97"/>
+<text xml:space="preserve" text-anchor="middle" x="681.7" y="-73.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3 screens</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" d="M608.69,-79C615.91,-79 623.78,-79 631.59,-79"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="631.52,-81.8 639.52,-79 631.52,-76.2 631.52,-81.8"/>
+</g>
+<g id="node9" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M709.75,-36C709.75,-36 653.65,-36 653.65,-36 647.65,-36 641.65,-30 641.65,-24 641.65,-24 641.65,-12 641.65,-12 641.65,-6 647.65,0 653.65,0 653.65,0 709.75,0 709.75,0 715.75,0 721.75,-6 721.75,-12 721.75,-12 721.75,-24 721.75,-24 721.75,-30 715.75,-36 709.75,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="681.7" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2 screens</text>
+</g>
+<g id="edge8" class="edge">
+<path fill="none" stroke="#1f2933" d="M609.25,-18C616.37,-18 624.11,-18 631.78,-18"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="631.54,-20.8 639.54,-18 631.54,-15.2 631.54,-20.8"/>
 </g>
 </g>
 </svg>

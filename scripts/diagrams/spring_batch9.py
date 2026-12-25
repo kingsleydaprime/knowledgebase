@@ -362,54 +362,50 @@ def all_models():
 # ---------------------------------------------------------------- the pictures
 
 def polling():
-    all_models()
-    graph('polling', 'Polling against telling: five kitchen tablets polling every 2 seconds make '
-          '216000 requests a day, 30 a minute each, and with 240 paid orders the useful share is '
-          'about a tenth of one percent, while a stream sends the 240 events and heartbeats '
-          'every 25 seconds', f'''
-      poll [label="5 tablets poll every 2 seconds\\n216000 requests a day, nearly all nothing new"];
-      useful [label="240 paid orders a day\\nuseful answers are about 0.11 percent of the polls", fillcolor="#fee2e2"];
-      sse [label="one SSE connection per screen\\n240 events plus 3456 heartbeats a day", fillcolor="{FILL['ok']}"];
-      poll -> useful -> sse;''')
+    asks = 86_400 // 2 * 5
+    assert asks == 216_000 and asks / 240 == 900
+    graph('polling', 'Five kitchen screens on a day with 240 paid orders. Asking every 2 seconds makes 216000 '
+          'requests, and nearly all bring nothing new. With a stream each screen asks once, and hears about '
+          'each order as it comes', f'''
+      a [label="5 screens ask\\nevery 2 seconds"]; b [label="216,000 requests a day\\n1 of 900 brings something new", fillcolor="#fee2e2"];
+      c [label="5 screens open\\none stream each"]; d [label="5 requests a day\\neach order is told as it comes", fillcolor="{FILL['ok']}"];
+      a -> b; c -> d;''')
 
 
 def snapshot():
-    all_models()
-    graph('snapshot', 'Never losing an order: the tablet subscribes first and buffers changes, '
-          'reads a snapshot of open paid orders from Postgres, sends the snapshot and then the '
-          'buffered changes, and after a Wi-Fi drop it reconnects and starts again from a fresh '
-          'snapshot that includes the two orders paid while it was gone', f'''
-      sub [label="subscribe first, buffer changes\\nthen read the snapshot from Postgres"];
-      snap [label="send the snapshot, then buffered events\\nthe screen upserts by order id"];
-      drop [label="Wi-Fi drops for 20 seconds\\ntwo orders are paid meanwhile"];
-      back [label="reconnect starts with a fresh snapshot\\norders 45 and 46 are in it", fillcolor="{FILL['ok']}"];
-      sub -> snap -> drop -> back;''')
+    graph('snapshot', 'First listen, then look. The screen is added first, so when Ada pays while the list is being '
+          'read, her order number waits in the queue. The list goes out first and her order after it. When the '
+          'Wi-Fi drops, the screen comes back and starts with the full list', f'''
+      add [label="1. add the screen\\nits queue is open now"]; read [label="2. read the list\\nfrom the database"];
+      send [label="3. send the list"]; news [label="4. send what waits\\nin the queue: order 42", fillcolor="{FILL['ok']}"];
+      pay [label="Ada pays order 42\\nright now", fillcolor="#fef9c3"]; drop [label="the Wi-Fi drops", fillcolor="#fee2e2"];
+      add -> read -> send -> news; pay -> news [label="42 waits in the queue", style=dashed];
+      {{rank=same; read; pay}}
+      news -> drop; drop -> add [label="comes back after 3 seconds", constraint=false];''')
 
 
 def ticket():
-    all_models()
-    graph('ticket', 'Logging a browser stream in with a one-use ticket: the screen asks with its '
-          'normal Bearer token, gets a ticket that lives 30 seconds, opens the stream with the '
-          'ticket, and the server reads and deletes the ticket in one GETDEL step so it works '
-          'exactly once and a logged copy is useless', f'''
-      ask [label="screen asks POST stream-tickets with its Bearer token\\nstaff permission checked normally"];
-      open [label="EventSource opens with ticket in the URL\\nthe access token never enters a URL"];
-      once [label="GETDEL reads and deletes in one step\\nsecond use or t plus 31 seconds: 401"];
-      again [label="after a drop the screen asks again\\na fresh ticket, a fresh snapshot", fillcolor="{FILL['ok']}"];
-      ask -> open -> once -> again;''')
+    graph('ticket', 'A ticket opens one stream once. The page sends its normal token and gets a ticket. It opens the '
+          'stream with the ticket in the address, and Redis reads and deletes it in one step. Used again, after 30 '
+          'seconds or for another stream, the answer is 401', f'''
+      page [label="the page"]; give [label="POST /stream-tickets\\nwith the token in the header"];
+      open [label="GET …/stream?ticket=…\\nno token in the address"]; redis [label="Redis: GETDEL\\nread and delete in one step"];
+      ok [label="the stream opens", fillcolor="{FILL['ok']}"]; no [label="401 bad-ticket", fillcolor="#fee2e2"];
+      page -> give -> open -> redis; redis -> ok [label="the first time"];
+      redis -> no [label="again, after 30 s,\\nor for another stream"];''')
 
 
 def pubsub():
-    all_models()
-    graph('pubsub', 'Two servers one feed: the tablet listens on server A while Paystack webhook '
-          'lands on server B, B publishes order paid on the Redis kitchen channel after storing '
-          'it, each server holds one subscription and fans the event out to its own screens, '
-          'ten screens on three servers cost three subscriptions', f'''
-      web [label="webhook lands on server B\\nsettle marks the order paid in Postgres"];
-      pub [label="B publishes order.paid on channel kitchen\\npublish once, Redis fans out"];
-      subs [label="A and B each hold one subscription\\n3 subscriptions for 10 screens"];
-      tab [label="tablet on A gets the event at once\\nholds no state the snapshot cannot rebuild", fillcolor="{FILL['ok']}"];
-      web -> pub -> subs -> tab;''')
+    screens = {'A': 5, 'B': 3, 'C': 2}
+    assert sum(screens.values()) == 10
+    graph('pubsub', 'News for every copy of the app. The payment reaches copy B. After the commit B sends the order '
+          'number to the channel orders-changed, and Redis passes it on to A, B and C once each. A tells its 5 '
+          'screens, B its 3 and C its 2', f'''
+      pay [label="Paystack: order 42\\nis paid"]; b [label="copy B\\nsaves it, then tells"]; redis [label="Redis\\nchannel orders-changed"];
+      a1 [label="copy A"]; b1 [label="copy B"]; c1 [label="copy C"];
+      sa [label="5 screens", fillcolor="{FILL['ok']}"]; sb [label="3 screens", fillcolor="{FILL['ok']}"]; sc [label="2 screens", fillcolor="{FILL['ok']}"];
+      pay -> b; b -> redis [label="42"]; redis -> a1 [label="42"]; redis -> b1 [label="42"]; redis -> c1 [label="42"];
+      a1 -> sa; b1 -> sb; c1 -> sc;''')
 
 
 def upgrade():
