@@ -167,7 +167,7 @@ docker run -d --name prometheus -p 9090:9090 \
   -v "$PWD/ops/prometheus.yml:/etc/prometheus/prometheus.yml" prom/prometheus
 ```
 
-(Pin a version tag in real use, as with every image. In Compose, lesson 087 rewrites the targets to service names, `api:8000` and `notifications:8100`, and nothing is published except loopback dashboards.)
+(Pin a version tag in real use, as with every image. In Compose, [[backend/frameworks/flask/08-production/087-production-config-and-docker-3|lesson 087]] rewrites the targets to service names, `api:8000` and `notifications:8100`, and nothing is published except loopback dashboards.)
 
 Eight completed requests in, the registry renders lines like these, which is the entire format:
 
@@ -317,4 +317,4 @@ But aggregates still don't say *where* a slow payment spent its 412 milliseconds
 <!-- bite: 6a9073e9-8305-414b-ac2e-ca6c11dedff0 -->
 
 - **Not run yet:** written from [[backend/frameworks/express/08-production/076-observability-2|Observability 2]] in Flask idiom, and not run as a whole. Adaptations pinned: a **hand-rolled registry** in the factory (lock-guarded dicts, Security 1's store shape) chosen aloud over `prometheus-client`, whose process collectors are the stated cost and named upgrade; route labels from `request.url_rule.rule` read in an after-request hook (`None` becomes `unmatched`); `/metrics` mounted once on the API app, undocumented, refused by the gateway, so the pin stays **60**. Verified in scratch while writing: one pattern series for two order ids, the `unmatched` line, counter and histogram exposition shapes (including the `le="0.8"` edge), the 157.6 ms average against the 2 s p95, and 1,000 concurrent increments landing exactly. Live risks: Prometheus version behaviour against the hand-rendered text, gateway refusal-row precedence against the catch-all, and gauge-setter wiring in the worker.
-- **Level:** Advanced. Lesson 76, part 2 of 3 on observability, in [[backend/frameworks/flask/index|Flask]]. Covers counters, gauges and histograms via a hand-rolled factory registry (choice justified), route-pattern labels from the url map and cardinality, an internal `/metrics` view registered once, Prometheus scraping, RED queries, and percentiles over averages.
+- **Level:** Advanced. Part 2 of 3 on observability, in [[backend/frameworks/flask/index|Flask]]. Covers counters, gauges and histograms via a hand-rolled factory registry (choice justified), route-pattern labels from the url map and cardinality, an internal `/metrics` view registered once, Prometheus scraping, RED queries, and percentiles over averages.

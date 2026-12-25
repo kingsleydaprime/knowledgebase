@@ -23,7 +23,7 @@ After this lesson you will be able to:
 ## What testing and tooling are
 <!-- bite: d73683d8-b32c-4e82-8ccd-21996a048b07 -->
 
-Remember the moment in lesson 11 when every count — bytes, instances, queries — had to be *modelled* because no SDK stood on the machine to run the real programme? Testing is the discipline that moment was missing: small programmes whose whole job is to call the real code with chosen inputs and compare what comes back against what the caller promised. Around them sits the tooling — analyzers in the compiler, coverage collectors, benchmark runners, CI steps — each a programme that reads or runs yours and reports. This lesson writes the tests for `menu/` itself, in xUnit shapes, and labels every tool output it cannot yet produce as a fragment.
+Remember the moment in [[languages/07-csharp/11-the-standard-library-and-ecosystem|lesson 11]] when every count — bytes, instances, queries — had to be *modelled* because no SDK stood on the machine to run the real programme? Testing is the discipline that moment was missing: small programmes whose whole job is to call the real code with chosen inputs and compare what comes back against what the caller promised. Around them sits the tooling — analyzers in the compiler, coverage collectors, benchmark runners, CI steps — each a programme that reads or runs yours and reports. This lesson writes the tests for `menu/` itself, in xUnit shapes, and labels every tool output it cannot yet produce as a fragment.
 
 ## Think of it like this
 <!-- bite: 24e79c0b-4279-45ec-a8db-92b12bfd4ced -->
@@ -35,7 +35,7 @@ Think of a kitchen's tasting spoon at the pass. Before a dish leaves, someone *e
 ## Where we stopped
 <!-- bite: e4f2b317-1f23-4807-a1a4-c845005386a9 -->
 
-`menu/` decides by pattern, reads through the library, and carries a composable clock — and not one file in it can tell you whether yesterday's change broke lesson 06's events or lesson 10's discount arms. The switches are small enough to read, and far too many to re-read after every edit. This lesson adds a test project beside `menu/`, writes the facts and theories over its own decisions, doubles its clock by hand, and turns on the analyzers and coverage with their honesty labels attached.
+`menu/` decides by pattern, reads through the library, and carries a composable clock — and not one file in it can tell you whether yesterday's change broke [[languages/07-csharp/06-delegates-events-and-lambdas|lesson 06]]'s events or [[languages/07-csharp/10-pattern-matching-and-modern-csharp|lesson 10]]'s discount arms. The switches are small enough to read, and far too many to re-read after every edit. This lesson adds a test project beside `menu/`, writes the facts and theories over its own decisions, doubles its clock by hand, and turns on the analyzers and coverage with their honesty labels attached.
 
 ## Terms used in this lesson
 <!-- bite: 0edca6b2-e881-489b-b87b-e639dc153928 -->
@@ -87,7 +87,7 @@ public class DiscountCalculatorTests
 
 **NUnit** and **MSTest** are the alternatives; NUnit has richer assertions, MSTest is Microsoft's. **All three are fine** — xUnit is the default for new work. Choosing among them changes attribute spellings, not the discipline below, which is why this lesson teaches the shapes on `menu/` rather than the brand.
 
-A fact asks one question; a theory asks the same question of every row. The menu step uses both shapes on the switches lesson 10 already built, so the test project checks decisions the programme actually makes.
+A fact asks one question; a theory asks the same question of every row. The menu step uses both shapes on the switches [[languages/07-csharp/10-pattern-matching-and-modern-csharp|lesson 10]] already built, so the test project checks decisions the programme actually makes.
 
 ## Step 1: MenuRulesTests.cs — a fact first
 <!-- bite: d79a82b4-7375-47f0-a95a-5288b61b3e56 -->
@@ -106,12 +106,12 @@ public class MenuRulesTests
 }
 ```
 
-Name the file `MenuRulesTests.cs` inside `menu.Tests/`. **Done when** the fact exists, its expected line is lesson 10's Ready arm word for word, and you can say which single input it pins down: one order, one state, one line.
+Name the file `MenuRulesTests.cs` inside `menu.Tests/`. **Done when** the fact exists, its expected line is [[languages/07-csharp/10-pattern-matching-and-modern-csharp|lesson 10]]'s Ready arm word for word, and you can say which single input it pins down: one order, one state, one line.
 
 ## Step 1 continued: the theory rows
 <!-- bite: beb046a6-4c52-45d9-9b15-aff077456bcf -->
 
-Now the discount switch from lesson 10, as four theory rows — the same four verdicts Worked example 1 counts:
+Now the discount switch from [[languages/07-csharp/10-pattern-matching-and-modern-csharp|lesson 10]], as four theory rows — the same four verdicts Worked example 1 counts:
 
 ```csharp
 [Theory]
@@ -123,7 +123,7 @@ public void Discount_FollowsTheArms(bool isVip, decimal total, string expected)
     => Assert.Equal(expected, OrderRules.Discount(new Bill(new Customer("Ada", isVip), total)).ToString());
 ```
 
-Add this method to `MenuRulesTests.cs`. **Done when** four rows stand in the file, each row's amount is predictable from lesson 10's arms — $240$, $120$, $0$, $80$ — and you can name the arm each row exercises before any runner reports it. No test run is claimed: the verdicts are the modelled arms, asserted in the diagram script.
+Add this method to `MenuRulesTests.cs`. **Done when** four rows stand in the file, each row's amount is predictable from [[languages/07-csharp/10-pattern-matching-and-modern-csharp|lesson 10]]'s arms — $240$, $120$, $0$, $80$ — and you can name the arm each row exercises before any runner reports it. No test run is claimed: the verdicts are the modelled arms, asserted in the diagram script.
 
 ## Seeing the test flow
 <!-- bite: 0382d8bc-3721-4f5b-a8ac-f28e0961dcb3 -->
@@ -165,7 +165,7 @@ Every spelling in this bite is a labelled fragment: no assertion library was imp
 ## Step 2: a hand-rolled double for the menu
 <!-- bite: ad01acde-9159-4ee1-a52e-4a0018e88896 -->
 
-`menu/` has one true boundary: time, behind `IClock` from lesson 11. The double, in `TestDoubles.cs`, has the same shape, a fixed answer, and a counter:
+`menu/` has one true boundary: time, behind `IClock` from [[languages/07-csharp/11-the-standard-library-and-ecosystem|lesson 11]]. The double, in `TestDoubles.cs`, has the same shape, a fixed answer, and a counter:
 
 ```csharp
 public sealed class FakeClock : IClock
@@ -263,7 +263,7 @@ The command spelling above belongs to the first kind. No collector ran, no perce
 ## BenchmarkDotNet shapes, as fragments
 <!-- bite: 4486106a-3fda-47d7-82a9-0c008fa2fb90 -->
 
-The benchmark fragment above stays a fragment, with the modelled discipline of lesson 13 attached before it leaves this lesson: `[MemoryDiagnoser]`-style allocation claims are *the tool's to make on a machine with the SDK*, against a stated workload. Here, the allocation counts for concatenation and boxing are modelled in Python and asserted in the diagram script — $6$ modelled intermediate strings against $0$ — and no timing, nanosecond or byte figure is presented as a BenchmarkDotNet result. The shape is taught; the numbers wait for a run, and lesson 13 says what that run must control: warmup first, because tiered JIT makes cold measurements lie.
+The benchmark fragment above stays a fragment, with the modelled discipline of [[languages/07-csharp/13-performance-and-the-runtime|lesson 13]] attached before it leaves this lesson: `[MemoryDiagnoser]`-style allocation claims are *the tool's to make on a machine with the SDK*, against a stated workload. Here, the allocation counts for concatenation and boxing are modelled in Python and asserted in the diagram script — $6$ modelled intermediate strings against $0$ — and no timing, nanosecond or byte figure is presented as a BenchmarkDotNet result. The shape is taught; the numbers wait for a run, and [[languages/07-csharp/13-performance-and-the-runtime|lesson 13]] says what that run must control: warmup first, because tiered JIT makes cold measurements lie.
 
 ## CI
 <!-- bite: 3c35056b-4fa0-4f22-9ef6-eccd7e58b1a7 -->
@@ -281,7 +281,7 @@ This pipeline is taught as a labelled fragment: no restore ran, no build failed 
 ## Worked example 1: the theory rows, arm by arm
 <!-- bite: fc7fa515-b3ac-4a71-b407-16dce315cd12 -->
 
-Four theory rows through lesson 10's discount arms, each amount one multiplication per line:
+Four theory rows through [[languages/07-csharp/10-pattern-matching-and-modern-csharp|lesson 10]]'s discount arms, each amount one multiplication per line:
 
 1. **VIP, $1200$ total.** Arm 1: IsVip true and total over $1000$ — fits. Rate $0.20$. Amount: $1200 \times 0.20 = 240$.
 2. **Non-VIP, $1200$ total.** Arm 1 fails on IsVip. Arm 2: total over $500$ — fits. Rate $0.10$. Amount: $1200 \times 0.10 = 120$.
@@ -345,9 +345,9 @@ The remaining points are the tools around the tests, each with its honesty label
 
 The remaining traps are about tools quoted past their evidence:
 
-4. **A benchmark timed cold.** First invocations run Tier 0 JIT code, so a hand-timed or unwarm measurement reports the compiler, not the method. That is why BenchmarkDotNet warms up — and why lesson 13's counts are modelled, not Stopwatch readings.
+4. **A benchmark timed cold.** First invocations run Tier 0 JIT code, so a hand-timed or unwarm measurement reports the compiler, not the method. That is why BenchmarkDotNet warms up — and why [[languages/07-csharp/13-performance-and-the-runtime|lesson 13]]'s counts are modelled, not Stopwatch readings.
 5. **Quoting a fragment as a result.** A CI yaml file, a `dotnet test` command line, a `[MemoryDiagnoser]` attribute — none of these produced output here. The trap is upgrading spelling into evidence in a sentence nobody checked.
-6. **Licence surprises in the kit.** FluentAssertions moved to paid commercial licensing in v8; adopting a library is a composition decision like any NuGet pin in lesson 11, licence included.
+6. **Licence surprises in the kit.** FluentAssertions moved to paid commercial licensing in v8; adopting a library is a composition decision like any NuGet pin in [[languages/07-csharp/11-the-standard-library-and-ecosystem|lesson 11]], licence included.
 7. **In-memory fakes where SQL differs.** Testcontainers replaced database fakes for a reason: dialect behaviour that fakes approve can fail against real SQL. Use fakes for boundaries you control, containers for the ones you do not.
 
 ## Check your understanding
@@ -510,5 +510,5 @@ xUnit trades annotation ceremony for isolation by construction: fresh instances 
 <!-- bite: dba2c9b3-9d6b-4637-8aea-60fa8118f4fa -->
 
 - **Not run yet:** no .NET SDK exists on the authoring machine (`which dotnet` found nothing; `dotnet --version` answered "command not found"; `~/.dotnet/sdk/*/dotnet`, `/usr/share/dotnet/dotnet` and `/opt/dotnet/dotnet` do not exist; nothing was installed), so every xUnit, analyzer, coverage, benchmark and CI spelling above is what those programmes should do when compiled and run, modelled in `scripts/diagrams/csharp_course.py` (theory rows VIP-$1200$ at $0.20$ / $240$, non-VIP-$1200$ at $0.10$ / $120$, VIP-$400$ at $0$, VIP-$800$ at $0.10$ / $80$, boundary $500$ at $0$; Ready and Cancelled facts; fresh test instances $3$ against fixture $1$; `FakeClock` fixed at $12{:}30$ counting $2$ reads; modelled arms hit $3$ of $3$, labelled not a measured coverage percentage) — asserted there before drawing, not observed .NET behaviour. FluentAssertions licensing, Moq/NSubstitute, Testcontainers, `WebApplicationFactory<T>`, Verify, Roslyn analyzer warnings, coverlet collection, BenchmarkDotNet warmup and `[MemoryDiagnoser]` allocations, and the CI pipeline order are stated spells and rules following the original text, labelled reference or fragment — no test run, collector, benchmark or pipeline executed them. A LIVE-style queue entry for this subject puts the four theory rows' verdicts and the fake clock's counter first among this lesson's risks on the first real SDK run.
-- **Level:** Intermediate. Lesson 12 of [[languages/07-csharp/index|C#]]: xUnit, the analyzer story, and the tooling that comes free with the SDK. `[reference]` — from the .NET testing documentation, Aug 2026; no C# projects in this vault.
+- **Level:** Intermediate. Part of [[languages/07-csharp/index|C#]]: xUnit, the analyzer story, and the tooling that comes free with the SDK. `[reference]` — from the .NET testing documentation, Aug 2026; no C# projects in this vault.
 - **Sources:** the .NET testing documentation (reference, Aug 2026).

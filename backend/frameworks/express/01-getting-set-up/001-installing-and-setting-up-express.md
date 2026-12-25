@@ -282,5 +282,5 @@ You're done when `node src/check.ts` printed its line, `npm run check` was quiet
 <!-- bite: 6bd11f29-2975-44bd-b4b4-d81b43a8e7f3 -->
 
 - **Not run yet:** written from the install steps of Node 24, Express 5, Docker Desktop and Docker Engine, and not run on a fresh machine, so menu names and printed versions may differ a little.
-- **Level:** beginner. Lesson 01 of [[backend/frameworks/express/index|Express]]: installing and setting up, before the project is built from Your First Express App.
+- **Level:** beginner. Part of [[backend/frameworks/express/index|Express]]: installing and setting up, before the project is built from Your First Express App.
 - **Written:** 2026-12-09. The project setup (package.json, tsconfig.json) moved here from Your First Express App.

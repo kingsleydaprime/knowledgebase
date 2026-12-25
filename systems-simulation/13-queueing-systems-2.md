@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What queue behaviour and discipline are
 <!-- bite: fe56a3b8-6785-4131-94d5-6122788ff3b7 -->
 
-Lesson 12 described a queue from the outside. But who goes next, and how do we write it all down? This lesson looks inside the line: first three things impatient customers do, then the rules for who is served next, then **Kendall's notation**, so "M/M/1" tells another analyst exactly what you mean.
+[[systems-simulation/12-queueing-systems-1|Lesson 12]] described a queue from the outside. But who goes next, and how do we write it all down? This lesson looks inside the line: first three things impatient customers do, then the rules for who is served next, then **Kendall's notation**, so "M/M/1" tells another analyst exactly what you mean.
 
 ## Think of it like this
 <!-- bite: 9361be66-fee1-4c9b-9e2b-8e9ffbc73ed3 -->
@@ -84,9 +84,9 @@ When N and K are infinite you leave them off and write just A/B/c.
 ## Reading some examples
 <!-- bite: 242fb7f5-4603-4d61-938f-2d1d82355a8d -->
 
-1. **M/M/1:** exponential inter-arrival times, exponential service times, one server, unlimited capacity and population. The classic queue of lesson 16.
+1. **M/M/1:** exponential inter-arrival times, exponential service times, one server, unlimited capacity and population. The classic queue of [[systems-simulation/16-littles-law-and-the-mm1-queue|lesson 16]].
 2. **M/D/2:** exponential arrivals, constant service time, two servers.
-3. **M/G/1:** exponential arrivals, any service distribution, one server. Lesson 39 uses it for a bank with normal service times.
+3. **M/G/1:** exponential arrivals, any service distribution, one server. [[systems-simulation/39-arena-3|Lesson 39]] uses it for a bank with normal service times.
 4. **M/M/3/10:** exponential arrivals and service, three servers, at most 10 customers in the system.
 5. **M/M/1/∞/50:** one server, unlimited capacity, a calling population of 50.
 
@@ -185,7 +185,7 @@ We can now describe a queue fully. Next lesson gives the numbers to judge one by
 ## Limits: a code names the shapes, not the rates
 <!-- bite: 7709417f-9b07-49c7-b626-7cca5a083205 -->
 
-- **$M/M/2$ carries no numbers.** It says exponential arrivals and service with two servers, but not how fast either is; the rates belong to the measures in lesson 14.
+- **$M/M/2$ carries no numbers.** It says exponential arrivals and service with two servers, but not how fast either is; the rates belong to the measures in [[systems-simulation/14-measuring-a-queue-1|lesson 14]].
 - **SPT needs known service times.** Shortest-processing-time first can only be applied when the jobs' times are known before service starts, which is often false.
 - **Behaviour is simplified into three moves.** Real customers also complain, ask to be served out of turn, or wait happily; the model keeps only balk, renege and jockey.
 
@@ -317,7 +317,7 @@ You can name queue behaviours and disciplines, and read and write Kendall's nota
 
 **Level:** Beginner. **Covers:** balking, reneging and jockeying, five queue disciplines, and Kendall's A/B/c/N/K notation.
 
-**Where it sits:** lesson 13 of 49, part 2 of 2 on queueing systems.
+**Where it sits:** part 2 of 2 on queueing systems.
 
 **Source:** the author's own SSG 418 and SSG 517 study notes, sections 2 and 3. The fuel station illustration and the extra Kendall examples are added for this lesson.
 

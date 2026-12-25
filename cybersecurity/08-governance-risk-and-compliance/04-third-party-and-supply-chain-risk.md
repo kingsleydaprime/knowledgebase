@@ -286,7 +286,7 @@ You can now explain why supply-chain risk dominates, tell compromised-code from 
 
 **Recap for later lookup:** supply-chain risk = inherited from dependencies and vendors. Why it dominates: everything is assembled (90%+ third-party, transitive tree) and outsourced; compromise one supplier, reach all its customers (SolarWinds, Log4Shell, Target). Two flavours: poisoned/compromised/vulnerable code, and breached vendors. It's a governance problem: SBOM (know what you ship), SCA (scan continuously), vendor assessment + least privilege, pin/verify, secure the build (SLSA). You're only as secure as your least-secure dependency; the goal is to bound and know the risk, assuming a supplier will be breached.
 
-**The section, in one line:** lesson 1 decided *what* risk to treat, 2 the *careers* that staff it, 3 the *program* that runs it, and 4 the risk you *inherit* — together the management layer that makes security a business function, not just a technical one.
+**The section, in one line:** [[cybersecurity/08-governance-risk-and-compliance/01-risk-and-frameworks|lesson 1]] decided *what* risk to treat, 2 the *careers* that staff it, 3 the *program* that runs it, and 4 the risk you *inherit* — together the management layer that makes security a business function, not just a technical one.
 
 Next: [[cybersecurity/09-cloud-security/index|cloud security]], where these controls meet the infrastructure most organisations now run on.
 

@@ -9,7 +9,7 @@ id: 4b9f4b4d-2efe-4f1a-9178-2824d25498fb
 ## Before you start
 <!-- bite: 5e93793f-0f64-4168-987e-07ef2b291005 -->
 
-You already know the two ways graphics can be stored. The curves of lessons 19–23 ([[computer-graphics/19-curves-1|lesson 19]]) are *paths*: a handful of control points and a rule. The sampled images of lesson 31 ([[computer-graphics/31-textures-and-sampling|lesson 31]]) are *grids of values*. This lesson is those two ideas wearing product names, plus the file formats that carry them between people and machines. No Adobe software is needed to learn it: the calculations are paper exercises, and the free viewers named in Practice open the same files.
+You already know the two ways graphics can be stored. The curves of [[computer-graphics/19-curves-1|lesson 19]]–[[computer-graphics/23-curves-5|lesson 23]] ([[computer-graphics/19-curves-1|lesson 19]]) are *paths*: a handful of control points and a rule. The sampled images of [[computer-graphics/31-textures-and-sampling|lesson 31]] ([[computer-graphics/31-textures-and-sampling|lesson 31]]) are *grids of values*. This lesson is those two ideas wearing product names, plus the file formats that carry them between people and machines. No Adobe software is needed to learn it: the calculations are paper exercises, and the free viewers named in Practice open the same files.
 
 **After this lesson you will be able to:**
 1. Say which Adobe tool is for raster images, which for vector drawing, which for page layout, and which for PDF — and why one letterhead needs three of them.
@@ -36,8 +36,8 @@ A photograph of a logo and a sewing pattern for the same logo are different kind
 ## Terms used in graphics packages
 <!-- bite: a49bcec1-fe39-420a-9c91-000138d9ba89 -->
 
-1. **Raster image**: This is a picture stored as a grid of pixels — width × height samples, each with a colour value. Photoshop edits this kind; lesson 31's textures are this kind.
-2. **Vector graphic**: This is a picture stored as drawing instructions — paths, shapes and text with exact coordinates. Illustrator edits this kind; lesson 19's Bézier B(t) is the curve inside every path.
+1. **Raster image**: This is a picture stored as a grid of pixels — width × height samples, each with a colour value. Photoshop edits this kind; [[computer-graphics/31-textures-and-sampling|lesson 31]]'s textures are this kind.
+2. **Vector graphic**: This is a picture stored as drawing instructions — paths, shapes and text with exact coordinates. Illustrator edits this kind; [[computer-graphics/19-curves-1|lesson 19]]'s Bézier B(t) is the curve inside every path.
 3. **Resolution**: This is how many pixels an image has, usually stated as width × height or as pixels per inch (ppi) at a given print size. Doubling both dimensions quadruples the pixel count.
 4. **Lossless / lossy**: This is whether compression discards information. Lossless (PNG, TIFF) can rebuild the exact pixels; lossy (JPEG) throws some away permanently for size.
 
@@ -59,7 +59,7 @@ The cost of raster is arithmetic, and it is exact:
 ## Worked example 1: costing a raster image
 <!-- bite: d0e313c2-ae7d-4d57-b62d-92ee309d85fb -->
 
-**Formula.** Uncompressed bytes $=$ width $\times$ height $\times$ (colour depth $/ 8$). Compression and mipmaps (lesson 31) change the stored size; this is the raw pixel store every format starts from.
+**Formula.** Uncompressed bytes $=$ width $\times$ height $\times$ (colour depth $/ 8$). Compression and mipmaps ([[computer-graphics/31-textures-and-sampling|lesson 31]]) change the stored size; this is the raw pixel store every format starts from.
 
 **Knowns:** (a) $1000 \times 1000$ greyscale, $8$ bits/pixel. (b) $800 \times 600$ colour, $24$ bits/pixel ($3$ bytes). (c) $1920 \times 1080$ RGBA, $32$ bits/pixel ($4$ bytes).
 
@@ -76,12 +76,12 @@ The cost of raster is arithmetic, and it is exact:
 
 (c) $1920 \times 1080 = 2{,}073{,}600$ pixels $\times 4$ bytes $= \mathbf{8{,}294{,}400}$ bytes ($\approx 8.3$ MB).
 
-Three lessons in one multiplication. Memory grows with *area*, so doubling both dimensions quadruples the bill. Colour depth is a straight multiplier. And these are the *floors* a format compresses from: JPEG below buys its size by discarding, PNG by predicting — neither changes the pixel count the display must eventually hold (lesson 31's texture costing is this same arithmetic, plus mipmaps).
+Three lessons in one multiplication. Memory grows with *area*, so doubling both dimensions quadruples the bill. Colour depth is a straight multiplier. And these are the *floors* a format compresses from: JPEG below buys its size by discarding, PNG by predicting — neither changes the pixel count the display must eventually hold ([[computer-graphics/31-textures-and-sampling|lesson 31]]'s texture costing is this same arithmetic, plus mipmaps).
 
 ## Vector editors: Illustrator's job
 <!-- bite: dea8c447-310e-42b1-aed4-6e7d1056bbdf -->
 
-Illustrator works on vector graphics: logos, diagrams, charts, letterheads — anything that must survive being printed at any size. A path is anchor points joined by curves, the Bézier machinery of lessons 19–22 with handles you drag. The file stores the instructions, not the pixels.
+Illustrator works on vector graphics: logos, diagrams, charts, letterheads — anything that must survive being printed at any size. A path is anchor points joined by curves, the Bézier machinery of [[computer-graphics/19-curves-1|lesson 19]]–[[computer-graphics/22-curves-4|lesson 22]] with handles you drag. The file stores the instructions, not the pixels.
 
 ## Worked example 2: the logo at ten times the size
 <!-- bite: 3147b5be-53ec-4475-984c-248b11caf85a -->

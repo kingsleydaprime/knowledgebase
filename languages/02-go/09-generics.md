@@ -33,7 +33,7 @@ Think of a kitchen order pad with a blank box at the top. One pad serves every t
 ## Where we stopped
 <!-- bite: e549ad59-ba04-4cf2-aab8-3c700dfc8927 -->
 
-`menu/main.go` holds the lesson 08 program: the error lines, then the discounted report under a two-second deadline. `menu-experiments/` holds the thirty-two standalone programs from lessons 02 to 08. This lesson gives the menu helpers generic versions — a `Map` over the dishes and a `Sum` over their prices — and adds four experiments: a constrained sum over ints, named cents and floats; map and filter over the menu; a generic stack; and the standard library's own generic packages run on the same data.
+`menu/main.go` holds the [[languages/02-go/08-context|lesson 08]] program: the error lines, then the discounted report under a two-second deadline. `menu-experiments/` holds the thirty-two standalone programs from [[languages/02-go/02-language-fundamentals|lesson 02]] to [[languages/02-go/08-context|lesson 08]]. This lesson gives the menu helpers generic versions — a `Map` over the dishes and a `Sum` over their prices — and adds four experiments: a constrained sum over ints, named cents and floats; map and filter over the menu; a generic stack; and the standard library's own generic packages run on the same data.
 
 ## Terms used in this lesson
 <!-- bite: df6c134e-aae2-4bcd-95b1-05ec81ecf60e -->

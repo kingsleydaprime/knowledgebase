@@ -28,7 +28,7 @@ You use all nine already when you speak. Writing needs you to choose them on pur
 ## Where we stopped
 <!-- bite: 2ac8cf74-2764-40dd-b8ce-cd3d5fb2930f -->
 
-Ada's draft has no concord errors left, and neither does your piece. Ada's draft still has one tense mistake ("the hall warden **promise**"), which you'll fix in lesson 07, once you've seen how tenses work together. This lesson builds the forms.
+Ada's draft has no concord errors left, and neither does your piece. Ada's draft still has one tense mistake ("the hall warden **promise**"), which you'll fix in [[english-writing/07-tenses-2|lesson 07]], once you've seen how tenses work together. This lesson builds the forms.
 
 ## Think of it like this
 <!-- bite: 3664415c-89bc-4e55-ac0a-d3ec65ca48bf -->
@@ -66,7 +66,7 @@ The perfect uses *have* + the past participle (*carried, broken, seen*):
 2. **Past perfect** (*had carried*): done before another past event. "By the time the warden came, we **had** already **bought** a jerrycan."
 3. **Future perfect** (*will have carried*): done before a future point. "By December, we **will have raised** the money."
 
-Lesson 07 shows the most important use of the present perfect: with *since* and *for*.
+[[english-writing/07-tenses-2|Lesson 07]] shows the most important use of the present perfect: with *since* and *for*.
 
 ## Irregular verbs
 <!-- bite: e997caa9-d9b8-4341-bd4b-e584ca82842f -->
@@ -121,7 +121,7 @@ In `practice.md`, choose the best form and name its tense:
 ## Step 2: check the verbs in your piece
 <!-- bite: e48bbfd7-19cf-4cc8-9a58-de2f8a68ce8f -->
 
-In `piece.md`, look at every verb in bold from lesson 02 (and the rest of the piece). For each one:
+In `piece.md`, look at every verb in bold from [[english-writing/02-parts-of-speech|lesson 02]] (and the rest of the piece). For each one:
 
 1. Is it the right **time** (past, present, future)?
 2. Is it the right **view**: simple, continuous or perfect?
@@ -144,7 +144,7 @@ my-writing/
 └── error-log.md    ← + tense mistakes
 ```
 
-**Done when** your piece's tense forms are right one by one; keeping them consistent across the piece is lesson 07.
+**Done when** your piece's tense forms are right one by one; keeping them consistent across the piece is [[english-writing/07-tenses-2|lesson 07]].
 
 ## Terms used in this lesson
 <!-- bite: bb5b1d12-a6e6-4093-9622-3784b027c6d0 -->
@@ -251,4 +251,4 @@ Recap: past, present or future, each simple (fact, habit, finished event), conti
 ## About this lesson
 <!-- bite: fa418587-91de-4078-85d1-8aec133cbe18 -->
 
-**Level:** beginner to intermediate. Lesson 06 of English writing, part A (sentences). It covers the nine main tense forms with a timeline grid, simple, continuous and perfect uses, irregular verbs, and stative verbs (including where Nigerian English differs). It moves the project forward: every verb's tense form in your piece checked. Written on 2026-12-08; the picture comes from `scripts/diagrams/english.py`.
+**Level:** beginner to intermediate. Part of English writing, part A (sentences). It covers the nine main tense forms with a timeline grid, simple, continuous and perfect uses, irregular verbs, and stative verbs (including where Nigerian English differs). It moves the project forward: every verb's tense form in your piece checked. Written on 2026-12-08; the picture comes from `scripts/diagrams/english.py`.

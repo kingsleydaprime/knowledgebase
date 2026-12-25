@@ -177,5 +177,5 @@ You're done when your 2D project plays in the editor and scripts will open in yo
 <!-- bite: c89507ad-766d-4018-95e3-9b33094dc8b7 -->
 
 - **Not run yet:** written from memory of Unity 6 and not run, so screens and menu names may differ a little between versions.
-- **Level:** beginner. Lesson 01 of [[game-development/engines/unity/index|Unity]].
+- **Level:** beginner. Part of [[game-development/engines/unity/index|Unity]].
 - **Written:** 2026-12-09.

@@ -41,11 +41,11 @@ Where the analogy stops: fitted plumbing still needs decisions at each tap. net/
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **The standard library is enough.** A handler is any function that takes the request and a way to write the reply, and Go runs the server (lesson 002).
-2. **Every request runs at the same time as the others.** Go gives each request its own goroutine, so data shared between handlers needs care (lesson 002).
-3. **A route sends each request to one handler.** The address and method, such as asking for the menu, decide which function runs, and that function sends back the reply (lesson 003).
-4. **Middleware is a function that wraps a handler.** It takes a handler and returns a new one that does extra work before or after (lesson 004).
-5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 015 and 016).
+1. **The standard library is enough.** A handler is any function that takes the request and a way to write the reply, and Go runs the server ([[backend/frameworks/net-http/02-the-core-backend/002-what-net-http-is-and-a-first-server|lesson 002]]).
+2. **Every request runs at the same time as the others.** Go gives each request its own goroutine, so data shared between handlers needs care ([[backend/frameworks/net-http/02-the-core-backend/002-what-net-http-is-and-a-first-server|lesson 002]]).
+3. **A route sends each request to one handler.** The address and method, such as asking for the menu, decide which function runs, and that function sends back the reply ([[backend/frameworks/net-http/02-the-core-backend/003-routing|lesson 003]]).
+4. **Middleware is a function that wraps a handler.** It takes a handler and returns a new one that does extra work before or after ([[backend/frameworks/net-http/02-the-core-backend/004-middleware|lesson 004]]).
+5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment ([[backend/frameworks/net-http/02-the-core-backend/015-transactions-and-isolation-1|lesson 015]] and [[backend/frameworks/net-http/02-the-core-backend/016-transactions-and-isolation-2|lesson 016]]).
 
 ## What you'll learn in this subject
 <!-- bite: ad861201-9ee8-4715-b5d1-d59c585190ed -->
@@ -103,7 +103,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: 1197eab3-45d5-415b-aa6f-e030a70c3214 -->
 
-**Done when** you can say in your own words: what net/http is, why nothing needs downloading for it, what the one Mama Put app will grow into, and what lesson 001 sets up.
+**Done when** you can say in your own words: what net/http is, why nothing needs downloading for it, what the one Mama Put app will grow into, and what [[backend/frameworks/net-http/01-getting-set-up/001-installing-and-setting-up-net-http|lesson 001]] sets up.
 
 **Next:** [[backend/frameworks/net-http/01-getting-set-up/001-installing-and-setting-up-net-http|001 — Installing and Setting Up net/http]]. That lesson is already written; it installs the toolchain and proves each piece works before any route is written.
 

@@ -470,4 +470,4 @@ Look at what's still slow, though. The kitchen screen. The cooks still have to *
 <!-- bite: 103ef85c-f3f0-4c90-807f-033511a39252 -->
 
 - **Not run yet:** written from the [[backend/frameworks/express/05-what-real-products-need/047-short-links-2|Express version]] in Rust on 2026-12-12, without running the code. Listed in the live-runs checks for this batch.
-- **Level:** Intermediate → Advanced. Lesson 52, part 2 of 2 on short links, in [[backend/frameworks/axum/index|Axum]]. Covers hot keys, a local LRU cache with a TTL in front of Redis, negative caching with a shorter TTL, caching facts rather than decisions, click counts written behind with `UPDATE ... FROM unnest` from a spawned task, and exactly what a crash loses.
+- **Level:** Intermediate → Advanced. Part 2 of 2 on short links, in [[backend/frameworks/axum/index|Axum]]. Covers hot keys, a local LRU cache with a TTL in front of Redis, negative caching with a shorter TTL, caching facts rather than decisions, click counts written behind with `UPDATE ... FROM unnest` from a spawned task, and exactly what a crash loses.

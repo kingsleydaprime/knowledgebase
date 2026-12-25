@@ -38,7 +38,7 @@ This subject teaches the ideas of the [[databases/index|databases subject]] from
 
 Think of the container as a kitchen Mama Put rents by the hour. The stove, the pots and the notebook all arrive with the kitchen. You do not install a stove on your own dining table; you walk into the kitchen, and the notebook is already open at the right page.
 
-**Where the picture stops working.** A rented kitchen stops existing when the hour ends. A container can be stopped and started again with its data intact, and it can be deleted on purpose. Which of those happened is your choice, and lesson 10 is where you learn to make sure the data survives the choices you did not intend. Paper also never shows you which kitchen you are standing in; a database connection can happily answer from the wrong server, which is why the next section proves identity first.
+**Where the picture stops working.** A rented kitchen stops existing when the hour ends. A container can be stopped and started again with its data intact, and it can be deleted on purpose. Which of those happened is your choice, and [[databases/engines/mongodb/10-backups-and-recovery|lesson 10]] is where you learn to make sure the data survives the choices you did not intend. Paper also never shows you which kitchen you are standing in; a database connection can happily answer from the wrong server, which is why the next section proves identity first.
 
 ## 1. Why this lesson exists
 <!-- bite: 7c17096f-5cd5-4702-8fcd-852bb7ac3a46 -->
@@ -49,10 +49,10 @@ Every later lesson in this subject runs queries against a real server. If the co
 <!-- bite: 809a5efa-9680-4775-a24c-8f03abbfee58 -->
 
 1. **Server**: This is the running MongoDB program, called `mongod` when you name the binary. It accepts connections, runs queries and keeps the data. One server can hold many databases.
-2. **Container**: This is a sealed running copy of the server image, with its own writable files. Deleting the container deletes its database unless the data lives in a named volume or a dump; lesson 10 covers keeping data safe.
+2. **Container**: This is a sealed running copy of the server image, with its own writable files. Deleting the container deletes its database unless the data lives in a named volume or a dump; [[databases/engines/mongodb/10-backups-and-recovery|lesson 10]] covers keeping data safe.
 3. **Client**: This is a program that connects to the server and asks it questions. `mongosh` is the terminal client in this subject, a MongoDB shell for documents.
 4. **Connection**: This is one open conversation between a client and the server. It names a host, a port, a database and a user, for example host `localhost`, port `27018` on the host side, database `mama_put`, user `mamaput_admin`.
-5. **Document**: This is one self-contained record with named fields, written in a JSON-like shape and stored in binary form. Lesson 02 defines the storage format in full; here it is simply the unit `mongosh` sends and receives.
+5. **Document**: This is one self-contained record with named fields, written in a JSON-like shape and stored in binary form. [[databases/engines/mongodb/02-modelling-the-data|Lesson 02]] defines the storage format in full; here it is simply the unit `mongosh` sends and receives.
 
 ## Step 1: start the server
 <!-- bite: 2ffe1f3b-33b0-4efe-8237-56b930a0e788 -->
@@ -99,7 +99,7 @@ Five shell commands cover most of this subject:
 
 - `show dbs` lists the databases on this server;
 - `show collections` lists the collections in the current database;
-- `db.collection.countDocuments()` and `db.collection.find()` ask the questions lessons 02 and 03 build on;
+- `db.collection.countDocuments()` and `db.collection.find()` ask the questions [[databases/engines/mongodb/02-modelling-the-data|lesson 02]] and [[databases/engines/mongodb/03-querying-1|lesson 03]] build on;
 - `use mama_put` switches the current database for this shell session;
 - `exit` leaves `mongosh`.
 
@@ -141,7 +141,7 @@ So `show dbs` on a fresh container is **modelled to show 4 rows**. That word mat
 ## Worked example 2 continued: the version trap, caught with one query
 <!-- bite: 9762c81c-34f6-40ea-8f82-69943c3faf87 -->
 
-**Put in the values:** your answer from the lesson command should begin `7.`. If it begins with another number, the command that started the container behind your connection named a different image, or you connected to a different server than the one you started. Stop, fix the container, and reconnect before doing lesson work. Everything in this subject that depends on a server line, such as transactions needing a replica set in lesson 06, is labelled with the behaviour it needs rather than a version promise, for exactly this reason.
+**Put in the values:** your answer from the lesson command should begin `7.`. If it begins with another number, the command that started the container behind your connection named a different image, or you connected to a different server than the one you started. Stop, fix the container, and reconnect before doing lesson work. Everything in this subject that depends on a server line, such as transactions needing a replica set in [[databases/engines/mongodb/06-transactions-and-concurrency|lesson 06]], is labelled with the behaviour it needs rather than a version promise, for exactly this reason.
 
 ![The path from docker run to a first answer: start the container, connect with mongosh, and get a reply.](images/mongo-01-connect-path.svg)
 
@@ -173,7 +173,7 @@ So `show dbs` on a fresh container is **modelled to show 4 rows**. That word mat
 ## Worked example 4 continued: the ping probe
 <!-- bite: a144f55d-5504-4078-a5a2-45fe18d49790 -->
 
-**Put in the values:** the ok value is $\mathbf{1}$ on the modelled expectation, and nothing else in the reply needs to match across machines. This split, portable answers versus machine-shaped timings, returns in lesson 05, where plan shapes are taught with their field names and no execution time is ever quoted as a promise. When your first live run lands, the ping line is the first shape to check against this lesson, before any count in later lessons is trusted.
+**Put in the values:** the ok value is $\mathbf{1}$ on the modelled expectation, and nothing else in the reply needs to match across machines. This split, portable answers versus machine-shaped timings, returns in [[databases/engines/mongodb/05-indexes|lesson 05]], where plan shapes are taught with their field names and no execution time is ever quoted as a promise. When your first live run lands, the ping line is the first shape to check against this lesson, before any count in later lessons is trusted.
 
 ![The ping probe and its portable ok value, labelled as a modelled expectation rather than an observed reply.](images/mongo-01-ping-probe.svg)
 
@@ -190,9 +190,9 @@ So `show dbs` on a fresh container is **modelled to show 4 rows**. That word mat
 ## Limits: where this setup bends
 <!-- bite: e8c00a4f-8dd0-4ffd-afe4-b0a9ceb13994 -->
 
-- **A laptop container is not a production setup.** No replica set, no automated backups, no encryption between client and server. Lessons 08 to 11 name what production adds.
+- **A laptop container is not a production setup.** No replica set, no automated backups, no encryption between client and server. [[databases/engines/mongodb/08-replication-and-scaling-1|Lesson 08]] to [[databases/engines/mongodb/11-operating-it|lesson 11]] name what production adds.
 - **One published host port means one server at a time on that port.** Use a different host port per scratch server.
-- **The volume keeps data, and keeps mistakes.** Stopping the container preserves everything, including a collection you emptied by accident. Backups are lesson 10, not the volume.
+- **The volume keeps data, and keeps mistakes.** Stopping the container preserves everything, including a collection you emptied by accident. Backups are [[databases/engines/mongodb/10-backups-and-recovery|lesson 10]], not the volume.
 - **Modelled honesty has a cost.** Statements here are checked by Python arithmetic, not by a server. The subject quotes meanings and labels shapes, and queues the first runs rather than pretending they happened.
 
 ## Check your understanding
@@ -323,4 +323,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 5edec92c-5f0e-4058-b575-6ce0be5580de -->
 
-**Level:** Beginner. Lesson 01 of the MongoDB subject, after [[databases/00-what-a-database-is-1|What a Database Is]] in the databases subject. Covers starting the pinned `mongo:7` container with a persistent volume, connecting with `mongosh`, and proving database and version. Written, not run: no mongo image exists locally (docker image inventory checked while writing, none pulled, nothing installed), so the fresh database list, the version start and the ping value are modelled expectations asserted in `scripts/diagrams/db_engines_mongodb.py`, with the first real runs queued in the live-check list. Material on containers, volumes and connection proof follows the PostgreSQL subject's lesson 01 shape; the MongoDB-specific connection names, ports and system databases are this subject's own, to be confirmed on the `mongo:7` line.
+**Level:** Beginner. Part of the MongoDB subject, after [[databases/00-what-a-database-is-1|What a Database Is]] in the databases subject. Covers starting the pinned `mongo:7` container with a persistent volume, connecting with `mongosh`, and proving database and version. Written, not run: no mongo image exists locally (docker image inventory checked while writing, none pulled, nothing installed), so the fresh database list, the version start and the ping value are modelled expectations asserted in `scripts/diagrams/db_engines_mongodb.py`, with the first real runs queued in the live-check list. Material on containers, volumes and connection proof follows the PostgreSQL subject's lesson 01 shape; the MongoDB-specific connection names, ports and system databases are this subject's own, to be confirmed on the `mongo:7` line.

@@ -15,8 +15,8 @@ By the end of this lesson you can:
 
 - say in your own words what TypeScript adds to JavaScript and what it removes at run time
 - name where the checker earns its keep: functions, objects, unions and the boundaries where data enters
-- name the hard parts still ahead: narrowing, generics, and the caveats collected in lesson 13
-- say what to have ready before lesson 01 installs anything
+- name the hard parts still ahead: narrowing, generics, and the caveats collected in [[languages/14-typescript/13-the-caveats-collected|lesson 13]]
+- say what to have ready before [[languages/14-typescript/01-installing-and-setting-up-typescript|lesson 01]] installs anything
 
 ## What TypeScript is
 <!-- bite: 90dd4440-511d-4a09-b877-97fda3a1c7ba -->
@@ -32,23 +32,23 @@ What if nobody wrote the annotations? Most of them do not need writing, because 
 
 Think of the checker as a librarian checking books in and out before the reading room opens. Each book carries a label saying what kind it is. A book labelled as a novel cannot be shelved in the atlas row, and the librarian refuses the shelving at the desk, not after a reader has carried it halfway across the building. You write the labels once, and every later mistake is caught at the desk in seconds.
 
-**Where the picture stops working.** A librarian checks real books. The TypeScript checker checks the labels you wrote, not reality itself: data arriving from a network, a file or a form carries whatever label it was given, and the checker cannot tell whether that label was earned. That gap, between the label and the real value, is where lesson 13 collects its caveats.
+**Where the picture stops working.** A librarian checks real books. The TypeScript checker checks the labels you wrote, not reality itself: data arriving from a network, a file or a form carries whatever label it was given, and the checker cannot tell whether that label was earned. That gap, between the label and the real value, is where [[languages/14-typescript/13-the-caveats-collected|lesson 13]] collects its caveats.
 
 ## The key ideas, before you start
 <!-- bite: 318c590a-558d-40fa-8779-eb2a964ab5b8 -->
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Types are checked, then erased.** The checker refuses mismatched values before the program runs, and the output is plain JavaScript (lessons 02 and 15).
-2. **Most types are worked out for you.** Inference fills in types from the values, so you write far fewer than you'd expect (lesson 03).
-3. **Shape matters, not names.** Any object with the right fields fits a type, whatever it is called (lesson 05).
-4. **A value can be one of several types.** A union says what it might be, and a check narrows it down to one (lessons 06 and 07).
-5. **Generics keep types flowing through.** A function written once can keep track of whatever type goes in and comes out (lesson 09).
+1. **Types are checked, then erased.** The checker refuses mismatched values before the program runs, and the output is plain JavaScript ([[languages/14-typescript/02-why-types-what-ts-adds|lesson 02]] and [[languages/14-typescript/15-tooling-emit-and-testing|lesson 15]]).
+2. **Most types are worked out for you.** Inference fills in types from the values, so you write far fewer than you'd expect ([[languages/14-typescript/03-basic-types-and-inference|lesson 03]]).
+3. **Shape matters, not names.** Any object with the right fields fits a type, whatever it is called ([[languages/14-typescript/05-objects-interfaces-and-type-aliases|lesson 05]]).
+4. **A value can be one of several types.** A union says what it might be, and a check narrows it down to one ([[languages/14-typescript/06-unions-literals-and-null|lesson 06]] and [[languages/14-typescript/07-narrowing-and-control-flow|lesson 07]]).
+5. **Generics keep types flowing through.** A function written once can keep track of whatever type goes in and comes out ([[languages/14-typescript/09-generics|lesson 09]]).
 
 ## Where we stopped
 <!-- bite: bfe45c95-0f7a-4cef-8368-3c4efd25ccaf -->
 
-There is no project yet and nothing is installed. The project this subject grows is a small typed menu card program called `menu-card`: a list of dishes, prices worked out by typed functions, and orders that can be one of a few shapes. Lesson 01 creates its folder and its first configuration file.
+There is no project yet and nothing is installed. The project this subject grows is a small typed menu card program called `menu-card`: a list of dishes, prices worked out by typed functions, and orders that can be one of a few shapes. [[languages/14-typescript/01-installing-and-setting-up-typescript|Lesson 01]] creates its folder and its first configuration file.
 
 ## Terms used in this lesson
 <!-- bite: 92c59b0e-0708-447e-8754-9db9ba4b9b63 -->
@@ -66,7 +66,7 @@ The subject builds types in the order you will use them every day, not in handbo
 
 - **The everyday core:** why types, basic types and inference, typing functions, objects, unions and null.
 - **Control flow with types:** narrowing, arrays and tuples, generics, and classes.
-- **The type-level machinery:** utility and mapped types, conditional types with `infer`, then lesson 13, which collects every caveat in one place with a repro for each.
+- **The type-level machinery:** utility and mapped types, conditional types with `infer`, then [[languages/14-typescript/13-the-caveats-collected|lesson 13]], which collects every caveat in one place with a repro for each.
 - **The boundary with the real world:** modules and declaration files for untyped JavaScript, then tooling: emit, strictness flags and testing.
 
 Then two practice lessons close the subject: exercises, and their solutions worked one step per line.
@@ -81,7 +81,7 @@ You will also have a set of reflexes, which matter more than the program: wideni
 ## Step 3: what to have ready before lesson 01
 <!-- bite: b0c69ed7-3888-4bd8-8919-5efa00fe8586 -->
 
-Have Node.js and npm available, or be ready to install them there; lesson 01 does that step by step for each operating system and checks the versions. Have an editor that understands TypeScript, and be able to run a terminal command and read the folder it runs in. Nothing else is needed: no framework, no account, and no network beyond installing two packages.
+Have Node.js and npm available, or be ready to install them there; [[languages/14-typescript/01-installing-and-setting-up-typescript|lesson 01]] does that step by step for each operating system and checks the versions. Have an editor that understands TypeScript, and be able to run a terminal command and read the folder it runs in. Nothing else is needed: no framework, no account, and no network beyond installing two packages.
 
 ## Worked example 1: the same mistake, in JavaScript and in TypeScript
 <!-- bite: a2f6ab80-edca-4a60-ace6-10e6f4dada46 -->
@@ -108,7 +108,7 @@ const price = 1500;
 let available = true;
 ```
 
-Work it out line by line. Line 1 binds a string, so `dishName` is inferred as the literal type `"Jollof rice"`, because a `const` never changes. Line 2 infers `number`. Line 3 is a `let`, so it widens to `boolean`. Three types, none written by hand. Lesson 03 teaches widening properly, including the cases where it surprises you.
+Work it out line by line. Line 1 binds a string, so `dishName` is inferred as the literal type `"Jollof rice"`, because a `const` never changes. Line 2 infers `number`. Line 3 is a `let`, so it widens to `boolean`. Three types, none written by hand. [[languages/14-typescript/03-basic-types-and-inference|Lesson 03]] teaches widening properly, including the cases where it surprises you.
 
 ## Worked example 3: promising less than you know
 <!-- bite: ec0b48d9-3188-47a3-bd30-fb9afd6ba73e -->
@@ -137,8 +137,8 @@ Look at where the project ends up: most of it is checked TypeScript, and exactly
 1. `function withVat(price: number): number` — the annotation after `price` promises a number in, and the annotation after the parameters promises a number out.
 2. `const dishName = "Jollof rice"` — no annotation, yet the checker infers the literal type, because a `const` string never widens.
 3. `type Order = { kind: "dine-in"; table: number } | { kind: "takeaway" }` — a union saying an order is one shape or the other, never both, never neither.
-4. `order.kind` — reading a property both shapes carry is allowed before any narrowing; reading `table` is not, and lesson 07 fixes that with a check.
-5. `tsc` — the compiler command lesson 01 installs. It checks types and, on request, writes JavaScript with the annotations erased.
+4. `order.kind` — reading a property both shapes carry is allowed before any narrowing; reading `table` is not, and [[languages/14-typescript/07-narrowing-and-control-flow|lesson 07]] fixes that with a check.
+5. `tsc` — the compiler command [[languages/14-typescript/01-installing-and-setting-up-typescript|lesson 01]] installs. It checks types and, on request, writes JavaScript with the annotations erased.
 
 ## Common pitfalls and traps
 <!-- bite: 1efef76d-d9b2-44fa-9f81-77f4b6010444 -->
@@ -147,7 +147,7 @@ Look at where the project ends up: most of it is checked TypeScript, and exactly
 2. **Repeating JavaScript instead of adding types.** This subject assumes the JavaScript course. A lesson here never re-teaches closures or promises; it teaches what the checker knows about them.
 3. **Annotating everything by hand.** Inference covers most local variables. Hand-written annotations belong at boundaries, where they are a promise to the next reader.
 4. **Treating a green check as proof about the outside world.** The checker proves values match their labels. Data from a network arrives unlabelled until something labels it, and labels can be wrong.
-5. **Reading the subject as a list of features.** The order is the teaching: inference before annotation, unions before narrowing, one caveat at a time until lesson 13 collects them.
+5. **Reading the subject as a list of features.** The order is the teaching: inference before annotation, unions before narrowing, one caveat at a time until [[languages/14-typescript/13-the-caveats-collected|lesson 13]] collects them.
 
 ## Check your understanding
 <!-- bite: d5d1044c-0caf-44f8-a55b-f68ee289cb5c -->
@@ -278,14 +278,14 @@ Close the prediction habit before any tooling arrives:
 2. Say, in one sentence each, what the checker knows about `price` in `const price = 1500`, about `dishName` in `const dishName = "Jollof rice"`, and about a value saved from an HTTP response before any code labels it.
 3. Name the four groups of the route from memory, and the lesson where caveats are collected.
 
-**Done when** you can state what TypeScript adds and erases, predict the three verdicts in item 1 (refuse, refuse, accept), and name the route groups with lesson 13 as the caveats lesson.
+**Done when** you can state what TypeScript adds and erases, predict the three verdicts in item 1 (refuse, refuse, accept), and name the route groups with [[languages/14-typescript/13-the-caveats-collected|lesson 13]] as the caveats lesson.
 
 ## Tradeoffs, limits and extensions
 <!-- bite: f689ccae-f1b9-4731-a298-150520de8208 -->
 
 The trade underneath the whole subject is effort now for certainty early. Annotations and narrower types cost keystrokes and design thought at writing time, and they buy errors at the desk instead of in production, plus editor help that knows what every value may be.
 
-The cost is real and worth naming plainly: the checker only knows what labels say, so a codebase can be fully green and still trust bad data at its boundaries, and the escape hatches (`any`, assertions) spend the certainty the annotations bought. Lesson 13 prices those hatches honestly.
+The cost is real and worth naming plainly: the checker only knows what labels say, so a codebase can be fully green and still trust bad data at its boundaries, and the escape hatches (`any`, assertions) spend the certainty the annotations bought. [[languages/14-typescript/13-the-caveats-collected|Lesson 13]] prices those hatches honestly.
 
 ## Your project so far
 <!-- bite: a5122654-31a7-4f2a-9751-18f0b0db2b00 -->
@@ -313,5 +313,5 @@ menu-card/                 ← created in lesson 01, nothing typed yet
 <!-- bite: 0ff4fc7a-a29c-4a4f-ba9d-9b182cad4939 -->
 
 - **Level:** Beginner, assuming JavaScript. **Covers:** what TypeScript is, what the checker adds and what emit removes, the route through the subject, and what to have ready before installing anything.
-- **Verified with tsc:** every compiles/refused claim in this lesson comes from that run (probes: 00-introduction predictions were checked against the lesson 02 and 03 probes (inference, widening, literal reads)). TypeScript 5.9.3 from a local `node_modules/typescript` copy, Node v26.13.1 (`tsc --version` printed `Version 5.9.3`), scratch files in `/tmp/opencode/tsprobe/` run with `--strict --target es2022 --module esnext --moduleResolution bundler --noEmit --skipLibCheck` unless the lesson names another flag.
+- **Verified with tsc:** every compiles/refused claim in this lesson comes from that run (probes: 00-introduction predictions were checked against the [[languages/14-typescript/02-why-types-what-ts-adds|lesson 02]] and [[languages/14-typescript/03-basic-types-and-inference|lesson 03]] probes (inference, widening, literal reads)). TypeScript 5.9.3 from a local `node_modules/typescript` copy, Node v26.13.1 (`tsc --version` printed `Version 5.9.3`), scratch files in `/tmp/opencode/tsprobe/` run with `--strict --target es2022 --module esnext --moduleResolution bundler --noEmit --skipLibCheck` unless the lesson names another flag.
 - *Source: [reference] — the TypeScript Handbook's first pages and the subject's own lesson list.*

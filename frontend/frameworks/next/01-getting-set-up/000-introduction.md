@@ -16,7 +16,7 @@ By the end of this lesson you can:
 1. Say what Next.js is for, in your own words.
 2. Name the route through this subject, from setting up to deployment.
 3. Say what you will build: Mama Put Web, the customer site for the Mama Put API.
-4. Say what to have ready before lesson 001, which sets up Node 24 LTS, an editor, the browser's developer tools, the `mama-put-web` project with Next.js and TypeScript, and the Mama Put API running beside it.
+4. Say what to have ready before [[frontend/frameworks/next/01-getting-set-up/001-installing-and-setting-up-next|lesson 001]], which sets up Node 24 LTS, an editor, the browser's developer tools, the `mama-put-web` project with Next.js and TypeScript, and the Mama Put API running beside it.
 
 ## What Next.js is
 <!-- bite: 80581bfd-86e0-4b39-a757-883f27a8d818 -->
@@ -39,11 +39,11 @@ Think of React as the person who arranges the furniture in one room. Next.js is 
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Next.js is React with the rest of the app added.** Everything you know about components and state still applies; Next.js adds pages, routing, server rendering and deployment (lesson 001).
-2. **Folders are addresses.** A page file inside a folder becomes the page at that address, so the folder tree is the site map (lessons 009 and 010).
-3. **Components run on the server unless you say otherwise.** Only the pieces marked for the client run in the browser, which keeps the download small (lessons 042 and 043).
-4. **Server code can live beside the pages.** Server actions and route handlers let a form or a webhook run code on the server inside the same project (lesson 045).
-5. **Caching decides how fresh a page is.** Next.js keeps results to stay fast, and you tell it when data has changed so it fetches again (lesson 046).
+1. **Next.js is React with the rest of the app added.** Everything you know about components and state still applies; Next.js adds pages, routing, server rendering and deployment ([[frontend/frameworks/next/01-getting-set-up/001-installing-and-setting-up-next|lesson 001]]).
+2. **Folders are addresses.** A page file inside a folder becomes the page at that address, so the folder tree is the site map ([[frontend/frameworks/next/03-building-pages-from-pieces/009-routing-1|lesson 009]] and [[frontend/frameworks/next/03-building-pages-from-pieces/010-routing-2|lesson 010]]).
+3. **Components run on the server unless you say otherwise.** Only the pieces marked for the client run in the browser, which keeps the download small ([[frontend/frameworks/next/07-where-the-page-gets-built/042-rendering-strategies-1|lesson 042]] and [[frontend/frameworks/next/07-where-the-page-gets-built/043-rendering-strategies-2|lesson 043]]).
+4. **Server code can live beside the pages.** Server actions and route handlers let a form or a webhook run code on the server inside the same project ([[frontend/frameworks/next/07-where-the-page-gets-built/045-server-actions-and-route-handlers|lesson 045]]).
+5. **Caching decides how fresh a page is.** Next.js keeps results to stay fast, and you tell it when data has changed so it fetches again ([[frontend/frameworks/next/07-where-the-page-gets-built/046-caching-and-revalidation|lesson 046]]).
 
 ## What you'll learn in this subject
 <!-- bite: 2e96c2a6-d639-4d28-8d7a-237219879c88 -->
@@ -101,7 +101,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: 9acd5e63-11f4-41f9-bdec-e554c54015d4 -->
 
-**Done when** you can summarise this subject in your own words: what Next.js is for, the route from setting up to deployment, and the Mama Put Web app you will build — and you know what lesson 001 will ask you to ready.
+**Done when** you can summarise this subject in your own words: what Next.js is for, the route from setting up to deployment, and the Mama Put Web app you will build — and you know what [[frontend/frameworks/next/01-getting-set-up/001-installing-and-setting-up-next|lesson 001]] will ask you to ready.
 
 **Next:** [[frontend/frameworks/next/01-getting-set-up/001-installing-and-setting-up-next|001 — Installing and Setting Up Next.js]] gets the tool working. That lesson is still coming soon.
 

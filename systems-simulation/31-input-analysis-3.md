@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What the four challenges are
 <!-- bite: 6c3ee994-b884-4647-aa40-ea51ffbc5d85 -->
 
-Lesson 30 assumed plenty of clean, steady, independent data. But what if the data is thin, has two humps, peaks at lunchtime, or moves together with another input? These four are the heart of the exam's input-modelling and data-challenges questions. For each one: what it looks like, and what to do.
+[[systems-simulation/30-input-analysis-2|Lesson 30]] assumed plenty of clean, steady, independent data. But what if the data is thin, has two humps, peaks at lunchtime, or moves together with another input? These four are the heart of the exam's input-modelling and data-challenges questions. For each one: what it looks like, and what to do.
 
 ## Think of it like this
 <!-- bite: 708de42a-876b-42b6-9ad8-9796a7619cc1 -->
@@ -51,7 +51,7 @@ This turns up more often than you'd expect: there may be no data, or the data is
 1. **Ask experts** for the minimum, maximum and most likely values, and use a **uniform** or **triangular** distribution. Quantiles from the expert ("90% of jobs take under 12 minutes") are even better.
 2. **Decide discrete or continuous,** then use the process: success or failure observations suggest Bernoulli, binomial, geometric or negative binomial; counts of arrivals suggest Poisson, and the gaps exponential; averages or sums suggest normal; bounded values suggest beta; reliability or job times suggest gamma, Weibull or lognormal.
 3. **Think about the physical process** behind the variable.
-4. Use **sensitivity analysis** (lesson 34) to see how much the guess matters.
+4. Use **sensitivity analysis** ([[systems-simulation/34-verification-and-validation-2|lesson 34]]) to see how much the guess matters.
 
 ## 2. Nonstandard or mixture distributions
 <!-- bite: 0d7b3d67-5f05-4173-8b29-0cca4b1135cf -->
@@ -152,7 +152,7 @@ If busy periods also bring longer service, the two effects pile on top of each o
 ## Worked example 4 continued: 0.3 becomes 0.9
 <!-- bite: 221debe2-64fa-4795-9a1d-57a4fb5cc99d -->
 
-**Put in the values:** $\rho' = 3 \times 0.3 = \mathbf{0.9}$. Modelled independently, the busy period looks like a mild $0.3$ with short queues; modelled with the correlation, it is a near‑saturated $0.9$ where queues explode (lesson 16). Ignoring correlation does not just miss a detail — it misses the worst hour of the day.
+**Put in the values:** $\rho' = 3 \times 0.3 = \mathbf{0.9}$. Modelled independently, the busy period looks like a mild $0.3$ with short queues; modelled with the correlation, it is a near‑saturated $0.9$ where queues explode ([[systems-simulation/16-littles-law-and-the-mm1-queue|lesson 16]]). Ignoring correlation does not just miss a detail — it misses the worst hour of the day.
 
 ## Seeing worked example 4
 <!-- bite: 7a3bee41-9279-4794-8f8e-fbb85f9e30de -->
@@ -176,7 +176,7 @@ Every challenge here starts with how the data was collected in the first place. 
 
 - **An expert triangle is still an opinion.** Worked example 1's range can be challenged by sensitivity analysis, not cured by it.
 - **A mixture fitted badly is worse than empirical.** Bootstrapping the real two‑humped data beats inventing component weights nobody measured.
-- **Correlation models need joint data.** Multivariate and time‑series fits (lesson 30's question 2) cannot be estimated from marginal samples collected separately.
+- **Correlation models need joint data.** Multivariate and time‑series fits ([[systems-simulation/30-input-analysis-2|lesson 30]]'s question 2) cannot be estimated from marginal samples collected separately.
 
 ## Check your understanding
 <!-- bite: 2aeda242-3fa3-4dbe-a269-80ecc390b533 -->
@@ -305,7 +305,7 @@ You can handle the four data challenges and explain the danger of ignoring corre
 
 **Level:** Intermediate. **Covers:** little or no data, mixtures, nonstationary data and the nonhomogeneous Poisson process, correlated data, and why ignoring correlation biases the model.
 
-**Where it sits:** lesson 31 of 49, part 3 of 3 on input analysis.
+**Where it sits:** part 3 of 3 on input analysis.
 
 **Source:** the author's own SSG 517 study notes, sections 6 and 9 (Q4). The sensitivity-analysis tip for little data comes from the Q4 answer outline.
 

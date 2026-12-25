@@ -24,7 +24,7 @@ After this lesson you will be able to:
 ## What setting up Drogon is
 <!-- bite: 16bed9f7-8ef3-4234-b4f2-eb276e13e5a9 -->
 
-You record the compiler that turns C++ text into a program and the CMake program that drives that build file by file, you find out what Drogon package your machine can actually install, you make one project folder standing ready, and you pull the PostgreSQL image the data lessons will use — and after each piece, a one-command check says "this works" instead of leaving you to discover a missing tool in the middle of lesson 004.
+You record the compiler that turns C++ text into a program and the CMake program that drives that build file by file, you find out what Drogon package your machine can actually install, you make one project folder standing ready, and you pull the PostgreSQL image the data lessons will use — and after each piece, a one-command check says "this works" instead of leaving you to discover a missing tool in the middle of [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]].
 
 Two rules run through the whole lesson. First, **no compiler version, no CMake version, no C++ standard number, no Drogon version and no install command is fixed here**: you check what your machine offers, record the exact lines it prints, and build on those. Second, **no editor is named**: whichever editor you already use for the C++ course is the right one here. Where a sibling subject pins a version (Spring Boot pins Java 21 LTS; Express pins Node 24 LTS), this subject records yours instead of inventing one.
 
@@ -38,7 +38,7 @@ Think of opening a new food stall. Before you can cook, the gas must light, the 
 ## Where we stopped
 <!-- bite: 0f9129a7-498f-4114-9740-67a8b0645909 -->
 
-After [[backend/frameworks/drogon/01-getting-set-up/000-introduction|000 — Introduction to Drogon]] you could say what Drogon is and what comes next, and you had installed nothing. This lesson changes exactly that: tools checked and recorded, one project folder standing ready with a program that builds, runs and answers, and the first real Mama Put route left for lesson 002.
+After [[backend/frameworks/drogon/01-getting-set-up/000-introduction|000 — Introduction to Drogon]] you could say what Drogon is and what comes next, and you had installed nothing. This lesson changes exactly that: tools checked and recorded, one project folder standing ready with a program that builds, runs and answers, and the first real Mama Put route left for [[backend/frameworks/drogon/02-the-core-backend/002-drogon|lesson 002]].
 
 ## Seeing the set-up
 <!-- bite: 763b5747-3394-4a77-b37a-cc26fc4ae502 -->
@@ -71,7 +71,7 @@ cmake --version
 clang++ --version
 ```
 
-The coroutine lessons, starting with 002, need a compiler that accepts the coroutine keywords, `co_await` among them. If the compiler you recorded refuses those keywords at the first coroutine compile in lesson 002, that refusal is your signal to upgrade the compiler on this machine and re-record — not to rewrite the lesson around an older compiler.
+The coroutine lessons, starting with 002, need a compiler that accepts the coroutine keywords, `co_await` among them. If the compiler you recorded refuses those keywords at the first coroutine compile in [[backend/frameworks/drogon/02-the-core-backend/002-drogon|lesson 002]], that refusal is your signal to upgrade the compiler on this machine and re-record — not to rewrite the lesson around an older compiler.
 
 **Done when** one compiler command and `cmake --version` each print a version line, and you have written both exact lines down — your toolchain record for this subject.
 
@@ -95,7 +95,7 @@ First, find out what your machine offers. Ask your operating system's own packag
 ## Step 3: make and run the project
 <!-- bite: 9ba404e0-952f-4f69-8c59-e53b0916a9ae -->
 
-Make the folder, `mama-put-api`, and write the two files below into it. `mama-put-api/src/main.cpp` is the smallest program that listens: it names a listener address and a port, asks for one event loop per core (`setThreadNum(0)`), and starts the server with `run()`. It declares no route of its own yet, so every address earns the framework's own answer until lesson 002.
+Make the folder, `mama-put-api`, and write the two files below into it. `mama-put-api/src/main.cpp` is the smallest program that listens: it names a listener address and a port, asks for one event loop per core (`setThreadNum(0)`), and starts the server with `run()`. It declares no route of its own yet, so every address earns the framework's own answer until [[backend/frameworks/drogon/02-the-core-backend/002-drogon|lesson 002]].
 
 ```text
 mama-put-api/
@@ -219,8 +219,8 @@ So the count at that moment is $4 - 1 = 3$ groups unaffected at most, and exactl
 1. **Copying an install command for Drogon from the internet and calling it the subject's.** This subject pins no install method and no version. The record is what your machine offered and accepted; a command copied from a blog is a guess wearing a uniform, and it will not match the next machine.
 2. **Checking in the same terminal you installed into.** A terminal opened before an install may not see the new command. If a version command is "not found", open a fresh terminal and check again before reinstalling anything.
 3. **Looking for a prescribed editor or extension.** This stub names only "an editor". Hunting for a named setup wastes the lesson; the requirement is a working editor that opens the folder.
-4. **Reaching for a pinned CMake floor or C++ standard number to copy.** None is pinned here. Record what your machine printed, add only the floor your own CMake accepts if it asks, and let the coroutine compile in lesson 002 be the test of your compiler.
-5. **Debugging the empty app as if it were broken.** Step 3's program declares no route, so curl earning a framework answer instead of our text is the expected result. Lesson 002 writes the first route; nothing is wrong here.
+4. **Reaching for a pinned CMake floor or C++ standard number to copy.** None is pinned here. Record what your machine printed, add only the floor your own CMake accepts if it asks, and let the coroutine compile in [[backend/frameworks/drogon/02-the-core-backend/002-drogon|lesson 002]] be the test of your compiler.
+5. **Debugging the empty app as if it were broken.** Step 3's program declares no route, so curl earning a framework answer instead of our text is the expected result. [[backend/frameworks/drogon/02-the-core-backend/002-drogon|Lesson 002]] writes the first route; nothing is wrong here.
 6. **Pulling the PostgreSQL image with no record of the tag.** An unrecorded floating tag is a pin nobody chose. Write the full image reference beside the version your check printed.
 
 ## Check your understanding
@@ -277,7 +277,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   No. The step 3 program declares no route of its own, so the framework answering is the expected check result. Lesson 002 writes the first route.
+   No. The step 3 program declares no route of its own, so the framework answering is the expected check result. [[backend/frameworks/drogon/02-the-core-backend/002-drogon|Lesson 002]] writes the first route.
 
    </details>
 
@@ -286,7 +286,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   $0$. The program that builds and runs declares no route; the first Mama Put route is lesson 002's work.
+   $0$. The program that builds and runs declares no route; the first Mama Put route is [[backend/frameworks/drogon/02-the-core-backend/002-drogon|lesson 002]]'s work.
 
    </details>
 
@@ -371,6 +371,6 @@ Recording your own toolchain instead of printing pinned versions costs uniformit
 <!-- bite: 1066a58a-246f-4c95-a861-fdcad9c8287f -->
 
 - **Not run against real Drogon yet:** no Drogon package was installed or pulled while writing and no network was used, so the package offer, configure spelling, build output and framework answer here are what they should print, not what they printed. What was run: `g++` and `cmake` are present on the authoring machine, and the printed `CMakeLists.txt` and `src/main.cpp` were compiled in scratch against hand-written fake Drogon headers (a `find_package` stand-in and a minimal `drogon::app()`), with the build driven the same way step 3 describes. The first check for every real shape is LIVE entry 172 in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`, checks first: the install path and package availability, then the first compile.
-- **Level:** Beginner. Lesson 001 of [[backend/frameworks/drogon/index|Drogon]]: installing and setting up only, project folder ready for 002.
+- **Level:** Beginner. Part of [[backend/frameworks/drogon/index|Drogon]]: installing and setting up only, project folder ready for 002.
 - **Pin handling, stated plainly:** the stub and index pin no compiler version, no CMake version, no C++ standard number beyond the coroutine keywords the index names, no Drogon version or install method, no editor, and no PostgreSQL image tag, so this lesson pins none either. It records three things from the learner's own machine: the compiler and CMake lines, the Drogon package offer, and the pulled image reference. The numbers it does assert — 4 checked groups — are modelled in `scripts/diagrams/drogon_batch1.py`, asserted before drawing.
-- **Sources:** this lesson's stub and the subject index (the four checked pieces and the `mama-put-api` name), lesson 000, the earlier Drogon note's listener program shape, and the Express, Spring Boot and ASP.NET Core 001 shapes for the check-per-piece structure.
+- **Sources:** this lesson's stub and the subject index (the four checked pieces and the `mama-put-api` name), [[backend/frameworks/drogon/01-getting-set-up/000-introduction|lesson 000]], the earlier Drogon note's listener program shape, and the Express, Spring Boot and ASP.NET Core 001 shapes for the check-per-piece structure.

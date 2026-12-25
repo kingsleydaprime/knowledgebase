@@ -9,7 +9,7 @@ id: a22dfd3f-69cc-4c00-ae00-84fc25bf42b8
 ## Before you start
 <!-- bite: 18bc76c9-4c05-458e-899c-1f9d1046c465 -->
 
-You should have lessons 01–06 complete: the hello and greet programs from [[languages/10-dart/01-installing-and-setting-up-dart|01]], the maybe snippet and records from [[languages/10-dart/02-types-and-null-safety|02]], the `User` and users collection snippets from [[languages/10-dart/03-classes-and-collections|03]], the fetch, stream and isolate snippets from [[languages/10-dart/04-async-and-isolates|04]], the sealed `Result` and test-group snippets from [[languages/10-dart/05-testing-and-errors|05]], and the `freezed` and JSON shapes from [[languages/10-dart/06-tooling-and-codegen|06]]. Every programme in those lessons was written-not-run, and this capstone keeps the same honesty exactly.
+You should have [[languages/10-dart/01-installing-and-setting-up-dart|lesson 01]]–[[languages/10-dart/06-tooling-and-codegen|lesson 06]] complete: the hello and greet programs from [[languages/10-dart/01-installing-and-setting-up-dart|01]], the maybe snippet and records from [[languages/10-dart/02-types-and-null-safety|02]], the `User` and users collection snippets from [[languages/10-dart/03-classes-and-collections|03]], the fetch, stream and isolate snippets from [[languages/10-dart/04-async-and-isolates|04]], the sealed `Result` and test-group snippets from [[languages/10-dart/05-testing-and-errors|05]], and the `freezed` and JSON shapes from [[languages/10-dart/06-tooling-and-codegen|06]]. Every programme in those lessons was written-not-run, and this capstone keeps the same honesty exactly.
 
 After this lesson you will be able to:
 
@@ -23,7 +23,7 @@ This capstone gathers, it does not continue a folder: the course threaded by nam
 ## What logwatch-dart is
 <!-- bite: d531740a-1a5d-4da1-b6ee-567cf5c95f39 -->
 
-Remember where lesson 06 left the subject: the toolchain round complete, ending with code generation named as the tax Dart pays for having no macros, and the beast-tier phase named as what comes next with no Dart capstone yet existing. A capstone is that promise kept — one larger programme, given by contract, assembled from everything taught so far rather than walked through step by step. But what does logwatch-dart actually do? It reads a file of web access log lines in the common log format, turns each well-formed line into a typed record entry, counts traffic by host and by path in a single pass, orders the paths by bytes served, and — in the next two capstone lessons — fetches stub-fed names through `Future.wait`, sums bytes across an isolate copy boundary, writes its report by temp-and-rename, tests itself on paper, and prices its own report-building shapes in modelled counts. This first capstone lesson builds the front half: the parse and the aggregate.
+Remember where [[languages/10-dart/06-tooling-and-codegen|lesson 06]] left the subject: the toolchain round complete, ending with code generation named as the tax Dart pays for having no macros, and the beast-tier phase named as what comes next with no Dart capstone yet existing. A capstone is that promise kept — one larger programme, given by contract, assembled from everything taught so far rather than walked through step by step. But what does logwatch-dart actually do? It reads a file of web access log lines in the common log format, turns each well-formed line into a typed record entry, counts traffic by host and by path in a single pass, orders the paths by bytes served, and — in the next two capstone lessons — fetches stub-fed names through `Future.wait`, sums bytes across an isolate copy boundary, writes its report by temp-and-rename, tests itself on paper, and prices its own report-building shapes in modelled counts. This first capstone lesson builds the front half: the parse and the aggregate.
 
 ## Think of it like this
 <!-- bite: 7402d2e5-be63-4649-bc01-64e3a3e14b98 -->
@@ -35,21 +35,21 @@ Think of a market gatekeeper with a tally book. Lorries roll past one by one, ea
 ## Where we stopped
 <!-- bite: 0497e327-d43a-47ae-8827-f1d111c7657b -->
 
-The course threaded by named snippets, reached by name and never by one cumulative folder: the hello and greet programs from lesson 01, the maybe snippet from lesson 02, the `User` and users collection snippets from lesson 03, the fetch and isolate snippets from lesson 04, the sealed `Result` and test-group snippets from lesson 05, and the `freezed` and JSON snippets from lesson 06. Logwatch-dart needs those mechanisms at once, on text that arrives as lines. This lesson states that honestly: logwatch-dart is a new programme assembled on paper from fragments composing the snippet thread — no files are built by this lesson, nothing was run on the authoring machine, and outputs are what each fragment should print or return, modelled in `scripts/diagrams/dart_course.py`.
+The course threaded by named snippets, reached by name and never by one cumulative folder: the hello and greet programs from [[languages/10-dart/01-installing-and-setting-up-dart|lesson 01]], the maybe snippet from [[languages/10-dart/02-types-and-null-safety|lesson 02]], the `User` and users collection snippets from [[languages/10-dart/03-classes-and-collections|lesson 03]], the fetch and isolate snippets from [[languages/10-dart/04-async-and-isolates|lesson 04]], the sealed `Result` and test-group snippets from [[languages/10-dart/05-testing-and-errors|lesson 05]], and the `freezed` and JSON snippets from [[languages/10-dart/06-tooling-and-codegen|lesson 06]]. Logwatch-dart needs those mechanisms at once, on text that arrives as lines. This lesson states that honestly: logwatch-dart is a new programme assembled on paper from fragments composing the snippet thread — no files are built by this lesson, nothing was run on the authoring machine, and outputs are what each fragment should print or return, modelled in `scripts/diagrams/dart_course.py`.
 
 ## Terms used in this lesson
 <!-- bite: 80dc80ea-404d-4bf3-b1ff-5a44cd3a9ee1 -->
 
 1. **Common log format (CLF)**: The standard web access-log line shape. Each line names the host, two placeholder fields, a timestamp in brackets, the quoted request (`METHOD path protocol`), the status code and the bytes served. The first field and the last two are the ones this capstone reads.
 2. **Capstone**: A larger build at the end of a subject that assembles everything taught into one programme, with a contract given and the filling-in left to the learner. A capstone proves independent assembly where the spine taught by guided steps.
-3. **Record entry**: This capstone's entry shape, a Dart record of five fields — host, method, path, status, bytes. A record, in lesson 02's shape: a small value with no identity beyond its fields, destructured where it is read.
+3. **Record entry**: This capstone's entry shape, a Dart record of five fields — host, method, path, status, bytes. A record, in [[languages/10-dart/02-types-and-null-safety|lesson 02]]'s shape: a small value with no identity beyond its fields, destructured where it is read.
 4. **Null refusal**: A parse that returns null for a line it cannot read, the nullable type doing the refusing. The garbled line is an expected miss reported as absence, in the maybe snippet's shape — never a bang assertion, never a thrown trap for data.
 
 ## Terms used in this lesson: the shapes
 <!-- bite: d482a505-3247-4bf8-bdae-574346b66a5a -->
 
 5. **One-pass aggregate**: A single walk over the entries that updates every running total as it goes, so no second enumeration is ever needed. Each entry lands once and updates its host and path counters together.
-6. **Ranked order**: The path table sorted by bytes served, largest first, decided by a comparison you state once. Dart's `sort` walks and materialises its result at the call — there is no deferred query here to re-run silently, and a lazy `Iterable` must be materialised with `toList()` before its order can be read, as lesson 03 taught.
+6. **Ranked order**: The path table sorted by bytes served, largest first, decided by a comparison you state once. Dart's `sort` walks and materialises its result at the call — there is no deferred query here to re-run silently, and a lazy `Iterable` must be materialised with `toList()` before its order can be read, as [[languages/10-dart/03-classes-and-collections|lesson 03]] taught.
 7. **Gathering**: Taking a mechanism from a named snippet into the capstone programme — copied in shape, renamed where the new programme's words differ, and credited where it came from. Gathering is stated per mechanism below; nothing arrives by inheritance from a snippet that was never a project.
 
 ## Step 1: the fixture
@@ -73,7 +73,7 @@ The last line is deliberately garbled: a parser that cannot refuse it has no ref
 ## Step 1 continued: the entry and its refusal
 <!-- bite: 2f06a505-44bd-4dcb-80fd-2dc800f9e823 -->
 
-The entry shape and the null-returning parse, as a labelled fragment composing lesson 02's records with lesson 03's collection habits — written not run, and the two quote searches are its stated steps:
+The entry shape and the null-returning parse, as a labelled fragment composing [[languages/10-dart/02-types-and-null-safety|lesson 02]]'s records with [[languages/10-dart/03-classes-and-collections|lesson 03]]'s collection habits — written not run, and the two quote searches are its stated steps:
 
 ```dart
 // Fragment — written not run; should return a record entry or null per line.
@@ -180,7 +180,7 @@ The seven valid entries, added into the maps one at a time:
 ## Worked example 3: status classes
 <!-- bite: 7947c719-db6b-4d7c-b717-aafe4fdf2e1b -->
 
-Classify each valid entry's status with a `switch` expression over ranges, in the shape lesson 02's exhaustiveness teaches — named bands first, discard last:
+Classify each valid entry's status with a `switch` expression over ranges, in the shape [[languages/10-dart/02-types-and-null-safety|lesson 02]]'s exhaustiveness teaches — named bands first, discard last:
 
 ```dart
 // Fragment — written not run; counts below are the model's over the fixture.
@@ -205,14 +205,14 @@ The seven statuses $200$, $200$, $201$, $404$, $200$, $304$, $500$ fall as $4$ i
 
 1. **Entries are records, refusals are null**: a record carries the five fields, and `parseLine` returns null for the garbled line — an expected miss reported in the maybe shape, never bang-asserted and never thrown for data.
 2. **One pass aggregates, `sort` ranks once**: a single map walk totals $2650$ bytes over $7$ entries, then a materialised `sort` ranks $5$ paths with `/menu` at $2000$ first and no lazy re-walk hiding behind it.
-3. **Gathered, not continued**: the record is lesson 02's, the null refusal is the maybe snippet's, the `toList()` materialisation and `groupBy` are lesson 03's, the exhaustive switch is lesson 02's sealed habit — stated per mechanism, with the capstone's own contract (CLF boundaries, $7$ and $1$ over the fixture) given above them.
+3. **Gathered, not continued**: the record is [[languages/10-dart/02-types-and-null-safety|lesson 02]]'s, the null refusal is the maybe snippet's, the `toList()` materialisation and `groupBy` are [[languages/10-dart/03-classes-and-collections|lesson 03]]'s, the exhaustive switch is [[languages/10-dart/02-types-and-null-safety|lesson 02]]'s sealed habit — stated per mechanism, with the capstone's own contract (CLF boundaries, $7$ and $1$ over the fixture) given above them.
 
 ## Common pitfalls and traps
 <!-- bite: 32199ac0-f458-4fae-a3be-de71505ec0a6 -->
 
 1. **Splitting the whole line on spaces first.** The timestamp contains a space inside its brackets, so a naive token split shifts every later field. The fragment searches for boundaries — host space, the two quotes — and splits only the request and tail, where spaces mean what they should.
 2. **Throwing, or bang-asserting, on the garbled line.** A malformed log line is data, not a failure of the programme. Returning null keeps the expected miss on the cheap path; a bang assertion there converts one bad line into a crash, the accidental-null failure null safety exists to prevent.
-3. **Reading a lazy pipeline without materialising it.** `map` and `whereType` run nothing until iterated, as lesson 03 counted — $0$ closure calls before materialising. Forgetting `toList()` leaves an empty-seeming walk, not a wrong total you can debug from the output.
+3. **Reading a lazy pipeline without materialising it.** `map` and `whereType` run nothing until iterated, as [[languages/10-dart/03-classes-and-collections|lesson 03]] counted — $0$ closure calls before materialising. Forgetting `toList()` leaves an empty-seeming walk, not a wrong total you can debug from the output.
 4. **Forgetting the discard arm.** Without `_ => 'other'`, a status of $199$ or $600$ has no arm — the compiler's exhaustiveness working as designed for the ranged switch. Thank it, name the discard's meaning, and keep the named bands checked.
 
 ## Check your understanding
@@ -252,11 +252,11 @@ Try each one before you open the answer.
    </details>
 
 4. <!-- q: open id="1a7a7256" -->
-   Why is `LogEntry` a record here rather than a hand-written class with equality and `copyWith`? Answer in terms of fields, copying and what lesson 06 generates.
+   Why is `LogEntry` a record here rather than a hand-written class with equality and `copyWith`? Answer in terms of fields, copying and what [[languages/10-dart/06-tooling-and-codegen|lesson 06]] generates.
 
    <details><summary>Answer</summary>
 
-   Model answer: an entry is five fields of values with no behaviour beyond them, so a record carries them with no class declared, destructuring reads them where they are used, and there is no equality or copying burden to generate — where a class would invite the lesson 03 identity-equality problem and the lesson 06 `freezed` tax for members the aggregate never calls.
+   Model answer: an entry is five fields of values with no behaviour beyond them, so a record carries them with no class declared, destructuring reads them where they are used, and there is no equality or copying burden to generate — where a class would invite the [[languages/10-dart/03-classes-and-collections|lesson 03]] identity-equality problem and the [[languages/10-dart/06-tooling-and-codegen|lesson 06]] `freezed` tax for members the aggregate never calls.
 
    </details>
 
@@ -269,7 +269,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Once, at the call. `sort` is eager: it walks and returns a finished list, so reading the ranking again costs no second walk — the contrast with the lazy pipeline lesson 03 counted is the lesson's point.
+   Once, at the call. `sort` is eager: it walks and returns a finished list, so reading the ranking again costs no second walk — the contrast with the lazy pipeline [[languages/10-dart/03-classes-and-collections|lesson 03]] counted is the lesson's point.
 
    </details>
 
@@ -332,7 +332,7 @@ Try each one before you open the answer.
 ## Gathering, stated plainly — and why there is no tree here
 <!-- bite: 0028d392-e113-4cdc-ad57-160ce453ac63 -->
 
-There is deliberately no "Your project so far" tree in this lesson, and the reason is the honest one: the spine was threaded by named snippets, not built as files. A tree would fabricate a folder of programmes that no lesson created and no machine ran — the syntax snippet, greet, the maybe snippet, `User`, the fetch and isolate snippets, the sealed `Result` and the `freezed` shapes exist as named snippets in their lessons, not as files a learner typed into one project. When your own machine holds the filling-in, your own folder is the tree; this page's map is the gathering list instead: the record entry from lesson 02, the null refusal from the maybe snippet, the materialised pipeline and `groupBy` from lesson 03, the exhaustive switch from lesson 02's sealed habit, and the map walk those four make possible. Nothing was smuggled in unnamed, and nothing pretends to have been built here.
+There is deliberately no "Your project so far" tree in this lesson, and the reason is the honest one: the spine was threaded by named snippets, not built as files. A tree would fabricate a folder of programmes that no lesson created and no machine ran — the syntax snippet, greet, the maybe snippet, `User`, the fetch and isolate snippets, the sealed `Result` and the `freezed` shapes exist as named snippets in their lessons, not as files a learner typed into one project. When your own machine holds the filling-in, your own folder is the tree; this page's map is the gathering list instead: the record entry from [[languages/10-dart/02-types-and-null-safety|lesson 02]], the null refusal from the maybe snippet, the materialised pipeline and `groupBy` from [[languages/10-dart/03-classes-and-collections|lesson 03]], the exhaustive switch from [[languages/10-dart/02-types-and-null-safety|lesson 02]]'s sealed habit, and the map walk those four make possible. Nothing was smuggled in unnamed, and nothing pretends to have been built here.
 
 ## Tradeoffs, limits and extensions
 <!-- bite: 34a2ac61-443c-4443-b0b8-1444a90bc9b8 -->
@@ -355,6 +355,6 @@ Logwatch-dart parses and aggregates: $8$ lines in, $7$ typed entries counted, $2
 ## About this lesson
 <!-- bite: d4e25a94-c909-4349-b897-4bd78f4518ab -->
 
-- **Not run yet:** no Dart or Flutter toolchain exists on the authoring machine (one bounded recheck: `which dart flutter` found nothing; `/opt/flutter/bin/dart`, `~/flutter/bin/dart`, `~/.pub-cache/bin/dart` and `/usr/lib/dart/bin/dart` do not exist; nothing was installed or downloaded), so every programme above is what it should print or return when compiled, modelled in `scripts/diagrams/dart_course.py` (line $1$ host ending at position $9$, quotes at $43$ and $62$, status from $64$; line $4$ first quote at $42$ with status `404 50` from $66$; $7$ valid and $1$ refused; total bytes $2650$; hosts at $2500$, $150$ and $0$; paths ranked `/menu` $2000$, `/beans` $500$, `/orders` $100$, `/missing` $50$, `/salad` $0$; status classes $4$–$1$–$1$–$1$ with discards at $199$ and $600$; methods $6$ `GET` and $1$ `POST`) — asserted there before drawing, not observed Dart behaviour, and the picture is labelled modelled, not measured. The character positions are the model's ASCII indices: Dart string spellings in the fragments are written-not-run compositions of thread shapes from lessons 02 and 03, labelled as such on the page, and the position arithmetic on a learner's machine is the filling-in the contract leaves open. No line was sliced by a Dart runtime, no map aggregated by a compiled programme, and no output observed. A LIVE-style queue entry for this subject puts the quote searches and the $2650$ total first among this lesson's risks on the first real compile-and-run.
+- **Not run yet:** no Dart or Flutter toolchain exists on the authoring machine (one bounded recheck: `which dart flutter` found nothing; `/opt/flutter/bin/dart`, `~/flutter/bin/dart`, `~/.pub-cache/bin/dart` and `/usr/lib/dart/bin/dart` do not exist; nothing was installed or downloaded), so every programme above is what it should print or return when compiled, modelled in `scripts/diagrams/dart_course.py` (line $1$ host ending at position $9$, quotes at $43$ and $62$, status from $64$; line $4$ first quote at $42$ with status `404 50` from $66$; $7$ valid and $1$ refused; total bytes $2650$; hosts at $2500$, $150$ and $0$; paths ranked `/menu` $2000$, `/beans` $500$, `/orders` $100$, `/missing` $50$, `/salad` $0$; status classes $4$–$1$–$1$–$1$ with discards at $199$ and $600$; methods $6$ `GET` and $1$ `POST`) — asserted there before drawing, not observed Dart behaviour, and the picture is labelled modelled, not measured. The character positions are the model's ASCII indices: Dart string spellings in the fragments are written-not-run compositions of thread shapes from [[languages/10-dart/02-types-and-null-safety|lesson 02]] and [[languages/10-dart/03-classes-and-collections|lesson 03]], labelled as such on the page, and the position arithmetic on a learner's machine is the filling-in the contract leaves open. No line was sliced by a Dart runtime, no map aggregated by a compiled programme, and no output observed. A LIVE-style queue entry for this subject puts the quote searches and the $2650$ total first among this lesson's risks on the first real compile-and-run.
 - **Level:** Advanced. Capstone 1 of 3 in [[languages/10-dart/index|Dart]]: the independent assembly begins — parse and aggregate gathered from the named-snippet thread. `[reference]` — read from sources rather than learned through shipped production experience; modelled traces do not turn that into run evidence, and Dart-for-Flutter depth stays in the mobile track.
-- **Sources:** the Dart subject's lessons 01–06 and subject page (reference, Aug 2026).
+- **Sources:** the Dart subject's [[languages/10-dart/01-installing-and-setting-up-dart|lesson 01]]–[[languages/10-dart/06-tooling-and-codegen|lesson 06]] and subject page (reference, Aug 2026).

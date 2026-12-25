@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What sensitivity analysis is
 <!-- bite: 16926caf-0439-42aa-a7b0-2ccfab1f6b22 -->
 
-What if one of your numbers is wrong? Every estimate in a project (cost, sales, life, interest rate) can be wrong. Sensitivity analysis changes one estimate at a time and looks at the decision again. It is the simplest way to test risk (lesson 22) without needing probabilities.
+What if one of your numbers is wrong? Every estimate in a project (cost, sales, life, interest rate) can be wrong. Sensitivity analysis changes one estimate at a time and looks at the decision again. It is the simplest way to test risk ([[engineering-economics/22-risk-and-uncertainty-1|lesson 22]]) without needing probabilities.
 
 Think of planning a trip to Lagos on ₦50,000. What if fuel costs 20% more? What if the bus fare doubles? If the trip still works under either, your plan is safe. If a 10% rise in fuel ruins it, you know fuel is the number to watch. That's sensitivity analysis.
 

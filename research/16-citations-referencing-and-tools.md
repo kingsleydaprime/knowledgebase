@@ -29,7 +29,7 @@ Citing does three jobs. It gives **credit**, so you're not passing off others' w
 ## Where we stopped
 <!-- bite: bb5f29b6-c31c-4dba-8ba1-2eb648275311 -->
 
-`paper.md` fits its target's length and sections, and `style.md` names a citation style (IEEE numeric, for the default target). But the citations in `paper.md` are still typed by hand, author and year, as lesson 03 said to do for now. In this lesson every source goes into Zotero, the paper cites them by key, and a tool writes the citations and reference list in exactly the style your venue wants.
+`paper.md` fits its target's length and sections, and `style.md` names a citation style (IEEE numeric, for the default target). But the citations in `paper.md` are still typed by hand, author and year, as [[research/03-finding-a-problem-and-literature-review|lesson 03]] said to do for now. In this lesson every source goes into Zotero, the paper cites them by key, and a tool writes the citations and reference list in exactly the style your venue wants.
 
 ## Think of it like this
 <!-- bite: 2390f9c0-47cd-4c4d-a4f4-34f66415d9e0 -->
@@ -358,6 +358,6 @@ Recap: cite every fact, idea, method, dataset and exact phrase that isn't yours 
 ## About this lesson
 <!-- bite: 9d4fce93-727a-4d17-8e81-4a417ddc6880 -->
 
-**Level:** intermediate. Lesson 16 of the research subject, part B (writing it up). It covers when to cite, citing well, quoting and paraphrasing with a worked example, numeric and author-year styles, reference managers, BibTeX keys, and the pandoc and LaTeX pipelines. It moves the running study forward: every source goes into Zotero, `refs.bib` is exported, `paper.md` cites by key, and pandoc builds `paper.docx` in the venue's style.
+**Level:** intermediate. Part of the research subject, part B (writing it up). It covers when to cite, citing well, quoting and paraphrasing with a worked example, numeric and author-year styles, reference managers, BibTeX keys, and the pandoc and LaTeX pipelines. It moves the running study forward: every source goes into Zotero, `refs.bib` is exported, `paper.md` cites by key, and pandoc builds `paper.docx` in the venue's style.
 
 **Sources:** the IEEE Reference Guide and the APA Publication Manual (7th edition) for the two styles; the Zotero, pandoc and Citation Style Language documentation for the tools; Murphy (1993) and Jolliffe and Stephenson (2012) are real forecast-verification references, used as the study's example sources. The quoted passage in "Quote or paraphrase?" is written for this lesson to illustrate the idea, not taken from a source. Written to the course standard on 2026-12-08; the pictures come from `scripts/diagrams/research.py`, which checks that both styles carry the same facts.

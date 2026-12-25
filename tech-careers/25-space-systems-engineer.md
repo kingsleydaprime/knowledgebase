@@ -72,7 +72,7 @@ Where the picture stops working: a trawler sails on water. A satellite faces vac
 ## 1. A normal day: what it tells you
 <!-- bite: df30d52d-14e4-4b31-9202-cdb1030eca6d -->
 
-**Nobody can fix a satellite once it's up.** So the work is careful, documented and tested twice, like chip design (lesson 16), and run with systems engineering (lesson 19), which grew up in the space industry.
+**Nobody can fix a satellite once it's up.** So the work is careful, documented and tested twice, like chip design ([[tech-careers/16-hardware-and-chip-engineer|lesson 16]]), and run with systems engineering ([[tech-careers/19-systems-engineer|lesson 19]]), which grew up in the space industry.
 
 ## 2. Where it's heading: a growing space economy
 <!-- bite: e15b4fd9-32e7-4faa-a17e-7d1f12540052 -->
@@ -115,7 +115,7 @@ Learn them in the order the picture shows; the next part lists each one with its
 **Two doors**:
 
 1. **Engineering degree** (aerospace, mechanical, electrical, electronic, or physics) for spacecraft, avionics and communications work.
-2. **Software and data** for flight software, ground systems and, biggest of all, Earth-observation data. A software engineer (lesson 02) or data scientist (lesson 06) can join through this door.
+2. **Software and data** for flight software, ground systems and, biggest of all, Earth-observation data. A software engineer ([[tech-careers/02-software-engineer|lesson 02]]) or data scientist ([[tech-careers/06-data-scientist|lesson 06]]) can join through this door.
 
 **The proof:**
 
@@ -208,7 +208,7 @@ You can describe a space system and the jobs in it, describe the day, read the s
 ## About this lesson
 <!-- bite: e39b59c7-abdb-4375-be3d-75df1640afcf -->
 
-- **Level:** beginner. Part of [[tech-careers/index|Tech Careers]], read after lesson 19.
+- **Level:** beginner. Part of [[tech-careers/index|Tech Careers]], read after [[tech-careers/19-systems-engineer|lesson 19]].
 - **Sources:** World Economic Forum and McKinsey, [*Space: The $1.8 Trillion Opportunity for Global Economic Growth*](https://www.weforum.org/publications/space-the-1-8-trillion-opportunity-for-global-economic-growth/), April 2024 (about $630 billion in 2023; $1.8 trillion by 2035, about 9% a year; $2.3 trillion upside). US Bureau of Labor Statistics, [*Occupational Outlook Handbook*: Aerospace Engineers](https://www.bls.gov/ooh/architecture-and-engineering/aerospace-engineers.htm), 2025–35 edition (8%; 68,700 jobs; median $134,960 in May 2025). NASRDA, [FAQ](https://central.nasrda.gov.ng/faq/) (six satellites launched; NigeriaSat-1 2003, NigComSat-1 2007 and lost in 2008, NigeriaSat-2, NigeriaSat-X and NigComSat-1R 2011, EduSat-1). Checked 2026-12-09.
 - **Not checked:** Nigerian salary figures; none quoted. The current status of NigComSat-1R (reports differ on its remaining life).
 - **Pictures:** made by `scripts/diagrams/careers.py`; the normal day is an illustration, not survey data.

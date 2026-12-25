@@ -11,14 +11,14 @@ id: 2842fe5d-d8f4-4d27-a29c-cb8f46d60618
 
 The ideas behind every desktop framework are taught once in the core material: start with [[desktop/index|Desktop]] for what a desktop app is and how it differs from a website. The next lesson, 01 — Installing and Setting Up Qt, is planned around the language and tools Qt needs, an editor, and the `mama-put-till` project, with a check that an empty window opens.
 
-This is intermediate moving to advanced work. Qt has two working languages — C++ as the home ground, and Python through first-class bindings, an official one and a third-party one. Lesson 01 sets up whichever you choose, so decide which you will use before you get there.
+This is intermediate moving to advanced work. Qt has two working languages — C++ as the home ground, and Python through first-class bindings, an official one and a third-party one. [[desktop/frameworks/qt/01-installing-and-setting-up-qt|Lesson 01]] sets up whichever you choose, so decide which you will use before you get there.
 
 By the end of this lesson you can:
 
 - say what Qt is for, in your own words;
 - name the route through this subject, from setting up to shipping;
 - say what you will build: Mama Put Till, the counter app for a roadside food seller;
-- know what to ready before lesson 01: core reading, your language route, tools and editor.
+- know what to ready before [[desktop/frameworks/qt/01-installing-and-setting-up-qt|lesson 01]]: core reading, your language route, tools and editor.
 
 ## What Qt is
 <!-- bite: 2b4fe8ea-7e93-4aac-9edf-dc632a024c7e -->
@@ -43,11 +43,11 @@ That is Qt's signals and slots: one part announces something happened, intereste
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Qt draws real controls.** Buttons, lists and text boxes are proper controls, arranged by layouts that resize with the window (lesson 03).
-2. **There are two ways to build a screen.** Classic widgets suit busy tools like the till; QML, a markup language, suits animated and touch screens (lessons 02 and 03).
-3. **Parts talk through signals and slots.** One part announces that something happened, such as a dish being added, and any part connected to it responds, without the two knowing each other (lesson 07).
-4. **C++ or Python, the same toolkit.** Qt's home language is C++, and Python reaches the same classes through first-class bindings, so you pick one at setup (lesson 01).
-5. **Check the licence before you sell.** The free licence comes with obligations about how you ship, and the paid one removes them, so it matters when you package the app (lesson 26).
+1. **Qt draws real controls.** Buttons, lists and text boxes are proper controls, arranged by layouts that resize with the window ([[desktop/frameworks/qt/03-windows-and-layout|lesson 03]]).
+2. **There are two ways to build a screen.** Classic widgets suit busy tools like the till; QML, a markup language, suits animated and touch screens ([[desktop/frameworks/qt/02-your-first-qt-app|lesson 02]] and [[desktop/frameworks/qt/03-windows-and-layout|lesson 03]]).
+3. **Parts talk through signals and slots.** One part announces that something happened, such as a dish being added, and any part connected to it responds, without the two knowing each other ([[desktop/frameworks/qt/07-state-and-data-flow|lesson 07]]).
+4. **C++ or Python, the same toolkit.** Qt's home language is C++, and Python reaches the same classes through first-class bindings, so you pick one at setup ([[desktop/frameworks/qt/01-installing-and-setting-up-qt|lesson 01]]).
+5. **Check the licence before you sell.** The free licence comes with obligations about how you ship, and the paid one removes them, so it matters when you package the app ([[desktop/frameworks/qt/26-packaging-and-installers|lesson 26]]).
 
 ## What you'll learn in this subject
 <!-- bite: c622a382-922d-4908-ac23-0337f868acf1 -->
@@ -103,7 +103,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: 437af4d2-801b-4eca-bfad-cec6c9705a09 -->
 
-**Done when** you can summarise this subject in your own words: what Qt is for, the route from setting up to shipping, and the Mama Put Till app you will build — and you know what lesson 01 will ask you to ready for your chosen language.
+**Done when** you can summarise this subject in your own words: what Qt is for, the route from setting up to shipping, and the Mama Put Till app you will build — and you know what [[desktop/frameworks/qt/01-installing-and-setting-up-qt|lesson 01]] will ask you to ready for your chosen language.
 
 **Next:** [[desktop/frameworks/qt/01-installing-and-setting-up-qt|01 — Installing and Setting Up Qt]] gets the tool working. That lesson is still a stub, so expect a planned lesson there rather than a written one.
 

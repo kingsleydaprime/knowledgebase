@@ -279,4 +279,4 @@ But there's one attack that isn't an attack at all. Ada's phone goes into a tunn
 ## About this lesson
 <!-- bite: 91f67c23-49ff-4e6b-ac0b-4a9c34f9b05b -->
 
-**Level:** Intermediate → Advanced. Lesson 31, part 2 of 2 on security, in [[backend/frameworks/express/index|Express]]. Covers body size limits, request and header timeouts, safe photo uploads with multer (limits, magic bytes with file-type, random names, permission before bytes), multer errors, and the everyday basics: HTTPS, secret-free logs, patched dependencies and least privilege. Split from the single "Security" lesson on 2026-12-09.
+**Level:** Intermediate → Advanced. Part 2 of 2 on security, in [[backend/frameworks/express/index|Express]]. Covers body size limits, request and header timeouts, safe photo uploads with multer (limits, magic bytes with file-type, random names, permission before bytes), multer errors, and the everyday basics: HTTPS, secret-free logs, patched dependencies and least privilege. Split from the single "Security" lesson on 2026-12-09.

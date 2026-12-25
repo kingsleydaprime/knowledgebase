@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What generics and trait bounds are
 <!-- bite: f5ab358d-d0c0-429a-8ff6-70557bf4d032 -->
 
-Lesson 09 ended with promises checked at signing time: a type gained an ability only by writing the impl block that claimed it. But a function like `largest` does not want one type's promise — it wants any type that can be compared, integers today, dish names tomorrow, prices after that. Writing it once per type triples the code; writing it for `T` alone, with no statement of what `T` must be able to do, leaves the body unchecked. A trait bound is that statement, written on the definition: this parameter stands for any type, provided it brings these abilities. The compiler checks the body against the statement immediately, and when concrete types arrive at call sites it stamps a specialised copy for each — which is where the bill this lesson counts its copies.
+[[languages/03-rust/09-traits|Lesson 09]] ended with promises checked at signing time: a type gained an ability only by writing the impl block that claimed it. But a function like `largest` does not want one type's promise — it wants any type that can be compared, integers today, dish names tomorrow, prices after that. Writing it once per type triples the code; writing it for `T` alone, with no statement of what `T` must be able to do, leaves the body unchecked. A trait bound is that statement, written on the definition: this parameter stands for any type, provided it brings these abilities. The compiler checks the body against the statement immediately, and when concrete types arrive at call sites it stamps a specialised copy for each — which is where the bill this lesson counts its copies.
 
 ## Think of it like this
 <!-- bite: d666473c-982e-46d0-97ff-e9140486d70d -->
@@ -33,7 +33,7 @@ Think of a mould in a bakery. One mould makes a loaf of any size the baker pours
 ## Where we stopped
 <!-- bite: 56208de2-c35c-48fc-854d-c28a75d6810e -->
 
-`bill/src/main.rs` holds the lesson 09 program: `Summary` signed by `Order` and `Article`, called through both dispatches, with a boxed collection holding the two together. `bill-experiments/` holds the derives, container and wrapper programmes from lesson 09. This lesson rewrites `main.rs` around a generic `largest` over bill totals and a generic `Point<T>`, and runs the bounds, closures and const-generic fragments whole as experiments.
+`bill/src/main.rs` holds the [[languages/03-rust/09-traits|lesson 09]] program: `Summary` signed by `Order` and `Article`, called through both dispatches, with a boxed collection holding the two together. `bill-experiments/` holds the derives, container and wrapper programmes from [[languages/03-rust/09-traits|lesson 09]]. This lesson rewrites `main.rs` around a generic `largest` over bill totals and a generic `Point<T>`, and runs the bounds, closures and const-generic fragments whole as experiments.
 
 ## Terms used in this lesson
 <!-- bite: 9f3b92bc-a7a2-4468-9c8c-3d943de8297f -->
@@ -365,7 +365,7 @@ adder 42
 doubled [0, 2, 4, 6, 8]
 ```
 
-The first two lines are the same function wearing its two spellings — inline bounds and the `where` clause — and the compiler accepts both bodies against the same requirements. `show_value`'s argument-position `impl Trait` is the generic form with the angle brackets folded into the parameter, which is why lesson 09 could call the two spellings identical. `adder` hands back a closure whose concrete type nobody names — the return type says only `Fn(i32) -> i32` — and `doubled` does the same for an iterator chain, one concrete `Map` type fixed by the single expression on its return line.
+The first two lines are the same function wearing its two spellings — inline bounds and the `where` clause — and the compiler accepts both bodies against the same requirements. `show_value`'s argument-position `impl Trait` is the generic form with the angle brackets folded into the parameter, which is why [[languages/03-rust/09-traits|lesson 09]] could call the two spellings identical. `adder` hands back a closure whose concrete type nobody names — the return type says only `Fn(i32) -> i32` — and `doubled` does the same for an iterator chain, one concrete `Map` type fixed by the single expression on its return line.
 
 ## Worked example 2: the closure traits
 <!-- bite: 5422b0be-b593-4d9d-b382-8818c3a7a318 -->
@@ -614,7 +614,7 @@ help: you could change the return type to be a boxed trait object
 ## Worked example 4: reading the three refusals
 <!-- bite: 1216a85f-27ab-4d36-a4e4-c48f3043f867 -->
 
-Each refusal names the exact promise that was broken. E0277 points at the call and says which trait `Order` lacks — deriving `PartialOrd` on it, as the compiler suggests, is the repair when ordering orders makes sense. E0525 is the loosest-bound advice with its teeth showing: `serve` moves its capture out on the first call, so it is `FnOnce` only, and an `apply` that promises to call repeatedly must refuse it — loosen `apply` to `FnOnce` and the programme compiles. E0308 is the one-concrete-type rule for `impl Trait` returns: the two branches produce two different `Map` types (their closures are different types even though the code looks alike), and the compiler's own suggestion — boxing behind `dyn Iterator` — is the dynamic-dispatch escape from lesson 09.
+Each refusal names the exact promise that was broken. E0277 points at the call and says which trait `Order` lacks — deriving `PartialOrd` on it, as the compiler suggests, is the repair when ordering orders makes sense. E0525 is the loosest-bound advice with its teeth showing: `serve` moves its capture out on the first call, so it is `FnOnce` only, and an `apply` that promises to call repeatedly must refuse it — loosen `apply` to `FnOnce` and the programme compiles. E0308 is the one-concrete-type rule for `impl Trait` returns: the two branches produce two different `Map` types (their closures are different types even though the code looks alike), and the compiler's own suggestion — boxing behind `dyn Iterator` — is the dynamic-dispatch escape from [[languages/03-rust/09-traits|lesson 09]].
 
 **Done when** all three errors have been read whole, the missing bound has been supplied in a copy to make the first programme print, `apply` rebounded to `FnOnce` makes the second print its dish, and the third's branches have been boxed to one trait object type.
 
@@ -822,7 +822,7 @@ bill-experiments/
 ## Tradeoffs, limits and extensions
 <!-- bite: a576a4cb-4830-4a36-8bae-9a35fef6bf77 -->
 
-Generics move cost from runtime to compile time and binary size, and the bill for that move arrives as slower builds — the mitigation discipline is the thin wrapper, one tiny generic conversion over one concrete core, which the standard library applies throughout. The opposite pressure appears at the definition: bounds checked up front make generic code's errors point at the definition that stated too little, instead of at some caller's instantiation three crates away. Closure traits are that same discipline miniaturised — the bound states how a callable may be used, and E0525 is the compiler enforcing the statement. What this lesson deliberately leaves alone is everything past the first stamp: trait solving strategies, higher-ranked bounds beyond lesson 05's mention, associated-type gymnastics, and the async machinery whose bounds bite hardest. The subject's later lessons take those up in order; here, one definition serving many types with its requirements stated in the open is the complete working idea.
+Generics move cost from runtime to compile time and binary size, and the bill for that move arrives as slower builds — the mitigation discipline is the thin wrapper, one tiny generic conversion over one concrete core, which the standard library applies throughout. The opposite pressure appears at the definition: bounds checked up front make generic code's errors point at the definition that stated too little, instead of at some caller's instantiation three crates away. Closure traits are that same discipline miniaturised — the bound states how a callable may be used, and E0525 is the compiler enforcing the statement. What this lesson deliberately leaves alone is everything past the first stamp: trait solving strategies, higher-ranked bounds beyond [[languages/03-rust/05-lifetimes|lesson 05]]'s mention, associated-type gymnastics, and the async machinery whose bounds bite hardest. The subject's later lessons take those up in order; here, one definition serving many types with its requirements stated in the open is the complete working idea.
 
 ## Before moving on
 <!-- bite: e901ed90-9991-47be-9b3d-3110af84be8e -->

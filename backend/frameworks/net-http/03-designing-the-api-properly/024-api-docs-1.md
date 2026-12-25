@@ -539,5 +539,5 @@ v2's shapes now live in one YAML file, and its Go types are generated from it: r
 <!-- bite: 57287069-6a45-4fba-ae1e-eae4f840eded -->
 
 - **Not run yet:** brought to the standard on 2026-12-11 (question line, pictures, quiz) without running the code again.
-- **Level:** Intermediate. Lesson 24, part 1 of 2 on API docs with OpenAPI, in [[backend/frameworks/net-http/index|net/http]]. Covers code-first versus spec-first in Go, writing `openapi/v2.yaml` (components, `required`, security schemes, shared problem responses), generating types with oapi-codegen as a pinned Go tool, and using the generated types as v2's wire types. Written for Go 1.24 or later and OpenAPI 3.0.
+- **Level:** Intermediate. Part 1 of 2 on API docs with OpenAPI, in [[backend/frameworks/net-http/index|net/http]]. Covers code-first versus spec-first in Go, writing `openapi/v2.yaml` (components, `required`, security schemes, shared problem responses), generating types with oapi-codegen as a pinned Go tool, and using the generated types as v2's wire types. Written for Go 1.24 or later and OpenAPI 3.0.
 - **History:** split from the old lesson *API Docs with OpenAPI* on 2026-12-10 without re-checking; brought to the standard on 2026-12-11.

@@ -18,7 +18,7 @@ After this lesson you will be able to:
 3. State exhaustiveness as a compiler rule — proved over today's enum members, unprovable over an open type hierarchy without a discard arm.
 4. Use the modern shapes honestly: collection expressions, `required`/`init` members, and primary constructors with their capture behaviour named.
 
-The `OrderStatus` enum from lesson 06 has been carried around as a label ever since. This lesson finally decides things by it.
+The `OrderStatus` enum from [[languages/07-csharp/06-delegates-events-and-lambdas|lesson 06]] has been carried around as a label ever since. This lesson finally decides things by it.
 
 ## What pattern matching is
 <!-- bite: 8b1fd2a8-ff36-4996-a121-f80d59ba2168 -->
@@ -254,7 +254,7 @@ public class PriceList(IReadOnlyList<Dish> dishes)
 }
 ```
 
-Here `dishes` is captured once and `Total()` reads it — the same total the generic `Sum` reached in lesson 05, $4800$ over the three prices.
+Here `dishes` is captured once and `Total()` reads it — the same total the generic `Sum` reached in [[languages/07-csharp/05-generics-and-constraints|lesson 05]], $4800$ over the three prices.
 
 ## Step 2: the report, rebuilt without the ceremony
 <!-- bite: 9dc35c09-e019-44de-b298-9dbba6a144b3 -->
@@ -517,5 +517,5 @@ Pattern matching trades nested conditionals for a table whose arm order is load-
 <!-- bite: e3bbc234-b923-4d6a-979a-2ba108811031 -->
 
 - **Not run yet:** no .NET SDK exists on the authoring machine (`which dotnet` found nothing; `dotnet --version` answered "command not found"; `~/.dotnet/sdk/*/dotnet`, `/usr/share/dotnet/dotnet` and `/opt/dotnet/dotnet` do not exist; nothing was installed), so every switch, spread and constructor shape above is what those programmes should do when compiled, modelled in `scripts/diagrams/csharp_course.py` (status arms Placed through Cancelled mapped, unknown state raising; discount VIP-$1200$ at $0.20$ before the over-$500$ arm, non-VIP-$1200$ at $0.10$, small VIP at $0$; bands at $-1, 0, 14, 15, 24, 25$; spread $[1, 2, 3, 4, 5]$ at length $5$ and prices totalling $5200$ with the $400$ line; `MinMax` $(900, 2500)$; required-`DishName` draft refused as a missing field) — asserted there before drawing, not observed .NET behaviour. Exhaustiveness over enums, the missing closed union over hierarchies, primary-constructor capture and the `required` refusal are stated as language rules following the original text, labelled reference — no compiler run observed them. A LIVE-style queue entry for this subject puts the discard arm over an unknown state and the first-match arm order first among this lesson's risks on the first real SDK run.
-- **Level:** Intermediate. Lesson 10 of [[languages/07-csharp/index|C#]]: the features that make current C# feel like a different language from the one people remember. `[reference]` — from the C# language reference, Aug 2026; no C# projects in this vault.
+- **Level:** Intermediate. Part of [[languages/07-csharp/index|C#]]: the features that make current C# feel like a different language from the one people remember. `[reference]` — from the C# language reference, Aug 2026; no C# projects in this vault.
 - **Sources:** the C# language reference (reference, Aug 2026).

@@ -94,7 +94,7 @@ aws dynamodb create-table --endpoint-url http://localhost:8000 \
   --billing-mode PAY_PER_REQUEST
 ```
 
-The first command asks which tables the stand-in holds. The modelled answer on a fresh `-inMemory` start is an empty table list; after the modelled create, the same question answers one table named `mama-put`. These replies are the Python model's counts, asserted in `scripts/diagrams/db_engines_dynamodb.py`, not observed CLI output, and the first live run on your machine is what will confirm the exact JSON wrapping. Lesson 02 replaces this bare table with the real key design, GSIs included, because key schemas cannot be altered after creation: creating the final shape belongs there, and this lesson creates only enough table to prove the endpoint answers.
+The first command asks which tables the stand-in holds. The modelled answer on a fresh `-inMemory` start is an empty table list; after the modelled create, the same question answers one table named `mama-put`. These replies are the Python model's counts, asserted in `scripts/diagrams/db_engines_dynamodb.py`, not observed CLI output, and the first live run on your machine is what will confirm the exact JSON wrapping. [[databases/engines/dynamodb/02-modelling-the-data-1|Lesson 02]] replaces this bare table with the real key design, GSIs included, because key schemas cannot be altered after creation: creating the final shape belongs there, and this lesson creates only enough table to prove the endpoint answers.
 
 ## Worked example 1: the endpoint port arithmetic
 <!-- bite: 07a239bb-dd82-4376-9410-8a65fec5b568 -->
@@ -185,7 +185,7 @@ $$\begin{aligned}
 \text{returned by GetItem} &= 1 &&\text{same exact key, same item}
 \end{aligned}$$
 
-The modelled answer is **1 item**, Jollof rice at $1500$, returned by exact key. This is the whole key-value promise of [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]] in one round trip, and it is labelled modelled because the put and get were computed in Python, not sent to a running Local. Lesson 02 designs the keys this round trip will use for all of Mama Put.
+The modelled answer is **1 item**, Jollof rice at $1500$, returned by exact key. This is the whole key-value promise of [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]] in one round trip, and it is labelled modelled because the put and get were computed in Python, not sent to a running Local. [[databases/engines/dynamodb/02-modelling-the-data-1|Lesson 02]] designs the keys this round trip will use for all of Mama Put.
 
 ![One modelled PutItem stores the Jollof dish item and an exact-key GetItem returns it.](images/dy-01-put-get-model.svg)
 
@@ -194,9 +194,9 @@ The modelled answer is **1 item**, Jollof rice at $1500$, returned by exact key.
 
 1. **Forgetting the endpoint flag once.** One `create-table` without `--endpoint-url http://localhost:8000` goes to real AWS. Repeat the flag on every command until a missing flag feels like a typo, and keep dummy credentials so even that mistake cannot sign a real request.
 2. **Running `aws configure` for a local lesson.** It stores real credentials where a forgotten flag can reach them. Session-only dummy values are the whole defence.
-3. **Treating Local as the service.** No Global Tables, different streams, different limits. Every lesson flags the gap where it matters; lesson 12 is built on it.
+3. **Treating Local as the service.** No Global Tables, different streams, different limits. Every lesson flags the gap where it matters; [[databases/engines/dynamodb/12-replication-and-scaling|lesson 12]] is built on it.
 4. **Quoting a version nobody ran.** This subject claims no Local version number, because none was run. Record your own first live digest instead of borrowing one.
-5. **Losing teaching data without noticing.** `-inMemory` forgets everything on restart. That is correct for drills and wrong for a table you spent an hour seeding; lesson 02 says when to drop the flag.
+5. **Losing teaching data without noticing.** `-inMemory` forgets everything on restart. That is correct for drills and wrong for a table you spent an hour seeding; [[databases/engines/dynamodb/02-modelling-the-data-1|lesson 02]] says when to drop the flag.
 6. **Proving the wrong server answered.** A leftover container or another service on port $8000$ answers first. The modelled fresh count of $0$ tables is your tripwire.
 
 ## Limits: where this setup bends
@@ -204,7 +204,7 @@ The modelled answer is **1 item**, Jollof rice at $1500$, returned by exact key.
 
 - **No live run stands behind these pages.** Commands are written against the documented API shapes, counts are asserted in Python, and the first live run is queued in the subject's live-check list. Exact JSON wrapping on your Local build is yours to confirm with `list-tables`.
 - **Local is not the service.** Features, limits, capacity behaviour and stream semantics differ. Production shapes are taught as the target and labelled service-side wherever Local cannot show them.
-- **Dummy credentials protect only this endpoint.** They are not a security practice for real AWS work, where credentials come from instance roles and short-lived tokens, a topic for later operating work in lesson 14.
+- **Dummy credentials protect only this endpoint.** They are not a security practice for real AWS work, where credentials come from instance roles and short-lived tokens, a topic for later operating work in [[databases/engines/dynamodb/14-operating-it-1|lesson 14]].
 - **One stand-in owns port $8000$ at a time.** A second container needs a second published host port and a matching endpoint URL, or it will answer questions meant for the first.
 
 ## Check your understanding
@@ -349,4 +349,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 73351039-7867-48ef-870f-15f71c82027d -->
 
-**Level:** Beginner. Lesson 01 of the DynamoDB subject, after [[databases/00-what-a-database-is-1|What a Database Is]] and [[databases/40-nosql-models-1|NoSQL Models]] in the databases subject. Covers starting DynamoDB Local as the laptop stand-in on port $8000$, dummy session credentials against `http://localhost:8000`, the `aws configure` credential trap, and honest evidence labelling. The key-value framing, exact key in and value out, is folded from the former NoSQL reference §2.2 and the key-lookup slice of §8.2, credited in plain text rather than linked because that file is deleted at merge; the reference's larger-than-RAM decision rule is corrected in-lesson, since the choice here is made by endpoint discipline and access patterns, not memory size. Written-not-run throughout: at authoring time `docker images` on the author's machine listed no `amazon/dynamodb-local` image and the Python `moto` library was not installed, nothing was pulled or installed, and no AWS endpoint was called. Every count is modelled in Python in `scripts/diagrams/db_engines_dynamodb.py` and asserted before drawing; CLI spellings, the `-inMemory` flag shape and exact reply wrapping are queued for the first live run in the subject's live-check list.
+**Level:** Beginner. Part of the DynamoDB subject, after [[databases/00-what-a-database-is-1|What a Database Is]] and [[databases/40-nosql-models-1|NoSQL Models]] in the databases subject. Covers starting DynamoDB Local as the laptop stand-in on port $8000$, dummy session credentials against `http://localhost:8000`, the `aws configure` credential trap, and honest evidence labelling. The key-value framing, exact key in and value out, is folded from the former NoSQL reference §2.2 and the key-lookup slice of §8.2, credited in plain text rather than linked because that file is deleted at merge; the reference's larger-than-RAM decision rule is corrected in-lesson, since the choice here is made by endpoint discipline and access patterns, not memory size. Written-not-run throughout: at authoring time `docker images` on the author's machine listed no `amazon/dynamodb-local` image and the Python `moto` library was not installed, nothing was pulled or installed, and no AWS endpoint was called. Every count is modelled in Python in `scripts/diagrams/db_engines_dynamodb.py` and asserted before drawing; CLI spellings, the `-inMemory` flag shape and exact reply wrapping are queued for the first live run in the subject's live-check list.

@@ -47,11 +47,11 @@ The picture stops working where requests stop being simple. Signposts do not wai
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Flask gives you routing and very little else.** Each address maps to a Python function, and you pick the other parts yourself (lessons 002 and 003).
-2. **Blueprints split the app into parts.** Menu, orders and accounts each get their own group of routes, joined into one app (lesson 005).
-3. **Check what comes in before you trust it.** Every request body is checked at the door, so the rest of the code only ever sees a well-formed order (lessons 007 and 008).
-4. **Errors get one shape.** However something fails, the caller gets the same kind of error reply with the right status code (lessons 009 and 010).
-5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 015 and 016).
+1. **Flask gives you routing and very little else.** Each address maps to a Python function, and you pick the other parts yourself ([[backend/frameworks/flask/02-the-core-backend/002-flask|lesson 002]] and [[backend/frameworks/flask/02-the-core-backend/003-routing|lesson 003]]).
+2. **Blueprints split the app into parts.** Menu, orders and accounts each get their own group of routes, joined into one app ([[backend/frameworks/flask/02-the-core-backend/005-structuring-a-flask-app|lesson 005]]).
+3. **Check what comes in before you trust it.** Every request body is checked at the door, so the rest of the code only ever sees a well-formed order ([[backend/frameworks/flask/02-the-core-backend/007-validation-1|lesson 007]] and [[backend/frameworks/flask/02-the-core-backend/008-validation-2|lesson 008]]).
+4. **Errors get one shape.** However something fails, the caller gets the same kind of error reply with the right status code ([[backend/frameworks/flask/02-the-core-backend/009-errors-1|lesson 009]] and [[backend/frameworks/flask/02-the-core-backend/010-errors-2|lesson 010]]).
+5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment ([[backend/frameworks/flask/02-the-core-backend/015-transactions-and-isolation-1|lesson 015]] and [[backend/frameworks/flask/02-the-core-backend/016-transactions-and-isolation-2|lesson 016]]).
 
 ## What you will learn in this subject
 <!-- bite: 879aacf9-7e3f-4214-a42d-f12b332f06a6 -->

@@ -49,16 +49,16 @@ Think of this lesson as the building surveyor's defect list taped inside the fro
 ## Step 1: erasure, and the boundary that trusts labels
 <!-- bite: c1b9a24a-6e04-4fe1-a141-7ab2e93aa218 -->
 
-Repro: `JSON.parse(text) as { price: number }`, then arithmetic on `price`. Verdict from lesson 02 and re-run: compiles, proves nothing about the body, because the assertion relabelled without inspecting. The same family includes the double cast `as unknown as Shape`, which the probes compiled clean: two assertions, zero evidence.
+Repro: `JSON.parse(text) as { price: number }`, then arithmetic on `price`. Verdict from [[languages/14-typescript/02-why-types-what-ts-adds|lesson 02]] and re-run: compiles, proves nothing about the body, because the assertion relabelled without inspecting. The same family includes the double cast `as unknown as Shape`, which the probes compiled clean: two assertions, zero evidence.
 
-Defence: receive boundaries as `unknown`, narrow with guards (lesson 07), and treat every assertion site as a reviewed claim with a comment naming its evidence. Assertions are erased along with all types, so nothing at run time remembers the claim was made.
+Defence: receive boundaries as `unknown`, narrow with guards ([[languages/14-typescript/07-narrowing-and-control-flow|lesson 07]]), and treat every assertion site as a reviewed claim with a comment naming its evidence. Assertions are erased along with all types, so nothing at run time remembers the claim was made.
 
 ## Step 2: `any` permits, `unknown` waits, `never` empties
 <!-- bite: bc1a17f5-0477-4776-88cc-b4e145e24e3d -->
 
-Repro: the six-operation matrix from lesson 06, re-run: `any` accepted five of six (assign to string, property, call, add, index) and refused only assignment to `never`; `unknown` refused all six until narrowed; `never` accepted assignment away, arithmetic, indexing and assignment to itself, refusing property reads and calls.
+Repro: the six-operation matrix from [[languages/14-typescript/06-unions-literals-and-null|lesson 06]], re-run: `any` accepted five of six (assign to string, property, call, add, index) and refused only assignment to `never`; `unknown` refused all six until narrowed; `never` accepted assignment away, arithmetic, indexing and assignment to itself, refusing property reads and calls.
 
-Defence: `unknown` at every boundary, concrete types inside, `any` confined to declaration files for genuinely untyped code (lesson 14). The non-null assertion `value!` belongs to this entry too: the probes compiled `s!.length` on a possibly-null string, spending the strict check for one character of convenience.
+Defence: `unknown` at every boundary, concrete types inside, `any` confined to declaration files for genuinely untyped code ([[languages/14-typescript/14-modules-types-and-declaration-files|lesson 14]]). The non-null assertion `value!` belongs to this entry too: the probes compiled `s!.length` on a possibly-null string, spending the strict check for one character of convenience.
 
 ## Step 3: structural surprises, width against excess
 <!-- bite: a2e8595c-9673-433f-a2d1-32d64ef13412 -->
@@ -70,7 +70,7 @@ Defence: write fresh literals fresh, let the excess check audit them, and treat 
 ## Step 4: bivariance, methods checked loosely
 <!-- bite: 2987d73b-aea0-49a9-a280-9a0d81f48501 -->
 
-Repro: an interface method `m(x: Wide)` accepts an implementation taking the narrower shape, while the same handler as a property arrow `(e) => void` refuses under strict function types. Both verdicts ran in the probes and are pictured in lesson 04.
+Repro: an interface method `m(x: Wide)` accepts an implementation taking the narrower shape, while the same handler as a property arrow `(e) => void` refuses under strict function types. Both verdicts ran in the probes and are pictured in [[languages/14-typescript/04-functions-typing|lesson 04]].
 
 Defence: declare callback properties with property syntax when the parameter promise must be strict, and method syntax only where the looseness is understood. The unsoundness is real for event-style handlers: a narrower handler can receive wider events at run time than it declared for.
 
@@ -79,28 +79,28 @@ Defence: declare callback properties with property syntax when the parameter pro
 
 Repro one: `typeof value === "object"` keeps `null`, because typeof null is `"object"`; the probes asserted the surviving type held null alongside the object shape until a null test was added. Repro two: `"val" in x` over an optional-`val` union narrows the read to `number | undefined`, not `number`; both assertions ran.
 
-Defence: pair typeof object with an explicit null test, and narrow the property value itself when the value, not the key, is what must be present. Type predicates (lesson 07) are believed absolutely, so a predicate your body does not prove is a manufactured lie.
+Defence: pair typeof object with an explicit null test, and narrow the property value itself when the value, not the key, is what must be present. Type predicates ([[languages/14-typescript/07-narrowing-and-control-flow|lesson 07]]) are believed absolutely, so a predicate your body does not prove is a manufactured lie.
 
 ## Step 6: tuples, labels and enums leaking
 <!-- bite: 87f43765-0a0f-4f40-af77-6cdbc23b25de -->
 
 Repro one: `tag.push("spicy")` and `tag.push(2)` compiled on a length-2 tuple, growing the runtime array, while `tag[2]` refused and `tag.push(true)` refused; `readonly` tuples refused push entirely. Repro two: `home.lat` on a labelled tuple refused; labels document, indexes access. Repro three: a `number` variable assigned into a numeric enum compiled, an outsider literal `5` refused, and a plain string refused against a string enum.
 
-Defence: readonly tuples where length matters, index reads on labelled tuples, literal unions for closed data sets (lesson 08's decision). Record reads belong here too: `Record<string, number>` read at a missing key compiled as `number` under default flags.
+Defence: readonly tuples where length matters, index reads on labelled tuples, literal unions for closed data sets ([[languages/14-typescript/08-arrays-tuples-and-enums|lesson 08]]'s decision). Record reads belong here too: `Record<string, number>` read at a missing key compiled as `number` under default flags.
 
 ## Step 7: flag-gated promises and shallow seals
 <!-- bite: 1e8e1789-d991-4c77-89fe-1f8cb5511d0b -->
 
 Repro one: `arr[0]` assigned to `number` compiled under plain strict and refused under `noUncheckedIndexedAccess` with `number | undefined`, both probed. Repro two: `{ a: undefined }` assigned to `{ a?: string }` compiled by default and refused under `exactOptionalPropertyTypes`, both probed. Repro three: `Readonly` refused the outer assignment and accepted the inner mutation, both probed.
 
-Defence: turn the flags on deliberately (lesson 15) and price the guards they demand, apply `Readonly` level by level where depth is a rule, and never describe a default-flag compile as if the flagged promises held.
+Defence: turn the flags on deliberately ([[languages/14-typescript/15-tooling-emit-and-testing|lesson 15]]) and price the guards they demand, apply `Readonly` level by level where depth is a rule, and never describe a default-flag compile as if the flagged promises held.
 
 ## Step 8: inference silences and class islands
 <!-- bite: edd07f0d-e6ec-4668-a372-3f9b70e860e7 -->
 
 Repro one: `first([])` returned plain `undefined` with T settled to `never`, and `wrap([])` carried `never[]`; silence is a settlement, not an error. Repro two: a plain object assigned to a private-field class refused naming the private property, the nominal island, while the same object against a private-free interface shape compiled by width.
 
-Defence: state type arguments explicitly for empty starts, and choose interfaces against private-field classes by whether the nominal refusal is the invariant you want. Parameter-property `private` fields are erased (lesson 10), so runtime privacy needs the native hash-field syntax.
+Defence: state type arguments explicitly for empty starts, and choose interfaces against private-field classes by whether the nominal refusal is the invariant you want. Parameter-property `private` fields are erased ([[languages/14-typescript/10-classes-typing|lesson 10]]), so runtime privacy needs the native hash-field syntax.
 
 ## Worked example 1: the assertion boundary, priced
 <!-- bite: 0f5b2e28-4696-4fe5-b990-f98ce53333e3 -->
@@ -323,4 +323,4 @@ menu-card/
 
 - **Level:** Intermediate → Advanced. **Covers:** every caveat of the subject collected with repro and defence: erasure and assertions, any against unknown against never, width against excess, bivariance, lying guards, tuple push, enum leaks, flag-gated reads, shallow seals, inference silence and the nominal island.
 - **Verified with tsc:** every compiles/refused claim in this lesson comes from that run (probes: cases6 six-operation matrix, cases/width_fresh.ts, cases/bivariance_method.ts plus strict_fn_property.ts, cases2/in_optional_type.ts, cases/tuple_push.ts, cases3 enum probes, cases2/exact_optional_flag.ts and noUnchecked_flag.ts, cases7 readonly_shallow pair, double_cast_unknown.ts, nonnull_assert.ts and record_missing_flagged.ts). TypeScript 5.9.3 from a local `node_modules/typescript` copy, Node v26.13.1 (`tsc --version` printed `Version 5.9.3`), scratch files in `/tmp/opencode/tsprobe/` run with `--strict --target es2022 --module esnext --moduleResolution bundler --noEmit --skipLibCheck` unless the lesson names another flag.
-- *Source: [reference] — the probe runs of lessons 02 to 12, collected; no new behaviour is claimed here.*
+- *Source: [reference] — the probe runs of [[languages/14-typescript/02-why-types-what-ts-adds|lesson 02]] to [[languages/14-typescript/12-conditional-types-and-infer|lesson 12]], collected; no new behaviour is claimed here.*

@@ -9,7 +9,7 @@ id: 83722b75-918b-494c-a37e-f5a6603820c0
 ## Before you start
 <!-- bite: fef6d1c5-c446-498a-b8a7-d0f3addf38dc -->
 
-You should already have the layered app from lesson 006: shapes, store, service and controller split into feature files, the pin at $8$, and one labelled seam standing in `MenuController.cpp` — the `menuService()` function-local static that builds the store and service behind the controller's back.
+You should already have the layered app from [[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|lesson 006]]: shapes, store, service and controller split into feature files, the pin at $8$, and one labelled seam standing in `MenuController.cpp` — the `menuService()` function-local static that builds the store and service behind the controller's back.
 
 After this lesson you will be able to:
 
@@ -28,14 +28,14 @@ The controller needs the service, so the root builds that too and puts both wher
 ## Think of it like this
 <!-- bite: fddfec6d-2abd-41a3-b515-cc5340cfd86c -->
 
-Think of the cook again. In lesson 006 the cook kept his own market list and bought his own rice behind the kitchen door — Mama could not change the rice without changing the cook. Now Mama does the buying at the market stall by the door and hands the cook his ingredients when he arrives. A different rice is a different handover, not a different cook.
+Think of the cook again. In [[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|lesson 006]] the cook kept his own market list and bought his own rice behind the kitchen door — Mama could not change the rice without changing the cook. Now Mama does the buying at the market stall by the door and hands the cook his ingredients when he arrives. A different rice is a different handover, not a different cook.
 
 **Where the analogy stops working.** Ingredients are handed over every morning. Wiring happens once, when the program starts, before the first request: the same store and the same service then answer every journey until the process ends. That once-only is why the lifetime count in worked example 1 is $2$ objects for any number of requests.
 
 ## Where we stopped
 <!-- bite: d35689b8-db04-45bb-921e-c5d1a989070a -->
 
-Lesson 006 ended with the right rooms and one dishonest door. Look at the seam again:
+[[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|Lesson 006]] ended with the right rooms and one dishonest door. Look at the seam again:
 
 ```cpp
 MenuService &menuService()
@@ -54,7 +54,7 @@ Three problems come out of it. A test that wants the specials rule over controll
 1. **Dependency injection**: Building a part by handing it the parts it needs through its constructor, instead of letting it construct them itself. `MenuService(MenuStore &store)` already worked this way; wiring only changes who does the handing, and over which type.
 2. **Interface**: The list of operations a part depends on, stated as pure virtual functions with no implementation. `IMenuStore` names the store's five operations; any class offering those five can stand in the store's chair.
 3. **Composition root**: The one place where real objects are built and connected before the server starts — here, the top of `main.cpp`, before `run()`. Everything the running app *is* gets decided there.
-4. **Holder**: The small named place the built objects are installed so framework-created parts can reach them. Lesson 006's composition-root term named the assembly; the holder is its storage half, defined in step 2.
+4. **Holder**: The small named place the built objects are installed so framework-created parts can reach them. [[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|Lesson 006]]'s composition-root term named the assembly; the holder is its storage half, defined in step 2.
 ## Terms used in wiring: continued
 <!-- bite: e14f4b94-7e7f-4b88-9493-d361c97cb7a3 -->
 
@@ -66,7 +66,7 @@ The remaining two terms, numbering on from the first half.
 ## Hand wiring, chosen out loud
 <!-- bite: 5ab9e06f-b637-42aa-bce7-5993a5da8c67 -->
 
-Drogon offers scenarios, and the choice is stated against its siblings. The ASP.NET Core sibling registers types with a built-in container before `Build()`, and the container assembles each request's service around the one store. The Express sibling wires by hand with factory functions in its root. Here the hand-wired road is taken, for one exact reason: the menu's handlers are controller methods the framework instantiates from the macro list, so there is no container in the chosen shape to resolve a service into a handler parameter — the object must be built by the root and installed where the controller reads it. That is a real cost and it is named in the pitfalls: the holder is one named accessor, however explicit its installation site. What hand wiring buys is that the whole graph is two constructions and one install line a reader can diff, with no registration syntax to learn and no scanning behaviour to guess at. The interface seam is kept from the container sibling wholesale, because it is what makes the fake test possible and the repository swap in lesson 014 a root-only change.
+Drogon offers scenarios, and the choice is stated against its siblings. The ASP.NET Core sibling registers types with a built-in container before `Build()`, and the container assembles each request's service around the one store. The Express sibling wires by hand with factory functions in its root. Here the hand-wired road is taken, for one exact reason: the menu's handlers are controller methods the framework instantiates from the macro list, so there is no container in the chosen shape to resolve a service into a handler parameter — the object must be built by the root and installed where the controller reads it. That is a real cost and it is named in the pitfalls: the holder is one named accessor, however explicit its installation site. What hand wiring buys is that the whole graph is two constructions and one install line a reader can diff, with no registration syntax to learn and no scanning behaviour to guess at. The interface seam is kept from the container sibling wholesale, because it is what makes the fake test possible and the repository swap in [[backend/frameworks/drogon/02-the-core-backend/014-data-with-postgres-2|lesson 014]] a root-only change.
 
 ## Step 1: the seam — an interface for the store
 <!-- bite: a0cab6f2-42a1-4c53-9573-171656549c36 -->
@@ -116,9 +116,9 @@ private:
 };
 ```
 
-The service now asks for five operations, not for `MenuStore`. The seed, the lock and the next id stay exactly where lesson 006 put them, behind the same class name — the interface is a doorway added to the store's room, not a new room.
+The service now asks for five operations, not for `MenuStore`. The seed, the lock and the next id stay exactly where [[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|lesson 006]] put them, behind the same class name — the interface is a doorway added to the store's room, not a new room.
 
-**Done when** `IMenuStore` exists with its five pure virtuals, `MenuStore` implements it, `MenuService` depends on the interface, and every answer from lesson 006's curl set still arrives unchanged.
+**Done when** `IMenuStore` exists with its five pure virtuals, `MenuStore` implements it, `MenuService` depends on the interface, and every answer from [[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|lesson 006]]'s curl set still arrives unchanged.
 
 ## Step 2: the holder, built in the composition root
 <!-- bite: 7f77fa18-508c-42e0-a3c3-8675d34ac3bb -->
@@ -184,7 +184,7 @@ int main()
 }
 ```
 
-Two constructions happened inside those two lines — the struct's store member, then its service member over that store — both in the root, in the open, before any filter, handler or listener line. There is no loose store or service beside the holder: lesson 006's accessor built its pair inside the controller file, and that pair is gone.
+Two constructions happened inside those two lines — the struct's store member, then its service member over that store — both in the root, in the open, before any filter, handler or listener line. There is no loose store or service beside the holder: [[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|lesson 006]]'s accessor built its pair inside the controller file, and that pair is gone.
 
 **Done when** `main.cpp` builds and installs one `AppServices` before `run()`, contains no loose store or service construction, and the program still starts and answers the root routes.
 
@@ -211,7 +211,7 @@ MenuService &menuService()
 }  // namespace
 ```
 
-Read what changed and what did not. The handlers' bodies are untouched — lesson 006's translation code stands. What left the file is the decision: which store class, seeded how, shared with whom. That decision now sits in `shared::AppServices`' construction, executed once from `main`. The forwarder is kept as a named seam on purpose: when lesson 014 swaps the store's chair for Postgres, the change lands in the root's construction, and this line still reads the same.
+Read what changed and what did not. The handlers' bodies are untouched — [[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|lesson 006]]'s translation code stands. What left the file is the decision: which store class, seeded how, shared with whom. That decision now sits in `shared::AppServices`' construction, executed once from `main`. The forwarder is kept as a named seam on purpose: when [[backend/frameworks/drogon/02-the-core-backend/014-data-with-postgres-2|lesson 014]] swaps the store's chair for Postgres, the change lands in the root's construction, and this line still reads the same.
 
 ## Step 3: the test target joins the build
 <!-- bite: 8c2eb91b-a563-4439-813f-60fa86f605de -->
@@ -228,9 +228,9 @@ add_executable(mama-put-test
 target_include_directories(mama-put-test PRIVATE src)
 ```
 
-The main target gains no line: both translation units were already in its list from lesson 006.
+The main target gains no line: both translation units were already in its list from [[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|lesson 006]].
 
-**Done when** `grep -c "static MenuStore" src/menu/MenuController.cpp` prints $0$, the app answers lesson 006's whole curl set through the holder, and `CMakeLists.txt` names the test target beside the main one.
+**Done when** `grep -c "static MenuStore" src/menu/MenuController.cpp` prints $0$, the app answers [[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|lesson 006]]'s whole curl set through the holder, and `CMakeLists.txt` names the test target beside the main one.
 
 ## Seeing the wiring
 <!-- bite: cd965e22-daf8-41c4-a9e7-852e1b69c49f -->
@@ -341,12 +341,12 @@ $$\begin{aligned}
 \text{controller statics} &= \mathbf{0} &&\text{step 3, grep-checked}
 \end{aligned}$$
 
-Lesson 006's accessor also built $2$ objects — the count that changed is *where* the building is decided, not how much is built. A per-request lifetime would have built $10$ services for those $10$ requests; the holder's process-long pair builds $2$ and spends the difference on stronger sharing: one list, one lock, one menu every journey agrees on.
+[[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|Lesson 006]]'s accessor also built $2$ objects — the count that changed is *where* the building is decided, not how much is built. A per-request lifetime would have built $10$ services for those $10$ requests; the holder's process-long pair builds $2$ and spends the difference on stronger sharing: one list, one lock, one menu every journey agrees on.
 
 ## Worked example 2: the pin after wiring
 <!-- bite: 20cac577-de8c-4673-aa1d-8f3326079e5f -->
 
-Count operations the lesson 004 way, over the same declarations:
+Count operations the [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]] way, over the same declarations:
 
 $$\text{pin} = \sum_{\text{templates}} (\text{operations on that template}) = 1 + 1 + 2 + 1 + 3$$
 
@@ -360,7 +360,7 @@ $$\begin{aligned}
 \text{pin} &= \mathbf{8} &&\text{eight operations, plus } 0 \text{ from wiring}
 \end{aligned}$$
 
-Classification, re-stated so this lesson carries it forward whole: $5$ reads $+$ $3$ writes $= 8$; by success status, $6 \times 200$, $1 \times 201$, $1 \times 204$. A reader who counts the two constructions or the install line into the pin has confused the market handover with the tickets it serves — the same category error as counting filters in lesson 005, one layer down. File count, for the other column: $12 + 2 = 14$ files, the holder header and the test file.
+Classification, re-stated so this lesson carries it forward whole: $5$ reads $+$ $3$ writes $= 8$; by success status, $6 \times 200$, $1 \times 201$, $1 \times 204$. A reader who counts the two constructions or the install line into the pin has confused the market handover with the tickets it serves — the same category error as counting filters in [[backend/frameworks/drogon/02-the-core-backend/005-middleware|lesson 005]], one layer down. File count, for the other column: $12 + 2 = 14$ files, the holder header and the test file.
 
 
 ## Seeing the pin recounted
@@ -382,7 +382,7 @@ Trace `GET /menu/2` after wiring, layer by layer:
 | service | id $2$ over `IMenuStore` | ask the store, return the dish or absence |
 | store | id $2$ | Beans and plantain at $1200$ from the one list, copy out |
 
-Counts at the end: constructions on this journey $0$, dishes in the list $3$ (a read changes nothing), answer $200$ in `data`-less lesson-006 dress — the envelope itself is lesson 010's work, and nothing here prejudges it. The graph was built once at startup; this journey only walked it.
+Counts at the end: constructions on this journey $0$, dishes in the list $3$ (a read changes nothing), answer $200$ in `data`-less lesson-006 dress — the envelope itself is [[backend/frameworks/drogon/02-the-core-backend/010-errors-1|lesson 010]]'s work, and nothing here prejudges it. The graph was built once at startup; this journey only walked it.
 
 ## The C++ in this lesson
 <!-- bite: e1dffad2-ed7b-4422-b5d8-9841fabbbe86 -->
@@ -395,7 +395,7 @@ Counts at the end: constructions on this journey $0$, dishes in the list $3$ (a 
 
 The last three language points, numbering on from the first half.
 
-4. **`explicit MenuService(IMenuStore &store)`**: Lesson 006's explicit constructor, now over the interface. Implicit conversion into a service stays refused; the reference member `IMenuStore &store_` names the seam type, so the service's header never includes the concrete store's header for its member.
+4. **`explicit MenuService(IMenuStore &store)`**: [[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|Lesson 006]]'s explicit constructor, now over the interface. Implicit conversion into a service stays refused; the reference member `IMenuStore &store_` names the seam type, so the service's header never includes the concrete store's header for its member.
 5. **A fake that throws**: `throw std::runtime_error("fake is read-only")` on `add`, `replace` and `remove` turns "the test did not expect a write" into a loud failure instead of a silent wrong answer. A fake should refuse honestly outside its one job.
 6. **Plain construction in tests**: `MenuService svc{fake};` builds the same graph the root builds, with the fake at the seam. The holder is a convenience for the running app, never a prerequisite for testing a part — the test target links no Drogon headers at all.
 
@@ -494,7 +494,7 @@ Try each one before you open the answer.
    </details>
 
 2. <!-- q: exact id="4ba2e755" answer="14" -->
-   Lesson 006 ended at $12$ files. The holder header and the test file join it. What is the file count now?
+   [[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|Lesson 006]] ended at $12$ files. The holder header and the test file join it. What is the file count now?
 
    <details><summary>Answer</summary>
 
@@ -515,7 +515,7 @@ Try each one before you open the answer.
    The test target links `MenuStore.cpp` and `MenuService.cpp` but no Drogon library. Why does that link succeed?
 
    - [ ] Drogon is header-only for this target
-   - [x] The service and store layers contain no Drogon vocabulary — that is lesson 006's boundary, spent here
+   - [x] The service and store layers contain no Drogon vocabulary — that is [[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|lesson 006]]'s boundary, spent here
    - [ ] The linker ignores missing libraries
 
    <details><summary>Answer</summary>
@@ -563,14 +563,14 @@ Fourteen files on the main track, $8$ operations pinned, $2$ constructions in th
 ## Tradeoffs, limits and extensions
 <!-- bite: d6de6c21-fc0f-4459-9886-6306b32756d5 -->
 
-Hand wiring with a holder was chosen over a container in the ASP.NET sibling's style because the controller macro list leaves no handler-parameter seam in the chosen shape, at the cost of one named accessor however explicit its install site — a cost stated rather than hidden, and queued for the first live compile to confirm the framework's controller lifetime matches it. The interface seam costs one extra type in the menu feature and buys the fake test plus the repository swap lesson 014 will perform by changing the root's construction, not the service. Process-long objects spend shared state deliberately: one list under one lock is the invariant every journey must agree on, and lesson 013's database is what finally makes disagreeing copies impossible rather than merely unbuilt.
+Hand wiring with a holder was chosen over a container in the ASP.NET sibling's style because the controller macro list leaves no handler-parameter seam in the chosen shape, at the cost of one named accessor however explicit its install site — a cost stated rather than hidden, and queued for the first live compile to confirm the framework's controller lifetime matches it. The interface seam costs one extra type in the menu feature and buys the fake test plus the repository swap [[backend/frameworks/drogon/02-the-core-backend/014-data-with-postgres-2|lesson 014]] will perform by changing the root's construction, not the service. Process-long objects spend shared state deliberately: one list under one lock is the invariant every journey must agree on, and [[backend/frameworks/drogon/02-the-core-backend/013-data-with-postgres-1|lesson 013]]'s database is what finally makes disagreeing copies impossible rather than merely unbuilt.
 
 ## Before moving on
 <!-- bite: f7152b04-ebfe-4058-9942-c1259feab06f -->
 
 The root now builds instead of the controller grabbing, the service is testable over a fake with nothing else started, and both counts are re-derived: **$2$ constructions, $14$ files, pin still $8$.**
 
-But wiring made the inside of the app clean while the door still stands open. A `POST /menu` with no name and a price of `"free"` still creates a dish, because lesson 004's handler reads whatever the body holds. Describing good input — and parsing it by hand, in C++ clothes — is next.
+But wiring made the inside of the app clean while the door still stands open. A `POST /menu` with no name and a price of `"free"` still creates a dish, because [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]]'s handler reads whatever the body holds. Describing good input — and parsing it by hand, in C++ clothes — is next.
 
 **Next:** [[backend/frameworks/drogon/02-the-core-backend/008-validation-1|008 — Input Validation 1: Describing Good Input]]. Hand-written descriptions of good input, stripped unknown fields, coerced query text, and one parse giving one trusted shape.
 
@@ -585,5 +585,5 @@ But wiring made the inside of the app clean while the door still stands open. A 
 <!-- bite: 0bdd28d1-c173-4880-90da-a08e49ac6c9e -->
 
 - **Not run against real Drogon yet:** every C++ file printed here was checked in scratch against hand-written fake Drogon headers in batch 1's exercise where the same shapes already stood (the controller handlers, the store and service bodies), and the new shapes of this batch — the `IMenuStore` interface with its overrides, the `AppServices` holder and its install-once pointer, the controller's holder read in place of a framework-instantiated constructor argument, and the standalone test target's configure spelling — are modelled in `scripts/diagrams/drogon_batch2.py` (constructions $2$, controller statics $1 - 1 = 0$, fake specials $[7, 9]$, pin $8$, files $12 + 2 = 14$), asserted there before drawing, not observed framework behaviour. First real compile, including whether the framework-created controller's lifetime matches the holder's process-long promise, is LIVE entry 172, the same entry batch 1 referenced, extended with this batch's items.
-- **Level:** Beginner. Lesson 007 of [[backend/frameworks/drogon/index|Drogon]]: building parts from their dependencies, the composition root, and a first test with a fake.
-- **Sources:** this stub's topic list (building parts from their dependencies, a composition root, a first test with a fake), lesson 006's layered state and its labelled `menuService()` seam, and the Express and ASP.NET Core wiring lessons read for this batch — with the Drogon divergence pinned in the open: hand wiring through an installed holder, against Express's factories and ASP.NET Core's container, because the macro-list controller offers no injection seam in the chosen shape.
+- **Level:** Beginner. Part of [[backend/frameworks/drogon/index|Drogon]]: building parts from their dependencies, the composition root, and a first test with a fake.
+- **Sources:** this stub's topic list (building parts from their dependencies, a composition root, a first test with a fake), [[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|lesson 006]]'s layered state and its labelled `menuService()` seam, and the Express and ASP.NET Core wiring lessons read for this batch — with the Drogon divergence pinned in the open: hand wiring through an installed holder, against Express's factories and ASP.NET Core's container, because the macro-list controller offers no injection seam in the chosen shape.

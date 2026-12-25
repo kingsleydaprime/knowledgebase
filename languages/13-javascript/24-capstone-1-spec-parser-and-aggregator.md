@@ -35,7 +35,7 @@ Think of the night-duty officer at a busy depot, reading the gate log. Every ent
 ## Where we stopped
 <!-- bite: 41bd2690-1e73-4f86-bd21-7413f1f26ae2 -->
 
-Honest shape first: the creation course taught by standalone experiments rather than one project spine, so `js-lab/` holds one scratch file per lesson idea — puzzle files from lesson 16, promise probes from lesson 17, exercise files from lessons 22 and 23 — with no single programme running through them. This capstone gathers those experiments into one programme instead of pretending they were one all along. You start a fresh folder, `logwatch-js/`, in the same working area as `js-lab/`, and nothing in `js-lab/` is edited or deleted. The earlier files stay as the record of how each mechanism was learned; the capstone is where they assemble.
+Honest shape first: the creation course taught by standalone experiments rather than one project spine, so `js-lab/` holds one scratch file per lesson idea — puzzle files from [[languages/13-javascript/16-the-event-loop|lesson 16]], promise probes from [[languages/13-javascript/17-promises-and-async-await|lesson 17]], exercise files from lessons 22 and 23 — with no single programme running through them. This capstone gathers those experiments into one programme instead of pretending they were one all along. You start a fresh folder, `logwatch-js/`, in the same working area as `js-lab/`, and nothing in `js-lab/` is edited or deleted. The earlier files stay as the record of how each mechanism was learned; the capstone is where they assemble.
 
 ## Terms used in this lesson
 <!-- bite: 855b0d9f-7f4f-4346-8e5a-b0a17b28e5a9 -->
@@ -387,7 +387,7 @@ Eight lines in, $7 + 1$ accounted for; three distinct IPs. If a number disagrees
 1. **Anchored pattern with capture groups**: `^...$` plus `(...)` groups turns the CLF spec into one executable test per line, and `exec` returning `null` — not throwing — is the malformed case.
 2. **`Object.freeze` on entries**: a parsed line cannot be edited later, in strict module code by throwing. Facts stay facts.
 3. **`Map` counters with `?? 0`**: `(map.get(key) ?? 0) + 1` creates on first sight and increments after, with no `has` pre-check and no race, because nothing awaits between the read and the write.
-4. **Explicit sort comparators**: count descending, then path ascending by `<`/`>` — the lesson 08 string-default sort, deliberately refused.
+4. **Explicit sort comparators**: count descending, then path ascending by `<`/`>` — the [[languages/13-javascript/08-arrays-and-their-caveats|lesson 08]] string-default sort, deliberately refused.
 5. **Top-level `await` and the `isMain` guard**: `.mjs` entry files may await at top level, and comparing `import.meta.url` to the invoked file's URL keeps import side-effect-free.
 6. **`process.exitCode`**: setting the code and letting the loop drain ends the process with that code, instead of killing queued work mid-flight.
 

@@ -9,7 +9,7 @@ id: 7a439dd0-c35a-44e1-b4b4-40e88112132b
 ## Before you start
 <!-- bite: 98b48a60-a682-4cfd-8c8f-8933d64f614f -->
 
-You should have the SQLAlchemy detour's result or the asyncpg main track from [[backend/frameworks/fastapi/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]] — either way you need the lesson-011 tables, the `MenuRepository` protocol, and `to_dish`'s boundary habit. Lesson 014's spectrum lesson is the reference for where Tortoise sits.
+You should have the SQLAlchemy detour's result or the asyncpg main track from [[backend/frameworks/fastapi/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]] — either way you need the lesson-011 tables, the `MenuRepository` protocol, and `to_dish`'s boundary habit. [[backend/frameworks/fastapi/02-the-core-backend/014-do-you-need-an-orm|Lesson 014]]'s spectrum lesson is the reference for where Tortoise sits.
 
 This lesson is **optional** (014c of 5). The main track continues at Transactions and Isolation 1 with asyncpg; this detour is independent of 014a–014b — take it instead of them, or after them, in your own project copy.
 
@@ -28,7 +28,7 @@ Second pair of the detour, opposite philosophy: no session, no Core expressions 
 ## Where we stopped
 <!-- bite: b1f6f216-b683-46a2-8dc4-f97959d6b2ea -->
 
-Wherever the SQLAlchemy detour left your project copy — or the clean asyncpg app from lesson 013. The swap is the same shape either way: lifespan builds the data layer, `build_services` hands repositories to services, and only the menu construction line changes in this lesson. If your copy still has the SQLAlchemy engine wired, unwire it first (its `dispose` already runs at shutdown); nothing in this lesson needs both ORMs alive at once.
+Wherever the SQLAlchemy detour left your project copy — or the clean asyncpg app from [[backend/frameworks/fastapi/02-the-core-backend/013-data-with-postgres-3|lesson 013]]. The swap is the same shape either way: lifespan builds the data layer, `build_services` hands repositories to services, and only the menu construction line changes in this lesson. If your copy still has the SQLAlchemy engine wired, unwire it first (its `dispose` already runs at shutdown); nothing in this lesson needs both ORMs alive at once.
 
 ## Terms used in this lesson
 <!-- bite: 2e629682-f0f8-45d3-8961-4411849334c2 -->
@@ -227,7 +227,7 @@ mama-put/
 ## Common mistakes
 <!-- bite: 3df99a71-fb44-4eaf-aa90-b2d59cbad734 -->
 
-1. **Calling `Tortoise.generate_schemas()` anywhere.** The models mirror migrations; generation would make a second, competing schema owner and can alter a live database at startup. The runner from lesson 011 owns the schema in this detour, as in SQLAlchemy's.
+1. **Calling `Tortoise.generate_schemas()` anywhere.** The models mirror migrations; generation would make a second, competing schema owner and can alter a live database at startup. The runner from [[backend/frameworks/fastapi/02-the-core-backend/011-data-with-postgres-1|lesson 011]] owns the schema in this detour, as in SQLAlchemy's.
 2. **Leaking model instances past the repository.** A service holding a `DishModel` can call `.save()` on it — the boundary is `to_dish`, every time, exactly as with rows.
 3. **Trusting the model because it imported.** Same lesson as 014a: rename a column in a throwaway DB and the model still loads; the first query dies at runtime. Check fields against `001`.
 4. **Forgetting `Tortoise.init` (or closing).** Without init every queryset fails; without `close_connections()` at shutdown the process lingers on open connections. Both belong to the lifespan.
@@ -241,7 +241,7 @@ Try each one before you open the answer.
 1. <!-- q: mcq id="36ea700d" -->
    What does `Tortoise.generate_schemas()` do, and why does this detour never call it?
 
-   - [x] It creates tables from the models — a second schema owner competing with lesson 011's runner, which this subject keeps as the owner in both detours
+   - [x] It creates tables from the models — a second schema owner competing with [[backend/frameworks/fastapi/02-the-core-backend/011-data-with-postgres-1|lesson 011]]'s runner, which this subject keeps as the owner in both detours
    - [ ] It generates the repository classes from the models
    - [ ] It seeds the menu dishes
    - [ ] Nothing harmful; it's how Tortoise starts
@@ -271,7 +271,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   For a menu patch where a concurrent change just means last-writer-wins on named fields, acceptable. For the last plate it is check-then-act across two statements — the race from lesson 013 — so 014d replaces it with one guarded raw statement inside a transaction.
+   For a menu patch where a concurrent change just means last-writer-wins on named fields, acceptable. For the last plate it is check-then-act across two statements — the race from [[backend/frameworks/fastapi/02-the-core-backend/013-data-with-postgres-3|lesson 013]] — so 014d replaces it with one guarded raw statement inside a transaction.
 
    </details>
 
@@ -319,4 +319,4 @@ The menu store is Tortoise's now, behind the unchanged protocol, with the runner
 <!-- bite: 7d4f760e-6774-4a79-87a5-e34339085141 -->
 
 - **Not run yet:** written from the Axum detour shape (hand-written descriptions checked against migration files, one error bridge, one swapped construction line, migration ownership restated) in Tortoise idiom, and not run. Live-check risks: `Tortoise.init` module-label requirements, `_meta` field/column attribute names in the installed version, `update_from_dict(...).save()` statement shape, `IntegrityError` chaining (`__cause__` vs `orig`) for the FK bridge, and db_client logger name/level for statement counting.
-- **Level:** Intermediate, optional. Optional lesson 014c in [[backend/frameworks/fastapi/index|FastAPI]], taken after lesson 014 (independent of 014a–014b); the main track continues at 015 with asyncpg. Written against Tortoise ORM (asyncpg backend) and PostgreSQL 17.
+- **Level:** Intermediate, optional. Optional lesson 014c in [[backend/frameworks/fastapi/index|FastAPI]], taken after [[backend/frameworks/fastapi/02-the-core-backend/014-do-you-need-an-orm|lesson 014]] (independent of 014a–014b); the main track continues at 015 with asyncpg. Written against Tortoise ORM (asyncpg backend) and PostgreSQL 17.

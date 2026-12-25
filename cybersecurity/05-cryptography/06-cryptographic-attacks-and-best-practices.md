@@ -54,7 +54,7 @@ So the question is never "how long is the key?" but **"how many guesses would it
 These attacks leave the algorithm alone and go after the way it's used.
 
 1. **Padding oracles.** A server decrypts CBC data and answers "bad padding" differently from "bad data", in its message or its timing. By sending thousands of altered ciphertexts and watching those answers, an attacker decrypts the data without the key. Real attacks on TLS and web frameworks came from exactly this. The fix: use AEAD like GCM, which rejects any altered ciphertext before looking at padding.
-2. **Nonce reuse.** From lesson 02: the same key and nonce twice in GCM leaks how the two messages differ and lets tags be forged. Sony's PlayStation 3 signing key was extracted in 2010 because the same supposedly random value was used for every ECDSA signature.
+2. **Nonce reuse.** From [[cybersecurity/05-cryptography/02-symmetric-encryption|lesson 02]]: the same key and nonce twice in GCM leaks how the two messages differ and lets tags be forged. Sony's PlayStation 3 signing key was extracted in 2010 because the same supposedly random value was used for every ECDSA signature.
 3. **Downgrade attacks.** An attacker in the middle persuades both sides to use an old, weak protocol version. Turning old versions off, as you did with TLS 1.0 and 1.1, is the fix.
 
 ## 3. Side channels — leaks from the outside
@@ -62,7 +62,7 @@ These attacks leave the algorithm alone and go after the way it's used.
 
 A **side channel** is information a computation gives away by *how* it runs, not what it outputs: how long it takes, how much power it draws, even the sound or radio noise it makes.
 
-The one that matters most in everyday code is **timing**. You met it in lesson 03: comparing a MAC with `==` stops at the first wrong byte, so a guess with a correct first byte takes a tiny bit longer. Measure enough times and the right value comes out byte by byte. Crypto libraries are written to run in **constant time** for anything secret, and your code should use their comparison functions (`hmac.compare_digest`).
+The one that matters most in everyday code is **timing**. You met it in [[cybersecurity/05-cryptography/03-hashing-and-integrity|lesson 03]]: comparing a MAC with `==` stops at the first wrong byte, so a guess with a correct first byte takes a tiny bit longer. Measure enough times and the right value comes out byte by byte. Crypto libraries are written to run in **constant time** for anything secret, and your code should use their comparison functions (`hmac.compare_digest`).
 
 The rest, power and electromagnetic leaks, matter mostly for hardware: smart cards, phones, chips in cars. They're why secure chips exist. In application code, your job is simpler: don't write your own crypto, and you won't write your own side channel.
 
@@ -276,7 +276,7 @@ You can now explain why brute force fails against keys but works against people,
 
 **Recap for later lookup:** ask "how many guesses, really?", not "how long is the key?". AEAD avoids padding oracles. Never reuse a nonce. Constant-time comparisons. CSPRNG (`secrets`) for every key, token, salt and nonce; never `random`. Keys: generate, store in a secrets manager, rotate, revoke, destroy. A leaked key is rotated, not deleted. Use the seven-point checklist.
 
-**The section, in one line:** lesson 01 mapped the goals, 02 to 05 gave you the tools (AES-GCM, hashes and HMAC, key exchange, signatures and certificates), and 06 showed that the tools rarely fail; the way they're used does.
+**The section, in one line:** [[cybersecurity/05-cryptography/01-what-is-cryptography|lesson 01]] mapped the goals, 02 to 05 gave you the tools (AES-GCM, hashes and HMAC, key exchange, signatures and certificates), and 06 showed that the tools rarely fail; the way they're used does.
 
 Next: [[cybersecurity/06-attacks-and-threats/index|attacks and threats]], the wider world of how systems actually get breached.
 

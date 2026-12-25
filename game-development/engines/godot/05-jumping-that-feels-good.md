@@ -9,7 +9,7 @@ id: 69158819-d51c-492b-8afb-89f482ba2ae4
 ## Before you start
 <!-- bite: dcc18bba-92b1-4bd7-98b1-183cf4331c35 -->
 
-You have lesson 04's project: Ada runs and stops with `velocity` and `move_and_slide()`, floating at one height because nothing pulls her down yet. [[game-development/10-game-feel|Core lesson 10]] explained coyote time, jump buffering and the jump cut; this lesson writes them in GDScript.
+You have [[game-development/engines/godot/04-input-and-running|lesson 04]]'s project: Ada runs and stops with `velocity` and `move_and_slide()`, floating at one height because nothing pulls her down yet. [[game-development/10-game-feel|Core lesson 10]] explained coyote time, jump buffering and the jump cut; this lesson writes them in GDScript.
 
 After this lesson you will be able to:
 
@@ -37,7 +37,7 @@ Those kindnesses are about ten lines of your own code, and they are the differen
 ## Step 1: the jump action
 <!-- bite: bd02c64a-7fb5-414f-ae68-a2dc19c5e9c3 -->
 
-In **Project Settings → Input Map**, add a `jump` action with the **Space** key (and **W** as a second event, the way lesson 04 added arrows beside A/D).
+In **Project Settings → Input Map**, add a `jump` action with the **Space** key (and **W** as a second event, the way [[game-development/engines/godot/04-input-and-running|lesson 04]] added arrows beside A/D).
 
 **Done when** `jump` exists in the Input Map with Space assigned.
 
@@ -49,7 +49,7 @@ A jump needs a floor, and the level is next lesson. So add a temporary one:
 1. In `main.tscn`, add a **StaticBody2D** child of `Main`, rename it `TestFloor`.
 2. Add a `CollisionShape2D` child with a `RectangleShape2D` of Size $(640, 16)$, and set the shape node's **Position** to $(320, 264)$.
 
-The shape's top edge is at $264 - 8 = 256$ — exactly where Ada's feet already are — and it spans the whole width with no drawing, so she stands on an invisible floor. A `StaticBody2D` is an immovable body: it never moves, and other bodies collide with it. The tile level in lesson 06 will replace it and be deleted.
+The shape's top edge is at $264 - 8 = 256$ — exactly where Ada's feet already are — and it spans the whole width with no drawing, so she stands on an invisible floor. A `StaticBody2D` is an immovable body: it never moves, and other bodies collide with it. The tile level in [[game-development/engines/godot/06-the-level-as-a-tilemap|lesson 06]] will replace it and be deleted.
 
 **Done when** Ada no longer floats when the game starts — she lands on the invisible floor and stays there (you will see her stop at the bottom of the sky).
 
@@ -204,5 +204,5 @@ You're done when a held jump peaks near 100 px, a tap is visibly lower, and you 
 <!-- bite: 67a2d629-09e8-4357-8fdd-6004a02c053f -->
 
 - **Not run yet:** written from memory of Godot 4 and not run, so menu names may differ a little between versions. The jump heights are asserted by `scripts/diagrams/gamedev.py`, which runs the same constants.
-- **Level:** beginner. Lesson 05 of [[game-development/engines/godot/index|Godot]].
+- **Level:** beginner. Part of [[game-development/engines/godot/index|Godot]].
 - **Written:** 2026-12-12.

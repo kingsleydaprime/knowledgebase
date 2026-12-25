@@ -21,7 +21,7 @@ Indexes 1 gave you global, local and sparse indexes. What does each one cost to 
 
 **Formula.** Modelled item writes per order write $=$ base item $(1)$ $+$ covering GSI entries.
 
-**Knowns:** an order carries both `GSI1PK` for `ByStatus` and `GSI2PK` for `ByDish`, with projection `ALL` declared in lesson 02. It carries no LSI sort attribute beyond its status sequence.
+**Knowns:** an order carries both `GSI1PK` for `ByStatus` and `GSI2PK` for `ByDish`, with projection `ALL` declared in [[databases/engines/dynamodb/02-modelling-the-data-1|lesson 02]]. It carries no LSI sort attribute beyond its status sequence.
 
 **Want:** modelled item writes for one order put $= ?$
 
@@ -35,7 +35,7 @@ $$\begin{aligned}
 &= 3 &&\text{result}
 \end{aligned}$$
 
-One order put is $\mathbf{3}$ modelled item writes: the base order item and its entries in `ByStatus` and `ByDish`. That triple is the standing price of the two designed paths, charged on every order creation and again, in entry form, on every status change the board must see. Lesson 10 turns writes into units; the count here is the shape of the bill.
+One order put is $\mathbf{3}$ modelled item writes: the base order item and its entries in `ByStatus` and `ByDish`. That triple is the standing price of the two designed paths, charged on every order creation and again, in entry form, on every status change the board must see. [[databases/engines/dynamodb/10-how-it-stores-data-1|Lesson 10]] turns writes into units; the count here is the shape of the bill.
 
 ![A global index as a separate modelled table beside a local index sharing the base partition.](images/dy-04-gsi-vs-lsi.svg)
 
@@ -61,7 +61,7 @@ $$\begin{aligned}
 &= 7500 &&\text{result}
 \end{aligned}$$
 
-The `ByDish` partition for `DISH#1` returns $\mathbf{3}$ items with live takings $\mathbf{7500}$, and the partition for `DISH#3` returns $\mathbf{0}$, the unavailable dish honestly empty rather than scan-discovered empty. The index read is eventually consistent, so a brand-new Jollof order may be missing from this answer inside the lag window lesson 12 models; the base partition `CUSTOMER#` route remains the strong witness.
+The `ByDish` partition for `DISH#1` returns $\mathbf{3}$ items with live takings $\mathbf{7500}$, and the partition for `DISH#3` returns $\mathbf{0}$, the unavailable dish honestly empty rather than scan-discovered empty. The index read is eventually consistent, so a brand-new Jollof order may be missing from this answer inside the lag window [[databases/engines/dynamodb/12-replication-and-scaling|lesson 12]] models; the base partition `CUSTOMER#` route remains the strong witness.
 
 ![GSI ByDish partition for Jollof returning three orders with live takings of 7500.](images/dy-04-bydish-gsi.svg)
 
@@ -134,7 +134,7 @@ $$\begin{aligned}
 &= 104 &&\text{result}
 \end{aligned}$$
 
-Designed paths evaluate $\mathbf{9}$ modelled items across the four questions against $\mathbf{104}$ for four scans, $26$ each. The indexes charge $3$ modelled writes per order from worked example 1 to buy that $95$ item saving per four-question round, $104 - 9 = \mathbf{95}$. Whether the trade pays is arithmetic per workload, and lesson 10 prices both sides in units; the rule exists so the trade is made once, in design, instead of nightly, in scans.
+Designed paths evaluate $\mathbf{9}$ modelled items across the four questions against $\mathbf{104}$ for four scans, $26$ each. The indexes charge $3$ modelled writes per order from worked example 1 to buy that $95$ item saving per four-question round, $104 - 9 = \mathbf{95}$. Whether the trade pays is arithmetic per workload, and [[databases/engines/dynamodb/10-how-it-stores-data-1|lesson 10]] prices both sides in units; the rule exists so the trade is made once, in design, instead of nightly, in scans.
 
 ![Four standing questions naming their designed paths against the undirected scan alternative.](images/dy-04-access-path-rule.svg)
 
@@ -142,9 +142,9 @@ Designed paths evaluate $\mathbf{9}$ modelled items across the four questions ag
 <!-- bite: 44c7905e-ce60-49ce-97f3-e2f765693d9c -->
 
 1. **Asking a GSI for freshness.** Global indexes read eventually, with no strong option. A stale board answer inside the lag window is the contract, not a bug to retry against.
-2. **Promising an LSI after creation.** It shares the base partition and alternate sort key fixed at birth. A later need means a new table copy or a GSI, lesson 02's declare-now habit.
+2. **Promising an LSI after creation.** It shares the base partition and alternate sort key fixed at birth. A later need means a new table copy or a GSI, [[databases/engines/dynamodb/02-modelling-the-data-1|lesson 02]]'s declare-now habit.
 3. **Indexing everything, sparsely nothing.** Projection `ALL` on two GSIs already triples order writes in the model. Index keys on non-order items would grow entries from $8$ toward $26$ for no question's benefit.
-4. **Forgetting index attributes on write.** An order without `GSI1PK` is absent from `ByStatus` by sparsity's own rule. Writers must stamp index keys by construction, lesson 16.
+4. **Forgetting index attributes on write.** An order without `GSI1PK` is absent from `ByStatus` by sparsity's own rule. Writers must stamp index keys by construction, [[databases/engines/dynamodb/16-from-a-backend-1|lesson 16]].
 5. **Reading an index as the record.** Index entries are projected copies. When base and index disagree inside the lag, the base item wins, the same discipline as cache lanes elsewhere in the vault.
 6. **Claiming Local proved index consistency.** GSI behaviour in Local is flagged verify-on-first-live-run in this subject; the eventually-only rule taught here is the service shape.
 
@@ -152,7 +152,7 @@ Designed paths evaluate $\mathbf{9}$ modelled items across the four questions ag
 <!-- bite: 198baa7f-f48d-45c9-a15e-d5bee95a7ef9 -->
 
 - **GSI reads lag, LSI questions stay home.** Global reach with eventual answers, or local reach with strong answers: every index choice in this subject is that trade restated.
-- **Write amplification is standing, not occasional.** Three modelled writes per order at this design's projection, every order, before capacity units enter in lesson 10.
+- **Write amplification is standing, not occasional.** Three modelled writes per order at this design's projection, every order, before capacity units enter in [[databases/engines/dynamodb/10-how-it-stores-data-1|lesson 10]].
 - **Indexes cannot answer undreamed questions.** A new question with no designed path gets a scan, an export or a new index after design argument, in that order of shame.
 - **Limits per table are service-side.** Index counts and key limits taught here are the documented shapes for the production target; Local's enforcement is queued live.
 
@@ -229,4 +229,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 9f104a7a-8e89-4978-92f7-510781b7e794 -->
 
-**Level:** Intermediate. Lesson 07 of the DynamoDB subject, part 2 of 2 on indexes, after [[databases/engines/dynamodb/04-querying-1|04 — Querying 1: GetItem, Query, Scan and Consistency]] and [[databases/12-b-trees-and-indexes-1/index|B-Trees and Indexes]] in the databases subject. Covers GSIs as separate eventually consistent tables, the LSI as a creation-time alternate sort ordering with strong reads, sparse indexes by attribute presence, projection `ALL` at triple modelled order-write cost, and the designed-access-path rule, all counted on the canonical seed. The key-lookup framing is folded from the former NoSQL reference §2.2 and its §8.2 slice, credited in plain text rather than linked because that file is deleted at merge; the §8.2 framing of DynamoDB as the larger-than-RAM key lookup is corrected in-lesson, since the indexes here answer designed neighbourhood questions, not memory-size leftovers. Written-not-run throughout: no Local image was present locally, nothing was pulled or installed, and GSI consistency, LSI behaviour and index limits in Local are flagged verify-on-first-live-run wherever claimed. Entry counts are Python-modelled in `scripts/diagrams/db_engines_dynamodb.py` and asserted before drawing.
+**Level:** Intermediate. Part of the DynamoDB subject, part 2 of 2 on indexes, after [[databases/engines/dynamodb/04-querying-1|04 — Querying 1: GetItem, Query, Scan and Consistency]] and [[databases/12-b-trees-and-indexes-1/index|B-Trees and Indexes]] in the databases subject. Covers GSIs as separate eventually consistent tables, the LSI as a creation-time alternate sort ordering with strong reads, sparse indexes by attribute presence, projection `ALL` at triple modelled order-write cost, and the designed-access-path rule, all counted on the canonical seed. The key-lookup framing is folded from the former NoSQL reference §2.2 and its §8.2 slice, credited in plain text rather than linked because that file is deleted at merge; the §8.2 framing of DynamoDB as the larger-than-RAM key lookup is corrected in-lesson, since the indexes here answer designed neighbourhood questions, not memory-size leftovers. Written-not-run throughout: no Local image was present locally, nothing was pulled or installed, and GSI consistency, LSI behaviour and index limits in Local are flagged verify-on-first-live-run wherever claimed. Entry counts are Python-modelled in `scripts/diagrams/db_engines_dynamodb.py` and asserted before drawing.

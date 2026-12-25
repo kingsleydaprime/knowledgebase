@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What an agent is
 <!-- bite: ddcb03bd-0d9c-42fb-a544-2bd751cf4bff -->
 
-In lesson 3 we said this subject builds rational agents. Now let's say exactly what an agent is.
+In [[artificial-intelligence/01-foundations/03-the-four-approaches-to-ai|lesson 3]] we said this subject builds rational agents. Now let's say exactly what an agent is.
 
 You are an agent: your eyes and ears take things in, and your hands, legs and voice act. A thermostat is an agent: its thermometer takes in the temperature, and its switch acts on the heater. And the map app is an agent: it takes in your location and destination, and it acts by showing a route.
 
@@ -63,7 +63,7 @@ The **agent function** is that mathematical mapping. The **agent program** is th
 ## What makes an agent rational
 <!-- bite: b634ef59-57a4-43ad-8b4a-a87c38967f3e -->
 
-In lesson 3, a rational agent did "whatever is expected to achieve the goal best, given the information available". To check that, you need to know four things:
+In [[artificial-intelligence/01-foundations/03-the-four-approaches-to-ai|lesson 3]], a rational agent did "whatever is expected to achieve the goal best, given the information available". To check that, you need to know four things:
 
 1. **The performance measure**: how success is scored.
 2. **The agent's prior knowledge** of the environment.

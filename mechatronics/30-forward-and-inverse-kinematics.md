@@ -129,7 +129,7 @@ FK maps $\theta \to x$: direct substitution, a unique answer. IK maps the desire
 1. **Nonlinear trigonometric equations.** The unknowns sit inside sines and cosines, so you cannot just rearrange.
 2. **Multiple solutions.** The classic case is **elbow-up** versus **elbow-down**: two different arm shapes put the hand in the same place.
 3. **Joint limits.** A mathematical solution may need a joint to bend further than it physically can.
-4. **Singularities.** At some poses the arm loses a direction of motion and the equations break down (the Jacobian loses rank — lesson 32).
+4. **Singularities.** At some poses the arm loses a direction of motion and the equations break down (the Jacobian loses rank — [[mechatronics/32-redundancy-and-singularities|lesson 32]]).
 
 There may also be **no solution**: the target is out of reach. So always check reachability first.
 
@@ -287,9 +287,9 @@ End the topic by asking why all this modelling is worth it. Four reasons:
 ## Limits: formulas for two links, methods beyond
 <!-- bite: 4a6b9735-c5db-4d52-b7ca-b8818f0a8881 -->
 
-- **Planar, serial, two-link closed form.** The exact IK above belongs to the planar two-link arm. Three or more links (or 3-D arms with DH parameters) need numerical methods — lesson 31 — because the closed form stops existing.
-- **Ideal joints.** FK assumes rigid links and angles exactly as commanded. Encoder error (lesson 29), backlash and compliance all move the real hand off the formula.
-- **Reach ring assumes free joints.** Joint limits shrink the reachable ring to patches; reachability by distance is necessary, not sufficient, once limits bind (lesson 37 handles constrained choices).
+- **Planar, serial, two-link closed form.** The exact IK above belongs to the planar two-link arm. Three or more links (or 3-D arms with DH parameters) need numerical methods — [[mechatronics/31-numerical-inverse-kinematics|lesson 31]] — because the closed form stops existing.
+- **Ideal joints.** FK assumes rigid links and angles exactly as commanded. Encoder error ([[mechatronics/29-serial-and-parallel-manipulators|lesson 29]]), backlash and compliance all move the real hand off the formula.
+- **Reach ring assumes free joints.** Joint limits shrink the reachable ring to patches; reachability by distance is necessary, not sufficient, once limits bind ([[mechatronics/37-compliant-motion-and-obstacle-avoidance|lesson 37]] handles constrained choices).
 
 ## Check your understanding
 <!-- bite: 2a1accc0-bae4-4529-88ae-f6c50d5f4024 -->
@@ -420,6 +420,6 @@ Recap: FK x = Σ lᵢ cos φᵢ, y = Σ lᵢ sin φᵢ with cumulative angles; I
 ## About this lesson
 <!-- bite: d9662abc-92c9-4fb9-a224-08da5c787b9c -->
 
-**Level:** trigonometry. It covers kinematics, forward kinematics for two and n links, the four challenges of inverse kinematics, reachability, the analytical two-link solution with both elbows, the course's MATLAB fragments, and why robots are modelled. It is lesson 30, in section G. Every number here is checked in `scripts/diagrams/mechatronics_robotics.py`.
+**Level:** trigonometry. It covers kinematics, forward kinematics for two and n links, the four challenges of inverse kinematics, reachability, the analytical two-link solution with both elbows, the course's MATLAB fragments, and why robots are modelled. It is in section G. Every number here is checked in `scripts/diagrams/mechatronics_robotics.py`.
 
 **Source:** University of Lagos SSG 515 Week 3 lecture, "Robotic Manipulators II" (slides 8–13 on kinematic analysis, slides 19–25 on the advantages of modelling, and the MATLAB appendix), and the SSG 515/519 Topic 1 deep dive (Part 1, inverse-kinematics fundamentals).

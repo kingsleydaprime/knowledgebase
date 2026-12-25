@@ -35,7 +35,7 @@ Think of a recipe card and a borrowed tool. A script is the recipe card you foll
 ## Where we stopped
 <!-- bite: 0aa32440-b182-483b-aea8-340f6db9f001 -->
 
-Lesson 01 left `mtable/` with `hello.m`, run by typing `hello`, while the tour typing is still unsaved. This lesson saves the tour by name: `build_table.m` as a script building the same $2$ by $3$ table, `double_row.m` as a function doubling a row, and `stats2.m` returning a sum with a count beside it. Snippets kept by name, not one growing programme — each file below is shown in full and labelled written-not-run.
+[[languages/11-matlab/01-installing-and-setting-up-matlab|Lesson 01]] left `mtable/` with `hello.m`, run by typing `hello`, while the tour typing is still unsaved. This lesson saves the tour by name: `build_table.m` as a script building the same $2$ by $3$ table, `double_row.m` as a function doubling a row, and `stats2.m` returning a sum with a count beside it. Snippets kept by name, not one growing programme — each file below is shown in full and labelled written-not-run.
 
 ## Terms used in this lesson
 <!-- bite: 28811f5b-8c1d-4c0c-bee1-44905eede80f -->
@@ -327,6 +327,6 @@ Scripts run in your Workspace and leave everything behind; functions copy inputs
 ## About this lesson
 <!-- bite: a182a1af-6082-4fec-995b-90ea12f500ea -->
 
-- **Not run yet:** no MATLAB and no Octave exist on the authoring machine (one bounded recheck: `which matlab octave` found nothing; `/usr/local/MATLAB` and `/opt/matlab*` do not exist; nothing was installed or downloaded), and numpy is absent, so every file above is what it should return, modelled in pure Python in `scripts/diagrams/matlab_course.py` — doubled row $[2\ 4\ 6]$ with caller `A` unchanged, `stats2` pair $(45,\ 3)$, $4$ I/O shapes, $2$ comment forms — asserted there before drawing, not observed MATLAB behaviour. Name-matching, path-finding and help-text comment rules are labelled fragments/rules for your machine to confirm. A LIVE-style queue entry for this subject puts the first real MATLAB or Octave run of these files first among lessons 01–04's risks.
-- **Level:** Beginner. Lesson 02 of [[languages/11-matlab/index|MATLAB]]: scripts and functions saved as `.m` files.
+- **Not run yet:** no MATLAB and no Octave exist on the authoring machine (one bounded recheck: `which matlab octave` found nothing; `/usr/local/MATLAB` and `/opt/matlab*` do not exist; nothing was installed or downloaded), and numpy is absent, so every file above is what it should return, modelled in pure Python in `scripts/diagrams/matlab_course.py` — doubled row $[2\ 4\ 6]$ with caller `A` unchanged, `stats2` pair $(45,\ 3)$, $4$ I/O shapes, $2$ comment forms — asserted there before drawing, not observed MATLAB behaviour. Name-matching, path-finding and help-text comment rules are labelled fragments/rules for your machine to confirm. A LIVE-style queue entry for this subject puts the first real MATLAB or Octave run of these files first among [[languages/11-matlab/01-installing-and-setting-up-matlab|lesson 01]]–[[languages/11-matlab/04-visualisation|lesson 04]]'s risks.
+- **Level:** Beginner. Part of [[languages/11-matlab/index|MATLAB]]: scripts and functions saved as `.m` files.
 - **Sources:** planned from the SSG 340 (Technical Computing Laboratory) outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide.

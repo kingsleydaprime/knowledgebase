@@ -11,7 +11,7 @@ id: fbef24c5-e827-4e1e-8e66-3ce0b6c05f13
 
 You need:
 
-- the guarded portions problem and its counts from [[databases/engines/dynamodb/02-modelling-the-data-1|02 — Modelling the Data 1: One Table from Four Questions]] and lesson 06's write costs;
+- the guarded portions problem and its counts from [[databases/engines/dynamodb/02-modelling-the-data-1|02 — Modelling the Data 1: One Table from Four Questions]] and [[databases/engines/dynamodb/06-indexes-1|lesson 06]]'s write costs;
 - the theory counterparts first: [[databases/23-transactions-and-acid-1/index|23 — Transactions and ACID 1: Transactions and the Anomalies]] for together-or-not-at-all, and [[databases/26-mvcc-and-concurrency-control-1/index|26 — MVCC and Concurrency Control 1: How MVCC Works]] for optimistic against pessimistic control. This lesson teaches DynamoDB's narrower tools, transactional writes with conditions and a hand-held version attribute, and links back instead of repeating ACID theory.
 
 **After this lesson you will be able to:**
@@ -40,7 +40,7 @@ Think of the till again. A lone conditional update is one slip stamped only if t
 ## Where we stopped
 <!-- bite: c3d06349-a7fa-40eb-900f-2cdb37ee7e0c -->
 
-Lessons 02 to 07 placed and indexed the seed, and counted an order write as $3$ modelled item writes across base and indexes. None of that kept the three checkout writes consistent with each other. This lesson supplies the tools: one transactional request for the clip, conditions for the guards, and a version attribute for the rival tills.
+[[databases/engines/dynamodb/02-modelling-the-data-1|Lesson 02]] to [[databases/engines/dynamodb/07-indexes-2|lesson 07]] placed and indexed the seed, and counted an order write as $3$ modelled item writes across base and indexes. None of that kept the three checkout writes consistent with each other. This lesson supplies the tools: one transactional request for the clip, conditions for the guards, and a version attribute for the rival tills.
 
 ## Terms used in this lesson
 <!-- bite: f9edeb74-eb87-4dc9-a86d-93e53b5c723d -->
@@ -70,7 +70,7 @@ Lessons 02 to 07 placed and indexed the seed, and counted an order write as $3$ 
 }
 ```
 
-Read the clip as written here, a documented shape queued for the first live run, including whether your Local build accepts it. The order put carries index attributes from birth, lesson 06's sparsity duty. Both puts are create-only, so a replayed checkout is refused rather than duplicated, lesson 16's idempotence in embryo. The dish update decrements only under its guard. If portions stand at $12$ and the take is $2$, all three land; if the take were $99$, the guard fails, the service cancels, and the order and payment puts are rolled into the same nothing. Cancellation returns reasons per item, and the checkout's correct response is to re-read portions and decide again, never to resend the clip blind.
+Read the clip as written here, a documented shape queued for the first live run, including whether your Local build accepts it. The order put carries index attributes from birth, [[databases/engines/dynamodb/06-indexes-1|lesson 06]]'s sparsity duty. Both puts are create-only, so a replayed checkout is refused rather than duplicated, [[databases/engines/dynamodb/16-from-a-backend-1|lesson 16]]'s idempotence in embryo. The dish update decrements only under its guard. If portions stand at $12$ and the take is $2$, all three land; if the take were $99$, the guard fails, the service cancels, and the order and payment puts are rolled into the same nothing. Cancellation returns reasons per item, and the checkout's correct response is to re-read portions and decide again, never to resend the clip blind.
 
 ## 2. Conditions without a transaction
 <!-- bite: b6c5328b-5f04-4d70-90f1-a6c39c11758f -->
@@ -92,7 +92,7 @@ Nothing in the service maintains this version for you; your writers bump it insi
 ## 4. Scope, limits and price, stated plainly
 <!-- bite: 33844931-e2ca-43cb-818d-02b492da7fae -->
 
-The transactional write scope is the request: up to the documented $100$ items, one or more tables, put, update and delete mixed, conditions per item. Outside that scope there is no spanning transaction in this subject's shapes, so a checkout that also writes a notification table in another system is two systems agreeing by retry and audit, lesson 16's honesty. Transactional reads group exact-key gets, useful when a confirmation must see its own three items consistently, never a neighbourhood read. Pricing follows the documented doubling shape: transactional writes at twice the plain write units, transactional reads at twice the read units. Worked example 5 puts that on one modelled $2$ KB item, and lesson 10 owns the unit rules it borrows.
+The transactional write scope is the request: up to the documented $100$ items, one or more tables, put, update and delete mixed, conditions per item. Outside that scope there is no spanning transaction in this subject's shapes, so a checkout that also writes a notification table in another system is two systems agreeing by retry and audit, [[databases/engines/dynamodb/16-from-a-backend-1|lesson 16]]'s honesty. Transactional reads group exact-key gets, useful when a confirmation must see its own three items consistently, never a neighbourhood read. Pricing follows the documented doubling shape: transactional writes at twice the plain write units, transactional reads at twice the read units. Worked example 5 puts that on one modelled $2$ KB item, and [[databases/engines/dynamodb/10-how-it-stores-data-1|lesson 10]] owns the unit rules it borrows.
 
 ## Check your understanding
 <!-- bite: 1743671a-9172-4131-9dac-7468592c2a3c -->
@@ -179,4 +179,4 @@ You can write a transaction, a condition and a version check, and state their li
 ## About this lesson
 <!-- bite: b4c98589-0a26-426f-8f5c-f5f83c6082b2 -->
 
-**Level:** Intermediate. Lesson 08 of the DynamoDB subject, part 1 of 2 on transactions and concurrency, after [[databases/engines/dynamodb/06-indexes-1|06 — Indexes 1: Global, Local and Sparse Indexes]] and [[databases/23-transactions-and-acid-1/index|Transactions and ACID]] in the databases subject. Covers `TransactWriteItems` scope and its documented $100$ item shape, condition-expression guards on every write kind, optimistic locking with a carried version attribute on the guarded portions take, transactional read grouping, and the documented doubling price for transactional units. The eventual-consistency framing folded from the former NoSQL reference §8.4 is corrected in-lesson in plain text, credited here rather than linked because that file is deleted at merge: transactional writes and conditional writes are strong guarantees on named items, so eventual describes GSI reads and default reads, not the engine's ceiling. Written-not-run throughout: no Local image was present locally, nothing was pulled, transaction support and condition behaviour in DynamoDB Local are flagged verify-on-first-live-run wherever claimed, and every trace is Python-modelled in `scripts/diagrams/db_engines_dynamodb.py` and asserted before drawing.
+**Level:** Intermediate. Part of the DynamoDB subject, part 1 of 2 on transactions and concurrency, after [[databases/engines/dynamodb/06-indexes-1|06 — Indexes 1: Global, Local and Sparse Indexes]] and [[databases/23-transactions-and-acid-1/index|Transactions and ACID]] in the databases subject. Covers `TransactWriteItems` scope and its documented $100$ item shape, condition-expression guards on every write kind, optimistic locking with a carried version attribute on the guarded portions take, transactional read grouping, and the documented doubling price for transactional units. The eventual-consistency framing folded from the former NoSQL reference §8.4 is corrected in-lesson in plain text, credited here rather than linked because that file is deleted at merge: transactional writes and conditional writes are strong guarantees on named items, so eventual describes GSI reads and default reads, not the engine's ceiling. Written-not-run throughout: no Local image was present locally, nothing was pulled, transaction support and condition behaviour in DynamoDB Local are flagged verify-on-first-live-run wherever claimed, and every trace is Python-modelled in `scripts/diagrams/db_engines_dynamodb.py` and asserted before drawing.

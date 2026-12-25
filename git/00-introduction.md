@@ -91,7 +91,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Model answer: lessons 01–02, Installing and Setting Up Git, install Git, tells it who you are and makes the empty project repository. Lesson 03, Your First Commits, saves the menu into it with `git add` and `git commit` and reads the history back. The look inside `.git` waits until lesson 06, after you have commits and branches to look at.
+   Model answer: [[git/01-installing-and-setting-up-git-1|lesson 01]]–[[git/02-installing-and-setting-up-git-2|lesson 02]], Installing and Setting Up Git, install Git, tells it who you are and makes the empty project repository. [[git/03-your-first-commits|Lesson 03]], Your First Commits, saves the menu into it with `git add` and `git commit` and reads the history back. The look inside `.git` waits until [[git/06-how-git-works|lesson 06]], after you have commits and branches to look at.
 
    </details>
 

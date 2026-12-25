@@ -20,14 +20,14 @@ After this lesson you will be able to:
 ## What Proof Animation is
 <!-- bite: 0ebef41c-fef8-4e61-9d2b-90c37403c49e -->
 
-Lesson 45 compared the ways animation is coupled to a model. But what does animating in Proof Animation amount to, honestly? Playback shows each **shape** moving between **positions** as frames advance. The teaching of this lesson is at that paradigm level and is traced on this subject's own bank numbers. Proof Animation itself is not installed in this vault and is not run here — no screen, menu, syntax or version claim is made anywhere in the lesson. Every picture below is a schematic trace generated from the asserted event numbers and labelled as such, and the underlying position logic is checked with a runnable Python hand‑simulation whose output is reproduced verbatim.
+[[systems-simulation/45-animation-software|Lesson 45]] compared the ways animation is coupled to a model. But what does animating in Proof Animation amount to, honestly? Playback shows each **shape** moving between **positions** as frames advance. The teaching of this lesson is at that paradigm level and is traced on this subject's own bank numbers. Proof Animation itself is not installed in this vault and is not run here — no screen, menu, syntax or version claim is made anywhere in the lesson. Every picture below is a schematic trace generated from the asserted event numbers and labelled as such, and the underlying position logic is checked with a runnable Python hand‑simulation whose output is reproduced verbatim.
 
 ## Think of it like this
 <!-- bite: 78c33c8d-3f07-4fbe-9916-475e04e370cb -->
 
 Think of counters on a board game being slid by an invisible hand only when a die is rolled. Between rolls every counter sits still, however long you stare at the board; at a roll, exactly the counters whose moves the roll dictates jump to their new squares. The board never drifts on its own.
 
-Proof‑style animation is that board: shapes sit still between events and jump at events, driven by the simulation, not by the viewing speed. **Where the analogy stops working.** A board‑game hand moves counters one at a time by visible rules, while an event‑driven shape update can move many entities at one simulated moment in a stated order (lesson 38) — the order is part of the model, not a courtesy.
+Proof‑style animation is that board: shapes sit still between events and jump at events, driven by the simulation, not by the viewing speed. **Where the analogy stops working.** A board‑game hand moves counters one at a time by visible rules, while an event‑driven shape update can move many entities at one simulated moment in a stated order ([[systems-simulation/38-arena-2|lesson 38]]) — the order is part of the model, not a courtesy.
 
 ## Terms used in Proof Animation
 <!-- bite: 4d2a7a36-47d9-4ff5-8d80-99fe80509a9c -->
@@ -46,9 +46,9 @@ Proof‑style animation is that board: shapes sit still between events and jump 
 ## The paradigm: events drive shapes
 <!-- bite: 7f10f0fe-5f51-4e3d-89d6-11055c6c2455 -->
 
-1. **Events supply times and states:** arrivals, seizures, releases and departures are already computed by the model underneath (lessons 11, 38, 41–43).
+1. **Events supply times and states:** arrivals, seizures, releases and departures are already computed by the model underneath ([[systems-simulation/11-discrete-event-simulation|lesson 11]], [[systems-simulation/38-arena-2|lesson 38]], [[systems-simulation/41-slx|lesson 41]]–[[systems-simulation/43-extend|lesson 43]]).
 2. **Shapes take positions by state:** waiting entities sit at the queue position, served entities at the service position, finished entities leave.
-3. **Updates happen only at events:** between events every shape is frozen, however fast playback runs; playback speed (lesson 44) only changes how quickly frames are shown.
+3. **Updates happen only at events:** between events every shape is frozen, however fast playback runs; playback speed ([[systems-simulation/44-animating-simulation-models|lesson 44]]) only changes how quickly frames are shown.
 4. **Nothing rendered here is a screenshot:** the frames in this lesson are schematic traces drawn from the asserted numbers, so a reader can verify every position against the event list.
 
 ## Worked example 1: four schematic frames of the bank
@@ -155,14 +155,14 @@ Outside, queue, service, exit — customer 2's position jumps at exactly $3$, $5
 2. **Gliding shapes between events.** A shape sliding Queue → Service over minutes invents positions; updates jump at seizure events (worked example 2).
 3. **Confusing playback speed with model speed.** Worked example 3's $3\times$ changes viewing only; waits in simulation minutes are untouched.
 4. **Presenting schematics as screenshots.** Every picture in this lesson says schematic trace, not screenshot — keep that label attached when reusing them.
-5. **Animating before the events are verified.** A shape logic written before the trace is checked can picture the wrong move beautifully (lesson 44's catch).
+5. **Animating before the events are verified.** A shape logic written before the trace is checked can picture the wrong move beautifully ([[systems-simulation/44-animating-simulation-models|lesson 44]]'s catch).
 6. **Inventing Proof Animation details.** No menu, syntax, file format or version claim is made anywhere in this lesson; only the paradigm is taught.
 
 ## Limits: paradigm taught, software not run
 <!-- bite: a447b63b-b709-4b0e-82a9-3ca56d929221 -->
 
 - **Proof Animation itself is not run here.** No installation, interface or syntax claim is made; the runnable check is Python position logic, labelled as such.
-- **Schematic frames are not evidence.** They picture the asserted trace (worked examples 1–2); correctness still comes from the statistics and checks of lessons 34–36.
+- **Schematic frames are not evidence.** They picture the asserted trace (worked examples 1–2); correctness still comes from the statistics and checks of [[systems-simulation/34-verification-and-validation-2|lesson 34]]–[[systems-simulation/36-output-analysis|lesson 36]].
 - **Speed is presentation.** Playback factors (worked example 3) must be stated beside any shown animation, or waits are misjudged by the viewing clock.
 
 ## Check your understanding
@@ -294,4 +294,4 @@ You can read schematic frames against the event trace, compute playback factors,
 
 Planned from the SSG 529 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide.
 
-Brought to standard on 2026-12-14: written in full from the stub — Proof Animation taught honestly at paradigm level (shapes, positions, event‑driven updates, playback), traced on the bank numbers of lessons 11 and 44 (positions outside → queue at $3$ → service $5$–$10$ → exit), with a runnable Python position check whose printed output is reproduced verbatim and every picture labelled a schematic trace, never a screenshot. Proof Animation itself is not installed or run anywhere in the lesson; that honesty is stated in the lesson, its pitfalls, its limits and a quiz question. Stub `id` and About bite preserved verbatim; quizzes $9$ questions with a worked‑problems set including a sketch; pitfalls $6$; Practice with a Done‑when trace.
+Brought to standard on 2026-12-14: written in full from the stub — Proof Animation taught honestly at paradigm level (shapes, positions, event‑driven updates, playback), traced on the bank numbers of [[systems-simulation/11-discrete-event-simulation|lesson 11]] and [[systems-simulation/44-animating-simulation-models|lesson 44]] (positions outside → queue at $3$ → service $5$–$10$ → exit), with a runnable Python position check whose printed output is reproduced verbatim and every picture labelled a schematic trace, never a screenshot. Proof Animation itself is not installed or run anywhere in the lesson; that honesty is stated in the lesson, its pitfalls, its limits and a quiz question. Stub `id` and About bite preserved verbatim; quizzes $9$ questions with a worked‑problems set including a sketch; pitfalls $6$; Practice with a Done‑when trace.

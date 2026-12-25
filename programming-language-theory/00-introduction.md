@@ -24,7 +24,7 @@ How to make a language run is the compiler's question. This subject asks a diffe
 
 It sounds abstract, and it is the most abstract subject in the vault. But most features you use came out of it, often decades before they appeared in everyday languages: generics, automatic type inference, automatic memory freeing, pattern matching, safe absence values, and ownership checking.
 
-You can be an excellent engineer without this subject. What it gives you is the ability to understand why languages are designed the way they are, and habits such as making impossible states impossible to represent. Lesson 01 teaches why the mathematical description is worth doing, and how to read its notation.
+You can be an excellent engineer without this subject. What it gives you is the ability to understand why languages are designed the way they are, and habits such as making impossible states impossible to represent. [[programming-language-theory/01-what-pl-theory-is|Lesson 01]] teaches why the mathematical description is worth doing, and how to read its notation.
 
 ## Think of it like this
 <!-- bite: dfc5930d-aa86-44c7-9f36-e9188f2d1109 -->

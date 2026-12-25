@@ -16,14 +16,14 @@ By the end of this lesson you can:
 - say in your own words what C# is for;
 - name the route through this subject, from the type system to performance;
 - say what kinds of programs you will be writing along that route;
-- say what to have ready before lesson 01 sets up the tools, and what you will have built by the end.
+- say what to have ready before [[languages/07-csharp/01-installing-and-setting-up-csharp|lesson 01]] sets up the tools, and what you will have built by the end.
 
 ## What C# is
 <!-- bite: 0e98ccaf-54e5-4337-b326-42be6cdc5df6 -->
 
 C# runs on a platform that works on Windows, Mac and Linux.
 
-C#'s design idea in one line: it is what Java would look like if it had shipped its good ideas faster. Value types, generics that keep their type information while running, records, pattern matching, querying data in the language itself, and asynchronous code all arrived years earlier than in its closest neighbour. Lesson 01 calls it a statically typed, garbage-collected language, and the fair summary it gives is the one to carry: C# began as Microsoft's answer to Java and has since overtaken it on language design.
+C#'s design idea in one line: it is what Java would look like if it had shipped its good ideas faster. Value types, generics that keep their type information while running, records, pattern matching, querying data in the language itself, and asynchronous code all arrived years earlier than in its closest neighbour. [[languages/07-csharp/01-installing-and-setting-up-csharp|Lesson 01]] calls it a statically typed, garbage-collected language, and the fair summary it gives is the one to carry: C# began as Microsoft's answer to Java and has since overtaken it on language design.
 
 That shape suits large company backends, business applications, websites and games, across Windows, Mac and Linux. It is deliberately not a language for systems work that must run without a runtime underneath, for scripting and data science, or for places where a garbage collector pause is unacceptable. The web frameworks built on C# and the game engine work itself live in their own subjects; this one teaches the language and the platform around it.
 
@@ -39,11 +39,11 @@ The analogy stops at the cost hidden inside it. Shared values are kept alive by 
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Value types and reference types.** A struct is copied when passed around; a class is shared, and that difference shapes everything else (lesson 02).
-2. **Classes, records and structs each have a job.** Records suit plain data such as an order line; classes suit things with behaviour (lesson 03).
-3. **LINQ asks questions of any collection.** Filtering, grouping and sorting read the same way for a list, a file or a database (lesson 04).
-4. **async and await wait without blocking.** A slow download frees its thread while it waits, so the program keeps working (lesson 07).
-5. **Memory is collected for you.** The garbage collector frees unused objects, and spans let you work on memory without copying when speed matters (lesson 08).
+1. **Value types and reference types.** A struct is copied when passed around; a class is shared, and that difference shapes everything else ([[languages/07-csharp/02-the-type-system|lesson 02]]).
+2. **Classes, records and structs each have a job.** Records suit plain data such as an order line; classes suit things with behaviour ([[languages/07-csharp/03-classes-records-and-structs|lesson 03]]).
+3. **LINQ asks questions of any collection.** Filtering, grouping and sorting read the same way for a list, a file or a database ([[languages/07-csharp/04-collections-and-linq|lesson 04]]).
+4. **async and await wait without blocking.** A slow download frees its thread while it waits, so the program keeps working ([[languages/07-csharp/07-async-await-and-tasks|lesson 07]]).
+5. **Memory is collected for you.** The garbage collector frees unused objects, and spans let you work on memory without copying when speed matters ([[languages/07-csharp/08-memory-gc-and-spans|lesson 08]]).
 
 ## What you'll learn in this subject
 <!-- bite: 99a60a23-4173-4d20-b278-cce9302f5b42 -->
@@ -59,9 +59,9 @@ The route builds the model, then the features that define the language, then the
 
 By the end, the programs in view are business applications and websites, plus games whose code is written in C# even where the engine itself belongs to another subject.
 
-Lessons 01 to 13 grow one small console program, `menu/`, a step at a time. By the end you will have built `logwatch-cs`, a program that reads log lines, totals them, fetches what it needs and writes its report, reusing the mechanisms `menu/` taught you, with its own tests.
+[[languages/07-csharp/01-installing-and-setting-up-csharp|Lesson 01]] to [[languages/07-csharp/13-performance-and-the-runtime|lesson 13]] grow one small console program, `menu/`, a step at a time. By the end you will have built `logwatch-cs`, a program that reads log lines, totals them, fetches what it needs and writes its report, reusing the mechanisms `menu/` taught you, with its own tests.
 
-**Have ready for lesson 01:** a computer where you can install programs (Windows, macOS or Linux), a terminal you can open, and about half an hour. Lesson 01 installs the .NET SDK and VS Code; nothing needs installing before it.
+**Have ready for [[languages/07-csharp/01-installing-and-setting-up-csharp|lesson 01]]:** a computer where you can install programs (Windows, macOS or Linux), a terminal you can open, and about half an hour. [[languages/07-csharp/01-installing-and-setting-up-csharp|Lesson 01]] installs the .NET SDK and VS Code; nothing needs installing before it.
 
 ## Check your understanding
 <!-- bite: e183d43d-6a26-4289-9857-75c613910f98 -->
@@ -114,4 +114,4 @@ Try each one before you open the answer.
 ## About this lesson
 <!-- bite: d8c3807d-03d3-4814-b217-b9ea93d9a74b -->
 
-**Level:** Beginner. **Covers:** what C# is, what it is for, and the route through this subject. **Sources:** the C# subject index and lesson 01.
+**Level:** Beginner. **Covers:** what C# is, what it is for, and the route through this subject. **Sources:** the C# subject index and [[languages/07-csharp/01-installing-and-setting-up-csharp|lesson 01]].

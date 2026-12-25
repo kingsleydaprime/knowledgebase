@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What symbols and iterators are
 <!-- bite: fb43c55b-b3aa-4e6f-8e0f-de2a3a465a4d -->
 
-Object keys so far have been strings anyone can guess — including `"__proto__"`, with consequences in lesson 07. Symbols are the third key kind: values a caller cannot reconstruct by spelling, created fresh by each `Symbol("id")` call. Iterators answer a different question: how does `for...of` get the next item from anything at all — an array, a string, a hand-made counter? By a small protocol. An iterable hands out an iterator; an iterator answers `next()` with `{ value, done }` until `done` is true. `for...of`, spread, `Array.from` and generators are all clients of that protocol, which this lesson first drives by hand, then generates.
+Object keys so far have been strings anyone can guess — including `"__proto__"`, with consequences in [[languages/13-javascript/07-objects-and-references|lesson 07]]. Symbols are the third key kind: values a caller cannot reconstruct by spelling, created fresh by each `Symbol("id")` call. Iterators answer a different question: how does `for...of` get the next item from anything at all — an array, a string, a hand-made counter? By a small protocol. An iterable hands out an iterator; an iterator answers `next()` with `{ value, done }` until `done` is true. `for...of`, spread, `Array.from` and generators are all clients of that protocol, which this lesson first drives by hand, then generates.
 
 ## Think of it like this
 <!-- bite: 6358a243-446f-4dea-9f9d-7fce8a7e93ac -->
@@ -65,7 +65,7 @@ id undefined
 
 Each call to `s1 === s2` is `false` (each `Symbol()` mints fresh, despite the same description); the registry pair is `true` (one entry); the private symbol never equals the registry one (third line `false`); and `keyFor` returns `"id"` for the registry symbol and `undefined` for a private one (last line).
 
-Use `Symbol()` for keys nobody else should guess — private-ish slots on shared objects. Use `Symbol.for` when separate modules must agree on the same key without importing it. String keys remain the visible, serialisable defaults (lesson 19 shows symbols vanishing from JSON, which is sometimes the point).
+Use `Symbol()` for keys nobody else should guess — private-ish slots on shared objects. Use `Symbol.for` when separate modules must agree on the same key without importing it. String keys remain the visible, serialisable defaults ([[languages/13-javascript/19-json-and-data-caveats|lesson 19]] shows symbols vanishing from JSON, which is sometimes the point).
 
 **Done when** you can say which of the two makes a hidden key and which makes a shared one, and how to check which you hold.
 
@@ -219,7 +219,7 @@ console.log("a😀b".length);
 4
 ```
 
-Lesson 05's split, explained by this lesson's protocol: the string iterator yields code points (surrogate pairs whole), while `.length` counts code units. Spread goes through the iterator; that is also why spreading a sparse array densified holes to `undefined` in lesson 08 — the iterator yields a value for every index.
+[[languages/13-javascript/05-strings|Lesson 05]]'s split, explained by this lesson's protocol: the string iterator yields code points (surrogate pairs whole), while `.length` counts code units. Spread goes through the iterator; that is also why spreading a sparse array densified holes to `undefined` in [[languages/13-javascript/08-arrays-and-their-caveats|lesson 08]] — the iterator yields a value for every index.
 
 **Answer:** character-wise tools ride the iterator; unit-wise tools read the storage. Choose by which count you mean.
 
@@ -263,7 +263,7 @@ An iterator is a cursor: once exhausted it stays exhausted, because it *is* the 
 3. **Treating an iterator as restartable.** A cursor stays exhausted. Re-iterate the iterable, or call the generator function again.
 4. **Expecting the generator's `return` value in a loop.** `for...of` discards the `done: true` result's value. Read it with a manual `next()`.
 5. **Forgetting early exit still unwinds.** `break` in `for...of` calls `return()`; `finally` blocks in the generator run. Cleanup placed there is reliable — and surprising if unexpected.
-6. **Assuming spread counts storage.** Spread rides the iterator: code points for strings, `undefined` for holes in sparse arrays. Length and spread answer different questions (lessons 05 and 08).
+6. **Assuming spread counts storage.** Spread rides the iterator: code points for strings, `undefined` for holes in sparse arrays. Length and spread answer different questions ([[languages/13-javascript/05-strings|lesson 05]] and [[languages/13-javascript/08-arrays-and-their-caveats|lesson 08]]).
 
 ## Check your understanding
 <!-- bite: 38fab163-4b2e-490a-98cb-0f1d1caaa643 -->
@@ -412,5 +412,5 @@ Symbols buy unguessable, collision-free keys at the price of invisibility to str
 ## About this lesson
 <!-- bite: af8345f9-94b7-49c5-ad1d-e1a26b7bba82 -->
 
-- **Level:** Intermediate. Lesson 13 of [[languages/13-javascript/index|JavaScript]]: symbols and the registry, the iterator protocol driven by hand, and generator suspension, delegation and unwinding.
+- **Level:** Intermediate. Part of [[languages/13-javascript/index|JavaScript]]: symbols and the registry, the iterator protocol driven by hand, and generator suspension, delegation and unwinding.
 - Every output here was run on the authoring machine's recorded Node before printing. Run `node --version` where you work, record it, and run the same files against that record.

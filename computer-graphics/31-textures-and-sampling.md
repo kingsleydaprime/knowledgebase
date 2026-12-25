@@ -9,7 +9,7 @@ id: 2398a968-48d1-42eb-89ab-0bceec43eab7
 ## Before you start
 <!-- bite: 719debad-2396-4ed6-a15d-f62eebdbc031 -->
 
-Lesson 26 stored UV coordinates per vertex when it introduced the mesh ([[computer-graphics/26-geometry-and-meshes|lesson 26]]); lesson 29 interpolated them across triangles like every other attribute ([[computer-graphics/29-rasterisation|lesson 29]]); lesson 30's shading consumes the sampled colour, decoded from sRGB to linear ([[computer-graphics/30-shading-and-lighting|lesson 30]]). Lesson 25's warning — a pixel is an area, not a point — is the whole of the sampling problem in this lesson.
+[[computer-graphics/26-geometry-and-meshes|Lesson 26]] stored UV coordinates per vertex when it introduced the mesh ([[computer-graphics/26-geometry-and-meshes|lesson 26]]); [[computer-graphics/29-rasterisation|lesson 29]] interpolated them across triangles like every other attribute ([[computer-graphics/29-rasterisation|lesson 29]]); [[computer-graphics/30-shading-and-lighting|lesson 30]]'s shading consumes the sampled colour, decoded from sRGB to linear ([[computer-graphics/30-shading-and-lighting|lesson 30]]). [[computer-graphics/25-how-rendering-works|Lesson 25]]'s warning — a pixel is an area, not a point — is the whole of the sampling problem in this lesson.
 
 **After this lesson you will be able to:**
 1. Bilinearly interpolate four texels at a sample point, by hand.
@@ -114,7 +114,7 @@ Repeat and mirror trade places between the two rows — same texture, samples la
 ## Worked example 2: bilinear interpolation of four texels
 <!-- bite: 77091c1c-8d1f-4b4f-bfa3-3927991b0581 -->
 
-**Formula.** With texel centres at integer coordinates, blend along the bottom row by the fractional $x$, along the top row likewise, then blend the two by the fractional $y$ — the same three line formulas as lesson 27's value noise, on stored values instead of random ones.
+**Formula.** With texel centres at integer coordinates, blend along the bottom row by the fractional $x$, along the top row likewise, then blend the two by the fractional $y$ — the same three line formulas as [[computer-graphics/27-procedural-modelling|lesson 27]]'s value noise, on stored values instead of random ones.
 
 **Knowns:** four texel centres: $(0,0) = 200$, $(1,0) = 100$, $(0,1) = 50$, $(1,1) = 0$ (greyscale values). Sample point $(0.25, 0.5)$.
 
@@ -340,7 +340,7 @@ Four octaves of one noise function, each with double the frequency and half the 
 <!-- bite: bb2f04c7-e5cc-4c0c-b67a-3951b716b59d -->
 
 1. **Point-sampling a minified texture.** One texel per pixel when a pixel covers $32 \times 32$ texels aliases into shimmer and moiré (worked example 3). The fix is pre-filtering (mipmaps), not a sharper single sample.
-2. **Averaging mipmaps in sRGB space.** Downsampling stored sRGB bytes directly averages the wrong numbers and the mips come out too dark — generate mips in linear, as lesson 30's colour-space rule demands.
+2. **Averaging mipmaps in sRGB space.** Downsampling stored sRGB bytes directly averages the wrong numbers and the mips come out too dark — generate mips in linear, as [[computer-graphics/30-shading-and-lighting|lesson 30]]'s colour-space rule demands.
 3. **Truncating negative UVs toward zero.** Repeat wrapping needs the floor: $-0.25$ wraps to $0.75$, not $-0.25$ (worked example 1). The tear shows along the axes wherever UVs go negative.
 
 ## Common pitfalls: formats and maps
@@ -355,7 +355,7 @@ Four octaves of one noise function, each with double the frequency and half the 
 
 - **Mipmaps assume square footprints.** Trilinear blur follows the worst axis (worked example 3); anisotropic filtering buys the sharp axis back with several samples, at a cost that scales with the anisotropy ratio.
 - **Pre-filtering throws detail away on purpose.** A mip level is an average: the checker of the pyramid picture is honestly grey by level 2 when distant, and honestly gone when near again — popping at level switches is the visible price, softened by trilinear blending.
-- **Compression is lossy below the block.** BC artifacts in smooth gradients and normal maps (wrong format, lesson 30) are baked into the stored texture; no filtering at sample time can recover what the encoder discarded.
+- **Compression is lossy below the block.** BC artifacts in smooth gradients and normal maps (wrong format, [[computer-graphics/30-shading-and-lighting|lesson 30]]) are baked into the stored texture; no filtering at sample time can recover what the encoder discarded.
 
 ## Practice — independent tasks
 <!-- bite: 6235a7c6-f133-4338-9df9-465263f659f5 -->

@@ -398,5 +398,5 @@ But no route calls it, and no request carries a user yet. `POST /orders` still h
 ## About this lesson
 <!-- bite: 21ba4240-5f94-4cf1-836e-bdddc55a1064 -->
 
-**Level:** Intermediate → Advanced. Lesson 26, part 2 of 3 on authentication, in [[backend/frameworks/express/index|Express]]. Covers signing and verifying JWTs with jose (pinned algorithm, issuer and audience), random refresh tokens stored as hashes, rotation with reuse detection, and login with a dummy hash. Split from the single "Authentication" lesson on 2026-12-09.
+**Level:** Intermediate → Advanced. Part 2 of 3 on authentication, in [[backend/frameworks/express/index|Express]]. Covers signing and verifying JWTs with jose (pinned algorithm, issuer and audience), random refresh tokens stored as hashes, rotation with reuse detection, and login with a dummy hash. Split from the single "Authentication" lesson on 2026-12-09.
 

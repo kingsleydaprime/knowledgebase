@@ -49,7 +49,7 @@ You have four chunks of arithmetic and, separately, four network waits. Which co
 **Strong answer covers:**
 
 - CPU-bound arithmetic in pure Python: processes — separate interpreters, real parallelism. On this machine (Python 3.14.10, 8 cores) one measured snapshot ran the same four chunks in $1.022$s serially, $1.880$s with four threads, and $0.497$s with four processes — threads matched or beat serial by *losing*, processes won.
-- Waiting-bound work (network, disk, sleep): threads or `asyncio` — the GIL is released while waiting, so overlap is nearly free; lesson 12's four $0.25$s waits overlapped to about one wait's length.
+- Waiting-bound work (network, disk, sleep): threads or `asyncio` — the GIL is released while waiting, so overlap is nearly free; [[languages/06-python/12-concurrency-and-the-gil|lesson 12]]'s four $0.25$s waits overlapped to about one wait's length.
 - `asyncio` when there are *many* concurrent waits (tens of thousands of tasks at kilobytes each) and every library on the path is async; threads when the libraries are synchronous and the count is modest.
 - Processes pay startup plus pickling both ways, so the work per task must dwarf the serialisation cost — tiny chunks ran *slower* in processes ($0.007$s serial against $0.040$s) in the same lesson's measurement.
 - The choice is made from a measurement of *your* workload split into computing versus waiting, not from the model's reputation.
@@ -232,7 +232,7 @@ One handler in your async service calls a synchronous library. The whole service
 **Strong answer covers:**
 
 - The event loop is one thread switching only at `await` points: code between awaits runs to completion, however long it takes, so one blocking call stops every other task in the process.
-- Measured in lesson 17 with timestamps: a $0.05$s tick recorded at $0.30$s behind one $0.30$s blocking call, and on time once the call moved off the loop.
+- Measured in [[languages/06-python/17-asyncio-in-depth|lesson 17]] with timestamps: a $0.05$s tick recorded at $0.30$s behind one $0.30$s blocking call, and on time once the call moved off the loop.
 - Options in order: use an async library end-to-end (`httpx`/`aiohttp`, not `requests`), or hand the blocking call to a thread with `await asyncio.to_thread(fn, arg)` so the loop stays free.
 - The trap is invisible: no error, no warning — the service is simply slow in proportion to the block, and the stall belongs to tasks that never touched the guilty line.
 - Async is all-or-nothing per call path ("function colour"): one sync call anywhere in the chain reintroduces the freeze, including a stray `time.sleep`.

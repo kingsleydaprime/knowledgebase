@@ -335,7 +335,7 @@ Same literal, two declarations. What type does the variable keep?
 - `satisfies` preserves: the identical literal with `satisfies` kept `"h"`, and that assignment compiled clean in the same probe.
 - The keys version bites harder: a `Record<string, string>` annotation widens `keyof typeof palette` to plain `string`, so `"green"` passed as a key; under `satisfies` the keys stay `"red" | "blue"` and `"green"` refused TS2322.
 - Preservation matters exactly when later code derives types from the value — `keyof typeof`, discriminants, tables of routes.
-- And width still follows mutability underneath: a plain object property widens to `string` unless `as const` fixes it, which is lesson 03's rule operating inside both verbs.
+- And width still follows mutability underneath: a plain object property widens to `string` unless `as const` fixes it, which is [[languages/14-typescript/03-basic-types-and-inference|lesson 03]]'s rule operating inside both verbs.
 
 ```ts
 const palette = { red: "#f00", blue: "#00f" } satisfies Record<string, string>;

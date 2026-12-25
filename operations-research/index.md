@@ -90,10 +90,4 @@ Notes 02–05 build strictly in order. After that, each note lists what it needs
 
 - **Size:** 14 notes, about 40,000 words, written in November 2026.
 - **Where it came from:** standard textbooks and solver documentation, not real operations research work. The examples using only Python's standard library (notes 04, 08, 13, 17, 18 and 19) were run and their output checked.
-- **Still to run:** SciPy couldn't be installed when this was written, so these scripts were checked by hand but never executed. Run each with `uv run --with scipy python <file>.py`, compare with the expected output in its note, and tick it off here:
-  - [ ] `product_mix.py`: [[operations-research/02-formulating-linear-programs|note 02]]
-  - [ ] `duality.py`: [[operations-research/05-duality-and-sensitivity|note 05]]
-  - [ ] `networks.py`: [[operations-research/06-network-models|note 06]]
-  - [ ] `branch_and_bound.py`: [[operations-research/07-integer-programming|note 07]]
-  - [ ] `kkt.py`: [[operations-research/09-nonlinear-optimisation|note 09]]
-  - [ ] `game.py`: [[operations-research/14-decision-analysis-and-game-theory|note 14]]
+- **SciPy scripts:** all six (notes 02, 05, 06, 07, 09 and 14) were run on 25 December 2026 with SciPy 1.18.1, and every answer matched its note.

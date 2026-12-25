@@ -56,7 +56,7 @@ Take a shaft that goes into a bearing. The 3D model says it's 20 mm across. The 
 ## DFMA: design for manufacturing and assembly
 <!-- bite: 53a6dcfa-6afa-4085-9c74-b8201cc87d9a -->
 
-DFMA is designing a product so it is easy and cheap to make and to put together. Remember from lesson 17: manufacturing must be considered at the initial level, not after the design is finished.
+DFMA is designing a product so it is easy and cheap to make and to put together. Remember from [[engineering-design-and-prototyping/17-considerations-of-good-design-1|lesson 17]]: manufacturing must be considered at the initial level, not after the design is finished.
 
 Sources word the principles differently, so you may meet other versions of the four. A common set:
 
@@ -179,6 +179,6 @@ You can explain why drawings still matter, list what they convey beyond a 3D mod
 
 **Level:** Intermediate. **Covers:** detailed design, why engineering drawings still matter, what a drawing conveys beyond a 3D model, and the four key principles of DFMA.
 
-**Where it sits:** lesson 23 of 42, in part 6 (detailed design).
+**Where it sits:** in part 6 (detailed design).
 
 **Source:** written for the SSG 532 exam from general engineering knowledge. It is not in the lecture notes, so check it (especially which four DFMA principles your lecturer used) against any slides the lecturer gave.

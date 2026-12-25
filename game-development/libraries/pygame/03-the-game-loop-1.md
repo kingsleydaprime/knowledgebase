@@ -58,7 +58,7 @@ The steps are different sizes, but the total per second is the same. Contrast th
 ## Step 1: Ada runs
 <!-- bite: 446430ac-e03a-44f5-8725-1596429cc9d6 -->
 
-Replace `main.py` with the loop from lesson 02 plus a clock and one moving number:
+Replace `main.py` with the loop from [[game-development/libraries/pygame/02-your-first-window|lesson 02]] plus a clock and one moving number:
 
 ```python
 import pygame
@@ -105,7 +105,7 @@ Three things to notice:
 
 1. `x` is a float and stays a float. She moves $220/60 \approx 3.67$ px per frame, and rounding to whole pixels every step would throw the fractions away. Round only when drawing: `round(x)`.
 2. Ada's $y$ is now 260, not 200. Her box is 28 high, so her bottom is at $260 + 28 = 288$ — exactly the top of the rooftop strip. She stands on the roof now.
-3. The wrap (`x = -20`, one box-width off the left edge) is training wheels so the movement stays visible. The level replaces it in lesson 07.
+3. The wrap (`x = -20`, one box-width off the left edge) is training wheels so the movement stays visible. The level replaces it in [[game-development/libraries/pygame/07-the-level-as-a-grid|lesson 07]].
 
 **Done when** Ada's box crosses the 640 px window in about 3 seconds ($640 / 220 \approx 2.9$ s) and wraps back to the left, standing on the rooftop strip the whole way.
 
@@ -132,7 +132,7 @@ One variable moves now. The problem with this loop is hiding in Step 2: when the
 1. **Forgetting `/ 1000.0`.** `tick` returns milliseconds. Without the division `dt` is a thousand times too big and Ada teleports off the screen on frame one.
 2. **Moving per frame.** `x += 3` looks fine on your monitor and is a different game on everyone else's. Speeds are per second, multiplied by `dt`, always.
 3. **Rounding the position every step.** `x = round(x + SPEED * dt)` discards up to half a pixel per frame and she stutters. Keep the float, round only the drawing.
-4. **No frame cap at all.** `clock.tick()` with no argument measures but does not wait, so the loop spins and redraws as fast as the computer can, burning the fan. This subject caps at 60 until lesson 04 makes the cap unnecessary for correctness (it still uses one for sanity).
+4. **No frame cap at all.** `clock.tick()` with no argument measures but does not wait, so the loop spins and redraws as fast as the computer can, burning the fan. This subject caps at 60 until [[game-development/libraries/pygame/04-the-game-loop-2|lesson 04]] makes the cap unnecessary for correctness (it still uses one for sanity).
 
 ## Check your understanding
 <!-- bite: 5834ff0f-f203-48d0-bc32-01b783de742d -->
@@ -179,5 +179,5 @@ You're done when Ada crosses the window in about 3 seconds at a 60 cap and at a 
 ## About this lesson
 <!-- bite: f3a9fe0a-e9f5-442c-a98d-406b1225a0f6 -->
 
-- **Level:** beginner. Lesson 03 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/03-the-game-loop-1|Canvas and Three.js 02]] with the same numbers.
+- **Level:** beginner. Part of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/03-the-game-loop-1|Canvas and Three.js 02]] with the same numbers.
 - **Written:** 2026-12-12.

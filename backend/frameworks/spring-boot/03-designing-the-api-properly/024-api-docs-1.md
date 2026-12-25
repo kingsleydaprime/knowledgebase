@@ -361,4 +361,4 @@ But a document nobody counted is a document that can quietly lose a route, and a
 <!-- bite: b421feaa-41c2-4f7a-b715-0e2e943bdebf -->
 
 - **Run:** 2026-12-24, on Spring Boot 4.2.1, Java 21.0.13 and PostgreSQL 18.6, with springdoc 3.3.1, which is built on Spring Boot 4.2.0. The document held 30 operations, the `Money` limits and the descriptions as shown, and Swagger UI opened at `/swagger-ui.html`. Not run: the practice tasks.
-- **Level:** Intermediate. Lesson 24, part 1 of 2 on API docs, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers what OpenAPI and JSON Schema are, springdoc-openapi or a document written by hand, `@Schema` descriptions on the view and input records, `@Operation` and `@Tag`, and the document springdoc serves at `/v3/api-docs`.
+- **Level:** Intermediate. Part 1 of 2 on API docs, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers what OpenAPI and JSON Schema are, springdoc-openapi or a document written by hand, `@Schema` descriptions on the view and input records, `@Operation` and `@Tag`, and the document springdoc serves at `/v3/api-docs`.

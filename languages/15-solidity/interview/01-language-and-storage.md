@@ -154,7 +154,7 @@ function touch(address who, bytes calldata note) external {
 
 **Follow-up:** Inside a loop over stored amounts, which location does the running sum belong in, and why?
 
-**Detail worth adding:** A local (memory-speed) accumulator, written back to storage once at the end. Lesson 03 counts the accesses: caching the length and the sum saves hundreds of storage reads and writes per pass at $n = 100$ — modelled counts, asserted in the script, labelled as counts rather than measured gas.
+**Detail worth adding:** A local (memory-speed) accumulator, written back to storage once at the end. [[languages/15-solidity/03-storage-memory-calldata|Lesson 03]] counts the accesses: caching the length and the sum saves hundreds of storage reads and writes per pass at $n = 100$ — modelled counts, asserted in the script, labelled as counts rather than measured gas.
 
 **Revise:** [[languages/15-solidity/03-storage-memory-calldata|Storage, Memory and Calldata]].
 

@@ -44,7 +44,7 @@ Where the picture stops working: a real filmer bumps into stalls. Our camera, fo
 ## 1. Forward and right from a yaw
 <!-- bite: 099da863-49e9-41d7-9522-9cd1df9df463 -->
 
-The camera's yaw $\psi$ is how far it has turned about y. At yaw 0 it looks along −z. Turning by $\psi$ (the rule from lesson 20) gives:
+The camera's yaw $\psi$ is how far it has turned about y. At yaw 0 it looks along −z. Turning by $\psi$ (the rule from [[game-development/20-space-and-transforms|lesson 20]]) gives:
 
 $$\text{forward} = (-\sin\psi,\; 0,\; -\cos\psi), \qquad \text{right} = (\cos\psi,\; 0,\; -\sin\psi)$$
 
@@ -217,6 +217,6 @@ You can place and smooth a follow camera, turn keys into camera-relative movemen
 ## About this lesson
 <!-- bite: a76a07f3-8977-409c-90ad-8a4cb6395781 -->
 
-- **Level:** intermediate. Core lesson 22 of [[game-development/index|Game Development]].
+- **Level:** intermediate. A core lesson of [[game-development/index|Game Development]].
 - **Checked:** the camera positions, the 0.1535 and 0.080 shares, the move vectors and the three push-outs are asserted by `scripts/diagrams/gamedev3d.py`, which also checks that 144 small steps and 60 big ones close the same gap.
 - **Written:** 2026-12-09.

@@ -24,7 +24,7 @@ After this lesson you will be able to:
 
 You've found a company and worked out what it needs. Who, by name, should read your message?
 
-Lesson 02's principle 4 was about getting seen by the person who decides. This lesson puts a name on that person, so your outreach in part 6 has somewhere to go.
+[[job-search/02-the-six-principles-1|Lesson 02]]'s principle 4 was about getting seen by the person who decides. This lesson puts a name on that person, so your outreach in part 6 has somewhere to go.
 
 ## Think of it like this
 <!-- bite: b5ac2056-e266-4fb6-bde7-a2666576b1e7 -->
@@ -62,7 +62,7 @@ Anyone else, however friendly, has to pass your message on. Most messages don't 
 
 ![Who to contact: at a company with about 50 staff or fewer, the founder or CEO; at a larger company, the hiring manager, the person you would report to](images/js-who-to-contact.svg)
 
-1. **Small: about 50 staff or fewer.** Write to the **founder or CEO**. They usually sign off every hire, often wrote the job description, and sometimes thought up the role. Titles to search: founder, co-founder, CEO, the same ones you used in Sales Navigator (lesson 15).
+1. **Small: about 50 staff or fewer.** Write to the **founder or CEO**. They usually sign off every hire, often wrote the job description, and sometimes thought up the role. Titles to search: founder, co-founder, CEO, the same ones you used in Sales Navigator ([[job-search/15-created-opportunities-2|lesson 15]]).
 2. **Medium or large.** Write to the **hiring manager**: the person who would be your boss. The CEO usually has little to do with hiring for your role, unless the role is senior.
 
 One exception at a small company: if a particular person is named as running the hiring, write to them.
@@ -237,7 +237,7 @@ You can say who's worth writing to, choose founder or hiring manager by company 
 ## About this lesson
 <!-- bite: 92785c4d-25dd-4304-a6d3-ab2f6ba0affc -->
 
-- **Level:** beginner. Lesson 18 of [[job-search/index|Job Search]], part 5 (contacts).
+- **Level:** beginner. Part of [[job-search/index|Job Search]], part 5 (contacts).
 - **Source:** A Timmy's job search video, Module 5, the first half: why you need the right person, the decider or the influencer, small companies (his "about 50 or fewer, maybe 40") and the founder, larger companies and the hiring manager, his titles by department, and his five live walkthroughs on LinkedIn Jobs. Company and people names are left out. The product titles in the list come from his first walkthrough. The market picture and the quiz examples are ours.
 - **Pictures:** made by `scripts/diagrams/jobsearch.py`.
 - **Written:** 2026-12-15, in our own words from the video.

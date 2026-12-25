@@ -6,12 +6,12 @@ id: 5b18ed7a-4358-4b5d-962a-fa833cddc071
 
 **A sensor system is designed stage by stage — measurand, sensor, conditioning, converter, reading — with a budget at every stage: range, sensitivity, resolution from the converter's bits, sampling from the signal's frequency, and error from every stage combined.**
 
-Lessons 9 to 11 measured one thing each, on paper. This lesson joins them up. Still no hardware is in your hand: this is the complete paper design of a measurement — the specification, the stage budgets and the checks — that you would finish before buying or wiring anything, and that an examiner can mark without a laboratory.
+[[mechatronics/09-measuring-temperature|Lesson 9]] to [[mechatronics/11-measuring-pressure-and-flow|lesson 11]] measured one thing each, on paper. This lesson joins them up. Still no hardware is in your hand: this is the complete paper design of a measurement — the specification, the stage budgets and the checks — that you would finish before buying or wiring anything, and that an examiner can mark without a laboratory.
 
 ## Before you start
 <!-- bite: 8a2d53c6-1dc7-4381-b2d4-023fe1acda99 -->
 
-You should know the instrumentation chain ([[mechatronics/05-sensors-and-transducers|Sensors and Transducers]]), the performance numbers ([[mechatronics/06-sensor-performance-characteristics|Sensor Performance Characteristics]]), datasheet checking by ratios ([[mechatronics/07-choosing-and-classifying-sensors|Choosing and Classifying Sensors]]), error propagation ([[mechatronics/08-measurement-uncertainty|Measurement Uncertainty and Error Propagation]]), and one measurand each from lessons 9–11. You need powers of two and square roots.
+You should know the instrumentation chain ([[mechatronics/05-sensors-and-transducers|Sensors and Transducers]]), the performance numbers ([[mechatronics/06-sensor-performance-characteristics|Sensor Performance Characteristics]]), datasheet checking by ratios ([[mechatronics/07-choosing-and-classifying-sensors|Choosing and Classifying Sensors]]), error propagation ([[mechatronics/08-measurement-uncertainty|Measurement Uncertainty and Error Propagation]]), and one measurand each from [[mechatronics/09-measuring-temperature|lesson 9]]–[[mechatronics/11-measuring-pressure-and-flow|lesson 11]]. You need powers of two and square roots.
 
 After this lesson you will be able to:
 
@@ -21,12 +21,12 @@ After this lesson you will be able to:
 4. multiply stage sensitivities into one chain sensitivity and check the output fits the converter;
 5. combine stage errors into one budget and name the weak stage.
 
-**Honesty box:** this is a paper design. The budgets below use teaching numbers exactly as lessons 9–11 did; a real design substitutes the chosen parts' datasheet numbers into the same five checks, then buys the parts.
+**Honesty box:** this is a paper design. The budgets below use teaching numbers exactly as [[mechatronics/09-measuring-temperature|lesson 9]]–[[mechatronics/11-measuring-pressure-and-flow|lesson 11]] did; a real design substitutes the chosen parts' datasheet numbers into the same five checks, then buys the parts.
 
 ## What a sensor system is
 <!-- bite: d4384e13-e42e-4f74-ab4f-f0187297a66e -->
 
-A sensor alone measures nothing a computer can use. The *system* is the whole chain from lesson 5, designed as one object.
+A sensor alone measures nothing a computer can use. The *system* is the whole chain from [[mechatronics/05-sensors-and-transducers|lesson 5]], designed as one object.
 
 Each stage has one job and one budget. The measurand stage fixes *what and how much* (range). The sensor fixes sensitivity and its own accuracy. Conditioning scales and cleans. The converter's bits fix the smallest step the reading can show. Sampling fixes whether fast changes survive into numbers at all. Design is checking every budget, in order, because a weak stage spoils strong stages before and after it — the lesson this whole section has been walking towards.
 
@@ -56,20 +56,20 @@ Three more budget words the examples use:
 
 4. **Sampling rate**: this is how often, per second, the converter takes a reading, in hertz. A signal changing at $f$ hertz needs sampling above $2f$ (the Nyquist rule) or its shape is lost.
 5. **Chain sensitivity**: this is the overall volts-per-unit of the whole chain — sensor sensitivity multiplied by every stage's gain. It is checkable at the converter's door: does the biggest signal fit the input span?
-6. **Error budget**: this is the list of each stage's uncertainty, combined as in lesson 8. Its purpose is comparative: improve the biggest contributor first.
+6. **Error budget**: this is the list of each stage's uncertainty, combined as in [[mechatronics/08-measurement-uncertainty|lesson 8]]. Its purpose is comparative: improve the biggest contributor first.
 
 ## The five budgets, in order
 <!-- bite: a17d4717-8fb7-41fe-8b8b-37d8e356bfc4 -->
 
-Work the stages in chain order, and write each check as a number, in lesson 7's ratio style where it fits:
+Work the stages in chain order, and write each check as a number, in [[mechatronics/07-choosing-and-classifying-sensors|lesson 7]]'s ratio style where it fits:
 
 1. **Range budget** — does the sensor's span cover the measurand's span, with margin at both ends?
 2. **Sensitivity budget** — multiplied stage gains: does the largest measurand produce a voltage that fits the converter span, without saturating or wasting it?
 3. **Resolution budget** — bits to step size, in volts, then in measurand units through the chain sensitivity. Is the step finer than the accuracy the job needs?
 4. **Sampling budget** — highest signal frequency to sampling rate: above twice the highest frequency, with margin.
-5. **Error budget** — each stage's uncertainty combined (root-sum-square for independent stages, lesson 8), naming the dominant stage.
+5. **Error budget** — each stage's uncertainty combined (root-sum-square for independent stages, [[mechatronics/08-measurement-uncertainty|lesson 8]]), naming the dominant stage.
 
-Five worked examples follow, one per budget, all on one running system where the numbers connect: a temperature channel, sensor sensitivity $10\ \text{mV}/^\circ\text{C}$, because lesson 9 already built its divider — now conditioned, converted and sampled.
+Five worked examples follow, one per budget, all on one running system where the numbers connect: a temperature channel, sensor sensitivity $10\ \text{mV}/^\circ\text{C}$, because [[mechatronics/09-measuring-temperature|lesson 9]] already built its divider — now conditioned, converted and sampled.
 
 ## Worked example 1: the range budget (a fail case)
 <!-- bite: 874f82ef-f76b-4a11-8055-87c71a3e7b0e -->
@@ -78,7 +78,7 @@ Five worked examples follow, one per budget, all on one running system where the
 
 **Knowns:** the job needs $-10$ to $110\ ^\circ\text{C}$; the candidate sensor covers $0$ to $100\ ^\circ\text{C}$. **Want:** pass or fail $= ?$
 
-**Put in the values:** needed span $= 110 - (-10) = 120\ ^\circ\text{C}$; sensor span $= 100 - 0 = 100\ ^\circ\text{C}$. The candidate fails at *both* ends — $10\ ^\circ\text{C}$ short at the bottom and $10\ ^\circ\text{C}$ short at the top — however good its sensitivity is. This is lesson 7's coverage ratio wearing a span: check the ends, because a span that fits in total can still miss at one end.
+**Put in the values:** needed span $= 110 - (-10) = 120\ ^\circ\text{C}$; sensor span $= 100 - 0 = 100\ ^\circ\text{C}$. The candidate fails at *both* ends — $10\ ^\circ\text{C}$ short at the bottom and $10\ ^\circ\text{C}$ short at the top — however good its sensitivity is. This is [[mechatronics/07-choosing-and-classifying-sensors|lesson 7]]'s coverage ratio wearing a span: check the ends, because a span that fits in total can still miss at one end.
 
 ## Seeing worked example 1
 <!-- bite: 825e9467-5ec4-4be0-9ef2-c944d083ee27 -->
@@ -130,7 +130,7 @@ Five worked examples follow, one per budget, all on one running system where the
 ## Worked example 5: the error budget
 <!-- bite: 9b19b8be-a47f-42a1-97fd-8d8201ed5bd2 -->
 
-**Formula.** Independent stage errors combine root-sum-square (lesson 8): $\delta_{\text{total}} = \sqrt{\delta_1^2 + \delta_2^2 + \cdots}$, all in the same units — here, degrees.
+**Formula.** Independent stage errors combine root-sum-square ([[mechatronics/08-measurement-uncertainty|lesson 8]]): $\delta_{\text{total}} = \sqrt{\delta_1^2 + \delta_2^2 + \cdots}$, all in the same units — here, degrees.
 
 **Knowns:** sensor $\pm 1.0\ ^\circ\text{C}$, conditioning $\pm 0.2\ ^\circ\text{C}$, converter step $\pm 0.25\ ^\circ\text{C}$. **Want:** total and dominant stage $= ?$
 
@@ -179,13 +179,13 @@ You should see `4.89`, `0.489`, `2.5`, the Nyquist line, and `1.05` — worked e
 3. **Sampling at the signal frequency because it "worked in the demo".** Below twice the highest frequency the reading aliases into a false slow wave. Nyquist is a floor, not a target to sit on.
 4. **Gain chosen by habit.** Worked example 4's check takes one line; skipping it saturates the converter full-scale at exactly the values you most wanted to see.
 5. **Spending on the smallest error.** In worked example 5 the converter step barely matters. Budgets exist to aim money at the dominant term.
-6. **Mixing units inside the error budget.** Root-sum-square needs one unit throughout — convert every stage to degrees (or volts) before combining, as lesson 8 insisted.
+6. **Mixing units inside the error budget.** Root-sum-square needs one unit throughout — convert every stage to degrees (or volts) before combining, as [[mechatronics/08-measurement-uncertainty|lesson 8]] insisted.
 
 ## Limits: a paper design is a design, not a measurement
 <!-- bite: a63853ba-6983-44be-b7e3-9803d117fde7 -->
 
 - **Teaching numbers, real method.** Every budget here uses the lesson's teaching values. A real design runs the identical five checks on the chosen parts' actual datasheets — that substitution is the whole difference, and it is why the method is worth learning exactly.
-- **Budgets assume independence.** Lesson 8's caution applies: correlated stage errors (one warm enclosure drifting sensor and amplifier together) sit between root-sum-square and the plain sum.
+- **Budgets assume independence.** [[mechatronics/08-measurement-uncertainty|Lesson 8]]'s caution applies: correlated stage errors (one warm enclosure drifting sensor and amplifier together) sit between root-sum-square and the plain sum.
 - **Nyquist is necessary, not sufficient.** Sampling above $2f$ preserves information; reconstructing a pretty curve wants several samples per cycle, as worked example 3's five-per-cycle choice shows. Fast spikes above the assumed $f_{\max}$ still alias.
 - **Nothing here was wired.** Offsets, grounding, cable capacitance and connector sins live downstream of paper. The design lesson's claim is narrower and honest: with these five budgets passed on paper, the wired system starts from a position where the failures left are the interesting ones.
 
@@ -322,7 +322,7 @@ You are done when you can take a measurand specification and run it through all 
 
 Recap: span $=$ largest $-$ smallest, checked at both ends; step $=$ span$/(2^{\text{bits}} - 1)$; sample above $2f_{\max}$ with margin; chain sensitivities multiply and must fit the input span; independent errors root-sum-square, and the biggest term owns the budget.
 
-**Next:** [[mechatronics/13-mechanical-system-elements|Mechanical System Elements]] opens section C, modelling the machines themselves: the mass, spring and damper that lessons 9–12's sensors will now go and measure. Its starting point is lesson 2's modelling element and Newton's second law — nothing in the sensor lessons blocks it, and nothing in it needs them first.
+**Next:** [[mechatronics/13-mechanical-system-elements|Mechanical System Elements]] opens section C, modelling the machines themselves: the mass, spring and damper that [[mechatronics/09-measuring-temperature|lesson 9]]–[[mechatronics/12-designing-a-sensor-system|lesson 12]]'s sensors will now go and measure. Its starting point is [[mechatronics/02-the-five-elements-of-mechatronics|lesson 2]]'s modelling element and Newton's second law — nothing in the sensor lessons blocks it, and nothing in it needs them first.
 
 ## Related
 <!-- bite: 5faff1a6-50be-4bc1-9f94-5e136f8ad63d -->

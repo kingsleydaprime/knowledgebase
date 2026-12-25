@@ -186,7 +186,7 @@ static void write_save_file(void) {
 }
 ```
 
-Call `load_save_file()` before the sounds are built, and let the saved volumes take over from lesson 15's literals, then `apply_volume()` as before:
+Call `load_save_file()` before the sounds are built, and let the saved volumes take over from [[game-development/libraries/raylib/15-sound-and-volume|lesson 15]]'s literals, then `apply_volume()` as before:
 
 ```c
     load_save_file();
@@ -211,7 +211,7 @@ Write it back at the flag — the only place it is written — and count puff-pu
                 save.puff_puff++;
 ```
 
-And on the title message from lesson 16, add the best:
+And on the title message from [[game-development/libraries/raylib/16-screens-menus-and-the-hud|lesson 16]], add the best:
 
 ```c
         char won[64], title[96];
@@ -398,5 +398,5 @@ You're done when best times survive restarts, a hand-made version 1 file upgrade
 <!-- bite: 42f5296f-aaf7-47b9-87ed-6b7c8dba9ba0 -->
 
 - **Not run yet:** the game hasn't been run by you, so the saved best time is what the code should keep, not what you saw survive a restart. Listed in `labs/README.md`, "Labs not run yet".
-- **Level:** beginner. Lesson 17 of [[game-development/libraries/raylib/index|raylib]], following [[game-development/libraries/canvas-threejs/17-saving-progress/index|Canvas and Three.js 16]] with the same save shape and numbers. Read [[game-development/17-saving-progress|the core lesson]] alongside it.
+- **Level:** beginner. Part of [[game-development/libraries/raylib/index|raylib]], following [[game-development/libraries/canvas-threejs/17-saving-progress/index|Canvas and Three.js 16]] with the same save shape and numbers. Read [[game-development/17-saving-progress|the core lesson]] alongside it.
 - **Written:** 2026-12-12.

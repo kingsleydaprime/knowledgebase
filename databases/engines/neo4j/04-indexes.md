@@ -18,7 +18,7 @@ You need:
 
 1. create a property index with `CREATE INDEX … FOR (n:Label) ON (n.prop)` and read `SHOW INDEXES` shapes;
 2. use a composite index under the prefix rule: leading columns usable, later columns only with their leaders;
-3. declare a unique constraint and state its second job: making lesson 05's `MERGE` races refuse;
+3. declare a unique constraint and state its second job: making [[databases/engines/neo4j/05-transactions-and-concurrency|lesson 05]]'s `MERGE` races refuse;
 4. query a full-text index with `db.index.fulltext.queryNodes` and read its scored rows.
 
 **How to study it:** predict touched-entry counts before reading them. Every index statement, constraint refusal and full-text score here is written-not-run; the entry counts are modelled in Python over the seeded labels.
@@ -28,21 +28,21 @@ You need:
 ## What indexes in Neo4j are
 <!-- bite: 0782a6ba-71a4-41c3-bf95-0f262374fbe0 -->
 
-Walking from Ada is instant, but finding Jollof rice by name means checking every dish — what does Neo4j keep so property lookups start directly, and what rule does a composite index impose? Traversal (lesson 03) is already fast once you hold a node; indexes serve the other half of querying, arriving at the first node. `CREATE INDEX dish_name FOR (d:Dish) ON (d.name)` declares that every dish name is findable directly, and the server then maintains that map on every write to dishes, the same bargain every engine subject strikes: faster reads, paid for at write time and in storage.
+Walking from Ada is instant, but finding Jollof rice by name means checking every dish — what does Neo4j keep so property lookups start directly, and what rule does a composite index impose? Traversal ([[databases/engines/neo4j/03-querying|lesson 03]]) is already fast once you hold a node; indexes serve the other half of querying, arriving at the first node. `CREATE INDEX dish_name FOR (d:Dish) ON (d.name)` declares that every dish name is findable directly, and the server then maintains that map on every write to dishes, the same bargain every engine subject strikes: faster reads, paid for at write time and in storage.
 
-Three further shapes complete the lesson. A **composite index** orders several properties together — `(city, name)` on customers — and serves lookups on a *prefix* of that order, the host subject's rule in Neo4j dress. A **unique constraint** is an index with a refusal attached: no two customers may share a phone, which lesson 05 needs before `MERGE` can be trusted under concurrency. A **full-text index** tokenises text properties so name searches match by word and return scores, the `queryNodes` shape lesson 04's last section writes.
+Three further shapes complete the lesson. A **composite index** orders several properties together — `(city, name)` on customers — and serves lookups on a *prefix* of that order, the host subject's rule in Neo4j dress. A **unique constraint** is an index with a refusal attached: no two customers may share a phone, which [[databases/engines/neo4j/05-transactions-and-concurrency|lesson 05]] needs before `MERGE` can be trusted under concurrency. A **full-text index** tokenises text properties so name searches match by word and return scores, the `queryNodes` shape lesson 04's last section writes.
 
 ## Think of it like this
 <!-- bite: 514d929b-ab8b-4959-8d25-48dafc452cef -->
 
 Think of each index as the shop's card box by the counter. For every dish, a card filed under its name points to the dish's hook: "Jollof rice" on the card, the hook behind it. Finding Jollof is one card-pull instead of trying every hook on the wall. A composite card box files by city first and name second, like a phone book by surname then first name — you can find the Lagos page without a name, but a first name alone sends you through the whole book. The unique constraint is the clerk's rule painted on the box: no two customer cards carry the same phone number, whatever either customer claims.
 
-**Where the picture stops working.** Card boxes do not maintain themselves, and the painter's rule is only as strong as the moment the card is filed. Neo4j maintains every declared index on every write, at write-time cost the model counts in entries touched; and a unique constraint refuses at commit, so two simultaneous filings can both look clean until one lands — which is precisely lesson 05's race, arriving on schedule.
+**Where the picture stops working.** Card boxes do not maintain themselves, and the painter's rule is only as strong as the moment the card is filed. Neo4j maintains every declared index on every write, at write-time cost the model counts in entries touched; and a unique constraint refuses at commit, so two simultaneous filings can both look clean until one lands — which is precisely [[databases/engines/neo4j/05-transactions-and-concurrency|lesson 05]]'s race, arriving on schedule.
 
 ## Where we stopped
 <!-- bite: 29b4df65-dc48-4fd0-8db3-fbed5547f64e -->
 
-Lesson 03 ended with walks that all started from a node already in hand (Ada by name was matched, not looked up). This lesson builds the arrival structures: one property index, one composite, one unique constraint and one full-text index over the same seeded graph, 26 nodes and 23 relationships.
+[[databases/engines/neo4j/03-querying|Lesson 03]] ended with walks that all started from a node already in hand (Ada by name was matched, not looked up). This lesson builds the arrival structures: one property index, one composite, one unique constraint and one full-text index over the same seeded graph, 26 nodes and 23 relationships.
 
 ## Terms used in this lesson
 <!-- bite: fde8fea7-2f9b-457d-afd2-b0c61a7b2418 -->
@@ -64,7 +64,7 @@ CREATE INDEX customer_phone_lookup FOR (c:Customer) ON (c.phone)
 SHOW INDEXES
 ```
 
-`SHOW INDEXES` lists what exists with its kind and state (written-not-run output shape). With the name index live, a lookup for Jollof rice seeks its $1$ entry; without it, the same question label-scans all $6$ dishes. Neither is wrong — the index is a price choice: this subject's seed is tiny, so the modelled difference $6 - 1 = 5$ entries touched is a teaching number, and the habit (look up by indexed property in hot paths, scan in cold ones) is the lesson. Lesson 09's `PROFILE` reads the difference back as operator shapes.
+`SHOW INDEXES` lists what exists with its kind and state (written-not-run output shape). With the name index live, a lookup for Jollof rice seeks its $1$ entry; without it, the same question label-scans all $6$ dishes. Neither is wrong — the index is a price choice: this subject's seed is tiny, so the modelled difference $6 - 1 = 5$ entries touched is a teaching number, and the habit (look up by indexed property in hot paths, scan in cold ones) is the lesson. [[databases/engines/neo4j/09-operating-it|Lesson 09]]'s `PROFILE` reads the difference back as operator shapes.
 
 ## 2. Composite indexes and the prefix rule
 <!-- bite: 5699de51-2c76-4a05-a8fb-150f1b4cd41a -->
@@ -89,7 +89,7 @@ CREATE CONSTRAINT customer_phone_unique
 FOR (c:Customer) REQUIRE c.phone IS UNIQUE
 ```
 
-Five seeded phones are distinct, so the constraint lands clean on the model. Its second job is the reason this section stands before transactions: lesson 05's `MERGE` find-then-create races are harmless exactly when a unique constraint on the find key makes the loser's create refuse at commit. Write-time cost is real — every customer write now maintains the phone index and checks it — and that is the bargain stated plainly: uniqueness you can act on, paid per write.
+Five seeded phones are distinct, so the constraint lands clean on the model. Its second job is the reason this section stands before transactions: [[databases/engines/neo4j/05-transactions-and-concurrency|lesson 05]]'s `MERGE` find-then-create races are harmless exactly when a unique constraint on the find key makes the loser's create refuse at commit. Write-time cost is real — every customer write now maintains the phone index and checks it — and that is the bargain stated plainly: uniqueness you can act on, paid per write.
 
 ## 4. Full-text indexes: matching by token, scored
 <!-- bite: e861c4fe-a75c-499e-a694-37ba2544c09b -->
@@ -124,7 +124,7 @@ Seek: pull the `Jollof rice` card, follow to its hook: $\mathbf{1}$ entry.
 
 $$6 - 1 = \mathbf{5}$$
 
-Five entries not touched, on a six-dish teaching graph. At menu scale the same subtraction is the whole point of lesson 04 in every engine subject, and `PROFILE` in lesson 09 shows the two operator shapes that produce these counts.
+Five entries not touched, on a six-dish teaching graph. At menu scale the same subtraction is the whole point of lesson 04 in every engine subject, and `PROFILE` in [[databases/engines/neo4j/09-operating-it|lesson 09]] shows the two operator shapes that produce these counts.
 
 ![A table compares a label scan touching six dish entries against an index seek touching one entry for Jollof rice.](images/neo-04-index-seek.svg)
 
@@ -166,7 +166,7 @@ for the name-only scan's total inspection. The asymmetry is the prefix rule made
 
 $$\text{landed} = \mathbf{0}$$
 
-Zero new nodes, the original Ada untouched. Without the constraint the same attempt lands $1$ — a second "Ada" by phone, found by every later phone `MERGE` as an ambiguity lesson 05 must then clean up. The index underneath makes the check a seek; the constraint on top makes it a law.
+Zero new nodes, the original Ada untouched. Without the constraint the same attempt lands $1$ — a second "Ada" by phone, found by every later phone `MERGE` as an ambiguity [[databases/engines/neo4j/05-transactions-and-concurrency|lesson 05]] must then clean up. The index underneath makes the check a seek; the constraint on top makes it a law.
 
 ![Boxes show a second customer node with Ada phone refused by the unique constraint so zero new nodes land.](images/neo-04-unique-phone.svg)
 
@@ -195,10 +195,10 @@ $$\text{matches} = \mathbf{2}$$
 
 1. **Indexing without a query to serve.** Every index charges every write. The modelled $5$-entry saving is earned only by lookups that actually ask; speculative indexes are rent with no tenant.
 2. **Designing a composite right-to-left.** `(name, city)` cannot serve city-only lookups by prefix. Order columns by what queries give first, not by what looks tidy — worked example 2.
-3. **Treating a unique constraint as validation polish.** Its load-bearing job is concurrency: it is what makes lesson 05's `MERGE` losers refuse instead of duplicate. Skipping it reopens the race.
+3. **Treating a unique constraint as validation polish.** Its load-bearing job is concurrency: it is what makes [[databases/engines/neo4j/05-transactions-and-concurrency|lesson 05]]'s `MERGE` losers refuse instead of duplicate. Skipping it reopens the race.
 4. **Expecting full-text scores to be portable numbers.** Scores order matches; their scale is engine-and-configuration shaped. This subject asserts match sets ($2$ for rice), never score values.
 5. **Forgetting indexes cover one label.** `FOR (d:Dish) ON (d.name)` says nothing about orders. A property that migrates between labels needs its index thought per label.
-6. **Reading SHOW INDEXES shapes as guarantees.** The listing proves declarations exist. Whether the planner used the seek for your query is `PROFILE`'s answer (lesson 09), not the listing's.
+6. **Reading SHOW INDEXES shapes as guarantees.** The listing proves declarations exist. Whether the planner used the seek for your query is `PROFILE`'s answer ([[databases/engines/neo4j/09-operating-it|lesson 09]]), not the listing's.
 
 ## Limits: where this lesson bends
 <!-- bite: 57a71bbd-fbe1-44db-b8a3-a1563efc4f01 -->
@@ -206,7 +206,7 @@ $$\text{matches} = \mathbf{2}$$
 - **Seed-scale savings are teaching numbers.** Six dishes make $6$-against-$1$ a visible lesson, not a production measurement. The subtraction shape, not its size, is what transfers.
 - **Constraints enforce only what is declared.** Neo4j otherwise stores a dish without `priceNaira` happily. This subject declares phone uniqueness; property presence and formats remain application discipline, queued for later subjects.
 - **Full-text tokenisation is configuration-shaped.** Stemming, stop words and scoring differ by settings this subject does not tune. Match sets on the seed are modelled; live token behaviour is queued.
-- **Every arrival structure is write-maintained.** Property, composite, unique-backed and full-text indexes all charge writes. Lesson 09 monitors that bill as latency under pressure.
+- **Every arrival structure is write-maintained.** Property, composite, unique-backed and full-text indexes all charge writes. [[databases/engines/neo4j/09-operating-it|Lesson 09]] monitors that bill as latency under pressure.
 
 ## Check your understanding
 <!-- bite: 2a5bbe1b-3e71-4893-9c98-a9a3b1d52b85 -->
@@ -253,7 +253,7 @@ Try each one before you open the answer.
    </details>
 
 4. <!-- q: mcq id="8f0fdf85" -->
-   Why does lesson 04 place the unique constraint before lesson 05's transactions?
+   Why does lesson 04 place the unique constraint before [[databases/engines/neo4j/05-transactions-and-concurrency|lesson 05]]'s transactions?
 
    - [ ] Constraints expire after transactions
    - [x] MERGE races need a constraint to make the loser refuse instead of duplicate
@@ -262,7 +262,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The constraint is the race-closer: with it, concurrent `MERGE` losers refuse at commit; without it, both create — section 3, lesson 05.
+   The constraint is the race-closer: with it, concurrent `MERGE` losers refuse at commit; without it, both create — section 3, [[databases/engines/neo4j/05-transactions-and-concurrency|lesson 05]].
    </details>
 
 5. <!-- q: mcq id="53c61742" -->
@@ -332,9 +332,9 @@ You are ready for the next note when you can, without looking:
 
 - declare a property index in `FOR … ON …` words;
 - apply the prefix rule to a composite lookup and count both entries touched;
-- explain what a unique constraint buys lesson 05 beyond a fast lookup.
+- explain what a unique constraint buys [[databases/engines/neo4j/05-transactions-and-concurrency|lesson 05]] beyond a fast lookup.
 
-**Recap:** Property indexes turn value lookups into seeks ($6$ scanned against $1$ sought); composites serve prefixes (Lagos $= 2$ contiguous of $5$); unique constraints both index and refuse — the refusal lesson 05 leans on; full-text indexes answer by token with scores (rice $= 2$ dishes). Every structure charges writes, modelled here before any server bill arrives.
+**Recap:** Property indexes turn value lookups into seeks ($6$ scanned against $1$ sought); composites serve prefixes (Lagos $= 2$ contiguous of $5$); unique constraints both index and refuse — the refusal [[databases/engines/neo4j/05-transactions-and-concurrency|lesson 05]] leans on; full-text indexes answer by token with scores (rice $= 2$ dishes). Every structure charges writes, modelled here before any server bill arrives.
 
 **Previous:** [[databases/engines/neo4j/03-querying|03 — Querying]].
 
@@ -350,4 +350,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: f3989099-3169-42cc-9836-fc6579b6d71c -->
 
-**Level:** Intermediate. Lesson 04 of the Neo4j subject. Covers property indexes (`CREATE INDEX … FOR (n:Label) ON (n.prop)`), composite multi-property indexes with the prefix rule modelled on seeded city/name entries (Lagos block 2 of 5), unique constraints as index-plus-refusal (Customer phone, the concurrency reason lesson 05 needs), and the full-text index with `db.index.fulltext.queryNodes` shape (token rice, 2 modelled matches). Folded from the former NoSQL reference §6.4 (property indexes, composite index, full-text index, unique constraints, `SHOW INDEXES`), adapted to the canonical seed and credited here in plain text rather than copied. **Written-not-run:** no `neo4j:5` image was present locally and nothing was pulled, so declarations, refusals and scores are written shapes; touched-entry counts and match sets are asserted by the Python model in `scripts/diagrams/db_engines_neo4j.py` (5.x spellings including `ON EACH` are queued for the first live run).
+**Level:** Intermediate. Part of the Neo4j subject. Covers property indexes (`CREATE INDEX … FOR (n:Label) ON (n.prop)`), composite multi-property indexes with the prefix rule modelled on seeded city/name entries (Lagos block 2 of 5), unique constraints as index-plus-refusal (Customer phone, the concurrency reason [[databases/engines/neo4j/05-transactions-and-concurrency|lesson 05]] needs), and the full-text index with `db.index.fulltext.queryNodes` shape (token rice, 2 modelled matches). Folded from the former NoSQL reference §6.4 (property indexes, composite index, full-text index, unique constraints, `SHOW INDEXES`), adapted to the canonical seed and credited here in plain text rather than copied. **Written-not-run:** no `neo4j:5` image was present locally and nothing was pulled, so declarations, refusals and scores are written shapes; touched-entry counts and match sets are asserted by the Python model in `scripts/diagrams/db_engines_neo4j.py` (5.x spellings including `ON EACH` are queued for the first live run).

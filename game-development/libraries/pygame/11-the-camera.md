@@ -89,7 +89,7 @@ font = pygame.font.Font(None, 20)      # Pygame's built-in font, 20 px
 follow(cam, ada, level.cols * TILE)
 ```
 
-Then every world drawing call subtracts the camera. The tile loop from lesson 07 becomes:
+Then every world drawing call subtracts the camera. The tile loop from [[game-development/libraries/pygame/07-the-level-as-a-grid|lesson 07]] becomes:
 
 ```python
 cam_x = round(cam.x)
@@ -182,7 +182,7 @@ rooftop-runner/
 
 1. **Subtracting the camera from the HUD too.** Everything drawn through the world offset scrolls; the HUD is drawn *after*, at screen coordinates, with no subtraction. Mixing the two sends the counter sliding off screen.
 2. **Forgetting to round `cam.x`.** A fractional camera offset makes every tile shimmer by a pixel at a time while scrolling. Round the offset (and fractional positions) when drawing, never in the physics.
-3. **Following in `draw`.** Follow in `update`, with the world, so the camera moves in fixed steps too and a paused game (lesson 16) freezes the camera with everything else.
+3. **Following in `draw`.** Follow in `update`, with the world, so the camera moves in fixed steps too and a paused game ([[game-development/libraries/pygame/16-screens-menus-and-the-hud|lesson 16]]) freezes the camera with everything else.
 
 ## Check your understanding
 <!-- bite: 7aa37ea6-e0ad-4e3d-8e3e-23cbb036706b -->
@@ -224,5 +224,5 @@ You're done when the whole level scrolls into view as Ada runs, the view stops d
 ## About this lesson
 <!-- bite: 24756079-90b1-4ac1-80b9-c84b49af5e93 -->
 
-- **Level:** beginner. Lesson 11 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/11-the-camera/index|Canvas and Three.js 10]] with the same dead zone and numbers.
+- **Level:** beginner. Part of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/11-the-camera/index|Canvas and Three.js 10]] with the same dead zone and numbers.
 - **Written:** 2026-12-12.

@@ -366,4 +366,4 @@ But look at the error answers in our app. `ValidationError` gives `{ error, issu
 ## About this lesson
 <!-- bite: d3f95cf0-c9b5-4d85-b74d-5179ed38fafa -->
 
-**Level:** Intermediate. Lesson 08, part 2 of 2 on input validation, in [[backend/frameworks/express/index|Express]]. Covers a generic `validate` helper with a `ValidationError`, validating params, query and body in every menu route, and the line between validation (400) and business rules (422). Written against zod 4. Split from the single "Input Validation" lesson on 2026-12-09.
+**Level:** Intermediate. Part 2 of 2 on input validation, in [[backend/frameworks/express/index|Express]]. Covers a generic `validate` helper with a `ValidationError`, validating params, query and body in every menu route, and the line between validation (400) and business rules (422). Written against zod 4. Split from the single "Input Validation" lesson on 2026-12-09.

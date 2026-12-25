@@ -90,7 +90,7 @@ There are standard fixes:
 
 1. **Random-restart hill climbing.** Run hill climbing many times from random starting states, and keep the best result. On our landscape, starts at 7 to 12 all reach the top, so a handful of random restarts will almost certainly find it.
 2. **Sideways moves.** Allow a limited number of moves to equally good neighbours, to walk across a plateau. From state 5, a few sideways steps right would reach 6, then 7, and the climb resumes.
-3. **Accept some downhill moves.** Occasionally take a worse step, to escape a local maximum. That's simulated annealing, lesson 10.
+3. **Accept some downhill moves.** Occasionally take a worse step, to escape a local maximum. That's simulated annealing, [[artificial-intelligence/03-heuristic-search/10-simulated-annealing|lesson 10]].
 
 ## How good is hill climbing?
 <!-- bite: 5addb68b-ef5e-44f4-86bd-8f1826a54469 -->

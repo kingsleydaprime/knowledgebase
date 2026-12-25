@@ -76,7 +76,7 @@ def visible_columns(cam_x: float, view_w: int, level_cols: int) -> tuple[int, in
 ## Step 2: measure, and show it on F3
 <!-- bite: a4ddced3-1e44-4dfe-9f87-3136bb91eedb -->
 
-In `main.py`, time the frame's own work with `time.perf_counter()` — Python's high-resolution clock. (Pygame's `Clock` already measured the frame for the accumulator in lesson 03; this measures *your code's* share of it, which is the part you control.)
+In `main.py`, time the frame's own work with `time.perf_counter()` — Python's high-resolution clock. (Pygame's `Clock` already measured the frame for the accumulator in [[game-development/libraries/pygame/03-the-game-loop-1|lesson 03]]; this measures *your code's* share of it, which is the part you control.)
 
 ```python
 import time
@@ -100,7 +100,7 @@ if show_stats:
     screen.blit(line, (12, VIEW_H - 24))
 ```
 
-F3 toggles the overlay. It needs the same key-repeat guard as Enter and Escape in lesson 16, or holding F3 strobes it on and off — add it to the menu-key handling:
+F3 toggles the overlay. It needs the same key-repeat guard as Enter and Escape in [[game-development/libraries/pygame/16-screens-menus-and-the-hud|lesson 16]], or holding F3 strobes it on and off — add it to the menu-key handling:
 
 ```python
 elif event.key == pygame.K_F3:
@@ -247,5 +247,5 @@ You're done when the F3 overlay works, the culling draws correctly at both ends,
 ## About this lesson
 <!-- bite: 84e46520-bdf1-4297-b1dc-5d186a63faa7 -->
 
-- **Level:** intermediate. Lesson 18 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/18-performance/index|Canvas and Three.js 17]] with the same budget, numbers and culling.
+- **Level:** intermediate. Part of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/18-performance/index|Canvas and Three.js 17]] with the same budget, numbers and culling.
 - **Written:** 2026-12-12.

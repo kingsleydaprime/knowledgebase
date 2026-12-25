@@ -6,7 +6,7 @@ minutes: 60
 
 # Engineering Economics Checkpoint 3: Risk, Sensitivity, Break-Even and Demand
 
-A 1-hour test on lessons 01 to 29 (Parts 1 to 8), leaning on the newest lessons: risk categories, measuring risk, decision rules, sensitivity, break-even and operating leverage, product mixes, and demand. Take it when you've finished lesson 29, before Part 9.
+A 1-hour test on [[engineering-economics/01-introduction-to-engineering-economics|lesson 01]] to [[engineering-economics/29-demand-1|lesson 29]] (Parts 1 to 8), leaning on the newest lessons: risk categories, measuring risk, decision rules, sensitivity, break-even and operating leverage, product mixes, and demand. Take it when you've finished [[engineering-economics/29-demand-1|lesson 29]], before Part 9.
 
 **Instructions:** answer **all 22 questions**. The paper is out of 53 marks. Time allowed: **1 hour**; you can pause it. Have paper, a pen and a calculator ready. The short questions are marked for you; for the sketch, mark yourself against the worked answer after you submit. Every question uses fresh numbers, so you apply what you learned rather than remember the lessons' own examples.
 
@@ -20,7 +20,7 @@ A workshop has ten years of breakdown records and estimates a 7% chance its main
 
 <details><summary>Solution</summary>
 
-Risk. The outcome is unknown, but its probability is estimable from historical records — exactly where lesson 23's tools apply.
+Risk. The outcome is unknown, but its probability is estimable from historical records — exactly where [[engineering-economics/23-risk-and-uncertainty-2|lesson 23]]'s tools apply.
 
 **Revise:** [[engineering-economics/22-risk-and-uncertainty-1|22 — Risk and Uncertainty 1]].
 
@@ -305,4 +305,4 @@ Regulatory or political: a change in government rules. The duty may show up as a
 
 ## About this checkpoint
 
-Questions are new, written from lessons 01–29 with fresh numbers, leaning on Parts 6–8 (lessons 22–29 each carry at least one question). Every number is asserted in `check_sweep_numbers_30_38()` in `scripts/diagrams/engineering_economics_sweep.py`; the sketch answer picture (`ee-cp3-be-chart.svg`) is drawn by the same script.
+Questions are new, written from [[engineering-economics/01-introduction-to-engineering-economics|lesson 01]]–[[engineering-economics/29-demand-1|lesson 29]] with fresh numbers, leaning on Parts 6–8 ([[engineering-economics/22-risk-and-uncertainty-1|lesson 22]]–[[engineering-economics/29-demand-1|lesson 29]] each carry at least one question). Every number is asserted in `check_sweep_numbers_30_38()` in `scripts/diagrams/engineering_economics_sweep.py`; the sketch answer picture (`ee-cp3-be-chart.svg`) is drawn by the same script.

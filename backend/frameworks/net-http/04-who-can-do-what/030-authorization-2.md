@@ -421,5 +421,5 @@ But all of this assumes requests come from honest apps at a sensible rate. What 
 <!-- bite: 07cc1e14-1367-4c14-b245-8b5270f102be -->
 
 - **Not run yet:** brought to the standard on 2026-12-11 (question line, picture, tagged quiz) without running the code again.
-- **Level:** Intermediate to Advanced. Lesson 30, part 2 of 2 on authorization, in [[backend/frameworks/net-http/index|net/http]]. Covers ownership checks in services that take the actor, lists scoped in SQL, 401 versus 403 versus an identical 404, breaking frozen v1 only for security fixes, safe role changes with token revocation and logging, and role-based views that hide `portionsLeft` from customers. Written for Go 1.24 or later.
+- **Level:** Intermediate to Advanced. Part 2 of 2 on authorization, in [[backend/frameworks/net-http/index|net/http]]. Covers ownership checks in services that take the actor, lists scoped in SQL, 401 versus 403 versus an identical 404, breaking frozen v1 only for security fixes, safe role changes with token revocation and logging, and role-based views that hide `portionsLeft` from customers. Written for Go 1.24 or later.
 - **History:** split from the old lesson *Authorization* on 2026-12-10 without re-checking; brought to the standard on 2026-12-11. Its Go list's policy-focused items are taught in part 1 and live there now.

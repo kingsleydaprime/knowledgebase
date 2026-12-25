@@ -11,8 +11,8 @@ id: f52bc22c-a134-4387-bd63-cb19ee8c5942
 
 You should already have:
 
-1. Lesson 002's app answering `GET /` with 200, and the callback-versus-coroutine shape in your head.
-2. The lesson 001 records in your notes: your compiler, CMake and Drogon package lines.
+1. [[backend/frameworks/drogon/02-the-core-backend/002-drogon|Lesson 002]]'s app answering `GET /` with 200, and the callback-versus-coroutine shape in your head.
+2. The [[backend/frameworks/drogon/01-getting-set-up/001-installing-and-setting-up-drogon|lesson 001]] records in your notes: your compiler, CMake and Drogon package lines.
 
 After this lesson you will be able to:
 
@@ -38,7 +38,7 @@ Think of extending a house versus framing a new one. Adding a room to a house th
 ## Where we stopped
 <!-- bite: 9af7c4f9-315c-4bc2-b137-1716971dac6c -->
 
-Remember lesson 002? `GET /` answered 200, and every other address knew nothing of us. Mama's kitchen is about to grow six menu routes (lesson 004), and they will all be C++. Before they are, the decision underneath them gets written down once, in the open — because a subject that builds 99 lessons in a language owes its reader the argument for that language, not just the code.
+Remember [[backend/frameworks/drogon/02-the-core-backend/002-drogon|lesson 002]]? `GET /` answered 200, and every other address knew nothing of us. Mama's kitchen is about to grow six menu routes ([[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]]), and they will all be C++. Before they are, the decision underneath them gets written down once, in the open — because a subject that builds 99 lessons in a language owes its reader the argument for that language, not just the code.
 
 ## Terms used in this lesson
 <!-- bite: 0a257d0c-3423-40e0-b104-457c9c5ad6b3 -->
@@ -48,7 +48,7 @@ Remember lesson 002? `GET /` answered 200, and every other address knew nothing 
 3. **Reflection**: A language feature where the program can inspect its own types at runtime — field names, types, order — and act on what it finds. C++ has none usable yet, so every struct-to-JSON mapping in this subject is hand-written. That gap is felt on every endpoint, and the JSON lesson prices it.
 4. **I/O-bound**: A workload whose time is mostly spent waiting — on the network, on a database — rather than computing. The waiting-versus-computing arithmetic below is why "it will be faster" is not yet a reason.
 5. **Garbage collection (GC)**: Automatic reclamation of unused memory by a runtime. Go has it (with pauses reported as sub-millisecond — a claim about Go's collector, to re-check live before anyone leans on it); C++ and Rust have none, and pay for that with ownership discipline or proof instead.
-6. **Build cost**: Everything a change pays before it can run: configure time, compile time, link time, the package a framework build needs. Lesson 001 made you record your toolchain; this lesson makes you count what building with it actually costs per change, on your machine, measured — never borrowed from a chart.
+6. **Build cost**: Everything a change pays before it can run: configure time, compile time, link time, the package a framework build needs. [[backend/frameworks/drogon/01-getting-set-up/001-installing-and-setting-up-drogon|Lesson 001]] made you record your toolchain; this lesson makes you count what building with it actually costs per change, on your machine, measured — never borrowed from a chart.
 
 ## The four scenarios
 <!-- bite: 612efb80-29f1-4061-8a33-802b139fb1ca -->
@@ -74,7 +74,7 @@ The four scenarios as one picture, grouped by what already exists — because th
 ## Step 1: apply the test to Mama Put
 <!-- bite: 01d9b752-8c21-47f8-96b2-a8b349e60cf2 -->
 
-Write the three facts about Mama Put that the test reads: it is a new food-ordering API, built from lesson 001 as a standalone service. Nothing in it already runs in C++. Nothing in its domain — menus, orders, payments — lives in a C++-only library.
+Write the three facts about Mama Put that the test reads: it is a new food-ordering API, built from [[backend/frameworks/drogon/01-getting-set-up/001-installing-and-setting-up-drogon|lesson 001]] as a standalone service. Nothing in it already runs in C++. Nothing in its domain — menus, orders, payments — lives in a C++-only library.
 
 So Mama Put itself fails the extending test, and saying so costs nothing, because this subject's reason for building in C++ was never "Mama Put needed C++". It is the same reason the subjects build the same API in Go, in Rust, in Java: one API, many frameworks, so the differences become visible and countable. Lesson 003's job is to make sure nobody leaves believing the blank-page case argues for C++. It does not. The safeguards in step 3 are what a team accepts *when* one of the three passing facts is theirs.
 
@@ -115,7 +115,7 @@ When one of the three passing facts *is* yours — the process, the libraries, o
 
 1. **Modern C++ only** — RAII, `unique_ptr`, containers, no raw `new`/`delete`, enforced by the linter in your build, not by hope. → [[languages/05-cpp/15-modern-cpp-and-modules|the subset to write]]
 2. **Sanitizers in test builds** — runtime checkers that turn the silent memory mistakes (use-after-free, races, undefined behaviour) into loud failures while testing. They are the closest thing C++ has to the guarantees other languages give by construction.
-3. **Coroutines over callbacks** — the whole dangling-capture bug class from lesson 002 mostly disappears. → [[languages/05-cpp/14-concurrency|Concurrency]]
+3. **Coroutines over callbacks** — the whole dangling-capture bug class from [[backend/frameworks/drogon/02-the-core-backend/002-drogon|lesson 002]] mostly disappears. → [[languages/05-cpp/14-concurrency|Concurrency]]
 4. **A battle-tested HTTP layer** — Drogon or its peers, never a parser you wrote over the weekend. Untrusted input is where memory bugs become security bugs.
 5. **Fuzz anything that parses untrusted input** — feed it garbage mechanically until it breaks, then fix zero.
 6. **A reverse proxy in front** for TLS termination and malformed-request rejection, so the C++ process never meets raw internet bytes first. → [[backend/frameworks/drogon/02-the-core-backend/017-database-and-production|Database and Production]] takes the production shape up properly.
@@ -193,7 +193,7 @@ Three pitches for C++, judged by the test alone:
 2. **Confusing "knows C++" with "runs C++ services safely".** Sanitizers, fuzzing, coroutine lifetimes and a reviewer who catches `[&x]` captures are a second skill, and it is the one the safeguards list prices.
 3. **Letting the codebase drift into several dialects of C++.** C++ is several languages at once; without an enforced modern subset the codebase slowly contains all of them, and the safety story goes with it.
 4. **Writing your own HTTP parser to "keep dependencies small".** Untrusted bytes are where memory bugs become breaches. A battle-tested layer (Drogon, Beast) is safeguard 4 for a reason.
-5. **Claiming build and deployment costs from a chart.** Record your own in lesson 001's fashion; the commonly quoted container size (~100MB, dynamically linked libraries) is a starting observation about this stack, not a measurement of your build.
+5. **Claiming build and deployment costs from a chart.** Record your own in [[backend/frameworks/drogon/01-getting-set-up/001-installing-and-setting-up-drogon|lesson 001]]'s fashion; the commonly quoted container size (~100MB, dynamically linked libraries) is a starting observation about this stack, not a measurement of your build.
 6. **Treating "defensible" as "default".** C++ beats C easily and loses the blank page to Rust and Go just as clearly. The test in step 1 is one sentence — run it before the framework comparison, not after.
 
 ## Check your understanding
@@ -294,7 +294,7 @@ Try each one before you open the answer.
    </details>
 
 4. <!-- q: mcq id="603d5003" -->
-   Which safeguard most directly answers lesson 002's dangling-capture trap?
+   Which safeguard most directly answers [[backend/frameworks/drogon/02-the-core-backend/002-drogon|lesson 002]]'s dangling-capture trap?
 
    - [ ] A reverse proxy in front
    - [x] Coroutines over callbacks — locals live in the coroutine frame across suspension
@@ -324,7 +324,7 @@ mama-put-api/
     └── main.cpp       ← lesson 002's program: GET / answering 200
 ```
 
-No code changed in this lesson. The decision paragraph is the change — and lesson 004 now builds the menu routes on top of it, with eyes open.
+No code changed in this lesson. The decision paragraph is the change — and [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]] now builds the menu routes on top of it, with eyes open.
 
 ## Tradeoffs, limits and extensions
 <!-- bite: 308abe42-f6ea-4d76-9b87-9e3c3fc95f08 -->
@@ -349,6 +349,6 @@ You can run the extending test on any service handed to you, do the waiting-vers
 ## About this lesson
 <!-- bite: f68b5616-785e-4c6b-b54f-a98a4055852e -->
 
-- **Not run against real Drogon yet:** nothing here executes. Scenario verdicts, counts and the waiting-versus-computing splits are modelled in `scripts/diagrams/drogon_batch1.py`, asserted before drawing; the splits are labelled illustrative wherever they appear, and no benchmark figure is asserted anywhere in the lesson. The one quantitative claim carried from the index — container images around 100MB for this dynamically linked stack — is flagged in pitfall 5 as an observation to re-measure, not relied on. LIVE entry 172 queues the measurements a live run could honestly add (your own build times from lesson 001's records among them).
-- **Level:** Intermediate. Lesson 003 of [[backend/frameworks/drogon/index|Drogon]]: the decision argued honestly against Rust and Go, and the cases where C++ is genuinely the right answer.
-- **Sources:** the subject index's honest position (extending not starting; Rust for a new standalone service; Go winning except raw performance and footprint; the C++ costs list), this subject's earlier reference note on the decision (the four scenarios, the safeguards, the reflection gap), and lesson 002's coroutine lifetime trap.
+- **Not run against real Drogon yet:** nothing here executes. Scenario verdicts, counts and the waiting-versus-computing splits are modelled in `scripts/diagrams/drogon_batch1.py`, asserted before drawing; the splits are labelled illustrative wherever they appear, and no benchmark figure is asserted anywhere in the lesson. The one quantitative claim carried from the index — container images around 100MB for this dynamically linked stack — is flagged in pitfall 5 as an observation to re-measure, not relied on. LIVE entry 172 queues the measurements a live run could honestly add (your own build times from [[backend/frameworks/drogon/01-getting-set-up/001-installing-and-setting-up-drogon|lesson 001]]'s records among them).
+- **Level:** Intermediate. Part of [[backend/frameworks/drogon/index|Drogon]]: the decision argued honestly against Rust and Go, and the cases where C++ is genuinely the right answer.
+- **Sources:** the subject index's honest position (extending not starting; Rust for a new standalone service; Go winning except raw performance and footprint; the C++ costs list), this subject's earlier reference note on the decision (the four scenarios, the safeguards, the reflection gap), and [[backend/frameworks/drogon/02-the-core-backend/002-drogon|lesson 002]]'s coroutine lifetime trap.

@@ -180,5 +180,5 @@ You're done when your blank project with Paper2D plays in the editor.
 <!-- bite: 5545994f-f6aa-4cf6-bec7-9291e59c3559 -->
 
 - **Not run yet:** written from memory of Unreal Engine 5 and not run, so screens and menu names may differ a little between versions.
-- **Level:** beginner. Lesson 01 of [[game-development/engines/unreal/index|Unreal Engine]].
+- **Level:** beginner. Part of [[game-development/engines/unreal/index|Unreal Engine]].
 - **Written:** 2026-12-09.

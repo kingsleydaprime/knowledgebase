@@ -95,7 +95,7 @@ src/
 └── *.test.ts
 ```
 
-Ada still walks straight through stalls. Lesson 26 stops that.
+Ada still walks straight through stalls. [[game-development/libraries/canvas-threejs/26-colliding-with-stalls/index|Lesson 26]] stops that.
 
 ## Common pitfalls
 <!-- bite: c27ad9b9-7e46-4cb2-a7a8-cb2f8cb44930 -->
@@ -151,6 +151,6 @@ You're done when Ada walks the market with WASD, relative to the camera, and the
 ## About this lesson
 <!-- bite: 92662110-a176-4f8e-906a-33a3d08f28c0 -->
 
-- **Level:** intermediate. Lesson 25 of 31, on Market Maze, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
+- **Level:** intermediate. On Market Maze, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Checked:** the quiz numbers are asserted by `scripts/diagrams/gamedev3d.py`.
 - **Written:** 2026-12-09.

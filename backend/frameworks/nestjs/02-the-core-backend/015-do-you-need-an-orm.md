@@ -11,7 +11,7 @@ id: 6263af40-116c-458a-b9b6-b633f0056c17
 
 You should have finished [[backend/frameworks/nestjs/02-the-core-backend/012-data-with-postgres-1|Data with PostgreSQL 1]], [[backend/frameworks/nestjs/02-the-core-backend/013-data-with-postgres-2|Data with PostgreSQL 2]] and [[backend/frameworks/nestjs/02-the-core-backend/014-data-with-postgres-3|Data with PostgreSQL 3]]: tables, a pool provider, hand-written repositories, a transaction and the last plate all working.
 
-The main track continues at Database Design Patterns (016) with the `pg` repositories you already have. The optional lessons after this one (015a–015d) build the alternatives. Take them in any order or skip them; each one starts from where lesson 014 left you.
+The main track continues at Database Design Patterns (016) with the `pg` repositories you already have. The optional lessons after this one (015a–015d) build the alternatives. Take them in any order or skip them; each one starts from where [[backend/frameworks/nestjs/02-the-core-backend/014-data-with-postgres-3|lesson 014]] left you.
 
 After this lesson you will be able to:
 
@@ -30,7 +30,7 @@ Think of it like washing plates. Right now Mama Put washes every plate by hand: 
 ## Where we stopped
 <!-- bite: 5ead45d6-e341-4d97-87b1-876d25567c0f -->
 
-Lesson 014 left Mama Put API on Postgres: a `PG_POOL` provider in a global `DatabaseModule`, two hand-written repositories bound to the `MENU_REPOSITORY` and `ORDERS_REPOSITORY` tokens in their feature modules, a transaction that takes portions and writes the order, and the last plate going to exactly one customer. Everything above the repositories — services, controllers, DTOs, the exception filter — never learned that Postgres exists. Hold on to that. It is the whole reason an ORM detour is cheap from here: in Nest, the swap is a provider binding, the thing the container was built to make boring.
+[[backend/frameworks/nestjs/02-the-core-backend/014-data-with-postgres-3|Lesson 014]] left Mama Put API on Postgres: a `PG_POOL` provider in a global `DatabaseModule`, two hand-written repositories bound to the `MENU_REPOSITORY` and `ORDERS_REPOSITORY` tokens in their feature modules, a transaction that takes portions and writes the order, and the last plate going to exactly one customer. Everything above the repositories — services, controllers, DTOs, the exception filter — never learned that Postgres exists. Hold on to that. It is the whole reason an ORM detour is cheap from here: in Nest, the swap is a provider binding, the thing the container was built to make boring.
 
 ## Terms used in this lesson
 <!-- bite: d92e964f-afcc-4526-9f0e-90625ebc654b -->
@@ -52,8 +52,8 @@ Four ways to reach the same Postgres, from writing everything yourself to lettin
 
 Be honest about the wins, because they are real:
 
-1. **No row mapping, no hand-built SQL strings.** `toDish` and the dynamic `UPDATE` builder from lesson 013 — the fiddliest code in the project — are exactly what an ORM does for you.
-2. **Queries checked against your schema.** Rename a column and the compiler finds every query that talked about it. With hand-written SQL, TypeScript cannot check that `price_naira` is really returned; lesson 013 called that "a promise you make".
+1. **No row mapping, no hand-built SQL strings.** `toDish` and the dynamic `UPDATE` builder from [[backend/frameworks/nestjs/02-the-core-backend/013-data-with-postgres-2|lesson 013]] — the fiddliest code in the project — are exactly what an ORM does for you.
+2. **Queries checked against your schema.** Rename a column and the compiler finds every query that talked about it. With hand-written SQL, TypeScript cannot check that `price_naira` is really returned; [[backend/frameworks/nestjs/02-the-core-backend/013-data-with-postgres-2|lesson 013]] called that "a promise you make".
 3. **Relations in one call.** "Orders with their dishes" is a join you must write (and assemble) by hand today; Prisma's `include` and Drizzle's relational queries ask for it directly — and batch it, if you ask properly. The N+1 lesson ([[backend/05-database-internals/11-orms-and-n-plus-1/index|ORMs and N+1]]) is what happens when you don't.
 4. **Migrations from one schema.** Change the schema file, generate the migration, review the SQL it proposes. One place describes the database.
 5. **A consistent shape for a team.** Twenty repositories written by twenty people all look alike, which matters more as the team grows — and in Nest, alike also means the same `@Injectable()` class, the same token, the same module shape.
@@ -61,18 +61,18 @@ Be honest about the wins, because they are real:
 ## What it costs you
 <!-- bite: 57709525-086a-43c8-9498-a9925ce9bd9e -->
 
-1. **SQL you didn't write and can't easily see.** The queries that matter most — the guarded `UPDATE` from lesson 014, a careful join, anything that must use an index — are exactly where generated SQL gets in the way. The fix is its query log (good) and its escape hatch (also good, but now you maintain two styles).
+1. **SQL you didn't write and can't easily see.** The queries that matter most — the guarded `UPDATE` from [[backend/frameworks/nestjs/02-the-core-backend/014-data-with-postgres-3|lesson 014]], a careful join, anything that must use an index — are exactly where generated SQL gets in the way. The fix is its query log (good) and its escape hatch (also good, but now you maintain two styles).
 2. **N+1 with a smile.** `order.dish.name` in a loop reads beautifully and sends a query per order. ORMs make the expensive thing the easy thing; production teams turn the query log on in development and count.
 3. **Magic that fights back.** Updates that silently ignore zero values, defaults applied somewhere you didn't expect, errors translated into codes you must learn (`P2003`, `23503`, `cause.code`…). Every ORM has a list of these; the skill is knowing yours.
 4. **Lock-in.** Your schema now lives in Prisma's language or Drizzle's tables, your queries in their builders. Leaving means rewriting every repository — the same repositories you were trying to save work in.
-5. **A second migration history.** Mama Put already migrated with the runner from lesson 012. Adopting an ORM's migrations without a plan gives you two histories describing one database. Pick one owner deliberately.
+5. **A second migration history.** Mama Put already migrated with the runner from [[backend/frameworks/nestjs/02-the-core-backend/012-data-with-postgres-1|lesson 012]]. Adopting an ORM's migrations without a plan gives you two histories describing one database. Pick one owner deliberately.
 
 ## The four choices, in plain words
 <!-- bite: f7cafe7e-288e-4c85-8f3f-e122c6118ae4 -->
 
-**Staying on `pg`** is not a failure mode. It is what lessons 012–014 built, it is still common in production, and for an API with a handful of repositories it is usually the right amount of machinery. You keep full sight of every query.
+**Staying on `pg`** is not a failure mode. It is what [[backend/frameworks/nestjs/02-the-core-backend/012-data-with-postgres-1|lesson 012]]–[[backend/frameworks/nestjs/02-the-core-backend/014-data-with-postgres-3|lesson 014]] built, it is still common in production, and for an API with a handful of repositories it is usually the right amount of machinery. You keep full sight of every query.
 
-**Kysely** keeps your SQL but types it. You still write the queries — `selectFrom`, `where`, `updateTable` — but the compiler checks column names against your schema type, and dynamic queries like lesson 013's `UPDATE` builder become safe and composable without string-building rules of your own. No relations, no migrations, no generated client. Many teams stop here.
+**Kysely** keeps your SQL but types it. You still write the queries — `selectFrom`, `where`, `updateTable` — but the compiler checks column names against your schema type, and dynamic queries like [[backend/frameworks/nestjs/02-the-core-backend/013-data-with-postgres-2|lesson 013]]'s `UPDATE` builder become safe and composable without string-building rules of your own. No relations, no migrations, no generated client. Many teams stop here.
 
 **Drizzle** is a schema in TypeScript plus an SQL-shaped query builder: tables are `pgTable` calls, queries look like SQL (`select().from(dishes).where(eq(...))`), and `drizzle-kit` generates migrations you can read before they run. Optional relational queries (`findMany` with `with`) sit on top. It is the lighter, more explicit of the two full options, and `015c–015d` build it.
 
@@ -101,7 +101,7 @@ Two habits separate teams who get value from an ORM from teams who get bitten: t
 |---|---|---|---|---|
 | You write | every query + mapping | every query, typed | SQL-shaped queries | method calls on a client |
 | Schema lives in | SQL migrations | a TS type you maintain | the `pgTable` calls | `schema.prisma` |
-| Migrations | your runner (lesson 012) | your runner | drizzle-kit generates SQL | Prisma Migrate |
+| Migrations | your runner ([[backend/frameworks/nestjs/02-the-core-backend/012-data-with-postgres-1\|lesson 012]]) | your runner | drizzle-kit generates SQL | Prisma Migrate |
 | Relations | joins you write | joins you write | joins, or `with` | `include` |
 | Escape hatch | it is all escape hatch | it is all escape hatch | `sql` template | `$queryRaw` |
 | In Nest, the swap is | the `pg` repositories | repository internals | provider line + a db service | provider line + `PrismaService` |
@@ -109,9 +109,9 @@ Two habits separate teams who get value from an ORM from teams who get bitten: t
 ## Common mistakes
 <!-- bite: 919afb9e-acc8-46da-9124-abf528a57a24 -->
 
-1. **Adopting an ORM before feeling any pain.** You cannot judge generated SQL you have never had to write. Finish lesson 014 first — which you have.
+1. **Adopting an ORM before feeling any pain.** You cannot judge generated SQL you have never had to write. Finish [[backend/frameworks/nestjs/02-the-core-backend/014-data-with-postgres-3|lesson 014]] first — which you have.
 2. **Letting ORM types leak past the repository.** If a controller can see `price_naira` or a Prisma `BigInt`, the token stopped protecting you. Map at the boundary, as `toDish` did.
-3. **Building raw SQL by string pasting inside the escape hatch.** `$queryRaw` with a tagged template parameterises for you; pasting values in rebuilds the SQL injection from lesson 013 inside your shiny new ORM.
+3. **Building raw SQL by string pasting inside the escape hatch.** `$queryRaw` with a tagged template parameterises for you; pasting values in rebuilds the SQL injection from [[backend/frameworks/nestjs/02-the-core-backend/013-data-with-postgres-2|lesson 013]] inside your shiny new ORM.
 4. **Two migration histories.** Decide who owns the schema from now on — your 012 runner or the ORM's tool — and say so in the project. The next lessons show both, on tables that already exist.
 5. **Believing the ORM prevents N+1.** It prevents *writing* the join by hand. Counting the queries is still your job ([[backend/05-database-internals/11-orms-and-n-plus-1/index|ORMs and N+1]]).
 
@@ -144,7 +144,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The hybrid: ORM for plain work, the escape hatch for the queries that matter. And `$queryRaw` as a tagged template still parameterises — pasting values in is the injection from lesson 013.
+   The hybrid: ORM for plain work, the escape hatch for the queries that matter. And `$queryRaw` as a tagged template still parameterises — pasting values in is the injection from [[backend/frameworks/nestjs/02-the-core-backend/013-data-with-postgres-2|lesson 013]].
 
    </details>
 
@@ -171,7 +171,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The `MENU_REPOSITORY`/`ORDERS_REPOSITORY` tokens, the services and controllers above them, and the tests. The swap happens inside the repository class and one provider line in each feature module — that is the token from lesson 013 paying off, and it only holds if ORM types (BigInt ids, snake_case) are mapped at the boundary.
+   The `MENU_REPOSITORY`/`ORDERS_REPOSITORY` tokens, the services and controllers above them, and the tests. The swap happens inside the repository class and one provider line in each feature module — that is the token from [[backend/frameworks/nestjs/02-the-core-backend/013-data-with-postgres-2|lesson 013]] paying off, and it only holds if ORM types (BigInt ids, snake_case) are mapped at the boundary.
 
    </details>
 
@@ -205,4 +205,4 @@ You have a spectrum, switch/stay signals, and the hybrid picture. The four optio
 
 - **Not run yet:** written on 2026-12-12 without executing code (illustrative snippets only; the Practice audit is the learner's to run). Listed in labs/README.md, "Labs not run yet", with live checks in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`: follow the lesson in your Mama Put project, fix whatever the run shows in the lesson, then delete this line and those rows.
 
-**Level:** Intermediate. Lesson 15 in [[backend/frameworks/nestjs/index|NestJS]], taken after Data with PostgreSQL 3 (014); the optional lessons 015a–015d fork after it, and the main track continues at 016 with the `pg` repositories. Written against the `pg` 8 and PostgreSQL 17 setup of lessons 012–014. Library versions for the following lessons — Prisma 7, Drizzle ORM and Kysely current releases — are pinned in their own "About this lesson" sections; check your installed versions against their docs if a name has moved.
+**Level:** Intermediate. Part of [[backend/frameworks/nestjs/index|NestJS]], taken after Data with PostgreSQL 3 (014); the optional [[backend/frameworks/nestjs/02-the-core-backend/015a-prisma-1-the-menu-repository|lesson 015a]]–[[backend/frameworks/nestjs/02-the-core-backend/015d-drizzle-2-orders-joins-and-raw-sql|lesson 015d]] fork after it, and the main track continues at 016 with the `pg` repositories. Written against the `pg` 8 and PostgreSQL 17 setup of [[backend/frameworks/nestjs/02-the-core-backend/012-data-with-postgres-1|lesson 012]]–[[backend/frameworks/nestjs/02-the-core-backend/014-data-with-postgres-3|lesson 014]]. Library versions for the following lessons — Prisma 7, Drizzle ORM and Kysely current releases — are pinned in their own "About this lesson" sections; check your installed versions against their docs if a name has moved.

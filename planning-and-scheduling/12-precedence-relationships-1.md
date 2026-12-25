@@ -183,7 +183,7 @@ SF is rare because tying a finish to a start is unusual — the night-guard hand
 
 - **One gap per link.** A relationship carries one number of days. Work that needs "start after A starts *and* finish after B finishes" needs two links, and the later of the two results governs.
 - **Leads are promises, not magic.** Starting B before A finishes assumes the part of A that B needs really is ready early. If it is not, the lead was optimism written into the plan.
-- **Plain CPM passes assume FS.** The forward and backward passes of lessons 14 and 15 are the FS special case; with leads, lags and SF links the pass logic must follow each rule, as the next lesson does.
+- **Plain CPM passes assume FS.** The forward and backward passes of [[planning-and-scheduling/14-critical-path-method-1|lesson 14]] and [[planning-and-scheduling/15-critical-path-method-2|lesson 15]] are the FS special case; with leads, lags and SF links the pass logic must follow each rule, as the next lesson does.
 
 ## Check your understanding
 <!-- bite: 5601f35a-05cf-44a5-9728-49c1cafc2791 -->
@@ -293,6 +293,6 @@ You can state and draw the four relationships and explain lead and lag. **Next:*
 
 **Level:** Beginner to intermediate. **Covers:** FS, SS, FF and SF, lead and lag, and why they are more realistic than plain CPM, with five worked timing examples (a curing lag, an SS overlap, an FF tie, an FS lead and the rare SF link).
 
-**Where it sits:** lesson 12 of 43, in part 3 (network diagrams). Part 1 of 2 on precedence relationships.
+**Where it sits:** in part 3 (network diagrams). Part 1 of 2 on precedence relationships.
 
 **Source:** the author's own SSG 513 study notes, section 3. The bars come from `scripts/diagrams/planning_scheduling.py`, which also asserts every worked-example and worked-problem day count. Brought to standard on 2026-12-13: an everyday picture, a terms list, five formula-first worked examples with the lead/lag timeline picture, pitfalls extended from four to six, a limits section, and a worked-problems set. Existing quiz ids are unchanged.

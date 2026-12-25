@@ -173,6 +173,6 @@ You're done when the crates fall, heap and topple when Ada walks into them, the 
 <!-- bite: a33e89f3-429f-45d4-b47c-2de7e83f745a -->
 
 - **Not run yet:** the browser steps haven't been run, so what the page shows is what it should show. Listed in labs/README.md under "Market Maze in the browser". Rapier's JavaScript API was taken from its 0.14 documentation, not checked by running.
-- **Level:** intermediate. Lesson 27 of 31, on Market Maze, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
+- **Level:** intermediate. On Market Maze, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Checked:** the quiz numbers are asserted by `scripts/diagrams/gamedev3d.py`.
 - **Written:** 2026-12-09.

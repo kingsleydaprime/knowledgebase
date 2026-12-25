@@ -172,7 +172,7 @@ You can trace an asset through the pipeline, work out texture memory, explain wh
 ## About this lesson
 <!-- bite: 59b05d88-4661-408a-b499-21dc3f781866 -->
 
-- **Level:** intermediate. Core lesson 30 of [[game-development/index|Game Development]].
+- **Level:** intermediate. A core lesson of [[game-development/index|Game Development]].
 - **Rewritten:** 2026-12-09, from the August 2026 note (note 07, then 29).
 - **Checked:** the texture sizes and the tries per day are asserted by `scripts/diagrams/gamedev3d.py`. The 4 minutes and 4 seconds are made-up examples, not studio measurements.
 - **Source:** checked against the [roadmap.sh game developer roadmap](https://roadmap.sh/game-developer).

@@ -639,5 +639,5 @@ But stop the server and start it again. Mama's moi moi is gone. Every order is g
 <!-- bite: 35fbb1c4-6742-4de0-b7f4-9c508c6419b9 -->
 
 - **Not run yet:** brought to the standard on 2026-12-11 (question line, pictures, quiz) without running the code again.
-- **Level:** Intermediate. Lesson 10, part 2 of 2 on errors and structured responses, in [[backend/frameworks/net-http/index|net/http]]. Covers request IDs in the context, a per-request logger, problem details (RFC 9457) from one `WriteError`, handlers that return errors, the `{ data }` envelope and problems for the mux's own 404 and 405. Written for Go 1.24 or later (`crypto/rand.Text` needs 1.24).
+- **Level:** Intermediate. Part 2 of 2 on errors and structured responses, in [[backend/frameworks/net-http/index|net/http]]. Covers request IDs in the context, a per-request logger, problem details (RFC 9457) from one `WriteError`, handlers that return errors, the `{ data }` envelope and problems for the mux's own 404 and 405. Written for Go 1.24 or later (`crypto/rand.Text` needs 1.24).
 - **History:** split from the single "Errors and Structured Responses" lesson on 2026-12-10.

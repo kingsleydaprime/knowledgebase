@@ -37,7 +37,7 @@ Anything the outside world needs to know but your code never needs to re-read sh
 ## Where we stopped
 <!-- bite: 099a53ef-186c-42de-b77c-869a1be9f62b -->
 
-`mama-till/src/MamaTill.sol` holds v3. `Collected` and `Withdrawn` are declared and emitted, but as scenery from lesson 02: nobody has examined their structure, `setPaused` still changes state silently, and a plain transfer into `receive` leaves no trace at all. Step 3 gives pauses a voice and Step 2 gives every existing event a readable anatomy.
+`mama-till/src/MamaTill.sol` holds v3. `Collected` and `Withdrawn` are declared and emitted, but as scenery from [[languages/15-solidity/02-solidity-fundamentals|lesson 02]]: nobody has examined their structure, `setPaused` still changes state silently, and a plain transfer into `receive` leaves no trace at all. Step 3 gives pauses a voice and Step 2 gives every existing event a readable anatomy.
 
 ## Terms used in this lesson
 <!-- bite: d4401d3c-eb8d-4ae1-b63e-181d6b776341 -->
@@ -54,7 +54,7 @@ Anything the outside world needs to know but your code never needs to re-read sh
 
 Storage costs 20,000 gas per slot and burdens every node forever. Logs cost ~375 gas plus 8 per byte, and — crucially — **are not part of the state trie.** They live in transaction receipts, committed by the receipts root in the block header. Those figures are quoted from the earlier notes, not measured here; no chain ran for this lesson.
 
-That's the trade: **~50× cheaper, at the cost of being unreadable from inside the EVM.** There is no log-loading opcode and there never will be, because logs aren't state. MamaTill's per-collection history array from lesson 03 is the expensive way to remember amounts; a `Collected` log is the cheap way to announce them. Both exist for different readers.
+That's the trade: **~50× cheaper, at the cost of being unreadable from inside the EVM.** There is no log-loading opcode and there never will be, because logs aren't state. MamaTill's per-collection history array from [[languages/15-solidity/03-storage-memory-calldata|lesson 03]] is the expensive way to remember amounts; a `Collected` log is the cheap way to announce them. Both exist for different readers.
 
 **Done when** you can say why a contract would announce a value it could also have stored, and who each choice is for.
 

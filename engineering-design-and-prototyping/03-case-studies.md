@@ -141,6 +141,6 @@ You can state a case study as mission, capabilities, impact and future, and desc
 
 **Level:** Beginner. **Covers:** how to state a case study, and the Mars Rover, iPhone, Tesla Model 3, EpiPen and Dyson Airblade case studies.
 
-**Where it sits:** lesson 03 of 42, in part 1 (the big picture).
+**Where it sits:** in part 1 (the big picture).
 
 **Source:** the author's own SSG 532 notes (lecture 1).

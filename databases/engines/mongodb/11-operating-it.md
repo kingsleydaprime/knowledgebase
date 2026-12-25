@@ -38,7 +38,7 @@ Think of operating as Mama watching three dials at the counter during the rush: 
 ## Where we stopped
 <!-- bite: 015ebc96-c4ca-4dc5-aa20-4341bbf5115e -->
 
-Lesson 10 ended with modelled dumps, restores and oplog windows, each restore proven by counts to be taken live. The seed and its indexes stand ready: customer-compound and tags indexes declared in lesson 05, seven payments under unique references, and a teaching scale where nothing yet bends. This lesson bends the budgets on paper, with modelled datasets, before your live server bends them in fact.
+[[databases/engines/mongodb/10-backups-and-recovery|Lesson 10]] ended with modelled dumps, restores and oplog windows, each restore proven by counts to be taken live. The seed and its indexes stand ready: customer-compound and tags indexes declared in [[databases/engines/mongodb/05-indexes|lesson 05]], seven payments under unique references, and a teaching scale where nothing yet bends. This lesson bends the budgets on paper, with modelled datasets, before your live server bends them in fact.
 
 ## Terms used in this lesson
 <!-- bite: b6b225d5-2351-4317-bb4a-58c2d0552a13 -->
@@ -47,14 +47,14 @@ Lesson 10 ended with modelled dumps, restores and oplog windows, each restore pr
 2. **Profiler**: This is the server setting recording operations slower than a stated threshold for later reading.
 3. **Slow threshold**: This is the stated duration, here modelled at 100 milliseconds, at or over which an operation counts as slow.
 4. **Index stats**: This is the per-index access counting, reported per collection, used to audit which declared indexes earn their keep.
-5. **Working set**: This is the data and indexes actively in use, sized against the configured cache in lesson 07's terms.
+5. **Working set**: This is the data and indexes actively in use, sized against the configured cache in [[databases/engines/mongodb/07-how-it-stores-data|lesson 07]]'s terms.
 
 ## 1. Budgets first: connections and cache
 <!-- bite: 5e7f6a95-c1f6-4e97-a185-a6d5441d4954 -->
 
 The instruments, as shapes to run live: `db.serverStatus()` for connections and memory reporting, `db.stats()` and collection statistics for sizes, and the current-operation view for what is running now. Read them against budgets you state before reading, or the numbers have nothing to be compared with.
 
-Two modelled budgets organise this lesson. Connections: this subject states a server cap of 500 as a lesson modelling choice, never as a default claim, and lesson 12 spends the same cap from the application side. Cache: a stated 2048 megabytes of cache against a modelled working set of 1,600 megabytes of collections and 400 megabytes of indexes fits with 48 megabytes to spare — $1600 + 400 = 2000$, and $2048 - 2000 = 48$ — asserted in the diagram script. Grow the working set past the cache and evictions from lesson 07 start taxing every pass; shrink the cap or multiply the copies and connections queue. Budgets are multiplication with consequences, which is why they are written down before the rush, not discovered during it.
+Two modelled budgets organise this lesson. Connections: this subject states a server cap of 500 as a lesson modelling choice, never as a default claim, and [[databases/engines/mongodb/12-from-a-backend|lesson 12]] spends the same cap from the application side. Cache: a stated 2048 megabytes of cache against a modelled working set of 1,600 megabytes of collections and 400 megabytes of indexes fits with 48 megabytes to spare — $1600 + 400 = 2000$, and $2048 - 2000 = 48$ — asserted in the diagram script. Grow the working set past the cache and evictions from [[databases/engines/mongodb/07-how-it-stores-data|lesson 07]] start taxing every pass; shrink the cap or multiply the copies and connections queue. Budgets are multiplication with consequences, which is why they are written down before the rush, not discovered during it.
 
 ## 2. The profiler: thresholds decide what slow means
 <!-- bite: 132df56f-841e-4a03-91b6-e47b5626a3d6 -->
@@ -91,7 +91,7 @@ Zero accesses in the window is a prompt, not a verdict, for two reasons this les
 ## Worked example 1 continued: the connection budget, both directions
 <!-- bite: 763f0236-c099-4917-af37-30713396a4b5 -->
 
-**Put in the values:** at 3 copies, $3 \times 50 + 50 = \mathbf{200}$ claimed, headroom $500 - 200 = \mathbf{300}$. At 9 copies, $9 \times 50 + 50 = \mathbf{500}$, exactly the cap. At 10 copies, $10 \times 50 + 50 = \mathbf{550}$ asked of 500, so the excess queues, waits or fails according to the driver's ruled behaviour — the arithmetic only proves the budget ends there. Cap and pool sizes are lesson-stated modelling choices asserted in Python, not server defaults; lesson 12 re-spends the same 500 from the client side. The budget's job is to be exceeded on paper first.
+**Put in the values:** at 3 copies, $3 \times 50 + 50 = \mathbf{200}$ claimed, headroom $500 - 200 = \mathbf{300}$. At 9 copies, $9 \times 50 + 50 = \mathbf{500}$, exactly the cap. At 10 copies, $10 \times 50 + 50 = \mathbf{550}$ asked of 500, so the excess queues, waits or fails according to the driver's ruled behaviour — the arithmetic only proves the budget ends there. Cap and pool sizes are lesson-stated modelling choices asserted in Python, not server defaults; [[databases/engines/mongodb/12-from-a-backend|lesson 12]] re-spends the same 500 from the client side. The budget's job is to be exceeded on paper first.
 
 ![Connections claimed against a stated cap of 500: 200 at three copies, 500 at nine, 550 asked at ten, modelled config.](images/mongo-09-connection-budget.svg)
 
@@ -139,7 +139,7 @@ Zero accesses in the window is a prompt, not a verdict, for two reasons this les
 ## Worked example 4 continued: index counters and the honest zero
 <!-- bite: c8dacf7f-7a9e-47c9-907c-f6b1e932b6a0 -->
 
-**Put in the values:** the zero set is **orders-status and dishes-price, 2 indexes**. The honest verdict is not "drop both" but "investigate both": when did this window start, which questions were expected to use them, and is a rare-path job among their duties? The customer-compound and tags indexes are visibly earning declared questions, at 1,200 and 450 modelled accesses. All four counters are a Python model of one window; on a live server the same reading follows a restart-aware caveat, and drop decisions additionally re-run the questions the index was declared for, as lesson 05's practice set up.
+**Put in the values:** the zero set is **orders-status and dishes-price, 2 indexes**. The honest verdict is not "drop both" but "investigate both": when did this window start, which questions were expected to use them, and is a rare-path job among their duties? The customer-compound and tags indexes are visibly earning declared questions, at 1,200 and 450 modelled accesses. All four counters are a Python model of one window; on a live server the same reading follows a restart-aware caveat, and drop decisions additionally re-run the questions the index was declared for, as [[databases/engines/mongodb/05-indexes|lesson 05]]'s practice set up.
 
 ![Modelled index access counters in one window: 1200 and 450 earned, two zeros prompting investigation rather than instant drops.](images/mongo-09-index-stats.svg)
 
@@ -289,4 +289,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 2633e596-c5d6-4d79-8d5b-382a884671bf -->
 
-**Level:** Intermediate. Lesson 11 of the MongoDB subject. Covers connection budgets against stated caps, cache fit against a modelled working set, profiler thresholds and slow counts, ranking query shapes by daily total time, and index access counters with restart-aware verdicts. Built on the PostgreSQL subject's lesson 11 operating shape and credited to the theory counterpart [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]]; no stretch of the former NoSQL reference covers operating instruments, so its read-preference and write-concern passages from section 3.9 inform the budget framing here. Written, not run: a stated 500-connection budget claimed at 200, 500 and 550, a modelled 1,000-query set with 7 over a stated 100-millisecond line totalling 2,300 milliseconds, total-time shapes of 100, 300 and 500 seconds, two modelled zero-access indexes, and a 2,048-megabyte cache fit are Python models asserted in `scripts/diagrams/db_engines_mongodb.py`; every instrument reading is queued for a first live server on the pinned `mongo:7`.
+**Level:** Intermediate. Part of the MongoDB subject. Covers connection budgets against stated caps, cache fit against a modelled working set, profiler thresholds and slow counts, ranking query shapes by daily total time, and index access counters with restart-aware verdicts. Built on the PostgreSQL subject's lesson 11 operating shape and credited to the theory counterpart [[databases/35-operating-a-database-1|35 — Operating a Database 1: Migrations on a Live Database]]; no stretch of the former NoSQL reference covers operating instruments, so its read-preference and write-concern passages from section 3.9 inform the budget framing here. Written, not run: a stated 500-connection budget claimed at 200, 500 and 550, a modelled 1,000-query set with 7 over a stated 100-millisecond line totalling 2,300 milliseconds, total-time shapes of 100, 300 and 500 seconds, two modelled zero-access indexes, and a 2,048-megabyte cache fit are Python models asserted in `scripts/diagrams/db_engines_mongodb.py`; every instrument reading is queued for a first live server on the pinned `mongo:7`.

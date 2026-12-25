@@ -9,7 +9,7 @@ id: 28f1282d-3bc8-4e58-931d-55631e911bb5
 ## Before you start
 <!-- bite: 64104315-7309-49c4-b234-625bae4abbdb -->
 
-You need lesson 03's three-file `menu/`: `prices.h`, `prices.c` and a `main.c` calling them, linked from two object files. You should be able to run `gcc -E` from lesson 02 and say which stage it stops at. This lesson gives that stage its own name and its own traps.
+You need [[languages/04-c/03-headers-and-the-translation-unit|lesson 03]]'s three-file `menu/`: `prices.h`, `prices.c` and a `main.c` calling them, linked from two object files. You should be able to run `gcc -E` from [[languages/04-c/02-the-compilation-model|lesson 02]] and say which stage it stops at. This lesson gives that stage its own name and its own traps.
 
 After this lesson you will be able to:
 
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What the preprocessor is
 <!-- bite: 0ca2cc91-75fc-4721-af0d-baa5b26db3e9 -->
 
-Lesson 03 explained that a header works because `#include` pastes it into the translation unit. Pasted by what? By a program that runs before the compiler, reads lines beginning with `#`, and hands transformed text on — a program with no idea what C is. That is the preprocessor, and this lesson is about living with it: the macros it substitutes, the conditions it honours, and the four traps that follow directly from the fact that it works on text, not meaning. The `menu/` programme gains a value-added tax macro and a debug line this lesson, and every trap is run, not just described.
+[[languages/04-c/03-headers-and-the-translation-unit|Lesson 03]] explained that a header works because `#include` pastes it into the translation unit. Pasted by what? By a program that runs before the compiler, reads lines beginning with `#`, and hands transformed text on — a program with no idea what C is. That is the preprocessor, and this lesson is about living with it: the macros it substitutes, the conditions it honours, and the four traps that follow directly from the fact that it works on text, not meaning. The `menu/` programme gains a value-added tax macro and a debug line this lesson, and every trap is run, not just described.
 
 ## Think of it like this
 <!-- bite: 2929483d-1130-4f76-93ec-0753a9934bd0 -->
@@ -590,7 +590,7 @@ CONCAT: 42
 names: jollof rice beans count 3 beans enum 2
 ```
 
-One operation at a time: `STR(MAX_BUFFER)` stringifies the argument *before* expansion, so the `#` suppresses the macro and the result is the literal text `MAX_BUFFER`. `XSTR(MAX_BUFFER)` expands through `STR` first, so the macro becomes $1024$ and then stringifies to `"1024"`. `CONCAT(my_, var)` pastes to the identifier `my_var` and reads the variable holding $42$. Then the X-macro: the single `DISHES` list, replayed through three different `X` definitions, produced the enum (`beans` is $2$ — the third enumerator, zero-based) and the names array from the same source tokens, so the two lists cannot drift apart. Lesson 07 will use real strings; here the machinery is the point.
+One operation at a time: `STR(MAX_BUFFER)` stringifies the argument *before* expansion, so the `#` suppresses the macro and the result is the literal text `MAX_BUFFER`. `XSTR(MAX_BUFFER)` expands through `STR` first, so the macro becomes $1024$ and then stringifies to `"1024"`. `CONCAT(my_, var)` pastes to the identifier `my_var` and reads the variable holding $42$. Then the X-macro: the single `DISHES` list, replayed through three different `X` definitions, produced the enum (`beans` is $2$ — the third enumerator, zero-based) and the names array from the same source tokens, so the two lists cannot drift apart. [[languages/04-c/07-arrays-strings-and-decay|Lesson 07]] will use real strings; here the machinery is the point.
 
 ## The C in this lesson
 <!-- bite: 5ddfe6b4-7506-4700-97d3-cc4cbc5947c1 -->
@@ -749,7 +749,7 @@ The standalone checks from this lesson (`macro_traps.c`, `cond_check.c`, `string
 ## Tradeoffs, limits and extensions
 <!-- bite: 04954ef7-8b54-421f-acd6-b1c1e2fa5092 -->
 
-The preprocessor earns its keep in exactly three places — including files, configuring builds, and generating parallel lists — and is a liability everywhere else, because text substitution cannot see types, scope or its own expansions after the fact. Debugging follows the expansion, errors point at spliced text, and a macro's name collision breaks files that never asked for it. The honest limits of this lesson: `#pragma pack` and diagnostic pragmas are named, not taught (pack belongs with struct layout in lesson 09), and `__VA_OPT__` is mentioned as the C23 standard form of the `##__VA_ARGS__` extension without being exercised, C23 being thin in this subject by its own stated gaps. Everything else above was run: expand first, argue second.
+The preprocessor earns its keep in exactly three places — including files, configuring builds, and generating parallel lists — and is a liability everywhere else, because text substitution cannot see types, scope or its own expansions after the fact. Debugging follows the expansion, errors point at spliced text, and a macro's name collision breaks files that never asked for it. The honest limits of this lesson: `#pragma pack` and diagnostic pragmas are named, not taught (pack belongs with struct layout in [[languages/04-c/09-structs-unions-and-layout|lesson 09]]), and `__VA_OPT__` is mentioned as the C23 standard form of the `##__VA_ARGS__` extension without being exercised, C23 being thin in this subject by its own stated gaps. Everything else above was run: expand first, argue second.
 
 ## Before moving on
 <!-- bite: 68687b96-1ede-4c8a-aff0-dc1428193f72 -->

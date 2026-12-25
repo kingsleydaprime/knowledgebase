@@ -190,7 +190,7 @@ main            6 commits
 └── weekend-hours   +1  Add weekend opening hours
 ```
 
-Three branches. Files on `main` are unchanged from lesson 04.
+Three branches. Files on `main` are unchanged from [[git/04-the-three-trees|lesson 04]].
 
 
 ---
@@ -273,4 +273,4 @@ A branch is a name pointing at a commit, and `HEAD` says which branch you're on.
 ## About this lesson
 <!-- bite: df9a04c9-5fa2-436d-baeb-bec77ca24f82 -->
 
-**Level:** Beginner. **Covers:** Creating, listing, switching and deleting branches; tracking branches and what `ahead`/`behind` mean; and how to get out of a detached HEAD. **Position:** Lesson 5 of 28, step 4 of the practice repository.
+**Level:** Beginner. **Covers:** Creating, listing, switching and deleting branches; tracking branches and what `ahead`/`behind` mean; and how to get out of a detached HEAD. **Position:** Step 4 of the practice repository.

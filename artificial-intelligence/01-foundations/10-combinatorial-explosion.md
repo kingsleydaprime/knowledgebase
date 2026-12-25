@@ -131,7 +131,7 @@ Search doesn't always work because of combinatorial explosion: the space is too 
 
 1. **Use heuristics** to explore the most promising states first (section 03).
 2. **Prune** branches that can't lead anywhere useful (alpha-beta, section 04).
-3. **Formulate the problem well**, with abstraction, so the state space is as small as possible (lesson 08).
+3. **Formulate the problem well**, with abstraction, so the state space is as small as possible ([[artificial-intelligence/01-foundations/08-problem-solving-in-ai|lesson 08]]).
 4. **Accept a good answer instead of the best one**, with local search.
 
 Some problems, called **NP-complete**, seem to have no fast exact method at all. The travelling salesman problem is one. For them, heuristics aren't a shortcut; they're the only practical way to get an answer.

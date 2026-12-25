@@ -11,7 +11,7 @@ id: 2d7aa2c0-c996-4d40-8410-738398195b12
 
 You should have finished [[backend/frameworks/express/02-the-core-backend/011-data-with-postgres-1|Data with PostgreSQL 1]], [[backend/frameworks/express/02-the-core-backend/012-data-with-postgres-2|Data with PostgreSQL 2]] and [[backend/frameworks/express/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]]: tables, a pool, hand-written repositories, a transaction and the last-plate race all working.
 
-The main track continues at Transactions and Isolation 1 (015) with the `pg` repositories you already have. The optional lessons after this one (014a–014d) build the alternatives. Take them in any order or skip them; each one starts from where lesson 013 left you.
+The main track continues at Transactions and Isolation 1 (015) with the `pg` repositories you already have. The optional lessons after this one (014a–014d) build the alternatives. Take them in any order or skip them; each one starts from where [[backend/frameworks/express/02-the-core-backend/013-data-with-postgres-3|lesson 013]] left you.
 
 After this lesson you will be able to:
 
@@ -30,7 +30,7 @@ Think of it like washing plates. Right now Mama Put washes every plate by hand: 
 ## Where we stopped
 <!-- bite: 5ddbe59d-f1bc-4c3f-aba3-4615349802de -->
 
-Lesson 013 left Mama Put API on Postgres: a `pg.Pool`, two hand-written repositories behind the `MenuRepository` and `OrdersRepository` types, a transaction that takes portions and writes the order, and the last plate going to exactly one customer. Everything above the repositories — services, routes, handlers, tests with the in-memory fakes — never learned that Postgres exists. Hold on to that. It is the whole reason an ORM detour is cheap from here.
+[[backend/frameworks/express/02-the-core-backend/013-data-with-postgres-3|Lesson 013]] left Mama Put API on Postgres: a `pg.Pool`, two hand-written repositories behind the `MenuRepository` and `OrdersRepository` types, a transaction that takes portions and writes the order, and the last plate going to exactly one customer. Everything above the repositories — services, routes, handlers, tests with the in-memory fakes — never learned that Postgres exists. Hold on to that. It is the whole reason an ORM detour is cheap from here.
 
 ## Terms used in this lesson
 <!-- bite: ac02fe84-0637-4647-8524-36bf13082c41 -->
@@ -52,8 +52,8 @@ Four ways to reach the same Postgres, from writing everything yourself to lettin
 
 Be honest about the wins, because they are real:
 
-1. **No row mapping, no hand-built SQL strings.** `toDish` and the dynamic `UPDATE` builder from lesson 012 — the fiddliest code in the project — are exactly what an ORM does for you.
-2. **Queries checked against your schema.** Rename a column and the compiler finds every query that talked about it. With hand-written SQL, TypeScript cannot check that `price_naira` is really returned; lesson 012 called that "a promise you make".
+1. **No row mapping, no hand-built SQL strings.** `toDish` and the dynamic `UPDATE` builder from [[backend/frameworks/express/02-the-core-backend/012-data-with-postgres-2|lesson 012]] — the fiddliest code in the project — are exactly what an ORM does for you.
+2. **Queries checked against your schema.** Rename a column and the compiler finds every query that talked about it. With hand-written SQL, TypeScript cannot check that `price_naira` is really returned; [[backend/frameworks/express/02-the-core-backend/012-data-with-postgres-2|lesson 012]] called that "a promise you make".
 3. **Relations in one call.** "Orders with their dishes" is a join you must write (and assemble) by hand today; Prisma's `include` and Drizzle's relational queries ask for it directly — and batch it, if you ask properly. The N+1 lesson ([[backend/05-database-internals/11-orms-and-n-plus-1/index|ORMs and N+1]]) is what happens when you don't.
 4. **Migrations from one schema.** Change the schema file, generate the migration, review the SQL it proposes. One place describes the database.
 5. **A consistent shape for a team.** Twenty repositories written by twenty people all look alike, which matters more as the team grows.
@@ -61,18 +61,18 @@ Be honest about the wins, because they are real:
 ## What it costs you
 <!-- bite: a806c70a-cd08-4456-87d1-d495b184e044 -->
 
-1. **SQL you didn't write and can't easily see.** The queries that matter most — the guarded `UPDATE` from lesson 013, a careful join, anything that must use an index — are exactly where generated SQL gets in the way. The fix is its query log (good) and its escape hatch (also good, but now you maintain two styles).
+1. **SQL you didn't write and can't easily see.** The queries that matter most — the guarded `UPDATE` from [[backend/frameworks/express/02-the-core-backend/013-data-with-postgres-3|lesson 013]], a careful join, anything that must use an index — are exactly where generated SQL gets in the way. The fix is its query log (good) and its escape hatch (also good, but now you maintain two styles).
 2. **N+1 with a smile.** `order.dish.name` in a loop reads beautifully and sends a query per order. ORMs make the expensive thing the easy thing; production teams turn the query log on in development and count.
 3. **Magic that fights back.** Updates that silently ignore zero values, defaults applied somewhere you didn't expect, errors translated into codes you must learn (`P2003`, `23503`, `cause.code`…). Every ORM has a list of these; the skill is knowing yours.
 4. **Lock-in.** Your schema now lives in Prisma's language or Drizzle's tables, your queries in their builders. Leaving means rewriting every repository — the same repositories you were trying to save work in.
-5. **A second migration history.** Mama Put already migrated with the 30-line runner from lesson 011. Adopting an ORM's migrations without a plan gives you two histories describing one database. Pick one owner deliberately.
+5. **A second migration history.** Mama Put already migrated with the 30-line runner from [[backend/frameworks/express/02-the-core-backend/011-data-with-postgres-1|lesson 011]]. Adopting an ORM's migrations without a plan gives you two histories describing one database. Pick one owner deliberately.
 
 ## The four choices, in plain words
 <!-- bite: c2d33a18-1a5c-4e17-98c3-30d2c34d0afc -->
 
-**Staying on `pg`** is not a failure mode. It is what lesson 011–013 built, it is still common in production, and for an API with a handful of repositories it is usually the right amount of machinery. You keep full sight of every query.
+**Staying on `pg`** is not a failure mode. It is what [[backend/frameworks/express/02-the-core-backend/011-data-with-postgres-1|lesson 011]]–[[backend/frameworks/express/02-the-core-backend/013-data-with-postgres-3|lesson 013]] built, it is still common in production, and for an API with a handful of repositories it is usually the right amount of machinery. You keep full sight of every query.
 
-**Kysely** keeps your SQL but types it. You still write the queries — `selectFrom`, `where`, `updateTable` — but the compiler checks column names against your schema type, and dynamic queries like lesson 012's `UPDATE` builder become safe and composable without string-building rules of your own. No relations, no migrations, no generated client. Many teams stop here.
+**Kysely** keeps your SQL but types it. You still write the queries — `selectFrom`, `where`, `updateTable` — but the compiler checks column names against your schema type, and dynamic queries like [[backend/frameworks/express/02-the-core-backend/012-data-with-postgres-2|lesson 012]]'s `UPDATE` builder become safe and composable without string-building rules of your own. No relations, no migrations, no generated client. Many teams stop here.
 
 **Drizzle** is a schema in TypeScript plus an SQL-shaped query builder: tables are `pgTable` calls, queries look like SQL (`select().from(dishes).where(eq(...))`), and `drizzle-kit` generates migrations you can read before they run. Optional relational queries (`findMany` with `with`) sit on top. It is the lighter, more explicit of the two full options, and `014c–014d` build it.
 
@@ -101,16 +101,16 @@ Two habits separate teams who get value from an ORM from teams who get bitten: t
 |---|---|---|---|---|
 | You write | every query + mapping | every query, typed | SQL-shaped queries | method calls on a client |
 | Schema lives in | SQL migrations | a TS type you maintain | the `pgTable` calls | `schema.prisma` |
-| Migrations | your runner (lesson 011) | your runner | drizzle-kit generates SQL | Prisma Migrate |
+| Migrations | your runner ([[backend/frameworks/express/02-the-core-backend/011-data-with-postgres-1\|lesson 011]]) | your runner | drizzle-kit generates SQL | Prisma Migrate |
 | Relations | joins you write | joins you write | joins, or `with` | `include` |
 | Escape hatch | it is all escape hatch | it is all escape hatch | `sql` template | `$queryRaw` |
 
 ## Common mistakes
 <!-- bite: 9e80c956-0fa0-4522-84bf-a11c92a7fad3 -->
 
-1. **Adopting an ORM before feeling any pain.** You cannot judge generated SQL you have never had to write. Finish lesson 013 first — which you have.
+1. **Adopting an ORM before feeling any pain.** You cannot judge generated SQL you have never had to write. Finish [[backend/frameworks/express/02-the-core-backend/013-data-with-postgres-3|lesson 013]] first — which you have.
 2. **Letting ORM types leak past the repository.** If a route can see `price_naira` or a Prisma `BigInt`, the interface stopped protecting you. Map at the boundary, as `toDish` did.
-3. **Building raw SQL by string pasting inside the escape hatch.** `$queryRaw` with a tagged template parameterises for you; pasting values in rebuilds the SQL injection from lesson 012 inside your shiny new ORM.
+3. **Building raw SQL by string pasting inside the escape hatch.** `$queryRaw` with a tagged template parameterises for you; pasting values in rebuilds the SQL injection from [[backend/frameworks/express/02-the-core-backend/012-data-with-postgres-2|lesson 012]] inside your shiny new ORM.
 4. **Two migration histories.** Decide who owns the schema from now on — your 011 runner or the ORM's tool — and say so in the project. The next lessons show both, on tables that already exist.
 5. **Believing the ORM prevents N+1.** It prevents *writing* the join by hand. Counting the queries is still your job ([[backend/05-database-internals/11-orms-and-n-plus-1/index|ORMs and N+1]]).
 
@@ -143,7 +143,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The hybrid: ORM for plain work, the escape hatch for the queries that matter. And `$queryRaw` as a tagged template still parameterises — pasting values in is the injection from lesson 012.
+   The hybrid: ORM for plain work, the escape hatch for the queries that matter. And `$queryRaw` as a tagged template still parameterises — pasting values in is the injection from [[backend/frameworks/express/02-the-core-backend/012-data-with-postgres-2|lesson 012]].
 
    </details>
 
@@ -204,4 +204,4 @@ You have a spectrum, switch/stay signals, and the hybrid picture. The four optio
 
 - **Not run yet:** written on 2026-12-12 without executing code (illustrative snippets only; the Practice audit is the learner's to run). Listed in labs/README.md, "Labs not run yet", with live checks in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`: follow the lesson in your Mama Put project, fix whatever the run shows in the lesson, then delete this line and those rows.
 
-**Level:** Intermediate. Lesson 14 in [[backend/frameworks/express/index|Express]], taken after Data with PostgreSQL 3 (013); the optional lessons 014a–014d fork after it, and the main track continues at 015 with the `pg` repositories. Written against the `pg` 8 and PostgreSQL 17 setup of lessons 011–013. Library versions for the following lessons — Prisma 7, Drizzle ORM and Kysely current releases — are pinned in their own "About this lesson" sections; check your installed versions against their docs if a name has moved.
+**Level:** Intermediate. Part of [[backend/frameworks/express/index|Express]], taken after Data with PostgreSQL 3 (013); the optional [[backend/frameworks/express/02-the-core-backend/014a-prisma-1-the-menu-repository|lesson 014a]]–[[backend/frameworks/express/02-the-core-backend/014d-drizzle-2-orders-joins-and-raw-sql|lesson 014d]] fork after it, and the main track continues at 015 with the `pg` repositories. Written against the `pg` 8 and PostgreSQL 17 setup of [[backend/frameworks/express/02-the-core-backend/011-data-with-postgres-1|lesson 011]]–[[backend/frameworks/express/02-the-core-backend/013-data-with-postgres-3|lesson 013]]. Library versions for the following lessons — Prisma 7, Drizzle ORM and Kysely current releases — are pinned in their own "About this lesson" sections; check your installed versions against their docs if a name has moved.

@@ -141,7 +141,7 @@ Trace each one operation at a time. For `POST /menu`: the resolver matches paths
 
 Every subject in this vault that grows operations also grows a count of them, so that later additions can be checked instead of remembered. Django's count starts here, derived rather than asserted. The formula, in words first: the pin is the number of our (method, path) pairs, split by gate — public plus login-gated plus permission-gated. In symbols: $\text{pin} = \text{public} + \text{login} + \text{permission}$.
 
-**What we know.** Our URLconf answers two pairs: `GET /` and `GET /menu`. No login exists anywhere in this subject yet — Authentication 1 is lesson 025 — so nothing can be login-gated or permission-gated today. **What we want:** $\text{pin} = ?$.
+**What we know.** Our URLconf answers two pairs: `GET /` and `GET /menu`. No login exists anywhere in this subject yet — Authentication 1 is [[backend/frameworks/django/04-who-can-do-what/025-authentication-1|lesson 025]] — so nothing can be login-gated or permission-gated today. **What we want:** $\text{pin} = ?$.
 
 One line at a time: $\text{public} = 2$ (two pairs, both ungated). $\text{login} = 0$ (no accounts exist yet). $\text{permission} = 0$ (no permissions exist yet). $\text{pin} = 2 + 0 + 0$ (put the values in). $\text{pin} = 2$ (add).
 
@@ -387,5 +387,5 @@ mama-put-api/
 <!-- bite: 7b72ee7f-df43-4ad5-90a1-e2057b146811 -->
 
 - **Not run yet:** brought to the standard on 2026-12-15 from the overview note that sat in this slot (its structure, concepts table, ORM/admin/DRF/async outline and honest costs kept, in outline only where the Data lessons will furnish them), without a real Django to run against: Django is not installed on the authoring machine, so the `runserver`, resolver, 404-shape and `JsonResponse` behaviours are written-not-run, the printed views were compiled and exercised against hand-written fake `django.http` / `django.urls` stub modules in scratch while writing, and every live behaviour is queued on LIVE 168 (checks-first: `runserver`, the default 404, method-blind views). The pin arithmetic (2 = 2 + 0 + 0) and the route model are asserted by `scripts/diagrams/django_batch1.py`.
-- **Level:** Beginner → Intermediate. Lesson 02 of [[backend/frameworks/django/index|Django]]. Covers the first server (two function views, the root URLconf, `JsonResponse`, `runserver`), the request's trip through server, WSGI application, middleware list and resolver, the initial operation pin, and Django's furnished parts in outline — ORM and migrations, admin, DRF and async — each placed where the index's later lessons actually use it.
+- **Level:** Beginner → Intermediate. Part of [[backend/frameworks/django/index|Django]]. Covers the first server (two function views, the root URLconf, `JsonResponse`, `runserver`), the request's trip through server, WSGI application, middleware list and resolver, the initial operation pin, and Django's furnished parts in outline — ORM and migrations, admin, DRF and async — each placed where the index's later lessons actually use it.
 - *Source: [reference] — from the Django and DRF documentation, and the overview note this lesson replaces.*

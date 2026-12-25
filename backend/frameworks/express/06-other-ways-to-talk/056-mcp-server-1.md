@@ -331,5 +331,5 @@ But no assistant can reach them: there's no URL, no resource or prompt, and no t
 ## About this lesson
 <!-- bite: c7aeb82a-b9bf-42de-873f-a6b334a8f98c -->
 
-**Level:** Advanced. Lesson 56, part 1 of 2 on MCP, in [[backend/frameworks/express/index|Express]]. Covers what MCP is (host, client, server, tools, resources, prompts), designing tools for a model, the TypeScript SDK, input and output schemas, annotations, and errors returned with `isError`. Split from the single "Building an MCP Server" lesson on 2026-12-09.
+**Level:** Advanced. Part 1 of 2 on MCP, in [[backend/frameworks/express/index|Express]]. Covers what MCP is (host, client, server, tools, resources, prompts), designing tools for a model, the TypeScript SDK, input and output schemas, annotations, and errors returned with `isError`. Split from the single "Building an MCP Server" lesson on 2026-12-09.
 

@@ -263,4 +263,4 @@ Recap: capitals for sentence starts, *I*, names, months, days, titles before nam
 ## About this lesson
 <!-- bite: 869b4b20-f98d-4c80-a19a-86ca97ed5978 -->
 
-**Level:** beginner. Lesson 11 of English writing, the last of part B (punctuation). It covers the firm capital rules and where capitals don't belong, words or figures for numbers, money, units, times and dates, and abbreviations. It moves the project forward: Ada's last four punctuation-type mistakes fixed (19 of 24 done), and your piece's conventions made consistent. Written on 2026-12-08; the picture comes from `scripts/diagrams/english.py`.
+**Level:** beginner. Part of English writing, the last of part B (punctuation). It covers the firm capital rules and where capitals don't belong, words or figures for numbers, money, units, times and dates, and abbreviations. It moves the project forward: Ada's last four punctuation-type mistakes fixed (19 of 24 done), and your piece's conventions made consistent. Written on 2026-12-08; the picture comes from `scripts/diagrams/english.py`.

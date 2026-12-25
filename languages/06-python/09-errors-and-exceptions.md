@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What errors and exceptions are
 <!-- bite: 22a8bc9d-d582-467b-8084-c1c9008e6418 -->
 
-Lesson 08 ended with a wrongly typed value walking into a function and failing, or worse, succeeding, in the body. Failures like that need a channel: something has to stop the computation, say what went wrong, and hand the decision to code that knows what to do about it. Python uses exceptions for that channel, far more readily than most languages — this is a deliberate cultural difference rather than an accident. An exception is an object; `raise` stops the current function and unwinds through its callers until a handler whose type matches is found, or the program ends with a traceback.
+[[languages/06-python/08-typing-and-type-hints|Lesson 08]] ended with a wrongly typed value walking into a function and failing, or worse, succeeding, in the body. Failures like that need a channel: something has to stop the computation, say what went wrong, and hand the decision to code that knows what to do about it. Python uses exceptions for that channel, far more readily than most languages — this is a deliberate cultural difference rather than an accident. An exception is an object; `raise` stops the current function and unwinds through its callers until a handler whose type matches is found, or the program ends with a traceback.
 
 ## Think of it like this
 <!-- bite: c01961dd-ddcf-4ed1-a9b1-ad1285868786 -->
@@ -33,7 +33,7 @@ Think of an exception as a fire alarm connected to a lift. When the alarm rings 
 ## Where we stopped
 <!-- bite: e54d2b7c-305e-4c66-9b28-d18bb85de0fc -->
 
-`python-course/` holds lessons 01–08, ending with `tax_runtime.py`, `narrowing_check.py`, `protocol_closeable.py` and `generic_and_friends.py`. Its programs already meet exceptions — `StopIteration` in lesson 06, a runtime `TypeError` in lesson 08 — but meet them incidentally. This lesson adds four scripts: the check-then-use race, the hierarchy in action, chained causes, and a custom application error.
+`python-course/` holds [[languages/06-python/01-installing-and-setting-up-python|lesson 01]]–[[languages/06-python/08-typing-and-type-hints|lesson 08]], ending with `tax_runtime.py`, `narrowing_check.py`, `protocol_closeable.py` and `generic_and_friends.py`. Its programs already meet exceptions — `StopIteration` in [[languages/06-python/06-iterators-generators-and-comprehensions|lesson 06]], a runtime `TypeError` in [[languages/06-python/08-typing-and-type-hints|lesson 08]] — but meet them incidentally. This lesson adds four scripts: the check-then-use race, the hierarchy in action, chained causes, and a custom application error.
 
 ## Terms used in this lesson
 <!-- bite: 81ba0b0a-6a6e-4819-b045-43aba191eb7a -->

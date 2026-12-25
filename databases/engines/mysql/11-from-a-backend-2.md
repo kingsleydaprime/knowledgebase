@@ -19,7 +19,7 @@ From a Backend 1 gave you pools, parameters and migrations. What do they do when
 ## Worked example 1: spend the pool budget from the app side
 <!-- bite: c5ede088-b584-40bb-b3c1-fd39cadf4364 -->
 
-**Formula.** Application-side spend is copies times pool size plus workers, judged against the same ceiling lesson 09 read: used by the app equals the sum of per-process pools, headroom equals ceiling minus that spend, operator sessions aside.
+**Formula.** Application-side spend is copies times pool size plus workers, judged against the same ceiling [[databases/engines/mysql/09-operating-it|lesson 09]] read: used by the app equals the sum of per-process pools, headroom equals ceiling minus that spend, operator sessions aside.
 
 **Knowns:** the modelled ceiling is 151. Three app copies pool 10 connections each. One worker pools 10.
 
@@ -35,7 +35,7 @@ From a Backend 1 gave you pools, parameters and migrations. What do they do when
 - Application spend: $30 + 10 = \mathbf{40}$ of $\mathbf{151}$.
 - Headroom: $151 - 40 = \mathbf{111}$ connections for admin sessions, migrations, rollouts and growth.
 
-Lesson 09 arrived at 44 used because it reserved 4 admin sessions by hand; the application-side count is 40 because the app owns only its pools. The script asserts both views from the same stated numbers. The lesson the budget teaches is unchanged from either side of the wire: write the spenders down before the rush writes them for you, and alert on approach to the ceiling rather than at it.
+[[databases/engines/mysql/09-operating-it|Lesson 09]] arrived at 44 used because it reserved 4 admin sessions by hand; the application-side count is 40 because the app owns only its pools. The script asserts both views from the same stated numbers. The lesson the budget teaches is unchanged from either side of the wire: write the spenders down before the rush writes them for you, and alert on approach to the ceiling rather than at it.
 
 ![Modelled pool spend from the application side: three copies and a worker spend 40 of the 151 ceiling.](images/my-10-pool-budget.svg)
 
@@ -198,7 +198,7 @@ You are ready to close the subject when you can, without looking:
 - bind every value as a parameter on one checkout and say why;
 - expand, backfill in limited batches, and contract — respecting implicit commits throughout.
 
-**Recap:** the backend spends lesson 09's budget through pools, keeps values in the parameter channel (0 rows for the injection-shaped string, 1 for the real name), retries deadlocks as whole transactions, and changes schema by expand-contract with batched backfills (3 batches of 2 on the seed). Your project is now the complete Mama Put data layer, driven from a backend's side of the wire: four tables modelled, queried, indexed, transacted, stored, replicated, backed up, operated — and pooled.
+**Recap:** the backend spends [[databases/engines/mysql/09-operating-it|lesson 09]]'s budget through pools, keeps values in the parameter channel (0 rows for the injection-shaped string, 1 for the real name), retries deadlocks as whole transactions, and changes schema by expand-contract with batched backfills (3 batches of 2 on the seed). Your project is now the complete Mama Put data layer, driven from a backend's side of the wire: four tables modelled, queried, indexed, transacted, stored, replicated, backed up, operated — and pooled.
 
 **Previous:** [[databases/engines/mysql/10-from-a-backend-1|10 — From a Backend 1: Pools, Parameters and Migrations]].
 
@@ -215,4 +215,4 @@ You are ready to close the subject when you can, without looking:
 ## About this lesson
 <!-- bite: 855e6de7-d0cc-48da-a476-c6eff57e2400 -->
 
-**Level:** Intermediate to advanced. Lesson 11 of the MySQL subject, part 2 of 2 on using it from a backend, closing it. Covers environment-held connection settings, per-process pool budgeting against the modelled ceiling, parameterised statements with bound values (guarded take and injection-shaped probe as asserted models), checkout discipline with same-connection transaction and last-insert reading, whole-transaction deadlock retry, idle-timeout pool lifetime, and expand-contract migrations with ordered limited backfill batches and implicit-commit honesty, with ORM auto-synchronisation refused for production. Written-not-run throughout: no Node, Java or driver executed against any server in this subject, so pool spends (40 of 151), probe outcomes (1, 0, 0, 1 rows), the retry schedule and the 3-batch backfill are asserted models from `scripts/diagrams/db_engines_mysql.py`, and every driver behaviour on the pinned stack is queued live. Folds section 19 of the former MySQL reference page in trimmed driver shape, its deadlock retry from section 12.4, its batching update form from section 6.2, and its idle-timeout and select-star pitfalls from section 20.
+**Level:** Intermediate to advanced. Part of the MySQL subject, part 2 of 2 on using it from a backend, closing it. Covers environment-held connection settings, per-process pool budgeting against the modelled ceiling, parameterised statements with bound values (guarded take and injection-shaped probe as asserted models), checkout discipline with same-connection transaction and last-insert reading, whole-transaction deadlock retry, idle-timeout pool lifetime, and expand-contract migrations with ordered limited backfill batches and implicit-commit honesty, with ORM auto-synchronisation refused for production. Written-not-run throughout: no Node, Java or driver executed against any server in this subject, so pool spends (40 of 151), probe outcomes (1, 0, 0, 1 rows), the retry schedule and the 3-batch backfill are asserted models from `scripts/diagrams/db_engines_mysql.py`, and every driver behaviour on the pinned stack is queued live. Folds section 19 of the former MySQL reference page in trimmed driver shape, its deadlock retry from section 12.4, its batching update form from section 6.2, and its idle-timeout and select-star pitfalls from section 20.

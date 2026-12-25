@@ -20,14 +20,14 @@ After this lesson you will be able to:
 ## What a patrolling goat is
 <!-- bite: b77e766f-5fef-4a3b-811a-331348799981 -->
 
-How does a goat walk without falling off the roof? Level 1 has one `G` at tile (12, 7). Now we turn that letter into a goat patrolling its rooftop — reusing Ada's `move_x`/`move_y`, so goats land, stop at walls and fall exactly like she does. Touching Ada comes in lesson 14.
+How does a goat walk without falling off the roof? Level 1 has one `G` at tile (12, 7). Now we turn that letter into a goat patrolling its rooftop — reusing Ada's `move_x`/`move_y`, so goats land, stop at walls and fall exactly like she does. Touching Ada comes in [[game-development/libraries/pygame/14-goats-2|lesson 14]].
 
 ## Terms used in this lesson
 <!-- bite: 6fc417e9-d8ed-4481-81e8-32c893684c08 -->
 
 1. **Patrol**: Patrol is an enemy walking a set route back and forth — here, one rooftop, turning at whatever ends it: a wall or a drop.
 2. **Blocked ahead**: Blocked ahead means the tile one pixel in front of the goat's leading foot is solid (a wall), or the tile below that is empty (a drop). Either way, turn.
-3. **State machine**: A state machine is a small set of named modes (`patrol`, soon `chase`) plus the rules for switching between them. This lesson builds the first state; lesson 14 adds the second.
+3. **State machine**: A state machine is a small set of named modes (`patrol`, soon `chase`) plus the rules for switching between them. This lesson builds the first state; [[game-development/libraries/pygame/14-goats-2|lesson 14]] adds the second.
 
 ## Where we stopped
 <!-- bite: c54bc713-4257-42c9-bcf9-8e01cc2d9479 -->
@@ -112,14 +112,14 @@ for goat in goats:
         pygame.draw.rect(screen, GOAT, (round(goat.x) - cam_x, round(goat.y), goat.w, goat.h))
 ```
 
-with `GOAT = (107, 114, 128)` defined with the other colours. The goat is a grey box for now; a goat sprite sheet would work exactly like Ada's in lesson 12.
+with `GOAT = (107, 114, 128)` defined with the other colours. The goat is a grey box for now; a goat sprite sheet would work exactly like Ada's in [[game-development/libraries/pygame/12-sprites-and-animation|lesson 12]].
 
 **Done when** the goat walks left from its start at (388, 236), turns at the gap, walks right, turns at the little wall of rooftop at column 15, and keeps going for ever. Ada passes straight through it: touching comes next lesson.
 
 ## Step 3: test it
 <!-- bite: 18fd80c7-05e7-4a52-adb3-6c365ad40a39 -->
 
-Make `test_enemy.py`. It runs twenty seconds of patrol on the real level 1 (downloaded in lesson 07) and prints how far the goat walked:
+Make `test_enemy.py`. It runs twenty seconds of patrol on the real level 1 (downloaded in [[game-development/libraries/pygame/07-the-level-as-a-grid|lesson 07]]) and prints how far the goat walked:
 
 ```python
 import unittest
@@ -204,7 +204,7 @@ rooftop-runner/
 
    <details><summary>Answer</summary>
 
-   A solid tile ahead is a wall; an empty tile under the next step is a drop. Either way it turns — Ada has nothing to do with it yet, that is lesson 14.
+   A solid tile ahead is a wall; an empty tile under the next step is a drop. Either way it turns — Ada has nothing to do with it yet, that is [[game-development/libraries/pygame/14-goats-2|lesson 14]].
 
    </details>
 
@@ -218,5 +218,5 @@ You're done when the goat patrols its roof between the gap and the wall, for eve
 ## About this lesson
 <!-- bite: c786270f-470f-4445-ba4e-12ae47754b46 -->
 
-- **Level:** intermediate. Lesson 13 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/13-goats-1/index|Canvas and Three.js 12]] with the same patrol route and numbers.
+- **Level:** intermediate. Part of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/13-goats-1/index|Canvas and Three.js 12]] with the same patrol route and numbers.
 - **Written:** 2026-12-12.

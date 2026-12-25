@@ -9,7 +9,7 @@ id: 2f9e963d-8214-4a71-b58d-58ac17b42129
 ## Before you start
 <!-- bite: 157b949f-4c33-4b68-8d76-be41cb17d6cb -->
 
-Lesson 01 assumes Python basics such as variables, functions, conditionals and loops (see [[languages/06-python/index|Python]]), and that you can open a terminal and run a command (see [[devops/01-linux/index|Linux and the shell]]). Lesson 01 then sets up Python, Pygame and an editor on your system.
+[[game-development/libraries/pygame/01-installing-python-and-pygame|Lesson 01]] assumes Python basics such as variables, functions, conditionals and loops (see [[languages/06-python/index|Python]]), and that you can open a terminal and run a command (see [[devops/01-linux/index|Linux and the shell]]). [[game-development/libraries/pygame/01-installing-python-and-pygame|Lesson 01]] then sets up Python, Pygame and an editor on your system.
 
 By the end of this lesson you can:
 
@@ -38,19 +38,19 @@ The analogy stops there. A carpenter's tools mostly wait to be picked up, but a 
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **A game is a loop.** Many times a second it reads the keys, moves everything a little and draws a fresh picture, and the time since the last frame keeps the speed the same on fast and slow computers (lessons 03 and 04).
-2. **Each frame redraws the whole window.** You draw everything onto a hidden picture, then show it all at once, so the player never sees half a frame (lesson 02).
-3. **The level is a grid.** Rooftops are cells in a grid, so drawing the level and checking what Ada is touching both become simple lookups (lessons 07 to 09).
-4. **Good feel comes from small numbers.** Gravity, jump height and a few frames of grace after leaving a ledge decide whether the game feels fair, so you tune them by playing (lessons 06 and 10).
-5. **Market Maze is 3D drawn from a flat map.** Pygame has no 3D, so you cast one ray per column of the screen across the map and draw a taller wall where the ray hits something close (lessons 20 to 22).
+1. **A game is a loop.** Many times a second it reads the keys, moves everything a little and draws a fresh picture, and the time since the last frame keeps the speed the same on fast and slow computers ([[game-development/libraries/pygame/03-the-game-loop-1|lesson 03]] and [[game-development/libraries/pygame/04-the-game-loop-2|lesson 04]]).
+2. **Each frame redraws the whole window.** You draw everything onto a hidden picture, then show it all at once, so the player never sees half a frame ([[game-development/libraries/pygame/02-your-first-window|lesson 02]]).
+3. **The level is a grid.** Rooftops are cells in a grid, so drawing the level and checking what Ada is touching both become simple lookups ([[game-development/libraries/pygame/07-the-level-as-a-grid|lesson 07]] to [[game-development/libraries/pygame/09-collisions-2|lesson 09]]).
+4. **Good feel comes from small numbers.** Gravity, jump height and a few frames of grace after leaving a ledge decide whether the game feels fair, so you tune them by playing ([[game-development/libraries/pygame/06-running-and-gravity|lesson 06]] and [[game-development/libraries/pygame/10-jumping-that-feels-good|lesson 10]]).
+5. **Market Maze is 3D drawn from a flat map.** Pygame has no 3D, so you cast one ray per column of the screen across the map and draw a taller wall where the ray hits something close ([[game-development/libraries/pygame/20-into-3d-casting-rays|lesson 20]] to [[game-development/libraries/pygame/22-walls-in-perspective|lesson 22]]).
 
 ## What you'll learn in this subject
 <!-- bite: f32ce5d8-8a79-4bc7-82ae-1eaa102a422f -->
 
 This subject builds the same two games as the other library subjects, in Python:
 
-- **Rooftop Runner** (lessons 01–19), a two-dimensional platformer. Ada runs and jumps across Lagos rooftops, collects puff-puff, stomps the goats and reaches the flag. You pass through the first window, the game loop, input, gravity, the level as a grid, collisions, jump feel, the camera, sprites, the goats, sound, screens, saving, performance and shipping.
-- **Market Maze** (lessons 20–27). With no three-dimensional drawing of its own, Pygame builds this game as a raycaster: a first-person view drawn from a flat market map, the trick behind the first 3D shooters. You cast rays, build walls in perspective, walk and turn, collide with stalls, send goats across the grid, and finish with the shopping list, the clock and shipping.
+- **Rooftop Runner** ([[game-development/libraries/pygame/01-installing-python-and-pygame|lesson 01]]–[[game-development/libraries/pygame/19-shipping-rooftop-runner|lesson 19]]), a two-dimensional platformer. Ada runs and jumps across Lagos rooftops, collects puff-puff, stomps the goats and reaches the flag. You pass through the first window, the game loop, input, gravity, the level as a grid, collisions, jump feel, the camera, sprites, the goats, sound, screens, saving, performance and shipping.
+- **Market Maze** ([[game-development/libraries/pygame/20-into-3d-casting-rays|lesson 20]]–[[game-development/libraries/pygame/27-shipping-market-maze|lesson 27]]). With no three-dimensional drawing of its own, Pygame builds this game as a raycaster: a first-person view drawn from a flat market map, the trick behind the first 3D shooters. You cast rays, build walls in perspective, walk and turn, collide with stalls, send goats across the grid, and finish with the shopping list, the clock and shipping.
 
 The ideas behind each step are taught once in [[game-development/index|Game Development]]; these lessons put them into practice. By the end you will have two finished, shipped games, every part of both written by you.
 
@@ -102,11 +102,11 @@ Done when you can summarise this subject in your own words: what Pygame provides
 <!-- bite: 91a4c4dd-d3f7-4260-9437-496640448493 -->
 
 - [[game-development/libraries/index|Game Libraries]] — the three library subjects and their shared games.
-- [[game-development/libraries/pygame/01-installing-python-and-pygame|Installing Python and Pygame]] — lesson 01, the set-up this introduction points to.
+- [[game-development/libraries/pygame/01-installing-python-and-pygame|Installing Python and Pygame]] — [[game-development/libraries/pygame/01-installing-python-and-pygame|lesson 01]], the set-up this introduction points to.
 - [[game-development/index|Game Development]] — the theory behind each step.
 
 ## About this lesson
 <!-- bite: bb69973d-5e15-4b54-ac23-a7776f6fd45f -->
 
 - **Level:** beginner. It covers what Pygame is, the route and what to have ready.
-- **Sources:** the [[game-development/libraries/pygame/index|Pygame subject index]] and lesson 01. Read this first, then lesson 01.
+- **Sources:** the [[game-development/libraries/pygame/index|Pygame subject index]] and [[game-development/libraries/pygame/01-installing-python-and-pygame|lesson 01]]. Read this first, then [[game-development/libraries/pygame/01-installing-python-and-pygame|lesson 01]].

@@ -310,4 +310,4 @@ But all of that assumes requests come from our own app, politely, one at a time.
 ## About this lesson
 <!-- bite: 4cb313d4-a48d-413f-a622-3215ad3e3dca -->
 
-**Level:** Intermediate → Advanced. Lesson 29, part 2 of 2 on authorization, in [[backend/frameworks/express/index|Express]]. Covers object-level checks in services that require the actor, scoping lists in the database, broken object level authorization, choosing 401, 403 or 404, safe role changes (revocation, no self-demotion, logging, bootstrapping the first admin), and role-aware presenters. Split from the single "Authorization" lesson on 2026-12-09.
+**Level:** Intermediate → Advanced. Part 2 of 2 on authorization, in [[backend/frameworks/express/index|Express]]. Covers object-level checks in services that require the actor, scoping lists in the database, broken object level authorization, choosing 401, 403 or 404, safe role changes (revocation, no self-demotion, logging, bootstrapping the first admin), and role-aware presenters. Split from the single "Authorization" lesson on 2026-12-09.

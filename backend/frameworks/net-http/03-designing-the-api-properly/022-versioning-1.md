@@ -513,5 +513,5 @@ Mama Put now has one dish shown two ways from one service: v1's `priceNaira` and
 <!-- bite: 28ac4969-b7c6-4fe0-8268-1e458503f27a -->
 
 - **Not run yet:** brought to the standard on 2026-12-11 (question line, pictures, quiz) without running the code again.
-- **Level:** Intermediate. Lesson 22, part 1 of 2 on versioning, in [[backend/frameworks/net-http/index|net/http]]. Covers breaking versus safe changes, the four ways to say which version (and dated versions), separating domain types from wire types, storing kobo behind a `money.Kobo` type, presenters per version, and handlers that take a `Version`. Written for Go 1.24 or later, pgx v5 and PostgreSQL 17.
+- **Level:** Intermediate. Part 1 of 2 on versioning, in [[backend/frameworks/net-http/index|net/http]]. Covers breaking versus safe changes, the four ways to say which version (and dated versions), separating domain types from wire types, storing kobo behind a `money.Kobo` type, presenters per version, and handlers that take a `Version`. Written for Go 1.24 or later, pgx v5 and PostgreSQL 17.
 - **History:** split from the old lesson *Versioning* on 2026-12-10 without re-checking; brought to the standard on 2026-12-11.

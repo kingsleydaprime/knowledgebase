@@ -69,7 +69,7 @@ The finished fence in one picture: the orange chain has no room anywhere (LS equ
 
 **Formula.** $LF = \min(LS \text{ of successors})$, with the last activity's LF equal to the project time, then $LS = LF - t$ and $\text{Float} = LS - ES$.
 
-**Knowns:** the fence project time of $12$ days from lesson 14, and its ES/EF table.
+**Knowns:** the fence project time of $12$ days from [[planning-and-scheduling/14-critical-path-method-1|lesson 14]], and its ES/EF table.
 
 **Want:** every LF, LS and float, and the critical path $=$ ?
 
@@ -115,7 +115,7 @@ The activities with **zero float** make the **critical path**: A-B-D-F-G-H, 12 d
 
 ![The fence AON network with ES, EF, LS and LF on each node and float shown; the critical path A, B, D, F, G, H is drawn in orange with zero float, while C and E show a float of 3](images/ps-fence-cpm.svg)
 
-Why it matters: a one-day delay on any critical activity delays the whole project by one day. So these are the activities a manager watches. The non-critical ones (C and E) have float the manager can use, for example to move work and smooth out the number of workers needed (lesson 29). A network can have more than one critical path.
+Why it matters: a one-day delay on any critical activity delays the whole project by one day. So these are the activities a manager watches. The non-critical ones (C and E) have float the manager can use, for example to move work and smooth out the number of workers needed ([[planning-and-scheduling/29-smoothing-and-levelling|lesson 29]]). A network can have more than one critical path.
 
 ## The tabular method
 <!-- bite: 4a71c362-90c9-4050-9687-fb7fa1f930be -->
@@ -319,6 +319,6 @@ You can run a backward pass, find float and the critical path, and tell total fl
 
 **Level:** Intermediate. **Covers:** LF and LS, the backward pass, float, the critical path, and total against free float, with a tied-two-critical-paths network and two fresh float comparisons.
 
-**Where it sits:** lesson 15 of 43, in part 4 (the critical path method). Part 2 of 5 on CPM.
+**Where it sits:** in part 4 (the critical path method). Part 2 of 5 on CPM.
 
 **Source:** the author's own SSG 513 study notes, section 4 (Class Exercise 2). The free-float worked figures are added for this lesson. The diagram comes from `scripts/diagrams/planning_scheduling.py`, which also checks every time and float. Brought to standard on 2026-12-13: an everyday picture, a terms list, a Seeing bite beside the latest-times formula, the fence pass as worked example 1, a tied-critical-paths example with its own asserted picture, a total-versus-free-float example, pitfalls extended from four to six, a limits section, and a worked-problems set. Existing quiz ids are unchanged.

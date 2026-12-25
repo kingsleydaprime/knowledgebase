@@ -4,7 +4,7 @@ lesson: false
 
 # Git practice data: scenario scripts
 
-The git course is practised in your own repository, `~/git-practice/mama-put-menu`, which you build from lesson 02. Some situations are slow or awkward to set up by hand: a conflict, a branch with fifteen messy commits, thirty commits with one hidden bug, a team to force-push over. Each script below builds one of those in a new folder, so you can break it, fix it, delete it and make it again.
+The git course is practised in your own repository, `~/git-practice/mama-put-menu`, which you build from [[git/02-installing-and-setting-up-git-2|lesson 02]]. Some situations are slow or awkward to set up by hand: a conflict, a branch with fifteen messy commits, thirty commits with one hidden bug, a team to force-push over. Each script below builds one of those in a new folder, so you can break it, fix it, delete it and make it again.
 
 Download a script into `~/git-practice` and run it with `bash`, for example:
 

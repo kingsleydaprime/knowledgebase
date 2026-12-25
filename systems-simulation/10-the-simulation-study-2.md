@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What the ten-step version is
 <!-- bite: 67566106-c569-4bb4-938f-0e7df57b36be -->
 
-Lesson 09's twelve steps came from the textbook. But some texts use ten: is that the same study? It is, and an exam may ask for either. This lesson gives the ten, shows exactly where they merge the twelve, then covers two things every study meets whatever list you use: the challenges, and the choice of software.
+[[systems-simulation/09-the-simulation-study-1|Lesson 09]]'s twelve steps came from the textbook. But some texts use ten: is that the same study? It is, and an exam may ask for either. This lesson gives the ten, shows exactly where they merge the twelve, then covers two things every study meets whatever list you use: the challenges, and the choice of software.
 
 ## Think of it like this
 <!-- bite: 69a3b157-a3c3-4251-abd6-e17a258528a2 -->
@@ -82,13 +82,13 @@ The model-building core is the same in both. The ten-step version merges at the 
 
 The steps also give the order of this subject. Each link feeds the next:
 
-1. **Problem and system definition:** what question, and what's inside the boundary? (lessons 01–10)
-2. **Model building:** inputs, outputs, relationships and rules (lessons 27–28)
-3. **Data and input analysis:** the distributions that describe the randomness (lessons 29–32)
-4. **Random numbers:** turning those distributions into numbers a computer can make (lessons 18–24)
-5. **Build and run:** a discrete-event model, such as a queue (lessons 11–17 and 37–40)
-6. **Verify and validate:** built right, and the right model? (lessons 33–35)
-7. **Experiment, analyse, recommend:** replications, confidence intervals, comparisons (lesson 36)
+1. **Problem and system definition:** what question, and what's inside the boundary? ([[systems-simulation/01-what-simulation-is|lesson 01]]–[[systems-simulation/10-the-simulation-study-2|lesson 10]])
+2. **Model building:** inputs, outputs, relationships and rules ([[systems-simulation/27-model-building-1|lesson 27]]–[[systems-simulation/28-model-building-2|lesson 28]])
+3. **Data and input analysis:** the distributions that describe the randomness ([[systems-simulation/29-input-analysis-1|lesson 29]]–[[systems-simulation/32-collecting-and-preparing-data|lesson 32]])
+4. **Random numbers:** turning those distributions into numbers a computer can make ([[systems-simulation/18-random-numbers-1|lesson 18]]–[[systems-simulation/24-monte-carlo-simulation|lesson 24]])
+5. **Build and run:** a discrete-event model, such as a queue ([[systems-simulation/11-discrete-event-simulation|lesson 11]]–[[systems-simulation/17-the-mmc-queue|lesson 17]] and [[systems-simulation/37-arena-1|lesson 37]]–[[systems-simulation/40-arena-4|lesson 40]])
+6. **Verify and validate:** built right, and the right model? ([[systems-simulation/33-verification-and-validation-1|lesson 33]]–[[systems-simulation/35-verification-and-validation-3|lesson 35]])
+7. **Experiment, analyse, recommend:** replications, confidence intervals, comparisons ([[systems-simulation/36-output-analysis|lesson 36]])
 
 If one link is weak, everything after it is weak. That is the idea behind **garbage in, garbage out**.
 
@@ -159,7 +159,7 @@ Choose by the type of system, the level of detail you need, the purpose, your bu
 
 **Setup.** One team has two jobs: heat flowing through a furnace wall, and a bank queue of arriving customers. Choosing by habit gives one tool for both; choosing by the lesson's criteria gives two.
 
-1. **Furnace heat:** a continuous process (lesson 07), needing a continuous tool such as Simulink, not a discrete-event package.
+1. **Furnace heat:** a continuous process ([[systems-simulation/07-types-and-components-of-simulation-models|lesson 07]]), needing a continuous tool such as Simulink, not a discrete-event package.
 2. **Bank queue:** arrivals and departures at instants, needing a discrete-event tool such as Arena or SimPy.
 
 Detail, purpose, budget and experience then choose within each kind. The type of system decides first.
@@ -315,7 +315,7 @@ You can give the ten steps, map them onto the twelve, name the challenges and ch
 
 **Level:** Beginner. **Covers:** the ten-step class version, how it maps onto the twelve steps, how the topics of the subject connect, the challenges, and kinds of simulation software.
 
-**Where it sits:** lesson 10 of 49, part 2 of 2 on the simulation study.
+**Where it sits:** part 2 of 2 on the simulation study.
 
 **Source:** the author's own SSG 418 and SSG 517 study notes, sections 1 and D.
 

@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What Arena's event calendar is
 <!-- bite: 14e7f1d0-48d5-4ceb-af96-2352939ca721 -->
 
-Lesson 37 gave Arena's screen and modules. But how does Arena move time without a clock ticking? Arena hides the clock, but knowing how it works explains its behaviour and its debugger. This lesson opens the hood, then shows the **activity diagram**, the sketch you draw before building, which is the conceptual model of lesson 33 in picture form.
+[[systems-simulation/37-arena-1|Lesson 37]] gave Arena's screen and modules. But how does Arena move time without a clock ticking? Arena hides the clock, but knowing how it works explains its behaviour and its debugger. This lesson opens the hood, then shows the **activity diagram**, the sketch you draw before building, which is the conceptual model of [[systems-simulation/33-verification-and-validation-1|lesson 33]] in picture form.
 
 ## Think of it like this
 <!-- bite: 782a90a9-7e1d-4fd1-98ed-ab82ef229acf -->
@@ -35,7 +35,7 @@ Arena's event calendar is that clerk: entity movement phase, then clock update p
 1. **Event calendar:** This is Arena's ordered list of scheduled future events, from which the clock always takes the earliest.
 2. **Entity movement phase:** This is the phase where the active entity moves through modules until it hits a delay.
 3. **Clock update phase:** This is the phase where the clock jumps straight to the next calendar event.
-4. **Run controller:** This is Arena's tool for stepping, tracing and inspecting a run, the verification debugger of lesson 33.
+4. **Run controller:** This is Arena's tool for stepping, tracing and inspecting a run, the verification debugger of [[systems-simulation/33-verification-and-validation-1|lesson 33]].
 
 ## Terms used in Arena time: entity states
 <!-- bite: 9196c6e9-8389-405a-a3a8-9cbbe38fbfe1 -->
@@ -47,7 +47,7 @@ Arena's event calendar is that clerk: entity movement phase, then clock update p
 ## Worked example 1: the calendar at work on lesson 11's bank
 <!-- bite: 8a3e8ed1-2d54-4eaf-9698-60922726122a -->
 
-**Setup.** Trace Arena's two phases on the bank arrivals at $0$, $3$, $4$ minutes with $5$‑minute service (lesson 11).
+**Setup.** Trace Arena's two phases on the bank arrivals at $0$, $3$, $4$ minutes with $5$‑minute service ([[systems-simulation/11-discrete-event-simulation|lesson 11]]).
 
 1. **Movement:** the arrival at $0$ is active, seizes the teller, and becomes time‑delayed until $5$; the clock jumps to $3$.
 2. **Movement:** the $3$‑minute arrival is condition‑delayed (teller busy); clock to $4$, ditto. At $5$ the first customer departs and the queued second becomes active in the same moment, one entity at a time.
@@ -55,7 +55,7 @@ Arena's event calendar is that clerk: entity movement phase, then clock update p
 ## How time moves
 <!-- bite: 9ee194b7-86ad-4e0e-ba3a-d0a37030f6ad -->
 
-1. Time jumps from one scheduled event to the next, using an **event calendar**, the same idea as the event list of lesson 11.
+1. Time jumps from one scheduled event to the next, using an **event calendar**, the same idea as the event list of [[systems-simulation/11-discrete-event-simulation|lesson 11]].
 2. Processing alternates between two phases. In the **entity movement phase**, the active entity moves through modules until it hits a delay. In the **clock update phase**, the clock jumps to the next event on the calendar.
 3. **Only one entity moves at a time,** even when many events share a moment.
 
@@ -91,7 +91,7 @@ Two to remember: entities arriving from a CREATE start **time-delayed** (waiting
 ## The run controller
 <!-- bite: ddb8803d-abdd-40f0-8a48-c2fca965079b -->
 
-The **run controller** lets you step through a run, trace entities and inspect variables. It is how tracing, stepping and breakpoints (lesson 33) are done in Arena, so it is the verification tool.
+The **run controller** lets you step through a run, trace entities and inspect variables. It is how tracing, stepping and breakpoints ([[systems-simulation/33-verification-and-validation-1|lesson 33]]) are done in Arena, so it is the verification tool.
 
 ## Worked example 3: the activity diagram
 <!-- bite: 205c5c6d-71ba-43d6-ae43-84c3b4943401 -->
@@ -137,7 +137,7 @@ END PROCESS
 DISPOSE customer
 ```
 
-Each line becomes one Arena module, or one setting inside the PROCESS module. Lesson 39 builds exactly this.
+Each line becomes one Arena module, or one setting inside the PROCESS module. [[systems-simulation/39-arena-3|Lesson 39]] builds exactly this.
 
 ## Seeing worked example 5
 <!-- bite: 6b8b482f-d0c0-448c-82e3-5e400a118f20 -->
@@ -160,7 +160,7 @@ The model is designed. Next lesson builds it in Arena step by step, sets the run
 <!-- bite: b05628f9-e24d-4757-bd8a-58c7b9832bf3 -->
 
 - **One entity at a time is a modelling convention.** Simultaneous events are ordered by Arena's phases, so tie behaviour comes from the engine, not from physics.
-- **Pseudo-code hides the data modules.** Worked example 5's three lines still need RESOURCE and QUEUE definitions filled in the spreadsheet (lesson 37).
+- **Pseudo-code hides the data modules.** Worked example 5's three lines still need RESOURCE and QUEUE definitions filled in the spreadsheet ([[systems-simulation/37-arena-1|lesson 37]]).
 - **Dormant entities need explicit logic.** Nothing wakes them automatically; a model that forgets the wake‑up strands entities forever.
 
 ## Check your understanding
@@ -314,8 +314,8 @@ You can explain how Arena moves time, name the entity states and draw an activit
 
 **Level:** Beginner to intermediate. **Covers:** the event calendar and the two phases, the five entity states, the run controller, the activity diagram and its pseudo-code.
 
-**Where it sits:** lesson 38 of 49, part 2 of 4 on Arena.
+**Where it sits:** part 2 of 4 on Arena.
 
 **Source:** the author's own SSG 517 study notes, section 8. The diagram comes from `scripts/diagrams/systems_simulation.py`.
 
-Brought to standard on 2026-12-14: a question opening line, an everyday-picture bite and numbered terms lists; five traced worked examples (the event calendar on lesson 11's bank, one customer through the five states, the activity diagram, its car‑wash redrawing, and pseudo‑code mapped to modules) each pictured from `scripts/diagrams/systems_simulation.py`; pitfalls extended from three to six, a limits bite, a Previous link in Related, and a worked-problems quiz taking the lesson from 5 to 9 questions.
+Brought to standard on 2026-12-14: a question opening line, an everyday-picture bite and numbered terms lists; five traced worked examples (the event calendar on [[systems-simulation/11-discrete-event-simulation|lesson 11]]'s bank, one customer through the five states, the activity diagram, its car‑wash redrawing, and pseudo‑code mapped to modules) each pictured from `scripts/diagrams/systems_simulation.py`; pitfalls extended from three to six, a limits bite, a Previous link in Related, and a worked-problems quiz taking the lesson from 5 to 9 questions.

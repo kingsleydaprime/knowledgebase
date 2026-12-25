@@ -28,7 +28,7 @@ The choosing lesson is done. Now build the SQLAlchemy version of the menu store,
 ## Where we stopped
 <!-- bite: 0b503fd1-91ae-4824-b234-ee38ce1063f1 -->
 
-Lesson 013 left the app on asyncpg: pool in the lifespan, `PgMenuRepository` and `PgOrdersRepository` behind their protocols, migrations owned by the runner in `scripts/migrate.py`. This detour keeps all of that except one construction line. If you find yourself editing a service or a route in this lesson, stop: that is the detour leaking.
+[[backend/frameworks/fastapi/02-the-core-backend/013-data-with-postgres-3|Lesson 013]] left the app on asyncpg: pool in the lifespan, `PgMenuRepository` and `PgOrdersRepository` behind their protocols, migrations owned by the runner in `scripts/migrate.py`. This detour keeps all of that except one construction line. If you find yourself editing a service or a route in this lesson, stop: that is the detour leaking.
 
 ## Terms used in this lesson
 <!-- bite: c4ec1af5-8382-4bff-a66b-3cd0a9dcdde0 -->
@@ -46,7 +46,7 @@ Lesson 013 left the app on asyncpg: pool in the lifespan, `PgMenuRepository` and
 uv add "sqlalchemy[asyncio]"
 ```
 
-The `[asyncio]` extra pulls in `asyncpg` (already present) and `greenlet`, the bridge from lesson 014. Check the import works before writing anything else:
+The `[asyncio]` extra pulls in `asyncpg` (already present) and `greenlet`, the bridge from [[backend/frameworks/fastapi/02-the-core-backend/014-do-you-need-an-orm|lesson 014]]. Check the import works before writing anything else:
 
 ```bash
 uv run python -c "import sqlalchemy; print(sqlalchemy.__version__)"
@@ -112,7 +112,7 @@ def is_fk_violation(err: IntegrityError) -> bool:
 
 Two things to understand before using it:
 
-1. **`expire_on_commit=False`** is the FastAPI setting from lesson 014: values stay readable after a commit instead of expiring into a lazy reload (which async would refuse). Without it, returning a mapped `Dish` built from an expired row is a `MissingGreenlet` waiting to happen.
+1. **`expire_on_commit=False`** is the FastAPI setting from [[backend/frameworks/fastapi/02-the-core-backend/014-do-you-need-an-orm|lesson 014]]: values stay readable after a commit instead of expiring into a lazy reload (which async would refuse). Without it, returning a mapped `Dish` built from an expired row is a `MissingGreenlet` waiting to happen.
 2. **Errors arrive wrapped.** SQLAlchemy catches the asyncpg exception and re-raises it inside its own `IntegrityError`; the original sits at `err.orig`, with the same `sqlstate`. `is_fk_violation` is the one conversion the menu store needs — the exact counterpart of catching `ForeignKeyViolationError` in Data with PostgreSQL 2, one layer of wrapping further out.
 
 ## Step 4: the menu store, made by SQLAlchemy Core
@@ -217,7 +217,7 @@ The swap, pictured: one construction line in the lifespan changes, everything ab
 ## Step 5: connect it, swap one line, watch the log
 <!-- bite: e4b258c0-a277-4541-aca9-e3cd0f98dd13 -->
 
-In `app/factory.py`'s lifespan, the engine joins the pool (two connection holders, briefly — the budget point from lesson 014, and harmless at this scale; the detour's whole purpose is comparing, and 014b finishes the switch):
+In `app/factory.py`'s lifespan, the engine joins the pool (two connection holders, briefly — the budget point from [[backend/frameworks/fastapi/02-the-core-backend/014-do-you-need-an-orm|lesson 014]], and harmless at this scale; the detour's whole purpose is comparing, and 014b finishes the switch):
 
 ```python
 # inside lifespan(), after the pool is created
@@ -358,4 +358,4 @@ The menu store is SQLAlchemy's now, behind the unchanged protocol, and the 409 s
 <!-- bite: d225c9e0-0e1c-4137-acfc-3f28139265df -->
 
 - **Not run yet:** written from the Axum detour's shape (hand-written table descriptions checked against migration files, one error bridge, one swapped construction line) in SQLAlchemy Core/asyncio idiom, and not run. Live-check risks: `sqlalchemy[asyncio]` extra contents and version, `create_async_engine` pool argument names, `result.mappings()` behaviour on `RETURNING`, `IntegrityError.orig` sqlstate access, and the `postgres://` → `postgresql+asyncpg://` rewrite.
-- **Level:** Intermediate, optional. Optional lesson 014a in [[backend/frameworks/fastapi/index|FastAPI]], taken after lesson 014; the main track continues at 015 with asyncpg. Written against SQLAlchemy 2.x async (the `[asyncio]` extra) and PostgreSQL 17.
+- **Level:** Intermediate, optional. Optional lesson 014a in [[backend/frameworks/fastapi/index|FastAPI]], taken after [[backend/frameworks/fastapi/02-the-core-backend/014-do-you-need-an-orm|lesson 014]]; the main track continues at 015 with asyncpg. Written against SQLAlchemy 2.x async (the `[asyncio]` extra) and PostgreSQL 17.

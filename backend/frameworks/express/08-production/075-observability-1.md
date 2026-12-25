@@ -337,4 +337,4 @@ But logs answer questions about one event. "How many payments failed in the last
 ## About this lesson
 <!-- bite: 332b2ba9-8abc-478a-bd82-3d9909d16611 -->
 
-**Level:** Advanced. Lesson 75, part 1 of 3 on observability, in [[backend/frameworks/express/index|Express]]. Covers logs, metrics and traces, structured JSON logging with pino, levels, redaction of secrets and personal data, request logging with pino-http and child loggers, carrying one id through HTTP, gRPC metadata and event envelopes, what to log and what not to, and testing redaction. Split from the single "Observability" lesson on 2026-12-10.
+**Level:** Advanced. Part 1 of 3 on observability, in [[backend/frameworks/express/index|Express]]. Covers logs, metrics and traces, structured JSON logging with pino, levels, redaction of secrets and personal data, request logging with pino-http and child loggers, carrying one id through HTTP, gRPC metadata and event envelopes, what to log and what not to, and testing redaction. Split from the single "Observability" lesson on 2026-12-10.

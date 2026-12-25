@@ -20,12 +20,12 @@ After this lesson you will be able to:
 ## What professional practice is
 <!-- bite: 3fd12be2-5fb5-4391-924f-15272ed9c28a -->
 
-Everything up to now has been about designing the product. Professional practice is about how the engineer behaves while doing it. A brilliant design can still cause harm, be copied, run months late, or become impossible to fix because nobody recorded why it was made that way. This lesson covers the duties, the protection of ideas, the running of a team, and the records. Lesson 36 then covers how engineers communicate.
+Everything up to now has been about designing the product. Professional practice is about how the engineer behaves while doing it. A brilliant design can still cause harm, be copied, run months late, or become impossible to fix because nobody recorded why it was made that way. This lesson covers the duties, the protection of ideas, the running of a team, and the records. [[engineering-design-and-prototyping/36-technical-communication|Lesson 36]] then covers how engineers communicate.
 
 ## The engineer's duties
 <!-- bite: 8b3f391f-a5a4-4259-a5c7-5014aedb7ec8 -->
 
-Codes of ethics (lesson 19) agree on the core duties:
+Codes of ethics ([[engineering-design-and-prototyping/19-considerations-of-good-design-3|lesson 19]]) agree on the core duties:
 
 1. **Public safety first:** hold the safety, health and welfare of the public above the client's or employer's wishes.
 2. **Competence:** only take on work you are qualified for, and keep learning (**continuing professional development**).
@@ -66,7 +66,7 @@ Two practical habits:
 
 1. **Design log or engineering notebook:** a dated record of ideas, calculations, test results and decisions, including the ones that didn't work. It shows how the design developed, helps prove when an invention was made, and lets someone else pick up the work.
 2. **Revision control:** every drawing and model has a revision letter or number (A, B, C). Only the current revision is used for making parts, and old ones are marked superseded.
-3. **Engineering change notice (ECN):** a formal record of each change after a design is released: what changed, why, and who approved it. It is the paperwork side of change control (lesson 07).
+3. **Engineering change notice (ECN):** a formal record of each change after a design is released: what changed, why, and who approved it. It is the paperwork side of change control ([[engineering-design-and-prototyping/07-requirements-engineering|lesson 07]]).
 4. **Bill of materials (BOM):** the list of every part, with numbers and quantities.
 
 ## Common pitfalls
@@ -168,6 +168,6 @@ You can state an engineer's duties, choose the right IP protection, run reviews 
 
 **Level:** Beginner. **Covers:** professional duties, COREN, NSE and product liability, the kinds of intellectual property, prior art and NDAs, teams, plans, design reviews and minutes, and design logs, revision control, ECNs and the BOM.
 
-**Where it sits:** lesson 35 of 42, in part 9 (making it and working as a professional).
+**Where it sits:** in part 9 (making it and working as a professional).
 
 **Source:** written from general engineering practice, because the SSG 532 lecture notes cover codes of ethics but not wider professional practice; it is on the official course outline. The IP durations are rough and vary by country; check Nigerian law for exact terms.

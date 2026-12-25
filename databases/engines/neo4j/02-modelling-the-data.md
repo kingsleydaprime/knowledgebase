@@ -37,12 +37,12 @@ This is the Mama Put data layer taking its graph shape: five `Customer` nodes, s
 
 Think of the graph as the shop wall with photographs pinned up: people (customers), dishes (menu cards) and paper slips (orders and payments). Between the photographs hang labelled strings — "Ada placed slip 1", "slip 1 contains two Jollof". A question about the shop becomes a walk along strings instead of a hunt through filing cabinets, and a fact about one string, such as the quantity on it, is written on a tag tied to that string.
 
-**Where the picture stops working.** Photograph walls have no types and no memory limits, and a string's tag cannot be checked by the wall. Neo4j relationships are typed records with their own properties, labels are quiet tags the server can index, and — lesson 05's warning — nothing stops two identical photographs being pinned up unless a constraint or a careful `MERGE` prevents it. The worked examples count the photographs and strings before choosing where each fact lives.
+**Where the picture stops working.** Photograph walls have no types and no memory limits, and a string's tag cannot be checked by the wall. Neo4j relationships are typed records with their own properties, labels are quiet tags the server can index, and — [[databases/engines/neo4j/05-transactions-and-concurrency|lesson 05]]'s warning — nothing stops two identical photographs being pinned up unless a constraint or a careful `MERGE` prevents it. The worked examples count the photographs and strings before choosing where each fact lives.
 
 ## Where we stopped
 <!-- bite: 0bd5f891-bb09-4513-a348-186fbb2eb0cf -->
 
-Lesson 01 ended with an empty database and a proven connection: the model count was $0$ nodes. This lesson creates every node and relationship later lessons in this subject query: the five customers, six dishes, eight orders, seven payments, and the 23 relationships between them.
+[[databases/engines/neo4j/01-installing-neo4j-and-connecting|Lesson 01]] ended with an empty database and a proven connection: the model count was $0$ nodes. This lesson creates every node and relationship later lessons in this subject query: the five customers, six dishes, eight orders, seven payments, and the 23 relationships between them.
 
 ## Terms used in this lesson
 <!-- bite: 3a9f46e4-bcf0-42ea-b5d1-498fd712ed88 -->
@@ -65,7 +65,7 @@ CREATE (:Order {id: 1, status: 'ready', fulfilment: 'delivery', totalNaira: 3000
 CREATE (:Payment {id: 1, amountNaira: 3000, status: 'paid'})
 ```
 
-The one-line-per-kind statements above are fragments of the full seed. The full seed script lives in the diagram script's model (`scripts/diagrams/db_engines_neo4j.py`), and lesson 03's practice asks you to type the whole thing. Money stays whole naira, the same discipline as every other engine subject, so totals add exactly: the eight seeded orders sum to 23400, and the seven live (non-cancelled) orders sum to the canonical $\mathbf{21900}$.
+The one-line-per-kind statements above are fragments of the full seed. The full seed script lives in the diagram script's model (`scripts/diagrams/db_engines_neo4j.py`), and [[databases/engines/neo4j/03-querying|lesson 03]]'s practice asks you to type the whole thing. Money stays whole naira, the same discipline as every other engine subject, so totals add exactly: the eight seeded orders sum to 23400, and the seven live (non-cancelled) orders sum to the canonical $\mathbf{21900}$.
 
 ## 2. Relationships with properties: where the order line lives
 <!-- bite: 19296fe5-92e8-4fef-86d7-f96b04999204 -->
@@ -79,7 +79,7 @@ MATCH (o:Order {id: 3}), (d:Dish {id: 1})
 CREATE (o)-[:CONTAINS {quantity: 3, priceNaira: 1500}]->(d)
 ```
 
-Read the direction as a sentence: customer *placed* order, order *contains* dish. The arrow is part of the meaning — lesson 03 matches it forwards, backwards and undirected, and each reading answers a different English question. A payment hangs off its order with `HAS_PAYMENT`, carrying no properties in this teaching graph because the payment node itself holds amount and status. Relationship properties are the modelling decision this subject exists to teach: put a fact on the relationship exactly when the fact is about the connection.
+Read the direction as a sentence: customer *placed* order, order *contains* dish. The arrow is part of the meaning — [[databases/engines/neo4j/03-querying|lesson 03]] matches it forwards, backwards and undirected, and each reading answers a different English question. A payment hangs off its order with `HAS_PAYMENT`, carrying no properties in this teaching graph because the payment node itself holds amount and status. Relationship properties are the modelling decision this subject exists to teach: put a fact on the relationship exactly when the fact is about the connection.
 
 ## 3. Labels with multiplicity: tags, not copies
 <!-- bite: 44afb7a3-1078-432e-a3ef-e7c57d7891a8 -->
@@ -91,7 +91,7 @@ MATCH (c:Customer {name: 'Ada Okafor'})
 SET c:VIP
 ```
 
-After that modelled write, `(c:Customer)` still counts $5$ and `(c:Customer:VIP)` counts $1$: one node, two ways to find it. Labels are how Cypher's `MATCH (c:Customer)` finds its starting points cheaply (lesson 04 indexes the properties inside a label), and the `SET` above is the first write verb of lesson 03's update patterns. The sentence to keep: labels classify, properties describe, relationships connect — three different jobs that beginners merge into one and then cannot separate when a query surprises them.
+After that modelled write, `(c:Customer)` still counts $5$ and `(c:Customer:VIP)` counts $1$: one node, two ways to find it. Labels are how Cypher's `MATCH (c:Customer)` finds its starting points cheaply ([[databases/engines/neo4j/04-indexes|lesson 04]] indexes the properties inside a label), and the `SET` above is the first write verb of [[databases/engines/neo4j/03-querying|lesson 03]]'s update patterns. The sentence to keep: labels classify, properties describe, relationships connect — three different jobs that beginners merge into one and then cannot separate when a query surprises them.
 
 ## Worked example 1: counting the seeded graph by label
 <!-- bite: bdd578be-7fc5-4af4-84a7-15c59d3baa43 -->
@@ -153,7 +153,7 @@ Order 8 the same way: $4 \times 900 = \mathbf{3600}$. Each equals its order's `t
 
 $$\text{out-degree} = 1 + 1 + 1 = \mathbf{3}$$
 
-Three `PLACED` records leave Ada. The same count read backwards is lesson 06's index-free adjacency in miniature: the store chains these three records from Ada's node record, so finding them never scans the other $23 - 3 = 20$ relationships. Degree is a stored fact of the graph's shape, not a computed guess.
+Three `PLACED` records leave Ada. The same count read backwards is [[databases/engines/neo4j/06-how-it-stores-data|lesson 06]]'s index-free adjacency in miniature: the store chains these three records from Ada's node record, so finding them never scans the other $23 - 3 = 20$ relationships. Degree is a stored fact of the graph's shape, not a computed guess.
 
 ![The full modelled graph draws five customers, eight orders, six dishes and seven payments joined by labelled relationships.](images/neo-02-mama-put-graph.svg)
 
@@ -171,7 +171,7 @@ Three `PLACED` records leave Ada. The same count read backwards is lesson 06's i
 
 **Put in the values:** Before: Customer $5$, Customer:VIP $0$.
 
-Mark Ada, then recount. Customer is still $\mathbf{5}$ — the same five nodes, one now also tagged. Customer:VIP is $\mathbf{1}$ — Ada alone. A label is a tag on the node record, not a second node and not a copy of its properties; lesson 03's `REMOVE c:VIP` undoes the tag while the customer sails on untouched.
+Mark Ada, then recount. Customer is still $\mathbf{5}$ — the same five nodes, one now also tagged. Customer:VIP is $\mathbf{1}$ — Ada alone. A label is a tag on the node record, not a second node and not a copy of its properties; [[databases/engines/neo4j/03-querying|lesson 03]]'s `REMOVE c:VIP` undoes the tag while the customer sails on untouched.
 
 ![Three boxes show Ada keeping her single Customer label, gaining a second VIP label, then matching under either label.](images/neo-02-multi-label.svg)
 
@@ -182,14 +182,14 @@ Mark Ada, then recount. Customer is still $\mathbf{5}$ — the same five nodes, 
 2. **Copying the current price into history by reference.** `CONTAINS` snapshots `priceNaira` at order time. Reading today's dish price backwards rewrites yesterday's takings when the menu price changes.
 3. **Making a node per fact too eagerly.** A node per tag, per city or per status explodes the graph with bookkeeping entities. Nodes are for things questions start from or hang facts on; labels and properties cover the rest.
 4. **Assuming one label per node.** Labels multiply quietly. A query matching `(n)` without a label sees every kind at once, VIPs included; say which label you meant.
-5. **Forgetting direction is meaning.** `(c)-[:PLACED]->(o)` and `(o)-[:PLACED]->(c)` are different claims. Lesson 03 matches directions deliberately; modelling them carelessly makes every later pattern a lie.
+5. **Forgetting direction is meaning.** `(c)-[:PLACED]->(o)` and `(o)-[:PLACED]->(c)` are different claims. [[databases/engines/neo4j/03-querying|Lesson 03]] matches directions deliberately; modelling them carelessly makes every later pattern a lie.
 6. **Storing money anywhere but whole naira.** The same discipline as the relational subject: integer naira on dish, order, payment and the `CONTAINS` snapshot, so line values add exactly to the canonical 21900.
 
 ## Limits: where this lesson bends
 <!-- bite: bd7f4016-066f-4bdf-a32d-3382d505b011 -->
 
-- **No schema declares the graph.** Neo4j happily stores a dish missing `priceNaira` until a query trips over its absence. The seed script is the contract; lesson 04's constraints enforce only the uniqueness this subject declares.
-- **One dish line per seeded order is a teaching simplification.** Real orders contain several dishes; the model extends to several `CONTAINS` relationships per order with no shape change, and lesson 03's aggregations are written to survive it.
+- **No schema declares the graph.** Neo4j happily stores a dish missing `priceNaira` until a query trips over its absence. The seed script is the contract; [[databases/engines/neo4j/04-indexes|lesson 04]]'s constraints enforce only the uniqueness this subject declares.
+- **One dish line per seeded order is a teaching simplification.** Real orders contain several dishes; the model extends to several `CONTAINS` relationships per order with no shape change, and [[databases/engines/neo4j/03-querying|lesson 03]]'s aggregations are written to survive it.
 - **Payment linkage is one payment per live order here.** Failed attempts and retries would be further payment nodes or further relationships; the count 7 is the seed's, not a law of the model.
 - **Flexibility is the trap as well as the gift.** §2.4's graph framing promises first-class relationships; it does not promise that two writers will spell `PLACED` the same way. Naming discipline is application code's job.
 
@@ -289,7 +289,7 @@ Fresh numbers, same methods as the worked examples.
 
    <details><summary>Answer</summary>
 
-   Model answer: Chioma's Customer node, her `PLACED` relationships to her live Order nodes, and each order's `CONTAINS` line (quantity times snapshot priceNaira) summed — section 1, and lesson 03's aggregation pattern.
+   Model answer: Chioma's Customer node, her `PLACED` relationships to her live Order nodes, and each order's `CONTAINS` line (quantity times snapshot priceNaira) summed — section 1, and [[databases/engines/neo4j/03-querying|lesson 03]]'s aggregation pattern.
    </details>
 
 4. <!-- q: open id="b765aa01" -->
@@ -297,7 +297,7 @@ Fresh numbers, same methods as the worked examples.
 
    <details><summary>Answer</summary>
 
-   Model answer: out-degree $0$ — she is a Customer node with no outgoing `PLACED` relationships, worked example 3's counting read at zero. A label scan still finds her node; only traversals from her come back empty, which lesson 03's OPTIONAL MATCH handles.
+   Model answer: out-degree $0$ — she is a Customer node with no outgoing `PLACED` relationships, worked example 3's counting read at zero. A label scan still finds her node; only traversals from her come back empty, which [[databases/engines/neo4j/03-querying|lesson 03]]'s OPTIONAL MATCH handles.
    </details>
 
 ## Practice: build the seeded graph
@@ -335,4 +335,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: cc16ecce-1a07-41b0-ac97-b122de293dbe -->
 
-**Level:** Beginner. Lesson 02 of the Neo4j subject. Covers nodes, labels and properties, relationships carrying `placedAt`, `quantity` and snapshot `priceNaira`, the four-kind Mama Put graph design (26 nodes, 23 relationships), and multi-label nodes. Folded from the former NoSQL reference §6.2 concepts and §6.3 creation patterns, plus §2.4's graph framing (nodes as entities, edges as first-class citizens with properties), adapted to the canonical Mama Put seed and credited here in plain text rather than copied. **Written-not-run:** no `neo4j:5` image was present in local `docker images` when this subject was written and nothing was pulled, so every `CREATE` above is a written shape and every count (26 nodes, 23 relationships, 21900 live takings) is modelled in Python in `scripts/diagrams/db_engines_neo4j.py`, which asserts quantity-times-price equals total for all eight orders before drawing.
+**Level:** Beginner. Part of the Neo4j subject. Covers nodes, labels and properties, relationships carrying `placedAt`, `quantity` and snapshot `priceNaira`, the four-kind Mama Put graph design (26 nodes, 23 relationships), and multi-label nodes. Folded from the former NoSQL reference §6.2 concepts and §6.3 creation patterns, plus §2.4's graph framing (nodes as entities, edges as first-class citizens with properties), adapted to the canonical Mama Put seed and credited here in plain text rather than copied. **Written-not-run:** no `neo4j:5` image was present in local `docker images` when this subject was written and nothing was pulled, so every `CREATE` above is a written shape and every count (26 nodes, 23 relationships, 21900 live takings) is modelled in Python in `scripts/diagrams/db_engines_neo4j.py`, which asserts quantity-times-price equals total for all eight orders before drawing.

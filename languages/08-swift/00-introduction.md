@@ -15,7 +15,7 @@ By the end of this lesson you can:
 
 - say what Swift is for, and say plainly where it is not the natural choice outside Apple platforms;
 - name the route through this subject, from the first three lessons that set up the language model to the later lessons on language features, running several things at once, testing and working with older code;
-- say what to have ready before lesson 01 sets up the tools, and what you will have built by the end.
+- say what to have ready before [[languages/08-swift/01-installing-and-setting-up-swift|lesson 01]] sets up the tools, and what you will have built by the end.
 
 ## What Swift is
 <!-- bite: 2010edd4-3f9d-4d66-b504-ae6b74bea8e6 -->
@@ -40,11 +40,11 @@ Where the analogy stops working is that a real workshop depends on people rememb
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **A missing value is an optional.** You must unwrap it before use, so a forgotten check is caught before the app runs (lesson 02).
-2. **Structs are copied, classes are shared.** Most Swift types are structs, so changing one copy never surprises another part of the app (lessons 02 and 08).
-3. **ARC counts references.** An object is freed when nothing points to it, and two objects pointing at each other must be broken apart by hand (lesson 03).
-4. **Protocols describe abilities.** A type promises what it can do, and generic code works with any type that keeps the promise (lesson 04).
-5. **Actors protect shared data.** Only one task at a time can touch an actor's data, so concurrent code stays safe (lesson 10).
+1. **A missing value is an optional.** You must unwrap it before use, so a forgotten check is caught before the app runs ([[languages/08-swift/02-values-references-and-optionals|lesson 02]]).
+2. **Structs are copied, classes are shared.** Most Swift types are structs, so changing one copy never surprises another part of the app ([[languages/08-swift/02-values-references-and-optionals|lesson 02]] and [[languages/08-swift/08-structs-classes-and-initialisation|lesson 08]]).
+3. **ARC counts references.** An object is freed when nothing points to it, and two objects pointing at each other must be broken apart by hand ([[languages/08-swift/03-memory-and-arc|lesson 03]]).
+4. **Protocols describe abilities.** A type promises what it can do, and generic code works with any type that keeps the promise ([[languages/08-swift/04-protocols-and-generics|lesson 04]]).
+5. **Actors protect shared data.** Only one task at a time can touch an actor's data, so concurrent code stays safe ([[languages/08-swift/10-concurrency-and-actors|lesson 10]]).
 
 ## What you'll learn in this subject
 <!-- bite: c2ebf6bd-a7aa-4ff6-841f-439c1d73c0d8 -->
@@ -68,7 +68,7 @@ Then a three-part capstone, [[languages/08-swift/13-capstone-1-logwatch-swift-pa
 
 By the end you should be able to read ordinary Swift app code with the right questions in mind: is this shared or copied, is this value possibly missing, and has the risky part been made visible?
 
-**Have ready for lesson 01:** any computer (macOS, Linux or Windows), a terminal you can open, and about half an hour. A Mac matters only if you want iPhone apps; these lessons run anywhere Swift installs.
+**Have ready for [[languages/08-swift/01-installing-and-setting-up-swift|lesson 01]]:** any computer (macOS, Linux or Windows), a terminal you can open, and about half an hour. A Mac matters only if you want iPhone apps; these lessons run anywhere Swift installs.
 
 ## Check your understanding
 <!-- bite: 98b59819-e917-4c57-8d2c-532bed2355d1 -->
@@ -122,4 +122,4 @@ Done when you can summarise, in your own words, what Swift is for, why missing v
 ## About this lesson
 <!-- bite: 42786e5c-7931-47c6-8546-f14cd9842c4f -->
 
-**Level:** Beginner. **Covers:** what Swift is for, the route through the twelve lessons, and what to have ready in mind before lesson 01. **Sources:** the Swift subject index and lesson 01 in this subject.
+**Level:** Beginner. **Covers:** what Swift is for, the route through the twelve lessons, and what to have ready in mind before [[languages/08-swift/01-installing-and-setting-up-swift|lesson 01]]. **Sources:** the Swift subject index and lesson 01 in this subject.

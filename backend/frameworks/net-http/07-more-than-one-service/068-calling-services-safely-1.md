@@ -307,5 +307,5 @@ Deadlines and careful retries are in. But picture the API down for a full minute
 <!-- bite: d8cfcc7e-2901-46b0-99e4-ea796f4d83ae -->
 
 - **Not run yet:** brought to the standard on 2026-12-12 (question line, pictures, tagged quiz) without running the code again. Live checks are in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`.
-- **Level:** Advanced. Lesson 68, part 1 of 3 on calling other services safely, in [[backend/frameworks/net-http/index|net/http]]. Covers cascading failures and why slow is worse than down, deadlines with contexts and why Go propagates them automatically, and a generic retry helper with temporary-only codes, exponential backoff, jitter and deadline awareness.
+- **Level:** Advanced. Part 1 of 3 on calling other services safely, in [[backend/frameworks/net-http/index|net/http]]. Covers cascading failures and why slow is worse than down, deadlines with contexts and why Go propagates them automatically, and a generic retry helper with temporary-only codes, exponential backoff, jitter and deadline awareness.
 - **History:** part 1 of the old lesson *Calling Other Services Safely*, split on 2026-12-10 without re-checking the content; brought to the standard on 2026-12-12, its share of the old whole-topic quiz, Go list and mistakes split across parts 1–3.

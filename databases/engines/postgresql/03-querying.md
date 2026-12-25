@@ -37,7 +37,7 @@ Think of the evening report as Mama reading the day's notebook at close. First s
 ## Where we stopped
 <!-- bite: 2ed231b7-22c5-4e9e-b75c-1c78d3a64038 -->
 
-Lesson 02 ended with four seeded tables and three kinds of refusal learned. One order, Musa Bello's, is cancelled, and Ngozi Obi has no orders at all yet. Both facts will show up in this lesson's answers on purpose: the report must exclude the cancelled money and still list the customers who spent nothing.
+[[databases/engines/postgresql/02-modelling-the-data|Lesson 02]] ended with four seeded tables and three kinds of refusal learned. One order, Musa Bello's, is cancelled, and Ngozi Obi has no orders at all yet. Both facts will show up in this lesson's answers on purpose: the report must exclude the cancelled money and still list the customers who spent nothing.
 
 ## Terms used in this lesson
 <!-- bite: dfbcaa69-2b84-4a98-8e37-eeff86575eea -->
@@ -248,7 +248,7 @@ Try each one before you open the answer. Use the seeded eight orders unless a qu
    - [ ] Left joins cannot be filtered; use a union
    - [x] `WHERE` runs after the join and drops her null-filled row; the condition belongs in the `ON` clause
    - [ ] `COUNT` is the problem, not `WHERE`
-   - [ ] The status check from lesson 02 blocks it
+   - [ ] The status check from [[databases/engines/postgresql/02-modelling-the-data|lesson 02]] blocks it
 
    <details><summary>Answer</summary>
 
@@ -351,4 +351,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 8b2c976f-7af4-4550-9851-22f9098ab3d6 -->
 
-**Level:** Beginner to intermediate. Lesson 03 of the PostgreSQL subject. Covers session timezones and `AT TIME ZONE`, left joins with the filter in the `ON` clause, CTEs, and the window functions `SUM() OVER`, `RANK()`, `LAG()` with partitions and ordering. Every number was reproduced on scratch PostgreSQL 16.14 against the seeded dataset: 21900 live takings, per-customer totals 8800, 8600, 4500, 0, 0, the running line ending at 21900, dish ranks 1, 2, 3, 3, 5, and Ada's gaps of 15 minutes and 6 hours 20 minutes. Lesson commands pin `postgres:17`; display times in your session will read in your chosen zone.
+**Level:** Beginner to intermediate. Part of the PostgreSQL subject. Covers session timezones and `AT TIME ZONE`, left joins with the filter in the `ON` clause, CTEs, and the window functions `SUM() OVER`, `RANK()`, `LAG()` with partitions and ordering. Every number was reproduced on scratch PostgreSQL 16.14 against the seeded dataset: 21900 live takings, per-customer totals 8800, 8600, 4500, 0, 0, the running line ending at 21900, dish ranks 1, 2, 3, 3, 5, and Ada's gaps of 15 minutes and 6 hours 20 minutes. Lesson commands pin `postgres:17`; display times in your session will read in your chosen zone.

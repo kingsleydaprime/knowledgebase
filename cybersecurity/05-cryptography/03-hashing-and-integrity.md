@@ -27,7 +27,7 @@ After this lesson you will be able to:
 ## What hashing is
 <!-- bite: 74d826c0-e0a1-41f4-8743-9945650580de -->
 
-You've used hashes twice already in this course: bcrypt stored passwords as hashes, and the JWT in lesson 01 carried a hash-based signature. Hashing is the tool for integrity: it answers "is this exactly the data it should be?"
+You've used hashes twice already in this course: bcrypt stored passwords as hashes, and the JWT in [[cybersecurity/05-cryptography/01-what-is-cryptography|lesson 01]] carried a hash-based signature. Hashing is the tool for integrity: it answers "is this exactly the data it should be?"
 
 But a plain hash has a gap: anyone can compute one, so it can't tell you *who* made it. This lesson builds up to the fix, HMAC, which puts a secret key into the hash. It's how your payment provider proves a "payment received" message really came from them, and you'll build exactly that.
 
@@ -38,7 +38,7 @@ Think of a fingerprint. Every person has one, it's tiny compared to the whole pe
 
 A hash is a fingerprint for data. A whole film gives a 64-character hash. Change one pixel and the fingerprint is totally different.
 
-**Where the analogy stops working.** Anyone can take anyone's fingerprint. So if an attacker swaps the file *and* the fingerprint printed beside it, the check passes. A plain hash proves "this matches that fingerprint", not "this came from the right person". That's what HMAC (§4) and signatures (lesson 05) add.
+**Where the analogy stops working.** Anyone can take anyone's fingerprint. So if an attacker swaps the file *and* the fingerprint printed beside it, the check passes. A plain hash proves "this matches that fingerprint", not "this came from the right person". That's what HMAC (§4) and signatures ([[cybersecurity/05-cryptography/05-digital-signatures-and-pki|lesson 05]]) add.
 
 ## 1. What a cryptographic hash must do
 <!-- bite: 89b408ce-cd96-4d16-99a5-d7ff5fcb6ceb -->
@@ -78,7 +78,7 @@ sha256sum kali-linux.iso                       # prints the hash; compare it wit
 echo "<published-hash>  kali-linux.iso" | sha256sum -c     # prints: kali-linux.iso: OK
 ```
 
-Remember the analogy's limit, though. If an attacker controls the website, they change the file *and* the published hash, and your check passes. That's why serious projects also *sign* the hash list with a private key (lesson 05). The hash proves the file matches the list; the signature proves who wrote the list.
+Remember the analogy's limit, though. If an attacker controls the website, they change the file *and* the published hash, and your check passes. That's why serious projects also *sign* the hash list with a private key ([[cybersecurity/05-cryptography/05-digital-signatures-and-pki|lesson 05]]). The hash proves the file matches the list; the signature proves who wrote the list.
 
 ## Terms used in this lesson
 <!-- bite: 45d64bbf-f23f-4734-b236-8c02887dc3dd -->
@@ -230,7 +230,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The attacker can replace the file *and* change the listed hash to match it, so the check passes for the malicious file. A hash proves a file matches a list, not who made the list. The fix is a signature: the project signs the hash list with a private key kept off the website, and users verify it with the project's public key, which the attacker can't forge (lesson 05).
+   The attacker can replace the file *and* change the listed hash to match it, so the check passes for the malicious file. A hash proves a file matches a list, not who made the list. The fix is a signature: the project signs the hash list with a private key kept off the website, and users verify it with the project's public key, which the attacker can't forge ([[cybersecurity/05-cryptography/05-digital-signatures-and-pki|lesson 05]]).
 
    </details>
 

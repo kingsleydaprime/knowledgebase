@@ -463,5 +463,5 @@ Passwords now have a proper home: hashed with argon2id into PHC strings, compare
 <!-- bite: 14658077-5188-42cb-9b2d-60ee32a7829e -->
 
 - **Not run yet:** brought to the standard on 2026-12-11 (question line, pictures, quiz) without running the code again.
-- **Level:** Intermediate. Lesson 26, part 1 of 3 on authentication, in [[backend/frameworks/net-http/index|net/http]]. Covers storing passwords with argon2id in the PHC string format, constant-time comparison, sessions versus tokens and why Mama Put pairs a short token with a stored refresh token, the users/refresh_tokens/orders tables, and the auth package's types. Written for Go 1.24 or later and PostgreSQL 17.
+- **Level:** Intermediate. Part 1 of 3 on authentication, in [[backend/frameworks/net-http/index|net/http]]. Covers storing passwords with argon2id in the PHC string format, constant-time comparison, sessions versus tokens and why Mama Put pairs a short token with a stored refresh token, the users/refresh_tokens/orders tables, and the auth package's types. Written for Go 1.24 or later and PostgreSQL 17.
 - **History:** split from the old lesson *Authentication* on 2026-12-10 without re-checking; brought to the standard on 2026-12-11.

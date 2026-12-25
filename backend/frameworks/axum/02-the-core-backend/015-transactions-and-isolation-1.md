@@ -182,7 +182,7 @@ pub enum ChangeOutcome {
 }
 ```
 
-and the method joins the `OrderStore` trait. In `PgOrderStore`, lesson 013's transaction pattern carries it: begin, lock-read, guarded statement, write, commit — with every early return dropping `tx` into a rollback:
+and the method joins the `OrderStore` trait. In `PgOrderStore`, [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s transaction pattern carries it: begin, lock-read, guarded statement, write, commit — with every early return dropping `tx` into a rollback:
 
 ```rust
     async fn change_quantity(&self, id: i64, quantity: i32) -> Result<ChangeOutcome, StoreError> {
@@ -232,7 +232,7 @@ and the method joins the `OrderStore` trait. In `PgOrderStore`, lesson 013's tra
 
 Three things in that code are worth slowing down for.
 
-1. **`FOR UPDATE` locks only for this transaction.** The lock is released at `COMMIT` or `ROLLBACK` — the `DROP` rollback from lesson 013 included. That's why the read and the writes must be inside one transaction: a lock taken outside one ends with its statement.
+1. **`FOR UPDATE` locks only for this transaction.** The lock is released at `COMMIT` or `ROLLBACK` — the `DROP` rollback from [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]] included. That's why the read and the writes must be inside one transaction: a lock taken outside one ends with its statement.
 2. **The status check is inside the lock.** If the kitchen marks the order ready while the customer is editing, one of them waits for the other. The edit either sees `pending` and finishes, or sees `ready` and returns `TooLate`. Never both.
 3. **Giving portions back uses the same statement.** When `difference` is negative, `portions_left - (-2)` adds 2, and `portions_left >= -2` is always true. One statement for both directions. `(available OR $2 <= 0)` means a finished dish can still take portions back, but can't give more out.
 
@@ -378,5 +378,5 @@ But the kitchen still reads its numbers for the day in separate statements, each
 <!-- bite: f9f2dc56-6c56-475a-97ad-16c1d872b5d5 -->
 
 - **Not run yet:** written on 2026-12-12 without executing code. Listed with the live checks for this batch; follow the lesson in your Mama Put project, fix whatever the run shows in the lesson, then delete this line.
-- **Level:** Intermediate. Lesson 15, part 1 of 4 on transactions and isolation, in [[backend/frameworks/axum/index|Axum]]. Covers lost updates from client-side arithmetic and the relative `UPDATE` that fixes them, and `SELECT ... FOR UPDATE` for read-decide-write inside a transaction, editing a pending order safely with a `ChangeOutcome`. The read-only Repeatable Read snapshot is in [[backend/frameworks/axum/02-the-core-backend/016-transactions-and-isolation-2|Transactions and Isolation 2]]; the optional ORM detour (014a–014d) sits before this lesson and returns to these sqlx stores. Written against sqlx 0.9 and PostgreSQL 18.
+- **Level:** Intermediate. Part 1 of 4 on transactions and isolation, in [[backend/frameworks/axum/index|Axum]]. Covers lost updates from client-side arithmetic and the relative `UPDATE` that fixes them, and `SELECT ... FOR UPDATE` for read-decide-write inside a transaction, editing a pending order safely with a `ChangeOutcome`. The read-only Repeatable Read snapshot is in [[backend/frameworks/axum/02-the-core-backend/016-transactions-and-isolation-2|Transactions and Isolation 2]]; the optional ORM detour (014a–014d) sits before this lesson and returns to these sqlx stores. Written against sqlx 0.9 and PostgreSQL 18.
 - **Written:** split on 2026-12-12 (his call, over the ~3,300-word rule): step 3 moved to [[backend/frameworks/axum/02-the-core-backend/016-transactions-and-isolation-2|Transactions and Isolation 2]], and later lessons renumbered; brought to the standard with its batch the same day.

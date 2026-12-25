@@ -276,4 +276,4 @@ You can count a page's queries and move between the three tools without touching
 <!-- bite: c4ab1a5c-a8e9-43a0-b3ed-10dc74df3e14 -->
 
 - **Not run yet:** written on 2026-12-22 from the pgx v5, sqlc 1.31 and GORM 1.31 docs. Check in the logs that the three kitchen pages send $25$, $2$ and $1$ queries. The $3$ ms round trip is an example figure. The counts are asserted in `scripts/diagrams/backend_orm.py`.
-- **Level:** Intermediate. Lesson 014 of [[backend/frameworks/chi/index|Chi]]. Covers pgx, sqlc and GORM, counting queries, preload against join, and hiding the tool behind a store.
+- **Level:** Intermediate. Part of [[backend/frameworks/chi/index|Chi]]. Covers pgx, sqlc and GORM, counting queries, preload against join, and hiding the tool behind a store.

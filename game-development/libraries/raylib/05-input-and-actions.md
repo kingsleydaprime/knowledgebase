@@ -197,7 +197,7 @@ static void update(float dt) {
 }
 ```
 
-(delete the automatic rightward move and wrap from lesson 04; `x` now starts at 100 and is clamped to the window so she cannot walk off). The Makefile recipe gains `input.c`:
+(delete the automatic rightward move and wrap from [[game-development/libraries/raylib/04-the-game-loop-2|lesson 04]]; `x` now starts at 100 and is clamped to the window so she cannot walk off). The Makefile recipe gains `input.c`:
 
 ```text
 $(CC) $(CFLAGS) main.c loop.c input.c -o rooftop-runner $(LIBS)
@@ -338,5 +338,5 @@ You're done when `./test_input` passes, the box moves both ways by actions, Spac
 <!-- bite: 36f4b54b-7172-47b2-b354-1ce591d7bc1d -->
 
 - **Not run yet:** the game hasn't been run by you, so the printed `jump!` is what the code should do, not what you saw. Listed in `labs/README.md`, "Labs not run yet".
-- **Level:** beginner. Lesson 05 of [[game-development/libraries/raylib/index|raylib]]. Read [[game-development/05-input-and-actions|the core lesson]] alongside it.
+- **Level:** beginner. Part of [[game-development/libraries/raylib/index|raylib]]. Read [[game-development/05-input-and-actions|the core lesson]] alongside it.
 - **Written:** 2026-12-12.

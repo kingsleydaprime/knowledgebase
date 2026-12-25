@@ -9,7 +9,7 @@ id: 522c5f19-9273-4d40-8aa7-8a6216ec9ff6
 ## Before you start
 <!-- bite: eb752716-5ace-4759-96f0-ff88e9ffcfc7 -->
 
-You should be able to activate the `python-course/` environment and install its declared dev packages from [[languages/06-python/01-installing-and-setting-up-python|01 — Installing and Setting Up Python]], where `pyproject.toml` already declares a `dev` group holding pytest, ruff and mypy. You should also know what a type hint does not check from [[languages/06-python/08-typing-and-type-hints|08 — Typing and Type Hints]], and have met `with` blocks and exceptions from lessons 07 and 09.
+You should be able to activate the `python-course/` environment and install its declared dev packages from [[languages/06-python/01-installing-and-setting-up-python|01 — Installing and Setting Up Python]], where `pyproject.toml` already declares a `dev` group holding pytest, ruff and mypy. You should also know what a type hint does not check from [[languages/06-python/08-typing-and-type-hints|08 — Typing and Type Hints]], and have met `with` blocks and exceptions from [[languages/06-python/07-decorators-and-context-managers|lesson 07]] and [[languages/06-python/09-errors-and-exceptions|lesson 09]].
 
 After this lesson you will be able to:
 
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What testing and tooling are
 <!-- bite: 517b0e74-bbc3-41a5-bbee-1d6dca82c74b -->
 
-What protects a Python codebase where a compiled language is protected by its compiler? Lesson 08 ended with the uncomfortable half of that answer: the interpreter ignores annotations, so a wrong type, a renamed function, a missing argument all survive until runtime. **The tooling is what replaces compile-time checking**, and a codebase without it is genuinely harder to change than an equivalent one in a compiled language. Tests are the load-bearing half — they state what the code must do and fail loudly when it stops — and around them sit the smaller tools that keep the codebase tidy enough for those tests to stay readable: a linter and formatter, a type checker, coverage as a finder of gaps, and hooks that run the fast checks before every commit.
+What protects a Python codebase where a compiled language is protected by its compiler? [[languages/06-python/08-typing-and-type-hints|Lesson 08]] ended with the uncomfortable half of that answer: the interpreter ignores annotations, so a wrong type, a renamed function, a missing argument all survive until runtime. **The tooling is what replaces compile-time checking**, and a codebase without it is genuinely harder to change than an equivalent one in a compiled language. Tests are the load-bearing half — they state what the code must do and fail loudly when it stops — and around them sit the smaller tools that keep the codebase tidy enough for those tests to stay readable: a linter and formatter, a type checker, coverage as a finder of gaps, and hooks that run the fast checks before every commit.
 
 ## Think of it like this
 <!-- bite: 3540629b-3aef-4ca3-b1ae-8e9e8ed45bfa -->
@@ -33,7 +33,7 @@ Think of a theatre rehearsal before opening night. The dress rehearsal is the te
 ## Where we stopped
 <!-- bite: 146cd3d4-39e3-46a5-9855-e1e8128fd590 -->
 
-`python-course/` holds lessons 01–12, ending with `gil_cpu_timing.py`, `waiting_overlap.py` and `async_blocking.py`. Every one of those scripts was checked by running it once, by hand, in the lesson that introduced it — and nothing in the folder would catch a break if you edited one tomorrow. This lesson gives the folder its first `tests/` folder, three small modules for those tests to aim at, and the config that runs the suite with one command.
+`python-course/` holds [[languages/06-python/01-installing-and-setting-up-python|lesson 01]]–[[languages/06-python/12-concurrency-and-the-gil|lesson 12]], ending with `gil_cpu_timing.py`, `waiting_overlap.py` and `async_blocking.py`. Every one of those scripts was checked by running it once, by hand, in the lesson that introduced it — and nothing in the folder would catch a break if you edited one tomorrow. This lesson gives the folder its first `tests/` folder, three small modules for those tests to aim at, and the config that runs the suite with one command.
 
 ## Terms used in this lesson
 <!-- bite: 96c4012a-edc4-45ab-8d10-91013e6faa38 -->
@@ -106,7 +106,7 @@ def test_user_creation(db):    # ← requesting it by name
     assert db.count() == 1
 ```
 
-The `yield` is the same shape as lesson 07's context managers: before it is setup, after it is teardown, and the teardown runs on the failure path too. Worked example 2 runs this shape complete, on a stock list instead of a database.
+The `yield` is the same shape as [[languages/06-python/07-decorators-and-context-managers|lesson 07]]'s context managers: before it is setup, after it is teardown, and the teardown runs on the failure path too. Worked example 2 runs this shape complete, on a stock list instead of a database.
 
 ## Fixtures: scopes and where shared ones live
 <!-- bite: b0b03fd7-942b-4c97-b868-b0ad301a920a -->
@@ -193,12 +193,12 @@ ruff check --fix .        # lint, autofixing what it can
 ruff format .             # format
 ```
 
-Labelled, not run here: ruff was not installed in the environment used to verify this lesson, so these two commands are the configuration to copy into your project, not output captured from them. It is fast enough to run on every save, which is what makes it actually get used — that speed claim is ruff's own well-known selling point and is not measured in this lesson either. The `dev` group from lesson 01 already declares it, so in your activated environment it is one `pip install -e ".[dev]"` away.
+Labelled, not run here: ruff was not installed in the environment used to verify this lesson, so these two commands are the configuration to copy into your project, not output captured from them. It is fast enough to run on every save, which is what makes it actually get used — that speed claim is ruff's own well-known selling point and is not measured in this lesson either. The `dev` group from [[languages/06-python/01-installing-and-setting-up-python|lesson 01]] already declares it, so in your activated environment it is one `pip install -e ".[dev]"` away.
 
 ## The tooling: type checkers and coverage
 <!-- bite: 85d4e121-afcd-423a-9916-9e14ccfea162 -->
 
-**`mypy`** or **`pyright`** — static type checking → [[languages/06-python/08-typing-and-type-hints|note 08]]. Also declared in your `dev` group, also not run in this lesson's verification; lesson 08 is where their behaviour was exercised.
+**`mypy`** or **`pyright`** — static type checking → [[languages/06-python/08-typing-and-type-hints|note 08]]. Also declared in your `dev` group, also not run in this lesson's verification; [[languages/06-python/08-typing-and-type-hints|lesson 08]] is where their behaviour was exercised.
 
 **`pytest-cov`** — coverage:
 
@@ -213,7 +213,7 @@ Labelled likewise: `pytest-cov` was not installed in the verification environmen
 ## One config file for the tools
 <!-- bite: 0eaa7454-a4ca-4f61-95c3-34d4050f4f85 -->
 
-Everything configured in one place — add these sections to the `python-course/pyproject.toml` from lesson 01. The pytest sections below were run exactly as printed (testpaths, pythonpath, strict markers with the `slow` marker registered); the ruff and mypy sections make the same one-file promise but were not executed here, for the reason given in the previous section.
+Everything configured in one place — add these sections to the `python-course/pyproject.toml` from [[languages/06-python/01-installing-and-setting-up-python|lesson 01]]. The pytest sections below were run exactly as printed (testpaths, pythonpath, strict markers with the `slow` marker registered); the ruff and mypy sections make the same one-file promise but were not executed here, for the reason given in the previous section.
 
 ## One config file: the tool sections
 <!-- bite: 11985ebd-93c5-43d3-8f4f-d989cf846973 -->
@@ -556,7 +556,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   After every requesting test, on both paths — the `yield` shape is lesson 07's context-manager guarantee in test clothing. Once-per-session is `session` scope, and nothing here sets it.
+   After every requesting test, on both paths — the `yield` shape is [[languages/06-python/07-decorators-and-context-managers|lesson 07]]'s context-manager guarantee in test clothing. Once-per-session is `session` scope, and nothing here sets it.
 
    </details>
 
@@ -674,7 +674,7 @@ Try each one before you open the answer.
 
 In your own `python-course/` folder:
 
-1. Add a bug-fix test the right way round: pick one worked example from lessons 01–12, break its module copy on purpose in a scratch file, write the failing test first, confirm it fails for the reason you expect, then fix the copy and watch it pass. Keep the test in `tests/`.
+1. Add a bug-fix test the right way round: pick one worked example from [[languages/06-python/01-installing-and-setting-up-python|lesson 01]]–[[languages/06-python/12-concurrency-and-the-gil|lesson 12]], break its module copy on purpose in a scratch file, write the failing test first, confirm it fails for the reason you expect, then fix the copy and watch it pass. Keep the test in `tests/`.
 2. Parametrize one existing check from an earlier lesson script into at least three cases, including one edge case (zero, empty, or a boundary value).
 ## Practice — independent task: the loop and the linter
 <!-- bite: ee71ee59-0804-42f6-beca-ced87daf8bc5 -->

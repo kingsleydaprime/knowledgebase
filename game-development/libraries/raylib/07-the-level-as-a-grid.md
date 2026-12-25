@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What a tile map is
 <!-- bite: 4f9e2312-365b-44e1-9164-7d374ee0a59c -->
 
-How do you write a level down? Ada runs over a flat line at $y = 288$. The real level is 40 tiles wide and 11 tall, with rooftops, gaps, puff-puff to collect, a goat, a flag and her starting point — all in one text file you can edit in any editor. Now we load it, answers questions about it, and draws it. Colliding with it is lessons 08–09.
+How do you write a level down? Ada runs over a flat line at $y = 288$. The real level is 40 tiles wide and 11 tall, with rooftops, gaps, puff-puff to collect, a goat, a flag and her starting point — all in one text file you can edit in any editor. Now we load it, answers questions about it, and draws it. Colliding with it is [[game-development/libraries/raylib/08-collisions-1|lesson 08]]–[[game-development/libraries/raylib/09-collisions-2|lesson 09]].
 
 ## Terms used in this lesson
 <!-- bite: cb8ee330-2956-46e7-9eec-6edd43a3ad41 -->
@@ -50,7 +50,7 @@ The file is 11 rows of 40 characters. `#` is rooftop, `.` is sky, `*` is puff-pu
 
 ![Level 1 as a 40 by 11 grid of 32 px tiles, with rooftops, puff-puff, a goat, the flag and Ada's start; pixel (100, 200) is in tile (3, 6)](../../images/gd-level-grid.svg)
 
-Look at the bottom three rows: rooftops with two gaps. Ada will fall through those gaps in lesson 08. Until then she is still held up by the flat floor — she will visually sink 32 px into the top rooftop row, and lesson 08 is exactly the fix.
+Look at the bottom three rows: rooftops with two gaps. Ada will fall through those gaps in [[game-development/libraries/raylib/08-collisions-1|lesson 08]]. Until then she is still held up by the flat floor — she will visually sink 32 px into the top rooftop row, and [[game-development/libraries/raylib/08-collisions-1|lesson 08]] is exactly the fix.
 
 ## Step 2: the module
 <!-- bite: 653db1aa-698a-4946-a914-a4dcdc8e3d69 -->
@@ -174,7 +174,7 @@ int level_find_tiles(const Level *level, char kind, int *txs, int *tys, int max)
 }
 ```
 
-Three rules to notice, because lessons 08–09 lean on all of them:
+Three rules to notice, because [[game-development/libraries/raylib/08-collisions-1|lesson 08]]–[[game-development/libraries/raylib/09-collisions-2|lesson 09]] lean on all of them:
 
 - **Rows first:** `rows[ty][tx]`. Swapping them is the classic tile-map bug; everything still "works" and the level comes out transposed.
 - **Outside is defined, not an error:** left and right of the map are walls (`"#"`), above the map is sky, below it is a drop (`"."`). Ada can never leave the level sideways, and pits are lethal by falling out of the world, not by hitting an exception.
@@ -231,7 +231,7 @@ The puff-puff is inset 8 px in its tile so it reads as a collectable, not a tile
 $(CC) $(CFLAGS) main.c loop.c input.c player.c level.c -o rooftop-runner $(LIBS)
 ```
 
-**Done when** the window shows the left half of level 1 — 20 of its 40 columns, since the window is 20 tiles wide and the camera does not exist yet: rooftops with two gaps, floating platforms, and yellow puff-puff squares on them. Ada still floats on her old flat floor line, sunk into the rooftops; collisions come in lesson 08.
+**Done when** the window shows the left half of level 1 — 20 of its 40 columns, since the window is 20 tiles wide and the camera does not exist yet: rooftops with two gaps, floating platforms, and yellow puff-puff squares on them. Ada still floats on her old flat floor line, sunk into the rooftops; collisions come in [[game-development/libraries/raylib/08-collisions-1|lesson 08]].
 
 ## Step 4: test it
 <!-- bite: d6c2bf63-2ca9-4966-810b-e65706609cde -->
@@ -321,7 +321,7 @@ The level is on screen but Ada still falls through it (well — onto her old fla
 1. **`rows[tx][ty]`.** Rows come first: `rows[ty][tx]`. The transposed version compiles, runs, and draws a level nobody designed.
 2. **Pixels where tiles belong.** `level_tile_at(level, x, y)` with pixel coordinates instead of `level_to_tile(x)` first returns answers for the wrong cells, worst near the right edge where the outside-wall rule kicks in 32× too early.
 3. **Truncating negative pixels to tiles.** `(int)(px / TILE)` rounds toward zero, so pixel $-1$ lands in tile 0 instead of tile $-1$ — and the side walls leak. `floorf` rounds down, which is what "which tile is this pixel in" means.
-4. **Paths relative to wherever you launched from.** `"levels/level1.txt"` breaks when you run the game from another folder. Run it from the project folder (the lessons always do); anchoring a path to the program's own location is a shipping concern, lesson 19.
+4. **Paths relative to wherever you launched from.** `"levels/level1.txt"` breaks when you run the game from another folder. Run it from the project folder (the lessons always do); anchoring a path to the program's own location is a shipping concern, [[game-development/libraries/raylib/19-shipping-rooftop-runner|lesson 19]].
 
 ## Check your understanding
 <!-- bite: eef597c3-82a2-4ee3-bf1b-d28e443b839b -->
@@ -364,5 +364,5 @@ You're done when `./test_level` passes, the game draws the left half of level 1 
 <!-- bite: cc8c7cea-e62a-474e-a681-2c87c0086ff8 -->
 
 - **Not run yet:** the game hasn't been run by you, so the drawn level is what the code should show, not what you saw. Listed in `labs/README.md`, "Labs not run yet".
-- **Level:** beginner. Lesson 07 of [[game-development/libraries/raylib/index|raylib]]. Read [[game-development/07-tile-maps|the core lesson]] alongside it.
+- **Level:** beginner. Part of [[game-development/libraries/raylib/index|raylib]]. Read [[game-development/07-tile-maps|the core lesson]] alongside it.
 - **Written:** 2026-12-12.

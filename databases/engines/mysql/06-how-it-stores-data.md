@@ -32,12 +32,12 @@ InnoDB keeps the whole table inside one B-tree of sixteen-kilobyte pages, so how
 
 Think of the buffer pool as the countertop: the dishes in tonight's service sit there in reach, and the pantry shelves behind are the disk pages. Setting a dish on the counter is a page read; cooking on it is a modification, noted in the order book — the redo log — before the dish ever goes back to the shelf. If the kitchen power dies mid-service, the order book rebuilds the counter state exactly.
 
-**Where the picture stops working.** The counter holds a limited number of dishes chosen by a replacement policy you do not directly control, and the order book is not the delivery ledger: redo rebuilds this server's own pages after a crash, while the binary log in lesson 07 ships changes to other servers and lesson 08 replays it for point-in-time recovery. Two logs, two jobs, one word apart.
+**Where the picture stops working.** The counter holds a limited number of dishes chosen by a replacement policy you do not directly control, and the order book is not the delivery ledger: redo rebuilds this server's own pages after a crash, while the binary log in [[databases/engines/mysql/07-replication-and-scaling|lesson 07]] ships changes to other servers and [[databases/engines/mysql/08-backups-and-recovery|lesson 08]] replays it for point-in-time recovery. Two logs, two jobs, one word apart.
 
 ## Where we stopped
 <!-- bite: bf7b547f-e907-4fc9-b364-7d129c47f825 -->
 
-Lesson 05 ended with locks held in memory: snapshots, gap locks, a modelled deadlock. Underneath those locks sit pages. This lesson opens the file: the 50,000-order construction from lesson 04 becomes a stated page model, the guarded take becomes a write-path trace, and the snapshot reads become undo history.
+[[databases/engines/mysql/05-transactions-and-concurrency|Lesson 05]] ended with locks held in memory: snapshots, gap locks, a modelled deadlock. Underneath those locks sit pages. This lesson opens the file: the 50,000-order construction from [[databases/engines/mysql/04-indexes|lesson 04]] becomes a stated page model, the guarded take becomes a write-path trace, and the snapshot reads become undo history.
 
 ## Terms used in this lesson
 <!-- bite: 497a813d-df74-4a56-89e0-55405514a4da -->
@@ -51,22 +51,22 @@ Lesson 05 ended with locks held in memory: snapshots, gap locks, a modelled dead
 ## 1. Pages first: the clustered file
 <!-- bite: c212a84e-8d47-41b6-bc93-005dd4e98155 -->
 
-The default page size is sixteen kilobytes, a server-level choice made when the data directory is initialised; changing it later means rebuilding the data, which is lesson 09's cautionary tale rather than a dial to spin. Inside the page budget, leaf pages of the clustered tree hold full rows in key order, internal pages hold separator keys and child pointers, and the row format — DYNAMIC by default in the 8 line — stores long column values partly off-page when a row outgrows its leaf budget, keeping a pointer beside the key columns. The PostgreSQL subject's heap ordered rows by arrival; InnoDB's clustered tree orders them by primary key, which is why lesson 04's random-key warning was a storage warning: arrivals land where the key sorts, never simply at the end.
+The default page size is sixteen kilobytes, a server-level choice made when the data directory is initialised; changing it later means rebuilding the data, which is [[databases/engines/mysql/09-operating-it|lesson 09]]'s cautionary tale rather than a dial to spin. Inside the page budget, leaf pages of the clustered tree hold full rows in key order, internal pages hold separator keys and child pointers, and the row format — DYNAMIC by default in the 8 line — stores long column values partly off-page when a row outgrows its leaf budget, keeping a pointer beside the key columns. The PostgreSQL subject's heap ordered rows by arrival; InnoDB's clustered tree orders them by primary key, which is why [[databases/engines/mysql/04-indexes|lesson 04]]'s random-key warning was a storage warning: arrivals land where the key sorts, never simply at the end.
 
 ## 2. The write path: redo before pages
 <!-- bite: da02d86f-9aa2-4701-8bd8-0a4549150eeb -->
 
-A committed update travels four steps. The page is modified in the buffer pool. A redo record describing the change is appended to the redo log. At commit, the flush setting decides how hard the redo hits the disk: `innodb_flush_log_at_trx_commit` at 1 fsyncs the redo at every commit, the safe textbook posture; at 2 the write reaches the operating system at commit and the disk once a second; at 0 the log flushes periodically and a crash can take the last second of commits with it. Only later does the dirty data page itself flush to its file, bounded by checkpoints that keep the redo needed for recovery finite. Crash or restart, and redo replays onto the older page images to rebuild the committed state. Serving other servers is not this log's job at all — that is the binary log, lesson 07 — and recovering to a chosen moment is lesson 08's replay working on the other log.
+A committed update travels four steps. The page is modified in the buffer pool. A redo record describing the change is appended to the redo log. At commit, the flush setting decides how hard the redo hits the disk: `innodb_flush_log_at_trx_commit` at 1 fsyncs the redo at every commit, the safe textbook posture; at 2 the write reaches the operating system at commit and the disk once a second; at 0 the log flushes periodically and a crash can take the last second of commits with it. Only later does the dirty data page itself flush to its file, bounded by checkpoints that keep the redo needed for recovery finite. Crash or restart, and redo replays onto the older page images to rebuild the committed state. Serving other servers is not this log's job at all — that is the binary log, [[databases/engines/mysql/07-replication-and-scaling|lesson 07]] — and recovering to a chosen moment is [[databases/engines/mysql/08-backups-and-recovery|lesson 08]]'s replay working on the other log.
 
 ## 3. Undo: the versions snapshots read
 <!-- bite: 70cc7940-ac44-4de7-aec3-85ec8ca23afc -->
 
-Lesson 05's snapshot reads need the old versions to exist somewhere. InnoDB keeps them as undo history: when a row is updated, its previous image joins the undo chain, and a consistent read walks the chain back to the version visible in its snapshot. Rollback walks the same chain forwards. The price is retention: a long-running read transaction pins its snapshot's versions, undo grows, and the purge process that reclaims spent versions must wait. This is the concrete mechanism behind lesson 05's warning to keep transactions short — the lock story and the undo story are the same story told from two sides. Deleting a row follows the same path: the record is marked, becomes invisible to new snapshots, and its space returns only when purge passes and no snapshot still needs it.
+[[databases/engines/mysql/05-transactions-and-concurrency|Lesson 05]]'s snapshot reads need the old versions to exist somewhere. InnoDB keeps them as undo history: when a row is updated, its previous image joins the undo chain, and a consistent read walks the chain back to the version visible in its snapshot. Rollback walks the same chain forwards. The price is retention: a long-running read transaction pins its snapshot's versions, undo grows, and the purge process that reclaims spent versions must wait. This is the concrete mechanism behind [[databases/engines/mysql/05-transactions-and-concurrency|lesson 05]]'s warning to keep transactions short — the lock story and the undo story are the same story told from two sides. Deleting a row follows the same path: the record is marked, becomes invisible to new snapshots, and its space returns only when purge passes and no snapshot still needs it.
 
 ## 4. Splits, free space and rebuilds
 <!-- bite: 0b04d5bc-e8d2-47db-b055-52098a57078b -->
 
-When an insert lands in a full leaf, the page splits: entries redistribute across two pages, an internal separator rises, and the tree grows a level only when the root itself splits. Sorted appends — the `AUTO_INCREMENT` pattern — concentrate splits at the right edge, which is the clustered tree's happiest case. Deleted and purged space does not shrink files on the spot; it becomes free space inside pages and on free-page lists, reused by later inserts whose keys land there. `OPTIMIZE TABLE` rebuilds a table to reclaim that space wholesale, at the price of a full copy — a maintenance operation lesson 09 schedules deliberately rather than reaches for in a panic.
+When an insert lands in a full leaf, the page splits: entries redistribute across two pages, an internal separator rises, and the tree grows a level only when the root itself splits. Sorted appends — the `AUTO_INCREMENT` pattern — concentrate splits at the right edge, which is the clustered tree's happiest case. Deleted and purged space does not shrink files on the spot; it becomes free space inside pages and on free-page lists, reused by later inserts whose keys land there. `OPTIMIZE TABLE` rebuilds a table to reclaim that space wholesale, at the price of a full copy — a maintenance operation [[databases/engines/mysql/09-operating-it|lesson 09]] schedules deliberately rather than reaches for in a panic.
 
 Against the theory subject's other family: InnoDB updates rows in place in its tree, where the LSM design of [[databases/15-lsm-trees-1|15 — LSM Trees 1: Why Appends: The LSM Idea]] appends sorted runs and compacts them in the background. Same durability problem, opposite trade — in-place trees pay random writes and read-amplifying landings, log-structured designs pay write amplification and background merging. This subject lives on the in-place side.
 
@@ -75,7 +75,7 @@ Against the theory subject's other family: InnoDB updates rows in place in its t
 
 **Formula.** Modelled pages equal the ceiling of rows divided by assumed rows per page: pages $= \lceil \text{rows} / \text{rows per page} \rceil$, under assumptions stated beside the formula.
 
-**Knowns:** the lesson 04 construction has 50,000 orders. The model assumes a page size of 16384 bytes, the textbook default, and an assumed 80 rows per page — a teaching parameter chosen so the arithmetic is visible, not a measured InnoDB occupancy for this row shape.
+**Knowns:** the [[databases/engines/mysql/04-indexes|lesson 04]] construction has 50,000 orders. The model assumes a page size of 16384 bytes, the textbook default, and an assumed 80 rows per page — a teaching parameter chosen so the arithmetic is visible, not a measured InnoDB occupancy for this row shape.
 
 **Want:** the modelled page count $= ?$
 
@@ -88,7 +88,7 @@ Against the theory subject's other family: InnoDB updates rows in place in its t
 - Assumed rows per page: $\mathbf{80}$.
 - Modelled pages: $50000 / 80 = \mathbf{625}$ pages exactly, with no rounding needed.
 
-The picture states its assumptions as plainly as its result, because they are half the result: real InnoDB pages for these orders will hold whatever the row bytes, key sizes and fill history dictate, and lesson 04's fanout-100 tree model already gave a different leaf count for the same table under a different stated assumption. Both models agree on the lesson — tens of thousands of rows are hundreds of pages, and one lookup descends a few of them — and neither is a server observation. Your live `SHOW TABLE STATUS` row for the big copy is the first real page accounting.
+The picture states its assumptions as plainly as its result, because they are half the result: real InnoDB pages for these orders will hold whatever the row bytes, key sizes and fill history dictate, and [[databases/engines/mysql/04-indexes|lesson 04]]'s fanout-100 tree model already gave a different leaf count for the same table under a different stated assumption. Both models agree on the lesson — tens of thousands of rows are hundreds of pages, and one lookup descends a few of them — and neither is a server observation. Your live `SHOW TABLE STATUS` row for the big copy is the first real page accounting.
 
 ![Modelled page count for the constructed orders: 50000 rows at an assumed 80 rows per page gives 625 pages.](images/my-06-page-model.svg)
 
@@ -120,7 +120,7 @@ The capacity is a model parameter, four entries being a classroom size rather th
 
 **Formula.** The write path counts four modelled steps: modify the pooled page, append redo, flush redo at commit under the setting, flush the dirty page later. Durability at commit rests on step 3, not on the data page.
 
-**Knowns:** the lesson 05 guarded take removes 3 portions from dish 4 and commits. The lesson server models `innodb_flush_log_at_trx_commit` at 1, the safe textbook posture from the reference configuration.
+**Knowns:** the [[databases/engines/mysql/05-transactions-and-concurrency|lesson 05]] guarded take removes 3 portions from dish 4 and commits. The lesson server models `innodb_flush_log_at_trx_commit` at 1, the safe textbook posture from the reference configuration.
 
 **Want:** the step list, and which step makes the commit durable $= ?$
 
@@ -134,7 +134,7 @@ The capacity is a model parameter, four entries being a classroom size rather th
 - Step 3: commit fsyncs the redo under setting $\mathbf{1}$ — $\mathbf{this\ is\ the\ durability\ point}$.
 - Step 4: the dirty page flushes to disk later, on checkpoint schedule, and a crash before it replays step 2's record onto the older page.
 
-Four modelled steps, asserted as the ordered list in the script. The setting's alternatives are the reference's ladder: 2 writes redo to the operating system at commit and fsyncs about once a second, fast and usually safe; 0 flushes periodically, fastest and willing to lose recent commits in a crash. Which rung a production server chooses is a durability-versus-latency decision stated before the incident, lesson 09's ledger again. None of the timing is observed here; the step order is the textbook mechanism, queued for the live run's redo inspection.
+Four modelled steps, asserted as the ordered list in the script. The setting's alternatives are the reference's ladder: 2 writes redo to the operating system at commit and fsyncs about once a second, fast and usually safe; 0 flushes periodically, fastest and willing to lose recent commits in a crash. Which rung a production server chooses is a durability-versus-latency decision stated before the incident, [[databases/engines/mysql/09-operating-it|lesson 09]]'s ledger again. None of the timing is observed here; the step order is the textbook mechanism, queued for the live run's redo inspection.
 
 ![The modelled write path in four steps: modify the pooled page, append and flush redo, then flush the dirty page later.](images/my-06-write-path.svg)
 
@@ -156,26 +156,26 @@ Four modelled steps, asserted as the ordered list in the script. The setting's a
 - Working-set pages: $\mathbf{625}$.
 - Hit share: $125 / 625 = \mathbf{20}$ percent of modelled touches.
 
-Read the number as a floor built on a deliberately hostile assumption: uniform touches are the worst case for any cache, and real order workloads touch recent pages and hot indexes far more than cold ones, which is why `innodb_buffer_pool_size` sizing in lesson 09 targets the working set a workload actually cycles through. The reference's guideline — a pool around seventy to eighty percent of the machine's memory on a dedicated server — is filed there as a starting posture to verify, never as a measurement. The script asserts the division; your server's buffer pool statistics are the live version of this count.
+Read the number as a floor built on a deliberately hostile assumption: uniform touches are the worst case for any cache, and real order workloads touch recent pages and hot indexes far more than cold ones, which is why `innodb_buffer_pool_size` sizing in [[databases/engines/mysql/09-operating-it|lesson 09]] targets the working set a workload actually cycles through. The reference's guideline — a pool around seventy to eighty percent of the machine's memory on a dedicated server — is filed there as a starting posture to verify, never as a measurement. The script asserts the division; your server's buffer pool statistics are the live version of this count.
 
 ![Modelled buffer-pool hits at a stated pool size: 125 pooled pages of a 625-page working set give a 20 percent uniform hit share.](images/my-06-buffer-pool.svg)
 
 ## Common pitfalls
 <!-- bite: ed13ab0a-8ec9-430d-ad5b-bd79fd60ae72 -->
 
-1. **Confusing redo with the binary log.** Redo is this server's crash-recovery log for its own pages. The binary log ships changes to replicas and feeds point-in-time recovery. Different files, different jobs, lessons 07 and 08.
+1. **Confusing redo with the binary log.** Redo is this server's crash-recovery log for its own pages. The binary log ships changes to replicas and feeds point-in-time recovery. Different files, different jobs, [[databases/engines/mysql/07-replication-and-scaling|lesson 07]] and [[databases/engines/mysql/08-backups-and-recovery|lesson 08]].
 2. **Expecting deleted space to shrink the file at once.** Purge frees space for reuse inside pages and on free lists. The tablespace file keeps its size until a rebuild reclaims it wholesale.
-3. **Treating undo as a backup.** Undo holds previous versions for snapshots and rollback inside the live server. It cannot restore a dropped table or a wrongly deleted database; that is lesson 08.
+3. **Treating undo as a backup.** Undo holds previous versions for snapshots and rollback inside the live server. It cannot restore a dropped table or a wrongly deleted database; that is [[databases/engines/mysql/08-backups-and-recovery|lesson 08]].
 4. **Assuming the buffer pool guarantees hits.** The pool caches what fits and evicts under pressure. A working set larger than the pool, touched uniformly, misses most of the time — worked example 4's arithmetic.
 5. **Changing flashy settings without the rebuild cost.** The page size is chosen at data-directory initialisation. Rebuilding a production data directory to change it is a project, not a variable edit.
-6. **Blaming the tree for a random key's behaviour.** Random-ordered keys scatter inserts and splits through the clustered tree. The pages are doing exactly what the key order asks; lesson 04's pitfall and this lesson's splits are one warning.
+6. **Blaming the tree for a random key's behaviour.** Random-ordered keys scatter inserts and splits through the clustered tree. The pages are doing exactly what the key order asks; [[databases/engines/mysql/04-indexes|lesson 04]]'s pitfall and this lesson's splits are one warning.
 
 ## Limits: where storage choices bend
 <!-- bite: e0c9c9f2-b01b-4fbf-9242-1c84b24cdb94 -->
 
 - **Every page count here is a stated model.** Assumed rows per page, assumed fanout, assumed uniform touches. Real occupancy, fill factors and eviction behaviour are live observations, and the lesson's two different models of the same table already disagree by design.
 - **Redo flush settings trade durability for latency explicitly.** Setting 1 is the lesson's posture, not a universal law; the choice belongs in a written durability decision, not in a defaults file copied from a blog.
-- **Undo retention is bounded by your longest snapshot.** One idle reporting transaction can hold old versions hostage across the whole table. Monitoring that transaction is lesson 09.
+- **Undo retention is bounded by your longest snapshot.** One idle reporting transaction can hold old versions hostage across the whole table. Monitoring that transaction is [[databases/engines/mysql/09-operating-it|lesson 09]].
 - **InnoDB is one storage family.** Its in-place tree is the right default for this subject's transactional tables; the memory-resident and archive engines the reference catalogues solve narrower problems, and neither carries the redo story above.
 
 ## Check your understanding
@@ -305,4 +305,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: cfe426bd-0b3f-4667-8045-00a846a07c89 -->
 
-**Level:** Intermediate. Lesson 06 of the MySQL subject. Covers sixteen-kilobyte pages and the clustered tablespace file in textbook form, the buffer pool, the four-step write path with the `innodb_flush_log_at_trx_commit` ladder, undo history behind snapshot reads, leaf splits at a teaching capacity, free-space reuse after purge, and table rebuilds. Written-not-run throughout: the 625-page model, the split trace, the write-path steps and the 20 percent uniform-touch hit share are asserted models from `scripts/diagrams/db_engines_mysql.py` under assumptions stated beside each, and no page count, occupancy or redo timing from a real server is claimed. Folds the InnoDB and engine material of section 10 and the buffer-pool and flush configuration of section 16 from the former MySQL reference page, with its table-maintenance note from section 14.2.
+**Level:** Intermediate. Part of the MySQL subject. Covers sixteen-kilobyte pages and the clustered tablespace file in textbook form, the buffer pool, the four-step write path with the `innodb_flush_log_at_trx_commit` ladder, undo history behind snapshot reads, leaf splits at a teaching capacity, free-space reuse after purge, and table rebuilds. Written-not-run throughout: the 625-page model, the split trace, the write-path steps and the 20 percent uniform-touch hit share are asserted models from `scripts/diagrams/db_engines_mysql.py` under assumptions stated beside each, and no page count, occupancy or redo timing from a real server is claimed. Folds the InnoDB and engine material of section 10 and the buffer-pool and flush configuration of section 16 from the former MySQL reference page, with its table-maintenance note from section 14.2.

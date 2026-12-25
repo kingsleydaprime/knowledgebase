@@ -107,7 +107,7 @@ void __interrupt() isr(void) {
 }
 ```
 
-`ticks` and `button_pressed` must be declared `volatile`, which lesson 18 explains.
+`ticks` and `button_pressed` must be declared `volatile`, which [[embedded/18-interrupts-2|lesson 18]] explains.
 
 ## The rules for an ISR
 <!-- bite: b80f506c-f55a-4a31-960c-620fc3003a1a -->
@@ -115,7 +115,7 @@ void __interrupt() isr(void) {
 1. **Check the flag** of each source the ISR serves; several sources share one vector.
 2. **Clear the flag** before leaving. The hardware sets it but never clears it; if it stays set, the CPU re-enters the ISR the moment it returns and the main program never runs again.
 3. **Keep it short.** Set a variable and let `main()` do the slow work. Never wait, print or call `__delay_ms()` in an ISR: every other interrupt is held up while it runs.
-4. **Share data carefully** with the main program (the subject of lesson 18).
+4. **Share data carefully** with the main program (the subject of [[embedded/18-interrupts-2|lesson 18]]).
 
 ## Your turn: build INTCON
 <!-- bite: 121804d2-f522-4b72-84ea-3c25d3c3d1f2 -->

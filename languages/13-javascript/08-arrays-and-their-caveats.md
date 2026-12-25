@@ -37,7 +37,7 @@ Think of a row of coat hooks numbered from 0, with a counter above claiming "hoo
 ## Terms used in this lesson
 <!-- bite: 8b0b9658-29d0-49a6-b8ce-58fe127f76c2 -->
 
-1. **Index**: This is an integer property key of an array, starting at `0`. Index keys are strings internally, ordered by the integer-key rule from lesson 07.
+1. **Index**: This is an integer property key of an array, starting at `0`. Index keys are strings internally, ordered by the integer-key rule from [[languages/13-javascript/07-objects-and-references|lesson 07]].
 2. **Length**: This is the array's `length` property: one more than the highest index ever assigned. It can be set directly, truncating or extending with holes.
 3. **Hole**: This is an index inside the length range with no element. `1 in [1, , 3]` is false, although `[1, , 3][1]` reads `undefined`.
 4. **Dense**: This describes an array with no holes: every index from `0` to `length - 1` holds an element, possibly `undefined`.
@@ -87,7 +87,7 @@ true
 true -1
 ```
 
-`slice` preserves holes faithfully. Spread and `Array.from` go through the iterator, which yields `undefined` for a hole, so the copies are dense with present `undefined` elements. `includes` treats holes as `undefined` when searching. The last line is the equality split from lesson 04: `includes` uses a comparison under which `NaN` matches `NaN`, while `indexOf` uses strict equality and reports `-1` for `NaN` in the same array.
+`slice` preserves holes faithfully. Spread and `Array.from` go through the iterator, which yields `undefined` for a hole, so the copies are dense with present `undefined` elements. `includes` treats holes as `undefined` when searching. The last line is the equality split from [[languages/13-javascript/04-operators-coercion-and-equality|lesson 04]]: `includes` uses a comparison under which `NaN` matches `NaN`, while `indexOf` uses strict equality and reports `-1` for `NaN` in the same array.
 
 **Done when** you can say which of `slice`, spread and `Array.from` preserves a hole, and why `includes` finds `NaN`.
 
@@ -113,7 +113,7 @@ console.log(["banana", "apple"].sort());
 [ 'apple', 'banana' ]
 ```
 
-The default comparator converts each element to text and compares lexicographically (lesson 05): `"1"`, `"10"`, `"80"`, `"9"`. The comparator form is a contract: return `a - b` for ascending numeric order, `b - a` for descending, and never a boolean — a comparator returning `true` or `false` coerces them to `1` and `0`, which cannot express "less" and produces order-dependent nonsense.
+The default comparator converts each element to text and compares lexicographically ([[languages/13-javascript/05-strings|lesson 05]]): `"1"`, `"10"`, `"80"`, `"9"`. The comparator form is a contract: return `a - b` for ascending numeric order, `b - a` for descending, and never a boolean — a comparator returning `true` or `false` coerces them to `1` and `0`, which cannot express "less" and produces order-dependent nonsense.
 
 **Done when** you can predict the default sort of a fresh number list by writing out the text forms first.
 
@@ -159,7 +159,7 @@ true
 
 The mutating family — the original array is changed, and (for `sort`, `reverse`, `fill`, `splice`) the same array is returned: `push` (returns the new length), `pop` and `shift` (return the removed element), `unshift`, `splice`, `sort`, `reverse`, `fill`, `copyWithin`. The copying family returns new arrays and leaves the original alone: `slice`, `concat`, `map`, `filter`, `flat`, `toSorted`, `toReversed`, `toSpliced` where available. `toSorted` was present and measured on the authoring machine's Node; it sorted a copy descending and left `a` at `[2, 3]`.
 
-The trap shape: `const sorted = arr.sort(...)` does not sort a copy. `sorted` and `arr` are one array, and every other alias from lesson 07 sees the new order too.
+The trap shape: `const sorted = arr.sort(...)` does not sort a copy. `sorted` and `arr` are one array, and every other alias from [[languages/13-javascript/07-objects-and-references|lesson 07]] sees the new order too.
 
 **Answer:** before calling any array method, say its family aloud — mutating or copying — because the original's fate depends on it.
 
@@ -353,5 +353,5 @@ Arrays-as-objects trade the guarantees of packed arrays for flexibility: any ind
 ## About this lesson
 <!-- bite: 4d650a35-688c-4c6e-841c-a00322ecaaec -->
 
-- **Level:** Beginner to Intermediate. Lesson 08 of [[languages/13-javascript/index|JavaScript]]: holes and length, densifying copies, string-default sort, and the mutating method family.
+- **Level:** Beginner to Intermediate. Part of [[languages/13-javascript/index|JavaScript]]: holes and length, densifying copies, string-default sort, and the mutating method family.
 - Every output here was run on the authoring machine's recorded Node before printing (the copying sort `toSorted` was present there). Run `node --version` where you work, record it, and run the same files against that record.

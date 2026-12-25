@@ -151,5 +151,5 @@ You're done when Ada crosses in about 3 seconds whatever the frame rate.
 <!-- bite: e8687f9e-4bb3-429b-8cb6-6ad83f452bf9 -->
 
 - **Not run yet:** the page hasn't been opened in a browser yet, so what you should see is what it should show. Listed in labs/README.md, "Labs not run yet" (Rooftop Runner in the browser).
-- **Level:** beginner. Lesson 03 of 31, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
+- **Level:** beginner. In [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Written:** 2026-12-09.

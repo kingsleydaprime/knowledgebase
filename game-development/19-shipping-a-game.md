@@ -142,5 +142,5 @@ You can list the steps from project to itch.io page, name the three classic web-
 ## About this lesson
 <!-- bite: 69b069d4-b385-4a43-910b-5ce0a4698804 -->
 
-- **Level:** beginner. Core lesson 19 of [[game-development/index|Game Development]].
+- **Level:** beginner. A core lesson of [[game-development/index|Game Development]].
 - **Written:** 2026-12-09.

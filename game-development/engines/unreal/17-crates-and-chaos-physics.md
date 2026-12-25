@@ -9,7 +9,7 @@ id: d82ec123-87bc-44a4-a372-0afd964bade7
 ## Before you start
 <!-- bite: 30b6e98c-92b8-402e-8636-3c523f9cd5f4 -->
 
-You have lesson 16's lit market with the template character running its aisles. [[game-development/26-physics-engines|Core lesson 26]] compared body types.
+You have [[game-development/engines/unreal/16-materials-and-lights|lesson 16]]'s lit market with the template character running its aisles. [[game-development/26-physics-engines|Core lesson 26]] compared body types.
 
 After this lesson you will be able to:
 
@@ -41,7 +41,7 @@ There are six crates, stacked near the place where Ada starts, and she can shove
 ## Step 1: make BP_Crate
 <!-- bite: 5489e35d-1750-45c5-967e-12787d200a83 -->
 
-Create a Material `M_Crate` (wood brown `92400E`, lesson 02's way, Roughness $0.9$ per lesson 16) and a **Physical Material** asset `PM_Crate` (right-click → **Material → Physical Material**): **Friction** $0.9$, **Restitution** $0.25$.
+Create a Material `M_Crate` (wood brown `92400E`, [[game-development/engines/unreal/02-your-first-level|lesson 02]]'s way, Roughness $0.9$ per [[game-development/engines/unreal/16-materials-and-lights|lesson 16]]) and a **Physical Material** asset `PM_Crate` (right-click → **Material → Physical Material**): **Friction** $0.9$, **Restitution** $0.25$.
 
 Then a Blueprint Class with parent **Actor**, name it `BP_Crate`:
 
@@ -182,5 +182,5 @@ You're done when the stack settles beside the spawn, a walk into a crate shoves 
 <!-- bite: 8208e4c8-867b-4539-88a9-85a774fa44ff -->
 
 - **Not run yet:** written from memory of Unreal Engine 5 and not run, so menu names may differ a little between versions. Chaos behaviour (bounce heights, settling) is emergent; the lesson asserts placement, mass and impulse maths, which are inputs, not outcomes.
-- **Level:** intermediate. Lesson 17 of [[game-development/engines/unreal/index|Unreal Engine]].
+- **Level:** intermediate. Part of [[game-development/engines/unreal/index|Unreal Engine]].
 - **Written:** 2026-12-12.

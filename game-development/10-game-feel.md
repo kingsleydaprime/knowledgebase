@@ -199,6 +199,6 @@ You can say which of the three rules fixes which complaint, and convert between 
 ## About this lesson
 <!-- bite: 03f3c7ae-62b0-4f48-b7c9-fc7f63f0cf17 -->
 
-- **Level:** intermediate. Core lesson 10 of [[game-development/index|Game Development]].
+- **Level:** intermediate. A core lesson of [[game-development/index|Game Development]].
 - **Checked:** the coyote window (steps 1 to 6 jump, 7 on fall), the 101.7 and 57.6 px peaks and the quiz numbers are asserted by `scripts/diagrams/gamedev.py`.
 - **Written:** 2026-12-09.

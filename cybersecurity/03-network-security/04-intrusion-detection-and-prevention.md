@@ -27,14 +27,14 @@ After this lesson you will be able to:
 ## What intrusion detection is
 <!-- bite: b2a94dcd-3d7a-4256-975e-4ba6f4eed3cc -->
 
-Remember how every finding in the ethical-hacking section ended? "What would have caught this?" When you ran `' OR 1=1--` against Juice Shop in lesson 07, nothing noticed. That silence was the second finding.
+Remember how every finding in the ethical-hacking section ended? "What would have caught this?" When you ran `' OR 1=1--` against Juice Shop in [[cybersecurity/02-ethical-hacking/07-exploitation-concepts|lesson 07]], nothing noticed. That silence was the second finding.
 
-The firewall from lesson 01 can't help there. It allowed port 3000 (or 443 on the VPS) on purpose, so the attack looked like any other visit. An **IDS** reads what's *inside* the allowed traffic and asks: does this look like an attack? In this lesson you run one, write the rules that catch your own scan and your own SQL injection, and close the loop the ethical-hacking section opened.
+The firewall from [[cybersecurity/03-network-security/01-firewalls|lesson 01]] can't help there. It allowed port 3000 (or 443 on the VPS) on purpose, so the attack looked like any other visit. An **IDS** reads what's *inside* the allowed traffic and asks: does this look like an attack? In this lesson you run one, write the rules that catch your own scan and your own SQL injection, and close the loop the ethical-hacking section opened.
 
 ## Think of it like this
 <!-- bite: 2c7b9624-3561-458b-9bbe-c16a2bd8dd66 -->
 
-Picture the gate man from lesson 01 again. He lets visitors to house 3 in, as he should. But inside the estate there's a security camera with someone watching it. When a "visitor" walks past house 3 and starts trying every back door, the person at the camera spots it and radios for help.
+Picture the gate man from [[cybersecurity/03-network-security/01-firewalls|lesson 01]] again. He lets visitors to house 3 in, as he should. But inside the estate there's a security camera with someone watching it. When a "visitor" walks past house 3 and starts trying every back door, the person at the camera spots it and radios for help.
 
 The camera watcher is an IDS: they don't stop anyone at the gate, they notice bad behaviour by people who were let in. An IPS is a guard who can step in and stop the person on the spot.
 
@@ -88,18 +88,18 @@ The rest of the terms are about where an IDS runs and how it gets things wrong.
 ## 3. Network or host — what each can see
 <!-- bite: f201068a-ae47-4346-b5f0-17834dec87c2 -->
 
-A **network IDS** like Suricata or Snort watches packets on the wire. It sees every machine's traffic at once, and it catches scans and attacks crossing the network, especially at a choke point between zones (lesson 02).
+A **network IDS** like Suricata or Snort watches packets on the wire. It sees every machine's traffic at once, and it catches scans and attacks crossing the network, especially at a choke point between zones ([[cybersecurity/03-network-security/02-network-segmentation|lesson 02]]).
 
 A **host IDS** like Wazuh runs on one machine. It watches that machine's logs, files and processes. It catches what never crosses the network in a readable form: a new admin account, a changed system file, a login from a strange place.
 
-You need both, and the reason is lesson 03. **Encryption hides payloads from a network IDS.** On your VPS, a SQL injection arrives inside HTTPS. Suricata on the wire sees an encrypted blob going to 443 and can't read the `' OR 1=1--` inside. Your fix is to watch where the traffic is decrypted: run network detection behind nginx (which ends the TLS), or watch nginx's and the app's logs on the host. The worked example avoids the problem by watching Juice Shop's plain HTTP on your laptop.
+You need both, and the reason is [[cybersecurity/03-network-security/03-vpns-and-encryption-in-transit|lesson 03]]. **Encryption hides payloads from a network IDS.** On your VPS, a SQL injection arrives inside HTTPS. Suricata on the wire sees an encrypted blob going to 443 and can't read the `' OR 1=1--` inside. Your fix is to watch where the traffic is decrypted: run network detection behind nginx (which ends the TLS), or watch nginx's and the app's logs on the host. The worked example avoids the problem by watching Juice Shop's plain HTTP on your laptop.
 
 ## 4. From one alert to a picture — SIEM
 <!-- bite: 91e3e364-2210-4117-b480-fd62686f5676 -->
 
 One IDS alert is one fact: "something tried SQL injection on the login." The interesting questions need more than one source. Did the same IP scan you ten minutes earlier? Did the login then *succeed*? Did the database send out more data than usual afterwards?
 
-A **SIEM** collects alerts and logs from everywhere (firewall block logs from lesson 01, SSH logins from lesson 03, Suricata alerts from this lesson, app logs) and correlates them. That's where "scan, then SQL injection, then successful admin login from the same IP" becomes one high-priority incident instead of three alerts nobody connected.
+A **SIEM** collects alerts and logs from everywhere (firewall block logs from [[cybersecurity/03-network-security/01-firewalls|lesson 01]], SSH logins from [[cybersecurity/03-network-security/03-vpns-and-encryption-in-transit|lesson 03]], Suricata alerts from this lesson, app logs) and correlates them. That's where "scan, then SQL injection, then successful admin login from the same IP" becomes one high-priority incident instead of three alerts nobody connected.
 
 That's a big topic of its own, in [[cybersecurity/07-security-operations/02-logging-siem-and-detection|logging, SIEM and detection]]. For now, notice that every lesson in this section quietly produced a log a SIEM would want.
 
@@ -119,7 +119,7 @@ alert tcp any any -> any any (msg:"LAB possible port scan: many SYNs from one so
 
 Read each rule left to right. The part before the brackets says *what to do* (`alert`) and *which traffic* (`http` or `tcp`, from any address and port, to any address and port). Inside the brackets is the pattern.
 
-**Rule 1**: in HTTP sent to the server, if the URL contains `/rest/user/login` *and* the request body contains `' OR` (any capitals), alert. That's lesson 07's attack, as a signature.
+**Rule 1**: in HTTP sent to the server, if the URL contains `/rest/user/login` *and* the request body contains `' OR` (any capitals), alert. That's [[cybersecurity/02-ethical-hacking/07-exploitation-concepts|lesson 07]]'s attack, as a signature.
 
 **Rule 2**: count TCP packets with only the SYN flag set (the "are you open?" knock from a scan). If one source sends 50 in 10 seconds, alert once for that period. Normal browsing opens a handful of connections; nmap opens hundreds.
 
@@ -159,7 +159,7 @@ You should see two lines, shaped like this:
 
 Each line has the time, the rule's `sid`, its message, the classification and the source and destination. The scan comes first, then the injection, the same order an attacker works in. The richer copy of each event, with the HTTP details, is in `logs/eve.json`; that's the file a SIEM would read.
 
-That's the loop closed. In lesson 07, the attack ran in silence. Now it leaves two alerts, written by you.
+That's the loop closed. In [[cybersecurity/02-ethical-hacking/07-exploitation-concepts|lesson 07]], the attack ran in silence. Now it leaves two alerts, written by you.
 
 ## Worked example: from alert to block
 <!-- bite: b30cf403-11a9-4cd3-b7fd-8b63f2273424 -->
@@ -174,7 +174,7 @@ Don't do that on day one. Run the rule as `alert` first, for long enough to see 
 1. **Expecting a network IDS to read HTTPS.** It sees encrypted bytes. Put detection where TLS ends, or use host logs.
 2. **Turning on blocking straight away.** An IPS rule nobody has watched in IDS mode will block real users the first time it misfires.
 3. **Too many alerts.** Turn on every rule and leave them all on, and you get thousands of alerts a day, and alert fatigue. Tune, silence the noise, keep the ones you'd act on.
-4. **Rules that only match one spelling.** `' OR` catches lesson 07's payload; `'/**/OR` might not. Signatures catch known shapes. That's why the real fix is still the parameterised query, and the IDS is your alarm, not your lock.
+4. **Rules that only match one spelling.** `' OR` catches [[cybersecurity/02-ethical-hacking/07-exploitation-concepts|lesson 07]]'s payload; `'/**/OR` might not. Signatures catch known shapes. That's why the real fix is still the parameterised query, and the IDS is your alarm, not your lock.
 5. **Nobody reading the alerts.** An IDS with no one watching it is a very detailed diary of how you were breached.
 
 ## Check your understanding
@@ -268,7 +268,7 @@ Here is how you know the task is finished, plus a stretch step.
 
 **Done when:** `fast.log` shows your scan and both SQL injection payloads, each with your own rule's `sid`, and you've written one sentence per rule on what it would *miss*. Record the run in `cybersecurity/LIVE-RUNS-TODO.md`.
 
-**Stretch.** Go back to your lesson 07 finding write-up. Its detection section said "no alert fired during testing". Rewrite it with your rule's `sid` and the `fast.log` line as evidence that the detection now exists.
+**Stretch.** Go back to your [[cybersecurity/02-ethical-hacking/07-exploitation-concepts|lesson 07]] finding write-up. Its detection section said "no alert fired during testing". Rewrite it with your rule's `sid` and the `fast.log` line as evidence that the detection now exists.
 
 ## Before moving on
 <!-- bite: fa77e790-4bcc-465a-99a5-76c0cb788cb4 -->
@@ -277,7 +277,7 @@ You can now tell an IDS from an IPS and say what each costs when wrong, explain 
 
 **Recap for later lookup:** IDS watches a copy and alerts; IPS sits in the path and drops. Signatures catch the known; anomalies catch the unusual (and misfire more). False negatives are the dangerous ones. Encryption hides payloads from a NIDS, so inspect where TLS ends. Suricata rule = action, traffic, `(pattern; sid; rev)`; own rules from `sid:1000000`. Alert first, block later.
 
-**The section, in one line:** lesson 01 closed the doors, 02 split the inside into zones, 03 hid SSH in a tunnel, and 04 made sure that when someone tries anyway, you find out.
+**The section, in one line:** [[cybersecurity/03-network-security/01-firewalls|lesson 01]] closed the doors, 02 split the inside into zones, 03 hid SSH in a tunnel, and 04 made sure that when someone tries anyway, you find out.
 
 Next: [[cybersecurity/04-web-security/index|web security]]. The network is locked down; the attacks that still get through are aimed at the application itself.
 

@@ -33,7 +33,7 @@ Think of two ways to join two notebooks. You can staple both in as they are, for
 ## Where we stopped
 <!-- bite: 43a73fe8-474f-4b08-b56e-c814f80a10fa -->
 
-`main` in `mama-put-menu` has soups and payment details. You've used both merge (lesson 07) and rebase (lesson 08), but never on the same change.
+`main` in `mama-put-menu` has soups and payment details. You've used both merge ([[git/07-merging|lesson 07]]) and rebase ([[git/08-rebasing|lesson 08]]), but never on the same change.
 
 ## Terms used in merge vs rebase
 <!-- bite: 74ee5a73-4d40-4fdb-b5a8-9e51be2a9f4e -->
@@ -346,4 +346,4 @@ Merge keeps what really happened, forks and all; rebase rewrites it into a strai
 ## About this lesson
 <!-- bite: 0f4f2ab2-b407-45e1-85f2-9ad18ea00b29 -->
 
-**Level:** Intermediate. **Covers:** The honest answer to the most-argued question in Git: the tradeoff, the cases for each, the rules a team can actually hold to, and a decision flowchart. **Position:** Lesson 9 of 28, step 7 of the practice repository (experiments in throwaway clones).
+**Level:** Intermediate. **Covers:** The honest answer to the most-argued question in Git: the tradeoff, the cases for each, the rules a team can actually hold to, and a decision flowchart. **Position:** Step 7 of the practice repository (experiments in throwaway clones).

@@ -102,14 +102,14 @@ Member by member: `string` fails the nullish test and survives as `string`. `nul
 ## Step 5: where conditional meets mapped, briefly
 <!-- bite: 9add1dc5-61d4-460a-bdad-f4049c4a3b4d -->
 
-The two machines compose: `Partial` from lesson 11 decides optionality per key, and a conditional inside the mapped clause can decide per key type, making only the string keys optional, for instance. The recipe is one conditional per copied property, evaluated exactly as Step 1 taught. Lesson 13 collects the failure mode when the naked parameter is accidentally wrapped or unwrapped.
+The two machines compose: `Partial` from [[languages/14-typescript/11-utility-types-and-mapped-types|lesson 11]] decides optionality per key, and a conditional inside the mapped clause can decide per key type, making only the string keys optional, for instance. The recipe is one conditional per copied property, evaluated exactly as Step 1 taught. [[languages/14-typescript/13-the-caveats-collected|Lesson 13]] collects the failure mode when the naked parameter is accidentally wrapped or unwrapped.
 
 ## Worked example 1: ElemOf on three inputs
 <!-- bite: e4a6879c-0fd7-4583-a854-39d4d401c085 -->
 
 **What we know.** `ElemOf<T> = T extends readonly (infer U)[] ? U : never`, tested on `string[]`, on `number`, and on `[]`.
 
-One line at a time. `string[]` matches the pattern with U as string, result `string`. `number` fails the pattern, result `never`. For `[]`, the element kind is `never` from lesson 09, the pattern matches with U as `never`, result `never`.
+One line at a time. `string[]` matches the pattern with U as string, result `string`. `number` fails the pattern, result `never`. For `[]`, the element kind is `never` from [[languages/14-typescript/09-generics|lesson 09]], the pattern matches with U as `never`, result `never`.
 
 **Answer: `string`, `never`, `never`, in that order, and the picture beside this lesson draws the three lanes.**
 
@@ -260,7 +260,7 @@ Work each one before you open the answer, one operation per line.
 
    <details><summary>Answer</summary>
 
-   Never: the empty array carries no element information, settled to never back in lesson 09.
+   Never: the empty array carries no element information, settled to never back in [[languages/14-typescript/09-generics|lesson 09]].
 
    </details>
 
@@ -324,5 +324,5 @@ menu-card/
 <!-- bite: ed5f2ab4-f902-4d46-aafa-3b1a3cf5435c -->
 
 - **Level:** Advanced. **Covers:** conditional types evaluated line by line, infer extraction for elements and returns, distribution over unions, naked against wrapped parameters, and NonNullable by hand.
-- **Verified with tsc:** every compiles/refused claim in this lesson comes from that run (probes: cases/conditional.ts and cases4/conditional_infer.ts compiled with the asserted branches, cases4/conditional_distrib.ts asserted the distributed union, cases7/infer_return.ts and nonnullable.ts compiled, cases2/guard_function.ts confirmed predicates from lesson 07). TypeScript 5.9.3 from a local `node_modules/typescript` copy, Node v26.13.1 (`tsc --version` printed `Version 5.9.3`), scratch files in `/tmp/opencode/tsprobe/` run with `--strict --target es2022 --module esnext --moduleResolution bundler --noEmit --skipLibCheck` unless the lesson names another flag.
+- **Verified with tsc:** every compiles/refused claim in this lesson comes from that run (probes: cases/conditional.ts and cases4/conditional_infer.ts compiled with the asserted branches, cases4/conditional_distrib.ts asserted the distributed union, cases7/infer_return.ts and nonnullable.ts compiled, cases2/guard_function.ts confirmed predicates from [[languages/14-typescript/07-narrowing-and-control-flow|lesson 07]]). TypeScript 5.9.3 from a local `node_modules/typescript` copy, Node v26.13.1 (`tsc --version` printed `Version 5.9.3`), scratch files in `/tmp/opencode/tsprobe/` run with `--strict --target es2022 --module esnext --moduleResolution bundler --noEmit --skipLibCheck` unless the lesson names another flag.
 - *Source: [reference] — the TypeScript Handbook pages on conditional types, infer and distributive conditional types.*

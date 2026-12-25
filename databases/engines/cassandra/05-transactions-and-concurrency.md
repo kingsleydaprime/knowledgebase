@@ -4,7 +4,7 @@ id: 465efba9-aeae-4c27-a18d-062f56270fed
 
 # Transactions and Concurrency
 
-**A transaction in Cassandra is a tunable bargain struck per statement: the consistency level, written CL, names how many replicas of a partition must acknowledge a read or a write before it succeeds, chosen from `ONE` up to `ALL` against the replication factor, written RF, the keyspace set in lesson 02.**
+**A transaction in Cassandra is a tunable bargain struck per statement: the consistency level, written CL, names how many replicas of a partition must acknowledge a read or a write before it succeeds, chosen from `ONE` up to `ALL` against the replication factor, written RF, the keyspace set in [[databases/engines/cassandra/02-modelling-the-data|lesson 02]].**
 
 ## Before you start
 <!-- bite: 464ea525-7401-4894-a25d-d67939a92322 -->
@@ -37,12 +37,12 @@ Think of each order slip copied to three branch kitchens. `ONE` trusts the first
 ## Where we stopped
 <!-- bite: 2849f191-2c73-4d48-8591-fa402d600b2f -->
 
-Lesson 04 ended with access paths settled: primary keys indexing by construction, secondary indexes earning their keep only on well-spread equality values. This lesson turns to the copies those paths read from: how many must agree, what happens with nodes down, and the one conditional write that keeps the last portions honest.
+[[databases/engines/cassandra/04-indexes|Lesson 04]] ended with access paths settled: primary keys indexing by construction, secondary indexes earning their keep only on well-spread equality values. This lesson turns to the copies those paths read from: how many must agree, what happens with nodes down, and the one conditional write that keeps the last portions honest.
 
 ## Terms used in this lesson
 <!-- bite: 640444f3-f3c8-4cfe-aa26-c6c163971cba -->
 
-1. **Replication factor**: This stands for RF. It is the number of copies of each partition the keyspace asks for, set per datacentre by the replication strategy in lesson 02.
+1. **Replication factor**: This stands for RF. It is the number of copies of each partition the keyspace asks for, set per datacentre by the replication strategy in [[databases/engines/cassandra/02-modelling-the-data|lesson 02]].
 2. **Consistency level**: This stands for CL. It is how many replicas must respond for a read or write to succeed, chosen per statement from `ONE` to `ALL`.
 3. **Quorum**: This is a strict majority of replicas: $\lfloor RF/2 \rfloor + 1$ responses, the smallest set guaranteed to overlap any other majority.
 4. **Lightweight transaction**: This stands for LWT. It is a conditional write on one partition row, applied only if its condition still holds, coordinated by a Paxos round and answered with an applied flag.
@@ -58,7 +58,7 @@ INSERT INTO menu_by_vendor (vendor_id, dish_id, portions_left)
 VALUES ('tunde_kitchen', 'suya-platter', 9) USING CONSISTENCY QUORUM;
 ```
 
-The arithmetic every later statement leans on: quorum $= \lfloor RF/2 \rfloor + 1$. RF 3 needs 2 acks, RF 5 needs 3, RF 1 needs its single copy. A read level and a write level pair is strong when $W + R > RF$: write at `QUORUM` and read at `QUORUM` on RF 3 gives $2 + 2 > 3$, so any read quorum overlaps the write quorum and must meet a replica that saw the write. `ONE` with `ONE` gives $1 + 1$, never greater than 3: fast, available, and free to read stale. `LOCAL_QUORUM` applies the same majority inside one datacentre, which lesson 07 prices across two datacentres. Hinted handoff and background read repair, named here and taught in lesson 07, are what eventually carry missed writes to recovering replicas; they are not a substitute for choosing a level honestly.
+The arithmetic every later statement leans on: quorum $= \lfloor RF/2 \rfloor + 1$. RF 3 needs 2 acks, RF 5 needs 3, RF 1 needs its single copy. A read level and a write level pair is strong when $W + R > RF$: write at `QUORUM` and read at `QUORUM` on RF 3 gives $2 + 2 > 3$, so any read quorum overlaps the write quorum and must meet a replica that saw the write. `ONE` with `ONE` gives $1 + 1$, never greater than 3: fast, available, and free to read stale. `LOCAL_QUORUM` applies the same majority inside one datacentre, which [[databases/engines/cassandra/07-replication-and-scaling|lesson 07]] prices across two datacentres. Hinted handoff and background read repair, named here and taught in [[databases/engines/cassandra/07-replication-and-scaling|lesson 07]], are what eventually carry missed writes to recovering replicas; they are not a substitute for choosing a level honestly.
 
 ## 2. Availability is the other side of the same count
 <!-- bite: 414bd275-ce74-443a-9438-acbe7699f8db -->
@@ -76,7 +76,7 @@ WHERE vendor_id = 'tunde_kitchen' AND dish_id = 'suya-platter'
 IF portions_left = 12;
 ```
 
-The answer carries an applied column. The first caller to complete the Paxos round gets applied true and the count becomes 9. The second gets applied false, because the condition no longer holds, and must re-read and decide again. Modelled outcome: exactly one successful take, 3 portions sold, final count 9, never negative and never double-booked. The cost is the round itself: a lightweight transaction is orders of magnitude dearer than a plain write, so it belongs on rare single-row races like a last-portions claim, never on the order path generally. The everyday take uses the partition-local pattern lesson 03's upsert gives you, with the application re-reading on contention, and reserves the Paxos round for the race that must not lose.
+The answer carries an applied column. The first caller to complete the Paxos round gets applied true and the count becomes 9. The second gets applied false, because the condition no longer holds, and must re-read and decide again. Modelled outcome: exactly one successful take, 3 portions sold, final count 9, never negative and never double-booked. The cost is the round itself: a lightweight transaction is orders of magnitude dearer than a plain write, so it belongs on rare single-row races like a last-portions claim, never on the order path generally. The everyday take uses the partition-local pattern [[databases/engines/cassandra/03-querying|lesson 03]]'s upsert gives you, with the application re-reading on contention, and reserves the Paxos round for the race that must not lose.
 
 Batches deserve the correction plainly. A logged batch first writes its statements to the batch log, so its writes eventually all land or none do, even across partitions; that atomicity is bought with a log write and replay cost, and isolation is guaranteed only inside a single partition. Readers can therefore still observe one table's copy of a dual write before the other, and an unlogged batch makes no all-or-none promise at all. Writers therefore use idempotent upserts, safe to retry whole, and treat multi-table batches as an expensive, non-isolating grouping rather than a relational transaction. Any reference presenting a cross-table batch as an ordinary same-partition batch, with no isolation or cost caveat, is skipping the part that matters.
 
@@ -121,7 +121,7 @@ The modelled script asserts all four counts. The overlap argument is the whole p
 - `QUORUM`: $3 - 2 = \mathbf{1}$ failure tolerated.
 - `ONE`: $3 - 1 = \mathbf{2}$ failures tolerated.
 
-That subtraction is the availability price list of section 2, counted on one partition's three modelled replicas. A cluster-wide outage is worse, because different partitions lose different replicas, which is why lesson 07 models placement before repair.
+That subtraction is the availability price list of section 2, counted on one partition's three modelled replicas. A cluster-wide outage is worse, because different partitions lose different replicas, which is why [[databases/engines/cassandra/07-replication-and-scaling|lesson 07]] models placement before repair.
 
 ![Modelled failures tolerated on replication factor 3: the all level tolerates none, quorum one, and the single-copy level two.](images/cass-05-tolerance.svg)
 
@@ -185,7 +185,7 @@ The modelled race matches the diagram script's assertions, and the applied flag 
 - **Strong pairs cost availability.** $W + R > RF$ reads and writes block when quorums cannot form, by arithmetic, not by misconfiguration.
 - **Lightweight transactions serialise one row.** The Paxos round makes the conditional row a hotspot under contention; retries are part of the design.
 - **Eventual copies can be read mid-divergence.** Timestamp reconciliation picks a winner at read time, which means two readers at `ONE` may honestly see different values for a while.
-- **No multi-row snapshot.** There is no read timestamp spanning tables. Reports assembling several tables read each at its own moment, as lesson 10 states plainly.
+- **No multi-row snapshot.** There is no read timestamp spanning tables. Reports assembling several tables read each at its own moment, as [[databases/engines/cassandra/10-from-a-backend|lesson 10]] states plainly.
 
 ## Check your understanding
 <!-- bite: bde76fa8-efbf-4008-814e-d7d3ebcfa29b -->
@@ -309,4 +309,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 9d12a49e-25c1-44f5-8d5a-c8c357df8cda -->
 
-**Level:** Intermediate. Lesson 05 of the Cassandra subject. Covers tunable consistency with quorum arithmetic and the strong-pair test, failure tolerance per level, lightweight transactions modelled as a portions race ending 12 to 9 with one applied true, and the correction that logged batches give eventual all-or-none across partitions at a cost, with isolation only inside one partition. Folded from the consistency material in the former NoSQL reference sections 5.1 and 5.6, credited here; its cross-table batch example is explicitly not carried as written, because it presents the batch as an ordinary same-partition grouping with no isolation or cost caveat, section 3 states the documented shape instead. **Written, not run:** a three-node live ring demonstrating `ONE`, `QUORUM` and `ALL` under failure is queued in the subject live-run list, and every count here is a Python model asserted in the diagram script.
+**Level:** Intermediate. Part of the Cassandra subject. Covers tunable consistency with quorum arithmetic and the strong-pair test, failure tolerance per level, lightweight transactions modelled as a portions race ending 12 to 9 with one applied true, and the correction that logged batches give eventual all-or-none across partitions at a cost, with isolation only inside one partition. Folded from the consistency material in the former NoSQL reference sections 5.1 and 5.6, credited here; its cross-table batch example is explicitly not carried as written, because it presents the batch as an ordinary same-partition grouping with no isolation or cost caveat, section 3 states the documented shape instead. **Written, not run:** a three-node live ring demonstrating `ONE`, `QUORUM` and `ALL` under failure is queued in the subject live-run list, and every count here is a Python model asserted in the diagram script.

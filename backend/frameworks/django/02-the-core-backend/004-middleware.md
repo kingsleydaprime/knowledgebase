@@ -108,7 +108,7 @@ class KitchenOnlyMiddleware:
         return self.get_response(request)
 ```
 
-Honest labelling first: `mama-kitchen` is a **placeholder**, written in the open in the code so nobody mistakes it for security. Real caller identity arrives in Authentication 1 (lesson 025) and the permission check in Authorization 1; this guard exists so the short-circuit journey can be watched in this lesson, and it will be replaced, not hardened. A string constant in source is not a secret and must never become one — pitfalls return to this.
+Honest labelling first: `mama-kitchen` is a **placeholder**, written in the open in the code so nobody mistakes it for security. Real caller identity arrives in Authentication 1 ([[backend/frameworks/django/04-who-can-do-what/025-authentication-1|lesson 025]]) and the permission check in Authorization 1; this guard exists so the short-circuit journey can be watched in this lesson, and it will be replaced, not hardened. A string constant in source is not a secret and must never become one — pitfalls return to this.
 
 The guard's two exits are the whole lesson in miniature. Refused: it returns a `JsonResponse` with status 401 **without calling `get_response`**, so no view, and not even the resolver's item patterns, run for that request. Accepted: it calls `get_response(request)` and returns whatever comes back, untouched.
 
@@ -176,7 +176,7 @@ $$\begin{aligned}
 \text{pin} &= 7 &&\text{add}
 \end{aligned}$$
 
-**Answer: the pin stays 7, still classified 7 public + 0 login + 0 permission.** The kitchen key deserves its sentence: it is a placeholder at the hatch, not a login — there are no accounts, no identities and no permissions yet, so by lesson 002's counting rule nothing can move into the login or permission classes until Authentication 1 builds the real gate. When it does, the write routes will be reclassified there, in the open, with the same arithmetic. Until then, "guarded by a header constant" is a lesson about short-circuits, counted honestly as what it is.
+**Answer: the pin stays 7, still classified 7 public + 0 login + 0 permission.** The kitchen key deserves its sentence: it is a placeholder at the hatch, not a login — there are no accounts, no identities and no permissions yet, so by [[backend/frameworks/django/02-the-core-backend/002-django|lesson 002]]'s counting rule nothing can move into the login or permission classes until Authentication 1 builds the real gate. When it does, the write routes will be reclassified there, in the open, with the same arithmetic. Until then, "guarded by a header constant" is a lesson about short-circuits, counted honestly as what it is.
 
 ## Worked example 1: an accepted write, through the onion
 <!-- bite: fac06272-05a8-4fa1-8ba6-aec0af24c7bc -->
@@ -396,4 +396,4 @@ Pin unchanged: 7 operations, still 7 public + 0 login + 0 permission; the key gu
 <!-- bite: 64bc58da-04a4-483b-a32b-ac2cf372b558 -->
 
 - **Not run yet:** written from the stub on 2026-12-15, with Django absent on the authoring machine, so the middleware calling convention (`get_response` chaining, list order, short-circuit unwinding), the `MIDDLEWARE` registration fragment against a generated settings list, and the `handler404` signature (`exception=None`) are written-not-run and queued checks-first on LIVE 168 — middleware order is named there first among equals. The onion journeys, touch counts and pin-stays-7 derivation printed here were exercised against hand-written fake `django.http` stubs and a pure-logic chain model in scratch while writing, and are asserted by `scripts/diagrams/django_batch1.py`. The kitchen key is labelled a placeholder throughout; real authentication is Part 3's work.
-- **Level:** Beginner → Intermediate. Lesson 04 of [[backend/frameworks/django/index|Django]]. Covers the `MIDDLEWARE` chain and passing a request on, why written order is behaviour (including the swap prediction), a short-circuiting guard that still lets outer layers stamp refusals, the app's own 404 via `handler404`, and the pin re-derivation that guards alone do not move it.
+- **Level:** Beginner → Intermediate. Part of [[backend/frameworks/django/index|Django]]. Covers the `MIDDLEWARE` chain and passing a request on, why written order is behaviour (including the swap prediction), a short-circuiting guard that still lets outer layers stamp refusals, the app's own 404 via `handler404`, and the pin re-derivation that guards alone do not move it.

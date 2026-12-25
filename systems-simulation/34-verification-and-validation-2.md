@@ -20,21 +20,21 @@ After this lesson you will be able to:
 ## What validation and calibration are
 <!-- bite: c5926af8-3602-4d2b-8e68-0ed4cef876ab -->
 
-Lesson 33 checked that the model matches its design. But how do you know the design matches the world? First the toolbox of **validation methods**, then the **three-step approach** that puts them in order, then **calibration**, the loop that fixes what validation finds.
+[[systems-simulation/33-verification-and-validation-1|Lesson 33]] checked that the model matches its design. But how do you know the design matches the world? First the toolbox of **validation methods**, then the **three-step approach** that puts them in order, then **calibration**, the loop that fixes what validation finds.
 
 ## Think of it like this
 <!-- bite: fd56096e-206c-42e0-9fbf-955465d97ed0 -->
 
 Think of a new bridge design reviewed from six directions: experienced engineers eyeball it, textbooks check its loads, a smaller finished bridge is measured, stress tests bend it harder, and the finished bridge is watched under real traffic. No single review settles it; together they corner every way the design could be wrong.
 
-Validation methods are those six reviews for a simulation model, each catching a different failure. **Where the analogy stops working.** A bridge is validated once before traffic, while a model keeps being reused for new questions — which is exactly how lesson 35's Type III error, a valid model used for the wrong purpose, sneaks in.
+Validation methods are those six reviews for a simulation model, each catching a different failure. **Where the analogy stops working.** A bridge is validated once before traffic, while a model keeps being reused for new questions — which is exactly how [[systems-simulation/35-verification-and-validation-3|lesson 35]]'s Type III error, a valid model used for the wrong purpose, sneaks in.
 
 ## Terms used in validation and calibration
 <!-- bite: 3f1c8b56-308d-4e6f-a6b0-bd4764919940 -->
 
 1. **Face validity:** This is experts judging that the model's logic and behaviour look reasonable, the quick first check.
 2. **Structural assumptions:** These are assumptions about how the system works and is simplified, such as one line or several lines.
-3. **Data assumptions:** These are assumptions resting on reliable data and goodness‑of‑fit tests (lessons 29–31).
+3. **Data assumptions:** These are assumptions resting on reliable data and goodness‑of‑fit tests ([[systems-simulation/29-input-analysis-1|lesson 29]]–[[systems-simulation/31-input-analysis-3|lesson 31]]).
 4. **Turing test:** This is showing an expert one real report and one model report; failing to tell them apart supports credibility.
 5. **Predictive validation:** This is using the model to forecast, then comparing with what the system actually does.
 6. **Calibration:** This is the repeated loop of comparing with the real system, adjusting, and comparing again until accuracy is acceptable.
@@ -66,7 +66,7 @@ Sensitivity analysis can test face validity too: ask the expert "if arrivals dou
 <!-- bite: 6c2e81ac-2f4a-40a1-8e3b-277bea082e75 -->
 
 1. **Build a model with high face validity.** Use all available information: talk to people who know the system, use observations and past studies. Face validity is subjective, but it is where an obviously wrong model is caught.
-2. **Validate the model's assumptions.** There are two kinds. **Structural assumptions** are about how the system works and is simplified: one line or several, how customers are served. **Data assumptions** must rest on reliable data and proper goodness-of-fit tests (lessons 29–31).
+2. **Validate the model's assumptions.** There are two kinds. **Structural assumptions** are about how the system works and is simplified: one line or several, how customers are served. **Data assumptions** must rest on reliable data and proper goodness-of-fit tests ([[systems-simulation/29-input-analysis-1|lesson 29]]–[[systems-simulation/31-input-analysis-3|lesson 31]]).
 3. **Validate the input-output transformation.** The ultimate test: feed the model the real system's inputs, and check its output matches the real system's output. A **Turing test** (can experts tell model output from real output?) can add to this.
 
 ## Calibration
@@ -104,7 +104,7 @@ From the exam's logistics question:
 ## Worked example 1: checking a bank model against its formula
 <!-- bite: 16d1986c-e367-4fee-90a9-115d70ca3636 -->
 
-**Formula.** Run the model on the exponential case, then compare with the analytic result: for $\lambda = 4$, $\mu = 6$ per hour (lesson 16), $W_q = \rho/(\mu-\lambda) = 0.667/2 \approx 0.333$ hours $= 20$ minutes.
+**Formula.** Run the model on the exponential case, then compare with the analytic result: for $\lambda = 4$, $\mu = 6$ per hour ([[systems-simulation/16-littles-law-and-the-mm1-queue|lesson 16]]), $W_q = \rho/(\mu-\lambda) = 0.667/2 \approx 0.333$ hours $= 20$ minutes.
 
 **Knowns:** formula wait $20$ minutes; the simulation run reports $19.2$ minutes. **Want:** the gap and the verdict $=?$
 
@@ -308,7 +308,7 @@ You can choose validation methods, follow the three-step approach and calibrate 
 
 **Level:** Intermediate. **Covers:** six validation methods, face validity and sensitive parameters, the three-step approach, calibration, and calibrating a delivery model.
 
-**Where it sits:** lesson 34 of 49, part 2 of 3 on verification and validation.
+**Where it sits:** part 2 of 3 on verification and validation.
 
 **Source:** the author's own SSG 517 study notes, sections 1, 7 and 9 (Q2). The diagram comes from `scripts/diagrams/systems_simulation.py`.
 

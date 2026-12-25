@@ -45,7 +45,7 @@ So graphics adds a fourth number, $w$. **A point gets $w = 1$; a direction gets 
 
 ![Translating by (5, 0): the point (1, 2) with w = 1 moves to (6, 2), while the direction (0, 1) with w = 0, drawn as an arrow, still points straight up after the move.](images/vec-point-vs-direction-w.svg)
 
-This is exactly the point-versus-vector idea from [[mathematics/04-linear-algebra/02-vectors/01-vectors-1|Vectors 1]], stored as one number. These four-number vectors $(x, y, z, w)$ are called **homogeneous coordinates**, and lesson 14 does the matrix side.
+This is exactly the point-versus-vector idea from [[mathematics/04-linear-algebra/02-vectors/01-vectors-1|Vectors 1]], stored as one number. These four-number vectors $(x, y, z, w)$ are called **homogeneous coordinates**, and [[computer-graphics/14-2d-and-3d-transformations-1|lesson 14]] does the matrix side.
 
 ## Worked: what moves and what doesn't
 <!-- bite: 0cf55222-1031-4682-b1c6-51647ab79089 -->

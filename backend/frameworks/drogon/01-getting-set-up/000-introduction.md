@@ -39,11 +39,11 @@ Where the analogy stops: a fitted kitchen leaves every recipe choice to the cook
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Drogon comes complete.** Routing, a database layer, WebSockets and async code are all in one package (lesson 002).
-2. **Controllers are classes that register themselves.** You write a class for, say, orders, and Drogon wires its routes up at startup (lesson 004).
-3. **Middleware wraps every request.** Logging, timing and checking who is calling are written once and run around all the handlers (lesson 005).
-4. **The database client never blocks.** Drogon's own database layer waits for PostgreSQL without holding up other requests (lessons 013 to 017).
-5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 018 and 019).
+1. **Drogon comes complete.** Routing, a database layer, WebSockets and async code are all in one package ([[backend/frameworks/drogon/02-the-core-backend/002-drogon|lesson 002]]).
+2. **Controllers are classes that register themselves.** You write a class for, say, orders, and Drogon wires its routes up at startup ([[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]]).
+3. **Middleware wraps every request.** Logging, timing and checking who is calling are written once and run around all the handlers ([[backend/frameworks/drogon/02-the-core-backend/005-middleware|lesson 005]]).
+4. **The database client never blocks.** Drogon's own database layer waits for PostgreSQL without holding up other requests ([[backend/frameworks/drogon/02-the-core-backend/013-data-with-postgres-1|lesson 013]] to [[backend/frameworks/drogon/02-the-core-backend/017-database-and-production|lesson 017]]).
+5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment ([[backend/frameworks/drogon/02-the-core-backend/018-transactions-and-isolation-1|lesson 018]] and [[backend/frameworks/drogon/02-the-core-backend/019-transactions-and-isolation-2|lesson 019]]).
 
 ## What you'll learn in this subject
 <!-- bite: 7c5f0cec-0636-4fbd-b183-ff5b49bb389e -->

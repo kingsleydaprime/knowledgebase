@@ -9,7 +9,7 @@ id: 4f73b918-f04c-4f53-afc5-00294a94a7ce
 ## Before you start
 <!-- bite: 148c1171-84a4-4973-8aee-ca8fd4894929 -->
 
-You need lesson 04's `menu/`: `prices.h` and `prices.c` returning plain `int` prices, `main.c` adding VAT with a macro. You should be able to compile the three files separately and say what `sizeof` would report before you run it. This lesson replaces the assumed `int`s with measured sizes and fixed-width types.
+You need [[languages/04-c/04-the-preprocessor|lesson 04]]'s `menu/`: `prices.h` and `prices.c` returning plain `int` prices, `main.c` adding VAT with a macro. You should be able to compile the three files separately and say what `sizeof` would report before you run it. This lesson replaces the assumed `int`s with measured sizes and fixed-width types.
 
 After this lesson you will be able to:
 
@@ -95,7 +95,7 @@ printf("%" PRId64 "\n", value);           // the portable way to print an int64_
 ## Step 1: the prices get exact widths
 <!-- bite: 24777ebc-f4c2-4def-8ef1-0ed402b589b3 -->
 
-Replace `menu/prices.h` and `menu/prices.c`. The header now includes `<stdint.h>` itself (self-contained, lesson 03), each price is exactly $32$ bits, and the total — which sums values that could grow — is $64$ bits:
+Replace `menu/prices.h` and `menu/prices.c`. The header now includes `<stdint.h>` itself (self-contained, [[languages/04-c/03-headers-and-the-translation-unit|lesson 03]]), each price is exactly $32$ bits, and the total — which sums values that could grow — is $64$ bits:
 
 ```c
 #ifndef MENU_PRICES_H
@@ -363,7 +363,7 @@ if (__builtin_add_overflow(a, b, &result)) { /* overflowed */ }
 
 Worked example 4 runs the correct check in both forms: `add_overflows(INT_MAX, 1)` answers $1$ without ever computing the overflowing sum, and `__builtin_add_overflow` reports the same. The *incorrect* check above is a fragment, deliberately not run as a programme: its behaviour is undefined, so any output printed for it would be a story about one compiler build, not a fact language learners can rely on — at `-O0` the recording machine's earlier probe printed the wrapped $-2147483648$ for `INT_MAX + 1`, and an optimiser is entitled to produce something entirely different, including deleting the check.
 
-`-fsanitize=undefined` catches signed overflow at runtime, and `-ftrapv` traps on it; neither is on by default. On the recording machine both were unavailable in practice — sanitizer builds failed to link because the runtime libraries are not installed there (lesson 02) — so sanitizer output is not quoted anywhere in this lesson; those commands are fragments for a machine that has the libraries. Compare with [[languages/03-rust/02-language-fundamentals|Rust]], which panics on overflow in debug builds and wraps in release, and gives you `checked_add`/`saturating_add`/`wrapping_add` to say what you meant. C makes you write the check yourself and punishes you with UB if you get it wrong.
+`-fsanitize=undefined` catches signed overflow at runtime, and `-ftrapv` traps on it; neither is on by default. On the recording machine both were unavailable in practice — sanitizer builds failed to link because the runtime libraries are not installed there ([[languages/04-c/02-the-compilation-model|lesson 02]]) — so sanitizer output is not quoted anywhere in this lesson; those commands are fragments for a machine that has the libraries. Compare with [[languages/03-rust/02-language-fundamentals|Rust]], which panics on overflow in debug builds and wraps in release, and gives you `checked_add`/`saturating_add`/`wrapping_add` to say what you meant. C makes you write the check yourself and punishes you with UB if you get it wrong.
 
 ## `char` signedness
 <!-- bite: 55c4f583-7e92-4a63-b96f-fe458d64b3b8 -->
@@ -410,7 +410,7 @@ char *m = (char *)s;
 m[0] = 'X';                    // UB — string literals are usually read-only. Segfault.
 ```
 
-Casting is telling the compiler you know better. It's right sometimes, and it silences the diagnostic either way. Lesson 06 runs this exact shape under `timeout` as a deliberate crash (exit $139$, SIGSEGV) and quotes the `discards 'const' qualifier` warning the same assignment produces *without* the cast; here it stays a labelled fragment so the rule is seen before the crash.
+Casting is telling the compiler you know better. It's right sometimes, and it silences the diagnostic either way. [[languages/04-c/06-pointers|Lesson 06]] runs this exact shape under `timeout` as a deliberate crash (exit $139$, SIGSEGV) and quotes the `discards 'const' qualifier` warning the same assignment produces *without* the cast; here it stays a labelled fragment so the rule is seen before the crash.
 
 ## Floating point
 <!-- bite: c7094a20-24db-407f-8da8-900a7a4094a5 -->
@@ -497,7 +497,7 @@ void copy(int *restrict dst, const int *restrict src, size_t n);
 
 `restrict` promises the pointers don't alias, letting the compiler optimise aggressively. Lie and you get UB. This is what Rust's `&mut` uniqueness gives the optimiser for free and permanently.
 
-Both listings are fragments: there is no hardware register to read and no aliasing pointer pair to copy from in the menu programme, so nothing here claims a run. What *is* run-verified about `const` pointers — the write-through-a-`const char *` error and the discarding-`const` warning — lives in lesson 06, where pointers are the subject.
+Both listings are fragments: there is no hardware register to read and no aliasing pointer pair to copy from in the menu programme, so nothing here claims a run. What *is* run-verified about `const` pointers — the write-through-a-`const char *` error and the discarding-`const` warning — lives in [[languages/04-c/06-pointers|lesson 06]], where pointers are the subject.
 
 **Done when** you can read `const char *const p` right to left without pausing, and say which of the four spellings forbids which operation.
 
@@ -883,5 +883,5 @@ Prices now have exact widths, totals cannot silently overflow a $32$-bit product
 ## About this lesson
 <!-- bite: 509e751c-8070-4743-9554-e6859fbd7e66 -->
 
-- **Run-verified:** every complete programme here was compiled with `-std=c17 -Wall -Wextra` and run on the recording machine with `gcc (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)`, standard library only (plus `-lm` for the floating-point check) — the menu order table (`6000`, `2500`, `5400`, vat $225$, one-of-each $7300$), `sizes_check.c` (the full measured table quoted: `int` $4$, `long` $8$, `long double` $16$, `size_t`/`ptrdiff_t` $8$), `promo_check.c` (`-56` assigned back from a $200$ expression, `uint8` sum $300$ wrapping to $44$ on assignment, $3.0$ versus $3.5$, truncation to $3$), `sign_check.c` (two real `-Wsign-compare` warnings quoted trimmed; `NOT less`, blocked by the `sizeof` check, passes under the signed cast with `(size_t)len` printed as $18446744073709551615$ and never copied), `overflow_check.c` (pre-checks and `__builtin_add_overflow` agreeing), `float_check.c` (`0.1 + 0.2 == 0.3` false at seventeen digits, tolerance true, `NAN != NAN` true, cents total $8500$), `loop_check.c` (indices $2, 1, 0$), and the downward-loop wrap demonstration under an explicit guard. **Corrections to the source material, verified by running it:** the usual telling of the signed/`sizeof` guard is backwards — `len < sizeof(buffer)` with `len = -1` is false and blocks the copy; the catastrophic shape is the signed-cast bound — and the after-the-fact overflow check `x + 1 < x` is left a labelled fragment, since executing signed overflow is undefined behaviour whose observed wrap at `-O0` proves nothing. Sanitizer overflow detection could not be run (missing runtime libraries on the recording machine, lesson 02) and is described as a fragment. The `volatile`/`restrict` and cast-away-`const` listings are labelled fragments; their run-verified diagnostics appear in lesson 06.
+- **Run-verified:** every complete programme here was compiled with `-std=c17 -Wall -Wextra` and run on the recording machine with `gcc (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)`, standard library only (plus `-lm` for the floating-point check) — the menu order table (`6000`, `2500`, `5400`, vat $225$, one-of-each $7300$), `sizes_check.c` (the full measured table quoted: `int` $4$, `long` $8$, `long double` $16$, `size_t`/`ptrdiff_t` $8$), `promo_check.c` (`-56` assigned back from a $200$ expression, `uint8` sum $300$ wrapping to $44$ on assignment, $3.0$ versus $3.5$, truncation to $3$), `sign_check.c` (two real `-Wsign-compare` warnings quoted trimmed; `NOT less`, blocked by the `sizeof` check, passes under the signed cast with `(size_t)len` printed as $18446744073709551615$ and never copied), `overflow_check.c` (pre-checks and `__builtin_add_overflow` agreeing), `float_check.c` (`0.1 + 0.2 == 0.3` false at seventeen digits, tolerance true, `NAN != NAN` true, cents total $8500$), `loop_check.c` (indices $2, 1, 0$), and the downward-loop wrap demonstration under an explicit guard. **Corrections to the source material, verified by running it:** the usual telling of the signed/`sizeof` guard is backwards — `len < sizeof(buffer)` with `len = -1` is false and blocks the copy; the catastrophic shape is the signed-cast bound — and the after-the-fact overflow check `x + 1 < x` is left a labelled fragment, since executing signed overflow is undefined behaviour whose observed wrap at `-O0` proves nothing. Sanitizer overflow detection could not be run (missing runtime libraries on the recording machine, [[languages/04-c/02-the-compilation-model|lesson 02]]) and is described as a fragment. The `volatile`/`restrict` and cast-away-`const` listings are labelled fragments; their run-verified diagnostics appear in [[languages/04-c/06-pointers|lesson 06]].
 - **Level:** Beginner → Intermediate. **Covers:** Types whose sizes aren't fixed, promotion rules that fire silently, and the signed/unsigned comparison that has caused real CVEs. `[reference]` material, run-verified as above; no production C project stands behind these notes yet.

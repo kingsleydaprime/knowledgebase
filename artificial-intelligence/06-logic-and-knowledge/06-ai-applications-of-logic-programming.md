@@ -33,7 +33,7 @@ Four shapes recur across AI:
 3. **Planning.** States and operators can be clauses, and a plan is a derivation that transforms the start state into the goal — §07 builds the state-space version properly.
 4. **Expert systems.** Specialists' rules are Horn clauses over observed symptoms; diagnosis is forward chaining, and §06's last lesson builds one end to end.
 
-The worked examples trace the first two in full. No Prolog engine is installed or required in this lesson either: the runnable stand-in is a small Python parser below, and the database answers were computed by the same goal-directed search as lesson 04.
+The worked examples trace the first two in full. No Prolog engine is installed or required in this lesson either: the runnable stand-in is a small Python parser below, and the database answers were computed by the same goal-directed search as [[artificial-intelligence/06-logic-and-knowledge/04-logic-programming|lesson 04]].
 
 ## Think of it like this
 <!-- bite: 234cf3a3-a071-42de-a835-df22bb5e0f8b -->
@@ -200,7 +200,7 @@ parses for [ana loves ben]: 1
 parses for [the ana sleeps]: 0
 ```
 
-The tree is worked example 1, exactly; the counts confirm example 2, including the rejection. As in lesson 05, the *notation* is Prolog's grammar style, the *execution* is this Python parser — no Prolog engine was installed or consulted.
+The tree is worked example 1, exactly; the counts confirm example 2, including the rejection. As in [[artificial-intelligence/06-logic-and-knowledge/05-prolog|lesson 05]], the *notation* is Prolog's grammar style, the *execution* is this Python parser — no Prolog engine was installed or consulted.
 
 ## Terms used in this lesson
 <!-- bite: 3c0a563d-71ad-405a-9198-a560d9cc3d55 -->
@@ -218,7 +218,7 @@ The tree is worked example 1, exactly; the counts confirm example 2, including t
 - **Treating word order as decoration.** `[the, ana, sleeps]` fails outright: categories must cover the words in order, with nothing left over.
 - **Expecting database answers sorted.** `employee(Who, eng)` answers in fact order (cy, then dee), because that is the search order.
 - **Reading `\=` as unification.** Inequality tests two already-bound values; it does not bind variables.
-- **Claiming a Prolog engine ran these traces.** The parse counts came from the Python parser above; the database answers from the same goal-directed search as lesson 04.
+- **Claiming a Prolog engine ran these traces.** The parse counts came from the Python parser above; the database answers from the same goal-directed search as [[artificial-intelligence/06-logic-and-knowledge/04-logic-programming|lesson 04]].
 
 ## Check your understanding
 <!-- bite: e409f85b-b22f-4225-aa3c-296cc0ace680 -->

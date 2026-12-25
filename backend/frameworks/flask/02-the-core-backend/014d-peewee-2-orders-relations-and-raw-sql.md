@@ -121,7 +121,7 @@ def place_taking_portions(self, dish_id, quantity):
 ![Peewee restores the last-plate guarantee inside db.atomic(): one raw guarded UPDATE takes portions only if enough remain, then the order insert runs in the same transaction; a miss rolls back and the service raises not-enough-portions](../../../images/fl-peewee-atomic.svg)
 
 1. **`db.atomic()` is the transaction.** Clean exit commits both statements; the early `return None` on a miss commits an empty transaction (nothing written — harmless, as in 014b).
-2. **`execute_sql` with `%s` binds** is the escape hatch: your statement, parameters bound separately, `RETURNING` giving the price row exactly as psycopg did. Lesson 012's rule — values bound, never pasted — holds verbatim.
+2. **`execute_sql` with `%s` binds** is the escape hatch: your statement, parameters bound separately, `RETURNING` giving the price row exactly as psycopg did. [[backend/frameworks/flask/02-the-core-backend/012-data-with-postgres-2|Lesson 012]]'s rule — values bound, never pasted — holds verbatim.
 3. **The guard is Postgres's row lock plus the `WHERE`**, identical to 013/014b. Verified in scratch with ten threads on a 1-portion dish: exactly one `Order.create` survives, nine return `None`.
 4. **The insert after the guard is plain ORM work** (`Order.create`), inside the same `atomic()` block — the hybrid line drawn exactly where the guarantee lives.
 
@@ -203,7 +203,7 @@ mama-put/
 
 1. **Read-modify-write through the model.** `dish.portions_left -= q; dish.save()` is the race in ActiveRecord clothing. One guarded statement inside `atomic()`, or it didn't happen safely.
 2. **Touching `order.dish` in a loop uncounted.** Lazy is legal here; 51 statements is the price tag. `prefetch` when the list displays names.
-3. **Pasting values into `execute_sql`.** `%s` binds, always — the escape hatch keeps lesson 012's lock.
+3. **Pasting values into `execute_sql`.** `%s` binds, always — the escape hatch keeps [[backend/frameworks/flask/02-the-core-backend/012-data-with-postgres-2|lesson 012]]'s lock.
 4. **Assuming a second thread shares your instance cache.** Peewee caches the loaded dish *on that order instance* only. Another order object loads it again. Count accordingly.
 5. **Calling `create_tables` in the app factory.** Throwaway databases only; the runner owns the schema (014's rule, third pair, same words).
 
@@ -245,7 +245,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Atomicity is the point: if the insert failed after the update outside a transaction, a portion would vanish with no order. One connection, one transaction, both statements — the same shape as psycopg's `conn.transaction()` in lesson 013.
+   Atomicity is the point: if the insert failed after the update outside a transaction, a portion would vanish with no order. One connection, one transaction, both statements — the same shape as psycopg's `conn.transaction()` in [[backend/frameworks/flask/02-the-core-backend/013-data-with-postgres-3|lesson 013]].
 
    </details>
 
@@ -270,7 +270,7 @@ Try each one before you open the answer.
 6. <!-- q: mcq id="238d8294" -->
    Who owns the schema on the Peewee branch?
 
-   - [x] Lesson 011's migration runner — Peewee models mirror it and are checked on throwaway databases; `create_tables` never runs against the real database
+   - [x] [[backend/frameworks/flask/02-the-core-backend/011-data-with-postgres-1|Lesson 011]]'s migration runner — Peewee models mirror it and are checked on throwaway databases; `create_tables` never runs against the real database
    - [ ] Peewee, via `create_tables()` in `init_peewee`
    - [ ] The models, since they save themselves
    - [ ] Whichever file changed last
@@ -309,4 +309,4 @@ The main track returns to raw psycopg, where the remaining database problems are
 <!-- bite: 5027259a-18ed-4d12-9c10-60935527e060 -->
 
 - **Not run yet:** written from the second-pair detour pattern in [[backend/frameworks/fastapi/02-the-core-backend/014d-tortoise-2-orders-relations-and-raw-sql|the FastAPI subject]] in Peewee idiom, and verified in scratch while writing against Peewee 4.5.3 on a scratch Postgres: lazy FK access costing one statement per order instance, `prefetch` at 2 statements, and the `atomic()` + raw guarded update admitting exactly 1 of 10 threads. Scratch ran on `postgres:16-alpine`; lessons pin `postgres:17` (official run queued in LIVE-RUNS).
-- **Level:** Intermediate, optional. Optional lesson 014d in [[backend/frameworks/flask/index|Flask]], taken after [[backend/frameworks/flask/02-the-core-backend/014c-peewee-1-the-menu-store|Optional 014c]]; the main track continues at 015 with psycopg. Migration ownership stays with lesson 011's runner.
+- **Level:** Intermediate, optional. Optional lesson 014d in [[backend/frameworks/flask/index|Flask]], taken after [[backend/frameworks/flask/02-the-core-backend/014c-peewee-1-the-menu-store|Optional 014c]]; the main track continues at 015 with psycopg. Migration ownership stays with [[backend/frameworks/flask/02-the-core-backend/011-data-with-postgres-1|lesson 011]]'s runner.

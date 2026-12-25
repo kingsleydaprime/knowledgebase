@@ -30,7 +30,7 @@ The game is complete and measured. It only runs on `npm run dev`.
 ## Step 1: the whole main.ts, for checking
 <!-- bite: 61d4b9de-311f-43bb-bd67-13e74599b875 -->
 
-Lessons 20 to 30 built `main.ts` in pieces. Here it is whole. Compare yours with it; the rules stay in the tested modules.
+[[game-development/libraries/canvas-threejs/20-into-3d|Lesson 20]] to [[game-development/libraries/canvas-threejs/30-the-3d-frame-budget|lesson 30]] built `main.ts` in pieces. Here it is whole. Compare yours with it; the rules stay in the tested modules.
 
 ```ts
 // Market Maze: the browser side. Every rule lives in a tested module; this file wires them up and draws.
@@ -236,7 +236,7 @@ startGame();
 ## Step 2: relative paths, build, and test the build
 <!-- bite: fbf87dea-e581-4c48-beb0-e1ec9b0bae39 -->
 
-Make `vite.config.ts` exactly as in lesson 19, with `base: "./"`, then:
+Make `vite.config.ts` exactly as in [[game-development/libraries/canvas-threejs/19-shipping-rooftop-runner|lesson 19]], with `base: "./"`, then:
 
 ```bash
 npm run build
@@ -273,7 +273,7 @@ market-maze/
 <!-- bite: 0c94cf94-893d-4071-9587-a298c8f8f367 -->
 
 1. **Testing only on a laptop.** Phones are where 3D games drop frames; check one before you publish.
-2. **Forgetting `base: "./"`.** A blank page on itch.io, as in lesson 19.
+2. **Forgetting `base: "./"`.** A blank page on itch.io, as in [[game-development/libraries/canvas-threejs/19-shipping-rooftop-runner|lesson 19]].
 3. **A sky-blue screen and nothing else.** `RAPIER.init()` failed or wasn't awaited. Look for the error in the browser console.
 
 ## Check your understanding
@@ -322,6 +322,6 @@ You're done when Market Maze is on itch.io and someone else has played a round.
 <!-- bite: 91eaca37-7fdf-4465-a9f0-4719374f45b7 -->
 
 - **Not run yet (partly):** the build was run in the 2026-12-12 run-queue session (the `main.ts` above compiled under `tsc --noEmit` strict and built with Vite, preview served), but playing the browser game and the upload haven't been done yet. Listed in labs/README.md under "Market Maze in the browser". The download size is an estimate.
-- **Level:** intermediate. Lesson 31 of 31, the last on Market Maze, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
+- **Level:** intermediate. The last on Market Maze, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Checked:** the quiz numbers are asserted by `scripts/diagrams/gamedev3d.py`.
 - **Written:** 2026-12-09.

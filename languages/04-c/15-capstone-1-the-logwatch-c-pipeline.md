@@ -4,12 +4,12 @@ id: 6d34a4e8-ec84-4f13-ba52-26ce3fea964c
 
 # Capstone 1: The logwatch-c Pipeline
 
-**Lesson 14 ended by naming each failure's stage; the capstone now assembles the whole subject into one programme you build yourself, starting with its parser.**
+**[[languages/04-c/14-debugging-and-tooling|Lesson 14]] ended by naming each failure's stage; the capstone now assembles the whole subject into one programme you build yourself, starting with its parser.**
 
 ## Before you start
 <!-- bite: 0ee357ca-70e1-4835-a9c0-db54eaa55674 -->
 
-You need lessons 08 to 14 done: `menu/` building under Make and CMake, the allocation contracts and counting harness from lesson 08, the parser's library pieces from lesson 10, and lesson 14's stage-naming discipline. You should be able to say what `malloc` returns on failure and why a trace belongs on `stderr`. This is the first of three capstone lessons; it builds the front half of the programme and leaves the rest explicitly for the lessons after it.
+You need [[languages/04-c/08-memory-management|lesson 08]] to [[languages/04-c/14-debugging-and-tooling|lesson 14]] done: `menu/` building under Make and CMake, the allocation contracts and counting harness from [[languages/04-c/08-memory-management|lesson 08]], the parser's library pieces from [[languages/04-c/10-the-standard-library|lesson 10]], and [[languages/04-c/14-debugging-and-tooling|lesson 14]]'s stage-naming discipline. You should be able to say what `malloc` returns on failure and why a trace belongs on `stderr`. This is the first of three capstone lessons; it builds the front half of the programme and leaves the rest explicitly for the lessons after it.
 
 After this lesson you will be able to:
 
@@ -33,7 +33,7 @@ Think of a post room. Letters arrive in trays from the vans outside — here the
 ## Where we stopped
 <!-- bite: c157177d-9f56-4f5a-bc5b-b540efe00083 -->
 
-`menu/` is finished and stays finished: Make and CMake build it, `test_stack` passes, and nothing in the capstone edits it. Beside it you now create `logwatch-c/` with the `include/logwatch/` and `src/` folders from lesson 12's layout, and this lesson fills four files: the counting allocator pair and the parser pair. A scratch programme, `parse_check.c`, proves the parser; it is an experiment, not a project file.
+`menu/` is finished and stays finished: Make and CMake build it, `test_stack` passes, and nothing in the capstone edits it. Beside it you now create `logwatch-c/` with the `include/logwatch/` and `src/` folders from [[languages/04-c/12-modular-c-and-project-structure|lesson 12]]'s layout, and this lesson fills four files: the counting allocator pair and the parser pair. A scratch programme, `parse_check.c`, proves the parser; it is an experiment, not a project file.
 
 ## Terms used in this lesson
 <!-- bite: 56d0768b-4b22-47dc-8ea4-c4a68f6194f0 -->
@@ -41,7 +41,7 @@ Think of a post room. Letters arrive in trays from the vans outside — here the
 1. **Common Log Format (CLF)**: The text shape web server logs have used for decades — address, two dashes, a bracketed time, a quoted request, a status and a byte count. A line is `192.0.2.1 - - [10/Oct/2025:13:55:36 +0000] "GET /menu HTTP/1.1" 200 1234`. This capstone accepts exactly that shape, stated in the contract below.
 2. **Stub**: A local file standing in for data fetched from elsewhere. The lessons generate two stub log files; nothing in the programme touches a network.
 3. **Malformed line**: A line that does not match the accepted shape — wrong punctuation, a status outside $100$ to $599$, a negative byte count, a missing field. Malformed lines are counted and skipped, never guessed at.
-4. **Counting allocator**: Lesson 08's harness grown into project code — wrappers around allocation that count live blocks and bytes, so any run can prove "nothing live" by reading two counters.
+4. **Counting allocator**: [[languages/04-c/08-memory-management|Lesson 08]]'s harness grown into project code — wrappers around allocation that count live blocks and bytes, so any run can prove "nothing live" by reading two counters.
 5. **Owned copy**: A string the parser allocated itself (`malloc` plus `memcpy`) rather than a pointer into the caller's line buffer, so the field survives after the buffer is reused.
 
 ## The contract for one line
@@ -54,7 +54,7 @@ The parser accepts one shape and no other: an address token, the fixed text ` - 
 ## The counting allocator: header
 <!-- bite: 93b42c02-2b39-44ff-bea4-090bcd218788 -->
 
-Save as `logwatch-c/include/logwatch/alloc.h`. Four functions wrap the allocator, and two readers report the counters. `calloc`'s overflow check and `grow`'s old/new byte accounting are lesson 08's harness with the size difference made explicit, because a realloc wrapper that does not know the old size cannot keep the byte count honest:
+Save as `logwatch-c/include/logwatch/alloc.h`. Four functions wrap the allocator, and two readers report the counters. `calloc`'s overflow check and `grow`'s old/new byte accounting are [[languages/04-c/08-memory-management|lesson 08]]'s harness with the size difference made explicit, because a realloc wrapper that does not know the old size cannot keep the byte count honest:
 
 ```c
 #ifndef LOGWATCH_ALLOC_H
@@ -81,7 +81,7 @@ long long lw_live_bytes(void);
 ## The counting allocator: code
 <!-- bite: 31251dda-779f-48d1-9f96-18f33256ae7d -->
 
-Save as `logwatch-c/src/alloc.c`. `lw_grow` is lesson 08's temporary-pointer discipline inside the wrapper: on failure `realloc` returns `NULL`, the counters do not move, and the caller's original block is still valid — the wrapper never eats a leak on your behalf:
+Save as `logwatch-c/src/alloc.c`. `lw_grow` is [[languages/04-c/08-memory-management|lesson 08]]'s temporary-pointer discipline inside the wrapper: on failure `realloc` returns `NULL`, the counters do not move, and the caller's original block is still valid — the wrapper never eats a leak on your behalf:
 
 ```c
 #include "logwatch/alloc.h"
@@ -354,12 +354,12 @@ void logline_free(LogLine *line) {
 }
 ```
 
-One helper deserves a prediction before you build it: `take_long` on the token `12x` — `strtoll` happily returns $12$ with its end pointer at the `x`. The delimiter check is what makes that malformed instead of silently accepting a prefix. The same guard is what `strtol` wrappers in lesson 10 existed to teach.
+One helper deserves a prediction before you build it: `take_long` on the token `12x` — `strtoll` happily returns $12$ with its end pointer at the `x`. The delimiter check is what makes that malformed instead of silently accepting a prefix. The same guard is what `strtol` wrappers in [[languages/04-c/10-the-standard-library|lesson 10]] existed to teach.
 
 ## Worked example: the parser check programme
 <!-- bite: 1a1d327d-e18a-41b5-84c7-07b0aa6f14fd -->
 
-Save as `logwatch-c/parse_check.c` — a scratch programme in the project folder, like lesson 14's scratch copies, not a kept source. It feeds the parser two good lines (one with a real byte count, one with the `-` form) and two bad ones, then reads the counters:
+Save as `logwatch-c/parse_check.c` — a scratch programme in the project folder, like [[languages/04-c/14-debugging-and-tooling|lesson 14]]'s scratch copies, not a kept source. It feeds the parser two good lines (one with a real byte count, one with the `-` form) and two bad ones, then reads the counters:
 
 ```c
 #include "logwatch/alloc.h"
@@ -477,7 +477,7 @@ Run the generation commands, then write down your predictions: good lines, malfo
 
 1. **Pointing into the caller's buffer.** Returning slices of the input line instead of owned copies means the fields change — or dangle — the moment the buffer is reused for the next line. Copies cost bytes and buy a lifetime.
 2. **Accepting a numeric prefix.** `strtoll("12x")` returns $12$ happily. Without the end-pointer delimiter check, corrupted fields parse as plausible numbers.
-3. **Forgetting the terminator byte.** `dup_range` allocates length plus one; `malloc(strlen(s))` for a copy is the off-by-one from lesson 08 wearing a parser's clothes.
+3. **Forgetting the terminator byte.** `dup_range` allocates length plus one; `malloc(strlen(s))` for a copy is the off-by-one from [[languages/04-c/08-memory-management|lesson 08]] wearing a parser's clothes.
 4. **Leaking the partial line.** Freeing only on the success path leaves `ip` and `method` copies live for every line that fails late. One cleanup label, reached from every failure, is the shape that cannot forget.
 5. **Parsing what you wish were there.** Accepting any status or any bytes value makes the aggregator's error counts meaningless. The contract's ranges are the programme's honesty, written down.
 
@@ -653,5 +653,5 @@ The front of the pipeline stands: lines become owned fields or counted refusals,
 ## About this lesson
 <!-- bite: 298e2c94-e127-42bd-abd8-962b3c0668ed -->
 
-- **Run-verified:** the complete programme was built for real in scratch before extraction (see lesson 17 for the extraction verdict over all three capstone lessons): `parse_check.c` compiled with gcc 16.2.1 `-std=c17 -Wall -Wextra -Wpedantic` and run — two good lines parsed (`bytes=1234`, and the `-` form as $0$), two rejections at return $-1$, counters ending $0$/$0$. The stub generation commands printed here were run as written (`wc -l` $4$ and $4$). The aggregate table, report writer, test programme and benchmark do not exist at this lesson's stage; they are built in the next two capstone lessons, and nothing here claims otherwise.
+- **Run-verified:** the complete programme was built for real in scratch before extraction (see [[languages/04-c/17-capstone-3-the-report-tests-and-benchmark|lesson 17]] for the extraction verdict over all three capstone lessons): `parse_check.c` compiled with gcc 16.2.1 `-std=c17 -Wall -Wextra -Wpedantic` and run — two good lines parsed (`bytes=1234`, and the `-` form as $0$), two rejections at return $-1$, counters ending $0$/$0$. The stub generation commands printed here were run as written (`wc -l` $4$ and $4$). The aggregate table, report writer, test programme and benchmark do not exist at this lesson's stage; they are built in the next two capstone lessons, and nothing here claims otherwise.
 - **Level:** Intermediate → Advanced (capstone part 1 of 3). **Covers:** the subject's mechanisms gathered into an independent build — allocation contracts, checked number parsing, owned copies, counting-harness leak evidence, and an honestly bounded parser. `[reference]` material in the subject's sense: run-verified as above, with the pthreads/signals/embedded/C23 gaps of the course map still named and still open. Concurrency is deferred by design; the fetch step reads local stub files sequentially.

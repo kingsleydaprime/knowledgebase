@@ -24,7 +24,7 @@ After this lesson you will be able to:
 
 An advert says "Remote, Netherlands". You live in Lagos. Should you apply?
 
-Your time is limited, and lesson 03 said to let conviction guide effort. Qualifying is how you find out which adverts deserve any effort at all.
+Your time is limited, and [[job-search/03-the-six-principles-2|lesson 03]] said to let conviction guide effort. Qualifying is how you find out which adverts deserve any effort at all.
 
 ## Think of it like this
 <!-- bite: a2a9c427-6d58-4cfe-bf18-4a9e822f8c35 -->
@@ -229,7 +229,7 @@ You can run the three checks on an advert, read clues about hiring abroad, check
 ## About this lesson
 <!-- bite: f6ae8c24-ce87-4e07-a8a1-45ca82831ea2 -->
 
-- **Level:** beginner. Lesson 13 of [[job-search/index|Job Search]], part 4 (company research).
+- **Level:** beginner. Part of [[job-search/index|Job Search]], part 4 (company research).
 - **Source:** A Timmy's job search video, Module 4: qualifying job postings (skill fit on the careers page, the clues for hiring abroad, checking staff locations and other vacancies, recency, and applying anyway to companies under about 15 people). The Dutch e-commerce company (about 100 staff, 1,500 to 2,000 euros a month, staff in the Philippines and Kenya) and the German company (57 of 82 staff in Germany) are from his live walk-through, left unnamed. The yam picture and the quiz examples are ours.
 - **Pictures:** made by `scripts/diagrams/jobsearch.py`.
 - **Written:** 2026-12-15, in our own words from the video.

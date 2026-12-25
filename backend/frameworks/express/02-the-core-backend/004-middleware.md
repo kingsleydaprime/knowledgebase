@@ -362,4 +362,4 @@ But our `server.ts` is getting crowded. Types, the dishes array, the logger, `lo
 ## About this lesson
 <!-- bite: d1b1a2a5-543e-4b5a-948d-872fccc1f337 -->
 
-**Level:** Beginner → Intermediate. Lesson 04 of [[backend/frameworks/express/index|Express]]. Covers the middleware chain, `next()`, the in-and-out logger, order as behaviour, app, router and route level middleware, `res.locals`, and the 404 and error handlers.
+**Level:** Beginner → Intermediate. Part of [[backend/frameworks/express/index|Express]]. Covers the middleware chain, `next()`, the in-and-out logger, order as behaviour, app, router and route level middleware, `res.locals`, and the 404 and error handlers.

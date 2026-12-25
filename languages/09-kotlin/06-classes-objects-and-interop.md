@@ -35,7 +35,7 @@ Think of a staff badge. The name and role are printed on it when it is issued, a
 ## Where we stopped
 <!-- bite: 02b3f983-de5d-4640-b1cc-5140025796a5 -->
 
-By name, the thread so far is the greet snippet and User preview, the maybe snippets, the UiState snippet, and the extension, scope-function and users-collection programmes — with coroutines from lesson 05 ending in the modelled scope tree. This lesson adds standalone snippets of its own — the constructor-property `User` class traced in Step 1 and the in-memory repository programmes traced in Steps 2 and 3, each written as a whole programme with its own definitions — plus labelled fragments leaning on Java and Android types (a click listener, XML-called views, a checked exception type). No cumulative project folder is claimed, and nothing here was run on the authoring machine: outputs are what each snippet should print or return, modelled in `scripts/diagrams/kotlin_course.py`.
+By name, the thread so far is the greet snippet and User preview, the maybe snippets, the UiState snippet, and the extension, scope-function and users-collection programmes — with coroutines from [[languages/09-kotlin/05-coroutines-and-flow|lesson 05]] ending in the modelled scope tree. This lesson adds standalone snippets of its own — the constructor-property `User` class traced in Step 1 and the in-memory repository programmes traced in Steps 2 and 3, each written as a whole programme with its own definitions — plus labelled fragments leaning on Java and Android types (a click listener, XML-called views, a checked exception type). No cumulative project folder is claimed, and nothing here was run on the authoring machine: outputs are what each snippet should print or return, modelled in `scripts/diagrams/kotlin_course.py`.
 
 ## Terms used in this lesson
 <!-- bite: 2a0f1898-ce9e-4008-a258-e515e969b7f1 -->
@@ -50,7 +50,7 @@ By name, the thread so far is the greet snippet and User preview, the maybe snip
 
 5. **Visibility**: Who may see a declaration. Four spellings: `public` as the default, `internal` within the module, `protected` in subclasses, and `private` in its file or class.
 6. **Delegation by `by`**: Implementing an interface by forwarding every unoverridden member to another object — composition without writing the forwarding methods yourself.
-7. **Platform type**: A Java type Kotlin cannot classify, written `String!`. Kotlin admits it does not know whether null is allowed (lesson 02's hole, revisited at the border below).
+7. **Platform type**: A Java type Kotlin cannot classify, written `String!`. Kotlin admits it does not know whether null is allowed ([[languages/09-kotlin/02-null-safety|lesson 02]]'s hole, revisited at the border below).
 8. **SAM conversion**: A Java single-abstract-method interface accepting a lambda where an object would otherwise be built by hand.
 
 ## Classes
@@ -148,7 +148,7 @@ A fragment leaning on the `User` type, so it is labelled a fragment. The default
 ## Objects and companions: a short recall
 <!-- bite: 1c834efb-340d-429b-9056-90a055bbb365 -->
 
-Three shapes from lesson 03 return here, because the interop section leans on the last one. A **sealed** hierarchy (lesson 03) fixes its subtype set in one place for exhaustive handling. An **`object`** is a singleton: one instance, created lazily. A **companion object** inside a class replaces `static` and is a real object, so it can implement interfaces — and its functions are the ones `@JvmStatic` promotes into real static methods for Java callers below. Recalled as stated rules from lesson 03; nothing here re-runs them.
+Three shapes from [[languages/09-kotlin/03-types-and-data-classes|lesson 03]] return here, because the interop section leans on the last one. A **sealed** hierarchy ([[languages/09-kotlin/03-types-and-data-classes|lesson 03]]) fixes its subtype set in one place for exhaustive handling. An **`object`** is a singleton: one instance, created lazily. A **companion object** inside a class replaces `static` and is a real object, so it can implement interfaces — and its functions are the ones `@JvmStatic` promotes into real static methods for Java callers below. Recalled as stated rules from [[languages/09-kotlin/03-types-and-data-classes|lesson 03]]; nothing here re-runs them.
 
 ## Step 2: predict the repository programme
 <!-- bite: e77b3d9a-879d-4922-aaa7-e7d35684de71 -->
@@ -240,7 +240,7 @@ fun main() {
 button.setOnClickListener { doThing() }
 ```
 
-A fragment leaning on a Java button type defined elsewhere. The lambda-models-as-one-callback count is $1$ call in the diagram script; what a real platform type does at runtime on a given framework version stays labelled `[reference]` beyond the modelled trace, exactly as lesson 02 left it.
+A fragment leaning on a Java button type defined elsewhere. The lambda-models-as-one-callback count is $1$ call in the diagram script; what a real platform type does at runtime on a given framework version stays labelled `[reference]` beyond the modelled trace, exactly as [[languages/09-kotlin/02-null-safety|lesson 02]] left it.
 
 ## Java interop: annotations for Kotlin called from Java
 <!-- bite: d620ea7f-e782-4dc8-9c7b-24818a974d44 -->
@@ -307,7 +307,7 @@ Trace Step 3 over the inner store holding only user $1$:
 
 Decide each border crossing from the sections above, one line at a time:
 
-1. **A Java method returning a maybe-missing string.** Declared explicitly as nullable, the value is handled safely; left a platform type, the dereference compiles unchecked. That runtime step stays labelled `[reference]`, as in lesson 02.
+1. **A Java method returning a maybe-missing string.** Declared explicitly as nullable, the value is handled safely; left a platform type, the dereference compiles unchecked. That runtime step stays labelled `[reference]`, as in [[languages/09-kotlin/02-null-safety|lesson 02]].
 2. **A click listener written as a lambda.** SAM conversion accepts it, because the Java interface has exactly one abstract method. Modelled as $1$ callback invocation.
 3. **A Kotlin function with a defaulted parameter called from Java.** Without `@JvmOverloads`, the Java caller must pass every parameter; with it, $2$ callable shapes exist for one defaulted parameter.
 4. **A Kotlin function that may throw a checked-style failure.** Without `@Throws`, Java sees an ordinary signature; with it, the declared exception is visible to catch.
@@ -321,7 +321,7 @@ Decide each border crossing from the sections above, one line at a time:
 2. **Inheritance rules**: everything is final by default, `open` opts in, and `override` is mandatory — the inverse of Java's defaults.
 3. **Visibility**: `public` default, `internal` for the module (Java has no equivalent), `protected` for subclasses, `private` for file or class.
 4. **Interfaces**: abstract properties and defaults with no state, where a default such as `exists` costs one `get` call through whatever implementation receives it.
-5. **Delegation**: `by` forwards every unoverridden member to its object (modelled: $2$ inner gets across a logged get and a default exists, $0$ for the name property); sealed, singleton `object` and `companion object` shapes recalled from lesson 03.
+5. **Delegation**: `by` forwards every unoverridden member to its object (modelled: $2$ inner gets across a logged get and a default exists, $0$ for the name property); sealed, singleton `object` and `companion object` shapes recalled from [[languages/09-kotlin/03-types-and-data-classes|lesson 03]].
 6. **Java interop**: platform types and SAM conversion coming one way (labelled `[reference]` beyond modelled traces); `@JvmStatic`, `@JvmOverloads`, `@JvmName`, `@JvmField` and `@Throws` as fragments going the other.
 
 ## Common pitfalls and traps
@@ -330,7 +330,7 @@ Decide each border crossing from the sections above, one line at a time:
 1. **Calling a class open by habit.** Classes are final unless `open` says otherwise, and the member must be open too. An override of a non-open member is refused — that refusal is the design.
 2. **Forgetting `override`.** The mandatory keyword is what turns a near-miss redeclaration into a compile error. If the compiler asks for it, the member you meant to replace exists.
 3. **Expecting an interface to hold state.** Interfaces declare properties and default behaviour but store nothing; state lives in the implementing object, which is exactly what `by` forwards to.
-4. **Trusting a platform type at the Java border.** `String!` compiles a dereference Kotlin cannot vouch for. Declare the boundary type explicitly, as lesson 02's discipline says.
+4. **Trusting a platform type at the Java border.** `String!` compiles a dereference Kotlin cannot vouch for. Declare the boundary type explicitly, as [[languages/09-kotlin/02-null-safety|lesson 02]]'s discipline says.
 5. **Forgetting `@JvmOverloads` on a Kotlin entry point Java must call.** Default arguments do not exist for Java callers, so without the annotation every parameter is mandatory — worst on XML-called view constructors.
 
 ## Check your understanding
@@ -387,7 +387,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Model answer: the Java return is a platform type `String!`, so Kotlin compiles the dereference without knowing whether null is possible, and a missing value then fails at runtime. Declaring the boundary type explicitly (`val s: String? = ...`) forces the null case to be handled, which is lesson 02's boundary discipline.
+   Model answer: the Java return is a platform type `String!`, so Kotlin compiles the dereference without knowing whether null is possible, and a missing value then fails at runtime. Declaring the boundary type explicitly (`val s: String? = ...`) forces the null case to be handled, which is [[languages/09-kotlin/02-null-safety|lesson 02]]'s boundary discipline.
 
    </details>
 
@@ -474,6 +474,6 @@ The badge class computes its display name and guards its id, the repository's de
 ## About this lesson
 <!-- bite: c370d14e-6b06-4870-bcf2-506f83ab75b1 -->
 
-- **Not run yet:** no Kotlin compiler exists on the authoring machine (one bounded recheck: `which kotlinc kotlin` found nothing; `~/.sdkman/candidates/kotlin/*/bin/kotlinc`, `/opt/kotlin*/bin/kotlinc` and `/usr/share/kotlin/bin/kotlinc` do not exist; nothing was installed or downloaded), so the User programme, the repository programme and the delegation programme above are what they should print, modelled in `scripts/diagrams/kotlin_course.py` (a blank name reading `Anonymous` and a present name `Ada` through the computed getter, a blank id refused by the modelled `require`; `exists` true for user $1$ and false for user $9$ at one inner `get` per check; a logging wrapper forwarding $1$ inner get for its overridden call and a second for the default `exists`, $2$ in total, with the delegated `name` property spending $0$ inner gets; $5$ JVM annotation fragments with $2$ modelled overload shapes for one defaulted parameter; $4$ unmapped shapes counted) — asserted there before drawing, not observed Kotlin behaviour. Open and override refusals, platform-type runtime behaviour, SAM conversion against a real Java listener, generated overloads and inline erasure are stated as language rules or labelled `[reference]` beyond the modelled traces, not compiled or run here. A LIVE-style queue entry for this subject puts the first real compile-and-run of these snippets first among lessons 01–08's risks, ahead of any Java-boundary fixture.
-- **Level:** Intermediate. Lesson 06 of [[languages/09-kotlin/index|Kotlin]]: the object model, and living alongside Java. The subject stays deliberately shorter than the Java subject because the Java course covers the shared JVM; this lesson covers what Kotlin adds. `[reference]` — from the pre-conversion notes for this subject (Aug 2026), read from sources rather than learned through shipped production experience; modelled traces do not turn that into run evidence.
+- **Not run yet:** no Kotlin compiler exists on the authoring machine (one bounded recheck: `which kotlinc kotlin` found nothing; `~/.sdkman/candidates/kotlin/*/bin/kotlinc`, `/opt/kotlin*/bin/kotlinc` and `/usr/share/kotlin/bin/kotlinc` do not exist; nothing was installed or downloaded), so the User programme, the repository programme and the delegation programme above are what they should print, modelled in `scripts/diagrams/kotlin_course.py` (a blank name reading `Anonymous` and a present name `Ada` through the computed getter, a blank id refused by the modelled `require`; `exists` true for user $1$ and false for user $9$ at one inner `get` per check; a logging wrapper forwarding $1$ inner get for its overridden call and a second for the default `exists`, $2$ in total, with the delegated `name` property spending $0$ inner gets; $5$ JVM annotation fragments with $2$ modelled overload shapes for one defaulted parameter; $4$ unmapped shapes counted) — asserted there before drawing, not observed Kotlin behaviour. Open and override refusals, platform-type runtime behaviour, SAM conversion against a real Java listener, generated overloads and inline erasure are stated as language rules or labelled `[reference]` beyond the modelled traces, not compiled or run here. A LIVE-style queue entry for this subject puts the first real compile-and-run of these snippets first among [[languages/09-kotlin/01-installing-and-setting-up-kotlin|lesson 01]]–[[languages/09-kotlin/08-multiplatform-and-performance|lesson 08]]'s risks, ahead of any Java-boundary fixture.
+- **Level:** Intermediate. Part of [[languages/09-kotlin/index|Kotlin]]: the object model, and living alongside Java. The subject stays deliberately shorter than the Java subject because the Java course covers the shared JVM; this lesson covers what Kotlin adds. `[reference]` — from the pre-conversion notes for this subject (Aug 2026), read from sources rather than learned through shipped production experience; modelled traces do not turn that into run evidence.
 - **Sources:** the Kotlin subject's pre-conversion lesson 06 notes and subject page (reference, Aug 2026).

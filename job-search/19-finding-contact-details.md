@@ -222,7 +222,7 @@ You can find a work email, verify it, pick the right address from several, and g
 ## About this lesson
 <!-- bite: 7fc05b98-ff1e-4b8e-ac34-2b22149672ce -->
 
-- **Level:** beginner. Lesson 19 of [[job-search/index|Job Search]], part 5 (contacts).
+- **Level:** beginner. Part of [[job-search/index|Job Search]], part 5 (contacts).
 - **Source:** A Timmy's job search video, Module 5, the second half: finding and verifying emails, his three tools and their free credits (his figures at the time of the video), choosing work over personal addresses, guessing common formats and the large-company caution, and his three live walkthroughs. People and company names are left out; Ada Obi, Palm Ledger and the quiz people and companies are made up. Left out on purpose: his tip to sign up for free trials with different accounts and emails to get more credits (it breaks the tools' terms). The parcel picture and the quiz numbers are ours.
 - **Pictures:** made by `scripts/diagrams/jobsearch.py`.
 - **Written:** 2026-12-15, in our own words from the video.

@@ -9,7 +9,7 @@ id: dcda013c-7dae-4561-81de-f7a97d056de4
 ## Before you start
 <!-- bite: 89449f1f-fa4f-4c72-97f9-334d926810f1 -->
 
-This course is for someone who has never seriously used a chatbot and does not write code. It assumes no maths and no code, and explains every term where it first appears. Nothing needs installing here, and no account, document or finished task is needed before lesson 01.
+This course is for someone who has never seriously used a chatbot and does not write code. It assumes no maths and no code, and explains every term where it first appears. Nothing needs installing here, and no account, document or finished task is needed before [[using-ai/01-what-this-thing-is|lesson 01]].
 
 Have one ordinary job in mind if you can: a letter, a document summary, an explanation. You do not need to attempt it here. Programmers who want to build with AI belong in a different subject; this one stays on the user side.
 
@@ -18,7 +18,7 @@ By the end of this lesson you can:
 - say in your own words what this subject is for, and who it is for;
 - name the route from what a chatbot is to living with it;
 - say what you will be able to do by the end;
-- know what to have ready before lesson 01, and what can wait.
+- know what to have ready before [[using-ai/01-what-this-thing-is|lesson 01]], and what can wait.
 
 ## What using chatbots well is
 <!-- bite: 7cce6bb3-dcd3-4313-be58-31450e8bbc3d -->
@@ -27,7 +27,7 @@ The subject exists because these tools are genuinely useful and wrong in ways ea
 
 That user-side job sits beside two neighbours. Building products on AI models through code belongs to [[ai-engineering/index|AI Engineering]]. Making AI tasks run automatically belongs to [[ai-automation/index|AI Automation]]. This subject is earlier and simpler than both: eight short notes, readable in an evening, with practice on something real.
 
-Lesson 01 draws the boundary keeping the rest honest. AI is the goal, machine learning is one way there, and deep learning is one way within that. Feeling general is not being reliable everywhere.
+[[using-ai/01-what-this-thing-is|Lesson 01]] draws the boundary keeping the rest honest. AI is the goal, machine learning is one way there, and deep learning is one way within that. Feeling general is not being reliable everywhere.
 
 ## Think of it like this
 <!-- bite: 765b8bbf-c0f9-40a8-8630-43e6042c0f17 -->
@@ -95,7 +95,7 @@ Try each one before you open the answer.
 
 This subject is about using AI chatbots well without code: understanding them, asking clearly with the right material, checking what matters, keeping private information safe, and judging where they help rather than harm your skills.
 
-**Done when** you can summarise in your own words what this subject is for, name its notes in order, and say what you will be able to do. Have ready before lesson 01: nothing installed, and one ordinary real job to try a chatbot on.
+**Done when** you can summarise in your own words what this subject is for, name its notes in order, and say what you will be able to do. Have ready before [[using-ai/01-what-this-thing-is|lesson 01]]: nothing installed, and one ordinary real job to try a chatbot on.
 
 **Next:** [[using-ai/01-what-this-thing-is|What This Thing Actually Is]] — what AI, machine learning and a model mean, and what today's AI can and cannot do.
 
@@ -103,9 +103,9 @@ This subject is about using AI chatbots well without code: understanding them, a
 <!-- bite: a0d68d89-6d94-4168-b54b-d7cf09d9d60e -->
 
 - [[using-ai/index|Using AI]] — the subject index, with reading order and key ideas.
-- [[using-ai/01-what-this-thing-is|What This Thing Actually Is]] — lesson 01, where the vocabulary is taught properly.
+- [[using-ai/01-what-this-thing-is|What This Thing Actually Is]] — [[using-ai/01-what-this-thing-is|lesson 01]], where the vocabulary is taught properly.
 
 ## About this lesson
 <!-- bite: 1f0b78fd-cee5-40f0-8e9f-dd0a1a263d6d -->
 
-**Level:** Beginner, for a non-programmer. **Covers:** what this subject is about, who it is for, its neighbours, and the route to checking and privacy. **Sources:** the Using AI index and lesson 01.
+**Level:** Beginner, for a non-programmer. **Covers:** what this subject is about, who it is for, its neighbours, and the route to checking and privacy. **Sources:** the Using AI index and [[using-ai/01-what-this-thing-is|lesson 01]].

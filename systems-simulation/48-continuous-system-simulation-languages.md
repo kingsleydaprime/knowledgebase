@@ -20,14 +20,14 @@ After this lesson you will be able to:
 ## What continuous system simulation languages are
 <!-- bite: 00b2d1cb-fcb5-4a51-b29e-33a6114a6c3d -->
 
-Lesson 47 stepped Euler and RK4 by hand. But what language-level machinery steps a continuous model for you? CSMP (Continuous System Modeling Program) is the classic name, with Simulink‑style block‑diagram environments its modern relatives in this subject's tool list (lesson 07). At paradigm level their pattern is uniform: you state each derivative $dy/dt = f(y, t)$, an **integrator block** advances the state by **fixed steps** of a chosen size $h$, outputs feed back into the derivatives, and the language manages the stepping, stability watch and plotting. This lesson teaches that pattern honestly on numbers already asserted in lesson 47. No such language is installed in this vault and none is run here — no syntax, menu or version claim is made anywhere below; the runnable evidence is a small Python Euler stepper, framed and labelled as a hand‑simulation of the same stepping the language paradigm performs.
+[[systems-simulation/47-simulating-continuous-systems|Lesson 47]] stepped Euler and RK4 by hand. But what language-level machinery steps a continuous model for you? CSMP (Continuous System Modeling Program) is the classic name, with Simulink‑style block‑diagram environments its modern relatives in this subject's tool list ([[systems-simulation/07-types-and-components-of-simulation-models|lesson 07]]). At paradigm level their pattern is uniform: you state each derivative $dy/dt = f(y, t)$, an **integrator block** advances the state by **fixed steps** of a chosen size $h$, outputs feed back into the derivatives, and the language manages the stepping, stability watch and plotting. This lesson teaches that pattern honestly on numbers already asserted in [[systems-simulation/47-simulating-continuous-systems|lesson 47]]. No such language is installed in this vault and none is run here — no syntax, menu or version claim is made anywhere below; the runnable evidence is a small Python Euler stepper, framed and labelled as a hand‑simulation of the same stepping the language paradigm performs.
 
 ## Think of it like this
 <!-- bite: 1c496e25-dcc8-49ed-8920-e9bdb3be5400 -->
 
 Think of a player piano with the roll made of arithmetic. The roll says, at every note position, how hard each pedal should be pressed; the piano does not compose, it only advances the roll by one fixed notch at a time and presses accordingly. Feed it a roll whose markings change too fast for the notch spacing and the music smears, however good the piano is.
 
-A continuous language is that piano: derivative statements are the roll, integrator blocks are the notches, and the step $h$ is the notch spacing you must choose with the dynamics in mind. **Where the analogy stops working.** A piano roll is fixed before playing, while a state equation's derivative is recomputed from the live state at every step — feedback, not a script — which is why a bad $h$ can diverge instead of merely smearing (lesson 47).
+A continuous language is that piano: derivative statements are the roll, integrator blocks are the notches, and the step $h$ is the notch spacing you must choose with the dynamics in mind. **Where the analogy stops working.** A piano roll is fixed before playing, while a state equation's derivative is recomputed from the live state at every step — feedback, not a script — which is why a bad $h$ can diverge instead of merely smearing ([[systems-simulation/47-simulating-continuous-systems|lesson 47]]).
 
 ## Terms used in continuous simulation languages
 <!-- bite: 406c65a7-e38c-46da-8c79-57a4cbb28d6a -->
@@ -35,7 +35,7 @@ A continuous language is that piano: derivative statements are the roll, integra
 1. **CSMP:** This is the classic Continuous System Modeling Program named in this lesson's brief, the ancestor paradigm for integrator‑block continuous languages.
 2. **Integrator block:** This is the language element advancing a state by fixed steps, $y_{next} = y + h \cdot f(y)$ in Euler's form.
 3. **Derivative computation:** This is the statement or sub‑diagram evaluating $f(y, t)$ from current states and inputs at each step.
-4. **Fixed step $h$:** This is the integrator's constant stride, chosen against the state's time scales (lesson 47).
+4. **Fixed step $h$:** This is the integrator's constant stride, chosen against the state's time scales ([[systems-simulation/47-simulating-continuous-systems|lesson 47]]).
 
 ## Terms used in continuous simulation languages: coupling
 <!-- bite: 6d00db3e-14f7-4927-b7ff-4987b8604ff4 -->
@@ -46,10 +46,10 @@ A continuous language is that piano: derivative statements are the roll, integra
 ## The language pattern: derivatives into integrators
 <!-- bite: 1b7a2a06-60e5-47ab-893f-3d737c814889 -->
 
-1. **State the derivative for each state**, as in lesson 05: for the tank below, $dy/dt = -0.5y$.
+1. **State the derivative for each state**, as in [[systems-simulation/05-modelling-2|lesson 05]]: for the tank below, $dy/dt = -0.5y$.
 2. **Integrate it:** the integrator block holds $y$ and advances it by $h$ each step from the current derivative.
 3. **Feed back and output:** the new $y$ re‑enters the derivative computation, and outputs are plotted as trajectories.
-4. **Choose $h$ deliberately:** lesson 47 showed $h$ too large destroying a run outright; the language makes that choice explicit, it does not remove it.
+4. **Choose $h$ deliberately:** [[systems-simulation/47-simulating-continuous-systems|lesson 47]] showed $h$ too large destroying a run outright; the language makes that choice explicit, it does not remove it.
 
 ## Worked example 1: the tank in integrator form
 <!-- bite: 78f7ead5-2467-45c6-9bcd-1e856a912650 -->
@@ -67,7 +67,7 @@ A continuous language is that piano: derivative statements are the roll, integra
 2. Slope at $7.5$: $-3.75$; $y(1.0) = 7.5 - 1.875 = \mathbf{5.625}$.
 3. Slope at $5.625$: $-2.8125$; $y(1.5) = 5.625 - 1.40625 = \mathbf{4.21875}$, against exact $10e^{-0.75} \approx \mathbf{4.7237}$.
 
-Four tenths low after three steps: the starting slope in each step is steeper than the average slope over it, lesson 47's Euler overshoot in mirror image.
+Four tenths low after three steps: the starting slope in each step is steeper than the average slope over it, [[systems-simulation/47-simulating-continuous-systems|lesson 47]]'s Euler overshoot in mirror image.
 
 ## Seeing worked example 1
 <!-- bite: ebdabf59-69eb-4952-86b7-63cfc8a5f9f6 -->
@@ -121,7 +121,7 @@ $10$, $7.5$, $5.625$, $4.21875$ — worked example 1's hand steps, produced by r
 
 **Put in the values:** slope at $10$ is $-5$, so $y(2) = 10 + 2 \times (-5) = \mathbf{0}$; slope at $0$ is $0$, so $y(4) = \mathbf{0}$ and stays there.
 
-The tank empties instantly at the first step and nothing ever returns, while the exact level at $t = 2$ is $10e^{-1} \approx 3.68$. A language cannot rescue a step chosen equal to the time constant: $h$ must be small against the fastest dynamics it integrates (lesson 47's stability rule, here at the boundary).
+The tank empties instantly at the first step and nothing ever returns, while the exact level at $t = 2$ is $10e^{-1} \approx 3.68$. A language cannot rescue a step chosen equal to the time constant: $h$ must be small against the fastest dynamics it integrates ([[systems-simulation/47-simulating-continuous-systems|lesson 47]]'s stability rule, here at the boundary).
 
 ## Worked example 3: a pump switches the equation
 <!-- bite: 36411211-9272-4192-9ddd-b78b51b50399 -->
@@ -143,7 +143,7 @@ The tank empties instantly at the first step and nothing ever returns, while the
 
 1. **Claiming a language run that never happened.** No continuous language is installed in this vault; the honest evidence is the labelled Python stepping and hand traces.
 2. **Choosing h by runtime convenience.** Worked example 2's $h = 2$ collapsed the tank to zero in one step; the step belongs to the dynamics.
-3. **Writing derivatives without initial conditions.** An integrator with no $y(0)$ has no trajectory to advance (lesson 47).
+3. **Writing derivatives without initial conditions.** An integrator with no $y(0)$ has no trajectory to advance ([[systems-simulation/47-simulating-continuous-systems|lesson 47]]).
 4. **Missing the crossing between steps.** Worked example 3's pump fires between steps; a language (or modeller) that only checks levels at step ends detects it late by up to a whole step.
 5. **Treating the integrator as exact.** Every stepped value in worked examples 1–2 differs from the exact exponential; the block computes an approximation, beautifully formatted.
 6. **Inventing language syntax.** This lesson teaches integrator‑block paradigm and stepping arithmetic only; no CSMP statement, Simulink block name or version detail is claimed.
@@ -202,11 +202,11 @@ Try each one before you open the answer.
    </details>
 
 5. <!-- q: open id="52126778" -->
-   This lesson is the subject's last. A reader asks what to do next, having finished lessons 01–48. Answer honestly in two or three sentences, naming the testing step and the unrun software.
+   This lesson is the subject's last. A reader asks what to do next, having finished [[systems-simulation/01-what-simulation-is|lesson 01]]–[[systems-simulation/48-continuous-system-simulation-languages|lesson 48]]. Answer honestly in two or three sentences, naming the testing step and the unrun software.
 
    <details><summary>Answer</summary>
 
-   The lessons are complete: the next step is testing — work the [[systems-simulation/ssg-517-question-bank|question bank]] closed‑book, lesson by lesson. Two honest caveats travel with that work: CSMP‑style languages and the animation packages of lessons 44–46 were taught at paradigm level and never run in this vault, so any real enrolment starts by installing the actual software.
+   The lessons are complete: the next step is testing — work the [[systems-simulation/ssg-517-question-bank|question bank]] closed‑book, lesson by lesson. Two honest caveats travel with that work: CSMP‑style languages and the animation packages of [[systems-simulation/44-animating-simulation-models|lesson 44]]–[[systems-simulation/46-proof-animation|lesson 46]] were taught at paradigm level and never run in this vault, so any real enrolment starts by installing the actual software.
 
    </details>
 
@@ -243,7 +243,7 @@ Step first, then type the answer, on each calculable one.
 
    <details><summary>Answer</summary>
 
-   The modeller's step choice: at $h = 2$ on a time constant of $2$, Euler gives $y = 0$ in one step against an exact $3.6788$ (worked example 2). Languages execute the step they are given; choosing it small against the dynamics is the modeller's job (lesson 47).
+   The modeller's step choice: at $h = 2$ on a time constant of $2$, Euler gives $y = 0$ in one step against an exact $3.6788$ (worked example 2). Languages execute the step they are given; choosing it small against the dynamics is the modeller's job ([[systems-simulation/47-simulating-continuous-systems|lesson 47]]).
 
    </details>
 
@@ -269,7 +269,7 @@ Paper‑step first, then run the check, on the tank $dy/dt = -0.5y$ from $y(0) =
 ## Before moving on
 <!-- bite: d4cd3b55-03c0-4fab-8694-fdc4f559d115 -->
 
-You can state a continuous model as derivatives feeding an integrator, step it at a defensible $h$, trace a hybrid crossing, and say plainly that no continuous language was run. This is the last lesson of the subject: there is no next lesson to hand off to. The honest next step is testing — work through the [[systems-simulation/ssg-517-question-bank|question bank]] closed‑book, lesson by lesson — and, for the packages taught here at paradigm level (lessons 41–46 and this one), installing the real software when a course requires it.
+You can state a continuous model as derivatives feeding an integrator, step it at a defensible $h$, trace a hybrid crossing, and say plainly that no continuous language was run. This is the last lesson of the subject: there is no next lesson to hand off to. The honest next step is testing — work through the [[systems-simulation/ssg-517-question-bank|question bank]] closed‑book, lesson by lesson — and, for the packages taught here at paradigm level ([[systems-simulation/41-slx|lesson 41]]–[[systems-simulation/46-proof-animation|lesson 46]] and this one), installing the real software when a course requires it.
 
 ## Related
 <!-- bite: 6041ba7b-0bf5-4ade-aa69-575b3d47295a -->

@@ -114,7 +114,7 @@ A player character driven by a physics engine feels floaty and slippery, because
 **Use the physics engine for** crates, debris, ragdolls, vehicles, things that stack and tumble.
 **Write by hand** the player's movement and anything the player must be able to predict.
 
-Market Maze follows that rule: Ada and the goats move by our own code (lesson 22's push-out), and only the crates of oranges are left to the engine.
+Market Maze follows that rule: Ada and the goats move by our own code ([[game-development/22-3d-cameras-and-character-controllers|lesson 22]]'s push-out), and only the crates of oranges are left to the engine.
 
 ## Common pitfalls
 <!-- bite: b6f6c768-84da-4c48-bea4-39465acbf9f1 -->
@@ -204,7 +204,7 @@ You can step motion with semi-implicit Euler and say why, spot a tunnelling risk
 ## About this lesson
 <!-- bite: 49a69f07-05ef-4c6b-86c4-d55bbbdb35bb -->
 
-- **Level:** intermediate. Core lesson 25 of [[game-development/index|Game Development]]. Integration is taught properly in [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1|Ordinary Differential Equations]].
-- **Rewritten:** 2026-12-09, from the August 2026 note "Game Physics" (note 04, then 24). Broad and narrow phase and constraint solving moved to lesson 26.
+- **Level:** intermediate. A core lesson of [[game-development/index|Game Development]]. Integration is taught properly in [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1|Ordinary Differential Equations]].
+- **Rewritten:** 2026-12-09, from the August 2026 note "Game Physics" (note 04, then 24). Broad and narrow phase and constraint solving moved to [[game-development/26-physics-engines|lesson 26]].
 - **Checked:** the spring's 68,903 and 4.52, the falling step, the tunnelling speeds and the quaternions are asserted by `scripts/diagrams/gamedev3d.py`.
 - **Source:** checked against the [roadmap.sh game developer roadmap](https://roadmap.sh/game-developer).

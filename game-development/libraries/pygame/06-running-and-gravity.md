@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What velocity and gravity are
 <!-- bite: 021da22f-e32e-430b-a862-5c99a27b875e -->
 
-How does Ada speed up, jump and fall? Ada currently slides at full speed and stops dead, and she cannot leave the ground. Now we give her a `Player` with real numbers: acceleration up to run speed, a jump, falling capped at a top speed, and landing on the flat rooftop strip. The tile map replaces that strip in lesson 08.
+How does Ada speed up, jump and fall? Ada currently slides at full speed and stops dead, and she cannot leave the ground. Now we give her a `Player` with real numbers: acceleration up to run speed, a jump, falling capped at a top speed, and landing on the flat rooftop strip. The tile map replaces that strip in [[game-development/libraries/pygame/07-the-level-as-a-grid|lesson 07]].
 
 ## Terms used in this lesson
 <!-- bite: c53ab3d1-9981-426a-ac2b-7bf0f42aba77 -->
@@ -112,7 +112,7 @@ and draw her from the player:
 pygame.draw.rect(screen, ADA, (round(ada.x), round(ada.y), ada.w, ada.h))
 ```
 
-(delete the `state` dict, the old move line, and the window clamp from lesson 05 — the floor in `player.py` owns her $y$ now, and horizontal clamping to the level arrives with the tiles.)
+(delete the `state` dict, the old move line, and the window clamp from [[game-development/libraries/pygame/05-input-and-actions|lesson 05]] — the floor in `player.py` owns her $y$ now, and horizontal clamping to the level arrives with the tiles.)
 
 ![The jump arc step by step: the formula says 106.8 px, the game reaches 101.7 px at step 20](../../images/gd-jump-arc.svg)
 
@@ -243,5 +243,5 @@ You're done when Ada accelerates, stops, jumps 101.7 px and lands, the tests pas
 ## About this lesson
 <!-- bite: 5c5c4212-45db-4878-9398-aefea6e5f5e6 -->
 
-- **Level:** beginner. Lesson 06 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/06-running-and-gravity/index|Canvas and Three.js 05]] with the same numbers.
+- **Level:** beginner. Part of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/06-running-and-gravity/index|Canvas and Three.js 05]] with the same numbers.
 - **Written:** 2026-12-12.

@@ -56,7 +56,7 @@ He runs a company that places Nigerian talent abroad. On a call that same day, a
 
 A clear one-minute video answers it before it's asked. It also shows you understand their need, and how you'd help.
 
-**When to skip it:** if they can already see you communicate (say, you're writing to them where you post videos), or when your proof is itself a video of you talking (lesson 24 has one).
+**When to skip it:** if they can already see you communicate (say, you're writing to them where you post videos), or when your proof is itself a video of you talking ([[job-search/24-two-messages-worked-through|lesson 24]] has one).
 
 ## Five parts in 90 seconds
 <!-- bite: 771ee587-fb72-4082-b290-97fb1b579239 -->
@@ -69,7 +69,7 @@ A clear one-minute video answers it before it's asked. It also shows you underst
 4. **How you'd help.** What you'd take ownership of, and how that serves their goal.
 5. **Proof.** Point them to a work sample and what it shows.
 
-These match the four questions from lesson 16: problem, fit, help, proof.
+These match the four questions from [[job-search/16-working-out-what-a-company-needs-1|lesson 16]]: problem, fit, help, proof.
 
 ## A worked script, part 1
 <!-- bite: ab81b04d-3a29-4cf6-835f-0e0f28acbd61 -->
@@ -238,7 +238,7 @@ You can say why an intro video helps and when to skip it, plan one in five parts
 ## About this lesson
 <!-- bite: b901cb7a-eda6-4cb8-9fa9-048f8d26ecc0 -->
 
-- **Level:** beginner. Lesson 21 of [[job-search/index|Job Search]], part 6 (outreach).
-- **Source:** A Timmy's job search video, Module 6: the intro video (why it helps, his story of a founder asking about English, 60 to 90 seconds, the five parts, his media buyer script timed at about 57 seconds, writing it like speech, recording tips), and from his tips section the split-recording trick, landscape videos and the thumbnail. His founder is renamed Chidi and his own name Tolu; the company he named in the script is left out. The split of the 57 seconds across the five parts in the picture is ours, for illustration. This lesson was planned as "Openings and Intro Videos"; openings moved into lesson 20. The phone-call picture and the quiz examples are ours.
+- **Level:** beginner. Part of [[job-search/index|Job Search]], part 6 (outreach).
+- **Source:** A Timmy's job search video, Module 6: the intro video (why it helps, his story of a founder asking about English, 60 to 90 seconds, the five parts, his media buyer script timed at about 57 seconds, writing it like speech, recording tips), and from his tips section the split-recording trick, landscape videos and the thumbnail. His founder is renamed Chidi and his own name Tolu; the company he named in the script is left out. The split of the 57 seconds across the five parts in the picture is ours, for illustration. This lesson was planned as "Openings and Intro Videos"; openings moved into [[job-search/20-the-four-part-outreach-message|lesson 20]]. The phone-call picture and the quiz examples are ours.
 - **Pictures:** made by `scripts/diagrams/jobsearch.py`.
 - **Written:** 2026-12-15, in our own words from the video.

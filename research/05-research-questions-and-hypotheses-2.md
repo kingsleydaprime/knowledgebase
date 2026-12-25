@@ -263,6 +263,6 @@ Recap: change one thing, measure another, keep the rest the same, and hunt the c
 ## About this lesson
 <!-- bite: 0beecc39-a946-4d84-9038-3bd7e933bcae -->
 
-**Level:** intermediate. Lesson 05 of the research subject, part A (doing the research). Part 2 of 2 on research questions and hypotheses. It covers the four kinds of variable and hunting confounds, descriptive, comparative and causal questions, falsifiability, the null and alternative hypotheses, exploratory versus confirmatory work, and pre-registration. It moves the running study forward to a dated `plan.md`: question, metrics, variables, confounds and hypothesis pair.
+**Level:** intermediate. Part of the research subject, part A (doing the research). Part 2 of 2 on research questions and hypotheses. It covers the four kinds of variable and hunting confounds, descriptive, comparative and causal questions, falsifiability, the null and alternative hypotheses, exploratory versus confirmatory work, and pre-registration. It moves the running study forward to a dated `plan.md`: question, metrics, variables, confounds and hypothesis pair.
 
 **Source:** *The Craft of Research* (Booth, Colomb and Williams), Popper's falsifiability, and standard forecast-verification practice (hit rate, mean absolute error, the persistence forecast "tomorrow will be like today"). Rewritten to the course standard, as a hands-on lesson, on 2026-11-26; the variables picture comes from `scripts/diagrams/research.py`.

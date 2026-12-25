@@ -29,7 +29,7 @@ The table of those stops is the answer: when each task starts, which ones waited
 
 Unconstrained, this network takes 13.33 weeks. With the staff limits it takes 30.83 — where did seventeen weeks go?
 
-**Formula.** Brooks' six steps (lesson 32) on two resources, priorities from lesson 31's scaled CAF, clock jumping finish to finish.
+**Formula.** Brooks' six steps ([[planning-and-scheduling/32-brooks-algorithm-1|lesson 32]]) on two resources, priorities from [[planning-and-scheduling/31-priority-rules-2|lesson 31]]'s scaled CAF, clock jumping finish to finish.
 
 **Knowns:** the eight tasks with durations, predecessors, staff needs and scaled CAF in the next section; availability $(8, 10)$.
 
@@ -38,7 +38,7 @@ Unconstrained, this network takes 13.33 weeks. With the staff limits it takes 30
 ## What we're scheduling
 <!-- bite: 7c6ea725-92c3-45fc-8562-93dfb5b106f2 -->
 
-Here are the eight tasks again, now with what matters for scheduling: duration (weeks), predecessors, staff needed (Type 1, Type 2), and the priority from lesson 31. Available: **Type 1 = 8, Type 2 = 10**.
+Here are the eight tasks again, now with what matters for scheduling: duration (weeks), predecessors, staff needed (Type 1, Type 2), and the priority from [[planning-and-scheduling/31-priority-rules-2|lesson 31]]. Available: **Type 1 = 8, Type 2 = 10**.
 
 ## Think of it like this
 <!-- bite: da29aa1b-f723-488a-8c7c-086cd5ccfa50 -->
@@ -199,9 +199,9 @@ The project finishes on day $\mathbf{9}$, against an unconstrained $6$ days (M-P
 ## Limits: the longest exam question is still a greedy schedule
 <!-- bite: 3cf23710-86ff-4909-bd35-4eb4a69407be -->
 
-- **Priority order is inherited, not proven.** Brooks runs on lesson 31's scaled CAF ranks; a different weight $w$ reshuffles the ready lists and can move the finish. The algorithm executes preferences faithfully, good or bad.
+- **Priority order is inherited, not proven.** Brooks runs on [[planning-and-scheduling/31-priority-rules-2|lesson 31]]'s scaled CAF ranks; a different weight $w$ reshuffles the ready lists and can move the finish. The algorithm executes preferences faithfully, good or bad.
 - **Hungry tasks starve structurally.** A task needing most of a resource fits only near-empty moments, so greedy serial scheduling can strand it at the end (F here, N in worked example 2) however high its terminal importance.
-- **Scheme figures can disagree with the question.** The 2020/21 marking scheme's $31.34$ weeks rests on a need figure the question states differently; rerunning with the question's own numbers gives $29.33$. State your reading, as lesson 26 does for fixed cost.
+- **Scheme figures can disagree with the question.** The 2020/21 marking scheme's $31.34$ weeks rests on a need figure the question states differently; rerunning with the question's own numbers gives $29.33$. State your reading, as [[planning-and-scheduling/26-crashing-3|lesson 26]] does for fixed cost.
 
 ## Check your understanding
 <!-- bite: a363da56-d4e2-45de-8f09-db404ef3edb4 -->
@@ -293,6 +293,6 @@ You can run Brooks' algorithm on a two-resource exam question and explain the de
 
 **Level:** Advanced. **Covers:** the 2019/20 Brooks question run in full, the unconstrained comparison, and the 2020/21 version's discrepancy, plus a fresh two-resource run with a starved task.
 
-**Where it sits:** lesson 33 of 43, in part 7 (resources). Part 7 of 7 on resources; part 2 of 2 on Brooks' algorithm.
+**Where it sits:** in part 7 (resources). Part 7 of 7 on resources; part 2 of 2 on Brooks' algorithm.
 
 **Source:** the author's own SSG 513 study notes, sections 7 and 9.4. The schedule is rerun in `scripts/diagrams/planning_scheduling.py`, which also draws the chart. Brought to standard on 2026-12-13: an everyday picture, a terms list, the 2019/20 run labelled as worked example 1, a second asserted run with its bar chart, pitfalls extended from three to six, a limits section, and a worked-problems set including a sketch. Existing quiz ids are unchanged.

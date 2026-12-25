@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What orders on SQLAlchemy are
 <!-- bite: 9ca13286-af89-483d-948c-2b0bb68654a9 -->
 
-The menu moved behind its protocol without the service noticing. Now orders: a relation to load, a last plate to protect, and queries to count. This is where the ORM earns its keep — and where you reach for the escape hatch without apology. This store has two new ingredients the menu didn't have: a **relationship** (each order points at a dish) and a **guarantee** (portions taken and order written happen together, exactly once). The relationship is where ORMs shine and where they quietly send 51 queries. The guarantee is where lesson 013's raw SQL turns out to be irreplaceable without thought.
+The menu moved behind its protocol without the service noticing. Now orders: a relation to load, a last plate to protect, and queries to count. This is where the ORM earns its keep — and where you reach for the escape hatch without apology. This store has two new ingredients the menu didn't have: a **relationship** (each order points at a dish) and a **guarantee** (portions taken and order written happen together, exactly once). The relationship is where ORMs shine and where they quietly send 51 queries. The guarantee is where [[backend/frameworks/flask/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s raw SQL turns out to be irreplaceable without thought.
 
 This is part 2 of 2 on the SQLAlchemy detour. Part 1 was plain CRUD; everything here is about the two hard parts.
 
@@ -101,7 +101,7 @@ def place_taking_portions_naive(dish_id, quantity):
 
 Read it as the database experiences it: `SELECT` the dish (in *this* session), compute, `UPDATE dishes SET portions_left = %s` with the computed total, `INSERT` the order. Two threads, one portion: both `SELECT`s see 1, both compute 0, both `UPDATE` to 0, both `INSERT`. Two orders, one plate — the lost update from Transactions and Isolation 1, wearing ORM clothes. Nothing raised; the unit of work did exactly what it was told, twice, from two stale snapshots. (The `CHECK (portions_left >= 0)` doesn't save you: nobody ever writes a negative number. The loss is invisible in the columns.)
 
-This is the honest centre of the lesson: **the ORM did not break the guarantee; the read-modify-write shape did** — the same shape that was already wrong in raw SQL before lesson 013 fixed it with one statement. SQLAlchemy's object layer makes the wrong shape *look* like the safe one (`dish.portions_left -= quantity` reads like arithmetic, not like a race).
+This is the honest centre of the lesson: **the ORM did not break the guarantee; the read-modify-write shape did** — the same shape that was already wrong in raw SQL before [[backend/frameworks/flask/02-the-core-backend/013-data-with-postgres-3|lesson 013]] fixed it with one statement. SQLAlchemy's object layer makes the wrong shape *look* like the safe one (`dish.portions_left -= quantity` reads like arithmetic, not like a race).
 
 ## Step 3: restore it with the escape hatch
 <!-- bite: fe0cccab-d1d7-4735-8c08-e8bbc5a35031 -->
@@ -140,12 +140,12 @@ def place_taking_portions(self, dish_id, quantity):
 
 Slow down for the parts that carry the guarantee:
 
-1. **One statement does look-and-take**, byte-for-byte the SQL from Data with PostgreSQL 3, with named binds (`:q`, `:id`) instead of psycopg's `%s`. Bound, never pasted — lesson 012's rule survives the ORM.
+1. **One statement does look-and-take**, byte-for-byte the SQL from Data with PostgreSQL 3, with named binds (`:q`, `:id`) instead of psycopg's `%s`. Bound, never pasted — [[backend/frameworks/flask/02-the-core-backend/012-data-with-postgres-2|lesson 012]]'s rule survives the ORM.
 2. **The row lock is Postgres's**, taken by the `UPDATE` itself. A second thread's identical statement waits on the row, re-checks `portions_left >= :q` against the committed value, matches nothing, and `fetchone()` is `None`. Exactly one order per portion, verified with ten threads in this subject's scratch checks.
 3. **`db.session.begin()` is the transaction boundary.** Returning `None` from inside the block commits an empty transaction (harmless — nothing was written). Raising rolls back both statements together: portions and order stand or fall together, as in 013.
 4. **The price still comes from `RETURNING`** — the price at the moment of ordering, inside the transaction. The ORM insert afterwards is plain work, exactly where the hybrid line belongs.
 
-Could Core's `update(Dish).where(...).values(portions_left=Dish.portions_left - q)` express the same statement without `text()`? Yes — one `UPDATE`, same lock semantics. `text()` is chosen here because it is *literally* lesson 013's SQL: the guarantee you audited by hand is the guarantee you ship, and nobody has to wonder whether the expression builder emitted the `WHERE` you meant. That inspectability is the point of the escape hatch.
+Could Core's `update(Dish).where(...).values(portions_left=Dish.portions_left - q)` express the same statement without `text()`? Yes — one `UPDATE`, same lock semantics. `text()` is chosen here because it is *literally* [[backend/frameworks/flask/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s SQL: the guarantee you audited by hand is the guarantee you ship, and nobody has to wonder whether the expression builder emitted the `WHERE` you meant. That inspectability is the point of the escape hatch.
 
 ## Step 4: counting the relation load
 <!-- bite: 17dd82b2-7477-499a-a7a8-3fcc011dd7de -->
@@ -250,7 +250,7 @@ mama-put/
 2. **Lazy-loading in a loop without counting.** Sync Flask allows it; your database bill will notice before your tests do. Count with the listener.
 3. **Quoting the “51” when the identity map applies.** One dish repeated 50 times lazy-loads in 2 statements. Count your shape.
 4. **Forgetting `.unique()` care with `joinedload`** on collections — duplicates appear. `selectinload` avoids the whole class of problem for this query.
-5. **Pasting values into `text()`.** Named binds or positional params, always. The escape hatch keeps lesson 012's lock; f-strings pick it.
+5. **Pasting values into `text()`.** Named binds or positional params, always. The escape hatch keeps [[backend/frameworks/flask/02-the-core-backend/012-data-with-postgres-2|lesson 012]]'s lock; f-strings pick it.
 6. **Starting an Alembic history "while you're here".** Two schema owners drift. The runner owns it; models mirror it (014a's check).
 
 ## Check your understanding
@@ -268,7 +268,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Read-modify-write across two sessions is check-then-act again. The fix is lesson 013's shape: one conditional `UPDATE`, where Postgres locks the row and the second statement re-evaluates the condition against the committed value.
+   Read-modify-write across two sessions is check-then-act again. The fix is [[backend/frameworks/flask/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s shape: one conditional `UPDATE`, where Postgres locks the row and the second statement re-evaluates the condition against the committed value.
 
    </details>
 
@@ -300,7 +300,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Both emit the same single guarded `UPDATE` with the same lock semantics. `text()` is chosen because it is literally lesson 013's audited SQL — the guarantee you verified by hand is the statement you ship, with named binds keeping values out of the text. The point of the escape hatch is inspectability where it matters most.
+   Both emit the same single guarded `UPDATE` with the same lock semantics. `text()` is chosen because it is literally [[backend/frameworks/flask/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s audited SQL — the guarantee you verified by hand is the statement you ship, with named binds keeping values out of the text. The point of the escape hatch is inspectability where it matters most.
 
    </details>
 
@@ -356,4 +356,4 @@ There is a second, lighter road to the same protocols — one with no session at
 <!-- bite: 4decd857-a1b4-4e71-8e14-62ad5b55c287 -->
 
 - **Not run yet:** written from the SQLAlchemy detour pattern in [[backend/frameworks/fastapi/02-the-core-backend/014b-sqlalchemy-2-orders-relations-and-raw-sql|the FastAPI subject]] in Flask-SQLAlchemy idiom, and verified in scratch while writing against Flask-SQLAlchemy 3.1.1 / SQLAlchemy 2.1.10 on a scratch Postgres: counted statements 51 (lazy, 50 distinct dishes) / 2 / 1, identity-map dedupe on a repeated dish, the naive decrement's lost update under two threads, and the `text()` guarded update admitting exactly 1 of 10 threads. Scratch ran on `postgres:16-alpine`; lessons pin `postgres:17` (official run queued in LIVE-RUNS).
-- **Level:** Intermediate, optional. Optional lesson 014b in [[backend/frameworks/flask/index|Flask]], taken after [[backend/frameworks/flask/02-the-core-backend/014a-sqlalchemy-1-the-menu-store|Optional 014a]]; the main track continues at 015 with psycopg. Migration ownership stays with lesson 011's runner.
+- **Level:** Intermediate, optional. Optional lesson 014b in [[backend/frameworks/flask/index|Flask]], taken after [[backend/frameworks/flask/02-the-core-backend/014a-sqlalchemy-1-the-menu-store|Optional 014a]]; the main track continues at 015 with psycopg. Migration ownership stays with [[backend/frameworks/flask/02-the-core-backend/011-data-with-postgres-1|lesson 011]]'s runner.

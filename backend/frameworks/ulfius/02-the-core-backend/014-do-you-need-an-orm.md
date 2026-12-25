@@ -298,4 +298,4 @@ You know C's nearest thing to an ORM, and the question its "OK" doesn't answer. 
 <!-- bite: 8f6158ee-0d2d-4eda-90f8-a3b57540216f -->
 
 - **Not run yet:** written on 2026-12-22 from the Hoel 1.4 source and README and the PostgreSQL 19 libpq docs. Print the SQL that `h_update` writes, check that it returns `H_OK` with nothing left, and check that `nb_rows` is $1$, then $0$. The promised plates are asserted in `scripts/diagrams/backend_orm.py`.
-- **Level:** Intermediate. Lesson 014 of [[backend/frameworks/ulfius/index|Ulfius]]. Covers Hoel and libpq, the last plate through both, and what `H_OK` does and doesn't say.
+- **Level:** Intermediate. Part of [[backend/frameworks/ulfius/index|Ulfius]]. Covers Hoel and libpq, the last plate through both, and what `H_OK` does and doesn't say.

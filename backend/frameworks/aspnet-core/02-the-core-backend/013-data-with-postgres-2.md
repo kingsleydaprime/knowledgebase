@@ -62,7 +62,7 @@ await connection.OpenAsync();
 ## Step 2: dishes gain portions_left, everywhere
 <!-- bite: 2eb81fc4-3dcc-46b8-a244-08cac65e2f46 -->
 
-The next migration number is derived from this subject's own sequence, exactly as lesson 012 derived the first two: migrations $001$ and $002$ stand applied, the folder's next number is $2 + 1 = 3$, and `003_add_portions_left.sql` carries the change — applied files stay untouched, always:
+The next migration number is derived from this subject's own sequence, exactly as [[backend/frameworks/aspnet-core/02-the-core-backend/012-data-with-postgres-1|lesson 012]] derived the first two: migrations $001$ and $002$ stand applied, the folder's next number is $2 + 1 = 3$, and `003_add_portions_left.sql` carries the change — applied files stay untouched, always:
 
 ```sql
 ALTER TABLE dishes
@@ -215,7 +215,7 @@ builder.Services.AddScoped<IMenuRepository, PostgresMenuRepository>();
 builder.Services.AddScoped<MenuService>();
 ```
 
-Scoped, because the repository is stateless per call — it holds only the connection string and rents per operation — and because the lessons ahead will hang per-request work (transactions, conditional updates) off this registration. `MenuStore.cs` is deleted whole: interface, list, lock and next-id counter, retired by the tables that replaced them. The connection string variable from lesson 012 must be exported in the app's shell, or the first repository construction throws the runner's same loud sentence.
+Scoped, because the repository is stateless per call — it holds only the connection string and rents per operation — and because the lessons ahead will hang per-request work (transactions, conditional updates) off this registration. `MenuStore.cs` is deleted whole: interface, list, lock and next-id counter, retired by the tables that replaced them. The connection string variable from [[backend/frameworks/aspnet-core/02-the-core-backend/012-data-with-postgres-1|lesson 012]] must be exported in the app's shell, or the first repository construction throws the runner's same loud sentence.
 
 The fake test crosses the swap by moving to the new seam — same controlled dishes, async signatures, an awaited assertion, still no server:
 
@@ -500,6 +500,6 @@ The menu now lives in Postgres behind `IMenuRepository`: pooled connections rent
 <!-- bite: 3faa2123-61d7-4f6b-9df8-58a3b11937fe -->
 
 - **Not run yet (app code):** no .NET SDK exists on the authoring machine, so the Dapper package add, `QueryAsync<Dish>` constructor mapping by alias, the pool's checkout behaviour, the async service and handlers, and the payload's journey through the API are what they should do, modelled in `scripts/diagrams/aspnet_batch2.py` (next migration $3$; portions $10 + 8 + 0 = 18$; pool $5$ sequential checkouts on $1$ physical, $3$ overlapping on $3$; payload stored literal, count $3 \to 4$; files $13 + 1 + 1 - 1 = 14$; pin $8$) — asserted there before drawing, not observed framework behaviour. LIVE entry 170 queues the mapping, pool and placeholder surfaces first among this lesson's risks.
-- **Scratch-verified (SQL):** migration `003` exactly as printed was applied verbatim on the same labelled scratch PostgreSQL as lesson 012 (verification image `postgres:16-alpine`; the lesson pins no tag): portions backfilled $10$, $8$, $0$ totalling $18$, and the payload string inserted through a prepared (parameterised) statement was stored word for word with the dish count growing $3 \to 4$ and the table answering afterwards — the value-as-data behaviour the repository's placeholders rely on, observed in the database if not yet through the app.
-- **Level:** Intermediate. Lesson 013 of [[backend/frameworks/aspnet-core/index|ASP.NET Core]]: the pool, the real repository, row mapping, and placeholders against injection.
+- **Scratch-verified (SQL):** migration `003` exactly as printed was applied verbatim on the same labelled scratch PostgreSQL as [[backend/frameworks/aspnet-core/02-the-core-backend/012-data-with-postgres-1|lesson 012]] (verification image `postgres:16-alpine`; the lesson pins no tag): portions backfilled $10$, $8$, $0$ totalling $18$, and the payload string inserted through a prepared (parameterised) statement was stored word for word with the dish count growing $3 \to 4$ and the table answering afterwards — the value-as-data behaviour the repository's placeholders rely on, observed in the database if not yet through the app.
+- **Level:** Intermediate. Part of [[backend/frameworks/aspnet-core/index|ASP.NET Core]]: the pool, the real repository, row mapping, and placeholders against injection.
 - **Sources:** this stub's topic list (a connection pool, the menu repository on Postgres, row mapping, and why placeholders stop SQL injection), the index line for 013, and the Spring Boot and Express data lessons read for this batch — with ASP.NET divergences pinned in the open: Npgsql's internal pool rented per call instead of a visible pool object, Dapper hand-SQL instead of Spring JDBC or EF Core's generated queries for the underneath arc, and migrations continued from this subject's own $001$ sequence at $003$.

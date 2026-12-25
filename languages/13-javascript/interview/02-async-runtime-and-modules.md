@@ -223,7 +223,7 @@ An inner async function throws. Who catches it, and what changes if the outer fu
 - The throw inside `inner` rejects its promise; `await inner()` inside `outer` rethrows that reason as a throw in `outer`, whose own promise rejects — so one `try`/`catch` around `await outer()` catches the original `inner fail`, message intact.
 - Returning the promise (`return inner()`) instead of awaiting it still propagates the *settlement*: awaiting the outer call rejects with the same reason — the second half of the run.
 - What returning-without-await does *not* give you: a `try` block around the bare call catches only synchronous throws around creation. The rejection belongs to the returned promise; nobody is awaiting it inside the `try`.
-- `finally` (promise form) runs on either settlement and passes it through — unless it throws or returns a rejected promise, which replaces the settlement. Lesson 14's `finally` replacement rule, scheduled.
+- `finally` (promise form) runs on either settlement and passes it through — unless it throws or returns a rejected promise, which replaces the settlement. [[languages/13-javascript/14-errors-and-exceptions|Lesson 14]]'s `finally` replacement rule, scheduled.
 - Chain errors skip fulfilment links to the nearest `catch`, which may recover by returning a value — unwinding with microtask scheduling.
 
 ```js
@@ -245,7 +245,7 @@ try {
 
 **Follow-up:** `outer` catches, logs, and rethrows a new error. What should the new error carry?
 
-**Detail worth adding:** The cause: wrap with `new Error("...", { cause: e })` so the chain survives in logs — the promise-age version of lesson 14's `cause` chains. Swallowing the original into a bare new message is how production traces lose the layer that actually failed ([[languages/13-javascript/17-promises-and-async-await|lesson 17]]).
+**Detail worth adding:** The cause: wrap with `new Error("...", { cause: e })` so the chain survives in logs — the promise-age version of [[languages/13-javascript/14-errors-and-exceptions|lesson 14]]'s `cause` chains. Swallowing the original into a bare new message is how production traces lose the layer that actually failed ([[languages/13-javascript/17-promises-and-async-await|lesson 17]]).
 
 **Revise:** [[languages/13-javascript/17-promises-and-async-await|Promises and Async/Await]].
 
@@ -264,7 +264,7 @@ How do ESM and CJS modules differ in loading — and what does it mean that an E
 
 - ESM imports are resolved and evaluated *before* the importing module's body runs, in dependency order; the importer's names are bindings into the exporter's variables, not copies.
 - So when `bump()` changes the exported `count`, the importer's next read of `count` sees the new value: the run prints $0$, bumps, prints $1$. A destructured CJS `require` copies the value at require time and would still read $0$.
-- CJS `require` runs on demand when the line executes, evaluates the file *once* and caches the exports object — requiring twice returns the same object (lesson 15's `one evaluation` run).
+- CJS `require` runs on demand when the line executes, evaluates the file *once* and caches the exports object — requiring twice returns the same object ([[languages/13-javascript/15-modules-esm-and-cjs|lesson 15]]'s `one evaluation` run).
 - Interop is asymmetric in practice: ESM can import CJS (default export is `module.exports`), CJS requiring ESM was historically refused and now works under conditions — version-shaped, so record your Node and test on it.
 - Circular imports expose the model: a module read while its dependency is mid-evaluation hits the dead zone — the binding exists, uninitialised, `ReferenceError` at top level.
 
@@ -393,7 +393,7 @@ JavaScript is single-threaded. Why doesn't that make it useless for servers — 
 - One call stack runs one callback at a time. While code waits on I/O it is *not* on the stack: the wait happens in the OS and Node's thread pool, and completions re-enter as callbacks. "Single-threaded" describes user code; the waiting is parallel underneath.
 - What it costs: a blocking line freezes everything — the run below shows a $120$ ms busy loop delaying even a $0$ ms timer (`start`, `blocking done`, `timer fired late`). Long synchronous work is the one unforgivable sin on this runtime.
 - What it buys: no data races in user code, no locks, no interleavings mid-statement — the event loop's determinism that the ordering puzzles rely on.
-- Scaling out is still horizontal: multiple processes (the cluster pattern), multiple containers/machines behind a load balancer, and `worker_threads` when CPU work must genuinely run beside the loop. Lesson 20 measured Node's pool doing file work while the loop walks its phases.
+- Scaling out is still horizontal: multiple processes (the cluster pattern), multiple containers/machines behind a load balancer, and `worker_threads` when CPU work must genuinely run beside the loop. [[languages/13-javascript/20-the-runtime-how-node-runs-your-code|Lesson 20]] measured Node's pool doing file work while the loop walks its phases.
 - The working rule: keep callbacks short, move waits off the stack (async I/O), move heavy CPU to workers or other processes, and measure before optimising anything.
 
 ```js

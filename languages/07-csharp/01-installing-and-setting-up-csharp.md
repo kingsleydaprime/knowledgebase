@@ -43,7 +43,7 @@ Think of one well-kept workshop with a single front desk. Every job — starting
 ## Where we stopped
 <!-- bite: 8eb98e99-e012-4096-b743-81f2f1bbb19e -->
 
-There is no `menu/` program yet, and maybe no .NET either. By the end of this lesson, `menu/` will be a console program that prints the Mama Put menu, open in an editor that understands C#. It runs through lessons 01–05, written with only the standard library: each later lesson adds one idea to the same folder. No packages are added, so nothing needs an account or a server.
+There is no `menu/` program yet, and maybe no .NET either. By the end of this lesson, `menu/` will be a console program that prints the Mama Put menu, open in an editor that understands C#. It runs through [[languages/07-csharp/01-installing-and-setting-up-csharp|lesson 01]]–[[languages/07-csharp/05-generics-and-constraints|lesson 05]], written with only the standard library: each later lesson adds one idea to the same folder. No packages are added, so nothing needs an account or a server.
 
 ## Terms used in this lesson
 <!-- bite: a8b21fce-e2d1-43f3-b613-57b2d9c81bba -->
@@ -53,7 +53,7 @@ There is no `menu/` program yet, and maybe no .NET either. By the end of this le
 3. **IL (intermediate language)**, also called **CIL**: The bytecode C# compiles to. IL sits between your source and the machine.
 4. **BCL (base class library)**: The standard library that ships with .NET — strings, collections, files, maths.
 5. **LTS (long-term support)**: A release Microsoft fixes for three years. Even-numbered .NET releases (8, 10) are LTS; odd-numbered ones (9, 11) get two years.
-6. **NuGet**: The package store, and the command that adds a named package to a project. Lessons 01–05 add none.
+6. **NuGet**: The package store, and the command that adds a named package to a project. [[languages/07-csharp/01-installing-and-setting-up-csharp|Lesson 01]]–[[languages/07-csharp/05-generics-and-constraints|lesson 05]] add none.
 7. **Project file (`.csproj`)**: The small readable file that says which .NET version to target and which switches are on.
 
 ## Step 1: Install the .NET SDK
@@ -221,7 +221,7 @@ record User(string Name, int Age);
 3. `user with { Age = 37 }` copies that record and changes only `Age`. The original stays at 36; the printed copy shows 37.
 4. The record's generated `ToString()` should print `User { Name = Ada, Age = 37 }`.
 
-So the program should print two lines: `Hello`, then the record line. Records themselves are taught in lesson 03; this only shows how short a modern program can be.
+So the program should print two lines: `Hello`, then the record line. Records themselves are taught in [[languages/07-csharp/03-classes-records-and-structs|lesson 03]]; this only shows how short a modern program can be.
 
 ## The C# in this lesson
 <!-- bite: 0a81a1aa-45c0-4666-8812-2f152d59f53a -->

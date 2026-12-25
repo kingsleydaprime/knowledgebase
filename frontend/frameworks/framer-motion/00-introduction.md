@@ -16,7 +16,7 @@ By the end of this lesson you can:
 - say what Framer Motion is for, in your own words;
 - name the route through this subject, from setting up to performance;
 - say what you will build: animated React components in a real project;
-- know what to ready before lesson 01.
+- know what to ready before [[frontend/frameworks/framer-motion/01-installing-and-setting-up-motion|lesson 01]].
 
 ## What Framer Motion is
 <!-- bite: 30deab87-a8b3-42c3-a4c8-b8488063425e -->
@@ -25,7 +25,7 @@ Animation is written as props such as `initial`, `animate` and `exit` that stay 
 
 It exists because animation tied by hand to component changes is easy to get out of sync: a component appears, changes state or leaves the page, and the movement that should match each moment has to be remembered and triggered separately. Describing the poses alongside the component keeps the animation and the state telling the same story.
 
-It sits on top of React in the browser, and in a Next.js project it belongs on the client side — lesson 01 plans for client components for exactly that reason. It is chosen for component-driven animation inside React: entrances, exits, gestures, layout changes and scroll-linked movement expressed declaratively. Compare it with [[frontend/frameworks/gsap/index|GSAP]], the imperative alternative that is stronger for timeline, scroll-scrubbing and path work.
+It sits on top of React in the browser, and in a Next.js project it belongs on the client side — [[frontend/frameworks/framer-motion/01-installing-and-setting-up-motion|lesson 01]] plans for client components for exactly that reason. It is chosen for component-driven animation inside React: entrances, exits, gestures, layout changes and scroll-linked movement expressed declaratively. Compare it with [[frontend/frameworks/gsap/index|GSAP]], the imperative alternative that is stronger for timeline, scroll-scrubbing and path work.
 
 ## Think of it like this
 <!-- bite: d1be933e-19f2-49c6-9136-1c06df14ef5b -->
@@ -41,11 +41,11 @@ That is the declarative idea: animation expressed as props that stay in sync wit
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **You describe states, not frames.** You say how something looks at the start and the end, and Motion animates the in-between (lesson 03).
-2. **Variants are named states children can follow.** Give the menu a "shown" state and each dish in it can animate in, one after another (lesson 05).
-3. **Leaving needs help.** React removes an element at once, so AnimatePresence keeps it on screen until its exit animation finishes (lesson 06).
-4. **Layout changes can animate too.** When an item moves or changes size, Motion slides it to its new place instead of letting it jump (lesson 07).
-5. **Some people need less movement.** Many devices let a person ask for reduced motion, and a good site listens and calms its animations down (lesson 09).
+1. **You describe states, not frames.** You say how something looks at the start and the end, and Motion animates the in-between ([[frontend/frameworks/framer-motion/03-animate-props|lesson 03]]).
+2. **Variants are named states children can follow.** Give the menu a "shown" state and each dish in it can animate in, one after another ([[frontend/frameworks/framer-motion/05-variants|lesson 05]]).
+3. **Leaving needs help.** React removes an element at once, so AnimatePresence keeps it on screen until its exit animation finishes ([[frontend/frameworks/framer-motion/06-animate-presence|lesson 06]]).
+4. **Layout changes can animate too.** When an item moves or changes size, Motion slides it to its new place instead of letting it jump ([[frontend/frameworks/framer-motion/07-layout-animations|lesson 07]]).
+5. **Some people need less movement.** Many devices let a person ask for reduced motion, and a good site listens and calms its animations down ([[frontend/frameworks/framer-motion/09-respecting-reduced-motion|lesson 09]]).
 
 ## What you'll learn in this subject
 <!-- bite: 3fbd29b4-b6db-4a68-9c1e-d0a84f4616f4 -->

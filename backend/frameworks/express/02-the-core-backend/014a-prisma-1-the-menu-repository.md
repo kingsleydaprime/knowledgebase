@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What Prisma is, in this lesson
 <!-- bite: 914ee77c-9d0d-4c2b-a2eb-8d5d5e50d47c -->
 
-Lesson 014 put Prisma at the far end of the spectrum. What does that look like inside Mama Put? This lesson builds it. The generated client gives you typed methods like `prisma.dish.findMany`. Our tables already exist, created by lesson 011's runner. So in this detour the schema file is a *description* of migrations 001/002, the client is generated from it, and Migrate stays in its box until the last section of 014b, where we decide who owns the table history from now on.
+[[backend/frameworks/express/02-the-core-backend/014-do-you-need-an-orm|Lesson 014]] put Prisma at the far end of the spectrum. What does that look like inside Mama Put? This lesson builds it. The generated client gives you typed methods like `prisma.dish.findMany`. Our tables already exist, created by [[backend/frameworks/express/02-the-core-backend/011-data-with-postgres-1|lesson 011]]'s runner. So in this detour the schema file is a *description* of migrations 001/002, the client is generated from it, and Migrate stays in its box until the last section of 014b, where we decide who owns the table history from now on.
 
 ## Where we stopped
 <!-- bite: 1893d5e2-ce7d-4ca0-86be-7731b1c216df -->
@@ -33,8 +33,8 @@ The app runs on `pg`: `createPool` in `src/db/pool.ts`, `createPgMenuRepository(
 
 1. **Model**: This is Prisma's word for one table described in the schema — `Dish`, `Order`. A model becomes generated client methods (`dish.findMany`, `order.create`) and a generated row type.
 2. **Generated client**: This is the TypeScript client `prisma generate` writes from your schema into `src/generated/prisma/`. It is regenerated on every schema change and never edited by hand; it is gitignored.
-3. **Adapter**: This is Prisma 7's connection layer. `PrismaPg` from `@prisma/adapter-pg` runs Prisma over an ordinary `pg.Pool` — the pool from lesson 012, not a second set of connections.
-4. **Known request error**: This is Prisma's error class for database answers it understands, carrying a code like `P2003` (foreign key failed) or `P2025` (record not found). Your repository translates these into your own errors, exactly as lesson 012 translated Postgres `23503`.
+3. **Adapter**: This is Prisma 7's connection layer. `PrismaPg` from `@prisma/adapter-pg` runs Prisma over an ordinary `pg.Pool` — the pool from [[backend/frameworks/express/02-the-core-backend/012-data-with-postgres-2|lesson 012]], not a second set of connections.
+4. **Known request error**: This is Prisma's error class for database answers it understands, carrying a code like `P2003` (foreign key failed) or `P2025` (record not found). Your repository translates these into your own errors, exactly as [[backend/frameworks/express/02-the-core-backend/012-data-with-postgres-2|lesson 012]] translated Postgres `23503`.
 
 ## Step 1: install
 <!-- bite: 86ceb85e-36c6-47e8-b1fa-a8cdddea68c4 -->
@@ -105,10 +105,10 @@ model Order {
 Read it against migrations 001/002:
 
 1. **Names.** TypeScript fields are `camelCase` (`priceNaira`), `@map` gives the column (`price_naira`), `@@map` gives the table. The database never changed; only the description did.
-2. **Ids are `BigInt`.** Lesson 012 met this: `bigint` can outgrow JavaScript's safe integers, so `pg` handed them over as strings and Prisma hands them over as `BigInt`. Mapping them to our `string` ids is `toDish`'s job, in about ten lines.
-3. **`autoincrement()`** tells Prisma "the database generates this id; I will not send one" — which is how lesson 011's `GENERATED ALWAYS AS IDENTITY` wants it anyway.
+2. **Ids are `BigInt`.** [[backend/frameworks/express/02-the-core-backend/012-data-with-postgres-2|Lesson 012]] met this: `bigint` can outgrow JavaScript's safe integers, so `pg` handed them over as strings and Prisma hands them over as `BigInt`. Mapping them to our `string` ids is `toDish`'s job, in about ten lines.
+3. **`autoincrement()`** tells Prisma "the database generates this id; I will not send one" — which is how [[backend/frameworks/express/02-the-core-backend/011-data-with-postgres-1|lesson 011]]'s `GENERATED ALWAYS AS IDENTITY` wants it anyway.
 4. **The `CHECK`s stay behind.** `price_naira > 0`, `status IN (...)`, the name length — Prisma's schema has no way to say those, and the tables already have them from 002. The database remains the guard of last resort; the schema file simply doesn't restate every guard.
-5. **`onDelete: Restrict`** mirrors the foreign key: a dish with orders cannot be deleted. In lesson 012 that surfaced as Postgres error `23503`; in Prisma it surfaces as code `P2003`. Same fact, new accent.
+5. **`onDelete: Restrict`** mirrors the foreign key: a dish with orders cannot be deleted. In [[backend/frameworks/express/02-the-core-backend/012-data-with-postgres-2|lesson 012]] that surfaced as Postgres error `23503`; in Prisma it surfaces as code `P2003`. Same fact, new accent.
 
 Generate the client — and *only* generate it:
 
@@ -144,7 +144,7 @@ export function createPrismaClient(pool: pg.Pool) {
 }
 ```
 
-The adapter wraps the pool you already built in lesson 012 — one set of ten connections, shared by the `pg` orders repository and Prisma. The `log` line is the habit from 014: in development Prisma prints every query it sends, so you can read the SQL the ORM wrote. Off in production, where it would flood the logs.
+The adapter wraps the pool you already built in [[backend/frameworks/express/02-the-core-backend/012-data-with-postgres-2|lesson 012]] — one set of ten connections, shared by the `pg` orders repository and Prisma. The `log` line is the habit from 014: in development Prisma prints every query it sends, so you can read the SQL the ORM wrote. Off in production, where it would flood the logs.
 
 ## Step 5: the menu repository, made by Prisma
 <!-- bite: 933c29be-24f9-45c6-81ea-ccce68b10873 -->
@@ -234,7 +234,7 @@ export function createPrismaMenuRepository(prisma: PrismaClient): MenuRepository
 }
 ```
 
-Stand back and compare with lesson 012's `pg` version. Gone: the pool queries, the `COLUMNS` allow-list, the hand-built `SET` list. New: mapping errors instead of rows (`P2025` → "no such dish", `P2003` → the same 409 you built from `23503`), and `BigInt` in place of string ids at the boundary.
+Stand back and compare with [[backend/frameworks/express/02-the-core-backend/012-data-with-postgres-2|lesson 012]]'s `pg` version. Gone: the pool queries, the `COLUMNS` allow-list, the hand-built `SET` list. New: mapping errors instead of rows (`P2025` → "no such dish", `P2003` → the same 409 you built from `23503`), and `BigInt` in place of string ids at the boundary.
 
 One subtle delight in `update`: fields left `undefined` in `changes` are simply not updated — Prisma ignores `undefined` in `data`. Compare the `pg` version, which had to build its `SET` list field by field, and the Go version you will meet in the Go subject, where a struct update quietly *cannot* set `false` or `0`. The `available: false` case works here, because `false` is a value and `undefined` is the absence of one. Remember that distinction; every ORM draws it somewhere.
 
@@ -316,7 +316,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The tables already exist, created by lesson 011's own migration runner. The schema file describes them so Prisma can generate a client; running migrate dev would try to create those tables again under a competing history. On a fresh project, migrate dev is how the tables would be created in the first place.
+   The tables already exist, created by [[backend/frameworks/express/02-the-core-backend/011-data-with-postgres-1|lesson 011]]'s own migration runner. The schema file describes them so Prisma can generate a client; running migrate dev would try to create those tables again under a competing history. On a fresh project, migrate dev is how the tables would be created in the first place.
 
    </details>
 
@@ -330,7 +330,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Prisma ignores `undefined` values in `data`. `false` is a real sent value and works; `undefined` means "not sent". That is what replaces lesson 012's hand-built `SET` list.
+   Prisma ignores `undefined` values in `data`. `false` is a real sent value and works; `undefined` means "not sent". That is what replaces [[backend/frameworks/express/02-the-core-backend/012-data-with-postgres-2|lesson 012]]'s hand-built `SET` list.
 
    </details>
 
@@ -358,12 +358,12 @@ Try each one before you open the answer.
 1. With query logging on, create a dish, patch its price, then patch only its `available` to `false`. Read the three SQL statements Prisma sent from the log. Write down, for the patch, which columns appear in the `SET` each time — and why the second patch's statement is shorter.
 2. Call `findById("abc")` and `findById("999999")` from a scratch file through `createPrismaMenuRepository`. Both should give `null`, by two different paths. Say which path each took.
 
-**Done when** the created dish comes back with a string `"id"`, the `available: false` patch sticks, deleting an ordered dish gives the same 409 as lesson 012, and you can read Prisma's SQL in the log like a newspaper.
+**Done when** the created dish comes back with a string `"id"`, the `available: false` patch sticks, deleting an ordered dish gives the same 409 as [[backend/frameworks/express/02-the-core-backend/012-data-with-postgres-2|lesson 012]], and you can read Prisma's SQL in the log like a newspaper.
 
 ## Before moving on
 <!-- bite: a850b06c-307f-4da8-9cd4-46a386206a12 -->
 
-The menu runs on Prisma; orders still run on the hand-written `pg` transaction from lesson 013. The hard question 014 promised is next: the last plate, inside Prisma — plus relations, the N+1 count, and who owns migrations from now on.
+The menu runs on Prisma; orders still run on the hand-written `pg` transaction from [[backend/frameworks/express/02-the-core-backend/013-data-with-postgres-3|lesson 013]]. The hard question 014 promised is next: the last plate, inside Prisma — plus relations, the N+1 count, and who owns migrations from now on.
 
 **Next:** [[backend/frameworks/express/02-the-core-backend/014b-prisma-2-orders-relations-and-raw-sql|Optional 014b: Prisma 2]]. **Next (main track, anytime):** [[backend/frameworks/express/02-the-core-backend/015-transactions-and-isolation-1|Transactions and Isolation 1]] — it continues from the `pg` repositories, so take the detour first or come back to it after.
 
@@ -379,4 +379,4 @@ The menu runs on Prisma; orders still run on the hand-written `pg` transaction f
 
 - **Not run yet:** written on 2026-12-12 without executing the code (Prisma generate, the menu swap walk and the logged SQL are unverified). Listed in labs/README.md, "Labs not run yet", with live checks in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`: follow the lesson in your Mama Put project, fix whatever the run shows in the lesson, then delete this line and those rows.
 
-**Level:** Intermediate, optional. Optional lesson 014a in [[backend/frameworks/express/index|Express]], part 1 of 2 on Prisma, taken after lesson 014. Written against Prisma 7 (`prisma.config.ts`, `@prisma/adapter-pg` over the `pg` 8 pool from lesson 012) and PostgreSQL 17, on the tables from migrations 001/002. The orders repository, the last plate inside a Prisma transaction, and migration ownership are in 014b.
+**Level:** Intermediate, optional. Optional lesson 014a in [[backend/frameworks/express/index|Express]], part 1 of 2 on Prisma, taken after [[backend/frameworks/express/02-the-core-backend/014-do-you-need-an-orm|lesson 014]]. Written against Prisma 7 (`prisma.config.ts`, `@prisma/adapter-pg` over the `pg` 8 pool from [[backend/frameworks/express/02-the-core-backend/012-data-with-postgres-2|lesson 012]]) and PostgreSQL 17, on the tables from migrations 001/002. The orders repository, the last plate inside a Prisma transaction, and migration ownership are in 014b.

@@ -421,4 +421,4 @@ Mama Put's data now stays right, even when everyone orders at once. But look at 
 <!-- bite: b8ba20c0-68de-40dd-88bc-94ba46ac3b88 -->
 
 - **Not run yet:** written on 2026-12-22 from the Drogon 1.9.14 source (`PgConnection.h`, where error 40001 becomes a plain `SqlError`; `TransactionImpl.cc`; `coroutine.h`, which has `sleepCoro`). Still to check: the helper compiles with a lambda that is a coroutine, a refusal at `COMMIT` arrives as a `SqlError`, the second `commit` is only a warning, and the API never passes 30 plates. The numbers are asserted in `scripts/diagrams/drogon_batch4.py`.
-- **Level:** Intermediate. Lesson 019 of [[backend/frameworks/drogon/index|Drogon]]. Covers the 30-plate kitchen limit, Serializable with a retry, and locking in a fixed order.
+- **Level:** Intermediate. Part of [[backend/frameworks/drogon/index|Drogon]]. Covers the 30-plate kitchen limit, Serializable with a retry, and locking in a fixed order.

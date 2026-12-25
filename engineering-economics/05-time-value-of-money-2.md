@@ -112,7 +112,7 @@ The red part is the interest on interest. Simple interest never has it.
 ## The compound interest formula
 <!-- bite: 55aab284-f6bd-4bfa-a1dc-d0b9634d87dd -->
 
-Must we make a table every time? No. In lesson 04, moving forward one year meant multiplying by $(1 + i)$. So for 3 years, do it 3 times:
+Must we make a table every time? No. In [[engineering-economics/04-time-value-of-money-1|lesson 04]], moving forward one year meant multiplying by $(1 + i)$. So for 3 years, do it 3 times:
 
 $$F = P \times (1 + i) \times (1 + i) \times (1 + i)$$
 
@@ -247,7 +247,7 @@ Plan 2 is worth ₦4,000 today. **Plan 2 is better**, by about ₦209.
 ## Worked example 5: the generator, done fairly
 <!-- bite: 9c4c0312-1af8-4b7c-834a-69c06394b54a -->
 
-**The question.** In lesson 01 we compared two power options as if all the naira were equal. Do it again fairly, at 10%:
+**The question.** In [[engineering-economics/01-introduction-to-engineering-economics|lesson 01]] we compared two power options as if all the naira were equal. Do it again fairly, at 10%:
 
 | | Option A | Option B |
 | --- | --- | --- |
@@ -272,7 +272,7 @@ Plan 2 is worth ₦4,000 today. **Plan 2 is better**, by about ₦209.
 
 ![Cost of the generator options in today's money at 10 percent. Option A is 986,687 naira and option B is 777,949.](images/ecn451-generator-fair.svg)
 
-In lesson 01 the gap was ₦240,000. The winner is the same, but the true gap is smaller, because part of B's saving comes in later years.
+In [[engineering-economics/01-introduction-to-engineering-economics|lesson 01]] the gap was ₦240,000. The winner is the same, but the true gap is smaller, because part of B's saving comes in later years.
 
 ## Common pitfalls
 <!-- bite: 931b35c3-39c2-4f81-b1c6-35190f8a036a -->
@@ -442,6 +442,6 @@ You can work out simple and compound interest, move money any number of years, a
 
 **Level:** Beginner.
 
-**Covers:** simple interest, compound interest and economic equivalence, with five worked examples: a loan to a cousin, saving for a machine, school fees, two payment plans, and the generator from lesson 01 in today's money.
+**Covers:** simple interest, compound interest and economic equivalence, with five worked examples: a loan to a cousin, saving for a machine, school fees, two payment plans, and the generator from [[engineering-economics/01-introduction-to-engineering-economics|lesson 01]] in today's money.
 
 **Source:** the author's own GEG 501 note, section 3. The amounts in worked examples 1, 2, 3 and 5 are made-up numbers.

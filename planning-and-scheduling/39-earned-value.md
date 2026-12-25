@@ -105,7 +105,7 @@ Read them as "kobo of value per naira": the fence is getting 80% of the planned 
 
 The two questions are independent. A project can be ahead of schedule and over budget (paying overtime to race ahead), or behind and under budget (a crew is missing, so less is being spent and less done).
 
-For the fence, both are below 1. The builder should find out why: the late wood from lesson 11's external dependency, perhaps. That's the Monitoring and Controlling loop from lesson 04, closed: measure, compare with the plan, correct.
+For the fence, both are below 1. The builder should find out why: the late wood from [[planning-and-scheduling/11-types-of-dependency|lesson 11]]'s external dependency, perhaps. That's the Monitoring and Controlling loop from [[planning-and-scheduling/04-pmbok-1|lesson 04]], closed: measure, compare with the plan, correct.
 
 ## Worked example 2: ahead of schedule, over budget
 <!-- bite: 5ae154a5-3ced-41d0-9976-9b9b3e16fbce -->
@@ -156,7 +156,7 @@ All four say good — more work earned than planned, at less than its budgeted c
 ## Limits: earned value measures the baseline you saved
 <!-- bite: 86adb76a-7659-4ead-b9b8-8561b5b1779f -->
 
-- **It needs a credible baseline and honest progress.** PV comes from the saved plan (lessons 37–38); EV comes from measuring work done. A padded baseline or generous percent-complete turns both indices into fiction with decimals.
+- **It needs a credible baseline and honest progress.** PV comes from the saved plan ([[planning-and-scheduling/37-ms-project|lesson 37]]–[[planning-and-scheduling/38-the-pmt-tool|lesson 38]]); EV comes from measuring work done. A padded baseline or generous percent-complete turns both indices into fiction with decimals.
 - **Indices describe the past, not the forecast.** CPI and SPI here say where the project *has* been; using them to predict the final cost is a further step this lesson does not take.
 - **Money is the unit, so scale matters.** A $₦12{,}000$ shortfall on the fence and on a refinery are different emergencies — which is precisely why the indices exist alongside the variances.
 
@@ -241,7 +241,7 @@ Work each one out on paper first, then type your answer. Give variances in thous
 ## Before moving on
 <!-- bite: b0391cdf-ffb0-4a2b-aa9c-a7534f2fc92a -->
 
-You can compute and read PV, EV, AC, SV, CV, SPI and CPI, and say what each sign means. The measuring loop from the master schedule (lesson 36) and the tool baselines (lessons 37–38) is now closed. Past-paper practice is in the [[planning-and-scheduling/ssg-513-question-bank|SSG 513 question bank]]. **Next:** [[planning-and-scheduling/40-leadership-and-project-management|40 — Leadership and Project Management]], which turns from measuring the work to leading the people doing it.
+You can compute and read PV, EV, AC, SV, CV, SPI and CPI, and say what each sign means. The measuring loop from the master schedule ([[planning-and-scheduling/36-the-master-schedule|lesson 36]]) and the tool baselines ([[planning-and-scheduling/37-ms-project|lesson 37]]–[[planning-and-scheduling/38-the-pmt-tool|lesson 38]]) is now closed. Past-paper practice is in the [[planning-and-scheduling/ssg-513-question-bank|SSG 513 question bank]]. **Next:** [[planning-and-scheduling/40-leadership-and-project-management|40 — Leadership and Project Management]], which turns from measuring the work to leading the people doing it.
 
 ## Related
 <!-- bite: 54c9d685-9b04-4744-bb8a-7497d988e0d1 -->
@@ -255,6 +255,6 @@ You can compute and read PV, EV, AC, SV, CV, SPI and CPI, and say what each sign
 
 **Level:** Intermediate. **Covers:** PV, EV and AC, schedule and cost variance, SPI and CPI, and how to read them together, through the fence at day 6 and two fresh sign-pattern cases.
 
-**Where it sits:** lesson 39 of 41, in part 8 (other planning tools).
+**Where it sits:** in part 8 (other planning tools).
 
-**Source:** the author's own SSG 513 study notes, section 8. The slides only name earned value analysis, so the measures are standard project-management material; the fence figures are added for this lesson. Brought to standard on 2026-12-13: an everyday picture, a terms list, a measures bar chart beside the variance and index formulas, two further asserted examples, pitfalls extended from three to six, a limits section, a worked-problems set, and the missing **Next:** hand-off to lesson 40 restored now that lessons 37–38 are written. Existing quiz ids are unchanged.
+**Source:** the author's own SSG 513 study notes, section 8. The slides only name earned value analysis, so the measures are standard project-management material; the fence figures are added for this lesson. Brought to standard on 2026-12-13: an everyday picture, a terms list, a measures bar chart beside the variance and index formulas, two further asserted examples, pitfalls extended from three to six, a limits section, a worked-problems set, and the missing **Next:** hand-off to [[planning-and-scheduling/40-leadership-and-project-management|lesson 40]] restored now that [[planning-and-scheduling/37-ms-project|lesson 37]]–[[planning-and-scheduling/38-the-pmt-tool|lesson 38]] are written. Existing quiz ids are unchanged.

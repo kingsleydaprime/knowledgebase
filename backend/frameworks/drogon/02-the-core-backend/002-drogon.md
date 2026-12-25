@@ -11,7 +11,7 @@ id: d0547435-6665-41a5-9e28-fe25709706ea
 
 You should already have:
 
-1. Lesson 001's project running: the minimal program built, started, asked a question with curl, and stopped — with your compiler, CMake and Drogon package records in your notes.
+1. [[backend/frameworks/drogon/01-getting-set-up/001-installing-and-setting-up-drogon|Lesson 001]]'s project running: the minimal program built, started, asked a question with curl, and stopped — with your compiler, CMake and Drogon package records in your notes.
 2. Enough [[languages/05-cpp/index|the C++ course]] to read a lambda, a `std::function` and a class declaration without getting lost.
 
 After this lesson you will be able to:
@@ -38,7 +38,7 @@ Think of the difference between handing a hotel concierge one message at a time 
 ## Where we stopped
 <!-- bite: 79fc239b-90f0-4d1c-8546-b5afa06138b5 -->
 
-Remember lesson 001? The program listened on port 8080, declared no route, and answered every address with the framework's own response. One route changes that completely:
+Remember [[backend/frameworks/drogon/01-getting-set-up/001-installing-and-setting-up-drogon|lesson 001]]? The program listened on port 8080, declared no route, and answered every address with the framework's own response. One route changes that completely:
 
 1. `GET /` answers "Mama Put is open!" with status 200 — the first words our code ever sends.
 2. Every other address still earns the framework's answer, which is how the next lesson's routes will know they are new.
@@ -57,7 +57,7 @@ The six C++ options, as one picture: one complete framework, four smaller answer
 
 1. **Event loop**: The one thread (per core, here) that waits for work, always ready with the next request. A handler that blocks the loop blocks every request behind it, which is why handlers hand work off and answer later through a callback instead of waiting in place.
 2. **Callback**: A function handed to the code that will do async work, to be called when that work finishes. The handler's response is delivered by calling the callback it was given; nothing is returned.
-3. **Handler**: The function a matched route runs. In this lesson a handler is a lambda given to `registerHandler`; from lesson 004 the menu's handlers are controller methods instead, with the same receive-request-and-callback shape.
+3. **Handler**: The function a matched route runs. In this lesson a handler is a lambda given to `registerHandler`; from [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]] the menu's handlers are controller methods instead, with the same receive-request-and-callback shape.
 4. **Coroutine**: A function that can pause at `co_await`, hand control back, and resume later with its locals intact. `co_await` turns a chain of callbacks into straight-line code under one `try` block.
 5. **Capture**: The list in brackets at the front of a lambda, naming which surrounding locals the lambda carries with it. `[x]` copies `x` in; `[&x]` only refers to the original `x`, wherever it lives — and dies — afterwards.
 6. **ORM**: This is short for **object-relational mapping**: the part of a framework that turns rows in a database into values your code can hold, and back. Drogon's ORM arrives in the data lessons; here it is only named so the landscape table reads honestly.
@@ -76,12 +76,12 @@ The six options side by side. One is not a framework at all:
 | **Boost.Beast** | **not a framework**: HTTP and WebSocket primitives on asio | you want control, or you are building the framework yourself |
 | **cpp-httplib** | single header, blocking | a test server or a small tool, genuinely tiny |
 
-Drogon is the default recommendation for anything substantial, and the reason is completeness rather than any single benchmark: it is the only row that brings routing, an ORM, sessions, templates and coroutine support together. This subject builds Mama Put on Drogon, and lesson 003 argues the prior question — whether the service should be C++ at all — before the route table grows.
+Drogon is the default recommendation for anything substantial, and the reason is completeness rather than any single benchmark: it is the only row that brings routing, an ORM, sessions, templates and coroutine support together. This subject builds Mama Put on Drogon, and [[backend/frameworks/drogon/02-the-core-backend/003-when-to-choose-cpp|lesson 003]] argues the prior question — whether the service should be C++ at all — before the route table grows.
 
 ## Step 1: the first route, written all at once
 <!-- bite: bb5e5e97-bcfa-4760-8ea3-18f02245c842 -->
 
-Replace `src/main.cpp` with the program below. It keeps lesson 001's listener lines and adds one handler before them: `registerHandler` attaches a lambda to `GET /`, and the lambda builds a response, sets its status and body, and hands it to the callback it was given. Registration order is the whole program's order — register first, then listen, then run.
+Replace `src/main.cpp` with the program below. It keeps [[backend/frameworks/drogon/01-getting-set-up/001-installing-and-setting-up-drogon|lesson 001]]'s listener lines and adds one handler before them: `registerHandler` attaches a lambda to `GET /`, and the lambda builds a response, sets its status and body, and hands it to the callback it was given. Registration order is the whole program's order — register first, then listen, then run.
 
 ```cpp
 // src/main.cpp
@@ -108,7 +108,7 @@ int main()
 }
 ```
 
-Predict the run before you make it: `GET /` matches the one registered handler, the lambda runs, status 200 with our body comes back. `GET /suya` matches nothing, no lambda runs, and the framework answers on its own. Two journeys, and only one of them contains our code — keep that distinction, because lesson 004's whole table is built from it.
+Predict the run before you make it: `GET /` matches the one registered handler, the lambda runs, status 200 with our body comes back. `GET /suya` matches nothing, no lambda runs, and the framework answers on its own. Two journeys, and only one of them contains our code — keep that distinction, because [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]]'s whole table is built from it.
 
 ```bash
 cmake --build build
@@ -123,7 +123,7 @@ curl -i http://localhost:8080/suya
 ## Step 2: the same job, callback style (reading fragment)
 <!-- bite: 516252ce-43dd-4fa0-9b80-a067e915d02e -->
 
-No database exists in this project yet — that arc starts at lesson 013 — so the next two fragments are reading code, not steps: one job written both ways, so the shape difference is visible before the data lessons make you live in it. The job is "look one user up by id and answer with their email, or 404, or 500 if the lookup fails." Callback style first. Read it as a list of errands, each nested inside the previous one's success path:
+No database exists in this project yet — that arc starts at [[backend/frameworks/drogon/02-the-core-backend/013-data-with-postgres-1|lesson 013]] — so the next two fragments are reading code, not steps: one job written both ways, so the shape difference is visible before the data lessons make you live in it. The job is "look one user up by id and answer with their email, or 404, or 500 if the lookup fails." Callback style first. Read it as a list of errands, each nested inside the previous one's success path:
 
 ```cpp
 // Fragment: not wired into the project. The database call's exact spelling is
@@ -189,7 +189,7 @@ drogon::Task<> getUser(drogon::HttpRequestPtr req,
 }
 ```
 
-The standing advice: **if you are writing Drogon today, use the coroutine API.** The catch: C++ standardised the coroutine *mechanism* (`co_await`, `co_return`) without a shared awaitable type, so `drogon::Task`, asio's awaitable and cppcoro's task do not interoperate. The coroutine handlers from lesson 004 on stay inside Drogon's own `Task`, and that boundary is never crossed silently in this subject.
+The standing advice: **if you are writing Drogon today, use the coroutine API.** The catch: C++ standardised the coroutine *mechanism* (`co_await`, `co_return`) without a shared awaitable type, so `drogon::Task`, asio's awaitable and cppcoro's task do not interoperate. The coroutine handlers from [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]] on stay inside Drogon's own `Task`, and that boundary is never crossed silently in this subject.
 
 ## Step 4: the lifetime trap, and its fix (reading fragment)
 <!-- bite: e128c8ac-0038-4d98-8a6b-8dc9ddadbdaf -->
@@ -221,7 +221,7 @@ db->execSqlAsync(sql,
     errorCb);
 ```
 
-One more shape of the same trap, for member functions on heap objects: keep the object alive across the await by holding a `shared_from_this` copy inside the lambda. The coroutine style mostly removes the trap — locals live in the heap-allocated coroutine frame across suspension — which is the second reason (after readability) this subject's handlers are coroutines from lesson 004 on. The one residue: a reference *parameter* can still dangle, hence `HttpRequestPtr req` by value in step 3.
+One more shape of the same trap, for member functions on heap objects: keep the object alive across the await by holding a `shared_from_this` copy inside the lambda. The coroutine style mostly removes the trap — locals live in the heap-allocated coroutine frame across suspension — which is the second reason (after readability) this subject's handlers are coroutines from [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]] on. The one residue: a reference *parameter* can still dangle, hence `HttpRequestPtr req` by value in step 3.
 
 **Done when** you can point at the `[&userId, &callback]` line and say which two locals dangle, and at the fix and say which two things now own their own copies.
 
@@ -281,16 +281,16 @@ Count the verdicts: Drogon $1$, embedding options $2$, primitives $1$, tiny tool
 3. **`[callback = std::move(callback)]`**: An init-capture. The bracketed name is a new variable inside the lambda, move-initialised from the outer callback, so the lambda owns the only reference that matters after the handler returns.
 4. **`mutable` on a lambda**: Lets the lambda modify its own captured copies. Needed the moment a captured-by-value callback is invoked in a `const`-default lambda — call it the lambda's own local permission slip.
 5. **`co_await` / `co_return`**: The coroutine keywords. `co_await` pauses the function until the awaited work completes; `co_return` ends it. A function containing either is a coroutine, and its locals live in a frame allocated for exactly that pausing.
-6. **`registerHandler`**: Drogon's simple-handler registration — a path and a callable. Lesson 004 meets the controller form (`HttpController` methods declared by macro list); both forms end at the same place: a matched request runs your function with a callback to answer through.
+6. **`registerHandler`**: Drogon's simple-handler registration — a path and a callable. [[backend/frameworks/drogon/02-the-core-backend/004-routing|Lesson 004]] meets the controller form (`HttpController` methods declared by macro list); both forms end at the same place: a matched request runs your function with a callback to answer through.
 
 ## Common pitfalls and traps
 <!-- bite: a6e00094-084e-4d84-9e1a-098b6726d803 -->
 
 1. **Returning a response instead of calling the callback.** `return resp;` compiles the handler fine and answers nobody — the framework is waiting on the callback, not on a return value. In callback style the answer *is* the callback invocation.
 2. **Capturing by reference into an async lambda.** Step 4's trap. The compiler will not warn; the failure shows up under load. Capture by value or move, every time a lambda leaves the frame.
-3. **Taking the request by reference in a coroutine handler.** The caller's argument can die across suspension. By value (`HttpRequestPtr req`) is the rule from lesson 004 on.
+3. **Taking the request by reference in a coroutine handler.** The caller's argument can die across suspension. By value (`HttpRequestPtr req`) is the rule from [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]] on.
 4. **Blocking the event loop to "just wait" for a result.** A blocking wait inside a handler stalls every request that loop serves. Async work is handed off and answered through the callback — that is the loop's whole design.
-5. **Reaching for a benchmark ranking to pick a framework.** The index's own framing is completeness for a real application, not a topped chart. Pick by the job the landscape table describes; lesson 003 does the honest version of this argument for the language itself.
+5. **Reaching for a benchmark ranking to pick a framework.** The index's own framing is completeness for a real application, not a topped chart. Pick by the job the landscape table describes; [[backend/frameworks/drogon/02-the-core-backend/003-when-to-choose-cpp|lesson 003]] does the honest version of this argument for the language itself.
 6. **Mixing awaitable types across libraries.** `drogon::Task`, asio awaitables and cppcoro tasks do not interoperate. Stay inside one vocabulary per function, or the compile error is the least of it.
 
 ## Check your understanding
@@ -422,12 +422,12 @@ mama-put-api/
     └── main.cpp       ← one registered handler for GET /, answering 200 with our text
 ```
 
-The two reading fragments (callback and coroutine lookups) live in this lesson only. Lesson 004 wires the menu handlers for real, in coroutine form.
+The two reading fragments (callback and coroutine lookups) live in this lesson only. [[backend/frameworks/drogon/02-the-core-backend/004-routing|Lesson 004]] wires the menu handlers for real, in coroutine form.
 
 ## Tradeoffs, limits and extensions
 <!-- bite: 5378da74-926f-49f2-b18e-87dd9881acf0 -->
 
-The simple-handler registration used here is the smallest honest shape, at the cost of a program that grows by loose lambdas in `main` — lesson 004 replaces it with a controller for anything beyond the root, because a menu of six routes written as six lambdas in `main` is a structure problem wearing a disguise. The coroutine fragments are reading code at this stage: their database spellings are this subject's chosen shape from the earlier reference note, and the first compile against a real Drogon build is queued live (see About). The landscape table itself is the index's own framing, completeness over rankings; lesson 003 now argues whether C++ should host the service at all.
+The simple-handler registration used here is the smallest honest shape, at the cost of a program that grows by loose lambdas in `main` — [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]] replaces it with a controller for anything beyond the root, because a menu of six routes written as six lambdas in `main` is a structure problem wearing a disguise. The coroutine fragments are reading code at this stage: their database spellings are this subject's chosen shape from the earlier reference note, and the first compile against a real Drogon build is queued live (see About). The landscape table itself is the index's own framing, completeness over rankings; [[backend/frameworks/drogon/02-the-core-backend/003-when-to-choose-cpp|lesson 003]] now argues whether C++ should host the service at all.
 
 ## Before moving on
 <!-- bite: c9d15644-08e7-462e-a214-edf5e018b35f -->
@@ -448,5 +448,5 @@ You can place Drogon among its neighbours, write and answer the first route, and
 <!-- bite: 298beeb2-534f-4c57-a0ea-f2f0e592a2c1 -->
 
 - **Not run against real Drogon yet:** step 1's program and the two reading fragments use spellings carried from this subject's earlier reference note (`registerHandler`, `getDbClient`, `execSqlAsync`/`execSqlCoro`, the status constants, the `jsonWith` placeholder for building a JSON body). That placeholder is fragment shorthand, to be replaced by the JSON lesson's real body writing when the data lessons wire these fragments for real. The printed step 1 program was compiled in scratch against hand-written fake Drogon headers, and the nesting, lifetime and landscape counts are modelled in `scripts/diagrams/drogon_batch1.py`, asserted before drawing. First real compile is LIVE entry 172.
-- **Level:** Intermediate. Lesson 002 of [[backend/frameworks/drogon/index|Drogon]]: the C++ landscape, the first route, and the callback-versus-coroutine shape every handler inherits.
-- **Sources:** the subject index (the options table, the coroutine framing, the async-runtime note), this subject's earlier reference note on Drogon (the listener program, the controller macro shape, both lookup fragments, the lifetime trap and its fix), and lesson 001's project state.
+- **Level:** Intermediate. Part of [[backend/frameworks/drogon/index|Drogon]]: the C++ landscape, the first route, and the callback-versus-coroutine shape every handler inherits.
+- **Sources:** the subject index (the options table, the coroutine framing, the async-runtime note), this subject's earlier reference note on Drogon (the listener program, the controller macro shape, both lookup fragments, the lifetime trap and its fix), and [[backend/frameworks/drogon/01-getting-set-up/001-installing-and-setting-up-drogon|lesson 001]]'s project state.

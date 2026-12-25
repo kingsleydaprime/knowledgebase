@@ -32,7 +32,7 @@ Think of a class register where each column is a separate list taped to the wall
 ## Where we stopped
 <!-- bite: f3fcbdb1-34af-44b7-aac5-c97af72f111c -->
 
-Lesson 01 left the `r-course` project with `hello.R`. This lesson types `scores` and the data frame `class_frame` in the console, then keeps the same lines in a second script, `first_script.R`, in the same project. Later lessons pick those names up: sampling adds draws to `scores`, and modelling fits a line to a frame built the same way.
+[[languages/12-r/01-installing-and-setting-up-r|Lesson 01]] left the `r-course` project with `hello.R`. This lesson types `scores` and the data frame `class_frame` in the console, then keeps the same lines in a second script, `first_script.R`, in the same project. Later lessons pick those names up: sampling adds draws to `scores`, and modelling fits a line to a frame built the same way.
 
 ## Terms used in this lesson
 <!-- bite: f885047d-6ac8-4dd3-bfbc-957d00b2e2c8 -->
@@ -322,6 +322,6 @@ The console assigns silently and prints bare names, vectors count from $1$ and r
 ## About this lesson
 <!-- bite: ce37afdd-87b7-4afd-9a80-5bed86998b89 -->
 
-- **Not run yet:** no R and no Rscript exist on the authoring machine (one bounded recheck: `which Rscript R` found nothing; `/usr/lib/R` and `/opt/R*` do not exist; nothing was installed or downloaded), so `first_script.R` and every console result above are what they should print, modelled in pure Python with R's rules explicit in `scripts/diagrams/r_course.py` — `scores[3]` $15$, recycling $11, 22, 13, 24$ silent and $11, 22, 13$ flagged as the warning shape, `class_frame[2, 2]` $18$, the `>= 15` subset $2$ rows — asserted there before drawing, not observed R behaviour. Warning and version wordings are fragments, not recorded messages. A LIVE-style queue entry for this subject puts the first real R run of this script first among lessons 01–06's risks: install R, record `Rscript --version`, run everything.
-- **Level:** Beginner. Lesson 02 of [[languages/12-r/index|R]]: the console, vectors, recycling, data frames and a script that keeps them.
+- **Not run yet:** no R and no Rscript exist on the authoring machine (one bounded recheck: `which Rscript R` found nothing; `/usr/lib/R` and `/opt/R*` do not exist; nothing was installed or downloaded), so `first_script.R` and every console result above are what they should print, modelled in pure Python with R's rules explicit in `scripts/diagrams/r_course.py` — `scores[3]` $15$, recycling $11, 22, 13, 24$ silent and $11, 22, 13$ flagged as the warning shape, `class_frame[2, 2]` $18$, the `>= 15` subset $2$ rows — asserted there before drawing, not observed R behaviour. Warning and version wordings are fragments, not recorded messages. A LIVE-style queue entry for this subject puts the first real R run of this script first among [[languages/12-r/01-installing-and-setting-up-r|lesson 01]]–[[languages/12-r/06-modelling-real-data|lesson 06]]'s risks: install R, record `Rscript --version`, run everything.
+- **Level:** Beginner. Part of [[languages/12-r/index|R]]: the console, vectors, recycling, data frames and a script that keeps them.
 - **Sources:** planned from the GEG 222 outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide.

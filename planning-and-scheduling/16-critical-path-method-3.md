@@ -215,6 +215,6 @@ You can run both passes on events and read off every activity's times and float.
 
 **Level:** Intermediate. **Covers:** earliest and latest event times, reading activity times from events, and the critical path of an arrow diagram, worked through on the Craneburg network.
 
-**Where it sits:** lesson 16 of 43, in part 4 (the critical path method). Part 3 of 5 on CPM.
+**Where it sits:** in part 4 (the critical path method). Part 3 of 5 on CPM.
 
 **Source:** the author's own SSG 513 study notes, section 4 and section 9.2 (the 2023/24 Craneburg network). The diagram comes from `scripts/diagrams/planning_scheduling.py`, which also checks every event time. Brought to standard on 2026-12-13: an everyday picture, a terms list, Craneburg labelled as worked example 1 with its activities table split into its own bite, two further asserted arrow-network examples (one pictured), pitfalls extended from three to six, a limits section, and a worked-problems set including a sketch. Existing quiz ids are unchanged. Split on 2026-12-16: the two smaller worked examples, pitfalls, limits and worked problems moved to Critical Path Method 4.

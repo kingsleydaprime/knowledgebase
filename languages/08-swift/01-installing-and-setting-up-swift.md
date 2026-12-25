@@ -44,7 +44,7 @@ Nothing exists yet, and maybe no Swift either. By the end of this lesson, a fold
 2. **Xcode**: Apple's development environment, on macOS only. It contains a Swift toolchain and the iOS SDKs; you need it to build, sign and submit iPhone apps.
 3. **SDK (software development kit)**: The platform libraries a build links against. Apple's SDKs ship with Xcode, which is why they are not on a Linux or Windows machine.
 4. **Swift Package Manager (SPM)**: The tool that creates, builds, tests and fetches dependencies for packages. Its manifest, `Package.swift`, is itself Swift code.
-5. **Optional**: A type that says a value may be absent, written with a question mark — `String?` means a string or nothing. Lesson 02 is devoted to it.
+5. **Optional**: A type that says a value may be absent, written with a question mark — `String?` means a string or nothing. [[languages/08-swift/02-values-references-and-optionals|Lesson 02]] is devoted to it.
 6. **Argument label**: The name written before a value in a call, such as `at:` in `list.remove(at: 3)`. In Swift, labels are part of the function's name.
 
 ## Step 1: Install Swift
@@ -152,7 +152,7 @@ dependencies: [
 ]
 ```
 
-CocoaPods and Carthage appear in older Apple projects; **use SPM for anything new**. Lessons 01–05 add no dependencies.
+CocoaPods and Carthage appear in older Apple projects; **use SPM for anything new**. [[languages/08-swift/01-installing-and-setting-up-swift|Lesson 01]]–[[languages/08-swift/05-enums-and-pattern-matching|lesson 05]] add no dependencies.
 
 **Done when** `swift run` inside `menu/` should print `Hello, world!`.
 
@@ -243,7 +243,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Swift 6, in 2024. Moving an existing codebase onto its checking is real work, which lesson 10 covers.
+   Swift 6, in 2024. Moving an existing codebase onto its checking is real work, which [[languages/08-swift/10-concurrency-and-actors|lesson 10]] covers.
 
    </details>
 

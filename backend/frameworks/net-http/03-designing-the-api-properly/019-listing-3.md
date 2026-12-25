@@ -397,5 +397,5 @@ But are they being used? With 40 dishes and a few hundred orders, Postgres may s
 <!-- bite: ec6c346c-4535-43b9-8e4b-d72745ed7f12 -->
 
 - **Not run yet:** brought to the standard on 2026-12-11 (question line, pictures, quiz) without running the code again.
-- **Level:** Intermediate. Lesson 19, part 3 of 3 on lists, in [[backend/frameworks/net-http/index|net/http]]. Covers why offset pagination skips orders on a changing list, cursor pagination on `(created_at, id)`, an opaque base64url cursor kept exact to the microsecond, `LIMIT n+1`, and the `(status, created_at, id)` and trigram indexes. Written for Go 1.24 or later, pgx v5 and PostgreSQL 17.
+- **Level:** Intermediate. Part 3 of 3 on lists, in [[backend/frameworks/net-http/index|net/http]]. Covers why offset pagination skips orders on a changing list, cursor pagination on `(created_at, id)`, an opaque base64url cursor kept exact to the microsecond, `LIMIT n+1`, and the `(status, created_at, id)` and trigram indexes. Written for Go 1.24 or later, pgx v5 and PostgreSQL 17.
 - **History:** split from the old lesson *Pagination, Filtering, Searching, Sorting and Field Selection* on 2026-12-10; brought to the standard on 2026-12-11.

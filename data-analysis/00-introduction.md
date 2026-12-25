@@ -11,14 +11,14 @@ id: f5a2ee22-34f5-4434-ad69-bb668b5f0977
 
 You should be able to write basic SQL before the main skill lessons. [[databases/03-your-first-sql-1|Your First SQL Queries]] teaches it, and this subject spends its effort on analysis rather than repeating basics. Nothing needs installing here.
 
-Before lesson 01, have one business question in mind if you can: why a number changed, where people drop out, whether a change helped. You need neither its data nor answer here.
+Before [[data-analysis/01-what-data-analysis-is|lesson 01]], have one business question in mind if you can: why a number changed, where people drop out, whether a change helped. You need neither its data nor answer here.
 
 By the end of this lesson you can:
 
 - say in your own words what data analysis is for;
 - say how an analyst differs from a data engineer and a data scientist;
 - name the route from framing to communicating;
-- say what you will have done, and what to have ready before lesson 01.
+- say what you will have done, and what to have ready before [[data-analysis/01-what-data-analysis-is|lesson 01]].
 
 ## What data analysis is
 <!-- bite: 5e028d8e-d034-45f7-b735-1fc06eb40767 -->
@@ -95,7 +95,7 @@ Try each one before you open the answer.
 
 This subject turns stored data into decisions: frame a question worth answering, trust the data, find why numbers changed, and communicate so people act. Delivering the data and deepening the statistics are neighbouring subjects.
 
-**Done when** you can summarise in your own words what data analysis is for, name the route from framing to communicating, and say what you will have done. Have ready before lesson 01: basic SQL, and one real business question.
+**Done when** you can summarise in your own words what data analysis is for, name the route from framing to communicating, and say what you will have done. Have ready before [[data-analysis/01-what-data-analysis-is|lesson 01]]: basic SQL, and one real business question.
 
 **Next:** [[data-analysis/01-what-data-analysis-is|What Data Analysis Is]] — how analysts differ from engineers and scientists, and why the result is a decision, not a number.
 
@@ -103,9 +103,9 @@ This subject turns stored data into decisions: frame a question worth answering,
 <!-- bite: 694a674b-5674-4dbe-a015-95036c5510c5 -->
 
 - [[data-analysis/index|Data Analysis]] — the subject index, with reading order, practice and key ideas.
-- [[data-analysis/01-what-data-analysis-is|What Data Analysis Is]] — lesson 01, where the analyst's role and workflow are taught properly.
+- [[data-analysis/01-what-data-analysis-is|What Data Analysis Is]] — [[data-analysis/01-what-data-analysis-is|lesson 01]], where the analyst's role and workflow are taught properly.
 
 ## About this lesson
 <!-- bite: 9f8ed7ec-8084-4358-b335-ed51e4a4354e -->
 
-**Level:** Beginner. **Covers:** what this subject is about, its neighbours, and the route to dashboards and communication. **Sources:** the Data Analysis index and lesson 01.
+**Level:** Beginner. **Covers:** what this subject is about, its neighbours, and the route to dashboards and communication. **Sources:** the Data Analysis index and [[data-analysis/01-what-data-analysis-is|lesson 01]].

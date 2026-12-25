@@ -9,7 +9,7 @@ id: 3e4d523c-01f1-46f3-88ad-0a28d1b89ea5
 ## Before you start
 <!-- bite: 7178d1cf-a923-4bd2-a5c7-bed9dc5aa17d -->
 
-You have lesson 15's market: 63 stalls from `market.txt` under flat colour, Ada standing on `P`. [[game-development/23-graphics-for-games-1-the-3d-frame-budget|Core lesson 23]] covered the frame budget these features spend from.
+You have [[game-development/engines/unreal/15-the-market-from-a-map|lesson 15]]'s market: 63 stalls from `market.txt` under flat colour, Ada standing on `P`. [[game-development/23-graphics-for-games-1-the-3d-frame-budget|Core lesson 23]] covered the frame budget these features spend from.
 
 After this lesson you will be able to:
 
@@ -33,7 +33,7 @@ The DirectionalLight is the sun: parallel light from one direction for the whole
 2. **DirectionalLight**: A DirectionalLight actor is parallel sunlight for the whole level, with a direction set by its rotation and shadows cast along it.
 3. **SkyLight**: A SkyLight captures the sky (and, with Lumen, the scene) and floods the level with soft ambient light from it — the shade-filler.
 4. **Lumen**: Lumen is Unreal 5's dynamic global illumination and reflections: light bounces in real time as objects and the sun move. Enabled in Project Settings; on by default in template projects.
-5. **Nanite** (a note, not a step): Nanite is Unreal 5's virtualised-geometry renderer — film-quality meshes without hand-made LODs. Our stalls are cubes; Nanite changes nothing here, and lesson 19's instancing is the optimisation this market actually needs.
+5. **Nanite** (a note, not a step): Nanite is Unreal 5's virtualised-geometry renderer — film-quality meshes without hand-made LODs. Our stalls are cubes; Nanite changes nothing here, and [[game-development/engines/unreal/21-performance-and-shipping-market-maze|lesson 21]]'s instancing is the optimisation this market actually needs.
 
 ## Step 1: roughness on the seven materials
 <!-- bite: 090ed82b-349c-4e70-9c97-b67cfb01e9d9 -->
@@ -86,7 +86,7 @@ A shadow's length is the object's height divided by the tangent of the sun's ele
 
 **Formula:** shadow length $= \dfrac{\text{height}}{\tan(\text{elevation})}$
 
-**What we know:** stall height $h = 2.6$ m (260 cm, lesson 15), sun elevation $= 40°$ (a Pitch of $-50°$ puts the sun $40°$ above the horizon — the direction's pitch and the elevation are complements).
+**What we know:** stall height $h = 2.6$ m (260 cm, [[game-development/engines/unreal/15-the-market-from-a-map|lesson 15]]), sun elevation $= 40°$ (a Pitch of $-50°$ puts the sun $40°$ above the horizon — the direction's pitch and the elevation are complements).
 
 **What we want:** shadow length $= ?$
 
@@ -178,5 +178,5 @@ You're done when the stalls take light with roughness, the sun casts sweeping sh
 <!-- bite: 25d219c6-0af1-45c1-b481-770af50a4564 -->
 
 - **Not run yet:** written from memory of Unreal Engine 5 and not run, so editor names may differ a little between versions. Lumen and shadow behaviour depend on quality settings the lesson tells you to check.
-- **Level:** intermediate. Lesson 16 of [[game-development/engines/unreal/index|Unreal Engine]].
+- **Level:** intermediate. Part of [[game-development/engines/unreal/index|Unreal Engine]].
 - **Written:** 2026-12-12.

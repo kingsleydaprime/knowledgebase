@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What the six principles are
 <!-- bite: a13a5db1-60d4-4cc4-80dc-bc480f1ec6ab -->
 
-Lesson 01 showed that most applications are sorted in seconds and never really read. So how should you search instead? Every later lesson, from your plan to your outreach messages, is one of these principles put into practice.
+[[job-search/01-what-reviewers-see|Lesson 01]] showed that most applications are sorted in seconds and never really read. So how should you search instead? Every later lesson, from your plan to your outreach messages, is one of these principles put into practice.
 
 This lesson covers the first three, which are about *thinking*: where to compete, what you are to an employer, and how to make their decision easy. [[job-search/03-the-six-principles-2|Lesson 03]] covers the other three, which are about *acting*.
 
@@ -34,7 +34,7 @@ Think of a football striker. They don't shoot from the halfway line every time t
 
 The first three principles are the same: pick your chances, know what's needed, and make the result hard to say no to.
 
-Where the picture stops working: a striker only gets the chances the game gives them. In a job search you can make your own chances, which lesson 03 is about.
+Where the picture stops working: a striker only gets the chances the game gives them. In a job search you can make your own chances, which [[job-search/03-the-six-principles-2|lesson 03]] is about.
 
 ## Where we stopped
 <!-- bite: 0f6ac182-1962-47b8-b1e7-790cd7e8d86e -->
@@ -92,7 +92,7 @@ Now your answer can be: "I grew a blog's search traffic and turned readers into 
 ## Principle 3: Make it easy for the employer to decide
 <!-- bite: ae3efc1a-88a2-440b-86c2-2f04f7c048e4 -->
 
-Remember the reviewer from lesson 01: seconds per application, looking for a picture. Principle 3 says: **don't make them work to see that you fit.** Back up everything you claim with evidence they can check quickly: examples of your work, results you've achieved, links that open.
+Remember the reviewer from [[job-search/01-what-reviewers-see|lesson 01]]: seconds per application, looking for a picture. Principle 3 says: **don't make them work to see that you fit.** Back up everything you claim with evidence they can check quickly: examples of your work, results you've achieved, links that open.
 
 The trick is to connect your proof to *their* needs, not just list everything you've done. If they need X, show the one thing that proves you can do X, and put it where they'll see it first.
 
@@ -206,7 +206,7 @@ You can state the first three principles, choose where to compete, describe a jo
 ## About this lesson
 <!-- bite: 770575a5-c1b4-429f-b654-0709c724fd33 -->
 
-- **Level:** beginner. Lesson 02 of [[job-search/index|Job Search]], part 1 (how hiring works).
+- **Level:** beginner. Part of [[job-search/index|Job Search]], part 1 (how hiring works).
 - **Source:** A Timmy's job search video, Module 1, principles 1 to 3. The content marketing advert is his made-up teaching example; the frontend, backend and dashboard examples are ours.
 - **Pictures:** made by `scripts/diagrams/jobsearch.py`.
 - **Written:** 2026-12-15, in our own words from the video.

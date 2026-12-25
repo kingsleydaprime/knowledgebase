@@ -6,7 +6,7 @@ id: 59d64b38-338f-4668-8eb0-29d3424102f8
 
 **Integer programming is optimisation where some answers have to be whole numbers or yes/no.**
 
-The numbers in the worked example were checked by hand; the SciPy script has not been run yet.
+The numbers in the worked example were checked by hand, and the SciPy script was run on 25 December 2026 (SciPy 1.18.1).
 
 ## Before you start
 <!-- bite: bcb0e78d-9c04-43f5-a9fd-5d04c36ccd89 -->
@@ -244,7 +244,7 @@ Expected output:
 
 ```text
 LP relaxation: [3.  1.5] value 21.0
-integer optimum: [4. 0.] value 20.0
+integer optimum: [ 4. -0.] value 20.0
 rounded-down LP: [3. 1.] value 19.0
 ```
 

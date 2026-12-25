@@ -21,7 +21,7 @@ From a Backend 1 gave you the client, idempotent writes and the stream consumer.
 
 **Formula.** Items returned by the modelled command $=$ items stored under the exact key `DISH#1` and `DISH#1`.
 
-**Knowns:** lesson 02's model stores one Jollof rice item, price $1500$, under that pair. The SDK shape sends the same pair as a plain object key.
+**Knowns:** [[databases/engines/dynamodb/02-modelling-the-data-1|lesson 02]]'s model stores one Jollof rice item, price $1500$, under that pair. The SDK shape sends the same pair as a plain object key.
 
 **Want:** items returned $= ?$
 
@@ -35,7 +35,7 @@ $$\begin{aligned}
 \text{returned} &= 1 &&\text{Jollof rice at 1500}
 \end{aligned}$$
 
-The modelled answer is $\mathbf{1}$ item. The document client changed the spelling from typed attributes to a plain object and changed nothing else: same exact key, same one item, same missing-key $0$ branch lesson 04 taught. No SDK call was executed for this subject; the shape is written-not-run and queued live below.
+The modelled answer is $\mathbf{1}$ item. The document client changed the spelling from typed attributes to a plain object and changed nothing else: same exact key, same one item, same missing-key $0$ branch [[databases/engines/dynamodb/04-querying-1|lesson 04]] taught. No SDK call was executed for this subject; the shape is written-not-run and queued live below.
 
 ![SDK command shapes table mapping Get, Put, Query and TransactWrite to modelled Mama Put uses.](images/dy-10-sdk-commands.svg)
 
@@ -68,7 +68,7 @@ First lands $\mathbf{1}$, replay lands $\mathbf{0}$, final store $\mathbf{1}$ it
 
 **Formula.** Transactional writes $=$ order put $(1)$ $+$ payment put $(1)$ $+$ guarded dish update $(1)$.
 
-**Knowns:** lesson 08's clip, rebuilt as the SDK's transactional command shape. Portions modelled at $12$, take $2$, guard passes in this trace.
+**Knowns:** [[databases/engines/dynamodb/08-transactions-and-concurrency-1|lesson 08]]'s clip, rebuilt as the SDK's transactional command shape. Portions modelled at $12$, take $2$, guard passes in this trace.
 
 **Want:** writes in the clip, and the backend's success answer source $= ?$
 
@@ -82,7 +82,7 @@ $$\begin{aligned}
 &= 3 &&\text{result}
 \end{aligned}$$
 
-The modelled clip carries $\mathbf{3}$ writes, landing together in the service shape with portions $12 - 2 = \mathbf{10}$, and the backend answers success from the clip it built because together-or-not-at-all is the request's own promise, lesson 08. On cancellation the same code path re-reads the named item instead, section 3. Written-not-run: the SDK spelling, the cancellation reason shapes and Local's transactional fidelity are all first-live-run confirmations listed below.
+The modelled clip carries $\mathbf{3}$ writes, landing together in the service shape with portions $12 - 2 = \mathbf{10}$, and the backend answers success from the clip it built because together-or-not-at-all is the request's own promise, [[databases/engines/dynamodb/08-transactions-and-concurrency-1|lesson 08]]. On cancellation the same code path re-reads the named item instead, section 3. Written-not-run: the SDK spelling, the cancellation reason shapes and Local's transactional fidelity are all first-live-run confirmations listed below.
 
 ![Backend checkout built as one TransactWriteCommand with three modelled writes.](images/dy-10-transaction-backend.svg)
 
@@ -130,7 +130,7 @@ $$\begin{aligned}
 &= 2 &&\text{result}
 \end{aligned}$$
 
-There are $\mathbf{2}$ branches, and real credentials must never cross into the Local branch's code path nor dummy values into the service branch's. The fork is deliberately boring: one environment switch, dummy hard-coded only inside the Local side where a reviewer sees it, `undefined` addressing on the service side so the SDK's own chain supplies real credentials. Lesson 01's terminal trap and this code branch are the same accident wearing two coats, and both are prevented the same way, by making the safe branch the only easy one.
+There are $\mathbf{2}$ branches, and real credentials must never cross into the Local branch's code path nor dummy values into the service branch's. The fork is deliberately boring: one environment switch, dummy hard-coded only inside the Local side where a reviewer sees it, `undefined` addressing on the service side so the SDK's own chain supplies real credentials. [[databases/engines/dynamodb/01-installing-dynamodb-local-and-connecting|Lesson 01]]'s terminal trap and this code branch are the same accident wearing two coats, and both are prevented the same way, by making the safe branch the only easy one.
 
 ![Endpoint configuration table separating Local dummy branch from AWS service branch.](images/dy-10-endpoint-config.svg)
 
@@ -139,7 +139,7 @@ There are $\mathbf{2}$ branches, and real credentials must never cross into the 
 
 1. **Reading SDK confidence as service promises.** Marshalling and method names change spellings, never contracts. A `QueryCommand` on a GSI is still eventually consistent; a document client still cannot invent an index path.
 2. **Retrying business refusals as transport failures.** Cancellation reasons and condition refusals are decisions to re-read and re-decide. Blind SDK-level retry of a cancelled clip loops against the same empty dish.
-3. **Omitting the index attributes in backend puts.** Lesson 06's sparsity cuts both ways: an order put without `GSI1PK` is invisible to the board by construction. Stamp index keys in the item builder, testably.
+3. **Omitting the index attributes in backend puts.** [[databases/engines/dynamodb/06-indexes-1|Lesson 06]]'s sparsity cuts both ways: an order put without `GSI1PK` is invisible to the board by construction. Stamp index keys in the item builder, testably.
 4. **Checkpointing before handling.** The stream worker advances only after effects land. Checkpoint-first turns a crash into silent loss, the exact failure replay-after-crash exists to prevent.
 5. **Mixing endpoint branches through shared env.** Dummy credentials beside a service endpoint fail noisily; real credentials beside a forgotten local endpoint succeed expensively. Keep the fork as in section 1 and review it like a credential.
 6. **Claiming the snippets ran.** They did not. No SDK line was executed for this subject, and every spelling awaits the first live run's confirmation, listed without exception below.
@@ -149,8 +149,8 @@ There are $\mathbf{2}$ branches, and real credentials must never cross into the 
 
 - **Written-not-run, completely.** @aws-sdk/client-dynamodb and @aws-sdk/lib-dynamodb command spellings, document-client marshalling of numbers such as $1500$, cancellation reason shapes, stream operation spellings and Local's acceptance of transactional requests are all queued for the first live run. No version number is claimed for the SDK line, because none was installed.
 - **Local fidelity is the open question.** Transactional writes, GSI consistency and streams in DynamoDB Local are flagged verify-on-first-live-run wherever this subject claims them. The service shapes taught are the production target regardless of Local's answers.
-- **No connection pool to budget.** HTTPS request management is the SDK's; the relational pool arithmetic of other subjects does not transfer. copies times outstanding requests is a load question for lesson 14's panel, not a socket ceiling.
-- **Migrations remain application work.** Changing key shapes means new items, dual reads or a new table with a counted backfill, lesson 13's restore discipline's neighbour. The SDK offers no schema migration verb, because there is no schema to migrate.
+- **No connection pool to budget.** HTTPS request management is the SDK's; the relational pool arithmetic of other subjects does not transfer. copies times outstanding requests is a load question for [[databases/engines/dynamodb/14-operating-it-1|lesson 14]]'s panel, not a socket ceiling.
+- **Migrations remain application work.** Changing key shapes means new items, dual reads or a new table with a counted backfill, [[databases/engines/dynamodb/13-backups-and-recovery|lesson 13]]'s restore discipline's neighbour. The SDK offers no schema migration verb, because there is no schema to migrate.
 
 ## Check your understanding: worked problems
 <!-- bite: 820652a8-d0a7-41fa-bc8e-400688519247 -->
@@ -178,7 +178,7 @@ Fresh keys, same backend arithmetic. All modelled; no SDK line was run.
 
    <details><summary>Answer</summary>
 
-   Model answer: a `QueryCommand` on table `mama-put` with `IndexName` naming `ByCustomerStatus`, key condition partition `CUSTOMER#1` with the alternate sort key beginning at the ready prefix, lesson 06 worked example 4; strongly consistent reads are available on this local path, unlike the GSIs. Spelling written-not-run, section 1.
+   Model answer: a `QueryCommand` on table `mama-put` with `IndexName` naming `ByCustomerStatus`, key condition partition `CUSTOMER#1` with the alternate sort key beginning at the ready prefix, [[databases/engines/dynamodb/06-indexes-1|lesson 06]] worked example 4; strongly consistent reads are available on this local path, unlike the GSIs. Spelling written-not-run, section 1.
    </details>
 
 4. <!-- q: open id="a7f8c4e5" -->
@@ -208,7 +208,7 @@ You are ready for the next note when you can, without looking:
 - explain a refused replay as a receipt, and a cancellation as a re-decision;
 - recite the endpoint fork and what must never cross it.
 
-**Recap:** the SDK marshals and sends; the service promises or refuses exactly as lessons 02 to 15 taught. Conditions make writes idempotent, clips make checkouts atomic, checkpoints make stream work replayable, and the Local branch stays dummy and localhost. Everything here is written-not-run and queued for the first live run on your installed SDK line.
+**Recap:** the SDK marshals and sends; the service promises or refuses exactly as [[databases/engines/dynamodb/02-modelling-the-data-1|lesson 02]] to [[databases/engines/dynamodb/15-operating-it-2|lesson 15]] taught. Conditions make writes idempotent, clips make checkouts atomic, checkpoints make stream work replayable, and the Local branch stays dummy and localhost. Everything here is written-not-run and queued for the first live run on your installed SDK line.
 
 **Previous:** [[databases/engines/dynamodb/16-from-a-backend-1|16 — From a Backend 1: The Client, Idempotency and Streams]].
 
@@ -225,4 +225,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: ca959663-c7aa-4be8-bb40-64e1a0b48f85 -->
 
-**Level:** Intermediate. Lesson 17 of the DynamoDB subject, part 2 of 2 on using it from a backend, closing it. Covers AWS SDK for JavaScript v3 shapes in the vault's JavaScript idiom, DynamoDBDocumentClient spelling for `GetCommand`, `PutCommand`, `QueryCommand` and `TransactWriteCommand`, idempotent writes through create-only conditions, the three-write checkout clip from code, a stream consumer checkpointing after handling, and Local-against-service endpoint configuration. The key-lookup framing folded from the former NoSQL reference §2.2 and the eventual-is-fine slice of §8.4 are credited in plain text rather than linked because that file is deleted at merge; both are corrected in-lesson where they age, since document-client objects and transactional writes are not a giant hash map's get-set, and eventual reads are choices and index limits, never the backend's fate. Written-not-run throughout, without exception: no SDK package was installed, no `amazon/dynamodb-local` image was present locally, nothing was pulled, no AWS endpoint was called, SDK v3 spellings, marshalling, cancellation shapes, stream operations and Local's transactional and GSI behaviour are all queued for the first live run, and every count is Python-modelled in `scripts/diagrams/db_engines_dynamodb.py` and asserted before drawing.
+**Level:** Intermediate. Part of the DynamoDB subject, part 2 of 2 on using it from a backend, closing it. Covers AWS SDK for JavaScript v3 shapes in the vault's JavaScript idiom, DynamoDBDocumentClient spelling for `GetCommand`, `PutCommand`, `QueryCommand` and `TransactWriteCommand`, idempotent writes through create-only conditions, the three-write checkout clip from code, a stream consumer checkpointing after handling, and Local-against-service endpoint configuration. The key-lookup framing folded from the former NoSQL reference §2.2 and the eventual-is-fine slice of §8.4 are credited in plain text rather than linked because that file is deleted at merge; both are corrected in-lesson where they age, since document-client objects and transactional writes are not a giant hash map's get-set, and eventual reads are choices and index limits, never the backend's fate. Written-not-run throughout, without exception: no SDK package was installed, no `amazon/dynamodb-local` image was present locally, nothing was pulled, no AWS endpoint was called, SDK v3 spellings, marshalling, cancellation shapes, stream operations and Local's transactional and GSI behaviour are all queued for the first live run, and every count is Python-modelled in `scripts/diagrams/db_engines_dynamodb.py` and asserted before drawing.

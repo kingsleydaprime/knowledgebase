@@ -813,5 +813,5 @@ But try writing a test for the shop-hours rule from the practice. You can't, not
 <!-- bite: 24563108-f087-4024-9415-ee7afa1d18f6 -->
 
 - **Not run yet:** brought to the standard on 2026-12-11 (question line, pictures, quiz) without running the code again.
-- **Level:** Intermediate. Lesson 05 of the [[backend/frameworks/net-http/index|net/http]] subject. Written for Go 1.24 or later.
+- **Level:** Intermediate. Part of the [[backend/frameworks/net-http/index|net/http]] subject. Written for Go 1.24 or later.
 - **History:** rewritten in November 2026 from an older reference note, "Structuring a Go Service".

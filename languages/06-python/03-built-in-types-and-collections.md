@@ -9,7 +9,7 @@ id: da152ad4-237a-402b-885e-b1ceb8a7ba15
 ## Before you start
 <!-- bite: b67b65ec-911d-4b86-abf3-00e86f180e49 -->
 
-You should have [[languages/06-python/02-the-data-model|02 — The Data Model]] paying off: names label objects, lists mutate in place, ints and strings rebind. You need `python-course/` with its environment from lesson 01, and lists and dictionaries met in [[programming-fundamentals/07-collections|collections]] at the level of "ordered sequence" and "key-value pairs".
+You should have [[languages/06-python/02-the-data-model|02 — The Data Model]] paying off: names label objects, lists mutate in place, ints and strings rebind. You need `python-course/` with its environment from [[languages/06-python/01-installing-and-setting-up-python|lesson 01]], and lists and dictionaries met in [[programming-fundamentals/07-collections|collections]] at the level of "ordered sequence" and "key-value pairs".
 
 After this lesson you will be able to:
 
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What built-in collections are
 <!-- bite: 2a137406-d5f5-47a8-8c72-97fe31a56d83 -->
 
-Python's built-in collections are unusually good, which is why idiomatic Python reaches for a plain `dict` where other languages would define a class. Lesson 02 gave every value the same object model; this lesson prices the containers that model hands you most. Knowing their costs is most of writing fast Python: the same search is a full scan in a list and a single probe in a set, and that difference, multiplied by a loop, is the whole performance story more often than any clever algorithm.
+Python's built-in collections are unusually good, which is why idiomatic Python reaches for a plain `dict` where other languages would define a class. [[languages/06-python/02-the-data-model|Lesson 02]] gave every value the same object model; this lesson prices the containers that model hands you most. Knowing their costs is most of writing fast Python: the same search is a full scan in a list and a single probe in a set, and that difference, multiplied by a loop, is the whole performance story more often than any clever algorithm.
 
 ## Think of it like this
 <!-- bite: bf34aadc-487e-4d8a-854e-7d125914efb0 -->
@@ -33,7 +33,7 @@ Think of containers in a kitchen. A shelf row keeps every jar in order: grabbing
 ## Where we stopped
 <!-- bite: d2091ecc-e756-439b-a446-2ce6651133e4 -->
 
-`python-course/` holds the lesson 01 scripts and lesson 02's four experiments. Nothing yet looks anything up for a living. This lesson adds `collections.py` experiments: string-building costs, counted scans, grouping, and order-keeping dedupe.
+`python-course/` holds the [[languages/06-python/01-installing-and-setting-up-python|lesson 01]] scripts and [[languages/06-python/02-the-data-model|lesson 02]]'s four experiments. Nothing yet looks anything up for a living. This lesson adds `collections.py` experiments: string-building costs, counted scans, grouping, and order-keeping dedupe.
 
 ## Terms used in this lesson
 <!-- bite: e65514d4-ce56-4751-9ad2-8031e42a4f94 -->
@@ -377,7 +377,7 @@ Both routes keep $3$ unique items; only `dict.fromkeys` keeps them in first-seen
 <!-- bite: fd6a760a-fa3a-489c-9f03-492837a7af91 -->
 
 1. **`"".join(pieces)`**: Builds a string in one allocation, copying each piece once. The fix for the $O(n^2)$ `+=` loop of worked example 1.
-2. **Slicing**: `lst[2:5]`, `lst[::2]`, `lst[::-1]`, `lst[:]` — every slice is a copy, and `[:]` is the shallow-copy idiom from lesson 02.
+2. **Slicing**: `lst[2:5]`, `lst[::2]`, `lst[::-1]`, `lst[:]` — every slice is a copy, and `[:]` is the shallow-copy idiom from [[languages/06-python/02-the-data-model|lesson 02]].
 3. **`dict.fromkeys(items)`**: Duplicate keys collapse while first-seen order stands, so `list(...)` of it is order-keeping dedupe.
 4. **`Counter.most_common(k)`**: The $k$ most frequent items, counted without a hand-written `get(k, 0) + 1` loop.
 5. **`defaultdict(list)`**: Missing keys are created by calling the factory, so grouping needs no `setdefault` and no `KeyError` guard.

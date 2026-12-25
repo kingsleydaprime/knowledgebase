@@ -59,7 +59,7 @@ You start the fresh folder now, beside wherever `menu-card` lives, with the pinn
 ## Step 1: `logwatch-ts/` — the folder, package and tsconfig
 <!-- bite: c746462f-9775-45c7-ab29-453c7573038a -->
 
-Create `logwatch-ts/` and write `package.json` first. The pinned devDependencies are lesson 01's install; at run time the programme needs only Node's standard library.
+Create `logwatch-ts/` and write `package.json` first. The pinned devDependencies are [[languages/14-typescript/01-installing-and-setting-up-typescript|lesson 01]]'s install; at run time the programme needs only Node's standard library.
 
 ```json
 {
@@ -82,7 +82,7 @@ Create `logwatch-ts/` and write `package.json` first. The pinned devDependencies
 ## Step 1: `logwatch-ts/tsconfig.json` — strict, plus both flags
 <!-- bite: 74a18fe9-cb3a-4199-a0cf-dff50531d43e -->
 
-Write `tsconfig.json`: lesson 15's discipline in a new folder — `strict` plus both flagged options, and `NodeNext` settings matching the `.js` import extensions.
+Write `tsconfig.json`: [[languages/14-typescript/15-tooling-emit-and-testing|lesson 15]]'s discipline in a new folder — `strict` plus both flagged options, and `NodeNext` settings matching the `.js` import extensions.
 
 ```json
 {
@@ -279,7 +279,7 @@ export function parseText(text: string): ParsedLine[] {
 ## Step 5: `src/aggregate.ts` — part 1: the counters
 <!-- bite: abbb284a-e2bf-4141-ada3-0388c1a3bf9d -->
 
-Create `src/aggregate.ts`. `summarise` folds a `readonly ParsedLine[]` in one pass with typed `Map` counters. The seen-IP list is deliberately slow this lesson; lesson 20 swaps it.
+Create `src/aggregate.ts`. `summarise` folds a `readonly ParsedLine[]` in one pass with typed `Map` counters. The seen-IP list is deliberately slow this lesson; [[languages/14-typescript/20-capstone-3-tests-timing-and-shipping|lesson 20]] swaps it.
 
 ```ts
 import type { ParsedLine } from "./parser.js";
@@ -551,7 +551,7 @@ Eight lines in, $7 + 1$ accounted for; three distinct IPs. If a number disagrees
 <!-- bite: 376b6fd5-30f4-425e-8979-dcfc2000afe5 -->
 
 1. **Discriminated union for parse results**: `ParsedLine = LogEntry | MalformedLine`, tagged by `kind`, turns "entry or not" from a convention into a checker-enforced branch — the aggregator literally cannot read `entry.ip` on a malformed record.
-2. **Guarded capture groups**: with `noUncheckedIndexedAccess`, match-array reads are `string | undefined`, so each group is `undefined`-tested before `Number(...)` — narrowing at the parse boundary, lesson 07's rule.
+2. **Guarded capture groups**: with `noUncheckedIndexedAccess`, match-array reads are `string | undefined`, so each group is `undefined`-tested before `Number(...)` — narrowing at the parse boundary, [[languages/14-typescript/07-narrowing-and-control-flow|lesson 07]]'s rule.
 3. **`Object.freeze` into an annotated variable**: the freeze seals the object at run time while the `LogEntry` annotation states the shape the guards just earned — annotation as a checked claim, not an assertion.
 4. **`readonly` parameters and `Map<string, number>` counters**: `summarise` promises not to mutate its input and names its counter types, so `(map.get(k) ?? 0) + 1` is typed work, not hope.
 5. **`instanceof Error` narrowing in `catch`**: the catch variable is `unknown`; only the narrowed branch may read `.message`.
@@ -793,6 +793,6 @@ The spec is written, the sample is predicted and matched, and the left half of t
 ## About this lesson
 <!-- bite: a985be83-9442-4874-9b1d-3902add501e4 -->
 
-- **Run-verified:** the complete stage programme assembled from this lesson's steps (the scratch originals of `parser.ts`, the list-scan `aggregate.ts`, the interim `logwatch.ts`, `package.json`, `tsconfig.json` and the printed `data/sample.log`) was compiled and run on this machine during the capstone build: `tsc` (TypeScript 5.9.3, found in a neighbouring project's local `node_modules` and run as `node <that path>/typescript/bin/tsc`, because `npx tsc` offline is the placeholder package — lesson 01's install is what a learner with network runs instead) with the project's strict-plus-flagged `tsconfig.json` compiled it clean, and Node `v26.13.1` printed the Step 7 totals ($7$ valid, $1$ malformed, $8063$ bytes, $3$ unique IPs, classes $4/1/1/1$, `/index.html` at $3$). The extraction re-check of the assembled programme as printed in these lessons is reported in the final capstone lesson.
+- **Run-verified:** the complete stage programme assembled from this lesson's steps (the scratch originals of `parser.ts`, the list-scan `aggregate.ts`, the interim `logwatch.ts`, `package.json`, `tsconfig.json` and the printed `data/sample.log`) was compiled and run on this machine during the capstone build: `tsc` (TypeScript 5.9.3, found in a neighbouring project's local `node_modules` and run as `node <that path>/typescript/bin/tsc`, because `npx tsc` offline is the placeholder package — [[languages/14-typescript/01-installing-and-setting-up-typescript|lesson 01]]'s install is what a learner with network runs instead) with the project's strict-plus-flagged `tsconfig.json` compiled it clean, and Node `v26.13.1` printed the Step 7 totals ($7$ valid, $1$ malformed, $8063$ bytes, $3$ unique IPs, classes $4/1/1/1$, `/index.html` at $3$). The extraction re-check of the assembled programme as printed in these lessons is reported in the final capstone lesson.
 - **Level:** Intermediate. **Covers:** Capstone part 1 of 3 — spec, CLF parser returning a discriminated union, one-pass aggregation, interim printed summary.
 - **Reported, not run:** combined-log variants, and any real server's log — the sample is the lesson's own fixture, and your practice log is yours.

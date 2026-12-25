@@ -155,8 +155,8 @@ market-maze-raylib/
 <!-- bite: 72bdfb99-406b-463d-b512-56472a654150 -->
 
 1. **Drawing outside `BeginMode3D`.** A `DrawModel` before it draws on the flat screen, huge and wrong. Everything 3D goes between the two calls.
-2. **Turning in `frame`, not in the step.** Then the box spins faster on a faster screen — the lesson 03 bug, in 3D dress.
-3. **An `up` parallel to the view.** Looking straight down with `up = (0, 1, 0)` leaves "up" undefined. Lesson 24's camera never looks straight down for exactly this reason.
+2. **Turning in `frame`, not in the step.** Then the box spins faster on a faster screen — the [[game-development/libraries/raylib/03-the-game-loop-1|lesson 03]] bug, in 3D dress.
+3. **An `up` parallel to the view.** Looking straight down with `up = (0, 1, 0)` leaves "up" undefined. [[game-development/libraries/raylib/24-a-third-person-camera|Lesson 24]]'s camera never looks straight down for exactly this reason.
 4. **Degrees where radians belong (and the reverse).** `DrawModelEx` turns in degrees; raymath's `Vector3RotateByAxisAngle` takes radians. A 90 that should be degrees becomes five full turns.
 
 ## Check your understanding
@@ -204,6 +204,6 @@ You're done when the box turns at the same speed on any screen, and you can say 
 <!-- bite: 03ceea1f-7603-4e54-badd-77030b33c908 -->
 
 - **Not run yet:** written from the raylib 5.5 headers and compiled here, but not run by you — `make && ./market-maze` in `market-maze-raylib/` is yours to do. Listed in `labs/README.md`, "Labs not run yet".
-- **Level:** intermediate. Lesson 20 of 31, the first on Market Maze, in [[game-development/libraries/raylib/index|raylib]].
+- **Level:** intermediate. The first on Market Maze, in [[game-development/libraries/raylib/index|raylib]].
 - **Checked:** the quiz numbers are the ones `scripts/diagrams/gamedev3d.py` asserts for the shared perspective picture.
 - **Written:** 2026-12-12.

@@ -164,7 +164,7 @@ About 450 ms, a little over a third, with the answers shared between three proce
 
 ![Three processes listening on one port: the kernel gives each new connection to one of them, and each answers about 20 of the 60 requests](../../images/bs-shared-port.svg)
 
-The split is rarely exactly 20, 20, 20. The kernel picks a listener by a hash of each connection's addresses and ports, which is close to random. Lesson 03 replaces it with a load balancer that chooses on purpose.
+The split is rarely exactly 20, 20, 20. The kernel picks a listener by a hash of each connection's addresses and ports, which is close to random. [[backend/11-system-design/03-load-balancing-1/index|Lesson 03]] replaces it with a load balancer that chooses on purpose.
 
 **Done when** three processes finished in under 60% of one's time.
 
@@ -194,7 +194,7 @@ On your own, without the lab: Mama Put's lunch peak is 300 price lookups a secon
 
 <details><summary>What you should see</summary>
 
-One process answers 1,000 ÷ 20 = 50 a second, so 300 a second needs 6 processes at 100% busy. Running a process at 100% means every new request queues, so plan for about 60–70%: 9 or 10 processes. That's 2 machines of 8 cores, not 1, so that losing one machine (a crash, a deploy) leaves the other able to carry the peak alone, or close to it. Lesson 04 is about what happens to requests during that loss.
+One process answers 1,000 ÷ 20 = 50 a second, so 300 a second needs 6 processes at 100% busy. Running a process at 100% means every new request queues, so plan for about 60–70%: 9 or 10 processes. That's 2 machines of 8 cores, not 1, so that losing one machine (a crash, a deploy) leaves the other able to carry the peak alone, or close to it. [[backend/11-system-design/04-load-balancing-2/index|Lesson 04]] is about what happens to requests during that loss.
 
 </details>
 

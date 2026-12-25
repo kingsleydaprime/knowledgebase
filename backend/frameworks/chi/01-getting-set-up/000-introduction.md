@@ -19,7 +19,7 @@ By the end of this lesson you can:
 1. Say what Chi is for, in your own words.
 2. Name the route through sections 01 to 08, and say what each section covers.
 3. Say what you will build: the Mama Put API, a food-ordering backend, from a first server to a production system.
-4. Say what to have ready before lesson 001, which sets up the Go toolchain, an editor and curl, the Mama Put project, and Docker with the PostgreSQL image, each with a check that it works.
+4. Say what to have ready before [[backend/frameworks/chi/01-getting-set-up/001-installing-and-setting-up-chi|lesson 001]], which sets up the Go toolchain, an editor and curl, the Mama Put project, and Docker with the PostgreSQL image, each with a check that it works.
 
 ## What Chi is
 <!-- bite: 02657582-8f13-4134-9df2-6636d3c42de8 -->
@@ -40,11 +40,11 @@ The analogy stops at the walls. Chi does not rebuild your server, store your dat
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Chi is only a router.** Handlers are plain Go standard-library handlers, so anything written for the standard library works with Chi (lesson 002).
-2. **Route groups share middleware.** All the routes under one prefix, such as the kitchen's, can share the same checks (lessons 003 and 004).
-3. **Check what comes in before you trust it.** Every request body is checked at the door, so the rest of the code only ever sees a well-formed order (lessons 007 and 008).
-4. **Errors get one shape.** However something fails, the caller gets the same kind of error reply with the right status code (lessons 009 and 010).
-5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 015 and 016).
+1. **Chi is only a router.** Handlers are plain Go standard-library handlers, so anything written for the standard library works with Chi ([[backend/frameworks/chi/02-the-core-backend/002-chi|lesson 002]]).
+2. **Route groups share middleware.** All the routes under one prefix, such as the kitchen's, can share the same checks ([[backend/frameworks/chi/02-the-core-backend/003-routing|lesson 003]] and [[backend/frameworks/chi/02-the-core-backend/004-middleware|lesson 004]]).
+3. **Check what comes in before you trust it.** Every request body is checked at the door, so the rest of the code only ever sees a well-formed order ([[backend/frameworks/chi/02-the-core-backend/007-validation-1|lesson 007]] and [[backend/frameworks/chi/02-the-core-backend/008-validation-2|lesson 008]]).
+4. **Errors get one shape.** However something fails, the caller gets the same kind of error reply with the right status code ([[backend/frameworks/chi/02-the-core-backend/009-errors-1|lesson 009]] and [[backend/frameworks/chi/02-the-core-backend/010-errors-2|lesson 010]]).
+5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment ([[backend/frameworks/chi/02-the-core-backend/015-transactions-and-isolation-1|lesson 015]] and [[backend/frameworks/chi/02-the-core-backend/016-transactions-and-isolation-2|lesson 016]]).
 
 ## What you'll learn in this subject
 <!-- bite: d05a2c15-9109-4eac-9ba1-75db843e93c6 -->

@@ -9,7 +9,7 @@ id: 7775d516-1073-4c76-856b-0bb69ccb25a9
 ## Before you start
 <!-- bite: 27f91a19-1b54-4e35-9df7-497fecb48991 -->
 
-You have lesson 03's project: `Player` walks right at 220 px/s by nudging `position`, with an editor warning about its missing shape.
+You have [[game-development/engines/godot/03-nodes-scenes-and-the-game-loop|lesson 03]]'s project: `Player` walks right at 220 px/s by nudging `position`, with an editor warning about its missing shape.
 
 After this lesson you will be able to:
 
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What the engine does for us now
 <!-- bite: b80c2a36-ef64-49ca-b35e-eeaf068f7c98 -->
 
-Lesson 03 moved Ada with `position += ...`. That teleports her shape a few pixels every tick, and nothing checks what she lands on. It was fine with no walls and no level.
+[[game-development/engines/godot/03-nodes-scenes-and-the-game-loop|Lesson 03]] moved Ada with `position += ...`. That teleports her shape a few pixels every tick, and nothing checks what she lands on. It was fine with no walls and no level.
 
 Now she gains the two things every Godot character has: a **shape** (the rectangle the physics server collides with — the same 20 × 28 box idea as [[game-development/08-collision-detection|core lesson 08]]) and **`move_and_slide()`**, which moves the body by its `velocity × delta`, stops it at whatever it hits, and remembers what it hit (`is_on_floor()` next lesson). The sliding along walls part is the engine doing [[game-development/09-collision-response|core lesson 09]] for us.
 
@@ -177,5 +177,5 @@ You're done when Ada accelerates, stops quickly on release, and you can time ful
 <!-- bite: a67a82c2-b8a4-459a-9fec-8580f94ced2f -->
 
 - **Not run yet:** written from memory of Godot 4 and not run, so menu names may differ a little between versions.
-- **Level:** beginner. Lesson 04 of [[game-development/engines/godot/index|Godot]].
+- **Level:** beginner. Part of [[game-development/engines/godot/index|Godot]].
 - **Written:** 2026-12-12.

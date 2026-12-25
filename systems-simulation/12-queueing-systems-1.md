@@ -20,11 +20,11 @@ After this lesson you will be able to:
 ## What a queueing system is
 <!-- bite: 277f66f6-dfb3-4b10-8acc-222532c4d175 -->
 
-Lesson 11 ran a tiny bank by hand, and a line formed in it. But why do queues form at all? Start with who the customers are. The customer might be a person at a bank, a car at a fuel station, a packet in a router or a part at a machine.
+[[systems-simulation/11-discrete-event-simulation|Lesson 11]] ran a tiny bank by hand, and a line formed in it. But why do queues form at all? Start with who the customers are. The customer might be a person at a bank, a car at a fuel station, a packet in a router or a part at a machine.
 
 A waiting line forms for two reasons: arrivals are unpredictable, and service often takes longer than the gap between arrivals. If everyone arrived exactly when the server became free, nobody would ever wait.
 
-This lesson describes the shape of a queueing system: its events, its layout and its characteristics. Lesson 13 then covers how customers behave while waiting, and the shorthand for writing a queue down.
+This lesson describes the shape of a queueing system: its events, its layout and its characteristics. [[systems-simulation/13-queueing-systems-2|Lesson 13]] then covers how customers behave while waiting, and the shorthand for writing a queue down.
 
 ## Think of it like this
 <!-- bite: c937a74e-670a-4bfe-b48d-f2472da0a580 -->
@@ -42,7 +42,7 @@ Every queueing system has three major events:
 2. **Servicing** of the customer, which starts when a server is free.
 3. **Departure** of the customer when service ends.
 
-These are exactly the events on the event list in lesson 11.
+These are exactly the events on the event list in [[systems-simulation/11-discrete-event-simulation|lesson 11]].
 
 ## Configurations
 <!-- bite: 1d15e966-88e1-4e21-b891-7c5ed8f70806 -->
@@ -57,7 +57,7 @@ Queues come in three common layouts.
 
 ![Three queue configurations side by side: one line of customers feeding one server; one line feeding three servers; and three separate lines each feeding its own server.](images/ss-queue-configurations.svg)
 
-The middle layout is usually fairer and faster, because no server sits idle while someone waits in another line. Lesson 13's jockeying only happens in the third layout.
+The middle layout is usually fairer and faster, because no server sits idle while someone waits in another line. [[systems-simulation/13-queueing-systems-2|Lesson 13]]'s jockeying only happens in the third layout.
 
 ## Terms used in queueing systems: the seven characteristics
 <!-- bite: 942a8d76-b990-4ed7-8a9a-f3dd2324d9f7 -->
@@ -74,8 +74,8 @@ The other four describe the timing, and how the line itself behaves.
 
 4. **Service time:** This is the time a server needs for one customer. It is also random.
 5. **Inter-arrival time:** This is the time between two consecutive arrivals.
-6. **Queue behaviour:** This is what customers do while waiting (lesson 13).
-7. **Queue discipline:** This is the order in which waiting customers are picked when a server becomes free (lesson 13).
+6. **Queue behaviour:** This is what customers do while waiting ([[systems-simulation/13-queueing-systems-2|lesson 13]]).
+7. **Queue discipline:** This is the order in which waiting customers are picked when a server becomes free ([[systems-simulation/13-queueing-systems-2|lesson 13]]).
 
 ## Worked example 1: from an arrival rate to a mean gap
 <!-- bite: d3c9683b-2246-4d69-8d95-f5e606ea71c3 -->
@@ -108,7 +108,7 @@ Meaning: on average a customer arrives every $5$ minutes. "On average" is doing 
 
 **Put in the values:** $1 / 4 = 0.25$ customers per minute, and $0.25 \times 60 = \mathbf{15\ \text{customers per hour}}$.
 
-Meaning: working flat out, this server finishes $15$ customers in an hour. Compare that with an arrival rate of $12$ per hour from worked example 1: the server can just keep up on average, which is why waits stay small. Lesson 16 puts a name and a formula on that comparison.
+Meaning: working flat out, this server finishes $15$ customers in an hour. Compare that with an arrival rate of $12$ per hour from worked example 1: the server can just keep up on average, which is why waits stay small. [[systems-simulation/16-littles-law-and-the-mm1-queue|Lesson 16]] puts a name and a formula on that comparison.
 
 ## Seeing worked example 2
 <!-- bite: 77d45dca-ce71-4b4f-b6ec-0361f0d28b3f -->
@@ -277,7 +277,7 @@ You can describe a queueing system's events, configuration and characteristics. 
 
 **Level:** Beginner. **Covers:** what a queueing system is, the three major events, the three configurations and the seven characteristics.
 
-**Where it sits:** lesson 12 of 49, part 1 of 2 on queueing systems.
+**Where it sits:** part 1 of 2 on queueing systems.
 
 **Source:** the author's own SSG 418 and SSG 517 study notes, section 2. The diagram comes from `scripts/diagrams/systems_simulation.py`.
 

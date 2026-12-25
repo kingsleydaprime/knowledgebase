@@ -111,7 +111,7 @@ while (1) {
 }
 ```
 
-Waiting on the flag still blocks; lesson 17, on interrupts, lets the timer interrupt the program instead.
+Waiting on the flag still blocks; [[embedded/17-interrupts-1|lesson 17]], on interrupts, lets the timer interrupt the program instead.
 
 ## Timer1 and Timer2
 <!-- bite: ae17f1c3-f134-4011-b206-ec7e888cc18a -->

@@ -32,7 +32,7 @@ How does Ada look like she's running? Ada's sheet has a row per animation — id
 ## Where we stopped
 <!-- bite: d214b987-ad2d-4a18-94ff-7a86b2af6151 -->
 
-Ada is a blue rectangle that faces nowhere. `player.facing` (lesson 10) already remembers which way she last ran; nothing draws it yet.
+Ada is a blue rectangle that faces nowhere. `player.facing` ([[game-development/libraries/pygame/10-jumping-that-feels-good|lesson 10]]) already remembers which way she last ran; nothing draws it yet.
 
 ## Step 1: the sheet
 <!-- bite: 9e0b87ec-d0f0-4e46-bffc-2955787c4477 -->
@@ -247,5 +247,5 @@ You're done when Ada animates and faces both ways, the tests pass, and you can s
 ## About this lesson
 <!-- bite: 711ddaad-8327-4e98-8503-1438bba955ee -->
 
-- **Level:** beginner. Lesson 12 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/12-sprites-and-animation/index|Canvas and Three.js 11]] with the same sheet and numbers.
+- **Level:** beginner. Part of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/12-sprites-and-animation/index|Canvas and Three.js 11]] with the same sheet and numbers.
 - **Written:** 2026-12-12.

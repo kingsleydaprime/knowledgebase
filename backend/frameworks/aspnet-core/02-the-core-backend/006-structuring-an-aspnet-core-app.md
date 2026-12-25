@@ -21,9 +21,9 @@ After this lesson you will be able to:
 ## What structuring an app is
 <!-- bite: 513e2b2c-c06b-46eb-b8bc-16b76de8d701 -->
 
-Middleware wrapped the endpoints, and the style lesson named the declarations, but everything still lives in one file. Dishes, rules, HTTP and records share a single `Program.cs` with no rooms. So how does the app get a structure a maintainer can navigate? The menu's data lives in a store, the menu's rules live in a service, and the menu's HTTP lives in an endpoints file that maps a group of routes onto that service. `Program.cs` stops being a room where everything lives and becomes what lesson 002's phases always said it was: the composition root, the short program that builds the pieces, composes the chain in order, and starts the server.
+Middleware wrapped the endpoints, and the style lesson named the declarations, but everything still lives in one file. Dishes, rules, HTTP and records share a single `Program.cs` with no rooms. So how does the app get a structure a maintainer can navigate? The menu's data lives in a store, the menu's rules live in a service, and the menu's HTTP lives in an endpoints file that maps a group of routes onto that service. `Program.cs` stops being a room where everything lives and becomes what [[backend/frameworks/aspnet-core/02-the-core-backend/002-aspnet-core-and-the-pipeline|lesson 002]]'s phases always said it was: the composition root, the short program that builds the pieces, composes the chain in order, and starts the server.
 
-The framework will not impose any of this for you — that is the subject's one idea, from lesson 004. What it gives you is the raw material: one folder per feature, ordinary classes for the layers, and a composition root whose order is the app's behaviour made readable. Spring Boot prescribes more of this shape; Express prescribes none. This subject imposes it itself, in this lesson, on purpose.
+The framework will not impose any of this for you — that is the subject's one idea, from [[backend/frameworks/aspnet-core/02-the-core-backend/004-minimal-apis-and-mvc|lesson 004]]. What it gives you is the raw material: one folder per feature, ordinary classes for the layers, and a composition root whose order is the app's behaviour made readable. Spring Boot prescribes more of this shape; Express prescribes none. This subject imposes it itself, in this lesson, on purpose.
 
 ## Think of it like this
 <!-- bite: 898eabcb-0c3b-461a-b4b1-1510f0105cd0 -->
@@ -125,7 +125,7 @@ public class MenuStore
 }
 ```
 
-Two decisions, stated aloud. The lock exists because this app serves requests on a thread pool, and a shared list mutated from many threads at once is a race wearing no uniform; lesson 002's async thread-pool note is the same fact in reverse. And `List()` hands back a copy, not the list itself: the store's shelves are not the callers' to rearrange. The copy's cost at three dishes is nothing; the habit is the point.
+Two decisions, stated aloud. The lock exists because this app serves requests on a thread pool, and a shared list mutated from many threads at once is a race wearing no uniform; [[backend/frameworks/aspnet-core/02-the-core-backend/002-aspnet-core-and-the-pipeline|lesson 002]]'s async thread-pool note is the same fact in reverse. And `List()` hands back a copy, not the list itself: the store's shelves are not the callers' to rearrange. The copy's cost at three dishes is nothing; the habit is the point.
 
 **Done when** the store compiles-conceptually on its own terms — seeds $3$, next id $4$ — and no rule about specials, filters or merging appears in it.
 
@@ -242,7 +242,7 @@ Six operations, same templates, same statuses as routing — compare the table i
 ## Step 5: the thinned composition root
 <!-- bite: c2961e85-8215-4d75-a720-b3a61e86b442 -->
 
-`Program.cs` now reads as lesson 002's phases with the pieces named — construction before the boundary's spirit, composition after `Build()`, the chain's order still written out where anyone can read it:
+`Program.cs` now reads as [[backend/frameworks/aspnet-core/02-the-core-backend/002-aspnet-core-and-the-pipeline|lesson 002]]'s phases with the pieces named — construction before the boundary's spirit, composition after `Build()`, the chain's order still written out where anyone can read it:
 
 ```csharp
 var builder = WebApplication.CreateBuilder(args);
@@ -473,7 +473,7 @@ mama-put-api/
     └── ErrorBodies.cs        ← DishNotFound(): the one temporary error body, shared
 ```
 
-Eight files on the main track, operations still pinned at $8$ — the coincidence worked example 3 warned you not to marry. Template extras from lesson 001 remain as your notes recorded them.
+Eight files on the main track, operations still pinned at $8$ — the coincidence worked example 3 warned you not to marry. Template extras from [[backend/frameworks/aspnet-core/01-getting-set-up/001-installing-and-setting-up-aspnet-core|lesson 001]] remain as your notes recorded them.
 
 ## Tradeoffs, limits and extensions
 <!-- bite: 855bd57b-1177-4e74-a76a-6954c9e7b0e5 -->
@@ -500,5 +500,5 @@ But step 5 left a hand-built wiring diagram in the root: `new MenuStore()`, `new
 <!-- bite: a9a104cb-0538-43d7-a5ef-b4993881d03f -->
 
 - **Not run yet:** the lab hasn't been run — no .NET SDK exists on the authoring machine, so the namespace root, every file's compile, the lock and copy semantics under real concurrent requests, the `[FromQuery]` lambda parameter and the `MapGroup` packing are what they should do, modelled in `scripts/diagrams/aspnet_batch1.py` (seed specials $[2]$; available total $2700$; files $3+4+1=8$ main track, $12$ with the orders feature; operations $8$, $11$ with orders; after-`Build()` composition lines $6$) — asserted there before drawing, not observed framework behaviour. LIVE entry 167 queues the template's root namespace and the first compile of the full tree first among this lesson's risks.
-- **Level:** Intermediate. Lesson 006 of [[backend/frameworks/aspnet-core/index|ASP.NET Core]]: feature folders, routes, services and stores, and the app versus the server.
-- **Sources:** this stub's topic list (feature folders, routes, services and repositories, the app versus the server), the index (structure yours; the composition-root carrying points), the Express and Spring Boot structuring lessons read for this batch (feature rooms, service rules, store-ahead-of-the-database, app-versus-server), adapted to this subject's hand-built-first wiring, which lesson 007 replaces in the open.
+- **Level:** Intermediate. Part of [[backend/frameworks/aspnet-core/index|ASP.NET Core]]: feature folders, routes, services and stores, and the app versus the server.
+- **Sources:** this stub's topic list (feature folders, routes, services and repositories, the app versus the server), the index (structure yours; the composition-root carrying points), the Express and Spring Boot structuring lessons read for this batch (feature rooms, service rules, store-ahead-of-the-database, app-versus-server), adapted to this subject's hand-built-first wiring, which [[backend/frameworks/aspnet-core/02-the-core-backend/007-wiring-dependencies|lesson 007]] replaces in the open.

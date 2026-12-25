@@ -9,20 +9,20 @@ id: 2c4b93d7-25cd-4d58-9b85-d686eabb7316
 ## Before you start
 <!-- bite: aa4b6495-865c-4e5f-86a2-006ac79935f6 -->
 
-Before lesson 01, you will need:
+Before [[databases/engines/cassandra/01-installing-cassandra-and-connecting|lesson 01]], you will need:
 
 - a terminal you can type commands into;
 - Docker, so Cassandra can run in a container instead of being installed as a system service;
 - the theory counterpart first: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] explains why a database beats files, and [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]] owns the wide-column idea as a model. This subject teaches what Cassandra does with that idea in CQL, and links back instead of repeating the theory.
 
-You do not need a programming language for lesson 01.
+You do not need a programming language for [[databases/engines/cassandra/01-installing-cassandra-and-connecting|lesson 01]].
 
 By the end of this lesson you can:
 
 1. say what Cassandra is for, in your own words;
-2. name the route through lessons 01 to 10;
+2. name the route through [[databases/engines/cassandra/01-installing-cassandra-and-connecting|lesson 01]] to [[databases/engines/cassandra/10-from-a-backend|lesson 10]];
 3. say what you will have built by the end of the subject;
-4. know what to have ready before lesson 01.
+4. know what to have ready before [[databases/engines/cassandra/01-installing-cassandra-and-connecting|lesson 01]].
 
 ## What Cassandra is
 <!-- bite: 67cdec94-f4db-4a5d-9ec4-21ccae0cb4ee -->
@@ -45,11 +45,11 @@ Picture a chain of busy Mama Put branches, each with its own order counter and i
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Every node is equal.** There is no leader: any machine accepts a write, and the data is spread around all of them (lesson 07).
-2. **The partition key decides where a row lives.** All rows with the same partition key are stored together on the same machines (lesson 02).
-3. **Tables are designed from the questions backwards.** You make one table per question, copying data between tables is normal, and a question that ignores the partition key is refused (lessons 02 and 03).
-4. **You choose how many copies must agree.** Each read or write says whether one copy, most copies or all copies must answer (lesson 05).
-5. **Writes are appended now and tidied later.** A write goes to a log and to memory at once, and later gets flushed to files that are merged in the background (lesson 06).
+1. **Every node is equal.** There is no leader: any machine accepts a write, and the data is spread around all of them ([[databases/engines/cassandra/07-replication-and-scaling|lesson 07]]).
+2. **The partition key decides where a row lives.** All rows with the same partition key are stored together on the same machines ([[databases/engines/cassandra/02-modelling-the-data|lesson 02]]).
+3. **Tables are designed from the questions backwards.** You make one table per question, copying data between tables is normal, and a question that ignores the partition key is refused ([[databases/engines/cassandra/02-modelling-the-data|lesson 02]] and [[databases/engines/cassandra/03-querying|lesson 03]]).
+4. **You choose how many copies must agree.** Each read or write says whether one copy, most copies or all copies must answer ([[databases/engines/cassandra/05-transactions-and-concurrency|lesson 05]]).
+5. **Writes are appended now and tidied later.** A write goes to a log and to memory at once, and later gets flushed to files that are merged in the background ([[databases/engines/cassandra/06-how-it-stores-data|lesson 06]]).
 
 ## What you'll learn in this subject
 <!-- bite: 3abeddb5-82b5-4683-92aa-2c27c4d95bc3 -->
@@ -105,7 +105,7 @@ Try each one before you open the answer.
 
 Cassandra is the wide-column engine this subject uses to build Mama Put's data layer for a heavy write load, from a first connection through modelling, querying, indexes, consistency choices, storage, copies, recovery and operating it, to use from a backend.
 
-Done when: you can summarise in your own words what Cassandra is for, name the route from lesson 01 to lesson 10, and say what you will have built.
+Done when: you can summarise in your own words what Cassandra is for, name the route from [[databases/engines/cassandra/01-installing-cassandra-and-connecting|lesson 01]] to [[databases/engines/cassandra/10-from-a-backend|lesson 10]], and say what you will have built.
 
 **Next:** [[databases/engines/cassandra/01-installing-cassandra-and-connecting|01 — Installing Cassandra and Connecting]], where you run one laptop node for the first time.
 

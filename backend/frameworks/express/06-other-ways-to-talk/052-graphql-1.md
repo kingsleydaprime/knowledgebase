@@ -414,5 +414,5 @@ But one innocent query, 20 orders with their dishes, runs 21 SQL queries. And a 
 ## About this lesson
 <!-- bite: bace5ea3-bf43-44aa-9c4a-3ba73a7f94bc -->
 
-**Level:** Advanced. Lesson 52, part 1 of 2 on GraphQL, in [[backend/frameworks/express/index|Express]]. Covers schemas, queries, mutations, inputs, enums and nullability, GraphQL Yoga in Express, a context per request, resolvers over the same services, and field-level permissions. Split from the single "GraphQL" lesson on 2026-12-09.
+**Level:** Advanced. Part 1 of 2 on GraphQL, in [[backend/frameworks/express/index|Express]]. Covers schemas, queries, mutations, inputs, enums and nullability, GraphQL Yoga in Express, a context per request, resolvers over the same services, and field-level permissions. Split from the single "GraphQL" lesson on 2026-12-09.
 

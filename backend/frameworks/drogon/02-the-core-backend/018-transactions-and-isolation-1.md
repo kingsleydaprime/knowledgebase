@@ -473,5 +473,5 @@ Every fix here had one row to hold on to: the dish, or the order. But Mama has a
 <!-- bite: 2f422f91-20ab-4159-907d-6b2145406ff2 -->
 
 - **Not run yet:** written on 2026-12-22 from the Drogon 1.9.14 source (`TransactionImpl.cc`, where `TransactionType` only changes SQLite's `begin`; `PgConnection.h`, which throws `CheckViolation` for error 23514; `HttpFilter.h`). Still to check: the code compiles, the second edit waits and reads the new quantity, `SET TRANSACTION` is accepted as the first statement, and a filter named in `ADD_METHOD_TO` runs. The numbers are asserted in `scripts/diagrams/drogon_batch4.py`.
-- **Depends on lessons 005–011:** the request ID and the old menu guard are registered there with `addFilter`, which Drogon 1.9.14 doesn't have. `KitchenOnly` uses the form that exists, so it doesn't need that call.
-- **Level:** Intermediate. Lesson 018 of [[backend/frameworks/drogon/index|Drogon]]. Covers restocks sent as changes, `SELECT ... FOR UPDATE` before deciding, and a summary from one snapshot.
+- **Depends on [[backend/frameworks/drogon/02-the-core-backend/005-middleware|lesson 005]]–[[backend/frameworks/drogon/02-the-core-backend/011-errors-2|lesson 011]]:** the request ID and the old menu guard are registered there with `addFilter`, which Drogon 1.9.14 doesn't have. `KitchenOnly` uses the form that exists, so it doesn't need that call.
+- **Level:** Intermediate. Part of [[backend/frameworks/drogon/index|Drogon]]. Covers restocks sent as changes, `SELECT ... FOR UPDATE` before deciding, and a summary from one snapshot.

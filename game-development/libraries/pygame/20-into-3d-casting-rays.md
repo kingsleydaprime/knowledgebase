@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What a raycaster is
 <!-- bite: 85273b45-9342-4f0a-b60a-4bb9fa5f4117 -->
 
-How do you draw 3D with a library that has no 3D? Pygame has no 3D at all, so *Market Maze* here is a first-person view built from a top-down grid — the trick behind the first 3D shooters, and the reason a 1992 game could look like this on a home computer. Now we cast the rays; lesson 22 turns them into walls.
+How do you draw 3D with a library that has no 3D? Pygame has no 3D at all, so *Market Maze* here is a first-person view built from a top-down grid — the trick behind the first 3D shooters, and the reason a 1992 game could look like this on a home computer. Now we cast the rays; [[game-development/libraries/pygame/22-walls-in-perspective|lesson 22]] turns them into walls.
 
 ## Terms used in this lesson
 <!-- bite: d63d56b7-1936-4edc-b0df-4a2c40aa3022 -->
@@ -37,7 +37,7 @@ Rooftop Runner is shipped. Market Maze is a new game in a new folder beside it, 
 ## Step 1: the project and the module
 <!-- bite: 15427a0a-1120-4be9-b1a2-1486c8f798d4 -->
 
-Make a folder `market-maze-pygame/` beside `rooftop-runner-pygame/`, with its own `.venv` as in lesson 01 (same `pip install pygame-ce`). In it, make `rays.py`:
+Make a folder `market-maze-pygame/` beside `rooftop-runner-pygame/`, with its own `.venv` as in [[game-development/libraries/pygame/01-installing-python-and-pygame|lesson 01]] (same `pip install pygame-ce`). In it, make `rays.py`:
 
 ```python
 # Casting one ray through the grid: Digital Differential Analysis (DDA) steps
@@ -144,7 +144,7 @@ while running:
 pygame.quit()
 ```
 
-Every line ends exactly on a stall face, including the two edge rays at $\pm 0.66$ — those two are the edges of Ada's view, the outermost columns of the screen in lesson 22. The hit point is `origin + ray_dir * dist` in cell units, then scaled by `CELL` pixels.
+Every line ends exactly on a stall face, including the two edge rays at $\pm 0.66$ — those two are the edges of Ada's view, the outermost columns of the screen in [[game-development/libraries/pygame/22-walls-in-perspective|lesson 22]]. The hit point is `origin + ray_dir * dist` in cell units, then scaled by `CELL` pixels.
 
 **Done when** the five red lines fan out from Ada and each stops on a stall wall — none of them crosses a brown cell.
 
@@ -237,5 +237,5 @@ You're done when the debug view's rays all stop on stall faces and the three tes
 ## About this lesson
 <!-- bite: 47f0c77f-3393-4a43-b28f-2697c08f5052 -->
 
-- **Level:** beginner. Lesson 20 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/20-into-3d|Canvas and Three.js 19]] in building Market Maze (there, a Three.js scene; here, a raycaster).
+- **Level:** beginner. Part of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/20-into-3d|Canvas and Three.js 19]] in building Market Maze (there, a Three.js scene; here, a raycaster).
 - **Written:** 2026-12-12.

@@ -358,4 +358,4 @@ Look at what's still slow, though. The kitchen screen. The cooks still have to *
 ## About this lesson
 <!-- bite: 5311aa83-2de2-414e-8177-ea234ba961de -->
 
-**Level:** Intermediate → Advanced. Lesson 47, part 2 of 2 on short links, in [[backend/frameworks/express/index|Express]]. Covers hot keys, a local LRU cache with a TTL in front of Redis, negative caching, caching facts rather than decisions, click counts written behind with `UPDATE ... FROM unnest`, and exactly what a crash loses. Added on 2026-12-10 as one of the missing Mama Put steps (a stage-12 system from the core). Written against `pg` 8 and ioredis 5; not run yet (see the subject's live-run list).
+**Level:** Intermediate → Advanced. Part 2 of 2 on short links, in [[backend/frameworks/express/index|Express]]. Covers hot keys, a local LRU cache with a TTL in front of Redis, negative caching, caching facts rather than decisions, click counts written behind with `UPDATE ... FROM unnest`, and exactly what a crash loses. Added on 2026-12-10 as one of the missing Mama Put steps (a stage-12 system from the core). Written against `pg` 8 and ioredis 5; not run yet (see the subject's live-run list).

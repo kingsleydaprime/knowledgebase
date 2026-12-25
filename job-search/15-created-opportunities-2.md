@@ -24,7 +24,7 @@ After this lesson you will be able to:
 
 You've got a list of 50 companies. How do you know which ones are worth a message?
 
-Salespeople use Sales Navigator to find buyers. You'll use it to find companies that fit your constraints, and the people who run them. It works best when your constraints are things you can filter (lesson 14).
+Salespeople use Sales Navigator to find buyers. You'll use it to find companies that fit your constraints, and the people who run them. It works best when your constraints are things you can filter ([[job-search/14-created-opportunities-1|lesson 14]]).
 
 ## Think of it like this
 <!-- bite: e291cacd-5944-4194-8f0d-b3e84274cd1e -->
@@ -102,7 +102,7 @@ Open their profiles and look at who employs them. One worked for a sales staffin
 ![Five checks on a company before reaching out: you can help, they hire from abroad, they work remotely, they need more people like you, and size and place](images/js-qualify-company.svg)
 
 1. **You can help.** Can you say what problem you'd solve for them? If not, don't approach them.
-2. **They hire abroad.** Check the People tab, as in lesson 13. Under about 15 staff, take the chance anyway.
+2. **They hire abroad.** Check the People tab, as in [[job-search/13-advertised-roles-2|lesson 13]]. Under about 15 staff, take the chance anyway.
 3. **They work remotely.** If everyone works on-site in one city, skip them.
 4. **They need more people like you.** See next.
 5. **Size and place.** See below.
@@ -239,7 +239,7 @@ You can search Sales Navigator for companies and people, run a peer search, and 
 ## About this lesson
 <!-- bite: 5ab5377d-8558-4660-9019-22993851fcad -->
 
-- **Level:** beginner. Lesson 15 of [[job-search/index|Job Search]], part 4 (company research).
+- **Level:** beginner. Part of [[job-search/index|Job Search]], part 4 (company research).
 - **Source:** A Timmy's job search video, Module 4: his Sales Navigator walk-through (trial rules, the Core plan, referrals, the accounts and leads searches with his on-screen counts, the peer search with 99 and 128 people), and qualifying companies (the checks, smaller versus bigger companies, talent hubs). The trial rules are as he described them; check LinkedIn's current terms. He also suggests using other people's accounts to stretch trials; that's left out here, because it breaks LinkedIn's terms. Company and people names are left out. The market-register picture and the quiz examples are ours.
 - **Pictures:** made by `scripts/diagrams/jobsearch.py`.
 - **Written:** 2026-12-15, in our own words from the video.

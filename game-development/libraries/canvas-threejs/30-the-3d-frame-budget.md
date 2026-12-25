@@ -53,7 +53,7 @@ if (debug) hud.textContent += ` · ${avgMs.toFixed(1)} ms · ${renderer.info.ren
 ## Step 2: one draw call for 63 stalls
 <!-- bite: 72bb63e8-c391-4bf6-b0d1-4f8ba96e509d -->
 
-An **InstancedMesh** draws one geometry many times in one call, each copy with its own position. Replace the stall loop from lesson 22:
+An **InstancedMesh** draws one geometry many times in one call, each copy with its own position. Replace the stall loop from [[game-development/libraries/canvas-threejs/22-the-market-as-a-grid/index|lesson 22]]:
 
 ```ts
 const stalls = new THREE.InstancedMesh(stallBox, new THREE.MeshLambertMaterial({ color: "#92400e" }), market.stalls.length);
@@ -138,6 +138,6 @@ You're done when `?debug` shows the stalls costing one draw call and the frame t
 <!-- bite: c48c54ef-ea6b-4e62-a628-0f6886ac2370 -->
 
 - **Not run yet:** the browser steps haven't been run, so the numbers you see will differ from any given here. Listed in labs/README.md under "Market Maze in the browser".
-- **Level:** intermediate. Lesson 30 of 31, on Market Maze, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
+- **Level:** intermediate. On Market Maze, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Checked:** the quiz numbers are asserted by `scripts/diagrams/gamedev3d.py`.
 - **Written:** 2026-12-09.

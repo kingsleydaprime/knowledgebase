@@ -37,7 +37,7 @@ Think of the difference between renting a market stall you can fix overnight and
 ## What you'll learn in this subject
 <!-- bite: 601491df-e9d7-4c10-bc70-f48d67c08eb8 -->
 
-The core route falls into five parts. Lesson 01 is written; lessons 02 onward are still coming soon.
+The core route falls into five parts. [[desktop/01-what-desktop-development-is|Lesson 01]] is written; [[desktop/02-how-a-desktop-app-runs|lessons 02]] onward are still coming soon.
 
 - **How a Desktop App Works**: what differs from the web and how an app starts and responds.
 - **The Apps Insides**: separate parts talking to each other, local files and data, settings, working offline, and reaching a server.
@@ -69,7 +69,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Planned. Lesson 01 is written. The later core lessons are still coming soon.
+   Planned. [[desktop/01-what-desktop-development-is|Lesson 01]] is written. The later core lessons are still coming soon.
 
    </details>
 

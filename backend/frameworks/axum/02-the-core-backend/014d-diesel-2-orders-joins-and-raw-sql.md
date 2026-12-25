@@ -4,7 +4,7 @@ id: 86699de5-3031-4a3c-b05f-927e6828d654
 
 # Optional 014d: Diesel 2 — Orders, Joins and Raw SQL
 
-**The Diesel orders store is the orders store rebuilt on Diesel, in place of lesson 013's hand-written sqlx transaction.**
+**The Diesel orders store is the orders store rebuilt on Diesel, in place of [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s hand-written sqlx transaction.**
 
 ## Before you start
 <!-- bite: 5974d41e-83e7-4fef-9c13-705ca654f751 -->
@@ -14,19 +14,19 @@ You should have [[backend/frameworks/axum/02-the-core-backend/014c-diesel-1-the-
 After this lesson you will be able to:
 
 1. Place an order in a diesel-async transaction with a guarded Diesel `update`, where 0 rows affected means "too late".
-2. Spot the one guarantee that version loses — the price read — and restore it with `sql_query(...).bind(...)`, keeping the exact statement from lesson 013.
+2. Spot the one guarantee that version loses — the price read — and restore it with `sql_query(...).bind(...)`, keeping the exact statement from [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]].
 3. Load orders with their dishes in one join, and count statements to prove you have not built an N+1.
 4. Say, again and on purpose, who owns migrations in this codebase.
 
 ## What the Diesel orders store is
 <!-- bite: 942d25ef-f269-4133-ab1d-0e88b09ce697 -->
 
-The menu runs on Diesel; orders still run on lesson 013's transaction. Can Diesel carry the last plate? This lesson builds it twice. The menu store is already Diesel's (014c), and the sqlx version came from [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]]. It is built honestly: first the idiomatic Diesel way (guarded `update(...).set(...)` inside a diesel-async transaction), then the version that keeps lesson 013's price guarantee word for word (`sql_query` with binds). Along the way: the orders table joins `schema.rs`, the kitchen's join is counted, and migration ownership gets its final word.
+The menu runs on Diesel; orders still run on [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s transaction. Can Diesel carry the last plate? This lesson builds it twice. The menu store is already Diesel's (014c), and the sqlx version came from [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]]. It is built honestly: first the idiomatic Diesel way (guarded `update(...).set(...)` inside a diesel-async transaction), then the version that keeps [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s price guarantee word for word (`sql_query` with binds). Along the way: the orders table joins `schema.rs`, the kitchen's join is counted, and migration ownership gets its final word.
 
 ## Where we stopped
 <!-- bite: 8843a410-2842-4605-a238-c18d3dc8748e -->
 
-`main` builds `DieselMenuStore` for the menu on its bb8 pool of `AsyncPgConnection`s, `PgOrderStore` for orders on sqlx's pool, migrations still sqlx's. The orders store still has lesson 013's transaction.
+`main` builds `DieselMenuStore` for the menu on its bb8 pool of `AsyncPgConnection`s, `PgOrderStore` for orders on sqlx's pool, migrations still sqlx's. The orders store still has [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s transaction.
 
 ## Step 1: orders join `schema.rs`
 <!-- bite: c4fa970b-bc5a-4869-9107-0960607fd6f6 -->
@@ -148,9 +148,9 @@ impl OrderStore for DieselOrderStore {
     }
 ```
 
-Swap the orders line in `main` — a `DieselOrderStore` on its own bb8 pool (created beside the menu's, same `max_size(10)` arithmetic as both detours: sqlx 10 is gone once both stores are Diesel, and the two Diesel pools are 20 per copy while this detour runs) — and run lesson 013's race again: two orders, one plate. One gets `201`, the other `422 not-enough-portions`, every time. The guarded `update` *is* lesson 013's conditional `UPDATE`: condition and change in one statement, row locked while it changes, loser re-checks and changes nothing. The transaction is the other half: a failed insert rolls the decrement back, exactly like lesson 013's dropped `tx`.
+Swap the orders line in `main` — a `DieselOrderStore` on its own bb8 pool (created beside the menu's, same `max_size(10)` arithmetic as both detours: sqlx 10 is gone once both stores are Diesel, and the two Diesel pools are 20 per copy while this detour runs) — and run [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s race again: two orders, one plate. One gets `201`, the other `422 not-enough-portions`, every time. The guarded `update` *is* [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s conditional `UPDATE`: condition and change in one statement, row locked while it changes, loser re-checks and changes nothing. The transaction is the other half: a failed insert rolls the decrement back, exactly like [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s dropped `tx`.
 
-`set_status` is the same trick in Diesel spelling — lesson 013's `status = ANY($3)` rule as a guarded update:
+`set_status` is the same trick in Diesel spelling — [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s `status = ANY($3)` rule as a guarded update:
 
 ```rust
     async fn set_status(
@@ -190,7 +190,7 @@ The guarded decrement and the insert, inside one transaction — plus the escape
 ## Step 3: the one guarantee this version loses
 <!-- bite: b0091df2-a128-4947-8e3a-ea96274e62d6 -->
 
-Same fault line as SeaORM's version in 014b. `dish.price_naira` is read in one statement; the guarded decrement happens in a later one. Between them, Mama could change the price, and the order would be charged the earlier price. Lesson 013's statement had no such window: `UPDATE ... RETURNING price_naira` returned the price from the very statement that took the portions. Keep the guarantee deliberately.
+Same fault line as SeaORM's version in 014b. `dish.price_naira` is read in one statement; the guarded decrement happens in a later one. Between them, Mama could change the price, and the order would be charged the earlier price. [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|Lesson 013]]'s statement had no such window: `UPDATE ... RETURNING price_naira` returned the price from the very statement that took the portions. Keep the guarantee deliberately.
 
 Diesel's escape hatch is `diesel::sql_query(...)` with `.bind::<Type>(value)` — same statement, values as binds. Replace the transaction body:
 
@@ -241,7 +241,7 @@ struct PriceRow {
         outcome
 ```
 
-Binds travel separately from the text, as in lesson 012 — paste a customer's string into the SQL text and you have rebuilt the injection. The names of the binds are Diesel types (`Integer` for the `integer` column, `BigInt` for `bigint`), the same column types `schema.rs` declared.
+Binds travel separately from the text, as in [[backend/frameworks/axum/02-the-core-backend/012-data-with-postgres-2|lesson 012]] — paste a customer's string into the SQL text and you have rebuilt the injection. The names of the binds are Diesel types (`Integer` for the `integer` column, `BigInt` for `bigint`), the same column types `schema.rs` declared.
 
 ## Step 4: the kitchen's join, counted
 <!-- bite: 53cec2e5-c56b-4641-904f-3a5f73a113ee -->
@@ -278,7 +278,7 @@ Diesel has no query log to switch on in this detour, so count the honest way: ru
 <!-- bite: 918e0118-2f6c-4d0b-b317-ebee3cd35bcf -->
 
 1. **`conn.transaction(|conn| Box::pin(async move { ... }))`**: diesel-async's closure transaction; `Ok` commits, `Err` rolls back, and the error type converts from Diesel's via 014c's `From` impl.
-2. **`update(table.filter(...)).set(column.eq(column - qty)).execute(...)`**: a guarded arithmetic update — Diesel's spelling of lesson 013's statement.
+2. **`update(table.filter(...)).set(column.eq(column - qty)).execute(...)`**: a guarded arithmetic update — Diesel's spelling of [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s statement.
 3. **`diesel::sql_query(...).bind::<Integer>(qty).bind::<BigInt>(id)`**: raw SQL with typed binds, in textual order.
 4. **`#[derive(QueryableByName)]`**: reading raw SQL's result by column name (`RETURNING price_naira`).
 5. **`inner_join(...).select((A::as_select(), B::as_select()))`**: one join statement returning both row types.
@@ -304,7 +304,7 @@ mama-put/
 
 1. **Shipping the DSL version without noticing the price window.** Same trap as 014b, same fix: the statement that takes the portions must be the statement that reads the price.
 2. **Bind order by wishful thinking.** `.bind()` calls line up with the `?`s *in the text*: decrement quantity first, then id, then the guard quantity here. Swap two and you decrement a dish by its id.
-3. **Formatting values into `sql_query` text.** Binds exist so values never become SQL. Lesson 012's injection, Diesel spelling.
+3. **Formatting values into `sql_query` text.** Binds exist so values never become SQL. [[backend/frameworks/axum/02-the-core-backend/012-data-with-postgres-2|Lesson 012]]'s injection, Diesel spelling.
 4. **Counting nothing.** Diesel will happily run the lazy loop 51 times with no log line to embarrass it. Count on a throwaway database, or the N+1 ships silently.
 5. **Letting `diesel setup` happen by accident.** It writes a second migration history. The detour's proof is that nothing outside the stores changed — migrations included.
 
@@ -323,7 +323,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   `Ok(None)` → service `422 not-enough-portions`. No row was taken, no order inserted; the transaction commits empty. The `Err` path (insert fails after a successful decrement) is the one that rolls back — that is the transaction's job, unchanged from lesson 013.
+   `Ok(None)` → service `422 not-enough-portions`. No row was taken, no order inserted; the transaction commits empty. The `Err` path (insert fails after a successful decrement) is the one that rolls back — that is the transaction's job, unchanged from [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]].
 
    </details>
 
@@ -332,7 +332,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   DSL version: the price from the earlier read — the pre-change price, because read and decrement are two statements. `sql_query` version: `RETURNING price_naira` from the decrement statement itself, inside the transaction — the price at the moment the portions were taken, lesson 013's guarantee.
+   DSL version: the price from the earlier read — the pre-change price, because read and decrement are two statements. `sql_query` version: `RETURNING price_naira` from the decrement statement itself, inside the transaction — the price at the moment the portions were taken, [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s guarantee.
 
    </details>
 
@@ -364,7 +364,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Migrations: sqlx's runner from lesson 011 owns the schema in Mama Put, unchanged through both detours. Main track: sqlx stores, continuing at Transactions and Isolation 1 (015). Proved: SeaORM and Diesel both implement the same `MenuStore`/`OrderStore` traits with identical answers — including the last plate, the price guarantee (via each one's raw-SQL hatch), the foreign-key 409 and the join counts — changing nothing above the stores; the differences that remain are exactly the ones 014 listed: who writes the SQL, what it is checked against, who owns the pool, and what the log shows.
+   Migrations: sqlx's runner from [[backend/frameworks/axum/02-the-core-backend/011-data-with-postgres-1|lesson 011]] owns the schema in Mama Put, unchanged through both detours. Main track: sqlx stores, continuing at Transactions and Isolation 1 (015). Proved: SeaORM and Diesel both implement the same `MenuStore`/`OrderStore` traits with identical answers — including the last plate, the price guarantee (via each one's raw-SQL hatch), the foreign-key 409 and the join counts — changing nothing above the stores; the differences that remain are exactly the ones 014 listed: who writes the SQL, what it is checked against, who owns the pool, and what the log shows.
 
    </details>
 

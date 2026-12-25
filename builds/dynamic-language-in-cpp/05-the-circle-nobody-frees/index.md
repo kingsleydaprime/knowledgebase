@@ -123,7 +123,7 @@ let a = make(); let b = make(); a(); a(); print a(); print b();
 ## Step 3: why it fails
 <!-- bite: a381cda7-9f28-4f91-945e-6210e82ec33f -->
 
-After `make` returns, `up` is the only one that still needs its home. If `up` doesn't count as an owner, the scope is destroyed, and `n` goes with it. We're back in lesson 4, only more politely: the weak pointer knows that the scope is gone, so we get a message and not an endless loop.
+After `make` returns, `up` is the only one that still needs its home. If `up` doesn't count as an owner, the scope is destroyed, and `n` goes with it. We're back in [[builds/dynamic-language-in-cpp/04-when-the-brace-is-too-early/index|lesson 4]], only more politely: the weak pointer knows that the scope is gone, so we get a message and not an endless loop.
 
 A weak pointer works when one side is clearly the boss, such as a parent and a child that looks back up. Here, sometimes the scope outlives the function, and sometimes the function outlives the scope. Neither arrow may be weak.
 

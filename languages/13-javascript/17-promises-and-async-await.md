@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What a promise is
 <!-- bite: 4d06ef02-f233-406c-a7af-925612f9df87 -->
 
-When work will finish later — a timer, a read, a request — how does code written now receive its result? It receives a promise: an object handed back immediately, in state pending, which will settle exactly once when the work finishes. Callbacks registered with `then` are called — always as microtasks, never synchronously — with the settled value or reason. An `async` function is a factory for such cells: whatever it returns fulfils its promise, whatever it throws rejects it, and its body runs synchronously only up to its first `await`. Chaining `then` calls transforms the value step by step, and a rejection skips ahead to the nearest `catch`, which is lesson 14's unwinding wearing a scheduling mechanism.
+When work will finish later — a timer, a read, a request — how does code written now receive its result? It receives a promise: an object handed back immediately, in state pending, which will settle exactly once when the work finishes. Callbacks registered with `then` are called — always as microtasks, never synchronously — with the settled value or reason. An `async` function is a factory for such cells: whatever it returns fulfils its promise, whatever it throws rejects it, and its body runs synchronously only up to its first `await`. Chaining `then` calls transforms the value step by step, and a rejection skips ahead to the nearest `catch`, which is [[languages/13-javascript/14-errors-and-exceptions|lesson 14]]'s unwinding wearing a scheduling mechanism.
 
 ## Think of it like this
 <!-- bite: 3ddf762b-0ae5-44ca-8afe-3c206c95451d -->
@@ -67,7 +67,7 @@ true
 after .then call, then-callback
 ```
 
-An async function returns a genuine `Promise` even for a plain `return 42`; `await` on it yields `42` in the caller, itself a microtask resumption from lesson 16. The `.then` callback did not run during registration: `after .then call` printed first although the callback was queued before that line's push — callbacks are microtasks by construction. A synchronous throw inside an async function becomes a rejection rather than a throw to the caller, measured in writing: awaiting such a call inside `try`/`catch` caught its message as a rejection. The function body itself still runs synchronously up to its first `await` (Puzzle 3).
+An async function returns a genuine `Promise` even for a plain `return 42`; `await` on it yields `42` in the caller, itself a microtask resumption from [[languages/13-javascript/16-the-event-loop|lesson 16]]. The `.then` callback did not run during registration: `after .then call` printed first although the callback was queued before that line's push — callbacks are microtasks by construction. A synchronous throw inside an async function becomes a rejection rather than a throw to the caller, measured in writing: awaiting such a call inside `try`/`catch` caught its message as a rejection. The function body itself still runs synchronously up to its first `await` (Puzzle 3).
 
 **Done when** you can explain why the order line prints reversed, and why `fVal()` is a promise before any `await`.
 
@@ -95,7 +95,7 @@ value:50
 then1 | catch:fail1 | then3 | recovered!
 ```
 
-Each `then` receives the previous callback's return as its input: $2$, plus $3$ is $5$, times $10$ is $50$. A throw inside a callback rejects that link's promise; fulfilment callbacks downstream are skipped until a rejection handler — here `catch` — which then recovers by returning `"recovered"`, and the chain continues fulfilled into `then3`. This is lesson 14's unwinding with microtask scheduling: skip to the nearest handler, continue from there.
+Each `then` receives the previous callback's return as its input: $2$, plus $3$ is $5$, times $10$ is $50$. A throw inside a callback rejects that link's promise; fulfilment callbacks downstream are skipped until a rejection handler — here `catch` — which then recovers by returning `"recovered"`, and the chain continues fulfilled into `then3`. This is [[languages/13-javascript/14-errors-and-exceptions|lesson 14]]'s unwinding with microtask scheduling: skip to the nearest handler, continue from there.
 
 **Done when** you can trace both chains link by link, naming each link's settlement.
 
@@ -126,7 +126,7 @@ finally,then ok
 finally throw replaces: finally boom
 ```
 
-`finally`'s callback receives no value and returns nothing of consequence on the normal path: the original fulfilment (`"ok"`) or rejection passes through unchanged, exactly like lesson 14's empty `finally`. But a throw inside the promise `finally` — or a returned rejected promise — replaces the settlement, measured above with the fulfilment discarded in favour of `"finally boom"`. Keep promise `finally` callbacks to cleanup, for the same reason as synchronous ones.
+`finally`'s callback receives no value and returns nothing of consequence on the normal path: the original fulfilment (`"ok"`) or rejection passes through unchanged, exactly like [[languages/13-javascript/14-errors-and-exceptions|lesson 14]]'s empty `finally`. But a throw inside the promise `finally` — or a returned rejected promise — replaces the settlement, measured above with the fulfilment discarded in favour of `"finally boom"`. Keep promise `finally` callbacks to cleanup, for the same reason as synchronous ones.
 
 **Done when** you can say what the next link receives after a non-throwing `finally` on both paths.
 
@@ -303,7 +303,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   A microtask — lesson 16's queue. Step 1 measured `after .then call` printing before the callback.
+   A microtask — [[languages/13-javascript/16-the-event-loop|lesson 16]]'s queue. Step 1 measured `after .then call` printing before the callback.
 
    </details>
 
@@ -372,7 +372,7 @@ Work each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The next link receives a rejection carrying the `finally` error; the original fulfilment is replaced — measured in Step 3 ("finally boom"). It is lesson 14's `finally` replacement rule, in promise form.
+   The next link receives a rejection carrying the `finally` error; the original fulfilment is replaced — measured in Step 3 ("finally boom"). It is [[languages/13-javascript/14-errors-and-exceptions|lesson 14]]'s `finally` replacement rule, in promise form.
 
    </details>
 
@@ -386,7 +386,7 @@ Write `17-tasks.mjs`: three independent delays $(25, 5, 15)$ ms through a `delay
 ## Tradeoffs, limits and extensions
 <!-- bite: 4734ddba-8b7f-4a14-a055-2148d05b4a9a -->
 
-Promises make asynchrony composable — values transform, errors route, combinators arbitrate — at the price of invisible scheduling (microtasks) and a fatal default for unhandled rejections. The disciplines: end every chain with a considered rejection path, launch independent work before awaiting it, pick combinators by the winner rule you actually need, and keep `finally` to cleanup. Lesson 20 shows the runtime these promises contend with; lesson 16's queue tables remain the way to debug any ordering surprise.
+Promises make asynchrony composable — values transform, errors route, combinators arbitrate — at the price of invisible scheduling (microtasks) and a fatal default for unhandled rejections. The disciplines: end every chain with a considered rejection path, launch independent work before awaiting it, pick combinators by the winner rule you actually need, and keep `finally` to cleanup. [[languages/13-javascript/20-the-runtime-how-node-runs-your-code|Lesson 20]] shows the runtime these promises contend with; [[languages/13-javascript/16-the-event-loop|lesson 16]]'s queue tables remain the way to debug any ordering surprise.
 
 ## Before moving on
 <!-- bite: efdbf9d1-42b9-4368-8382-5727f1175fef -->
@@ -405,5 +405,5 @@ Promises make asynchrony composable — values transform, errors route, combinat
 ## About this lesson
 <!-- bite: 8705f6b9-623e-4ce4-bc79-c3f36a474173 -->
 
-- **Level:** Intermediate to Advanced. Lesson 17 of [[languages/13-javascript/index|JavaScript]], the second centrepiece: promise states and chaining, error routing, the four combinators, sequential-await concurrency, and unhandled-rejection behaviour in Node.
+- **Level:** Intermediate to Advanced. Part of [[languages/13-javascript/index|JavaScript]], the second centrepiece: promise states and chaining, error routing, the four combinators, sequential-await concurrency, and unhandled-rejection behaviour in Node.
 - Every output here was run on the authoring machine's recorded Node before printing, including both unhandled-rejection probes (exit 1 unhandled, exit 0 handled). Elapsed-time claims are stated as the measured relationships (at least 40 ms; under 40 ms), not exact timings. Run `node --version` where you work, record it, and run the same files against that record.

@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What this specification is
 <!-- bite: 0102ca37-4a6b-4851-bfb5-c29ec75e42ad -->
 
-Lesson 10 specified a suite for v8; this capstone specifies the suite for the assembled till — token, upgrade and all — as independent assembly: **the cases are enumerated here, the traces they must reproduce are modelled, and the filling-in of the test file is left to you.** Foundry spellings appear as labelled fragments throughout, because no test runner exists on this machine. What is checked instead is the arithmetic each case asserts, computed in the diagram script before it is printed here.
+[[languages/15-solidity/10-testing-and-tooling|Lesson 10]] specified a suite for v8; this capstone specifies the suite for the assembled till — token, upgrade and all — as independent assembly: **the cases are enumerated here, the traces they must reproduce are modelled, and the filling-in of the test file is left to you.** Foundry spellings appear as labelled fragments throughout, because no test runner exists on this machine. What is checked instead is the arithmetic each case asserts, computed in the diagram script before it is printed here.
 
 ## Think of it like this
 <!-- bite: 5252a5a8-8f3e-46a3-95d1-8874e842349b -->
@@ -33,7 +33,7 @@ Think of proving a bridge safe before the first lorry crosses. Engineers load it
 ## Where we stopped
 <!-- bite: 6e092ebc-5c52-49d2-a45b-094a6b1d89b7 -->
 
-`test/MamaTill.t.sol` holds lesson 10's v8 spec: units, one fuzz round trip, solvency invariants, a pinned fork. Since then the till grew its own token and an upgrade path, and neither has a specified case anywhere. Step 1 extends the skeleton; Steps 2 to 4 enumerate what the extension must check; the worked examples model the traces.
+`test/MamaTill.t.sol` holds [[languages/15-solidity/10-testing-and-tooling|lesson 10]]'s v8 spec: units, one fuzz round trip, solvency invariants, a pinned fork. Since then the till grew its own token and an upgrade path, and neither has a specified case anywhere. Step 1 extends the skeleton; Steps 2 to 4 enumerate what the extension must check; the worked examples model the traces.
 
 ## Terms used in this lesson
 <!-- bite: b4e25075-9efa-44c3-b7f1-4e77a393e922 -->
@@ -47,7 +47,7 @@ Think of proving a bridge safe before the first lorry crosses. Engineers load it
 ## Step 1: The extended skeleton
 <!-- bite: f482c1f0-2ad2-47d7-8cff-9cf493e60e1e -->
 
-Lesson 10's skeleton, extended for token and upgrade — a labelled fragment, written, not run:
+[[languages/15-solidity/10-testing-and-tooling|Lesson 10]]'s skeleton, extended for token and upgrade — a labelled fragment, written, not run:
 
 ```solidity
 function setUp() public {
@@ -83,7 +83,7 @@ Six names, six behaviours. The revert cases are not decoration beside the happy 
 ## Step 3: Fuzz conversions
 <!-- bite: df37e9ae-baaa-462f-90e5-b67abc6d8dcf -->
 
-Each round-trip-shaped unit converts by declaring its amount. The fragment — written, not run — is lesson 10's form, now over the sampled set of worked example 1:
+Each round-trip-shaped unit converts by declaring its amount. The fragment — written, not run — is [[languages/15-solidity/10-testing-and-tooling|lesson 10]]'s form, now over the sampled set of worked example 1:
 
 ```solidity
 function testFuzz_RoundTrip(uint96 amount) public {
@@ -125,7 +125,7 @@ Monotonic totals and non-negative credits ride along as the other two halves: co
 ## Step 5: Fork, scanner and the gate
 <!-- bite: f3ef9081-895b-4146-9d72-7728d75f02d5 -->
 
-Around the suite, the rest of lesson 10's gate, unchanged and still fragments: a fork pinned at a fixed block number against real neighbouring contracts, and a static scan of the shapes — reentrancy, unchecked returns, shadowed variables — before anything executes. The order is the deployment gate from lesson 10, now run over the assembled till: units, fuzz conversions, long invariants, coverage read for gaps, scanner triaged, pinned fork, gas snapshot diff in review. No step is skipped because an earlier one went green.
+Around the suite, the rest of [[languages/15-solidity/10-testing-and-tooling|lesson 10]]'s gate, unchanged and still fragments: a fork pinned at a fixed block number against real neighbouring contracts, and a static scan of the shapes — reentrancy, unchecked returns, shadowed variables — before anything executes. The order is the deployment gate from [[languages/15-solidity/10-testing-and-tooling|lesson 10]], now run over the assembled till: units, fuzz conversions, long invariants, coverage read for gaps, scanner triaged, pinned fork, gas snapshot diff in review. No step is skipped because an earlier one went green.
 
 **Done when** you can recite the gate in order and say which step promotes quoted gas to measured.
 

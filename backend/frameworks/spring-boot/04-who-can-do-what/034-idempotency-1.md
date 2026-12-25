@@ -570,4 +570,4 @@ But nobody asks the box yet. If Ada retries now, she still gets two orders.
 <!-- bite: 6bb7c6f3-09f4-44e9-be37-4186c6639ad8 -->
 
 - **Run:** 2026-12-24, on Spring Boot 4.2.1, Java 21.0.13 and PostgreSQL 18.6. All the tests pass, with 20 requests asking for one key at the same time. We removed the takeover on purpose, and the crash test failed. Building the index on a table with millions of orders was not tried.
-- **Level:** Advanced. Lesson 34, part 1 of 2 on idempotency, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers which HTTP methods are safe to repeat, idempotency keys, and a store in which the database gives each key to one request.
+- **Level:** Advanced. Part 1 of 2 on idempotency, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers which HTTP methods are safe to repeat, idempotency keys, and a store in which the database gives each key to one request.

@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What SLX is
 <!-- bite: 9311a85d-dfc5-43b6-94ae-1b136acab443 -->
 
-Lessons 37 to 40 built the bank in Arena. But what does the same queue look like in another simulation language? In SLX's Simulink‑integrated form the model is drawn as a block diagram, and its event calendar jumps from event to event exactly as in lesson 11. This lesson teaches that paradigm honestly and traces it on this subject's own bank numbers. SLX itself is not installed in this vault and is not run here; where a run is needed, a small Python hand‑simulation of the same model is written, run, and matched against the trace, and the lesson says so plainly each time.
+[[systems-simulation/37-arena-1|Lesson 37]] to [[systems-simulation/40-arena-4|lesson 40]] built the bank in Arena. But what does the same queue look like in another simulation language? In SLX's Simulink‑integrated form the model is drawn as a block diagram, and its event calendar jumps from event to event exactly as in [[systems-simulation/11-discrete-event-simulation|lesson 11]]. This lesson teaches that paradigm honestly and traces it on this subject's own bank numbers. SLX itself is not installed in this vault and is not run here; where a run is needed, a small Python hand‑simulation of the same model is written, run, and matched against the trace, and the lesson says so plainly each time.
 
 ## Think of it like this
 <!-- bite: a202f917-6cc0-4464-9fbe-80ce904eb71c -->
@@ -35,7 +35,7 @@ An SLX model is that wiring diagram with the cars replaced by entities and the p
 1. **Entity:** This is a moving thing in the model, such as a bank customer, created, served and eventually disposed of.
 2. **Block:** This is one station in the diagram, such as a source, a queue, a service activity or an exit, each with its own logic.
 3. **Resource:** This is a capacity entities compete for, seized for a service activity and released afterwards.
-4. **Event calendar:** This is the engine's ordered list of scheduled events, jumped between exactly as in lesson 11.
+4. **Event calendar:** This is the engine's ordered list of scheduled events, jumped between exactly as in [[systems-simulation/11-discrete-event-simulation|lesson 11]].
 
 ## Terms used in SLX modelling: checking
 <!-- bite: 367a3322-6b6d-41b1-afe9-4b7cca91dfd4 -->
@@ -53,12 +53,12 @@ The modelling pattern is the one this subject has used all along, stated as a bl
 3. **Entities seize the resource**, delay for a drawn service time, and release it — the service activity.
 4. **Entities leave** through exit blocks, where statistics are collected, while the event calendar jumps from the next scheduled event to the next, one entity at a time.
 
-That is GPSS/H's path (lesson 25) and Arena's flowchart (lesson 37) in paradigm form. What a block‑diagram language adds is that the whole model is visible as stations and flows before any run, and that the diagram can be animated so each entity's state is seen changing at its events.
+That is GPSS/H's path ([[systems-simulation/25-gpss-1|lesson 25]]) and Arena's flowchart ([[systems-simulation/37-arena-1|lesson 37]]) in paradigm form. What a block‑diagram language adds is that the whole model is visible as stations and flows before any run, and that the diagram can be animated so each entity's state is seen changing at its events.
 
 ## Worked example 1: the bank trace, in SLX paradigm form
 <!-- bite: 0f0e7b7f-280d-40ee-863e-8609346b4ca4 -->
 
-**Formula.** The lesson 11 rule: start $= \max(\text{arrival}, \text{previous departure})$, departure $=$ start $+$ service, one server in arrival order.
+**Formula.** The [[systems-simulation/11-discrete-event-simulation|lesson 11]] rule: start $= \max(\text{arrival}, \text{previous departure})$, departure $=$ start $+$ service, one server in arrival order.
 
 **Knowns:** arrivals at $0$, $3$, $4$ minutes; every service $5$ minutes. **Want:** each departure and wait $=?$
 
@@ -121,7 +121,7 @@ Departures $5$, $10$, $15$ and waits $0$, $2$, $6$ — the worked example's numb
 ## Worked example 2: checking the paradigm against lesson 16's formula
 <!-- bite: 0c702c37-4df2-4c1b-974d-f45ef4b02c9a -->
 
-**Formula.** For the pharmacy case of lesson 16, $\rho = \lambda/\mu$ and $W_q = \rho/(\mu - \lambda)$, with $L_q = \lambda W_q$ as the Little's‑law check.
+**Formula.** For the pharmacy case of [[systems-simulation/16-littles-law-and-the-mm1-queue|lesson 16]], $\rho = \lambda/\mu$ and $W_q = \rho/(\mu - \lambda)$, with $L_q = \lambda W_q$ as the Little's‑law check.
 
 **Knowns:** $\lambda = 1/6$ per minute, $\mu = 1/3$ per minute. **Want:** $\rho$, $W_q$ and the check $=?$
 
@@ -130,7 +130,7 @@ Departures $5$, $10$, $15$ and waits $0$, $2$, $6$ — the worked example's numb
 
 **Put in the values:** $\rho = (1/6)/(1/3) = \mathbf{0.5}$; $W_q = 0.5/(1/3 - 1/6) = 0.5/(1/6) = \mathbf{3}$ minutes; $L_q = (1/6) \times 3 = \mathbf{0.5}$ customers.
 
-An SLX model of this pharmacy, however its blocks are drawn, is verified the same way Arena's was in lesson 39: run it on this case and require utilisation near $0.5$, average wait near $3$ minutes and average queue near $0.5$, within sampling error. The paradigm changes the drawing, never the arithmetic a correct model must reproduce.
+An SLX model of this pharmacy, however its blocks are drawn, is verified the same way Arena's was in [[systems-simulation/39-arena-3|lesson 39]]: run it on this case and require utilisation near $0.5$, average wait near $3$ minutes and average queue near $0.5$, within sampling error. The paradigm changes the drawing, never the arithmetic a correct model must reproduce.
 
 ## Worked example 3: customer 2's animation states
 <!-- bite: 0675b299-1514-4eb8-8967-e46cc7dd3232 -->
@@ -163,7 +163,7 @@ The animation adds eyes, not numbers: every state change sits exactly on a calen
 
 - **SLX itself is not run here.** No SLX installation, syntax execution or vendor claim is made anywhere in this lesson; the runnable check is Python, labelled as a hand‑simulation of the same logic.
 - **The paradigm is deliberately generic.** Source, queue, service and exit blocks teach the modelling pattern shared with GPSS/H and Arena; a real SLX enrolment would open the actual block library and run parameters.
-- **Animated plausibility is not validation.** Worked example 3's states must still survive worked example 2's formula check and lesson 34's methods before any SLX model's answers are trusted.
+- **Animated plausibility is not validation.** Worked example 3's states must still survive worked example 2's formula check and [[systems-simulation/34-verification-and-validation-2|lesson 34]]'s methods before any SLX model's answers are trusted.
 
 ## Check your understanding
 <!-- bite: daaa33fc-2d72-4dac-834e-989636be9097 -->
@@ -180,7 +180,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The event calendar: exactly as in lesson 11, the clock jumps event to event (worked example 1 visited only $0, 3, 4, 5, 10, 15$), and the animation merely pictures those jumps.
+   The event calendar: exactly as in [[systems-simulation/11-discrete-event-simulation|lesson 11]], the clock jumps event to event (worked example 1 visited only $0, 3, 4, 5, 10, 15$), and the animation merely pictures those jumps.
 
    </details>
 
@@ -216,7 +216,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   It proves the traced queue logic and numbers are internally consistent and executable: the same arrivals and services give departures $5$, $10$, $15$ by hand and by code. It does not prove anything about SLX itself — no SLX block was executed, no syntax or interface was tested — and it does not validate the model against any real bank, which is lesson 34's work.
+   It proves the traced queue logic and numbers are internally consistent and executable: the same arrivals and services give departures $5$, $10$, $15$ by hand and by code. It does not prove anything about SLX itself — no SLX block was executed, no syntax or interface was tested — and it does not validate the model against any real bank, which is [[systems-simulation/34-verification-and-validation-2|lesson 34]]'s work.
 
    </details>
 
@@ -253,7 +253,7 @@ Trace first, then type the answer, on each calculable one.
 
    <details><summary>Answer</summary>
 
-   Animation pictures whatever logic and distributions were entered, right or wrong. Validation compares outputs with formulas and real data (lessons 33–34); a pretty run proves only that it ran.
+   Animation pictures whatever logic and distributions were entered, right or wrong. Validation compares outputs with formulas and real data ([[systems-simulation/33-verification-and-validation-1|lesson 33]]–[[systems-simulation/34-verification-and-validation-2|lesson 34]]); a pretty run proves only that it ran.
 
    </details>
 
@@ -293,4 +293,4 @@ You can describe the SLX paradigm, trace a queue through its blocks, and check t
 
 Planned from the SSG 517 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide.
 
-Brought to standard on 2026-12-14: written in full from the stub — the SLX paradigm traced on lesson 11's bank numbers (departures $5$, $10$, $15$) with a runnable Python hand‑simulation check whose printed output is reproduced verbatim in the lesson, a lesson‑14 formula consistency check, and an animation‑states trace, each pictured from `scripts/diagrams/systems_simulation.py`. SLX itself is not installed in this vault and is not run anywhere in the lesson; that honesty is stated in the lesson, its pitfalls and its limits. Stub `id` and About bite preserved verbatim; quizzes $9$ questions with a worked‑problems set; pitfalls $6$; Practice with a Done‑when trace.
+Brought to standard on 2026-12-14: written in full from the stub — the SLX paradigm traced on [[systems-simulation/11-discrete-event-simulation|lesson 11]]'s bank numbers (departures $5$, $10$, $15$) with a runnable Python hand‑simulation check whose printed output is reproduced verbatim in the lesson, a lesson‑14 formula consistency check, and an animation‑states trace, each pictured from `scripts/diagrams/systems_simulation.py`. SLX itself is not installed in this vault and is not run anywhere in the lesson; that honesty is stated in the lesson, its pitfalls and its limits. Stub `id` and About bite preserved verbatim; quizzes $9$ questions with a worked‑problems set; pitfalls $6$; Practice with a Done‑when trace.

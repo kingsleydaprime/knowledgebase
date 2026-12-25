@@ -27,7 +27,7 @@ After this lesson you will be able to:
 ## What MVCC is
 <!-- bite: 5531544b-427a-4f6d-887c-f944e540ce1d -->
 
-Lesson 23 named the isolation levels — so how does a database actually show each transaction its own steady picture while others write? Concurrency control in general is how a database lets many people read and change data at the same time without mixing up each other's work. MVCC is why thousands of people can use the same app at once without seeing half-finished updates.
+[[databases/23-transactions-and-acid-1/index|Lesson 23]] named the isolation levels — so how does a database actually show each transaction its own steady picture while others write? Concurrency control in general is how a database lets many people read and change data at the same time without mixing up each other's work. MVCC is why thousands of people can use the same app at once without seeing half-finished updates.
 
 ![A timeline of three snapshots reading one row: a snapshot at transaction 150 sees balance 100, a snapshot at 250 sees balance 90, and a snapshot at 350 sees balance 80, all while newer versions exist.](../images/db-09-snapshots.svg)
 

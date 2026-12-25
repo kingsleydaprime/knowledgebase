@@ -9,7 +9,7 @@ id: b0722888-447a-4cc3-83fa-7e71ce130ecb
 ## Before you start
 <!-- bite: a82d1942-0ad0-4a64-9cb4-e24d3f9f9b1d -->
 
-You need [[job-search/22-proof-and-closing|Proof and Closing]]. Your tracker should mark each opportunity priority 1 or 2 (lesson 16).
+You need [[job-search/22-proof-and-closing|Proof and Closing]]. Your tracker should mark each opportunity priority 1 or 2 ([[job-search/16-working-out-what-a-company-needs-1|lesson 16]]).
 
 After this lesson you will be able to:
 
@@ -49,7 +49,7 @@ One priority 1 message is ready, start to finish, and it took time. Now you see 
 ## Not every opportunity is worth the same effort
 <!-- bite: 92158dfb-d78c-4bbf-b790-2dcc40c2c68b -->
 
-Lesson 03's principle 5: let conviction guide effort. Both extremes fail:
+[[job-search/03-the-six-principles-2|Lesson 03]]'s principle 5: let conviction guide effort. Both extremes fail:
 
 1. **Deep on everything.** Each message takes so long that you send few. Even without spray-and-pray, volume matters: more messages, more chances for luck.
 2. **General on everything.** You save time, but don't stand out for the opportunities you care about most, where a bit more effort would have won them.
@@ -96,7 +96,7 @@ Part 7 sets weekly targets for how many of each to send.
 
 **Step 1.** Look at your priority 2 opportunities. Group them by similar need: same industry, same kind of customer, same tool or stack. Aim for one to three groups.
 
-**Step 2.** For your biggest group, write one reusable video script in the five parts (lesson 21), without a company name.
+**Step 2.** For your biggest group, write one reusable video script in the five parts ([[job-search/21-intro-videos|lesson 21]]), without a company name.
 
 **Step 3.** Record it, and choose one piece of past work for that group.
 
@@ -205,7 +205,7 @@ You can explain why both extremes fail, say what changes between personalised an
 ## About this lesson
 <!-- bite: d8b02731-36c5-47dd-9ea5-0376858c413b -->
 
-- **Level:** beginner. Lesson 23 of [[job-search/index|Job Search]], part 6 (outreach).
+- **Level:** beginner. Part of [[job-search/index|Job Search]], part 6 (outreach).
 - **Source:** A Timmy's job search video, Module 6: personalised against targeted reusable outreach (why not every opportunity gets the same effort, what changes in the opening, video, proof and closing, grouping by similar need with his media buyer B2B and B2C example and his backend-by-stack example, and his advice to keep moving). The Node.js and Java stacks are ours, for his unnamed "particular stack". The wedding baker picture and the quiz examples are ours.
 - **Pictures:** made by `scripts/diagrams/jobsearch.py`.
 - **Written:** 2026-12-15, in our own words from the video.

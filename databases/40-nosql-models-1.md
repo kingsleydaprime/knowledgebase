@@ -120,7 +120,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Not Only SQL. The label covers a family of shapes that sit beside SQL, not a single replacement for it — lesson 06's tables remain the default for unplanned questions and joins.
+   Not Only SQL. The label covers a family of shapes that sit beside SQL, not a single replacement for it — [[databases/06-the-relational-model-1|lesson 06]]'s tables remain the default for unplanned questions and joins.
 
    </details>
 

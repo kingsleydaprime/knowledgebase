@@ -35,7 +35,7 @@ Think of threading a ruler through six pins on a board, one pin per day, higher 
 ## Where we stopped
 <!-- bite: 4e494b64-75af-4401-8d2d-f5b996e583bc -->
 
-The capstone thread by name: fixture counts and success rate $\frac{3}{4}$ from capstone 1, one seeded simulation settling near $0.75$ from capstone 2, and behind both, lesson 06's fitted frame. This lesson adds the last piece — six generated daily counts, one exact fit, one honest report. Still no cumulative tree is claimed: the programme is assembled from named fragments across lessons, and the filling left to you is the Practice.
+The capstone thread by name: fixture counts and success rate $\frac{3}{4}$ from capstone 1, one seeded simulation settling near $0.75$ from capstone 2, and behind both, [[languages/12-r/06-modelling-real-data|lesson 06]]'s fitted frame. This lesson adds the last piece — six generated daily counts, one exact fit, one honest report. Still no cumulative tree is claimed: the programme is assembled from named fragments across lessons, and the filling left to you is the Practice.
 
 ## Terms used in this lesson
 <!-- bite: 017c0a43-27d8-4881-a3b3-b6d09c5b8a6e -->
@@ -139,7 +139,7 @@ Day $9$ fitted: $\frac{112}{15} + \frac{16}{5} \times 9 = \frac{112}{15} + \frac
 ## The R in this lesson
 <!-- bite: 8f15b874-2baa-49a8-a1f1-260fb5122e0d -->
 
-1. **Frame**: `day_frame <- data.frame(x = 1:6, y = c(12, 12, 18, 20, 22, 28))` — fragment from lesson 02's shapes.
+1. **Frame**: `day_frame <- data.frame(x = 1:6, y = c(12, 12, 18, 20, 22, 28))` — fragment from [[languages/12-r/02-vectors-and-data-frames|lesson 02]]'s shapes.
 2. **Fit**: `model <- lm(y ~ x, data = day_frame)` — fragment; should return intercept $\frac{112}{15}$ and slope $\frac{16}{5}$ on this data.
 3. **Interrogate**: `summary(model)` — fragment; the place fitted values, residuals and explained share are reported in a real session.
 4. **Draw**: `plot(y ~ x, data = day_frame)` with `abline(model)` — fragments; the picture above is drawn from computed values and labelled modelled-not-R-plot.
@@ -298,6 +298,6 @@ Six generated counts fitted exactly: slope $\frac{16}{5}$, intercept $\frac{112}
 ## About this lesson
 <!-- bite: 7e549a82-a720-4d5c-9dc5-498136895205 -->
 
-- **Not run yet:** no R and no Rscript exist on the authoring machine (one bounded recheck: `which Rscript R` found nothing; `/usr/lib/R` and `/opt/R*` do not exist; nothing was installed or downloaded), so `day_frame`, `model <- lm(y ~ x, ...)` and every plot call above are fragments — what they should return or draw, never recorded R behaviour. The numbers are computed in pure Python in `scripts/diagrams/r_course.py` on generated teaching data ($y = 8 + 3x + \text{noise}$, noise $1, -2, 1, 0, -1, 2$): slope $\frac{16}{5}$, intercept $\frac{112}{15}$, fitted $\frac{32}{3}$ to $\frac{80}{3}$, residuals summing to $0$, $\sum e^2 = \frac{152}{15}$, $R^2 = \frac{336}{355} \approx 0.946$, day-$9$ fitted $\frac{544}{15}$ flagged extrapolation — asserted there before drawing, and the picture is labelled modelled-not-R-plot in title, text and caption. Extraction in this subject means the lesson fences' modelled traces re-verified by re-running the script models, exactly as stated here: no R extraction run is claimed without an interpreter. A LIVE-style queue entry puts the first real R run of lessons 01–09 first among its risks: install R, record `Rscript --version`, run everything, and confirm `lm()` returns these coefficients to rounding.
+- **Not run yet:** no R and no Rscript exist on the authoring machine (one bounded recheck: `which Rscript R` found nothing; `/usr/lib/R` and `/opt/R*` do not exist; nothing was installed or downloaded), so `day_frame`, `model <- lm(y ~ x, ...)` and every plot call above are fragments — what they should return or draw, never recorded R behaviour. The numbers are computed in pure Python in `scripts/diagrams/r_course.py` on generated teaching data ($y = 8 + 3x + \text{noise}$, noise $1, -2, 1, 0, -1, 2$): slope $\frac{16}{5}$, intercept $\frac{112}{15}$, fitted $\frac{32}{3}$ to $\frac{80}{3}$, residuals summing to $0$, $\sum e^2 = \frac{152}{15}$, $R^2 = \frac{336}{355} \approx 0.946$, day-$9$ fitted $\frac{544}{15}$ flagged extrapolation — asserted there before drawing, and the picture is labelled modelled-not-R-plot in title, text and caption. Extraction in this subject means the lesson fences' modelled traces re-verified by re-running the script models, exactly as stated here: no R extraction run is claimed without an interpreter. A LIVE-style queue entry puts the first real R run of [[languages/12-r/01-installing-and-setting-up-r|lesson 01]]–[[languages/12-r/09-capstone-3-fitting-and-reporting-logwatch|lesson 09]] first among its risks: install R, record `Rscript --version`, run everything, and confirm `lm()` returns these coefficients to rounding.
 - **Level:** Beginner. Capstone lesson 3 of 3 in [[languages/12-r/index|R]]: fitting the daily counts and reporting the assembled programme.
 - **Sources:** planned from the GEG 222 outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide.

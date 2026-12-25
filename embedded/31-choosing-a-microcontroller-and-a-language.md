@@ -35,7 +35,7 @@ Choosing the language is like choosing the drivers' common language: it must be 
 
 - **I/O:** enough GPIO pins, with room for one or two more.
 - **Peripherals:** the timers, ADC channels and resolution, PWM outputs, UART, SPI, I²C, CAN or USB the job needs.
-- **Memory:** Flash for the program and RAM for the data (lesson 25), with a margin of about a third.
+- **Memory:** Flash for the program and RAM for the data ([[embedded/25-memory-on-a-small-chip|lesson 25]]), with a margin of about a third.
 - **Speed and word size:** 8-bit for simple control; 32-bit for signal processing, networking or heavy arithmetic.
 - **Power:** sleep current and wake-up time for battery devices.
 - **Cost and availability:** unit price at the production quantity, and whether it can be bought for years.
@@ -45,7 +45,7 @@ Choosing the language is like choosing the drivers' common language: it must be 
 ## Worked example: a chip for the washing machine
 <!-- bite: 926e13a7-a7cc-484d-b461-bf4ab9c0420b -->
 
-**The needs (lesson 22):** about 10 outputs (relays, valve, pump, heater, lock, buzzer, LEDs), 5 digital inputs (door, buttons, selector), 2 analogue inputs (temperature, level), 1 PWM (spin speed), 3 timers, a watchdog, good noise immunity, very low cost.
+**The needs ([[embedded/22-state-machines-and-event-driven-firmware|lesson 22]]):** about 10 outputs (relays, valve, pump, heater, lock, buzzer, LEDs), 5 digital inputs (door, buttons, selector), 2 analogue inputs (temperature, level), 1 PWM (spin speed), 3 timers, a watchdog, good noise immunity, very low cost.
 
 **Check a PIC18F452:** over 30 I/O pins (enough, with spare); 10-bit ADC with 8 channels (2 needed); CCP for PWM; four timers; a watchdog and brown-out reset; 32 KB Flash and 1536 bytes RAM (a state machine needs a few kilobytes and a few hundred bytes); low cost; free MPLAB X and XC8.
 

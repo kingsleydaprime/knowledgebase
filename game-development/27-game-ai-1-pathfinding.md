@@ -176,6 +176,6 @@ You can run A* by hand with $f = g + h$, explain why Manhattan distance is a saf
 ## About this lesson
 <!-- bite: 977810ec-e020-4a30-8c19-1084410a94f4 -->
 
-- **Level:** intermediate. Core lesson 27 of [[game-development/index|Game Development]]. A* is a graph search: [[dsa/02-data-structures/09-graphs/06-algorithms/02-dijkstra|Dijkstra]] is A* with $h = 0$ and costs on the edges.
+- **Level:** intermediate. A core lesson of [[game-development/index|Game Development]]. A* is a graph search: [[dsa/02-data-structures/09-graphs/06-algorithms/02-dijkstra|Dijkstra]] is A* with $h = 0$ and costs on the edges.
 - **Checked:** the 7-step path with 13 cells opened against 21, and the market's 14 steps with 30 opened against 57, are asserted by `scripts/diagrams/gamedev3d.py`, which runs A* and breadth-first search on both grids.
 - **Written:** 2026-12-09, partly from the August 2026 note "Game AI".

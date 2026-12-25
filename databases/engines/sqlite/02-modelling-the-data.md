@@ -39,7 +39,7 @@ Think of type affinity as the counter form at Mama Put's till having soft pencil
 ## Where we stopped
 <!-- bite: aadbf015-4212-4c21-bb97-316470851e3a -->
 
-Lesson 01 ended with an empty file, a proven version (3.51.2 scratch) and foreign keys off. This lesson creates all five tables and seeds 5 customers, 6 dishes, 10 tag rows, 8 orders and 7 payments: the dataset every later lesson uses until lesson 04 grows a bigger copy.
+[[databases/engines/sqlite/01-installing-sqlite-and-connecting|Lesson 01]] ended with an empty file, a proven version (3.51.2 scratch) and foreign keys off. This lesson creates all five tables and seeds 5 customers, 6 dishes, 10 tag rows, 8 orders and 7 payments: the dataset every later lesson uses until [[databases/engines/sqlite/04-indexes|lesson 04]] grows a bigger copy.
 
 ## Terms used in this lesson
 <!-- bite: 5bec42a3-6e57-4a86-9ee4-c295d07f4f12 -->
@@ -49,7 +49,7 @@ Lesson 01 ended with an empty file, a proven version (3.51.2 scratch) and foreig
 3. **STRICT table**: This is a table declared with the `STRICT` keyword, which permits only the type names `INT`, `INTEGER`, `REAL`, `TEXT`, `BLOB` and `ANY`, and refuses values whose storage class does not fit the column.
 4. **Rowid**: This is each row's hidden integer address in an ordinary table. An `INTEGER PRIMARY KEY` column is an alias for it. Tables declared `WITHOUT ROWID` have no rowid at all.
 5. **Generated column**: This is a column SQLite computes from other columns on every read or write, declared `GENERATED ALWAYS AS (expression)` with `VIRTUAL` or `STORED` storage. You may not write into it yourself.
-6. **JSON text**: This is a `TEXT` column holding a JSON document, JSON being JavaScript Object Notation. SQLite reads inside it with functions such as `json_extract`, which lesson 03 uses; there is no binary JSON type and no array type anywhere in this engine.
+6. **JSON text**: This is a `TEXT` column holding a JSON document, JSON being JavaScript Object Notation. SQLite reads inside it with functions such as `json_extract`, which [[databases/engines/sqlite/03-querying|lesson 03]] uses; there is no binary JSON type and no array type anywhere in this engine.
 
 ## 1. The affinity lab: five preferences, in pencil
 <!-- bite: 13252f81-e9c3-4ea8-983e-07e4361eeb88 -->
@@ -91,7 +91,7 @@ Create the tables in dependency order, customers and dishes first, then tags, or
 PRAGMA foreign_keys = ON;
 ```
 
-That pragma is per-connection and off by default (lesson 01 read 0); without it the keys below are documentation only (worked example 3). Then:
+That pragma is per-connection and off by default ([[databases/engines/sqlite/01-installing-sqlite-and-connecting|lesson 01]] read 0); without it the keys below are documentation only (worked example 3). Then:
 
 ```sql
 CREATE TABLE customers (
@@ -120,7 +120,7 @@ CREATE TABLE dish_tags (
 ) WITHOUT ROWID, STRICT;
 ```
 
-Three PostgreSQL substitutions, stated once because everything later leans on them. No array type: tags live in `dish_tags`, stored `WITHOUT ROWID` because the (dish, tag) key is the storage. No `jsonb`: nutrition and preferences are JSON text read with `json_extract`. No timestamptz: `created_at` is `TEXT` holding a UTC ISO-8601 string ending in `Z`, sorting correctly within one format and converting to Lagos by an explicit one-hour shift (lesson 03). Money stays whole naira in `INTEGER`.
+Three PostgreSQL substitutions, stated once because everything later leans on them. No array type: tags live in `dish_tags`, stored `WITHOUT ROWID` because the (dish, tag) key is the storage. No `jsonb`: nutrition and preferences are JSON text read with `json_extract`. No timestamptz: `created_at` is `TEXT` holding a UTC ISO-8601 string ending in `Z`, sorting correctly within one format and converting to Lagos by an explicit one-hour shift ([[databases/engines/sqlite/03-querying|lesson 03]]). Money stays whole naira in `INTEGER`.
 
 ```sql
 CREATE TABLE orders (
@@ -263,7 +263,7 @@ Selecting `rowid` from `dish_tags` answers `no such column: rowid`: no hidden ad
 
 - **Affinity guides conversion; it is not a type system.** Defence in depth is `STRICT` plus `CHECK`, which is why the canonical schema declares both.
 - **JSON text answers extraction, not joins.** Facts you must join against belong in columns and tables, as tags do here.
-- **Status as checked text is a teaching schema.** Renaming a status later is a migration (lesson 10).
+- **Status as checked text is a teaching schema.** Renaming a status later is a migration ([[databases/engines/sqlite/10-from-a-backend|lesson 10]]).
 - **One payment row per order is simplified.** Real providers retry; the `UNIQUE` keeps the dataset countable.
 
 ## Check your understanding
@@ -289,7 +289,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Model answer: SQLite has no timezone-aware timestamp type. A `DATE` or `DATETIME` declaration lands on `NUMERIC` affinity and stores text anyway, so the subject chooses the format deliberately: one UTC text format that sorts and compares as text, shifted explicitly for Lagos reporting in lesson 03.
+   Model answer: SQLite has no timezone-aware timestamp type. A `DATE` or `DATETIME` declaration lands on `NUMERIC` affinity and stores text anyway, so the subject chooses the format deliberately: one UTC text format that sorts and compares as text, shifted explicitly for Lagos reporting in [[databases/engines/sqlite/03-querying|lesson 03]].
    </details>
 
 3. <!-- q: exact id="332f2c09" answer="32" -->
@@ -391,4 +391,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 32770dd5-4148-47e5-954c-2ced0aad1799 -->
 
-**Level:** Beginner. Lesson 02 of the SQLite subject. Covers the five affinities with `typeof` probes, the `BOOLEAN`/`DATE` fall-through, `STRICT` refusals, the five canonical tables (UTC text times, JSON text, `WITHOUT ROWID` tags), generated columns, `AUTOINCREMENT` versus reuse, and the per-connection `foreign_keys` switch. All run on scratch 3.51.2 via Python: affinity rows, seed counts 5, 6, 10, 8, 7 (32), the real-price and delivery refusals, code-787 foreign-key refusal with the pragma on (happy insert with it off), the generated label, and the missing-rowid error. The shell was absent here, so shell display is labelled, not claimed.
+**Level:** Beginner. Part of the SQLite subject. Covers the five affinities with `typeof` probes, the `BOOLEAN`/`DATE` fall-through, `STRICT` refusals, the five canonical tables (UTC text times, JSON text, `WITHOUT ROWID` tags), generated columns, `AUTOINCREMENT` versus reuse, and the per-connection `foreign_keys` switch. All run on scratch 3.51.2 via Python: affinity rows, seed counts 5, 6, 10, 8, 7 (32), the real-price and delivery refusals, code-787 foreign-key refusal with the pragma on (happy insert with it off), the generated label, and the missing-rowid error. The shell was absent here, so shell display is labelled, not claimed.

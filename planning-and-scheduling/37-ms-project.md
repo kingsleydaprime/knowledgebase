@@ -37,12 +37,12 @@ Think of a drawing office that owns a very fast adding machine. You hand the dra
 ## Terms used in MS Project
 <!-- bite: 91f60b35-1d45-4ef8-b9e6-ee2b37a448eb -->
 
-1. **Task**: This is one piece of work with a duration, entered in task order from the WBS (lesson 06). Summary tasks group detail tasks; the work sits in the detail tasks.
-2. **Link (predecessor)**: This is the dependency entered between tasks, usually finish-to-start (lesson 12). The schedule is computed from links, not from row order.
+1. **Task**: This is one piece of work with a duration, entered in task order from the WBS ([[planning-and-scheduling/06-work-breakdown-structure|lesson 06]]). Summary tasks group detail tasks; the work sits in the detail tasks.
+2. **Link (predecessor)**: This is the dependency entered between tasks, usually finish-to-start ([[planning-and-scheduling/12-precedence-relationships-1|lesson 12]]). The schedule is computed from links, not from row order.
 3. **Baseline**: This is a saved copy of the plan's dates (and costs) at one moment, kept unchanged so later progress can be compared against it.
 4. **Resource**: This is a worker or machine assigned to tasks with an amount per task, so loading and overallocation (more assigned than exists) become visible.
 5. **Actuals (progress)**: This is what really happened entered against tasks — actual starts and finishes, remaining duration, or percent complete — compared by the tool with the baseline.
-6. **Critical path flag**: This is the tool's marking of zero-float tasks (lesson 15), recomputed whenever a link, duration or actual changes.
+6. **Critical path flag**: This is the tool's marking of zero-float tasks ([[planning-and-scheduling/15-critical-path-method-2|lesson 15]]), recomputed whenever a link, duration or actual changes.
 
 ## Step 1 and 2: enter tasks, then link them
 <!-- bite: d7408ebc-1048-4d00-832b-c05a98e0a852 -->
@@ -55,9 +55,9 @@ Enter the tasks in WBS order with their durations, then add the links. Two habit
 ## Worked example 1: the fence entered and scheduled
 <!-- bite: 720a9f2f-4ebc-4c15-a376-2d48cc90100a -->
 
-**Formula.** The same CPM passes as lessons 14 and 15, run by the tool on the entered data.
+**Formula.** The same CPM passes as [[planning-and-scheduling/14-critical-path-method-1|lesson 14]] and [[planning-and-scheduling/15-critical-path-method-2|lesson 15]], run by the tool on the entered data.
 
-**Knowns:** the fence tasks, durations and predecessors from lesson 08: A Dig holes $3$; B Buy wood $2$ after A; C Buy gate $1$ after A; D Erect fence $3$ after B; E Buy paint $1$ after C; F Erect gate $1$ after D and E; G Paint fence $2$ after F; H Paint gate $1$ after G.
+**Knowns:** the fence tasks, durations and predecessors from [[planning-and-scheduling/08-network-diagrams-1|lesson 08]]: A Dig holes $3$; B Buy wood $2$ after A; C Buy gate $1$ after A; D Erect fence $3$ after B; E Buy paint $1$ after C; F Erect gate $1$ after D and E; G Paint fence $2$ after F; H Paint gate $1$ after G.
 
 **Want:** the computed finish and critical path, read back from the tool $=$ ?
 
@@ -75,20 +75,20 @@ Enter the tasks in WBS order with their durations, then add the links. Two habit
 | G Paint fence | $2$ | F | Days $9$–$11$ |
 | H Paint gate | $1$ | G | Days $11$–$\mathbf{12}$ |
 
-Read back from the tool: finish day $\mathbf{12}$, critical path **A-B-D-F-G-H** — the hand results of lessons 14 and 15, obtained without a single pass by hand. The value of the tool is not the answer (you already had it) but that the *next* change is also free, which worked example 3 uses.
+Read back from the tool: finish day $\mathbf{12}$, critical path **A-B-D-F-G-H** — the hand results of [[planning-and-scheduling/14-critical-path-method-1|lesson 14]] and [[planning-and-scheduling/15-critical-path-method-2|lesson 15]], obtained without a single pass by hand. The value of the tool is not the answer (you already had it) but that the *next* change is also free, which worked example 3 uses.
 
 ## Worked example 2: resources entered, overallocation flagged
 <!-- bite: 3e204c6d-9a6e-4b79-9d5c-58e0fe18b002 -->
 
 **Formula.** Loading per day $=$ sum of assigned workers over running tasks; overallocation is any day the total exceeds the crew available.
 
-**Knowns:** the example 1 schedule with lesson 27's worker numbers — A $3$, B $2$, C $2$, D $1$, E $2$, F $2$, G $2$, H $1$ — and a crew of $3$.
+**Knowns:** the example 1 schedule with [[planning-and-scheduling/27-resources-1|lesson 27]]'s worker numbers — A $3$, B $2$, C $2$, D $1$, E $2$, F $2$, G $2$, H $1$ — and a crew of $3$.
 
 **Want:** the loading profile and the overallocated days $=$ ?
 
 Assign those numbers and the tool builds the loading profile and flags overallocation wherever assigned workers exceed the crew that exists. With a crew of $3$, days $3$ to $5$ are overallocated: B and C together need $4$ workers on day $3$ to $4$, and B with E need $4$ on day $4$ to $5$.
 
-The fixes are the ones this subject taught, now applied inside the tool: smooth C and E within their float (lesson 29), or level by delaying work past float and accepting a later finish (lessons 32–33). The tool displays the clash and can suggest levelling; *which* move is right remains the planner's judgement.
+The fixes are the ones this subject taught, now applied inside the tool: smooth C and E within their float ([[planning-and-scheduling/29-smoothing-and-levelling|lesson 29]]), or level by delaying work past float and accepting a later finish ([[planning-and-scheduling/32-brooks-algorithm-1|lesson 32]]–[[planning-and-scheduling/33-brooks-algorithm-2|lesson 33]]). The tool displays the clash and can suggest levelling; *which* move is right remains the planner's judgement.
 
 ## Worked example 3: save the baseline, then work slips
 <!-- bite: 410657bf-0c78-4bbd-898b-312031e6cecc -->
@@ -117,7 +117,7 @@ Read the pairs: A, C and E sit exactly on their baseline bars; B, D, F, G and H 
 | G Paint fence | Days $9$–$11$ | Days $10$–$12$ |
 | H Paint gate | Days $11$–$12$ | Days $12$–$\mathbf{13}$ |
 
-Forecast finish day $\mathbf{13}$: a $\mathbf{+1}$ **day** variance against baseline, because B is critical — lesson 15's rule, now read off the tool instead of recomputed. E slips nothing: its chain (A-C-E) still finishes into F with float to spare, which the chart shows as C and E's forecast bars sitting on their baselines.
+Forecast finish day $\mathbf{13}$: a $\mathbf{+1}$ **day** variance against baseline, because B is critical — [[planning-and-scheduling/15-critical-path-method-2|lesson 15]]'s rule, now read off the tool instead of recomputed. E slips nothing: its chain (A-C-E) still finishes into F with float to spare, which the chart shows as C and E's forecast bars sitting on their baselines.
 
 ## Common pitfalls
 <!-- bite: 7eed6ab9-e867-4722-80be-036d39d8d3fb -->
@@ -126,15 +126,15 @@ Forecast finish day $\mathbf{13}$: a $\mathbf{+1}$ **day** variance against base
 2. **Dragging bars instead of editing links and durations.** Dates are computed outputs; forcing them fights the network and hides broken logic.
 3. **Tracking without a baseline.** Editing the plan in place erases the comparison; baseline first, then enter actuals against it.
 4. **Entering percent complete and trusting it.** Percent complete is an estimate typed by a person; actual starts and finishes plus remaining duration track what really happened.
-5. **Ignoring overallocation flags.** A schedule needing $4$ workers with a crew of $3$ is the lesson 27 impossibility, however neatly the Gantt chart draws it.
+5. **Ignoring overallocation flags.** A schedule needing $4$ workers with a crew of $3$ is the [[planning-and-scheduling/27-resources-1|lesson 27]] impossibility, however neatly the Gantt chart draws it.
 6. **Following another version's clicks.** Menus and labels differ by version; transfer the concepts (tasks, links, baseline, actuals), not somebody else's screenshots.
 
 ## Limits: what the software will not do for you
 <!-- bite: eeefc9f5-94ae-4beb-93c3-d98018e15fb2 -->
 
-- **It computes logic, it does not supply it.** Wrong predecessors, guessed durations and missing tasks pass through the passes untouched — lessons 06 to 15 remain the planner's job.
+- **It computes logic, it does not supply it.** Wrong predecessors, guessed durations and missing tasks pass through the passes untouched — [[planning-and-scheduling/06-work-breakdown-structure|lesson 06]] to [[planning-and-scheduling/15-critical-path-method-2|lesson 15]] remain the planner's job.
 - **Features and labels vary by version.** Manual versus automatic scheduling, field names and levelling controls differ between editions; this lesson's workflow is stated in version-neutral concepts for that reason.
-- **A baseline is a photograph, not a freeze.** Re-saving over it destroys the variance history earned value (lesson 39) depends on. Save a new baseline only as a deliberate, recorded decision.
+- **A baseline is a photograph, not a freeze.** Re-saving over it destroys the variance history earned value ([[planning-and-scheduling/39-earned-value|lesson 39]]) depends on. Save a new baseline only as a deliberate, recorded decision.
 
 ## Check your understanding
 <!-- bite: f69b275d-5bcc-4567-9f6e-f2bfcb14b1c3 -->
@@ -178,7 +178,7 @@ Try each one before you open the answer.
    Why must a baseline be saved before progress is entered, rather than edited as the work proceeds?
    <details><summary>Answer</summary>
 
-   Without the saved plan there is nothing to compare actuals against: editing durations and dates in place rewrites history, the slip becomes invisible, and earned value (lesson 39) loses its planned values. The baseline freezes the promise so variance can be measured.
+   Without the saved plan there is nothing to compare actuals against: editing durations and dates in place rewrites history, the slip becomes invisible, and earned value ([[planning-and-scheduling/39-earned-value|lesson 39]]) loses its planned values. The baseline freezes the promise so variance can be measured.
 
    </details>
 
@@ -221,6 +221,6 @@ You can enter a network, read back its finish and critical path, save a baseline
 
 **Level:** Intermediate. **Covers:** MS Project as a planning tool in version-neutral concepts — enter tasks and links, read the computed schedule, assign resources and face overallocation, save a baseline, and track against it — traced on the fence project.
 
-**Where it sits:** lesson 37 of 41, in part 8 (other planning tools).
+**Where it sits:** in part 8 (other planning tools).
 
 **Source:** planned from the SSG 521 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide; the stub's brief was *building, scheduling and tracking a project in Microsoft Project*. Written 2026-12-13 from that brief: the workflow is stated in concepts shared across versions, with no version-specific menu steps or prices invented, and every number (the fence finish, critical path, loading peak and one-day slip) is asserted in `scripts/diagrams/planning_scheduling.py`.

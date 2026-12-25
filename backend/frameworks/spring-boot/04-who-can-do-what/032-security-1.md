@@ -801,4 +801,4 @@ But nothing limits how *big* or how *slow* a request may be. And Mama wants phot
 <!-- bite: b90ced4f-8bc4-4e37-a7f9-04f08092083e -->
 
 - **Run:** 2026-12-24, on Spring Boot 4.2.1, Java 21.0.13 and PostgreSQL 18.6, with 256 MB for the app. All the tests pass, and the answers and times shown are from real runs. We built the version that counts after checking and watched all 20 guesses get in. **Not run:** the browser part of practice task 3 (we sent the `Origin` header with `curl` instead), and `Strict-Transport-Security`, which needs an HTTPS connection.
-- **Level:** Intermediate → Advanced. Lesson 32, part 1 of 2 on security, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers security headers, the order of filters, CORS, token buckets, a limit for each address, and login limits that hold when many guesses arrive together.
+- **Level:** Intermediate → Advanced. Part 1 of 2 on security, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers security headers, the order of filters, CORS, token buckets, a limit for each address, and login limits that hold when many guesses arrive together.

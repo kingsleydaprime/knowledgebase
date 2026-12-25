@@ -5,7 +5,7 @@ kind: interview-bank
 
 # C Interview Questions: Memory Layout and Undefined Behaviour
 
-The second round: what allocation promises, how a struct really lies in memory, and where the standard stops promising anything at all. Every programme below was compiled and run under gcc 16.2.1 with `-std=c17 -Wall -Wextra` on the recording machine; the one place behaviour is genuinely modelled rather than measured says so in the answer, carrying lesson 11's labelling discipline. Deliberate crashes ran under `timeout` with exits stated, and no sanitizer output is quoted: sanitizer builds do not link on this machine.
+The second round: what allocation promises, how a struct really lies in memory, and where the standard stops promising anything at all. Every programme below was compiled and run under gcc 16.2.1 with `-std=c17 -Wall -Wextra` on the recording machine; the one place behaviour is genuinely modelled rather than measured says so in the answer, carrying [[languages/04-c/11-undefined-behaviour|lesson 11]]'s labelling discipline. Deliberate crashes ran under `timeout` with exits stated, and no sanitizer output is quoted: sanitizer builds do not link on this machine.
 
 ## Allocation contracts
 
@@ -329,7 +329,7 @@ A colleague pun-reads a `float` through a `uint32_t` cast and calls it fine beca
 
 - The rule: an object may be accessed only through its own type (or a short list of exceptions: `char`, compatible types, aggregates containing them); reading a `float` through `uint32_t *` steps outside it, and the compiler may assume it never happens.
 - The evidence on this build is genuinely boring: the cast printed the same bits as the `memcpy` version at both optimisation levels in the run below — no divergence observed, on this code, at these levels.
-- Boring evidence is not a licence: lesson 11 labels this shape modelled, because the divergence strict aliasing permits needs a larger programme (a store the optimiser reorders or deletes) to appear, and a five-line pun does not exercise it.
+- Boring evidence is not a licence: [[languages/04-c/11-undefined-behaviour|lesson 11]] labels this shape modelled, because the divergence strict aliasing permits needs a larger programme (a store the optimiser reorders or deletes) to appear, and a five-line pun does not exercise it.
 - gcc itself only warns at `-O2` here (`-Wstrict-aliasing`, quoted trimmed) — the warning is the standard's position arriving early, not a measurement.
 - The portable shape is `memcpy` between the objects: bytes are bytes, no type is violated, and the optimiser sees straight through it.
 
@@ -365,7 +365,7 @@ alias_check.c:9: warning: dereferencing type-punned pointer will break strict-al
 **Strong answer covers:**
 
 - Nothing is guaranteed for the one-liner: two unsequenced modifications of `i` in one full expression is undefined behaviour, and gcc says so at compile time (`-Wsequence-point`, quoted below).
-- The recorded run on this build printed `2 1 3` with `i` ending at $3$ — the same triple lesson 11 recorded — but a recorded answer to undefined behaviour is a photograph, not a contract; another compiler, or the same one at another optimisation level, may print anything, including nothing recognisable.
+- The recorded run on this build printed `2 1 3` with `i` ending at $3$ — the same triple [[languages/04-c/11-undefined-behaviour|lesson 11]] recorded — but a recorded answer to undefined behaviour is a photograph, not a contract; another compiler, or the same one at another optimisation level, may print anything, including nothing recognisable.
 - Modern wording replaces "sequence point" with the sequenced-before relation: evaluations are unsequenced, indeterminately sequenced, or sequenced-before (statement boundaries sequence everything before them).
 - Argument evaluation order is likewise unspecified even where the operations themselves are legal, which is why `f(next_id(), next_id())` may print in either order and the fix is separate statements.
 - The sequenced version below is fully determined: separate statements run in order, `first` is $1$, `second` is $2$, `j` ends at $3$.
@@ -408,7 +408,7 @@ sequenced: 1 2 j=3
 - Unsigned overflow, by contrast, wraps modulo $2^n$ by definition; the two rules are different and conflating them is the original sin of the folklore check.
 - The check must come before the operation: `a > INT_MAX - b` tests with arithmetic that cannot itself overflow, and the run below refuses the addition on exactly that test.
 - `__builtin_add_overflow(a, b, &sum)` performs the check as one operation and reports whether it fired; it is a compiler builtin, not standard C, and the lesson names it as such.
-- Lesson 11 recorded the after-the-fact check answering wrongly ($0$) where the pre-check answered rightly ($1$) for (`INT_MAX`, $1$) at both optimisation levels on this build; the shape is therefore left as a labelled fragment here and below, never executed as evidence.
+- [[languages/04-c/11-undefined-behaviour|Lesson 11]] recorded the after-the-fact check answering wrongly ($0$) where the pre-check answered rightly ($1$) for (`INT_MAX`, $1$) at both optimisation levels on this build; the shape is therefore left as a labelled fragment here and below, never executed as evidence.
 
 ```c
 int a = INT_MAX;
@@ -431,7 +431,7 @@ builtin check: overflow, addition refused
 
 **Follow-up:** The folklore check `x + 1 < x` worked in your old build. What entitles the new compiler to break it?
 
-**Detail worth adding:** The assumption licence: having assumed no signed overflow occurs anywhere in the programme, the compiler may reason that `x + 1 < x` is always false (for `x` an `int`) and delete the check outright — lesson 11's recorded $0$ against the pre-check's $1$ is that reasoning made visible. A check written before the operation cannot be assumed away, because nothing undefined has happened yet ([[languages/04-c/11-undefined-behaviour|Undefined Behaviour]]).
+**Detail worth adding:** The assumption licence: having assumed no signed overflow occurs anywhere in the programme, the compiler may reason that `x + 1 < x` is always false (for `x` an `int`) and delete the check outright — [[languages/04-c/11-undefined-behaviour|lesson 11]]'s recorded $0$ against the pre-check's $1$ is that reasoning made visible. A check written before the operation cannot be assumed away, because nothing undefined has happened yet ([[languages/04-c/11-undefined-behaviour|Undefined Behaviour]]).
 
 **Revise:** [[languages/04-c/11-undefined-behaviour|Undefined Behaviour]].
 

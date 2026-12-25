@@ -4,7 +4,7 @@ id: b2ead9c3-7ff3-4c87-a1b7-869b3f37c388
 
 # Optional 014d: sqlc 2 — Orders and the Last Plate
 
-**The sqlc orders store is the orders store moved into `.sql` files and generated code, in place of lesson 013's hand-written pgx transaction.**
+**The sqlc orders store is the orders store moved into `.sql` files and generated code, in place of [[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s hand-written pgx transaction.**
 
 ## Before you start
 <!-- bite: 92085172-2d9e-4583-baab-aa0d62831235 -->
@@ -21,12 +21,12 @@ After this lesson you will be able to:
 ## What the sqlc orders store is
 <!-- bite: a898a8d2-945f-4fd3-941f-9f62984e0f94 -->
 
-The menu runs on generated code; orders still run on lesson 013's transaction. This lesson moves orders into `.sql` files. The menu store already runs on generated code (014c). The orders queries become `TakePortions` as a generated `:one`, the transaction through `WithTx` — with lesson 013's statement intact and no escape hatch needed, because sqlc never invented a query. Then the honest seams: dynamically built listing queries sqlc cannot express, and the two-line CI check that keeps generated code matching committed SQL.
+The menu runs on generated code; orders still run on [[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s transaction. This lesson moves orders into `.sql` files. The menu store already runs on generated code (014c). The orders queries become `TakePortions` as a generated `:one`, the transaction through `WithTx` — with [[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s statement intact and no escape hatch needed, because sqlc never invented a query. Then the honest seams: dynamically built listing queries sqlc cannot express, and the two-line CI check that keeps generated code matching committed SQL.
 
 ## Where we stopped
 <!-- bite: 802a4ffc-c184-4d6c-bb1c-4a1e22488901 -->
 
-The menu runs on generated calls; orders still run on lesson 013's hand-written pgx transaction (`pgx.BeginFunc`, the guarded `UPDATE ... RETURNING price_naira`, `scanOrder`). This lesson moves the orders queries into `.sql` files and rebuilds the store the same way — constructor signature unchanged a second time.
+The menu runs on generated calls; orders still run on [[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s hand-written pgx transaction (`pgx.BeginFunc`, the guarded `UPDATE ... RETURNING price_naira`, `scanOrder`). This lesson moves the orders queries into `.sql` files and rebuilds the store the same way — constructor signature unchanged a second time.
 
 ## Step 1: give orders its own sqlc entry and queries
 <!-- bite: f7e33aaf-6b42-4fff-92dc-efe4f8b58ee1 -->
@@ -45,7 +45,7 @@ Second entry in `sqlc.yaml`, same shape as the menu's:
         emit_interface: true
 ```
 
-`internal/orders/queries/orders.sql` — lesson 013's statements, annotated:
+`internal/orders/queries/orders.sql` — [[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s statements, annotated:
 
 ```sql
 -- name: TakePortions :one
@@ -77,7 +77,7 @@ Three details worth slowing down for. First, `quantity` is a *named* arg used tw
 sqlc generate
 ```
 
-Both packages regenerate. Read `internal/orders/db/orders.sql.go`'s `TakePortions`: the constant at the top is lesson 013's statement with `$1`, `$2` in the right places, and the method around it is `scanDish`'s disciplined cousin. If sqlc had invented a single character of that SQL, this lesson would be shorter and sadder.
+Both packages regenerate. Read `internal/orders/db/orders.sql.go`'s `TakePortions`: the constant at the top is [[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s statement with `$1`, `$2` in the right places, and the method around it is `scanDish`'s disciplined cousin. If sqlc had invented a single character of that SQL, this lesson would be shorter and sadder.
 
 ## Step 2: the orders store on generated code
 <!-- bite: 3dc5c6aa-cc0d-4da8-964f-e2e20b4359ac -->
@@ -167,7 +167,7 @@ func (s *PostgresStore) SetStatus(ctx context.Context, id int64, to Status) (Ord
 }
 ```
 
-Read `PlaceTakingPortions` against lesson 013's `BeginFunc` version. Same statement, same `ErrNoRows` → `ErrNotEnoughPortions` translation, same price handling — `price` now arrives as the generated scalar instead of a `Scan` target. The one mechanical difference: `pgx.BeginFunc` owned the begin/commit/rollback ceremony, while generated code needs a transaction *handle* to bind with `WithTx`, so the ceremony is explicit here — `Begin`, `defer tx.Rollback(ctx)` (harmless after `Commit`), `Commit` at the end. If the process dies between `TakePortions` and `Commit`, the deferred rollback — or the connection closing — discards both statements together, exactly as before.
+Read `PlaceTakingPortions` against [[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s `BeginFunc` version. Same statement, same `ErrNoRows` → `ErrNotEnoughPortions` translation, same price handling — `price` now arrives as the generated scalar instead of a `Scan` target. The one mechanical difference: `pgx.BeginFunc` owned the begin/commit/rollback ceremony, while generated code needs a transaction *handle* to bind with `WithTx`, so the ceremony is explicit here — `Begin`, `defer tx.Rollback(ctx)` (harmless after `Commit`), `Commit` at the end. If the process dies between `TakePortions` and `Commit`, the deferred rollback — or the connection closing — discards both statements together, exactly as before.
 
 ## Seeing it
 <!-- bite: 9ea961dc-746b-4032-9d87-7b201814082c -->
@@ -179,7 +179,7 @@ One transaction handle, generated queries bound to it, the guarded statement ret
 ## Step 3: the one rule the transaction cannot forgive
 <!-- bite: dcc7a886-7b8b-41fd-955d-0d83d6d8e69b -->
 
-Everything in the transaction goes through `q` — the `WithTx(tx)` copy — never `s.q`, which runs on the pool. This is lesson 013's pool-inside-a-transaction trap wearing generated clothes: `s.q.TakePortions` would borrow a *different* connection, outside the transaction, and the rollback would not undo the decrement. The type system will not save you, because both handles have the same methods. The discipline is the same one sentence, third time lucky: inside the transaction, only the transaction's handle.
+Everything in the transaction goes through `q` — the `WithTx(tx)` copy — never `s.q`, which runs on the pool. This is [[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s pool-inside-a-transaction trap wearing generated clothes: `s.q.TakePortions` would borrow a *different* connection, outside the transaction, and the rollback would not undo the decrement. The type system will not save you, because both handles have the same methods. The discipline is the same one sentence, third time lucky: inside the transaction, only the transaction's handle.
 
 `run()` again does not change — `orders.NewPostgresStore(pool)` kept its signature. Race it:
 
@@ -201,9 +201,9 @@ One `201`, one `422` — and, for the skeptic keeping score across detours, this
 
 sqlc generates fixed statements. The listing lessons ahead (017–019) build queries whose *shape* depends on the request: an allow-listed sort column, optional filters assembling different `WHERE` clauses, `IN` lists of chosen size. A `.sql` file cannot be generated from runtime choices, and sqlc offers no dynamic builder — by design; it trades that flexibility for the schema check.
 
-The honest adoption pattern is therefore hybrid *within* the store: sqlc for every fixed query (which is most of a CRUD API, and all of today's stores), hand-written pgx for the genuinely dynamic ones — a store can hold both a pool and a `Queries`, and lesson 017's listing code will say why, in detail, when it builds its first dynamic `WHERE` from an allow-list. Notice this is the same hybrid lesson as GORM's `Raw` and Prisma's `$queryRaw`, arrived at from the other direction: every approach ends up keeping raw SQL *somewhere*, and the skill is choosing where, deliberately, instead of pretending otherwise.
+The honest adoption pattern is therefore hybrid *within* the store: sqlc for every fixed query (which is most of a CRUD API, and all of today's stores), hand-written pgx for the genuinely dynamic ones — a store can hold both a pool and a `Queries`, and [[backend/frameworks/net-http/03-designing-the-api-properly/017-listing-1|lesson 017]]'s listing code will say why, in detail, when it builds its first dynamic `WHERE` from an allow-list. Notice this is the same hybrid lesson as GORM's `Raw` and Prisma's `$queryRaw`, arrived at from the other direction: every approach ends up keeping raw SQL *somewhere*, and the skill is choosing where, deliberately, instead of pretending otherwise.
 
-Two smaller seams, for completeness. sqlc will not write your migrations — your runner from lesson 011 still owns history (generation only *reads* it). And generated code is committed source: teams that skip regeneration drift into "the `.sql` says one thing, the Go runs another" — prevented by the CI check in step 5, not by hope.
+Two smaller seams, for completeness. sqlc will not write your migrations — your runner from [[backend/frameworks/net-http/02-the-core-backend/011-data-with-postgres-1|lesson 011]] still owns history (generation only *reads* it). And generated code is committed source: teams that skip regeneration drift into "the `.sql` says one thing, the Go runs another" — prevented by the CI check in step 5, not by hope.
 
 ## Step 5: keep generated code fresh — the CI check
 <!-- bite: d2eb7fb6-fef5-407f-bb07-abad411d8f03 -->
@@ -215,7 +215,7 @@ sqlc generate
 git diff --exit-code -- internal/
 ```
 
-Run it locally after every query change: a clean diff means committed generated code matches committed queries. In CI the same two lines fail the build on any drift ("regenerate and commit") — the generated-code equivalent of lesson 012's query counting: a mechanical check replacing a memory-based one. (If your CI has no checkout diff to lean on, `sqlc vet` plus this generate-and-diff is the standard pairing; check your version's docs.)
+Run it locally after every query change: a clean diff means committed generated code matches committed queries. In CI the same two lines fail the build on any drift ("regenerate and commit") — the generated-code equivalent of [[backend/frameworks/net-http/02-the-core-backend/012-data-with-postgres-2|lesson 012]]'s query counting: a mechanical check replacing a memory-based one. (If your CI has no checkout diff to lean on, `sqlc vet` plus this generate-and-diff is the standard pairing; check your version's docs.)
 
 Ent and Bun, named back in 014, get their one-paragraph revisit here: **Ent** earns its codegen when your domain is a graph with edge-level authorization rules its privacy layer can enforce — Mama Put's menu/orders are trees of depth one, so it would be ceremony without payoff. **Bun** earns its keep when you want structs-and-builder in Go code *without* a codegen step, accepting ORM behaviour (and its log-counting duties) in exchange. Neither is wrong; both are answers to questions this project hasn't asked yet. sqlc's pitch remains: boring, plain, generated Go around SQL you can read in the repository.
 
@@ -223,7 +223,7 @@ Ent and Bun, named back in 014, get their one-paragraph revisit here: **Ent** ea
 <!-- bite: e1dd0a83-6ad7-41b9-92f8-e8dd61f212a4 -->
 
 1. **`WithTx(tx)`**: generated `Queries.WithTx` returns a copy bound to one `pgx.Tx`. Since a `pgx.Tx` satisfies the same exec/query interfaces as the pool, *every* generated method can run transactionally with no new API to learn.
-2. **Explicit `Begin`/`Commit`/`Rollback`**: `BeginFunc` hid the ceremony because hand-written code only needed the callback. Generated code needs the handle, so the store spells out what lesson 013's helper did for it — and `defer tx.Rollback(ctx)` after `Commit` returns `ErrTxClosed`, ignored by design.
+2. **Explicit `Begin`/`Commit`/`Rollback`**: `BeginFunc` hid the ceremony because hand-written code only needed the callback. Generated code needs the handle, so the store spells out what [[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s helper did for it — and `defer tx.Rollback(ctx)` after `Commit` returns `ErrTxClosed`, ignored by design.
 3. **Scalar `:one`**: a query returning one column generates `(T, error)`, not a struct — `price` arrives ready to multiply. Multi-column `:one` generates the struct, as `CreateOrder` shows.
 4. **Named-arg dedup**: `sqlc.arg('quantity')` used twice is one params field. The generated SQL still binds it at both `$` positions; sqlc numbers them for you.
 
@@ -246,7 +246,7 @@ mama-put/
 ## Common mistakes
 <!-- bite: e9fe6fe9-c03f-4576-a4db-757ac4043521 -->
 
-1. **Calling `s.q` inside the transaction.** Pool queries run outside the tx on a different connection; the rollback won't cover them. Only the `WithTx` handle inside, ever — lesson 013's trap, third costume.
+1. **Calling `s.q` inside the transaction.** Pool queries run outside the tx on a different connection; the rollback won't cover them. Only the `WithTx` handle inside, ever — [[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s trap, third costume.
 2. **Forgetting the deferred rollback's twin: the commit.** `defer tx.Rollback(ctx)` without reaching `Commit` discards everything — including on the success path, if the early returns skip it. Structure the method so the happy path is the only way to commit.
 3. **Editing generated files to "just add a method".** Methods in your own files are fine; edits inside `db/` are overwritten by the next generation. Change the `.sql`.
 4. **Skipping the CI freshness check.** Drift between `.sql` and generated Go is silent, compiles, and ships. Generate-and-diff in CI is two lines; add them before you need them.
@@ -267,12 +267,12 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   `s.q` is bound to the pool, so its statement runs outside the transaction (possibly on another connection) and commits immediately. The rollback covers only what `q` (the `WithTx` handle) did. This is lesson 013's pool-in-transaction trap verbatim — the generated handle doesn't exempt you.
+   `s.q` is bound to the pool, so its statement runs outside the transaction (possibly on another connection) and commits immediately. The rollback covers only what `q` (the `WithTx` handle) did. This is [[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s pool-in-transaction trap verbatim — the generated handle doesn't exempt you.
 
    </details>
 
 2. <!-- q: gap id="7c3a8e39" answers="ErrNoRows" -->
-   `TakePortions` matches no row (too late), so the generated `:one` call returns `pgx.___`, which the store maps to `ErrNotEnoughPortions` — the same translation lesson 012 made in `scanDish`.
+   `TakePortions` matches no row (too late), so the generated `:one` call returns `pgx.___`, which the store maps to `ErrNotEnoughPortions` — the same translation [[backend/frameworks/net-http/02-the-core-backend/012-data-with-postgres-2|lesson 012]] made in `scanDish`.
 
    <details><summary>Answer</summary>
 
@@ -295,11 +295,11 @@ Try each one before you open the answer.
    </details>
 
 4. <!-- q: open id="f65311ec" -->
-   Lesson 017 will need a listing endpoint whose sort column and filters are chosen from an allow-list at request time. Why can't that query live in `orders.sql`, and what does the store do instead?
+   [[backend/frameworks/net-http/03-designing-the-api-properly/017-listing-1|Lesson 017]] will need a listing endpoint whose sort column and filters are chosen from an allow-list at request time. Why can't that query live in `orders.sql`, and what does the store do instead?
 
    <details><summary>Answer</summary>
 
-   sqlc generates fixed statements; a `.sql` file can't be parameterised over *which* columns are sorted or which clauses exist. The store keeps both tools: sqlc for fixed queries, hand-written pgx for the dynamic listing (built from the allow-list, lesson 012's rules). That hybrid is the adoption pattern, not a failure — the same place GORM kept `Raw` and Prisma kept `$queryRaw`, reached from the other side.
+   sqlc generates fixed statements; a `.sql` file can't be parameterised over *which* columns are sorted or which clauses exist. The store keeps both tools: sqlc for fixed queries, hand-written pgx for the dynamic listing (built from the allow-list, [[backend/frameworks/net-http/02-the-core-backend/012-data-with-postgres-2|lesson 012]]'s rules). That hybrid is the adoption pattern, not a failure — the same place GORM kept `Raw` and Prisma kept `$queryRaw`, reached from the other side.
 
    </details>
 
@@ -315,7 +315,7 @@ Try each one before you open the answer.
 ## Practice
 <!-- bite: d6e8d351-ea94-4256-8122-29f5d647d83c -->
 
-1. Add a status-guard query the way lesson 013's practice asked — only allow the next step. In sqlc: `-- name: SetOrderStatusFrom :one` with `UPDATE orders SET status = sqlc.arg('status') WHERE id = sqlc.arg('id') AND status = sqlc.arg('expected') RETURNING ...`. Use it in `SetStatus`, mapping `ErrNoRows` by first checking existence (`Find`): missing order → `ErrOrderNotFound`; existing but wrong step → a `bad-status-change` rule error (define it like 014a's `ErrDishHasOrders`). Regenerate, then double-tap two status changes at once.
+1. Add a status-guard query the way [[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s practice asked — only allow the next step. In sqlc: `-- name: SetOrderStatusFrom :one` with `UPDATE orders SET status = sqlc.arg('status') WHERE id = sqlc.arg('id') AND status = sqlc.arg('expected') RETURNING ...`. Use it in `SetStatus`, mapping `ErrNoRows` by first checking existence (`Find`): missing order → `ErrOrderNotFound`; existing but wrong step → a `bad-status-change` rule error (define it like 014a's `ErrDishHasOrders`). Regenerate, then double-tap two status changes at once.
 2. Run the drift drill: edit a comment inside `orders.sql`'s SQL in a way that changes a generated string (add a harmless clause or change spacing in a literal the generator copies). Run `sqlc generate` and `git diff -- internal/orders/db/` — read the diff it wants. Revert or regenerate-and-commit, and confirm a clean tree passes the CI check.
 
 **Done when** the race gives exactly five `201`s in twenty through generated code, a double-tap cannot skip a status step, the drift drill shows a non-empty diff *before* regeneration-commit and a clean tree after, and `sqlc generate` runs clean from a fresh checkout.

@@ -28,7 +28,7 @@ After this lesson you will be able to:
 
 The same-origin policy is why a random site you visit can't read your bank's page in the next tab, even though both are open in the same browser. Security headers are lines your server adds to every response, asking the browser to switch on more protections: only load scripts from here, only use HTTPS, never let another site frame this page.
 
-Lesson 01 made your code safe with the data it receives. This lesson turns on the protections that live in the user's browser, and shows the one mistake (a careless CORS setting) that quietly turns them all off.
+[[cybersecurity/04-web-security/01-input-validation-and-output-encoding/index|Lesson 01]] made your code safe with the data it receives. This lesson turns on the protections that live in the user's browser, and shows the one mistake (a careless CORS setting) that quietly turns them all off.
 
 ## Think of it like this
 <!-- bite: 9d5b1fd9-f864-480c-b1f9-0b8fab615ec9 -->

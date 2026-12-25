@@ -91,7 +91,7 @@ true
 true 1
 ```
 
-The duplicate `1` collapses; the string `"2"` stays distinct from number `2`. `NaN` is a usable key and member, matching itself — the collection equality lesson 04 promised `Object.is`-style `NaN` handling for. `delete` returns whether anything was removed and shrinks `size`. Neither collection reports a size for plain objects; that gap is half of why `Map` exists.
+The duplicate `1` collapses; the string `"2"` stays distinct from number `2`. `NaN` is a usable key and member, matching itself — the collection equality [[languages/13-javascript/04-operators-coercion-and-equality|lesson 04]] promised `Object.is`-style `NaN` handling for. `delete` returns whether anything was removed and shrinks `size`. Neither collection reports a size for plain objects; that gap is half of why `Map` exists.
 
 **Done when** you can predict the spread of any small `Set` literal, duplicates included.
 
@@ -155,7 +155,7 @@ undefined
 true
 ```
 
-Three object traps from lessons 07 and 19 in one file. The number-then-string writes collide (`"str"` wins, one key). In a `Map`, `"__proto__"` is an ordinary key holding `{x: 1}` and no other object's prototype changes. `JSON.parse` itself is safe — it creates an own `__proto__` property (`true`) — which becomes dangerous only when later code copies keys with assignment into a plain object (lesson 19 measures the merge version). The `Map` is the safe landing zone for arbitrary keys.
+Three object traps from [[languages/13-javascript/07-objects-and-references|lesson 07]] and [[languages/13-javascript/19-json-and-data-caveats|lesson 19]] in one file. The number-then-string writes collide (`"str"` wins, one key). In a `Map`, `"__proto__"` is an ordinary key holding `{x: 1}` and no other object's prototype changes. `JSON.parse` itself is safe — it creates an own `__proto__` property (`true`) — which becomes dangerous only when later code copies keys with assignment into a plain object ([[languages/13-javascript/19-json-and-data-caveats|lesson 19]] measures the merge version). The `Map` is the safe landing zone for arbitrary keys.
 
 **Answer:** keys from outside your code belong in a `Map` (or null-prototype object), never assigned blindly into `{}`.
 
@@ -174,7 +174,7 @@ console.log(new Map(Object.entries({ a: 1 })));
 Map(1) { 'a' => 1 }
 ```
 
-`Object.fromEntries` builds a plain object from entry pairs — string keys only in the result, with the usual object rules waiting. `Object.entries` lists string-keyed pairs, dropping the symbol key (lesson 13's invisibility, in collection form). `new Map(entries)` is the safe direction for arbitrary keys. Converting is a deliberate, visible step; neither direction is a silent identity.
+`Object.fromEntries` builds a plain object from entry pairs — string keys only in the result, with the usual object rules waiting. `Object.entries` lists string-keyed pairs, dropping the symbol key ([[languages/13-javascript/13-symbols-iterators-and-generators|lesson 13]]'s invisibility, in collection form). `new Map(entries)` is the safe direction for arbitrary keys. Converting is a deliberate, visible step; neither direction is a silent identity.
 
 **Answer:** convert at the border where the key kind changes, and know that symbols and non-string keys live only on the `Map` side.
 
@@ -302,7 +302,7 @@ Work each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   `true`, measured in Step 2 — while `[NaN].indexOf(NaN)` was `-1` back in lesson 08.
+   `true`, measured in Step 2 — while `[NaN].indexOf(NaN)` was `-1` back in [[languages/13-javascript/08-arrays-and-their-caveats|lesson 08]].
 
    </details>
 
@@ -353,5 +353,5 @@ Objects remain the right box for fixed, trusted, JSON-shaped records — that is
 ## About this lesson
 <!-- bite: 3cee0c6f-08bf-4f16-af43-820a4fb54f30 -->
 
-- **Level:** Intermediate. Lesson 18 of [[languages/13-javascript/index|JavaScript]]: Map and Set key rules and order, the weak family and its lifetime bargain, and object-to-Map conversion at borders.
+- **Level:** Intermediate. Part of [[languages/13-javascript/index|JavaScript]]: Map and Set key rules and order, the weak family and its lifetime bargain, and object-to-Map conversion at borders.
 - Every output here was run on the authoring machine's recorded Node before printing. Weak-collection disappearance itself is collection-timing behaviour this lesson does not claim to schedule; what was measured is the key-type refusals and the live lookups. Run `node --version` where you work, record it, and run the same files against that record.

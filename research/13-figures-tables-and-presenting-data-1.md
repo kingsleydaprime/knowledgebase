@@ -238,6 +238,6 @@ Recap: readers look at figures first, so your key result is a figure. One point 
 ## About this lesson
 <!-- bite: 6255f4f5-4b30-49ea-98b4-0572dd4e0a65 -->
 
-**Level:** intermediate. Lesson 13 of the research subject, part B (writing it up). Part 1 of 2 on figures, tables and presenting data. It covers figures first, choosing figure, table or sentence, the anatomy of a figure, captions, truncated axes and other misleading charts, and comparing fairly. It moves the running study forward to a claim list in `results.md`: each result marked figure, table or sentence, with a reason.
+**Level:** intermediate. Part of the research subject, part B (writing it up). Part 1 of 2 on figures, tables and presenting data. It covers figures first, choosing figure, table or sentence, the anatomy of a figure, captions, truncated axes and other misleading charts, and comparing fairly. It moves the running study forward to a claim list in `results.md`: each result marked figure, table or sentence, with a reason.
 
 **Sources:** Edward Tufte's *The Visual Display of Quantitative Information* (chartjunk, data-ink); Rougier, Droettboom and Bourne, "Ten Simple Rules for Better Figures" (PLOS Computational Biology, 2014). Written to the course standard on 2026-12-08; the pictures come from `scripts/diagrams/research.py`, which asserts their numbers against the sample study.

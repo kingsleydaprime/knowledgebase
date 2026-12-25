@@ -20,16 +20,16 @@ After this lesson you will be able to:
 ## What testing random numbers means
 <!-- bite: 88262fd2-d0af-4b52-9ae0-44ba85aa8a42 -->
 
-Lesson 20 chose constants for a long period. But how do you know the numbers are not lying? A generator can look fine and still be biased.
+[[systems-simulation/20-random-numbers-3|Lesson 20]] chose constants for a long period. But how do you know the numbers are not lying? A generator can look fine and still be biased.
 
-The tests fall into two groups, one for each property from lesson 18: **uniformity** tests and **independence** tests. This lesson sets up the method and does the first uniformity test, Kolmogorov-Smirnov. Lesson 22 does chi-square for uniformity and autocorrelation for independence.
+The tests fall into two groups, one for each property from [[systems-simulation/18-random-numbers-1|lesson 18]]: **uniformity** tests and **independence** tests. This lesson sets up the method and does the first uniformity test, Kolmogorov-Smirnov. [[systems-simulation/22-testing-random-numbers-2|Lesson 22]] does chi-square for uniformity and autocorrelation for independence.
 
 ## Think of it like this
 <!-- bite: 1e6ff521-8cc1-489c-8483-2483407ee2ba -->
 
 Think of a scales inspector at a market. She does not prove every scale in the market is honest; she puts a known weight on one scale and checks whether the reading is close enough that an honest scale would plausibly give it. Amusingly off readings raise the alarm, and she knows an honest scale will occasionally look a little off by chance.
 
-Testing random numbers is that inspection. You assume the generator is uniform, then ask whether its numbers stray from uniform further than honest numbers plausibly would. **Where the analogy stops working.** A failed scale is simply fixed or seized, while a generator that fails once in twenty tests at the $5\%$ level may be perfectly honest — the test's own false‑alarm rate. Lesson 22 closes with exactly that trap.
+Testing random numbers is that inspection. You assume the generator is uniform, then ask whether its numbers stray from uniform further than honest numbers plausibly would. **Where the analogy stops working.** A failed scale is simply fixed or seized, while a generator that fails once in twenty tests at the $5\%$ level may be perfectly honest — the test's own false‑alarm rate. [[systems-simulation/22-testing-random-numbers-2|Lesson 22]] closes with exactly that trap.
 
 ## Terms used in testing random numbers
 <!-- bite: 5abfd83a-18c5-417a-8d45-1455b18986fe -->
@@ -238,7 +238,7 @@ KS is best for small samples. Next lesson does chi-square, the uniformity test f
 <!-- bite: 889ae40b-697e-4c28-be28-ae387b632e7d -->
 
 - **Failing to reject is the weak outcome.** Small samples pass almost anything, as worked example 3's generous critical value shows; the test only catches problems big enough to see.
-- **Uniformity is half the job.** A perfectly uniform staircase can still come from numbers that predict each other; independence needs lesson 22's tests.
+- **Uniformity is half the job.** A perfectly uniform staircase can still come from numbers that predict each other; independence needs [[systems-simulation/22-testing-random-numbers-2|lesson 22]]'s tests.
 - **One test, one property, one sample.** Lighting on any of the three axes — wrong sample size, wrong property, wrong read of the verdict — makes the same statistic say nothing.
 
 ## Check your understanding
@@ -338,7 +338,7 @@ Sort first, then gaps, on each calculable one.
 
    <details><summary>Answer</summary>
 
-   First, failing to reject only means this sample gave no evidence against uniformity; a better-hidden flaw, or a larger sample, could still expose one. Second, the KS test says nothing about independence: numbers can spread uniformly yet predict each other, which needs the independence tests of lesson 22. Passing one uniformity test on twenty numbers certifies neither property.
+   First, failing to reject only means this sample gave no evidence against uniformity; a better-hidden flaw, or a larger sample, could still expose one. Second, the KS test says nothing about independence: numbers can spread uniformly yet predict each other, which needs the independence tests of [[systems-simulation/22-testing-random-numbers-2|lesson 22]]. Passing one uniformity test on twenty numbers certifies neither property.
 
    </details>
 
@@ -358,7 +358,7 @@ You can set up a uniformity test and carry out the Kolmogorov-Smirnov test. **Ne
 
 **Level:** Intermediate. **Covers:** hypothesis tests for random numbers, Type I error, the Kolmogorov-Smirnov test by hand, and its picture.
 
-**Where it sits:** lesson 21 of 49, part 1 of 2 on testing random numbers.
+**Where it sits:** part 1 of 2 on testing random numbers.
 
 **Source:** the author's own SSG 517 study notes, section 4. The quiz numbers are added for this lesson; the diagram and both D values come from `scripts/diagrams/systems_simulation.py`.
 

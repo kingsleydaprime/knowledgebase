@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What principles 4 to 6 are
 <!-- bite: 23bbf733-356f-4818-936d-8de34eef7636 -->
 
-You know where to aim and what to show. But if you then just apply and wait, aren't you back in the loop from lesson 01? The first three principles decide *where* and *what*. These three decide *how*.
+You know where to aim and what to show. But if you then just apply and wait, aren't you back in the loop from [[job-search/01-what-reviewers-see|lesson 01]]? The first three principles decide *where* and *what*. These three decide *how*.
 
 The lesson ends with a case file: one real application, start to finish, that used all six.
 
@@ -57,7 +57,7 @@ In practice that means three things, each taught in detail later in the subject:
 2. **Reach out with a clear reason**: why them, why you, and what you've brought to prove it (part 6).
 3. **Don't need an advert.** If you'd be a strong fit for a company that isn't hiring publicly, reach out anyway (part 4).
 
-This is the answer to visibility from lesson 01: the reviewer may never open your application, but a short, clear message to the team lead often does get read.
+This is the answer to visibility from [[job-search/01-what-reviewers-see|lesson 01]]: the reviewer may never open your application, but a short, clear message to the team lead often does get read.
 
 ## Principle 5: Let your conviction guide your effort
 <!-- bite: 26357e99-74d7-4be8-b20b-2fe7a150d75d -->
@@ -77,7 +77,7 @@ You still need volume; one perfect application a month is too few. Conviction de
 ## Principle 6: Run a data-driven job search
 <!-- bite: d7ede193-cae7-430d-ba29-3bb3a26fed46 -->
 
-A rejection can feel like a judgement on who you are. But lesson 01 showed what it usually is: a few seconds' look, a headline someone didn't like, a filter you didn't match. **If you run the search on feelings, one bad week stops you. If you run it on data, a bad week is information.**
+A rejection can feel like a judgement on who you are. But [[job-search/01-what-reviewers-see|lesson 01]] showed what it usually is: a few seconds' look, a headline someone didn't like, a filter you didn't match. **If you run the search on feelings, one bad week stops you. If you run it on data, a bad week is information.**
 
 Running it on data means three habits:
 
@@ -99,7 +99,7 @@ Say your tracker shows, over a month: 40 applications and messages, 8 replies, 3
 
 **Interview rate.** Formula: interview rate = interviews ÷ replies. Knowns: interviews = 3, replies = 8; interview rate = ?. Put in the values: $3 \div 8 = 0.375$, which is $37.5\%$.
 
-Now you can see *where* people stop saying yes. Each stage has its own fix, and lesson 28 shows how to read them.
+Now you can see *where* people stop saying yes. Each stage has its own fix, and [[job-search/28-reading-your-numbers|lesson 28]] shows how to read them.
 
 ## The caveat: be good at the work
 <!-- bite: d76fdd1f-75cc-413b-a746-f18eedb6422e -->
@@ -151,11 +151,11 @@ Look at the case file principle by principle:
 
 **Step 1.** Download the tracker template: <https://raw.githubusercontent.com/kingsleydaprime/knowledgebase/main/job-search/data/tracker.csv>. Open it in your spreadsheet app and save it next to your project file.
 
-**Step 2.** For each of your three next roles from lesson 02, decide: high conviction or lower conviction? Write one sentence on why.
+**Step 2.** For each of your three next roles from [[job-search/02-the-six-principles-1|lesson 02]], decide: high conviction or lower conviction? Write one sentence on why.
 
 **Step 3.** Add each role as a row in the tracker: date (leave blank if not sent yet), company, role, conviction. Leave the result columns empty for now.
 
-**Step 4.** For your past applications from lesson 01, add them too, with "dropped at" set to the check you chose.
+**Step 4.** For your past applications from [[job-search/01-what-reviewers-see|lesson 01]], add them too, with "dropped at" set to the check you chose.
 
 **Done when** your tracker has at least three rows with a conviction rating, and your past applications are in it. From now on, every application and every message gets a row the day you send it.
 
@@ -253,7 +253,7 @@ You can state all six principles, set your effort by conviction, work out reply 
 ## About this lesson
 <!-- bite: 37d2fc08-1d45-480f-8270-3153d46ca2ce -->
 
-- **Level:** beginner. Lesson 03 of [[job-search/index|Job Search]], part 1 (how hiring works).
+- **Level:** beginner. Part of [[job-search/index|Job Search]], part 1 (how hiring works).
 - **Source:** A Timmy's job search video, Module 1: principles 4 to 6, the caveat, and the first case file. The case file details (2023, age 19, 300 level, 33,000 views, over 1,000 responses in 24 hours, the four pieces of proof, about three years in the role) are his own account, not independently checked. The tracker numbers are examples for teaching.
 - **Pictures:** made by `scripts/diagrams/jobsearch.py`, which asserts the example rates.
 - **Written:** 2026-12-15, in our own words from the video.

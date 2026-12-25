@@ -30,7 +30,7 @@ After this lesson you will be able to:
 ## Where we stopped
 <!-- bite: d42cc148-64ff-47e5-aa32-9405bd28f5e8 -->
 
-`deployment.yaml` keeps 3 pods and nothing else. Today `server.ts` (shown in full below) answers `/health/ready` and `/health/live`, drains for `DRAIN_MS` after `SIGTERM`, and can be broken on purpose. `deployment-plain.yaml` is lesson 03's Deployment, and the new `deployment.yaml` adds probes, a strategy, a clean stop and resources.
+`deployment.yaml` keeps 3 pods and nothing else. Today `server.ts` (shown in full below) answers `/health/ready` and `/health/live`, drains for `DRAIN_MS` after `SIGTERM`, and can be broken on purpose. `deployment-plain.yaml` is [[backend/13-cloud-and-infrastructure/03-kubernetes-1/index|lesson 03]]'s Deployment, and the new `deployment.yaml` adds probes, a strategy, a clean stop and resources.
 
 ## Think of it like this
 <!-- bite: dfe9aa91-352a-4135-bc5b-b3276febc392 -->

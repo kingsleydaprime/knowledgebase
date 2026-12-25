@@ -124,7 +124,7 @@ Vec3 vec3_to_world(Vec3 local, Vec3 parent_pos, float parent_yaw_degrees, float 
 }
 ```
 
-Why write by hand what raymath already does? Because a module you can test without a window is a module you can trust — and because when a sign ends up in the wrong place later, you will know which sum went wrong. The game code below uses raymath for the drawing demo; from lesson 25 on, the movement modules use this `space3d.c`, whose numbers the test pins.
+Why write by hand what raymath already does? Because a module you can test without a window is a module you can trust — and because when a sign ends up in the wrong place later, you will know which sum went wrong. The game code below uses raymath for the drawing demo; from [[game-development/libraries/raylib/25-moving-relative-to-the-camera|lesson 25]] on, the movement modules use this `space3d.c`, whose numbers the test pins.
 
 ![Turning about y, and a child carried by its parent: scale, then turn, then move](../../images/gd3-axes-and-parent.svg)
 
@@ -282,7 +282,7 @@ market-maze-raylib/
 
 1. **Move first, then turn.** Translating the sign to its world place and *then* rotating it about the origin sends it to (6, 1.8, −7) for the test's stall — the right sums in the wrong order. Scale, turn, move.
 2. **Degrees into raymath.** `Vector3RotateByAxisAngle` takes radians. `yaw * DEG2RAD` converts; `yaw` alone spins the sign five turns per quarter-turn.
-3. **Normalising zero.** A direction built from no keys is the zero vector; dividing by its length is a crash. `vec3_normalize` returns zero for zero — lesson 25 leans on that.
+3. **Normalising zero.** A direction built from no keys is the zero vector; dividing by its length is a crash. `vec3_normalize` returns zero for zero — [[game-development/libraries/raylib/25-moving-relative-to-the-camera|lesson 25]] leans on that.
 4. **Forgetting the scale in a parent.** A scaled-up parent's child sits further out — (7, 2.7, 6.5) in the test, not (7, 1.8, 6).
 
 ## Check your understanding
@@ -330,6 +330,6 @@ You're done when the sign orbits the stall without you touching its code, and th
 <!-- bite: 1c050148-3358-49fa-afc7-26edd9d27c6d -->
 
 - **Not run yet:** the module test is yours to run (`gcc ... test_space3d.c space3d.c`), and the stall demo is yours to watch (`make && ./market-maze`). Listed in `labs/README.md`, "Labs not run yet".
-- **Level:** intermediate. Lesson 21 of 31 in [[game-development/libraries/raylib/index|raylib]].
+- **Level:** intermediate. Part of [[game-development/libraries/raylib/index|raylib]].
 - **Checked:** every number here is asserted by `test_space3d.c` and by `scripts/diagrams/gamedev3d.py` for the shared pictures.
 - **Written:** 2026-12-12.

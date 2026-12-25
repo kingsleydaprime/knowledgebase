@@ -6,7 +6,7 @@ id: 39b50011-85ee-4238-a628-566f3e19f6a1
 
 **Nonlinear optimisation is finding the best answer when the goal or the limits curve, so the best point need not sit at a corner.**
 
-The numbers in the worked example were checked by hand; the SciPy script has not been run yet.
+The numbers in the worked example were checked by hand, and the SciPy script was run on 25 December 2026 (SciPy 1.18.1).
 
 ## Before you start
 <!-- bite: 70c015b2-eb3d-4b1a-ad31-dd9595316c22 -->

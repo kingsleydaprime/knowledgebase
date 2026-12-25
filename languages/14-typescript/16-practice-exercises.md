@@ -9,7 +9,7 @@ id: 645571a8-5c83-4be4-9f21-20d96a39451f
 ## Before you start
 <!-- bite: 215d69d7-ff92-4218-8470-cb611ab75541 -->
 
-You need the whole subject, lessons 00 to 15, with `menu-card` compiling. Keep [[languages/14-typescript/13-the-caveats-collected|13 — The Caveats, Collected]] open beside you; several exercises live there.
+You need the whole subject, [[languages/14-typescript/00-introduction|lesson 00]] to [[languages/14-typescript/15-tooling-emit-and-testing|lesson 15]], with `menu-card` compiling. Keep [[languages/14-typescript/13-the-caveats-collected|13 — The Caveats, Collected]] open beside you; several exercises live there.
 
 After this lesson you will be able to:
 
@@ -77,7 +77,7 @@ Predict before compiling: refused, message naming possibly-null on the read. Typ
 ## Worked example 2: choosing the honest repair
 <!-- bite: b63aa1f8-81a6-48ca-a005-70f6728a6526 -->
 
-**What we know.** An indexed read refuses under `noUncheckedIndexedAccess` (lesson 15 flagged). Three candidate repairs: non-null assertion, guard the length, default with `?? 0`.
+**What we know.** An indexed read refuses under `noUncheckedIndexedAccess` ([[languages/14-typescript/15-tooling-emit-and-testing|lesson 15]] flagged). Three candidate repairs: non-null assertion, guard the length, default with `?? 0`.
 
 Score each against the domain. The assertion spends the flag's promise silently. The default invents a price where none exists. The guard asks the array whether the slot exists: honest, and it narrows for all later code in the branch.
 
@@ -102,11 +102,11 @@ Look at the eight files. The exercises add a scratch folder beside them, and the
 ## The TypeScript in this lesson
 <!-- bite: f6a3b76d-90a1-42ab-8151-1029eabbf9f4 -->
 
-1. Set A predicts verdicts on the shapes of lessons 03 to 08: widening, excess properties, narrowing survivors.
-2. Set B repairs refusals from lessons 06, 07 and 15: guards, widenings, and the two flagged options.
+1. Set A predicts verdicts on the shapes of [[languages/14-typescript/03-basic-types-and-inference|lesson 03]] to [[languages/14-typescript/08-arrays-tuples-and-enums|lesson 08]]: widening, excess properties, narrowing survivors.
+2. Set B repairs refusals from [[languages/14-typescript/06-unions-literals-and-null|lesson 06]], [[languages/14-typescript/07-narrowing-and-control-flow|lesson 07]] and [[languages/14-typescript/15-tooling-emit-and-testing|lesson 15]]: guards, widenings, and the two flagged options.
 3. Set C designs from prose: one discriminated order union, one declaration file, flagged config.
 4. Every exercise scores prediction, message, and repair lines before the solutions lesson opens.
-5. `first([])`-style silences, tuple pushes and enum leaks appear as prediction items, collected in lesson 13.
+5. `first([])`-style silences, tuple pushes and enum leaks appear as prediction items, collected in [[languages/14-typescript/13-the-caveats-collected|lesson 13]].
 6. The scratch `exercises/` folder keeps each refusal attributable to its exercise number.
 
 ## Common pitfalls and traps
@@ -289,4 +289,4 @@ menu-card/
 
 - **Level:** Intermediate → Advanced. **Covers:** prediction sets across the subject's shapes, honest repair choices under strict and flagged settings, and prose-to-types design for an order module and a declaration file.
 - **Verified with tsc:** every compiles/refused claim in this lesson comes from that run (probes: every exercise verdict traces to probes cited in its parent lesson (widening cases2/literal_widen_type.ts, six-operation matrix cases6, narrowing cases2 probes, flagged cases2/noUnchecked_flag.ts and exact_optional_flag.ts, tuple cases/tuple_push.ts); no exercise introduces a new unchecked behaviour claim). TypeScript 5.9.3 from a local `node_modules/typescript` copy, Node v26.13.1 (`tsc --version` printed `Version 5.9.3`), scratch files in `/tmp/opencode/tsprobe/` run with `--strict --target es2022 --module esnext --moduleResolution bundler --noEmit --skipLibCheck` unless the lesson names another flag.
-- *Source: [reference] — the subject's own lessons 02 to 15, exercised; solutions follow in lesson 17.*
+- *Source: [reference] — the subject's own [[languages/14-typescript/02-why-types-what-ts-adds|lesson 02]] to [[languages/14-typescript/15-tooling-emit-and-testing|lesson 15]], exercised; solutions follow in lesson 17.*

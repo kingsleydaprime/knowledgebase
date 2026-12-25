@@ -9,7 +9,7 @@ id: e8499149-6c41-4e5f-adc1-0c15df57e9da
 ## Before you start
 <!-- bite: aa2559f9-9a2a-4e7b-8bec-b0dc75d3d8a9 -->
 
-You have lesson 12's shipped Rooftop Runner in Unity. [[game-development/20-space-and-transforms|Core lesson 20]] explained 3D space and transforms, and the Canvas build's Market Maze (lessons 19–30) is the reference design: same market map, same speeds, same round rules — built the Unity way here.
+You have [[game-development/engines/unity/12-shipping-rooftop-runner|lesson 12]]'s shipped Rooftop Runner in Unity. [[game-development/20-space-and-transforms|Core lesson 20]] explained 3D space and transforms, and the Canvas build's Market Maze ([[game-development/libraries/canvas-threejs/20-into-3d|lesson 20]] to [[game-development/libraries/canvas-threejs/31-shipping-market-maze|lesson 31]]) is the reference design: same market map, same speeds, same round rules — built the Unity way here.
 
 After this lesson you will be able to:
 
@@ -26,7 +26,7 @@ Market Maze begins as a second scene in the same project, with a sky, a sun and 
 
 2D Unity drew sprites where they sat. 3D Unity places every object in a three-dimensional world — position, rotation, scale — and the camera renders whatever its view frustum contains. The scene's **Environment Lighting** skybox supplies the sky and ambient light the whole scene shares; a **Directional Light** is the sun, its parallel rays casting the shadows.
 
-The project renderer changes at exactly this boundary. Lesson 01's template uses the **2D Renderer** asset (built for `SpriteRenderer` and 2D lights); a 3D scene wants the **Universal Renderer** asset (built for lit meshes). Rooftop Runner is already shipped (lesson 12), so swapping the project's renderer now costs nothing that has not been archived: sprites still draw under the Universal Renderer (their materials are unlit), but the Global Light 2D in `Main.unity` stops doing anything there — 2D lights are a 2D-renderer feature. If Rooftop Runner is ever rebuilt under the new renderer, Ada still renders; the per-sprite lighting does not. One project, two games, one renderer at a time — made once, here.
+The project renderer changes at exactly this boundary. [[game-development/engines/unity/01-installing-and-setting-up-unity|Lesson 01]]'s template uses the **2D Renderer** asset (built for `SpriteRenderer` and 2D lights); a 3D scene wants the **Universal Renderer** asset (built for lit meshes). Rooftop Runner is already shipped ([[game-development/engines/unity/12-shipping-rooftop-runner|lesson 12]]), so swapping the project's renderer now costs nothing that has not been archived: sprites still draw under the Universal Renderer (their materials are unlit), but the Global Light 2D in `Main.unity` stops doing anything there — 2D lights are a 2D-renderer feature. If Rooftop Runner is ever rebuilt under the new renderer, Ada still renders; the per-sprite lighting does not. One project, two games, one renderer at a time — made once, here.
 
 ## Terms used in this lesson
 <!-- bite: 5f664d55-3de9-40cc-a18d-d48c012f0f19 -->
@@ -41,7 +41,7 @@ The project renderer changes at exactly this boundary. Lesson 01's template uses
 
 1. In the Project panel, right-click `Assets/Settings` (or create it) → **Create → Rendering → URP Renderer Asset**. Name it `UniversalRendererData`; Unity creates its paired pipeline asset beside it.
 2. **Project Settings → Graphics → Scriptable Render Pipeline Settings**: assign the new pipeline asset. (Its **Renderer List** already references the new renderer data.)
-3. Create the scene: **File → New Scene → Empty Scene**, save it as `Assets/Scenes/Market.unity`. It arrives with a Main Camera and nothing else. Add `Market` to **File → Build Settings → Scenes In Build** now (Open Scene → Add) — lesson 18's restart reloads it by index, and a scene missing from the build list reloads wrong.
+3. Create the scene: **File → New Scene → Empty Scene**, save it as `Assets/Scenes/Market.unity`. It arrives with a Main Camera and nothing else. Add `Market` to **File → Build Settings → Scenes In Build** now (Open Scene → Add) — [[game-development/engines/unity/18-the-shopping-list-and-the-clock|lesson 18]]'s restart reloads it by index, and a scene missing from the build list reloads wrong.
 
 **Done when** opening `Market.unity` shows the 3D Scene view (grid floor, gizmo axes) with the Universal Renderer active — the Console may warn that `Main.unity`'s Global Light 2D is inert under it. Expected, and harmless there; Rooftop Runner's shipped build is unaffected.
 
@@ -84,7 +84,7 @@ public class Market : MonoBehaviour
 }
 ```
 
-`LookAt` points the camera's forward axis (where a camera looks, $+Z$ in Unity's convention — cameras look down their $+Z$ here, opposite of Godot's −Z) at the target; it must be called once the camera exists, which `Start` guarantees. `Rotate` in `Update` is a purely visual spin — no physics body, so the per-frame function is exactly right, unlike Ada's movement in lesson 03.
+`LookAt` points the camera's forward axis (where a camera looks, $+Z$ in Unity's convention — cameras look down their $+Z$ here, opposite of Godot's −Z) at the target; it must be called once the camera exists, which `Start` guarantees. `Rotate` in `Update` is a purely visual spin — no physics body, so the per-frame function is exactly right, unlike Ada's movement in [[game-development/engines/unity/03-gameobjects-components-and-the-game-loop|lesson 03]].
 
 Save the scene, then press **Play** (the open scene runs — Market is not the startup scene yet, and Play always runs what is open).
 
@@ -164,5 +164,5 @@ You're done when Play runs the market scene alone — sky, shadows, ground, spin
 <!-- bite: 862de185-1671-4831-ace7-685f3b489128 -->
 
 - **Not run yet:** written from memory of Unity 6 and not run in the editor, so menu names may differ a little between versions.
-- **Level:** beginner. Lesson 13 of [[game-development/engines/unity/index|Unity]].
+- **Level:** beginner. Part of [[game-development/engines/unity/index|Unity]].
 - **Written:** 2026-12-12.

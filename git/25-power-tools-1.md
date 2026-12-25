@@ -112,7 +112,7 @@ git switch -c feat/sunday-menu
 printf '\n## Sunday\n\n- Jollof rice and chicken\n' >> menu.md
 ```
 
-Now a customer points out that beans, on the menu since lesson 04, has no price: it should be 900, today. Instead of stashing, open a second folder on a new branch:
+Now a customer points out that beans, on the menu since [[git/04-the-three-trees|lesson 04]], has no price: it should be 900, today. Instead of stashing, open a second folder on a new branch:
 
 ```bash
 git fetch
@@ -251,4 +251,4 @@ A worktree is a second working folder on the same repository, so unfinished work
 ## About this lesson
 <!-- bite: f11f5f5b-6f73-4ebc-b532-3c50c8d926d9 -->
 
-**Level:** Advanced. **Covers:** Worktrees and cherry-pick: an urgent fix without disturbing unfinished work, and carrying it to an old release. Part 1 of 2 on Git's power tools. **Position:** Lesson 25 of 28, step 17 of the practice repository. Needs GitHub and `gh`.
+**Level:** Advanced. **Covers:** Worktrees and cherry-pick: an urgent fix without disturbing unfinished work, and carrying it to an old release. Part 1 of 2 on Git's power tools. **Position:** Step 17 of the practice repository. Needs GitHub and `gh`.

@@ -327,7 +327,7 @@ A slide is a full page of bullet text. What is wrong and what replaces it?
 
 <details><summary>Solution</summary>
 
-A text slide makes the audience read instead of listen, and the speaker becomes a caption-reader. The figure carries the result (your figures from lesson 14 are ready-made slides), the slide carries one line, and the speaker carries the explanation — signposted aloud: "Now the result."
+A text slide makes the audience read instead of listen, and the speaker becomes a caption-reader. The figure carries the result (your figures from [[research/14-figures-tables-and-presenting-data-2|lesson 14]] are ready-made slides), the slide carries one line, and the speaker carries the explanation — signposted aloud: "Now the result."
 
 **Revise:** [[research/21-presenting-and-defending|21 — Presenting and Defending]].
 

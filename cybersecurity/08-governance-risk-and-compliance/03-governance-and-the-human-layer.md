@@ -27,7 +27,7 @@ After this lesson you will be able to:
 ## What governance is
 <!-- bite: e01c3b3f-63cd-422c-8190-3032edc3672d -->
 
-Risk management (lesson 1) decides *what* security to do. Governance is how it actually *gets done* — reliably, across an organisation of hundreds of people, over years. You can buy every security tool on the market and still be breached, because security isn't a product you install; it's a **program you run**: someone owns it, there are written rules, people are trained, and someone checks that they comply.
+Risk management ([[cybersecurity/08-governance-risk-and-compliance/01-risk-and-frameworks|lesson 1]]) decides *what* security to do. Governance is how it actually *gets done* — reliably, across an organisation of hundreds of people, over years. You can buy every security tool on the market and still be breached, because security isn't a product you install; it's a **program you run**: someone owns it, there are written rules, people are trained, and someone checks that they comply.
 
 This lesson is the "G" in GRC. It covers the documented **policy hierarchy** (from high-level intent down to exact steps), the **roles** that own the program (up to the CISO), and the **human layer** — because the single most-exploited weakness in every organisation isn't a server, it's a person, and no technical control fixes judgement. By the end you'll have written a small policy set and computed the metric that tells leadership whether it's working.
 
@@ -71,7 +71,7 @@ Each level narrows the one above, from principle to keystroke:
 
 Governance assigns **ownership and accountability**, because "everyone's responsible" means no one is:
 
-1. **The CISO (Chief Information Security Officer)** — owns the security program, sets strategy, and increasingly **reports risk to the board in business terms**. The senior-most security role, and the reason the "justify security to leadership" skill from lesson 1 matters so much.
+1. **The CISO (Chief Information Security Officer)** — owns the security program, sets strategy, and increasingly **reports risk to the board in business terms**. The senior-most security role, and the reason the "justify security to leadership" skill from [[cybersecurity/08-governance-risk-and-compliance/01-risk-and-frameworks|lesson 1]] matters so much.
 2. **Security team roles** — the [[cybersecurity/08-governance-risk-and-compliance/02-certifications-and-career|career tracks]] (SOC, GRC, appsec) that staff the program.
 3. **Data owners** — business leaders accountable for specific data: who may access it, how it's classified.
 4. **Everyone else** — because security is a property of the whole organisation, every employee has a role — which is where the human layer comes in.
@@ -149,7 +149,7 @@ click rate = clicked / sent = 6 / 40 = 0.15 = 15%
 ## Worked example: why the metric matters
 <!-- bite: 6cebbf80-00a7-40c4-bec6-175a90d603f2 -->
 
-A metric turns "are we secure?" from a feeling into something a leader can read. "Our phishing click rate dropped from 22% to 9% over the year, and median patch latency is down to 3 days" is a sentence a CISO can take to the board — and it's what *secures next year's budget*. That loops straight back to lesson 1's senior insight: translating security into business language is the actual job at the top.
+A metric turns "are we secure?" from a feeling into something a leader can read. "Our phishing click rate dropped from 22% to 9% over the year, and median patch latency is down to 3 days" is a sentence a CISO can take to the board — and it's what *secures next year's budget*. That loops straight back to [[cybersecurity/08-governance-risk-and-compliance/01-risk-and-frameworks|lesson 1]]'s senior insight: translating security into business language is the actual job at the top.
 
 The governance loop closes with **audits** (internal and external reviews that verify controls exist and work, feeding SOC 2 / ISO 27001 certification) and **continuous improvement** (the frameworks are cyclical — plan-do-check-act — because threats and systems change, so the program is never "done").
 
@@ -223,7 +223,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The CISO (Chief Information Security Officer). The "report risk to the board in business terms" part connects to lesson 1's point that translating security into business language is the real job at the top of the field — and it's what secures the security budget.
+   The CISO (Chief Information Security Officer). The "report risk to the board in business terms" part connects to [[cybersecurity/08-governance-risk-and-compliance/01-risk-and-frameworks|lesson 1]]'s point that translating security into business language is the real job at the top of the field — and it's what secures the security budget.
 
    </details>
 

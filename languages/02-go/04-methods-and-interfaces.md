@@ -33,7 +33,7 @@ Think of a phone charger port: any charger that physically fits the port works, 
 ## Where we stopped
 <!-- bite: 99eebe85-1df5-4883-acc4-87d705f48c38 -->
 
-`menu/main.go` holds the lesson 03 program: an `[]Item` slice, a price map, sorted names and an availability set. `menu-experiments/` holds nine standalone programs from lessons 02 and 03. This lesson gives `Item` and a new `Menu` type their methods, rewires the program around a consumer-declared price interface, and adds four experiments — receivers and temperatures, interfaces in action, a consumer interface with a fake, and the nil-interface trap run to ground.
+`menu/main.go` holds the [[languages/02-go/03-composite-types|lesson 03]] program: an `[]Item` slice, a price map, sorted names and an availability set. `menu-experiments/` holds nine standalone programs from [[languages/02-go/02-language-fundamentals|lesson 02]] and [[languages/02-go/03-composite-types|lesson 03]]. This lesson gives `Item` and a new `Menu` type their methods, rewires the program around a consumer-declared price interface, and adds four experiments — receivers and temperatures, interfaces in action, a consumer interface with a fake, and the nil-interface trap run to ground.
 
 ## Terms used in this lesson
 <!-- bite: 5384376c-63f0-479d-8898-adba5c2e66f7 -->
@@ -677,7 +677,7 @@ Implicit satisfaction buys decoupling at a price: nothing declares the relations
 ## Before moving on
 <!-- bite: 7702aae9-689a-49f8-bdcf-476d604795e0 -->
 
-Behaviour now lives on the types: items tax and discount themselves, the menu finds its dishes, and the program asks only for the `PriceLookup` list it actually uses — satisfied implicitly, faked freely in tests. One behaviour remains unattached, and it is the one every program here has been circling: what happens when something goes wrong. Go's answer is unfashionable and complete — errors are ordinary values, returned in the second slot you have been typing since lesson 02.
+Behaviour now lives on the types: items tax and discount themselves, the menu finds its dishes, and the program asks only for the `PriceLookup` list it actually uses — satisfied implicitly, faked freely in tests. One behaviour remains unattached, and it is the one every program here has been circling: what happens when something goes wrong. Go's answer is unfashionable and complete — errors are ordinary values, returned in the second slot you have been typing since [[languages/02-go/02-language-fundamentals|lesson 02]].
 
 **Next:** [[languages/02-go/05-errors|05 — Errors]]. Errors as values, `%w` wrapping, `errors.Is` and `errors.As`, sentinel versus typed errors, and the narrow legitimate use of `panic`.
 

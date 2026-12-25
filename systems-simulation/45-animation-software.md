@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What animation software is
 <!-- bite: aa81909a-a256-4afd-911f-0a067f584b32 -->
 
-Lesson 44 said why to animate. But what software does it, and how does it stay tied to the events? It comes in three couplings to the model logic. **Integrated animation** lives inside the simulator package (Arena's animated flowchart from lesson 39 is the subject's example): the same engine that fires events also moves entity pictures, so frames cannot drift from the calendar. **Standalone animation** replays a logged list of events produced by a run elsewhere; it is faithful exactly when that log is complete. **Reports only** — charts of queue lengths and utilisations with no entity pictures at all — is statistics, not animation, however pretty the graphs. This lesson teaches those couplings honestly at paradigm level. No animation software — integrated, standalone or otherwise — is installed in this vault and none is run here; where a run is needed, a small Python check of the underlying state logic is written, run, and matched against the lesson's traces, and the lesson says so plainly each time.
+[[systems-simulation/44-animating-simulation-models|Lesson 44]] said why to animate. But what software does it, and how does it stay tied to the events? It comes in three couplings to the model logic. **Integrated animation** lives inside the simulator package (Arena's animated flowchart from [[systems-simulation/39-arena-3|lesson 39]] is the subject's example): the same engine that fires events also moves entity pictures, so frames cannot drift from the calendar. **Standalone animation** replays a logged list of events produced by a run elsewhere; it is faithful exactly when that log is complete. **Reports only** — charts of queue lengths and utilisations with no entity pictures at all — is statistics, not animation, however pretty the graphs. This lesson teaches those couplings honestly at paradigm level. No animation software — integrated, standalone or otherwise — is installed in this vault and none is run here; where a run is needed, a small Python check of the underlying state logic is written, run, and matched against the lesson's traces, and the lesson says so plainly each time.
 
 ## Think of it like this
 <!-- bite: f3e27b1d-ad31-4ad4-945e-3c4c08a1e511 -->
@@ -40,8 +40,8 @@ Animation software choices are those three relationships to the run. **Where the
 ## Terms used in animation software: control
 <!-- bite: d6aaf79f-8c23-4318-80ad-ee5d270c8e6c -->
 
-5. **Frame stepping:** This is advancing the picture event by event, the playback cousin of lesson 33's stepping.
-6. **Reports only:** This is statistics and charts with no entity pictures — output analysis (lesson 36), not animation.
+5. **Frame stepping:** This is advancing the picture event by event, the playback cousin of [[systems-simulation/33-verification-and-validation-1|lesson 33]]'s stepping.
+6. **Reports only:** This is statistics and charts with no entity pictures — output analysis ([[systems-simulation/36-output-analysis|lesson 36]]), not animation.
 
 ## The software map: logic, pictures, playback
 <!-- bite: 66eb25e6-6fca-45af-8713-37e019bf4d32 -->
@@ -52,12 +52,12 @@ Whatever the package, three layers are worth separating before believing any of 
 2. **Animation layer** — entity pictures tied to states: this picture sits in the queue while that state lasts.
 3. **Playback** — speed controls and frame stepping over the same events; changing playback changes no event time.
 
-Worked example 1 traces that map on the Arena bank of lesson 39, whose CREATE/PROCESS/DISPOSE modules are the flowchart this lesson's pictures would move through.
+Worked example 1 traces that map on the Arena bank of [[systems-simulation/39-arena-3|lesson 39]], whose CREATE/PROCESS/DISPOSE modules are the flowchart this lesson's pictures would move through.
 
 ## Worked example 1: the bank's pictures on the shared logic
 <!-- bite: a181bf11-6384-44d4-b6c7-7e7c65bed50d -->
 
-**Setup.** Take lesson 39's bank (CREATE arrivals, PROCESS teller serving, DISPOSE exits) and assign each module its picture behaviour on the lesson 11 trace (arrivals $0$, $3$, $4$; service $5$).
+**Setup.** Take [[systems-simulation/39-arena-3|lesson 39]]'s bank (CREATE arrivals, PROCESS teller serving, DISPOSE exits) and assign each module its picture behaviour on the [[systems-simulation/11-discrete-event-simulation|lesson 11]] trace (arrivals $0$, $3$, $4$; service $5$).
 
 1. **CREATE fires at $0$, $3$, $4$:** customer pictures appear at the entrance — customer 2's appears at $3$.
 2. **PROCESS seizes at $0$ and $5$:** customer 1's picture sits at the teller $0$–$5$; customer 2's moves there at $5$, having waited in the queue picture $3$–$5$.
@@ -129,9 +129,9 @@ Those four picture states are exactly worked example 1's frames for customer 2. 
 
 **Setup.** Choose animation support for three jobs, by coupling first.
 
-1. **Live verification of a bank model being built (lesson 39):** integrated animation, driven by the same calendar — frames cannot drift from the events being debugged.
+1. **Live verification of a bank model being built ([[systems-simulation/39-arena-3|lesson 39]]):** integrated animation, driven by the same calendar — frames cannot drift from the events being debugged.
 2. **A client with no simulator licence reviews last week's run:** standalone replay of the logged events, acceptable only because the log carries every arrival, seizure and release with its time.
-3. **A staffing decision needing intervals, not pictures:** reports only (lesson 36) — no entity pictures are wanted or honest at that job.
+3. **A staffing decision needing intervals, not pictures:** reports only ([[systems-simulation/36-output-analysis|lesson 36]]) — no entity pictures are wanted or honest at that job.
 
 ## Seeing worked example 3
 <!-- bite: a145dfb7-5819-4d60-b3d6-f291dffdacba -->
@@ -145,14 +145,14 @@ Those four picture states are exactly worked example 1's frames for customer 2. 
 2. **Confusing playback speed with simulation speed.** Worked example 2's $5\times$ changes no event time; forgetting the factor misreads every wait.
 3. **Trusting standalone replay with a partial log.** A lost arrival in the log is a customer who never appears on screen, however smooth the replay.
 4. **Calling charts animation.** Reports‑only output (worked example 3) has no entity pictures and cannot show a frame‑by‑frame verification catch.
-5. **Letting pictures drift from states.** Integrated coupling prevents drift by construction; any manual picture move must be re‑checked against the calendar (lesson 44).
+5. **Letting pictures drift from states.** Integrated coupling prevents drift by construction; any manual picture move must be re‑checked against the calendar ([[systems-simulation/44-animating-simulation-models|lesson 44]]).
 6. **Inventing package features.** This lesson teaches couplings, pictures and speeds at paradigm level and claims no menu, format or version detail for any named product.
 
 ## Limits: software choice is not model truth
 <!-- bite: f9100e96-4276-4575-bde5-64591ce15be5 -->
 
 - **No animation software is run in this lesson.** Integrated, standalone and report‑only are taught as couplings, with Python state checks instead of any package's renderer.
-- **Coupling guarantees consistency, not correctness.** Integrated frames match the events by construction (worked example 1); whether those events match reality is validation's job (lessons 33–35).
+- **Coupling guarantees consistency, not correctness.** Integrated frames match the events by construction (worked example 1); whether those events match reality is validation's job ([[systems-simulation/33-verification-and-validation-1|lesson 33]]–[[systems-simulation/35-verification-and-validation-3|lesson 35]]).
 - **Playback is presentation.** Speed factors (worked example 2) must travel with any shown animation, or the audience's judgement is edited by the player.
 
 ## Check your understanding
@@ -170,7 +170,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Integrated: one shared logic drives pictures and statistics alike (worked example 1), so a frame disagreement like lesson 44's is a logic error, never a rendering drift.
+   Integrated: one shared logic drives pictures and statistics alike (worked example 1), so a frame disagreement like [[systems-simulation/44-animating-simulation-models|lesson 44]]'s is a logic error, never a rendering drift.
 
    </details>
 
@@ -206,7 +206,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   No animation package was run: schematic frames were generated from the asserted event trace (lesson 44) and the picture‑state logic was checked with a runnable Python hand‑simulation whose printed states match those frames.
+   No animation package was run: schematic frames were generated from the asserted event trace ([[systems-simulation/44-animating-simulation-models|lesson 44]]) and the picture‑state logic was checked with a runnable Python hand‑simulation whose printed states match those frames.
 
    </details>
 
@@ -252,7 +252,7 @@ Speeds and states first, on each calculable one.
 
    <details><summary>Answer</summary>
 
-   (a) Integrated animation: driven by the same calendar being debugged, so frames cannot drift from the logic under test. (b) Standalone replay of the complete event log, checked against the run's arrival count before showing. (c) Reports only: staffing needs replicated means with half‑widths (lesson 36), which pictures cannot supply.
+   (a) Integrated animation: driven by the same calendar being debugged, so frames cannot drift from the logic under test. (b) Standalone replay of the complete event log, checked against the run's arrival count before showing. (c) Reports only: staffing needs replicated means with half‑widths ([[systems-simulation/36-output-analysis|lesson 36]]), which pictures cannot supply.
 
    </details>
 
@@ -283,4 +283,4 @@ You can place animation software by its coupling to the model, compute playback 
 
 Planned from the SSG 529 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide.
 
-Brought to standard on 2026-12-14: written in full from the stub — animation software taught by coupling (integrated, standalone replay, reports‑only) on the Arena bank of lesson 39 and the lesson‑09 trace, playback speeds computed for a 60‑minute run, and a tool‑choice trace, each pictured from `scripts/diagrams/systems_simulation.py` as labelled schematics. No animation software is installed or run anywhere in the lesson; the runnable Python check of picture states was executed and its output reproduced verbatim. Stub `id` and About bite preserved verbatim; quizzes $9$ questions with a worked‑problems set; pitfalls $6$; Practice with a Done‑when trace.
+Brought to standard on 2026-12-14: written in full from the stub — animation software taught by coupling (integrated, standalone replay, reports‑only) on the Arena bank of [[systems-simulation/39-arena-3|lesson 39]] and the lesson‑09 trace, playback speeds computed for a 60‑minute run, and a tool‑choice trace, each pictured from `scripts/diagrams/systems_simulation.py` as labelled schematics. No animation software is installed or run anywhere in the lesson; the runnable Python check of picture states was executed and its output reproduced verbatim. Stub `id` and About bite preserved verbatim; quizzes $9$ questions with a worked‑problems set; pitfalls $6$; Practice with a Done‑when trace.

@@ -111,7 +111,7 @@ $\dfrac{\partial I_2}{\partial\mathbf{S}} = I_1\mathbf{I} - \mathbf{S}^\mathsf{T
 ## Worked example 4: the determinant
 <!-- bite: a2f18aeb-6b90-4d51-b626-50bee7dc7866 -->
 
-**By Cayley–Hamilton** (lesson 05): $I_3 = \tfrac16\left[(\operatorname{tr}\mathbf{S})^3 - 3\operatorname{tr}\mathbf{S}\operatorname{tr}(\mathbf{S}^2) + 2\operatorname{tr}(\mathbf{S}^3)\right]$. Differentiate term by term with the trace results:
+**By Cayley–Hamilton** ([[continuum-mechanics/05-invariants-eigenvalues-and-orthogonal-tensors|lesson 05]]): $I_3 = \tfrac16\left[(\operatorname{tr}\mathbf{S})^3 - 3\operatorname{tr}\mathbf{S}\operatorname{tr}(\mathbf{S}^2) + 2\operatorname{tr}(\mathbf{S}^3)\right]$. Differentiate term by term with the trace results:
 
 $\dfrac{\partial I_3}{\partial\mathbf{S}} = \tfrac16\left[3I_1^2\mathbf{I} - 3\operatorname{tr}(\mathbf{S}^2)\mathbf{I} - 6I_1\mathbf{S}^\mathsf{T} + 6(\mathbf{S}^\mathsf{T})^2\right] = I_2\mathbf{I} - I_1\mathbf{S}^\mathsf{T} + (\mathbf{S}^\mathsf{T})^2$,
 

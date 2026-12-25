@@ -109,7 +109,7 @@ Your own-network checklist, every item justified by the attack above:
 ## Worked example — capture and crack your own handshake
 <!-- bite: 15d87de0-fb53-495e-ae10-f55a31bcf232 -->
 
-The full pipeline against **your own router**, proving it works before you'd ever trust it against an unknown-strength passphrase. First, temporarily set your own router's passphrase to a weak one that's in `rockyou.txt` (e.g. `password123`) so the crack is guaranteed — this proves your pipeline, exactly like the weak-PDF step in lesson 10.
+The full pipeline against **your own router**, proving it works before you'd ever trust it against an unknown-strength passphrase. First, temporarily set your own router's passphrase to a weak one that's in `rockyou.txt` (e.g. `password123`) so the crack is guaranteed — this proves your pipeline, exactly like the weak-PDF step in [[cybersecurity/02-ethical-hacking/10-pdf-and-document-security|lesson 10]].
 
 ```bash
 # 1. Monitor mode

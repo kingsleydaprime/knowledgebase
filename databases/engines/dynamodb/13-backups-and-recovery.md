@@ -26,7 +26,7 @@ You need:
 ## What backups in DynamoDB are
 <!-- bite: cc9bcfe0-21ec-433b-b155-772453970652 -->
 
-A deleted order or a dropped table is a minute's mistake, so which recovery shape brings Mama Put back, to when, and under what new name? Point-in-time recovery, PITR, continuously backs the table inside a documented $35$ day window, so a restore names a moment and a target table name and the service rebuilds a copy as of that moment. An on-demand backup is a manual snapshot taken when asked, retained per its own policy, restorable to a new table. Export to S3 writes a point-in-time copy of the table's items out of the service entirely, for analytics, archiving or a rebuild elsewhere. Three properties govern all of them: restores land under new names so the wounded table is never overwritten blind, recovery granularity is the table at a moment rather than the single mistaken item, and none of it exists in DynamoDB Local, whose container restart is an empty table list, lesson 01's in-memory truth.
+A deleted order or a dropped table is a minute's mistake, so which recovery shape brings Mama Put back, to when, and under what new name? Point-in-time recovery, PITR, continuously backs the table inside a documented $35$ day window, so a restore names a moment and a target table name and the service rebuilds a copy as of that moment. An on-demand backup is a manual snapshot taken when asked, retained per its own policy, restorable to a new table. Export to S3 writes a point-in-time copy of the table's items out of the service entirely, for analytics, archiving or a rebuild elsewhere. Three properties govern all of them: restores land under new names so the wounded table is never overwritten blind, recovery granularity is the table at a moment rather than the single mistaken item, and none of it exists in DynamoDB Local, whose container restart is an empty table list, [[databases/engines/dynamodb/01-installing-dynamodb-local-and-connecting|lesson 01]]'s in-memory truth.
 
 ## Think of it like this
 <!-- bite: 99e8e1cb-f2ab-4e92-88d5-5c962d67e448 -->
@@ -38,7 +38,7 @@ Think of PITR as the shop's camera roll: every moment of the last $35$ days, doc
 ## Where we stopped
 <!-- bite: 2a87c938-61f3-473f-87ac-375bb3da22d8 -->
 
-Lesson 12 ended with writes replicated and streamed, all modelled. This lesson turns time itself into the copy: the $26$ modelled seed items, backed up and restored by kind, with one deliberate deletion drilled against the copy.
+[[databases/engines/dynamodb/12-replication-and-scaling|Lesson 12]] ended with writes replicated and streamed, all modelled. This lesson turns time itself into the copy: the $26$ modelled seed items, backed up and restored by kind, with one deliberate deletion drilled against the copy.
 
 ## Terms used in this lesson
 <!-- bite: 23315586-1101-49df-9142-ff38739d07b7 -->
@@ -70,7 +70,7 @@ Enable PITR on the provisioned-or-on-demand service table and the service keeps 
 {"TableName": "mama-put", "BackupName": "before-penalties-friday"}
 ```
 
-An on-demand backup captures the whole table when asked, named by you, retained under the policy you set, and restorable to a new table by backup reference. Where PITR is a rolling window you pay to keep always-on, the on-demand snapshot is a deliberate filing: before a migration, before a penalties run, before lesson 16's backend changes key shapes. The restore discipline is identical, new target name, counted items by kind, worked example 2. The failure it answers is the table-scale accident, the wrong script against the whole book, where per-item undo was never on offer at any price.
+An on-demand backup captures the whole table when asked, named by you, retained under the policy you set, and restorable to a new table by backup reference. Where PITR is a rolling window you pay to keep always-on, the on-demand snapshot is a deliberate filing: before a migration, before a penalties run, before [[databases/engines/dynamodb/16-from-a-backend-1|lesson 16]]'s backend changes key shapes. The restore discipline is identical, new target name, counted items by kind, worked example 2. The failure it answers is the table-scale accident, the wrong script against the whole book, where per-item undo was never on offer at any price.
 
 ## 3. Export to S3: the copy outside the shop
 <!-- bite: f1412172-171f-4d95-80ac-33eb7288fd30 -->
@@ -130,7 +130,7 @@ $$\begin{aligned}
 &= 26 &&\text{result}
 \end{aligned}$$
 
-The restored copy counts $\mathbf{26}$ items, the full seed, with takings questions answering $21900$ live as lesson 02 counted, spot-checked rather than trusted. A restore drill that does not count by kind has verified only that a table name exists, which is the precise failure this subject's drills exist to prevent.
+The restored copy counts $\mathbf{26}$ items, the full seed, with takings questions answering $21900$ live as [[databases/engines/dynamodb/02-modelling-the-data-1|lesson 02]] counted, spot-checked rather than trusted. A restore drill that does not count by kind has verified only that a table name exists, which is the precise failure this subject's drills exist to prevent.
 
 ![Restored items by kind into a new table counting 5, 6, 8 and 7 for 26 total.](images/dy-08-restore-counts.svg)
 
@@ -188,7 +188,7 @@ The modelled export carries $\mathbf{26}$ items, customer profiles $5$, dishes $
 2. **Drilling without counting.** A restore answering counts $5$, $6$, $8$, $7$ is verified. A restore answering a table name is a rumour with an ARN, worked example 2.
 3. **Discovering the window edge during the incident.** Day $35$ holds $0$ reach in the model, worked example 1. Retention is bought in calm weather or not at all.
 4. **Expecting per-item undo.** Recovery granularity is the table at a moment. One deleted order returns as a whole restored table to promote or merge from, worked example 3.
-5. **Treating Local restart as backup.** An `-inMemory` restart is an empty list. Nothing in lesson 01's container is a recovery point, and no lesson here pretends otherwise.
+5. **Treating Local restart as backup.** An `-inMemory` restart is an empty list. Nothing in [[databases/engines/dynamodb/01-installing-dynamodb-local-and-connecting|lesson 01]]'s container is a recovery point, and no lesson here pretends otherwise.
 6. **Exporting and never reading back.** An unread export is storage cost wearing a safety costume. Drills read the copy out and count it, worked example 4.
 
 ## Limits: where these recoveries bend
@@ -196,7 +196,7 @@ The modelled export carries $\mathbf{26}$ items, customer profiles $5$, dishes $
 
 - **Every shape here is service-side.** PITR enablement, on-demand backup, restore and export run in AWS, never in Local and never from this subject's pages. Spelling, retention choices and costs are first-live-run and first-real-bill confirmations.
 - **The $35$ day window is a documented shape with a hard edge.** Moments outside it are gone in the model and in the service shape taught; longer retention is an export-and-archive decision, not a wider dial.
-- **Restores manufacture tables, they do not rewind them.** Promoting, merging or renaming the restored copy is application work with its own counted risks, lesson 16's migrations neighbour.
+- **Restores manufacture tables, they do not rewind them.** Promoting, merging or renaming the restored copy is application work with its own counted risks, [[databases/engines/dynamodb/16-from-a-backend-1|lesson 16]]'s migrations neighbour.
 - **A backup untested is a hypothesis.** The drill counts here are modelled; a real restore drill on a real account is the first occasion any of this becomes evidence.
 
 ## Check your understanding
@@ -329,7 +329,7 @@ You are ready for the next note when you can, without looking:
 
 **Previous:** [[databases/engines/dynamodb/12-replication-and-scaling|12 — Replication and Scaling]].
 
-**Next:** [[databases/engines/dynamodb/14-operating-it-1|14 — Operating It 1: Throttles, Alarms and Cost]]. The service now needs watching: throttle signals, capacity alarms, contributor insight into hot keys, and the cost levers lesson 10 priced in units.
+**Next:** [[databases/engines/dynamodb/14-operating-it-1|14 — Operating It 1: Throttles, Alarms and Cost]]. The service now needs watching: throttle signals, capacity alarms, contributor insight into hot keys, and the cost levers [[databases/engines/dynamodb/10-how-it-stores-data-1|lesson 10]] priced in units.
 
 ## Related
 <!-- bite: e3de3297-45b9-412b-bfce-d0724f0c44b4 -->
@@ -341,4 +341,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: a2b380d1-2730-427d-9cf0-19f5745958d4 -->
 
-**Level:** Intermediate. Lesson 13 of the DynamoDB subject, after [[databases/engines/dynamodb/12-replication-and-scaling|12 — Replication and Scaling]] and [[databases/29-durability-and-recovery-1|Durability and Recovery]] in the databases subject. Covers point-in-time recovery inside the documented $35$ day window shape, restore to a new table name, on-demand backup and restore, export to S3 as the outside copy, and restore drills counted by kind over the canonical $26$ items. The key-value framing folded from the former NoSQL reference §2.2 is credited in plain text rather than linked because that file is deleted at merge, and no part of that framing is carried as a recovery claim: recovery here is whole-table manufactured copies, a deliberate correction to any read of the copy as a rewindable hash map. Written-not-run throughout: no Local image was present locally, nothing was pulled, no AWS endpoint was called, PITR, backup and export are service shapes queued for the first live run, and every drill count is Python-modelled in `scripts/diagrams/db_engines_dynamodb.py` and asserted before drawing.
+**Level:** Intermediate. Part of the DynamoDB subject, after [[databases/engines/dynamodb/12-replication-and-scaling|12 — Replication and Scaling]] and [[databases/29-durability-and-recovery-1|Durability and Recovery]] in the databases subject. Covers point-in-time recovery inside the documented $35$ day window shape, restore to a new table name, on-demand backup and restore, export to S3 as the outside copy, and restore drills counted by kind over the canonical $26$ items. The key-value framing folded from the former NoSQL reference §2.2 is credited in plain text rather than linked because that file is deleted at merge, and no part of that framing is carried as a recovery claim: recovery here is whole-table manufactured copies, a deliberate correction to any read of the copy as a rewindable hash map. Written-not-run throughout: no Local image was present locally, nothing was pulled, no AWS endpoint was called, PITR, backup and export are service shapes queued for the first live run, and every drill count is Python-modelled in `scripts/diagrams/db_engines_dynamodb.py` and asserted before drawing.

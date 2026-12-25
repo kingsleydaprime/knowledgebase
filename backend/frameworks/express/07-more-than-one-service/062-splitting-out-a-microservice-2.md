@@ -298,4 +298,4 @@ But nobody is listening yet. And whoever listens must cope with the same event t
 ## About this lesson
 <!-- bite: 14d16073-3b5a-4dcb-8853-d645db699218 -->
 
-**Level:** Advanced. Lesson 62, part 2 of 4 on splitting out a microservice, in [[backend/frameworks/express/index|Express]]. Covers why save-then-publish loses events, the outbox pattern written in the same transaction as the change, a relay with `FOR UPDATE SKIP LOCKED` and `XADD` with trimming, at-least-once delivery and event ids, and the gaps from the payments, jobs and real-time lessons it closes. Split from the single "Splitting Out a Microservice" lesson on 2026-12-10.
+**Level:** Advanced. Part 2 of 4 on splitting out a microservice, in [[backend/frameworks/express/index|Express]]. Covers why save-then-publish loses events, the outbox pattern written in the same transaction as the change, a relay with `FOR UPDATE SKIP LOCKED` and `XADD` with trimming, at-least-once delivery and event ids, and the gaps from the payments, jobs and real-time lessons it closes. Split from the single "Splitting Out a Microservice" lesson on 2026-12-10.

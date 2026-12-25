@@ -9,7 +9,7 @@ id: f5969b3a-1620-444d-b9f8-228f9e1f111a
 ## Before you start
 <!-- bite: 811662ba-c16c-457b-809f-89faa571cda9 -->
 
-You should be able to create a virtual environment and know what `site-packages` holds from [[languages/06-python/01-installing-and-setting-up-python|01 — Installing and Setting Up Python]], and write classes and functions in single files from lessons 04 and 05. `if TYPE_CHECKING:` in this lesson needs the annotations from [[languages/06-python/08-typing-and-type-hints|08 — Typing and Type Hints]].
+You should be able to create a virtual environment and know what `site-packages` holds from [[languages/06-python/01-installing-and-setting-up-python|01 — Installing and Setting Up Python]], and write classes and functions in single files from [[languages/06-python/04-functions-and-scope|lesson 04]] and [[languages/06-python/05-classes-and-the-object-model|lesson 05]]. `if TYPE_CHECKING:` in this lesson needs the annotations from [[languages/06-python/08-typing-and-type-hints|08 — Typing and Type Hints]].
 
 After this lesson you will be able to:
 
@@ -33,7 +33,7 @@ Think of `import` as borrowing a book through a library search. Your own shelf i
 ## Where we stopped
 <!-- bite: 3c5db59e-fef8-4aac-a18b-88d607ced9f8 -->
 
-`python-course/` holds lessons 01–09 as single scripts in one folder, importing only the standard library and the package installed in lesson 01. There is no package yet, and no script imports another script in the folder. This lesson keeps the folder flat for its experiments — each worked example builds its temporary package or shadow file, watches the search decide, and cleans up — and the practice lays the folder's first real package under `src/`.
+`python-course/` holds [[languages/06-python/01-installing-and-setting-up-python|lesson 01]]–[[languages/06-python/09-errors-and-exceptions|lesson 09]] as single scripts in one folder, importing only the standard library and the package installed in lesson 01. There is no package yet, and no script imports another script in the folder. This lesson keeps the folder flat for its experiments — each worked example builds its temporary package or shadow file, watches the search decide, and cleans up — and the practice lays the folder's first real package under `src/`.
 
 ## Terms used in this lesson
 <!-- bite: 1b486d76-655b-4a07-adfa-ffd13b728369 -->

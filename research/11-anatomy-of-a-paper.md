@@ -71,7 +71,7 @@ Each section has one job. The first two are the most read:
 ## An abstract, worked
 <!-- bite: 206c3a90-dd31-497f-89e0-cad6204d8d43 -->
 
-Here's an abstract for the weather study, using the made-up example numbers from lessons 06 and 08. Each sentence does one of the five moves:
+Here's an abstract for the weather study, using the made-up example numbers from [[research/06-methodology-and-experiment-design-1|lesson 06]] and [[research/08-analyzing-and-interpreting-results-1|lesson 08]]. Each sentence does one of the five moves:
 
 > **(Problem and gap)** Many people in Lagos decide whether to carry an umbrella, open a market stall or water a farm using free weather apps, but no published study has checked how often these apps are right there. **(What we did)** Over 28 rainy-season days in Yaba, Lagos, we recorded three free apps' next-day forecasts each evening and compared them with a home rain gauge and thermometer. **(Key result)** The best app was right about rain on 22 days (79%), against 17 (61%) for simply guessing that tomorrow will be like today, and was off by 0.7 °C on an average day; another did worse than always predicting rain. **(How sure)** The best app's lead over the guess was not statistically significant over four weeks (sign test, p ≈ 0.09). **(Why it matters)** Free apps differ widely in Lagos, and a longer study is needed to show whether even the best beats a simple guess.
 
@@ -304,6 +304,6 @@ Recap: a paper argues for one contribution, in the order of the argument, not th
 ## About this lesson
 <!-- bite: cc902230-d21a-4a00-bc3e-e63874fa3889 -->
 
-**Level:** intermediate. Lesson 11 of the research subject, and the first of part B (writing it up). It covers the paper as an argument, the hourglass shape, the job of each section with a worked abstract, the order to write in, and leading with the point. It moves the running study forward to a `paper.md` skeleton with drafted method and results and an outlined introduction.
+**Level:** intermediate. Part of the research subject, and the first of part B (writing it up). It covers the paper as an argument, the hourglass shape, the job of each section with a worked abstract, the order to write in, and leading with the point. It moves the running study forward to a `paper.md` skeleton with drafted method and results and an outlined introduction.
 
 **Source:** Simon Peyton Jones, "How to Write a Great Research Paper"; *The Craft of Research* (Booth, Colomb and Williams); Zobel's *Writing for Computer Science*; and the hourglass model common in scientific-writing guides. Rewritten to the course standard, as a hands-on lesson, on 2026-11-26; the pictures come from `scripts/diagrams/research.py`.

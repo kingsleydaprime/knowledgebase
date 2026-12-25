@@ -283,6 +283,6 @@ You can compute $t_e$, $\sigma$ and $V$ and draw the beta curve. **Next:** [[pla
 
 **Level:** Intermediate. **Covers:** why PERT exists, the three estimates, the beta distribution, expected time, standard deviation and variance, and reading mislabelled columns, through four formula-first cases (skewed, symmetric, certain, mislabelled).
 
-**Where it sits:** lesson 19 of 43, in part 5 (PERT). Part 1 of 4 on PERT.
+**Where it sits:** in part 5 (PERT). Part 1 of 4 on PERT.
 
 **Source:** the author's own SSG 513 study notes, section 5. The fence's three estimates are added for this lesson. The curve comes from `scripts/diagrams/planning_scheduling.py`. Brought to standard on 2026-12-13: an everyday picture, a terms list, a Seeing bite beside the spread formula, four asserted worked examples (one with a new symmetric-beta picture), pitfalls extended from four to six, a limits section, and a worked-problems set. Existing quiz ids are unchanged.

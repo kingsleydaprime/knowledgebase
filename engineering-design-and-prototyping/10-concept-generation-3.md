@@ -170,6 +170,6 @@ You can describe all seven concept generation techniques and the five factors fo
 
 **Level:** Beginner. **Covers:** biomimicry, design analogy, collective intelligence techniques, the five factors for evaluating concepts, and the additional tips for concept generation.
 
-**Where it sits:** lesson 10 of 42, in part 3 (generating ideas).
+**Where it sits:** in part 3 (generating ideas).
 
 **Source:** the author's own SSG 532 notes (lecture 2). The kingfisher train, the pit-stop handover and the termite examples were added.

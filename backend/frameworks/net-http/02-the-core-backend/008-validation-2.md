@@ -325,5 +325,5 @@ But look at the answers Mama Put API sends now. A bad body gives `{"error": "...
 <!-- bite: 65562b51-d19e-459a-8017-fa7563cc624d -->
 
 - **Not run yet:** brought to the standard on 2026-12-11 (question line, picture, quiz) without running the code again.
-- **Level:** Intermediate. Lesson 08, part 2 of 2 on input validation, in [[backend/frameworks/net-http/index|net/http]]. Covers `Decode` in every handler, `PathID` and `QueryBool`, and the line between validation (400) and business rules (404, 409, 422). Written for Go 1.24 or later and `go-playground/validator` v10.
+- **Level:** Intermediate. Part 2 of 2 on input validation, in [[backend/frameworks/net-http/index|net/http]]. Covers `Decode` in every handler, `PathID` and `QueryBool`, and the line between validation (400) and business rules (404, 409, 422). Written for Go 1.24 or later and `go-playground/validator` v10.
 - **History:** split from the single "Input Validation" lesson on 2026-12-10.

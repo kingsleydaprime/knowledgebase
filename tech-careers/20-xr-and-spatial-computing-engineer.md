@@ -63,7 +63,7 @@ Where the picture stops working: a flight simulator is a whole room. XR has to f
 ## 1. A normal day: what it tells you
 <!-- bite: 03af0d85-7243-42dd-a224-374a896c67e7 -->
 
-It's **game development with a body in the loop** (lesson 05). Frame rate and comfort aren't polish here; they decide whether people can use it at all. And the client's real-world procedure matters as much as the code.
+It's **game development with a body in the loop** ([[tech-careers/05-game-developer|lesson 05]]). Frame rate and comfort aren't polish here; they decide whether people can use it at all. And the client's real-world procedure matters as much as the code.
 
 ## 2. Where it's heading: glasses, not headsets
 <!-- bite: 833091f8-5d5a-4c5f-b3f3-eb3435d0b847 -->
@@ -120,7 +120,7 @@ Learn them in the order the picture shows; the next part lists each one with its
 
 **Phone AR is closer to home**: AR that runs on an ordinary Android phone (try-on, product views, educational models) reaches Nigerian users without a headset.
 
-**Remote and outsourced work**: XR studios abroad hire Unity developers remotely, and the skills overlap heavily with game development (lesson 05), which has a small but real Nigerian industry.
+**Remote and outsourced work**: XR studios abroad hire Unity developers remotely, and the skills overlap heavily with game development ([[tech-careers/05-game-developer|lesson 05]]), which has a small but real Nigerian industry.
 
 We haven't found a reliable source for Nigerian XR salaries, so this lesson doesn't quote one.
 
@@ -203,7 +203,7 @@ You can explain XR's terms and an XR engineer's job, describe their day, read ID
 ## About this lesson
 <!-- bite: 291cf8f1-f856-4001-aa36-139872b405ce -->
 
-- **Level:** beginner. Lesson 20 of [[tech-careers/index|Tech Careers]].
+- **Level:** beginner. Part of [[tech-careers/index|Tech Careers]].
 - **Sources:** IDC, [*XR Market Grew 44.4% in 2025 as Smart Glasses Redefine the Category*](https://www.idc.com/resource-center/press-releases/xr-market-grew-44-4-in-2025-as-smart-glasses-redefine-the-category/), 23 March 2026 (XR shipments +44.4% in 2025; Meta's Quest shipments −42.3%; Meta 72.2% share; 33.5% growth forecast for 2026; glasses with displays expected to overtake VR and MR headsets by 2027). Checked 2026-12-09.
 - **Not checked:** a widely repeated claim that "75% of Fortune 500 companies use VR for training" (no source found; not used). Nigerian salary figures; none quoted. No official count of XR jobs.
 - **Pictures:** made by `scripts/diagrams/careers.py`; the normal day is an illustration, not survey data.

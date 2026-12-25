@@ -112,7 +112,7 @@ Compare Newton–Raphson, Jacobian transpose and damped least squares at a singu
 
 <details><summary>Solution</summary>
 
-NR/pseudoinverse invert (near-)singular matrices: steps explode (lesson 31: $-7.6, +14.1$ rad example), cured by perturbing the start and clipping steps (3 marks). Transpose never inverts: stable but slow linear creep (3 marks). DLS inverts $JJ^T + \lambda^2 I$, always invertible: sane steps through the singularity at medium speed (3 marks).
+NR/pseudoinverse invert (near-)singular matrices: steps explode ([[mechatronics/31-numerical-inverse-kinematics|lesson 31]]: $-7.6, +14.1$ rad example), cured by perturbing the start and clipping steps (3 marks). Transpose never inverts: stable but slow linear creep (3 marks). DLS inverts $JJ^T + \lambda^2 I$, always invertible: sane steps through the singularity at medium speed (3 marks).
 
 **Revise:** [[mechatronics/31-numerical-inverse-kinematics|31 — Numerical Methods for Inverse Kinematics]].
 

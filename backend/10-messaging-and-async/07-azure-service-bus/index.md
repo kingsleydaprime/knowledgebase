@@ -11,7 +11,7 @@ id: c75471a2-5564-4a7b-a84e-bb9424f1914b
 
 RabbitMQ and Kafka are programs you install, upgrade, back up and watch. **Azure Service Bus** is the same kind of thing run for you: you create a **namespace** in Azure, add queues and topics, and pay per operation. There is no server to look after.
 
-Its model is close to RabbitMQ's. A **queue** hands each message to one receiver. A **topic** copies each message to its **subscriptions**, and each subscription works like its own queue, with an optional filter. What Service Bus adds is a set of features that you'd otherwise build yourself: a lock on each received message (much like lesson 02's lease), a dead-letter queue on every queue, **sessions** that keep one customer's messages in order, messages scheduled for later, and duplicate detection.
+Its model is close to RabbitMQ's. A **queue** hands each message to one receiver. A **topic** copies each message to its **subscriptions**, and each subscription works like its own queue, with an optional filter. What Service Bus adds is a set of features that you'd otherwise build yourself: a lock on each received message (much like [[backend/10-messaging-and-async/02-queues-and-workers-2/index|lesson 02]]'s lease), a dead-letter queue on every queue, **sessions** that keep one customer's messages in order, messages scheduled for later, and duplicate detection.
 
 Microsoft publishes an emulator that runs in a container, so the lab needs no Azure account. This lesson uses each of those features once, on Mama Put's texts, orders, reminders and payments.
 
@@ -117,7 +117,7 @@ The good text should be `done`, and the queue then empty. The bad one should be 
 
 ![Peek-lock: a received message is locked; complete deletes it, abandon or an expired lock returns it with one more delivery, and past MaxDeliveryCount it moves to the dead-letter sub-queue](../../images/bq-peek-lock.svg)
 
-That's lesson 02's lease and lesson 02's `failed` status, built in. The difference from lesson 02 is that there's no backoff: an abandoned message is available again at once, so three failures can happen within a second. For a provider that's down, wait before abandoning, or schedule a fresh copy for later and complete the original.
+That's [[backend/10-messaging-and-async/02-queues-and-workers-2/index|lesson 02]]'s lease and [[backend/10-messaging-and-async/02-queues-and-workers-2/index|lesson 02]]'s `failed` status, built in. The difference from [[backend/10-messaging-and-async/02-queues-and-workers-2/index|lesson 02]] is that there's no backoff: an abandoned message is available again at once, so three failures can happen within a second. For a provider that's down, wait before abandoning, or schedule a fresh copy for later and complete the original.
 
 **Done when** the bad text is in the dead-letter sub-queue.
 
@@ -128,7 +128,7 @@ Send a text. Receiver A receives it and does nothing. Receiver B tries at once, 
 
 <details><summary>What you should see</summary>
 
-B's first try should get nothing: the message is locked to A. After the 5-second lock, B should get it with a delivery count of 2. Like lesson 02, a slow handler should renew the lock (`receiver.renewMessageLock(msg)`), and the SDK's `subscribe` API can renew locks for you while a handler runs.
+B's first try should get nothing: the message is locked to A. After the 5-second lock, B should get it with a delivery count of 2. Like [[backend/10-messaging-and-async/02-queues-and-workers-2/index|lesson 02]], a slow handler should renew the lock (`receiver.renewMessageLock(msg)`), and the SDK's `subscribe` API can renew locks for you while a handler runs.
 
 </details>
 
@@ -262,7 +262,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: b227bd57-374c-4407-8852-c864932498be -->
 
-Every broker so far has had some way of setting failed messages aside: lesson 02's `failed` status, Service Bus's dead-letter sub-queue. RabbitMQ and Kafka make you set it up, and setting it aside is only half the job: someone has to see the dead letters, work out why they failed, and send them back once the cause is fixed. In [[backend/10-messaging-and-async/08-dead-letter-queues-1/index|Dead-Letter Queues 1]] we build that in RabbitMQ.
+Every broker so far has had some way of setting failed messages aside: [[backend/10-messaging-and-async/02-queues-and-workers-2/index|lesson 02]]'s `failed` status, Service Bus's dead-letter sub-queue. RabbitMQ and Kafka make you set it up, and setting it aside is only half the job: someone has to see the dead letters, work out why they failed, and send them back once the cause is fixed. In [[backend/10-messaging-and-async/08-dead-letter-queues-1/index|Dead-Letter Queues 1]] we build that in RabbitMQ.
 
 ## Related
 <!-- bite: cac0b4c3-e2c1-4257-9020-adce8457fc5f -->

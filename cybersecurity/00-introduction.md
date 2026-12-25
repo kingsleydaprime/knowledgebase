@@ -16,7 +16,7 @@ By the end of this lesson you can:
 - say in your own words what cybersecurity is for;
 - name the route through this subject, from fundamentals to defending systems and running security;
 - say what you will have done by the end: protect accounts and devices, secure a website or service, and describe how a security team responds;
-- say what to have ready before lesson 01: nothing to install here, and only the everyday experience above.
+- say what to have ready before [[cybersecurity/01-fundamentals/01-what-is-cybersecurity|lesson 01]]: nothing to install here, and only the everyday experience above.
 
 ## What cybersecurity is
 <!-- bite: def51db1-ad63-4e58-9e22-383c63b818f9 -->
@@ -25,7 +25,7 @@ Every day, people try to guess passwords, trick staff into clicking fake links, 
 
 The field has two sides that need each other. Defenders build protections, watch for attacks and respond to them. Ethical hackers, working with permission, test systems to find weaknesses before criminals do. The line between the two kinds of testing is permission, and this subject only ever practises on systems you own or have written permission to test.
 
-Nothing is ever perfectly secure. The goal is to make attacks hard, noticeable, and limited in the damage they can do. Lesson 01 teaches the field's basic words and how to rank risks.
+Nothing is ever perfectly secure. The goal is to make attacks hard, noticeable, and limited in the damage they can do. [[cybersecurity/01-fundamentals/01-what-is-cybersecurity|Lesson 01]] teaches the field's basic words and how to rank risks.
 
 ## Think of it like this
 <!-- bite: 8bf75f58-4f13-4aa1-baf0-b24ed65fc72a -->

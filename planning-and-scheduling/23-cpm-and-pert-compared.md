@@ -120,7 +120,7 @@ Using both in one project is normal, as the list above noted: PERT estimates whe
 
 Both rest on the same simplifications. Here they are:
 
-1. **Every predecessor must finish before an activity starts.** Plain CPM and PERT use only finish-to-start links. (The precedence relationships of lessons 12 and 13 relax this.)
+1. **Every predecessor must finish before an activity starts.** Plain CPM and PERT use only finish-to-start links. (The precedence relationships of [[planning-and-scheduling/12-precedence-relationships-1|lesson 12]] and [[planning-and-scheduling/13-precedence-relationships-2|lesson 13]] relax this.)
 2. **Activities can't repeat or loop back.** There is no "if the test fails, redo the design" in the network.
 3. **The critical path is always the longest path.** Nothing else, such as a shortage of workers, sets the finish. (Part 7 shows how resources break this.)
 4. **There is only one end event.** The project finishes in one way.
@@ -254,6 +254,6 @@ You can compare CPM and PERT, pick one for a project, and name their shared limi
 
 **Level:** Intermediate. **Covers:** the five differences between CPM and PERT, choosing between them, their shared limits and GERT, with three traced choice scenarios (repetitive shutdown, first-of-kind software, and a mixed hospital).
 
-**Where it sits:** lesson 23 of 43, in part 5 (PERT).
+**Where it sits:** in part 5 (PERT).
 
-**Source:** the author's own SSG 513 study notes, section 5 (including the SIMS slides' list of limits). Brought to standard on 2026-12-13: an everyday picture, a terms list, a CPM-versus-PERT comparison picture drawn by `scripts/diagrams/planning_scheduling.py`, three traced choice examples, pitfalls extended from three to six, a limits section, and a worked-problems set. Existing quiz ids are unchanged, and the Next hand-off to lesson 24 was verified.
+**Source:** the author's own SSG 513 study notes, section 5 (including the SIMS slides' list of limits). Brought to standard on 2026-12-13: an everyday picture, a terms list, a CPM-versus-PERT comparison picture drawn by `scripts/diagrams/planning_scheduling.py`, three traced choice examples, pitfalls extended from three to six, a limits section, and a worked-problems set. Existing quiz ids are unchanged, and the Next hand-off to [[planning-and-scheduling/24-crashing-1|lesson 24]] was verified.

@@ -9,7 +9,7 @@ id: f8144118-058d-4ce8-a63e-a0a2ed2d12d4
 ## Before you start
 <!-- bite: d9f9a6f6-340b-4da7-af82-c1cc9110541e -->
 
-You need [[job-search/19-finding-contact-details|Finding Contact Details]]. Your tracker should have, for each opportunity, the four questions answered (lesson 16), a named contact and a verified email.
+You need [[job-search/19-finding-contact-details|Finding Contact Details]]. Your tracker should have, for each opportunity, the four questions answered ([[job-search/16-working-out-what-a-company-needs-1|lesson 16]]), a named contact and a verified email.
 
 After this lesson you will be able to:
 
@@ -24,7 +24,7 @@ After this lesson you will be able to:
 
 You have the right person and a working address. What goes in the message, and what makes them read past the first line?
 
-The message is where all your research pays off. The four questions from lesson 16 (problem, fit, help, proof) become what you say.
+The message is where all your research pays off. The four questions from [[job-search/16-working-out-what-a-company-needs-1|lesson 16]] (problem, fit, help, proof) become what you say.
 
 ## Think of it like this
 <!-- bite: 90fb73f3-c13f-4623-a341-2ec1e44b74dc -->
@@ -53,9 +53,9 @@ Every priority 1 and priority 2 opportunity in your tracker has a named person a
 ![The four parts of an outreach message: an opening that gets it read, an intro video that shows how you communicate, proof that you can do the work, and a closing that asks for a next step](images/js-four-parts.svg)
 
 1. **Opening.** A short, specific first line that gets the rest read. (This lesson.)
-2. **Intro video.** 60 to 90 seconds of you making your case. (Lesson 21.)
-3. **Proof.** Evidence you can do the work, tied to a need you found. (Lesson 22.)
-4. **Closing.** One clear, easy next step to reply to. (Lesson 22.)
+2. **Intro video.** 60 to 90 seconds of you making your case. ([[job-search/21-intro-videos|Lesson 21]].)
+3. **Proof.** Evidence you can do the work, tied to a need you found. ([[job-search/22-proof-and-closing|Lesson 22]].)
+4. **Closing.** One clear, easy next step to reply to. ([[job-search/22-proof-and-closing|Lesson 22]].)
 
 The same four parts work in an email or a LinkedIn message.
 
@@ -118,7 +118,7 @@ Don't overthink it. Make it short, relevant, and a little open, so they click:
 1. "Your open SDR role?"
 2. "Looking forward to the launch"
 
-Not "Application for the position of sales development representative". Lesson 24 shows subject lines chosen for two real messages.
+Not "Application for the position of sales development representative". [[job-search/24-two-messages-worked-through|Lesson 24]] shows subject lines chosen for two real messages.
 
 ## Your job search: write your openings
 <!-- bite: bd4861b6-5a98-45fa-9fcc-621fefd363f9 -->
@@ -237,7 +237,7 @@ You can name the four parts of an outreach message, say what an opening is for, 
 ## About this lesson
 <!-- bite: 205c3f69-f202-4f5e-a989-b08c0b1bca58 -->
 
-- **Level:** beginner. Lesson 20 of [[job-search/index|Job Search]], part 6 (outreach).
+- **Level:** beginner. Part of [[job-search/index|Job Search]], part 6 (outreach).
 - **Source:** A Timmy's job search video, Module 6: the four-part framework, the opening (its three jobs, relevant common ground and his Miami example, where to find openings, his three example openers and his straight-to-the-point one), and his advice on subject lines from the live writing. His examples are rewritten with a made-up founder, Kemi; Abuja stands in for his Miami. The hawker picture and the quiz examples are ours.
 - **Pictures:** made by `scripts/diagrams/jobsearch.py`.
 - **Written:** 2026-12-15, in our own words from the video.

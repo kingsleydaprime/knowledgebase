@@ -25,7 +25,7 @@ After this lesson you will be able to:
 
 Two people did the same job for the same two years. Why would a reviewer want to talk to one and not the other?
 
-A reviewer reads your work history to answer two questions: does this person's past fit the role, and is there anything here that worries me? Lesson 07 got them interested. This section has to hold that interest without raising doubts.
+A reviewer reads your work history to answer two questions: does this person's past fit the role, and is there anything here that worries me? [[job-search/07-your-linkedin-profile-1|Lesson 07]] got them interested. This section has to hold that interest without raising doubts.
 
 ## Think of it like this
 <!-- bite: 2d6c43ad-e3fa-43a3-a302-fc301e063cef -->
@@ -253,7 +253,7 @@ You can find overlaps and short stints, turn duties into outcomes with numbers, 
 ## About this lesson
 <!-- bite: f2f5f721-8924-487f-97be-01949bf386b1 -->
 
-- **Level:** beginner. Lesson 08 of [[job-search/index|Job Search]], part 3 (profile).
+- **Level:** beginner. Part of [[job-search/index|Job Search]], part 3 (profile).
 - **Source:** A Timmy's job search video, Module 3: the work-history part of his LinkedIn walk-through (overlaps, short stints, side work being fine, outcomes over duties, numbers where you can, cutting irrelevant jobs, spacing, proofreading). The 12-week programme, 800-plus applicants and 25% of revenue lines are from profiles he shows, paraphrased and unnamed here. The football picture, the timelines, the Kano Retail entry and every quiz example are ours.
 - **Pictures:** made by `scripts/diagrams/jobsearch.py`, which asserts which example jobs overlap.
 - **Written:** 2026-12-15, in our own words from the video.

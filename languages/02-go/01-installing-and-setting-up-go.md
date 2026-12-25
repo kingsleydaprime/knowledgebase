@@ -35,7 +35,7 @@ Think of one well-kept workbench in a workshop where the saw, the hammer and the
 ## Where we stopped
 <!-- bite: a4ae9f1e-35a4-4ae7-aac3-4a466f669c08 -->
 
-No Go project exists on your machine yet, and maybe no Go either. By the end of this lesson, a folder called `menu/` will stand holding a module file and one runnable program that prints a greeting and opens the kitchen, open in an editor that understands Go. Lessons 02 to 05 each change that same program, so the folder you make here is the thread the next four lessons pull.
+No Go project exists on your machine yet, and maybe no Go either. By the end of this lesson, a folder called `menu/` will stand holding a module file and one runnable program that prints a greeting and opens the kitchen, open in an editor that understands Go. [[languages/02-go/02-language-fundamentals|Lesson 02]] to [[languages/02-go/05-errors|lesson 05]] each change that same program, so the folder you make here is the thread the next four lessons pull.
 
 ## Terms used in this lesson
 <!-- bite: 34dd1c22-7efc-4d40-a83d-0e2d92e9f4d0 -->

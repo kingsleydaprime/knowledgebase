@@ -9,20 +9,20 @@ id: fe5cf4ff-df80-4a17-a28f-0607c39e0a2f
 ## Before you start
 <!-- bite: baa10808-3dca-4ca5-bcdc-3964ea912505 -->
 
-Before lesson 01, you will need:
+Before [[databases/engines/neo4j/01-installing-neo4j-and-connecting|lesson 01]], you will need:
 
 - a terminal you can type commands into;
 - Docker (or Podman, written `podman` where Docker appears below), so Neo4j can run in a container instead of being installed as a system service;
 - the theory counterparts first: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] explains why a database beats files, and [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]] owns the graph model as an idea, including nodes and relationships. This subject teaches what Neo4j does with those ideas, and links back instead of repeating them.
 
-You do not need a programming language for lesson 01.
+You do not need a programming language for [[databases/engines/neo4j/01-installing-neo4j-and-connecting|lesson 01]].
 
 By the end of this lesson you can:
 
 1. say what Neo4j is for, in your own words;
-2. name the route through lessons 01 to 10;
+2. name the route through [[databases/engines/neo4j/01-installing-neo4j-and-connecting|lesson 01]] to [[databases/engines/neo4j/10-from-a-backend|lesson 10]];
 3. say what you will have built by the end of the subject;
-4. know what to have ready before lesson 01.
+4. know what to have ready before [[databases/engines/neo4j/01-installing-neo4j-and-connecting|lesson 01]].
 
 ## What Neo4j is
 <!-- bite: aab3a3d1-9bef-4906-967b-6a774cda7051 -->
@@ -45,11 +45,11 @@ Picture a wall map in the Mama Put office. Each customer, dish and order is a pi
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Things are nodes, connections are relationships.** A customer and a dish are nodes, "ordered" is the relationship between them, and both can carry properties (lesson 02).
-2. **Relationships are stored, not worked out.** Each node points straight at its neighbours, so following a connection needs no join (lesson 06).
-3. **You ask by describing a shape.** You describe the pattern you want, such as a customer who ordered a dish, and Neo4j finds every match (lesson 03).
-4. **A path can be any length.** One question can follow connections two, five or any number of steps deep, such as friends of friends of friends (lesson 03).
-5. **An index finds where to start.** An index finds the starting nodes quickly, and from there Neo4j walks the relationships (lesson 04).
+1. **Things are nodes, connections are relationships.** A customer and a dish are nodes, "ordered" is the relationship between them, and both can carry properties ([[databases/engines/neo4j/02-modelling-the-data|lesson 02]]).
+2. **Relationships are stored, not worked out.** Each node points straight at its neighbours, so following a connection needs no join ([[databases/engines/neo4j/06-how-it-stores-data|lesson 06]]).
+3. **You ask by describing a shape.** You describe the pattern you want, such as a customer who ordered a dish, and Neo4j finds every match ([[databases/engines/neo4j/03-querying|lesson 03]]).
+4. **A path can be any length.** One question can follow connections two, five or any number of steps deep, such as friends of friends of friends ([[databases/engines/neo4j/03-querying|lesson 03]]).
+5. **An index finds where to start.** An index finds the starting nodes quickly, and from there Neo4j walks the relationships ([[databases/engines/neo4j/04-indexes|lesson 04]]).
 
 ## What you'll learn in this subject
 <!-- bite: b7af85e1-cd63-4bf7-b443-a0957c816e68 -->
@@ -105,7 +105,7 @@ Try each one before you open the answer.
 
 Neo4j is the graph engine this subject uses to build Mama Put's data layer as nodes and relationships, from a first connection through modelling, querying patterns, indexes, guarded writes, storage, copies, recovery and operating it, to use from a backend.
 
-Done when: you can summarise in your own words what Neo4j is for, name the route from lesson 01 to lesson 10, and say what you will have built.
+Done when: you can summarise in your own words what Neo4j is for, name the route from [[databases/engines/neo4j/01-installing-neo4j-and-connecting|lesson 01]] to [[databases/engines/neo4j/10-from-a-backend|lesson 10]], and say what you will have built.
 
 **Next:** [[databases/engines/neo4j/01-installing-neo4j-and-connecting|01 — Installing Neo4j and Connecting]], where you start it on your laptop for the first time.
 

@@ -258,4 +258,4 @@ One statement now takes the plate and reports its price, whichever package sends
 <!-- bite: 48a8b38d-0d58-4d52-bf6c-15d3ad659945 -->
 
 - **Not run yet:** written on 2026-12-22 from the docs for `pg` 8, Drizzle 0.45 and Prisma 7. Check in the query log that `updateManyAndReturn` sends one `UPDATE … RETURNING`, and install the same major version of `prisma` and `@prisma/client`. The bill is asserted in `scripts/diagrams/backend_orm.py`.
-- **Level:** Intermediate. Lesson 015 of [[backend/frameworks/node/index|Node]]. Covers `pg`, Drizzle and Prisma, the last plate in each, the gap between two queries, and what each adds to a project.
+- **Level:** Intermediate. Part of [[backend/frameworks/node/index|Node]]. Covers `pg`, Drizzle and Prisma, the last plate in each, the gap between two queries, and what each adds to a project.

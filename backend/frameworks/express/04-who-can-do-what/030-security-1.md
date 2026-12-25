@@ -320,5 +320,5 @@ But nothing limits *how big* or *how slow* a request can be, and Mama wants dish
 ## About this lesson
 <!-- bite: 5ee8ef0c-7ec9-45b0-8e1c-1708c4cbbeff -->
 
-**Level:** Intermediate → Advanced. Lesson 30, part 1 of 2 on security, in [[backend/frameworks/express/index|Express]]. Covers helmet's security headers, what CORS is and isn't (same-origin policy, allow-lists, preflights, exposed headers), general and login rate limits with standard `RateLimit` headers and a 429 problem, and `trust proxy`. Split from the single "Security" lesson on 2026-12-09.
+**Level:** Intermediate → Advanced. Part 1 of 2 on security, in [[backend/frameworks/express/index|Express]]. Covers helmet's security headers, what CORS is and isn't (same-origin policy, allow-lists, preflights, exposed headers), general and login rate limits with standard `RateLimit` headers and a 429 problem, and `trust proxy`. Split from the single "Security" lesson on 2026-12-09.
 

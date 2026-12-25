@@ -211,4 +211,4 @@ A commit is a snapshot of the whole project. `git add` chooses what goes in, `gi
 ## About this lesson
 <!-- bite: f0ad2afa-8161-4c5c-a4bd-1e7b1c88c328 -->
 
-**Level:** Beginner. **Covers:** `git add`, `git commit`, `git status`, `git log`, `git show` and a project `.gitignore`. **Position:** Lesson 3 of 28, step 2 of the practice repository (`mama-put-menu`).
+**Level:** Beginner. **Covers:** `git add`, `git commit`, `git status`, `git log`, `git show` and a project `.gitignore`. **Position:** Step 2 of the practice repository (`mama-put-menu`).

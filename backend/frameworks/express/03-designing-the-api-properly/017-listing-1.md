@@ -410,5 +410,5 @@ But the kitchen screen has a harder list. Orders arrive and get marked ready all
 ## About this lesson
 <!-- bite: e55df494-a00d-4cd3-9511-9e06c19ae1c2 -->
 
-**Level:** Intermediate. Lesson 17, part 1 of 2 on listing, in [[backend/frameworks/express/index|Express]]. Covers the query-parameter contract, validating list queries with allow-lists, safe dynamic `WHERE` and `ORDER BY`, escaping `LIKE` searches, offset pagination with `total`, and field selection. Split from the single "Pagination, Filtering, Searching, Sorting and Field Selection" lesson on 2026-12-09.
+**Level:** Intermediate. Part 1 of 2 on listing, in [[backend/frameworks/express/index|Express]]. Covers the query-parameter contract, validating list queries with allow-lists, safe dynamic `WHERE` and `ORDER BY`, escaping `LIKE` searches, offset pagination with `total`, and field selection. Split from the single "Pagination, Filtering, Searching, Sorting and Field Selection" lesson on 2026-12-09.
 

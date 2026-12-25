@@ -258,4 +258,4 @@ You know to ask how a library waits before asking how it writes SQL. Your wrappe
 <!-- bite: 3471484f-c551-46e7-92e4-e884180aace6 -->
 
 - **Not run yet:** written on 2026-12-22 from the docs for libpqxx 8, sqlpp23 0.70, ODB 2.6 and libpq. Check that the coroutine wrapper compiles and resumes on the stream's executor, and that `/health` answers during a slow query. The waits are asserted in `scripts/diagrams/backend_orm.py`.
-- **Level:** Intermediate → Advanced. Lesson 015 of [[backend/frameworks/boost-beast/index|Boost.Beast]]. Covers blocking libraries on an event loop, a thread-pool wrapper, sqlpp23, ODB and asynchronous libpq.
+- **Level:** Intermediate → Advanced. Part of [[backend/frameworks/boost-beast/index|Boost.Beast]]. Covers blocking libraries on an event loop, a thread-pool wrapper, sqlpp23, ODB and asynchronous libpq.

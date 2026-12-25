@@ -9,7 +9,7 @@ id: 3cda0996-774a-4d91-bcda-0277f3ebc51c
 ## Before you start
 <!-- bite: 3ce907b9-90d0-49ec-8b52-e5f036e94d81 -->
 
-You have lesson 12's finished game: title to flag, pause, saves — all inside the editor so far. [[game-development/19-shipping-a-game|Core lesson 19]] covered what shipping means generally.
+You have [[game-development/engines/unreal/12-menus-the-hud-and-saving|lesson 12]]'s finished game: title to flag, pause, saves — all inside the editor so far. [[game-development/19-shipping-a-game|Core lesson 19]] covered what shipping means generally.
 
 After this lesson you will be able to:
 
@@ -48,7 +48,7 @@ We zip one build for Windows and one for Linux.
 <!-- bite: 83dbcc03-6c73-44c4-80aa-c07822a12e7f -->
 
 1. **File → Package Project → Build → Windows** (from your OS, choose the Windows target your installed support offers). Point the output at a new folder beside the project, `RooftopRunner_Packaged/Windows`.
-2. Wait for cooking and compiling to finish. The first Shipping build compiles the `RooftopRunner` C++ module from lesson 04 plus cooks every asset — expect minutes, not seconds, and a shader compile on first run.
+2. Wait for cooking and compiling to finish. The first Shipping build compiles the `RooftopRunner` C++ module from [[game-development/engines/unreal/04-blueprints-and-cpp|lesson 04]] plus cooks every asset — expect minutes, not seconds, and a shader compile on first run.
 3. Repeat for **Linux** → `RooftopRunner_Packaged/Linux`.
 
 **Done when** both output folders contain an executable (`RooftopRunner.exe` / the Linux `RooftopRunner` binary) beside `Content/Paks/` and the engine binaries.
@@ -153,5 +153,5 @@ You're done when both platform zips are on the itch.io page, a fresh download of
 <!-- bite: 6e654fa3-5a41-43fc-8b53-36e334838b10 -->
 
 - **Not run yet:** written from memory of Unreal Engine 5 and not run, so menu names may differ a little between versions. First-package times and shader compiles vary by machine; no duration is promised here.
-- **Level:** beginner. Lesson 13 of [[game-development/engines/unreal/index|Unreal Engine]].
+- **Level:** beginner. Part of [[game-development/engines/unreal/index|Unreal Engine]].
 - **Written:** 2026-12-12.

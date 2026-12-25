@@ -451,4 +451,4 @@ You can check a password without keeping it, and there's a table waiting for use
 <!-- bite: cb027752-b46b-4277-ac4b-cb9c8bc42436 -->
 
 - **Not run yet in Drogon:** written on 2026-12-22 from the Drogon 1.9.14 source (`queueInLoopCoro` in `utils/coroutine.h`). The hashes and the 90 ms are real: libsodium's `crypto_pwhash_str` with the same settings, on a laptop. Still to check: the hasher compiles against Trantor's `EventLoopThreadPool`, the menu stays quick during a rush, and migrations 007 to 010 apply. The numbers are asserted in `scripts/diagrams/drogon_batch5.py`.
-- **Level:** Intermediate. Lesson 028 of [[backend/frameworks/drogon/index|Drogon]], part 1 of 3 on authentication. Covers argon2id with libsodium on its own threads, sessions against tokens, and the tables.
+- **Level:** Intermediate. Part of [[backend/frameworks/drogon/index|Drogon]], part 1 of 3 on authentication. Covers argon2id with libsodium on its own threads, sessions against tokens, and the tables.

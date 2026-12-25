@@ -277,4 +277,4 @@ But the images still have to be started in the right order, with Postgres, two R
 ## About this lesson
 <!-- bite: a197c0f1-9eff-437d-8032-d137a9834bfc -->
 
-**Level:** Advanced. Lesson 86, part 2 of 3 on production config and Docker, in [[backend/frameworks/express/index|Express]]. Covers separate migrator and app database users with default privileges, migrations as their own step, a two-stage Dockerfile for a monorepo with cached dependency installs, a non-root user and exec-form `CMD`, and `.dockerignore`. Split from the single "Production Config and Docker" lesson on 2026-12-10.
+**Level:** Advanced. Part 2 of 3 on production config and Docker, in [[backend/frameworks/express/index|Express]]. Covers separate migrator and app database users with default privileges, migrations as their own step, a two-stage Dockerfile for a monorepo with cached dependency installs, a non-root user and exec-form `CMD`, and `.dockerignore`. Split from the single "Production Config and Docker" lesson on 2026-12-10.

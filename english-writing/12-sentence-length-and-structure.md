@@ -247,4 +247,4 @@ Recap: one main idea per sentence, about 15–20 words on average. Subject and v
 ## About this lesson
 <!-- bite: 881db96a-b0ee-4875-ad45-f80ac2472a37 -->
 
-**Level:** intermediate. Lesson 12 of English writing, part C (clarity). It covers one idea per sentence with a worked split, subject and verb early, end focus, parallel structure, active and passive voice, and varying length. It moves the project forward: your piece's sentences restructured for clarity. Written on 2026-12-08; the picture comes from `scripts/diagrams/english.py`, which asserts the word counts.
+**Level:** intermediate. Part of English writing, part C (clarity). It covers one idea per sentence with a worked split, subject and verb early, end focus, parallel structure, active and passive voice, and varying length. It moves the project forward: your piece's sentences restructured for clarity. Written on 2026-12-08; the picture comes from `scripts/diagrams/english.py`, which asserts the word counts.

@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What lifetimes are
 <!-- bite: 6b1a1960-e7d7-4299-8320-80ca23c842b2 -->
 
-Lesson 04 ended at a boundary: every borrow there was proved inside one function, where the compiler could follow each handle from creation to last use on its own. But what happens at the moment a borrow crosses a function boundary — say, a function handed two borrowed strings that chooses at runtime which one to hand back? The compiler then needs the relationship between the inputs and the output stated in the signature, so it can check every caller against that relationship without guessing. That statement is a lifetime annotation, and this lesson is about reading it, writing it in the rare cases that need it, and recognising the common cases where elision writes it for you.
+[[languages/03-rust/04-borrowing-and-references|Lesson 04]] ended at a boundary: every borrow there was proved inside one function, where the compiler could follow each handle from creation to last use on its own. But what happens at the moment a borrow crosses a function boundary — say, a function handed two borrowed strings that chooses at runtime which one to hand back? The compiler then needs the relationship between the inputs and the output stated in the signature, so it can check every caller against that relationship without guessing. That statement is a lifetime annotation, and this lesson is about reading it, writing it in the rare cases that need it, and recognising the common cases where elision writes it for you.
 
 ## Think of it like this
 <!-- bite: 90085405-b452-4a2f-939b-955b0e79b19a -->
@@ -33,7 +33,7 @@ Think of a bus ticket. It is only valid until the end of the trip printed on it:
 ## Where we stopped
 <!-- bite: 35bda105-7785-4edc-afec-9d1033c4a03c -->
 
-`bill/src/main.rs` holds the lesson 04 program: the dish measured by `&str`, grown by `&mut String`, two readers before one last writer, and a first word returned as a slice. `bill-experiments/` holds the slices and four-patterns programmes. This lesson rewrites `main.rs` around a zero-copy parser that borrows the order text instead of copying it, plus a longest-string experiment and a parser experiment, and catalogues the two refusals that teach lifetimes faster than any correct programme: the unannotated choice and the result that outlives its shorter input.
+`bill/src/main.rs` holds the [[languages/03-rust/04-borrowing-and-references|lesson 04]] program: the dish measured by `&str`, grown by `&mut String`, two readers before one last writer, and a first word returned as a slice. `bill-experiments/` holds the slices and four-patterns programmes. This lesson rewrites `main.rs` around a zero-copy parser that borrows the order text instead of copying it, plus a longest-string experiment and a parser experiment, and catalogues the two refusals that teach lifetimes faster than any correct programme: the unannotated choice and the result that outlives its shorter input.
 
 ## Terms used in this lesson
 <!-- bite: b95c7bfc-dbb3-403f-9173-6f6cb80a4746 -->
@@ -127,7 +127,7 @@ Three rules let the compiler infer lifetimes in the common cases. If they fully 
 fn first_word(s: &str) -> &str { }        // rule 2 — unambiguous, no annotation needed
 ```
 
-That fragment is a signature sketch, not a runnable body: worked example 1 of lesson 04 already ran `first_word` whole and printing. The pattern is the point — one input lifetime, one output, rule 2 ties them without a word written.
+That fragment is a signature sketch, not a runnable body: worked example 1 of [[languages/03-rust/04-borrowing-and-references|lesson 04]] already ran `first_word` whole and printing. The pattern is the point — one input lifetime, one output, rule 2 ties them without a word written.
 
 ## Elision: why methods almost never need them
 <!-- bite: 73e2d5d5-8d64-4f93-9406-4b6e3bfb5513 -->
@@ -690,5 +690,5 @@ The hard part stands complete: one owner at a time, one writer or many readers u
 ## About this lesson
 <!-- bite: 8b7a0043-7c29-45a8-8cfc-9b918c57f394 -->
 
-- **Run-verified:** the complete programs printed here were compiled and run on the authoring machine with rustc and cargo 1.96.0, standard library only — the lesson 05 `bill/` program built by cargo printed the parser's first word and rest, `long order` from the shared-label function, and the static kitchen line; `longest_static.rs` printed the longest and first results, the literal under `'static`, both `'static`-bound calls reporting safe, the outlives wrapper, and the higher-ranked closure over an owned local and a literal; `parser_check.rs` printed the whole order, the rest after advancing seven bytes, and the text still usable after the parser dropped. The intentional failures failed as quoted: E0106 for the unannotated two-input choice, with the compiler's own suggested label, and E0597 for the result used past the shorter input's block. Two corrections against the original text: the elision sketch's `&self.name` became `&self.input`, the field the parser struct actually declares, and the `first_word` signature sketch is labelled a fragment with its runnable body belonging to lesson 04 rather than an empty body that would not compile.
+- **Run-verified:** the complete programs printed here were compiled and run on the authoring machine with rustc and cargo 1.96.0, standard library only — the lesson 05 `bill/` program built by cargo printed the parser's first word and rest, `long order` from the shared-label function, and the static kitchen line; `longest_static.rs` printed the longest and first results, the literal under `'static`, both `'static`-bound calls reporting safe, the outlives wrapper, and the higher-ranked closure over an owned local and a literal; `parser_check.rs` printed the whole order, the rest after advancing seven bytes, and the text still usable after the parser dropped. The intentional failures failed as quoted: E0106 for the unannotated two-input choice, with the compiler's own suggested label, and E0597 for the result used past the shorter input's block. Two corrections against the original text: the elision sketch's `&self.name` became `&self.input`, the field the parser struct actually declares, and the `first_word` signature sketch is labelled a fragment with its runnable body belonging to [[languages/03-rust/04-borrowing-and-references|lesson 04]] rather than an empty body that would not compile.
 - **Level:** Intermediate. **Covers:** the scariest-looking syntax in Rust, which turns out to be describing something you already understand. `[reference]` material, run-verified as above; the `bill/` program remains the learner project built inside these lessons, not production experience.

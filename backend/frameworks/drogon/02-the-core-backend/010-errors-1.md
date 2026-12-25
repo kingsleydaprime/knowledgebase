@@ -9,14 +9,14 @@ id: 0e33ea0a-8ce7-4dd7-b9de-49160e322ad8
 ## Before you start
 <!-- bite: 5bae63ef-9fcf-417a-a3a2-db24159c36b9 -->
 
-You should already have validation wired at every door from lesson 009 — parses in create, change and list, the interim `{ error, issues }` $400$, and the status line drawn with its main-track $422$ cell counted at $0$.
+You should already have validation wired at every door from [[backend/frameworks/drogon/02-the-core-backend/009-validation-2|lesson 009]] — parses in create, change and list, the interim `{ error, issues }` $400$, and the status line drawn with its main-track $422$ cell counted at $0$.
 
 After this lesson you will be able to:
 
 1. State the two shapes every answer takes — the success envelope and the problem object — and say what each field is for.
 2. Replace `std::optional` absence travelling up from services with thrown app errors carrying a kind and a code.
 3. Keep every HTTP status out of the service layer: kinds travel down, statuses are chosen in one lookup.
-4. Recount the pin and the kinds table, and say what part of this lesson is deliberately interim until lesson 011.
+4. Recount the pin and the kinds table, and say what part of this lesson is deliberately interim until [[backend/frameworks/drogon/02-the-core-backend/011-errors-2|lesson 011]].
 
 ## What structured responses are
 <!-- bite: a0489976-7df8-4fda-908c-c08a00a48e76 -->
@@ -60,7 +60,7 @@ And success is a bare dish here, a bare list there. Put yourself in the shoes of
 The remaining two terms, numbering on from the first half.
 
 5. **Operational error**: A failure you expected — bad input, a missing dish, a finished pot. Part of normal life, told to the client clearly in the problem shape.
-6. **Programmer error**: Also called a **bug** — a failure nobody expected. The client gets a plain $500$ problem; the full story stays in your logs. Lesson 011 builds that door; here it is named so the shapes make sense.
+6. **Programmer error**: Also called a **bug** — a failure nobody expected. The client gets a plain $500$ problem; the full story stays in your logs. [[backend/frameworks/drogon/02-the-core-backend/011-errors-2|Lesson 011]] builds that door; here it is named so the shapes make sense.
 
 ## Step 1: choose the shapes
 <!-- bite: 1dd800ba-8ad4-4e1c-b66f-180a6efe5eed -->
@@ -95,7 +95,7 @@ Lists carry their count beside the data, in a `meta` object whose later lessons 
 
 Both shapes stand written; each problem field's job is named here.
 
-Read the fields as jobs. `type` names the kind of problem as a link; `title` is the short same-for-every-case phrase; `status` repeats the HTTP status so the body makes sense alone in a log; `detail` explains *this* case for a human; `code` is the short fixed word a program checks; `requestId` ties the answer to one log line. Validation failures add a seventh field, `errors`, carrying lesson 008's issues list.
+Read the fields as jobs. `type` names the kind of problem as a link; `title` is the short same-for-every-case phrase; `status` repeats the HTTP status so the body makes sense alone in a log; `detail` explains *this* case for a human; `code` is the short fixed word a program checks; `requestId` ties the answer to one log line. Validation failures add a seventh field, `errors`, carrying [[backend/frameworks/drogon/02-the-core-backend/008-validation-1|lesson 008]]'s issues list.
 
 Is an envelope the only right way? No — many good APIs send bare objects and standardise only errors. The envelope is chosen here because `meta` needs a permanent seat for paging, and "it is always in `data`" is one less thing for the app developer to remember. Whichever shape a project chooses, the rule is the same: **choose once, never mix**.
 
@@ -111,7 +111,7 @@ Both shapes side by side — the client checks the status first, then reads `dat
 ## Step 2: one error class, in business words
 <!-- bite: c960f825-9d25-4cd8-81a2-eb0c6963af7f -->
 
-Create `src/shared/Errors.h`. Note what is missing before what is present: **no status code anywhere in the class.** The kind says what went wrong in the menu's own language; turning kinds into statuses is the handler's lookup (step 4's table, spent fully in lesson 011):
+Create `src/shared/Errors.h`. Note what is missing before what is present: **no status code anywhere in the class.** The kind says what went wrong in the menu's own language; turning kinds into statuses is the handler's lookup (step 4's table, spent fully in [[backend/frameworks/drogon/02-the-core-backend/011-errors-2|lesson 011]]):
 
 ```cpp
 // src/shared/Errors.h
@@ -198,7 +198,7 @@ inline AppError conflict(const std::string &code, const std::string &message)
 
 The class stands; the code strings and the validation subclass are finished here.
 
-The code string is built by lowercasing the name's first letter (`"Dish"` becomes `"dish"`, hence `dish-not-found`) — the only callers are `notFound("Dish", id)` and its practice siblings, so one plain transform in the factory is the whole mechanism, with a test in the test target asserting the code string. `ValidationError` is an `AppError` with kind `Invalid`, so lesson 011's handler needs no special case for it: validation failures and business failures enter through the same door, told apart only by their kind.
+The code string is built by lowercasing the name's first letter (`"Dish"` becomes `"dish"`, hence `dish-not-found`) — the only callers are `notFound("Dish", id)` and its practice siblings, so one plain transform in the factory is the whole mechanism, with a test in the test target asserting the code string. `ValidationError` is an `AppError` with kind `Invalid`, so [[backend/frameworks/drogon/02-the-core-backend/011-errors-2|lesson 011]]'s handler needs no special case for it: validation failures and business failures enter through the same door, told apart only by their kind.
 
 **Done when** the header compiles, `AppError` carries kind, code, message and optional issues with no status field, and the grep `grep -n "404\|422\|401" src/shared/Errors.h` prints nothing.
 
@@ -253,14 +253,14 @@ void MenuService::remove(int64_t id)
 }
 ```
 
-Count the translations: lesson 006's handlers each turned absence into a $404$ body — $3$ handler translations for get, change and remove. Now the count is $1$ service translation per method, written where the absence is first known, and the HTTP vocabulary still stops above the controller: `notFound` speaks of dishes, never of statuses. The `replace(...).value()` in `change` leans on `get` having just proven the dish exists — the store's own optional there is an invariant, not a failure, and if that assumption ever stops holding the `value()` throws the stdlib's own exception into lesson 011's bug door, which is the right place for an invariant break.
+Count the translations: [[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|lesson 006]]'s handlers each turned absence into a $404$ body — $3$ handler translations for get, change and remove. Now the count is $1$ service translation per method, written where the absence is first known, and the HTTP vocabulary still stops above the controller: `notFound` speaks of dishes, never of statuses. The `replace(...).value()` in `change` leans on `get` having just proven the dish exists — the store's own optional there is an invariant, not a failure, and if that assumption ever stops holding the `value()` throws the stdlib's own exception into [[backend/frameworks/drogon/02-the-core-backend/011-errors-2|lesson 011]]'s bug door, which is the right place for an invariant break.
 
-**Done when** the three methods throw `AppError` kinds instead of returning absence, `grep -n "optional" src/menu/MenuService.h` shows absence only where the store returns it, and the fake test from lesson 007 still passes (its `specials()` path never touched absence).
+**Done when** the three methods throw `AppError` kinds instead of returning absence, `grep -n "optional" src/menu/MenuService.h` shows absence only where the store returns it, and the fake test from [[backend/frameworks/drogon/02-the-core-backend/007-wiring-dependencies|lesson 007]] still passes (its `specials()` path never touched absence).
 
 ## Step 4: the interim catch, and the envelope helpers
 <!-- bite: 5873ae38-fb98-4048-9755-9b9d22611e62 -->
 
-Services throw; somebody must answer. Lesson 011 builds the one handler at the chain's door — for this lesson, the catch lives at each handler's own boundary, in one shared helper, so the move next lesson is mechanical. Append the two envelope builders and the problem builder to `src/shared/Responses.h`, plus the kind-to-status lookup the handler will own:
+Services throw; somebody must answer. [[backend/frameworks/drogon/02-the-core-backend/011-errors-2|Lesson 011]] builds the one handler at the chain's door — for this lesson, the catch lives at each handler's own boundary, in one shared helper, so the move next lesson is mechanical. Append the two envelope builders and the problem builder to `src/shared/Responses.h`, plus the kind-to-status lookup the handler will own:
 
 ```cpp
 // src/shared/Responses.h (appended inside namespace shared)
@@ -331,9 +331,9 @@ inline drogon::HttpResponsePtr problemResponse(const AppError &err,
 ## Step 4: reshape the handlers to the pattern
 <!-- bite: 0adfb0bb-d9d7-4cb4-9ec8-716fb8058c60 -->
 
-The helpers stand ready; two handlers now try the work and catch the one error type, to be generalised in lesson 011.
+The helpers stand ready; two handlers now try the work and catch the one error type, to be generalised in [[backend/frameworks/drogon/02-the-core-backend/011-errors-2|lesson 011]].
 
-Now reshape two handlers to the pattern lesson 011 generalises — try the work, catch the one error type, answer through the helper — and throws replace lesson 009's validation helper calls:
+Now reshape two handlers to the pattern [[backend/frameworks/drogon/02-the-core-backend/011-errors-2|lesson 011]] generalises — try the work, catch the one error type, answer through the helper — and throws replace [[backend/frameworks/drogon/02-the-core-backend/009-validation-2|lesson 009]]'s validation helper calls:
 
 ```cpp
 // src/menu/MenuController.cpp (getDish reshaped; the other five follow the same pattern)
@@ -356,7 +356,7 @@ drogon::Task<> MenuController::getDish(
 }
 ```
 
-Every JSON success now wears the envelope; $204$ answers stay empty, because no content means exactly that; the two text roots stay plain text, because they are not JSON resources — both exemptions stated, not slipped. The `""` request id is the interim scar, labelled in the comment: lesson 011's outermost filter mints the id and the same helper receives it for real. Lesson 009's `validationError` helper is deleted in this step — validation failures now throw `ValidationError` into the same catch, and its issues list rides as the problem's seventh field.
+Every JSON success now wears the envelope; $204$ answers stay empty, because no content means exactly that; the two text roots stay plain text, because they are not JSON resources — both exemptions stated, not slipped. The `""` request id is the interim scar, labelled in the comment: [[backend/frameworks/drogon/02-the-core-backend/011-errors-2|lesson 011]]'s outermost filter mints the id and the same helper receives it for real. [[backend/frameworks/drogon/02-the-core-backend/009-validation-2|Lesson 009]]'s `validationError` helper is deleted in this step — validation failures now throw `ValidationError` into the same catch, and its issues list rides as the problem's seventh field.
 
 **Done when** all six handlers follow the try/catch pattern, every JSON success is enveloped, dish $99$ answers the $404$ problem with code `dish-not-found`, the bad POST answers the $400$ problem with its `errors` list, and the pin recounts to $8$.
 
@@ -400,7 +400,7 @@ The third count is the refactor's receipt: $3$ hand-written $404$ translations b
 | $3$ | handler catch | one `AppError` | `problemResponse` — no shape logic lives here |
 | $4$ | lookup | kind `NotFound` | status $404$ |
 
-The answer: $404$, `application/problem+json`-destined body (its content type is corrected in lesson 011, stated in step 4), `detail` "Dish 99 was not found.", `code` `dish-not-found`, `requestId` interim-empty. Visits and log lines are lesson 005's chain unchanged: logger $1$, guard passes the read, endpoint $1$.
+The answer: $404$, `application/problem+json`-destined body (its content type is corrected in [[backend/frameworks/drogon/02-the-core-backend/011-errors-2|lesson 011]], stated in step 4), `detail` "Dish 99 was not found.", `code` `dish-not-found`, `requestId` interim-empty. Visits and log lines are [[backend/frameworks/drogon/02-the-core-backend/005-middleware|lesson 005]]'s chain unchanged: logger $1$, guard passes the read, endpoint $1$.
 
 ## Worked example 3: the pin, re-derived (shapes add no operation)
 <!-- bite: 77a5c3cd-f6ae-4b91-814c-cab80f130779 -->
@@ -438,23 +438,23 @@ The derivation as a picture, so this recount and the steps cannot drift apart.
 
 The last three language points, numbering on from the first half.
 
-4. **A derived validation error (`ValidationError : AppError`)**: Catching `AppError` catches validation too, with the issues riding in the base's optional field. One catch, two producers — the interim handler already has lesson 011's shape.
+4. **A derived validation error (`ValidationError : AppError`)**: Catching `AppError` catches validation too, with the issues riding in the base's optional field. One catch, two producers — the interim handler already has [[backend/frameworks/drogon/02-the-core-backend/011-errors-2|lesson 011]]'s shape.
 5. **Factory helpers (`notFound`, `ruleBroken`, `conflict`)**: Small functions building the common errors, so call sites read in business words and the code strings (`dish-not-found`) are built in exactly one place each.
-6. **RAII is untouched by throwing**: The store's `lock_guard` unlocks on the throw path exactly as on returns — the destructor runs during unwinding. Lesson 006's lock discipline survives the contract change for free, which is half of why throwing fits C++ services.
+6. **RAII is untouched by throwing**: The store's `lock_guard` unlocks on the throw path exactly as on returns — the destructor runs during unwinding. [[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|Lesson 006]]'s lock discipline survives the contract change for free, which is half of why throwing fits C++ services.
 
 ## Common pitfalls and traps
 <!-- bite: 36bd8d9c-15cf-4d29-98e0-a36c030b4152 -->
 
 1. **Status codes in services.** A `throw AppError(404, ...)` rebuilds the coupling this lesson deletes — the same error thrown in a background job would carry an HTTP status into a place with no HTTP. Kinds down here; statuses at the handler.
 2. **Keeping the optional and throwing beside it.** A service returning `std::optional<Dish>` *and* throwing on absence gives handlers two contracts to honour and guarantees one is forgotten. Pick the throw; the optional stays inside the store where absence is a fact.
-3. **Catching `AppError` and doing nothing useful.** An empty catch, or one that answers success, hides the failure the throw was carrying. Catch to answer through the helper — or, in lesson 011, do not catch at all and let the one handler answer.
+3. **Catching `AppError` and doing nothing useful.** An empty catch, or one that answers success, hides the failure the throw was carrying. Catch to answer through the helper — or, in [[backend/frameworks/drogon/02-the-core-backend/011-errors-2|lesson 011]], do not catch at all and let the one handler answer.
 ## Common pitfalls and traps: continued
 <!-- bite: c2457b8d-9e1a-4a84-a2cd-668c7c3bd6b1 -->
 
 The remaining pitfalls, numbering on from the first half.
 
 4. **Mixing shapes during the transition.** One handler left bare while five wear envelopes breaks every client that trusts the shape. Step 4 reshapes all six in one step for exactly this reason.
-5. **Letting the interim request id become permanent.** The `""` in step 4's catch is labelled scar tissue. Lesson 011's first act is replacing it; a problem body with an empty id in production is a log line nobody can find.
+5. **Letting the interim request id become permanent.** The `""` in step 4's catch is labelled scar tissue. [[backend/frameworks/drogon/02-the-core-backend/011-errors-2|Lesson 011]]'s first act is replacing it; a problem body with an empty id in production is a log line nobody can find.
 6. **Counting the error class as an operation.** `AppError` declares no route. The pin counts declared pairs: $8$ before, $8$ after, re-derived in worked example 3.
 
 ## Check your understanding
@@ -494,7 +494,7 @@ Try each one before you open the answer.
    </details>
 
 4. <!-- q: mcq id="d673b7b5" -->
-   Lesson 006's service returned `std::optional<Dish>` for a missing dish. What does it return now, and where did the $404$ translation go?
+   [[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|Lesson 006]]'s service returned `std::optional<Dish>` for a missing dish. What does it return now, and where did the $404$ translation go?
 
    - [ ] Still the optional; each handler builds its $404$
    - [x] A promised `Dish` or a thrown `AppError`; the service translates absence to `notFound`, once
@@ -511,7 +511,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   No — it is labelled interim scar tissue for exactly one lesson. Lesson 011's outermost filter mints a real id per request and the same helper receives it, so the field stops being empty everywhere at once.
+   No — it is labelled interim scar tissue for exactly one lesson. [[backend/frameworks/drogon/02-the-core-backend/011-errors-2|Lesson 011]]'s outermost filter mints a real id per request and the same helper receives it, so the field stops being empty everywhere at once.
 
    </details>
 
@@ -532,7 +532,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   $422$: well-formed input, business rule broken — the status line lesson 009 drew, now thrown as a kind.
+   $422$: well-formed input, business rule broken — the status line [[backend/frameworks/drogon/02-the-core-backend/009-validation-2|lesson 009]] drew, now thrown as a kind.
 
    </details>
 
@@ -611,7 +611,7 @@ Eighteen files, $8$ operations, $6$ kinds with $0$ statuses stored below the han
 ## Tradeoffs, limits and extensions
 <!-- bite: 715396d7-5a8a-407c-b087-73823f1f8463 -->
 
-Throwing from services spends exception machinery on expected failures — missing dishes are normal life in an API — where the optional contract spent handler translations instead. The trade is chosen because C++ exceptions unwind through RAII scopes cleanly (the store's locks release on the throw path by construction), and because one catch shape at the handler boundary is what lesson 011's single door needs: six interim catches today, one filter catch tomorrow, zero per-handler logic either way. The interim empty request id and the still-JSON content type are named debts with a one-lesson term, stated in step 4 rather than left for a reader to discover in a log. The `title` field currently repeats the code; lesson 011's handler derives the human title in the one place titles are made.
+Throwing from services spends exception machinery on expected failures — missing dishes are normal life in an API — where the optional contract spent handler translations instead. The trade is chosen because C++ exceptions unwind through RAII scopes cleanly (the store's locks release on the throw path by construction), and because one catch shape at the handler boundary is what [[backend/frameworks/drogon/02-the-core-backend/011-errors-2|lesson 011]]'s single door needs: six interim catches today, one filter catch tomorrow, zero per-handler logic either way. The interim empty request id and the still-JSON content type are named debts with a one-lesson term, stated in step 4 rather than left for a reader to discover in a log. The `title` field currently repeats the code; [[backend/frameworks/drogon/02-the-core-backend/011-errors-2|lesson 011]]'s handler derives the human title in the one place titles are made.
 
 ## Before moving on
 <!-- bite: 2b96cba0-e470-491c-9184-afd4f1609149 -->
@@ -632,6 +632,6 @@ But nothing yet turns those throws at a single door: six catches repeat the patt
 ## About this lesson
 <!-- bite: 1eaabcc3-95ec-43f0-8e4c-3a08fedca96f -->
 
-- **Not run against real Drogon yet:** `AppError`, its factories, `statusFor` and `problemResponse` are written-not-run in this subject's chosen spelling, modelled in `scripts/diagrams/drogon_batch2.py` (kinds $6$ mapping to $400/401/403/404/409/422$, problem fields $6$ and $7$ with validation, translations $3 - 3 = 0$, pin $8$, files $17 + 1 = 18$), asserted there before drawing, not observed framework behaviour. Two spellings are explicitly interim — the empty request id and the JSON content type where the finish is lesson 011's `application/problem+json` — and both are stated in step 4. First real compile, including whether a throw inside a coroutine handler reaches the interim catch as modelled, is LIVE entry 172, extended with this batch's items.
-- **Level:** Beginner. Lesson 010 of [[backend/frameworks/drogon/index|Drogon]]: the `{ data, meta }` envelope, problem details, and services raising app errors with kinds instead of statuses.
-- **Sources:** this stub's topic list (the envelope, problem details, services raising app errors with kinds), lessons 006–009's optional-absence contract and interim $400$ shape, and the Express errors-1 lesson read for this batch — with the C++ divergences pinned in the open: exceptions through RAII scopes as the throw mechanism, an exhaustive enum switch as the status lookup, and no `instanceof` — validation joins `AppError` by inheritance.
+- **Not run against real Drogon yet:** `AppError`, its factories, `statusFor` and `problemResponse` are written-not-run in this subject's chosen spelling, modelled in `scripts/diagrams/drogon_batch2.py` (kinds $6$ mapping to $400/401/403/404/409/422$, problem fields $6$ and $7$ with validation, translations $3 - 3 = 0$, pin $8$, files $17 + 1 = 18$), asserted there before drawing, not observed framework behaviour. Two spellings are explicitly interim — the empty request id and the JSON content type where the finish is [[backend/frameworks/drogon/02-the-core-backend/011-errors-2|lesson 011]]'s `application/problem+json` — and both are stated in step 4. First real compile, including whether a throw inside a coroutine handler reaches the interim catch as modelled, is LIVE entry 172, extended with this batch's items.
+- **Level:** Beginner. Part of [[backend/frameworks/drogon/index|Drogon]]: the `{ data, meta }` envelope, problem details, and services raising app errors with kinds instead of statuses.
+- **Sources:** this stub's topic list (the envelope, problem details, services raising app errors with kinds), [[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|lesson 006]]–[[backend/frameworks/drogon/02-the-core-backend/009-validation-2|lesson 009]]'s optional-absence contract and interim $400$ shape, and the Express errors-1 lesson read for this batch — with the C++ divergences pinned in the open: exceptions through RAII scopes as the throw mechanism, an exhaustive enum switch as the status lookup, and no `instanceof` — validation joins `AppError` by inheritance.

@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What break-even analysis is
 <!-- bite: 2cd24baf-3374-4ae4-9014-d8c960499a65 -->
 
-How many bags must the water seller move before the rent stops mattering? Break-even analysis answers that with the fixed and variable costs from lesson 02. It also shows how risky a project is, which links to part 6.
+How many bags must the water seller move before the rent stops mattering? Break-even analysis answers that with the fixed and variable costs from [[engineering-economics/02-cost-concepts-1|lesson 02]]. It also shows how risky a project is, which links to part 6.
 
 Think of a small pure water business. Every month you pay rent and the machine loan whether you sell one bag or a thousand: that's fixed cost. Every bag also costs you water, nylon and power: that's variable cost. Each bag you sell for more than its variable cost chips away at the fixed cost. Sell enough bags and the fixed cost is covered. That number of bags is your break-even point.
 
@@ -147,7 +147,7 @@ Plot sales value or units on the horizontal axis and money on the vertical axis.
 
 ![Break-even chart for a factory exercise: units from 0 to 12,000 on the horizontal axis and naira on the vertical axis, a flat fixed cost line at 340,000, a total cost line rising from 340,000 at 89 naira per unit, and a revenue line rising from zero at 129 naira per unit, crossing total cost at the break-even point of 8,500 units; budgeted sales of 10,000 units are marked, with the gap from 8,500 to 10,000 shaded as the margin of safety](images/ee-break-even-chart.svg)
 
-The gap between revenue and total cost is profit (or loss), and the gap from the break-even point to the budgeted sales level is the margin of safety. Lesson 27 works through this exercise in full.
+The gap between revenue and total cost is profit (or loss), and the gap from the break-even point to the budgeted sales level is the margin of safety. [[engineering-economics/27-break-even-analysis-2|Lesson 27]] works through this exercise in full.
 
 The **P/V chart** plots profit against sales instead, starting at a loss equal to the fixed cost, and crosses zero at break-even.
 
@@ -165,7 +165,7 @@ The **P/V chart** plots profit against sales instead, starting at a loss equal t
 <!-- bite: 99f7b284-df7a-4cfc-aea3-870c64e37f39 -->
 
 - **Linearity is assumed, rarely granted.** Fixed costs step up with capacity, unit variable cost falls with bulk buying and rises with overtime. The break-even chart is honest only inside the range where those stay put.
-- **Constant price and mix are modelling choices.** Discounting to sell more, or a shifting product mix (lesson 28), bends both lines and moves the crossing.
+- **Constant price and mix are modelling choices.** Discounting to sell more, or a shifting product mix ([[engineering-economics/28-break-even-analysis-3|lesson 28]]), bends both lines and moves the crossing.
 - **Production is assumed sold.** With inventory build-up, profit from the equation method and cash from sales part company — CVP sees neither warehouse.
 
 ## Check your understanding
@@ -288,6 +288,6 @@ You can state the CVP assumptions, and calculate contribution, the C/S ratio, th
 
 **Level:** Beginner. **Covers:** what CVP answers, its assumptions, contribution, the C/S ratio, break-even, target profit, margin of safety, equation/contribution methods and the break-even/P-V charts, in five formula-first worked examples (per-bag contribution decomposed, BEP in units and sales value charted, target-profit units, margin of safety, and a fractional break-even rounded up to whole units), with the lecture chart retained, pitfalls and limits bites, and a worked-problems quiz.
 
-**Where it sits:** lesson 26 of 38, part 1 of 3 on break-even analysis.
+**Where it sits:** part 1 of 3 on break-even analysis.
 
 **Source:** the author's own GEG 501 note, section 10 (lecture 9). The pure water example was added for this lesson. The chart comes from `scripts/diagrams/engineering_economics.py`.

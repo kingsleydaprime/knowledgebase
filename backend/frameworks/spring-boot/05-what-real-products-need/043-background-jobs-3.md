@@ -964,4 +964,4 @@ One thing from the payments is still open. Sometimes money comes in that doesn't
 <!-- bite: af62d312-b471-4c29-a35a-aef589d66011 -->
 
 - **Run:** 2026-12-24, on Spring Boot 4.2.1, Java 21.0.13 and PostgreSQL 18.6. All tests pass. The app and up to two workers ran as separate programs for "Trying it". The break of three days was played by deleting rows, so nobody waited for three days. No real email was sent. We broke it on purpose six times (days in UTC, no catching up, no first day, midnight in UTC, new numbers on the second try, failed jobs deleted), and the tests noticed each one.
-- **Level:** Advanced. Lesson 43, part 3 of 3 on background jobs, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers days in a time zone, one job per day, catching up after a break, and a page that shows if a timetable is behind.
+- **Level:** Advanced. Part 3 of 3 on background jobs, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers days in a time zone, one job per day, catching up after a break, and a page that shows if a timetable is behind.

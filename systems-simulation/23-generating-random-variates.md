@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What a random variate is
 <!-- bite: e28b8339-7c45-4cda-b31b-3b1ac18733af -->
 
-Lessons 18 to 22 made and tested uniform numbers between 0 and 1. But a simulation needs exponential gaps between arrivals, normal service times, demand from a table. How does a number between 0 and 1 become a service time? That step is **random-variate generation**.
+[[systems-simulation/18-random-numbers-1|Lesson 18]] to [[systems-simulation/22-testing-random-numbers-2|lesson 22]] made and tested uniform numbers between 0 and 1. But a simulation needs exponential gaps between arrivals, normal service times, demand from a table. How does a number between 0 and 1 become a service time? That step is **random-variate generation**.
 
 This lesson shows the main method, **inverse transform**, for a continuous distribution and for a discrete table. Packages like Arena do it for you, but knowing how it works lets you check them and answer the hand-calculation questions.
 
@@ -224,7 +224,7 @@ With uniform numbers turned into any distribution, we can now simulate. The simp
 ## Limits: the transform is exact, the input is still R
 <!-- bite: 81287c71-0f7b-4df4-9ee1-7ffd72ff192b -->
 
-- **Garbage R, garbage variate.** Inverse transform cannot repair biased or correlated uniform numbers; it faithfully transforms whatever stream lessons 18–22 approved.
+- **Garbage R, garbage variate.** Inverse transform cannot repair biased or correlated uniform numbers; it faithfully transforms whatever stream [[systems-simulation/18-random-numbers-1|lesson 18]]–[[systems-simulation/22-testing-random-numbers-2|lesson 22]] approved.
 - **The tail is only as real as the distribution.** Worked example 2's $8.05$ minutes is correct for a true exponential, and fiction if real gaps are bounded.
 - **Arena hides the arithmetic.** EXPO, NORM and DISC do this transform internally, so hand checks like this lesson's are how you catch a mean entered where a rate belonged.
 
@@ -345,7 +345,7 @@ You can generate exponential and discrete variates by inverse transform, and rea
 
 **Level:** Intermediate. **Covers:** random variates, the inverse-transform idea, the exponential formula, discrete tables with cumulative probabilities, and Arena's distribution functions.
 
-**Where it sits:** lesson 23 of 49, in part 4 (random numbers and Monte Carlo).
+**Where it sits:** in part 4 (random numbers and Monte Carlo).
 
 **Source:** the author's own SSG 517 study notes, sections 4 and 8. The discrete table example is added for this lesson; the diagram comes from `scripts/diagrams/systems_simulation.py`.
 

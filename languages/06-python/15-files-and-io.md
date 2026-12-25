@@ -9,7 +9,7 @@ id: 3cdfc50f-338e-413f-a5bb-dee760196b0a
 ## Before you start
 <!-- bite: cbd872dc-fda6-422a-a0b9-c2598da6daf1 -->
 
-You should be able to use a `with` block confidently from [[languages/06-python/07-decorators-and-context-managers|07 — Decorators and Context Managers]], handle the exceptions a missing file raises from [[languages/06-python/09-errors-and-exceptions|09 — Errors and Exceptions]], iterate lazily over a sequence instead of building a list from [[languages/06-python/06-iterators-generators-and-comprehensions|06 — Iterators, Generators and Comprehensions]], and have met `pathlib` paths in the standard library tour in [[languages/06-python/11-the-standard-library|11 — The Standard Library]]. Lesson 14's stage 2 was "fix the I/O" — this lesson is what I/O actually is, underneath that advice.
+You should be able to use a `with` block confidently from [[languages/06-python/07-decorators-and-context-managers|07 — Decorators and Context Managers]], handle the exceptions a missing file raises from [[languages/06-python/09-errors-and-exceptions|09 — Errors and Exceptions]], iterate lazily over a sequence instead of building a list from [[languages/06-python/06-iterators-generators-and-comprehensions|06 — Iterators, Generators and Comprehensions]], and have met `pathlib` paths in the standard library tour in [[languages/06-python/11-the-standard-library|11 — The Standard Library]]. [[languages/06-python/14-performance-and-the-runtime|Lesson 14]]'s stage 2 was "fix the I/O" — this lesson is what I/O actually is, underneath that advice.
 
 After this lesson you will be able to:
 
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What files and I/O are
 <!-- bite: ba2961ad-f674-45f4-9990-8edd568ac091 -->
 
-Lesson 14 ended with the order "fix the algorithm, then fix the I/O", and profiled a program whose time was waiting. But what is the waiting on, exactly? A file on disk is a long sequence of bytes. Python gives you two ways to look at those bytes: as raw `bytes`, untouched, or as text — `str` — decoded from the bytes by an encoding, with line endings translated as they pass. Almost everything in this lesson is the consequences of those two ways of looking at the same bytes, plus one question that sits above both: if the program dies halfway through writing, what is left on disk?
+[[languages/06-python/14-performance-and-the-runtime|Lesson 14]] ended with the order "fix the algorithm, then fix the I/O", and profiled a program whose time was waiting. But what is the waiting on, exactly? A file on disk is a long sequence of bytes. Python gives you two ways to look at those bytes: as raw `bytes`, untouched, or as text — `str` — decoded from the bytes by an encoding, with line endings translated as they pass. Almost everything in this lesson is the consequences of those two ways of looking at the same bytes, plus one question that sits above both: if the program dies halfway through writing, what is left on disk?
 
 ## Think of it like this
 <!-- bite: a99d6e0c-35f8-4c75-8122-55cf6cd87f4d -->
@@ -33,7 +33,7 @@ Think of a shopkeeper keeping the day's takings in a ledger. The old way is to e
 ## Where we stopped
 <!-- bite: b0aa343d-4a4f-4d44-a6c8-f86f5ac92b2e -->
 
-`python-course/` holds lessons 01–14, ending with `runtime_sizes.py`, `algorithm_first.py`, `fetch_waiting.py`, `builtin_speed.py` and `vectorise_scores.py`, and a suite of $13$ tests passing. Every script so far has kept its data in memory. This lesson adds five scripts that put data on disk and take it back: what each mode does to a file, encodings and line endings, streaming a large file, the atomic write with its failure simulated, and safe paths with globbing and traversal refused. Every one of them writes only inside a temporary folder it creates and removes.
+`python-course/` holds [[languages/06-python/01-installing-and-setting-up-python|lesson 01]]–[[languages/06-python/14-performance-and-the-runtime|lesson 14]], ending with `runtime_sizes.py`, `algorithm_first.py`, `fetch_waiting.py`, `builtin_speed.py` and `vectorise_scores.py`, and a suite of $13$ tests passing. Every script so far has kept its data in memory. This lesson adds five scripts that put data on disk and take it back: what each mode does to a file, encodings and line endings, streaming a large file, the atomic write with its failure simulated, and safe paths with globbing and traversal refused. Every one of them writes only inside a temporary folder it creates and removes.
 
 ## Terms used in this lesson
 <!-- bite: 32675d22-723a-4057-bf35-5ef0662b1805 -->
@@ -80,7 +80,7 @@ Fragment — `data.txt` stands for your file. Without `with`, the file object re
 ## Modes, and the one that destroys data: the other four
 <!-- bite: 56d54122-4a4b-419a-81b8-fff9d91c4776 -->
 
-**`"x"` is underused** — it creates the file only if it does not exist, which is how you avoid a race between "does this exist?" and "create it", the same TOCTOU issue as [[languages/06-python/09-errors-and-exceptions|EAFP]] in lesson 09. `"a"` appends at the end and creates if needed. `"r+"` opens for reading and writing in place at the current position, without truncating — worked example 1 overwrites the first four characters of its file that way and leaves the rest standing.
+**`"x"` is underused** — it creates the file only if it does not exist, which is how you avoid a race between "does this exist?" and "create it", the same TOCTOU issue as [[languages/06-python/09-errors-and-exceptions|EAFP]] in [[languages/06-python/09-errors-and-exceptions|lesson 09]]. `"a"` appends at the end and creates if needed. `"r+"` opens for reading and writing in place at the current position, without truncating — worked example 1 overwrites the first four characters of its file that way and leaves the rest standing.
 
 **Done when** you can predict, for a file holding `ORIGINAL`, the size right after `open(path, "w")` and the exception `open(path, "x")` raises on it.
 

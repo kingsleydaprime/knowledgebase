@@ -83,7 +83,7 @@ Each paragraph supports it:
 3. **Paragraph 3:** installation causes most failures (spend wisely, part 2).
 4. **Paragraph 4:** it isn't for everyone, but suits most homes' basic needs (the limits, then the conclusion).
 
-Notice how the topic sentences ("The panels themselves have become cheap", "Installation matters as much as equipment") give you the structure, exactly as lesson 14 taught you to write them.
+Notice how the topic sentences ("The panels themselves have become cheap", "Installation matters as much as equipment") give you the structure, exactly as [[english-writing/14-paragraphs|lesson 14]] taught you to write them.
 
 ## Fact and opinion
 <!-- bite: d9de7488-9154-4a14-9487-53747c5db474 -->
@@ -272,4 +272,4 @@ Recap: skim the start and end, state the main idea in one sentence, find each pa
 ## About this lesson
 <!-- bite: f40d939b-88d4-4562-b3e7-8c13a907f706 -->
 
-**Level:** intermediate. Lesson 16 of English writing, part D (reading and whole pieces). It covers the five steps of reading for meaning, a worked reading of a passage (main idea, paragraph points, fact and opinion, implied meaning, tone), and answering comprehension questions. It moves the project forward: comprehension answers on "Solar at Home", and your own piece read as a reader would. Written on 2026-12-08; the passage is written for the course and its word count is asserted by `scripts/diagrams/english.py`, which also draws the picture.
+**Level:** intermediate. Part of English writing, part D (reading and whole pieces). It covers the five steps of reading for meaning, a worked reading of a passage (main idea, paragraph points, fact and opinion, implied meaning, tone), and answering comprehension questions. It moves the project forward: comprehension answers on "Solar at Home", and your own piece read as a reader would. Written on 2026-12-08; the passage is written for the course and its word count is asserted by `scripts/diagrams/english.py`, which also draws the picture.

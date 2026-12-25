@@ -32,12 +32,12 @@ A SQLite database is one file of 4096-byte pages plus sidecar files that come an
 
 Think of the database file as Mama's big ledger book: fixed-size pages, an index of tables written on page 1. In rollback mode, before smudging a page the cook photocopies it into a side folder (the journal); if the power fails mid-write, the photocopies restore the page. In WAL mode, new entries are written on loose sheets clipped in front of the book (the wal), and a checkpoint is the clerk copying those sheets into the book and clearing the clip.
 
-**Where the picture stops working.** Loose sheets are also read by every reader between checkpoints, and the main book alone is then an outdated copy, which lesson 07 exploits with a too-clever file copy. And the photocopied or clipped pages are not copies of data in the abstract: they are whole 4096-byte pages, copied by the page, which is why sizes below come in exact page multiples.
+**Where the picture stops working.** Loose sheets are also read by every reader between checkpoints, and the main book alone is then an outdated copy, which [[databases/engines/sqlite/07-replication-and-scaling|lesson 07]] exploits with a too-clever file copy. And the photocopied or clipped pages are not copies of data in the abstract: they are whole 4096-byte pages, copied by the page, which is why sizes below come in exact page multiples.
 
 ## Where we stopped
 <!-- bite: 901e5bfe-1734-4190-beea-b47dc6efbea7 -->
 
-Lesson 05 ended with two connections refusing and reading exactly as predicted, a journal file appearing during an open write and vanishing at commit, and WAL snapshots holding steady. This lesson opens the file itself: a 20,000-row table is measured, thinned, and vacuumed, and a fresh WAL file is watched frame by frame through checkpoints.
+[[databases/engines/sqlite/05-transactions-and-concurrency|Lesson 05]] ended with two connections refusing and reading exactly as predicted, a journal file appearing during an open write and vanishing at commit, and WAL snapshots holding steady. This lesson opens the file itself: a 20,000-row table is measured, thinned, and vacuumed, and a fresh WAL file is watched frame by frame through checkpoints.
 
 ## Terms used in this lesson
 <!-- bite: f6e9434f-e216-4a68-9ed9-d74057847320 -->
@@ -63,14 +63,14 @@ Scratch measured the file after the inserts: `PRAGMA page_count` read 596, `page
 ## 2. The rollback journal: photocopies before smudging
 <!-- bite: 1fd2b53c-b11b-4437-96bd-65f89ea8f09b -->
 
-Lesson 05 already caught this sidecar in the act: during an open `BEGIN IMMEDIATE` write on a one-page pot, the `-journal` file existed at 4616 bytes (page images plus journal header), and it was gone the moment the transaction committed. The mechanism is the mirror of WAL: in delete mode the engine writes original pages to the journal before overwriting them, so a crash mid-commit can restore the last committed state; at commit it syncs the main file and deletes the journal.
+[[databases/engines/sqlite/05-transactions-and-concurrency|Lesson 05]] already caught this sidecar in the act: during an open `BEGIN IMMEDIATE` write on a one-page pot, the `-journal` file existed at 4616 bytes (page images plus journal header), and it was gone the moment the transaction committed. The mechanism is the mirror of WAL: in delete mode the engine writes original pages to the journal before overwriting them, so a crash mid-commit can restore the last committed state; at commit it syncs the main file and deletes the journal.
 
-Two consequences follow from the photocopy design. First, a writer in rollback mode rewrites pages in place, which is why its commit needed EXCLUSIVE and could be stalled by a reader (lesson 05). Second, durability is bought with an extra file write per changed page before the main write: correct, and exactly the cost WAL mode trades away.
+Two consequences follow from the photocopy design. First, a writer in rollback mode rewrites pages in place, which is why its commit needed EXCLUSIVE and could be stalled by a reader ([[databases/engines/sqlite/05-transactions-and-concurrency|lesson 05]]). Second, durability is bought with an extra file write per changed page before the main write: correct, and exactly the cost WAL mode trades away.
 
 ## 3. WAL: loose sheets first, checkpoint later
 <!-- bite: 0ac10db0-e4e9-492b-b7eb-a02603de4cb1 -->
 
-Switch a fresh file with `PRAGMA journal_mode = WAL;`. On scratch, just switching left the main file at 4096 bytes with no wal file yet. Inserting 100 small rows (autocommit, one transaction each) grew the wal sidecar to 432632 bytes while the main file stayed 4096, even though `PRAGMA page_count` already logically read 4 pages: the count includes wal-resident pages the main file does not hold yet. Every reader meanwhile reads main-plus-wal, so the rows are committed and visible (lesson 05's snapshot), they just do not live in the main file.
+Switch a fresh file with `PRAGMA journal_mode = WAL;`. On scratch, just switching left the main file at 4096 bytes with no wal file yet. Inserting 100 small rows (autocommit, one transaction each) grew the wal sidecar to 432632 bytes while the main file stayed 4096, even though `PRAGMA page_count` already logically read 4 pages: the count includes wal-resident pages the main file does not hold yet. Every reader meanwhile reads main-plus-wal, so the rows are committed and visible ([[databases/engines/sqlite/05-transactions-and-concurrency|lesson 05]]'s snapshot), they just do not live in the main file.
 
 A PASSIVE checkpoint copied frames across without truncating: it returned `(0, 105, 105)` on scratch, the wal stayed 432632 bytes, and the main file grew to 16384 bytes (4 pages). After 100 more inserts, a TRUNCATE checkpoint returned `(0, 0, 0)`, the wal file became 0 bytes, and the main file held 20480 bytes (5 pages) with all 200 rows inside it. The three numbers in a checkpoint reply are busy flag, log frames, and frames checkpointed; learning them only as far as "nonzero before, zero after a truncate" is enough for this subject.
 
@@ -79,7 +79,7 @@ A PASSIVE checkpoint copied frames across without truncating: it returned `(0, 1
 
 Deleting rows in rollback mode frees pages into the file's freelist, it does not shorten the file. Scratch deleted 15,000 of the 20,000 bulk rows: live rows fell to 5000, `page_count` stayed 596, and `freelist_count` read 446, leaving $596 - 446 = 150$ used pages inside an unchanged 2,441,216-byte file. Those freelist pages are available for the next inserts, which is why churn-heavy databases hold a steady size without shrinking.
 
-`VACUUM` is the rewrite: scratch re-ran it on the thinned table and the file came back at 149 pages and 610304 bytes, freelist 0, a factor of $596 / 149 = 4.0$ smaller. It copies live data into a fresh file page by page and swaps it in, so it needs the database to itself while it runs and temporarily needs room for the new file. The alternative `PRAGMA auto_vacuum` mode reclaims freelist pages incrementally at commit time instead, at a small steady cost; scratch connections read it off (0). This subject reaches for `VACUUM` explicitly, as lesson 08 also does with `VACUUM INTO`.
+`VACUUM` is the rewrite: scratch re-ran it on the thinned table and the file came back at 149 pages and 610304 bytes, freelist 0, a factor of $596 / 149 = 4.0$ smaller. It copies live data into a fresh file page by page and swaps it in, so it needs the database to itself while it runs and temporarily needs room for the new file. The alternative `PRAGMA auto_vacuum` mode reclaims freelist pages incrementally at commit time instead, at a small steady cost; scratch connections read it off (0). This subject reaches for `VACUUM` explicitly, as [[databases/engines/sqlite/08-backups-and-recovery|lesson 08]] also does with `VACUUM INTO`.
 
 ## Worked example 1: twenty thousand rows, measured in pages
 <!-- bite: b1f5a80e-fb87-4241-947d-9b4c9df90f5f -->
@@ -129,7 +129,7 @@ The 150 used pages are not 149: page 1 (the schema root) is among the used pages
 
 **Put in the values:** after `VACUUM` on scratch, page count read $\mathbf{149}$ and the file measured $149 \times 4096 = \mathbf{610304}$ bytes, with freelist back to $\mathbf{0}$. The shrink factor is $596 / 149 = \mathbf{4.0}$: the thinned table needed one page in four.
 
-`VACUUM` is a rewrite, not a trim: it builds a new file and swaps it in, needs exclusive access meanwhile, and refuses to run inside a transaction. On a churn-heavy live file that is a planned operation, which is why lesson 08's `VACUUM INTO` (write the compact copy beside the original) is often the safer spelling.
+`VACUUM` is a rewrite, not a trim: it builds a new file and swaps it in, needs exclusive access meanwhile, and refuses to run inside a transaction. On a churn-heavy live file that is a planned operation, which is why [[databases/engines/sqlite/08-backups-and-recovery|lesson 08]]'s `VACUUM INTO` (write the compact copy beside the original) is often the safer spelling.
 
 ![File pages for the same 5000 live rows: 596 before VACUUM and 149 after the rewrite.](images/sq-06-vacuum-shrink.svg)
 
@@ -151,7 +151,7 @@ The 150 used pages are not 149: page 1 (the schema root) is among the used pages
 - After `wal_checkpoint(PASSIVE)`: reply `(0, 105, 105)`, main $\mathbf{16384}$ bytes, wal still $432632$ bytes (copied, not truncated).
 - After 100 more inserts and `wal_checkpoint(TRUNCATE)`: reply `(0, 0, 0)`, wal $\mathbf{0}$ bytes, main $\mathbf{20480}$ bytes (5 pages), all $\mathbf{200}$ rows in the main file.
 
-The wal is not a cache to flush at leisure: it is part of the database until checkpointed, and copying the main file alone mid-sequence loses the uncheckpointed commits. Lesson 07 turns exactly that trap into the safe-copying rules.
+The wal is not a cache to flush at leisure: it is part of the database until checkpointed, and copying the main file alone mid-sequence loses the uncheckpointed commits. [[databases/engines/sqlite/07-replication-and-scaling|Lesson 07]] turns exactly that trap into the safe-copying rules.
 
 ![Committed rows travel from the wal sidecar into the main file at checkpoints, ending with a zero-byte wal.](images/sq-06-wal-checkpoint.svg)
 
@@ -159,9 +159,9 @@ The wal is not a cache to flush at leisure: it is part of the database until che
 <!-- bite: a951d19e-7c5f-426a-aa7d-d67d09221f26 -->
 
 1. **Expecting deletes to shrink the file.** They free pages into the freelist inside the file. Scratch kept 596 pages and 2,441,216 bytes after deleting three quarters of the rows.
-2. **Copying only the main file in WAL mode.** Uncheckpointed commits live in the `-wal` sidecar. Lesson 07 measures the loss.
+2. **Copying only the main file in WAL mode.** Uncheckpointed commits live in the `-wal` sidecar. [[databases/engines/sqlite/07-replication-and-scaling|Lesson 07]] measures the loss.
 3. **Reading `page_count` as main-file pages during WAL.** It counts logical pages including wal-resident ones: 4 counted while the main file held one page.
-4. **Running `VACUUM` casually on a live file.** It rewrites the whole database, needs exclusive access, and cannot run inside a transaction. Plan it, or use `VACUUM INTO` (lesson 08).
+4. **Running `VACUUM` casually on a live file.** It rewrites the whole database, needs exclusive access, and cannot run inside a transaction. Plan it, or use `VACUUM INTO` ([[databases/engines/sqlite/08-backups-and-recovery|lesson 08]]).
 5. **Treating the journal file as stray debris.** In rollback mode the `-journal` sidecar is the crash-recovery copy; deleting it mid-write by hand destroys the undo path.
 6. **Forgetting the `-shm` sidecar exists for a reason.** In WAL mode it holds inter-connection state on one machine; backups and copies must respect the wal family, never cherry-pick the main file alone.
 
@@ -169,7 +169,7 @@ The wal is not a cache to flush at leisure: it is part of the database until che
 <!-- bite: 84d2897c-4784-4ad0-b781-7a808b2311bb -->
 
 - **Page size is a file-creation choice here.** Scratch files read 4096; changing it means rebuilding the file (`VACUUM` into a file created at the new size), not flipping a live switch.
-- **Freelist space is reused, not returned.** Steady-state file size reflects your high-water mark until a `VACUUM` rewrite; monitoring should read `freelist_count`, which lesson 09 teaches.
+- **Freelist space is reused, not returned.** Steady-state file size reflects your high-water mark until a `VACUUM` rewrite; monitoring should read `freelist_count`, which [[databases/engines/sqlite/09-operating-it|lesson 09]] teaches.
 - **PASSIVE checkpoints do not truncate.** The wal keeps its frames until a later checkpoint can reset it, so wal size reflects reader lifetimes as much as write volume.
 - **FULL and RESTART checkpoint modes are named, not run.** This lesson measured PASSIVE and TRUNCATE on scratch; the waiting modes' behaviour under live readers is queued for live confirmation.
 
@@ -204,7 +204,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Model answer: committed rows may still live only in the `-wal` sidecar. Scratch showed the main file at 4096 bytes holding none of 100 committed rows while the wal held 432632 bytes; the copy must checkpoint first (lesson 07 measures the loss).
+   Model answer: committed rows may still live only in the `-wal` sidecar. Scratch showed the main file at 4096 bytes holding none of 100 committed rows while the wal held 432632 bytes; the copy must checkpoint first ([[databases/engines/sqlite/07-replication-and-scaling|lesson 07]] measures the loss).
    </details>
 
 4. <!-- q: exact id="bf91834c" answer="150" -->
@@ -220,7 +220,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Model answer: original page images copied before being overwritten, so an interrupted transaction can roll back. It is deleted at commit (lesson 05 watched it vanish), in delete journal mode.
+   Model answer: original page images copied before being overwritten, so an interrupted transaction can roll back. It is deleted at commit ([[databases/engines/sqlite/05-transactions-and-concurrency|lesson 05]] watched it vanish), in delete journal mode.
    </details>
 
 ## Check your understanding: worked problems
@@ -294,4 +294,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: e8207c5a-b815-4484-a20b-aa89bca2e65e -->
 
-**Level:** Intermediate. Lesson 06 of the SQLite subject. Covers page layout and the file header, `page_count` arithmetic in rollback mode, the rollback journal's role during open writes, WAL sidecar files with PASSIVE and TRUNCATE checkpoints measured in bytes, freelist pages after mass deletes, and `VACUUM` as a full-file rewrite. Every size was reproduced on scratch library 3.51.2: 596 pages equalling 2,441,216 bytes, 150 used plus 446 freelist after deleting to 5,000 rows, 149 pages and 610,304 bytes after `VACUUM`, the 432,632-byte wal beside a 4096-byte main file, the `(0, 105, 105)` PASSIVE reply, and the 20,480-byte main file over a zero-byte wal. FULL and RESTART checkpoint behaviour under live readers, and page-size rebuilds, are named but queued for live confirmation; the `sqlite3` shell's file listings were not used, sizes were read with Python and the operating system.
+**Level:** Intermediate. Part of the SQLite subject. Covers page layout and the file header, `page_count` arithmetic in rollback mode, the rollback journal's role during open writes, WAL sidecar files with PASSIVE and TRUNCATE checkpoints measured in bytes, freelist pages after mass deletes, and `VACUUM` as a full-file rewrite. Every size was reproduced on scratch library 3.51.2: 596 pages equalling 2,441,216 bytes, 150 used plus 446 freelist after deleting to 5,000 rows, 149 pages and 610,304 bytes after `VACUUM`, the 432,632-byte wal beside a 4096-byte main file, the `(0, 105, 105)` PASSIVE reply, and the 20,480-byte main file over a zero-byte wal. FULL and RESTART checkpoint behaviour under live readers, and page-size rebuilds, are named but queued for live confirmation; the `sqlite3` shell's file listings were not used, sizes were read with Python and the operating system.

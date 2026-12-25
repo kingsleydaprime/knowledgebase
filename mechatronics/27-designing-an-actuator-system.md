@@ -4,9 +4,9 @@ id: a1c32b3f-c39e-42dc-b36f-6f2ea2e26072
 
 # Designing an Actuator System
 
-**Actuator design is a budget like sensor design (lesson 12): load torque plus inertia torque plus friction, power from torque × speed, and a gear ratio that trades motor speed for load torque — each checked as a number before any part is chosen.**
+**Actuator design is a budget like sensor design ([[mechatronics/12-designing-a-sensor-system|lesson 12]]): load torque plus inertia torque plus friction, power from torque × speed, and a gear ratio that trades motor speed for load torque — each checked as a number before any part is chosen.**
 
-Lessons 24–26 built the actuator zoo: solenoids, relays, cylinders, smart servos, piezo stacks. This lesson chooses among them the way an engineer must — from the load backwards. No actuator is powered here: every number is a paper sizing calculation with teaching values, and the method (torque budget, power, gearing, speed check) is what transfers to a real datasheet selection.
+[[mechatronics/24-solenoids-and-relays|Lesson 24]]–[[mechatronics/26-smart-actuators|lesson 26]] built the actuator zoo: solenoids, relays, cylinders, smart servos, piezo stacks. This lesson chooses among them the way an engineer must — from the load backwards. No actuator is powered here: every number is a paper sizing calculation with teaching values, and the method (torque budget, power, gearing, speed check) is what transfers to a real datasheet selection.
 
 ## Before you start
 <!-- bite: 2753e502-2fe9-4d67-a243-d6978a4b2268 -->
@@ -33,7 +33,7 @@ An actuator system is a motor (or cylinder, or stack) plus everything between it
 ## The four questions, continued
 <!-- bite: 9f132676-4428-4dcd-bbb0-ce30a5cc0847 -->
 
-**Power:** at the working speed, what mechanical power does that torque represent — the motor's size class? **Gearing:** motors spin fast with little torque; loads turn slow needing much; a gear ratio trades one for the other, ideally multiplying torque by the same factor it divides speed. **Speed:** does the geared-down motor still reach the load speed, with margin, at load torque? Answer those four with numbers and the actuator choice — electric, hydraulic, smart — becomes a datasheet comparison instead of a guess, exactly as sensor selection worked in lesson 7.
+**Power:** at the working speed, what mechanical power does that torque represent — the motor's size class? **Gearing:** motors spin fast with little torque; loads turn slow needing much; a gear ratio trades one for the other, ideally multiplying torque by the same factor it divides speed. **Speed:** does the geared-down motor still reach the load speed, with margin, at load torque? Answer those four with numbers and the actuator choice — electric, hydraulic, smart — becomes a datasheet comparison instead of a guess, exactly as sensor selection worked in [[mechatronics/07-choosing-and-classifying-sensors|lesson 7]].
 
 ## Think of it like this
 <!-- bite: a7202a0e-b19f-4001-a45f-4d193cb605d5 -->
@@ -142,7 +142,7 @@ You should see `37.0`, `222`, `50.0` and `0.74`.
 
 - **Teaching values, real datasheets.** $J$, friction, load and $\eta$ here are stated teaching numbers. A real design reads motor torque-speed curves, gear efficiency by ratio, and duty/thermal ratings — same four checks, real inputs.
 - **Peak vs continuous.** Torque budgets give starting peaks; motors also carry continuous ratings (heating). A design can pass torque and cook in service.
-- **Linear loads only.** $T = J\alpha + \ldots$ assumes rigid drive. Elastic couplings (lesson 25's fluid, lesson 16's shafts) add oscillation the budget does not see.
+- **Linear loads only.** $T = J\alpha + \ldots$ assumes rigid drive. Elastic couplings ([[mechatronics/25-hydraulic-and-pneumatic-actuators|lesson 25]]'s fluid, [[mechatronics/16-rotational-systems|lesson 16]]'s shafts) add oscillation the budget does not see.
 - **Actuator choice is wider than motors.** Cylinders (force $pA$), solenoids (magnetic pull) and smart servos all enter the same budget style: required force/torque at the load, then back through their own physics to the supply.
 
 ## Check your understanding
@@ -278,6 +278,6 @@ Recap: $T = J\alpha + T_f + T_{load}$; $P = T\omega$ (rad/s!); ratio $=$ motor �
 ## About this lesson
 <!-- bite: 398bfc92-ed84-40eb-a0d2-2262979ae221 -->
 
-**Level:** introductory, unit conversion and budgets. It covers analysing and designing an actuator system for a load — torque budget, power, gear ratio and motor torque with efficiency — each with worked examples, a runnable check, and paper-only practice. It is lesson 27, in section F, after [[mechatronics/26-smart-actuators|Smart Actuators]].
+**Level:** introductory, unit conversion and budgets. It covers analysing and designing an actuator system for a load — torque budget, power, gear ratio and motor torque with efficiency — each with worked examples, a runnable check, and paper-only practice. It is in section F, after [[mechatronics/26-smart-actuators|Smart Actuators]].
 
 **Source:** planned from the SSG 415 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide (analysing and designing an actuator system for a load). Teaching values (inertias, loads, $\eta = 0.8$) are stated as such; every pictured number is asserted in `scripts/diagrams/mechatronics_logic.py`.

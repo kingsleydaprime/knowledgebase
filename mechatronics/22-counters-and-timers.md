@@ -6,7 +6,7 @@ id: 4ef505e5-61a6-42bf-b33a-e3bd88d52f4f
 
 **A counter turns pulses into numbers — $2^n$ states for $n$ bits, counting up each clock edge — and a timer turns a resistor and capacitor into a duration, $1.1RC$ for one pulse or $0.693(R_a + 2R_b)C$ for a repeating one.**
 
-Lesson 21 produced clean analogue signals. Data acquisition now needs numbers and times: how many pulses arrived in a gate, how long to wait, how often to sample. Everything here is paper arithmetic on teaching values — no counter chip is clocked and no timer is wired in this lesson — and the waveforms in the pictures are asserted by the diagram script, state by state.
+[[mechatronics/21-analogue-signal-processing|Lesson 21]] produced clean analogue signals. Data acquisition now needs numbers and times: how many pulses arrived in a gate, how long to wait, how often to sample. Everything here is paper arithmetic on teaching values — no counter chip is clocked and no timer is wired in this lesson — and the waveforms in the pictures are asserted by the diagram script, state by state.
 
 ## Before you start
 <!-- bite: 08d97018-5715-4dc3-9643-17cc18e812fc -->
@@ -28,7 +28,7 @@ Acquisition has two primitive questions: *how many?* and *how long?*
 ## Counters answer how many
 <!-- bite: 84572a84-e9d8-43af-8709-c1dc953d4299 -->
 
-A counter answers the first: each pulse steps a binary register, and reading the register counts events — wheel teeth, encoder pulses (lesson 26), clock cycles. A timer answers the second: an $RC$ network charging toward a threshold turns component values into durations — sampling instants, debounce holds, blink periods. Section F's later lessons lean on both constantly: every sequence in lesson 28 waits on timers, and every smart actuator reports position by counting.
+A counter answers the first: each pulse steps a binary register, and reading the register counts events — wheel teeth, encoder pulses ([[mechatronics/26-smart-actuators|lesson 26]]), clock cycles. A timer answers the second: an $RC$ network charging toward a threshold turns component values into durations — sampling instants, debounce holds, blink periods. Section F's later lessons lean on both constantly: every sequence in [[mechatronics/28-supervisory-and-sequential-control|lesson 28]] waits on timers, and every smart actuator reports position by counting.
 
 ## Two teaching devices
 <!-- bite: 7cca663d-177f-48ea-8434-bd9d1bef7655 -->
@@ -258,7 +258,7 @@ Fresh numbers, paper only.
 Paper timing only — no chip is clocked.
 
 1. **Size the counter.** A shaft encoder gives $12$ pulses/revolution at up to $3000\ \text{rpm}$. How many pulses per second at top speed, and how many bits must a counter have to count one full second without wrapping?
-2. **Set two timers.** (a) A monostable must hold a valve (lesson 25) open for $2.0\ \text{s}$: choose $R$ with $C = 10\ \mu\text{F}$. (b) An astable must blink once per second ($T = 1\ \text{s}$) with $C = 10\ \mu\text{F}$: choose $R_a + 2R_b$.
+2. **Set two timers.** (a) A monostable must hold a valve ([[mechatronics/25-hydraulic-and-pneumatic-actuators|lesson 25]]) open for $2.0\ \text{s}$: choose $R$ with $C = 10\ \mu\text{F}$. (b) An astable must blink once per second ($T = 1\ \text{s}$) with $C = 10\ \mu\text{F}$: choose $R_a + 2R_b$.
 3. **Gate resolution.** For task 1's top speed, what gate time gives frequency resolution better than $1\ \text{Hz}$? (One count in the gate.)
 
 **Done when** the counter size is justified by states-needed vs $2^n$, both $RC$ choices are solved from the formulas with units, and the gate time is a number of seconds from the $\pm1$-count rule.
@@ -282,6 +282,6 @@ Recap: modulus $2^n$, wraps silently; $f_{out} = f_{in}/2^n$ at the MSB; count $
 ## About this lesson
 <!-- bite: b4a06c54-caeb-41c0-a272-e6c8ec8d164a -->
 
-**Level:** introductory, powers of two and $f = 1/T$. It covers binary counters and modulus, pulse counting over a gate, and 555-style monostable/astable timing, each with worked examples, a runnable check, and paper-only practice — no chip is clocked or wired. It is lesson 22, in section F, after [[mechatronics/21-analogue-signal-processing|Analogue Signal Processing]].
+**Level:** introductory, powers of two and $f = 1/T$. It covers binary counters and modulus, pulse counting over a gate, and 555-style monostable/astable timing, each with worked examples, a runnable check, and paper-only practice — no chip is clocked or wired. It is in section F, after [[mechatronics/21-analogue-signal-processing|Analogue Signal Processing]].
 
 **Source:** planned from the SSG 415 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide (counting pulses and timing events in data acquisition). The 555 formulas are the standard teaching forms for that timer IC; every pictured number is asserted in `scripts/diagrams/mechatronics_logic.py`.

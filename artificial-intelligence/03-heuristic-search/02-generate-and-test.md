@@ -84,7 +84,7 @@ It works badly on big problems with a blind generator. The 8-puzzle has 181,440 
 
 Plain generate-and-test only learns "yes" or "no" from each test. Suppose the test also said how *close* the guess was, like "warmer" or "colder". Then you could use that to decide what to generate next: change the guess in the direction that made it better.
 
-That's **hill climbing**, lesson 07. It's generate-and-test where the test gives feedback, and the generator uses that feedback to choose the next guess.
+That's **hill climbing**, [[artificial-intelligence/03-heuristic-search/07-hill-climbing-1|lesson 07]]. It's generate-and-test where the test gives feedback, and the generator uses that feedback to choose the next guess.
 
 ## Terms used in this lesson
 <!-- bite: 6e9a4361-ac61-4278-9497-6be129d16594 -->

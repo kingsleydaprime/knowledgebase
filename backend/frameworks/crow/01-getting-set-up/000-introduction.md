@@ -19,7 +19,7 @@ By the end of this lesson you can:
 1. Say what Crow is for, in your own words.
 2. Name the route through sections 01 to 08, and say what each section covers.
 3. Say what you will build: the Mama Put API, a food-ordering backend, from a first server to a production system.
-4. Say what to have ready before lesson 001, which sets up the C++ toolchain, an editor and curl, the Mama Put project, and Docker with the PostgreSQL image, each with a check that it works.
+4. Say what to have ready before [[backend/frameworks/crow/01-getting-set-up/001-installing-and-setting-up-crow|lesson 001]], which sets up the C++ toolchain, an editor and curl, the Mama Put project, and Docker with the PostgreSQL image, each with a check that it works.
 
 ## What Crow is
 <!-- bite: 9bcbf531-656b-436b-8a41-bda109509d9d -->
@@ -40,11 +40,11 @@ The analogy stops at the rent. Crow is code included in your program, not a sepa
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **The whole framework is one header.** You include it and your C++ program becomes a web server (lesson 002).
-2. **Routes are checked when you compile.** Parameters in an address, such as a dish id, have types, and a mismatch is caught before the program runs (lesson 003).
-3. **Middleware is a type with before and after steps.** Each one runs before the handler and again after it (lesson 004).
-4. **Errors get one shape.** However something fails, the caller gets the same kind of error reply with the right status code (lessons 009 and 010).
-5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 015 and 016).
+1. **The whole framework is one header.** You include it and your C++ program becomes a web server ([[backend/frameworks/crow/02-the-core-backend/002-crow|lesson 002]]).
+2. **Routes are checked when you compile.** Parameters in an address, such as a dish id, have types, and a mismatch is caught before the program runs ([[backend/frameworks/crow/02-the-core-backend/003-routing|lesson 003]]).
+3. **Middleware is a type with before and after steps.** Each one runs before the handler and again after it ([[backend/frameworks/crow/02-the-core-backend/004-middleware|lesson 004]]).
+4. **Errors get one shape.** However something fails, the caller gets the same kind of error reply with the right status code ([[backend/frameworks/crow/02-the-core-backend/009-errors-1|lesson 009]] and [[backend/frameworks/crow/02-the-core-backend/010-errors-2|lesson 010]]).
+5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment ([[backend/frameworks/crow/02-the-core-backend/015-transactions-and-isolation-1|lesson 015]] and [[backend/frameworks/crow/02-the-core-backend/016-transactions-and-isolation-2|lesson 016]]).
 
 ## What you'll learn in this subject
 <!-- bite: b44bbc47-b213-419c-8ac6-78519f952a3c -->

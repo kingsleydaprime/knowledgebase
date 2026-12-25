@@ -6,7 +6,7 @@ id: 17353052-cbb0-4743-a6e1-fe1384aa42fd
 
 **A smart actuator carries its own sensing and control inside the package — an encoder counts its position, a controller drives the error down — and smart materials like piezo stacks and shape-memory wires move by physics instead of motors, sized by counts, layer strokes and heating power.**
 
-Lessons 24–25 moved things with coils and fluid. This lesson's actuators *know where they are*: the position sensor (lesson 22's counter, shrunk onto the shaft) and the drive electronics live in the same housing, so the command is “go to 90 degrees” and the loop closes itself. Smart materials go further: no motor at all, just a crystal that stretches in an electric field or a wire that remembers a shape when heated. Everything is paper arithmetic again — no servo is powered here — with teaching values stated plainly.
+[[mechatronics/24-solenoids-and-relays|Lesson 24]]–[[mechatronics/25-hydraulic-and-pneumatic-actuators|lesson 25]] moved things with coils and fluid. This lesson's actuators *know where they are*: the position sensor ([[mechatronics/22-counters-and-timers|lesson 22]]'s counter, shrunk onto the shaft) and the drive electronics live in the same housing, so the command is “go to 90 degrees” and the loop closes itself. Smart materials go further: no motor at all, just a crystal that stretches in an electric field or a wire that remembers a shape when heated. Everything is paper arithmetic again — no servo is powered here — with teaching values stated plainly.
 
 ## Before you start
 <!-- bite: 0a53f829-b839-40bf-ad98-3db0b714c8f8 -->
@@ -64,7 +64,7 @@ An ordinary actuator is a courier told “push this gate”. A smart actuator is
 
 **Knowns:** encoder $1800\ \text{ppr}$. **Want:** degrees per count $= ?$
 
-**Put in the values:** $360 / 1800 = \mathbf{0.2^\circ}$ per count. Every count is a fifth of a degree of truth the controller can see; anything finer is invisible to the loop however smooth the motor turns. Resolution is a *sensing* limit bought with pulses, lesson 22's counting wearing a shaft.
+**Put in the values:** $360 / 1800 = \mathbf{0.2^\circ}$ per count. Every count is a fifth of a degree of truth the controller can see; anything finer is invisible to the loop however smooth the motor turns. Resolution is a *sensing* limit bought with pulses, [[mechatronics/22-counters-and-timers|lesson 22]]'s counting wearing a shaft.
 
 ![Worked example 1: an 1800 pulse-per-revolution encoder resolves 0.2 degrees per count](images/logic-smart-enc.svg)
 
@@ -86,7 +86,7 @@ An ordinary actuator is a courier told “push this gate”. A smart actuator is
 
 **Knowns:** $100$ layers, $2\ \mu\text{m}$ per layer at rated drive. **Want:** stroke $= ?$
 
-**Put in the values:** $100 \times 2 = \mathbf{200\ \mu\text{m}}$. A fifth of a millimetre — useless for lifting, priceless for positioning optics or active vibration cancellation (lesson 10's enemy, fought with crystals). Layers in series add stroke; layers in parallel would add force. Same material, two stackings, two budgets.
+**Put in the values:** $100 \times 2 = \mathbf{200\ \mu\text{m}}$. A fifth of a millimetre — useless for lifting, priceless for positioning optics or active vibration cancellation ([[mechatronics/10-measuring-vibration-and-acceleration|lesson 10]]'s enemy, fought with crystals). Layers in series add stroke; layers in parallel would add force. Same material, two stackings, two budgets.
 
 ![Worked example 3: a 100-layer piezo stack expands 2 micrometres per layer for 200 micrometres of stroke](images/logic-smart-piezo.svg)
 
@@ -165,7 +165,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   $360^\circ$ divided by pulses. $360/1800 = 0.2^\circ$ in worked example 1 — lesson 22’s counting on a shaft.
+   $360^\circ$ divided by pulses. $360/1800 = 0.2^\circ$ in worked example 1 — [[mechatronics/22-counters-and-timers|lesson 22]]’s counting on a shaft.
 
    </details>
 
@@ -263,7 +263,7 @@ You are done when you can turn ppr into degrees per count and error into counts,
 
 Recap: step $= 360/\text{ppr}$; error $=$ command $-$ measured (the loop’s only input); piezo stroke $=$ layers × per-layer; SMA power $= V^2/R$, cooling sets cycle rate.
 
-**Next:** [[mechatronics/27-designing-an-actuator-system|Designing an Actuator System]] sizes the whole actuation chain for a load — torque, power and gearing — choosing among everything lessons 24–26 built.
+**Next:** [[mechatronics/27-designing-an-actuator-system|Designing an Actuator System]] sizes the whole actuation chain for a load — torque, power and gearing — choosing among everything [[mechatronics/24-solenoids-and-relays|lesson 24]]–[[mechatronics/26-smart-actuators|lesson 26]] built.
 
 ## Related
 <!-- bite: 293169d7-f3cb-45ff-afda-df2cf7b25c93 -->
@@ -275,6 +275,6 @@ Recap: step $= 360/\text{ppr}$; error $=$ command $-$ measured (the loop’s onl
 ## About this lesson
 <!-- bite: e932ca90-1049-4bbd-9778-914dba5aeef1 -->
 
-**Level:** introductory, division and $P = V^2/R$. It covers actuators with built-in sensing and control (encoder resolution, feedback error) and smart materials (piezo stacks, shape-memory heating), each with worked examples, a runnable check, and paper-only practice. It is lesson 26, in section F, after [[mechatronics/25-hydraulic-and-pneumatic-actuators|Hydraulic and Pneumatic Actuators]].
+**Level:** introductory, division and $P = V^2/R$. It covers actuators with built-in sensing and control (encoder resolution, feedback error) and smart materials (piezo stacks, shape-memory heating), each with worked examples, a runnable check, and paper-only practice. It is in section F, after [[mechatronics/25-hydraulic-and-pneumatic-actuators|Hydraulic and Pneumatic Actuators]].
 
 **Source:** planned from the SSG 415 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide (actuators with built-in sensing and control, and smart materials). Teaching values (1800 ppr, 2 µm/layer) are stated as such; every pictured number is asserted in `scripts/diagrams/mechatronics_logic.py`.

@@ -64,8 +64,8 @@ A product can score high on some and low on others: a cheap phone can be reliabl
 
 **Statistical quality control** is the set of statistical and engineering methods used to measure, monitor, control and improve quality. It has two branches:
 
-1. **Process control:** watching the process while it runs, with **control charts** (lessons 03 to 06).
-2. **Product control:** deciding whether to accept a finished or incoming lot from a sample, by **acceptance sampling** (lesson 08).
+1. **Process control:** watching the process while it runs, with **control charts** ([[statistical-quality-control/03-statistical-process-control|lesson 03]] to [[statistical-quality-control/06-control-charts-2|lesson 06]]).
+2. **Product control:** deciding whether to accept a finished or incoming lot from a sample, by **acceptance sampling** ([[statistical-quality-control/08-acceptance-sampling|lesson 08]]).
 
 Related terms: **quality control (QC)** is any activity that makes products meet standards; **statistical process control (SPC)** is the control-chart part of SQC; **total quality control (TQC)**, from Armand Feigenbaum, makes quality every department's job, not only inspection's.
 
@@ -93,7 +93,7 @@ Its **advantages**:
 2. **Control limits** (LCL and UCL) are calculated from process data, usually the mean of the plotted statistic plus or minus three of its standard deviations. They say what the process normally does: they are the **voice of the process**.
 3. The **target** is the ideal value, normally midway between the specification limits.
 
-The two are not compared directly. Control limits are for **sample statistics** such as a mean of five parts; specification limits are for **individual parts**. A process can be **in control** (all points inside the control limits) and still **not capable**, if its natural spread is wider than the specification. Lesson 07 measures that.
+The two are not compared directly. Control limits are for **sample statistics** such as a mean of five parts; specification limits are for **individual parts**. A process can be **in control** (all points inside the control limits) and still **not capable**, if its natural spread is wider than the specification. [[statistical-quality-control/07-process-capability|Lesson 07]] measures that.
 
 ## Seeing the two kinds of limit
 <!-- bite: 688943ac-ca8c-45ff-8b30-7150e6733f01 -->

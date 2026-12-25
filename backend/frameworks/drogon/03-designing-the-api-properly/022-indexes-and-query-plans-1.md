@@ -377,7 +377,7 @@ Try each one before you open the answer.
 
 1. **Page 2.** Get the plan for the kitchen's **second** page, with a real `(created_at, id)` in the `WHERE`. Is it still $21$ rows?
 2. **Compare.** Get the plan for the same place with `OFFSET 400`. How many rows does the scan read?
-3. **Read your own store.** Take the summary's three queries from lesson 018. Predict each plan, then check.
+3. **Read your own store.** Take the summary's three queries from [[backend/frameworks/drogon/02-the-core-backend/018-transactions-and-isolation-1|lesson 018]]. Predict each plan, then check.
 
 **Done when** the cursor page still reads $21$ rows, the offset page reads $421$, and you can say which summary query reads the most.
 
@@ -411,4 +411,4 @@ We found an index worth keeping. On your laptop, building it takes about a secon
 <!-- bite: 8f5c411a-804e-4973-b73f-0e0ba706af55 -->
 
 - **Not run yet:** written on 2026-12-22. The plans are the shapes these queries should give, with row counts worked out from the seed, not copied from a terminal. Still to check: all four plans on the seeded table, and that the cursor page reads 21 rows through Drogon's prepared statement too. The numbers are asserted in `scripts/diagrams/drogon_batch4.py`.
-- **Level:** Intermediate. Lesson 022 of [[backend/frameworks/drogon/index|Drogon]]. Covers 500,000 test orders, `EXPLAIN ANALYZE` read from the bottom, and the rule for column order.
+- **Level:** Intermediate. Part of [[backend/frameworks/drogon/index|Drogon]]. Covers 500,000 test orders, `EXPLAIN ANALYZE` read from the bottom, and the rule for column order.

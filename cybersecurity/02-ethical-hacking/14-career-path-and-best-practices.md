@@ -11,7 +11,7 @@ id: cab3ad6b-93f9-42a3-82d4-d8575b28a6d2
 
 You should have:
 
-- Worked through the engagement loop (lessons 01–09) at least once against your own lab.
+- Worked through the engagement loop ([[cybersecurity/02-ethical-hacking/01-rules-of-engagement-and-legal|lesson 01]]–[[cybersecurity/02-ethical-hacking/09-post-exploitation-and-reporting|lesson 09]]) at least once against your own lab.
 
 After this lesson you will be able to:
 
@@ -90,7 +90,7 @@ Certifications matter most for getting past HR filters and structuring knowledge
 Everything in this section has been building these habits. They're what "senior" really means:
 
 1. **Root-cause understanding over tool output.** A junior reports "the scanner flagged this"; a senior explains *why* it's exploitable, under what conditions, and exactly what fixes it — the [[cybersecurity/02-ethical-hacking/09-post-exploitation-and-reporting|shallow-vs-investigated]] distinction.
-2. **Chaining low findings into real impact.** Three "low" issues (a verbose error, a predictable id scheme, a missing rate limit) can combine into account takeover. Pure tool output never hands you the chain — this is exactly the escalation from lesson 07.
+2. **Chaining low findings into real impact.** Three "low" issues (a verbose error, a predictable id scheme, a missing rate limit) can combine into account takeover. Pure tool output never hands you the chain — this is exactly the escalation from [[cybersecurity/02-ethical-hacking/07-exploitation-concepts|lesson 07]].
 3. **Communication and reporting.** A report an executive will act on is as much a senior skill as the finding. A brilliant finding, badly written, gets deprioritised and never fixed.
 
 ## 3. What separates senior from junior: staying sharp
@@ -203,7 +203,7 @@ Try each one before you open the answer.
 
 **Done when:** you have a one-page plan naming your current gap, your next step, a concrete portfolio piece, and whether/when a cert fits — specific enough to act on this week.
 
-**Stretch.** Turn the engagement you ran through lessons 05–09 into an actual public writeup (sanitised, your own lab) — your first portfolio piece.
+**Stretch.** Turn the engagement you ran through [[cybersecurity/02-ethical-hacking/05-home-lab-setup|lesson 05]]–[[cybersecurity/02-ethical-hacking/09-post-exploitation-and-reporting|lesson 09]] into an actual public writeup (sanitised, your own lab) — your first portfolio piece.
 
 ## Before moving on
 <!-- bite: 7c2200be-bd52-4d2b-9243-16a3203a675d -->
@@ -225,4 +225,4 @@ This closes the Ethical Hacking section. Next, apply it: the [[cybersecurity/02-
 ## About this lesson
 <!-- bite: d1f79c42-51af-4aba-aae9-691cd5e48d44 -->
 
-**Level:** Intermediate. **Covers:** the skill progression to senior, the main certifications (Security+, CEH, OSCP) and what each is for, the habits that separate senior from junior (root-cause understanding, chaining, communication, staying current, writing tools, knowing the blue team), building a portfolio under NDA, and best practices as a mindset. **Where it sits:** lesson 14 — the closing lesson of the [[cybersecurity/02-ethical-hacking/index|Ethical Hacking]] section. **Sources:** the original vault note, brought to the course standard and tied to the engagement you ran in lessons 05–09. `[reference]` — not drawn from a personal paid engagement.
+**Level:** Intermediate. **Covers:** the skill progression to senior, the main certifications (Security+, CEH, OSCP) and what each is for, the habits that separate senior from junior (root-cause understanding, chaining, communication, staying current, writing tools, knowing the blue team), building a portfolio under NDA, and best practices as a mindset. **Where it sits:** lesson 14 — the closing lesson of the [[cybersecurity/02-ethical-hacking/index|Ethical Hacking]] section. **Sources:** the original vault note, brought to the course standard and tied to the engagement you ran in [[cybersecurity/02-ethical-hacking/05-home-lab-setup|lesson 05]]–[[cybersecurity/02-ethical-hacking/09-post-exploitation-and-reporting|lesson 09]]. `[reference]` — not drawn from a personal paid engagement.

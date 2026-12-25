@@ -944,7 +944,7 @@ STAFF_KEY=sekret cargo run
 
 `cargo clippy` is Rust's linter: it reads your code and suggests better ways to write it (the `Default` for `OrderStore` came from it). Get used to running it after every change; it teaches Rust as you go.
 
-The menu routes from lessons 2 and 3 work exactly as before, apart from the three new rules. **Restructuring changes where code lives, not what it does.** And now the orders:
+The menu routes from [[backend/frameworks/axum/02-the-core-backend/002-what-axum-is-and-a-first-server|lesson 2]] and [[backend/frameworks/axum/02-the-core-backend/003-routing-and-extractors|lesson 3]] work exactly as before, apart from the three new rules. **Restructuring changes where code lives, not what it does.** And now the orders:
 
 ```bash
 curl -i -X POST localhost:8080/orders -H 'content-type: application/json' -d '{"dishId":1,"quantity":2,"totalNaira":1}'
@@ -1164,5 +1164,5 @@ There's one thing `app()` still does by hand: it builds every store and service 
 <!-- bite: c57cab0e-e6bd-4238-8be8-1b157df5f78e -->
 
 - **Not run yet:** brought to the standard on 2026-12-12 (question line, pictures, tagged quiz, named lesson links) without running the code again.
-- **Level:** Intermediate. Lesson 05 of the [[backend/frameworks/axum/index|Axum]] subject. Written for Rust 1.85 or later (built and checked with 1.96), Axum 0.8, tower-http 0.7 and thiserror 2. Covers a library crate beside the binary and why, how `mod` finds files, privacy by default for items and for struct fields separately, `pub use` re-exports as a feature's front counter, `crate::` and `super::` paths, organising by feature into model, store, service and handlers, interior mutability with the lock inside the store and `Arc` in the service, per-feature error enums with thiserror and `IntoResponse`, `map_err` between features, the orders feature with an ordered `Status` enum and a status check under the lock, a `StaffKey` newtype with no `Debug`, the two privacy errors (E0616, E0603), why Rust allows cycles between modules but not crates, and naming types in Rust compared with Go.
+- **Level:** Intermediate. Part of the [[backend/frameworks/axum/index|Axum]] subject. Written for Rust 1.85 or later (built and checked with 1.96), Axum 0.8, tower-http 0.7 and thiserror 2. Covers a library crate beside the binary and why, how `mod` finds files, privacy by default for items and for struct fields separately, `pub use` re-exports as a feature's front counter, `crate::` and `super::` paths, organising by feature into model, store, service and handlers, interior mutability with the lock inside the store and `Arc` in the service, per-feature error enums with thiserror and `IntoResponse`, `map_err` between features, the orders feature with an ordered `Status` enum and a status check under the lock, a `StaffKey` newtype with no `Debug`, the two privacy errors (E0616, E0603), why Rust allows cycles between modules but not crates, and naming types in Rust compared with Go.
 - **Written:** 2026-12-12. Brought to the standard on 2026-12-12.

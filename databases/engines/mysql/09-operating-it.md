@@ -25,7 +25,7 @@ You need:
 ## What operating MySQL is
 <!-- bite: 4a6fc396-e150-4952-a7e7-d879359d7816 -->
 
-A MySQL server fails in budgets and queues long before it fails in code, so how do you read its settings ledger, blame a blocker, and rank queries by the time they actually cost? The instruments are the variables ledger (`SHOW VARIABLES`, the `@@` spelling inside SQL), the session list (`SHOW PROCESSLIST` and its performance-schema counterpart), the engine status sections, and two ranked histories: the slow query log for individual slow runs and the performance schema's digest table for aggregate cost. Every later decision in this subject — pool sizes in lesson 10, retention in lesson 08, buffer sizing here — is spent from one of these four budgets.
+A MySQL server fails in budgets and queues long before it fails in code, so how do you read its settings ledger, blame a blocker, and rank queries by the time they actually cost? The instruments are the variables ledger (`SHOW VARIABLES`, the `@@` spelling inside SQL), the session list (`SHOW PROCESSLIST` and its performance-schema counterpart), the engine status sections, and two ranked histories: the slow query log for individual slow runs and the performance schema's digest table for aggregate cost. Every later decision in this subject — pool sizes in [[databases/engines/mysql/10-from-a-backend-1|lesson 10]], retention in [[databases/engines/mysql/08-backups-and-recovery|lesson 08]], buffer sizing here — is spent from one of these four budgets.
 
 ## Think of it like this
 <!-- bite: a9e35bbe-44bd-4bc2-83e0-476dca16d39a -->
@@ -37,7 +37,7 @@ Think of the server as Mama's kitchen on a Friday rush. Connections are seats at
 ## Where we stopped
 <!-- bite: 50a98d44-baf1-4f57-a73f-da3cdf6c51a4 -->
 
-Lesson 08 ended with recovery shapes proven countable: dumps, physical copies, a replay stopped a minute early. Recovery promises rest on operating facts — the retention horizon, the connection budget that lets a restore drill connect at all, the slow queries nobody ranked. This lesson reads those facts off the instruments.
+[[databases/engines/mysql/08-backups-and-recovery|Lesson 08]] ended with recovery shapes proven countable: dumps, physical copies, a replay stopped a minute early. Recovery promises rest on operating facts — the retention horizon, the connection budget that lets a restore drill connect at all, the slow queries nobody ranked. This lesson reads those facts off the instruments.
 
 ## Terms used in this lesson
 <!-- bite: b4c04a19-0bc6-4584-b4b0-68ccf80fad19 -->
@@ -58,7 +58,7 @@ Memory deserves the guideline labelled as one. On a dedicated database host the 
 ## 2. The connection budget, before it budgets you
 <!-- bite: d83378f3-7076-40a9-ad2d-963abdd69902 -->
 
-Every pooled connection is a server session with its own thread and buffers, so app copies multiply against `max_connections` whether anyone counts or not. The modelled arithmetic of worked example 2 — three app copies pooling ten, a worker ten, four admin sessions — uses 44 of the textbook 151, leaving 107 of headroom for migrations, restore drills and the next copy you swear you will not add. The discipline is to write the budget down with named spenders, keep headroom for the operator's own sessions, and treat pool wait in the application as a budget signal. Lesson 10 spends the same budget from the application's side and meets the idle-connection closing behaviour `wait_timeout` implies.
+Every pooled connection is a server session with its own thread and buffers, so app copies multiply against `max_connections` whether anyone counts or not. The modelled arithmetic of worked example 2 — three app copies pooling ten, a worker ten, four admin sessions — uses 44 of the textbook 151, leaving 107 of headroom for migrations, restore drills and the next copy you swear you will not add. The discipline is to write the budget down with named spenders, keep headroom for the operator's own sessions, and treat pool wait in the application as a budget signal. [[databases/engines/mysql/10-from-a-backend-1|Lesson 10]] spends the same budget from the application's side and meets the idle-connection closing behaviour `wait_timeout` implies.
 
 ## 3. Blockers: blame the holder, in one reading
 <!-- bite: 4215b9ee-e443-4cb5-9586-6f03536575d0 -->
@@ -67,7 +67,7 @@ Every pooled connection is a server session with its own thread and buffers, so 
 
 Ending a session has two grades the reference distinguishes and operators must too: `KILL QUERY` stops the running statement but keeps the connection, while `KILL` ends the connection and its transaction. Killing the waiter frees the queue's tail; killing the holder frees everyone and destroys its unit of work. That choice is an incident decision with data consequences, taken deliberately, never by reflex on the loudest session id.
 
-Table maintenance also lives in this section's instruments, briefly: `ANALYZE TABLE` refreshes planner statistics after bulk loads (lesson 04), `CHECK TABLE` verifies a table's on-disk health, and `OPTIMIZE TABLE` rebuilds to reclaim space (lesson 06) at copy cost. None of them is a reflex; each is scheduled against a measurement.
+Table maintenance also lives in this section's instruments, briefly: `ANALYZE TABLE` refreshes planner statistics after bulk loads ([[databases/engines/mysql/04-indexes|lesson 04]]), `CHECK TABLE` verifies a table's on-disk health, and `OPTIMIZE TABLE` rebuilds to reclaim space ([[databases/engines/mysql/06-how-it-stores-data|lesson 06]]) at copy cost. None of them is a reflex; each is scheduled against a measurement.
 
 ## 4. Total time: the slow log and the digest table
 <!-- bite: 596c7a2e-7152-4493-97f0-69498f14e683 -->
@@ -76,7 +76,7 @@ Two histories rank statement cost. The slow query log records individual executi
 
 Ranking discipline is worked example 4: a query running a hundred times at a fifth of a second costs the server more than a query running three times at two seconds, although the second looks scarier in any single slow-log line. Capacity and tuning money follow total time; worst-case lines follow for latency promises. Know which question you are answering before you sort.
 
-Accounts complete the operating picture, folded from the reference's role material: MySQL 8 roles bundle privilege sets — an app-read role, an app-write role — granted to users and activated by default role or per session. The operator's habit mirrors lesson 01's: named least-privilege accounts for app, reporter and administrator, read back with `SHOW GRANTS`, diverged from root wherever a human or a pool connects.
+Accounts complete the operating picture, folded from the reference's role material: MySQL 8 roles bundle privilege sets — an app-read role, an app-write role — granted to users and activated by default role or per session. The operator's habit mirrors [[databases/engines/mysql/01-installing-mysql-and-connecting|lesson 01]]'s: named least-privilege accounts for app, reporter and administrator, read back with `SHOW GRANTS`, diverged from root wherever a human or a pool connects.
 
 ## Worked example 1: the ledger, read at modelled defaults
 <!-- bite: 816d264c-bcf4-4c3f-9233-4f800411744f -->
@@ -93,8 +93,8 @@ Accounts complete the operating picture, folded from the reference's role materi
 **Put in the values:**
 
 - `max_connections`: $\mathbf{151}$ modelled — the connection budget's ceiling, spent in worked example 2.
-- `innodb_lock_wait_timeout`: $\mathbf{50}$ modelled seconds — how long a lock waiter waits before the engine rolls it back, lesson 05's bound.
-- `wait_timeout`: $\mathbf{28800}$ modelled seconds — idle before the server closes a pooled connection, lesson 10's gone-away trap.
+- `innodb_lock_wait_timeout`: $\mathbf{50}$ modelled seconds — how long a lock waiter waits before the engine rolls it back, [[databases/engines/mysql/05-transactions-and-concurrency|lesson 05]]'s bound.
+- `wait_timeout`: $\mathbf{28800}$ modelled seconds — idle before the server closes a pooled connection, [[databases/engines/mysql/10-from-a-backend-1|lesson 10]]'s gone-away trap.
 
 The script asserts the three constants as the model's stated defaults and the picture labels every one textbook-default. Your live readings are the first check this lesson queues: vendor packaging and configuration files routinely move these numbers, and a budget built on someone else's default is how Friday rushes happen.
 
@@ -119,7 +119,7 @@ The script asserts the three constants as the model's stated defaults and the pi
 - Admin reserve: $\mathbf{4}$.
 - Used: $30 + 10 + 4 = \mathbf{44}$. Headroom: $151 - 44 = \mathbf{107}$.
 
-The 107 is not waste, it is the operating margin: restore drills, a migration run, one more app copy during a rollout, and the operator's own terminal at 3 a.m. all spend from it. The script asserts the sum and the headroom; lesson 10 recomputes the same budget without the admin reserve, 40 used of 151, because the application owns only its pools.
+The 107 is not waste, it is the operating margin: restore drills, a migration run, one more app copy during a rollout, and the operator's own terminal at 3 a.m. all spend from it. The script asserts the sum and the headroom; [[databases/engines/mysql/10-from-a-backend-1|lesson 10]] recomputes the same budget without the admin reserve, 40 used of 151, because the application owns only its pools.
 
 ![Modelled connections used against the 151 budget: 44 used by copies, worker and admin reserve, 107 of headroom left.](images/my-09-connection-budget.svg)
 
@@ -141,7 +141,7 @@ The 107 is not waste, it is the operating margin: restore drills, a migration ru
 - Blame edges: $2 - 1 = \mathbf{1}$ edge, pointing at the holder.
 - The cure addresses session 41's transaction: commit it, roll it back, or — deliberately, knowingly — kill it. Killing 57 alone only removes one waiter.
 
-The model asserts the chain of two and its single edge. Live readings add the statement each session is running and how long it has waited, from the processlist's time and state columns, and innocent-looking holders are usually long transactions from lesson 05 doing exactly what they were told. The engine status sections, queued for wording, corroborate the same edge from InnoDB's own view.
+The model asserts the chain of two and its single edge. Live readings add the statement each session is running and how long it has waited, from the processlist's time and state columns, and innocent-looking holders are usually long transactions from [[databases/engines/mysql/05-transactions-and-concurrency|lesson 05]] doing exactly what they were told. The engine status sections, queued for wording, corroborate the same edge from InnoDB's own view.
 
 ![Modelled processlist blocking: session 57 waits on a lock held by session 41, one blame edge in the chain.](images/my-09-blocking.svg)
 
@@ -312,4 +312,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 30e51569-6704-497f-83d9-920eed17b205 -->
 
-**Level:** Intermediate. Lesson 09 of the MySQL subject. Covers the variables ledger in session and global scopes with configuration-file persistence named, the connection budget against a textbook ceiling, processlist and engine-status blocker readings with the `KILL QUERY` against `KILL` distinction, table maintenance instruments, slow-log thresholds and summarising, performance-schema digest ranking by total time, role-based accounts, and the buffer-pool sizing guideline labelled as a guideline. Written-not-run throughout: the defaults (151, 50 seconds, 28800 seconds), the 44-of-151 budget, the two-session blocker chain, the ranking products and the 70-percent guideline arithmetic are asserted models from `scripts/diagrams/db_engines_mysql.py`; every live instrument reading on the pinned `mysql:8` line is queued for the first run. Folds sections 13.4, 14 and 15.3 to 15.5, and 16 of the former MySQL reference page.
+**Level:** Intermediate. Part of the MySQL subject. Covers the variables ledger in session and global scopes with configuration-file persistence named, the connection budget against a textbook ceiling, processlist and engine-status blocker readings with the `KILL QUERY` against `KILL` distinction, table maintenance instruments, slow-log thresholds and summarising, performance-schema digest ranking by total time, role-based accounts, and the buffer-pool sizing guideline labelled as a guideline. Written-not-run throughout: the defaults (151, 50 seconds, 28800 seconds), the 44-of-151 budget, the two-session blocker chain, the ranking products and the 70-percent guideline arithmetic are asserted models from `scripts/diagrams/db_engines_mysql.py`; every live instrument reading on the pinned `mysql:8` line is queued for the first run. Folds sections 13.4, 14 and 15.3 to 15.5, and 16 of the former MySQL reference page.

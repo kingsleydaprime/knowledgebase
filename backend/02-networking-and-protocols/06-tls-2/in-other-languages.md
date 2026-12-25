@@ -832,7 +832,7 @@ You can put a certificate and its key in front of a server in your language, mak
 
 **Recap.** The certificate is public, the private key is secret, and a self-signed certificate is trusted only when a client is told to trust that one certificate — in Python by a `cafile`, in Go by a certificate pool, in Java by a trust store, in Rust by a root store, and in C# by a thumbprint check. Every client still checks the name in the subject alternative name. Production moves the certificate to the load balancer, renews it automatically, forwards the original scheme and client address in headers you trust only from that proxy, and sometimes encrypts the last hop again with mutual TLS.
 
-**Next.** Back to the course: [[backend/02-networking-and-protocols/07-dns/index|DNS]] — your server is encrypted, but Ada's phone still has to find it by name. Its companion in other languages is **not written yet**: the remaining Core 02 companions are a later batch, and lessons 05 and 07 have no labs.
+**Next.** Back to the course: [[backend/02-networking-and-protocols/07-dns/index|DNS]] — your server is encrypted, but Ada's phone still has to find it by name. Its companion in other languages is **not written yet**: the remaining Core 02 companions are a later batch, and [[backend/02-networking-and-protocols/05-tls-1/index|lesson 05]] and [[backend/02-networking-and-protocols/07-dns/index|lesson 07]] have no labs.
 
 ## Related
 - [[backend/02-networking-and-protocols/06-tls-2/index|TLS 2]] — the main lesson

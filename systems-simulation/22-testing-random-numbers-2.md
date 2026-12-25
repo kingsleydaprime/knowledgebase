@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What the chi-square and autocorrelation tests are
 <!-- bite: 661d489a-df38-4c69-bee5-e89c064d96f2 -->
 
-Lesson 21 tested uniformity with Kolmogorov-Smirnov, which suits small samples. But what if you have many numbers, and do they predict each other? This lesson finishes the toolkit with **chi-square** and **autocorrelation**. The same hypothesis set-up from lesson 21 applies to both.
+[[systems-simulation/21-testing-random-numbers-1|Lesson 21]] tested uniformity with Kolmogorov-Smirnov, which suits small samples. But what if you have many numbers, and do they predict each other? This lesson finishes the toolkit with **chi-square** and **autocorrelation**. The same hypothesis set-up from [[systems-simulation/21-testing-random-numbers-1|lesson 21]] applies to both.
 
 ## Think of it like this
 <!-- bite: 8cc0a497-d6b7-489b-965c-91aa8c58fc13 -->
@@ -237,7 +237,7 @@ The numbers are made and tested. But a simulation needs exponential gaps and nor
 ## Limits: each test sees one property, at one resolution
 <!-- bite: 58d54604-cdd1-45be-92d1-a70d03ceeafc -->
 
-- **Chi-square needs room to work.** With $E_i$ below about $5$ the table comparison itself breaks down; small samples belong to the KS test of lesson 21.
+- **Chi-square needs room to work.** With $E_i$ below about $5$ the table comparison itself breaks down; small samples belong to the KS test of [[systems-simulation/21-testing-random-numbers-1|lesson 21]].
 - **Autocorrelation checks one lag at a time.** Passing lag $10$ says nothing about lag $3$, and testing many lags manufactures false alarms at rate $\alpha$ each.
 - **A single failure is expected behaviour.** At $\alpha = 0.05$ a perfect generator fails about one test in twenty — worked example 4's reject would need a repeat on fresh numbers before condemning anything.
 
@@ -360,6 +360,6 @@ You can carry out chi-square and autocorrelation tests and interpret a failure s
 
 Brought to standard on 2026-12-14: a question opening line, an everyday-picture bite and numbered terms lists; the worked chi-square rebuilt as worked example 1 with a rejecting counts case as worked example 2, and the autocorrelation run plus a fresh rejecting lag as worked examples 3 and 4 — each pictured from `scripts/diagrams/systems_simulation.py`, the first Seeing bite also fixing this lesson's previously lonely chi-square equation; pitfalls extended from four to six, a limits bite, a Previous link in Related, and a worked-problems quiz taking the lesson from 5 to 9 questions.
 
-**Where it sits:** lesson 22 of 49, part 2 of 2 on testing random numbers.
+**Where it sits:** part 2 of 2 on testing random numbers.
 
 **Source:** the author's own SSG 517 study notes, section 4. The autocorrelation formulas are the standard textbook ones (Banks, Carson, Nelson and Nicol), added because the notes name the steps without them; the worked chi-square and quiz numbers are added for this lesson.

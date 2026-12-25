@@ -24,7 +24,7 @@ After this lesson you will be able to:
 
 Fintech is the busiest corner of Nigerian tech. What does it take to build software where every bug is somebody's money? When you send ₦5,000 to a friend and it lands in seconds, a chain of fintech engineers' systems made sure it left your account once, arrived once, and can be traced if anything goes wrong.
 
-Fintech engineering is software engineering (lesson 02) with three extra demands: **correctness** (money can't be lost or doubled), **security** (lesson 12: thieves target money first), and **regulation** (the Central Bank sets rules, and auditors check them).
+Fintech engineering is software engineering ([[tech-careers/02-software-engineer|lesson 02]]) with three extra demands: **correctness** (money can't be lost or doubled), **security** ([[tech-careers/12-cyber-security-engineer|lesson 12]]: thieves target money first), and **regulation** (the Central Bank sets rules, and auditors check them).
 
 ## Think of it like this
 <!-- bite: e0cf3b5b-24b2-4450-90ef-7f65f923f359 -->
@@ -63,7 +63,7 @@ Where the picture stops working: a conductor can count coins by hand. At fintech
 ## 2. Where it's heading: second fastest worldwide
 <!-- bite: 9d85f677-5f77-4920-be1b-d79346a4661a -->
 
-The World Economic Forum's *Future of Jobs Report 2025* ranks **fintech engineers** as the **second fastest-growing job** in the world by percentage, after big data specialists (lesson 07).
+The World Economic Forum's *Future of Jobs Report 2025* ranks **fintech engineers** as the **second fastest-growing job** in the world by percentage, after big data specialists ([[tech-careers/07-data-engineer|lesson 07]]).
 
 **Why AI adds work here.** Banks and fintechs are putting AI into fraud detection, credit decisions and customer support. Each of those touches money and regulation, so each needs engineers who understand both, and humans who can explain to a regulator why the system decided what it did. AI makes fintech engineers more needed, not less.
 
@@ -86,7 +86,7 @@ Learn them in the order the picture shows; the next part lists each one with its
 ## 3. What you need to know, in order
 <!-- bite: 64873fe8-ba01-4f79-8468-26bf5417ef77 -->
 
-1. **The software engineer route** (lesson 02), with [[backend/index|Backend]] first.
+1. **The software engineer route** ([[tech-careers/02-software-engineer|lesson 02]]), with [[backend/index|Backend]] first.
 2. [[databases/23-transactions-and-acid-1/index|Transactions and ACID]]: how a database keeps money from vanishing mid-transfer.
 3. [[backend/03-api-engineering/08-idempotency-and-retries-1/index|Idempotency and retries]]: making sure a retry never charges twice.
 4. [[backend/16-build-real-systems/02-payment-processing/index|Building a payment system]]: ledgers, reconciliation and the whole flow.
@@ -129,7 +129,7 @@ We haven't found a reliable, recent source for Nigerian fintech salaries, so thi
 
 1. **Treating money like any other number.** Use whole kobo or a proper decimal type, never floating point, and a ledger, never a single balance field you overwrite.
 2. **Ignoring retries.** Networks fail mid-request. Without idempotency, customers get charged twice.
-3. **Skipping security.** Money attracts attackers first. Lesson 12 isn't optional here.
+3. **Skipping security.** Money attracts attackers first. [[tech-careers/12-cyber-security-engineer|Lesson 12]] isn't optional here.
 4. **Testing only the happy path.** The failures are the job: timeouts, duplicates, partial transfers.
 
 ## Check your understanding
@@ -198,7 +198,7 @@ You can describe a fintech engineer's work and day, explain why AI adds fintech 
 ## About this lesson
 <!-- bite: 5d11a723-8a9c-4cf2-814d-edf176054471 -->
 
-- **Level:** beginner. Lesson 13 of [[tech-careers/index|Tech Careers]].
+- **Level:** beginner. Part of [[tech-careers/index|Tech Careers]].
 - **Sources:** World Economic Forum, [*Future of Jobs Report 2025*](https://www.weforum.org/publications/the-future-of-jobs-report-2025/in-full/2-jobs-outlook/) (fintech engineers second among the fastest-growing jobs by percentage). NIBSS data reported by Nairametrics, [*E-payment transactions in Nigeria hit all-time high of N1.07 quadrillion in 2024*](https://nairametrics.com/2025/01/29/e-payment-transactions-in-nigeria-hit-all-time-high-of-n1-07-quadrillion-in-2024), 29 January 2025 (NIP value about ₦1.07 quadrillion in 2024 against ₦600 trillion in 2023; 11.2 billion transactions processed by NIBSS, up from 9.7 billion). Checked 2026-12-09.
 - **Not checked:** Nigerian salary figures; none quoted. NIBSS's own full-year 2025 figures weren't found, so 2024 is the latest year used.
 - **Pictures:** made by `scripts/diagrams/careers.py`; the normal day is an illustration, not survey data.

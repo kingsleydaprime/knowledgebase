@@ -95,7 +95,7 @@ A colleague ranks two mutually exclusive projects by IRR alone and picks the hig
 
 <details><summary>Solution</summary>
 
-**Size blindness (1 mark).** IRR is a percentage: a small project can earn 30% on ₦1m (adding ₦182 of PW at 10%) while a bigger one earns 25% on ₦2m (adding ₦273) — lesson 13's example. Ranking by % picks less wealth.
+**Size blindness (1 mark).** IRR is a percentage: a small project can earn 30% on ₦1m (adding ₦182 of PW at 10%) while a bigger one earns 25% on ₦2m (adding ₦273) — [[engineering-economics/13-comparing-alternatives-3|lesson 13]]'s example. Ranking by % picks less wealth.
 
 **Procedure (2 marks).** Ensure both projects are acceptable first (IRR ≥ MARR/PW > 0), then apply *incremental* IRR: form the difference cash flow (bigger − smaller), and accept the bigger project only if the incremental IRR beats the MARR. Incremental IRR and PW always agree.
 

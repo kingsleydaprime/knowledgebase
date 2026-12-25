@@ -104,10 +104,10 @@ Done when you can summarise this subject in your own words: what it studies, how
 <!-- bite: 255dd680-2d2f-4abb-869b-3166b7263e3a -->
 
 - [[rigid-body-dynamics/index|Rigid Body Dynamics]] — the subject index, with the planned route and its stub status.
-- [[rigid-body-dynamics/01-kinematics-of-a-particle|01 — Kinematics of a Particle]] — the planned lesson 01, currently a stub.
+- [[rigid-body-dynamics/01-kinematics-of-a-particle|01 — Kinematics of a Particle]] — the planned [[rigid-body-dynamics/01-kinematics-of-a-particle|lesson 01]], currently a stub.
 
 ## About this lesson
 <!-- bite: fcc383b5-be29-4ba5-8bd0-4cb52bf61c41 -->
 
 - **Level:** Beginner. It covers what rigid body dynamics is and the planned route.
-- **Sources:** the [[rigid-body-dynamics/index|subject index]] and lesson 01 stub. Read this first; lesson 01 is coming soon.
+- **Sources:** the [[rigid-body-dynamics/index|subject index]] and [[rigid-body-dynamics/01-kinematics-of-a-particle|lesson 01]] stub. Read this first; [[rigid-body-dynamics/01-kinematics-of-a-particle|lesson 01]] is coming soon.

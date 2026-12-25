@@ -45,11 +45,11 @@ The picture stops where software begins. In code, each step can pass a request o
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Express is a router plus a chain of middleware.** It matches each request to a handler and runs shared steps around it, and leaves every other design choice to you (lessons 002 to 004).
-2. **Check what comes in before you trust it.** Every request body is checked at the door, so the rest of the code only ever sees a well-formed order (lessons 007 and 008).
-3. **Errors get one shape.** However something fails, the caller gets the same kind of error reply with the right status code (lessons 009 and 010).
-4. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 015 and 016).
-5. **One thread serves everyone.** Node runs your code on a single thread with an event loop, so one slow calculation makes every other customer wait (lesson 078).
+1. **Express is a router plus a chain of middleware.** It matches each request to a handler and runs shared steps around it, and leaves every other design choice to you ([[backend/frameworks/express/02-the-core-backend/002-what-express-is-and-a-first-app|lesson 002]] to [[backend/frameworks/express/02-the-core-backend/004-middleware|lesson 004]]).
+2. **Check what comes in before you trust it.** Every request body is checked at the door, so the rest of the code only ever sees a well-formed order ([[backend/frameworks/express/02-the-core-backend/007-validation-1|lesson 007]] and [[backend/frameworks/express/02-the-core-backend/008-validation-2|lesson 008]]).
+3. **Errors get one shape.** However something fails, the caller gets the same kind of error reply with the right status code ([[backend/frameworks/express/02-the-core-backend/009-errors-1|lesson 009]] and [[backend/frameworks/express/02-the-core-backend/010-errors-2|lesson 010]]).
+4. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment ([[backend/frameworks/express/02-the-core-backend/015-transactions-and-isolation-1|lesson 015]] and [[backend/frameworks/express/02-the-core-backend/016-transactions-and-isolation-2|lesson 016]]).
+5. **One thread serves everyone.** Node runs your code on a single thread with an event loop, so one slow calculation makes every other customer wait ([[backend/frameworks/express/08-production/078-profiling-and-the-event-loop|lesson 078]]).
 
 ## What you will learn in this subject
 <!-- bite: aa1028ad-c185-41fc-9394-75946304dcb2 -->

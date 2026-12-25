@@ -155,5 +155,5 @@ You're done when the whole level scrolls into view as Ada runs and the HUD stays
 ## About this lesson
 <!-- bite: 245281f2-87e1-4dd5-b04a-9a7bc7165eee -->
 
-- **Level:** beginner. Lesson 11 of 31, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
+- **Level:** beginner. In [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Written:** 2026-12-09.

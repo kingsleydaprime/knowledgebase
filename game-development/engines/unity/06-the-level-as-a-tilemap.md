@@ -9,7 +9,7 @@ id: c0a45cdc-cdbd-442c-a415-269d2397c8d8
 ## Before you start
 <!-- bite: 5cd122f7-b971-4754-8166-8e7bea2ea92c -->
 
-You have lesson 05's project: Ada runs, jumps with coyote time and buffering, standing on the temporary invisible `TestFloor`. [[game-development/07-tile-maps|Core lesson 07]] explained levels as grids of tiles.
+You have [[game-development/engines/unity/05-jumping-that-feels-good|lesson 05]]'s project: Ada runs, jumps with coyote time and buffering, standing on the temporary invisible `TestFloor`. [[game-development/07-tile-maps|Core lesson 07]] explained levels as grids of tiles.
 
 After this lesson you will be able to:
 
@@ -58,7 +58,7 @@ In `Main.unity`:
 2. As a child of `Level`, create an empty GameObject named `Tilemap` and add a **Tilemap** component, then a **Tilemap Collider 2D** component (the collider-generating half — the Tilemap alone only draws).
 3. Attach a script to `Level` — **Add Component → New script**, name it `LevelBuilder` — and set the Tilemap GameObject's **Layer** to **Ground**.
 
-The script in the next step builds one tile in code and assigns placements at startup; the Tilemap component is the grid it fills. Tilemap Collider 2D on the Ground layer is what Ada's `IsTouchingLayers` test from lesson 05 will stand her on.
+The script in the next step builds one tile in code and assigns placements at startup; the Tilemap component is the grid it fills. Tilemap Collider 2D on the Ground layer is what Ada's `IsTouchingLayers` test from [[game-development/engines/unity/05-jumping-that-feels-good|lesson 05]] will stand her on.
 
 **Done when** the Hierarchy holds `Level` (Grid + LevelBuilder) with its `Tilemap` child, and running the game still works (an empty Tilemap draws nothing).
 
@@ -215,5 +215,5 @@ You're done when Ada stands and jumps on the real rooftops, both pits drop her o
 <!-- bite: 616f4453-4dee-468a-9879-9b7bbdfeb77c -->
 
 - **Not run yet:** written from memory of Unity 6 and not run, so menu names may differ a little between versions. The tile maths is asserted by `scripts/diagrams/gamedev.py`.
-- **Level:** beginner. Lesson 06 of [[game-development/engines/unity/index|Unity]].
+- **Level:** beginner. Part of [[game-development/engines/unity/index|Unity]].
 - **Written:** 2026-12-12.

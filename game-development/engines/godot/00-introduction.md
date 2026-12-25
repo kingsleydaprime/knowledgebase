@@ -16,12 +16,12 @@ By the end of this lesson you can:
 - say what Godot is for, in your own words;
 - name the route through this subject, from first scene to two shipped games;
 - say what you will build: Rooftop Runner in 2D, then Market Maze in 3D;
-- know what to ready before lesson 01: the programming and core reading above, and the Godot 4 standard build that lesson is planned around.
+- know what to ready before [[game-development/engines/godot/01-installing-and-setting-up-godot|lesson 01]]: the programming and core reading above, and the Godot 4 standard build that lesson is planned around.
 
 ## What Godot is
 <!-- bite: 3fc96e68-972a-4541-a51f-8e98f490b0ee -->
 
-Godot sits on the game-development core, as one engine's way of doing what the core course explains once. Lesson 01 states its terms plainly: free and open-source under the MIT licence — no fee and no share of your sales, ever — in one download of around 100 megabytes. There are two builds; these lessons use the standard GDScript build, not the .NET build that adds C#.
+Godot sits on the game-development core, as one engine's way of doing what the core course explains once. [[game-development/engines/godot/01-installing-and-setting-up-godot|Lesson 01]] states its terms plainly: free and open-source under the MIT licence — no fee and no share of your sales, ever — in one download of around 100 megabytes. There are two builds; these lessons use the standard GDScript build, not the .NET build that adds C#.
 
 It exists at the small, legible end of the engines. Each engine decides more for you than a library does, and Godot decides plenty — but it is small enough to read, and the editor is itself a Godot application. Its defining idea is that everything is a node: a scene *is* the reusable unit, with no separate prefab concept. Signals point upward from child to parent, keeping children ignorant of their context.
 
@@ -41,11 +41,11 @@ That is the Godot picture: a node does one job, a scene is a tree of nodes, and 
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Everything is a node.** A node does one small job, such as showing a picture, detecting a bump or holding a camera, and you build a game by stacking them (lessons 02 and 03).
-2. **A scene is a group of nodes you can reuse.** Ada is one scene and a goat is another, and the level places as many copies of each as it needs (lessons 03 and 09).
-3. **Scripts run in two kinds of step.** One runs every frame for things you see, the other runs at a fixed pace for movement and physics, so jumps behave the same on every computer (lesson 03).
-4. **Nodes talk through signals.** A node announces that something happened, such as Ada touching a goat, and any node listening reacts, without the two knowing each other's insides (lesson 09).
-5. **The engine does the heavy lifting.** Physics, tile maps, cameras and exporting are built in, so you set them up more than you write them (lessons 06, 12 and 16).
+1. **Everything is a node.** A node does one small job, such as showing a picture, detecting a bump or holding a camera, and you build a game by stacking them ([[game-development/engines/godot/02-your-first-scene|lesson 02]] and [[game-development/engines/godot/03-nodes-scenes-and-the-game-loop|lesson 03]]).
+2. **A scene is a group of nodes you can reuse.** Ada is one scene and a goat is another, and the level places as many copies of each as it needs ([[game-development/engines/godot/03-nodes-scenes-and-the-game-loop|lesson 03]] and [[game-development/engines/godot/09-goats|lesson 09]]).
+3. **Scripts run in two kinds of step.** One runs every frame for things you see, the other runs at a fixed pace for movement and physics, so jumps behave the same on every computer ([[game-development/engines/godot/03-nodes-scenes-and-the-game-loop|lesson 03]]).
+4. **Nodes talk through signals.** A node announces that something happened, such as Ada touching a goat, and any node listening reacts, without the two knowing each other's insides ([[game-development/engines/godot/09-goats|lesson 09]]).
+5. **The engine does the heavy lifting.** Physics, tile maps, cameras and exporting are built in, so you set them up more than you write them ([[game-development/engines/godot/06-the-level-as-a-tilemap|lesson 06]], [[game-development/engines/godot/12-shipping-rooftop-runner|lesson 12]] and [[game-development/engines/godot/16-crates-and-physics|lesson 16]]).
 
 ## What you'll learn in this subject
 <!-- bite: d07ec2af-2ed5-4d61-bfcd-23ac182edbfd -->
@@ -98,9 +98,9 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: 61b02fc5-3587-403f-9603-5c050aac9614 -->
 
-**Done when** you can summarise this subject in your own words: what Godot is for, the route from first scene to two shipped games, and the games you will build — and you know what lesson 01 will ask you to ready.
+**Done when** you can summarise this subject in your own words: what Godot is for, the route from first scene to two shipped games, and the games you will build — and you know what [[game-development/engines/godot/01-installing-and-setting-up-godot|lesson 01]] will ask you to ready.
 
-**Next:** [[game-development/engines/godot/01-installing-and-setting-up-godot|01 — Installing and Setting Up Godot]] gets the tool working. The project is then ready for your first scene in lesson 02.
+**Next:** [[game-development/engines/godot/01-installing-and-setting-up-godot|01 — Installing and Setting Up Godot]] gets the tool working. The project is then ready for your first scene in [[game-development/engines/godot/02-your-first-scene|lesson 02]].
 
 ## Related
 <!-- bite: e437d793-c11e-4efb-b61d-60690d0b20b4 -->
@@ -112,4 +112,4 @@ Try each one before you open the answer.
 ## About this lesson
 <!-- bite: 2403c916-ba86-4abf-bc1c-a9998c02755b -->
 
-**Level:** beginner; the full subject runs beginner to intermediate. **Covers:** what Godot is, why it exists, and the route through this subject only. **Sources:** the [[game-development/engines/godot/index|Godot subject index]] and [[game-development/engines/index|engines index]] for the definition and lesson route, the subject index's source line citing the Godot documentation, and lesson 01 for what to ready before it. The route's lessons are written, not run yet.
+**Level:** beginner; the full subject runs beginner to intermediate. **Covers:** what Godot is, why it exists, and the route through this subject only. **Sources:** the [[game-development/engines/godot/index|Godot subject index]] and [[game-development/engines/index|engines index]] for the definition and lesson route, the subject index's source line citing the Godot documentation, and [[game-development/engines/godot/01-installing-and-setting-up-godot|lesson 01]] for what to ready before it. The route's lessons are written, not run yet.

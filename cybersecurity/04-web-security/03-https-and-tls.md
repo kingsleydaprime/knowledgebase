@@ -27,7 +27,7 @@ After this lesson you will be able to:
 ## What HTTPS and TLS are
 <!-- bite: a4b46146-f105-479f-9b8b-68da423c33fd -->
 
-Remember the password from lesson 02, travelling from the login form to your server? Everything that lesson did, the slow hash, the rate limit, assumed nobody read the password on the way. On plain HTTP, anyone on the path can: the café Wi-Fi, every network between the user and your VPS.
+Remember the password from [[cybersecurity/04-web-security/02-secure-authentication|lesson 02]], travelling from the login form to your server? Everything that lesson did, the slow hash, the rate limit, assumed nobody read the password on the way. On plain HTTP, anyone on the path can: the café Wi-Fi, every network between the user and your VPS.
 
 HTTPS is what makes that assumption true. You met the idea in the network-security section: encryption in transit, for one connection. This lesson puts it on your own VPS, properly: a real certificate, no weak old versions, no plain-HTTP gap, and a way to notice if someone gets a certificate for your name.
 

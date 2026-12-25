@@ -16,7 +16,7 @@ By the end of this lesson you can:
 - say in your own words what computer architecture studies;
 - name the route through this subject, from stored bits to measuring speed;
 - say what you will have done by the end: explain why equally fast-looking code can differ greatly in speed, and lay out data so it is fast to read;
-- say what to have ready before lesson 01: nothing to install here, and the basic programming and growth ideas above.
+- say what to have ready before [[computer-architecture/01-what-architecture-is|lesson 01]]: nothing to install here, and the basic programming and growth ideas above.
 
 ## What computer architecture is
 <!-- bite: 1a792576-b25d-47a3-ad2e-42f3ddee5091 -->

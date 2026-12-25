@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What typing is
 <!-- bite: 4ed5975b-1626-492f-809d-06569575428f -->
 
-The wrappers in lesson 07 wore `*args, **kwargs` and no annotations at all, and they worked. So why annotate anything? Python is dynamically typed, and past a certain size that stops being purely a benefit: a function can be called from anywhere, with anything, and the first time a mistake is found is in production. Type hints (PEP 484, Python 3.5+) let you annotate without giving up the dynamism — the program still runs exactly as before, and a separate checker reads the annotations before it ever runs.
+The wrappers in [[languages/06-python/07-decorators-and-context-managers|lesson 07]] wore `*args, **kwargs` and no annotations at all, and they worked. So why annotate anything? Python is dynamically typed, and past a certain size that stops being purely a benefit: a function can be called from anywhere, with anything, and the first time a mistake is found is in production. Type hints (PEP 484, Python 3.5+) let you annotate without giving up the dynamism — the program still runs exactly as before, and a separate checker reads the annotations before it ever runs.
 
 ## Think of it like this
 <!-- bite: eff89352-90b1-47da-b570-f75e57a8a552 -->
@@ -33,7 +33,7 @@ Think of annotations as marginal notes for a proofreader, not locks on the kitch
 ## Where we stopped
 <!-- bite: ade98fa7-a39e-48d5-914b-2c3ae08e34ff -->
 
-`python-course/` holds lessons 01–07, ending with `decorator_wrap.py`, `retry_with_args.py`, `fib_cache.py` and `context_transaction.py`. Its functions run untyped and unchecked. This lesson adds four scripts: the runtime ignoring annotations, narrowing in action, a `Protocol` satisfied structurally, and generics with the small `typing` tools.
+`python-course/` holds [[languages/06-python/01-installing-and-setting-up-python|lesson 01]]–[[languages/06-python/07-decorators-and-context-managers|lesson 07]], ending with `decorator_wrap.py`, `retry_with_args.py`, `fib_cache.py` and `context_transaction.py`. Its functions run untyped and unchecked. This lesson adds four scripts: the runtime ignoring annotations, narrowing in action, a `Protocol` satisfied structurally, and generics with the small `typing` tools.
 
 ## Terms used in this lesson
 <!-- bite: e82a2b61-bd23-4507-a3f5-2faedd6f2413 -->

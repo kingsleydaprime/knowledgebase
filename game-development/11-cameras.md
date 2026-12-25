@@ -177,6 +177,6 @@ You can follow a character through a dead zone by hand, clamp the result, and co
 ## About this lesson
 <!-- bite: 3189ff37-7c3e-4481-aa7e-a3838644e58f -->
 
-- **Level:** beginner. Core lesson 11 of [[game-development/index|Game Development]].
+- **Level:** beginner. A core lesson of [[game-development/index|Game Development]].
 - **Checked:** the follow results (16, 0, 640, staying at 100) are asserted by `scripts/diagrams/gamedev.py`.
 - **Written:** 2026-12-09.

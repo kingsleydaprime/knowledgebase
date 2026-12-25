@@ -424,5 +424,5 @@ The last plate needed one guarded statement. Not every race is that tidy. Two ki
 <!-- bite: a15caaf6-d8e6-4d62-a138-3dd720fc5f5a -->
 
 - **Not run yet:** brought to the standard on 2026-12-11 (question line, picture, quiz) without running the code again.
-- **Level:** Intermediate. Lesson 13, part 3 of 3 on data with PostgreSQL, in [[backend/frameworks/net-http/index|net/http]]. Covers the last-plate race, a guarded `UPDATE`, `pgx.BeginFunc` transactions, the orders `PostgresStore`, the composition root on Postgres, and ORMs versus sqlc. Written for Go 1.24 or later, pgx v5 and PostgreSQL 17.
+- **Level:** Intermediate. Part 3 of 3 on data with PostgreSQL, in [[backend/frameworks/net-http/index|net/http]]. Covers the last-plate race, a guarded `UPDATE`, `pgx.BeginFunc` transactions, the orders `PostgresStore`, the composition root on Postgres, and ORMs versus sqlc. Written for Go 1.24 or later, pgx v5 and PostgreSQL 17.
 - **History:** rewritten in November 2026 from an older reference note, "Database Access"; split from the single "Data with PostgreSQL" lesson on 2026-12-10.

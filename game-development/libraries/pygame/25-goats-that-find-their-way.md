@@ -75,7 +75,7 @@ def find_path(m, start, goal):
     return None
 ```
 
-`blocked` is lesson 21's, stalls and outside included, so the path can never leave the walkways. The path back from the goat's start to Ada's start is 14 steps — $(9,7) \to (9,6) \to (9,5) \to (8,5) \to \dots \to (1,1)$ — and from Ada's start the five items are 13, 4, 13, 12 and 7 steps away, the numbers a fair round is built on.
+`blocked` is [[game-development/libraries/pygame/21-the-market-as-a-grid|lesson 21]]'s, stalls and outside included, so the path can never leave the walkways. The path back from the goat's start to Ada's start is 14 steps — $(9,7) \to (9,6) \to (9,5) \to (8,5) \to \dots \to (1,1)$ — and from Ada's start the five items are 13, 4, 13, 12 and 7 steps away, the numbers a fair round is built on.
 
 ![A* on a small grid: from S to G round a wall in 7 steps, opening 13 cells where breadth-first search opens 21](../../images/gd3-astar-small.svg)
 
@@ -124,7 +124,7 @@ def step_towards(goat: Goat, m, goal_cell, dt) -> None:
         goat.path.pop(0)
 ```
 
-`path[0]` is the cell the goat is already in, so it walks to `path[1]`'s centre and pops it on arrival; re-planning replaces the whole path twice a second. `since_bump` and `home` are carried from the start for lesson 26 — the goat's behaviour tree needs both.
+`path[0]` is the cell the goat is already in, so it walks to `path[1]`'s centre and pops it on arrival; re-planning replaces the whole path twice a second. `since_bump` and `home` are carried from the start for [[game-development/libraries/pygame/26-the-shopping-list-and-the-clock|lesson 26]] — the goat's behaviour tree needs both.
 
 ![The market from above: a goat at cell (9, 7) finds a 14-step path to Ada at cell (1, 1) with A*](../../images/gd3-market-path.svg)
 
@@ -158,7 +158,7 @@ def in_front_of_wall(depths, screen_x, depth) -> bool:
     return depth < depths[col]
 ```
 
-`transform_y` is the sprite's depth ahead of Ada — the same perpendicular distance the wall strips use, so size is $480 / \text{depth}$, the wall formula again. `transform_x` is how far left or right of her facing it sits; dividing one by the other puts it on screen exactly where the centre ray of that column would meet it. Behind her, depth goes negative and there is nothing to draw. The depth test compares against lesson 22's returned wall depths at the sprite's column: nearer than the wall there, it shows; farther, a stall hides it.
+`transform_y` is the sprite's depth ahead of Ada — the same perpendicular distance the wall strips use, so size is $480 / \text{depth}$, the wall formula again. `transform_x` is how far left or right of her facing it sits; dividing one by the other puts it on screen exactly where the centre ray of that column would meet it. Behind her, depth goes negative and there is nothing to draw. The depth test compares against [[game-development/libraries/pygame/22-walls-in-perspective|lesson 22]]'s returned wall depths at the sprite's column: nearer than the wall there, it shows; farther, a stall hides it.
 
 ![A goat 2 cells ahead projects to a 240 px sprite; the same goat 4 cells ahead is 120 px](../../images/gd-ray-sprite.svg)
 
@@ -300,5 +300,5 @@ You're done when the goat hunts Ada round corners, hides correctly behind stalls
 ## About this lesson
 <!-- bite: 822e61ed-5dab-4583-8c3c-8d49e0b81e20 -->
 
-- **Level:** beginner. Lesson 25 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/28-goats-that-find-their-way/index|Canvas and Three.js 27]] — the same A\* and the same 14 steps, with the goat drawn as a projected sprite instead of a 3D mesh.
+- **Level:** beginner. Part of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/28-goats-that-find-their-way/index|Canvas and Three.js 27]] — the same A\* and the same 14 steps, with the goat drawn as a projected sprite instead of a 3D mesh.
 - **Written:** 2026-12-12.

@@ -32,19 +32,19 @@ The graph lives in one volume on one laptop — how do you materialise it as a f
 
 Two honest boundaries frame the drill. First, **the dump is point-in-time**: writes after the dump instant are simply not in the file, and this lesson's timeline counts them. Second, **online backup — backing up a running cluster member without stopping it — is an Enterprise feature**, taught here as a named shape beside the Community procedure, never as something the lesson-01 container does. Command spellings (`neo4j-admin database dump <db> … --to-path=…`) are written-not-run for the 5.x line.
 
-This is the canonical seed's safety drill: the same $26$ nodes and $23$ relationships of lesson 02, dumped, restored as a second database, and recounted label by label until the difference column reads zero — the graph counterpart of the other engine subjects' restore checks.
+This is the canonical seed's safety drill: the same $26$ nodes and $23$ relationships of [[databases/engines/neo4j/02-modelling-the-data|lesson 02]], dumped, restored as a second database, and recounted label by label until the difference column reads zero — the graph counterpart of the other engine subjects' restore checks.
 
 ## Think of it like this
 <!-- bite: f664f266-2886-40de-abe1-62e5a6a1bb26 -->
 
-Think of the dump as photographing Mama Put's wall from lesson 02 at one instant: every pinned photograph, every string, every tag on every string, in one print. Loading the print under a second name pins a second wall in the next room, and the verification is counting photographs and strings on both walls until the counts agree. A loudspeaker announcement in the shop after the photograph ("order 9 just came in") is not in the print, however carefully the print was taken.
+Think of the dump as photographing Mama Put's wall from [[databases/engines/neo4j/02-modelling-the-data|lesson 02]] at one instant: every pinned photograph, every string, every tag on every string, in one print. Loading the print under a second name pins a second wall in the next room, and the verification is counting photographs and strings on both walls until the counts agree. A loudspeaker announcement in the shop after the photograph ("order 9 just came in") is not in the print, however carefully the print was taken.
 
 **Where the picture stops working.** Photographs do not check themselves at load time, and a print taken while the shop is mid-rearrangement is a different risk from loading one. Neo4j's dump procedure is built to snapshot a database consistently (written shape, queued live), and the drill's trust comes from the recount, not from the photograph's confidence. The worked examples therefore spend their lines on counts and differences, where recovery is actually proven.
 
 ## Where we stopped
 <!-- bite: 91df00db-b7bb-4088-ae74-18cea4865a2c -->
 
-Lesson 07 ended with a modelled Enterprise cluster and one runnable Community server still holding the seeded graph. This lesson protects that graph: dump it, restore it as `mamaput_copy` beside the original, and refuse to call the drill done until every count agrees.
+[[databases/engines/neo4j/07-replication-and-scaling|Lesson 07]] ended with a modelled Enterprise cluster and one runnable Community server still holding the seeded graph. This lesson protects that graph: dump it, restore it as `mamaput_copy` beside the original, and refuse to call the drill done until every count agrees.
 
 ## Terms used in this lesson
 <!-- bite: 6e050677-c4fa-4b53-b24b-3a49384b8cea -->
@@ -75,21 +75,21 @@ Loading into a fresh database name leaves the original untouched for comparison:
 docker exec mama-put-neo4j neo4j-admin database load neo4j --from-path=/backup --to-database=mamaput_copy
 ```
 
-Then count both sides, label by label and type by type, and subtract. The modelled target is exact: nodes $26$ against $26$, relationships $23$ against $23$, differences $0$ and $0$. Any non-zero difference is the drill failing honestly — stop, compare, and re-dump rather than shrugging a count away. Verification queries are lesson 03's patterns pointed at the second name: `MATCH (n) RETURN count(n)` per label, `MATCH ()-[r]->() RETURN count(r)` by type (written shapes). The second-name trick is the whole pedagogy: recovery rehearsed where mistakes are free.
+Then count both sides, label by label and type by type, and subtract. The modelled target is exact: nodes $26$ against $26$, relationships $23$ against $23$, differences $0$ and $0$. Any non-zero difference is the drill failing honestly — stop, compare, and re-dump rather than shrugging a count away. Verification queries are [[databases/engines/neo4j/03-querying|lesson 03]]'s patterns pointed at the second name: `MATCH (n) RETURN count(n)` per label, `MATCH ()-[r]->() RETURN count(r)` by type (written shapes). The second-name trick is the whole pedagogy: recovery rehearsed where mistakes are free.
 
 ## 3. Point in time, and what Enterprise online backup adds
 <!-- bite: de0c7194-4897-40dd-9e85-add3d975135e -->
 
 A dump restored tomorrow is the graph as of the dump instant. If the seeded evening's order 9 were written after the dump, the restore shows $8$ orders, not $9$ — the timeline counts this in worked example 3. Between dumps, durability rests on the server's own transaction log and the host subject's recovery theory ([[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]]); this subject does not claim a Community point-in-time-recovery product beyond that, and says so in its limits.
 
-**Online backup is Enterprise.** It backs up a running cluster member's store incrementally while the cluster serves, the shape lesson 07's topology exists to support. It is named, labelled and modelled here — never drilled, because the lesson-01 container is Community. The subject's runnable recovery story stays dump, second-name load, recount.
+**Online backup is Enterprise.** It backs up a running cluster member's store incrementally while the cluster serves, the shape [[databases/engines/neo4j/07-replication-and-scaling|lesson 07]]'s topology exists to support. It is named, labelled and modelled here — never drilled, because the lesson-01 container is Community. The subject's runnable recovery story stays dump, second-name load, recount.
 
 ## Worked example 1: what the dump must carry
 <!-- bite: 00ec4199-dda4-4476-a4a1-c2fc01897434 -->
 
 **Formula.** Dump contents $=$ seeded graph: $5 + 6 + 8 + 7 = 26$ nodes; $8 + 8 + 7 = 23$ relationships.
 
-**Knowns:** the canonical seed of lesson 02, in the default database before any lesson-05-style writes.
+**Knowns:** the canonical seed of [[databases/engines/neo4j/02-modelling-the-data|lesson 02]], in the default database before any lesson-05-style writes.
 
 **Want:** both content counts $= ?$
 
@@ -128,7 +128,7 @@ Relationships:
 
 $$23 - 23 = \mathbf{0}$$
 
-Label by label the same subtraction reads $5-5$, $6-6$, $8-8$, $7-7$ — all zero in the model. The drill's done-condition is exactly this column of zeros, checked on your own restored copy with lesson 03's count patterns. A single non-zero ends the drill in failure and a fresh dump, however smooth the load output looked.
+Label by label the same subtraction reads $5-5$, $6-6$, $8-8$, $7-7$ — all zero in the model. The drill's done-condition is exactly this column of zeros, checked on your own restored copy with [[databases/engines/neo4j/03-querying|lesson 03]]'s count patterns. A single non-zero ends the drill in failure and a fresh dump, however smooth the load output looked.
 
 ![A table compares source and restored counts showing zero differences for 26 nodes and 23 relationships.](images/neo-08-restore-verify.svg)
 
@@ -137,7 +137,7 @@ Label by label the same subtraction reads $5-5$, $6-6$, $8-8$, $7-7$ — all zer
 
 **Formula.** Restored orders $=$ orders at dump instant. Dump after seeded $8$; order 9 written after; restore shows $8$, live graph shows $9$.
 
-**Knowns:** timeline: seed orders 1–8 exist; dump taken; hypothetical order 9 written afterwards (lesson 05's draft, committed this time).
+**Knowns:** timeline: seed orders 1–8 exist; dump taken; hypothetical order 9 written afterwards ([[databases/engines/neo4j/05-transactions-and-concurrency|lesson 05]]'s draft, committed this time).
 
 **Want:** order counts in the restore and in the live graph $= ?$
 
@@ -161,7 +161,7 @@ That $1$ is not corruption; it is the point-in-time contract, counted. Recovery 
 
 **Formula.** Community drill $=$ dump + load + recount ($26$, $23$, differences $0$). Enterprise addition $=$ online backup of a running member, labelled, not drilled.
 
-**Knowns:** lesson 01's container is Community `neo4j:5`. Lesson 07's cluster is modelled Enterprise.
+**Knowns:** [[databases/engines/neo4j/01-installing-neo4j-and-connecting|lesson 01]]'s container is Community `neo4j:5`. [[databases/engines/neo4j/07-replication-and-scaling|Lesson 07]]'s cluster is modelled Enterprise.
 
 **Want:** which shape this subject runs, and which it only names $= ?$
 
@@ -170,7 +170,7 @@ That $1$ is not corruption; it is the point-in-time contract, counted. Recovery 
 
 **Put in the values:** This subject **runs** (in its written drill) dump and load: one file out, second-name database in, counts compared — $26$ and $23$ landing at difference $0$ is the pass mark.
 
-This subject **names** online backup: an Enterprise procedure for backing up a live cluster member. Its cost model, incremental mechanics and spellings are owned by an Enterprise live run this laptop subject queues, exactly as lesson 07 queues elections. Two shapes, two labels, no smuggling.
+This subject **names** online backup: an Enterprise procedure for backing up a live cluster member. Its cost model, incremental mechanics and spellings are owned by an Enterprise live run this laptop subject queues, exactly as [[databases/engines/neo4j/07-replication-and-scaling|lesson 07]] queues elections. Two shapes, two labels, no smuggling.
 
 ![Boxes contrast the Community dump and load drill with Enterprise online backup labelled as a modelled shape.](images/neo-08-online-backup.svg)
 
@@ -180,7 +180,7 @@ This subject **names** online backup: an Enterprise procedure for backing up a l
 1. **Calling an unloaded dump a backup.** Trust is the recount: $26$ and $23$ with differences $0$ (worked example 2). Until a second-name load passes, the file is an unverified hope.
 2. **Restoring over the original first.** Second-name loads exist so mistakes are free. Overwriting the source before counting both sides converts a rehearsal into the incident.
 3. **Expecting post-dump writes inside the file.** Order 9 after the dump restores as absent (worked example 3): $8$ in the file, $9$ live. Schedule dumps against an acceptable-loss number, on purpose.
-4. **Presenting online backup as a Community flag.** It is Enterprise, like lesson 07's clustering. The Community container dumps and loads; it does not incrementally back up a live member.
+4. **Presenting online backup as a Community flag.** It is Enterprise, like [[databases/engines/neo4j/07-replication-and-scaling|lesson 07]]'s clustering. The Community container dumps and loads; it does not incrementally back up a live member.
 5. **Quoting neo4j-admin spellings as observed.** Flags and paths here are written-not-run 5.x shapes. The first live drill confirms or corrects them; the counts are the contract either way.
 6. **Verifying only the node total.** Label and type counts catch what a total hides: $26$ right with customers and dishes swapped is still a failed restore. Count by kind, then subtract.
 
@@ -190,7 +190,7 @@ This subject **names** online backup: an Enterprise procedure for backing up a l
 - **Point-in-time posture is stated, not productised.** A dump freezes its instant; this subject claims no Community continuous point-in-time recovery beyond the host theory and the server's own logs, and queues any product claim for a live run.
 - **Online backup is Enterprise-modelled.** Mechanics and costs belong to an Enterprise cluster run. The runnable drill is dump, second-name load, recount.
 - **Admin spellings are written shapes.** `neo4j-admin database dump/load` flags, paths and loud output are queued for the first live execution; if a flag differs, the counts and the drill survive the correction.
-- **A dump is only as fresh as its schedule.** Acceptable loss equals writes since the last dump — modelled here as $1$ order. Choosing that number is operations, and lesson 09's panel includes watching it.
+- **A dump is only as fresh as its schedule.** Acceptable loss equals writes since the last dump — modelled here as $1$ order. Choosing that number is operations, and [[databases/engines/neo4j/09-operating-it|lesson 09]]'s panel includes watching it.
 
 ## Check your understanding
 <!-- bite: 8c413b83-205e-4539-b055-ec33482b8be3 -->
@@ -334,4 +334,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: fed31762-f91e-4440-9b0d-48a22dae7815 -->
 
-**Level:** Intermediate. Lesson 08 of the Neo4j subject. Covers the `neo4j-admin database dump` / `database load` drill shapes, restore under a second database name with count verification (26 nodes, 23 relationships; differences 0), the honest point-in-time posture (a post-dump order restores as absent), and online backup named as Enterprise. Folded from the former NoSQL reference §6 patterns' operational successors and §8's when-to-use-which framing, adapted to the canonical seed's safety drill and credited here in plain text rather than copied. **Written-not-run:** no `neo4j:5` image was present locally and nothing was pulled, so admin spellings, paths and output are written shapes queued for the first live drill; the count arithmetic is asserted by the Python model in `scripts/diagrams/db_engines_neo4j.py`, and online backup is labelled Enterprise-modelled throughout.
+**Level:** Intermediate. Part of the Neo4j subject. Covers the `neo4j-admin database dump` / `database load` drill shapes, restore under a second database name with count verification (26 nodes, 23 relationships; differences 0), the honest point-in-time posture (a post-dump order restores as absent), and online backup named as Enterprise. Folded from the former NoSQL reference §6 patterns' operational successors and §8's when-to-use-which framing, adapted to the canonical seed's safety drill and credited here in plain text rather than copied. **Written-not-run:** no `neo4j:5` image was present locally and nothing was pulled, so admin spellings, paths and output are written shapes queued for the first live drill; the count arithmetic is asserted by the Python model in `scripts/diagrams/db_engines_neo4j.py`, and online backup is labelled Enterprise-modelled throughout.

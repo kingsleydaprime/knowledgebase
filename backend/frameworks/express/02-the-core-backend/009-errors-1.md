@@ -364,4 +364,4 @@ But nothing turns those errors into the shapes yet. A finished dish still comes 
 ## About this lesson
 <!-- bite: 26275530-7b17-4fc2-bce5-acf858e5bbfa -->
 
-**Level:** Intermediate. Lesson 09, part 1 of 2 on errors, in [[backend/frameworks/express/index|Express]]. Covers the `{ data, meta }` envelope, problem details (RFC 9457) with a machine-readable `code`, an `AppError` with kinds instead of statuses, and services that throw instead of returning results. Split from the single "Errors and Structured Responses" lesson on 2026-12-09.
+**Level:** Intermediate. Part 1 of 2 on errors, in [[backend/frameworks/express/index|Express]]. Covers the `{ data, meta }` envelope, problem details (RFC 9457) with a machine-readable `code`, an `AppError` with kinds instead of statuses, and services that throw instead of returning results. Split from the single "Errors and Structured Responses" lesson on 2026-12-09.

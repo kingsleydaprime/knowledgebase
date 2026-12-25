@@ -6,7 +6,7 @@ minutes: 60
 
 # Checkpoint 3: Signals, Actuators and Control
 
-A 1-hour test on lessons 01 to 28 (everything so far), leaning on section F: analogue signal processing, counters and timers, LabVIEW prototyping, solenoids and relays, fluid power, smart actuators, actuator design, and supervisory/sequential control. Take it when you have finished lesson 28, before the robotics section (29) — or as a whole-course rehearsal before the mock exams.
+A 1-hour test on [[mechatronics/01-what-mechatronics-is|lesson 01]] to [[mechatronics/28-supervisory-and-sequential-control|lesson 28]] (everything so far), leaning on section F: analogue signal processing, counters and timers, LabVIEW prototyping, solenoids and relays, fluid power, smart actuators, actuator design, and supervisory/sequential control. Take it when you have finished [[mechatronics/28-supervisory-and-sequential-control|lesson 28]], before the robotics section (29) — or as a whole-course rehearsal before the mock exams.
 
 **Instructions:** answer **all 18 questions**. The paper is out of $60$ marks. Time allowed: **1 hour**; you can pause it. Have paper, a pen and a calculator ready. Short questions are marked for you; longer ones and diagrams against the worked answers after you submit. Fresh numbers throughout.
 
@@ -244,4 +244,4 @@ Rows (1 mark each for outputs+exit, 1 for interlock): Fill — fill valve on, ex
 
 ## About this checkpoint
 
-Checkpoint 3 of 3: lessons 01–28 (whole subject so far), leaning on section F (21–28), each F lesson examined at least once. Every number is asserted in `scripts/diagrams/mechatronics_logic.py` (wave-16 check block); fresh sketch pictures are generated there. Fresh numbers throughout; no past paper is reproduced.
+Checkpoint 3 of 3: [[mechatronics/01-what-mechatronics-is|lesson 01]]–[[mechatronics/28-supervisory-and-sequential-control|lesson 28]] (whole subject so far), leaning on section F (21–28), each F lesson examined at least once. Every number is asserted in `scripts/diagrams/mechatronics_logic.py` (wave-16 check block); fresh sketch pictures are generated there. Fresh numbers throughout; no past paper is reproduced.

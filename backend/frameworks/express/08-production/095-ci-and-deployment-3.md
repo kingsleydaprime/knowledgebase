@@ -257,4 +257,4 @@ One limit is left, and 29-2 named it: everything runs on one server. Three copie
 ## About this lesson
 <!-- bite: c510dc25-080f-46a5-a21f-b89cb1d91534 -->
 
-**Level:** Advanced. Lesson 95, part 3 of 3 on CI and deployment, in [[backend/frameworks/express/index|Express]]. Covers expand-and-contract migrations, rolling forward, backups, rolling back by tag, small deploys and feature flags, Dependabot for npm, base images and Actions, and keeping the pipeline itself secure. Split from the single "CI and Deployment" lesson on 2026-12-10; its closing section moved to Kubernetes and Terraform 2 the same day.
+**Level:** Advanced. Part 3 of 3 on CI and deployment, in [[backend/frameworks/express/index|Express]]. Covers expand-and-contract migrations, rolling forward, backups, rolling back by tag, small deploys and feature flags, Dependabot for npm, base images and Actions, and keeping the pipeline itself secure. Split from the single "CI and Deployment" lesson on 2026-12-10; its closing section moved to Kubernetes and Terraform 2 the same day.

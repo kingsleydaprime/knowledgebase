@@ -6,7 +6,7 @@ minutes: 60
 
 # SSG 517 Checkpoint 1: Systems, Models and Measuring a Queue
 
-A 1-hour test on lessons 01 to 14: what a system, a model and a simulation are, when to simulate, describing systems, modelling choices, mathematical models, discrete-event simulation, queueing systems, and measuring a queue. Take it when you have finished lesson 14, before the hand simulation of lesson 15.
+A 1-hour test on [[systems-simulation/01-what-simulation-is|lesson 01]] to [[systems-simulation/14-measuring-a-queue-1|lesson 14]]: what a system, a model and a simulation are, when to simulate, describing systems, modelling choices, mathematical models, discrete-event simulation, queueing systems, and measuring a queue. Take it when you have finished [[systems-simulation/14-measuring-a-queue-1|lesson 14]], before the hand simulation of [[systems-simulation/15-measuring-a-queue-2|lesson 15]].
 
 **Instructions:** answer **all 20 questions**. The paper is out of 60 marks. Time allowed: **1 hour**; you can pause it. Have paper, a pen and a calculator ready. The short questions are marked for you; for the longer ones, write your answer on paper, then mark yourself against the worked answer after you submit. All the questions use fresh examples, so you apply what you learned rather than remember the lessons' own examples.
 
@@ -53,7 +53,7 @@ A ferry queue follows the neat exponential patterns a standard queueing formula 
 
 <details><summary>Solution</summary>
 
-When a problem can be solved analytically, simulation is not appropriate: it costs more time and adds sampling error to an answer the formula gives directly (lesson 02's list).
+When a problem can be solved analytically, simulation is not appropriate: it costs more time and adds sampling error to an answer the formula gives directly ([[systems-simulation/02-when-to-simulate|lesson 02]]'s list).
 
 **Revise:** [[systems-simulation/02-when-to-simulate|02 — When to Simulate]].
 
@@ -83,7 +83,7 @@ Which of these variables is continuous?
 
 <details><summary>Solution</summary>
 
-Temperature changes smoothly through every value. The others are counts that jump between whole numbers: a discrete system (lesson 03).
+Temperature changes smoothly through every value. The others are counts that jump between whole numbers: a discrete system ([[systems-simulation/03-systems-and-their-components|lesson 03]]).
 
 **Revise:** [[systems-simulation/03-systems-and-their-components|03 — Systems and Their Components]].
 
@@ -298,4 +298,4 @@ At a bus stop: (a) a traveller sees the long line and walks to the next stop wit
 
 ## About this checkpoint
 
-Where the questions came from: fresh examples written from lessons 01–14, leaning on the newest section (09–12) with at least one question on each of lessons 11, 12, 13 and 14. Every number is asserted in `scripts/diagrams/systems_simulation.py` (`ss22_checks`) before use; the timeline picture comes from the same script run on the sketch question's own data.
+Where the questions came from: fresh examples written from [[systems-simulation/01-what-simulation-is|lesson 01]]–[[systems-simulation/14-measuring-a-queue-1|lesson 14]], leaning on the newest section (09–12) with at least one question on each of [[systems-simulation/11-discrete-event-simulation|lesson 11]], [[systems-simulation/12-queueing-systems-1|lesson 12]], [[systems-simulation/13-queueing-systems-2|lesson 13]] and [[systems-simulation/14-measuring-a-queue-1|lesson 14]]. Every number is asserted in `scripts/diagrams/systems_simulation.py` (`ss22_checks`) before use; the timeline picture comes from the same script run on the sketch question's own data.

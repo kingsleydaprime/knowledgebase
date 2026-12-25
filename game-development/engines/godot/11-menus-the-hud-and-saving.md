@@ -9,7 +9,7 @@ id: 18c2504f-2f04-4428-bb71-3b93efd11414
 ## Before you start
 <!-- bite: 094db531-2754-43b8-9281-8e9e6e08056f -->
 
-You have lesson 10's game: it starts playing immediately, hurts print to Output, and there is no way to finish a run except closing the game. [[game-development/16-game-states-and-menus|Core lesson 16]] designed these screens as a state machine, and [[game-development/17-saving-progress|core lesson 17]] the versioned save; this lesson builds both.
+You have [[game-development/engines/godot/10-sound-and-volume|lesson 10]]'s game: it starts playing immediately, hurts print to Output, and there is no way to finish a run except closing the game. [[game-development/16-game-states-and-menus|Core lesson 16]] designed these screens as a state machine, and [[game-development/17-saving-progress|core lesson 17]] the versioned save; this lesson builds both.
 
 After this lesson you will be able to:
 
@@ -82,7 +82,7 @@ func hurt() -> void:
 	hurt.emit()
 ```
 
-**Done when** `player.gd` compiles and a pit fall still respawns Ada exactly as in lesson 09.
+**Done when** `player.gd` compiles and a pit fall still respawns Ada exactly as in [[game-development/engines/godot/09-goats|lesson 09]].
 
 ## Step 5: the flag
 <!-- bite: ef17ea98-3a10-4e19-8137-e5a2d9fdfc9a -->
@@ -141,7 +141,7 @@ In `_ready()`, after the music starts, add the button wiring, the save load, and
 		get_tree().paused = true
 ```
 
-Then add the state functions, replacing `_on_player_hurt()` from lesson 09 (it keeps its sound, and now spends a life):
+Then add the state functions, replacing `_on_player_hurt()` from [[game-development/engines/godot/09-goats|lesson 09]] (it keeps its sound, and now spends a life):
 
 ```gdscript
 func start_game() -> void:
@@ -315,5 +315,5 @@ You're done when you can play a full loop — title, run, pause, restart, win at
 <!-- bite: b285089b-31ad-437b-9f98-9f76371864d3 -->
 
 - **Not run yet:** written from memory of Godot 4 and not run in the editor, so menu names and editor steps may differ a little between versions. The `ConfigFile` calls were checked against the Godot stable docs on 2026-12-12.
-- **Level:** beginner. Lesson 11 of [[game-development/engines/godot/index|Godot]].
+- **Level:** beginner. Part of [[game-development/engines/godot/index|Godot]].
 - **Written:** 2026-12-12.

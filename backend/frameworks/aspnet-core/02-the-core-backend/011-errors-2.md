@@ -22,7 +22,7 @@ After this lesson you will be able to:
 
 Endpoints and services raise; the handler catches, each failure leaving through one door: our own app errors translated by kind, framework binding failures answered with a fixed $400$ sentence, and anything else logged in full and answered $500$ with nothing leaked.
 
-One handler means one switch table, one body shape, one place a reader audits every way the API can say no. In ASP.NET Core the handler is a framework station (`UseExceptionHandler`) driving a service registered in the composition root — Middleware's hand-written station, promoted into the container wiring from lesson 007.
+One handler means one switch table, one body shape, one place a reader audits every way the API can say no. In ASP.NET Core the handler is a framework station (`UseExceptionHandler`) driving a service registered in the composition root — Middleware's hand-written station, promoted into the container wiring from [[backend/frameworks/aspnet-core/02-the-core-backend/007-wiring-dependencies|lesson 007]].
 
 ## Think of it like this
 <!-- bite: ffd73a5d-39a6-41a3-b76c-c38467e01c2e -->
@@ -453,5 +453,5 @@ The API's surface is now uniform: $5$ enveloped successes, $1$ empty answer, $2$
 <!-- bite: f8b7f2df-f4c6-4ddf-89e6-e8dffd33a25f -->
 
 - **Not run yet:** the lab hasn't been run — no .NET SDK exists on the authoring machine, so `UseExceptionHandler()` with a registered `IExceptionHandler`, `AddProblemDetails`, the binding door's exception types, the handler's response-clearing behaviour on started answers, and every door trace are what they should do, modelled in `scripts/diagrams/aspnet_batch2.py` (doors $3$ in order; request id $3$ mentions, $1$ value; enveloped $5 + 1$ empty $+ 2$ plain $= 8$; pin $8$) — asserted there before drawing, not observed framework behaviour. LIVE entry 170 queues the exception-handler station's composition and the binding door's exception type first among this lesson's risks.
-- **Level:** Intermediate. Lesson 011 of [[backend/frameworks/aspnet-core/index|ASP.NET Core]]: request ids, one handler with three doors, and `{ data }` on every success.
+- **Level:** Intermediate. Part of [[backend/frameworks/aspnet-core/index|ASP.NET Core]]: request ids, one handler with three doors, and `{ data }` on every success.
 - **Sources:** this stub's topic list (request IDs, one error handler with three doors, and `{ data }` on every success), the index line for 011, and the Spring Boot and Express errors lessons read for this batch — with the ASP.NET divergence pinned in the open: one framework exception-handler service reading three doors inside it, against Spring's specificity-chosen advice methods.

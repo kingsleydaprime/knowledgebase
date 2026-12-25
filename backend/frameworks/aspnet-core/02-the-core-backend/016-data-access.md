@@ -33,7 +33,7 @@ Mama's runner from the pool lesson — the one who fetches the order book, reads
 ## Where we stopped
 <!-- bite: ddd15c25-6a31-4c76-8c0e-29255c95db2e -->
 
-The main track runs hand-written SQL: Dapper statements behind aliases in 013, a conditional update inside a transaction in 014, and a hand-numbered migration runner owning the schema. That was a teaching choice with a date on it — lesson 013 named EF Core's fuller treatment as waiting here, in this lesson. This is that lesson: EF Core gets built, counted, and weighed against the SQL already running, and the decision is recorded where the next reader can argue with it.
+The main track runs hand-written SQL: Dapper statements behind aliases in 013, a conditional update inside a transaction in 014, and a hand-numbered migration runner owning the schema. That was a teaching choice with a date on it — [[backend/frameworks/aspnet-core/02-the-core-backend/013-data-with-postgres-2|lesson 013]] named EF Core's fuller treatment as waiting here, in this lesson. This is that lesson: EF Core gets built, counted, and weighed against the SQL already running, and the decision is recorded where the next reader can argue with it.
 
 ## Terms used in this lesson
 <!-- bite: 81546d73-4610-48b7-8bc2-270b1fa8e475 -->
@@ -377,7 +377,7 @@ Try each one before you open the answer.
    </details>
 
 3. <!-- q: exact id="9c84b325" answer="21" accept="twenty-one" -->
-   Files stand at $19$ after lesson 014, and the pin at $11$. This lesson adds two files behind the seam and no operations. State both counts.
+   Files stand at $19$ after [[backend/frameworks/aspnet-core/02-the-core-backend/014-data-with-postgres-3|lesson 014]], and the pin at $11$. This lesson adds two files behind the seam and no operations. State both counts.
 
    <details><summary>Answer</summary>
 
@@ -456,5 +456,5 @@ Both data tools now stand behind the seam, and the choice between them is record
 <!-- bite: 347c987f-7af4-4c7c-b577-c5111ff7d026 -->
 
 - **Not run yet (app code):** no .NET SDK exists on the authoring machine, so the EF package adds, the model mapping, the translated SQL, the query counts as emitted statements and every HTTP answer are what they should do, modelled in `scripts/diagrams/aspnet_batch3.py` (N+1 $1 + 12 = 13$ against $1$; boundary $1{,}000$ rows against $7$, $993$ wasted; files $19 + 2 = 21$; pin $11 + 0 = 11$; migrations $3$) — asserted there before drawing, not observed framework behaviour. LIVE entry 170 queues the package resolves, the model-to-table mapping and the `Include` SQL among its first checks.
-- **Level:** Intermediate. **Covers:** EF Core built behind `IMenuRepository` and deliberately unregistered, the three expensive ORM mistakes counted, migration ownership, Dapper's case for staying, and context lifetimes. Lesson 016 of [[backend/frameworks/aspnet-core/index|ASP.NET Core]].
+- **Level:** Intermediate. **Covers:** EF Core built behind `IMenuRepository` and deliberately unregistered, the three expensive ORM mistakes counted, migration ownership, Dapper's case for staying, and context lifetimes. Part of [[backend/frameworks/aspnet-core/index|ASP.NET Core]].
 - **Sources:** the pre-existing reference note this lesson replaces in place (its EF Core / three-mistakes / migrations / Dapper / pooling substance carried over and re-shaped to Mama Put, bite ids kept where headings kept), this subject's 012–014 lessons read for the seam it builds behind, and the Express sibling's data arc — with divergences pinned in the open: entities distinct from feature records, integer money mirroring migration $001$, and the hand migration runner keeping schema ownership while EF maps onto its tables.

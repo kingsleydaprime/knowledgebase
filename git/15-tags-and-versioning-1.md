@@ -225,4 +225,4 @@ A tag is a permanent name for one commit; an annotated tag also records who made
 ## About this lesson
 <!-- bite: 0ff54d49-9196-4f68-a3c2-a73f1ed4451b -->
 
-**Level:** Intermediate. **Covers:** Lightweight vs annotated tags: making, listing, pushing, deleting and checking them out, and `git describe`. Part 1 of 2 on tags and versioning. **Position:** Lesson 15 of 28, step 11 of the practice repository.
+**Level:** Intermediate. **Covers:** Lightweight vs annotated tags: making, listing, pushing, deleting and checking them out, and `git describe`. Part 1 of 2 on tags and versioning. **Position:** Step 11 of the practice repository.

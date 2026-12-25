@@ -20,9 +20,9 @@ After this lesson you will be able to:
 ## What a system architecture is
 <!-- bite: f65f8678-720c-4b16-8aed-05219b49f98e -->
 
-Lesson 14 broke a water bottle's job into functions. Real products have more parts: an electric bicycle has a frame, wheels, a motor, a battery, a controller, brakes, lights and a display, designed by different people who must all fit together.
+[[engineering-design-and-prototyping/14-concept-refinement|Lesson 14]] broke a water bottle's job into functions. Real products have more parts: an electric bicycle has a frame, wheels, a motor, a battery, a controller, brakes, lights and a display, designed by different people who must all fit together.
 
-A **system architecture** is the high-level structure of a product: the **subsystems** it is made of, **which subsystem performs which function**, and **how they connect**. It is decided before the detailed design (lessons 20 to 24), because once each team starts drawing parts, changing the structure gets expensive. This lesson builds the e-bike's architecture, then shows how MBSE keeps it under control.
+A **system architecture** is the high-level structure of a product: the **subsystems** it is made of, **which subsystem performs which function**, and **how they connect**. It is decided before the detailed design ([[engineering-design-and-prototyping/20-cad-and-simulation|lesson 20]] to [[engineering-design-and-prototyping/24-materials-polymers-and-frames|lesson 24]]), because once each team starts drawing parts, changing the structure gets expensive. This lesson builds the e-bike's architecture, then shows how MBSE keeps it under control.
 
 ## Functional and physical architecture
 <!-- bite: 7409e6c7-0be0-4fba-9511-bf039d6cb6e7 -->
@@ -68,7 +68,7 @@ Most integration problems happen at interfaces: the battery team and the frame t
 1. **Modular:** each function lives in its own subsystem, with simple, standard interfaces. The battery slides out and can be swapped or upgraded. Easier to repair, upgrade and make in variants.
 2. **Integral:** functions are shared across parts, tightly joined. A battery moulded into the frame. Lighter, neater, often cheaper at volume, but harder to change.
 
-The DSM from lesson 14 helps here: parts that depend heavily on each other belong in the same module.
+The DSM from [[engineering-design-and-prototyping/14-concept-refinement|lesson 14]] helps here: parts that depend heavily on each other belong in the same module.
 
 ## MBSE: a model instead of documents
 <!-- bite: 0046d726-4c5a-457e-9d9b-d68341fe07b0 -->
@@ -194,6 +194,6 @@ You can build a functional and physical architecture, allocate functions, list i
 
 **Level:** Intermediate. **Covers:** functional and physical architecture, allocation, the four kinds of interface and the ICD, modular and integral architecture, MBSE and the main SysML diagrams.
 
-**Where it sits:** lesson 16 of 42, in part 4 (choosing and shaping an idea).
+**Where it sits:** in part 4 (choosing and shaping an idea).
 
 **Source:** written from general systems engineering knowledge, because the SSG 532 lecture notes stop at functional decomposition and the DSM; system architecture and MBSE are on the official course outline. The diagram comes from `scripts/diagrams/engineering_design.py`.

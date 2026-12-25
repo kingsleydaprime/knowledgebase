@@ -510,4 +510,4 @@ But look at this line in `orders.service.ts`: `import { menuService } from "../m
 ## About this lesson
 <!-- bite: 703bd3a1-e3d8-4668-95fa-a421d5ea235f -->
 
-**Level:** Intermediate. Lesson 05 of [[backend/frameworks/express/index|Express]]. Covers feature folders, the three layers, async repositories ahead of a database, service results instead of HTTP inside services, and the `app.ts` / `server.ts` split.
+**Level:** Intermediate. Part of [[backend/frameworks/express/index|Express]]. Covers feature folders, the three layers, async repositories ahead of a database, service results instead of HTTP inside services, and the `app.ts` / `server.ts` split.

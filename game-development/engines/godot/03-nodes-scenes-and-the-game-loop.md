@@ -9,7 +9,7 @@ id: f1269540-b607-4802-99d5-ec8a8c50d5a4
 ## Before you start
 <!-- bite: 1672e1fb-9189-48be-a8c6-099daf0f0544 -->
 
-You have lesson 02's project: `main.tscn` with `Sky` and `Ada`, saved and running with F5.
+You have [[game-development/engines/godot/02-your-first-scene|lesson 02]]'s project: `main.tscn` with `Sky` and `Ada`, saved and running with F5.
 
 After this lesson you will be able to:
 
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What changes when Ada is her own scene
 <!-- bite: b5751375-d8fb-4552-a9bd-d79aa65e1cb2 -->
 
-In lesson 02 Ada was one node inside `main.tscn`. That works for exactly one Ada. The moment a game needs three goats, an Ada node buried in the level scene means copying that node three times and fixing bugs three times.
+In [[game-development/engines/godot/02-your-first-scene|lesson 02]] Ada was one node inside `main.tscn`. That works for exactly one Ada. The moment a game needs three goats, an Ada node buried in the level scene means copying that node three times and fixing bugs three times.
 
 A scene of her own fixes that. `player.tscn` holds the `Player` root and its `Body` child. The main scene does not hold a copy; it holds an **instance** — a live copy placed in the tree, pointing back at `player.tscn`. Change `player.tscn` once and every instance changes. Place the `Player` again and you get a second Ada for free.
 
@@ -65,7 +65,7 @@ func _physics_process(delta: float) -> void:
 	position += Vector2(SPEED, 0.0) * delta
 ```
 
-`position += Vector2(SPEED, 0.0) * delta` moves the centre rightwards by `SPEED × delta` pixels this tick: 220 pixels per second, whatever the tick rate. The editor warns that the body has no collision shape yet. That is expected until lesson 04; `position +=` does not collide, it just moves.
+`position += Vector2(SPEED, 0.0) * delta` moves the centre rightwards by `SPEED × delta` pixels this tick: 220 pixels per second, whatever the tick rate. The editor warns that the body has no collision shape yet. That is expected until [[game-development/engines/godot/04-input-and-running|lesson 04]]; `position +=` does not collide, it just moves.
 
 ## Worked example: how far per tick
 <!-- bite: 38cbbfb3-5f79-41b6-8e42-60a653b83396 -->
@@ -169,5 +169,5 @@ You're done when F5 walks Ada off the right edge in about 3 seconds, and you can
 <!-- bite: 9d7fc7a2-3187-4d63-b7e1-c105f433eea8 -->
 
 - **Not run yet:** written from memory of Godot 4 and not run, so menu names may differ a little between versions.
-- **Level:** beginner. Lesson 03 of [[game-development/engines/godot/index|Godot]].
+- **Level:** beginner. Part of [[game-development/engines/godot/index|Godot]].
 - **Written:** 2026-12-12.

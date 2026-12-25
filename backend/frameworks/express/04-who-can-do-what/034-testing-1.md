@@ -382,5 +382,5 @@ But three kinds of bug still slip through: a role that can do one thing too many
 ## About this lesson
 <!-- bite: 1aa5bce1-0839-4ef7-9252-edc36f0d739e -->
 
-**Level:** Intermediate → Advanced. Lesson 34, part 1 of 2 on testing, in [[backend/frameworks/express/index|Express]]. Covers unit, HTTP, integration and contract tests and how many of each, `node:test` with `describe`, `it`, hooks and `assert`, arrange-act-assert, a `buildTestApp` built from in-memory dependencies with a fast hasher and signed test tokens, and supertest without a port. Split from the single "Testing" lesson on 2026-12-09.
+**Level:** Intermediate → Advanced. Part 1 of 2 on testing, in [[backend/frameworks/express/index|Express]]. Covers unit, HTTP, integration and contract tests and how many of each, `node:test` with `describe`, `it`, hooks and `assert`, arrange-act-assert, a `buildTestApp` built from in-memory dependencies with a fast hasher and signed test tokens, and supertest without a port. Split from the single "Testing" lesson on 2026-12-09.
 

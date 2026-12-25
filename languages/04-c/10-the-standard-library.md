@@ -9,7 +9,7 @@ id: 364b6e31-f2b3-4ab0-93a0-2bee948aa41d
 ## Before you start
 <!-- bite: ee4cc403-e8f9-4259-ab25-e82aad607175 -->
 
-You need lesson 09's `menu/`: `Order` records with measured layout, copied whole and passed by pointer. You should be able to build text with `snprintf` inside a known buffer, check an allocation before storing through it, and say why a `void *` comparator must cast back before reading. This lesson tours what the library gives the menu programme instead of hand-rolled versions of each.
+You need [[languages/04-c/09-structs-unions-and-layout|lesson 09]]'s `menu/`: `Order` records with measured layout, copied whole and passed by pointer. You should be able to build text with `snprintf` inside a known buffer, check an allocation before storing through it, and say why a `void *` comparator must cast back before reading. This lesson tours what the library gives the menu programme instead of hand-rolled versions of each.
 
 After this lesson you will be able to:
 
@@ -487,7 +487,7 @@ missing is null? 1
 fopen missing: No such file or directory
 ```
 
-The write path checks `fclose` — where a buffered flush failure would surface. The read loop strips each `fgets` newline with `strcspn`, the fragment from lesson 07 now earning its keep. The missing file returns `NULL`, and only then is `errno` read: `perror` printed the message with the `fopen missing:` prefix. (`orders.txt` is left in the working folder as the run's artefact; delete it freely.)
+The write path checks `fclose` — where a buffered flush failure would surface. The read loop strips each `fgets` newline with `strcspn`, the fragment from [[languages/04-c/07-arrays-strings-and-decay|lesson 07]] now earning its keep. The missing file returns `NULL`, and only then is `errno` read: `perror` printed the message with the `fopen missing:` prefix. (`orders.txt` is left in the working folder as the run's artefact; delete it freely.)
 
 ## Worked example 2: sort, search and parse
 <!-- bite: 65257f14-d089-4cb1-b121-10c87c404806 -->

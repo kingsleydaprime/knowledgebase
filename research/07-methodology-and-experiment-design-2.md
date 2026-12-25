@@ -202,6 +202,6 @@ Recap: name the threats to internal, construct, external and statistical validit
 ## About this lesson
 <!-- bite: 5aa578ed-ca25-40dc-96e3-ad45506fbc38 -->
 
-**Level:** intermediate. Lesson 07 of the research subject, part A (doing the research). Part 2 of 2 on methodology and experiment design. It covers the four kinds of validity and threats to validity, fixing rules before looking, how much data is enough, reproducibility, notes for other fields, the daily procedure, and a three-day pilot. It moves the running study forward to a written method a stranger could follow, a finished pilot, and the start of four weeks of data collection.
+**Level:** intermediate. Part of the research subject, part A (doing the research). Part 2 of 2 on methodology and experiment design. It covers the four kinds of validity and threats to validity, fixing rules before looking, how much data is enough, reproducibility, notes for other fields, the daily procedure, and a three-day pilot. It moves the running study forward to a written method a stranger could follow, a finished pilot, and the start of four weeks of data collection.
 
 **Source:** *The Craft of Research* (Booth, Colomb and Williams), Zobel's *Writing for Computer Science*, the validity framework of Shadish, Cook and Campbell, and standard forecast-verification practice (simple baselines such as persistence). Rewritten to the course standard, as a hands-on lesson, on 2026-11-26; the picture comes from `scripts/diagrams/research.py`, which asserts the example numbers.

@@ -68,7 +68,7 @@ Good data engineering is invisible: the numbers are just there, correct, every m
 ## 2. Where it's heading: AI runs on data
 <!-- bite: 31e00c91-7dee-49d3-abc1-c793457c6d5e -->
 
-**AI made this job bigger.** Every AI feature that answers from a company's own documents or records (lesson 09's **RAG**) needs clean, current, well-organised data behind it. A model fed old or messy data gives wrong answers confidently. So companies building AI need more data engineers, even while hiring fewer people for other roles.
+**AI made this job bigger.** Every AI feature that answers from a company's own documents or records ([[tech-careers/09-ai-engineer|lesson 09]]'s **RAG**) needs clean, current, well-organised data behind it. A model fed old or messy data gives wrong answers confidently. So companies building AI need more data engineers, even while hiring fewer people for other roles.
 
 The World Economic Forum's *Future of Jobs Report 2025* ranks **big data specialists**, the group data engineers belong to, as the **fastest-growing** job worldwide by percentage.
 
@@ -99,7 +99,7 @@ Learn them in the order the picture shows; the next part lists each one with its
 ## 4. How people get in
 <!-- bite: 7e002bcd-7a70-4a47-ae20-6ad70f3121b6 -->
 
-**Two common routes.** From **software engineering** (lesson 02): backend engineers who like data move across. Or from **data analysis** (lesson 06): analysts who get tired of waiting for clean data learn to build the pipelines themselves. Straight-in junior data engineer roles exist but are fewer.
+**Two common routes.** From **software engineering** ([[tech-careers/02-software-engineer|lesson 02]]): backend engineers who like data move across. Or from **data analysis** ([[tech-careers/06-data-scientist|lesson 06]]): analysts who get tired of waiting for clean data learn to build the pipelines themselves. Straight-in junior data engineer roles exist but are fewer.
 
 **The proof project:** one working pipeline, running on a schedule, that:
 
@@ -117,9 +117,9 @@ Interviews test SQL hard, then data modelling ("design the tables for a ride-hai
 ## 5. The Nigerian angle
 <!-- bite: 3236054b-0dd7-4789-bbe0-8ddb3119fddf -->
 
-**Local jobs**: banks, fintechs and telecoms have huge amounts of data and strict reporting to regulators, so they need pipelines that are correct and on time. Fintech especially (lesson 13) runs on reliable data about every payment.
+**Local jobs**: banks, fintechs and telecoms have huge amounts of data and strict reporting to regulators, so they need pipelines that are correct and on time. Fintech especially ([[tech-careers/13-fintech-engineer|lesson 13]]) runs on reliable data about every payment.
 
-**Remote jobs**: data engineering travels well remotely: the work is pipelines and code, not meetings in an office. The same signals apply as lesson 02: a portfolio, clear written English, working across time zones.
+**Remote jobs**: data engineering travels well remotely: the work is pipelines and code, not meetings in an office. The same signals apply as [[tech-careers/02-software-engineer|lesson 02]]: a portfolio, clear written English, working across time zones.
 
 We haven't found a reliable, recent source for Nigerian data engineering salaries, so this lesson doesn't quote one.
 
@@ -202,8 +202,8 @@ You can describe what a pipeline does and a data engineer's day, explain why AI 
 ## About this lesson
 <!-- bite: b3052644-6054-4ce8-a3ff-27fddd83f820 -->
 
-- **Level:** beginner. Lesson 07 of [[tech-careers/index|Tech Careers]].
-- **Sources:** World Economic Forum, [*Future of Jobs Report 2025*](https://www.weforum.org/stories/2025/01/future-of-jobs-report-2025-the-fastest-growing-and-declining-jobs/) (big data specialists the fastest-growing job by percentage). US Bureau of Labor Statistics, *Occupational Outlook Handbook*, 2025–35 edition (updated 30 November 2026): [Database Administrators and Architects](https://www.bls.gov/ooh/computer-and-information-technology/database-administrators.htm) (4%), plus the other figures in the shared chart (see lesson 06). Checked 2026-12-09.
+- **Level:** beginner. Part of [[tech-careers/index|Tech Careers]].
+- **Sources:** World Economic Forum, [*Future of Jobs Report 2025*](https://www.weforum.org/stories/2025/01/future-of-jobs-report-2025-the-fastest-growing-and-declining-jobs/) (big data specialists the fastest-growing job by percentage). US Bureau of Labor Statistics, *Occupational Outlook Handbook*, 2025–35 edition (updated 30 November 2026): [Database Administrators and Architects](https://www.bls.gov/ooh/computer-and-information-technology/database-administrators.htm) (4%), plus the other figures in the shared chart (see [[tech-careers/06-data-scientist|lesson 06]]). Checked 2026-12-09.
 - **Not checked:** Nigerian salary figures; none quoted. No report we found gives a growth figure for the title "data engineer" itself, so none is quoted.
 - **Pictures:** made by `scripts/diagrams/careers.py`; the normal day is an illustration, not survey data.
 - **Written:** 2026-12-09. Reported, not lived.

@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 A crate of oranges falls off a stall, hits the floor, bounces, tips over and stops against Ada's leg. You could write that by hand. Now do it for a hundred crates, all hitting each other. What does a physics engine do that makes it possible? Three well-known ones: **Rapier** (Rust, with a JavaScript version, used in the Three.js lessons), **Box2D** (2D) and **PhysX** (inside Unity and Unreal). Godot has its own engine and can also use Jolt.
 
-You give up some control: the engine decides exactly where things end up. That's why lesson 25 said to keep the player's movement out of it.
+You give up some control: the engine decides exactly where things end up. That's why [[game-development/25-game-physics|lesson 25]] said to keep the player's movement out of it.
 
 ## Think of it like this
 <!-- bite: e3dd2eea-e638-4aee-8ae3-6d5de466b743 -->
@@ -82,7 +82,7 @@ Ada needs to know what's under her feet. Fire a ray straight down, $(0, -1, 0)$,
 
 **Example 2.** She stands on a stall top at y = 1.5 and the ray starts at y = 2: hit after **0.5 m**.
 
-If the hit is within a few centimetres of her feet, she's grounded and may jump. Raycasts also answer "can the goat see Ada?" (fire from the goat to Ada; did it hit a stall first?) and "what did the bullet hit?" (lesson 25's tunnelling fix).
+If the hit is within a few centimetres of her feet, she's grounded and may jump. Raycasts also answer "can the goat see Ada?" (fire from the goat to Ada; did it hit a stall first?) and "what did the bullet hit?" ([[game-development/25-game-physics|lesson 25]]'s tunnelling fix).
 
 ## 4. Bounce: restitution
 <!-- bite: 57a51d3d-ca70-4d1a-a4c9-79505c163f4d -->
@@ -184,6 +184,6 @@ You can pick the body type for each object, explain broad phase, narrow phase an
 ## About this lesson
 <!-- bite: 584f4ae9-6e0c-4510-84d1-722c7412ea47 -->
 
-- **Level:** intermediate. Core lesson 26 of [[game-development/index|Game Development]]. Build one yourself in [[build-your-own-shit/12-your-own-physics-engine|Your Own Physics Engine]].
+- **Level:** intermediate. A core lesson of [[game-development/index|Game Development]]. Build one yourself in [[build-your-own-shit/12-your-own-physics-engine|Your Own Physics Engine]].
 - **Checked:** the pair counts, the raycast distances and the bounce heights are asserted by `scripts/diagrams/gamedev3d.py`.
 - **Written:** 2026-12-09, partly from the August 2026 note "Game Physics".

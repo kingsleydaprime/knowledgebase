@@ -11,7 +11,7 @@ id: 18329fc8-dfb3-451f-bbf8-0bc81b21fc06
 
 You should have read [[backend/frameworks/spring-boot/02-the-core-backend/015-do-you-need-an-orm|Do You Need an ORM?]], and have the finished project from [[backend/frameworks/spring-boot/02-the-core-backend/014-data-with-postgres-3|Data with PostgreSQL 3]], started at least once so that Flyway has made the tables.
 
-Start from lesson 014 again, on a new copy or branch. Nothing here needs the JPA lessons.
+Start from [[backend/frameworks/spring-boot/02-the-core-backend/014-data-with-postgres-3|lesson 014]] again, on a new copy or branch. Nothing here needs the JPA lessons.
 
 After this lesson you will be able to:
 
@@ -35,7 +35,7 @@ You still decide every query, as with JDBC. But `DISHES.PRICE_NIARA` doesn't exi
 ## Where we stopped
 <!-- bite: 5e23d7e7-34cb-41f5-86c8-60ee2a594cd0 -->
 
-At the end of lesson 014 the app ran on Spring JDBC under the `postgres` profile, with in-memory versions for when it's off. Here we add a third choice, `jooq`. The menu moves in this lesson, and orders stay on JDBC until 015d.
+At the end of [[backend/frameworks/spring-boot/02-the-core-backend/014-data-with-postgres-3|lesson 014]] the app ran on Spring JDBC under the `postgres` profile, with in-memory versions for when it's off. Here we add a third choice, `jooq`. The menu moves in this lesson, and orders stay on JDBC until 015d.
 
 ## Choosing jOOQ as the second pair, out loud
 <!-- bite: 6afcd99b-306d-41f1-9ca1-f9a7408418d8 -->
@@ -234,7 +234,7 @@ Put it next to `PgMenuRepository`. The shape is the same: a list of columns, a `
 
 1. **Names are checked.** `row.get(DISHES.PRICE_NAIRA)` gives an `Integer`, because the generated class says so. `rs.getInt("price_naira")` only trusted the text.
 2. **Values are still bound.** In `DISHES.ID.eq(dishId)`, jOOQ sends `dishId` separately from the SQL, so SQL injection has no way in.
-3. **The refusal has Spring's name.** jOOQ has its own exception, `org.jooq.exception.DataAccessException`. But inside a Spring Boot app, Boot turns database errors into Spring's exceptions first. So we catch `DataIntegrityViolationException`, as in lesson 013. We tried catching jOOQ's own exception, and deleting an ordered dish gave a 500 instead of a 409.
+3. **The refusal has Spring's name.** jOOQ has its own exception, `org.jooq.exception.DataAccessException`. But inside a Spring Boot app, Boot turns database errors into Spring's exceptions first. So we catch `DataIntegrityViolationException`, as in [[backend/frameworks/spring-boot/02-the-core-backend/013-data-with-postgres-2|lesson 013]]. We tried catching jOOQ's own exception, and deleting an ordered dish gave a 500 instead of a 409.
 
 ## Step 4: swap, then rename something on purpose
 <!-- bite: 4cf11ffd-4f43-4b62-a780-7e898e902bf0 -->
@@ -397,4 +397,4 @@ The menu runs on SQL that you wrote and the compiler checked. Next come orders: 
 <!-- bite: 6f23310b-9134-475a-a446-3882fa13a930 -->
 
 - **Run:** 2026-12-24, on Spring Boot 4.2.1 (jOOQ 3.21.10), Java 21.0.13 and PostgreSQL 18.6. The generator, every menu route under the `jooq` profile, the rename in Step 4 and the empty database in pitfall 2 were all run. Two things were broken on purpose and the checks noticed: catching jOOQ's own exception, and a migration that no longer matches the saved classes.
-- **Level:** Intermediate, optional. Part 1 of 2 on jOOQ, in [[backend/frameworks/spring-boot/index|Spring Boot]]. It branches off lesson 014.
+- **Level:** Intermediate, optional. Part 1 of 2 on jOOQ, in [[backend/frameworks/spring-boot/index|Spring Boot]]. It branches off [[backend/frameworks/spring-boot/02-the-core-backend/014-data-with-postgres-3|lesson 014]].

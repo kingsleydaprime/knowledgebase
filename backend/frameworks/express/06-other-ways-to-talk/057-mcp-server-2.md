@@ -367,4 +367,4 @@ But Bayo doesn't just want to *read*. He wants "order me two plates of jollof". 
 ## About this lesson
 <!-- bite: 5c040b8a-56a4-4b8f-a9a3-8cda82746eb7 -->
 
-**Level:** Advanced. Lesson 57, part 2 of 2 on MCP, in [[backend/frameworks/express/index|Express]]. Covers resources and prompts, a stateless Streamable HTTP endpoint in Express with its own rate limit, trying it with curl, the MCP Inspector and a real assistant, and in-memory client tests. Split from the single "Building an MCP Server" lesson on 2026-12-09.
+**Level:** Advanced. Part 2 of 2 on MCP, in [[backend/frameworks/express/index|Express]]. Covers resources and prompts, a stateless Streamable HTTP endpoint in Express with its own rate limit, trying it with curl, the MCP Inspector and a real assistant, and in-memory client tests. Split from the single "Building an MCP Server" lesson on 2026-12-09.

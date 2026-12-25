@@ -33,7 +33,7 @@ Think of players in a party game who earn powers by holding up the right card. S
 ## Where we stopped
 <!-- bite: c31e2f97-6161-4313-9807-6ee2ad5ec03f -->
 
-`python-course/` holds lessons 01–04: environment, data-model experiments, the collections lab, and `scope_lab.py` functions. The functions are good tools but nothing yet holds state with behaviour attached. This lesson adds `account.py` experiments: an account with a shared rate, a money type built from protocols, a validated circle, and a dataclass point.
+`python-course/` holds [[languages/06-python/01-installing-and-setting-up-python|lesson 01]]–[[languages/06-python/04-functions-and-scope|lesson 04]]: environment, data-model experiments, the collections lab, and `scope_lab.py` functions. The functions are good tools but nothing yet holds state with behaviour attached. This lesson adds `account.py` experiments: an account with a shared rate, a money type built from protocols, a validated circle, and a dataclass point.
 
 ## Terms used in this lesson
 <!-- bite: 4c2c5861-c3e6-43e1-9137-988d6536bb94 -->
@@ -312,7 +312,7 @@ print("fixed in __init__:", fixed_second.items)
 ## Worked example 1: Account shared state: the trace
 <!-- bite: 99287474-4a87-442d-b186-1821a15d86a2 -->
 
-Trace it: `from_dict` builds through `cls`, so the balance starts at $100$; `deposit` moves only Ada's instance balance to $150$, while `interest_rate` is read off the class, shared. The trap basket prints `["rice"]` on the *second*, untouched basket — the list lives on the class. The fixed basket prints `[]`: mutable state in `__init__` belongs to each instance, exactly like lesson 02's default-argument fix wearing its other hat.
+Trace it: `from_dict` builds through `cls`, so the balance starts at $100$; `deposit` moves only Ada's instance balance to $150$, while `interest_rate` is read off the class, shared. The trap basket prints `["rice"]` on the *second*, untouched basket — the list lives on the class. The fixed basket prints `[]`: mutable state in `__init__` belongs to each instance, exactly like [[languages/06-python/02-the-data-model|lesson 02]]'s default-argument fix wearing its other hat.
 
 ## Worked example 2: Money, the protocols in one class
 <!-- bite: d85776b3-3892-43e2-a639-71e4187434d2 -->
@@ -486,7 +486,7 @@ The computed order, with Washer's `super()` landing on Dryer — the shared pare
 2. **`@classmethod` / `@staticmethod`**: `cls(data...)` builds through the class (alternative constructors); a staticmethod is a namespaced function taking neither `self` nor `cls`.
 3. **The dunder protocols**: `__repr__` for developers, `__str__` for users, `__eq__` with its obligatory `__hash__`, `__lt__` for sorting, `__add__` returning a new object.
 4. **`@property` with a setter**: Plain attribute syntax outside, validation inside — call sites never learn the difference.
-5. **`field(default_factory=list)`**: Per-instance mutable defaults for dataclasses, the machinery-enforced version of lesson 02's fix.
+5. **`field(default_factory=list)`**: Per-instance mutable defaults for dataclasses, the machinery-enforced version of [[languages/06-python/02-the-data-model|lesson 02]]'s fix.
 6. **`__mro__` and cooperative `super()`**: The lookup order Python computed, and the chain that walks it — each class calls the next, whoever the next is.
 
 ## Common pitfalls and traps

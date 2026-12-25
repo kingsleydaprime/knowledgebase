@@ -56,7 +56,7 @@ Where the picture stops working: a menu changes a few times a year. A product's 
 
 1. **9:00, stand-up** with the team.
 2. **9:30, talk to customers**: where does the AI assistant let them down?
-3. **11:00, read the evals** (lesson 09): the new version gets 4% of loan questions wrong. Acceptable?
+3. **11:00, read the evals** ([[tech-careers/09-ai-engineer|lesson 09]]): the new version gets 4% of loan questions wrong. Acceptable?
 4. **13:00, decide what to cut**: three features, time for one. Which one matters most to users and the business?
 5. **14:30, write the plan**: what it must do, how we'll measure it, what it must never do.
 
@@ -81,7 +81,7 @@ What we can say:
 
 AI tools can now write requirements, summarise customer interviews and draft roadmaps. What they can't do is **own the decision**: take responsibility for what gets built, balance what users want against what the business needs and what the team can do, and persuade people to follow.
 
-That's lesson 01's point: people who decide what to build, and check what the tools produce, are worth more than ever. A PM who uses AI to do the drafting faster, and spends the time saved on judgement and talking to users, gets stronger.
+That's [[tech-careers/01-how-to-choose-a-tech-career|lesson 01]]'s point: people who decide what to build, and check what the tools produce, are worth more than ever. A PM who uses AI to do the drafting faster, and spends the time saved on judgement and talking to users, gets stronger.
 
 ## 3. What you need to know
 <!-- bite: db3b2698-792c-4a6b-8fad-9a5aedaeda81 -->
@@ -105,8 +105,8 @@ Learn them in the order the picture shows; the next part lists each one with its
 
 **Almost nobody starts as a PM.** People usually move in from:
 
-1. **Software engineering** (lesson 02), especially engineers who enjoyed talking to users. For AI PM roles, an engineering background is a big advantage.
-2. **Data analysis or data science** (lesson 06), who already think in metrics.
+1. **Software engineering** ([[tech-careers/02-software-engineer|lesson 02]]), especially engineers who enjoyed talking to users. For AI PM roles, an engineering background is a big advantage.
+2. **Data analysis or data science** ([[tech-careers/06-data-scientist|lesson 06]]), who already think in metrics.
 3. **Design, customer support, or business roles**, adding technical knowledge.
 4. **Associate PM programmes** at bigger companies, which hire a few graduates each year.
 
@@ -212,7 +212,7 @@ You can describe an AI product manager's work and day, explain why the mix of sk
 ## About this lesson
 <!-- bite: 9a423532-1eca-4d22-8ab4-e81219fce737 -->
 
-- **Level:** beginner. Lesson 15 of [[tech-careers/index|Tech Careers]].
+- **Level:** beginner. Part of [[tech-careers/index|Tech Careers]].
 - **Sources:** none with a growth figure for this job. We looked for a checkable count of AI product manager adverts and found only figures from single job sites, secondhand summaries or other countries' platforms, so none are quoted.
 - **Not checked:** predictions that the job will grow many times over (a prediction, not data). Nigerian salary figures; none quoted.
 - **Pictures:** made by `scripts/diagrams/careers.py`; the normal day is an illustration, not survey data.

@@ -9,7 +9,7 @@ id: a24d1f2c-d859-4508-bd67-00ce81e340c5
 ## Before you start
 <!-- bite: 3105e2e7-f5cc-4de0-8475-a4a6ed7e581f -->
 
-You need lesson 16 done: the four growth rows predicted before running and matching, counters returning to zero. You should be able to state the collision definition and the doubling rule without looking. This is the last capstone lesson: report, driver, tests, both build files, and the benchmark all land here, and the extraction check at the end re-runs everything from these printed texts.
+You need [[languages/04-c/16-capstone-2-the-hash-table|lesson 16]] done: the four growth rows predicted before running and matching, counters returning to zero. You should be able to state the collision definition and the doubling rule without looking. This is the last capstone lesson: report, driver, tests, both build files, and the benchmark all land here, and the extraction check at the end re-runs everything from these printed texts.
 
 After this lesson you will be able to:
 
@@ -80,7 +80,7 @@ int report_write(const AggTable *t, const char *dest_path);
 ## The report: code
 <!-- bite: face60d7-b48b-4b66-9108-6d561588e07a -->
 
-Save as `logwatch-c/src/report.c`. Note the order of the checks on the way out: every `fprintf` is tested, `fflush` before `fclose`, and both closes are distinguished — a close can be where a buffered write error finally surfaces. The comparator is lesson 10's `strcmp` shape, and the row array comes from `agg_collect`'s copy-out views, sorted here because bucket order was never promised:
+Save as `logwatch-c/src/report.c`. Note the order of the checks on the way out: every `fprintf` is tested, `fflush` before `fclose`, and both closes are distinguished — a close can be where a buffered write error finally surfaces. The comparator is [[languages/04-c/10-the-standard-library|lesson 10]]'s `strcmp` shape, and the row array comes from `agg_collect`'s copy-out views, sorted here because bucket order was never promised:
 
 ```c
 #include "logwatch/report.h"
@@ -324,7 +324,7 @@ unique_paths=3 total_hits=6 total_bytes=2070 total_errors=2
 ## Worked example: checking the prediction
 <!-- bite: f24bc1de-a994-4d67-93fe-5e2c094b7c04 -->
 
-Check the prediction from lesson 15 against it, one total at a time: $7$ counted lines is $8$ physical lines minus the blank one; $1$ malformed is the `bad line here` in the first stub; $6$ good lines aggregate to $6$ hits. Bytes: /menu $1234 + 0 + 100 = 1334$; /orders $640 + 0$ (the `-` form) $= 640$; /specials $96$; grand total $1334 + 640 + 96 = 2070$. Errors: the $500$ on /menu and the $404$ on /orders, $2$ in all. The temp file is gone (`ls report.txt.tmp` finds nothing) because the rename consumed it.
+Check the prediction from [[languages/04-c/15-capstone-1-the-logwatch-c-pipeline|lesson 15]] against it, one total at a time: $7$ counted lines is $8$ physical lines minus the blank one; $1$ malformed is the `bad line here` in the first stub; $6$ good lines aggregate to $6$ hits. Bytes: /menu $1234 + 0 + 100 = 1334$; /orders $640 + 0$ (the `-` form) $= 640$; /specials $96$; grand total $1334 + 640 + 96 = 2070$. Errors: the $500$ on /menu and the $404$ on /orders, $2$ in all. The temp file is gone (`ls report.txt.tmp` finds nothing) because the rename consumed it.
 
 The failure contracts, run for real: no arguments prints the usage line to `stderr` and exits $2$; a missing stub file prints `cannot open`, exits $1$, and the previous `report.txt` still holds the good report above — the atomic write was never reached, so nothing was torn.
 
@@ -499,7 +499,7 @@ ok
 exit:0
 ```
 
-Seven test functions, every assert group passing, every group ending with the counters at zero. Two honesty notes ride along: the asserts exist only because this build does not define `NDEBUG` — lesson 14's trap, deliberately not sprung here — and the leak evidence is the counters, because sanitizer builds fail to link on this machine and Valgrind is absent, exactly as in lesson 08.
+Seven test functions, every assert group passing, every group ending with the counters at zero. Two honesty notes ride along: the asserts exist only because this build does not define `NDEBUG` — [[languages/04-c/14-debugging-and-tooling|lesson 14]]'s trap, deliberately not sprung here — and the leak evidence is the counters, because sanitizer builds fail to link on this machine and Valgrind is absent, exactly as in [[languages/04-c/08-memory-management|lesson 08]].
 
 **Done when** the programme prints `ok` and exits $0$ with no leftover `test_report_*.txt` files in the folder.
 
@@ -696,7 +696,7 @@ exit:0
 ## Worked example: reading the bench claim exactly as far as it goes
 <!-- bite: 0ebce35e-468d-4882-9520-aab57139e09a -->
 
-Read the claim exactly as far as it goes. On this workload — $300000$ records, $1024$ keys, this machine, wall-clock, best of three rounds — the hash aggregate's best round ($0.0099$ s) is below the list scan's ($0.5873$ s). That is the whole claim; no ratio is quoted, because a ratio would invite reading it as a property of hash tables in general. The collision count differs from lesson 16's $338$ for the same $1024$ keys because insertion order differs: the bench inserts keys in first-appearance order of a randomised stream, the stats programme in sequential order — same final $2048$ buckets, different arrivals, different busy buckets.
+Read the claim exactly as far as it goes. On this workload — $300000$ records, $1024$ keys, this machine, wall-clock, best of three rounds — the hash aggregate's best round ($0.0099$ s) is below the list scan's ($0.5873$ s). That is the whole claim; no ratio is quoted, because a ratio would invite reading it as a property of hash tables in general. The collision count differs from [[languages/04-c/16-capstone-2-the-hash-table|lesson 16]]'s $338$ for the same $1024$ keys because insertion order differs: the bench inserts keys in first-appearance order of a randomised stream, the stats programme in sequential order — same final $2048$ buckets, different arrivals, different busy buckets.
 
 **Done when** your run prints the same shape (round times will differ; the inequality and the workload line are the claim) and you can state the claim back with `300000 records, 1024 keys, best of 3 rounds` attached.
 
@@ -710,7 +710,7 @@ The six round times and the workload they belong to, as recorded above:
 ## The Makefile
 <!-- bite: 02bd4105-75a5-4156-9a9b-264e04fd336c -->
 
-Save as `logwatch-c/Makefile`. Lesson 13's shape, adapted honestly: the library sources are listed explicitly because `src/` now also holds `main.c` and `bench.c`, which must not be swept into the library wildcard. The pattern rule, `-MMD -MP` dependency files, order-only build folder and phony targets are lesson 13's, unchanged; `bench` joins `test` as a phony convenience target. Every recipe line begins with a real tab character:
+Save as `logwatch-c/Makefile`. [[languages/04-c/13-build-systems|Lesson 13]]'s shape, adapted honestly: the library sources are listed explicitly because `src/` now also holds `main.c` and `bench.c`, which must not be swept into the library wildcard. The pattern rule, `-MMD -MP` dependency files, order-only build folder and phony targets are [[languages/04-c/13-build-systems|lesson 13]]'s, unchanged; `bench` joins `test` as a phony convenience target. Every recipe line begins with a real tab character:
 
 ```make
 CC      := gcc
@@ -765,7 +765,7 @@ clean:
 ## The CMake description
 <!-- bite: a8932393-5750-4149-8636-bc02de03a701 -->
 
-Save as `logwatch-c/CMakeLists.txt` — lesson 13's target shape with the same four library sources, two extra executables, and extensions off so the compile line reads `-std=c17`:
+Save as `logwatch-c/CMakeLists.txt` — [[languages/04-c/13-build-systems|lesson 13]]'s target shape with the same four library sources, two extra executables, and extensions off so the compile line reads `-std=c17`:
 
 ```cmake
 cmake_minimum_required(VERSION 3.16)
@@ -834,14 +834,14 @@ logwatch-c: 7 lines, 1 malformed, 3 unique paths        (stderr)
 MATCHES
 ```
 
-The two builds' programmes produce byte-identical reports (`diff` printed nothing) — the build descriptions disagree about everything except the sources, which is the point of describing the build twice. `build-cmake/compile_commands.json` carries `-std=c17` on its compile lines, extensions off, as lesson 13 required.
+The two builds' programmes produce byte-identical reports (`diff` printed nothing) — the build descriptions disagree about everything except the sources, which is the point of describing the build twice. `build-cmake/compile_commands.json` carries `-std=c17` on its compile lines, extensions off, as [[languages/04-c/13-build-systems|lesson 13]] required.
 
 **Done when** `make test` prints `ok`, `ctest` passes $1$ of $1$, both `logwatch-c` binaries produce the six-line report, and `./build/bench` repeats the inequality on the stated workload.
 
 ## Step 1: assemble and predict the totals
 <!-- bite: 0bc6e3c2-2409-4008-8dbe-555b7fceae62 -->
 
-Save `report.h`, `report.c` and `main.c`, compile by hand, and write the expected summary line and report totals (from your lesson 15 predictions) before running.
+Save `report.h`, `report.c` and `main.c`, compile by hand, and write the expected summary line and report totals (from your [[languages/04-c/15-capstone-1-the-logwatch-c-pipeline|lesson 15]] predictions) before running.
 
 **Done when** the run matches the worked example line for line, the missing-file run exits $1$ with the old report intact, and no `.tmp` file remains.
 
@@ -867,7 +867,7 @@ Save the test programme and both build files. Run `make clean && make -j4 && mak
 1. **Writing the destination directly.** `fopen(dest, "w")` truncates before the first byte lands; a crash after open destroys the previous good report. Temp-then-rename is the whole shape.
 2. **Temp file in another folder.** Rename across filesystems is copy-then-delete, not one step. The `.tmp` suffix on the destination path keeps it beside the report by construction.
 3. **Fixed temp names under concurrency.** Two writers, one `report.txt.tmp`, one torn sheet. The header names this limit and the deferred pthreads gap owns the fix; pretending otherwise is the bug.
-4. **Shipping asserts as the test suite's teeth under `-DNDEBUG`.** The test programme's asserts vanish under that flag (lesson 14). Neither build file defines it; if a future build does, the tests must be re-expressed as explicit checks.
+4. **Shipping asserts as the test suite's teeth under `-DNDEBUG`.** The test programme's asserts vanish under that flag ([[languages/04-c/14-debugging-and-tooling|lesson 14]]). Neither build file defines it; if a future build does, the tests must be re-expressed as explicit checks.
 5. **Quoting a benchmark without its workload.** "Hash is $59\times$ faster" detached from records, keys, machine and rounds becomes folklore. The claim that survives is the inequality with everything attached.
 
 ## Check your understanding
@@ -924,7 +924,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The second. `NDEBUG` erases `assert` entirely (lesson 14), so a green run would prove only that the programme started. Neither capstone build file defines it.
+   The second. `NDEBUG` erases `assert` entirely ([[languages/04-c/14-debugging-and-tooling|lesson 14]]), so a green run would prove only that the programme started. Neither capstone build file defines it.
 
    </details>
 
@@ -1053,6 +1053,6 @@ The capstone is complete: `logwatch-c` parses, aggregates, reports atomically, t
 ## About this lesson
 <!-- bite: 7b479f91-0b6c-4003-a7fe-20f45127f0e0 -->
 
-- **Run-verified:** the complete capstone was built for real in scratch before writing (gcc 16.2.1, `-std=c17 -Wall -Wextra -Wpedantic`): Make clean build (five library/driver objects plus link), `make test` printing `ok` from the seven assert groups, `make bench` inequality on the stated workload, CMake out-of-source build with `ctest` passing $1$ of $1$, both binaries producing byte-identical reports under `diff`, usage exit $2$, missing-stub exit $1$ with the prior report intact, and no `.tmp` left after success. Bench rounds quoted are the recorded best-of-three wall-clock run over $300000$ records and $1024$ keys (hash best $0.0099$ s, list best $0.5873$ s; collisions $313$ in randomised insertion order against $338$ sequential in lesson 16).
-- **Extraction verdict:** all fifteen `Save as` programmes and build files were extracted back out of the lesson 15–17 texts into a clean scratch folder and compared with the scratch build above: **byte-identical, file for file** (four headers, seven sources in `src/` counting `bench.c`, the test programme, `Makefile`, `CMakeLists.txt`, and the two scratch checks). The extracted tree was then rebuilt from the texts alone: the lesson 15 stub-generation commands reproduced both stub files ($4$ and $4$ lines), `parse_check` and `stats_check` printed the recorded rows, Make built and tested `ok`, CMake built with `ctest` passing $1$ of $1$, both extracted binaries produced a `report.txt` byte-identical to the scratch build's, and the extracted bench rerun held the inequality on the same workload (hash best $0.0085$ s, list best $0.5951$ s, collisions $313$ — round times differ run to run, the claim does not). Nothing in lessons 15–17 needed correction after extraction.
+- **Run-verified:** the complete capstone was built for real in scratch before writing (gcc 16.2.1, `-std=c17 -Wall -Wextra -Wpedantic`): Make clean build (five library/driver objects plus link), `make test` printing `ok` from the seven assert groups, `make bench` inequality on the stated workload, CMake out-of-source build with `ctest` passing $1$ of $1$, both binaries producing byte-identical reports under `diff`, usage exit $2$, missing-stub exit $1$ with the prior report intact, and no `.tmp` left after success. Bench rounds quoted are the recorded best-of-three wall-clock run over $300000$ records and $1024$ keys (hash best $0.0099$ s, list best $0.5873$ s; collisions $313$ in randomised insertion order against $338$ sequential in [[languages/04-c/16-capstone-2-the-hash-table|lesson 16]]).
+- **Extraction verdict:** all fifteen `Save as` programmes and build files were extracted back out of the [[languages/04-c/15-capstone-1-the-logwatch-c-pipeline|lesson 15]]–[[languages/04-c/17-capstone-3-the-report-tests-and-benchmark|lesson 17]] texts into a clean scratch folder and compared with the scratch build above: **byte-identical, file for file** (four headers, seven sources in `src/` counting `bench.c`, the test programme, `Makefile`, `CMakeLists.txt`, and the two scratch checks). The extracted tree was then rebuilt from the texts alone: the [[languages/04-c/15-capstone-1-the-logwatch-c-pipeline|lesson 15]] stub-generation commands reproduced both stub files ($4$ and $4$ lines), `parse_check` and `stats_check` printed the recorded rows, Make built and tested `ok`, CMake built with `ctest` passing $1$ of $1$, both extracted binaries produced a `report.txt` byte-identical to the scratch build's, and the extracted bench rerun held the inequality on the same workload (hash best $0.0085$ s, list best $0.5951$ s, collisions $313$ — round times differ run to run, the claim does not). Nothing in [[languages/04-c/15-capstone-1-the-logwatch-c-pipeline|lesson 15]]–[[languages/04-c/17-capstone-3-the-report-tests-and-benchmark|lesson 17]] needed correction after extraction.
 - **Level:** Intermediate → Advanced (capstone part 3 of 3). **Covers:** independent assembly of the whole subject — parser, implemented hash table, atomic report, assert tests, dual build descriptions, one measured optimisation — with the subject's `[reference]` honesty and named gaps (pthreads/concurrency, signals, embedded C, C23) preserved verbatim in spirit: fetch is sequential stub files, concurrency is deferred, and no sanitizer or Valgrind output is quoted because neither runs on the recording machine (counting-harness evidence stands in their place).

@@ -34,7 +34,7 @@ Chess, route planning, puzzle solving, dependency resolution, regex matching, co
 ## 1. Why this exists: the collection that does not exist
 <!-- bite: b2d0113e-4153-4b36-9c68-d068f95e9c9f -->
 
-"Search" in lesson 01 meant: here is a sorted array, find 42. The array existed. You could print it.
+"Search" in [[dsa/03-algorithms/03-searching/01-linear-and-binary-search|lesson 01]] meant: here is a sorted array, find 42. The array existed. You could print it.
 
 Now: **find the shortest sequence of moves that sorts this sliding-tile puzzle.**
 

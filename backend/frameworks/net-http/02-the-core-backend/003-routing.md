@@ -592,4 +592,4 @@ But look at what's missing. Anyone can `DELETE /menu/1`, not just the kitchen. N
 <!-- bite: c93567ed-858f-4390-97c5-b368fafa41a4 -->
 
 - **Not run yet:** brought to the standard on 2026-12-11 (question line, pictures, quiz) without running the code again.
-- **Level:** Beginner. Lesson 03 of the [[backend/frameworks/net-http/index|net/http]] subject. Written for Go 1.24 or later; method and wildcard patterns need Go 1.22.
+- **Level:** Beginner. Part of the [[backend/frameworks/net-http/index|net/http]] subject. Written for Go 1.24 or later; method and wildcard patterns need Go 1.22.

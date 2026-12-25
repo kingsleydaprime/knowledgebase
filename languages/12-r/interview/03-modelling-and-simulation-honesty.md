@@ -46,7 +46,7 @@ A colleague increases a simulation to a million draws and says the result is now
 
 **Follow-up:** What extra thing would a second, different seed buy you?
 
-**Detail worth adding:** Evidence the settling is not one stream's accident. Lesson 05 contrasts seed $99$ opening at $0.4$ with lesson 04's seed-$9$ trace opening at $0$: only the settling is guaranteed, never the path.
+**Detail worth adding:** Evidence the settling is not one stream's accident. [[languages/12-r/05-probability-ideas-in-r|Lesson 05]] contrasts seed $99$ opening at $0.4$ with [[languages/12-r/04-sampling-from-distributions|lesson 04]]'s seed-$9$ trace opening at $0$: only the settling is guaranteed, never the path.
 
 **Revise:** [[languages/12-r/05-probability-ideas-in-r|05 — Probability Ideas in R]].
 
@@ -55,7 +55,7 @@ A colleague increases a simulation to a million draws and says the result is now
 ### When simulation misleads
 <!-- q: interview id="4af6b186" level="intermediate" hot="1" -->
 
-Name three shapes from lessons 05 and 06 where a simulation or a fit, read carelessly, misleads.
+Name three shapes from [[languages/12-r/05-probability-ideas-in-r|lesson 05]] and [[languages/12-r/06-modelling-real-data|lesson 06]] where a simulation or a fit, read carelessly, misleads.
 
 <details><summary>Strong answer</summary>
 
@@ -63,12 +63,12 @@ Name three shapes from lessons 05 and 06 where a simulation or a fit, read carel
 
 - Short runs shout: at $n = 10$ the lesson-03 proportion was $0.4$ against a true $0.3$, so checkpoint size belongs in every claim.
 - Dependent draws break the settle-down: cloned repeats, or averaging a rigged repeating pattern, wander forever instead of settling to the fair value.
-- A high explained share can hide a wrong shape: lesson 06 warns that a curved truth can sit behind a high $R^2$ with residuals running in signed blocks.
+- A high explained share can hide a wrong shape: [[languages/12-r/06-modelling-real-data|lesson 06]] warns that a curved truth can sit behind a high $R^2$ with residuals running in signed blocks.
 - Each trap is visible in the lessons' own numbers, which is why residuals and checkpoint tables get read, not just headline values.
 
 **Follow-up:** Which single habit catches the most of these?
 
-**Detail worth adding:** Interrogate the leftovers and the run length before believing the headline — residuals for a fit, checkpoint size for a simulation. That scepticism-both-ways habit is the thread from lesson 05 into lesson 06.
+**Detail worth adding:** Interrogate the leftovers and the run length before believing the headline — residuals for a fit, checkpoint size for a simulation. That scepticism-both-ways habit is the thread from [[languages/12-r/05-probability-ideas-in-r|lesson 05]] into [[languages/12-r/06-modelling-real-data|lesson 06]].
 
 **Revise:** [[languages/12-r/06-modelling-real-data|06 — Modelling Real Data]].
 
@@ -114,7 +114,7 @@ For that same data, $x = 1, 2, 3, 4, 5$ and $y = 5, 5, 6, 11, 11$ with fitted li
 
 **Follow-up:** Why read the residuals at all if $R^2$ already says $83\%$?
 
-**Detail worth adding:** Because the headline hides pattern. Long same-sign runs mean the straight shape missed something systematic; lesson 06's stems picture is that check, and a curved truth can hide behind a high $R^2$.
+**Detail worth adding:** Because the headline hides pattern. Long same-sign runs mean the straight shape missed something systematic; [[languages/12-r/06-modelling-real-data|lesson 06]]'s stems picture is that check, and a curved truth can hide behind a high $R^2$.
 
 **Revise:** [[languages/12-r/06-modelling-real-data|06 — Modelling Real Data]].
 
@@ -142,7 +142,7 @@ summary(model)                     # fragment: should report the fit and its che
 
 **Follow-up:** What agreement do you demand from a real run, digits or neighbourhood?
 
-**Detail worth adding:** Neighbourhood to rounding. A machine's floating-point path need not match the last printed digit of an exact fraction; the minimised quantity and the coefficients to rounding are the pass mark lesson 06 sets.
+**Detail worth adding:** Neighbourhood to rounding. A machine's floating-point path need not match the last printed digit of an exact fraction; the minimised quantity and the coefficients to rounding are the pass mark [[languages/12-r/06-modelling-real-data|lesson 06]] sets.
 
 **Revise:** [[languages/12-r/06-modelling-real-data|06 — Modelling Real Data]].
 
@@ -162,7 +162,7 @@ For the line $\hat{y} = \frac{11}{5} + \frac{9}{5}x$ fitted on $x$ from $1$ to $
 - On real data nothing vouches that the straight shape extends to $7$; the line computes happily beyond its evidence.
 - Interpolation inside the observed range is the line's home ground, and the flag is part of the answer, not a footnote.
 
-**Follow-up:** Lesson 06's week-$10$ prediction was $\frac{1481}{42}$. Same status?
+**Follow-up:** [[languages/12-r/06-modelling-real-data|Lesson 06]]'s week-$10$ prediction was $\frac{1481}{42}$. Same status?
 
 **Detail worth adding:** The comparison is direct: weeks $9$ and $10$ had no data either, so $35.262$ by the formula was arithmetic, not evidence — the fitted-value flag travels with every out-of-range prediction.
 
@@ -201,7 +201,7 @@ Why fit generated teaching data with a stated rule before touching real measurem
 
 **Strong answer covers:**
 
-- The generating rule is an answer key: lesson 06's data came from $y = 5 + 3x + \text{noise}$, so a fit landing near slope $3$ and intercept $5$ has behaved.
+- The generating rule is an answer key: [[languages/12-r/06-modelling-real-data|lesson 06]]'s data came from $y = 5 + 3x + \text{noise}$, so a fit landing near slope $3$ and intercept $5$ has behaved.
 - A mismatch against known truth exposes a bug or a misunderstanding while the truth is still known.
 - On real measurements the identical frame, sums and residual checks run, but with no truth to compare against.
 - The residual pattern is then the only check available, which is why the habit is learned where checking is possible.
@@ -228,7 +228,7 @@ Read the line $\hat{y} = \frac{11}{5} + \frac{9}{5}x$ as a sentence, and name th
 - The caution: $x = 0$ was never observed here, since data ran $1$ to $5$, so the intercept is the line's crossing, borrowed meaning.
 - When $0$ is a meaningless predictor value, the intercept sentence is meaningless with it, however exact the fraction.
 
-**Follow-up:** Lesson 06's intercept was $\frac{67}{14}$ for weeks $1$ to $8$. Same caution?
+**Follow-up:** [[languages/12-r/06-modelling-real-data|Lesson 06]]'s intercept was $\frac{67}{14}$ for weeks $1$ to $8$. Same caution?
 
 **Detail worth adding:** Same. Week $0$ never happened there either. The intercept is reported because the formula needs it; believing it as a measurement needs $x = 0$ to be a real, observed case.
 

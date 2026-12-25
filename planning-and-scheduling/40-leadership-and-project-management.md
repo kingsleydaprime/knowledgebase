@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 The plan says dig holes from day 0. The crew arrives Monday morning. What does the project manager do *as a leader* between the plan and the digging?
 
-Everything up to lesson 39 treated the project manager as a calculator: networks, passes, costs, baselines. But none of those dig a hole. Somebody must get people — who may not even work for the same organisation — to start, persist through rain and disputes, and care about the finish. That somebody is the project manager acting as a leader: setting direction, motivating the team, communicating honestly, making decisions under uncertainty, and representing the project to everyone it affects.
+Everything up to [[planning-and-scheduling/39-earned-value|lesson 39]] treated the project manager as a calculator: networks, passes, costs, baselines. But none of those dig a hole. Somebody must get people — who may not even work for the same organisation — to start, persist through rain and disputes, and care about the finish. That somebody is the project manager acting as a leader: setting direction, motivating the team, communicating honestly, making decisions under uncertainty, and representing the project to everyone it affects.
 
 Leadership here is not a title or a personality. It is observable work, and this lesson traces four moves of it on the fence crew: **direct** when the next step must be unmistakable, **coach** when skill is the bottleneck, **influence** when you hold no authority over the people you need, and **decide** when the plan runs into uncertainty.
 
@@ -80,7 +80,7 @@ One manager, four moves. The traced examples below put each move on the fence cr
 ## Worked example 1: directing the first morning
 <!-- bite: c4087f95-dcef-48aa-813f-500e2e95109b -->
 
-**The situation.** Day $0$, $7$ a.m. Three diggers arrive for A (Dig holes, $3$ days). Two have never worked this site. The plan (lesson 14) says only "A, days $0$–$3$".
+**The situation.** Day $0$, $7$ a.m. Three diggers arrive for A (Dig holes, $3$ days). Two have never worked this site. The plan ([[planning-and-scheduling/14-critical-path-method-1|lesson 14]]) says only "A, days $0$–$3$".
 
 **Want:** the directing move $=$ ?
 
@@ -102,11 +102,11 @@ Coaching differs from directing in its target: directing clarifies the *next ste
 ## Worked example 3: influencing people you cannot order
 <!-- bite: 4a8d1d64-ae20-4235-ac50-ddbcfb6f6d02 -->
 
-**The situation.** Two outsiders hold the fence's fate. The estate association has a rule capping fence height, and the owner — who is not your employee either — asks mid-build for a second gate, which under the triple constraint (lesson 03) will move time or cost.
+**The situation.** Two outsiders hold the fence's fate. The estate association has a rule capping fence height, and the owner — who is not your employee either — asks mid-build for a second gate, which under the triple constraint ([[planning-and-scheduling/03-the-triple-constraint|lesson 03]]) will move time or cost.
 
 **Want:** the influence move, twice $=$ ?
 
-With the association, the leader cannot instruct; she brings the planned height drawing, asks what concern sits behind the rule (privacy? light?), and offers the compliant height that still secures the compound — reasons about *their* concern, not her deadline. With the owner, she does not say yes or no: she prices the second gate honestly (lesson 24's costing habit) — same date for more money with extra hands, or same money finishing later — and lets the owner choose with the trade-off visible.
+With the association, the leader cannot instruct; she brings the planned height drawing, asks what concern sits behind the rule (privacy? light?), and offers the compliant height that still secures the compound — reasons about *their* concern, not her deadline. With the owner, she does not say yes or no: she prices the second gate honestly ([[planning-and-scheduling/24-crashing-1|lesson 24]]'s costing habit) — same date for more money with extra hands, or same money finishing later — and lets the owner choose with the trade-off visible.
 
 Neither conversation used authority, because none existed. Both moved the project anyway, which is the definition of influence doing leadership's work.
 
@@ -117,7 +117,7 @@ Neither conversation used authority, because none existed. Both moved the projec
 
 **Want:** the deciding move $=$ ?
 
-The leader decides with the crew present, out loud: dig the remaining holes tomorrow morning, stack spoil covered, and set a midday check — if the rain lands early, stop, cover, and re-inspect edges before resuming; the one-day float C and E hold (lesson 15) absorbs a morning lost, but a collapsed trench absorbs nothing. The decision, its reason and its trigger are said before the rain tests them, so nobody improvises at midday.
+The leader decides with the crew present, out loud: dig the remaining holes tomorrow morning, stack spoil covered, and set a midday check — if the rain lands early, stop, cover, and re-inspect edges before resuming; the one-day float C and E hold ([[planning-and-scheduling/15-critical-path-method-2|lesson 15]]) absorbs a morning lost, but a collapsed trench absorbs nothing. The decision, its reason and its trigger are said before the rain tests them, so nobody improvises at midday.
 
 Deciding under uncertainty is not predicting the weather. It is choosing now, with the reasoning visible, so the team moves as one when the future arrives — whichever way it arrives.
 
@@ -129,13 +129,13 @@ Five skills carry the moves traced above: communication, interpersonal skill, le
 1. **Communication**: saying the next step, the decision, the reason and the trigger clearly enough that the crew can repeat the work back and act without the manager present, as in directing the first morning and deciding in the rain forecast above.
 2. **Interpersonal**: working with people's concerns and skill levels without blame, and without orders you do not hold, as in coaching the uneven painter and influencing the owner and the estate association above.
 3. **Leadership**: setting direction and choosing between directing, coaching, influencing and deciding as the situation demands, as traced in the four moves above.
-4. **Team building**: forming the crew into a team that can work as one. Lesson 41 takes up building that team.
+4. **Team building**: forming the crew into a team that can work as one. [[planning-and-scheduling/41-managing-project-teams|Lesson 41]] takes up building that team.
 5. **Problem solving**: when the plan meets an obstacle, naming the problem, putting the options and their trade-offs side by side, choosing, and stating the trigger that would change the course, as in pricing the second gate and deciding under the rain forecast above.
 
 ## Common pitfalls
 <!-- bite: c2907077-3540-46f7-8b44-2e50d61a227f -->
 
-1. **Leading only by plan.** A correct network with an unled crew finishes late; lessons 14–33 compute, this lesson's moves deliver.
+1. **Leading only by plan.** A correct network with an unled crew finishes late; [[planning-and-scheduling/14-critical-path-method-1|lesson 14]]–[[planning-and-scheduling/33-brooks-algorithm-2|lesson 33]] compute, this lesson's moves deliver.
 2. **Directing experts.** Detailed instructions to a crew on day $2$ of a $3$-day task reads as distrust and slows the work directing was meant to speed.
 3. **Blaming instead of coaching a skill gap.** Patchy paint from inexperience needs showing and pairing (worked example 2), not volume.
 4. **Ordering people you cannot order.** Suppliers, officials and owners respond to reasons and options (worked example 3); instructions to them spend credibility you may need later.
@@ -145,7 +145,7 @@ Five skills carry the moves traced above: communication, interpersonal skill, le
 ## Limits: leadership within a temporary organisation
 <!-- bite: 3cc7e49f-831f-402b-98a6-fb9d97e641f7 -->
 
-- **Authority is thin by design.** Project teams are temporary and often borrowed; lessons 41–42 take up building the team and partnering with outside organisations, where influence must substitute for command.
+- **Authority is thin by design.** Project teams are temporary and often borrowed; [[planning-and-scheduling/41-managing-project-teams|lesson 41]]–[[planning-and-scheduling/42-partnering|lesson 42]] take up building the team and partnering with outside organisations, where influence must substitute for command.
 - **Style fits the moment, not the personality.** Directing, coaching, influencing and deciding are chosen per situation and per person; a manager's favourite move is a limitation to manage, not a leadership identity.
 - **Leadership does not replace the plan.** Motivation cannot fix a missing predecessor link, and charisma does not add float. The moves above work because the schedule underneath them was sound.
 
@@ -239,6 +239,6 @@ You can tell directing, coaching, influencing and deciding apart, and match each
 
 **Level:** Intermediate. **Covers:** what a project manager does as a leader — directing, coaching, influencing without authority, and deciding under uncertainty — traced on the fence crew.
 
-**Where it sits:** lesson 40 of 41, in part 8 (other planning tools).
+**Where it sits:** in part 8 (other planning tools).
 
 **Source:** planned from the SSG 521 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide; the stub's brief was *what a project manager does as a leader*. Written 2026-12-13 from that brief as traced scenarios on the fence crew, with the four-moves picture drawn by `scripts/diagrams/planning_scheduling.py`.

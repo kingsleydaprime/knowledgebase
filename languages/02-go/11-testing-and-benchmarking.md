@@ -9,7 +9,7 @@ id: d127257c-40ec-4e69-ab86-467e4e0cd47f
 ## Before you start
 <!-- bite: f9d8a4f8-0283-4f88-8b12-bd436cf0ab2c -->
 
-You need the `menu/` program from [[languages/02-go/10-the-standard-library|10 — The Standard Library]]: `Find` and `statusFor` driving a dish handler answered as JSON, the discounted report under its context, and the generic helpers kept from lesson 09. You should be able to say what `errors.Is` answers for a wrapped sentinel, because half the assertions below are exactly that check, and what a handler does with a request and a recorder-shaped writer, because the handler test drives it without a socket. → [[languages/02-go/05-errors|Errors]] · [[languages/02-go/10-the-standard-library|The Standard Library]]
+You need the `menu/` program from [[languages/02-go/10-the-standard-library|10 — The Standard Library]]: `Find` and `statusFor` driving a dish handler answered as JSON, the discounted report under its context, and the generic helpers kept from [[languages/02-go/09-generics|lesson 09]]. You should be able to say what `errors.Is` answers for a wrapped sentinel, because half the assertions below are exactly that check, and what a handler does with a request and a recorder-shaped writer, because the handler test drives it without a socket. → [[languages/02-go/05-errors|Errors]] · [[languages/02-go/10-the-standard-library|The Standard Library]]
 
 After this lesson you will be able to:
 
@@ -33,7 +33,7 @@ Think of the taster at a soup kitchen who checks every pot before service — no
 ## Where we stopped
 <!-- bite: 33ad360f-920c-4d9b-b5a8-e60a6b37cdc6 -->
 
-`menu/main.go` holds the lesson 10 program: generics kept, the handler answering dish JSON through the recorder, and the report streamed. `menu-experiments/` holds the forty standalone programmes from lessons 02 to 10. This lesson makes one small change to the handler — it now takes a `DishLookup` interface instead of a concrete menu — and adds three test files inside `menu/`: table tests and fake-driven handler tests in `main_test.go`, allocation benchmarks in `bench_test.go`, and a round-trip fuzzer for the dish-line parser in `fuzz_test.go`.
+`menu/main.go` holds the [[languages/02-go/10-the-standard-library|lesson 10]] program: generics kept, the handler answering dish JSON through the recorder, and the report streamed. `menu-experiments/` holds the forty standalone programmes from [[languages/02-go/02-language-fundamentals|lesson 02]] to [[languages/02-go/10-the-standard-library|lesson 10]]. This lesson makes one small change to the handler — it now takes a `DishLookup` interface instead of a concrete menu — and adds three test files inside `menu/`: table tests and fake-driven handler tests in `main_test.go`, allocation benchmarks in `bench_test.go`, and a round-trip fuzzer for the dish-line parser in `fuzz_test.go`.
 
 ## Terms used in this lesson
 <!-- bite: a14554e8-a227-45b2-a06f-78ca843d01e9 -->

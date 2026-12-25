@@ -37,7 +37,7 @@ This subject's scratch runs used Python's standard-library `sqlite3` module, pre
 
 Think of the database as a notebook that lives inside the counter drawer of the shop you are already standing in, rather than in a separate building you must visit. The notebook is complete: it holds the menu, the orders, and the rules for writing in it. Opening the drawer is connecting; the notebook does not exist anywhere else.
 
-**Where the picture stops working.** A notebook is seen by whoever opens the drawer. A SQLite file can be opened by several programs at once, and SQLite coordinates them with file locks, which lesson 05 teaches. And a notebook on paper starts blank every morning; the in-memory database really is blank on every new connection, while the file notebook keeps yesterday's writing.
+**Where the picture stops working.** A notebook is seen by whoever opens the drawer. A SQLite file can be opened by several programs at once, and SQLite coordinates them with file locks, which [[databases/engines/sqlite/05-transactions-and-concurrency|lesson 05]] teaches. And a notebook on paper starts blank every morning; the in-memory database really is blank on every new connection, while the file notebook keeps yesterday's writing.
 
 ## 1. Why this lesson exists
 <!-- bite: 6d558b5a-dfda-43c4-b20a-22bbd0d0e190 -->
@@ -51,7 +51,7 @@ Every later lesson in this subject runs SQL against a real file. If the connecti
 2. **Embedded**: This describes a database engine that runs inside the application process instead of as a separate server. SQLite is embedded.
 3. **File database**: This is a database stored in one file on disk, named when the connection opens, for example `mama_put.db`. It persists across connections.
 4. **In-memory database**: This is a database kept only in RAM, opened with the special name `:memory:`. It is empty on every new connection and disappears when the last connection closes.
-5. **Pragma**: This is a SQLite setting or report read with `PRAGMA name`, such as `PRAGMA page_size`. Some pragmas are stored in the file, many are per-connection, and lesson 09 separates the two kinds.
+5. **Pragma**: This is a SQLite setting or report read with `PRAGMA name`, such as `PRAGMA page_size`. Some pragmas are stored in the file, many are per-connection, and [[databases/engines/sqlite/09-operating-it|lesson 09]] separates the two kinds.
 6. **Shell**: This is the separate `sqlite3` command-line program. Its dot-commands, such as `.tables`, are instructions to the shell itself, not SQL. It was absent on the author's machine, so this subject labels shell-only steps instead of pretending to run them.
 
 ## Step 1: there is nothing to start
@@ -91,10 +91,10 @@ On the author's scratch run the library answered version 3.51.2, the sum answere
 
 Four pragma answers recur all subject:
 
-- `PRAGMA journal_mode` answers `delete` on a fresh file (the rollback journal mode; lesson 06) and `memory` on an in-memory database;
+- `PRAGMA journal_mode` answers `delete` on a fresh file (the rollback journal mode; [[databases/engines/sqlite/06-how-it-stores-data|lesson 06]]) and `memory` on an in-memory database;
 - `PRAGMA page_size` answers 4096 on scratch: the bytes in one database page;
 - `PRAGMA encoding` answers `UTF-8`;
-- `PRAGMA foreign_keys` answers 0 on a fresh connection: foreign keys are off until you turn them on, lesson 02's favourite trap.
+- `PRAGMA foreign_keys` answers 0 on a fresh connection: foreign keys are off until you turn them on, [[databases/engines/sqlite/02-modelling-the-data|lesson 02]]'s favourite trap.
 
 In the shell, the everyday words are `.tables` (list tables), `.schema dishes` (show one table's declaration), `.mode column` and `.headers on` (prettier display), and `.quit`. All four are shell-only: this subject was checked without the shell, so where a lesson quotes a shell command it says so, and the equivalent Python is the `sqlite_schema` table plus ordinary row printing. Meta-commands in the shell, like pragmas here, are never SQL sent to the engine.
 
@@ -133,7 +133,7 @@ The sum line is $\mathbf{2}$ everywhere. The version line is $\mathbf{3.51.2}$ o
 ## Worked example 2 continued: three rows, two very different lifetimes
 <!-- bite: 234b76f8-1ce4-4917-a82e-62d1a5512907 -->
 
-**Put in the values:** in memory, the count inside the connection is $3$, and a brand-new `:memory:` connection answers `no such table: t`, because nothing was ever written to disk. In the file, closing and reopening still counts $\mathbf{3}$, and `PRAGMA page_count` reads $2$, so the file occupies $2 \times 4096 = \mathbf{8192}$ bytes, exactly its size on disk. The lesson's Mama Put databases are files from here on; `:memory:` appears only where a throwaway probe is the point, as in lesson 02's affinity table.
+**Put in the values:** in memory, the count inside the connection is $3$, and a brand-new `:memory:` connection answers `no such table: t`, because nothing was ever written to disk. In the file, closing and reopening still counts $\mathbf{3}$, and `PRAGMA page_count` reads $2$, so the file occupies $2 \times 4096 = \mathbf{8192}$ bytes, exactly its size on disk. The lesson's Mama Put databases are files from here on; `:memory:` appears only where a throwaway probe is the point, as in [[databases/engines/sqlite/02-modelling-the-data|lesson 02]]'s affinity table.
 
 ![Three rows survive reopening in a file database but vanish with a fresh in-memory connection.](images/sq-01-memory-file.svg)
 
@@ -174,7 +174,7 @@ PRAGMA encoding        ->  UTF-8
 PRAGMA foreign_keys    ->  0
 ```
 
-The last line matters most. Foreign keys being off by default is a per-connection choice SQLite makes, and lesson 02 shows a bad foreign key being accepted on a fresh connection and refused once the pragma is on. The other three answers are the file's factory shape: lesson 06 reads pages and journals against them, and lesson 09 separates the pragmas stored in the file from the per-connection ones like this switch. Your own fresh file should reproduce all four; if `journal_mode` answers `wal`, someone already switched that file, which is lesson 06's doing.
+The last line matters most. Foreign keys being off by default is a per-connection choice SQLite makes, and [[databases/engines/sqlite/02-modelling-the-data|lesson 02]] shows a bad foreign key being accepted on a fresh connection and refused once the pragma is on. The other three answers are the file's factory shape: [[databases/engines/sqlite/06-how-it-stores-data|lesson 06]] reads pages and journals against them, and [[databases/engines/sqlite/09-operating-it|lesson 09]] separates the pragmas stored in the file from the per-connection ones like this switch. Your own fresh file should reproduce all four; if `journal_mode` answers `wal`, someone already switched that file, which is [[databases/engines/sqlite/06-how-it-stores-data|lesson 06]]'s doing.
 
 ![A fresh file reports delete journal mode, 4096-byte pages, UTF-8 encoding, and foreign keys off.](images/sq-01-pragma-ledger.svg)
 
@@ -186,15 +186,15 @@ The last line matters most. Foreign keys being off by default is a per-connectio
 3. **Quoting a marketing version you never ran.** State the version your library answered, here 3.51.2 on scratch inside the current 3.4x line; version-shaped defaults are queued live, not invented.
 4. **Sending shell dot-commands to the engine.** `.tables` belongs to the `sqlite3` shell, which was absent here. In Python, read `sqlite_schema` instead; the SQL is portable, the dots are furniture.
 5. **Forgetting that the version is the host program's.** Python's module and a shell binary on one machine can link different libraries. `sqlite_version()` tells you which one you are actually talking to.
-6. **Assuming foreign keys police a fresh connection.** They answer 0 until turned on. Lesson 02 turns them on and shows the refusal.
+6. **Assuming foreign keys police a fresh connection.** They answer 0 until turned on. [[databases/engines/sqlite/02-modelling-the-data|Lesson 02]] turns them on and shows the refusal.
 
 ## Limits: where this setup bends
 <!-- bite: 4d2069d4-5121-4b80-825f-8f668c1c8023 -->
 
-- **One file means one machine's disk.** A SQLite file is not shared over a network filesystem safely; lesson 07 teaches the copying rules that replace replication here.
+- **One file means one machine's disk.** A SQLite file is not shared over a network filesystem safely; [[databases/engines/sqlite/07-replication-and-scaling|lesson 07]] teaches the copying rules that replace replication here.
 - **The shell is optional equipment.** Every lesson in this subject was checked through Python. If your machine has the shell, its dot-commands are a display convenience, never a different database.
 - **Version honesty has a cost.** Statements checked on 3.51.2 might print differently on an older 3.4x library even when the meaning is identical. The subject quotes meanings and labels shapes.
-- **No users, no passwords, no network.** File permissions are the only gate at this layer, which is why lesson 09 treats the operating system account as part of the security story.
+- **No users, no passwords, no network.** File permissions are the only gate at this layer, which is why [[databases/engines/sqlite/09-operating-it|lesson 09]] treats the operating system account as part of the security story.
 
 ## Check your understanding
 <!-- bite: e1473c1d-ffd3-46d3-894f-644aae313b3e -->
@@ -322,4 +322,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 3c2fd234-6ca7-4cc0-9ccb-2b2922a1c8d4 -->
 
-**Level:** Beginner. Lesson 01 of the SQLite subject, after [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] in the databases subject. Covers opening file and in-memory databases through Python's standard-library `sqlite3` module, proving the linked library version (3.51.2 on scratch), the first pragma ledger, and the shell-versus-Python honesty split. Every quoted answer was run on scratch: the version probe, the 3-row memory-versus-file lifetimes, the `database_list` entries, the 8192-byte two-page file, and the four fresh-file pragmas. The `sqlite3` command-line shell was not installed on the authoring machine (`which sqlite3` finds nothing), so dot-commands such as `.tables` are taught as labelled shell-only forms with Python equivalents run instead; shell display modes and version-specific pragma defaults on the current 3.4x line are queued for live confirmation.
+**Level:** Beginner. Part of the SQLite subject, after [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] in the databases subject. Covers opening file and in-memory databases through Python's standard-library `sqlite3` module, proving the linked library version (3.51.2 on scratch), the first pragma ledger, and the shell-versus-Python honesty split. Every quoted answer was run on scratch: the version probe, the 3-row memory-versus-file lifetimes, the `database_list` entries, the 8192-byte two-page file, and the four fresh-file pragmas. The `sqlite3` command-line shell was not installed on the authoring machine (`which sqlite3` finds nothing), so dot-commands such as `.tables` are taught as labelled shell-only forms with Python equivalents run instead; shell display modes and version-specific pragma defaults on the current 3.4x line are queued for live confirmation.

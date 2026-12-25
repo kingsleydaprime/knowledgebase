@@ -61,7 +61,7 @@ Demand belongs to one half of economics.
 - **Microeconomics** studies single decision makers: households and firms, how prices of goods are set, and how resources are shared between different goods.
 - **Macroeconomics** studies the whole economy (aggregate demand, output, inflation): households, firms and government together.
 
-The central problems of any economy are **what to produce, how to produce and for whom to produce**. They exist because wants are unlimited, resources are scarce and scarce resources have alternative uses. (Scarcity again, from lesson 01.) Maximising private profit is not one of the central problems.
+The central problems of any economy are **what to produce, how to produce and for whom to produce**. They exist because wants are unlimited, resources are scarce and scarce resources have alternative uses. (Scarcity again, from [[engineering-economics/01-introduction-to-engineering-economics|lesson 01]].) Maximising private profit is not one of the central problems.
 
 ## The demand schedule
 <!-- bite: e32f6e87-d7bb-42fc-8a71-ad0cc1967641 -->
@@ -107,14 +107,14 @@ The curve slopes down: the lower the price, the more people buy. That's the law 
 
 **Knowns:** market quantity $12$ kg a week at ₦100/kg, and $16$ kg at ₦80/kg. **Want:** the direction of movement $=?$
 
-**Put in the values:** price falls ₦100 $\to$ ₦80 ($-20\%$), quantity rises $12 \to 16$ kg ($+33\%$) — opposite directions, exactly the law stated next. Note there is no fixed proportion: a $20\%$ price fall produced a $33\%$ quantity rise here, which is why lesson 30 needs elasticity rather than a percentage-copying rule. On a diagram this is a movement *down along* the curve, caused by the good's own price alone.
+**Put in the values:** price falls ₦100 $\to$ ₦80 ($-20\%$), quantity rises $12 \to 16$ kg ($+33\%$) — opposite directions, exactly the law stated next. Note there is no fixed proportion: a $20\%$ price fall produced a $33\%$ quantity rise here, which is why [[engineering-economics/30-demand-2|lesson 30]] needs elasticity rather than a percentage-copying rule. On a diagram this is a movement *down along* the curve, caused by the good's own price alone.
 
 ## The law of demand
 <!-- bite: d19190d7-9941-4cd7-a27c-43fc15e4cb6a -->
 
 **Other things being equal, when the price of a good falls, the quantity demanded rises, and when the price rises, the quantity demanded falls.**
 
-Price and quantity move in opposite directions. There is no fixed proportion: a 10% fall in price does not necessarily give a 10% rise in demand. (How big the response is, is elasticity, in lesson 30.)
+Price and quantity move in opposite directions. There is no fixed proportion: a 10% fall in price does not necessarily give a 10% rise in demand. (How big the response is, is elasticity, in [[engineering-economics/30-demand-2|lesson 30]].)
 
 ## Why it happens: three causes
 <!-- bite: e374130e-2b2b-472b-ac5d-8eacb8cba785 -->
@@ -149,7 +149,7 @@ This is a favourite exam trap.
 
 A change in the *supply* of the good does not shift the demand curve.
 
-If garri gets cheaper, you move down the garri demand curve. If your salary rises, the whole garri demand curve shifts. Demand tells us how buyers react to price. Lesson 30 measures how strongly.
+If garri gets cheaper, you move down the garri demand curve. If your salary rises, the whole garri demand curve shifts. Demand tells us how buyers react to price. [[engineering-economics/30-demand-2|Lesson 30]] measures how strongly.
 
 ## Worked example 3: movement against shift, three traced cases
 <!-- bite: 764a8046-3548-45c5-b3d5-dd9a671231be -->
@@ -165,7 +165,7 @@ If garri gets cheaper, you move down the garri demand curve. If your salary rise
 
 1. **Garri gets cheaper:** own price down $\Rightarrow$ buyers move **down along** the garri demand curve (worked example 2's event). Quantity demanded rises; demand itself is unchanged.
 2. **Salaries rise:** income up $\Rightarrow$ buyers want more garri *at every price*, so the whole curve **shifts right** (D1 → D2 below). At the unchanged price, quantity is higher than the old curve allowed at any point — no movement along D1 reaches it.
-3. **Garri supply increases:** supply does not move demand at all. The demand curve stays put; the market price falls *because* the supply curve moved (lesson 33), and only then do buyers walk down along D1.
+3. **Garri supply increases:** supply does not move demand at all. The demand curve stays put; the market price falls *because* the supply curve moved ([[engineering-economics/33-supply-and-market-equilibrium|lesson 33]]), and only then do buyers walk down along D1.
 
 ## Seeing worked example 3
 <!-- bite: c60b6ad1-7e4a-4697-846f-5dfd67b8bc6e -->
@@ -180,7 +180,7 @@ Case 3 is the classic trap: supply changes never shift demand. If your answer mo
 1. **Stating demand without price or period.** "Demand for mangoes is 100 kg" is meaningless until price and time are attached (worked example 1's schedule header carries both).
 2. **Calling desire demand.** Wanting a fan without money or willingness is desire only (the bite above). All three parts must be present.
 3. **Adding schedules at different prices.** Market totals sum buyers *at the same price* (worked example 1's columns). Summing across prices builds a number with no meaning.
-4. **Expecting a fixed proportion.** A 20% price fall giving 33% more quantity (worked example 2) breaks no law — proportionality is elasticity's territory (lesson 30).
+4. **Expecting a fixed proportion.** A 20% price fall giving 33% more quantity (worked example 2) breaks no law — proportionality is elasticity's territory ([[engineering-economics/30-demand-2|lesson 30]]).
 5. **Shifting the curve for an own-price change.** Price down $\Rightarrow$ movement along (worked example 3, case 1). Only non-price causes shift.
 6. **Shifting demand for a supply change.** Supply moves its own curve and the market price; demand curve stays (worked example 3, case 3). Exam favourite, still missed.
 
@@ -321,6 +321,6 @@ You can define demand, build and draw demand schedules, state the law of demand 
 
 **Level:** Beginner. **Covers:** micro and macro, the central problems, the definition and parts of demand, demand schedules and curves, the law of demand with causes, assumptions and exceptions, and movements versus shifts, in three traced worked examples (building a four-buyer market schedule, the law traced on that schedule against the lecture curve, and movement-versus-shift cases including the supply trap, pictured with shifted curves), with pitfalls and limits bites and a worked-problems set.
 
-**Where it sits:** lesson 29 of 38, part 1 of 2 on demand, and the start of part 8.
+**Where it sits:** part 1 of 2 on demand, and the start of part 8.
 
 **Source:** the author's own GEG 501 note, sections 11 and 14.4 (textbook material and the ESCA practice booklet). The demand curve comes from `scripts/diagrams/engineering_economics.py`.

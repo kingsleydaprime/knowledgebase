@@ -9,7 +9,7 @@ id: 3f455b61-02e8-4c57-9877-e64531fce196
 ## Before you start
 <!-- bite: 22bfd12d-393f-47e9-8ee3-ec8e7031c599 -->
 
-Finish parts A to C of this subject first, especially [[research/11-anatomy-of-a-paper|The Anatomy of a Paper]] and [[research/18-authoring-tools|Authoring Tools]]: reports use the same writing habits and the same word-processor skills. Your weather study folder from lesson 21 is the raw material for part D.
+Finish parts A to C of this subject first, especially [[research/11-anatomy-of-a-paper|The Anatomy of a Paper]] and [[research/18-authoring-tools|Authoring Tools]]: reports use the same writing habits and the same word-processor skills. Your weather study folder from [[research/21-presenting-and-defending|lesson 21]] is the raw material for part D.
 
 After this lesson you will be able to:
 
@@ -29,7 +29,7 @@ That changes its shape. A paper argues a contribution to strangers in a field. A
 ## Where we stopped
 <!-- bite: 4605f3b0-09a5-48bc-8a0f-67a285aa6b7f -->
 
-The weather study is finished: a paper, revised after review, presented and shared. Part D turns the same skills to reports. You'll set up a report template in this lesson, then write a lab report on calibrating your rain gauge (lesson 23), a technical report recommending an app (lesson 24), plan a SIWES report (lesson 25), and plan a final-year project report (lesson 26).
+The weather study is finished: a paper, revised after review, presented and shared. Part D turns the same skills to reports. You'll set up a report template in this lesson, then write a lab report on calibrating your rain gauge ([[research/23-lab-reports|lesson 23]]), a technical report recommending an app ([[research/24-technical-reports|lesson 24]]), plan a SIWES report ([[research/25-siwes-and-internship-reports|lesson 25]]), and plan a final-year project report ([[research/26-project-and-final-year-reports|lesson 26]]).
 
 ## Think of it like this
 <!-- bite: 8a5aa889-daa6-4661-a681-ae0488b3b720 -->
@@ -57,10 +57,10 @@ The writing habits from [[research/12-scientific-writing-craft|lesson 12]] apply
 ## The kinds of report you'll write
 <!-- bite: 75869994-0d4f-436e-b712-217e45fa0a13 -->
 
-1. **Lab report:** a write-up of one practical: aim, theory, procedure, results, discussion. Marked by a lecturer. Lesson 23.
-2. **Technical report:** findings and recommendations for someone who must decide something: a manager, a client, a committee. Lesson 24.
-3. **SIWES or internship report:** what you did and learned during industrial training, from your logbook, in your department's format. Lesson 25.
-4. **Project or final-year report** (or thesis): a full account of a substantial project, in chapters, examined and defended. Lesson 26.
+1. **Lab report:** a write-up of one practical: aim, theory, procedure, results, discussion. Marked by a lecturer. [[research/23-lab-reports|Lesson 23]].
+2. **Technical report:** findings and recommendations for someone who must decide something: a manager, a client, a committee. [[research/24-technical-reports|Lesson 24]].
+3. **SIWES or internship report:** what you did and learned during industrial training, from your logbook, in your department's format. [[research/25-siwes-and-internship-reports|Lesson 25]].
+4. **Project or final-year report** (or thesis): a full account of a substantial project, in chapters, examined and defended. [[research/26-project-and-final-year-reports|Lesson 26]].
 5. **Progress report**: a short update on a long project (what's done, what's next, any problems), often for a supervisor every few weeks.
 
 ## Who is reading, and what do they need?
@@ -134,7 +134,7 @@ Make `reports/report-template.docx` (or `.ott`) using the styles from [[research
 1. Styles for **Title**, **Heading 1** (chapters or numbered sections), **Heading 2**, **Body Text**, **Caption** and **References**, with heading numbering (1, 1.1).
 2. Front-matter pages as placeholders: title page, certification, acknowledgements, abstract, table of contents, lists of figures and tables.
 3. A section break before the introduction, with Roman numbers before it and Arabic from 1 after it.
-4. A table of contents and a list of figures, inserted (lesson 18), that update from the styles.
+4. A table of contents and a list of figures, inserted ([[research/18-authoring-tools|lesson 18]]), that update from the styles.
 
 **Done when** you can type a heading in Heading 1 and see it appear, numbered, in the table of contents after an update, and an exported PDF shows i, ii, iii in the front matter and 1 on the introduction's first page.
 
@@ -285,6 +285,6 @@ Recap: a report is written for a known reader with a job to do, in a format some
 ## About this lesson
 <!-- bite: 9fec2521-5b18-41ef-be84-1e999a38faf5 -->
 
-**Level:** beginner. Lesson 22 of the research subject, opening part D (reports). It covers reports against papers, the kinds of report a student writes, writing for a known reader, front matter, body and back matter, two page-numbering styles, executive summaries against abstracts, and who sets the format. It starts the part D project: official formats collected, one reusable report template, and a portfolio plan of four reports.
+**Level:** beginner. Part of the research subject, opening part D (reports). It covers reports against papers, the kinds of report a student writes, writing for a known reader, front matter, body and back matter, two page-numbering styles, executive summaries against abstracts, and who sets the format. It starts the part D project: official formats collected, one reusable report template, and a portfolio plan of four reports.
 
 **Sources:** common university and industry report-writing practice (front matter, executive summaries), the ITF's description of SIWES, and Microsoft Word and LibreOffice help for section breaks and page numbering. Your department's own guide overrides anything here. Written to the course standard on 2026-12-08; the picture comes from `scripts/diagrams/research.py`.

@@ -279,5 +279,5 @@ But nothing serves v2 yet, and nothing tells v1's users it's going away.
 ## About this lesson
 <!-- bite: af961de5-3697-4596-bc3a-6290aa5145c7 -->
 
-**Level:** Intermediate. Lesson 21, part 1 of 2 on versioning, in [[backend/frameworks/express/index|Express]]. Covers breaking versus non-breaking changes, path, header, media-type, query and dated versioning, and presenters and input schemas per version over one shared service. Split from the single "Versioning" lesson on 2026-12-09.
+**Level:** Intermediate. Part 1 of 2 on versioning, in [[backend/frameworks/express/index|Express]]. Covers breaking versus non-breaking changes, path, header, media-type, query and dated versioning, and presenters and input schemas per version over one shared service. Split from the single "Versioning" lesson on 2026-12-09.
 

@@ -78,7 +78,7 @@ If what was said is still true now, you may keep the present: "She said the bore
 
 > Last semester, the hall warden **promise** to buy a tank but nothing **has** happened.
 
-*Last semester* is a finished past time, so the past simple: **promised**. And "nothing **has** happened" (already fixed in lesson 05) is right in the present perfect: it links last semester to now. Make the change in `ada.md`.
+*Last semester* is a finished past time, so the past simple: **promised**. And "nothing **has** happened" (already fixed in [[english-writing/05-concord-2|lesson 05]]) is right in the present perfect: it links last semester to now. Make the change in `ada.md`.
 
 Ada's draft also says the tap "has not worked since January", which is now right, and "Many of us have missed our first lecture", which is right too: many times up to now, with no exact time. Her tenses are now steady.
 
@@ -218,7 +218,7 @@ You're done when you can choose a main tense, change tense only when the time ch
 
 Recap: pick a home time and stay in it; move only when the meaning moves. *Since* a point and *for* a length go with the present perfect; *yesterday*, *last week* and *ago* go with the past simple. In reported speech, step the tenses back.
 
-**Next:** [[english-writing/08-full-stops-and-commas|Full Stops and Commas]]. Your sentences are now built correctly. Part B punctuates them, starting with where sentences end and the comma's four jobs, which fixes the run-ons you marked in lesson 03.
+**Next:** [[english-writing/08-full-stops-and-commas|Full Stops and Commas]]. Your sentences are now built correctly. Part B punctuates them, starting with where sentences end and the comma's four jobs, which fixes the run-ons you marked in [[english-writing/03-the-sentence|lesson 03]].
 
 ## Related
 <!-- bite: 01a89e93-6a11-4ee1-afab-db06434b8c95 -->
@@ -229,4 +229,4 @@ Recap: pick a home time and stay in it; move only when the meaning moves. *Since
 ## About this lesson
 <!-- bite: 2ed4dd9c-a582-49e9-be9a-186ddcb37556 -->
 
-**Level:** intermediate. Lesson 07 of English writing, the last of part A (sentences). It covers choosing a main tense, tense shifts and drift, *since* and *for* with a timeline, past simple with finished times, and reported speech. It moves the project forward: Ada's tense mistake fixed (nine of her 24 mistakes now done) and the tense flow of your piece checked. Written on 2026-12-08; the picture comes from `scripts/diagrams/english.py`.
+**Level:** intermediate. Part of English writing, the last of part A (sentences). It covers choosing a main tense, tense shifts and drift, *since* and *for* with a timeline, past simple with finished times, and reported speech. It moves the project forward: Ada's tense mistake fixed (nine of her 24 mistakes now done) and the tense flow of your piece checked. Written on 2026-12-08; the picture comes from `scripts/diagrams/english.py`.

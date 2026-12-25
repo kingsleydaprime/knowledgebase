@@ -22,14 +22,14 @@ After this lesson you will be able to:
 
 If customers always buy five of one product for every one of another, what exactly is the "unit" at break-even? With one product, break-even = fixed cost ÷ contribution per unit. With two products there's a problem: whose contribution? Each product has its own.
 
-The trick is the **mix**. If the firm always sells 5 units of M for every 1 unit of N, treat "5 M + 1 N" as one bundle, called a mix. A mix has one contribution, so the old formula works again with "mix" in place of "unit". This is assumption 3 of CVP from lesson 26: the sales mix is constant.
+The trick is the **mix**. If the firm always sells 5 units of M for every 1 unit of N, treat "5 M + 1 N" as one bundle, called a mix. A mix has one contribution, so the old formula works again with "mix" in place of "unit". This is assumption 3 of CVP from [[engineering-economics/26-break-even-analysis-1|lesson 26]]: the sales mix is constant.
 
 ## Think of it like this
 <!-- bite: 54c217d1-6f46-4a95-a984-ee811b56443d -->
 
 Mama Put sells a set plate — rice, meat and plantain in fixed amounts — for one dressed price. Nobody asks what break-even is for rice alone; the plate is the unit of sale. A constant sales mix works identically: "5 M + 1 N" is one plate, with one price and one contribution, and break-even counts plates before it counts anything else.
 
-**Where the analogy stops working.** Real customers unbundle plates: they buy extra meat, skip plantain, change the mix daily. The whole method leans on the mix holding still (CVP assumption 3, lesson 26) — and lesson 28's limits bite below is what happens when it does not.
+**Where the analogy stops working.** Real customers unbundle plates: they buy extra meat, skip plantain, change the mix daily. The whole method leans on the mix holding still (CVP assumption 3, [[engineering-economics/26-break-even-analysis-1|lesson 26]]) — and lesson 28's limits bite below is what happens when it does not.
 
 ## Terms used in multi-product break-even
 <!-- bite: ded4d509-e730-4dd8-938d-9103377d8051 -->
@@ -294,6 +294,6 @@ You can find the break-even point of a product mix in mixes, units and revenue, 
 
 **Level:** Beginner. **Covers:** break-even for a constant product mix, the average C/S method, margin of safety and target profit for a mix, multi-product charts, and CVP's limits and advantages, in five formula-first worked examples (lecture example 2 by mixes and by C/S ratio, example 4's margin of safety, example 5's target profit, and the X/Y/Z chart data), each pictured, with a pitfalls bite and a worked-problems quiz.
 
-**Where it sits:** lesson 28 of 38, part 3 of 3 on break-even analysis, and the end of part 7.
+**Where it sits:** part 3 of 3 on break-even analysis, and the end of part 7.
 
 **Source:** the author's own GEG 501 note, section 10 (lecture 9), with a correction from section 15 of the note.

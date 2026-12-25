@@ -11,7 +11,7 @@ id: 2d870008-8544-428f-8966-400a08e8c293
 
 You should have read [[backend/frameworks/spring-boot/02-the-core-backend/015-do-you-need-an-orm|Do You Need an ORM?]], and have the finished project from [[backend/frameworks/spring-boot/02-the-core-backend/014-data-with-postgres-3|Data with PostgreSQL 3]]: `PgMenuRepository` and `PgOrdersRepository` working on Postgres, and tables made by the Flyway migrations `V001` to `V003`.
 
-This is a side road. Work on a copy of the project or on a Git branch, because the main track (lesson 016 onwards) carries on from lesson 014 without any of these files.
+This is a side road. Work on a copy of the project or on a Git branch, because the main track ([[backend/frameworks/spring-boot/02-the-core-backend/016-transactions-and-isolation-1|lesson 016]] onwards) carries on from [[backend/frameworks/spring-boot/02-the-core-backend/014-data-with-postgres-3|lesson 014]] without any of these files.
 
 After this lesson you will be able to:
 
@@ -445,4 +445,4 @@ The menu runs on JPA, and nothing above the repository noticed. That was the eas
 <!-- bite: bbf4b84b-5300-4079-839d-f6c0e135e787 -->
 
 - **Run:** 2026-12-24, on Spring Boot 4.2.1 (Hibernate 7.4), Java 21.0.13 and PostgreSQL 18.6. Every menu route was called under the `jpa` profile, with orders on JDBC, and the 409, the startup messages and the SQL quoted above are from those runs. Three things were broken on purpose and the checks noticed each one: no `save` in `create`, `ddl-auto=create`, and the old profile on the orders repository. Practice task 2 was run too.
-- **Level:** Intermediate, optional. Part 1 of 2 on Spring Data JPA, in [[backend/frameworks/spring-boot/index|Spring Boot]]. It branches off lesson 014.
+- **Level:** Intermediate, optional. Part 1 of 2 on Spring Data JPA, in [[backend/frameworks/spring-boot/index|Spring Boot]]. It branches off [[backend/frameworks/spring-boot/02-the-core-backend/014-data-with-postgres-3|lesson 014]].

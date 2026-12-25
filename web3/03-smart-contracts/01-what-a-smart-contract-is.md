@@ -210,7 +210,7 @@ The lifecycle as one flow: source becomes bytecode in a toolchain, a deploy tran
 <!-- bite: cd134c36-51b6-491f-bb95-68c4bd7491e6 -->
 
 1. **`contract`**: Groups related storage and functions under one deployed unit with its own address. Everything MamaTill grows later sits inside this one declaration.
-2. **`mapping(address => uint256)`**: One stored number per customer address. Asking about an address never seen before gives $0$, not an error — lesson 02 makes that precise.
+2. **`mapping(address => uint256)`**: One stored number per customer address. Asking about an address never seen before gives $0$, not an error — [[languages/15-solidity/02-solidity-fundamentals|Solidity Fundamentals]] makes that precise.
 3. **`payable`**: Marks `collect` as allowed to receive money with the call. Without it, sending money to the function fails.
 4. **`msg.sender` and `msg.value`**: The caller's address and the money attached to this call. Together they are how the till knows whose credit to increase, and by how much.
 
@@ -347,7 +347,7 @@ mama-till/
 ## Tradeoffs, limits and extensions
 <!-- bite: 746b7529-6f8a-44e7-bd61-573b3ec31fae -->
 
-**A smart contract is a public API, with no auth by default, that cannot be patched, holds money, and is called by adversaries who profit from your mistakes.** Every unusual practice in this course is a response to that sentence. Immutability buys trust that the rules will not quietly change, and the price is that mistakes cannot be quietly fixed either; the upgrade patterns of lesson 03 sell some of that trust back for the ability to patch, and should be read as that trade, not as a free repair. If you internalise nothing else, internalise that the environment — not the language — is what makes this hard.
+**A smart contract is a public API, with no auth by default, that cannot be patched, holds money, and is called by adversaries who profit from your mistakes.** Every unusual practice in this course is a response to that sentence. Immutability buys trust that the rules will not quietly change, and the price is that mistakes cannot be quietly fixed either; the upgrade patterns of [[web3/03-smart-contracts/03-upgradeability-and-proxies|lesson 03]] sell some of that trust back for the ability to patch, and should be read as that trade, not as a free repair. If you internalise nothing else, internalise that the environment — not the language — is what makes this hard.
 
 ## Before moving on
 <!-- bite: 263def93-a21d-41da-b64b-ed05563369bc -->

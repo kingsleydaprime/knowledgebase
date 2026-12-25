@@ -173,6 +173,6 @@ You can sort needs into basic, performance and delight, draw the Kano graph, and
 
 **Level:** Beginner. **Covers:** the Kano model's steps, basic, performance and delight needs, the Kano graph, how to decide with it, and how needs move over time.
 
-**Where it sits:** lesson 12 of 42, in part 4 (choosing and shaping an idea).
+**Where it sits:** in part 4 (choosing and shaping an idea).
 
 **Source:** the author's own SSG 532 notes (lecture 3). The note on needs moving over time and the car and hotel examples were added.

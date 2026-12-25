@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What unsafe and FFI are
 <!-- bite: 9b8c4bf4-acae-497e-a052-1efb4bb203ee -->
 
-Lesson 14 ended by naming the floor under everything so far: the `unsafe` contracts inside every smart pointer, and the raw pointer the thread boundary refused to vouch for. So what is that floor made of? `unsafe` does **not** turn off the borrow checker, disable ownership, or make Rust into C. Ownership, borrowing, lifetimes and type checking all still apply. It unlocks exactly five additional abilities, listed below, and the compiler takes your word on the invariants those abilities need. FFI — the foreign function interface — is what happens when the code on the other side of one of those abilities is C: Rust hands over pointers and types, and C answers in a convention both sides must agree on exactly.
+[[languages/03-rust/14-async-and-tokio|Lesson 14]] ended by naming the floor under everything so far: the `unsafe` contracts inside every smart pointer, and the raw pointer the thread boundary refused to vouch for. So what is that floor made of? `unsafe` does **not** turn off the borrow checker, disable ownership, or make Rust into C. Ownership, borrowing, lifetimes and type checking all still apply. It unlocks exactly five additional abilities, listed below, and the compiler takes your word on the invariants those abilities need. FFI — the foreign function interface — is what happens when the code on the other side of one of those abilities is C: Rust hands over pointers and types, and C answers in a convention both sides must agree on exactly.
 
 You need them for low-level work, like talking to hardware or using an old C library. This lesson shows what `unsafe` really allows, how to keep it small and safe, and how the bill's prices cross into C and back.
 
@@ -35,7 +35,7 @@ Think of a restaurant kitchen with a staff-only door into the cold store. Throug
 ## Where we stopped
 <!-- bite: 53861c5c-8a55-41ee-b684-0890ce1cf4e7 -->
 
-`bill/src/main.rs` holds the lesson 14 programme: the async fetches over Tokio, the joined pair, the spawned task, the selected price, and the report total — now with a raw-pointer section added at the end of this lesson, touching the price list through a bare pointer and totalling it through an `unsafe fn`. `bill-experiments/` holds every earlier experiment file, and this lesson adds a safe-abstraction programme, a five-powers programme, and a real C project.
+`bill/src/main.rs` holds the [[languages/03-rust/14-async-and-tokio|lesson 14]] programme: the async fetches over Tokio, the joined pair, the spawned task, the selected price, and the report total — now with a raw-pointer section added at the end of this lesson, touching the price list through a bare pointer and totalling it through an `unsafe fn`. `bill-experiments/` holds every earlier experiment file, and this lesson adds a safe-abstraction programme, a five-powers programme, and a real C project.
 
 ## Terms used in this lesson
 <!-- bite: 3d01122f-5df5-4e8a-ba7f-182eb7cc2f89 -->
@@ -222,7 +222,7 @@ Nobody transcribes headers by hand. `bindgen` in a `build.rs` is the standard ap
 ## The bill program now touches raw parts
 <!-- bite: 5bd0cba0-777a-4c7e-a343-29afe672e287 -->
 
-The manifest is unchanged from lesson 14 — `tokio = { version = "1", features = ["full"] }`. Replace `bill/src/main.rs` with this complete version and run it with `cargo run` from inside `bill/`. The async report is lesson 14's; the last lines are this lesson's addition: a price list touched through a raw pointer, and totalled through an `unsafe fn` whose contract the call site has just made true.
+The manifest is unchanged from [[languages/03-rust/14-async-and-tokio|lesson 14]] — `tokio = { version = "1", features = ["full"] }`. Replace `bill/src/main.rs` with this complete version and run it with `cargo run` from inside `bill/`. The async report is [[languages/03-rust/14-async-and-tokio|lesson 14]]'s; the last lines are this lesson's addition: a price list touched through a raw pointer, and totalled through an `unsafe fn` whose contract the call site has just made true.
 
 ```rust
 use std::time::Duration;
@@ -302,7 +302,7 @@ async fn main() {
 }
 ```
 
-**Done when** the async trace ends as it did in lesson 14 with the report total at $3900$, and the raw lines then show the price list with yam rewritten to $750$ through the pointer and a raw total of $3850$ from the `unsafe fn`.
+**Done when** the async trace ends as it did in [[languages/03-rust/14-async-and-tokio|lesson 14]] with the report total at $3900$, and the raw lines then show the price list with yam rewritten to $750$ through the pointer and a raw total of $3850$ from the `unsafe fn`.
 
 ## Worked example 1: the safe abstraction, whole
 <!-- bite: e21c0844-2078-44ef-83f7-d995f519577a -->
@@ -691,7 +691,7 @@ Both refusals are E0133, and both are the promise mechanism working as designed.
 <!-- bite: 86122957-3b74-4842-b5f3-809bd86ea751 -->
 
 - **Getting past the borrow checker.** If you're using `unsafe` because the compiler said no, you almost certainly have the bug it was describing.
-- **Assumed performance.** Bounds checks are usually elided by the optimiser already. Measure first — the win is often zero. Lesson 18 measures exactly this and finds the `prices[i]` loop and the unchecked loop tying on its workload.
+- **Assumed performance.** Bounds checks are usually elided by the optimiser already. Measure first — the win is often zero. [[languages/03-rust/18-performance-and-zero-cost|Lesson 18]] measures exactly this and finds the `prices[i]` loop and the unchecked loop tying on its workload.
 - **Convenience.** `Rc<RefCell<T>>`, an arena, or a redesign is nearly always the better answer.
 
 ## Tools
@@ -725,7 +725,7 @@ cargo geiger                    # count unsafe in your dependency tree
 ## Common pitfalls and traps
 <!-- bite: 11defda3-59c6-477f-a8ca-bb2e091ff96b -->
 
-1. **Using `unsafe` to win an argument with the borrow checker.** The compiler's refusal is usually the bug report. Fight it with restructuring (lesson 04's four patterns), `Rc<RefCell<T>>`, or a redesign — not a raw pointer that silences the one tool that caught the error.
+1. **Using `unsafe` to win an argument with the borrow checker.** The compiler's refusal is usually the bug report. Fight it with restructuring ([[languages/03-rust/04-borrowing-and-references|lesson 04]]'s four patterns), `Rc<RefCell<T>>`, or a redesign — not a raw pointer that silences the one tool that caught the error.
 2. **Writing the block without the comment.** An `unsafe` block with no `// SAFETY:` line is an unauditable promise. Six months later nobody, including its author, can tell which invariant it rested on.
 3. **Leaking the pointer past the owner.** Handing C a pointer into a `Vec` that Rust then drops or reallocates is the classic FFI crash. The pointer's validity ends where the owner's does, on both sides of the boundary.
 ## Common pitfalls and traps: continued
@@ -946,5 +946,5 @@ The bill now reaches below its own floor and back: a safe split over raw parts, 
 ## About this lesson
 <!-- bite: bfb07f74-ef33-4343-968a-c6b115e9c688 -->
 
-- **Run-verified:** the complete programs printed here were compiled and run on the authoring machine with rustc and cargo 1.96.0 — the lesson 15 `bill/` programme (Tokio **1.54.1** resolved offline from the local cargo cache, async trace as in lesson 14, raw prices `[1500, 900, 750, 700]`, raw total $3850$), `split_check.rs` and `five_more.rs` with the standard library alone, and a real C+Rust FFI build: `bill_pricing.c` compiled by a `build.rs` invoking `cc (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)`, linked and called from Rust (C total $3900$, doubled in C, C price $1500$ and $-1$), plus the reverse direction genuinely linked — a C driver calling the Rust staticlib's `bill_tip` and printing $390$. The intentional failures behaved as quoted: E0133 for the raw dereference outside a block and E0133 for the bare `unsafe fn` call. Corrections and limits against the original text: the FFI snippet's system-library spelling is kept as a labelled fragment (the run demo links our own small C library instead); `bindgen`/`cbindgen` were not available offline (checked: no such binaries on this machine), so the tooling stays a labelled fragment with no claimed output; Miri and the sanitizer tools need a nightly toolchain and only stable 1.96.0 is installed, so they are listed, not run; and the first FFI link failed without `-fPIC` (relocation error), which is why the flag is in the printed build script and named in the text.
+- **Run-verified:** the complete programs printed here were compiled and run on the authoring machine with rustc and cargo 1.96.0 — the lesson 15 `bill/` programme (Tokio **1.54.1** resolved offline from the local cargo cache, async trace as in [[languages/03-rust/14-async-and-tokio|lesson 14]], raw prices `[1500, 900, 750, 700]`, raw total $3850$), `split_check.rs` and `five_more.rs` with the standard library alone, and a real C+Rust FFI build: `bill_pricing.c` compiled by a `build.rs` invoking `cc (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)`, linked and called from Rust (C total $3900$, doubled in C, C price $1500$ and $-1$), plus the reverse direction genuinely linked — a C driver calling the Rust staticlib's `bill_tip` and printing $390$. The intentional failures behaved as quoted: E0133 for the raw dereference outside a block and E0133 for the bare `unsafe fn` call. Corrections and limits against the original text: the FFI snippet's system-library spelling is kept as a labelled fragment (the run demo links our own small C library instead); `bindgen`/`cbindgen` were not available offline (checked: no such binaries on this machine), so the tooling stays a labelled fragment with no claimed output; Miri and the sanitizer tools need a nightly toolchain and only stable 1.96.0 is installed, so they are listed, not run; and the first FFI link failed without `-fPIC` (relocation error), which is why the flag is in the printed build script and named in the text.
 - **Level:** Advanced. **Covers:** What `unsafe` actually permits, why it isn't a way out of the borrow checker, and calling C from Rust. `[reference]` material, run-verified as above; the `bill/` programme remains the learner project built inside these lessons, not production experience.

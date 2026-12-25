@@ -392,7 +392,7 @@ You can frame a streamed body by hand, you know what makes a framework do it for
 
 **Recap.** HTTP/1.1 sends a body of unknown length as labelled pieces — hexadecimal size, bytes, CRLF, ending in `0` — and reuses the connection afterwards unless told to close. Frameworks choose chunked the moment you stream without a length (Go's `Flush`, ASP.NET Core's body stream, a Rust frame stream, a Java response flush), and each language has one client object it expects you to share. HTTP/2 multiplexes streams over its one TCP connection; HTTP/3 moves the streams onto QUIC so loss stops being a queue.
 
-**Next.** Back to the course: [[backend/02-networking-and-protocols/05-tls-1/index|TLS 1]] — every byte so far has crossed in plain text. Its companion in other languages is **not written yet**: the remaining Core 02 companions are a later batch, and this companion is the last of the first batch (lessons 01–04).
+**Next.** Back to the course: [[backend/02-networking-and-protocols/05-tls-1/index|TLS 1]] — every byte so far has crossed in plain text. Its companion in other languages is **not written yet**: the remaining Core 02 companions are a later batch, and this companion is the last of the first batch ([[backend/02-networking-and-protocols/01-tcp-ip-1/index|lesson 01]]–[[backend/02-networking-and-protocols/04-http-internals-2/index|lesson 04]]).
 
 ## Related
 - [[backend/02-networking-and-protocols/04-http-internals-2/index|HTTP Internals 2]] — the main lesson

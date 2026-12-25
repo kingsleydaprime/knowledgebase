@@ -18,12 +18,12 @@ After this lesson you will be able to:
 3. Predict what a capturing lambda prints, for a shared loop variable and for a copied local.
 4. Subscribe to, raise and unsubscribe from an event on `menu/`, and explain why a forgotten unsubscribe leaks.
 
-The pipelines in lesson 04 were written in lambdas; this lesson opens those lambdas up.
+The pipelines in [[languages/07-csharp/04-collections-and-linq|lesson 04]] were written in lambdas; this lesson opens those lambdas up.
 
 ## What delegates, events and lambdas are
 <!-- bite: 2182d849-e9c0-42b5-b704-f37596b5d3bc -->
 
-Remember a lambda like `o => o.Status == Paid` sitting inside a `Where` in lesson 04, borrowed without anyone asking what type it had? A lambda on its own is just a short spelling. Given a delegate type to land in, it becomes a function value the programme can store, pass and call later — and an event is the restricted form of that storage, where the owner alone may raise the shout and everyone else may only add or remove their ears. That is the whole lesson: function values, what they capture, and how the event form keeps control of who may shout.
+Remember a lambda like `o => o.Status == Paid` sitting inside a `Where` in [[languages/07-csharp/04-collections-and-linq|lesson 04]], borrowed without anyone asking what type it had? A lambda on its own is just a short spelling. Given a delegate type to land in, it becomes a function value the programme can store, pass and call later — and an event is the restricted form of that storage, where the owner alone may raise the shout and everyone else may only add or remove their ears. That is the whole lesson: function values, what they capture, and how the event form keeps control of who may shout.
 
 ## Think of it like this
 <!-- bite: 6fa48cfc-cdb4-4a3f-93db-fa094988d654 -->
@@ -35,7 +35,7 @@ Think of a kitchen bell for ready orders. The cook who judges an order ready rin
 ## Where we stopped
 <!-- bite: e183a522-3e9d-4999-a541-f8dac6b37266 -->
 
-`menu/` answers questions with pipelines full of lambdas, and lesson 05's helpers take comparable values but never behaviour. Nothing in `menu/` yet reacts to anything: an order becoming ready would have to be polled, or every part of the programme would have to be told by hand. This lesson gives `menu/` its first reactive part — an order desk that raises an event when an order is ready — and the delegate machinery under every lambda it already uses.
+`menu/` answers questions with pipelines full of lambdas, and [[languages/07-csharp/05-generics-and-constraints|lesson 05]]'s helpers take comparable values but never behaviour. Nothing in `menu/` yet reacts to anything: an order becoming ready would have to be polled, or every part of the programme would have to be told by hand. This lesson gives `menu/` its first reactive part — an order desk that raises an event when an order is ready — and the delegate machinery under every lambda it already uses.
 
 ## Terms used in this lesson
 <!-- bite: 04f58255-2ee3-4e75-afb8-fdac77bf8725 -->
@@ -100,7 +100,7 @@ Func<int, int> scale = x => x * factor;    // captures `factor`
 
 **A lambda that captures a variable becomes a closure** — the compiler generates a class holding the captured variables, and the lambda becomes a method on it.
 
-**Capture allocates.** A capturing lambda creates a heap object. A **non-capturing** lambda is cached and allocates nothing. In a hot loop this is the difference between zero allocation and one per iteration. That cost shape is stated here as the compiler's transform, not measured: lesson 08 returns to what allocation does to a busy loop.
+**Capture allocates.** A capturing lambda creates a heap object. A **non-capturing** lambda is cached and allocates nothing. In a hot loop this is the difference between zero allocation and one per iteration. That cost shape is stated here as the compiler's transform, not measured: [[languages/07-csharp/08-memory-gc-and-spans|lesson 08]] returns to what allocation does to a busy loop.
 
 ## Closures capture the variable, not the value
 <!-- bite: 89182e65-b562-4ba8-bf0f-74c247886651 -->
@@ -453,5 +453,5 @@ Delegates trade a little indirection for passable behaviour: every lambda needs 
 <!-- bite: 251fc7d8-31f6-4c19-9258-9aa4048581be -->
 
 - **Not run yet:** no .NET SDK exists on the authoring machine (`which dotnet` found nothing; `dotnet --version` answered "command not found"; `~/.dotnet/sdk/*/dotnet`, `/usr/share/dotnet/dotnet` and `/opt/dotnet/dotnet` do not exist; nothing was installed), so the delegate types, multicast order, closure traces, capture-allocation shape and the `OrderDesk` event above are what those programmes should do when compiled, modelled in `scripts/diagrams/csharp_course.py` (invocation screen, kitchen, ledger in order; kitchen throwing stops ledger; shared capture $3, 3, 3$ against frozen $0, 1, 2$; scale $2500 \times 3 = 7500$, $1400 \times 3 = 4200$, then $900 \times 2 = 1800$ after the live reassignment) — asserted there before drawing, not observed .NET behaviour. The closure-allocation and compiler-generated-field shapes are labelled reference transforms, following the original text. A LIVE-style queue entry for this subject puts the exception short-circuit and the final-$i$ capture first among this lesson's risks on the first real SDK run.
-- **Level:** Intermediate. Lesson 06 of [[languages/07-csharp/index|C#]]: functions as values — the machinery under LINQ, callbacks, and every event-driven API in .NET. `[reference]` — from the C# language reference, Aug 2026; no C# projects in this vault.
+- **Level:** Intermediate. Part of [[languages/07-csharp/index|C#]]: functions as values — the machinery under LINQ, callbacks, and every event-driven API in .NET. `[reference]` — from the C# language reference, Aug 2026; no C# projects in this vault.
 - **Sources:** the C# language reference (reference, Aug 2026).

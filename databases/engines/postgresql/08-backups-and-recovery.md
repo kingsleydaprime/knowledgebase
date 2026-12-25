@@ -35,7 +35,7 @@ Think of `pg_dump` as transcribing the notebook into a clean copy anyone can rea
 ## Where we stopped
 <!-- bite: 6ab446c5-9f5f-490a-b554-200530b2cffe -->
 
-Lesson 07 ended with a streaming standby and a logical subscriber, both proven copies, and both proven unable to undo anything: each applied every change, including the probe inserts. This lesson builds the way back: first a dump of the seeded database, then a base backup with archived WAL, then a recovery that excludes one named bad transaction.
+[[databases/engines/postgresql/07-replication-and-scaling|Lesson 07]] ended with a streaming standby and a logical subscriber, both proven copies, and both proven unable to undo anything: each applied every change, including the probe inserts. This lesson builds the way back: first a dump of the seeded database, then a base backup with archived WAL, then a recovery that excludes one named bad transaction.
 
 ## Terms used in this lesson
 <!-- bite: 6d345bfe-c6fd-42ef-9752-69597f6c5b98 -->
@@ -186,7 +186,7 @@ Scratch recovered exactly that: one `PITR%` row (the marker), 7 dishes in total,
 - Size in MB: $50 \times 1000 = 50000$ MB.
 - Time: $50000 / 250 = \mathbf{200}$ seconds.
 
-That is the RTO floor for this backup on that path: three minutes and twenty seconds spent copying, before extracting, replaying archived WAL, promoting, and repointing the application. Ten GB at the same rate costs $10000 / 250 = 40$ seconds, and 100 GB costs 400, which is why backup size and restore bandwidth belong in the same planning conversation. The RPO side is set by archiving cadence: WAL reaches the archive in 16MB segments (lesson 06) or on switch, so the loss window is bounded by segment completion, and an incident-time `pg_switch_wal()` closes it deliberately.
+That is the RTO floor for this backup on that path: three minutes and twenty seconds spent copying, before extracting, replaying archived WAL, promoting, and repointing the application. Ten GB at the same rate costs $10000 / 250 = 40$ seconds, and 100 GB costs 400, which is why backup size and restore bandwidth belong in the same planning conversation. The RPO side is set by archiving cadence: WAL reaches the archive in 16MB segments ([[databases/engines/postgresql/06-how-it-stores-data|lesson 06]]) or on switch, so the loss window is bounded by segment completion, and an incident-time `pg_switch_wal()` closes it deliberately.
 
 ![Seconds to copy a backup at 250 MB per second before any replay: 40 for 10 GB, 200 for 50 GB, 400 for 100 GB.](images/pg-08-restore-floor.svg)
 
@@ -335,4 +335,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: a32b0464-017b-41a8-9400-4b09a59ca914 -->
 
-**Level:** Intermediate to advanced. Lesson 08 of the PostgreSQL subject. Covers custom-format `pg_dump` and `pg_restore` round trips, compressed tar base backups with `pg_basebackup`, WAL archiving with `archive_command`, and point-in-time recovery to an exclusive transaction target with promotion. Every mechanism here was executed on scratch PostgreSQL 16.14: the dump restored counts 5, 6, 8, 7; the base backup produced `base.tar.gz` (4.0M), `pg_wal.tar.gz` (16.7K) and `backup_manifest`; and PITR replayed archived segments to stop before transaction 741, keeping the marker dish (7 dishes recovered, bad row absent, `pg_is_in_recovery()` false after promotion), including the unarchived-segment failure and its `pg_switch_wal()` remedy. Lesson commands pin `postgres:17`; the same recovery on 17 is queued in the subject's live-run list, and target-by-time behaviour is taught from the same verified mechanism.
+**Level:** Intermediate to advanced. Part of the PostgreSQL subject. Covers custom-format `pg_dump` and `pg_restore` round trips, compressed tar base backups with `pg_basebackup`, WAL archiving with `archive_command`, and point-in-time recovery to an exclusive transaction target with promotion. Every mechanism here was executed on scratch PostgreSQL 16.14: the dump restored counts 5, 6, 8, 7; the base backup produced `base.tar.gz` (4.0M), `pg_wal.tar.gz` (16.7K) and `backup_manifest`; and PITR replayed archived segments to stop before transaction 741, keeping the marker dish (7 dishes recovered, bad row absent, `pg_is_in_recovery()` false after promotion), including the unarchived-segment failure and its `pg_switch_wal()` remedy. Lesson commands pin `postgres:17`; the same recovery on 17 is queued in the subject's live-run list, and target-by-time behaviour is taught from the same verified mechanism.

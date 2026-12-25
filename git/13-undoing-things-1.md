@@ -262,4 +262,4 @@ Reset moves the branch back and decides what happens to your changes: soft keeps
 ## About this lesson
 <!-- bite: 6ec3bfca-8150-40d2-8697-2c83914fe5e6 -->
 
-**Level:** Intermediate. **Covers:** Where most Git confusion lives: a decision tree first, then `reset` vs `revert` vs `restore`. Part 1 of 2 on undoing things. **Position:** Lesson 13 of 28, step 10 of the practice repository (the disaster drill, in a throwaway `drill/`).
+**Level:** Intermediate. **Covers:** Where most Git confusion lives: a decision tree first, then `reset` vs `revert` vs `restore`. Part 1 of 2 on undoing things. **Position:** Step 10 of the practice repository (the disaster drill, in a throwaway `drill/`).

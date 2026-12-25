@@ -9,7 +9,7 @@ id: 74624d8d-189c-4cc0-8155-620483713fb2
 ## Before you start
 <!-- bite: 60250975-4686-414c-a28e-6899a0bdd906 -->
 
-You should have worked through lessons 01–17: the data model, scope, classes, generators, decorators, typing, files, regular expressions, concurrency and asyncio — every exercise below links back to the lesson that taught its mechanism, and you will need that lesson's vocabulary in your head while you run it. You also need your `python-course/` folder from lesson 17, still on disk with its virtual environment.
+You should have worked through [[languages/06-python/01-installing-and-setting-up-python|lesson 01]]–[[languages/06-python/17-asyncio-in-depth|lesson 17]]: the data model, scope, classes, generators, decorators, typing, files, regular expressions, concurrency and asyncio — every exercise below links back to the lesson that taught its mechanism, and you will need that lesson's vocabulary in your head while you run it. You also need your `python-course/` folder from [[languages/06-python/17-asyncio-in-depth|lesson 17]], still on disk with its virtual environment.
 
 After this lesson you will be able to:
 
@@ -24,7 +24,7 @@ How to attempt every exercise, in this order: **predict → run → explain → 
 ## What these exercises are
 <!-- bite: 7ed88989-3350-482b-911e-43e49eeb6f79 -->
 
-Lesson 17 ended with the course turning from learning each mechanism to reproducing every trap on demand. That is what these eighteen exercises are: the same behaviours the lessons taught, rebuilt by your own hands in an order that walks the whole course again — the data model first, then the idioms, then real Python in files, imports, expressions and concurrency. Almost all of them are provable in a REPL or a ten-line script, because the point is to *see* the behaviour: a gotcha you have reproduced is one you will recognise at 2 a.m., and a gotcha you have only read about is one you will ship.
+[[languages/06-python/17-asyncio-in-depth|Lesson 17]] ended with the course turning from learning each mechanism to reproducing every trap on demand. That is what these eighteen exercises are: the same behaviours the lessons taught, rebuilt by your own hands in an order that walks the whole course again — the data model first, then the idioms, then real Python in files, imports, expressions and concurrency. Almost all of them are provable in a REPL or a ten-line script, because the point is to *see* the behaviour: a gotcha you have reproduced is one you will recognise at 2 a.m., and a gotcha you have only read about is one you will ship.
 
 ## Think of it like this
 <!-- bite: 7de0944e-c6b3-4c1f-864b-7a6ef63b18a7 -->
@@ -36,7 +36,7 @@ Think of it like a fire drill. Nobody learns where the exits are by reading the 
 ## Where we stopped
 <!-- bite: 39112086-0bbc-4709-a46d-d6581383108a -->
 
-`python-course/` holds lessons 01–17, ending with the five asyncio scripts from lesson 17 — `async_fetchers.py`, `structured_tasks.py`, `cancellation_timeouts.py`, `loop_freeze.py` and `async_protocols.py` — on top of everything from the earlier lessons. This lesson adds no new stage to that project: the eighteen exercises are short scratch probes, run in a REPL or in throwaway files, and anything worth keeping from them can stay in your notes beside the project rather than inside it. The project thread closes here; the reps are yours.
+`python-course/` holds [[languages/06-python/01-installing-and-setting-up-python|lesson 01]]–[[languages/06-python/17-asyncio-in-depth|lesson 17]], ending with the five asyncio scripts from [[languages/06-python/17-asyncio-in-depth|lesson 17]] — `async_fetchers.py`, `structured_tasks.py`, `cancellation_timeouts.py`, `loop_freeze.py` and `async_protocols.py` — on top of everything from the earlier lessons. This lesson adds no new stage to that project: the eighteen exercises are short scratch probes, run in a REPL or in throwaway files, and anything worth keeping from them can stay in your notes beside the project rather than inside it. The project thread closes here; the reps are yours.
 
 ## Seeing the exercise map
 <!-- bite: 615766b0-e0cd-4e7c-8b8c-a0d2068af58f -->
@@ -253,7 +253,7 @@ These drills reproduce CPython's behaviour specifically: identity tricks, consta
 ## Before moving on
 <!-- bite: a35801aa-d42d-4ac6-aaf0-71a44df47e13 -->
 
-Eighteen traps, each reproduced by your own hand, predicted before it ran and explained after: environments that isolate, names that alias, defaults that remember, scopes that decide early, hashes that refuse, generators that empty, tracebacks that lie, teardowns that skip, files that truncate, imports that half-load, patterns that explode, threads that wait and loops that freeze. The Python course thread — `python-course/` from lesson 01's first script to lesson 17's async protocols — is complete, and these exercises are its proof rather than its continuation.
+Eighteen traps, each reproduced by your own hand, predicted before it ran and explained after: environments that isolate, names that alias, defaults that remember, scopes that decide early, hashes that refuse, generators that empty, tracebacks that lie, teardowns that skip, files that truncate, imports that half-load, patterns that explode, threads that wait and loops that freeze. The Python course thread — `python-course/` from [[languages/06-python/01-installing-and-setting-up-python|lesson 01]]'s first script to [[languages/06-python/17-asyncio-in-depth|lesson 17]]'s async protocols — is complete, and these exercises are its proof rather than its continuation.
 
 **Done when** all eighteen have been attempted in the predict → run → explain order, and you can reproduce any one of them from a blank file without opening the solutions.
 

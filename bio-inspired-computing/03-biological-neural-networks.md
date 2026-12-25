@@ -206,7 +206,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: 4e2c2d33-2886-4738-8740-f0f2dd84d2a4 -->
 
-You can match the parts of a real and an artificial neuron, compute a neuron's output, explain the bias, and name the kinds of network and learning. **Next:** [[bio-inspired-computing/07-particle-swarm-optimisation|07 — Particle Swarm Optimisation]] (lessons 04 to 06 are not written yet).
+You can match the parts of a real and an artificial neuron, compute a neuron's output, explain the bias, and name the kinds of network and learning. **Next:** [[bio-inspired-computing/07-particle-swarm-optimisation|07 — Particle Swarm Optimisation]] ([[bio-inspired-computing/04-models-in-computational-neuroscience|lesson 04]] to [[bio-inspired-computing/06-biological-computation-in-bioinformatics|lesson 06]] are not written yet).
 
 ## Related
 <!-- bite: 14a3f80b-06ba-4e2f-9348-de43982af8aa -->

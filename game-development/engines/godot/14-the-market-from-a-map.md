@@ -9,7 +9,7 @@ id: bc153f97-0bbf-4bc6-85d4-13cd7dd492be
 ## Before you start
 <!-- bite: 29556f64-b3c9-42a2-a053-91a6fb21181d -->
 
-You have lesson 13's `market.tscn`: sky, sun, ground plane, camera, spinning box. The Canvas build's lesson 21 builds this same map in Three.js; here Godot builds it from nodes.
+You have [[game-development/engines/godot/13-into-3d|lesson 13]]'s `market.tscn`: sky, sun, ground plane, camera, spinning box. The Canvas build's [[game-development/libraries/canvas-threejs/22-the-market-as-a-grid/index|lesson 22]] builds this same map in Three.js; here Godot builds it from nodes.
 
 After this lesson you will be able to:
 
@@ -175,7 +175,7 @@ func _make_stall(world: Vector3, body_material: Material, awning_material: Mater
 	body.add_child(awning)
 ```
 
-Read the flow. `_place_market()` reads the file once, sizes the ground body and mesh from the real dimensions, then walks every cell exactly once: `#` becomes a stall body (three shared materials cycled by cell, so the market is striped but only six materials exist), and every non-`#` cell is recorded — spawn, exit, goat home, item positions as dictionaries, and every walkable cell centre in `floor_points` for the goat's wandering in lesson 17. `_ready()` then lifts the lesson-13 camera to $(0, 20, 16)$ looking down at the whole market for inspection; lesson 15 replaces it with a follow rig.
+Read the flow. `_place_market()` reads the file once, sizes the ground body and mesh from the real dimensions, then walks every cell exactly once: `#` becomes a stall body (three shared materials cycled by cell, so the market is striped but only six materials exist), and every non-`#` cell is recorded — spawn, exit, goat home, item positions as dictionaries, and every walkable cell centre in `floor_points` for the goat's wandering in [[game-development/engines/godot/17-goats-that-find-their-way|lesson 17]]. `_ready()` then lifts the lesson-13 camera to $(0, 20, 16)$ looking down at the whole market for inspection; [[game-development/engines/godot/15-a-third-person-character-and-camera|lesson 15]] replaces it with a follow rig.
 
 Press **F6**. The Output prints `Stalls: 63`.
 
@@ -257,7 +257,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Model answer: lesson 17's goat wanders by picking a random point from `floor_points` and pathing there. Centres are guaranteed inside open cells, a metre from any stall face, so a wander target never sits inside geometry; corners could be inside a stall's footprint.
+   Model answer: [[game-development/engines/godot/17-goats-that-find-their-way|lesson 17]]'s goat wanders by picking a random point from `floor_points` and pathing there. Centres are guaranteed inside open cells, a metre from any stall face, so a wander target never sits inside geometry; corners could be inside a stall's footprint.
 
    </details>
 
@@ -272,5 +272,5 @@ You're done when F6 shows the whole market from overhead, the Output reads `Stal
 <!-- bite: 6b90655a-e4f7-404b-9cd7-2f21da09cae0 -->
 
 - **Not run yet:** written from memory of Godot 4 and not run in the editor, so menu names may differ a little between versions. The map statistics (63 stalls, 12 × 10, item cells) are counted from `market.txt` itself, the shared file every build uses.
-- **Level:** beginner. Lesson 14 of [[game-development/engines/godot/index|Godot]].
+- **Level:** beginner. Part of [[game-development/engines/godot/index|Godot]].
 - **Written:** 2026-12-12.

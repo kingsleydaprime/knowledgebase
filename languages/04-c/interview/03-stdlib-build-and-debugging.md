@@ -109,7 +109,7 @@ A programme prints a total, then aborts on an assert. The total never reaches th
 **Strong answer covers:**
 
 - `stdout` is buffered: when it is not a terminal, output sits in a buffer until flush, normal exit, or the buffer fills; `abort()` ends the process without flushing, so the buffered total is discarded (the run below: the stdout file is empty, exit $134$).
-- `stderr` is unbuffered by the standard: the diagnostic line reaches the terminal immediately, which is why traces meant to survive a crash belong there — lesson 14's wrong-total trace survived its assert exactly this way.
+- `stderr` is unbuffered by the standard: the diagnostic line reaches the terminal immediately, which is why traces meant to survive a crash belong there — [[languages/04-c/14-debugging-and-tooling|lesson 14]]'s wrong-total trace survived its assert exactly this way.
 - C stdio moves bytes; it does not transcode. Encoding is the caller's contract: write the bytes your format states (UTF-8 if you say UTF-8), and locale-aware wide functions are a separate, opt-in part of the library, not a default that silently corrupts.
 - `fflush` before a deliberate crash, or writing the evidence to `stderr`, are the two honest fixes; hoping the flush happens is the third, dishonest one.
 - A failed `fprintf` returns a negative value and sets `errno`; checking return values is how a full disk becomes an error instead of a silently truncated report.
@@ -139,7 +139,7 @@ exit:134   (signal 6, under timeout; the buffer was never flushed)
 ### Touch a header: what rebuilds, and who knew?
 <!-- q: interview id="6fab0017" level="intermediate" hot="2" -->
 
-In a Make build with `-MMD -MP`, I touch `include/demo/a.h`. Which objects recompile? Then the same question for the menu project in lesson 13, and explain where Make's knowledge came from.
+In a Make build with `-MMD -MP`, I touch `include/demo/a.h`. Which objects recompile? Then the same question for the menu project in [[languages/04-c/13-build-systems|lesson 13]], and explain where Make's knowledge came from.
 
 <details><summary>Strong answer</summary>
 
@@ -147,7 +147,7 @@ In a Make build with `-MMD -MP`, I touch `include/demo/a.h`. Which objects recom
 
 - Exactly the dependents: objects whose translation units include the header — in the scratch run below, touching `a.h` recompiles `main.o` and `a.o` only, and `b.o` is untouched; touching `b.h` recompiles `main.o` and `b.o`.
 - Make did not know that from the Makefile alone: `-MMD` makes the compiler emit a `.d` file per object naming every header it actually opened, `-MP` adds dummy targets so a deleted header cannot break the build, and `-include` pulls those files in.
-- Lesson 13's measured menu sets match the shape: touching `prices.h` rebuilt `main.o` and `prices.o`; touching `stack.h` rebuilt `main.o` and `stack.o` (plus `test_stack.o` under CMake, which tracks the test target too).
+- [[languages/04-c/13-build-systems|Lesson 13]]'s measured menu sets match the shape: touching `prices.h` rebuilt `main.o` and `prices.o`; touching `stack.h` rebuilt `main.o` and `stack.o` (plus `test_stack.o` under CMake, which tracks the test target too).
 - The relink always follows a recompiled object: the binary depends on all objects, so one rebuilt object newer than the binary relinks it even when other objects stand.
 - Hand-maintained header lists in the Makefile rot silently — a missed dependency builds stale objects that look exactly like success.
 
@@ -163,7 +163,7 @@ gcc build/main.o build/a.o build/b.o -o demo
 
 **Follow-up:** `make -n` printed the rebuild set but you touched the header, ran only the dry run, and the next real build rebuilt *more* than expected. Why?
 
-**Detail worth adding:** Timestamps: a dry run changes no output files, so the header stays newer than every object; the next touch (or the same touch, still unresolved) keeps matching the rule. Lesson 13's protocol is to run the real build after each touch so each measured set is taken from an up-to-date tree ([[languages/04-c/13-build-systems|Build Systems]]).
+**Detail worth adding:** Timestamps: a dry run changes no output files, so the header stays newer than every object; the next touch (or the same touch, still unresolved) keeps matching the rule. [[languages/04-c/13-build-systems|Lesson 13]]'s protocol is to run the real build after each touch so each measured set is taken from an up-to-date tree ([[languages/04-c/13-build-systems|Build Systems]]).
 
 **Revise:** [[languages/04-c/13-build-systems|Build Systems]].
 
@@ -172,7 +172,7 @@ gcc build/main.o build/a.o build/b.o -o demo
 ### CMake targets and the out-of-source habit
 <!-- q: interview id="31760eda" level="intermediate" hot="1" -->
 
-Why describe a C project to CMake as targets instead of file lists, configure into a separate folder, and what two settings did the recording machine force into lesson 13's file?
+Why describe a C project to CMake as targets instead of file lists, configure into a separate folder, and what two settings did the recording machine force into [[languages/04-c/13-build-systems|lesson 13]]'s file?
 
 <details><summary>Strong answer</summary>
 
@@ -182,7 +182,7 @@ Why describe a C project to CMake as targets instead of file lists, configure in
 - Out-of-source (`cmake -S . -B build`) keeps generated files in `build/`, so the source tree stays clean and the same sources can be configured twice without either polluting the other.
 - `CMAKE_C_EXTENSIONS OFF` was forced by evidence: without it the recorded compile line read `-std=gnu17` (the GNU dialect); with the standard required and extensions off, it reads `-std=c17`, the dialect this subject compiles with everywhere.
 - `CMAKE_EXPORT_COMPILE_COMMANDS ON` writes `compile_commands.json`, whose first line carries `-std=c17` — the file editor tooling (clangd, absent here) reads to learn include paths and defines.
-- The capstone in lessons 15–17 used exactly this shape: a `logwatch` library target, the `logwatch-c` executable, a bench executable, and `ctest` passing its one test (run below, from that build).
+- The capstone in [[languages/04-c/15-capstone-1-the-logwatch-c-pipeline|lesson 15]]–[[languages/04-c/17-capstone-3-the-report-tests-and-benchmark|lesson 17]] used exactly this shape: a `logwatch` library target, the `logwatch-c` executable, a bench executable, and `ctest` passing its one test (run below, from that build).
 
 ```bash
 cmake -S . -B build-cmake
@@ -237,7 +237,7 @@ semi_check.c:2:16: error: expected ';' before '}' token
 
 **Follow-up:** Why not just add `-w` and silence the forty lines?
 
-**Detail worth adding:** Because the first line was the only real bug and the silence buries the next real one: lesson 14's warning programme ran correctly-looking output (`bump=5`) from a shadowed variable the warning had already named. `-Werror` in CI makes the policy mechanical — warnings stop the build before they become folklore ([[languages/04-c/14-debugging-and-tooling|Debugging and Tooling]]).
+**Detail worth adding:** Because the first line was the only real bug and the silence buries the next real one: [[languages/04-c/14-debugging-and-tooling|lesson 14]]'s warning programme ran correctly-looking output (`bump=5`) from a shadowed variable the warning had already named. `-Werror` in CI makes the policy mechanical — warnings stop the build before they become folklore ([[languages/04-c/14-debugging-and-tooling|Debugging and Tooling]]).
 
 **Revise:** [[languages/04-c/14-debugging-and-tooling|Debugging and Tooling]].
 
@@ -297,7 +297,7 @@ A total computes $4300$ where $7300$ is expected. With asserts on, the programme
 - The recorded shape below: the assert fires (exit $134$, signal $6$) with the `stdout` total line lost to buffering, the `stderr` trace surviving; under `-DNDEBUG` the same wrong $4300$ prints and the exit is $0$ — the assert was the only loud failure.
 - Correctness checks that must always hold are written out in full (`if (...) return -1;`), never as asserts, because a build flag must not be able to delete your guard.
 - Side effects inside `assert` (`assert(pop(&x))`) are the darker trap: they vanish too, taking the behaviour the rest of the programme depended on.
-- Trace to `stderr`, assert while debugging, then delete the trace and keep the fix — lesson 14's loop condition from `len > 1` to `len > 0`.
+- Trace to `stderr`, assert while debugging, then delete the trace and keep the fix — [[languages/04-c/14-debugging-and-tooling|lesson 14]]'s loop condition from `len > 1` to `len > 0`.
 
 ```c
 int total = 1800 + 2500;
@@ -328,9 +328,9 @@ assert_check: assert_check.c:7: main: Assertion `total == 7300' failed.   exit:1
 
 **Strong answer covers:**
 
-- Build the booker yourself: wrap the allocation calls (lesson 08's counting harness, run below) so every block adds its bytes and every free subtracts; a leak is then a number that refuses to return to $0$, not a feeling.
+- Build the booker yourself: wrap the allocation calls ([[languages/04-c/08-memory-management|lesson 08]]'s counting harness, run below) so every block adds its bytes and every free subtracts; a leak is then a number that refuses to return to $0$, not a feeling.
 - The recorded harness numbers: $1$ block $6$ bytes after the kept allocation, $2$ blocks $106$ bytes after a deliberate $100$-byte loss, and after freeing the kept block $1$ block $100$ bytes remains — the lost hundred, counted exactly.
-- The same instrument proves absence: lesson 08's full trace ends $0$ blocks, $0$ bytes after both frees, and the capstone's `lw_` counters assert the same at every `main` exit.
+- The same instrument proves absence: [[languages/04-c/08-memory-management|lesson 08]]'s full trace ends $0$ blocks, $0$ bytes after both frees, and the capstone's `lw_` counters assert the same at every `main` exit.
 - The harness counts only calls routed through it — the lesson's own caveat — so it is evidence about your code paths, not about library internals.
 - Inventing a Valgrind report here would be fabrication: Valgrind is absent (`which valgrind` finds nothing, checked once) and the sanitizer linker failure is quoted in the debugging lesson instead of a report being paraphrased.
 
@@ -408,7 +408,7 @@ beans whole=3 bump=5
 
 **Follow-up:** The fixed programme prints `bump=6`. Summarise the method, not the fix.
 
-**Detail worth adding:** Read each warning as a question the compiler could not answer itself — did you mean shadowing, narrowing, discarding? — then make the code answer it in text (rename, cast, qualify) rather than silencing the flag. That is also why lesson 14 widens the flag set beyond `-Wall -Wextra` for serious builds ([[languages/04-c/14-debugging-and-tooling|Debugging and Tooling]]).
+**Detail worth adding:** Read each warning as a question the compiler could not answer itself — did you mean shadowing, narrowing, discarding? — then make the code answer it in text (rename, cast, qualify) rather than silencing the flag. That is also why [[languages/04-c/14-debugging-and-tooling|lesson 14]] widens the flag set beyond `-Wall -Wextra` for serious builds ([[languages/04-c/14-debugging-and-tooling|Debugging and Tooling]]).
 
 **Revise:** [[languages/04-c/14-debugging-and-tooling|Debugging and Tooling]].
 
@@ -419,4 +419,4 @@ beans whole=3 bump=5
 - [[languages/04-c/interview/01-the-language-and-pointers|The Language and Pointers]] — the first round
 - [[languages/04-c/interview/02-memory-layout-and-ub|Memory Layout and Undefined Behaviour]] — the middle round
 
-*Source: [reference] — code run under gcc 16.2.1 `-std=c17 -Wall -Wextra` (widened flags where the question says so) on the recording machine; clang diagnostics are labelled absent, Make/CMake/gdb evidence is from real runs in lessons 13–14 and the capstone build, and no sanitizer or Valgrind output is quoted because neither runs here.*
+*Source: [reference] — code run under gcc 16.2.1 `-std=c17 -Wall -Wextra` (widened flags where the question says so) on the recording machine; clang diagnostics are labelled absent, Make/CMake/gdb evidence is from real runs in [[languages/04-c/13-build-systems|lesson 13]]–[[languages/04-c/14-debugging-and-tooling|lesson 14]] and the capstone build, and no sanitizer or Valgrind output is quoted because neither runs here.*

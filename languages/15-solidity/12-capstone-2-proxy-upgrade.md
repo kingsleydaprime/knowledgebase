@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What this walkthrough is
 <!-- bite: b1d01c98-6e07-480e-a1d8-426628b49668 -->
 
-Lesson 08 taught why the proxy exists: immutable code holding money cannot be patched, so logic lives behind a stable address and can be swapped. This capstone performs that swap on MamaTill, as independent assembly — **the upgrade is specified here, the slot map computed, and the fragments labelled written-not-run, because no compiler or chain exists on this machine to perform it.** What you can verify line by line is the arithmetic that decides whether the swap is safe: where every variable sits before, and where it sits after.
+[[languages/15-solidity/08-upgradeability-and-proxies-in-solidity|Lesson 08]] taught why the proxy exists: immutable code holding money cannot be patched, so logic lives behind a stable address and can be swapped. This capstone performs that swap on MamaTill, as independent assembly — **the upgrade is specified here, the slot map computed, and the fragments labelled written-not-run, because no compiler or chain exists on this machine to perform it.** What you can verify line by line is the arithmetic that decides whether the swap is safe: where every variable sits before, and where it sits after.
 
 ## Think of it like this
 <!-- bite: 8b9738b4-6ef2-4a37-9d6a-7d29f7309a0d -->
@@ -59,7 +59,7 @@ Assemble to this spec, as with the token before it:
 ## Step 2: V1 as it stands
 <!-- bite: c38f1466-a7ef-449f-a510-f9ddfd6c49eb -->
 
-MamaTill's layout from lesson 08, recomputed slot by slot for this capstone with the packing rule of lesson 03. `paused` takes $1$ byte at slot $0$, offset $0$; `collectionCount` takes $8$ bytes at offset $1$; the two totals take slots $1$ and $2$ whole; slots $3$, $4$ and $5$ reserve the balances mapping, the customers mapping and the history length; the guard flag appended in lesson 04 sits at slot $6$, offset $0$, one byte. Eight declarations, seven slots used, slot $0$ carrying $23$ free bytes. Worked example 1 lays it out in full.
+MamaTill's layout from [[languages/15-solidity/08-upgradeability-and-proxies-in-solidity|lesson 08]], recomputed slot by slot for this capstone with the packing rule of [[languages/15-solidity/03-storage-memory-calldata|lesson 03]]. `paused` takes $1$ byte at slot $0$, offset $0$; `collectionCount` takes $8$ bytes at offset $1$; the two totals take slots $1$ and $2$ whole; slots $3$, $4$ and $5$ reserve the balances mapping, the customers mapping and the history length; the guard flag appended in [[languages/15-solidity/04-functions-modifiers-visibility|lesson 04]] sits at slot $6$, offset $0$, one byte. Eight declarations, seven slots used, slot $0$ carrying $23$ free bytes. Worked example 1 lays it out in full.
 
 **Done when** you can place all eight V1 declarations from memory, offsets included.
 
@@ -73,14 +73,14 @@ The appends, computed the same way. Slot $6$ holds one guard byte with $31$ byte
 ## Step 4: The proxy's own slot, and one-time setup
 <!-- bite: 5a3d8f4c-1141-4849-9902-9b05a817a41e -->
 
-The proxy keeps the implementation address far from the sequential layout, at the ERC-1967 slot: the Keccak-256 of the label `eip1967.proxy.implementation`, minus one. The diagram script computes it and asserts the published value beginning `360894a1` — a slot numbered in the hundreds of thousands of trillions, above the sequential slots $0$ to $8$ by an unbridgeable margin. Setup is one-time by construction: V1 initialised the proxy at version $1$, the upgrade reinitialises to $2$, and the guard reverts on any second run — modelled in worked example 4. The implementation's own constructor disables its initialisers, the Parity lesson of lesson 08, so its storage can never be taken over directly.
+The proxy keeps the implementation address far from the sequential layout, at the ERC-1967 slot: the Keccak-256 of the label `eip1967.proxy.implementation`, minus one. The diagram script computes it and asserts the published value beginning `360894a1` — a slot numbered in the hundreds of thousands of trillions, above the sequential slots $0$ to $8$ by an unbridgeable margin. Setup is one-time by construction: V1 initialised the proxy at version $1$, the upgrade reinitialises to $2$, and the guard reverts on any second run — modelled in worked example 4. The implementation's own constructor disables its initialisers, the Parity lesson of [[languages/15-solidity/08-upgradeability-and-proxies-in-solidity|lesson 08]], so its storage can never be taken over directly.
 
 **Done when** you can derive the slot's recipe in words and name the two guards that make setup run once.
 
 ## Step 5: Transparent or UUPS — chosen honestly
 <!-- bite: 45acd3c4-9c78-4d9a-9d19-b49ad25a7d04 -->
 
-Two patterns route the call. A **transparent** proxy checks the caller: the owner reaches the admin functions, everyone else is delegated — simple to reason about, at the price of an extra check on paths that matter. A **UUPS** proxy keeps the upgrade function in the implementation itself: the proxy is smaller, but the live logic carries the power to replace itself, so an unguarded upgrade function is total compromise. Neither pattern was run for this lesson — both are described here as the fragments and cautions of lesson 08 present them, and the choice is recorded as a tradeoff with its cost named, not as a result. The walkthrough below assumes the owner-gated upgrade either pattern requires.
+Two patterns route the call. A **transparent** proxy checks the caller: the owner reaches the admin functions, everyone else is delegated — simple to reason about, at the price of an extra check on paths that matter. A **UUPS** proxy keeps the upgrade function in the implementation itself: the proxy is smaller, but the live logic carries the power to replace itself, so an unguarded upgrade function is total compromise. Neither pattern was run for this lesson — both are described here as the fragments and cautions of [[languages/15-solidity/08-upgradeability-and-proxies-in-solidity|lesson 08]] present them, and the choice is recorded as a tradeoff with its cost named, not as a result. The walkthrough below assumes the owner-gated upgrade either pattern requires.
 
 **Done when** you can state what each pattern spends and what each one risks, in one sentence each.
 
@@ -105,7 +105,7 @@ Computed with the packing rule — smaller values share a slot from offset $0$ u
 2. `collectionCount`, $8$ bytes: fits, slot $0$, offset $1$. Used: $1 + 8 = 9$; free bytes $32 - 9 = 23$.
 3. `totalCollected`, $32$ bytes: $23$ free is not enough — slot $1$, offset $0$.
 4. `totalWithdrawn`, $32$ bytes: slot $2$, offset $0$. Then the three reservations: balances slot $3$, customers slot $4$, history length slot $5$.
-5. `guardFlag`, $1$ byte: slot $6$, offset $0$ — the append lesson 04 made, still the last V1 word.
+5. `guardFlag`, $1$ byte: slot $6$, offset $0$ — the append [[languages/15-solidity/04-functions-modifiers-visibility|lesson 04]] made, still the last V1 word.
 
 ## Seeing the slot map before and after
 <!-- bite: f18fd214-5d86-43dd-94eb-e8f5e6618aa7 -->

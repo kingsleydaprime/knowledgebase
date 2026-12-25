@@ -256,7 +256,7 @@ git branch -d docs/contributing
 git switch -c feat/price-suya
 ```
 
-Ada added suya in lesson 10 but no price. Add `suya,1000` to `prices.csv`, check, commit `feat: price suya at 1000`, then push the branch so Ada could look at it:
+Ada added suya in [[git/10-remotes-and-collaboration|lesson 10]] but no price. Add `suya,1000` to `prices.csv`, check, commit `feat: price suya at 1000`, then push the branch so Ada could look at it:
 
 ```bash
 git push -u origin feat/price-suya
@@ -364,4 +364,4 @@ A branching strategy is a team's agreement about how work reaches `main`. GitHub
 ## About this lesson
 <!-- bite: 4d889b7f-2cac-4e18-a2e0-7f7536403fc8 -->
 
-**Level:** Intermediate. **Covers:** GitHub Flow, the forking workflow, and the branch naming convention that goes with them. Part 1 of 2 on branching strategies. **Position:** Lesson 19 of 28, step 13 of the practice repository.
+**Level:** Intermediate. **Covers:** GitHub Flow, the forking workflow, and the branch naming convention that goes with them. Part 1 of 2 on branching strategies. **Position:** Step 13 of the practice repository.

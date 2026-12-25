@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What a scene is
 <!-- bite: b718015d-9c66-4a3c-8224-7c1d8b996758 -->
 
-A scene is a tree of nodes saved in one file. The one you saved in lesson 01, `main.tscn`, has a single node in it. Now we add a sky, a box for Ada, and a script that says hello.
+A scene is a tree of nodes saved in one file. The one you saved in [[game-development/engines/godot/01-installing-and-setting-up-godot|lesson 01]], `main.tscn`, has a single node in it. Now we add a sky, a box for Ada, and a script that says hello.
 
 Godot's editor is a tree editor. The **Scene** panel on the top left is the tree: the root node at the top, and every node hanging under the node it belongs to. Saving the scene writes that whole tree into `main.tscn`, which is a text file. Running the game means Godot builds the tree in memory and starts it.
 
@@ -35,7 +35,7 @@ Godot's 2D coordinates start at the top-left corner and $y$ grows **downwards**,
 
 1. **Node**: A node is one piece of the game — something that can draw, move, collide or hold other nodes. Every node has a type, like `Node2D` or `ColorRect`, and a position.
 2. **Scene**: A scene is a saved tree of nodes. A whole level, one character, or a menu can each be their own scene, and a scene can contain another scene inside it.
-3. **ColorRect**: A ColorRect is a node that draws one solid rectangle. It is the box we draw Ada with until she gets real sprites in lesson 08.
+3. **ColorRect**: A ColorRect is a node that draws one solid rectangle. It is the box we draw Ada with until she gets real sprites in [[game-development/engines/godot/08-sprites-and-animation|lesson 08]].
 4. **Script**: A script is GDScript code attached to a node. When the node enters the tree, Godot calls the script's `_ready()` function once.
 
 ## Step 1: draw the sky
@@ -62,7 +62,7 @@ Add a second `ColorRect` child of the root, rename it `Ada`, and set:
 - **Size** $(20, 28)$;
 - **Color** hex `2B6CB0`, a strong blue.
 
-Ada's box now spans $x = 38$ to $58$ and $y = 228$ to $256$. Because $y$ grows downwards, $y = 228$ in a 352-high viewport is in the lower part of the screen — she stands near the ground line, ready for the level that comes in lesson 06.
+Ada's box now spans $x = 38$ to $58$ and $y = 228$ to $256$. Because $y$ grows downwards, $y = 228$ in a 352-high viewport is in the lower part of the screen — she stands near the ground line, ready for the level that comes in [[game-development/engines/godot/06-the-level-as-a-tilemap|lesson 06]].
 
 **Done when** a blue box stands on the blue sky in the lower left of the viewport.
 
@@ -160,5 +160,5 @@ You're done when F5 shows the sky and Ada and the Output panel prints the messag
 <!-- bite: 6e9e5629-f4d3-4483-ade0-71e68900381a -->
 
 - **Not run yet:** written from memory of Godot 4 and not run, so menu names may differ a little between versions.
-- **Level:** beginner. Lesson 02 of [[game-development/engines/godot/index|Godot]].
+- **Level:** beginner. Part of [[game-development/engines/godot/index|Godot]].
 - **Written:** 2026-12-12.

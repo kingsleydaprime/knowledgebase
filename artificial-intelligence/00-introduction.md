@@ -11,14 +11,14 @@ id: 3843b066-bc37-47ff-837d-ff322137e49b
 
 Nothing beyond school maths is needed to start. A few lessons use simple sums and the idea of a tree, a diagram that branches. Graphs, queues and stacks from [[dsa/index|Data Structures and Algorithms]] make the search lessons feel familiar, but they explain everything they use.
 
-Before lesson 01, think of one familiar intelligent-seeming system: finding a route, playing a computer game, building a clash-free timetable. You do not need to analyse it here.
+Before [[artificial-intelligence/01-foundations/01-what-ai-is|lesson 01]], think of one familiar intelligent-seeming system: finding a route, playing a computer game, building a clash-free timetable. You do not need to analyse it here.
 
 By the end of this lesson you can:
 
 - say in your own words what this subject is about;
 - say how it differs from the learning side of AI;
 - name its sections in order;
-- say what you will have done, and what to have ready before lesson 01.
+- say what you will have done, and what to have ready before [[artificial-intelligence/01-foundations/01-what-ai-is|lesson 01]].
 
 ## What artificial intelligence is
 <!-- bite: eab355b1-758e-4215-bcb7-2dfeb0beb4f9 -->
@@ -97,7 +97,7 @@ Try each one before you open the answer.
 
 This subject is the classical side of artificial intelligence: describe a problem in named parts, then search, reason, plan or play from that description.
 
-**Done when** you can summarise in your own words what this subject is about, name its sections, and say what you will have done. Have ready before lesson 01: school maths, a branching tree, and one familiar system.
+**Done when** you can summarise in your own words what this subject is about, name its sections, and say what you will have done. Have ready before [[artificial-intelligence/01-foundations/01-what-ai-is|lesson 01]]: school maths, a branching tree, and one familiar system.
 
 **Next:** [[artificial-intelligence/01-foundations/01-what-ai-is|01 — What Artificial Intelligence Is]] — the definition, the two families of AI, and the areas of the field.
 
@@ -105,9 +105,9 @@ This subject is the classical side of artificial intelligence: describe a proble
 <!-- bite: 9d041915-3445-41f1-a1ea-79f2229e168b -->
 
 - [[artificial-intelligence/index|Artificial Intelligence]] — the subject index, with every section and checkpoint in reading order.
-- [[artificial-intelligence/01-foundations/01-what-ai-is|01 — What Artificial Intelligence Is]] — lesson 01, where the definition and families are taught properly.
+- [[artificial-intelligence/01-foundations/01-what-ai-is|01 — What Artificial Intelligence Is]] — [[artificial-intelligence/01-foundations/01-what-ai-is|lesson 01]], where the definition and families are taught properly.
 
 ## About this lesson
 <!-- bite: e0619b21-2d59-42c0-b448-fd116e9a0e18 -->
 
-**Level:** introductory, no maths needed to begin. **Covers:** what this subject is about, its classical neighbours, and the route through eight sections. **Sources:** the Artificial Intelligence subject index and lesson 01.
+**Level:** introductory, no maths needed to begin. **Covers:** what this subject is about, its classical neighbours, and the route through eight sections. **Sources:** the Artificial Intelligence subject index and [[artificial-intelligence/01-foundations/01-what-ai-is|lesson 01]].

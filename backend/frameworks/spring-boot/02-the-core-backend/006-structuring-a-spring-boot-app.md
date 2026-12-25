@@ -802,4 +802,4 @@ Each class now has one job: controllers talk HTTP, services hold rules, reposito
 <!-- bite: c3f63db4-56cb-4369-9a30-90078e82e290 -->
 
 - **Run:** 2026-12-24, on Spring Boot 4.2.1 and Java 21.0.13. The full project was built from the blocks above and every route was called: 3 plates of beans cost 3600, a finished dish and 21 plates were refused with 422, and an unknown order answered 404.
-- **Level:** Intermediate. Lesson 06 of [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers feature packages, the controller/service/repository layers with stereotype annotations, constructor injection against interfaces, services throwing named exceptions the advice shapes, and the application class as scan base — building the graph versus starting the server.
+- **Level:** Intermediate. Part of [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers feature packages, the controller/service/repository layers with stereotype annotations, constructor injection against interfaces, services throwing named exceptions the advice shapes, and the application class as scan base — building the graph versus starting the server.

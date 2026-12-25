@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What model building is
 <!-- bite: bc9ad457-7345-490f-b12a-46bc70d9ffd7 -->
 
-Lesson 26 ended with two finished models. But how do you turn a messy problem into one? Lessons 09 and 10 gave the twelve-step and ten-step versions of the whole study. This lesson uses an eight-step version, which is the same journey seen from the modeller's desk. Each step feeds the next, and you often go back a step when something doesn't fit.
+[[systems-simulation/26-gpss-2|Lesson 26]] ended with two finished models. But how do you turn a messy problem into one? [[systems-simulation/09-the-simulation-study-1|Lesson 09]] and [[systems-simulation/10-the-simulation-study-2|lesson 10]] gave the twelve-step and ten-step versions of the whole study. This lesson uses an eight-step version, which is the same journey seen from the modeller's desk. Each step feeds the next, and you often go back a step when something doesn't fit.
 
 This lesson covers the eight steps and goes deep on the first one, because exam case questions mostly test it.
 
@@ -45,7 +45,7 @@ Model building is that journey with discipline: questions before shopping, tasti
 <!-- bite: 8dd5e56a-f05a-4d51-bdef-a45fe4973aa6 -->
 
 1. **Problem analysis and information collection.** Study the problem: the input parameters, the performance measures you care about, how parameters and variables relate, and the rules for how the parts operate. Write it down as flow diagrams, hierarchy trees, a narrative, or whatever communicates best.
-2. **Data collection.** Gather data to estimate the input parameters, and make assumptions about the distributions of the random variables. This leads into input analysis (lessons 29–31).
+2. **Data collection.** Gather data to estimate the input parameters, and make assumptions about the distributions of the random variables. This leads into input analysis ([[systems-simulation/29-input-analysis-1|lesson 29]]–[[systems-simulation/31-input-analysis-3|lesson 31]]).
 3. **Model construction.** Build the model and implement it as a computer program, for example in Arena.
 4. **Model verification.** Check it is built correctly: it matches its specification and does what it should.
 ## The eight steps: checking and using the model
@@ -58,7 +58,7 @@ The last four steps check the model against reality, then use it.
 7. **Output analysis.** Analyse the results logically and statistically, for example to pick the best of several designs.
 8. **Final recommendations.** Turn the analysis into recommendations for the real problem.
 
-Steps 4 and 5 get their own part (lessons 33–35), because they are where credibility is won or lost.
+Steps 4 and 5 get their own part ([[systems-simulation/33-verification-and-validation-1|lesson 33]]–[[systems-simulation/35-verification-and-validation-3|lesson 35]]), because they are where credibility is won or lost.
 
 ## Step 1 in practice
 <!-- bite: 63582125-4b25-4a50-95c6-caeb6a40638e -->
@@ -294,7 +294,7 @@ Name the step, picture or question from the case itself before you open the answ
 
    <details><summary>Answer</summary>
 
-   Verification, then validation: built right first, then the right model, exactly as in lessons 09–10's lists.
+   Verification, then validation: built right first, then the right model, exactly as in [[systems-simulation/09-the-simulation-study-1|lesson 09]]–[[systems-simulation/10-the-simulation-study-2|lesson 10]]'s lists.
 
    </details>
 
@@ -314,7 +314,7 @@ You can list the eight steps, carry out problem analysis, and write good study q
 
 **Level:** Beginner. **Covers:** the eight model-building steps, the step 1 sequence, three ways to represent a model, and the What/How/Why/Can/Does/Should questions.
 
-**Where it sits:** lesson 27 of 49, part 1 of 2 on model building.
+**Where it sits:** part 1 of 2 on model building.
 
 **Source:** the author's own SSG 517 study notes, sections 5 and 9 (Q5). The cafeteria quiz question is added for this lesson.
 

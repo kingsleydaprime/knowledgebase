@@ -26,9 +26,9 @@ After this lesson you will be able to:
 ## What attacker types are
 <!-- bite: 40fa3c84-c2b7-4174-adee-83b0da53af62 -->
 
-Lesson 01 called a threat "someone or something that could cause harm". This lesson is about the *someone*. The word "hacker" in films means a hooded genius. Real attackers are mostly much more ordinary: programs that try every door, criminals running a business, and sometimes people who already have a key.
+[[cybersecurity/01-fundamentals/01-what-is-cybersecurity|Lesson 01]] called a threat "someone or something that could cause harm". This lesson is about the *someone*. The word "hacker" in films means a hooded genius. Real attackers are mostly much more ordinary: programs that try every door, criminals running a business, and sometimes people who already have a key.
 
-Knowing which of them is realistic for you is what keeps security sensible. A food app doesn't need defences built for spies, and a bank can't get away with defences built for bored teenagers. By the end you'll have Mama Put's realistic attackers listed, ready for the threat model in lesson 05.
+Knowing which of them is realistic for you is what keeps security sensible. A food app doesn't need defences built for spies, and a bank can't get away with defences built for bored teenagers. By the end you'll have Mama Put's realistic attackers listed, ready for the threat model in [[cybersecurity/01-fundamentals/05-threat-modeling|lesson 05]].
 
 ## Think of it like this
 <!-- bite: 0e3c5c20-98c6-4347-b8f1-19fe3f15551b -->
@@ -102,7 +102,7 @@ Different attackers need different defences, and money spent on the wrong ones i
 1. **Over-defending:** a small business buying expensive tools built for nation-state attacks, while its staff still share one admin password and nothing is patched. The bots walk in through the basics.
 2. **Under-defending:** a bank or a payments company acting like nobody would target it specifically. Criminals with real budgets *will*, and basics aren't enough for them.
 
-So the question to ask is: **who would realistically attack us, why, and with what?** The answer tells you which defences come first. Lesson 05 makes this a formal step, called threat modelling, and this lesson's list is its starting point.
+So the question to ask is: **who would realistically attack us, why, and with what?** The answer tells you which defences come first. [[cybersecurity/01-fundamentals/05-threat-modeling|Lesson 05]] makes this a formal step, called threat modelling, and this lesson's list is its starting point.
 
 ## Worked example — who would really attack Mama Put?
 <!-- bite: 8649e067-8002-4d3a-a850-3ed5570e13f5 -->
@@ -218,7 +218,7 @@ Try each one before you open the answer.
 ## Practice — your attackers, ranked
 <!-- bite: 630d0dfe-01c3-4263-a0bc-27c5350611a3 -->
 
-**Task.** Do the worked example for the app or organisation you used in lesson 01's practice.
+**Task.** Do the worked example for the app or organisation you used in [[cybersecurity/01-fundamentals/01-what-is-cybersecurity|lesson 01]]'s practice.
 
 1. Go through the six kinds of attacker. For each, write whether they'd realistically bother, and what they'd want.
 2. Circle your top three.
@@ -229,7 +229,7 @@ Try each one before you open the answer.
 
 Here is how you know the task is finished.
 
-**Done when:** every one of the six has a yes or no with a reason, your top three each have two defences, and at least one defence is aimed at insiders. Keep it for lesson 05.
+**Done when:** every one of the six has a yes or no with a reason, your top three each have two defences, and at least one defence is aimed at insiders. Keep it for [[cybersecurity/01-fundamentals/05-threat-modeling|lesson 05]].
 
 ## Before moving on
 <!-- bite: 7492b3a2-2b32-4e04-ae8b-e9daffe74ef1 -->

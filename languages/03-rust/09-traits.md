@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What traits are
 <!-- bite: 45914868-59b6-47f1-bd02-66d2d1b46845 -->
 
-Lesson 08 ended with behaviour wearing a type's name: to print an error for a person, the enum signed a promise called `Display`; to convert into it, a promise called `From`. But what is that promise, once you look at it directly? A trait is a list of abilities — methods a type must provide, with some abilities already filled in as defaults. A type takes the job by writing an implementation that says, in so many words, "I can do these tasks" — and the compiler then checks the claim everywhere the ability is asked for. Everything else in this lesson is the fine print of that signing: who is allowed to sign for whom, what the compiler derives for free, and two ways of calling the methods once the promise exists.
+[[languages/03-rust/08-error-handling-in-practice|Lesson 08]] ended with behaviour wearing a type's name: to print an error for a person, the enum signed a promise called `Display`; to convert into it, a promise called `From`. But what is that promise, once you look at it directly? A trait is a list of abilities — methods a type must provide, with some abilities already filled in as defaults. A type takes the job by writing an implementation that says, in so many words, "I can do these tasks" — and the compiler then checks the claim everywhere the ability is asked for. Everything else in this lesson is the fine print of that signing: who is allowed to sign for whom, what the compiler derives for free, and two ways of calling the methods once the promise exists.
 
 ## Think of it like this
 <!-- bite: c2ae932d-320a-47b3-a6ea-c940c005a896 -->
@@ -33,7 +33,7 @@ Think of a job advert at the counter. The advert lists the tasks: greet the cust
 ## Where we stopped
 <!-- bite: b9d8e1c1-5a7e-43c5-91b6-6896616240e6 -->
 
-`bill/src/main.rs` holds the lesson 08 program: the quantity loader failing through `BillError`, with `Display`, `source()` and `From` written by hand. `bill-experiments/` holds the error projects and check programmes from lesson 08. This lesson rewrites `main.rs` around a `Summary` trait signed by an `Order` and an `Article`, called statically and dynamically, and runs the derivable traits, associated types and blanket impls as experiments.
+`bill/src/main.rs` holds the [[languages/03-rust/08-error-handling-in-practice|lesson 08]] program: the quantity loader failing through `BillError`, with `Display`, `source()` and `From` written by hand. `bill-experiments/` holds the error projects and check programmes from [[languages/03-rust/08-error-handling-in-practice|lesson 08]]. This lesson rewrites `main.rs` around a `Summary` trait signed by an `Order` and an `Article`, called statically and dynamically, and runs the derivable traits, associated types and blanket impls as experiments.
 
 ## Terms used in this lesson
 <!-- bite: 46d24ed7-560b-4d48-96bd-be9fb82ddfe5 -->
@@ -211,7 +211,7 @@ error[E0117]: only traits defined in the current crate can be implemented for ty
 ## The orphan rule: the newtype workaround
 <!-- bite: 5feeabed-1a85-4f57-9cc8-4fcc3ad7941f -->
 
-The workaround is the **newtype** pattern from lesson 06, run whole as `bill-experiments/wrapper_check.rs` with `rustc wrapper_check.rs && ./wrapper_check`, its `main` printing the wrapper over `jollof` and `beans`:
+The workaround is the **newtype** pattern from [[languages/03-rust/06-structs-enums-and-pattern-matching|lesson 06]], run whole as `bill-experiments/wrapper_check.rs` with `rustc wrapper_check.rs && ./wrapper_check`, its `main` printing the wrapper over `jollof` and `beans`:
 
 ```rust
 use std::fmt;
@@ -740,7 +740,7 @@ bill-experiments/
 ## Tradeoffs, limits and extensions
 <!-- bite: 6eb5c922-a7b9-4f7d-8840-c7c2be21a671 -->
 
-Explicitness is the whole trade. Because every promise is an `impl` block in the source, a type's abilities are greppable and a crate boundary cannot silently grow new behaviour — and the same explicitness means retrofitting an ability onto two hundred existing types writes two hundred blocks, where Go's implicit satisfaction would have taken none. The orphan rule extends that trade to the ecosystem: no two crates can fight over the same promise, at the price of the wrapper dance for foreign pairs. Dispatch splits the cost differently again — static stamps copies the optimiser can see through, paid in binary size and compile time, while dynamic keeps one copy and a lookup. The picture in this lesson counts copies because that is what can be asserted without a benchmark; measuring actual call overhead on your workload, with your types, is the only honest version of the performance claim, and lesson 18 takes up that measuring. What traits deliberately refuse — inheritance hierarchies — is left refused cheaply: composition carries the shared data, defaults carry the shared behaviour, and generics carry the polymorphism.
+Explicitness is the whole trade. Because every promise is an `impl` block in the source, a type's abilities are greppable and a crate boundary cannot silently grow new behaviour — and the same explicitness means retrofitting an ability onto two hundred existing types writes two hundred blocks, where Go's implicit satisfaction would have taken none. The orphan rule extends that trade to the ecosystem: no two crates can fight over the same promise, at the price of the wrapper dance for foreign pairs. Dispatch splits the cost differently again — static stamps copies the optimiser can see through, paid in binary size and compile time, while dynamic keeps one copy and a lookup. The picture in this lesson counts copies because that is what can be asserted without a benchmark; measuring actual call overhead on your workload, with your types, is the only honest version of the performance claim, and [[languages/03-rust/18-performance-and-zero-cost|lesson 18]] takes up that measuring. What traits deliberately refuse — inheritance hierarchies — is left refused cheaply: composition carries the shared data, defaults carry the shared behaviour, and generics carry the polymorphism.
 
 ## Before moving on
 <!-- bite: 445479a6-b80f-4ada-ab9f-a198e7a14fba -->

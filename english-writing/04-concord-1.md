@@ -81,7 +81,7 @@ Extra detail usually starts with a preposition (*in, of, with, from, behind*) or
 1. "The cost of the tanks **is** high." (The subject is *cost*, one thing; *of the tanks* is detail.)
 2. "A bag of the new rice **costs** ₦78,000." (*a bag*)
 3. "The lecturers, together with the HOD, **are** coming." (*the lecturers*; *together with the HOD* is detail, as are *as well as, along with*.)
-4. "Every one of the buckets **leaks**." (*every one*: singular; more in lesson 05.)
+4. "Every one of the buckets **leaks**." (*every one*: singular; more in [[english-writing/05-concord-2|lesson 05]].)
 5. "Fetching water before lectures **is** tiring." (*fetching water* is one activity.)
 
 **Read it aloud with the detail removed.** If it sounds right without the detail, it's right with it.
@@ -242,4 +242,4 @@ Recap: a singular subject takes the verb with *-s* (*the tap leaks*); a plural s
 ## About this lesson
 <!-- bite: 4e0b6af5-8331-40fa-a8f9-b448c11a8e9c -->
 
-**Level:** beginner. Lesson 04 of English writing, part A (sentences). It covers the basic concord rule, *be, have* and *do*, finding the real subject behind extra detail, and worked examples. It moves the project forward: four of Ada's concord errors fixed, and every verb in your piece checked. Written on 2026-12-08; the picture comes from `scripts/diagrams/english.py`.
+**Level:** beginner. Part of English writing, part A (sentences). It covers the basic concord rule, *be, have* and *do*, finding the real subject behind extra detail, and worked examples. It moves the project forward: four of Ada's concord errors fixed, and every verb in your piece checked. Written on 2026-12-08; the picture comes from `scripts/diagrams/english.py`.

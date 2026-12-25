@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What the M/M/c queue is
 <!-- bite: 695c7031-1996-4913-b9d1-6e60195672dc -->
 
-Lesson 16 handled one server. But what changes with two tellers instead of one? A bank with three tellers and one snake line is M/M/3.
+[[systems-simulation/16-littles-law-and-the-mm1-queue|Lesson 16]] handled one server. But what changes with two tellers instead of one? A bank with three tellers and one snake line is M/M/3.
 
 The formulas here are the standard textbook results, often called Erlang C after the probability of waiting. **The author's notebook photos for this part were unreadable, so these were added from standard queueing theory: compare them with your own notes.**
 
@@ -43,7 +43,7 @@ Think of a bank with one snake line feeding three tellers, against the same bank
 <!-- bite: 69537ff7-804c-46d4-a9e4-5ea5b24faccb -->
 
 5. **$L_q$ and $W_q$:** These are the average number waiting and the average wait in the queue, linked by $W_q = L_q/\lambda$.
-6. **$W$ and $L$:** These add the service back in: $W = W_q + 1/\mu$ and $L = L_q + a$, Little's law from lesson 16.
+6. **$W$ and $L$:** These add the service back in: $W = W_q + 1/\mu$ and $L = L_q + a$, Little's law from [[systems-simulation/16-littles-law-and-the-mm1-queue|lesson 16]].
 
 ## Two loads to keep apart
 <!-- bite: 6c386cd1-5e99-4ac4-a35d-024b27a5d827 -->
@@ -200,7 +200,7 @@ Try each one before you open the answer.
 ## Worked example 4: the sanity check: c = 1
 <!-- bite: 8766e3cc-673a-41e9-9475-06f69547f30b -->
 
-With one server the formulas should give M/M/1. With c = 1, a = ρ and the sum is just 1, so P0 = 1 ÷ (1 + ρ/(1 − ρ)) = 1 − ρ. Then P(wait) = ρ/(1 − ρ) × (1 − ρ) = ρ, and Lq = ρ × ρ/(1 − ρ) = ρ²/(1 − ρ). Both match lesson 16. ✓ In numbers, with $\lambda = 4$ and $\mu = 6$ per hour: $P_0 = 1/(1 + (2/3)/(1/3)) = \mathbf{1/3}$, $P(\text{wait}) = \mathbf{2/3}$, and $L_q = \mathbf{4/3}$ customers — the M/M/1 answers for the same rates.
+With one server the formulas should give M/M/1. With c = 1, a = ρ and the sum is just 1, so P0 = 1 ÷ (1 + ρ/(1 − ρ)) = 1 − ρ. Then P(wait) = ρ/(1 − ρ) × (1 − ρ) = ρ, and Lq = ρ × ρ/(1 − ρ) = ρ²/(1 − ρ). Both match [[systems-simulation/16-littles-law-and-the-mm1-queue|lesson 16]]. ✓ In numbers, with $\lambda = 4$ and $\mu = 6$ per hour: $P_0 = 1/(1 + (2/3)/(1/3)) = \mathbf{1/3}$, $P(\text{wait}) = \mathbf{2/3}$, and $L_q = \mathbf{4/3}$ customers — the M/M/1 answers for the same rates.
 
 ## Seeing worked example 4
 <!-- bite: 461d748f-e0f0-491f-bba9-4c57b02340c9 -->
@@ -227,7 +227,7 @@ That ends the queueing theory. Every one of these formulas assumed random arriva
 <!-- bite: 23e414d7-b347-4ead-9f58-e86ff5621ce0 -->
 
 - **Servers are identical here.** A trainee teller beside a veteran is not M/M/c; the pooled rate $c\mu$ assumes every server works at $\mu$.
-- **The formulas assume room for everyone.** With a capacity limit or a finite calling population (lesson 13's $N$ and $K$), $P(\text{wait})$ changes shape.
+- **The formulas assume room for everyone.** With a capacity limit or a finite calling population ([[systems-simulation/13-queueing-systems-2|lesson 13]]'s $N$ and $K$), $P(\text{wait})$ changes shape.
 - **Near rho 1, small rate errors explode.** A $\mu$ overestimated by a little can move $\rho$ from $0.95$ to over $1$, where the formulas stop giving averages at all.
 
 ## Check your understanding

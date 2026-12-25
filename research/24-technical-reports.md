@@ -319,6 +319,6 @@ Recap: write for the decision. Executive summary with the answer, then numbered 
 ## About this lesson
 <!-- bite: c240b5fe-066a-483b-8c7c-26677b53dc3a -->
 
-**Level:** beginner to intermediate. Lesson 24 of the research subject, part D (reports). It covers the answer-first order, executive summaries, specific recommendations, the weighted decision matrix with a worked sensitivity check, writing for a non-expert, and numbered sections and appendices. It moves part D forward: the weather study's results become `tech-app-recommendation`, a report for a non-expert deciding which app members should use.
+**Level:** beginner to intermediate. Part of the research subject, part D (reports). It covers the answer-first order, executive summaries, specific recommendations, the weighted decision matrix with a worked sensitivity check, writing for a non-expert, and numbered sections and appendices. It moves part D forward: the weather study's results become `tech-app-recommendation`, a report for a non-expert deciding which app members should use.
 
 **Sources:** common practice in engineering consultancy and government technical reporting; the weighted decision matrix (Pugh-style weighted scoring) as used in engineering design. The data-use and advert scores in the matrix are example values. Written to the course standard on 2026-12-08; the matrix totals and the sensitivity check are asserted by `scripts/diagrams/research.py`, which also draws the picture.

@@ -24,7 +24,7 @@ After this lesson you will be able to:
 
 Two people search LinkedIn for the same job on the same day. Why does one find fresh adverts with few applicants, and the other only stale ones with hundreds?
 
-Lesson 05 had you list every title your kind of work goes by. Today that list becomes searches. Keep your plan open; each search comes from it.
+[[job-search/05-your-job-search-plan-1|Lesson 05]] had you list every title your kind of work goes by. Today that list becomes searches. Keep your plan open; each search comes from it.
 
 ## Think of it like this
 <!-- bite: 3f42a721-efdf-43f1-9469-908cf197eaa7 -->
@@ -52,7 +52,7 @@ You've chosen your mix. Today you build searches that bring the right adverts to
 
 The same work goes by many titles. A content writer role might be advertised as content writer, content specialist, content marketer, blog writer, or search-focused content writer.
 
-Search for all of them, not just one. If you're unsure what else your role is called, ask an AI assistant for other titles, then check them against real adverts, as in lesson 05.
+Search for all of them, not just one. If you're unsure what else your role is called, ask an AI assistant for other titles, then check them against real adverts, as in [[job-search/05-your-job-search-plan-1|lesson 05]].
 
 ## LinkedIn Jobs: the filters that matter
 <!-- bite: 3a952d6b-da10-459b-8c33-539199f7e188 -->
@@ -95,7 +95,7 @@ To edit or remove an alert later, go to Jobs, then Preferences, then Job alerts.
 
 He tested these live, and on LinkedIn Jobs they're unreliable. Quotes and OR mostly work. AND, especially with a tool name, often brings back adverts without that word, or hides ones that have it, depending on how many adverts there are.
 
-His advice for LinkedIn Jobs: use quotes and OR, keep it to three or four titles per search, and save several simple searches instead of one huge one. Learn the operators anyway: they work much better in post search (next) and in Sales Navigator (lesson 15).
+His advice for LinkedIn Jobs: use quotes and OR, keep it to three or four titles per search, and save several simple searches instead of one huge one. Learn the operators anyway: they work much better in post search (next) and in Sales Navigator ([[job-search/15-created-opportunities-2|lesson 15]]).
 
 ## Hiring posts
 <!-- bite: 9784a56e-e773-41ec-840f-8e551d4ad34c -->
@@ -130,7 +130,7 @@ To find them, search for "[your field] job board" or "remote [your field] jobs",
 
 Some LinkedIn adverts have **Easy Apply**: one click, your profile fills the form. It's tempting. But if something is easy, assume everyone is doing it, so it's hard to stand out that way.
 
-Where you can, apply through the company's own careers page. The full advert is usually there too (lesson 13).
+Where you can, apply through the company's own careers page. The full advert is usually there too ([[job-search/13-advertised-roles-2|lesson 13]]).
 
 ## Your job search: build your searches
 <!-- bite: ed8fedd7-4d6c-4040-afd6-4a390910273d -->
@@ -248,7 +248,7 @@ You can search LinkedIn Jobs with the right filters, widen from narrow, save ale
 ## About this lesson
 <!-- bite: c332fc12-36ee-4872-8999-5d9aea223cb7 -->
 
-- **Level:** beginner. Lesson 12 of [[job-search/index|Job Search]], part 4 (company research).
+- **Level:** beginner. Part of [[job-search/index|Job Search]], part 4 (company research).
 - **Source:** A Timmy's job search video, Module 4: the section on finding opportunities through job postings (titles, LinkedIn Jobs filters and alerts, his live tests of quotes, OR, AND, NOT and brackets and his verdict that they're unreliable on LinkedIn Jobs, hiring-post search, X, job boards, niche boards, and not optimising for Easy Apply). His workbook's list of niche job boards isn't copied. The fishing picture, the five example adverts, the filter counts and the quiz examples are ours.
 - **Pictures:** made by `scripts/diagrams/jobsearch.py`, which works out the operator results on the example adverts and asserts them.
 - **Written:** 2026-12-15, in our own words from the video.

@@ -183,5 +183,5 @@ You're done when the game has a beginning, a pause and two endings, and the test
 ## About this lesson
 <!-- bite: 56b28da1-06ff-419d-a5f3-b1b9858ca9ab -->
 
-- **Level:** beginner. Lesson 16 of 31, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
+- **Level:** beginner. In [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Written:** 2026-12-09.

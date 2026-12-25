@@ -91,7 +91,7 @@ The cheapest duration is at the bottom of the U, and it is usually **not** the f
 
 Keep crashing only while the cost slope of the day you're buying is **less than the indirect cost you save per day**. If a day of crashing costs N20,000 and overhead is N25,000 a day, crashing that day saves N5,000 overall. If overhead is N15,000 a day, that day loses N5,000.
 
-One more rule, from lesson 15: crash **only critical activities**. Shortening a non-critical activity just adds float to it; the project doesn't finish any sooner, so the money is wasted.
+One more rule, from [[planning-and-scheduling/15-critical-path-method-2|lesson 15]]: crash **only critical activities**. Shortening a non-critical activity just adds float to it; the project doesn't finish any sooner, so the money is wasted.
 
 The next lesson turns these two rules into a step-by-step algorithm and applies it to the table that has appeared in three papers.
 
@@ -159,7 +159,7 @@ Each of the first two days saved ₦1,000 overall ($4{,}000$ overhead saved minu
 <!-- bite: 40a290ad-7b75-421b-ba81-0619407b7d0b -->
 
 - **One slope assumes linear cost between normal and crash.** Real crashing often gets dearer day by day — the second extra crew helps less than the first — so the true curve steps up rather than running straight.
-- **Indirect cost is only per-day if the paper says so.** Read as a lump sum, shortening saves no overhead at all and the U collapses into a rising line; lesson 26 states this reading explicitly.
+- **Indirect cost is only per-day if the paper says so.** Read as a lump sum, shortening saves no overhead at all and the U collapses into a rising line; [[planning-and-scheduling/26-crashing-3|lesson 26]] states this reading explicitly.
 - **Crash limits are physical.** Beyond $T_c$ more money buys no speed, and some activities ($T_n = T_c$) cannot be crashed at all, however critical they are.
 
 ## Check your understanding
@@ -267,6 +267,6 @@ You can compute cost slopes and explain the U-shaped curve. **Next:** [[planning
 
 **Level:** Intermediate. **Covers:** normal and crash time and cost, direct and indirect cost, the cost slope, the U-shaped total cost and the two crashing rules, through three formula-first calculations (a slope, a cheaper-day choice, and walking down the U).
 
-**Where it sits:** lesson 24 of 43, in part 6 (crashing). Part 1 of 3 on crashing.
+**Where it sits:** in part 6 (crashing). Part 1 of 3 on crashing.
 
 **Source:** the author's own SSG 513 study notes, section 6. The fence digging costs are added for this lesson. The curve comes from `scripts/diagrams/planning_scheduling.py` and shows the shape, not a particular project. Brought to standard on 2026-12-13: an everyday picture, a Seeing bite beside the cost-slope formula reusing the time-cost curve, three asserted worked examples, pitfalls extended from four to six, a limits section, and a worked-problems set. Existing quiz ids are unchanged.

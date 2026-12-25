@@ -6,7 +6,7 @@ minutes: 60
 
 # SSG 517 Checkpoint 2: Queues, Random Numbers and GPSS/H Begins
 
-A 1-hour test on lessons 01 to 25: systems and measuring a queue, discrete-event simulation and queueing theory, random-number generation and testing, random variates and Monte Carlo, and the start of GPSS/H. Take it when you have finished lesson 25, before building complete GPSS models in lesson 26.
+A 1-hour test on [[systems-simulation/01-what-simulation-is|lesson 01]] to [[systems-simulation/25-gpss-1|lesson 25]]: systems and measuring a queue, discrete-event simulation and queueing theory, random-number generation and testing, random variates and Monte Carlo, and the start of GPSS/H. Take it when you have finished [[systems-simulation/25-gpss-1|lesson 25]], before building complete GPSS models in [[systems-simulation/26-gpss-2|lesson 26]].
 
 **Instructions:** answer **all 20 questions**. The paper is out of 60 marks. Time allowed: **1 hour**; you can pause it. Have paper, a pen and a calculator ready. The short questions are marked for you; for the longer ones, write your answer on paper, then mark yourself against the worked answer after you submit. All the questions use fresh examples, so you apply what you learned rather than remember the lessons' own examples.
 
@@ -210,7 +210,7 @@ The ___ keeps track of simulation time, and the ___ holds the times of future ev
 
 <details><summary>Solution</summary>
 
-**Clock**, then **event list** — the two-word machinery lesson 11's loop moves between.
+**Clock**, then **event list** — the two-word machinery [[systems-simulation/11-discrete-event-simulation|lesson 11]]'s loop moves between.
 
 **Revise:** [[systems-simulation/11-discrete-event-simulation|11 — Discrete-Event Simulation]].
 
@@ -228,7 +228,7 @@ A generator produces $0.05$, $0.15$, $0.25$, $0.35$, \ldots continuing in steps 
 
 <details><summary>Solution</summary>
 
-Independence. The spread is even — uniformity in the loose sense — but knowing one number determines the next with certainty, the evenly‑spaced trap of lesson 18.
+Independence. The spread is even — uniformity in the loose sense — but knowing one number determines the next with certainty, the evenly‑spaced trap of [[systems-simulation/18-random-numbers-1|lesson 18]].
 
 **Revise:** [[systems-simulation/18-random-numbers-1|18 — Random Numbers 1]].
 
@@ -274,4 +274,4 @@ Run the model first with exponential arrivals and service, where the formulas ar
 
 ## About this checkpoint
 
-Where the questions came from: fresh examples written from lessons 01–25, leaning on the newest sections (16–23, each covered at least once) with the queueing core of lessons 11–17 revisited. Every number is asserted in `scripts/diagrams/systems_simulation.py` (`ss22_checks`) before use; the GPSS picture comes from the same script.
+Where the questions came from: fresh examples written from [[systems-simulation/01-what-simulation-is|lesson 01]]–[[systems-simulation/25-gpss-1|lesson 25]], leaning on the newest sections (16–23, each covered at least once) with the queueing core of [[systems-simulation/11-discrete-event-simulation|lesson 11]]–[[systems-simulation/17-the-mmc-queue|lesson 17]] revisited. Every number is asserted in `scripts/diagrams/systems_simulation.py` (`ss22_checks`) before use; the GPSS picture comes from the same script.

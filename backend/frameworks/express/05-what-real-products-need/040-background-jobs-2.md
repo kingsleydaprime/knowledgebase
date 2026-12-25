@@ -401,4 +401,4 @@ But one kind of job is still fragile: the ones that run on a clock. Mama now wan
 ## About this lesson
 <!-- bite: 6002e881-c6c8-4d96-b323-57b1eba697bb -->
 
-**Level:** Advanced. Lesson 40, part 2 of 2 on background jobs, in [[backend/frameworks/express/index|Express]]. Covers queueing work from services with job ids, delayed and scheduled jobs that run once however many workers, a sweeper for work lost between Postgres and Redis, graceful shutdown on `SIGTERM`, watching queues, and testing processors without Redis. Split from the single "Background Jobs and Queues" lesson on 2026-12-09.
+**Level:** Advanced. Part 2 of 2 on background jobs, in [[backend/frameworks/express/index|Express]]. Covers queueing work from services with job ids, delayed and scheduled jobs that run once however many workers, a sweeper for work lost between Postgres and Redis, graceful shutdown on `SIGTERM`, watching queues, and testing processors without Redis. Split from the single "Background Jobs and Queues" lesson on 2026-12-09.

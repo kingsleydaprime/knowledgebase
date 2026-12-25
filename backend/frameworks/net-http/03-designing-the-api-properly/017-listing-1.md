@@ -362,5 +362,5 @@ The query contract is designed and checked: every parameter has a range, a defau
 <!-- bite: d694fab0-849d-4e57-a520-2fe628dc442c -->
 
 - **Not run yet:** split on 2026-12-11 and brought to the standard the same day (question line, pictures, quiz) without running the code again.
-- **Level:** Intermediate. Lesson 17, part 1 of 3 on lists, in [[backend/frameworks/net-http/index|net/http]]. Covers designing list query parameters, a `Query` reader that collects every mistake (including parameters nobody read), and sorting through an allow-list. Written for Go 1.24 or later.
+- **Level:** Intermediate. Part 1 of 3 on lists, in [[backend/frameworks/net-http/index|net/http]]. Covers designing list query parameters, a `Query` reader that collects every mistake (including parameters nobody read), and sorting through an allow-list. Written for Go 1.24 or later.
 - **History:** split from the old lesson *Pagination, Filtering, Searching, Sorting and Field Selection* on 2026-12-10, brought to the standard on 2026-12-11, then split again on 2026-12-11 (his call: "Split 016") so the checked-query half stands alone.

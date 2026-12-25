@@ -49,7 +49,7 @@ Every cryptographic tool serves at least one of four goals. When you meet a new 
 3. **Authentication** — you can tell who sent it, or that a server is who it says. Tools: MACs, **digital signatures**, certificates.
 4. **Non-repudiation** — the sender can't later deny sending it. Tool: digital signatures only, because only one person holds the signing key.
 
-Notice what's missing from encryption alone: it hides the message, but it doesn't stop someone changing the scrambled bytes. That's why modern encryption (lesson 02) always comes with an integrity check built in.
+Notice what's missing from encryption alone: it hides the message, but it doesn't stop someone changing the scrambled bytes. That's why modern encryption ([[cybersecurity/05-cryptography/02-symmetric-encryption|lesson 02]]) always comes with an integrity check built in.
 
 ## 2. Two families: one key, or a pair
 <!-- bite: 3e2dce87-192b-4825-ad1a-642dd8edf51d -->
@@ -60,7 +60,7 @@ Cryptography's tools come in two families, and the difference is the key.
 
 **Asymmetric** (public-key) cryptography uses a **key pair**: a public key you can give to anyone, and a private key only you hold. What one locks, only the other unlocks. It solves the "how do we agree a key?" problem, but it's far slower.
 
-So real systems use both. The slow asymmetric part runs once at the start, to agree a key safely; the fast symmetric part carries all the data. Your WireGuard tunnel does exactly this, and so does every HTTPS connection. Lesson 04 shows it step by step.
+So real systems use both. The slow asymmetric part runs once at the start, to agree a key safely; the fast symmetric part carries all the data. Your WireGuard tunnel does exactly this, and so does every HTTPS connection. [[cybersecurity/05-cryptography/04-asymmetric-encryption|Lesson 04]] shows it step by step.
 
 ## 3. Kerckhoffs's principle — only the key is secret
 <!-- bite: 8b539754-4c77-4868-acbd-8489bf32f081 -->
@@ -69,7 +69,7 @@ In the 1880s, Auguste Kerckhoffs wrote down the rule modern cryptography still f
 
 So the algorithms are published. AES, the cipher protecting your disk and your HTTPS traffic, was chosen in an open competition, and the world's cryptographers have spent over twenty years trying to break it. They haven't. That public attack-testing is exactly why you can trust it.
 
-A secret algorithm has the opposite problem. Nobody outside has tested it, and its "security" vanishes the day someone reverse-engineers it, which they always eventually do. So when a product boasts about its "proprietary encryption", treat it as a warning sign, not a feature. This is also the root of the rule you'll meet in lesson 06: **don't invent your own crypto.**
+A secret algorithm has the opposite problem. Nobody outside has tested it, and its "security" vanishes the day someone reverse-engineers it, which they always eventually do. So when a product boasts about its "proprietary encryption", treat it as a warning sign, not a feature. This is also the root of the rule you'll meet in [[cybersecurity/05-cryptography/06-cryptographic-attacks-and-best-practices|lesson 06]]: **don't invent your own crypto.**
 
 ## Terms used in this lesson
 <!-- bite: 2376da96-ed09-4996-9c06-5a0e754b8728 -->
@@ -134,16 +134,16 @@ Decode the middle part, which is the data:
 echo 'eyJzdWIiOiJhZGEiLCJyb2xlIjoibWVtYmVyIn0' | base64 -d     # prints: {"sub":"ada","role":"member"}
 ```
 
-Anyone holding the token can read who it's for and their role. A JWT's data is **encoded, not encrypted**. What protects it is the third part, the signature (an HMAC, lesson 03): you can *read* the data, but you can't *change* `member` to `admin` without the signature failing. So never put a secret inside a JWT's data, and always check its signature.
+Anyone holding the token can read who it's for and their role. A JWT's data is **encoded, not encrypted**. What protects it is the third part, the signature (an HMAC, [[cybersecurity/05-cryptography/03-hashing-and-integrity|lesson 03]]): you can *read* the data, but you can't *change* `member` to `admin` without the signature failing. So never put a secret inside a JWT's data, and always check its signature.
 
 ## Common pitfalls and traps
 <!-- bite: df3dc74d-52c3-4736-86b0-226dee764894 -->
 
 1. **"It's Base64'd, so it's safe."** Base64 is encoding. Anyone reverses it in one command.
-2. **Thinking encryption gives integrity.** Encryption alone hides data; it doesn't stop tampering. Use a mode with a built-in check (lesson 02).
+2. **Thinking encryption gives integrity.** Encryption alone hides data; it doesn't stop tampering. Use a mode with a built-in check ([[cybersecurity/05-cryptography/02-symmetric-encryption|lesson 02]]).
 3. **Trusting secret algorithms.** "Proprietary encryption" has had no public testing. Use published, standard algorithms.
 4. **Hashing what you need back.** If you'll need the data again (a card number to charge later), hashing is the wrong tool; it can't be reversed. Encrypt it.
-5. **Blaming the maths.** Almost every real crypto failure is a leaked key, a bad random number, or a misused library, not a broken algorithm. That's lesson 06.
+5. **Blaming the maths.** Almost every real crypto failure is a leaked key, a bad random number, or a misused library, not a broken algorithm. That's [[cybersecurity/05-cryptography/06-cryptographic-attacks-and-best-practices|lesson 06]].
 
 ## Check your understanding
 <!-- bite: 366607bd-3de9-444a-af1c-a34405f6a148 -->

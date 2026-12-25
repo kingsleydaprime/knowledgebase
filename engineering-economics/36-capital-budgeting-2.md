@@ -53,7 +53,7 @@ Five specialist doctors examine one patient because illness can hide in five sys
 ## What each facet looks at
 <!-- bite: e0ed41d6-b4df-486d-9bec-25ea48ad7a40 -->
 
-- **Market:** past and present consumption and supply, competition, cost structure, elasticity of demand (lesson 30), consumer behaviour, distribution channels, legal limits.
+- **Market:** past and present consumption and supply, competition, cost structure, elasticity of demand ([[engineering-economics/30-demand-2|lesson 30]]), consumer behaviour, distribution channels, legal limits.
 - **Technical:** location, size and scale, process, machines, raw material and power supply, layout, effluent treatment, realistic work schedules.
 - **Financial:** investment outlay, financing, cost of capital, profitability, break-even point (part 7), cash flows, criteria of merit (part 3), risk.
 - **Economic:** benefits and costs in shadow (efficiency) prices, effect on income distribution, savings and investment, social goals such as jobs.
@@ -274,7 +274,7 @@ Capital is scarce, so every naira used on one project cannot be used on another.
 
 A balanced answer can also note that other functions matter too, such as raising funds (financing), managing working capital and paying dividends, and that a good capital decision still needs good financing and management.
 
-Capital budgeting looks at projects from the money side. Lessons 37 and 38 look at them from the management side: what a project is, and how it's run.
+Capital budgeting looks at projects from the money side. [[engineering-economics/37-projects-1|Lesson 37]] and [[engineering-economics/38-projects-2|lesson 38]] look at them from the management side: what a project is, and how it's run.
 
 ## Common pitfalls
 <!-- bite: 45b0da06-bcde-45e6-abbc-86c3b59ea56c -->
@@ -292,7 +292,7 @@ Capital budgeting looks at projects from the money side. Lessons 37 and 38 look 
 
 - **Facets conflict by design.** Financial viability for investors and economic goodness for society (shadow prices) can disagree legitimately; the analysis must surface the conflict for decision-makers, not dissolve it into one score.
 - **Shadow prices are chosen, not observed.** The ₦900 shadow wage in worked example 2 is a judgement about alternative employment. Different shadow rates can flip an economic verdict — state them.
-- **The feasibility study stops projects too.** Its screening function (stop if not promising) is a feature: the cheapest phase to kill a bad project is the study phase, which is why analysis precedes financing in lesson 35's phases.
+- **The feasibility study stops projects too.** Its screening function (stop if not promising) is a feature: the cheapest phase to kill a bad project is the study phase, which is why analysis precedes financing in [[engineering-economics/35-capital-budgeting-1|lesson 35]]'s phases.
 
 ## Check your understanding
 <!-- bite: 1dc603a1-5273-4552-a5ce-7c0bd6a210d9 -->
@@ -455,6 +455,6 @@ You can describe the five facets of project analysis and the feasibility study, 
 
 **Level:** Beginner. **Covers:** the five facets, shadow prices, the feasibility study, the objective of capital budgeting, profit's weaknesses, the profitability index, common weaknesses, and the capital-allocation essay, in six worked examples (a mini-hydro dam examined facet by facet, shadow-priced labour ₦75M market against ₦45M economic, and equal ₦50,000 profits valued ₦14,731.71 apart on timing alone, then a profitability index above 1, one below 1, and ₦10 million shared between three projects), each pictured where numeric, with pitfalls and limits bites and three added quiz questions.
 
-**Where it sits:** lesson 36 of 38, part 2 of 2 on capital budgeting.
+**Where it sits:** part 2 of 2 on capital budgeting.
 
 **Source:** the author's own GEG 501 note, sections 13 and 14.3 (Chandra's chapter in the ECN 471 material). The shadow price definition was added for this lesson.

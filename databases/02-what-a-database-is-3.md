@@ -132,7 +132,7 @@ The tour is done. What remains in this lesson is a map: which notes teach what, 
 ## Limits: promises a database makes, and promises it does not
 <!-- bite: 499e45ee-243f-49cf-9c3c-3aaa7719ffb5 -->
 
-- **A database is not a backup.** It protects against crashes and rival writers, not against you deleting the wrong table; that protection is lesson 29's backups.
+- **A database is not a backup.** It protects against crashes and rival writers, not against you deleting the wrong table; that protection is [[databases/29-durability-and-recovery-1|lesson 29]]'s backups.
 - **ACID is per machine.** Keeping all four promises across several machines is a different, harder problem (distributed transactions).
 - **The C is yours.** The database enforces constraints you declare; it cannot know your business rules.
 - **Scale has a ceiling.** One well-run relational database carries most apps; the specialised stores earn their keep only at measured limits.

@@ -438,4 +438,4 @@ But look at what we keep repeating. Every route that takes an ID does the same "
 ## About this lesson
 <!-- bite: f7c8bf09-0d3a-4bfe-a92e-6022e54adcfc -->
 
-**Level:** Beginner. Lesson 03 of [[backend/frameworks/express/index|Express]]. Covers routes for every common method, route parameters, query strings, JSON bodies, status codes, route order, `express.Router()`, and the Express 5 path rules.
+**Level:** Beginner. Part of [[backend/frameworks/express/index|Express]]. Covers routes for every common method, route parameters, query strings, JSON bodies, status codes, route order, `express.Router()`, and the Express 5 path rules.

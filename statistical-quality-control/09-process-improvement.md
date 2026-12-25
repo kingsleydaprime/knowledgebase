@@ -98,7 +98,7 @@ The **Shewhart cycle**, popularised by Deming (and so also called the Deming cyc
 3. **Check** (or Study): measure the results against the plan.
 4. **Act:** if it worked, standardise it; if not, learn and go round again.
 
-Six Sigma's DMAIC (lesson 11) is a more rigorous, statistical version: Define, Measure and Analyse match Plan; Improve matches Do and Check; Control matches Act.
+Six Sigma's DMAIC ([[statistical-quality-control/11-six-sigma|lesson 11]]) is a more rigorous, statistical version: Define, Measure and Analyse match Plan; Improve matches Do and Check; Control matches Act.
 
 ## Seeing the PDCA cycle
 <!-- bite: 6077ae16-5cd3-49b4-91e4-a122a61002e5 -->
@@ -115,7 +115,7 @@ Six Sigma's DMAIC (lesson 11) is a more rigorous, statistical version: Define, M
 ## Little's law
 <!-- bite: 26615a56-6035-41da-ad46-e3f96e3a9a07 -->
 
-For any stable process, the average amount of work in it (WIP), the throughput and the average time each item spends inside are linked: $\text{WIP} = \text{throughput} \times \text{lead time}$. So lead time = WIP ÷ throughput. Cutting work in progress, with the same throughput, cuts lead time in proportion; this is one reason lean (lesson 11) attacks inventory.
+For any stable process, the average amount of work in it (WIP), the throughput and the average time each item spends inside are linked: $\text{WIP} = \text{throughput} \times \text{lead time}$. So lead time = WIP ÷ throughput. Cutting work in progress, with the same throughput, cuts lead time in proportion; this is one reason lean ([[statistical-quality-control/11-six-sigma|lesson 11]]) attacks inventory.
 
 ## Worked example 3: claims processing time
 <!-- bite: 86283297-882f-4d93-ae11-c1e3d48e97a3 -->

@@ -23,7 +23,7 @@ Study route: build Steps 1–3 (fetch, report, tests), run the suite, then repla
 ## What the second half is
 <!-- bite: e1ce23a3-e8cb-410c-818f-2ef29d173cd3 -->
 
-Lesson 20 ended with a summary printed to the terminal and a spec promising three more things. What does "concurrently, but bounded, with a timeout" mean concretely for a list of URLs? It means the waits overlap (lesson 17's tasks, not sequential awaits), a semaphore caps how many are in flight at once, every fetch carries a deadline, and a `TaskGroup` owns the lifetimes so a failure cancels siblings instead of abandoning them. And "written atomically" means the report path is only ever replaced whole: write beside it, flush, fsync, rename — so the file a reader sees is always a finished report or the previous finished report, never half of either.
+[[languages/06-python/20-capstone-1-the-spec-and-the-parser|Lesson 20]] ended with a summary printed to the terminal and a spec promising three more things. What does "concurrently, but bounded, with a timeout" mean concretely for a list of URLs? It means the waits overlap ([[languages/06-python/17-asyncio-in-depth|lesson 17]]'s tasks, not sequential awaits), a semaphore caps how many are in flight at once, every fetch carries a deadline, and a `TaskGroup` owns the lifetimes so a failure cancels siblings instead of abandoning them. And "written atomically" means the report path is only ever replaced whole: write beside it, flush, fsync, rename — so the file a reader sees is always a finished report or the previous finished report, never half of either.
 
 ## Think of it like this
 <!-- bite: caa8d75f-4641-4b9f-b853-f07576f5d9d0 -->
@@ -35,7 +35,7 @@ Think of a clerk phoning branch offices for their counters. One call at a time i
 ## Where we stopped
 <!-- bite: 9aa36b4e-35a6-4684-a53a-4e29dae99227 -->
 
-`logwatch/` holds the spec, the CLF parser, the one-pass aggregator (still with its list-scan unique-IP check) and the interim printing command. The sample log's totals match the prediction from lesson 20. Nothing in the package touches the network or writes a file yet. This lesson adds `fetch.py` and `report.py`, four test files under the existing `tests/` folder, and replaces `__main__.py` in full. The aggregator's internals do not change — the tests are about to lock its behaviour so the final lesson can change them safely.
+`logwatch/` holds the spec, the CLF parser, the one-pass aggregator (still with its list-scan unique-IP check) and the interim printing command. The sample log's totals match the prediction from [[languages/06-python/20-capstone-1-the-spec-and-the-parser|lesson 20]]. Nothing in the package touches the network or writes a file yet. This lesson adds `fetch.py` and `report.py`, four test files under the existing `tests/` folder, and replaces `__main__.py` in full. The aggregator's internals do not change — the tests are about to lock its behaviour so the final lesson can change them safely.
 
 ## Terms used in this lesson
 <!-- bite: 168249f7-29b9-4965-9e69-319d098aca59 -->
@@ -54,7 +54,7 @@ Think of a clerk phoning branch offices for their counters. One call at a time i
 ## Step 1: The fetcher — bounded, timed out, structured
 <!-- bite: b9f8a0bb-743c-4640-bed7-4c459cb06c43 -->
 
-Create `logwatch/fetch.py`. The standard library has no async HTTP client, so each blocking `urllib` call runs in a worker thread via `asyncio.to_thread` (lesson 17's escape hatch) while the loop stays free. An HTTP error status is an *answer* (`UrlSummary(status=404, error=None)`); only a failure to get any answer sets `error`:
+Create `logwatch/fetch.py`. The standard library has no async HTTP client, so each blocking `urllib` call runs in a worker thread via `asyncio.to_thread` ([[languages/06-python/17-asyncio-in-depth|lesson 17]]'s escape hatch) while the loop stays free. An HTTP error status is an *answer* (`UrlSummary(status=404, error=None)`); only a failure to get any answer sets `error`:
 
 ```python
 """Fetch a short summary of each URL, concurrently but bounded.
@@ -293,7 +293,7 @@ def test_empty_input_is_all_zeroes():
     assert summary.top_paths() == []
 ```
 
-**Done when** both files exist and running only them (`python -m pytest tests/test_parser.py tests/test_aggregate.py -q`) passes $8$ tests — the behaviour lock for lesson 20's code, before the new code is tested.
+**Done when** both files exist and running only them (`python -m pytest tests/test_parser.py tests/test_aggregate.py -q`) passes $8$ tests — the behaviour lock for [[languages/06-python/20-capstone-1-the-spec-and-the-parser|lesson 20]]'s code, before the new code is tested.
 
 ## Step 3: The test suite — report and fetcher
 <!-- bite: abb35094-a523-4a7f-939a-1692a96fba8d -->
@@ -503,7 +503,7 @@ url summaries:
   404       0 bytes  http://127.0.0.1:8000/no-such-file
 ```
 
-The log section above it is lesson 20's summary unchanged ($7$ valid, $1$ malformed, $8063$ bytes, $3$ unique IPs) — the pipeline's left half did not move while the right half was built. That stability, locked by the suite, is what makes the next lesson's optimisation safe.
+The log section above it is [[languages/06-python/20-capstone-1-the-spec-and-the-parser|lesson 20]]'s summary unchanged ($7$ valid, $1$ malformed, $8063$ bytes, $3$ unique IPs) — the pipeline's left half did not move while the right half was built. That stability, locked by the suite, is what makes the next lesson's optimisation safe.
 
 **Done when** the run writes `report.txt` with both URL lines in argument order ($200$ health-style first as given, $404$ second), `python -m pytest tests -q` still reads $13$ passed, and no `.tmp` file remains beside the report.
 
@@ -622,7 +622,7 @@ Try each one before you open the answer.
 
    $\text{batches} = 4$ (divide)
 
-   $4$ batches — the semaphore peak lesson 17 measured at exactly its limit by the same arithmetic.
+   $4$ batches — the semaphore peak [[languages/06-python/17-asyncio-in-depth|lesson 17]] measured at exactly its limit by the same arithmetic.
 
    </details>
 
@@ -635,7 +635,7 @@ Try each one before you open the answer.
 
    $\text{total} = 0.20$ (multiply)
 
-   $0.20$s — against lesson 17's measured $0.203$s at peak $3$ over twelve fetches.
+   $0.20$s — against [[languages/06-python/17-asyncio-in-depth|lesson 17]]'s measured $0.203$s at peak $3$ over twelve fetches.
 
    </details>
 
@@ -768,7 +768,7 @@ python-course/
 ## Tradeoffs, limits and extensions
 <!-- bite: da573924-07db-4ff6-9b02-a9581dedef6a -->
 
-The fetcher trades a thread per in-flight call (via `to_thread`) for staying in the standard library: no third-party async client, at the cost of thread-pool sizing becoming part of the design at large limits — the default bound of $5$ keeps the pool trivially small. An HTTP error status counts as a successful fetch with a disappointing status; if a future spec wanted "fail the run on any $5xx$ URL", that is a policy predicate over `UrlSummary`, not a fetcher change. The stub server proves shapes (order, status capture, error capture) on localhost; real latency, redirects beyond `urllib`'s defaults, TLS behaviour and server rate limits are reported, not run — the same honesty labels as lessons 12, 14 and 17. And the report's durability claim is process-crash atomicity (via same-folder replace); power-loss durability additionally needs the directory fsynced on some filesystems, named in lesson 15 and not claimed here.
+The fetcher trades a thread per in-flight call (via `to_thread`) for staying in the standard library: no third-party async client, at the cost of thread-pool sizing becoming part of the design at large limits — the default bound of $5$ keeps the pool trivially small. An HTTP error status counts as a successful fetch with a disappointing status; if a future spec wanted "fail the run on any $5xx$ URL", that is a policy predicate over `UrlSummary`, not a fetcher change. The stub server proves shapes (order, status capture, error capture) on localhost; real latency, redirects beyond `urllib`'s defaults, TLS behaviour and server rate limits are reported, not run — the same honesty labels as [[languages/06-python/12-concurrency-and-the-gil|lesson 12]], [[languages/06-python/14-performance-and-the-runtime|lesson 14]] and [[languages/06-python/17-asyncio-in-depth|lesson 17]]. And the report's durability claim is process-crash atomicity (via same-folder replace); power-loss durability additionally needs the directory fsynced on some filesystems, named in [[languages/06-python/15-files-and-io|lesson 15]] and not claimed here.
 
 ## Before moving on
 <!-- bite: 7d4ae6af-b454-463d-1920-b0a2e48a5f4f -->

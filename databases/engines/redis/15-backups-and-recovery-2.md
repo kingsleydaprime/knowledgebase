@@ -60,7 +60,7 @@ Backups and Recovery 1 gave you RDB and AOF backups and the recovery point. What
 ## Worked example 3 continued: the two recovery points in writes
 <!-- bite: 0797342a-bccd-4665-a904-67a4035576a6 -->
 
-**Put in the values:** snapshot trail loses up to $300 \times 10 = \mathbf{3000}$ writes; the `everysec` day-book loses about $1 \times 10 = \mathbf{10}$ writes. At $100$ writes per second both multiply by ten ($30000$ against $100$) — the intervals are the mechanisms, the rate is your shop's. For Mama Put's rebuildable lanes either number is recoverable from PostgreSQL by rebuilding (lesson 02's discipline); the pricing tells you how much rebuilding, before the night it matters. A design that cannot rebuild its Redis state must not be storing that state only here.
+**Put in the values:** snapshot trail loses up to $300 \times 10 = \mathbf{3000}$ writes; the `everysec` day-book loses about $1 \times 10 = \mathbf{10}$ writes. At $100$ writes per second both multiply by ten ($30000$ against $100$) — the intervals are the mechanisms, the rate is your shop's. For Mama Put's rebuildable lanes either number is recoverable from PostgreSQL by rebuilding ([[databases/engines/redis/02-modelling-the-data-1|lesson 02]]'s discipline); the pricing tells you how much rebuilding, before the night it matters. A design that cannot rebuild its Redis state must not be storing that state only here.
 
 ![Writes to redo after a crash at 10 writes per second: 3000 since a snapshot, about 10 since the last flush.](images/rd-08-loss-windows.svg)
 
@@ -95,9 +95,9 @@ Backups and Recovery 1 gave you RDB and AOF backups and the recovery point. What
 
 - **No point-in-time recovery to a chosen moment.** Photographs and flush tails only. Designs needing minute-pickers must keep their record (and their recovery) in PostgreSQL.
 - **AOF copy exactness needs a pause.** A live folder copy can tear the tail segment; quiesce for exactness or accept the priced tail as loss.
-- **Restore time is floor plus replay.** Large day-books without rewrites replay slowly (lesson 10); snapshot restores are the fast path when the gap is affordable.
-- **Backups inherit the snapshot's blindness.** Anything evicted before the shutter (lesson 10) is absent from the photograph too. Retention and backup are different knobs.
-- **Replicas are not in this lesson's drills.** Lesson 12's copies are modelled; restoring from a replica's files adds its lag to every promise above, queued live.
+- **Restore time is floor plus replay.** Large day-books without rewrites replay slowly ([[databases/engines/redis/10-how-it-stores-data-1|lesson 10]]); snapshot restores are the fast path when the gap is affordable.
+- **Backups inherit the snapshot's blindness.** Anything evicted before the shutter ([[databases/engines/redis/10-how-it-stores-data-1|lesson 10]]) is absent from the photograph too. Retention and backup are different knobs.
+- **Replicas are not in this lesson's drills.** [[databases/engines/redis/12-replication-and-scaling-1|Lesson 12]]'s copies are modelled; restoring from a replica's files adds its lag to every promise above, queued live.
 
 ## Check your understanding: worked problems
 <!-- bite: 15e2b6eb-d801-42f3-881a-97357b4d7d9a -->
@@ -125,7 +125,7 @@ Fresh numbers, same methods. The first two answers are asserted in the diagram s
 
    <details><summary>Answer</summary>
 
-   Model answer: expect the parts to disagree or the incremental history to lack its base — the manifest is the folder's index of generations (lesson 10's folder). Fix: copy the whole `appendonlydir` as a set, then verify by counts and spot reads before trusting it.
+   Model answer: expect the parts to disagree or the incremental history to lack its base — the manifest is the folder's index of generations ([[databases/engines/redis/10-how-it-stores-data-1|lesson 10]]'s folder). Fix: copy the whole `appendonlydir` as a set, then verify by counts and spot reads before trusting it.
    </details>
 
 4. <!-- q: open id="3b766727" -->
@@ -133,7 +133,7 @@ Fresh numbers, same methods. The first two answers are asserted in the diagram s
 
    <details><summary>Answer</summary>
 
-   Model answer: about $40\text{ s} + 300\text{ s} + 60\text{ s} = 400$ seconds (6 minutes 40 seconds), premised on (a) the modelled copy rate holding for the real archive size and (b) the recorded counts matching after load — the floor arithmetic of worked example 4 plus lesson 10's replay caution. Promising the 40 seconds alone would quote the floor as the recovery.
+   Model answer: about $40\text{ s} + 300\text{ s} + 60\text{ s} = 400$ seconds (6 minutes 40 seconds), premised on (a) the modelled copy rate holding for the real archive size and (b) the recorded counts matching after load — the floor arithmetic of worked example 4 plus [[databases/engines/redis/10-how-it-stores-data-1|lesson 10]]'s replay caution. Promising the 40 seconds alone would quote the floor as the recovery.
    </details>
 
 ## Practice: copy, move, restore, count
@@ -172,4 +172,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 477f659c-036e-4407-a805-0829cd630a19 -->
 
-**Level:** Intermediate. Lesson 15 of the Redis subject, part 2 of 2 on backups and recovery. Covers the RDB copy-and-restore drill with verification counts, AOF folder backup and restart replay, recovery points priced in writes for both trails (and the absence of a point-in-time dial in core), and the copy-time restore floor. Folded from the former NoSQL reference section 4.6 (persistence configuration, both-runners-prefer-AOF behaviour) and section 4.1's persistence pair, adapted to Mama Put and credited here rather than copied; the reference's flat-file AOF naming is corrected to version 7's `appendonlydir` trio, verified on scratch. Checked on scratch Redis 7.4.9 (`redis:7-alpine`): the 149-byte two-key snapshot restored into a fresh container answering `DBSIZE` 2 with both spot reads equal, and the AOF server restarted to `DBSIZE` 2 with the list `o1, o2, o3` in order, were reproduced there and are labelled scratch; write rates and archive sizes in the pricing examples are stated models asserted in `scripts/diagrams/db_engines_redis.py`. Replica-file restores remain queued with lesson 12's live list.
+**Level:** Intermediate. Part of the Redis subject, part 2 of 2 on backups and recovery. Covers the RDB copy-and-restore drill with verification counts, AOF folder backup and restart replay, recovery points priced in writes for both trails (and the absence of a point-in-time dial in core), and the copy-time restore floor. Folded from the former NoSQL reference section 4.6 (persistence configuration, both-runners-prefer-AOF behaviour) and section 4.1's persistence pair, adapted to Mama Put and credited here rather than copied; the reference's flat-file AOF naming is corrected to version 7's `appendonlydir` trio, verified on scratch. Checked on scratch Redis 7.4.9 (`redis:7-alpine`): the 149-byte two-key snapshot restored into a fresh container answering `DBSIZE` 2 with both spot reads equal, and the AOF server restarted to `DBSIZE` 2 with the list `o1, o2, o3` in order, were reproduced there and are labelled scratch; write rates and archive sizes in the pricing examples are stated models asserted in `scripts/diagrams/db_engines_redis.py`. Replica-file restores remain queued with [[databases/engines/redis/12-replication-and-scaling-1|lesson 12]]'s live list.

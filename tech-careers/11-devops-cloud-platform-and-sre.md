@@ -72,14 +72,14 @@ Little of the day is typing commands on a server. It's **automating** (so nobody
 
 The US Bureau of Labor Statistics projects **network and computer systems administrators**, the people who look after servers by hand, to **shrink 4%** from 2025 to 2035. **Computer network architects**, who design the systems, **grow 8%**, faster than computer jobs overall (6%).
 
-The reason: the cloud and infrastructure as code did to hand-run servers what AI is doing to hand-typed code. Lesson 23 covers jobs losing ground like this.
+The reason: the cloud and infrastructure as code did to hand-run servers what AI is doing to hand-typed code. [[tech-careers/23-jobs-losing-ground|Lesson 23]] covers jobs losing ground like this.
 
 ## 2. Where it's heading: the new jobs grow
 <!-- bite: 5af060a6-fa9d-4994-86fd-7d3514e6ec06 -->
 
 The BLS doesn't count DevOps, platform or SRE as separate jobs; they're spread across several titles. But nearly every modern product runs in the cloud, and every minute it's down costs money and trust. A bank whose app fails on salary day loses customers. That makes the people who keep it up worth a lot.
 
-**AI adds more work, not less.** AI features run on cloud infrastructure too, often expensive GPUs. Lesson 10's AI infrastructure engineer is this job, applied to models, and most of them come from here.
+**AI adds more work, not less.** AI features run on cloud infrastructure too, often expensive GPUs. [[tech-careers/10-ai-infrastructure-engineer|Lesson 10]]'s AI infrastructure engineer is this job, applied to models, and most of them come from here.
 
 ## 3. What you need to know
 <!-- bite: 09716c70-767d-49dd-a414-f4e5aad03b7a -->
@@ -106,7 +106,7 @@ Some programming helps everywhere: [[programming-fundamentals/index|Programming 
 **A good door if app code isn't your thing.** You still write code, but it's scripts, pipelines and configuration more than features. People come in from:
 
 1. **IT support or systems administration**, adding automation and the cloud. A very common route, and the way out of the shrinking admin job.
-2. **Software engineering** (lesson 02), moving towards infrastructure.
+2. **Software engineering** ([[tech-careers/02-software-engineer|lesson 02]]), moving towards infrastructure.
 3. **Straight in** as a junior cloud or DevOps engineer, usually with a cloud certification and a project.
 
 ## 4. How people get in: the proof project
@@ -207,7 +207,7 @@ You can tell the four titles apart, describe their day, explain why admin jobs s
 ## About this lesson
 <!-- bite: 63f71906-84b9-4cae-a7ad-5195bc8e31d3 -->
 
-- **Level:** beginner. Lesson 11 of [[tech-careers/index|Tech Careers]].
+- **Level:** beginner. Part of [[tech-careers/index|Tech Careers]].
 - **Sources:** US Bureau of Labor Statistics, *Occupational Outlook Handbook*, 2025–35 edition: [Network and Computer Systems Administrators](https://www.bls.gov/ooh/computer-and-information-technology/network-and-computer-systems-administrators.htm) (−4%), [Computer Network Architects](https://www.bls.gov/ooh/computer-and-information-technology/computer-network-architects.htm) (+8%; all computer occupations +6%). Checked 2026-12-09.
 - **Not checked:** Nigerian salary figures; none quoted. There's no official count for DevOps, platform or SRE titles.
 - **Pictures:** made by `scripts/diagrams/careers.py`; the normal day is an illustration, not survey data.

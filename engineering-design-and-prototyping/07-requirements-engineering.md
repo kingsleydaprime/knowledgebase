@@ -20,14 +20,14 @@ After this lesson you will be able to:
 ## What requirements engineering is
 <!-- bite: ecdf4219-12b7-4209-96cc-bfe090d4967e -->
 
-Lesson 06 showed how to write one good requirement. A real product has hundreds, written by different people, changing as the project goes on. Keeping them all correct, agreed and checkable from start to finish is the job of **requirements engineering**.
+[[engineering-design-and-prototyping/06-requirements-and-requirement-writing|Lesson 06]] showed how to write one good requirement. A real product has hundreds, written by different people, changing as the project goes on. Keeping them all correct, agreed and checkable from start to finish is the job of **requirements engineering**.
 
-It matters because most project failures trace back to requirements: something was missed, misunderstood, or changed without anyone noticing. This lesson follows the bicycle from lesson 06 through the five activities.
+It matters because most project failures trace back to requirements: something was missed, misunderstood, or changed without anyone noticing. This lesson follows the bicycle from [[engineering-design-and-prototyping/06-requirements-and-requirement-writing|lesson 06]] through the five activities.
 
 ## The five activities
 <!-- bite: 15a2691c-c8cd-4cc4-bfc3-2e1b06986270 -->
 
-1. **Elicitation:** draw out the needs from stakeholders (lesson 05's interviews, surveys, observation and workshops), plus standards, laws and competing products (**benchmarking**).
+1. **Elicitation:** draw out the needs from stakeholders ([[engineering-design-and-prototyping/05-stakeholder-analysis|lesson 05]]'s interviews, surveys, observation and workshops), plus standards, laws and competing products (**benchmarking**).
 2. **Analysis:** sort the needs, find gaps and conflicts, and decide priorities.
 3. **Specification:** write them as clear requirements, each with an identifier, in one document: the **product design specification (PDS)**.
 4. **Verification and validation of the requirements:** check the requirements themselves are right before designing to them. Are they clear, testable and complete? Do stakeholders agree they describe what they need?
@@ -53,11 +53,11 @@ Writing down the "won't haves" is as useful as the "musts": it stops them creepi
 A requirement isn't finished until you know how you will prove it is met. There are four methods:
 
 1. **Inspection:** look or measure. "The frame is painted blue."
-2. **Analysis:** calculate or simulate. "The frame's stress at 100 kg stays below the allowable stress," checked by calculation or FEA (lesson 20).
+2. **Analysis:** calculate or simulate. "The frame's stress at 100 kg stays below the allowable stress," checked by calculation or FEA ([[engineering-design-and-prototyping/20-cad-and-simulation|lesson 20]]).
 3. **Demonstration:** operate it and watch. "The seat height can be adjusted without tools."
 4. **Test:** measure performance under set conditions. "The frame survives 100,000 load cycles."
 
-Choosing the method early exposes untestable requirements: if you can't name a method, the requirement is too vague. Lesson 33 uses these four methods when the design is tested.
+Choosing the method early exposes untestable requirements: if you can't name a method, the requirement is too vague. [[engineering-design-and-prototyping/33-verification-validation-and-testing|Lesson 33]] uses these four methods when the design is tested.
 
 ## The traceability matrix
 <!-- bite: 124a1bf8-8aa9-447e-890b-02f85641b0b8 -->
@@ -185,6 +185,6 @@ You can run the five activities, prioritise with MoSCoW, give each requirement a
 
 **Level:** Beginner to intermediate. **Covers:** the five activities of requirements engineering, the product design specification, MoSCoW, the four verification methods, the traceability matrix and change control.
 
-**Where it sits:** lesson 07 of 42, in part 2 (defining the problem).
+**Where it sits:** in part 2 (defining the problem).
 
 **Source:** written from general engineering design knowledge, because the SSG 532 lecture notes only cover requirement writing; requirements engineering is on the official course outline.

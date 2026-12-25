@@ -95,7 +95,7 @@ def record_finish(save: dict, level: str, seconds: float) -> bool:
 ## Step 2: load it, save at the flag, show the best
 <!-- bite: c763a2ee-9ff9-475f-8110-0ebd0e5eac89 -->
 
-In `main.py`, after the level loads (the path is anchored to the project folder, as in lesson 07):
+In `main.py`, after the level loads (the path is anchored to the project folder, as in [[game-development/libraries/pygame/07-the-level-as-a-grid|lesson 07]]):
 
 ```python
 from save import dumps, fresh_save, loads, record_finish
@@ -133,7 +133,7 @@ mode = next_mode(mode, "reachFlag")
 save["puffPuff"] += 1
 ```
 
-And on the title message from lesson 16, add the best:
+And on the title message from [[game-development/libraries/pygame/16-screens-menus-and-the-hud|lesson 16]], add the best:
 
 ```python
 best = save["bestTimes"].get("level1")
@@ -255,5 +255,5 @@ You're done when best times survive restarts, a hand-made version 1 file upgrade
 ## About this lesson
 <!-- bite: 176b6237-cd9c-409b-9511-77b0011bfe51 -->
 
-- **Level:** beginner. Lesson 17 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/17-saving-progress/index|Canvas and Three.js 16]] with the same save shape and numbers.
+- **Level:** beginner. Part of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/17-saving-progress/index|Canvas and Three.js 16]] with the same save shape and numbers.
 - **Written:** 2026-12-12.

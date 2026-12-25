@@ -62,7 +62,7 @@ Conditions test truthiness, not equality with `true`. The whole table, by kind:
 | undefined | `undefined` itself | — |
 | object | — none — | every object, including `[]`, `{}` and wrappers |
 
-Eight falsy values in total, counted in lesson 02. The consequences to memorise: an empty array is truthy, the text `"false"` is truthy, and `new Boolean(false)` is truthy. Emptiness is tested with length, never with truthiness.
+Eight falsy values in total, counted in [[languages/13-javascript/02-values-types-and-typeof|lesson 02]]. The consequences to memorise: an empty array is truthy, the text `"false"` is truthy, and `new Boolean(false)` is truthy. Emptiness is tested with length, never with truthiness.
 
 ## Step 1: what == does, pair by pair
 <!-- bite: 2a443bc7-1b1b-41e3-a006-fe2f870db381 -->
@@ -189,7 +189,7 @@ true
 false
 ```
 
-`===` converts nothing: different kinds are false at once, objects compare by identity so two fresh `{}` literals differ, and a variable equals itself. Two number quirks remain: `NaN` is the only value unequal to itself (`Object.is` fixes exactly this), and `0` and `-0` are strictly equal even though `Object.is` tells them apart (lesson 06 shows `1 / 0` against `1 / -0` revealing the sign).
+`===` converts nothing: different kinds are false at once, objects compare by identity so two fresh `{}` literals differ, and a variable equals itself. Two number quirks remain: `NaN` is the only value unequal to itself (`Object.is` fixes exactly this), and `0` and `-0` are strictly equal even though `Object.is` tells them apart ([[languages/13-javascript/06-numbers-and-bigint|lesson 06]] shows `1 / 0` against `1 / -0` revealing the sign).
 
 **Answer:** write `===` everywhere, and use `Object.is` or `Number.isNaN` when `NaN` itself is what you are hunting.
 
@@ -318,7 +318,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   `NaN`. `Number` is all-or-nothing on text; lesson 06's `parseInt` is the tool that reads a leading number and ignores the rest.
+   `NaN`. `Number` is all-or-nothing on text; [[languages/13-javascript/06-numbers-and-bigint|lesson 06]]'s `parseInt` is the tool that reads a leading number and ignores the rest.
 
    </details>
 
@@ -419,5 +419,5 @@ Loose equality exists so early web code comparing form-field strings with number
 ## About this lesson
 <!-- bite: dc6e6796-fd7e-4423-8a21-fcb12975f9c9 -->
 
-- **Level:** Beginner to Intermediate. Lesson 04 of [[languages/13-javascript/index|JavaScript]]: coercion, the five-step loose-equality ladder, the truthiness table, and strict equality.
+- **Level:** Beginner to Intermediate. Part of [[languages/13-javascript/index|JavaScript]]: coercion, the five-step loose-equality ladder, the truthiness table, and strict equality.
 - Every comparison printed here was run on the authoring machine's recorded Node before writing. Run `node --version` where you work, record it, and run the same files against that record.

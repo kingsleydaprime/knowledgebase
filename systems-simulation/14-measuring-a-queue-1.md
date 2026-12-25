@@ -20,9 +20,9 @@ After this lesson you will be able to:
 ## What the performance measures are
 <!-- bite: 3808b7c6-51ab-4b22-bbb0-f6fc4874617e -->
 
-Lesson 13 gave the shorthand for a queue. But how long does each customer actually spend in it? We work that out from each customer's arrival, start, service and departure times. Managers care about them because waiting costs customers and idle servers cost money.
+[[systems-simulation/13-queueing-systems-2|Lesson 13]] gave the shorthand for a queue. But how long does each customer actually spend in it? We work that out from each customer's arrival, start, service and departure times. Managers care about them because waiting costs customers and idle servers cost money.
 
-This lesson gives the formulas for one customer, then for the whole run. Lesson 15 applies them to a full table by hand, which is a likely exam question.
+This lesson gives the formulas for one customer, then for the whole run. [[systems-simulation/15-measuring-a-queue-2|Lesson 15]] applies them to a full table by hand, which is a likely exam question.
 
 ## Think of it like this
 <!-- bite: b7e04a4a-6db2-4fa6-9060-e8945de86063 -->
@@ -343,7 +343,7 @@ You can compute each customer's delay, departure and time in system, and the run
 
 **Level:** Beginner. **Covers:** the four recorded times, the per-customer measures, the run measures, the start-of-service rule, and a two-customer example.
 
-**Where it sits:** lesson 14 of 49, part 1 of 2 on measuring a queue.
+**Where it sits:** part 1 of 2 on measuring a queue.
 
 **Source:** the author's own SSG 418 and SSG 517 study notes, section 3. The two-customer example is added for this lesson.
 

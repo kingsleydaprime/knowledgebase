@@ -9,7 +9,7 @@ id: 3303b4e3-a51c-4382-b559-1cc94fc3d3c6
 ## Before you start
 <!-- bite: 9b30a314-6424-4ffa-8a59-b1f397743ff3 -->
 
-You have rasterised before, one shape at a time: lines by DDA and Bresenham ([[computer-graphics/03-line-drawing-and-antialiasing-1|lessons 03–08]]), circles and filled polygons by scan-line ([[computer-graphics/10-polygon-filling|lesson 10]]). Lesson 28 handed you triangles whose corners are already on the screen ([[computer-graphics/28-the-transform-pipeline|lesson 28]]), and lesson 24's question — which surface is in front — returns here as the depth test you will run per pixel. The dot product in lesson 13 is the cross product behind the edge test, in disguise.
+You have rasterised before, one shape at a time: lines by DDA and Bresenham ([[computer-graphics/03-line-drawing-and-antialiasing-1|lessons 03–08]]), circles and filled polygons by scan-line ([[computer-graphics/10-polygon-filling|lesson 10]]). [[computer-graphics/28-the-transform-pipeline|Lesson 28]] handed you triangles whose corners are already on the screen ([[computer-graphics/28-the-transform-pipeline|lesson 28]]), and [[computer-graphics/24-visible-surface-detection|lesson 24]]'s question — which surface is in front — returns here as the depth test you will run per pixel. The dot product in [[computer-graphics/13-vectors-in-graphics-3|lesson 13]] is the cross product behind the edge test, in disguise.
 
 **After this lesson you will be able to:**
 1. Test pixel centres against a triangle's three edge functions, including a centre exactly on an edge.
@@ -155,7 +155,7 @@ Point P splits the triangle into three smaller ones. Each corner’s weight is t
 
 Colour, channel by channel: red $= 0.5 \times 255 + 0.25 \times 0 + 0.25 \times 0 = \mathbf{127.5}$; green $= 0.25 \times 255 = \mathbf{63.75}$; blue $= \mathbf{63.75}$. Pixel colour: **(127.5, 63.75, 63.75)**.
 
-$P$ sits halfway along the diagonal from $A$ toward the $BC$ edge, so $A$'s weight is double the others — nearness to a corner is exactly what the opposite-edge area measures. Every attribute in the pipeline (colour here, normals and texture coordinates in lessons 30–31) is this same weighted sum per fragment.
+$P$ sits halfway along the diagonal from $A$ toward the $BC$ edge, so $A$'s weight is double the others — nearness to a corner is exactly what the opposite-edge area measures. Every attribute in the pipeline (colour here, normals and texture coordinates in [[computer-graphics/30-shading-and-lighting|lesson 30]]–[[computer-graphics/31-textures-and-sampling|lesson 31]]) is this same weighted sum per fragment.
 
 ## Perspective-correct interpolation
 <!-- bite: 451aa33d-f49b-4824-8adb-d3aad65e0ced -->
@@ -365,7 +365,7 @@ The classical, per-line methods — area sampling (Wu's lines), supersampling an
 ## Common pitfalls
 <!-- bite: fe6330fd-6650-4621-9f97-ac4b861aa897 -->
 
-1. **Testing corners instead of pixel centres.** Coverage is decided at the pixel centre. A corner test misses pixels the shape covers mostly but whose centre it misses, and invents pixels barely touched — the staircase of lesson 03, at triangle scale.
+1. **Testing corners instead of pixel centres.** Coverage is decided at the pixel centre. A corner test misses pixels the shape covers mostly but whose centre it misses, and invents pixels barely touched — the staircase of [[computer-graphics/03-line-drawing-and-antialiasing-1|lesson 03]], at triangle scale.
 2. **Treating zero edge values inconsistently.** Worked example 1's on-edge centres are covered by the $\ge 0$ rule. Two triangles sharing an edge must agree, or the seam shows gaps (one side drops it) or double-drawn pixels (both keep it).
 3. **Interpolating attributes straight in screen space.** Without the $a/w$ and $1/w$ correction, texture coordinates swim as the camera moves (worked example 3: $6$ against the correct $2.4$). `noperspective` is a deliberate opt-out, not a default.
 
@@ -379,8 +379,8 @@ The classical, per-line methods — area sampling (Wu's lines), supersampling an
 ## Limits: what per-pixel tests cannot fix
 <!-- bite: 39e93744-37a7-475c-bc25-9eddf03e205a -->
 
-- **A hard in/out test aliases by construction.** A pixel is an area (lesson 25); one centre test per pixel gives jagged edges that MSAA, TAA and the other techniques in this lesson only soften, each with its own artefact.
-- **Depth precision is a budget.** The z-buffer resolves depth as $1/z$ (lesson 28): distant near-equal surfaces z-fight no matter how correct the test is, until reversed-Z or a pushed-out near plane buys precision back.
+- **A hard in/out test aliases by construction.** A pixel is an area ([[computer-graphics/25-how-rendering-works|lesson 25]]); one centre test per pixel gives jagged edges that MSAA, TAA and the other techniques in this lesson only soften, each with its own artefact.
+- **Depth precision is a budget.** The z-buffer resolves depth as $1/z$ ([[computer-graphics/28-the-transform-pipeline|lesson 28]]): distant near-equal surfaces z-fight no matter how correct the test is, until reversed-Z or a pushed-out near plane buys precision back.
 - **Tiny triangles waste their quad.** Fragments shade in $2 \times 2$ quads for texture derivatives, so a sub-pixel triangle pays for up to four fragments — extreme tessellation stops paying once triangles drop below pixel size.
 
 ## Practice — independent tasks

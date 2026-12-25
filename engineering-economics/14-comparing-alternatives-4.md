@@ -162,7 +162,7 @@ Notice what the upkeep did. Without it, the bridge would pass: 490 ÷ 400 = 1.23
 
 You can sell a ₦50 sachet of water for ₦100, or a ₦5,000 bag of rice for ₦7,000. The water gives you ₦2 for every ₦1, and the rice only ₦1.40. But the water leaves you with ₦50, and the rice with ₦2,000!
 
-A ratio hides the size, just as the IRR did in lesson 13. The cure is the same. When you can take only one project:
+A ratio hides the size, just as the IRR did in [[engineering-economics/13-comparing-alternatives-3|lesson 13]]. The cure is the same. When you can take only one project:
 
 1. Start with the cheaper one. Check that its BCR is more than 1.
 2. Find the extra benefit and the extra cost of the bigger one.
@@ -215,7 +215,7 @@ If the amounts are not equal, add them year by year until you reach the first co
 ## Discounted payback period
 <!-- bite: 42c35ea2-4a25-4a94-9bf7-1cb0264e69a5 -->
 
-The payback we just did is called the **simple** payback. It treats ₦50,000 in year 4 as if it were ₦50,000 today. But we have known since lesson 04 that it is worth less.
+The payback we just did is called the **simple** payback. It treats ₦50,000 in year 4 as if it were ₦50,000 today. But we have known since [[engineering-economics/04-time-value-of-money-1|lesson 04]] that it is worth less.
 
 The repair is easy. Bring each amount back to today first, and then count the years.
 

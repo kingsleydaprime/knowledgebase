@@ -120,7 +120,7 @@ First, recognise the refusals worth retrying, in `src/db.rs` beside the other `S
 
 (`use sqlx::error::DatabaseError as _;` brings `code()` into scope for the boxed database error — the `_` means "methods only, no name needed".)
 
-Then the body moves into `place_in_tx` — lesson 013's transaction, unchanged inside, with the kitchen check from step 1 at its head:
+Then the body moves into `place_in_tx` — [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s transaction, unchanged inside, with the kitchen check from step 1 at its head:
 
 ```rust
     /// One try at placing an order, inside a transaction the caller began
@@ -166,7 +166,7 @@ Then the body moves into `place_in_tx` — lesson 013's transaction, unchanged i
     }
 ```
 
-(`&mut **tx`: `tx` is `&mut Transaction`; `*tx` is the transaction, `**tx` is the connection inside it — the same `&mut *tx` from lesson 013, one more star for the extra reference.)
+(`&mut **tx`: `tx` is `&mut Transaction`; `*tx` is the transaction, `**tx` is the connection inside it — the same `&mut *tx` from [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]], one more star for the extra reference.)
 
 And the trait method becomes the loop:
 
@@ -325,5 +325,5 @@ But there is another way two transactions trip over each other, waiting for lock
 <!-- bite: f21c6ccc-d085-4f88-86c8-d450f78b4977 -->
 
 - **Not run yet:** written on 2026-12-12 without executing code. Listed with the live checks for this batch; follow the lesson in your Mama Put project, fix whatever the run shows in the lesson, then delete this line.
-- **Level:** Intermediate → Advanced. Lesson 17, part 3 of 4 on transactions and isolation, in [[backend/frameworks/axum/index|Axum]]. Covers write skew on a rule across many rows (the 30-plate kitchen limit), Serializable with a whole-transaction retry in the Rust loop-and-extracted-method shape (`place_in_tx`, `is_retryable`, 40/80 ms waits, `Busy` after three refusals), and every plate-adding path checked. Deadlocks, sorted batch locking and the two-connection race test are in [[backend/frameworks/axum/02-the-core-backend/018-transactions-and-isolation-4|Transactions and Isolation 4]]. Written against sqlx 0.9 and PostgreSQL 18.
+- **Level:** Intermediate → Advanced. Part 3 of 4 on transactions and isolation, in [[backend/frameworks/axum/index|Axum]]. Covers write skew on a rule across many rows (the 30-plate kitchen limit), Serializable with a whole-transaction retry in the Rust loop-and-extracted-method shape (`place_in_tx`, `is_retryable`, 40/80 ms waits, `Busy` after three refusals), and every plate-adding path checked. Deadlocks, sorted batch locking and the two-connection race test are in [[backend/frameworks/axum/02-the-core-backend/018-transactions-and-isolation-4|Transactions and Isolation 4]]. Written against sqlx 0.9 and PostgreSQL 18.
 - **Written:** split on 2026-12-12 (his call, over the ~3,300-word rule): steps 3–4 moved to [[backend/frameworks/axum/02-the-core-backend/018-transactions-and-isolation-4|Transactions and Isolation 4]].

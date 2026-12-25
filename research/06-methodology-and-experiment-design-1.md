@@ -221,6 +221,6 @@ Recap: change only what you're testing, keep everything else the same, and shuff
 ## About this lesson
 <!-- bite: 73f4010c-207c-40d5-837e-a0b456154ecd -->
 
-**Level:** intermediate. Lesson 06 of the research subject, part A (doing the research). Part 1 of 2 on methodology and experiment design. It covers fair comparison and randomising, simple and prior-work baselines, equal effort, ablations, and measuring well, with baselines chosen and instruments and a data sheet set up. It moves the running study forward to a `plan.md` with baselines and instruments written down and an empty `data.csv`.
+**Level:** intermediate. Part of the research subject, part A (doing the research). Part 1 of 2 on methodology and experiment design. It covers fair comparison and randomising, simple and prior-work baselines, equal effort, ablations, and measuring well, with baselines chosen and instruments and a data sheet set up. It moves the running study forward to a `plan.md` with baselines and instruments written down and an empty `data.csv`.
 
 **Source:** *The Craft of Research* (Booth, Colomb and Williams), Zobel's *Writing for Computer Science*, the validity framework of Shadish, Cook and Campbell, and standard forecast-verification practice (simple baselines such as persistence). Rewritten to the course standard, as a hands-on lesson, on 2026-11-26; the pictures come from `scripts/diagrams/research.py`, which asserts the example numbers.

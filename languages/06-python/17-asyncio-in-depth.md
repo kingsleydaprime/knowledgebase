@@ -9,7 +9,7 @@ id: b6f77358-cb20-4067-8424-a349c5751b1a
 ## Before you start
 <!-- bite: cae64ee7-861e-4e40-850d-769c41f848ab -->
 
-You should be able to say why threads do not speed up arithmetic and when `asyncio` is the right model from [[languages/06-python/12-concurrency-and-the-gil|12 — Concurrency and the GIL]], catch and chain exceptions from [[languages/06-python/09-errors-and-exceptions|09 — Errors and Exceptions]], iterate over a generator from [[languages/06-python/06-iterators-generators-and-comprehensions|06 — Iterators, Generators and Comprehensions]], and use a `with` block from [[languages/06-python/07-decorators-and-context-managers|07 — Decorators and Context Managers]]. Lesson 12 chose the model and measured its one great failure, the blocking call; this lesson is how to use the model without producing the three bugs everyone produces: unawaited coroutines, unbounded concurrency, and swallowed exceptions.
+You should be able to say why threads do not speed up arithmetic and when `asyncio` is the right model from [[languages/06-python/12-concurrency-and-the-gil|12 — Concurrency and the GIL]], catch and chain exceptions from [[languages/06-python/09-errors-and-exceptions|09 — Errors and Exceptions]], iterate over a generator from [[languages/06-python/06-iterators-generators-and-comprehensions|06 — Iterators, Generators and Comprehensions]], and use a `with` block from [[languages/06-python/07-decorators-and-context-managers|07 — Decorators and Context Managers]]. [[languages/06-python/12-concurrency-and-the-gil|Lesson 12]] chose the model and measured its one great failure, the blocking call; this lesson is how to use the model without producing the three bugs everyone produces: unawaited coroutines, unbounded concurrency, and swallowed exceptions.
 
 After this lesson you will be able to:
 
@@ -33,7 +33,7 @@ Think of one phone operator handling many calls. Nobody talks all the time: whil
 ## Where we stopped
 <!-- bite: b832f5c2-3018-4668-a6d4-eeddc43cb593 -->
 
-`python-course/` holds lessons 01–16, ending with `regex_functions.py`, `log_parsing.py`, `backtracking_guard.py` and `without_regex.py`. Lesson 12 already timed the overlap shape once, with `asyncio.gather` over simulated waits. This lesson adds five scripts that use the model in earnest: fetchers timed three ways, structured failure and bounded fan-out, cancellation and timeouts handled deliberately, the blocking call measured with timestamps, and the async protocols run on labelled fakes. Every wait in them is a simulated `asyncio.sleep`, labelled as such where it stands — no network is touched, and the timings that follow are therefore about the scheduling shapes, exactly as in lessons 12 and 14.
+`python-course/` holds [[languages/06-python/01-installing-and-setting-up-python|lesson 01]]–[[languages/06-python/16-regular-expressions|lesson 16]], ending with `regex_functions.py`, `log_parsing.py`, `backtracking_guard.py` and `without_regex.py`. [[languages/06-python/12-concurrency-and-the-gil|Lesson 12]] already timed the overlap shape once, with `asyncio.gather` over simulated waits. This lesson adds five scripts that use the model in earnest: fetchers timed three ways, structured failure and bounded fan-out, cancellation and timeouts handled deliberately, the blocking call measured with timestamps, and the async protocols run on labelled fakes. Every wait in them is a simulated `asyncio.sleep`, labelled as such where it stands — no network is touched, and the timings that follow are therefore about the scheduling shapes, exactly as in [[languages/06-python/12-concurrency-and-the-gil|lesson 12]] and [[languages/06-python/14-performance-and-the-runtime|lesson 14]].
 
 ## Terms used in this lesson
 <!-- bite: 64bddfc4-359d-45f3-8bc0-c7b6d4ba5ed5 -->
@@ -223,7 +223,7 @@ Fragment — `client` stands for your async HTTP client. **A semaphore is the st
 result = await asyncio.to_thread(blocking_call, arg)     # 3.9+
 ```
 
-Fragment — `blocking_call` stands for yours. Runs it in a threadpool so the loop stays free. **This is the correct escape hatch** when a library has no async version → [[backend/frameworks/fastapi/02-the-core-backend/002-fastapi|FastAPI]] does it automatically for `def` handlers. Worked example 4 reproduces lesson 12's freeze with $0.05$s and $0.30$s timestamps so the size of the delay is visible, not just its order.
+Fragment — `blocking_call` stands for yours. Runs it in a threadpool so the loop stays free. **This is the correct escape hatch** when a library has no async version → [[backend/frameworks/fastapi/02-the-core-backend/002-fastapi|FastAPI]] does it automatically for `def` handlers. Worked example 4 reproduces [[languages/06-python/12-concurrency-and-the-gil|lesson 12]]'s freeze with $0.05$s and $0.30$s timestamps so the size of the delay is visible, not just its order.
 
 Going the other way — calling async from sync — is `asyncio.run(main())`, and **only once, at the top of your program.** Calling it inside a running loop raises `RuntimeError` ("`asyncio.run()` cannot be called from a running event loop", measured here), and the coroutine handed to it in that attempt is then never awaited, compounding the warning from the first section.
 
@@ -269,7 +269,7 @@ One row is the bug; the other two rows are the fix. The picture asserts only the
 
 **Async file I/O barely exists.** The OS has no good non-blocking interface for regular files, so `aiofiles` uses a threadpool underneath — it isn't faster, it just stops blocking the loop. Disk I/O is usually fast enough that `to_thread` is fine → [[os/10-io-models|I/O models]]. That `aiofiles` claim about its internals is reported, not run here.
 
-**Async is for network I/O.** For files, for CPU work, and for anything else, it's the wrong tool — the loop is one thread, and CPU work on it blocks exactly like lesson 12's blocking call.
+**Async is for network I/O.** For files, for CPU work, and for anything else, it's the wrong tool — the loop is one thread, and CPU work on it blocks exactly like [[languages/06-python/12-concurrency-and-the-gil|lesson 12]]'s blocking call.
 
 ## The rules
 <!-- bite: a6414714-b3a6-4e94-ab49-cab6633bf72b -->
@@ -608,7 +608,7 @@ if __name__ == "__main__":
     print("via to_thread:  ", asyncio.run(run(blocking=False)))
 ```
 
-Verified on Python 3.14.10 here: the blocking version records `['blocker at 0.30s', 'tick at 0.30s']` — the tick asked for $0.05$s and recorded at $0.30$s, because the loop itself was inside `time.sleep` — while `to_thread` records `['tick at 0.05s', 'blocker at 0.31s']`. The sleeps stand in for a synchronous HTTP call or a blocking driver; the timestamps are the measurement lesson 12 made qualitatively, sized.
+Verified on Python 3.14.10 here: the blocking version records `['blocker at 0.30s', 'tick at 0.30s']` — the tick asked for $0.05$s and recorded at $0.30$s, because the loop itself was inside `time.sleep` — while `to_thread` records `['tick at 0.05s', 'blocker at 0.31s']`. The sleeps stand in for a synchronous HTTP call or a blocking driver; the timestamps are the measurement [[languages/06-python/12-concurrency-and-the-gil|lesson 12]] made qualitatively, sized.
 
 **Done when** you can predict both lists, and say which single line you would change in a real handler that called a synchronous library by accident.
 
@@ -944,7 +944,7 @@ The model trades plumbing for scale: the function-colour problem — async only 
 
 Fetchers overlap on purpose now, failures cancel their siblings instead of abandoning them, every wait carries a deadline, fan-outs peak where the semaphore says, and cancellation is handled with its books balanced — measured, with the waits labelled simulated throughout. The course turns from learning each mechanism to reproducing every trap on demand.
 
-**Next:** [[languages/06-python/18-practice-exercises|18 — Practice Exercises]]. Eighteen exercises that reproduce the gotchas of lessons 01–17 — the blocked loop, the nested quantifier, the swallowed cancellation — instead of describing them.
+**Next:** [[languages/06-python/18-practice-exercises|18 — Practice Exercises]]. Eighteen exercises that reproduce the gotchas of [[languages/06-python/01-installing-and-setting-up-python|lesson 01]]–[[languages/06-python/17-asyncio-in-depth|lesson 17]] — the blocked loop, the nested quantifier, the swallowed cancellation — instead of describing them.
 
 ## Related
 <!-- bite: 6604f6f5-a815-4297-8640-a38d38ac279e -->

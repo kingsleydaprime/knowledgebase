@@ -28,7 +28,7 @@ Querying 1 gave you pipelines, Lua scripts, SCAN and pub/sub. How many trips, an
 ## Worked example 1 continued: three values, three trips or one
 <!-- bite: 3ffdc317-3c32-4de4-b3a0-3190eee58007 -->
 
-**Put in the values:** three `GET`s cost $\mathbf{3}$ trips, one per value. The `MGET` cost $\mathbf{1}$ trip and returned the same three values in argument order. Nothing about the data changed; only the walking did. At lunch-rush scale this is the difference between a menu page that asks six times and one that asks once — lesson 18 turns the same arithmetic on six dish hashes with one pipeline.
+**Put in the values:** three `GET`s cost $\mathbf{3}$ trips, one per value. The `MGET` cost $\mathbf{1}$ trip and returned the same three values in argument order. Nothing about the data changed; only the walking did. At lunch-rush scale this is the difference between a menu page that asks six times and one that asks once — [[databases/engines/redis/18-from-a-backend-1|lesson 18]] turns the same arithmetic on six dish hashes with one pipeline.
 
 ![Three separate reads cost three round trips; one MGET costs one.](images/rd-03-round-trips.svg)
 
@@ -60,7 +60,7 @@ Querying 1 gave you pipelines, Lua scripts, SCAN and pub/sub. How many trips, an
 ## Worked example 3 continued: a rate limit decided inside one script
 <!-- bite: 04e87ded-55ef-47e3-8b88-9931d9460ac4 -->
 
-**Put in the values:** the calls answered $\mathbf{1, 1, 1, 0, 0}$: counters $1, 2, 3$ within the limit of $3$ answered allow, counters $4$ and $5$ answered refuse. The decisive property is not the arithmetic — a client could count to 3 — it is that no rival client interleaved between the `INCR` and the check, so the sixth caller at a busy minute cannot slip between the reading and the refusing. That atomicity is what lesson 08 spends on portions and locks.
+**Put in the values:** the calls answered $\mathbf{1, 1, 1, 0, 0}$: counters $1, 2, 3$ within the limit of $3$ answered allow, counters $4$ and $5$ answered refuse. The decisive property is not the arithmetic — a client could count to 3 — it is that no rival client interleaved between the `INCR` and the check, so the sixth caller at a busy minute cannot slip between the reading and the refusing. That atomicity is what [[databases/engines/redis/08-transactions-and-concurrency-1|lesson 08]] spends on portions and locks.
 
 ![Five rate-limit script calls against a limit of three: three allowed, then refused.](images/rd-03-lua-rate-limit.svg)
 
@@ -104,16 +104,16 @@ Querying 1 gave you pipelines, Lua scripts, SCAN and pub/sub. How many trips, an
 3. **Using `KEYS` in production shapes.** One blocking reply over the whole key space stalls every other client. `SCAN` with a cursor is the walk; see worked example 4.
 4. **Writing long Lua scripts.** A script runs atomically, which also means it blocks everyone else for its whole duration. Short read-check-write scripts are the tool; loops over thousands of keys are not.
 5. **Expecting pub/sub to keep messages.** Publish with no subscriber, lose the message, explain the zero. Anything owed to a future reader goes to a stream or a list.
-6. **Sharing a subscribed connection for queries.** A connection parked in `SUBSCRIBE` cannot run other commands. Real backends dedicate one connection to listening (lesson 18).
+6. **Sharing a subscribed connection for queries.** A connection parked in `SUBSCRIBE` cannot run other commands. Real backends dedicate one connection to listening ([[databases/engines/redis/18-from-a-backend-1|lesson 18]]).
 
 ## Limits: where this querying bends
 <!-- bite: ceaf4937-2c27-45b4-b3b1-53f156a99b82 -->
 
-- **No planner to save you.** There is no optimiser choosing between access paths; the key you name is the path. A question your keys cannot hear is answered by a scan you wrote, or not at all — lesson 06 builds the structures that make questions hearable.
-- **Pipelines are not transactions.** Replies come back in order, but a rival client's commands can land between yours. Atomic decisions are scripts (lesson 08), not batches.
+- **No planner to save you.** There is no optimiser choosing between access paths; the key you name is the path. A question your keys cannot hear is answered by a scan you wrote, or not at all — [[databases/engines/redis/06-indexes-1|lesson 06]] builds the structures that make questions hearable.
+- **Pipelines are not transactions.** Replies come back in order, but a rival client's commands can land between yours. Atomic decisions are scripts ([[databases/engines/redis/08-transactions-and-concurrency-1|lesson 08]]), not batches.
 - **Scripts block while they run.** Atomicity is bought with the single thread. A script over a huge structure is a stall with a stack trace.
 - **SCAN promises coverage, not uniqueness.** Keys changed mid-walk can repeat. Deduplicate in the caller, or accept the walk as a best-effort census.
-- **Single-node scripts were scratch-verified; cluster scripts are queued.** A script touching keys in several hash slots is refused in cluster mode unless the keys share a hash tag (lesson 12). That constraint is modelled there, not run here.
+- **Single-node scripts were scratch-verified; cluster scripts are queued.** A script touching keys in several hash slots is refused in cluster mode unless the keys share a hash tag ([[databases/engines/redis/12-replication-and-scaling-1|lesson 12]]). That constraint is modelled there, not run here.
 
 ## Check your understanding: worked problems
 <!-- bite: 44975b15-db7b-457a-852e-985cf3fc3165 -->
@@ -188,4 +188,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 06c84d15-29ef-48c6-a741-d63d27a09ce6 -->
 
-**Level:** Beginner. Lesson 05 of the Redis subject, part 2 of 2 on querying. Covers single-key commands, `MGET`/`HMGET`, pipelines priced in round trips, Lua `EVAL` scripts (single-node, scratch-verified), the `SCAN` cursor walk against blocking `KEYS`, and pub/sub delivery with no store. Folded from the former NoSQL reference section 4.3 (pub/sub), section 4.4 (Lua scripting and `SCRIPT LOAD`/`EVALSHA` shapes, taught as shapes here) and the pipeline passage of section 4.9 (corrected to today's client in lesson 18), adapted to Mama Put and credited here rather than copied. Checked on scratch Redis 7.4.9 (`redis:7-alpine`): the `MGET` array, the 100-command pipeline ending at 100, the five-call rate-limit answers `1, 1, 1, 0, 0`, the 200-key `KEYS` count and `SCAN` walk, and the publish receiver count of 1 were reproduced there and are labelled scratch; elapsed time (0.7 ms) is a machine example. Cluster-mode script restrictions are queued for the live list in lesson 12's About.
+**Level:** Beginner. Part of the Redis subject, part 2 of 2 on querying. Covers single-key commands, `MGET`/`HMGET`, pipelines priced in round trips, Lua `EVAL` scripts (single-node, scratch-verified), the `SCAN` cursor walk against blocking `KEYS`, and pub/sub delivery with no store. Folded from the former NoSQL reference section 4.3 (pub/sub), section 4.4 (Lua scripting and `SCRIPT LOAD`/`EVALSHA` shapes, taught as shapes here) and the pipeline passage of section 4.9 (corrected to today's client in [[databases/engines/redis/18-from-a-backend-1|lesson 18]]), adapted to Mama Put and credited here rather than copied. Checked on scratch Redis 7.4.9 (`redis:7-alpine`): the `MGET` array, the 100-command pipeline ending at 100, the five-call rate-limit answers `1, 1, 1, 0, 0`, the 200-key `KEYS` count and `SCAN` walk, and the publish receiver count of 1 were reproduced there and are labelled scratch; elapsed time (0.7 ms) is a machine example. Cluster-mode script restrictions are queued for the live list in [[databases/engines/redis/12-replication-and-scaling-1|lesson 12]]'s About.

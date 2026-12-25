@@ -49,7 +49,7 @@ final both = await Future.wait([fetchUser(), fetchPosts()]);
 **Strong answer covers:**
 
 - It keeps running, unobserved: the awaiting code sees the first error at once, and nothing in that seeing cancels the sibling.
-- The modelled state has $2$ parts at that moment — the error seen, and the other operation exactly as lesson 04 put it: still running, unobserved.
+- The modelled state has $2$ parts at that moment — the error seen, and the other operation exactly as [[languages/10-dart/04-async-and-isolates|lesson 04]] put it: still running, unobserved.
 - Any later result or error from the sibling arrives with no watcher, unless the code arranged one separately.
 - Fail-fast is about the await's patience, not about cancellation: the two are different mechanisms and conflating them is the trap.
 
@@ -97,7 +97,7 @@ events.listen(print);        // raises — already listened to
 
 **Follow-up:** Your widget rebuilds and re-listens on the same stream object. What breaks, and what is the shape that doesn't?
 
-**Detail worth adding:** The second listen raises, in the UI, at rebuild time — far from where the stream was created. The non-breaking shapes are a broadcast stream for genuinely shared events, or owning the subscription once and feeding listeners from it, with the cancel-before-relisten discipline lesson 04 states ([[languages/10-dart/04-async-and-isolates|note 04]]).
+**Detail worth adding:** The second listen raises, in the UI, at rebuild time — far from where the stream was created. The non-breaking shapes are a broadcast stream for genuinely shared events, or owning the subscription once and feeding listeners from it, with the cancel-before-relisten discipline [[languages/10-dart/04-async-and-isolates|lesson 04]] states ([[languages/10-dart/04-async-and-isolates|note 04]]).
 
 **Revise:** [[languages/10-dart/04-async-and-isolates|Async and Isolates]].
 
@@ -211,7 +211,7 @@ What does starting an isolate cost, and how do you answer that honestly in an in
 
 - The honest shape: spawning an isolate has a real cost — a new execution context, a new event loop, copied messages — and the copy of large payloads is charged per message.
 - In this course that cost is a labelled reference shape: "reference only, no timing claimed" is the modelled label, and no duration, modelled or measured, is asserted anywhere.
-- The decision rule therefore runs on kind of work, not on a number: lesson 04 lists $4$ shapes that belong in an isolate — large JSON parsing, image processing, cryptography, CPU-bound work over one frame.
+- The decision rule therefore runs on kind of work, not on a number: [[languages/10-dart/04-async-and-isolates|lesson 04]] lists $4$ shapes that belong in an isolate — large JSON parsing, image processing, cryptography, CPU-bound work over one frame.
 - The unmeasured answer names the measurement that would settle it: spawn and copy timings on the target device, over payloads of the sizes the app actually sends.
 
 Fragment (written-not-run; the work list is the stated rule, the timing is unclaimed):
@@ -259,7 +259,7 @@ try {
 
 **Follow-up:** A `RangeError` from your own indexing bug appears inside the format handler's `try`. What catches it?
 
-**Detail worth adding:** The general catch — wrongly, if the code then treats it as bad input and carries on. That misrouting is exactly why the convention exists: catching a fault as though it were expected failure turns a bug into continuing corruption. Lesson 05's sealed `Result` is the same discipline made structural for expected failures ([[languages/10-dart/05-testing-and-errors|note 05]]).
+**Detail worth adding:** The general catch — wrongly, if the code then treats it as bad input and carries on. That misrouting is exactly why the convention exists: catching a fault as though it were expected failure turns a bug into continuing corruption. [[languages/10-dart/05-testing-and-errors|Lesson 05]]'s sealed `Result` is the same discipline made structural for expected failures ([[languages/10-dart/05-testing-and-errors|note 05]]).
 
 **Revise:** [[languages/10-dart/05-testing-and-errors|Testing and Error Handling]].
 
@@ -277,7 +277,7 @@ Trace a `FormatException`, an `HttpException`, and an unknown throw through `try
 - Routing is per-kind: the format throw lands in `on FormatException`, the http throw in `on HttpException`, anything else in the general catch — $3$ modelled paths, each taken once.
 - `finally` runs exactly once per attempt on every path — success, caught failure, or general catch — which is why cleanup lives there and not in each handler.
 - `rethrow` preserves the original stack trace; `throw e` starts a new trace at the rethrow site, discarding where the failure actually happened.
-- An unawaited future's error, by contrast, is observed $0$ times until something handles it — the modelled count behind lesson 04's unawaited-futures lint.
+- An unawaited future's error, by contrast, is observed $0$ times until something handles it — the modelled count behind [[languages/10-dart/04-async-and-isolates|lesson 04]]'s unawaited-futures lint.
 
 Fragment (written-not-run; the path counts are the model):
 
@@ -326,7 +326,7 @@ final totalAge = users.fold<int>(0, (sum, u) => sum + u.age);  // 77 modelled
 
 **Follow-up:** The pipeline is iterated twice for two different reports. What would you change, and what does it cost?
 
-**Detail worth adding:** Materialise once with `.toList()` and iterate the list: the closures run $3$ times instead of $6$, paid for with one list's memory. That trade — memory for re-evaluation — is lesson 03's whole laziness point, and the $6$-call second iteration is how you catch the unmaterialised version in review ([[languages/10-dart/03-classes-and-collections|note 03]]). List, Map and Set runtime costs beyond these modelled counts stay labelled reference shapes.
+**Detail worth adding:** Materialise once with `.toList()` and iterate the list: the closures run $3$ times instead of $6$, paid for with one list's memory. That trade — memory for re-evaluation — is [[languages/10-dart/03-classes-and-collections|lesson 03]]'s whole laziness point, and the $6$-call second iteration is how you catch the unmaterialised version in review ([[languages/10-dart/03-classes-and-collections|note 03]]). List, Map and Set runtime costs beyond these modelled counts stay labelled reference shapes.
 
 **Revise:** [[languages/10-dart/03-classes-and-collections|Classes and Collections]].
 

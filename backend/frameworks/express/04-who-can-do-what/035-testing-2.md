@@ -326,4 +326,4 @@ Which means we can finally build the scary things with confidence. And the scari
 ## About this lesson
 <!-- bite: dc2b53e1-2801-4efc-b924-1ec6d4ffd170 -->
 
-**Level:** Intermediate → Advanced. Lesson 35, part 2 of 2 on testing, in [[backend/frameworks/express/index|Express]]. Covers table-driven permission tests, contract tests with strict zod schemas, integration tests on a separate Postgres database with `TRUNCATE … RESTART IDENTITY`, testing a real race with `Promise.all`, shared repository tests for both implementations, and what makes tests independent, deterministic and worth keeping. Split from the single "Testing" lesson on 2026-12-09.
+**Level:** Intermediate → Advanced. Part 2 of 2 on testing, in [[backend/frameworks/express/index|Express]]. Covers table-driven permission tests, contract tests with strict zod schemas, integration tests on a separate Postgres database with `TRUNCATE … RESTART IDENTITY`, testing a real race with `Promise.all`, shared repository tests for both implementations, and what makes tests independent, deterministic and worth keeping. Split from the single "Testing" lesson on 2026-12-09.

@@ -522,6 +522,9 @@ next lesson with the dependency named.
 
 **Level**, what the lesson covers, where it sits in the course and what to read in
 which order, and its sources. Bookkeeping goes last, as in a subject index.
+Don't give this lesson's own number ("Lesson 30, part 1 of 2"): EruditeMe counts lessons
+itself and shows its number at the top. Write "Part 1 of 2". Elsewhere, write another
+lesson's number as a link, `[[path|lesson 02]]`, so the app can show the right one.
 ```
 
 For a mathematics lesson, substitute a worked derivation and an independent proof or problem for the runnable code. For hardware and physics, substitute a safe bounded setup, a diagram, a predicted measurement with its uncertainty, and what a disagreeing result would mean. The learning sequence stays the same; Python is not a universal requirement.

@@ -43,11 +43,11 @@ The picture stops at the recipes. A franchise manual does not cook the meal, and
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Nest decides the structure.** The app is split into modules, each grouping the controllers and services for one part, such as orders (lesson 006).
-2. **Controllers take requests; services do the work.** A controller only receives the request and replies, and Nest hands it the services it needs (lessons 004 and 007).
-3. **Interceptors wrap a handler.** They run before and after it, for jobs like timing a request or reshaping every reply (lesson 005).
-4. **Data shapes are checked by pipes.** A DTO describes what a request body must look like, and a pipe refuses anything that doesn't match (lessons 008 and 009).
-5. **Exception filters turn errors into replies.** However a handler fails, one filter decides what the caller sees (lessons 010 and 011).
+1. **Nest decides the structure.** The app is split into modules, each grouping the controllers and services for one part, such as orders ([[backend/frameworks/nestjs/02-the-core-backend/006-folder-structure-and-modules|lesson 006]]).
+2. **Controllers take requests; services do the work.** A controller only receives the request and replies, and Nest hands it the services it needs ([[backend/frameworks/nestjs/02-the-core-backend/004-controllers|lesson 004]] and [[backend/frameworks/nestjs/02-the-core-backend/007-services|lesson 007]]).
+3. **Interceptors wrap a handler.** They run before and after it, for jobs like timing a request or reshaping every reply ([[backend/frameworks/nestjs/02-the-core-backend/005-interceptors|lesson 005]]).
+4. **Data shapes are checked by pipes.** A DTO describes what a request body must look like, and a pipe refuses anything that doesn't match ([[backend/frameworks/nestjs/02-the-core-backend/008-dtos-and-pipes|lesson 008]] and [[backend/frameworks/nestjs/02-the-core-backend/009-validation-2|lesson 009]]).
+5. **Exception filters turn errors into replies.** However a handler fails, one filter decides what the caller sees ([[backend/frameworks/nestjs/02-the-core-backend/010-error-handling|lesson 010]] and [[backend/frameworks/nestjs/02-the-core-backend/011-exception-filters|lesson 011]]).
 
 ## What you will learn in this subject
 <!-- bite: fb6a38c8-4a7b-465d-9588-a84a793ea6f0 -->

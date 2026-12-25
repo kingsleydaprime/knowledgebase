@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What simulating a continuous system is
 <!-- bite: e6a396fa-7262-4254-b137-dd4d33794edc -->
 
-Lessons 11 to 46 jumped from event to event. But what happens when nothing jumps? A **continuous system** (lesson 03) changes smoothly: a tank level, an RC voltage, a temperature. Its model is a **state equation** $dy/dt = f(y, t)$ with an initial condition $y(0)$, and there is no event list to jump along. Two hand methods dominate the exam‑able arithmetic: **Euler's method**, slope at the step's start times the step, and **RK4**, averaging four slopes sampled across the step. This lesson hand‑steps lesson 05's RC filter both ways with every number asserted by the diagram script, runs the identical stepping in Python and reproduces its output verbatim, and shows the step‑size failure mode that makes continuous languages (lesson 48) earn their fixed‑step care. No continuous‑simulation software is installed or run in this vault; the Python check below is the runnable evidence, labelled as such.
+[[systems-simulation/11-discrete-event-simulation|Lesson 11]] to [[systems-simulation/46-proof-animation|lesson 46]] jumped from event to event. But what happens when nothing jumps? A **continuous system** ([[systems-simulation/03-systems-and-their-components|lesson 03]]) changes smoothly: a tank level, an RC voltage, a temperature. Its model is a **state equation** $dy/dt = f(y, t)$ with an initial condition $y(0)$, and there is no event list to jump along. Two hand methods dominate the exam‑able arithmetic: **Euler's method**, slope at the step's start times the step, and **RK4**, averaging four slopes sampled across the step. This lesson hand‑steps [[systems-simulation/05-modelling-2|lesson 05]]'s RC filter both ways with every number asserted by the diagram script, runs the identical stepping in Python and reproduces its output verbatim, and shows the step‑size failure mode that makes continuous languages ([[systems-simulation/48-continuous-system-simulation-languages|lesson 48]]) earn their fixed‑step care. No continuous‑simulation software is installed or run in this vault; the Python check below is the runnable evidence, labelled as such.
 
 ## Think of it like this
 <!-- bite: 77babd28-cc5a-49d4-bd58-e70d5f2fa236 -->
@@ -47,7 +47,7 @@ Integration is that walk along the state curve $y(t)$. **Where the analogy stops
 ## The state equation of lesson 05, stepped
 <!-- bite: 62e9251f-b1d6-4a45-b9e4-6de3b06d72c4 -->
 
-Lesson 05 built $RC\\,dy/dt + y = u_{in}$ for the RC filter. Rearranged as a state equation with the step input held at $u_{in} = 10$ volts and $RC = 2$ seconds:
+[[systems-simulation/05-modelling-2|Lesson 05]] built $RC\\,dy/dt + y = u_{in}$ for the RC filter. Rearranged as a state equation with the step input held at $u_{in} = 10$ volts and $RC = 2$ seconds:
 
 $$\frac{dy}{dt} = \frac{u_{in} - y}{RC} = \frac{10 - y}{2}, \qquad y(0) = 0$$
 
@@ -125,7 +125,7 @@ Try each one before you open the answer.
 2. **Step 2:** the same four‑slope dance from $3.9323$ lands at $\mathbf{6.3183}$ (exact $6.3212$).
 3. **Step 3:** $\mathbf{7.7660}$ (exact $7.7687$).
 
-Same step size, errors around $0.003$ instead of Euler's $1.07$: RK4 buys its accuracy with four slope evaluations per step, which is why continuous languages default to it (lesson 48).
+Same step size, errors around $0.003$ instead of Euler's $1.07$: RK4 buys its accuracy with four slope evaluations per step, which is why continuous languages default to it ([[systems-simulation/48-continuous-system-simulation-languages|lesson 48]]).
 
 ## Seeing worked examples 1–2
 <!-- bite: fdfa5b27-8728-4752-b787-088f603f6d8c -->
@@ -202,7 +202,7 @@ t=2: euler 7.5000, rk4 6.3183, exact 6.3212
 t=3: euler 8.7500, rk4 7.7660, exact 7.7687
 ```
 
-Every hand value above — Euler $5.0000$, $7.5000$, $8.7500$ and RK4 $3.9323$, $6.3183$, $7.7660$ — is produced by running code, not merely asserted. That is the pattern lesson 48 holds its language‑level stepping to as well.
+Every hand value above — Euler $5.0000$, $7.5000$, $8.7500$ and RK4 $3.9323$, $6.3183$, $7.7660$ — is produced by running code, not merely asserted. That is the pattern [[systems-simulation/48-continuous-system-simulation-languages|lesson 48]] holds its language‑level stepping to as well.
 
 ## Worked example 3: a step too big diverges
 <!-- bite: 91324252-b93b-4490-9dfd-64c85c7ea564 -->
@@ -219,7 +219,7 @@ Every hand value above — Euler $5.0000$, $7.5000$, $8.7500$ and RK4 $3.9323$, 
 1. $y(5) = 10 + 5 \times (-5) = \mathbf{-15}$: the level went negative, physically absurd on step one.
 2. $y(10) = -15 + 5 \times 7.5 = \mathbf{22.5}$; then $y(15) = 22.5 - 56.25 = \mathbf{-33.75}$.
 
-Each step multiplies the error by $1 - h/2 = -1.5$: magnitude grows by half each step while the sign flips. RK4 at the same reckless $h = 5$ stays bounded ($6.4844$, $4.2047$, $2.7265$) though still inaccurate against exact decay — stability is about the method and the step together, and lesson 48's languages exist to manage exactly this choice.
+Each step multiplies the error by $1 - h/2 = -1.5$: magnitude grows by half each step while the sign flips. RK4 at the same reckless $h = 5$ stays bounded ($6.4844$, $4.2047$, $2.7265$) though still inaccurate against exact decay — stability is about the method and the step together, and [[systems-simulation/48-continuous-system-simulation-languages|lesson 48]]'s languages exist to manage exactly this choice.
 
 ## Seeing worked example 3
 <!-- bite: db8cd17a-6b43-4f5b-a43c-b088b600652e -->
@@ -234,12 +234,12 @@ Each step multiplies the error by $1 - h/2 = -1.5$: magnitude grows by half each
 3. **Choosing h by convenience.** Worked example 3's $h = 5$ on a time constant of $2$ diverges; step size belongs to the dynamics, not the timetable.
 4. **Reading RK4's boundedness as accuracy.** At $h = 5$ RK4 decayed politely to $6.48$ against an exact $0.82$ — stable and still wrong.
 5. **Forgetting the initial condition.** The same equation from $y(0) = 10$ decays instead of rising; state equations without $y(0)$ have no unique run.
-6. **Integrating a discrete jump.** A customer arriving is an event (lesson 11), not a smooth state change; forcing it into $dy/dt$ smears the queue away.
+6. **Integrating a discrete jump.** A customer arriving is an event ([[systems-simulation/11-discrete-event-simulation|lesson 11]]), not a smooth state change; forcing it into $dy/dt$ smears the queue away.
 
 ## Limits: stepping is approximation, all the way down
 <!-- bite: 4cc6a41f-5d55-4017-8a69-8f8246d37bc3 -->
 
-- **No software is run in this lesson.** Euler and RK4 arithmetic is hand‑stepped and Python‑checked; continuous‑simulation languages proper are lesson 48's paradigm‑level subject, also not installed.
+- **No software is run in this lesson.** Euler and RK4 arithmetic is hand‑stepped and Python‑checked; continuous‑simulation languages proper are [[systems-simulation/48-continuous-system-simulation-languages|lesson 48]]'s paradigm‑level subject, also not installed.
 - **Accuracy is bought with steps.** Halving $h$ quarters RK4's error roughly sixteenfold region‑wise but doubles the work; there is no free exactness.
 - **Stability limits step size from below the accuracy limit.** Worked example 3 diverges at $h = 5$ while RK4 merely errs; stiff or fast dynamics force small steps whatever the tolerance wants.
 
@@ -372,4 +372,4 @@ You can write a state equation, step it by Euler and RK4 with every slope shown,
 
 Planned from the SSG 418 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide.
 
-Brought to standard on 2026-12-14: written in full from the stub — continuous simulation taught by hand‑stepping lesson 05's RC state equation with Euler (overshoot $5.0$, $7.5$, $8.75$) and RK4 ($3.9323$, $6.3183$, $7.7660$) at $h = 1$ against the exact exponential, a runnable Python check whose printed output is reproduced verbatim, and Euler instability at $h = 5$ on the decay equation, each pictured from `scripts/diagrams/systems_simulation.py`. No continuous‑simulation software is installed or run anywhere in the lesson. Stub `id` and About bite preserved verbatim; quizzes $9$ questions with a worked‑problems set including a sketch; pitfalls $6$; Practice with a Done‑when trace.
+Brought to standard on 2026-12-14: written in full from the stub — continuous simulation taught by hand‑stepping [[systems-simulation/05-modelling-2|lesson 05]]'s RC state equation with Euler (overshoot $5.0$, $7.5$, $8.75$) and RK4 ($3.9323$, $6.3183$, $7.7660$) at $h = 1$ against the exact exponential, a runnable Python check whose printed output is reproduced verbatim, and Euler instability at $h = 5$ on the decay equation, each pictured from `scripts/diagrams/systems_simulation.py`. No continuous‑simulation software is installed or run anywhere in the lesson. Stub `id` and About bite preserved verbatim; quizzes $9$ questions with a worked‑problems set including a sketch; pitfalls $6$; Practice with a Done‑when trace.

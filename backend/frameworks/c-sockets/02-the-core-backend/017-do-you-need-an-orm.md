@@ -281,4 +281,4 @@ You can take the last plate in C, and you know the size of the job an ORM would 
 <!-- bite: 0cb11aa8-18f1-4a01-9977-aa2064fc062f -->
 
 - **Not run yet:** written on 2026-12-22 from the PostgreSQL 19 libpq and ecpg docs. Compile the snippets with `-Wall -Wextra`, run them under AddressSanitizer, and check all three results. The conversion count is asserted in `scripts/diagrams/backend_orm.py`.
-- **Level:** Intermediate. Lesson 017 of [[backend/frameworks/c-sockets/index|C Sockets]]. Covers libpq, why C has no mainstream ORM, conversion code, X-macros and ecpg.
+- **Level:** Intermediate. Part of [[backend/frameworks/c-sockets/index|C Sockets]]. Covers libpq, why C has no mainstream ORM, conversion code, X-macros and ecpg.

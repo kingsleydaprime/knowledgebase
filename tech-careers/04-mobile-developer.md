@@ -65,7 +65,7 @@ Indeed Hiring Lab compared US job adverts in early 2025 with early 2020:
 
 ![Indeed Hiring Lab: from early 2020 to early 2025 US postings for software engineers fell 49%, for web, iOS and Android developers more than 60%, while machine learning engineer postings rose 59%](images/tc-indeed-titles.svg)
 
-**iOS and Android developer** adverts fell **by more than 60%**, more than software engineering as a whole (49%). It's the same story as lesson 03: specialised titles fell hardest.
+**iOS and Android developer** adverts fell **by more than 60%**, more than software engineering as a whole (49%). It's the same story as [[tech-careers/03-frontend-developer-and-design-engineer|lesson 03]]: specialised titles fell hardest.
 
 Part of the reason is **cross-platform**: one Flutter or React Native developer can now do what used to need an Android developer *and* an iOS developer. Part is AI, which writes ordinary screens well. And part is the end of the 2021 hiring boom.
 
@@ -78,7 +78,7 @@ The apps haven't gone away; people use phones more than ever. What employers wan
 - understands the **backend** the app talks to, not just the screens;
 - knows the hard phone problems: offline use, battery, security, store release.
 
-In other words: a mobile *engineer*, close to lesson 02's full-stack engineer, rather than someone who only builds screens for one system.
+In other words: a mobile *engineer*, close to [[tech-careers/02-software-engineer|lesson 02]]'s full-stack engineer, rather than someone who only builds screens for one system.
 
 ## 3. The Nigerian angle: Android first
 <!-- bite: 81943278-7e0e-4b0c-99e7-fbb8310ffd96 -->
@@ -92,7 +92,7 @@ StatCounter measures which phones visit websites. In Nigeria in September 2026, 
 
 **Local jobs**: banks, fintechs, telecoms, logistics and delivery start-ups all have apps, and many hire Flutter or React Native developers so one team serves both platforms. Offline-first skills matter more here than in places where the network never drops.
 
-**Remote jobs** abroad hire on the same signals as lesson 02: a portfolio of real apps, ideally live in a store, clear written English, working across time zones. Note that abroad, iPhones are a much bigger share of users than here, so remote roles often expect iOS too.
+**Remote jobs** abroad hire on the same signals as [[tech-careers/02-software-engineer|lesson 02]]: a portfolio of real apps, ideally live in a store, clear written English, working across time zones. Note that abroad, iPhones are a much bigger share of users than here, so remote roles often expect iOS too.
 
 We haven't found a reliable, recent source for Nigerian mobile developer salaries, so this lesson doesn't quote one.
 
@@ -208,8 +208,8 @@ You can describe a mobile developer's day, explain why pure mobile jobs fell and
 ## About this lesson
 <!-- bite: 6a043069-89ce-4e81-9728-1d0de4a8c514 -->
 
-- **Level:** beginner. Lesson 04 of [[tech-careers/index|Tech Careers]].
+- **Level:** beginner. Part of [[tech-careers/index|Tech Careers]].
 - **Sources:** Indeed Hiring Lab, Brendon Bernard, [*The US Tech Hiring Freeze Continues*](https://www.hiringlab.org/2025/07/30/the-us-tech-hiring-freeze-continues/), 30 July 2025 (iOS and Android developer postings "down by over 60%", software engineers −49%, early 2020 to early 2025). StatCounter, [mobile operating system market share, Nigeria](https://gs.statcounter.com/os-market-share/mobile/nigeria) (Android 84.21%, iOS 15.67%, September 2026; share of mobile web page views, which moves a few points month to month). Checked 2026-12-09.
-- **Not checked:** Nigerian salary figures; none quoted. The BLS doesn't count mobile developers separately (they're inside "software developers", lesson 02).
+- **Not checked:** Nigerian salary figures; none quoted. The BLS doesn't count mobile developers separately (they're inside "software developers", [[tech-careers/02-software-engineer|lesson 02]]).
 - **Pictures:** made by `scripts/diagrams/careers.py`; the normal day is an illustration, not survey data.
 - **Written:** 2026-12-09. Reported, not lived.

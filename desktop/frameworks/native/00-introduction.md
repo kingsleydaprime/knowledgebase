@@ -18,7 +18,7 @@ By the end of this lesson you can:
 - say what native development is for, in your own words;
 - name the route through this subject, from setting up to shipping;
 - say what you will build: Mama Put Till, the counter app for a roadside food seller;
-- know what to ready before lesson 01: core reading, plus the tools and editors for your target platforms.
+- know what to ready before [[desktop/frameworks/native/01-installing-and-setting-up-native|lesson 01]]: core reading, plus the tools and editors for your target platforms.
 
 ## What Native is
 <!-- bite: ddc7490e-b4e5-4016-8ee7-c48e0f6267c5 -->
@@ -43,11 +43,11 @@ That is the native bet: each platform's own interface tools make the app feel at
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **One app per platform, each with its own tools.** The Mac version is built with Apple's tools and the Windows version with Microsoft's, side by side in every lesson (lessons 01 and 02).
-2. **Share the core, rebuild the screens.** The ordering rules and offline queue are the same ideas everywhere; only the interface and the platform wiring are built again for each (lesson 06).
-3. **The platform's habits come for free.** Menus, shortcuts, screen readers and dark mode behave as each platform's users expect, because the platform supplies them (lessons 04, 05, 19 and 20).
-4. **Slow work stays off the screen's thread.** Saving orders or talking to the server happens elsewhere, so the till never freezes mid-order (lesson 08).
-5. **Every platform costs again.** Each one has its own tests, builds, bugs and release steps, and that cost does not shrink as you go (lessons 22 and 29).
+1. **One app per platform, each with its own tools.** The Mac version is built with Apple's tools and the Windows version with Microsoft's, side by side in every lesson ([[desktop/frameworks/native/01-installing-and-setting-up-native|lesson 01]] and [[desktop/frameworks/native/02-your-first-native-app|lesson 02]]).
+2. **Share the core, rebuild the screens.** The ordering rules and offline queue are the same ideas everywhere; only the interface and the platform wiring are built again for each ([[desktop/frameworks/native/06-structuring-the-app|lesson 06]]).
+3. **The platform's habits come for free.** Menus, shortcuts, screen readers and dark mode behave as each platform's users expect, because the platform supplies them ([[desktop/frameworks/native/04-input-focus-and-shortcuts|lesson 04]], [[desktop/frameworks/native/05-menus-and-the-tray|lesson 05]], [[desktop/frameworks/native/19-accessibility|lesson 19]] and [[desktop/frameworks/native/20-themes-dark-mode-and-high-dpi|lesson 20]]).
+4. **Slow work stays off the screen's thread.** Saving orders or talking to the server happens elsewhere, so the till never freezes mid-order ([[desktop/frameworks/native/08-processes-threads-and-ipc|lesson 08]]).
+5. **Every platform costs again.** Each one has its own tests, builds, bugs and release steps, and that cost does not shrink as you go ([[desktop/frameworks/native/22-testing-1|lesson 22]] and [[desktop/frameworks/native/29-ci-builds-for-every-platform|lesson 29]]).
 
 ## What you'll learn in this subject
 <!-- bite: acce76bf-ed83-4292-bcb6-d07a7e670190 -->
@@ -101,7 +101,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: 4803feda-b6c4-43ce-9b86-f4173726ec09 -->
 
-**Done when** you can summarise this subject in your own words: what native development is for, the route from setting up to shipping, and the Mama Put Till app you will build — and you know what lesson 01 will ask you to ready for the platforms you target.
+**Done when** you can summarise this subject in your own words: what native development is for, the route from setting up to shipping, and the Mama Put Till app you will build — and you know what [[desktop/frameworks/native/01-installing-and-setting-up-native|lesson 01]] will ask you to ready for the platforms you target.
 
 **Next:** [[desktop/frameworks/native/01-installing-and-setting-up-native|01 — Installing and Setting Up Xcode and Visual Studio]] gets the tools working, platform by platform. That lesson is still a planned stub.
 

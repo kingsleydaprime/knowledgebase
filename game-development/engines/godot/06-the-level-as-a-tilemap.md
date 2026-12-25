@@ -9,7 +9,7 @@ id: 5ff130fa-f2a5-4476-8393-979dbfbdee2e
 ## Before you start
 <!-- bite: 0c6f39c5-1ab7-4dbd-b8f3-6dc8fad8b9cf -->
 
-You have lesson 05's project: Ada runs, jumps with coyote time and buffering, on the temporary invisible `TestFloor`. [[game-development/07-tile-maps|Core lesson 07]] explained levels as grids of tiles.
+You have [[game-development/engines/godot/05-jumping-that-feels-good|lesson 05]]'s project: Ada runs, jumps with coyote time and buffering, on the temporary invisible `TestFloor`. [[game-development/07-tile-maps|Core lesson 07]] explained levels as grids of tiles.
 
 After this lesson you will be able to:
 
@@ -200,5 +200,5 @@ You're done when Ada stands and jumps on the real rooftops, both pits drop her o
 <!-- bite: a0df9016-77d5-4520-9797-49affff29e00 -->
 
 - **Not run yet:** written from memory of Godot 4 and not run, so menu names may differ a little between versions. The tile maths is asserted by `scripts/diagrams/gamedev.py`.
-- **Level:** beginner. Lesson 06 of [[game-development/engines/godot/index|Godot]].
+- **Level:** beginner. Part of [[game-development/engines/godot/index|Godot]].
 - **Written:** 2026-12-12.

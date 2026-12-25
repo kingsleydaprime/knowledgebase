@@ -9,7 +9,7 @@ id: 27db874b-8a0b-4d28-9b3f-7b2a6c162fb7
 ## Before you start
 <!-- bite: 3466f2ec-9d5b-49a6-8683-ab71d30f8ae3 -->
 
-You can store a corner as a position vector ([[mathematics/04-linear-algebra/02-vectors/01-vectors-1|maths Vectors 1]]) and you have filled triangles pixel by pixel ([[computer-graphics/10-polygon-filling|lesson 10]]). The smooth-shapes half of this lesson picks up the curves from Part 1 — Chaikin ([[computer-graphics/18-chaikins-algorithm|lesson 18]]) and Bézier curves ([[computer-graphics/19-curves-1|lesson 19]]) — and lesson 25's question, how the scene becomes a picture, is the reason the storage counts below matter.
+You can store a corner as a position vector ([[mathematics/04-linear-algebra/02-vectors/01-vectors-1|maths Vectors 1]]) and you have filled triangles pixel by pixel ([[computer-graphics/10-polygon-filling|lesson 10]]). The smooth-shapes half of this lesson picks up the curves from Part 1 — Chaikin ([[computer-graphics/18-chaikins-algorithm|lesson 18]]) and Bézier curves ([[computer-graphics/19-curves-1|lesson 19]]) — and [[computer-graphics/25-how-rendering-works|lesson 25]]'s question, how the scene becomes a picture, is the reason the storage counts below matter.
 
 **After this lesson you will be able to:**
 1. Count the vertices, triangles and indices of a small indexed mesh, and work out its storage in bytes by hand.

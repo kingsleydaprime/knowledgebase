@@ -4,12 +4,12 @@ id: 836ec676-beca-4170-8c1c-a7f1325ff33c
 
 # Optional 015d: Drizzle 2 — Orders, Joins and Raw SQL
 
-**The Drizzle orders repository is the orders repository rewritten on Drizzle's query builder, keeping lesson 014's guarded update and price guarantee.**
+**The Drizzle orders repository is the orders repository rewritten on Drizzle's query builder, keeping [[backend/frameworks/nestjs/02-the-core-backend/014-data-with-postgres-3|lesson 014]]'s guarded update and price guarantee.**
 
 ## Before you start
 <!-- bite: 6a6a8e60-91b0-4f41-85b8-930de5fc9396 -->
 
-You should have [[backend/frameworks/nestjs/02-the-core-backend/015c-drizzle-1-the-menu-repository|Optional 015c: Drizzle 1]] done: `schema.ts` describing the tables, `DrizzleService` wired in its global module, menu bound to `DrizzleMenuRepository`, orders still on the `pg` transaction from lesson 014.
+You should have [[backend/frameworks/nestjs/02-the-core-backend/015c-drizzle-1-the-menu-repository|Optional 015c: Drizzle 1]] done: `schema.ts` describing the tables, `DrizzleService` wired in its global module, menu bound to `DrizzleMenuRepository`, orders still on the `pg` transaction from [[backend/frameworks/nestjs/02-the-core-backend/014-data-with-postgres-3|lesson 014]].
 
 After this lesson you will be able to:
 
@@ -21,12 +21,12 @@ After this lesson you will be able to:
 ## What the Drizzle orders repository is
 <!-- bite: c8f88804-d12b-4516-b635-6253f05a4bc8 -->
 
-The menu is Drizzle's; orders still run on lesson 014's transaction. Can the builder carry the last plate? Drizzle's builder can say lesson 014's guarded update almost word for word, price guarantee included, via `returning()`. Then the two things every ORM detour must answer: what a real join looks like (the kitchen list, one typed query), and where the raw-SQL door is (the `sql` template), for everything the builder cannot say.
+The menu is Drizzle's; orders still run on [[backend/frameworks/nestjs/02-the-core-backend/014-data-with-postgres-3|lesson 014]]'s transaction. Can the builder carry the last plate? Drizzle's builder can say [[backend/frameworks/nestjs/02-the-core-backend/014-data-with-postgres-3|lesson 014]]'s guarded update almost word for word, price guarantee included, via `returning()`. Then the two things every ORM detour must answer: what a real join looks like (the kitchen list, one typed query), and where the raw-SQL door is (the `sql` template), for everything the builder cannot say.
 
 ## Where we stopped
 <!-- bite: 99bb6301-34bb-4b9a-bd5a-3a12b2140105 -->
 
-Mixed kitchen again, other ORM: `MenuModule` binds `MENU_REPOSITORY` to `DrizzleMenuRepository`, `OrdersModule` still binds `ORDERS_REPOSITORY` to lesson 014's `PgOrdersRepository`, schema generated for inspection, migrations still owned by lesson 012's runner.
+Mixed kitchen again, other ORM: `MenuModule` binds `MENU_REPOSITORY` to `DrizzleMenuRepository`, `OrdersModule` still binds `ORDERS_REPOSITORY` to [[backend/frameworks/nestjs/02-the-core-backend/014-data-with-postgres-3|lesson 014]]'s `PgOrdersRepository`, schema generated for inspection, migrations still owned by [[backend/frameworks/nestjs/02-the-core-backend/012-data-with-postgres-1|lesson 012]]'s runner.
 
 ## Step 1: the orders repository
 <!-- bite: 04677058-7a16-48e5-b40d-454b7f58e862 -->
@@ -89,11 +89,11 @@ export class DrizzleOrdersRepository implements OrdersRepository {
 }
 ```
 
-Swap the provider line in `OrdersModule` to `useClass: DrizzleOrdersRepository`, restart, and race two orders for one plate — then twenty for five. Same finish line as lessons 014 and 015b: exactly five `201`s. `OrdersService` never learns which class answered; the token did its whole job.
+Swap the provider line in `OrdersModule` to `useClass: DrizzleOrdersRepository`, restart, and race two orders for one plate — then twenty for five. Same finish line as [[backend/frameworks/nestjs/02-the-core-backend/014-data-with-postgres-3|lesson 014]] and [[backend/frameworks/nestjs/02-the-core-backend/015b-prisma-2-orders-relations-and-raw-sql|lesson 015b]]: exactly five `201`s. `OrdersService` never learns which class answered; the token did its whole job.
 
-Read the transaction once more, because it is lesson 014 translated almost word for word. The `where(and(...))` is `WHERE id = $1 AND available AND portions_left >= $2`. `.returning({ priceNaira })` is `RETURNING price_naira` — the price comes back from the guarded statement itself, so there is no read-then-charge window to worry about, and no whole-statement raw SQL needed (contrast Prisma in 015b, which needed `$queryRaw` for the same guarantee). The only raw piece is the arithmetic in `set`: `` sql`${dishes.portionsLeft} - ${quantity}` ``, a fragment template that parameterises `quantity` exactly like a placeholder. And if the insert throws, the transaction rolls the decrement back with it.
+Read the transaction once more, because it is [[backend/frameworks/nestjs/02-the-core-backend/014-data-with-postgres-3|lesson 014]] translated almost word for word. The `where(and(...))` is `WHERE id = $1 AND available AND portions_left >= $2`. `.returning({ priceNaira })` is `RETURNING price_naira` — the price comes back from the guarded statement itself, so there is no read-then-charge window to worry about, and no whole-statement raw SQL needed (contrast Prisma in 015b, which needed `$queryRaw` for the same guarantee). The only raw piece is the arithmetic in `set`: `` sql`${dishes.portionsLeft} - ${quantity}` ``, a fragment template that parameterises `quantity` exactly like a placeholder. And if the insert throws, the transaction rolls the decrement back with it.
 
-Notice what the guard is also protecting you from *here*: drop `gte(dishes.portionsLeft, quantity)` and the decrement doesn't fail politely — it drives `portions_left` negative, the `CHECK` from migration 001 refuses, and your customer gets a 500 instead of a clean "too late". The guard turns a database refusal into your own `null`, and `null` into the service's 422. That ordering — your condition first, the constraint as backstop — is the same one lesson 012 taught.
+Notice what the guard is also protecting you from *here*: drop `gte(dishes.portionsLeft, quantity)` and the decrement doesn't fail politely — it drives `portions_left` negative, the `CHECK` from migration 001 refuses, and your customer gets a 500 instead of a clean "too late". The guard turns a database refusal into your own `null`, and `null` into the service's 422. That ordering — your condition first, the constraint as backstop — is the same one [[backend/frameworks/nestjs/02-the-core-backend/012-data-with-postgres-1|lesson 012]] taught.
 
 ## Seeing it
 <!-- bite: fc5059af-1663-4246-b206-2d47198580f7 -->
@@ -161,9 +161,9 @@ const recent = await this.drizzle.db.execute(sql`
   SELECT ... FROM orders WHERE dish_id = ${dishId} ORDER BY id DESC LIMIT 3`);
 ```
 
-Every `${...}` is a bound parameter, the lesson-013 rule in template form. Drizzle also ships `sql.raw(...)` for text that must not be parameterised — table or column names chosen from an allow-list you wrote, never from the request. The moment user input reaches `sql.raw`, you have rebuilt the injection from lesson 013 inside the library that was supposed to prevent it; treat that function like the `☠ NEVER` example it replaces.
+Every `${...}` is a bound parameter, the lesson-013 rule in template form. Drizzle also ships `sql.raw(...)` for text that must not be parameterised — table or column names chosen from an allow-list you wrote, never from the request. The moment user input reaches `sql.raw`, you have rebuilt the injection from [[backend/frameworks/nestjs/02-the-core-backend/013-data-with-postgres-2|lesson 013]] inside the library that was supposed to prevent it; treat that function like the `☠ NEVER` example it replaces.
 
-On migrations, the same one-owner rule as 015b: this detour leaves history with lesson 012's runner and uses `drizzle-kit generate` for inspection. Adopting Drizzle for real means the generated files (reviewed, and hand-edited where the schema can't express a `CHECK`) become the history, applied with `drizzle-kit migrate`. Notice the pattern by now: every ORM lesson ends at the same decision, because it is the decision that matters.
+On migrations, the same one-owner rule as 015b: this detour leaves history with [[backend/frameworks/nestjs/02-the-core-backend/012-data-with-postgres-1|lesson 012]]'s runner and uses `drizzle-kit generate` for inspection. Adopting Drizzle for real means the generated files (reviewed, and hand-edited where the schema can't express a `CHECK`) become the history, applied with `drizzle-kit migrate`. Notice the pattern by now: every ORM lesson ends at the same decision, because it is the decision that matters.
 
 ## The NestJS and TypeScript in this lesson
 <!-- bite: b467b868-3a3e-419f-bf71-66307f9d6a3d -->
@@ -196,10 +196,10 @@ mama-put-api/
 <!-- bite: 7378efd3-9bc6-4071-bbfb-b0295deb313d -->
 
 1. **Dropping the guard and leaning on the `CHECK`.** Without `gte(...)` in the `where`, too-late becomes a constraint violation and a 500 — the guard exists to turn refusal into your own clean `null`.
-2. **Reaching for `sql.raw` with anything from the request.** The template parameterises; `sql.raw` does not. Input in `sql.raw` is lesson 013's injection, verbatim.
+2. **Reaching for `sql.raw` with anything from the request.** The template parameterises; `sql.raw` does not. Input in `sql.raw` is [[backend/frameworks/nestjs/02-the-core-backend/013-data-with-postgres-2|lesson 013]]'s injection, verbatim.
 3. **Assuming the relational `with` is free.** Count its queries in the log like any other ORM call. Convenience and counting are not opposites; skipping the count is the only mistake.
 4. **Joining when the shape wants a batch.** Customers-with-orders via one join repeats each customer per order row. Route shape decides: join for "one" relations (`order → dish`), batch or group-in-code for "many".
-5. **Applying drizzle-kit migrations over lesson 012's tables, unreviewed.** Generated SQL is a proposal: review it, know what it omits, keep one history owner.
+5. **Applying drizzle-kit migrations over [[backend/frameworks/nestjs/02-the-core-backend/012-data-with-postgres-1|lesson 012]]'s tables, unreviewed.** Generated SQL is a proposal: review it, know what it omits, keep one history owner.
 
 ## Check your understanding
 <!-- bite: 92aa3369-fc0e-457d-8f89-50377690ec9a -->
@@ -216,7 +216,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The guarded `UPDATE ... RETURNING` hands the price back in the statement that took the portions, inside the transaction — lesson 014's guarantee, in builder form. A separate read would reopen the stale-price window from 015b.
+   The guarded `UPDATE ... RETURNING` hands the price back in the statement that took the portions, inside the transaction — [[backend/frameworks/nestjs/02-the-core-backend/014-data-with-postgres-3|lesson 014]]'s guarantee, in builder form. A separate read would reopen the stale-price window from 015b.
 
    </details>
 
@@ -225,12 +225,12 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Not a clean "too late". Bayo's decrement drives `portions_left` to −1, migration 001's `CHECK (portions_left >= 0)` refuses, and the error propagates out of the transaction — a 500 where lesson 014 answered 422 "not enough left". The guard in the `where` turns the refusal into zero rows, which the code reads as `null` → the service's 422.
+   Not a clean "too late". Bayo's decrement drives `portions_left` to −1, migration 001's `CHECK (portions_left >= 0)` refuses, and the error propagates out of the transaction — a 500 where [[backend/frameworks/nestjs/02-the-core-backend/014-data-with-postgres-3|lesson 014]] answered 422 "not enough left". The guard in the `where` turns the refusal into zero rows, which the code reads as `null` → the service's 422.
 
    </details>
 
 3. <!-- q: gap id="34923fc0" answers="parameter" | "parameterised" | "parameterized" -->
-   In `` sql`${dishes.portionsLeft} - ${quantity}` ``, `quantity` is sent as a bound ___ , never pasted into the SQL text — the same protection as lesson 013's placeholders.
+   In `` sql`${dishes.portionsLeft} - ${quantity}` ``, `quantity` is sent as a bound ___ , never pasted into the SQL text — the same protection as [[backend/frameworks/nestjs/02-the-core-backend/013-data-with-postgres-2|lesson 013]]'s placeholders.
 
    <details><summary>Answer</summary>
 
@@ -288,4 +288,4 @@ That completes both ORM detours. You have now run the same three repositories �
 
 - **Not run yet:** written on 2026-12-12 without executing the code (the transaction race, the join and relational query counts are unverified). Listed in labs/README.md, "Labs not run yet", with live checks in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`: follow the lesson in your Mama Put project, fix whatever the run shows in the lesson, then delete this line and those rows.
 
-**Level:** Intermediate, optional. Optional lesson 015d in [[backend/frameworks/nestjs/index|NestJS]], part 2 of 2 on Drizzle, completing the optional ORM track (015a–015d) after Data with PostgreSQL 3. Written against Drizzle ORM current releases (`db.transaction`, the `sql` template, relational queries) over the `PG_POOL` from lesson 013, PostgreSQL 17. If your Drizzle version spells the relational API or `sql.raw` differently, its docs for your version win; the transaction, guarded update and join are the load-bearing parts.
+**Level:** Intermediate, optional. Optional lesson 015d in [[backend/frameworks/nestjs/index|NestJS]], part 2 of 2 on Drizzle, completing the optional ORM track (015a–015d) after Data with PostgreSQL 3. Written against Drizzle ORM current releases (`db.transaction`, the `sql` template, relational queries) over the `PG_POOL` from [[backend/frameworks/nestjs/02-the-core-backend/013-data-with-postgres-2|lesson 013]], PostgreSQL 17. If your Drizzle version spells the relational API or `sql.raw` differently, its docs for your version win; the transaction, guarded update and join are the load-bearing parts.

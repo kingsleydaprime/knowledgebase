@@ -16,7 +16,7 @@ By the end of this lesson you can:
 - say in your own words what C is for;
 - name the route through this subject, from how programs are built to debugging;
 - say what kinds of programs you will be reading and writing along that route;
-- say what to have ready before lesson 01 sets up the tools, and what you will have built by the end.
+- say what to have ready before [[languages/04-c/01-installing-and-setting-up-c|lesson 01]] sets up the tools, and what you will have built by the end.
 
 ## What C is
 <!-- bite: e147f27c-0e76-448a-a21b-4f360c3a507b -->
@@ -25,7 +25,7 @@ C works close to the machine, so learning it shows you how a computer really han
 
 C is a small language from 1972 that maps almost directly onto how a machine works, and small enough to hold entirely in your head. Nearly everything else stands on it: operating system kernels, the runtimes of other languages, databases, infrastructure software and embedded systems. It is also the shared calling convention other languages speak when they call into one another, which is why reading C keeps mattering even to people who never ship it.
 
-The other half of that picture has to be said plainly. C gives you no safety at all: no bounds checking, no automatic memory management, no protection against missing values, no strings and no collections as parts of the language. Strings are a convention built on arrays, memory is managed by hand, and the consequences of mistakes are mostly silent. Lesson 01 puts the attitude in one line to carry through the subject: learn C to understand the machine and to read the world's infrastructure, and reach for it on new projects only when you genuinely need it.
+The other half of that picture has to be said plainly. C gives you no safety at all: no bounds checking, no automatic memory management, no protection against missing values, no strings and no collections as parts of the language. Strings are a convention built on arrays, memory is managed by hand, and the consequences of mistakes are mostly silent. [[languages/04-c/01-installing-and-setting-up-c|Lesson 01]] puts the attitude in one line to carry through the subject: learn C to understand the machine and to read the world's infrastructure, and reach for it on new projects only when you genuinely need it.
 
 ## Think of it like this
 <!-- bite: aa608c2b-3b2c-4328-91e0-71edcf680fba -->
@@ -39,11 +39,11 @@ The analogy stops at the machine's obedience. A machine part does only what the 
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **C is compiled to machine code.** Each file is compiled on its own, then linked into one program (lessons 02 and 03).
-2. **A pointer is an address.** It says where a value lives in memory, and most of C's power and danger come from it (lesson 06).
-3. **You manage memory yourself.** You ask for memory and give it back; forget, and it leaks; give it back twice, and the program breaks (lesson 08).
-4. **Arrays and strings are just memory.** A string ends at a zero byte, and nothing checks that you stay inside the array (lesson 07).
-5. **Some mistakes have no defined result.** Undefined behaviour can seem to work today and fail tomorrow, so you learn which mistakes cause it (lesson 11).
+1. **C is compiled to machine code.** Each file is compiled on its own, then linked into one program ([[languages/04-c/02-the-compilation-model|lesson 02]] and [[languages/04-c/03-headers-and-the-translation-unit|lesson 03]]).
+2. **A pointer is an address.** It says where a value lives in memory, and most of C's power and danger come from it ([[languages/04-c/06-pointers|lesson 06]]).
+3. **You manage memory yourself.** You ask for memory and give it back; forget, and it leaks; give it back twice, and the program breaks ([[languages/04-c/08-memory-management|lesson 08]]).
+4. **Arrays and strings are just memory.** A string ends at a zero byte, and nothing checks that you stay inside the array ([[languages/04-c/07-arrays-strings-and-decay|lesson 07]]).
+5. **Some mistakes have no defined result.** Undefined behaviour can seem to work today and fail tomorrow, so you learn which mistakes cause it ([[languages/04-c/11-undefined-behaviour|lesson 11]]).
 
 ## What you'll learn in this subject
 <!-- bite: 7fcc4ba3-8f7e-40bc-b828-d33e9ab72625 -->
@@ -61,9 +61,9 @@ The route follows how a program is built, then types and pointers, then memory m
 
 By the end, the programs in view are the ones underneath everything else: kernels, runtimes, databases, libraries other languages call into, and small systems built close to the hardware.
 
-Lessons 01 to 06 grow one small program, `menu/`, a step at a time. By the end you will have built `logwatch-c`, a standard-library-only program that reads log lines, counts them by path in a hash table you write yourself, and writes a sorted report, with its own tests and a benchmark.
+[[languages/04-c/01-installing-and-setting-up-c|Lesson 01]] to [[languages/04-c/06-pointers|lesson 06]] grow one small program, `menu/`, a step at a time. By the end you will have built `logwatch-c`, a standard-library-only program that reads log lines, counts them by path in a hash table you write yourself, and writes a sorted report, with its own tests and a benchmark.
 
-**Have ready for lesson 01:** a computer where you can install programs (Windows, macOS or Linux), a terminal you can open, and about half an hour. On Windows, lesson 01 sets up WSL, which needs a restart. Lesson 01 installs the compiler and VS Code; nothing needs installing before it.
+**Have ready for [[languages/04-c/01-installing-and-setting-up-c|lesson 01]]:** a computer where you can install programs (Windows, macOS or Linux), a terminal you can open, and about half an hour. On Windows, [[languages/04-c/01-installing-and-setting-up-c|lesson 01]] sets up WSL, which needs a restart. [[languages/04-c/01-installing-and-setting-up-c|Lesson 01]] installs the compiler and VS Code; nothing needs installing before it.
 
 ## Check your understanding
 <!-- bite: 4fb1633c-7de8-4ba1-b7c7-ade1ee1010e4 -->
@@ -116,4 +116,4 @@ Try each one before you open the answer.
 ## About this lesson
 <!-- bite: db11bdfb-d743-4950-9ad1-09fd4eb6e455 -->
 
-**Level:** Beginner. **Covers:** what C is, what it is for, and the route through this subject. **Sources:** the C subject index and lesson 01.
+**Level:** Beginner. **Covers:** what C is, what it is for, and the route through this subject. **Sources:** the C subject index and [[languages/04-c/01-installing-and-setting-up-c|lesson 01]].

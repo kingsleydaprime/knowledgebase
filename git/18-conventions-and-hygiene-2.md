@@ -293,4 +293,4 @@ Keep each commit to one working change, delete branches once they're merged, kee
 ## About this lesson
 <!-- bite: 21812b02-b6e2-40b8-9c57-72338b66ab05 -->
 
-**Level:** Intermediate. **Covers:** The commit, branch and repository hygiene that keeps a history usable a year later: atomic commits, branch clean-up, `.gitignore`, safe force pushes, repository health, secrets and the config settings that matter. Part 2 of 2 on conventions and hygiene. **Position:** Lesson 18 of 28, step 12 of the practice repository continued.
+**Level:** Intermediate. **Covers:** The commit, branch and repository hygiene that keeps a history usable a year later: atomic commits, branch clean-up, `.gitignore`, safe force pushes, repository health, secrets and the config settings that matter. Part 2 of 2 on conventions and hygiene. **Position:** Step 12 of the practice repository continued.

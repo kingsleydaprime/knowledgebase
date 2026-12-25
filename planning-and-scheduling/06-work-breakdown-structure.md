@@ -112,7 +112,7 @@ Five steps take you from "build a fence" to a tree you can schedule:
 2. **Define the top-level branches.** Break the project into its major deliverables (or its phases). For the fence: Fence, Gate, Painting.
 3. **Decompose into work packages.** Split each branch until every piece is clear enough to estimate and give to one owner. Fence becomes A Dig holes, B Buy wood, D Erect fence.
 4. **Add WBS codes and dictionary details.** Number every element (1, 1.1, 1.1.1) and write down what each package includes. Painting is 1.3 and G Paint fence is 1.3.2: two coats, all 40 metres, one painter.
-5. **Move to scheduling and budgeting.** The bottom boxes become the activities of the network diagram, the Gantt chart and the cost estimate, starting in lesson 08.
+5. **Move to scheduling and budgeting.** The bottom boxes become the activities of the network diagram, the Gantt chart and the cost estimate, starting in [[planning-and-scheduling/08-network-diagrams-1|lesson 08]].
 
 ## Why estimating at the bottom works
 <!-- bite: 38b8e350-e267-4149-b99a-fd467d370f11 -->
@@ -197,7 +197,7 @@ Level 3 holds $3 + 3 + 2 = 8$ activities, so the tree has $1 + 3 + 8 = 12$ boxes
 <!-- bite: ee165da9-10c9-4ff1-b6b1-9499ea4d903e -->
 
 - **It assumes the scope can be seen.** When the far end of a project is genuinely foggy, a full bottom-level tree pretends to knowledge nobody has — the next lesson's rolling wave planning exists for exactly that case.
-- **Costs roll up; durations do not simply add.** Branch costs add because money spent on parallel work is still money spent. Elapsed time does not add that way when branches run side by side; how long the project takes is a network question, from lesson 08 onwards.
+- **Costs roll up; durations do not simply add.** Branch costs add because money spent on parallel work is still money spent. Elapsed time does not add that way when branches run side by side; how long the project takes is a network question, from [[planning-and-scheduling/08-network-diagrams-1|lesson 08]] onwards.
 - **A complete-looking tree can still miss work.** Splitting forces the "what else does this need?" question, but it cannot guarantee the answer. The dictionary and a walkthrough with the people who will do the work are the checks.
 
 ## Check your understanding
@@ -315,6 +315,6 @@ You can break a project into a WBS and explain the WBS dictionary. **Next:** [[p
 
 **Level:** Beginner. **Covers:** why the WBS comes first, the fence and gate broken down, work packages, decomposition, the WBS dictionary and why bottom-up estimating works, with a cost roll-up worked example and a classroom-block breakdown.
 
-**Where it sits:** lesson 6 of 43, in part 2 (breaking down the work).
+**Where it sits:** in part 2 (breaking down the work).
 
 **Source:** the author's own SSG 513 study notes, section 2. The fence's grouping into fence, gate and painting is added for this lesson; the eight activities are Class Exercise 2. The tree comes from `scripts/diagrams/planning_scheduling.py`. Brought to standard on 2026-12-13: an everyday picture, three worked examples (tree counts, the asserted cost roll-up picture in the same script, and a classroom block), pitfalls extended from four to six, a limits section, and a worked-problems set. Existing quiz ids are unchanged.

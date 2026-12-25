@@ -30,7 +30,7 @@ Every guard you use narrows by the same principle: the checker believes tests ab
 
 Think of a union value as a parcel that may hold books or clothes, with the contents unknown at the packing desk. Squeezing the parcel and hearing a thud narrows the possibilities for the person holding it, in that moment, at that desk. Put the parcel back on the shelf and the next person starts from the original uncertainty. The proof travels with the branch, not with the parcel.
 
-**Where the picture stops working.** A listener cannot be fooled by a parcel packed to thud. The checker can be fooled whenever a guard tests the wrong thing, such as `typeof` on `null`, or on data somebody already mislabelled with an assertion. The branch looks proven while the runtime disagrees, and lesson 13 collects those cases.
+**Where the picture stops working.** A listener cannot be fooled by a parcel packed to thud. The checker can be fooled whenever a guard tests the wrong thing, such as `typeof` on `null`, or on data somebody already mislabelled with an assertion. The branch looks proven while the runtime disagrees, and [[languages/14-typescript/13-the-caveats-collected|lesson 13]] collects those cases.
 
 ## Where we stopped
 <!-- bite: e92e5b9a-9f1d-41f5-a243-1389b1797e0e -->
@@ -45,7 +45,7 @@ Think of a union value as a parcel that may hold books or clothes, with the cont
 3. **Discriminated union**: A discriminated union is a union of shapes sharing one literal tag property, so a tag test selects exactly one member. This is also called a tagged union.
 4. **Type predicate**: A type predicate is a return annotation such as `value is string` on a guard function, telling the checker the function proves the narrowed type, on your word.
 5. **Aliasing**: Aliasing is narrowing a value into a fresh const so the proof survives closures and later assignments. The checker trusts the alias where it could not trust the original.
-6. **Exhaustiveness**: Exhaustiveness is handling every member, proven by assigning the leftover to `never` in the final branch. Lesson 06 introduced the probe.
+6. **Exhaustiveness**: Exhaustiveness is handling every member, proven by assigning the leftover to `never` in the final branch. [[languages/14-typescript/06-unions-literals-and-null|Lesson 06]] introduced the probe.
 
 ## Step 1: typeof and truthiness, the kind guards
 <!-- bite: 002d1d1b-9422-40ce-9504-9b40de9d0a39 -->
@@ -117,7 +117,7 @@ Three lies to know by name. First, `typeof null === "object"` from [[languages/1
 
 Second, `in` on an optional property: with shapes `{ val?: number }` and `{ val: number }`, testing `"val" in x` narrows the read to `number | undefined`, because the first shape may carry the key with an undefined value or the check may pass while the value stays possibly undefined. The probes asserted `number | undefined` survived, and asserted that plain `number` did not.
 
-Third, any assertion upstream: a value cast to a shape arrives pre-narrowed by fiat, and every guard after it proves things about the label, not the value. Lesson 13 re-runs all three.
+Third, any assertion upstream: a value cast to a shape arrives pre-narrowed by fiat, and every guard after it proves things about the label, not the value. [[languages/14-typescript/13-the-caveats-collected|Lesson 13]] re-runs all three.
 
 ## Step 6: aliasing, so the proof survives
 <!-- bite: feadb741-5022-4c3c-b966-07cad03e8ae4 -->
@@ -163,7 +163,7 @@ One guard at a time. `Array.isArray(received)` narrows to an array with `unknown
 ## Seeing the picture
 <!-- bite: db9a6054-4576-4c21-9dd5-69b0ff1dc4ef -->
 
-Look at the count shrinking down the else edges. The never box at the end is the exhaustiveness proof from lesson 06.
+Look at the count shrinking down the else edges. The never box at the end is the exhaustiveness proof from [[languages/14-typescript/06-unions-literals-and-null|lesson 06]].
 
 ![Narrowing a value of type string or number or null: the typeof string test keeps string, the typeof number test keeps number, and where both failed only null remains, provable by assigning it to never.](images/ts-narrowing-flow.svg)
 
@@ -318,7 +318,7 @@ Trace before you compile, in `src/orders.ts`:
 
 Narrowing trades branch-local discipline for local certainty: early returns and tag tests cost structure, and they buy reads that need no casts or apologies. The discipline is cheaper the earlier the union is designed, because a tag property added at type-writing time saves a guard at every use.
 
-The lying guards are the price of honesty about mechanisms: `typeof` follows JavaScript's historic wart, and `in` proves keys, not values. Both are predictable once named, and lesson 13 collects them so they are met as known behaviour, not surprises.
+The lying guards are the price of honesty about mechanisms: `typeof` follows JavaScript's historic wart, and `in` proves keys, not values. Both are predictable once named, and [[languages/14-typescript/13-the-caveats-collected|lesson 13]] collects them so they are met as known behaviour, not surprises.
 
 ## Your project so far
 <!-- bite: dacd6f17-367a-44ac-a4e9-bee6b68d493b -->

@@ -28,7 +28,7 @@ You do not need a programming language for this lesson.
 ## What Cassandra is
 <!-- bite: cb88d2d7-66c0-4a48-97a0-3354a67beec0 -->
 
-Cassandra is a cluster program pretending to be one database, so how do you start one laptop node, prove which server answered, and know what you did not run? On your laptop it usually runs as one container holding one node, so starting, stopping and deleting it never touches the rest of your system. The namespace it keeps data in is called a keyspace, and the project keyspace in this subject is `mama_put`, holding the Mama Put menu, customers, orders and the reports the owner reads each evening, remodelled query-first in lesson 02.
+Cassandra is a cluster program pretending to be one database, so how do you start one laptop node, prove which server answered, and know what you did not run? On your laptop it usually runs as one container holding one node, so starting, stopping and deleting it never touches the rest of your system. The namespace it keeps data in is called a keyspace, and the project keyspace in this subject is `mama_put`, holding the Mama Put menu, customers, orders and the reports the owner reads each evening, remodelled query-first in [[databases/engines/cassandra/02-modelling-the-data|lesson 02]].
 
 This subject teaches the ideas of the [[databases/index|databases subject]] from Cassandra's side. The theory stays there; here you learn the commands, the type names, the traps and the exact words Cassandra uses back at you.
 
@@ -37,7 +37,7 @@ This subject teaches the ideas of the [[databases/index|databases subject]] from
 
 Think of one node as one branch kitchen with its own notebooks. A real Mama Put branches system has several kitchens sharing the order pad by phone, each holding copies of the pages it is responsible for. Your laptop container is the rehearsal: one kitchen, pretending to be a branch, with the phone line for later branches already installed.
 
-**Where the picture stops working.** A rehearsal kitchen that closes for the night keeps its notebooks in a drawer. A container keeps its data only if the lesson command puts a named volume under the data directory. Which of those happened is your choice, and lesson 08 is where you learn to make sure the data survives the choices you did not intend.
+**Where the picture stops working.** A rehearsal kitchen that closes for the night keeps its notebooks in a drawer. A container keeps its data only if the lesson command puts a named volume under the data directory. Which of those happened is your choice, and [[databases/engines/cassandra/08-backups-and-recovery|lesson 08]] is where you learn to make sure the data survives the choices you did not intend.
 
 ## Terms used in this lesson
 <!-- bite: a7cc9d73-a469-4552-8c94-5e3a271e4d5d -->
@@ -45,7 +45,7 @@ Think of one node as one branch kitchen with its own notebooks. A real Mama Put 
 1. **Node**: This is one running Cassandra server process. A cluster is several nodes that gossip about each other and share the token ring.
 2. **Cluster**: This is the set of nodes acting as one database. Every node is equal; there is no primary node to elect.
 3. **Keyspace**: This is Cassandra's namespace, roughly a database inside a server: it holds tables and one replication setting. This lesson creates `mama_put`.
-4. **Token**: This is a number on a ring that decides which node owns a partition. Lesson 02 models the ring; this lesson only needs to know the ring exists.
+4. **Token**: This is a number on a ring that decides which node owns a partition. [[databases/engines/cassandra/02-modelling-the-data|Lesson 02]] models the ring; this lesson only needs to know the ring exists.
 5. **Native protocol port**: This is port 9042, the port `cqlsh` and drivers use to send CQL to a node. Internode traffic uses other ports, named in the worked examples.
 
 ## 1. Start the server
@@ -82,7 +82,7 @@ USE mama_put;
 DESCRIBE KEYSPACES;
 ```
 
-The shapes to expect, labelled modelled because they were not observed: before the `USE`, no keyspace is selected in your session; `release_version` from `system.local` begins `5.0.` on the pinned line; after `CREATE KEYSPACE mama_put` in lesson 02, `DESCRIBE KEYSPACES` lists `mama_put` among the system keyspaces. Two `cqlsh` commands you will live in: `DESCRIBE TABLES;` lists the tables in the selected keyspace, and `CONSISTENCY;` shows the consistency level this session will ask for. Consistency levels are lesson 05; this lesson only proves the session is talking to the node you started.
+The shapes to expect, labelled modelled because they were not observed: before the `USE`, no keyspace is selected in your session; `release_version` from `system.local` begins `5.0.` on the pinned line; after `CREATE KEYSPACE mama_put` in [[databases/engines/cassandra/02-modelling-the-data|lesson 02]], `DESCRIBE KEYSPACES` lists `mama_put` among the system keyspaces. Two `cqlsh` commands you will live in: `DESCRIBE TABLES;` lists the tables in the selected keyspace, and `CONSISTENCY;` shows the consistency level this session will ask for. Consistency levels are [[databases/engines/cassandra/05-transactions-and-concurrency|lesson 05]]; this lesson only proves the session is talking to the node you started.
 
 A version trap hides here exactly as it did in the PostgreSQL subject. The tag chooses the image; `release_version` answers from whatever actually accepted the connection. If it does not begin `5.0.`, you connected to a different node than the one the command started.
 
@@ -126,7 +126,7 @@ If the second command gives an error, wait a minute and try it again. Cassandra 
 = 1, the whole ring
 ```
 
-User keyspaces: $\mathbf{0}$. After lesson 02 creates `mama_put`, that count becomes $\mathbf{1}$. This is a modelled count from the diagram script, not a quoted `DESCRIBE KEYSPACES` listing; the system keyspaces Cassandra ships with are listed by your own session when you run the commands.
+User keyspaces: $\mathbf{0}$. After [[databases/engines/cassandra/02-modelling-the-data|lesson 02]] creates `mama_put`, that count becomes $\mathbf{1}$. This is a modelled count from the diagram script, not a quoted `DESCRIBE KEYSPACES` listing; the system keyspaces Cassandra ships with are listed by your own session when you run the commands.
 
 ![A fresh modelled node holds no user keyspace and the whole ring until lesson two creates mama_put.](images/cass-01-fresh-node.svg)
 
@@ -181,7 +181,7 @@ User keyspaces: $\mathbf{0}$. After lesson 02 creates `mama_put`, that count bec
 of 4 named container ports (9042, 7000, 7001, 7199)
 ```
 
-So the laptop door count is $\mathbf{1}$ and the named count is $\mathbf{4}$. Internode ports matter only once lesson 07 builds a multi-node ring, and the Java management port is reached with `docker exec`, never published to the host network in this subject: an unauthenticated management port on a laptop is a small thing, on a server it is an incident.
+So the laptop door count is $\mathbf{1}$ and the named count is $\mathbf{4}$. Internode ports matter only once [[databases/engines/cassandra/07-replication-and-scaling|lesson 07]] builds a multi-node ring, and the Java management port is reached with `docker exec`, never published to the host network in this subject: an unauthenticated management port on a laptop is a small thing, on a server it is an incident.
 
 ![Four named container ports against the single port the lesson command publishes to the host.](images/cass-01-port-map.svg)
 
@@ -193,13 +193,13 @@ So the laptop door count is $\mathbf{1}$ and the named count is $\mathbf{4}$. In
 3. **Running `nodetool` from the host against a container.** `nodetool` talks to the Java management port inside the node. Use `docker exec`; the lesson publishes only the native protocol port.
 4. **Assuming the image tag you typed is the version that answered.** Only `release_version` tells you, and this subject's 5.0 shapes are unverified until the live run confirms them.
 5. **Giving the container too little memory, then debugging the data.** Cassandra is a Java program; an early kill is usually a memory limit. Read the container log before changing anything else.
-6. **Publishing management and internode ports to a network.** On a laptop container the lesson publishes one port. Real nodes belong on private networks between themselves, which lesson 09 returns to.
+6. **Publishing management and internode ports to a network.** On a laptop container the lesson publishes one port. Real nodes belong on private networks between themselves, which [[databases/engines/cassandra/09-operating-it|lesson 09]] returns to.
 
 ## Limits: where this setup bends
 <!-- bite: 90fef1a4-5dca-4766-8b37-c9a35e83e36d -->
 
-- **A laptop container is not a cluster.** One node owns the whole ring, so nothing here proves placement, replication or repair. Lessons 02 and 07 model those, and the live run proves them on a real ring.
-- **The volume keeps data, and keeps mistakes.** Stopping the container preserves everything, including a keyspace you dropped by accident. Backups are lesson 08, not the volume.
+- **A laptop container is not a cluster.** One node owns the whole ring, so nothing here proves placement, replication or repair. [[databases/engines/cassandra/02-modelling-the-data|Lesson 02]] and [[databases/engines/cassandra/07-replication-and-scaling|lesson 07]] model those, and the live run proves them on a real ring.
+- **The volume keeps data, and keeps mistakes.** Stopping the container preserves everything, including a keyspace you dropped by accident. Backups are [[databases/engines/cassandra/08-backups-and-recovery|lesson 08]], not the volume.
 - **Version honesty has a cost.** Statements here are written for the 5.0 line and labelled unverified; output wording may differ from the shapes described until the live run records them.
 - **One published host port means one node at a time on that port.** Use a different host port per scratch node, exactly as the worked example counts.
 
@@ -230,7 +230,7 @@ Try each one before you open the answer.
    </details>
 
 3. <!-- q: exact id="4e1b815e" answer="0" -->
-   A fresh container from the lesson command has how many user keyspaces before lesson 02 runs?
+   A fresh container from the lesson command has how many user keyspaces before [[databases/engines/cassandra/02-modelling-the-data|lesson 02]] runs?
 
    <details><summary>Answer</summary>
 
@@ -330,4 +330,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 08677ba9-a629-4a59-8cb4-affea4547b07 -->
 
-**Level:** Beginner. Lesson 01 of the Cassandra subject, after [[databases/00-what-a-database-is-1|What a Database Is]] in the databases subject. Covers starting the pinned `cassandra:5.0` container with a persistent volume, connecting with `cqlsh` on port 9042, reaching `nodetool` by `docker exec`, and proving version and keyspace. **Written, not run:** no Cassandra image existed on the author's machine at writing time (docker inventory quoted in the subject report), so no `cqlsh` or `nodetool` output is observed here; every shape is a Python model asserted in `scripts/diagrams/db_engines_cassandra.py` and labelled modelled, and the first real runs are queued in the subject's live-run list.
+**Level:** Beginner. Part of the Cassandra subject, after [[databases/00-what-a-database-is-1|What a Database Is]] in the databases subject. Covers starting the pinned `cassandra:5.0` container with a persistent volume, connecting with `cqlsh` on port 9042, reaching `nodetool` by `docker exec`, and proving version and keyspace. **Written, not run:** no Cassandra image existed on the author's machine at writing time (docker inventory quoted in the subject report), so no `cqlsh` or `nodetool` output is observed here; every shape is a Python model asserted in `scripts/diagrams/db_engines_cassandra.py` and labelled modelled, and the first real runs are queued in the subject's live-run list.

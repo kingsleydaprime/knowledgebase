@@ -8,7 +8,7 @@ lesson: false
 
 ### → **[[languages/15-solidity/index|languages/15-solidity/]]**
 
-- [[languages/15-solidity/01-installing-and-setting-up-foundry|01 — Installing and Setting Up Foundry]]: the toolkit, and the MamaTill sketch from lesson 01 built and tested
+- [[languages/15-solidity/01-installing-and-setting-up-foundry|01 — Installing and Setting Up Foundry]]: the toolkit, and the MamaTill sketch from [[web3/03-smart-contracts/01-what-a-smart-contract-is|lesson 01]] built and tested
 - [[languages/15-solidity/02-solidity-fundamentals|02 — Solidity Fundamentals]] to [[languages/15-solidity/06-inheritance-and-libraries|06 — Inheritance and Libraries]]: the language itself
 - [[languages/15-solidity/07-token-standards-in-solidity|07 — Token Standards in Solidity]] and [[languages/15-solidity/08-upgradeability-and-proxies-in-solidity|08 — Upgradeability and Proxies in Solidity]]: lessons 02 and 03 of this section, written as code
 - [[languages/15-solidity/09-gas-optimisation|09 — Gas Optimisation]], [[languages/15-solidity/10-testing-and-tooling|10 — Testing and Tooling]] and the three-part MamaTill capstone

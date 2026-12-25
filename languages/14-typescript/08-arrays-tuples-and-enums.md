@@ -30,7 +30,7 @@ The three contracts differ in what they can even say. Arrays cannot speak of pos
 
 Think of an array as a row of identical pigeonholes, a tuple as a row where each hole is a different labelled size, and an enum as a printed chart nailed above the row mapping names to hole numbers. The chart itself hangs in the room and can be read by anyone passing; the row types live only in the builder's notebook.
 
-**Where the picture stops working.** Real pigeonholes cannot grow a hole the notebook forbids. Tuple push can: the runtime array happily accepts a third element the type never promised, because the array method accepts any element kind. The chart metaphor stops at mutability, and lesson 13 collects the overflow.
+**Where the picture stops working.** Real pigeonholes cannot grow a hole the notebook forbids. Tuple push can: the runtime array happily accepts a third element the type never promised, because the array method accepts any element kind. The chart metaphor stops at mutability, and [[languages/14-typescript/13-the-caveats-collected|lesson 13]] collects the overflow.
 
 ## Where we stopped
 <!-- bite: 1f1c40d7-d537-4fa0-a599-bc3a1bbafc27 -->
@@ -57,9 +57,9 @@ const prices: number[] = [1500, 1800];
 const firstPrice: number = prices[0];
 ```
 
-Under plain strict mode that read is honestly `number`, probes confirmed. Turn on `noUncheckedIndexedAccess` and the same read becomes `number | undefined`, because slot 0 might not exist; the probes refused assigning it to plain `number` with the flag on and accepted it with the flag off. Lesson 15 prices the flag; here, know that index reads are where it bites.
+Under plain strict mode that read is honestly `number`, probes confirmed. Turn on `noUncheckedIndexedAccess` and the same read becomes `number | undefined`, because slot 0 might not exist; the probes refused assigning it to plain `number` with the flag on and accepted it with the flag off. [[languages/14-typescript/15-tooling-emit-and-testing|Lesson 15]] prices the flag; here, know that index reads are where it bites.
 
-Readonly is the mutation clause: `readonly number[]` refuses `push` and refuses assignment to `number[]`, both confirmed by probe error. Accepting `readonly T[]` as a parameter type, as lesson 09's `first` does, is how functions promise not to mutate callers' arrays.
+Readonly is the mutation clause: `readonly number[]` refuses `push` and refuses assignment to `number[]`, both confirmed by probe error. Accepting `readonly T[]` as a parameter type, as [[languages/14-typescript/09-generics|lesson 09]]'s `first` does, is how functions promise not to mutate callers' arrays.
 
 ## Step 2: tuples, position by position
 <!-- bite: 33acc2ef-6b24-4202-8a75-1e322e15a449 -->
@@ -134,7 +134,7 @@ One operation at a time. `push("spicy")`: the argument is a string, a member of 
 
 Run it two ways. Plain strict: the read is `number`, assignment compiles, as probed. With `noUncheckedIndexedAccess`: the read is `number | undefined`, and the assignment refuses with exactly that mismatch, as probed.
 
-**Answer: the same line, opposite verdicts, decided by one flag.** Lesson 15 turns the flag on deliberately and prices the guards it then demands.
+**Answer: the same line, opposite verdicts, decided by one flag.** [[languages/14-typescript/15-tooling-emit-and-testing|Lesson 15]] turns the flag on deliberately and prices the guards it then demands.
 
 ## Worked example 3: three directions, three leak profiles
 <!-- bite: 09601e00-4523-40e2-8593-9a70d13a3627 -->
@@ -155,7 +155,7 @@ Look at the accept row sitting over the refusal rows. The push operations that c
 ## The TypeScript in this lesson
 <!-- bite: 373480ea-b8d6-4ff6-a8cf-3bb8f8f59937 -->
 
-1. `const prices: number[]` — every element a number, any length; index reads promise `number` until lesson 15's flag widens them.
+1. `const prices: number[]` — every element a number, any length; index reads promise `number` until [[languages/14-typescript/15-tooling-emit-and-testing|lesson 15]]'s flag widens them.
 2. `readonly number[]` — mutation refused, `push` absent, assignment to `number[]` refused.
 3. `tag[2]` on `[string, number]` — refused: length 2 has no index 2.
 4. `tag.push("spicy")` — compiles, the real array grows: the length promise does not bind push.
@@ -283,7 +283,7 @@ Work each one before you open the answer, one operation per line.
 
    <details><summary>Answer</summary>
 
-   Without the flag, strict mode types the read as plain number and the assignment compiles. The flag in lesson 15 changes that.
+   Without the flag, strict mode types the read as plain number and the assignment compiles. The flag in [[languages/14-typescript/15-tooling-emit-and-testing|lesson 15]] changes that.
 
    </details>
 

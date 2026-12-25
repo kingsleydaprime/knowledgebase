@@ -33,7 +33,7 @@ Think of a car's engine and its dashboard. The engine (R) does all the work; the
 ## Where we stopped
 <!-- bite: a257decd-2a28-415b-900f-748365d94b69 -->
 
-Nothing exists yet, and maybe no R either. By the end of this lesson, an RStudio project called `r-course/` will hold `hello.R`, a first script, run from RStudio and from a terminal. Lesson 02 adds `first_script.R` beside it, and later lessons keep adding scripts to the same project.
+Nothing exists yet, and maybe no R either. By the end of this lesson, an RStudio project called `r-course/` will hold `hello.R`, a first script, run from RStudio and from a terminal. [[languages/12-r/02-vectors-and-data-frames|Lesson 02]] adds `first_script.R` beside it, and later lessons keep adding scripts to the same project.
 
 ## Terms used in this lesson
 <!-- bite: 6054dd06-c3c5-484a-b804-d7d4a66b9f3d -->

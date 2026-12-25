@@ -20,14 +20,14 @@ After this lesson you will be able to:
 ## What all-paths PERT is
 <!-- bite: 77e3f23c-1ddc-42b1-ba70-3007a70dfa4b -->
 
-Can only the critical path make you late? No. Basic PERT in lesson 20 looks at the critical path alone, but a shorter path with a wide spread of times can run over too.
+Can only the critical path make you late? No. Basic PERT in [[planning-and-scheduling/20-pert-2|lesson 20]] looks at the critical path alone, but a shorter path with a wide spread of times can run over too.
 
 All-paths PERT gives every path its own chance of finishing by the deadline. Multiplying those chances treats the paths as independent, and that is the one assumption to keep in mind.
 
 ## Lesson exercise: lesson 20's method on a computer installation
 <!-- bite: 8d0ade93-b342-4699-91e3-ca2b98abcb5d -->
 
-Warm up with lesson 20's method before the new idea. A computer system's installation, times in weeks, with the columns given as **a, b, m** (watch the order):
+Warm up with [[planning-and-scheduling/20-pert-2|lesson 20]]'s method before the new idea. A computer system's installation, times in weeks, with the columns given as **a, b, m** (watch the order):
 
 | Activity | After | a | b | m |
 |---|---|---|---|---|
@@ -146,7 +146,7 @@ Joint chance: $0.9772 \times 0.8413 = \mathbf{0.822}$, about $82\%$.
 
 ![Two overlapping normal curves for path finish times: a narrow blue curve with mean 23 and variance 1, and a wide green curve with mean 22 and variance 9, with a red deadline line at 25 days; the wide shorter path has far more area past the deadline than the narrow critical path](images/ps-two-paths-normal.svg)
 
-Critical-path-only would have promised $97.7\%$. The shorter path Y, invisible in that answer, drags the true chance down to about $82\%$ — exactly the overconfidence lesson 20 warned about, now with numbers and a picture.
+Critical-path-only would have promised $97.7\%$. The shorter path Y, invisible in that answer, drags the true chance down to about $82\%$ — exactly the overconfidence [[planning-and-scheduling/20-pert-2|lesson 20]] warned about, now with numbers and a picture.
 
 ## The deadline for a given confidence
 <!-- bite: 1077ccd4-e36e-418e-b65b-860522887d72 -->
@@ -157,7 +157,7 @@ The other common twist runs the Z formula backwards. Instead of "what is the cha
 
 $$T = T_e + Z \times \sigma$$
 
-For 95% confidence, Z = 1.64 (the table value giving 0.9495; 1.645 is more exact). Using the A to J project of lesson 20, with $T_e = 20$ and $\sigma = 2.357$:
+For 95% confidence, Z = 1.64 (the table value giving 0.9495; 1.645 is more exact). Using the A to J project of [[planning-and-scheduling/20-pert-2|lesson 20]], with $T_e = 20$ and $\sigma = 2.357$:
 
 T = 20 + 1.64 × 2.357 = 23.9, so promise **24 days**.
 
@@ -208,7 +208,7 @@ Next lesson takes PERT into two more exam twists: using it on costs, and three e
 
 - **Shared activities break independence.** Paths sharing a long activity succeed and fail together more than the product assumes, so the multiplied chance can be pessimistic where paths overlap heavily. State the assumption, as the method requires.
 - **Enumerating paths explodes.** A large network has far more paths than a hand calculation can list. All-paths PERT is a careful small-network correction, not a routine for big diagrams.
-- **A confidence deadline is only as good as $T_e$ and $\sigma$.** Both come from estimated three-point ranges (lesson 19); a promised date built on optimistic ranges promises confidence the estimates never earned.
+- **A confidence deadline is only as good as $T_e$ and $\sigma$.** Both come from estimated three-point ranges ([[planning-and-scheduling/19-pert-1|lesson 19]]); a promised date built on optimistic ranges promises confidence the estimates never earned.
 
 ## Check your understanding
 <!-- bite: d7d2cfb0-7e3d-4445-9123-9e59f17b7284 -->
@@ -295,6 +295,6 @@ You can find the all-paths probability and the deadline for a stated confidence.
 
 **Level:** Intermediate. **Covers:** the all-paths probability with the 2024/25 e-library question, and the deadline for a given confidence, plus a two-path case pictured and a fresh 95% promise date.
 
-**Where it sits:** lesson 21 of 43, in part 5 (PERT). Part 3 of 4 on PERT.
+**Where it sits:** in part 5 (PERT). Part 3 of 4 on PERT.
 
 **Source:** the author's own SSG 513 study notes, sections 5 and 9.3. The e-library paths were recomputed in `scripts/diagrams/planning_scheduling.py`. The column labels on that paper read a, b, C; they are read here by size as optimistic, most likely and pessimistic. Brought to standard on 2026-12-13: an everyday picture, a terms list, the e-library question labelled as worked example 1, a pictured two-path example (its curve also sits beside the deadline formula), a fresh confidence-deadline example, pitfalls extended from four to six, a limits section, and a worked-problems set. Existing quiz ids are unchanged. The opening lesson exercise is Assignment 2, asserted by `class_exercises()`.

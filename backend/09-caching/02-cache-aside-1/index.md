@@ -190,7 +190,7 @@ That's the price of the 1 ms. Choosing a TTL is choosing how stale you can affor
 
 1. **The menu's prices and descriptions**: minutes are fine.
 2. **Portions left**: seconds at most, or don't cache it. A customer ordering something sold out is worse than a slower page.
-3. **A customer's own order status**: don't serve it stale at all. They just changed it, which is lessons 04 and 05.
+3. **A customer's own order status**: don't serve it stale at all. They just changed it, which is [[backend/09-caching/04-write-through-and-write-behind/index|lesson 04]] and [[backend/09-caching/05-invalidation-1/index|lesson 05]].
 
 **Done when** you've seen the stale 25.
 
@@ -216,7 +216,7 @@ On your own, without the lab: add `GET /dishes/:dish` with cache-aside, one key 
 
 <details><summary>What you should see</summary>
 
-2 queries: one miss per dish, then 99 hits each. Per-item keys mean a change to one dish can later be cleared without throwing away the others, which lesson 06 builds on.
+2 queries: one miss per dish, then 99 hits each. Per-item keys mean a change to one dish can later be cleared without throwing away the others, which [[backend/09-caching/06-invalidation-2/index|lesson 06]] builds on.
 
 </details>
 

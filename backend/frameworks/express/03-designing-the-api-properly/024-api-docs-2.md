@@ -433,4 +433,4 @@ Look at the `security` lines you just wrote, though: `X-Staff-Key`. One shared s
 ## About this lesson
 <!-- bite: ef89df85-da3b-4323-ae41-e0672851c750 -->
 
-**Level:** Intermediate. Lesson 24, part 2 of 2 on API docs, in [[backend/frameworks/express/index|Express]]. Covers a hand-written document skeleton with generated shapes, input and output forms, components and `$ref`, security schemes, deprecated operations, Swagger UI for several versions, committed spec files, linting with Redocly, and client type generation with openapi-typescript. Split from the single "API Docs with OpenAPI" lesson on 2026-12-09.
+**Level:** Intermediate. Part 2 of 2 on API docs, in [[backend/frameworks/express/index|Express]]. Covers a hand-written document skeleton with generated shapes, input and output forms, components and `$ref`, security schemes, deprecated operations, Swagger UI for several versions, committed spec files, linting with Redocly, and client type generation with openapi-typescript. Split from the single "API Docs with OpenAPI" lesson on 2026-12-09.

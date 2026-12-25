@@ -33,7 +33,7 @@ Think of a serving hatch in a kitchen. One cook plates the food and slides it on
 ## Where we stopped
 <!-- bite: b7e2ba21-4a22-4a7c-86a4-cd2a4de0c787 -->
 
-`menu/main.go` holds the lesson 05 program: `Find` returning `(Item, error)`, the wrapped sentinel, the typed validation error, and `statusFor` printing $404$ and $400$. `menu-experiments/` holds the seventeen standalone programs from lessons 02 to 05. This lesson adds a report job to the menu program — prices sent over a channel by a goroutine, summed by `main` — and five experiments: a rendezvous, a buffered channel closed and ranged, a `select` with a timeout, and two programmes that crash on purpose, one deadlocked and one panicking in a worker.
+`menu/main.go` holds the [[languages/02-go/05-errors|lesson 05]] program: `Find` returning `(Item, error)`, the wrapped sentinel, the typed validation error, and `statusFor` printing $404$ and $400$. `menu-experiments/` holds the seventeen standalone programs from [[languages/02-go/02-language-fundamentals|lesson 02]] to [[languages/02-go/05-errors|lesson 05]]. This lesson adds a report job to the menu program — prices sent over a channel by a goroutine, summed by `main` — and five experiments: a rendezvous, a buffered channel closed and ranged, a `select` with a timeout, and two programmes that crash on purpose, one deadlocked and one panicking in a worker.
 
 ## Terms used in this lesson
 <!-- bite: d0dc86ab-16d2-441d-9e83-f112fa512a0d -->
@@ -86,7 +86,7 @@ The goroutine may or may not be scheduled before `main` returns — there is no 
 ## Goroutines: the panic that crosses goroutines
 <!-- bite: 3dcf5011-2e9e-4f62-a8b0-56072242013c -->
 
-**A panic in any goroutine kills the whole process.** `recover` in the parent does not help, because `recover` only sees its own goroutine — the rule lesson 05 stated and worked example 5 now demonstrates. Anything spawned needs its own recovery if a panic there shouldn't be fatal. → [[languages/02-go/05-errors|Errors]]
+**A panic in any goroutine kills the whole process.** `recover` in the parent does not help, because `recover` only sees its own goroutine — the rule [[languages/02-go/05-errors|lesson 05]] stated and worked example 5 now demonstrates. Anything spawned needs its own recovery if a panic there shouldn't be fatal. → [[languages/02-go/05-errors|Errors]]
 
 ## Channels
 <!-- bite: bb0e3eb8-5d09-4fc1-8a12-291456c02d2b -->
@@ -228,7 +228,7 @@ This is a **fragment**: the counter as a shape, exercised in full with the race 
 ## The menu program now reports concurrently
 <!-- bite: 59967c54-a790-4ef2-b7fc-88efcce1ec6d -->
 
-Replace `menu/main.go` with this lesson's version. The lesson 05 failure lines stay; `Find` still returns the wrapped sentinel. The new part is the report: `sendPrices` runs as a goroutine, send-only, closing the channel when the dishes run out, and `sumPrices` ranges over the receive-only end until the close. Run it and `go vet ./...` from inside `menu/`:
+Replace `menu/main.go` with this lesson's version. The [[languages/02-go/05-errors|lesson 05]] failure lines stay; `Find` still returns the wrapped sentinel. The new part is the report: `sendPrices` runs as a goroutine, send-only, closing the channel when the dishes run out, and `sumPrices` ranges over the receive-only end until the close. Run it and `go vet ./...` from inside `menu/`:
 
 ```go
 package main

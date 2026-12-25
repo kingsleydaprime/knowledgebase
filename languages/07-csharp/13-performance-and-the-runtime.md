@@ -23,7 +23,7 @@ After this lesson you will be able to:
 ## What performance and the runtime are
 <!-- bite: 3dab94cc-249e-4a60-9557-9472430a8bc4 -->
 
-Remember warmup from lesson 12 — a benchmark timed cold measures Tier 0 code, the compiler's quick first draft, not the method. Warmup is not a testing quirk; it is the runtime's normal way of working, visible anywhere a programme runs long enough to matter. This lesson follows a `menu/` method from source to machine code, prices the allocations its everyday shapes create — in a model whose counts are asserted, whose omissions are named — and sets C#'s speed claims where they belong: reported positioning, with the instruments that would measure them named and not run.
+Remember warmup from [[languages/07-csharp/12-testing-and-tooling|lesson 12]] — a benchmark timed cold measures Tier 0 code, the compiler's quick first draft, not the method. Warmup is not a testing quirk; it is the runtime's normal way of working, visible anywhere a programme runs long enough to matter. This lesson follows a `menu/` method from source to machine code, prices the allocations its everyday shapes create — in a model whose counts are asserted, whose omissions are named — and sets C#'s speed claims where they belong: reported positioning, with the instruments that would measure them named and not run.
 
 ## Think of it like this
 <!-- bite: 9315c4e5-cf20-4b47-bed0-c7637a28c237 -->
@@ -122,7 +122,7 @@ The losses priced, the wins are about *when* a process lives, not how fast its l
 
 **Where it doesn't:** long-running servers, where the JIT's advantages compound and startup is amortised to nothing.
 
-This is also where lesson 11's reflection honesty lands: the restriction above is why a serialiser's source generator exists, and why reflection-heavy library code is a stated risk under AOT rather than a surprise later.
+This is also where [[languages/07-csharp/11-the-standard-library-and-ecosystem|lesson 11]]'s reflection honesty lands: the restriction above is why a serialiser's source generator exists, and why reflection-heavy library code is a stated risk under AOT rather than a surprise later.
 
 ## The optimisation ladder
 <!-- bite: 91b34f0e-da48-42f2-91d9-4ac4c2091eaa -->
@@ -216,22 +216,22 @@ var boxedPrices = new ArrayList { 2500, 1400, 900, 600, 400 };   // 5 boxed valu
 var plainPrices = new List<int> { 2500, 1400, 900, 600, 400 };   // the same 5, unboxed
 ```
 
-Add the plain shape where `menu/` keeps its prices. **Done when** the price list is a `List<int>` — or over the bill buffer's `Span` from lesson 08 — the modelled boxed count drops from $5$ to $0$, and the sum is unchanged: $2500 + 1400 = 3900$, $3900 + 900 = 4800$, and with the buffer's remaining $600 + 400 = 1000$, $4800 + 1000 = 5800$ in all.
+Add the plain shape where `menu/` keeps its prices. **Done when** the price list is a `List<int>` — or over the bill buffer's `Span` from [[languages/07-csharp/08-memory-gc-and-spans|lesson 08]] — the modelled boxed count drops from $5$ to $0$, and the sum is unchanged: $2500 + 1400 = 3900$, $3900 + 900 = 4800$, and with the buffer's remaining $600 + 400 = 1000$, $4800 + 1000 = 5800$ in all.
 
 ## Boxing and other hot-spots, as rules
 <!-- bite: 943e5568-68b9-4a01-a9a1-d73f495e3717 -->
 
 Boxing is the hot-spot this lesson counts; the rest are stated as rules, labelled reference, because no heap was dumped to observe them:
 
-- **Capturing lambdas allocate** when they capture: the closure object lesson 06 built is a heap allocation per capture site executed. Prefer a named local or a parameterised shape on a hot path — a rule of thumb, not a measurement here.
-- **LINQ on hot paths enumerates**: each operator's lazy machinery is work per element, cheaper to materialise once or loop over directly where the buffer is already a `Span`. Lesson 04's deferred-execution counts are the mechanism; the price is stated, not timed.
+- **Capturing lambdas allocate** when they capture: the closure object [[languages/07-csharp/06-delegates-events-and-lambdas|lesson 06]] built is a heap allocation per capture site executed. Prefer a named local or a parameterised shape on a hot path — a rule of thumb, not a measurement here.
+- **LINQ on hot paths enumerates**: each operator's lazy machinery is work per element, cheaper to materialise once or loop over directly where the buffer is already a `Span`. [[languages/07-csharp/04-collections-and-linq|Lesson 04]]'s deferred-execution counts are the mechanism; the price is stated, not timed.
 ## Boxing and other hot-spots, as rules: the everyday shapes
 <!-- bite: de54272f-3116-42d5-9b9f-ba34cab16f3e -->
 
 The remaining two shapes `menu/` meets weekly, stated the same labelled way.
 
-- **Interfaces over arrays invite casts and boxes**: an `object` slot or a non-generic collection is where box number $5$ above was born. Reified generics — lesson 02's whole point — are the standing fix.
-- **Exceptions are expensive when thrown**: lesson 09's typed failures are control flow by exception, correct for the rare path and costly on the hot one. `TryX` exists for the expected miss.
+- **Interfaces over arrays invite casts and boxes**: an `object` slot or a non-generic collection is where box number $5$ above was born. Reified generics — [[languages/07-csharp/02-the-type-system|lesson 02]]'s whole point — are the standing fix.
+- **Exceptions are expensive when thrown**: [[languages/07-csharp/09-error-handling|lesson 09]]'s typed failures are control flow by exception, correct for the rare path and costly on the hot one. `TryX` exists for the expected miss.
 
 Each rule is a place to *look* with an instrument, not a number this lesson asserts. The instruments are named two bites below.
 
@@ -264,7 +264,7 @@ for (int i = 0; i < span.Length; i += Vector<float>.Count)
     sum += new Vector<float>(span.Slice(i));
 ```
 
-The vector loop needs a `Span<float>` in scope and a machine whose JIT emits the wide instructions — AVX-512 in the original claim's words — which is precisely the JIT-knows-the-machine rule from the second bite of this lesson. The knobs beside it — Server GC for throughput, `<TieredPGO>` on by default now, `<ReadyToRun>` for faster startup without full AOT — are project-file spellings from the ladder. No vector sum was executed, no knob was flipped on a real build, and no speedup is quoted: the fragment's job is to show the shape a reader will meet, with lesson 08's `Span` already in hand.
+The vector loop needs a `Span<float>` in scope and a machine whose JIT emits the wide instructions — AVX-512 in the original claim's words — which is precisely the JIT-knows-the-machine rule from the second bite of this lesson. The knobs beside it — Server GC for throughput, `<TieredPGO>` on by default now, `<ReadyToRun>` for faster startup without full AOT — are project-file spellings from the ladder. No vector sum was executed, no knob was flipped on a real build, and no speedup is quoted: the fragment's job is to show the shape a reader will meet, with [[languages/07-csharp/08-memory-gc-and-spans|lesson 08]]'s `Span` already in hand.
 
 ## Where C# sits
 <!-- bite: 82963be2-b9ac-4319-9028-d28ce58a74b2 -->
@@ -486,12 +486,12 @@ menu.Tests/
 └── TestDoubles.cs       ← FakeClock, hand-rolled, counting its reads
 ```
 
-$12$ files in `menu/`, $3$ beside it. The greeting of lesson 01 is now tested, composed and priced in modelled counts — measured runs still to come, and the subject's conversion complete.
+$12$ files in `menu/`, $3$ beside it. The greeting of [[languages/07-csharp/01-installing-and-setting-up-csharp|lesson 01]] is now tested, composed and priced in modelled counts — measured runs still to come, and the subject's conversion complete.
 
 ## Tradeoffs, limits and extensions
 <!-- bite: 33b63535-6710-4554-b4aa-063bac5a2de0 -->
 
-Tiered JIT trades startup against steady-state speed and makes every cold measurement a suspect; Native AOT reverses the trade and pays in reflection, runtime code generation and machine-specific optimisation — both directions stated here as reported runtime rules, because no SDK on the authoring machine compiled, timed or published anything. The optimisation ladder is the lesson's real claim: algorithm and I/O wins are counted in operations and queries, allocation wins in modelled objects ($6$ against $0$, $5$ against $0$, $6000$ across a day's receipts), and everything above rung 3 — knobs, vectorisation, `unsafe` — is a labelled fragment until BenchmarkDotNet, `dotnet-counters` and `dotnet-trace` price it on a warmed, Release, real run. The placement table against C++, Java and Python is reported positioning carried from the original text under this subject's honest note, softened exactly where the original spoke flatly: "within $1.5$–$3×$" and every cell beside it await a named workload this vault has not run. Extensions deferred on the record: profile-guided optimisation in depth, `System.Runtime.Intrinsics` beyond the one fragment, and Unity's older-runtime constraints from lesson 01, which reprice several of these rules at that boundary.
+Tiered JIT trades startup against steady-state speed and makes every cold measurement a suspect; Native AOT reverses the trade and pays in reflection, runtime code generation and machine-specific optimisation — both directions stated here as reported runtime rules, because no SDK on the authoring machine compiled, timed or published anything. The optimisation ladder is the lesson's real claim: algorithm and I/O wins are counted in operations and queries, allocation wins in modelled objects ($6$ against $0$, $5$ against $0$, $6000$ across a day's receipts), and everything above rung 3 — knobs, vectorisation, `unsafe` — is a labelled fragment until BenchmarkDotNet, `dotnet-counters` and `dotnet-trace` price it on a warmed, Release, real run. The placement table against C++, Java and Python is reported positioning carried from the original text under this subject's honest note, softened exactly where the original spoke flatly: "within $1.5$–$3×$" and every cell beside it await a named workload this vault has not run. Extensions deferred on the record: profile-guided optimisation in depth, `System.Runtime.Intrinsics` beyond the one fragment, and Unity's older-runtime constraints from [[languages/07-csharp/01-installing-and-setting-up-csharp|lesson 01]], which reprice several of these rules at that boundary.
 
 ## Before moving on
 <!-- bite: 37f056b3-3c26-4db5-83aa-8e9ccd781e92 -->
@@ -510,5 +510,5 @@ Tiered JIT trades startup against steady-state speed and makes every cold measur
 <!-- bite: 727a91eb-1714-493f-acc4-5fa280c9c450 -->
 
 - **Not run yet:** no .NET SDK exists on the authoring machine (`which dotnet` found nothing; `dotnet --version` answered "command not found"; `~/.dotnet/sdk/*/dotnet`, `/usr/share/dotnet/dotnet` and `/opt/dotnet/dotnet` do not exist; nothing was installed), so every programme above is what it should do when compiled, modelled in `scripts/diagrams/csharp_course.py` (concatenation creations $6$ at lengths $7$, $13$, $19$ against builder intermediate strings $0$ and one final string; $1000$ receipts modelled as $6000$ creations against $0$ intermediate; boxed prices $5$ against generic-list $0$; prices summing to $5800$) — asserted there before drawing, not observed .NET behaviour, and the picture is labelled modelled, not measured. Tiered compilation, OSR promotion, the JIT's machine-specific instructions and devirtualisation, Native AOT's gains and losses, the runtime knobs, vectorisation, and the whole placement table — including the reported "within ~1.5–3× of optimised C++" — are stated as runtime rules and reported positioning following the original text, labelled reference: no method was JIT-compiled, no binary published ahead of time, no process counted or traced, and no BenchmarkDotNet run timed anything on this machine. The subject's honest note stands unupgraded: performance positioning here is reported rather than measured, and `[reference]` — no C# projects in this vault. A LIVE-style queue entry for this subject puts the `[MemoryDiagnoser]` allocation comparison (concatenation against `StringBuilder` against `string.Create`) and a warmed Release timing first among this lesson's risks on the first real SDK run.
-- **Level:** Advanced. Lesson 13 of [[languages/07-csharp/index|C#]]: what the CLR does with your IL, tiered JIT, AOT, and where C# actually sits between Java and C++. `[reference]` — from the .NET runtime documentation, Aug 2026; no C# projects in this vault.
+- **Level:** Advanced. Part of [[languages/07-csharp/index|C#]]: what the CLR does with your IL, tiered JIT, AOT, and where C# actually sits between Java and C++. `[reference]` — from the .NET runtime documentation, Aug 2026; no C# projects in this vault.
 - **Sources:** the .NET runtime documentation (reference, Aug 2026).

@@ -373,4 +373,4 @@ Now remember the hole from [[backend/frameworks/spring-boot/02-the-core-backend/
 <!-- bite: 8a28e95d-71b5-4784-9a8a-5b8038d97086 -->
 
 - **Run:** 2026-12-24, on Spring Boot 4.2.1 and Java 21.0.13. `./mvnw test` ran both printed test classes and the generated one: 4 tests, all passing.
-- **Level:** Intermediate. Lesson 07 of [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers the application context as composition root, stereotype beans versus explicit `@Bean` methods, the one-candidate rule and profiles as the deliberate choice, a first hand-built unit test with a fake repository, and context-slice honesty.
+- **Level:** Intermediate. Part of [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers the application context as composition root, stereotype beans versus explicit `@Bean` methods, the one-candidate rule and profiles as the deliberate choice, a first hand-built unit test with a fake repository, and context-slice honesty.

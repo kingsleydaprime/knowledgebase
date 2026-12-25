@@ -223,7 +223,7 @@ You can describe the spray-and-pray loop, name the four checks an application mu
 ## About this lesson
 <!-- bite: 266a3a6e-4bd3-497d-9abb-e6d4c6e2a777 -->
 
-- **Level:** beginner. Lesson 01 of [[job-search/index|Job Search]], part 1 (how hiring works).
+- **Level:** beginner. Part of [[job-search/index|Job Search]], part 1 (how hiring works).
 - **Source:** A Timmy's job search video, Module 1 ("what recruiters actually see"). The application counts (over 1,200 for one role, over 2,000 in a week for an internship) and the story of the rejected applicant are his own accounts, not independently checked. The 1,000-application, 3-reviewer arithmetic is an example for teaching.
 - **Pictures:** made by `scripts/diagrams/jobsearch.py`, which asserts the example numbers.
 - **Written:** 2026-12-15, in our own words from the video.

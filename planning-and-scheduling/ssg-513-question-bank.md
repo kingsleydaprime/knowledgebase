@@ -135,7 +135,7 @@ Expected times P 3.67, Q 3.00, R 9.83, S 6.17, T 2.00, U 15.83, V 2.00, W 7.67; 
 
 - **(a)** Resource short notes. → [[planning-and-scheduling/27-resources-1|27]]
 - **(b)** The four dependency relationships in precedence diagramming (FS, SS, FF, SF). → [[planning-and-scheduling/12-precedence-relationships-1|12]]
-- **(c)** The A to D crash table (A 4/2, B 8/5, C 5/4, D 5/3; costs as in lesson 25; fixed N3,500 per day). → [[planning-and-scheduling/25-crashing-2|25 — Crashing 2]]
+- **(c)** The A to D crash table (A 4/2, B 8/5, C 5/4, D 5/3; costs as in [[planning-and-scheduling/25-crashing-2|lesson 25]]; fixed N3,500 per day). → [[planning-and-scheduling/25-crashing-2|25 — Crashing 2]]
 
   <details><summary>Check</summary>
 

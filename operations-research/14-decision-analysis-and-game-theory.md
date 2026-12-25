@@ -6,7 +6,7 @@ id: 2db87ce4-05b4-439e-8b75-153db41d9372
 
 **Decision analysis is choosing well when the outcome depends on chance; game theory is choosing well when it depends on what someone else chooses.**
 
-The numbers in the worked example were checked by hand; the SciPy script has not been run yet.
+The numbers in the worked example were checked by hand, and the SciPy script was run on 25 December 2026 (SciPy 1.18.1).
 
 ## Before you start
 <!-- bite: 2986baf3-e8e8-4fbf-a821-c23baa0d0ff3 -->

@@ -107,7 +107,7 @@ No snapshots needed for the container — "delete and re-run" *is* the reset. Sn
 When you want a *host* to attack (many services, a real OS) rather than a single web app, rent a small VPS and deploy a real open-source app to it. The build, in outline:
 
 1. **Rent the smallest VPS** that runs your chosen app (any provider). It's yours the moment you pay — that's your authorization basis.
-2. **Write it into your `roe.txt`** from lesson 01: the exact IP is in scope; the provider's panel and any other IP are not.
+2. **Write it into your `roe.txt`** from [[cybersecurity/02-ethical-hacking/01-rules-of-engagement-and-legal|lesson 01]]: the exact IP is in scope; the provider's panel and any other IP are not.
 3. **Deploy a real open-source app** (a storefront, a CMS, a forum — something people actually run). Follow its normal install docs. You now have a genuine production-shaped target.
 
 ## Step 3 — the VPS: snapshot and firewall
@@ -123,7 +123,7 @@ The VPS is where `nmap` has something interesting to find (SSH, web, maybe a dat
 ## Step 4 — the attacker side
 <!-- bite: 629d6fa0-26d2-49ae-a637-6cb7ee88feb5 -->
 
-You attack from either your host Linux with the tools installed, or a Kali VM — your choice from lesson 04. The minimum you need running:
+You attack from either your host Linux with the tools installed, or a Kali VM — your choice from [[cybersecurity/02-ethical-hacking/04-lab-setup-and-os-choice|lesson 04]]. The minimum you need running:
 
 ```bash
 # On your attacker box (host Linux example, Fedora):
@@ -131,7 +131,7 @@ sudo dnf install nmap            # scanning (lesson 06)
 # Burp Suite Community: download from portswigger.net, or it's preinstalled on Kali
 ```
 
-That's enough to start. `nmap` for mapping, a browser with dev tools for recon, and Burp Suite for intercepting web traffic cover lessons 06–09. You'll add tools as specific lessons call for them, rather than installing everything up front.
+That's enough to start. `nmap` for mapping, a browser with dev tools for recon, and Burp Suite for intercepting web traffic cover [[cybersecurity/02-ethical-hacking/06-scanning-and-enumeration|lesson 06]]–[[cybersecurity/02-ethical-hacking/09-post-exploitation-and-reporting|lesson 09]]. You'll add tools as specific lessons call for them, rather than installing everything up front.
 
 ## Alternative — the three-VM classic lab
 <!-- bite: e304286a-ae5d-4836-958b-28ea5cd1fce8 -->

@@ -27,7 +27,7 @@ Why does the price of tomatoes settle where buyers and farmers both stop pushing
 ## Think of it like this
 <!-- bite: 11b82041-65c7-44bd-b484-4a3b2b53c721 -->
 
-A pure-water seller at the motor park loads more bags on a hot day when the price per bag is high, and fewer when it is low — not from stubbornness, but because each extra bag costs effort and the higher price finally pays for it. That is the seller's side of the market: quantity supplied rises with price. Demand (lesson 29) is the buyer's mirror image. Equilibrium is the price where the seller's loaded bags exactly meet the buyers' wanted bags, neither piling up unsold nor running out.
+A pure-water seller at the motor park loads more bags on a hot day when the price per bag is high, and fewer when it is low — not from stubbornness, but because each extra bag costs effort and the higher price finally pays for it. That is the seller's side of the market: quantity supplied rises with price. Demand ([[engineering-economics/29-demand-1|lesson 29]]) is the buyer's mirror image. Equilibrium is the price where the seller's loaded bags exactly meet the buyers' wanted bags, neither piling up unsold nor running out.
 
 **Where the analogy stops working.** One seller's loading decision is a movement *along* a supply curve; a new borehole raising every seller's supply shifts the whole curve. Keeping those two events apart is the exam trap this lesson keeps springing and disarming.
 
@@ -35,7 +35,7 @@ A pure-water seller at the motor park loads more bags on a hot day when the pric
 <!-- bite: d7202014-3901-43c9-a46d-21627742a30c -->
 
 1. **Supply**: This is the quantity producers are willing and able to sell at a given price per unit of time — the seller's counterpart to demand.
-2. **Law of supply**: This states that, other things equal, higher price brings higher quantity supplied and lower price brings lower, because rising price covers rising marginal cost (lesson 32, stage 2).
+2. **Law of supply**: This states that, other things equal, higher price brings higher quantity supplied and lower price brings lower, because rising price covers rising marginal cost ([[engineering-economics/32-production-2|lesson 32]], stage 2).
 3. **Quantity supplied vs supply**: This is the movement-along versus shift distinction for sellers: own price changes quantity supplied (movement); input costs, technology, seller numbers and taxes shift supply itself.
 4. **Equilibrium price and quantity**: This is where $Q_d = Q_s$; at that price neither surplus nor shortage pushes it away.
 ## Terms used in supply continued: equilibrium gaps
@@ -117,7 +117,7 @@ At a price of 20 instead: Qd = 100 − 40 = 60 and Qs = 20 + 60 = 80, a surplus 
 
 If price and quantity both rise together, the most likely cause is an increase in demand. If both curves move at once, one of price or quantity is certain and the other depends on which shift is bigger. A tax on a good is meant to discourage its use.
 
-This links to inflation in lesson 09: a demand-pull rise in prices is demand growing faster than supply.
+This links to inflation in [[engineering-economics/09-inflation-1|lesson 09]]: a demand-pull rise in prices is demand growing faster than supply.
 
 ## Worked example 3: predicting shifts on the lesson market
 <!-- bite: 5c0def54-83dc-4a37-bcfd-23fba8bc0154 -->
@@ -168,7 +168,7 @@ Prices and quantities in markets set the revenues and costs of projects. The las
 
 4. **Predicting quantity from a shift table without checking both curves.** When both shift, one of price/quantity is certain and the other depends on relative sizes — the table above says so, and worked example 3 earns its rows by algebra instead.
 5. **Measuring surplus from the price alone.** Consumer surplus needs willingness to pay; producer surplus needs the accept floor (worked example 4). Price by itself is neither.
-6. **Forgetting supply slopes up for a reason.** Rising price covers rising marginal cost in stage 2 (lesson 32). A downward supply curve in your sketch answers a different (rare) market, not this lesson's.
+6. **Forgetting supply slopes up for a reason.** Rising price covers rising marginal cost in stage 2 ([[engineering-economics/32-production-2|lesson 32]]). A downward supply curve in your sketch answers a different (rare) market, not this lesson's.
 
 ## Limits: equilibrium is a point, markets are processes
 <!-- bite: c66d7617-f526-49e1-923a-35c1fa607ce5 -->

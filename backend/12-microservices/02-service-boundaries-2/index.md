@@ -194,7 +194,7 @@ If each of the four services answers 99.9% of the time, and the page needs all f
 
 ![A page that needs every service it calls: one at 99.9% gives about 43 minutes of failure a month; four give about 3 hours; ten about 7 hours](../../images/bm-availability.svg)
 
-Degrading helps: if only orders is required, the page is as available as orders. So does copying, from lesson 01: dish names stored on the order item need no call at all.
+Degrading helps: if only orders is required, the page is as available as orders. So does copying, from [[backend/12-microservices/01-service-boundaries-1/index|lesson 01]]: dish names stored on the order item need no call at all.
 
 **Done when** you can work out the availability of a page from its services'.
 

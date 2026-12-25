@@ -276,6 +276,6 @@ You can explain rolling wave planning and tell the two reserves apart. **Next:**
 
 **Level:** Beginner. **Covers:** rolling wave planning, why not plan everything up front, and contingency against management reserves, with the estate planned in waves and one fence budget and one digging window split into base, contingency and management reserve.
 
-**Where it sits:** lesson 7 of 43, in part 2 (breaking down the work).
+**Where it sits:** in part 2 (breaking down the work).
 
 **Source:** the author's own SSG 513 study notes, section 2. The slides only name these ideas, so the explanations are written from general project-management knowledge. Brought to standard on 2026-12-13: an everyday picture, a terms list, the rolling-wave and reserve-baseline pictures from `scripts/diagrams/planning_scheduling.py` with their sums asserted there, pitfalls extended from three to six, a limits section, and a worked-problems set. Existing quiz ids are unchanged.

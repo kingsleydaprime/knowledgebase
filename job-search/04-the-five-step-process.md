@@ -43,7 +43,7 @@ Your tracker has your next roles, each rated high or lower conviction. Today you
 1. **Opportunity**: An opportunity is one role at one company that you decide to pursue. It gets one row in your tracker.
 2. **Advertised role**: An advertised role is a job the company has posted publicly, with an advert you can apply to.
 3. **Created opportunity**: A created opportunity is a company with no advert that you approach anyway, because you can see it needs what you do.
-4. **Qualified company**: A qualified company is one that fits your plan and is worth your effort. Lessons 13 and 15 show how to check.
+4. **Qualified company**: A qualified company is one that fits your plan and is worth your effort. [[job-search/13-advertised-roles-2|Lesson 13]] and [[job-search/15-created-opportunities-2|lesson 15]] show how to check.
 5. **Hiring manager**: The hiring manager is the person who leads the team the role sits in, and who decides who joins it.
 6. **Outreach**: Outreach is a message you send to a person directly, by email, LinkedIn or another channel, instead of only filling in a form.
 
@@ -113,7 +113,7 @@ And you track every action, so you can see which step is letting you down. If no
 It looks like a lot of work per opportunity. Two things make it lighter:
 
 1. **Not every role gets every step in full.** Conviction decides. A high-conviction role gets all five steps done properly. A lower-conviction role gets a solid application from step 4, and a short note if the contact from step 2 is easy to find.
-2. **Much of it gets quicker.** Templates, a few saved AI prompts and free tools cut the time for steps 1 to 3. Lesson 23 shows how to do outreach every week without losing quality.
+2. **Much of it gets quicker.** Templates, a few saved AI prompts and free tools cut the time for steps 1 to 3. [[job-search/23-outreach-at-volume|Lesson 23]] shows how to do outreach every week without losing quality.
 
 ## Where each step is taught
 <!-- bite: 0bf9eeee-9fd2-48bb-8058-240fb070d183 -->
@@ -254,7 +254,7 @@ You can name the five steps, say what each one leaves you holding, link each to 
 ## About this lesson
 <!-- bite: 3f098bde-a37a-4134-aa55-ac5b3c2d5c43 -->
 
-- **Level:** beginner. Lesson 04 of [[job-search/index|Job Search]], part 2 (strategy).
+- **Level:** beginner. Part of [[job-search/index|Job Search]], part 2 (strategy).
 - **Source:** A Timmy's job search video, Module 2: the five steps, what each one should leave you with, and the sales development rep example. The link from each step to a principle, and the Mama Put picture, are ours.
 - **Pictures:** made by `scripts/diagrams/jobsearch.py`, which checks the step list and the lesson map against each other.
 - **Written:** 2026-12-15, in our own words from the video.

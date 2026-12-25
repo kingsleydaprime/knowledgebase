@@ -38,7 +38,7 @@ The complete game: title, play, goats, sound, saves, frame-time overlay — runn
 ## Step 1: the Makefile gains SOURCES, release and web
 <!-- bite: 9602d34e-811b-471f-bf47-d74ede8c36ed -->
 
-The recipe has named every source file by hand since lesson 01; at fifteen files that is one long line to keep in sync, and this lesson adds two more builds that need the same list. Introduce `SOURCES` and `HEADERS` variables and rewrite the recipe in terms of them — nothing about the build changes:
+The recipe has named every source file by hand since [[game-development/libraries/raylib/01-installing-a-c-compiler-and-raylib|lesson 01]]; at fifteen files that is one long line to keep in sync, and this lesson adds two more builds that need the same list. Introduce `SOURCES` and `HEADERS` variables and rewrite the recipe in terms of them — nothing about the build changes:
 
 ```text
 SOURCES = main.c loop.c input.c player.c level.c collide.c camera.c anim.c enemy.c combat.c mixer.c tones.c modes.c save.c perf.c
@@ -68,14 +68,14 @@ web:
 .PHONY: release web
 ```
 
-`main.c` needs no change for either build: the window, audio device, save file and asset paths are already relative to the working folder, which is what both builds provide (a real folder on desktop, the preloaded virtual filesystem on web). One honest limitation follows from that: in the browser the virtual filesystem is wiped between visits, so `save.txt` does not keep your best time there — the desktop build below keeps it. The `if (!file) return` guards in lesson 17's helpers are what turn that limitation into "best time forgotten" instead of a crash.
+`main.c` needs no change for either build: the window, audio device, save file and asset paths are already relative to the working folder, which is what both builds provide (a real folder on desktop, the preloaded virtual filesystem on web). One honest limitation follows from that: in the browser the virtual filesystem is wiped between visits, so `save.txt` does not keep your best time there — the desktop build below keeps it. The `if (!file) return` guards in [[game-development/libraries/raylib/17-saving-progress|lesson 17]]'s helpers are what turn that limitation into "best time forgotten" instead of a crash.
 
 **Done when** `make release` produces `dist/rooftop-runner` (plus `dist/levels/level1.txt` and `dist/ada-sheet.png`), and running it *from inside `dist/`* plays the whole game.
 
 ## Step 2: the web toolchain
 <!-- bite: c7b9b843-d8d4-4dec-abb5-5ab6d2ab0196 -->
 
-The web build needs raylib compiled for the browser, which the system package from lesson 01 does not provide. Three one-time steps:
+The web build needs raylib compiled for the browser, which the system package from [[game-development/libraries/raylib/01-installing-a-c-compiler-and-raylib|lesson 01]] does not provide. Three one-time steps:
 
 **1. Install Emscripten.** From the [emsdk releases](https://github.com/emscripten-core/emsdk), clone the SDK somewhere stable (next to this project is fine; it is large):
 
@@ -150,7 +150,7 @@ zip -r rooftop-runner-linux.zip dist
 
 The result is a `dist/` folder: the optimised, stripped binary plus `levels/` and `ada-sheet.png` beside it — everything the game opens, at the relative paths it opens them at. Run it from inside `dist/` (or zip the folder and unzip elsewhere and run from there): `save.txt` is written next to the binary, so the best time survives restarts in the desktop build even though the web build forgets it.
 
-One build serves one operating system: this binary runs on this OS and architecture only. For a Windows download, run `make release` in the w64devkit terminal from lesson 01 (the `-o dist/rooftop-runner` becomes a `.exe` there, and everything else in the target works as-is); for macOS and for Windows-from-Linux there are cross-compilers, but the honest route is building on each OS and uploading one zip per platform to the same itch.io page, as downloadable builds beside the browser one.
+One build serves one operating system: this binary runs on this OS and architecture only. For a Windows download, run `make release` in the w64devkit terminal from [[game-development/libraries/raylib/01-installing-a-c-compiler-and-raylib|lesson 01]] (the `-o dist/rooftop-runner` becomes a `.exe` there, and everything else in the target works as-is); for macOS and for Windows-from-Linux there are cross-compilers, but the honest route is building on each OS and uploading one zip per platform to the same itch.io page, as downloadable builds beside the browser one.
 
 **Done when** the unzipped desktop build plays from title to flag in a fresh folder with no raylib installed on the machine — and your best time survives a restart in it.
 
@@ -181,7 +181,7 @@ That's a complete, shipped 2D game, every part of which you wrote — the same R
 3. **Testing only `make`.** The web and desktop builds load resources, fonts and sounds differently — most famously save persistence. Test what you ship, from its built form.
 4. **Forgetting `source ./emsdk_env.sh`.** A fresh terminal has no `emcc` on its PATH and `make web` fails with "command not found". The env script is per-shell; run it when you open the shell.
 5. **Expecting one build for every OS.** A Linux ELF does not run on Windows or macOS. Build per OS (the web build is the universal one), or lean on the browser build for everyone else.
-6. **Running the desktop build from the wrong folder.** The game opens `"levels/level1.txt"` relative to wherever it was launched *from*. Unzip, step into the folder, then run — lesson 07's path rule, now with your players on the wrong end of it.
+6. **Running the desktop build from the wrong folder.** The game opens `"levels/level1.txt"` relative to wherever it was launched *from*. Unzip, step into the folder, then run — [[game-development/libraries/raylib/07-the-level-as-a-grid|lesson 07]]'s path rule, now with your players on the wrong end of it.
 
 ## Check your understanding
 <!-- bite: 67bc197a-dd90-4ed7-ba23-a1d6f63db112 -->
@@ -227,7 +227,7 @@ That's a complete, shipped 2D game, every part of which you wrote — the same R
 
 You're done when Rooftop Runner plays on its itch.io page in the browser and as a desktop download. Send the link to someone.
 
-**Next:** Market Maze — the 3D game in real 3D with raylib's `Camera3D` — comes in lessons 20–31. Meanwhile, [[game-development/23-graphics-for-games-1-the-3d-frame-budget|Graphics for Games]] in the core subject is the bridge: what drawing costs, and how games fake what they can't afford.
+**Next:** Market Maze — the 3D game in real 3D with raylib's `Camera3D` — comes in [[game-development/libraries/raylib/20-into-3d|lesson 20]]–[[game-development/libraries/raylib/31-shipping-market-maze|lesson 31]]. Meanwhile, [[game-development/23-graphics-for-games-1-the-3d-frame-budget|Graphics for Games]] in the core subject is the bridge: what drawing costs, and how games fake what they can't afford.
 
 ## Related
 <!-- bite: 06e877ae-2ccb-4b2b-8eae-df424b7fe073 -->
@@ -238,5 +238,5 @@ You're done when Rooftop Runner plays on its itch.io page in the browser and as 
 <!-- bite: cc0ed751-f17b-442d-9856-d0aa3ba3992f -->
 
 - **Not run yet:** the web and desktop builds here are written from the raylib and Emscripten documentation, not run by you — the desktop `release` target is the one command to try first (`make release`, then run `dist/rooftop-runner` from inside `dist/`), and the Emscripten toolchain install, the web build, playing it in a browser and uploading to itch.io are still yours to do. Listed in `labs/README.md`, "Labs not run yet".
-- **Level:** beginner. Lesson 19 of [[game-development/libraries/raylib/index|raylib]], the Rooftop Runner finale, following [[game-development/libraries/canvas-threejs/19-shipping-rooftop-runner|Canvas and Three.js 18]]. Read [[game-development/19-shipping-a-game|the core lesson]] alongside it.
+- **Level:** beginner. Part of [[game-development/libraries/raylib/index|raylib]], the Rooftop Runner finale, following [[game-development/libraries/canvas-threejs/19-shipping-rooftop-runner|Canvas and Three.js 18]]. Read [[game-development/19-shipping-a-game|the core lesson]] alongside it.
 - **Written:** 2026-12-12.

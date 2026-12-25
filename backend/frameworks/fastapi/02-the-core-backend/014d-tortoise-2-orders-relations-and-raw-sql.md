@@ -16,14 +16,14 @@ This lesson is **optional** (014d of 5, the last). The main track continues at T
 After this lesson you will be able to:
 
 1. Model the orders→dish relation as a Tortoise `ForeignKeyField`, checked against `migrations/002`.
-2. Implement `place_taking_portions` the ActiveRecord way — and name the guarantee from lesson 013 it loses.
+2. Implement `place_taking_portions` the ActiveRecord way — and name the guarantee from [[backend/frameworks/fastapi/02-the-core-backend/013-data-with-postgres-3|lesson 013]] it loses.
 3. Restore the guarantee with one guarded raw `UPDATE` on the transaction connection, inside `in_transaction`.
 4. Count eager (`prefetch_related`: 2 statements) vs per-order fetching (51 over 50 orders), and say who owns migrations when the dust settles.
 
 ## What the Tortoise orders store is
 <!-- bite: 66910433-c90a-4d8d-bec9-146debb57bb4 -->
 
-Orders on Tortoise: the foreign key as a fetched relation, the last-plate guarantee lost the ActiveRecord way and restored raw inside `in_transaction`, and the counted queries that decide whether the easy code is fast enough. It has an `Order` model with a real foreign key to `Dish`, a transaction from `tortoise.transactions.in_transaction`, and one raw guarded statement where ActiveRecord's read-modify-write cannot keep lesson 013's price guarantee. Above it, nothing changes — again.
+Orders on Tortoise: the foreign key as a fetched relation, the last-plate guarantee lost the ActiveRecord way and restored raw inside `in_transaction`, and the counted queries that decide whether the easy code is fast enough. It has an `Order` model with a real foreign key to `Dish`, a transaction from `tortoise.transactions.in_transaction`, and one raw guarded statement where ActiveRecord's read-modify-write cannot keep [[backend/frameworks/fastapi/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s price guarantee. Above it, nothing changes — again.
 
 ## Where we stopped
 <!-- bite: b75c5c21-a12d-4e96-92eb-e93a6ebf1c75 -->
@@ -155,7 +155,7 @@ async def place_taking_portions(self, dish_id: int, quantity: int) -> Order | No
 Read the moving parts:
 
 1. **`in_transaction("default")`** is Tortoise's transaction context manager: clean exit commits, any exception rolls back — the analogue of asyncpg's `conn.transaction()` and `session.begin()`, third dialect of the same idea in one subject.
-2. **`tx.execute_query_dict(sql, params)`** runs raw SQL on the *transaction's* connection with `$n` placeholders sent separately — the escape hatch, parameterised exactly as lesson 012 requires. It returns a list of dicts; an empty list means the guarded `UPDATE` matched nothing, which is the "too late" signal, same as asyncpg's `fetchrow` returning `None`.
+2. **`tx.execute_query_dict(sql, params)`** runs raw SQL on the *transaction's* connection with `$n` placeholders sent separately — the escape hatch, parameterised exactly as [[backend/frameworks/fastapi/02-the-core-backend/012-data-with-postgres-2|lesson 012]] requires. It returns a list of dicts; an empty list means the guarded `UPDATE` matched nothing, which is the "too late" signal, same as asyncpg's `fetchrow` returning `None`.
 3. **The `INSERT` still goes through the model** (`Order.create(..., using_db=tx)`) because nothing about it needs a guarantee the ORM can't keep — the hybrid line drawn per statement, as in 014b.
 
 (The exact raw-query entry point on a transaction proxy is the most version-mobile name in this lesson — check it against your installed Tortoise first on the live run; the shape "raw parameterised statement on the transaction connection" is the contract.)
@@ -188,7 +188,7 @@ With the db_client logger on and 50 seeded orders: eager sends **2** statements 
 ## Step 5: who owns migrations? Still the runner — final word
 <!-- bite: 77ad09d3-d4a5-4c7d-b67a-47e6de1ba191 -->
 
-Tortoise's companion migration tool is `aerich`; SQLAlchemy's is Alembic. This detour adopts neither, for the same stated rule in both pairs: **lesson 011's runner owns the schema.** Models in `tortoise_models.py` mirror `migrations/001` and `002`, checked by eye and by the printed field map; `generate_schemas` is never called; aerich's history is never started against this database. If a real project standardised on Tortoise, adopting aerich would mean migrating the runner's recorded history deliberately — a planned cutover, not a side effect of installing a package. The detour's last word on ownership is the same as the SQLAlchemy pair's, because it was never really about the ORM: one owner, named out loud.
+Tortoise's companion migration tool is `aerich`; SQLAlchemy's is Alembic. This detour adopts neither, for the same stated rule in both pairs: **[[backend/frameworks/fastapi/02-the-core-backend/011-data-with-postgres-1|lesson 011]]'s runner owns the schema.** Models in `tortoise_models.py` mirror `migrations/001` and `002`, checked by eye and by the printed field map; `generate_schemas` is never called; aerich's history is never started against this database. If a real project standardised on Tortoise, adopting aerich would mean migrating the runner's recorded history deliberately — a planned cutover, not a side effect of installing a package. The detour's last word on ownership is the same as the SQLAlchemy pair's, because it was never really about the ORM: one owner, named out loud.
 
 ## The Python in this lesson
 <!-- bite: 70b9c800-f39f-4041-be74-96abda7018a0 -->
@@ -273,14 +273,14 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The escape hatch still parameterises: `tx.execute_query_dict(sql, [dish_id, quantity])` sends SQL and values separately, so no value can become SQL — lesson 012's rule inside the ORM's raw door. Interpolating would rebuild the injection the detour exists to avoid.
+   The escape hatch still parameterises: `tx.execute_query_dict(sql, [dish_id, quantity])` sends SQL and values separately, so no value can become SQL — [[backend/frameworks/fastapi/02-the-core-backend/012-data-with-postgres-2|lesson 012]]'s rule inside the ORM's raw door. Interpolating would rebuild the injection the detour exists to avoid.
 
    </details>
 
 5. <!-- q: mcq id="1f3d7da5" -->
    After both detour pairs, who owns Mama Put's schema migrations?
 
-   - [x] Lesson 011's hand-written runner, in both pairs; neither Alembic nor aerich is adopted
+   - [x] [[backend/frameworks/fastapi/02-the-core-backend/011-data-with-postgres-1|Lesson 011]]'s hand-written runner, in both pairs; neither Alembic nor aerich is adopted
    - [ ] Each ORM owns the migrations for the stores it serves
    - [ ] `generate_schemas` at startup
    - [ ] SQLAlchemy's Alembic, since it was built first
@@ -296,7 +296,7 @@ Try each one before you open the answer.
 
 1. Seed the same 50 orders as in SQLAlchemy 2's practice (`INSERT ... generate_series` in `psql`), then run a scratch script calling `list_with_dish_names(eager=True)` and `(eager=False)` with the db_client logger on, counting statements for each.
 2. Reproduce the lost guarantee once: two sessions/transactions by hand — transaction A reads the dish (ActiveRecord version), transaction B patches the price and commits, A saves and creates the order; print the charged total. Repeat against the raw version.
-3. Run the last-plate walk from lesson 013 against the Tortoise-wired app (two parallel orders for 1 portion), and the dish-with-orders delete (409).
+3. Run the last-plate walk from [[backend/frameworks/fastapi/02-the-core-backend/013-data-with-postgres-3|lesson 013]] against the Tortoise-wired app (two parallel orders for 1 portion), and the dish-with-orders delete (409).
 
 **Done when** eager counts 2 statements and the loop 51 with identical output, the ActiveRecord version demonstrably charges the stale price while the raw version charges the new one, and the parallel walk still gives exactly one 201.
 

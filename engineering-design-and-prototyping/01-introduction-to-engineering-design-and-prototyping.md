@@ -171,6 +171,6 @@ You can say what engineering design and prototyping are, list why they matter, a
 
 **Level:** Beginner. **Covers:** what engineering design and prototyping are, how they sit inside systems engineering, their importance, their challenges, and the factors that make them complex.
 
-**Where it sits:** lesson 01 of 36, the first lesson. Read the lessons in order.
+**Where it sits:** the first lesson. Read the lessons in order.
 
 **Source:** the author's own SSG 532 notes (lecture 1). The complexity factors were added for the exam and are not in the lecture notes, so check them against any slides the lecturer gave.

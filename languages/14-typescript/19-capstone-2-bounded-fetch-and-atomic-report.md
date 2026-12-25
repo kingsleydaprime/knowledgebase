@@ -383,7 +383,7 @@ if (isMain) {
 ## Step 4: `test/parser-aggregate.test.ts` — part 1: imports and the sample
 <!-- bite: 42511ea6-11dc-405c-a8ec-b318f1b2c403 -->
 
-Create `test/parser-aggregate.test.ts`, using only `node:test` and `node:assert/strict`. The sample is embedded as a template literal ending in a newline, on purpose. The tests import the `.js` names the emitted tree will carry, exactly as lesson 15 taught.
+Create `test/parser-aggregate.test.ts`, using only `node:test` and `node:assert/strict`. The sample is embedded as a template literal ending in a newline, on purpose. The tests import the `.js` names the emitted tree will carry, exactly as [[languages/14-typescript/15-tooling-emit-and-testing|lesson 15]] taught.
 
 ```ts
 import assert from "node:assert/strict";
@@ -1143,6 +1143,6 @@ The programme now fetches with a bound, writes atomically, and carries ten tests
 ## About this lesson
 <!-- bite: 535a4a70-2699-4105-94df-29e7b0568314 -->
 
-- **Run-verified:** the complete programme assembled from this lesson's steps (bounded fetcher, report with atomic write, stub server, both `node:test` files, and the full command replacing the interim one) was compiled and run on this machine during the capstone build, with TypeScript 5.9.3 (run from the neighbouring project's local `node_modules`, as lesson 18's About records) under the strict-plus-flagged `tsconfig.json`: the compile was clean, the suite printed $10$ tests, $10$ pass, $0$ fail, and the Step 7 stub run wrote the printed report (fetched lines $200$/$23$ bytes, $404$/$12$ bytes, $200$/$23$ bytes, in input order) with exit $0$. The extraction re-check of the assembled programme as printed here is reported in the final capstone lesson.
+- **Run-verified:** the complete programme assembled from this lesson's steps (bounded fetcher, report with atomic write, stub server, both `node:test` files, and the full command replacing the interim one) was compiled and run on this machine during the capstone build, with TypeScript 5.9.3 (run from the neighbouring project's local `node_modules`, as [[languages/14-typescript/18-capstone-1-spec-parser-and-aggregator|lesson 18]]'s About records) under the strict-plus-flagged `tsconfig.json`: the compile was clean, the suite printed $10$ tests, $10$ pass, $0$ fail, and the Step 7 stub run wrote the printed report (fetched lines $200$/$23$ bytes, $404$/$12$ bytes, $200$/$23$ bytes, in input order) with exit $0$. The extraction re-check of the assembled programme as printed here is reported in the final capstone lesson.
 - **Level:** Intermediate. **Covers:** Capstone part 2 of 3 — generic bounded concurrent fetch over a local stub only, discriminated fetch summaries, atomic report write, typed `node:test` suite, full command.
 - **Reported, not run:** any non-local URL — every fetch here targeted `127.0.0.1` or an injected fake, by design.

@@ -187,5 +187,5 @@ You're done when best times survive refreshes and the tests pass.
 ## About this lesson
 <!-- bite: 013a962c-61d2-49da-889c-add825a28f42 -->
 
-- **Level:** beginner. Lesson 17 of 31, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
+- **Level:** beginner. In [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Written:** 2026-12-09.

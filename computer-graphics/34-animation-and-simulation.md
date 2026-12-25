@@ -9,7 +9,7 @@ id: ee555b02-8c1c-45e7-91b9-9ec49c5b36c2
 ## Before you start
 <!-- bite: f9c0dd35-48e9-4841-9ef9-710c9b7ff42a -->
 
-Lesson 12's line formula interpolates positions ([[computer-graphics/12-vectors-in-graphics-2|lesson 12]]) — keyframe animation is that formula between stored poses. Rotations need the 3D matrix and quaternion groundwork of [[computer-graphics/17-2d-and-3d-transformations-2|lesson 17]], the mesh being deformed is [[computer-graphics/26-geometry-and-meshes|lesson 26]]'s, and bone hierarchies compose transforms exactly as [[computer-graphics/28-the-transform-pipeline|lesson 28]]'s scene graph does.
+[[computer-graphics/12-vectors-in-graphics-2|Lesson 12]]'s line formula interpolates positions ([[computer-graphics/12-vectors-in-graphics-2|lesson 12]]) — keyframe animation is that formula between stored poses. Rotations need the 3D matrix and quaternion groundwork of [[computer-graphics/17-2d-and-3d-transformations-2|lesson 17]], the mesh being deformed is [[computer-graphics/26-geometry-and-meshes|lesson 26]]'s, and bone hierarchies compose transforms exactly as [[computer-graphics/28-the-transform-pipeline|lesson 28]]'s scene graph does.
 
 **After this lesson you will be able to:**
 1. Ease a keyframed move with smoothstep and state the eased fraction at any $t$.

@@ -184,7 +184,7 @@ Roughly in the order you'll meet it:
 
 **No feedforward.** Tracking error that grows with speed and looks like a tuning problem but isn't.
 
-**Next:** [[robotics/13-motion-planning|Motion Planning]]. Control makes a joint follow the path you give it. The next lesson finds that path: one that reaches the goal without hitting anything. (Lesson 12, Human Operator Dynamics, isn't written yet.)
+**Next:** [[robotics/13-motion-planning|Motion Planning]]. Control makes a joint follow the path you give it. The next lesson finds that path: one that reaches the goal without hitting anything. ([[robotics/12-human-operator-dynamics|Lesson 12]], Human Operator Dynamics, isn't written yet.)
 
 ---
 

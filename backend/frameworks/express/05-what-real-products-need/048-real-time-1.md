@@ -299,5 +299,5 @@ But three things are missing: a browser's `EventSource` can't send our `Authoriz
 ## About this lesson
 <!-- bite: bd374208-4432-43a2-bc5e-8ffa17d3a5ce -->
 
-**Level:** Advanced. Lesson 48, part 1 of 2 on real-time updates, in [[backend/frameworks/express/index|Express]]. Covers polling, long polling, SSE and WebSockets compared, the SSE format, a stream in Express with `retry`, heartbeats and clean-up on close, and "snapshot, then changes". Split from the single "Real-time Updates" lesson on 2026-12-09.
+**Level:** Advanced. Part 1 of 2 on real-time updates, in [[backend/frameworks/express/index|Express]]. Covers polling, long polling, SSE and WebSockets compared, the SSE format, a stream in Express with `retry`, heartbeats and clean-up on close, and "snapshot, then changes". Split from the single "Real-time Updates" lesson on 2026-12-09.
 

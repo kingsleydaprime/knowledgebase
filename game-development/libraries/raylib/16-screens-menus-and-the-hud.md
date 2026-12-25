@@ -107,7 +107,7 @@ The table is a 2D array indexed by `[mode][event]`, with each row repeating its 
 ## Step 2: a reset_game(), and modes in main.c
 <!-- bite: 9592c052-37e9-4bf7-a324-5dc2c9a9b15d -->
 
-Everything you have built at startup so far — Ada, goats, puff-puff, flag, camera, animator, lives — goes through one `reset_game()` function in `main.c`, so starting a new game is one call. The level itself is parsed once (lesson 07); `reset_game()` rebuilds the *state* from it:
+Everything you have built at startup so far — Ada, goats, puff-puff, flag, camera, animator, lives — goes through one `reset_game()` function in `main.c`, so starting a new game is one call. The level itself is parsed once ([[game-development/libraries/raylib/07-the-level-as-a-grid|lesson 07]]); `reset_game()` rebuilds the *state* from it:
 
 ```c
 static Mode mode;
@@ -131,7 +131,7 @@ static void reset_game(void) {
 }
 ```
 
-(`start_tx`/`start_ty` are computed once, right after the level loads, as in lesson 09; the flag's tile likewise, into `flag_box`. The goat spawn that used to sit in `main` moves into `reset_game` — delete it there. `reset_game()` is called once at startup, so the title screen already has a world behind it.)
+(`start_tx`/`start_ty` are computed once, right after the level loads, as in [[game-development/libraries/raylib/09-collisions-2|lesson 09]]; the flag's tile likewise, into `flag_box`. The goat spawn that used to sit in `main` moves into `reset_game` — delete it there. `reset_game()` is called once at startup, so the title screen already has a world behind it.)
 
 ## Step 3: keys for the menu
 <!-- bite: 808388cb-3f2b-4989-b797-4ac875466734 -->
@@ -189,7 +189,7 @@ Indent the whole existing body one level inside that `if` (everything down to th
     input_end_step(&input);
 ```
 
-In the draw code, after the HUD from lesson 11 (now `Lives 3   Puff-puff 2/6   12.4 s`), draw one message for every mode but playing, in screen coordinates as always:
+In the draw code, after the HUD from [[game-development/libraries/raylib/11-the-camera|lesson 11]] (now `Lives 3   Puff-puff 2/6   12.4 s`), draw one message for every mode but playing, in screen coordinates as always:
 
 ```c
         const char *message = NULL;
@@ -373,5 +373,5 @@ You're done when the game has a beginning, a pause and two endings, the tests pa
 <!-- bite: 13063b10-0196-4648-9190-cb830387443e -->
 
 - **Not run yet:** the game hasn't been run by you, so the title, pause and endings are what the code should show, not what you saw. Listed in `labs/README.md`, "Labs not run yet".
-- **Level:** beginner. Lesson 16 of [[game-development/libraries/raylib/index|raylib]], following [[game-development/libraries/canvas-threejs/16-screens-menus-and-the-hud/index|Canvas and Three.js 15]] with the same table and events. Read [[game-development/16-game-states-and-menus|the core lesson]] alongside it.
+- **Level:** beginner. Part of [[game-development/libraries/raylib/index|raylib]], following [[game-development/libraries/canvas-threejs/16-screens-menus-and-the-hud/index|Canvas and Three.js 15]] with the same table and events. Read [[game-development/16-game-states-and-menus|the core lesson]] alongside it.
 - **Written:** 2026-12-12.

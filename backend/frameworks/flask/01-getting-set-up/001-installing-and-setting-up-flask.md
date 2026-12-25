@@ -263,5 +263,5 @@ You're done when `uv --version` printed a version, `uv run python main.py` and `
 <!-- bite: 9937eadb-70d1-4b92-a942-8a3400329e3d -->
 
 - **Not run yet:** written from the install steps of uv, VS Code's Python extension, Docker Desktop and Docker Engine, and not run on a fresh machine, so menu names, the starter greeting and printed versions may differ a little. The uv commands here (`uv python install`, `uv init`, `uv run`) are on the live-check list for this batch.
-- **Level:** Beginner. Lesson 01 of [[backend/frameworks/flask/index|Flask]]: installing and setting up, before the project is built from Your First Flask Server.
+- **Level:** Beginner. Part of [[backend/frameworks/flask/index|Flask]]: installing and setting up, before the project is built from Your First Flask Server.
 - **Written:** 2026-12-13. Planned as a stub from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10. The project folder stays `mama-put`, as every later lesson uses it, and the PostgreSQL image is `postgres:17`, as Data with PostgreSQL 1 uses. Python 3.11 or newer matches the range in [[languages/06-python/01-installing-and-setting-up-python|Installing and Setting Up Python]]. There was no toolchain pinned in the existing Flask notes, so this subject follows the FastAPI subject's pins: uv, Python 3.11 or newer, `postgres:17`.

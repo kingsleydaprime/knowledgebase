@@ -294,6 +294,6 @@ You can run PERT on costs and on estimates written in a parameter. **Next:** [[p
 
 **Level:** Intermediate. **Covers:** cost PERT, the probability of a cost range, and PERT with estimates in a parameter, through the 2023/24 cost question, a fresh cost range, and a parameter case checked at $t = 3$.
 
-**Where it sits:** lesson 22 of 43, in part 5 (PERT). Part 4 of 4 on PERT.
+**Where it sits:** in part 5 (PERT). Part 4 of 4 on PERT.
 
 **Source:** the author's own SSG 513 study notes, sections 5 and 9.3 (2023/24 Question 5b, 2024/25 Question 2d). The numbers are checked in `scripts/diagrams/planning_scheduling.py`. Brought to standard on 2026-12-13: an everyday picture, a terms list, a Seeing bite beside the cost formulas with a total-cost curve, the 2023/24 question labelled as worked example 1, a fresh asserted cost-range example, the parameter version labelled as worked example 3 with a numeric check as example 4, pitfalls extended from three to six, a limits section, and a worked-problems set. Existing quiz ids are unchanged.

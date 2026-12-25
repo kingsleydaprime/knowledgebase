@@ -438,5 +438,5 @@ But orders aren't in the database yet, and they bring the hardest problem: two c
 <!-- bite: 81bb5258-bd63-4271-bde6-6900c686d7b7 -->
 
 - **Not run yet:** brought to the standard on 2026-12-11 (question line, picture, quiz) without running the code again.
-- **Level:** Intermediate. Lesson 12, part 2 of 3 on data with PostgreSQL, in [[backend/frameworks/net-http/index|net/http]]. Covers a sized `pgxpool` with a start-up ping, a context on every query, the menu's `PostgresStore` (`Query`, `QueryRow`, `Exec`, `RETURNING`, `COALESCE`) and why placeholders stop SQL injection. Written for Go 1.24 or later, pgx v5 and PostgreSQL 17.
+- **Level:** Intermediate. Part 2 of 3 on data with PostgreSQL, in [[backend/frameworks/net-http/index|net/http]]. Covers a sized `pgxpool` with a start-up ping, a context on every query, the menu's `PostgresStore` (`Query`, `QueryRow`, `Exec`, `RETURNING`, `COALESCE`) and why placeholders stop SQL injection. Written for Go 1.24 or later, pgx v5 and PostgreSQL 17.
 - **History:** split from the single "Data with PostgreSQL" lesson on 2026-12-10.

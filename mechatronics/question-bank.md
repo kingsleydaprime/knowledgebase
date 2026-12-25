@@ -5,7 +5,7 @@ kind: reference
 
 # Mechatronics Question Bank
 
-Extra practice questions for the whole mechatronics subject (SSG 415 core plus the SSG 515/519 robotics follow-on), grouped by section, each with a worked solution. Use it alongside the end-of-lesson quizzes, the three checkpoint exams (after lessons 09, 18 and 28) and the three mock exams. Each question points to the lesson that teaches the method (**Revise:**), and each solution is hidden until you attempt it.
+Extra practice questions for the whole mechatronics subject (SSG 415 core plus the SSG 515/519 robotics follow-on), grouped by section, each with a worked solution. Use it alongside the end-of-lesson quizzes, the three checkpoint exams (after [[mechatronics/09-measuring-temperature|lesson 09]], [[mechatronics/18-electrical-systems-and-analogies|lesson 18]] and [[mechatronics/28-supervisory-and-sequential-control|lesson 28]]) and the three mock exams. Each question points to the lesson that teaches the method (**Revise:**), and each solution is hidden until you attempt it.
 
 **How to use this:** try each question closed-book on paper first, with fresh numbers worked in full — formula, knowns, values, bold answer — then open the solution and mark step by step.
 
@@ -13,7 +13,7 @@ Extra practice questions for the whole mechatronics subject (SSG 415 core plus t
 
 ## A. Mechatronics fundamentals
 
-Lessons 01–04: what mechatronics is, its five elements, the design process, and real integrated systems.
+[[mechatronics/01-what-mechatronics-is|Lesson 01]]–[[mechatronics/04-examples-of-mechatronic-systems|lesson 04]]: what mechatronics is, its five elements, the design process, and real integrated systems.
 
 ### The missing element (from the lessons)
 
@@ -65,7 +65,7 @@ Mechanics + electronics: the term marks the merger of mechanical engineering wit
 
 ## B. Sensors and measurement
 
-Lessons 05–12: transducers, performance characteristics, classification, uncertainty, and measuring temperature, vibration, pressure/flow and sensor-system design.
+[[mechatronics/05-sensors-and-transducers|Lesson 05]]–[[mechatronics/12-designing-a-sensor-system|lesson 12]]: transducers, performance characteristics, classification, uncertainty, and measuring temperature, vibration, pressure/flow and sensor-system design.
 
 ### Spring transducer, fresh numbers (from the lessons)
 
@@ -109,7 +109,7 @@ Power rule: component $= 2 \times 2\ \% = \mathbf{4\ \%}$ (single variable, no c
 
 <details><summary>Solution</summary>
 
-$V = 5 \times 20/(10 + 20) = 100/30 = \mathbf{3.33\ \text{V}}$ (fixed resistor below the thermistor, lesson 9's wiring).
+$V = 5 \times 20/(10 + 20) = 100/30 = \mathbf{3.33\ \text{V}}$ (fixed resistor below the thermistor, [[mechatronics/09-measuring-temperature|lesson 9]]'s wiring).
 
 **Revise:** [[mechatronics/09-measuring-temperature|09 — Measuring Temperature]].
 
@@ -117,7 +117,7 @@ $V = 5 \times 20/(10 + 20) = 100/30 = \mathbf{3.33\ \text{V}}$ (fixed resistor b
 
 ## C. Modelling mechanical systems
 
-Lessons 13–17: elements, networks, transfer functions and block-diagram reduction.
+[[mechatronics/13-mechanical-system-elements|Lesson 13]]–[[mechatronics/17-block-diagram-reduction|lesson 17]]: elements, networks, transfer functions and block-diagram reduction.
 
 ### Two-link FK, fresh pose (from the lessons)
 
@@ -169,7 +169,7 @@ $M_1\ddot{x}_1 + K_1x_1 + K_2(x_1 - x_2) + f_2(\dot{x}_1 - \dot{x}_2) = F$ and $
 
 ## D. Electrical analogies
 
-Lessons 18–19: the two analogies and the two-train-car system end to end.
+[[mechatronics/18-electrical-systems-and-analogies|Lesson 18]]–[[mechatronics/19-two-mass-coupled-systems|lesson 19]]: the two analogies and the two-train-car system end to end.
 
 ### Force–voltage values (from the lessons)
 
@@ -221,7 +221,7 @@ They are duals: force–current copies the mechanical network (parallel stays pa
 
 ## E. Digital logic
 
-Lesson 20: Karnaugh maps and Boolean minimisation.
+[[mechatronics/20-karnaugh-maps|Lesson 20]]: Karnaugh maps and Boolean minimisation.
 
 ### Odd-minterm group (from the lessons)
 
@@ -273,7 +273,7 @@ Corners are neighbours through wrap-around in both axes; $B = 0, D = 0$ througho
 
 ## F. Signals, actuators and control
 
-Lessons 21–28: analogue conditioning, counters/timers, LabVIEW dataflow, solenoids/relays, fluid power, smart actuators, actuator design, supervisory/sequential control.
+[[mechatronics/21-analogue-signal-processing|Lesson 21]]–[[mechatronics/28-supervisory-and-sequential-control|lesson 28]]: analogue conditioning, counters/timers, LabVIEW dataflow, solenoids/relays, fluid power, smart actuators, actuator design, supervisory/sequential control.
 
 ### Inverting gain, fresh values (from the lessons)
 
@@ -325,7 +325,7 @@ Sequential sum $= 50\ \text{s}$; minus earned overlap: $\mathbf{46\ \text{s}}$.
 
 ## G. Robotic systems
 
-Lessons 29–37: manipulators, kinematics, numerical IK, redundancy/singularities, performance, parallel machines, dynamics, grasping, compliant motion.
+[[mechatronics/29-serial-and-parallel-manipulators|Lesson 29]]–[[mechatronics/37-compliant-motion-and-obstacle-avoidance|lesson 37]]: manipulators, kinematics, numerical IK, redundancy/singularities, performance, parallel machines, dynamics, grasping, compliant motion.
 
 ### Elbow angle size (from the lessons)
 

@@ -336,4 +336,4 @@ Mama now has riders of her own, and customers want to talk to them: "the gate is
 ## About this lesson
 <!-- bite: bf49fb07-6d75-404c-939c-dc0217e4a4d6 -->
 
-**Level:** Advanced. Lesson 49, part 2 of 2 on real-time updates, in [[backend/frameworks/express/index|Express]]. Covers one-use stream tickets with `GETDEL`, Redis pub/sub with one subscription per server and fan-out in memory, limits on long-lived connections, a customer stream, and testing streams for leaks. Split from the single "Real-time Updates" lesson on 2026-12-09.
+**Level:** Advanced. Part 2 of 2 on real-time updates, in [[backend/frameworks/express/index|Express]]. Covers one-use stream tickets with `GETDEL`, Redis pub/sub with one subscription per server and fan-out in memory, limits on long-lived connections, a customer stream, and testing streams for leaks. Split from the single "Real-time Updates" lesson on 2026-12-09.

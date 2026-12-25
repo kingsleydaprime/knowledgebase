@@ -5,7 +5,7 @@ status: stub
 
 # Introduction to Embedded C++
 
-**Not written yet. This lesson will cover what Embedded C++ is, what you will build with it, and what to ready before lesson 01.**
+**Not written yet. This lesson will cover what Embedded C++ is, what you will build with it, and what to ready before [[embedded/tools/embedded-cpp/01-installing-and-setting-up-embedded-cpp|lesson 01]].**
 
 ## About this lesson
 <!-- bite: d7aac818-960a-43a1-9c1e-681ed426ecba -->

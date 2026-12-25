@@ -35,7 +35,7 @@ Think of the till's buttons. The collect button anyone may press, the pause butt
 ## Where we stopped
 <!-- bite: b27403c0-bd2a-48b3-b650-2575cb957b93 -->
 
-`mama-till/src/MamaTill.sol` holds v2 from lesson 03. `setPaused` still carries its owner check written inline, `withdraw` sends money with no reentrancy guard beyond doing effects first, and plain transfers land in an empty `receive` that records nothing. Calls arrive by selector whether you have thought about selectors or not — Step 1 makes that explicit.
+`mama-till/src/MamaTill.sol` holds v2 from [[languages/15-solidity/03-storage-memory-calldata|lesson 03]]. `setPaused` still carries its owner check written inline, `withdraw` sends money with no reentrancy guard beyond doing effects first, and plain transfers land in an empty `receive` that records nothing. Calls arrive by selector whether you have thought about selectors or not — Step 1 makes that explicit.
 
 ## Terms used in this lesson
 <!-- bite: cee5d944-630a-4633-9cf7-f3206929ca09 -->
@@ -133,7 +133,7 @@ modifier nonReentrant() {
 ## Step 3: Modifiers are textual inlining: MamaTill guarded
 <!-- bite: bd8b4185-d841-41e9-8a0b-01fe359b9e50 -->
 
-Apply both modifiers as a labelled fragment folded into v2 — written, not run. The guard flag is a new state variable, **appended** after the slot-5 reservation from lesson 03 so no earlier slot moves:
+Apply both modifiers as a labelled fragment folded into v2 — written, not run. The guard flag is a new state variable, **appended** after the slot-5 reservation from [[languages/15-solidity/03-storage-memory-calldata|lesson 03]] so no earlier slot moves:
 
 ```solidity
 bool private _entered;    // appended: slot 6, offset 0
@@ -151,7 +151,7 @@ function withdraw(uint256 amount) external nonReentrant { /* body unchanged */ }
 ## Step 3: Modifiers are textual inlining: MamaTill guarded: why a readable lock is fine
 <!-- bite: f82a889f-7884-4b06-bef7-aaaffcaa5ce1 -->
 
-`_entered` is `private`: other Solidity code cannot reach it, and — Step 2's lesson — anyone can still read slot 6's value off the chain. That is fine here: the flag is a lock, not a secret. Lesson 03's transient storage would make the same guard cheaper where the toolchain supports it; the storage version is kept because its behaviour needs no opcode beyond the ones already in play.
+`_entered` is `private`: other Solidity code cannot reach it, and — Step 2's lesson — anyone can still read slot 6's value off the chain. That is fine here: the flag is a lock, not a secret. [[languages/15-solidity/03-storage-memory-calldata|Lesson 03]]'s transient storage would make the same guard cheaper where the toolchain supports it; the storage version is kept because its behaviour needs no opcode beyond the ones already in play.
 
 **Done when** you can say why a publicly readable lock still locks, while a publicly readable secret would not stay secret.
 
@@ -384,7 +384,7 @@ Try each one before you open the answer.
    </details>
 
 3. <!-- q: exact id="61f7a792" answer="6" -->
-   MamaTill's slots $0$ to $5$ are occupied or reserved as in lesson 03 — slot $0$ packed fields, slots $1$ and $2$ totals, slots $3$ and $4$ mappings, slot $5$ the history length. A new `bool` guard flag is appended as the next state variable. Type its slot number.
+   MamaTill's slots $0$ to $5$ are occupied or reserved as in [[languages/15-solidity/03-storage-memory-calldata|lesson 03]] — slot $0$ packed fields, slots $1$ and $2$ totals, slots $3$ and $4$ mappings, slot $5$ the history length. A new `bool` guard flag is appended as the next state variable. Type its slot number.
 
    <details><summary>Answer</summary>
 

@@ -376,7 +376,7 @@ Recap: $\delta R = \sqrt{\sum (\partial R/\partial x_i \cdot \delta x_i)^2}$; fo
 
 Section B continues with the sensors themselves, one measurand at a time.
 
-**Next:** [[mechatronics/09-measuring-temperature|Measuring Temperature]] takes the performance numbers from this section to real devices: thermocouples, RTDs and thermistors, and the calculations each one asks of you. (Section C, modelling, still starts at lesson 13 — it waits its turn.)
+**Next:** [[mechatronics/09-measuring-temperature|Measuring Temperature]] takes the performance numbers from this section to real devices: thermocouples, RTDs and thermistors, and the calculations each one asks of you. (Section C, modelling, still starts at [[mechatronics/13-mechanical-system-elements|lesson 13]] — it waits its turn.)
 
 ## Related
 <!-- bite: b0cf99ba-50cf-4e83-89e1-25662ab49414 -->
@@ -387,6 +387,6 @@ Section B continues with the sensors themselves, one measurand at a time.
 ## About this lesson
 <!-- bite: e94cd797-0785-4f5f-a167-9b3c7ca9fc1b -->
 
-**Level:** intermediate; uses powers, roots and partial derivatives. It covers the error-propagation rule, the power-rule shortcut, component errors, and partial derivatives for a formula with a sum. Worked examples are the exam's robot-speed and discharge-coefficient problems, and the RLC impedance with an assumed 50 Hz. It is lesson 8, in section B, before the four lessons on measuring temperature, vibration, pressure and designing a sensor system. All numbers are checked in `scripts/diagrams/mechatronics.py`.
+**Level:** intermediate; uses powers, roots and partial derivatives. It covers the error-propagation rule, the power-rule shortcut, component errors, and partial derivatives for a formula with a sum. Worked examples are the exam's robot-speed and discharge-coefficient problems, and the RLC impedance with an assumed 50 Hz. It is in section B, before the four lessons on measuring temperature, vibration, pressure and designing a sensor system. All numbers are checked in `scripts/diagrams/mechatronics.py`.
 
 **Source:** University of Lagos SSG 415 exam question banks (2025/26 and 2020/21 Question 3 on rotational-speed uncertainty; 2023/24 Question 3 on RLC impedance; 2024/25 Question 3 on the discharge coefficient) and the SSG 415 tutorial practice questions (Question 6).

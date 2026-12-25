@@ -188,5 +188,5 @@ You're done when the box moves both ways, the page stays still, and the tests pa
 ## About this lesson
 <!-- bite: f307cc53-ee31-4732-b44e-1a6fb8572c9d -->
 
-- **Level:** beginner. Lesson 05 of 31, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
+- **Level:** beginner. In [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Written:** 2026-12-09.

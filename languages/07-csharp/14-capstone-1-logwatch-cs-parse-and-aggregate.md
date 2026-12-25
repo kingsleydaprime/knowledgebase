@@ -23,7 +23,7 @@ This capstone gathers, it does not continue: `menu/` stays as it stands, and `lo
 ## What logwatch is
 <!-- bite: 6b5325f9-45d9-4c44-a7d5-a0fdf3073513 -->
 
-Remember the closing sentence of lesson 13: `menu/` complete as a teaching programme, with the capstone named as the next phase. A capstone is that promise kept — one larger programme, given by contract, assembled from everything taught so far rather than walked through step by step. But what does logwatch actually do? It reads a file of web access log lines in the common log format, turns each well-formed line into a typed entry, counts traffic by host and by path in a single pass, orders the paths by bytes served, and — in the next two capstone lessons — fetches summaries concurrently, writes its report atomically, tests itself, and prices its own allocations in modelled counts. This first capstone lesson builds the front half: the parse and the aggregate.
+Remember the closing sentence of [[languages/07-csharp/13-performance-and-the-runtime|lesson 13]]: `menu/` complete as a teaching programme, with the capstone named as the next phase. A capstone is that promise kept — one larger programme, given by contract, assembled from everything taught so far rather than walked through step by step. But what does logwatch actually do? It reads a file of web access log lines in the common log format, turns each well-formed line into a typed entry, counts traffic by host and by path in a single pass, orders the paths by bytes served, and — in the next two capstone lessons — fetches summaries concurrently, writes its report atomically, tests itself, and prices its own allocations in modelled counts. This first capstone lesson builds the front half: the parse and the aggregate.
 
 ## Think of it like this
 <!-- bite: 0c7fa982-b589-4c23-b22f-64f3974d8b41 -->
@@ -42,7 +42,7 @@ Think of a market gatekeeper with a tally book. Lorries roll past one by one, ea
 
 1. **Common log format (CLF)**: The standard web access-log line shape. Each line names the host, two placeholder fields, a timestamp in brackets, the quoted request (`METHOD path protocol`), the status code and the bytes served. The first field and the last two are the ones this capstone reads.
 2. **Capstone**: A larger build at the end of a subject that assembles everything taught into one programme, with a contract given and the filling-in left to the learner. A capstone proves independent assembly where the spine taught by guided steps.
-3. **Slice**: A `Span<T>` or `ReadOnlySpan<T>` view named by start offset and length — or start and end — over an existing buffer. A slice aliases the buffer: changing the buffer shows through every view, as lesson 08 traced.
+3. **Slice**: A `Span<T>` or `ReadOnlySpan<T>` view named by start offset and length — or start and end — over an existing buffer. A slice aliases the buffer: changing the buffer shows through every view, as [[languages/07-csharp/08-memory-gc-and-spans|lesson 08]] traced.
 4. **Offset**: The index position of a character inside a string or buffer, counted from $0$. Field boundaries in a log line are offsets, found by searching, then named as slices.
 
 ## Terms used in this lesson: the shapes
@@ -55,7 +55,7 @@ Think of a market gatekeeper with a tally book. Lorries roll past one by one, ea
 ## Step 1: the fixture and the slices
 <!-- bite: 80c2b06c-a67a-4e11-ba25-9e4c2c369591 -->
 
-Create `logwatch-cs/` as a console programme in the shape lesson 01 scaffolded, copy the project-file habits (`Nullable` and implicit usings on), and put the eight-line fixture in `access.log`:
+Create `logwatch-cs/` as a console programme in the shape [[languages/07-csharp/01-installing-and-setting-up-csharp|lesson 01]] scaffolded, copy the project-file habits (`Nullable` and implicit usings on), and put the eight-line fixture in `access.log`:
 
 ```text
 127.0.0.1 - - [10/Oct/2024:13:55:36 +0000] "GET /menu HTTP/1.1" 200 2326
@@ -73,7 +73,7 @@ The last line is deliberately garbled: a parser that cannot refuse it has no ref
 ## Step 1 continued: the entry and its refusal
 <!-- bite: f90f518c-7c77-4ad1-af63-65ab88daee07 -->
 
-Put the entry shape and its slice helpers in `LogEntry.cs` — a struct, because an entry is a small values-only record of five fields, in the `Serving` shape lesson 03 taught:
+Put the entry shape and its slice helpers in `LogEntry.cs` — a struct, because an entry is a small values-only record of five fields, in the `Serving` shape [[languages/07-csharp/03-classes-records-and-structs|lesson 03]] taught:
 
 ```csharp
 public readonly record struct LogEntry(string Host, string Method, string Path, int Status, int Bytes);
@@ -95,7 +95,7 @@ public static class LogLineParser
 ## Step 1 continued: assembling the entry
 <!-- bite: 31ff4e2b-c653-4ff9-a52e-2ee1482c459c -->
 
-Now the `TryParse` method itself, because a garbled line is an expected miss, in the shape lesson 09 taught — guards first, entry last:
+Now the `TryParse` method itself, because a garbled line is an expected miss, in the shape [[languages/07-csharp/09-error-handling|lesson 09]] taught — guards first, entry last:
 
 ```csharp
 public static bool TryParseLine(ReadOnlySpan<char> line, out LogEntry entry)
@@ -165,7 +165,7 @@ public static class Aggregator
 ## Step 2 continued: ordering the paths
 <!-- bite: 70d23621-96ff-4276-bdd4-30ab9a123323 -->
 
-Order the path table by bytes descending with LINQ, in the deferred shape lesson 04 taught — building the query runs nothing, each enumeration walks it:
+Order the path table by bytes descending with LINQ, in the deferred shape [[languages/07-csharp/04-collections-and-linq|lesson 04]] taught — building the query runs nothing, each enumeration walks it:
 
 ```csharp
 var ranked = byPath.OrderByDescending(kv => kv.Value.Bytes).ToList();
@@ -361,7 +361,7 @@ logwatch-cs/
 menu/                    ← unchanged: twelve files, the spine this programme gathers from
 ```
 
-The gathering, stated plainly: slices from `BillBuffer`'s view habit (lesson 08), the entry shape from `Dish.cs`'s `Serving` (lesson 03), the refusal shape from `MenuErrors`' `TryX` (lesson 09), the switch arms from `OrderRules` (lesson 10), the file reading from `MenuFiles` (lesson 11). Nothing in `menu/` was edited to make room; `logwatch-cs/` is a new programme that owes its mechanisms to named files.
+The gathering, stated plainly: slices from `BillBuffer`'s view habit ([[languages/07-csharp/08-memory-gc-and-spans|lesson 08]]), the entry shape from `Dish.cs`'s `Serving` ([[languages/07-csharp/03-classes-records-and-structs|lesson 03]]), the refusal shape from `MenuErrors`' `TryX` ([[languages/07-csharp/09-error-handling|lesson 09]]), the switch arms from `OrderRules` ([[languages/07-csharp/10-pattern-matching-and-modern-csharp|lesson 10]]), the file reading from `MenuFiles` ([[languages/07-csharp/11-the-standard-library-and-ecosystem|lesson 11]]). Nothing in `menu/` was edited to make room; `logwatch-cs/` is a new programme that owes its mechanisms to named files.
 
 ## Tradeoffs, limits and extensions
 <!-- bite: b9358fe9-9cdc-4eb6-b941-aab99d2596ea -->
@@ -385,6 +385,6 @@ Logwatch parses and aggregates: $8$ lines in, $7$ typed entries counted, $5465$ 
 ## About this lesson
 <!-- bite: ddd1efc6-5c35-4eab-98d0-516db86a0dec -->
 
-- **Not run yet:** no .NET SDK exists on the authoring machine (`which dotnet` found nothing; `dotnet --version` answered "command not found"; `~/.dotnet/sdk/*/dotnet`, `/usr/share/dotnet/dotnet` and `/opt/dotnet/dotnet` do not exist; nothing was installed), so every programme above is what it should do when compiled, modelled in `scripts/diagrams/csharp_course.py` (line $1$ host slice $(0, 9)$, quotes at $43$ and $62$, status at $64$; line $4$ length $73$ with status at $66$; $7$ valid and $1$ skipped; total bytes $5465$; hosts $3$ at $5264$, $3$ at $201$, $1$ at $0$; paths ranked `/menu` $4652$, `/beans` $612$, `/missing` $153$, `/orders` $48$, `/salad` $0$; LINQ key-selector calls $0$, then $5$, then $10$; status classes $4$--$1$--$1$--$1$ with discards at $199$ and $600$) — asserted there before drawing, not observed .NET behaviour, and the picture is labelled modelled, not measured. The `ReadOnlySpan<char>` spellings, the `TryParseLine` fragment and the aggregate interfaces are written-not-run compositions of spine shapes from lessons 03, 08, 09, 10 and 11, labelled as such on the page: no line was sliced by the runtime, no dictionary aggregated by a compiled programme, and no output observed. A LIVE-style queue entry for this subject puts the slice offsets and the $5465$ total first among this lesson's risks on the first real SDK run.
+- **Not run yet:** no .NET SDK exists on the authoring machine (`which dotnet` found nothing; `dotnet --version` answered "command not found"; `~/.dotnet/sdk/*/dotnet`, `/usr/share/dotnet/dotnet` and `/opt/dotnet/dotnet` do not exist; nothing was installed), so every programme above is what it should do when compiled, modelled in `scripts/diagrams/csharp_course.py` (line $1$ host slice $(0, 9)$, quotes at $43$ and $62$, status at $64$; line $4$ length $73$ with status at $66$; $7$ valid and $1$ skipped; total bytes $5465$; hosts $3$ at $5264$, $3$ at $201$, $1$ at $0$; paths ranked `/menu` $4652$, `/beans` $612$, `/missing` $153$, `/orders` $48$, `/salad` $0$; LINQ key-selector calls $0$, then $5$, then $10$; status classes $4$--$1$--$1$--$1$ with discards at $199$ and $600$) — asserted there before drawing, not observed .NET behaviour, and the picture is labelled modelled, not measured. The `ReadOnlySpan<char>` spellings, the `TryParseLine` fragment and the aggregate interfaces are written-not-run compositions of spine shapes from [[languages/07-csharp/03-classes-records-and-structs|lesson 03]], [[languages/07-csharp/08-memory-gc-and-spans|lesson 08]], [[languages/07-csharp/09-error-handling|lesson 09]], [[languages/07-csharp/10-pattern-matching-and-modern-csharp|lesson 10]] and [[languages/07-csharp/11-the-standard-library-and-ecosystem|lesson 11]], labelled as such on the page: no line was sliced by the runtime, no dictionary aggregated by a compiled programme, and no output observed. A LIVE-style queue entry for this subject puts the slice offsets and the $5465$ total first among this lesson's risks on the first real SDK run.
 - **Level:** Advanced. Capstone 1 of 3 in [[languages/07-csharp/index|C#]]: the independent assembly begins — parse and aggregate gathered from the `menu/` spine. `[reference]` — no C# projects in this vault.
-- **Sources:** the .NET documentation and the spine lessons of this subject (lessons 03, 04, 08, 09, 10, 11), Aug–Dec 2026.
+- **Sources:** the .NET documentation and the spine lessons of this subject ([[languages/07-csharp/03-classes-records-and-structs|lesson 03]], [[languages/07-csharp/04-collections-and-linq|lesson 04]], [[languages/07-csharp/08-memory-gc-and-spans|lesson 08]], [[languages/07-csharp/09-error-handling|lesson 09]], [[languages/07-csharp/10-pattern-matching-and-modern-csharp|lesson 10]], [[languages/07-csharp/11-the-standard-library-and-ecosystem|lesson 11]]), Aug–Dec 2026.

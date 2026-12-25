@@ -90,7 +90,7 @@ Every line is correct. The bug is in the gap between looking and taking, where t
 
 Test it alone and it always works, because nobody is there to slip in. Then Friday lunch comes.
 
-The mutex from lesson 006 can't save you here. It only guards one copy of the app, and a second copy has its own.
+The mutex from [[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|lesson 006]] can't save you here. It only guards one copy of the app, and a second copy has its own.
 
 ## Step 3: look and take in one statement
 <!-- bite: bacaf1a2-685c-4941-9ed0-b02e2aeca516 -->
@@ -484,4 +484,4 @@ Mama Put can now take real orders, and the last plate goes to exactly one custom
 <!-- bite: d61cf107-3059-4de8-9060-ca18dd2acb42 -->
 
 - **Not run yet:** written on 2026-12-22 from the Drogon 1.9.14 source (`TransactionImpl.cc`, `DbClient.h`, `coroutine.h`), where the destructor sends `commit` unless the transaction was rolled back, and a failed statement calls `rollback()`. Still to check: the code compiles, `CommitAwaiter` resumes with `true`, a throw without `rollback()` really keeps the change, and two orders for one plate give one 201 and one 422. The numbers are asserted in `scripts/diagrams/drogon_batch3.py`.
-- **Level:** Intermediate. Lesson 015 of [[backend/frameworks/drogon/index|Drogon]]. Covers the race for the last plate, migration 003, a guarded `UPDATE`, a transaction and how it ends, and the orders feature.
+- **Level:** Intermediate. Part of [[backend/frameworks/drogon/index|Drogon]]. Covers the race for the last plate, migration 003, a guarded `UPDATE`, a transaction and how it ends, and the orders feature.

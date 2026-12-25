@@ -9,7 +9,7 @@ id: deb0fb82-7880-45d3-83d6-e61796249e29
 ## Before you start
 <!-- bite: a7f05904-f99e-4656-bee0-56130df0eb15 -->
 
-You need lesson 05's `menu/`: prices as `int32_t`, totals as `int64_t`, the VAT macro and the order table printing. You should be able to say what `sizeof(int)` measured on your machine and what `ptrdiff_t` counts. This lesson changes how the programme reaches its bills: by address, walked one element at a time.
+You need [[languages/04-c/05-types-and-integers|lesson 05]]'s `menu/`: prices as `int32_t`, totals as `int64_t`, the VAT macro and the order table printing. You should be able to say what `sizeof(int)` measured on your machine and what `ptrdiff_t` counts. This lesson changes how the programme reaches its bills: by address, walked one element at a time.
 
 After this lesson you will be able to:
 
@@ -113,7 +113,7 @@ ptrdiff_t n = p2 - p1;      // elements between them, not bytes
 
 **Arithmetic is only defined within a single array** (plus one past the end). Computing a pointer outside that is UB even if you never dereference it. The one-past-the-end pointer is legal to *form* and compare, illegal to dereference — which is what makes `for (p = arr; p < arr + n; p++)` valid.
 
-On the recording machine's `int` ($4$ bytes, lesson 05): the difference between `arr + 4` and `arr` printed as $4$ elements by `ptrdiff_t`, and the one-past-the-end pointer `arr + 5` sat $5$ elements along — formed, compared, never read. Worked example 1 prints both numbers; the bounds rule is why the walk in Step 1 stops by count, not by dereferencing the end.
+On the recording machine's `int` ($4$ bytes, [[languages/04-c/05-types-and-integers|lesson 05]]): the difference between `arr + 4` and `arr` printed as $4$ elements by `ptrdiff_t`, and the one-past-the-end pointer `arr + 5` sat $5$ elements along — formed, compared, never read. Worked example 1 prints both numbers; the bounds rule is why the walk in Step 1 stops by count, not by dereferencing the end.
 
 ## Seeing the pointer walk
 <!-- bite: ed51aa9e-bcd2-4324-a775-0e6a3cad31dc -->
@@ -145,7 +145,7 @@ Replace the order-table body of `menu/main.c` with this walk (the full file, wit
 ## Step 2: walk a name to its terminating zero
 <!-- bite: 596b4b6b-40ee-44f1-93d1-855e0b8fb29e -->
 
-A string in C is a `char` array ending in `'\0'` (lesson 07 teaches strings properly; here it is just a pointer walk whose stop signal is the zero byte). The step fragment:
+A string in C is a `char` array ending in `'\0'` ([[languages/04-c/07-arrays-strings-and-decay|lesson 07]] teaches strings properly; here it is just a pointer walk whose stop signal is the zero byte). The step fragment:
 
 ```c
     const char *name = "jollof";
@@ -164,7 +164,7 @@ A string in C is a `char` array ending in `'\0'` (lesson 07 teaches strings prop
 ## The menu programme now walks
 <!-- bite: 49befadb-85b2-4ced-b7f4-da6b51d10328 -->
 
-The complete `menu/main.c` after Steps 1 and 2, with the VAT line kept. Save it whole and run it (with `prices.o` from lesson 05's Step 1 build):
+The complete `menu/main.c` after Steps 1 and 2, with the VAT line kept. Save it whole and run it (with `prices.o` from [[languages/04-c/05-types-and-integers|lesson 05]]'s Step 1 build):
 
 ```c
 #include <stdio.h>
@@ -237,7 +237,7 @@ You **cannot dereference or do arithmetic on `void *`** — its size is unknown.
 int *p = malloc(n * sizeof *p);          // good — note sizeof *p, not sizeof(int)
 ```
 
-`sizeof *p` rather than `sizeof(int)` means changing `p`'s type doesn't silently break the allocation. Use it. Worked example 2 allocates exactly this way (`malloc(3 * sizeof *buf)`), and lesson 08 teaches allocation itself; here `void *` is only the doorway.
+`sizeof *p` rather than `sizeof(int)` means changing `p`'s type doesn't silently break the allocation. Use it. Worked example 2 allocates exactly this way (`malloc(3 * sizeof *buf)`), and [[languages/04-c/08-memory-management|lesson 08]] teaches allocation itself; here `void *` is only the doorway.
 
 ## `NULL`
 <!-- bite: 50f89802-b13e-4965-b1a7-eb5b6754a483 -->
@@ -466,7 +466,7 @@ The catalogue above is a fragment — deliberately: executing each pattern is un
 
 - Out-of-bounds `arr[10]`: no warning at all; the plain run printed a garbage integer. This is the one with no compiler help, which is why it heads the safety literature.
 
-AddressSanitizer and UBSan would name each of these precisely at run time — but on the recording machine `-fsanitize=address,undefined` failed to link (missing runtime libraries, lesson 02), so no sanitizer report is quoted in this subject's batches. The commands are fragments for a machine that has the libraries; the warnings above are measured.
+AddressSanitizer and UBSan would name each of these precisely at run time — but on the recording machine `-fsanitize=address,undefined` failed to link (missing runtime libraries, [[languages/04-c/02-the-compilation-model|lesson 02]]), so no sanitizer report is quoted in this subject's batches. The commands are fragments for a machine that has the libraries; the warnings above are measured.
 
 ## Worked example 1: basics and arithmetic, run
 <!-- bite: f94c4987-45f3-4b4f-989b-5b7eb5f4cad4 -->
@@ -513,7 +513,7 @@ One operation at a time: `*p` reads the $42$ `p` points at; `*p = 100` writes th
 ## Worked example 2: the universal pointer, NULL, and the output parameter
 <!-- bite: 59c65ba7-31bd-44bc-bb30-11dd49bb7649 -->
 
-Save as `void_check.c`. Allocation details belong to lesson 08; the pointer shapes are this lesson's subject:
+Save as `void_check.c`. Allocation details belong to [[languages/04-c/08-memory-management|lesson 08]]; the pointer shapes are this lesson's subject:
 
 ```c
 #include <stdio.h>
@@ -866,7 +866,7 @@ Try each one before you open the answer.
 
 In `menu/` and a scratch folder:
 
-1. Extend the menu walk: add a fourth bill ($3500$) by pricing it in `prices.c` (declare it in `prices.h` in lesson 03's style), grow `bills` to four elements, and change the loop bound. Predict the new pointer-walked total before running. Pass the count as a named `size_t` variable rather than a literal, so the length travels with the pointer.
+1. Extend the menu walk: add a fourth bill ($3500$) by pricing it in `prices.c` (declare it in `prices.h` in [[languages/04-c/03-headers-and-the-translation-unit|lesson 03]]'s style), grow `bills` to four elements, and change the loop bound. Predict the new pointer-walked total before running. Pass the count as a named `size_t` variable rather than a literal, so the length travels with the pointer.
 2. In `basics_check.c`, print the byte offset of `arr + 3` from `arr` computed as `(arr + 3) - arr` times `sizeof(int)`, and predict the number before running.
 ## Practice — independent task: continued
 <!-- bite: e65bbe4f-48af-43a8-babd-756471464701 -->
@@ -891,7 +891,7 @@ The standalone checks (`basics_check.c`, `void_check.c`, `fnptr_check.c`, `const
 ## Tradeoffs, limits and extensions
 <!-- bite: de714422-78b3-4c71-aaff-7d065d5bcca3 -->
 
-Pointers buy the walk — over data laid out elsewhere, in sizes the caller chooses, through function tables the compiler dispatches at run time — and the price is that nothing about the pointee is carried, checked or owned by the pointer itself. Every safeguard in this lesson is a convention: lengths passed alongside, `NULL` checks written by hand, `const` placed by discipline, frees paired by memory. The honest limits of the batch so far: allocation itself (what `malloc` buys, every way `free` fails) is lesson 08, strings as a convention on arrays is lesson 07, and the sanitizer reports that would name each dangerous pattern precisely were unavailable on the recording machine (missing runtime libraries) — their commands are fragments, and the compiler warnings quoted here are the measured half. Concurrency, signals and embedded targets remain named gaps, not covered ground.
+Pointers buy the walk — over data laid out elsewhere, in sizes the caller chooses, through function tables the compiler dispatches at run time — and the price is that nothing about the pointee is carried, checked or owned by the pointer itself. Every safeguard in this lesson is a convention: lengths passed alongside, `NULL` checks written by hand, `const` placed by discipline, frees paired by memory. The honest limits of the batch so far: allocation itself (what `malloc` buys, every way `free` fails) is [[languages/04-c/08-memory-management|lesson 08]], strings as a convention on arrays is [[languages/04-c/07-arrays-strings-and-decay|lesson 07]], and the sanitizer reports that would name each dangerous pattern precisely were unavailable on the recording machine (missing runtime libraries) — their commands are fragments, and the compiler warnings quoted here are the measured half. Concurrency, signals and embedded targets remain named gaps, not covered ground.
 
 ## Before moving on
 <!-- bite: e70a8084-8947-40ee-b2fc-e29473e7c4ca -->

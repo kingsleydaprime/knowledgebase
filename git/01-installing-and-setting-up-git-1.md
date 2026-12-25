@@ -43,7 +43,7 @@ Think of setting up a new phone. You tell it your name, your accounts and how yo
 
 This is the first lesson, so there's no project yet. You make it in part 2: **`mama-put-menu`**, a folder that will hold the menu and price list of Mama Put, a small food stall. It's plain text on purpose, so you're learning Git and not a programming language at the same time.
 
-Every lesson after this one does something real to this repository. By lesson 28 it's a public GitHub repository with a protected `main` branch, automatic checks, hooks and a signed release.
+Every lesson after this one does something real to this repository. By [[git/28-hooks-and-signing-2|lesson 28]] it's a public GitHub repository with a protected `main` branch, automatic checks, hooks and a signed release.
 
 ## Terms used in setting up Git
 <!-- bite: 3d29009f-842a-4e7d-841a-f1e42a72fdad -->
@@ -185,7 +185,7 @@ git config --global alias.lg "log --oneline --graph --decorate --all"
 git config --global alias.st status
 ```
 
-`zdiff3` shows the original lines inside a conflict, which you'll want when you meet your first conflict in lesson 07; it needs Git 2.35 or newer, so use `diff3` on an older one. For the editor, put whichever you're happy in: `"nano"`, `"vim"`, or `"code --wait"` for VS Code.
+`zdiff3` shows the original lines inside a conflict, which you'll want when you meet your first conflict in [[git/07-merging|lesson 07]]; it needs Git 2.35 or newer, so use `diff3` on an older one. For the editor, put whichever you're happy in: `"nano"`, `"vim"`, or `"code --wait"` for VS Code.
 
 **Done when:** `git config --global --get merge.conflictstyle` prints `zdiff3`, and `git config --global --get alias.lg` prints the log line.
 
@@ -269,4 +269,4 @@ Git is installed once and set up once. Settings live at three levels, and the cl
 ## About this lesson
 <!-- bite: 1150fa7e-5487-4a3d-a6a9-dfd9fd006d20 -->
 
-**Level:** Beginner. **Covers:** Installing Git on Windows, macOS and Linux, the three config levels, the essential settings and aliases. Part 1 of 2 on installing and setting up Git. **Position:** Lesson 1 of 28; it sets up Git, and the practice repository (`mama-put-menu`) starts in lesson 02.
+**Level:** Beginner. **Covers:** Installing Git on Windows, macOS and Linux, the three config levels, the essential settings and aliases. Part 1 of 2 on installing and setting up Git. **Position:** Lesson 1 of 28; it sets up Git, and the practice repository (`mama-put-menu`) starts in [[git/02-installing-and-setting-up-git-2|lesson 02]].

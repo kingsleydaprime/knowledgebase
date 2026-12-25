@@ -184,5 +184,5 @@ You're done when `version` prints raylib's version and VS Code is happy with `ra
 <!-- bite: 2a33fb90-4c96-46a6-9dee-3baeb83ae347 -->
 
 - **Not run yet:** written from memory and not run on each system, so package names and versions may differ a little.
-- **Level:** beginner. Lesson 01 of [[game-development/libraries/raylib/index|raylib]].
+- **Level:** beginner. Part of [[game-development/libraries/raylib/index|raylib]].
 - **Written:** 2026-12-09.

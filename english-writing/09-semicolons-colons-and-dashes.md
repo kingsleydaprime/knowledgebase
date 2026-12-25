@@ -77,7 +77,7 @@ A **dash** is longer than a hyphen. The common style (the "em dash", —) has no
 2. **A pair of dashes** around extra information, louder than commas: "The tank — a 5,000-litre one — costs ₦450,000."
 3. **A sudden turn:** "We raised the money — then the price went up."
 
-Don't use dashes everywhere; one or two per page is plenty. And don't confuse it with the **hyphen** (-), which joins words into one (*fifteen-minute*, lesson 10) and has no spaces.
+Don't use dashes everywhere; one or two per page is plenty. And don't confuse it with the **hyphen** (-), which joins words into one (*fifteen-minute*, [[english-writing/10-apostrophes-quotation-marks-and-hyphens|lesson 10]]) and has no spaces.
 
 ## Ada's comma splice: choosing the fix
 <!-- bite: a0a77f65-e1de-42dc-b18d-f860a51c4c15 -->
@@ -248,4 +248,4 @@ Recap: semicolon = two equal, linked sentences (and lists with commas inside). C
 ## About this lesson
 <!-- bite: d7ab678a-75e2-4560-b705-fd8ecb6ab300 -->
 
-**Level:** intermediate. Lesson 09 of English writing, part B (punctuation). It covers the semicolon's two uses, the colon's three, dashes and how they differ from hyphens, and four ways to fix a comma splice. It moves the project forward: Ada's comma splice fixed with a colon (12 of her 24 mistakes done), and these marks in your piece checked. Written on 2026-12-08; the picture comes from `scripts/diagrams/english.py`.
+**Level:** intermediate. Part of English writing, part B (punctuation). It covers the semicolon's two uses, the colon's three, dashes and how they differ from hyphens, and four ways to fix a comma splice. It moves the project forward: Ada's comma splice fixed with a colon (12 of her 24 mistakes done), and these marks in your piece checked. Written on 2026-12-08; the picture comes from `scripts/diagrams/english.py`.

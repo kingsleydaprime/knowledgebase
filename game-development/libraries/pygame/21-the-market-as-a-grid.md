@@ -139,7 +139,7 @@ for cell, colour in ((market.ada, (37, 99, 235)), (market.goats[0], (229, 231, 2
     pygame.draw.circle(screen, colour, (round(cx * CELL), round(cy * CELL)), 14)
 ```
 
-The window from lesson 20 is 640×480 and the market at 48 px a cell is $12 \times 48$ by $10 \times 48$ = 576×480, so it fills the window with a margin on the right. Ada is the blue dot top-left, the goat the white one lower right, the exit the green one at the bottom.
+The window from [[game-development/libraries/pygame/20-into-3d-casting-rays|lesson 20]] is 640×480 and the market at 48 px a cell is $12 \times 48$ by $10 \times 48$ = 576×480, so it fills the window with a margin on the right. Ada is the blue dot top-left, the goat the white one lower right, the exit the green one at the bottom.
 
 **Done when** the stalls match the map, the five coloured items sit on their walkways, and Ada, the goat and the exit are where the characters are.
 
@@ -240,5 +240,5 @@ You're done when the top-down drawing matches `market.txt` and the parser tests 
 ## About this lesson
 <!-- bite: 3850e821-4c4f-4693-9689-e21c8fce220f -->
 
-- **Level:** beginner. Lesson 21 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/22-the-market-as-a-grid/index|Canvas and Three.js 21]] — same map, same 63 stalls, in cell units instead of metres.
+- **Level:** beginner. Part of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/22-the-market-as-a-grid/index|Canvas and Three.js 21]] — same map, same 63 stalls, in cell units instead of metres.
 - **Written:** 2026-12-12.

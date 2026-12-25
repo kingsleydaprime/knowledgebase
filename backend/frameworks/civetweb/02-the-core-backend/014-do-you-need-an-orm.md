@@ -281,4 +281,4 @@ You can write the query two ways and give every worker its own connection. You'v
 <!-- bite: 8a3333ca-d426-46fe-985f-1b261a6d0ace -->
 
 - **Not run yet:** written on 2026-12-22 from `civetweb.h` and the PostgreSQL 19 libpq and ecpg docs. Check that `RETURNING … INTO` compiles under ecpg, and that `sqlcode` is $100$ when sold out. The connection sum is asserted in `scripts/diagrams/backend_orm.py`.
-- **Level:** Intermediate. Lesson 014 of [[backend/frameworks/civetweb/index|civetweb]]. Covers libpq and ecpg, one connection per worker, connection limits, and SQLite on devices.
+- **Level:** Intermediate. Part of [[backend/frameworks/civetweb/index|civetweb]]. Covers libpq and ecpg, one connection per worker, connection limits, and SQLite on devices.

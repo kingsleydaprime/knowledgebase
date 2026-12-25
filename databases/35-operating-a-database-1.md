@@ -24,7 +24,7 @@ After this lesson you will be able to:
 ## What operating a database is
 <!-- bite: 634bd989-d73f-4347-a424-0368a99d9c2d -->
 
-Lesson 32 grew the database across machines — so what does running the result look like, day after day, without an outage? The work covers changing tables safely, watching performance, keeping data secure and choosing the right database in the first place. It is the difference between building an app and keeping it running for its users every day.
+[[databases/32-replication-and-scaling-1|Lesson 32]] grew the database across machines — so what does running the result look like, day after day, without an outage? The work covers changing tables safely, watching performance, keeping data secure and choosing the right database in the first place. It is the difference between building an app and keeping it running for its users every day.
 
 ![The expand-contract pattern for changing a live schema: add the new column, backfill it in batches while writing both, switch reads over, and only then drop the old column in a later deploy.](images/db-12-expand-contract.svg)
 

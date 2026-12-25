@@ -9,7 +9,7 @@ id: addb035e-6e3c-4e42-ab24-8f1470317e08
 ## Before you start
 <!-- bite: 9567978b-5d0e-491c-93da-b92f6c5f1a69 -->
 
-You have lesson 07's project: Ada runs, jumps and the camera follows, drawn as a `ColorRect` named `Body` in `player.tscn`. [[game-development/12-sprites-and-animation|Core lesson 12]] explained sprite sheets; the Canvas build's lesson 11 uses the same sheet, the same frame layout, and the same animation speeds.
+You have [[game-development/engines/godot/07-the-camera|lesson 07]]'s project: Ada runs, jumps and the camera follows, drawn as a `ColorRect` named `Body` in `player.tscn`. [[game-development/12-sprites-and-animation|Core lesson 12]] explained sprite sheets; the Canvas build's [[game-development/libraries/canvas-threejs/12-sprites-and-animation/index|lesson 12]] uses the same sheet, the same frame layout, and the same animation speeds.
 
 After this lesson you will be able to:
 
@@ -64,7 +64,7 @@ The $-2$ aligns her feet: the 32 × 32 frame is centred on the sprite's origin, 
 ## Step 3: build the frames and choose the animation
 <!-- bite: 04087240-ba95-4f97-b9a2-0b5d80ab858e -->
 
-Replace `player.gd` with the whole file (lessons 04–05's movement, plus the sprite):
+Replace `player.gd` with the whole file ([[game-development/engines/godot/04-input-and-running|lesson 04]]–[[game-development/engines/godot/05-jumping-that-feels-good|lesson 05]]'s movement, plus the sprite):
 
 ```gdscript
 extends CharacterBody2D
@@ -250,5 +250,5 @@ You're done when all four animations play in the right states, she flips on dire
 <!-- bite: 15915ee7-b332-4b4f-8c9c-724a0668e6f0 -->
 
 - **Not run yet:** written from memory of Godot 4 and not run in the editor, so menu names may differ a little between versions. The `SpriteFrames` and `AtlasTexture` calls were checked against the Godot stable docs on 2026-12-12; the sheet layout and speeds are the shared ones asserted by `scripts/diagrams/gamedev.py`.
-- **Level:** beginner. Lesson 08 of [[game-development/engines/godot/index|Godot]].
+- **Level:** beginner. Part of [[game-development/engines/godot/index|Godot]].
 - **Written:** 2026-12-12.

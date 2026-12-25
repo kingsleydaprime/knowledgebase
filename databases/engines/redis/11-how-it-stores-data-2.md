@@ -28,7 +28,7 @@ How It Stores Data 1 gave you snapshots, the AOF and eviction. How much can you 
 ## Worked example 1 continued: a five-key photograph
 <!-- bite: 6d85e24d-da6b-4384-971a-fce122077edd -->
 
-**Put in the values:** `BGSAVE` answered $\mathbf{Background\ saving\ started}$ at once (the fork writes without blocking commands), `LASTSAVE` after read $\mathbf{1797309938}$ on the scratch clock — advanced, proving the new snapshot — and the data directory held $\mathbf{dump.rdb}$ at $\mathbf{198\ bytes}$ for the five-key dataset. Lesson 14 reuses the same path with a two-key seed (149 bytes there, because the seed differed): size follows the data photographed, the file's name and the reply do not vary.
+**Put in the values:** `BGSAVE` answered $\mathbf{Background\ saving\ started}$ at once (the fork writes without blocking commands), `LASTSAVE` after read $\mathbf{1797309938}$ on the scratch clock — advanced, proving the new snapshot — and the data directory held $\mathbf{dump.rdb}$ at $\mathbf{198\ bytes}$ for the five-key dataset. [[databases/engines/redis/14-backups-and-recovery-1|Lesson 14]] reuses the same path with a two-key seed (149 bytes there, because the seed differed): size follows the data photographed, the file's name and the reply do not vary.
 
 ![Snapshots copy the past at an instant; the append-only file records the present as it happens.](images/rd-06-save-then-append.svg)
 
@@ -84,16 +84,16 @@ How It Stores Data 1 gave you snapshots, the AOF and eviction. How much can you 
 <!-- bite: b64ffd9e-fa22-4e1b-b034-b1b09f968550 -->
 
 1. **Assuming in-memory means durable.** With saving off and `appendonly no` — the scratch baseline — a restart is an empty database. Durability is the paper trail you configured, nothing else.
-2. **Copying `dump.rdb` from a running server under load.** A hot copy can catch the file mid-write. Use `BGSAVE` to completion (or copy between saves) and verify by loading, lesson 14.
+2. **Copying `dump.rdb` from a running server under load.** A hot copy can catch the file mid-write. Use `BGSAVE` to completion (or copy between saves) and verify by loading, [[databases/engines/redis/14-backups-and-recovery-1|lesson 14]].
 3. **Setting `maxmemory` smaller than the server's own overhead.** On scratch, a 1–2 MB test cap rejected writes with out-of-memory errors because baseline usage already exceeded it; eviction never got to choose. Size caps against `used_memory` readings, not wishes.
-4. **Reading `evicted_keys` as a rate.** It counts since process start. Divide by uptime before alarming, or read its delta between two polls (lesson 16).
+4. **Reading `evicted_keys` as a rate.** It counts since process start. Divide by uptime before alarming, or read its delta between two polls ([[databases/engines/redis/16-operating-it-1|lesson 16]]).
 5. **Chasing fragmentation ratio 1.0.** The ratio is load-shaped allocator weather. Compare at similar load; a sudden climb with flat dataset growth is the prompt, not the value.
 6. **Enabling the AOF and never rewriting it.** Without rewrites the day-book grows with traffic, not data. `auto-aof-rewrite` settings (reference: percentage 100, minimum 64mb in its example) keep the file proportional.
 
 ## Limits: where this storage bends
 <!-- bite: 07fa97d4-6fd2-401c-9555-2e35145a99f1 -->
 
-- **No point-in-time picker.** RDB gives whole photographs; AOF gives a tail. There is no "restore to 14:32" dial between them — recovery points are snapshots and flush boundaries, priced in lesson 14 against [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]]'s objectives.
+- **No point-in-time picker.** RDB gives whole photographs; AOF gives a tail. There is no "restore to 14:32" dial between them — recovery points are snapshots and flush boundaries, priced in [[databases/engines/redis/14-backups-and-recovery-1|lesson 14]] against [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]]'s objectives.
 - **Fork cost on big, churny datasets.** `BGSAVE` copy-on-write can spike memory while saving; the snapshot that protects you can also pressure the cap, and eviction policy decides the consequences.
 - **AOF replay time grows with history between rewrites.** Restart latency is the day-book's length until rewrites keep it short. Fast datasets with rare rewrites restart slowly.
 - **Eviction is silent data loss by design.** Under `allkeys-*`, the cap deletes without asking. Anything irreplaceable belongs under `noeviction` with an alarm, in PostgreSQL by preference.
@@ -117,7 +117,7 @@ Fresh numbers, same methods. The first two answers are asserted in the diagram s
 
    <details><summary>Answer</summary>
 
-   40. $10000 \div 250 = \mathbf{40}$ seconds before replay starts, lesson 14's floor arithmetic at this size.
+   40. $10000 \div 250 = \mathbf{40}$ seconds before replay starts, [[databases/engines/redis/14-backups-and-recovery-1|lesson 14]]'s floor arithmetic at this size.
    </details>
 
 3. <!-- q: open id="c83fe078" -->
@@ -172,4 +172,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: ee2eb43f-38fc-4287-84c0-5fae0fc200f4 -->
 
-**Level:** Intermediate. Lesson 11 of the Redis subject, part 2 of 2 on how it stores data. Covers RDB snapshots (`BGSAVE`, `LASTSAVE`, `save` rules), the AOF with its `appendfsync` ladder and version-7 `appendonlydir` shape, `maxmemory` and the eviction policy family (named, with cache theory linked rather than re-taught), and honest memory readings (`MEMORY USAGE`, `INFO memory`, `evicted_keys`). Folded from the former NoSQL reference section 4.1 (persistence pair, single-threaded execution, eviction mentioned), section 4.6 (persistence configuration and `save` lines) and section 4.8 (eviction policy list and cache advice), adapted to Mama Put and credited here rather than copied; the reference's single-file `appendonly.aof` naming is corrected to version 7's directory form, verified on scratch. Checked on scratch Redis 7.4.9 (`redis:7-alpine`): `BGSAVE` reply, advancing `LASTSAVE`, the 198-byte snapshot for five keys, both `CONFIG GET` answers, the 10 MB cap fill holding 960 keys with `evicted_keys` 1047 and `used_memory_human` 10.00M, and the 160-byte single-key cost were reproduced there and are labelled scratch; write rates in the loss arithmetic are stated models asserted in `scripts/diagrams/db_engines_redis.py`.
+**Level:** Intermediate. Part of the Redis subject, part 2 of 2 on how it stores data. Covers RDB snapshots (`BGSAVE`, `LASTSAVE`, `save` rules), the AOF with its `appendfsync` ladder and version-7 `appendonlydir` shape, `maxmemory` and the eviction policy family (named, with cache theory linked rather than re-taught), and honest memory readings (`MEMORY USAGE`, `INFO memory`, `evicted_keys`). Folded from the former NoSQL reference section 4.1 (persistence pair, single-threaded execution, eviction mentioned), section 4.6 (persistence configuration and `save` lines) and section 4.8 (eviction policy list and cache advice), adapted to Mama Put and credited here rather than copied; the reference's single-file `appendonly.aof` naming is corrected to version 7's directory form, verified on scratch. Checked on scratch Redis 7.4.9 (`redis:7-alpine`): `BGSAVE` reply, advancing `LASTSAVE`, the 198-byte snapshot for five keys, both `CONFIG GET` answers, the 10 MB cap fill holding 960 keys with `evicted_keys` 1047 and `used_memory_human` 10.00M, and the 160-byte single-key cost were reproduced there and are labelled scratch; write rates in the loss arithmetic are stated models asserted in `scripts/diagrams/db_engines_redis.py`.

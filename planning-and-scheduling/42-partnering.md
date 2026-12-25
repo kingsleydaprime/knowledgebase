@@ -25,7 +25,7 @@ The fence needs a timber supplier, an estate association's approval, and a gate 
 
 The contract still exists — roles, prices and dates are still written down — but the parties add a way of working together *before* trouble: shared objectives stated out loud, open communication as the default, early warning of problems, and an agreed ladder for disagreements that climbs from a phone call to principals, not from a premise to a lawyer.
 
-The alternative has a name in this subject already: external dependencies (lesson 11) managed at arm's length, where every surprise arrives late and is argued over at full price.
+The alternative has a name in this subject already: external dependencies ([[planning-and-scheduling/11-types-of-dependency|lesson 11]]) managed at arm's length, where every surprise arrives late and is argued over at full price.
 
 ## Seeing the partnering triangle
 <!-- bite: 71918dbe-1167-4bb5-b812-c5cb56e31cf2 -->
@@ -52,7 +52,7 @@ Think of two farmers sharing one irrigation canal in the dry season. As adversar
 ## Worked example 1: the timber supplier as a partner
 <!-- bite: bab7753e-d0fb-472e-9ac6-d1faa39deeca -->
 
-**The situation.** B (Buy wood) is critical: a day late pushes the whole fence a day (lessons 15 and 37). At arm's length, the yard promises optimistic dates, the leader discovers lateness on the day, and the argument costs the very day everyone is fighting over.
+**The situation.** B (Buy wood) is critical: a day late pushes the whole fence a day ([[planning-and-scheduling/15-critical-path-method-2|lesson 15]] and [[planning-and-scheduling/37-ms-project|lesson 37]]). At arm's length, the yard promises optimistic dates, the leader discovers lateness on the day, and the argument costs the very day everyone is fighting over.
 
 **Want:** the partnering arrangements for this dependency $=$ ?
 
@@ -63,12 +63,12 @@ Think of two farmers sharing one irrigation canal in the dry season. As adversar
 | Open communication | Weekly two-line update each way: leader shares the programme, yard shares stock and transport |
 | Escalation ladder | Site call → owner of yard + project manager same day → principals, before any claim is drafted |
 
-When the lorry does slip by half a day, the early warning lets the leader resequence C's buying trip into the gap (lesson 29's float) instead of discovering an empty yard gate on day $3$. The partnership bought the warning; the warning bought the day.
+When the lorry does slip by half a day, the early warning lets the leader resequence C's buying trip into the gap ([[planning-and-scheduling/29-smoothing-and-levelling|lesson 29]]'s float) instead of discovering an empty yard gate on day $3$. The partnership bought the warning; the warning bought the day.
 
 ## Worked example 2: the estate association, from rule-enforcer to partner
 <!-- bite: dd094e4b-74a7-4589-a39f-baf759fd6b91 -->
 
-**The situation.** The estate association caps fence height (lesson 40, worked example 3). Handled adversarially, approval arrives late, at maximum height argument, with the crew idle.
+**The situation.** The estate association caps fence height ([[planning-and-scheduling/40-leadership-and-project-management|lesson 40]], worked example 3). Handled adversarially, approval arrives late, at maximum height argument, with the crew idle.
 
 **Want:** the partnering move $=$ ?
 
@@ -194,6 +194,6 @@ You can tell partnering from arm's-length contracting, write its charter arrange
 
 **Level:** Intermediate. **Covers:** working with contractors and other organisations as partners — shared objectives, a charter, early warning and an escalation ladder — traced on the timber supplier, the estate association and a late paint delivery.
 
-**Where it sits:** lesson 42 of 41, in part 8 (other planning tools).
+**Where it sits:** in part 8 (other planning tools).
 
 **Source:** planned from the SSG 521 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide; the stub's brief was *working with contractors and other organisations as partners*. Written 2026-12-13 from that brief as traced scenarios, with the partnering-triangle picture drawn by `scripts/diagrams/planning_scheduling.py`.

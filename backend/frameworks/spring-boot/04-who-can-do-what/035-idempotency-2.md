@@ -597,4 +597,4 @@ We've built a lot of rules by now, and each time we checked them by hand, with `
 <!-- bite: 16a0c510-4e2b-474a-a710-5d0905e78b35 -->
 
 - **Run:** 2026-12-24, on Spring Boot 4.2.1, Java 21.0.13 and PostgreSQL 18.6. All the tests pass, and every line in the table under "Trying it" was sent to the running app. We broke it on purpose three times (the filter before the login, no look inside the transaction, no key saved with the order), and the tests noticed each one. The crash was imitated by changing the row, not by killing the app. Practice task 2 was not run.
-- **Level:** Advanced. Lesson 35, part 2 of 2 on idempotency, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers a filter that replays answers, which answers to keep, a key saved in the same transaction as the order, and what the client must do.
+- **Level:** Advanced. Part 2 of 2 on idempotency, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers a filter that replays answers, which answers to keep, a key saved in the same transaction as the order, and what the client must do.

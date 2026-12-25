@@ -181,6 +181,6 @@ You can work out the source rectangle for any animation and time, and say how a 
 ## About this lesson
 <!-- bite: 4275d9ec-109e-4278-9d21-3af60fa0a8d7 -->
 
-- **Level:** beginner. Core lesson 12 of [[game-development/index|Game Development]].
+- **Level:** beginner. A core lesson of [[game-development/index|Game Development]].
 - **Checked:** the source rectangles in the examples are asserted by `scripts/diagrams/gamedev.py`, which also draws the sprite sheet ([`game-development/data/ada-sheet.svg`](https://raw.githubusercontent.com/kingsleydaprime/knowledgebase/main/game-development/data/ada-sheet.svg)).
 - **Written:** 2026-12-09.

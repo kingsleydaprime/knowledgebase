@@ -46,7 +46,7 @@ Brooks' algorithm is that dispatcher for activities and resources: a clock that 
 ## Brooks' algorithm on one page
 <!-- bite: 6da474c0-d43e-4f23-b6ca-afdf5a5f1fe7 -->
 
-1. **Rank the activities** by priority (scaled CAF from lesson 31, or the rule the question gives).
+1. **Rank the activities** by priority (scaled CAF from [[planning-and-scheduling/31-priority-rules-2|lesson 31]], or the rule the question gives).
 2. **Start the clock**, TNOW $= 0$. List the activities whose predecessors are all finished, in priority order.
 3. **Go down that list.** Start an activity now if there is enough of **every** resource it needs; otherwise hold it and try the next one.
 4. **Record each start:** TSCHED $=$ TNOW, TFIN $=$ TSCHED $+$ duration, and take its resources off what is available.
@@ -115,7 +115,7 @@ Without the worker limit, A, B and C start together, D follows A, and the projec
 
 The worker limit stretched the project from 3 days to 5. B and C had to wait for A to release its 3 workers, and D waited for C. Look at D: its TEARL was 2 (A finished at 2), but its TSCHED was 4. Those 2 days are pure resource delay.
 
-The next lesson runs the same procedure on the eight-task, two-resource exam question from lesson 31.
+The next lesson runs the same procedure on the eight-task, two-resource exam question from [[planning-and-scheduling/31-priority-rules-2|lesson 31]].
 
 ## Worked example 2: two resources, and a skip at time zero
 <!-- bite: 71b55a54-0564-4f68-90ef-1b754c7ef13d -->
@@ -161,7 +161,7 @@ The project finishes on day $\mathbf{6}$, against an unconstrained CPM time of $
 | $0$ | A fits ($3$), start A. B held ($3$ needed, $2$ free) | $2$ |
 | $2.5$ (A finishes) | B fits, start B ($2.5$ to $4$) | $2$ |
 
-The project finishes at day $\mathbf{4}$, against an unconstrained $\max(2.5, 1.5) = 2.5$ days. The half-days are not decoration: rounding TNOW $2.5$ down to $2$ would start B with A still holding its workers, and rounding up to $3$ would invent half a day idle. Exam tables with PERT times (lesson 33) live on exactly these decimals.
+The project finishes at day $\mathbf{4}$, against an unconstrained $\max(2.5, 1.5) = 2.5$ days. The half-days are not decoration: rounding TNOW $2.5$ down to $2$ would start B with A still holding its workers, and rounding up to $3$ would invent half a day idle. Exam tables with PERT times ([[planning-and-scheduling/33-brooks-algorithm-2|lesson 33]]) live on exactly these decimals.
 
 ## Common pitfalls
 <!-- bite: 1ea856ae-d653-4aa4-9a71-77c5a64a9977 -->
@@ -176,9 +176,9 @@ The project finishes at day $\mathbf{4}$, against an unconstrained $\max(2.5, 1.
 ## Limits: a good greedy schedule is not a proven best one
 <!-- bite: 063cd4f7-a330-4488-baef-560a3fe30a7d -->
 
-- **Serial greedy can paint itself into a corner.** Starting whatever fits now can strand a later activity whose predecessors finish into a resource wall — lesson 33's task F is the extreme case. The priority rule is the defence, not a guarantee.
+- **Serial greedy can paint itself into a corner.** Starting whatever fits now can strand a later activity whose predecessors finish into a resource wall — [[planning-and-scheduling/33-brooks-algorithm-2|lesson 33]]'s task F is the extreme case. The priority rule is the defence, not a guarantee.
 - **The clock only stops at finishes.** Between finishes nothing changes, so no decision made mid-interval could improve the schedule; that is exactly Brooks' serial assumption.
-- **Scores are only as good as their rule.** Feed CAF priorities in (lesson 31) and Brooks inherits every choice made there, weights included.
+- **Scores are only as good as their rule.** Feed CAF priorities in ([[planning-and-scheduling/31-priority-rules-2|lesson 31]]) and Brooks inherits every choice made there, weights included.
 
 ## Check your understanding
 <!-- bite: adb1b318-2296-450a-aa5f-766e085b03ad -->
@@ -270,6 +270,6 @@ You can run Brooks' algorithm on a small project and read the table columns. **N
 
 **Level:** Intermediate. **Covers:** Brooks' algorithm on one page, the table columns, and a four-activity example worked step by step, plus a two-resource run with a skip at time zero.
 
-**Where it sits:** lesson 32 of 43, in part 7 (resources). Part 6 of 7 on resources; part 1 of 2 on Brooks' algorithm.
+**Where it sits:** in part 7 (resources). Part 6 of 7 on resources; part 1 of 2 on Brooks' algorithm.
 
 **Source:** the author's own SSG 513 study notes, section 7. The four-activity example is added for this lesson. The chart comes from `scripts/diagrams/planning_scheduling.py`, which runs the algorithm. Brought to standard on 2026-12-13: an everyday picture, a terms list, the small example labelled as worked example 1, a second asserted two-resource example with its bar chart, pitfalls extended from four to six, a limits section, and a worked-problems set including a sketch. Existing quiz ids are unchanged.

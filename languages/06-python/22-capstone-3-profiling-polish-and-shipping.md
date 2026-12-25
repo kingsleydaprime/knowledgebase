@@ -103,7 +103,7 @@ Here (Python 3.14.10): the stopwatch printed `valid=30000 unique=3000 elapsed=0.
     30000    0.042    0.042    0.042    0.042 <string>:2(__init__)
 ```
 
-One function owns essentially the whole profile, and inside it the only super-linear work is the list membership scan: each new IP is compared against every IP already seen, so the pass costs roughly the square of the unique count in comparisons. This is lesson 14's stage 1 in miniature — fix the algorithm (list → set) before reaching for anything cleverer, and note what the profile does *not* accuse: parsing is absent (entries are built directly), the counters are innocent.
+One function owns essentially the whole profile, and inside it the only super-linear work is the list membership scan: each new IP is compared against every IP already seen, so the pass costs roughly the square of the unique count in comparisons. This is [[languages/06-python/14-performance-and-the-runtime|lesson 14]]'s stage 1 in miniature — fix the algorithm (list → set) before reaching for anything cleverer, and note what the profile does *not* accuse: parsing is absent (entries are built directly), the counters are innocent.
 
 **Done when** your `cProfile` output names `summarise` first by `tottime` and you can say which single line inside it the set swap will replace.
 
@@ -179,7 +179,7 @@ python -m logwatch data/sample.log --out report.txt
 
 Here the profile script printed `valid=30000 unique=3000 elapsed=0.024s` — against the list scan's $0.435$s first run ($0.53$s–$0.56$s under load), a $18$–$23\times$ pair on this machine's runs. The answers did not move: $30{,}000$ valid, $3{,}000$ unique, sample totals unchanged ($7$ valid, $8063$ bytes), and the suite still reads `13 passed`. That triple — faster, same answers, suite green — is the whole optimisation claim, and each leg is one command you just ran.
 
-**Done when** your second run is at least an order of magnitude under your first, `pytest` reads $13$ passed, and the sample report's totals match lesson 20's exactly.
+**Done when** your second run is at least an order of magnitude under your first, `pytest` reads $13$ passed, and the sample report's totals match [[languages/06-python/20-capstone-1-the-spec-and-the-parser|lesson 20]]'s exactly.
 
 ## Seeing the pair drawn
 <!-- bite: 8f826494-8dad-42e8-a03f-962837c29a20 -->
@@ -188,7 +188,7 @@ The before/after pair as bars. The diagram script re-runs this lesson's workload
 
 ![Before and after bars for the aggregator fix: the list-scan version of summarise takes well over four tenths of a second over thirty thousand entries with three thousand unique IPs, while the set version takes a few hundredths of a second, with both totals and unique counts identical — seconds labelled from the run that drew the picture on this machine](images/py-capstone-profile.svg)
 
-Modelled versus measured, honestly: the bar *lengths* are each regeneration's measured seconds (they will differ from yours and from each run's neighbour); the *ordering* and the identical totals are the asserted claim. That is the same labelling lessons 12 and 14 use for their timing pictures.
+Modelled versus measured, honestly: the bar *lengths* are each regeneration's measured seconds (they will differ from yours and from each run's neighbour); the *ordering* and the identical totals are the asserted claim. That is the same labelling [[languages/06-python/12-concurrency-and-the-gil|lesson 12]] and [[languages/06-python/14-performance-and-the-runtime|lesson 14]] use for their timing pictures.
 
 ## Step 3: Polish — the README a stranger can follow
 <!-- bite: f9df7703-7bfc-41cb-b659-13f440a7f9bc -->
@@ -269,7 +269,7 @@ All three run on the standard library plus pytest alone — that is the shipped 
 
 1. **Profile to `tottime`**: `python -m cProfile -s tottime` ranked `summarise` first at $0.530$s of a $0.630$s profile — the function owning the time named itself, no guessing.
 2. **Algorithm before micro-optimisation**: list membership is $O(u)$ per check ($u$ uniques so far); the set makes it one hash probe. Measured pair on $30{,}000$ entries / $3{,}000$ uniques: about $0.44$s (first run; $0.53$s–$0.56$s loaded) against $0.024$s — $18$–$23\times$ on this machine.
-3. **Behaviour locked by tests**: the $13$-test suite written in lesson 21 passed unchanged against the swapped internals, and the sample totals are identical — the optimisation is proven to be *only* a speed change.
+3. **Behaviour locked by tests**: the $13$-test suite written in [[languages/06-python/21-capstone-2-concurrency-tests-and-atomic-reports|lesson 21]] passed unchanged against the swapped internals, and the sample totals are identical — the optimisation is proven to be *only* a speed change.
 4. **Clean-copy shipping**: standard library at runtime (`re`, `asyncio`, `urllib`, `tempfile`), pytest test-only; `python -m logwatch` and `--help` are the whole install story for a user.
 5. **Honest labels carried through**: timing pictures re-measure per regeneration and say so; the publisher half is named as a gap, not implied.
 
@@ -277,7 +277,7 @@ All three run on the standard library plus pytest alone — that is the shipped 
 <!-- bite: 837713cf-fec3-4b7a-ba0a-1b80d61aa6ec -->
 
 1. **Optimising before profiling.** The slow line was findable by reading, but the *order* (measure, fix, measure) is what makes the claim checkable — and what catches the cases reading gets wrong.
-2. **Changing behaviour with the fix.** Swapping the structure is safe only because the suite pins behaviour first. Without lesson 21's tests this step is a rewrite, not an optimisation.
+2. **Changing behaviour with the fix.** Swapping the structure is safe only because the suite pins behaviour first. Without [[languages/06-python/21-capstone-2-concurrency-tests-and-atomic-reports|lesson 21]]'s tests this step is a rewrite, not an optimisation.
 3. **Quoting one machine's decimals as constants.** $0.435$s is this machine, this run, this load. Quote the workload, the ratio shape and the ordering; re-measure on yours.
 4. **Stopping at the profile.** A profile without a second measurement is a hypothesis with formatting. The pair is the deliverable.
 5. **Claiming the publisher story.** `python -m logwatch` from a copied folder is user-shipping. Building and uploading a distribution is a different, named gap — say which one you did.
@@ -296,7 +296,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The second. `tottime` excludes callees, so `summarise`'s own lines (the membership scan) own the seconds; the module and `LogEntry.__init__` trail far behind. Stage 1 of lesson 14: fix the algorithm there before anything else.
+   The second. `tottime` excludes callees, so `summarise`'s own lines (the membership scan) own the seconds; the module and `LogEntry.__init__` trail far behind. Stage 1 of [[languages/06-python/14-performance-and-the-runtime|lesson 14]]: fix the algorithm there before anything else.
 
    </details>
 
@@ -389,7 +389,7 @@ Try each one before you open the answer.
    </details>
 
 3. <!-- q: exact id="e156c111" answer="13" -->
-   The suite held $13$ tests before the swap (lesson 21) and the swap changed only aggregator internals. How many tests does the post-swap run execute?
+   The suite held $13$ tests before the swap ([[languages/06-python/21-capstone-2-concurrency-tests-and-atomic-reports|lesson 21]]) and the swap changed only aggregator internals. How many tests does the post-swap run execute?
 
    <details><summary>Answer</summary>
 
@@ -524,7 +524,7 @@ The set swap trades the list's insertion-ordered `unique_ips_seen` for unordered
 ## Before moving on
 <!-- bite: e20b64e3-0d69-4fe8-b295-858f2fed2551 -->
 
-Logwatch is done: spec-first, parsed with whole-line patterns, aggregated in one streaming pass, fetched bounded and timed out, reported atomically, tested against a stub with $13$ behavioural tests, profiled and fixed where the profile pointed with the pair measured, and documented for a stranger. The `python-course/` thread that began with `hello.py` now ends with a shipped programme — mechanisms taught, traps reproduced in lessons 18–19, and the whole subject assembled by your own hands in lessons 20–22.
+Logwatch is done: spec-first, parsed with whole-line patterns, aggregated in one streaming pass, fetched bounded and timed out, reported atomically, tested against a stub with $13$ behavioural tests, profiled and fixed where the profile pointed with the pair measured, and documented for a stranger. The `python-course/` thread that began with `hello.py` now ends with a shipped programme — mechanisms taught, traps reproduced in lessons 18–19, and the whole subject assembled by your own hands in [[languages/06-python/20-capstone-1-the-spec-and-the-parser|lesson 20]]–[[languages/06-python/22-capstone-3-profiling-polish-and-shipping|lesson 22]].
 
 **Done when** a clean copy runs, tests green, profiles fast — and you can state the optimisation claim with its workload, its pair, and its unchanged answers without looking.
 
@@ -544,4 +544,4 @@ Logwatch is done: spec-first, parsed with whole-line patterns, aggregated in one
 - **Level:** Intermediate → Advanced. **Covers:** Capstone part 3 of 3 — profiling method applied, algorithm-stage fix measured, README/`--help` polish, clean-copy shipping as a user (publisher packaging named as the gap).
 - **Reported, not run:** publisher packaging (building/uploading a distribution), live-network behaviour, and timings on any machine but the authoring one — shapes and orderings are the claim, digits are labelled per run.
 
-*Source: [reference] — built for this course Dec 2026; closes the `python-course/` cumulative thread from lesson 01.*
+*Source: [reference] — built for this course Dec 2026; closes the `python-course/` cumulative thread from [[languages/06-python/01-installing-and-setting-up-python|lesson 01]].*

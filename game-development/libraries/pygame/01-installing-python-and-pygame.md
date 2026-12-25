@@ -183,5 +183,5 @@ You're done when Pygame's aliens example runs from your project's environment an
 <!-- bite: d21a1799-924e-45d3-b9ff-6496bc7641b8 -->
 
 - **Not run yet:** written from memory and not run on each system, so installer screens and version numbers may differ a little.
-- **Level:** beginner. Lesson 01 of [[game-development/libraries/pygame/index|Pygame]].
+- **Level:** beginner. Part of [[game-development/libraries/pygame/index|Pygame]].
 - **Written:** 2026-12-09.

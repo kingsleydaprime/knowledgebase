@@ -64,7 +64,7 @@ Here's how each method would feed the backpack problem:
 - **User research:** you watch students at the school gate and see them carrying bags on one shoulder. You ask why, and they say the straps dig in. That's a pain point.
 - **Benchmarking:** you study hiking backpacks, which carry heavy loads comfortably, and cheap school bags, which are light but tear. Each has strengths and weaknesses to learn from.
 - **Mind mapping:** you write "backpack" in the middle of a page and branch out: comfort, storage, price, weather, safety. Each branch shows a key aspect of the problem.
-- **SCAMPER:** you ask questions about the existing bag. What can be eliminated? What can be combined? (Lesson 09 covers it fully.)
+- **SCAMPER:** you ask questions about the existing bag. What can be eliminated? What can be combined? ([[engineering-design-and-prototyping/09-concept-generation-2|Lesson 09]] covers it fully.)
 
 Once the problem is clear, you can start producing answers. But first, two things deserve a closer look, because they decide whether the rest of the design goes well: who the design is really for, which is the next lesson, and how to write its requirements, which follows.
 
@@ -153,6 +153,6 @@ You can name the four parts of a problem definition, tell them apart, and explai
 
 **Level:** Beginner. **Covers:** objectives, requirements, constraints and criteria for success, and the four methods for problem definition (user research, benchmarking, mind mapping, SCAMPER).
 
-**Where it sits:** lesson 04 of 42, in part 2 (defining the problem).
+**Where it sits:** in part 2 (defining the problem).
 
 **Source:** the author's own SSG 532 notes (lecture 2). The backpack problem definition was added as a running example.

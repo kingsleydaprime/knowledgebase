@@ -50,7 +50,7 @@ Think of two ways to hand over a recipe card. For a small card you photocopy it:
 5. **Null-forgiving operator `!`**: `name!.Length` tells the compiler "trust me, not null". Every use is a claim the programmer is making.
 6. **`var`**: Type inference at compile time. The compiler works the type out and fixes it; `var` is not dynamic typing.
 7. **`dynamic`**: The actually-dynamic escape hatch — binding deferred to runtime. Rare, and usually a smell.
-8. **Reified generic**: A generic whose type argument survives to runtime, so `typeof(List<int>)` differs from `typeof(List<string>)`. The full treatment is lesson 05's; here it is named because it explains unboxed storage.
+8. **Reified generic**: A generic whose type argument survives to runtime, so `typeof(List<int>)` differs from `typeof(List<string>)`. The full treatment is [[languages/07-csharp/05-generics-and-constraints|lesson 05]]'s; here it is named because it explains unboxed storage.
 
 ## Value types and reference types
 <!-- bite: 77701b1f-f74f-4d3a-b468-31566e740c27 -->
@@ -125,7 +125,7 @@ Console.WriteLine($"Total: {total - voucher}");
 ## Nullable reference types
 <!-- bite: 782dde86-6c5c-426e-b52b-369e5460b748 -->
 
-**C#'s best recent feature, and it's opt-in.** With `<Nullable>enable</Nullable>` (switched on in lesson 01):
+**C#'s best recent feature, and it's opt-in.** With `<Nullable>enable</Nullable>` (switched on in [[languages/07-csharp/01-installing-and-setting-up-csharp|lesson 01]]):
 
 ```csharp
 string  name;    // NOT nullable — the compiler warns if it could be null
@@ -242,7 +242,7 @@ And the lesson-01-to-02 programme's other arm, the same shape with a promo prese
 ## The C# in this lesson
 <!-- bite: 95087025-6d40-46bb-b6fd-68837c2e1aaf -->
 
-1. **Struct copy on assignment**: `p2 = p1` copies every field. There is no aliasing to reason about — which is why mutable structs are a footgun (copies diverge), taught with structs in lesson 03.
+1. **Struct copy on assignment**: `p2 = p1` copies every field. There is no aliasing to reason about — which is why mutable structs are a footgun (copies diverge), taught with structs in [[languages/07-csharp/03-classes-records-and-structs|lesson 03]].
 2. **Heap reference on assignment**: `b2 = b1` copies the reference. Two names, one object, one garbage-collector lifetime.
 3. **`decimal` for money**: Exact decimal arithmetic for the bill; `2500m` is a decimal literal, the `m` suffix marking the type because a bare `2500` would be an `int`.
 4. **Flow narrowing on `is null`**: After the guard returns, the compiler knows the variable is not null on the remaining path. The knowledge is compile-time only — the `?` annotation is erased at runtime.
@@ -253,7 +253,7 @@ And the lesson-01-to-02 programme's other arm, the same shape with a promo prese
 <!-- bite: 33ef4011-a030-443a-a9b7-7890441215cf -->
 
 1. **Expecting a struct assignment to alias.** `p2.X = 99` never touches `p1`. Code written as if structs were classes silently works on copies that are then thrown away.
-2. **Boxing in a hot loop.** Handing a value type to `object` or a non-generic interface news a heap box per call. In a game loop that invisible allocation is a real GC-spike cause; the generic collections in lesson 04 exist partly to avoid it.
+2. **Boxing in a hot loop.** Handing a value type to `object` or a non-generic interface news a heap box per call. In a game loop that invisible allocation is a real GC-spike cause; the generic collections in [[languages/07-csharp/04-collections-and-linq|lesson 04]] exist partly to avoid it.
 3. **Trusting nullable annotations at runtime.** Warnings, not errors, and erased: null can still arrive from an un-annotated library, reflection or deserialisation. `<WarningsAsErrors>Nullable</WarningsAsErrors>` makes the compiler bite, but no annotation makes null impossible.
 4. **Sprinkling `!` to silence warnings.** `name!.Length` is a claim, not a fix. If the claim is wrong the programme throws where the warning would have spoken.
 5. **Turning nullable on everywhere at once in legacy code.** Thousands of untriaged warnings get switched off again. Adopt per file (`#nullable enable`) or per project as you touch it.
@@ -386,7 +386,7 @@ Still $2$ files — the lesson changed types, not structure. Dishes are still ba
 ## Tradeoffs, limits and extensions
 <!-- bite: 16a06a39-8936-4b0a-ab51-0685964a3bb1 -->
 
-Structs buy contiguous storage and copy semantics at the price of copying: small, immutable, short-lived values win, large or identity-bearing ones lose — the full decision, with the mutable-struct footgun, is lesson 03's. Nullable annotations buy compile-time warnings at the price of runtime erasure: they catch the dereferences you wrote, none of the nulls other code delivers. The runtime facts behind both (stack versus heap, when the collector runs) come from the .NET documentation; a real memory measurement waits for the live run named in "About this lesson".
+Structs buy contiguous storage and copy semantics at the price of copying: small, immutable, short-lived values win, large or identity-bearing ones lose — the full decision, with the mutable-struct footgun, is [[languages/07-csharp/03-classes-records-and-structs|lesson 03]]'s. Nullable annotations buy compile-time warnings at the price of runtime erasure: they catch the dereferences you wrote, none of the nulls other code delivers. The runtime facts behind both (stack versus heap, when the collector runs) come from the .NET documentation; a real memory measurement waits for the live run named in "About this lesson".
 
 ## Before moving on
 <!-- bite: 82d1d013-46dd-4b2a-a15c-fb8edf814b63 -->
@@ -406,5 +406,5 @@ Structs buy contiguous storage and copy semantics at the price of copying: small
 <!-- bite: be8010c4-7b97-497d-8ebe-54b160756b59 -->
 
 - **Not run yet:** no .NET SDK exists on the authoring machine (`which dotnet` found nothing; `dotnet --version` answered "command not found"; `~/.dotnet/sdk/*/dotnet`, `/usr/share/dotnet/dotnet` and `/opt/dotnet/dotnet` do not exist; nothing was installed), so the Point/Box trace, the bill total and the nullable narrowing above are what those programmes should print, modelled in `scripts/diagrams/csharp_course.py` (struct copy leaves $p1.X = 1$; shared class reads $b1.X = 99$; $2500 + 1400 = 3900$, less the $400$ voucher $= 3500$; $1000$ structs of $8$ bytes $= 8000$ bytes inline) — asserted there before drawing, not observed .NET behaviour. A LIVE-style queue entry for this subject puts the first real run of these traces first among this lesson's risks, ahead of any stack/heap measurement.
-- **Level:** Beginner → Intermediate. Lesson 02 of [[languages/07-csharp/index|C#]]: value types vs reference types and nullable reference types — the two things that cause most C# surprises.
+- **Level:** Beginner → Intermediate. Part of [[languages/07-csharp/index|C#]]: value types vs reference types and nullable reference types — the two things that cause most C# surprises.
 - **Sources:** the C# language reference (reference, Aug 2026).

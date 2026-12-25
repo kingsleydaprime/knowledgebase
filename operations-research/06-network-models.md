@@ -6,7 +6,7 @@ id: 7b262398-8c35-4299-9247-597041a78cc7
 
 **A network model is an optimisation problem drawn as nodes joined by arcs, with something flowing along the arcs.**
 
-The numbers in the worked example were checked by hand; the SciPy script has not been run yet.
+The numbers in the worked example were checked by hand, and the SciPy script was run on 25 December 2026 (SciPy 1.18.1).
 
 ## Before you start
 <!-- bite: 7031eaea-c366-453f-a2a7-76cab3065449 -->
@@ -229,6 +229,10 @@ worker B -> job J1 (cost 6)
 worker C -> job J3 (cost 1)
 total cost: 9
 max flow: 14
+[[  0   9   5   0]
+ [ -9   0   5   4]
+ [ -5  -5   0  10]
+ [  0  -4 -10   0]]
 ```
 
 followed by a $4 \times 4$ flow matrix. Its row for $s$ should sum to 14. The split between $s \to a$ and $s \to b$ may differ from the hand trace — max flows are often not unique — but $a \to t = 4$ and $b \to t = 10$ in every maximum flow, because those arcs form the minimum cut.

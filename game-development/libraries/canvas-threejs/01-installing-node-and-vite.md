@@ -114,7 +114,7 @@ Run it from the project folder:
 node --test
 ```
 
-**Done when** it prints one passing test. Delete `src/setup.test.ts` afterwards; lesson 02 starts from a clean `src` folder.
+**Done when** it prints one passing test. Delete `src/setup.test.ts` afterwards; [[game-development/libraries/canvas-threejs/02-your-first-frame|lesson 02]] starts from a clean `src` folder.
 
 ## Step 4: the editor
 <!-- bite: df3fa448-91bb-4033-9274-ea180320d8c1 -->
@@ -197,5 +197,5 @@ You're done when the Vite page opens from `npm run dev`, `node --test` passed th
 <!-- bite: 4fe26dd2-5750-420d-9bbc-0432fb107417 -->
 
 - **Not run yet:** written from memory and not run on each system, so installer screens and version numbers may differ a little. Listed in labs/README.md, "Labs not run yet".
-- **Level:** beginner. Lesson 01 of 31, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
+- **Level:** beginner. In [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Written:** 2026-12-19. Step 2 moved here from Your First Frame. The set-up picture comes from `scripts/diagrams/gamedev_setup.py`.

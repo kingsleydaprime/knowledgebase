@@ -96,7 +96,7 @@ The slip case runs the same formula *downhill*: a $300$ MW plant costing ₦450B
 
 Look at that answer again. Doubling the size does not double the cost: twice the power for about 1.5 times the money. That is the idea of **economies of scale**.
 
-Why? A plant twice as big doesn't need twice the control room, twice the engineers or twice the access road. Many costs grow more slowly than capacity. Because n is less than 1, the formula builds that in. (Analogy estimation in lesson 19 assumes n = 1, which is why it overestimates big projects.)
+Why? A plant twice as big doesn't need twice the control room, twice the engineers or twice the access road. Many costs grow more slowly than capacity. Because n is less than 1, the formula builds that in. (Analogy estimation in [[engineering-economics/19-cost-estimation-1|lesson 19]] assumes n = 1, which is why it overestimates big projects.)
 
 ## Internal and external economies of scale
 <!-- bite: a838d2e6-8bfa-48d6-b8ed-34e8bfe0d333 -->
@@ -177,7 +177,7 @@ $$C_{new} = C_{old} \times \frac{I_{new}}{I_{old}}$$
 
 Fresh figures, identical step: ₦240M at index $175$, index now $315$: $240 \times \frac{315}{175} = 240 \times 1.8 = \mathbf{₦432M}$ — the picture's pair. Always divide new by old in that order; reversing the ratio deflates a cost that inflation has raised.
 
-Common indexes: consumer price index (CPI), construction cost index (CCI) and producer price index (PPI). This connects to inflation in lesson 09.
+Common indexes: consumer price index (CPI), construction cost index (CCI) and producer price index (PPI). This connects to inflation in [[engineering-economics/09-inflation-1|lesson 09]].
 
 Every technique so far assumes the cost per unit is fixed. But a factory gets faster at a job the more times it does it, so the 100th unit costs less than the 1st. That's the learning curve, in the next lesson.
 
@@ -185,7 +185,7 @@ Every technique so far assumes the cost per unit is fixed. But a factory gets fa
 <!-- bite: 59081f13-77e0-4efa-a794-8c4a572e0a52 -->
 
 1. **Confusing the exponent with the multiplier.** In $C = aX^{b}$ the fitted $b$ (often $0.5$–$0.8$) is not a percentage markup; $16^{0.6} \approx 5.28$, not $16 \times 0.6$.
-2. **Scaling by capacity ratio alone (analogy, $n=1$) when the data says otherwise.** Doubling capacity at $n=0.6$ costs $\times1.52$, not $\times2$ — worked example 2. Lesson 19's straight proportion is the $n=1$ special case.
+2. **Scaling by capacity ratio alone (analogy, $n=1$) when the data says otherwise.** Doubling capacity at $n=0.6$ costs $\times1.52$, not $\times2$ — worked example 2. [[engineering-economics/19-cost-estimation-1|Lesson 19]]'s straight proportion is the $n=1$ special case.
 3. **Rounding the ratio or the power early.** $(200/100)^{0.6}$ rounded to $1.5$ before multiplying moves the answer by percent-level amounts on billion-naira plants. Full precision until the final figure.
 4. **Indexing in the wrong direction.** $C_{\text{new}} = C_{\text{old}} \times I_{\text{new}}/I_{\text{old}}$ — new over old. Reversed, an inflation-raised cost gets deflated.
 5. **Mixing indices.** CPI, CCI and PPI measure different baskets. A construction estimate adjusted by CPI inherits consumer-goods inflation, not building-cost inflation.
@@ -344,6 +344,6 @@ You can use a parametric equation, scale a plant's cost by capacity, tell intern
 
 **Level:** Beginner. **Covers:** parametric estimation, capacity factoring, economies of scale (internal and external), detailed (bottom-up) estimation, and the cost index method, in four formula-first worked examples (the fitted parametric curve, capacity scaling up and down, a fresh bottom-up build-up, and index adjustment), each pictured, with pitfalls and limits bites and a worked-problems quiz.
 
-**Where it sits:** lesson 20 of 38, part 2 of 3 on cost estimation.
+**Where it sits:** part 2 of 3 on cost estimation.
 
 **Source:** the author's own GEG 501 note, section 8.

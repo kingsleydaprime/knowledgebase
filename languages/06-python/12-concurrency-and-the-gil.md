@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What concurrency and the GIL are
 <!-- bite: aaaca41b-6e63-4c5f-ac72-090b50432e5f -->
 
-Lesson 11 ended its tour with a row pointing here: `threading`, `asyncio`, `multiprocessing`, `concurrent.futures`. What is that row really promising? A program that downloads many pages, or crunches a big dataset, spends its life in two different ways — some of it computing, some of it waiting for disks and networks. Concurrency is doing several pieces of that work at once. The GIL is the reason the obvious move — "just add threads" — speeds up only one of those two kinds of work, and the reason the other two models exist at all.
+[[languages/06-python/11-the-standard-library|Lesson 11]] ended its tour with a row pointing here: `threading`, `asyncio`, `multiprocessing`, `concurrent.futures`. What is that row really promising? A program that downloads many pages, or crunches a big dataset, spends its life in two different ways — some of it computing, some of it waiting for disks and networks. Concurrency is doing several pieces of that work at once. The GIL is the reason the obvious move — "just add threads" — speeds up only one of those two kinds of work, and the reason the other two models exist at all.
 
 ## Think of it like this
 <!-- bite: 6751e098-06cb-4c76-aa29-e05334527f8c -->
@@ -33,7 +33,7 @@ Think of one coffee machine with several baristas. Only one person can pull a sh
 ## Where we stopped
 <!-- bite: 66aed5df-0297-4b11-ae06-b4cdb3cb9c70 -->
 
-`python-course/` holds lessons 01–11, ending with `pathlib_check.py`, `datetime_utc.py`, `json_roundtrip.py` and `secrets_vs_random.py`. Everything in the folder so far has run one thing at a time, in one interpreter. This lesson adds three scripts that time the three models against each other: arithmetic chunks, waiting tasks, and one event loop with a blocking call in it.
+`python-course/` holds [[languages/06-python/01-installing-and-setting-up-python|lesson 01]]–[[languages/06-python/11-the-standard-library|lesson 11]], ending with `pathlib_check.py`, `datetime_utc.py`, `json_roundtrip.py` and `secrets_vs_random.py`. Everything in the folder so far has run one thing at a time, in one interpreter. This lesson adds three scripts that time the three models against each other: arithmetic chunks, waiting tasks, and one event loop with a blocking call in it.
 
 ## Terms used in this lesson
 <!-- bite: ca75b059-709a-4b62-b85a-252431c44316 -->
@@ -81,7 +81,7 @@ The distinction to carry is this one:
 
 So the shape is: threads are useless for computation and excellent for waiting.
 
-**It is also released by well-behaved C extensions.** NumPy releases the GIL around its heavy array operations, which is why NumPy-based code *does* scale across threads. "Python can't do parallel computation" is false; "*pure* Python can't" is true. That release is reported behaviour of those libraries, not something measured in this lesson — lesson 14 measures the NumPy side of it single-threaded.
+**It is also released by well-behaved C extensions.** NumPy releases the GIL around its heavy array operations, which is why NumPy-based code *does* scale across threads. "Python can't do parallel computation" is false; "*pure* Python can't" is true. That release is reported behaviour of those libraries, not something measured in this lesson — [[languages/06-python/14-performance-and-the-runtime|lesson 14]] measures the NumPy side of it single-threaded.
 
 **Done when** you can classify a loop of arithmetic and a `time.sleep` call into the two kinds above, and say which one threads help.
 
@@ -570,7 +570,7 @@ python-course/
 ## Tradeoffs, limits and extensions
 <!-- bite: a6e608f7-4ff0-4fd3-91d5-bb0fff4c70fb -->
 
-Each model trades a different currency. Threads cost you reasoning — shared memory, races, the GIL's ceiling on arithmetic — and buy you the simplest possible waiting overlap with the libraries you already have. `asyncio` costs you the function-colour problem everywhere on the call path and buys you thousands of concurrent waits cheaply, with atomicity between `await`s as a consolation. Processes cost you startup, pickling and per-chunk overhead and buy you the only true parallelism pure Python has today. The honest limits of the measurements here are just as load-bearing: one machine, eight cores, synthetic waits instead of sockets, and no free-threaded build run at all — the tables are shapes to re-measure on your workload, not constants to quote. Lesson 14 picks up the other half of the speed question: what to do when the answer is neither a pool nor a process, but the code itself.
+Each model trades a different currency. Threads cost you reasoning — shared memory, races, the GIL's ceiling on arithmetic — and buy you the simplest possible waiting overlap with the libraries you already have. `asyncio` costs you the function-colour problem everywhere on the call path and buys you thousands of concurrent waits cheaply, with atomicity between `await`s as a consolation. Processes cost you startup, pickling and per-chunk overhead and buy you the only true parallelism pure Python has today. The honest limits of the measurements here are just as load-bearing: one machine, eight cores, synthetic waits instead of sockets, and no free-threaded build run at all — the tables are shapes to re-measure on your workload, not constants to quote. [[languages/06-python/14-performance-and-the-runtime|Lesson 14]] picks up the other half of the speed question: what to do when the answer is neither a pool nor a process, but the code itself.
 
 ## Before moving on
 <!-- bite: b9ab9367-1ce8-4ab3-a2ff-abc94bec369f -->

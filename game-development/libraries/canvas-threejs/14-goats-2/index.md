@@ -221,5 +221,5 @@ You're done when goats chase, stomps and hurts work, and the tests pass.
 ## About this lesson
 <!-- bite: 5a40a822-5eac-472d-83ae-82c098eb85be -->
 
-- **Level:** intermediate. Lesson 14 of 31, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
+- **Level:** intermediate. In [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Written:** 2026-12-09.

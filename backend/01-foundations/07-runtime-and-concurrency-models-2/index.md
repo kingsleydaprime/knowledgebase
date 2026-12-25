@@ -28,7 +28,7 @@ After this lesson you will be able to:
 ## Think of it like this
 <!-- bite: 641d2838-78fa-477f-9ebb-de674256df74 -->
 
-Back to the one waiter from lesson 1. He's brilliant: he takes an order, hands it to the kitchen, and is off to the next table before the cook has picked up a pan. Twenty tables, no problem.
+Back to the one waiter from [[backend/01-foundations/06-runtime-and-concurrency-models-1/index|part 1]]. He's brilliant: he takes an order, hands it to the kitchen, and is off to the next table before the cook has picked up a pan. Twenty tables, no problem.
 
 Then table 7 asks him to add up their bill for the whole month, by hand. While he sits there with a pen, nobody gets served. Table 3's food goes cold at the hatch. New customers stand at the door. And from outside, if you only looked at the *average* time per table over the evening, you'd barely notice: most tables were fine.
 
@@ -292,7 +292,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   A worker thread; `setImmediate` (lesson 3 shows why `await` alone isn't enough).
+   A worker thread; `setImmediate` ([[backend/01-foundations/08-runtime-and-concurrency-models-3/index|part 3]] shows why `await` alone isn't enough).
 
    </details>
 

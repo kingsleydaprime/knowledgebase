@@ -44,7 +44,7 @@ A full stop goes at the end of every complete sentence (a statement or command; 
 
 ![A comma splice: The tap is broken, we carry buckets, two full sentences joined by only a comma. Three fixes: a full stop, The tap is broken. We carry buckets; a comma with a joining word, The tap is broken, so we carry buckets; or making one part depend on the other, Because the tap is broken, we carry buckets](images/en-comma-splice.svg)
 
-There are three fixes, and one more in lesson 09 (the semicolon). Choose by meaning: a full stop if the ideas are separate, a joining word if one leads to the other, or *because/when/although* if one depends on the other.
+There are three fixes, and one more in [[english-writing/09-semicolons-colons-and-dashes|lesson 09]] (the semicolon). Choose by meaning: a full stop if the ideas are separate, a joining word if one leads to the other, or *because/when/although* if one depends on the other.
 
 A comma splice is also common before *however*: "The warden promised, however nothing happened" → "The warden promised. However, nothing happened."
 
@@ -72,7 +72,7 @@ For a very short introduction ("In 2025 we…"), the comma is optional. For an *
 ## Job 3: around extra information
 <!-- bite: 427e8a59-822a-47c7-8a72-3a680ebc8840 -->
 
-Information that could be lifted out without changing the main meaning goes between commas (or a pair of dashes, lesson 09):
+Information that could be lifted out without changing the main meaning goes between commas (or a pair of dashes, [[english-writing/09-semicolons-colons-and-dashes|lesson 09]]):
 
 1. "Ada, **the Block C representative,** wrote the article."
 2. "The borehole, **which was dug in 2019,** is behind the faculty."
@@ -104,7 +104,7 @@ If what follows the joining word isn't a complete sentence (no subject of its ow
 ## Ada's draft: three comma fixes
 <!-- bite: 10d32706-e6e2-4ec4-85cf-909358645803 -->
 
-1. **Comma splice:** "We carry buckets from the borehole which is behind the faculty, it's a fifteen-minute walk." Two sentences, comma only. Ada's fix (her final version) is a colon, from lesson 09; for now, mark it and see which fix you prefer.
+1. **Comma splice:** "We carry buckets from the borehole which is behind the faculty, it's a fifteen-minute walk." Two sentences, comma only. Ada's fix (her final version) is a colon, from [[english-writing/09-semicolons-colons-and-dashes|lesson 09]]; for now, mark it and see which fix you prefer.
 2. **Before *but*:** "the hall warden promised to buy a tank but nothing has happened" → two complete sentences joined by *but*: **"…to buy a tank, but nothing has happened."**
 3. **After the *if* part:** "If each of the 200 students in the block contributes ₦2,250 we can buy it ourselves" → **"…contributes ₦2,250, we can buy it ourselves."**
 
@@ -138,7 +138,7 @@ In `practice.md`, add, remove or change commas and full stops:
 ## Step 2: fix your run-ons and commas
 <!-- bite: 7744ad13-f15a-4026-9531-1025ed9e4fc2 -->
 
-1. Fix every run-on you marked in lesson 03, choosing the fix by meaning.
+1. Fix every run-on you marked in [[english-writing/03-the-sentence|lesson 03]], choosing the fix by meaning.
 2. Check every comma in `piece.md` against the four jobs. If a comma does none of them, remove it.
 3. Check every *and, but, so* that joins two complete sentences has a comma before it.
 4. Check every introduction and *if/when/because* opening has a comma after it.
@@ -267,4 +267,4 @@ Recap: a full stop ends a complete sentence; a comma can't join two. Commas do f
 ## About this lesson
 <!-- bite: 694227d4-0752-4b6f-ae0c-0fb6381bdc1a -->
 
-**Level:** beginner to intermediate. Lesson 08 of English writing, part B (punctuation). It covers full stops, the comma splice and its fixes, the comma's four jobs, essential and non-essential information, and where commas don't go. It moves the project forward: two of Ada's comma mistakes fixed and her splice marked, and every comma in your piece checked. Written on 2026-12-08; the picture comes from `scripts/diagrams/english.py`.
+**Level:** beginner to intermediate. Part of English writing, part B (punctuation). It covers full stops, the comma splice and its fixes, the comma's four jobs, essential and non-essential information, and where commas don't go. It moves the project forward: two of Ada's comma mistakes fixed and her splice marked, and every comma in your piece checked. Written on 2026-12-08; the picture comes from `scripts/diagrams/english.py`.

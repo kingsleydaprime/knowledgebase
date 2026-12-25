@@ -22,7 +22,7 @@ After this lesson you will be able to:
 
 You need the fence two days sooner. Which activity do you pay to speed up first — and when do you stop paying?
 
-Lesson 24 gave two rules: crash only critical activities, and only while the slope is below the daily overhead. The algorithm is those rules in order, applied one day at a time, because each day you cut can change which path is critical.
+[[planning-and-scheduling/24-crashing-1|Lesson 24]] gave two rules: crash only critical activities, and only while the slope is below the daily overhead. The algorithm is those rules in order, applied one day at a time, because each day you cut can change which path is critical.
 
 ## Think of it like this
 <!-- bite: b547c5aa-9901-4841-99ae-b3fdda07a8b8 -->
@@ -152,7 +152,7 @@ Both paths start tied at $9$ days (A-B-D and A-C-D), so day 1 goes to D — on b
 <!-- bite: fba12291-003d-4304-baed-b2e8e7e4cb67 -->
 
 4. **Crashing one tied path only.** After a tie, shortening a single path leaves the other setting the finish; the money buys no day. Compare one shared activity against one activity on each path (worked example 3).
-5. **Buying days past a crash limit because the slope is cheap.** $T_c$ caps every activity, critical or not; check it before each purchase, as with B and D in lesson 26.
+5. **Buying days past a crash limit because the slope is cheap.** $T_c$ caps every activity, critical or not; check it before each purchase, as with B and D in [[planning-and-scheduling/26-crashing-3|lesson 26]].
 6. **Stopping at the first expensive day without showing the table.** The optimum is read off the totals at every duration — including the day that turns upward, which proves where the bottom was.
 
 The next lesson runs the algorithm on a bigger network, where three paths end up tied, and builds the full cost table.
@@ -162,7 +162,7 @@ The next lesson runs the algorithm on a bigger network, where three paths end up
 
 - **Cheapest-first is greedy.** Buying the cheapest day each time is the exam's method and usually lands on the optimum for hand-sized networks, but the algorithm's guarantee comes from the full table of totals, not from greed alone.
 - **Slopes are assumed constant.** Each activity's per-day price is one straight line from normal to crash; real crashing often dearens day by day, which would bend the totals upward sooner.
-- **Indirect cost must be per day.** If the fixed cost were a lump sum, no day bought would save overhead and crashing would never pay — state the per-day reading, as lesson 26 does.
+- **Indirect cost must be per day.** If the fixed cost were a lump sum, no day bought would save overhead and crashing would never pay — state the per-day reading, as [[planning-and-scheduling/26-crashing-3|lesson 26]] does.
 
 ## Check your understanding
 <!-- bite: 78c2197f-1b9b-48f0-a6d0-1edc138c39e1 -->
@@ -258,6 +258,6 @@ You can run the algorithm, handle ties and find the cheapest duration. **Next:**
 
 **Level:** Intermediate. **Covers:** the six-step algorithm, ties between paths, and the A to D crash table in both versions, plus a fresh tied-from-the-start network crashed to its limit.
 
-**Where it sits:** lesson 25 of 43, in part 6 (crashing). Part 2 of 3 on crashing.
+**Where it sits:** in part 6 (crashing). Part 2 of 3 on crashing.
 
 **Source:** the author's own SSG 513 study notes, section 6. The full crashing run on the 2019/20 numbers (10 days, N63,333) is added for this lesson; the notes stop at the normal cost. Every figure is checked in `scripts/diagrams/planning_scheduling.py`. Brought to standard on 2026-12-13: an everyday picture, a terms list, both paper tables labelled as worked examples 1 and 2, a third asserted example (tied paths crashed on the shared activity, with its cost curve), pitfalls extended from three to six, a limits section, and a worked-problems set. Existing quiz ids are unchanged.

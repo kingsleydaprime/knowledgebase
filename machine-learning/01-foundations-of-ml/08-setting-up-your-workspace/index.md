@@ -192,7 +192,7 @@ pip install -r requirements.txt
 ## What you just installed
 <!-- bite: 9613a7f0-3554-4dd2-a894-41dab526d0a1 -->
 
-Each of the six packages has one job. Lesson 09 shows each one working, so this is just so the names mean something:
+Each of the six packages has one job. [[machine-learning/01-foundations-of-ml/09-the-ml-toolkit/index|Lesson 09]] shows each one working, so this is just so the names mean something:
 
 1. **numpy**: fast arrays of numbers; everything else is built on it.
 2. **pandas**: tables of data, like a spreadsheet you control with code.
@@ -276,7 +276,7 @@ In the notebook menu, **Restart Kernel and Run All** runs every cell fresh from 
 ## Step 10: keep the folder tidy
 <!-- bite: 1d82bdb8-e7bf-4578-8a8f-a6a16b0257d2 -->
 
-Some things shouldn't be shared or saved in version control (lesson 09 makes data you can regenerate any time, and `.venv` is big and different on every computer). Make a file called `.gitignore` in `mama-put-ml` with these lines:
+Some things shouldn't be shared or saved in version control ([[machine-learning/01-foundations-of-ml/09-the-ml-toolkit/index|lesson 09]] makes data you can regenerate any time, and `.venv` is big and different on every computer). Make a file called `.gitignore` in `mama-put-ml` with these lines:
 
 ```text
 .venv/

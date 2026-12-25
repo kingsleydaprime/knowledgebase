@@ -91,7 +91,7 @@ true
 9007199254740992
 ```
 
-Adding $1$ to $2^{53}$ asks for the odd integer between two representable evens, and the result rounds back to $2^{53}$, twice. The two sums are the same stored value, so they compare equal. Money in kobo or cents belongs far below this ceiling in Number integers, or in BigInt when amounts can grow; identifiers, timestamps in nanoseconds and cryptographic values do not belong in Number at all — keep them as strings (lesson 19 measures the JSON version of this loss).
+Adding $1$ to $2^{53}$ asks for the odd integer between two representable evens, and the result rounds back to $2^{53}$, twice. The two sums are the same stored value, so they compare equal. Money in kobo or cents belongs far below this ceiling in Number integers, or in BigInt when amounts can grow; identifiers, timestamps in nanoseconds and cryptographic values do not belong in Number at all — keep them as strings ([[languages/13-javascript/19-json-and-data-caveats|lesson 19]] measures the JSON version of this loss).
 
 **Done when** you can state the ceiling in digits and show the `+1` that vanishes.
 
@@ -329,7 +329,7 @@ Write `06-money.mjs`: convert a list of decimal prices (`19.99`, `0.1`, `250`) t
 ## Tradeoffs, limits and extensions
 <!-- bite: 9b8b97f3-4e3a-481e-96f1-424248717cd6 -->
 
-One float kind makes arithmetic uniform and fast, at the price of silent approximation. The escapes are deliberate: integer minor units for money that lives well below the ceiling, BigInt for exact integers of any size, and strings for identifiers that must survive JSON (lesson 19). Epsilon comparisons (`Math.abs(a - b) < Number.EPSILON` only suits magnitudes near $1$; scale the tolerance to the size of the values) are the honest float tool when decimals must be compared as decimals.
+One float kind makes arithmetic uniform and fast, at the price of silent approximation. The escapes are deliberate: integer minor units for money that lives well below the ceiling, BigInt for exact integers of any size, and strings for identifiers that must survive JSON ([[languages/13-javascript/19-json-and-data-caveats|lesson 19]]). Epsilon comparisons (`Math.abs(a - b) < Number.EPSILON` only suits magnitudes near $1$; scale the tolerance to the size of the values) are the honest float tool when decimals must be compared as decimals.
 
 ## Before moving on
 <!-- bite: df83fe72-a9ba-4d89-ab1d-d91f49a44fc3 -->
@@ -348,5 +348,5 @@ One float kind makes arithmetic uniform and fast, at the price of silent approxi
 ## About this lesson
 <!-- bite: 883397c0-4561-47cc-ad58-ff688519ff7b -->
 
-- **Level:** Beginner to Intermediate. Lesson 06 of [[languages/13-javascript/index|JavaScript]]: binary floats traced, the safe-integer ceiling, special values, text readers, and BigInt.
+- **Level:** Beginner to Intermediate. Part of [[languages/13-javascript/index|JavaScript]]: binary floats traced, the safe-integer ceiling, special values, text readers, and BigInt.
 - Every output here was run on the authoring machine's recorded Node before printing. Run `node --version` where you work, record it, and run the same files against that record.

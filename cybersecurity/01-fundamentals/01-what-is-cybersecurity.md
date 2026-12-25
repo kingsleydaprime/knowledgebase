@@ -228,7 +228,7 @@ Try each one before you open the answer.
 
 Here is how you know the task is finished.
 
-**Done when:** you have five ranked risks with scores, and you've actually done the fix for the top one (a new password, turning on two-factor, making a backup). Keep the list; lesson 05 turns it into a proper threat model.
+**Done when:** you have five ranked risks with scores, and you've actually done the fix for the top one (a new password, turning on two-factor, making a backup). Keep the list; [[cybersecurity/01-fundamentals/05-threat-modeling|lesson 05]] turns it into a proper threat model.
 
 ## Before moving on
 <!-- bite: 08d72288-ed41-4a16-be45-7ad47d208fc0 -->

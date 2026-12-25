@@ -4,12 +4,12 @@ id: d337f179-7658-4371-b776-e533acc45b62
 
 # Input Validation 2: Checking Every Request
 
-**Checking every request means running its body, query and path through the descriptions from lesson 008 at the door of every handler, and answering 400 with every problem listed when any of it fails.**
+**Checking every request means running its body, query and path through the descriptions from [[backend/frameworks/drogon/02-the-core-backend/008-validation-1|lesson 008]] at the door of every handler, and answering 400 with every problem listed when any of it fails.**
 
 ## Before you start
 <!-- bite: d1923da9-2785-49b6-ae65-50cfb94c6a13 -->
 
-You should already have lesson 008's parses: `parseNewDish`, `parseDishChanges` and `parseAvailableQuery` returning `Parsed<T>` values, tried in the test target and not yet called by any handler — plus lesson 007's holder and fake test still green.
+You should already have [[backend/frameworks/drogon/02-the-core-backend/008-validation-1|lesson 008]]'s parses: `parseNewDish`, `parseDishChanges` and `parseAvailableQuery` returning `Parsed<T>` values, tried in the test target and not yet called by any handler — plus [[backend/frameworks/drogon/02-the-core-backend/007-wiring-dependencies|lesson 007]]'s holder and fake test still green.
 
 After this lesson you will be able to:
 
@@ -33,7 +33,7 @@ The helper at the counter now reads every order back before it reaches the kitch
 ## Where we stopped
 <!-- bite: f39cd936-417f-42d1-8567-c1375917382c -->
 
-Lesson 008 ended with descriptions that protect nothing yet. This request still creates its nameless dish — the handler reads the body unchecked, exactly as lesson 004 left it:
+[[backend/frameworks/drogon/02-the-core-backend/008-validation-1|Lesson 008]] ended with descriptions that protect nothing yet. This request still creates its nameless dish — the handler reads the body unchecked, exactly as [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]] left it:
 
 ```bash
 curl -X POST http://localhost:8080/menu \
@@ -55,7 +55,7 @@ By the end of this lesson the same request earns a 400 naming both problems, the
 ## Step 1: one helper for every refusal
 <!-- bite: c8aa9bbe-d4f1-40a2-bbc9-fc949ce513e5 -->
 
-Every failed parse answers the same way, so write it once beside lesson 006's other translations. Append to `src/shared/Responses.h`:
+Every failed parse answers the same way, so write it once beside [[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|lesson 006]]'s other translations. Append to `src/shared/Responses.h`:
 
 ```cpp
 // src/shared/Responses.h (appended inside namespace shared)
@@ -84,9 +84,9 @@ inline drogon::HttpResponsePtr validationError(const std::vector<Issue> &issues)
 ## Step 1: an interim shape, labelled
 <!-- bite: 4289c8c8-9ee5-4c52-a06c-e75942164c11 -->
 
-The helper stands written; its interim status is stated here so the reshape in lesson 010 arrives as a promise kept.
+The helper stands written; its interim status is stated here so the reshape in [[backend/frameworks/drogon/02-the-core-backend/010-errors-1|lesson 010]] arrives as a promise kept.
 
-The shape is interim, and it is labelled interim in the lesson rather than discovered later: lesson 010 chooses the one problem shape for every failure, and this `{ error, issues }` body becomes that shape's validation case. What does not change in lesson 010 is the collect-everything discipline — the list built here is the list that shape will carry.
+The shape is interim, and it is labelled interim in the lesson rather than discovered later: [[backend/frameworks/drogon/02-the-core-backend/010-errors-1|lesson 010]] chooses the one problem shape for every failure, and this `{ error, issues }` body becomes that shape's validation case. What does not change in [[backend/frameworks/drogon/02-the-core-backend/010-errors-1|lesson 010]] is the collect-everything discipline — the list built here is the list that shape will carry.
 
 **Done when** the helper compiles in the shared header, and you can state its contract: issues in, one $400$ out, the service untouched.
 
@@ -130,7 +130,7 @@ drogon::Task<> MenuController::createDish(
 
 The parse stands wired; the object check beside it is the second door, and both earn their place.
 
-Two parses of the same sentence now stand at this door, and both earn their place: the `getJsonObject()` check answers "is there a JSON object at all" in lesson 004's original words, the schema parse answers "is it a *sensible* dish" in lesson 008's. Lesson 010 folds the first into the problem shapes; lesson 009 keeps both doors where they stand and says so.
+Two parses of the same sentence now stand at this door, and both earn their place: the `getJsonObject()` check answers "is there a JSON object at all" in [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]]'s original words, the schema parse answers "is it a *sensible* dish" in [[backend/frameworks/drogon/02-the-core-backend/008-validation-1|lesson 008]]'s. [[backend/frameworks/drogon/02-the-core-backend/010-errors-1|Lesson 010]] folds the first into the problem shapes; lesson 009 keeps both doors where they stand and says so.
 
 Note what the service receives: `parsed.value.value()` — a `NewDish` whose name is trimmed, whose price is an integer in range, and which has no id field for a smuggled one to ride in. The handler never touches `(*body)["name"]` again.
 
@@ -175,7 +175,7 @@ Create stands wired; the change handler follows the same pattern over its sent f
     auto dish = menuService().change(dishId, parsed.value.value());
 ```
 
-The `availableFilter` helper from lesson 006 leaves the file with this change — its silent fall-through was the hole, and the parse is its replacement, stated in worked example 3's counts. `getDish` and `removeDish` gain nothing: their only input is the typed path slot, whose refusal is matching work counted in lesson 004, as lesson 008 decided aloud.
+The `availableFilter` helper from [[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|lesson 006]] leaves the file with this change — its silent fall-through was the hole, and the parse is its replacement, stated in worked example 3's counts. `getDish` and `removeDish` gain nothing: their only input is the typed path slot, whose refusal is matching work counted in [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]], as [[backend/frameworks/drogon/02-the-core-backend/008-validation-1|lesson 008]] decided aloud.
 
 Try the whole set:
 
@@ -209,7 +209,7 @@ Now the line this lesson exists to draw. Validation asks: *is this a sensible re
 | Malformed input | price `"free"`, quantity as text | $400$ | the parse, at the door |
 | Thing does not exist | dish $99$ | $404$ | the service, over the store |
 | Breaks a business rule | $25$ plates when the limit is $20$; a finished dish ordered | $422$ | the service |
-| No staff key | a write without the header | $401$ | the guard filter (lesson 005) |
+| No staff key | a write without the header | $401$ | the guard filter ([[backend/frameworks/drogon/02-the-core-backend/005-middleware\|lesson 005]]) |
 
 Count the menu main track honestly: its refusals today are $400$, $401$ and $404$ — $3$ kinds, and $422$ appears $0$ times, because the menu service holds no rule beyond existence. The $422$ side of the line arrives with a service that has a rule to break: the orders practice carries dish-existence ($404$), and Mama's plate limit, if her practice service adopts it, is the first $422$ — a rule added to a service, never to a parse, because rules change for business reasons and the parse must not be hunted through when she raises the limit for owambe season.
 
@@ -288,7 +288,7 @@ The derivation as a picture, so this recount and the steps cannot drift apart.
 
 1. **Parse before service, refuse before proceed**: Each wired handler's first act after its object check is the parse, and its second branch is the refusal. The pattern is three lines long and identical in all three handlers — sameness here is the point, because a door that checks differently per handler is a door some handler forgets.
 2. **`parsed.value.value()`**: The double unwrap — optional inside the result wrapper, then the shape inside that. Verbose, and deliberately so: the type at the service call says `NewDish`, never `Json::Value`, so the compiler enforces the trust boundary the parse established.
-3. **A helper returning a response (`validationError`)**: Lesson 006's `jsonError` generalised from one message to a list. It lives in the shared header with the other translations, so the $400$'s shape is written once and lesson 010 can reshape it in one file.
+3. **A helper returning a response (`validationError`)**: [[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|Lesson 006]]'s `jsonError` generalised from one message to a list. It lives in the shared header with the other translations, so the $400$'s shape is written once and [[backend/frameworks/drogon/02-the-core-backend/010-errors-1|lesson 010]] can reshape it in one file.
 ## The C++ in this lesson: continued
 <!-- bite: 11761c08-c4c4-4e34-807b-a40baf6b43e7 -->
 
@@ -357,7 +357,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The slot arrives as `int64_t`; `/menu/abc` matched nothing in lesson 004. The second mechanism would only disagree with the first about the status.
+   The slot arrives as `int64_t`; `/menu/abc` matched nothing in [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]]. The second mechanism would only disagree with the first about the status.
 
    </details>
 
@@ -426,7 +426,7 @@ Try each one before you open the answer.
 <!-- bite: a955eb4d-38fd-447b-96ad-e410a52220c7 -->
 
 1. Re-run step 3's three curls plus a good POST and a good list, and record each status with its issue count — predict first, $400/400/400/201/200$ in that order.
-2. If you built lesson 006's orders practice: add Mama's plate limit as a service rule (orders over $20$ plates refused in the service, in business words, with the $422$ the status-line table promises) and a quantity parse at its door. If you did not build the practice, write the two requests — $21$ plates, quantity `"two"` — and their verdicts ($422$, $400$) in your notes with the deciding layer named for each.
+2. If you built [[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|lesson 006]]'s orders practice: add Mama's plate limit as a service rule (orders over $20$ plates refused in the service, in business words, with the $422$ the status-line table promises) and a quantity parse at its door. If you did not build the practice, write the two requests — $21$ plates, quantity `"two"` — and their verdicts ($422$, $400$) in your notes with the deciding layer named for each.
 
 **Done when** the five statuses match their predictions, a grep for `availableFilter` in the controller prints $0$, the practice (or the written verdicts) shows the $400$/$422$ line held by two different layers, and the pin re-derives to $8$ with files at $17$.
 
@@ -465,7 +465,7 @@ Seventeen files, $8$ operations, three doors guarded by parses and one slot guar
 ## Tradeoffs, limits and extensions
 <!-- bite: 229cd711-ee24-4d4c-b719-727e400e6874 -->
 
-Parsing at the door in every handler spends a visible three lines per handler on refusal plumbing that a framework validation hook would hide — in C++ there is no hook worth the name in the chosen shape, so the pattern's sameness is the discipline, and step 3's deletion of `availableFilter` is the audit that the sameness holds. The interim `{ error, issues }` $400$ shape is kept for exactly one lesson: lesson 010 reshapes every failure at once, and accepting two shapes for a lesson's length buys a wiring lesson that changes one thing at a time. The $422$ line's main-track emptiness ($0$ cases) is stated rather than filled with an invented rule, because a business rule adopted to illustrate a status would teach the status and misstate the menu.
+Parsing at the door in every handler spends a visible three lines per handler on refusal plumbing that a framework validation hook would hide — in C++ there is no hook worth the name in the chosen shape, so the pattern's sameness is the discipline, and step 3's deletion of `availableFilter` is the audit that the sameness holds. The interim `{ error, issues }` $400$ shape is kept for exactly one lesson: [[backend/frameworks/drogon/02-the-core-backend/010-errors-1|lesson 010]] reshapes every failure at once, and accepting two shapes for a lesson's length buys a wiring lesson that changes one thing at a time. The $422$ line's main-track emptiness ($0$ cases) is stated rather than filled with an invented rule, because a business rule adopted to illustrate a status would teach the status and misstate the menu.
 
 ## Before moving on
 <!-- bite: 43008481-9879-4e9d-82d0-8fc9798d876d -->
@@ -486,6 +486,6 @@ But the answers still say no in four different ways, and every handler still unp
 ## About this lesson
 <!-- bite: 46a74be0-5c0d-4c7c-8e1b-150db4f147e0 -->
 
-- **Not run against real Drogon yet:** the wired handlers, the `validationError` helper and its interim `{ error, issues }` shape are written-not-run in this subject's chosen spelling, modelled in `scripts/diagrams/drogon_batch2.py` (bad POST $2$ issues with $0$ service calls, step-3 set $2 + 1 + 1 = 4$ issues, menu refusals $400/401/404$ with $422$ at $0$, pin $8$, files $17$), asserted there before drawing, not observed framework behaviour. The exact wording any message carries is this subject's own, as lesson 008's About states; the shape's replacement by problem details is lesson 010's work, stated in step 1. First real compile is LIVE entry 172, extended with this batch's handler spellings.
-- **Level:** Beginner. Lesson 009 of [[backend/frameworks/drogon/index|Drogon]]: one validation helper, a 400 listing every problem, and the line between validation (400) and business rules (422).
-- **Sources:** this stub's topic list (one validation helper, a 400 listing every problem, validation against business rules), lesson 008's parses and path-slot decision, and the Express validation-2 lesson read for this batch — with the Drogon divergence pinned in the open: the menu main track holds no $422$ case yet, counted at $0$ rather than filled with an invented rule.
+- **Not run against real Drogon yet:** the wired handlers, the `validationError` helper and its interim `{ error, issues }` shape are written-not-run in this subject's chosen spelling, modelled in `scripts/diagrams/drogon_batch2.py` (bad POST $2$ issues with $0$ service calls, step-3 set $2 + 1 + 1 = 4$ issues, menu refusals $400/401/404$ with $422$ at $0$, pin $8$, files $17$), asserted there before drawing, not observed framework behaviour. The exact wording any message carries is this subject's own, as [[backend/frameworks/drogon/02-the-core-backend/008-validation-1|lesson 008]]'s About states; the shape's replacement by problem details is [[backend/frameworks/drogon/02-the-core-backend/010-errors-1|lesson 010]]'s work, stated in step 1. First real compile is LIVE entry 172, extended with this batch's handler spellings.
+- **Level:** Beginner. Part of [[backend/frameworks/drogon/index|Drogon]]: one validation helper, a 400 listing every problem, and the line between validation (400) and business rules (422).
+- **Sources:** this stub's topic list (one validation helper, a 400 listing every problem, validation against business rules), [[backend/frameworks/drogon/02-the-core-backend/008-validation-1|lesson 008]]'s parses and path-slot decision, and the Express validation-2 lesson read for this batch — with the Drogon divergence pinned in the open: the menu main track holds no $422$ case yet, counted at $0$ rather than filled with an invented rule.

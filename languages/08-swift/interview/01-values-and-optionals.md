@@ -90,7 +90,7 @@ When do you reach for a struct, and when is a class the right answer anyway?
 
 **Follow-up:** Your user-profile type is used in exactly one screen. Struct or class, and what would change your mind?
 
-**Detail worth adding:** A struct, in the profile snippet's shape: name only, no identity, no sharing. It becomes a class the day two holders must observe the same mutable instance, or a delegate must point back at it without owning it — the Person and Apartment cycle of lesson 03 is the cautionary shape.
+**Detail worth adding:** A struct, in the profile snippet's shape: name only, no identity, no sharing. It becomes a class the day two holders must observe the same mutable instance, or a delegate must point back at it without owning it — the Person and Apartment cycle of [[languages/08-swift/03-memory-and-arc|lesson 03]] is the cautionary shape.
 
 **Revise:** [[languages/08-swift/08-structs-classes-and-initialisation|Structs, Classes and Initialisation]] and [[languages/08-swift/02-values-references-and-optionals|Values, References and Optionals]].
 
@@ -170,7 +170,7 @@ When is `!` acceptable, and what does it do wrong?
 - The modelled contrast: force on `"Ada"` returns `"Ada"`; force on `nil` raises — two arms, and only one of them is safe to reach by accident.
 - Acceptable shapes are narrow and local: a value the same scope just proved present, with the proof visible on the page.
 - The ordinary path is `if let`, `guard`, chaining and `??`, each of which names what absence should do instead of denying it can happen.
-- The same honesty applies to `try!` in lesson 06: a force shape whose error arm is a crash, stated as a rule.
+- The same honesty applies to `try!` in [[languages/08-swift/06-error-handling|lesson 06]]: a force shape whose error arm is a crash, stated as a rule.
 
 **Follow-up:** A force-unwrap has never crashed in three years of production. Is it now correct?
 
@@ -196,7 +196,7 @@ What does `LoadState.success([...])` hold that four booleans cannot say?
 - Pattern matching extracts it: an `if case` with a binding and a non-empty guard returns the three items for a populated success and no value for empty or idle.
 - Four booleans would model $2^4 = 16$ shapes, most of them meaningless — loaded and loading at once, failed with items present.
 - Modelled counts: one success payload of length $3$, and the extraction returns `nil` on the idle and empty arms; nothing here was run.
-- This is the sum-type habit lesson 05 calls the single biggest quality improvement in application code.
+- This is the sum-type habit [[languages/08-swift/05-enums-and-pattern-matching|lesson 05]] calls the single biggest quality improvement in application code.
 
 ```swift
 // Fragment — written not run; the success payload model holds 3 items.
@@ -322,7 +322,7 @@ func firstMatch<T: Equatable>(_ items: [T], _ target: T) -> T? {
 
 **Follow-up:** Why return `T?` rather than throwing when the target is missing?
 
-**Detail worth adding:** Because a miss is an expected answer to the question "is it in there", not a failure of the programme — the optional result makes the caller handle absence in the type, exactly as optionals are meant to be handled. Throwing is lesson 06's tool for failures, not for lookups.
+**Detail worth adding:** Because a miss is an expected answer to the question "is it in there", not a failure of the programme — the optional result makes the caller handle absence in the type, exactly as optionals are meant to be handled. Throwing is [[languages/08-swift/06-error-handling|lesson 06]]'s tool for failures, not for lookups.
 
 **Revise:** [[languages/08-swift/04-protocols-and-generics|Protocols and Generics]].
 

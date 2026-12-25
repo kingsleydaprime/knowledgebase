@@ -6,7 +6,7 @@ minutes: 60
 
 # Checkpoint 1: Fundamentals and Sensors
 
-A 1-hour test on lessons 01 to 09: what mechatronics is, its five elements and design process, real mechatronic systems, then sensors and measurement — transducers, performance characteristics, classification and datasheets, uncertainty, and measuring temperature. Take it when you have finished lesson 09, before vibration (lesson 10).
+A 1-hour test on [[mechatronics/01-what-mechatronics-is|lesson 01]] to [[mechatronics/09-measuring-temperature|lesson 09]]: what mechatronics is, its five elements and design process, real mechatronic systems, then sensors and measurement — transducers, performance characteristics, classification and datasheets, uncertainty, and measuring temperature. Take it when you have finished [[mechatronics/09-measuring-temperature|lesson 09]], before vibration ([[mechatronics/10-measuring-vibration-and-acceleration|lesson 10]]).
 
 **Instructions:** answer **all 18 questions**. The paper is out of $60$ marks. Time allowed: **1 hour**; you can pause it. Have paper, a pen and a calculator ready. The short questions are marked for you; for the longer ones, write your answer on paper, then mark yourself against the worked answer after you submit. All questions use fresh numbers and examples, so you apply what you learned rather than remember the lessons' own examples.
 
@@ -22,7 +22,7 @@ Anti-lock braking measures each wheel's speed, spots a wheel about to lock, and 
 
 <details><summary>Solution</summary>
 
-The first: no single part does this. The wheel-speed sensing, the control law and the hydraulic actuation only work as one integrated loop — the definition from lessons 1 and 4. Calling it "a sensor" names one part; calling the whole loop mechatronic names the system.
+The first: no single part does this. The wheel-speed sensing, the control law and the hydraulic actuation only work as one integrated loop — the definition from [[mechatronics/01-what-mechatronics-is|lesson 1]] and [[mechatronics/04-examples-of-mechatronic-systems|lesson 4]]. Calling it "a sensor" names one part; calling the whole loop mechatronic names the system.
 
 **Revise:** [[mechatronics/04-examples-of-mechatronic-systems|04 — Examples of Mechatronic Systems]].
 
@@ -240,7 +240,7 @@ What to check:
 ## Question 16
 <!-- q: sketch id="c85fbefa" marks="3" -->
 
-Draw the thermistor divider of lesson 9 ($5\ \text{V}$ supply, thermistor $10\ \text{k}\Omega$ at $25\ ^\circ\text{C}$ on top, fixed $10\ \text{k}\Omega$ below) and mark the node voltage. (3 marks)
+Draw the thermistor divider of [[mechatronics/09-measuring-temperature|lesson 9]] ($5\ \text{V}$ supply, thermistor $10\ \text{k}\Omega$ at $25\ ^\circ\text{C}$ on top, fixed $10\ \text{k}\Omega$ below) and mark the node voltage. (3 marks)
 
 <details><summary>Solution</summary>
 
@@ -286,4 +286,4 @@ $R_{th} = R_f (V_s - V)/V = 10 \times (5 - 2)/2 = \mathbf{15\ \text{k}\Omega}$.
 
 ## About this checkpoint
 
-Checkpoint 1 of 3: lessons 01–09, leaning on section B (sensors and measurement, lessons 05–09), per the subject's 25/50/75% checkpoints after lessons 09, 18 and 28. Every number is asserted in `scripts/diagrams/mechatronics_models.py` (wave-16 check block) before use; the two fresh sketch pictures are generated there too. Questions are written from the lessons with fresh numbers — no past paper is reproduced (none is held in the vault's sources for this subject).
+Checkpoint 1 of 3: [[mechatronics/01-what-mechatronics-is|lesson 01]]–[[mechatronics/09-measuring-temperature|lesson 09]], leaning on section B (sensors and measurement, [[mechatronics/05-sensors-and-transducers|lesson 05]]–[[mechatronics/09-measuring-temperature|lesson 09]]), per the subject's 25/50/75% checkpoints after [[mechatronics/09-measuring-temperature|lesson 09]], [[mechatronics/18-electrical-systems-and-analogies|lesson 18]] and [[mechatronics/28-supervisory-and-sequential-control|lesson 28]]. Every number is asserted in `scripts/diagrams/mechatronics_models.py` (wave-16 check block) before use; the two fresh sketch pictures are generated there too. Questions are written from the lessons with fresh numbers — no past paper is reproduced (none is held in the vault's sources for this subject).

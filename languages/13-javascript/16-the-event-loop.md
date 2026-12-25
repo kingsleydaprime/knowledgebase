@@ -9,7 +9,7 @@ id: db06eca5-ccdc-4ae2-a752-9e77814f1a89
 ## Before you start
 <!-- bite: e8883a82-8d25-4286-b674-24b7f38bd893 -->
 
-You should be able to read the promise and timer code of [[languages/13-javascript/09-functions-scope-and-closures|09 — Functions, Scope and Closures]] and [[languages/13-javascript/14-errors-and-exceptions|14 — Errors and Exceptions]], and run a file whose output you predict line by line. Lesson 17 builds promises fully; here only `Promise.resolve().then(...)` and `setTimeout(..., 0)` are needed, as ordering devices.
+You should be able to read the promise and timer code of [[languages/13-javascript/09-functions-scope-and-closures|09 — Functions, Scope and Closures]] and [[languages/13-javascript/14-errors-and-exceptions|14 — Errors and Exceptions]], and run a file whose output you predict line by line. [[languages/13-javascript/17-promises-and-async-await|Lesson 17]] builds promises fully; here only `Promise.resolve().then(...)` and `setTimeout(..., 0)` are needed, as ordering devices.
 
 After this lesson you will be able to:
 
@@ -27,7 +27,7 @@ Your code schedules two things to run "next": a promise callback and a zero-mill
 
 Think of a cook with two ticket rails. The urgent rail (microtasks) is cleared to the last ticket before anything else happens — even tickets pinned up while clearing it. Only when the urgent rail is empty does she take the next ticket from the ordinary rail (macrotasks: timers, network completions), cook it fully, then clear the urgent rail again.
 
-**Where the picture stops working.** Real rails interleave by human judgement. The runtime's rule is mechanical and total: microtasks added during draining join the same drain, so a self-renewing microtask can starve every macrotask forever (Step 5 bounds this to three renewals so the run finishes). And in Node the ordinary rail is not one queue but a loop of phases — lesson 20 measures that difference; the two-queue model below is the part the browser and Node share, verified by the puzzles.
+**Where the picture stops working.** Real rails interleave by human judgement. The runtime's rule is mechanical and total: microtasks added during draining join the same drain, so a self-renewing microtask can starve every macrotask forever (Step 5 bounds this to three renewals so the run finishes). And in Node the ordinary rail is not one queue but a loop of phases — [[languages/13-javascript/20-the-runtime-how-node-runs-your-code|lesson 20]] measures that difference; the two-queue model below is the part the browser and Node share, verified by the puzzles.
 
 ## Where we stopped
 <!-- bite: 633b8fbe-1b1b-4e30-a547-a331b2e0f51b -->
@@ -114,7 +114,7 @@ Queue trace:
 | Drain: run C | C prints | [] | C |
 | Next macrotask turn | (none scheduled) | — | — |
 
-The drain is a queue, not a stack: work added during draining waits its turn behind work already waiting. That single fact explains most "surprising" orderings in real promise chains (lesson 17).
+The drain is a queue, not a stack: work added during draining waits its turn behind work already waiting. That single fact explains most "surprising" orderings in real promise chains ([[languages/13-javascript/17-promises-and-async-await|lesson 17]]).
 
 **Done when** you can point at the row where `C` enters the queue and say who is ahead of it.
 
@@ -159,7 +159,7 @@ Queue trace:
 | Drain: f resumes | `f2` prints; `f` returns, fulfilling its promise | [micro] | f2 |
 | Drain: micro callback | prints | [] | micro |
 
-An async function runs synchronously until its first `await` — hence `f1` before `end`. The resumption after `await` is scheduled as a microtask, ahead of a `.then` queued after the call, because it was queued first. Awaiting an already-resolved promise still yields: `await` always defers the continuation to the microtask queue. Lesson 17 uses this constantly.
+An async function runs synchronously until its first `await` — hence `f1` before `end`. The resumption after `await` is scheduled as a microtask, ahead of a `.then` queued after the call, because it was queued first. Awaiting an already-resolved promise still yields: `await` always defers the continuation to the microtask queue. [[languages/13-javascript/17-promises-and-async-await|Lesson 17]] uses this constantly.
 
 **Done when** you can explain "async function always returns a promise" and "runs synchronously to the first await" as this one trace.
 
@@ -265,7 +265,7 @@ promise
 nextTick
 ```
 
-The same three scheduling lines in a `.cjs` (CommonJS) file printed `nextTick` before `promise`. Inside callbacks the nextTick-first order held in every run of this lesson. The ES-module top-level difference is a loading-phase effect also visible in lesson 15's "imports evaluate before the body" timing: during initial module evaluation, the microtask checkpoint and the loop's nextTick drain happen in the observed order. This lesson does not paper over it with a universal rule. If your code depends on nextTick-versus-promise order at the top of an ES module, record your Node version and test on it — that is the honest form of the rule today.
+The same three scheduling lines in a `.cjs` (CommonJS) file printed `nextTick` before `promise`. Inside callbacks the nextTick-first order held in every run of this lesson. The ES-module top-level difference is a loading-phase effect also visible in [[languages/13-javascript/15-modules-esm-and-cjs|lesson 15]]'s "imports evaluate before the body" timing: during initial module evaluation, the microtask checkpoint and the loop's nextTick drain happen in the observed order. This lesson does not paper over it with a universal rule. If your code depends on nextTick-versus-promise order at the top of an ES module, record your Node version and test on it — that is the honest form of the rule today.
 
 **Done when** you can state the four measured rows and which row is the exception.
 
@@ -276,11 +276,11 @@ The same three scheduling lines in a `.cjs` (CommonJS) file printed `nextTick` b
 
 What the puzzles verified identically in both models: stack empties, microtasks drain completely, one macrotask runs, drain again. `queueMicrotask` and promise callbacks are both microtasks in both. Where Node goes beyond the browser picture:
 
-1. **Phases instead of one macrotask queue.** Node's loop walks named phases — timers, pending callbacks, poll (I/O), check (`setImmediate`), close callbacks — draining urgent queues between phases and callbacks. Lesson 20 traces them with runs.
+1. **Phases instead of one macrotask queue.** Node's loop walks named phases — timers, pending callbacks, poll (I/O), check (`setImmediate`), close callbacks — draining urgent queues between phases and callbacks. [[languages/13-javascript/20-the-runtime-how-node-runs-your-code|Lesson 20]] traces them with runs.
 2. **The nextTick queue**, above: a Node-only urgent queue with the measured, context-dependent ordering just shown.
-3. **Timer against immediate at top level is unordered.** Repeated runs of a top-level `setTimeout(0)` against `setImmediate` printed both orders on the authoring machine. Inside an I/O callback, `setImmediate` won every time measured. Lesson 20 gives the runs; the lesson here is that top-level order between those two is not a rule to build on.
+3. **Timer against immediate at top level is unordered.** Repeated runs of a top-level `setTimeout(0)` against `setImmediate` printed both orders on the authoring machine. Inside an I/O callback, `setImmediate` won every time measured. [[languages/13-javascript/20-the-runtime-how-node-runs-your-code|Lesson 20]] gives the runs; the lesson here is that top-level order between those two is not a rule to build on.
 
-Claims beyond these rows — exact phase timings, thread-pool completion orders — belong to lesson 20, where they were measured, or are left unclaimed.
+Claims beyond these rows — exact phase timings, thread-pool completion orders — belong to [[languages/13-javascript/20-the-runtime-how-node-runs-your-code|lesson 20]], where they were measured, or are left unclaimed.
 
 ## The JavaScript in this lesson
 <!-- bite: 451366ef-db6e-43d4-ac36-d6fddfd5e988 -->
@@ -435,7 +435,7 @@ Write `16-puzzle.mjs` of your own design containing: two sync lines, a nested pr
 ## Tradeoffs, limits and extensions
 <!-- bite: 92542b51-5826-4997-9e3c-815d41c11319 -->
 
-The two-queue model is the shared core — browser and Node both drain microtasks between macrotasks — and it is enough to predict every puzzle run here. Node's phases, its nextTick queue, and its thread pool decide *which* macrotask arrives at a given turn; lesson 20 measures those arrivals and keeps the claims to what repeated runs showed. The practical payoff is a debugging method: when order surprises you, write the queue table for the first turn. The surprise almost always becomes a row you had not drawn.
+The two-queue model is the shared core — browser and Node both drain microtasks between macrotasks — and it is enough to predict every puzzle run here. Node's phases, its nextTick queue, and its thread pool decide *which* macrotask arrives at a given turn; [[languages/13-javascript/20-the-runtime-how-node-runs-your-code|lesson 20]] measures those arrivals and keeps the claims to what repeated runs showed. The practical payoff is a debugging method: when order surprises you, write the queue table for the first turn. The surprise almost always becomes a row you had not drawn.
 
 ## Before moving on
 <!-- bite: e1db6424-a21b-4237-85df-7f0fc6fb58e4 -->
@@ -455,5 +455,5 @@ The two-queue model is the shared core — browser and Node both drain microtask
 ## About this lesson
 <!-- bite: 1a06b3a6-4167-4373-bc19-d8eda6c689cd -->
 
-- **Level:** Intermediate to Advanced. Lesson 16 of [[languages/13-javascript/index|JavaScript]], the first centrepiece: call stack, microtask and macrotask queues, four traced ordering puzzles, starvation, and Node's measured differences.
+- **Level:** Intermediate to Advanced. Part of [[languages/13-javascript/index|JavaScript]], the first centrepiece: call stack, microtask and macrotask queues, four traced ordering puzzles, starvation, and Node's measured differences.
 - Every puzzle output here was run on the authoring machine before printing, on its recorded Node `v26.13.1` (see the subject index). The orderings in Puzzles 1 to 4 are the shared browser-and-Node rules; the nextTick and timer-versus-immediate rows are stated exactly as observed there, repeated runs included. Run `node --version` where you work, record it, and re-run the puzzle files against that record.

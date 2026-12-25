@@ -396,4 +396,4 @@ But all our data still lives in lists that vanish on every restart. Mama added o
 <!-- bite: 9366d6ae-c7de-4319-9417-bec86f8203ef -->
 
 - **Run:** 2026-12-24, on Spring Boot 4.2.1 and Java 21.0.13. All six requests answered with the statuses and codes shown, each error with its own `requestId`, and the tests passed.
-- **Level:** Intermediate. Lesson 11, part 2 of 2 on errors, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers request-ID stamping and reading, completing the advice door table (route-not-found rename, method-not-allowed), aligning the write-it-yourself guard, and the `{ data, meta }` envelope on every success.
+- **Level:** Intermediate. Part 2 of 2 on errors, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers request-ID stamping and reading, completing the advice door table (route-not-found rename, method-not-allowed), aligning the write-it-yourself guard, and the `{ data, meta }` envelope on every success.

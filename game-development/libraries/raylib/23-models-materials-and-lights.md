@@ -247,7 +247,7 @@ static void draw_blob(float x, float z, float radius) {
 
 `DrawCircle3D`'s circle stands in the xy plane; turning it 90 degrees about x lays it flat on the floor. At `y = 0.02` it sits above the floor plane, so it isn't z-fought away.
 
-What a real shadow map would cost, for the comparison: a 1024 × 1024 depth texture at 4 bytes a pixel is 4 MiB, redrawn every frame from the sun's side — in a game whose whole draw is 63 stalls. The blob costs one circle draw per stall and looks right from a follow camera that never goes to ground level. Lesson 30 counts those draws; whether they earn their place is a measured decision, not a taste one.
+What a real shadow map would cost, for the comparison: a 1024 × 1024 depth texture at 4 bytes a pixel is 4 MiB, redrawn every frame from the sun's side — in a game whose whole draw is 63 stalls. The blob costs one circle draw per stall and looks right from a follow camera that never goes to ground level. [[game-development/libraries/raylib/30-the-3d-frame-budget|Lesson 30]] counts those draws; whether they earn their place is a measured decision, not a taste one.
 
 **Done when** every stall sits on a soft dark disc falling to its west side, and the market reads as sunlit.
 
@@ -315,6 +315,6 @@ You're done when the market has a sun, dim but visible shady sides, and blob sha
 <!-- bite: c0634c2d-1066-4e96-a73e-547008d0c396 -->
 
 - **Not run yet:** the test and the game are yours to run; if the market comes out black, the console tells you which shader failed — read it before changing numbers. Listed in `labs/README.md`, "Labs not run yet".
-- **Level:** intermediate. Lesson 23 of 31 in [[game-development/libraries/raylib/index|raylib]].
+- **Level:** intermediate. Part of [[game-development/libraries/raylib/index|raylib]].
 - **Checked:** the Lambert numbers are asserted by `test_lighting.c` (and by `scripts/diagrams/gamedev3d.py` for the shared pictures); the shader strings here compile under raylib 5.5.
 - **Written:** 2026-12-12.

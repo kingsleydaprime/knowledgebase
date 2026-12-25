@@ -266,7 +266,7 @@ You can say what computer graphics is, explain visual problem solving and its th
 
 **Level:** Beginner. **Covers:** what computer graphics is, why it is about interaction, visual problem solving (comprehend, conceive, communicate), command-based versus interactive computing, augmentation, and the GUI.
 
-**Where it sits:** the first lesson of the course. Part 1 (lessons 01–24) teaches how a computer draws lines, circles and shapes out of pixels, by hand, the way a university course such as SSG 511 teaches it. Part 2 (lessons 25–34) is how modern 3D pictures are made. Read 01 to 24 in order, then Part 2.
+**Where it sits:** the first lesson of the course. Part 1 ([[computer-graphics/01-introduction-to-computer-graphics|lesson 01]]–[[computer-graphics/24-visible-surface-detection|lesson 24]]) teaches how a computer draws lines, circles and shapes out of pixels, by hand, the way a university course such as SSG 511 teaches it. Part 2 ([[computer-graphics/25-how-rendering-works|lesson 25]]–[[computer-graphics/34-animation-and-simulation|lesson 34]]) is how modern 3D pictures are made. Read 01 to 24 in order, then Part 2.
 
 **Source:** the author's own SSG 511 notes.
 

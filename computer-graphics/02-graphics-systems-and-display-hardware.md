@@ -11,7 +11,7 @@ id: 7b5ea37c-d0b2-457a-92c7-195e30f8808e
 
 We’ve already said that computer graphics is about drawing on a screen…
 
-Remember the feedback loop from lesson 1? The screen is the computer’s half of it.
+Remember the feedback loop from [[computer-graphics/01-introduction-to-computer-graphics|lesson 1]]? The screen is the computer’s half of it.
 
 ### CRT
 

@@ -11,7 +11,7 @@ id: f82ba550-ddf7-49f7-9f2e-94333e899107
 
 - You can name a state, transition and base case, and derive the fill order from the transition — [[02-memoisation-and-tabulation|memoisation and tabulation]].
 - You have worked at least one 1-D DP with reconstruction — [[03-classic-one-dimensional|classic 1-D DP]].
-- You know why space optimisation and reconstruction are mutually exclusive — lesson 02.
+- You know why space optimisation and reconstruction are mutually exclusive — [[dsa/03-algorithms/07-dynamic-programming/02-memoisation-and-tabulation|lesson 02]].
 
 **After this lesson you will be able to:**
 

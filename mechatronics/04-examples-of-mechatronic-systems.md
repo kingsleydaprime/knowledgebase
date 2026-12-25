@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What counts as an example
 <!-- bite: 1f8c1f99-c3bd-47ec-a7db-3b55c12c8baf -->
 
-The standard list of mechatronic systems from the course is: **industrial robots** (such as the FANUC Robot M-20iA), **digitally controlled combustion engines**, **self-adaptive machine tools**, **contact-free magnetic bearings**, **autonomous guided vehicles (AGVs)**, and **automotive assembly welding robots**. What they share is the thing from lesson 1 — the mechanical, electronic, control and computing parts are designed together, and the system does something none of the parts could alone.
+The standard list of mechatronic systems from the course is: **industrial robots** (such as the FANUC Robot M-20iA), **digitally controlled combustion engines**, **self-adaptive machine tools**, **contact-free magnetic bearings**, **autonomous guided vehicles (AGVs)**, and **automotive assembly welding robots**. What they share is the thing from [[mechatronics/01-what-mechatronics-is|lesson 1]] — the mechanical, electronic, control and computing parts are designed together, and the system does something none of the parts could alone.
 
 ## Two examples up close
 <!-- bite: 39905e90-0249-4b1f-80f8-314660eb81d1 -->

@@ -170,7 +170,7 @@ You can explain authority, prediction, reconciliation, interpolation and lag com
 ## About this lesson
 <!-- bite: 921b8f74-9321-463f-8999-d0904465822f -->
 
-- **Level:** advanced. Core lesson 29 of [[game-development/index|Game Development]]. Market Maze stays single-player; this lesson has no build step.
+- **Level:** advanced. A core lesson of [[game-development/index|Game Development]]. Market Maze stays single-player; this lesson has no build step.
 - **Rewritten:** 2026-12-09, from the August 2026 note (note 06, then 28).
 - **Checked:** the replay (0.1333 to 0.3333), the snapshot spacing and the byte counts are asserted by `scripts/diagrams/gamedev3d.py`.
 - **Source:** Valve's *Source Multiplayer Networking* and Gabriel Gambetta's *Fast-Paced Multiplayer*, both free online and the best further reading.

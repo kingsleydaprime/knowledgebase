@@ -330,4 +330,4 @@ Inside, that is. From the outside, Mama Put now has two front doors: the API, an
 ## About this lesson
 <!-- bite: d5aa23c9-a8e9-4e6f-8bf7-9b094ec5b9a6 -->
 
-**Level:** Advanced. Lesson 69, part 3 of 3 on calling other services safely, in [[backend/frameworks/express/index|Express]]. Covers service identity with short-lived ES256 tokens signed by each service and checked with public keys, scopes per service, audience, passing the calling service on for auditing, TLS and mutual TLS for gRPC, and testing deadlines, retries, the breaker, fallbacks and service auth by making failures happen. Split from the single "Calling Other Services Safely" lesson on 2026-12-10.
+**Level:** Advanced. Part 3 of 3 on calling other services safely, in [[backend/frameworks/express/index|Express]]. Covers service identity with short-lived ES256 tokens signed by each service and checked with public keys, scopes per service, audience, passing the calling service on for auditing, TLS and mutual TLS for gRPC, and testing deadlines, retries, the breaker, fallbacks and service auth by making failures happen. Split from the single "Calling Other Services Safely" lesson on 2026-12-10.

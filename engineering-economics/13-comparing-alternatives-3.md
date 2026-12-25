@@ -35,14 +35,14 @@ We start with the internal one, because it is the one people use most.
 
 A bus travels 130 km from Lagos to Ibadan in 2 hours. Nobody told you its speed. But the speed is hidden in those two numbers, and you can dig it out: 130 ÷ 2 = 65 km an hour.
 
-In lessons 11 and 12 somebody gave us the rate, and we found the worth. Now we turn it round. We have the money, and we look for the rate hidden inside it.
+In [[engineering-economics/11-comparing-alternatives-1|lesson 11]] and [[engineering-economics/12-comparing-alternatives-2|lesson 12]] somebody gave us the rate, and we found the worth. Now we turn it round. We have the money, and we look for the rate hidden inside it.
 
 **Where the picture stops working.** The speed came from one division. For a project that pays you over many years, no single division gives the rate. We have to try a rate, look at the answer, and try again.
 
 ## Terms used in rates of return
 <!-- bite: 10f74ee1-f643-4760-8b80-2b50e438d5b5 -->
 
-1. **MARR**: This is the minimum attractive rate of return, from lesson 11. It is the lowest rate you will accept.
+1. **MARR**: This is the minimum attractive rate of return, from [[engineering-economics/11-comparing-alternatives-1|lesson 11]]. It is the lowest rate you will accept.
 2. **Internal rate of return (IRR)**: This is the rate that makes the present worth of a project equal to 0.
 3. **Interpolation**: This is estimating a value that lies between two values you know.
 4. **Incremental IRR**: This is the IRR of the *extra* money you spend when you choose the bigger project.

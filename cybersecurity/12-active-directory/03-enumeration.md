@@ -163,7 +163,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   A logged-in user's credentials sit in LSASS memory. If you own the machine they're logged into, tools like mimikatz (lesson 04) dump those credentials — so a DA session on a box you control is a direct route to Domain Admin.
+   A logged-in user's credentials sit in LSASS memory. If you own the machine they're logged into, tools like mimikatz ([[cybersecurity/12-active-directory/04-credential-attacks|lesson 04]]) dump those credentials — so a DA session on a box you control is a direct route to Domain Admin.
 
    </details>
 

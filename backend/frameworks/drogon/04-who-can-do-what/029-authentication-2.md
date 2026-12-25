@@ -475,4 +475,4 @@ The service can sign Ada up, log her in, and catch a thief. But nobody can reach
 <!-- bite: 5e6aeef1-ef9e-447d-8f96-acc6220d496e -->
 
 - **Not run yet:** written on 2026-12-22. `secureRandomString` (64 characters to pick from) and `getSha256` were read in the Drogon 1.9.14 source. In jwt-cpp 0.7.1, only the header for JsonCpp was read. The calls that sign and check, the CMake target and the rule that a token without an expiry passes `verify` are from memory, so check them at the first build. Also to check: two refreshes with one token at the same moment give one pair and one 401. The numbers are asserted in `scripts/diagrams/drogon_batch5.py`.
-- **Level:** Intermediate. Lesson 029 of [[backend/frameworks/drogon/index|Drogon]], part 2 of 3 on authentication. Covers signed access tokens with jwt-cpp, refresh tokens with rotation and reuse detection, and the auth service.
+- **Level:** Intermediate. Part of [[backend/frameworks/drogon/index|Drogon]], part 2 of 3 on authentication. Covers signed access tokens with jwt-cpp, refresh tokens with rotation and reuse detection, and the auth service.

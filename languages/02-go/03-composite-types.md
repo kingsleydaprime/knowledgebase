@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What composite types are
 <!-- bite: 97ca3b0d-306d-4390-b944-3118f647af9c -->
 
-Lesson 02 ended with one portion count and one price: enough to greet, not enough to describe a menu. But what holds a *list* of dishes, each with a name and a price, in Go? Composite types are the answer — the types built to hold several values at once: the **array**, a fixed row of values; the **slice**, Go's everyday list; the **map**, a lookup from keys to values; and the **struct**, a record with named fields. Three of the four earn their keep daily. The fourth, the array, mainly plays a supporting role — this lesson starts there so the slice's shape makes sense.
+[[languages/02-go/02-language-fundamentals|Lesson 02]] ended with one portion count and one price: enough to greet, not enough to describe a menu. But what holds a *list* of dishes, each with a name and a price, in Go? Composite types are the answer — the types built to hold several values at once: the **array**, a fixed row of values; the **slice**, Go's everyday list; the **map**, a lookup from keys to values; and the **struct**, a record with named fields. Three of the four earn their keep daily. The fourth, the array, mainly plays a supporting role — this lesson starts there so the slice's shape makes sense.
 
 ## Think of it like this
 <!-- bite: 9f454849-7d6c-4445-9b5c-6beb922a085a -->
@@ -33,7 +33,7 @@ Think of your phone's contact list: a list of contacts, and each contact is a sm
 ## Where we stopped
 <!-- bite: d410a71c-4313-40b4-b484-224fdd7d7a88 -->
 
-`menu/main.go` holds the lesson 02 program: portions counted, a bill split by `divide`, the day switched on, a pointer changing the count. `menu-experiments/` holds the five standalone programs from that lesson. This lesson rewrites `main.go` around a list of menu items with a price map beside it, and adds four experiments of its own — slice growth, slice aliasing, map lookup, and structs — each run on its own with `go run <file>.go` from `menu-experiments/`.
+`menu/main.go` holds the [[languages/02-go/02-language-fundamentals|lesson 02]] program: portions counted, a bill split by `divide`, the day switched on, a pointer changing the count. `menu-experiments/` holds the five standalone programs from that lesson. This lesson rewrites `main.go` around a list of menu items with a price map beside it, and adds four experiments of its own — slice growth, slice aliasing, map lookup, and structs — each run on its own with `go run <file>.go` from `menu-experiments/`.
 
 ## Terms used in this lesson
 <!-- bite: 2bae2c01-78f2-493b-8b73-f0d5656707a5 -->

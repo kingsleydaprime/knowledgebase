@@ -423,4 +423,4 @@ But look at what we keep repeating. Every route that takes an ID does the same "
 <!-- bite: 45311ede-7c09-41be-b562-8eece45e2b1e -->
 
 - **Not run yet:** written from [[backend/frameworks/express/02-the-core-backend/003-routing|Routing]] in FastAPI idiom, against the in-memory state Routing itself created, and not run. The route-order claim here (an `int` converter rejects `"specials"`; a `str` slot swallows it) is asserted in `scripts/diagrams/backend_fastapi.py` and is on the live-check list for this batch.
-- **Level:** Beginner. Lesson 03 of [[backend/frameworks/fastapi/index|FastAPI]]. Covers routes for every common method, path parameters and converters, query parameters, JSON bodies as Pydantic models, status codes, route order, and `APIRouter`.
+- **Level:** Beginner. Part of [[backend/frameworks/fastapi/index|FastAPI]]. Covers routes for every common method, path parameters and converters, query parameters, JSON bodies as Pydantic models, status codes, route order, and `APIRouter`.

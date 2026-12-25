@@ -4,7 +4,7 @@ id: caf0d517-2223-426d-9ce0-3c1cb789c54f
 
 # Capstone 2: Threads, the C Boundary and the Report
 
-**This part prices the parsed orders on scoped threads, totals them through lesson 15's real C library, and writes the report atomically.**
+**This part prices the parsed orders on scoped threads, totals them through [[languages/03-rust/15-unsafe-and-ffi|lesson 15]]'s real C library, and writes the report atomically.**
 
 ## Before you start
 <!-- bite: 3ef256f3-0a4c-4e47-ab20-8e56573e0241 -->
@@ -134,12 +134,12 @@ mod tests {
 ## Why threads here, and the tokio check
 <!-- bite: 71312c64-827c-4e7a-aa02-29b3b393fd96 -->
 
-Lesson 14's async shapes exist for work that waits: many slow replies landing on few workers. This pipeline waits on nothing — the input is a local file already read whole, and pricing is arithmetic. Before settling on threads, the cache was checked once on the authoring machine with a throwaway `tokio = { version = "1", features = ["full"] }` probe built with `cargo run --offline`: it resolved tokio $1.54.1$ from the local cache, the same version lesson 14 ran. The verdict stands as a decision, not a limitation: the cache could support the async shape, and the programme declines it, because a runtime whose loop exists to wait has nothing to wait for here, while scoped threads borrow the slice and join in order with no dependency at all.
+[[languages/03-rust/14-async-and-tokio|Lesson 14]]'s async shapes exist for work that waits: many slow replies landing on few workers. This pipeline waits on nothing — the input is a local file already read whole, and pricing is arithmetic. Before settling on threads, the cache was checked once on the authoring machine with a throwaway `tokio = { version = "1", features = ["full"] }` probe built with `cargo run --offline`: it resolved tokio $1.54.1$ from the local cache, the same version [[languages/03-rust/14-async-and-tokio|lesson 14]] ran. The verdict stands as a decision, not a limitation: the cache could support the async shape, and the programme declines it, because a runtime whose loop exists to wait has nothing to wait for here, while scoped threads borrow the slice and join in order with no dependency at all.
 
 ## Step 2: the C side, reused
 <!-- bite: 1ea57378-2213-4b12-8c88-1988642018db -->
 
-Save as `billroom/core/bill_pricing.c`. This is lesson 15's demo library minus the doubling function the capstone never calls: a total over a price array, and a price lookup by dish name returning $-1$ for an unknown dish:
+Save as `billroom/core/bill_pricing.c`. This is [[languages/03-rust/15-unsafe-and-ffi|lesson 15]]'s demo library minus the doubling function the capstone never calls: a total over a price array, and a price lookup by dish name returning $-1$ for an unknown dish:
 
 ```c
 #include <string.h>
@@ -166,7 +166,7 @@ long bill_price_for(const char *dish) {
 ## Step 3: the build script, lesson 15's flags unchanged
 <!-- bite: 3e947ffc-3797-4a7c-ab37-cd44fece01d4 -->
 
-Save as `billroom/core/build.rs`. It compiles the C file with `cc`, archives it, and tells Cargo where to link it — the lesson 15 shape verbatim, `-fPIC` included, because without position-independent code the linker refuses the object:
+Save as `billroom/core/build.rs`. It compiles the C file with `cc`, archives it, and tells Cargo where to link it — the [[languages/03-rust/15-unsafe-and-ffi|lesson 15]] shape verbatim, `-fPIC` included, because without position-independent code the linker refuses the object:
 
 ```rust
 use std::process::Command;
@@ -431,7 +431,7 @@ fn main() {
 ## Worked build: eleven tests, one report, no temp file
 <!-- bite: 130496e0-6e7d-498f-af36-9e25312d5492 -->
 
-Run both commands from inside `billroom/`. The build script compiles the C library as part of the build, with the machine's `cc` — GCC $16.2.1$ on the authoring machine, the same compiler lesson 15 used:
+Run both commands from inside `billroom/`. The build script compiles the C library as part of the build, with the machine's `cc` — GCC $16.2.1$ on the authoring machine, the same compiler [[languages/03-rust/15-unsafe-and-ffi|lesson 15]] used:
 
 ```bash
 cargo test --offline
@@ -574,7 +574,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   $3900$. First the multiplication: $2 \times 1500 = 3000$. Then the addition: $3000 + 900 = 3900$ — the same $3900$ lesson 15's C demo totalled.
+   $3900$. First the multiplication: $2 \times 1500 = 3000$. Then the addition: $3000 + 900 = 3900$ — the same $3900$ [[languages/03-rust/15-unsafe-and-ffi|lesson 15]]'s C demo totalled.
 
    </details>
 
@@ -658,12 +658,12 @@ billroom/
 ## Tradeoffs, limits and extensions
 <!-- bite: dd4b7fe2-e800-402f-b5fc-d51f2e900c52 -->
 
-Threads were chosen over the async shape for a stated reason, not a default: the cache check showed tokio $1.54.1$ resolving offline, and the programme still declines it, because nothing here waits — a runtime is machinery for waiting cheaply, and adding it would be ceremony around arithmetic. The honest limits are elsewhere. The price menu now exists in two places, Rust and C, held together by a test rather than by construction; a single-sourced design would generate one side from the other, which is a practice-scale change, not capstone scope. And the C total is computed by an unoptimised C object, exactly as lesson 15 built it — what that costs, measured, is the next lesson's subject.
+Threads were chosen over the async shape for a stated reason, not a default: the cache check showed tokio $1.54.1$ resolving offline, and the programme still declines it, because nothing here waits — a runtime is machinery for waiting cheaply, and adding it would be ceremony around arithmetic. The honest limits are elsewhere. The price menu now exists in two places, Rust and C, held together by a test rather than by construction; a single-sourced design would generate one side from the other, which is a practice-scale change, not capstone scope. And the C total is computed by an unoptimised C object, exactly as [[languages/03-rust/15-unsafe-and-ffi|lesson 15]] built it — what that costs, measured, is the next lesson's subject.
 
 ## Before moving on
 <!-- bite: 1e58a7d8-bae1-4190-8325-4221a8ecc1af -->
 
-`billroom/` now runs end to end: tickets read, priced in parallel in file order, totalled in C to the same $7000$, and written so no crash can tear the report. What it lacks is proof from outside the modules and a stopwatch on its own claims — integration tests against the public API, and the measured pass that lesson 18's discipline demands before any number is quoted.
+`billroom/` now runs end to end: tickets read, priced in parallel in file order, totalled in C to the same $7000$, and written so no crash can tear the report. What it lacks is proof from outside the modules and a stopwatch on its own claims — integration tests against the public API, and the measured pass that [[languages/03-rust/18-performance-and-zero-cost|lesson 18]]'s discipline demands before any number is quoted.
 
 **Next:** [[languages/03-rust/21-capstone-3-tests-measurement-and-handover|21 — Capstone 3: Tests, Measurement and Handover]]. The integration suite, the bench harness, one measured optimisation, and the handover specced for independent work.
 
@@ -677,5 +677,5 @@ Threads were chosen over the async shape for a stated reason, not a default: the
 ## About this lesson
 <!-- bite: 67cab30f-49ec-485c-861d-b0bb44df140a -->
 
-- **Run-verified:** the stage built in this lesson was compiled and run on the authoring machine with rustc and cargo 1.96.0 in the scratch `billroom/` tree: `cargo test --offline` passed $11$ unit tests — two each from `menu`, `enrich`, `ffi_pricing` and `report`, three from `orders` — plus the one doc test on `total_via_c`; `cargo run --offline -p billroom -- orders.txt report.txt` printed the seven report lines quoted and wrote `report.txt`, with both totals at $7000$ and no `report.tmp` left in the folder. The C library was compiled by the printed `build.rs` invoking `cc (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)` with `-fPIC` and no optimisation flag, lesson 15's flags unchanged. The tokio verdict was checked once, by building a throwaway probe with `tokio = { version = "1", features = ["full"] }` under `cargo run --offline`: tokio $1.54.1$ resolved from the local cache and ran — the same version lesson 14 ran — and the programme declines it for the stated reason that nothing here waits. `lib.rs` and `main.rs` are printed here in their final capstone versions, superseding capstone 1's.
+- **Run-verified:** the stage built in this lesson was compiled and run on the authoring machine with rustc and cargo 1.96.0 in the scratch `billroom/` tree: `cargo test --offline` passed $11$ unit tests — two each from `menu`, `enrich`, `ffi_pricing` and `report`, three from `orders` — plus the one doc test on `total_via_c`; `cargo run --offline -p billroom -- orders.txt report.txt` printed the seven report lines quoted and wrote `report.txt`, with both totals at $7000$ and no `report.tmp` left in the folder. The C library was compiled by the printed `build.rs` invoking `cc (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)` with `-fPIC` and no optimisation flag, [[languages/03-rust/15-unsafe-and-ffi|lesson 15]]'s flags unchanged. The tokio verdict was checked once, by building a throwaway probe with `tokio = { version = "1", features = ["full"] }` under `cargo run --offline`: tokio $1.54.1$ resolved from the local cache and ran — the same version [[languages/03-rust/14-async-and-tokio|lesson 14]] ran — and the programme declines it for the stated reason that nothing here waits. `lib.rs` and `main.rs` are printed here in their final capstone versions, superseding capstone 1's.
 - **Level:** Intermediate → Advanced, as capstone part 2 of 3. **Covers:** threaded enrichment, the safe FFI wrapper, and the atomic report — the working pipeline. `[reference]` material, run-verified as above; no production Rust build is claimed.

@@ -20,7 +20,7 @@ You go through the stages in order across the last four lessons: transforms prod
 ## What the GPU graphics pipeline is
 <!-- bite: 1914452a-0726-4100-a446-97c6eabaf7b4 -->
 
-Lessons 28 to 31 ran the steps one at a time. How does a graphics card run them all at once? It gives each stage its own place in a line, so they all work at the same time on different triangles. Some stages are fixed, and some are written by programmers. Every game on a phone, console or PC goes through this pipeline for every frame it shows.
+[[computer-graphics/28-the-transform-pipeline|Lesson 28]] to [[computer-graphics/31-textures-and-sampling|lesson 31]] ran the steps one at a time. How does a graphics card run them all at once? It gives each stage its own place in a line, so they all work at the same time on different triangles. Some stages are fixed, and some are written by programmers. Every game on a phone, console or PC goes through this pipeline for every frame it shows.
 
 Next: the stages, in order.
 
@@ -70,14 +70,14 @@ A restaurant kitchen on a Friday night: a prep cook portions ingredients (vertex
 
 **Formula.** Vertex-shader invocations $=$ stored vertices (indexed sharing means a shared vertex transforms once). Fragment-shader invocations $=$ covered fragments $=$ triangles $\times$ fragments per triangle, after clipping and culling.
 
-**Knowns:** the cube of lesson 26, worked example 3: stored with attributes split, $24$ vertices, $12$ triangles. Suppose it projects small: every triangle covers $21$ pixel centres (the count from lesson 29's filled triangle). Assume every triangle passes clipping and back-face culling.
+**Knowns:** the cube of [[computer-graphics/26-geometry-and-meshes|lesson 26]], worked example 3: stored with attributes split, $24$ vertices, $12$ triangles. Suppose it projects small: every triangle covers $21$ pixel centres (the count from [[computer-graphics/29-rasterisation|lesson 29]]'s filled triangle). Assume every triangle passes clipping and back-face culling.
 
 **Unknowns:** vertex-shader invocations $= ?$; fragments produced $= ?$; fragment-shader invocations $= ?$
 
 ## Worked example 1 continued: 24 into the front, 252 out of the back
 <!-- bite: b7211515-01c0-4228-b3fe-9c19d6f9185d -->
 
-**Put in the values.** Vertex shader: once per stored vertex $= \mathbf{24}$ invocations. (Non-indexed storage would have made it $36$ before the vertex cache — lesson 26's counts again.)
+**Put in the values.** Vertex shader: once per stored vertex $= \mathbf{24}$ invocations. (Non-indexed storage would have made it $36$ before the vertex cache — [[computer-graphics/26-geometry-and-meshes|lesson 26]]'s counts again.)
 
 Fixed-function clip/cull: $12$ triangles in, $12$ out by assumption. Rasteriser: $12 \times 21 = \mathbf{252}$ fragments.
 
@@ -207,7 +207,7 @@ Worst case is a checkerboard branch (half the lanes each way): both paths run in
 
 **Put in the values.** Per-object: $\mathbf{1}$ invocation. Per-vertex: $\mathbf{3}$. Per-fragment: $\mathbf{50000}$.
 
-Ratio, fragment against vertex: $50000 / 3 \approx \mathbf{16667\times}$ more invocations — the "100× reduction" of the rule above is the modest version, for a triangle covering a few hundred fragments. The catch is in the saying: per-vertex work is then *interpolated* across the triangle, exact only for quantities linear in screen space (lesson 29's perspective correction aside). Moving work upstream buys the ratio and sells exactness; the art is knowing which calculations survive interpolation.
+Ratio, fragment against vertex: $50000 / 3 \approx \mathbf{16667\times}$ more invocations — the "100× reduction" of the rule above is the modest version, for a triangle covering a few hundred fragments. The catch is in the saying: per-vertex work is then *interpolated* across the triangle, exact only for quantities linear in screen space ([[computer-graphics/29-rasterisation|lesson 29]]'s perspective correction aside). Moving work upstream buys the ratio and sells exactness; the art is knowing which calculations survive interpolation.
 
 ## Resource binding
 <!-- bite: 3e86aa0a-a7a5-4591-86e1-fda7a1ac1198 -->
@@ -347,7 +347,7 @@ Caveat, honestly: the test separates CPU-submission from fragment throughput. It
 
 4. **Writing a buffer the GPU is still reading.** With $N$ copies and lag $L$, safety needs $N > L$ (worked example 4). Double buffering under a 2-frame lag corrupts intermittently — exactly when the scene gets busy.
 5. **Skipping barriers and validation.** A missing barrier is a race that can pass on one vendor and corrupt on another. Validation layers on in development, always.
-6. **Reaching for `discard` casually.** It disables early-Z (lesson 29), so hidden fragments run the full shader. Alpha testing is sometimes worth it; it is never free.
+6. **Reaching for `discard` casually.** It disables early-Z ([[computer-graphics/29-rasterisation|lesson 29]]), so hidden fragments run the full shader. Alpha testing is sometimes worth it; it is never free.
 
 ## Limits: what the pipeline cannot hide
 <!-- bite: ce82fe65-6368-4386-91e7-c5c780983bd8 -->

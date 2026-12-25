@@ -9,7 +9,7 @@ id: 9a55578c-ebfa-4df3-b8c1-e46d988e0f69
 ## Before you start
 <!-- bite: d20bd91f-1a1a-4c46-815f-daa7742324e0 -->
 
-You have lesson 10's game: goat, puffs, hurts and stomps all firing Ada's custom events, but in silence. [[game-development/15-game-audio|Core lesson 15]] covered buses and decibels as ideas.
+You have [[game-development/engines/unreal/10-goats|lesson 10]]'s game: goat, puffs, hurts and stomps all firing Ada's custom events, but in silence. [[game-development/15-game-audio|Core lesson 15]] covered buses and decibels as ideas.
 
 After this lesson you will be able to:
 
@@ -223,5 +223,5 @@ You're done when the loop plays under the effects, each one-shot fires from its 
 <!-- bite: 7b430259-a0db-49b0-90ee-0033954af8be -->
 
 - **Not run yet:** written from memory of Unreal Engine 5 and not run, so asset names may differ a little between versions. The WAV script is plain Python and its output is deterministic.
-- **Level:** beginner. Lesson 11 of [[game-development/engines/unreal/index|Unreal Engine]].
+- **Level:** beginner. Part of [[game-development/engines/unreal/index|Unreal Engine]].
 - **Written:** 2026-12-12.

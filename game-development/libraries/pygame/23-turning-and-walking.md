@@ -9,7 +9,7 @@ id: eed7c57e-1de6-4c41-81e6-8f6c793a98f1
 ## Before you start
 <!-- bite: 24a75ea2-4228-4864-9b57-eb193a399960 -->
 
-You have [[game-development/libraries/pygame/22-walls-in-perspective|Walls in Perspective]]: a fixed view down the top walkway. The rotation is the 2D rotation from Rooftop Runner's world, applied to a direction instead of a sprite; the timing is [[game-development/libraries/pygame/03-the-game-loop-1|The Game Loop 1]]'s delta time, which this lesson returns to after the fixed timestep of lessons 04–10.
+You have [[game-development/libraries/pygame/22-walls-in-perspective|Walls in Perspective]]: a fixed view down the top walkway. The rotation is the 2D rotation from Rooftop Runner's world, applied to a direction instead of a sprite; the timing is [[game-development/libraries/pygame/03-the-game-loop-1|The Game Loop 1]]'s delta time, which this lesson returns to after the fixed timestep of [[game-development/libraries/pygame/04-the-game-loop-2|lesson 04]]–[[game-development/libraries/pygame/10-jumping-that-feels-good|lesson 10]].
 
 After this lesson you will be able to:
 
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What turning and walking are
 <!-- bite: f165aff2-f6d1-4fcb-9e77-085907b89b16 -->
 
-How does Ada look round and walk? At 2 cells a second (the Canvas Ada's 4 m/s in 2 m cells) and a turn rate of 2.4 radians a second, Ada can now look and walk down the market's walkways — straight through stalls, which lesson 24 fixes properly. Rows increase downwards on this map, so a positive angle turns clockwise as seen from above: east rotates to south.
+How does Ada look round and walk? At 2 cells a second (the Canvas Ada's 4 m/s in 2 m cells) and a turn rate of 2.4 radians a second, Ada can now look and walk down the market's walkways — straight through stalls, which [[game-development/libraries/pygame/24-colliding-with-stalls|lesson 24]] fixes properly. Rows increase downwards on this map, so a positive angle turns clockwise as seen from above: east rotates to south.
 
 ## Terms used in this lesson
 <!-- bite: e4228691-0adc-4cd2-920c-cb508f29a429 -->
@@ -154,7 +154,7 @@ market-maze-pygame/
 
 1. **Rotating the direction but not the plane.** The view shears a little more every frame and the walls smear. Both vectors, same angle, every time — that pair is the whole camera.
 2. **Moving before turning.** Step order decides whether a turning walk curves or sidesteps. Turn first (as `step` does): hold up + right and she drives in an arc.
-3. **Fixed per-frame movement.** `x += 2` a frame is 120 cells a second on a 60 Hz screen and 288 on a 144 Hz one — lesson 03's crawl, in 3D. Speed × `dt`, always.
+3. **Fixed per-frame movement.** `x += 2` a frame is 120 cells a second on a 60 Hz screen and 288 on a 144 Hz one — [[game-development/libraries/pygame/03-the-game-loop-1|lesson 03]]'s crawl, in 3D. Speed × `dt`, always.
 
 ## Check your understanding
 <!-- bite: db60c929-91e8-47a9-8328-642f5fdadd48 -->
@@ -196,5 +196,5 @@ You're done when she turns and walks by the arrows at any frame rate, the rotati
 ## About this lesson
 <!-- bite: c3f8ff3e-ae61-43b7-a27e-3fd1b3989236 -->
 
-- **Level:** beginner. Lesson 23 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/25-moving-relative-to-the-camera/index|Canvas and Three.js 24]] — there "forward" is away from a third-person camera; here it is her own facing vector.
+- **Level:** beginner. Part of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/25-moving-relative-to-the-camera/index|Canvas and Three.js 24]] — there "forward" is away from a third-person camera; here it is her own facing vector.
 - **Written:** 2026-12-12.

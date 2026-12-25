@@ -205,7 +205,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: 2e2b1c90-7a86-46ab-bd7d-cba9bb33f21d -->
 
-You can explain emergence, cooperation, symbiosis, self-organisation and adaptation, and apply Hamilton's rule and relative fitness. **Next:** [[bio-inspired-computing/03-biological-neural-networks|03 — Biological Neural Networks]] (lesson 02, on embodiment, is not written yet).
+You can explain emergence, cooperation, symbiosis, self-organisation and adaptation, and apply Hamilton's rule and relative fitness. **Next:** [[bio-inspired-computing/03-biological-neural-networks|03 — Biological Neural Networks]] ([[bio-inspired-computing/02-embodiment|lesson 02]], on embodiment, is not written yet).
 
 ## Related
 <!-- bite: 3e192f0a-0593-46e3-9c21-68e91a02362d -->

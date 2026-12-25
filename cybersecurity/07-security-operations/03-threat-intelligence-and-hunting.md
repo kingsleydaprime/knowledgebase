@@ -27,7 +27,7 @@ After this lesson you will be able to:
 ## What threat intelligence and hunting are
 <!-- bite: 254cd596-0748-4811-a6c0-176a811970bd -->
 
-Detection (lesson 2) catches what you already wrote a rule for. But the best attackers ([[cybersecurity/01-fundamentals/03-attacker-and-hacker-types|APTs]]) move "low and slow" and never trip a signature. Two things close that gap.
+Detection ([[cybersecurity/07-security-operations/02-logging-siem-and-detection|lesson 2]]) catches what you already wrote a rule for. But the best attackers ([[cybersecurity/01-fundamentals/03-attacker-and-hacker-types|APTs]]) move "low and slow" and never trip a signature. Two things close that gap.
 
 **Threat intelligence** is organised knowledge about adversaries — who targets your industry, what infrastructure they use, what indicators to watch for — so you defend against *known* behaviour proactively instead of reacting blindly. **Threat hunting** is the active side: assuming a breach has already happened and going to look for it, guided by that intelligence. Tying them together is a set of **frameworks** that give the whole field a shared language for attacker behaviour — and by the end you'll have spoken that language about your own earlier labs.
 
@@ -119,7 +119,7 @@ You've already *performed* a chain of attacks in this course. Naming them in ATT
 
 The gap is **Lateral Movement** and **Persistence** — you got *in* and got *credentials*, but a real adversary then spreads to other machines and installs a way back. That's not a flaw in your labs; it's what the later [[cybersecurity/12-active-directory/index|Active Directory]] section covers, and ATT&CK is exactly how you'd notice the gap.
 
-This map is also a *defender's to-do list*. Each technique ID links to ATT&CK's page of **detections and mitigations** for it. `T1110.003` (spraying) tells you to detect distinct-users-per-IP — which is precisely the rule you wrote in lesson 2. The framework turns "we got attacked" into "here are the twelve specific things to detect", in a vocabulary every tool and report shares.
+This map is also a *defender's to-do list*. Each technique ID links to ATT&CK's page of **detections and mitigations** for it. `T1110.003` (spraying) tells you to detect distinct-users-per-IP — which is precisely the rule you wrote in [[cybersecurity/07-security-operations/02-logging-siem-and-detection|lesson 2]]. The framework turns "we got attacked" into "here are the twelve specific things to detect", in a vocabulary every tool and report shares.
 
 ## Worked example: run one hunt
 <!-- bite: 7f1fdad6-20ad-4937-974b-0aa678035e4c -->
@@ -135,7 +135,7 @@ grep "Failed password" /var/log/auth.log \
   | sort -u | awk '{c[$1]++} END{for(i in c) if(c[i]>=5) print c[i]" distinct users from "i}'
 ```
 
-If a row comes back, the hypothesis is **confirmed** — go to [[cybersecurity/07-security-operations/04-incident-response|incident response]]. Either way, the hunt's real output is the *rule*: you just proved the query works, so promote it to a standing Sigma detection (lesson 2) and you never hunt for spraying by hand again. That promotion — hunt once, detect forever — is the entire point.
+If a row comes back, the hypothesis is **confirmed** — go to [[cybersecurity/07-security-operations/04-incident-response|incident response]]. Either way, the hunt's real output is the *rule*: you just proved the query works, so promote it to a standing Sigma detection ([[cybersecurity/07-security-operations/02-logging-siem-and-detection|lesson 2]]) and you never hunt for spraying by hand again. That promotion — hunt once, detect forever — is the entire point.
 
 ## Common pitfalls and traps
 <!-- bite: c2ae9505-d25d-43bd-9341-058db30006f2 -->
@@ -144,7 +144,7 @@ If a row comes back, the hypothesis is **confirmed** — go to [[cybersecurity/0
 2. **A hunt with no hypothesis.** "Let me look around the logs" finds nothing. State what technique you're hunting and what its evidence would look like *before* you query.
 3. **Finding something and not writing a rule.** An un-promoted hunt finding means you'll hunt the same thing again next month. Always end a hunt by automating it.
 4. **Treating ATT&CK as trivia.** Its value is operational: every technique links to concrete detections and mitigations. Use it as a checklist, not a glossary.
-5. **Hunting without good telemetry.** You can't hunt in data you don't collect. Hunting depends on the logging foundation from lesson 2.
+5. **Hunting without good telemetry.** You can't hunt in data you don't collect. Hunting depends on the logging foundation from [[cybersecurity/07-security-operations/02-logging-siem-and-detection|lesson 2]].
 
 ## Check your understanding
 <!-- bite: 7617a535-dce5-47e1-a0fe-bda79af6274d -->

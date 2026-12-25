@@ -5,7 +5,7 @@ status: stub
 
 # Introduction to Embedded C
 
-**Not written yet. This lesson will cover what Embedded C is, what you will build with it, and what to ready before lesson 01.**
+**Not written yet. This lesson will cover what Embedded C is, what you will build with it, and what to ready before [[embedded/tools/embedded-c/01-installing-and-setting-up-embedded-c|lesson 01]].**
 
 ## About this lesson
 <!-- bite: 72b90d09-29c6-4ed6-b8b0-625668ba2be9 -->

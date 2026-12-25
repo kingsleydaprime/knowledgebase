@@ -9,20 +9,20 @@ id: d1e2675e-371c-412a-af23-d92ac03b32a8
 ## Before you start
 <!-- bite: 94315bb6-d22c-4bd3-bef8-8da9d1233cca -->
 
-Before lesson 01, you will need:
+Before [[databases/engines/redis/01-installing-redis-and-connecting|lesson 01]], you will need:
 
 - a terminal you can type commands into;
 - Docker (or Podman, written `podman` where Docker appears below), so Redis can run in a container instead of being installed as a system service;
 - the theory counterparts first: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] explains why a database beats files, and [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]] owns the key-value model as an idea, including the session key with a lifetime counted in seconds. This subject teaches what Redis does with those ideas, and links back instead of repeating them.
 
-You do not need a programming language for lesson 01.
+You do not need a programming language for [[databases/engines/redis/01-installing-redis-and-connecting|lesson 01]].
 
 By the end of this lesson you can:
 
 1. say what Redis is for, in your own words;
-2. name the route through lessons 01 to 19;
+2. name the route through [[databases/engines/redis/01-installing-redis-and-connecting|lesson 01]] to [[databases/engines/redis/19-from-a-backend-2|lesson 19]];
 3. say what you will have built by the end of the subject;
-4. know what to have ready before lesson 01.
+4. know what to have ready before [[databases/engines/redis/01-installing-redis-and-connecting|lesson 01]].
 
 ## What Redis is
 <!-- bite: efa97c52-43c5-43b6-8c4f-0ce50ecc828c -->
@@ -45,11 +45,11 @@ Picture the whiteboard on the wall of the Mama Put kitchen, right beside the ord
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Everything lives in memory.** That is why it is so fast, and why it usually sits beside a main database as a cache rather than replacing it (lessons 10 and 18).
-2. **Every value sits under a key, and values have shapes.** A key can hold plain text, a list, a set, a ranking, a small record or a stream of events (lesson 02).
-3. **You find things by key name, not by searching.** There are no queries across the data, so choosing good key names is most of the design (lesson 06).
-4. **Commands run one at a time.** Redis finishes each command before starting the next, so a counter never loses a count when many people update it at once (lesson 08).
-5. **Saving to disk is a choice you make.** It can take snapshots, keep a record of every write, or neither, and a cache can afford to lose its data while a queue cannot (lessons 10 and 14).
+1. **Everything lives in memory.** That is why it is so fast, and why it usually sits beside a main database as a cache rather than replacing it ([[databases/engines/redis/10-how-it-stores-data-1|lesson 10]] and [[databases/engines/redis/18-from-a-backend-1|lesson 18]]).
+2. **Every value sits under a key, and values have shapes.** A key can hold plain text, a list, a set, a ranking, a small record or a stream of events ([[databases/engines/redis/02-modelling-the-data-1|lesson 02]]).
+3. **You find things by key name, not by searching.** There are no queries across the data, so choosing good key names is most of the design ([[databases/engines/redis/06-indexes-1|lesson 06]]).
+4. **Commands run one at a time.** Redis finishes each command before starting the next, so a counter never loses a count when many people update it at once ([[databases/engines/redis/08-transactions-and-concurrency-1|lesson 08]]).
+5. **Saving to disk is a choice you make.** It can take snapshots, keep a record of every write, or neither, and a cache can afford to lose its data while a queue cannot ([[databases/engines/redis/10-how-it-stores-data-1|lesson 10]] and [[databases/engines/redis/14-backups-and-recovery-1|lesson 14]]).
 
 ## What you'll learn in this subject
 <!-- bite: 7f809e43-a977-4e5c-b726-afd52de42758 -->
@@ -105,7 +105,7 @@ Try each one before you open the answer.
 
 Redis is the in-memory helper this subject builds beside Mama Put's PostgreSQL order book, from a first connection through modelling, querying, findability, grouped commands, saving, copies, recovery and operating it, to use from a backend.
 
-Done when: you can summarise in your own words what Redis is for, name the route from lesson 01 to lesson 18, and say what you will have built.
+Done when: you can summarise in your own words what Redis is for, name the route from [[databases/engines/redis/01-installing-redis-and-connecting|lesson 01]] to [[databases/engines/redis/18-from-a-backend-1|lesson 18]], and say what you will have built.
 
 **Next:** [[databases/engines/redis/01-installing-redis-and-connecting|01 — Installing Redis and Connecting]], where you start it on your laptop for the first time.
 

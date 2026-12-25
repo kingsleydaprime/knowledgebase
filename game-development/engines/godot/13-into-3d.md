@@ -9,7 +9,7 @@ id: 21c49588-27eb-458d-9d04-8800e436d470
 ## Before you start
 <!-- bite: 616f57f4-9d70-4f1a-9f56-34250d5e2b4d -->
 
-You have lesson 12's shipped Rooftop Runner in Godot. [[game-development/20-space-and-transforms|Core lesson 20]] explained 3D space and transforms, and the Canvas build's Market Maze (lessons 19–30) is the reference design: same market map, same speeds, same round rules — built the Godot way here.
+You have [[game-development/engines/godot/12-shipping-rooftop-runner|lesson 12]]'s shipped Rooftop Runner in Godot. [[game-development/20-space-and-transforms|Core lesson 20]] explained 3D space and transforms, and the Canvas build's Market Maze ([[game-development/libraries/canvas-threejs/20-into-3d|lesson 20]] to [[game-development/libraries/canvas-threejs/31-shipping-market-maze|lesson 31]]) is the reference design: same market map, same speeds, same round rules — built the Godot way here.
 
 After this lesson you will be able to:
 
@@ -26,7 +26,7 @@ Market Maze begins as a second scene in the same project, with a sky, a sun and 
 
 2D Godot drew nodes where they sat. 3D Godot places every object in a three-dimensional world — position, rotation, scale — and the camera renders whatever its view frustum contains. The **WorldEnvironment** node supplies the sky and ambient light the whole scene shares; a **DirectionalLight3D** is the sun, its parallel rays casting the shadows.
 
-The project renderer stays **Compatibility**, chosen in lesson 01: it is the renderer that exports to the web, which lesson 19 ships on. Forward+ is prettier on desktop but cannot export to browsers — a real tradeoff, made once, kept all course.
+The project renderer stays **Compatibility**, chosen in [[game-development/engines/godot/01-installing-and-setting-up-godot|lesson 01]]: it is the renderer that exports to the web, which [[game-development/engines/godot/19-performance-and-shipping-market-maze|lesson 19]] ships on. Forward+ is prettier on desktop but cannot export to browsers — a real tradeoff, made once, kept all course.
 
 ## Terms used in this lesson
 <!-- bite: c20a1707-9abb-4c54-aaa5-be3fb8e89dd3 -->
@@ -69,7 +69,7 @@ func _process(delta: float) -> void:
 	$SpinBox.rotate_y(delta * 0.8)
 ```
 
-`look_at` points the camera's −Z axis (where a camera looks) at the target; it must be called once the camera is inside the tree, which `_ready()` guarantees. `rotate_y` in `_process` is a purely visual spin — no physics body, so the per-frame function is exactly right, unlike Ada's movement in lesson 03.
+`look_at` points the camera's −Z axis (where a camera looks) at the target; it must be called once the camera is inside the tree, which `_ready()` guarantees. `rotate_y` in `_process` is a purely visual spin — no physics body, so the per-frame function is exactly right, unlike Ada's movement in [[game-development/engines/godot/03-nodes-scenes-and-the-game-loop|lesson 03]].
 
 Press **F6** (run the open scene, not the main scene).
 
@@ -150,5 +150,5 @@ You're done when F6 runs the market scene alone — sky, shadows, ground, spinni
 <!-- bite: cb5c1156-14af-4316-aebd-b58d6fd48355 -->
 
 - **Not run yet:** written from memory of Godot 4 and not run in the editor, so menu names may differ a little between versions.
-- **Level:** beginner. Lesson 13 of [[game-development/engines/godot/index|Godot]].
+- **Level:** beginner. Part of [[game-development/engines/godot/index|Godot]].
 - **Written:** 2026-12-12.

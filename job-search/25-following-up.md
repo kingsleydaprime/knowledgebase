@@ -111,7 +111,7 @@ If they're very active, you can even **start** on LinkedIn: connect, then send y
 ## What to write
 <!-- bite: 41e01582-9ec5-43de-8f79-4f35c1fab087 -->
 
-Don't overthink follow-ups. Bring it back, maybe re-link the proof, and ask again. His examples, for the media buyer from lesson 21:
+Don't overthink follow-ups. Bring it back, maybe re-link the proof, and ask again. His examples, for the media buyer from [[job-search/21-intro-videos|lesson 21]]:
 
 1. **First follow-up:** "Chidi, checking whether you had a chance to watch the short video I sent about your Meta ads plans. I've linked the campaign case study here as well. Would a short conversation to walk through it be useful?"
 2. **Final follow-up:** "Chidi, still keen to help you build the Meta ads channel. Is this something you're looking to bring someone on for next year?"
@@ -125,7 +125,7 @@ If the final follow-up moves to LinkedIn, say why you're there:
 
 "Hi Chidi, I tried reaching you by email earlier, so thought I'd follow up here."
 
-Then repeat your pitch in short, if the tracking shows they didn't see the email. Remember: no hyperlinks in LinkedIn text, so paste links plainly (lesson 24).
+Then repeat your pitch in short, if the tracking shows they didn't see the email. Remember: no hyperlinks in LinkedIn text, so paste links plainly ([[job-search/24-two-messages-worked-through|lesson 24]]).
 
 ## When to stop
 <!-- bite: c96b44be-e2f3-4c3f-acc5-57739efb1a98 -->
@@ -243,7 +243,7 @@ You can explain why silence isn't a no, plan a cadence, read open tracking, chec
 ## About this lesson
 <!-- bite: 12ede415-4ad0-4ca5-8f42-edb789e47405 -->
 
-- **Level:** beginner. Lesson 25 of [[job-search/index|Job Search]], part 6 (outreach).
+- **Level:** beginner. Part of [[job-search/index|Job Search]], part 6 (outreach).
 - **Source:** A Timmy's job search video, Module 6: following up (why, his sample cadence, reading whether emails were seen, LinkedIn for the final message, checking activity through the Reactions tab, his two follow-up examples, the LinkedIn version, and taking your L), and from his tips section Streak for email tracking. His founder is renamed Chidi. The note that tracking isn't perfect, the market picture and the quiz examples are ours.
 - **Pictures:** made by `scripts/diagrams/jobsearch.py`.
 - **Written:** 2026-12-15, in our own words from the video.

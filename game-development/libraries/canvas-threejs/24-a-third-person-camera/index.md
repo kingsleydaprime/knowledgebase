@@ -77,7 +77,7 @@ Closing a fixed share per step, say 10%, would make the camera faster on a 144 H
 ## Step 2: follow Ada
 <!-- bite: 2e641db9-8246-4ff4-b312-0b0266ea2def -->
 
-In `main.ts`, inside the fixed step (Ada doesn't move yet; lesson 25 does that):
+In `main.ts`, inside the fixed step (Ada doesn't move yet; [[game-development/libraries/canvas-threejs/25-moving-relative-to-the-camera/index|lesson 25]] does that):
 
 ```ts
 import { CAM_STIFFNESS, cameraTarget, damp, lookPoint } from "./followcam.ts";
@@ -165,6 +165,6 @@ You're done when the camera follows Ada smoothly and swings round her with Q and
 ## About this lesson
 <!-- bite: 062ec09e-7d14-4efb-8051-00ab3530a9f4 -->
 
-- **Level:** intermediate. Lesson 24 of 31, on Market Maze, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
+- **Level:** intermediate. On Market Maze, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Checked:** the quiz numbers are asserted by `scripts/diagrams/gamedev3d.py`.
 - **Written:** 2026-12-09.

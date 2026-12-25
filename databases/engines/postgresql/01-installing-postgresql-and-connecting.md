@@ -37,7 +37,7 @@ This subject teaches the ideas of the [[databases/index|databases subject]] from
 
 Think of the container as a kitchen Mama Put rents by the hour. The stove, the pots and the notebook all arrive with the kitchen. You do not install a stove on your own dining table; you walk into the kitchen, and the notebook is already open at the right page.
 
-**Where the picture stops working.** A rented kitchen stops existing when the hour ends. A container can be stopped and started again with its data intact, and it can be deleted on purpose. Which of those happened is your choice, and lesson 08 is where you learn to make sure the data survives the choices you did not intend.
+**Where the picture stops working.** A rented kitchen stops existing when the hour ends. A container can be stopped and started again with its data intact, and it can be deleted on purpose. Which of those happened is your choice, and [[databases/engines/postgresql/08-backups-and-recovery|lesson 08]] is where you learn to make sure the data survives the choices you did not intend.
 
 ## 1. Why this lesson exists
 <!-- bite: 2b304663-7967-4806-b111-0c9922abf2ab -->
@@ -48,7 +48,7 @@ Every later lesson in this subject runs SQL against a real server. If the connec
 <!-- bite: 68b39142-03f6-46be-a1a7-a4e13ed9a99c -->
 
 1. **Server**: This is the running PostgreSQL program. It accepts connections, runs SQL and keeps the data. One server can hold many databases.
-2. **Container**: This is a sealed running copy of the server image, with its own writable files. Deleting the container deletes its database unless the data lives in a named volume or a dump; lesson 08 covers keeping data safe.
+2. **Container**: This is a sealed running copy of the server image, with its own writable files. Deleting the container deletes its database unless the data lives in a named volume or a dump; [[databases/engines/postgresql/08-backups-and-recovery|lesson 08]] covers keeping data safe.
 3. **Client**: This is a program that connects to the server and asks it questions. `psql` is the terminal client in this subject.
 4. **Connection**: This is one open conversation between a client and the server. It names a host, a port, a database and a user, for example host `localhost`, port `5433` on the host side, database `mama_put`, user `postgres`.
 5. **Meta-command**: This is a `psql` command starting with a backslash, such as `\l`. It is instructions to `psql` itself, not SQL sent to the database.
@@ -197,7 +197,7 @@ So `\l` on a fresh container shows **4 rows**. The scratch run showed exactly th
 = 2
 ```
 
-The result line is $\mathbf{2}$ on every version, every machine. The time line is $\mathbf{0.269\ ms}$ on the author's scratch container and something else on yours; both can be correct at once. This split, portable answers versus machine-shaped timings, returns in lesson 04, where plan shapes are quoted and execution times are treated as examples, never promises.
+The result line is $\mathbf{2}$ on every version, every machine. The time line is $\mathbf{0.269\ ms}$ on the author's scratch container and something else on yours; both can be correct at once. This split, portable answers versus machine-shaped timings, returns in [[databases/engines/postgresql/04-indexes|lesson 04]], where plan shapes are quoted and execution times are treated as examples, never promises.
 
 ![The timing probe returns 2 everywhere; the scratch time of 0.269 milliseconds belongs to that machine.](images/pg-01-timing-probe.svg)
 
@@ -214,9 +214,9 @@ The result line is $\mathbf{2}$ on every version, every machine. The time line i
 ## Limits: where this setup bends
 <!-- bite: c22743ee-3b6f-4d51-9c9b-69becaf405c6 -->
 
-- **A laptop container is not a production setup.** No high availability, no automated backups, no TLS between client and server. Lessons 07 to 09 name what production adds.
+- **A laptop container is not a production setup.** No high availability, no automated backups, no TLS between client and server. [[databases/engines/postgresql/07-replication-and-scaling|Lesson 07]] to [[databases/engines/postgresql/09-operating-it|lesson 09]] name what production adds.
 - **One published host port means one server at a time on that port.** Use a different host port per scratch server, as the author's checks did.
-- **The volume keeps data, and keeps mistakes.** Stopping the container preserves everything, including a table you dropped by accident. Backups are lesson 08, not the volume.
+- **The volume keeps data, and keeps mistakes.** Stopping the container preserves everything, including a table you dropped by accident. Backups are [[databases/engines/postgresql/08-backups-and-recovery|lesson 08]], not the volume.
 - **Version honesty has a cost.** Statements checked on scratch 16.14 might print differently on 17 even when the meaning is identical. The subject quotes meanings and labels shapes.
 
 ## Check your understanding
@@ -346,4 +346,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 8845d251-5dd0-4289-a6c0-2ca0bb92ee4c -->
 
-**Level:** Beginner. Lesson 01 of the PostgreSQL subject, after [[databases/03-your-first-sql-1|Your First SQL Queries]] in the databases subject. Covers starting the pinned `postgres:17` container with a persistent volume, connecting with `psql`, and the meta-commands used throughout. Checked on scratch PostgreSQL 16.14 (`postgres:16-alpine`): version string shape, identity answers, fresh database list and the timing probe result were reproduced there and are labelled scratch; execution times are machine-shaped examples, and any 17-specific output on your machine is yours to confirm with the same three proof statements.
+**Level:** Beginner. Part of the PostgreSQL subject, after [[databases/03-your-first-sql-1|Your First SQL Queries]] in the databases subject. Covers starting the pinned `postgres:17` container with a persistent volume, connecting with `psql`, and the meta-commands used throughout. Checked on scratch PostgreSQL 16.14 (`postgres:16-alpine`): version string shape, identity answers, fresh database list and the timing probe result were reproduced there and are labelled scratch; execution times are machine-shaped examples, and any 17-specific output on your machine is yours to confirm with the same three proof statements.

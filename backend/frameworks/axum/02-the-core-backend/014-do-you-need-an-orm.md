@@ -11,7 +11,7 @@ id: 6f435f17-b0e3-4d19-91a2-d23c58af2807
 
 You should have finished [[backend/frameworks/axum/02-the-core-backend/011-data-with-postgres-1|Data with PostgreSQL 1]], [[backend/frameworks/axum/02-the-core-backend/012-data-with-postgres-2|Data with PostgreSQL 2]] and [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]]: tables, a pool, hand-written stores, a transaction and the last-plate race all working.
 
-The main track continues at Transactions and Isolation 1 (015) with the sqlx stores you already have. The optional lessons after this one (014a–014d) build the alternatives. Take them in any order or skip them; each one starts from where lesson 013 left you.
+The main track continues at Transactions and Isolation 1 (015) with the sqlx stores you already have. The optional lessons after this one (014a–014d) build the alternatives. Take them in any order or skip them; each one starts from where [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]] left you.
 
 After this lesson you will be able to:
 
@@ -30,7 +30,7 @@ Think of it like washing plates. Right now Mama Put washes every plate by hand: 
 ## Where we stopped
 <!-- bite: 0427c149-c05f-4abb-8225-805804bed897 -->
 
-Lesson 013 left the Mama Put API on Postgres: a `PgPool`, two hand-written stores behind the `MenuStore` and `OrderStore` traits, a transaction that takes portions and writes the order, and the last plate going to exactly one customer. Everything above the stores — services, handlers, tests with real databases — never learned that Postgres exists. Hold on to that. It is the whole reason an ORM detour is cheap from here. [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]] already ended with this question in one paragraph; this lesson answers it, and the four optional ones after it build the answer.
+[[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|Lesson 013]] left the Mama Put API on Postgres: a `PgPool`, two hand-written stores behind the `MenuStore` and `OrderStore` traits, a transaction that takes portions and writes the order, and the last plate going to exactly one customer. Everything above the stores — services, handlers, tests with real databases — never learned that Postgres exists. Hold on to that. It is the whole reason an ORM detour is cheap from here. [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]] already ended with this question in one paragraph; this lesson answers it, and the four optional ones after it build the answer.
 
 ## Terms used in this lesson
 <!-- bite: 411a8b53-9716-477b-b2c7-b462a6f35162 -->
@@ -61,16 +61,16 @@ Be honest about the wins, because they are real:
 ## What it costs you
 <!-- bite: b7688b92-e8d6-482c-b456-a9fe4fcc971b -->
 
-1. **SQL you didn't write and can't easily see.** The queries that matter most here — the guarded `UPDATE` from lesson 013, a careful join, anything that must use an index — are exactly where generated SQL gets in the way. The fix is its query log (good) and its escape hatch (also good, but now you maintain two styles).
+1. **SQL you didn't write and can't easily see.** The queries that matter most here — the guarded `UPDATE` from [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]], a careful join, anything that must use an index — are exactly where generated SQL gets in the way. The fix is its query log (good) and its escape hatch (also good, but now you maintain two styles).
 2. **N+1 with a smile.** `order.dish().await` in a loop reads beautifully and sends a query per order. ORMs make the expensive thing the easy thing; production teams turn the query log on in development and count.
 3. **Magic that fights back.** Updates that silently ignore unset fields, defaults applied somewhere you didn't expect, errors translated into codes you must learn (a SeaORM `DbErr`, a Diesel error wrapping the Postgres code `23503`…). Every ORM has a list of these; the skill is knowing yours.
 4. **Lock-in, Rust-flavoured.** Your schema now lives in entity structs or in `schema.rs`, your queries in their builders. Leaving means rewriting every store — the same stores you were trying to save work in. Diesel adds one more twist: its heart is synchronous, so in a Tokio app you either take the `diesel-async` companion crate (014c does) or run blocking calls on a blocking thread. sqlx and SeaORM are async all the way down; SeaORM even runs on its own sqlx pool under its `DatabaseConnection`.
-5. **A second migration history.** Mama Put already migrated with sqlx's runner (lesson 011) and embeds those files with `sqlx::migrate!()`. Adopting an ORM's migrations without a plan gives you two histories describing one database. Pick one owner deliberately — these detours keep sqlx's migrations and say so out loud.
+5. **A second migration history.** Mama Put already migrated with sqlx's runner ([[backend/frameworks/axum/02-the-core-backend/011-data-with-postgres-1|lesson 011]]) and embeds those files with `sqlx::migrate!()`. Adopting an ORM's migrations without a plan gives you two histories describing one database. Pick one owner deliberately — these detours keep sqlx's migrations and say so out loud.
 
 ## The three choices, in plain words
 <!-- bite: 347ecb80-a19b-4a6f-81c9-d073d9907467 -->
 
-**Staying on sqlx** is not a failure mode. It is what lessons 011–013 built, it is still common in production Rust, and for an API with a handful of stores it is usually the right amount of machinery. You keep full sight of every query, and the compiler checks each one against the real schema — a safety many ORMs in other languages cannot offer at all.
+**Staying on sqlx** is not a failure mode. It is what [[backend/frameworks/axum/02-the-core-backend/011-data-with-postgres-1|lesson 011]]–[[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]] built, it is still common in production Rust, and for an API with a handful of stores it is usually the right amount of machinery. You keep full sight of every query, and the compiler checks each one against the real schema — a safety many ORMs in other languages cannot offer at all.
 
 **Diesel**, with its `diesel-async` companion for Tokio apps, keeps your SQL but types it in Rust. Tables are `table!` declarations in `schema.rs`; queries look like the relational algebra (`dishes.filter(...).select(...)`), and the compiler checks column names and types against that declaration — but nothing checks them against the live database the way `query_as!` does, so `schema.rs` and your migrations must be kept agreeing by you. No relations magic, no generated client, no migration ownership unless you take `diesel_migrations` too. `014c–014d` build it.
 
@@ -99,7 +99,7 @@ Two habits separate teams who get value from an ORM from teams who get bitten: t
 |---|---|---|---|
 | You write | every query, checked against the live database | typed queries over `schema.rs` | method calls on entities |
 | Schema lives in | SQL migrations; structs must match | `table!` declarations you maintain | entity `Model` structs (hand-written or generated) |
-| Migrations | sqlx's runner (lesson 011) | yours, unless you adopt `diesel_migrations` | yours, unless you adopt `sea-orm-migration` |
+| Migrations | sqlx's runner ([[backend/frameworks/axum/02-the-core-backend/011-data-with-postgres-1\|lesson 011]]) | yours, unless you adopt `diesel_migrations` | yours, unless you adopt `sea-orm-migration` |
 | Relations | joins you write | joins you write in the DSL | `find_with_related`, `load_many` |
 | Escape hatch | it is all escape hatch | `sql_query(...).bind(...)` | `raw_sql!`, `Statement::from_sql_and_values` |
 | Async, in Tokio | yes, native | via the diesel-async companion | yes, on its own sqlx pool |
@@ -107,9 +107,9 @@ Two habits separate teams who get value from an ORM from teams who get bitten: t
 ## Common mistakes
 <!-- bite: 040e5b03-bb2a-470f-aa9b-414982f94f7a -->
 
-1. **Adopting an ORM before feeling any pain.** You cannot judge generated SQL you have never had to write. Finish lesson 013 first — which you have.
+1. **Adopting an ORM before feeling any pain.** You cannot judge generated SQL you have never had to write. Finish [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]] first — which you have.
 2. **Letting ORM types leak past the store.** If a service can see an entity `Model` or a `DishRow`, the trait stopped protecting you. Map at the boundary, as `to_dish` does in 014a.
-3. **Building raw SQL by string pasting inside the escape hatch.** SeaORM's `raw_sql!` and Diesel's `.bind()` still parameterise for you; `format!`-ing a customer's text into the statement rebuilds the SQL injection from lesson 012 inside your shiny new ORM.
+3. **Building raw SQL by string pasting inside the escape hatch.** SeaORM's `raw_sql!` and Diesel's `.bind()` still parameterise for you; `format!`-ing a customer's text into the statement rebuilds the SQL injection from [[backend/frameworks/axum/02-the-core-backend/012-data-with-postgres-2|lesson 012]] inside your shiny new ORM.
 4. **Two migration histories.** Decide who owns the schema from now on — sqlx's runner or the ORM's tool — and say so in the project. The next four lessons show both, on tables that already exist, and keep sqlx's.
 5. **Believing the ORM prevents N+1.** It prevents *writing* the join by hand. Counting the queries is still your job ([[backend/05-database-internals/11-orms-and-n-plus-1/index|ORMs and N+1]]).
 
@@ -142,7 +142,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The hybrid: ORM for plain work, the escape hatch for the queries that matter. And the escape hatches here (`raw_sql!`, Diesel's `.bind()`) still parameterise — pasting values in is the injection from lesson 012.
+   The hybrid: ORM for plain work, the escape hatch for the queries that matter. And the escape hatches here (`raw_sql!`, Diesel's `.bind()`) still parameterise — pasting values in is the injection from [[backend/frameworks/axum/02-the-core-backend/012-data-with-postgres-2|lesson 012]].
 
    </details>
 
@@ -203,4 +203,4 @@ You have a spectrum, switch/stay signals, and the hybrid picture. The four optio
 <!-- bite: 4dde1ae1-2777-4b31-a69b-7b86ffda1029 -->
 
 - **Not run yet:** written on 2026-12-12 without executing code (this lesson changes no code; the Practice audit is the learner's to run). Follow the optional arc in your Mama Put project, fix whatever the run shows in the lessons, then delete this line.
-- **Level:** Intermediate. Lesson 14 in [[backend/frameworks/axum/index|Axum]], taken after Data with PostgreSQL 3 (013); the optional lessons 014a–014d fork after it, and the main track continues at 015 with the sqlx stores. Written against the sqlx 0.9 and PostgreSQL 18 setup of lessons 011–013. Library versions for the following lessons — SeaORM 2.0, Diesel 2.4 with diesel-async 0.10 — are pinned in their own "About this lesson" sections; check your installed versions against their docs if a name has moved.
+- **Level:** Intermediate. Part of [[backend/frameworks/axum/index|Axum]], taken after Data with PostgreSQL 3 (013); the optional [[backend/frameworks/axum/02-the-core-backend/014a-seaorm-1-the-menu-store|lesson 014a]]–[[backend/frameworks/axum/02-the-core-backend/014d-diesel-2-orders-joins-and-raw-sql|lesson 014d]] fork after it, and the main track continues at 015 with the sqlx stores. Written against the sqlx 0.9 and PostgreSQL 18 setup of [[backend/frameworks/axum/02-the-core-backend/011-data-with-postgres-1|lesson 011]]–[[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]]. Library versions for the following lessons — SeaORM 2.0, Diesel 2.4 with diesel-async 0.10 — are pinned in their own "About this lesson" sections; check your installed versions against their docs if a name has moved.

@@ -49,7 +49,7 @@ Same LINQ syntax, two very different costs. What changes between `IEnumerable<T>
 **Strong answer covers:**
 
 - `IEnumerable<T>` executes in memory: operators run as C# delegates over objects already hauled home.
-- `IQueryable<T>` composes an expression tree the provider translates to SQL: filtering stays in the database until materialisation — the boundary lesson 04 and ASP.NET Core's data-access lesson both draw.
+- `IQueryable<T>` composes an expression tree the provider translates to SQL: filtering stays in the database until materialisation — the boundary [[languages/07-csharp/04-collections-and-linq|lesson 04]] and ASP.NET Core's data-access lesson both draw.
 - Materialising first inverts it: `ToList()` then `Where` over a $1000$-row table hauls $1000$ rows home to keep $7$ matches — $993$ unwanted rows, modelled from the two query shapes.
 - Query shape is counted the same way: the naive per-order loop costs $1 + 4 = 5$ queries over $4$ orders against $1$ eager query — watch the count, not the wall clock.
 - The EF shapes here are modelled counts over those shapes, labelled as such; the live subject that runs them is linked in the detail.
@@ -109,7 +109,7 @@ Sketch the xUnit shape for the discount switch. What does each case assert?
 
 **Strong answer covers:**
 
-- A fact pins one case: Ready state maps to "notify order ready", Cancelled to "check the refund" — the modelled status facts from lesson 12.
+- A fact pins one case: Ready state maps to "notify order ready", Cancelled to "check the refund" — the modelled status facts from [[languages/07-csharp/12-testing-and-tooling|lesson 12]].
 - A theory carries rows: VIP $1200$ at $0.20$ worth $240$, non-VIP $1200$ at $0.10$ worth $120$, VIP $400$ at $0$, VIP $800$ at $0.10$ worth $80$ — $4$ rows in the model.
 - The boundary belongs beside the rows: exactly $500$ is not over $500$, so it takes the discard arm at $0$; exactly $1000$ takes the $0.10$ arm at $100$.
 - Every spelling here is a labelled fragment: the verdicts are modelled counts asserted in the diagram script, and no `dotnet test` run observed any of them pass or fail.
@@ -127,7 +127,7 @@ public void Discounts(bool isVip, decimal total, string expected)
 
 **Follow-up:** The theory passes locally. What have you actually proved?
 
-**Detail worth adding:** On a real run, that those four inputs produce those outputs through that code — no more. The modelled version here proves the counts cohere: the rows' expected amounts ($240$, $120$, $0$, $80$) are the model's arithmetic over lesson 10's arms. A green run is an observation; a fragment is a prediction in test shape, and the bank labels it so ([[languages/07-csharp/12-testing-and-tooling|note 12]]).
+**Detail worth adding:** On a real run, that those four inputs produce those outputs through that code — no more. The modelled version here proves the counts cohere: the rows' expected amounts ($240$, $120$, $0$, $80$) are the model's arithmetic over [[languages/07-csharp/10-pattern-matching-and-modern-csharp|lesson 10]]'s arms. A green run is an observation; a fragment is a prediction in test shape, and the bank labels it so ([[languages/07-csharp/12-testing-and-tooling|note 12]]).
 
 **Revise:** [[languages/07-csharp/12-testing-and-tooling|Testing and Tooling]].
 

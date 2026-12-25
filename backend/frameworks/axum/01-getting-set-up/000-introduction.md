@@ -47,11 +47,11 @@ The picture stops working on timing, and that difference is the whole point. A k
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Axum runs on Tokio.** Handlers are async functions, so one server can wait on many slow databases and clients at once (lesson 002).
-2. **Extractors pull typed data out of the request.** A handler asks for an order body or a dish id, and Axum parses it or refuses the request before your code runs (lesson 003).
-3. **Middleware comes as layers.** Logging, timeouts and checks are layers wrapped around the routes, borrowed from the Tower library (lesson 004).
-4. **Errors are values.** A handler returns either a reply or an error, and each error type knows which reply it becomes (lessons 009 and 010).
-5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 015 to 018).
+1. **Axum runs on Tokio.** Handlers are async functions, so one server can wait on many slow databases and clients at once ([[backend/frameworks/axum/02-the-core-backend/002-what-axum-is-and-a-first-server|lesson 002]]).
+2. **Extractors pull typed data out of the request.** A handler asks for an order body or a dish id, and Axum parses it or refuses the request before your code runs ([[backend/frameworks/axum/02-the-core-backend/003-routing-and-extractors|lesson 003]]).
+3. **Middleware comes as layers.** Logging, timeouts and checks are layers wrapped around the routes, borrowed from the Tower library ([[backend/frameworks/axum/02-the-core-backend/004-middleware|lesson 004]]).
+4. **Errors are values.** A handler returns either a reply or an error, and each error type knows which reply it becomes ([[backend/frameworks/axum/02-the-core-backend/009-errors-1|lesson 009]] and [[backend/frameworks/axum/02-the-core-backend/010-errors-2|lesson 010]]).
+5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment ([[backend/frameworks/axum/02-the-core-backend/015-transactions-and-isolation-1|lesson 015]] to [[backend/frameworks/axum/02-the-core-backend/018-transactions-and-isolation-4|lesson 018]]).
 
 ## What you will learn in this subject
 <!-- bite: a5910964-675b-497f-bb6f-415f52c989b7 -->

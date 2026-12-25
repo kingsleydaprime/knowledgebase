@@ -205,6 +205,6 @@ You can step velocity and position by hand, explain why the game's jump is a lit
 ## About this lesson
 <!-- bite: 17d31485-a198-4f33-9032-6385ad5b34cb -->
 
-- **Level:** beginner → intermediate. Core lesson 6 of [[game-development/index|Game Development]].
+- **Level:** beginner → intermediate. A core lesson of [[game-development/index|Game Development]].
 - **Checked:** the run steps, the 106.8 and 101.7 px heights, the step-20 apex, 587.9 px/s and the quiz answers are asserted by `scripts/diagrams/gamedev.py`.
 - **Written:** 2026-12-09.

@@ -44,7 +44,7 @@ You can find an opportunity, reach the right person, write to them and follow up
 <!-- bite: 153b358e-0153-4054-8b3c-2518f6f4a19b -->
 
 1. **Operating cadence**: Your operating cadence is how much job search work you do, and on which days: for example, how many opportunities you find at the weekend and how many you send each weekday.
-2. **Qualified opportunity**: A qualified opportunity is one you've checked against your plan and found to be a real fit (lessons 13 and 15), not just any advert.
+2. **Qualified opportunity**: A qualified opportunity is one you've checked against your plan and found to be a real fit ([[job-search/13-advertised-roles-2|lesson 13]] and [[job-search/15-created-opportunities-2|lesson 15]]), not just any advert.
 3. **Next action**: The next action is the one thing you'll do next for an opportunity, such as "follow-up 1 on the 12th", written in your tracker.
 
 ## What you should have by now
@@ -52,9 +52,9 @@ You can find an opportunity, reach the right person, write to them and follow up
 
 Three things, all built earlier:
 
-1. **Your job search plan** (lessons 05 and 06): the roles, industries and company sizes you're aiming at. Treat these criteria as fixed while you run the routine.
-2. **A LinkedIn profile tailored to the plan** (lessons 07 and 08).
-3. **A CV tailored to the plan** (lesson 09), with your portfolio (lesson 10).
+1. **Your job search plan** ([[job-search/05-your-job-search-plan-1|lesson 05]] and [[job-search/06-your-job-search-plan-2|lesson 06]]): the roles, industries and company sizes you're aiming at. Treat these criteria as fixed while you run the routine.
+2. **A LinkedIn profile tailored to the plan** ([[job-search/07-your-linkedin-profile-1|lesson 07]] and [[job-search/08-your-linkedin-profile-2|lesson 08]]).
+3. **A CV tailored to the plan** ([[job-search/09-your-cv|lesson 09]]), with your portfolio ([[job-search/10-your-portfolio-and-proof-of-work|lesson 10]]).
 
 If any of these is missing, go back and finish it first. The routine sends people to your profile; a weak profile wastes every message.
 
@@ -65,12 +65,12 @@ If any of these is missing, go back and finish it first. The routine sends peopl
 
 Every opportunity goes through the same steps:
 
-1. **Find** it: an advert, or a company with no opening (lessons 11 to 15).
+1. **Find** it: an advert, or a company with no opening ([[job-search/11-two-ways-to-find-opportunities|lesson 11]] to [[job-search/15-created-opportunities-2|lesson 15]]).
 2. **Qualify** it: is it a fit, can you do the work, are they open to hiring abroad?
-3. **Find the person** who decides (lesson 18).
-4. **Find and verify** their email (lesson 19).
-5. **Research** the four questions (lessons 16 and 17).
-6. **Send**, then **follow up** (lessons 20 to 25).
+3. **Find the person** who decides ([[job-search/18-finding-the-right-person|lesson 18]]).
+4. **Find and verify** their email ([[job-search/19-finding-contact-details|lesson 19]]).
+5. **Research** the four questions ([[job-search/16-working-out-what-a-company-needs-1|lesson 16]] and [[job-search/17-working-out-what-a-company-needs-2|lesson 17]]).
+6. **Send**, then **follow up** ([[job-search/20-the-four-part-outreach-message|lesson 20]] to [[job-search/25-following-up|lesson 25]]).
 
 Then you go back to step 1. That's the whole job: this loop, over and over, until you have the offer you want.
 
@@ -85,7 +85,7 @@ Record each opportunity in your tracker, with its **next action**, so you never 
 4. How many replies, and how many of them positive?
 5. How many interviews, and how many offers?
 
-This is principle 6 from lesson 03: you run the search on data, not feelings. Lesson 28 shows how to read these numbers.
+This is principle 6 from [[job-search/03-the-six-principles-2|lesson 03]]: you run the search on data, not feelings. [[job-search/28-reading-your-numbers|Lesson 28]] shows how to read these numbers.
 
 ## A sample week
 <!-- bite: bf0a44c6-7ace-4747-b650-53d2569d1bdd -->
@@ -245,7 +245,7 @@ You know what you need before the routine starts, the loop you repeat, what your
 ## About this lesson
 <!-- bite: b4359f4e-39d7-4843-a5f3-fac377be2ef0 -->
 
-- **Level:** beginner. Lesson 26 of [[job-search/index|Job Search]], part 7 (running your job search).
+- **Level:** beginner. Part of [[job-search/index|Job Search]], part 7 (running your job search).
 - **Source:** A Timmy's job search video, Module 7: what you should have by now, the repeated process, tracking each opportunity with its next action, his suggested operating cadence (12 to 15 found at the weekend, 3 sent each weekday, more if you're not working), and his target of at least 100 qualified opportunities in about two months. The 100 target and what it should bring are his expectation, not a guarantee. The farm picture, Ngozi's example and the quiz examples are ours.
 - **Pictures:** made by `scripts/diagrams/jobsearch.py`.
 - **Written:** 2026-12-15, in our own words from the video.

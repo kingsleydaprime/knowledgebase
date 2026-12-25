@@ -9,7 +9,7 @@ id: a4f832c8-532e-45fd-8e43-53de7e626ff7
 ## Before you start
 <!-- bite: 6455addb-7b36-4733-b4b5-1039861b09e5 -->
 
-You have lesson 04's project: Ada runs and stops with `linearVelocity` in `FixedUpdate`, floating at one height because nothing pulls her down yet. [[game-development/10-game-feel|Core lesson 10]] explained coyote time, jump buffering and the jump cut; this lesson writes them in C#.
+You have [[game-development/engines/unity/04-input-and-running|lesson 04]]'s project: Ada runs and stops with `linearVelocity` in `FixedUpdate`, floating at one height because nothing pulls her down yet. [[game-development/10-game-feel|Core lesson 10]] explained coyote time, jump buffering and the jump cut; this lesson writes them in C#.
 
 After this lesson you will be able to:
 
@@ -39,7 +39,7 @@ The timers come to about ten lines of your own code.
 ## Step 1: the jump action
 <!-- bite: 76b0d3cd-8e4f-48cf-b8cd-a431b8f05ffe -->
 
-Add a third action beside the two from lesson 04 — `jump`, `InputActionType.Button`, bindings `<Keyboard>/space` and `<Keyboard>/w`. Its full wiring is in Step 3's listing; the one new idea is the callbacks:
+Add a third action beside the two from [[game-development/engines/unity/04-input-and-running|lesson 04]] — `jump`, `InputActionType.Button`, bindings `<Keyboard>/space` and `<Keyboard>/w`. Its full wiring is in Step 3's listing; the one new idea is the callbacks:
 
 ```csharp
 _jump = new InputAction("jump", InputActionType.Button, binding: "<Keyboard>/space");
@@ -64,7 +64,7 @@ _jump.Enable();
 A jump needs a floor, and the level is next lesson. So add a temporary one, on a Ground layer (the grounded test needs a layer to ask about):
 
 1. **Project Settings → Tag Manager → Layers**: click the empty slot under Layer 8 and name it `Ground`.
-2. In `Main.unity`, create an empty GameObject named `TestFloor`. Add a **Box Collider 2D**, set **Size** to $(6.4,\ 0.16)$, and set the GameObject's **Position** to $(3.2,\ 0.88,\ 0)$, so its top edge is at $0.88 + 0.08 = 0.96$ — exactly where Ada's feet already are — spanning the whole view width with no drawing. Set its **Layer** (top of the Inspector) to **Ground**. It stays invisible; the tile level in lesson 06 replaces it and it is deleted then.
+2. In `Main.unity`, create an empty GameObject named `TestFloor`. Add a **Box Collider 2D**, set **Size** to $(6.4,\ 0.16)$, and set the GameObject's **Position** to $(3.2,\ 0.88,\ 0)$, so its top edge is at $0.88 + 0.08 = 0.96$ — exactly where Ada's feet already are — spanning the whole view width with no drawing. Set its **Layer** (top of the Inspector) to **Ground**. It stays invisible; the tile level in [[game-development/engines/unity/06-the-level-as-a-tilemap|lesson 06]] replaces it and it is deleted then.
 
 **Done when** Ada, gravity now on in Step 3, lands on the invisible floor and stays there — she stops at the bottom of the sky instead of floating.
 
@@ -278,5 +278,5 @@ You're done when a held jump peaks near 1 unit, a tap is visibly lower, and you 
 <!-- bite: 0e391ff4-837f-4c15-a640-e0e219fd7940 -->
 
 - **Not run yet:** written from memory of Unity 6 and not run, so menu names may differ a little between versions. The jump heights are asserted by `scripts/diagrams/gamedev.py`, which runs the same constants.
-- **Level:** beginner. Lesson 05 of [[game-development/engines/unity/index|Unity]].
+- **Level:** beginner. Part of [[game-development/engines/unity/index|Unity]].
 - **Written:** 2026-12-12.

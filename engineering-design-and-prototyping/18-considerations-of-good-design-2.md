@@ -80,7 +80,7 @@ Let's take them one by one.
 ## 1. Material selection
 <!-- bite: 1b76f511-2d14-43c2-9d4e-96241140568e -->
 
-A good design requires good material selection. The first step is the assessment of the service conditions (remember those from lesson 17: temperature, humidity, corrosion, dust, vibration).
+A good design requires good material selection. The first step is the assessment of the service conditions (remember those from [[engineering-design-and-prototyping/17-considerations-of-good-design-1|lesson 17]]: temperature, humidity, corrosion, dust, vibration).
 
 Then selection depends on:
 
@@ -94,7 +94,7 @@ Material properties to consider: static yield strength, fatigue, creep, toughnes
 ## The material properties, in plain words
 <!-- bite: 830651ed-0bcd-4f45-8e03-406ed70b3508 -->
 
-Those six properties come up again in lesson 24, so here's what each one means:
+Those six properties come up again in [[engineering-design-and-prototyping/24-materials-polymers-and-frames|lesson 24]], so here's what each one means:
 
 1. **Static yield strength**: the load at which the material starts to bend permanently.
 2. **Fatigue**: weakening from a load applied again and again, like bending a paper clip back and forth until it snaps.
@@ -199,6 +199,6 @@ You can list the seven phases of the total life cycle, explain the sustainable m
 
 **Level:** Beginner. **Covers:** the seven phases of the total life cycle, the sustainable material life cycle and its limits, and material selection, material conservation, durability and recycling.
 
-**Where it sits:** lesson 18 of 42, in part 5 (what makes a design good).
+**Where it sits:** in part 5 (what makes a design good).
 
 **Source:** the author's own SSG 532 notes (lecture 4). The drink can walk-through and the plain meanings of the six material properties were added.

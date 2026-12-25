@@ -37,7 +37,7 @@ PostgreSQL is Mama Put's big ledger in the back office: everything written down 
 
 Some things on the chalkboard rub themselves out at the end of the day, like "today's special: ofada". And when the board is full, Mama Put rubs out whatever nobody has looked at for longest, to make room.
 
-**Where the picture stops working.** If the chalkboard is wiped, nothing is lost for good, because the ledger still has it all. That's only true if you use Redis as a cache. If it's the only place something is kept, a wipe loses it, and lesson 04 shows exactly that.
+**Where the picture stops working.** If the chalkboard is wiped, nothing is lost for good, because the ledger still has it all. That's only true if you use Redis as a cache. If it's the only place something is kept, a wipe loses it, and [[backend/09-caching/04-write-through-and-write-behind/index|lesson 04]] shows exactly that.
 
 ## Terms used with Redis
 <!-- bite: b976a5bd-ee44-4b3a-aca3-90731acf36b3 -->

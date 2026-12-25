@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What language fundamentals are
 <!-- bite: d2c40fd0-b2cc-4ec1-80da-76ce4b7ba26e -->
 
-The greeting program from lesson 01 already used the fundamentals without naming them: a package, an import, a function, and a call that printed. But what are those pieces, and what rules does Go attach to them? Fundamentals are the small set of declarations and statements every Go program is assembled from — and Go keeps the set deliberately small, then enforces it strictly: an unused variable or import is an error, a type mismatch is an error, and every variable starts life with a usable value instead of garbage. This lesson works through that set on the `menu/` program, changing it from a greeting into something that counts portions, splits a bill and knows what day it is.
+The greeting program from [[languages/02-go/01-installing-and-setting-up-go|lesson 01]] already used the fundamentals without naming them: a package, an import, a function, and a call that printed. But what are those pieces, and what rules does Go attach to them? Fundamentals are the small set of declarations and statements every Go program is assembled from — and Go keeps the set deliberately small, then enforces it strictly: an unused variable or import is an error, a type mismatch is an error, and every variable starts life with a usable value instead of garbage. This lesson works through that set on the `menu/` program, changing it from a greeting into something that counts portions, splits a bill and knows what day it is.
 
 ## Think of it like this
 <!-- bite: a6eebe5a-222f-43d0-ba7c-3b18ed2b1684 -->
@@ -33,7 +33,7 @@ Think of a small set of labelled jars on a kitchen shelf: flour, rice, salt, eac
 ## Where we stopped
 <!-- bite: 7b96393a-89ec-43c3-bfc6-ea744631755b -->
 
-`menu/` holds `go.mod` and a `main.go` that prints the greeting and the opening line, built and cross-built in lesson 01. This lesson rewrites that `main.go` to count portions, split a bill with a function that can fail, react to the day of the week, and change a count through a pointer — and adds a sibling folder, `menu-experiments/`, holding the standalone worked-example programs. Those experiments live outside the `menu` module on purpose: each is a single file run by name with `go run <file>.go`, so several experiments can stand side by side without colliding as one package.
+`menu/` holds `go.mod` and a `main.go` that prints the greeting and the opening line, built and cross-built in [[languages/02-go/01-installing-and-setting-up-go|lesson 01]]. This lesson rewrites that `main.go` to count portions, split a bill with a function that can fail, react to the day of the week, and change a count through a pointer — and adds a sibling folder, `menu-experiments/`, holding the standalone worked-example programs. Those experiments live outside the `menu` module on purpose: each is a single file run by name with `go run <file>.go`, so several experiments can stand side by side without colliding as one package.
 
 ## Terms used in this lesson
 <!-- bite: 818ff420-ecf9-4229-8131-1d98bc3332ba -->
@@ -92,7 +92,7 @@ func main() {
 }
 ```
 
-Package-level variables are exempt — a package-level declaration may stand unused while a program is being built up. The rule's purpose is the same as the import rule from lesson 01: names that do nothing are removed, so the code in front of you never lies about what it uses.
+Package-level variables are exempt — a package-level declaration may stand unused while a program is being built up. The rule's purpose is the same as the import rule from [[languages/02-go/01-installing-and-setting-up-go|lesson 01]]: names that do nothing are removed, so the code in front of you never lies about what it uses.
 
 **Done when** you can explain why deleting an unused local is the correct fix, rather than blanking it to `_` everywhere it appears.
 

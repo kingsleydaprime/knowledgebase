@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What player.ts is
 <!-- bite: e1bd74d3-3abf-412f-aaac-d9feb42eeabc -->
 
-The box starts and stops dead and can't leave the ground. How do velocity and gravity become code? `updatePlayer` reads actions from `Input`, never keys. For now the floor is a single line at y = 288 (the top of the brown strip); in lesson 09 the tile map replaces it.
+The box starts and stops dead and can't leave the ground. How do velocity and gravity become code? `updatePlayer` reads actions from `Input`, never keys. For now the floor is a single line at y = 288 (the top of the brown strip); in [[game-development/libraries/canvas-threejs/09-collisions-2/index|lesson 09]] the tile map replaces it.
 
 ## Where we stopped
 <!-- bite: 8fc8d932-23e3-40d6-9098-0e31933fe75a -->
@@ -177,5 +177,5 @@ You're done when Ada runs, stops and jumps as described, and the tests pass.
 ## About this lesson
 <!-- bite: d7c96350-bbdc-466a-9c2d-5783094522da -->
 
-- **Level:** beginner. Lesson 06 of 31, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
+- **Level:** beginner. In [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Written:** 2026-12-09.

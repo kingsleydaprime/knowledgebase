@@ -25,7 +25,7 @@ You need:
 ## What querying in SQLite is
 <!-- bite: 10e8ee73-16c6-4261-939f-b7d5a055427d -->
 
-SQLite questions run through a shell or a Python connection, so how do you total a Lagos day stored as UTC text, rank dishes with a tie, and keep a running takings line without a loop? The differences are in the furniture. Times are the UTC text strings lesson 02 stored, so a Lagos report shifts them by one hour explicitly instead of trusting a timezone-aware type. Tags are rows in a table you join, not array elements you contain. Nutrition and preferences are JSON text you open with `json_extract`. And the shell, where present, only dresses the rows up: `.mode column` and `.headers on` change printing, never answers.
+SQLite questions run through a shell or a Python connection, so how do you total a Lagos day stored as UTC text, rank dishes with a tie, and keep a running takings line without a loop? The differences are in the furniture. Times are the UTC text strings [[databases/engines/sqlite/02-modelling-the-data|lesson 02]] stored, so a Lagos report shifts them by one hour explicitly instead of trusting a timezone-aware type. Tags are rows in a table you join, not array elements you contain. Nutrition and preferences are JSON text you open with `json_extract`. And the shell, where present, only dresses the rows up: `.mode column` and `.headers on` change printing, never answers.
 
 ## Think of it like this
 <!-- bite: 94139032-3258-4649-8557-4763097de5d4 -->
@@ -37,7 +37,7 @@ Think of the evening report as Mama reading the day's notebook at close. First s
 ## Where we stopped
 <!-- bite: 76f08cda-4490-4ba3-a91d-5ca4171524d7 -->
 
-Lesson 02 ended with five seeded tables, foreign keys switched on per connection, and three kinds of refusal learned. One order, Musa Bello's, is cancelled, and Ngozi Obi has no orders at all yet. Both facts will show up in this lesson's answers on purpose: the report must exclude the cancelled money and still list the customers who spent nothing. Stored times run from 11:05 to 17:40 UTC, which is 12:05 to 18:40 in Lagos, all on 2026-12-10.
+[[databases/engines/sqlite/02-modelling-the-data|Lesson 02]] ended with five seeded tables, foreign keys switched on per connection, and three kinds of refusal learned. One order, Musa Bello's, is cancelled, and Ngozi Obi has no orders at all yet. Both facts will show up in this lesson's answers on purpose: the report must exclude the cancelled money and still list the customers who spent nothing. Stored times run from 11:05 to 17:40 UTC, which is 12:05 to 18:40 in Lagos, all on 2026-12-10.
 
 ## Terms used in this lesson
 <!-- bite: 24bf2d06-89f9-4efe-aed4-0989254bbd55 -->
@@ -112,7 +112,7 @@ ORDER BY created_at, id;
 
 `RANK()` ranks with ties sharing a rank and the next rank skipping: on scratch, dish takings ranked Jollof rice 7500 at rank 1, Suya platter 6000 at rank 2, Fried rice and Moi moi tied at 3600 sharing rank 3, and Beans and plantain 1200 at rank 5. `LAG()` reads the previous row inside the partition; with times stored as text, the gap arithmetic is `julianday` differences times 1440, rounded to whole minutes.
 
-Tags and nutrition answer without any array or containment operator, because lesson 02 modelled them as a table and as JSON text:
+Tags and nutrition answer without any array or containment operator, because [[databases/engines/sqlite/02-modelling-the-data|lesson 02]] modelled them as a table and as JSON text:
 
 ```sql
 SELECT d.name FROM dishes d
@@ -237,7 +237,7 @@ The probe shows the risk the shift removes: `2026-12-10T23:30:00Z` shifted by on
 
 - **Windows compute over what the query already filtered.** A running total of live orders is not a running total of all orders with cancelled ones marked; say which you mean in the filter.
 - **Stored text times compare as text.** Within one consistent UTC format that is correct ordering, but mixed formats or offsets would sort wrongly. The format convention is a schema agreement, not an engine guarantee.
-- **`json_extract` paths are strings, not checked references.** A mistyped path returns null quietly. Nutrition facts you query constantly deserve real columns, as lesson 04's expression index will assume.
+- **`json_extract` paths are strings, not checked references.** A mistyped path returns null quietly. Nutrition facts you query constantly deserve real columns, as [[databases/engines/sqlite/04-indexes|lesson 04]]'s expression index will assume.
 - **Reports are only as honest as their filters.** Every total in this lesson states its cancelled-order treatment in the query itself, where a reader can audit it.
 
 ## Check your understanding
@@ -259,7 +259,7 @@ Try each one before you open the answer. Use the seeded eight orders unless a qu
    - [ ] Left joins cannot be filtered; use a union
    - [x] `WHERE` runs after the join and drops her null-filled row; the condition belongs in the `ON` clause
    - [ ] `COUNT` is the problem, not `WHERE`
-   - [ ] The status check from lesson 02 blocks it
+   - [ ] The status check from [[databases/engines/sqlite/02-modelling-the-data|lesson 02]] blocks it
 
    <details><summary>Answer</summary>
 
@@ -361,4 +361,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 73ec283c-9d06-4bf2-a81c-c402b3c4fcde -->
 
-**Level:** Beginner to intermediate. Lesson 03 of the SQLite subject. Covers UTC text with explicit Lagos shift, left joins filtered in `ON`, CTEs, windows (`SUM() OVER`, `RANK()`, `LAG()` with `julianday` gaps), tags as joined rows, and `json_extract`. All run on scratch 3.51.2 via Python: 21900 live takings, per-customer 8800/8600/4500/0/0, running line to 21900, ranks 1, 2, 3, 3, 5, Ada gaps 15 and 380 minutes, fulfilment 15100/6800, payments 13400 + 8500. Shell display (`.mode column`) is labelled shell-only (shell absent here); SQL answers are the Python-run ones.
+**Level:** Beginner to intermediate. Part of the SQLite subject. Covers UTC text with explicit Lagos shift, left joins filtered in `ON`, CTEs, windows (`SUM() OVER`, `RANK()`, `LAG()` with `julianday` gaps), tags as joined rows, and `json_extract`. All run on scratch 3.51.2 via Python: 21900 live takings, per-customer 8800/8600/4500/0/0, running line to 21900, ranks 1, 2, 3, 3, 5, Ada gaps 15 and 380 minutes, fulfilment 15100/6800, payments 13400 + 8500. Shell display (`.mode column`) is labelled shell-only (shell absent here); SQL answers are the Python-run ones.

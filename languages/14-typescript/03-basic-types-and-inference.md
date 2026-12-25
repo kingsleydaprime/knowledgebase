@@ -44,14 +44,14 @@ Think of inference as a shop assistant labelling jars by looking inside them. A 
 2. **Literal type**: A literal type is a type naming one exact value, such as `"up"` or `42`. Only `const` bindings and literal contexts keep one; widening replaces it with the primitive kind.
 3. **Widening**: Widening is inference moving a literal type up to the primitive kind that contains it, as `"up"` widens to `string` for a `let` variable.
 4. **`as const`**: `as const` is an assertion that fixes every literal in an object or array to its literal type and makes the result read-only, cancelling widening deliberately.
-5. **Contextual typing**: Contextual typing is inference borrowed from the place a value is used: an annotated variable narrows what expressions inside it may be. Lesson 05 meets it again with objects.
+5. **Contextual typing**: Contextual typing is inference borrowed from the place a value is used: an annotated variable narrows what expressions inside it may be. [[languages/14-typescript/05-objects-interfaces-and-type-aliases|Lesson 05]] meets it again with objects.
 
 ## Step 1: the primitives, and the two singletons
 <!-- bite: aa0b2225-4f28-4c67-9a24-5903e9cfa75c -->
 
 The kinds are few. `string` holds text, `number` holds every JavaScript number with no integer/float split, and `boolean` holds `true` or `false`. `null` and `undefined` are each their own type: `null` is a deliberately empty value, `undefined` usually means absent or not yet set, exactly as [[languages/13-javascript/02-values-types-and-typeof|typeof]] reports them.
 
-With strict null checks on, `null` and `undefined` are assignable only where the type says so. That refusal is lesson 06's home ground; here, just note that `let x: string = null` is refused, and it was refused in the probe run.
+With strict null checks on, `null` and `undefined` are assignable only where the type says so. That refusal is [[languages/14-typescript/06-unions-literals-and-null|lesson 06]]'s home ground; here, just note that `let x: string = null` is refused, and it was refused in the probe run.
 
 ## Step 2: widening, one declaration at a time
 <!-- bite: 276c4f25-63be-4744-811c-ab2c09cf3f67 -->
@@ -74,14 +74,14 @@ Why does line 3 widen when line 2 does not? The binding `d` never changes, but i
 
 Inference fails in three honest situations, and annotation repairs each. First, empty collections: `let notes = [];` infers an evolving array the checker complains about under strict mode, so annotate `let notes: string[] = [];`. Second, a variable declared before its value: `let total; total = 1500;` needs the annotation up front.
 
-Third, the public boundary of a function, where inference inside the body cannot state the promise to callers. Lesson 04 takes that one. Everywhere else, an annotation that merely repeats inference adds a line to maintain and a second place for the truth to drift.
+Third, the public boundary of a function, where inference inside the body cannot state the promise to callers. [[languages/14-typescript/04-functions-typing|Lesson 04]] takes that one. Everywhere else, an annotation that merely repeats inference adds a line to maintain and a second place for the truth to drift.
 
 ## Step 4: `number` is every number
 <!-- bite: cae1c45c-0a1c-4689-aecd-1c019c12a50e -->
 
 JavaScript has one numeric kind, and the checker inherits it. `1`, `1.5`, `-40` and `NaN` are all `number`. There is no integer type to promise, and no check that a price is whole or positive: those are domain rules, enforced at run time or not at all.
 
-That sounds like a gap until you remember the alternative: the checker would need a separate type per numeric idea (price, count, temperature), which is exactly the branded-type machinery lesson 12 builds on purpose where it matters.
+That sounds like a gap until you remember the alternative: the checker would need a separate type per numeric idea (price, count, temperature), which is exactly the branded-type machinery [[languages/14-typescript/12-conditional-types-and-infer|lesson 12]] builds on purpose where it matters.
 
 ## Worked example 1: four declarations, four types
 <!-- bite: 0cb10800-236a-4b16-abdb-6c0855a607f5 -->
@@ -139,7 +139,7 @@ Look at the four lines in order. The binding kind and the `as const` mark decide
 
 1. **Annotating every local.** Repeating inference by hand creates two places for the truth to drift. Annotate boundaries and empty starts; infer the rest.
 2. **Expecting `const` objects to keep literal property types.** Only the binding is fixed. Properties widen unless `as const` fixes them.
-3. **Writing `let x: string = null` under strict mode.** Strict null checks refuse it, correctly. Say `string | null` if null is honest (lesson 06).
+3. **Writing `let x: string = null` under strict mode.** Strict null checks refuse it, correctly. Say `string | null` if null is honest ([[languages/14-typescript/06-unions-literals-and-null|lesson 06]]).
 4. **Assuming `number` means integer.** It means the one JavaScript numeric kind. Whole-number and positivity rules live above the checker.
 5. **Leaving empty arrays unannotated.** `let xs = []` is the classic implicit-any error. State the element type at declaration.
 6. **Using `as const` where mutation is the point.** It makes values read-only for a reason. Editable data gets the widened types.

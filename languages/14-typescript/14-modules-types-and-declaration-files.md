@@ -30,7 +30,7 @@ Placed beside an untyped JavaScript module, edited by nobody at run time, it bec
 
 Think of the declaration file as the ingredient label glued onto a jar someone else filled. The label states contents and quantities in the standard format, so the kitchen's checker can refuse a recipe calling for a level teaspoon from a jar labelled in litres. If the jar's filler lied, the label is still what the kitchen checked against, and the mismatch surprises everyone at cooking time.
 
-**Where the picture stops working.** A printed label is regulated. A declaration file is typed by whoever writes it, and its only regulator is discipline plus tests at run time. The metaphor stops at enforcement: the checker enforces the label, reality enforces the rest, and lesson 15's testing lesson is where the two meet.
+**Where the picture stops working.** A printed label is regulated. A declaration file is typed by whoever writes it, and its only regulator is discipline plus tests at run time. The metaphor stops at enforcement: the checker enforces the label, reality enforces the rest, and [[languages/14-typescript/15-tooling-emit-and-testing|lesson 15]]'s testing lesson is where the two meet.
 
 ## Where we stopped
 <!-- bite: e129ac79-2b8c-404a-b30f-cc6fc90e88e0 -->
@@ -90,7 +90,7 @@ const release: number = version;
 ## Step 4: what erases, import type included
 <!-- bite: 75dc7c14-9607-40b0-91f6-75d7ff64ca5e -->
 
-Type-only imports vanish at emit, as lesson 01's probe family showed with interfaces: an `import type { Dish }` leaves no JavaScript line behind, and `export type` re-exports erase the same way. Value imports stay, because the runtime needs them.
+Type-only imports vanish at emit, as [[languages/14-typescript/01-installing-and-setting-up-typescript|lesson 01]]'s probe family showed with interfaces: an `import type { Dish }` leaves no JavaScript line behind, and `export type` re-exports erase the same way. Value imports stay, because the runtime needs them.
 
 The discipline: anything used only as a type should travel as `import type`, so bundlers never chase phantom runtime modules and editors never draw false dependency edges. Mixing a type into a value import is legal and common; the erasure follows usage, and `import type` makes the intent explicit to every tool downstream.
 
@@ -99,7 +99,7 @@ The discipline: anything used only as a type should travel as `import type`, so 
 
 A declaration file is a claim, and claims can be wrong in both directions. Declare `greet` returning `number` and honest callers get refused for the helper's correct string. Declare the parameter `any` and the boundary protection evaporates while looking typed. Declare a property the JavaScript never sets and every consumer reads a fiction the checker defends.
 
-Ambient global declarations widen the blast radius: a `declare global` block injects its claims into every file. The defence is the same as lesson 13's boundary rule, applied to labels: write declarations from the implementation's actual behaviour, test them with run-time checks at first adoption (lesson 15), and keep `any` out of hand-written stubs.
+Ambient global declarations widen the blast radius: a `declare global` block injects its claims into every file. The defence is the same as [[languages/14-typescript/13-the-caveats-collected|lesson 13]]'s boundary rule, applied to labels: write declarations from the implementation's actual behaviour, test them with run-time checks at first adoption ([[languages/14-typescript/15-tooling-emit-and-testing|lesson 15]]), and keep `any` out of hand-written stubs.
 
 ## Worked example 1: wrong kind at the declared boundary
 <!-- bite: 187d3bc1-a500-46aa-af67-eebfde7d6bd4 -->
@@ -117,14 +117,14 @@ One step at a time. The import resolves to the declaration file for its types. T
 
 One step at a time. Callers compile against `string` and use string operations freely. The returned `undefined` flows into `.length` at run time and breaks there, exactly where a typed program promised it could not.
 
-**Answer: compiled clean, broke at run time. The declaration was the bug, and the checker faithfully defended it.** This is lesson 13's erasure caveat wearing a declaration file, and the fix is a truthful label plus a boundary test.
+**Answer: compiled clean, broke at run time. The declaration was the bug, and the checker faithfully defended it.** This is [[languages/14-typescript/13-the-caveats-collected|lesson 13]]'s erasure caveat wearing a declaration file, and the fix is a truthful label plus a boundary test.
 
 ## Worked example 3: type imports leaving no trace
 <!-- bite: e324295d-ad22-4da4-a136-bab9eb5336ba -->
 
 **What we know.** `src/menu.ts` imports `Dish` with `import type` and `greet` as a value, then compiles.
 
-One step at a time. The value import of `greet` must survive into JavaScript, because the runtime calls the function. The type import of `Dish` is used only in annotations. Emit erases it whole, as the lesson 01 probe family showed interfaces vanishing.
+One step at a time. The value import of `greet` must survive into JavaScript, because the runtime calls the function. The type import of `Dish` is used only in annotations. Emit erases it whole, as the [[languages/14-typescript/01-installing-and-setting-up-typescript|lesson 01]] probe family showed interfaces vanishing.
 
 **Answer: one import survives, the other leaves no line. Usage decides; `import type` states the case in advance.**
 
@@ -143,7 +143,7 @@ Look at the middle box. Everything the checker believes about the helper lives t
 3. `greet(42)` against the declaration — refused at the argument, though the JavaScript would run it.
 4. `import type { Dish }` — erased whole at emit; the runtime never sees it.
 5. `declare global { ... }` — ambient claims injected everywhere: widest blast radius, rarest need.
-6. `@types/node` from lesson 01 — the published-stub pattern this lesson writes by hand.
+6. `@types/node` from [[languages/14-typescript/01-installing-and-setting-up-typescript|lesson 01]] — the published-stub pattern this lesson writes by hand.
 
 ## Common pitfalls and traps
 <!-- bite: e9c8d514-ae6e-432a-a2b4-062621c6a980 -->
@@ -308,7 +308,7 @@ menu-card/
 
 **Done when** you can type an untyped module side-by-side, prove a wrong-kind call refuses and a right-kind call compiles, and state what evidence each declaration rests on.
 
-**Next:** [[languages/14-typescript/15-tooling-emit-and-testing|15 — Tooling, Emit and Testing]]. It turns on the strictness flags priced in lesson 13, reads emitted JavaScript, and tests the typed project with the checker's help nearby.
+**Next:** [[languages/14-typescript/15-tooling-emit-and-testing|15 — Tooling, Emit and Testing]]. It turns on the strictness flags priced in [[languages/14-typescript/13-the-caveats-collected|lesson 13]], reads emitted JavaScript, and tests the typed project with the checker's help nearby.
 
 ## Related
 <!-- bite: 2b25acc9-71ff-4445-90a1-d8518a4c9962 -->

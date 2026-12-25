@@ -24,7 +24,7 @@ After this lesson you will be able to:
 
 Building a hostel ends; running it never does. So which one is the project? Building it is: it starts, it finishes, it has a budget and one clear goal. Running the hostel afterwards is not a project, it's ongoing operations. That difference, temporary versus ongoing, is the heart of the definition.
 
-It links to capital budgeting (lessons 35 and 36), which decides *which* projects to fund, and to lesson 01, which says what engineering economics is for.
+It links to capital budgeting ([[engineering-economics/35-capital-budgeting-1|lesson 35]] and [[engineering-economics/36-capital-budgeting-2|lesson 36]]), which decides *which* projects to fund, and to [[engineering-economics/01-introduction-to-engineering-economics|lesson 01]], which says what engineering economics is for.
 
 ## Think of it like this
 <!-- bite: 07d39dd8-866e-4430-9e78-2182544a45bb -->
@@ -39,7 +39,7 @@ Planning a wedding reception is a project: a date fixed, a budget agreed, catere
 1. **Project**: This is a one-off, temporary effort with a clear start and end, a budget and a specific objective, such as building a hostel.
 2. **Programme**: This is a group of related projects managed together for a bigger objective, such as fifty school-building projects under "schools for all".
 3. **Project cycle**: This is the stages from idea to completion: idea, identification, evaluation, selection, execution, then operation and review.
-4. **Economic analysis**: This is judging whether a project is good for society using shadow-priced social costs and benefits, not just firm profit (lesson 36).
+4. **Economic analysis**: This is judging whether a project is good for society using shadow-priced social costs and benefits, not just firm profit ([[engineering-economics/36-capital-budgeting-2|lesson 36]]).
 5. **Project evaluation**: This is judging worth before the start (is it worth doing?) and after (did it deliver?), using NPV, IRR and BCR.
 6. **Vision statement**: This is where the organisation wants to be in the future — contrasted with the mission statement, what it does every day to get there.
 
@@ -66,7 +66,7 @@ Planning a wedding reception is a project: a date fixed, a budget agreed, catere
 5. **Project evaluation:** This is judging the worth of a project, before it starts (is it worth doing?) and after (did it deliver?), using criteria such as NPV, IRR and BCR from part 3.
 6. **Financial analysis:** This is checking if the project is viable and profitable for the investors in money terms.
 7. **Portfolio analysis:** This is assessing the attractiveness of the firm's current businesses or products and the market, to guide future investment.
-8. **Technical and economic feasibility study:** This is the detailed investigation of a project, covering the market, technical, financial, economic and ecological sides (lesson 36).
+8. **Technical and economic feasibility study:** This is the detailed investigation of a project, covering the market, technical, financial, economic and ecological sides ([[engineering-economics/36-capital-budgeting-2|lesson 36]]).
 
 ## Worked example 2: one hostel through the project cycle
 <!-- bite: bc6e442c-0b0b-46c5-bf49-19797b6a3734 -->
@@ -75,7 +75,7 @@ Planning a wedding reception is a project: a date fixed, a budget agreed, catere
 
 **Knowns:** a proposed student hostel. **Want:** each stage traced $=?$
 
-**Put in the values:** **Idea** — students are doubling up in private rooms. **Identification** — site and need scoped. **Evaluation (appraisal)** — market (demand), technical, financial (NPV/IRR/BCR, part 3) and economic feasibility (lesson 36's facets). **Selection** — chosen over renting overflow rooms. **Execution** — design, contractors, construction supervision. **Operation and review** — hostel runs; review compares cost, time and quality delivered against the appraisal, and the lessons feed the next hostel's idea stage (the dashed loop below).
+**Put in the values:** **Idea** — students are doubling up in private rooms. **Identification** — site and need scoped. **Evaluation (appraisal)** — market (demand), technical, financial (NPV/IRR/BCR, part 3) and economic feasibility ([[engineering-economics/36-capital-budgeting-2|lesson 36]]'s facets). **Selection** — chosen over renting overflow rooms. **Execution** — design, contractors, construction supervision. **Operation and review** — hostel runs; review compares cost, time and quality delivered against the appraisal, and the lessons feed the next hostel's idea stage (the dashed loop below).
 
 ## Seeing worked example 2
 <!-- bite: fb8852de-41d4-4e4b-8cfe-6e17c706242e -->
@@ -284,6 +284,6 @@ You can define the basic project terms, state the three objectives of a project,
 
 **Level:** Beginner. **Covers:** the basic project definitions, the three objectives, planning levels, and vision/mission/succession, in four traced worked examples (project-versus-operations-versus-programme tested against the definition, a hostel walked through the cycle charted, crashing priced at ₦600,000 net against the penalty, and vision against mission classified), with pitfalls and limits bites and three added quiz questions.
 
-**Where it sits:** lesson 37 of 38, part 1 of 2 on projects.
+**Where it sits:** part 1 of 2 on projects.
 
 **Source:** general knowledge, from section 14.3 of the author's GEG 501 note, written for the 2017/2018 paper. The lecture materials don't cover this topic.

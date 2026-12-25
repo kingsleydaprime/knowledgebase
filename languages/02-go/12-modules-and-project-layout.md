@@ -9,7 +9,7 @@ id: 5e68d73c-806f-42e5-b3b2-48bd87280ab5
 ## Before you start
 <!-- bite: 0fc7b3ed-a6c3-42a2-bce9-4b04c4ffcafe -->
 
-You need the `menu/` module from [[languages/02-go/11-testing-and-benchmarking|11 — Testing and Benchmarking]]: a flat `main.go` beside `main_test.go`, `bench_test.go` and `fuzz_test.go`, all in package `main`, already declared as module `menu` by the `go mod init` of lesson 01. You should be able to say what exported and unexported mean, because restructuring this programme is mostly a lesson in what crosses a package boundary, and what `go test ./...` ran over in the previous lesson, because the same command must pass after the folders move. → [[languages/02-go/04-methods-and-interfaces|Methods and Interfaces]] · [[languages/02-go/11-testing-and-benchmarking|Testing and Benchmarking]]
+You need the `menu/` module from [[languages/02-go/11-testing-and-benchmarking|11 — Testing and Benchmarking]]: a flat `main.go` beside `main_test.go`, `bench_test.go` and `fuzz_test.go`, all in package `main`, already declared as module `menu` by the `go mod init` of [[languages/02-go/01-installing-and-setting-up-go|lesson 01]]. You should be able to say what exported and unexported mean, because restructuring this programme is mostly a lesson in what crosses a package boundary, and what `go test ./...` ran over in the previous lesson, because the same command must pass after the folders move. → [[languages/02-go/04-methods-and-interfaces|Methods and Interfaces]] · [[languages/02-go/11-testing-and-benchmarking|Testing and Benchmarking]]
 
 After this lesson you will be able to:
 
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What modules and layout are
 <!-- bite: 6c8a9692-4b09-4222-a555-db5a6b143845 -->
 
-The menu programme so far has been one folder pretending to be a project: files beside each other, imports reaching only into the standard library, and a module file written once in lesson 01 and never read since. But what makes that folder a *project* — something a stranger can clone, build, and depend on at a known version? Two things, and they are this lesson's whole subject. The module is the project's declared identity and dependency list, in `go.mod`. The layout is the arrangement of packages inside it, which the compiler enforces as import rules. Identity first, then arrangement.
+The menu programme so far has been one folder pretending to be a project: files beside each other, imports reaching only into the standard library, and a module file written once in [[languages/02-go/01-installing-and-setting-up-go|lesson 01]] and never read since. But what makes that folder a *project* — something a stranger can clone, build, and depend on at a known version? Two things, and they are this lesson's whole subject. The module is the project's declared identity and dependency list, in `go.mod`. The layout is the arrangement of packages inside it, which the compiler enforces as import rules. Identity first, then arrangement.
 
 ## Think of it like this
 <!-- bite: 8dabdaf8-b056-462b-980b-3b2a7cdc8c5f -->
@@ -33,7 +33,7 @@ Think of a restaurant's street address and floor plan. The address — module pa
 ## Where we stopped
 <!-- bite: 1aac3607-8228-4882-a5aa-d69f90e59491 -->
 
-`menu/` holds the lesson 11 module: `main.go` with the handler taking a `DishLookup`, and the three test files beside it, `go.mod` declaring `module menu` from lesson 01. `menu-experiments/` holds the forty standalone programmes from lessons 02 to 10, outside the module. This lesson reads that `go.mod` properly, works the version-selection rule over concrete numbers, and then restructures the same programme — same behaviour, same tests — into `cmd/menu/main.go` plus `internal/menu`, so the layout argument is made on code that already runs rather than on a diagram.
+`menu/` holds the [[languages/02-go/11-testing-and-benchmarking|lesson 11]] module: `main.go` with the handler taking a `DishLookup`, and the three test files beside it, `go.mod` declaring `module menu` from [[languages/02-go/01-installing-and-setting-up-go|lesson 01]]. `menu-experiments/` holds the forty standalone programmes from [[languages/02-go/02-language-fundamentals|lesson 02]] to [[languages/02-go/10-the-standard-library|lesson 10]], outside the module. This lesson reads that `go.mod` properly, works the version-selection rule over concrete numbers, and then restructures the same programme — same behaviour, same tests — into `cmd/menu/main.go` plus `internal/menu`, so the layout argument is made on code that already runs rather than on a diagram.
 
 ## Terms used in this lesson
 <!-- bite: 8de6f63b-e7c3-4f10-9d90-6ca9def9c2a5 -->
@@ -59,7 +59,7 @@ go mod init github.com/kingsleydaprime/myservice
 
 The module path is a **URL**, because that's how Go fetches dependencies — there's no central registry like npm or Maven Central. `go get github.com/foo/bar` fetches from GitHub directly (via a module proxy, by default).
 
-The menu thread's own declaration, from lesson 01, is plainer — and running `go mod init menu` in a fresh folder on the recording machine wrote exactly this, trimmed to its two lines:
+The menu thread's own declaration, from [[languages/02-go/01-installing-and-setting-up-go|lesson 01]], is plainer — and running `go mod init menu` in a fresh folder on the recording machine wrote exactly this, trimmed to its two lines:
 
 ```text
 module menu
@@ -92,7 +92,7 @@ go mod graph                         # the full dependency graph
 ## Modules: the menu module, inspected
 <!-- bite: 6e6c69c9-84dc-4002-9d38-8d581c8c0450 -->
 
-Run inside the flat `menu/` module from lesson 11 — these two were run, standard library only:
+Run inside the flat `menu/` module from [[languages/02-go/11-testing-and-benchmarking|lesson 11]] — these two were run, standard library only:
 
 ```bash
 go mod tidy
@@ -214,7 +214,7 @@ The menu programme is the case where flatness starts to hurt in the instructive 
 ## The restructured programme: the library package
 <!-- bite: 69e9d0f5-75d8-4980-97b1-767481aa87a4 -->
 
-Step 1 — create `internal/menu/menu.go` holding everything that is not the binary: the types, the lookup, the handler builder, the parser, and the generics from lesson 09, with the names that must cross the package boundary capitalised (`StatusFor`, `DiscountedReport`, `NewMux`). This file is complete as a package in the module; it is not a runnable programme on its own. Run the module commands after step $3$:
+Step 1 — create `internal/menu/menu.go` holding everything that is not the binary: the types, the lookup, the handler builder, the parser, and the generics from [[languages/02-go/09-generics|lesson 09]], with the names that must cross the package boundary capitalised (`StatusFor`, `DiscountedReport`, `NewMux`). This file is complete as a package in the module; it is not a runnable programme on its own. Run the module commands after step $3$:
 
 ```go
 package menu
@@ -416,7 +416,7 @@ func TestFind(t *testing.T) {
 ## The restructured programme: the recorded run
 <!-- bite: 742ecd4b-6c6d-420f-b185-45952c2a0047 -->
 
-That head is a **fragment** of the moved file — the loop and the remaining tests are lesson 11's file verbatim apart from the package clause and the three capitalised names, and the moved module was run whole. From the module root (the folder holding `go.mod`), `go list ./...`, `go test ./...` and `go run ./cmd/menu` printed, trimmed to their identifying lines:
+That head is a **fragment** of the moved file — the loop and the remaining tests are [[languages/02-go/11-testing-and-benchmarking|lesson 11]]'s file verbatim apart from the package clause and the three capitalised names, and the moved module was run whole. From the module root (the folder holding `go.mod`), `go list ./...`, `go test ./...` and `go run ./cmd/menu` printed, trimmed to their identifying lines:
 
 ```text
 menu/cmd/menu
@@ -428,7 +428,7 @@ handler: status=200 body={"name":"jollof","price_cents":3000}
 
 That is `go list ./...` naming the two packages, `go test ./...` passing them, vet clean, and `go run ./cmd/menu` printing the identical lines the flat programme printed — the restructure changed where code lives and what must be exported, and nothing the programme does.
 
-**Done when** `go list ./...` from the module root names `menu/cmd/menu` and `menu/internal/menu`, `go test ./...` passes with the tests in their new package, and `go run ./cmd/menu` prints the lesson 11 lines unchanged.
+**Done when** `go list ./...` from the module root names `menu/cmd/menu` and `menu/internal/menu`, `go test ./...` passes with the tests in their new package, and `go run ./cmd/menu` prints the [[languages/02-go/11-testing-and-benchmarking|lesson 11]] lines unchanged.
 
 ## Workspaces
 <!-- bite: 10c48d28-9ac7-4322-9fe4-e22379988001 -->
@@ -695,7 +695,7 @@ The module system trades the familiar lockfile for a rule: versions are pinned i
 ## Before moving on
 <!-- bite: 49020889-a239-4d53-adc6-628bcd192dca -->
 
-The menu programme now has an identity a stranger can build against: a declared module, a version rule whose outcomes can be computed on paper, and a layout whose import boundary the compiler enforces — binary in `cmd/menu`, features in `internal/menu`, tests travelling with the package they check. What it has never had measured is its cost: which of its shapes allocates, which escapes to the heap, and where its goroutines actually spend their time. The last lesson of the subject turns the benchmarks of lesson 11 loose on the runtime itself.
+The menu programme now has an identity a stranger can build against: a declared module, a version rule whose outcomes can be computed on paper, and a layout whose import boundary the compiler enforces — binary in `cmd/menu`, features in `internal/menu`, tests travelling with the package they check. What it has never had measured is its cost: which of its shapes allocates, which escapes to the heap, and where its goroutines actually spend their time. The last lesson of the subject turns the benchmarks of [[languages/02-go/11-testing-and-benchmarking|lesson 11]] loose on the runtime itself.
 
 **Next:** [[languages/02-go/13-performance-and-runtime|13 — Performance and the Runtime]]. The G-M-P scheduler, escape analysis read from real compiler output, the garbage collector's knobs, and pprof over this same restructured programme.
 

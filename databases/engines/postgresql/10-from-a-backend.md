@@ -23,25 +23,25 @@ You need:
 ## What using PostgreSQL from a backend is
 <!-- bite: 7748dfdc-2e59-4c2a-837a-a33d32bc18f3 -->
 
-An app connects, pools and migrates against PostgreSQL, so how do connection strings, pool budgets, bound parameters and expand-contract migrations keep the database yours instead of the other way round? The pool is the budget lesson 09 computed, spent by code: each process holds a fixed number of backends, checks one out per unit of work, and must return it (committed or rolled back) promptly. Parameters are the server-side placeholders, written `$1`, `$2` in prepared statements, that keep values and SQL commands in separate channels. Migrations are SQL files with numbers, applied exactly once per database and recorded, so laptop, tests and production converge on one schema.
+An app connects, pools and migrates against PostgreSQL, so how do connection strings, pool budgets, bound parameters and expand-contract migrations keep the database yours instead of the other way round? The pool is the budget [[databases/engines/postgresql/09-operating-it|lesson 09]] computed, spent by code: each process holds a fixed number of backends, checks one out per unit of work, and must return it (committed or rolled back) promptly. Parameters are the server-side placeholders, written `$1`, `$2` in prepared statements, that keep values and SQL commands in separate channels. Migrations are SQL files with numbers, applied exactly once per database and recorded, so laptop, tests and production converge on one schema.
 
 ## Think of it like this
 <!-- bite: 2a981553-16fa-4a4d-84bf-6d78bcfeea7e -->
 
 Think of the pool as Mama's counter stools: a fixed number of seats at the pass. A customer seated (a checked-out connection) places an order; when the order is done, the stool frees for the next customer. Bound parameters are the order ticket handed across the pass: the kitchen reads the dish name off the ticket, it does not reinterpret the ticket as a new kind of order. Migrations are repainting the kitchen between services, never mid-rush with customers seated.
 
-**Where the picture stops working.** Stools do not hold transactions hostage. A checked-out connection left mid-transaction by a crashed request holds its snapshot and locks until timeout or termination, which is why lesson 09's timeouts and pool checkout discipline are backend concerns, not server trivia. And a repaint during service is exactly what expand-contract exists to avoid.
+**Where the picture stops working.** Stools do not hold transactions hostage. A checked-out connection left mid-transaction by a crashed request holds its snapshot and locks until timeout or termination, which is why [[databases/engines/postgresql/09-operating-it|lesson 09]]'s timeouts and pool checkout discipline are backend concerns, not server trivia. And a repaint during service is exactly what expand-contract exists to avoid.
 
 ## Where we stopped
 <!-- bite: 5ea05dc5-94d5-49ef-8e70-6289d6bdb77f -->
 
-Lesson 09 ended with the server instrumented and budgeted by hand: 100 connections, holders named, totals ranked. This lesson spends that budget from the application's side and changes the schema the safe way, on the seeded `dishes` table: one new nullable column, backfilled in batches of two, one constraint validated after the fact, and one concurrent index. The backend frameworks' own subjects run the full applications; this lesson is the database contract they all share, shown in SQL.
+[[databases/engines/postgresql/09-operating-it|Lesson 09]] ended with the server instrumented and budgeted by hand: 100 connections, holders named, totals ranked. This lesson spends that budget from the application's side and changes the schema the safe way, on the seeded `dishes` table: one new nullable column, backfilled in batches of two, one constraint validated after the fact, and one concurrent index. The backend frameworks' own subjects run the full applications; this lesson is the database contract they all share, shown in SQL.
 
 ## Terms used in this lesson
 <!-- bite: 6fb08983-3be5-4133-9770-f44119ab36c9 -->
 
 1. **Connection string**: This is the single setting naming host, port, database, user and password, for example `postgres://postgres:password@localhost:5433/mama_put`. It is a secret-bearing value and lives in the environment, never in code.
-2. **Pool**: This is a fixed set of open connections one process maintains, lending them to units of work and taking them back. Pool size times process count is the lesson 09 budget.
+2. **Pool**: This is a fixed set of open connections one process maintains, lending them to units of work and taking them back. Pool size times process count is the [[databases/engines/postgresql/09-operating-it|lesson 09]] budget.
 3. **Parameterised statement**: This is a prepared SQL statement with placeholders such as `$1`, where values travel separately from the command text. `PREPARE` and `EXECUTE` in `psql` show the shape drivers use.
 4. **Migration**: This is a numbered SQL file changing the schema, applied exactly once per database and recorded in a bookkeeping table. Editing an applied migration is forbidden; write the next number.
 5. **Expand-contract**: This is the safe choreography for live schema change: add the new shape (expand), write and read both during the transition, then remove the old shape (contract) in a later deploy.
@@ -50,20 +50,20 @@ Lesson 09 ended with the server instrumented and budgeted by hand: 100 connectio
 ## 1. Connection strings and pools, as the server sees them
 <!-- bite: 62d7c84d-dc00-4fbd-b5fc-96fde0b3b897 -->
 
-The string parses left to right: scheme, user, password, host, port, database. The lesson's form uses the published host port from lesson 01:
+The string parses left to right: scheme, user, password, host, port, database. The lesson's form uses the published host port from [[databases/engines/postgresql/01-installing-postgresql-and-connecting|lesson 01]]:
 
 ```text
 DATABASE_URL=postgres://postgres:mamaput@localhost:5433/mama_put
 ```
 
-Keep the real value in `.env` (gitignored) and a placeholder twin in `.env.example`, the exact discipline the backend canon drills. The server side of the pool is lesson 09's arithmetic, spent per process: three app copies pooling 10 each claim 30 backends, a worker 10 more, total **40 of 100**, leaving 60 of headroom for admin sessions, migrations and growth. A pooler such as PgBouncer, which multiplexes many client connections onto fewer server backends in transaction mode, enters the design when copies times pool approaches the budget; its trade-offs (prepared-statement and session-state caveats) belong to the live-run list for the pinned stack, because this subject proves the budget, not a specific pooler's behaviour on version 17.
+Keep the real value in `.env` (gitignored) and a placeholder twin in `.env.example`, the exact discipline the backend canon drills. The server side of the pool is [[databases/engines/postgresql/09-operating-it|lesson 09]]'s arithmetic, spent per process: three app copies pooling 10 each claim 30 backends, a worker 10 more, total **40 of 100**, leaving 60 of headroom for admin sessions, migrations and growth. A pooler such as PgBouncer, which multiplexes many client connections onto fewer server backends in transaction mode, enters the design when copies times pool approaches the budget; its trade-offs (prepared-statement and session-state caveats) belong to the live-run list for the pinned stack, because this subject proves the budget, not a specific pooler's behaviour on version 17.
 
 Pool discipline the server depends on: one checkout per unit of work, always returned in a `finally`-equivalent path; transactions begun and ended on the same checked-out connection; and pool wait treated as a signal to investigate, not as a reason to raise limits blindly.
 
 ## 2. Parameters: values travel separately
 <!-- bite: d290cd7c-7ce0-465e-a7f0-54b6611ca6e2 -->
 
-`psql` shows the mechanism drivers use, with the guarded take from lesson 05 as a prepared statement:
+`psql` shows the mechanism drivers use, with the guarded take from [[databases/engines/postgresql/05-transactions-and-concurrency|lesson 05]] as a prepared statement:
 
 ```sql
 PREPARE take_dish(bigint, integer) AS
@@ -91,7 +91,7 @@ Scratch answered **0 rows** for the injection-shaped string (it is a dish name t
 ## 3. Migrations that respect the locks you have seen
 <!-- bite: 5d6fe057-af16-4e3b-b797-6cad3f5f6521 -->
 
-Lesson 09 showed a waiting `ALTER` stall a queue. Migrations are written so that stall never forms:
+[[databases/engines/postgresql/09-operating-it|Lesson 09]] showed a waiting `ALTER` stall a queue. Migrations are written so that stall never forms:
 
 - **Additive first.** `ALTER TABLE dishes ADD COLUMN description text;` is nullable, so old code keeps working (expand).
 - **Backfill in batches.** One giant `UPDATE` holds row locks and bloats WAL; batches of a bounded size commit between steps:
@@ -108,7 +108,7 @@ Scratch ran this shape three times: UPDATE 2, UPDATE 2, UPDATE 2, covering all 6
 - **Validate without a long exclusive lock.** Add the length check as `NOT VALID` (applies to new writes immediately, existing rows unchecked), backfill, then `VALIDATE CONSTRAINT`, which scans under a weaker lock than the add would have held. Scratch showed `convalidated` moving from `f` to `t` in `pg_constraint`, then the constraint (and finally the column, in the throwaway probe) dropped again.
 - **Indexes concurrently, outside transactions.** Scratch proved both halves: inside `BEGIN`, `CREATE INDEX CONCURRENTLY` failed with `ERROR:  CREATE INDEX CONCURRENTLY cannot run inside a transaction block`; outside, it built fine. The migration runner therefore needs a no-transaction mode for such files, which the backend canon's runners provide.
 
-A constant default added to a big table is the fast path worth knowing: scratch added `channel text NOT NULL DEFAULT 'counter'` to the 50000-row `orders_big` and all **50000** rows read `counter` immediately, because PostgreSQL 11 and later stores the default as metadata rather than rewriting the table. Version-shaped note: that fast-default behaviour is present in the pinned 17 line as well as scratch 16, and is a documented engine behaviour of both; your own version check from lesson 01 still governs.
+A constant default added to a big table is the fast path worth knowing: scratch added `channel text NOT NULL DEFAULT 'counter'` to the 50000-row `orders_big` and all **50000** rows read `counter` immediately, because PostgreSQL 11 and later stores the default as metadata rather than rewriting the table. Version-shaped note: that fast-default behaviour is present in the pinned 17 line as well as scratch 16, and is a documented engine behaviour of both; your own version check from [[databases/engines/postgresql/01-installing-postgresql-and-connecting|lesson 01]] still governs.
 
 ## Worked example 1: spend the pool budget from the app side
 <!-- bite: d5a017fc-1f03-4c38-af92-2de2c24584de -->
@@ -128,7 +128,7 @@ A constant default added to a big table is the fast path worth knowing: scratch 
 - Plus worker: $30 + 10 = \mathbf{40}$ claimed.
 - Headroom: $100 - 40 = \mathbf{60}$ connections left for admin, migrations, mistakes and growth.
 
-Lesson 09's budget reached 50 by adding a notifications pool of 10; this lesson's app-side spend is the 40 without it, and the method is the same subtraction. Write the budget where the deploy reads it, and alert at four fifths spent: the failure at 100 is a cliff, not a slope.
+[[databases/engines/postgresql/09-operating-it|Lesson 09]]'s budget reached 50 by adding a notifications pool of 10; this lesson's app-side spend is the 40 without it, and the method is the same subtraction. Write the budget where the deploy reads it, and alert at four fifths spent: the failure at 100 is a cliff, not a slope.
 
 ![A backend connection budget: 30 for three app copies, 10 for the worker, and 60 of headroom left.](images/pg-10-pool-budget.svg)
 
@@ -209,7 +209,7 @@ The same shape at production scale is the partitioning and backfill arithmetic o
 ## Limits: where the backend contract bends
 <!-- bite: a0eebbd2-33d7-4136-bb6c-911cadd6569a -->
 
-- **Pools hide costs until they cliff.** A pool wait looks like patience until the budget arithmetic of lesson 09 arrives all at once at lunch.
+- **Pools hide costs until they cliff.** A pool wait looks like patience until the budget arithmetic of [[databases/engines/postgresql/09-operating-it|lesson 09]] arrives all at once at lunch.
 - **Prepared statements have session lives.** A pooler in transaction mode must handle named prepared statements carefully; that live behaviour is queued for the pinned stack rather than claimed from scratch.
 - **Expand-contract has a long middle.** Dual-write windows last as long as the slowest deploy, and contract too early breaks the old copies still serving.
 - **Migrations record names, not intentions.** A runner that only tracks applied files cannot tell you why 003 exists; commit messages and lesson text carry the why.
@@ -257,7 +257,7 @@ Try each one before you open the answer.
    </details>
 
 5. <!-- q: open id="a19d400d" -->
-   A pool checkout is leaked on an error path in one request handler. What does the server eventually show, and which lesson 09 instrument finds it?
+   A pool checkout is leaked on an error path in one request handler. What does the server eventually show, and which [[databases/engines/postgresql/09-operating-it|lesson 09]] instrument finds it?
 
    <details><summary>Answer</summary>
 
@@ -298,7 +298,7 @@ Fresh deployments, same contract arithmetic.
 
    <details><summary>Answer</summary>
 
-   Model answer: no table rewrite on scratch 16.14: all 50000 rows read the default immediately, because the default is stored as metadata. The behaviour is documented for both 16 and the pinned 17 line; confirm with your lesson 01 version check.
+   Model answer: no table rewrite on scratch 16.14: all 50000 rows read the default immediately, because the default is stored as metadata. The behaviour is documented for both 16 and the pinned 17 line; confirm with your [[databases/engines/postgresql/01-installing-postgresql-and-connecting|lesson 01]] version check.
    </details>
 
 ## Practice: the backend contract, in SQL
@@ -320,7 +320,7 @@ You are ready to close the subject when you can, without looking:
 - bind every value as a parameter and say why;
 - expand, backfill in batches, validate, and index concurrently outside transactions.
 
-**Recap:** the backend spends lesson 09's budget through pools, keeps values in the parameter channel (0 rows for the injection-shaped string, 1 for the real name), and changes schema by expand-contract: nullable add, batched backfill (3 batches of 2 on scratch), `NOT VALID` then validated, and concurrent indexes outside transaction blocks. Your project so far is the complete Mama Put data layer, operated and evolved: four tables from lesson 02, queried, indexed, transacted, stored, replicated, backed up, monitored, and now driven from a backend's side of the wire.
+**Recap:** the backend spends [[databases/engines/postgresql/09-operating-it|lesson 09]]'s budget through pools, keeps values in the parameter channel (0 rows for the injection-shaped string, 1 for the real name), and changes schema by expand-contract: nullable add, batched backfill (3 batches of 2 on scratch), `NOT VALID` then validated, and concurrent indexes outside transaction blocks. Your project so far is the complete Mama Put data layer, operated and evolved: four tables from [[databases/engines/postgresql/02-modelling-the-data|lesson 02]], queried, indexed, transacted, stored, replicated, backed up, monitored, and now driven from a backend's side of the wire.
 
 **Previous:** [[databases/engines/postgresql/09-operating-it|09 — Operating It]].
 
@@ -336,4 +336,4 @@ You are ready to close the subject when you can, without looking:
 ## About this lesson
 <!-- bite: d215f3e9-d50a-4a0b-b77c-d525607ae0c3 -->
 
-**Level:** Intermediate to advanced. Lesson 10 of the PostgreSQL subject, closing it. Covers connection strings and environment discipline, per-process pool budgeting against `max_connections`, prepared statements with bound parameters (guarded take and injection-shaped probe, both executed on scratch PostgreSQL 16.14), and expand-contract migrations: nullable adds, batched backfills (6 rows in 3 batches of 2), `NOT VALID` to validated constraints, constant-default column adds on a 50000-row scratch table, and `CREATE INDEX CONCURRENTLY` failing inside a transaction block and succeeding outside it. Pool sizes per app copy are modelled from the backend canon; PgBouncer-mode and driver-level pool behaviour on the pinned `postgres:17` stack are queued in the subject's live-run list rather than claimed from scratch. The subject's SQL, plans, replication, backup and recovery mechanisms were each reproduced on scratch 16.14 and labelled as such; your pinned 17 server is the final authority, checked with lesson 01's three proof statements.
+**Level:** Intermediate to advanced. Part of the PostgreSQL subject, closing it. Covers connection strings and environment discipline, per-process pool budgeting against `max_connections`, prepared statements with bound parameters (guarded take and injection-shaped probe, both executed on scratch PostgreSQL 16.14), and expand-contract migrations: nullable adds, batched backfills (6 rows in 3 batches of 2), `NOT VALID` to validated constraints, constant-default column adds on a 50000-row scratch table, and `CREATE INDEX CONCURRENTLY` failing inside a transaction block and succeeding outside it. Pool sizes per app copy are modelled from the backend canon; PgBouncer-mode and driver-level pool behaviour on the pinned `postgres:17` stack are queued in the subject's live-run list rather than claimed from scratch. The subject's SQL, plans, replication, backup and recovery mechanisms were each reproduced on scratch 16.14 and labelled as such; your pinned 17 server is the final authority, checked with [[databases/engines/postgresql/01-installing-postgresql-and-connecting|lesson 01]]'s three proof statements.

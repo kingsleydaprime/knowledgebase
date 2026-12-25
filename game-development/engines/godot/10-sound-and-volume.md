@@ -9,7 +9,7 @@ id: 67c71a15-1ac6-4e23-bf9a-1e252348de35
 ## Before you start
 <!-- bite: 058c4341-afe2-4aaa-b458-ce87d5aaa1f2 -->
 
-You have lesson 09's game: goat, puffs, hurts and stomps all firing signals into Main, but in silence. [[game-development/15-game-audio|Core lesson 15]] covered buses and decibels; this lesson builds them.
+You have [[game-development/engines/godot/09-goats|lesson 09]]'s game: goat, puffs, hurts and stomps all firing signals into Main, but in silence. [[game-development/15-game-audio|Core lesson 15]] covered buses and decibels; this lesson builds them.
 
 After this lesson you will be able to:
 
@@ -207,5 +207,5 @@ You're done when the loop plays under the effects, each one-shot fires from its 
 <!-- bite: db344ce4-c5a6-4c7a-88e4-7d35ae32d179 -->
 
 - **Not run yet:** written from memory of Godot 4 and not run in the editor, so menu names may differ a little between versions. The `AudioStreamWav` calls were checked against the Godot stable docs on 2026-12-12.
-- **Level:** beginner. Lesson 10 of [[game-development/engines/godot/index|Godot]].
+- **Level:** beginner. Part of [[game-development/engines/godot/index|Godot]].
 - **Written:** 2026-12-12.

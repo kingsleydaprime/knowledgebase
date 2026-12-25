@@ -19,7 +19,7 @@ By the end of this lesson you can:
 1. Say what Django is for, in your own words.
 2. Name the route through sections 01 to 08, and say what each section covers.
 3. Say what you will build: the Mama Put API, a food-ordering backend, from a first server to a production system.
-4. Say what to have ready before lesson 001, which sets up the Python toolchain, an editor and curl, the Mama Put project, and Docker with the PostgreSQL image, each with a check that it works.
+4. Say what to have ready before [[backend/frameworks/django/01-getting-set-up/001-installing-and-setting-up-django|lesson 001]], which sets up the Python toolchain, an editor and curl, the Mama Put project, and Docker with the PostgreSQL image, each with a check that it works.
 
 ## What Django is
 <!-- bite: a3395fc2-c6a8-4df1-b2ec-30d388b0197b -->
@@ -40,11 +40,11 @@ The analogy stops at the walls. Django's provided parts shape how code is organi
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Django comes with nearly everything.** Database access, an admin site, logins and forms are built in, so you configure more than you build (lesson 002).
-2. **A project is made of apps.** Each app is one part, such as the menu or orders, with its own models and views (lesson 005).
-3. **Models are Python classes that become tables.** You describe a dish as a class, and Django's ORM creates the table and writes the SQL (lessons 011 to 013).
-4. **Middleware wraps every request.** Logging, timing and checking who is calling are written once and run around all the handlers (lesson 004).
-5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 015 and 016).
+1. **Django comes with nearly everything.** Database access, an admin site, logins and forms are built in, so you configure more than you build ([[backend/frameworks/django/02-the-core-backend/002-django|lesson 002]]).
+2. **A project is made of apps.** Each app is one part, such as the menu or orders, with its own models and views ([[backend/frameworks/django/02-the-core-backend/005-structuring-a-django-app|lesson 005]]).
+3. **Models are Python classes that become tables.** You describe a dish as a class, and Django's ORM creates the table and writes the SQL ([[backend/frameworks/django/02-the-core-backend/011-data-with-postgres-1|lesson 011]] to [[backend/frameworks/django/02-the-core-backend/013-data-with-postgres-3|lesson 013]]).
+4. **Middleware wraps every request.** Logging, timing and checking who is calling are written once and run around all the handlers ([[backend/frameworks/django/02-the-core-backend/004-middleware|lesson 004]]).
+5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment ([[backend/frameworks/django/02-the-core-backend/015-transactions-and-isolation-1|lesson 015]] and [[backend/frameworks/django/02-the-core-backend/016-transactions-and-isolation-2|lesson 016]]).
 
 ## What you'll learn in this subject
 <!-- bite: 838e5e7e-b2dc-45cb-a50d-f50f5f44d03c -->

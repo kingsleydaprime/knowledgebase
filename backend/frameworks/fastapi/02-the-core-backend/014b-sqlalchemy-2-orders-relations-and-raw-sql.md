@@ -16,7 +16,7 @@ This lesson is **optional** (014b of 5). The main track continues at Transaction
 After this lesson you will be able to:
 
 1. Model the orders→dish relation as SQLAlchemy ORM classes, checked against `migrations/002` like the menu tables were.
-2. Implement `place_taking_portions` the ORM way — and name the exact guarantee from lesson 013 that it loses.
+2. Implement `place_taking_portions` the ORM way — and name the exact guarantee from [[backend/frameworks/fastapi/02-the-core-backend/013-data-with-postgres-3|lesson 013]] that it loses.
 3. Restore that guarantee with a guarded Core/raw `UPDATE ... RETURNING` via `text()` named binds, inside the same `OrdersRepository` protocol.
 4. Count queries for eager vs per-item loading (`selectinload`: 2 statements; the loop: 51 over 50 orders) and say why the lazy version is not merely slow in async.
 
@@ -28,7 +28,7 @@ The menu store is SQLAlchemy's. Now orders: the relation SQLAlchemy is famous fo
 ## Where we stopped
 <!-- bite: 123b0b15-661d-4ced-9815-5289078287b5 -->
 
-014a left the menu on SQLAlchemy Core, orders still on asyncpg, two pools alive briefly, and the lifespan building both. This lesson moves orders too, meets the relationship, and ends the detour's swaps: when it finishes, the asyncpg pool is retired *inside the detour* (the main track keeps it), and migrations still belong to lesson 011's runner.
+014a left the menu on SQLAlchemy Core, orders still on asyncpg, two pools alive briefly, and the lifespan building both. This lesson moves orders too, meets the relationship, and ends the detour's swaps: when it finishes, the asyncpg pool is retired *inside the detour* (the main track keeps it), and migrations still belong to [[backend/frameworks/fastapi/02-the-core-backend/011-data-with-postgres-1|lesson 011]]'s runner.
 
 ## Step 1: the orders models, with their relation
 <!-- bite: 91935321-c47b-48e6-b353-21a60eb16aaf -->
@@ -164,7 +164,7 @@ It reads cleanly — which is precisely the danger. Keep this version running fo
 ## Step 3: the one guarantee this version loses — and restoring it raw
 <!-- bite: 808a287a-d8d2-428f-9922-72a35b84ef71 -->
 
-Lesson 013's guarantee was not "portions are taken safely". It was sharper: **the price charged is the price at the moment of taking**, read by the same guarded `UPDATE` that takes the portion, inside the transaction. Now look at Step 2:
+[[backend/frameworks/fastapi/02-the-core-backend/013-data-with-postgres-3|Lesson 013]]'s guarantee was not "portions are taken safely". It was sharper: **the price charged is the price at the moment of taking**, read by the same guarded `UPDATE` that takes the portion, inside the transaction. Now look at Step 2:
 
 1. `session.get(DishRow, dish_id)` reads the dish — price included — at time T1.
 2. Somewhere between T1 and the flush, Mama (or another request) patches the price.
@@ -206,7 +206,7 @@ async def place_taking_portions(self, dish_id: int, quantity: int) -> Order | No
             return to_order(inserted.mappings().first())
 ```
 
-Same semantics as lesson 013, word for word in SQL: the row lock serialises takers, the loser updates nothing and gets `None` (→ the service's `not-enough-portions`), and the price is the one `RETURNING` produced at the take. `find_by_id` and `update_status` may stay ORM-style — the hybrid line is drawn per *statement*, not per file. That is the production pattern from lesson 014, demonstrated where it bites.
+Same semantics as [[backend/frameworks/fastapi/02-the-core-backend/013-data-with-postgres-3|lesson 013]], word for word in SQL: the row lock serialises takers, the loser updates nothing and gets `None` (→ the service's `not-enough-portions`), and the price is the one `RETURNING` produced at the take. `find_by_id` and `update_status` may stay ORM-style — the hybrid line is drawn per *statement*, not per file. That is the production pattern from [[backend/frameworks/fastapi/02-the-core-backend/014-do-you-need-an-orm|lesson 014]], demonstrated where it bites.
 
 ## Step 4: orders with their dishes, counted
 <!-- bite: 092418ab-4846-4564-b9e2-7546bdf0cbad -->
@@ -236,7 +236,7 @@ Count the statements with `echo=True` over 50 seeded orders (the Practice seeds 
 
 ![Counted queries over 50 orders: selectinload fetches orders then all their dishes in 2 statements, while loading each dish lazily in a loop sends 1 plus 50 statements; in async SQLAlchemy the lazy loop raises MissingGreenlet](../../../images/fa-sa-counted.svg)
 
-Finish the swap in the lifespan: `orders_service` is now built on `SaOrdersRepository(sessionmaker)`, the asyncpg pool creation and close come out (the engine's `dispose()` replaces them), and the menu walk from 014a plus the last-plate walk from lesson 013 both still pass. The detour's repositories now run on one engine; the main track's still run on asyncpg. Same protocols above both.
+Finish the swap in the lifespan: `orders_service` is now built on `SaOrdersRepository(sessionmaker)`, the asyncpg pool creation and close come out (the engine's `dispose()` replaces them), and the menu walk from 014a plus the last-plate walk from [[backend/frameworks/fastapi/02-the-core-backend/013-data-with-postgres-3|lesson 013]] both still pass. The detour's repositories now run on one engine; the main track's still run on asyncpg. Same protocols above both.
 
 ## Step 5: who owns migrations now? Still the runner — on purpose
 <!-- bite: a3d57893-33c1-40da-9d2d-a0b9b8df3857 -->
@@ -278,7 +278,7 @@ mama-put/
 ## Common mistakes
 <!-- bite: 9d31abbb-61dd-438a-9a2c-a6701197e7ea -->
 
-1. **Believing the ORM version kept lesson 013's guarantee because the tests pass.** The lost window is between the `get` and the flush; single-threaded tests never see it. The guarantee is a property of the statement, not of the test run.
+1. **Believing the ORM version kept [[backend/frameworks/fastapi/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s guarantee because the tests pass.** The lost window is between the `get` and the flush; single-threaded tests never see it. The guarantee is a property of the statement, not of the test run.
 2. **Touching `order.dish` without loading it.** In async SQLAlchemy that is `MissingGreenlet`, every time. `selectinload`/`joinedload` in the query, or an explicit fetch — never hope.
 3. **Counting queries by feel.** Turn `echo` on, seed 50 orders, count lines. 51 statements for one screen is a finding, not a vibe.
 4. **Calling `create_all` at startup "for convenience".** The runner owns the schema; startup that mutates it makes every deploy a migration nobody reviewed.
@@ -338,7 +338,7 @@ Try each one before you open the answer.
 5. <!-- q: mcq id="38d76913" -->
    Who owns the schema migrations after this detour, and what never appears in app code?
 
-   - [x] Lesson 011's runner still owns them; `create_all` never runs at startup
+   - [x] [[backend/frameworks/fastapi/02-the-core-backend/011-data-with-postgres-1|Lesson 011]]'s runner still owns them; `create_all` never runs at startup
    - [ ] SQLAlchemy owns them via `create_all` on startup
    - [ ] Alembic, automatically adopted with SQLAlchemy
    - [ ] Nobody; the models are the schema
@@ -354,7 +354,7 @@ Try each one before you open the answer.
 
 1. Seed 50 orders in the database with one SQL statement (`INSERT INTO orders (dish_id, quantity, total_naira) SELECT 1 + (g % 3), 1, 1500 FROM generate_series(1, 50) g;` in `psql`), then run a scratch script calling `list_with_dish_names(eager=True)` and `list_with_dish_names(eager=False)` with `echo=True`, counting printed statements for each.
 2. Reproduce the lost guarantee once: in a scratch script, open two sessions; in session A read the dish price and pause (a breakpoint or `asyncio.sleep`); in session B patch the price and commit; let A finish placing the order with the ORM version and print the charged total. Then repeat against the `text()` version and compare.
-3. Run the last-plate walk from lesson 013 against the switched app (two parallel orders for 1 portion).
+3. Run the last-plate walk from [[backend/frameworks/fastapi/02-the-core-backend/013-data-with-postgres-3|lesson 013]] against the switched app (two parallel orders for 1 portion).
 
 **Done when** the eager count prints 2 statements and the loop prints 51 with identical output, the ORM version demonstrably charges the stale price while the `text()` version charges the new one, and the parallel last-plate walk still gives exactly one 201.
 

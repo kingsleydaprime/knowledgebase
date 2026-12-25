@@ -9,7 +9,7 @@ id: ee956c58-4470-4c35-a686-91137f739e17
 ## Before you start
 <!-- bite: 24b016b9-0336-49f6-a294-5135386ab1fc -->
 
-You need lesson 12's `menu/` layout — `include/menu/`, `src/`, `tests/test_stack.c` — and lesson 03's fact that `#include` is textual: the compiler sees one translation unit at a time and records nothing about who included what. You should be able to hand-compile the four translation units, link them, and print the $7300$-cent total. This lesson replaces those hand commands with Make and CMake, runs both on the recording machine, and proves the incremental rebuilds with real header touches.
+You need [[languages/04-c/12-modular-c-and-project-structure|lesson 12]]'s `menu/` layout — `include/menu/`, `src/`, `tests/test_stack.c` — and [[languages/04-c/03-headers-and-the-translation-unit|lesson 03]]'s fact that `#include` is textual: the compiler sees one translation unit at a time and records nothing about who included what. You should be able to hand-compile the four translation units, link them, and print the $7300$-cent total. This lesson replaces those hand commands with Make and CMake, runs both on the recording machine, and proves the incremental rebuilds with real header touches.
 
 After this lesson you will be able to:
 
@@ -56,7 +56,7 @@ Think of a kitchen rule: remake a dish only if one of its ingredients arrived fr
 ## Why a build system
 <!-- bite: defac02a-471c-4820-a4de-0bb76a727275 -->
 
-Compiling by hand doesn't scale past a couple of files. Lesson 12's ending is the shape at menu scale:
+Compiling by hand doesn't scale past a couple of files. [[languages/04-c/12-modular-c-and-project-structure|Lesson 12]]'s ending is the shape at menu scale:
 
 ```bash
 gcc -std=c17 -Wall -Wextra -Iinclude -c src/prices.c -o prices.o
@@ -155,7 +155,7 @@ The unfamiliar parts of any Makefile are the variables and the automatic ones:
 ## `make`: phony targets and the test rule
 <!-- bite: c509c000-7cfb-461d-8f1f-fa2a564b33e4 -->
 
-`.PHONY: all clean test` marks three names that are actions, not files. Without it, `make clean` with a stray file called `clean` in the folder would report it up to date and delete nothing. The test rule is lesson 12's plain programme wired in: `build/test_stack.o` from `tests/test_stack.c`, linked against `build/stack.o` alone — the minimal objects its includes demand — and run as `./build/test_stack`. Its dependency file is in `DEPS` beside the three source dependencies, so a touched `stack.h` rebuilds the test object too, exactly as the worked example below shows for `main.o`.
+`.PHONY: all clean test` marks three names that are actions, not files. Without it, `make clean` with a stray file called `clean` in the folder would report it up to date and delete nothing. The test rule is [[languages/04-c/12-modular-c-and-project-structure|lesson 12]]'s plain programme wired in: `build/test_stack.o` from `tests/test_stack.c`, linked against `build/stack.o` alone — the minimal objects its includes demand — and run as `./build/test_stack`. Its dependency file is in `DEPS` beside the three source dependencies, so a touched `stack.h` rebuilds the test object too, exactly as the worked example below shows for `main.o`.
 
 ## `-MMD -MP`: how Make learns headers
 <!-- bite: 7604bba1-5e19-4f42-9fc0-73149524cb2a -->
@@ -329,7 +329,7 @@ target_link_libraries(test_stack PRIVATE stack)
 add_test(NAME stack COMMAND test_stack)
 ```
 
-Two settings beyond the usual snippet, both learned from the recording machine: `CMAKE_C_EXTENSIONS OFF`, without which the recorded compile line read `-std=gnu17` — the GNU dialect, not the C17 this subject compiles with everywhere else; with it, the line reads `-std=c17`. And the description splits one generic library into `prices` and `stack`, matching the two modules lesson 12 built.
+Two settings beyond the usual snippet, both learned from the recording machine: `CMAKE_C_EXTENSIONS OFF`, without which the recorded compile line read `-std=gnu17` — the GNU dialect, not the C17 this subject compiles with everywhere else; with it, the line reads `-std=c17`. And the description splits one generic library into `prices` and `stack`, matching the two modules [[languages/04-c/12-modular-c-and-project-structure|lesson 12]] built.
 
 ## CMake: configure, build, test — run
 <!-- bite: ce6429a0-246c-471d-b44f-ae9fc8b1e987 -->
@@ -426,7 +426,7 @@ Easy, and it makes your build depend on the distro. Version pinning is whatever 
 #include "stb_image.h"
 ```
 
-That pair is a fragment: nothing was downloaded or compiled under it here. The rule it teaches — one translation unit defines the implementation, every other just includes the declarations — is the same exactly-once discipline lesson 03 built for ordinary functions.
+That pair is a fragment: nothing was downloaded or compiled under it here. The rule it teaches — one translation unit defines the implementation, every other just includes the declarations — is the same exactly-once discipline [[languages/04-c/03-headers-and-the-translation-unit|lesson 03]] built for ordinary functions.
 
 **4. Git submodules** — `git submodule add`, then `add_subdirectory()`. Works; submodules are their own source of friction. → [[languages/03-rust/index|`git/18-power-tools`]] covers submodules. Labelled fragment here: no submodule was added or built in `menu/`.
 

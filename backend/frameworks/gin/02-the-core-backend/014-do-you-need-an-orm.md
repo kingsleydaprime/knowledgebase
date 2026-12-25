@@ -307,4 +307,4 @@ You can now say who writes the SQL in each tool, and you know that all of them n
 <!-- bite: 43cafef8-8b31-44a2-b21e-9d1c15860247 -->
 
 - **Not run yet:** written on 2026-12-22 from the pgx v5, sqlc 1.31 and GORM 1.31 docs. Check that the GORM update fills `PriceNaira` and reports `RowsAffected` $1$, then $0$. The race is worked out in `scripts/diagrams/backend_orm.py`.
-- **Level:** Intermediate. Lesson 014 of [[backend/frameworks/gin/index|Gin]]. Covers pgx, sqlc and GORM, the last-plate race, GORM's zero values and struct tags shared with Gin.
+- **Level:** Intermediate. Part of [[backend/frameworks/gin/index|Gin]]. Covers pgx, sqlc and GORM, the last-plate race, GORM's zero values and struct tags shared with Gin.

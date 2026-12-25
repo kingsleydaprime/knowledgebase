@@ -29,7 +29,7 @@ You do not need a programming language for this lesson.
 ## What Redis is
 <!-- bite: 5b2ccbf9-f8e0-4faf-bc16-cc1b840cf068 -->
 
-Redis keeps its data in memory and answers in microseconds, so how do you start it, prove it is the version you asked for, and talk to it without breaking anything? Your terminal, and later your backend app, send it commands in RESP (REmote Serialisation Protocol), the text-and-length wire format every client speaks. On your laptop it usually runs inside a container, which is a sealed box with its own files and settings, so starting, stopping and deleting it never touches the rest of your system. The project it will hold beside the main database is the Mama Put fast lane: the menu cache, login sessions, rate-limit counters, the dish leaderboard and the order-events stream. The orders themselves stay in PostgreSQL, the system of record this vault's [[databases/engines/postgresql/index|PostgreSQL subject]] owns; lesson 02 says plainly where Redis helps Mama Put and where it must not pretend to be that record.
+Redis keeps its data in memory and answers in microseconds, so how do you start it, prove it is the version you asked for, and talk to it without breaking anything? Your terminal, and later your backend app, send it commands in RESP (REmote Serialisation Protocol), the text-and-length wire format every client speaks. On your laptop it usually runs inside a container, which is a sealed box with its own files and settings, so starting, stopping and deleting it never touches the rest of your system. The project it will hold beside the main database is the Mama Put fast lane: the menu cache, login sessions, rate-limit counters, the dish leaderboard and the order-events stream. The orders themselves stay in PostgreSQL, the system of record this vault's [[databases/engines/postgresql/index|PostgreSQL subject]] owns; [[databases/engines/redis/02-modelling-the-data-1|lesson 02]] says plainly where Redis helps Mama Put and where it must not pretend to be that record.
 
 This subject teaches the ideas of the [[databases/index|databases subject]] from Redis's side. The theory stays there; here you learn the commands, the type names, the traps and the exact words Redis uses back at you.
 
@@ -38,7 +38,7 @@ This subject teaches the ideas of the [[databases/index|databases subject]] from
 
 Think of the container as the front counter of Mama Put's shop. The counter is always open, the order pad is in the clerk's hand rather than in a back-room filing cabinet, and anything shouted across the counter gets an answer at once. The filing cabinet still exists — that is PostgreSQL — but the hundred small questions a busy day asks ("how many portions left?", "has this phone already asked ten times?") are answered at the counter.
 
-**Where the picture stops working.** A clerk's pad is rewritten from memory when the shop closes. Redis data lives in memory first, and only the snapshot and log files of lessons 10 and 14 carry it across a restart. Which of those happened is your choice, and this subject teaches you to make it on purpose.
+**Where the picture stops working.** A clerk's pad is rewritten from memory when the shop closes. Redis data lives in memory first, and only the snapshot and log files of [[databases/engines/redis/10-how-it-stores-data-1|lesson 10]] and [[databases/engines/redis/14-backups-and-recovery-1|lesson 14]] carry it across a restart. Which of those happened is your choice, and this subject teaches you to make it on purpose.
 
 ## 1. Why this lesson exists
 <!-- bite: 98b78236-8ca2-448e-9579-e9433e3f835e -->
@@ -49,10 +49,10 @@ Every later lesson in this subject runs commands against a real server. If the c
 <!-- bite: 88ef33e2-94fa-4307-92a1-bf2e57ed9eb9 -->
 
 1. **Server**: This is the running Redis program. It accepts connections, runs commands one at a time and keeps the data, mostly in memory. One server can hold 16 logical databases numbered 0 to 15.
-2. **Container**: This is a sealed running copy of the server image, with its own writable files. Deleting the container deletes its data unless the data directory lives in a named volume or a saved file; lesson 14 covers keeping data safe.
+2. **Container**: This is a sealed running copy of the server image, with its own writable files. Deleting the container deletes its data unless the data directory lives in a named volume or a saved file; [[databases/engines/redis/14-backups-and-recovery-1|lesson 14]] covers keeping data safe.
 3. **Client**: This is a program that connects to the server and asks it questions. `redis-cli` is the terminal client in this subject.
 4. **Logical database**: This is one of the 16 independent key spaces a single server offers, chosen with `SELECT`. They share one memory budget and one eviction policy; they are not separate servers.
-5. **Round trip**: This is one command sent and its reply read back. Counting round trips, not just commands, is how lesson 04 prices every query shape.
+5. **Round trip**: This is one command sent and its reply read back. Counting round trips, not just commands, is how [[databases/engines/redis/04-querying-1|lesson 04]] prices every query shape.
 
 ## Step 1: start the server
 <!-- bite: fe7675e1-4b88-465b-b1af-e8f5db2195d6 -->
@@ -66,7 +66,7 @@ docker run --name mama-put-redis -d \
   redis:7
 ```
 
-Read it piece by piece. `--name mama-put-redis` gives the container a name you can say. `-d` runs it in the background. `-p 6380:6379` publishes the container's port 6379 as port 6380 on your machine, so a scratch server on the same laptop never collides with it. The volume `mama-put-redis-data` keeps the data directory at `/data` outside the container, so stopping the container does not throw the saved files away. `redis:7` is the pinned image for this subject. There is no password environment variable to set for a laptop container; a production server gets one through its configuration file, which lesson 16 returns to.
+Read it piece by piece. `--name mama-put-redis` gives the container a name you can say. `-d` runs it in the background. `-p 6380:6379` publishes the container's port 6379 as port 6380 on your machine, so a scratch server on the same laptop never collides with it. The volume `mama-put-redis-data` keeps the data directory at `/data` outside the container, so stopping the container does not throw the saved files away. `redis:7` is the pinned image for this subject. There is no password environment variable to set for a laptop container; a production server gets one through its configuration file, which [[databases/engines/redis/16-operating-it-1|lesson 16]] returns to.
 
 On Windows, macOS and Linux the command is the same, because Docker absorbs the operating system differences. If you would rather install Redis natively, use your operating system's package manager and then run the same `redis-cli` checks below against port 6379; the command lessons do not care which way the server arrived.
 
@@ -137,7 +137,7 @@ DBSIZE
 = 0
 ```
 
-So a fresh server answers **PONG** and holds **0 keys** in database 0. The 16 logical databases (0 to 15) are all empty at this point; lesson 02 fills database 0 and leaves the rest alone, because one shared server with numbered rooms is the whole trick here. If your first `DBSIZE` is not 0, you connected to a server that already holds data — stop and find out whose before writing anything.
+So a fresh server answers **PONG** and holds **0 keys** in database 0. The 16 logical databases (0 to 15) are all empty at this point; [[databases/engines/redis/02-modelling-the-data-1|lesson 02]] fills database 0 and leaves the rest alone, because one shared server with numbered rooms is the whole trick here. If your first `DBSIZE` is not 0, you connected to a server that already holds data — stop and find out whose before writing anything.
 
 ![A fresh scratch server answers PONG and holds zero keys in database 0.](images/rd-01-fresh-server.svg)
 
@@ -192,7 +192,7 @@ So a fresh server answers **PONG** and holds **0 keys** in database 0. The 16 lo
 = 100
 ```
 
-The result line is $\mathbf{100}$ on every 7.x server, every machine. The time line is $\mathbf{0.7\ ms}$ on the author's scratch container and something else on yours; both can be correct at once. This split, portable answers versus machine-shaped timings, returns in lesson 04, where trip counts are quoted as facts and elapsed times as examples, never promises.
+The result line is $\mathbf{100}$ on every 7.x server, every machine. The time line is $\mathbf{0.7\ ms}$ on the author's scratch container and something else on yours; both can be correct at once. This split, portable answers versus machine-shaped timings, returns in [[databases/engines/redis/04-querying-1|lesson 04]], where trip counts are quoted as facts and elapsed times as examples, never promises.
 
 ![The timing probe returns 100 everywhere; the scratch time of 0.7 milliseconds belongs to that machine.](images/rd-01-timing-probe.svg)
 
@@ -201,17 +201,17 @@ The result line is $\mathbf{100}$ on every 7.x server, every machine. The time l
 
 1. **Connecting to the wrong server.** A leftover container or a system install on port 6379 answers first. Check `INFO server` and `DBSIZE` before trusting any result.
 2. **Forgetting the volume, then deleting the container.** Without `-v`, the saved files live and die with the container. The lesson command mounts a named volume on purpose.
-3. **Treating the 16 logical databases as isolation.** They share one memory budget, one eviction policy and one `FLUSHDB` away from each other per database. Lesson 18 shows why a shared production server gets one database per job, not sixteen tenants.
+3. **Treating the 16 logical databases as isolation.** They share one memory budget, one eviction policy and one `FLUSHDB` away from each other per database. [[databases/engines/redis/18-from-a-backend-1|Lesson 18]] shows why a shared production server gets one database per job, not sixteen tenants.
 4. **Running the probe from memory of another engine.** `redis-cli` has no backslash meta-commands to learn here; `INFO`, `DBSIZE` and `SELECT` are real commands sent to the server.
 5. **Assuming the image tag you typed is the version that answered.** Only `INFO server` tells you. Scratch work in this subject is labelled 7.4.9 on `redis:7-alpine` for this reason.
-6. **Publishing the Redis port to the whole internet.** A passwordless Redis on a public address is an open door with your data behind it. On a laptop container it binds through Docker publishing; keep real servers behind private networks, which lesson 16 returns to.
+6. **Publishing the Redis port to the whole internet.** A passwordless Redis on a public address is an open door with your data behind it. On a laptop container it binds through Docker publishing; keep real servers behind private networks, which [[databases/engines/redis/16-operating-it-1|lesson 16]] returns to.
 
 ## Limits: where this setup bends
 <!-- bite: 05a39a3c-454a-48d0-b682-62313043a2dc -->
 
-- **A laptop container is not a production setup.** No password, no TLS between client and server, no automated backups. Lessons 10 to 17 name what production adds.
+- **A laptop container is not a production setup.** No password, no TLS between client and server, no automated backups. [[databases/engines/redis/10-how-it-stores-data-1|Lesson 10]] to [[databases/engines/redis/17-operating-it-2|lesson 17]] name what production adds.
 - **One published host port means one server at a time on that port.** Use a different host port per scratch server, as the author's checks did.
-- **The volume keeps data, and keeps mistakes.** Stopping the container preserves everything, including a key you wrote by accident. Backups are lesson 14, not the volume.
+- **The volume keeps data, and keeps mistakes.** Stopping the container preserves everything, including a key you wrote by accident. Backups are [[databases/engines/redis/14-backups-and-recovery-1|lesson 14]], not the volume.
 - **Version honesty has a cost.** Statements checked on scratch 7.4.9 might print differently on your 7.x even when the meaning is identical. The subject quotes meanings and labels shapes.
 
 ## Check your understanding
@@ -266,7 +266,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Model answer: saved files in the named volume `mama-put-redis-data` survive, because the data directory at `/data` lives in the volume, which outlives the container stopping and even being removed. Keys never written to a snapshot or the append-only file are gone; lessons 10 and 14 draw that line.
+   Model answer: saved files in the named volume `mama-put-redis-data` survive, because the data directory at `/data` lives in the volume, which outlives the container stopping and even being removed. Keys never written to a snapshot or the append-only file are gone; [[databases/engines/redis/10-how-it-stores-data-1|lesson 10]] and [[databases/engines/redis/14-backups-and-recovery-1|lesson 14]] draw that line.
    </details>
 
 ## Check your understanding: worked problems
@@ -341,4 +341,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: a6ed58fc-4e1f-4d0d-adb3-53d74d284439 -->
 
-**Level:** Beginner. Lesson 01 of the Redis subject, after [[databases/00-what-a-database-is-1|What a Database Is]] and [[databases/40-nosql-models-1|NoSQL Models]] in the databases subject. Covers starting the pinned `redis:7` container with a persistent volume, connecting with `redis-cli`, and the probes used throughout. Checked on scratch Redis 7.4.9 (`redis:7-alpine`, present locally, nothing pulled): the `PONG` and `DBSIZE` answers, the version string shape, the identity lines and the 100-increment probe result were reproduced there and are labelled scratch; elapsed times are machine-shaped examples, and any output on your machine is yours to confirm with the same three proof commands. The in-memory, single-threaded framing folds section 4.1 of the former NoSQL reference, adapted to Mama Put and credited here rather than copied.
+**Level:** Beginner. Part of the Redis subject, after [[databases/00-what-a-database-is-1|What a Database Is]] and [[databases/40-nosql-models-1|NoSQL Models]] in the databases subject. Covers starting the pinned `redis:7` container with a persistent volume, connecting with `redis-cli`, and the probes used throughout. Checked on scratch Redis 7.4.9 (`redis:7-alpine`, present locally, nothing pulled): the `PONG` and `DBSIZE` answers, the version string shape, the identity lines and the 100-increment probe result were reproduced there and are labelled scratch; elapsed times are machine-shaped examples, and any output on your machine is yours to confirm with the same three proof commands. The in-memory, single-threaded framing folds section 4.1 of the former NoSQL reference, adapted to Mama Put and credited here rather than copied.

@@ -82,7 +82,7 @@ def draw_walls(screen, rows, px, py, dir_x, dir_y, plane_x, plane_y):
 
 Why `hit.dist` from `column_ray` needs no correction: the column ray is `direction + plane * camera_x`, and the plane is square to the direction, so the parameter `dist` along that ray already measures distance *along the direction*. A flat wall straight ahead therefore stays flat on screen. (Cast with a unit-length ray at each column's angle instead, and you must multiply by the cosine of the angle off-centre — that correction is the fisheye fix this formulation gets for free.)
 
-Columns are drawn 2 px wide, 320 casts a frame, because a 1 px strip and a 2 px strip look identical once the wall is textured by eye — and they halve the work. `draw_walls` also returns the 320 distances: lesson 25 needs them to hide a goat behind a stall.
+Columns are drawn 2 px wide, 320 casts a frame, because a 1 px strip and a 2 px strip look identical once the wall is textured by eye — and they halve the work. `draw_walls` also returns the 320 distances: [[game-development/libraries/pygame/25-goats-that-find-their-way|lesson 25]] needs them to hide a goat behind a stall.
 
 ![Wall strips for the 640 by 480 window: 1 cell away fills it, 2 cells half, 4 cells a quarter, half a cell taller than the window](../../images/gd-ray-walls.svg)
 
@@ -198,5 +198,5 @@ You're done when Ada's corridor fills the window as described and the view tests
 ## About this lesson
 <!-- bite: e761d35d-1406-47b7-bffc-b7a335bbf80b -->
 
-- **Level:** beginner. Lesson 22 of [[game-development/libraries/pygame/index|Pygame]], where the Canvas subject's [[game-development/libraries/canvas-threejs/20-into-3d|Into 3D with Three.js]] puts a turning box in a real 3D scene — here the same view is 320 flat casts.
+- **Level:** beginner. Part of [[game-development/libraries/pygame/index|Pygame]], where the Canvas subject's [[game-development/libraries/canvas-threejs/20-into-3d|Into 3D with Three.js]] puts a turning box in a real 3D scene — here the same view is 320 flat casts.
 - **Written:** 2026-12-12.

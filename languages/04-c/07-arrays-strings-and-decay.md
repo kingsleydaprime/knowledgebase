@@ -9,7 +9,7 @@ id: c7dd0ab3-1886-46c0-9497-dbeaeef5c2e1
 ## Before you start
 <!-- bite: ec00901a-c383-4b3d-b7ae-98104456b035 -->
 
-You need lesson 06's `menu/`: the three bills walked by a pointer, the dish name walked to its terminating zero, and a total of $7300$ cents reached by stepping. You should be able to say what `sizeof(int)` measured on your machine in lesson 05 and why a bare pointer carries no length.
+You need [[languages/04-c/06-pointers|lesson 06]]'s `menu/`: the three bills walked by a pointer, the dish name walked to its terminating zero, and a total of $7300$ cents reached by stepping. You should be able to say what `sizeof(int)` measured on your machine in [[languages/04-c/05-types-and-integers|lesson 05]] and why a bare pointer carries no length.
 
 After this lesson you will be able to:
 
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What arrays and decay are
 <!-- bite: 49882974-1528-457c-ae11-0bdcc7fa9b39 -->
 
-Lesson 06 ended by walking a `char` array whose end was a convention, not a length: step until the zero byte, print nothing for it, stop. What made that walk possible, and what makes it risky, is the subject here. An array in C is only a row of same-typed values laid out next to each other — no wrapper, no length tag, no checks. And in almost every expression its name quietly becomes a pointer to the row's first element. That conversion is decay, and once you see exactly where it happens and where it refuses to, most array surprises in C stop being surprises.
+[[languages/04-c/06-pointers|Lesson 06]] ended by walking a `char` array whose end was a convention, not a length: step until the zero byte, print nothing for it, stop. What made that walk possible, and what makes it risky, is the subject here. An array in C is only a row of same-typed values laid out next to each other — no wrapper, no length tag, no checks. And in almost every expression its name quietly becomes a pointer to the row's first element. That conversion is decay, and once you see exactly where it happens and where it refuses to, most array surprises in C stop being surprises.
 
 ## Think of it like this
 <!-- bite: a5c9a60e-961e-4eff-ae6c-6e7d73cf9b81 -->
@@ -226,7 +226,7 @@ timeout: the monitored command dumped core
 exit:139
 ```
 
-Exit $139$ is $128 + 11$, signal $11$, SIGSEGV. **Deliberate crash, run it yourself with timeout** — the `timeout` wrapper keeps a crashing programme from touching your session. The wording to keep is not "literals segfault" (that is this machine's arrangement, also seen in lesson 06) but "modifying a string literal is undefined behaviour, and the `const` is what stops you at compile time."
+Exit $139$ is $128 + 11$, signal $11$, SIGSEGV. **Deliberate crash, run it yourself with timeout** — the `timeout` wrapper keeps a crashing programme from touching your session. The wording to keep is not "literals segfault" (that is this machine's arrangement, also seen in [[languages/04-c/06-pointers|lesson 06]]) but "modifying a string literal is undefined behaviour, and the `const` is what stops you at compile time."
 
 ## `<string.h>`, and which functions to avoid
 <!-- bite: 10179a0c-7f7e-47b1-9458-9727bc953c3b -->
@@ -359,7 +359,7 @@ In `menu/main.c`, replace the hard-coded walk bound with the count idiom, used w
 ## The menu programme now counts and labels
 <!-- bite: 9bfbd576-bae7-44fd-b9ad-c52399feb699 -->
 
-The complete `menu/main.c` after Steps 1 and 2. Save it whole and run it (with `prices.o` built as in lesson 06):
+The complete `menu/main.c` after Steps 1 and 2. Save it whole and run it (with `prices.o` built as in [[languages/04-c/06-pointers|lesson 06]]):
 
 ```c
 #include <stdio.h>
@@ -750,5 +750,5 @@ The programme can now count a real array, decay it knowingly, copy text within b
 ## About this lesson
 <!-- bite: fdc78b76-4792-4f4c-a88b-38ba87e97b5f -->
 
-- **Run-verified:** every complete programme here was compiled with `-std=c17 -Wall -Wextra` and run on the recording machine with `gcc (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)`, standard library only — the menu programme (`bills count 3 total 7300`, copy size $7$ against length $6$, label wanted $34$ of $64$), `decay_check.c` (`sizeof a` $20$, `&a` $8$, parameter $8$ with the quoted `-Wsizeof-array-argument` warning, pointer-to-array $20$, grid $48$/$16$ with offset $6$, copy `Hello`, `héllo` $6$ bytes), and `string_copy_check.c` (`strncpy` last byte $57$, `snprintf` truncation return $-1$ with `hell` kept). Deliberate crashes run under `timeout` in child invocations and labelled as such: writing through a cast string literal and the `strcpy` stack overflow each dumped core with exit $139$, the overflow's `-Wstringop-overflow` warning quoted trimmed. The `strlcpy` pair was run on this machine only with `-D_DEFAULT_SOURCE` and is labelled a fragment. **Corrections to the source material, verified by running it:** the unsourced "easy $5$–$10\times$ difference" for row-major iteration is dropped to a layout statement with no timing claimed, since no benchmark was run. Sanitizer builds fail to link on the recording machine (missing runtime libraries, lesson 02), so no sanitizer output is quoted.
+- **Run-verified:** every complete programme here was compiled with `-std=c17 -Wall -Wextra` and run on the recording machine with `gcc (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)`, standard library only — the menu programme (`bills count 3 total 7300`, copy size $7$ against length $6$, label wanted $34$ of $64$), `decay_check.c` (`sizeof a` $20$, `&a` $8$, parameter $8$ with the quoted `-Wsizeof-array-argument` warning, pointer-to-array $20$, grid $48$/$16$ with offset $6$, copy `Hello`, `héllo` $6$ bytes), and `string_copy_check.c` (`strncpy` last byte $57$, `snprintf` truncation return $-1$ with `hell` kept). Deliberate crashes run under `timeout` in child invocations and labelled as such: writing through a cast string literal and the `strcpy` stack overflow each dumped core with exit $139$, the overflow's `-Wstringop-overflow` warning quoted trimmed. The `strlcpy` pair was run on this machine only with `-D_DEFAULT_SOURCE` and is labelled a fragment. **Corrections to the source material, verified by running it:** the unsourced "easy $5$–$10\times$ difference" for row-major iteration is dropped to a layout statement with no timing claimed, since no benchmark was run. Sanitizer builds fail to link on the recording machine (missing runtime libraries, [[languages/04-c/02-the-compilation-model|lesson 02]]), so no sanitizer output is quoted.
 - **Level:** Beginner → Intermediate. **Covers:** Arrays that turn into pointers when you're not looking, and strings that are bytes with a convention — which is where most of the security industry comes from. `[reference]` material, run-verified as above; no production C project stands behind these notes yet.

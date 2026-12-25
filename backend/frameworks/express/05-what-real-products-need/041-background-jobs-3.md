@@ -455,4 +455,4 @@ But her accountant reads it and asks harder questions. Ada paid twice for one or
 ## About this lesson
 <!-- bite: a180bd93-c20b-4c94-b520-7b84f2e7c13b -->
 
-**Level:** Intermediate → Advanced. Lesson 41, part 3 of 3 on background jobs, in [[backend/frameworks/express/index|Express]]. Covers time zones in cron schedules, claiming each slot once in Postgres with a lease, catch-up policies (every, once, skip), a planner that queues missed days, schedules kept as code, and checking that a schedule really ran. Added on 2026-12-10 as one of the missing Mama Put steps. Written against BullMQ 5, `pg` 8 and PostgreSQL 17; not run yet (see the subject's live-run list).
+**Level:** Intermediate → Advanced. Part 3 of 3 on background jobs, in [[backend/frameworks/express/index|Express]]. Covers time zones in cron schedules, claiming each slot once in Postgres with a lease, catch-up policies (every, once, skip), a planner that queues missed days, schedules kept as code, and checking that a schedule really ran. Added on 2026-12-10 as one of the missing Mama Put steps. Written against BullMQ 5, `pg` 8 and PostgreSQL 17; not run yet (see the subject's live-run list).

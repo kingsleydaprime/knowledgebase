@@ -9,7 +9,7 @@ id: b289ca91-aefe-4f59-a518-b97fcf682fdd
 ## Before you start
 <!-- bite: 4eecc329-a597-4517-ba7b-3e6604b4da2f -->
 
-You need lesson 13's `menu/` building two ways — Make and CMake both print the $7300$-cent total and pass `test_stack` — plus lesson 08's catalogue of memory failures and lesson 11's rule that a crash is a platform courtesy, not a definition. You should be able to rebuild `menu/` clean, touch `prices.h`, and predict the rebuild set. This lesson deliberately breaks scratch copies of that programme four different ways and diagnoses each with the real tool output from the recording machine.
+You need [[languages/04-c/13-build-systems|lesson 13]]'s `menu/` building two ways — Make and CMake both print the $7300$-cent total and pass `test_stack` — plus [[languages/04-c/08-memory-management|lesson 08]]'s catalogue of memory failures and [[languages/04-c/11-undefined-behaviour|lesson 11]]'s rule that a crash is a platform courtesy, not a definition. You should be able to rebuild `menu/` clean, touch `prices.h`, and predict the rebuild set. This lesson deliberately breaks scratch copies of that programme four different ways and diagnoses each with the real tool output from the recording machine.
 
 After this lesson you will be able to:
 
@@ -29,7 +29,7 @@ Every earlier lesson kept a contract and the programme kept its promises. Debugg
 
 Think of a car that will not start. A mechanic does not replace parts at random — crank, listen, check whether fuel arrives, whether spark arrives, whether the starter turns. Each test splits the possibilities in half, and the cheapest test comes first. `gdb`'s backtrace is the same move: one command that says which room of the machine the failure lives in, before any deep searching begins.
 
-**Where the analogy stops working.** A car does not redesign itself around your mistake while you test it. A C compiler optimises under the assumption that undefined behaviour never happens (lesson 11), so the failing run and the debugger's run can genuinely differ, and a `printf` inserted to observe a bug can change the timings or the buffer states it was meant to reveal. The tools report on the programme they were given, not on the one in your head.
+**Where the analogy stops working.** A car does not redesign itself around your mistake while you test it. A C compiler optimises under the assumption that undefined behaviour never happens ([[languages/04-c/11-undefined-behaviour|lesson 11]]), so the failing run and the debugger's run can genuinely differ, and a `printf` inserted to observe a bug can change the timings or the buffer states it was meant to reveal. The tools report on the programme they were given, not on the one in your head.
 
 ## Where we stopped
 <!-- bite: 8aef134e-73ac-4743-be96-b62149829dbb -->
@@ -51,7 +51,7 @@ Think of a car that will not start. A mechanic does not replace parts at random 
 7. **Assert**: `assert(expr)` from `<assert.h>` — a check that aborts with a message when `expr` is false, unless `NDEBUG` erases it. A debugging tripwire, never a runtime guard.
 8. **Sanitizer**: Compiler instrumentation that instruments the binary and checks memory or undefined behaviour at run time — AddressSanitizer, UndefinedBehaviorSanitizer and friends. Powerful where its runtime libraries link; a labelled fragment where they do not.
 9. **Core dump**: The operating system's snapshot of a crashed process, here piped to `systemd-coredump` rather than written as a `core` file. `coredumpctl list` showed this lesson's `crash_check` crash recorded as `SIGSEGV present`.
-10. **Counting harness**: Lesson 08's hand-rolled allocation counter — the leak evidence that exists on this machine, where Valgrind does not.
+10. **Counting harness**: [[languages/04-c/08-memory-management|Lesson 08]]'s hand-rolled allocation counter — the leak evidence that exists on this machine, where Valgrind does not.
 
 ## Four ways it breaks
 <!-- bite: 6c739371-fcb2-4ea9-bf2d-743f3d3a1efd -->
@@ -243,7 +243,7 @@ valgrind --tool=massif ./prog        # heap profiling over time
 
 **ASan vs Valgrind (reference comparison, neither run here):** ASan is faster and catches stack overflows and use-after-return, which Valgrind misses. Valgrind needs no recompile and catches uninitialised reads that ASan doesn't. Use ASan routinely; reach for Valgrind when ASan comes up empty — on a machine that has either.
 
-Leak evidence on this machine is lesson 08's counting harness instead: $1$ block $6$ bytes, grown to $1$ block $64$ bytes, a deliberately lost $100$ bytes reading $2$ blocks $164$ bytes, then $0$ and $0$. Those numbers were measured. No Valgrind number in this subject was.
+Leak evidence on this machine is [[languages/04-c/08-memory-management|lesson 08]]'s counting harness instead: $1$ block $6$ bytes, grown to $1$ block $64$ bytes, a deliberately lost $100$ bytes reading $2$ blocks $164$ bytes, then $0$ and $0$. Those numbers were measured. No Valgrind number in this subject was.
 
 ## `gdb`
 <!-- bite: 8bf966c7-4cf2-4837-8042-eb4bb24f5b53 -->
@@ -296,7 +296,7 @@ The four stages and their first tools, as a flow — the picture the worked exam
 ## Worked example 2: the empty pop crashes
 <!-- bite: 70824bb3-4f56-46a6-8306-067cc69c12ee -->
 
-Save as `crash_check.c`. This is lesson 12's `stack_pop` with its empty check deleted and the struct exposed so the fault needs no second file — the minimum programme that pops an empty stack:
+Save as `crash_check.c`. This is [[languages/04-c/12-modular-c-and-project-structure|lesson 12]]'s `stack_pop` with its empty check deleted and the struct exposed so the fault needs no second file — the minimum programme that pops an empty stack:
 
 ```c
 #include <stddef.h>
@@ -372,7 +372,7 @@ Predict before running: at the breakpoint, before any decrement, `len` is $0$ �
 ## Worked example 2: the fix
 <!-- bite: 5a5a487a-7699-4274-9915-84a662bdd7ae -->
 
-The fix is lesson 12's guard restored: `if (!s || !out || s->len == 0) return -1;` before the decrement makes the empty pop a reported refusal instead of a wrapped index. **Done when** your batch session shows `$1 = 0$` before, `$3 = 18446744073709551615$` after one `next`, and both frames — and you can say which single line of the guard prevents the wrap.
+The fix is [[languages/04-c/12-modular-c-and-project-structure|lesson 12]]'s guard restored: `if (!s || !out || s->len == 0) return -1;` before the decrement makes the empty pop a reported refusal instead of a wrapped index. **Done when** your batch session shows `$1 = 0$` before, `$3 = 18446744073709551615$` after one `next`, and both frames — and you can say which single line of the guard prevents the wrap.
 
 ### Core dumps
 
@@ -450,7 +450,7 @@ total 4300 cents len left 1
 exit:0
 ```
 
-That is lesson 12's warning wearing a different coat: the assert was the only thing turning a wrong answer into a loud failure, and one flag silences it. The fix changes `> 1` to `> 0`, the trace adds the third pop, and the total reaches $7300$ with `len left 0` — run it, confirm, then delete the trace lines and keep the loop: a `printf` left behind is a programme that narrates itself in production. **Done when** the fixed, trace-free programme prints `total 7300 cents len left 0` and you can explain why the trace had to be on `stderr` to be seen at all.
+That is [[languages/04-c/12-modular-c-and-project-structure|lesson 12]]'s warning wearing a different coat: the assert was the only thing turning a wrong answer into a loud failure, and one flag silences it. The fix changes `> 1` to `> 0`, the trace adds the third pop, and the total reaches $7300$ with `len left 0` — run it, confirm, then delete the trace lines and keep the loop: a `printf` left behind is a programme that narrates itself in production. **Done when** the fixed, trace-free programme prints `total 7300 cents len left 0` and you can explain why the trace had to be on `stderr` to be seen at all.
 
 ## Worked example 4: compile error, then link error
 <!-- bite: 7380ae8e-8bfe-4348-b708-af68f0648a10 -->
@@ -484,7 +484,7 @@ collect2: error: ld returned 1 exit status
 ## Worked example 4: reading the two errors
 <!-- bite: c61b6993-0dc5-4a48-b95e-118ba943708c -->
 
-The link error is a shopping-list failure, not a language failure: `main.o` compiled clean because `main.c` only *declares* its stack calls (lesson 03), and the linker now needs definitions that `prices.o` does not contain — the five `stack_` symbols from lesson 12's `nm` evidence are exactly the `U` list it cannot satisfy. The fix names the stage: add the missing object, `gcc main.o prices.o stack.o -o menu`, and the same sources link. **Done when** you can say, for each of the two failures, the stage's name, the first line that proves it, and the one-command fix — before running anything.
+The link error is a shopping-list failure, not a language failure: `main.o` compiled clean because `main.c` only *declares* its stack calls ([[languages/04-c/03-headers-and-the-translation-unit|lesson 03]]), and the linker now needs definitions that `prices.o` does not contain — the five `stack_` symbols from [[languages/04-c/12-modular-c-and-project-structure|lesson 12]]'s `nm` evidence are exactly the `U` list it cannot satisfy. The fix names the stage: add the missing object, `gcc main.o prices.o stack.o -o menu`, and the same sources link. **Done when** you can say, for each of the two failures, the stage's name, the first line that proves it, and the one-command fix — before running anything.
 
 ## Profiling
 <!-- bite: 4a0968f8-386a-4905-9856-b08e363c8852 -->
@@ -584,7 +584,7 @@ cmake -B build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON
 bear -- make            # for Make-based builds
 ```
 
-`clangd` gives you go-to-definition, find-references, inline diagnostics and refactoring in any LSP editor. **This is a large quality-of-life difference** and it needs `compile_commands.json` — without it, clangd doesn't know your include paths or defines and half its features degrade. The CMake half ran in lesson 13: `build/compile_commands.json` exists there with `-std=c17` lines for all four translation units. `bear` is absent here, so the Make half is a fragment; `clangd` and `clang-format` are absent as well, and the formatting command below was not run:
+`clangd` gives you go-to-definition, find-references, inline diagnostics and refactoring in any LSP editor. **This is a large quality-of-life difference** and it needs `compile_commands.json` — without it, clangd doesn't know your include paths or defines and half its features degrade. The CMake half ran in [[languages/04-c/13-build-systems|lesson 13]]: `build/compile_commands.json` exists there with `-std=c17` lines for all four translation units. `bear` is absent here, so the Make half is a fragment; `clangd` and `clang-format` are absent as well, and the formatting command below was not run:
 
 ```bash
 clang-format -i src/*.c        # formatting; .clang-format at the project root
@@ -635,7 +635,7 @@ Run `wrong_check.c`, read the `stderr` trace before the assert message, and say 
 2. **Warnings run**: `-Wshadow`, `-Wfloat-conversion`, and `-Wdiscarded-qualifiers` on `warn_check.c`, all fixed warning-free with `bump` changing $5$ to $6$ because the shadow — not the arithmetic — was the bug.
 3. **`gdb` driven**: breakpoint at `pop_buggy`, `len` $0$ before, $18446744073709551615$ after one `next`, frames at lines $13$ and $20$ — the wrap from `len--` on an empty stack, named by inspection.
 4. **Wrong output traced**: pops $1800$ then $2500$ on `stderr`, $4300$ with one bill left, assert abort $134$; under `-DNDEBUG` the same wrong total exits $0$ — the assert was the only loud failure, and `stderr` was the only trace that survived it.
-5. **Tooling honesty**: `gdb` 18.1 and `gcc -fanalyzer` ran (double-free path quoted trimmed); sanitizers fail to link (`libasan`/`libubsan` missing, quoted), Valgrind/`perf`/clang/cppcheck/bear are absent — so their material is labelled fragments and leak evidence is lesson 08's counting harness.
+5. **Tooling honesty**: `gdb` 18.1 and `gcc -fanalyzer` ran (double-free path quoted trimmed); sanitizers fail to link (`libasan`/`libubsan` missing, quoted), Valgrind/`perf`/clang/cppcheck/bear are absent — so their material is labelled fragments and leak evidence is [[languages/04-c/08-memory-management|lesson 08]]'s counting harness.
 
 ## Common pitfalls and traps
 <!-- bite: e7deb783-a32b-4378-b4a0-a3fa7d40d41b -->
@@ -688,7 +688,7 @@ Try each one before you open the answer.
    </details>
 
 4. <!-- q: open id="d115f414" -->
-   At the `pop_buggy` breakpoint `print s->len` shows $0$. After one `next`, what does it show, and what single line of lesson 12's `stack_pop` prevents that value?
+   At the `pop_buggy` breakpoint `print s->len` shows $0$. After one `next`, what does it show, and what single line of [[languages/04-c/12-modular-c-and-project-structure|lesson 12]]'s `stack_pop` prevents that value?
 
    <details><summary>Answer</summary>
 
@@ -794,12 +794,12 @@ menu/
 └── third_party/              ← empty: vendored code lands here when a build needs it
 ```
 
-The kept programme is unchanged from lesson 13 — every breakage in this lesson happened in scratch copies (`crash_check.c`, `wrong_check.c`, `warn_check.c`, `warn_fixed.c`, `dfree_fa.c`, and the wounded `menu/` copy), which are experiments, not project files. The conversion of the C subject's lessons is complete at this point: the beast-tier work that follows this thread — a capstone assembling the whole subject and an interview bank — is named in "Before moving on", and neither exists yet.
+The kept programme is unchanged from [[languages/04-c/13-build-systems|lesson 13]] — every breakage in this lesson happened in scratch copies (`crash_check.c`, `wrong_check.c`, `warn_check.c`, `warn_fixed.c`, `dfree_fa.c`, and the wounded `menu/` copy), which are experiments, not project files. The conversion of the C subject's lessons is complete at this point: the beast-tier work that follows this thread — a capstone assembling the whole subject and an interview bank — is named in "Before moving on", and neither exists yet.
 
 ## Tradeoffs, limits and extensions
 <!-- bite: 53d45613-9083-4da1-b611-ce9d5d8cd685 -->
 
-The evidence budget of this lesson is uneven by machine, and says so: `gdb` batch diagnosis and `gcc -fanalyzer` are measured (a wrapped length, two frame lines, a double-free path); warnings are measured; `printf` tracing is measured. Sanitizers, Valgrind, `perf`, clang-tidy, `bear`, and libFuzzer are absent or unlinkable here, so everything under their names is a labelled fragment whose commands are right and whose outputs are unclaimed — leak evidence remains lesson 08's counting harness. Dynamic tools only find bugs on executed paths; static analysis reaches further and still reported nothing on the warning programme. Optimisation-level caveats apply to step-through debugging itself: the figures here were taken at `-O0` with `-g` because at `-O2` the mapping from machine code back to lines thins out. Concurrency tooling (threads, data-race detectors), signals, embedded targets, and newer language revisions remain named gaps. What follows this conversion in the languages thread is the beast-tier phase — a capstone project and a C interview bank — and the honest starting point is that no C capstone and no C interview bank exist in this vault yet: the project ideas live in [[languages/projects|Projects]], and the interview bank is an owed artefact, not a finished one.
+The evidence budget of this lesson is uneven by machine, and says so: `gdb` batch diagnosis and `gcc -fanalyzer` are measured (a wrapped length, two frame lines, a double-free path); warnings are measured; `printf` tracing is measured. Sanitizers, Valgrind, `perf`, clang-tidy, `bear`, and libFuzzer are absent or unlinkable here, so everything under their names is a labelled fragment whose commands are right and whose outputs are unclaimed — leak evidence remains [[languages/04-c/08-memory-management|lesson 08]]'s counting harness. Dynamic tools only find bugs on executed paths; static analysis reaches further and still reported nothing on the warning programme. Optimisation-level caveats apply to step-through debugging itself: the figures here were taken at `-O0` with `-g` because at `-O2` the mapping from machine code back to lines thins out. Concurrency tooling (threads, data-race detectors), signals, embedded targets, and newer language revisions remain named gaps. What follows this conversion in the languages thread is the beast-tier phase — a capstone project and a C interview bank — and the honest starting point is that no C capstone and no C interview bank exist in this vault yet: the project ideas live in [[languages/projects|Projects]], and the interview bank is an owed artefact, not a finished one.
 
 ## Before moving on
 <!-- bite: 481b8279-8cbf-437e-96be-5b4b72048b83 -->
@@ -821,5 +821,5 @@ The menu programme can now fail in four named ways and be diagnosed in each: the
 <!-- bite: 12c15326-ee24-472c-9e57-dbce029fcb24 -->
 
 - **Run-verified:** `gdb` (GNU gdb 18.1) driven in batch mode on `crash_check.c` (`-g -O0`): breakpoint `len` $0$, cap $0$, one `next`, `len` $18446744073709551615$, frames `pop_buggy` line $13$ and `main` line $20$, addresses trimmed; the same binary under `timeout` exited $139$ (signal $11$), and `coredumpctl list` recorded its SIGSEGV `present`. `gcc -fanalyzer` on `dfree_fa.c`: both warnings quoted trimmed, event diagram summarised in one note line; the compiled binary under `timeout` aborted $134$ with `free(): double free detected in tcache 2`; a null-dereference probe drew the quoted `-Wanalyzer-null-dereference` warning. Warnings: `warn_check.c` under the full flag set printed the three quoted warnings and ran (`beans whole=3 bump=5`); `warn_fixed.c` printed none (`bump=6`). Wrong output: `wrong_check.c` trace on `stderr`, assert abort $134$ with the `stdout` total line lost; under `-DNDEBUG` it printed `total 4300 cents len left 1` and exited $0$; fixed to `> 0` it printed $7300$ with `len left 0`. Compile/link stage: missing-semicolon error and omitted-`stack.o` undefined references reproduced from scratch edits during writing (worked example 4's commands are the learner-side edits they came from) and quoted trimmed. Toolchain verdicts, checked once each: `gdb` present, `valgrind`/`clang`/`perf`/`cppcheck`/`bear`/`scan-build`/`clang-format` absent; sanitizer builds fail to link (`libasan.so.8.0.0`/`libubsan.so.1.0.0` missing, quoted trimmed).
-- **Corrections to the source material, verified by running it:** the sample AddressSanitizer and Valgrind report blocks the source printed as output were never produced on this machine — sanitizer builds do not link and Valgrind is absent — so no sanitizer or Valgrind report is quoted anywhere; those blocks are removed, not relabelled, and the tools' material stands as labelled fragments with the real linker failure quoted once. The `gdb` command table is now labelled reference material, with only the batch session (and core-dump presence) claimed as driven. The profiling and editor-tooling commands are fragments here (`perf`, `bear`, `clangd`, `clang-format` absent); the `compile_commands.json` claim rests on lesson 13's recorded CMake generation. Leak evidence remains lesson 08's counting harness, as it was in batches 1–2.
+- **Corrections to the source material, verified by running it:** the sample AddressSanitizer and Valgrind report blocks the source printed as output were never produced on this machine — sanitizer builds do not link and Valgrind is absent — so no sanitizer or Valgrind report is quoted anywhere; those blocks are removed, not relabelled, and the tools' material stands as labelled fragments with the real linker failure quoted once. The `gdb` command table is now labelled reference material, with only the batch session (and core-dump presence) claimed as driven. The profiling and editor-tooling commands are fragments here (`perf`, `bear`, `clangd`, `clang-format` absent); the `compile_commands.json` claim rests on [[languages/04-c/13-build-systems|lesson 13]]'s recorded CMake generation. Leak evidence remains [[languages/04-c/08-memory-management|lesson 08]]'s counting harness, as it was in batches 1–2.
 - **Level:** Intermediate → Advanced. **Covers:** In a language with no safety net, the tooling *is* the safety net. This is the note that most changes whether your C works. `[reference]` material, run-verified as above; the C subject's lesson conversion is complete here, and its capstone and interview bank do not exist yet.

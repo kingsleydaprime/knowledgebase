@@ -156,7 +156,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Service accounts are frequently set up once with a memorable password that never expires, and given more rights than they need. Because any authenticated user can request a Kerberos ticket for one (Kerberoasting, lesson 04), that weak password becomes an offline cracking target.
+   Service accounts are frequently set up once with a memorable password that never expires, and given more rights than they need. Because any authenticated user can request a Kerberos ticket for one (Kerberoasting, [[cybersecurity/12-active-directory/04-credential-attacks|lesson 04]]), that weak password becomes an offline cracking target.
 
    </details>
 

@@ -35,7 +35,7 @@ Design thinking has five stages:
 
 1. **Empathise**: understand the users deeply: watch them, talk to them, try their life. Not "what do they say they want?" but "what do they actually struggle with, and how do they feel?"
 2. **Define**: turn what you learned into a clear problem statement, written from the user's side: "students need a way to read without bending their necks, because their laptops sit flat on low desks."
-3. **Ideate**: generate as many ideas as you can, without judging (brainstorming, SCAMPER, all of lessons 8 to 10), then pick the most promising.
+3. **Ideate**: generate as many ideas as you can, without judging (brainstorming, SCAMPER, all of [[engineering-design-and-prototyping/08-concept-generation-1|lesson 8]] to [[engineering-design-and-prototyping/10-concept-generation-3|lesson 10]]), then pick the most promising.
 4. **Prototype**: build quick, cheap versions of the ideas, often very rough, just good enough to show a user.
 5. **Test**: put the prototypes in front of real users, watch what happens, and learn.
 
@@ -46,7 +46,7 @@ Like the seven-phase process, design thinking isn't a straight line. Testing oft
 
 ![The five stages of design thinking in a row, empathise, define, ideate, prototype and test, with dashed arrows going back from test and prototype because the stages repeat.](images/ed-design-thinking.svg)
 
-The dashed arrows are the same idea as the dashed arrow in lesson 2: learn, go back, come forward again.
+The dashed arrows are the same idea as the dashed arrow in [[engineering-design-and-prototyping/02-the-design-process|lesson 2]]: learn, go back, come forward again.
 
 ## How it maps onto the seven phases
 <!-- bite: e656bfef-b335-4afa-91a1-1bf0681e2919 -->
@@ -170,6 +170,6 @@ You can name the five stages of design thinking, map them onto the seven phases,
 
 **Level:** Beginner. **Covers:** the five stages of design thinking, how they map onto the seven-phase design process, what each approach adds, and the study desk told as design thinking.
 
-**Where it sits:** lesson 40 of 42, in part 10 (the whole process on one problem).
+**Where it sits:** in part 10 (the whole process on one problem).
 
 **Source:** written from general engineering knowledge; it is not in the SSG 532 lecture notes.

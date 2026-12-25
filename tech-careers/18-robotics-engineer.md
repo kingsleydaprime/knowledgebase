@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What a robotics engineer is
 <!-- bite: d27ced87-f98e-47d9-859d-214adad47875 -->
 
-Software that only moves pixels is one thing. A machine that moves itself, safely, in the real world is much harder. Who builds those? A robot is mechatronics (lesson 17) plus the ability to act on its own in a world that keeps changing.
+Software that only moves pixels is one thing. A machine that moves itself, safely, in the real world is much harder. Who builds those? A robot is mechatronics ([[tech-careers/17-embedded-and-mechatronics-engineer|lesson 17]]) plus the ability to act on its own in a world that keeps changing.
 
 ## The skills a robot brings together
 <!-- bite: 5d3717fa-1c3e-4f14-b221-2d57f1044017 -->
@@ -33,7 +33,7 @@ A robot needs more skills than almost any other machine:
 2. **Kinematics and control**: working out how to move each joint to put the hand where it should be, smoothly.
 3. **Perception**: computer vision and other sensors, to see what's around it.
 4. **Planning**: choosing a path that doesn't hit anything.
-5. **Learning**: more and more, robots learn skills from data (reinforcement learning) and take instructions in plain language (lesson 09's language models).
+5. **Learning**: more and more, robots learn skills from data (reinforcement learning) and take instructions in plain language ([[tech-careers/09-ai-engineer|lesson 09]]'s language models).
 
 No one engineer is expert in all five. Teams split them, and each engineer goes deep on one or two.
 
@@ -113,9 +113,9 @@ The vault's [[mechatronics/index|Mechatronics]] subject (manipulators, kinematic
 
 The usual routes:
 
-1. **Mechatronics or embedded engineer** (lesson 17), then robots.
+1. **Mechatronics or embedded engineer** ([[tech-careers/17-embedded-and-mechatronics-engineer|lesson 17]]), then robots.
 2. **Software engineer** who learns ROS and the maths, joining on the software side.
-3. **Machine learning engineer** (lesson 08) moving into robot perception or learning.
+3. **Machine learning engineer** ([[tech-careers/08-machine-learning-engineer|lesson 08]]) moving into robot perception or learning.
 4. **Industrial automation** in a factory, then robotics.
 
 ## 4. How people get in: the proof project
@@ -216,7 +216,7 @@ You can describe a robotics engineer's job and day, name the skills a robot comb
 ## About this lesson
 <!-- bite: b85b9f09-9195-4a52-a4e7-f97da6e3ad53 -->
 
-- **Level:** beginner. Lesson 18 of [[tech-careers/index|Tech Careers]].
+- **Level:** beginner. Part of [[tech-careers/index|Tech Careers]].
 - **Sources:** International Federation of Robotics, [*World Robotics 2025*](https://ifr.org/ifr-press-releases/news/global-robot-demand-in-factories-doubles-over-10-years) press release (542,000 industrial robots installed in 2024, more than double ten years earlier; about 4.66 million in operation; stock shares China 43.5%, Japan 9.7%, United States 8.4%, South Korea 8.4%, Germany 6.0%). World Economic Forum, [*Future of Jobs Report 2025*, drivers of labour-market transformation](https://www.weforum.org/publications/the-future-of-jobs-report-2025/in-full/1-drivers-of-labour-market-transformation/) (58% of employers expect robots and autonomous systems to transform their business by 2030; AI 86%; energy 41%; robots the largest net job displacer). Checked 2026-12-09.
 - **Not checked:** Nigerian salary figures; none quoted. No official count of "robotics engineer" as a job title.
 - **Pictures:** made by `scripts/diagrams/careers.py`; the normal day is an illustration, not survey data.

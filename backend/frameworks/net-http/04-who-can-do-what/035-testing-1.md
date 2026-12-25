@@ -547,5 +547,5 @@ The rules now have tests that run in seconds: one table for the place rule, fres
 <!-- bite: 4541c31f-edfb-452e-bf48-f29860c66233 -->
 
 - **Not run yet:** brought to the standard on 2026-12-11 (question line, pictures, quiz) without running the code again.
-- **Level:** Intermediate. Lesson 35, part 1 of 2 on testing, in [[backend/frameworks/net-http/index|net/http]]. Covers choosing which tests to write (the pyramid), what `go test` gives you (subtests, helpers, cleanup, `t.Context`, `-race`, `-shuffle`, coverage), table-driven unit tests with fakes checking behaviour, and an `apptest` package that builds the whole app in memory for `httptest`. Written for Go 1.24 or later.
+- **Level:** Intermediate. Part 1 of 2 on testing, in [[backend/frameworks/net-http/index|net/http]]. Covers choosing which tests to write (the pyramid), what `go test` gives you (subtests, helpers, cleanup, `t.Context`, `-race`, `-shuffle`, coverage), table-driven unit tests with fakes checking behaviour, and an `apptest` package that builds the whole app in memory for `httptest`. Written for Go 1.24 or later.
 - **History:** split from the old lesson *Testing* on 2026-12-10 without re-checking; brought to the standard on 2026-12-11.

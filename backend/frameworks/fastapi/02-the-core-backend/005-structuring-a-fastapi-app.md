@@ -520,4 +520,4 @@ But look at this line in `orders/service.py`: `from app.menu.service import menu
 <!-- bite: f69c879e-de9d-47a8-9f6b-b98c4bc73dee -->
 
 - **Not run yet:** written from [[backend/frameworks/express/02-the-core-backend/005-structuring-an-express-app|Structuring an Express App]] in FastAPI idiom, adapted to this subject's real state (a `factory.py` builds the app and uvicorn serves `main.py`'s object, because FastAPI code never listens), and not run. Compile risks on the live-check list: the module-level service instances and their import order, and `app.middleware("http")(fn)` registration as written.
-- **Level:** Intermediate. Lesson 05 of [[backend/frameworks/fastapi/index|FastAPI]]. Covers feature folders, the three layers, async repositories ahead of a database, service results instead of HTTP inside services, and the `factory.py` / `main.py` split.
+- **Level:** Intermediate. Part of [[backend/frameworks/fastapi/index|FastAPI]]. Covers feature folders, the three layers, async repositories ahead of a database, service results instead of HTTP inside services, and the `factory.py` / `main.py` split.

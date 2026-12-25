@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 JavaScript's dynamic checking is honest but late: `price * 1.075` accepts a string, a missing property reads as `undefined`, and the program carries on until something downstream breaks in a confusing place. TypeScript moves those discoveries to compile time by asking every value to carry a promised shape and refusing the program when a use contradicts the promise.
 
-The promise is the important word. The checker proves statements about labels: this `price` is declared `number`, every assignment to it was a number, every argument passed was a number. It does not prove the world agrees: a JSON body saying `"1500"` is a string whatever the label says, which is why lesson 13 and lesson 15 keep returning to boundaries.
+The promise is the important word. The checker proves statements about labels: this `price` is declared `number`, every assignment to it was a number, every argument passed was a number. It does not prove the world agrees: a JSON body saying `"1500"` is a string whatever the label says, which is why [[languages/14-typescript/13-the-caveats-collected|lesson 13]] and [[languages/14-typescript/15-tooling-emit-and-testing|lesson 15]] keep returning to boundaries.
 
 ## Think of it like this
 <!-- bite: ec3ca431-33c1-4f10-8c27-1027708497db -->
@@ -41,7 +41,7 @@ Think of a bridge inspection before traffic flows. Inspectors walk the cables an
 <!-- bite: ad0678f7-0a68-4adb-b8f1-384c9eb54bb5 -->
 
 1. **Promise**: A promise is what an annotation or an inferred type states about a value: the kinds it may be and the properties it carries. The checker enforces promises against each other at compile time.
-2. **Soundness gap**: A soundness gap is any place where a value can reach a use without the checker having verified its promise, such as data parsed from JSON and cast, or a value typed `any`. Lesson 13 collects the gaps.
+2. **Soundness gap**: A soundness gap is any place where a value can reach a use without the checker having verified its promise, such as data parsed from JSON and cast, or a value typed `any`. [[languages/14-typescript/13-the-caveats-collected|Lesson 13]] collects the gaps.
 3. **Boundary**: A boundary is any place data enters from outside the checked program: a network response, a file, a form, an environment variable. Labels at a boundary are claims, and claims need runtime checks.
 4. **Gradual typing**: Gradual typing is adopting annotations module by module in a dynamic language, leaving the rest unchecked. Python hints are gradual typing with no compiler refusal; TypeScript's `strict` mode is the refusal turned up.
 5. **Refactoring safety**: Refactoring safety is the checker's second gift: rename a property or change a type, recompile, and every call site that disagreed gets an error naming its file. The rename either compiles everywhere or visibly does not.
@@ -78,14 +78,14 @@ Now `withVat("1500")`, `withVat(undefined)` and `withVat({})` are each refused a
 
 Work through what annotation actually bought, because the classes matter more than the syntax. First, wrong-kind values: a string where a number was promised, caught at the call. Second, missing properties: reading `dish.prce` is refused because the shape has no such property, instead of silently yielding `undefined` under [[languages/13-javascript/04-operators-coercion-and-equality|coercion rules]].
 
-Third, impossible claims: code that assumes a value is a string while its declared type says it may be `null` is refused until a check narrows it. That third class is most of lesson 07, and it is where the checker earns more than any linter.
+Third, impossible claims: code that assumes a value is a string while its declared type says it may be `null` is refused until a check narrows it. That third class is most of [[languages/14-typescript/07-narrowing-and-control-flow|lesson 07]], and it is where the checker earns more than any linter.
 
 ## Step 4: what it does not add
 <!-- bite: 9176efd2-a131-48b2-879a-e0384d7e5d4d -->
 
 Be exact about the limits, because overstating them is how teams get hurt. The checker adds no run-time validation: `JSON.parse` returns `any`, and assigning that to an annotated variable checks the label, not the body. It adds no facts about the world: a `number` can still be negative, fractional or absurd for a price.
 
-And it adds no protection inside the escape hatches. A value typed `any` matches every promise and proves nothing, the same silencing Python gets from `Any` in [[languages/06-python/08-typing-and-type-hints|its typing lesson]], except TypeScript will also let `any` flow silently into annotated variables. Lesson 06 prices `any` against `unknown` with code that errors.
+And it adds no protection inside the escape hatches. A value typed `any` matches every promise and proves nothing, the same silencing Python gets from `Any` in [[languages/06-python/08-typing-and-type-hints|its typing lesson]], except TypeScript will also let `any` flow silently into annotated variables. [[languages/14-typescript/06-unions-literals-and-null|Lesson 06]] prices `any` against `unknown` with code that errors.
 
 ## Worked example 1: one call, three verdicts
 <!-- bite: 5735fe47-e80a-4bae-98b4-816d1b2868b1 -->
@@ -112,12 +112,12 @@ One line at a time. Reading `dish.name` matches a declared property, accept. Rea
 
 One line at a time. `JSON.parse` returns `any`. The assertion relabels it as the dish shape without inspecting the body. The arithmetic checks against the label and compiles. If the body actually held `"price": "1500"`, the multiplication still cooperates into a number, and if it held `"price": null`, the result is silently `0` or `NaN` depending on the path.
 
-**Answer: compiled clean, proved nothing about the body.** The assertion is a claim the programmer made, not a check the compiler performed. Lesson 06 replaces this pattern with `unknown` plus narrowing.
+**Answer: compiled clean, proved nothing about the body.** The assertion is a claim the programmer made, not a check the compiler performed. [[languages/14-typescript/06-unions-literals-and-null|Lesson 06]] replaces this pattern with `unknown` plus narrowing.
 
 ## Seeing the picture
 <!-- bite: 4adaa1f9-4ae0-41a6-8d53-bd49b86d9013 -->
 
-Look at the one JavaScript helper at the edge of the project. Everything else carries labels the checker verifies; that helper's boundary is where lesson 14 earns its keep.
+Look at the one JavaScript helper at the edge of the project. Everything else carries labels the checker verifies; that helper's boundary is where [[languages/14-typescript/14-modules-types-and-declaration-files|lesson 14]] earns its keep.
 
 ![The course project map showing eight files at the end of the subject: a package file and a configuration file, four source files, an untyped helper with its declaration file, and one test file.](images/ts-project-map.svg)
 
@@ -126,7 +126,7 @@ Look at the one JavaScript helper at the edge of the project. Everything else ca
 
 1. `function withVat(price: number): number` — two promises, in and out, and the checker enforces both at every call site.
 2. `dish.prce` on a shape without that property — refused at the read, instead of yielding a silent `undefined`.
-3. `JSON.parse(text) as { price: number }` — an assertion, which relabels without checking; lesson 06 replaces it for boundary data.
+3. `JSON.parse(text) as { price: number }` — an assertion, which relabels without checking; [[languages/14-typescript/06-unions-literals-and-null|lesson 06]] replaces it for boundary data.
 4. `price: number` — a promise about kind only. Negative, fractional and absurd numbers all satisfy it; range rules are yours to enforce.
 5. `strict` null checks — refusals for uses of possibly `null` or `undefined` values, the third bug class in Step 3.
 
@@ -136,7 +136,7 @@ Look at the one JavaScript helper at the edge of the project. Everything else ca
 1. **Believing a green check validates untrusted data.** Assertions and `any` relabel without inspecting. Boundary data needs runtime validation whatever the labels say.
 2. **Annotating and stopping there.** An annotation is a promise the checker enforces between your own files. It never inspects strings that arrive from outside.
 3. **Expecting the checker to know ranges and units.** `number` includes negative prices and naan counts of 1.5. Domain rules are runtime or design work above the checker.
-4. **Turning strict off to silence a hard error.** The refused possibly-null read is the checker doing its job. Narrow it (lesson 07) or widen the type honestly.
+4. **Turning strict off to silence a hard error.** The refused possibly-null read is the checker doing its job. Narrow it ([[languages/14-typescript/07-narrowing-and-control-flow|lesson 07]]) or widen the type honestly.
 5. **Confusing TypeScript with Python hints.** Both annotate dynamic languages, but TypeScript refuses programs at compile time while Python's interpreter ignores the hints. The refusal is the product here.
 
 ## Check your understanding
@@ -270,7 +270,7 @@ Make the three bug classes concrete in your own file:
 
 The checker trades writing-time effort for compile-time certainty inside your own files, and it is deliberately silent about everything outside them. That boundary is not a flaw to apologise for; it is what makes boundary validation a visible, separate job instead of a hidden assumption.
 
-The honest cost list is short: annotations can be wrong in ways the checker cannot detect, escape hatches spend certainty silently, and a team that treats green as proven will under-validate its edges. Lessons 06 and 13 price each escape hatch before the tooling lessons rely on the checker in CI.
+The honest cost list is short: annotations can be wrong in ways the checker cannot detect, escape hatches spend certainty silently, and a team that treats green as proven will under-validate its edges. [[languages/14-typescript/06-unions-literals-and-null|Lesson 06]] and [[languages/14-typescript/13-the-caveats-collected|lesson 13]] price each escape hatch before the tooling lessons rely on the checker in CI.
 
 ## Your project so far
 <!-- bite: ad06332f-276c-4f96-ba84-62bed1732be5 -->
@@ -305,4 +305,4 @@ menu-card/
 
 - **Level:** Beginner. **Covers:** what the checker proves and refuses, the three bug classes it closes, the boundary it cannot see past, and the contrast with gradual Python hints.
 - **Verified with tsc:** every compiles/refused claim in this lesson comes from that run (probes: cases/width_fresh.ts and cases/strict_null.ts refused as claimed, cases/any_ops.ts accepted every wrong-kind call, assert_vs_satisfies.ts compiled only the honest form). TypeScript 5.9.3 from a local `node_modules/typescript` copy, Node v26.13.1 (`tsc --version` printed `Version 5.9.3`), scratch files in `/tmp/opencode/tsprobe/` run with `--strict --target es2022 --module esnext --moduleResolution bundler --noEmit --skipLibCheck` unless the lesson names another flag.
-- *Source: [reference] — the TypeScript Handbook's why-TypeScript pages, and the designing-for-boundaries discussion in lesson 06.*
+- *Source: [reference] — the TypeScript Handbook's why-TypeScript pages, and the designing-for-boundaries discussion in [[languages/14-typescript/06-unions-literals-and-null|lesson 06]].*

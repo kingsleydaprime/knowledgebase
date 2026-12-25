@@ -16,7 +16,7 @@ By the end of this lesson you can:
 - say what Dart is for, mainly writing client apps with Flutter for phones and the web;
 - name the route through this subject, from the two compilation modes and types through classes, background work, errors and project tools;
 - say what you will write, which is small Dart programs and examples that later become Flutter app code, rather than a whole Flutter interface in this language subject;
-- know what to have ready before lesson 01, which installs Dart and your editor.
+- know what to have ready before [[languages/10-dart/01-installing-and-setting-up-dart|lesson 01]], which installs Dart and your editor.
 
 ## What Dart is
 <!-- bite: cb5bbbf4-fed6-4671-a355-70f8b64b504b -->
@@ -41,11 +41,11 @@ Where the analogy stops working is that Dart is not two languages and the prepar
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Fast to try, fast to ship.** Dart runs your code at once while you develop, and compiles it ahead of time for the finished app (lesson 01).
-2. **Null safety is sound.** A value that may be missing is marked in its type, and the compiler makes you handle it (lesson 02).
-3. **Everything is an object.** Numbers, functions and collections all come from classes (lesson 03).
-4. **Async work uses futures; parallel work uses isolates.** An isolate has its own memory and talks to others only by messages (lesson 04).
-5. **Code generation writes the boring parts.** Tools generate repetitive code, such as turning JSON into classes, from what you declare (lesson 06).
+1. **Fast to try, fast to ship.** Dart runs your code at once while you develop, and compiles it ahead of time for the finished app ([[languages/10-dart/01-installing-and-setting-up-dart|lesson 01]]).
+2. **Null safety is sound.** A value that may be missing is marked in its type, and the compiler makes you handle it ([[languages/10-dart/02-types-and-null-safety|lesson 02]]).
+3. **Everything is an object.** Numbers, functions and collections all come from classes ([[languages/10-dart/03-classes-and-collections|lesson 03]]).
+4. **Async work uses futures; parallel work uses isolates.** An isolate has its own memory and talks to others only by messages ([[languages/10-dart/04-async-and-isolates|lesson 04]]).
+5. **Code generation writes the boring parts.** Tools generate repetitive code, such as turning JSON into classes, from what you declare ([[languages/10-dart/06-tooling-and-codegen|lesson 06]]).
 
 ## What you'll learn in this subject
 <!-- bite: ad659b7c-4ed3-4fbd-84ab-31753a7f6443 -->
@@ -63,7 +63,7 @@ Then a three-part capstone, [[languages/10-dart/07-capstone-1-logwatch-dart-pars
 
 By the end you should be able to explain, in plain words, why a Flutter developer changes code and sees the screen update at once during development, yet ships a prepared app for real users.
 
-**Have ready for lesson 01:** a computer where you can install programs (Windows, macOS or Linux), a terminal you can open, and about half an hour. Lesson 01 installs the Dart SDK (or Flutter, which brings it) and VS Code; nothing needs installing before it.
+**Have ready for [[languages/10-dart/01-installing-and-setting-up-dart|lesson 01]]:** a computer where you can install programs (Windows, macOS or Linux), a terminal you can open, and about half an hour. [[languages/10-dart/01-installing-and-setting-up-dart|Lesson 01]] installs the Dart SDK (or Flutter, which brings it) and VS Code; nothing needs installing before it.
 
 ## Check your understanding
 <!-- bite: 6bc4fa3b-5eba-4d0f-b625-395ab79667b7 -->
@@ -117,4 +117,4 @@ Done when you can summarise, in your own words, what Dart is for, why the same s
 ## About this lesson
 <!-- bite: 432aadcb-0872-4ba5-aa08-19416d1dae42 -->
 
-**Level:** Beginner. **Covers:** what Dart is for, why it belongs with Flutter, the route through the six lessons, and what to have ready before lesson 01. **Sources:** the Dart subject index and lesson 01 in this subject.
+**Level:** Beginner. **Covers:** what Dart is for, why it belongs with Flutter, the route through the six lessons, and what to have ready before [[languages/10-dart/01-installing-and-setting-up-dart|lesson 01]]. **Sources:** the Dart subject index and lesson 01 in this subject.

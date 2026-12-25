@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What a level is
 <!-- bite: 819d02d5-a4b0-4814-b10f-04c063e4aa0b -->
 
-The empty level from lesson 01 already exists. Now we put something in it: a sky backdrop, a box for Ada, and a Blueprint that says hello.
+The empty level from [[game-development/engines/unreal/01-installing-and-setting-up-unreal-engine|lesson 01]] already exists. Now we put something in it: a sky backdrop, a box for Ada, and a Blueprint that says hello.
 
 Unreal's editor is a world editor. The **Viewport** in the centre is the world, seen from wherever the camera floats. The **Outliner** (top right) lists every Actor in the level, and selecting one shows its components and settings in **Details** (bottom right). Saving the level writes all of those Actors — their classes, positions and settings — into one map file under `Content/`.
 
@@ -32,7 +32,7 @@ Unreal measures in **centimetres**, with $x$ to the right, $y$ away from the sta
 <!-- bite: 4dd3b0ab-70c7-47d8-aa86-d5ab51145f9d -->
 
 1. **Level**: A level is a saved map: every Actor placed in the world, with its position and settings. Our whole Rooftop Runner fits in one level for now.
-2. **Actor**: An Actor is anything placeable in a level — a mesh, a camera, a light. Every Actor is built from components, which is lesson 03.
+2. **Actor**: An Actor is anything placeable in a level — a mesh, a camera, a light. Every Actor is built from components, which is [[game-development/engines/unreal/03-actors-components-and-the-game-loop|lesson 03]].
 3. **Material**: A Material is what decides how a surface looks: its colour, roughness and shine. A mesh with no material assigned uses the engine's grey checker.
 4. **Level Blueprint**: The Level Blueprint is the script that belongs to one level. Its `BeginPlay` node runs once, when the level starts.
 5. **CameraActor**: A CameraActor is a placeable camera. The first camera Unreal finds is the one the game looks through.
@@ -77,7 +77,7 @@ Ada's box spans $x = 38$ to $58$. Because $z$ grows **upwards**, the top of the 
 ## Step 4: a camera to play through
 <!-- bite: b1d19e24-fbcd-4df1-a304-6a813a64b0be -->
 
-Pressing Play with no pawn and no camera leaves Unreal looking through the editor's floating view. Add the camera every 2D build needs (we make it follow Ada properly in lesson 08):
+Pressing Play with no pawn and no camera leaves Unreal looking through the editor's floating view. Add the camera every 2D build needs (we make it follow Ada properly in [[game-development/engines/unreal/08-the-camera|lesson 08]]):
 
 1. Add a **CameraActor**. Set **Location** $(640, -500, 176)$ and **Rotation** $(0°, 90°, 0°)$: yawed a quarter-turn, it looks along $+y$, straight at the level plane.
 2. In its **Camera Component** details: **Projection Mode** → **Orthographic**, **Ortho Width** $640$ (so the view shows 640 cm across, exactly the other builds' 640 px), **Aspect Ratio** $1.818$ ($640 \div 352$), and tick **Constrain Aspect Ratio**.
@@ -172,5 +172,5 @@ You're done when Play shows the sky and Ada through the orthographic camera and 
 <!-- bite: 93e8a955-46ca-4a3b-bce0-cd56ed3183f1 -->
 
 - **Not run yet:** written from memory of Unreal Engine 5 and not run, so menu names may differ a little between versions.
-- **Level:** beginner. Lesson 02 of [[game-development/engines/unreal/index|Unreal Engine]].
+- **Level:** beginner. Part of [[game-development/engines/unreal/index|Unreal Engine]].
 - **Written:** 2026-12-12.

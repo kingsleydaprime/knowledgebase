@@ -279,8 +279,8 @@ The music is a *stream* (`Music`), not a `Sound`: raylib streams it from the buf
 Then call the sounds where things happen — the same four events as every other subject's Rooftop Runner:
 
 - **jump**: in `update`, when she leaves the ground upward. Save `was_on_ground` before `player_update`, then after it: `if (was_on_ground && ada.vy < 0.0f) PlaySound(snd_jump);`
-- **stomp**: in the stomp branch from lesson 14, next to `ada.vy = -STOMP_BOUNCE`.
-- **puff**: in the puff-puff collect branch from lesson 08.
+- **stomp**: in the stomp branch from [[game-development/libraries/raylib/14-goats-2|lesson 14]], next to `ada.vy = -STOMP_BOUNCE`.
+- **puff**: in the puff-puff collect branch from [[game-development/libraries/raylib/08-collisions-1|lesson 08]].
 - **hurt**: at the top of `hurt()`, before the respawn.
 
 The Makefile recipe gains `mixer.c` and `tones.c`:
@@ -440,7 +440,7 @@ rooftop-runner/
 1. **Building sounds before `InitAudioDevice()`.** The audio device doesn't exist yet and raylib refuses the loads. After `InitAudioDevice()`, as in Step 3, always — and the device itself comes after `InitWindow`.
 2. **A buffer smaller than the tune.** `tone_wav`/`melody_wav` return 0 instead of overflowing, and a 0 handed to `LoadWaveFromMemory` is a silent sound. Size buffers from the durations: 44 header bytes plus $2 \times$ frames.
 3. **Forgetting `UpdateMusicStream`.** A `Music` stream that nobody updates plays its first buffer and goes quiet. One call per frame, at the top of the loop.
-4. **Setting volume multiplicatively twice.** `SetSoundVolume` *sets* the gain (it doesn't add to it), which is why `apply_volume` can be called any time — lesson 17 calls it again after loading the saved volumes.
+4. **Setting volume multiplicatively twice.** `SetSoundVolume` *sets* the gain (it doesn't add to it), which is why `apply_volume` can be called any time — [[game-development/libraries/raylib/17-saving-progress|lesson 17]] calls it again after loading the saved volumes.
 5. **No fade on a generated tone.** A sine that starts mid-cycle clicks. The 5 ms ramps in `append_sine` are why the beeps sound like beeps.
 
 ## Check your understanding
@@ -489,5 +489,5 @@ You're done when the tune loops, every event has a sound, the tests pass, and yo
 <!-- bite: abdb4539-f575-43ae-a7ff-251b57527194 -->
 
 - **Not run yet:** the game hasn't been run by you, so the tune and beeps are what the code should play, not what you heard. Listed in `labs/README.md`, "Labs not run yet".
-- **Level:** beginner. Lesson 15 of [[game-development/libraries/raylib/index|raylib]], following [[game-development/libraries/canvas-threejs/15-sound-and-volume/index|Canvas and Three.js 14]] with the same decibel maths and event sounds. Read [[game-development/15-game-audio|the core lesson]] alongside it.
+- **Level:** beginner. Part of [[game-development/libraries/raylib/index|raylib]], following [[game-development/libraries/canvas-threejs/15-sound-and-volume/index|Canvas and Three.js 14]] with the same decibel maths and event sounds. Read [[game-development/15-game-audio|the core lesson]] alongside it.
 - **Written:** 2026-12-12.

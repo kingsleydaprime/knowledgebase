@@ -295,6 +295,6 @@ You're done when F3 shows a worst frame inside budget, stall draws read 2 agains
 <!-- bite: 654f823a-c0bc-4ddc-bfcc-3c82e337b1b2 -->
 
 - **Not run yet:** the test and the overlay are yours to run (`gcc ... test_perf3d.c`, then `make`, F3, and your own worst-frame number — hardware differs, and the number is the point). Listed in `labs/README.md`, "Labs not run yet".
-- **Level:** intermediate. Lesson 30 of 31 in [[game-development/libraries/raylib/index|raylib]].
+- **Level:** intermediate. Part of [[game-development/libraries/raylib/index|raylib]].
 - **Checked:** the budget, ring and worst-frame numbers are asserted by `test_perf3d.c`; the 63-stall instancing picture's numbers are asserted in `scripts/diagrams/gamedev3d.py`.
 - **Written:** 2026-12-12.

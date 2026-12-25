@@ -382,4 +382,4 @@ But each click is a Postgres read and a write on the same row. When Mama sends t
 ## About this lesson
 <!-- bite: 9911d4d4-5acf-43c0-ae73-32de81e039fc -->
 
-**Level:** Intermediate. Lesson 46, part 1 of 2 on short links, in [[backend/frameworks/express/index|Express]]. Covers base-62 codes from a Postgres sequence, why not random codes, open redirects and exact host allow-lists, versionless redirect routes, and choosing 302, 404 and 410. Added on 2026-12-10 as one of the missing Mama Put steps (a stage-12 system from the core). Written against Express 5, zod 4 and PostgreSQL 17; not run yet (see the subject's live-run list).
+**Level:** Intermediate. Part 1 of 2 on short links, in [[backend/frameworks/express/index|Express]]. Covers base-62 codes from a Postgres sequence, why not random codes, open redirects and exact host allow-lists, versionless redirect routes, and choosing 302, 404 and 410. Added on 2026-12-10 as one of the missing Mama Put steps (a stage-12 system from the core). Written against Express 5, zod 4 and PostgreSQL 17; not run yet (see the subject's live-run list).

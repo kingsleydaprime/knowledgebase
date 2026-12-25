@@ -9,7 +9,7 @@ id: c321e9fc-5f6a-43d9-9f62-a7f9875fd661
 ## Before you start
 <!-- bite: 3e3ac104-5a85-47d8-a25a-ed86b008e257 -->
 
-Knowing [[backend/03-api-engineering/01-rest-resources-1/index|what an API is]] helps, because workflows spend their time asking one service to do something in another. Docker belongs much later, beside the self-hosting lesson, so it is not needed before lesson 01.
+Knowing [[backend/03-api-engineering/01-rest-resources-1/index|what an API is]] helps, because workflows spend their time asking one service to do something in another. Docker belongs much later, beside the self-hosting lesson, so it is not needed before [[ai-automation/01-what-workflow-automation-is|lesson 01]].
 
 Have one tedious, repeated task in mind if you can: something moving between forms, spreadsheets, inboxes and chat. You do not need to solve it here. A real candidate makes the route easier to judge.
 
@@ -18,7 +18,7 @@ By the end of this lesson you can:
 - say in your own words what this subject is for;
 - name the route from core ideas to self-hosting;
 - say what you will have built by the end;
-- know what to have ready before lesson 01, and what can wait.
+- know what to have ready before [[ai-automation/01-what-workflow-automation-is|lesson 01]], and what can wait.
 
 ## What workflow automation is
 <!-- bite: 44528a9e-d7c1-4598-a735-bd044b04f36d -->
@@ -95,7 +95,7 @@ Try each one before you open the answer.
 
 This subject is about making multi-app tasks run by themselves with n8n, adding AI steps where messy text needs judgement, and making the relay dependable enough to leave alone.
 
-**Done when** you can summarise in your own words what AI automation is for, name the route from core model to self-hosting, and say what you will have built. Have ready before lesson 01: one real repetitive task, and a basic sense of what an API is.
+**Done when** you can summarise in your own words what AI automation is for, name the route from core model to self-hosting, and say what you will have built. Have ready before [[ai-automation/01-what-workflow-automation-is|lesson 01]]: one real repetitive task, and a basic sense of what an API is.
 
 **Next:** [[ai-automation/01-what-workflow-automation-is|What Workflow Automation Is]] — triggers and actions, and the point where a platform beats a pile of scripts.
 
@@ -103,9 +103,9 @@ This subject is about making multi-app tasks run by themselves with n8n, adding 
 <!-- bite: c0ee9c57-6da5-4f90-91fe-508e7dc3d31d -->
 
 - [[ai-automation/index|AI Automation]] — the subject index, with the reading order and key ideas.
-- [[ai-automation/01-what-workflow-automation-is|What Workflow Automation Is]] — lesson 01, where triggers and actions are taught properly.
+- [[ai-automation/01-what-workflow-automation-is|What Workflow Automation Is]] — [[ai-automation/01-what-workflow-automation-is|lesson 01]], where triggers and actions are taught properly.
 
 ## About this lesson
 <!-- bite: 2d05f3d3-a4b0-4608-961c-d0c25819403a -->
 
-**Level:** Beginner. **Covers:** what this subject is about, where it sits beside using AI as a chat tool and building AI features in code, and the route to self-hosting. **Sources:** the AI Automation subject index and lesson 01.
+**Level:** Beginner. **Covers:** what this subject is about, where it sits beside using AI as a chat tool and building AI features in code, and the route to self-hosting. **Sources:** the AI Automation subject index and [[ai-automation/01-what-workflow-automation-is|lesson 01]].

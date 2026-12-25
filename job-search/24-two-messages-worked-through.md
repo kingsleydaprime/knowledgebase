@@ -9,7 +9,7 @@ id: 3553341c-76fe-49d0-9d19-1749bb0a06c4
 ## Before you start
 <!-- bite: f3203aad-e0a0-4b9e-b6fd-0814d1e58869 -->
 
-You need [[job-search/23-outreach-at-volume|Outreach at Volume]]. Have lesson 17 open: these are the same two opportunities, now turned into messages.
+You need [[job-search/23-outreach-at-volume|Outreach at Volume]]. Have [[job-search/17-working-out-what-a-company-needs-2|lesson 17]] open: these are the same two opportunities, now turned into messages.
 
 After this lesson you will be able to:
 
@@ -36,7 +36,7 @@ Where the picture stops working: a cook makes the same dish every week. Every me
 ## Where we stopped
 <!-- bite: a0f3b792-3f66-4bc1-bd2b-3db350d41906 -->
 
-You know the four parts, and how effort changes with priority. Lesson 17 left two opportunities with their four questions answered. Today they become messages.
+You know the four parts, and how effort changes with priority. [[job-search/17-working-out-what-a-company-needs-2|Lesson 17]] left two opportunities with their four questions answered. Today they become messages.
 
 ## Terms used in this lesson
 <!-- bite: f7af10a1-c585-4662-9b04-f7df89eebf73 -->
@@ -50,7 +50,7 @@ You know the four parts, and how effort changes with priority. Lesson 17 left tw
 ## Message 1: the research
 <!-- bite: 80bb442d-a441-4730-945e-0965ae4763d8 -->
 
-From lesson 17: an SDR advert at an AI stock-planning company for fashion retailers. The advert named the final interviewer: the go-to-market lead, here called Bisi.
+From [[job-search/17-working-out-what-a-company-needs-2|lesson 17]]: an SDR advert at an AI stock-planning company for fashion retailers. The advert named the final interviewer: the go-to-market lead, here called Bisi.
 
 1. **Problem:** more revenue, through more meetings with fashion retailers.
 2. **Fit:** cold-calling software buyers; heavy AI tool use; the tools the advert named.
@@ -102,7 +102,7 @@ He also scripted the video, in **two columns**: what he says, and what's on the 
 ## Message 2: the research
 <!-- bite: 1a641447-26c9-40c5-871e-afdb8255317a -->
 
-From lesson 17: a start-up making a brain-health app for women, no advert. Its co-founder, here called Amara, has been networking a lot on LinkedIn to spread the word.
+From [[job-search/17-working-out-what-a-company-needs-2|lesson 17]]: a start-up making a brain-health app for women, no advert. Its co-founder, here called Amara, has been networking a lot on LinkedIn to spread the word.
 
 1. **Problem:** getting more women onto the waitlist, and getting those who join to use the app.
 2. **Fit:** 3 years as a content marketer for mental health companies.
@@ -148,7 +148,7 @@ The same message works as a LinkedIn message, with changes:
 ## Your job search: write one whole message
 <!-- bite: 86ec2911-df55-4aa8-86a7-94d0f78f876c -->
 
-**Step 1.** Take your most-prepared priority 1 contact: opening, video, proof and closing from lessons 20 to 22.
+**Step 1.** Take your most-prepared priority 1 contact: opening, video, proof and closing from [[job-search/20-the-four-part-outreach-message|lesson 20]] to [[job-search/22-proof-and-closing|lesson 22]].
 
 **Step 2.** Put them together into one email in the order of message 1 or message 2. Add the subject line.
 
@@ -167,7 +167,7 @@ The same message works as a LinkedIn message, with changes:
 2. **Forgetting to say you want a job.** For a created opportunity, say it plainly.
 3. **Pasting the email into LinkedIn unchanged.** Links, sign-off and "your LinkedIn page" all need changing.
 4. **A video that repeats the proof video.** If the proof is you talking, skip the intro video.
-5. **Spending an hour on a priority 2.** These two are priority 1s; priority 2s use the kit (lesson 23).
+5. **Spending an hour on a priority 2.** These two are priority 1s; priority 2s use the kit ([[job-search/23-outreach-at-volume|lesson 23]]).
 
 ## Check your understanding
 <!-- bite: 4edf67ab-6565-4311-bd36-513c91dfdaa3 -->
@@ -254,7 +254,7 @@ You've seen two whole messages built from research, with every choice explained:
 ## About this lesson
 <!-- bite: ce7fcfab-a401-49fa-b817-e2f91dd071c8 -->
 
-- **Level:** beginner. Lesson 24 of [[job-search/index|Job Search]], part 6 (outreach).
+- **Level:** beginner. Part of [[job-search/index|Job Search]], part 6 (outreach).
 - **Source:** A Timmy's job search video, Module 6: his live writing of two messages (the SDR email and its two-column video script; the waitlist email with its PS and its draft video script), his note on subject lines, and adapting messages for LinkedIn (no hyperlinks, connection requests, InMail). The emails are lightly tidied versions of what he wrote; people are renamed (Bisi, Femi, Amara, and Tolu for him) and companies left unnamed. His figures (1 million dollars in pipeline, an 8% connect rate, 75 meetings at 6%, 700 sign-ups in two weeks) were made up for the demo, as he says while typing them. This lesson was planned as "Outreach Case Files". The jollof picture and the quiz examples are ours.
 - **Pictures:** made by `scripts/diagrams/jobsearch.py`.
 - **Written:** 2026-12-15, in our own words from the video.

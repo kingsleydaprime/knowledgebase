@@ -37,7 +37,7 @@ Think of a driving school yard. Before anyone takes a car onto Third Mainland Br
 
 Foundry is that yard for contracts. `anvil` and `forge test` give you a private chain where every test starts fresh, money is free and nothing is public.
 
-**Where the analogy stops working.** A practice yard is gentler than the road. Foundry's chain runs the same EVM rules as the real one, so a contract that passes in the yard behaves the same on the chain. What the yard cannot give you is the real chain's attackers, real prices, and the other contracts you will call. Fork testing in lesson 10 brings some of that in.
+**Where the analogy stops working.** A practice yard is gentler than the road. Foundry's chain runs the same EVM rules as the real one, so a contract that passes in the yard behaves the same on the chain. What the yard cannot give you is the real chain's attackers, real prices, and the other contracts you will call. Fork testing in [[languages/15-solidity/10-testing-and-tooling|lesson 10]] brings some of that in.
 
 ## Where we stopped
 <!-- bite: 780de573-89c8-40a0-8b8a-0bdfad42fc0d -->
@@ -351,14 +351,14 @@ Later lessons show each file by name; they all live in this project. Contracts g
 ## Tradeoffs, limits and extensions
 <!-- bite: fb539aca-9c2d-4257-beda-68e4820ba570 -->
 
-Foundry keeps the whole project in one language, runs fast, and makes fuzz testing a one-line change, which is why this subject uses it. Hardhat, the main alternative, writes tests in TypeScript and suits teams whose deployment scripts are already TypeScript; the two can share one repository ([[web3/frameworks/solidity/index|Solidity toolchain]] compares them). A local chain tells you what your code does, not what the real chain's other contracts and attackers will do; lesson 10 adds fuzzing and fork tests for that.
+Foundry keeps the whole project in one language, runs fast, and makes fuzz testing a one-line change, which is why this subject uses it. Hardhat, the main alternative, writes tests in TypeScript and suits teams whose deployment scripts are already TypeScript; the two can share one repository ([[web3/frameworks/solidity/index|Solidity toolchain]] compares them). A local chain tells you what your code does, not what the real chain's other contracts and attackers will do; [[languages/15-solidity/10-testing-and-tooling|lesson 10]] adds fuzzing and fork tests for that.
 
 ## Before moving on
 <!-- bite: 17e6d821-fb7f-45a6-82cc-1e916b667802 -->
 
 Done when Foundry is installed with all four tools, your versions are written down, `forge build` compiles the sketch and `forge test` passes your tests.
 
-**Next:** [[languages/15-solidity/02-solidity-fundamentals|02 — Solidity Fundamentals]]. The sketch builds but says nothing about who owns the till or what can go wrong; lesson 02 turns it into a complete first version with types, errors and an owner.
+**Next:** [[languages/15-solidity/02-solidity-fundamentals|02 — Solidity Fundamentals]]. The sketch builds but says nothing about who owns the till or what can go wrong; [[languages/15-solidity/02-solidity-fundamentals|lesson 02]] turns it into a complete first version with types, errors and an owner.
 
 ## Related
 <!-- bite: a1bca6d3-5b4b-4ded-b5b6-ec1c278b62f9 -->

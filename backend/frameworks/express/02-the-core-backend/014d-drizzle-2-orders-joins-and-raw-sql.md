@@ -4,12 +4,12 @@ id: 5e9603d1-e782-4ac2-8911-87fe9c48302c
 
 # Optional 014d: Drizzle 2 — Orders, Joins and Raw SQL
 
-**The Drizzle orders repository is the orders store rebuilt on Drizzle's query builder, in place of lesson 013's hand-written `pg` transaction.**
+**The Drizzle orders repository is the orders store rebuilt on Drizzle's query builder, in place of [[backend/frameworks/express/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s hand-written `pg` transaction.**
 
 ## Before you start
 <!-- bite: d759b48b-daa6-4ca7-ad72-8295a695e22b -->
 
-You should have [[backend/frameworks/express/02-the-core-backend/014c-drizzle-1-the-menu-repository|Optional 014c: Drizzle 1]] done: `schema.ts` describing the tables, `createDb(pool)` wired, menu on Drizzle, orders still on the `pg` transaction from lesson 013.
+You should have [[backend/frameworks/express/02-the-core-backend/014c-drizzle-1-the-menu-repository|Optional 014c: Drizzle 1]] done: `schema.ts` describing the tables, `createDb(pool)` wired, menu on Drizzle, orders still on the `pg` transaction from [[backend/frameworks/express/02-the-core-backend/013-data-with-postgres-3|lesson 013]].
 
 After this lesson you will be able to:
 
@@ -21,12 +21,12 @@ After this lesson you will be able to:
 ## What the Drizzle orders repository is
 <!-- bite: 578b3a10-de51-4324-bac2-37243a897036 -->
 
-The menu is Drizzle's; orders still run on lesson 013's transaction. Can the builder carry the last plate? This lesson swaps orders in. The menu repository is already Drizzle's (014c), and Drizzle's builder can say lesson 013's guarded update almost word for word, price guarantee included, via `returning()`. Then the two things every ORM detour must answer: what a real join looks like (the kitchen list, one typed query), and where the raw-SQL door is (the `sql` template), for everything the builder cannot say.
+The menu is Drizzle's; orders still run on [[backend/frameworks/express/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s transaction. Can the builder carry the last plate? This lesson swaps orders in. The menu repository is already Drizzle's (014c), and Drizzle's builder can say [[backend/frameworks/express/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s guarded update almost word for word, price guarantee included, via `returning()`. Then the two things every ORM detour must answer: what a real join looks like (the kitchen list, one typed query), and where the raw-SQL door is (the `sql` template), for everything the builder cannot say.
 
 ## Where we stopped
 <!-- bite: 28d108a1-db26-4ef5-8172-6c514aaacc44 -->
 
-Mixed kitchen again, other ORM: `createDrizzleMenuRepository(db)` for the menu, lesson 013's `createPgOrdersRepository(pool)` for orders, schema generated for inspection, migrations still owned by lesson 011's runner.
+Mixed kitchen again, other ORM: `createDrizzleMenuRepository(db)` for the menu, [[backend/frameworks/express/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s `createPgOrdersRepository(pool)` for orders, schema generated for inspection, migrations still owned by [[backend/frameworks/express/02-the-core-backend/011-data-with-postgres-1|lesson 011]]'s runner.
 
 ## Step 1: the orders repository
 <!-- bite: ed621909-2157-4c4d-b288-5b3bbaa5f09a -->
@@ -87,11 +87,11 @@ export function createDrizzleOrdersRepository(db: Db): OrdersRepository {
 }
 ```
 
-Swap the orders line in `server.ts` to `createDrizzleOrdersRepository(db)` and race two orders for one plate — then twenty for five. Same finish line as lessons 013 and 014b: exactly five `201`s.
+Swap the orders line in `server.ts` to `createDrizzleOrdersRepository(db)` and race two orders for one plate — then twenty for five. Same finish line as [[backend/frameworks/express/02-the-core-backend/013-data-with-postgres-3|lesson 013]] and [[backend/frameworks/express/02-the-core-backend/014b-prisma-2-orders-relations-and-raw-sql|lesson 014b]]: exactly five `201`s.
 
-Read the transaction once more, because it is lesson 013 translated almost word for word. The `where(and(...))` is `WHERE id = $1 AND available AND portions_left >= $2`. `.returning({ priceNaira })` is `RETURNING price_naira` — the price comes back from the guarded statement itself, so there is no read-then-charge window to worry about, and no whole-statement raw SQL needed. The only raw piece is the arithmetic in `set`: `` sql`${dishes.portionsLeft} - ${quantity}` ``, a fragment template that parameterises `quantity` exactly like a placeholder. And if the insert throws, the transaction rolls the decrement back with it.
+Read the transaction once more, because it is [[backend/frameworks/express/02-the-core-backend/013-data-with-postgres-3|lesson 013]] translated almost word for word. The `where(and(...))` is `WHERE id = $1 AND available AND portions_left >= $2`. `.returning({ priceNaira })` is `RETURNING price_naira` — the price comes back from the guarded statement itself, so there is no read-then-charge window to worry about, and no whole-statement raw SQL needed. The only raw piece is the arithmetic in `set`: `` sql`${dishes.portionsLeft} - ${quantity}` ``, a fragment template that parameterises `quantity` exactly like a placeholder. And if the insert throws, the transaction rolls the decrement back with it.
 
-Notice what the guard is also protecting you from *here*: drop `gte(dishes.portionsLeft, quantity)` and the decrement doesn't fail politely — it drives `portions_left` negative, the `CHECK` from migration 001 refuses, and your customer gets a 500 instead of a clean "too late". The guard turns a database refusal into your own `null`, and `null` into the service's 422. That ordering — your condition first, the constraint as backstop — is the same one lesson 011 taught.
+Notice what the guard is also protecting you from *here*: drop `gte(dishes.portionsLeft, quantity)` and the decrement doesn't fail politely — it drives `portions_left` negative, the `CHECK` from migration 001 refuses, and your customer gets a 500 instead of a clean "too late". The guard turns a database refusal into your own `null`, and `null` into the service's 422. That ordering — your condition first, the constraint as backstop — is the same one [[backend/frameworks/express/02-the-core-backend/011-data-with-postgres-1|lesson 011]] taught.
 
 ## Seeing it
 <!-- bite: 748fc02d-ab88-42b8-9bcc-6a742e4ba53a -->
@@ -159,9 +159,9 @@ const recent = await db.execute(sql`
   SELECT ... FROM orders WHERE dish_id = ${dishId} ORDER BY id DESC LIMIT 3`);
 ```
 
-Every `${...}` is a bound parameter, the lesson-012 rule in template form. Drizzle also ships `sql.raw(...)` for text that must not be parameterised — table or column names chosen from an allow-list you wrote, never from the request. The moment user input reaches `sql.raw`, you have rebuilt the injection from lesson 012 inside the library that was supposed to prevent it; treat that function like the `☠ NEVER` example it replaces.
+Every `${...}` is a bound parameter, the lesson-012 rule in template form. Drizzle also ships `sql.raw(...)` for text that must not be parameterised — table or column names chosen from an allow-list you wrote, never from the request. The moment user input reaches `sql.raw`, you have rebuilt the injection from [[backend/frameworks/express/02-the-core-backend/012-data-with-postgres-2|lesson 012]] inside the library that was supposed to prevent it; treat that function like the `☠ NEVER` example it replaces.
 
-On migrations, the same one-owner rule as 014b: this detour leaves history with lesson 011's runner and uses `drizzle-kit generate` for inspection. Adopting Drizzle for real means the generated files (reviewed, and hand-edited where the schema can't express a `CHECK`) become the history, applied with `drizzle-kit migrate`. Notice the pattern by now: every ORM lesson ends at the same decision, because it is the decision that matters.
+On migrations, the same one-owner rule as 014b: this detour leaves history with [[backend/frameworks/express/02-the-core-backend/011-data-with-postgres-1|lesson 011]]'s runner and uses `drizzle-kit generate` for inspection. Adopting Drizzle for real means the generated files (reviewed, and hand-edited where the schema can't express a `CHECK`) become the history, applied with `drizzle-kit migrate`. Notice the pattern by now: every ORM lesson ends at the same decision, because it is the decision that matters.
 
 ## The TypeScript in this lesson
 <!-- bite: 19c01373-cf12-45e2-a2ca-890452011dbb -->
@@ -191,10 +191,10 @@ mama-put-api/
 <!-- bite: 5e5b3003-c3e0-46e7-b521-dc8c33e0c7ef -->
 
 1. **Dropping the guard and leaning on the `CHECK`.** Without `gte(...)` in the `where`, too-late becomes a constraint violation and a 500 — the guard exists to turn refusal into your own clean `null`.
-2. **Reaching for `sql.raw` with anything from the request.** The template parameterises; `sql.raw` does not. Input in `sql.raw` is lesson 012's injection, verbatim.
+2. **Reaching for `sql.raw` with anything from the request.** The template parameterises; `sql.raw` does not. Input in `sql.raw` is [[backend/frameworks/express/02-the-core-backend/012-data-with-postgres-2|lesson 012]]'s injection, verbatim.
 3. **Assuming the relational `with` is free.** Count its queries in the log like any other ORM call. Convenience and counting are not opposites; skipping the count is the only mistake.
 4. **Joining when the shape wants a batch.** Customers-with-orders via one join repeats each customer per order row. Route shape decides: join for "one" relations (`order → dish`), batch or group-in-code for "many".
-5. **Applying drizzle-kit migrations over lesson 011's tables, unreviewed.** Generated SQL is a proposal: review it, know what it omits, keep one history owner.
+5. **Applying drizzle-kit migrations over [[backend/frameworks/express/02-the-core-backend/011-data-with-postgres-1|lesson 011]]'s tables, unreviewed.** Generated SQL is a proposal: review it, know what it omits, keep one history owner.
 
 ## Check your understanding
 <!-- bite: ec83d4c0-790a-42ca-8f82-6850e9f3e6ce -->
@@ -211,7 +211,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The guarded `UPDATE ... RETURNING` hands the price back in the statement that took the portions, inside the transaction — lesson 013's guarantee, in builder form. A separate read would reopen the stale-price window from 014b.
+   The guarded `UPDATE ... RETURNING` hands the price back in the statement that took the portions, inside the transaction — [[backend/frameworks/express/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s guarantee, in builder form. A separate read would reopen the stale-price window from 014b.
 
    </details>
 
@@ -220,12 +220,12 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Not a clean "too late". Bayo's decrement drives `portions_left` to −1, migration 001's `CHECK (portions_left >= 0)` refuses, and the error propagates out of the transaction — a 500 where lesson 013 answered 422 not-enough-portions. The guard in the `where` turns the refusal into zero rows, which the code reads as `null` → the service's 422.
+   Not a clean "too late". Bayo's decrement drives `portions_left` to −1, migration 001's `CHECK (portions_left >= 0)` refuses, and the error propagates out of the transaction — a 500 where [[backend/frameworks/express/02-the-core-backend/013-data-with-postgres-3|lesson 013]] answered 422 not-enough-portions. The guard in the `where` turns the refusal into zero rows, which the code reads as `null` → the service's 422.
 
    </details>
 
 3. <!-- q: gap id="02ff87a3" answers="parameter" | "parameterised" | "parameterized" -->
-   In `` sql`${dishes.portionsLeft} - ${quantity}` ``, `quantity` is sent as a bound ___ , never pasted into the SQL text — the same protection as lesson 012's placeholders.
+   In `` sql`${dishes.portionsLeft} - ${quantity}` ``, `quantity` is sent as a bound ___ , never pasted into the SQL text — the same protection as [[backend/frameworks/express/02-the-core-backend/012-data-with-postgres-2|lesson 012]]'s placeholders.
 
    <details><summary>Answer</summary>
 
@@ -283,4 +283,4 @@ That completes both ORM detours. You have now run the same three repositories �
 
 - **Not run yet:** written on 2026-12-12 without executing the code (the transaction race, the join and relational query counts are unverified). Listed in labs/README.md, "Labs not run yet", with live checks in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`: follow the lesson in your Mama Put project, fix whatever the run shows in the lesson, then delete this line and those rows.
 
-**Level:** Intermediate, optional. Optional lesson 014d in [[backend/frameworks/express/index|Express]], part 2 of 2 on Drizzle, completing the optional ORM track (014a–014d) after Data with PostgreSQL 3. Written against Drizzle ORM current releases (`db.transaction`, the `sql` template, relational queries) over the `pg` pool from lesson 012, PostgreSQL 17. If your Drizzle version spells the relational API or `sql.raw` differently, its docs for your version win; the transaction, guarded update and join are the load-bearing parts.
+**Level:** Intermediate, optional. Optional lesson 014d in [[backend/frameworks/express/index|Express]], part 2 of 2 on Drizzle, completing the optional ORM track (014a–014d) after Data with PostgreSQL 3. Written against Drizzle ORM current releases (`db.transaction`, the `sql` template, relational queries) over the `pg` pool from [[backend/frameworks/express/02-the-core-backend/012-data-with-postgres-2|lesson 012]], PostgreSQL 17. If your Drizzle version spells the relational API or `sql.raw` differently, its docs for your version win; the transaction, guarded update and join are the load-bearing parts.

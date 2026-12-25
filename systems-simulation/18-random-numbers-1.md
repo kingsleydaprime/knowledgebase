@@ -20,16 +20,16 @@ After this lesson you will be able to:
 ## What a random number is
 <!-- bite: 8ecd8381-96e0-4cb1-959f-dde70d9be313 -->
 
-Lessons 16 and 17 used exponential gaps and service times. But where does each random gap come from, and what makes a number random enough to trust? Every random event, such as the gap between arrivals, a service time or a breakdown, starts as a random number. That number is then turned into whatever distribution you need (lesson 23).
+[[systems-simulation/16-littles-law-and-the-mm1-queue|Lesson 16]] and [[systems-simulation/17-the-mmc-queue|lesson 17]] used exponential gaps and service times. But where does each random gap come from, and what makes a number random enough to trust? Every random event, such as the gap between arrivals, a service time or a breakdown, starts as a random number. That number is then turned into whatever distribution you need ([[systems-simulation/23-generating-random-variates|lesson 23]]).
 
-So the whole simulation rests on these numbers. If they are biased or patterned, every queue and every Monte Carlo result inherits the problem. This lesson says what "random" means precisely. Lessons 19 and 20 then make the numbers, and lessons 21 and 22 test them.
+So the whole simulation rests on these numbers. If they are biased or patterned, every queue and every Monte Carlo result inherits the problem. This lesson says what "random" means precisely. [[systems-simulation/19-random-numbers-2|Lesson 19]] and [[systems-simulation/20-random-numbers-3|lesson 20]] then make the numbers, and [[systems-simulation/21-testing-random-numbers-1|lesson 21]] and [[systems-simulation/22-testing-random-numbers-2|lesson 22]] test them.
 
 ## Think of it like this
 <!-- bite: b9dfe1ce-935d-4aaa-8fcb-c1fc7c373a0a -->
 
 Think of a fair die rolled over and over. Each roll lands on any face with the same chance, and what the die just showed tells you nothing about the next roll. If the die were loaded toward sixes, or if it somehow cycled 1, 2, 3, 4, 5, 6 in order, your long-run averages would quietly stop meaning what you think they mean.
 
-Random numbers in a simulation must behave like that fair, forgetful die, just with a continuum of faces between $0$ and $1$. **Where the analogy stops working.** A real die is physical and genuinely unpredictable, while a computer formula is neither: it repeats exactly from the same seed. Pseudo-random means it mimics the die well enough to trust, and lesson 19 builds the mimic.
+Random numbers in a simulation must behave like that fair, forgetful die, just with a continuum of faces between $0$ and $1$. **Where the analogy stops working.** A real die is physical and genuinely unpredictable, while a computer formula is neither: it repeats exactly from the same seed. Pseudo-random means it mimics the die well enough to trust, and [[systems-simulation/19-random-numbers-2|lesson 19]] builds the mimic.
 
 ## Terms used in random numbers
 <!-- bite: 164bc5d0-040a-4680-890e-cc0821a50a68 -->
@@ -110,7 +110,7 @@ Replicable can sound like a weakness. It is a strength: being able to rerun exac
 ## Worked example 2 continued: the counts hug forty
 <!-- bite: f9bd9eb8-7768-43b2-a223-3f40e9ba2cda -->
 
-**Put in the values:** expected $= 200/5 = \mathbf{40}$ per class. The observed counts — $38$, $42$, $39$, $41$, $40$ — sit within $2$ of $40$ every time, adding to $200$. Nothing here shouts non-uniformity, though a formal test (lessons 21–22) is what turns "looks fine" into evidence.
+**Put in the values:** expected $= 200/5 = \mathbf{40}$ per class. The observed counts — $38$, $42$, $39$, $41$, $40$ — sit within $2$ of $40$ every time, adding to $200$. Nothing here shouts non-uniformity, though a formal test ([[systems-simulation/21-testing-random-numbers-1|lesson 21]]–[[systems-simulation/22-testing-random-numbers-2|lesson 22]]) is what turns "looks fine" into evidence.
 
 ## Seeing worked example 2
 <!-- bite: c8cd47c5-00ce-4d69-8bf7-aebe081d1fef -->
@@ -164,7 +164,7 @@ Next lesson builds the most widely used generator, the linear congruential metho
 <!-- bite: 9ea4d419-839f-4178-9aa5-a66295d65ec8 -->
 
 - **Uniformity and independence are separate failures.** A generator can pass one and fail the other, so both checks are always needed.
-- **Small samples lie politely.** A handful of numbers can average $0.5$ and still come from a patterned generator; lessons 21–22 test with proper sample sizes.
+- **Small samples lie politely.** A handful of numbers can average $0.5$ and still come from a patterned generator; [[systems-simulation/21-testing-random-numbers-1|lesson 21]]–[[systems-simulation/22-testing-random-numbers-2|lesson 22]] test with proper sample sizes.
 - **Pseudo-random is deterministic.** The same seed always replays the same stream, which is a feature for fair comparisons and a trap if a seed is reused unknowingly.
 
 ## Check your understanding

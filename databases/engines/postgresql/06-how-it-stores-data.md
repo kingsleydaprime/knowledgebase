@@ -32,12 +32,12 @@ PostgreSQL writes every change to a log before it trusts memory, so how do heap 
 
 Think of the WAL as Mama's order pad by the phone. Every order is written in the pad before the kitchen acts on it, in ink, in order. The heap is the kitchen's stacked plates: fast to pile, slower to tidy. A checkpoint is carrying dirty plates to the sink in a batch; VACUUM is washing up, finding broken plates and stacking the good ones again.
 
-**Where the picture stops working.** Paper is written once. WAL records can be replayed, recycled after a checkpoint passes them, and shipped to replicas, which is lesson 07. And a broken plate in the heap is not removed by washing up alone if good plates sit scattered around it; that tale is worked example 2.
+**Where the picture stops working.** Paper is written once. WAL records can be replayed, recycled after a checkpoint passes them, and shipped to replicas, which is [[databases/engines/postgresql/07-replication-and-scaling|lesson 07]]. And a broken plate in the heap is not removed by washing up alone if good plates sit scattered around it; that tale is worked example 2.
 
 ## Where we stopped
 <!-- bite: 7c7799e4-3009-433e-ae34-0f5a255f9705 -->
 
-Lesson 05 ended with snapshots and versions in the air: row versions created by each update, held alive for readers. This lesson goes one level down and looks at those versions physically, on a fresh throwaway table `heap_demo`, plus the counters on the real `dishes` table.
+[[databases/engines/postgresql/05-transactions-and-concurrency|Lesson 05]] ended with snapshots and versions in the air: row versions created by each update, held alive for readers. This lesson goes one level down and looks at those versions physically, on a fresh throwaway table `heap_demo`, plus the counters on the real `dishes` table.
 
 ## Terms used in this lesson
 <!-- bite: c11508f4-e8b2-4409-ae30-b625d7809b90 -->
@@ -78,14 +78,14 @@ SELECT pg_wal_lsn_diff(pg_current_wal_lsn(), :'lsn_before'::pg_lsn) AS bytes_bet
 
 Scratch measured **224 bytes** between `0/2CE07D0` and `0/2CE08B0` for one small insert (the difference is $0xE0 = 224$ in hex). A whole 8192-byte page will eventually be written at checkpoint, but the commit only ever waited for 224 bytes of sequential log. Group commit batches those flushes across concurrent commits, which is why a busy server still commits fast.
 
-Settings worth verifying rather than trusting, all checked on scratch: `wal_level` answered `replica`, `archive_mode` answered `off` on the plain scratch server (lesson 08 turns it on), `max_wal_size` stood at 1GB, `checkpoint_timeout` at 5min, and `wal_segment_size` at 16MB. Quote your own `SHOW` output in production work; these are scratch defaults, not promises.
+Settings worth verifying rather than trusting, all checked on scratch: `wal_level` answered `replica`, `archive_mode` answered `off` on the plain scratch server ([[databases/engines/postgresql/08-backups-and-recovery|lesson 08]] turns it on), `max_wal_size` stood at 1GB, `checkpoint_timeout` at 5min, and `wal_segment_size` at 16MB. Quote your own `SHOW` output in production work; these are scratch defaults, not promises.
 
 ## 3. VACUUM: reclaim space, not necessarily shrinkage
 <!-- bite: db33cb72-58e9-4868-9441-db2a14b638c1 -->
 
 Plain `VACUUM` walks pages, marks dead tuples' space reusable for future inserts, updates visibility information, and truncates empty pages at the end of the file. It does not rewrite live rows. Delete scattered rows (every row whose id is not a multiple of 10) and the file keeps all 182 pages after `VACUUM`, because live rows sit on every page. Reclaim and shrinkage are different verbs, and confusing them is the classic bloat misunderstanding worked example 2 measures.
 
-`VACUUM FULL` rewrites the whole table into a new file, taking an `ACCESS EXCLUSIVE` lock for the duration. It shrinks; it also blocks all reads and writes while it runs. On a live orders table that lock is how a tidy-up becomes an outage, which lesson 09 returns to.
+`VACUUM FULL` rewrites the whole table into a new file, taking an `ACCESS EXCLUSIVE` lock for the duration. It shrinks; it also blocks all reads and writes while it runs. On a live orders table that lock is how a tidy-up becomes an outage, which [[databases/engines/postgresql/09-operating-it|lesson 09]] returns to.
 
 Autovacuum runs the plain form automatically, triggered by thresholds verified on scratch: `autovacuum_vacuum_threshold` 50 dead tuples plus `autovacuum_vacuum_scale_factor` 0.2 of the table size (analyze uses 50 and 0.1). A table with 1000 rows therefore needs about $50 + 0.2 \times 1000 = 250$ dead tuples before autovacuum wakes for it, by the usual threshold-plus-scale shape.
 
@@ -200,9 +200,9 @@ The scale term is the lesson: big tables are allowed proportionally more dead ve
 ## Limits: where storage choices bend
 <!-- bite: 9fa5b077-28a4-4d07-987e-2357c1d5d159 -->
 
-- **WAL is safety bought with disk and flushes.** `wal_level=replica` on scratch costs more log than the minimum; lesson 07 needs it, lesson 08 archives it, and the bill is always present.
+- **WAL is safety bought with disk and flushes.** `wal_level=replica` on scratch costs more log than the minimum; [[databases/engines/postgresql/07-replication-and-scaling|lesson 07]] needs it, [[databases/engines/postgresql/08-backups-and-recovery|lesson 08]] archives it, and the bill is always present.
 - **Checkpoints trade crash replay time against write spikes.** A checkpoint every 5 minutes bounds replay; forcing them constantly moves the spikes, not removes them.
-- **VACUUM cannot reclaim what a snapshot still sees.** One long transaction from lesson 05 pins dead versions across the tables it touched.
+- **VACUUM cannot reclaim what a snapshot still sees.** One long transaction from [[databases/engines/postgresql/05-transactions-and-concurrency|lesson 05]] pins dead versions across the tables it touched.
 - **fillfactor spends pages to buy HOT room.** Seventy percent packing wastes a third of every page until updates need it; it is a per-table bet, placed at rewrite time.
 
 ## Check your understanding
@@ -248,7 +248,7 @@ Try each one before you open the answer.
    </details>
 
 5. <!-- q: open id="3898856b" -->
-   A long-open transaction from lesson 05 is running. What does it do to VACUUM's reclaiming, and where would you see it?
+   A long-open transaction from [[databases/engines/postgresql/05-transactions-and-concurrency|lesson 05]] is running. What does it do to VACUUM's reclaiming, and where would you see it?
 
    <details><summary>Answer</summary>
 
@@ -327,4 +327,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 2246a877-75de-4524-a4bd-87aeeb3be8fa -->
 
-**Level:** Intermediate. Lesson 06 of the PostgreSQL subject. Covers heap pages and size arithmetic, the WAL write path with LSN measurement, checkpoints, plain VACUUM versus VACUUM FULL on a measured bloat table (182 pages and 1456 kB surviving plain VACUUM, 19 pages and 152 kB after a rewrite on scratch), HOT updates read from `pg_stat_user_tables`, autovacuum threshold arithmetic, and fillfactor. Settings quoted (block size 8192, wal_level replica, archive_mode off, wal_segment_size 16MB, autovacuum threshold 50 and scale 0.2) were read from scratch PostgreSQL 16.14 `pg_settings`; lesson commands pin `postgres:17`, and your own `SHOW` output is the authority for your server.
+**Level:** Intermediate. Part of the PostgreSQL subject. Covers heap pages and size arithmetic, the WAL write path with LSN measurement, checkpoints, plain VACUUM versus VACUUM FULL on a measured bloat table (182 pages and 1456 kB surviving plain VACUUM, 19 pages and 152 kB after a rewrite on scratch), HOT updates read from `pg_stat_user_tables`, autovacuum threshold arithmetic, and fillfactor. Settings quoted (block size 8192, wal_level replica, archive_mode off, wal_segment_size 16MB, autovacuum threshold 50 and scale 0.2) were read from scratch PostgreSQL 16.14 `pg_settings`; lesson commands pin `postgres:17`, and your own `SHOW` output is the authority for your server.

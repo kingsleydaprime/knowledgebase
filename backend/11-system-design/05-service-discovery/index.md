@@ -39,7 +39,7 @@ Mama Put has more cooks than kitchens now, and they move around. So there's a bo
 
 A cook who goes home properly rubs her name off. A cook who faints in the storeroom just stops updating her time, and when 1:05 comes, the waiter ignores her name.
 
-**Where the picture stops working.** Between the faint and 1:05, the waiter still sends orders to her kitchen. The board can't know she fainted; only the time running out tells it. Health checks, from lesson 04, are what notice sooner.
+**Where the picture stops working.** Between the faint and 1:05, the waiter still sends orders to her kitchen. The board can't know she fainted; only the time running out tells it. Health checks, from [[backend/11-system-design/04-load-balancing-2/index|lesson 04]], are what notice sooner.
 
 ## Terms used in this lesson
 <!-- bite: 37d0233b-972b-4bd7-b172-4d094f797b11 -->
@@ -105,7 +105,7 @@ The scores are times from each machine's clock, so the machines' clocks need to 
 ## Step 2: a balancer whose list can change
 <!-- bite: 32b8e6c5-c693-4220-8784-7eb78d884156 -->
 
-Add `update` to the balancer from lesson 03, and answer `503` when the list is empty:
+Add `update` to the balancer from [[backend/11-system-design/03-load-balancing-1/index|lesson 03]], and answer `503` when the list is empty:
 
 ```ts
   // Replace the list of backends, keeping the counts of the ones that stay.
@@ -157,7 +157,7 @@ Run two menu servers behind the following balancer, crash one (stop its heartbea
 
 <details><summary>What you should see</summary>
 
-Dozens of failures, about every other request, for up to 3.5 seconds (the TTL plus one poll), then none. The registry only learns of a crash when the time runs out. That's why real setups use both: the registry says which instances exist, and the balancer's health checks or a retry from lesson 04 cover the seconds after one dies.
+Dozens of failures, about every other request, for up to 3.5 seconds (the TTL plus one poll), then none. The registry only learns of a crash when the time runs out. That's why real setups use both: the registry says which instances exist, and the balancer's health checks or a retry from [[backend/11-system-design/04-load-balancing-2/index|lesson 04]] cover the seconds after one dies.
 
 </details>
 

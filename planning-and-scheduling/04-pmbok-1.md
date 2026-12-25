@@ -270,6 +270,6 @@ You can list the editions, name the five process groups in order and draw the le
 
 **Level:** Beginner. **Covers:** PMBOK editions, the 7th edition's performance domains, the five process groups, and the level-of-activity diagram, traced through the fence, a wrong-colour paint delivery and a corrected drawing.
 
-**Where it sits:** lesson 4 of 43, in part 1 (projects and project management). Part 1 of 2 on PMBOK.
+**Where it sits:** in part 1 (projects and project management). Part 1 of 2 on PMBOK.
 
 **Source:** the author's own SSG 513 study notes, section 1. The diagram comes from `scripts/diagrams/planning_scheduling.py`; its hump shapes are drawn to show the pattern, not measured data. Brought to standard on 2026-12-13: an everyday picture, a terms list, three traced examples, pitfalls extended from four to six, a limits section, and one fresh sketch worked problem. Existing quiz ids are unchanged.

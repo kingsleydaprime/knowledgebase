@@ -484,7 +484,7 @@ The word `static` appears before a local variable, before a function, and inside
 **Strong answer covers:**
 
 - A local `static` keeps its storage for the programme's whole run: initialised once before `main`, it survives between calls, which the run below shows — $1$, then $2$, then $3$ across separate `printf` statements.
-- A file-scope `static` (variable or function) has internal linkage: visible only inside its translation unit, `t` not `T` in the symbol table — lesson 12's `grow` helper is exactly this.
+- A file-scope `static` (variable or function) has internal linkage: visible only inside its translation unit, `t` not `T` in the symbol table — [[languages/04-c/12-modular-c-and-project-structure|lesson 12]]'s `grow` helper is exactly this.
 - Neither changes a variable's type or a function's signature; both restrict visibility or lifetime, in different directions.
 - The unspecified-evaluation trap sits next door: printing `next_id(), next_id(), next_id()` in one call may come out $3, 2, 1$, because argument evaluation order is unspecified — separate statements are the fix.
 - `static` on a member of a struct does not exist; the word there belongs to storage-class discussion about the struct's own file placement.
@@ -512,7 +512,7 @@ int main(void) {
 
 **Follow-up:** Why is the file-scope `static` function preferable to a plain function for a helper like `grow`?
 
-**Detail worth adding:** It cannot collide with another translation unit's `grow` at link time and cannot be called from outside its file, so the header stays an honest list of the module's promises. The symbol table proves it: lesson 12's `nm` showed `grow` as local `t` in its own object and absent from every other object's undefined list ([[languages/04-c/03-headers-and-the-translation-unit|Headers and the Translation Unit]]).
+**Detail worth adding:** It cannot collide with another translation unit's `grow` at link time and cannot be called from outside its file, so the header stays an honest list of the module's promises. The symbol table proves it: [[languages/04-c/12-modular-c-and-project-structure|lesson 12]]'s `nm` showed `grow` as local `t` in its own object and absent from every other object's undefined list ([[languages/04-c/03-headers-and-the-translation-unit|Headers and the Translation Unit]]).
 
 **Revise:** [[languages/04-c/03-headers-and-the-translation-unit|Headers and the Translation Unit]].
 

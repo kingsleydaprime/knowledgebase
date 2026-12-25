@@ -274,5 +274,5 @@ But the biggest hole is still open: Ada can read Bayo's order. A middleware can'
 ## About this lesson
 <!-- bite: a2e2f47e-e0d8-4c82-9e39-3abf747386d7 -->
 
-**Level:** Intermediate → Advanced. Lesson 28, part 1 of 2 on authorization, in [[backend/frameworks/express/index|Express]]. Covers roles and permissions, a policy written once as a typed table, default deny, and route-level checks with `requirePermission`. Split from the single "Authorization" lesson on 2026-12-09.
+**Level:** Intermediate → Advanced. Part 1 of 2 on authorization, in [[backend/frameworks/express/index|Express]]. Covers roles and permissions, a policy written once as a typed table, default deny, and route-level checks with `requirePermission`. Split from the single "Authorization" lesson on 2026-12-09.
 

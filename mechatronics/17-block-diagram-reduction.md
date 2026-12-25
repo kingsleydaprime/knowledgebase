@@ -353,6 +353,6 @@ That closes section C.
 ## About this lesson
 <!-- bite: 3ff7ecbe-a3d8-47a6-84d9-86cd18d33c48 -->
 
-**Level:** algebra with transfer functions. It covers blocks, summing junctions and pick-off points; the series, parallel and feedback rules; the signal method; and the reduction of Quiz 1 figures 1–4. It is lesson 17, the last of section C (numbered 16 because it was added after section D, but it belongs with the transfer-function lessons). Every reduction here is checked by solving the signal equations numerically in `scripts/diagrams/mechatronics_models.py`.
+**Level:** algebra with transfer functions. It covers blocks, summing junctions and pick-off points; the series, parallel and feedback rules; the signal method; and the reduction of Quiz 1 figures 1–4. It is the last of section C (numbered 16 because it was added after section D, but it belongs with the transfer-function lessons). Every reduction here is checked by solving the signal equations numerically in `scripts/diagrams/mechatronics_models.py`.
 
 **Source:** SSG 415 Class Quiz 1 (14/01/2020), figures 1–5. The figures were drawn from the quiz's written descriptions; check the signs against your original figure, especially in figures 4 and 5, whose descriptions are the least clear.

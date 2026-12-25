@@ -6,7 +6,7 @@ id: 7c6f315f-0096-4728-aef9-38779fad2cde
 
 **Temperature is never measured directly by these three sensors: a thermocouple turns a temperature difference into a voltage, a resistance thermometer turns temperature into a resistance, and a thermistor turns it into a resistance that falls steeply — and each conversion is a calculation you can do on paper.**
 
-Lesson 8 ended with uncertainty in a calculated result. This lesson meets the temperature sensors themselves, and every worked example here is a paper calculation: no real sensor is in your hand, and nothing in this lesson claims a bench measurement. The numbers are datasheet-style teaching values, asserted by the diagram script, so you can learn the conversions exactly and check them by hand.
+[[mechatronics/08-measurement-uncertainty|Lesson 8]] ended with uncertainty in a calculated result. This lesson meets the temperature sensors themselves, and every worked example here is a paper calculation: no real sensor is in your hand, and nothing in this lesson claims a bench measurement. The numbers are datasheet-style teaching values, asserted by the diagram script, so you can learn the conversions exactly and check them by hand.
 
 ## Before you start
 <!-- bite: 757ff39d-dd55-408b-b8e0-51b97983e416 -->
@@ -59,7 +59,7 @@ Three more words the calculations below use:
 
 Temperature itself does nothing electrical. What every temperature sensor really measures is an *effect* of temperature on a material: a voltage appearing at a junction, or a resistance changing. That is why each family below starts with its cause-and-effect sentence, then a formula, never the other way round.
 
-It is also why the performance words from lesson 6 keep returning: sensitivity differs wildly between families (a thermocouple gives microvolts per degree, a thermistor divider gives volts per degree), and range and speed trade against each other. Classification from lesson 7 returns too: the thermocouple is passive and deflection-type; the resistance thermometer and thermistor are active and need a supply and a divider or bridge to read.
+It is also why the performance words from [[mechatronics/06-sensor-performance-characteristics|lesson 6]] keep returning: sensitivity differs wildly between families (a thermocouple gives microvolts per degree, a thermistor divider gives volts per degree), and range and speed trade against each other. Classification from [[mechatronics/07-choosing-and-classifying-sensors|lesson 7]] returns too: the thermocouple is passive and deflection-type; the resistance thermometer and thermistor are active and need a supply and a divider or bridge to read.
 
 ## The three families side by side
 <!-- bite: f4783835-b94c-4431-bb65-69c530477c4d -->
@@ -90,7 +90,7 @@ Real thermocouple sensitivity changes a little with temperature; the straight $V
 
 **Knowns:** difference $= 80\ ^\circ\text{C}$. **Want:** $V = ?$
 
-**Put in the values:** $V = 41 \times 80 = 3280\ \mu\text{V} = \mathbf{3.28\ \text{mV}}$. Notice the size: millivolts, not volts. That tiny signal is why lesson 7 called passive sensors cheap on power but hungry for amplification.
+**Put in the values:** $V = 41 \times 80 = 3280\ \mu\text{V} = \mathbf{3.28\ \text{mV}}$. Notice the size: millivolts, not volts. That tiny signal is why [[mechatronics/07-choosing-and-classifying-sensors|lesson 7]] called passive sensors cheap on power but hungry for amplification.
 
 ![Worked example 1: a thermocouple with sensitivity 41 microvolts per degree and a junction difference of 80 degrees gives 3.28 millivolts](images/model-temp-tc-we1.svg)
 
@@ -108,7 +108,7 @@ Real thermocouple sensitivity changes a little with temperature; the straight $V
 ## Resistance thermometers: resistance that rises steadily
 <!-- bite: 69abf60f-1bef-4d3a-9528-74f6dad68f80 -->
 
-Metals resist current more when hot, because their atoms jostle more. Platinum does this steadily and repeatably, so a Pt100 — $100\ \Omega$ at $0\ ^\circ\text{C}$ — is the laboratory favourite. Being active, it needs a measuring current pushed through it (lesson 7 again), and the resistance is read from the voltage that current produces.
+Metals resist current more when hot, because their atoms jostle more. Platinum does this steadily and repeatably, so a Pt100 — $100\ \Omega$ at $0\ ^\circ\text{C}$ — is the laboratory favourite. Being active, it needs a measuring current pushed through it ([[mechatronics/07-choosing-and-classifying-sensors|lesson 7]] again), and the resistance is read from the voltage that current produces.
 
 As a formula, the steady rise, with $\alpha = 0.00385$ per degree for platinum:
 
@@ -227,7 +227,7 @@ You should see `3.28`, `130.8`, `3.57`, then five rows: at $0\ ^\circ\text{C}$ t
 - **Lead wires count.** A two-wire Pt100 reads its leads as extra resistance — a $1\ \Omega$ lead error is about $2.6\ ^\circ\text{C}$. Real instruments use three- or four-wire sensing; the formula here assumes the resistance is the element's alone.
 - **Self-heating.** The measuring current that reads a resistance thermometer or divider warms the element slightly. Keep the current small; the paper formula cannot feel it.
 - **Curves bend at the ends.** The Pt100 line and the constant-$S$ thermocouple are teaching approximations over modest ranges. Outside them, use the part's datasheet curve — the methods still apply, point by point.
-- **Speed is not in these formulas.** A sheathed probe lags the temperature it reports. Response time is a datasheet number to check (lesson 7), not something divider algebra can give you.
+- **Speed is not in these formulas.** A sheathed probe lags the temperature it reports. Response time is a datasheet number to check ([[mechatronics/07-choosing-and-classifying-sensors|lesson 7]]), not something divider algebra can give you.
 
 ## Check your understanding
 <!-- bite: 0784e956-2d5e-49bc-af2d-c7674166ca2a -->
@@ -362,6 +362,6 @@ Recap: thermocouple $V = S\,\Delta T$ (difference, then add the reference); Pt10
 ## About this lesson
 <!-- bite: 3eba53b0-9e55-4b20-8114-941754303963 -->
 
-**Level:** introductory, simple rearrangement. It covers thermocouples (difference voltage, reference junction), Pt100 resistance thermometers, and NTC thermistors in a divider, each with worked examples in both directions, a runnable check, and paper-only practice — no real sensor is used or claimed. It is lesson 9, in section B (sensors and measurement), after [[mechatronics/08-measurement-uncertainty|Measurement Uncertainty and Error Propagation]].
+**Level:** introductory, simple rearrangement. It covers thermocouples (difference voltage, reference junction), Pt100 resistance thermometers, and NTC thermistors in a divider, each with worked examples in both directions, a runnable check, and paper-only practice — no real sensor is used or claimed. It is in section B (sensors and measurement), after [[mechatronics/08-measurement-uncertainty|Measurement Uncertainty and Error Propagation]].
 
 **Source:** planned from the SSG 415 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide (thermocouples, RTDs and thermistors). Teaching values ($41\ \mu\text{V}/^\circ\text{C}$, $0.00385$ per degree, the kilohm table) are stated as teaching values; every pictured number is asserted in `scripts/diagrams/mechatronics_models.py`.

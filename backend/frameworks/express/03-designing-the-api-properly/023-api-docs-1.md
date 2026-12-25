@@ -261,5 +261,5 @@ But that's still just pieces. The phone team needs one document with every route
 ## About this lesson
 <!-- bite: ff113bf9-2c8f-49b5-94cc-20c699fb8719 -->
 
-**Level:** Intermediate. Lesson 23, part 1 of 2 on API docs, in [[backend/frameworks/express/index|Express]]. Covers what OpenAPI and JSON Schema are, `.meta()` on zod schemas, response schemas that type the presenters, `satisfies`, and `z.toJSONSchema`. Split from the single "API Docs with OpenAPI" lesson on 2026-12-09.
+**Level:** Intermediate. Part 1 of 2 on API docs, in [[backend/frameworks/express/index|Express]]. Covers what OpenAPI and JSON Schema are, `.meta()` on zod schemas, response schemas that type the presenters, `satisfies`, and `z.toJSONSchema`. Split from the single "API Docs with OpenAPI" lesson on 2026-12-09.
 

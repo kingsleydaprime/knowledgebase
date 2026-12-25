@@ -24,7 +24,7 @@ The introduction gave the big picture. But would a third teller actually cut the
 
 That second option is simulation. You build a model of a real or planned system, run experiments on the model, and use what you see to decide what to do with the real system.
 
-This lesson sets up the words the rest of the subject uses: system, model and simulation. Lesson 02 then covers when simulation is worth it and when it isn't.
+This lesson sets up the words the rest of the subject uses: system, model and simulation. [[systems-simulation/02-when-to-simulate|Lesson 02]] then covers when simulation is worth it and when it isn't.
 
 ## Think of it like this
 <!-- bite: 507e44e0-6459-4bfd-8cd6-6f84b60c9447 -->
@@ -93,7 +93,7 @@ Take the bank manager's question, "will a third teller cut the queue?", and walk
 The mathematical model then has two ways forward.
 
 4. **Mathematical model:** customers arrive at some rate, each teller serves at some rate.
-5. **Analytical solution:** if arrivals and service follow neat patterns, a queueing formula (lesson 16) gives the average wait directly.
+5. **Analytical solution:** if arrivals and service follow neat patterns, a queueing formula ([[systems-simulation/16-littles-law-and-the-mm1-queue|lesson 16]]) gives the average wait directly.
 
 ## Worked example 1 continued: the messy bank goes to simulation
 <!-- bite: 89f0b96e-adf2-40a6-9a4e-80613f8511d1 -->

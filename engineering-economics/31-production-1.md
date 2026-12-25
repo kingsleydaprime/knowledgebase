@@ -24,7 +24,7 @@ How do ovens, bakers and flour become loaves, and what stops the 10th baker help
 
 The **production function** is the relationship between inputs and output: put in this much labour, machinery and material, get out this much product. We study it by holding some inputs fixed and varying others.
 
-Its importance: it links cost to the amount of output. Costs govern the supply of a product, and supply with demand decides price. That is why this topic connects back to the cost concepts in lesson 02.
+Its importance: it links cost to the amount of output. Costs govern the supply of a product, and supply with demand decides price. That is why this topic connects back to the cost concepts in [[engineering-economics/02-cost-concepts-1|lesson 02]].
 
 ## Think of it like this
 <!-- bite: 814428be-6452-4978-9b39-ecc358645796 -->
@@ -51,7 +51,7 @@ How many inputs can change depends on how much time you have.
 - **Short run:** at least one input (such as the building or land) is fixed. A bakery can hire more bakers this week, but it can't build a bigger oven room by Friday.
 - **Long run:** all inputs can change. Given a year, the bakery can build that room.
 
-Lesson 32 uses both: the law of variable proportions is a short-run idea (one input changes), and returns to scale is a long-run idea (all inputs change).
+[[engineering-economics/32-production-2|Lesson 32]] uses both: the law of variable proportions is a short-run idea (one input changes), and returns to scale is a long-run idea (all inputs change).
 
 ## Isoquants (equal-product curves)
 <!-- bite: d9d3afbb-8c86-4c84-b415-3866f666f8b9 -->
@@ -284,6 +284,6 @@ You can define production and the production function, tell the short run from t
 
 **Level:** Beginner. **Covers:** production and the production function, short/long run, isoquants, MRTS and isoquant properties, in three worked examples (a 20-unit isoquant with MRTS 4-3-2-1 read step by step, a fresh 60-unit isoquant charted with diminishing swaps, and the perfect-substitutes straight line), with pitfalls and limits bites and a worked-problems quiz.
 
-**Where it sits:** lesson 31 of 38, part 1 of 2 on production.
+**Where it sits:** part 1 of 2 on production.
 
 **Source:** the author's own GEG 501 note, sections 11 and 14.4. The isoquant picture comes from `scripts/diagrams/engineering_economics.py`.

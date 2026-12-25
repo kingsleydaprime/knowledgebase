@@ -22,7 +22,7 @@ After this lesson you will be able to:
 
 Our collector frees what it can't reach from a root. So what happens to something we're still using, but forgot to mention?
 
-It gets freed under our hands. It's the use after free from lesson 4, back again, and this time we wrote the tool that does it. All 18 tests pass, because no test makes 10,000 objects at just the wrong moment.
+It gets freed under our hands. It's the use after free from [[builds/dynamic-language-in-c/04-when-can-you-free-it/index|lesson 4]], back again, and this time we wrote the tool that does it. All 18 tests pass, because no test makes 10,000 objects at just the wrong moment.
 
 ## Think of it like this
 <!-- bite: 4a9602a9-f12d-46be-aff2-9d1762e95eb7 -->

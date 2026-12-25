@@ -526,4 +526,4 @@ But ordering still only writes a row. Mama would like to be *paid*. For that, we
 <!-- bite: f14c8234-61f7-4b3c-b1b7-0e3209dc8460 -->
 
 - **Run:** 2026-12-24, on Spring Boot 4.2.1, Java 21.0.13 and PostgreSQL 18.6. All 67 tests pass. We broke three things on purpose (a route without its mark, a secret in an answer, no check for the plates left), and the tests noticed each one. `@Transactional` on the race test was tried too. Testcontainers and the practice tasks were not run.
-- **Level:** Intermediate → Advanced. Lesson 37, part 2 of 2 on testing, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers a permissions table for every route and role, a contract test on real answers, a separate test database, and a race test with real commits.
+- **Level:** Intermediate → Advanced. Part 2 of 2 on testing, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers a permissions table for every route and role, a contract test on real answers, a separate test database, and a race test with real commits.

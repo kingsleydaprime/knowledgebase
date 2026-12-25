@@ -180,7 +180,7 @@ The in-memory twin does the same with its map:
 ## Step 3: settle
 <!-- bite: 56612c6c-f7d1-4eb8-bfb0-6bcdcf213c54 -->
 
-In `PaymentsService`. The class gets a logger and one more thing from Spring, the `Transactions` helper from lesson 17:
+In `PaymentsService`. The class gets a logger and one more thing from Spring, the `Transactions` helper from [[backend/frameworks/spring-boot/02-the-core-backend/017-transactions-and-isolation-2|lesson 17]]:
 
 ```java
     /** The only place where a payment is counted. It may be called as often as you like. */
@@ -1030,4 +1030,4 @@ One hole is left. If the webhook is lost *and* Ada never opens her app again, no
 <!-- bite: 85017677-1ef5-4f94-bba3-740dc80f1e5b -->
 
 - **Run:** 2026-12-24, on Spring Boot 4.2.1, Java 21.0.13 and PostgreSQL 18.6. All tests pass, and every line of the table under "Trying it" was done with the running app and the fake Paystack. **The real Paystack was never called.** Its header, its words for a payment's status and its way of trying again are the ones we found quoted from its documentation. The pages themselves didn't open for us, so read them before you go live. We broke it on purpose five times (no signature check, counting every time, no check of the amount, no check of the order's price, and "not yet" taken as "failed"), and the tests noticed each one.
-- **Level:** Advanced. Lesson 39, part 2 of 3 on payments and webhooks, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers checking a webhook's signature over the raw bytes, counting a payment once, asking for a payment whose webhook got lost, and money that doesn't fit the order.
+- **Level:** Advanced. Part 2 of 3 on payments and webhooks, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers checking a webhook's signature over the raw bytes, counting a payment once, asking for a payment whose webhook got lost, and money that doesn't fit the order.

@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What performance and the runtime are
 <!-- bite: e4661188-70cb-4615-b730-2f57db61e12f -->
 
-Lesson 13 made the code safe to change. What is the first change anyone reaches for once change feels safe? "Make it faster" — applied, usually, to whichever function the author remembers writing. The runtime is the machinery underneath that instinct: the program that actually executes your Python, for most people CPython. Python is known for being slower than languages like Go or C, and the first half of this lesson shows why, in costs you can inspect. The second half is the discipline that keeps the why useful: measure where a program is slow, fix in an order that respects where time usually hides, and measure again after every stage.
+[[languages/06-python/13-testing-and-tooling|Lesson 13]] made the code safe to change. What is the first change anyone reaches for once change feels safe? "Make it faster" — applied, usually, to whichever function the author remembers writing. The runtime is the machinery underneath that instinct: the program that actually executes your Python, for most people CPython. Python is known for being slower than languages like Go or C, and the first half of this lesson shows why, in costs you can inspect. The second half is the discipline that keeps the why useful: measure where a program is slow, fix in an order that respects where time usually hides, and measure again after every stage.
 
 ## Think of it like this
 <!-- bite: f5a63793-d6ed-47c6-a831-050855dc4799 -->
@@ -33,7 +33,7 @@ Think of a busy restaurant kitchen on a Friday night. When tickets pile up, the 
 ## Where we stopped
 <!-- bite: 7ba706e1-0be1-415b-ae3b-04f5b2e1e79e -->
 
-`python-course/` holds lessons 01–13, ending with `sign_words.py`, `inventory.py`, `email_sender.py`, `signup.py`, their four files under `tests/`, and a suite of $13$ tests passing. Nothing in the folder has ever been timed except lesson 12's two experiments. This lesson adds five scripts: one that inspects the runtime itself, one per stage of the ordered list, and one that turns to NumPy for the last stage.
+`python-course/` holds [[languages/06-python/01-installing-and-setting-up-python|lesson 01]]–[[languages/06-python/13-testing-and-tooling|lesson 13]], ending with `sign_words.py`, `inventory.py`, `email_sender.py`, `signup.py`, their four files under `tests/`, and a suite of $13$ tests passing. Nothing in the folder has ever been timed except [[languages/06-python/12-concurrency-and-the-gil|lesson 12]]'s two experiments. This lesson adds five scripts: one that inspects the runtime itself, one per stage of the ordered list, and one that turns to NumPy for the last stage.
 
 ## Terms used in this lesson
 <!-- bite: 77c79758-4adf-4fb7-8d6c-9ac102d98199 -->
@@ -76,7 +76,7 @@ Four costs, and they're inherent to the design rather than fixable bugs:
 ## Why it's slow: what the four costs add up to
 <!-- bite: b9bbd536-6199-478e-96f8-1baa6e79165a -->
 
-Together: **10–100× slower than C for tight numeric loops.** That range is the commonly reported figure for this shape of workload; no C benchmark was run for this lesson, so treat it as the reported weather, not a measurement. For I/O-bound work, ~0×, because you're waiting on the network either way — lesson 12's waiting overlap is the same fact from the other side.
+Together: **10–100× slower than C for tight numeric loops.** That range is the commonly reported figure for this shape of workload; no C benchmark was run for this lesson, so treat it as the reported weather, not a measurement. For I/O-bound work, ~0×, because you're waiting on the network either way — [[languages/06-python/12-concurrency-and-the-gil|lesson 12]]'s waiting overlap is the same fact from the other side.
 
 ## Measure first
 <!-- bite: f0c88b10-2496-4348-8983-64e85067169a -->
@@ -124,7 +124,7 @@ An $O(n^2)$ loop is not rescued by a faster language. `x in list` inside a loop 
 ## The ordered list: stage 2, fix the I/O
 <!-- bite: b722d5be-5df6-4e13-adec-47311cb0216e -->
 
-Most "slow Python" in real systems is N+1 queries, an unindexed column, or serial network calls that should be concurrent → [[databases/12-b-trees-and-indexes-1/index|indexes]], [[languages/06-python/12-concurrency-and-the-gil|concurrency]]. **Check this before touching the code.** Worked example 3 stages the serial-calls half with a simulated fetch — a sleep standing in for the wait, labelled as such — because the fix (overlap the waits) is the same shape lesson 12 measured, and here it takes its place in the order: after the algorithm, before any cleverness with the code itself.
+Most "slow Python" in real systems is N+1 queries, an unindexed column, or serial network calls that should be concurrent → [[databases/12-b-trees-and-indexes-1/index|indexes]], [[languages/06-python/12-concurrency-and-the-gil|concurrency]]. **Check this before touching the code.** Worked example 3 stages the serial-calls half with a simulated fetch — a sleep standing in for the wait, labelled as such — because the fix (overlap the waits) is the same shape [[languages/06-python/12-concurrency-and-the-gil|lesson 12]] measured, and here it takes its place in the order: after the algorithm, before any cleverness with the code itself.
 
 ## The ordered list: stage 3, use the right built-ins
 <!-- bite: 485fae14-5208-42cc-81a8-3bcf3d2582af -->
@@ -151,7 +151,7 @@ def expensive(n):
     ...
 ```
 
-Free, if the arguments are hashable and the input space is bounded. Worked example 4 ends by counting it: twenty identical calls, body run twenty times plain and once cached. The caution is the mirror of the win — an unbounded cache on a long-running process is held memory, and §7 of lesson 07 picked `@lru_cache(maxsize=...)` for exactly that case.
+Free, if the arguments are hashable and the input space is bounded. Worked example 4 ends by counting it: twenty identical calls, body run twenty times plain and once cached. The caution is the mirror of the win — an unbounded cache on a long-running process is held memory, and §7 of [[languages/06-python/07-decorators-and-context-managers|lesson 07]] picked `@lru_cache(maxsize=...)` for exactly that case.
 
 ## The ordered list: stage 5, move the hot loop out of Python
 <!-- bite: b458bb22-5df6-4e13-adec-47311cb0216e -->
@@ -336,7 +336,7 @@ Captured here (times are the snapshot's; the call counts and ordering are the ev
 ## Worked example 3: fix the waiting second
 <!-- bite: 4ecebedf-2039-4f37-a5a6-7da530d5159f -->
 
-Save as `fetch_waiting.py` in `python-course/` and run it. The sleep is a labelled simulation — it stands in for a network or database wait, exactly as in lesson 12's worked example 2, and no socket is opened:
+Save as `fetch_waiting.py` in `python-course/` and run it. The sleep is a labelled simulation — it stands in for a network or database wait, exactly as in [[languages/06-python/12-concurrency-and-the-gil|lesson 12]]'s worked example 2, and no socket is opened:
 
 ```python
 import time
@@ -779,7 +779,7 @@ _Source: [reference] — from CPython internals documentation, PEP 659, and the 
 
 - **Run-verified:** every complete program printed here was run with this machine's `python3` (Python 3.14.10) — `runtime_sizes.py` (3.14 disassembly `LOAD_FAST_BORROW`/`LOAD_SMALL_INT`, $56$ and $28$ bytes, slotted average $48$ against dict average $139$ counting dicts), `algorithm_first.py` ($0.2188$s against $0.0012$s) under a captured `cProfile` run naming `check_with_list` at $0.197$s of $0.199$s, `fetch_waiting.py` ($0.401$s against $0.056$s; sleeps are labelled simulations, no network touched), `builtin_speed.py` (join $0.0014$s, $+=$ $0.0093$s, comprehension $0.0051$s, append $0.0072$s, explicit sum $0.0045$s, genexp sum $0.0052$s, cache $20$ calls to $1$ body run — timings best-of-five snapshots on this machine, counts exact) and `vectorise_scores.py` run as printed through `uv run --no-project --with numpy` with NumPy 2.5.5 ($0.0985$s Python, $0.0018$s pre-made, $0.0605$s converting every run). A captured `timeit` line ($65.2$ µs per loop) is quoted as a snapshot. Fragments are labelled where they stand: the stopwatch shape, the tool command lines, the built-in swap lines, the pickle-free bytecode sketch lines and the `perf_counter` shape use your own names and bodies.
 - **Failed claims corrected in-text:** (1) the bytecode for `lambda x: x + 1` printed in earlier sketches (`LOAD_FAST`/`LOAD_CONST`) is not what 3.14 emits — corrected to `LOAD_FAST_BORROW`/`LOAD_SMALL_INT` from the actual `dis` run; (2) "`sum(x.price for x in items)` # C-level loop" does not survive timing — the genexp version measured slower than an explicit loop here, and the lesson now says why; (3) the unqualified vectorisation win ("often 10–100×") measured $\approx 55\times$ with arrays pre-made but only $\approx 1.6\times$ when converting a list on every run, and the lesson now carries both numbers.
-- **Reported, not run:** PyPy, Cython/PyO3, Numba, `line_profiler`, `memray`, `gc.freeze()`/`gc.disable()` practice, the 3.11-vs-3.10 $\approx 25\%$ figure and the 3.13 experimental JIT. Free-threaded therefore also not run — see lesson 12. Shallow-`getsizeof` averages were printed as rounded per-instance averages because the dict-carrying total varied in its last digits between runs ($138{,}600$–$138{,}808$ over $1{,}000$); the rounded $139$ was stable.
+- **Reported, not run:** PyPy, Cython/PyO3, Numba, `line_profiler`, `memray`, `gc.freeze()`/`gc.disable()` practice, the 3.11-vs-3.10 $\approx 25\%$ figure and the 3.13 experimental JIT. Free-threaded therefore also not run — see [[languages/06-python/12-concurrency-and-the-gil|lesson 12]]. Shallow-`getsizeof` averages were printed as rounded per-instance averages because the dict-carrying total varied in its last digits between runs ($138{,}600$–$138{,}808$ over $1{,}000$); the rounded $139$ was stable.
 - **Level:** Advanced. What CPython is actually doing, why it's slow, and the ordered list of things to try — measurement first.
 
 *Source: [reference] — from CPython internals documentation, PEP 659, and the profiling tools' own docs.*

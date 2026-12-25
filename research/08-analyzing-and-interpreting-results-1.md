@@ -235,6 +235,6 @@ Recap: score everything on the same days and read it against the baselines. To a
 ## About this lesson
 <!-- bite: c3e8e07b-e2e4-4c7d-9b53-722fec71cf6d -->
 
-**Level:** intermediate. Lesson 08 of the research subject, part A (doing the research). Part 1 of 2 on analysing and interpreting results. It covers scoring against baselines, the sign test on disagreement days, reading p-values, running `analyse.py` and checking it by hand. It moves the running study forward to a scored table and a p-value per app; `results.md` is written in part 2.
+**Level:** intermediate. Part of the research subject, part A (doing the research). Part 1 of 2 on analysing and interpreting results. It covers scoring against baselines, the sign test on disagreement days, reading p-values, running `analyse.py` and checking it by hand. It moves the running study forward to a scored table and a p-value per app; `results.md` is written in part 2.
 
 **Source:** standard statistical practice (the sign test, and McNemar's test for paired methods), *The Craft of Research*, and the reproducibility literature (Ioannidis, "Why Most Published Research Findings Are False"). Rewritten to the course standard, as a hands-on lesson, on 2026-11-26. The pictures come from `scripts/diagrams/research.py`, which asserts their numbers; the script and its example output are checked by the lab in `research/labs/weather-analysis/` (`python3 labs/run.py research/weather-analysis`).

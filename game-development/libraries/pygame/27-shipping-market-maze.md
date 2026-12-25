@@ -4,7 +4,7 @@ id: 4677efcd-ee1f-4264-a527-be3180f18e5e
 
 # Shipping Market Maze
 
-**Shipping Market Maze is the same two moves as Rooftop Runner in lesson 19: make the entry point async and load `market.txt` through a path helper, then build for the browser with pygbag (640×480 this time) and for the desktop with PyInstaller.**
+**Shipping Market Maze is the same two moves as Rooftop Runner in [[game-development/libraries/pygame/19-shipping-rooftop-runner|lesson 19]]: make the entry point async and load `market.txt` through a path helper, then build for the browser with pygbag (640×480 this time) and for the desktop with PyInstaller.**
 
 ## Before you start
 <!-- bite: 13834656-1477-4066-8a8c-c07776a7aabc -->
@@ -20,13 +20,13 @@ After this lesson you will be able to:
 ## What shipping Market Maze involves
 <!-- bite: f45b0280-af70-4e6b-973c-9eaa30abc62a -->
 
-What changes when you ship the second game? The game in `main.py` below is the assembled game of lessons 20–26, nothing added — now we change how it *starts*, not how it plays. The one honest difference from the desktop game: a browser tab has nowhere persistent to keep a save, and this game keeps none, so the web build loses nothing.
+What changes when you ship the second game? The game in `main.py` below is the assembled game of [[game-development/libraries/pygame/20-into-3d-casting-rays|lesson 20]]–[[game-development/libraries/pygame/26-the-shopping-list-and-the-clock|lesson 26]], nothing added — now we change how it *starts*, not how it plays. The one honest difference from the desktop game: a browser tab has nowhere persistent to keep a save, and this game keeps none, so the web build loses nothing.
 
 ## Terms used in this lesson
 <!-- bite: af782b28-0bf1-4277-b1c1-d1abd189df41 -->
 
-1. **pygbag**: pygbag is the tool that packages a Pygame project folder into a web build — `index.html` plus a packaged archive of your code and assets, with the Python runtime loaded for the browser. Lesson 19 used it at 640×352; this game is 640×480.
-2. **PyInstaller**: PyInstaller freezes a Python program into an executable for the operating system you build it on. Files it must carry are declared with `--add-data`; everything else about the build is lesson 19's.
+1. **pygbag**: pygbag is the tool that packages a Pygame project folder into a web build — `index.html` plus a packaged archive of your code and assets, with the Python runtime loaded for the browser. [[game-development/libraries/pygame/19-shipping-rooftop-runner|Lesson 19]] used it at 640×352; this game is 640×480.
+2. **PyInstaller**: PyInstaller freezes a Python program into an executable for the operating system you build it on. Files it must carry are declared with `--add-data`; everything else about the build is [[game-development/libraries/pygame/19-shipping-rooftop-runner|lesson 19]]'s.
 3. **Bundled resource**: A bundled resource is a data file the game reads at runtime — here `market.txt`, at the project root. pygbag packs the folder; PyInstaller includes only what you declare.
 
 ## Where we stopped
@@ -85,7 +85,7 @@ def wander_cell():
     return random.choice(free)
 ```
 
-Two of these lines are the whole build-readiness change, and both are lesson 19's: `asyncio` (the loop becomes a coroutine — part 2), and `resource_path("market.txt")` instead of a bare `"market.txt"`, so the map is found next to the game in a source run and inside the bundle in a build. Everything else is lessons 20–26 verbatim: the clamped step, the rules gated on `shopping`, the selector-driven goat, the items and goat sprites depth-tested, the HUD.
+Two of these lines are the whole build-readiness change, and both are [[game-development/libraries/pygame/19-shipping-rooftop-runner|lesson 19]]'s: `asyncio` (the loop becomes a coroutine — part 2), and `resource_path("market.txt")` instead of a bare `"market.txt"`, so the map is found next to the game in a source run and inside the bundle in a build. Everything else is [[game-development/libraries/pygame/20-into-3d-casting-rays|lesson 20]]–[[game-development/libraries/pygame/26-the-shopping-list-and-the-clock|lesson 26]] verbatim: the clamped step, the rules gated on `shopping`, the selector-driven goat, the items and goat sprites depth-tested, the HUD.
 
 ## Step 2: the whole main.py, part 2
 <!-- bite: b48e2018-9a2a-47ee-8415-7c09f607d898 -->
@@ -190,7 +190,7 @@ Run it from the source first:
 python main.py
 ```
 
-**Done when** the assembled game plays exactly as lesson 26 left it — the async entry point changes nothing on the desktop, which is the point: test the source, then build it.
+**Done when** the assembled game plays exactly as [[game-development/libraries/pygame/26-the-shopping-list-and-the-clock|lesson 26]] left it — the async entry point changes nothing on the desktop, which is the point: test the source, then build it.
 
 ## Step 3: build for the web, and test the build
 <!-- bite: 204cc70b-9091-482c-b810-a569803de961 -->
@@ -200,7 +200,7 @@ pip install pygbag
 pygbag --build --width 640 --height 480 .
 ```
 
-The result is `build/web/` (`index.html` at its top). Serve it locally (lesson 19's test-server step) and play the pre-release check from [[game-development/19-shipping-a-game|Shipping a Game]]: load with no console errors, walk to the tomatoes, get bumped by the goat and watch 10 s come off, lose a round on purpose, press Enter and win the restart. A build that isn't played is a rumour.
+The result is `build/web/` (`index.html` at its top). Serve it locally ([[game-development/libraries/pygame/19-shipping-rooftop-runner|lesson 19]]'s test-server step) and play the pre-release check from [[game-development/19-shipping-a-game|Shipping a Game]]: load with no console errors, walk to the tomatoes, get bumped by the goat and watch 10 s come off, lose a round on purpose, press Enter and win the restart. A build that isn't played is a rumour.
 
 **Done when** a round can be won and lost in the browser build.
 
@@ -211,7 +211,7 @@ The result is `build/web/` (`index.html` at its top). Serve it locally (lesson 1
 pygbag --archive --width 640 --height 480 .
 ```
 
-This produces `build/web.zip` with `index.html` at the zip's top level — the shape itch.io wants. Create the project page (lesson 19's whole checklist: title, description, controls — arrows/WASD here — tags, the 640×480 frame), upload the zip as an HTML game, draft first, play it on the page, then publish.
+This produces `build/web.zip` with `index.html` at the zip's top level — the shape itch.io wants. Create the project page ([[game-development/libraries/pygame/19-shipping-rooftop-runner|lesson 19]]'s whole checklist: title, description, controls — arrows/WASD here — tags, the 640×480 frame), upload the zip as an HTML game, draft first, play it on the page, then publish.
 
 **Done when** Market Maze plays on its itch.io page from the first item to the exit.
 
@@ -223,7 +223,7 @@ pip install pyinstaller
 pyinstaller --windowed --name market-maze --add-data "market.txt:." main.py
 ```
 
-`market.txt` sits at the project root, so it bundles to the bundle's root (`"."`), where `resource_path` looks for it via `_MEIPASS`. Run `dist/market-maze/` and play one full round; zip the folder for the itch.io download (one zip per OS you built on, as in lesson 19).
+`market.txt` sits at the project root, so it bundles to the bundle's root (`"."`), where `resource_path` looks for it via `_MEIPASS`. Run `dist/market-maze/` and play one full round; zip the folder for the itch.io download (one zip per OS you built on, as in [[game-development/libraries/pygame/19-shipping-rooftop-runner|lesson 19]]).
 
 **Done when** the desktop build plays a full round with no Python on the path you test with, map loaded from inside the bundle.
 
@@ -246,15 +246,15 @@ That is both games shipped — Rooftop Runner and Market Maze, in Python, built 
 ## Common pitfalls
 <!-- bite: 73888ef9-acf8-4c15-a5b8-324b9c1470f4 -->
 
-1. **Building at Rooftop Runner's size.** `--width 640 --height 352` from lesson 19 crops this game's 640×480 view. The build dimensions are the game's dimensions: 640×480.
-2. **Forgetting `--add-data "market.txt:."`.** The bundle builds happily and exits instantly with a missing file. Lesson 19's rule: if it exits instantly, run it from a terminal without `--windowed` and read the error.
+1. **Building at Rooftop Runner's size.** `--width 640 --height 352` from [[game-development/libraries/pygame/19-shipping-rooftop-runner|lesson 19]] crops this game's 640×480 view. The build dimensions are the game's dimensions: 640×480.
+2. **Forgetting `--add-data "market.txt:."`.** The bundle builds happily and exits instantly with a missing file. [[game-development/libraries/pygame/19-shipping-rooftop-runner|Lesson 19]]'s rule: if it exits instantly, run it from a terminal without `--windowed` and read the error.
 3. **Testing only the source.** `python main.py` passing proves the source; the build is a different program (async entry, bundled paths). Play the build — win a round in it.
 
 ## Check your understanding
 <!-- bite: fab27679-05b5-4017-aa0c-023261756755 -->
 
 1. <!-- q: exact id="4435482a" answer="480" -->
-   pygbag needs the game's size at build time. What height does this build use, and why not lesson 19's 352?
+   pygbag needs the game's size at build time. What height does this build use, and why not [[game-development/libraries/pygame/19-shipping-rooftop-runner|lesson 19]]'s 352?
 
    <details><summary>Answer</summary>
 
@@ -291,5 +291,5 @@ You're done when the web build on itch.io and the desktop build both play a full
 <!-- bite: b601dc7d-7a52-468b-bace-29cf9bfb8ecf -->
 
 - **Not run by you yet:** the tests and both builds (pygbag web build and archive, PyInstaller desktop) were re-run in the 2026-12-12 run-queue session against the lesson code, and the desktop binary starts headless, but playing the web build and uploading to itch.io are still yours to do — the lesson stays in labs/README.md, "Labs not run yet", until then.
-- **Level:** beginner. Lesson 27 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/31-shipping-market-maze|Canvas and Three.js 30]] — same assembled game, shipped by pygbag and PyInstaller instead of Vite.
+- **Level:** beginner. Part of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/31-shipping-market-maze|Canvas and Three.js 30]] — same assembled game, shipped by pygbag and PyInstaller instead of Vite.
 - **Written:** 2026-12-12.

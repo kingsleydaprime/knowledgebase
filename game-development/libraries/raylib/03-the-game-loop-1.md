@@ -30,7 +30,7 @@ How does Ada run at the same speed on every screen? Last lesson's loop repainted
 ## Frames arrive whenever the screen is ready
 <!-- bite: 69216a57-7d3e-45cf-b5dc-1ff513864be8 -->
 
-`GetFrameTime()` returns how many seconds the previous frame took — that returned time is the one new idea in this lesson: the frame's **dt** (delta time), the real duration of the last frame. `SetTargetFPS(60)` from lesson 02 waits out the rest of each 1/60 s budget, so on a fast machine every frame lasts almost exactly $1/60$ s. But the budget is a cap, not a promise: a slow machine misses it, and the frame takes longer. `GetFrameTime()` tells the truth either way.
+`GetFrameTime()` returns how many seconds the previous frame took — that returned time is the one new idea in this lesson: the frame's **dt** (delta time), the real duration of the last frame. `SetTargetFPS(60)` from [[game-development/libraries/raylib/02-your-first-window|lesson 02]] waits out the rest of each 1/60 s budget, so on a fast machine every frame lasts almost exactly $1/60$ s. But the budget is a cap, not a promise: a slow machine misses it, and the frame takes longer. `GetFrameTime()` tells the truth either way.
 
 The rule from [[game-development/03-frame-time-and-delta-time|the core lesson]] is one line:
 
@@ -58,7 +58,7 @@ The steps are different sizes, but the total per second is the same. Contrast th
 ## Step 1: Ada runs
 <!-- bite: 54e017f7-7820-4d38-a07e-4dada5f7f991 -->
 
-Replace `main.c` with the loop from lesson 02 plus one moving number:
+Replace `main.c` with the loop from [[game-development/libraries/raylib/02-your-first-window|lesson 02]] plus one moving number:
 
 ```c
 #include <math.h>
@@ -99,7 +99,7 @@ Three things to notice:
 
 1. `x` is a float and stays a float. She moves $220/60 \approx 3.67$ px per frame, and rounding to whole pixels every step would throw the fractions away. Round only when drawing: `lroundf(x)` converts to the nearest whole pixel for `DrawRectangle`.
 2. Ada's $y$ is now 260, not 200. Her box is 28 high, so her bottom is at $260 + 28 = 288$ — exactly the top of the rooftop strip. She stands on the roof now.
-3. The wrap (`x = -20`, one box-width off the left edge) is training wheels so the movement stays visible. The level replaces it in lesson 07.
+3. The wrap (`x = -20`, one box-width off the left edge) is training wheels so the movement stays visible. The level replaces it in [[game-development/libraries/raylib/07-the-level-as-a-grid|lesson 07]].
 
 **Done when** Ada's box crosses the 640 px window in about 3 seconds ($640 / 220 \approx 2.9$ s) and wraps back to the left, standing on the rooftop strip the whole way.
 
@@ -128,7 +128,7 @@ One variable moves now. The problem with this loop is hiding in Step 2: when the
 1. **Moving per frame.** `x += 3.0f` looks fine on your monitor and is a different game on everyone else's. Speeds are per second, multiplied by `dt`, always.
 2. **Rounding the position every step.** `x = (float)lroundf(x + SPEED * dt)` discards up to half a pixel per frame and she stutters. Keep the float, round only the drawing.
 3. **Integer dt.** `GetFrameTime()` returns seconds as a `float` (about 0.0167). Storing it in an `int` makes it 0 forever, and Ada never moves. This is the C version of forgetting `/ 1000.0` in millisecond clocks.
-4. **No frame cap at all.** Without `SetTargetFPS`, the loop spins and redraws as fast as the computer can, burning the fan. This subject caps at 60 until lesson 04 makes the cap unnecessary for correctness (it still uses one for sanity).
+4. **No frame cap at all.** Without `SetTargetFPS`, the loop spins and redraws as fast as the computer can, burning the fan. This subject caps at 60 until [[game-development/libraries/raylib/04-the-game-loop-2|lesson 04]] makes the cap unnecessary for correctness (it still uses one for sanity).
 
 ## Check your understanding
 <!-- bite: 2b91d9d3-f6e9-4d3d-a465-4b78bde04a06 -->
@@ -171,5 +171,5 @@ You're done when Ada crosses the window in about 3 seconds at a 60 cap and at a 
 <!-- bite: a758eaa5-da19-4f10-afa1-1eb167fbf05f -->
 
 - **Not run yet:** the game hasn't been run by you, so the timings here are what the code should do, not what you measured. Listed in `labs/README.md`, "Labs not run yet".
-- **Level:** beginner. Lesson 03 of [[game-development/libraries/raylib/index|raylib]]. Read [[game-development/03-frame-time-and-delta-time|the core lesson]] alongside it.
+- **Level:** beginner. Part of [[game-development/libraries/raylib/index|raylib]]. Read [[game-development/03-frame-time-and-delta-time|the core lesson]] alongside it.
 - **Written:** 2026-12-12.

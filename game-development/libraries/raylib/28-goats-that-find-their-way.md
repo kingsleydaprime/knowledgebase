@@ -174,7 +174,7 @@ bool astar_find(const Market *market, Cell start, Cell goal, Path *path) {
 
 ![The goat's route back to Ada: 14 steps, 30 cells settled, the stalls forcing the bends](../../images/gd3-market-path.svg)
 
-Add both files to the Makefile. Two design notes worth stealing: the scratch arrays are `static` inside the function (this runs twice a second from one goat; document the assumption where you make it), and a blocked start or goal is a clean `false`, not a crash — lesson 29 will ask for paths to cells that may not always be sensible.
+Add both files to the Makefile. Two design notes worth stealing: the scratch arrays are `static` inside the function (this runs twice a second from one goat; document the assumption where you make it), and a blocked start or goal is a clean `false`, not a crash — [[game-development/libraries/raylib/29-the-shopping-list-and-the-clock|lesson 29]] will ask for paths to cells that may not always be sensible.
 
 ## Step 2: test it
 <!-- bite: a88e71f2-d8bf-4ca0-9a1b-53c17c6d5297 -->
@@ -308,7 +308,7 @@ In the step, after the crates: re-plan to Ada's current cell every 0.5 s, otherw
             }
 ```
 
-Draw the goat turned to its walk direction, head forward by lesson 21's sum, blob shadow underneath (replacing the grey cube):
+Draw the goat turned to its walk direction, head forward by [[game-development/libraries/raylib/21-transforms-with-raymath|lesson 21]]'s sum, blob shadow underneath (replacing the grey cube):
 
 ```c
         draw_blob(goat_pos.x, goat_pos.z, 0.55f);
@@ -386,6 +386,6 @@ You're done when the goat hunts Ada around corners, re-routes when she dodges, a
 <!-- bite: 346ed7d9-30d5-4d38-bc3a-4e1b2fe865dd -->
 
 - **Not run yet:** the test and the hunting goat are yours to run (`gcc ... test_astar3d.c`, then `make` and try to shake it off). Listed in `labs/README.md`, "Labs not run yet".
-- **Level:** intermediate. Lesson 28 of 31 in [[game-development/libraries/raylib/index|raylib]].
+- **Level:** intermediate. Part of [[game-development/libraries/raylib/index|raylib]].
 - **Checked:** step counts, expansion counts and walk-validity are asserted by `test_astar3d.c`; the 30 matches `scripts/diagrams/gamedev3d.py`'s A* on the same grid.
 - **Written:** 2026-12-12.

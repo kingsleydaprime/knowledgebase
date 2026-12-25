@@ -35,7 +35,7 @@ Streaming is photocopying the order pad page by page as Mama writes: the standby
 ## Where we stopped
 <!-- bite: d5df5a95-ac71-48c7-af78-af5a41dc4701 -->
 
-Lesson 06 ended with the WAL measured at 224 bytes per small insert and settings read from `pg_settings`. This lesson spends that WAL: one primary, one streaming standby bootstrapped from a base backup, and a logical subscriber for `orders` and `payments`, all verified on scratch containers with names `pgkb-primary`, `pgkb-replica`, `pgkb-pub2` and `pgkb-sub2` (scratch names; yours will differ).
+[[databases/engines/postgresql/06-how-it-stores-data|Lesson 06]] ended with the WAL measured at 224 bytes per small insert and settings read from `pg_settings`. This lesson spends that WAL: one primary, one streaming standby bootstrapped from a base backup, and a logical subscriber for `orders` and `payments`, all verified on scratch containers with names `pgkb-primary`, `pgkb-replica`, `pgkb-pub2` and `pgkb-sub2` (scratch names; yours will differ).
 
 ## Terms used in this lesson
 <!-- bite: 89a091fe-5e85-44a4-ab8a-e6c0832725d5 -->
@@ -80,7 +80,7 @@ One honest naming note: scratch's standby presented `application_name` as `walre
 ## 2. Scaling reads, and the stale window
 <!-- bite: 41374804-1cea-4e5a-bf1b-99531c221bae -->
 
-A standby serves reads the primary should not carry: reports, dashboards, evening summaries. The cost is the stale window measured in lesson 06's units: if the standby is 4000 records behind and replays 2000 a second, it needs $4000 / 2000 = 2$ seconds to catch up, so a read one second after the write is stale and a read after two seconds sees it. The caught-up test on the standby is:
+A standby serves reads the primary should not carry: reports, dashboards, evening summaries. The cost is the stale window measured in [[databases/engines/postgresql/06-how-it-stores-data|lesson 06]]'s units: if the standby is 4000 records behind and replays 2000 a second, it needs $4000 / 2000 = 2$ seconds to catch up, so a read one second after the write is stale and a read after two seconds sees it. The caught-up test on the standby is:
 
 ```sql
 SELECT pg_last_wal_receive_lsn() = pg_last_wal_replay_lsn() AS caught_up,
@@ -218,7 +218,7 @@ Scratch showed all four, including the permission-denied detour when the `SELECT
 ## Common pitfalls
 <!-- bite: ec63a74a-1504-41e1-afaf-39104a3eefdb -->
 
-1. **Treating a replica as a backup.** A dropped table on the primary streams to the standby within the second. Lesson 08's dumps and PITR exist because copies propagate mistakes too.
+1. **Treating a replica as a backup.** A dropped table on the primary streams to the standby within the second. [[databases/engines/postgresql/08-backups-and-recovery|Lesson 08]]'s dumps and PITR exist because copies propagate mistakes too.
 2. **Letting a slot outlive its consumer.** A dead standby with a live slot pins WAL on the primary forever; disk fills while everything looks healthy. Watch `pg_replication_slots` retained bytes.
 3. **Granting logical read privileges before the tables exist.** The grant covers nothing, and the initial copy fails with permission denied in the subscriber log. Grant after creation, or re-grant.
 4. **Expecting DDL and sequences to follow.** They do not. Create schema on the subscriber, and set sequence values after the initial copy.
@@ -365,4 +365,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 1d20b0be-a40d-435b-b64c-10ad877b0f8a -->
 
-**Level:** Intermediate to advanced. Lesson 07 of the PostgreSQL subject. Covers streaming replication bootstrapped with `pg_basebackup -R -X stream -C -S`, slot and lag queries, read-only refusal on the standby, synchronous settings (`synchronous_standby_names` empty and `synchronous_commit` on, verified by `SHOW` on scratch), and logical replication with publication, subscription, `srsubstate` states, and the DDL and sequence absences. All mechanism behaviour was reproduced on scratch PostgreSQL 16.14 containers (standby serving 8 orders then showing id 9, lag 0 at rest; subscriber reaching `r` with 8 orders and 7 payments). The synchronous quorum table is arithmetic over the verified setting, and live quorum behaviour on the pinned `postgres:17` is queued in the subject's live-run list rather than claimed.
+**Level:** Intermediate to advanced. Part of the PostgreSQL subject. Covers streaming replication bootstrapped with `pg_basebackup -R -X stream -C -S`, slot and lag queries, read-only refusal on the standby, synchronous settings (`synchronous_standby_names` empty and `synchronous_commit` on, verified by `SHOW` on scratch), and logical replication with publication, subscription, `srsubstate` states, and the DDL and sequence absences. All mechanism behaviour was reproduced on scratch PostgreSQL 16.14 containers (standby serving 8 orders then showing id 9, lag 0 at rest; subscriber reaching `r` with 8 orders and 7 payments). The synchronous quorum table is arithmetic over the verified setting, and live quorum behaviour on the pinned `postgres:17` is queued in the subject's live-run list rather than claimed.

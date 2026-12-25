@@ -20,9 +20,9 @@ After this lesson you will be able to:
 ## What Little's law and the M/M/1 formulas are
 <!-- bite: 2ca687af-1ebd-4954-a896-436440f1784a -->
 
-A hand simulation (lesson 15) measures one particular run. But can one law link crowd size to waiting time for every run? For some queues there are exact formulas for the averages over a very long run. **Little's law** works for almost any queue. The **M/M/1 formulas** work only for the classic single-server one.
+A hand simulation ([[systems-simulation/15-measuring-a-queue-2|lesson 15]]) measures one particular run. But can one law link crowd size to waiting time for every run? For some queues there are exact formulas for the averages over a very long run. **Little's law** works for almost any queue. The **M/M/1 formulas** work only for the classic single-server one.
 
-They matter for simulation in a specific way: when a formula exists, you can run your simulation on that case and check it gives the formula's answer. That is a validation test (lesson 34).
+They matter for simulation in a specific way: when a formula exists, you can run your simulation on that case and check it gives the formula's answer. That is a validation test ([[systems-simulation/34-verification-and-validation-2|lesson 34]]).
 
 ## Think of it like this
 <!-- bite: 3ef9c0d0-cd28-447f-9bac-a0ce5bbfae9f -->
@@ -376,7 +376,7 @@ You can use Little's law and the M/M/1 formulas, and explain why utilisation nea
 
 **Level:** Beginner to intermediate. **Covers:** Little's law, the M/M/1 formulas, the pharmacy check, and why queues explode near full utilisation.
 
-**Where it sits:** lesson 16 of 49, in part 3 (discrete-event simulation and queues).
+**Where it sits:** in part 3 (discrete-event simulation and queues).
 
 **Source:** the author's own SSG 418 and SSG 517 study notes, section 3. The curve comes from `scripts/diagrams/systems_simulation.py`.
 

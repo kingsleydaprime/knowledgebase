@@ -9,16 +9,16 @@ id: 4eed1307-5e17-4ea9-8097-59cdf63dfb61
 ## Before you start
 <!-- bite: aea01d82-e163-4360-853b-6bac3809df0c -->
 
-Lesson 01 assumes you can build and test an ordinary web feature end to end, and say in one sentence what a trained model is. [[machine-learning/01-foundations-of-ml/02-what-is-a-model|What Is a Model]] explains that idea from the training side. If you have never seriously used an AI chatbot, [[using-ai/index|Using AI]] is the gentler start; this subject teaches building with models, not chatting with one.
+[[ai-engineering/01-the-ai-engineer-role|Lesson 01]] assumes you can build and test an ordinary web feature end to end, and say in one sentence what a trained model is. [[machine-learning/01-foundations-of-ml/02-what-is-a-model|What Is a Model]] explains that idea from the training side. If you have never seriously used an AI chatbot, [[using-ai/index|Using AI]] is the gentler start; this subject teaches building with models, not chatting with one.
 
-Before lesson 01, have one plausible AI feature in mind from your project: a helper, a document search, a drafting aid. You do not need to design it here.
+Before [[ai-engineering/01-the-ai-engineer-role|lesson 01]], have one plausible AI feature in mind from your project: a helper, a document search, a drafting aid. You do not need to design it here.
 
 By the end of this lesson you can:
 
 - say in your own words what AI engineering is for;
 - say how it differs from training models and analysing data;
 - name the route in its three parts;
-- say what you will have built, and what to have ready before lesson 01.
+- say what you will have built, and what to have ready before [[ai-engineering/01-the-ai-engineer-role|lesson 01]].
 
 ## What building on existing models is
 <!-- bite: 079379bb-a288-4ed9-8c8f-7accbdc56e02 -->
@@ -92,7 +92,7 @@ Try each one before you open the answer.
 
 This subject is about shipping app features on pre-trained models: choosing the cheapest sufficient model, briefing and grounding it, giving it safe tools, evaluating answers, and controlling cost, speed and failure.
 
-**Done when** you can summarise in your own words what AI engineering is, name the three parts of the route, and say what you will have built. Have ready before lesson 01: ordinary web-building ability, a one-sentence sense of a trained model, and one candidate feature.
+**Done when** you can summarise in your own words what AI engineering is, name the three parts of the route, and say what you will have built. Have ready before [[ai-engineering/01-the-ai-engineer-role|lesson 01]]: ordinary web-building ability, a one-sentence sense of a trained model, and one candidate feature.
 
 **Next:** [[ai-engineering/01-the-ai-engineer-role|The AI Engineer Role]] — what an AI engineer builds, and the decision every AI feature starts with.
 
@@ -100,9 +100,9 @@ This subject is about shipping app features on pre-trained models: choosing the 
 <!-- bite: 72e81661-480c-4eaf-8d71-f5511e611ab2 -->
 
 - [[ai-engineering/index|AI Engineering]] — the subject index, with the full reading order in three parts.
-- [[ai-engineering/01-the-ai-engineer-role|The AI Engineer Role]] — lesson 01, where the role and feature decision are taught properly.
+- [[ai-engineering/01-the-ai-engineer-role|The AI Engineer Role]] — [[ai-engineering/01-the-ai-engineer-role|lesson 01]], where the role and feature decision are taught properly.
 
 ## About this lesson
 <!-- bite: d4d9a4db-433a-4d1f-a2c1-82a83f0f389b -->
 
-**Level:** Beginner at the start. **Covers:** what this subject is about, its neighbours, and the route through building, depth and practice. **Sources:** the AI Engineering index and lesson 01.
+**Level:** Beginner at the start. **Covers:** what this subject is about, its neighbours, and the route through building, depth and practice. **Sources:** the AI Engineering index and [[ai-engineering/01-the-ai-engineer-role|lesson 01]].

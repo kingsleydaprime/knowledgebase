@@ -9,7 +9,7 @@ id: aa469685-f6ff-43f8-b5ae-d55f61df101a
 ## Before you start
 <!-- bite: 6e577fb8-5f13-4954-b58b-788692f16eb4 -->
 
-You have lesson 11's complete game and the platform modules from [[game-development/engines/unity/01-installing-and-setting-up-unity|lesson 01]] (Unity Hub's Installs list shows your editor with Web Build Support and your desktop module ticked). [[game-development/19-shipping-a-game|Core lesson 19]] explained release builds; the Canvas build shipped the same way in its lesson 18. `Main` is already in Build Settings from lesson 11 — `LoadScene` needed it there.
+You have [[game-development/engines/unity/11-menus-the-hud-and-saving|lesson 11]]'s complete game and the platform modules from [[game-development/engines/unity/01-installing-and-setting-up-unity|lesson 01]] (Unity Hub's Installs list shows your editor with Web Build Support and your desktop module ticked). [[game-development/19-shipping-a-game|Core lesson 19]] explained release builds; the Canvas build shipped the same way in its [[game-development/libraries/canvas-threejs/19-shipping-rooftop-runner|lesson 19]]. `Main` is already in Build Settings from [[game-development/engines/unity/11-menus-the-hud-and-saving|lesson 11]] — `LoadScene` needed it there.
 
 After this lesson you will be able to:
 
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 
 ![The shipping pipeline: export preset picks the platform, the build packs game and engine pieces, then the player runs it](../../images/gd-ship-pipeline.svg)
 
-Unity separates the **editor** (what you build in) from the **player** (the runtime packed into a build). A **Build Profile** is a saved recipe — platform, scenes, output path, options — listed in the Build Profiles window (File → Build Profiles). Two profiles, Windows and Web, cover this game's whole audience: a double-click executable for desktop, and an HTML5/WebGL build for browsers. The renderer chosen in lesson 01 (Universal 2D) is a URP renderer, which WebGL supports; what WebGL cannot do is ship a game that needs compute shaders or multithreaded physics assumptions — neither of which this game has, by design.
+Unity separates the **editor** (what you build in) from the **player** (the runtime packed into a build). A **Build Profile** is a saved recipe — platform, scenes, output path, options — listed in the Build Profiles window (File → Build Profiles). Two profiles, Windows and Web, cover this game's whole audience: a double-click executable for desktop, and an HTML5/WebGL build for browsers. The renderer chosen in [[game-development/engines/unity/01-installing-and-setting-up-unity|lesson 01]] (Universal 2D) is a URP renderer, which WebGL supports; what WebGL cannot do is ship a game that needs compute shaders or multithreaded physics assumptions — neither of which this game has, by design.
 
 Everything under `Assets` travels into the build automatically: `level1.txt` as a TextAsset, the sprite sheet, the mixer, the prefabs. That is a real difference from the library builds, where data files had to be copied next to the code by hand.
 
@@ -98,7 +98,7 @@ rooftop-runner/
 ## Common pitfalls
 <!-- bite: a1a9c183-f740-4d58-9971-60a89dd0301e -->
 
-1. **Build fails inside the editor, or the game opens on a black screen.** Usually a platform module was never installed (lesson 01's Hub ticks: Web Build Support, your desktop module) — the profile warns in red; fix it in **Unity Hub → Installs → ⋮ → Add modules**. A black screen with a *successful* build usually means `Main` is missing from the profile's Scenes list: the player boots with no scene to show.
+1. **Build fails inside the editor, or the game opens on a black screen.** Usually a platform module was never installed ([[game-development/engines/unity/01-installing-and-setting-up-unity|lesson 01]]'s Hub ticks: Web Build Support, your desktop module) — the profile warns in red; fix it in **Unity Hub → Installs → ⋮ → Add modules**. A black screen with a *successful* build usually means `Main` is missing from the profile's Scenes list: the player boots with no scene to show.
 2. **The web build is a blank page on itch.io but worked in the editor.** Almost always the zip root (Step 3) — itch cannot find `index.html`, or the build was exported with **Development Build** ticked and the loader differs. Re-zip the contents, re-export unticked, re-upload.
 3. **itch.io says no HTML file was found.** `index.html` is inside a folder in the zip. Zip the contents of `build/web` themselves so the entry page is at the root.
 
@@ -155,5 +155,5 @@ You're done when a stranger could open your itch.io link and play the whole game
 <!-- bite: a0e6e508-b547-486f-b6b0-dc23ba7490d0 -->
 
 - **Not run yet:** written from memory of Unity 6 and not run, so Build Profiles window layout and option names may differ a little between versions; the itch.io page steps were written against its current dashboard on 2026-12-12.
-- **Level:** beginner. Lesson 12 of [[game-development/engines/unity/index|Unity]].
+- **Level:** beginner. Part of [[game-development/engines/unity/index|Unity]].
 - **Written:** 2026-12-12.

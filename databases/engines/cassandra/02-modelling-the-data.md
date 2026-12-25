@@ -25,7 +25,7 @@ You need:
 ## What modelling data in Cassandra is
 <!-- bite: 341920b8-8ace-432a-b04c-c5dc5c3ac089 -->
 
-The same Mama Put orders need customer history, a vendor menu and a kitchen board, so which partition keys make each question touch one partition? The wide-column idea from the home subject becomes concrete here: a table is a set of partitions, the partition key chooses one partition, and clustering columns sort the rows inside it. A question that crosses partitions is not optimised by the server; it is answered by a scan, or refused, which lesson 03 teaches you to read.
+The same Mama Put orders need customer history, a vendor menu and a kitchen board, so which partition keys make each question touch one partition? The wide-column idea from the home subject becomes concrete here: a table is a set of partitions, the partition key chooses one partition, and clustering columns sort the rows inside it. A question that crosses partitions is not optimised by the server; it is answered by a scan, or refused, which [[databases/engines/cassandra/03-querying|lesson 03]] teaches you to read.
 
 This is the Mama Put data layer redesigned query-first. The PostgreSQL subject normalised first and joined later. Here the same business gets one table per question, and the joins of the relational design become extra copies written on purpose at insert time.
 
@@ -34,12 +34,12 @@ This is the Mama Put data layer redesigned query-first. The PostgreSQL subject n
 
 Think of the three tables as three filing cabinets behind Mama's counter. The customer cabinet files every slip under the customer, newest first. The vendor cabinet files dishes under the kitchen that cooks them. The kitchen board files today's orders under status and day, so the board for pending lunch orders is one tray. Nobody walks the whole shop to fill one tray.
 
-**Where the picture stops working.** Paper cabinets never copy a slip into a second cabinet and keep the copies in step forever. Cassandra tables do exactly that: an order placed once is written to the customer table and to the kitchen board table, and keeping the copies agreeing is your writers' job, forever. Lesson 10 prices that discipline.
+**Where the picture stops working.** Paper cabinets never copy a slip into a second cabinet and keep the copies in step forever. Cassandra tables do exactly that: an order placed once is written to the customer table and to the kitchen board table, and keeping the copies agreeing is your writers' job, forever. [[databases/engines/cassandra/10-from-a-backend|Lesson 10]] prices that discipline.
 
 ## Where we stopped
 <!-- bite: 7bf76852-1884-4746-99e7-e13b744899c5 -->
 
-Lesson 01 ended with an empty one-node container, a connection, and the honesty label modelled on every shape. This lesson creates the keyspace and the first tables, and seeds the teaching dataset the rest of the subject queries: five customers, six dishes with a vendor column the relational schema did not need, eight orders on one day, and nine customer events.
+[[databases/engines/cassandra/01-installing-cassandra-and-connecting|Lesson 01]] ended with an empty one-node container, a connection, and the honesty label modelled on every shape. This lesson creates the keyspace and the first tables, and seeds the teaching dataset the rest of the subject queries: five customers, six dishes with a vendor column the relational schema did not need, eight orders on one day, and nine customer events.
 
 ## Terms used in this lesson
 <!-- bite: 0e7a2790-797f-4693-8d62-7f71e5273f8e -->
@@ -48,7 +48,7 @@ Lesson 01 ended with an empty one-node container, a connection, and the honesty 
 2. **Partition key**: This is the column, or column pair, whose value hashes to a token and places a partition on a node. All rows sharing it live together.
 3. **Clustering column**: This is a column that sorts rows inside a partition and can be range-filtered once the partition key is given. Event time is this subject's workhorse.
 4. **Token**: This is a number on the ring a partition key hashes to. The first node token at or after it owns the partition.
-5. **Replication factor**: This stands for RF, the number of copies of each partition the keyspace asks for. RF is chosen per keyspace, in lesson 07 modelled properly.
+5. **Replication factor**: This stands for RF, the number of copies of each partition the keyspace asks for. RF is chosen per keyspace, in [[databases/engines/cassandra/07-replication-and-scaling|lesson 07]] modelled properly.
 
 ## 1. The keyspace, and the one decision it carries
 <!-- bite: f5f6fe51-1a85-4aa8-a43b-5eecc22d9bb9 -->
@@ -62,7 +62,7 @@ CREATE KEYSPACE mama_put
 USE mama_put;
 ```
 
-`NetworkTopologyStrategy` is the multi-datacentre strategy: it asks for a copy count per datacentre, here 3 in `datacenter1`, the datacentre name a one-node laptop cluster uses. Treat this as the target setting the lessons model against. On the single laptop node of lesson 01, three copies cannot be placed on three nodes that do not exist, so your first live run will either start a three-node ring or rehearse with a smaller factor and say so. That honesty is part of the lesson: the factor is a promise about machines, and a promise cannot be kept by one machine.
+`NetworkTopologyStrategy` is the multi-datacentre strategy: it asks for a copy count per datacentre, here 3 in `datacenter1`, the datacentre name a one-node laptop cluster uses. Treat this as the target setting the lessons model against. On the single laptop node of [[databases/engines/cassandra/01-installing-cassandra-and-connecting|lesson 01]], three copies cannot be placed on three nodes that do not exist, so your first live run will either start a three-node ring or rehearse with a smaller factor and say so. That honesty is part of the lesson: the factor is a promise about machines, and a promise cannot be kept by one machine.
 
 The anti-relational lesson is in the next three tables. In PostgreSQL you modelled customers, dishes, orders and payments once, then joined. Here you start from the questions Mama actually asks at close of business:
 
@@ -106,7 +106,7 @@ CREATE TABLE menu_by_vendor (
 );
 ```
 
-The PostgreSQL menu needed no vendor column because one restaurant held one menu. This redesign serves two kitchens, so the query "menu for this vendor" chooses vendor as the partition key. The seed splits the same six dishes by kitchen: `mama_put` serves Jollof rice at 1500, Beans and plantain at 1200, Pounded yam and egusi at 2500 unavailable with no portions, and Moi moi at 900; `tunde_kitchen` serves Suya platter at 2000 with 12 portions and Fried rice at 1800. A menu read for `tunde_kitchen` touches one partition of 2 rows. Remember that 12 portions; lesson 05 races two callers over it.
+The PostgreSQL menu needed no vendor column because one restaurant held one menu. This redesign serves two kitchens, so the query "menu for this vendor" chooses vendor as the partition key. The seed splits the same six dishes by kitchen: `mama_put` serves Jollof rice at 1500, Beans and plantain at 1200, Pounded yam and egusi at 2500 unavailable with no portions, and Moi moi at 900; `tunde_kitchen` serves Suya platter at 2000 with 12 portions and Fried rice at 1800. A menu read for `tunde_kitchen` touches one partition of 2 rows. Remember that 12 portions; [[databases/engines/cassandra/05-transactions-and-concurrency|lesson 05]] races two callers over it.
 
 ## 4. Orders by status and day: the kitchen board
 <!-- bite: 4dccb354-1248-4a2b-a8d1-abda08dd775b -->
@@ -126,9 +126,9 @@ CREATE TABLE orders_by_status_day (
 ) WITH CLUSTERING ORDER BY (created_at DESC, order_id ASC);
 ```
 
-The partition key is the pair, status and day, written `2026-12-10` here. The day bucket is the load-bearing choice: a partition keyed by status alone would grow for a year in one partition, and lesson 09 counts that growth. With the day inside the key, the pending board for today is one partition of 2 rows, ready holds 2, collected 3 and cancelled 1, over the same eight orders as the PostgreSQL seed, totals 8500, 6600, 6800 and 1500 in status order as modelled in the worked example.
+The partition key is the pair, status and day, written `2026-12-10` here. The day bucket is the load-bearing choice: a partition keyed by status alone would grow for a year in one partition, and [[databases/engines/cassandra/09-operating-it|lesson 09]] counts that growth. With the day inside the key, the pending board for today is one partition of 2 rows, ready holds 2, collected 3 and cancelled 1, over the same eight orders as the PostgreSQL seed, totals 8500, 6600, 6800 and 1500 in status order as modelled in the worked example.
 
-Customers need one more table for the profile question, `customers_by_id` partitioned by `customer_id` holding name, city and a `map<text, text>` of preferences such as spice level. Lesson 04 puts a secondary index on its city column.
+Customers need one more table for the profile question, `customers_by_id` partitioned by `customer_id` holding name, city and a `map<text, text>` of preferences such as spice level. [[databases/engines/cassandra/04-indexes|Lesson 04]] puts a secondary index on its city column.
 
 ## Worked example 1: placing five customers on a modelled ring
 <!-- bite: c44395d7-308f-46e9-89cb-1bee02fb09d6 -->
@@ -176,7 +176,7 @@ Placements: ada on node-a and node-b, tunde on node-b and node-c, chioma on node
 ## Worked example 3 continued: menu partitions by vendor
 <!-- bite: b780cc58-8078-4d97-9b25-548650c7351a -->
 
-**Put in the values:** the partitions hold $\mathbf{4}$ and $\mathbf{2}$ dishes. The tunde_kitchen menu reads 2 rows, in the one partition the vendor key names, never touching the other vendor's 4 rows. If one vendor came to serve almost the whole menu, this partition would grow hot while the other stayed cold; lesson 09 models that imbalance and its cures.
+**Put in the values:** the partitions hold $\mathbf{4}$ and $\mathbf{2}$ dishes. The tunde_kitchen menu reads 2 rows, in the one partition the vendor key names, never touching the other vendor's 4 rows. If one vendor came to serve almost the whole menu, this partition would grow hot while the other stayed cold; [[databases/engines/cassandra/09-operating-it|lesson 09]] models that imbalance and its cures.
 
 ![Modelled menu partitions split six dishes as four under mama_put and two under tunde_kitchen.](images/cass-02-menu-partitions.svg)
 
@@ -209,14 +209,14 @@ The partitions hold $2 + 2 + 3 + 1 = \mathbf{8}$ orders and the takings sum to $
 1. **Modelling by entity because the relational design did.** One orders table for every question forces cross-partition reads. Design from the questions backwards, one table per question.
 2. **Choosing a partition key nobody asks by.** A key that never appears in a query as an equality condition makes every query a scan. List the queries first.
 3. **Forgetting the day bucket.** Status alone is a partition that grows forever. Time-versioned keys like status and day keep each live partition day-sized.
-4. **Believing duplication is free.** Every copy is a write your code must repeat and a copy that can disagree if a writer dies halfway. Lesson 10 prices the discipline.
-5. **Trusting modelled tokens as hash output.** The tokens here are teaching values. A real ring hashes partition keys, and lesson 07 models placement on that basis without quoting invented hash values as observed.
+4. **Believing duplication is free.** Every copy is a write your code must repeat and a copy that can disagree if a writer dies halfway. [[databases/engines/cassandra/10-from-a-backend|Lesson 10]] prices the discipline.
+5. **Trusting modelled tokens as hash output.** The tokens here are teaching values. A real ring hashes partition keys, and [[databases/engines/cassandra/07-replication-and-scaling|lesson 07]] models placement on that basis without quoting invented hash values as observed.
 6. **Creating the keyspace with single-node promises.** A replication factor of 3 needs three nodes to place copies on. State which machines the factor assumes, or the lesson setup lies to you.
 
 ## Limits: where this modelling bends
 <!-- bite: f9457948-e881-4e3f-ba8d-875a9f8136ca -->
 
-- **Unplanned questions have no table.** A question invented after modelling, such as takings by dish for the month, needs a new table and a backfill, which lesson 10 teaches as a migration.
+- **Unplanned questions have no table.** A question invented after modelling, such as takings by dish for the month, needs a new table and a backfill, which [[databases/engines/cassandra/10-from-a-backend|lesson 10]] teaches as a migration.
 - **Copies can disagree.** Two tables holding the same fact agree only if every writer writes both, every time. There is no foreign key and no cross-table transaction to save you.
 - **Partition size is your problem.** A popular customer or a status without a day bucket concentrates rows and reads in one partition, on one primary node.
 - **Types are narrower than the relational schema.** CQL has no identity column, no foreign key and no check constraint; ids are minted by the application and rules live in writers.
@@ -294,7 +294,7 @@ Fresh questions, same design method. Design the table, name the partition key, t
 
    <details><summary>Answer</summary>
 
-   Model answer: `customer_events` itself, partition key `customer_id`, clustering `event_time` descending then `event_id`, reading Ada's partition only. Since 09:30 keeps 3 of her 4 rows, lesson 03.
+   Model answer: `customer_events` itself, partition key `customer_id`, clustering `event_time` descending then `event_id`, reading Ada's partition only. Since 09:30 keeps 3 of her 4 rows, [[databases/engines/cassandra/03-querying|lesson 03]].
    </details>
 
 3. <!-- q: exact id="0e3484c1" answer="8500" -->
@@ -319,7 +319,7 @@ Fresh questions, same design method. Design the table, name the partition key, t
 
 1. Write Mama Put's five most frequent questions on paper before looking at section 2. For each, name the partition key that would put its answer in one partition.
 2. Create the keyspace and the three tables exactly as in sections 1 to 4, on a three-node ring if you have one, or record the smaller factor your laptop ring can honestly keep.
-3. Seed the nine events, six dishes and eight orders. Count each partition with the queries lesson 03 teaches, predicting 4, 3 and 2, then 4 and 2, then 2, 2, 3 and 1 first.
+3. Seed the nine events, six dishes and eight orders. Count each partition with the queries [[databases/engines/cassandra/03-querying|lesson 03]] teaches, predicting 4, 3 and 2, then 4 and 2, then 2, 2, 3 and 1 first.
 4. Place the five modelled customer tokens on the ring by hand and compare with `nodetool` on your live ring, labelling whichever numbers the model invented.
 
 **Done when** your question list names a partition key per question, your created tables match the lesson declarations, and your counts come back 9, 6 and 8 with the partition splits from the worked examples.
@@ -349,4 +349,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 5cc314f1-602e-43b7-b424-1ac2af31b40b -->
 
-**Level:** Beginner to intermediate. Lesson 02 of the Cassandra subject. Covers keyspace creation with `NetworkTopologyStrategy`, partition keys and clustering columns, query-first table design for customer events, vendor menu and status-and-day orders, and modelled token placement. Folded from the wide-column and Cassandra modelling material in the former NoSQL reference sections 2.3 and 5.2 to 5.5, credited here; the reference's cross-table batch example is not carried as written, because it omits the logged-batch isolation and cost caveats lesson 05 teaches. **Written, not run:** every count is a Python model asserted in `scripts/diagrams/db_engines_cassandra.py`, tokens are teaching values, and no `cqlsh` output is quoted as observed.
+**Level:** Beginner to intermediate. Part of the Cassandra subject. Covers keyspace creation with `NetworkTopologyStrategy`, partition keys and clustering columns, query-first table design for customer events, vendor menu and status-and-day orders, and modelled token placement. Folded from the wide-column and Cassandra modelling material in the former NoSQL reference sections 2.3 and 5.2 to 5.5, credited here; the reference's cross-table batch example is not carried as written, because it omits the logged-batch isolation and cost caveats [[databases/engines/cassandra/05-transactions-and-concurrency|lesson 05]] teaches. **Written, not run:** every count is a Python model asserted in `scripts/diagrams/db_engines_cassandra.py`, tokens are teaching values, and no `cqlsh` output is quoted as observed.

@@ -16,7 +16,7 @@ By the end of this lesson you can:
 - say in your own words what Rust is for;
 - name the route through this subject, and say which early part is the hard part;
 - say what kinds of programs you will be writing along that route;
-- say what to have ready before lesson 01 sets up the tools, and what you will have built by the end.
+- say what to have ready before [[languages/03-rust/01-installing-and-setting-up-rust|lesson 01]] sets up the tools, and what you will have built by the end.
 
 ## What Rust is
 <!-- bite: d2ef29cf-a063-41f3-8f89-6711cb1449e8 -->
@@ -25,7 +25,7 @@ Rust checks your code very strictly before it runs, so many bugs never reach you
 
 Rust is built on one bet: that the old choice between managing memory by hand and accepting a garbage collector was a false choice. Instead, ownership is part of the type system, so memory safety is checked before the program runs, with no garbage collector and no running cost paid for that check. The same rules have a second result: the rule that allows one writer or many readers, but never both together, makes data races impossible to write in ordinary safe code.
 
-That shape suits systems software, tools where speed matters, embedded work, game engines and services where a pause, a crash or a memory bug is genuinely unacceptable. It is deliberately not the quickest way to prototype or to script. Lesson 01 is blunt about the price: a real learning curve, slow building on large projects, and designs that sometimes fight the ownership rules.
+That shape suits systems software, tools where speed matters, embedded work, game engines and services where a pause, a crash or a memory bug is genuinely unacceptable. It is deliberately not the quickest way to prototype or to script. [[languages/03-rust/01-installing-and-setting-up-rust|Lesson 01]] is blunt about the price: a real learning curve, slow building on large projects, and designs that sometimes fight the ownership rules.
 
 ## Think of it like this
 <!-- bite: 3155f5c3-b3d8-4f2f-bd3c-c4e70233df5f -->
@@ -39,11 +39,11 @@ The analogy stops where a proofreader would stop. The checker does not understan
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Every value has one owner.** When the owner goes out of scope, the value is freed, with no garbage collector (lesson 03).
-2. **Borrowing: many readers or one writer.** You can lend a value out, and the compiler checks the rule before the program runs (lesson 04).
-3. **No null and no exceptions.** A value that might be missing is an Option, and a result that might fail is a Result, so you have to deal with both (lessons 07 and 08).
-4. **Traits describe shared behaviour.** Different types can promise the same abilities, such as being printed or compared (lesson 09).
-5. **The same rules make threads safe.** Ownership and borrowing stop two threads changing the same data at once, at compile time (lesson 13).
+1. **Every value has one owner.** When the owner goes out of scope, the value is freed, with no garbage collector ([[languages/03-rust/03-ownership|lesson 03]]).
+2. **Borrowing: many readers or one writer.** You can lend a value out, and the compiler checks the rule before the program runs ([[languages/03-rust/04-borrowing-and-references|lesson 04]]).
+3. **No null and no exceptions.** A value that might be missing is an Option, and a result that might fail is a Result, so you have to deal with both ([[languages/03-rust/07-option-and-result|lesson 07]] and [[languages/03-rust/08-error-handling-in-practice|lesson 08]]).
+4. **Traits describe shared behaviour.** Different types can promise the same abilities, such as being printed or compared ([[languages/03-rust/09-traits|lesson 09]]).
+5. **The same rules make threads safe.** Ownership and borrowing stop two threads changing the same data at once, at compile time ([[languages/03-rust/13-concurrency|lesson 13]]).
 
 ## What you'll learn in this subject
 <!-- bite: 40977b91-4064-45a6-87ab-8d52d859c46a -->
@@ -59,9 +59,9 @@ The route starts with orientation, spends its hardest stretch on ownership, and 
 - **Capstone, assembled yourself:** [[languages/03-rust/19-capstone-1-the-orders-file|Capstone 1]]; [[languages/03-rust/20-capstone-2-threads-the-c-boundary-and-the-report|Capstone 2]]; [[languages/03-rust/21-capstone-3-tests-measurement-and-handover|Capstone 3]].
 - **Interview bank:** [[languages/03-rust/interview/index|Rust Interview Prep]], for when you can build and want to explain it under questions.
 
-Lessons 01 to 18 grow one small program, `bill/`, a step at a time. By the end you will have built `billroom/`, which reads a file of orders, prices them on several threads, totals them through a small C library, and writes a report nobody can catch half-written: tested from outside and timed. That is the kind of program Rust is chosen for, where memory mistakes and threads that trip over each other must be designed out rather than patched later.
+[[languages/03-rust/01-installing-and-setting-up-rust|Lesson 01]] to [[languages/03-rust/18-performance-and-zero-cost|lesson 18]] grow one small program, `bill/`, a step at a time. By the end you will have built `billroom/`, which reads a file of orders, prices them on several threads, totals them through a small C library, and writes a report nobody can catch half-written: tested from outside and timed. That is the kind of program Rust is chosen for, where memory mistakes and threads that trip over each other must be designed out rather than patched later.
 
-**Have ready for lesson 01:** a computer where you can install programs (Windows, macOS or Linux), a terminal you can open, and about half an hour. Lesson 01 installs Rust, the linker it needs and VS Code; nothing needs installing before it.
+**Have ready for [[languages/03-rust/01-installing-and-setting-up-rust|lesson 01]]:** a computer where you can install programs (Windows, macOS or Linux), a terminal you can open, and about half an hour. [[languages/03-rust/01-installing-and-setting-up-rust|Lesson 01]] installs Rust, the linker it needs and VS Code; nothing needs installing before it.
 
 Read in order, and expect the early ownership lessons to take longer than the rest combined. Nothing here installs anything or asks you to write code.
 
@@ -103,7 +103,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: c66a555d-e8e6-4b2d-a93c-4a70496b7647 -->
 
-**Done when** you can say, in your own words and without looking: what Rust is for, why lessons 03 to 05 are the stretch to take slowly, and the kinds of programs this subject is aiming at.
+**Done when** you can say, in your own words and without looking: what Rust is for, why [[languages/03-rust/03-ownership|lesson 03]] to [[languages/03-rust/05-lifetimes|lesson 05]] are the stretch to take slowly, and the kinds of programs this subject is aiming at.
 
 **Next:** [[languages/03-rust/01-installing-and-setting-up-rust|Installing and Setting Up Rust]]. It installs Rust and its editor support, starts the `bill/` program, and shows you how to read the compiler's first refusals.
 
@@ -116,4 +116,4 @@ Try each one before you open the answer.
 ## About this lesson
 <!-- bite: 8e5869c4-e9aa-453a-b7a5-494a5265e472 -->
 
-**Level:** Beginner. **Covers:** what Rust is, what it is for, and the route through this subject. **Sources:** the Rust subject index and lesson 01.
+**Level:** Beginner. **Covers:** what Rust is, what it is for, and the route through this subject. **Sources:** the Rust subject index and [[languages/03-rust/01-installing-and-setting-up-rust|lesson 01]].

@@ -22,7 +22,7 @@ After this lesson you will be able to:
 
 Choosing a manufacturing process comes down to the shape, the material, how many you need and the cost. Rapid prototyping makes *a few* parts fast. But the bottle cap on your drink was one of millions, each costing a tiny amount. That needs a different kind of process.
 
-The choice of process is a design decision, not something the factory sorts out later. Remember manufacturing technology from lesson 17: it must be considered at the initial level. A part shaped for 3D printing may be impossible to mould, and a part shaped for moulding may be impossible to forge.
+The choice of process is a design decision, not something the factory sorts out later. Remember manufacturing technology from [[engineering-design-and-prototyping/17-considerations-of-good-design-1|lesson 17]]: it must be considered at the initial level. A part shaped for 3D printing may be impossible to mould, and a part shaped for moulding may be impossible to forge.
 
 ## Tooling cost and cost per part
 <!-- bite: 8582e0f7-9709-40ec-8da8-d0866379aa19 -->
@@ -50,7 +50,7 @@ That's why production volume decides the process. Spread a ₦3,000,000 mould ov
 <!-- bite: 7430a23d-44b2-4f1e-8a10-4204aee2f278 -->
 
 3. **Forging**: hot metal is hammered or pressed into shape. It squeezes the metal's grain to follow the shape of the part, so forged parts are very strong and tough. Examples: spanners, crankshafts, hammer heads.
-4. **Extrusion**: material is pushed through a shaped hole (a die), like toothpaste from a tube, making a long piece with the same cross-section all the way along. Examples: aluminium window frames, pipes, and the bicycle frame tubes from lesson 24.
+4. **Extrusion**: material is pushed through a shaped hole (a die), like toothpaste from a tube, making a long piece with the same cross-section all the way along. Examples: aluminium window frames, pipes, and the bicycle frame tubes from [[engineering-design-and-prototyping/24-materials-polymers-and-frames|lesson 24]].
 5. **Sheet metal forming**: flat metal sheet is cut, bent or pressed (stamped) into shape. Examples: car body panels, drink cans, cabinets.
 
 ## Comparing the processes
@@ -58,7 +58,7 @@ That's why production volume decides the process. Spread a ₦3,000,000 mould ov
 
 | Process | Material | Tooling cost | Cost per part | Best volume |
 | --- | --- | --- | --- | --- |
-| 3D printing (from lesson 28) | Plastics, resins | None | High | 1 to about 100 |
+| 3D printing (from [[engineering-design-and-prototyping/28-rapid-prototyping\|lesson 28]]) | Plastics, resins | None | High | 1 to about 100 |
 | CNC machining | Almost any | Low | High | 1 to about 1,000 |
 | Sand casting | Metals | Low | Medium | Low to medium |
 | Die casting | Metals (aluminium, zinc) | High | Low | High |
@@ -191,6 +191,6 @@ You can explain tooling cost and cost per part, describe five manufacturing proc
 
 **Level:** Intermediate. **Covers:** tooling cost and cost per part, injection moulding, casting, forging, extrusion, sheet metal forming, a comparison table, and the break-even quantity.
 
-**Where it sits:** lesson 34 of 42, in part 9 (making it and working as a professional).
+**Where it sits:** in part 9 (making it and working as a professional).
 
 **Source:** written from general engineering knowledge; it is not in the SSG 532 lecture notes. The volumes in the table are rough guides. The break-even numbers are checked by `scripts/diagrams/engineering_design.py`.

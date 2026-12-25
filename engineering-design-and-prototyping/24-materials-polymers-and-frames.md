@@ -19,7 +19,7 @@ After this lesson you will be able to:
 ## What material choice is
 <!-- bite: b93558d7-f4d7-4229-92c2-0583e4cc2e2e -->
 
-Remember from lesson 18: material selection starts with the service conditions, then depends on the material's properties, the manufacturing process, and how it must perform over its service time.
+Remember from [[engineering-design-and-prototyping/18-considerations-of-good-design-2|lesson 18]]: material selection starts with the service conditions, then depends on the material's properties, the manufacturing process, and how it must perform over its service time.
 
 This lesson does that twice:
 
@@ -175,6 +175,6 @@ You can compare thermoplastics and thermosets with examples, and recommend and j
 
 **Level:** Intermediate. **Covers:** thermoplastics versus thermosetting polymers, and choosing a material and process for a lightweight, high-strength bicycle frame.
 
-**Where it sits:** lesson 24 of 42, in part 6 (detailed design).
+**Where it sits:** in part 6 (detailed design).
 
 **Source:** written for the SSG 532 exam from general engineering knowledge. It is not in the lecture notes, so check it against any slides the lecturer gave.

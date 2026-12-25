@@ -192,7 +192,7 @@ Pick an API you can see (your own app's, or a public one with docs) and map its 
 
 - Open the browser dev-tools network tab while using an app, and list the API calls it makes: endpoints, methods, what IDs appear in the URLs.
 - For each endpoint, ask the three questions: does it check *who* I am, does it check *what* I may touch, and what fields does it return?
-- Note any object IDs in URLs (`/orders/123`) — those are BOLA candidates for lesson 03.
+- Note any object IDs in URLs (`/orders/123`) — those are BOLA candidates for [[cybersecurity/14-api-security/03-authorization-and-bola|lesson 03]].
 - **Done when:** you have a short list of endpoints with, for each, a guess at its biggest risk (authZ, exposure, abuse) drawn from this lesson.
 
 ## Before moving on

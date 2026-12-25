@@ -146,7 +146,7 @@ What exactly is a slice, and what happens when you append past its capacity?
 - `len` is what you may index; `cap` is how far from the start the backing array runs before `append` must allocate a new one and copy.
 - From `make([]int, 0, 2)`, the third append reallocates: this run printed capacities $2, 2, 4, 4, 8$ for five appends — observed runtime growth, not a language promise to quote as law.
 - Therefore `s = append(s, x)` assignment is mandatory; append may return a header with a different pointer.
-- Preallocating with `make([]T, 0, len(in))` when the size is known is the single easiest allocation win, and lesson 13 measured it.
+- Preallocating with `make([]T, 0, len(in))` when the size is known is the single easiest allocation win, and [[languages/02-go/13-performance-and-runtime|lesson 13]] measured it.
 
 ```go
 package main
@@ -326,7 +326,7 @@ through pointer: 3
 
 **Follow-up:** An interface needs a pointer-receiver method. Why does passing the value fail to compile?
 
-**Detail worth adding:** The value's method set simply does not contain that method — the compiler ran it as an error in lesson 04: a `Rectangle` value does not satisfy a `Scale` interface that only `*Rectangle` implements. Taking the address at the call (`(&r).Scale()` is automatic for addressable values) is the fix, not a cast ([[languages/02-go/04-methods-and-interfaces|lesson 04]]).
+**Detail worth adding:** The value's method set simply does not contain that method — the compiler ran it as an error in [[languages/02-go/04-methods-and-interfaces|lesson 04]]: a `Rectangle` value does not satisfy a `Scale` interface that only `*Rectangle` implements. Taking the address at the call (`(&r).Scale()` is automatic for addressable values) is the fix, not a cast ([[languages/02-go/04-methods-and-interfaces|lesson 04]]).
 
 **Revise:** [[languages/02-go/04-methods-and-interfaces|Methods and Interfaces]].
 
@@ -542,7 +542,7 @@ When do you return a sentinel error, and when a typed error struct?
 
 **Follow-up:** Can one failure be both — findable by `Is` and carrying data by `As`?
 
-**Detail worth adding:** Yes, by wrapping: return a typed error whose `Unwrap()` (or whose construction) wraps the sentinel, e.g. `fmt.Errorf("%s: %w", fieldmsg, ErrNotFound)` inside the typed value's path, so `Is` still finds the sentinel down the chain while `As` extracts the typed outer layer. Lesson 05's `statusFor` maps exactly this combination to $404$ vs $400$ ([[languages/02-go/05-errors|lesson 05]]).
+**Detail worth adding:** Yes, by wrapping: return a typed error whose `Unwrap()` (or whose construction) wraps the sentinel, e.g. `fmt.Errorf("%s: %w", fieldmsg, ErrNotFound)` inside the typed value's path, so `Is` still finds the sentinel down the chain while `As` extracts the typed outer layer. [[languages/02-go/05-errors|Lesson 05]]'s `statusFor` maps exactly this combination to $404$ vs $400$ ([[languages/02-go/05-errors|lesson 05]]).
 
 **Revise:** [[languages/02-go/05-errors|Errors]].
 
@@ -596,7 +596,7 @@ child recovered its own panic
 
 **Follow-up:** Your `recover` is deferred in `main`. A worker goroutine panics. What happens?
 
-**Detail worth adding:** The process dies. `recover` sees panics unwinding *its own* goroutine's stack; the worker's panic unwinds a different stack and reaches the top of that goroutine, which the runtime treats as fatal. Lesson 06 ran this as a crash on purpose. The rule for every `go` statement you write: the goroutine owns its recovery, or it owns a crash ([[languages/02-go/05-errors|lesson 05]], [[languages/02-go/06-goroutines-and-channels|lesson 06]]).
+**Detail worth adding:** The process dies. `recover` sees panics unwinding *its own* goroutine's stack; the worker's panic unwinds a different stack and reaches the top of that goroutine, which the runtime treats as fatal. [[languages/02-go/06-goroutines-and-channels|Lesson 06]] ran this as a crash on purpose. The rule for every `go` statement you write: the goroutine owns its recovery, or it owns a crash ([[languages/02-go/05-errors|lesson 05]], [[languages/02-go/06-goroutines-and-channels|lesson 06]]).
 
 **Revise:** [[languages/02-go/05-errors|Errors]].
 
@@ -648,7 +648,7 @@ close first
 
 **Follow-up:** You defer `f.Close()` inside a loop over $1000$ files. What goes wrong, and what is the fix shape?
 
-**Detail worth adding:** All $1000$ closes wait for the enclosing function to return, holding every descriptor open meanwhile. The fix is to move the per-iteration work into its own small function so its `defer`s run per iteration — the reason lesson 02's LIFO trace and this named-return increment are taught together: you can predict both only from "arguments now, calls at return, LIFO" ([[languages/02-go/02-language-fundamentals|lesson 02]]).
+**Detail worth adding:** All $1000$ closes wait for the enclosing function to return, holding every descriptor open meanwhile. The fix is to move the per-iteration work into its own small function so its `defer`s run per iteration — the reason [[languages/02-go/02-language-fundamentals|lesson 02]]'s LIFO trace and this named-return increment are taught together: you can predict both only from "arguments now, calls at return, LIFO" ([[languages/02-go/02-language-fundamentals|lesson 02]]).
 
 **Revise:** [[languages/02-go/02-language-fundamentals|Language Fundamentals]].
 

@@ -188,7 +188,7 @@ You can say why state machines stop scaling, tick a behaviour tree by hand, pick
 ## About this lesson
 <!-- bite: e3d01e06-4165-4774-9bdf-cd717b22d8c8 -->
 
-- **Level:** intermediate. Core lesson 28 of [[game-development/index|Game Development]].
-- **Rewritten:** 2026-12-09, from the August 2026 note "Game AI" (note 05, then 26). Pathfinding moved to lesson 27.
+- **Level:** intermediate. A core lesson of [[game-development/index|Game Development]].
+- **Rewritten:** 2026-12-09, from the August 2026 note "Game AI" (note 05, then 26). Pathfinding moved to [[game-development/27-game-ai-1-pathfinding|lesson 27]].
 - **Checked:** the utility scores (0.4, 0.54, 0.72) and the 90 transitions are asserted by `scripts/diagrams/gamedev3d.py`.
 - **Source:** checked against the [roadmap.sh game developer roadmap](https://roadmap.sh/game-developer).

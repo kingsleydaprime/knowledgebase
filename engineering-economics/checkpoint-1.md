@@ -6,7 +6,7 @@ minutes: 60
 
 # Engineering Economics Checkpoint 1: The Basics and the Time Value of Money
 
-A 1-hour test on lessons 01 to 10 (Parts 1 and 2), leaning on the newest lessons: compound interest, the interest factors, gradient series, nominal and effective interest, inflation and tax. Take it when you've finished lesson 10, before Part 3.
+A 1-hour test on [[engineering-economics/01-introduction-to-engineering-economics|lesson 01]] to [[engineering-economics/10-inflation-2|lesson 10]] (Parts 1 and 2), leaning on the newest lessons: compound interest, the interest factors, gradient series, nominal and effective interest, inflation and tax. Take it when you've finished [[engineering-economics/10-inflation-2|lesson 10]], before Part 3.
 
 **Instructions:** answer **all 20 questions**. The paper is out of 51 marks. Time allowed: **1 hour**; you can pause it. Have paper, a pen and a calculator ready. The short questions are marked for you; for the sketch and the note, mark yourself against the worked answer after you submit. Every question uses fresh numbers, so you apply what you learned rather than remember the lessons' own examples.
 
@@ -283,4 +283,4 @@ Bracket creep. Real income is unchanged ($1{,}045{,}000/1.1 = ₦950{,}000$), bu
 
 ## About this checkpoint
 
-Questions are new, written from lessons 01–10 with fresh numbers, leaning on Part 2 (lessons 04–10 each carry at least one question). Every number is asserted in `check_sweep_numbers_30_38()` in `scripts/diagrams/engineering_economics_sweep.py` before it enters the paper; the sketch answer picture (`ee-cp1-cashflow.svg`) is drawn by the same script.
+Questions are new, written from [[engineering-economics/01-introduction-to-engineering-economics|lesson 01]]–[[engineering-economics/10-inflation-2|lesson 10]] with fresh numbers, leaning on Part 2 ([[engineering-economics/04-time-value-of-money-1|lesson 04]]–[[engineering-economics/10-inflation-2|lesson 10]] each carry at least one question). Every number is asserted in `check_sweep_numbers_30_38()` in `scripts/diagrams/engineering_economics_sweep.py` before it enters the paper; the sketch answer picture (`ee-cp1-cashflow.svg`) is drawn by the same script.

@@ -107,8 +107,8 @@ The date held and the money held, so the scope gave: no paint, and reclaimed ins
 
 The triple constraint is not just a definition to memorise. Two big topics later in this subject are the triple constraint made into a method:
 
-1. **Crashing** (lessons 24 to 26) trades **cost for time**: you spend money on an activity to make it shorter, and you work out exactly which activity is cheapest to shorten.
-2. **Resource levelling** (lessons 27 to 33) trades **time against what resources you have**: with fewer workers than the plan wants, the project takes longer.
+1. **Crashing** ([[planning-and-scheduling/24-crashing-1|lesson 24]] to [[planning-and-scheduling/26-crashing-3|lesson 26]]) trades **cost for time**: you spend money on an activity to make it shorter, and you work out exactly which activity is cheapest to shorten.
+2. **Resource levelling** ([[planning-and-scheduling/27-resources-1|lesson 27]] to [[planning-and-scheduling/33-brooks-algorithm-2|lesson 33]]) trades **time against what resources you have**: with fewer workers than the plan wants, the project takes longer.
 
 The 2024/25 paper asks about the triple constraint directly. A full answer names the three, explains that they are linked, and gives one "change this, that moves" example.
 
@@ -231,6 +231,6 @@ You can name the three constraints and predict how they move together. **Next:**
 
 **Level:** Beginner. **Covers:** scope, time and cost, how they move together in three worked trade-off scenarios (a second gate added, a party date pulled earlier, and a budget cut), quality as the hidden fourth, a worked-problems set, and where the idea returns in the subject.
 
-**Where it sits:** lesson 3 of 43, in part 1 (projects and project management).
+**Where it sits:** in part 1 (projects and project management).
 
 **Source:** the author's own SSG 513 study notes, section 1. The quality-in-the-middle version is standard project-management teaching, added here. Brought to standard on 2026-12-13: an everyday picture, a terms list, the triangle picture from `scripts/diagrams/planning_scheduling.py` with its scenario sums asserted there, pitfalls extended from three to six, a limits section, and a worked-problems set. Existing quiz ids are unchanged.

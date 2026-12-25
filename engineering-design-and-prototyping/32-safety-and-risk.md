@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What safety and risk are
 <!-- bite: efa2ab58-dfc2-4204-9fdf-36574edff7f6 -->
 
-Lesson 19 listed public health and safety as a duty of every design. This lesson gives the method.
+[[engineering-design-and-prototyping/19-considerations-of-good-design-3|Lesson 19]] listed public health and safety as a duty of every design. This lesson gives the method.
 
 1. A **hazard** is something that could cause harm: the spinning blade of a blender.
 2. A **risk** is how likely that harm is, combined with how bad it would be: the chance that someone's fingers meet the blade, and the injury if they do.
@@ -32,7 +32,7 @@ You can't remove every hazard (a blender needs a blade), but you can bring the r
 
 The two are easy to confuse:
 
-1. **Reliability** asks whether the product keeps doing its job (lesson 31).
+1. **Reliability** asks whether the product keeps doing its job ([[engineering-design-and-prototyping/31-reliability|lesson 31]]).
 2. **Safety** asks whether it hurts anyone, whether it works or not.
 
 A blender that runs perfectly for ten years while the lid is off is reliable and unsafe. A blender that refuses to start when the lid is loose is less "available", but safe. Good design often deliberately lets a product **fail safe**: when something goes wrong, it stops in a harmless state.
@@ -43,9 +43,9 @@ A blender that runs perfectly for ten years while the lid is off is reliable and
 Hazards are found systematically, not by luck:
 
 1. **Go through the energy sources:** moving parts, electricity, heat, pressure, stored springs, chemicals.
-2. **Go through the life cycle** (lesson 18): making it, using it, cleaning it, repairing it, misusing it, throwing it away.
+2. **Go through the life cycle** ([[engineering-design-and-prototyping/18-considerations-of-good-design-2|lesson 18]]): making it, using it, cleaning it, repairing it, misusing it, throwing it away.
 3. **Ask "what if?"** for every user, including children and people who don't read instructions.
-4. **Use FMEA** (lesson 30) for failures of the product's own parts, and **HAZOP** (a structured "what if this goes more, less, or the wrong way?") for processes and plants.
+4. **Use FMEA** ([[engineering-design-and-prototyping/30-failure-mode-and-effects-analysis|lesson 30]]) for failures of the product's own parts, and **HAZOP** (a structured "what if this goes more, less, or the wrong way?") for processes and plants.
 
 For the blender: the blade (cuts), the motor (overheats), mains power (shock), a jar knocked off the base (spills hot liquid), and a child pressing the button.
 
@@ -189,6 +189,6 @@ You can tell hazard from risk and safety from reliability, rate risks, apply the
 
 **Level:** Intermediate. **Covers:** hazards and risks, safety versus reliability, finding hazards, the likelihood-severity risk matrix, ALARP, the hierarchy of controls, residual risk and fail-safe design.
 
-**Where it sits:** lesson 32 of 42, in part 8 (making it safe and proving it works).
+**Where it sits:** in part 8 (making it safe and proving it works).
 
 **Source:** written from general safety engineering knowledge, because the SSG 532 lecture notes only name public health and safety as a design consideration; safety and risk are on the official course outline. The risk banding is a typical one; real organisations set their own. The diagram comes from `scripts/diagrams/engineering_design.py`.

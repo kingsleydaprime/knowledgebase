@@ -75,7 +75,7 @@ What should `c(40, 30, 20, 10) + 5` give, and why is there no warning?
 - A single number is a vector of length $1$.
 - It repeats at every position: $40 + 5$, $30 + 5$, $20 + 5$, $10 + 5$.
 - The result should be $45, 35, 25, 15$.
-- No warning should appear, because $4$ is an exact multiple of $1$ — this is the everyday `scores + 100` shape from lesson 02.
+- No warning should appear, because $4$ is an exact multiple of $1$ — this is the everyday `scores + 100` shape from [[languages/12-r/02-vectors-and-data-frames|lesson 02]].
 
 ```r
 c(40, 30, 20, 10) + 5
@@ -141,7 +141,7 @@ c(40, 30, 20, 10)[-1]
 
 **Follow-up:** How is that different from subsetting with a logical test?
 
-**Detail worth adding:** A negative subscript says "everything except this position" by place. A logical test says "keep where this condition holds", which depends on the values, not their places — both shapes appear in lesson 02, and confusing them changes which elements survive.
+**Detail worth adding:** A negative subscript says "everything except this position" by place. A logical test says "keep where this condition holds", which depends on the values, not their places — both shapes appear in [[languages/12-r/02-vectors-and-data-frames|lesson 02]], and confusing them changes which elements survive.
 
 **Revise:** [[languages/12-r/02-vectors-and-data-frames|02 — Vectors and Data Frames]].
 
@@ -198,7 +198,7 @@ frame[2, 2]       # fragment: should give 30
 
 **Follow-up:** Why build the frame from equal-length vectors at all?
 
-**Detail worth adding:** Length is the contract that makes rows line up: every column must cover the same cases. Lesson 02 states that rule as how frames are built, and the subsetting shapes above all lean on it.
+**Detail worth adding:** Length is the contract that makes rows line up: every column must cover the same cases. [[languages/12-r/02-vectors-and-data-frames|Lesson 02]] states that rule as how frames are built, and the subsetting shapes above all lean on it.
 
 **Revise:** [[languages/12-r/02-vectors-and-data-frames|02 — Vectors and Data Frames]].
 
@@ -250,7 +250,7 @@ c(40, 30, 20, 10) >= 25
 # fragment: should give TRUE TRUE FALSE FALSE
 ```
 
-**Follow-up:** Why is this the same shape as `scores + 100` from lesson 02?
+**Follow-up:** Why is this the same shape as `scores + 100` from [[languages/12-r/02-vectors-and-data-frames|lesson 02]]?
 
 **Detail worth adding:** Both are whole-vector operations with a recycled length-one partner. The test returns logicals instead of numbers, and those logicals are what row subsetting consumes.
 
@@ -279,7 +279,7 @@ c(1, "two")
 
 **Follow-up:** How do you stop this trap before it starts?
 
-**Detail worth adding:** Keep one vector to one type, as lesson 02 states. The coercion is silent, so the discipline is in how you build the vector, not in any error you can rely on afterwards.
+**Detail worth adding:** Keep one vector to one type, as [[languages/12-r/02-vectors-and-data-frames|lesson 02]] states. The coercion is silent, so the discipline is in how you build the vector, not in any error you can rely on afterwards.
 
 **Revise:** [[languages/12-r/02-vectors-and-data-frames|02 — Vectors and Data Frames]].
 
@@ -288,14 +288,14 @@ c(1, "two")
 ### Categories without inventing factors
 <!-- q: interview id="421da1cd" level="intermediate" hot="1" -->
 
-In this subject's lessons 01 to 06, how are categories such as host names held, and what should you not claim about them?
+In this subject's [[languages/12-r/01-installing-and-setting-up-r|lesson 01]] to [[languages/12-r/06-modelling-real-data|lesson 06]], how are categories such as host names held, and what should you not claim about them?
 
 <details><summary>Strong answer</summary>
 
 **Strong answer covers:**
 
 - Categories in these lessons are character columns in a data frame, built from quoted text vectors.
-- No factor type is taught anywhere in lessons 01 to 06, so no claim about levels, ordering or conversion belongs in an answer drawn from this subject.
+- No factor type is taught anywhere in [[languages/12-r/01-installing-and-setting-up-r|lesson 01]] to [[languages/12-r/06-modelling-real-data|lesson 06]], so no claim about levels, ordering or conversion belongs in an answer drawn from this subject.
 - The honest answer names the gap: character columns are the thread's depth, and anything beyond that is waiting for a first real R run to check.
 - Inventing factor behaviour you cannot trace to a lesson is exactly the finished-looking-versus-finished error the standard bans.
 

@@ -40,7 +40,7 @@ Think of families sharing one big fridge. Your own shelf is checked first — th
 1. **Prototype**: This is the object an object's lookup delegates to. Every ordinary object has one, or `null` at the end of the chain.
 2. **Prototype chain**: This is the sequence followed by lookup: object, its prototype, that prototype's prototype, up to `null`.
 3. **Own property**: This is a property stored in the box itself. `Object.hasOwn` tests for these; inherited ones are not own.
-4. **Constructor function**: This is a function meant to be called with `new`, whose `prototype` property becomes the fresh instance's prototype. Lesson 12's `class` builds on it.
+4. **Constructor function**: This is a function meant to be called with `new`, whose `prototype` property becomes the fresh instance's prototype. [[languages/13-javascript/12-classes|Lesson 12]]'s `class` builds on it.
 5. **instanceof**: This is the operator asking whether a constructor's `prototype` appears anywhere in the object's chain.
 6. **Shadowing**: This is creating an own property with the same name as an inherited one. Lookup finds the own one first and never reaches the prototype's.
 
@@ -68,7 +68,7 @@ true
 The trace these four lines belong to:
 
 1. `dog.speak` — check `dog` itself: own property `name` only. No `speak`.
-2. Follow the link: `Animal.prototype` **does** own `speak`. Found. The call runs with `this` bound to `dog` (lesson 10's method rule), so it reads `Doggo`.
+2. Follow the link: `Animal.prototype` **does** own `speak`. Found. The call runs with `this` bound to `dog` ([[languages/13-javascript/10-this-and-arrow-functions|lesson 10]]'s method rule), so it reads `Doggo`.
 
 (`dog.__proto__` also reads the same link in Node while writing, but it is a legacy accessor; `Object.getPrototypeOf` is the tool this course prints.)
 
@@ -144,7 +144,7 @@ hi Child being
 true
 ```
 
-`Object.create(base)` makes a fresh empty object whose prototype is `base`, skipping constructors entirely. `child` owns only `name`; `greet` and `kind` are found one hop up, and `greet` still binds `this` to `child` because the call was `child.greet()`. Delegation without ceremony — this is also how null-prototype dictionaries from lesson 07 are built, with `Object.create(null)` ending the chain immediately.
+`Object.create(base)` makes a fresh empty object whose prototype is `base`, skipping constructors entirely. `child` owns only `name`; `greet` and `kind` are found one hop up, and `greet` still binds `this` to `child` because the call was `child.greet()`. Delegation without ceremony — this is also how null-prototype dictionaries from [[languages/13-javascript/07-objects-and-references|lesson 07]] are built, with `Object.create(null)` ending the chain immediately.
 
 **Answer:** the link is the inheritance. Constructors are one way to manufacture it; `Object.create` states it plainly.
 
@@ -204,9 +204,9 @@ true
 ## Step 4: classes are this machinery with names
 <!-- bite: 7611a3e1-25e4-474a-8c96-0e58785513d1 -->
 
-Lesson 12's `class` syntax manufactures exactly the links traced here, with `extends` writing the prototype-to-prototype hop. The honest summary, proved there by measuring both shapes: classes are a named notation over constructors, prototypes and `new`, adding private fields and a compulsory `new`. Nothing in the chain changes.
+[[languages/13-javascript/12-classes|Lesson 12]]'s `class` syntax manufactures exactly the links traced here, with `extends` writing the prototype-to-prototype hop. The honest summary, proved there by measuring both shapes: classes are a named notation over constructors, prototypes and `new`, adding private fields and a compulsory `new`. Nothing in the chain changes.
 
-**Done when** you can predict `Object.getPrototypeOf(new Square())` in lesson 12's terms before that lesson: instance, then the class's prototype.
+**Done when** you can predict `Object.getPrototypeOf(new Square())` in [[languages/13-javascript/12-classes|lesson 12]]'s terms before that lesson: instance, then the class's prototype.
 
 ## The JavaScript in this lesson
 <!-- bite: 0472a39a-1ed0-43bd-99ab-8d0d1fd3542e -->
@@ -226,7 +226,7 @@ Lesson 12's `class` syntax manufactures exactly the links traced here, with `ext
 3. **Trusting `instanceof` across realms or after prototype replacement.** Both failure modes were measured above. `Array.isArray` does not have the realm problem.
 4. **Reading `in` as ownership.** `"toString" in {}` is true through the chain. Use `Object.hasOwn` for ownness.
 5. **Mutating a prototype's primitive by compound assignment on an instance.** `a1.count++` creates an own shadow; the prototype's `count` is untouched. Shared mutable state on a prototype needs an object value mutated in place, knowingly.
-6. **Polluting the shared top shelf.** Adding properties to `Object.prototype` changes every object's lookup — including objects made by other code. Never write there; lesson 19 returns to the merge version of this trap.
+6. **Polluting the shared top shelf.** Adding properties to `Object.prototype` changes every object's lookup — including objects made by other code. Never write there; [[languages/13-javascript/19-json-and-data-caveats|lesson 19]] returns to the merge version of this trap.
 
 ## Check your understanding
 <!-- bite: f5d1b56f-ae7d-4484-9d17-466aa9b068fb -->
@@ -376,5 +376,5 @@ Delegation by chain is flexible — behaviour can be added, borrowed and forged 
 ## About this lesson
 <!-- bite: 9418716b-5a84-4b37-b617-fc9c0b93b768 -->
 
-- **Level:** Intermediate. Lesson 11 of [[languages/13-javascript/index|JavaScript]]: chain lookup traced, `Object.create`, `instanceof` and its failure modes, shadowing versus shared mutation.
+- **Level:** Intermediate. Part of [[languages/13-javascript/index|JavaScript]]: chain lookup traced, `Object.create`, `instanceof` and its failure modes, shadowing versus shared mutation.
 - Every output here was run on the authoring machine's recorded Node before printing, including the cross-realm check with the `vm` module. Run `node --version` where you work, record it, and run the same files against that record.

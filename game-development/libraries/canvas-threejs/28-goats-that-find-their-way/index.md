@@ -177,6 +177,6 @@ You're done when the goat finds its way round the stalls to Ada, and the lab's f
 ## About this lesson
 <!-- bite: 453462dd-edb0-486e-9418-e083b964ccf3 -->
 
-- **Level:** intermediate. Lesson 28 of 31, on Market Maze, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
+- **Level:** intermediate. On Market Maze, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Checked:** the path lengths and quiz numbers are asserted by `scripts/diagrams/gamedev3d.py`.
 - **Written:** 2026-12-09.

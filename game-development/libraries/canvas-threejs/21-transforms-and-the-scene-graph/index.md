@@ -189,6 +189,6 @@ You're done when the stall's sign follows it through any turn, and the lab's fiv
 ## About this lesson
 <!-- bite: 07a968a1-1663-455d-9fe9-dae61e10e3ff -->
 
-- **Level:** intermediate. Lesson 21 of 31, on Market Maze, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
+- **Level:** intermediate. On Market Maze, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Checked:** the quiz numbers are asserted by `scripts/diagrams/gamedev3d.py`.
 - **Written:** 2026-12-09.

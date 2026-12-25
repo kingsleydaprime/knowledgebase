@@ -48,7 +48,7 @@ You'll also see "Gini Index". But is that the same thing as Gini impurity? Not q
 
 ![Entropy and Gini impurity against the share of class 1: both are 0 at the ends, entropy peaks at 1 and Gini at 0.5 when the classes are evenly mixed.](../images/entropy-vs-gini.svg)
 
-Gini impurity has the same shape as entropy from lesson 09: 0 for a pure node, highest at half and half. For two classes its peak is 0.5, where entropy's is 1.
+Gini impurity has the same shape as entropy from [[machine-learning/06-classical-ml/09-decision-trees-1|lesson 09]]: 0 for a pure node, highest at half and half. For two classes its peak is 0.5, where entropy's is 1.
 
 Next: three short examples of the Gini impurity of one node, then a whole tree.
 

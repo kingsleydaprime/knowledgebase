@@ -23,14 +23,14 @@ After this lesson you will be able to:
 
 A crew of strangers is handed the fence plan on Monday. How does it become a team that delivers by day 12 — and stays working when the rain comes?
 
-A project team is not just the people listed on a resource histogram (lesson 27). Hiring the headcount is allocation; *managing* the team is everything that turns headcount into people who start on time, warn each other about problems, and still care on day eleven. It has two halves: building the team, then keeping it working.
+A project team is not just the people listed on a resource histogram ([[planning-and-scheduling/27-resources-1|lesson 27]]). Hiring the headcount is allocation; *managing* the team is everything that turns headcount into people who start on time, warn each other about problems, and still care on day eleven. It has two halves: building the team, then keeping it working.
 
 ## Think of it like this
 <!-- bite: d07df7fd-8f87-4a5b-9f6e-f6c6f4a21fca -->
 
 Think of a football squad signed in the transfer window. Naming eleven players is forming. The first argument about who takes penalties is storming. Agreeing set-piece routines and who covers whom is norming. Winning ugly away from home with everyone covering each other's positions is performing. A manager who picks the eleven and then only shouts tactics has done the easy third of the job.
 
-**Where the analogy stops working.** A squad stays together for a season; a project team is temporary and disperses at handover (lesson 43), and its members often belong to other organisations first. Stages that a football club enjoys for months must be hurried through in days, without being skipped — skipped storming returns later, in the middle of the work, where it costs most.
+**Where the analogy stops working.** A squad stays together for a season; a project team is temporary and disperses at handover ([[planning-and-scheduling/43-project-closure|lesson 43]]), and its members often belong to other organisations first. Stages that a football club enjoys for months must be hurried through in days, without being skipped — skipped storming returns later, in the middle of the work, where it costs most.
 
 ## Terms used in managing teams
 <!-- bite: 4a72ba1b-ccc9-4e4c-a5d2-40f61cde8336 -->
@@ -51,7 +51,7 @@ The four boxes are the traced examples below in order. Most project teams in thi
 ## Worked example 1: forming the fence crew
 <!-- bite: a09b8289-c2fa-4028-8808-7209eaaca426 -->
 
-**The situation.** The WBS (lesson 06) and loading profile (lesson 27) say the fence needs diggers, a carpenter, a painter and buying trips — but a histogram does not name people.
+**The situation.** The WBS ([[planning-and-scheduling/06-work-breakdown-structure|lesson 06]]) and loading profile ([[planning-and-scheduling/27-resources-1|lesson 27]]) say the fence needs diggers, a carpenter, a painter and buying trips — but a histogram does not name people.
 
 **Want:** a formed team, role by role $=$ ?
 
@@ -59,27 +59,27 @@ The four boxes are the traced examples below in order. Most project teams in thi
 |---|---|---|---|
 | Diggers (×2) | Sule, Bello | A Dig holes | Set out lines, dig to depth, safety around spoil |
 | Carpenter | Mrs Eze | D Erect fence, F Erect gate | Posts plumb, gate hung true |
-| Painter | Yusuf | G, H painting | Two even coats (lesson 40, worked example 2) |
+| Painter | Yusuf | G, H painting | Two even coats ([[planning-and-scheduling/40-leadership-and-project-management\|lesson 40]], worked example 2) |
 | Buyer / runner | Chiamaka | B Buy wood, C Buy gate, E Buy paint | Market runs, receipts, delivery times |
-| Project manager | — | The whole plan (lesson 40) | Sequence, float moves, decisions |
+| Project manager | — | The whole plan ([[planning-and-scheduling/40-leadership-and-project-management\|lesson 40]]) | Sequence, float moves, decisions |
 
 Forming is done when every person can state their own work packages, their start day from the schedule, and who they hand over to — Sule knows Erect fence waits for his holes, Yusuf knows painting cannot start before the carpenter finishes. Roles without that hand-over knowledge are just a payroll list.
 
 ## Worked example 2: storming over the second gate
 <!-- bite: 27233e9f-1fcd-4808-97b7-8c2f5740a066 -->
 
-**The situation.** Day $4$. The owner asks for a second gate (lessons 01 and 24). Mrs Eze wants it hung before the fence paint; Yusuf wants all painting in one run to avoid colour mismatch; Chiamaka warns the timber yard closes early on Friday. Voices rise; Sule and Bello stop digging to watch.
+**The situation.** Day $4$. The owner asks for a second gate ([[planning-and-scheduling/01-what-a-project-is|lesson 01]] and [[planning-and-scheduling/24-crashing-1|lesson 24]]). Mrs Eze wants it hung before the fence paint; Yusuf wants all painting in one run to avoid colour mismatch; Chiamaka warns the timber yard closes early on Friday. Voices rise; Sule and Bello stop digging to watch.
 
 **Want:** the storming handled without factions $=$ ?
 
-The leader stops the argument becoming positions by returning everyone to the shared facts: the master schedule (lesson 36) with the second gate priced as overtime or a later finish (lesson 24), the paint-batch constraint Yusuf raised — which is real — and the Friday closing time. The team agrees: gate hung by Mrs Eze on day $6$ morning while Yusuf paints the fence section already up, second coat on both after, Chiamaka's Friday run moved to Thursday.
+The leader stops the argument becoming positions by returning everyone to the shared facts: the master schedule ([[planning-and-scheduling/36-the-master-schedule|lesson 36]]) with the second gate priced as overtime or a later finish ([[planning-and-scheduling/24-crashing-1|lesson 24]]), the paint-batch constraint Yusuf raised — which is real — and the Friday closing time. The team agrees: gate hung by Mrs Eze on day $6$ morning while Yusuf paints the fence section already up, second coat on both after, Chiamaka's Friday run moved to Thursday.
 
 Storming was not suppressed; it was *harvested*. Both objections carried information (paint batches, yard hours) that a harmonious silence would have buried until day $9$.
 
 ## Worked example 3: keeping the team working through rain
 <!-- bite: 932fbeef-2839-4f64-a239-781c7ded9787 -->
 
-**The situation.** Day $7$. Rain has cost a day (lesson 40, worked example 4's trigger fired). The smoothed plan (lesson 29) is broken, two diggers are wet and quiet at break, and the owner is calling daily.
+**The situation.** Day $7$. Rain has cost a day ([[planning-and-scheduling/40-leadership-and-project-management|lesson 40]], worked example 4's trigger fired). The smoothed plan ([[planning-and-scheduling/29-smoothing-and-levelling|lesson 29]]) is broken, two diggers are wet and quiet at break, and the owner is calling daily.
 
 **Want:** the keeping-working moves $=$ ?
 
@@ -90,18 +90,18 @@ Keeping a team working is mostly this unglamorous loop: honest dates, kept rhyth
 ## Common pitfalls
 <!-- bite: 7f1cf2a0-686a-4b18-8429-b5987bb18b74 -->
 
-1. **Hiring headcount and calling it a team.** Allocation (lesson 27) assigns resources; a team also needs named roles, hand-overs and agreements (worked example 1).
+1. **Hiring headcount and calling it a team.** Allocation ([[planning-and-scheduling/27-resources-1|lesson 27]]) assigns resources; a team also needs named roles, hand-overs and agreements (worked example 1).
 2. **Suppressing storming.** Arguments buried on day $4$ reopen as factions on day $9$; surface preferences while they are still cheap to settle.
 3. **Letting norms stay unspoken.** If start times, problem-raising and "done" are not agreed aloud, every member invents their own version.
 4. **Communicating only bad news late.** A revised plan delivered the same morning (worked example 3) keeps trust; silence until the owner calls spends it.
 5. **Praising generally.** "Good work, everyone" lands nowhere; naming Yusuf's recovered morning makes the behaviour repeatable.
-6. **Forgetting the team disperses.** Temporary teams need their agreements written down (lesson 42's charter habit helps), or every borrowed member re-litigates them.
+6. **Forgetting the team disperses.** Temporary teams need their agreements written down ([[planning-and-scheduling/42-partnering|lesson 42]]'s charter habit helps), or every borrowed member re-litigates them.
 
 ## Limits: stages are a map, not a timetable
 <!-- bite: b6667f8d-1339-43d7-bdee-f4f15c3c4b25 -->
 
 - **Teams loop as well as progress.** A new member, a major scope change or a serious dispute can throw a performing team back into storming overnight; the stages describe tendencies, not guarantees.
-- **Small projects compress everything.** On a $12$-day fence the four stages run in days, and the leader's moves in lesson 40 must be sequenced accordingly — forming and storming cannot wait for a monthly review.
+- **Small projects compress everything.** On a $12$-day fence the four stages run in days, and the leader's moves in [[planning-and-scheduling/40-leadership-and-project-management|lesson 40]] must be sequenced accordingly — forming and storming cannot wait for a monthly review.
 - **People outlast structures.** Roles and norms organise work, but trust, fatigue and morale — the things worked example 3 manages — are not in the histogram. The loading profile tells you how many; managing tells you whether they will still be there at $7$ a.m. in the rain.
 
 ## Check your understanding
@@ -146,7 +146,7 @@ Try each one before you open the answer.
    </details>
 
 4. <!-- q: open id="5dc960d9" -->
-   Why is a histogram of workers (lesson 27) not yet a team?
+   Why is a histogram of workers ([[planning-and-scheduling/27-resources-1|lesson 27]]) not yet a team?
    <details><summary>Answer</summary>
 
    The histogram assigns numbers of people to days; it does not name roles, hand-overs, working agreements or trust. A team exists when those people know their packages, their successors, and how they will raise problems — forming and norming, not loading.
@@ -194,6 +194,6 @@ You can form a crew with named hand-overs, storm its first disagreements into ag
 
 **Level:** Intermediate. **Covers:** building a project team and keeping it working — forming, storming, norming and performing traced on the fence crew, with roles, a harvested dispute, and recovery after rain.
 
-**Where it sits:** lesson 41 of 41, in part 8 (other planning tools).
+**Where it sits:** in part 8 (other planning tools).
 
 **Source:** planned from the SSG 521 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide; the stub's brief was *building a team and keeping it working*. Written 2026-12-13 from that brief as traced scenarios on the fence crew, with the four-stages picture drawn by `scripts/diagrams/planning_scheduling.py`.

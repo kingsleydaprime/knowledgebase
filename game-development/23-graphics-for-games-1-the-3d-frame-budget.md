@@ -195,7 +195,7 @@ You can split a frame between CPU and GPU, find which side is slow, and name the
 ## About this lesson
 <!-- bite: 1b697fcd-0cfb-4597-9b6c-ed48c90b2fcf -->
 
-- **Level:** intermediate. Core lesson 23 of [[game-development/index|Game Development]].
+- **Level:** intermediate. A core lesson of [[game-development/index|Game Development]].
 - **Rewritten:** 2026-12-09, from the August 2026 note "Graphics for Games" (it was note 03, then 20), split into two lessons with worked examples and pictures.
 - **Checked:** the 63 stalls, 44 of 400 trees, the LOD picks and the pixel counts are asserted by `scripts/diagrams/gamedev3d.py`. The 0.02 ms per draw call is an assumed figure for the example, not a measurement.
 - **Source:** checked against the [roadmap.sh game developer roadmap](https://roadmap.sh/game-developer) and the Three.js documentation.

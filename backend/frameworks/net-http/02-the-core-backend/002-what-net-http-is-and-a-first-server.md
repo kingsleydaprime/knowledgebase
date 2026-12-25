@@ -411,5 +411,5 @@ Right now our menu is written straight into the code, and there's only one way t
 <!-- bite: e1990d5f-9e7d-474e-9618-f47f5261eb04 -->
 
 - **Not run yet:** brought to the standard on 2026-12-11 (question line, pictures, quiz) without running the code again.
-- **Level:** Beginner. Lesson 02 of the [[backend/frameworks/net-http/index|net/http]] subject, which teaches the whole backend course by building one app, Mama Put API, in Go. Written for Go 1.24 or later.
+- **Level:** Beginner. Part of the [[backend/frameworks/net-http/index|net/http]] subject, which teaches the whole backend course by building one app, Mama Put API, in Go. Written for Go 1.24 or later.
 - **History:** rewritten in November 2026 from an older reference note, "`net/http` in Depth". The project setup moved to Installing and Setting Up net/http on 2026-12-11.

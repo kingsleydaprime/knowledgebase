@@ -322,5 +322,5 @@ Calls to an unwell API now fail fast, the receipts that can go out do, and the o
 <!-- bite: 1588f2e9-b47a-4a34-8ff5-5f259ebd962f -->
 
 - **Not run yet:** brought to the standard on 2026-12-12 (question line, pictures, tagged quiz) without running the code again. Live checks are in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`.
-- **Level:** Advanced. Lesson 69, part 2 of 3 on calling other services safely, in [[backend/frameworks/net-http/index|net/http]]. Covers a generic circuit breaker with gobreaker that counts only "unwell" errors and ignores cancellations, the order of deadline, breaker and retries, fallbacks and a small cache, and bulkheads.
+- **Level:** Advanced. Part 2 of 3 on calling other services safely, in [[backend/frameworks/net-http/index|net/http]]. Covers a generic circuit breaker with gobreaker that counts only "unwell" errors and ignores cancellations, the order of deadline, breaker and retries, fallbacks and a small cache, and bulkheads.
 - **History:** part 2 of the old lesson *Calling Other Services Safely*, split on 2026-12-10 without re-checking the content; brought to the standard on 2026-12-12.

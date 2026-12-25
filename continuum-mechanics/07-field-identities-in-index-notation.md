@@ -76,7 +76,7 @@ $(u_kv_k)_{,i} = u_{k,i}v_k + u_kv_{k,i}$. The first term is $(\operatorname{gra
 **Proof:** the $(i, l)$ component of the left side is the derivative of $(\mathbf{u}\times\mathbf{v})_i = \epsilon_{ijk}u_jv_k$:
 
 1. $(\epsilon_{ijk}u_jv_k)_{,l} = \epsilon_{ijk}u_{j,l}v_k + \epsilon_{ijk}u_jv_{k,l}$ (product rule).
-2. Second term: $(\mathbf{u}\times)_{ik} = \epsilon_{ijk}u_j$ (lesson 04), so $\epsilon_{ijk}u_jv_{k,l} = (\mathbf{u}\times)_{ik}(\operatorname{grad}\mathbf{v})_{kl} = [(\mathbf{u}\times)\operatorname{grad}\mathbf{v}]_{il}$.
+2. Second term: $(\mathbf{u}\times)_{ik} = \epsilon_{ijk}u_j$ ([[continuum-mechanics/04-dyads-components-and-decompositions|lesson 04]]), so $\epsilon_{ijk}u_jv_{k,l} = (\mathbf{u}\times)_{ik}(\operatorname{grad}\mathbf{v})_{kl} = [(\mathbf{u}\times)\operatorname{grad}\mathbf{v}]_{il}$.
 3. First term: swap $j$ and $k$ in $\epsilon$, which flips its sign: $\epsilon_{ijk}u_{j,l}v_k = -\epsilon_{ikj}v_ku_{j,l} = -(\mathbf{v}\times)_{ij}(\operatorname{grad}\mathbf{u})_{jl}$.
 4. Together: $[(\mathbf{u}\times)\operatorname{grad}\mathbf{v} - (\mathbf{v}\times)\operatorname{grad}\mathbf{u}]_{il}$. ∎
 

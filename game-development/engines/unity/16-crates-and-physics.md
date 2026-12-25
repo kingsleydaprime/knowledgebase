@@ -9,7 +9,7 @@ id: d2c193bc-7dd9-4ff7-83fa-088e08268eb1
 ## Before you start
 <!-- bite: 93f0c9b4-a1c8-46f6-b02d-0c56ceb6c9f5 -->
 
-You have lesson 15's market: Ada runs camera-relative among static stall colliders. [[game-development/26-physics-engines|Core lesson 26]] compared body types; the Canvas build's lesson 26 uses Rapier's three bodies for exactly this scene.
+You have [[game-development/engines/unity/15-a-third-person-character-and-camera|lesson 15]]'s market: Ada runs camera-relative among static stall colliders. [[game-development/26-physics-engines|Core lesson 26]] compared body types; the Canvas build's [[game-development/libraries/canvas-threejs/27-crates-and-a-physics-engine|lesson 27]] uses Rapier's three bodies for exactly this scene.
 
 After this lesson you will be able to:
 
@@ -187,6 +187,6 @@ You're done when the stack settles beside the spawn, a walk into a crate shoves 
 ## About this lesson
 <!-- bite: 3be361b6-db23-4a97-b956-ca565aabb0fa -->
 
-- **Not run yet:** written from memory of Unity 6 and not run in the editor, so menu names may differ a little between versions. The Canvas build's Rapier crates (lesson 26 there) are the design reference; body-kind rules are [[game-development/26-physics-engines|core lesson 26]].
-- **Level:** beginner. Lesson 16 of [[game-development/engines/unity/index|Unity]].
+- **Not run yet:** written from memory of Unity 6 and not run in the editor, so menu names may differ a little between versions. The Canvas build's Rapier crates ([[game-development/libraries/canvas-threejs/27-crates-and-a-physics-engine|lesson 27]] there) are the design reference; body-kind rules are [[game-development/26-physics-engines|core lesson 26]].
+- **Level:** beginner. Part of [[game-development/engines/unity/index|Unity]].
 - **Written:** 2026-12-12.

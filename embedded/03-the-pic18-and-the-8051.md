@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What these two chips are
 <!-- bite: 54170762-1de3-4796-8691-34c8f095275b -->
 
-Lesson 02 listed four microcontroller families. What is inside two of them? The **PIC18F452** is an 8-bit RISC, Harvard microcontroller: 32 KB of Flash for the program, 1536 bytes of RAM, 256 bytes of EEPROM, five I/O ports, four timers, a 10-bit ADC and serial ports, in a 40-pin package. The **8051** is an older 8-bit CISC microcontroller, first made by Intel in 1980 and still made, in improved forms, by many companies.
+[[embedded/02-microprocessors-microcontrollers-and-single-board-computers|Lesson 02]] listed four microcontroller families. What is inside two of them? The **PIC18F452** is an 8-bit RISC, Harvard microcontroller: 32 KB of Flash for the program, 1536 bytes of RAM, 256 bytes of EEPROM, five I/O ports, four timers, a 10-bit ADC and serial ports, in a 40-pin package. The **8051** is an older 8-bit CISC microcontroller, first made by Intel in 1980 and still made, in improved forms, by many companies.
 
 ## Think of it like this
 <!-- bite: ce94c38b-cd0e-47b4-9121-158215918b15 -->
@@ -55,7 +55,7 @@ Where it stops matching: the switches are memory addresses. The CPU sets them wi
 
 ![Block diagram of the PIC18F452: program Flash (32 KB) and stack on the left, the CPU with W register and ALU in the middle, data RAM (1536 bytes of GPRs and SFRs) and EEPROM (256 bytes) on the right, and a data bus along the bottom to ports A to E, timers 0 to 3, the 10-bit ADC, USART, MSSP, CCP and the watchdog and oscillator.](images/ssg434-pic18.svg)
 
-Flash and RAM are on different buses: that is the Harvard architecture from lesson 02.
+Flash and RAM are on different buses: that is the Harvard architecture from [[embedded/02-microprocessors-microcontrollers-and-single-board-computers|lesson 02]].
 
 ## Special function registers
 <!-- bite: ca4d74eb-e7e5-4a4e-bacb-772d4a4ae21e -->
@@ -72,7 +72,7 @@ A **special function register** (SFR) is a register at a fixed address in data m
 | 8051 | SCON, SBUF | serial port control and data |
 | 8051 | IE, IP | interrupt enables and priorities |
 
-On the 8051 the SFRs sit at data addresses 0x80 to 0xFF; on the PIC18 at 0xF80 to 0xFFF. Lesson 12 shows how C code reaches them.
+On the 8051 the SFRs sit at data addresses 0x80 to 0xFF; on the PIC18 at 0xF80 to 0xFFF. [[embedded/12-registers-and-memory-mapped-peripherals|Lesson 12]] shows how C code reaches them.
 
 ## The 8051's features
 <!-- bite: d60423d1-ff81-489b-92ea-0b0bee3e0887 -->

@@ -281,4 +281,4 @@ But when the API is down for minutes, not milliseconds, every call still waits i
 ## About this lesson
 <!-- bite: d156d301-3284-47f1-8556-97cd2ee84f81 -->
 
-**Level:** Advanced. Lesson 67, part 1 of 3 on calling other services safely, in [[backend/frameworks/express/index|Express]]. Covers cascading failures and why slow dependencies are worse than dead ones, deadlines on every call through one helper and passing the remaining time on, and when and how to retry (safe operations, temporary errors, few attempts, backoff and jitter, counting retries across layers). Split from the single "Calling Other Services Safely" lesson on 2026-12-10.
+**Level:** Advanced. Part 1 of 3 on calling other services safely, in [[backend/frameworks/express/index|Express]]. Covers cascading failures and why slow dependencies are worse than dead ones, deadlines on every call through one helper and passing the remaining time on, and when and how to retry (safe operations, temporary errors, few attempts, backoff and jitter, counting retries across layers). Split from the single "Calling Other Services Safely" lesson on 2026-12-10.

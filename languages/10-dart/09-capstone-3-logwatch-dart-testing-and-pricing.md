@@ -40,7 +40,7 @@ Logwatch-dart so far: $7$ valid entries and $1$ refused over the $8$-line fixtur
 ## Terms used in this lesson
 <!-- bite: 8afa00a8-9541-4c97-b011-1d2d632fa93b -->
 
-1. **Test-group spec**: The set of expectations this capstone pins before any run: named groups, a `setUp` that builds each test's world fresh, and modelled counts each test body must reproduce. The spec is fragments over the model, in lesson 05's shapes.
+1. **Test-group spec**: The set of expectations this capstone pins before any run: named groups, a `setUp` that builds each test's world fresh, and modelled counts each test body must reproduce. The spec is fragments over the model, in [[languages/10-dart/05-testing-and-errors|lesson 05]]'s shapes.
 2. **`setUp` freshness**: The rule that the world is rebuilt before every test, so a call count starts at $0$ again each time because the fake api object itself is new — not because anybody reset a counter by hand.
 3. **Modelled verdict**: The pass or fail a fragment earns against the diagram script's model. $7$ valid against an expectation of $7$ is a modelled pass; no test runner produced it.
 4. **Pricing pass**: Counting what a defined trace creates — strings, buffers, modelled units — as the price shape of a programme. A price here is an operation count over a stated trace, never a measured byte total.
@@ -70,7 +70,7 @@ The spec's expectations, each one a capstone 1 or 2 model count restated as some
 ## Step 1 continued: the test-group fragment
 <!-- bite: d3990599-44d2-473b-bb09-eb760040fe3f -->
 
-The spec as a labelled fragment in lesson 05's `group` and `setUp` shapes, leaning on the fake repository from that lesson — written not run, with modelled verdicts stated under it:
+The spec as a labelled fragment in [[languages/10-dart/05-testing-and-errors|lesson 05]]'s `group` and `setUp` shapes, leaning on the fake repository from that lesson — written not run, with modelled verdicts stated under it:
 
 ```dart
 // Fragment — written not run; expected counts are the model's verdicts.
@@ -205,7 +205,7 @@ Build the same $5$ lines into one buffer:
 ## Common pitfalls and traps
 <!-- bite: eb836e29-1c4e-4513-bd8e-90de1e8856e9 -->
 
-1. **Resetting a shared fake instead of rebuilding it.** Freshness that comes from zeroing a counter on one shared object is one forgotten reset away from leaking state between tests. `setUp` building a new fake per test — lesson 05's shape — makes the leak structurally impossible.
+1. **Resetting a shared fake instead of rebuilding it.** Freshness that comes from zeroing a counter on one shared object is one forgotten reset away from leaking state between tests. `setUp` building a new fake per test — [[languages/10-dart/05-testing-and-errors|lesson 05]]'s shape — makes the leak structurally impossible.
 2. **Asserting a modelled verdict as a run result.** "The cache test passes with $1$ call" is true of the model and unwritten of any runner. Saying it as observed test output invents a run no machine made; the honest sentence names the modelled verdict.
 3. **Quoting the buffer's $0$ intermediates as zero allocations.** The $0$ counts intermediate strings the trace creates as values. The buffer's own internal growth is real allocation beside that $0$, named as the omission — a profiler, not this count, prices it.
 4. **Claiming coverage from modelled arms hit.** Tests whose expectations match the model have hit $0$ measured percent of anything. No coverage collector ran here, and no percentage appears in this lesson for exactly that reason.
@@ -285,7 +285,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   $1$ — the first get calls through and caches; the second is served from the cache, lesson 05's trace restated in the spec.
+   $1$ — the first get calls through and caches; the second is served from the cache, [[languages/10-dart/05-testing-and-errors|lesson 05]]'s trace restated in the spec.
 
    </details>
 
@@ -327,7 +327,7 @@ Try each one before you open the answer.
 ## Gathering, stated plainly
 <!-- bite: c4a8a55d-fa83-4ed8-8d90-87045aaee849 -->
 
-The capstone's three lessons gathered by name, and this closing one states the full list once: the record entry and null refusal from lesson 02 and the maybe snippet, the materialised pipeline with `fold` and `groupBy` from lesson 03, the fetch units, stream habit and isolate copy from lesson 04, the sealed `Result`, the fake repository and the `group` and `setUp` shapes from lesson 05, and the generated-member discipline whose absence the record entry respects from lesson 06. Capstone 1 added the CLF contract and the one-pass aggregate; capstone 2 added the stub fetch, the copy boundary and the atomic steps; this lesson added the spec and the price. Nothing arrived unnamed, no folder was ever claimed, and every mechanism above stands as a fragment over an asserted model — which is the honest shape of the whole build on this machine.
+The capstone's three lessons gathered by name, and this closing one states the full list once: the record entry and null refusal from [[languages/10-dart/02-types-and-null-safety|lesson 02]] and the maybe snippet, the materialised pipeline with `fold` and `groupBy` from [[languages/10-dart/03-classes-and-collections|lesson 03]], the fetch units, stream habit and isolate copy from [[languages/10-dart/04-async-and-isolates|lesson 04]], the sealed `Result`, the fake repository and the `group` and `setUp` shapes from [[languages/10-dart/05-testing-and-errors|lesson 05]], and the generated-member discipline whose absence the record entry respects from [[languages/10-dart/06-tooling-and-codegen|lesson 06]]. Capstone 1 added the CLF contract and the one-pass aggregate; capstone 2 added the stub fetch, the copy boundary and the atomic steps; this lesson added the spec and the price. Nothing arrived unnamed, no folder was ever claimed, and every mechanism above stands as a fragment over an asserted model — which is the honest shape of the whole build on this machine.
 
 ## Tradeoffs, limits and extensions
 <!-- bite: b9e44fa9-3ee5-4282-8040-5abe31fc4aa0 -->
@@ -353,4 +353,4 @@ Logwatch-dart is closed: parsed, aggregated, fetched, summed across a copy bound
 
 - **Not run yet:** no Dart or Flutter toolchain exists on the authoring machine (one bounded recheck: `which dart flutter` found nothing; `/opt/flutter/bin/dart`, `~/flutter/bin/dart`, `~/.pub-cache/bin/dart` and `/usr/lib/dart/bin/dart` do not exist; nothing was installed or downloaded), so every programme above is what it should do when compiled and run, modelled in `scripts/diagrams/dart_course.py` (fixture facts $7$ valid, $1$ refused, $2650$ bytes, `/menu` first at $2000$, hosts $2500$, $150$, $0$; fetch units $9$ sequential against $\max = 4$ waited; isolate $2$ messages, $0$ shared references, reply $2650$; atomic steps $3$, renames $1$, temp files left $0$; test freshness $3$ setups with api counts $1$, $1$, $1$ and the uncached contrast $6$; report concatenation $5$ creations at lengths $11$, $22$, $34$, $46$, $55$ against `StringBuffer` $1$ buffer, $5$ writes, $1$ `toString()`, final length $55$) — asserted there before drawing, not observed Dart behaviour, and the picture is titled modelled-not-measured. "Extraction" in this lesson means exactly one thing: the lesson fences' modelled traces re-verified by re-running those script models — no Dart extraction, compilation or test run happened or could happen without a binary, and no such run is claimed anywhere on this page. The test spellings are labelled fragments with modelled verdicts over the capstone contracts; no `dart test` executed them, no coverage collector measured a percentage, and no profiler priced a byte — internal buffer growth is the named omission beside the buffer's $0$ intermediates, and isolate scheduling and allocation behaviour beyond the modelled traces stay labelled reference. The subject's honest note stands unupgraded: `[reference]`, mobile depth owned by [[mobile/index|the mobile track]], performance modelled-not-measured, Dart-for-Flutter framing preserved. A LIVE-style queue entry for this subject puts the spec's expected counts, the $3$-setup freshness trace and the allocation pair (concatenation against `StringBuffer`) first among this lesson's risks on the first real compile-and-run.
 - **Level:** Advanced. Capstone 3 of 3 in [[languages/10-dart/index|Dart]]: testing and pricing close the independent assembly. `[reference]` — read from sources rather than learned through shipped production experience; modelled traces do not turn that into run evidence.
-- **Sources:** the Dart subject's lessons 05 and 06 and capstones 1–2 of this subject (reference, Aug 2026).
+- **Sources:** the Dart subject's [[languages/10-dart/05-testing-and-errors|lesson 05]] and [[languages/10-dart/06-tooling-and-codegen|lesson 06]] and capstones 1–2 of this subject (reference, Aug 2026).

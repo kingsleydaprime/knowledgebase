@@ -43,11 +43,11 @@ Where the analogy stops: a worker reaches exactly what the framework lets it rea
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Security comes first.** Kore runs its workers separated from each other with as few rights as possible, so one broken request does less harm (lesson 002).
-2. **Routes live in a config file.** The config lists each address and the C function that handles it (lesson 003).
-3. **Input is checked by validators.** Rules in the config check each parameter before your handler sees it (lessons 007 and 008).
-4. **PostgreSQL support is built in.** Kore talks to the database without blocking the worker while it waits (lessons 011 to 013).
-5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 015 and 016).
+1. **Security comes first.** Kore runs its workers separated from each other with as few rights as possible, so one broken request does less harm ([[backend/frameworks/kore/02-the-core-backend/002-kore|lesson 002]]).
+2. **Routes live in a config file.** The config lists each address and the C function that handles it ([[backend/frameworks/kore/02-the-core-backend/003-routing|lesson 003]]).
+3. **Input is checked by validators.** Rules in the config check each parameter before your handler sees it ([[backend/frameworks/kore/02-the-core-backend/007-validation-1|lesson 007]] and [[backend/frameworks/kore/02-the-core-backend/008-validation-2|lesson 008]]).
+4. **PostgreSQL support is built in.** Kore talks to the database without blocking the worker while it waits ([[backend/frameworks/kore/02-the-core-backend/011-data-with-postgres-1|lesson 011]] to [[backend/frameworks/kore/02-the-core-backend/013-data-with-postgres-3|lesson 013]]).
+5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment ([[backend/frameworks/kore/02-the-core-backend/015-transactions-and-isolation-1|lesson 015]] and [[backend/frameworks/kore/02-the-core-backend/016-transactions-and-isolation-2|lesson 016]]).
 
 ## What you'll learn in this subject
 <!-- bite: 9fb03344-3b68-46eb-afdb-2f867b0c31f3 -->

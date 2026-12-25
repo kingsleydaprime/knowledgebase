@@ -13,7 +13,7 @@ Some messages will never succeed however often they're tried: a text to the phon
 
 A **dead-letter queue** (DLQ) is the way out. After a message has failed too often, or failed in a way retrying can't fix, the broker moves it to a separate queue. The main queue keeps flowing, and the dead letter waits there, with a note of why it died, for a person to look at.
 
-Lesson 02 had one as a `failed` status, and Service Bus gives every queue one. In RabbitMQ you set it up yourself. This lesson does that, after first watching what happens without one.
+[[backend/10-messaging-and-async/02-queues-and-workers-2/index|Lesson 02]] had one as a `failed` status, and Service Bus gives every queue one. In RabbitMQ you set it up yourself. This lesson does that, after first watching what happens without one.
 
 ## Before you start
 <!-- bite: 898f1676-d019-433a-b0c6-5cb87783f53e -->

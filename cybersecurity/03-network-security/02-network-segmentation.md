@@ -85,7 +85,7 @@ The rule for placing a machine: **put it with the things that have the same peop
 Splitting a network into zones does nothing by itself. The power comes from what sits *between* the zones: a firewall that every cross-zone packet has to pass. That's a **choke point**, and it's useful twice.
 
 1. **It enforces.** "The DMZ may reach the database on 5432 only, and only from the app" is one rule at the choke point.
-2. **It watches.** All cross-zone traffic goes through one place, so it's the perfect spot to log and alert. A web server suddenly trying to reach the payroll server on 445 is a loud signal, if someone is watching the choke point (lesson 04).
+2. **It watches.** All cross-zone traffic goes through one place, so it's the perfect spot to log and alert. A web server suddenly trying to reach the payroll server on 445 is a loud signal, if someone is watching the choke point ([[cybersecurity/03-network-security/04-intrusion-detection-and-prevention|lesson 04]]).
 
 In an office, zones are usually VLANs on the switches, and the choke point is the router or firewall between them. On your VPS, the same idea is built with Docker networks, which is the worked example.
 
@@ -159,7 +159,7 @@ That last part matters more than it looks. A lot of attacks need the compromised
 
 1. **Zones with "allow all" between them.** Two VLANs with an any-to-any rule are one flat network with two names. The rules between zones are the segmentation.
 2. **The forgotten bridge.** A machine with a leg in two zones (a jump box, a monitoring server, the `app` above) is a bridge. Guard it like the most valuable thing in both zones.
-3. **Publishing the database "just for debugging".** One `ports: ["5432:5432"]` added to the `db` service undoes the whole design, and, from lesson 01, Docker's published ports skip UFW too.
+3. **Publishing the database "just for debugging".** One `ports: ["5432:5432"]` added to the `db` service undoes the whole design, and, from [[cybersecurity/03-network-security/01-firewalls|lesson 01]], Docker's published ports skip UFW too.
 4. **Segmenting and never watching.** The choke point is the best place to spot lateral movement. If nobody logs it, the attacker walks past the one spot you could have seen them.
 5. **Forgetting home networks.** Your smart TV and your work laptop on the same Wi-Fi is a flat network. Most home routers offer a guest network; IoT belongs there.
 

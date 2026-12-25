@@ -6,7 +6,7 @@ minutes: 60
 
 # Engineering Economics Checkpoint 2: Comparing Alternatives, Depreciation and Estimation
 
-A 1-hour test on lessons 01 to 19 (Parts 1 to 5), leaning on the newest lessons: present worth, annual worth, rate of return, benefit-cost ratio, the depreciation methods, tax, and cost estimation. Take it when you've finished lesson 19, before Part 6.
+A 1-hour test on [[engineering-economics/01-introduction-to-engineering-economics|lesson 01]] to [[engineering-economics/19-cost-estimation-1|lesson 19]] (Parts 1 to 5), leaning on the newest lessons: present worth, annual worth, rate of return, benefit-cost ratio, the depreciation methods, tax, and cost estimation. Take it when you've finished [[engineering-economics/19-cost-estimation-1|lesson 19]], before Part 6.
 
 **Instructions:** answer **all 22 questions**. The paper is out of 57 marks. Time allowed: **1 hour**; you can pause it. Have paper, a pen and a calculator ready. The short questions are marked for you; for the sketch and the note, mark yourself against the worked answer after you submit. Every question uses fresh numbers, so you apply what you learned rather than remember the lessons' own examples.
 
@@ -290,7 +290,7 @@ Projects A and B are mutually exclusive and both acceptable. The extra investmen
 
 <details><summary>Solution</summary>
 
-B. Incremental IRR checks the *extra* money against the MARR: 18% > 10%, so the bigger project adds value — the same size-blindness cure as lesson 13's worked example 4.
+B. Incremental IRR checks the *extra* money against the MARR: 18% > 10%, so the bigger project adds value — the same size-blindness cure as [[engineering-economics/13-comparing-alternatives-3|lesson 13]]'s worked example 4.
 
 **Revise:** [[engineering-economics/13-comparing-alternatives-3|13 — Comparing Alternatives 3]].
 
@@ -298,4 +298,4 @@ B. Incremental IRR checks the *extra* money against the MARR: 18% > 10%, so the 
 
 ## About this checkpoint
 
-Questions are new, written from lessons 01–19 with fresh numbers, leaning on Parts 3–5 (lessons 11–19 each carry at least one question). Every number is asserted in `check_sweep_numbers_30_38()` in `scripts/diagrams/engineering_economics_sweep.py`; the sketch answer picture (`ee-cp2-bv.svg`) is drawn by the same script.
+Questions are new, written from [[engineering-economics/01-introduction-to-engineering-economics|lesson 01]]–[[engineering-economics/19-cost-estimation-1|lesson 19]] with fresh numbers, leaning on Parts 3–5 ([[engineering-economics/11-comparing-alternatives-1|lesson 11]]–[[engineering-economics/19-cost-estimation-1|lesson 19]] each carry at least one question). Every number is asserted in `check_sweep_numbers_30_38()` in `scripts/diagrams/engineering_economics_sweep.py`; the sketch answer picture (`ee-cp2-bv.svg`) is drawn by the same script.

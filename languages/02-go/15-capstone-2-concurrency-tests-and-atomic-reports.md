@@ -295,7 +295,7 @@ Continued — write, sync, close, rename, and only then marked committed, so the
 ## Step 3: `internal/logwatch/parser_test.go` — part 1: the table
 <!-- bite: 0d83cbcc-906e-403e-ac66-4f2a8aa5fb40 -->
 
-Now the tests — written against Capstone 1's behaviour, before any optimisation exists to break them. The parser test is the table-driven shape from lesson 11: seven cases, names that diagnose, `ok` checked before the value:
+Now the tests — written against Capstone 1's behaviour, before any optimisation exists to break them. The parser test is the table-driven shape from [[languages/02-go/11-testing-and-benchmarking|lesson 11]]: seven cases, names that diagnose, `ok` checked before the value:
 
 ```go
 package logwatch
@@ -916,7 +916,7 @@ Note the fetched lines are in *argument* order (`/a` then `/missing`) although t
 ## Common pitfalls and traps
 <!-- bite: f51eca9c-40d6-4a71-9ef7-c9a022249280 -->
 
-1. **Closing results from a worker.** No worker knows it is last; the next send panics on a closed channel. A coordinator closes after `Wait` — the fan-in rule from lesson 07, now load-bearing.
+1. **Closing results from a worker.** No worker knows it is last; the next send panics on a closed channel. A coordinator closes after `Wait` — the fan-in rule from [[languages/02-go/07-concurrency-patterns|lesson 07]], now load-bearing.
 2. **Unbuffered results with a slow collector.** Workers block on the results channel and the pool's concurrency quietly becomes the collector's pace. Buffer for the job count, or drain by design.
 3. **Trusting arrival order.** Workers finish when they finish. If the output must be in input order, file by index (as here) or sort — never hope.
 4. **Writing the report with `os.WriteFile` directly.** The destination is truncated at open, so a crash mid-write leaves neither old nor new. Temp in the same directory, then rename.

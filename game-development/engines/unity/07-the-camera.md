@@ -9,7 +9,7 @@ id: 80befa7d-92b0-4603-bd89-2b87fba9d078
 ## Before you start
 <!-- bite: 3e09acd2-21ea-4d3f-a4d5-eee61d1b5ae1 -->
 
-You have lesson 06's project: Ada runs and jumps on the `level1.txt` rooftops in a fixed 640 × 352 view, and runs off the right edge of the screen after a few steps. The level is 12.8 × 3.52 units — twice as wide as the view.
+You have [[game-development/engines/unity/06-the-level-as-a-tilemap|lesson 06]]'s project: Ada runs and jumps on the `level1.txt` rooftops in a fixed 640 × 352 view, and runs off the right edge of the screen after a few steps. The level is 12.8 × 3.52 units — twice as wide as the view.
 
 After this lesson you will be able to:
 
@@ -62,7 +62,7 @@ Run right, then step left and right by a few pixels: inside the box the world st
 <!-- bite: 4f80b0bf-be7c-4130-bf31-b81e7b7d8348 -->
 
 1. **Project Settings → Tag Manager → Layers**: name the next free slot (9) `Bounds`.
-2. In `Main.unity`, create an empty GameObject `LevelBounds`, set its **Layer** to Bounds, and add a **Polygon Collider 2D**. Edit its path (the **Edit Collider** button in the Inspector) to the rectangle $(0,0)$ → $(12.8,\ 3.52)$ — the level's pixel size from lesson 06, in units. Leave **Is Trigger** off; Step 4 keeps it out of physics instead.
+2. In `Main.unity`, create an empty GameObject `LevelBounds`, set its **Layer** to Bounds, and add a **Polygon Collider 2D**. Edit its path (the **Edit Collider** button in the Inspector) to the rectangle $(0,0)$ → $(12.8,\ 3.52)$ — the level's pixel size from [[game-development/engines/unity/06-the-level-as-a-tilemap|lesson 06]], in units. Leave **Is Trigger** off; Step 4 keeps it out of physics instead.
 3. **Project Settings → Physics 2D**: in the Layer Collision Matrix, untick every box in the **Bounds** row/column (equivalent to unticking Bounds × Default and Bounds × Ground — the rows for layers Ada and the tiles live on). The shape now exists for the camera only; nothing collides with it.
 4. On `PlayerCam`, **Add Component → Cinemachine Confiner2D**, and set **Bounding Shape 2D** to `LevelBounds`' PolygonCollider2D.
 
@@ -164,5 +164,5 @@ You're done when Ada can be run across the whole level with the view following �
 <!-- bite: a80f88c1-31e8-4411-9bce-945dde723bac -->
 
 - **Not run yet:** written from memory of Unity 6 / Cinemachine 3 and not run, so menu and component names may differ a little between versions (Cinemachine 2 called these Transposer and Confiner). The clamp maths is asserted by `scripts/diagrams/gamedev.py`.
-- **Level:** beginner. Lesson 07 of [[game-development/engines/unity/index|Unity]].
+- **Level:** beginner. Part of [[game-development/engines/unity/index|Unity]].
 - **Written:** 2026-12-12.

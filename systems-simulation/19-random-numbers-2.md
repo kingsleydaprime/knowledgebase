@@ -20,9 +20,9 @@ After this lesson you will be able to:
 ## What the linear congruential method is
 <!-- bite: 440387c4-0206-49ea-90ee-ea1b98cf4019 -->
 
-Lesson 18 said what the numbers must be. But can one multiply really make them? The linear congruential method is the most widely used way to do it.
+[[systems-simulation/18-random-numbers-1|Lesson 18]] said what the numbers must be. But can one multiply really make them? The linear congruential method is the most widely used way to do it.
 
-It needs only a multiply, an add and a "mod" (the remainder after division), so it is very fast. This lesson gives the formula and works it by hand twice. Lesson 20 then shows how to choose the constants so the sequence runs as long as possible before repeating.
+It needs only a multiply, an add and a "mod" (the remainder after division), so it is very fast. This lesson gives the formula and works it by hand twice. [[systems-simulation/20-random-numbers-3|Lesson 20]] then shows how to choose the constants so the sequence runs as long as possible before repeating.
 
 ## Think of it like this
 <!-- bite: ef073710-3d95-45e2-bf3f-9c5c18d182bb -->
@@ -205,8 +205,8 @@ A sequence like this must eventually repeat, because there are only m possible v
 ## Limits: fast, simple, and only as good as its constants
 <!-- bite: 55a71c80-ba82-4df8-ad3b-369a6b9a9173 -->
 
-- **The period cannot beat the dial.** With modulus $m$ there are only $m$ possible values, so the sequence repeats within $m$ steps whatever the constants; lesson 20 makes this precise.
-- **Bad constants pattern visibly.** A careless multiplier can leave the numbers near a line or cycling early, which is what lessons 21–22 test for.
+- **The period cannot beat the dial.** With modulus $m$ there are only $m$ possible values, so the sequence repeats within $m$ steps whatever the constants; [[systems-simulation/20-random-numbers-3|lesson 20]] makes this precise.
+- **Bad constants pattern visibly.** A careless multiplier can leave the numbers near a line or cycling early, which is what [[systems-simulation/21-testing-random-numbers-1|lesson 21]]–[[systems-simulation/22-testing-random-numbers-2|lesson 22]] test for.
 - **Hand moduli are teaching dials.** Real generators use moduli around $2^{31}$ or larger precisely so the coarse steps of worked example 3 disappear.
 
 ## Check your understanding
@@ -326,7 +326,7 @@ You can run the linear congruential method by hand and name its constants. **Nex
 
 **Level:** Beginner. **Covers:** the linear congruential formula, its four constants, mixed and multiplicative versions, and two worked sequences.
 
-**Where it sits:** lesson 19 of 49, in part 4 (random numbers and Monte Carlo).
+**Where it sits:** in part 4 (random numbers and Monte Carlo).
 
 **Source:** the author's own SSG 517 study notes, section 4. The quiz generators are added for this lesson and checked in `scripts/diagrams/systems_simulation.py`.
 

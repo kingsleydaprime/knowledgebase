@@ -299,6 +299,6 @@ You can say when a dummy is needed, add one for uniqueness or for logic, and use
 
 **Level:** Beginner. **Covers:** what a dummy is, the uniqueness and logic reasons, and dummies in calculations, timed through a dummy in three worked examples.
 
-**Where it sits:** lesson 10 of 43, in part 3 (network diagrams). Part 3 of 3 on network diagrams.
+**Where it sits:** in part 3 (network diagrams). Part 3 of 3 on network diagrams.
 
 **Source:** the author's own SSG 513 study notes, sections 3 and 4. The P, Q, R, S example is the standard textbook case, added for this lesson. The diagrams come from `scripts/diagrams/planning_scheduling.py`. Brought to standard on 2026-12-13: an everyday picture, a terms list, three worked examples (uniqueness and logic with durations and event times asserted in the diagram script, including a timed-through-the-dummy picture), pitfalls extended from four to six, a limits section, and a worked-problems set. Existing quiz ids are unchanged.

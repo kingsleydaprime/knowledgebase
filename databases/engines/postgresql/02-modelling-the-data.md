@@ -39,7 +39,7 @@ Think of the schema as the printed form at Mama Put's counter. The form has boxe
 ## Where we stopped
 <!-- bite: 2ac4e304-cae7-4b85-b13e-387a159e1878 -->
 
-Lesson 01 ended with an empty `mama_put` database and a proven connection. Nothing is stored yet: `\dt` shows no tables. This lesson creates all four tables and seeds them with five customers, six dishes, eight orders and seven payments, the dataset every later lesson in this subject uses until it deliberately grows a bigger copy for index work.
+[[databases/engines/postgresql/01-installing-postgresql-and-connecting|Lesson 01]] ended with an empty `mama_put` database and a proven connection. Nothing is stored yet: `\dt` shows no tables. This lesson creates all four tables and seeds them with five customers, six dishes, eight orders and seven payments, the dataset every later lesson in this subject uses until it deliberately grows a bigger copy for index work.
 
 ## Terms used in this lesson
 <!-- bite: d778f614-3f17-46d9-86f8-d7680e623f23 -->
@@ -78,7 +78,7 @@ CREATE TABLE dishes (
 );
 ```
 
-Three choices deserve a slow look. Money is `integer` naira here, whole units only, never a floating type that stores decimals slightly inaccurately. The `UNIQUE` on `phone` says one customer, one phone number row. And `timestamptz` stores the actual moment, offset included, so `created_at` survives being read in another timezone; lesson 03 uses that.
+Three choices deserve a slow look. Money is `integer` naira here, whole units only, never a floating type that stores decimals slightly inaccurately. The `UNIQUE` on `phone` says one customer, one phone number row. And `timestamptz` stores the actual moment, offset included, so `created_at` survives being read in another timezone; [[databases/engines/postgresql/03-querying|lesson 03]] uses that.
 
 ## 2. Orders and payments, with rules between tables
 <!-- bite: a6969b79-a5c0-46ad-8b40-c79a41a3d40f -->
@@ -111,9 +111,9 @@ CREATE TABLE payments (
 );
 ```
 
-`REFERENCES` makes a foreign key: an order's `dish_id` must name a dish that exists, and a dish with orders cannot be deleted from under them. The named constraint `delivery_needs_address` is the counter-form rule from the picture: delivery orders must carry an address. `UNIQUE` on `payments.order_id` says one payment row per order in this teaching schema; real payment providers have attempts and retries, which lesson 10 returns to when the backend arrives.
+`REFERENCES` makes a foreign key: an order's `dish_id` must name a dish that exists, and a dish with orders cannot be deleted from under them. The named constraint `delivery_needs_address` is the counter-form rule from the picture: delivery orders must carry an address. `UNIQUE` on `payments.order_id` says one payment row per order in this teaching schema; real payment providers have attempts and retries, which [[databases/engines/postgresql/10-from-a-backend|lesson 10]] returns to when the backend arrives.
 
-Seed the data now, with the same rows used all subject. Customers Ada Okafor (Lagos), Tunde Bakare (Ibadan), Chioma Eze (Lagos), Musa Bello (Kano) and Ngozi Obi (Enugu); dishes Jollof rice at 1500, Beans and plantain at 1200, Pounded yam and egusi at 2500 but unavailable with zero portions, Suya platter at 2000, Fried rice at 1800 and Moi moi at 900; eight orders across 2026-12-10, one of them cancelled; seven payments. The full seed script is the one the diagram script for this subject mirrors, and lesson 03 queries it directly. Each dish also carries `tags` and `nutrition`, for example Jollof rice with tags `{rice,party}` and nutrition `{"kcal":640,"protein_g":18}`.
+Seed the data now, with the same rows used all subject. Customers Ada Okafor (Lagos), Tunde Bakare (Ibadan), Chioma Eze (Lagos), Musa Bello (Kano) and Ngozi Obi (Enugu); dishes Jollof rice at 1500, Beans and plantain at 1200, Pounded yam and egusi at 2500 but unavailable with zero portions, Suya platter at 2000, Fried rice at 1800 and Moi moi at 900; eight orders across 2026-12-10, one of them cancelled; seven payments. The full seed script is the one the diagram script for this subject mirrors, and [[databases/engines/postgresql/03-querying|lesson 03]] queries it directly. Each dish also carries `tags` and `nutrition`, for example Jollof rice with tags `{rice,party}` and nutrition `{"kcal":640,"protein_g":18}`.
 
 ## 3. Asking inside an array and inside JSONB
 <!-- bite: 0f3769cf-af90-4cc2-9efb-865bf490c63a -->
@@ -250,7 +250,7 @@ Both attempts change nothing, which is the point: the schema held the line befor
 
 - **`jsonb` documents answer containment, not relational joins.** Deep, frequently joined facts belong in columns and tables; `jsonb` suits varying extras such as nutrition facts and preferences.
 - **Arrays are one value, not a table.** There is no foreign key from an array element to a dish. Tags you must join against belong in their own table.
-- **Status as checked text is a teaching schema.** It refuses invented statuses, but renaming a status later is a migration, which lesson 10 teaches.
+- **Status as checked text is a teaching schema.** It refuses invented statuses, but renaming a status later is a migration, which [[databases/engines/postgresql/10-from-a-backend|lesson 10]] teaches.
 - **One payment row per order is simplified.** Real payment attempts repeat; the `UNIQUE` here exists to keep the teaching dataset countable.
 
 ## Check your understanding
@@ -380,4 +380,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 1da3d9da-fb27-4c19-88fe-192934a28dfa -->
 
-**Level:** Beginner. Lesson 02 of the PostgreSQL subject. Covers identity keys, integer money, `timestamptz`, text arrays with the contains and overlap operators, `jsonb` containment and extraction, and `CHECK`, `UNIQUE` and foreign key constraints on the four Mama Put tables. Every query, count and error text here was reproduced on scratch PostgreSQL 16.14 against the seeded dataset (2 rice dishes, 4 overlap matches, 3 dishes over 600 kcal, the three named refusals); lesson commands pin `postgres:17`, and identity values consumed by your own refused inserts will differ from the scratch session's.
+**Level:** Beginner. Part of the PostgreSQL subject. Covers identity keys, integer money, `timestamptz`, text arrays with the contains and overlap operators, `jsonb` containment and extraction, and `CHECK`, `UNIQUE` and foreign key constraints on the four Mama Put tables. Every query, count and error text here was reproduced on scratch PostgreSQL 16.14 against the seeded dataset (2 rice dishes, 4 overlap matches, 3 dishes over 600 kcal, the three named refusals); lesson commands pin `postgres:17`, and identity values consumed by your own refused inserts will differ from the scratch session's.

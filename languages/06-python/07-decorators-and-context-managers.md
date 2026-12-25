@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What decorators and context managers are
 <!-- bite: ff370c11-7a3e-4909-b959-ce024cebc6d0 -->
 
-Lesson 04 ended with functions returning closures that remember captured variables. What happens when the closure a function returns *replaces* the function in its caller's hands? And what happens when the setup and cleanup around a block of code matter as much as the code itself? A decorator wraps a function so every caller gets extra behaviour — logging, timing, retrying, registering a route — without the function's own code changing. A context manager wraps a block so the setup runs on the way in and the cleanup runs on the way out, even when the block raises.
+[[languages/06-python/04-functions-and-scope|Lesson 04]] ended with functions returning closures that remember captured variables. What happens when the closure a function returns *replaces* the function in its caller's hands? And what happens when the setup and cleanup around a block of code matter as much as the code itself? A decorator wraps a function so every caller gets extra behaviour — logging, timing, retrying, registering a route — without the function's own code changing. A context manager wraps a block so the setup runs on the way in and the cleanup runs on the way out, even when the block raises.
 
 ## Think of it like this
 <!-- bite: 2dba0ead-8721-4ec2-93eb-52099fc48be6 -->
@@ -33,7 +33,7 @@ Think of decorator as shrink-wrapping a parcel and context manager as a cloakroo
 ## Where we stopped
 <!-- bite: 253d9f97-80f0-4ca2-b7fc-69b922138bd1 -->
 
-`python-course/` holds the lesson 01–05 scripts, ending with `account.py`, `money.py`, `circle_point.py` and `mro_walk.py`, plus lesson 06's `iterator_trace.py`, `log_pipeline.py` and `running_totals.py`. Nothing in the folder wraps a function or guarantees cleanup yet. This lesson adds four scripts: a wrapping decorator, a retry decorator with arguments, cached `fib`, and a transaction context manager.
+`python-course/` holds the [[languages/06-python/01-installing-and-setting-up-python|lesson 01]]–[[languages/06-python/05-classes-and-the-object-model|lesson 05]] scripts, ending with `account.py`, `money.py`, `circle_point.py` and `mro_walk.py`, plus [[languages/06-python/06-iterators-generators-and-comprehensions|lesson 06]]'s `iterator_trace.py`, `log_pipeline.py` and `running_totals.py`. Nothing in the folder wraps a function or guarantees cleanup yet. This lesson adds four scripts: a wrapping decorator, a retry decorator with arguments, cached `fib`, and a transaction context manager.
 
 ## Terms used in this lesson
 <!-- bite: e8ffa0c4-0081-46e3-90f2-7a8f13359c3b -->
@@ -127,7 +127,7 @@ Read it outside-in, one call at a time. First `retry(times=3)` runs and returns 
 ## Decorators: the ones you will meet
 <!-- bite: aff0f33e-5813-4d53-8ca0-453a4717e765 -->
 
-Fragment — names only, showing the decorations you will keep meeting. `@property`, `@staticmethod` and `@classmethod` are built in and belong to lesson 05's classes; `@dataclass` is there too:
+Fragment — names only, showing the decorations you will keep meeting. `@property`, `@staticmethod` and `@classmethod` are built in and belong to [[languages/06-python/05-classes-and-the-object-model|lesson 05]]'s classes; `@dataclass` is there too:
 
 ```python
 @property                                   # built-in, → note 05
@@ -233,7 +233,7 @@ with ExitStack() as stack:             # a variable number, not known upfront
 
 Beyond files: `threading.Lock`, database transactions and sessions, `tempfile.TemporaryDirectory`, `unittest.mock.patch`, `torch.no_grad()`, changing directory, and any "set something, guarantee it's put back" pattern. `nullcontext` is the do-nothing manager you use when the code path sometimes needs a manager and sometimes doesn't, so both branches share one shape.
 
-**The rule of thumb: if a resource must be released, or a global must be restored, it wants a context manager.** It's the Python answer to what [[languages/05-cpp/04-classes-and-raii|C++ calls RAII]] — with the scope stated explicitly rather than tied to an object's lifetime. Lesson 09 picks up what `__exit__` receives when the body raises.
+**The rule of thumb: if a resource must be released, or a global must be restored, it wants a context manager.** It's the Python answer to what [[languages/05-cpp/04-classes-and-raii|C++ calls RAII]] — with the scope stated explicitly rather than tied to an object's lifetime. [[languages/06-python/09-errors-and-exceptions|Lesson 09]] picks up what `__exit__` receives when the body raises.
 
 **Done when** you can choose between `suppress`, one `with` naming several managers, and an `ExitStack` for a list of paths whose length you don't know yet.
 

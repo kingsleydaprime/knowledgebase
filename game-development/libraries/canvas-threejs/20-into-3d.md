@@ -31,7 +31,7 @@ So the split of work changes. In Rooftop Runner your `draw()` painted every pixe
 
 ![The Market Maze map from above: 12 by 10 cells of 2 m, stalls in brown, five shopping-list items, Ada top-left, a goat, and the exit at the bottom](../../images/gd3-market-map.svg)
 
-Lessons 20 to 31 build it one piece at a time, the same way lessons 02 to 19 built Rooftop Runner.
+[[game-development/libraries/canvas-threejs/20-into-3d|Lesson 20]] to [[game-development/libraries/canvas-threejs/31-shipping-market-maze|lesson 31]] build it one piece at a time, the same way [[game-development/libraries/canvas-threejs/02-your-first-frame|lesson 02]] to [[game-development/libraries/canvas-threejs/19-shipping-rooftop-runner|lesson 19]] built Rooftop Runner.
 
 ## Terms used in this lesson
 <!-- bite: edf58664-bbb8-4bc2-a40d-392e9280fc53 -->
@@ -54,7 +54,7 @@ npm install three@0.170.0
 npm install --save-dev @types/three@0.170.0
 ```
 
-Clear out the starter files as in lesson 02. Then copy `loop.ts` from Rooftop Runner into `src/`. The fixed timestep doesn't care whether the world is flat or not.
+Clear out the starter files as in [[game-development/libraries/canvas-threejs/02-your-first-frame|lesson 02]]. Then copy `loop.ts` from Rooftop Runner into `src/`. The fixed timestep doesn't care whether the world is flat or not.
 
 **Done when** `npm run dev` opens a blank page with no errors in the browser console.
 
@@ -129,7 +129,7 @@ market-maze/
 
 1. **A black or empty page.** The camera is inside the box or looking away from it. Check `camera.position` and `lookAt`.
 2. **A squashed box.** The camera's aspect ratio doesn't match the canvas. Use the same width and height in both.
-3. **Turning in `frame`, not in the step.** Then the box spins faster on a faster screen, the bug lesson 03 fixed.
+3. **Turning in `frame`, not in the step.** Then the box spins faster on a faster screen, the bug [[game-development/libraries/canvas-threejs/03-the-game-loop-1|lesson 03]] fixed.
 
 ## Check your understanding
 <!-- bite: 18b64b39-1985-4c1c-99c8-eed123ec99eb -->
@@ -172,6 +172,6 @@ You're done when the box turns at the same speed on any screen.
 <!-- bite: d0b16814-9951-4486-8ea7-775903822bb2 -->
 
 - **Not run yet:** the browser steps haven't been run, so what the page shows is what it should show. Listed in labs/README.md under "Market Maze in the browser".
-- **Level:** intermediate. Lesson 20 of 31, the first on Market Maze, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
+- **Level:** intermediate. The first on Market Maze, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Checked:** the quiz numbers are asserted by `scripts/diagrams/gamedev3d.py`.
 - **Written:** 2026-12-09.

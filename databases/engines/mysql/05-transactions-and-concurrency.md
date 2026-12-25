@@ -37,7 +37,7 @@ Think of two cashiers at Mama Put's pass, each with a notepad. Session A's notep
 ## Where we stopped
 <!-- bite: 6a72d6d0-bb16-43a8-b365-08cce363a995 -->
 
-Lesson 04 ended with plan shapes over the big copy and the small seeded tables untouched by contention. This lesson returns to the seeded `dishes` table and puts two sessions on it: dish 4 with 12 portions of Suya platter ready to be promised twice by two rush-hour terminals. The seeded `orders` table's customer 3 keys will serve as the gap-lock territory.
+[[databases/engines/mysql/04-indexes|Lesson 04]] ended with plan shapes over the big copy and the small seeded tables untouched by contention. This lesson returns to the seeded `dishes` table and puts two sessions on it: dish 4 with 12 portions of Suya platter ready to be promised twice by two rush-hour terminals. The seeded `orders` table's customer 3 keys will serve as the gap-lock territory.
 
 ## Terms used in this lesson
 <!-- bite: 7ffeba0c-7404-4d52-a8dd-13d7d93a91de -->
@@ -61,7 +61,7 @@ COMMIT;
 
 `BEGIN` spells the same start. `ROLLBACK` undoes everything since the start, and a savepoint names a smaller undo point inside the block — `SAVEPOINT name`, `ROLLBACK TO SAVEPOINT name`, `RELEASE SAVEPOINT name` — for the risky middle step of a long unit of work. Turning autocommit off for a session, `SET autocommit = 0`, makes every statement join an open transaction until an explicit `COMMIT`, which is convenient in scripts and a trap in servers: a forgotten commit leaves locks held indefinitely.
 
-One exception must be burned in before any migration work: DDL statements cause an implicit commit in MySQL. A migration that mixes schema change and data change inside one supposed transaction is not atomic, however the code reads. Lesson 10 builds its migration discipline on exactly that fact.
+One exception must be burned in before any migration work: DDL statements cause an implicit commit in MySQL. A migration that mixes schema change and data change inside one supposed transaction is not atomic, however the code reads. [[databases/engines/mysql/10-from-a-backend-1|Lesson 10]] builds its migration discipline on exactly that fact.
 
 ## 2. The four isolation levels, InnoDB's way
 <!-- bite: 5c1009cd-b99c-4521-a8da-e304383b5a92 -->
@@ -86,14 +86,14 @@ SET portions_left = portions_left - 3
 WHERE id = 4 AND portions_left >= 3;
 ```
 
-For job queues, the reference's favourite spelling earns its place: append `FOR UPDATE SKIP LOCKED` to a claim query and each worker takes a different pending row instead of queueing behind the first. Its sibling `NOWAIT` fails immediately when the lock is held, trading a wait for an error the caller can route elsewhere. Both are textbook InnoDB spellings in the 8 line; their exact error shapes in a live trace are queued. A lock waiter is bounded by `innodb_lock_wait_timeout`, whose textbook default is 50 seconds, after which the waiting transaction is rolled back with a lock-wait error — a setting lesson 09 reads from the ledger rather than trusts from memory.
+For job queues, the reference's favourite spelling earns its place: append `FOR UPDATE SKIP LOCKED` to a claim query and each worker takes a different pending row instead of queueing behind the first. Its sibling `NOWAIT` fails immediately when the lock is held, trading a wait for an error the caller can route elsewhere. Both are textbook InnoDB spellings in the 8 line; their exact error shapes in a live trace are queued. A lock waiter is bounded by `innodb_lock_wait_timeout`, whose textbook default is 50 seconds, after which the waiting transaction is rolled back with a lock-wait error — a setting [[databases/engines/mysql/09-operating-it|lesson 09]] reads from the ledger rather than trusts from memory.
 
 ## 4. Deadlocks: detected, victimised, retried whole
 <!-- bite: 6ba1e59e-58e9-41e2-b7d3-a51688a2afc6 -->
 
 When two transactions lock in opposite orders, each can end up holding what the other wants. InnoDB detects the cycle, chooses a victim, rolls it back and reports deadlock error 1213. The application contract is non-negotiable: catch that error, roll back, and retry the whole transaction from its first statement, with a small growing pause between attempts. Retrying only the failed statement is wrong, because the victim's earlier statements in the transaction were rolled back with it.
 
-Prevention is cheaper than retry: lock rows in a consistent order — by primary key, say — in every code path that touches more than one row, so cycles cannot form. And keep transactions short: every open transaction holds its locks and its snapshot, and both have prices lesson 06 itemises.
+Prevention is cheaper than retry: lock rows in a consistent order — by primary key, say — in every code path that touches more than one row, so cycles cannot form. And keep transactions short: every open transaction holds its locks and its snapshot, and both have prices [[databases/engines/mysql/06-how-it-stores-data|lesson 06]] itemises.
 
 ## Worked example 1: snapshot reads at two levels, modelled
 <!-- bite: 7cc290fd-9ac7-4d95-bed6-b5f501d81d71 -->
@@ -185,7 +185,7 @@ The application half of the cure is the retry contract from section 4: on the de
 <!-- bite: c0628576-d89e-4207-acf5-6e91dfcde1d9 -->
 
 1. **Assuming a multi-statement unit committed atomically by default.** Under autocommit each statement commits alone, so a crash between the order insert and the payment insert leaves half a business transaction on disk. Open the block explicitly.
-2. **Trusting a transaction around DDL.** Schema-changing statements commit implicitly. A migration that must be all-or-nothing needs the expand-contract discipline of lesson 10, not a transaction bracket.
+2. **Trusting a transaction around DDL.** Schema-changing statements commit implicitly. A migration that must be all-or-nothing needs the expand-contract discipline of [[databases/engines/mysql/10-from-a-backend-1|lesson 10]], not a transaction bracket.
 3. **Expecting a plain SELECT to lock.** Consistent reads never lock and never wait. If the code needs the row held, it must say `FOR UPDATE` and end its transaction promptly.
 4. **Retrying one statement after a deadlock.** The victim's whole transaction rolled back, including statements that reported success. Retry the unit, from `START TRANSACTION`, or the retry writes into a half-undone state.
 5. **Leaving transactions open over coffee.** An idle open transaction holds its locks and pins its snapshot, blocking writers and delaying old-version cleanup. Short transactions are a correctness feature, not a style preference.
@@ -194,9 +194,9 @@ The application half of the cure is the retry contract from section 4: on the de
 ## Limits: where isolation levels bend
 <!-- bite: b347dd4b-cb5f-4886-94d8-49fb8d2c0a35 -->
 
-- **All of this is InnoDB.** A table on a legacy non-transactional engine ignores transactions, savepoints and isolation levels entirely, which is why lesson 02 puts the engine in every statement.
+- **All of this is InnoDB.** A table on a legacy non-transactional engine ignores transactions, savepoints and isolation levels entirely, which is why [[databases/engines/mysql/02-modelling-the-data|lesson 02]] puts the engine in every statement.
 - **Snapshot timing is a teaching model here.** The first-consistent-read moment and the exact gap boundaries of a given query shape are queued live traces; the level table's promises are the durable part.
-- **Gap locks surprise at the default level.** Inserts into searched ranges wait in ways READ COMMITTED mostly avoids. If phantom-wait stalls appear in latency, the level choice per transaction is a measured decision, lesson 09's territory.
+- **Gap locks surprise at the default level.** Inserts into searched ranges wait in ways READ COMMITTED mostly avoids. If phantom-wait stalls appear in latency, the level choice per transaction is a measured decision, [[databases/engines/mysql/09-operating-it|lesson 09]]'s territory.
 - **Deadlock victims are chosen by the engine.** The retry contract must work whoever is picked, including the transaction you most wanted to survive.
 
 ## Check your understanding
@@ -331,4 +331,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 5f374c90-951b-470c-a97c-77a8d9b6b475 -->
 
-**Level:** Intermediate. Lesson 05 of the MySQL subject. Covers autocommit and explicit transaction blocks with savepoints, the DDL implicit-commit exception, InnoDB's four isolation levels with REPEATABLE READ as the default against PostgreSQL's READ COMMITTED, consistent against current reads, next-key gap locks in modelled form, `FOR UPDATE` and `LOCK IN SHARE MODE` locking reads, `SKIP LOCKED` queue claims and `NOWAIT`, the guarded single-statement take, lock-wait timeouts, and deadlock detection with whole-transaction retry. Written-not-run throughout: snapshot reading pairs, guarded-take outcomes, the customer-3 key set and the modelled deadlock victim are asserted schedules from `scripts/diagrams/db_engines_mysql.py`, and every two-terminal trace on the pinned `mysql:8` line is queued for the first live run. Folds section 12 of the former MySQL reference page, correcting its loose phantom-row shorthand into the next-key mechanism.
+**Level:** Intermediate. Part of the MySQL subject. Covers autocommit and explicit transaction blocks with savepoints, the DDL implicit-commit exception, InnoDB's four isolation levels with REPEATABLE READ as the default against PostgreSQL's READ COMMITTED, consistent against current reads, next-key gap locks in modelled form, `FOR UPDATE` and `LOCK IN SHARE MODE` locking reads, `SKIP LOCKED` queue claims and `NOWAIT`, the guarded single-statement take, lock-wait timeouts, and deadlock detection with whole-transaction retry. Written-not-run throughout: snapshot reading pairs, guarded-take outcomes, the customer-3 key set and the modelled deadlock victim are asserted schedules from `scripts/diagrams/db_engines_mysql.py`, and every two-terminal trace on the pinned `mysql:8` line is queued for the first live run. Folds section 12 of the former MySQL reference page, correcting its loose phantom-row shorthand into the next-key mechanism.

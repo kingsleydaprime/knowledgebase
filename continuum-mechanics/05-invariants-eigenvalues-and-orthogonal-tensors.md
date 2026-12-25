@@ -117,7 +117,7 @@ Taking the trace and using $\operatorname{tr}\mathbf{I} = 3$ gives the determina
 
 $\det\mathbf{T} = \tfrac16\left[(\operatorname{tr}\mathbf{T})^3 - 3\operatorname{tr}\mathbf{T}\operatorname{tr}(\mathbf{T}^2) + 2\operatorname{tr}(\mathbf{T}^3)\right]$.
 
-On $\boldsymbol{\sigma}$ above, the trace formula gives 93 750, the same as the determinant. Cayley–Hamilton is used in lesson 06 to differentiate $\det\mathbf{T}$.
+On $\boldsymbol{\sigma}$ above, the trace formula gives 93 750, the same as the determinant. Cayley–Hamilton is used in [[continuum-mechanics/06-differentiating-tensor-functions|lesson 06]] to differentiate $\det\mathbf{T}$.
 
 ## Orthogonal tensors
 <!-- bite: 56a66703-1bd2-407f-90b1-3939fd61a5be -->

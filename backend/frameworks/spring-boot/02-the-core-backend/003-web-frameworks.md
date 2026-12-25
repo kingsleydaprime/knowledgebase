@@ -287,5 +287,5 @@ Next, the menu stops being read-only. One dish by its ID, a new dish, a changed 
 <!-- bite: 39f9b6fe-9597-4412-abdb-dd89f9905512 -->
 
 - **Run:** 2026-12-24, on Spring Boot 4.2.1 and Java 21.0.13. The app started with both properties, and the Tomcat line appeared. With `spring.threads.virtual.enabled=true`, a handler that prints its own thread answered `VirtualThread[#39,tomcat-handler-0]`. Without the property it answered `Thread[#36,http-nio-...-exec-1]`, an ordinary thread. WebFlux is only described, not run.
-- **Level:** Beginner → Intermediate. Lesson 03 of [[backend/frameworks/spring-boot/index|Spring Boot]]: the web-stack choice (MVC servlet on embedded Tomcat versus reactive WebFlux), virtual threads with their property, and the Java framework landscape the choice sits in.
+- **Level:** Beginner → Intermediate. Part of [[backend/frameworks/spring-boot/index|Spring Boot]]: the web-stack choice (MVC servlet on embedded Tomcat versus reactive WebFlux), virtual threads with their property, and the Java framework landscape the choice sits in.
 - **Written:** 2026-12-14, from the landscape note that sat in this slot.

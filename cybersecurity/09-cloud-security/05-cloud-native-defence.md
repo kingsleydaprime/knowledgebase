@@ -269,7 +269,7 @@ Try each one before you open the answer.
 
 Here's how you know the task is finished.
 
-**Done when:** Checkov (or tfsec) flagged your insecure setting, you fixed it, and a re-run passes — and you can state where in a pipeline this check belongs and what it blocks. Record the check IDs and fixes in `cybersecurity/LIVE-RUNS-TODO.md`. Confirm Checkov's current invocation for your installed version. This is the exact control that would have prevented the public-bucket breach from lesson 1.
+**Done when:** Checkov (or tfsec) flagged your insecure setting, you fixed it, and a re-run passes — and you can state where in a pipeline this check belongs and what it blocks. Record the check IDs and fixes in `cybersecurity/LIVE-RUNS-TODO.md`. Confirm Checkov's current invocation for your installed version. This is the exact control that would have prevented the public-bucket breach from [[cybersecurity/09-cloud-security/01-the-shared-responsibility-model|lesson 1]].
 
 ## Before moving on
 <!-- bite: addbf545-9b09-4779-ab68-8baa8218390a -->
@@ -278,7 +278,7 @@ You can now explain why cloud security must be automated, scan IaC before deploy
 
 **Recap for later lookup:** three automated fronts — shift-left (IaC scanning with Checkov/tfsec, policy-as-code, secret scanning; catch it in the PR), continuous scanning (CSPM for posture, CIEM for entitlements, CNAPP consolidating them; catch drift in minutes), detect-and-respond (CloudTrail/audit logs → SIEM → threat detection; enable logging before you need it). Cloud IR: everything logged, programmatic containment in seconds, blast radius follows IAM. It's a loop — findings feed back into policy — and automated because cloud scale makes manual security impossible.
 
-**The section, in one line:** lesson 1 drew the responsibility line, 2 made identity the perimeter, 3 catalogued the open doors, 4 locked down containers, and 5 automated the defence of all of it — cloud security as identity and configuration discipline at scale, not exotic exploits.
+**The section, in one line:** [[cybersecurity/09-cloud-security/01-the-shared-responsibility-model|lesson 1]] drew the responsibility line, 2 made identity the perimeter, 3 catalogued the open doors, 4 locked down containers, and 5 automated the defence of all of it — cloud security as identity and configuration discipline at scale, not exotic exploits.
 
 Next: [[cybersecurity/10-protecting-yourself/index|protecting yourself]] — the personal-security version of everything here, for your own accounts and devices.
 

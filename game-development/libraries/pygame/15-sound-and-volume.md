@@ -162,8 +162,8 @@ music.play(loops=-1)          # loop the tune for ever (until the program ends)
 Then call the sounds where things happen — the same four events as every other subject's Rooftop Runner:
 
 - **jump**: in `update`, when she leaves the ground upward. You already save `was_on_ground` nowhere yet — add it before `update_player`, then after it: `if was_on_ground and ada.vy < 0: sounds["jump"].play()`.
-- **stomp**: in the stomp branch from lesson 14, next to `ada.vy = -STOMP_BOUNCE`.
-- **puff**: in the puff-puff collect branch from lesson 08.
+- **stomp**: in the stomp branch from [[game-development/libraries/pygame/14-goats-2|lesson 14]], next to `ada.vy = -STOMP_BOUNCE`.
+- **puff**: in the puff-puff collect branch from [[game-development/libraries/pygame/08-collisions-1|lesson 08]].
 - **hurt**: at the top of `hurt()`.
 
 **Done when** the tune starts when the game opens and loops quietly under everything (0.251 gain — a quarter of full), and each of the four events has its own beep: a rising chirp for jumping, a brighter one for stomping, a high tick for puff-puff, a low thud for hurting.
@@ -248,7 +248,7 @@ rooftop-runner/
 
 1. **Passing WAV bytes to `Sound(buffer=...)`.** `buffer` expects raw samples in the mixer's format, not a WAV file — the header bytes would play as noise. WAV data goes through `Sound(file=BytesIO(...))`, which decodes it properly.
 2. **Creating sounds before `pygame.init()`.** The mixer doesn't exist yet; `pygame.mixer.Sound` raises. After `init()`, as in Step 3, always.
-3. **Setting volume multiplicatively twice.** `set_volume` *sets* the gain (it doesn't add to it), which is why `apply_volume` can be called any time — lesson 17 calls it again after loading the saved volumes.
+3. **Setting volume multiplicatively twice.** `set_volume` *sets* the gain (it doesn't add to it), which is why `apply_volume` can be called any time — [[game-development/libraries/pygame/17-saving-progress|lesson 17]] calls it again after loading the saved volumes.
 4. **No fade on a generated tone.** A sine that starts mid-cycle clicks. The 5 ms ramps in `_sine` are why the beeps sound like beeps.
 
 ## Check your understanding
@@ -296,5 +296,5 @@ You're done when the tune loops, every event has a sound, the tests pass, and yo
 ## About this lesson
 <!-- bite: 1f445c03-4be1-457d-ab1d-44ff92591366 -->
 
-- **Level:** beginner. Lesson 15 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/15-sound-and-volume/index|Canvas and Three.js 14]] with the same decibel maths and event sounds.
+- **Level:** beginner. Part of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/15-sound-and-volume/index|Canvas and Three.js 14]] with the same decibel maths and event sounds.
 - **Written:** 2026-12-12.

@@ -197,7 +197,7 @@ $$P = A_1 \times \frac{1 - \left(\dfrac{1 + g}{1 + i}\right)^n}{i - g}$$
 
 $A_1$ is the first payment, $g$ is the growth rate and $i$ is the interest rate.
 
-Does it remind you of lesson 05? Arithmetic grows like simple interest, and geometric grows like compound interest.
+Does it remind you of [[engineering-economics/05-time-value-of-money-2|lesson 05]]? Arithmetic grows like simple interest, and geometric grows like compound interest.
 
 ## Worked example 5: fuel that rises by 5%
 <!-- bite: aac07dce-e08a-430f-b220-c6e55dced0c9 -->

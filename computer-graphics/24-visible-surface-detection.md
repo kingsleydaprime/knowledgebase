@@ -396,7 +396,7 @@ Write a tiny software z-buffer in Python: a 20 × 20 grid, two overlapping trian
 ## Before moving on
 <!-- bite: 97a844aa-48b5-4040-a2b2-d8df2ddd7327 -->
 
-You can now sort polygons far to near and say when no such order exists, run a z-buffer pixel by pixel in either depth convention, and cull back faces with one dot product — knowing what each of those methods still cannot do. **Next:** [[computer-graphics/checkpoint-3|Checkpoint 3: Curves and Visible Surfaces]], the 1-hour test on all of Part 1 (lessons 01–24), leaning on curves and visible surfaces. Then Part 2 opens with [[computer-graphics/25-how-rendering-works|note 25, How Rendering Works]]: the same visibility question, answered per pixel by rasterisation and per ray by ray tracing.
+You can now sort polygons far to near and say when no such order exists, run a z-buffer pixel by pixel in either depth convention, and cull back faces with one dot product — knowing what each of those methods still cannot do. **Next:** [[computer-graphics/checkpoint-3|Checkpoint 3: Curves and Visible Surfaces]], the 1-hour test on all of Part 1 ([[computer-graphics/01-introduction-to-computer-graphics|lesson 01]]–[[computer-graphics/24-visible-surface-detection|lesson 24]]), leaning on curves and visible surfaces. Then Part 2 opens with [[computer-graphics/25-how-rendering-works|note 25, How Rendering Works]]: the same visibility question, answered per pixel by rasterisation and per ray by ray tracing.
 
 ## Related
 <!-- bite: 141dd939-59fb-4d84-9e1d-1ce3ca40efc4 -->

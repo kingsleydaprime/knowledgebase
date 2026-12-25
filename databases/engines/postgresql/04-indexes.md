@@ -37,7 +37,7 @@ Think of the heap as Mama's notebook, page after page. A B-tree is an index card
 ## Where we stopped
 <!-- bite: 695d7e35-3177-4a0a-b155-b436ad9c4588 -->
 
-Lesson 03 ended with correct answers over 8 orders, where any plan is instant and teaches nothing about cost. This lesson grows a deliberate copy for cost questions: `orders_big` with 50,000 orders written in time order, and `dishes_big` with 20,000 dishes for the GIN question. The seeded `orders` table stays untouched for reports.
+[[databases/engines/postgresql/03-querying|Lesson 03]] ended with correct answers over 8 orders, where any plan is instant and teaches nothing about cost. This lesson grows a deliberate copy for cost questions: `orders_big` with 50,000 orders written in time order, and `dishes_big` with 20,000 dishes for the GIN question. The seeded `orders` table stays untouched for reports.
 
 ## Terms used in this lesson
 <!-- bite: 13ce0546-b73e-42bb-9a45-7d944b3152b6 -->
@@ -193,7 +193,7 @@ The word `lossy` is the tell: BRIN's summary says these 128 blocks might contain
 
 - **An index narrows pages; clustering decides the heap bill.** Dish 4's B-tree plan still touched 618 heap blocks because matches were scattered. Index plus physical order is the full story.
 - **BRIN is lossy by design.** It trades exactness for a 24 kB index; the recheck cost is the price, quoted in rows removed by recheck.
-- **Writes pay for read speed.** Lesson 06 shows the heap side of that bill, where every index gains an entry per non-HOT update.
+- **Writes pay for read speed.** [[databases/engines/postgresql/06-how-it-stores-data|Lesson 06]] shows the heap side of that bill, where every index gains an entry per non-HOT update.
 - **Small tables ignore indexes.** On the 8-row seeded `orders`, a seq scan is the correct plan; the planner is right to skip the index, and forcing it teaches nothing.
 
 ## Check your understanding
@@ -323,4 +323,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 1611fd8d-f9db-4d40-9253-e7c9b3677e18 -->
 
-**Level:** Intermediate. Lesson 04 of the PostgreSQL subject. Covers building a 50000-row copy, reading `EXPLAIN (ANALYZE, BUFFERS)` receipts, B-tree bitmap scans, GIN containment over arrays and JSONB, BRIN lossy range summaries with recheck, and the composite leftmost rule. All plan shapes, page counts (618 heap pages), row counts (8333 kept, 41667 removed), index sizes (360 kB B-tree, 48 kB and 80 kB GIN, 24 kB BRIN) and buffer counts were reproduced on scratch PostgreSQL 16.14; execution times quoted are that machine's and are labelled as examples. Lesson commands pin `postgres:17`, where plan wording may differ in detail while the rows, buffers and heap blocks carry the same meaning.
+**Level:** Intermediate. Part of the PostgreSQL subject. Covers building a 50000-row copy, reading `EXPLAIN (ANALYZE, BUFFERS)` receipts, B-tree bitmap scans, GIN containment over arrays and JSONB, BRIN lossy range summaries with recheck, and the composite leftmost rule. All plan shapes, page counts (618 heap pages), row counts (8333 kept, 41667 removed), index sizes (360 kB B-tree, 48 kB and 80 kB GIN, 24 kB BRIN) and buffer counts were reproduced on scratch PostgreSQL 16.14; execution times quoted are that machine's and are labelled as examples. Lesson commands pin `postgres:17`, where plan wording may differ in detail while the rows, buffers and heap blocks carry the same meaning.

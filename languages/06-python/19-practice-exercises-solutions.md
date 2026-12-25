@@ -1,16 +1,16 @@
 # Practice Exercises — Solutions
 
-**Worked answers to the eighteen practice exercises in lesson 18 — open this only after you have attempted each exercise yourself, prediction written down first.**
+**Worked answers to the eighteen practice exercises in [[languages/06-python/18-practice-exercises|lesson 18]] — open this only after you have attempted each exercise yourself, prediction written down first.**
 
 ## Before you start
 
-Lesson 18's rule still governs this file: **predict → run → explain → check.** If you have not yet run an exercise, go back and run it — several results are surprising, and the surprise is the mechanism, which a spoiled answer cannot give you afterwards. If you have attempted it and written your explanation, this file is where you compare: match the *shape* of each result (the ordering, the ratio, the emptiness) rather than the exact digits, because timings and sizes belong to the machine that produced them.
+[[languages/06-python/18-practice-exercises|Lesson 18]]'s rule still governs this file: **predict → run → explain → check.** If you have not yet run an exercise, go back and run it — several results are surprising, and the surprise is the mechanism, which a spoiled answer cannot give you afterwards. If you have attempted it and written your explanation, this file is where you compare: match the *shape* of each result (the ordering, the ratio, the emptiness) rather than the exact digits, because timings and sizes belong to the machine that produced them.
 
 Every number below was measured on Python 3.14.10 during the December 2026 conversion, by extracting each solution and running it in scratch — not estimated. Where a re-run disagreed with the original August 2026 figure, the text says so at the exercise and gives the corrected number; three exercises needed that treatment (7, 16 and 17), and the summary in "About this lesson" lists the verdict for all eighteen.
 
 ## What these solutions are
 
-Eighteen worked answers, in lesson 18's order, grouped the same way: the data model, the idioms, then real Python. Each one shows the programme or command that reproduces the behaviour, states the mechanism in plain words, and names the fix where there is one. Begin at the first exercise whose attempt you have finished; there is no prize for reading ahead.
+Eighteen worked answers, in [[languages/06-python/18-practice-exercises|lesson 18]]'s order, grouped the same way: the data model, the idioms, then real Python. Each one shows the programme or command that reproduces the behaviour, states the mechanism in plain words, and names the fix where there is one. Begin at the first exercise whose attempt you have finished; there is no prize for reading ahead.
 
 ## Seeing the re-run
 

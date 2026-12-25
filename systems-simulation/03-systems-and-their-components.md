@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What describing a system involves
 <!-- bite: f2fe8329-8d70-4a57-9433-e393cf541b75 -->
 
-Lesson 02 said when to simulate. But how do we describe a system before modelling it? The type labels come first. Then the five components work as a checklist you fill in for any system, whether it is a railway, a factory or a hospital. The same checklist comes back in every case question in the exam.
+[[systems-simulation/02-when-to-simulate|Lesson 02]] said when to simulate. But how do we describe a system before modelling it? The type labels come first. Then the five components work as a checklist you fill in for any system, whether it is a railway, a factory or a hospital. The same checklist comes back in every case question in the exam.
 
 ## Think of it like this
 <!-- bite: 36fbcbf3-6b83-4efb-a8a9-6c1cfd9cb002 -->
@@ -47,7 +47,7 @@ The most important split, because it decides the kind of simulation you build:
 1. **Discrete system:** variables change instantly, at separate points in time. The number of people in a bank queue jumps from 3 to 4 the moment someone walks in; it is never 3.5.
 2. **Continuous system:** variables change smoothly with time. The water level behind a dam rises a little every second while it rains.
 
-Discrete systems are simulated by jumping from one change to the next (lesson 11). Continuous systems are simulated with equations that describe the rate of change (lesson 05).
+Discrete systems are simulated by jumping from one change to the next ([[systems-simulation/11-discrete-event-simulation|lesson 11]]). Continuous systems are simulated with equations that describe the rate of change ([[systems-simulation/05-modelling-2|lesson 05]]).
 
 ## Five more ways to classify a system
 <!-- bite: dde68323-f012-4e9d-83b1-7e52bc933aec -->
@@ -96,7 +96,7 @@ So in a bank, "serving" is an activity, while "service starts" and "service ends
 ## Worked example 1: a bank, component by component
 <!-- bite: 9350578c-d5eb-4a9a-9c49-ee0eb3422804 -->
 
-**Setup.** Fill in the five components for the bank from lesson 01, for a study of its queue.
+**Setup.** Fill in the five components for the bank from [[systems-simulation/01-what-simulation-is|lesson 01]], for a study of its queue.
 
 1. **Entity:** a customer.
 2. **Attribute:** that customer's account type, which belongs to one customer only.
@@ -298,7 +298,7 @@ You can classify a system and describe it with the five components. **Next:** [[
 
 **Level:** Beginner. **Covers:** discrete and continuous systems, five other ways to classify a system, the five components, the four-system table, and the attribute/state and activity/event differences.
 
-**Where it sits:** lesson 03 of 49, in part 1 (systems and models).
+**Where it sits:** in part 1 (systems and models).
 
 **Source:** the author's own SSG 418 and SSG 517 study notes, section B.
 

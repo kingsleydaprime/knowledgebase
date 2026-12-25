@@ -27,7 +27,7 @@ This is part 1 of 2 on the SQLAlchemy detour. Here: the database object, the dis
 ## Where we stopped
 <!-- bite: 3f275787-99d6-4b52-9e5f-4e4efbde5e76 -->
 
-Lesson 012's `PgMenuRepository` is honest, visible work: `SELECT_DISH` naming every column, `dict_row` mapping, `COLUMNS` allow-listing the patch `SET`, `conn.commit()` after writes, and a caught `ForeignKeyViolation` turned into our 409. Every line is yours. The question this detour asks is what you get to delete — and what quietly changes shape underneath.
+[[backend/frameworks/flask/02-the-core-backend/012-data-with-postgres-2|Lesson 012]]'s `PgMenuRepository` is honest, visible work: `SELECT_DISH` naming every column, `dict_row` mapping, `COLUMNS` allow-listing the patch `SET`, `conn.commit()` after writes, and a caught `ForeignKeyViolation` turned into our 409. Every line is yours. The question this detour asks is what you get to delete — and what quietly changes shape underneath.
 
 ## Choosing Flask-SQLAlchemy over bare Core, out loud
 <!-- bite: 4d5dee1a-d8ef-480f-ba79-c76d44029fc8 -->
@@ -38,7 +38,7 @@ SQLAlchemy is two libraries in one install: **Core** (typed table and statement 
 2. **Teardown is handled.** Flask-SQLAlchemy registers app-context teardown that removes the scoped session (rolling back anything uncommitted). With bare Core + a hand-rolled sessionmaker, that lifecycle is ours to wire in `create_app()` and ours to forget.
 3. **It is the idiom Flask codebases actually use**, which is worth something in a detour whose job is "what would production Flask do here."
 
-What bare Core would keep, honestly: statements closer to the raw SQL of lesson 012 (`select(dishes)`, `update(dishes).values(...)`) with no unit-of-work surprises — no identity map, no expiry refreshes, no delete-nullification behaviour (014b meets that one). If this subject were teaching the library rather than the swap, Core-first would win. As a *detour behind protocols*, the model base is the part worth meeting. You met Core's `text()` escape hatch in part 2 either way.
+What bare Core would keep, honestly: statements closer to the raw SQL of [[backend/frameworks/flask/02-the-core-backend/012-data-with-postgres-2|lesson 012]] (`select(dishes)`, `update(dishes).values(...)`) with no unit-of-work surprises — no identity map, no expiry refreshes, no delete-nullification behaviour (014b meets that one). If this subject were teaching the library rather than the swap, Core-first would win. As a *detour behind protocols*, the model base is the part worth meeting. You met Core's `text()` escape hatch in part 2 either way.
 
 ## Terms used in this lesson
 <!-- bite: 816b4852-0154-4451-acd5-52c7965ffc41 -->
@@ -272,7 +272,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The choice is about fit, not capability. Bare Core keeps statements closer to lesson 012's raw SQL and has no unit-of-work surprises — a real virtue, named in the lesson. But the scoped session plus factory integration is the Flask-shaped machinery, and this detour's job is the swap behind protocols, not the library tour.
+   The choice is about fit, not capability. Bare Core keeps statements closer to [[backend/frameworks/flask/02-the-core-backend/012-data-with-postgres-2|lesson 012]]'s raw SQL and has no unit-of-work surprises — a real virtue, named in the lesson. But the scoped session plus factory integration is the Flask-shaped machinery, and this detour's job is the swap behind protocols, not the library tour.
 
    </details>
 
@@ -355,4 +355,4 @@ Orders are harder. The naive ORM version of the last plate loses its guarantee, 
 <!-- bite: 9d59633e-a6c8-4798-9810-cb07ce0eac7d -->
 
 - **Not run yet:** written from the SQLAlchemy detour pattern in [[backend/frameworks/fastapi/02-the-core-backend/014a-sqlalchemy-1-the-menu-store|the FastAPI subject]] in Flask-SQLAlchemy idiom, and verified in scratch while writing against Flask-SQLAlchemy 3.1.1 / SQLAlchemy 2.1.10 on a scratch Postgres: model columns inspector-compared with the migrated schema, statement-delete FK refusal at SQLSTATE 23503 (and the 23502 nullification trap of object delete), and session rollback bridging. The `uv add flask-sqlalchemy` command and the throwaway-database ritual are on this batch's live-check list; scratch verification ran on `postgres:16-alpine`, lessons pin `postgres:17`.
-- **Level:** Intermediate, optional. Optional lesson 014a in [[backend/frameworks/flask/index|Flask]], taken after [[backend/frameworks/flask/02-the-core-backend/014-do-you-need-an-orm|Do You Need an ORM?]]; the main track continues at 015 with psycopg. Migration ownership stays with lesson 011's runner.
+- **Level:** Intermediate, optional. Optional lesson 014a in [[backend/frameworks/flask/index|Flask]], taken after [[backend/frameworks/flask/02-the-core-backend/014-do-you-need-an-orm|Do You Need an ORM?]]; the main track continues at 015 with psycopg. Migration ownership stays with [[backend/frameworks/flask/02-the-core-backend/011-data-with-postgres-1|lesson 011]]'s runner.

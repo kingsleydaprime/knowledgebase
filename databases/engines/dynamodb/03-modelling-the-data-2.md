@@ -35,7 +35,7 @@ $$\begin{aligned}
 &= 26 &&\text{result}
 \end{aligned}$$
 
-The model holds $\mathbf{26}$ base items: $5$ customer profiles, $6$ dishes, $8$ orders and $7$ payments. Every later lesson prices reads and writes against this $26$, and a design that adds a copy must say so in its count, as lesson 06's sparse indexes do.
+The model holds $\mathbf{26}$ base items: $5$ customer profiles, $6$ dishes, $8$ orders and $7$ payments. Every later lesson prices reads and writes against this $26$, and a design that adds a copy must say so in its count, as [[databases/engines/dynamodb/06-indexes-1|lesson 06]]'s sparse indexes do.
 
 ![One DynamoDB table holding 26 modelled items across customers, dishes, orders and payments.](images/dy-02-single-table-map.svg)
 
@@ -85,7 +85,7 @@ $$\begin{aligned}
 &= 7500 &&\text{result}
 \end{aligned}$$
 
-Jollof joins $\mathbf{3}$ orders totalling $\mathbf{9000}$, live $\mathbf{7500}$ once cancelled order $6$ is removed, the same live figure the Redis leaderboard modelled from the other side. In this lesson that adjacency is a fact stored on each order item; lesson 06 turns it into the `ByDish` GSI path that reads it directly.
+Jollof joins $\mathbf{3}$ orders totalling $\mathbf{9000}$, live $\mathbf{7500}$ once cancelled order $6$ is removed, the same live figure the Redis leaderboard modelled from the other side. In this lesson that adjacency is a fact stored on each order item; [[databases/engines/dynamodb/06-indexes-1|lesson 06]] turns it into the `ByDish` GSI path that reads it directly.
 
 ![Designed access paths on the canonical seed, from Ada orders to Jollof orders by dish.](images/dy-02-key-design.svg)
 
@@ -123,7 +123,7 @@ The modelled item is $\mathbf{59}$ bytes against a $\mathbf{409600}$ byte ceilin
 <!-- bite: 9c47cec0-1b21-4c3b-a118-58a9129a0fa6 -->
 
 1. **Designing tables from entities instead of questions.** A customers table, a dishes table and an orders table reproduce PostgreSQL with worse tools. List access patterns first; each pattern earns its key.
-2. **Expecting to add an LSI later.** Local secondary indexes are defined at table creation only. The declare-now habit of section 3 exists because lesson 06's LSI cannot be retrofitted.
+2. **Expecting to add an LSI later.** Local secondary indexes are defined at table creation only. The declare-now habit of section 3 exists because [[databases/engines/dynamodb/06-indexes-1|lesson 06]]'s LSI cannot be retrofitted.
 3. **Stuffing a history into one item.** A partition is the sorted home for related items; one $400$ KB item is a ceiling with a design error behind it, worked example 4.
 4. **Copying facts with no question paying.** Every duplicated attribute is a write cost forever. Adjacency copies here each answer a named pattern from section 1.
 5. **Forgetting that the sort key is the order.** Reads return sort-key order for free and any other order costs a sort in your code or a new key. Design the prefix you will read.
@@ -133,8 +133,8 @@ The modelled item is $\mathbf{59}$ bytes against a $\mathbf{409600}$ byte ceilin
 <!-- bite: 9a8c2072-3a5c-4ca3-9ee2-0578379a23e0 -->
 
 - **One table is a taught choice, not a law.** Separate tables per kind are legitimate when access patterns do not share partitions; the single-table discipline earns its keep here because Mama Put's questions are neighbourhood reads.
-- **No joins means duplication is forever.** When a copied dish price on an old order must stay historical, that is correct; when a status copy must track the order item, lesson 06's index maintenance carries the cost openly instead.
-- **Hot partitions are designed in, then managed.** All of Ada's orders share one partition by design. Lesson 10 prices that concentration and lesson 12 models the service spreading it.
+- **No joins means duplication is forever.** When a copied dish price on an old order must stay historical, that is correct; when a status copy must track the order item, [[databases/engines/dynamodb/06-indexes-1|lesson 06]]'s index maintenance carries the cost openly instead.
+- **Hot partitions are designed in, then managed.** All of Ada's orders share one partition by design. [[databases/engines/dynamodb/10-how-it-stores-data-1|Lesson 10]] prices that concentration and [[databases/engines/dynamodb/12-replication-and-scaling|lesson 12]] models the service spreading it.
 - **Real item-size accounting differs from the model.** The $59$ byte figure teaches scale against $400$ KB; DynamoDB's own accounting, and Local's enforcement, are queued for the first live run.
 
 ## Check your understanding: worked problems
@@ -210,4 +210,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 7e8d16fb-0ee9-45f7-b3ac-7ec5a42ae5ac -->
 
-**Level:** Beginner. Lesson 03 of the DynamoDB subject, part 2 of 2 on modelling the data, after lesson 01 and [[databases/40-nosql-models-1|NoSQL Models]] in the databases subject. Covers access-pattern-first single-table design, partition and sort keys, adjacency items for orders and payments, creation-time index declaration, and the documented $400$ KB item limit, all on the canonical Mama Put seed of $5$ customers, $6$ dishes at $1500$, $1200$, $2500$, $2000$, $1800$ and $900$, $8$ orders and $7$ payments with live takings $21900$. The key-value framing of exact key in and value out is folded from the former NoSQL reference §2.2, credited in plain text rather than linked because that file is deleted at merge; the reference's giant-hash-map picture is corrected in-lesson, since a partition sorted by sort key is a neighbourhood structure, not a single hash lookup. Written-not-run throughout: no `amazon/dynamodb-local` image was present locally, nothing was pulled, `moto` was not installed, and the create-table spelling, the LSI behaviour in Local and the item-size accounting are queued for the first live run. Every count and the byte model are asserted in Python in `scripts/diagrams/db_engines_dynamodb.py` before drawing.
+**Level:** Beginner. Part of the DynamoDB subject, part 2 of 2 on modelling the data, after [[databases/engines/dynamodb/01-installing-dynamodb-local-and-connecting|lesson 01]] and [[databases/40-nosql-models-1|NoSQL Models]] in the databases subject. Covers access-pattern-first single-table design, partition and sort keys, adjacency items for orders and payments, creation-time index declaration, and the documented $400$ KB item limit, all on the canonical Mama Put seed of $5$ customers, $6$ dishes at $1500$, $1200$, $2500$, $2000$, $1800$ and $900$, $8$ orders and $7$ payments with live takings $21900$. The key-value framing of exact key in and value out is folded from the former NoSQL reference §2.2, credited in plain text rather than linked because that file is deleted at merge; the reference's giant-hash-map picture is corrected in-lesson, since a partition sorted by sort key is a neighbourhood structure, not a single hash lookup. Written-not-run throughout: no `amazon/dynamodb-local` image was present locally, nothing was pulled, `moto` was not installed, and the create-table spelling, the LSI behaviour in Local and the item-size accounting are queued for the first live run. Every count and the byte model are asserted in Python in `scripts/diagrams/db_engines_dynamodb.py` before drawing.

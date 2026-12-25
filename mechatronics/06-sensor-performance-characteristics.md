@@ -335,6 +335,6 @@ Recap: sensitivity S = Δoutput/Δinput; resolution = smallest detectable change
 ## About this lesson
 <!-- bite: 26f92a42-c3a5-4dbd-b39f-087c76ac0ec7 -->
 
-**Level:** introductory, simple arithmetic. It covers sensitivity, resolution, accuracy, precision, repeatability, linearity, backlash and dynamic range, with a temperature sensor as the running example. It is lesson 6, in section B.
+**Level:** introductory, simple arithmetic. It covers sensitivity, resolution, accuracy, precision, repeatability, linearity, backlash and dynamic range, with a temperature sensor as the running example. It is in section B.
 
 **Source:** University of Lagos SSG 415 "Sensors and Transducers" notes (sensor quality and performance characteristics) and the SSG 415 exam question banks (Question 1g "outline six sensor performance characteristics"; 2025/26 Question 1e "list four key performance characteristics of sensors used in industrial automation").

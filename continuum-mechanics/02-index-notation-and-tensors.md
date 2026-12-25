@@ -526,7 +526,7 @@ Try these on paper before looking anything up.
 - [[continuum-mechanics/08-kinematics-of-deformation|Kinematics of Deformation]] — the first real use
 - [[continuum-mechanics/11-stress|Stress]] — the tensor that motivates all of this
 - [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index|Linear Algebra]] — eigenvalues, at the level ML needs
-- [[continuum-mechanics/03-index-notation-by-hand|Index Notation by Hand]] — lessons 03 to 07 work this lesson's ideas through with numbers
+- [[continuum-mechanics/03-index-notation-by-hand|Index Notation by Hand]] — [[continuum-mechanics/03-index-notation-by-hand|lesson 03]] to [[continuum-mechanics/07-field-identities-in-index-notation|lesson 07]] work this lesson's ideas through with numbers
 - [[continuum-mechanics/index|Continuum mechanics map]]
 
 ## About this lesson

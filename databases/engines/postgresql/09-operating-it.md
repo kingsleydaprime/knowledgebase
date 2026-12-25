@@ -35,7 +35,7 @@ Think of the server room as Mama's kitchen at lunch. `pg_stat_activity` is the o
 ## Where we stopped
 <!-- bite: 1e74ccfc-966b-4b8e-b649-d7f6bd8583f6 -->
 
-Lesson 08 ended with recovery proven and the archive configured. This lesson turns the instruments on the same servers: first the settings ledger, then the connection budget the backend lessons will spend, then blocking, then total-time ranking with the extension enabled the honest way (preload library, restart, create extension, then read).
+[[databases/engines/postgresql/08-backups-and-recovery|Lesson 08]] ended with recovery proven and the archive configured. This lesson turns the instruments on the same servers: first the settings ledger, then the connection budget the backend lessons will spend, then blocking, then total-time ranking with the extension enabled the honest way (preload library, restart, create extension, then read).
 
 ## Terms used in this lesson
 <!-- bite: 1df122d9-7845-4685-b70b-23c8c414cf8a -->
@@ -60,7 +60,7 @@ WHERE name IN ('shared_buffers','work_mem','effective_cache_size',
 
 answers: `shared_buffers` 16384 in 8kB units, `work_mem` 4096 kB, `effective_cache_size` 524288 in 8kB units, `maintenance_work_mem` 65536 kB, `max_connections` 100. Converted: shared buffers $\mathbf{128}$ MB, work memory $\mathbf{4}$ MB per sort or hash operation, effective cache size $\mathbf{4096}$ MB as the planner's assumption about everything cached (memory plus OS cache), maintenance work $\mathbf{64}$ MB for vacuum and index builds, and 100 backends. Refresh `SHOW` output on your own server before quoting any of these numbers about it; the lesson's are one scratch server's defaults, labelled as such.
 
-Two planner costs complete the ledger: `seq_page_cost` 1 and `random_page_cost` 4 on scratch, the relative prices the planner assigns to sequential and random page reads. They are estimates to tune against measured plans (lesson 04), not readings.
+Two planner costs complete the ledger: `seq_page_cost` 1 and `random_page_cost` 4 on scratch, the relative prices the planner assigns to sequential and random page reads. They are estimates to tune against measured plans ([[databases/engines/postgresql/04-indexes|lesson 04]]), not readings.
 
 ## 2. The connection budget, before it budgets you
 <!-- bite: 5e1075dc-6c26-424d-b738-f1108bb11bce -->
@@ -69,7 +69,7 @@ Each backend is a process with its own memory, so `max_connections` is a hard bu
 
 The modelling from the backend canon, recomputed for this subject: an api copy pooling 10, three copies, plus a worker at 10 and notifications at 10, claim $3 \times 10 + 10 + 10 = \mathbf{50}$ of 100. Eight copies claim $8 \times 10 + 20 = \mathbf{100}$, exactly the budget, leaving nothing for an admin session. Nine copies ask for 110 and the ninth copy's pool starts failing. The arithmetic is four multiplications; the failure mode when skipped is a lunch-hour error string about remaining connection slots.
 
-Your handles, in order of preference: count pools per process and copies honestly; shrink per-copy pools; only then raise `max_connections`, remembering each backend also costs memory (work_mem slices multiply under load). A transaction-mode pooler such as PgBouncer belongs in the conversation once copies multiply, and lesson 10 prices it.
+Your handles, in order of preference: count pools per process and copies honestly; shrink per-copy pools; only then raise `max_connections`, remembering each backend also costs memory (work_mem slices multiply under load). A transaction-mode pooler such as PgBouncer belongs in the conversation once copies multiply, and [[databases/engines/postgresql/10-from-a-backend|lesson 10]] prices it.
 
 ## 3. Blocking: blame the holder, in one query
 <!-- bite: fbbd2aec-a2be-422e-955e-8311cbd6b16c -->
@@ -85,7 +85,7 @@ WHERE datname = 'mama_put' AND pid <> pg_backend_pid();
 
 `pg_blocking_pids(pid)` returns the holder set for a waiter: fix the holder (finish or roll back that transaction), and the queue behind it, including anything queued behind a waiting `ALTER TABLE`, drains at once. This is the lock queue from the theory counterpart, with PostgreSQL's own pid labels.
 
-Age is the other axis. The same capture showed transaction ages of about 1.2 and 1.6 seconds for the pair, measured by `now() - xact_start`. In incidents, hunt `idle in transaction` backends whose `xact_start` is minutes old: they pin snapshots (lesson 06's dead tuples stop being reclaimable) and they hold row locks hostage.
+Age is the other axis. The same capture showed transaction ages of about 1.2 and 1.6 seconds for the pair, measured by `now() - xact_start`. In incidents, hunt `idle in transaction` backends whose `xact_start` is minutes old: they pin snapshots ([[databases/engines/postgresql/06-how-it-stores-data|lesson 06]]'s dead tuples stop being reclaimable) and they hold row locks hostage.
 
 ## 4. Total time: enable pg_stat_statements the honest way
 <!-- bite: bb04d586-db4f-443c-acd4-a48f791b1c28 -->
@@ -211,7 +211,7 @@ Ranking by total time: $\mathbf{C, B, A}$. Ranking by mean would have started wi
 
 - **Counters are windows, not truths.** `pg_stat_database` and friends reset at restart and accumulate since enablement; a total without its since-when is unauditable.
 - **`max_connections` headroom is also memory headroom.** Each backend carries work_mem slices per operation; 100 idle backends and 100 sorting backends are different machines.
-- **Statistics can lag.** Lesson 06's counters trailed updates by a breath; incident queries re-read in fresh sessions before concluding.
+- **Statistics can lag.** [[databases/engines/postgresql/06-how-it-stores-data|Lesson 06]]'s counters trailed updates by a breath; incident queries re-read in fresh sessions before concluding.
 - **Tuning knobs interact.** Raising `work_mem` speeds sorts and multiplies memory under concurrency; every knob in section 1 spends something the budget in section 2 owns.
 
 ## Check your understanding
@@ -336,4 +336,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: df45fc1c-421e-453e-a7b0-e54bc35a33fe -->
 
-**Level:** Intermediate to advanced. Lesson 09 of the PostgreSQL subject. Covers `pg_settings` ledger conversions, connection budgeting against `max_connections`, `pg_stat_activity` with `pg_blocking_pids` and transaction ages, `pg_stat_statements` enablement (preload, restart, create extension, verified on scratch) with normalised shapes and total-time ranking, the slow-query duration log, and the three session timeouts. Scratch PostgreSQL 16.14 supplied the setting rows (shared_buffers 16384 pages, work_mem 4096 kB, effective_cache_size 524288 pages, maintenance_work_mem 65536 kB, max_connections 100, all three timeouts 0), a blocking capture naming holder pid 39 for waiter pid 37, and a normalised statement row totalling 3.1 ms over 2 calls. Pool sizes per app copy are modelled from the backend canon and queued for live confirmation against the pinned `postgres:17` stack in the subject's live-run list; lesson defaults quoted are scratch defaults, and your own `SHOW` output rules your server.
+**Level:** Intermediate to advanced. Part of the PostgreSQL subject. Covers `pg_settings` ledger conversions, connection budgeting against `max_connections`, `pg_stat_activity` with `pg_blocking_pids` and transaction ages, `pg_stat_statements` enablement (preload, restart, create extension, verified on scratch) with normalised shapes and total-time ranking, the slow-query duration log, and the three session timeouts. Scratch PostgreSQL 16.14 supplied the setting rows (shared_buffers 16384 pages, work_mem 4096 kB, effective_cache_size 524288 pages, maintenance_work_mem 65536 kB, max_connections 100, all three timeouts 0), a blocking capture naming holder pid 39 for waiter pid 37, and a normalised statement row totalling 3.1 ms over 2 calls. Pool sizes per app copy are modelled from the backend canon and queued for live confirmation against the pinned `postgres:17` stack in the subject's live-run list; lesson defaults quoted are scratch defaults, and your own `SHOW` output rules your server.

@@ -9,7 +9,7 @@ id: bbc34816-ce4b-454f-b7bd-1c9439bee68c
 ## Before you start
 <!-- bite: bce4a7a3-871b-413c-a8c9-151d68c98b7e -->
 
-You should be able to import modules and read a traceback from [[languages/06-python/10-modules-packages-and-imports|10 — Modules, Packages and Imports]], count and group with `collections` from [[languages/06-python/03-built-in-types-and-collections|03 — Built-in Types and Collections]], stream with generators from [[languages/06-python/06-iterators-generators-and-comprehensions|06 — Iterators, Generators and Comprehensions]], and open a file with `with` as lesson 07 used it.
+You should be able to import modules and read a traceback from [[languages/06-python/10-modules-packages-and-imports|10 — Modules, Packages and Imports]], count and group with `collections` from [[languages/06-python/03-built-in-types-and-collections|03 — Built-in Types and Collections]], stream with generators from [[languages/06-python/06-iterators-generators-and-comprehensions|06 — Iterators, Generators and Comprehensions]], and open a file with `with` as [[languages/06-python/07-decorators-and-context-managers|lesson 07]] used it.
 
 After this lesson you will be able to:
 
@@ -33,12 +33,12 @@ Think of the standard library as a well-kept kitchen drawer: knives already shar
 ## Where we stopped
 <!-- bite: 70e3d26d-8fb2-45cc-8dc9-95751a8855bf -->
 
-`python-course/` holds lessons 01–10, ending with `import_cache_check.py`, `shadow_check.py`, `circular_demo.py` and `relative_and_package.py`. Its scripts already lean on the library scattered through nine lessons; none of that leaning is collected in one place yet. This lesson adds four scripts — paths, times, JSON, and tokens — that between them cover the modules you will reach for weekly.
+`python-course/` holds [[languages/06-python/01-installing-and-setting-up-python|lesson 01]]–[[languages/06-python/10-modules-packages-and-imports|lesson 10]], ending with `import_cache_check.py`, `shadow_check.py`, `circular_demo.py` and `relative_and_package.py`. Its scripts already lean on the library scattered through nine lessons; none of that leaning is collected in one place yet. This lesson adds four scripts — paths, times, JSON, and tokens — that between them cover the modules you will reach for weekly.
 
 ## Terms used in this lesson
 <!-- bite: 6c90aa7d-3931-4904-afe8-bcc10486dd6d -->
 
-1. **Standard library**: The modules shipped with the interpreter itself — no install step, present in every environment from lesson 01 onwards. `pathlib`, `json`, `tempfile` and `secrets` are all in it.
+1. **Standard library**: The modules shipped with the interpreter itself — no install step, present in every environment from [[languages/06-python/01-installing-and-setting-up-python|lesson 01]] onwards. `pathlib`, `json`, `tempfile` and `secrets` are all in it.
 2. **`pathlib` and `Path`**: Paths as objects rather than strings. The `/` operator joins components on every platform; methods test, read, write and glob.
 3. **Naive and aware datetimes**: A naive datetime carries no `tzinfo` and says which timezone it belongs to nowhere. An aware one carries its zone, and arithmetic and comparison know the difference — mixing the two raises `TypeError`.
 4. **UTC and named zones**: Store and compute in UTC, convert to a named zone such as `Africa/Lagos` only for display. Named zones know daylight saving; a fixed offset does not.
@@ -114,7 +114,7 @@ data = json.load(file_obj)               # note: load/dump take file objects
 ## `collections`, `itertools`, `functools`
 <!-- bite: eede9f10-6f9c-41b1-bb32-9157e224f1ea -->
 
-Covered in [[languages/06-python/03-built-in-types-and-collections|note 03]] and [[languages/06-python/06-iterators-generators-and-comprehensions|note 06]]. The `functools` highlights beyond lesson 07's `cache`, `lru_cache` and `wraps`, runnable as printed:
+Covered in [[languages/06-python/03-built-in-types-and-collections|note 03]] and [[languages/06-python/06-iterators-generators-and-comprehensions|note 06]]. The `functools` highlights beyond [[languages/06-python/07-decorators-and-context-managers|lesson 07]]'s `cache`, `lru_cache` and `wraps`, runnable as printed:
 
 ```python
 from functools import partial, reduce, cache, lru_cache, wraps, singledispatch
@@ -146,7 +146,7 @@ class Status(StrEnum):                   # 3.11+; compares equal to its string v
 print(Status.ACTIVE, Status.ACTIVE == "active")   # active True
 ```
 
-**Use an enum instead of magic strings.** Typos become `AttributeError` at the point of the mistake — `Status.ACTVE` refuses immediately — instead of a silent comparison that's always `False`, which is the kind of bug that survives code review. `StrEnum` members are strings, so they drop into JSON and formatting without unwrapping. For the `dataclasses` half of the heading: lesson 05 already ran them — generated `__init__`, `__repr__` and `__eq__` for plain data records — and they remain the default for a data-carrying class.
+**Use an enum instead of magic strings.** Typos become `AttributeError` at the point of the mistake — `Status.ACTVE` refuses immediately — instead of a silent comparison that's always `False`, which is the kind of bug that survives code review. `StrEnum` members are strings, so they drop into JSON and formatting without unwrapping. For the `dataclasses` half of the heading: [[languages/06-python/05-classes-and-the-object-model|lesson 05]] already ran them — generated `__init__`, `__repr__` and `__eq__` for plain data records — and they remain the default for a data-carrying class.
 
 **Done when** you can give one case where a magic string survives review and the enum version does not.
 
@@ -191,7 +191,7 @@ log.exception("failed")                  # inside except: includes the traceback
 ## `logging`: configure once, at the entry point
 <!-- bite: c7e4e186-75c7-404a-a1f6-9e83988969b3 -->
 
-**Configure once, at the entry point** — never in a library module, which would hijack the application's configuration. A library gets `logging.getLogger(__name__)` and emits; the program that runs it decides levels, handlers and destinations, once. And `log.exception(...)` belongs *inside* an `except` handler, where it records the traceback automatically → lesson 09 ran it that way. Outside a handler there is no traceback to attach, and the call records only the message.
+**Configure once, at the entry point** — never in a library module, which would hijack the application's configuration. A library gets `logging.getLogger(__name__)` and emits; the program that runs it decides levels, handlers and destinations, once. And `log.exception(...)` belongs *inside* an `except` handler, where it records the traceback automatically → [[languages/06-python/09-errors-and-exceptions|lesson 09]] ran it that way. Outside a handler there is no traceback to attach, and the call records only the message.
 
 **Done when** you can say who configures logging in a library-plus-program pair, and why the library must not.
 
@@ -226,9 +226,9 @@ Free `--help`, type conversion and validation. `type=Path` converts the argument
 | Zip/tar | `zipfile`, `tarfile` |
 | Config files | `configparser`, `tomllib` (3.11+, read-only) |
 | Decimal money | `decimal` → [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1\|floating point]] |
-| Concurrency | `threading`, `asyncio`, `multiprocessing`, `concurrent.futures` → lesson 12 |
-| Timing/profiling | `time.perf_counter`, `timeit`, `cProfile` → lesson 14 |
-| Tests | `unittest` (but use `pytest`) → lesson 13 |
+| Concurrency | `threading`, `asyncio`, `multiprocessing`, `concurrent.futures` → [[languages/06-python/12-concurrency-and-the-gil\|lesson 12]] |
+| Timing/profiling | `time.perf_counter`, `timeit`, `cProfile` → [[languages/06-python/14-performance-and-the-runtime\|lesson 14]] |
+| Tests | `unittest` (but use `pytest`) → [[languages/06-python/13-testing-and-tooling\|lesson 13]] |
 
 ## The rest, by problem: secrets against random
 <!-- bite: f34ff426-0932-4235-bc8b-b2754ef39a3c -->

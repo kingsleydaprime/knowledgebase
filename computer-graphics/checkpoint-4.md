@@ -6,7 +6,7 @@ minutes: 60
 
 # SSG 511 Checkpoint 4: Modern Computer Graphics
 
-A 1-hour test on lessons 25 to 34, the whole of Part 2, leaning on the newest lessons. Take it when you've finished lesson 34, before the exam support notes or the mock exams.
+A 1-hour test on [[computer-graphics/25-how-rendering-works|lesson 25]] to [[computer-graphics/34-animation-and-simulation|lesson 34]], the whole of Part 2, leaning on the newest lessons. Take it when you've finished [[computer-graphics/34-animation-and-simulation|lesson 34]], before the exam support notes or the mock exams.
 
 **Instructions:** answer **all 20 questions**. The paper is out of 51 marks. Time allowed: **1 hour**; you can pause it. Have paper, a pen and a calculator ready. The short questions are marked for you; for the longer ones, write your answer on paper, then mark yourself against the worked answer after you submit. All the questions use fresh examples, so you apply what you learned rather than remember the lessons' own examples.
 
@@ -310,4 +310,4 @@ $v = 0 - 9.81 \times 0.1 = \mathbf{-0.981}$ m/s (downward). Position would then 
 
 ## About this checkpoint
 
-New questions on lessons 25 to 34, two per lesson, leaning on the newest material, with fresh numbers rather than the lessons' own. Every number is asserted by `checkpoint_asserts()` in `scripts/diagrams/cg_part2.py`, and the two sketch answer pictures are drawn by `checkpoint_edgefill_29()` and `checkpoint_ray_33()` in the same script.
+New questions on [[computer-graphics/25-how-rendering-works|lesson 25]] to [[computer-graphics/34-animation-and-simulation|lesson 34]], two per lesson, leaning on the newest material, with fresh numbers rather than the lessons' own. Every number is asserted by `checkpoint_asserts()` in `scripts/diagrams/cg_part2.py`, and the two sketch answer pictures are drawn by `checkpoint_edgefill_29()` and `checkpoint_ray_33()` in the same script.

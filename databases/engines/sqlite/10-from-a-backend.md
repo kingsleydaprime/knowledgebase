@@ -32,12 +32,12 @@ A backend pool assumes a server with many connections, so what replaces the pool
 
 Think of each app process as a clerk with its own key to Mama's ledger book. A pool of clerks does not create more chopping boards: there is still one board, and a clerk who cannot claim it is told so at once (or waits out a busy timeout you configured). Handing your key to another clerk mid-shift is refused by the driver; each clerk carries their own key, set up the same way.
 
-**Where the picture stops working.** Keys here are connection objects with thread rules enforced by the driver, and the board queue is a lock-and-retry policy in your code, not a clerk with a ticket roll. The picture also hides that reports can read copies (lesson 07) while orders write the one file: reads and writes part ways at the copy, which a kitchen counter never does.
+**Where the picture stops working.** Keys here are connection objects with thread rules enforced by the driver, and the board queue is a lock-and-retry policy in your code, not a clerk with a ticket roll. The picture also hides that reports can read copies ([[databases/engines/sqlite/07-replication-and-scaling|lesson 07]]) while orders write the one file: reads and writes part ways at the copy, which a kitchen counter never does.
 
 ## Where we stopped
 <!-- bite: 090d7daa-c11e-43c8-818b-a5a812f361b8 -->
 
-Lesson 09 ended with the ledger sorted (journal mode stored, switches per-connection), busy timeouts read at 0 and 5000 ms, `ANALYZE` statistics refreshed, and a formatter function living on exactly one connection. This closing lesson puts connections to work: pool honesty, thread honesty, parameters, the guarded take under binding, and a migration that expands, backfills in batches, and contracts, tracked by the file's own version number.
+[[databases/engines/sqlite/09-operating-it|Lesson 09]] ended with the ledger sorted (journal mode stored, switches per-connection), busy timeouts read at 0 and 5000 ms, `ANALYZE` statistics refreshed, and a formatter function living on exactly one connection. This closing lesson puts connections to work: pool honesty, thread honesty, parameters, the guarded take under binding, and a migration that expands, backfills in batches, and contracts, tracked by the file's own version number.
 
 ## Terms used in this lesson
 <!-- bite: c9133d93-bb4d-40a0-a03e-21f2048b786b -->
@@ -70,7 +70,7 @@ con.execute("SELECT id FROM dishes WHERE name = :n", {"n": "Jollof rice"})
 
 Scratch answered dish 1 under both spellings. The injection-shaped string `x' OR '1'='1`, bound as a value, returned $\mathbf{0}$ dishes: to the engine it is a name nobody has, not syntax anybody wrote. That is the entire defence, and it works because the value never becomes part of the statement text.
 
-The guarded take rides on the same binding, with the verdict in the row count (lesson 05's shape, now parameterised):
+The guarded take rides on the same binding, with the verdict in the row count ([[databases/engines/sqlite/05-transactions-and-concurrency|lesson 05]]'s shape, now parameterised):
 
 ```sql
 UPDATE dishes
@@ -102,7 +102,7 @@ What was not run, stated plainly: bigger surgery (renaming keys, changing types,
 ## Worked example 1 continued: a pool cannot multiply writers
 <!-- bite: f0b7ef38-778c-4d79-bd32-05d66256811b -->
 
-**Put in the values:** B was refused with code $\mathbf{5}$, `database is locked`, on scratch. Extrapolating the run shape, not inventing a new measurement: a pool of 10 connections in that posture yields 1 writer and 9 waiters-or-refusals; 3 processes yield 1 writer per file and 2 processes waiting-or-refused. The multiplier the pool changes is patience (busy timeout policy, lesson 09), never writer count.
+**Put in the values:** B was refused with code $\mathbf{5}$, `database is locked`, on scratch. Extrapolating the run shape, not inventing a new measurement: a pool of 10 connections in that posture yields 1 writer and 9 waiters-or-refusals; 3 processes yield 1 writer per file and 2 processes waiting-or-refused. The multiplier the pool changes is patience (busy timeout policy, [[databases/engines/sqlite/09-operating-it|lesson 09]]), never writer count.
 
 The cross-thread run beside it raised `ProgrammingError` before any SQL. One connection per thread, each fully set up, is the shape this engine asks for.
 
@@ -140,7 +140,7 @@ The string never reached the parser as syntax because it never travelled inside 
 
 **Put in the values:** taking 3 returned $\mathbf{1}$ row, `RETURNING` portions at $\mathbf{8}$ ($11 - 3$). Taking 999 returned $\mathbf{0}$ rows, portions unchanged at $\mathbf{8}$.
 
-One statement decided both: the `WHERE` guard made the second attempt match no row instead of driving the pot negative, and the first attempt's row count was the application's licence to tell the customer the plate is coming. Lesson 05's take needed literal values; lesson 10's needs only binding.
+One statement decided both: the `WHERE` guard made the second attempt match no row instead of driving the pot negative, and the first attempt's row count was the application's licence to tell the customer the plate is coming. [[databases/engines/sqlite/05-transactions-and-concurrency|Lesson 05]]'s take needed literal values; lesson 10's needs only binding.
 
 ![A guarded take of 3 returns the row at 8 portions left, while a take of 999 returns no rows and changes nothing.](images/sq-10-guarded-take.svg)
 
@@ -169,7 +169,7 @@ The shape is the point more than the column: every step (add nullable, backfill 
 2. **Sharing one connection across threads.** Scratch's driver refused it with `ProgrammingError` before SQL ran. One connection per thread, each fully set up.
 3. **Interpolating values into SQL text.** The injection-shaped probe returned all rows only in that imagined world; bound, it returned 0. Bind everything, always.
 4. **Read-then-write takes.** The window between statements is where races live on server engines; here the guarded `UPDATE` closes it in one statement with the row count as verdict.
-5. **Forgetting per-connection setup in pooled code.** Foreign keys, busy timeout and registered functions are connection state (lessons 02 and 09); a fresh pooled connection without setup is unpoliced.
+5. **Forgetting per-connection setup in pooled code.** Foreign keys, busy timeout and registered functions are connection state ([[databases/engines/sqlite/02-modelling-the-data|lesson 02]] and [[databases/engines/sqlite/09-operating-it|lesson 09]]); a fresh pooled connection without setup is unpoliced.
 6. **Running migrations as one giant step.** Expand, backfill in small batches (2 at a time here), then contract, with `user_version` recording progress, so any step can resume.
 
 ## Limits: where the backend contract bends
@@ -177,7 +177,7 @@ The shape is the point more than the column: every step (add nullable, backfill 
 
 - **One writer per file is the ceiling.** Scaling writes means sharding files or moving engines; pooling, WAL and patience rearrange waiting, they do not raise the ceiling.
 - **Table-rebuild migrations are queued.** Key or type surgery needs the create-copy-drop-rename procedure with explicit foreign-key handling; only add, backfill and drop columns were run here.
-- **Functions are backend code.** Application-defined functions (lesson 09) must be registered by every connection that calls them, and their cost lands in your process.
+- **Functions are backend code.** Application-defined functions ([[databases/engines/sqlite/09-operating-it|lesson 09]]) must be registered by every connection that calls them, and their cost lands in your process.
 - **Shell-driven operations are labelled.** `.import`, `.backup` and friends were not run without the shell; the Python equivalents quoted are the measured path.
 
 ## Check your understanding
@@ -306,4 +306,4 @@ This lesson closes the SQLite subject. You are ready to operate it when you can,
 ## About this lesson
 <!-- bite: 000cc01f-3ba0-49db-ab27-972e58fc03a1 -->
 
-**Level:** Intermediate to advanced. Lesson 10 of the SQLite subject, closing it. Covers connection pooling honesty for a server-less file (one writer, busy refusals, per-thread connections with the driver's cross-thread refusal), bound parameters by position and name with the injection-shaped probe returning 0 rows, parameterised guarded takes decided by row count, and `user_version`-tracked expand-contract migrations (add column, three batches of two, drop column). Every claim was run on scratch library 3.51.2 through Python: the two-connection code-5 refusal, the thread `ProgrammingError`, parameter results 0 and 1, the guarded take 12 to 11 to 8 beside a 0-row take of 999, and `user_version` 0 to 2 over six dishes. Table-rebuild migrations, shell dot-command operations, deterministic-function flags, and multi-process contention beyond these demos are named and queued in the subject's live-run list rather than claimed.
+**Level:** Intermediate to advanced. Part of the SQLite subject, closing it. Covers connection pooling honesty for a server-less file (one writer, busy refusals, per-thread connections with the driver's cross-thread refusal), bound parameters by position and name with the injection-shaped probe returning 0 rows, parameterised guarded takes decided by row count, and `user_version`-tracked expand-contract migrations (add column, three batches of two, drop column). Every claim was run on scratch library 3.51.2 through Python: the two-connection code-5 refusal, the thread `ProgrammingError`, parameter results 0 and 1, the guarded take 12 to 11 to 8 beside a 0-row take of 999, and `user_version` 0 to 2 over six dishes. Table-rebuild migrations, shell dot-command operations, deterministic-function flags, and multi-process contention beyond these demos are named and queued in the subject's live-run list rather than claimed.

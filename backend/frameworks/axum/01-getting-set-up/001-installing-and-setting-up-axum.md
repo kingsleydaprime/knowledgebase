@@ -255,5 +255,5 @@ You're done when `rustc --version` printed 1.85 or later, `cargo run` printed `H
 <!-- bite: 8ac1ee82-ee7b-45b0-a6b2-21708ce289b9 -->
 
 - **Not run yet:** written from the install steps of rustup, VS Code's rust-analyzer extension, Docker Desktop and Docker Engine, and not run on a fresh machine, so menu names and printed versions may differ a little.
-- **Level:** Beginner. Lesson 01 of [[backend/frameworks/axum/index|Axum]]: installing and setting up, before the project is built from Your First Axum Server.
+- **Level:** Beginner. Part of [[backend/frameworks/axum/index|Axum]]: installing and setting up, before the project is built from Your First Axum Server.
 - **Written:** 2026-12-12. Planned as a stub from the [[backend/frameworks/express/index|Express]] lesson list on 2026-12-10; the Rust install and the `cargo new` steps moved here from Your First Axum Server, which had them as its "What to install" and step 1. The project folder stays `mama-put`, as every later lesson uses it, and the PostgreSQL image is `postgres:18`, as Data with PostgreSQL 1 uses.

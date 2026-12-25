@@ -9,7 +9,7 @@ id: d5344742-6fb7-458b-b3f1-8c12c142ed66
 ## Before you start
 <!-- bite: b90259be-a001-4252-8b7f-2e99633bc4ee -->
 
-You need lesson 10's `menu/`: bills sorted through the library, text formatted and tokenised, files checked at both ends. You should be able to state lesson 05's corrected signed/`sizeof` shape — `len < sizeof(buf)` with `len = -1` blocks the copy, while casting the bound to `int` lets $-1$ through as `SIZE_MAX` bytes — and lesson 06's null-after-free discipline. This lesson classifies what lies outside the contracts those lessons kept.
+You need [[languages/04-c/10-the-standard-library|lesson 10]]'s `menu/`: bills sorted through the library, text formatted and tokenised, files checked at both ends. You should be able to state [[languages/04-c/05-types-and-integers|lesson 05]]'s corrected signed/`sizeof` shape — `len < sizeof(buf)` with `len = -1` blocks the copy, while casting the bound to `int` lets $-1$ through as `SIZE_MAX` bytes — and [[languages/04-c/06-pointers|lesson 06]]'s null-after-free discipline. This lesson classifies what lies outside the contracts those lessons kept.
 
 After this lesson you will be able to:
 
@@ -184,7 +184,7 @@ return &local;        // dangling stack pointer
 memcpy(dst, src, n)   // overlapping regions — use memmove
 ```
 
-Run-verified across the subject: null dereference and literal writes faulted at $139$; double free aborted at $134$; use-after-free printed garbage and exited $0$; the dangling-local warning is `-Wreturn-local-addr` (lesson 06).
+Run-verified across the subject: null dereference and literal writes faulted at $139$; double free aborted at $134$; use-after-free printed garbage and exited $0$; the dangling-local warning is `-Wreturn-local-addr` ([[languages/04-c/06-pointers|lesson 06]]).
 
 ## The catalogue: integers
 <!-- bite: c8035745-fd24-4d44-82e8-673a60f3e2fd -->
@@ -419,7 +419,7 @@ Note the `bills[i]` read is sequenced before `i++` by the statement boundary, an
 ## Worked example 1: the signed/`sizeof` shape, corrected form run
 <!-- bite: f6bee984-89f7-400f-8939-a9d93d6d81b8 -->
 
-Save as `menu_sign_check.c`. This is lesson 05's corrected shape carried whole — the bound comparison blocks, the signed-cast comparison passes, and the copy is never performed:
+Save as `menu_sign_check.c`. This is [[languages/04-c/05-types-and-integers|lesson 05]]'s corrected shape carried whole — the bound comparison blocks, the signed-cast comparison passes, and the copy is never performed:
 
 ```c
 #include <stdio.h>
@@ -446,7 +446,7 @@ signed check passes; as size_t len is 18446744073709551615 bytes - copy NOT done
 warning: comparison of integer expressions of different signedness: ‘int’ and ‘long unsigned int’ [-Wsign-compare]
 ```
 
-One line at a time. `len < sizeof(buf)`: the usual conversions convert $-1$ to `SIZE_MAX`, $18446744073709551615$, which is not less than $16$ — blocked, the correction to the usual telling, proved by the run and by the `-Wsign-compare` warning naming the conversion. `len < (int)sizeof(buf)` compares signed against signed, $-1 < 16$ is true, and the printed `(size_t)len` is the length a `memcpy` argument would then receive: the catastrophic shape, demonstrated by printing it and never copying a byte. The defence stands where lesson 05 put it: check `len < 0` first, in signed territory, before anything unsigned is compared.
+One line at a time. `len < sizeof(buf)`: the usual conversions convert $-1$ to `SIZE_MAX`, $18446744073709551615$, which is not less than $16$ — blocked, the correction to the usual telling, proved by the run and by the `-Wsign-compare` warning naming the conversion. `len < (int)sizeof(buf)` compares signed against signed, $-1 < 16$ is true, and the printed `(size_t)len` is the length a `memcpy` argument would then receive: the catastrophic shape, demonstrated by printing it and never copying a byte. The defence stands where [[languages/04-c/05-types-and-integers|lesson 05]] put it: check `len < 0` first, in signed territory, before anything unsigned is compared.
 
 ## Worked example 2: the overflow check that answers wrong
 <!-- bite: c2718262-dc77-480d-9507-57e7e0069aad -->

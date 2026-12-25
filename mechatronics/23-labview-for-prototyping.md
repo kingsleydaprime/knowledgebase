@@ -143,8 +143,8 @@ You should see five `read … running average …` lines matching worked example
 
 - **No LabVIEW UI is taught.** Palettes, menus, property dialogs and project windows are deliberately absent: they were not used, and inventing click-paths would teach falsehoods. On a machine with LabVIEW, the dataflow traced here is the transferable part.
 - **The Python equivalent proves logic values only.** It shares the loop arithmetic; it says nothing about LabVIEW compilation, VI server behaviour, or hardware drivers (a real read node talks to DAQ hardware whose timing this lesson does not model).
-- **Sampled readings, assumed clean.** The trace treats the five sensor values as given. Real acquisition adds the conditioning, counting and timing realities of lessons 21–22 before data may flow anywhere.
-- **Prototyping speed has a price.** Graphical dataflow is superb for instrument prototypes and slower to scale into large software systems; lesson 28's supervisory layer is where that trade-off lives.
+- **Sampled readings, assumed clean.** The trace treats the five sensor values as given. Real acquisition adds the conditioning, counting and timing realities of [[mechatronics/21-analogue-signal-processing|lesson 21]]–[[mechatronics/22-counters-and-timers|lesson 22]] before data may flow anywhere.
+- **Prototyping speed has a price.** Graphical dataflow is superb for instrument prototypes and slower to scale into large software systems; [[mechatronics/28-supervisory-and-sequential-control|lesson 28]]'s supervisory layer is where that trade-off lives.
 
 ## Check your understanding
 <!-- bite: 52cc6379-b6f6-43f9-9870-4545f8fa6dce -->
@@ -279,6 +279,6 @@ Recap: front panel = instrument face; block diagram = wired logic; nodes run whe
 ## About this lesson
 <!-- bite: 4ad60f8e-9398-4c3b-85f4-c03088300f53 -->
 
-**Level:** introductory (no LabVIEW assumed or installed). It covers the virtual-instrument idea, front panel vs block diagram, dataflow execution and loop state — taught by hand traces plus a verified Python equivalent, with LabVIEW's absence stated plainly throughout and no UI invented. It is lesson 23, in section F, after [[mechatronics/22-counters-and-timers|Counters and Timers]].
+**Level:** introductory (no LabVIEW assumed or installed). It covers the virtual-instrument idea, front panel vs block diagram, dataflow execution and loop state — taught by hand traces plus a verified Python equivalent, with LabVIEW's absence stated plainly throughout and no UI invented. It is in section F, after [[mechatronics/22-counters-and-timers|Counters and Timers]].
 
 **Source:** planned from the SSG 415 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide (building a mechatronic prototype's measurement and control in LabVIEW). Every pictured number is asserted in `scripts/diagrams/mechatronics_logic.py`; the Python equivalent in the lesson was extracted and run, output matching the traced table.

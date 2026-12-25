@@ -471,4 +471,4 @@ You can describe a dish, a price and an order. But the payments team also needs 
 <!-- bite: 6d6395bf-66d1-46ac-b3d9-7b718072b56d -->
 
 - **Not run yet:** written on 2026-12-22. The Drogon 1.9.14 source was searched for OpenAPI and Swagger, and has neither. Still to check: `Schema.cpp` compiles with designated initialisers and a `vector<Field>` inside `Field`, every old bad body still gets a 400, and the answer tests fail when a field is added. The numbers are asserted in `scripts/diagrams/drogon_batch4.py`.
-- **Level:** Intermediate. Lesson 026 of [[backend/frameworks/drogon/index|Drogon]]. Covers one table of fields that writes JSON Schema and checks input.
+- **Level:** Intermediate. Part of [[backend/frameworks/drogon/index|Drogon]]. Covers one table of fields that writes JSON Schema and checks input.

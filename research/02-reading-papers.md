@@ -281,6 +281,6 @@ Recap: read in three passes (flyover, walk-through, deep dive), so you can cover
 ## About this lesson
 <!-- bite: ee3af75f-a5be-4770-a6ef-942665e68184 -->
 
-**Level:** beginner. Lesson 02 of the research subject, part A (doing the research). It covers the three-pass method, the five C's, critical reading, mapping a field through citations, and keeping notes, and moves the running study forward by finding and reading its first papers.
+**Level:** beginner. Part of the research subject, part A (doing the research). It covers the three-pass method, the five C's, critical reading, mapping a field through citations, and keeping notes, and moves the running study forward by finding and reading its first papers.
 
 **Source:** built around S. Keshav's "How to Read a Paper" (the three-pass method), plus standard advice on mapping a literature. Rewritten to the course standard, as a hands-on lesson, on 2026-11-26; the pictures come from `scripts/diagrams/research.py`.

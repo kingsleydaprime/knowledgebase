@@ -66,7 +66,7 @@ Here's one sentence with every word labelled:
 The verb is the heart of every sentence, so find it first. Three tests:
 
 1. **Change the time.** Put "yesterday" or "tomorrow" in front: the word that changes is the verb. "The students *carry* buckets" → "Yesterday the students *carried* buckets".
-2. **Ask "who or what does it?"**: the answer is the subject (lesson 03).
+2. **Ask "who or what does it?"**: the answer is the subject ([[english-writing/03-the-sentence|lesson 03]]).
 3. **Watch for helping verbs.** "The tap *has not worked*": *has* is a helping verb, *worked* the main verb. Together they're the verb.
 
 Words ending in *-ing* or starting with *to* aren't always the main verb: in "*Fetching* water takes time", *fetching* is a noun-like word, and the verb is *takes*.
@@ -106,7 +106,7 @@ In `practice.md` (a new file in `my-writing/`), label every word in these two se
 1. The (determiner) tap (noun) in (preposition) the (determiner) hostel (noun) have (helping verb) not (adverb) worked (verb) since (preposition) january (noun).
 2. We (pronoun) carries (verb) buckets (noun) from (preposition) the (determiner) borehole (noun).
 
-Notice the verbs, *have … worked* and *carries*: both are wrong, and lessons 04 and 05 fix them.
+Notice the verbs, *have … worked* and *carries*: both are wrong, and [[english-writing/04-concord-1|lesson 04]] and [[english-writing/05-concord-2|lesson 05]] fix them.
 
 </details>
 
@@ -117,7 +117,7 @@ Notice the verbs, *have … worked* and *carries*: both are wrong, and lessons 0
 
 In `piece.md`, take your first two paragraphs and put every verb in **bold** (helping verbs too). Use the "yesterday / tomorrow" test when unsure.
 
-Then look at each marked trouble spot from lesson 01. If the trouble is near a verb, note it: most grammar errors live there.
+Then look at each marked trouble spot from [[english-writing/01-what-good-writing-is|lesson 01]]. If the trouble is near a verb, note it: most grammar errors live there.
 
 **Done when** every verb in two paragraphs is bold, and you've noted which trouble spots involve a verb.
 
@@ -239,4 +239,4 @@ Recap: words do jobs: nouns name, verbs act or are, adjectives describe things, 
 ## About this lesson
 <!-- bite: 91efd025-fd1c-49f4-915e-c7cfb4abd96a -->
 
-**Level:** beginner. Lesson 02 of English writing, part A (sentences). It covers the eight parts of speech with a labelled sentence, finding the verb, one word in different jobs, and adjective against adverb. It moves the project forward: labelled practice sentences from Ada's draft, and the verbs found in your own piece. Written on 2026-12-08; the picture comes from `scripts/diagrams/english.py`, which checks the labelled chunks join back into the exact sentence.
+**Level:** beginner. Part of English writing, part A (sentences). It covers the eight parts of speech with a labelled sentence, finding the verb, one word in different jobs, and adjective against adverb. It moves the project forward: labelled practice sentences from Ada's draft, and the verbs found in your own piece. Written on 2026-12-08; the picture comes from `scripts/diagrams/english.py`, which checks the labelled chunks join back into the exact sentence.

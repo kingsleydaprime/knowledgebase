@@ -27,7 +27,7 @@ After this lesson you will be able to:
 ## What incident response is
 <!-- bite: 66f71120-21e4-466e-95d6-52f40755abe4 -->
 
-Lessons 2 and 3 were about *finding* an attacker. This lesson is what you do the moment you've found one — when the alert is real and someone is inside.
+[[cybersecurity/07-security-operations/02-logging-siem-and-detection|Lesson 2]] and [[cybersecurity/07-security-operations/03-threat-intelligence-and-hunting|lesson 3]] were about *finding* an attacker. This lesson is what you do the moment you've found one — when the alert is real and someone is inside.
 
 Under pressure, ad-hoc reactions make things worse: you tip off the attacker, destroy the evidence you'll need, or take down more than necessary. **Incident response (IR)** is the disciplined process — decided *before* anything happens — that lets a team act fast *and* correctly. It has a standard lifecycle (six phases), it's made concrete in **runbooks** (step-by-step procedures per incident type), and it carries obligations beyond the technical work (who to tell, what the law requires, how to preserve evidence). By the end you'll have written a runbook for a real scenario.
 
@@ -100,7 +100,7 @@ The dashed arrow in the diagram — lessons feeding back into preparation — is
 ## Worked example — a runbook for a compromised SSH account
 <!-- bite: 6bb77245-c42e-4b62-b798-45ddd6114a59 -->
 
-Lessons 2 and 3 could *detect* an SSH account compromise (spraying, then a success). Here's the other half: the runbook you follow when that alert is real. Write it as a file, `runbook-ssh-compromise.md`, and rehearse it on your lab box. Start with the two phases that come before you touch anything:
+[[cybersecurity/07-security-operations/02-logging-siem-and-detection|Lesson 2]] and [[cybersecurity/07-security-operations/03-threat-intelligence-and-hunting|lesson 3]] could *detect* an SSH account compromise (spraying, then a success). Here's the other half: the runbook you follow when that alert is real. Write it as a file, `runbook-ssh-compromise.md`, and rehearse it on your lab box. Start with the two phases that come before you touch anything:
 
 ```text
 ## 1. Preparation (done in advance)

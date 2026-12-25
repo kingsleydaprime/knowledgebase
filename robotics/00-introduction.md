@@ -98,10 +98,10 @@ Done when you can summarise this subject in your own words: what a robot does in
 <!-- bite: 7f3fd108-b412-4c59-863f-7b615809db98 -->
 
 - [[robotics/index|Robotics]] — the subject index, with the full route and which notes are coming soon.
-- [[robotics/01-what-robotics-actually-is|What Robotics Actually Is]] — lesson 01, where the subject proper begins.
+- [[robotics/01-what-robotics-actually-is|What Robotics Actually Is]] — [[robotics/01-what-robotics-actually-is|lesson 01]], where the subject proper begins.
 
 ## About this lesson
 <!-- bite: 42a0e1c0-d0d0-4e65-961d-acdaf57c67e5 -->
 
 - **Level:** Beginner. It covers what robotics is, the route groups, and the preparation needed.
-- **Sources:** the [[robotics/index|subject index]] and lesson 01. Read this first, then lesson 01.
+- **Sources:** the [[robotics/index|subject index]] and [[robotics/01-what-robotics-actually-is|lesson 01]]. Read this first, then [[robotics/01-what-robotics-actually-is|lesson 01]].

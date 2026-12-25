@@ -290,7 +290,7 @@ int main(void) {
 }
 ```
 
-Compile and run it (the same command as lesson 09):
+Compile and run it (the same command as [[game-development/libraries/raylib/09-collisions-2|lesson 09]]):
 
 ```bash
 gcc -Wall -Wextra -std=c99 test_player.c player.c input.c level.c collide.c -o test_player $(pkg-config --cflags --libs raylib) -lm
@@ -356,7 +356,7 @@ rooftop-runner/
 
    <details><summary>Answer</summary>
 
-   Only the first: 3 steps is inside the 6-step coyote window. Holding the key isn't a new press (lesson 05), releasing doesn't jump, and 10 steps is past the grace.
+   Only the first: 3 steps is inside the 6-step coyote window. Holding the key isn't a new press ([[game-development/libraries/raylib/05-input-and-actions|lesson 05]]), releasing doesn't jump, and 10 steps is past the grace.
 
    </details>
 
@@ -371,5 +371,5 @@ You're done when the three rules work in play, the tests pass, and you can say w
 <!-- bite: 75ac605b-fd00-4b51-9bd4-28fd434ce43b -->
 
 - **Not run yet:** the game hasn't been run by you, so the three rules are what the tests should show, not what you felt. Listed in `labs/README.md`, "Labs not run yet".
-- **Level:** intermediate. Lesson 10 of [[game-development/libraries/raylib/index|raylib]], following [[game-development/libraries/canvas-threejs/10-jumping-that-feels-good/index|Canvas and Three.js 09]] with the same timers and numbers. Read [[game-development/10-game-feel|the core lesson]] alongside it.
+- **Level:** intermediate. Part of [[game-development/libraries/raylib/index|raylib]], following [[game-development/libraries/canvas-threejs/10-jumping-that-feels-good/index|Canvas and Three.js 09]] with the same timers and numbers. Read [[game-development/10-game-feel|the core lesson]] alongside it.
 - **Written:** 2026-12-12.

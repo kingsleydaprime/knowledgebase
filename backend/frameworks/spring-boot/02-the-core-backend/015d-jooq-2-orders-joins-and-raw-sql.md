@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What the jOOQ orders repository is
 <!-- bite: 34c00ca9-be5a-4419-8a4e-c3dc3650ef04 -->
 
-Ada and Bayo want the last plate again. In JPA (015b) we had to leave the library's normal style and write SQL to get this right. In jOOQ we don't have to leave anything, because its normal style *is* SQL. The careful `UPDATE` from lesson 014 can be written almost word for word.
+Ada and Bayo want the last plate again. In JPA (015b) we had to leave the library's normal style and write SQL to get this right. In jOOQ we don't have to leave anything, because its normal style *is* SQL. The careful `UPDATE` from [[backend/frameworks/spring-boot/02-the-core-backend/014-data-with-postgres-3|lesson 014]] can be written almost word for word.
 
 ## Where we stopped
 <!-- bite: 15995847-eea0-4d37-9911-638830950661 -->
@@ -113,7 +113,7 @@ public class JooqOrdersRepository implements OrdersRepository {
 }
 ```
 
-Read `placeTakingPortions` beside the SQL from lesson 014:
+Read `placeTakingPortions` beside the SQL from [[backend/frameworks/spring-boot/02-the-core-backend/014-data-with-postgres-3|lesson 014]]:
 
 | SQL | jOOQ |
 |---|---|
@@ -125,9 +125,9 @@ Read `placeTakingPortions` beside the SQL from lesson 014:
 
 `ge` is short for "greater than or equal to". If no row matches, `fetchOne` gives `null`, and that means "too late".
 
-The `TransactionTemplate` is the one from lesson 014. jOOQ joins Spring's transaction by itself, so both statements succeed or fail together. We checked: we made the insert fail on purpose, and the portions went back.
+The `TransactionTemplate` is the one from [[backend/frameworks/spring-boot/02-the-core-backend/014-data-with-postgres-3|lesson 014]]. jOOQ joins Spring's transaction by itself, so both statements succeed or fail together. We checked: we made the insert fail on purpose, and the portions went back.
 
-Run with the `jooq` profile and race the orders as in lesson 014. We got one 201 and one 422 for one plate, all five times, and five 201s and fifteen 422s for five plates, all three times.
+Run with the `jooq` profile and race the orders as in [[backend/frameworks/spring-boot/02-the-core-backend/014-data-with-postgres-3|lesson 014]]. We got one 201 and one 422 for one plate, all five times, and five 201s and fifteen 422s for five plates, all three times.
 
 Then we took out the `ge(quantity)` line. The table's own rule still stopped the overselling, but the customer who came second got a 500 instead of a clear 422. The check in the `UPDATE` is there to give a good answer; the rule in the table is the safety net.
 
@@ -353,7 +353,7 @@ Try each one before you open the answer.
 ## Practice
 <!-- bite: 90ebf9e1-9d3b-423d-b7e6-d15b2a60a267 -->
 
-1. Race twenty orders for five plates under the `jooq` profile, with the commands from lesson 014. Count the 201s.
+1. Race twenty orders for five plates under the `jooq` profile, with the commands from [[backend/frameworks/spring-boot/02-the-core-backend/014-data-with-postgres-3|lesson 014]]. Count the 201s.
 2. Take out the `ge(quantity)` line and race again. Write down which status codes changed. Put it back.
 3. Write the kitchen list in two steps: load the orders, then load their dishes with `.where(DISHES.ID.in(ids))`. Turn on jOOQ's log, as in 015c, and count the statements.
 
@@ -366,7 +366,7 @@ You have now built the same two repositories three times: on JDBC, on JPA and on
 
 So which should you choose? JPA saves the most typing on plain work. jOOQ keeps you closest to the SQL and still checks it. JDBC needs no extra library at all. Any of them is fine, as long as you know what it sends to the database.
 
-**Next:** [[backend/frameworks/spring-boot/02-the-core-backend/016-transactions-and-isolation-1|Transactions and Isolation 1: Lost Updates and Consistent Reads]]. The main track continues from your lesson 014 project, on JDBC.
+**Next:** [[backend/frameworks/spring-boot/02-the-core-backend/016-transactions-and-isolation-1|Transactions and Isolation 1: Lost Updates and Consistent Reads]]. The main track continues from your [[backend/frameworks/spring-boot/02-the-core-backend/014-data-with-postgres-3|lesson 014]] project, on JDBC.
 
 ## Related
 <!-- bite: 25bd959b-e239-4024-951f-00f22e863979 -->
@@ -379,4 +379,4 @@ So which should you choose? JPA saves the most typing on plain work. jOOQ keeps 
 <!-- bite: ad04d242-f6a3-4f20-886b-1ff23f96915e -->
 
 - **Run:** 2026-12-24, on Spring Boot 4.2.1 (jOOQ 3.21.10), Java 21.0.13 and PostgreSQL 18.6. The races, the failed insert and the order routes ran as real requests, and `JooqOrdersTest` runs the join and the plain SQL. Taking out the `ge(quantity)` check broke the race checks, as it should. The jOOQ and JDBC rows of the table in Step 2 are not measured: they're the number of queries written. Practice task 3 was not run.
-- **Level:** Intermediate, optional. Part 2 of 2 on jOOQ, in [[backend/frameworks/spring-boot/index|Spring Boot]]. It branches off lesson 014, after 015c.
+- **Level:** Intermediate, optional. Part 2 of 2 on jOOQ, in [[backend/frameworks/spring-boot/index|Spring Boot]]. It branches off [[backend/frameworks/spring-boot/02-the-core-backend/014-data-with-postgres-3|lesson 014]], after 015c.

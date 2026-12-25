@@ -203,7 +203,7 @@ The checker and the evaluator were looking at two different names that are both 
 
 > **A name shadows another when it is declared in an inner scope with the same name as one in an outer scope, so that the outer one can't be seen from there.**
 
-Shadowing itself is fine, and lesson 2 allowed it. The trouble is a name that starts to shadow **after** a function has already used the outer one.
+Shadowing itself is fine, and [[builds/static-language-in-rust/02-names-that-keep-their-type/index|lesson 2]] allowed it. The trouble is a name that starts to shadow **after** a function has already used the outer one.
 
 ## Step 5: two ways out
 <!-- bite: 8b0215bc-e5e5-43d7-9a72-0b5dcf1c827c -->

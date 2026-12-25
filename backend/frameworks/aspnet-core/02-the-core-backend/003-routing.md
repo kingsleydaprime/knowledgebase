@@ -25,7 +25,7 @@ After this lesson you will be able to:
 ## What routing is
 <!-- bite: 7c3b2a10-9c47-4002-8702-bc41e16bde41 -->
 
-Lesson 002's app answered exactly one address. But Mama's customers need the whole menu, one dish by its number, and changes to both. So how does ASP.NET Core decide which declaration answers which request? `/menu` is the collection, `/menu/{dishId:int}` is one item of it, and the same path can mean "list it" or "add to it" depending on the method. In this lesson the menu gets all the jobs a resource needs, data is read from the three places a request carries it — path, query string and body — and every declaration is counted.
+[[backend/frameworks/aspnet-core/02-the-core-backend/002-aspnet-core-and-the-pipeline|Lesson 002]]'s app answered exactly one address. But Mama's customers need the whole menu, one dish by its number, and changes to both. So how does ASP.NET Core decide which declaration answers which request? `/menu` is the collection, `/menu/{dishId:int}` is one item of it, and the same path can mean "list it" or "add to it" depending on the method. In this lesson the menu gets all the jobs a resource needs, data is read from the three places a request carries it — path, query string and body — and every declaration is counted.
 
 ## Think of it like this
 <!-- bite: 95680600-0577-4135-831b-ea0b343ada58 -->
@@ -37,7 +37,7 @@ Think of a post office with labelled pigeonholes. An envelope arrives with an ad
 ## Where we stopped
 <!-- bite: 378940c0-4910-4ed0-8644-470ebc188af5 -->
 
-Remember lesson 002? Two declarations answered two fixed addresses, and everything else met the pipeline's own 404. Mama's kitchen needs more than a welcome message:
+Remember [[backend/frameworks/aspnet-core/02-the-core-backend/002-aspnet-core-and-the-pipeline|lesson 002]]? Two declarations answered two fixed addresses, and everything else met the pipeline's own 404. Mama's kitchen needs more than a welcome message:
 
 1. See the whole menu, or only what is available today, or only today's specials.
 2. See one dish, by its number.
@@ -62,7 +62,7 @@ Five jobs on the menu, plus the two root answers already running. Each job is a 
 ## The menu as a resource
 <!-- bite: 8c58ff20-46e7-45de-9ca5-64129e870046 -->
 
-Design the routes around the resource, not the action. One template for the collection, one literal for specials, one typed slot for an item — and the method says what to do. The two root routes from lesson 002 stand first, because they already exist and the count at the end of this lesson must include them:
+Design the routes around the resource, not the action. One template for the collection, one literal for specials, one typed slot for an item — and the method says what to do. The two root routes from [[backend/frameworks/aspnet-core/02-the-core-backend/002-aspnet-core-and-the-pipeline|lesson 002]] stand first, because they already exist and the count at the end of this lesson must include them:
 
 | Method | Path template | What it does | Status on success |
 |---|---|---|---|
@@ -168,7 +168,7 @@ curl -i http://localhost:<printed-port>/menu/99
 curl -i http://localhost:<printed-port>/menu/abc
 ```
 
-Predict all four. Specials: dishes under 1500 naira — dish $2$ at 1200 alone, because dish $1$ costs exactly 1500 and "under" excludes its own boundary. `/menu/2`: the slot binds `2` as an `int`, the handler finds Beans and plantain, 200. `/menu/99`: the slot binds fine, the lookup finds nothing, and our handler answers its own 404 — a different journey from lesson 002's. `/menu/abc`: the `:int` constraint refuses the text, the template matches nothing, no handler runs, and the pipeline answers its 404. Two 404s, two journeys: route-matched-but-missing (ours) against no-route-at-all (the pipeline's).
+Predict all four. Specials: dishes under 1500 naira — dish $2$ at 1200 alone, because dish $1$ costs exactly 1500 and "under" excludes its own boundary. `/menu/2`: the slot binds `2` as an `int`, the handler finds Beans and plantain, 200. `/menu/99`: the slot binds fine, the lookup finds nothing, and our handler answers its own 404 — a different journey from [[backend/frameworks/aspnet-core/02-the-core-backend/002-aspnet-core-and-the-pipeline|lesson 002]]'s. `/menu/abc`: the `:int` constraint refuses the text, the template matches nothing, no handler runs, and the pipeline answers its 404. Two 404s, two journeys: route-matched-but-missing (ours) against no-route-at-all (the pipeline's).
 
 **Done when** you can say, for each of the four, which journey answered — before running the curl that proves it.
 
@@ -190,7 +190,7 @@ curl -i -X POST http://localhost:<printed-port>/menu \
   -d '{"name":"Ofada rice","priceNaira":2000}'
 ```
 
-The complex-typed parameter `input` is bound from the JSON body by convention. `nextId` starts at $4$, so the new dish takes id $4$ — read the increment as "use it, then count on", the way `nextId++` hands over the current value before adding one. The answer is **201 Created**, not 200, because something new now exists, and `Location: /menu/4` tells the client where to find it. The list has grown $3 \rightarrow 4$. There is the named hole again: send `{"priceNaira": "free"}` with no name and binding itself is the only gate today. Validation closes it at lesson 008, not by wishful thinking here.
+The complex-typed parameter `input` is bound from the JSON body by convention. `nextId` starts at $4$, so the new dish takes id $4$ — read the increment as "use it, then count on", the way `nextId++` hands over the current value before adding one. The answer is **201 Created**, not 200, because something new now exists, and `Location: /menu/4` tells the client where to find it. The list has grown $3 \rightarrow 4$. There is the named hole again: send `{"priceNaira": "free"}` with no name and binding itself is the only gate today. Validation closes it at [[backend/frameworks/aspnet-core/02-the-core-backend/008-validation-1|lesson 008]], not by wishful thinking here.
 
 **Done when** the POST answers 201 with a `Location` header, and `GET /menu/4` returns the Ofada rice you just made.
 
@@ -248,7 +248,7 @@ Now the habit this subject keeps for its whole life: count what you declared, cl
 
 **The pin: 8 operations**, on the main track. Classify it two more ways, because each classification will matter in a later arc. By method: GET $5$ (the two roots, list, specials, one dish), POST $1$, PATCH $1$, DELETE $1$ — and $5 + 1 + 1 + 1 = 8$. By effect: reads $5$, writes $3$, and $5 + 3 = 8$. By success status: $200$ six times (five GETs and the PATCH), $201$ once, $204$ once — $6 + 1 + 1 = 8$.
 
-What the pin excludes, by name: the pipeline's no-route 404 is not an operation (nothing was declared), the template sample from lesson 001 was replaced and counts $0$, and documentation machinery does not exist in this project yet — when the OpenAPI arc arrives it will be excluded by name the same way, in its own lesson. When the route table changes, this arithmetic changes in the same change, or the pin is a rumour. Practice below adds three orders operations; a project that did it carries $8 + 3 = 11$, classified there.
+What the pin excludes, by name: the pipeline's no-route 404 is not an operation (nothing was declared), the template sample from [[backend/frameworks/aspnet-core/01-getting-set-up/001-installing-and-setting-up-aspnet-core|lesson 001]] was replaced and counts $0$, and documentation machinery does not exist in this project yet — when the OpenAPI arc arrives it will be excluded by name the same way, in its own lesson. When the route table changes, this arithmetic changes in the same change, or the pin is a rumour. Practice below adds three orders operations; a project that did it carries $8 + 3 = 11$, classified there.
 
 ## Worked example 1: deriving the pin
 <!-- bite: 73ddac20-f822-4876-be78-17d10fceb694 -->
@@ -498,5 +498,5 @@ But look at the file. Every menu declaration is still a line in one program, and
 <!-- bite: 4950a727-924a-4963-b436-f03ab885dac3 -->
 
 - **Not run yet:** the lab hasn't been run — no .NET SDK exists on the authoring machine, so the `MapGroup` regrouping, every binding, both 404 journeys, the status answers and the JSON field casing are what they should do, modelled in `scripts/diagrams/aspnet_batch1.py` (pin $1+1+2+1+3=8$ with classifications $5{+}3$, $6{\times}200{+}1{\times}201{+}1{\times}204$, and $11$ with orders; specials $[2]$; filter counts $3/2/1$; create id $4$; patch merge; delete $3\to2$) — asserted there before drawing, not observed framework behaviour. LIVE entry 167 queues first: template `using` lines, the `[FromQuery]` lambda parameter, `Results.Created/NoContent` spellings, literal-vs-typed matching, and the `abc` no-route journey.
-- **Level:** Beginner. Lesson 003 of [[backend/frameworks/aspnet-core/index|ASP.NET Core]]: the menu resource over an in-memory list, operation pin derived and classified in-lesson.
+- **Level:** Beginner. Part of [[backend/frameworks/aspnet-core/index|ASP.NET Core]]: the menu resource over an in-memory list, operation pin derived and classified in-lesson.
 - **Sources:** this stub's topic list (resources, methods, parameters, bodies, statuses, grouping), the index's route-constraint carrying point ($\{id:int\}$ gives a 404, not a 400), the Express and Spring Boot routing lessons for the shared menu table, and this subject's earlier reference fragments for the `Results.*` declaration shapes.

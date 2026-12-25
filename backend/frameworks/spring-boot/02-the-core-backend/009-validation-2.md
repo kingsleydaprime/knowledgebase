@@ -331,4 +331,4 @@ Nothing gets past the door now without matching its record, and what gets throug
 <!-- bite: 7798793a-8ad5-4515-a28f-a6994e031563 -->
 
 - **Run:** 2026-12-24, on Spring Boot 4.2.1 and Java 21.0.13. All six requests answered with the statuses shown, and so did `?available=maybe` (400) and `?maxPrice=0` (500).
-- **Level:** Intermediate. Lesson 09, part 2 of 2 on input validation, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers `@Valid` switching, the `MethodArgumentNotValidException` / type-mismatch / unreadable-body handler table at 400, listing every problem, and the validation-versus-business-rule status line with worked cases.
+- **Level:** Intermediate. Part 2 of 2 on input validation, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers `@Valid` switching, the `MethodArgumentNotValidException` / type-mismatch / unreadable-body handler table at 400, listing every problem, and the validation-versus-business-rule status line with worked cases.

@@ -18,7 +18,7 @@ Name the ways real ERC-20 tokens break the spec your integration assumed.
 
 **Strong answer covers:**
 
-- Fee-on-transfer: the token skims on the way in. Sent $250$, fee $25$, received $225$ — crediting the sent amount overstates the deposit by $25$ (modelled trace, lesson 07).
+- Fee-on-transfer: the token skims on the way in. Sent $250$, fee $25$, received $225$ — crediting the sent amount overstates the deposit by $25$ (modelled trace, [[languages/15-solidity/07-token-standards-in-solidity|lesson 07]]).
 - Missing return value: USDT-style `transfer` returns nothing where the spec promises a `bool` — decoding the return breaks the call, not the transfer.
 - Rebasing: balances move with no transfer and no event — $1000$ becomes $1100$ in the dict trace, and any accounting that reads only events now disagrees with balances silently.
 - The approve race: an outstanding $100$ allowance spent, then $100$ more approved and spent, moves $200$ under one intended approval.
@@ -167,7 +167,7 @@ Transparent proxy or UUPS — what does each pattern spend, and what does each r
 - UUPS: the upgrade function lives in the implementation, keeping the proxy minimal; the cost is that the live logic carries the power to replace itself.
 - The UUPS risk is concentrated: an unguarded or buggy upgrade function in the implementation is total compromise, and a bad upgrade can leave the proxy with no working upgrade path at all.
 - The transparent risk is diffuse: selector separation logic is itself upgrade-critical code, and its check rides on hot paths.
-- Honesty clause: neither pattern ran for this course — both are described from lesson 08's fragments and cautions, and the tradeoff is recorded as a choice with costs, not as a measured result.
+- Honesty clause: neither pattern ran for this course — both are described from [[languages/15-solidity/08-upgradeability-and-proxies-in-solidity|lesson 08]]'s fragments and cautions, and the tradeoff is recorded as a choice with costs, not as a measured result.
 
 **Follow-up:** Your users call the owner's admin address by mistake through a transparent proxy. What happens?
 

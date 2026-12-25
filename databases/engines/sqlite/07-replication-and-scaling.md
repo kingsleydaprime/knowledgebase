@@ -30,19 +30,19 @@ SQLite has no built-in replication, so how do you copy a database safely, seed a
 ## Think of it like this
 <!-- bite: c32683f7-0237-4fa1-b4fa-4764b0a812ba -->
 
-Think of the main file as the ledger book and the wal as loose sheets clipped in front of it (lesson 06). Copying the book while loose sheets are still clipped to it gives you yesterday's book, however many orders were taken today. A safe copy either waits while the clerk copies the sheets in (a checkpoint), copies the whole clipped bundle at a quiet moment, or asks the book itself for a clean reprint (the backup API).
+Think of the main file as the ledger book and the wal as loose sheets clipped in front of it ([[databases/engines/sqlite/06-how-it-stores-data|lesson 06]]). Copying the book while loose sheets are still clipped to it gives you yesterday's book, however many orders were taken today. A safe copy either waits while the clerk copies the sheets in (a checkpoint), copies the whole clipped bundle at a quiet moment, or asks the book itself for a clean reprint (the backup API).
 
 **Where the picture stops working.** A reprint is a snapshot, not a subscription: the copy diverges from the source the instant the source writes again, and no engine mechanism reconciles them. Continuous tools such as Litestream exist to narrow that divergence by shipping wal frames as they land, but they are external programs watching your files, not a mode the engine switches on.
 
 ## Where we stopped
 <!-- bite: 3c5fee16-6bcd-4669-8162-0d88077d4f65 -->
 
-Lesson 06 ended with a WAL file watched through checkpoints: a 432632-byte wal beside a 4096-byte main file, a PASSIVE checkpoint copying frames without truncating, and a TRUNCATE checkpoint leaving a zero-byte wal over a complete main file. This lesson spends that knowledge on copies: what a naive copy loses, what a safe copy keeps, and how far a reader fleet scales beside one writer.
+[[databases/engines/sqlite/06-how-it-stores-data|Lesson 06]] ended with a WAL file watched through checkpoints: a 432632-byte wal beside a 4096-byte main file, a PASSIVE checkpoint copying frames without truncating, and a TRUNCATE checkpoint leaving a zero-byte wal over a complete main file. This lesson spends that knowledge on copies: what a naive copy loses, what a safe copy keeps, and how far a reader fleet scales beside one writer.
 
 ## Terms used in this lesson
 <!-- bite: 7decf6d5-6596-4561-b9df-15f35f6cbfa4 -->
 
-1. **Replica seed**: This is a consistent copy made once, from which a read copy starts. Here it is made with the backup API; lesson 08 teaches the same API for backups.
+1. **Replica seed**: This is a consistent copy made once, from which a read copy starts. Here it is made with the backup API; [[databases/engines/sqlite/08-backups-and-recovery|lesson 08]] teaches the same API for backups.
 2. **Snapshot**: This is a copy frozen at one moment. It diverges from its source immediately upon the source's next write; a snapshot is not a subscription.
 3. **Safe copy**: This is a copy taken at a moment when the file family is consistent: after a truncate checkpoint (main file complete, wal empty), or through the backup API, which reads a consistent snapshot itself.
 4. **Lag**: This is how far behind a copy is, measured here in missing committed rows for file copies, and in seconds for the modelled frame-shipping arithmetic of worked example 4.
@@ -60,7 +60,7 @@ PRAGMA wal_checkpoint(TRUNCATE);
 
 Scratch counted the reopened copy at $\mathbf{100}$ rows: the 50 newest commits sat in the `-wal` sidecar, which `shutil.copy` of the main file alone never took. After a TRUNCATE checkpoint (wal back to 0 bytes, main file complete), the identical copy counted $\mathbf{150}$. The commits were never lost on the source; the copy was simply taken from an incomplete member of the file family. That is the whole hazard, measured: $150 - 100 = 50$ committed rows invisible to a main-file-only copy.
 
-Safe recipes follow from lesson 06: checkpoint-truncate, then copy the main file (run above); or copy the whole family (main, `-wal`, `-shm`) only with writers stopped, named here as the rule without a live-writer demo. Anything else gambles exactly the 50 rows priced above.
+Safe recipes follow from [[databases/engines/sqlite/06-how-it-stores-data|lesson 06]]: checkpoint-truncate, then copy the main file (run above); or copy the whole family (main, `-wal`, `-shm`) only with writers stopped, named here as the rule without a live-writer demo. Anything else gambles exactly the 50 rows priced above.
 
 ## 2. The backup API seeds a replica
 <!-- bite: 1bffb0af-b47f-4b57-abce-21f7f3bc0536 -->
@@ -71,7 +71,7 @@ Python exposes the engine's online backup directly:
 src.backup(dst)
 ```
 
-Scratch seeded the canonical Mama Put database this way: source and destination both counted 8 orders. One new order on the source (order 9) left the destination at 8, and a second `backup(dst)` brought it to 9. The API reads a consistent snapshot of the source at copy time, wal included, with no checkpoint ceremony and no quiet moment required of the filesystem. Lesson 08 returns to it for backups proper, progress callbacks included.
+Scratch seeded the canonical Mama Put database this way: source and destination both counted 8 orders. One new order on the source (order 9) left the destination at 8, and a second `backup(dst)` brought it to 9. The API reads a consistent snapshot of the source at copy time, wal included, with no checkpoint ceremony and no quiet moment required of the filesystem. [[databases/engines/sqlite/08-backups-and-recovery|Lesson 08]] returns to it for backups proper, progress callbacks included.
 
 What it does not do is subscribe. The destination is a photograph, and the arithmetic of divergence is simply the source's writes since the photograph: 1 order here, 50 rows in section 1's wal. Re-seeding is cheap for small files and is the honest baseline every fancier scheme must beat.
 
@@ -80,7 +80,7 @@ What it does not do is subscribe. The destination is a photograph, and the arith
 
 Reads scale around the single writer in two run ways. First, WAL mode already lets reader connections read committed snapshots during a write transaction: scratch held a write open on the 150-row table while two reader connections each read the old value, and both read the new value after the writer committed. Second, seeded copies (section 2) can serve read-only reports on another machine or process, stale by exactly their snapshot age.
 
-Writes do not scale out. Every replica seed above is a copy of one file with one writer's history; a second writer to the same file is still refused (lesson 05), and two files written independently are two databases awaiting a merge nobody here performed. Tools in the Litestream family, and multi-node SQLite systems built around the same file, exist outside this engine and outside this subject's runs: they are named in worked example 4 with their lag arithmetic modelled and their behaviour queued, never quoted as observed.
+Writes do not scale out. Every replica seed above is a copy of one file with one writer's history; a second writer to the same file is still refused ([[databases/engines/sqlite/05-transactions-and-concurrency|lesson 05]]), and two files written independently are two databases awaiting a merge nobody here performed. Tools in the Litestream family, and multi-node SQLite systems built around the same file, exist outside this engine and outside this subject's runs: they are named in worked example 4 with their lag arithmetic modelled and their behaviour queued, never quoted as observed.
 
 ## Worked example 1: the copy that missed 50 commits
 <!-- bite: 5ff4aa41-ef96-40b9-ace5-45ca7dd382bd -->
@@ -132,7 +132,7 @@ That sawtooth is the entire replication story the engine itself offers: snapshot
 
 **Put in the values:** during the open write, both readers returned the pre-write value on scratch (two readings, neither refused, neither seeing the pending change). After the writer committed, the reader read the new value `z`. Read scaling here means more connections answering reports during writes, at snapshot freshness.
 
-The writer count did not move: one writer held the transaction throughout, and a second writer would still have been refused with code 5 (lesson 05). WAL widened the reading side of the bargain; it did not touch the writing side.
+The writer count did not move: one writer held the transaction throughout, and a second writer would still have been refused with code 5 ([[databases/engines/sqlite/05-transactions-and-concurrency|lesson 05]]). WAL widened the reading side of the bargain; it did not touch the writing side.
 
 ![Two reader connections read committed values beside an open write transaction in WAL mode.](images/sq-07-readers-wal.svg)
 
@@ -141,7 +141,7 @@ The writer count did not move: one writer held the transaction throughout, and a
 
 **Formula.** Modelled lag in seconds $= \text{frames waiting} / \text{frames shipped per second}$. This is arithmetic over a stated teaching assumption, not a measurement of any tool.
 
-**Knowns:** lesson 06's PASSIVE checkpoint moved 105 frames. Suppose, as a model only, a wal-shipping tool moves 105 frames per second. Litestream itself was not installed or run for this subject.
+**Knowns:** [[databases/engines/sqlite/06-how-it-stores-data|lesson 06]]'s PASSIVE checkpoint moved 105 frames. Suppose, as a model only, a wal-shipping tool moves 105 frames per second. Litestream itself was not installed or run for this subject.
 
 **Want:** the modelled lag for one checkpoint's worth of frames $= ?$
 
@@ -150,7 +150,7 @@ The writer count did not move: one writer held the transaction throughout, and a
 
 **Put in the values:** $105 / 105 = \mathbf{1}$ second of modelled lag for 105 waiting frames. A report read from the shipped copy one modelled second after the write is therefore treated as not yet replica-visible, by the same stale-window discipline the theory counterpart teaches.
 
-What was run: the 105-frame checkpoint count (lesson 06, scratch) and the division. What was not run: Litestream, its configuration, its restore behaviour, or its current maintenance state. Those are queued in the subject's live-run list, and no lesson sentence claims them as observed. The safe-copy and backup-API recipes above need no such queue: they were run, with counts.
+What was run: the 105-frame checkpoint count ([[databases/engines/sqlite/06-how-it-stores-data|lesson 06]], scratch) and the division. What was not run: Litestream, its configuration, its restore behaviour, or its current maintenance state. Those are queued in the subject's live-run list, and no lesson sentence claims them as observed. The safe-copy and backup-API recipes above need no such queue: they were run, with counts.
 
 ![A modelled timeline for wal-frame shipping lag, labelled as arithmetic rather than a tool measurement.](images/sq-07-litestream-model.svg)
 
@@ -169,7 +169,7 @@ What was run: the 105-frame checkpoint count (lesson 06, scratch) and the divisi
 
 - **No built-in log shipping or promotion.** Every scheme here is snapshots, file discipline, or external tools; there is no replica lag counter in the engine to read.
 - **Snapshot freshness is the copy's age.** Between re-seeds the copy answers yesterday's questions correctly and today's not at all.
-- **External tools are queued, not verified.** Litestream behaviour, multi-process contention beyond lesson 05's demos, and any multi-node SQLite system's claims await live runs.
+- **External tools are queued, not verified.** Litestream behaviour, multi-process contention beyond [[databases/engines/sqlite/05-transactions-and-concurrency|lesson 05]]'s demos, and any multi-node SQLite system's claims await live runs.
 - **Read scaling multiplies stale copies.** Each seeded copy is consistent and independently stale; nothing here reconciles two diverged copies.
 
 ## Check your understanding
@@ -211,7 +211,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   1, by $105 / 105$. The frame count is scratch-measured (lesson 06); the shipping rate and the tool are modelled and queued, not run.
+   1, by $105 / 105$. The frame count is scratch-measured ([[databases/engines/sqlite/06-how-it-stores-data|lesson 06]]); the shipping rate and the tool are modelled and queued, not run.
    </details>
 
 5. <!-- q: mcq id="8f645c62" -->
@@ -298,4 +298,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: bd3f7f4b-f3a0-41e7-983e-bde2a847f702 -->
 
-**Level:** Intermediate to advanced. Lesson 07 of the SQLite subject. Covers the absence of built-in replication, safe copying after a truncate checkpoint, the backup API as a replica seed with immediate divergence, read scaling beside the single writer in WAL mode, and Litestream-style wal shipping as a labelled model. Run on scratch library 3.51.2 through Python: the naive main-file copy missing 50 of 150 committed rows and the checkpointed copy counting 150, the replica sawtooth 8, 8-beside-9, 9, and two readers answering during an open write. Litestream was not installed or run; its 105-frames-per-second lag figure is arithmetic over lesson 06's measured frame count (1 modelled second) and its behaviour, multi-process contention beyond lesson 05, and trio-copying under live writers are queued in the subject's live-run list.
+**Level:** Intermediate to advanced. Part of the SQLite subject. Covers the absence of built-in replication, safe copying after a truncate checkpoint, the backup API as a replica seed with immediate divergence, read scaling beside the single writer in WAL mode, and Litestream-style wal shipping as a labelled model. Run on scratch library 3.51.2 through Python: the naive main-file copy missing 50 of 150 committed rows and the checkpointed copy counting 150, the replica sawtooth 8, 8-beside-9, 9, and two readers answering during an open write. Litestream was not installed or run; its 105-frames-per-second lag figure is arithmetic over [[databases/engines/sqlite/06-how-it-stores-data|lesson 06]]'s measured frame count (1 modelled second) and its behaviour, multi-process contention beyond [[databases/engines/sqlite/05-transactions-and-concurrency|lesson 05]], and trio-copying under live writers are queued in the subject's live-run list.

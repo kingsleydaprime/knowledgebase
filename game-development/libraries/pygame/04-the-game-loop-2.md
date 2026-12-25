@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What a fixed timestep is
 <!-- bite: 00e3a2f6-2f83-4fb1-bdec-0b34a0eabfa4 -->
 
-Why should every step of the world be the same size? Lesson 03 made Ada's average speed right on any screen, but each step was a different size: 7.33 px on a slow frame, 1.53 px on a fast one, and whatever a hiccup hands you. Step 1 of the hitches is where jumps start tunnelling through floors. Now we i the accumulator from [[game-development/04-the-fixed-timestep|the core lesson]], written as its own small module so it can be tested without a window.
+Why should every step of the world be the same size? [[game-development/libraries/pygame/03-the-game-loop-1|Lesson 03]] made Ada's average speed right on any screen, but each step was a different size: 7.33 px on a slow frame, 1.53 px on a fast one, and whatever a hiccup hands you. Step 1 of the hitches is where jumps start tunnelling through floors. Now we i the accumulator from [[game-development/04-the-fixed-timestep|the core lesson]], written as its own small module so it can be tested without a window.
 
 ## Terms used in this lesson
 <!-- bite: f8b92d23-5bbd-440d-8e7d-08a18e0e79ae -->
@@ -229,5 +229,5 @@ You're done when the three tests pass, the box moves as before, and a ten-second
 ## About this lesson
 <!-- bite: 61df6f55-9ce1-4807-88f9-2c09bb5b70da -->
 
-- **Level:** beginner. Lesson 04 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/04-the-game-loop-2/index|Canvas and Three.js 03]] with the same numbers.
+- **Level:** beginner. Part of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/04-the-game-loop-2/index|Canvas and Three.js 03]] with the same numbers.
 - **Written:** 2026-12-12.

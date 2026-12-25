@@ -252,7 +252,7 @@ The $2 \times 2$ samples are at $(0.25, 0.25)$, $(0.75, 0.25)$, $(0.25, 0.75)$, 
 | $256$ | $16$ | $0.4/16 = \mathbf{0.025}$ |
 | $1024$ | $32$ | $0.4/32 = \mathbf{0.0125}$ |
 
-Each row multiplies $N$ by $4$ and halves the noise — never quarters it. Going the other way for the unknown: $\sqrt{N} = \sigma / \text{noise} = 0.4 / 0.025 = 16$, so $N = 16^2 = \mathbf{256}$ samples. Ten times less noise than the 16-sample render would take $100\times$ the samples. That square root is why film frames take hours, and why denoising — estimating the clean image from noisy samples — matters so much in lesson 33.
+Each row multiplies $N$ by $4$ and halves the noise — never quarters it. Going the other way for the unknown: $\sqrt{N} = \sigma / \text{noise} = 0.4 / 0.025 = 16$, so $N = 16^2 = \mathbf{256}$ samples. Ten times less noise than the 16-sample render would take $100\times$ the samples. That square root is why film frames take hours, and why denoising — estimating the clean image from noisy samples — matters so much in [[computer-graphics/33-ray-tracing-and-path-tracing|lesson 33]].
 
 ## Where graphics connects
 <!-- bite: 4d2d0f7c-1359-49b8-b730-ab9310d6f9cd -->
@@ -278,13 +278,13 @@ This note opens Part 2. It assumes Part 1 (notes 01–24): how a screen shows pi
 
 **26 is what a 3D scene is made of**: meshes of triangles, picking up from the curves at the end of Part 1.
 
-**28–32 are the steps a graphics card goes through** and build in order: placing objects (28), filling in triangles (29), lighting (30), textures (31), then how the card is programmed (32). Lesson 27, building shapes from rules instead of by hand, sits between the meshes and the pipeline.
+**28–32 are the steps a graphics card goes through** and build in order: placing objects (28), filling in triangles (29), lighting (30), textures (31), then how the card is programmed (32). [[computer-graphics/27-procedural-modelling|Lesson 27]], building shapes from rules instead of by hand, sits between the meshes and the pipeline.
 
 **33 is ray tracing**, the other way to draw from this note, built on everything before it.
 
 **34 is movement**: animation and simulation.
 
-**Prerequisites:** [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index|linear algebra]] — vectors, matrices, dot and cross products — is essential. Trigonometry. **[[robotics/05-rigid-body-transforms|Rigid body transforms]] covers most of lesson 28 already** if you've read it.
+**Prerequisites:** [[machine-learning/07-linear-algebra-calculus-and-optimisation/01-linear-algebra/index|linear algebra]] — vectors, matrices, dot and cross products — is essential. Trigonometry. **[[robotics/05-rigid-body-transforms|Rigid body transforms]] covers most of [[computer-graphics/28-the-transform-pipeline|lesson 28]] already** if you've read it.
 
 ## Common pitfalls
 <!-- bite: 255b3854-ac8a-4bcd-af2c-edc28a5c0c16 -->

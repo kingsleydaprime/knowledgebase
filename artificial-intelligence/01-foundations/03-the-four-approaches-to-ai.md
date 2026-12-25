@@ -43,7 +43,7 @@ Here are the four approaches laid out as a grid. Thinking versus acting goes dow
 ## Placing the definitions in the grid
 <!-- bite: eb1d9557-7204-4b85-88ee-b42c01495c4e -->
 
-The definitions from lesson 1 fall into the boxes like this:
+The definitions from [[artificial-intelligence/01-foundations/01-what-ai-is|lesson 1]] fall into the boxes like this:
 
 1. "Machines that perform functions that need intelligence when performed by people" is **acting like humans**.
 2. "The automation of activities we associate with human thinking" is **thinking like humans**.
@@ -76,7 +76,7 @@ The **total Turing test** adds a camera and a hand, so the examiner can test see
 5. **Computer vision**, to perceive objects.
 6. **Robotics**, to move objects.
 
-These six are basically the areas of AI from lesson 1. That's why the Turing test is still taught: trying to pass it touches almost the whole field.
+These six are basically the areas of AI from [[artificial-intelligence/01-foundations/01-what-ai-is|lesson 1]]. That's why the Turing test is still taught: trying to pass it touches almost the whole field.
 
 ## Thinking like humans: cognitive modelling
 <!-- bite: 2b40511b-68c0-4f08-8ed1-2958e7f1ac58 -->

@@ -95,11 +95,11 @@ Learn them in the order the picture shows; the next part lists each one with its
 ## 3. What you need to know, in order
 <!-- bite: 7bd3f034-b24a-4344-85ce-059cb2122c98 -->
 
-1. **Two or three years as a software engineer** (lesson 02). This isn't a first job.
-2. **AI engineering** (lesson 09): [[ai-engineering/06-rag-and-embeddings/index|RAG]], [[ai-engineering/07-tools-and-mcp/index|tools]], [[ai-engineering/08-agents/index|agents]] and [[ai-engineering/12-evals/index|evals]].
+1. **Two or three years as a software engineer** ([[tech-careers/02-software-engineer|lesson 02]]). This isn't a first job.
+2. **AI engineering** ([[tech-careers/09-ai-engineer|lesson 09]]): [[ai-engineering/06-rag-and-embeddings/index|RAG]], [[ai-engineering/07-tools-and-mcp/index|tools]], [[ai-engineering/08-agents/index|agents]] and [[ai-engineering/12-evals/index|evals]].
 3. **Integration**: [[backend/03-api-engineering/index|APIs]], [[databases/index|databases]] and [[data-engineering/04-ingestion-and-change-data-capture|getting data out of old systems]].
 4. **What customers fear**: [[cybersecurity/09-cloud-security/index|cloud security]] and [[devops/08-cloud/index|the cloud]], because a bank won't let you near its data until you can answer their security questions.
-5. **One industry's language**: banking (lesson 13), health, oil and gas, or government. **Not in the vault yet** beyond fintech.
+5. **One industry's language**: banking ([[tech-careers/13-fintech-engineer|lesson 13]]), health, oil and gas, or government. **Not in the vault yet** beyond fintech.
 6. **Communication**: running workshops and writing clearly. **Not in the vault yet** as a subject; [[english-writing/index|English Writing]] covers the writing half.
 
 ## 4. How people get in
@@ -198,7 +198,7 @@ You can describe the FDE's job and day, read the growth numbers and their doubts
 ## About this lesson
 <!-- bite: c74244a2-2701-4b08-a1ae-61414a1c670f -->
 
-- **Level:** beginner. Lesson 14 of [[tech-careers/index|Tech Careers]].
+- **Level:** beginner. Part of [[tech-careers/index|Tech Careers]].
 - **Sources:** *The Pragmatic Engineer*, [*Is the FDE role becoming less desirable?*](https://newsletter.pragmaticengineer.com/p/is-the-fde-role-becoming-less-desirable), 26 March 2026, free part (cites the Wall Street Journal: Indeed postings grew more than tenfold in 2025 compared with 2024; AlphaSense: public company transcripts mentioning the role rose from 8 to 50; engineers describing the role as close to sales or solutions engineering; a recruiter's "maybe 10% of the market" wants the role). Checked 2026-12-09.
 - **Not checked:** other growth figures in the press (800%, 1,165%, 729%) use different windows and sources; we couldn't read them directly, so they aren't used. FDE salaries; none quoted. Palantir as the origin of the title is widely reported; we didn't check a primary source.
 - **Pictures:** made by `scripts/diagrams/careers.py`; the normal day is an illustration, not survey data.

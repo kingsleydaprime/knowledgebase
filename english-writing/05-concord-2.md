@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What tricky subjects are
 <!-- bite: fcf1a9cd-b748-44aa-ac42-2a0da7db747c -->
 
-The basic rule from lesson 04 never changes: the verb matches its subject. What changes is how easy the subject is to count. "Each of the students" sounds like many students, but the subject is *each*, which means one. "₦450,000" is a large number, but it's one sum of money. "The committee" is many people acting as one group.
+The basic rule from [[english-writing/04-concord-1|lesson 04]] never changes: the verb matches its subject. What changes is how easy the subject is to count. "Each of the students" sounds like many students, but the subject is *each*, which means one. "₦450,000" is a large number, but it's one sum of money. "The committee" is many people acting as one group.
 
 A handful of patterns cover almost every case, and examiners love them. Learn them once and they stop being tricky.
 
@@ -228,4 +228,4 @@ Recap: count the subject the way the sentence counts it. *Each, every, everyone,
 ## About this lesson
 <!-- bite: cdf2f7d7-5620-4d24-82cb-e1a54f50697d -->
 
-**Level:** beginner to intermediate. Lesson 05 of English writing, part A (sentences). It covers indefinite pronouns, *and/or/nor*, collective nouns, amounts, *there is/are*, *many of* and *one of*, and pronoun agreement. It moves the project forward: Ada's last four concord errors fixed, and the tricky subjects in your piece checked. Written on 2026-12-08; the picture comes from `scripts/diagrams/english.py`.
+**Level:** beginner to intermediate. Part of English writing, part A (sentences). It covers indefinite pronouns, *and/or/nor*, collective nouns, amounts, *there is/are*, *many of* and *one of*, and pronoun agreement. It moves the project forward: Ada's last four concord errors fixed, and the tricky subjects in your piece checked. Written on 2026-12-08; the picture comes from `scripts/diagrams/english.py`.

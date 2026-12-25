@@ -9,7 +9,7 @@ id: 22074a29-e5de-4f67-afaf-533f4b135f49
 ## Before you start
 <!-- bite: 6e049cb9-b201-48ac-aca0-aebe8b6fd8fb -->
 
-You have lesson 11's complete game and the export templates from [[game-development/engines/godot/01-installing-and-setting-up-godot|lesson 01]] (Editor → Manage Export Templates shows your Godot version installed). [[game-development/19-shipping-a-game|Core lesson 19]] explained release builds; the Canvas build shipped the same way in its lesson 18.
+You have [[game-development/engines/godot/11-menus-the-hud-and-saving|lesson 11]]'s complete game and the export templates from [[game-development/engines/godot/01-installing-and-setting-up-godot|lesson 01]] (Editor → Manage Export Templates shows your Godot version installed). [[game-development/19-shipping-a-game|Core lesson 19]] explained release builds; the Canvas build shipped the same way in its [[game-development/libraries/canvas-threejs/19-shipping-rooftop-runner|lesson 19]].
 
 After this lesson you will be able to:
 
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 
 ![The shipping pipeline: export preset picks the platform, the build packs game and engine pieces, then the player runs it](../../images/gd-ship-pipeline.svg)
 
-Godot separates the **editor** (what you build in) from the **export templates** (the runtime pieces packed into a build). An **export preset** is a saved recipe — platform, product name, output path, options — listed in Project → Export. Two presets, Windows and Web, cover this game's whole audience: a double-click executable for desktop, and an HTML5 build for browsers. The renderer chosen back in lesson 01 (Compatibility) is what makes the web build possible at all.
+Godot separates the **editor** (what you build in) from the **export templates** (the runtime pieces packed into a build). An **export preset** is a saved recipe — platform, product name, output path, options — listed in Project → Export. Two presets, Windows and Web, cover this game's whole audience: a double-click executable for desktop, and an HTML5 build for browsers. The renderer chosen back in [[game-development/engines/godot/01-installing-and-setting-up-godot|lesson 01]] (Compatibility) is what makes the web build possible at all.
 
 The Windows build packs the whole game into one file, and the web build goes on itch.io. The presets are saved with the project, so shipping again next month is two clicks.
 
@@ -30,7 +30,7 @@ The Windows build packs the whole game into one file, and the web build goes on 
 <!-- bite: cd28c06c-c5a9-40ae-95f3-a1731029ad60 -->
 
 1. **Export preset**: An export preset is a saved platform recipe in Project → Export: where to build, what to name the product, which options. Presets live in `export_presets.cfg` inside the project, so builds are reproducible.
-2. **Export templates**: Export templates are the per-platform runtime pieces downloaded in lesson 01. Without them the editor can run the game but cannot build it for Windows or the web.
+2. **Export templates**: Export templates are the per-platform runtime pieces downloaded in [[game-development/engines/godot/01-installing-and-setting-up-godot|lesson 01]]. Without them the editor can run the game but cannot build it for Windows or the web.
 3. **Embed PCK**: Embed PCK packs the game's data file (`.pck`) inside the Windows executable, so the build is one `.exe` file instead of an exe-plus-data pair.
 
 ## Step 1: create the presets
@@ -71,7 +71,7 @@ Open the zip and check: the first thing inside is `index.html`. itch.io looks fo
 <!-- bite: 40b520da-9dd9-4eb4-a364-415ec813d76b -->
 
 1. On itch.io, **Create new project** (a free account). Title `Rooftop Runner`, classification **Games**.
-2. Upload `rooftop-runner-web.zip`, tick **This file will be played in the browser**, and set the embed size to **1280 × 704** — the game's window size from lesson 01 (640 × 352 viewport at 2×). Tick the fullscreen button option.
+2. Upload `rooftop-runner-web.zip`, tick **This file will be played in the browser**, and set the embed size to **1280 × 704** — the game's window size from [[game-development/engines/godot/01-installing-and-setting-up-godot|lesson 01]] (640 × 352 viewport at 2×). Tick the fullscreen button option.
 3. Add the Windows zip as a second, downloadable file (unticked for browser play).
 4. Add a cover image (a screenshot of Ada mid-jump works; itch shows a 630 × 500 crop) and a short description: what it is, controls, made in Godot.
 5. Save as **Draft**, open the draft URL in a private window, and play it there — an incognito window proves the page works for strangers, not just for your cookies and cache.
@@ -95,7 +95,7 @@ rooftop-runner/
 ## Common pitfalls
 <!-- bite: 3da6a781-613f-499c-8258-2bf9c811b7ff -->
 
-1. **Export fails saying templates are missing.** Lesson 01's template download was skipped or is for a different Godot version. Editor → Manage Export Templates → Download and Install, then export again.
+1. **Export fails saying templates are missing.** [[game-development/engines/godot/01-installing-and-setting-up-godot|Lesson 01]]'s template download was skipped or is for a different Godot version. Editor → Manage Export Templates → Download and Install, then export again.
 2. **The web build is a blank page on itch.io but worked in the editor.** Thread Support was left on: the build needs cross-origin isolation headers itch.io does not send. Unticked in Step 1, re-export, re-zip, re-upload.
 3. **itch.io says no HTML file was found.** `index.html` is inside a folder in the zip. Zip the contents of `build/web` themselves so the entry page is at the root.
 
@@ -152,5 +152,5 @@ You're done when a stranger could open your itch.io link and play the whole game
 <!-- bite: e512bd63-bfdf-4cca-96cd-f38832a4a320 -->
 
 - **Not run yet:** written from memory of Godot 4 and not run, so export option names may differ a little between versions; the itch.io page steps were written against its current dashboard on 2026-12-12.
-- **Level:** beginner. Lesson 12 of [[game-development/engines/godot/index|Godot]].
+- **Level:** beginner. Part of [[game-development/engines/godot/index|Godot]].
 - **Written:** 2026-12-12.

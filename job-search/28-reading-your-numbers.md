@@ -24,7 +24,7 @@ After this lesson you will be able to:
 
 Three weeks in, and nothing's happened. Is the method wrong, or is something in your process stuck at one step?
 
-In lesson 01 you saw four places an application drops out. Your numbers tell you which one is yours.
+In [[job-search/01-what-reviewers-see|lesson 01]] you saw four places an application drops out. Your numbers tell you which one is yours.
 
 ## Think of it like this
 <!-- bite: 07b1d5d7-a96f-4b65-9a19-dfc4d742f2d8 -->
@@ -42,7 +42,7 @@ You're sending, following up and handling replies. Today you step back once a we
 <!-- bite: 78b501e0-3dcd-43cc-b9a0-3232edaa5a8a -->
 
 1. **Weekly review**: A weekly review is a set time each week when you read your tracker and decide what to change.
-2. **Category**: A category is a group of opportunities you handle the same way: advertised roles or no opening; personalised or targeted reusable outreach (lesson 23).
+2. **Category**: A category is a group of opportunities you handle the same way: advertised roles or no opening; personalised or targeted reusable outreach ([[job-search/23-outreach-at-volume|lesson 23]]).
 3. **Bottleneck**: A bottleneck is the step where far more opportunities stop than at any other step.
 4. **Open rate**: The open rate is the share of emails you sent that were opened: opened ÷ sent.
 5. **Spam test**: A spam test is sending an email from your outreach address to an address you've never written to, to see whether it lands in spam.
@@ -92,7 +92,7 @@ Find the first step where things stop, and fix that step. The next sections go t
 
 **Likely cause:** your criteria are too narrow. Too many constraints, and almost nothing passes.
 
-**Fix:** widen a little. Try nearby job titles, other sources, other search terms and the other ways from lessons 12 to 15.
+**Fix:** widen a little. Try nearby job titles, other sources, other search terms and the other ways from [[job-search/12-advertised-roles-1|lesson 12]] to [[job-search/15-created-opportunities-2|lesson 15]].
 
 ## Stuck sending
 <!-- bite: 515f85e7-307b-41e5-b78b-28c7d8ebad5a -->
@@ -101,18 +101,18 @@ Find the first step where things stop, and fix that step. The next sections go t
 
 **Likely cause:** you're spending too long on each one: too much research, too perfect a message.
 
-**Fix:** set a daily sending target and keep it, and put less effort into each message, especially priority 2 (lesson 16). Use the shortcuts: read your video script rather than memorising it (lesson 21), reuse kits (lesson 23). Even a good-enough message puts you ahead of most applicants.
+**Fix:** set a daily sending target and keep it, and put less effort into each message, especially priority 2 ([[job-search/16-working-out-what-a-company-needs-1|lesson 16]]). Use the shortcuts: read your video script rather than memorising it ([[job-search/21-intro-videos|lesson 21]]), reuse kits ([[job-search/23-outreach-at-volume|lesson 23]]). Even a good-enough message puts you ahead of most applicants.
 
 ## Sent, but not opened
 <!-- bite: 48885fde-124e-4110-9d1a-991288d23aa1 -->
 
-**Symptom:** your tracking tool (lesson 25) shows most emails aren't opened.
+**Symptom:** your tracking tool ([[job-search/25-following-up|lesson 25]]) shows most emails aren't opened.
 
 **Likely cause:** delivery. The emails are going to the wrong address, or into spam.
 
 **Fix:**
 
-1. **Check contact accuracy.** Are you verifying every email (lesson 19)?
+1. **Check contact accuracy.** Are you verifying every email ([[job-search/19-finding-contact-details|lesson 19]])?
 2. **Run the spam test** (next section).
 
 ## The spam test
@@ -132,7 +132,7 @@ Find the first step where things stop, and fix that step. The next sections go t
 
 **Likely cause:** they're reading it and it isn't landing: the message isn't good enough, or the fit isn't there.
 
-**Fix:** rework the message: the opening, the case for you, the proof (lessons 20 to 22). And check you're qualifying properly.
+**Fix:** rework the message: the opening, the case for you, the proof ([[job-search/20-the-four-part-outreach-message|lesson 20]] to [[job-search/22-proof-and-closing|lesson 22]]). And check you're qualifying properly.
 
 So the open rate splits the two problems: **not opened is delivery; opened but no reply is the message.**
 
@@ -167,7 +167,7 @@ People are seeing it, and some watch the video, but nobody answers. Her delivery
 
 **Symptom:** people reply, but it's "not interested" or "not hiring".
 
-**Fix:** ask a specific feedback question (lesson 27), and look for a **pattern** in the answers.
+**Fix:** ask a specific feedback question ([[job-search/27-handling-replies|lesson 27]]), and look for a **pattern** in the answers.
 
 **Worked example 3.** Zainab sent 24 messages and got 6 replies, all "no". She asked each a specific question. Four of the six said they wanted someone with Shopify experience. Four out of six is a pattern: she adds a Shopify project to her proof, or aims at companies that don't use Shopify.
 
@@ -324,7 +324,7 @@ You can run a weekly review by category, wait for enough data, find where your s
 ## About this lesson
 <!-- bite: 308a82ac-6a55-48ea-ad6c-320e42f779c0 -->
 
-- **Level:** beginner. Lesson 28 of [[job-search/index|Job Search]], part 7 (running your job search), and the last lesson of the subject.
+- **Level:** beginner. Part of [[job-search/index|Job Search]], part 7 (running your job search), and the last lesson of the subject.
 - **Source:** A Timmy's job search video, Module 7: the weekly review by category, not diagnosing too early (he says at least 20 qualified opportunities per category, and once 25), diagnosing each stage (too-restrictive criteria, too slow or perfectionist, contact accuracy, Streak showing no views, the spam test, opened but no replies, replies with no interest, interviews without offers, with interview performance outside his video's scope), and his final word (recognise what you know, you only need one, don't overthink it, send your first one tomorrow). His closing links to his own services are left out. The tap picture, the four worked examples and the quiz examples are ours.
 - **Pictures:** made by `scripts/diagrams/jobsearch.py`.
 - **Written:** 2026-12-15, in our own words from the video.

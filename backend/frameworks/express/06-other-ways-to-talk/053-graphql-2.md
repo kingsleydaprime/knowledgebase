@@ -365,4 +365,4 @@ Both are made for clients far away: phones, browsers, partners. But soon a diffe
 ## About this lesson
 <!-- bite: 1444458d-1b6c-4604-b26f-877fd4cbdd92 -->
 
-**Level:** Advanced. Lesson 53, part 2 of 2 on GraphQL, in [[backend/frameworks/express/index|Express]]. Covers the N+1 problem and DataLoader per request, connections, masking errors while keeping REST's codes, depth, alias and cost limits with GraphQL Armor, versioning by deprecation, when GraphQL beats REST, and testing with supertest. Split from the single "GraphQL" lesson on 2026-12-09.
+**Level:** Advanced. Part 2 of 2 on GraphQL, in [[backend/frameworks/express/index|Express]]. Covers the N+1 problem and DataLoader per request, connections, masking errors while keeping REST's codes, depth, alias and cost limits with GraphQL Armor, versioning by deprecation, when GraphQL beats REST, and testing with supertest. Split from the single "GraphQL" lesson on 2026-12-09.

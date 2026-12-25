@@ -59,7 +59,7 @@ if __name__ == "__main__":
     asyncio.run(main())              # replaces the old main() call — nothing runs after this line
 ```
 
-**Bundled paths.** `Path(__file__).parent / "save.json"` (lesson 17) is right for the source run and for a PyInstaller *folder* build, but a one-file build unpacks to a temporary folder that is deleted at exit — bundled files and saves need different treatment. One helper, used for the two bundled inputs:
+**Bundled paths.** `Path(__file__).parent / "save.json"` ([[game-development/libraries/pygame/17-saving-progress|lesson 17]]) is right for the source run and for a PyInstaller *folder* build, but a one-file build unpacks to a temporary folder that is deleted at exit — bundled files and saves need different treatment. One helper, used for the two bundled inputs:
 
 ```python
 import sys
@@ -69,7 +69,7 @@ def resource_path(*parts: str) -> Path:
     return Path(getattr(sys, "_MEIPASS", ROOT)).joinpath(*parts)
 ```
 
-(`sys._MEIPASS` exists only inside a PyInstaller bundle — the folder it unpacked to. From source, the helper falls back to the project folder. The save file deliberately does *not* use it: saves are written, bundles are read, and the write is already guarded with `try/except OSError` from lesson 17.)
+(`sys._MEIPASS` exists only inside a PyInstaller bundle — the folder it unpacked to. From source, the helper falls back to the project folder. The save file deliberately does *not* use it: saves are written, bundles are read, and the write is already guarded with `try/except OSError` from [[game-development/libraries/pygame/17-saving-progress|lesson 17]].)
 
 Apply `resource_path` where `levels/level1.txt` and `ada-sheet.svg` are loaded, add `await asyncio.sleep(0)` after `flip()`, and the game still runs exactly as before with `python main.py` — test that now, before building anything. The whole file, as it should now stand, is the next two steps (compare yours line by line).
 
@@ -468,7 +468,7 @@ That's a complete, shipped 2D game, every part of which you wrote — the same R
 
 You're done when Rooftop Runner plays on its itch.io page in the browser and as a desktop download. Send the link to someone.
 
-**Next:** Market Maze — the 3D game as a raycaster in Pygame — comes in lessons 20–27. Meanwhile, [[game-development/23-graphics-for-games-1-the-3d-frame-budget|Graphics for Games]] in the core subject is the bridge: what drawing costs, and how games fake what they can't afford.
+**Next:** Market Maze — the 3D game as a raycaster in Pygame — comes in [[game-development/libraries/pygame/20-into-3d-casting-rays|lesson 20]]–[[game-development/libraries/pygame/27-shipping-market-maze|lesson 27]]. Meanwhile, [[game-development/23-graphics-for-games-1-the-3d-frame-budget|Graphics for Games]] in the core subject is the bridge: what drawing costs, and how games fake what they can't afford.
 
 ## Related
 <!-- bite: 5072de6e-0750-4b64-b1ed-8ef586391c48 -->
@@ -479,5 +479,5 @@ You're done when Rooftop Runner plays on its itch.io page in the browser and as 
 <!-- bite: 538031cb-33e8-4714-b160-d6c54af459e1 -->
 
 - **Not run by you yet:** the pygbag and PyInstaller builds here were re-run in the 2026-12-12 run-queue session against the lesson code (web build and archive produced, desktop build starts headless), but playing the web build and uploading to itch.io are still yours to do — the lesson stays in labs/README.md, "Labs not run yet", until then.
-- **Level:** beginner. Lesson 19 of [[game-development/libraries/pygame/index|Pygame]], the Rooftop Runner finale, following [[game-development/libraries/canvas-threejs/19-shipping-rooftop-runner|Canvas and Three.js 18]].
+- **Level:** beginner. Part of [[game-development/libraries/pygame/index|Pygame]], the Rooftop Runner finale, following [[game-development/libraries/canvas-threejs/19-shipping-rooftop-runner|Canvas and Three.js 18]].
 - **Written:** 2026-12-12.

@@ -26,7 +26,7 @@ Our game, **Rooftop Runner**, will be 640 pixels wide and 352 high. That's 20 ti
 ## Where we stopped
 <!-- bite: 372297e4-7a82-42c4-99de-23e259d94088 -->
 
-Lesson 01 left an empty Vite project: `npm run dev` opens a blank page, and `src/main.ts` still holds Vite's starter code.
+[[game-development/libraries/canvas-threejs/01-installing-node-and-vite|Lesson 01]] left an empty Vite project: `npm run dev` opens a blank page, and `src/main.ts` still holds Vite's starter code.
 
 ## Think of it like this
 <!-- bite: c2cbf5ee-4caf-4a9b-aaa8-13217bc05c99 -->
@@ -172,5 +172,5 @@ You're done when your page shows the sky, the rooftop and Ada's box, and you can
 <!-- bite: d42e3cf6-758c-4fa7-9c3d-42b102352a52 -->
 
 - **Not run yet:** the page hasn't been opened in a browser yet, so what "you should see" is what it should show. Listed in labs/README.md, "Labs not run yet" (Rooftop Runner in the browser).
-- **Level:** beginner. Lesson 02 of 31, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
+- **Level:** beginner. In [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Written:** 2026-12-09. The canvas picture comes from `scripts/diagrams/gamedev.py`.

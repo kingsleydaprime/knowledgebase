@@ -270,4 +270,4 @@ You know what Kore does for you and what it leaves in your hands, and you read a
 <!-- bite: 01bfe2f6-f490-4bbc-bc42-957a98e7cca9 -->
 
 - **Not run yet:** written on 2026-12-22 from Kore's `pgsql.h`, `pgsql.c` and its two pgsql examples. Build Kore with `PGSQL=1`, and check the sync handler for both orders, the state order, and what happens when `kore_pgsql_cleanup` is skipped. The trace is asserted in `scripts/diagrams/backend_orm.py`.
-- **Level:** Intermediate. Lesson 014 of [[backend/frameworks/kore/index|Kore]]. Covers the pgsql API, guards read by row count, synchronous and asynchronous queries, and the query states.
+- **Level:** Intermediate. Part of [[backend/frameworks/kore/index|Kore]]. Covers the pgsql API, guards read by row count, synchronous and asynchronous queries, and the query states.

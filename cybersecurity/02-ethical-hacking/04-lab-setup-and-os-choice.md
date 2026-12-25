@@ -21,7 +21,7 @@ After this lesson you will be able to:
 3. Avoid the single most common wireless-testing mistake before spending any money.
 4. Keep your lab isolated from your real network, and test your own phone sensibly.
 
-**Study route.** *Think of it like this* and §1–5, then the practice task (decide and write down your own setup). The actual install is lesson 05.
+**Study route.** *Think of it like this* and §1–5, then the practice task (decide and write down your own setup). The actual install is [[cybersecurity/02-ethical-hacking/05-home-lab-setup|lesson 05]].
 
 ## What a lab setup is
 <!-- bite: 1321221b-6501-435f-af03-2dc0c53c778d -->
@@ -84,14 +84,14 @@ This is the single most common wall people hit in [[cybersecurity/02-ethical-hac
 
 **Most laptops' built-in Wi-Fi chips can't do monitor mode or packet injection at all.** And even the ones that technically can are usually unreliable when passed through into a VM, because USB-wireless passthrough is fiddly.
 
-The fix is a **dedicated external USB Wi-Fi adapter** with a chipset known to support monitor mode and injection. The Atheros AR9271 and Ralink RT3070 chipsets are the classic, well-documented recommendations, precisely because Kali's and Parrot's drivers support them cleanly out of the box. **Check the chipset before you buy** — buying on brand or price and then discovering the hardware simply can't do monitor mode is the frustration this paragraph exists to spare you. (You don't need any of this until lesson 11; just don't buy the wrong thing early.)
+The fix is a **dedicated external USB Wi-Fi adapter** with a chipset known to support monitor mode and injection. The Atheros AR9271 and Ralink RT3070 chipsets are the classic, well-documented recommendations, precisely because Kali's and Parrot's drivers support them cleanly out of the box. **Check the chipset before you buy** — buying on brand or price and then discovering the hardware simply can't do monitor mode is the frustration this paragraph exists to spare you. (You don't need any of this until [[cybersecurity/02-ethical-hacking/11-wifi-security-testing|lesson 11]]; just don't buy the wrong thing early.)
 
 ## 4. Keeping the lab isolated
 <!-- bite: 822955a6-58ed-4c6d-bf4e-9af71959b34f -->
 
 The one rule that makes a lab a lab and not a hazard: **your deliberately-weak targets must not be reachable from your real network or the internet.**
 
-- For **VMs**, that means a **host-only network** (lesson 05 builds one). The targets can talk to your attacker VM and nothing else.
+- For **VMs**, that means a **host-only network** ([[cybersecurity/02-ethical-hacking/05-home-lab-setup|lesson 05]] builds one). The targets can talk to your attacker VM and nothing else.
 - For **containers**, Juice Shop bound to `localhost:3000` is only reachable from your own machine — already isolated. Don't publish a vulnerable container's port to `0.0.0.0` on a VPS without a firewall in front, or you've put a deliberately-broken app on the public internet.
 - Keep your attacker OS and tools **updated**. Running a years-old scanner misses newer checks and, ironically, runs software with its own unpatched holes.
 
@@ -109,7 +109,7 @@ Your phone is a fair target — it's yours — and a lot of mobile testing needs
 ## Worked example — choosing a setup for a 16 GB laptop
 <!-- bite: 4a547e3e-9b6f-462a-b7d8-e5d5bee39c58 -->
 
-Here's a concrete, justified setup for exactly the constraints most learners have — a single laptop with 16 GB of RAM running Linux. This is the setup lesson 05 then builds:
+Here's a concrete, justified setup for exactly the constraints most learners have — a single laptop with 16 GB of RAM running Linux. This is the setup [[cybersecurity/02-ethical-hacking/05-home-lab-setup|lesson 05]] then builds:
 
 | Decision | Choice | Why |
 | --- | --- | --- |
@@ -117,9 +117,9 @@ Here's a concrete, justified setup for exactly the constraints most learners hav
 | Tier-1 target | **Juice Shop in Docker** (`localhost:3000`) | A few hundred MB, starts in seconds, isolated to localhost. |
 | Multi-service target | Your **VPS** (when you rent one) | A real host with many services for `nmap` practice, without a second heavy local VM. |
 | Isolation | localhost binding + the VPS firewall | No deliberately-weak app ever exposed to the public net. |
-| Wireless | Nothing yet | Buy an AR9271 adapter only when you reach lesson 11. |
+| Wireless | Nothing yet | Buy an AR9271 adapter only when you reach [[cybersecurity/02-ethical-hacking/11-wifi-security-testing\|lesson 11]]. |
 
-**Why this and not three VMs:** the classic lab (Kali + Metasploitable + DVWA as three VMs) is excellent but wants ~6–8 GB of RAM running at once. On 16 GB that's tight alongside a browser and an IDE. Containers plus one VM get you the same practice ground with room to breathe — and the VPS gives you a *more* realistic multi-service host than Metasploitable anyway. Lesson 05 keeps the three-VM build as an alternative for when you want purely-local network targets.
+**Why this and not three VMs:** the classic lab (Kali + Metasploitable + DVWA as three VMs) is excellent but wants ~6–8 GB of RAM running at once. On 16 GB that's tight alongside a browser and an IDE. Containers plus one VM get you the same practice ground with room to breathe — and the VPS gives you a *more* realistic multi-service host than Metasploitable anyway. [[cybersecurity/02-ethical-hacking/05-home-lab-setup|Lesson 05]] keeps the three-VM build as an alternative for when you want purely-local network targets.
 
 ## Common pitfalls and traps
 <!-- bite: dd64d5bc-1c65-4b1c-a38d-74deff797f44 -->
@@ -198,13 +198,13 @@ Try each one before you open the answer.
 ## Practice — write down your own setup
 <!-- bite: ec1bce20-3fc5-41e2-9fc0-c2c7447590e0 -->
 
-**Task.** Decide and record the lab setup you'll actually build in lesson 05. One short page.
+**Task.** Decide and record the lab setup you'll actually build in [[cybersecurity/02-ethical-hacking/05-home-lab-setup|lesson 05]]. One short page.
 
 **Your note must state:**
 - Your attacker OS (Kali VM, Parrot, or tools on your host Linux) and one sentence of why.
 - Where each target runs (container for the web app; VPS or VM for a multi-service host).
 - How each target is isolated (localhost binding; host-only network; VPS firewall).
-- Whether you'll need a Wi-Fi adapter yet (you won't, until lesson 11 — note the chipset to buy when you do).
+- Whether you'll need a Wi-Fi adapter yet (you won't, until [[cybersecurity/02-ethical-hacking/11-wifi-security-testing|lesson 11]] — note the chipset to buy when you do).
 
 ## Practice: when your setup note is done
 <!-- bite: 4f30fae4-0335-43b6-9fe7-5f7970c01475 -->
@@ -234,4 +234,4 @@ Next: [[cybersecurity/02-ethical-hacking/05-home-lab-setup|home lab setup]] — 
 ## About this lesson
 <!-- bite: fb1422b3-157e-4d31-ac70-2cad6cf25f36 -->
 
-**Level:** Beginner. **Covers:** choosing an attacker OS (Kali/Parrot/own Linux), VM versus container versus bare metal, the Wi-Fi monitor-mode adapter gotcha, lab isolation, and testing your own phone. **Where it sits:** lesson 4 of the [[cybersecurity/02-ethical-hacking/index|Ethical Hacking]] section — the choices behind the build in lesson 5. **Sources:** the original vault note, reframed toward a container-first, VPS-backed lab suited to a 16 GB laptop, with the three-VM classic kept as an alternative. `[reference]` — not drawn from a personal paid engagement.
+**Level:** Beginner. **Covers:** choosing an attacker OS (Kali/Parrot/own Linux), VM versus container versus bare metal, the Wi-Fi monitor-mode adapter gotcha, lab isolation, and testing your own phone. **Where it sits:** lesson 4 of the [[cybersecurity/02-ethical-hacking/index|Ethical Hacking]] section — the choices behind the build in [[cybersecurity/02-ethical-hacking/05-home-lab-setup|lesson 5]]. **Sources:** the original vault note, reframed toward a container-first, VPS-backed lab suited to a 16 GB laptop, with the three-VM classic kept as an alternative. `[reference]` — not drawn from a personal paid engagement.

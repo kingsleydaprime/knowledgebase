@@ -9,7 +9,7 @@ id: 375b687f-5ee7-4ae7-a6f5-96a5df7f8a75
 ## Before you start
 <!-- bite: cd0af499-8059-45e8-9e92-4e96fa89b2a1 -->
 
-You have lesson 09's project: animated Ada on the tile level, camera following. The level file already marks where everything goes: `G` at tile $(12, 7)$ is the goat's roof, and the six `*` cells are the puff-puffs.
+You have [[game-development/engines/unreal/09-flipbooks-and-animation|lesson 09]]'s project: animated Ada on the tile level, camera following. The level file already marks where everything goes: `G` at tile $(12, 7)$ is the goat's roof, and the six `*` cells are the puff-puffs.
 
 After this lesson you will be able to:
 
@@ -48,7 +48,7 @@ Before the goat exists, give Ada the three custom events and the pit check (righ
 
 - **`Hurt`** → **Set Actor Location** to `Spawn Location`, then **Launch Character** with velocity $(0, 0, 0)$ and both overrides ticked (kill her momentum wherever she fell). Print `Ada is hurt!`
 - **`StompBounce`** → **Launch Character** with velocity $(0, 0, 400)$, Z Override ticked, XY Override unticked (keep her horizontal speed, trade the fall for a 400 cm/s bounce — the $y$-down builds' $-400$, sign flipped for $z$ up).
-- **`CollectPuff`** → `Score = Score + 1`, then **Print String** with `Puff-puff: ` + Score + ` / 6` (append nodes) — for now the Output Log is the scoreboard; lesson 12 puts it on screen.
+- **`CollectPuff`** → `Score = Score + 1`, then **Print String** with `Puff-puff: ` + Score + ` / 6` (append nodes) — for now the Output Log is the scoreboard; [[game-development/engines/unreal/12-menus-the-hud-and-saving|lesson 12]] puts it on screen.
 
 Then extend Ada's existing `Event Tick` (the jump timers stay): if her location **Z < −50** (below the level's bottom, i.e. down a pit), call her own **Hurt** event. A fall is a hurt, whoever detected it.
 
@@ -243,5 +243,5 @@ You're done when the goat patrols, chases, stops at its gap, dies to a stomp wit
 <!-- bite: 03e94e6a-89e8-4013-9edb-a53e730e6e13 -->
 
 - **Not run yet:** written from memory of Unreal Engine 5 and not run, so node and channel names may differ a little between versions. The goat speeds, notice distances and stomp rule are the shared ones every build asserts.
-- **Level:** beginner. Lesson 10 of [[game-development/engines/unreal/index|Unreal Engine]].
+- **Level:** beginner. Part of [[game-development/engines/unreal/index|Unreal Engine]].
 - **Written:** 2026-12-12.

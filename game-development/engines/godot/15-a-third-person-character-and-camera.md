@@ -9,7 +9,7 @@ id: 95f550a5-564c-47a2-be8f-4eaa32e7f809
 ## Before you start
 <!-- bite: 3928169a-70e5-4b5d-94bf-accf3cb6031b -->
 
-You have lesson 14's market standing empty, with `spawn_position` parsed from `market.txt`. The Rooftop Runner actions `move_left` and `move_right` already exist; this lesson adds the other pair.
+You have [[game-development/engines/godot/14-the-market-from-a-map|lesson 14]]'s market standing empty, with `spawn_position` parsed from `market.txt`. The Rooftop Runner actions `move_left` and `move_right` already exist; this lesson adds the other pair.
 
 After this lesson you will be able to:
 
@@ -24,14 +24,14 @@ When you press W, which way should Ada go?
 
 ![A third-person follow camera: the camera sits behind and above the player, eased toward its target position](../../images/gd3-follow-camera.svg)
 
-In 3D, "run forward" cannot mean a fixed world direction, because the camera itself turns. [[game-development/22-3d-cameras-and-character-controllers|Core lesson 22]]'s answer: read input in the **camera's frame**. The rig here is a `Yaw` node that smoothly turns to face Ada's heading; movement input is rotated by that yaw, so **W always runs away from the camera**, whatever direction that currently is. Ada's visible body turns faster than the camera rig, so she snaps to her heading while the camera swings behind her more lazily — the same lag Canvas lesson 23 tuned with damping.
+In 3D, "run forward" cannot mean a fixed world direction, because the camera itself turns. [[game-development/22-3d-cameras-and-character-controllers|[[game-development/22-3d-cameras-and-character-controllers|Core lesson 22]]]]'s answer: read input in the **camera's frame**. The rig here is a `Yaw` node that smoothly turns to face Ada's heading; movement input is rotated by that yaw, so **W always runs away from the camera**, whatever direction that currently is. Ada's visible body turns faster than the camera rig, so she snaps to her heading while the camera swings behind her more lazily — the same lag Canvas [[game-development/libraries/canvas-threejs/24-a-third-person-camera/index|lesson 24]] tuned with damping.
 
 The camera hangs on a `SpringArm3D`, which pulls it in when a stall blocks its view of Ada.
 
 ## Terms used in this lesson
 <!-- bite: 56330aba-a5dc-4f8b-b825-d75b19c7e089 -->
 
-1. **CharacterBody3D**: A CharacterBody3D is lesson 04's CharacterBody2D in 3D: a body your code moves, colliding with the world, with `move_and_slide()` and `is_on_floor()`.
+1. **CharacterBody3D**: A CharacterBody3D is [[game-development/engines/godot/04-input-and-running|lesson 04]]'s CharacterBody2D in 3D: a body your code moves, colliding with the world, with `move_and_slide()` and `is_on_floor()`.
 2. **SpringArm3D**: A SpringArm3D is a rig that casts along its length and moves its children to the hit point. A camera child of a spring arm is pulled closer automatically when a wall is behind the player.
 3. **Yaw**: Yaw is rotation around the vertical ($y$) axis — turning left/right without pitching. The rig's yaw is the heading the camera-relative maths uses.
 4. **Camera-relative**: Camera-relative movement rotates the input direction by the camera's yaw, so controls stay screen-based (W = away from camera) even as the camera turns.
@@ -49,7 +49,7 @@ In the Input Map add `move_forward` (**W**, **Up**) and `move_back` (**S**, **Do
 New scene, **CharacterBody3D** root named `MarketPlayer`, saved as `player3d.tscn`. Children:
 
 - `BodyPivot` (**Node3D**), holding:
-  - `Body` (**MeshInstance3D**): Mesh → **CapsuleMesh** (Radius 0.35, Height 1.4), position $(0, 0.95, 0)$, material override blue (reuse lesson 13's material steps);
+  - `Body` (**MeshInstance3D**): Mesh → **CapsuleMesh** (Radius 0.35, Height 1.4), position $(0, 0.95, 0)$, material override blue (reuse [[game-development/engines/godot/13-into-3d|lesson 13]]'s material steps);
   - `Face` (**MeshInstance3D**): **BoxMesh** $(0.3, 0.25, 0.18)$, position $(0, 1.35, 0.42)$, material skin-tone — a nose block on the $+Z$ side, so her facing is visible (a capsule alone shows no heading).
 - `CollisionShape3D`: Shape → **CapsuleShape3D** (Radius 0.4, Height 1.7), position $(0, 0.85, 0)$.
 - `Yaw` (**Node3D**), holding:
@@ -100,7 +100,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 ```
 
-Read it against core lesson 22. `Input.get_vector` returns $(x, y)$ with $y$ **negative** when `move_forward` is pressed (the third argument is the "negative y" action) — so `Vector3(input_dir.x, 0, input_dir.y)` is already a local forward of $-Z$. Multiplying by the yaw node's basis rotates that into world space: camera-relative movement in one line. The body pivot turns at double rate toward `atan2(move_dir.x, move_dir.z)` — the yaw that points $+Z$ (her nose) along `move_dir` — while the camera rig follows at half rate, giving the trailing feel. Gravity 28 m/s² is a tuned snappier-than-Earth pull at this scale, capped at 20 m/s fall; grounded velocity $-0.5$ keeps her glued to the floor over small steps.
+Read it against [[game-development/22-3d-cameras-and-character-controllers|core lesson 22]]. `Input.get_vector` returns $(x, y)$ with $y$ **negative** when `move_forward` is pressed (the third argument is the "negative y" action) — so `Vector3(input_dir.x, 0, input_dir.y)` is already a local forward of $-Z$. Multiplying by the yaw node's basis rotates that into world space: camera-relative movement in one line. The body pivot turns at double rate toward `atan2(move_dir.x, move_dir.z)` — the yaw that points $+Z$ (her nose) along `move_dir` — while the camera rig follows at half rate, giving the trailing feel. Gravity 28 m/s² is a tuned snappier-than-Earth pull at this scale, capped at 20 m/s fall; grounded velocity $-0.5$ keeps her glued to the floor over small steps.
 
 **Done when** `market_player.gd` attaches and compiles with no errors.
 
@@ -204,5 +204,5 @@ You're done when you can run the whole market camera-relative, turn corners with
 <!-- bite: a6237114-7a10-47fa-a7ba-b42c044e6d3d -->
 
 - **Not run yet:** written from memory of Godot 4 and not run in the editor, so menu names may differ a little between versions. Speed 4 m/s is the shared walking speed from the Canvas controller lab.
-- **Level:** beginner. Lesson 15 of [[game-development/engines/godot/index|Godot]].
+- **Level:** beginner. Part of [[game-development/engines/godot/index|Godot]].
 - **Written:** 2026-12-12.

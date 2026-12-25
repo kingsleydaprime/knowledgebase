@@ -232,7 +232,7 @@ Never use `sync_wait` in a handler. It blocks the thread you were trying to free
 ## Step 5: a second door for errors
 <!-- bite: e498498a-6e92-4981-ad88-1cb6b7f39f2f -->
 
-In lesson 011, `ErrorCatchFilter` wrapped the rest of the chain in a `try`. But a handler that pauses hands control back, so that `try` ends before the database answers. What the handler throws later goes to the app's **exception handler** instead.
+In [[backend/frameworks/drogon/02-the-core-backend/011-errors-2|lesson 011]], `ErrorCatchFilter` wrapped the rest of the chain in a `try`. But a handler that pauses hands control back, so that `try` ends before the database answers. What the handler throws later goes to the app's **exception handler** instead.
 
 Move the filter's two `catch` bodies into one function in `Responses.h`, so both places can use it:
 
@@ -502,4 +502,4 @@ The menu now survives a restart, and two copies of the app read the same one. Bu
 <!-- bite: d73ebe8d-f8aa-4ca0-b8db-19a05d0de647 -->
 
 - **Not run yet:** written on 2026-12-22 from the Drogon 1.9.14 source (`DbConfig.h`, `DbClientManager.cc`, `SqlBinder.h`, `HttpBinder.h`), where a normal client's number is the total and a fast client's is per IO thread. Still to check: the code compiles, a wrong-size integer is refused with the message shown, and errors thrown after `co_await` reach the exception handler with their request ID. The numbers are asserted in `scripts/diagrams/drogon_batch3.py`.
-- **Level:** Intermediate. Lesson 014 of [[backend/frameworks/drogon/index|Drogon]]. Covers the connection pool, the menu repository on Postgres, row mapping, errors from coroutines, and placeholders.
+- **Level:** Intermediate. Part of [[backend/frameworks/drogon/index|Drogon]]. Covers the connection pool, the menu repository on Postgres, row mapping, errors from coroutines, and placeholders.

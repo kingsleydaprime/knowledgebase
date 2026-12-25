@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What output analysis is
 <!-- bite: 5ed31239-d78d-4e39-8a45-9eabf5f76dd7 -->
 
-Lesson 35 said a model is only valid over a range. But once you trust it and run it, one run gave a long queue: was that luck? Lesson 02 named the problem: random inputs give random outputs, so a long queue in one run might be the system or just bad luck.
+[[systems-simulation/35-verification-and-validation-3|Lesson 35]] said a model is only valid over a range. But once you trust it and run it, one run gave a long queue: was that luck? [[systems-simulation/02-when-to-simulate|Lesson 02]] named the problem: random inputs give random outputs, so a long queue in one run might be the system or just bad luck.
 
 This lesson covers four techniques (descriptive statistics, confidence intervals, hypothesis tests and optimisation), plus how long and how many runs to do.
 
@@ -180,8 +180,8 @@ Try each one before you open the answer.
 ## Hypothesis testing and optimisation
 <!-- bite: 2ab0064d-d8d3-44ff-8d53-795f466ad809 -->
 
-1. **Hypothesis testing:** test a claim about a parameter with the output data, at a significance level such as 0.05 or 0.01. For example: "a second teller cuts the average wait". Compare the two designs' replications with a t-test, ideally using **common random numbers** (the same streams, lesson 20) so the difference comes from the design.
-2. **Optimisation:** find the values of the decision variables that maximise or minimise an objective (profit, cost, throughput) within constraints (capacity, budget, quality). Arena's OptQuest does this (lesson 40).
+1. **Hypothesis testing:** test a claim about a parameter with the output data, at a significance level such as 0.05 or 0.01. For example: "a second teller cuts the average wait". Compare the two designs' replications with a t-test, ideally using **common random numbers** (the same streams, [[systems-simulation/20-random-numbers-3|lesson 20]]) so the difference comes from the design.
+2. **Optimisation:** find the values of the decision variables that maximise or minimise an objective (profit, cost, throughput) within constraints (capacity, budget, quality). Arena's OptQuest does this ([[systems-simulation/40-arena-4|lesson 40]]).
 
 ## How long to run
 <!-- bite: afede51f-ebf1-47f6-a1fc-e99db02daf3a -->
@@ -225,7 +225,7 @@ That completes the method. The last part shows it in the tool the exam uses: Are
 
 - **Intervals assume replications are truly independent.** Correlated runs (shared streams across replications) make $s/\sqrt{n}$ understate the real uncertainty.
 - **Warm-up length is a judgement.** Too short biases steady‑state averages; too long wastes compute — worked example 4's factory needs a sensitivity check on the choice.
-- **A narrow interval around a wrong model is precisely wrong.** Output analysis quantifies sampling error only; validation (lessons 33–35) owns model error.
+- **A narrow interval around a wrong model is precisely wrong.** Output analysis quantifies sampling error only; validation ([[systems-simulation/33-verification-and-validation-1|lesson 33]]–[[systems-simulation/35-verification-and-validation-3|lesson 35]]) owns model error.
 
 ## Check your understanding
 <!-- bite: e597b9cd-9e29-4e72-8f80-56c3ab3d419a -->

@@ -6,7 +6,7 @@ minutes: 60
 
 # SSG 511 Checkpoint 1: Screens and Lines
 
-A 1-hour test on lessons 01 to 08: what computer graphics is, display hardware, and line drawing from DDA through Bresenham to antialiasing. Take it when you've finished lesson 08, before circles and polygon filling.
+A 1-hour test on [[computer-graphics/01-introduction-to-computer-graphics|lesson 01]] to [[computer-graphics/08-line-drawing-and-antialiasing-6|lesson 08]]: what computer graphics is, display hardware, and line drawing from DDA through Bresenham to antialiasing. Take it when you've finished [[computer-graphics/08-line-drawing-and-antialiasing-6|lesson 08]], before circles and polygon filling.
 
 **Instructions:** answer **all 19 questions**. The paper is out of 52 marks. Time allowed: **1 hour**; you can pause it. Have paper, a pen, a calculator and graph paper ready. The short questions and the pixel grids are marked for you; for the longer ones, write your answer on paper, then mark yourself against the worked answer after you submit. All the questions use fresh examples, so you apply what you learned rather than remember the lessons' own examples.
 
@@ -359,4 +359,4 @@ Explain why a line drawn on a raster screen has jagged edges, and describe two a
 
 ## About this checkpoint
 
-New questions on lessons 01 to 08, with fresh numbers rather than the lessons' own examples. Every number, and every pixel in the grid answers, is computed and checked by `scripts/diagrams/cg_papers.py` (its `checkpoints()` function).
+New questions on [[computer-graphics/01-introduction-to-computer-graphics|lesson 01]] to [[computer-graphics/08-line-drawing-and-antialiasing-6|lesson 08]], with fresh numbers rather than the lessons' own examples. Every number, and every pixel in the grid answers, is computed and checked by `scripts/diagrams/cg_papers.py` (its `checkpoints()` function).

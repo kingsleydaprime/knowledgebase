@@ -141,7 +141,7 @@ Two modules importing each other, each reading the other's exported `const` at t
 ReferenceError: Cannot access 'a' before initialization
 ```
 
-Measured in writing with exactly that shape (entry imports `a`, `a` imports `b`, `b` imports `a` and reads `a` at top level): Node exited 1 with a `ReferenceError` naming the uninitialised binding, thrown from the second module's top-level read. Lesson 03's dead zone, at graph scale: the entry's dependencies evaluate first, `b` runs while `a`'s body has not, and `a`'s binding is created but locked. Reading it inside a function called later would have worked; reading it at top level during the cycle does not.
+Measured in writing with exactly that shape (entry imports `a`, `a` imports `b`, `b` imports `a` and reads `a` at top level): Node exited 1 with a `ReferenceError` naming the uninitialised binding, thrown from the second module's top-level read. [[languages/13-javascript/03-variables-hoisting-and-the-tdz|Lesson 03]]'s dead zone, at graph scale: the entry's dependencies evaluate first, `b` runs while `a`'s body has not, and `a`'s binding is created but locked. Reading it inside a function called later would have worked; reading it at top level during the cycle does not.
 
 **Answer:** cycles are survivable when the cross-reads happen inside functions called after loading finishes. Top-level cross-reads in a cycle are dead-zone reads.
 
@@ -325,7 +325,7 @@ ESM's graph-first loading buys analysis, live bindings and predictable order, at
 ## Before moving on
 <!-- bite: 569b0674-3d12-495c-9494-5e05639c7afd -->
 
-**Done when** you can predict import evaluation order, state live-binding and cache semantics, choose `.mjs`/`.cjs`/`"type"` deliberately, and explain a circular dead-zone crash from lesson 03's rule.
+**Done when** you can predict import evaluation order, state live-binding and cache semantics, choose `.mjs`/`.cjs`/`"type"` deliberately, and explain a circular dead-zone crash from [[languages/13-javascript/03-variables-hoisting-and-the-tdz|lesson 03]]'s rule.
 
 **Next:** [[languages/13-javascript/16-the-event-loop|16 — The Event Loop]]. Modules decide what runs before your first line; the event loop decides everything after it, and gets the deepest lesson in the course.
 
@@ -339,5 +339,5 @@ ESM's graph-first loading buys analysis, live bindings and predictable order, at
 ## About this lesson
 <!-- bite: 0904713b-e8fe-4936-939a-792a22c7484f -->
 
-- **Level:** Intermediate. Lesson 15 of [[languages/13-javascript/index|JavaScript]]: ESM graph evaluation and live bindings, CJS on-demand caching, interop both directions, circular dead zones, and per-system file identity.
+- **Level:** Intermediate. Part of [[languages/13-javascript/index|JavaScript]]: ESM graph evaluation and live bindings, CJS on-demand caching, interop both directions, circular dead zones, and per-system file identity.
 - Every output here was run on the authoring machine's recorded Node before printing, including the require-of-ESM probe, which depends on that recorded version. Run `node --version` where you work, record it, and run the same files against that record.

@@ -16,7 +16,7 @@ By the end of this lesson you can:
 - say what GSAP is for, in your own words;
 - name the route through this subject, from setting up to performance;
 - say what you will build: timed, sequenced animation on a real page;
-- know what to ready before lesson 01.
+- know what to ready before [[frontend/frameworks/gsap/01-installing-and-setting-up-gsap|lesson 01]].
 
 ## What GSAP is
 <!-- bite: abeb3521-a0d8-4086-9968-fe3e9ea7a721 -->
@@ -39,11 +39,11 @@ Think of building a short film from shots. A tween is one shot: this object move
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **A tween moves one value over time.** It takes something from one value to another, and the ease decides how it speeds up and slows down (lesson 03).
-2. **A timeline puts tweens in order.** A whole sequence lives in one place, so changing one step moves everything after it (lesson 04).
-3. **Animation can follow the scroll.** ScrollTrigger starts, pauses or scrubs an animation as the reader scrolls the page (lesson 05).
-4. **In React, animations must be cleaned up.** When a component leaves the page, its animations have to stop with it, or they keep running and pile up (lesson 07).
-5. **Some people need less movement.** Many devices let a person ask for reduced motion, and a good site listens and calms its animations down (lesson 08).
+1. **A tween moves one value over time.** It takes something from one value to another, and the ease decides how it speeds up and slows down ([[frontend/frameworks/gsap/03-tweens-and-easing|lesson 03]]).
+2. **A timeline puts tweens in order.** A whole sequence lives in one place, so changing one step moves everything after it ([[frontend/frameworks/gsap/04-timelines|lesson 04]]).
+3. **Animation can follow the scroll.** ScrollTrigger starts, pauses or scrubs an animation as the reader scrolls the page ([[frontend/frameworks/gsap/05-scrolltrigger|lesson 05]]).
+4. **In React, animations must be cleaned up.** When a component leaves the page, its animations have to stop with it, or they keep running and pile up ([[frontend/frameworks/gsap/07-react-integration|lesson 07]]).
+5. **Some people need less movement.** Many devices let a person ask for reduced motion, and a good site listens and calms its animations down ([[frontend/frameworks/gsap/08-respecting-reduced-motion|lesson 08]]).
 
 ## What you'll learn in this subject
 <!-- bite: 79b9559b-3457-4015-b889-e5c441e1ec0e -->

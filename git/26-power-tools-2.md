@@ -280,4 +280,4 @@ A worktree is a second working folder on the same repository, `cherry-pick` copi
 ## About this lesson
 <!-- bite: 1127e8b3-160a-415c-a747-1955e54926f1 -->
 
-**Level:** Advanced. **Covers:** Advanced diff, patch files with `format-patch` and `git am`, and submodules. Part 2 of 2 on Git's power tools. **Position:** Lesson 26 of 28, step 17 of the practice repository continued.
+**Level:** Advanced. **Covers:** Advanced diff, patch files with `format-patch` and `git am`, and submodules. Part 2 of 2 on Git's power tools. **Position:** Step 17 of the practice repository continued.

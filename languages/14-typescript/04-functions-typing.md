@@ -42,9 +42,9 @@ Think of a typed function signature as the menu board above a kitchen hatch. It 
 
 1. **Parameter type**: A parameter type is the promised kind of one argument, written after the parameter name. Each call site is checked against every parameter type.
 2. **Return type**: The return type is the promised kind of the value the function produces, written after the parameter list. Inference finds it when omitted; stating it makes it a promise.
-3. **Optional parameter**: An optional parameter is one callers may omit, marked with a question mark. Its type quietly gains `undefined`, which lesson 06 meets head on.
+3. **Optional parameter**: An optional parameter is one callers may omit, marked with a question mark. Its type quietly gains `undefined`, which [[languages/14-typescript/06-unions-literals-and-null|lesson 06]] meets head on.
 4. **Rest parameter**: A rest parameter collects any number of trailing arguments into one array, written with three dots. Its element type states what each collected argument may be.
-5. **Overload**: An overload is one function name with several signatures, for callers, over one implementation signature they never call directly. Lesson 13 prices the implementation signature's `any`.
+5. **Overload**: An overload is one function name with several signatures, for callers, over one implementation signature they never call directly. [[languages/14-typescript/13-the-caveats-collected|Lesson 13]] prices the implementation signature's `any`.
 6. **Function type**: A function type is a type describing a function value itself, such as `(price: number) => number`, used when a function is passed, stored or returned.
 
 ## Step 1: parameters, then the return promise
@@ -72,7 +72,7 @@ function greet(name: string, title?: string): string {
 }
 ```
 
-`title` may be absent; it may not be `null`, because `null` is not in `string | undefined`. Passing `greet("Ada", null)` is refused. Lesson 15 returns to the neighbouring flag that makes even explicit `undefined` for an optional property an error.
+`title` may be absent; it may not be `null`, because `null` is not in `string | undefined`. Passing `greet("Ada", null)` is refused. [[languages/14-typescript/15-tooling-emit-and-testing|Lesson 15]] returns to the neighbouring flag that makes even explicit `undefined` for an optional property an error.
 
 ## Step 3: rest parameters state the element promise
 <!-- bite: 33313fe4-08d9-4255-854e-4a3e26de2741 -->
@@ -114,7 +114,7 @@ function applyDiscount(price: number, discount: Discount): number {
 }
 ```
 
-`applyDiscount` now accepts any one-argument number-to-number function and checks each against the stated type. This is the shape lesson 09 generalises and lesson 11 manipulates.
+`applyDiscount` now accepts any one-argument number-to-number function and checks each against the stated type. This is the shape [[languages/14-typescript/09-generics|lesson 09]] generalises and [[languages/14-typescript/11-utility-types-and-mapped-types|lesson 11]] manipulates.
 
 ## Worked example 1: the return promise catching a refactor
 <!-- bite: ca9c73a4-3231-4214-b2ff-4bb282a6ad6d -->
@@ -146,7 +146,7 @@ Trace the call against each caller signature in turn. Against `(name: string)`, 
 ## Seeing the picture
 <!-- bite: 2b4d682c-343d-4b5a-9a22-1bc157a65480 -->
 
-Look at the two rows. Same handler, different syntax, opposite verdicts. That asymmetry is named and priced in step 6 below and lesson 13.
+Look at the two rows. Same handler, different syntax, opposite verdicts. That asymmetry is named and priced in step 6 below and [[languages/14-typescript/13-the-caveats-collected|lesson 13]].
 
 ![The bivariance picture: an expected handler taking a wide event accepts a narrower handler written with method syntax but refuses the same handler written as a property holding an arrow function.](images/ts-bivariance.svg)
 
@@ -167,7 +167,7 @@ Look at the two rows. Same handler, different syntax, opposite verdicts. That as
 3. **Annotating a defaulted parameter with a narrower literal.** Defaults infer their primitive kinds for a reason; annotate only when callers must be held to a promise.
 4. **Writing one signature with a union parameter instead of overloads.** Callers then get no per-shape checking, and the body re-narrows what the signature could have stated.
 5. **Forgetting the implementation signature is not callable.** Only overload signatures may be called. Code that calls the union shape directly has misunderstood the pattern.
-6. **Assuming parameter checking is uniform.** Method syntax is bivariant and property syntax is strict, the picture beside this lesson. Lesson 13 collects the consequences.
+6. **Assuming parameter checking is uniform.** Method syntax is bivariant and property syntax is strict, the picture beside this lesson. [[languages/14-typescript/13-the-caveats-collected|Lesson 13]] collects the consequences.
 
 ## Check your understanding
 <!-- bite: d9a52190-694d-4d72-8309-028fc5784e32 -->
@@ -300,7 +300,7 @@ Type the price neighbours in `src/menu.ts` yourself:
 
 Signature annotations cost lines at boundaries and buy checked call sites everywhere else. The return annotation is the highest-value line: it converts refactor accidents into in-function errors instead of downstream mysteries.
 
-Overloads are the expensive corner: each added shape is a contract to maintain, and the implementation signature's union reintroduces manual narrowing inside. Reach for them when callers genuinely have two shapes; otherwise one honest signature with a union parameter (lesson 06) is cheaper.
+Overloads are the expensive corner: each added shape is a contract to maintain, and the implementation signature's union reintroduces manual narrowing inside. Reach for them when callers genuinely have two shapes; otherwise one honest signature with a union parameter ([[languages/14-typescript/06-unions-literals-and-null|lesson 06]]) is cheaper.
 
 ## Your project so far
 <!-- bite: 4b242398-e397-496b-890b-864fbd3b4191 -->
@@ -326,7 +326,7 @@ menu-card/
 <!-- bite: b3f8196c-547c-435d-82ea-8ef8773b78b1 -->
 
 - - [[languages/13-javascript/09-functions-scope-and-closures|09 — Functions, Scope and Closures]] — the functions being annotated.
-- - [[languages/13-javascript/10-this-and-arrow-functions|10 — This and Arrow Functions]] — arrow values, whose types lesson 13 treats under bivariance.
+- - [[languages/13-javascript/10-this-and-arrow-functions|10 — This and Arrow Functions]] — arrow values, whose types [[languages/14-typescript/13-the-caveats-collected|lesson 13]] treats under bivariance.
 - - [[languages/14-typescript/03-basic-types-and-inference|03 — Basic Types and Inference]] — inference inside the bodies these signatures promise about.
 
 ## About this lesson

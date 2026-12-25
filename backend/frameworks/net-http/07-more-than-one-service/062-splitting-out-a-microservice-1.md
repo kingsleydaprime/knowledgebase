@@ -359,5 +359,5 @@ You have a second program that does nothing yet, a test that keeps it from quiet
 <!-- bite: b8af4c2d-b682-4b82-8fe1-179bc6deb0ed -->
 
 - **Not run yet:** brought to the standard on 2026-12-12 (question line, pictures, tagged quiz) without running the code again. Live checks are in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`.
-- **Level:** Advanced. Lesson 62, part 1 of 4 on splitting out a microservice, in [[backend/frameworks/net-http/index|net/http]]. Covers when to split and a good first candidate, several programs in one module, an import-boundary test with `go list -deps`, a private database per service, and its install (NATS with JetStream).
+- **Level:** Advanced. Part 1 of 4 on splitting out a microservice, in [[backend/frameworks/net-http/index|net/http]]. Covers when to split and a good first candidate, several programs in one module, an import-boundary test with `go list -deps`, a private database per service, and its install (NATS with JetStream).
 - **History:** part 1 of the old lesson *Splitting Out a Microservice*, split on 2026-12-10 without re-checking the content; brought to the standard on 2026-12-12. Its old whole-topic outcomes, Go list and quiz were split across parts 1–4.

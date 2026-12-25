@@ -238,7 +238,7 @@ static void hurt(void) {
 
 (The `ada_box` refresh after a hurt matters: she has been teleported back to the start, and the puff-puff loop below must test where she *is*, not where she was hurt.)
 
-Falls used to respawn for free in lesson 09; now they go through `hurt()` like everything else — replace the fall-respawn block with:
+Falls used to respawn for free in [[game-development/libraries/raylib/09-collisions-2|lesson 09]]; now they go through `hurt()` like everything else — replace the fall-respawn block with:
 
 ```c
     if (ada.y > level.height * TILE) {          /* fell off the roofs */
@@ -246,7 +246,7 @@ Falls used to respawn for free in lesson 09; now they go through `hurt()` like e
     }
 ```
 
-and add the lives to the HUD line from lesson 11:
+and add the lives to the HUD line from [[game-development/libraries/raylib/11-the-camera|lesson 11]]:
 
 ```c
         snprintf(hud, sizeof hud, "Lives %d   Puff-puff %d/%d", lives, got, puff_count);
@@ -437,5 +437,5 @@ You're done when goats chase and give up, stomps bounce and hurts cost lives, an
 <!-- bite: 07a01de2-a0a7-4f57-a4d2-817f5ea09280 -->
 
 - **Not run yet:** the game hasn't been run by you, so the chase and the bounce are what the code should do, not what you saw. Listed in `labs/README.md`, "Labs not run yet".
-- **Level:** intermediate. Lesson 14 of [[game-development/libraries/raylib/index|raylib]], following [[game-development/libraries/canvas-threejs/14-goats-2/index|Canvas and Three.js 13]] with the same thresholds and numbers. Read [[game-development/13-enemy-state-machines|Enemy State Machines]] and [[game-development/14-character-collisions|Character Collisions]] alongside it.
+- **Level:** intermediate. Part of [[game-development/libraries/raylib/index|raylib]], following [[game-development/libraries/canvas-threejs/14-goats-2/index|Canvas and Three.js 13]] with the same thresholds and numbers. Read [[game-development/13-enemy-state-machines|Enemy State Machines]] and [[game-development/14-character-collisions|Character Collisions]] alongside it.
 - **Written:** 2026-12-12.

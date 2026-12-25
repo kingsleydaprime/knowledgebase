@@ -6,7 +6,7 @@ minutes: 60
 
 # SSG 511 Checkpoint 3: Curves and Visible Surfaces
 
-A 1-hour test on lessons 01 to 24, the whole of Part 1, leaning on the newest lessons: the five on curves and visible surface detection. Take it when you've finished lesson 24, before Part 2 or the mock exams.
+A 1-hour test on [[computer-graphics/01-introduction-to-computer-graphics|lesson 01]] to [[computer-graphics/24-visible-surface-detection|lesson 24]], the whole of Part 1, leaning on the newest lessons: the five on curves and visible surface detection. Take it when you've finished [[computer-graphics/24-visible-surface-detection|lesson 24]], before Part 2 or the mock exams.
 
 **Instructions:** answer **all 20 questions**. The paper is out of 53 marks. Time allowed: **1 hour**; you can pause it. Have paper, a pen, a calculator and graph paper ready. The short questions and the pixel grid are marked for you; for the longer ones, write your answer on paper, then mark yourself against the worked answer after you submit. All the questions use fresh examples, so you apply what you learned rather than remember the lessons' own examples.
 
@@ -369,4 +369,4 @@ Which of these is an image-space visible-surface method? (2 marks)
 
 ## About this checkpoint
 
-New questions on lessons 01 to 24, four from the earlier lessons and the rest from curves and visible surface detection, with fresh numbers rather than the lessons' own. Every number and the answer picture are computed and checked by `scripts/diagrams/cg_papers.py` (its `checkpoints()` function).
+New questions on [[computer-graphics/01-introduction-to-computer-graphics|lesson 01]] to [[computer-graphics/24-visible-surface-detection|lesson 24]], four from the earlier lessons and the rest from curves and visible surface detection, with fresh numbers rather than the lessons' own. Every number and the answer picture are computed and checked by `scripts/diagrams/cg_papers.py` (its `checkpoints()` function).

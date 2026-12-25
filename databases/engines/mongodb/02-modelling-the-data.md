@@ -26,7 +26,7 @@ You need:
 ## What modelling data in MongoDB is
 <!-- bite: 45b08ef9-f7b0-4d94-a81a-acbcc73b9a3f -->
 
-MongoDB lets a dish carry its variants inside it and an order point at a dish instead, so which parts of Mama Put belong inside one document and which belong in a document of their own? The server enforces far less than a relational schema does: there are no foreign keys to refuse a dangling reference, although a validator can refuse a document whose own fields break stated rules. The grouping choice, called the aggregate, is therefore your main correctness tool. Data inside one document changes as one unit; data copied across documents must be kept consistent by your code, or by a transaction in lesson 06.
+MongoDB lets a dish carry its variants inside it and an order point at a dish instead, so which parts of Mama Put belong inside one document and which belong in a document of their own? The server enforces far less than a relational schema does: there are no foreign keys to refuse a dangling reference, although a validator can refuse a document whose own fields break stated rules. The grouping choice, called the aggregate, is therefore your main correctness tool. Data inside one document changes as one unit; data copied across documents must be kept consistent by your code, or by a transaction in [[databases/engines/mongodb/06-transactions-and-concurrency|lesson 06]].
 
 This is the Mama Put data layer taking its document shape: `customers`, `dishes`, `orders` and `payments`, the same four sets the PostgreSQL subject built as tables, with the same five customers, six dishes, eight orders and seven payments.
 
@@ -40,7 +40,7 @@ Think of a dish document as a menu card with the variants written on the back of
 ## Where we stopped
 <!-- bite: ea6f3d04-6611-44fb-b057-7c1b71099b67 -->
 
-Lesson 01 ended with an empty `mama_put` database and a proven connection, its answers labelled modelled expectations. Nothing is stored yet: `show collections` shows no collections. This lesson creates all four collections and seeds them with five customers, six dishes, eight orders and seven payments, the dataset every later lesson in this subject uses until it deliberately grows a bigger copy for index work in lesson 05.
+[[databases/engines/mongodb/01-installing-mongodb-and-connecting|Lesson 01]] ended with an empty `mama_put` database and a proven connection, its answers labelled modelled expectations. Nothing is stored yet: `show collections` shows no collections. This lesson creates all four collections and seeds them with five customers, six dishes, eight orders and seven payments, the dataset every later lesson in this subject uses until it deliberately grows a bigger copy for index work in [[databases/engines/mongodb/05-indexes|lesson 05]].
 
 ## Terms used in this lesson
 <!-- bite: a3910973-ccf3-443a-82a3-9f1259d8aa25 -->
@@ -55,9 +55,9 @@ Lesson 01 ended with an empty `mama_put` database and a proven connection, its a
 ## More terms used in this lesson
 <!-- bite: 1aaaf304-4092-4f7a-9290-531fd49d038b -->
 
-7. **Aggregate**: This is a group of data read and written together as one unit, such as a dish with its variants. The word also names aggregation pipelines in lesson 03; here it means the grouping.
+7. **Aggregate**: This is a group of data read and written together as one unit, such as a dish with its variants. The word also names aggregation pipelines in [[databases/engines/mongodb/03-querying-1|lesson 03]]; here it means the grouping.
 8. **Validator**: This is a rule declared on a collection that the server checks against documents on write, such as a price that must be a number of at least 1.
-9. **CRUD**: This stands for create, read, update and delete, the four basic operations lessons 03 builds its queries from.
+9. **CRUD**: This stands for create, read, update and delete, the four basic operations [[databases/engines/mongodb/03-querying-1|lessons 03]] builds its queries from.
 
 ## 1. Customers and dishes: what belongs inside
 <!-- bite: 6adc723f-3d16-4084-9b4d-4bda4c9a329a -->
@@ -119,9 +119,9 @@ An order embeds its items, because an item belongs to exactly one order and is n
 }
 ```
 
-Three choices deserve a slow look. The order total is a historical snapshot: it records what was charged that day, so a later menu price change must not rewrite it. The delivery address embeds on the order for the same reason as in the relational schema: the rider needs the address as it was that day, while the customer document keeps the customer's own details once. And statuses are plain strings here, `pending`, `ready`, `collected` and `cancelled`, with no server-side list unless a validator declares one; inventing a status is possible in a way the relational `CHECK` forbade, which lesson 03's report must handle by filtering explicitly.
+Three choices deserve a slow look. The order total is a historical snapshot: it records what was charged that day, so a later menu price change must not rewrite it. The delivery address embeds on the order for the same reason as in the relational schema: the rider needs the address as it was that day, while the customer document keeps the customer's own details once. And statuses are plain strings here, `pending`, `ready`, `collected` and `cancelled`, with no server-side list unless a validator declares one; inventing a status is possible in a way the relational `CHECK` forbade, which [[databases/engines/mongodb/03-querying-1|lesson 03]]'s report must handle by filtering explicitly.
 
-The eight seed orders keep the PostgreSQL totals exactly: 3000, 2000, 4500, 3600, 1200, a cancelled 1500, 4000 and 3600, each with one item. Payments form their own collection, one document per live order in this teaching seed, seven in all, each holding an `orderId` reference, an `amount_naira` equal to its order total, a status of `paid` or `pending`, and a unique teaching reference such as `pay-teaching-1`. A payment is separate because providers retry and refund over time; in a real system, payment attempts repeat, and lesson 12 returns to that.
+The eight seed orders keep the PostgreSQL totals exactly: 3000, 2000, 4500, 3600, 1200, a cancelled 1500, 4000 and 3600, each with one item. Payments form their own collection, one document per live order in this teaching seed, seven in all, each holding an `orderId` reference, an `amount_naira` equal to its order total, a status of `paid` or `pending`, and a unique teaching reference such as `pay-teaching-1`. A payment is separate because providers retry and refund over time; in a real system, payment attempts repeat, and [[databases/engines/mongodb/12-from-a-backend|lesson 12]] returns to that.
 
 ## 3. Validation, and the size bound behind embedding
 <!-- bite: fc217035-e05c-4500-8f3f-3eb108709177 -->
@@ -217,7 +217,7 @@ Every document also faces a hard size limit, 16 mebibytes in BSON form. Large fi
 floor = 139805 variants
 ```
 
-The seed dish holds 2 variants against a modelled ceiling of **139805**. Size alone almost never stops embedding on a menu like this one. What stops it instead is growth without a bound (a review list that reaches thousands), whole-document rewrites on every embedded change in lesson 07, and contention when many writers push to one document. Treat the ceiling as a backstop to respect, and boundedness as the real design rule.
+The seed dish holds 2 variants against a modelled ceiling of **139805**. Size alone almost never stops embedding on a menu like this one. What stops it instead is growth without a bound (a review list that reaches thousands), whole-document rewrites on every embedded change in [[databases/engines/mongodb/07-how-it-stores-data|lesson 07]], and contention when many writers push to one document. Treat the ceiling as a backstop to respect, and boundedness as the real design rule.
 
 ![Today's two variants per dish against a modelled size-only ceiling of 139805, with illustrative byte estimates.](images/mongo-02-size-bound.svg)
 
@@ -234,11 +234,11 @@ The seed dish holds 2 variants against a modelled ceiling of **139805**. Size al
 ## Limits: where this modelling bends
 <!-- bite: 1361148d-9739-4bf2-b7aa-729195b8a037 -->
 
-- **Referential integrity is yours.** Deleting a dish leaves orders pointing at nothing unless your code prevents or cleans it. Lesson 06 shows the transaction tool for changes that must agree.
+- **Referential integrity is yours.** Deleting a dish leaves orders pointing at nothing unless your code prevents or cleans it. [[databases/engines/mongodb/06-transactions-and-concurrency|Lesson 06]] shows the transaction tool for changes that must agree.
 - **Validators are shape rules, not schema enforcement by default.** Collections accept documents of differing shapes unless a validator says otherwise, and even then only for the rules declared.
-- **Embedding trades update cost for read cost.** Changing one embedded variant rewrites its whole document; lesson 07 counts that trade.
+- **Embedding trades update cost for read cost.** Changing one embedded variant rewrites its whole document; [[databases/engines/mongodb/07-how-it-stores-data|lesson 07]] counts that trade.
 - **The relational schema is not always wrong.** Where questions are unplanned and joins are the point, the theory lesson's advice stands, and the decision framework in the reference material argues for the relational default. MongoDB earns its place here where the menu page's access pattern is known.
-- **One payment per order is a teaching simplification.** Real providers attempt, fail and refund; lesson 12 returns to payment attempts from the backend.
+- **One payment per order is a teaching simplification.** Real providers attempt, fail and refund; [[databases/engines/mongodb/12-from-a-backend|lesson 12]] returns to payment attempts from the backend.
 
 ## Check your understanding
 <!-- bite: 808c1f30-544a-49ef-8027-f74011a8c52d -->
@@ -367,4 +367,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: bcc79574-e67b-4ccd-a9c5-2ae75ea5da2d -->
 
-**Level:** Beginner. Lesson 02 of the MongoDB subject. Covers documents and collections in binary JSON form, the aggregate grouping, embedded variants, tags and nutrition, referenced customers and dishes, order items, whole-naira money, collection validators, and the 16 mebibyte document bound. Folded from the former NoSQL reference: section 2.1 on document stores as background credited to the home lesson, section 3.1 on binary storage and the size limit, section 3.2 on core concepts, section 3.4 on embedding against referencing, and section 3.5 on schema validation, each adapted to Mama Put and credited here rather than copied. Written, not run: document shapes are taught as the written seed, read counts and stale-copy counts are Python models on that seed asserted in `scripts/diagrams/db_engines_mongodb.py`, validator refusals are modelled outcomes with no error text quoted, and validator wording is queued for the first live run on the pinned `mongo:7`.
+**Level:** Beginner. Part of the MongoDB subject. Covers documents and collections in binary JSON form, the aggregate grouping, embedded variants, tags and nutrition, referenced customers and dishes, order items, whole-naira money, collection validators, and the 16 mebibyte document bound. Folded from the former NoSQL reference: section 2.1 on document stores as background credited to the home lesson, section 3.1 on binary storage and the size limit, section 3.2 on core concepts, section 3.4 on embedding against referencing, and section 3.5 on schema validation, each adapted to Mama Put and credited here rather than copied. Written, not run: document shapes are taught as the written seed, read counts and stale-copy counts are Python models on that seed asserted in `scripts/diagrams/db_engines_mongodb.py`, validator refusals are modelled outcomes with no error text quoted, and validator wording is queued for the first live run on the pinned `mongo:7`.

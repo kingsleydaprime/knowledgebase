@@ -182,6 +182,6 @@ You can decide stomp or hurt by hand from two boxes, a velocity and the previous
 ## About this lesson
 <!-- bite: c946e642-de9f-4640-943d-c0862a60b936 -->
 
-- **Level:** intermediate. Core lesson 14 of [[game-development/index|Game Development]].
+- **Level:** intermediate. A core lesson of [[game-development/index|Game Development]].
 - **Checked:** the three examples (stomp, hurt, hurt) are asserted by `scripts/diagrams/gamedev.py`.
 - **Written:** 2026-12-09.

@@ -35,14 +35,14 @@ The home question of this lesson is the reference material's friends-of-friends,
 ## Think of it like this
 <!-- bite: 929f1b36-3ec2-4eb3-8bbe-ab3567b8da19 -->
 
-Think of `MATCH` as laying a transparent stencil of the pattern over the shop wall from lesson 02. Wherever the stencil's holes line up with pinned photographs and strings, the wall reports a match. Variable-length `*1..3` widens the stencil's string slot from "exactly one string" to "a chain of one to three strings", and `shortestPath` asks only for the quickest route between two pinned photographs.
+Think of `MATCH` as laying a transparent stencil of the pattern over the shop wall from [[databases/engines/neo4j/02-modelling-the-data|lesson 02]]. Wherever the stencil's holes line up with pinned photographs and strings, the wall reports a match. Variable-length `*1..3` widens the stencil's string slot from "exactly one string" to "a chain of one to three strings", and `shortestPath` asks only for the quickest route between two pinned photographs.
 
 **Where the picture stops working.** A stencil has no opinions about which matches matter. Cypher matches cancelled orders with the same cheerfulness as live ones unless the pattern or a `WHERE` says otherwise — the distinction between the modelled $21900$ and $23400$ is one filter's width. And a stencil cannot count: aggregations are the wall's arithmetic done after the pointing stops, which is why the worked examples keep the count and the sum as separate, checkable steps.
 
 ## Where we stopped
 <!-- bite: da850731-2c41-4a40-b286-62317e6a2c13 -->
 
-Lesson 02 ended with the seeded graph: 26 nodes, 23 relationships, zero queries asked of it. This lesson asks the evening's questions of that same graph — Ada's dishes, her fellow customers, takings by dish and customer — and every answer is checked against the canonical numbers the other subjects established: 21900 live.
+[[databases/engines/neo4j/02-modelling-the-data|Lesson 02]] ended with the seeded graph: 26 nodes, 23 relationships, zero queries asked of it. This lesson asks the evening's questions of that same graph — Ada's dishes, her fellow customers, takings by dish and customer — and every answer is checked against the canonical numbers the other subjects established: 21900 live.
 
 ## Terms used in this lesson
 <!-- bite: 8515c97e-2429-45c6-80cc-3267f9cba518 -->
@@ -56,7 +56,7 @@ Lesson 02 ended with the seeded graph: 26 nodes, 23 relationships, zero queries 
 ## 1. MATCH: patterns with labels, properties and direction
 <!-- bite: e389ec9a-c551-422d-b38e-c625f922470e -->
 
-A pattern is read as a sentence. Round brackets hold a node: a variable name, a colon label, and optional property values in braces. Square brackets hold a relationship: dashes and arrowheads for direction, an optional variable, a colon type and optional properties. Undirected `-[:CONTAINS]-` matches either way; lesson 06 explains why the store makes all three readings cheap.
+A pattern is read as a sentence. Round brackets hold a node: a variable name, a colon label, and optional property values in braces. Square brackets hold a relationship: dashes and arrowheads for direction, an optional variable, a colon type and optional properties. Undirected `-[:CONTAINS]-` matches either way; [[databases/engines/neo4j/06-how-it-stores-data|lesson 06]] explains why the store makes all three readings cheap.
 
 ```cypher
 MATCH (ada:Customer {name: 'Ada Okafor'})-[:PLACED]->(o:Order)-[:CONTAINS]->(d:Dish)
@@ -98,7 +98,7 @@ RETURN d.name, sum(r.quantity * r.priceNaira) AS takings
 ORDER BY takings DESC
 ```
 
-Notice the money reads off the relationship's snapshot `priceNaira`, per lesson 02's design, and the cancelled filter sits in `WHERE` where every reader can see it. Per-customer reports need `OPTIONAL MATCH` to keep customers with no live orders visible at zero — Ngozi, who placed none, and Musa, whose only order was cancelled — the same left-join lesson the PostgreSQL subject taught, in pattern clothing.
+Notice the money reads off the relationship's snapshot `priceNaira`, per [[databases/engines/neo4j/02-modelling-the-data|lesson 02]]'s design, and the cancelled filter sits in `WHERE` where every reader can see it. Per-customer reports need `OPTIONAL MATCH` to keep customers with no live orders visible at zero — Ngozi, who placed none, and Musa, whose only order was cancelled — the same left-join lesson the PostgreSQL subject taught, in pattern clothing.
 
 ## 4. The friends-of-friends walk, and deleting without tears
 <!-- bite: 8206b9c1-fd9f-427a-91a0-1002f417773e -->
@@ -212,7 +212,7 @@ Plain `DELETE` on the Order node is refused while those $3$ stand. `DETACH DELET
 
 1. **Forgetting the cancelled filter.** Patterns match order 6 cheerfully. Every takings answer in this lesson differs by $1500$ between the careless and the live reading; say `o.status <> 'cancelled'` out loud in every report query.
 2. **Matching undirected when direction was the question.** `-[:CONTAINS]-` finds both directions; amounts and walks that assume a direction silently double-count. Choose the arrow that matches the English sentence.
-3. **Letting variable-length paths explode.** `[*1..3]` over a dense graph is a combinatorial guest list. Bound the hops, name the relationship type, and count the modelled reach first — lesson 09 profiles what unbounded optimism costs.
+3. **Letting variable-length paths explode.** `[*1..3]` over a dense graph is a combinatorial guest list. Bound the hops, name the relationship type, and count the modelled reach first — [[databases/engines/neo4j/09-operating-it|lesson 09]] profiles what unbounded optimism costs.
 4. **Using DETACH DELETE as a shortcut.** It removes the node and every relationship touching it, history included (worked example 4). Delete relationships deliberately, or archive the node, before detaching anything you still report on.
 5. **Aggregating before filtering.** `sum` over all orders then subtracting the cancelled order in your head is how $23400$ slips into a live report. Filter rows in `WHERE`, then aggregate the survivors.
 6. **Expecting shortestPath to respect your live rule by itself.** A shortest path over every order happily routes through cancelled order 6. Live-only shortest routes need the pattern constrained; the model's no-live-path to Musa is the warning label.
@@ -223,7 +223,7 @@ Plain `DELETE` on the Order node is refused while those $3$ stand. `DETACH DELET
 - **Pattern matching sees what you draw, nothing more.** A stencil with no `Order` status condition matches cancelled history. Cypher's honesty is literal: the pattern is the contract.
 - **Variable-length bounds are your brake pedal.** Unbounded `[*]` walks can return enormous path sets on dense graphs. This subject's walks stay within $6$ hops and type-named.
 - **`collect` preserves walk order the model sorted.** Real result order without `ORDER BY` is unspecified; the modelled lists here are shown sorted and say so.
-- **Deletes are graph surgery, not row removal.** Relationships are records with properties; detaching a hub node removes evidence from every neighbour. Count the degree (lesson 06) before cutting.
+- **Deletes are graph surgery, not row removal.** Relationships are records with properties; detaching a hub node removes evidence from every neighbour. Count the degree ([[databases/engines/neo4j/06-how-it-stores-data|lesson 06]]) before cutting.
 
 ## Check your understanding
 <!-- bite: 302d9368-ae1a-4649-87e5-cb117e402eab -->
@@ -367,4 +367,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: dd047d0e-9426-4d9c-9ea6-f035f4ab360e -->
 
-**Level:** Beginner to intermediate. Lesson 03 of the Neo4j subject. Covers `MATCH` patterns with `WHERE`, variable-length paths `*1..3`, `shortestPath` and `allShortestPaths` shapes, `count`/`sum`/`avg`/`collect` aggregations over the canonical seed (live takings 21900, average 3128.57), the friends-of-friends traversal adapted from the reference (other customers sharing Ada's dishes: Tunde Bakare and Chioma Eze live), and `DELETE` versus `DETACH DELETE` with counted blast radius. Folded from the former NoSQL reference §6.1 traversal contrast, §6.3 Cypher patterns (MATCH, traversals, aggregation, update, delete) and §8's graph-decision framing, adapted to Mama Put and credited here in plain text rather than copied. **Written-not-run:** no `neo4j:5` image was present locally and nothing was pulled, so every Cypher statement (including `shortestPath` bounds spelling) is written-not-run; path lengths, hop counts and aggregates are computed by the Python model in `scripts/diagrams/db_engines_neo4j.py` (breadth-first search over the seeded adjacency) and asserted there.
+**Level:** Beginner to intermediate. Part of the Neo4j subject. Covers `MATCH` patterns with `WHERE`, variable-length paths `*1..3`, `shortestPath` and `allShortestPaths` shapes, `count`/`sum`/`avg`/`collect` aggregations over the canonical seed (live takings 21900, average 3128.57), the friends-of-friends traversal adapted from the reference (other customers sharing Ada's dishes: Tunde Bakare and Chioma Eze live), and `DELETE` versus `DETACH DELETE` with counted blast radius. Folded from the former NoSQL reference §6.1 traversal contrast, §6.3 Cypher patterns (MATCH, traversals, aggregation, update, delete) and §8's graph-decision framing, adapted to Mama Put and credited here in plain text rather than copied. **Written-not-run:** no `neo4j:5` image was present locally and nothing was pulled, so every Cypher statement (including `shortestPath` bounds spelling) is written-not-run; path lengths, hop counts and aggregates are computed by the Python model in `scripts/diagrams/db_engines_neo4j.py` (breadth-first search over the seeded adjacency) and asserted there.

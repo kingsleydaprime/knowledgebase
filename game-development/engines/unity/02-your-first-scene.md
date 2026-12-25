@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What a scene is
 <!-- bite: cbc32b78-2353-446f-9027-7e3e696873ee -->
 
-The template scene from lesson 01, `SampleScene`, is an empty world with a camera in it. Now we put something in it: a sky-blue background, a box for Ada, and a C# script that says hello.
+The template scene from [[game-development/engines/unity/01-installing-and-setting-up-unity|lesson 01]], `SampleScene`, is an empty world with a camera in it. Now we put something in it: a sky-blue background, a box for Ada, and a C# script that says hello.
 
 Unity's editor is a **Hierarchy** editor. The Hierarchy panel is the list of GameObjects in the open scene: the Main Camera, a Global Light 2D from the template, and nothing else yet. Saving the scene writes that list, with every object's components and settings, into one file. Running the game means Unity loads that list in memory and starts every script in it.
 
@@ -89,7 +89,7 @@ public class HelloAda : MonoBehaviour
 
 3. Save, go back to Unity, and drag `HelloAda` onto the `Ada` GameObject in the Hierarchy.
 
-The script does two jobs. It builds Ada's placeholder picture — a solid blue 20 × 28 texture turned into a sprite at 100 pixels per unit, the same size every other build of this game uses — because a SpriteRenderer with no sprite assigned draws nothing, and dragging texture files in is next lesson's sprite-sheet work. And it prints: `Start()` is the function Unity calls once, just before the first frame, and `Debug.Log` sends a message to the **Console** panel at the bottom of the editor. This placeholder texture is a throwaway; lesson 08 replaces it with Ada's real sprite sheet and Animator.
+The script does two jobs. It builds Ada's placeholder picture — a solid blue 20 × 28 texture turned into a sprite at 100 pixels per unit, the same size every other build of this game uses — because a SpriteRenderer with no sprite assigned draws nothing, and dragging texture files in is next lesson's sprite-sheet work. And it prints: `Start()` is the function Unity calls once, just before the first frame, and `Debug.Log` sends a message to the **Console** panel at the bottom of the editor. This placeholder texture is a throwaway; [[game-development/engines/unity/08-sprites-and-animation|lesson 08]] replaces it with Ada's real sprite sheet and Animator.
 
 Save the scene (Ctrl+S), press **Play**, and read the Console.
 
@@ -169,5 +169,5 @@ You're done when Play shows the sky and Ada and the Console prints the message o
 <!-- bite: c93a76b3-6181-4951-8ba5-cf297673d0cd -->
 
 - **Not run yet:** written from memory of Unity 6 and not run, so menu names may differ a little between versions.
-- **Level:** beginner. Lesson 02 of [[game-development/engines/unity/index|Unity]].
+- **Level:** beginner. Part of [[game-development/engines/unity/index|Unity]].
 - **Written:** 2026-12-12.

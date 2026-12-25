@@ -194,7 +194,7 @@ git add check-prices.sh && git commit -m "Add a script that checks prices"
 git push
 ```
 
-**Done when:** it prints `all prices ok`, and the commit is pushed. Lessons 21 and 27 run this same script for you.
+**Done when:** it prints `all prices ok`, and the commit is pushed. [[git/21-github-and-ci-1|Lesson 21]] and [[git/27-hooks-and-signing-1|lesson 27]] run this same script for you.
 
 ## Step 2: question your own history
 <!-- bite: 2d2c7cbf-b677-4aa2-8206-8f9d8182dc6e -->
@@ -206,7 +206,7 @@ git blame prices.csv                # who last changed each line
 git shortlog -sn                    # commits per person
 ```
 
-Look at the jollof line in `git blame`. It should name the merge commit from lesson 07, not "Raise jollof rice to 1800": you typed 1700 while resolving that conflict, so the merge commit wrote that line.
+Look at the jollof line in `git blame`. It should name the merge commit from [[git/07-merging|lesson 07]], not "Raise jollof rice to 1800": you typed 1700 while resolving that conflict, so the merge commit wrote that line.
 
 **Done when:** you can answer: who added suya and on what day, and which commit set jollof rice to 1700.
 
@@ -300,4 +300,4 @@ History answers questions: `log` with a path, `-S` or `--author` finds when and 
 ## About this lesson
 <!-- bite: 92573c1e-3c77-4108-a825-1103c4647993 -->
 
-**Level:** Intermediate. **Covers:** Reading the past: `log` and its filters, `show`, naming a commit, `diff`, `blame` and `shortlog`. Part 1 of 2 on investigating history. **Position:** Lesson 11 of 28, step 9 of the practice repository.
+**Level:** Intermediate. **Covers:** Reading the past: `log` and its filters, `show`, naming a commit, `diff`, `blame` and `shortlog`. Part 1 of 2 on investigating history. **Position:** Step 9 of the practice repository.

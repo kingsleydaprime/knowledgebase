@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What a mathematical model is
 <!-- bite: a149cfad-4bdc-46d4-9de9-6f8dbdcd4467 -->
 
-Lesson 04 chose a model to fit a purpose. But can physics write the model for us? Mostly, yes: this lesson writes one down as equations, built from physical laws as balances plus linking relations. Most of this lesson comes from a process control chapter, so treat it as supporting material: learn the ideas, and don't expect heavy equations in a simulation exam.
+[[systems-simulation/04-modelling-1|Lesson 04]] chose a model to fit a purpose. But can physics write the model for us? Mostly, yes: this lesson writes one down as equations, built from physical laws as balances plus linking relations. Most of this lesson comes from a process control chapter, so treat it as supporting material: learn the ideas, and don't expect heavy equations in a simulation exam.
 
 ## The fundamental axiom
 <!-- bite: 4d67cc9a-2696-4d34-9d77-8c9fee131028 -->
@@ -84,7 +84,7 @@ There are two ways to get a model:
 
 Often both are combined: the structure of the model comes from physics, and the uncertain numbers in it come from measurements.
 
-**Every model has a limited validity range,** even one built on physical laws. A model from system identification is especially risky outside the range of the experiment that produced it. Lesson 35 calls this the model's bounds of validity.
+**Every model has a limited validity range,** even one built on physical laws. A model from system identification is especially risky outside the range of the experiment that produced it. [[systems-simulation/35-verification-and-validation-3|Lesson 35]] calls this the model's bounds of validity.
 
 ## The two kinds of relationship
 <!-- bite: 860c3694-8b87-4df8-afd0-675d388b0c7d -->
@@ -339,7 +339,7 @@ You can state the fundamental axiom, build a small model from a balance and a co
 
 **Level:** Beginner to intermediate. **Covers:** the fundamental axiom, across and through variables, the three kinds of two-terminal component, first principles versus system identification, conservation and constitutive relations, the procedure, the RC filter and linearisation.
 
-**Where it sits:** lesson 05 of 49, part 2 of 2 on modelling.
+**Where it sits:** part 2 of 2 on modelling.
 
 **Source:** the author's own SSG 418 and SSG 517 study notes, section C (from the process control chapter). The tank and pump examples are added for this lesson.
 

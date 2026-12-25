@@ -9,7 +9,7 @@ id: 44c7baff-295c-43d9-86fe-1900b9257773
 ## Before you start
 <!-- bite: f4ef3857-0c59-4e6d-a160-7b3e639be839 -->
 
-You should have [[backend/frameworks/axum/02-the-core-backend/014-do-you-need-an-orm|Do You Need an ORM?]] done, and taken (or at least read) the SeaORM detour: pieces swap behind the store traits, and the interesting moments are where a library's way and lesson 013's guarantees disagree. The main track continues at 015 with sqlx either way.
+You should have [[backend/frameworks/axum/02-the-core-backend/014-do-you-need-an-orm|Do You Need an ORM?]] done, and taken (or at least read) the SeaORM detour: pieces swap behind the store traits, and the interesting moments are where a library's way and [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s guarantees disagree. The main track continues at 015 with sqlx either way.
 
 After this lesson you will be able to:
 
@@ -72,10 +72,10 @@ diesel::table! {
 
 Every column is listed, `created_at` included — unlike the SeaORM entity in 014a, the schema declaration aspires to be the table, not just the used part of it, because queries are checked against it. Two consequences to hold onto:
 
-1. **Nothing checks this file against Postgres.** Rename `price_naira` in the database alone and Diesel code still compiles, then fails at run time. sqlx's `query_as!` fails the *build* in that situation (lesson 012). Diesel's bargain is different: no database needed to compile, and the schema file is a promise you maintain.
+1. **Nothing checks this file against Postgres.** Rename `price_naira` in the database alone and Diesel code still compiles, then fails at run time. sqlx's `query_as!` fails the *build* in that situation ([[backend/frameworks/axum/02-the-core-backend/012-data-with-postgres-2|lesson 012]]). Diesel's bargain is different: no database needed to compile, and the schema file is a promise you maintain.
 2. **`diesel_cli` would maintain this file for you** (`print-schema` rewrites it from the live database), and `diesel setup` would also create its own migrations directory and tracking table. Generating and diffing is a fine review habit; adopting that migrations history is the decision below, and this detour does not adopt it.
 
-**The decision, said out loud:** sqlx's runner (lesson 011) remains the only owner of migrations. `schema.rs` is a typed mirror of migrations 0001–0002, kept agreeing by hand in this detour. One owner, as in 014a–014b.
+**The decision, said out loud:** sqlx's runner ([[backend/frameworks/axum/02-the-core-backend/011-data-with-postgres-1|lesson 011]]) remains the only owner of migrations. `schema.rs` is a typed mirror of migrations 0001–0002, kept agreeing by hand in this detour. One owner, as in 014a–014b.
 
 ## Step 3: errors back into `StoreError`, in `db.rs`
 <!-- bite: 8f67e7bd-5779-4f8d-a90d-4ee89c6cc792 -->
@@ -299,7 +299,7 @@ impl MenuStore for DieselMenuStore {
 }
 ```
 
-1. **Every query borrows a pooled async connection** (`self.conn().await?`), runs with `.await`, and the connection returns to the bb8 pool when the future ends. Ten is the pool size in `connect` — the same connection-budget arithmetic as lesson 012, now for a second pool beside sqlx's while the detour runs.
+1. **Every query borrows a pooled async connection** (`self.conn().await?`), runs with `.await`, and the connection returns to the bb8 pool when the future ends. Ten is the pool size in `connect` — the same connection-budget arithmetic as [[backend/frameworks/axum/02-the-core-backend/012-data-with-postgres-2|lesson 012]], now for a second pool beside sqlx's while the detour runs.
 2. **The changeset's `Option`s are the PATCH.** `None` fields are skipped by the generated `UPDATE`; `Some(false)` writes `false`. The same no-zero-trap property as SeaORM's `NotSet`, arrived at from the other direction.
 3. **`optional()`** turns Diesel's "record not found" error into `Ok(None)` — the store's way of saying "no such dish", which the service turns into its 404.
 4. **`remove` intercepts the foreign key before the generic conversion.** Diesel tells you the kind (`ForeignKeyViolation`); step 3's bridge turns it into the `StoreError` shape `MenuService::remove` already recognises, so the 409 survives.
@@ -355,7 +355,7 @@ mama-put/
 2. **Running `diesel setup` without deciding.** It creates a Diesel migrations directory and tracking table beside sqlx's history. Generating a schema file to *compare* is review; adopting the history is a project.
 3. **Flattening Diesel errors before matching the kind.** `remove`'s 409 lives in matching `ForeignKeyViolation` first. A blanket `e.into()` turns a rule into a 500.
 4. **Blocking the runtime with sync Diesel.** The sync crate calls would stall Tokio workers; diesel-async is chosen precisely so every call is awaited. (The sync alternative — a blocking pool plus `spawn_blocking` per query — is a real design some services use; it is not this detour.)
-5. **Forgetting the second pool.** bb8 `max_size(10)` beside sqlx's 10 is 20 per copy, again: budget it like lesson 012 taught you.
+5. **Forgetting the second pool.** bb8 `max_size(10)` beside sqlx's 10 is 20 per copy, again: budget it like [[backend/frameworks/axum/02-the-core-backend/012-data-with-postgres-2|lesson 012]] taught you.
 
 ## Check your understanding
 <!-- bite: a67b658a-5e26-4437-8954-f067b6be7090 -->
@@ -408,7 +408,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   sqlx's runner owns them (lesson 011's files, run by `sqlx::migrate!()`), exactly as in the SeaORM detour. The pair to keep agreeing by hand is the migration SQL and Diesel's `schema.rs` mirror of it — Diesel checks queries against the file, Postgres runs the files, and neither checks the other.
+   sqlx's runner owns them ([[backend/frameworks/axum/02-the-core-backend/011-data-with-postgres-1|lesson 011]]'s files, run by `sqlx::migrate!()`), exactly as in the SeaORM detour. The pair to keep agreeing by hand is the migration SQL and Diesel's `schema.rs` mirror of it — Diesel checks queries against the file, Postgres runs the files, and neither checks the other.
 
    </details>
 

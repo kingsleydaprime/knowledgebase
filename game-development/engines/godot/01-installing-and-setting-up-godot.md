@@ -175,5 +175,5 @@ You're done when F5 opens your empty project in a window and the export template
 <!-- bite: 6a7d5dcd-01af-4332-9396-4df49a9f0079 -->
 
 - **Not run yet:** written from memory of Godot 4 and not run, so menu names may differ a little between versions.
-- **Level:** beginner. Lesson 01 of [[game-development/engines/godot/index|Godot]].
+- **Level:** beginner. Part of [[game-development/engines/godot/index|Godot]].
 - **Written:** 2026-12-09.

@@ -91,7 +91,7 @@ A clinic's NHPP rate is $30$ arrivals per hour between 12:00 and 13:30. How many
 
 <details><summary>Solution</summary>
 
-Formula: expected $=$ rate $\times$ period length $= 30 \times 1.5 = \mathbf{45}$ arrivals, at the constant rate held within the period — the per‑period NHPP handling of lesson 29, not one daily average.
+Formula: expected $=$ rate $\times$ period length $= 30 \times 1.5 = \mathbf{45}$ arrivals, at the constant rate held within the period — the per‑period NHPP handling of [[systems-simulation/29-input-analysis-1|lesson 29]], not one daily average.
 
 **Revise:** [[systems-simulation/31-input-analysis-3|31 — Input Analysis 3]].
 
@@ -178,7 +178,7 @@ The drill report of part (b) shows utilisation $0.71$ after $100$ castings. A st
 
 <details><summary>Solution</summary>
 
-Probably not buggy (2 marks): expected utilisation is $0.75$ and one run of $100$ castings is a random sample, so a reported $0.71$ sits within sampling variation of the expectation — the same judgement as the drill report's $0.879$ against $0.9$ in lesson 24. Before declaring a bug (2 marks): check the block counts all reach the run count, the queue/facility names pair correctly, and the `GENERATE` operands match the question (a common trap). A utilisation near half the expectation, by contrast, would indict the model (1 mark).
+Probably not buggy (2 marks): expected utilisation is $0.75$ and one run of $100$ castings is a random sample, so a reported $0.71$ sits within sampling variation of the expectation — the same judgement as the drill report's $0.879$ against $0.9$ in [[systems-simulation/24-monte-carlo-simulation|lesson 24]]. Before declaring a bug (2 marks): check the block counts all reach the run count, the queue/facility names pair correctly, and the `GENERATE` operands match the question (a common trap). A utilisation near half the expectation, by contrast, would indict the model (1 mark).
 
 **Revise:** [[systems-simulation/26-gpss-2|26 — GPSS/H 2]].
 
@@ -257,7 +257,7 @@ A $15$‑simulation‑minute bank day is played back in $3$ wall‑clock seconds
 
 <details><summary>Solution</summary>
 
-Speed distortion (lesson 42): $15/3 = 5\times$ playback compresses every wait fivefold on screen. The simulation minutes are unchanged; only the viewing clock moved, and any shown animation must state its factor.
+Speed distortion ([[systems-simulation/42-promodel|lesson 42]]): $15/3 = 5\times$ playback compresses every wait fivefold on screen. The simulation minutes are unchanged; only the viewing clock moved, and any shown animation must state its factor.
 
 **Revise:** [[systems-simulation/44-animating-simulation-models|44 — Animating Simulation Models]].
 
@@ -266,7 +266,7 @@ Speed distortion (lesson 42): $15/3 = 5\times$ playback compresses every wait fi
 ### (c) Three paradigms, one queue, honestly run?
 <!-- q: open id="8b7a96ae" marks="5" -->
 
-Lessons 39–41 trace the same bank through SLX blocks, ProModel locations and Extend blocks. A report claims "the model was run in all three packages and they agreed on departures $5$, $10$, $15$". Assess the claim against this subject's evidence. (5 marks)
+[[systems-simulation/39-arena-3|Lesson 39]]–[[systems-simulation/41-slx|lesson 41]] trace the same bank through SLX blocks, ProModel locations and Extend blocks. A report claims "the model was run in all three packages and they agreed on departures $5$, $10$, $15$". Assess the claim against this subject's evidence. (5 marks)
 
 <details><summary>Solution</summary>
 

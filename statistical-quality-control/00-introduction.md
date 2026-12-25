@@ -9,13 +9,13 @@ id: 3ed60e48-f582-4e37-aeab-6c3503fb4c23
 ## Before you start
 <!-- bite: 34626c59-9ee1-4ab7-b909-431104633817 -->
 
-The mathematics it leans on lives in another subject: [[mathematics/05-probability-statistics/index|probability and statistics]], especially describing data, distributions, and reasoning from samples. Lesson 02 revises the distributions it needs, so a light refresh is enough.
+The mathematics it leans on lives in another subject: [[mathematics/05-probability-statistics/index|probability and statistics]], especially describing data, distributions, and reasoning from samples. [[statistical-quality-control/02-modelling-process-quality|Lesson 02]] revises the distributions it needs, so a light refresh is enough.
 
 By the end of this lesson you can:
 
 1. say what statistical quality control is and give an everyday factory example;
 2. describe the route through the subject in order;
-3. say which other-subject mathematics to refresh before lesson 01.
+3. say which other-subject mathematics to refresh before [[statistical-quality-control/01-what-statistical-quality-control-is|lesson 01]].
 
 ## What statistical quality control is
 <!-- bite: 6e633d17-1329-4bb1-96b7-c84d9586ef42 -->
@@ -44,7 +44,7 @@ Think of a machine filling bottles. Checking only the last bottle tells you almo
 8. **Process improvement**, then **8a, quality management systems**.
 9. **Six Sigma:** DPMO, RTY, DMAIC, DFSS, Taguchi.
 
-Lesson 12 is not written yet; past papers are in the [[statistical-quality-control/ssg-432-question-bank|SSG 432 question bank]].
+[[statistical-quality-control/12-multivariate-process-monitoring|Lesson 12]] is not written yet; past papers are in the [[statistical-quality-control/ssg-432-question-bank|SSG 432 question bank]].
 
 By the end of the subject you will describe a process's output, watch it with charts, judge capability against a specification, use sampling plans for batches, and improve a process by removing causes of variation.
 
@@ -83,7 +83,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Capability, measured by Cp and Cpk in lesson 07.
+   Capability, measured by Cp and Cpk in [[statistical-quality-control/07-process-capability|lesson 07]].
 
    </details>
 

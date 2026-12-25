@@ -319,4 +319,4 @@ Now look at how all of this runs: four terminals, Postgres, two Redis servers, J
 ## About this lesson
 <!-- bite: 9651fdcb-2cca-41f6-a75d-550c339c6ebb -->
 
-**Level:** Advanced. Lesson 77, part 3 of 3 on observability, in [[backend/frameworks/express/index|Express]]. Covers tracing with OpenTelemetry's auto-instrumentations loaded with `--import`, Jaeger, `traceparent` across HTTP and gRPC, carrying trace context through Redis Streams by hand, custom spans, logs with trace ids, sampling, and alerts on customer-facing symptoms with runbooks. Split from the single "Observability" lesson on 2026-12-10.
+**Level:** Advanced. Part 3 of 3 on observability, in [[backend/frameworks/express/index|Express]]. Covers tracing with OpenTelemetry's auto-instrumentations loaded with `--import`, Jaeger, `traceparent` across HTTP and gRPC, carrying trace context through Redis Streams by hand, custom spans, logs with trace ids, sampling, and alerts on customer-facing symptoms with runbooks. Split from the single "Observability" lesson on 2026-12-10.

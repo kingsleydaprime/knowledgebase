@@ -33,15 +33,15 @@ Think of a restaurant kitchen at Saturday lunch. The menu (the network) says whi
 
 Resource loading is that roster counted hour by hour: every activity at its planned times, adding up the workers (or machines) on site each day. A peak the roster cannot staff makes the plan impossible, however correct its logic.
 
-**Where the analogy stops working.** Kitchen staff are interchangeable only up to skill — a pastry cook cannot cover the grill. Resource histograms count heads of one type at a time, and lesson 28 separates the types before lessons 30 to 33 schedule them properly.
+**Where the analogy stops working.** Kitchen staff are interchangeable only up to skill — a pastry cook cannot cover the grill. Resource histograms count heads of one type at a time, and [[planning-and-scheduling/28-resources-2|lesson 28]] separates the types before [[planning-and-scheduling/30-priority-rules-1|lesson 30]] to [[planning-and-scheduling/33-brooks-algorithm-2|lesson 33]] schedule them properly.
 
 ## Terms used in resources
 <!-- bite: b9254c65-a452-405a-b792-6751d134cc94 -->
 
-1. **Resource**: This is anything an activity needs besides time, such as workers, a crane, or bags of cement. This lesson counts workers; lesson 28 sorts the kinds.
+1. **Resource**: This is anything an activity needs besides time, such as workers, a crane, or bags of cement. This lesson counts workers; [[planning-and-scheduling/28-resources-2|lesson 28]] sorts the kinds.
 2. **Resource profile**: This is the demand for a resource period by period, usually drawn as a histogram with time across and demand up. Its peak is the most that must be available.
 3. **Person-hour (workload)**: This is one worker for one hour. An activity needing $w$ workers for $d$ days at $h$ hours a day takes $w \times d \times h$ person-hours.
-4. **Earliest-start loading**: This is the profile when every activity sits at its earliest start — the most peaked version, and the starting point for smoothing in lesson 29.
+4. **Earliest-start loading**: This is the profile when every activity sits at its earliest start — the most peaked version, and the starting point for smoothing in [[planning-and-scheduling/29-smoothing-and-levelling|lesson 29]].
 
 ## Four short notes
 <!-- bite: 101bd160-1ae3-47fb-8e7d-dfdfefa7e717 -->
@@ -56,7 +56,7 @@ Resource loading is that roster counted hour by hour: every activity at its plan
 
 **Formula.** For each day, loading $=$ sum of workers over activities running that day. Workload of an activity $= \text{workers} \times \text{days} \times \text{hours per day}$.
 
-**Knowns:** the fence at earliest starts (lesson 14), with worker numbers in the next section: A $3$, B $2$, C $2$, D $1$, E $2$, F $2$, G $2$, H $1$.
+**Knowns:** the fence at earliest starts ([[planning-and-scheduling/14-critical-path-method-1|lesson 14]]), with worker numbers in the next section: A $3$, B $2$, C $2$, D $1$, E $2$, F $2$, G $2$, H $1$.
 
 **Want:** the workers needed each day, the peak, and whether a 3-worker builder can run this plan $=$ ?
 
@@ -65,7 +65,7 @@ Resource loading is that roster counted hour by hour: every activity at its plan
 
 Give each fence activity a number of workers: A Dig holes 3, B Buy wood 2, C Buy gate 2, D Erect fence 1, E Buy paint 2, F Erect gate 2, G Paint fence 2, H Paint gate 1. (Buying means two people go to the market and carry it back.)
 
-Now put every activity at its earliest start from lesson 14 and add up the workers on site each day:
+Now put every activity at its earliest start from [[planning-and-scheduling/14-critical-path-method-1|lesson 14]] and add up the workers on site each day:
 
 1. **Days 0 to 3**: only A, so 3 workers.
 2. **Day 3 to 4**: B and C together, 2 + 2 = **4**.
@@ -78,7 +78,7 @@ Now put every activity at its earliest start from lesson 14 and add up the worke
 
 ![A resource loading histogram for the fence at earliest start, days 0 to 12: 3 workers for days 0 to 3, a peak of 4 for days 3 to 5 while B overlaps C and then E, 1 worker for days 5 to 8, 2 workers for days 8 to 11 and 1 worker for day 11 to 12](images/ps-fence-loading.svg)
 
-The histogram shows what the network couldn't: the plan needs **4 workers** on days 3 to 5, then drops to **1** for three days. If the builder has only three people, this plan is impossible as drawn. If they hire a fourth for the whole job, that person stands idle most of the time. Either way, the uneven profile costs money. Lessons 28 and 29 are about fixing that.
+The histogram shows what the network couldn't: the plan needs **4 workers** on days 3 to 5, then drops to **1** for three days. If the builder has only three people, this plan is impossible as drawn. If they hire a fourth for the whole job, that person stands idle most of the time. Either way, the uneven profile costs money. [[planning-and-scheduling/28-resources-2|Lesson 28]] and [[planning-and-scheduling/29-smoothing-and-levelling|lesson 29]] are about fixing that.
 
 ## Resource loading on one page
 <!-- bite: 462e5943-bf26-45cb-870f-a54229043677 -->
@@ -148,12 +148,12 @@ The peak is $\mathbf{6}$ **workers** on day $5$ to $6$ — not where the most ac
 3. **Multiplying before converting.** Turn "2 hours less" or "half" into hours per day first.
 4. **Reading the peak off the busiest-looking stretch.** Peaks hide at handovers where heavy activities cross (worked example 3); add every day.
 5. **Counting activities instead of workers.** Three activities needing one worker each load $3$; one activity needing four loads $4$. Load resources, not boxes.
-6. **Treating the earliest-start profile as the only option.** It is the natural starting point — smoothing (lesson 29) exists precisely to move this profile.
+6. **Treating the earliest-start profile as the only option.** It is the natural starting point — smoothing ([[planning-and-scheduling/29-smoothing-and-levelling|lesson 29]]) exists precisely to move this profile.
 
 ## Limits: a histogram counts heads, not skills
 <!-- bite: 1ec0b523-58ec-400a-be1c-a3d206d2464f -->
 
-- **Workers are not interchangeable in reality.** A histogram of "workers" hides skills: the day the plan needs $4$ might need $4$ painters, not $4$ labourers. Lesson 28 splits resources by kind for this reason.
+- **Workers are not interchangeable in reality.** A histogram of "workers" hides skills: the day the plan needs $4$ might need $4$ painters, not $4$ labourers. [[planning-and-scheduling/28-resources-2|Lesson 28]] splits resources by kind for this reason.
 - **Earliest-start loading is the worst profile.** It is the right diagnostic — any peak above supply must be smoothed or levelled — but it is rarely the final plan.
 - **Workload totals hide timing.** Two people can share a workload total while only one is free on the day it is needed. Totals answer "how much", schedules answer "when".
 
@@ -242,6 +242,6 @@ You can define the four terms, draw a loading histogram and compute a workload. 
 
 **Level:** Intermediate. **Covers:** resource allocation, loading, scheduling and workload, the fence's loading histogram, and the 2024/25 workload question, plus a fresh handover-peak example.
 
-**Where it sits:** lesson 27 of 43, in part 7 (resources). Part 1 of 7 on resources.
+**Where it sits:** in part 7 (resources). Part 1 of 7 on resources.
 
 **Source:** the author's own SSG 513 study notes, section 7. The fence's worker numbers are added for this lesson. The histogram comes from `scripts/diagrams/planning_scheduling.py`. Brought to standard on 2026-12-13: an everyday picture, a terms list, the fence loading and workload sections labelled as worked examples 1 and 2, a third asserted peak example with its histogram, pitfalls extended from three to six, a limits section, and a worked-problems set. Existing quiz ids are unchanged.

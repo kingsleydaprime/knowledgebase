@@ -269,6 +269,6 @@ You can name the four types, classify a dependency and explain why soft logic is
 
 **Level:** Beginner. **Covers:** mandatory, discretionary, external and internal dependencies, with examples, pictured as four waits and classified in three traced examples (fence, hospital and software waits).
 
-**Where it sits:** lesson 11 of 43, in part 3 (network diagrams).
+**Where it sits:** in part 3 (network diagrams).
 
 **Source:** the author's own SSG 513 study notes, section 3. Brought to standard on 2026-12-13: an everyday picture, a terms list, the four-types picture from `scripts/diagrams/planning_scheduling.py`, three traced classification examples, pitfalls extended from three to six, a limits section, and a worked-problems set. Existing quiz ids are unchanged.

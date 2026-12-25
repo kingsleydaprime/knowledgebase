@@ -122,7 +122,7 @@ Point 3 is why every job handler must **respect its context**: pass `ctx` to eve
 
 Press Ctrl+C on `make worker` while a photo is processing, and watch it finish first.
 
-This is also why jobs must be fairly short. A job that takes 20 minutes can't finish politely in the 25 seconds a deploy gives it. Split long work into many small jobs. Lesson 086 does the same for the web server.
+This is also why jobs must be fairly short. A job that takes 20 minutes can't finish politely in the 25 seconds a deploy gives it. Split long work into many small jobs. [[backend/frameworks/net-http/08-production/086-production-config-and-docker-1|Lesson 086]] does the same for the web server.
 
 ## Step 7: the gap between Postgres and Redis
 <!-- bite: 31265502-8f94-4357-b900-20b054934ccd -->
@@ -190,7 +190,7 @@ You'll want to know: how many jobs are waiting? Which failed, and why? A queue t
 
    The first shows every queue's waiting, running, scheduled, retrying and archived counts; the second lists the jobs that failed for good, with their last error.
 
-2. **An admin route.** `asynq.NewInspector(redisOpt)` reads the same numbers from Go. `GET /v2/admin/queues`, behind a new `admin:read-queues` action, returns each queue's sizes from `inspector.GetQueueInfo(name)`. Lesson 078 turns them into graphs and alerts.
+2. **An admin route.** `asynq.NewInspector(redisOpt)` reads the same numbers from Go. `GET /v2/admin/queues`, behind a new `admin:read-queues` action, returns each queue's sizes from `inspector.GetQueueInfo(name)`. [[backend/frameworks/net-http/08-production/078-observability-3|Lesson 078]] turns them into graphs and alerts.
 
 3. **A dashboard.** **Asynqmon** is a ready-made web page that lists every queue and job, shows the errors, and has a "retry" button. It's very useful, and it shows job payloads and errors, so it must only ever be reachable by admins, never on the open internet. (That's one more reason job data holds IDs, not personal details.)
 
@@ -394,5 +394,5 @@ With jobs in the house a different question comes up, back with money: Paystack 
 <!-- bite: 53ac9787-47e7-45c3-8b05-0419dacae49c -->
 
 - **Not run yet:** brought to the standard on 2026-12-11 (question line, picture, tagged quiz) without running the code again.
-- **Level:** Advanced. Lesson 42, part 3 of 3 on background jobs, in [[backend/frameworks/net-http/index|net/http]]. Covers delayed and scheduled jobs (one scheduler in Lagos time, `Unique` as a backstop, jobs safe to repeat), stopping workers politely, the sweeper that closes the Postgres–Redis gap, watching the queues with an inspector, and testing jobs as plain functions. Written for Go 1.24 or later, asynq and Redis 7.
+- **Level:** Advanced. Part 3 of 3 on background jobs, in [[backend/frameworks/net-http/index|net/http]]. Covers delayed and scheduled jobs (one scheduler in Lagos time, `Unique` as a backstop, jobs safe to repeat), stopping workers politely, the sweeper that closes the Postgres–Redis gap, watching the queues with an inspector, and testing jobs as plain functions. Written for Go 1.24 or later, asynq and Redis 7.
 - **History:** split from the old lesson *Background Jobs and Queues* on 2026-12-10 without re-checking; brought to the standard on 2026-12-11. Its Go list's queue, worker and photo items live in [[backend/frameworks/net-http/05-what-real-products-need/040-background-jobs-1|Background Jobs and Queues 1]] and [[backend/frameworks/net-http/05-what-real-products-need/041-background-jobs-2|Background Jobs and Queues 2]] now, and the whole-topic quiz questions they teach moved there with them.

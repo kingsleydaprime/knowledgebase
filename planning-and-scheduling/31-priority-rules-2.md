@@ -44,7 +44,7 @@ Scaling RAF and SAF is the currency conversion: each becomes "percent of the big
 ## Priority rules on one page
 <!-- bite: dcce19c5-0278-4567-9db4-87b05a1ebfe9 -->
 
-1. **Raw scores** for every activity, from lesson 30: $RAF = \frac{1}{t}\sum_j \frac{x_j}{y_j}$ and $SAF = t + \frac{s}{t}$, with $s = \frac{b - a}{6}$.
+1. **Raw scores** for every activity, from [[planning-and-scheduling/30-priority-rules-1|lesson 30]]: $RAF = \frac{1}{t}\sum_j \frac{x_j}{y_j}$ and $SAF = t + \frac{s}{t}$, with $s = \frac{b - a}{6}$.
 2. **Scaled RAF** $= \frac{RAF}{\max RAF} \times 100$. The largest RAF scores $100$.
 3. **Scaled SAF** has two halves worth $50$ each: $\frac{t}{\max t} \times 50 + \frac{s/t}{\max (s/t)} \times 50$.
 4. **CAF** $= w \times \text{Scaled RAF} + (1 - w) \times \text{Scaled SAF}$, with the weight $w$ on RAF.
@@ -258,6 +258,6 @@ You can scale RAF and SAF, build CAF and rank activities. **Next:** [[planning-a
 
 **Level:** Intermediate to advanced. **Covers:** scaled RAF, scaled SAF, CAF and scaled CAF, worked in full for the 2019/20 question, plus a fresh two-task blend and a weight-change ranking flip.
 
-**Where it sits:** lesson 31 of 43, in part 7 (resources). Part 5 of 7 on resources; part 2 of 2 on priority rules.
+**Where it sits:** in part 7 (resources). Part 5 of 7 on resources; part 2 of 2 on priority rules.
 
 **Source:** the author's own SSG 513 study notes, section 7. Every value in the table is recomputed in `scripts/diagrams/planning_scheduling.py`. Brought to standard on 2026-12-13: an everyday picture, a terms list, a ranking bar chart beside the scaling formulas, the 2019/20 table labelled as worked example 1, two further asserted examples (a fresh blend and a weight flip), pitfalls extended from four to six, a limits section, and a worked-problems set. Existing quiz ids are unchanged.

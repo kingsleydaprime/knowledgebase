@@ -72,7 +72,7 @@ Two cases of your `select` are ready at once. Which runs?
 - Below, with both channels always ready, $20$ picks split $8$/$12$ between them in this run. Another run splits differently; both channels progressing over time is the promise, not any single pick.
 - So never write `select` expecting case order to mean "try this first" — use nested selects or an explicit `default` probe if priority is the design.
 - A `select` with only `default` and nothing ready is a busy loop: spin is not waiting.
-- The two production idioms are timeout (`case <-time.After(d)`) and cancellation (`case <-ctx.Done()`), both shown in lesson 06.
+- The two production idioms are timeout (`case <-time.After(d)`) and cancellation (`case <-ctx.Done()`), both shown in [[languages/02-go/06-goroutines-and-channels|lesson 06]].
 
 ```go
 package main
@@ -105,7 +105,7 @@ picks over 20 selects (1 from a, 2 from b): map[1:8 2:12]
 
 **Follow-up:** Why would the designers make fairness random instead of first-ready?
 
-**Detail worth adding:** Deterministic first-ready starves the later case forever under load — a ready channel at the top would always win, and the others would never run. Random choice is the cheap fairness mechanism: no queues, no bookkeeping, and over many picks every ready case progresses. That one sentence is the whole lesson 06 `select` section ([[languages/02-go/06-goroutines-and-channels|lesson 06]]).
+**Detail worth adding:** Deterministic first-ready starves the later case forever under load — a ready channel at the top would always win, and the others would never run. Random choice is the cheap fairness mechanism: no queues, no bookkeeping, and over many picks every ready case progresses. That one sentence is the whole [[languages/02-go/06-goroutines-and-channels|lesson 06]] `select` section ([[languages/02-go/06-goroutines-and-channels|lesson 06]]).
 
 **Revise:** [[languages/02-go/06-goroutines-and-channels|Goroutines and Channels]].
 
@@ -231,7 +231,7 @@ rice 2250
 
 **Follow-up:** Many goroutines send into one output channel. Who closes it?
 
-**Detail worth adding:** A coordinator, never one of the senders: `go func() { wg.Wait(); close(out) }()` is the fan-in idiom from lesson 07, because no single sender knows when the last value is sent, and closing early makes the next send panic. The capstone's `FetchAll` uses exactly this shape with an index channel so results also keep input order ([[languages/02-go/07-concurrency-patterns|lesson 07]]).
+**Detail worth adding:** A coordinator, never one of the senders: `go func() { wg.Wait(); close(out) }()` is the fan-in idiom from [[languages/02-go/07-concurrency-patterns|lesson 07]], because no single sender knows when the last value is sent, and closing early makes the next send panic. The capstone's `FetchAll` uses exactly this shape with an index channel so results also keep input order ([[languages/02-go/07-concurrency-patterns|lesson 07]]).
 
 **Revise:** [[languages/02-go/07-concurrency-patterns|Concurrency Patterns]].
 
@@ -252,7 +252,7 @@ This report landed in CI. Read it to me: what raced, where, and what do you fix?
 - The report is trimmed from a real `-race` run of that programme: two reports on the same address, `Found 2 data race(s)`, exit status $66$. Addresses and goroutine numbers vary run to run; the two stacks on one line are the content.
 - The plain run printed $60784$ against an expected $100000$ (recorded runs of the same shape printed $66225$, $57223$ and others): each lost increment is two goroutines reading the same value, adding one, and writing back the same total.
 - Go's memory model calls a data race undefined behaviour, not "a stale read" — a racy run that prints the right total once has proved nothing.
-- The fix is boring on purpose: a mutex serialises the increment (lesson 07's fixed counter prints exactly $100000$ under `-race`, silent), or an atomic for single values, or a channel if ownership is really moving.
+- The fix is boring on purpose: a mutex serialises the increment ([[languages/02-go/07-concurrency-patterns|lesson 07]]'s fixed counter prints exactly $100000$ under `-race`, silent), or an atomic for single values, or a channel if ownership is really moving.
 
 ```go
 package main
@@ -368,7 +368,7 @@ after cancel parent: childB context canceled
 - Keys must be unexported types, not strings: below, the typed key `requestIDKey` and the bare string `"request-id"` have the same spelling and are *different keys* — the typed lookup still returns `req-42` after the string was overwritten.
 - Values in context are invisible to the compiler and to reviewers: needed data belongs in explicit parameters, where missing it is a compile error.
 - A value found deep in a call tree cannot be enforced either — `(nil, true)` games and type assertions scattered through helpers are the junk-dealer smell.
-- Rule of thumb from lesson 08: if a helper cannot do its job without your value, it should take the value as an argument; context carries `Done` and genuine request-scoped metadata.
+- Rule of thumb from [[languages/02-go/08-context|lesson 08]]: if a helper cannot do its job without your value, it should take the value as an argument; context carries `Done` and genuine request-scoped metadata.
 
 ```go
 package main
@@ -456,7 +456,7 @@ Explain the G-M-P scheduler. Which parts would you measure, and which are you mo
 - Each P has a local queue with a global overflow; an idle P steals work from a busy one, which is what keeps cores fed without central coordination.
 - A blocking syscall detaches the M, and the P is handed to another M so queued goroutines keep running — the reason blocking I/O does not stall the process the way it would per-thread.
 - The scheduler has been preemptive since Go $1.14$: a tight loop can be interrupted by signal, where older material still describes it as cooperative.
-- Honesty clause: lesson 13's picture models the steal and detach edges. No trace in that lesson measured a steal or a detach directly — `go test -trace` + `go tool trace` is the tool that would, and that boundary belongs in the answer.
+- Honesty clause: [[languages/02-go/13-performance-and-runtime|lesson 13]]'s picture models the steal and detach edges. No trace in that lesson measured a steal or a detach directly — `go test -trace` + `go tool trace` is the tool that would, and that boundary belongs in the answer.
 
 **Follow-up:** A goroutine spins in a tight loop with no calls. Pre-1.14 problem, current problem, or non-problem?
 

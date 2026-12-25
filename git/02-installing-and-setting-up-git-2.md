@@ -307,4 +307,4 @@ Every `git config --global` lands in `~/.gitconfig`, and `--show-origin` tells y
 ## About this lesson
 <!-- bite: a4342494-b598-4d81-90bf-6ffa60f31e8a -->
 
-**Level:** Beginner. **Covers:** The `~/.gitconfig` worth copying, a global `.gitignore`, and the full set of `init` / `clone` / `remote` options. Part 2 of 2 on installing and setting up Git. **Position:** Lesson 2 of 28, step 1 of the practice repository (`mama-put-menu`).
+**Level:** Beginner. **Covers:** The `~/.gitconfig` worth copying, a global `.gitignore`, and the full set of `init` / `clone` / `remote` options. Part 2 of 2 on installing and setting up Git. **Position:** Step 1 of the practice repository (`mama-put-menu`).

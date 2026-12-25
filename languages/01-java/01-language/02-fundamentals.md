@@ -37,7 +37,7 @@ Think of every Java variable as a labelled jar on a shelf. The label says what k
 ## Where we stopped
 <!-- bite: a5d46fdb-32a0-4165-b889-9a8972eab1e7 -->
 
-Lesson 01 left `java-course/` with `Hello.java` compiled into `out/`. Section 01 has no single growing project (the real-project spine is section 06, Applied Systems), so each lesson adds standalone programs to the same folder: here `TypesCheck`, `StringsArraysCheck`, `PassByValueCheck`, `TempConverter`, `MoneyAndGuessCheck` and a small two-file package program, each compiled with `javac -d out` and run with `java -cp out`. Where an example comes from the SIWES projects (the direct-debit package name, the `Boolean.TRUE.equals(...)` trigger-status line), it is labelled a project-grounded fragment.
+[[languages/01-java/01-language/01-installing-and-setting-up-java|Lesson 01]] left `java-course/` with `Hello.java` compiled into `out/`. Section 01 has no single growing project (the real-project spine is section 06, Applied Systems), so each lesson adds standalone programs to the same folder: here `TypesCheck`, `StringsArraysCheck`, `PassByValueCheck`, `TempConverter`, `MoneyAndGuessCheck` and a small two-file package program, each compiled with `javac -d out` and run with `java -cp out`. Where an example comes from the SIWES projects (the direct-debit package name, the `Boolean.TRUE.equals(...)` trigger-status line), it is labelled a project-grounded fragment.
 
 ## Terms used in Java fundamentals
 <!-- bite: 60797bde-5af5-453a-a4c1-002bb5625e64 -->
@@ -87,7 +87,7 @@ A `.java` file is compiled by `javac` into `.class` bytecode, which the JVM load
 ## The program's entry point
 <!-- bite: 01a0d041-622a-431d-859c-7561148c59f1 -->
 
-Every programme starts at one method. Lesson 01's `Hello.java` had two lines in `main`; here is the smallest version, to look at each word — **Step 1**:
+Every programme starts at one method. [[languages/01-java/01-language/01-installing-and-setting-up-java|Lesson 01]]'s `Hello.java` had two lines in `main`; here is the smallest version, to look at each word — **Step 1**:
 
 ```java
 public class Hello {

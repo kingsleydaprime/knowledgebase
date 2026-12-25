@@ -98,7 +98,7 @@ img { max-width: 100%; height: auto; }
 
 Put your mouse aside. Click once in the address bar, then press **Tab** again and again. Use **Enter** or **Space** to press a button. Try to order jollof and plantain.
 
-With the page from lesson 00, it works: each "Add" is a real `<button>`, and the browser lets Tab reach buttons, links and form fields by itself. You can see where you are because the browser draws a focus ring round each button in turn.
+With the page from [[frontend/01-foundations/00-your-first-web-page|lesson 00]], it works: each "Add" is a real `<button>`, and the browser lets Tab reach buttons, links and form fields by itself. You can see where you are because the browser draws a focus ring round each button in turn.
 
 **Done when** you've ordered two dishes without touching the mouse.
 

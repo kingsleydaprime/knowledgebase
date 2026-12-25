@@ -216,6 +216,6 @@ You can count a mesh's triangles and vertices, name the pipeline's stages, proje
 ## About this lesson
 <!-- bite: c8e99270-a0f6-40c3-95ca-1c8fc913b21c -->
 
-- **Level:** intermediate. Core lesson 21 of [[game-development/index|Game Development]]. The full theory (matrices, clipping, rasterising) is in [[computer-graphics/index|Computer Graphics]].
+- **Level:** intermediate. A core lesson of [[game-development/index|Game Development]]. The full theory (matrices, clipping, rasterising) is in [[computer-graphics/index|Computer Graphics]].
 - **Checked:** the projected pixels (640, 764.7, 889.4, 235.3, 484.7) and the brightness values are asserted by `scripts/diagrams/gamedev3d.py`.
 - **Written:** 2026-12-09.

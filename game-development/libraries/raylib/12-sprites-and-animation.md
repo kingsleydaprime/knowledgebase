@@ -32,7 +32,7 @@ How does Ada look like she's running? Ada's sheet has a row per animation — id
 ## Where we stopped
 <!-- bite: 15f3f2b1-d8c9-4f11-ba2d-2c90d2220a60 -->
 
-Ada is a blue rectangle that faces nowhere. `ada.facing` (lesson 10) already remembers which way she last ran; nothing draws it yet.
+Ada is a blue rectangle that faces nowhere. `ada.facing` ([[game-development/libraries/raylib/10-jumping-that-feels-good|lesson 10]]) already remembers which way she last ran; nothing draws it yet.
 
 ## Step 1: the sheet, as a PNG
 <!-- bite: 0df08516-1736-4ce2-ac29-bbd0ca10e743 -->
@@ -320,5 +320,5 @@ You're done when Ada animates and faces both ways, the tests pass, and you can s
 <!-- bite: 80cb880d-2717-4671-9417-3faf76850e95 -->
 
 - **Not run yet:** the game hasn't been run by you, so Ada's animation is what the code should show, not what you saw. Listed in `labs/README.md`, "Labs not run yet".
-- **Level:** beginner. Lesson 12 of [[game-development/libraries/raylib/index|raylib]], following [[game-development/libraries/canvas-threejs/12-sprites-and-animation/index|Canvas and Three.js 11]] with the same sheet and numbers. Read [[game-development/12-sprites-and-animation|the core lesson]] alongside it.
+- **Level:** beginner. Part of [[game-development/libraries/raylib/index|raylib]], following [[game-development/libraries/canvas-threejs/12-sprites-and-animation/index|Canvas and Three.js 11]] with the same sheet and numbers. Read [[game-development/12-sprites-and-animation|the core lesson]] alongside it.
 - **Written:** 2026-12-12.

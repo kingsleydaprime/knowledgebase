@@ -72,7 +72,7 @@ Raw plan text is precise and miserable. Two renderers and one logging setting co
 ## When the database is not the bottleneck
 <!-- bite: 3a7b58e7-cb2d-4212-85fb-9279cae91dea -->
 
-Round trips, connection setup and ORM overhead frequently cost more than the query itself. N+1 is the classic case, and lesson 35 counts it.
+Round trips, connection setup and ORM overhead frequently cost more than the query itself. N+1 is the classic case, and [[databases/35-operating-a-database-1|lesson 35]] counts it.
 
 **And for many applications the database isn't the bottleneck at all**: network round trips, connection setup, and ORM overhead frequently exceed query time. **N+1 queries are the classic case** — 100 fast queries beat one slow query on paper and lose badly in practice, because each pays a round trip. → [[databases/35-operating-a-database-1|N+1 and ORMs]]
 
@@ -97,7 +97,7 @@ Round trips, connection setup and ORM overhead frequently cost more than the que
 
 - **Stage names differ by engine.** The five stages here are the common shape; MySQL folds rewrite into optimisation, and some engines interleave stages.
 - **Estimates are beliefs, not measurements.** Only an analysed plan shows actual rows; the drawn counts in worked examples are teaching traces, not your database's promises.
-- **Costs are engine knobs.** Work memory, page costs and thresholds have different names and defaults per engine; lesson 20 uses PostgreSQL's, labelled as such.
+- **Costs are engine knobs.** Work memory, page costs and thresholds have different names and defaults per engine; [[databases/20-join-algorithms-and-the-optimiser-1/index|lesson 20]] uses PostgreSQL's, labelled as such.
 - **Very wide joins leave exact search.** Past a dozen tables the planner guesses heuristically, and plans can vary between runs.
 
 ## Check your understanding

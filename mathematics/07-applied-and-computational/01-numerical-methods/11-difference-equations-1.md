@@ -59,7 +59,7 @@ Where the picture stops working: stairs only go up, but a difference equation's 
 
 An equation of order $n$ needs $n$ starting values: give $y_0$ and $y_1$ to a second-order equation and every later term follows.
 
-Equations are sometimes given with differences instead of shifted terms, such as $\Delta^2 y_k - 3\Delta y_k + 2y_k = 0$. To solve one, turn it into a recurrence. Lesson 10 showed $\Delta = E - 1$ and $E^n y_k = y_{k+n}$, so:
+Equations are sometimes given with differences instead of shifted terms, such as $\Delta^2 y_k - 3\Delta y_k + 2y_k = 0$. To solve one, turn it into a recurrence. [[mathematics/07-applied-and-computational/01-numerical-methods/10-finite-difference-operators|Lesson 10]] showed $\Delta = E - 1$ and $E^n y_k = y_{k+n}$, so:
 
 $$\Delta \to E - 1, \qquad E^n y_k \to y_{k+n}.$$
 

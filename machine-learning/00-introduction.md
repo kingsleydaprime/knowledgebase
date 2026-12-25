@@ -9,16 +9,16 @@ id: a147a866-7b0a-4849-ad06-05d16c40d74d
 ## Before you start
 <!-- bite: 44d62fca-f4cc-4334-8ef4-22fa614ce763 -->
 
-No specialised preparation is needed before lesson 01. The first lessons are ideas: what AI and a model mean, and how a model differs from its method. Computer setup for coding arrives later inside the first section, so nothing needs installing here.
+No specialised preparation is needed before [[machine-learning/01-foundations-of-ml/01-what-is-ai|lesson 01]]. The first lessons are ideas: what AI and a model mean, and how a model differs from its method. Computer setup for coding arrives later inside the first section, so nothing needs installing here.
 
-Before lesson 01, picture any task learnable from examples, such as sorting messages or recognising a photo.
+Before [[machine-learning/01-foundations-of-ml/01-what-is-ai|lesson 01]], picture any task learnable from examples, such as sorting messages or recognising a photo.
 
 By the end of this lesson you can:
 
 - say in your own words what machine learning is for in this subject;
 - say how it differs from data science and building on pre-trained models;
 - name the route, modelling first and operations last;
-- say what you will have built, and what to have ready before lesson 01.
+- say what you will have built, and what to have ready before [[machine-learning/01-foundations-of-ml/01-what-is-ai|lesson 01]].
 
 ## What machine learning is
 <!-- bite: 5edafad9-4d54-46da-bb97-3014b12e359c -->
@@ -105,7 +105,7 @@ Try each one before you open the answer.
 
 This subject trains models from examples and ships them as dependable software: foundations and data, evaluation, classic models, deep learning, then production operations. Answering questions from data and building on pre-trained models are neighbouring jobs.
 
-**Done when** you can summarise in your own words what machine learning is here, name the route to operations, and say what you will have built. Have ready before lesson 01: nothing installed, only a task you can imagine learning from examples.
+**Done when** you can summarise in your own words what machine learning is here, name the route to operations, and say what you will have built. Have ready before [[machine-learning/01-foundations-of-ml/01-what-is-ai|lesson 01]]: nothing installed, only a task you can imagine learning from examples.
 
 **Next:** [[machine-learning/01-foundations-of-ml/01-what-is-ai|01 — What Is AI, Actually]] — what AI means, and where learning sits inside it.
 
@@ -118,4 +118,4 @@ This subject trains models from examples and ships them as dependable software: 
 ## About this lesson
 <!-- bite: 3516288f-7662-462d-894e-04a22ac858e5 -->
 
-**Level:** Beginner at the start. **Covers:** what this subject is about, its two halves, the Mama Put thread, and thirteen sections. **Sources:** the Machine Learning index, its first section, and lesson 01.
+**Level:** Beginner at the start. **Covers:** what this subject is about, its two halves, the Mama Put thread, and thirteen sections. **Sources:** the Machine Learning index, its first section, and [[machine-learning/01-foundations-of-ml/01-what-is-ai|lesson 01]].

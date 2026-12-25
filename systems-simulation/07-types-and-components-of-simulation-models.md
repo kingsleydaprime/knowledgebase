@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What a simulation model is
 <!-- bite: 37f9cfe2-bb27-441a-9e58-590177f3f65c -->
 
-Lessons 03 to 05 were about systems and models in general. But is every simulation model built the same way: discrete, continuous, or a crowd of agents? This lesson is the map of the five types and the components they are all made of. Part 2 of the course (SSG 517) mostly uses one type, discrete-event simulation, so that one gets the most space later.
+[[systems-simulation/03-systems-and-their-components|Lesson 03]] to [[systems-simulation/05-modelling-2|lesson 05]] were about systems and models in general. But is every simulation model built the same way: discrete, continuous, or a crowd of agents? This lesson is the map of the five types and the components they are all made of. Part 2 of the course (SSG 517) mostly uses one type, discrete-event simulation, so that one gets the most space later.
 
 ## Think of it like this
 <!-- bite: ed7cadda-5321-4bac-8dfe-68e7fb226588 -->
@@ -41,10 +41,10 @@ Those are three different models of traffic, and none is the "real" one. Each ke
 ## The five types
 <!-- bite: ee50be98-13c9-4728-8dac-4dfeb5d01b61 -->
 
-1. **Discrete-event:** the system changes only at specific moments, such as a customer arriving or a machine breaking. Used for hospitals, queues and assembly lines. This is the main type in this subject, from lesson 11 on.
-2. **Continuous:** the system changes smoothly with time and is described by differential equations, like the RC filter in lesson 05. Used for fluids, heat and chemical reactions.
+1. **Discrete-event:** the system changes only at specific moments, such as a customer arriving or a machine breaking. Used for hospitals, queues and assembly lines. This is the main type in this subject, from [[systems-simulation/11-discrete-event-simulation|lesson 11]] on.
+2. **Continuous:** the system changes smoothly with time and is described by differential equations, like the RC filter in [[systems-simulation/05-modelling-2|lesson 05]]. Used for fluids, heat and chemical reactions.
 3. **Agent-based:** the system is many autonomous agents, each following its own rules and reacting to the others and its surroundings. Used for markets, social systems and epidemics.
-4. **Monte Carlo:** repeated random sampling to get a numerical answer, usually where time doesn't matter. Used for risk assessment, or estimating an area or a profit. Lesson 24 builds one.
+4. **Monte Carlo:** repeated random sampling to get a numerical answer, usually where time doesn't matter. Used for risk assessment, or estimating an area or a profit. [[systems-simulation/24-monte-carlo-simulation|Lesson 24]] builds one.
 5. **Hybrid:** a mix of the above, for a system with both discrete and continuous parts. The author's class notes mark it "not included most times".
 
 ## Choosing the type
@@ -61,7 +61,7 @@ Ask what changes, and how.
 ## The components of a simulation model
 <!-- bite: cccad0f7-46df-4767-9fca-81d47a5d7032 -->
 
-Every simulation model is built from these parts. They extend the five components of lesson 03.
+Every simulation model is built from these parts. They extend the five components of [[systems-simulation/03-systems-and-their-components|lesson 03]].
 
 1. **Entities:** These are the dynamic objects that move through the system, such as customers or parts.
 2. **Attributes:** These are properties of one entity, such as a part's type.
@@ -145,7 +145,7 @@ The rule behind all three: ask what changes, and how, then pick the type that ch
 ## Tools
 <!-- bite: 3d3a8457-0aa7-4631-9e51-8118cb9950b9 -->
 
-Common tools for building and running simulation models: **Arena**, **AnyLogic**, **Simulink**, **NetLogo** and **Python** (for example with the SimPy library). Lessons 37 to 40 use Arena, and lesson 10 says how to choose a tool.
+Common tools for building and running simulation models: **Arena**, **AnyLogic**, **Simulink**, **NetLogo** and **Python** (for example with the SimPy library). [[systems-simulation/37-arena-1|Lesson 37]] to [[systems-simulation/40-arena-4|lesson 40]] use Arena, and [[systems-simulation/10-the-simulation-study-2|lesson 10]] says how to choose a tool.
 
 ## Common pitfalls
 <!-- bite: 86cce1b2-8200-4f71-955b-a573a4291f2d -->
@@ -298,7 +298,7 @@ You can name the five types of simulation model, choose between them, and list t
 
 **Level:** Beginner. **Covers:** the five types of simulation model and how to choose, the components of a simulation model, and common tools.
 
-**Where it sits:** lesson 07 of 49, in part 1 (systems and models).
+**Where it sits:** in part 1 (systems and models).
 
 **Source:** the author's own SSG 418 and SSG 517 study notes, section 1 and the class 1 review. The clinic and car wash examples are added for this lesson.
 

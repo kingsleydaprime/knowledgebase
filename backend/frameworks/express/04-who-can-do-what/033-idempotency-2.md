@@ -332,4 +332,4 @@ We've built a lot now: fifteen lessons of rules, checks and edge cases. And ever
 ## About this lesson
 <!-- bite: e259448c-3a21-4baa-8c06-224f07b86125 -->
 
-**Level:** Advanced. Lesson 33, part 2 of 2 on idempotency, in [[backend/frameworks/express/index|Express]]. Covers request fingerprints with stable JSON, the four cases (new, done, in progress, reused for a different request), replay with `Idempotent-Replayed`, releasing keys on 5xx, wrapping `res.json`, a unique constraint in the same transaction as the order, and the client's half of the contract. Split from the single "Idempotency" lesson on 2026-12-09.
+**Level:** Advanced. Part 2 of 2 on idempotency, in [[backend/frameworks/express/index|Express]]. Covers request fingerprints with stable JSON, the four cases (new, done, in progress, reused for a different request), replay with `Idempotent-Replayed`, releasing keys on 5xx, wrapping `res.json`, a unique constraint in the same transaction as the order, and the client's half of the contract. Split from the single "Idempotency" lesson on 2026-12-09.

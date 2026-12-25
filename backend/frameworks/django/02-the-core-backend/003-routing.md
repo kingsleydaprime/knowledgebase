@@ -61,7 +61,7 @@ Think of the counter at Mama Put's stand. `/menu` is the whole tray: "what have 
 
 ![The menu as a resource: menu is the collection, where GET lists dishes with the available filter and POST adds one answering 201, and menu with a dish id is one dish, where GET answers 200 or 404, PATCH changes some fields, and DELETE answers 204 with no body; specials is a literal path the int converter can never swallow](../../../images/django1-menu-resource.svg)
 
-The collection and the item are the same resource at two addresses. `menu` answers GET (list, 200) and POST (add, 201 with a `Location` header pointing at the new dish). `menu/<int:dish_id>` answers GET (200, or 404 for a missing dish), PATCH (200 or 404) and DELETE (204 with no body, or 404). `menu/specials` is a literal path of its own, answering GET with today's available dishes. Every other method on those paths gets a hand-answered 405 from the view, because — lesson 002's hole, now deliberate — Django calls the view and lets it decide.
+The collection and the item are the same resource at two addresses. `menu` answers GET (list, 200) and POST (add, 201 with a `Location` header pointing at the new dish). `menu/<int:dish_id>` answers GET (200, or 404 for a missing dish), PATCH (200 or 404) and DELETE (204 with no body, or 404). `menu/specials` is a literal path of its own, answering GET with today's available dishes. Every other method on those paths gets a hand-answered 405 from the view, because — [[backend/frameworks/django/02-the-core-backend/002-django|lesson 002]]'s hole, now deliberate — Django calls the view and lets it decide.
 
 ## Step 1: a place to keep the dishes, and reading the query string
 <!-- bite: bd0b150e-6c3b-43ec-836b-1c11e90315a4 -->
@@ -185,7 +185,7 @@ curl -i -X POST http://127.0.0.1:8000/menu -H "Content-Type: application/json" -
 ## Counting again: the pin moves 2 → 7
 <!-- bite: b1363014-d415-4c52-b2dc-be08b749ad1f -->
 
-**What we know.** Lesson 002's pin: 2 public + 0 login + 0 permission = 2. Today's new pairs are five: `GET /menu/<int:dish_id>`, `POST /menu`, `PATCH /menu/<int:dish_id>`, `DELETE /menu/<int:dish_id>`, and `GET /menu/specials`. (`GET /menu` already counted; branching inside its view adds no pair.) **What we want:** the new pin.
+**What we know.** [[backend/frameworks/django/02-the-core-backend/002-django|Lesson 002]]'s pin: 2 public + 0 login + 0 permission = 2. Today's new pairs are five: `GET /menu/<int:dish_id>`, `POST /menu`, `PATCH /menu/<int:dish_id>`, `DELETE /menu/<int:dish_id>`, and `GET /menu/specials`. (`GET /menu` already counted; branching inside its view adds no pair.) **What we want:** the new pin.
 
 One line at a time: $\text{public} = 2 + 5$ (put the values in), so $\text{public} = 7$ (add). $\text{login} = 0$ (still no accounts). $\text{permission} = 0$ (still no permissions). $\text{pin} = 7 + 0 + 0$ (put the values in), so $\text{pin} = 7$ (add).
 
@@ -243,7 +243,7 @@ One line at a time: $\text{public} = 2 + 5$ (put the values in), so $\text{publi
 ## Common pitfalls
 <!-- bite: eb5bee60-44da-4c06-8309-6e59434df539 -->
 
-1. **Expecting the framework to 405 for you.** Django calls the view for any method; a view that ignores `request.method` answers POST with the GET body at 200, as lesson 002 showed. Branch on the method, and answer 405 yourself for the rest.
+1. **Expecting the framework to 405 for you.** Django calls the view for any method; a view that ignores `request.method` answers POST with the GET body at 200, as [[backend/frameworks/django/02-the-core-backend/002-django|lesson 002]] showed. Branch on the method, and answer 405 yourself for the rest.
 2. **Writing a `str` slot for an id.** `<str:dish_id>` swallows `specials`, `abc` and `-1` into your lookup. Ids are `<int:dish_id>` in this subject: digits only, converted before the view runs, refusals become fall-through 404s.
 3. **Trusting query text as a boolean.** `request.GET.get("available")` is always text or `None`; comparing it by hand lets `maybe` fall through to "no filter". It is this lesson's named hole, closed by Input Validation 1's door.
 4. **Reading query values with `.get` and forgetting absent.** Absent and present-but-empty are different states (`None` versus `""`). Code that treats them alike will filter on a key nobody sent.
@@ -293,7 +293,7 @@ Try each one before you open the answer.
    </details>
 
 4. <!-- q: exact id="ddfbfdeb" answer="7" -->
-   Lesson 002's pin was 2. This lesson adds five operations, all public. What is the pin now?
+   [[backend/frameworks/django/02-the-core-backend/002-django|Lesson 002]]'s pin was 2. This lesson adds five operations, all public. What is the pin now?
 
    <details><summary>Answer</summary>
 
@@ -410,4 +410,4 @@ mama-put-api/
 <!-- bite: ce0de0b4-5cfb-451f-a3a5-bc6d5a264d14 -->
 
 - **Not run yet:** written from the stub on 2026-12-15, with Django absent on the authoring machine, so `runserver`, resolver fall-through (including the `-1` and `abc` 404s) and header behaviour are written-not-run and queued on LIVE 168. The routing, converter, filter and status logic printed here was compiled and exercised against hand-written fake `django.http` / `django.urls` stubs plus a pure-logic resolver model in scratch while writing, and the pin move 2 → 7 with its five named operations is asserted by `scripts/diagrams/django_batch1.py`. The empty-body `None` hole and the `available=maybe` fall-through are deliberate, named in-lesson, and closed by the Validation lessons the index promises.
-- **Level:** Beginner → Intermediate. Lesson 03 of [[backend/frameworks/django/index|Django]]. Covers REST resources and methods, the `int` path converter, query parameters as text, JSON bodies via `request.body`, hand-answered status codes including 405, written-order resolution with fall-through, and the pin derivation 2 + 5 = 7.
+- **Level:** Beginner → Intermediate. Part of [[backend/frameworks/django/index|Django]]. Covers REST resources and methods, the `int` path converter, query parameters as text, JSON bodies via `request.body`, hand-answered status codes including 405, written-order resolution with fall-through, and the pin derivation 2 + 5 = 7.

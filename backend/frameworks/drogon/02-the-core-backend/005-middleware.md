@@ -9,7 +9,7 @@ id: 4b5b216b-5ca1-4707-b927-77b9f6d5234f
 ## Before you start
 <!-- bite: a8a2db6a-f887-48ee-a960-73fc25c87e64 -->
 
-You should already have lesson 004's menu running: eight operations declared, the pin at $8$, and both 404 journeys — handler and framework — predicted correctly before curling.
+You should already have [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]]'s menu running: eight operations declared, the pin at $8$, and both 404 journeys — handler and framework — predicted correctly before curling.
 
 After this lesson you will be able to:
 
@@ -35,7 +35,7 @@ Think of a nightclub door with two staff in a row. The first checks your name ag
 ## Where we stopped
 <!-- bite: f39a8a10-430c-4d7e-96fd-d98e26797715 -->
 
-Remember lesson 004? Eight operations, every one answering directly: a stranger's POST to `/menu` created a dish as happily as Mama's own. Two jobs now belong in front of the handlers, done once for all of them:
+Remember [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]]? Eight operations, every one answering directly: a stranger's POST to `/menu` created a dish as happily as Mama's own. Two jobs now belong in front of the handlers, done once for all of them:
 
 1. **See every request** — one log line per matched request, whichever handler answers.
 2. **Keep strangers from writing** — POST, PATCH and DELETE on the menu require the staff key; reads stay open.
@@ -162,9 +162,9 @@ Every answer in this API now comes through one of three doors. Name them, becaus
 | Handler answer | a controller method, via its callback | all filters, then the endpoint | missing dish: handler 404, endpoint visits $1$ |
 | Framework answer | Drogon itself | none (no template matched) | `/menu/abc`: 404, endpoint visits $0$, log lines $0$ |
 
-The exception door is the coroutine handler's own `try` block from lesson 002: code that throws inside a handler is caught there and answered 500 once, inside the endpoint visit — filters neither see it nor need to. (Whether an *uncaught* throw in a filter or handler is caught by the framework on your recorded package is a live-check item; the taught shape is the handler's own catch.)
+The exception door is the coroutine handler's own `try` block from [[backend/frameworks/drogon/02-the-core-backend/002-drogon|lesson 002]]: code that throws inside a handler is caught there and answered 500 once, inside the endpoint visit — filters neither see it nor need to. (Whether an *uncaught* throw in a filter or handler is caught by the framework on your recorded package is a live-check item; the taught shape is the handler's own catch.)
 
-Recount the pin by the rule from lesson 004 — one operation per declared method-and-template pair: the filters declared $0$ pairs, so $8 + 0 = 8$. The pin does not move. A project that also did lesson 004's orders practice guards $5$ writes instead of $3$ and still pins at $11$: $8 + 3 = 11$ operations, $5$ of them behind the guard.
+Recount the pin by the rule from [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]] — one operation per declared method-and-template pair: the filters declared $0$ pairs, so $8 + 0 = 8$. The pin does not move. A project that also did [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]]'s orders practice guards $5$ writes instead of $3$ and still pins at $11$: $8 + 3 = 11$ operations, $5$ of them behind the guard.
 
 **Done when** you can place any curl you have run this lesson behind exactly one of the three doors, and state the pin as $8 + 0 = 8$.
 
@@ -210,7 +210,7 @@ The refusal, the keyed pass and the swap as one picture — look at the log-line
 ## Worked example 3: what the guard guards
 <!-- bite: 1099d7e5-3993-49a0-9965-d55e26392480 -->
 
-Count the guarded operations from lesson 004's table. Writes on the menu: POST `/menu`, PATCH `/menu/{dishId}`, DELETE `/menu/{dishId}` — that is $3$. Reads: the five GETs. $3 + 5 = 8$, the pin, split by who may pass the guard: writes need the key, reads do not.
+Count the guarded operations from [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]]'s table. Writes on the menu: POST `/menu`, PATCH `/menu/{dishId}`, DELETE `/menu/{dishId}` — that is $3$. Reads: the five GETs. $3 + 5 = 8$, the pin, split by who may pass the guard: writes need the key, reads do not.
 
 Fresh case, same counting: a project that did the orders practice adds POST `/orders` and PATCH `/orders/{orderId}/status` as writes ($3 + 2 = 5$ guarded) and GET `/orders/{orderId}` as a read ($5 + 1 = 6$ reads) — $5 + 6 = 11$, the practice pin, with the guard's reach grown by exactly the two new writes and not one operation more. The guard's own test, `write && onMenu`, decides reach per request; the counting here is how you audit that the decision covers what you meant.
 
@@ -225,7 +225,7 @@ Three requests, one per door. For each: visits, log lines, status.
 | `GET /menu/99` | handler answer | logger, guard, endpoint | $1$ | $404$ (ours) |
 | `GET /menu/abc` | framework answer | none | $0$ | $404$ (framework's) |
 
-The two 404s differ in visits and log lines while agreeing on status — the same lesson as lesson 004's two 404 journeys, now with the chain's observation attached: a framework 404 is the only door that never reaches the logger. If your live build shows the logger line for `/menu/abc`, the contract in step 4 is wrong for your package and that is exactly what the live-check entry exists to catch.
+The two 404s differ in visits and log lines while agreeing on status — the same lesson as [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]]'s two 404 journeys, now with the chain's observation attached: a framework 404 is the only door that never reaches the logger. If your live build shows the logger line for `/menu/abc`, the contract in step 4 is wrong for your package and that is exactly what the live-check entry exists to catch.
 
 ## The C++ in this lesson
 <!-- bite: 436974d1-90bf-42ee-80a2-bf0297f997aa -->
@@ -244,7 +244,7 @@ The two 404s differ in visits and log lines while agreeing on status — the sam
 2. **Registering the guard outside the logger by accident.** The refusals still work (401 either way) and become invisible (0 log lines). Order is behaviour: choose it, then write down why.
 3. **Believing the placeholder key is authentication.** `demo-staff-key` is one shared string in the source. It teaches the refusal mechanics; Part 3's real login is a different lesson with different machinery, and worked example 3's counts are about reach, not security.
 4. **Expecting filters to run for unmatched paths.** On the taught contract, `/menu/abc` never enters the chain (0 log lines). Debugging "why didn't my filter log that 404?" starts at the door table, not at the filter.
-5. **Guarding reads by momentum.** The guard's test is `write && onMenu`; widening it to every method quietly locks the public menu and breaks lesson 004's curls. The guarded set is $3$ writes — recount it after any route change.
+5. **Guarding reads by momentum.** The guard's test is `write && onMenu`; widening it to every method quietly locks the public menu and breaks [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]]'s curls. The guarded set is $3$ writes — recount it after any route change.
 6. **Counting filters as operations.** The pin counts declared method-and-template pairs: $8 + 0 = 8$. A filter is not an operation, however important its behaviour.
 
 ## Check your understanding
@@ -327,7 +327,7 @@ Try each one before you open the answer.
    </details>
 
 2. <!-- q: exact id="8874bc82" answer="5" -->
-   Lesson 004's practice project pins at $11$ operations, of which the writes are POST `/menu`, PATCH and DELETE on a dish, POST `/orders`, and PATCH an order's status. How many operations does the staff guard cover there?
+   [[backend/frameworks/drogon/02-the-core-backend/004-routing|Lesson 004]]'s practice project pins at $11$ operations, of which the writes are POST `/menu`, PATCH and DELETE on a dish, POST `/orders`, and PATCH an order's status. How many operations does the staff guard cover there?
 
    <details><summary>Answer</summary>
 
@@ -405,5 +405,5 @@ You can run a chain in a chosen order, pass a request on or answer it, and trace
 <!-- bite: 42ae56e2-0e7f-4a2b-afd0-da5fe049c79a -->
 
 - **Not run against real Drogon yet:** the two filters and the registration lines were compiled in scratch against hand-written fake Drogon headers defining the filter base, the callback/chain callables and `addFilter` registration. What the fake cannot prove is queued first in LIVE entry 172: the real registration spelling and whether registration order is visit order on your package, `getHeader`/`getMethod` behaviour for absent and mis-spelt keys, whether unmatched paths skip the chain (the $0$-log framework door), and what an uncaught throw does. The chain counts — clean $3$ visits and $1$ log, refusal $0$ endpoint visits, swapped $0$ logs, guarded writes $3$ (main) and $5$ (with orders), pin $8 + 0 = 8$ — are modelled in `scripts/diagrams/drogon_batch1.py`, asserted before drawing. The key value `demo-staff-key` is a made-up placeholder, labelled as not-authentication wherever it appears.
-- **Level:** Beginner. Lesson 005 of [[backend/frameworks/drogon/index|Drogon]]: the filter chain, pass-on versus answer, order as behaviour, and the 404 and error doors.
-- **Sources:** this stub's topic list (the chain, passing a request on, why order is behaviour, the 404 and error handlers), lesson 004's route table and pin, the index's middleware line, and the sibling chain lessons for the refusal-and-swap experiment shape.
+- **Level:** Beginner. Part of [[backend/frameworks/drogon/index|Drogon]]: the filter chain, pass-on versus answer, order as behaviour, and the 404 and error doors.
+- **Sources:** this stub's topic list (the chain, passing a request on, why order is behaviour, the 404 and error handlers), [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]]'s route table and pin, the index's middleware line, and the sibling chain lessons for the refusal-and-swap experiment shape.

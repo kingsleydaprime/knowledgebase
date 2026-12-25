@@ -234,7 +234,7 @@ market-maze-raylib/
 ## Common pitfalls
 <!-- bite: 9d91c3df-4522-4829-8746-a0e4c1930465 -->
 
-1. **Checking every stall every step.** 63 boxes is survivable; the 3 × 3 neighbourhood is the habit to build, and it's exact: a circle in one cell can only reach its neighbours. (Lesson 30 meets the general version: broad phase first, narrow phase second.)
+1. **Checking every stall every step.** 63 boxes is survivable; the 3 × 3 neighbourhood is the habit to build, and it's exact: a circle in one cell can only reach its neighbours. ([[game-development/libraries/raylib/30-the-3d-frame-budget|Lesson 30]] meets the general version: broad phase first, narrow phase second.)
 2. **Colliding before walking.** Push-out after the move corrects *this* step's overlap. Before, you'd correct last frame's and draw Ada inside the wall for one frame — visible as jitter against faces.
 3. **Using the cell centre as the wall.** Stalls are drawn 1.8 m in 2 m cells; the collision box is the whole cell. That is deliberate — the 10 cm gap all round is elbow room, and it means the drawn stall never quite touches Ada. Shrink `collide_cell_box` if you want it tight; don't shrink the radius and call it the same thing.
 4. **Expecting push-out to handle tunnels.** At 4 m/s in 1/60 s steps she moves 0.0667 m a step — far less than her radius. Teleport her (or raise the speed a hundredfold) and the inside-the-box case is real. Step size vs radius is the whole tunnelling question, and the core subject's tunnelling picture is the general warning.
@@ -284,6 +284,6 @@ You're done when Ada is solid: faces stop her, walls slide her, corners round he
 <!-- bite: e6083845-aba4-4721-96da-76e13151e35e -->
 
 - **Not run yet:** the test and the walking-into-walls are yours to run (`gcc ... test_collide3d.c`, then `make` and hold W into a stall). Listed in `labs/README.md`, "Labs not run yet".
-- **Level:** intermediate. Lesson 26 of 31 in [[game-development/libraries/raylib/index|raylib]].
+- **Level:** intermediate. Part of [[game-development/libraries/raylib/index|raylib]].
 - **Checked:** every push-out number is asserted by `test_collide3d.c` (and by `scripts/diagrams/gamedev3d.py` for the shared push-out picture).
 - **Written:** 2026-12-12.

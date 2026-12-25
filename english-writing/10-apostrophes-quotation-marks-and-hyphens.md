@@ -29,7 +29,7 @@ The rules are few. **Apostrophes**: missing letters, or belonging. **Quotation m
 ## Where we stopped
 <!-- bite: 9da7dddd-47c9-47fb-8757-323f0a99c9a8 -->
 
-Ada's draft has 12 of its 24 mistakes fixed. Her original sentence had three of this lesson's kind: "**its** a **fifteen minutes** walk" and "a **5000 litres** tank". The colon fix in lesson 09 removed *its*, but it's worth seeing why it was wrong.
+Ada's draft has 12 of its 24 mistakes fixed. Her original sentence had three of this lesson's kind: "**its** a **fifteen minutes** walk" and "a **5000 litres** tank". The colon fix in [[english-writing/09-semicolons-colons-and-dashes|lesson 09]] removed *its*, but it's worth seeing why it was wrong.
 
 ## Think of it like this
 <!-- bite: 73324e0d-544b-446b-9790-5eee01bcb60a -->
@@ -99,9 +99,9 @@ Two more uses: some prefixes (*ex-warden, self-contained, re-enter* where *reent
 ## Ada's draft: three fixes
 <!-- bite: 83502f28-2ed7-49df-a011-74759e0236cf -->
 
-1. "**its** a fifteen minutes walk" → *it is* a walk → **it's**. (The colon fix in lesson 09 removed the word, but the mistake still counts as found.)
+1. "**its** a fifteen minutes walk" → *it is* a walk → **it's**. (The colon fix in [[english-writing/09-semicolons-colons-and-dashes|lesson 09]] removed the word, but the mistake still counts as found.)
 2. "a fifteen **minutes** walk" → **fifteen-minute** walk: hyphenated, and *minute* singular.
-3. "A 5000 **litres** tank" → **5000-litre** tank (the comma in 5,000 comes in lesson 11).
+3. "A 5000 **litres** tank" → **5000-litre** tank (the comma in 5,000 comes in [[english-writing/11-capitals-numbers-and-abbreviations|lesson 11]]).
 
 Make these in `ada.md`: 15 of 24 done.
 
@@ -266,4 +266,4 @@ Recap: an apostrophe means a missing letter or belonging, nothing else. *It's* =
 ## About this lesson
 <!-- bite: a1a2a12c-d90a-424a-9d68-71e12f1fb61f -->
 
-**Level:** beginner to intermediate. Lesson 10 of English writing, part B (punctuation). It covers apostrophes for contractions and possession, possessive pronouns, quotation marks, and hyphenated compound adjectives. It moves the project forward: three of Ada's mistakes fixed (15 of 24 done), and every apostrophe, quotation mark and hyphen in your piece checked. Written on 2026-12-08; the picture comes from `scripts/diagrams/english.py`.
+**Level:** beginner to intermediate. Part of English writing, part B (punctuation). It covers apostrophes for contractions and possession, possessive pronouns, quotation marks, and hyphenated compound adjectives. It moves the project forward: three of Ada's mistakes fixed (15 of 24 done), and every apostrophe, quotation mark and hyphen in your piece checked. Written on 2026-12-08; the picture comes from `scripts/diagrams/english.py`.

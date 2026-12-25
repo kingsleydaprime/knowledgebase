@@ -18,7 +18,7 @@ By the end of this lesson you can:
 - say what Tauri is for, in your own words;
 - name the route through this subject, from setting up to shipping;
 - say what you will build: Mama Put Till, the counter app for a roadside food seller;
-- know what to ready before lesson 01: core reading, some Rust readiness, tools and editor.
+- know what to ready before [[desktop/frameworks/tauri/01-installing-and-setting-up-tauri|lesson 01]]: core reading, some Rust readiness, tools and editor.
 
 ## What Tauri is
 <!-- bite: 4c0af713-800a-4b22-95cb-f2e4f2ec5a21 -->
@@ -43,11 +43,11 @@ Your web page is counter and menu. The hall's seating is the operating system's 
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **The page is shown in the computer's own webview.** That keeps the program small, but each operating system's webview is different, so you test on all three (lessons 02, 22 and 24).
-2. **The logic is Rust, called by name.** The page asks for a Rust command such as "save this order" and gets the answer back (lesson 08).
-3. **The page can only do what you allow.** Every command and permission is on a list you write, and anything not on the list is refused (lesson 21).
-4. **Slow work stays away from the window.** Saving orders or talking to the server runs on the Rust side, so the till never freezes mid-order (lesson 08).
-5. **Shipping is part of the job.** An installer, a signature so the operating system trusts the program, and automatic updates are what turn your project into an app a seller can use (lessons 26 to 28).
+1. **The page is shown in the computer's own webview.** That keeps the program small, but each operating system's webview is different, so you test on all three ([[desktop/frameworks/tauri/02-your-first-tauri-app|lesson 02]], [[desktop/frameworks/tauri/22-testing-1|lesson 22]] and [[desktop/frameworks/tauri/24-performance-and-size|lesson 24]]).
+2. **The logic is Rust, called by name.** The page asks for a Rust command such as "save this order" and gets the answer back ([[desktop/frameworks/tauri/08-processes-threads-and-ipc|lesson 08]]).
+3. **The page can only do what you allow.** Every command and permission is on a list you write, and anything not on the list is refused ([[desktop/frameworks/tauri/21-security|lesson 21]]).
+4. **Slow work stays away from the window.** Saving orders or talking to the server runs on the Rust side, so the till never freezes mid-order ([[desktop/frameworks/tauri/08-processes-threads-and-ipc|lesson 08]]).
+5. **Shipping is part of the job.** An installer, a signature so the operating system trusts the program, and automatic updates are what turn your project into an app a seller can use ([[desktop/frameworks/tauri/26-packaging-and-installers|lesson 26]] to [[desktop/frameworks/tauri/28-auto-update|lesson 28]]).
 
 ## What you'll learn in this subject
 <!-- bite: ff9a5e94-be2e-4804-a051-6a0829b90b76 -->
@@ -101,7 +101,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: 48f48d8c-def0-4f71-be21-7e3156dd41ec -->
 
-**Done when** you can summarise this subject in your own words: what Tauri is for, the route from setting up to shipping, and the Mama Put Till app you will build — and you know what lesson 01 will ask you to ready.
+**Done when** you can summarise this subject in your own words: what Tauri is for, the route from setting up to shipping, and the Mama Put Till app you will build — and you know what [[desktop/frameworks/tauri/01-installing-and-setting-up-tauri|lesson 01]] will ask you to ready.
 
 **Next:** [[desktop/frameworks/tauri/01-installing-and-setting-up-tauri|01 — Installing and Setting Up Tauri]] gets the tool working. That lesson is still a stub, so expect a planned lesson there rather than a written one.
 

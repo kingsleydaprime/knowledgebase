@@ -290,6 +290,6 @@ Recap: a transducer converts a signal from one physical form to a corresponding 
 ## About this lesson
 <!-- bite: a60e77ee-a3da-439f-9ca0-1691098aaa73 -->
 
-**Level:** introductory; only F = Ky. It covers the definitions of sensor and transducer, the mechatronic measurement loop, the instrumentation chain and the families of sensors, with a drone as the running example. It is lesson 5, the first of section B (sensors and measurement).
+**Level:** introductory; only F = Ky. It covers the definitions of sensor and transducer, the mechatronic measurement loop, the instrumentation chain and the families of sensors, with a drone as the running example. It is the first of section B (sensors and measurement).
 
 **Source:** University of Lagos SSG 415 "Sensors and Transducers" handwritten notes (definitions, measurement-system block diagram, instrumentation elements, topics covered) and the SSG 415 exam question banks (Question 1e "describe sensor as used in mechatronic systems"; 2025/26 Question 1d on drone position and speed sensors).

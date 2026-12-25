@@ -9,20 +9,20 @@ id: 6836b0d1-3831-484b-8e4c-b00c698a8a69
 ## Before you start
 <!-- bite: 1e56a552-1e42-4558-ab2a-640eebb55890 -->
 
-Before lesson 01, you will need:
+Before [[databases/engines/sqlite/01-installing-sqlite-and-connecting|lesson 01]], you will need:
 
 - a terminal you can type commands into;
 - Python 3 with its standard library, because this subject runs its scratch work through Python's built-in `sqlite3` module;
 - the theory counterpart first: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] explains why a database beats files. This subject teaches what SQLite does with that idea, and links back instead of repeating it.
 
-You do not need a programming language beyond the small Python snippets shown in lesson 01, and you do not need to install anything for it.
+You do not need a programming language beyond the small Python snippets shown in [[databases/engines/sqlite/01-installing-sqlite-and-connecting|lesson 01]], and you do not need to install anything for it.
 
 By the end of this lesson you can:
 
 1. say what SQLite is for, in your own words;
-2. name the route through lessons 01 to 10;
+2. name the route through [[databases/engines/sqlite/01-installing-sqlite-and-connecting|lesson 01]] to [[databases/engines/sqlite/10-from-a-backend|lesson 10]];
 3. say what you will have built by the end of the subject;
-4. know what to have ready before lesson 01.
+4. know what to have ready before [[databases/engines/sqlite/01-installing-sqlite-and-connecting|lesson 01]].
 
 ## What SQLite is
 <!-- bite: 24c2e35a-8376-405b-9bfe-10937d72ec67 -->
@@ -45,11 +45,11 @@ Picture a food truck with one well-organised ring binder riding in the cab. The 
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **The whole database is one file.** There is no server: your program opens the file directly, and the database goes wherever the file goes (lesson 01).
-2. **Column types are a preference unless you ask for strict.** An ordinary table accepts a value of another type; a strict table refuses it (lesson 02).
-3. **It speaks ordinary SQL, sped up by indexes.** Queries and indexes work much as they do in bigger engines, so what you learn here carries over (lessons 03 and 04).
-4. **Many readers, one writer.** Any number of connections can read at once, but only one can write at a time, so writes are kept short (lesson 05).
-5. **A journal keeps the file safe.** Changes go to a journal or write-ahead log first, so a crash in the middle of a write leaves the file whole, and copies are made with a safe backup rather than a plain file copy (lessons 06 to 08).
+1. **The whole database is one file.** There is no server: your program opens the file directly, and the database goes wherever the file goes ([[databases/engines/sqlite/01-installing-sqlite-and-connecting|lesson 01]]).
+2. **Column types are a preference unless you ask for strict.** An ordinary table accepts a value of another type; a strict table refuses it ([[databases/engines/sqlite/02-modelling-the-data|lesson 02]]).
+3. **It speaks ordinary SQL, sped up by indexes.** Queries and indexes work much as they do in bigger engines, so what you learn here carries over ([[databases/engines/sqlite/03-querying|lesson 03]] and [[databases/engines/sqlite/04-indexes|lesson 04]]).
+4. **Many readers, one writer.** Any number of connections can read at once, but only one can write at a time, so writes are kept short ([[databases/engines/sqlite/05-transactions-and-concurrency|lesson 05]]).
+5. **A journal keeps the file safe.** Changes go to a journal or write-ahead log first, so a crash in the middle of a write leaves the file whole, and copies are made with a safe backup rather than a plain file copy ([[databases/engines/sqlite/06-how-it-stores-data|lesson 06]] to [[databases/engines/sqlite/08-backups-and-recovery|lesson 08]]).
 
 ## What you'll learn in this subject
 <!-- bite: dba56a83-91c6-4bd0-bccf-8a98467f211f -->
@@ -105,7 +105,7 @@ Try each one before you open the answer.
 
 SQLite is the embedded relational engine this subject uses to build Mama Put's data layer in one file, from a first opening through modelling, querying, indexes, safe writing, storage, copies, recovery and operating it, to use from a backend.
 
-Done when: you can summarise in your own words what SQLite is for, name the route from lesson 01 to lesson 10, and say what you will have built.
+Done when: you can summarise in your own words what SQLite is for, name the route from [[databases/engines/sqlite/01-installing-sqlite-and-connecting|lesson 01]] to [[databases/engines/sqlite/10-from-a-backend|lesson 10]], and say what you will have built.
 
 **Next:** [[databases/engines/sqlite/01-installing-sqlite-and-connecting|01 — Installing SQLite and Connecting]], where you open your first file database.
 

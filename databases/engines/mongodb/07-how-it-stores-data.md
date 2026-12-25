@@ -38,7 +38,7 @@ Think of the write path as a kitchen notebook with a carbon copy. The cook write
 ## Where we stopped
 <!-- bite: fe7c2854-6371-44ab-91f4-7d1a39e894e9 -->
 
-Lesson 06 ended with modelled transactions: portions guarded, orders committed or rolled back as one vector, and majority write concerns waiting for a second member's copy. This lesson goes one level below those promises, to the files under them. Nothing here needs new seed data; the modelled big copy of 50,000 orders from lesson 05 supplies the sizes.
+[[databases/engines/mongodb/06-transactions-and-concurrency|Lesson 06]] ended with modelled transactions: portions guarded, orders committed or rolled back as one vector, and majority write concerns waiting for a second member's copy. This lesson goes one level below those promises, to the files under them. Nothing here needs new seed data; the modelled big copy of 50,000 orders from [[databases/engines/mongodb/05-indexes|lesson 05]] supplies the sizes.
 
 ## Terms used in this lesson
 <!-- bite: 73493fd6-4dc4-4faf-a4b3-de2864626cf0 -->
@@ -59,7 +59,7 @@ Lesson 06 ended with modelled transactions: portions guarded, orders committed o
 ## 1. The write path in four movements
 <!-- bite: bd14870e-2f41-4fa8-bfeb-7b2ecb883935 -->
 
-Follow one guarded take from lesson 06 down to disk:
+Follow one guarded take from [[databases/engines/mongodb/06-transactions-and-concurrency|lesson 06]] down to disk:
 
 1. **Change the page in memory.** The engine locates the dish document in cache or reads its block, and applies the decrement there.
 2. **Append the journal record.** Before the change is safe to promise, its record reaches the journal. A write concern asking for journal durability waits exactly here, which is what `j: true` bought in the previous lesson.
@@ -71,18 +71,18 @@ The order is the durability story. Acknowledgement in movement three never means
 ## 2. Blocks, compression and cache, sized honestly
 <!-- bite: 990ab303-3108-492a-9264-be79fbfbb4d1 -->
 
-WiredTiger stores each collection and each index as its own B-tree. Leaf blocks hold compressed documents; internal blocks hold separator keys steering searches down. Compression algorithms named for this engine in the reference material, including snappy and zstd, trade processor time for smaller blocks and less disk traffic; which algorithm your pinned server actually runs is a settings question for the first live run, and this lesson asserts no default. The cache sits in front of all of it: frequently read blocks stay in memory, cold blocks are evicted, and a working set larger than cache pays disk visits on the evicted part. Lesson 11 turns that sentence into operating arithmetic.
+WiredTiger stores each collection and each index as its own B-tree. Leaf blocks hold compressed documents; internal blocks hold separator keys steering searches down. Compression algorithms named for this engine in the reference material, including snappy and zstd, trade processor time for smaller blocks and less disk traffic; which algorithm your pinned server actually runs is a settings question for the first live run, and this lesson asserts no default. The cache sits in front of all of it: frequently read blocks stay in memory, cold blocks are evicted, and a working set larger than cache pays disk visits on the evicted part. [[databases/engines/mongodb/11-operating-it|Lesson 11]] turns that sentence into operating arithmetic.
 
 Two modelled consequences follow, and worked examples 1 and 2 count them. First, documents per block is a division problem once you state a document size, and the answer is only as honest as the size you state. Second, compression multiplies that division unfavourably for raw-byte reasoning: the block holds whatever the compressed documents sum to, so stored size is raw size divided by a ratio you must state before you divide. The relational subject measured its heap in real pages; this subject, written without a server, states its estimates in the open and divides anyway, because the method is the lesson and the estimates are labelled.
 
-Concurrency sits at document granularity in this engine: readers and writers touching different documents proceed together, which is why lesson 06's guarded updates on separate dishes do not queue behind one another the way a table-level lock picture would suggest. The reference material's shorthand for that mechanism should be read as shorthand; the operational fact to carry is per-document progress.
+Concurrency sits at document granularity in this engine: readers and writers touching different documents proceed together, which is why [[databases/engines/mongodb/06-transactions-and-concurrency|lesson 06]]'s guarded updates on separate dishes do not queue behind one another the way a table-level lock picture would suggest. The reference material's shorthand for that mechanism should be read as shorthand; the operational fact to carry is per-document progress.
 
 ## 3. Journal, checkpoints and the recovery replay
 <!-- bite: ada664a4-a627-496f-be37-95aec12d82bd -->
 
 Between checkpoints, the journal is the database's memory of its promises. Write rate therefore decides journal depth: at a stated 100 writes a second and a modelled 60-second checkpoint interval, 6,000 writes stand between checkpoints, and recovery replays them in order before opening fully. The interval is a modelling assumption in this lesson, to be read from your server's settings on the first live run; the multiplication is the transferable skill.
 
-Updates carry a second storage cost, the rewrite. Changing a field inside a document rewrites storage for that document on its block; changing one embedded variant therefore rewrites the whole dish document's modelled bytes, while the same change in a referenced variant document rewrites only that smaller document. Embedding bought one read in lesson 02 and pays here, at a modelled ratio worked example 4 counts. Growing documents can also force block splits and relocation work in the tree, another reason lesson 02 bounded its arrays: an array that grows by appending rewrites and may move its document repeatedly, while a bounded recent slice plus a referenced overflow does not.
+Updates carry a second storage cost, the rewrite. Changing a field inside a document rewrites storage for that document on its block; changing one embedded variant therefore rewrites the whole dish document's modelled bytes, while the same change in a referenced variant document rewrites only that smaller document. Embedding bought one read in [[databases/engines/mongodb/02-modelling-the-data|lesson 02]] and pays here, at a modelled ratio worked example 4 counts. Growing documents can also force block splits and relocation work in the tree, another reason [[databases/engines/mongodb/02-modelling-the-data|lesson 02]] bounded its arrays: an array that grows by appending rewrites and may move its document repeatedly, while a bounded recent slice plus a referenced overflow does not.
 
 ## Worked example 1: documents in a block, on stated sizes
 <!-- bite: 37195229-8fb9-4762-b257-733614a8e5c3 -->
@@ -144,7 +144,7 @@ Updates carry a second storage cost, the rewrite. Changing a field inside a docu
 ## Worked example 4 continued: what an embedded update rewrites
 <!-- bite: 311064c0-12a3-4258-987b-a7d1a0690113 -->
 
-**Put in the values:** embedded, changing one variant's price rewrites the modelled **512 bytes** of the dish document. Referenced, it rewrites the variant's own modelled **120 bytes**. The ratio is $512 / 120 = \mathbf{4.27}$, the storage price of lesson 02's one-read menu. Ratios near 1 say embed freely; ratios like this one, multiplied by write frequency, are how a hot embedded array becomes a storage problem. The sizes are estimates; the comparison they enable is the lesson.
+**Put in the values:** embedded, changing one variant's price rewrites the modelled **512 bytes** of the dish document. Referenced, it rewrites the variant's own modelled **120 bytes**. The ratio is $512 / 120 = \mathbf{4.27}$, the storage price of [[databases/engines/mongodb/02-modelling-the-data|lesson 02]]'s one-read menu. Ratios near 1 say embed freely; ratios like this one, multiplied by write frequency, are how a hot embedded array becomes a storage problem. The sizes are estimates; the comparison they enable is the lesson.
 
 ![Modelled rewrite cost: an embedded variant change rewrites 512 bytes against 120 referenced, a ratio of 4.27.](images/mongo-06-rewrite-cost.svg)
 
@@ -154,8 +154,8 @@ Updates carry a second storage cost, the rewrite. Changing a field inside a docu
 1. **Believing acknowledgement means data files.** It means the durability your concern bought: journal, majority copies, or memory alone. Checkpoints lag by design.
 2. **Sizing storage from unlabelled estimates.** Documents-per-block and compression answers are only as good as the sizes and ratios stated. State them, as the worked examples do, or measure them live.
 3. **Assuming a default compression algorithm.** Options are named in the reference material; your server's setting is the fact. Read it before quoting ratios.
-4. **Growing embedded arrays hotly.** Every append rewrites and may relocate the document. Bound the array, reference the overflow, as lesson 02 modelled.
-5. **Starving the cache, then blaming the disk.** A working set larger than cache pays evictions on every pass. Lesson 11 counts that budget.
+4. **Growing embedded arrays hotly.** Every append rewrites and may relocate the document. Bound the array, reference the overflow, as [[databases/engines/mongodb/02-modelling-the-data|lesson 02]] modelled.
+5. **Starving the cache, then blaming the disk.** A working set larger than cache pays evictions on every pass. [[databases/engines/mongodb/11-operating-it|Lesson 11]] counts that budget.
 6. **Ignoring the journal window in recovery hopes.** Promised work between checkpoints replays before opening. Size the window before promising a recovery time.
 
 ## Limits: where storage choices bend
@@ -164,7 +164,7 @@ Updates carry a second storage cost, the rewrite. Changing a field inside a docu
 - **Every size here is a stated estimate.** Block packing, compression ratios and checkpoint intervals are modelling assumptions with asserted arithmetic, queued against settings reads on the pinned `mongo:7`. No storage statistic was observed while writing.
 - **B-tree shape has its own costs.** Updates rewrite leaves, growth splits blocks, and hot keys cluster work; the merge-tree contrast in the theory subject explains the alternative shape MongoDB did not choose here.
 - **Compression trades processor for disk.** Smaller blocks help capacity and scans, and decompression taxes the processor on the way back out.
-- **The journal is a window, not a backup.** It replays recent promises after a crash; lesson 10 owns keeping data beyond that window.
+- **The journal is a window, not a backup.** It replays recent promises after a crash; [[databases/engines/mongodb/10-backups-and-recovery|lesson 10]] owns keeping data beyond that window.
 
 ## Check your understanding
 <!-- bite: 92d4381f-2a11-40c1-ad72-3b3191fb6e9e -->
@@ -197,7 +197,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Model answer: storage rewrites the document containing the variant. At the modelled 512 bytes against 120, the ratio is $512 / 120 = 4.27$, the update price of the one-read embedding from lesson 02.
+   Model answer: storage rewrites the document containing the variant. At the modelled 512 bytes against 120, the ratio is $512 / 120 = 4.27$, the update price of the one-read embedding from [[databases/engines/mongodb/02-modelling-the-data|lesson 02]].
    </details>
 
 4. <!-- q: exact id="05149569" answer="6000" -->
@@ -255,7 +255,7 @@ Fresh models, same methods. The first two answers are asserted in the diagram sc
 
    <details><summary>Answer</summary>
 
-   Model answer: each edit rewrites 512 modelled bytes against 120 referenced, a 4.27 ratio. Referencing wins when that variant changes often enough, or grows, that the rewrite premium outweighs the extra read lesson 02 counted.
+   Model answer: each edit rewrites 512 modelled bytes against 120 referenced, a 4.27 ratio. Referencing wins when that variant changes often enough, or grows, that the rewrite premium outweighs the extra read [[databases/engines/mongodb/02-modelling-the-data|lesson 02]] counted.
    </details>
 
 ## Practice: read your storage settings
@@ -293,4 +293,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 352d057e-1010-41ce-90f0-bb8342479900 -->
 
-**Level:** Intermediate. Lesson 07 of the MongoDB subject. Covers the WiredTiger B-tree engine, compressed blocks, the memory cache and eviction pressure, the journal-first write path, checkpoints and recovery replay, and embedded-update rewrite cost. Folded from the former NoSQL reference section 3.1 on internal storage, with its default-engine and compression facts carried conservatively and its concurrency shorthand not repeated as a mechanism claim. Written, not run: block packing at modelled sizes, a stated 4-to-1 compression illustration, a modelled 60-second checkpoint window of 6,000 writes replaying in 6 modelled seconds, and a 512-against-120 rewrite ratio are arithmetic asserted in `scripts/diagrams/db_engines_mongodb.py`; engine settings, compression choice and checkpoint behaviour are queued for a live settings read on the pinned `mongo:7`.
+**Level:** Intermediate. Part of the MongoDB subject. Covers the WiredTiger B-tree engine, compressed blocks, the memory cache and eviction pressure, the journal-first write path, checkpoints and recovery replay, and embedded-update rewrite cost. Folded from the former NoSQL reference section 3.1 on internal storage, with its default-engine and compression facts carried conservatively and its concurrency shorthand not repeated as a mechanism claim. Written, not run: block packing at modelled sizes, a stated 4-to-1 compression illustration, a modelled 60-second checkpoint window of 6,000 writes replaying in 6 modelled seconds, and a 512-against-120 rewrite ratio are arithmetic asserted in `scripts/diagrams/db_engines_mongodb.py`; engine settings, compression choice and checkpoint behaviour are queued for a live settings read on the pinned `mongo:7`.

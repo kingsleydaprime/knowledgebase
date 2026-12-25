@@ -16,7 +16,7 @@ By the end of this lesson you can:
 - say in your own words what software architecture is for;
 - name the route through this subject, from design fundamentals to case studies;
 - say what you will have done by the end: plan a system, explain its trade-offs, and answer design questions;
-- say what to have ready before lesson 01: nothing to install here, but paper and pencil for the sketches and rough estimates later lessons ask for.
+- say what to have ready before [[architecture/01-system-design-fundamentals/01-how-to-approach-system-design/index|lesson 01]]: nothing to install here, but paper and pencil for the sketches and rough estimates later lessons ask for.
 
 ## What software architecture is
 <!-- bite: 49e5a5e1-bb0e-484b-9571-299c6b40c395 -->

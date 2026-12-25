@@ -110,7 +110,7 @@ rgamma(6, 3, 2)    # fragment: 6 positive reals, mean near 6
 
 **Follow-up:** In `rnorm(8, 20, 5)`, is $5$ the variance?
 
-**Detail worth adding:** No — it is the standard deviation. The variance is $25$. Swapping them doubles or halves the apparent spread, the Gaussian parameter trap lesson 04 names.
+**Detail worth adding:** No — it is the standard deviation. The variance is $25$. Swapping them doubles or halves the apparent spread, the Gaussian parameter trap [[languages/12-r/04-sampling-from-distributions|lesson 04]] names.
 
 **Revise:** [[languages/12-r/04-sampling-from-distributions|04 — Sampling from Distributions]].
 
@@ -139,7 +139,7 @@ dbinom(5, 12, 1/3)
 
 **Follow-up:** Why is the likeliest single count still under $0.2$?
 
-**Detail worth adding:** The probability mass spreads over all thirteen possible counts, $0$ through $12$. The peak count holding under a fifth of the mass is normal for $12$ trials — lesson 04's $10$-trial case peaked at about a quarter.
+**Detail worth adding:** The probability mass spreads over all thirteen possible counts, $0$ through $12$. The peak count holding under a fifth of the mass is normal for $12$ trials — [[languages/12-r/04-sampling-from-distributions|lesson 04]]'s $10$-trial case peaked at about a quarter.
 
 **Revise:** [[languages/12-r/04-sampling-from-distributions|04 — Sampling from Distributions]].
 
@@ -166,7 +166,7 @@ dpois(3, 4)
 
 **Follow-up:** How is that different from asking `rpois` for draws?
 
-**Detail worth adding:** `dpois` evaluates the stated rule's table at one value; `rpois` samples from it and wobbles. Exact where a closed form exists, simulation where it does not — the habit lesson 04 closes with.
+**Detail worth adding:** `dpois` evaluates the stated rule's table at one value; `rpois` samples from it and wobbles. Exact where a closed form exists, simulation where it does not — the habit [[languages/12-r/04-sampling-from-distributions|lesson 04]] closes with.
 
 **Revise:** [[languages/12-r/04-sampling-from-distributions|04 — Sampling from Distributions]].
 
@@ -193,7 +193,7 @@ pnorm(1.5) - pnorm(0)
 
 **Follow-up:** Standardise first — what would that step look like for a Gaussian with mean $20$ and standard deviation $5$?
 
-**Detail worth adding:** $Z = \frac{X - \mu}{\sigma}$ turns the endpoints into standard units first, then the same $\Phi$ difference applies. Lesson 04 works exactly that turn for the $\mu = 10$, $\sigma = 2$ case.
+**Detail worth adding:** $Z = \frac{X - \mu}{\sigma}$ turns the endpoints into standard units first, then the same $\Phi$ difference applies. [[languages/12-r/04-sampling-from-distributions|Lesson 04]] works exactly that turn for the $\mu = 10$, $\sigma = 2$ case.
 
 **Revise:** [[languages/12-r/04-sampling-from-distributions|04 — Sampling from Distributions]].
 
@@ -239,7 +239,7 @@ In $10{,}000$ people, $2\%$ have a condition. A test catches $80\%$ of cases and
 
 **Follow-up:** The test looks good on both rates. Why is the answer still under a third?
 
-**Detail worth adding:** Base rates. The well crowd is forty-nine times the sick crowd, so its small error rate out-produces the sick crowd's high catch rate. Lesson 05's $1\%$ case lands at $\frac{2}{13}$ for the same reason, harder.
+**Detail worth adding:** Base rates. The well crowd is forty-nine times the sick crowd, so its small error rate out-produces the sick crowd's high catch rate. [[languages/12-r/05-probability-ideas-in-r|Lesson 05]]'s $1\%$ case lands at $\frac{2}{13}$ for the same reason, harder.
 
 **Revise:** [[languages/12-r/05-probability-ideas-in-r|05 — Probability Ideas in R]].
 
@@ -283,7 +283,7 @@ $X$ is Poisson($1$) and $Y$ is Poisson($4$), independent. What is $P(X + Y = 2)$
 
 **Follow-up:** Does the shortcut need the variables independent?
 
-**Detail worth adding:** Yes. Multiplying pair probabilities is exactly where independence is used. Lesson 05 states the same condition for dice: glued-together variables do not convolve like separately rolled ones.
+**Detail worth adding:** Yes. Multiplying pair probabilities is exactly where independence is used. [[languages/12-r/05-probability-ideas-in-r|Lesson 05]] states the same condition for dice: glued-together variables do not convolve like separately rolled ones.
 
 **Revise:** [[languages/12-r/05-probability-ideas-in-r|05 — Probability Ideas in R]].
 

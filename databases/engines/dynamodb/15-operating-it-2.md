@@ -93,7 +93,7 @@ The modelled top talkers tie at $\mathbf{3}$ joins each, `DISH#1` and `CUSTOMER#
 
 **Formula.** Index entries avoided by sparsity $=$ base items $-$ items carrying the index keys.
 
-**Knowns:** modelled base items $26$. `ByStatus` carries entries for the $8$ order items only, lesson 06.
+**Knowns:** modelled base items $26$. `ByStatus` carries entries for the $8$ order items only, [[databases/engines/dynamodb/06-indexes-1|lesson 06]].
 
 **Want:** entries present and avoided $= ?$
 
@@ -117,9 +117,9 @@ Sparsity keeps $\mathbf{8}$ modelled entries and avoids $\mathbf{18}$, every avo
 
 1. **Alarm velocity, not existence.** A throttle lamp checked weekly is an archaeology tool. Alarm on throttles above zero and consumed share approaching provisioned, worked examples 1 and 2 at stated thresholds.
 2. **Pulling capacity for a hot key.** If one partition talks $3$ modelled times the next, buying table-wide rate pays every partition for one key's behaviour. Contributor evidence first, lever second.
-3. **Banking adaptive smoothing in the alarm maths.** Lesson 12's excess trace excludes it deliberately. A design that needs the borrowing to land is a design scheduled to throttle.
+3. **Banking adaptive smoothing in the alarm maths.** [[databases/engines/dynamodb/12-replication-and-scaling|Lesson 12]]'s excess trace excludes it deliberately. A design that needs the borrowing to land is a design scheduled to throttle.
 4. **TTL as a delete job in disguise.** Stamp expiry at write time per item kind. A periodic sweeper reintroduces scan-shaped writes the service attribute exists to replace.
-5. **Dense indexes by reflex.** Putting index keys on every item kind grows entries from $8$ toward $26$ in the model, paid on every write forever, lesson 06's bill restated as an operating leak.
+5. **Dense indexes by reflex.** Putting index keys on every item kind grows entries from $8$ toward $26$ in the model, paid on every write forever, [[databases/engines/dynamodb/06-indexes-1|lesson 06]]'s bill restated as an operating leak.
 6. **Quoting modelled units as service constants.** Abstract rates in this lesson size alarm conversations. Real thresholds arrive with the first live panel, queued below.
 
 ## Limits: where this panel bends
@@ -128,7 +128,7 @@ Sparsity keeps $\mathbf{8}$ modelled entries and avoids $\mathbf{18}$, every avo
 - **No live panel stands behind these pages.** Metric families, alarm shapes and Contributor Insights ranking are documented service shapes; Local emits none of them, and every trace is Python-modelled and labelled.
 - **Smoothing constants move.** Burst and adaptive behaviour may absorb modelled excess in a real minute or not; the operating habit taught here survives either way because it watches outcomes, throttles and headroom, not promised windows.
 - **On-demand spikes have their own ceilings.** Section 3's lever buys shape flexibility, not infinity; a launch-day ramp meets service limits of its own, first-live-run territory before a launch depends on it.
-- **Contributor Insights names talkers, not causes.** The ranking starts the redesign conversation; the key design that silences a top talker is lesson 02 work revisited with evidence.
+- **Contributor Insights names talkers, not causes.** The ranking starts the redesign conversation; the key design that silences a top talker is [[databases/engines/dynamodb/02-modelling-the-data-1|lesson 02]] work revisited with evidence.
 
 ## Check your understanding: worked problems
 <!-- bite: e6b192e1-7358-4c7a-a02d-648c8209f310 -->
@@ -203,4 +203,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 7ae18e15-a256-44ca-8574-4d2db6fc4296 -->
 
-**Level:** Intermediate. Lesson 15 of the DynamoDB subject, part 2 of 2 on operating it, after [[databases/engines/dynamodb/13-backups-and-recovery|13 — Backups and Recovery]] and [[databases/35-operating-a-database-1|Operating a Database]] in the databases subject. Covers throttle-event signals, consumed-against-provisioned headroom and alarm habits, Contributor Insights as modelled top-talker ranking over the canonical seed, and cost levers with their proved counts: provisioned against on-demand units from lesson 10, TTL expiry, sparse GSIs saving $18$ modelled entries, and lean items under lesson 10's ceilings. The eventual-consistency slice folded from the former NoSQL reference §8.4 is credited in plain text rather than linked because that file is deleted at merge, with the correction carried in-lesson that operating signals decide consistency and capacity per read and per table, rather than eventual being an engine fate. Written-not-run throughout: no Local image was present locally, nothing was pulled, Local emits no metrics panel, alarm and metric spellings follow the documented service shapes, burst and adaptive constants are refused as unbanked, and every trace is Python-modelled in `scripts/diagrams/db_engines_dynamodb.py` and asserted before drawing.
+**Level:** Intermediate. Part of the DynamoDB subject, part 2 of 2 on operating it, after [[databases/engines/dynamodb/13-backups-and-recovery|13 — Backups and Recovery]] and [[databases/35-operating-a-database-1|Operating a Database]] in the databases subject. Covers throttle-event signals, consumed-against-provisioned headroom and alarm habits, Contributor Insights as modelled top-talker ranking over the canonical seed, and cost levers with their proved counts: provisioned against on-demand units from [[databases/engines/dynamodb/10-how-it-stores-data-1|lesson 10]], TTL expiry, sparse GSIs saving $18$ modelled entries, and lean items under [[databases/engines/dynamodb/10-how-it-stores-data-1|lesson 10]]'s ceilings. The eventual-consistency slice folded from the former NoSQL reference §8.4 is credited in plain text rather than linked because that file is deleted at merge, with the correction carried in-lesson that operating signals decide consistency and capacity per read and per table, rather than eventual being an engine fate. Written-not-run throughout: no Local image was present locally, nothing was pulled, Local emits no metrics panel, alarm and metric spellings follow the documented service shapes, burst and adaptive constants are refused as unbanked, and every trace is Python-modelled in `scripts/diagrams/db_engines_dynamodb.py` and asserted before drawing.

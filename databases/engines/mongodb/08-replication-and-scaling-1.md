@@ -38,7 +38,7 @@ Think of a replica set as three Mama Put branches keeping the same notebook in s
 ## Where we stopped
 <!-- bite: 38da04dd-e24d-4336-96aa-439f65b17f64 -->
 
-Lesson 07 ended inside one server's files: journal promises, checkpoints, and modelled block sizes. Lesson 06's transactions are still owed their replica set. This lesson builds that set, counts its elections, and then splits the data across shards, all as modelled shapes because no cluster was run while writing.
+[[databases/engines/mongodb/07-how-it-stores-data|Lesson 07]] ended inside one server's files: journal promises, checkpoints, and modelled block sizes. [[databases/engines/mongodb/06-transactions-and-concurrency|Lesson 06]]'s transactions are still owed their replica set. This lesson builds that set, counts its elections, and then splits the data across shards, all as modelled shapes because no cluster was run while writing.
 
 ## Terms used in this lesson
 <!-- bite: b002a392-ad0f-49a2-98c3-6451b69f9dd5 -->
@@ -52,7 +52,7 @@ Lesson 07 ended inside one server's files: journal promises, checkpoints, and mo
 ## More terms used in this lesson
 <!-- bite: 165200a8-53ef-4c48-b364-45457d2c408d -->
 
-6. **Oplog**: This is the operation log a primary streams to secondaries, the replication form of lesson 07's journal idea across members.
+6. **Oplog**: This is the operation log a primary streams to secondaries, the replication form of [[databases/engines/mongodb/07-how-it-stores-data|lesson 07]]'s journal idea across members.
 7. **Shard**: This is one replica set of a sharded cluster, holding a subset of the data.
 8. **Shard key**: This is the field or fields whose values decide which shard holds a document.
 9. **Router**: This is the `mongos` process clients talk to in a sharded cluster, directing queries by shard key to shards.
@@ -61,7 +61,7 @@ Lesson 07 ended inside one server's files: journal promises, checkpoints, and mo
 ## 1. A replica set you can transact on, then one you can lose a member from
 <!-- bite: 5ce11986-20be-498c-a986-c3af18be9b94 -->
 
-Transactions from lesson 06 need a replica set, even a one-member one. The development shape is: start `mongod` with a replica-set name, then initiate a set whose single member is that server. Host names differ between a laptop install, one container and a Docker network, so the initiation document below is a shape to adapt, queued for the first live run:
+Transactions from [[databases/engines/mongodb/06-transactions-and-concurrency|lesson 06]] need a replica set, even a one-member one. The development shape is: start `mongod` with a replica-set name, then initiate a set whose single member is that server. Host names differ between a laptop install, one container and a Docker network, so the initiation document below is a shape to adapt, queued for the first live run:
 
 ```javascript
 rs.initiate({
@@ -70,14 +70,14 @@ rs.initiate({
 })
 ```
 
-Once initiated, your connection is talking to a primary, and lesson 06's session transaction becomes runnable. A production-shaped set has three data-bearing members on separate machines: one primary, two secondaries. Writes stream from primary to secondaries through the oplog. An arbiter may replace a third data copy where only the vote is needed cheaply; it holds no data, cannot become primary, and does nothing for durability, a bargain to state plainly before choosing it.
+Once initiated, your connection is talking to a primary, and [[databases/engines/mongodb/06-transactions-and-concurrency|lesson 06]]'s session transaction becomes runnable. A production-shaped set has three data-bearing members on separate machines: one primary, two secondaries. Writes stream from primary to secondaries through the oplog. An arbiter may replace a third data copy where only the vote is needed cheaply; it holds no data, cannot become primary, and does nothing for durability, a bargain to state plainly before choosing it.
 
 ## 2. Elections, majorities and read preference
 <!-- bite: c74c8867-219c-430d-b90c-4b32702b234c -->
 
 When secondaries stop hearing heartbeats from the primary, with an election timeout on the order of ten seconds by default assumption to verify live, the survivors vote. A candidate needs a majority of voting members: 2 of 3, 3 of 5. That arithmetic is why sets come in odd voting sizes, and why a two-member set is a trap: losing either member leaves one vote against a majority of two, no election is possible, and the survivor cannot legitimately write as primary. Failover in practice takes tens of seconds across detection and election; treat that as a modelled expectation, never a promise to a customer.
 
-Reads choose their member by read preference: `primary` only, `primaryPreferred`, `secondary` only, or `secondaryPreferred` with primary fallback, and `nearest` for the closest eligible member. Secondary reads buy capacity and spend freshness: a write just committed on the primary may be absent from a lagging secondary, and lesson 11's stale-window thinking applies unchanged. Write concern, from lesson 06, is the writer's side of the same budget: majority acknowledgement waits for copies lesson 05 of this subject counted at 2 of 3.
+Reads choose their member by read preference: `primary` only, `primaryPreferred`, `secondary` only, or `secondaryPreferred` with primary fallback, and `nearest` for the closest eligible member. Secondary reads buy capacity and spend freshness: a write just committed on the primary may be absent from a lagging secondary, and [[databases/engines/mongodb/11-operating-it|lesson 11]]'s stale-window thinking applies unchanged. Write concern, from [[databases/engines/mongodb/06-transactions-and-concurrency|lesson 06]], is the writer's side of the same budget: majority acknowledgement waits for copies lesson 05 of this subject counted at 2 of 3.
 
 ## 3. Sharding anatomy: shards, routers, config servers
 <!-- bite: d028d945-77bb-4759-bdd9-36d312920dd2 -->
@@ -164,4 +164,4 @@ You can explain replica sets, elections, read preference and shard keys. **Next:
 ## About this lesson
 <!-- bite: dd577512-967e-4873-9611-e78b8de18dbd -->
 
-**Level:** Intermediate. Lesson 08 of the MongoDB subject, part 1 of 2 on replication and scaling. Covers replica-set initiation including the single-node set transactions require, primary and secondary roles, arbiters, election majorities, read preferences, sharding anatomy with shards, routers and config servers, and hashed against range shard keys. Folded from the former NoSQL reference sections 3.9 on replica sets and 3.10 on sharding, adapted to Mama Put and credited here, with one reference error corrected rather than carried: its range-key example was labelled hashed, and this lesson keeps the two shapes distinct. Written, not run: majorities, a modelled 2-second lag window, stand-in-hash spreads [1, 6, 1] and [2000, 2000, 1000], and range-routing counts [0, 0, 8] are Python models asserted in `scripts/diagrams/db_engines_mongodb.py`; no replica set, election, router or chunk movement was observed, and building the described topologies is queued for the first live runs on the pinned `mongo:7`.
+**Level:** Intermediate. Part of the MongoDB subject, part 1 of 2 on replication and scaling. Covers replica-set initiation including the single-node set transactions require, primary and secondary roles, arbiters, election majorities, read preferences, sharding anatomy with shards, routers and config servers, and hashed against range shard keys. Folded from the former NoSQL reference sections 3.9 on replica sets and 3.10 on sharding, adapted to Mama Put and credited here, with one reference error corrected rather than carried: its range-key example was labelled hashed, and this lesson keeps the two shapes distinct. Written, not run: majorities, a modelled 2-second lag window, stand-in-hash spreads [1, 6, 1] and [2000, 2000, 1000], and range-routing counts [0, 0, 8] are Python models asserted in `scripts/diagrams/db_engines_mongodb.py`; no replica set, election, router or chunk movement was observed, and building the described topologies is queued for the first live runs on the pinned `mongo:7`.

@@ -19,7 +19,7 @@ By the end of this lesson you can:
 1. Say what ASP.NET Core is for, in your own words.
 2. Name the route through sections 01 to 08, and say what each section covers.
 3. Say what you will build: the Mama Put API, a food-ordering backend, from a first server to a production system.
-4. Say what to have ready before lesson 001, which sets up the C# toolchain, an editor and curl, the Mama Put project, and Docker with the PostgreSQL image, each with a check that it works.
+4. Say what to have ready before [[backend/frameworks/aspnet-core/01-getting-set-up/001-installing-and-setting-up-aspnet-core|lesson 001]], which sets up the C# toolchain, an editor and curl, the Mama Put project, and Docker with the PostgreSQL image, each with a check that it works.
 
 ## What ASP.NET Core is
 <!-- bite: e351b4ab-351a-4794-9b58-afc8cc2ce480 -->
@@ -40,11 +40,11 @@ The analogy stops at the layout. Choosing a style inside the framework changes h
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Every request passes through a pipeline.** Middleware runs in the order you add it, each step handing the request to the next (lessons 002 and 005).
-2. **Two ways to write endpoints.** Minimal APIs map an address straight to a function; MVC controllers group endpoints into classes (lesson 004).
-3. **Dependency injection is built in.** Services are registered once at startup and handed to every endpoint that asks for them (lesson 007).
-4. **Check what comes in before you trust it.** Every request body is checked at the door, so the rest of the code only ever sees a well-formed order (lessons 008 and 009).
-5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 017 and 018).
+1. **Every request passes through a pipeline.** Middleware runs in the order you add it, each step handing the request to the next ([[backend/frameworks/aspnet-core/02-the-core-backend/002-aspnet-core-and-the-pipeline|lesson 002]] and [[backend/frameworks/aspnet-core/02-the-core-backend/005-middleware|lesson 005]]).
+2. **Two ways to write endpoints.** Minimal APIs map an address straight to a function; MVC controllers group endpoints into classes ([[backend/frameworks/aspnet-core/02-the-core-backend/004-minimal-apis-and-mvc|lesson 004]]).
+3. **Dependency injection is built in.** Services are registered once at startup and handed to every endpoint that asks for them ([[backend/frameworks/aspnet-core/02-the-core-backend/007-wiring-dependencies|lesson 007]]).
+4. **Check what comes in before you trust it.** Every request body is checked at the door, so the rest of the code only ever sees a well-formed order ([[backend/frameworks/aspnet-core/02-the-core-backend/008-validation-1|lesson 008]] and [[backend/frameworks/aspnet-core/02-the-core-backend/009-validation-2|lesson 009]]).
+5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment ([[backend/frameworks/aspnet-core/02-the-core-backend/017-transactions-and-isolation-1|lesson 017]] and [[backend/frameworks/aspnet-core/02-the-core-backend/018-transactions-and-isolation-2|lesson 018]]).
 
 ## What you'll learn in this subject
 <!-- bite: c0b8bd1e-9d18-41fd-882b-feee07b870e4 -->

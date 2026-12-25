@@ -35,7 +35,7 @@ Think of the till's ledger book at a market stall. Its permanent pages are the b
 ## Where we stopped
 <!-- bite: 37ada7ac-dc15-4086-8d24-3ee51ed0e5e7 -->
 
-`mama-till/src/MamaTill.sol` holds the sketch from What a Smart Contract Is, building and tested since lesson 01: a `balances` mapping, a running total, and a `collect` function with no precise types, no errors and no way to say who owns the till. Step 1 replaces the sketch with a complete first version. The declaration order chosen there matters — lesson 03 measures exactly what it costs.
+`mama-till/src/MamaTill.sol` holds the sketch from What a Smart Contract Is, building and tested since [[languages/15-solidity/01-installing-and-setting-up-foundry|lesson 01]]: a `balances` mapping, a running total, and a `collect` function with no precise types, no errors and no way to say who owns the till. Step 1 replaces the sketch with a complete first version. The declaration order chosen there matters — [[languages/15-solidity/03-storage-memory-calldata|lesson 03]] measures exactly what it costs.
 
 ## Terms used in this lesson
 <!-- bite: 19569f9d-1200-43bc-ab05-fb1ec20a3909 -->
@@ -77,7 +77,7 @@ contract MamaTill {
 ## Step 1: A whole contract, annotated: the declarations: reading them slowly
 <!-- bite: 6a31ce3d-4056-4e02-b87b-eb948e621e45 -->
 
-Read the declarations slowly, because each one is a decision. `owner` is `immutable`: set once in the constructor below, then stored **in the deployed code, not in a storage slot**, so reading it later costs no storage read. `paused` and `collectionCount` sit together before the two big totals, an order lesson 03 will measure. The two events and three errors are declarations only — lesson 05 returns to events, and Step 5 to errors.
+Read the declarations slowly, because each one is a decision. `owner` is `immutable`: set once in the constructor below, then stored **in the deployed code, not in a storage slot**, so reading it later costs no storage read. `paused` and `collectionCount` sit together before the two big totals, an order [[languages/15-solidity/03-storage-memory-calldata|lesson 03]] will measure. The two events and three errors are declarations only — [[languages/15-solidity/05-events-and-logs|lesson 05]] returns to events, and Step 5 to errors.
 
 **Done when** you can defend the position of every declaration in the list, including why the small fields come before the big totals.
 
@@ -135,7 +135,7 @@ The functions, still in the same written-not-run file:
 }
 ```
 
-`setPaused` has its owner check written inline for now; lesson 04 replaces that pattern with a modifier. `receive` accepts plain transfers and records no credit for them, a deliberate rough edge lesson 04 examines. The closing brace ends the one written-not-run contract.
+`setPaused` has its owner check written inline for now; [[languages/15-solidity/04-functions-modifiers-visibility|lesson 04]] replaces that pattern with a modifier. `receive` accepts plain transfers and records no credit for them, a deliberate rough edge [[languages/15-solidity/04-functions-modifiers-visibility|lesson 04]] examines. The closing brace ends the one written-not-run contract.
 
 **Done when** you can trace `setPaused` for a stranger and for the owner, and say what `receive` does with plain money.
 
@@ -144,7 +144,7 @@ The functions, still in the same written-not-run file:
 
 - **No floats.** `uint256` is the workhorse; fixed-point is done by hand → [[web3/04-smart-contract-security/04-arithmetic-and-rounding|arithmetic]]
 - **`uint256` is the *cheapest* integer** despite being the largest, because the EVM word is 256 bits. Smaller types cost extra work to mask — **except** when several pack into one storage slot, where they save far more → [[web3/02-ethereum-and-the-evm/05-storage-layout-and-the-state-trie|packing]]
-- **`address`** (20 bytes) and **`address payable`** — the latter is the type allowed to receive ether through a low-level call. Cast with `payable(addr)`. Lesson 04 covers sending.
+- **`address`** (20 bytes) and **`address payable`** — the latter is the type allowed to receive ether through a low-level call. Cast with `payable(addr)`. [[languages/15-solidity/04-functions-modifiers-visibility|Lesson 04]] covers sending.
 - **`bytes32`** is a fixed value type and cheap; **`bytes`/`string`** are dynamic arrays and expensive. Prefer `bytes32` for short fixed labels.
 - **`mapping`** is not iterable, has no length, and every key exists with a zero value by default. **There is no "key not found"** — you cannot distinguish "never set" from "set to zero" without a separate flag.
 - **Structs and enums** work as expected; enums are `uint8` underneath.
@@ -167,7 +167,7 @@ function f(uint256[] calldata input) external {
 }
 ```
 
-**`storage` variables are references, `memory` variables are copies** — when the source is storage. Assigning a storage struct to a `memory` local and mutating it changes nothing on-chain, a bug that passes review because it looks correct. Lesson 03 gives that rule a full treatment with MamaTill's own records.
+**`storage` variables are references, `memory` variables are copies** — when the source is storage. Assigning a storage struct to a `memory` local and mutating it changes nothing on-chain, a bug that passes review because it looks correct. [[languages/15-solidity/03-storage-memory-calldata|Lesson 03]] gives that rule a full treatment with MamaTill's own records.
 
 **Done when** you can mark each line of the fragment as *points at persistent state* or *works on a copy that dies with the call*.
 
@@ -222,7 +222,7 @@ internal  // this contract and children
 private   // this contract only — STILL PUBLICLY READABLE ON-CHAIN
 ```
 
-Visibility decides who may reach a function or variable. `public` on a state variable also generates a getter function of the same name, which is why the declarations in Step 1 need no hand-written readers. Lesson 04 gives the full matrix, including the history of forgetting the specifier entirely. State the specifier every time.
+Visibility decides who may reach a function or variable. `public` on a state variable also generates a getter function of the same name, which is why the declarations in Step 1 need no hand-written readers. [[languages/15-solidity/04-functions-modifiers-visibility|Lesson 04]] gives the full matrix, including the history of forgetting the specifier entirely. State the specifier every time.
 
 **Done when** you can say who can call `collect`, who can read `balances` entries, and what `private` would and would not change.
 
@@ -281,7 +281,7 @@ MamaTill calls no other contract yet. The interface pattern is how its future ve
 
 No garbage collection (nothing is freed), no threads, no exceptions to catch — `try/catch` exists but only around *external calls* — no `null` (uninitialised is zero), no generics, no floats, and no standard library worth the name. **OpenZeppelin is the de facto stdlib**, and using it rather than reimplementing is the correct default where a library is needed.
 
-MamaTill needs none of it yet: the file in Step 1 imports nothing, and stays that way through lesson 05. Knowing what the language refuses to give you is part of knowing where your code must supply the discipline itself.
+MamaTill needs none of it yet: the file in Step 1 imports nothing, and stays that way through [[languages/15-solidity/05-events-and-logs|lesson 05]]. Knowing what the language refuses to give you is part of knowing where your code must supply the discipline itself.
 
 **Done when** you can name three things a C-family programmer would reach for by habit that Solidity does not have.
 
@@ -351,7 +351,7 @@ The split that Step 2 and Step 3 keep circling: value types copy wherever they g
 1. **Treating `private` as secrecy.** It restricts other Solidity code. The stored value remains publicly readable.
 2. **Authorising with `tx.origin`.** Any contract the owner is tricked into calling inherits the check. Always `msg.sender`.
 3. **Importing SafeMath from an old tutorial.** Checked arithmetic has made it obsolete since 0.8.
-4. **Writing `uint` where a signature matters.** The alias means `uint256`, and canonical spellings decide selectors in lesson 04.
+4. **Writing `uint` where a signature matters.** The alias means `uint256`, and canonical spellings decide selectors in [[languages/15-solidity/04-functions-modifiers-visibility|lesson 04]].
 5. **Expecting to iterate or count a mapping.** There is no enumeration and no length. Keep a separate list or counter if you need one.
 6. **Reading "the call did not revert" as success.** Empty return data from an address with no code still needs decoding — and can fail it.
 
@@ -437,7 +437,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   `2e1a7d4d`. The hash computed for this lesson begins `2e1a7d4d…`; the selector is its first four bytes. Lesson 04 builds the whole dispatch story on this number.
+   `2e1a7d4d`. The hash computed for this lesson begins `2e1a7d4d…`; the selector is its first four bytes. [[languages/15-solidity/04-functions-modifiers-visibility|Lesson 04]] builds the whole dispatch story on this number.
 
    </details>
 
@@ -463,7 +463,7 @@ Try each one before you open the answer.
 <!-- bite: af3e3bc1-a978-4c16-a196-ae4fd6ab5d30 -->
 
 1. Type MamaTill v1 from Step 1 into `mama-till/src/MamaTill.sol`, replacing the sketch in your own editor. Beside every declaration write a comment naming its type kind (value or reference) and, for reference types, its location rule.
-2. Add the `creditOf` view function from Step 6. Then, in a separate comment, write what `collect` would break if `paused` were declared `uint256` instead of `bool` — answer in terms of meaning first, storage second. Lesson 03 settles the storage half with numbers.
+2. Add the `creditOf` view function from Step 6. Then, in a separate comment, write what `collect` would break if `paused` were declared `uint256` instead of `bool` — answer in terms of meaning first, storage second. [[languages/15-solidity/03-storage-memory-calldata|Lesson 03]] settles the storage half with numbers.
 
 **Done when** the file holds the full v1 contract with your annotations, `creditOf` is present and marked `view`, and your comment explains the `paused` type choice without claiming the file was compiled here.
 

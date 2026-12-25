@@ -37,7 +37,7 @@ Think of the database file as Mama's ledger book with some house rules printed i
 ## Where we stopped
 <!-- bite: c3e8c0cf-e45d-4c10-8d3d-94b9a3ec094b -->
 
-Lesson 08 ended with backups proven by reopening: API copies and `VACUUM INTO` twins verified by counts and integrity, and older backups restoring older worlds whole. This lesson instruments the living file: the pragma ledger as read on scratch connections, the busy-wait ladder behind lesson 05's refusals, planner statistics after `ANALYZE`, per-table page counts, and a function that exists on exactly one connection.
+[[databases/engines/sqlite/08-backups-and-recovery|Lesson 08]] ended with backups proven by reopening: API copies and `VACUUM INTO` twins verified by counts and integrity, and older backups restoring older worlds whole. This lesson instruments the living file: the pragma ledger as read on scratch connections, the busy-wait ladder behind [[databases/engines/sqlite/05-transactions-and-concurrency|lesson 05]]'s refusals, planner statistics after `ANALYZE`, per-table page counts, and a function that exists on exactly one connection.
 
 ## Terms used in this lesson
 <!-- bite: f176e586-082f-4c46-aedf-4b5f7ba9601f -->
@@ -45,7 +45,7 @@ Lesson 08 ended with backups proven by reopening: API copies and `VACUUM INTO` t
 1. **Pragma ledger**: This is the set of `PRAGMA` readings an operator checks first: page and cache sizes, journal and checkpoint settings, timeouts, and connection switches. Each entry must be labelled stored or per-connection before it can be trusted.
 2. **Busy timeout**: This is how long a connection waits and retries for a lock before reporting `SQLITE_BUSY`. It is set per connection (`PRAGMA busy_timeout`, or the connect call's timeout in Python) and reads 0 or 5000 ms in this lesson's two run shapes.
 3. **Page cache**: This is the per-connection memory holding recently read pages, sized by `PRAGMA cache_size`. A negative reading means kibibytes (KiB): scratch read -2000, which is 2000 KiB.
-4. **ANALYZE statistics**: This is the planner data written by `ANALYZE` into `sqlite_stat1`, one stat string per index, used to choose plans (lesson 04). Stale statistics plan from stale guesses.
+4. **ANALYZE statistics**: This is the planner data written by `ANALYZE` into `sqlite_stat1`, one stat string per index, used to choose plans ([[databases/engines/sqlite/04-indexes|lesson 04]]). Stale statistics plan from stale guesses.
 5. **dbstat**: This is a virtual table reporting per-object page use, where the build includes it. Scratch counted `orders_big` on 568 distinct pages of 684 total; builds without it answer an error, which is itself information.
 6. **Application-defined function**: This is a function a host program registers on one connection with `create_function`, such as a naira formatter. It lives in the connection's process, never in the database file, and other connections answer `no such function` until they register their own.
 
@@ -64,12 +64,12 @@ PRAGMA journal_mode;        -- wal after the switch below, delete on a fresh fil
 
 Conversions, proved: negative `cache_size` counts kibibytes, so -2000 is $2000 \times 1024 = 2048000$ bytes per connection. `wal_autocheckpoint` counts pages: 1000 pages is $1000 \times 4096 = 4096000$ wal bytes before an automatic checkpoint. `synchronous` read 2 (FULL); the WAL-mode NORMAL setting is a common named trade this lesson does not run or price.
 
-The sorting that matters most: switch a file to WAL and the setting persists, stored where the file records its journal preference, so a reopened connection reads `wal` on scratch. Switch nothing else and every fresh connection still reads `foreign_keys` 0 and its own busy timeout, because those were never in the file. Lesson 02's policeman and lesson 05's instant refusals were both per-connection choices wearing default clothes.
+The sorting that matters most: switch a file to WAL and the setting persists, stored where the file records its journal preference, so a reopened connection reads `wal` on scratch. Switch nothing else and every fresh connection still reads `foreign_keys` 0 and its own busy timeout, because those were never in the file. [[databases/engines/sqlite/02-modelling-the-data|Lesson 02]]'s policeman and [[databases/engines/sqlite/05-transactions-and-concurrency|lesson 05]]'s instant refusals were both per-connection choices wearing default clothes.
 
 ## 2. Busy timeouts: the wait behind the refusal
 <!-- bite: 3bb11cd5-617d-44c5-8033-a199fdc737ca -->
 
-Lesson 05's code-5 refusals used connections opened with `timeout=0`, and `PRAGMA busy_timeout` on those read $\mathbf{0}$: fail at once. An ordinary Python connection (default timeout 5.0 seconds) reads `busy_timeout` $\mathbf{5000}$: the engine waits and retries for up to five seconds before reporting busy. Both readings were taken on scratch in this lesson, on connections to the same file family; the setting belongs to the connection, not the file, which is why a fleet can mix fail-fast writers and patient reporters deliberately.
+[[databases/engines/sqlite/05-transactions-and-concurrency|Lesson 05]]'s code-5 refusals used connections opened with `timeout=0`, and `PRAGMA busy_timeout` on those read $\mathbf{0}$: fail at once. An ordinary Python connection (default timeout 5.0 seconds) reads `busy_timeout` $\mathbf{5000}$: the engine waits and retries for up to five seconds before reporting busy. Both readings were taken on scratch in this lesson, on connections to the same file family; the setting belongs to the connection, not the file, which is why a fleet can mix fail-fast writers and patient reporters deliberately.
 
 Operating rule: choose the wait per connection role, then read the pragma back to prove it landed. An unexamined default is still a choice: 5000 ms of hidden waiting in a request path is latency nobody budgeted, and 0 in a contended writer is a refusal storm.
 
@@ -83,7 +83,7 @@ ANALYZE;
 SELECT stat FROM sqlite_stat1 WHERE tbl = 'orders_big' AND idx = 'idx_ob_dish';
 ```
 
-Scratch recorded `50000 8334` for the dish index (lesson 04's reading). To count where a table's pages live, builds with the `dbstat` virtual table answer directly: scratch counted `orders_big` on $\mathbf{568}$ distinct pages of $\mathbf{684}$ total file pages in that build's ledger. And the file's structural proof remains `PRAGMA integrity_check`, answering `ok` on the big copy in this lesson's runs, exactly as it did for lesson 08's backups. Sizes from lesson 06 (`freelist_count` after deletes, wal bytes between checkpoints) complete the instrument panel: count pages, count free pages, check integrity, refresh statistics, in that order of cheapness.
+Scratch recorded `50000 8334` for the dish index ([[databases/engines/sqlite/04-indexes|lesson 04]]'s reading). To count where a table's pages live, builds with the `dbstat` virtual table answer directly: scratch counted `orders_big` on $\mathbf{568}$ distinct pages of $\mathbf{684}$ total file pages in that build's ledger. And the file's structural proof remains `PRAGMA integrity_check`, answering `ok` on the big copy in this lesson's runs, exactly as it did for [[databases/engines/sqlite/08-backups-and-recovery|lesson 08]]'s backups. Sizes from [[databases/engines/sqlite/06-how-it-stores-data|lesson 06]] (`freelist_count` after deletes, wal bytes between checkpoints) complete the instrument panel: count pages, count free pages, check integrity, refresh statistics, in that order of cheapness.
 
 ## 4. Application-defined functions live on one connection
 <!-- bite: 99687645-57b8-4017-8eca-7d9336b0b3d7 -->
@@ -124,7 +124,7 @@ Growth check for the budget habit: ten such connections hold $10 \times 2048000 
 
 **Formula.** The busy wait belongs to the connection: $\text{wait} = \text{its own busy\_timeout}$, read back per connection, $0$ for fail-fast and $5000$ ms for Python's default in these runs.
 
-**Knowns:** scratch opened one connection with `timeout=0` (lesson 05's refusal shape) and one with Python's ordinary default, to the same file family.
+**Knowns:** scratch opened one connection with `timeout=0` ([[databases/engines/sqlite/05-transactions-and-concurrency|lesson 05]]'s refusal shape) and one with Python's ordinary default, to the same file family.
 
 **Want:** both `PRAGMA busy_timeout` readings $= ?$
 
@@ -133,7 +133,7 @@ Growth check for the budget habit: ten such connections hold $10 \times 2048000 
 
 **Put in the values:** the timeout-zero connection read $\mathbf{0}$; the default connection read $\mathbf{5000}$. Same file, same engine, opposite patience, because the setting lives on the connection.
 
-That is the whole lesson in miniature: lesson 05's instant code-5 refusals were a chosen zero, not the engine's temperament. Set the wait by role (fail-fast writers, patient reporters), then prove it with the pragma reading rather than remembering what you meant to set.
+That is the whole lesson in miniature: [[databases/engines/sqlite/05-transactions-and-concurrency|lesson 05]]'s instant code-5 refusals were a chosen zero, not the engine's temperament. Set the wait by role (fail-fast writers, patient reporters), then prove it with the pragma reading rather than remembering what you meant to set.
 
 ![Milliseconds waited before SQLITE_BUSY: zero on a fail-fast connection, 5000 under Python defaults on scratch.](images/sq-09-busy-timeout.svg)
 
@@ -142,7 +142,7 @@ That is the whole lesson in miniature: lesson 05's instant code-5 refusals were 
 
 **Formula.** After `ANALYZE`, `sqlite_stat1` holds per-index stat strings, and `dbstat` counts distinct pages per object: $\text{table pages} = \text{COUNT(DISTINCT pageno)}$ for the object.
 
-**Knowns:** the 50,000-row `orders_big` with a dish index, freshly analyzed on scratch (lesson 04's build). `integrity_check` also ran.
+**Knowns:** the 50,000-row `orders_big` with a dish index, freshly analyzed on scratch ([[databases/engines/sqlite/04-indexes|lesson 04]]'s build). `integrity_check` also ran.
 
 **Want:** the dish index statistic, the table's page count out of the file total, and the integrity answer $= ?$
 
@@ -169,7 +169,7 @@ Read the three together as an operating panel: statistics say what the planner b
 
 **Put in the values:** the registering connection answered $\mathbf{NGN\ 1500}$. The second connection was refused with `no such function: naira_fmt`, verbatim on scratch.
 
-Nothing was written into the file by registering the function, and closing the registering connection takes the function with it. Any connection that wants the name must register its own implementation, which is why lesson 10 treats application-defined functions as backend code with a SQL spelling, never as schema.
+Nothing was written into the file by registering the function, and closing the registering connection takes the function with it. Any connection that wants the name must register its own implementation, which is why [[databases/engines/sqlite/10-from-a-backend|lesson 10]] treats application-defined functions as backend code with a SQL spelling, never as schema.
 
 ![The formatter answers on its registering connection and is unknown by name on any other connection.](images/sq-09-udf-scope.svg)
 
@@ -178,10 +178,10 @@ Nothing was written into the file by registering the function, and closing the r
 
 1. **Reading a per-connection pragma as a file property.** `foreign_keys` and `busy_timeout` reset per connection; `journal_mode` persisted on scratch after switching to WAL. Sort the ledger before trusting it.
 2. **Leaving busy timeouts at whatever the driver defaulted.** Scratch read both 0 and 5000 ms deliberately; an unexamined 5-second wait is unbudgeted latency in a request path.
-3. **Skipping `ANALYZE` after bulk loads.** The planner keeps the old statistics (or none) until you refresh them, as lesson 04's `50000 8334` row shows the refreshed shape.
+3. **Skipping `ANALYZE` after bulk loads.** The planner keeps the old statistics (or none) until you refresh them, as [[databases/engines/sqlite/04-indexes|lesson 04]]'s `50000 8334` row shows the refreshed shape.
 4. **Assuming `dbstat` exists everywhere.** This scratch build provided it (568 pages counted). Builds without it error; label the absence instead of inventing counts.
 5. **Expecting registered functions to travel with the file.** `naira_fmt` answered `NGN 1500` on its own connection and `no such function` on the next. The file stores no functions.
-6. **Watching only the main file.** Wal bytes between checkpoints and freelist pages after deletes (lesson 06) are operating signals; a steady main file can hide a growing wal.
+6. **Watching only the main file.** Wal bytes between checkpoints and freelist pages after deletes ([[databases/engines/sqlite/06-how-it-stores-data|lesson 06]]) are operating signals; a steady main file can hide a growing wal.
 
 ## Limits: where operating bends
 <!-- bite: 8be0368d-1e1f-437b-95f1-77eb19ec2ccb -->
@@ -230,7 +230,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   5000, against 0 on the fail-fast `timeout=0` connections of lesson 05.
+   5000, against 0 on the fail-fast `timeout=0` connections of [[databases/engines/sqlite/05-transactions-and-concurrency|lesson 05]].
    </details>
 
 5. <!-- q: open id="73c1fd79" -->
@@ -312,4 +312,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: d0c44b83-9212-495f-b6a7-87decfb23978 -->
 
-**Level:** Intermediate to advanced. Lesson 09 of the SQLite subject. Covers the pragma ledger with unit conversions and stored-versus-per-connection sorting, busy timeouts read at 0 and 5000 ms, `ANALYZE` statistics in `sqlite_stat1`, `dbstat` page counting, `integrity_check`, and application-defined functions registered per connection. Every reading was taken on scratch library 3.51.2 through Python connections: cache -2000 (2048000 bytes), wal_autocheckpoint 1000 pages (4096000 bytes), synchronous 2 on the fresh file, WAL persistence across reopen against `foreign_keys` resetting to 0, the `50000 8334` statistic, 568 of 684 pages by `dbstat`, and `naira_fmt` answering `NGN 1500` on its registering connection while a second connection refused it by name. `synchronous` trade-offs, `dbstat` availability on other builds, and shell-side pragma displays are named and queued, not claimed from this build.
+**Level:** Intermediate to advanced. Part of the SQLite subject. Covers the pragma ledger with unit conversions and stored-versus-per-connection sorting, busy timeouts read at 0 and 5000 ms, `ANALYZE` statistics in `sqlite_stat1`, `dbstat` page counting, `integrity_check`, and application-defined functions registered per connection. Every reading was taken on scratch library 3.51.2 through Python connections: cache -2000 (2048000 bytes), wal_autocheckpoint 1000 pages (4096000 bytes), synchronous 2 on the fresh file, WAL persistence across reopen against `foreign_keys` resetting to 0, the `50000 8334` statistic, 568 of 684 pages by `dbstat`, and `naira_fmt` answering `NGN 1500` on its registering connection while a second connection refused it by name. `synchronous` trade-offs, `dbstat` availability on other builds, and shell-side pragma displays are named and queued, not claimed from this build.

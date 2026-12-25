@@ -24,7 +24,7 @@ After this lesson you will be able to:
 ## What replication is
 <!-- bite: 2a59be02-34d0-4423-9e22-1531dde67430 -->
 
-Lesson 29 made one machine survive a crash — so what changes when the machine, not the crash, is the problem? The lesson's advice is to make one machine bigger first and only spread out when you must. Big apps keep copies so that if one server fails, another can take over.
+[[databases/29-durability-and-recovery-1|Lesson 29]] made one machine survive a crash — so what changes when the machine, not the crash, is the problem? The lesson's advice is to make one machine bigger first and only spread out when you must. Big apps keep copies so that if one server fails, another can take over.
 
 ![A replication topology: one primary accepts all writes and streams its write-ahead log to three replicas, any of which can serve reads or take over after a failover.](images/db-11-topology.svg)
 

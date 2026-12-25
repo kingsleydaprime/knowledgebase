@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What a fixed timestep is
 <!-- bite: 3f832227-41b5-4947-8e8b-b7486ae74869 -->
 
-Why should every step of the world be the same size? Lesson 03 made Ada's average speed right on any screen, but each step was a different size: 7.33 px on a slow frame, 1.53 px on a fast one, and whatever a hiccup hands you. Step 1 of the hitches is where jumps start tunnelling through floors. Now we i the accumulator from [[game-development/04-the-fixed-timestep|the core lesson]], written as its own small module so it can be tested without a window.
+Why should every step of the world be the same size? [[game-development/libraries/raylib/03-the-game-loop-1|Lesson 03]] made Ada's average speed right on any screen, but each step was a different size: 7.33 px on a slow frame, 1.53 px on a fast one, and whatever a hiccup hands you. Step 1 of the hitches is where jumps start tunnelling through floors. Now we i the accumulator from [[game-development/04-the-fixed-timestep|the core lesson]], written as its own small module so it can be tested without a window.
 
 ## Terms used in this lesson
 <!-- bite: 6f1423da-997e-4f20-b246-30b1fd8ebd71 -->
@@ -145,7 +145,7 @@ gcc -Wall -Wextra -std=c99 test_loop.c loop.c -o test_loop -lm
 ./test_loop
 ```
 
-(On macOS, `clang` with the same flags. On Windows, the same `gcc` in the w64devkit terminal from lesson 01.)
+(On macOS, `clang` with the same flags. On Windows, the same `gcc` in the w64devkit terminal from [[game-development/libraries/raylib/01-installing-a-c-compiler-and-raylib|lesson 01]].)
 
 The first test feeds the four frames 10, 10, 10 and 50 ms from the core lesson's picture and expects 0, 1, 0 and 3 steps:
 
@@ -236,7 +236,7 @@ One variable still moves on its own. Nobody is steering her yet — input is nex
    </details>
 
 3. <!-- q: open id="a8afcdef" -->
-   Why is `update` never allowed to see the raw frame time, even though lesson 03's version worked fine on screen?
+   Why is `update` never allowed to see the raw frame time, even though [[game-development/libraries/raylib/03-the-game-loop-1|lesson 03]]'s version worked fine on screen?
 
    <details><summary>Answer</summary>
 
@@ -255,5 +255,5 @@ You're done when `./test_loop` passes, Ada crosses in about 3 seconds in exact s
 <!-- bite: cb50c202-de76-45e7-966d-871b329398f0 -->
 
 - **Not run yet:** the game hasn't been run by you, so the step counts here are what the test program should print, not what you saw. Listed in `labs/README.md`, "Labs not run yet".
-- **Level:** beginner. Lesson 04 of [[game-development/libraries/raylib/index|raylib]]. Read [[game-development/04-the-fixed-timestep|the core lesson]] alongside it.
+- **Level:** beginner. Part of [[game-development/libraries/raylib/index|raylib]]. Read [[game-development/04-the-fixed-timestep|the core lesson]] alongside it.
 - **Written:** 2026-12-12.

@@ -182,13 +182,13 @@ Amounts are in rupees in the booklet. Indian digit grouping writes 10,00,000 for
 
 ### Practice questions
 
-The course practice questions (the units-of-production machine, the dump truck, the cost sheet and break-even examples, the decision tables in the risk unit) are worked in lessons 03, 11, 16 to 17, 24 and 26 to 28. Use them for extra practice on the same topics.
+The course practice questions (the units-of-production machine, the dump truck, the cost sheet and break-even examples, the decision tables in the risk unit) are worked in [[engineering-economics/03-cost-concepts-2|lesson 03]], [[engineering-economics/11-comparing-alternatives-1|lesson 11]], [[engineering-economics/16-depreciation-2|lesson 16]] to [[engineering-economics/17-depreciation-3|lesson 17]], [[engineering-economics/24-risk-and-uncertainty-3|lesson 24]] and [[engineering-economics/26-break-even-analysis-1|lesson 26]] to [[engineering-economics/28-break-even-analysis-3|lesson 28]]. Use them for extra practice on the same topics.
 
 ---
 
 ## Part 1: The basics — practice questions
 
-One sentence on what the section covers: cost types, average and marginal cost, and the cost sheet (lessons 02–03).
+One sentence on what the section covers: cost types, average and marginal cost, and the cost sheet ([[engineering-economics/02-cost-concepts-1|lesson 02]]–[[engineering-economics/03-cost-concepts-2|lesson 03]]).
 
 ### Cost sheet with a smaller profit
 
@@ -220,7 +220,7 @@ Total cost $= 18{,}000 + 42 \times 300 = ₦30{,}600$. Average cost $= 30{,}600 
 
 ## Part 2: The time value of money — practice questions
 
-One sentence on what the section covers: moving money through time, gradient series, nominal/effective rates, inflation and tax (lessons 04–10).
+One sentence on what the section covers: moving money through time, gradient series, nominal/effective rates, inflation and tax ([[engineering-economics/04-time-value-of-money-1|lesson 04]]–[[engineering-economics/10-inflation-2|lesson 10]]).
 
 ### Present worth of a gradient series
 
@@ -252,7 +252,7 @@ Split into base ₦40,000 plus gradient $G = ₦8{,}000$. $(P/A,12\%,6) = 4.1114
 
 ## Part 3: Comparing alternatives — practice questions
 
-One sentence on what the section covers: present worth, annual worth, rate of return, benefit-cost ratio and payback (lessons 11–14).
+One sentence on what the section covers: present worth, annual worth, rate of return, benefit-cost ratio and payback ([[engineering-economics/11-comparing-alternatives-1|lesson 11]]–[[engineering-economics/14-comparing-alternatives-4|lesson 14]]).
 
 ### Present worth with salvage
 
@@ -284,7 +284,7 @@ IRR(A) $= 25\%$, IRR(B) $= 2100/1800 - 1 = 16.7\%$ — A wins on IRR alone. PW a
 
 ## Part 4: Depreciation — practice questions
 
-One sentence on what the section covers: spreading cost over life by four methods, and the tax timing they cause (lessons 15–18).
+One sentence on what the section covers: spreading cost over life by four methods, and the tax timing they cause ([[engineering-economics/15-depreciation-1|lesson 15]]–[[engineering-economics/18-depreciation-4|lesson 18]]).
 
 ### Double declining balance with the floor
 → [[engineering-economics/16-depreciation-2|16 — Depreciation 2]]
@@ -304,7 +304,7 @@ $GP = 1{,}200 - 700 = 500$. Taxable $= 500 - 200 = 300$, tax $= 75$. $NP = 300 \
 
 ## Part 5: Cost estimation — practice questions
 
-One sentence on what the section covers: judgement, parametric, capacity and detailed estimates, learning curves and estimation error (lessons 19–21).
+One sentence on what the section covers: judgement, parametric, capacity and detailed estimates, learning curves and estimation error ([[engineering-economics/19-cost-estimation-1|lesson 19]]–[[engineering-economics/21-cost-estimation-3|lesson 21]]).
 
 ### Scaling a plant down
 → [[engineering-economics/20-cost-estimation-2|20 — Cost Estimation 2]]
@@ -324,7 +324,7 @@ $b = \log(0.85)/\log(2) = -0.2345$, so $Y_{10} = 300 \times 10^{-0.2345} = \math
 
 ## Part 6: Risk and uncertainty — practice questions
 
-One sentence on what the section covers: measuring risk, deciding under risk and ignorance, and sensitivity analysis (lessons 22–25).
+One sentence on what the section covers: measuring risk, deciding under risk and ignorance, and sensitivity analysis ([[engineering-economics/22-risk-and-uncertainty-1|lesson 22]]–[[engineering-economics/25-sensitivity-analysis|lesson 25]]).
 
 ### Expected value and spread of a three-outcome bet
 → [[engineering-economics/23-risk-and-uncertainty-2|23 — Risk and Uncertainty 2]]
@@ -344,7 +344,7 @@ Base $PW = -70 + 20 \times 3.790787 = \mathbf{₦5.82}$m. Switching benefit $= 7
 
 ## Part 7: Break-even analysis — practice questions
 
-One sentence on what the section covers: contribution, break-even, target profit, margin of safety, operating leverage and product mixes (lessons 26–28).
+One sentence on what the section covers: contribution, break-even, target profit, margin of safety, operating leverage and product mixes ([[engineering-economics/26-break-even-analysis-1|lesson 26]]–[[engineering-economics/28-break-even-analysis-3|lesson 28]]).
 
 ### Where two processes cost the same
 → [[engineering-economics/27-break-even-analysis-2|27 — Break-Even Analysis 2]]
@@ -364,7 +364,7 @@ Contributions: P $=6$, Q $=9$. Per mix $= 2(6) + 9 = \mathbf{₦21}$. Mixes $= 2
 
 ## Part 8: Demand, production and markets — practice questions
 
-One sentence on what the section covers: elasticity, production functions, supply and equilibrium, and banking (lessons 29–34).
+One sentence on what the section covers: elasticity, production functions, supply and equilibrium, and banking ([[engineering-economics/29-demand-1|lesson 29]]–[[engineering-economics/34-banking|lesson 34]]).
 
 ### Revenue under an elastic price rise
 → [[engineering-economics/30-demand-2|30 — Demand 2]]
@@ -384,7 +384,7 @@ $110 - 2P = 20 + 3P \Rightarrow 90 = 5P \Rightarrow P = \mathbf{18}$; $Q = 110 -
 
 ## Part 9: Capital budgeting and projects — practice questions
 
-One sentence on what the section covers: why capital decisions matter, the six phases, five facets, project analysis objective, and project tools, charters and contracts (lessons 35–38).
+One sentence on what the section covers: why capital decisions matter, the six phases, five facets, project analysis objective, and project tools, charters and contracts ([[engineering-economics/35-capital-budgeting-1|lesson 35]]–[[engineering-economics/38-projects-2|lesson 38]]).
 
 ### Shadow-priced labour
 → [[engineering-economics/36-capital-budgeting-2|36 — Capital Budgeting 2]]

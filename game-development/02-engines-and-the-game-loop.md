@@ -171,7 +171,7 @@ You can write the loop, say why its update runs in fixed steps, and explain ECS 
 ## Do it in your tool
 <!-- bite: 6371f806-6b2f-46c8-8971-ce5fc623eb81 -->
 
-The loop, built by hand: [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]] (lessons 01–03). Every engine runs it for you: [[game-development/engines/index|Godot, Unity, Unreal]].
+The loop, built by hand: [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]] ([[game-development/01-what-game-development-actually-is|lesson 01]]–[[game-development/03-frame-time-and-delta-time|lesson 03]]). Every engine runs it for you: [[game-development/engines/index|Godot, Unity, Unreal]].
 
 ## Related
 <!-- bite: 748303ca-0f70-4a7b-b00c-6756918981b5 -->

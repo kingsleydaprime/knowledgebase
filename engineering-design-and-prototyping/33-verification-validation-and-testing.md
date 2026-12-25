@@ -25,15 +25,15 @@ After this lesson you will be able to:
 
 A bicycle frame can pass every requirement and still fail validation: it holds 100 kg, weighs under 2 kg and costs under ₦150,000, but riders find it uncomfortable because nobody wrote down a requirement about the riding position. Verification checks against the specification; validation checks against the world.
 
-**Testing** is one way of producing evidence for both. Lesson 27 wrote testing protocols for a single prototype. This lesson places testing in the whole project.
+**Testing** is one way of producing evidence for both. [[engineering-design-and-prototyping/27-prototyping-and-testing-protocols|Lesson 27]] wrote testing protocols for a single prototype. This lesson places testing in the whole project.
 
 ## The four ways to verify
 <!-- bite: 50f0d04a-f7e3-45d7-b986-639f0b4adff6 -->
 
-Lesson 07 gave every requirement one of four verification methods:
+[[engineering-design-and-prototyping/07-requirements-engineering|Lesson 07]] gave every requirement one of four verification methods:
 
 1. **Inspection:** look and measure.
-2. **Analysis:** calculate or simulate (lesson 20).
+2. **Analysis:** calculate or simulate ([[engineering-design-and-prototyping/20-cad-and-simulation|lesson 20]]).
 3. **Demonstration:** operate it and observe.
 4. **Test:** measure performance under controlled conditions.
 
@@ -65,8 +65,8 @@ Problems found low on the right are cheap to fix; problems found at acceptance c
 2. **Performance:** how well: speed, range, efficiency.
 3. **Environmental:** heat, cold, humidity, rain, dust, vibration, drops.
 4. **Durability and life:** repeated use until failure, or for a set number of cycles. **Accelerated life testing** speeds this up by running it faster or harder than normal.
-5. **Safety:** guards, interlocks, electrical safety, as required by standards (lesson 32).
-6. **Usability:** real users doing real tasks (lesson 27).
+5. **Safety:** guards, interlocks, electrical safety, as required by standards ([[engineering-design-and-prototyping/32-safety-and-risk|lesson 32]]).
+6. **Usability:** real users doing real tasks ([[engineering-design-and-prototyping/27-prototyping-and-testing-protocols|lesson 27]]).
 
 Tests are **destructive** (break the sample to find its limit) or **non-destructive** (check without damage). Non-destructive testing (NDT) includes visual inspection, dye penetrant for surface cracks, ultrasound and X-ray for hidden flaws.
 
@@ -182,6 +182,6 @@ You can separate verification from validation, read the V-model, choose tests, p
 
 **Level:** Intermediate. **Covers:** verification and validation, the four verification methods and the verification matrix, the V-model and four levels of testing, kinds of test, destructive and non-destructive testing, test documents and regression testing.
 
-**Where it sits:** lesson 33 of 42, in part 8 (making it safe and proving it works).
+**Where it sits:** in part 8 (making it safe and proving it works).
 
 **Source:** written from general engineering knowledge, because the SSG 532 lecture notes cover testing protocols but not verification and validation; they are on the official course outline. The worked numbers and the diagram come from `scripts/diagrams/engineering_design.py`.

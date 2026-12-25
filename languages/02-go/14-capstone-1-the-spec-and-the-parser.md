@@ -35,7 +35,7 @@ Think of the night-duty officer at a busy depot, reading the gate log. Every ent
 ## Where we stopped
 <!-- bite: f549ae92-98a8-4087-942e-7085058766c5 -->
 
-`menu/` holds the lesson 12–13 module: `cmd/menu/main.go` over `internal/menu`, with the lesson 13 report renderer in both shapes and the benchmarks and profiles measured. `menu-experiments/` holds the forty-odd standalone programmes from lessons 02–13, outside the module. This capstone does not edit any of it. It gathers the mechanisms those lessons taught — parsing, maps, sorting, errors, streams — into one **new** programme, `logwatch-go/`, sitting beside `menu/` with its own module. The spine taught by guided steps; this capstone assembles by independent steps, with the spec and the contracts stated here and the filling-in left to you where the standard demands it.
+`menu/` holds the [[languages/02-go/12-modules-and-project-layout|lesson 12]]–[[languages/02-go/13-performance-and-runtime|lesson 13]] module: `cmd/menu/main.go` over `internal/menu`, with the [[languages/02-go/13-performance-and-runtime|lesson 13]] report renderer in both shapes and the benchmarks and profiles measured. `menu-experiments/` holds the forty-odd standalone programmes from [[languages/02-go/02-language-fundamentals|lesson 02]]–[[languages/02-go/13-performance-and-runtime|lesson 13]], outside the module. This capstone does not edit any of it. It gathers the mechanisms those lessons taught — parsing, maps, sorting, errors, streams — into one **new** programme, `logwatch-go/`, sitting beside `menu/` with its own module. The spine taught by guided steps; this capstone assembles by independent steps, with the spec and the contracts stated here and the filling-in left to you where the standard demands it.
 
 ## Terms used in this lesson
 <!-- bite: 9f336fec-cc7b-4a63-b3d7-0b5f754e7721 -->
@@ -678,7 +678,7 @@ logwatch-go/
     └── aggregate.go          ← capstone 1: one-pass Summary (list-scan IPs for now)
 ```
 
-The gathering, stated honestly: `menu/` taught each mechanism on the menu spine; `logwatch-go/` is a new programme that assembles those mechanisms (regexp and scanner streaming from lessons 03 and 10, maps and sorting from lesson 03, wrapped errors from lesson 05) into a tool with its own name and module. Nothing in `menu/` was edited to make room for it.
+The gathering, stated honestly: `menu/` taught each mechanism on the menu spine; `logwatch-go/` is a new programme that assembles those mechanisms (regexp and scanner streaming from [[languages/02-go/03-composite-types|lesson 03]] and [[languages/02-go/10-the-standard-library|lesson 10]], maps and sorting from [[languages/02-go/03-composite-types|lesson 03]], wrapped errors from [[languages/02-go/05-errors|lesson 05]]) into a tool with its own name and module. Nothing in `menu/` was edited to make room for it.
 
 ## Tradeoffs, limits and extensions
 <!-- bite: 6ae4e89a-7a4a-4304-a2cc-8c329c38a02e -->

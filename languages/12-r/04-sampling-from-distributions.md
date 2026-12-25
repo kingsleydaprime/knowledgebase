@@ -23,7 +23,7 @@ Nothing here was run on the authoring machine: there is no R there (one bounded 
 ## What sampling from distributions is
 <!-- bite: 9998159f-6fa3-4a56-af1d-c0b8060734fa -->
 
-Where would a statistician get a thousand plausible classes of students without waiting for them? From a distribution: a rule that says how likely each value is. Sampling asks that rule for values, one draw at a time, and collects them into a vector — the same kind of vector `scores` was in lesson 02, except now R fills it. The distribution also answers questions directly: instead of drawing, you can ask for the exact probability of a value. This lesson teaches both directions, draw and probability, for five distributions.
+Where would a statistician get a thousand plausible classes of students without waiting for them? From a distribution: a rule that says how likely each value is. Sampling asks that rule for values, one draw at a time, and collects them into a vector — the same kind of vector `scores` was in [[languages/12-r/02-vectors-and-data-frames|lesson 02]], except now R fills it. The distribution also answers questions directly: instead of drawing, you can ask for the exact probability of a value. This lesson teaches both directions, draw and probability, for five distributions.
 
 ## Think of it like this
 <!-- bite: d2928209-0dae-47fc-9531-05e3852c6aa7 -->
@@ -35,7 +35,7 @@ Think of each distribution as a loaded bag of tickets. Bernoulli is a bag with t
 ## Where we stopped
 <!-- bite: 73d9b9a2-b7df-42c8-ad8a-e092e542a11d -->
 
-Lesson 01 made the `r-course` project with `hello.R`, and lesson 02 added `first_script.R`, where `scores` was typed by hand and `class_frame` held three students. This lesson adds its sampling lines to the same project, under one name, `draws`, filled by each distribution in turn and ready for lesson 05 to ask what long runs of draws do.
+[[languages/12-r/01-installing-and-setting-up-r|Lesson 01]] made the `r-course` project with `hello.R`, and [[languages/12-r/02-vectors-and-data-frames|lesson 02]] added `first_script.R`, where `scores` was typed by hand and `class_frame` held three students. This lesson adds its sampling lines to the same project, under one name, `draws`, filled by each distribution in turn and ready for [[languages/12-r/05-probability-ideas-in-r|lesson 05]] to ask what long runs of draws do.
 
 ## Terms used in this lesson
 <!-- bite: 3b932b02-05c6-4bc2-8152-a7739a082476 -->
@@ -62,7 +62,7 @@ The modelled trace below is Python's, not R's: `random.Random(9)` drawing "succe
 
 $$0,\ 1,\ 1,\ 0,\ 1,\ 0,\ 0,\ 1,\ 0,\ 0,\ 1,\ 1,\ 0,\ 0,\ 0,\ 1,\ 1,\ 1,\ 0,\ 0$$
 
-Nine $1$s in $20$ draws: a sample proportion of $0.45$ against a true $p = 0.4$. Nothing went wrong — a short sample proportion is expected to sit some distance from $p$, and lesson 05 watches that distance shrink as draws accumulate.
+Nine $1$s in $20$ draws: a sample proportion of $0.45$ against a true $p = 0.4$. Nothing went wrong — a short sample proportion is expected to sit some distance from $p$, and [[languages/12-r/05-probability-ideas-in-r|lesson 05]] watches that distance shrink as draws accumulate.
 
 **Done when** you can say what `rbinom(20, 1, 0.4)` should return (a length-$20$ vector of $0$s and $1$s) and why its count of $1$s need not be exactly $8$.
 
@@ -418,7 +418,7 @@ Modelled counterparts, for shape-checking only: Bernoulli $9$ ones in $20$; geom
 
 4. **Gamma's rate trap.** `rgamma` takes `scale`; a `rate` spelling exists meaning $1/\text{scale}$. Mixing them silently inverts the spread — shape $2$, rate $3$ is a different distribution from shape $2$, scale $3$.
 5. **Reading a density as a probability.** $f(3) = 0.122626$ for the gamma above is a height, not a chance; $P(X = 3)$ is $0$ exactly, and $P(X \leq 3) = 0.264241$ is the probability question.
-6. **Judging a distribution by $20$ draws.** Nine successes in $20$ at $p = 0.4$ (Step 1) is ordinary wobble. Short samples wobble; that wobble is lesson 05's subject.
+6. **Judging a distribution by $20$ draws.** Nine successes in $20$ at $p = 0.4$ (Step 1) is ordinary wobble. Short samples wobble; that wobble is [[languages/12-r/05-probability-ideas-in-r|lesson 05]]'s subject.
 
 ## Check your understanding
 <!-- bite: 74ddbf8a-e3a4-4eae-a8be-44b2b4999acd -->
@@ -537,7 +537,7 @@ Try each one before you open the answer.
 ## Tradeoffs, limits and extensions
 <!-- bite: 6c8bf2ad-e003-4a6a-88b3-724a5a1ca960 -->
 
-Drawing answers "what does this distribution look like?" and exact probabilities answer "how likely is this value?" — simulation is flexible (any rule you can code) and approximate (finite draws wobble), exact formulas are precise and only exist for friendly cases. The working habit is to use both: exact where closed forms exist (this lesson's five), simulation where they do not (lesson 05's convolutions checked against draws). Seeded traces sit in between: exact as records of one model run, neither R's stream nor the distribution itself.
+Drawing answers "what does this distribution look like?" and exact probabilities answer "how likely is this value?" — simulation is flexible (any rule you can code) and approximate (finite draws wobble), exact formulas are precise and only exist for friendly cases. The working habit is to use both: exact where closed forms exist (this lesson's five), simulation where they do not ([[languages/12-r/05-probability-ideas-in-r|lesson 05]]'s convolutions checked against draws). Seeded traces sit in between: exact as records of one model run, neither R's stream nor the distribution itself.
 
 ## Before moving on
 <!-- bite: d3058310-8542-45c5-a88f-5f4d14db5256 -->
@@ -556,6 +556,6 @@ Five distributions drawn and computed: Bernoulli/binomial successes, geometric f
 ## About this lesson
 <!-- bite: 4afac8c9-8903-4079-8689-0caba9fdc466 -->
 
-- **Not run yet:** no R and no Rscript exist on the authoring machine (one bounded recheck: `which Rscript R` found nothing; `/usr/lib/R` and `/opt/R*` do not exist; nothing was installed or downloaded), so `sample_script.R` and every R call above are what they should return, modelled in pure Python in `scripts/diagrams/r_course.py` — Bernoulli seed $9$: $9$ ones in $20$; geometric seed $12$: $3, 0, 1, 5, 1, \ldots$; Poisson seed $13$ bins $2, 7, 8, 7, 3, 2, 0, 1$; Gaussian seed $14$: $12.44, 11.94, 7.26, \ldots$; gamma seed $19$: $9.20, 6.29, 4.67, \ldots$; exact probabilities (binomial $0.250823$, geometric $0.147$, Poisson $0.082085$ and $0.256516$, Gaussian range $0.682689$, gamma cumulative $0.264241$) computed closed-form there, asserted before drawing, not observed R behaviour. The seeded traces are Python's `random.Random` draws — a different stream from R's under any `set.seed` — and the histogram is drawn from those modelled counts, not an R plot. A LIVE-style queue entry for this subject puts the first real R run of `sample_script.R` first among lessons 01–06's risks: install R, record `Rscript --version`, run everything.
-- **Level:** Beginner. Lesson 04 of [[languages/12-r/index|R]]: sampling from Bernoulli, geometric, Poisson, Gaussian and gamma distributions.
+- **Not run yet:** no R and no Rscript exist on the authoring machine (one bounded recheck: `which Rscript R` found nothing; `/usr/lib/R` and `/opt/R*` do not exist; nothing was installed or downloaded), so `sample_script.R` and every R call above are what they should return, modelled in pure Python in `scripts/diagrams/r_course.py` — Bernoulli seed $9$: $9$ ones in $20$; geometric seed $12$: $3, 0, 1, 5, 1, \ldots$; Poisson seed $13$ bins $2, 7, 8, 7, 3, 2, 0, 1$; Gaussian seed $14$: $12.44, 11.94, 7.26, \ldots$; gamma seed $19$: $9.20, 6.29, 4.67, \ldots$; exact probabilities (binomial $0.250823$, geometric $0.147$, Poisson $0.082085$ and $0.256516$, Gaussian range $0.682689$, gamma cumulative $0.264241$) computed closed-form there, asserted before drawing, not observed R behaviour. The seeded traces are Python's `random.Random` draws — a different stream from R's under any `set.seed` — and the histogram is drawn from those modelled counts, not an R plot. A LIVE-style queue entry for this subject puts the first real R run of `sample_script.R` first among [[languages/12-r/01-installing-and-setting-up-r|lesson 01]]–[[languages/12-r/06-modelling-real-data|lesson 06]]'s risks: install R, record `Rscript --version`, run everything.
+- **Level:** Beginner. Part of [[languages/12-r/index|R]]: sampling from Bernoulli, geometric, Poisson, Gaussian and gamma distributions.
 - **Sources:** planned from the GEG 222 outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide.

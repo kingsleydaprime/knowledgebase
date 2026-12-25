@@ -9,16 +9,16 @@ id: 593ad788-ce8f-48b4-82da-ba3d101cecb7
 ## Before you start
 <!-- bite: ef75406e-e13c-4990-9777-284dddec505d -->
 
-You should know [[databases/03-your-first-sql-1|basic SQL]] and what a [[databases/index|database]] does. Some Python helps, because pipelines are maintained programs, but no language is required before lesson 01. Nothing needs installing here.
+You should know [[databases/03-your-first-sql-1|basic SQL]] and what a [[databases/index|database]] does. Some Python helps, because pipelines are maintained programs, but no language is required before [[data-engineering/01-what-data-engineering-is|lesson 01]]. Nothing needs installing here.
 
-Before lesson 01, picture a business whose records live in several places: an app here, payments there, logs elsewhere. That scattered picture makes each later lesson placeable.
+Before [[data-engineering/01-what-data-engineering-is|lesson 01]], picture a business whose records live in several places: an app here, payments there, logs elsewhere. That scattered picture makes each later lesson placeable.
 
 By the end of this lesson you can:
 
 - say in your own words what data engineering is for;
 - say why running a business and analysing it pull towards different systems;
 - name the route from storage to data quality;
-- say what you will have done, and what to have ready before lesson 01.
+- say what you will have done, and what to have ready before [[data-engineering/01-what-data-engineering-is|lesson 01]].
 
 ## What data engineering is
 <!-- bite: f6f2d643-dc38-4b9b-a153-688090ceb7d5 -->
@@ -27,7 +27,7 @@ The subject exists because systems that run a business are built for doing busin
 
 Below this subject sit [[databases/index|databases]]. Above it sit its customers: [[data-analysis/index|Data Analysis]] on one side, and the modelling subjects on the other, with [[machine-learning/index|Machine Learning]] as a major consumer. The boundary is practical: get data to the right place, in a shape people can trust, and be able to say where every number came from.
 
-Modern practice, taught in lesson 01, loads raw data into the warehouse first and transforms it there. That habit shapes the route: storage first, then movement, then transformation, scheduling, modelling and checking.
+Modern practice, taught in [[data-engineering/01-what-data-engineering-is|lesson 01]], loads raw data into the warehouse first and transforms it there. That habit shapes the route: storage first, then movement, then transformation, scheduling, modelling and checking.
 
 ## Think of it like this
 <!-- bite: c4bc771c-694c-4106-92d3-d04912b34c01 -->
@@ -97,7 +97,7 @@ Try each one before you open the answer.
 
 This subject keeps data flowing reliably from where it is created to where it can be analysed: where it lives, how it moves, how it is transformed and scheduled, and how correctness is checked. Databases sit below it; analysts and modelling subjects are its customers above.
 
-**Done when** you can summarise in your own words what data engineering is for, name the route from storage to quality, and say what you will have done. Have ready before lesson 01: basic SQL, a sense of what a database does, and a picture of scattered records.
+**Done when** you can summarise in your own words what data engineering is for, name the route from storage to quality, and say what you will have done. Have ready before [[data-engineering/01-what-data-engineering-is|lesson 01]]: basic SQL, a sense of what a database does, and a picture of scattered records.
 
 **Next:** [[data-engineering/01-what-data-engineering-is|What Data Engineering Is]] — the split between running a business and analysing it, and the shape of a pipeline.
 
@@ -105,9 +105,9 @@ This subject keeps data flowing reliably from where it is created to where it ca
 <!-- bite: f86f9ed2-a1cb-4235-a0f6-fd1abea65c12 -->
 
 - [[data-engineering/index|Data Engineering]] — the subject index, with reading order and key ideas.
-- [[data-engineering/01-what-data-engineering-is|What Data Engineering Is]] — lesson 01, where the operational and analytical split is taught properly.
+- [[data-engineering/01-what-data-engineering-is|What Data Engineering Is]] — [[data-engineering/01-what-data-engineering-is|lesson 01]], where the operational and analytical split is taught properly.
 
 ## About this lesson
 <!-- bite: a6473626-9ddb-49ae-bc48-a4fc2469ab37 -->
 
-**Level:** Beginner. **Covers:** what this subject is about, its neighbours, and the route to quality. **Sources:** the Data Engineering index and lesson 01.
+**Level:** Beginner. **Covers:** what this subject is about, its neighbours, and the route to quality. **Sources:** the Data Engineering index and [[data-engineering/01-what-data-engineering-is|lesson 01]].

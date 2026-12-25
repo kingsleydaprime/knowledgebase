@@ -325,5 +325,5 @@ But two things are still missing. The app doesn't use the new repository yet, be
 ## About this lesson
 <!-- bite: 59ff40e8-fd8b-476e-920d-5ba39875b0c5 -->
 
-**Level:** Intermediate. Lesson 12, part 2 of 3 on PostgreSQL, in [[backend/frameworks/express/index|Express]]. Covers `pg.Pool`, a Postgres repository behind the same interface as the in-memory one, row mapping, parameterised queries and SQL injection, safe dynamic `UPDATE`s, and foreign-key errors as conflicts. Written against `pg` 8 and PostgreSQL 17. Split from the single "Data with PostgreSQL" lesson on 2026-12-09.
+**Level:** Intermediate. Part 2 of 3 on PostgreSQL, in [[backend/frameworks/express/index|Express]]. Covers `pg.Pool`, a Postgres repository behind the same interface as the in-memory one, row mapping, parameterised queries and SQL injection, safe dynamic `UPDATE`s, and foreign-key errors as conflicts. Written against `pg` 8 and PostgreSQL 17. Split from the single "Data with PostgreSQL" lesson on 2026-12-09.
 

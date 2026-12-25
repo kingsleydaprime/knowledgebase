@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What the production control case is
 <!-- bite: bd7ee586-4c70-4286-926b-46ff22586489 -->
 
-Lesson 27 named the eight steps. But how do you list a system's assumptions before building it? Watch steps 1 and 2 on a real case. It's a classic case, very close in style to the exam's manufacturing question, so learn its shape: the assumptions table, the logic, and the performance questions. First, a short set of rules for collecting the data.
+[[systems-simulation/27-model-building-1|Lesson 27]] named the eight steps. But how do you list a system's assumptions before building it? Watch steps 1 and 2 on a real case. It's a classic case, very close in style to the exam's manufacturing question, so learn its shape: the assumptions table, the logic, and the performance questions. First, a short set of rules for collecting the data.
 
 ## Think of it like this
 <!-- bite: 51d05754-919b-4b94-a438-b6dd04d6edb8 -->
@@ -171,7 +171,7 @@ Step 2 said "make assumptions about the distributions". Next part asks how you c
 ## Limits: the table is a teaching case, not your factory
 <!-- bite: 717cd81d-a299-41bc-a688-4d04249ef0ea -->
 
-- **Every number here is an assumption to defend.** Uniform gaps, exponential failures and a normal repair time are choices; another factory earns different ones from its own data (lessons 29–32).
+- **Every number here is an assumption to defend.** Uniform gaps, exponential failures and a normal repair time are choices; another factory earns different ones from its own data ([[systems-simulation/29-input-analysis-1|lesson 29]]–[[systems-simulation/32-collecting-and-preparing-data|lesson 32]]).
 - **Blocked production borrows a machine.** The case sends idle capacity to another product outside the model, so utilisation here understates the machine's real workload.
 - **Averages still hide timing.** Even with correct means (worked example 1), a breakdown meeting a big order is what stock‑outs are made of.
 
@@ -298,7 +298,7 @@ You can collect data properly, write a system's assumptions table and trace how 
 
 **Level:** Beginner to intermediate. **Covers:** guidelines for collecting data, the production control case, its logic and performance questions, how its parts interact, and the negative repair time assumption.
 
-**Where it sits:** lesson 28 of 49, part 2 of 2 on model building.
+**Where it sits:** part 2 of 2 on model building.
 
 **Source:** the author's own SSG 517 study notes, sections 5 and 9 (Q1). The flowchart comes from `scripts/diagrams/systems_simulation.py`.
 

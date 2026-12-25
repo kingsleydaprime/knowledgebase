@@ -9,7 +9,7 @@ id: 52e462ad-d635-4c2d-89c5-a88ffcd56daf
 ## Before you start
 <!-- bite: 3eb9b2e2-fd2a-4122-ba71-421596b2c849 -->
 
-You should be able to run a file and predict `typeof` for each kind, from [[languages/13-javascript/02-values-types-and-typeof|02 — Values, Types and typeof]]. The module files you write have been ES modules, which run in strict mode; that matters in lesson 05's string rules.
+You should be able to run a file and predict `typeof` for each kind, from [[languages/13-javascript/02-values-types-and-typeof|02 — Values, Types and typeof]]. The module files you write have been ES modules, which run in strict mode; that matters in [[languages/13-javascript/05-strings|lesson 05]]'s string rules.
 
 After this lesson you will be able to:
 
@@ -175,7 +175,7 @@ undefined
 1. **`var x = 5`**: This creates the binding in the function scope holding `undefined`, then assigns `5` at its line. Prefer `let` and `const`; `var` appears here because its behaviour must be recognised in old code.
 2. **`let y = 1` and `const z = 1`**: These create block bindings locked until their line runs. `const` additionally refuses later rebinding of the name.
 3. **`function later() {}`**: This declaration creates a fully callable binding at scope entry, usable above its line.
-4. **`catch (e)` with `e.name`**: This catches the `ReferenceError` a dead-zone read throws and prints its type name. Lesson 14 teaches errors properly.
+4. **`catch (e)` with `e.name`**: This catches the `ReferenceError` a dead-zone read throws and prints its type name. [[languages/13-javascript/14-errors-and-exceptions|Lesson 14]] teaches errors properly.
 5. **`typeof neverDeclared`**: This answers `"undefined"` for a name declared nowhere — the one `typeof` question that never throws.
 
 ## Common pitfalls and traps
@@ -185,7 +185,7 @@ undefined
 2. **Assuming `typeof` is always safe.** Inside a dead zone it throws. Probe with `typeof` only for names you believe are declared with `var` or not at all.
 3. **Treating an assigned arrow like a declaration.** `const f = () => {}` waits for its line. Hoisted callability belongs to function declarations only.
 4. **Expecting `var` to respect blocks.** It binds to the function. Code that "declares in a block, uses after" works by accident under `var` and throws under `let` — correctly.
-5. **Rebinding a `const`.** The binding cannot be pointed at a new value. Mutating the properties of a `const` object is still allowed; lesson 07 separates the two.
+5. **Rebinding a `const`.** The binding cannot be pointed at a new value. Mutating the properties of a `const` object is still allowed; [[languages/13-javascript/07-objects-and-references|lesson 07]] separates the two.
 
 ## Check your understanding
 <!-- bite: a6427298-3dd4-4c02-a8ea-6e1ea3e9ffd5 -->
@@ -316,7 +316,7 @@ Write `03-predict.mjs`: three small functions, one reading a `var` before its li
 ## Tradeoffs, limits and extensions
 <!-- bite: 9ebe9952-60eb-4eb3-87dd-517a76a1625e -->
 
-`var` survives for compatibility and still appears in older code and in lesson 09's loop trap, where its single shared binding is the point. New code in this course uses `const` for bindings that never rebind and `let` for the rest; the dead zone then does useful work, turning ordering bugs into immediate throws. Function declarations remain the hoisted, callable form, used where a helper must be visible throughout a scope.
+`var` survives for compatibility and still appears in older code and in [[languages/13-javascript/09-functions-scope-and-closures|lesson 09]]'s loop trap, where its single shared binding is the point. New code in this course uses `const` for bindings that never rebind and `let` for the rest; the dead zone then does useful work, turning ordering bugs into immediate throws. Function declarations remain the hoisted, callable form, used where a helper must be visible throughout a scope.
 
 ## Before moving on
 <!-- bite: 970051c4-5781-46bd-adb5-1f0cfa5beba7 -->
@@ -334,5 +334,5 @@ Write `03-predict.mjs`: three small functions, one reading a `var` before its li
 ## About this lesson
 <!-- bite: 1b27e38f-3904-4cfe-8520-1e5cfab9f48a -->
 
-- **Level:** Beginner. Lesson 03 of [[languages/13-javascript/index|JavaScript]]: hoisting per keyword, block scope, and the temporal dead zone.
+- **Level:** Beginner. Part of [[languages/13-javascript/index|JavaScript]]: hoisting per keyword, block scope, and the temporal dead zone.
 - Every output here was measured on the authoring machine's recorded Node. Run `node --version` where you work, record it, and run the same files against that record.

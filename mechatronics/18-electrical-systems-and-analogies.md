@@ -163,7 +163,7 @@ In **force–current**, the force becomes a current source, and everything shari
 ## How to draw any analogous circuit
 <!-- bite: 3a552722-b712-4161-99f1-c6ec13f999d8 -->
 
-Look again at the mass–spring–damper's mechanical network from lesson 14: one node, with F, M, f and K in parallel to the reference. The force–current circuit has **exactly that shape**. That is the general rule, and it makes force–current the easy one:
+Look again at the mass–spring–damper's mechanical network from [[mechatronics/14-translational-systems|lesson 14]]: one node, with F, M, f and K in parallel to the reference. The force–current circuit has **exactly that shape**. That is the general rule, and it makes force–current the easy one:
 
 1. **Force–current: copy the mechanical network.** Each node stays a node (its velocity becomes the node voltage). Each mass becomes a capacitor to ground, each damper a resistor 1/f, each spring an inductor 1/K, each force a current source.
 2. **Force–voltage: turn each node into a loop.** Each node's velocity becomes a loop (mesh) current. An element attached to one node only goes in that loop. An element joining two nodes goes in the branch **shared** by the two loops. Each force becomes a voltage source in its node's loop.
@@ -182,7 +182,7 @@ Notice that panels 2 and 3 have exactly the same shape, which is why force–cur
 ## Rotational systems: the exam's circuits
 <!-- bite: 72b3196f-9ae1-409b-93cd-d978ebe33c33 -->
 
-Every SSG 415 paper asks for the analogous circuits of the J–K–f system from lesson 16: torque T on inertia J (θ₁), shaft K to a damper f (θ₂) on a wall. Its equations, in angular velocities ω = dθ/dt, are
+Every SSG 415 paper asks for the analogous circuits of the J–K–f system from [[mechatronics/16-rotational-systems|lesson 16]]: torque T on inertia J (θ₁), shaft K to a damper f (θ₂) on a wall. Its equations, in angular velocities ω = dθ/dt, are
 
 $$J\frac{d\omega_1}{dt} + K\int(\omega_1 - \omega_2)\,dt = T, \qquad K\int(\omega_2 - \omega_1)\,dt + f\omega_2 = 0$$
 
@@ -382,6 +382,6 @@ Recap: series RLC ↔ force–voltage (L = M, R = f, C = 1/K, velocity ↔ curre
 ## About this lesson
 <!-- bite: e59168d9-eb31-49f1-904e-def01281c6ec -->
 
-**Level:** calculus and basic circuit laws. It covers the R, L and C elements, the series and parallel RLC equations, the force–voltage and force–current analogies and how each is derived, the drawing rules, and the exam's torque–voltage and torque–current circuits. It is lesson 18, the first of section D (electrical analogies). The analogy mappings are checked numerically in `scripts/diagrams/mechatronics_models.py`.
+**Level:** calculus and basic circuit laws. It covers the R, L and C elements, the series and parallel RLC equations, the force–voltage and force–current analogies and how each is derived, the drawing rules, and the exam's torque–voltage and torque–current circuits. It is the first of section D (electrical analogies). The analogy mappings are checked numerically in `scripts/diagrams/mechatronics_models.py`.
 
 **Source:** University of Lagos SSG 415 "Mathematical Models of Physical Systems" whiteboard notes (electrical systems, analogous systems table, Examples 1 and 2), Dr J. Ogbemhe's handwritten lecture slides (electrical, analogous and mechanical systems), SSG 415 Quiz 2, and the exam question banks (2020/21 and 2023/24 Question 2iii; 2025/26 Question 2b–c).

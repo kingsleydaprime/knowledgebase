@@ -16,7 +16,7 @@ By the end of this lesson you can:
 - say what R is for: statistics, data and simulation, rather than apps or websites;
 - name the route through this subject, from setting up R through vectors and data frames, sampling, probability and fitting models, to the capstone;
 - say what you will build: Logwatch, an R program that counts, simulates, fits and reports;
-- know what to have ready before lesson 01, which installs R and RStudio.
+- know what to have ready before [[languages/12-r/01-installing-and-setting-up-r|lesson 01]], which installs R and RStudio.
 
 ## What R is
 <!-- bite: f6676c9e-f6f6-4ebb-be25-e07acafea9ef -->
@@ -32,18 +32,18 @@ R is used in universities, medicine, banks and government statistics offices. It
 
 Think of a lab bench already stocked for one kind of experiment. The scales, the measuring cylinders and the record book are on the bench before you arrive, so you start measuring at once instead of building the equipment. R is that bench for statistics: the tools for summarising, sampling and fitting are already laid out.
 
-**Where the analogy stops working.** A bench is only good for its one experiment. R is a full programming language too, with loops, functions and files, so you can build your own tools on the bench when the stocked ones are not enough. Lesson 03 teaches that part.
+**Where the analogy stops working.** A bench is only good for its one experiment. R is a full programming language too, with loops, functions and files, so you can build your own tools on the bench when the stocked ones are not enough. [[languages/12-r/03-control-structures-functions-and-the-apply-family|Lesson 03]] teaches that part.
 
 ## The key ideas, before you start
 <!-- bite: 57fe7dff-cd3f-452e-92b0-ddf44dcfbbfa -->
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Everything is a vector.** A single number is a vector of length one, and vectors count from 1 (lesson 02).
-2. **A data frame holds a table.** Columns are reached by name and rows by position, like a spreadsheet (lesson 02).
-3. **Work on whole vectors at once.** Adding two vectors adds them item by item, and the apply family runs a function across a whole collection without a loop (lessons 02 and 03).
-4. **Randomness can be simulated.** R draws samples from distributions, so you can test an idea many times over (lessons 04 and 05).
-5. **Models are fitted to real data.** You describe a relationship, R fits it, and you read how well it fits (lesson 06).
+1. **Everything is a vector.** A single number is a vector of length one, and vectors count from 1 ([[languages/12-r/02-vectors-and-data-frames|lesson 02]]).
+2. **A data frame holds a table.** Columns are reached by name and rows by position, like a spreadsheet ([[languages/12-r/02-vectors-and-data-frames|lesson 02]]).
+3. **Work on whole vectors at once.** Adding two vectors adds them item by item, and the apply family runs a function across a whole collection without a loop ([[languages/12-r/02-vectors-and-data-frames|lesson 02]] and [[languages/12-r/03-control-structures-functions-and-the-apply-family|lesson 03]]).
+4. **Randomness can be simulated.** R draws samples from distributions, so you can test an idea many times over ([[languages/12-r/04-sampling-from-distributions|lesson 04]] and [[languages/12-r/05-probability-ideas-in-r|lesson 05]]).
+5. **Models are fitted to real data.** You describe a relationship, R fits it, and you read how well it fits ([[languages/12-r/06-modelling-real-data|lesson 06]]).
 
 ## What you'll learn in this subject
 <!-- bite: 08c8ab3e-f2ba-46e7-bf91-7c8b500dbe7a -->
@@ -61,7 +61,7 @@ Then a three-part capstone, [[languages/12-r/07-capstone-1-parsing-and-aggregati
 
 By the end you should be able to take a table of numbers, say what it shows, test an idea about it by simulation, and fit and check a simple model.
 
-**Have ready for lesson 01:** a computer where you can install programs (Windows, macOS or Linux), and about half an hour. Lesson 01 installs R and RStudio; nothing needs installing before it.
+**Have ready for [[languages/12-r/01-installing-and-setting-up-r|lesson 01]]:** a computer where you can install programs (Windows, macOS or Linux), and about half an hour. [[languages/12-r/01-installing-and-setting-up-r|Lesson 01]] installs R and RStudio; nothing needs installing before it.
 
 ## Check your understanding
 <!-- bite: d0dbd86f-a355-498f-9066-e5bae30c8059 -->
@@ -116,4 +116,4 @@ Done when you can say, in your own words, what R is for, what working on whole c
 ## About this lesson
 <!-- bite: c282784d-90d8-4737-832c-a1009446002a -->
 
-**Level:** Beginner. **Covers:** what R is for, the route through the subject and its capstone, and what to have ready before lesson 01. **Sources:** the R subject index, its lessons, and r-project.org (about R, CRAN).
+**Level:** Beginner. **Covers:** what R is for, the route through the subject and its capstone, and what to have ready before [[languages/12-r/01-installing-and-setting-up-r|lesson 01]]. **Sources:** the R subject index, its lessons, and r-project.org (about R, CRAN).

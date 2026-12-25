@@ -20,7 +20,7 @@ By the end of this lesson you can:
 ## What interest factors are
 <!-- bite: 2cf8129b-f44c-456d-a886-ad7821785b66 -->
 
-In lesson 05, a customer paid ₦1,000 a year for 5 years. We divided five times and added five answers, just to get ₦3,791. If it were 30 years, you would divide 30 times. Who has that strength?
+In [[engineering-economics/05-time-value-of-money-2|lesson 05]], a customer paid ₦1,000 a year for 5 years. We divided five times and added five answers, just to get ₦3,791. If it were 30 years, you would divide 30 times. Who has that strength?
 
 But look at ₦3,791 again. It is 1,000 × 3.791. If the customer paid ₦2,000 a year, it would be 2,000 × 3.791. So keep the 3.791, and you never have to do that long work again. That number is an interest factor.
 
@@ -71,7 +71,7 @@ You get the number from a formula, or from the interest tables at the back of a 
 ## Single amounts: F/P and P/F
 <!-- bite: a961e671-9917-4e97-b46a-85dd0ef3df57 -->
 
-You already know these two from lesson 05. Now they get names:
+You already know these two from [[engineering-economics/05-time-value-of-money-2|lesson 05]]. Now they get names:
 
 | You want | You have | Factor | Formula |
 | --- | --- | --- | --- |
@@ -192,7 +192,7 @@ It ends at exactly zero! This table is called an **amortisation schedule**.
 
 ![Three equal payments of 133,100 naira. The interest part falls from 33,100 to 23,100 to 12,100, so the part that pays the loan rises from 100,000 to 110,000 to 121,000.](images/ecn451-amortisation.svg)
 
-In lesson 04 the payments got smaller each year. Here they stay equal, and only the mixture inside them changes.
+In [[engineering-economics/04-time-value-of-money-1|lesson 04]] the payments got smaller each year. Here they stay equal, and only the mixture inside them changes.
 
 ## Worked example 4: saving every year, using F/A
 <!-- bite: 119ab999-bb2a-4243-8279-c70c6486f24a -->

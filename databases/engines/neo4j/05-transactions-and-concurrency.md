@@ -30,19 +30,19 @@ You need:
 
 Two tills place the same order at once, or one transaction creates an order and then thinks better of it — what does Neo4j undo, what does it refuse, and where does MERGE quietly duplicate? A rollback discards everything the transaction wrote, uncommitted work is invisible to other transactions, and conflicting concurrent writes to the same node surface as a locking refusal the caller retries — the optimistic shape: proceed assuming no rival, be refused honestly if one interfered. This is the ACID promise the host subject defines, kept by a graph engine whose conflicts are per-node rather than per-version-chain.
 
-Two graph-native tools carry the lesson. **`MERGE`** is find-then-create fused into one clause: match the pattern if it exists, create it if not, with `ON CREATE` and `ON MATCH` hooks — an upsert whose race window (two transactions both finding nothing) lessons 04's unique constraint exists to close. And the **guarded write**: one statement whose `MATCH` and `WHERE` require the world to be a certain way (the dish still holds enough portions) before any `SET` or `CREATE` fires, making check-and-act a single pattern rather than a hopeful sequence.
+Two graph-native tools carry the lesson. **`MERGE`** is find-then-create fused into one clause: match the pattern if it exists, create it if not, with `ON CREATE` and `ON MATCH` hooks — an upsert whose race window (two transactions both finding nothing) [[databases/engines/neo4j/04-indexes|lesson 04]]'s unique constraint exists to close. And the **guarded write**: one statement whose `MATCH` and `WHERE` require the world to be a certain way (the dish still holds enough portions) before any `SET` or `CREATE` fires, making check-and-act a single pattern rather than a hopeful sequence.
 
 ## Think of it like this
 <!-- bite: e5244b2e-78dc-4387-8226-97b1427699e9 -->
 
-Think of an explicit transaction as filling in Mama Put's order form on a carbon-copy pad: several lines written while the pad is open, and nothing reaches the kitchen until the sheet is torn off whole at `COMMIT`. Tear it up instead (`ROLLBACK`) and the kitchen never saw any line. `MERGE` is the form's "find this customer's card or start a new one" box: handy, until two clerks both start a new card for the same new customer in the same minute — which is why the phone-number rule from lesson 04 is painted on that box.
+Think of an explicit transaction as filling in Mama Put's order form on a carbon-copy pad: several lines written while the pad is open, and nothing reaches the kitchen until the sheet is torn off whole at `COMMIT`. Tear it up instead (`ROLLBACK`) and the kitchen never saw any line. `MERGE` is the form's "find this customer's card or start a new one" box: handy, until two clerks both start a new card for the same new customer in the same minute — which is why the phone-number rule from [[databases/engines/neo4j/04-indexes|lesson 04]] is painted on that box.
 
 **Where the picture stops working.** Paper corners do not lock each other. Neo4j transactions that touch the same node's properties conflict at commit and one is refused with a retryable error (written-not-run wording, queued live), rather than queuing politely behind the other. And a single statement's implicit transaction commits on its own success: a second statement's failure cannot recall the first, carbon pad or no. The worked examples count landings under exactly those rules.
 
 ## Where we stopped
 <!-- bite: c22ccd96-76ec-4f19-b367-e2dfa34f869a -->
 
-Lesson 04 ended with arrival structures declared and a unique constraint painted on `(Customer, phone)`. The seeded graph still holds 26 nodes and 23 relationships, untouched by writes. This lesson performs the subject's first real writes — an order placed, rolled back, raced and guarded — on that graph.
+[[databases/engines/neo4j/04-indexes|Lesson 04]] ended with arrival structures declared and a unique constraint painted on `(Customer, phone)`. The seeded graph still holds 26 nodes and 23 relationships, untouched by writes. This lesson performs the subject's first real writes — an order placed, rolled back, raced and guarded — on that graph.
 
 ## Terms used in this lesson
 <!-- bite: 1ece9bcd-19a3-46e7-b140-13f31bdec5ad -->
@@ -56,7 +56,7 @@ Lesson 04 ended with arrival structures declared and a unique constraint painted
 ## 1. Implicit transactions: one statement, one promise
 <!-- bite: f3e9e885-4129-41c0-9a95-83996b9f8397 -->
 
-Every standalone Cypher statement in the Browser or cypher-shell runs in its own transaction: succeed and it commits, fail and it rolls back its own partial writes. Two consecutive statements are two promises, not one — the second failing leaves the first landed. That is the right default for lesson 03's reads and single writes, and the wrong tool the moment several writes must stand or fall together, which is the next section's whole reason for existing.
+Every standalone Cypher statement in the Browser or cypher-shell runs in its own transaction: succeed and it commits, fail and it rolls back its own partial writes. Two consecutive statements are two promises, not one — the second failing leaves the first landed. That is the right default for [[databases/engines/neo4j/03-querying|lesson 03]]'s reads and single writes, and the wrong tool the moment several writes must stand or fall together, which is the next section's whole reason for existing.
 
 ```cypher
 CREATE (:Order {id: 9, status: 'pending', totalNaira: 4000})
@@ -75,7 +75,7 @@ CREATE (:Order {id: 9, status: 'pending', totalNaira: 4000})
 ROLLBACK
 ```
 
-Between `BEGIN` and the closing verb, the transaction's writes are its own private draft: other connections see the seeded $8$ orders, not the draft $9$th. `ROLLBACK` tears the sheet up — Order count returns to $8$, nothing landed. Replace `ROLLBACK` with `COMMIT` and $9$ stands, with its accompanying writes if they were drafted inside the same bracket. Drivers expose the same bracket as `executeWrite`/`executeRead` work units (lesson 10); the shell's verbs are the same promise spelled for hands.
+Between `BEGIN` and the closing verb, the transaction's writes are its own private draft: other connections see the seeded $8$ orders, not the draft $9$th. `ROLLBACK` tears the sheet up — Order count returns to $8$, nothing landed. Replace `ROLLBACK` with `COMMIT` and $9$ stands, with its accompanying writes if they were drafted inside the same bracket. Drivers expose the same bracket as `executeWrite`/`executeRead` work units ([[databases/engines/neo4j/10-from-a-backend|lesson 10]]); the shell's verbs are the same promise spelled for hands.
 
 ## 3. MERGE: find-then-create, and the race it opens
 <!-- bite: 354376a9-9143-4555-9dbe-677ab009edae -->
@@ -89,7 +89,7 @@ ON MATCH SET c.lastSeen = datetime()
 RETURN c
 ```
 
-Single-threaded, this is a clean upsert: Ada's phone matches her seed node and the Customer count stays $5$. Concurrently, it is two-phase by nature: transaction A looks up, finds nothing, prepares to create; transaction B does the same against the same uncommitted nothing; both create. Two nodes, one phone — unless lesson 04's unique constraint stands on `(Customer, phone)`, in which case the second commit refuses and the loser retries into a match. The pattern is the lesson: `MERGE` is safe to trust exactly when a constraint owns its find key.
+Single-threaded, this is a clean upsert: Ada's phone matches her seed node and the Customer count stays $5$. Concurrently, it is two-phase by nature: transaction A looks up, finds nothing, prepares to create; transaction B does the same against the same uncommitted nothing; both create. Two nodes, one phone — unless [[databases/engines/neo4j/04-indexes|lesson 04]]'s unique constraint stands on `(Customer, phone)`, in which case the second commit refuses and the loser retries into a match. The pattern is the lesson: `MERGE` is safe to trust exactly when a constraint owns its find key.
 
 ## 4. Guarded writes: the condition rides the pattern
 <!-- bite: f1fae361-370d-4e2a-85ba-8dcb352ed11f -->
@@ -123,7 +123,7 @@ Suya platter starts at $11$ portions in the seed. The guard $11 \ge 3$ holds, so
 
 $$\text{orders after} = \mathbf{8}$$
 
-Nothing landed, no payment stub, no orphan relationship: rollback is the transaction's eraser, unlike lesson 03's deletes which are new writes. Swap `ROLLBACK` for `COMMIT` and the same draft lands at $9$ — the bracket, not the statements, decides.
+Nothing landed, no payment stub, no orphan relationship: rollback is the transaction's eraser, unlike [[databases/engines/neo4j/03-querying|lesson 03]]'s deletes which are new writes. Swap `ROLLBACK` for `COMMIT` and the same draft lands at $9$ — the bracket, not the statements, decides.
 
 ![A timeline shows BEGIN drafting order nine, rollback discarding it, and the order count staying at eight.](images/neo-05-explicit-transaction.svg)
 
@@ -143,11 +143,11 @@ Nothing landed, no payment stub, no orphan relationship: rollback is the transac
 
 $$5 + 1 + 1 = \mathbf{7 \text{ Customers}}$$
 
-Two nodes now answer to one phone, and every later phone lookup is ambiguous. With lesson 04's constraint live, the second commit refuses and its retry `MERGE`s into the first node:
+Two nodes now answer to one phone, and every later phone lookup is ambiguous. With [[databases/engines/neo4j/04-indexes|lesson 04]]'s constraint live, the second commit refuses and its retry `MERGE`s into the first node:
 
 $$5 + 1 = \mathbf{6}$$
 
-One flow must first be made safe by the structure of lesson 04; `MERGE` alone, however tidy its spelling, does not close its own race.
+One flow must first be made safe by the structure of [[databases/engines/neo4j/04-indexes|lesson 04]]; `MERGE` alone, however tidy its spelling, does not close its own race.
 
 ![Boxes show two concurrent MERGE transactions both creating a customer for one phone, modelled as seven customers without a constraint.](images/neo-05-merge-race.svg)
 
@@ -198,11 +198,11 @@ $$\text{Customers} = \mathbf{5 \text{ (unchanged)}}$$
 ## Common pitfalls
 <!-- bite: 309bf62b-c8b8-4534-aa1c-28baeab06883 -->
 
-1. **Expecting two statements to commit as one by default.** Implicit means per-statement. An order created in statement one and its payment in a failing statement two leave a landed order with no payment. Bracket with an explicit transaction (lesson 10's `executeWrite`) when the writes must stand together.
-2. **Trusting MERGE without owning its key.** Find-then-create races duplicate under concurrency (worked example 2). `MERGE` by phone is a promise only with lesson 04's unique constraint underneath it.
+1. **Expecting two statements to commit as one by default.** Implicit means per-statement. An order created in statement one and its payment in a failing statement two leave a landed order with no payment. Bracket with an explicit transaction ([[databases/engines/neo4j/10-from-a-backend|lesson 10]]'s `executeWrite`) when the writes must stand together.
+2. **Trusting MERGE without owning its key.** Find-then-create races duplicate under concurrency (worked example 2). `MERGE` by phone is a promise only with [[databases/engines/neo4j/04-indexes|lesson 04]]'s unique constraint underneath it.
 3. **Reading then writing across trips for portions.** Two tills read $5$, both pass a client-side check for $3$, portions land at $-1$. Guard inside one statement (worked example 3) or let optimistic refusal retry you.
 4. **Treating a commit refusal as corruption.** A refused loser under optimistic locking is the design working: nothing partial landed. Retry from fresh reads; do not resend the stale write blindly.
-5. **Using ROLLBACK as a delete strategy.** Rollback erases only uncommitted drafts. Against committed history it does nothing; lesson 03's counted deletes are the tool there.
+5. **Using ROLLBACK as a delete strategy.** Rollback erases only uncommitted drafts. Against committed history it does nothing; [[databases/engines/neo4j/03-querying|lesson 03]]'s counted deletes are the tool there.
 6. **Writing BEGIN in the Browser and panicking at its shape.** Explicit-transaction verbs in interactive tools are spelled per tool and queued live here; the promise (draft invisible, commit lands whole, rollback discards whole) is the portable part.
 
 ## Limits: where this lesson bends
@@ -241,7 +241,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   $\mathbf{7}$: both find nothing pre-commit and both create. The constraint from lesson 04 is what lands $6$ instead — worked example 2.
+   $\mathbf{7}$: both find nothing pre-commit and both create. The constraint from [[databases/engines/neo4j/04-indexes|lesson 04]] is what lands $6$ instead — worked example 2.
    </details>
 
 3. <!-- q: mcq id="43a7b742" -->
@@ -305,11 +305,11 @@ Fresh numbers, same methods as the worked examples.
    </details>
 
 3. <!-- q: open id="9e184218" -->
-   A team MERGEs customers by email with no unique constraint and reports duplicate customer nodes after a launch day. Explain the mechanism and name the lesson 04 fix.
+   A team MERGEs customers by email with no unique constraint and reports duplicate customer nodes after a launch day. Explain the mechanism and name the [[databases/engines/neo4j/04-indexes|lesson 04]] fix.
 
    <details><summary>Answer</summary>
 
-   Model answer: concurrent transactions each found no email node and each created one ($5 \to 7$ shape, worked example 2). Fix: declare the unique constraint on `(Customer, phone)`-style key (here email) so the second commit refuses and retries into a match — lesson 04 section 3.
+   Model answer: concurrent transactions each found no email node and each created one ($5 \to 7$ shape, worked example 2). Fix: declare the unique constraint on `(Customer, phone)`-style key (here email) so the second commit refuses and retries into a match — [[databases/engines/neo4j/04-indexes|lesson 04]] section 3.
    </details>
 
 4. <!-- q: open id="d0fce9b4" -->
@@ -355,4 +355,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 9905ce68-0baa-4b50-9604-b88ef22ca6ed -->
 
-**Level:** Intermediate. Lesson 05 of the Neo4j subject. Covers implicit per-statement transactions, explicit `BEGIN`…`COMMIT`/`ROLLBACK` in cypher-shell, `MERGE` semantics with `ON CREATE`/`ON MATCH` and its duplicate-under-concurrency trap (modelled $5 \to 7$ customers without lesson 04's unique constraint, $5 \to 6$ with it), optimistic-locking refusals, and guarded writes for the portions take in graph terms (Suya $11$, take $3$ to $8$, take $99$ refused). Folded from the former NoSQL reference §6.3 `MERGE` patterns, adapted to Mama Put's portions problem and credited here in plain text rather than copied. **Written-not-run:** no `neo4j:5` image was present locally and nothing was pulled, so shell verbs, conflict wording and both traces are written shapes; landing counts are asserted by the Python model in `scripts/diagrams/db_engines_neo4j.py` and queued for the first live two-connection run.
+**Level:** Intermediate. Part of the Neo4j subject. Covers implicit per-statement transactions, explicit `BEGIN`…`COMMIT`/`ROLLBACK` in cypher-shell, `MERGE` semantics with `ON CREATE`/`ON MATCH` and its duplicate-under-concurrency trap (modelled $5 \to 7$ customers without [[databases/engines/neo4j/04-indexes|lesson 04]]'s unique constraint, $5 \to 6$ with it), optimistic-locking refusals, and guarded writes for the portions take in graph terms (Suya $11$, take $3$ to $8$, take $99$ refused). Folded from the former NoSQL reference §6.3 `MERGE` patterns, adapted to Mama Put's portions problem and credited here in plain text rather than copied. **Written-not-run:** no `neo4j:5` image was present locally and nothing was pulled, so shell verbs, conflict wording and both traces are written shapes; landing counts are asserted by the Python model in `scripts/diagrams/db_engines_neo4j.py` and queued for the first live two-connection run.

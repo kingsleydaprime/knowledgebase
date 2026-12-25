@@ -33,7 +33,7 @@ Think of franchise shops built from one operations manual. Every shop copies the
 ## Where we stopped
 <!-- bite: 36af9bc8-b575-47dc-adc4-e9554549e75f -->
 
-`mama-till/src/MamaTill.sol` holds v4: one flat file carrying the owner check, the pause flag, the reentrancy guard, the totals, the credited balances and three events. Nothing is reused yet — every role lives inside `MamaTill` itself. Step 1 splits the roles into base contracts and recombines them, and the slot numbers from lesson 03 must not move while that happens.
+`mama-till/src/MamaTill.sol` holds v4: one flat file carrying the owner check, the pause flag, the reentrancy guard, the totals, the credited balances and three events. Nothing is reused yet — every role lives inside `MamaTill` itself. Step 1 splits the roles into base contracts and recombines them, and the slot numbers from [[languages/15-solidity/03-storage-memory-calldata|lesson 03]] must not move while that happens.
 
 ## Terms used in this lesson
 <!-- bite: 3df6170a-ed56-42a0-a948-8c43e33ee413 -->
@@ -96,7 +96,7 @@ abstract contract GuardedTill is PausableTill, OwnableTill { /* hook lives here 
 contract MamaTillRoles is GuardedTill { /* entry points as in v4 */ }
 ```
 
-Nothing here is compiled for this lesson, and the variable declarations stay in the same relative order, so slots $0$ to $5$ from lesson 03 keep their numbers. Worked example 2 computes the order of this diamond.
+Nothing here is compiled for this lesson, and the variable declarations stay in the same relative order, so slots $0$ to $5$ from [[languages/15-solidity/03-storage-memory-calldata|lesson 03]] keep their numbers. Worked example 2 computes the order of this diamond.
 
 **Done when** your fragment shows the five contracts, the bases declared most base-like first, and a note that no slot moved.
 

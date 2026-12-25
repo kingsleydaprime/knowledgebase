@@ -19,7 +19,7 @@ By the end of this lesson you can:
 1. Say what building a server in C yourself is for, in your own words.
 2. Name the route through sections 01 to 08, and say what each section covers.
 3. Say what you will build: the Mama Put API, a food-ordering backend, from a first server to a production system.
-4. Say what to have ready before lesson 001, which sets up the C toolchain, an editor and curl, the Mama Put project, and Docker with the PostgreSQL image, each with a check that it works.
+4. Say what to have ready before [[backend/frameworks/c-sockets/01-getting-set-up/001-installing-and-setting-up-c-sockets|lesson 001]], which sets up the C toolchain, an editor and curl, the Mama Put project, and Docker with the PostgreSQL image, each with a check that it works.
 
 ## What building it yourself is
 <!-- bite: 29d0d7ff-0e63-4d79-8fd5-337b88fd8e64 -->
@@ -42,11 +42,11 @@ The analogy stops at the toolbox. A C server is a program, not a house, and its 
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **A server is a loop that accepts connections.** It waits for a caller, reads the request, writes a reply and goes back to waiting (lesson 002).
-2. **Know when not to use C.** C gives speed and control, but most backends are safer and faster to build in another language (lesson 004).
-3. **A route sends each request to one handler.** The address and method, such as asking for the menu, decide which function runs, and that function sends back the reply (lesson 005).
-4. **In C, every byte is yours to check.** Nothing stops a request from being longer than you expected, so every length is checked before it is copied, and parsing HTTP is where most C server bugs live (lesson 006).
-5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 018 and 019).
+1. **A server is a loop that accepts connections.** It waits for a caller, reads the request, writes a reply and goes back to waiting ([[backend/frameworks/c-sockets/02-the-core-backend/002-the-accept-loop-and-event-loops|lesson 002]]).
+2. **Know when not to use C.** C gives speed and control, but most backends are safer and faster to build in another language ([[backend/frameworks/c-sockets/02-the-core-backend/004-when-not-to-use-c|lesson 004]]).
+3. **A route sends each request to one handler.** The address and method, such as asking for the menu, decide which function runs, and that function sends back the reply ([[backend/frameworks/c-sockets/02-the-core-backend/005-routing|lesson 005]]).
+4. **In C, every byte is yours to check.** Nothing stops a request from being longer than you expected, so every length is checked before it is copied, and parsing HTTP is where most C server bugs live ([[backend/frameworks/c-sockets/02-the-core-backend/006-parsing-http-safely|lesson 006]]).
+5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment ([[backend/frameworks/c-sockets/02-the-core-backend/018-transactions-and-isolation-1|lesson 018]] and [[backend/frameworks/c-sockets/02-the-core-backend/019-transactions-and-isolation-2|lesson 019]]).
 
 ## What you'll learn in this subject
 <!-- bite: d336e8fb-2ad9-428f-af93-a5411c28fae1 -->

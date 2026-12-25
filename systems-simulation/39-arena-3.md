@@ -20,14 +20,14 @@ After this lesson you will be able to:
 ## What the bank model is
 <!-- bite: f324629e-3cf5-4070-a8f1-c159237e2a82 -->
 
-Lesson 38 wrote the bank as pseudo-code. But can three modules really run a whole bank queue? This is the exam's Arena question (Q6, 2025/26) worked through: a bank with one teller. It builds the model from the pseudo-code of lesson 38, sets up the run, then does what lesson 34 called comparison with known results: checking the output against a formula.
+[[systems-simulation/38-arena-2|Lesson 38]] wrote the bank as pseudo-code. But can three modules really run a whole bank queue? This is the exam's Arena question (Q6, 2025/26) worked through: a bank with one teller. It builds the model from the pseudo-code of [[systems-simulation/38-arena-2|lesson 38]], sets up the run, then does what [[systems-simulation/34-verification-and-validation-2|lesson 34]] called comparison with known results: checking the output against a formula.
 
 ## Think of it like this
 <!-- bite: 50496254-5f05-4b00-9309-64ce45d8a7b8 -->
 
 Think of a single‑lane bridge with a toll booth. Cars appear at one end, queue at the barrier, pay, cross, and vanish at the far end. The booth operator is the resource, the payment is the service, and the whole bridge's behaviour is just: arrivals, queue, service, departure — three stations' worth of logic.
 
-Arena's bank model is that bridge with the toll booth replaced by a teller: CREATE is the near end, PROCESS the booth, DISPOSE the far end. **Where the analogy stops working.** Cars cross at a toll booth's pace whatever the queue, while a teller's service time here is drawn from a normal distribution each visit — randomness lesson 38's calendar then has to schedule entity by entity.
+Arena's bank model is that bridge with the toll booth replaced by a teller: CREATE is the near end, PROCESS the booth, DISPOSE the far end. **Where the analogy stops working.** Cars cross at a toll booth's pace whatever the queue, while a teller's service time here is drawn from a normal distribution each visit — randomness [[systems-simulation/38-arena-2|lesson 38]]'s calendar then has to schedule entity by entity.
 
 ## Terms used in building the bank
 <!-- bite: 2eac612e-e74f-49c9-817b-06b5e68cf5de -->
@@ -51,7 +51,7 @@ Inter-arrival times are exponential with mean 5 minutes. Service times are norma
 ## Worked example 1: building the bank in seven steps
 <!-- bite: 0aae7f7c-c6dc-4d30-8c1a-4788f57a860a -->
 
-**Setup.** Build lesson 38's pseudo‑code for the exam bank — `EXPO(5)` arrivals, `NORM(4, 1)` service, one teller — module by module.
+**Setup.** Build [[systems-simulation/38-arena-2|lesson 38]]'s pseudo‑code for the exam bank — `EXPO(5)` arrivals, `NORM(4, 1)` service, one teller — module by module.
 
 1. **Drag and connect:** CREATE, PROCESS, DISPOSE in that order from Basic Process.
 2. **Fill CREATE and PROCESS:** EXPO mean $5$ minutes in; PROCESS action Seize, Delay, Release with the teller resource and delay expression `NORM(4, 1)`.
@@ -79,14 +79,14 @@ The finished model is three connected modules.
 
 **Setup.** Decide the three run parameters before pressing Run.
 
-1. **Replication length = the real opening hours:** the bank closes, so this is terminating (lesson 36) — no warm‑up, each run starts as the real day starts.
+1. **Replication length = the real opening hours:** the bank closes, so this is terminating ([[systems-simulation/36-output-analysis|lesson 36]]) — no warm‑up, each run starts as the real day starts.
 2. **Replications $10$–$30$:** independent runs forming the random sample whose mean and half‑width the report shows.
 3. **Base time units = minutes:** matching the model's units, so no hours‑for‑minutes mix‑up in the report.
 
 ## Worked example 2 continued: run parameters
 <!-- bite: db4fed47-ec7b-4d08-bd1d-51d4d992e53f -->
 
-1. **Replication length:** the bank closes, so use its real opening hours. That makes it a terminating simulation (lesson 36). For long-run behaviour you would use a very long run and a warm-up period instead.
+1. **Replication length:** the bank closes, so use its real opening hours. That makes it a terminating simulation ([[systems-simulation/36-output-analysis|lesson 36]]). For long-run behaviour you would use a very long run and a warm-up period instead.
 2. **Number of replications:** each is an independent run, so the results form a random sample. Ten to thirty is a typical minimum.
 3. **Base time units:** match the model's units, so reports come out in minutes.
 
@@ -157,7 +157,7 @@ The bank has one path through it. Real systems branch: some customers are turned
 <!-- bite: 5347634b-4b64-4aaa-b493-9cbdbbaa408b -->
 
 - **The formula check covers only means.** Pollaczek‑Khinchine predicts average wait and queue length for M/G/1; maxima and percentiles still need the simulation's own statistics.
-- **PK assumes its queue.** Exponential arrivals, one server, infinite capacity and population — lesson 17's warnings apply unchanged.
+- **PK assumes its queue.** Exponential arrivals, one server, infinite capacity and population — [[systems-simulation/17-the-mmc-queue|lesson 17]]'s warnings apply unchanged.
 - **Run settings are part of the model.** Wrong base units or a steady‑state length on a terminating bank (worked example 2) corrupt correct modules silently.
 
 ## Check your understanding
@@ -282,7 +282,7 @@ You can build, run and check a single-server queue in Arena. **Next:** [[systems
 
 **Level:** Intermediate. **Covers:** building the M/G/1 bank queue in Arena, run parameters, output measures, and the utilisation and Pollaczek-Khinchine checks.
 
-**Where it sits:** lesson 39 of 49, part 3 of 4 on Arena.
+**Where it sits:** part 3 of 4 on Arena.
 
 **Source:** the author's own SSG 517 study notes, sections 8 and 9 (Q6). The Pollaczek-Khinchine check was added in the study notes, not the class notes. The flowchart comes from `scripts/diagrams/systems_simulation.py`.
 

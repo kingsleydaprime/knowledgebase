@@ -53,7 +53,7 @@ Indexes 1 built indexes by hand from sets and sorted sets. What does each one an
 
 **Formula.** Orders examined by per-customer set $= |customer\ orders|$; by scan $= |all\ orders|$. Ada's canonical orders are 1, 2 and 8.
 
-**Knowns:** eight canonical orders; Ada Okafor holds orders 1 (Jollof, ready), 2 (Suya, collected) and 8 (Moi moi, collected). The set membership commands were scratch-verified in lesson 02's shapes.
+**Knowns:** eight canonical orders; Ada Okafor holds orders 1 (Jollof, ready), 2 (Suya, collected) and 8 (Moi moi, collected). The set membership commands were scratch-verified in [[databases/engines/redis/02-modelling-the-data-1|lesson 02]]'s shapes.
 
 **Want:** keys examined by scan, and by her set $= ?$
 
@@ -76,7 +76,7 @@ Indexes 1 built indexes by hand from sets and sorted sets. What does each one an
 ## Worked example 4 continued: the crash between the writes
 <!-- bite: 579c7234-1861-49d5-b3d8-de3e8ffc9b9e -->
 
-**Put in the values:** both tag writes are missing, so the dish is absent from `tag:rice` and `tag:party` while its hash exists — stale by $\mathbf{2}$ tray entries for one dish ($t = 2$, the rice-and-party dish from the seed). The rice question now answers 2 dishes while the menu can display 3 rice forms if asked by id: the tray and shelf disagree by exactly the interrupted writes. This is a modelled crash in Python (no process was killed mid-write for this count); the fix shapes are the pipeline, the atomic Lua write of lesson 08, and the periodic rebuild from PostgreSQL of section 5.
+**Put in the values:** both tag writes are missing, so the dish is absent from `tag:rice` and `tag:party` while its hash exists — stale by $\mathbf{2}$ tray entries for one dish ($t = 2$, the rice-and-party dish from the seed). The rice question now answers 2 dishes while the menu can display 3 rice forms if asked by id: the tray and shelf disagree by exactly the interrupted writes. This is a modelled crash in Python (no process was killed mid-write for this count); the fix shapes are the pipeline, the atomic Lua write of [[databases/engines/redis/08-transactions-and-concurrency-1|lesson 08]], and the periodic rebuild from PostgreSQL of section 5.
 
 ![The gap a crash can leave between a dish write and its tag writes: stale by the unwritten entries.](images/rd-04-dual-write.svg)
 
@@ -85,7 +85,7 @@ Indexes 1 built indexes by hand from sets and sorted sets. What does each one an
 
 1. **Waiting for `CREATE INDEX`.** Core Redis has none to wait for. Every question needs a named structure or a scan budget, decided at modelling time.
 2. **Maintaining the tray on some write paths only.** A dish edited through an admin path that skips the `SADD` is invisible to the tag question forever. Secondary writes belong in the one write function every path uses.
-3. **Reading the tray and trusting it absolutely.** Between the dual writes, the tray can be stale by the in-flight writes. If the business question cannot tolerate that window, the writes must be one Lua script (lesson 08).
+3. **Reading the tray and trusting it absolutely.** Between the dual writes, the tray can be stale by the in-flight writes. If the business question cannot tolerate that window, the writes must be one Lua script ([[databases/engines/redis/08-transactions-and-concurrency-1|lesson 08]]).
 4. **Promising the search module's answers from core.** Naming the module exception in design docs while running the pinned core image is how "the index" becomes a scan in production.
 5. **Naming keys by entity instead of by question.** `orders` holding everything forces scans; `cust:ada:orders` answers natively. Prefixes are the query plan.
 6. **Skipping `SISMEMBER` checks into scans.** Membership of one id in one set is one command; re-deriving it by reading every member invents the scan the set exists to remove.
@@ -172,4 +172,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 5d69d928-8f98-4f8c-b458-89e248d529aa -->
 
-**Level:** Beginner. Lesson 07 of the Redis subject, part 2 of 2 on indexes. Covers the absence of native secondary indexes in core Redis (with the separate search module named as an exception outside the pinned image), key naming after the lookup path, tag sets and per-customer sets as secondary structures, a sorted set by price for range questions, and the dual-write maintenance bill with its stale-by-$t$ crash window. Folded from the former NoSQL reference section 4.2's set and sorted-set passages (set algebra, `ZRANGEBYSCORE` and `ZCOUNT` shapes) and section 2.2's key-naming framing from the home lesson's territory, adapted to Mama Put and credited here rather than copied. Checked on scratch Redis 7.4.9 (`redis:7-alpine`): the tag `SMEMBERS`/`SCARD` answers, the price-band range and `ZCOUNT` of 4 on the six seed dishes were reproduced there and are labelled scratch; canonical-seed counts (Ada's 3 orders, rice 2 of 6) are modelled in Python in `scripts/diagrams/db_engines_redis.py`, and the mid-dual-write crash is a labelled Python model — no process was killed between writes.
+**Level:** Beginner. Part of the Redis subject, part 2 of 2 on indexes. Covers the absence of native secondary indexes in core Redis (with the separate search module named as an exception outside the pinned image), key naming after the lookup path, tag sets and per-customer sets as secondary structures, a sorted set by price for range questions, and the dual-write maintenance bill with its stale-by-$t$ crash window. Folded from the former NoSQL reference section 4.2's set and sorted-set passages (set algebra, `ZRANGEBYSCORE` and `ZCOUNT` shapes) and section 2.2's key-naming framing from the home lesson's territory, adapted to Mama Put and credited here rather than copied. Checked on scratch Redis 7.4.9 (`redis:7-alpine`): the tag `SMEMBERS`/`SCARD` answers, the price-band range and `ZCOUNT` of 4 on the six seed dishes were reproduced there and are labelled scratch; canonical-seed counts (Ada's 3 orders, rice 2 of 6) are modelled in Python in `scripts/diagrams/db_engines_redis.py`, and the mid-dual-write crash is a labelled Python model — no process was killed between writes.

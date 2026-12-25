@@ -26,9 +26,9 @@ When your bank flags a payment as fraud, a trained model made that call. Machine
 
 Compare the neighbours:
 
-- A **data scientist** (lesson 06) uses models to *understand* something and help people decide.
+- A **data scientist** ([[tech-careers/06-data-scientist|lesson 06]]) uses models to *understand* something and help people decide.
 - A **machine learning engineer** *builds and ships* models that make decisions inside a product, every second.
-- An **AI engineer** (lesson 09) mostly *uses* models someone else trained, like the big language models, and builds products on top.
+- An **AI engineer** ([[tech-careers/09-ai-engineer|lesson 09]]) mostly *uses* models someone else trained, like the big language models, and builds products on top.
 
 ## Think of it like this
 <!-- bite: 85e44176-858d-4681-8f86-2cb9edce9fbb -->
@@ -71,7 +71,7 @@ Indeed Hiring Lab compared US machine learning engineer adverts in early 2025 wi
 
 ![Indeed Hiring Lab: US machine learning engineer postings in early 2025 were 59% above early 2020 but 47% below their early 2022 peak](images/tc-ml-indeed.svg)
 
-- **59% above** early 2020, at a time when most tech titles were *below* it (lesson 03's chart: software engineers −49%).
+- **59% above** early 2020, at a time when most tech titles were *below* it ([[tech-careers/03-frontend-developer-and-design-engineer|lesson 03]]'s chart: software engineers −49%).
 - **47% below** the early-2022 peak, when everyone was hiring.
 
 So the job is still in demand, much more than most of tech, but it's no longer the hiring frenzy of 2022.
@@ -83,7 +83,7 @@ LinkedIn's *Jobs on the Rise 2026* says **AI engineer**, the title it uses for m
 
 ![PwC Global AI Jobs Barometer: workers with AI skills were paid 25% more than others in the same job in the 2024 edition, 56% more in the 2025 edition](images/tc-ai-premium.svg)
 
-And AI skills pay: PwC found workers with AI skills earned **56%** more than others in the same job (lesson 01).
+And AI skills pay: PwC found workers with AI skills earned **56%** more than others in the same job ([[tech-careers/01-how-to-choose-a-tech-career|lesson 01]]).
 
 ## 2. Where it's heading: why a master's helps
 <!-- bite: c71fbc11-4bf7-46db-b4d4-9fac37fc3be0 -->
@@ -107,16 +107,16 @@ Learn them in the order the picture shows; the next part lists each one with its
 3. [[machine-learning/05-model-evaluation/index|Model evaluation]] and [[machine-learning/06-classical-ml/index|classical ML]].
 4. [[machine-learning/07-linear-algebra-calculus-and-optimisation/index|The maths of learning]], then [[machine-learning/08-deep-learning/index|deep learning]], [[machine-learning/09-computer-vision/index|computer vision]] and [[machine-learning/10-sequence-models-and-nlp/index|sequence models and NLP]].
 5. [[machine-learning/12-building-and-fine-tuning/index|Building and fine-tuning models]].
-6. [[machine-learning/13-mlops/index|MLOps]]: serving and monitoring models in production (lesson 10 goes deeper).
+6. [[machine-learning/13-mlops/index|MLOps]]: serving and monitoring models in production ([[tech-careers/10-ai-infrastructure-engineer|lesson 10]] goes deeper).
 
 ## 4. How people get in
 <!-- bite: abc708c3-143d-492d-8039-c00b79806436 -->
 
-**Three routes** (lesson 01's picture):
+**Three routes** ([[tech-careers/01-how-to-choose-a-tech-career|lesson 01]]'s picture):
 
 1. **Master's or PhD** in machine learning, computer science, statistics or a related field. The most common route for research-heavy roles.
-2. **Software engineer first** (lesson 02), then move across inside a company that does ML. Often the most practical route.
-3. **Data scientist first** (lesson 06), adding engineering: production code, serving, monitoring.
+2. **Software engineer first** ([[tech-careers/02-software-engineer|lesson 02]]), then move across inside a company that does ML. Often the most practical route.
+3. **Data scientist first** ([[tech-careers/06-data-scientist|lesson 06]]), adding engineering: production code, serving, monitoring.
 
 ## 4. How people get in: the proof project
 <!-- bite: a107f0b2-1520-48ef-9b3f-a60b85607c33 -->
@@ -146,7 +146,7 @@ We haven't found a reliable, recent source for Nigerian machine learning salarie
 1. **Skipping the maths.** You can use a library without it, but you can't debug a model that fails strangely. Learn the linear algebra and probability.
 2. **Only chasing scores.** A model that's 99% accurate on a tidy dataset and fails on real users is worthless. Evaluate honestly.
 3. **Notebooks forever.** Employers want models that run in production. Learn to ship.
-4. **Confusing it with AI engineering.** Training models and building products on top of other people's models are different jobs. Know which one you want (lesson 09).
+4. **Confusing it with AI engineering.** Training models and building products on top of other people's models are different jobs. Know which one you want ([[tech-careers/09-ai-engineer|lesson 09]]).
 
 ## Check your understanding
 <!-- bite: 30bd691f-a708-4af9-8aa1-198e7031934e -->
@@ -219,8 +219,8 @@ You can tell a machine learning engineer apart from a data scientist and an AI e
 ## About this lesson
 <!-- bite: 26c677af-a272-493d-88c6-587c9bf6eb1b -->
 
-- **Level:** beginner. Lesson 08 of [[tech-careers/index|Tech Careers]].
-- **Sources:** Indeed Hiring Lab, Brendon Bernard, [*The US Tech Hiring Freeze Continues*](https://www.hiringlab.org/2025/07/30/the-us-tech-hiring-freeze-continues/), 30 July 2025 (machine learning engineer postings +59% from early 2020, −47% from the early-2022 peak). LinkedIn, [*A New World of Work*](https://news.linkedin.com/2026/2026-Davos-Press-Release), 14 January 2026 ("AI Engineer remains the #1 U.S. role for the second year running"; Jobs on the Rise data covers jobs started January 2023 to July 2025). PwC, Global AI Jobs Barometer 2025 (56% wage premium; see lesson 01). US Bureau of Labor Statistics, [*Occupational Outlook Handbook*: Computer and Information Research Scientists](https://www.bls.gov/ooh/computer-and-information-technology/computer-and-information-research-scientists.htm), 2025–35 edition (22% growth, master's degree typical). Checked 2026-12-09.
+- **Level:** beginner. Part of [[tech-careers/index|Tech Careers]].
+- **Sources:** Indeed Hiring Lab, Brendon Bernard, [*The US Tech Hiring Freeze Continues*](https://www.hiringlab.org/2025/07/30/the-us-tech-hiring-freeze-continues/), 30 July 2025 (machine learning engineer postings +59% from early 2020, −47% from the early-2022 peak). LinkedIn, [*A New World of Work*](https://news.linkedin.com/2026/2026-Davos-Press-Release), 14 January 2026 ("AI Engineer remains the #1 U.S. role for the second year running"; Jobs on the Rise data covers jobs started January 2023 to July 2025). PwC, Global AI Jobs Barometer 2025 (56% wage premium; see [[tech-careers/01-how-to-choose-a-tech-career|lesson 01]]). US Bureau of Labor Statistics, [*Occupational Outlook Handbook*: Computer and Information Research Scientists](https://www.bls.gov/ooh/computer-and-information-technology/computer-and-information-research-scientists.htm), 2025–35 edition (22% growth, master's degree typical). Checked 2026-12-09.
 - **Not checked:** Nigerian salary figures; none quoted. Big salary figures for top AI labs circulate widely; none we found came from a checkable source, so none are quoted.
 - **Pictures:** made by `scripts/diagrams/careers.py`; the normal day is an illustration, not survey data.
 - **Written:** 2026-12-09. Reported, not lived.

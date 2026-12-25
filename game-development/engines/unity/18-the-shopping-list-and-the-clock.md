@@ -9,7 +9,7 @@ id: d825ca21-728d-493f-9350-0c9eab419525
 ## Before you start
 <!-- bite: 2fb7b292-c7f0-427f-9114-4f31a59d6ca4 -->
 
-You have lesson 17's market: Ada, crates, goat with selector, and `_on_goat_bumped()` printing. This lesson replaces that print with the penalty, and adds the HUD, the items and the exit.
+You have [[game-development/engines/unity/17-goats-that-find-their-way|lesson 17]]'s market: Ada, crates, goat with selector, and `_on_goat_bumped()` printing. This lesson replaces that print with the penalty, and adds the HUD, the items and the exit.
 
 After this lesson you will be able to:
 
@@ -24,7 +24,7 @@ What ends a round of Market Maze?
 
 ![The goat's behaviour and the round rules share one picture's worth of constants: 120 seconds, minus 10 per bump, items then exit](../../images/gd3-behaviour-tree.svg)
 
-Three states. **Shopping**: clock runs, items collect, goat bumps cost 10 s. **Won**: reached the exit with the full list. **Lost**: clock hit zero. Everything that can happen — item collected, exit entered, goat bumped, clock ticked — is an event or a timer line arriving in `Market.cs`, which owns the state, the remaining list, and the HUD text. The goat already runs home after a bump (lesson 17); the penalty is just Market listening properly.
+Three states. **Shopping**: clock runs, items collect, goat bumps cost 10 s. **Won**: reached the exit with the full list. **Lost**: clock hit zero. Everything that can happen — item collected, exit entered, goat bumped, clock ticked — is an event or a timer line arriving in `Market.cs`, which owns the state, the remaining list, and the HUD text. The goat already runs home after a bump ([[game-development/engines/unity/17-goats-that-find-their-way|lesson 17]]); the penalty is just Market listening properly.
 
 There are five items on the list, the exit is a green pad, and the clock starts at 120 seconds. These are the same rules as [[game-development/28-game-ai-2-behaviour-trees-and-utility|core lesson 28]].
 
@@ -33,8 +33,8 @@ There are five items on the list, the exit is a green pad, and the clock starts 
 
 1. **Round state**: Round state is the small enum — `Shopping`, `Won`, `Lost` — that gates every rule: the clock only ticks in `Shopping`, bumps only count in `Shopping`, the exit only wins with a complete list.
 2. **Trigger pickup**: A trigger pickup is a volume with `isTrigger = true`: `OnTriggerEnter2D`-style entry in 3D fires when Ada walks in, the item announces `Collected`, and destroys itself. No collision response — she walks through and it vanishes.
-3. **HUD label**: A HUD label is a `TextMeshProUGUI` under a Canvas (lesson 11). Time, list and message are three labels rewritten from state every change.
-4. **Scene reload restart**: Restarting by reloading the current scene rebuilds items, goat and clock from `market.txt` — the clean reset (lesson 11's `static` carry is not needed here; there is no title screen to skip).
+3. **HUD label**: A HUD label is a `TextMeshProUGUI` under a Canvas ([[game-development/engines/unity/11-menus-the-hud-and-saving|lesson 11]]). Time, list and message are three labels rewritten from state every change.
+4. **Scene reload restart**: Restarting by reloading the current scene rebuilds items, goat and clock from `market.txt` — the clean reset ([[game-development/engines/unity/11-menus-the-hud-and-saving|lesson 11]]'s `static` carry is not needed here; there is no title screen to skip).
 
 ## Step 1: make the item prefab
 <!-- bite: 140464a3-945a-46ab-936f-26b4bb851afe -->
@@ -79,14 +79,14 @@ public class Item3D : MonoBehaviour
 ## Step 2: the HUD in Market.unity
 <!-- bite: 8793fd3c-3a85-421d-b3ee-1293150d5954 -->
 
-Add a **UI → Canvas** named `UI` with **Canvas Scaler** Reference Resolution $(960,\ 540)$, and three **Text - TextMeshPro** labels: `TimeLabel` (anchored top-left, offsets 8, −8, text "Time: 120"), `ListLabel` (offsets 8, −28), and `MessageLabel` (anchor Middle Center, size 480 × 24, Horizontal Alignment Center). Dark text colour `1A3366` as in lesson 11. (The TMP import from lesson 11 covers this scene too — same project.)
+Add a **UI → Canvas** named `UI` with **Canvas Scaler** Reference Resolution $(960,\ 540)$, and three **Text - TextMeshPro** labels: `TimeLabel` (anchored top-left, offsets 8, −8, text "Time: 120"), `ListLabel` (offsets 8, −28), and `MessageLabel` (anchor Middle Center, size 480 × 24, Horizontal Alignment Center). Dark text colour `1A3366` as in [[game-development/engines/unity/11-menus-the-hud-and-saving|lesson 11]]. (The TMP import from [[game-development/engines/unity/11-menus-the-hud-and-saving|lesson 11]] covers this scene too — same project.)
 
 **Done when** the three labels exist under `UI`.
 
 ## Step 3: items, exit, state and clock in Market.cs
 <!-- bite: 85521edf-410a-400f-b582-35c57a9f6850 -->
 
-Add the restart key first: in `Update`, poll the Input System keyboard directly — `Keyboard.current.rKey.wasPressedThisFrame` (add `using UnityEngine.InputSystem;` and `using UnityEngine.SceneManagement;` at the top of the file, beside the existing usings) — no action asset needed for one key. (Lesson 11's pause action exists because it must fire while time is frozen; this restart reloads unconditionally, and a polled read is enough. It is the one place this course polls a key instead of subscribing an action — say so in code review, don't copy it blindly.)
+Add the restart key first: in `Update`, poll the Input System keyboard directly — `Keyboard.current.rKey.wasPressedThisFrame` (add `using UnityEngine.InputSystem;` and `using UnityEngine.SceneManagement;` at the top of the file, beside the existing usings) — no action asset needed for one key. ([[game-development/engines/unity/11-menus-the-hud-and-saving|Lesson 11]]'s pause action exists because it must fire while time is frozen; this restart reloads unconditionally, and a polled read is enough. It is the one place this course polls a key instead of subscribing an action — say so in code review, don't copy it blindly.)
 
 Then the constants, state and new Inspector slots at the top of `Market.cs` (`itemPrefab` and the three HUD labels are dragged in from Steps 1–2), and the five shared item materials built once:
 
@@ -117,7 +117,7 @@ Then the constants, state and new Inspector slots at the top of `Market.cs` (`it
     readonly Dictionary<string, Material> _itemMaterials = new();
 ```
 
-At the end of `Start()` (after the goat placement — and the goat's `Bumped` connection from lesson 17 stays as it is, one connection; this step only replaces what the handler *does*), place items and exit:
+At the end of `Start()` (after the goat placement — and the goat's `Bumped` connection from [[game-development/engines/unity/17-goats-that-find-their-way|lesson 17]] stays as it is, one connection; this step only replaces what the handler *does*), place items and exit:
 
 ```csharp
         _place_items();
@@ -243,7 +243,7 @@ Add the placement, state and handler functions:
     }
 ```
 
-And the exit's trigger forwarder, mirroring lesson 11's `Flag` — create `ExitPad.cs`:
+And the exit's trigger forwarder, mirroring [[game-development/engines/unity/11-menus-the-hud-and-saving|lesson 11]]'s `Flag` — create `ExitPad.cs`:
 
 ```csharp
 using System;
@@ -261,7 +261,7 @@ public class ExitPad : MonoBehaviour
 }
 ```
 
-Notes on the traps inside. `_remaining` is filled during `_place_items`, after `SetColor` — any order where the item is coloured before it can be walked into works, because `SetColor` fetches the mesh by path, not an `Awake`-cached reference. The goat-bump handler is lesson 17's, with its `Debug.Log` replaced by the penalty — and it guards on `Shopping`, so bumps after the round ends are free. The clock ticks in `Update` on Market, but only in `Shopping`. The scene reload for **R** needs `Market` in Build Settings — Step 1 of lesson 13 already put it there (restart is exactly why that step exists).
+Notes on the traps inside. `_remaining` is filled during `_place_items`, after `SetColor` — any order where the item is coloured before it can be walked into works, because `SetColor` fetches the mesh by path, not an `Awake`-cached reference. The goat-bump handler is [[game-development/engines/unity/17-goats-that-find-their-way|lesson 17]]'s, with its `Debug.Log` replaced by the penalty — and it guards on `Shopping`, so bumps after the round ends are free. The clock ticks in `Update` on Market, but only in `Shopping`. The scene reload for **R** needs `Market` in Build Settings — Step 1 of [[game-development/engines/unity/13-into-3d|lesson 13]] already put it there (restart is exactly why that step exists).
 
 Drag labels into the three new slots (`timeLabel`, `listLabel`, `messageLabel`), plus `itemPrefab` into its slot. Save and press **Play**. Collect four items (message counts down), step on the exit early (it lists what is missing), take a goat bump (−10 s on the clock), finish the list, exit to win. Press **R** to restart. To test losing without waiting two minutes, temporarily set `RoundSeconds` to 15, run the clock out, then put 120 back.
 
@@ -297,9 +297,9 @@ rooftop-runner/
 ## Common pitfalls
 <!-- bite: f4a1c29c-f058-4adf-bb9c-10197f20073d -->
 
-1. **Items never collect.** The item was coloured and positioned but its trigger is off, or Ada is not tagged **Player** on the *MarketPlayer* prefab (lesson 15 Step 2 — the 2D player's tag does not carry into this scene's prefab). Both trigger and tag are one checkbox each; both fail silently — the Console will not tell you a compare missed. Check the shape (`isTrigger` on the root Sphere Collider) and the tag together.
-2. **The penalty fires twenty times.** `_on_goat_bumped` is subscribed twice (lesson 17's connection plus Step 3's), or the `Shopping` guard was dropped and the round-over goat keeps taxing a finished clock. One connection, guarded handler.
-3. **Restart throws or does nothing.** `Market` is missing from Build Settings (lesson 13 Step 1), so `LoadScene` cannot resolve the index — or the reload happened while an exception in `Start` left `_remaining` half-filled. The Console names the scene error; read it first.
+1. **Items never collect.** The item was coloured and positioned but its trigger is off, or Ada is not tagged **Player** on the *MarketPlayer* prefab ([[game-development/engines/unity/15-a-third-person-character-and-camera|lesson 15]] Step 2 — the 2D player's tag does not carry into this scene's prefab). Both trigger and tag are one checkbox each; both fail silently — the Console will not tell you a compare missed. Check the shape (`isTrigger` on the root Sphere Collider) and the tag together.
+2. **The penalty fires twenty times.** `_on_goat_bumped` is subscribed twice ([[game-development/engines/unity/17-goats-that-find-their-way|lesson 17]]'s connection plus Step 3's), or the `Shopping` guard was dropped and the round-over goat keeps taxing a finished clock. One connection, guarded handler.
+3. **Restart throws or does nothing.** `Market` is missing from Build Settings ([[game-development/engines/unity/13-into-3d|lesson 13]] Step 1), so `LoadScene` cannot resolve the index — or the reload happened while an exception in `Start` left `_remaining` half-filled. The Console names the scene error; read it first.
 
 ## Check your understanding
 <!-- bite: a2174b3f-4c97-48d6-8055-267c4b334d82 -->
@@ -354,5 +354,5 @@ You're done when a full round wins and loses correctly, a bump costs exactly ten
 <!-- bite: 141f7b6d-8714-4c71-b177-f03bfd8fa11e -->
 
 - **Not run yet:** written from memory of Unity 6 and not run in the editor, so menu names may differ a little between versions. The round numbers (120 s, −10 s, five items, exit rule) are the shared ones asserted by `scripts/diagrams/gamedev3d.py`, from the Canvas build's round lab.
-- **Level:** beginner. Lesson 18 of [[game-development/engines/unity/index|Unity]].
+- **Level:** beginner. Part of [[game-development/engines/unity/index|Unity]].
 - **Written:** 2026-12-12.

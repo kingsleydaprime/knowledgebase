@@ -107,7 +107,7 @@ If Cp is high but Cpk is low, the spread is fine but the process is **off-centre
 
 **What we know:** the off-centre process of example 2: target 10.00 mm, $\mu = 10.04$, $\sigma = 0.025$. **What we want:** $C_{pm}$.
 
-**Put in the values:** $\sqrt{0.025^2 + 0.04^2} = 0.0472$, so $C_{pm} = 0.20/0.283 = \mathbf{0.71}$. Cpm penalises being off target as well as spread, in the spirit of the Taguchi loss (lesson 11). The off-target curve is the one pictured in worked example 2.
+**Put in the values:** $\sqrt{0.025^2 + 0.04^2} = 0.0472$, so $C_{pm} = 0.20/0.283 = \mathbf{0.71}$. Cpm penalises being off target as well as spread, in the spirit of the Taguchi loss ([[statistical-quality-control/11-six-sigma|lesson 11]]). The off-target curve is the one pictured in worked example 2.
 
 ## Short-term and long-term capability
 <!-- bite: e490e89a-4b84-455e-b93f-2409245f36d2 -->

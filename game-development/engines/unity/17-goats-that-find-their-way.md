@@ -9,7 +9,7 @@ id: dc1ce7b8-ca7a-4e23-850e-96e27bebb979
 ## Before you start
 <!-- bite: 55f156ad-2b9a-46a6-8864-fac6b026e67d -->
 
-You have lesson 16's market with crates. Everything needed is already built: stall colliders for the bake, `FloorPoints` parsed in lesson 14, and Ada tagged `Player` since lesson 15.
+You have [[game-development/engines/unity/16-crates-and-physics|lesson 16]]'s market with crates. Everything needed is already built: stall colliders for the bake, `FloorPoints` parsed in [[game-development/engines/unity/14-the-market-from-a-map|lesson 14]], and Ada tagged `Player` since [[game-development/engines/unity/15-a-third-person-character-and-camera|lesson 15]].
 
 After this lesson you will be able to:
 
@@ -40,7 +40,7 @@ Where Godot's agent needed a separate node steering a character body, Unity's `N
 1. **NavMesh**: A NavMesh is the baked walkable surface (triangles), with agent settings like radius — the clearance kept from obstacles. The `NavMeshSurface` component owns one for its scene (or area).
 2. **NavMeshAgent**: A NavMeshAgent is the navigator attached to a moving body. Set a destination with `SetDestination`; the agent steers, avoids (optionally), and exposes `velocity`, `remainingDistance` and `pathStatus`.
 3. **Bake**: Baking builds the NavMesh from geometry. `NavMeshSurface.BuildNavMesh()` builds synchronously in code — exact for this market, and callable after the stalls are instanced, which is why it runs from `Market.Start`.
-4. **Wander target**: A wander target is a random walkable point chosen periodically so an idle agent patrols without a fixed route. Ours picks from lesson 14's `FloorPoints`.
+4. **Wander target**: A wander target is a random walkable point chosen periodically so an idle agent patrols without a fixed route. Ours picks from [[game-development/engines/unity/14-the-market-from-a-map|lesson 14]]'s `FloorPoints`.
 
 ## Step 1: the navigation surface
 <!-- bite: 682d9b0c-b9de-4dff-9b68-ebab436fbe16 -->
@@ -194,7 +194,7 @@ In `Market.cs`: add the slot, and after the bake line in `Start()` (bake first �
     }
 ```
 
-Order matters for two reasons: the bake runs before the goat exists (its agent would log "not on a NavMesh" warnings and freeze otherwise), and the player is instanced before the goat's first `Update` looks the Player tag up — lesson 15's placement already precedes this block.
+Order matters for two reasons: the bake runs before the goat exists (its agent would log "not on a NavMesh" warnings and freeze otherwise), and the player is instanced before the goat's first `Update` looks the Player tag up — [[game-development/engines/unity/15-a-third-person-character-and-camera|lesson 15]]'s placement already precedes this block.
 
 Drag `Goat3D.prefab` into the slot, save, and press **Play**. The goat wanders the aisles without entering stalls, turns toward you inside 10 m and paths around corners after you, bumps you (Console prints), then runs home and ignores you for 3 seconds.
 
@@ -211,7 +211,7 @@ The three-branch choice with the Canvas round's constants (notice 10 m, home 3 s
 | 5.0 | 8 m | **chase** ($8 \le 10$) | Ada's position |
 | 5.0 | 15 m | **wander** | a random floor cell |
 
-Order is the lesson: the bump timer is checked *first*, so a goat that just caught you disengages even with Ada beside it — the bump cooldown plus the home run is what makes the $-10$ s penalty in lesson 18 a single event, not a machine-gun of penalties while the goat stands on you.
+Order is the lesson: the bump timer is checked *first*, so a goat that just caught you disengages even with Ada beside it — the bump cooldown plus the home run is what makes the $-10$ s penalty in [[game-development/engines/unity/18-the-shopping-list-and-the-clock|lesson 18]] a single event, not a machine-gun of penalties while the goat stands on you.
 
 ## Your project so far
 <!-- bite: 37d86872-31ff-418a-9b1d-9d52e0845d98 -->
@@ -261,7 +261,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Repathing is the expensive part (a graph search over the mesh). At 2.5 m/s the goat moves 1.25 m between repaths — plenty fresh — and lesson 27's Canvas build replans at the same cadence.
+   Repathing is the expensive part (a graph search over the mesh). At 2.5 m/s the goat moves 1.25 m between repaths — plenty fresh — and [[game-development/libraries/canvas-threejs/28-goats-that-find-their-way/index|lesson 28]]'s Canvas build replans at the same cadence.
 
    </details>
 
@@ -270,7 +270,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Model answer: the NavMesh path is the general engine skill — baked from colliders, it works for any level shape, slopes and remodels, not just uniform grids. A grid search is the better tool when the world *is* a clean grid you fully control (and lesson 27's skill transfers directly); the NavMesh is what production Unity games use for free-form 3D levels. Tradeoff, not right/wrong — the selector and steering code above stay identical either way, only the path source changes.
+   Model answer: the NavMesh path is the general engine skill — baked from colliders, it works for any level shape, slopes and remodels, not just uniform grids. A grid search is the better tool when the world *is* a clean grid you fully control (and [[game-development/27-game-ai-1-pathfinding|core lesson 27]]'s skill transfers directly); the NavMesh is what production Unity games use for free-form 3D levels. Tradeoff, not right/wrong — the selector and steering code above stay identical either way, only the path source changes.
 
    </details>
 
@@ -285,5 +285,5 @@ You're done when the goat wanders without entering stalls, chases around corners
 <!-- bite: 54944a23-99e3-4e86-9cb2-7bfa733e9486 -->
 
 - **Not run yet:** written from memory of Unity 6 and not run in the editor, so menu names may differ a little between versions. The `NavMeshSurface.BuildNavMesh()` and `NavMeshAgent.SetDestination` calls are Unity 6 AI Navigation API as documented; the round constants (120 s, −10 s, 3 s home, 10 m notice, goat 2.5 m/s) are the shared ones from the Canvas build's round lab.
-- **Level:** beginner. Lesson 17 of [[game-development/engines/unity/index|Unity]].
+- **Level:** beginner. Part of [[game-development/engines/unity/index|Unity]].
 - **Written:** 2026-12-12.

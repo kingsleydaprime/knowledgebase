@@ -719,4 +719,4 @@ But one problem isn't an attack at all. Ada taps "Place order" just as her bus d
 <!-- bite: ac513506-de8b-4c3c-8ca5-ec52b60e69ea -->
 
 - **Run:** 2026-12-24, on Spring Boot 4.2.1, Java 21.0.13 and PostgreSQL 18.6, with 256 MB for the app. All the tests pass, and the answers shown are from real runs. We ran the 20 huge logins with and without the limit, uploads with both settings of `resolve-lazily`, and slow and silent connections with the waiting time set to 3 seconds. **Not run:** `versions:display-dependency-updates`, and opening a photo in a browser.
-- **Level:** Intermediate → Advanced. Lesson 33, part 2 of 2 on security, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers a size limit for JSON bodies, limits for files and for time, safe photo uploads, serving them, and the everyday habits.
+- **Level:** Intermediate → Advanced. Part 2 of 2 on security, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers a size limit for JSON bodies, limits for files and for time, safe photo uploads, serving them, and the everyday habits.

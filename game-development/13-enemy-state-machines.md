@@ -183,6 +183,6 @@ You can run a two-state machine by hand for any distance, and say why the two th
 ## About this lesson
 <!-- bite: c8e60b17-c2ef-45db-b40f-1a8928a7ea78 -->
 
-- **Level:** beginner → intermediate. Core lesson 13 of [[game-development/index|Game Development]].
+- **Level:** beginner → intermediate. A core lesson of [[game-development/index|Game Development]].
 - **Checked:** the goat's start (388, 236), the walls of its patrol and the five state examples are asserted by `scripts/diagrams/gamedev.py`.
 - **Written:** 2026-12-09.

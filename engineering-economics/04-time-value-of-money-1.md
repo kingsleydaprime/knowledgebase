@@ -304,7 +304,7 @@ Two things can trick you here:
 <!-- bite: 161a73c0-f380-4d8a-b446-8b5d532d44b3 -->
 
 1. **The diagram shows amounts and times, not worth.** Two arrows of the same length in different years are not worth the same.
-2. **Our formula moves money by one year only.** The generator in lesson 01 needs 3 years, and that comes next.
+2. **Our formula moves money by one year only.** The generator in [[engineering-economics/01-introduction-to-engineering-economics|lesson 01]] needs 3 years, and that comes next.
 3. **The answer depends on the rate.** At 10%, ₦330,000 next year is worth ₦300,000 today. At another rate it is worth something else.
 
 ## Check your understanding

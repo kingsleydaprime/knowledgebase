@@ -488,4 +488,4 @@ The document says that kitchen routes need `X-Staff-Key`. But everybody in the k
 <!-- bite: 403ff174-e521-4a1d-9fa1-0a06d4b9d0c4 -->
 
 - **Not run yet:** written on 2026-12-22 from the Drogon 1.9.14 source (`getHandlersInfo` and `registerBeginningAdvice` in `HttpAppFramework.h`, and `HttpControllersRouter.cc`, which returns the path as it was registered). Still to check: both documents pass the linter, `/docs` shows 14 operations, and the audit finds a deleted row and nothing else. The counts are asserted in `scripts/diagrams/drogon_batch4.py`.
-- **Level:** Intermediate. Lesson 027 of [[backend/frameworks/drogon/index|Drogon]]. Covers building and serving an OpenAPI document, and checking it against Drogon's own routes.
+- **Level:** Intermediate. Part of [[backend/frameworks/drogon/index|Drogon]]. Covers building and serving an OpenAPI document, and checking it against Drogon's own routes.

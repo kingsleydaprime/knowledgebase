@@ -335,7 +335,7 @@ mama-put-menu/
 └── README.md
 ```
 
-Remotes: `origin` = GitHub (with a ruleset on `main`), `local` = the folder from lesson 10.
+Remotes: `origin` = GitHub (with a ruleset on `main`), `local` = the folder from [[git/10-remotes-and-collaboration|lesson 10]].
 
 ---
 
@@ -415,4 +415,4 @@ A pipeline starts from a fresh clone, so how much history it fetches decides wha
 ## About this lesson
 <!-- bite: 8c624cf9-b7e9-4605-ba1b-047aa09505c0 -->
 
-**Level:** Intermediate. **Covers:** How a CI system interacts with your repository (checkout depth, Git values in a job, tagging and committing back, change detection, PR validation, LFS), then a ruleset that makes `main` refuse a failing change. Part 2 of 2 on GitHub and CI. **Position:** Lesson 22 of 28, step 15 of the practice repository. Needs a GitHub account.
+**Level:** Intermediate. **Covers:** How a CI system interacts with your repository (checkout depth, Git values in a job, tagging and committing back, change detection, PR validation, LFS), then a ruleset that makes `main` refuse a failing change. Part 2 of 2 on GitHub and CI. **Position:** Step 15 of the practice repository. Needs a GitHub account.

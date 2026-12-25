@@ -427,4 +427,4 @@ But look at what we keep repeating. Every route that takes an ID does the same "
 <!-- bite: 223fb430-fa42-4ade-9c00-928278e48180 -->
 
 - **Not run yet:** written from [[backend/frameworks/express/02-the-core-backend/003-routing|Routing]] in Flask idiom, against the in-memory state Routing itself created, and not run as a whole. The route-order claim here (Werkzeug ranks static above `int` above string, in either registration order) is asserted in `scripts/diagrams/backend_flask.py` and was checked against a real Flask 3.1 test client while writing; the `get_json` 400/415 behaviour likewise.
-- **Level:** Beginner. Lesson 03 of [[backend/frameworks/flask/index|Flask]]. Covers routes for every common method, path converters, query parameters as text, JSON bodies via `request.get_json()`, status codes, Werkzeug's specificity ranking, and grouping routes on a `Blueprint`.
+- **Level:** Beginner. Part of [[backend/frameworks/flask/index|Flask]]. Covers routes for every common method, path converters, query parameters as text, JSON bodies via `request.get_json()`, status codes, Werkzeug's specificity ranking, and grouping routes on a `Blueprint`.

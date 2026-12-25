@@ -37,12 +37,12 @@ Think of the binary log as Mama's order book being photocopied to a second kitch
 ## Where we stopped
 <!-- bite: 039699ff-7918-4527-b1a9-a37524a968d0 -->
 
-Lesson 06 ended with one server's pages, pool and redo understood. Its redo log rebuilds that server after a crash and no other. This lesson adds the second log that leaves the building: the binary log, its replica readers, and the group that replaces one primary with a majority.
+[[databases/engines/mysql/06-how-it-stores-data|Lesson 06]] ended with one server's pages, pool and redo understood. Its redo log rebuilds that server after a crash and no other. This lesson adds the second log that leaves the building: the binary log, its replica readers, and the group that replaces one primary with a majority.
 
 ## Terms used in this lesson
 <!-- bite: 2081475c-9e97-40b0-872f-ee4367dca3f7 -->
 
-1. **Binary log**: This is the append-only record of committed changes the primary ships to replicas and lesson 08 replays for recovery. Position in the log is a file name plus a byte offset.
+1. **Binary log**: This is the append-only record of committed changes the primary ships to replicas and [[databases/engines/mysql/08-backups-and-recovery|lesson 08]] replays for recovery. Position in the log is a file name plus a byte offset.
 2. **Replica**: This is a server that reads a primary's binary log and applies the changes, serving reads while staying behind by the lag the queue measures. The same server's older name in the documentation is slave, and names shifted across the 8 line.
 3. **Lag**: This is the replica's behindness, read from its status as seconds behind the primary in the usual teaching model. A stopped reader makes the reading meaningless rather than zero, a trap section 3 itemises.
 4. **Global transaction identifier**: This is a transaction stamp made of the originating server's identity and a sequence number, unique across the topology. Given the sets a primary and replica have executed, the missing transactions are a set difference, worked example 4.
@@ -69,7 +69,7 @@ One durability-flavoured variant deserves its name: semi-synchronous replication
 
 Group replication replaces the single primary's unilateral commit with a group protocol: members propose transactions, the group certifies them against conflicts with recently committed work, and under the usual single-primary mode one member takes primary writes while the others apply the group's stream. The guarantee that matters operationally is the quorum arithmetic of worked example 3: the group makes progress only while a majority of its configured members are online, so a three-member group survives one loss and a five-member group survives two.
 
-The failure disciplines follow from the arithmetic. Promoting a replica outside the group while the old primary might still live creates two primaries with divergent identifiers — split brain — which is why promotion decisions belong to the majority, not to whichever operator is awake. And a replica applying the group stream is still not a backup, the pitfall lesson 08 opens with: deletions replicate faithfully to every copy.
+The failure disciplines follow from the arithmetic. Promoting a replica outside the group while the old primary might still live creates two primaries with divergent identifiers — split brain — which is why promotion decisions belong to the majority, not to whichever operator is awake. And a replica applying the group stream is still not a backup, the pitfall [[databases/engines/mysql/08-backups-and-recovery|lesson 08]] opens with: deletions replicate faithfully to every copy.
 
 ## Worked example 1: binlog position arithmetic
 <!-- bite: a188f1ab-69e9-4ffc-af90-18ebb4ff3df0 -->
@@ -159,7 +159,7 @@ No file name was consulted and none was needed: automatic positioning asks the r
 ## Common pitfalls
 <!-- bite: 1f4e79ed-bb13-40e5-925b-312b62a5fa0f -->
 
-1. **Treating a replica as a backup.** Replicas faithfully apply deletions, bad migrations and errant fixes, at replication speed. A replica is a copy for reading and availability; backups are lesson 08's separate discipline.
+1. **Treating a replica as a backup.** Replicas faithfully apply deletions, bad migrations and errant fixes, at replication speed. A replica is a copy for reading and availability; backups are [[databases/engines/mysql/08-backups-and-recovery|lesson 08]]'s separate discipline.
 2. **Trusting a lag reading of zero.** If the reading thread has stopped, some versions report no lag value at all, and a stale zero from before the stop looks identical on a dashboard. Alert on thread health first, lag second.
 3. **Promoting a replica while the old primary may live.** Two writers with divergent identifier histories are split brain. Promotion belongs to whoever holds the majority or the fencing decision, never to hope.
 4. **Enabling global transaction identifiers late.** Switching the mode on a topology already full of unlabelled transactions is the painful migration. Decide on day one, on every server.
@@ -301,4 +301,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 70d5b762-9603-4da6-817f-ee439dee2601 -->
 
-**Level:** Intermediate. Lesson 07 of the MySQL subject. Covers asynchronous binary-log replication with row format as the 8-line default, replication accounts, seeding from a consistent dump with recorded coordinates, replica registration and status verbs with their cross-release renamings flagged, read-only replicas and the stale-window routing rule, semi-synchronous replication named, global transaction identifiers with automatic positioning and day-one enablement, and group replication with majority quorum and single-primary certification in modelled form. Written-not-run throughout: position arithmetic (157 to 1007), the 20-second drain, quorum tolerances and the identifier set difference are asserted models from `scripts/diagrams/db_engines_mysql.py`; status field names, flag spellings and multi-server behaviour on the pinned `mysql:8` line are queued for the first live run. Folds section 18 of the former MySQL reference page, translating its master-era verbs into the modern source-and-replica spellings with both flagged, and its binary-log administration from section 14.4.
+**Level:** Intermediate. Part of the MySQL subject. Covers asynchronous binary-log replication with row format as the 8-line default, replication accounts, seeding from a consistent dump with recorded coordinates, replica registration and status verbs with their cross-release renamings flagged, read-only replicas and the stale-window routing rule, semi-synchronous replication named, global transaction identifiers with automatic positioning and day-one enablement, and group replication with majority quorum and single-primary certification in modelled form. Written-not-run throughout: position arithmetic (157 to 1007), the 20-second drain, quorum tolerances and the identifier set difference are asserted models from `scripts/diagrams/db_engines_mysql.py`; status field names, flag spellings and multi-server behaviour on the pinned `mysql:8` line are queued for the first live run. Folds section 18 of the former MySQL reference page, translating its master-era verbs into the modern source-and-replica spellings with both flagged, and its binary-log administration from section 14.4.

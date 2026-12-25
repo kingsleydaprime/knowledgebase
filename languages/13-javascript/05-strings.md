@@ -150,9 +150,9 @@ Ada has 3 plates
 double is 6
 ```
 
-Inside `${...}` any expression is converted to text — numbers, and indeed anything `String(...)` accepts, per lesson 04. Note the conversion is the lesson 04 one: an array inside a template joins with commas.
+Inside `${...}` any expression is converted to text — numbers, and indeed anything `String(...)` accepts, per [[languages/13-javascript/04-operators-coercion-and-equality|lesson 04]]. Note the conversion is the [[languages/13-javascript/04-operators-coercion-and-equality|lesson 04]] one: an array inside a template joins with commas.
 
-**Answer:** templates are the explicit, readable form of the `+` joining lesson 04 traced; prefer them when text is being built.
+**Answer:** templates are the explicit, readable form of the `+` joining [[languages/13-javascript/04-operators-coercion-and-equality|lesson 04]] traced; prefer them when text is being built.
 
 ## Worked example 2: extracting, searching, replacing
 <!-- bite: 6f8fea39-9ff4-4571-aca7-70ff73f10482 -->
@@ -196,7 +196,7 @@ true
 false
 ```
 
-Two strings compare as text, character by character: `"10"` sorts before `"9"` because the first unit `1` precedes `9`. A string against a number converts the string to a number first, per lesson 04's ladder, so `"10" < 9` is the numeric `10 < 9`, false. `sort` without a comparator inherits the text comparison — lesson 08's numeric sort trap is this paragraph in costume.
+Two strings compare as text, character by character: `"10"` sorts before `"9"` because the first unit `1` precedes `9`. A string against a number converts the string to a number first, per [[languages/13-javascript/04-operators-coercion-and-equality|lesson 04]]'s ladder, so `"10" < 9` is the numeric `10 < 9`, false. `sort` without a comparator inherits the text comparison — [[languages/13-javascript/08-arrays-and-their-caveats|lesson 08]]'s numeric sort trap is this paragraph in costume.
 
 **Answer:** say which comparison you mean by converting explicitly: compare text with text, numbers with numbers.
 
@@ -221,7 +221,7 @@ ABC
 123 null 1,2
 ```
 
-All of these return new strings; none touches the original. `trim` removes edge whitespace. `padStart` pads on the left to a target length in units. `String(...)` is lesson 04's conversion, printed here to fix its outputs.
+All of these return new strings; none touches the original. `trim` removes edge whitespace. `padStart` pads on the left to a target length in units. `String(...)` is [[languages/13-javascript/04-operators-coercion-and-equality|lesson 04]]'s conversion, printed here to fix its outputs.
 
 **Done when** you can predict each line before running, including the `007`.
 
@@ -392,5 +392,5 @@ Code-unit arithmetic is the fast, predictable layer — slicing, padding and cap
 ## About this lesson
 <!-- bite: 7d0fbea9-0c6b-4809-9c55-43db55028865 -->
 
-- **Level:** Beginner. Lesson 05 of [[languages/13-javascript/index|JavaScript]]: code units versus code points, immutability, templates, and the extraction methods.
+- **Level:** Beginner. Part of [[languages/13-javascript/index|JavaScript]]: code units versus code points, immutability, templates, and the extraction methods.
 - Every output here was run on the authoring machine's recorded Node before printing. Run `node --version` where you work, record it, and run the same files against that record.

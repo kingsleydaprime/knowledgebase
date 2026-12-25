@@ -11,7 +11,7 @@ id: d6c4cdf4-67e7-49b7-a8ef-b78454f6999c
 
 You need:
 
-- the seeded collections from lesson 02 and the replica-set shapes from lesson 08, though this lesson's dumps run against a single server happily;
+- the seeded collections from [[databases/engines/mongodb/02-modelling-the-data|lesson 02]] and the replica-set shapes from [[databases/engines/mongodb/08-replication-and-scaling-1|lesson 08]], though this lesson's dumps run against a single server happily;
 - the theory counterpart: [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]] for recovery points and restore floors as ideas. This lesson teaches MongoDB's dump tools, snapshot cautions and oplog replay, and links back instead of repeating the theory.
 
 **After this lesson you will be able to:**
@@ -31,14 +31,14 @@ Replication copies data to other members, so how do you keep a copy that survive
 ## Think of it like this
 <!-- bite: 8241b40f-6598-44c3-9583-0ba3b03ac72d -->
 
-Think of a backup as a photocopied order book locked in a drawer in another building. The branches can sync their books perfectly all day — lesson 08's replication — and still all inherit the page Mama tore out by mistake. The photocopy in the drawer is the version from before the tear.
+Think of a backup as a photocopied order book locked in a drawer in another building. The branches can sync their books perfectly all day — [[databases/engines/mongodb/08-replication-and-scaling-1|lesson 08]]'s replication — and still all inherit the page Mama tore out by mistake. The photocopy in the drawer is the version from before the tear.
 
 **Where the picture stops working.** Paper photocopies are taken at one instant from a still book. A live database keeps writing during its dump, files copy at different speeds, and a hurried snapshot can hold orders from one moment and payments from another. The worked examples count those seams, because seams are where backups quietly lie.
 
 ## Where we stopped
 <!-- bite: 7b4bf18b-009e-42ed-b8a7-59bcb2a979e6 -->
 
-Lesson 08 ended with modelled replica sets, elections and shard routing, none of it built. The seed still stands at five customers, six dishes, eight orders and seven payments — 26 documents whose counts every restore in this lesson must reproduce. Recovery targets beyond the seed, such as a chosen moment mid-evening, are modelled timelines, since no dump was taken while writing.
+[[databases/engines/mongodb/08-replication-and-scaling-1|Lesson 08]] ended with modelled replica sets, elections and shard routing, none of it built. The seed still stands at five customers, six dishes, eight orders and seven payments — 26 documents whose counts every restore in this lesson must reproduce. Recovery targets beyond the seed, such as a chosen moment mid-evening, are modelled timelines, since no dump was taken while writing.
 
 ## Terms used in this lesson
 <!-- bite: 4b991bc5-311b-40a4-af9e-feb2640bca04 -->
@@ -47,7 +47,7 @@ Lesson 08 ended with modelled replica sets, elections and shard routing, none of
 2. **Restore**: This is reading a dump back into a database, proven by comparing document counts per collection.
 3. **Snapshot**: This is a copy of data files taken at one moment by the filesystem or storage layer, consistent only if the writing agreed to pause or flush for it.
 4. **PITR**: This stands for point-in-time recovery: restore a base copy, then replay the operation log up to a chosen moment.
-5. **Oplog**: This is the operation log replayed for point-in-time recovery on a replica set, the same stream secondaries copy in lesson 08.
+5. **Oplog**: This is the operation log replayed for point-in-time recovery on a replica set, the same stream secondaries copy in [[databases/engines/mongodb/08-replication-and-scaling-1|lesson 08]].
 
 ## More terms used in this lesson
 <!-- bite: 4a969f17-6d69-4f57-aae6-d7bcd9a9e747 -->
@@ -67,12 +67,12 @@ mongorestore --db mama_put_restored --archive=mama-put.dump --gzip
 
 Then count every collection in both databases and compare: customers 5, dishes 6, orders 8, payments 7, the modelled expectation worked example 1 asserts. Restoring under a different name is the rehearsal habit: the real database is never the first thing a new restore touches. Two cautions ride along. A dump taken from a busy primary reads collections at slightly different moments, which is harmless for a teaching seed and a consistency question at rush hour. And tool presence is a live check: confirm the dump and restore tools exist in your pinned image or run them from a tools container, because this subject verified no image while writing; the tools and their flags are queued in the live list, not asserted as observed.
 
-Indexes ride along in a dump in the form the tools record them; whether every nuance of yours returns is again a first-run verification, and lesson 05's indexes are cheap to recreate by the lesson's own declarations if a restore brings data without them.
+Indexes ride along in a dump in the form the tools record them; whether every nuance of yours returns is again a first-run verification, and [[databases/engines/mongodb/05-indexes|lesson 05]]'s indexes are cheap to recreate by the lesson's own declarations if a restore brings data without them.
 
 ## 2. Snapshots: fast copies with a consistency price
 <!-- bite: e0598463-6a12-4f78-a546-581471f5cbfe -->
 
-A filesystem snapshot copies the data files far faster than dumping documents, and that speed is bought with a pause: the server must flush and hold its writes steady for the snapshot instant, or stop entirely during a file copy, depending on the method. Copy data files from a running, unflushed server and you may collect orders from one moment and payments from the next, or files mid-checkpoint from lesson 07. The copy looks complete — every file present, restore exits cleanly — and holds a database that never existed at any single moment.
+A filesystem snapshot copies the data files far faster than dumping documents, and that speed is bought with a pause: the server must flush and hold its writes steady for the snapshot instant, or stop entirely during a file copy, depending on the method. Copy data files from a running, unflushed server and you may collect orders from one moment and payments from the next, or files mid-checkpoint from [[databases/engines/mongodb/07-how-it-stores-data|lesson 07]]. The copy looks complete — every file present, restore exits cleanly — and holds a database that never existed at any single moment.
 
 The defence is unchanged from the relational subject: count after restore, per collection, against the source, and treat any mismatch as a failed backup however clean the exit looked. Worked example 4 models the exact miss counting catches. Snapshots earn their place at large sizes and for base copies under point-in-time recovery; dumps earn theirs as the simple, portable, inspectable rehearsal copy every operator should be able to make unaided.
 
@@ -293,4 +293,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 26fc07d6-fc12-4f8b-80d1-4578f28a0406 -->
 
-**Level:** Intermediate. Lesson 10 of the MongoDB subject. Covers document dumps and restores, rehearsal under a second name, filesystem-snapshot consistency, per-collection count proof, modelled oplog windows for point-in-time recovery, and restore-time floors. No MongoDB-specific stretch of the former NoSQL reference covers backups, so this lesson is new material built on the PostgreSQL subject's lesson 10 shape and credited to the theory counterpart, with its dump loop adapted from the reference's tool family. Written, not run: round-trip counts 5, 6, 8 and 7 totalling 26, an oplog model of 1,200 entries against 36,000 retained, a 200-second modelled copy floor, and a one-payment snapshot miss are Python models asserted in `scripts/diagrams/db_engines_mongodb.py`; dump, restore, oplog-capture and snapshot commands are queued live checks on the pinned `mongo:7`, including verifying the tools ship in that image.
+**Level:** Intermediate. Part of the MongoDB subject. Covers document dumps and restores, rehearsal under a second name, filesystem-snapshot consistency, per-collection count proof, modelled oplog windows for point-in-time recovery, and restore-time floors. No MongoDB-specific stretch of the former NoSQL reference covers backups, so this lesson is new material built on the PostgreSQL subject's lesson 10 shape and credited to the theory counterpart, with its dump loop adapted from the reference's tool family. Written, not run: round-trip counts 5, 6, 8 and 7 totalling 26, an oplog model of 1,200 entries against 36,000 retained, a 200-second modelled copy floor, and a one-payment snapshot miss are Python models asserted in `scripts/diagrams/db_engines_mongodb.py`; dump, restore, oplog-capture and snapshot commands are queued live checks on the pinned `mongo:7`, including verifying the tools ship in that image.

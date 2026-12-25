@@ -19,7 +19,7 @@ You need:
 1. read a `PROFILE` plan's operator shapes and DB-hit story, modelled: label scan against index seek, expand, filter, aggregate;
 2. apply a stated slow-query threshold and say which modelled queries land in the log;
 3. read page-cache pressure as hit arithmetic ($750$ of $1000$ in the model) and name its remedy honestly;
-4. budget connections from the server side — copies times pools plus workers against a stated limit — ready for lesson 10's backend side.
+4. budget connections from the server side — copies times pools plus workers against a stated limit — ready for [[databases/engines/neo4j/10-from-a-backend|lesson 10]]'s backend side.
 
 **How to study it:** every operator name, threshold spelling and counter here is written-not-run with stated model numbers. Predict DB hits and log verdicts before reading them; the Python model asserts the arithmetic.
 
@@ -28,7 +28,7 @@ You need:
 ## What operating Neo4j is
 <!-- bite: fb67cd5b-ab3d-400e-9fda-0d718d8e3efe -->
 
-The graph is seeded, indexed, transactional and backed up — what do you watch at 2 a.m. when a query slows, the cache thrashes, or connections run out? `PROFILE <query>` prefixes a forecast of the plan the query will run, with per-operator row and database-hit counts: a label scan leaning on every dish looks different, in that printout, from an index seek touching one. The **slow query log** records statements crossing a stated duration threshold, turning "the evening report hung" into named queries with durations. The **page cache** (lesson 06) reports hits against misses, and its pressure announces itself as a falling hit rate long before it becomes user-visible pain.
+The graph is seeded, indexed, transactional and backed up — what do you watch at 2 a.m. when a query slows, the cache thrashes, or connections run out? `PROFILE <query>` prefixes a forecast of the plan the query will run, with per-operator row and database-hit counts: a label scan leaning on every dish looks different, in that printout, from an index seek touching one. The **slow query log** records statements crossing a stated duration threshold, turning "the evening report hung" into named queries with durations. The **page cache** ([[databases/engines/neo4j/06-how-it-stores-data|lesson 06]]) reports hits against misses, and its pressure announces itself as a falling hit rate long before it becomes user-visible pain.
 
 This is the Mama Put graph under its operator's eyes, all instruments labelled written-not-run: operator shapes and hit counts modelled from the seeded graph ($6$ dishes scanned against $1$ sought, $750$ hits in $1000$ accesses), thresholds stated as $2$ seconds for the teaching model, and connection limits budgeted against a stated server ceiling of $1000$. The host lesson's discipline carries the specifics: name the instrument, read the number, change one thing, re-read.
 
@@ -42,7 +42,7 @@ Think of the server room as Mama Put's kitchen at the dinner rush, with three di
 ## Where we stopped
 <!-- bite: 537409f2-315c-4f0c-9357-bc65b9e61fd6 -->
 
-Lesson 08 ended with the graph protected: dumped, restored under a second name, verified at $26$ nodes and $23$ relationships. This lesson operates that same graph — plans read, slow queries caught, cache watched, connections budgeted — before lesson 10 hands the panel to application code.
+[[databases/engines/neo4j/08-backups-and-recovery|Lesson 08]] ended with the graph protected: dumped, restored under a second name, verified at $26$ nodes and $23$ relationships. This lesson operates that same graph — plans read, slow queries caught, cache watched, connections budgeted — before [[databases/engines/neo4j/10-from-a-backend|lesson 10]] hands the panel to application code.
 
 ## Terms used in this lesson
 <!-- bite: 95025aac-3bf8-41ea-bf94-839aba9387cc -->
@@ -65,12 +65,12 @@ WHERE o.status <> 'cancelled'
 RETURN d.name, sum(r.quantity * r.priceNaira) AS takings
 ```
 
-Read top-down as the walk's invoice: a `NodeByLabelScan` over Dish touching $6$ entries against a `NodeIndexSeek` touching $1$; an `Expand` following chains (lesson 06) whose hits scale with degree, not graph size; a `Filter` spending rows to keep live orders; an `Aggregate` producing the grouped sums. The lesson-03 report's invoice — scan, expand, filter, aggregate — is worked example 1. Operator names on your live server may be spelled by a newer planner; the counts are the story, and they are modelled here.
+Read top-down as the walk's invoice: a `NodeByLabelScan` over Dish touching $6$ entries against a `NodeIndexSeek` touching $1$; an `Expand` following chains ([[databases/engines/neo4j/06-how-it-stores-data|lesson 06]]) whose hits scale with degree, not graph size; a `Filter` spending rows to keep live orders; an `Aggregate` producing the grouped sums. The lesson-03 report's invoice — scan, expand, filter, aggregate — is worked example 1. Operator names on your live server may be spelled by a newer planner; the counts are the story, and they are modelled here.
 
 ## 2. The slow query log: a threshold and a short book
 <!-- bite: 3f002e0a-d4ef-4d07-b484-fdc3c725bdd5 -->
 
-Set a duration threshold (teaching value here: $2$ seconds; the configuration spelling, written-not-run, is queued for the first live panel read) and every statement slower than it is written to the query log with its duration and text. Below threshold, silence — by design. The log's virtue is brevity: on a healthy evening it stays nearly empty, and when the report job starts landing in it, the entries name the exact statements (often lesson 03's unindexed or unbounded patterns) to take to `PROFILE`.
+Set a duration threshold (teaching value here: $2$ seconds; the configuration spelling, written-not-run, is queued for the first live panel read) and every statement slower than it is written to the query log with its duration and text. Below threshold, silence — by design. The log's virtue is brevity: on a healthy evening it stays nearly empty, and when the report job starts landing in it, the entries name the exact statements (often [[databases/engines/neo4j/03-querying|lesson 03]]'s unindexed or unbounded patterns) to take to `PROFILE`.
 
 ```text
 threshold (stated model)    2.0 s
@@ -78,19 +78,19 @@ modelled 2.5 s query        logged
 modelled 0.4 s query        silent
 ```
 
-A threshold is a policy, not a fact of nature: too low and the book becomes the haystack; too high and the first complaint is a user. This subject states $2$ s, logs one modelled offender against it, and carries the habit to lesson 10's backend alarming.
+A threshold is a policy, not a fact of nature: too low and the book becomes the haystack; too high and the first complaint is a user. This subject states $2$ s, logs one modelled offender against it, and carries the habit to [[databases/engines/neo4j/10-from-a-backend|lesson 10]]'s backend alarming.
 
 ## 3. Page-cache pressure: hits against accesses
 <!-- bite: 72d2c230-bd38-4a9e-9f62-f0ba65b66032 -->
 
-Lesson 06's cache, watched: accesses counted, misses counted, hits derived by subtraction, and the hit rate as their ratio. The stated model here — $1000$ accesses, $250$ misses, $750$ hits, a $75$ percent hit rate — is healthy-shaped arithmetic, and its pressure story is the trend: the same graph, a squeezed cache, and the misses climb while accesses hold still. Nothing about the graph changed; the bench got smaller than the day's ingredients.
+[[databases/engines/neo4j/06-how-it-stores-data|Lesson 06]]'s cache, watched: accesses counted, misses counted, hits derived by subtraction, and the hit rate as their ratio. The stated model here — $1000$ accesses, $250$ misses, $750$ hits, a $75$ percent hit rate — is healthy-shaped arithmetic, and its pressure story is the trend: the same graph, a squeezed cache, and the misses climb while accesses hold still. Nothing about the graph changed; the bench got smaller than the day's ingredients.
 
 Remedies, in the host lesson's order: confirm the working set really grew (queries changed? data grew?), then give the cache memory sized to the working set, then re-read the rate. Pattern heroics against a starved cache only move the pain between dials — worked example 3 prices the subtraction that tells you which dial is lying.
 
 ## 4. Connections: the budget every copy spends
 <!-- bite: 6d8266c9-7be1-4b7f-b0f1-24444d54a11f -->
 
-A server accepts a stated maximum of simultaneous connections (teaching ceiling here: $1000$, configuration-shaped and live-read in your own panel). Every application copy's pool spends against it, every worker pool too, and lesson 10's backend sum is this section seen from the other side of the wire. The modelled claim: $4$ copies pooling $50$, plus one worker pooling $50$, claims $250$ — headroom $750$ against the ceiling, comfortable until a scaling change multiplies copies and discovers the sum at the worst hour.
+A server accepts a stated maximum of simultaneous connections (teaching ceiling here: $1000$, configuration-shaped and live-read in your own panel). Every application copy's pool spends against it, every worker pool too, and [[databases/engines/neo4j/10-from-a-backend|lesson 10]]'s backend sum is this section seen from the other side of the wire. The modelled claim: $4$ copies pooling $50$, plus one worker pooling $50$, claims $250$ — headroom $750$ against the ceiling, comfortable until a scaling change multiplies copies and discovers the sum at the worst hour.
 
 Operating rule, carried from the host subject: write the budget where scaling decisions are made, re-derive it per copy added, and treat "the pool felt innocent" as the finding that precedes the outage. `PROFILE` tells you what a query costs; the connection budget tells you how many costs can queue at once.
 
@@ -99,7 +99,7 @@ Operating rule, carried from the host subject: write the budget where scaling de
 
 **Formula.** Modelled DB hits: label scan over Dish $= 6$ dish entries; index seek on name $= 1$. Difference $= 5$.
 
-**Knowns:** six seeded dishes; the name index of lesson 04 declared. Operator shapes written-not-run; hit counts asserted by the model.
+**Knowns:** six seeded dishes; the name index of [[databases/engines/neo4j/04-indexes|lesson 04]] declared. Operator shapes written-not-run; hit counts asserted by the model.
 
 **Want:** both hit counts and the difference $= ?$
 
@@ -138,7 +138,7 @@ Second query: $0.4 > 2.0$ is false, so it is **silent** (no entry).
 
 $$\mathbf{1 \text{ logged, } 1 \text{ silent}}$$
 
-The book stays short precisely because most evening queries live under $2$ s. When entries appear nightly, lower the threshold only after profiling the logged statement — the log names suspects, `PROFILE` proves them, and the index or pattern fix (lessons 03–04) closes the case.
+The book stays short precisely because most evening queries live under $2$ s. When entries appear nightly, lower the threshold only after profiling the logged statement — the log names suspects, `PROFILE` proves them, and the index or pattern fix ([[databases/engines/neo4j/03-querying|lesson 03]]–[[databases/engines/neo4j/04-indexes|lesson 04]]) closes the case.
 
 ![A table shows a modelled 2.5 second query logged against a 2 second threshold while a 0.4 second query stays silent.](images/neo-09-slow-log.svg)
 
@@ -147,7 +147,7 @@ The book stays short precisely because most evening queries live under $2$ s. Wh
 
 **Formula.** Hits $=$ accesses $-$ misses; hit rate $=$ hits $\div$ accesses. Model: $1000$ accesses, $250$ misses.
 
-**Knowns:** stated teaching model over the seeded graph's walks (lesson 06's smaller $120/20$ model scaled up).
+**Knowns:** stated teaching model over the seeded graph's walks ([[databases/engines/neo4j/06-how-it-stores-data|lesson 06]]'s smaller $120/20$ model scaled up).
 
 **Want:** hits and hit rate $= ?$
 
@@ -186,16 +186,16 @@ Headroom:
 
 $$1000 - 250 = \mathbf{750 \text{ connections spare}}$$
 
-Comfortable — until copies double in a scaling change nobody re-budgeted: $8 \times 50 + 50 = 450$, then $16$ copies claim $850$, and the ceiling stops being trivia. The budget written before the copies (section 4) is the whole defence, and lesson 10 reads the same sum from the code's side.
+Comfortable — until copies double in a scaling change nobody re-budgeted: $8 \times 50 + 50 = 450$, then $16$ copies claim $850$, and the ceiling stops being trivia. The budget written before the copies (section 4) is the whole defence, and [[databases/engines/neo4j/10-from-a-backend|lesson 10]] reads the same sum from the code's side.
 
 ![A table budgets 250 claimed connections from four pools of fifty plus a worker against a stated limit of one thousand.](images/neo-09-connections.svg)
 
 ## Common pitfalls
 <!-- bite: 3e05b1c7-936a-487f-bc5e-8e32f9517f3c -->
 
-1. **Optimising elapsed time before reading the plan.** Times are machine-shaped weather (lesson 01); operator hits are the portable invoice. `PROFILE` first, stopwatch second — worked example 1.
+1. **Optimising elapsed time before reading the plan.** Times are machine-shaped weather ([[databases/engines/neo4j/01-installing-neo4j-and-connecting|lesson 01]]); operator hits are the portable invoice. `PROFILE` first, stopwatch second — worked example 1.
 2. **Setting the slow-log threshold to zero "to be safe".** Then the log is the workload, and suspects hide in volume. A stated threshold ($2$ s here) keeps the book readable; profile what it catches.
-3. **Calling a cache slow when the workload changed.** Hit rate is accesses against misses (worked example 3). A new unbounded walk (lesson 03) can halve the rate with the cache innocent.
+3. **Calling a cache slow when the workload changed.** Hit rate is accesses against misses (worked example 3). A new unbounded walk ([[databases/engines/neo4j/03-querying|lesson 03]]) can halve the rate with the cache innocent.
 4. **Sizing pools per copy, forgetting copies.** One pool of $50$ is innocent; sixteen copies claim $800$ plus workers (worked example 4). Budget the product, serverside.
 5. **Quoting operator spellings as live fact.** Planner operator names here are modelled shapes for the 5.x line, written-not-run. Read your own server's tree and correct the spelling list from it.
 6. **Watching one dial.** A slow query can be plan-shaped (scan), cache-shaped (misses) or queue-shaped (connections). This lesson's three instruments exist because the dials disagree informatively.
@@ -292,11 +292,11 @@ Fresh numbers, same methods as the worked examples.
    </details>
 
 2. <!-- q: open id="cb84b46c" -->
-   A PROFILE tree shows a NodeByLabelScan over a six-dish label for an exact-name lookup, while lesson 04 declared a name index. State the modelled DB-hit saving the seek would give and the first check.
+   A PROFILE tree shows a NodeByLabelScan over a six-dish label for an exact-name lookup, while [[databases/engines/neo4j/04-indexes|lesson 04]] declared a name index. State the modelled DB-hit saving the seek would give and the first check.
 
    <details><summary>Answer</summary>
 
-   Model answer: seek $1$ hit against scan $6$, saving $\mathbf{5}$ (worked example 1). First check why the planner scanned despite the declared index — pattern and property spelling against the index declaration shapes, lesson 04.
+   Model answer: seek $1$ hit against scan $6$, saving $\mathbf{5}$ (worked example 1). First check why the planner scanned despite the declared index — pattern and property spelling against the index declaration shapes, [[databases/engines/neo4j/04-indexes|lesson 04]].
    </details>
 
 3. <!-- q: open id="0ada9e3b" -->
@@ -350,4 +350,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: f5c01b79-ddca-42fc-9667-fc7723423ba8 -->
 
-**Level:** Intermediate. Lesson 09 of the Neo4j subject. Covers `PROFILE` plan reading with modelled operator shapes and DB-hit counts (label scan 6 against index seek 1), a stated slow-query-log threshold (2 s model), page-cache pressure as hit arithmetic (750 of 1000), and server-side connection budgeting (250 claimed against a stated 1000). Folded from the former NoSQL reference §6's query patterns read operationally and §8's production framing, adapted to the canonical seed and credited here in plain text rather than copied. **Written-not-run:** no `neo4j:5` image was present locally and nothing was pulled, so operator spellings, threshold configuration names and counters are written shapes with stated model numbers asserted in `scripts/diagrams/db_engines_neo4j.py`; your own live panel replaces every number here.
+**Level:** Intermediate. Part of the Neo4j subject. Covers `PROFILE` plan reading with modelled operator shapes and DB-hit counts (label scan 6 against index seek 1), a stated slow-query-log threshold (2 s model), page-cache pressure as hit arithmetic (750 of 1000), and server-side connection budgeting (250 claimed against a stated 1000). Folded from the former NoSQL reference §6's query patterns read operationally and §8's production framing, adapted to the canonical seed and credited here in plain text rather than copied. **Written-not-run:** no `neo4j:5` image was present locally and nothing was pulled, so operator spellings, threshold configuration names and counters are written shapes with stated model numbers asserted in `scripts/diagrams/db_engines_neo4j.py`; your own live panel replaces every number here.

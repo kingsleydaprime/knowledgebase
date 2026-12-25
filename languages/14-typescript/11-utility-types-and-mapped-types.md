@@ -9,7 +9,7 @@ id: ad095cfc-a256-4503-8b16-eac7126cadb2
 ## Before you start
 <!-- bite: bed52d9e-72cf-401d-9931-3b7b08172a7d -->
 
-You need [[languages/14-typescript/05-objects-interfaces-and-type-aliases|05 — Objects, Interfaces and Type Aliases]] and [[languages/14-typescript/09-generics|09 — Generics]] for type parameters. Conditional types wait in lesson 12.
+You need [[languages/14-typescript/05-objects-interfaces-and-type-aliases|05 — Objects, Interfaces and Type Aliases]] and [[languages/14-typescript/09-generics|09 — Generics]] for type parameters. Conditional types wait in [[languages/14-typescript/12-conditional-types-and-infer|lesson 12]].
 
 After this lesson you will be able to:
 
@@ -30,7 +30,7 @@ The famous utilities are exactly these copies with the transformation chosen. `P
 
 Think of a mapped type as a photocopier with two knobs on the lid. Every page fed in is copied key by key, and the knobs decide what changes on the copy: one knob makes every line faint enough to be optional, the other seals every line read-only. The words on the copy are the original words, per key, in order. Nothing inside a nested paragraph is reworded.
 
-**Where the picture stops working.** A copier knob affects the whole page uniformly, and so does a mapped type: every copied key gets the same modification. Types that need per-key judgement, such as making only `note` optional, are not one knob turn; they need a conditional inside the mapping, which lesson 12's machinery supplies.
+**Where the picture stops working.** A copier knob affects the whole page uniformly, and so does a mapped type: every copied key gets the same modification. Types that need per-key judgement, such as making only `note` optional, are not one knob turn; they need a conditional inside the mapping, which [[languages/14-typescript/12-conditional-types-and-infer|lesson 12]]'s machinery supplies.
 
 ## Where we stopped
 <!-- bite: af9ce3ad-d5ca-40ea-8a0e-0cb1c8aac9fc -->
@@ -104,14 +104,14 @@ type MenuPrices = Record<"jollof" | "suya", number>;
 const prices: MenuPrices = { jollof: 1500, suya: 1800 };
 ```
 
-Every key in the union must be present, and no others may be added fresh. The probes accepted this exact shape. Lesson 08's caveat rides along: reading `prices["kebab"]` through the bracket signature that `Record` creates compiles under default flags and yields `number`, even for absent keys. The flag that fixes it waits in lesson 15.
+Every key in the union must be present, and no others may be added fresh. The probes accepted this exact shape. [[languages/14-typescript/08-arrays-tuples-and-enums|Lesson 08]]'s caveat rides along: reading `prices["kebab"]` through the bracket signature that `Record` creates compiles under default flags and yields `number`, even for absent keys. The flag that fixes it waits in [[languages/14-typescript/15-tooling-emit-and-testing|lesson 15]].
 
 ## Step 5: shallowness, stated plainly
 <!-- bite: 248ea01e-ddbb-4f9d-a6a9-e3b6ded905db -->
 
 Every utility here touches the top level only. `Readonly` on a config whose `inner` is an object seals the `inner` assignment and leaves `inner.x` writable, which the probes ran both ways: the outer refused, the inner mutation compiled. `Partial` likewise makes only top-level keys optional; a nested required shape stays required inside.
 
-When depth is needed, apply the utility at each level deliberately, or write the mapped type with a recursive conditional (lesson 12). The shallowness is not a bug; it is the knob metaphor keeping its promise.
+When depth is needed, apply the utility at each level deliberately, or write the mapped type with a recursive conditional ([[languages/14-typescript/12-conditional-types-and-infer|lesson 12]]). The shallowness is not a bug; it is the knob metaphor keeping its promise.
 
 ## Worked example 1: PartialPt under the copier
 <!-- bite: 5102a8fe-d649-4718-a67e-87cabd28c3e2 -->
@@ -163,7 +163,7 @@ Look at the middle two boxes. Copying keys, then reading each value type, is the
 1. **Expecting Partial to reach nested shapes.** It optionalises the top-level keys only. A nested required object stays required inside a partial draft.
 2. **Memorising utilities as magic.** Each is one mapped clause: subset, value transform, modifier knobs. Build the hand version once and the names become labels, not spells.
 3. **Applying Readonly, then mutating nested objects happily.** The seal is one level deep by construction. Freeze or type each level you mean to seal.
-4. **Reading absent Record keys as guaranteed values.** Under default flags the read types as the value type even for missing keys. Lesson 15's flag is the fix.
+4. **Reading absent Record keys as guaranteed values.** Under default flags the read types as the value type even for missing keys. [[languages/14-typescript/15-tooling-emit-and-testing|Lesson 15]]'s flag is the fix.
 5. **Forgetting homomorphic copying preserves modifiers.** A mapped copy over `keyof T` carries existing `readonly` and `?` marks unless the clause overrides them. Read the clause, not the intention.
 6. **Using Omit to remove a key and expecting an error elsewhere.** Shapes are structural: consumers of the narrower shape simply never see the key. That silence is by design.
 
@@ -291,14 +291,14 @@ Build each utility by hand once, then use the name:
 2. Apply `Readonly` to a nested config and run both assignment attempts from worked example 3, recording which refuses.
 3. Build `MenuPrices` with Record, forget the `suya` key, and record the refusal; then read a missing key under default flags and record the too-trusting type.
 
-**Done when** your three hand-built utilities compile against their probe values, the nested Readonly pair shows outer-refused and inner-accepted, and the Record missing-key read is recorded as a caveat for lesson 15.
+**Done when** your three hand-built utilities compile against their probe values, the nested Readonly pair shows outer-refused and inner-accepted, and the Record missing-key read is recorded as a caveat for [[languages/14-typescript/15-tooling-emit-and-testing|lesson 15]].
 
 ## Tradeoffs, limits and extensions
 <!-- bite: ab7aefd2-e14f-48ed-8280-a25e38335804 -->
 
 Mapped types trade a clause of mechanism for a family of shapes derived from one source of truth: change `Pt` once and every derived shape follows. The cost is indirection at read time, where an error names the mapped result and the reader must unfold the clause mentally.
 
-Shallowness is the standing trade. One-level transforms cover drafts, publications and seals honestly; deep transforms need recursion (lesson 12) and should be written only when the depth is a real domain rule, not a reflex.
+Shallowness is the standing trade. One-level transforms cover drafts, publications and seals honestly; deep transforms need recursion ([[languages/14-typescript/12-conditional-types-and-infer|lesson 12]]) and should be written only when the depth is a real domain rule, not a reflex.
 
 ## Your project so far
 <!-- bite: ac34c6f4-f14e-48d6-84da-d78392e45782 -->

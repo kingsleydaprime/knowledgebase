@@ -26,7 +26,7 @@ After this lesson you will be able to:
 ## What symmetric encryption is
 <!-- bite: 03b9456e-2553-48ae-aff0-b72475ff31ad -->
 
-Lesson 01 split cryptography into two families. This is the fast one, and it does almost all the work. When your WireGuard tunnel carries a file, when HTTPS carries a page, when your laptop's disk is encrypted, the bytes themselves are scrambled with a symmetric cipher, nearly always AES or ChaCha20.
+[[cybersecurity/05-cryptography/01-what-is-cryptography|Lesson 01]] split cryptography into two families. This is the fast one, and it does almost all the work. When your WireGuard tunnel carries a file, when HTTPS carries a page, when your laptop's disk is encrypted, the bytes themselves are scrambled with a symmetric cipher, nearly always AES or ChaCha20.
 
 It's fast and it's strong, but only when it's used right. The same cipher used the wrong way leaks the shape of your data, or lets an attacker change it unseen. This lesson shows both mistakes on your own machine, then the right way.
 
@@ -37,14 +37,14 @@ Imagine a lockbox with a special lock: the same key locks it and opens it. You l
 
 That's symmetric encryption: one key, two copies, one on each side.
 
-**Where the analogy stops working.** You could hand your friend a key in person. On the internet there's no "in person": the only way to send the key is over the same network you don't trust. Symmetric encryption can't solve that on its own. Lesson 04 does.
+**Where the analogy stops working.** You could hand your friend a key in person. On the internet there's no "in person": the only way to send the key is over the same network you don't trust. Symmetric encryption can't solve that on its own. [[cybersecurity/05-cryptography/04-asymmetric-encryption|Lesson 04]] does.
 
 ## 1. AES — the standard cipher
 <!-- bite: a5aa2835-3eda-4ff9-a381-c5f2179c0543 -->
 
 **AES** is the symmetric cipher almost everything uses. It was picked in an open public competition in 2001 (Kerckhoffs's principle in action), and after more than twenty years of the world's best attacks, it's still unbroken. Most laptop and phone chips even have instructions built in to run it fast.
 
-AES is a **block cipher**: it scrambles data 16 bytes (128 bits) at a time. The key is 128, 192 or 256 bits. Even the smallest, 128 bits, has 2¹²⁸ possible keys, a number with 39 digits. Trying every key isn't a realistic attack (lesson 06 does the sum). AES-256 is common, mostly because it sounds safer; AES-128 is also considered safe.
+AES is a **block cipher**: it scrambles data 16 bytes (128 bits) at a time. The key is 128, 192 or 256 bits. Even the smallest, 128 bits, has 2¹²⁸ possible keys, a number with 39 digits. Trying every key isn't a realistic attack ([[cybersecurity/05-cryptography/06-cryptographic-attacks-and-best-practices|lesson 06]] does the sum). AES-256 is common, mostly because it sounds safer; AES-128 is also considered safe.
 
 The other cipher you'll meet is **ChaCha20**, a **stream cipher**: it makes a stream of random-looking bytes from the key and mixes it with your data byte by byte. It's fast in plain software, without special chip support, which is why WireGuard and many phones use it.
 
@@ -67,11 +67,11 @@ With ECB, the repeats are visible: an attacker learns "the same thing was said t
 ## 3. GCM — encryption with a tamper seal
 <!-- bite: 1ef792f2-f4f6-423d-a040-73a3654689d6 -->
 
-Lesson 01 warned that encryption alone gives confidentiality, not integrity. Someone can flip bits in ciphertext without being able to read it, and some modes let that change land predictably in the decrypted message.
+[[cybersecurity/05-cryptography/01-what-is-cryptography|Lesson 01]] warned that encryption alone gives confidentiality, not integrity. Someone can flip bits in ciphertext without being able to read it, and some modes let that change land predictably in the decrypted message.
 
 **GCM** fixes that. It encrypts *and* computes a **tag**, a short checksum over the ciphertext made with the key. On decryption, the tag is checked first. If a single bit was changed, the check fails and you get an error instead of altered data. Encryption that includes this check is called **authenticated encryption (AEAD)**, and it's what you should always use: AES-GCM, or ChaCha20-Poly1305.
 
-You'll still meet **CBC**, an older mode that chains each block to the one before. It hides patterns, but has no tag, so it needs a separate integrity check, and carelessly built CBC systems leak through their error messages (a padding oracle, lesson 06). For anything new, choose GCM.
+You'll still meet **CBC**, an older mode that chains each block to the one before. It hides patterns, but has no tag, so it needs a separate integrity check, and carelessly built CBC systems leak through their error messages (a padding oracle, [[cybersecurity/05-cryptography/06-cryptographic-attacks-and-best-practices|lesson 06]]). For anything new, choose GCM.
 
 ## Terms used in this lesson
 <!-- bite: 0083fc6c-65af-4a68-a0c0-e58e851e2ff6 -->
@@ -98,7 +98,7 @@ GCM is excellent, and it has two rules that you must not break.
 
 **Rule 1: never reuse a nonce with the same key.** GCM's counter starts from the nonce. Encrypt two messages with the same key and the same nonce, and they're scrambled with the identical stream, so an attacker can cancel it out and learn how the two messages differ. Worse, it lets them forge tags. The safe way: a fresh 12-byte random nonce every time, stored next to the ciphertext. It isn't secret; it only has to be unique.
 
-**Rule 2: the key must really be random, and really be secret.** A key typed by a human is a password, not a key, and passwords can be guessed. If you must start from a password, turn it into a key with a slow key-derivation function (PBKDF2, scrypt or Argon2), the same slow-on-purpose idea as bcrypt from the web-security section. Lesson 01's `openssl -pbkdf2` did exactly that.
+**Rule 2: the key must really be random, and really be secret.** A key typed by a human is a password, not a key, and passwords can be guessed. If you must start from a password, turn it into a key with a slow key-derivation function (PBKDF2, scrypt or Argon2), the same slow-on-purpose idea as bcrypt from the web-security section. [[cybersecurity/05-cryptography/01-what-is-cryptography|Lesson 01]]'s `openssl -pbkdf2` did exactly that.
 
 And the problem neither rule solves: getting the same key to both sides. That's next lesson's question.
 
@@ -162,7 +162,7 @@ The three ECB lines are identical: the repetition leaked. The GCM lines all diff
 2. **Reusing a nonce.** Same key plus same nonce in GCM breaks both confidentiality and the tamper check. Generate a fresh random nonce every time.
 3. **Encryption without integrity.** CBC alone, or a stream cipher alone, can be tampered with. Use AEAD (GCM or ChaCha20-Poly1305).
 4. **A password used directly as a key.** Run it through a slow key-derivation function first.
-5. **The key stored next to the data.** Encrypting a database and putting the key in the same server's config file mostly protects you from people who don't look. Keys belong in a secrets manager (lesson 06).
+5. **The key stored next to the data.** Encrypting a database and putting the key in the same server's config file mostly protects you from people who don't look. Keys belong in a secrets manager ([[cybersecurity/05-cryptography/06-cryptographic-attacks-and-best-practices|lesson 06]]).
 
 ## Check your understanding
 <!-- bite: 58a229cf-dd3f-461b-a328-d8a247f0f749 -->

@@ -315,4 +315,4 @@ You already had an ORM. Now you know what it does for you, how to count what it 
 <!-- bite: a1a1ad1e-a8ca-49e5-9a92-9f791df0787a -->
 
 - **Not run yet:** written on 2026-12-22 without Django installed. Check on a real project that the loop sends $13$ queries for $12$ orders, that `assertNumQueries` fails at $4$ and then passes at $1$, and that the cursor's update rolls back with a failed insert. The counts and naira totals are asserted in `scripts/diagrams/django_batch3.py`.
-- **Level:** Beginner → Intermediate. Lesson 14 of [[backend/frameworks/django/index|Django]]. Covers what Django's ORM does and what stands on it, N+1 with `select_related` and `prefetch_related`, counting with `assertNumQueries`, and one `UPDATE … RETURNING` through a cursor inside `transaction.atomic()`.
+- **Level:** Beginner → Intermediate. Part of [[backend/frameworks/django/index|Django]]. Covers what Django's ORM does and what stands on it, N+1 with `select_related` and `prefetch_related`, counting with `assertNumQueries`, and one `UPDATE … RETURNING` through a cursor inside `transaction.atomic()`.

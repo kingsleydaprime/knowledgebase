@@ -32,7 +32,7 @@ After this lesson you will be able to:
 1. **Red team**: attack your own company's systems, with permission, to find holes first.
 2. **Blue team**: watch for attacks and respond (a security operations centre, or SOC).
 3. **Application security**: make the developers' code safe.
-4. **Cloud security**: lock down the cloud (lesson 11).
+4. **Cloud security**: lock down the cloud ([[tech-careers/11-devops-cloud-platform-and-sre|lesson 11]]).
 5. **GRC** (governance, risk and compliance): policies, audits, the law.
 6. **AI security**, the newest: protecting AI systems (section 2).
 
@@ -91,7 +91,7 @@ What that means for you: there are many people with a security certificate and l
 
 AI creates new things to protect:
 
-1. **Hijacked agents**: an AI agent (lesson 09) that can take actions can be tricked by **prompt injection** into taking the wrong ones.
+1. **Hijacked agents**: an AI agent ([[tech-careers/09-ai-engineer|lesson 09]]) that can take actions can be tricked by **prompt injection** into taking the wrong ones.
 2. **Jailbroken models**: users talking a model into saying or doing what it shouldn't.
 3. **AI-written code**: code generated faster than anyone reviews it, with the same old holes in it.
 4. **Better attacks**: phishing messages written by AI in perfect English, or Pidgin, at huge scale.
@@ -214,7 +214,7 @@ You can name the areas of security, describe a security engineer's day, explain 
 ## About this lesson
 <!-- bite: a33380a6-fff0-4645-b39a-fbd86fd67d17 -->
 
-- **Level:** beginner. Lesson 12 of [[tech-careers/index|Tech Careers]].
+- **Level:** beginner. Part of [[tech-careers/index|Tech Careers]].
 - **Sources:** US Bureau of Labor Statistics, [*Occupational Outlook Handbook*: Information Security Analysts](https://www.bls.gov/ooh/computer-and-information-technology/information-security-analysts.htm), 2025–35 edition (21%; computer occupations 6%, all occupations 3%). ISC2, [*2025 Cybersecurity Workforce Study*](https://www.isc2.org/insights/2025/12/2025-ISC2-Cybersecurity-Workforce-Study), 4 December 2025 (16,029 respondents; no workforce-gap estimate; AI 41% and cloud security 36% as top skills needs; 30% unable to find people with the needed skills). World Economic Forum, [*Future of Jobs Report 2025*](https://www.weforum.org/publications/the-future-of-jobs-report-2025/in-full/2-jobs-outlook/) (security management specialists among the top five fastest-growing jobs). Checked 2026-12-09.
 - **Not checked:** Nigerian salary figures; none quoted. The exact rank of security in the WEF list (the report gives "top five", not a number we could confirm).
 - **Pictures:** made by `scripts/diagrams/careers.py`; the normal day is an illustration, not survey data.

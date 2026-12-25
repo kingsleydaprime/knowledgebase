@@ -65,7 +65,7 @@ fn main() {
 
 **Follow-up:** Two scoped threads each try `count += 1` on a borrowed counter. What stops them?
 
-**Detail worth adding:** The borrow rule itself, E0499: each closure needs `&mut count`, and two live mutable borrows never coexist — scope or no scope. The data race the claim of lesson 13 defines — two accesses, a write, no synchronisation — cannot be assembled in the first place ([[languages/03-rust/13-concurrency|note 13]]).
+**Detail worth adding:** The borrow rule itself, E0499: each closure needs `&mut count`, and two live mutable borrows never coexist — scope or no scope. The data race the claim of [[languages/03-rust/13-concurrency|lesson 13]] defines — two accesses, a write, no synchronisation — cannot be assembled in the first place ([[languages/03-rust/13-concurrency|note 13]]).
 
 **Revise:** [[languages/03-rust/13-concurrency|Concurrency]].
 
@@ -88,7 +88,7 @@ A channel receiver loop hangs forever. What rule did it break — and what are t
 
 **Follow-up:** With one producer, values arrive $1$ then $2$ with no sort. Why is that order suddenly guaranteed?
 
-**Detail worth adding:** Because a single sender's sends are sequential — there is no race to reorder. The bounded `sync_channel(1)` programme in lesson 13 prints `1 2` every run for exactly that reason; three producers printing raw arrivals would print scheduling accidents ([[languages/03-rust/13-concurrency|note 13]]).
+**Detail worth adding:** Because a single sender's sends are sequential — there is no race to reorder. The bounded `sync_channel(1)` programme in [[languages/03-rust/13-concurrency|lesson 13]] prints `1 2` every run for exactly that reason; three producers printing raw arrivals would print scheduling accidents ([[languages/03-rust/13-concurrency|note 13]]).
 
 **Revise:** [[languages/03-rust/13-concurrency|Concurrency]].
 
@@ -111,7 +111,7 @@ Shared state between threads: when do you reach for `Arc<Mutex<T>>`, and when fo
 
 **Follow-up:** Ten threads increment one `Arc<Mutex<u32>>` and every handle joins before the read. Type the final value.
 
-**Detail worth adding:** $10$ — each increment lands exactly once under the guard, and the joins guarantee all ten ran before the read: $0 + 10 \times 1 = 10$. The same counting shape, with $4$ threads adding $25$ each, printed $100$ in lesson 13's shared-state programme ([[languages/03-rust/13-concurrency|note 13]]).
+**Detail worth adding:** $10$ — each increment lands exactly once under the guard, and the joins guarantee all ten ran before the read: $0 + 10 \times 1 = 10$. The same counting shape, with $4$ threads adding $25$ each, printed $100$ in [[languages/03-rust/13-concurrency|lesson 13]]'s shared-state programme ([[languages/03-rust/13-concurrency|note 13]]).
 
 **Revise:** [[languages/03-rust/13-concurrency|Concurrency]].
 
@@ -161,7 +161,7 @@ fn main() {
 
 **Follow-up:** `join!` runs two fetches concurrently but the programme still takes as long as the slower one. What did `join!` buy, and what buys parallelism instead?
 
-**Detail worth adding:** Concurrency of waiting — both timers run during the overlap — while parallelism needs tasks actually spawned onto workers. Lesson 14's trace separates the two deliberately, and holds a `std` mutex guard across an `await` up as the refusal that teaches shortening the critical section ([[languages/03-rust/14-async-and-tokio|note 14]]).
+**Detail worth adding:** Concurrency of waiting — both timers run during the overlap — while parallelism needs tasks actually spawned onto workers. [[languages/03-rust/14-async-and-tokio|Lesson 14]]'s trace separates the two deliberately, and holds a `std` mutex guard across an `await` up as the refusal that teaches shortening the critical section ([[languages/03-rust/14-async-and-tokio|note 14]]).
 
 **Revise:** [[languages/03-rust/14-async-and-tokio|Async and Tokio]].
 
@@ -184,7 +184,7 @@ Which async runtime, and what would you say you actually verified about it?
 
 **Follow-up:** A spawned future holding a `std` mutex guard across an `await` is refused. Why, and what are the two repairs?
 
-**Detail worth adding:** The guard is not `Send`, so a future holding it across a suspension point is not `Send`, and `spawn` requires `Send` whatever hosts it — lesson 13's boundary applied to a future. Shorten the critical section so no lock spans the await, or use tokio's own mutex where the span is genuine ([[languages/03-rust/14-async-and-tokio|note 14]]).
+**Detail worth adding:** The guard is not `Send`, so a future holding it across a suspension point is not `Send`, and `spawn` requires `Send` whatever hosts it — [[languages/03-rust/13-concurrency|lesson 13]]'s boundary applied to a future. Shorten the critical section so no lock spans the await, or use tokio's own mutex where the span is genuine ([[languages/03-rust/14-async-and-tokio|note 14]]).
 
 **Revise:** [[languages/03-rust/14-async-and-tokio|Async and Tokio]].
 
@@ -226,7 +226,7 @@ How do you ship `unsafe` without shipping the danger? Walk me through a sound wr
 **Strong answer covers:**
 
 - Confine the block: a small module whose public functions are safe to call, with every `unsafe` inside it and callers seeing ordinary signatures.
-- Check the invariant in safe code at the boundary: lesson 15's split asserts the midpoint is in bounds before the raw parts are built, so misuse is refused by safe checks before any block is reached.
+- Check the invariant in safe code at the boundary: [[languages/03-rust/15-unsafe-and-ffi|lesson 15]]'s split asserts the midpoint is in bounds before the raw parts are built, so misuse is refused by safe checks before any block is reached.
 - Record the reasoning in a safety comment inside the block — it is part of the pattern, not decoration: what is alive, what C or the raw parts may touch, and for how long.
 - Keep the contracts of the unsafe pieces discharged at the call site that can prove them: the raw total ran only because the caller had just made the contract true.
 - Breaking the promise is undefined behaviour as unforgiving as C's — the optimiser assumed it could not happen and generated code accordingly — which is why the check lives in safe code even though the block could skip it.
@@ -282,13 +282,13 @@ let total = unsafe { bill_total(cents.as_ptr(), cents.len() as c_int) };
 
 - Split mechanism from measurement: monomorphisation stamps specialised copies, the niche optimisation stores `Option<&T>` in exactly $8$ bytes like `&T` itself — those equivalences verify to the byte, by `size_of`, on the spot.
 - For timings, assert equal work first, then time in a release build with `black_box` and a checksum — a debug build is fiction, measured at $4.7$ seconds against roughly a third of a second for the same loop.
-- Report only held inequalities: clone against borrow held in every run — about $10170$ against $165$ ns/op in lesson 18's recorded run, re-measured in the capstone's bench — because each clone pays an allocation the borrow never makes.
+- Report only held inequalities: clone against borrow held in every run — about $10170$ against $165$ ns/op in [[languages/03-rust/18-performance-and-zero-cost|lesson 18]]'s recorded run, re-measured in the capstone's bench — because each clone pays an allocation the borrow never makes.
 - Same-band pairs earn no winner: iterator chain against hand loop traded places between sessions — $676$ against $557$ one run, the chain below the loop in earlier ones — and indexed against unchecked loops tied within noise, the bounds check already elided there.
 - Below-resolution results are findings about the stopwatch, reported as such: generic and `dyn` calls both rounded under $1$ ns/op, so the vtable cost stands labelled modelled until a profile of a real workload measures it.
 
 **Follow-up:** Your bench says the chain is $20\%$ slower than the loop, once. What do you do before quoting that anywhere?
 
-**Detail worth adding:** Run it again — several times, across sessions if you can — and watch the direction. Lesson 18's chain-versus-loop pair flipped between sessions on one machine; quoting either direction as a law would be dressing noise as measurement, and the honest sentence is the band ([[languages/03-rust/18-performance-and-zero-cost|note 18]]).
+**Detail worth adding:** Run it again — several times, across sessions if you can — and watch the direction. [[languages/03-rust/18-performance-and-zero-cost|Lesson 18]]'s chain-versus-loop pair flipped between sessions on one machine; quoting either direction as a law would be dressing noise as measurement, and the honest sentence is the band ([[languages/03-rust/18-performance-and-zero-cost|note 18]]).
 
 **Revise:** [[languages/03-rust/18-performance-and-zero-cost|Performance and Zero-Cost Abstractions]].
 

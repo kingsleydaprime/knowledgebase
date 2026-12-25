@@ -127,7 +127,7 @@ export function balancer(urls: string[], pick: Pick) {
 1. **`roundRobin`** keeps a counter and takes the next backend. It never looks at them.
 2. **`leastConnections`** looks at `active`, the number in flight, and takes the smallest. On a tie, the first one wins.
 3. **`balancer`** adds 1 to `active` when it sends a request and takes 1 away when the answer has been passed on. That count is all least connections needs.
-4. A backend that can't be reached gets a `502 Bad Gateway`. Lesson 04 does better.
+4. A backend that can't be reached gets a `502 Bad Gateway`. [[backend/11-system-design/04-load-balancing-2/index|Lesson 04]] does better.
 
 **Done when** `balancer.ts` exists.
 
@@ -179,7 +179,7 @@ upstream mama_put {
 
 1. **Weighted**: a backend with weight 2 gets twice the share. Use it when machines differ in size, and you know by how much.
 2. **Random of two**: pick two backends at random and send to the one with fewer in flight. Almost as good as least connections, and it works when many balancers can't share one count.
-3. **Hash**: choose by a hash of the customer's IP or a cookie, so a customer always reaches the same backend. That's sticky sessions from lesson 02, with the same problems.
+3. **Hash**: choose by a hash of the customer's IP or a cookie, so a customer always reaches the same backend. That's sticky sessions from [[backend/11-system-design/02-horizontal-scaling-2/index|lesson 02]], with the same problems.
 
 **Lab:** these files are in `labs/typescript/` beside this lesson. From the vault root, `python3 labs/run.py load-balancing-1/typescript` runs the checks and checks this page still shows the same code. It needs no services.
 
@@ -213,7 +213,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Round robin keeps sending it every third request, whatever it's doing. Its line grows while the other two are idle. Least connections would send it far less, and lesson 04's health checks would take it out.
+   Round robin keeps sending it every third request, whatever it's doing. Its line grows while the other two are idle. Least connections would send it far less, and [[backend/11-system-design/04-load-balancing-2/index|lesson 04]]'s health checks would take it out.
 
    </details>
 

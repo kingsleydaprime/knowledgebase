@@ -569,4 +569,4 @@ Three kinds of mistakes still get through: a role that can do one thing too many
 <!-- bite: 8a7101a7-d64e-43ca-b6c0-ab9efe5103e4 -->
 
 - **Run:** 2026-12-24, on Spring Boot 4.2.1, Java 21.0.13 and PostgreSQL 18.6. All 43 tests pass, and the times are from one run on one laptop, so yours will differ. We broke the filter order and the bucket on purpose, and the tests noticed. The practice tasks were not run.
-- **Level:** Intermediate → Advanced. Lesson 36, part 1 of 2 on testing, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers the kinds of tests, fakes and mocks, a clock for tests, HTTP tests with MockMvc through the whole app, slices, and what MockMvc can't see.
+- **Level:** Intermediate → Advanced. Part 1 of 2 on testing, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers the kinds of tests, fakes and mocks, a clock for tests, HTTP tests with MockMvc through the whole app, slices, and what MockMvc can't see.

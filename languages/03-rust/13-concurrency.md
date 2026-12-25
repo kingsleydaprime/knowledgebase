@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What concurrency is
 <!-- bite: 04fd0f25-1f69-435c-8f0f-1c104b55d985 -->
 
-Lesson 12 ended with one book, several owners, and a hard boundary: the counter underneath an `Rc` is a plain integer, so a second thread may not touch it. Concurrency is what happens when the second thread arrives anyway — a server answering many users at once, an app staying responsive while a file downloads, a report fetched dish by dish in parallel. The question is never whether the threads can run; it is what they share while they do. Rust's answer is the ownership rules of lessons 03 and 04 read across a boundary nobody drew for them: a value may move to another thread, or be shared by reference, only when the type system can see that no unsynchronised writing is possible.
+[[languages/03-rust/12-smart-pointers-and-interior-mutability|Lesson 12]] ended with one book, several owners, and a hard boundary: the counter underneath an `Rc` is a plain integer, so a second thread may not touch it. Concurrency is what happens when the second thread arrives anyway — a server answering many users at once, an app staying responsive while a file downloads, a report fetched dish by dish in parallel. The question is never whether the threads can run; it is what they share while they do. Rust's answer is the ownership rules of [[languages/03-rust/03-ownership|lesson 03]] and [[languages/03-rust/04-borrowing-and-references|lesson 04]] read across a boundary nobody drew for them: a value may move to another thread, or be shared by reference, only when the type system can see that no unsynchronised writing is possible.
 
 ## Think of it like this
 <!-- bite: 28437573-d612-460f-884c-197d7038fce8 -->
@@ -33,7 +33,7 @@ Think of a kitchen with several cooks at separate stations. Each cook works a pa
 ## Where we stopped
 <!-- bite: 2be03980-dc3d-482a-8248-2017721ec851 -->
 
-`bill/src/main.rs` holds the lesson 12 programme: one `Rc<RefCell<...>>` bill book shared by the till and the kitchen, a `Cell` served counter, and a `Weak` handle watching the book die. `bill-experiments/` holds the smart-pointer, cycle and `Deref` programmes from lesson 12. This lesson rewrites `main.rs` as a threaded price report over the bill dishes — scoped fetches borrowed in, a spawned fetch moved in, a shared served counter, and prices arriving over a channel — and runs the thread, shared-state and channel experiments whole.
+`bill/src/main.rs` holds the [[languages/03-rust/12-smart-pointers-and-interior-mutability|lesson 12]] programme: one `Rc<RefCell<...>>` bill book shared by the till and the kitchen, a `Cell` served counter, and a `Weak` handle watching the book die. `bill-experiments/` holds the smart-pointer, cycle and `Deref` programmes from [[languages/03-rust/12-smart-pointers-and-interior-mutability|lesson 12]]. This lesson rewrites `main.rs` as a threaded price report over the bill dishes — scoped fetches borrowed in, a spawned fetch moved in, a shared served counter, and prices arriving over a channel — and runs the thread, shared-state and channel experiments whole.
 
 ## Terms used in this lesson
 <!-- bite: 44037783-3edb-4e7f-8949-892cbf61f06d -->

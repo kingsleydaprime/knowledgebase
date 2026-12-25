@@ -268,7 +268,7 @@ Triangle $A = (1, 0, 0)$, $B = (0, 2, 0)$, $C = (0, 0, 2)$, with edges $e_1 = B 
 
 **Unknown:** $e_1 \times e_2 = ?$
 
-**Put in the values.** First the edges, using point subtraction from lesson 11:
+**Put in the values.** First the edges, using point subtraction from [[computer-graphics/11-vectors-in-graphics-1|lesson 11]]:
 
 $$e_1 = B - A = (-1, 2, 0), \qquad e_2 = C - A = (-1, 0, 2)$$
 

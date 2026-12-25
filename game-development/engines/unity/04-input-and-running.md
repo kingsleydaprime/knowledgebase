@@ -9,7 +9,7 @@ id: 00222bf9-51fd-497e-af67-2506a8907e9e
 ## Before you start
 <!-- bite: 293f2cc1-eaae-4d1d-b86f-fad6cd0b0779 -->
 
-You have lesson 03's project: `Player` walks right at 2.2 units/s by nudging `position` in `FixedUpdate`, with no collider and nothing to collide with.
+You have [[game-development/engines/unity/03-gameobjects-components-and-the-game-loop|lesson 03]]'s project: `Player` walks right at 2.2 units/s by nudging `position` in `FixedUpdate`, with no collider and nothing to collide with.
 
 After this lesson you will be able to:
 
@@ -20,11 +20,11 @@ After this lesson you will be able to:
 ## What the engine does for us now
 <!-- bite: 51ec7b91-7384-4c7a-b726-a5a7b8412c9c -->
 
-Lesson 03 moved Ada with `position += ...`. That teleports her a few hundredths of a unit every step, and nothing checks what she lands on. It was fine with no walls and no level.
+[[game-development/engines/unity/03-gameobjects-components-and-the-game-loop|Lesson 03]] moved Ada with `position += ...`. That teleports her a few hundredths of a unit every step, and nothing checks what she lands on. It was fine with no walls and no level.
 
 Now she gains the two things every Unity character has: a **collider** (the rectangle the physics engine collides with — the same 20 × 28 box idea as [[game-development/08-collision-detection|core lesson 08]], here 0.2 × 0.28 units) and a **Rigidbody2D**, the body the physics engine moves for you. You set the velocity you want each step; the engine sweeps the shape, stops it at collisions, slides it along surfaces, and reports what it hit. That sliding is [[game-development/09-collision-response|core lesson 09]] done for us.
 
-Keys stop being raw keycodes too. The **Input System** package turns physical keys into named **actions** — `move_left` can mean the A key today and a gamepad stick tomorrow, and the code never changes. That is [[game-development/05-input-and-actions|core lesson 05]]: keys into actions. These lessons build the actions in code rather than as an `.inputactions` asset in the editor, for the same reason as lesson 03's sprite: the layout is then readable text in one file, and diffable in git. The editor asset is the same actions drawn as a tree; everything after this lesson reads actions identically either way.
+Keys stop being raw keycodes too. The **Input System** package turns physical keys into named **actions** — `move_left` can mean the A key today and a gamepad stick tomorrow, and the code never changes. That is [[game-development/05-input-and-actions|core lesson 05]]: keys into actions. These lessons build the actions in code rather than as an `.inputactions` asset in the editor, for the same reason as [[game-development/engines/unity/03-gameobjects-components-and-the-game-loop|lesson 03]]'s sprite: the layout is then readable text in one file, and diffable in git. The editor asset is the same actions drawn as a tree; everything after this lesson reads actions identically either way.
 
 What's left for your code is the decisions. Hold right and Ada speeds up to her running speed; let go and she slows to a stop.
 
@@ -32,7 +32,7 @@ What's left for your code is the decisions. Hold right and Ada speeds up to her 
 <!-- bite: 118475a9-514e-4bcd-97c9-c594fd1d6b32 -->
 
 1. **Collider2D**: A collider is the geometry the physics engine tests for this body. `BoxCollider2D` holds a size — here 0.2 × 0.28, exactly Ada's drawn size — and centred on the GameObject, like her sprite.
-2. **Rigidbody2D**: A Rigidbody2D is the physics body attached to the same GameObject. Unity moves it from its velocity; Gravity Scale 0 here switches off the engine's gravity because lesson 05 applies this course's tuned gravity itself.
+2. **Rigidbody2D**: A Rigidbody2D is the physics body attached to the same GameObject. Unity moves it from its velocity; Gravity Scale 0 here switches off the engine's gravity because [[game-development/engines/unity/05-jumping-that-feels-good|lesson 05]] applies this course's tuned gravity itself.
 3. **Action**: An action is a named input in the Input System, like `move_left`. Bindings (keys) attach to actions; code asks about actions, never about raw keycodes.
 4. **linearVelocity**: `linearVelocity` is `Rigidbody2D`'s velocity in units per second (Unity 6 renamed `velocity` to `linearVelocity`; the old name still works but warns). You set the velocity you want each fixed step; the engine works out the movement and collisions.
 
@@ -44,7 +44,7 @@ Open `Player.prefab` (double-click it in the Project panel) and select the `Play
 1. **Add Component → Box Collider 2D**. Set **Size** to $(0.2,\ 0.28)$. Its Offset stays $(0,0)$ — centred, like `Body`.
 2. **Add Component → Rigidbody 2D**, and set:
    - **Body Type**: Dynamic (the default);
-   - **Gravity Scale**: $0$ — lesson 05 adds this course's gravity by hand, not Unity's default 9.81;
+   - **Gravity Scale**: $0$ — [[game-development/engines/unity/05-jumping-that-feels-good|lesson 05]] adds this course's gravity by hand, not Unity's default 9.81;
    - **Constraints**: tick **Freeze Rotation → Z**, so she can never tip over;
    - **Collision Detection**: Continuous (at these speeds Discrete would do, but tunnelling through a thin floor is the classic beginner bug, and Continuous is the habit).
 
@@ -166,7 +166,7 @@ rooftop-runner/
 
 1. **Ada never moves and the Console shows errors.** Usually the active input handler is still the legacy Input Manager, so `UnityEngine.InputSystem` types do not resolve — or an action name/binding string is mistyped: `"<Keyboard>/a"` is a literal path, and a typo silently binds nothing. Read the error text before guessing.
 2. **Nothing happens on one key only.** That binding was never added: an action with one binding knows only one key. `AddBinding` is what added the arrows beside A/D.
-3. **She tips over or sinks slowly.** Freeze Rotation Z was missed (she topples when she lands), or Gravity Scale was left at the default 1 instead of 0, so Unity's gravity already pulls her down before lesson 05's tuned gravity exists. Both are one checkbox each; both look like physics bugs.
+3. **She tips over or sinks slowly.** Freeze Rotation Z was missed (she topples when she lands), or Gravity Scale was left at the default 1 instead of 0, so Unity's gravity already pulls her down before [[game-development/engines/unity/05-jumping-that-feels-good|lesson 05]]'s tuned gravity exists. Both are one checkbox each; both look like physics bugs.
 
 ## Check your understanding
 <!-- bite: 012a3c98-fc25-44d0-8c24-f6794de7479b -->
@@ -221,5 +221,5 @@ You're done when Ada accelerates, stops quickly on release, and you can time ful
 <!-- bite: e00a3248-77ce-49da-b443-c9be5070da94 -->
 
 - **Not run yet:** written from memory of Unity 6 and not run, so menu names may differ a little between versions. The Input System binding paths and `linearVelocity` rename are Unity 6 API as documented.
-- **Level:** beginner. Lesson 04 of [[game-development/engines/unity/index|Unity]].
+- **Level:** beginner. Part of [[game-development/engines/unity/index|Unity]].
 - **Written:** 2026-12-12.

@@ -22,7 +22,7 @@ After this lesson you will be able to:
 
 Ten activities, 10 to 15 marks for one question — in what order do you lay out the diagram, the passes and the checks so no mark escapes?
 
-You have the pieces: draw the network (lesson 08), forward pass (lesson 14), backward pass and float (lesson 15). In the exam they come as one question worth 10 to 15 marks, and the marks are spread over the diagram, the times table, the critical path and the duration. A good layout makes sure you collect every one.
+You have the pieces: draw the network ([[planning-and-scheduling/08-network-diagrams-1|lesson 08]]), forward pass ([[planning-and-scheduling/14-critical-path-method-1|lesson 14]]), backward pass and float ([[planning-and-scheduling/15-critical-path-method-2|lesson 15]]). In the exam they come as one question worth 10 to 15 marks, and the marks are spread over the diagram, the times table, the critical path and the duration. A good layout makes sure you collect every one.
 
 ## Think of it like this
 <!-- bite: a0966fbd-c160-48b6-b14f-843d17e2c304 -->
@@ -122,7 +122,7 @@ The third check is worth knowing: on a simple side path, every activity's float 
 2. **Forward pass, left to right:** $ES = 0$ for an activity with no predecessor, $ES = \max(EF \text{ of predecessors})$, $EF = ES + t$. The last EF is the project time.
 3. **Backward pass, right to left:** the last LF is the project time, $LF = \min(LS \text{ of successors})$, $LS = LF - t$.
 4. **Float (slack):** $LS - ES$, checked by $LF - EF$. Free float $= \min(ES \text{ of successors}) - EF$.
-5. **Answer:** the tabular method (lesson 15), one table of ES, EF, LS, LF and float; the critical path is every activity with float $0$. State the duration and the path in words, and mark the path on the diagram.
+5. **Answer:** the tabular method ([[planning-and-scheduling/15-critical-path-method-2|lesson 15]]), one table of ES, EF, LS, LF and float; the critical path is every activity with float $0$. State the duration and the path in words, and mark the path on the diagram.
 
 **Shortcuts and traps:** forward takes the **max**, backward the **min**. Forward slips happen where arrows merge into a box, backward slips where arrows burst out of one. There can be more than one critical path.
 
@@ -305,6 +305,6 @@ You can solve and check a full network question. **Next:** [[planning-and-schedu
 
 **Level:** Intermediate. **Covers:** a full CPM answer for 2024/25 Question 4b, three checks, and the exam layout, applied to a fresh seven-activity network and to a tied-critical-paths case.
 
-**Where it sits:** lesson 18 of 43, in part 4 (the critical path method). Part 5 of 5 on CPM.
+**Where it sits:** in part 4 (the critical path method). Part 5 of 5 on CPM.
 
 **Source:** the author's own SSG 513 study notes, section 9.2. The diagram comes from `scripts/diagrams/planning_scheduling.py`, which also checks the table. Brought to standard on 2026-12-13: an everyday picture, a terms list, the software network labelled as worked example 1, two further asserted examples (one fully laid out with its own diagram), pitfalls extended from three to six, a limits section, and a worked-problems set. Existing quiz ids are unchanged. The lesson exercise is Class Exercise 4, asserted by `class_exercises()`.

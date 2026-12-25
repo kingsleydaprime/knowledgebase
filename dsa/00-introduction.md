@@ -16,7 +16,7 @@ By the end of this lesson you can:
 - say in your own words what data structures and algorithms are;
 - name the route through this subject, from measuring cost to containers, trees, graphs and classic methods;
 - say what you will have done by the end: pick the right container for a job, estimate how code slows down, and solve practice problems with a repeatable process;
-- say what to have ready before lesson 01: nothing to install here, and only the short-program reading above.
+- say what to have ready before [[dsa/01-loops-and-what-they-cost|lesson 01]]: nothing to install here, and only the short-program reading above.
 
 ## What data structures and algorithms are
 <!-- bite: 6cffa279-14dc-4e54-9b23-f99d5d8b0c1d -->

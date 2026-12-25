@@ -284,4 +284,4 @@ But a schema in a file protects nothing. The bad request from the start of this 
 ## About this lesson
 <!-- bite: 4e67f964-3d5e-40b8-952a-077ce320aae6 -->
 
-**Level:** Intermediate. Lesson 07, part 1 of 2 on input validation, in [[backend/frameworks/express/index|Express]]. Covers zod schemas, parsing versus checking, stripping unknown fields (mass assignment), coercion for query and path values, and types inferred from schemas. Written against zod 4. Split from the single "Input Validation" lesson on 2026-12-09.
+**Level:** Intermediate. Part 1 of 2 on input validation, in [[backend/frameworks/express/index|Express]]. Covers zod schemas, parsing versus checking, stripping unknown fields (mass assignment), coercion for query and path values, and types inferred from schemas. Written against zod 4. Split from the single "Input Validation" lesson on 2026-12-09.

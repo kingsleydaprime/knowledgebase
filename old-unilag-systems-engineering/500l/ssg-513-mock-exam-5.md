@@ -276,7 +276,7 @@ A painter's coats are uneven because he is inexperienced, not careless. What sho
 
 <details><summary>Solution</summary>
 
-Coach: build the capability. Blame misreads a skill gap as carelessness, and silent rework teaches nothing (lesson 40).
+Coach: build the capability. Blame misreads a skill gap as carelessness, and silent rework teaches nothing ([[planning-and-scheduling/40-leadership-and-project-management|lesson 40]]).
 
 **Revise:** [[planning-and-scheduling/40-leadership-and-project-management|40 — Leadership and Project Management]].
 
@@ -293,7 +293,7 @@ At final inspection a snag is found on the gate. What is the correct closure ord
 
 <details><summary>Solution</summary>
 
-Inspect, list, clear, *then* accept (lesson 43). Signing first transfers the defect to the owner and spends the team's leverage to fix it.
+Inspect, list, clear, *then* accept ([[planning-and-scheduling/43-project-closure|lesson 43]]). Signing first transfers the defect to the owner and spends the team's leverage to fix it.
 
 **Revise:** [[planning-and-scheduling/43-project-closure|43 — Project Closure]].
 

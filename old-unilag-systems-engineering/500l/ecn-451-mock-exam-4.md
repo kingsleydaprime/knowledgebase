@@ -163,7 +163,7 @@ Explain why present worth over each pump's own life is unfair here, and what ann
 
 <details><summary>Solution</summary>
 
-**Unfair PW (1 mark).** X's 4-year PW and Y's 8-year PW cover different spans of service, so the totals are not comparable (ground rule 2, lesson 11).
+**Unfair PW (1 mark).** X's 4-year PW and Y's 8-year PW cover different spans of service, so the totals are not comparable (ground rule 2, [[engineering-economics/11-comparing-alternatives-1|lesson 11]]).
 
 **AW assumption (2 marks).** EAC compares cost *per year*, assuming X is replaced by an identical pump at year 4 (repeatability) — the standard assumption, stated openly in part (b)'s method. If no replacement will ever be bought, the comparison itself must change.
 

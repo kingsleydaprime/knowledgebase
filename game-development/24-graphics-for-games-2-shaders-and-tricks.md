@@ -52,7 +52,7 @@ The GPU runs copies in lockstep groups. An `if` that sends neighbouring pixels d
 ## 2. A fragment shader, line by line
 <!-- bite: 70f36c39-cc16-4fac-b05a-c7afaa44cbe6 -->
 
-The Lambert rule from lesson 21, in GLSL:
+The Lambert rule from [[game-development/21-the-3d-rendering-pipeline|lesson 21]], in GLSL:
 
 ```glsl
 uniform vec3 lightDir;     // direction to the sun, length 1 (same for every pixel)
@@ -171,7 +171,7 @@ You can say why fragment work is the expensive kind, read a lighting shader, and
 ## About this lesson
 <!-- bite: bc2147fd-1748-49f7-8e9d-10fb05eb90b8 -->
 
-- **Level:** intermediate. Core lesson 24 of [[game-development/index|Game Development]].
+- **Level:** intermediate. A core lesson of [[game-development/index|Game Development]].
 - **Rewritten:** 2026-12-09, from the second half of the August 2026 note "Graphics for Games".
 - **Checked:** the 24 against 40,000 runs and the shader's 0.85 are asserted by `scripts/diagrams/gamedev3d.py`.
 - **Source:** checked against the [roadmap.sh game developer roadmap](https://roadmap.sh/game-developer).

@@ -94,7 +94,7 @@ That's the first job. The second one solves a different problem: too many column
 ## Job 2: squeezing many columns into a few (dimensionality reduction)
 <!-- bite: 13cacde5-7ff7-432b-969a-6d49219c2a30 -->
 
-Sometimes a dataset has far too many features to look at. The breast cancer dataset you'll meet in lesson 09 has **30** measurements for each tumour. You can't draw a chart with 30 directions.
+Sometimes a dataset has far too many features to look at. The breast cancer dataset you'll meet in [[machine-learning/01-foundations-of-ml/09-the-ml-toolkit/index|lesson 09]] has **30** measurements for each tumour. You can't draw a chart with 30 directions.
 
 But many of those 30 measurements move together: a bigger tumour has a bigger radius, a bigger area *and* a bigger perimeter, so they're repeating each other. Squeeze those into one new feature, "size", do the same for the others, and 30 columns can become 2 that you can plot on paper.
 

@@ -16,7 +16,7 @@ By the end of this lesson you can:
 - say what Three.js is for, in your own words;
 - name the route through this subject, from setting up to performance;
 - say what you will build: a drawn three-dimensional scene in the browser;
-- know what to ready before lesson 01.
+- know what to ready before [[frontend/frameworks/threejs/01-installing-and-setting-up-threejs|lesson 01]].
 
 ## What Three.js is
 <!-- bite: a392ef93-084a-46e8-8738-7f740a07e682 -->
@@ -39,11 +39,11 @@ Think of a theatre stage. Objects sit on the stage, lights shine on them, and a 
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **A scene, a camera and a renderer.** You place objects in a scene, and the renderer draws what the camera sees onto the page (lesson 02).
-2. **A mesh is a shape plus a material.** The shape says where the surface is; the material says how it looks (lesson 03).
-3. **Most materials need light.** Without a light in the scene, most objects show up black (lesson 04).
-4. **The animation loop redraws every frame.** Things move by changing a little, then the whole scene is drawn again many times a second (lesson 05).
-5. **The same scene can be written in React.** React Three Fiber lets you describe objects, lights and the camera as React components (lesson 09).
+1. **A scene, a camera and a renderer.** You place objects in a scene, and the renderer draws what the camera sees onto the page ([[frontend/frameworks/threejs/02-intro|lesson 02]]).
+2. **A mesh is a shape plus a material.** The shape says where the surface is; the material says how it looks ([[frontend/frameworks/threejs/03-geometries-materials-meshes|lesson 03]]).
+3. **Most materials need light.** Without a light in the scene, most objects show up black ([[frontend/frameworks/threejs/04-lighting-and-shadows|lesson 04]]).
+4. **The animation loop redraws every frame.** Things move by changing a little, then the whole scene is drawn again many times a second ([[frontend/frameworks/threejs/05-transformations-and-animation-loop|lesson 05]]).
+5. **The same scene can be written in React.** React Three Fiber lets you describe objects, lights and the camera as React components ([[frontend/frameworks/threejs/09-react-three-fiber|lesson 09]]).
 
 ## What you'll learn in this subject
 <!-- bite: c3bb766f-a5ba-4faa-bdf7-356db84b90f3 -->

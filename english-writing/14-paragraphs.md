@@ -93,7 +93,7 @@ Ada's draft (with the fixes so far) has three ideas, so three paragraphs:
 
 1. **The problem**: "Every morning, the students in Block C wake up at 5 am to fetch water…" through the missed lectures.
 2. **The plan**: "Last semester, the hall warden promised to buy a tank, but nothing has happened…" through the ₦2,250 each.
-3. **The request**: her closing sentence, which lesson 15 rewrites.
+3. **The request**: her closing sentence, which [[english-writing/15-cutting-and-editing|lesson 15]] rewrites.
 
 Her topic sentences now tell the story alone: *students fetch water at 5 am* → *the promised tank never came, but we can buy one ourselves* → *please approve it*. Split `ada.md` into these three paragraphs: 21 of 24 done.
 
@@ -244,4 +244,4 @@ Recap: one idea per paragraph, stated first as a claim, then supported with fact
 ## About this lesson
 <!-- bite: 7c3fadff-f291-4348-acff-1bd2dad2f4c9 -->
 
-**Level:** intermediate. Lesson 14 of English writing, part C (clarity). It covers the shape of a paragraph, topic sentences, where to break, linking paragraphs and reverse outlines. It moves the project forward: Ada's block split into three paragraphs (21 of 24 done), and your piece paragraphed and checked with a reverse outline. Written on 2026-12-08; the picture comes from `scripts/diagrams/english.py`.
+**Level:** intermediate. Part of English writing, part C (clarity). It covers the shape of a paragraph, topic sentences, where to break, linking paragraphs and reverse outlines. It moves the project forward: Ada's block split into three paragraphs (21 of 24 done), and your piece paragraphed and checked with a reverse outline. Written on 2026-12-08; the picture comes from `scripts/diagrams/english.py`.

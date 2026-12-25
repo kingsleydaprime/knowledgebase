@@ -196,7 +196,7 @@ Try each one before you open the answer.
 1. Find, for each major service, where "sign out all sessions" and the recovery settings live — so you're not hunting during an incident.
 2. Write your own short ordered checklist (email first → password → sign out sessions → check recovery → 2FA → work outward), and save it somewhere you could reach from another device.
 3. Note the real reporting contacts for your country (fraud reporting, your bank's fraud line) now.
-4. Confirm you have a tested backup predating any problem (from lesson 6), since device recovery depends on it.
+4. Confirm you have a tested backup predating any problem (from [[cybersecurity/10-protecting-yourself/06-backups-and-your-data|lesson 6]]), since device recovery depends on it.
 
 ## Practice: when it's done
 <!-- bite: 13661af1-a047-4f4d-980d-0a739a4c48b5 -->

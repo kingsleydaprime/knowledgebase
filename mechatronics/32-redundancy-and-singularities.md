@@ -371,7 +371,7 @@ You are done when you can compute $d_r$, list the benefits and types of redundan
 
 Recap: $d_r = n - m$; singular when $\det(J)$ or $\det(JJ^T) = 0$, causing lost DOF and infinite joint speeds; $w = \sqrt{\det(JJ^T)}$; $\dot{q} = J^+ \dot{x}_d + (I - J^+ J) z$ uses the spare joints without moving the hand.
 
-**Next:** [[mechatronics/33-manipulator-performance-evaluation|Manipulator Performance Evaluation]] uses manipulability and the Jacobian to score a whole arm: its workspace, its joints, and how its errors reach the hand. After that, [[mechatronics/34-parallel-manipulators|Parallel Manipulators]] turns to the other build from lesson 29.
+**Next:** [[mechatronics/33-manipulator-performance-evaluation|Manipulator Performance Evaluation]] uses manipulability and the Jacobian to score a whole arm: its workspace, its joints, and how its errors reach the hand. After that, [[mechatronics/34-parallel-manipulators|Parallel Manipulators]] turns to the other build from [[mechatronics/29-serial-and-parallel-manipulators|lesson 29]].
 
 ## Related
 <!-- bite: 2f654045-1e2a-4cd2-aeaa-a21855632f02 -->
@@ -383,6 +383,6 @@ Recap: $d_r = n - m$; singular when $\det(J)$ or $\det(JJ^T) = 0$, causing lost 
 ## About this lesson
 <!-- bite: e1c90a29-b223-45c7-986e-6f4d6d5c8f24 -->
 
-**Level:** small matrices. It covers redundancy (degree, benefits, types), singularity (condition, consequences, four types), the stretched-arm worked example, manipulability, and the three resolution strategies including null-space projection, with the Topic 2 tutorial set-ups. It is lesson 32, in section G. The singular-pose, null-space and manipulability numbers are checked in `scripts/diagrams/mechatronics_robotics.py`.
+**Level:** small matrices. It covers redundancy (degree, benefits, types), singularity (condition, consequences, four types), the stretched-arm worked example, manipulability, and the three resolution strategies including null-space projection, with the Topic 2 tutorial set-ups. It is in section G. The singular-pose, null-space and manipulability numbers are checked in `scripts/diagrams/mechatronics_robotics.py`.
 
 **Source:** University of Lagos SSG 515/519 Topic 2 deep dive, "Handling of Redundancies and Singularities" (Parts 1–6, including tutorials Q1–Q5), and the SSG 515 Week 3 lecture (challenges in kinematics: singularities, redundancy management).

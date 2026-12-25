@@ -223,6 +223,6 @@ You can place a point in 3D, find the distance and direction between two points,
 ## About this lesson
 <!-- bite: 07a191b1-0c66-40f6-9696-e5b5d5095883 -->
 
-- **Level:** intermediate. Core lesson 20 of [[game-development/index|Game Development]], the first of the 3D lessons.
+- **Level:** intermediate. A core lesson of [[game-development/index|Game Development]], the first of the 3D lessons.
 - **Checked:** every position, distance and radian value here is asserted by `scripts/diagrams/gamedev3d.py` before it draws the pictures.
 - **Written:** 2026-12-09.

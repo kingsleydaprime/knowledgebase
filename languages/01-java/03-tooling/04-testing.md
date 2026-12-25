@@ -49,7 +49,7 @@ Think of a factory gauge on an assembly line. Every bolt that comes off the line
 <!-- bite: 5723ae57-e3a8-4ee5-825b-f2ab92dde1c6 -->
 
 5. **Assertion**: A stated expectation the framework checks — `assertEquals("100", …)` in JUnit, `checkEquals` in the harness below. One logical assertion per test is the discipline.
-6. **Test double**: A stand-in collaborator — a hand-written `FakeStore` (lesson 02) or a generated **mock** whose behaviour you programme with `when(...).thenReturn(...)` and whose calls you verify. Mocks are test doubles a framework generates.
+6. **Test double**: A stand-in collaborator — a hand-written `FakeStore` ([[languages/01-java/03-tooling/02-dependency-injection|lesson 02]]) or a generated **mock** whose behaviour you programme with `when(...).thenReturn(...)` and whose calls you verify. Mocks are test doubles a framework generates.
 7. **Parameterized test**: One test logic run over many inputs — JUnit's `@ParameterizedTest` with a `@ValueSource`, the harness's loop over blank-string variants below.
 
 **Done when** each term can be pointed at in the harness run: fixture is the fresh-service line, parameterized is the three-variant loop, assertion is every `PASS` line's name.
@@ -277,7 +277,7 @@ class CallbackServiceTest {
 
 `when(...).thenReturn(...)` stubs a return; `verify(...)` asserts a call was made; `any()`/`eq()` are argument matchers; `ArgumentCaptor` captures what a mock was called with. The discipline: **mock the boundaries you don't own** (the DB, the HTTP client), test the real logic in between. Over-mocking (mocking the class under test's own internals) tests the mocks, not the code.
 
-Labelled fragment, like the JUnit shapes: no `mockito-core` jar exists in the local caches (only `mockito-bom`), so this test was not run. Its hand-rolled ancestor *was* run — lesson 02's `FakeStore`, whose `saves()` count is `verify` by hand, and Worked example 1's `MemoryStore` counts play the same role here.
+Labelled fragment, like the JUnit shapes: no `mockito-core` jar exists in the local caches (only `mockito-bom`), so this test was not run. Its hand-rolled ancestor *was* run — [[languages/01-java/03-tooling/02-dependency-injection|lesson 02]]'s `FakeStore`, whose `saves()` count is `verify` by hand, and Worked example 1's `MemoryStore` counts play the same role here.
 
 ## Integration testing
 <!-- bite: e9fcaf8f-f090-4742-a652-853d36ab787f -->

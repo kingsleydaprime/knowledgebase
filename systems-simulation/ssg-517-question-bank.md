@@ -270,7 +270,7 @@ The author's notes flag these as likely in other years:
 
 ## 01. Systems and models (lessons 01–07)
 
-New solved practice written from lessons 01–07, with fresh numbers.
+New solved practice written from [[systems-simulation/01-what-simulation-is|lesson 01]]–[[systems-simulation/07-types-and-components-of-simulation-models|lesson 07]], with fresh numbers.
 
 ### A petrol station's state count
 
@@ -302,7 +302,7 @@ $3 + 1 - 1 + 1 = \mathbf{4}$ cars. The events (arrivals, departure) changed the 
 
 ## 02. The simulation study (lessons 09–10)
 
-New solved practice written from lessons 09–10, with fresh scenarios.
+New solved practice written from [[systems-simulation/09-the-simulation-study-1|lesson 09]]–[[systems-simulation/10-the-simulation-study-2|lesson 10]], with fresh scenarios.
 
 ### Where the clinic study goes back
 
@@ -326,7 +326,7 @@ Back to **model conceptualisation and data collection** (steps 3–4). Verificat
 
 <details><summary>Solution</summary>
 
-Step 9, **model experimentation**. The loop survives inside it: design the runs, run them, check whether the estimates are precise enough, and run more if not — merging lines on the list merges no work, exactly as lesson 10 warns.
+Step 9, **model experimentation**. The loop survives inside it: design the runs, run them, check whether the estimates are precise enough, and run more if not — merging lines on the list merges no work, exactly as [[systems-simulation/10-the-simulation-study-2|lesson 10]] warns.
 
 **Revise:** [[systems-simulation/10-the-simulation-study-2|10 — The Simulation Study 2]].
 
@@ -334,7 +334,7 @@ Step 9, **model experimentation**. The loop survives inside it: design the runs,
 
 ## 03. Discrete-event simulation and queues (lessons 11–17)
 
-New solved practice written from lessons 11–17, with fresh numbers.
+New solved practice written from [[systems-simulation/11-discrete-event-simulation|lesson 11]]–[[systems-simulation/17-the-mmc-queue|lesson 17]], with fresh numbers.
 
 ### A three-customer hand simulation
 
@@ -366,7 +366,7 @@ $\rho = 5/8 = \mathbf{0.625}$; $L = 0.625/0.375 = \mathbf{5/3 \approx 1.67}$ cus
 
 ## 04. Random numbers and Monte Carlo (lessons 18–24)
 
-New solved practice written from lessons 18–24, with fresh numbers.
+New solved practice written from [[systems-simulation/18-random-numbers-1|lesson 18]]–[[systems-simulation/24-monte-carlo-simulation|lesson 24]], with fresh numbers.
 
 ### A congruential sequence by hand
 
@@ -412,7 +412,7 @@ $x$ values: $2 \times 0.2 = 0.4$ and $2 \times 0.8 = 1.6$; heights $0.16$ and $2
 
 ## 05. GPSS/H (lessons 25–26)
 
-New solved practice written from lessons 25–26, with fresh numbers.
+New solved practice written from [[systems-simulation/25-gpss-1|lesson 25]]–[[systems-simulation/26-gpss-2|lesson 26]], with fresh numbers.
 
 ### Reading operands, writing a wash model
 
@@ -444,7 +444,7 @@ New solved practice written from lessons 25–26, with fresh numbers.
 
 ## 06. Building a model (lessons 27–28)
 
-New solved practice written from lessons 27–28, with fresh numbers.
+New solved practice written from [[systems-simulation/27-model-building-1|lesson 27]]–[[systems-simulation/28-model-building-2|lesson 28]], with fresh numbers.
 
 ### Refilling the warehouse
 
@@ -468,7 +468,7 @@ $500 - 120 = 280$ (still blocked, above $150$); $280 - 150 = \mathbf{130 \le 150
 
 <details><summary>Solution</summary>
 
-The homogeneity rule: combine only data from the same conditions. Monday rush and Sunday quiet belong to different populations, so merging fabricates an average day that never occurs. Instead, test homogeneity (or simply keep the periods separate, as nonstationary modelling in lesson 31 requires) and model each regime on its own samples.
+The homogeneity rule: combine only data from the same conditions. Monday rush and Sunday quiet belong to different populations, so merging fabricates an average day that never occurs. Instead, test homogeneity (or simply keep the periods separate, as nonstationary modelling in [[systems-simulation/31-input-analysis-3|lesson 31]] requires) and model each regime on its own samples.
 
 **Revise:** [[systems-simulation/28-model-building-2|28 — Model Building 2]] and [[systems-simulation/32-collecting-and-preparing-data|32 — Collecting and Preparing Data]].
 
@@ -476,7 +476,7 @@ The homogeneity rule: combine only data from the same conditions. Monday rush an
 
 ## 07. Input analysis and data (lessons 29–32)
 
-New solved practice written from lessons 29–32, with fresh numbers.
+New solved practice written from [[systems-simulation/29-input-analysis-1|lesson 29]]–[[systems-simulation/32-collecting-and-preparing-data|lesson 32]], with fresh numbers.
 
 ### Stem-and-leaf and a first mean
 
@@ -500,7 +500,7 @@ Stem 1: leaves 4 9; stem 2: leaves 3 8; stem 3: leaf 1 — read each row as tens
 
 <details><summary>Solution</summary>
 
-Expected $= 20 \times 2.5 = \mathbf{50}$ arrivals at the constant rate held within the period. Averaging that peak into a daily rate would spread the $50$ across quiet hours and erase the lunchtime queues the model exists to predict — the nonstationary GIGO of lessons 29 and 31.
+Expected $= 20 \times 2.5 = \mathbf{50}$ arrivals at the constant rate held within the period. Averaging that peak into a daily rate would spread the $50$ across quiet hours and erase the lunchtime queues the model exists to predict — the nonstationary GIGO of [[systems-simulation/29-input-analysis-1|lesson 29]] and [[systems-simulation/31-input-analysis-3|lesson 31]].
 
 **Revise:** [[systems-simulation/31-input-analysis-3|31 — Input Analysis 3]].
 
@@ -508,7 +508,7 @@ Expected $= 20 \times 2.5 = \mathbf{50}$ arrivals at the constant rate held with
 
 ## 08. Verification, validation and output (lessons 33–36)
 
-New solved practice written from lessons 33–36, with fresh numbers.
+New solved practice written from [[systems-simulation/33-verification-and-validation-1|lesson 33]]–[[systems-simulation/36-output-analysis|lesson 36]], with fresh numbers.
 
 ### A confidence interval from sixteen replications
 
@@ -540,7 +540,7 @@ Error $= (60 - 54)/60 = \mathbf{10\%}$ fast. Next: adjust the responsible inputs
 
 ## 09. Arena, languages, animation and continuous systems (lessons 37–48)
 
-New solved practice written from lessons 37–48, with fresh numbers.
+New solved practice written from [[systems-simulation/37-arena-1|lesson 37]]–[[systems-simulation/48-continuous-system-simulation-languages|lesson 48]], with fresh numbers.
 
 ### A Pollaczek–Khinchine check with fresh numbers
 
@@ -564,7 +564,7 @@ $\rho = 3/6 = \mathbf{0.5}$; $E[S^2] = 1 + 9 = 10$; $\lambda = 1/6$ per minute. 
 
 <details><summary>Solution</summary>
 
-Slope at $0$ is $5$, so $y(2) = 0 + 2 \times 5 = \mathbf{10}$ volts — the whole step spent at the starting slope overshoots the exact $6.32$ by more than half. At $h = 1$ Euler gave $7.5$ at $t = 2$; halving the step halves the overshoot region, which is why continuous languages expose $h$ as a deliberate choice (lesson 48).
+Slope at $0$ is $5$, so $y(2) = 0 + 2 \times 5 = \mathbf{10}$ volts — the whole step spent at the starting slope overshoots the exact $6.32$ by more than half. At $h = 1$ Euler gave $7.5$ at $t = 2$; halving the step halves the overshoot region, which is why continuous languages expose $h$ as a deliberate choice ([[systems-simulation/48-continuous-system-simulation-languages|lesson 48]]).
 
 **Revise:** [[systems-simulation/47-simulating-continuous-systems|47 — Simulating Continuous Systems]].
 

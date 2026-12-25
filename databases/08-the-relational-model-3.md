@@ -40,7 +40,7 @@ Three gains follow from letting the planner choose. They are short because they 
 ## What declarative querying costs
 <!-- bite: 3be4c002-3ac7-44a0-a090-2f8ac4f55175 -->
 
-The losses are just as real, and they are the practical content of lessons 17–22: you cannot force the plan directly, plans change as data grows, and debugging means reading plans.
+The losses are just as real, and they are the practical content of [[databases/17-the-query-pipeline-1|lesson 17]]–[[databases/22-join-algorithms-and-the-optimiser-3/index|lesson 22]]: you cannot force the plan directly, plans change as data grows, and debugging means reading plans.
 
 **What you lose, and it's real:**
 

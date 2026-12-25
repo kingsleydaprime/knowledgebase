@@ -74,7 +74,7 @@ Indeed Hiring Lab compared US job adverts in early 2025 with early 2020, before 
 ## 2. Where it's heading: why, and the bright side
 <!-- bite: e672aad1-091d-41f9-9de8-ee5d3b7cea7a -->
 
-**Why it fell so hard.** Some of it is the end of the 2021 hiring boom: Indeed found almost half the fall happened before ChatGPT came out. Some of it is AI: a well-described screen is exactly the kind of code AI tools write well, so teams need fewer people who only do that. And employers now prefer people who can work across the whole system (lesson 02's **full-stack** point).
+**Why it fell so hard.** Some of it is the end of the 2021 hiring boom: Indeed found almost half the fall happened before ChatGPT came out. Some of it is AI: a well-described screen is exactly the kind of code AI tools write well, so teams need fewer people who only do that. And employers now prefer people who can work across the whole system ([[tech-careers/02-software-engineer|lesson 02]]'s **full-stack** point).
 
 **But the work hasn't gone.** The US Bureau of Labor Statistics still projects jobs for **web developers and digital designers** to grow about **5%** from 2025 to 2035, faster than average. People still need screens; fewer people are hired *only* to type them.
 
@@ -84,7 +84,7 @@ Indeed Hiring Lab compared US job adverts in early 2025 with early 2020, before 
 ![Two ways forward from pure frontend: deeper into design (design engineer) or wider into the system (full-stack, backend or AI engineer)](images/tc-fe-ways.svg)
 
 1. **Go deeper into design: design engineer.** Keep the frontend, add taste: typography, spacing, motion, accessibility, design systems. You're the person who makes the product *feel* good, which AI can't judge for you.
-2. **Go wider into the system: full-stack, backend or AI engineer.** Keep the frontend as one skill and learn the server, the database and how AI features are wired in. Lessons 02 and 09 cover where that leads.
+2. **Go wider into the system: full-stack, backend or AI engineer.** Keep the frontend as one skill and learn the server, the database and how AI features are wired in. [[tech-careers/02-software-engineer|Lesson 02]] and [[tech-careers/09-ai-engineer|lesson 09]] cover where that leads.
 
 Either way, "I know React" alone is no longer a job.
 
@@ -123,7 +123,7 @@ Learn them in the order the picture shows; the next part lists each one with its
 ## 5. How people get in: the full-stack proof
 <!-- bite: f640f475-e50e-45e8-8726-7d274aada400 -->
 
-For the full-stack way, the proof project is lesson 02's: one real application with a frontend, a backend and a database, running in production. Your frontend skill shows in how good its screens are.
+For the full-stack way, the proof project is [[tech-careers/02-software-engineer|lesson 02]]'s: one real application with a frontend, a backend and a database, running in production. Your frontend skill shows in how good its screens are.
 
 The vault's [[frontend/projects|Frontend projects]] and [[frontend/interview/index|Frontend interview prep]] give you smaller projects and the questions interviews ask (React, rendering, JavaScript, accessibility).
 
@@ -134,7 +134,7 @@ The vault's [[frontend/projects|Frontend projects]] and [[frontend/interview/ind
 
 **Build for Nigerian users.** Most people here browse on Android phones over mobile data. A frontend developer who can make a page load fast on a cheap phone with a weak network is solving a real local problem, and it's a strong story in any interview.
 
-**Remote jobs** abroad hire on the same signals as lesson 02: a strong portfolio, clear written English, working across time zones. For design engineers, the portfolio is literally what they see, so it has to look good.
+**Remote jobs** abroad hire on the same signals as [[tech-careers/02-software-engineer|lesson 02]]: a strong portfolio, clear written English, working across time zones. For design engineers, the portfolio is literally what they see, so it has to look good.
 
 We haven't found a reliable, recent source for Nigerian frontend salaries, so this lesson doesn't quote one.
 
@@ -226,7 +226,7 @@ You can describe the day of a design engineer, explain why pure frontend jobs fe
 ## About this lesson
 <!-- bite: 0ac8fcbe-d3c8-4906-835b-d2f96de51768 -->
 
-- **Level:** beginner. Lesson 03 of [[tech-careers/index|Tech Careers]].
+- **Level:** beginner. Part of [[tech-careers/index|Tech Careers]].
 - **Sources:** Indeed Hiring Lab, Brendon Bernard, [*The US Tech Hiring Freeze Continues*](https://www.hiringlab.org/2025/07/30/the-us-tech-hiring-freeze-continues/), 30 July 2025 (software engineer postings −49%; web, iOS, Android, Java and .NET developers "all down by over 60%"; machine learning engineers +59%; all early 2020 to early 2025; almost half the fall from the peak came before ChatGPT). The article gives no separate figure for the title "front-end developer". US Bureau of Labor Statistics, [*Occupational Outlook Handbook*: Web Developers and Digital Designers](https://www.bls.gov/ooh/computer-and-information-technology/web-developers.htm) (5% growth, 2025–35, in the edition updated 30 November 2026). Checked 2026-12-09.
 - **Not checked:** Nigerian salary figures; none quoted. A widely shared "front-end developer −67%" figure comes from press coverage that doesn't give its time window, so it isn't used.
 - **Pictures:** made by `scripts/diagrams/careers.py`; the normal day is an illustration, not survey data.

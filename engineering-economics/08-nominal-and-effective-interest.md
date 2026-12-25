@@ -62,7 +62,7 @@ Follow ₦1 through the year. Each period multiplies it by $\left(1 + \frac{r}{m
 
 $$i_{\text{eff}} = \left(1 + \frac{r}{m}\right)^m - 1$$
 
-It is only $F = P(1 + i)^n$ from lesson 05, with small periods in place of years.
+It is only $F = P(1 + i)^n$ from [[engineering-economics/05-time-value-of-money-2|lesson 05]], with small periods in place of years.
 
 If interest is added once a year, then $m = 1$, and the formula gives $i_{\text{eff}} = r$. The two rates are equal. They only separate when $m$ is more than 1.
 

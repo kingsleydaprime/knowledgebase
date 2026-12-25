@@ -20,9 +20,9 @@ After this lesson you will be able to:
 ## What verification and validation are
 <!-- bite: ee3736da-c183-4054-bded-0482f34eea73 -->
 
-Lesson 32 made the inputs honest. But is the model built right, and is it the right model? A model is only useful if the people who use its results believe them, and engineers and managers rightly look at models with some suspicion. **Verification and validation (V&V)** are how you earn that trust. The goal is twofold: a model close enough to the real system to stand in for it, and a model its users find credible.
+[[systems-simulation/32-collecting-and-preparing-data|Lesson 32]] made the inputs honest. But is the model built right, and is it the right model? A model is only useful if the people who use its results believe them, and engineers and managers rightly look at models with some suspicion. **Verification and validation (V&V)** are how you earn that trust. The goal is twofold: a model close enough to the real system to stand in for it, and a model its users find credible.
 
-One of the six 2025/26 exam questions is entirely V&V. This lesson defines the terms and covers verification. Lesson 34 covers validation and calibration, and lesson 35 the errors and limits.
+One of the six 2025/26 exam questions is entirely V&V. This lesson defines the terms and covers verification. [[systems-simulation/34-verification-and-validation-2|Lesson 34]] covers validation and calibration, and [[systems-simulation/35-verification-and-validation-3|lesson 35]] the errors and limits.
 
 ## Think of it like this
 <!-- bite: 5812f422-1b1d-401e-b529-af0cf4e1fa9d -->
@@ -101,7 +101,7 @@ There are three techniques for using the run controller:
 **Setup.** A bank model passes every trace against its design. Its average wait comes out at $6$ minutes; the real bank averages $12$ minutes.
 
 1. **Compare model with reality:** $6$ against $12$ minutes — the model is half the real wait.
-2. **Verdict:** validation fails. The code matches the design, so the design's assumptions or its input data (arrival peaks? service times?) are wrong, and calibration — lesson 34 — is the loop that fixes them.
+2. **Verdict:** validation fails. The code matches the design, so the design's assumptions or its input data (arrival peaks? service times?) are wrong, and calibration — [[systems-simulation/34-verification-and-validation-2|lesson 34]] — is the loop that fixes them.
 3. **The trap avoided:** debugging the code would waste the effort; nothing in the program disagrees with its (wrong) design.
 
 ## Seeing worked example 2
@@ -139,7 +139,7 @@ A verified model does what its design says. Next lesson asks whether the design 
 <!-- bite: 564e7dae-3717-4525-a798-5979b58d2c57 -->
 
 - **Verification cannot rescue a wrong design.** Worked example 2's model was built perfectly and was still half of reality.
-- **Validation is purpose‑bound.** A model validated for weekday queues says nothing about weekends until it is checked there (lesson 35's bounds).
+- **Validation is purpose‑bound.** A model validated for weekday queues says nothing about weekends until it is checked there ([[systems-simulation/35-verification-and-validation-3|lesson 35]]'s bounds).
 - **Techniques overlap but differ.** Tracing watches everything, stepping pauses by choice, breakpoints stop on condition; using only one leaves the others' blind spots.
 
 ## Check your understanding
@@ -275,7 +275,7 @@ You can define the V&V terms, compare verification with validation, and list ver
 
 **Level:** Beginner to intermediate. **Covers:** the five V&V definitions, the chain from real system to computerised model, verification against validation, and verification techniques including tracing, stepping and breakpoints.
 
-**Where it sits:** lesson 33 of 49, part 1 of 3 on verification and validation.
+**Where it sits:** part 1 of 3 on verification and validation.
 
 **Source:** the author's own SSG 517 study notes, sections 1 and 7. The diagram comes from `scripts/diagrams/systems_simulation.py`.
 

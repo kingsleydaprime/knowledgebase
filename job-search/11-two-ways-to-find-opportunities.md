@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 Do you have to wait for a company to post a job before you can ask them for one?
 
-Most people only know the first way. This part of the subject teaches both: lessons 12 and 13 cover adverts, lessons 14 and 15 cover created opportunities, and lessons 16 and 17 show how to work out what any company needs.
+Most people only know the first way. This part of the subject teaches both: [[job-search/12-advertised-roles-1|lesson 12]] and [[job-search/13-advertised-roles-2|lesson 13]] cover adverts, [[job-search/14-created-opportunities-1|lesson 14]] and [[job-search/15-created-opportunities-2|lesson 15]] cover created opportunities, and [[job-search/16-working-out-what-a-company-needs-1|lesson 16]] and [[job-search/17-working-out-what-a-company-needs-2|lesson 17]] show how to work out what any company needs.
 
 ## Think of it like this
 <!-- bite: 294c75bc-04d2-4f35-9d05-b1346e52366f -->
@@ -35,7 +35,7 @@ Where the picture stops working: on a real building site you can see the foundat
 ## Where we stopped
 <!-- bite: 64b6149c-b9c1-42b8-af91-e974d318c4b4 -->
 
-Your profile is ready and tells one story. Now you need companies to send it to. Today you learn the two ways to find them, before lessons 12 to 15 show you how.
+Your profile is ready and tells one story. Now you need companies to send it to. Today you learn the two ways to find them, before [[job-search/12-advertised-roles-1|lesson 12]] to [[job-search/15-created-opportunities-2|lesson 15]] show you how.
 
 ## Terms used in this lesson
 <!-- bite: 4a40a117-2350-432e-a344-c97677b01d62 -->
@@ -71,7 +71,7 @@ His own company places AI automation developers mostly with AI agencies. Why? Th
 
 **Mission fit.** Pick an industry you've worked in, volunteered in, or know a lot about. Someone with years in education technology has an edge with education technology companies. Adverts for your exact role in one industry are rare, so you usually build the list yourself.
 
-**Companies you'd love to join.** Sometimes you find a company and think "I'd learn so much here": the founder, the team, the culture. Even without an opening, if your conviction is high, put yourself forward (principle 5, lesson 03).
+**Companies you'd love to join.** Sometimes you find a company and think "I'd learn so much here": the founder, the team, the culture. Even without an opening, if your conviction is high, put yourself forward (principle 5, [[job-search/03-the-six-principles-2|lesson 03]]).
 
 ## Weighing them up
 <!-- bite: 33725371-f5b2-41e2-bc54-9ca38038cb08 -->
@@ -101,13 +101,13 @@ Either way alone is fine too. What matters is knowing both exist.
 ## Your job search: choose your mix
 <!-- bite: ecb5bc98-c5a4-40f6-a829-dca2c3f38488 -->
 
-**Step 1.** Open your plan. Read the "where you'll look" line you wrote at the end of lesson 06.
+**Step 1.** Open your plan. Read the "where you'll look" line you wrote at the end of [[job-search/06-your-job-search-plan-2|lesson 06]].
 
 **Step 2.** In your project file, write which way suits you, and why, in one or two sentences.
 
 **Step 3.** If you'll create opportunities, list two or three company kinds: one skill-fit kind, one mission-fit kind, and any companies you'd love to join.
 
-**Step 4.** Set a starting split, such as "7 adverts and 3 created per week". Lesson 26 shows how to adjust it from your numbers.
+**Step 4.** Set a starting split, such as "7 adverts and 3 created per week". [[job-search/26-your-weekly-routine|Lesson 26]] shows how to adjust it from your numbers.
 
 **Done when** your project file says which way or mix you'll use and why, with a starting weekly split, and (if you're creating opportunities) two or three company kinds.
 
@@ -209,7 +209,7 @@ You can name the two ways to find opportunities, the three kinds of company to a
 ## About this lesson
 <!-- bite: 2acfad46-83d8-45fa-94c0-5499f07a99f5 -->
 
-- **Level:** beginner. Lesson 11 of [[job-search/index|Job Search]], part 4 (company research).
+- **Level:** beginner. Part of [[job-search/index|Job Search]], part 4 (company research).
 - **Source:** A Timmy's job search video, Module 4: the two ways to find opportunities, the three kinds of created opportunity (skill fit, mission fit, companies you'd love), their advantages and limitations, and his advice on which route to take. The AI agencies example is his account of his own company. The bricklayer picture, the video editor and nurse examples and the weekly split are ours.
 - **Pictures:** made by `scripts/diagrams/jobsearch.py`.
 - **Written:** 2026-12-15, in our own words from the video.

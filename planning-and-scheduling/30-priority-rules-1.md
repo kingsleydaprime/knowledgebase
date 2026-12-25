@@ -85,7 +85,7 @@ A high RAF means a short activity that grabs a big share of what's available: it
 
 ![Why RAF and SAF cannot be added raw, shown for two activities: activity P has RAF 0.075 against SAF 6.33, and activity Q has RAF 0.5 against SAF 2.25, the RAF bars drawn at one scale and the SAF bars at another so neither number swamps the other in the picture](images/ps-priority-rules.svg)
 
-Look at the two rows: RAF lives below $1$ by construction (a share per week), while SAF sits near the duration itself. Adding them raw would let SAF's weeks drown RAF's fractions — which is why lesson 31 scales both to $0$–$100$ before blending.
+Look at the two rows: RAF lives below $1$ by construction (a share per week), while SAF sits near the duration itself. Adding them raw would let SAF's weeks drown RAF's fractions — which is why [[planning-and-scheduling/31-priority-rules-2|lesson 31]] scales both to $0$–$100$ before blending.
 
 ## SAF: the stochastic allocation factor
 <!-- bite: 7e0570dc-716f-418f-9c12-049a005cc386 -->
@@ -149,8 +149,8 @@ Raising $w$ tilts the score toward duration and away from resource appetite: the
 <!-- bite: 5dcf6467-0260-472e-9cbb-a76e41ee1ce9 -->
 
 - **Rules disagree by design.** Worked example 2 puts different activities first under different rules, all computed correctly. The rule encodes a management preference; exam marks follow the rule the question names.
-- **Heuristics can leave idle resources.** A high-priority activity that does not fit is held while lower ones run (Brooks' algorithm, lesson 32) — the schedule is feasible, not necessarily shortest.
-- **Units must travel together.** RAF shares are dimensionless and SAF carries weeks; combining unscaled scores lets SAF swamp RAF, which lesson 31's scaling exists to prevent.
+- **Heuristics can leave idle resources.** A high-priority activity that does not fit is held while lower ones run (Brooks' algorithm, [[planning-and-scheduling/32-brooks-algorithm-1|lesson 32]]) — the schedule is feasible, not necessarily shortest.
+- **Units must travel together.** RAF shares are dimensionless and SAF carries weeks; combining unscaled scores lets SAF swamp RAF, which [[planning-and-scheduling/31-priority-rules-2|lesson 31]]'s scaling exists to prevent.
 
 ## Check your understanding
 <!-- bite: 5500814b-c969-4099-922d-1c78335fdc7e -->
@@ -251,6 +251,6 @@ You can define and compute the six rules. **Next:** [[planning-and-scheduling/31
 
 **Level:** Intermediate. **Covers:** ACTRES, ROT, TIMRES, GENRES, RAF and SAF, with their formulas and what each favours, through the running activity, a two-activity disagreement case, and a weight-sensitivity case.
 
-**Where it sits:** lesson 30 of 43, in part 7 (resources). Part 4 of 7 on resources; part 1 of 2 on priority rules.
+**Where it sits:** in part 7 (resources). Part 4 of 7 on resources; part 1 of 2 on priority rules.
 
 **Source:** the author's own SSG 513 study notes, section 7 (the 2019/20 and 2020/21 papers). The running example and the "what it favours" lines are added for this lesson. Brought to standard on 2026-12-13: an everyday picture, a terms list, the running activity labelled as worked example 1, a scale-mismatch picture sitting between the RAF and SAF formulas, two further asserted examples, pitfalls extended from four to six, a limits section, and a worked-problems set. Existing quiz ids are unchanged.

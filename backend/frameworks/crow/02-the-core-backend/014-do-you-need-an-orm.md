@@ -263,4 +263,4 @@ You have one safe statement, inside a transaction object that cleans up after it
 <!-- bite: 8078f10a-2a69-4cf3-9f85-483d2f863403 -->
 
 - **Not run yet:** written on 2026-12-22 from the libpqxx 8, sqlpp23 0.70 and ODB 2.6 docs. Check that the three snippets compile, that `query01` is empty when sold out, and which names `sqlpp23-ddl2cpp` gives the columns. The rename counts are asserted in `scripts/diagrams/backend_orm.py`.
-- **Level:** Intermediate. Lesson 014 of [[backend/frameworks/crow/index|Crow]]. Covers libpqxx, sqlpp23 and ODB, rollback by destructor, and who notices a renamed column.
+- **Level:** Intermediate. Part of [[backend/frameworks/crow/index|Crow]]. Covers libpqxx, sqlpp23 and ODB, rollback by destructor, and who notices a renamed column.

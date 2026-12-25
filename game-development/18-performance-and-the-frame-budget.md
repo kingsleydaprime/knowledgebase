@@ -176,6 +176,6 @@ You can say what to measure, read a frame-time chart by its worst frames, and wo
 ## About this lesson
 <!-- bite: 50935f8c-9e25-46d8-97f8-e9290359ee4c -->
 
-- **Level:** intermediate. Core lesson 18 of [[game-development/index|Game Development]].
+- **Level:** intermediate. A core lesson of [[game-development/index|Game Development]].
 - **Checked:** the frame-time average, the over-budget count and the culling numbers are asserted by `scripts/diagrams/gamedev.py`.
 - **Written:** 2026-12-09.

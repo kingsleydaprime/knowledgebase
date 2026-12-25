@@ -200,5 +200,5 @@ You're done when the overlay works, the culling draws correctly, and the tests p
 ## About this lesson
 <!-- bite: a6b9358f-d642-4298-8a12-358f7e6d446c -->
 
-- **Level:** intermediate. Lesson 18 of 31, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
+- **Level:** intermediate. In [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Written:** 2026-12-09.

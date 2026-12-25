@@ -135,7 +135,7 @@ def update(dt: float) -> None:
     inp.end_step()
 ```
 
-(delete the automatic rightward move and wrap from lesson 04; `x` now starts at 100 and stops at the window edges only by itself — clamp it to the window so she cannot walk off: `state["x"] = max(0.0, min(state["x"], WIDTH - 20))` before `end_step`.)
+(delete the automatic rightward move and wrap from [[game-development/libraries/pygame/04-the-game-loop-2|lesson 04]]; `x` now starts at 100 and stops at the window edges only by itself — clamp it to the window so she cannot walk off: `state["x"] = max(0.0, min(state["x"], WIDTH - 20))` before `end_step`.)
 
 ![The jump key goes down on step 2 and up on step 7: held for five steps, pressed only on step 2, released only on step 7](../../images/gd-input-edges.svg)
 
@@ -258,5 +258,5 @@ You're done when the box moves both ways on arrows and A/D, Space prints once pe
 ## About this lesson
 <!-- bite: a7c05ecb-8da9-4df2-8afd-e7f0b3c13683 -->
 
-- **Level:** beginner. Lesson 05 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/05-input-and-actions/index|Canvas and Three.js 04]] with the same rules.
+- **Level:** beginner. Part of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/05-input-and-actions/index|Canvas and Three.js 04]] with the same rules.
 - **Written:** 2026-12-12.

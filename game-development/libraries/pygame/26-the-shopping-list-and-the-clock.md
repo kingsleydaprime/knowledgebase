@@ -9,7 +9,7 @@ id: a8bf6d74-84d7-4f3a-b2b5-a386d2a8510c
 ## Before you start
 <!-- bite: e4d05967-14c5-45e7-8a5d-1b7163b2e63b -->
 
-You have [[game-development/libraries/pygame/25-goats-that-find-their-way|Goats That Find Their Way]]: the goat chases Ada and is drawn in her view. The behaviour tree is [[game-development/28-game-ai-2-behaviour-trees-and-utility|Game AI 2]]'s selector, and the HUD text is lesson 11's font, reused.
+You have [[game-development/libraries/pygame/25-goats-that-find-their-way|Goats That Find Their Way]]: the goat chases Ada and is drawn in her view. The behaviour tree is [[game-development/28-game-ai-2-behaviour-trees-and-utility|Game AI 2]]'s selector, and the HUD text is [[game-development/libraries/pygame/11-the-camera|lesson 11]]'s font, reused.
 
 After this lesson you will be able to:
 
@@ -189,7 +189,7 @@ for code, ix, iy in items:
                          (screen_x - s / 2, VIEW_H / 2 - s / 2, s, s))
 ```
 
-And the HUD, in screen coordinates after everything 3D (the font from lesson 11, at 24 px, plus a 48 px one for the end):
+And the HUD, in screen coordinates after everything 3D (the font from [[game-development/libraries/pygame/11-the-camera|lesson 11]], at 24 px, plus a 48 px one for the end):
 
 ```python
 font = pygame.font.Font(None, 24)
@@ -306,10 +306,10 @@ That is a complete game: get the list, dodge the goat, beat the clock.
 
 You're done when a round can be won and lost, the goat's three behaviours all show themselves, and the round tests pass.
 
-**Next:** [[game-development/libraries/pygame/27-shipping-market-maze|Shipping Market Maze]]. The game works. Now make it run anywhere Python doesn't — a browser tab and a desktop double-click, as in lesson 19.
+**Next:** [[game-development/libraries/pygame/27-shipping-market-maze|Shipping Market Maze]]. The game works. Now make it run anywhere Python doesn't — a browser tab and a desktop double-click, as in [[game-development/libraries/pygame/19-shipping-rooftop-runner|lesson 19]].
 
 ## About this lesson
 <!-- bite: 9eb2ef19-e46f-4249-9b0f-d2c4ecd6fd34 -->
 
-- **Level:** beginner. Lesson 26 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/29-the-shopping-list-and-the-clock/index|Canvas and Three.js 28]] — same 120 seconds, same 10-second bump, same selector, in cell units.
+- **Level:** beginner. Part of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/29-the-shopping-list-and-the-clock/index|Canvas and Three.js 28]] — same 120 seconds, same 10-second bump, same selector, in cell units.
 - **Written:** 2026-12-12.

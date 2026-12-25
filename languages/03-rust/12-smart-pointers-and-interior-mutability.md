@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What smart pointers and interior mutability are
 <!-- bite: aedfba1d-abd4-4f06-80da-3321df88e602 -->
 
-Lesson 11 ended with the bill's lines walked by till and kitchen alike — borrowed immutably, mutated by one loop at a time. But a live bill wants more than that: the till pushes a line while the kitchen reads the total, and both handles should still be there tomorrow. Ownership's one-owner rule does not describe that programme, however the data is passed around. A smart pointer loosens exactly one part of the rule at a time: `Box` keeps one owner but moves the data to the heap, `Rc` allows several owners and counts them, and interior mutability allows change through a shared handle by moving the borrow check from compile time to the moment of use. Each loosening has a named cost, and the cost is the lesson.
+[[languages/03-rust/11-collections-and-iterators|Lesson 11]] ended with the bill's lines walked by till and kitchen alike — borrowed immutably, mutated by one loop at a time. But a live bill wants more than that: the till pushes a line while the kitchen reads the total, and both handles should still be there tomorrow. Ownership's one-owner rule does not describe that programme, however the data is passed around. A smart pointer loosens exactly one part of the rule at a time: `Box` keeps one owner but moves the data to the heap, `Rc` allows several owners and counts them, and interior mutability allows change through a shared handle by moving the borrow check from compile time to the moment of use. Each loosening has a named cost, and the cost is the lesson.
 
 ## Think of it like this
 <!-- bite: ad6b2eb4-76e0-4c4d-b5e1-df7891a62494 -->
@@ -33,7 +33,7 @@ Think of a shared office whiteboard. One `Box` is a notebook in a single person'
 ## Where we stopped
 <!-- bite: 6224470c-4dcb-4282-ba23-20200fc83abc -->
 
-`bill/src/main.rs` holds the lesson 11 programme: `Line` data in a `Vec`, operations in print, dishes counted through the entry API, and iterator chains totalling $7800$. `bill-experiments/` holds the counter and laziness programmes from lesson 11. This lesson rewrites `main.rs` around one shared bill counter — an `Rc<RefCell<...>>` the till and the kitchen both push lines into — and runs the recursive `Box` list, the weak-parent tree and the `Deref` experiments whole.
+`bill/src/main.rs` holds the [[languages/03-rust/11-collections-and-iterators|lesson 11]] programme: `Line` data in a `Vec`, operations in print, dishes counted through the entry API, and iterator chains totalling $7800$. `bill-experiments/` holds the counter and laziness programmes from [[languages/03-rust/11-collections-and-iterators|lesson 11]]. This lesson rewrites `main.rs` around one shared bill counter — an `Rc<RefCell<...>>` the till and the kitchen both push lines into — and runs the recursive `Box` list, the weak-parent tree and the `Deref` experiments whole.
 
 ## Terms used in this lesson
 <!-- bite: 3c8b7d13-24aa-466d-8304-d76e3cb200ef -->
@@ -77,13 +77,13 @@ A `List` value would otherwise contain a `List`, which contains a `List`, with n
 let shapes: Vec<Box<dyn Shape>> = vec![Box::new(Circle), Box::new(Square)];
 ```
 
-Lesson 09's `dyn` dispatch already leans on this: a trait object has no compile-time size, so it can only live behind a pointer, and `Box` is the owning one.
+[[languages/03-rust/09-traits|Lesson 09]]'s `dyn` dispatch already leans on this: a trait object has no compile-time size, so it can only live behind a pointer, and `Box` is the owning one.
 
 **3. Moving a large value without copying it** — though this matters less than people assume, since moves are memcpy and the optimiser often elides them. The pointer is what a move transfers either way; the heap placement is the part `Box` guarantees.
 ## `Box<T>` — heap allocation: what one owner buys
 <!-- bite: 8f0ea5f4-c9ba-45ed-a9cf-683b02801491 -->
 
-Because `Box` keeps the one-owner rule intact, everything from lessons 03 and 04 still applies unchanged: the boxed value moves by move, borrows as `&T` or `&mut T` through deref, and drops exactly once. The bill programme opens with the plain case — a boxed total printed through `*`, and a boxed closure called through the box — because the later types in this lesson are all variations on this single shape with the ownership rule relaxed in one named place.
+Because `Box` keeps the one-owner rule intact, everything from [[languages/03-rust/03-ownership|lesson 03]] and [[languages/03-rust/04-borrowing-and-references|lesson 04]] still applies unchanged: the boxed value moves by move, borrows as `&T` or `&mut T` through deref, and drops exactly once. The bill programme opens with the plain case — a boxed total printed through `*`, and a boxed closure called through the box — because the later types in this lesson are all variations on this single shape with the ownership rule relaxed in one named place.
 
 ## `Rc<T>` — multiple owners, single-threaded
 <!-- bite: 7313b564-c16e-485c-a5a0-402de035b5cb -->
@@ -654,7 +654,7 @@ help: insert some indirection (e.g., a `Box`, `Rc`, or `&`) to break the cycle
 ## Worked example 4: reading the three refusals
 <!-- bite: b1575d9d-947e-4ec5-a081-5c2da26e6d43 -->
 
-Each failure guards a different promise. The panic is the borrow rule itself, moved to runtime: on `rustc` 1.96.0 its message is the short `RefCell already borrowed`, while `BorrowMutError` is the `Err` type `try_borrow_mut` hands back — the non-panicking spelling the bill programme prints instead: the values were perfectly ordinary, the overlap was the bug, and on a `RefCell` the overlap is discovered when the second borrow is taken rather than when the programme is written — which is why `try_borrow_mut` exists for the places a panic is not an acceptable answer. E0277 is the thread boundary doing lesson 13's work early: `Rc`'s plain counter cannot be bumped from two threads at once, so the type is not `Send` and the spawn refuses it at compile time, where an atomic counter would have made the same programme legal. E0072 is the oldest of the three — a type that contains itself at full size cannot be laid out at all, and `Box` is the indirection the error itself names.
+Each failure guards a different promise. The panic is the borrow rule itself, moved to runtime: on `rustc` 1.96.0 its message is the short `RefCell already borrowed`, while `BorrowMutError` is the `Err` type `try_borrow_mut` hands back — the non-panicking spelling the bill programme prints instead: the values were perfectly ordinary, the overlap was the bug, and on a `RefCell` the overlap is discovered when the second borrow is taken rather than when the programme is written — which is why `try_borrow_mut` exists for the places a panic is not an acceptable answer. E0277 is the thread boundary doing [[languages/03-rust/13-concurrency|lesson 13]]'s work early: `Rc`'s plain counter cannot be bumped from two threads at once, so the type is not `Send` and the spawn refuses it at compile time, where an atomic counter would have made the same programme legal. E0072 is the oldest of the three — a type that contains itself at full size cannot be laid out at all, and `Box` is the indirection the error itself names.
 
 **Done when** the panic has been read whole with its exit code, the `Rc` programme has been rewritten with `Arc` to print its vector from the thread, and the `List` enum has gained its `Box` and summed to $6$.
 

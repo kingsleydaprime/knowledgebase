@@ -7,7 +7,7 @@ choose: 4
 
 # Mock Exam 3: Robotics Core
 
-A 2-hour whole-subject paper in the standard format described in the About note below, leaning on the robotics core (lessons 29–37) with modelling and logic revisited. Sit it closed book, on paper, in one go.
+A 2-hour whole-subject paper in the standard format described in the About note below, leaning on the robotics core ([[mechatronics/29-serial-and-parallel-manipulators|lesson 29]]–[[mechatronics/37-compliant-motion-and-obstacle-avoidance|lesson 37]]) with modelling and logic revisited. Sit it closed book, on paper, in one go.
 
 **Instructions:** answer **any four** questions. Each question carries $25$ marks, so the paper is out of $100$ marks. Time allowed: **2 hours**. Show all working — method marks are in the steps. Draw neat diagrams where asked. The app counts your best four. Worked answers open after you submit.
 
@@ -129,7 +129,7 @@ An arm scores high workspace bound, low JPI on its long links, near-zero manipul
 
 <details><summary>Solution</summary>
 
-Workspace (2 marks): trim total length toward the task reach (wasted reach, lesson 33 Q5 logic) or widen limits only where gaps matter. JPI (2 marks): shorten the low-JPI long links or widen their joint ranges. Manipulability (3 marks): move task poses (or link ratios) away from stretched/folded configurations — w near zero is a pose warning, fix the pose plan first. Error (2 marks): shorten/stiffen the largest-Jacobian-entry links and put the best encoders nearest the base.
+Workspace (2 marks): trim total length toward the task reach (wasted reach, [[mechatronics/33-manipulator-performance-evaluation|lesson 33]] Q5 logic) or widen limits only where gaps matter. JPI (2 marks): shorten the low-JPI long links or widen their joint ranges. Manipulability (3 marks): move task poses (or link ratios) away from stretched/folded configurations — w near zero is a pose warning, fix the pose plan first. Error (2 marks): shorten/stiffen the largest-Jacobian-entry links and put the best encoders nearest the base.
 
 **Revise:** [[mechatronics/33-manipulator-performance-evaluation|33 — Manipulator Performance Evaluation]].
 

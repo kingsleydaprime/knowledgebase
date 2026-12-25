@@ -4,7 +4,7 @@ id: 8044c021-f979-44aa-93b1-f7f6fe957a93
 
 # Optional 014b: GORM 2 — Orders, Preload and Raw SQL
 
-**The GORM orders store is the orders store rebuilt on GORM, in place of lesson 013's hand-written pgx transaction.**
+**The GORM orders store is the orders store rebuilt on GORM, in place of [[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s hand-written pgx transaction.**
 
 ## Before you start
 <!-- bite: fc1ac428-ca5d-4d3c-91a2-0a3627b6b371 -->
@@ -14,19 +14,19 @@ You should have [[backend/frameworks/net-http/02-the-core-backend/014a-gorm-1-th
 After this lesson you will be able to:
 
 1. Place an order in a GORM transaction with a guarded update, where zero rows affected means "too late".
-2. Spot the guarantee the builder version loses — the returned price — and restore it with `Raw`, keeping lesson 013's statement verbatim.
+2. Spot the guarantee the builder version loses — the returned price — and restore it with `Raw`, keeping [[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s statement verbatim.
 3. Load orders with their dishes with `Preload`, and count queries in the log to prove no N+1.
 4. Say why business rules stay in services, not in model hooks.
 
 ## What the GORM orders store is
 <!-- bite: 05b14acf-4522-4216-99bd-58b99c0bcd4c -->
 
-The menu runs on GORM; orders still run on lesson 013's pgx transaction. Can GORM carry the last plate? This lesson builds both ways. The menu store is already GORM's (014a), and the pgx version carried the guarded `UPDATE ... RETURNING`, the price read inside it, the whole careful dance. It is built honestly: first the builder way (`UpdateColumn` with `gorm.Expr`), which opens a stale-price window, then the version that keeps lesson 013's guarantee verbatim (`Raw` inside GORM's transaction). Along the way: `Preload` with the query count, and why business rules stay out of model hooks.
+The menu runs on GORM; orders still run on [[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s pgx transaction. Can GORM carry the last plate? This lesson builds both ways. The menu store is already GORM's (014a), and the pgx version carried the guarded `UPDATE ... RETURNING`, the price read inside it, the whole careful dance. It is built honestly: first the builder way (`UpdateColumn` with `gorm.Expr`), which opens a stale-price window, then the version that keeps [[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s guarantee verbatim (`Raw` inside GORM's transaction). Along the way: `Preload` with the query count, and why business rules stay out of model hooks.
 
 ## Where we stopped
 <!-- bite: 5e18532b-a1a9-4c1a-b0c2-26dbbd4e9ba7 -->
 
-`run()` builds a mixed kitchen: `menu.NewGormStore(gormDB)` for the menu, `orders.NewPostgresStore(pool)` for orders. The orders store still has lesson 013's transaction: conditional `UPDATE ... RETURNING price_naira`, then the insert, all on one connection through `pgx.BeginFunc`.
+`run()` builds a mixed kitchen: `menu.NewGormStore(gormDB)` for the menu, `orders.NewPostgresStore(pool)` for orders. The orders store still has [[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s transaction: conditional `UPDATE ... RETURNING price_naira`, then the insert, all on one connection through `pgx.BeginFunc`.
 
 ## Step 1: the builder version, and the window it opens
 <!-- bite: 5821ae82-d90a-4d87-8e70-f1e1460ccfb5 -->
@@ -69,12 +69,12 @@ func (s *GormStore) placeBuilder(ctx context.Context, dishID int64, quantity int
 }
 ```
 
-It works — run the race and exactly one order wins. Now read it the way lesson 013 taught you to read its own code. `price` was read in a *separate* statement from the guarded update. Between the read and the update, Mama can change the price and commit, and this order is charged the old one. In lesson 013 that window did not exist: `UPDATE ... RETURNING price_naira` handed back the price from the very statement that took the portions. Small window, rare — but "charged at the price the plate was taken at" was a guarantee picked deliberately, on purpose, in writing. Keep it.
+It works — run the race and exactly one order wins. Now read it the way [[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|lesson 013]] taught you to read its own code. `price` was read in a *separate* statement from the guarded update. Between the read and the update, Mama can change the price and commit, and this order is charged the old one. In [[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|lesson 013]] that window did not exist: `UPDATE ... RETURNING price_naira` handed back the price from the very statement that took the portions. Small window, rare — but "charged at the price the plate was taken at" was a guarantee picked deliberately, on purpose, in writing. Keep it.
 
 ## Step 2: the version that keeps the guarantee — `Raw`
 <!-- bite: a8631638-7efc-4a60-b58e-c3d2717421ae -->
 
-This is the escape hatch from 014, doing its job. The whole transaction, with lesson 013's statement verbatim inside it:
+This is the escape hatch from 014, doing its job. The whole transaction, with [[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s statement verbatim inside it:
 
 ```go
 type orderModel struct {
@@ -152,7 +152,7 @@ func (s *GormStore) SetStatus(ctx context.Context, id int64, to Status) (Order, 
 }
 ```
 
-Two things make `Raw` safe rather than a step backwards. The `?` placeholders are bound by the driver (pgx underneath translates them to `$1`, `$2`…), so values never become SQL — lesson 012's rule survives. And the whole thing still runs on the transaction GORM opened from the context-carrying `db`: returning `ErrNotEnoughPortions` from the callback rolls back, returning `nil` commits, exactly the `BeginFunc` contract from lesson 013 in GORM dress. The builder carries the plain work (`Create`, `Find`, `SetStatus`); raw SQL carries the one statement where the guarantee lives. That is the hybrid pattern, in one method.
+Two things make `Raw` safe rather than a step backwards. The `?` placeholders are bound by the driver (pgx underneath translates them to `$1`, `$2`…), so values never become SQL — [[backend/frameworks/net-http/02-the-core-backend/012-data-with-postgres-2|lesson 012]]'s rule survives. And the whole thing still runs on the transaction GORM opened from the context-carrying `db`: returning `ErrNotEnoughPortions` from the callback rolls back, returning `nil` commits, exactly the `BeginFunc` contract from [[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|lesson 013]] in GORM dress. The builder carries the plain work (`Create`, `Find`, `SetStatus`); raw SQL carries the one statement where the guarantee lives. That is the hybrid pattern, in one method.
 
 Swap the orders line in `run()` to `orders.NewGormStore(gormDB)`, and race the last plate again — set jollof to one portion, then:
 
@@ -205,14 +205,14 @@ Same output, fifty-one round trips, and the log is the only place that tells you
 ## Step 4: hooks — the trap that wears a feature's clothes
 <!-- bite: bda7bac0-be08-459d-89f3-897a3a872e37 -->
 
-GORM models can carry methods like `BeforeCreate(tx *gorm.DB) error` that run around saves. It is tempting to put "compute the total" or "check portions" there, next to the data. Resist it: business rules in this project live in services, where they are tested with fake stores (lesson 013's `fakeStore` tests never touch a database). A rule hidden in a model hook fires from *every* caller — including the seed program and the next developer's scratch script — and is invisible in the service that supposedly owns the logic. Hooks are for persistence-shaped concerns (timestamps, soft-delete bookkeeping), not for Mama Put's rules. If a hook and a service both think they own `portions_left`, the service must win, in writing.
+GORM models can carry methods like `BeforeCreate(tx *gorm.DB) error` that run around saves. It is tempting to put "compute the total" or "check portions" there, next to the data. Resist it: business rules in this project live in services, where they are tested with fake stores ([[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s `fakeStore` tests never touch a database). A rule hidden in a model hook fires from *every* caller — including the seed program and the next developer's scratch script — and is invisible in the service that supposedly owns the logic. Hooks are for persistence-shaped concerns (timestamps, soft-delete bookkeeping), not for Mama Put's rules. If a hook and a service both think they own `portions_left`, the service must win, in writing.
 
 ## The Go in this lesson
 <!-- bite: 5ffe5835-60f8-4414-b03b-b6edcf1daef7 -->
 
-1. **`Transaction(func(tx *gorm.DB) error)`**: return `nil` to commit, any error to roll back — lesson 013's `BeginFunc` shape. `ErrNotEnoughPortions` coming back *out* of `Transaction` unchanged is how the refusal reaches the service.
+1. **`Transaction(func(tx *gorm.DB) error)`**: return `nil` to commit, any error to roll back — [[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s `BeginFunc` shape. `ErrNotEnoughPortions` coming back *out* of `Transaction` unchanged is how the refusal reaches the service.
 2. **`Raw` with `?`**: the Postgres driver (pgx stdlib) rewrites `?` to `$1, $2…` and binds the args. The injection lesson is unchanged: placeholders or `fmt.Sprintf` — never the second. `Raw` built with `fmt.Sprintf` is the one way to hold the escape hatch wrong.
-3. **`RowsAffected` on a `Raw(...).Scan`**: for `UPDATE ... RETURNING`, the driver reports rows matched. Zero is the too-late signal — the same fact `pgx.ErrNoRows` carried in lesson 013, in GORM's dialect.
+3. **`RowsAffected` on a `Raw(...).Scan`**: for `UPDATE ... RETURNING`, the driver reports rows matched. Zero is the too-late signal — the same fact `pgx.ErrNoRows` carried in [[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|lesson 013]], in GORM's dialect.
 4. **`Preload("Dish")`**: named by struct field, batched by default. The field name in the string is a runtime string, not a compile check — a typo pre-loads nothing and complains in the log, which is why the count habit matters.
 5. **`UpdateColumn` vs `Update`**: `UpdateColumn` skips hooks and callbacks (and timestamps); `Update` runs them. In the builder attempt above that distinction is load-bearing — one more reason the raw version, which has to think about neither, is the one kept.
 
@@ -234,7 +234,7 @@ mama-put/
 ## Common mistakes
 <!-- bite: 8e1a6180-551c-4bc7-a30f-55ef6591d90e -->
 
-1. **Keeping the builder version's separate price read.** It passes every casual test and carries a stale-price window. The guarded statement must return the price (lesson 013's guarantee), or the race you fixed is half-fixed.
+1. **Keeping the builder version's separate price read.** It passes every casual test and carries a stale-price window. The guarded statement must return the price ([[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s guarantee), or the race you fixed is half-fixed.
 2. **Building `Raw` SQL with `fmt.Sprintf`.** Now the ORM is innocent and you reintroduced injection by hand. `?` placeholders, always.
 3. **Dropping `WithContext` inside the transaction.** `s.db.Transaction(...)` starts from a context-free handle; the whole chain must grow from `s.db.WithContext(ctx)`, or the request's cancellation stops applying mid-transaction.
 4. **Assuming the association lazy-loads.** It doesn't — un-preloaded is empty, silently. Count with `Preload`, and check the log instead of believing the struct.
@@ -264,7 +264,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The order's transaction reads `price_naira = 1500`. Before its `UpdateColumn`, Mama PATCHes the dish to 1800 and that commits. The guarded update then succeeds and the order is created at 1500 — charged the price from before the change, minutes or milliseconds later. Lesson 013's `UPDATE ... RETURNING` had no such window: the statement that took the portions returned the price, inside the transaction.
+   The order's transaction reads `price_naira = 1500`. Before its `UpdateColumn`, Mama PATCHes the dish to 1800 and that commits. The guarded update then succeeds and the order is created at 1500 — charged the price from before the change, minutes or milliseconds later. [[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|Lesson 013]]'s `UPDATE ... RETURNING` had no such window: the statement that took the portions returned the price, inside the transaction.
 
    </details>
 
@@ -296,7 +296,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Zero rows matched the `WHERE id = ? AND available AND portions_left >= ?` — the plate is gone (or never was). The callback returns `ErrNotEnoughPortions`, GORM rolls back the (empty) transaction, and the service answers 422. Note the store doesn't distinguish "no such dish" here: the service already asked the menu store and got its friendly errors, exactly as in lesson 013.
+   Zero rows matched the `WHERE id = ? AND available AND portions_left >= ?` — the plate is gone (or never was). The callback returns `ErrNotEnoughPortions`, GORM rolls back the (empty) transaction, and the service answers 422. Note the store doesn't distinguish "no such dish" here: the service already asked the menu store and got its friendly errors, exactly as in [[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|lesson 013]].
 
    </details>
 
@@ -304,7 +304,7 @@ Try each one before you open the answer.
 <!-- bite: 0dd3c775-4545-4c2b-8e60-0ab92d6fbfc4 -->
 
 1. With the SQL log on, run the kitchen list both ways over 50 orders: the manual per-order `First` loop, and `Preload("Dish")`. Count the statements in each log *before* looking at the printed names (they must match). Write the two counts in your notes.
-2. Make `SetStatus` race-proof the way lesson 013's practice asked: only allow the next step. Do it in GORM — `Model(...).Where("id = ? AND status = ?", id, expected).Update("status", next)` — then use `RowsAffected == 0` plus a `Find` to tell "no such order" (`ErrOrderNotFound`) from "wrong step" (a `bad-status-change` rule error, defined like `ErrDishHasOrders` in 014a). Two taps at once must not skip a step.
+2. Make `SetStatus` race-proof the way [[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s practice asked: only allow the next step. Do it in GORM — `Model(...).Where("id = ? AND status = ?", id, expected).Update("status", next)` — then use `RowsAffected == 0` plus a `Find` to tell "no such order" (`ErrOrderNotFound`) from "wrong step" (a `bad-status-change` rule error, defined like `ErrDishHasOrders` in 014a). Two taps at once must not skip a step.
 
 **Done when** the logs show 51 versus 2 with identical menus printed, the 20-for-5 race still gives exactly five successes through the `Raw` version, and a double-tap cannot move an order two steps.
 
@@ -327,4 +327,4 @@ GORM is now proven against the hardest query in the project — with its guarant
 
 - **Not run yet:** written on 2026-12-12 without executing the code (both builder and Raw transactions, the race, the Preload counts and the status guard are unverified). Listed in labs/README.md, "Labs not run yet", with live checks in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`: follow the lesson in your Mama Put project, fix whatever the run shows in the lesson, then delete this line and those rows.
 
-**Level:** Intermediate, optional. Optional lesson 014b in [[backend/frameworks/net-http/index|net/http]], part 2 of 2 on GORM, completing the GORM detour after 014a. Written against GORM v2 (`Transaction`, `Raw`, `Preload`) and Go 1.24 over PostgreSQL 17. The raw statement is lesson 013's, unchanged except placeholder style; if your GORM version reports `RowsAffected` differently for `Raw` scans, its docs — and your log — win.
+**Level:** Intermediate, optional. Optional lesson 014b in [[backend/frameworks/net-http/index|net/http]], part 2 of 2 on GORM, completing the GORM detour after 014a. Written against GORM v2 (`Transaction`, `Raw`, `Preload`) and Go 1.24 over PostgreSQL 17. The raw statement is [[backend/frameworks/net-http/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s, unchanged except placeholder style; if your GORM version reports `RowsAffected` differently for `Raw` scans, its docs — and your log — win.

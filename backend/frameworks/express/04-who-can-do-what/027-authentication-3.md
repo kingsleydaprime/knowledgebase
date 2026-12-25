@@ -349,4 +349,4 @@ But knowing *who* someone is doesn't say what they *may do*. Right now, Ada is l
 ## About this lesson
 <!-- bite: 90bf0bdc-4e76-4155-b49c-e6719e96d506 -->
 
-**Level:** Intermediate → Advanced. Lesson 27, part 3 of 3 on authentication, in [[backend/frameworks/express/index|Express]]. Covers the `authenticate` and `requireUser` middleware, typing `req.user` with declaration merging, the auth routes, `WWW-Authenticate` on 401s, and attacking your own login. Split from the single "Authentication" lesson on 2026-12-09.
+**Level:** Intermediate → Advanced. Part 3 of 3 on authentication, in [[backend/frameworks/express/index|Express]]. Covers the `authenticate` and `requireUser` middleware, typing `req.user` with declaration merging, the auth routes, `WWW-Authenticate` on 401s, and attacking your own login. Split from the single "Authentication" lesson on 2026-12-09.

@@ -78,7 +78,7 @@ The cardboard model checks the cheap things cheaply: is 50 cm long enough for a 
 ## Phase 7: Testing and evaluation
 <!-- bite: 93a65d51-3ab5-45b6-a916-23cc9e9b81af -->
 
-The tests come from the criteria for success and the requirements. Using the protocol from lesson 27:
+The tests come from the criteria for success and the requirements. Using the protocol from [[engineering-design-and-prototyping/27-prototyping-and-testing-protocols|lesson 27]]:
 
 1. **Load test:** 4 textbooks and a laptop for 24 hours. Pass: no permanent deformation or cracks. (Checks the "4 textbooks" requirement.)
 2. **Stability test:** tilt and push gently at each height. Pass: doesn't tip in normal use.
@@ -173,6 +173,6 @@ You can take a chosen concept through refinement, detailed design, prototyping a
 
 **Level:** Intermediate. **Covers:** phases 4 to 7 of the design process on the student study desk: functional decomposition, QFD, detailed design, prototyping, and testing against the criteria for success.
 
-**Where it sits:** lesson 39 of 42, in part 10 (the whole process on one problem).
+**Where it sits:** in part 10 (the whole process on one problem).
 
-**Source:** the author's own SSG 532 term paper (handwritten notes) for phases 4 to 6. Some values in the handwritten notes were hard to read (the notch heights, and one item in the materials list), so check them against the original page. The handwritten notes stop at phase 6; phase 7 here uses the testing protocol from lesson 27.
+**Source:** the author's own SSG 532 term paper (handwritten notes) for phases 4 to 6. Some values in the handwritten notes were hard to read (the notch heights, and one item in the materials list), so check them against the original page. The handwritten notes stop at phase 6; phase 7 here uses the testing protocol from [[engineering-design-and-prototyping/27-prototyping-and-testing-protocols|lesson 27]].

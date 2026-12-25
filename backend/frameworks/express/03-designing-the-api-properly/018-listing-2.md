@@ -320,4 +320,4 @@ But "fast with the right index" is a promise made at 40 orders. Nobody has seen 
 ## About this lesson
 <!-- bite: ef01c309-0a6a-4b8b-a8ad-53169ca30449 -->
 
-**Level:** Intermediate. Lesson 18, part 2 of 2 on listing, in [[backend/frameworks/express/index|Express]]. Covers where offset pagination breaks, keyset (cursor) pagination with opaque cursors and `limit + 1`, matching the cursor's precision to the column, and indexes for the kitchen list. Split from the single "Pagination, Filtering, Searching, Sorting and Field Selection" lesson on 2026-12-09.
+**Level:** Intermediate. Part 2 of 2 on listing, in [[backend/frameworks/express/index|Express]]. Covers where offset pagination breaks, keyset (cursor) pagination with opaque cursors and `limit + 1`, matching the cursor's precision to the column, and indexes for the kitchen list. Split from the single "Pagination, Filtering, Searching, Sorting and Field Selection" lesson on 2026-12-09.

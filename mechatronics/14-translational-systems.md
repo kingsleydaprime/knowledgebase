@@ -353,6 +353,6 @@ Recap: list the forces on each mass (free-body diagram) or draw the network (nod
 ## About this lesson
 <!-- bite: 7ec81a3d-004b-4c16-b33b-bae5b37f746f -->
 
-**Level:** first-year calculus and Newton's laws. It covers free-body diagrams, the equation of motion of a mass–spring–damper, mechanical networks, the node rule, and a three-mass system. It is lesson 14, in section C.
+**Level:** first-year calculus and Newton's laws. It covers free-body diagrams, the equation of motion of a mass–spring–damper, mechanical networks, the node rule, and a three-mass system. It is in section C.
 
 **Source:** University of Lagos SSG 415 "Mathematical Models of Physical Systems" whiteboard notes (translational mass–spring–damper, Example 3 two-mass system), SSG 415 Quiz 2 (Questions 1–5 and 7), and the 2025/26 exam Question 6 (three-mass system).

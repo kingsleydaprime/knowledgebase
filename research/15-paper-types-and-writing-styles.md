@@ -171,7 +171,7 @@ Find three recent papers from your target (or, for the default, three 4-page IEE
 
 Compare `paper.md` with `style.md`, line by line:
 
-1. **Length.** A 4-page IEEE paper with two figures and a table holds roughly 2,500 words. Check yours with `wc -w paper.md`, and cut or tighten to fit (lesson 12's cutting pass again).
+1. **Length.** A 4-page IEEE paper with two figures and a table holds roughly 2,500 words. Check yours with `wc -w paper.md`, and cut or tighten to fit ([[research/12-scientific-writing-craft|lesson 12]]'s cutting pass again).
 2. **Sections.** Rename and reorder them to match. A short paper often folds Related work into the Introduction.
 3. **Voice and register.** Rewrite your main result sentence in the venue's register, as in [One result in three registers](#one-result-in-three-registers).
 4. **Citation style.** Note it; the next lesson converts your references to it.
@@ -324,6 +324,6 @@ Recap: there's no single paper template. The type (empirical, systems, theory, h
 ## About this lesson
 <!-- bite: 31aac9a2-2f1d-49ca-a2fe-53a975c73d0f -->
 
-**Level:** intermediate. Lesson 15 of the research subject, part B (writing it up). It covers the eight common paper types and what carries each one's contribution, how fields differ, one result written in three registers, and reading a venue's style from its papers. It moves the running study forward: the paper gets a type and a target, `style.md` records the target's style, and `paper.md` is reshaped to fit.
+**Level:** intermediate. Part of the research subject, part B (writing it up). It covers the eight common paper types and what carries each one's contribution, how fields differ, one result written in three registers, and reading a venue's style from its papers. It moves the running study forward: the paper gets a type and a target, `style.md` records the target's style, and `paper.md` is reshaped to fit.
 
 **Sources:** Zobel's *Writing for Computer Science* (paper types and venues); Simon Peyton Jones, "How to Write a Great Research Paper"; the IEEE author centre's guidance on conference templates. Written to the course standard on 2026-12-08; the picture comes from `scripts/diagrams/research.py`.

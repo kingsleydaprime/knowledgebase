@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What the three trees are
 <!-- bite: f7ac31c3-3ad2-483f-bb15-241fef76ef69 -->
 
-You have run `git add` and `git commit` since lesson 03 without looking between them, but a file can hold three different versions at once — the one in your folder, the one staged for the next commit, and the one in the last commit. Most Git commands are just choosing which two of those three to compare or move.
+You have run `git add` and `git commit` since [[git/03-your-first-commits|lesson 03]] without looking between them, but a file can hold three different versions at once — the one in your folder, the one staged for the next commit, and the one in the last commit. Most Git commands are just choosing which two of those three to compare or move.
 
 Those three places are the working directory, the index and HEAD. Learning to say which version sits where makes `git diff`, `git status` and `git reset` predictable instead of mysterious, which is why this is the most important model for understanding Git commands.
 
@@ -351,4 +351,4 @@ A file can be in three places at once: your folder, the staging area and the las
 ## About this lesson
 <!-- bite: 38136c11-11c3-40ac-82a8-33c92cd3644d -->
 
-**Level:** Beginner. **Covers:** The most important mental model in Git, and the staging, committing and `.gitignore` mechanics that sit on top of it. **Position:** Lesson 4 of 28, step 3 of the practice repository.
+**Level:** Beginner. **Covers:** The most important mental model in Git, and the staging, committing and `.gitignore` mechanics that sit on top of it. **Position:** Step 3 of the practice repository.

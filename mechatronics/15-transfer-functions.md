@@ -31,7 +31,7 @@ The definition, for a **linear time-invariant (LTI)** system with input r(t) and
 
 $$G(s) = \frac{C(s)}{R(s)}\quad\text{(with zero initial conditions)}$$
 
-The running example is the mass–spring–damper from lesson 14.
+The running example is the mass–spring–damper from [[mechatronics/14-translational-systems|lesson 14]].
 
 
 ## Seeing a transfer function
@@ -58,7 +58,7 @@ The Laplace transform turns a time function x(t) into X(s). With **zero initial 
 3. Constants pass straight through: K x(t) → K X(s).
 4. The unit impulse δ(t), a very sharp tap of total size 1, becomes 1.
 
-So the D operator from lesson 13 simply becomes s. That is the whole trick.
+So the D operator from [[mechatronics/13-mechanical-system-elements|lesson 13]] simply becomes s. That is the whole trick.
 
 ## The running example: X(s)/F(s)
 <!-- bite: 735dc9c6-8a81-4fcb-ba4d-73b034ab6c55 -->
@@ -191,7 +191,7 @@ Each entry is one input-to-output transfer function, found with every other inpu
 
 $$G_{ij}(s) = \frac{C_i(s)}{R_j(s)}\quad\text{(all other inputs zero)}$$
 
-The three-mass system of lesson 14, with forces F₁ and F₂ and outputs x₁, x₂, x₃, is a 3 × 2 example.
+The three-mass system of [[mechatronics/14-translational-systems|lesson 14]], with forces F₁ and F₂ and outputs x₁, x₂, x₃, is a 3 × 2 example.
 
 
 ## Seeing several inputs and outputs
@@ -252,7 +252,7 @@ The next worked example uses two hanging masses: spring $K_1$ and damper $f_1$ h
 ## Worked example: two masses, eliminating a variable
 <!-- bite: e59718ee-fa1d-43d9-b917-beab3cb36968 -->
 
-Quiz 2 Question 5 has two masses: spring K₁ and damper f₁ hold M₁ (force F, displacement x₁), and spring K₂ joins M₁ to M₂ (x₂). From lesson 14's node rule, transformed:
+Quiz 2 Question 5 has two masses: spring K₁ and damper f₁ hold M₁ (force F, displacement x₁), and spring K₂ joins M₁ to M₂ (x₂). From [[mechatronics/14-translational-systems|lesson 14]]'s node rule, transformed:
 
 $$(M_1s^2 + f_1s + K_1 + K_2)X_1 - K_2X_2 = F, \qquad -K_2X_1 + (M_2s^2 + K_2)X_2 = 0$$
 
@@ -433,6 +433,6 @@ Recap: G(s) = C(s)/R(s) with zero initial conditions, and G(s) = L[g(t)]; d/dt �
 ## About this lesson
 <!-- bite: e67262a8-6490-4217-9841-7588fda6153a -->
 
-**Level:** calculus plus the basic Laplace transform. It covers the transfer function, the impulse response, the general nth-order system, properness, the characteristic equation, multivariable systems, the nine-step procedure, and worked derivations for the mass–spring–damper, a struck spring, the tutorial cart and a two-mass system. It is lesson 15, in section C. Every transfer function here is checked numerically in `scripts/diagrams/mechatronics_models.py`.
+**Level:** calculus plus the basic Laplace transform. It covers the transfer function, the impulse response, the general nth-order system, properness, the characteristic equation, multivariable systems, the nine-step procedure, and worked derivations for the mass–spring–damper, a struck spring, the tutorial cart and a two-mass system. It is in section C. Every transfer function here is checked numerically in `scripts/diagrams/mechatronics_models.py`.
 
 **Source:** University of Lagos SSG 415 "Mathematical Models of Physical Systems" whiteboard notes (impulse response and transfer function, derivation procedure, Example 1, home exercises a, c and d), the SSG 415 lecture slides by Dr J. Ogbemhe (properness, characteristic equation, multivariable systems, nine-step procedure), SSG 415 practice Question 1, Quiz 2 Question 5, and the 2024/25 exam Question 2d.

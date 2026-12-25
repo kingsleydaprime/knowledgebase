@@ -172,6 +172,6 @@ You can convert between decibels and gain both ways, and add up a sound's buses.
 ## About this lesson
 <!-- bite: e322e413-5513-49b9-9dee-2e331da2c818 -->
 
-- **Level:** beginner. Core lesson 15 of [[game-development/index|Game Development]].
+- **Level:** beginner. A core lesson of [[game-development/index|Game Development]].
 - **Checked:** the gains 0.501, 0.251, 0.1, 0.126 and −6.02 dB are asserted by `scripts/diagrams/gamedev.py`.
 - **Written:** 2026-12-09.

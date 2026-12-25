@@ -331,5 +331,5 @@ You're done when Rooftop Runner plays on its itch.io page. Send the link to some
 <!-- bite: e0bea85b-ebed-4c49-817b-6bd2d36303b0 -->
 
 - **Not run yet (partly):** the production build was run in the 2026-12-12 run-queue session (`tsc --noEmit && vite build`, preview served, title screen screenshotted headless), but the itch.io upload and playing it on the page haven't been done yet. Listed in labs/README.md, "Labs not run yet" (Rooftop Runner in the browser).
-- **Level:** beginner. Lesson 19 of 31, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
+- **Level:** beginner. In [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Written:** 2026-12-09.

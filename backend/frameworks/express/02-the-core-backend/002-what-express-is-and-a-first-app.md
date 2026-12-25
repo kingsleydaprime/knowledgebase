@@ -334,4 +334,4 @@ Right now our menu is written straight into the route, and there's only one way 
 ## About this lesson
 <!-- bite: 33c127ef-edf5-4a24-9304-5095dec59dc1 -->
 
-**Level:** Beginner. Lesson 02 of the [[backend/frameworks/express/index|Express]] subject, which teaches the whole backend course by building one app, Mama Put API. Written for Express 5 and Node.js 23.6 or later, which runs TypeScript directly. The project setup moved to Installing and Setting Up Express on 2026-12-09.
+**Level:** Beginner. Part of the [[backend/frameworks/express/index|Express]] subject, which teaches the whole backend course by building one app, Mama Put API. Written for Express 5 and Node.js 23.6 or later, which runs TypeScript directly. The project setup moved to Installing and Setting Up Express on 2026-12-09.

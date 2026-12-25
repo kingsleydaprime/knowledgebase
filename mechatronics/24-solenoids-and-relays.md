@@ -265,6 +265,6 @@ Recap: $F \approx \mu_0 A (NI)^2 / 2g^2$ (teaching form); double gap → quarter
 ## About this lesson
 <!-- bite: 23515ad7-1249-4271-b84a-539e5b545c7f -->
 
-**Level:** introductory, Ohm's law and circle area. It covers solenoid pull (teaching formula, gap-squared fall), relay coil sizing and pull-in, and contact rating checks, each with worked examples, a runnable check, and paper-only practice. It is lesson 24, in section F, after [[mechatronics/23-labview-for-prototyping|LabVIEW for Prototyping]].
+**Level:** introductory, Ohm's law and circle area. It covers solenoid pull (teaching formula, gap-squared fall), relay coil sizing and pull-in, and contact rating checks, each with worked examples, a runnable check, and paper-only practice. It is in section F, after [[mechatronics/23-labview-for-prototyping|LabVIEW for Prototyping]].
 
 **Source:** planned from the SSG 415 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide (electromagnetic actuators and switches). Teaching values and the flat-pole formula are stated as such; every pictured number is asserted in `scripts/diagrams/mechatronics_logic.py`.

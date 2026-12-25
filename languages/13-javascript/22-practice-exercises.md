@@ -9,7 +9,7 @@ id: b7e7d742-4017-451f-94e0-3f84f02232b5
 ## Before you start
 <!-- bite: d77525b2-e56e-44cb-83a5-3e8da950f7ba -->
 
-You should have finished lessons 02 to 20 and run the repros of [[languages/13-javascript/21-the-caveats-collected|21 — The Caveats Collected]] at least by eye. Your `js-lab` folder and recorded `node --version` from [[languages/13-javascript/01-installing-and-setting-up-javascript|01 — Installing and Setting Up JavaScript]] must be ready; several exercises compare your outputs against measured ones.
+You should have finished [[languages/13-javascript/02-values-types-and-typeof|lesson 02]] to [[languages/13-javascript/20-the-runtime-how-node-runs-your-code|lesson 20]] and run the repros of [[languages/13-javascript/21-the-caveats-collected|21 — The Caveats Collected]] at least by eye. Your `js-lab` folder and recorded `node --version` from [[languages/13-javascript/01-installing-and-setting-up-javascript|01 — Installing and Setting Up JavaScript]] must be ready; several exercises compare your outputs against measured ones.
 
 After this lesson you will be able to:
 
@@ -82,7 +82,7 @@ Reconciliation: default sort converted to text (Trap 7); `slice()` first made th
 ## Step 2: equality and floats (Exercises 1 to 3)
 <!-- bite: 8631b0ba-a34a-44d1-8b77-fb56cb44d124 -->
 
-**Exercise 1 — the broken chain, hunted.** Using only values from `""`, `"0"`, `"1"`, `0`, `1`, `false`, `true`, `null`, `undefined`: find three values `a`, `b`, `c` with `a == b` and `b == c` both true but `a == c` false, print the three comparisons, and trace each by lesson 04's five-step ladder. Then find the pair among them that `===` refuses. Fragment to complete, not a runnable file until you fill the values:
+**Exercise 1 — the broken chain, hunted.** Using only values from `""`, `"0"`, `"1"`, `0`, `1`, `false`, `true`, `null`, `undefined`: find three values `a`, `b`, `c` with `a == b` and `b == c` both true but `a == c` false, print the three comparisons, and trace each by [[languages/13-javascript/04-operators-coercion-and-equality|lesson 04]]'s five-step ladder. Then find the pair among them that `===` refuses. Fragment to complete, not a runnable file until you fill the values:
 
 ```js
 // prediction: ???
@@ -204,7 +204,7 @@ Try each one before you open the answer. These use fresh numbers, not the exerci
 
    <details><summary>Answer</summary>
 
-   Drains. Stack, full drain, one macrotask — the loop of lesson 16.
+   Drains. Stack, full drain, one macrotask — the loop of [[languages/13-javascript/16-the-event-loop|lesson 16]].
 
    </details>
 
@@ -305,5 +305,5 @@ Reproduction-first practice spends time feeling each failure before the fix, whi
 ## About this lesson
 <!-- bite: e82992e5-49c6-43fa-8c16-d4affee53902 -->
 
-- **Level:** Intermediate. Lesson 22 of [[languages/13-javascript/index|JavaScript]]: twelve reproduction exercises across equality, floats, capture, `this`, scheduling, concurrency, exits, round trips, sorting and insertion traps.
+- **Level:** Intermediate. Part of [[languages/13-javascript/index|JavaScript]]: twelve reproduction exercises across equality, floats, capture, `this`, scheduling, concurrency, exits, round trips, sorting and insertion traps.
 - Exercise statements use measured outputs from their home lessons; the solutions lesson quotes the runs. Record your `node --version` and run every file against it; where your output differs, the tracing method in each exercise is how to find which mechanism moved.

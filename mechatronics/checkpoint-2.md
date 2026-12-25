@@ -6,7 +6,7 @@ minutes: 60
 
 # Checkpoint 2: Sensors, Modelling and Analogies
 
-A 1-hour test on lessons 01 to 18, leaning on the newest: mechanical system elements, translational and rotational modelling, transfer functions, block diagrams, and electrical analogies, with the sensor sections (01–12) revisited. Take it when you have finished lesson 18, before Two-Mass Coupled Systems (lesson 19).
+A 1-hour test on [[mechatronics/01-what-mechatronics-is|lesson 01]] to [[mechatronics/18-electrical-systems-and-analogies|lesson 18]], leaning on the newest: mechanical system elements, translational and rotational modelling, transfer functions, block diagrams, and electrical analogies, with the sensor sections (01–12) revisited. Take it when you have finished [[mechatronics/18-electrical-systems-and-analogies|lesson 18]], before Two-Mass Coupled Systems ([[mechatronics/19-two-mass-coupled-systems|lesson 19]]).
 
 **Instructions:** answer **all 18 questions**. The paper is out of $60$ marks. Time allowed: **1 hour**; you can pause it. Have paper, a pen and a calculator ready. The short questions are marked for you; the longer ones and the diagrams are marked against the worked answers after you submit. All questions use fresh numbers.
 
@@ -35,7 +35,7 @@ An LVDT (___) turns ___ of its core into a proportional voltage.
 
 <details><summary>Solution</summary>
 
-**Linear variable differential transformer**; **displacement** (position) of the movable core. Three coils, core shifts the induced voltages differentially — motion/position family, lesson 5.
+**Linear variable differential transformer**; **displacement** (position) of the movable core. Three coils, core shifts the induced voltages differentially — motion/position family, [[mechatronics/05-sensors-and-transducers|lesson 5]].
 
 **Revise:** [[mechatronics/05-sensors-and-transducers|05 — Sensors and Transducers]].
 
@@ -52,7 +52,7 @@ A digital temperature sensor reports in steps of $0.5\ ^\circ\text{C}$. Its reso
 
 <details><summary>Solution</summary>
 
-The first. A sensor can be sensitive (big volts per degree) yet coarse (steps of $0.5^\circ$): sensitivity is slope, resolution is smallest detectable step. Swapping them is pitfall two in lesson 6.
+The first. A sensor can be sensitive (big volts per degree) yet coarse (steps of $0.5^\circ$): sensitivity is slope, resolution is smallest detectable step. Swapping them is pitfall two in [[mechatronics/06-sensor-performance-characteristics|lesson 6]].
 
 **Revise:** [[mechatronics/06-sensor-performance-characteristics|06 — Sensor Performance Characteristics]].
 
@@ -264,4 +264,4 @@ $R = 1/f = 1/6.25 = \mathbf{0.16\ \Omega}$ (force–current maps friction to con
 
 ## About this checkpoint
 
-Checkpoint 2 of 3: lessons 01–18, leaning on sections C–D (modelling, transfer functions, block diagrams, analogies), with section B revisited. Every number is asserted in `scripts/diagrams/mechatronics_models.py` (wave-16 check block); fresh sketch pictures are generated there. Numbers are fresh throughout; no past paper is reproduced.
+Checkpoint 2 of 3: [[mechatronics/01-what-mechatronics-is|lesson 01]]–[[mechatronics/18-electrical-systems-and-analogies|lesson 18]], leaning on sections C–D (modelling, transfer functions, block diagrams, analogies), with section B revisited. Every number is asserted in `scripts/diagrams/mechatronics_models.py` (wave-16 check block); fresh sketch pictures are generated there. Numbers are fresh throughout; no past paper is reproduced.

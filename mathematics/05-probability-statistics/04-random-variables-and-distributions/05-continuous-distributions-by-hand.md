@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What the three distributions describe
 <!-- bite: 2e3c53cb-730f-4457-a0df-673f93e371f5 -->
 
-Lesson 04 handled counts. What about quantities measured on a scale, such as a waiting time or a lifetime, where any value in a range can occur?
+[[mathematics/05-probability-statistics/04-random-variables-and-distributions/04-discrete-distributions-by-hand|Lesson 04]] handled counts. What about quantities measured on a scale, such as a waiting time or a lifetime, where any value in a range can occur?
 
 | Name | pdf | cdf or tail | Mean | Variance |
 | :--- | :--- | :--- | :--- | :--- |

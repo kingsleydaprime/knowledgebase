@@ -283,5 +283,5 @@ But nobody can log in yet. There's no token, nothing signs one, and nothing chec
 ## About this lesson
 <!-- bite: cdd36b7b-0a88-463b-a7e7-9dd64dd6b405 -->
 
-**Level:** Intermediate. Lesson 25, part 1 of 3 on authentication, in [[backend/frameworks/express/index|Express]]. Covers password hashing with argon2id, sessions versus tokens, and the users and refresh-token tables. Split from the single "Authentication" lesson on 2026-12-09.
+**Level:** Intermediate. Part 1 of 3 on authentication, in [[backend/frameworks/express/index|Express]]. Covers password hashing with argon2id, sessions versus tokens, and the users and refresh-token tables. Split from the single "Authentication" lesson on 2026-12-09.
 

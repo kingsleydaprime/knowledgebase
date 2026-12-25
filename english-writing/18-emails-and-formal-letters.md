@@ -285,4 +285,4 @@ Recap: a specific subject line; *Dear* + title + name; the purpose in the first 
 ## About this lesson
 <!-- bite: f7fd2d23-2cba-416c-b6b0-131fa75bb00d -->
 
-**Level:** beginner to intermediate. Lesson 18 of English writing, part D (reading and whole pieces). It covers the parts of a formal email, a polite and direct tone (including "kindly" for international readers), Ada's email as a model, formal letter layout, and replies and follow-ups. It moves the project forward: a rewritten practice email, and a real formal email sent. Written on 2026-12-08; the picture comes from `scripts/diagrams/english.py`, which also asserts the email body's word count.
+**Level:** beginner to intermediate. Part of English writing, part D (reading and whole pieces). It covers the parts of a formal email, a polite and direct tone (including "kindly" for international readers), Ada's email as a model, formal letter layout, and replies and follow-ups. It moves the project forward: a rewritten practice email, and a real formal email sent. Written on 2026-12-08; the picture comes from `scripts/diagrams/english.py`, which also asserts the email body's word count.

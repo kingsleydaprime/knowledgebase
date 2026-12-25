@@ -20,12 +20,12 @@ After this lesson you will be able to:
 ## What a class is
 <!-- bite: 19e1083e-5efa-49c5-99a1-cdd4ac098695 -->
 
-`class Rectangle { ... }` looks like a blueprint that stamps out copies. It is not: `typeof Rectangle` is `"function"`, instances chain to `Rectangle.prototype` exactly as lesson 11's constructor instances did, and `Rectangle.prototype` is just the family box holding the methods. What the syntax adds on top of that machinery is real: fields declared in one place, private `#fields` the language itself hides, getters and setters as class members, static members on the constructor, `extends` writing the prototype hop for you, and a constructor that throws if called without `new`. Sugar with teeth, mostly in your favour.
+`class Rectangle { ... }` looks like a blueprint that stamps out copies. It is not: `typeof Rectangle` is `"function"`, instances chain to `Rectangle.prototype` exactly as [[languages/13-javascript/11-prototypes-and-inheritance|lesson 11]]'s constructor instances did, and `Rectangle.prototype` is just the family box holding the methods. What the syntax adds on top of that machinery is real: fields declared in one place, private `#fields` the language itself hides, getters and setters as class members, static members on the constructor, `extends` writing the prototype hop for you, and a constructor that throws if called without `new`. Sugar with teeth, mostly in your favour.
 
 ## Think of it like this
 <!-- bite: 263a389a-dbd3-4de4-964b-f16e04a4d1e5 -->
 
-Think of a recipe card moved from the family fridge shelf (lesson 11) into a printed booklet. The dishes are the same dishes, made the same way, served from the same shelf this time wearing a cover. The booklet also gains a locked drawer labelled with `#`: the cook keeps small tools there that no guest can even see, let alone borrow.
+Think of a recipe card moved from the family fridge shelf ([[languages/13-javascript/11-prototypes-and-inheritance|lesson 11]]) into a printed booklet. The dishes are the same dishes, made the same way, served from the same shelf this time wearing a cover. The booklet also gains a locked drawer labelled with `#`: the cook keeps small tools there that no guest can even see, let alone borrow.
 
 **Where the picture stops working.** A locked drawer in a booklet hides tools by convention. A `#private` field hides by engine enforcement: outside code cannot read it, guess it, or collide with it, and a method extracted from an instance still cannot open it. The booklet metaphor undersells the one genuinely new mechanism in this lesson.
 
@@ -93,7 +93,7 @@ true
 TypeError
 ```
 
-The setter rejects negative widths with a `RangeError` before any write. Reading `rect["#width"]` outside gives `undefined`: there is no string-named property to find, because private fields are not properties under that name. `Rectangle` itself is a function (its prototype holds `area`, so the `=== undefined` check is false). Calling the class without `new` throws `TypeError` — the constructor guard lesson 11's hand-built function lacked.
+The setter rejects negative widths with a `RangeError` before any write. Reading `rect["#width"]` outside gives `undefined`: there is no string-named property to find, because private fields are not properties under that name. `Rectangle` itself is a function (its prototype holds `area`, so the `=== undefined` check is false). Calling the class without `new` throws `TypeError` — the constructor guard [[languages/13-javascript/11-prototypes-and-inheritance|lesson 11]]'s hand-built function lacked.
 
 **Done when** you can explain why the bracket read gives `undefined` instead of the width, and why the bare call throws.
 
@@ -122,7 +122,7 @@ true true
 true
 ```
 
-`super(s, s)` runs the parent constructor on the fresh `this` before the derived constructor may touch `this` itself. `Square.prototype`'s prototype is `Rectangle.prototype`, so `area` is found there by the same walk as lesson 11, and the constructor-level link (`Square` itself delegating to `Rectangle`) is what lets statics inherit too. The chain from an instance is: instance, `Square.prototype`, `Rectangle.prototype`, `Object.prototype`, `null`.
+`super(s, s)` runs the parent constructor on the fresh `this` before the derived constructor may touch `this` itself. `Square.prototype`'s prototype is `Rectangle.prototype`, so `area` is found there by the same walk as [[languages/13-javascript/11-prototypes-and-inheritance|lesson 11]], and the constructor-level link (`Square` itself delegating to `Rectangle`) is what lets statics inherit too. The chain from an instance is: instance, `Square.prototype`, `Rectangle.prototype`, `Object.prototype`, `null`.
 
 **Done when** you can walk `sq.area()` hop by hop and name the two links `extends` created.
 
@@ -140,14 +140,14 @@ TypeError
 true
 ```
 
-Lesson 10's extraction trap, with a private-field edge: the plain call binds `this` to `undefined`, and the first private-field read fails. `rect.area` is identical to the function stored on the prototype — instances never owned a copy. Classes did not repeal any rule from lessons 10 and 11; they inherit them.
+[[languages/13-javascript/10-this-and-arrow-functions|Lesson 10]]'s extraction trap, with a private-field edge: the plain call binds `this` to `undefined`, and the first private-field read fails. `rect.area` is identical to the function stored on the prototype — instances never owned a copy. Classes did not repeal any rule from [[languages/13-javascript/10-this-and-arrow-functions|lesson 10]] and [[languages/13-javascript/11-prototypes-and-inheritance|lesson 11]]; they inherit them.
 
 **Answer:** extract class methods only with `bind` or an arrow wrapper, exactly as with plain objects.
 
 ## Worked example 2: sugar, itemised honestly
 <!-- bite: e3eeeb09-31bf-4401-8064-8ff9dde2d342 -->
 
-What the `class` syntax is, in the machinery of lesson 11:
+What the `class` syntax is, in the machinery of [[languages/13-javascript/11-prototypes-and-inheritance|lesson 11]]:
 
 1. A constructor function, callable only with `new` (the one behavioural addition).
 2. A prototype object holding the methods and accessors, linked to the parent's when `extends` is used.
@@ -157,7 +157,7 @@ What the `class` syntax is, in the machinery of lesson 11:
 
 A hand-written constructor function with `Constructor.prototype.method = ...` and `Object.create(Parent.prototype)` produces the same chains and the same `instanceof` answers; what it cannot produce is a `#private` field or the without-`new` refusal. That is the honest split: notation and ergonomics, plus privacy, plus the guard.
 
-**Answer:** write classes for the notation and the privacy; debug them with lesson 11's chain, because that is what is running.
+**Answer:** write classes for the notation and the privacy; debug them with [[languages/13-javascript/11-prototypes-and-inheritance|lesson 11]]'s chain, because that is what is running.
 
 ## Worked example 3: a tiny counter class end to end
 <!-- bite: baeb3bb3-5a3b-4ab5-a046-46c051aeb508 -->
@@ -190,17 +190,17 @@ A field with an initializer (`#n = 0`) runs per instance at construction. The st
 3. **`get` / `set` members**: These present property syntax over guarded or computed storage, running code on every access.
 4. **`extends` and `super`**: `extends` links the subclass prototype (and constructor) to the parent's. In a derived constructor, `super(...)` must run before `this` is touched.
 5. **`static` members**: These live on the constructor function and are reached via the class name, inherited by subclasses through the constructor link.
-6. **Methods on `ClassName.prototype`**: Instance methods are stored once on the prototype and found by the chain walk, exactly as in lesson 11.
+6. **Methods on `ClassName.prototype`**: Instance methods are stored once on the prototype and found by the chain walk, exactly as in [[languages/13-javascript/11-prototypes-and-inheritance|lesson 11]].
 
 ## Common pitfalls and traps
 <!-- bite: 84aa6f09-6f8b-457c-8811-78400100ded2 -->
 
 1. **Calling a class without `new`.** It throws `TypeError` by design. This is the guard hand-built constructors lacked; keep it.
 2. **Expecting `#private` fields to be properties.** `obj["#width"]` is `undefined`. Privacy is enforced by the class body boundary, not by naming.
-3. **Extracting a method that touches private fields.** Plain call, `this` is `undefined`, first private read throws. Bind or wrap, as in lesson 10.
+3. **Extracting a method that touches private fields.** Plain call, `this` is `undefined`, first private read throws. Bind or wrap, as in [[languages/13-javascript/10-this-and-arrow-functions|lesson 10]].
 4. **Touching `this` before `super` in a derived constructor.** It throws; the parent must initialise the instance first.
 5. **Calling statics through an instance.** `instance.staticFn()` searches the prototype chain, where statics do not live. Use the class name.
-6. **Believing classes replace prototypes.** They sit on them. Debugging a class means walking lesson 11's chain; `instanceof`, shadowing and shared-prototype mutation all behave as measured there.
+6. **Believing classes replace prototypes.** They sit on them. Debugging a class means walking [[languages/13-javascript/11-prototypes-and-inheritance|lesson 11]]'s chain; `instanceof`, shadowing and shared-prototype mutation all behave as measured there.
 
 ## Check your understanding
 <!-- bite: e13f5b36-bc69-4142-bf30-4b039a8d688c -->
@@ -263,7 +263,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   It throws, measured in Worked example 1. Classes keep lesson 10's rules: extraction loses the object.
+   It throws, measured in Worked example 1. Classes keep [[languages/13-javascript/10-this-and-arrow-functions|lesson 10]]'s rules: extraction loses the object.
 
    </details>
 
@@ -272,7 +272,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   They add declared fields, engine-enforced `#private` fields, accessors and statics as members, `extends`/`super` notation, and the without-`new` refusal. They do not change the chain, `instanceof`, shadowing, or any `this` rule — all of which debug exactly as in lessons 10 and 11.
+   They add declared fields, engine-enforced `#private` fields, accessors and statics as members, `extends`/`super` notation, and the without-`new` refusal. They do not change the chain, `instanceof`, shadowing, or any `this` rule — all of which debug exactly as in [[languages/13-javascript/10-this-and-arrow-functions|lesson 10]] and [[languages/13-javascript/11-prototypes-and-inheritance|lesson 11]].
 
    </details>
 
@@ -331,7 +331,7 @@ Write `12-menu.mjs`: a class `Dish` with a `#price` field guarded by a setter (r
 ## Tradeoffs, limits and extensions
 <!-- bite: 3cd97842-ff58-4188-85ae-11f0719ffa25 -->
 
-Classes pay in one mechanism (enforced privacy) and buy a great deal of legibility: declaration, construction, extension and statics in one visible shape. The cost is believing the blueprint story — instances are not stamped copies, methods are shared prototype functions, and every trap from lessons 10 and 11 survives translation. Use classes where the family shape is the point; reach for plain objects with `Object.create` where delegation without a family is clearer.
+Classes pay in one mechanism (enforced privacy) and buy a great deal of legibility: declaration, construction, extension and statics in one visible shape. The cost is believing the blueprint story — instances are not stamped copies, methods are shared prototype functions, and every trap from [[languages/13-javascript/10-this-and-arrow-functions|lesson 10]] and [[languages/13-javascript/11-prototypes-and-inheritance|lesson 11]] survives translation. Use classes where the family shape is the point; reach for plain objects with `Object.create` where delegation without a family is clearer.
 
 ## Before moving on
 <!-- bite: be136751-77f8-4895-99b6-13a63eb19675 -->
@@ -350,5 +350,5 @@ Classes pay in one mechanism (enforced privacy) and buy a great deal of legibili
 ## About this lesson
 <!-- bite: 69072e46-b85b-4b30-b74f-826e8467599d -->
 
-- **Level:** Intermediate. Lesson 12 of [[languages/13-javascript/index|JavaScript]]: class members, private fields, accessors, statics, `extends`/`super`, and the sugar verdict measured against lesson 11.
+- **Level:** Intermediate. Part of [[languages/13-javascript/index|JavaScript]]: class members, private fields, accessors, statics, `extends`/`super`, and the sugar verdict measured against [[languages/13-javascript/11-prototypes-and-inheritance|lesson 11]].
 - Every output here was run on the authoring machine's recorded Node before printing. Run `node --version` where you work, record it, and run the same files against that record.

@@ -25,19 +25,19 @@ You need:
 ## What transactions in SQLite are
 <!-- bite: 677070a8-a700-4f43-8748-4ee1705d7c81 -->
 
-SQLite allows many readers but only one writer at a time, so what does the second writer see, what does a reader see mid-write, and when does a commit itself get refused? Readers take a SHARED lock while reading. A writer about to change the database takes a RESERVED lock, announcing intent while readers still read the last committed state, and needs EXCLUSIVE at commit time in rollback journal mode; in WAL mode it appends to the write-ahead log instead. When a lock cannot be taken, SQLite refuses at once with error code 5, `SQLITE_BUSY`, reported by Python as `OperationalError: database is locked`, unless the connection's busy timeout makes it wait and retry first (lesson 09 reads that setting). There is no queue of waiting writers and no row-level locking: the lock is on the whole database file.
+SQLite allows many readers but only one writer at a time, so what does the second writer see, what does a reader see mid-write, and when does a commit itself get refused? Readers take a SHARED lock while reading. A writer about to change the database takes a RESERVED lock, announcing intent while readers still read the last committed state, and needs EXCLUSIVE at commit time in rollback journal mode; in WAL mode it appends to the write-ahead log instead. When a lock cannot be taken, SQLite refuses at once with error code 5, `SQLITE_BUSY`, reported by Python as `OperationalError: database is locked`, unless the connection's busy timeout makes it wait and retry first ([[databases/engines/sqlite/09-operating-it|lesson 09]] reads that setting). There is no queue of waiting writers and no row-level locking: the lock is on the whole database file.
 
 ## Think of it like this
 <!-- bite: 19deb6bf-558c-45a1-807e-8dc630de0cdd -->
 
 Think of Mama's one chopping board at a busy counter. Many people can read the menu board (SHARED), one cook at a time can claim the board to chop (RESERVED), and while chopping, the finished dish is not on the pass until it is plated (EXCLUSIVE at commit). A second cook reaching for the board is not given a ticket; they are told the board is busy, right now.
 
-**Where the picture stops working.** A board is visible across the kitchen. Locks here are file locks held by connections, including other processes, and the busy timeout can make a connection politely retry instead of being refused instantly. The picture also hides the journal: before the knife touches food, the cook copies the board's current state aside, which is the rollback journal file of lesson 06.
+**Where the picture stops working.** A board is visible across the kitchen. Locks here are file locks held by connections, including other processes, and the busy timeout can make a connection politely retry instead of being refused instantly. The picture also hides the journal: before the knife touches food, the cook copies the board's current state aside, which is the rollback journal file of [[databases/engines/sqlite/06-how-it-stores-data|lesson 06]].
 
 ## Where we stopped
 <!-- bite: d90edbf4-c561-488d-ba54-7ac3392c9051 -->
 
-Lesson 04 ended with plan shapes on a 50,000-order copy and a wal switched on for measuring. This lesson returns to small tables and two connections at once: a Suya platter pot starting at 12 portions, then 11, then 9, then 6, with every refusal and reading checked against a second connection opened to the same file.
+[[databases/engines/sqlite/04-indexes|Lesson 04]] ended with plan shapes on a 50,000-order copy and a wal switched on for measuring. This lesson returns to small tables and two connections at once: a Suya platter pot starting at 12 portions, then 11, then 9, then 6, with every refusal and reading checked against a second connection opened to the same file.
 
 ## Terms used in this lesson
 <!-- bite: d8799132-ff7d-4067-bc6d-4b43a9f1b86e -->
@@ -53,7 +53,7 @@ Lesson 04 ended with plan shapes on a 50,000-order copy and a wal switched on fo
 ## 1. One writer: BEGIN IMMEDIATE and the busy refusal
 <!-- bite: f21b5caa-d55c-4a16-826e-c278c2852393 -->
 
-Open two connections to the same file, both with a zero busy timeout so lock fights fail fast (Python's default connection waits up to 5 seconds instead; lesson 09 separates the two honestly):
+Open two connections to the same file, both with a zero busy timeout so lock fights fail fast (Python's default connection waits up to 5 seconds instead; [[databases/engines/sqlite/09-operating-it|lesson 09]] separates the two honestly):
 
 ```python
 a = sqlite3.connect(path, timeout=0)
@@ -74,7 +74,7 @@ The shape to memorise: the second writer is not queued, lodged or retried by the
 ## 2. A reader can stall a commit in rollback mode
 <!-- bite: dc4506e4-5970-411a-baf7-03102d9e2a0d -->
 
-Rollback journal mode (the default `delete` mode from lesson 01) needs EXCLUSIVE to commit, and a SHARED reader holds the door. Scratch ran the dance exactly:
+Rollback journal mode (the default `delete` mode from [[databases/engines/sqlite/01-installing-sqlite-and-connecting|lesson 01]]) needs EXCLUSIVE to commit, and a SHARED reader holds the door. Scratch ran the dance exactly:
 
 1. B opens a deferred transaction and reads 11, holding SHARED.
 2. A takes `BEGIN IMMEDIATE`, updates the pot to 9 under RESERVED.
@@ -86,7 +86,7 @@ Nothing was half-committed at any point: the writer simply could not finish whil
 ## 3. WAL snapshots, savepoints, and the guarded take
 <!-- bite: 88863bac-d695-4457-b069-72fbf5699766 -->
 
-In WAL mode a reader's transaction pins one snapshot. Scratch: a reader began and read 9; the writer committed 7 underneath; the reader read 9 again inside the same transaction; after the reader committed and read afresh, it saw 7. The reader never saw a half-written pot, and the writer never waited for the reader. That is the concurrency bargain WAL buys, detailed in lesson 06.
+In WAL mode a reader's transaction pins one snapshot. Scratch: a reader began and read 9; the writer committed 7 underneath; the reader read 9 again inside the same transaction; after the reader committed and read afresh, it saw 7. The reader never saw a half-written pot, and the writer never waited for the reader. That is the concurrency bargain WAL buys, detailed in [[databases/engines/sqlite/06-how-it-stores-data|lesson 06]].
 
 Inside one transaction, a savepoint marks a partial undo:
 
@@ -162,7 +162,7 @@ The lesson is the mode's cost stated plainly: in rollback journal mode, long-liv
 
 **Put in the values:** the three readings on scratch were $\mathbf{9}$, $\mathbf{9}$, then $\mathbf{7}$. The writer committed 7 between the reader's first and second reads and neither waited nor was refused; the reader's second read still answered from its snapshot. Only after ending its transaction did the reader take a new snapshot and see 7.
 
-Compare worked example 2: same two-connection shape, opposite friction. WAL trades a sidecar file and checkpoint work (lesson 06) for readers and the writer no longer stalling each other.
+Compare worked example 2: same two-connection shape, opposite friction. WAL trades a sidecar file and checkpoint work ([[databases/engines/sqlite/06-how-it-stores-data|lesson 06]]) for readers and the writer no longer stalling each other.
 
 ![A WAL reader sees the same 9 across a writer commit to 7, then sees 7 after ending its transaction.](images/sq-05-wal-snapshot.svg)
 
@@ -180,7 +180,7 @@ Compare worked example 2: same two-connection shape, opposite friction. WAL trad
 
 **Put in the values:** scratch kept ids $\mathbf{[1, 2]}$: dish 2, inserted before the savepoint, survived the commit; dish 3, inserted after it, was undone by `ROLLBACK TO sp1` and never existed outside the transaction. The transaction itself committed normally.
 
-The guarded take from section 3 rode on the same pot afterwards: from 9 portions, taking 3 returned the row at $\mathbf{6}$ left, and taking 99 returned $\mathbf{0}$ rows with the pot unchanged. Row count as verdict is the habit lesson 10 carries into the backend.
+The guarded take from section 3 rode on the same pot afterwards: from 9 portions, taking 3 returned the row at $\mathbf{6}$ left, and taking 99 returned $\mathbf{0}$ rows with the pot unchanged. Row count as verdict is the habit [[databases/engines/sqlite/10-from-a-backend|lesson 10]] carries into the backend.
 
 ![Two inserts inside one transaction, where rolling back to the savepoint keeps only the first.](images/sq-05-savepoint.svg)
 
@@ -188,7 +188,7 @@ The guarded take from section 3 rode on the same pot afterwards: from 9 portions
 <!-- bite: b17cce11-9856-4100-861c-4a84702bed24 -->
 
 1. **Opening a second writer and expecting a queue.** With a zero timeout the second writer gets code 5 at once. Waiting is a busy-timeout and retry policy you configure, not engine magic.
-2. **Reading Python defaults as engine defaults.** The scratch demos used `timeout=0`; an ordinary Python connection defaults to a 5-second busy wait. Lesson 09 reads the pragma either way.
+2. **Reading Python defaults as engine defaults.** The scratch demos used `timeout=0`; an ordinary Python connection defaults to a 5-second busy wait. [[databases/engines/sqlite/09-operating-it|Lesson 09]] reads the pragma either way.
 3. **Holding a read transaction open across a writer commit in rollback mode.** The writer's commit is refused (code 5) until you end it, journal still on disk.
 4. **Confusing RESERVED with EXCLUSIVE.** Under RESERVED, readers still read committed values; under EXCLUSIVE, even reads are refused. Scratch showed both, with code 5 each time the lock could not be taken.
 5. **Doing read-then-write takes.** Between your read and your update another writer cannot slip in within one statement, but across statements it can. Guard inside the `UPDATE` and read the row count.
@@ -199,7 +199,7 @@ The guarded take from section 3 rode on the same pot afterwards: from 9 portions
 
 - **One writer per file, full stop.** Locking granularity is the whole database, so a long write transaction stalls every other writer no matter how small the table touched.
 - **Two-connection demos are not a contention study.** Multi-process contention beyond these controlled interleavings is queued for live runs; the lesson claims only what timeout-zero connections proved.
-- **Busy timeouts trade refusals for latency.** Lesson 09 sets the wait deliberately; an unexamined default just moves the stall, it does not remove it.
+- **Busy timeouts trade refusals for latency.** [[databases/engines/sqlite/09-operating-it|Lesson 09]] sets the wait deliberately; an unexamined default just moves the stall, it does not remove it.
 - **WAL does not multiply writers.** It frees readers from the writer (worked example 3), but writers still serialize one at a time on the same file.
 
 ## Check your understanding
@@ -328,4 +328,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: fef0146f-e437-410b-95cf-c61f51a9f0c7 -->
 
-**Level:** Intermediate. Lesson 05 of the SQLite subject. Covers `BEGIN IMMEDIATE` and deferred transactions, SHARED, RESERVED and EXCLUSIVE locks, the `SQLITE_BUSY` refusal at code 5, rollback-mode commit stalls, WAL snapshots, savepoint partial rollbacks, and guarded updates decided by row count. Every interleaving was run on scratch library 3.51.2 with two `timeout=0` Python connections to one file: the busy write and its 4616-byte journal, committed readings 12 then 11, the stalled commit settling at 9, the exclusive-lock read refusal, savepoint ids [1, 2], the guarded take from 9 to 6 beside a 0-row take of 99, and WAL snapshot readings 9, 9, then 7. Multi-process contention beyond these two-connection demos, and busy-timeout waiting behaviour under load, are queued for live runs rather than claimed.
+**Level:** Intermediate. Part of the SQLite subject. Covers `BEGIN IMMEDIATE` and deferred transactions, SHARED, RESERVED and EXCLUSIVE locks, the `SQLITE_BUSY` refusal at code 5, rollback-mode commit stalls, WAL snapshots, savepoint partial rollbacks, and guarded updates decided by row count. Every interleaving was run on scratch library 3.51.2 with two `timeout=0` Python connections to one file: the busy write and its 4616-byte journal, committed readings 12 then 11, the stalled commit settling at 9, the exclusive-lock read refusal, savepoint ids [1, 2], the guarded take from 9 to 6 beside a 0-row take of 99, and WAL snapshot readings 9, 9, then 7. Multi-process contention beyond these two-connection demos, and busy-timeout waiting behaviour under load, are queued for live runs rather than claimed.

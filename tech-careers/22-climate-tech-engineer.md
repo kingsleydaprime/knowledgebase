@@ -81,7 +81,7 @@ Two cautions: growth slowed to **2.3%** in 2024, and most of these are manufactu
 
 **It depends on politics.** Government targets, subsidies and laws drive much of the investment, and they change with elections. Funding can rise fast and fall fast.
 
-**Data and ML skills pay best here**, because forecasting, battery optimisation and grid balancing are prediction and optimisation problems (lessons 06 and 08). An ML engineer who understands energy is rarer than one who doesn't.
+**Data and ML skills pay best here**, because forecasting, battery optimisation and grid balancing are prediction and optimisation problems ([[tech-careers/06-data-scientist|lesson 06]] and [[tech-careers/08-machine-learning-engineer|lesson 08]]). An ML engineer who understands energy is rarer than one who doesn't.
 
 **What makes it steadier**: solar and batteries have become cheap enough that people buy them to save money, not just for the climate, especially where the grid is unreliable.
 
@@ -96,7 +96,7 @@ Learn them in the order the picture shows; the next part lists each one with its
 <!-- bite: e69905c5-ee6a-4773-9cc0-a1267e84ab1f -->
 
 1. [[programming-fundamentals/index|Programming Fundamentals]], [[data-analysis/index|Data Analysis]] and statistics ([[data-analysis/06-time-series-analysis|time series]] especially).
-2. [[hardware/01-electricity|Electricity]] and [[hardware/03-embedded-systems|embedded systems]]: meters and inverters (lesson 17).
+2. [[hardware/01-electricity|Electricity]] and [[hardware/03-embedded-systems|embedded systems]]: meters and inverters ([[tech-careers/17-embedded-and-mechatronics-engineer|lesson 17]]).
 3. [[hardware/08-iot-architecture|IoT architecture]] and [[data-engineering/index|Data Engineering]]: data from thousands of devices in the field.
 4. [[machine-learning/index|Machine Learning]] for forecasting.
 5. [[control-theory/index|Control Theory]] and [[operations-research/index|Operations Research]]: running batteries and grids well.
@@ -120,7 +120,7 @@ Learn them in the order the picture shows; the next part lists each one with its
 
 **Nigeria's power problem is the opportunity.** Millions of homes and businesses run on generators because grid power is unreliable. Solar with batteries is now often cheaper than diesel, so solar companies, mini-grid developers and pay-as-you-go solar firms are growing.
 
-**The local work**: mini-grid developers need software for metering, billing, remote monitoring and forecasting; solar installers need sizing tools; inverter makers need embedded engineers (lesson 17). The Rural Electrification Agency runs programmes that fund mini-grids for communities.
+**The local work**: mini-grid developers need software for metering, billing, remote monitoring and forecasting; solar installers need sizing tools; inverter makers need embedded engineers ([[tech-careers/17-embedded-and-mechatronics-engineer|lesson 17]]). The Rural Electrification Agency runs programmes that fund mini-grids for communities.
 
 **Data from the field**: sites with weak networks, heat, dust and theft are everyday problems. Engineers who've solved them here have experience few others have.
 
@@ -200,7 +200,7 @@ You can describe climate tech work and its day, read the jobs numbers and their 
 ## About this lesson
 <!-- bite: 0fb21fae-4830-4fe9-872d-cb8735ac73ea -->
 
-- **Level:** beginner. Lesson 22 of [[tech-careers/index|Tech Careers]].
+- **Level:** beginner. Part of [[tech-careers/index|Tech Careers]].
 - **Sources:** IRENA and ILO, *Renewable Energy and Jobs: Annual Review 2025*, reported in the ILO's [news release](https://www.ilo.org/resource/news/new-report-calls-stronger-public-role-building-domestic-supply-chains-and), 11 January 2026 (16.6 million jobs in 2024, up 2.3%; solar PV 7.3 million; liquid biofuels 2.6 million; hydropower 2.3 million; wind 1.9 million; China 44% of the total). Checked 2026-12-09.
 - **Not checked:** Nigerian salary figures; none quoted. The share of renewable jobs that are software or data roles (no source gives it). Nigerian renewable job counts (the release gives none for Africa or Nigeria).
 - **Pictures:** made by `scripts/diagrams/careers.py`; the normal day is an illustration, not survey data.

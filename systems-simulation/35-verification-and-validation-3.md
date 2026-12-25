@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What the limits of validation are
 <!-- bite: 5492168a-f8d9-4485-9097-4382f3309f1c -->
 
-Lesson 34 validated and calibrated a model. But how can trusting it still go wrong? Validation can't make a model perfect. This lesson names the three decision errors. It then replaces the idea of "a valid model" with something more honest: a model is valid *over a range*. Finally, it looks at credibility as something you pay for, with a point where more isn't worth it.
+[[systems-simulation/34-verification-and-validation-2|Lesson 34]] validated and calibrated a model. But how can trusting it still go wrong? Validation can't make a model perfect. This lesson names the three decision errors. It then replaces the idea of "a valid model" with something more honest: a model is valid *over a range*. Finally, it looks at credibility as something you pay for, with a point where more isn't worth it.
 
 ## Think of it like this
 <!-- bite: 9248ec63-4b51-4fb6-99ce-a6bd578330ca -->
@@ -41,7 +41,7 @@ Those are the three V&V errors in order: a valid model unused, an invalid model 
 <!-- bite: 868d2841-334c-42d8-bb14-031cfb66b4bf -->
 
 5. **Credibility:** This is how likely the model's results are to be accepted, built by V&V and accreditation at a cost.
-6. **Accreditation:** This is official certification that a model is acceptable for a specific purpose, the accreditor's stamp from lesson 33.
+6. **Accreditation:** This is official certification that a model is acceptable for a specific purpose, the accreditor's stamp from [[systems-simulation/33-verification-and-validation-1|lesson 33]].
 
 ## The three errors
 <!-- bite: 461e8a4d-c54d-41e7-853a-f58a55bfb0a0 -->
@@ -75,7 +75,7 @@ The aim of V&V isn't to declare "the model is valid". It is to find the range of
 
 The textbook's falling-object example: three different models of height against time looked equally good when tested at a single time, or over a narrow range. Only testing across the full range of inputs the model would meet in real use showed which one was best.
 
-So: **validate over the whole range of intended use, and write that range down.** Otherwise someone will reuse the model outside it, which is exactly a Type III error. This is the same idea as lesson 05's validity range for a fitted model.
+So: **validate over the whole range of intended use, and write that range down.** Otherwise someone will reuse the model outside it, which is exactly a Type III error. This is the same idea as [[systems-simulation/05-modelling-2|lesson 05]]'s validity range for a fitted model.
 
 ## Worked example 2: three falling models, one honest test
 <!-- bite: 438c082c-f71c-4fb2-a069-2c152fffaeaf -->
@@ -136,7 +136,7 @@ The model is now trusted within its bounds. The last step before the answer is r
 
 - **No range, no validity claim.** "The model is valid" without its bounds invites exactly the Type III reuse of worked example 1.
 - **Credibility and accuracy are different purchases.** Passing tests (accuracy) and being believed (credibility) cost separately; a manager buys both, consciously.
-- **The error names are decision risks, not statistics.** Lesson 21's Type I error (rejecting a true null) is a different use of the label from this lesson's builder‑risk Type I; context decides which is meant.
+- **The error names are decision risks, not statistics.** [[systems-simulation/21-testing-random-numbers-1|Lesson 21]]'s Type I error (rejecting a true null) is a different use of the label from this lesson's builder‑risk Type I; context decides which is meant.
 
 ## Check your understanding
 <!-- bite: f0099a7d-b3d5-473b-aeaf-98d33bc161bf -->
@@ -265,8 +265,8 @@ You can name the three errors, explain bounds of validity and weigh credibility 
 
 **Level:** Intermediate. **Covers:** Type I, II and III errors, bounds of validity and the falling-object example, and the cost and utility of credibility.
 
-**Where it sits:** lesson 35 of 49, part 3 of 3 on verification and validation.
+**Where it sits:** part 3 of 3 on verification and validation.
 
 **Source:** the author's own SSG 517 study notes, section 7. The factory and stadium examples are added for this lesson; the diagram comes from `scripts/diagrams/systems_simulation.py`.
 
-Brought to standard on 2026-12-14: a question opening line, an everyday-picture bite and numbered terms lists; three traced worked examples (a warehouse model proposed for maintenance as a Type III risk, the falling‑object bounds test over a full range, and credibility bought round by round to a net‑benefit peak) each pictured from `scripts/diagrams/systems_simulation.py`, alongside the lesson's existing credibility curves; pitfalls extended from three to six, a limits bite, a Previous link in Related, and a worked-problems quiz taking the lesson from 5 to 9 questions. The Next hand-off to lesson 36 (Output Analysis) is verified against that untouched lesson.
+Brought to standard on 2026-12-14: a question opening line, an everyday-picture bite and numbered terms lists; three traced worked examples (a warehouse model proposed for maintenance as a Type III risk, the falling‑object bounds test over a full range, and credibility bought round by round to a net‑benefit peak) each pictured from `scripts/diagrams/systems_simulation.py`, alongside the lesson's existing credibility curves; pitfalls extended from three to six, a limits bite, a Previous link in Related, and a worked-problems quiz taking the lesson from 5 to 9 questions. The Next hand-off to [[systems-simulation/36-output-analysis|lesson 36]] (Output Analysis) is verified against that untouched lesson.

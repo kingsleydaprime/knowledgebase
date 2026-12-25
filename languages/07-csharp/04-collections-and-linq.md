@@ -35,7 +35,7 @@ Think of a market-stall ordering sheet. Writing "all paid orders over $2000$, gr
 ## Where we stopped
 <!-- bite: f29dcf92-57b1-40c6-8f25-c735c540fcd0 -->
 
-`menu/` can print its dishes and add two prices by hand since lesson 02. Asking it anything general — every available dish under a price, the dearest first, the total of what a paying customer ordered — still means a fresh handwritten loop per question, plus a manual dictionary for grouping. This lesson replaces the per-question loops with collections chosen by cost and one composable LINQ pipeline over the same dish and order data.
+`menu/` can print its dishes and add two prices by hand since [[languages/07-csharp/02-the-type-system|lesson 02]]. Asking it anything general — every available dish under a price, the dearest first, the total of what a paying customer ordered — still means a fresh handwritten loop per question, plus a manual dictionary for grouping. This lesson replaces the per-question loops with collections chosen by cost and one composable LINQ pipeline over the same dish and order data.
 
 ## Terms used in this lesson
 <!-- bite: 6b130e81-d576-4af0-bb51-04c72d44b541 -->
@@ -110,7 +110,7 @@ var topSpenders = orders
 ## Step 2: one pipeline answers the menu's questions
 <!-- bite: 3c0c4756-b1ae-4065-8602-750d459659cb -->
 
-Over lesson 03's dish list, answering three questions with one shape each — filter, order, total — and materialising at the boundary where the answer is used:
+Over [[languages/07-csharp/03-classes-records-and-structs|lesson 03]]'s dish list, answering three questions with one shape each — filter, order, total — and materialising at the boundary where the answer is used:
 
 ```csharp
 var available = menu
@@ -121,7 +121,7 @@ foreach (var dish in available) Console.WriteLine(dish.Name);
 Console.WriteLine(menu.Where(d => d.Available).Sum(d => d.Price));
 ```
 
-**Done when** the programme should print `Beans and plantain` (moi moi is unavailable, jollof is at $2500$ over the $2000$ line) followed by $3900$ — the available dishes' total, $2500 + 1400$, recomputed by the pipeline rather than carried from lesson 02's hand sum.
+**Done when** the programme should print `Beans and plantain` (moi moi is unavailable, jollof is at $2500$ over the $2000$ line) followed by $3900$ — the available dishes' total, $2500 + 1400$, recomputed by the pipeline rather than carried from [[languages/07-csharp/02-the-type-system|lesson 02]]'s hand sum.
 
 ## Deferred execution — the part that bites
 <!-- bite: deecf3e3-8f43-409f-bf01-f98a95533ae1 -->
@@ -403,5 +403,5 @@ LINQ trades iterator-and-closure allocation per operator for readability in one 
 <!-- bite: ea92a736-ccd3-4aa8-8318-dfec59886b97 -->
 
 - **Not run yet:** no .NET SDK exists on the authoring machine (`which dotnet` found nothing; `dotnet --version` answered "command not found"; `~/.dotnet/sdk/*/dotnet`, `/usr/share/dotnet/dotnet` and `/opt/dotnet/dotnet` do not exist; nothing was installed), so the collection costs, the LINQ pipeline and the deferred trace above are what those programmes should do, modelled in `scripts/diagrams/csharp_course.py` (build $0$ predicate calls, first enumeration $6$ yielding $2, 4, 6$, second enumeration $12$ in all, materialised re-read $0$ new calls; paid groups Ada $3900$, Kemi $3000$, Bayo $2000$; $1000$-row table with $7$ matches hauls $993$ unwanted rows when materialised first) — asserted there before drawing, not observed .NET behaviour. A LIVE-style queue entry for this subject puts the counting-predicate trace first among this lesson's risks on the first real SDK run, ahead of any allocation timing.
-- **Level:** Beginner → Intermediate. Lesson 04 of [[languages/07-csharp/index|C#]]: the standard collections, and LINQ — the feature that most distinguishes C# from its neighbours. `[reference]` — from the .NET documentation, Aug 2026; the `IQueryable`/Entity Framework behaviour follows the ASP.NET Core batches' established wording and is not re-derived as run here.
+- **Level:** Beginner → Intermediate. Part of [[languages/07-csharp/index|C#]]: the standard collections, and LINQ — the feature that most distinguishes C# from its neighbours. `[reference]` — from the .NET documentation, Aug 2026; the `IQueryable`/Entity Framework behaviour follows the ASP.NET Core batches' established wording and is not re-derived as run here.
 - **Sources:** the .NET documentation (reference, Aug 2026).

@@ -400,7 +400,7 @@ You're done when you can read quoted lists and nested calls, build and strip lis
 
 Recap: Lisp data is lists and atoms; `quote` makes data literal, `cons` prepends, `car` and `cdr` take a list apart, and recursion on `cdr` with a `null` base case processes whole lists. `lambda` makes functions, `defun` names them, `progn` sequences them. Every result here came from the Python evaluator in the lesson, stated plainly.
 
-**Next:** [[artificial-intelligence/06-logic-and-knowledge/08-implementing-expert-systems|Implementing Expert Systems]] builds a working expert system on the forward chainer of lesson 03: knowledge elicited into rules, an inference engine, and explanations for its conclusions.
+**Next:** [[artificial-intelligence/06-logic-and-knowledge/08-implementing-expert-systems|Implementing Expert Systems]] builds a working expert system on the forward chainer of [[artificial-intelligence/06-logic-and-knowledge/03-reasoning-with-knowledge|lesson 03]]: knowledge elicited into rules, an inference engine, and explanations for its conclusions.
 
 ## Related
 <!-- bite: c249a10b-d878-4d47-afc6-98e0f79763da -->

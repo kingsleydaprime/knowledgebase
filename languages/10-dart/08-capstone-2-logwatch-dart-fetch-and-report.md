@@ -35,7 +35,7 @@ Think of three errands to three counters in one office. Run them one at a time a
 ## Where we stopped
 <!-- bite: ad48a94d-7d15-4a22-9803-d05e0b9eda52 -->
 
-Logwatch-dart so far, by the gathering capstone 1 stated: $8$ fixture lines in, $7$ record entries counted, $2650$ bytes ranked with `/menu` at $2000$ first, $1$ garbled line refused. Nothing has been fetched and no report file exists — and none was built by a programme here: the parse and aggregate are fragments over a Python model, and this lesson keeps that exact status. The fetch below is fed by local stubs only, in the spirit of lesson 05's fake repository: names go in, `User(name)` strings come back, and no network call of any kind is spelled, let alone run. The isolate sum copies the fixture's byte counts across a message boundary, and the report write is a temp-and-rename fragment whose steps are counted in the model.
+Logwatch-dart so far, by the gathering capstone 1 stated: $8$ fixture lines in, $7$ record entries counted, $2650$ bytes ranked with `/menu` at $2000$ first, $1$ garbled line refused. Nothing has been fetched and no report file exists — and none was built by a programme here: the parse and aggregate are fragments over a Python model, and this lesson keeps that exact status. The fetch below is fed by local stubs only, in the spirit of [[languages/10-dart/05-testing-and-errors|lesson 05]]'s fake repository: names go in, `User(name)` strings come back, and no network call of any kind is spelled, let alone run. The isolate sum copies the fixture's byte counts across a message boundary, and the report write is a temp-and-rename fragment whose steps are counted in the model.
 
 ## Terms used in this lesson
 <!-- bite: e512ef95-a523-4166-852d-d79a0813d579 -->
@@ -48,13 +48,13 @@ Logwatch-dart so far, by the gathering capstone 1 stated: $8$ fixture lines in, 
 ## Terms used in this lesson: the failure shape
 <!-- bite: 32a86370-4eec-4976-81f5-bb81300ec9f5 -->
 
-5. **Fail-fast wait**: What `Future.wait` does on the first error, as lesson 04 stated it: the awaiting code sees that error while the other operations are still running, unobserved. The sibling is not cancelled by the seeing; it is simply no longer being watched.
+5. **Fail-fast wait**: What `Future.wait` does on the first error, as [[languages/10-dart/04-async-and-isolates|lesson 04]] stated it: the awaiting code sees that error while the other operations are still running, unobserved. The sibling is not cancelled by the seeing; it is simply no longer being watched.
 6. **Temp-and-rename**: The two-move write behind every atomic report here: the temp file is written beside its destination — same folder, because a rename across folders is not the one-step move the shape needs — and only the rename replaces the reader's file.
 
 ## Step 1: the stub fetch, sequential and waited
 <!-- bite: 70e72a37-5c5f-4a11-a5f4-ef3dc8aebce8 -->
 
-The fetch shapes as labelled fragments, composing lesson 04's fetch snippet and lesson 05's fake with a local stub — written not run, and the second shape is the one the capstone keeps:
+The fetch shapes as labelled fragments, composing [[languages/10-dart/04-async-and-isolates|lesson 04]]'s fetch snippet and [[languages/10-dart/05-testing-and-errors|lesson 05]]'s fake with a local stub — written not run, and the second shape is the one the capstone keeps:
 
 ```dart
 // Fragment — written not run; should return User(Ada), User(Bola), User(Kemi).
@@ -85,7 +85,7 @@ Give the three stubs modelled units — `Ada` at $3$, `Bola` at $2$, `Kemi` at $
 1. **Sequential.** Start `Ada`: $3$ units complete. Start `Bola`: $2$ more makes $5$. Start `Kemi`: $4$ more makes $9$. The sequential shape models $9$ units.
 2. **Waited.** Start all three together. `Bola` finishes at its $2$, `Ada` at its $3$, `Kemi` at its $4$. The wait is done when the slowest is done: the maximum, $4$ units — $5$ units less than the sequential trace.
 
-**Done when** your prediction matches the model: sequential $3 + 2 + 4 = 9$ modelled units, `Future.wait` $\max(3, 2, 4) = 4$ modelled units, and the three stub results $3$ in number either way. Lesson 04's carried pair traces the same shape at smaller size — $3 + 2 = 5$ sequential against $\max(3, 2) = 3$ waited — and no machine here timed either shape.
+**Done when** your prediction matches the model: sequential $3 + 2 + 4 = 9$ modelled units, `Future.wait` $\max(3, 2, 4) = 4$ modelled units, and the three stub results $3$ in number either way. [[languages/10-dart/04-async-and-isolates|Lesson 04]]'s carried pair traces the same shape at smaller size — $3 + 2 = 5$ sequential against $\max(3, 2) = 3$ waited — and no machine here timed either shape.
 
 ## Seeing the fetch and isolate flow
 <!-- bite: da0db528-40e5-4a17-a332-f17c8a76d77d -->
@@ -99,7 +99,7 @@ Read it as the lesson's order: fetch first, because the report carries fetched n
 ## Step 2: the isolate sum over the fixture bytes
 <!-- bite: 5c15a6ec-b620-45df-b3d4-56203019cc91 -->
 
-The isolate shape from lesson 04, over capstone 1's byte counts — the seven numbers $1000$, $500$, $100$, $50$, $1000$, $0$, $0$ — as a fragment leaning on `Isolate.run`'s stated copy rule:
+The isolate shape from [[languages/10-dart/04-async-and-isolates|lesson 04]], over capstone 1's byte counts — the seven numbers $1000$, $500$, $100$, $50$, $1000$, $0$, $0$ — as a fragment leaning on `Isolate.run`'s stated copy rule:
 
 ```dart
 // Fragment — written not run; should return 2650 and leave byteCounts unchanged.
@@ -117,7 +117,7 @@ Future<int> sumInIsolate(List<int> byteCounts) async {
 ## Step 2: the copy, read
 <!-- bite: 7ad37f8d-f2da-4f93-9f3f-320f5a882e74 -->
 
-**Done when** the trace says what the model asserts: the worker receives a copy of the $7$ counts, its sum runs $1000 + 500 = 1500$, $1500 + 100 = 1600$, $1600 + 50 = 1650$, $1650 + 1000 = 2650$, then two zeros change nothing — $2650$ in all. If the worker appends a $999$ to its copy, its list holds $8$ numbers while the sender's still holds $7$, and the modelled shared-reference count between the two sides is $0$ across exactly $2$ messages: one request carrying the copy out, one reply carrying the total back. Spawn and copy costs are labelled reference shapes in lesson 04 and stay so here: no timing is claimed, modelled or otherwise, for starting an isolate.
+**Done when** the trace says what the model asserts: the worker receives a copy of the $7$ counts, its sum runs $1000 + 500 = 1500$, $1500 + 100 = 1600$, $1600 + 50 = 1650$, $1650 + 1000 = 2650$, then two zeros change nothing — $2650$ in all. If the worker appends a $999$ to its copy, its list holds $8$ numbers while the sender's still holds $7$, and the modelled shared-reference count between the two sides is $0$ across exactly $2$ messages: one request carrying the copy out, one reply carrying the total back. Spawn and copy costs are labelled reference shapes in [[languages/10-dart/04-async-and-isolates|lesson 04]] and stay so here: no timing is claimed, modelled or otherwise, for starting an isolate.
 
 ## Step 3: the atomic report
 <!-- bite: d62a3d7a-1051-4464-b892-c6f1083dd9d4 -->
@@ -305,7 +305,7 @@ Try each one before you open the answer.
 ## Tradeoffs, limits and extensions
 <!-- bite: d724f73a-bb6e-4098-a955-9ccadf261ca8 -->
 
-The waited fetch trades the sequential shape's simplicity for the maximum-shaped trace: on the model it saves $9 - 4 = 5$ invented units, and on a real machine it saves whatever the slowest stub owes — a claim this lesson states as shape only, since no Dart toolchain timed anything here. The isolate sum trades a copy for a thread: $7$ numbers cross and $1$ total returns, and whether that trade pays is a spawn-cost question labelled reference since lesson 04, never a number this capstone asserts. The atomic write trades a temp file and a flush for the reader's $2$ whole states. Extensions deferred on the record: a real service behind the stub, back-pressure on a waited fan-out, and durability of the rename itself past a power cut — each a later contract, none needed to prove this assembly.
+The waited fetch trades the sequential shape's simplicity for the maximum-shaped trace: on the model it saves $9 - 4 = 5$ invented units, and on a real machine it saves whatever the slowest stub owes — a claim this lesson states as shape only, since no Dart toolchain timed anything here. The isolate sum trades a copy for a thread: $7$ numbers cross and $1$ total returns, and whether that trade pays is a spawn-cost question labelled reference since [[languages/10-dart/04-async-and-isolates|lesson 04]], never a number this capstone asserts. The atomic write trades a temp file and a flush for the reader's $2$ whole states. Extensions deferred on the record: a real service behind the stub, back-pressure on a waited fan-out, and durability of the rename itself past a power cut — each a later contract, none needed to prove this assembly.
 
 ## Before moving on
 <!-- bite: 27fcad9d-bf18-492b-8519-9767e18f8f80 -->
@@ -323,6 +323,6 @@ Logwatch-dart fetches, sums and publishes: $3$ stub results, a $2650$ isolate re
 ## About this lesson
 <!-- bite: 5e00a344-6bbd-4cd9-aa3a-5ffdc72b4a9e -->
 
-- **Not run yet:** no Dart or Flutter toolchain exists on the authoring machine (one bounded recheck: `which dart flutter` found nothing; `/opt/flutter/bin/dart`, `~/flutter/bin/dart`, `~/.pub-cache/bin/dart` and `/usr/lib/dart/bin/dart` do not exist; nothing was installed or downloaded), so every programme above is what it should print or return when compiled, modelled in `scripts/diagrams/dart_course.py` (stub units $3$, $2$, $4$ tracing sequential $9$ against waited $\max = 4$, a difference of $5$; lesson 04's carried pair $3 + 2 = 5$ against $\max = 3$; isolate byte counts $7$ numbers summing to $2650$, worker copy $8$ after the append, $2$ messages, $0$ shared references; atomic steps $3$, renames $1$, temp files left $0$, reader states $2$) — asserted there before drawing, not observed Dart behaviour, and the picture is labelled modelled, not measured. The units are invented trace counts, never durations; spawn and copy costs stay labelled reference shapes with no timing claimed; the stub fetch is local-only with no network spelled or run; and the `dart:io` flush spellings are fragments whose exact form is the learner's filling-in. A LIVE-style queue entry for this subject puts the first real `Future.wait` run over these stubs and the first isolate spawn among this lesson's risks on the first real compile-and-run.
+- **Not run yet:** no Dart or Flutter toolchain exists on the authoring machine (one bounded recheck: `which dart flutter` found nothing; `/opt/flutter/bin/dart`, `~/flutter/bin/dart`, `~/.pub-cache/bin/dart` and `/usr/lib/dart/bin/dart` do not exist; nothing was installed or downloaded), so every programme above is what it should print or return when compiled, modelled in `scripts/diagrams/dart_course.py` (stub units $3$, $2$, $4$ tracing sequential $9$ against waited $\max = 4$, a difference of $5$; [[languages/10-dart/04-async-and-isolates|lesson 04]]'s carried pair $3 + 2 = 5$ against $\max = 3$; isolate byte counts $7$ numbers summing to $2650$, worker copy $8$ after the append, $2$ messages, $0$ shared references; atomic steps $3$, renames $1$, temp files left $0$, reader states $2$) — asserted there before drawing, not observed Dart behaviour, and the picture is labelled modelled, not measured. The units are invented trace counts, never durations; spawn and copy costs stay labelled reference shapes with no timing claimed; the stub fetch is local-only with no network spelled or run; and the `dart:io` flush spellings are fragments whose exact form is the learner's filling-in. A LIVE-style queue entry for this subject puts the first real `Future.wait` run over these stubs and the first isolate spawn among this lesson's risks on the first real compile-and-run.
 - **Level:** Advanced. Capstone 2 of 3 in [[languages/10-dart/index|Dart]]: fetch, isolate and atomic report gathered from the named-snippet thread. `[reference]` — read from sources rather than learned through shipped production experience; modelled traces do not turn that into run evidence, and Flutter depth stays in the mobile track.
-- **Sources:** the Dart subject's lessons 01–06 and subject page (reference, Aug 2026).
+- **Sources:** the Dart subject's [[languages/10-dart/01-installing-and-setting-up-dart|lesson 01]]–[[languages/10-dart/06-tooling-and-codegen|lesson 06]] and subject page (reference, Aug 2026).

@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 You have already paid for a design, so should it decide what you build next? Every decision in engineering economics is a comparison of costs and benefits, so you need to know the types of cost.
 
-Why sort them into types? Because not every cost should affect every decision. A fee you've already paid can't be got back whichever option you pick, so it shouldn't sway you. A cost that rises with every unit you make matters a lot when you're deciding how much to make. This lesson gives the types, and lesson 03 puts numbers on them.
+Why sort them into types? Because not every cost should affect every decision. A fee you've already paid can't be got back whichever option you pick, so it shouldn't sway you. A cost that rises with every unit you make matters a lot when you're deciding how much to make. This lesson gives the types, and [[engineering-economics/03-cost-concepts-2|lesson 03]] puts numbers on them.
 
 ## Think of it like this
 <!-- bite: 29013314-976a-446c-a5e2-f88888cdaabb -->
@@ -61,7 +61,7 @@ A few connections between these:
 - Because resources are scarce, every choice has an opportunity cost. That is why opportunity cost forces engineers to think about trade-offs. It is a concept, so you usually cannot put a figure on it.
 - Variable cost can go up or down with output. Incremental cost deals only with the **increase** caused by a decision, and it can include a new fixed cost (for example buying a new machine to expand).
 - Variable cost is tied to production only. Maintaining a car is not a variable cost of production.
-- Sunk costs are ignored in comparisons because they are the same whichever option you pick. This comes back as "relevant cash flows only" when we compare alternatives in lesson 11.
+- Sunk costs are ignored in comparisons because they are the same whichever option you pick. This comes back as "relevant cash flows only" when we compare alternatives in [[engineering-economics/11-comparing-alternatives-1|lesson 11]].
 
 ## The simple cost equation
 <!-- bite: 666cd161-174d-45d8-b6db-ee39eb843919 -->
@@ -72,7 +72,7 @@ $$\text{Total cost} = \text{fixed cost} + \text{variable cost per unit} \times \
 
 For example y = 10 + 5x has a fixed cost of 10 (the intercept) and a variable cost of 5 per unit (the slope). Making 20 units costs 10 + 5 × 20 = 110. The 10 is there even if you make nothing.
 
-Keep this straight line in your head. It comes back in break-even analysis (lesson 26), where it meets a revenue line.
+Keep this straight line in your head. It comes back in break-even analysis ([[engineering-economics/26-break-even-analysis-1|lesson 26]]), where it meets a revenue line.
 
 ## Seeing the simple cost equation
 <!-- bite: 1d64fb49-db3d-49a9-82f1-21e35e9e9e04 -->
@@ -184,7 +184,7 @@ The shop beats the old job by ₦120,000 a month.
 5. **Reading a semi-variable bill as purely fixed or purely variable.** Split it: the standing charge is there at zero use, and the per-unit part grows from there (worked example 4).
 6. **Losing the fixed cost at zero output.** $10 + 5 \times 0$ is still $10$ (worked example 2). Fixed means fixed.
 
-So we have the types. Lesson 03 does the arithmetic: cost per unit, the cost of one more unit, and the cost sheet that builds a total cost up in layers.
+So we have the types. [[engineering-economics/03-cost-concepts-2|Lesson 03]] does the arithmetic: cost per unit, the cost of one more unit, and the cost sheet that builds a total cost up in layers.
 
 ## Limits: where the sorting stops being simple
 <!-- bite: 147d3067-a656-4c3c-91fd-702e16840283 -->
@@ -369,6 +369,6 @@ You can name and define the basic cost types, read fixed and variable cost from 
 
 **Level:** Beginner. **Covers:** fixed, variable, sunk, opportunity and incremental cost, the cost equation, and the textbook's other classifications (semi-variable, direct and indirect, product and period, relevant and irrelevant, real cost), explicit and implicit cost with accounting and economic profit, in four formula-first worked examples (reading a cost equation, zero output, sunk money not voting, and splitting a semi-variable bill), each pictured, with pitfalls extended to six, a limits bite, and a worked-problems quiz.
 
-**Where it sits:** lesson 02 of 38, part 1 of 2 on cost concepts.
+**Where it sits:** part 1 of 2 on cost concepts.
 
 **Source:** the author's own GEG 501 note, section 2.

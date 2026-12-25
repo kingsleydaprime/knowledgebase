@@ -9,7 +9,7 @@ id: c1f95618-26ab-477b-b78b-76a2c8812565
 ## Before you start
 <!-- bite: 95c9b7d6-e356-4538-9a85-944325900212 -->
 
-You have lesson 11's game: it starts playing immediately, hurts print to the Output Log, and there is no way to finish a run except closing the game. [[game-development/16-game-states-and-menus|Core lesson 16]] covered game states; [[game-development/17-saving-progress|core lesson 17]] covered versioned saves.
+You have [[game-development/engines/unreal/11-sound-and-volume|lesson 11]]'s game: it starts playing immediately, hurts print to the Output Log, and there is no way to finish a run except closing the game. [[game-development/16-game-states-and-menus|Core lesson 16]] covered game states; [[game-development/17-saving-progress|core lesson 17]] covered versioned saves.
 
 After this lesson you will be able to:
 
@@ -26,7 +26,7 @@ What decides whether the world moves or the pause menu shows?
 
 Four states, and every transition is a named function on the GameMode: `StartGame`, `TogglePause`/`ResumeGame`, `GameOver`, `RestartGame`. The screens are UMG widgets the GameMode creates and shows; the world itself pauses with **Set Game Paused** while a menu is up.
 
-Ada already announces the things the GameMode needs — `Hurt`, `CollectPuff`. This lesson adds Event Dispatchers to those announcements so the GameMode can *listen* instead of polling, the same upward-announcement direction as lesson 10.
+Ada already announces the things the GameMode needs — `Hurt`, `CollectPuff`. This lesson adds Event Dispatchers to those announcements so the GameMode can *listen* instead of polling, the same upward-announcement direction as [[game-development/engines/unreal/10-goats|lesson 10]].
 
 That job belongs to `BP_GameMode`, so the rules move out of the level and into it. The player also gets a flag to finish at, and a best score that is saved.
 
@@ -244,5 +244,5 @@ You're done when a full run works end to end — title, play, pause and resume b
 <!-- bite: a810ebec-779c-4c1d-8c51-524a519f658e -->
 
 - **Not run yet:** written from memory of Unreal Engine 5 and not run, so node and widget names may differ a little between versions.
-- **Level:** beginner. Lesson 12 of [[game-development/engines/unreal/index|Unreal Engine]].
+- **Level:** beginner. Part of [[game-development/engines/unreal/index|Unreal Engine]].
 - **Written:** 2026-12-12.

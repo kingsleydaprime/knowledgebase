@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What Extend is
 <!-- bite: 15a8115f-6dbf-4e39-a898-a996c647d539 -->
 
-ProModel (lesson 42) used places and paths. But what if a whole queue were one tile you could open up? Extend goes back to blocks: entities flow from block to block, you set each block's parameters, and the event engine underneath jumps from event to event exactly as in lesson 11. A block that recurs in a model — queue plus server is this subject's favourite — can be wrapped as one **hierarchical block** and opened later to reveal its sub‑blocks. This lesson teaches that paradigm and traces it on this subject's own bank numbers. Extend itself is not installed in this vault and is not run here; where a run is needed, a small Python hand‑simulation of the same model is written, run, and matched against the trace, and the lesson says so plainly each time.
+ProModel ([[systems-simulation/42-promodel|lesson 42]]) used places and paths. But what if a whole queue were one tile you could open up? Extend goes back to blocks: entities flow from block to block, you set each block's parameters, and the event engine underneath jumps from event to event exactly as in [[systems-simulation/11-discrete-event-simulation|lesson 11]]. A block that recurs in a model — queue plus server is this subject's favourite — can be wrapped as one **hierarchical block** and opened later to reveal its sub‑blocks. This lesson teaches that paradigm and traces it on this subject's own bank numbers. Extend itself is not installed in this vault and is not run here; where a run is needed, a small Python hand‑simulation of the same model is written, run, and matched against the trace, and the lesson says so plainly each time.
 
 ## Think of it like this
 <!-- bite: 0cfe45c4-5b6d-429c-b00a-fdfa4e35fdcf -->
@@ -49,7 +49,7 @@ An Extend model is that kitchen as a diagram: standard blocks along the entity p
 1. **Source blocks create entities** on a pattern, such as exponential arrivals.
 2. **Queue blocks hold waiting entities**; **server blocks seize their resource**, delay, and release it — one tile doing what GPSS needed five blocks and Arena one PROCESS to say.
 3. **Sink blocks count departures** and their statistics close the model.
-4. **Hierarchy wraps recurring structure**: queue+server appears in lessons 11, 16, 26, 39, 41 and 42 of this subject, so it earns one hierarchical tile whose insides are opened, checked, and closed again. The paradigm is Arena's flowchart (lesson 37) drawn from a library, with nesting added.
+4. **Hierarchy wraps recurring structure**: queue+server appears in lessons 11, 16, 26, 39, 41 and 42 of this subject, so it earns one hierarchical tile whose insides are opened, checked, and closed again. The paradigm is Arena's flowchart ([[systems-simulation/37-arena-1|lesson 37]]) drawn from a library, with nesting added.
 
 ## Worked example 1: the bank as four blocks
 <!-- bite: 3241b9a1-1e0b-4052-8d47-c7662def4385 -->
@@ -69,7 +69,7 @@ An Extend model is that kitchen as a diagram: standard blocks along the entity p
 | 2 | 3 | 5 | 10 | 2 |
 | 3 | 4 | 10 | 15 | 6 |
 
-Entity 1 passes source → queue → server → sink untouched. Entity 2 sits in the queue block $3$ to $5$ while the server block is seized, then is served $5$ to $10$. Entity 3 waits $4$ to $10$. The engine underneath jumps $0 \to 3 \to 4 \to 5 \to 10 \to 15$ exactly as in lessons 11, 41 and 42.
+Entity 1 passes source → queue → server → sink untouched. Entity 2 sits in the queue block $3$ to $5$ while the server block is seized, then is served $5$ to $10$. Entity 3 waits $4$ to $10$. The engine underneath jumps $0 \to 3 \to 4 \to 5 \to 10 \to 15$ exactly as in [[systems-simulation/11-discrete-event-simulation|lesson 11]], [[systems-simulation/41-slx|lesson 41]] and [[systems-simulation/42-promodel|lesson 42]].
 
 ## Seeing worked example 1
 <!-- bite: add112e7-9f19-4612-b066-98e25aa2f496 -->
@@ -132,29 +132,29 @@ Departures $5$, $10$, $15$ — the block trace's sink times, produced by running
 
 **Formula.** Expected utilisation $=$ mean service $/$ mean inter‑arrival time, whatever tiles or packages draw the model.
 
-**Knowns:** lesson 39's bank as block parameters: source arrivals with mean gap $5$ minutes, server service mean $4$ minutes. **Want:** the utilisation the sink statistics must show $=?$
+**Knowns:** [[systems-simulation/39-arena-3|lesson 39]]'s bank as block parameters: source arrivals with mean gap $5$ minutes, server service mean $4$ minutes. **Want:** the utilisation the sink statistics must show $=?$
 
 ## Worked example 3 continued: paradigms differ, arithmetic does not
 <!-- bite: a1eab424-1ca9-423a-8a6d-fbe526cb4fdb -->
 
-**Put in the values:** $4/5 = \mathbf{0.8}$ busy, with average wait near lesson 39's Pollaczek‑Khinchine $8.5$ minutes for that bank. Source‑queue‑server‑sink blocks, SLX blocks and ProModel locations are three drawings of one queue (lessons 41–42); a correct model in any of them reproduces $0.8$, and lesson 34's checks are how you would know.
+**Put in the values:** $4/5 = \mathbf{0.8}$ busy, with average wait near [[systems-simulation/39-arena-3|lesson 39]]'s Pollaczek‑Khinchine $8.5$ minutes for that bank. Source‑queue‑server‑sink blocks, SLX blocks and ProModel locations are three drawings of one queue ([[systems-simulation/41-slx|lesson 41]]–[[systems-simulation/42-promodel|lesson 42]]); a correct model in any of them reproduces $0.8$, and [[systems-simulation/34-verification-and-validation-2|lesson 34]]'s checks are how you would know.
 
 ## Common pitfalls
 <!-- bite: f633e711-d1bd-4e5b-9d4e-1c1667617f68 -->
 
-1. **Claiming an Extend run that never happened.** Extend is not installed in this vault; the honest check is the labelled Python hand‑simulation, as in lessons 41–42.
+1. **Claiming an Extend run that never happened.** Extend is not installed in this vault; the honest check is the labelled Python hand‑simulation, as in [[systems-simulation/41-slx|lesson 41]]–[[systems-simulation/42-promodel|lesson 42]].
 2. **A hierarchical tile nobody opens.** Wrapping queue+server hides its insides from checking; worked example 2 opens it before trusting it.
 3. **Blocks connected without parameters.** Tiles wired together with default means are a drawing, not the bank of worked example 3.
 4. **Counting at the server instead of the sink.** Departure statistics belong at the exit tile, after release; stopping the count inside double‑counts waits.
-5. **Assuming the library block does your statistics.** Sink and queue counts exist only where statistics were actually collected (lesson 36).
+5. **Assuming the library block does your statistics.** Sink and queue counts exist only where statistics were actually collected ([[systems-simulation/36-output-analysis|lesson 36]]).
 6. **Inventing library names and versions.** This lesson teaches blocks, hierarchy and traces; it claims no Extend menu, block name or release detail it has not run.
 
 ## Limits: what this lesson does not do
 <!-- bite: 2659defe-8424-4485-974b-03baacdf283b -->
 
 - **Extend itself is not run here.** No installation, library screen or syntax execution is claimed; the runnable check is Python, labelled as a hand‑simulation of the same logic.
-- **Hierarchy is organisation, not validation.** Opening Queue+Server (worked example 2) shows the logic; it does not make the logic match any real system (lessons 33–35).
-- **Library defaults are assumptions.** A server block's default discipline or distribution is a modelling choice to state and check, exactly as GPSS operands and Arena settings were in lessons 25 and 39.
+- **Hierarchy is organisation, not validation.** Opening Queue+Server (worked example 2) shows the logic; it does not make the logic match any real system ([[systems-simulation/33-verification-and-validation-1|lesson 33]]–[[systems-simulation/35-verification-and-validation-3|lesson 35]]).
+- **Library defaults are assumptions.** A server block's default discipline or distribution is a modelling choice to state and check, exactly as GPSS operands and Arena settings were in [[systems-simulation/25-gpss-1|lesson 25]] and [[systems-simulation/39-arena-3|lesson 39]].
 
 ## Check your understanding
 <!-- bite: 1af8aa65-b1f6-4a48-86e9-d0aafee71986 -->
@@ -207,7 +207,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Because the queue is this subject's recurring structure — lessons 11, 16, 26, 39, 41 and 42 all build it — so one checked tile is reused everywhere, briefly closed for readability and opened for verification. Hierarchy organises the drawing and reuses the checked insides; it does not hide them from checking.
+   Because the queue is this subject's recurring structure — [[systems-simulation/11-discrete-event-simulation|lesson 11]], [[systems-simulation/16-littles-law-and-the-mm1-queue|lesson 16]], [[systems-simulation/26-gpss-2|lesson 26]], [[systems-simulation/39-arena-3|lesson 39]], [[systems-simulation/41-slx|lesson 41]] and [[systems-simulation/42-promodel|lesson 42]] all build it — so one checked tile is reused everywhere, briefly closed for readability and opened for verification. Hierarchy organises the drawing and reuses the checked insides; it does not hide them from checking.
 
    </details>
 
@@ -217,7 +217,7 @@ Try each one before you open the answer.
 Trace the blocks first, then compute, on each calculable one.
 
 1. <!-- q: exact id="2682de71" answer="2.4" -->
-   A source block in an SLX-style (lesson 41) or Extend model creates entities with a mean gap of $25$ per hour. What mean gap, in minutes, must its parameter carry?
+   A source block in an SLX-style ([[systems-simulation/41-slx|lesson 41]]) or Extend model creates entities with a mean gap of $25$ per hour. What mean gap, in minutes, must its parameter carry?
 
    <details><summary>Answer</summary>
 
@@ -253,7 +253,7 @@ Trace the blocks first, then compute, on each calculable one.
 
    <details><summary>Answer</summary>
 
-   Extend is not installed in this vault and was not run; a small Python hand‑simulation of the same block logic was written and run, printing departures $5$, $10$, $15$. That establishes the block trace's arithmetic is executable and consistent across lessons 11, 41, 42 and 43, not that any Extend block, library or syntax behaves that way.
+   Extend is not installed in this vault and was not run; a small Python hand‑simulation of the same block logic was written and run, printing departures $5$, $10$, $15$. That establishes the block trace's arithmetic is executable and consistent across [[systems-simulation/11-discrete-event-simulation|lesson 11]], [[systems-simulation/41-slx|lesson 41]], [[systems-simulation/42-promodel|lesson 42]] and [[systems-simulation/43-extend|lesson 43]], not that any Extend block, library or syntax behaves that way.
 
    </details>
 
@@ -284,4 +284,4 @@ You can build a queue from library blocks, open its hierarchy to check it, and s
 
 Planned from the SSG 517 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide.
 
-Brought to standard on 2026-12-14: written in full from the stub — Extend's block‑library and hierarchical‑block paradigm traced on the bank numbers of lessons 11, 41 and 42 (departures $5$, $10$, $15$) with a runnable Python hand‑simulation check whose printed output is reproduced verbatim, Queue+Server opened and closed, and the $0.8$ utilisation consistency check from lesson 39, each pictured from `scripts/diagrams/systems_simulation.py`. Extend itself is not installed in this vault and is not run anywhere in the lesson; that honesty is stated in the lesson, its pitfalls and its limits. Stub `id` and About bite preserved verbatim; quizzes $9$ questions with a worked‑problems set; pitfalls $6$; Practice with a Done‑when trace.
+Brought to standard on 2026-12-14: written in full from the stub — Extend's block‑library and hierarchical‑block paradigm traced on the bank numbers of [[systems-simulation/11-discrete-event-simulation|lesson 11]], [[systems-simulation/41-slx|lesson 41]] and [[systems-simulation/42-promodel|lesson 42]] (departures $5$, $10$, $15$) with a runnable Python hand‑simulation check whose printed output is reproduced verbatim, Queue+Server opened and closed, and the $0.8$ utilisation consistency check from [[systems-simulation/39-arena-3|lesson 39]], each pictured from `scripts/diagrams/systems_simulation.py`. Extend itself is not installed in this vault and is not run anywhere in the lesson; that honesty is stated in the lesson, its pitfalls and its limits. Stub `id` and About bite preserved verbatim; quizzes $9$ questions with a worked‑problems set; pitfalls $6$; Practice with a Done‑when trace.

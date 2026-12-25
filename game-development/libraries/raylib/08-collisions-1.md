@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What a box overlap test is
 <!-- bite: 91a30f0f-f672-475f-8d7d-751dd44dd37e -->
 
-How does the game know two things touch? Ada still runs through the rooftops as if they were painted on, held up by lesson 06's flat floor. Now we give the game a way to know when two things touch, and proves it on screen the first safe way there is: puff-puff that disappears when Ada jumps into it. Making the rooftops solid is lesson 09.
+How does the game know two things touch? Ada still runs through the rooftops as if they were painted on, held up by [[game-development/libraries/raylib/06-running-and-gravity|lesson 06]]'s flat floor. Now we give the game a way to know when two things touch, and proves it on screen the first safe way there is: puff-puff that disappears when Ada jumps into it. Making the rooftops solid is [[game-development/libraries/raylib/09-collisions-2|lesson 09]].
 
 ## Terms used in this lesson
 <!-- bite: 08b97cc9-2693-4b66-adb7-0e447ad821d7 -->
@@ -88,7 +88,7 @@ Read `box_overlaps` as two sentences: "they overlap on x" is `a.x < b.x + b.w &&
 
 ![Three pairs of boxes: overlapping by 20 by 20, touching at an edge (not overlapping), and overlapping on x but not on y](../../images/gd-aabb-cases.svg)
 
-The strict `<` matters: in the middle picture the boxes share the edge $x = 100$, and `100 < 100` is false, so they do not overlap. Lesson 09 leans on this — Ada standing exactly on a rooftop, her feet at $y = 256$ and the roof top at 256, is *touching* it, not inside it.
+The strict `<` matters: in the middle picture the boxes share the edge $x = 100$, and `100 < 100` is false, so they do not overlap. [[game-development/libraries/raylib/09-collisions-2|Lesson 09]] leans on this — Ada standing exactly on a rooftop, her feet at $y = 256$ and the roof top at 256, is *touching* it, not inside it.
 
 ## Step 2: collect puff-puff by touch
 <!-- bite: 8f6ef331-b60e-4e8e-b725-07c596d725fd -->
@@ -112,7 +112,7 @@ static Puff puffs[128];
 static int puff_count;
 ```
 
-Build the list once, right after the level loads (the same `level_find_tiles` call lesson 07 used to draw them):
+Build the list once, right after the level loads (the same `level_find_tiles` call [[game-development/libraries/raylib/07-the-level-as-a-grid|lesson 07]] used to draw them):
 
 ```c
     int txs[128], tys[128];
@@ -240,9 +240,9 @@ Ada collects puff-puff by touch, and still sinks through the rooftops. Next, she
 ## Common pitfalls
 <!-- bite: 2e04ab1b-0008-4f68-ba70-940047aeb33c -->
 
-1. **Using `<=` in `box_overlaps`.** Then touching counts as overlapping, and lesson 09's standing-on-the-floor case breaks: Ada flush against a wall would read as inside it.
+1. **Using `<=` in `box_overlaps`.** Then touching counts as overlapping, and [[game-development/libraries/raylib/09-collisions-2|lesson 09]]'s standing-on-the-floor case breaks: Ada flush against a wall would read as inside it.
 2. **Mixing a puff-puff's tile with its box.** The tile is 32 px; the puff-puff box is 16 px, inset 8 px from the tile's corner. Test against the box she actually touches.
-3. **Forgetting `got`.** Without the flag the check passes on every step she stands there, and the puff-puff would be collected over and over (you will ever so slightly care about this in lesson 15, when collecting makes a sound).
+3. **Forgetting `got`.** Without the flag the check passes on every step she stands there, and the puff-puff would be collected over and over (you will ever so slightly care about this in [[game-development/libraries/raylib/15-sound-and-volume|lesson 15]], when collecting makes a sound).
 
 ## Check your understanding
 <!-- bite: 831370f5-68c4-43ab-ac6f-3d07ef6858fd -->
@@ -288,5 +288,5 @@ You're done when the puff-puff disappears on touch, the test prints `all collide
 <!-- bite: b1f29b85-8aae-498f-b1b2-20c954f5cbc8 -->
 
 - **Not run yet:** the game hasn't been run by you, so the collected puff-puff is what the code should show, not what you saw. Listed in `labs/README.md`, "Labs not run yet".
-- **Level:** beginner. Lesson 08 of [[game-development/libraries/raylib/index|raylib]], following [[game-development/libraries/canvas-threejs/08-collisions-1/index|Canvas and Three.js 07]] with the same boxes and numbers. Read [[game-development/08-collision-detection|the core lesson]] alongside it.
+- **Level:** beginner. Part of [[game-development/libraries/raylib/index|raylib]], following [[game-development/libraries/canvas-threejs/08-collisions-1/index|Canvas and Three.js 07]] with the same boxes and numbers. Read [[game-development/08-collision-detection|the core lesson]] alongside it.
 - **Written:** 2026-12-12.

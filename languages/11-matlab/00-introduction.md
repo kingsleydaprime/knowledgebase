@@ -16,7 +16,7 @@ By the end of this lesson you can:
 - say what MATLAB is for, numerical work with matrices, plots and engineering toolboxes rather than general app building;
 - name the route, from setting up MATLAB and saved script files through programming and visualisation to toolboxes, outside connections and symbolic maths;
 - say what you will write and draw, namely short saved scripts and functions, plots of data and functions, and later examples that work with symbols instead of only numbers;
-- know what to have ready before lesson 01, which gets MATLAB or Octave running.
+- know what to have ready before [[languages/11-matlab/01-installing-and-setting-up-matlab|lesson 01]], which gets MATLAB or Octave running.
 
 ## What MATLAB is
 <!-- bite: 17448317-43c4-4f33-b73c-036b43d46d16 -->
@@ -39,11 +39,11 @@ Where the analogy stops working is that a bench mostly holds objects, while MATL
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Everything is a matrix.** Even a single number is a $1 \times 1$ matrix, and most operations work on whole matrices (lesson 01).
-2. **Your work is saved in M-files.** Scripts and functions live in files you can run again (lesson 02).
-3. **Work on whole arrays instead of loops.** One line on a whole array is shorter and usually faster than a loop over its items (lesson 03).
-4. **Plot to see what the numbers say.** A chart shows a trend or a mistake faster than a table (lesson 04).
-5. **Toolboxes add specialist tools.** Signal processing, symbolic maths and others are add-ons you reach for when a problem needs them (lessons 05 and 07).
+1. **Everything is a matrix.** Even a single number is a $1 \times 1$ matrix, and most operations work on whole matrices ([[languages/11-matlab/01-installing-and-setting-up-matlab|lesson 01]]).
+2. **Your work is saved in M-files.** Scripts and functions live in files you can run again ([[languages/11-matlab/02-m-files|lesson 02]]).
+3. **Work on whole arrays instead of loops.** One line on a whole array is shorter and usually faster than a loop over its items ([[languages/11-matlab/03-programming-in-matlab|lesson 03]]).
+4. **Plot to see what the numbers say.** A chart shows a trend or a mistake faster than a table ([[languages/11-matlab/04-visualisation|lesson 04]]).
+5. **Toolboxes add specialist tools.** Signal processing, symbolic maths and others are add-ons you reach for when a problem needs them ([[languages/11-matlab/05-toolboxes|lesson 05]] and [[languages/11-matlab/07-symbolic-maths|lesson 07]]).
 
 ## What you'll learn in this subject
 <!-- bite: f7458d8a-677b-44aa-8864-076b62779497 -->
@@ -62,7 +62,7 @@ Then a three-part capstone, [[languages/11-matlab/08-capstone-1-logwatch-mt-pars
 
 That route takes you from opening MATLAB to repeatable numerical work, then to pictures and specialist tools.
 
-**Have ready for lesson 01:** a computer (Windows, macOS or Linux) and about half an hour, and find out whether your university gives you a MATLAB licence. Without one, lesson 01 installs the free GNU Octave or uses MATLAB Online; nothing needs installing before it.
+**Have ready for [[languages/11-matlab/01-installing-and-setting-up-matlab|lesson 01]]:** a computer (Windows, macOS or Linux) and about half an hour, and find out whether your university gives you a MATLAB licence. Without one, [[languages/11-matlab/01-installing-and-setting-up-matlab|lesson 01]] installs the free GNU Octave or uses MATLAB Online; nothing needs installing before it.
 
 ## Check your understanding
 <!-- bite: 421fe737-da4e-4600-ac68-404252453f8c -->
@@ -116,4 +116,4 @@ Done when you can summarise, in your own words, what MATLAB is for, and name the
 ## About this lesson
 <!-- bite: 8da4a4ef-7d1b-4c67-bf4e-07b040865626 -->
 
-**Level:** Beginner. **Covers:** what MATLAB is for, the seven-lesson route and the capstone, and what to have ready before lesson 01. **Sources:** the MATLAB subject index, planned on 2026-12-05 from the SSG 340 Technical Computing Laboratory outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide, and lesson 01 in this subject.
+**Level:** Beginner. **Covers:** what MATLAB is for, the seven-lesson route and the capstone, and what to have ready before [[languages/11-matlab/01-installing-and-setting-up-matlab|lesson 01]]. **Sources:** the MATLAB subject index, planned on 2026-12-05 from the SSG 340 Technical Computing Laboratory outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide, and lesson 01 in this subject.

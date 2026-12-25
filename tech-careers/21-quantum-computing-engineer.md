@@ -82,7 +82,7 @@ The job is **half engineering, half research**. Real machines are small and nois
 
 **The bet**: if quantum computers become useful for chemistry, materials and optimisation in the next decade, the few people who can build and program them will be very valuable. If it takes much longer, those jobs stay mostly in research labs.
 
-**A sure thing inside the bet**: **post-quantum cryptography**. Even before large quantum computers exist, governments and companies are switching their encryption to quantum-safe methods, because data stolen today could be decrypted later. That work is happening now, in ordinary security teams (lesson 12): [[cybersecurity/05-cryptography/04-asymmetric-encryption|asymmetric encryption]] and [[networking/12-tls-and-transport-security/index|TLS]] cover where it shows up.
+**A sure thing inside the bet**: **post-quantum cryptography**. Even before large quantum computers exist, governments and companies are switching their encryption to quantum-safe methods, because data stolen today could be decrypted later. That work is happening now, in ordinary security teams ([[tech-careers/12-cyber-security-engineer|lesson 12]]): [[cybersecurity/05-cryptography/04-asymmetric-encryption|asymmetric encryption]] and [[networking/12-tls-and-transport-security/index|TLS]] cover where it shows up.
 
 ## 3. What you need to know
 <!-- bite: e8686aed-6f93-443f-ad04-9d95c5944938 -->
@@ -110,7 +110,7 @@ The more open doors:
 
 1. **Quantum software**: software engineers with strong maths who learn quantum programming (Qiskit, Cirq) and contribute to open-source quantum projects.
 2. **Control electronics**: electrical and RF engineers, whose skills transfer directly.
-3. **Post-quantum security**: security engineers (lesson 12) moving their systems to quantum-safe encryption.
+3. **Post-quantum security**: security engineers ([[tech-careers/12-cyber-security-engineer|lesson 12]]) moving their systems to quantum-safe encryption.
 
 ## 4. How people get in: the proof
 <!-- bite: 1a203149-4922-4dce-968c-3652ea1728d1 -->
@@ -211,7 +211,7 @@ You can explain what a quantum computer is and isn't, name the stack's layers an
 ## About this lesson
 <!-- bite: 100780b9-817f-4369-8437-eca8a831074a -->
 
-- **Level:** beginner. Lesson 21 of [[tech-careers/index|Tech Careers]].
+- **Level:** beginner. Part of [[tech-careers/index|Tech Careers]].
 - **Sources:** McKinsey, *Quantum Technology Monitor* (yearly; the [2025 edition](https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/the-year-of-quantum-from-concept-to-reality-in-2025) reports record investment; earlier editions report a talent gap of more quantum jobs than qualified people). Checked 2026-12-09.
 - **Not checked:** the exact size of the talent gap (McKinsey's talent pages didn't load, so no ratio is quoted); a "quarter of a million quantum jobs by 2030" estimate that circulates (a forecast; no checkable source found; not used). Nigerian salary figures; none quoted.
 - **Pictures:** made by `scripts/diagrams/careers.py`; the normal day is an illustration, not survey data.

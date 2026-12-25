@@ -35,14 +35,14 @@ The second promise is about your rules, and it is the odd one out: keep reading,
 ## Isolation: neighbours do not interfere
 <!-- bite: e2ae2ca1-8b83-412a-8ba7-818e959fe9ce -->
 
-The third promise says two transactions running at the same time should not see each other half-done. It comes in grades, which is why it gets the most room in lesson 23.
+The third promise says two transactions running at the same time should not see each other half-done. It comes in grades, which is why it gets the most room in [[databases/23-transactions-and-acid-1/index|lesson 23]].
 
 **Isolation** — concurrent transactions don't interfere. **The one with degrees**, and the one people misunderstand. → [[databases/26-mvcc-and-concurrency-control-1/index|MVCC]]
 
 ## Durability: committed means it stays committed
 <!-- bite: 954e46a5-dc63-4715-be4d-c8953ebad733 -->
 
-The fourth promise is the everyday one: once the database says "saved", a crash a second later must not quietly un-save it. Lesson 29 shows the log that makes this true.
+The fourth promise is the everyday one: once the database says "saved", a crash a second later must not quietly un-save it. [[databases/29-durability-and-recovery-1|Lesson 29]] shows the log that makes this true.
 
 **Durability** — once committed, it survives a crash. **Implemented by fsync on the log.**
 

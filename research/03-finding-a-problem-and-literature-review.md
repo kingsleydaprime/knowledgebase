@@ -265,6 +265,6 @@ Recap: the scarce resource in research is a good question: novel, significant an
 ## About this lesson
 <!-- bite: 84d06fa7-2de3-4ca2-ab1d-4ef6f8d062a1 -->
 
-**Level:** intermediate. Lesson 03 of the research subject, part A (doing the research). It covers choosing a good question, where questions come from, the literature review as an argument, scoping with FINER and "so what?", and staying current, and moves the running study forward to a scoped question and a first literature review.
+**Level:** intermediate. Part of the research subject, part A (doing the research). It covers choosing a good question, where questions come from, the literature review as an argument, scoping with FINER and "so what?", and staying current, and moves the running study forward to a scoped question and a first literature review.
 
 **Source:** *The Craft of Research* (Booth, Colomb and Williams) and standard literature-review practice; FINER is the checklist from Hulley and colleagues' *Designing Clinical Research*. Rewritten to the course standard, as a hands-on lesson, on 2026-11-26; the pictures come from `scripts/diagrams/research.py`.

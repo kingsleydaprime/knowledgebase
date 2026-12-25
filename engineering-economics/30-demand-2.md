@@ -105,7 +105,7 @@ The same logic tells a seller what a price change will do (general knowledge):
 
 ![Total revenue before and after a 20 percent price rise: cement revenue falls from 1,000,000 naira to 840,000 naira because elastic demand loses more sales than the price gain, while salt revenue rises from 100,000 naira to 115,200 naira because inelastic demand keeps buying](images/ee-30-revenue-bars.svg)
 
-This is why the market facet of a project study (lesson 36) looks at the elasticity of demand.
+This is why the market facet of a project study ([[engineering-economics/36-capital-budgeting-2|lesson 36]]) looks at the elasticity of demand.
 
 ## Factors that decide elasticity
 <!-- bite: afabb484-d7a8-4611-a7c9-a0ff913c03fd -->
@@ -158,9 +158,9 @@ Here are their formulas.
 Two more show up in the practice booklet.
 
 - **Elasticity of substitution:** the responsiveness of the ratio of two goods or inputs to a change in their relative price.
-- **Price elasticity of supply** = % change in quantity supplied ÷ % change in price. Above 1 is elastic. It comes back in lesson 33.
+- **Price elasticity of supply** = % change in quantity supplied ÷ % change in price. Above 1 is elastic. It comes back in [[engineering-economics/33-supply-and-market-equilibrium|lesson 33]].
 
-Demand is the buyer's side. Lessons 31 and 32 turn to the producer: how inputs become output, and why that sets cost.
+Demand is the buyer's side. [[engineering-economics/31-production-1|Lesson 31]] and [[engineering-economics/32-production-2|lesson 32]] turn to the producer: how inputs become output, and why that sets cost.
 
 ## Common pitfalls
 <!-- bite: 5ccd16a5-8b7c-4234-b54d-63b8c1adfccb -->
@@ -323,6 +323,6 @@ You can calculate and classify price elasticity, give the factors that decide it
 
 **Level:** Beginner. **Covers:** price elasticity and its five types, elasticity and total revenue, deciding factors, income and cross elasticity, substitution and supply elasticity, in four formula-first worked examples (elastic cement against inelastic salt charted by percentages, revenue verdicts computed, income elasticity normal against inferior charted, and cross elasticity substitutes against complements paneled), with the five-curve spectrum pictured, pitfalls and limits bites, and a worked-problems quiz.
 
-**Where it sits:** lesson 30 of 38, part 2 of 2 on demand.
+**Where it sits:** part 2 of 2 on demand.
 
 **Source:** the author's own GEG 501 note, sections 11 and 14.4. The income and cross elasticity formulas and the revenue rule for elastic and inelastic demand are general knowledge. The cement example was added for this lesson.

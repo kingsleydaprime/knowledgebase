@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What an AI infrastructure engineer is
 <!-- bite: 298a729a-7f90-4749-92cc-92be14bf5d11 -->
 
-A model on a laptop is a demo; a model serving a million customers a day is infrastructure. Why are the people who run it so hard to find? The job is the **DevOps of AI**: lesson 11's job, applied to models.
+A model on a laptop is a demo; a model serving a million customers a day is infrastructure. Why are the people who run it so hard to find? The job is the **DevOps of AI**: [[tech-careers/11-devops-cloud-platform-and-sre|lesson 11]]'s job, applied to models.
 
 The job mixes three things that rarely live in one person: **machine learning** (what a model needs), **distributed systems** (many machines working together), and **operations** (keeping it all up at 2 a.m.). That mix is why the people are scarce.
 
@@ -58,7 +58,7 @@ Where the picture stops working: a wedding ends. An AI service runs every day, a
 ## 1. A normal day: what it tells you
 <!-- bite: fad8ff8d-f538-4656-8556-c062bceb200a -->
 
-The job is DevOps (lesson 11) with harder problems: models are **huge**, GPUs are **scarce and expensive**, and users notice every slow answer. Reliability, speed and cost are the whole job.
+The job is DevOps ([[tech-careers/11-devops-cloud-platform-and-sre|lesson 11]]) with harder problems: models are **huge**, GPUs are **scarce and expensive**, and users notice every slow answer. Reliability, speed and cost are the whole job.
 
 ## 2. Where it's heading: fast growth from a small base
 <!-- bite: 6a062a9a-820a-4038-a172-670f0db1bbaa -->
@@ -73,7 +73,7 @@ There's no official count of this job: the US Bureau of Labor Statistics doesn't
 ## 2. Where it's heading: why it's growing
 <!-- bite: 4c8605df-1812-41ce-9e66-c2a58dbe7ee2 -->
 
-**Why it's growing.** Lesson 09: every company is putting AI into its products. Each one that runs its own models, or a lot of traffic through someone else's, needs people who can keep that running and affordable.
+**Why it's growing.** [[tech-careers/09-ai-engineer|Lesson 09]]: every company is putting AI into its products. Each one that runs its own models, or a lot of traffic through someone else's, needs people who can keep that running and affordable.
 
 **Why the people are scarce.** Few people have all three parts: most DevOps engineers don't know what a model needs, and most ML engineers have never run a production system at scale. Anyone who builds both halves stands out.
 
@@ -101,9 +101,9 @@ Learn them in the order the picture shows; the next part lists each one with its
 
 **Almost never straight in.** The usual routes:
 
-1. **DevOps, cloud or SRE engineer first** (lesson 11), then learn the ML side. The most common route.
-2. **Machine learning engineer first** (lesson 08), then learn to run things at scale.
-3. **Software engineer** (lesson 02) on a team that serves models, picking up both halves.
+1. **DevOps, cloud or SRE engineer first** ([[tech-careers/11-devops-cloud-platform-and-sre|lesson 11]]), then learn the ML side. The most common route.
+2. **Machine learning engineer first** ([[tech-careers/08-machine-learning-engineer|lesson 08]]), then learn to run things at scale.
+3. **Software engineer** ([[tech-careers/02-software-engineer|lesson 02]]) on a team that serves models, picking up both halves.
 
 ## 4. How people get in: the proof project
 <!-- bite: 006509da-9fd5-4d13-936b-940fec2ef149 -->
@@ -203,7 +203,7 @@ You can describe an AI infrastructure engineer's day, explain why the job is gro
 ## About this lesson
 <!-- bite: 6624433b-b8ca-46b3-ab94-7040cd4581eb -->
 
-- **Level:** beginner. Lesson 10 of [[tech-careers/index|Tech Careers]].
+- **Level:** beginner. Part of [[tech-careers/index|Tech Careers]].
 - **Sources:** ITJobsWatch, [MLOps permanent jobs, UK](https://www.itjobswatch.co.uk/jobs/uk/mlops.do) (page updated 9 December 2026: 106, 202 and 443 adverts citing MLOps in the six months to 9 December 2024, 2025 and 2026; 0.36% of UK permanent adverts in 2026); the [contract page](https://www.itjobswatch.co.uk/contracts/uk/mlops.do) shows the same rise (107, 219, 403). These pages update daily, so the numbers will move. Checked 2026-12-09.
 - **Not checked:** the "340% growth in two years" figure that circulates for this job (no source found; not used). Nigerian salary figures; none quoted. ITJobsWatch counts adverts that *mention* MLOps, not jobs with that title.
 - **Pictures:** made by `scripts/diagrams/careers.py`; the normal day is an illustration, not survey data.

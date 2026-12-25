@@ -282,4 +282,4 @@ A remote is another copy of the repository, and `origin/main` is your laptop's m
 ## About this lesson
 <!-- bite: f88a41b8-be5d-4cc1-9462-1b97b98efead -->
 
-**Level:** Beginner → Intermediate. **Covers:** `fetch` vs `pull`, pushing safely (including why `--force-with-lease` exists), and the fork + upstream workflow. **Position:** Lesson 10 of 28, step 8 of the practice repository.
+**Level:** Beginner → Intermediate. **Covers:** `fetch` vs `pull`, pushing safely (including why `--force-with-lease` exists), and the fork + upstream workflow. **Position:** Step 8 of the practice repository.

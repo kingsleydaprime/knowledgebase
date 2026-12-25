@@ -130,7 +130,7 @@ The vault's [[hardware/projects|Hardware projects]] and [[hardware/interview/ind
 **What that means for you:**
 
 1. **Study abroad is the usual route.** Many Nigerian electrical engineering graduates do a master's abroad and join chip companies there.
-2. **Board and systems hardware is closer to home**: designing electronics for solar systems, meters, telecoms equipment and devices is real work here (lesson 17).
+2. **Board and systems hardware is closer to home**: designing electronics for solar systems, meters, telecoms equipment and devices is real work here ([[tech-careers/17-embedded-and-mechatronics-engineer|lesson 17]]).
 3. **Verification can be remote** at some companies, and it uses software skills you can learn anywhere.
 
 We haven't found a reliable source for Nigerian hardware engineering salaries, so this lesson doesn't quote one.
@@ -209,7 +209,7 @@ You can describe the areas of chip work and a chip engineer's day, explain the p
 ## About this lesson
 <!-- bite: 8a74c058-2a4f-4188-967f-60e615de6e67 -->
 
-- **Level:** beginner. Lesson 16 of [[tech-careers/index|Tech Careers]].
+- **Level:** beginner. Part of [[tech-careers/index|Tech Careers]].
 - **Sources:** US Bureau of Labor Statistics, [*Occupational Outlook Handbook*: Computer Hardware Engineers](https://www.bls.gov/ooh/architecture-and-engineering/computer-hardware-engineers.htm), 2025–35 edition (9% growth; 76,100 jobs in 2025; median $161,740 in May 2025 against $134,040 for software developers, from the same page's comparison table). Semiconductor Industry Association and Oxford Economics, [*Chipping Away*](https://www.semiconductors.org/america-faces-significant-shortage-of-tech-workers-in-semiconductor-industry-and-throughout-u-s-economy/), July 2023 (about 67,000 jobs at risk of going unfilled by 2030: 27,300 engineers, 26,400 technicians, 13,400 computer scientists). Checked 2026-12-09.
 - **Not checked:** Nigerian salary figures; none quoted. The SIA figure is a 2023 projection, not a count.
 - **Pictures:** made by `scripts/diagrams/careers.py`; the normal day is an illustration, not survey data.

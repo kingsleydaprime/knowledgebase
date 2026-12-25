@@ -9,7 +9,7 @@ id: 74cae5dc-8fe7-40f9-91ee-38c494118c20
 ## Before you start
 <!-- bite: 68f9d37c-095a-46fd-b5b5-f35d7c24b089 -->
 
-You should already have lesson 002's app running: `GET /` answering 200 with "Mama Put is open!", every other address earning the framework's own answer. Lesson 003 added one note file and no code. If your `main.cpp` does not yet answer `GET /health`, add its registration right after the `/` handler now:
+You should already have [[backend/frameworks/drogon/02-the-core-backend/002-drogon|lesson 002]]'s app running: `GET /` answering 200 with "Mama Put is open!", every other address earning the framework's own answer. [[backend/frameworks/drogon/02-the-core-backend/003-when-to-choose-cpp|Lesson 003]] added one note file and no code. If your `main.cpp` does not yet answer `GET /health`, add its registration right after the `/` handler now:
 
 ```cpp
 drogon::app().registerHandler(
@@ -47,7 +47,7 @@ Think of a post office with labelled pigeonholes. An envelope arrives with an ad
 ## Where we stopped
 <!-- bite: 0b847622-556c-44e5-8178-0d2be6df86ca -->
 
-Remember lesson 002? One handler answered one fixed address, and everything else met the framework's own answer. Mama's kitchen needs more than a welcome message:
+Remember [[backend/frameworks/drogon/02-the-core-backend/002-drogon|lesson 002]]? One handler answered one fixed address, and everything else met the framework's own answer. Mama's kitchen needs more than a welcome message:
 
 1. See the whole menu, or only what is available today, or only today's specials.
 2. See one dish, by its number.
@@ -71,7 +71,7 @@ Five jobs on the menu, plus the two root answers already running. Each job is a 
 ## The menu as a resource
 <!-- bite: 27866b12-79c7-4ec6-b84d-94f2d8b3ea61 -->
 
-Design the routes around the resource, not the action. One template for the collection, one literal for specials, one typed slot for an item — and the method says what to do. The two root routes from lesson 002 stand first, because they already exist and the count at the end of this lesson must include them:
+Design the routes around the resource, not the action. One template for the collection, one literal for specials, one typed slot for an item — and the method says what to do. The two root routes from [[backend/frameworks/drogon/02-the-core-backend/002-drogon|lesson 002]] stand first, because they already exist and the count at the end of this lesson must include them:
 
 | Method | Path template | What it does | Status on success |
 |---|---|---|---|
@@ -98,7 +98,7 @@ The same eight operations as a picture: two root reads, then three menu template
 ## Step 1: the controller declaration, and a place to keep the dishes
 <!-- bite: 6e14e305-d790-4e00-93bd-6df766745cc4 -->
 
-Create `src/menu/MenuController.h`. The class derives from `drogon::HttpController<MenuController>`, and the macro list is the route table as code: six declarations, specials declared *before* the typed slot, because readable order costs nothing and will matter the day a slot accepts text. The methods are coroutine handlers from lesson 002's rule — request by value, `drogon::Task<>` return — with the dish id as a typed final argument where the template has a slot:
+Create `src/menu/MenuController.h`. The class derives from `drogon::HttpController<MenuController>`, and the macro list is the route table as code: six declarations, specials declared *before* the typed slot, because readable order costs nothing and will matter the day a slot accepts text. The methods are coroutine handlers from [[backend/frameworks/drogon/02-the-core-backend/002-drogon|lesson 002]]'s rule — request by value, `drogon::Task<>` return — with the dish id as a typed final argument where the template has a slot:
 
 ```cpp
 // src/menu/MenuController.h
@@ -202,7 +202,7 @@ drogon::HttpResponsePtr dishNotFound()
 }  // namespace
 ```
 
-The seed list has a hole you are meant to notice: nothing is checked, and the list is shared with no lock. Validation closes the first hole at lesson 008; lesson 006 gives the store its lock and its own file. Keep both holes in mind and in the open.
+The seed list has a hole you are meant to notice: nothing is checked, and the list is shared with no lock. Validation closes the first hole at [[backend/frameworks/drogon/02-the-core-backend/008-validation-1|lesson 008]]; [[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|lesson 006]] gives the store its lock and its own file. Keep both holes in mind and in the open.
 
 **Done when** the header and the top of the implementation file exist, the build file names the new source file, and the program still runs its two root answers.
 
@@ -237,7 +237,7 @@ curl "http://localhost:8080/menu?available=true"
 curl "http://localhost:8080/menu?available=false"
 ```
 
-Predict each answer before running: no query gives all $3$ dishes; `available=true` gives dishes $1$ and $2$; `available=false` gives dish $3$ alone. The query value arrives as text — `getParameter` hands you the string `"true"` — and the handler compares text on purpose, because no typed conversion was declared for it. Text that is neither, like `available=maybe`, matches neither `continue` and falls through unfiltered: that hole is validation's job at lesson 008, named here so nobody mistakes it for a feature.
+Predict each answer before running: no query gives all $3$ dishes; `available=true` gives dishes $1$ and $2$; `available=false` gives dish $3$ alone. The query value arrives as text — `getParameter` hands you the string `"true"` — and the handler compares text on purpose, because no typed conversion was declared for it. Text that is neither, like `available=maybe`, matches neither `continue` and falls through unfiltered: that hole is validation's job at [[backend/frameworks/drogon/02-the-core-backend/008-validation-1|lesson 008]], named here so nobody mistakes it for a feature.
 
 **Done when** the three curls answer 3, 2 and 1 dishes respectively.
 
@@ -286,7 +286,7 @@ curl -i http://localhost:8080/menu/99
 curl -i http://localhost:8080/menu/abc
 ```
 
-Predict all four. Specials: dishes under 1500 naira — dish $2$ at 1200 alone, because dish $1$ costs exactly 1500 and "under" excludes its own boundary. `/menu/2`: the slot converts `"2"` to `int64_t 2` before the handler runs, the handler finds Beans and plantain, 200. `/menu/99`: the conversion succeeds, the lookup finds nothing, and our handler answers its own 404 — a different journey from lesson 002's. `/menu/abc`: `"abc"` is not integer-shaped, the conversion refuses it, the template matches nothing, no handler runs, and the framework answers its 404. Two 404s, two journeys: route-matched-but-missing (ours) against no-route-at-all (the framework's). Whether Drogon's conversion refuses exactly this way on your recorded package is the first routing item on this batch's live-check list — the trace above is the contract this lesson promises.
+Predict all four. Specials: dishes under 1500 naira — dish $2$ at 1200 alone, because dish $1$ costs exactly 1500 and "under" excludes its own boundary. `/menu/2`: the slot converts `"2"` to `int64_t 2` before the handler runs, the handler finds Beans and plantain, 200. `/menu/99`: the conversion succeeds, the lookup finds nothing, and our handler answers its own 404 — a different journey from [[backend/frameworks/drogon/02-the-core-backend/002-drogon|lesson 002]]'s. `/menu/abc`: `"abc"` is not integer-shaped, the conversion refuses it, the template matches nothing, no handler runs, and the framework answers its 404. Two 404s, two journeys: route-matched-but-missing (ours) against no-route-at-all (the framework's). Whether Drogon's conversion refuses exactly this way on your recorded package is the first routing item on this batch's live-check list — the trace above is the contract this lesson promises.
 
 **Done when** you can say, for each of the four, which journey answered — before running the curl that proves it.
 
@@ -331,7 +331,7 @@ curl -i -X POST http://localhost:8080/menu \
   -d '{"name":"Ofada rice","priceNaira":2000}'
 ```
 
-Read the id lines slowly: `nextDishId()` starts at $4$; the new dish takes that value, then the stored next becomes $4 + 1 = 5$. The answer is **201 Created**, not 200, because something new now exists, and `Location: /menu/4` tells the client where to find it — built from the id just taken, so it cannot point at the wrong dish. The list has grown $3 \rightarrow 4$. There is the named hole again: send `{"priceNaira": "free"}` with no name and the reads above are the only gate today. Validation closes it at lesson 008, not by wishful thinking here.
+Read the id lines slowly: `nextDishId()` starts at $4$; the new dish takes that value, then the stored next becomes $4 + 1 = 5$. The answer is **201 Created**, not 200, because something new now exists, and `Location: /menu/4` tells the client where to find it — built from the id just taken, so it cannot point at the wrong dish. The list has grown $3 \rightarrow 4$. There is the named hole again: send `{"priceNaira": "free"}` with no name and the reads above are the only gate today. Validation closes it at [[backend/frameworks/drogon/02-the-core-backend/008-validation-1|lesson 008]], not by wishful thinking here.
 
 **Done when** the POST answers 201 with a `Location` header, and `GET /menu/4` returns the Ofada rice you just made.
 
@@ -421,7 +421,7 @@ Now the habit this subject keeps for its whole life: count what you declared, cl
 
 **The pin: 8 operations**, on the main track. Classify it two more ways, because each classification will matter in a later arc. By method: GET $5$ (the two roots, list, specials, one dish), POST $1$, PATCH $1$, DELETE $1$ — and $5 + 1 + 1 + 1 = 8$. By effect: reads $5$, writes $3$, and $5 + 3 = 8$. By success status: $200$ six times (five GETs and the PATCH), $201$ once, $204$ once — $6 + 1 + 1 = 8$.
 
-What the pin excludes, by name: the framework's no-route 404 is not an operation (nothing was declared), the two reading fragments of lesson 002 were never wired and count $0$, and documentation machinery does not exist in this project yet — when the OpenAPI arc arrives it will be excluded by name the same way, in its own lesson. When the route table changes, this arithmetic changes in the same change, or the pin is a rumour. Practice below adds three orders operations; a project that did it carries $8 + 3 = 11$, classified there.
+What the pin excludes, by name: the framework's no-route 404 is not an operation (nothing was declared), the two reading fragments of [[backend/frameworks/drogon/02-the-core-backend/002-drogon|lesson 002]] were never wired and count $0$, and documentation machinery does not exist in this project yet — when the OpenAPI arc arrives it will be excluded by name the same way, in its own lesson. When the route table changes, this arithmetic changes in the same change, or the pin is a rumour. Practice below adds three orders operations; a project that did it carries $8 + 3 = 11$, classified there.
 
 ## Worked example 1: deriving the pin
 <!-- bite: 21452d50-bee0-4bd5-9dcb-4b66a4fcfbd6 -->
@@ -496,10 +496,10 @@ Each step changed exactly one thing — the count, the price, the membership —
 ## The C++ in this lesson
 <!-- bite: 172e6138-b84e-4706-957d-929a4b548cc3 -->
 
-1. **Function-local statics (`static std::vector<Dish> all{...}`)**: One list, created on first call and kept for the program's life. It is the smallest honest store there is — and lesson 006 moves it behind a lock in its own file, because a static inside a handler file is a seam, not a structure.
+1. **Function-local statics (`static std::vector<Dish> all{...}`)**: One list, created on first call and kept for the program's life. It is the smallest honest store there is — and [[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|lesson 006]] moves it behind a lock in its own file, because a static inside a handler file is a seam, not a structure.
 2. **`Json::Value json{Json::arrayValue}`**: An empty JSON array to append to. The object form is the default-constructed `Json::Value json;` with named fields assigned in — the two shapes every handler here builds.
 3. **`for (const auto &dish : dishes())`**: A range-for over the seed list. `auto` lets the compiler name the element type; `const &` borrows each dish without copying it.
-4. **`(*body)["name"].asString()`**: The request body is a shared pointer to a JSON value; `*body` reaches the value, `["name"]` reaches the field, `asString()` converts it. Each field is read by name, on purpose — lesson 008 decides which fields are allowed at all.
+4. **`(*body)["name"].asString()`**: The request body is a shared pointer to a JSON value; `*body` reaches the value, `["name"]` reaches the field, `asString()` converts it. Each field is read by name, on purpose — [[backend/frameworks/drogon/02-the-core-backend/008-validation-1|lesson 008]] decides which fields are allowed at all.
 5. **`body->isMember("priceNaira")`**: Membership test without conversion. PATCH is built on it: sent fields change, unsent fields keep their values, and "not sent" stays distinguishable from "sent as a value".
 6. **`resp->addHeader("Location", ...)`**: Attaches a response header. The create handler's `Location` is built from the id it just took, character by character with `std::to_string` — the header cannot drift from the dish it points at.
 
@@ -675,5 +675,5 @@ But look at the project. Every request hits the handler directly: nothing stamps
 <!-- bite: f4e8e93d-7d29-4087-ad3e-915d451ceff8 -->
 
 - **Not run against real Drogon yet:** the assembled implementation file (step 1's top plus steps 2–5's handlers, concatenated in order) was compiled and exercised in scratch against hand-written fake Drogon headers — there, `GET /menu/abc` against a declared `int64_t` slot, the macro list's registration effect, the `getJsonObject`/`isMember` body reads, the `Location` header spelling and every status constant are the fake's behaviour, not observed framework behaviour. The menu counts — pin $1+1+2+1+3=8$ with classifications $5{+}3$ and $6{\times}200{+}1{\times}201{+}1{\times}204$, $11$ with orders, specials $[2]$, filter counts $3/2/1$, create id $4$ — are modelled in `scripts/diagrams/drogon_batch1.py`, asserted before drawing. LIVE entry 172 queues first: the typed-slot refusal journey, literal-versus-slot matching on the real package, and the body-read spellings.
-- **Level:** Beginner. Lesson 004 of [[backend/frameworks/drogon/index|Drogon]]: the menu resource over an in-memory list, operation pin derived and classified in-lesson.
+- **Level:** Beginner. Part of [[backend/frameworks/drogon/index|Drogon]]: the menu resource over an in-memory list, operation pin derived and classified in-lesson.
 - **Sources:** this stub's topic list (resources, methods, parameters, bodies, statuses, grouping), the index's route-constraint carrying point (a typed slot gives a 404, not a 400), the earlier reference note's controller macro list and typed-argument shape, and the Express and Spring Boot routing lessons for the shared menu table.

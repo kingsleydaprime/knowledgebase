@@ -9,7 +9,7 @@ id: 656575d5-8958-4abf-b43e-1dcb69123819
 ## Before you start
 <!-- bite: c363ca72-300e-4d2c-8e68-90eaeede8d9a -->
 
-You have lesson 07's project: Ada runs, jumps and the camera follows, drawn as a placeholder texture built in `PlayerController.Awake()`. [[game-development/12-sprites-and-animation|Core lesson 12]] explained sprite sheets; the Canvas build's lesson 11 uses the same sheet, the same frame layout, and the same animation speeds.
+You have [[game-development/engines/unity/07-the-camera|lesson 07]]'s project: Ada runs, jumps and the camera follows, drawn as a placeholder texture built in `PlayerController.Awake()`. [[game-development/12-sprites-and-animation|Core lesson 12]] explained sprite sheets; the Canvas build's [[game-development/libraries/canvas-threejs/12-sprites-and-animation/index|lesson 12]] uses the same sheet, the same frame layout, and the same animation speeds.
 
 After this lesson you will be able to:
 
@@ -89,7 +89,7 @@ That is the whole machine: four states, three parameters, conditions on velocity
 ## Step 4: drive the Animator from the controller
 <!-- bite: 46772f47-9f57-4346-8971-60a0af4a4f3c -->
 
-Add to `PlayerController.cs`: cached references, a `facing` memory set in `FixedUpdate`, and the parameter writes after the velocity is set each step. The timing lines from lessons 04–05 stay exactly as they are; the new code sits at the end of `FixedUpdate` (after the velocity writes), with two fields and an `Awake` fetch:
+Add to `PlayerController.cs`: cached references, a `facing` memory set in `FixedUpdate`, and the parameter writes after the velocity is set each step. The timing lines from [[game-development/engines/unity/04-input-and-running|lesson 04]]–[[game-development/engines/unity/05-jumping-that-feels-good|lesson 05]] stay exactly as they are; the new code sits at the end of `FixedUpdate` (after the velocity writes), with two fields and an `Awake` fetch:
 
 ```csharp
     Animator _animator;
@@ -206,5 +206,5 @@ You're done when all four animations play in the right states, she flips on dire
 <!-- bite: 8697363e-12ba-4ee0-8d3a-bf4657d0948f -->
 
 - **Not run yet:** written from memory of Unity 6 and not run in the editor, so menu names may differ a little between versions. The sheet layout and speeds are the shared ones asserted by `scripts/diagrams/gamedev.py`.
-- **Level:** beginner. Lesson 08 of [[game-development/engines/unity/index|Unity]].
+- **Level:** beginner. Part of [[game-development/engines/unity/index|Unity]].
 - **Written:** 2026-12-12.

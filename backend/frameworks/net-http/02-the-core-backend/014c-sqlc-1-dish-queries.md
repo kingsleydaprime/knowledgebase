@@ -26,13 +26,13 @@ GORM kept the hardest statement as raw SQL anyway. Go has a cheaper answer: writ
 ## Where we stopped
 <!-- bite: 2fc0c410-727f-457a-9370-b5fb733986ef -->
 
-`internal/menu/postgres.go` is the hand-written store from lesson 012: `dishColumns`, `scanDish`, the filter `WHERE` with its `$1 = false OR available` trick, the `COALESCE` patch. All of it is about to move — the queries into `.sql` files, the plumbing into generated code — without the `menu.Store` interface or anything above it noticing.
+`internal/menu/postgres.go` is the hand-written store from [[backend/frameworks/net-http/02-the-core-backend/012-data-with-postgres-2|lesson 012]]: `dishColumns`, `scanDish`, the filter `WHERE` with its `$1 = false OR available` trick, the `COALESCE` patch. All of it is about to move — the queries into `.sql` files, the plumbing into generated code — without the `menu.Store` interface or anything above it noticing.
 
 ## Terms used in this lesson
 <!-- bite: 6b3ce4b9-6706-48b6-973a-62ed24ab4359 -->
 
 1. **Annotation**: This is the comment on a query telling sqlc what to generate: `:one` (one row, struct + error), `:many` (a slice), `:exec` (run it, no result), `:execrows` (run it, return affected count). The SQL after it is yours, unchanged.
-2. **`sqlc.arg('name')` / `sqlc.narg('name')`**: These are named parameters. `arg` is a required value; a generated params struct gets a field per name. `narg` is a *nullable* arg — the generated field is a pointer, `nil` meaning SQL `NULL`. That is exactly what lesson 012's `COALESCE` patch needs.
+2. **`sqlc.arg('name')` / `sqlc.narg('name')`**: These are named parameters. `arg` is a required value; a generated params struct gets a field per name. `narg` is a *nullable* arg — the generated field is a pointer, `nil` meaning SQL `NULL`. That is exactly what [[backend/frameworks/net-http/02-the-core-backend/012-data-with-postgres-2|lesson 012]]'s `COALESCE` patch needs.
 3. **Generated code**: This is the Go sqlc writes under `internal/menu/db/` — functions, structs, a `DBTX` interface. Committed to the repo like any source, regenerated on every query change, never edited by hand.
 4. **`DBTX`**: This is the small interface generated code runs against — `Exec`, `Query`, `QueryRow` with a context. Your `*pgxpool.Pool` already satisfies it, which is why the wiring below is one line.
 
@@ -64,7 +64,7 @@ sql:
         emit_interface: true
 ```
 
-Read the choices: `schema: "migrations"` means sqlc checks every query against the *actual* files that built your tables — the same 001/002 from lesson 011, checks and all (queries can be validated against columns that truly exist; a typo'd column fails generation, not 3 a.m. production). `sql_package: "pgx/v5"` generates pgx code. `emit_interface: true` also writes a `Querier` interface of all the methods — handy for tests, and the shape generated transactions take in 014d.
+Read the choices: `schema: "migrations"` means sqlc checks every query against the *actual* files that built your tables — the same 001/002 from [[backend/frameworks/net-http/02-the-core-backend/011-data-with-postgres-1|lesson 011]], checks and all (queries can be validated against columns that truly exist; a typo'd column fails generation, not 3 a.m. production). `sql_package: "pgx/v5"` generates pgx code. `emit_interface: true` also writes a `Querier` interface of all the methods — handy for tests, and the shape generated transactions take in 014d.
 
 ## Step 3: the queries — lesson 012's SQL, with annotations
 <!-- bite: 7d216d18-69ae-4b0f-a9c9-932345ab120e -->
@@ -103,7 +103,7 @@ RETURNING id, name, price_naira, available, special, portions_left, created_at;
 DELETE FROM dishes WHERE id = $1;
 ```
 
-Lesson 012's two tricks survive translation intact: the filter `WHERE` (now with named booleans instead of `$1`, `$2` — the generated params struct gets `OnlyAvailable`, `OnlySpecials` fields), and the `COALESCE` patch, where each `narg` becomes a *pointer* in `UpdateDishParams` — `nil` sends NULL and the column keeps its value. `DishChanges`' fields are pointers for the same reason; the two shapes were made for each other. `:execrows` on the delete generates a `(int64, error)` — the affected count `Remove` needs, without a `CommandTag` dance.
+[[backend/frameworks/net-http/02-the-core-backend/012-data-with-postgres-2|Lesson 012]]'s two tricks survive translation intact: the filter `WHERE` (now with named booleans instead of `$1`, `$2` — the generated params struct gets `OnlyAvailable`, `OnlySpecials` fields), and the `COALESCE` patch, where each `narg` becomes a *pointer* in `UpdateDishParams` — `nil` sends NULL and the column keeps its value. `DishChanges`' fields are pointers for the same reason; the two shapes were made for each other. `:execrows` on the delete generates a `(int64, error)` — the affected count `Remove` needs, without a `CommandTag` dance.
 
 ## Step 4: generate, and look at what you got
 <!-- bite: 242ce7ed-6fe3-4092-9fd7-4a88b9183a84 -->
@@ -229,17 +229,17 @@ func (s *PostgresStore) Remove(ctx context.Context, id int64) error {
 }
 ```
 
-Gone: `dishColumns`, `scanDish`, every `Scan` line, the placeholder arithmetic. Kept: the wrap-`%w`-and-translate discipline, `ErrDishNotFound` mapping (`:one` with no row is `pgx.ErrNoRows`, same as lesson 012), and the exact SQL semantics — `COALESCE` patch, filter flags and all, because the SQL never changed. One parity note: like the pgx store, this `Remove` lets a foreign-key refusal bubble as a wrapped 500; if you took the GORM detour first, `ErrDishHasOrders` (014a) exists in this package and mapping the `23503` `pgconn` error to it here is four lines — the detours share the package, so they share the improvement.
+Gone: `dishColumns`, `scanDish`, every `Scan` line, the placeholder arithmetic. Kept: the wrap-`%w`-and-translate discipline, `ErrDishNotFound` mapping (`:one` with no row is `pgx.ErrNoRows`, same as [[backend/frameworks/net-http/02-the-core-backend/012-data-with-postgres-2|lesson 012]]), and the exact SQL semantics — `COALESCE` patch, filter flags and all, because the SQL never changed. One parity note: like the pgx store, this `Remove` lets a foreign-key refusal bubble as a wrapped 500; if you took the GORM detour first, `ErrDishHasOrders` (014a) exists in this package and mapping the `23503` `pgconn` error to it here is four lines — the detours share the package, so they share the improvement.
 
-`go test ./...`, restart, and walk the menu as before: filters, patch with `available: false`, delete-missing gives your not-found. Then open `internal/menu/db/dishes.sql.go` and read a generated method end to end — it is lesson 012's code with the names filled in. That readability is not an accident; it is the design.
+`go test ./...`, restart, and walk the menu as before: filters, patch with `available: false`, delete-missing gives your not-found. Then open `internal/menu/db/dishes.sql.go` and read a generated method end to end — it is [[backend/frameworks/net-http/02-the-core-backend/012-data-with-postgres-2|lesson 012]]'s code with the names filled in. That readability is not an accident; it is the design.
 
 ## The Go in this lesson
 <!-- bite: ba8f7def-817d-4a63-a5ac-4fe2a1c0aae7 -->
 
 1. **`dbgen.New(pool)`**: the generated constructor takes anything satisfying `DBTX` — `*pgxpool.Pool` qualifies, and so does a `pgx.Tx` (014d's whole trick) or a fake in tests.
 2. **`sqlc.narg` → pointer fields**: nullable args generate `*string`, `*int32`, `*bool` — which is why `UpdateDishParams` takes `ch.Name` directly but needs `i32ptr` for the integer fields (`DishChanges` uses `int`, generated code uses `int32` for `integer` columns).
-3. **`:one` and `ErrNoRows`**: a `:one` query that matches nothing returns `pgx.ErrNoRows`, so `Find` and `Update` keep lesson 012's `scanDish` translation, one level up.
-4. **`:execrows`**: returns the affected count as `int64` — `DeleteDish`'s `n == 0` is lesson 012's `RowsAffected() == 0` with the plumbing generated.
+3. **`:one` and `ErrNoRows`**: a `:one` query that matches nothing returns `pgx.ErrNoRows`, so `Find` and `Update` keep [[backend/frameworks/net-http/02-the-core-backend/012-data-with-postgres-2|lesson 012]]'s `scanDish` translation, one level up.
+4. **`:execrows`**: returns the affected count as `int64` — `DeleteDish`'s `n == 0` is [[backend/frameworks/net-http/02-the-core-backend/012-data-with-postgres-2|lesson 012]]'s `RowsAffected() == 0` with the plumbing generated.
 
 ## Your project so far
 <!-- bite: 3a18ad51-4b12-41e7-afaa-0b42c0d24d28 -->

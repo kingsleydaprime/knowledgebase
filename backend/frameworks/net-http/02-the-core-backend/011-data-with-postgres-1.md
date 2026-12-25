@@ -459,5 +459,5 @@ But the app can't reach the database yet: `db.Open` doesn't exist, and every sto
 <!-- bite: d435f72a-6b90-4677-9efe-dea70dac6a51 -->
 
 - **Not run yet:** brought to the standard on 2026-12-11 (question line, picture, quiz) without running the code again.
-- **Level:** Intermediate. Lesson 11, part 1 of 3 on data with PostgreSQL, in [[backend/frameworks/net-http/index|net/http]]. Covers Postgres in a container, `.env` and a Makefile, migrations as embedded SQL files, a migration runner with an advisory lock, and an idempotent seed. Written for Go 1.24 or later, pgx v5 and PostgreSQL 17.
+- **Level:** Intermediate. Part 1 of 3 on data with PostgreSQL, in [[backend/frameworks/net-http/index|net/http]]. Covers Postgres in a container, `.env` and a Makefile, migrations as embedded SQL files, a migration runner with an advisory lock, and an idempotent seed. Written for Go 1.24 or later, pgx v5 and PostgreSQL 17.
 - **History:** split from the single "Data with PostgreSQL" lesson on 2026-12-10.

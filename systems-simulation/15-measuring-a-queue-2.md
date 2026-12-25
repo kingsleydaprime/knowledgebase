@@ -20,9 +20,9 @@ After this lesson you will be able to:
 ## What a hand simulation is
 <!-- bite: 38ea46a5-f379-4621-9908-dab0c2b6b81e -->
 
-Lesson 14 gave the formulas for each customer and for the whole run. But can you run a simulation with paper and a pen? You can. It is slow, but it shows exactly what a simulation program does, and it is a favourite exam question: "here are arrival and service times, find the mean delay and the utilisation".
+[[systems-simulation/14-measuring-a-queue-1|Lesson 14]] gave the formulas for each customer and for the whole run. But can you run a simulation with paper and a pen? You can. It is slow, but it shows exactly what a simulation program does, and it is a favourite exam question: "here are arrival and service times, find the mean delay and the utilisation".
 
-The method uses only the rules from lesson 14. Work down the table one customer at a time, because each customer's start depends on the one before.
+The method uses only the rules from [[systems-simulation/14-measuring-a-queue-1|lesson 14]]. Work down the table one customer at a time, because each customer's start depends on the one before.
 
 ## Think of it like this
 <!-- bite: c2f3a556-bbee-411e-b9cb-eb5c1110aaa3 -->
@@ -37,7 +37,7 @@ A hand simulation is that notebook for a queue: you are the clock, moving one cu
 1. **Hand simulation:** This is a discrete-event simulation done on paper, one customer at a time, using the rules from [[systems-simulation/14-measuring-a-queue-1|14 — Measuring a Queue 1]].
 2. **FIFO:** This is first in, first out: serve customers in order of arrival, which is the order of the table here.
 3. **Timeline:** This is the run drawn against time, one row per customer, with waiting and service shown as bars.
-4. **Busy time and utilisation:** These are from lesson 14: busy time is the service times added up, and utilisation is busy time divided by the total run time $T$.
+4. **Busy time and utilisation:** These are from [[systems-simulation/14-measuring-a-queue-1|lesson 14]]: busy time is the service times added up, and utilisation is busy time divided by the total run time $T$.
 
 ## Worked example 1: the data
 <!-- bite: 660aa9b6-d34c-42eb-9b8d-8642c83ee381 -->
@@ -332,7 +332,7 @@ You can hand-simulate a single-server queue and read off its measures. **Next:**
 
 **Level:** Beginner. **Covers:** a full four-customer hand simulation, its measures, and its timeline.
 
-**Where it sits:** lesson 15 of 49, part 2 of 2 on measuring a queue.
+**Where it sits:** part 2 of 2 on measuring a queue.
 
 **Source:** the author's own SSG 418 and SSG 517 study notes, section 3. The quiz data is added for this lesson, and the timelines come from `scripts/diagrams/systems_simulation.py`, which checks the numbers.
 

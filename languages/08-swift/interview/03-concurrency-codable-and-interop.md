@@ -107,7 +107,7 @@ You fan out three fetches in a task group. What may you claim about the results'
 - The safe collection shape is by name into a dictionary, then emission in an order you choose, such as ranked-path order; completion order never reaches the output unexamined.
 - A child that throws surfaces at the gather: the scope cannot exit early, because children are cancelled and awaited on every exit path.
 - Modelled makespans stay shapes: overlapping three waits replaces a sum with a maximum in the model, and no timing is quoted for any real scheduler.
-- Fragments labelled: the `withTaskGroup` spelling is a stated shape from lesson 10, composed here, not a run.
+- Fragments labelled: the `withTaskGroup` spelling is a stated shape from [[languages/08-swift/10-concurrency-and-actors|lesson 10]], composed here, not a run.
 
 ```swift
 // Fragment — written not run; collect by id, never trust arrival order.
@@ -197,7 +197,7 @@ enum Status: String, Codable {
 ### XCTest fragments with modelled verdicts
 <!-- q: interview id="3f695e46" level="intermediate" hot="2" -->
 
-Show me how lesson 11's test target is laid out, and state honestly what its $7$ checks are.
+Show me how [[languages/08-swift/11-testing-and-tooling|lesson 11]]'s test target is laid out, and state honestly what its $7$ checks are.
 
 <details><summary>Strong answer</summary>
 

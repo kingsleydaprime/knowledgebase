@@ -426,4 +426,4 @@ But nobody can log in yet. Nothing makes a token, and nothing checks one.
 <!-- bite: 5b740a79-1862-4c4d-9176-5efb34d1b162 -->
 
 - **Run:** 2026-12-24, on Spring Boot 4.2.1 (Spring Security 7.2.1), Java 21.0.13 and PostgreSQL 18.6. The encoder test, the three migrations, the timings and the `OutOfMemoryError` are from real runs, and practice tasks 1 and 2 were run too. All the routes from the last lesson still work. The security starter was not run.
-- **Level:** Intermediate. Lesson 27, part 1 of 3 on authentication, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers password hashing with a delegating argon2id encoder (chosen aloud over BCrypt alone), sessions versus tokens and the no-starter decision, and the users, refresh-token and order-ownership tables.
+- **Level:** Intermediate. Part 1 of 3 on authentication, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers password hashing with a delegating argon2id encoder (chosen aloud over BCrypt alone), sessions versus tokens and the no-starter decision, and the users, refresh-token and order-ownership tables.

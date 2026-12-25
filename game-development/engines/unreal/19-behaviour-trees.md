@@ -9,7 +9,7 @@ id: 72c42a1d-4386-4dcc-9dfe-24d4bae443d2
 ## Before you start
 <!-- bite: 919dcef6-7391-4e12-948b-9d854fcab1ff -->
 
-You have lesson 18's goat: AI Controller Tick running the selector and calling AI Move To. [[game-development/28-game-ai-2-behaviour-trees-and-utility|Core lesson 28]] covered behaviour trees as a concept; this lesson is the editor.
+You have [[game-development/engines/unreal/18-goats-that-find-their-way|lesson 18]]'s goat: AI Controller Tick running the selector and calling AI Move To. [[game-development/28-game-ai-2-behaviour-trees-and-utility|Core lesson 28]] covered behaviour trees as a concept; this lesson is the editor.
 
 After this lesson you will be able to:
 
@@ -26,7 +26,7 @@ How does the goat choose what to do next?
 
 A Behaviour Tree is a flowchart the engine ticks. A **Selector** tries its children in order; the first that is *running* or *succeeds* wins, and the rest never start that tick. A **Sequence** runs its children in order and must complete all of them. **Decorators** are conditions hung on a node: "only run this branch while HomeTimer > 0". **Tasks** are the leaves that act — here, one task matters: **Move To**.
 
-Our tree is lesson 18's selector, literally:
+Our tree is [[game-development/engines/unreal/18-goats-that-find-their-way|lesson 18]]'s selector, literally:
 
 ```text
 Selector
@@ -105,12 +105,12 @@ Press **Play** (open the Behaviour Tree editor alongside — it highlights the r
 2. Walk within 10 m — the chase Sequence lights, the goat paths around corners after you.
 3. Let it bump you — the home Sequence takes over within a tick, the goat heads to $(700, 500)$ ignoring you, and after 3 s the decorator fails, the branch aborts itself, and wander/chase resume by distance.
 
-**Done when** all three branches light in the editor in turn, with identical behaviour to lesson 18.
+**Done when** all three branches light in the editor in turn, with identical behaviour to [[game-development/engines/unreal/18-goats-that-find-their-way|lesson 18]].
 
 ## Worked example: one tick, three states
 <!-- bite: acc85aa6-3c44-4222-afaa-09fa2e328ee2 -->
 
-The tree re-evaluates the selector every tick; the decorators are the branch conditions of lesson 18's table, redrawn:
+The tree re-evaluates the selector every tick; the decorators are the branch conditions of [[game-development/engines/unreal/18-goats-that-find-their-way|lesson 18]]'s table, redrawn:
 
 | Blackboard now | Home decorator ($>0$) | Chase decorator ($\le 1000$) | Running branch | Leaf target |
 |---|---|---|---|---|
@@ -118,7 +118,7 @@ The tree re-evaluates the selector every tick; the decorators are the branch con
 | HomeTimer 0, Distance 800 | fail | pass | chase Sequence | TargetPlayer (moving) |
 | HomeTimer 0, Distance 1500 | fail | fail | bare Move To | WanderLocation |
 
-Same numbers, same winner — the table from lesson 18 with the Tick branches replaced by decorator evaluations. That identity is the proof the move to a tree changed the *representation*, not the animal.
+Same numbers, same winner — the table from [[game-development/engines/unreal/18-goats-that-find-their-way|lesson 18]] with the Tick branches replaced by decorator evaluations. That identity is the proof the move to a tree changed the *representation*, not the animal.
 
 ## Your project so far
 <!-- bite: 4703aa2a-c61c-43da-b2f1-2f5491007451 -->
@@ -150,7 +150,7 @@ The goat's rules are now a picture designers can retune. Next lesson makes the m
 ## Common pitfalls
 <!-- bite: baec1980-cda2-4ee4-9bd2-e3cc26f6faa0 -->
 
-1. **The tree never runs.** `Run Behavior Tree` is missing, points at the wrong BT asset, or BeginPlay ran before possession (controller without pawn runs nothing useful). The editor's live highlight shows nothing — check the node exists and the pawn is possessed first (lesson 18's Auto Possess fields).
+1. **The tree never runs.** `Run Behavior Tree` is missing, points at the wrong BT asset, or BeginPlay ran before possession (controller without pawn runs nothing useful). The editor's live highlight shows nothing — check the node exists and the pawn is possessed first ([[game-development/engines/unreal/18-goats-that-find-their-way|lesson 18]]'s Auto Possess fields).
 2. **Move To chases a point in the air, or errors on the key.** The task's Blackboard Key type mismatches: `HomeLocation`/`WanderLocation` are Vector keys for location targets; `TargetPlayer` is an Object key for the chasing task. Swap them and the task fails its compile check or picks stale points.
 3. **The goat stays in home after the timer expires.** The home decorator's **Observer Aborts** is None, so the running branch is never interrupted when its condition goes false. It must be **Self** — the branch aborts itself and the selector falls through the same tick.
 
@@ -199,7 +199,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: 4317c8cf-9fa7-42d4-908a-459f555ef798 -->
 
-You're done when the Behaviour Tree editor lights home, chase and wander in turn during one Play session, matching lesson 18's behaviour exactly.
+You're done when the Behaviour Tree editor lights home, chase and wander in turn during one Play session, matching [[game-development/engines/unreal/18-goats-that-find-their-way|lesson 18]]'s behaviour exactly.
 
 **Next:** [[game-development/engines/unreal/20-the-shopping-list-and-the-clock|The Shopping List and the Clock]]. The goat has a job now in the round's rules: collect five items, reach the exit, beat 120 seconds — and every bump costs 10 of them.
 
@@ -207,5 +207,5 @@ You're done when the Behaviour Tree editor lights home, chase and wander in turn
 <!-- bite: ed3e4af9-818a-4ed4-adaf-580d1be292ca -->
 
 - **Not run yet:** written from memory of Unreal Engine 5 and not run, so editor names may differ a little between versions.
-- **Level:** intermediate. Lesson 19 of [[game-development/engines/unreal/index|Unreal Engine]].
+- **Level:** intermediate. Part of [[game-development/engines/unreal/index|Unreal Engine]].
 - **Written:** 2026-12-12.

@@ -9,7 +9,7 @@ id: 832a1960-a108-4bb4-b79d-12114c0cb504
 ## Before you start
 <!-- bite: af579a42-1ec0-4cf1-adf2-52cdcbbd076f -->
 
-You have lesson 14's `MarketMaze` project: `L_Market` with a bare slab and the template character running on it (placed by hand for now). [[game-development/27-game-ai-1-pathfinding|Core lesson 27]] used this same map; every other build spawns the identical market.
+You have [[game-development/engines/unreal/14-into-3d-with-the-third-person-template|lesson 14]]'s `MarketMaze` project: `L_Market` with a bare slab and the template character running on it (placed by hand for now). [[game-development/27-game-ai-1-pathfinding|Core lesson 27]] used this same map; every other build spawns the identical market.
 
 After this lesson you will be able to:
 
@@ -26,7 +26,7 @@ How does one text file become a 3D market?
 
 `market.txt` is 12 columns × 10 rows. `#` is a stall (63 of them), `.` open floor, `P` Ada's start, `G` the goat, `E` the exit, and `T`, `Y`, `O`, `R`, `F` the five shopping items. Each cell is 2 m square (200 cm, the same CELL the Canvas build uses), so the market is $24 \times 20$ m, centred on the origin: cell $(c, r)$ becomes world $x = (c + 0.5) \times 200 - 1200$, $y = (r + 0.5) \times 200 - 1000$, $z$ up from the floor. In Unreal's axes the map's rows run along $+y$ — the conversion is a naming choice, kept identical in every lesson that touches this map.
 
-A small C++ builder Actor reads the file, and the Level Blueprint only calls it. That is the split from lesson 04 at work.
+A small C++ builder Actor reads the file, and the Level Blueprint only calls it. That is the split from [[game-development/engines/unreal/04-blueprints-and-cpp|lesson 04]] at work.
 
 ## Terms used in this lesson
 <!-- bite: 1c0bfef8-72b1-44de-8669-65f0ca184b45 -->
@@ -45,14 +45,14 @@ Download the map next to `MarketMaze.uproject`:
 curl -O https://raw.githubusercontent.com/kingsleydaprime/knowledgebase/main/game-development/data/market.txt
 ```
 
-In `L_Market`, delete lesson 14's hand-placed ground slab and character instance: the builder spawns the ground, and Step 4 spawns Ada exactly on the `P` cell.
+In `L_Market`, delete [[game-development/engines/unreal/14-into-3d-with-the-third-person-template|lesson 14]]'s hand-placed ground slab and character instance: the builder spawns the ground, and Step 4 spawns Ada exactly on the `P` cell.
 
 **Done when** `market.txt` sits beside the `.uproject` and `L_Market` holds neither slab nor mannequin.
 
 ## Step 2: six materials and a ground colour
 <!-- bite: 96d3d2e1-5243-4c64-854a-ddeeb0f5a126 -->
 
-Create Material assets in `Content/Materials/` the lesson-02 way (Constant3Vector → Base Color, Apply): `M_StallA` amber `B45309`, `M_StallB` teal `0F766E`, `M_StallC` plum `7E22CE`; `M_AwningA` red `DC2626`, `M_AwningB` green `059669`, `M_AwningC` blue `2563EB`; and `M_Ground` grey `6B7280`. Lesson 16 revisits these with roughness and light; this lesson needs only honest colours and the exact asset paths the C++ loads.
+Create Material assets in `Content/Materials/` the lesson-02 way (Constant3Vector → Base Color, Apply): `M_StallA` amber `B45309`, `M_StallB` teal `0F766E`, `M_StallC` plum `7E22CE`; `M_AwningA` red `DC2626`, `M_AwningB` green `059669`, `M_AwningC` blue `2563EB`; and `M_Ground` grey `6B7280`. [[game-development/engines/unreal/16-materials-and-lights|Lesson 16]] revisits these with roughness and light; this lesson needs only honest colours and the exact asset paths the C++ loads.
 
 **Done when** seven material assets exist under those names.
 
@@ -227,7 +227,7 @@ void AMarketBuilder::BeginPlay()
 }
 ```
 
-Read the flow. `BeginPlay` loads one cube mesh and seven materials once, spawns the ground, then walks every cell exactly once: `#` becomes a stall pair (a colliding body $170 \times 170 \times 260$ cm centred at $z = 130$, and a collision-free awning $190 \times 190 \times 15$ at $z = 275$), three shared materials cycled by cell so the market stripes but only six materials exist. Every non-`#` cell centre is recorded — spawn, goat home, exit, items, and every walkable centre in `FloorPoints` for the goat's wandering in lesson 18.
+Read the flow. `BeginPlay` loads one cube mesh and seven materials once, spawns the ground, then walks every cell exactly once: `#` becomes a stall pair (a colliding body $170 \times 170 \times 260$ cm centred at $z = 130$, and a collision-free awning $190 \times 190 \times 15$ at $z = 275$), three shared materials cycled by cell so the market stripes but only six materials exist. Every non-`#` cell centre is recorded — spawn, goat home, exit, items, and every walkable centre in `FloorPoints` for the goat's wandering in [[game-development/engines/unreal/18-goats-that-find-their-way|lesson 18]].
 
 Compile (**Tools → Compile**). A material path that resolves to nothing leaves that surface on the default material — the log prints the stall count either way, so check Output Log for missing-asset warnings too.
 
@@ -324,16 +324,16 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Sharing is the lesson: cycles of three give the striped market look from three assets. A material created inside the loop per stall would compile the same shader dozens of times — the cost lesson 19 profiles properly.
+   Sharing is the lesson: cycles of three give the striped market look from three assets. A material created inside the loop per stall would compile the same shader dozens of times — the cost [[game-development/engines/unreal/21-performance-and-shipping-market-maze|lesson 21]] profiles properly.
 
    </details>
 
 3. <!-- q: open id="04146b71" -->
-   `FloorPoints` records every non-stall cell centre, including Ada's spawn and the items. In your own words, why centres — and why does lesson 18's goat want this array?
+   `FloorPoints` records every non-stall cell centre, including Ada's spawn and the items. In your own words, why centres — and why does [[game-development/engines/unreal/18-goats-that-find-their-way|lesson 18]]'s goat want this array?
 
    <details><summary>Answer</summary>
 
-   Model answer: lesson 18's goat wanders by picking a random point from `FloorPoints` and pathing there. Centres are guaranteed inside open cells, a metre from any stall face, so a wander target can never start inside solid geometry. Corners — the no-$+0.5$ positions — could sit inside the neighbouring stall.
+   Model answer: [[game-development/engines/unreal/18-goats-that-find-their-way|lesson 18]]'s goat wanders by picking a random point from `FloorPoints` and pathing there. Centres are guaranteed inside open cells, a metre from any stall face, so a wander target can never start inside solid geometry. Corners — the no-$+0.5$ positions — could sit inside the neighbouring stall.
 
    </details>
 
@@ -348,5 +348,5 @@ You're done when Play shows the whole market, the Output Log reads `Stalls: 63`,
 <!-- bite: a82c3736-db36-46e4-b962-6d2b001b4326 -->
 
 - **Not run yet:** written from memory of Unreal Engine 5 and not run, so menu names may differ a little between versions. The map statistics (63 stalls, 12 × 10) are counted from `market.txt` itself.
-- **Level:** intermediate. Lesson 15 of [[game-development/engines/unreal/index|Unreal Engine]].
+- **Level:** intermediate. Part of [[game-development/engines/unreal/index|Unreal Engine]].
 - **Written:** 2026-12-12.

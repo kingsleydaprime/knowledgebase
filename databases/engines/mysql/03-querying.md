@@ -37,7 +37,7 @@ Think of the evening report as Mama reading the day's notebook at close. First s
 ## Where we stopped
 <!-- bite: e7a937bf-e495-4398-ad07-a323cfeeda04 -->
 
-Lesson 02 ended with four seeded tables and three kinds of modelled refusal learned. One order, Musa Bello's, is cancelled, and Ngozi Obi has no orders at all yet. Both facts will show up in this lesson's answers on purpose: the report must exclude the cancelled money and still list the customers who spent nothing. These orders carry plain `DATETIME` wall-clock times, so the report's day boundary is a stated convention rather than a conversion the server performs silently.
+[[databases/engines/mysql/02-modelling-the-data|Lesson 02]] ended with four seeded tables and three kinds of modelled refusal learned. One order, Musa Bello's, is cancelled, and Ngozi Obi has no orders at all yet. Both facts will show up in this lesson's answers on purpose: the report must exclude the cancelled money and still list the customers who spent nothing. These orders carry plain `DATETIME` wall-clock times, so the report's day boundary is a stated convention rather than a conversion the server performs silently.
 
 ## Terms used in this lesson
 <!-- bite: c029f438-892b-4685-8d3f-028196b0ec67 -->
@@ -206,12 +206,12 @@ That skip is the difference between `RANK` and a plain row numbering: the window
 3. **Comparing a number column to loose text.** `WHERE id = '42abc'` can silently parse the text to 42 and match, hiding a type bug in the caller. Type the value correctly at the boundary.
 4. **Using NOT IN over a nullable column.** One null returned by the subquery makes every comparison unknown and the result empty. Prefer `NOT EXISTS`, or exclude nulls in the subquery explicitly.
 5. **Asking for every column with SELECT star in application code.** Adding a column changes positional readers and widens payloads. Name the columns the code uses.
-6. **Wrapping an indexed column in a function in WHERE.** `WHERE YEAR(created_at) = 2026` hides the column from its index; a half-open range on the column itself keeps the index usable. Lesson 04 reads the plans.
+6. **Wrapping an indexed column in a function in WHERE.** `WHERE YEAR(created_at) = 2026` hides the column from its index; a half-open range on the column itself keeps the index usable. [[databases/engines/mysql/04-indexes|Lesson 04]] reads the plans.
 
 ## Limits: where hand-written querying bends
 <!-- bite: 9c57a904-5c6e-458f-9f62-872e02a6a17b -->
 
-- **Case-insensitive comparison is a collation choice, stated per table.** The lesson's collation makes differing-case spellings equal, which suits email-style lookups and surprises password-shaped comparisons. Binary collations exist for the fields that must distinguish case, and the choice belongs in the schema, lesson 02.
+- **Case-insensitive comparison is a collation choice, stated per table.** The lesson's collation makes differing-case spellings equal, which suits email-style lookups and surprises password-shaped comparisons. Binary collations exist for the fields that must distinguish case, and the choice belongs in the schema, [[databases/engines/mysql/02-modelling-the-data|lesson 02]].
 - **The strict grouping refusal is a mode, not a law.** A server or session that drops the mode reopens the arbitrary-value trap. Check the mode when a ported query behaves strangely.
 - **Window ordering is your responsibility.** An unordered window accumulates in read order. State the order that matches the business question.
 - **Dialect extensions age at different speeds.** The deprecated upsert function form and legacy grouping behaviour are both things this lesson teaches you to recognise in old code, not patterns to copy into new code.
@@ -343,4 +343,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 0937b573-ac01-42d1-b9cd-942b96b7fb01 -->
 
-**Level:** Beginner. Lesson 03 of the MySQL subject. Covers the evening report in MySQL dialect: left-join filter placement, named subqueries and window running totals and ranks, `GROUP_CONCAT`, backtick identifiers and mode-dependent double quotes, null behaviour of `CONCAT` against `CONCAT_WS`, character against byte length, strict grouping against legacy arbitrary values, `INTERVAL` date arithmetic and format-based month truncation, `IF` and `IFNULL` control flow, alias-form upserts against the deprecated function form, batched `DELETE` with `LIMIT`, and multi-table writes. Written-not-run: takings 21900, the per-customer table, the running line and the ranks 1, 2, 3, 3, 5 are asserted models from `scripts/diagrams/db_engines_mysql.py` over the shared seed, and mode-dependent behaviours are queued for the first live run. Folds sections 1, 6, 7, 8 and 9 of the former MySQL reference page, with its grouping, implicit-conversion, null-in-subquery and select-star pitfalls from section 20.
+**Level:** Beginner. Part of the MySQL subject. Covers the evening report in MySQL dialect: left-join filter placement, named subqueries and window running totals and ranks, `GROUP_CONCAT`, backtick identifiers and mode-dependent double quotes, null behaviour of `CONCAT` against `CONCAT_WS`, character against byte length, strict grouping against legacy arbitrary values, `INTERVAL` date arithmetic and format-based month truncation, `IF` and `IFNULL` control flow, alias-form upserts against the deprecated function form, batched `DELETE` with `LIMIT`, and multi-table writes. Written-not-run: takings 21900, the per-customer table, the running line and the ranks 1, 2, 3, 3, 5 are asserted models from `scripts/diagrams/db_engines_mysql.py` over the shared seed, and mode-dependent behaviours are queued for the first live run. Folds sections 1, 6, 7, 8 and 9 of the former MySQL reference page, with its grouping, implicit-conversion, null-in-subquery and select-star pitfalls from section 20.

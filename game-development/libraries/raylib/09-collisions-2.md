@@ -20,12 +20,12 @@ After this lesson you will be able to:
 ## What move, check, push back is
 <!-- bite: 32aaaea8-3b45-44be-adaf-5beedf651a43 -->
 
-How does Ada stand on a rooftop instead of falling through it? That one method, applied to x and then to y, is how Ada stands on rooftops, stops at walls and bonks her head — and it replaces lesson 06's flat floor entirely. The rooftops stop being decoration in this lesson.
+How does Ada stand on a rooftop instead of falling through it? That one method, applied to x and then to y, is how Ada stands on rooftops, stops at walls and bonks her head — and it replaces [[game-development/libraries/raylib/06-running-and-gravity|lesson 06]]'s flat floor entirely. The rooftops stop being decoration in this lesson.
 
 ## Terms used in this lesson
 <!-- bite: 8dcf9a76-c317-421f-aa85-ca6f2a0d2a76 -->
 
-1. **Body**: A body is a box that moves: a `Box` plus velocity (`vx`, `vy`) and an `on_ground` flag. Ada is a body; goats will be bodies in lesson 13. In C the two move functions are handed the body's fields directly — a `Box` to move, and pointers to its velocity and ground flag to zero or set — because C has no duck typing: `Player` and `Goat` share the physics by both passing the same fields in.
+1. **Body**: A body is a box that moves: a `Box` plus velocity (`vx`, `vy`) and an `on_ground` flag. Ada is a body; goats will be bodies in [[game-development/libraries/raylib/13-goats-1|lesson 13]]. In C the two move functions are handed the body's fields directly — a `Box` to move, and pointers to its velocity and ground flag to zero or set — because C has no duck typing: `Player` and `Goat` share the physics by both passing the same fields in.
 2. **Leading edge**: A body's leading edge on an axis is the side in the direction of travel — the right edge when moving right, the bottom edge when falling. It is the only edge that can newly enter a tile.
 3. **Flush**: Flush means pushed back until the box exactly touches the tile's edge — right edge against the wall's left edge — neither inside it nor a pixel away.
 
@@ -37,7 +37,7 @@ Ada runs and jumps on a flat line at $y = 288$ and sinks into the drawn rooftops
 ## Step 1: the module
 <!-- bite: 5d1270bc-f3ca-45d7-993e-b87197869a01 -->
 
-Replace `collide.h` and `collide.c` with the versions that also move bodies (the overlap half is unchanged, so the lesson 08 tests still pass):
+Replace `collide.h` and `collide.c` with the versions that also move bodies (the overlap half is unchanged, so the [[game-development/libraries/raylib/08-collisions-1|lesson 08]] tests still pass):
 
 ```c
 #ifndef COLLIDE_H
@@ -287,7 +287,7 @@ Ada starts on her `P` tile instead of the hand-picked spot, found once after the
 ## Step 3: test it
 <!-- bite: 5766bd27-a72d-432e-baa4-17cdb5c4a4ac -->
 
-Replace `test_collide.c` with the fuller version (it keeps lesson 08's overlap tests and adds the movement ones, against a tiny level of its own), and replace `test_player.c` for the new signature — the same three tests as lesson 06, now against a three-row fixture level whose bottom row is the floor:
+Replace `test_collide.c` with the fuller version (it keeps [[game-development/libraries/raylib/08-collisions-1|lesson 08]]'s overlap tests and adds the movement ones, against a tiny level of its own), and replace `test_player.c` for the new signature — the same three tests as [[game-development/libraries/raylib/06-running-and-gravity|lesson 06]], now against a three-row fixture level whose bottom row is the floor:
 
 ```c
 #include <math.h>
@@ -528,5 +528,5 @@ You're done when Ada stands on the rooftops, walks into walls, lands on platform
 <!-- bite: 3fcdfa81-421a-4161-9cc3-b81c5c0b0777 -->
 
 - **Not run yet:** the game hasn't been run by you, so Ada standing on the rooftops is what the code should do, not what you saw. Listed in `labs/README.md`, "Labs not run yet".
-- **Level:** intermediate. Lesson 09 of [[game-development/libraries/raylib/index|raylib]], following [[game-development/libraries/canvas-threejs/09-collisions-2/index|Canvas and Three.js 08]] with the same push-backs and numbers. Read [[game-development/09-collision-response|the core lesson]] alongside it.
+- **Level:** intermediate. Part of [[game-development/libraries/raylib/index|raylib]], following [[game-development/libraries/canvas-threejs/09-collisions-2/index|Canvas and Three.js 08]] with the same push-backs and numbers. Read [[game-development/09-collision-response|the core lesson]] alongside it.
 - **Written:** 2026-12-12.

@@ -20,11 +20,11 @@ After this lesson you will be able to:
 ## What prototyping and testing are
 <!-- bite: 43a8bc25-e7fe-4478-88dc-185ad060514f -->
 
-Back in lesson 1: prototyping is creating physical or virtual models of the design solution to test its feasibility, functionality and usability. Testing and evaluation then checks whether it actually meets the criteria for success.
+Back in [[engineering-design-and-prototyping/01-introduction-to-engineering-design-and-prototyping|lesson 1]]: prototyping is creating physical or virtual models of the design solution to test its feasibility, functionality and usability. Testing and evaluation then checks whether it actually meets the criteria for success.
 
 This is where the design meets reality. Everything before was on paper. Now we find out if we were right.
 
-The methods from lesson 2:
+The methods from [[engineering-design-and-prototyping/02-the-design-process|lesson 2]]:
 
 - **Prototyping:** 3D printing, CAD, simulation.
 - **Testing and evaluation:** experiments, surveys, interviews.
@@ -79,9 +79,9 @@ Record the conditions, the sample of users, the results and any redesign actions
 ## After the tests
 <!-- bite: 97a206ed-68bc-4f68-ae29-dd6c84df98fb -->
 
-The output of testing is a decision: **release or redesign**. If the stand tips at the highest setting, that's the dashed arrow from lesson 2: back to detailed design for a wider base, then build and test again.
+The output of testing is a decision: **release or redesign**. If the stand tips at the highest setting, that's the dashed arrow from [[engineering-design-and-prototyping/02-the-design-process|lesson 2]]: back to detailed design for a wider base, then build and test again.
 
-Testing checks whether the product passes. But a smart team also asks a different question *before* testing: how could this fail? That's FMEA, in lesson 30, after a look at the fast ways to make prototypes.
+Testing checks whether the product passes. But a smart team also asks a different question *before* testing: how could this fail? That's FMEA, in [[engineering-design-and-prototyping/30-failure-mode-and-effects-analysis|lesson 30]], after a look at the fast ways to make prototypes.
 
 ## Common pitfalls
 <!-- bite: 2e41ab49-6cab-4432-a27e-0c959225512f -->
@@ -164,6 +164,6 @@ You can tell low- from high-fidelity prototypes, say what a test protocol contai
 
 **Level:** Intermediate. **Covers:** low- and high-fidelity prototypes, what a testing protocol contains, and a full performance and usability protocol for a desk stand.
 
-**Where it sits:** lesson 27 of 42, in part 7 (prototyping and fabrication).
+**Where it sits:** in part 7 (prototyping and fabrication).
 
 **Source:** the prototyping steps come from the author's own SSG 532 notes. The testing protocol was written for the exam from general engineering knowledge; it is not in the lecture notes.

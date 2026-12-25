@@ -422,4 +422,4 @@ Both versions exist, but only one has an address. How do you open `/v2/menu` wit
 <!-- bite: fc444a5e-a661-4a4c-82e9-fc53a58fa64c -->
 
 - **Not run yet:** written on 2026-12-22 from the Drogon 1.9.14 source (`FunctionTraits.h`, which accepts handlers that return `Task<HttpResponsePtr>`). Still to check: the code compiles, version 1's answers are the same byte for byte, and `250050` gets a 400. The numbers are asserted in `scripts/diagrams/drogon_batch4.py`.
-- **Level:** Intermediate. Lesson 024 of [[backend/frameworks/drogon/index|Drogon]]. Covers what breaks clients, the four ways to ask for a version, and one dish shown two ways.
+- **Level:** Intermediate. Part of [[backend/frameworks/drogon/index|Drogon]]. Covers what breaks clients, the four ways to ask for a version, and one dish shown two ways.

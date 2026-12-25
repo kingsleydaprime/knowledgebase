@@ -16,7 +16,7 @@ By the end of this lesson you can:
 - say what Java and the JVM are for, mainly large, long-lived programs that many engineers must keep changing safely;
 - name the six-section route, language, how Java runs, tooling, persistence, web and API material, and applied systems;
 - say what you will write and study, small Java programs first and later system-shaped work from real projects, without mistaking reference summaries for practice;
-- know what to have ready before lesson 01, which installs Java and your editor.
+- know what to have ready before [[languages/01-java/01-language/01-installing-and-setting-up-java|lesson 01]], which installs Java and your editor.
 
 ## What Java is
 <!-- bite: f5994d05-757c-4f8f-baba-cd309f70f421 -->
@@ -63,7 +63,7 @@ An [[languages/01-java/interview/index|interview bank]] follows, for when you ca
 
 By the end, the aim is not just Java that compiles. It is understanding what the JVM does with your code, the tools and data choices around a real system, and which knowledge came from building versus reading.
 
-**Have ready for lesson 01:** a computer where you can install programs (Windows, macOS or Linux), a terminal you can open, and about half an hour. Lesson 01 installs a JDK and IntelliJ IDEA; nothing needs installing before it.
+**Have ready for [[languages/01-java/01-language/01-installing-and-setting-up-java|lesson 01]]:** a computer where you can install programs (Windows, macOS or Linux), a terminal you can open, and about half an hour. [[languages/01-java/01-language/01-installing-and-setting-up-java|Lesson 01]] installs a JDK and IntelliJ IDEA; nothing needs installing before it.
 
 ## Check your understanding
 <!-- bite: 7593f399-967f-4b4d-a1cb-cff53f8ce4c8 -->
@@ -117,4 +117,4 @@ Done when you can summarise, in your own words, what Java and the JVM are for, n
 ## About this lesson
 <!-- bite: 4a701dd5-e879-4dd8-a6c4-41afb42d08fa -->
 
-**Level:** Beginner to advanced. **Covers:** what Java and the JVM are for, the six-section route, the project-grounded versus reference distinction, and what to have ready before lesson 01. **Sources:** the Java subject index, and Fundamentals for the typed, compiled and portable description.
+**Level:** Beginner to advanced. **Covers:** what Java and the JVM are for, the six-section route, the project-grounded versus reference distinction, and what to have ready before [[languages/01-java/01-language/01-installing-and-setting-up-java|lesson 01]]. **Sources:** the Java subject index, and Fundamentals for the typed, compiled and portable description.

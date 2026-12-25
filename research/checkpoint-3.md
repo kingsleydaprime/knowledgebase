@@ -6,7 +6,7 @@ minutes: 60
 
 # Research and Paper Writing Checkpoint 3: Figures from Data, Types, Citations and Review
 
-A 1-hour test on lessons 01 to 20, leaning on the newest lessons (14 to 20): drawing figures from data, paper types and styles, citations and authoring tools, venues, and peer review. Take it when you have finished lesson 20, before presenting and defending.
+A 1-hour test on [[research/01-what-research-is|lesson 01]] to [[research/20-peer-review-and-rebuttals|lesson 20]], leaning on the newest lessons (14 to 20): drawing figures from data, paper types and styles, citations and authoring tools, venues, and peer review. Take it when you have finished [[research/20-peer-review-and-rebuttals|lesson 20]], before presenting and defending.
 
 **Instructions:** answer **all 19 questions**. The paper is out of 60 marks. Time allowed: **1 hour**; you can pause it. Have paper, a pen and a calculator ready. The short questions are marked for you; for the longer ones, write your answer on paper, then mark yourself against the worked answer after you submit. All the questions use fresh examples, so you apply what you learned rather than remember the lessons' own examples.
 
@@ -303,4 +303,4 @@ Thank and restate (1 mark): "We thank the reviewer for this point — a number w
 
 ## About this checkpoint
 
-Covers lessons 01–20, leaning on lessons 14–20 (at least one question on every lesson from 14 to 20). Every example is fresh, and every number is asserted in `scripts/diagrams/research.py` (`wave28_cp_checks`, plus the earlier functions). The chart critique in Question 18 is drawn by the same script (`cp3_chart_critique`).
+Covers [[research/01-what-research-is|lesson 01]]–[[research/20-peer-review-and-rebuttals|lesson 20]], leaning on [[research/14-figures-tables-and-presenting-data-2|lesson 14]]–[[research/20-peer-review-and-rebuttals|lesson 20]] (at least one question on every lesson from 14 to 20). Every example is fresh, and every number is asserted in `scripts/diagrams/research.py` (`wave28_cp_checks`, plus the earlier functions). The chart critique in Question 18 is drawn by the same script (`cp3_chart_critique`).

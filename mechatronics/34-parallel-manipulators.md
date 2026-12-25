@@ -253,7 +253,7 @@ On the left, all three legs are parallel: every tip can only be pushed the same 
 
 - **One rigid link per leg, centroid platform.** Real 3-RRR legs have two links with a passive joint and meet at a rigid platform. The model keeps per-leg kinematics, the $2 \times 3$ Jacobian and both singularity types while dropping the closure constraints — every number here is inside that simplification.
 - **Pointing is not reaching.** IK angles exist for any target direction; leg lengths and the other legs decide reachable workspace. State reach limits separately from angle formulas.
-- **Minimum-norm is a choice.** Pseudoinverse joint velocities minimise total joint motion; other secondary goals (stay clear of type-2 poses) need null-space terms as in lesson 32.
+- **Minimum-norm is a choice.** Pseudoinverse joint velocities minimise total joint motion; other secondary goals (stay clear of type-2 poses) need null-space terms as in [[mechatronics/32-redundancy-and-singularities|lesson 32]].
 
 ## Check your understanding
 <!-- bite: 7bafce70-c09f-4bca-9fc6-0ceadc14597a -->
@@ -372,6 +372,6 @@ Recap: legs are independent (no cumulative angles); FK per leg $x_i = B_i + l_i(
 ## About this lesson
 <!-- bite: c534ef0c-36c0-4f97-bb62-63a6f2035d79 -->
 
-**Level:** trigonometry and small matrices. It covers the three-legged planar parallel model and what it simplifies, per-leg forward and inverse kinematics, the parallel Jacobian, minimum-norm joint velocities, Exam Q4 and Tutorials Q1–Q3 worked in full, and the two singularity types. It is lesson 34, in section G. Every number is checked in `scripts/diagrams/mechatronics_robotics.py`.
+**Level:** trigonometry and small matrices. It covers the three-legged planar parallel model and what it simplifies, per-leg forward and inverse kinematics, the parallel Jacobian, minimum-norm joint velocities, Exam Q4 and Tutorials Q1–Q3 worked in full, and the two singularity types. It is in section G. Every number is checked in `scripts/diagrams/mechatronics_robotics.py`.
 
 **Source:** University of Lagos SSG 515/519 Topic 3, "Kinematics and Dynamics of Parallel Manipulators" (Parts 1–7: structure, core formulae, two singularity types, Exam Q4 and Tutorials Q1–Q3 with solutions), and T_3, the parallel-manipulator tutorial questions by Dr John Ogbemhe.

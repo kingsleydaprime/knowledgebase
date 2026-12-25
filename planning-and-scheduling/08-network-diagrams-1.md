@@ -58,7 +58,7 @@ Here is the fence again, now with what each activity must wait for (its **predec
 3. **Predecessor**: This is an activity that must finish before another can start. A is the predecessor of B.
 4. **Successor**: This is an activity that follows once its predecessor finishes. B is a successor of A, and A has two successors, B and C.
 5. **Path**: This is a chain of activities from the start of the project to its end, following the arrows.
-6. **Critical path**: This is the longest path. Its length is how long the whole project takes, as lesson 14 shows.
+6. **Critical path**: This is the longest path. Its length is how long the whole project takes, as [[planning-and-scheduling/14-critical-path-method-1|lesson 14]] shows.
 
 ## Drawing it as activity on node
 <!-- bite: dfd84229-35dc-4510-ba90-6b479d8c4228 -->
@@ -98,7 +98,7 @@ Put a full box on every activity and join them with the same arrows as before, a
 
 ![The fence network with every activity as a full box of ES, duration and EF on top, the name across the middle, and LS, float and LF below: A 0 3 3 float 0; B 3 2 5 float 0; C 3 1 4 float 3, LS 6 LF 7; D 5 3 8 float 0; E 4 1 5 float 3, LS 7 LF 8; F 8 1 9; G 9 2 11; H 11 1 12; the orange chain A, B, D, F, G, H has float 0 and ends on day 12](images/ps-aon-fence-boxes.svg)
 
-The orange boxes have float $0$: any delay to them delays the whole fence. C and E, in blue, each have $3$ days to spare. Each arrow carries one box's earliest finish into the next box's earliest start, so F starts on day $8$, after the later of D (day $8$) and E (day $5$). Lessons 14 to 16 show how every number is worked out; for now, read the boxes.
+The orange boxes have float $0$: any delay to them delays the whole fence. C and E, in blue, each have $3$ days to spare. Each arrow carries one box's earliest finish into the next box's earliest start, so F starts on day $8$, after the later of D (day $8$) and E (day $5$). [[planning-and-scheduling/14-critical-path-method-1|Lesson 14]] to [[planning-and-scheduling/16-critical-path-method-3|lesson 16]] show how every number is worked out; for now, read the boxes.
 
 ## Worked example 1: the fence paths in boxes (AON)
 <!-- bite: 60beed4f-257c-4747-b3d2-4a4305be017e -->
@@ -121,7 +121,7 @@ The orange boxes have float $0$: any delay to them delays the whole fence. C and
 
 ![The fence and gate as an activity-on-node diagram: Start leads to A Dig holes 3, which leads to B Buy wood 2 and C Buy gate 1; B leads to D Erect fence 3; C leads to E Buy paint 1; D and E both lead to F Erect gate 1, then G Paint fence 2, H Paint gate 1 and End](images/ps-aon-fence.svg)
 
-The longest path is $\mathbf{12}$ **days**. That longest path is the critical path, and lesson 14 will show why no shorter total can be the project's length: the 12-day chain must happen in that order, whatever else runs alongside it.
+The longest path is $\mathbf{12}$ **days**. That longest path is the critical path, and [[planning-and-scheduling/14-critical-path-method-1|lesson 14]] will show why no shorter total can be the project's length: the 12-day chain must happen in that order, whatever else runs alongside it.
 
 ## Worked example 2: a small project with two rivals
 <!-- bite: 78c2420b-3b60-4951-9e20-45de3c282c95 -->
@@ -249,6 +249,6 @@ You can define the terms, draw a project as boxes, read a full box and find the 
 
 **Level:** Beginner. **Covers:** activity, event, predecessor, successor, path and critical path, the fence drawn as an activity-on-node diagram, the seven fields of a full box, and path lengths summed in two worked examples.
 
-**Where it sits:** lesson 8 of 43, in part 3 (network diagrams). Part 1 of 3 on network diagrams.
+**Where it sits:** in part 3 (network diagrams). Part 1 of 3 on network diagrams.
 
 **Source:** the author's own SSG 513 study notes, section 3, and Class Exercise 2. The diagrams come from `scripts/diagrams/planning_scheduling.py`. Brought to standard on 2026-12-13: an everyday picture, three path-length worked examples (the fence in boxes and in arrows, and a small two-rival project) with every sum asserted in the diagram script, pitfalls extended from three to six, a limits section, and a worked-problems set. Existing quiz ids are unchanged. Split on 2026-12-16: activity on arrow and the comparison of the two methods moved to Network Diagrams 2. The lesson exercise is Class Exercise 1 (AON half); its picture is checked by `class_exercises()` in the same script.

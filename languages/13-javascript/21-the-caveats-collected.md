@@ -9,7 +9,7 @@ id: e56f681e-c5d0-4ba0-a9be-23272f8fced0
 ## Before you start
 <!-- bite: 2c767514-5130-4b41-8715-da674047add3 -->
 
-You should have worked through lessons 02 to 20, or be reading this as a checklist with the lesson named beside each trap open beside you. Every repro here was run on the authoring machine's recorded Node before it was printed; re-run them on yours and compare.
+You should have worked through [[languages/13-javascript/02-values-types-and-typeof|lesson 02]] to [[languages/13-javascript/20-the-runtime-how-node-runs-your-code|lesson 20]], or be reading this as a checklist with the lesson named beside each trap open beside you. Every repro here was run on the authoring machine's recorded Node before it was printed; re-run them on yours and compare.
 
 After this lesson you will be able to:
 
@@ -41,12 +41,12 @@ Think of a market woman's checklist pinned inside her stall cupboard: weights ch
 2. **Repro**: This is the smallest runnable snippet that exhibits the trap. If a trap cannot be reproduced, it does not belong on this list.
 3. **Strict equality**: This is `===`, comparing without conversion. The default in this course's defended code.
 4. **Live binding / shared box**: These are the two sharing mechanisms behind several traps: imported names and object references both point at storage someone else can change.
-5. **Round trip**: This is a serialise-then-parse cycle (lesson 19) whose losses are tabulateable in advance.
+5. **Round trip**: This is a serialise-then-parse cycle ([[languages/13-javascript/19-json-and-data-caveats|lesson 19]]) whose losses are tabulateable in advance.
 
 ## Step 1: how to run this checklist
 <!-- bite: 089d01c8-f79a-4438-90fc-2527ffaaf185 -->
 
-Run the traps in order in one file, predicting each output before its lines run (put the prediction in a comment above each trap, as in lesson 22's method). Traps 13 to 15 and 19 to 20 move or crash by design: run those in their own small files exactly as written, and record exit codes in a shell where asked.
+Run the traps in order in one file, predicting each output before its lines run (put the prediction in a comment above each trap, as in [[languages/13-javascript/22-practice-exercises|lesson 22]]'s method). Traps 13 to 15 and 19 to 20 move or crash by design: run those in their own small files exactly as written, and record exit codes in a shell where asked.
 
 **Done when** your file carries a prediction above Trap 1 and you have a terminal ready for the moving traps.
 
@@ -61,7 +61,7 @@ console.log(typeof null, typeof [], typeof (() => {}));
 object object function
 ```
 
-Rule: test `null` with `=== null` and arrays with `Array.isArray`; `typeof` merges the first two and names the third honestly. (Lesson 02.)
+Rule: test `null` with `=== null` and arrays with `Array.isArray`; `typeof` merges the first two and names the third honestly. ([[languages/13-javascript/02-values-types-and-typeof|Lesson 02]].)
 
 ## Trap 2: empty-looking values are truthy
 <!-- bite: a2ee9957-3c31-421b-adab-93add4a9a977 -->
@@ -76,7 +76,7 @@ true true true true
 empty array entered the branch
 ```
 
-Rule: only the eight falsy values fail a condition. Test emptiness with `length` and key counts, never truthiness. (Lesson 02.)
+Rule: only the eight falsy values fail a condition. Test emptiness with `length` and key counts, never truthiness. ([[languages/13-javascript/02-values-types-and-typeof|Lesson 02]].)
 
 ## Trap 3: loose equality converts, and chains break
 <!-- bite: ca629e5a-c4ce-4c6d-9a73-60e229ca9bbc -->
@@ -93,7 +93,7 @@ true false false
 false
 ```
 
-Rule: write `===` and convert explicitly; reserve `==` for the `null`/`undefined` pair (`v == null`). (Lesson 04.)
+Rule: write `===` and convert explicitly; reserve `==` for the `null`/`undefined` pair (`v == null`). ([[languages/13-javascript/04-operators-coercion-and-equality|Lesson 04]].)
 
 ## Trap 4: floats store binary neighbours, integers stop at $2^{53}$
 <!-- bite: 9eeec396-6343-47d8-9f09-6db6e53bf69a -->
@@ -110,7 +110,7 @@ console.log(Number.MAX_SAFE_INTEGER + 1 === Number.MAX_SAFE_INTEGER + 2);
 true
 ```
 
-Rule: money in rounded integer minor units; exact big integers as strings or BigInt. (Lesson 06.)
+Rule: money in rounded integer minor units; exact big integers as strings or BigInt. ([[languages/13-javascript/06-numbers-and-bigint|Lesson 06]].)
 
 ## Trap 5: BigInt refuses arithmetic with Number, allows comparison
 <!-- bite: 6c8ab038-eeca-4f59-8cca-58ef6cf2c2b3 -->
@@ -125,7 +125,7 @@ TypeError
 true false true
 ```
 
-Rule: convert explicitly at the border, knowing BigInt division truncates and `1n / 0n` throws `RangeError` where Number division gives `Infinity`. (Lesson 06.)
+Rule: convert explicitly at the border, knowing BigInt division truncates and `1n / 0n` throws `RangeError` where Number division gives `Infinity`. ([[languages/13-javascript/06-numbers-and-bigint|Lesson 06]].)
 
 ## Trap 6: assignment shares the box; copies share the insides
 <!-- bite: 92ea4326-6994-4177-9b03-b4e502bc5cc5 -->
@@ -143,7 +143,7 @@ console.log(a.n, a.inner.x, a === b);
 2 9 true
 ```
 
-Rule: object assignment copies the reference; spread copies the top box only. Mutations through aliases and through shared nested boxes are both visible. (Lesson 07.)
+Rule: object assignment copies the reference; spread copies the top box only. Mutations through aliases and through shared nested boxes are both visible. ([[languages/13-javascript/07-objects-and-references|Lesson 07]].)
 
 ## Trap 7: holes are not stored undefined, and delete makes them
 <!-- bite: 12e90380-9b75-4e37-86aa-5182241b62b2 -->
@@ -163,7 +163,7 @@ console.log([10, 9, 80, 1].sort());
 [ 1, 10, 80, 9 ]
 ```
 
-Rule: test holes with `in`; remove elements with `splice`/`filter`, never `delete`; sort numbers with `(x, y) => x - y`, because the default sort compares text. `sort` also mutates in place — `const s = arr.sort(...)` leaves `s === arr` true. (Lesson 08.)
+Rule: test holes with `in`; remove elements with `splice`/`filter`, never `delete`; sort numbers with `(x, y) => x - y`, because the default sort compares text. `sort` also mutates in place — `const s = arr.sort(...)` leaves `s === arr` true. ([[languages/13-javascript/08-arrays-and-their-caveats|Lesson 08]].)
 
 ## Trap 8: emoji take two slots; strings cannot be edited
 <!-- bite: 73c39290-85c1-4e0e-8119-d818d0929017 -->
@@ -179,7 +179,7 @@ try { let w = "abc"; w[0] = "x"; } catch (e) { console.log(e.name); }
 TypeError
 ```
 
-Rule: `.length` counts UTF-16 code units; spread and `for...of` count code points. Strings are immutable — build new ones. (Lesson 05.)
+Rule: `.length` counts UTF-16 code units; spread and `for...of` count code points. Strings are immutable — build new ones. ([[languages/13-javascript/05-strings|Lesson 05]].)
 
 ## Seeing the checklist cluster
 <!-- bite: a63d1f65-b08b-4014-b35e-7dbf20b994e7 -->
@@ -204,7 +204,7 @@ console.log(letFns.map(f => f()));
 [ 0, 1, 2 ]
 ```
 
-Rule: closures capture bindings. One `var` binding ends at `3` for all; `let` mints one binding per iteration. (Lesson 09.)
+Rule: closures capture bindings. One `var` binding ends at `3` for all; `let` mints one binding per iteration. ([[languages/13-javascript/09-functions-scope-and-closures|Lesson 09]].)
 
 ## Trap 10: dead-zone reads throw, var reads silently give undefined
 <!-- bite: a98d4ac8-55f7-45b9-b919-eedf9f0c3614 -->
@@ -229,7 +229,7 @@ typeof TDZ: ReferenceError
 undefined
 ```
 
-Rule: hoisting prepares bindings differently per keyword. Prefer `let`/`const` so early reads fail loudly; remember `typeof` throws only inside a dead zone. (Lesson 03.)
+Rule: hoisting prepares bindings differently per keyword. Prefer `let`/`const` so early reads fail loudly; remember `typeof` throws only inside a dead zone. ([[languages/13-javascript/03-variables-hoisting-and-the-tdz|Lesson 03]].)
 
 ## Trap 11: extracting a method loses this
 <!-- bite: b3f626f7-f592-40c4-947a-65f79429350c -->
@@ -248,7 +248,7 @@ TypeError
 hi Ada
 ```
 
-Rule: hand callbacks over as `() => obj.method()` or `obj.method.bind(obj)`. Arrows capture `this` from where written; they cannot recover a lost one. (Lesson 10.)
+Rule: hand callbacks over as `() => obj.method()` or `obj.method.bind(obj)`. Arrows capture `this` from where written; they cannot recover a lost one. ([[languages/13-javascript/10-this-and-arrow-functions|Lesson 10]].)
 
 ## Trap 12: reads climb the prototype chain; writes stay home
 <!-- bite: 5caf82ff-1d19-41c6-b2e8-73590ecbfafc -->
@@ -272,7 +272,7 @@ Doggo speaks
 true
 ```
 
-Rule: assigning `dog.speak` shadows for one instance; editing `Animal.prototype` changes all; `instanceof` only checks the chain — a forged object passes, and replacing `Foo.prototype` orphans older instances. (Lessons 11–12.)
+Rule: assigning `dog.speak` shadows for one instance; editing `Animal.prototype` changes all; `instanceof` only checks the chain — a forged object passes, and replacing `Foo.prototype` orphans older instances. ([[languages/13-javascript/11-prototypes-and-inheritance|Lesson 11]]–[[languages/13-javascript/12-classes|lesson 12]].)
 
 ## Trap 13: a promise beats a due timer, await queues behind sync code
 <!-- bite: 5cc4147e-3325-44da-a2fe-5cb2cb4b59bc -->
@@ -291,7 +291,7 @@ console.log("2 end");
 4 timeout
 ```
 
-Rule: stack, then microtasks drained completely, then one macrotask. Microtasks queued during a drain join its tail; a self-renewing microtask starves timers. (Lesson 16.)
+Rule: stack, then microtasks drained completely, then one macrotask. Microtasks queued during a drain join its tail; a self-renewing microtask starves timers. ([[languages/13-javascript/16-the-event-loop|Lesson 16]].)
 
 ## Trap 14: sequential awaits add their delays
 <!-- bite: d3a8904d-8e0c-4c7d-882d-a60e49168001 -->
@@ -310,7 +310,7 @@ first30 second10
 first30,second10
 ```
 
-Measured elapsed: the sequential pair took at least 40 ms, the launched-together pair under 40 ms (31 ms when measured). Rule: launch independent promises first, then combine with `all` (order kept) — and pick `allSettled`/`race`/`any` by which settlement should win. (Lesson 17.)
+Measured elapsed: the sequential pair took at least 40 ms, the launched-together pair under 40 ms (31 ms when measured). Rule: launch independent promises first, then combine with `all` (order kept) — and pick `allSettled`/`race`/`any` by which settlement should win. ([[languages/13-javascript/17-promises-and-async-await|Lesson 17]].)
 
 ## Trap 15: an unhandled rejection is a fatal exit in Node
 <!-- bite: da3138e6-6a88-47df-809c-7e7915e8bbd3 -->
@@ -323,7 +323,7 @@ Promise.reject(new Error("nobody catches me"));
 console.log("after scheduling rejection");
 ```
 
-Measured: both lines print, then Node prints the error trace and exits with code `1`. The handled twin (same rejection with `.catch` attached, printing `caught: handled one`) exits `0`. Rule: every promise gets a rejection path where it is born — `catch`, `try`/`await`, or a handling combinator — including async functions called without `await`. (Lesson 17.)
+Measured: both lines print, then Node prints the error trace and exits with code `1`. The handled twin (same rejection with `.catch` attached, printing `caught: handled one`) exits `0`. Rule: every promise gets a rejection path where it is born — `catch`, `try`/`await`, or a handling combinator — including async functions called without `await`. ([[languages/13-javascript/17-promises-and-async-await|Lesson 17]].)
 
 ## Trap 16: automatic semicolon insertion rewrites your intent
 <!-- bite: f7d97565-af75-4146-a0e1-a98365838130 -->
@@ -371,7 +371,7 @@ TypeError
 9007199254740992
 ```
 
-Rule: objects drop unrepresentable properties, arrays null them, dates return as strings, BigInt and cycles throw, and integers past the safe ceiling round. Rebuild with replacer/reviver, tag big integers as strings, and merge parsed keys only into `Map` or null-prototype boxes. (Lesson 19.)
+Rule: objects drop unrepresentable properties, arrays null them, dates return as strings, BigInt and cycles throw, and integers past the safe ceiling round. Rebuild with replacer/reviver, tag big integers as strings, and merge parsed keys only into `Map` or null-prototype boxes. ([[languages/13-javascript/19-json-and-data-caveats|Lesson 19]].)
 
 ## Trap 18: keys reorder and __proto__ is a setter, not a key
 <!-- bite: 1a01294f-1bce-4071-954a-b7c60bc4e2de -->
@@ -388,7 +388,7 @@ console.log(Object.keys(o), o.polluted);
 [] true
 ```
 
-Rule: integer-like keys iterate first, ascending; assigning `"__proto__"` changes the object's prototype and stores no key. Arbitrary keys belong in a `Map`. (Lessons 07 and 18.)
+Rule: integer-like keys iterate first, ascending; assigning `"__proto__"` changes the object's prototype and stores no key. Arbitrary keys belong in a `Map`. ([[languages/13-javascript/07-objects-and-references|Lesson 07]] and [[languages/13-javascript/18-maps-sets-and-weak-collections|lesson 18]].)
 
 ## Trap 19: Node's top-level timer-versus-immediate order is not a rule
 <!-- bite: 1d7441de-e72b-4305-b7ef-2daa93e00dc9 -->
@@ -398,14 +398,14 @@ setTimeout(() => console.log("timeout 0 top"), 0);
 setImmediate(() => console.log("setImmediate top"));
 ```
 
-Measured on the recorded Node across repeated identical runs: both orders occurred. Inside an `fs` callback, by contrast, `setImmediate` ran before the zero timer on every run, and `process.nextTick` ran before promise callbacks inside timer and I/O callbacks — while at ES-module top level the promise callbacks ran before nextTick. Rule: build only on orders measured in the context you schedule from, and record your version. (Lessons 16 and 20.)
+Measured on the recorded Node across repeated identical runs: both orders occurred. Inside an `fs` callback, by contrast, `setImmediate` ran before the zero timer on every run, and `process.nextTick` ran before promise callbacks inside timer and I/O callbacks — while at ES-module top level the promise callbacks ran before nextTick. Rule: build only on orders measured in the context you schedule from, and record your version. ([[languages/13-javascript/16-the-event-loop|Lesson 16]] and [[languages/13-javascript/20-the-runtime-how-node-runs-your-code|lesson 20]].)
 
 ## Trap 20: circular imports read the dead zone at top level
 <!-- bite: 204b299b-ba4b-45f7-84b3-5b305e05cc0e -->
 
 <!-- bite: d17fe27f-c77f-4e1a-b836-ace2a29f042a -->
 
-Files `a.mjs` (imports `b`, exports `a` after logging) and `b.mjs` (imports `a`, logs `a` at top level) form a cycle. Measured in writing: evaluation of `b` reads `a`'s uninitialised `const` and Node exits 1 with `ReferenceError: Cannot access 'a' before initialization`. Rule: in a cycle, cross-reads belong inside functions called after loading, never at top level. Imports also evaluate before the importer's body, and CJS `require` caches — order is a mechanism, not a guess. (Lessons 03 and 15.)
+Files `a.mjs` (imports `b`, exports `a` after logging) and `b.mjs` (imports `a`, logs `a` at top level) form a cycle. Measured in writing: evaluation of `b` reads `a`'s uninitialised `const` and Node exits 1 with `ReferenceError: Cannot access 'a' before initialization`. Rule: in a cycle, cross-reads belong inside functions called after loading, never at top level. Imports also evaluate before the importer's body, and CJS `require` caches — order is a mechanism, not a guess. ([[languages/13-javascript/03-variables-hoisting-and-the-tdz|Lesson 03]] and [[languages/13-javascript/15-modules-esm-and-cjs|lesson 15]].)
 
 ## The JavaScript in this lesson
 <!-- bite: 1b9f3f01-5213-434e-ad04-2a91ca4a58c1 -->
@@ -576,5 +576,5 @@ A checklist trades derivation for vigilance: it catches the known mechanisms fas
 ## About this lesson
 <!-- bite: 0cac813d-81fc-47e1-bd90-48566dfb39a2 -->
 
-- **Level:** Intermediate to Advanced. Lesson 21 of [[languages/13-javascript/index|JavaScript]]: twenty traps collected, each with a runnable repro measured on the authoring machine's recorded Node, its rule, and its defended form.
+- **Level:** Intermediate to Advanced. Part of [[languages/13-javascript/index|JavaScript]]: twenty traps collected, each with a runnable repro measured on the authoring machine's recorded Node, its rule, and its defended form.
 - Repros for the moving traps (event loop, sequential await, unhandled rejection, circular modules, phase order) are the home lessons' measured runs, repeated for this lesson where stated. Run `node --version` where you work, record it, and run every repro against that record.

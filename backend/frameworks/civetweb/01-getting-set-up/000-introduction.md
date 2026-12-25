@@ -19,7 +19,7 @@ By the end of this lesson you can:
 1. Say what civetweb is for, in your own words.
 2. Name the route through sections 01 to 08, and say what each section covers.
 3. Say what you will build: the Mama Put API, a food-ordering backend, from a first server to a production system.
-4. Say what to have ready before lesson 001, which sets up the C toolchain, an editor and curl, the Mama Put project, and Docker with the PostgreSQL image, each with a check that it works.
+4. Say what to have ready before [[backend/frameworks/civetweb/01-getting-set-up/001-installing-and-setting-up-civetweb|lesson 001]], which sets up the C toolchain, an editor and curl, the Mama Put project, and Docker with the PostgreSQL image, each with a check that it works.
 
 ## What civetweb is
 <!-- bite: ed881638-985f-4ae3-98c6-be5339536742 -->
@@ -40,11 +40,11 @@ The analogy stops at the fitting. civetweb is software inside your program, not 
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **The whole server is two files.** You add one header and one source file to your program, and it serves HTTP (lesson 002).
-2. **Handlers are callbacks.** You register a C function for an address, and civetweb calls it when a request arrives (lesson 003).
-3. **Requests run on several threads.** Two requests can be in your code at once, so anything they share needs a lock (lesson 002).
-4. **In C, every byte is yours to check.** Nothing stops a request from being longer than you expected, so every length is checked before it is copied (lessons 007 and 008).
-5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 015 and 016).
+1. **The whole server is two files.** You add one header and one source file to your program, and it serves HTTP ([[backend/frameworks/civetweb/02-the-core-backend/002-civetweb|lesson 002]]).
+2. **Handlers are callbacks.** You register a C function for an address, and civetweb calls it when a request arrives ([[backend/frameworks/civetweb/02-the-core-backend/003-routing|lesson 003]]).
+3. **Requests run on several threads.** Two requests can be in your code at once, so anything they share needs a lock ([[backend/frameworks/civetweb/02-the-core-backend/002-civetweb|lesson 002]]).
+4. **In C, every byte is yours to check.** Nothing stops a request from being longer than you expected, so every length is checked before it is copied ([[backend/frameworks/civetweb/02-the-core-backend/007-validation-1|lesson 007]] and [[backend/frameworks/civetweb/02-the-core-backend/008-validation-2|lesson 008]]).
+5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment ([[backend/frameworks/civetweb/02-the-core-backend/015-transactions-and-isolation-1|lesson 015]] and [[backend/frameworks/civetweb/02-the-core-backend/016-transactions-and-isolation-2|lesson 016]]).
 
 ## What you'll learn in this subject
 <!-- bite: a85295d8-4c34-4378-95b4-f9ff694f5461 -->

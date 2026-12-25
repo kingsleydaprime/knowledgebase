@@ -37,7 +37,7 @@ Think of the dump as Mama transcribing the notebook by hand each evening: slow, 
 ## Where we stopped
 <!-- bite: eaccad0a-98ac-43fb-8c06-73b3188fc7f9 -->
 
-Lesson 07 ended with replicas replaying the binary log behind by a measurable queue. That same log, kept after the fact, is the recovery instrument here. The seed counts every shape must preserve are fixed: five customers, six dishes, eight orders and seven payments.
+[[databases/engines/mysql/07-replication-and-scaling|Lesson 07]] ended with replicas replaying the binary log behind by a measurable queue. That same log, kept after the fact, is the recovery instrument here. The seed counts every shape must preserve are fixed: five customers, six dishes, eight orders and seven payments.
 
 ## Terms used in this lesson
 <!-- bite: c28853ec-9c34-4ee3-81df-75fe36af4899 -->
@@ -72,19 +72,19 @@ A parallel dump tool from the 5.7 line appears in older references under the nam
 ## 2. The snapshot a dump reads
 <!-- bite: 7e3fb53c-24cf-41dd-b4fd-efd4ec641ccb -->
 
-`--single-transaction` begins a repeatable-read transaction and lets `mysqldump` read every table through that snapshot. Writes landing during the dump commit to the live tables and stay invisible to the dump, which is precisely the behaviour worked example 2 counts. Two boundaries keep the promise honest. The snapshot covers InnoDB tables; a table on another engine has no such view, and its dump moment is whatever the read moment was. And a DDL change during the dump interacts with the implicit-commit behaviour of lesson 05 in ways this lesson queues rather than settles: dumps during schema migrations are a choreography problem for lesson 10, not a command flag.
+`--single-transaction` begins a repeatable-read transaction and lets `mysqldump` read every table through that snapshot. Writes landing during the dump commit to the live tables and stay invisible to the dump, which is precisely the behaviour worked example 2 counts. Two boundaries keep the promise honest. The snapshot covers InnoDB tables; a table on another engine has no such view, and its dump moment is whatever the read moment was. And a DDL change during the dump interacts with the implicit-commit behaviour of [[databases/engines/mysql/05-transactions-and-concurrency|lesson 05]] in ways this lesson queues rather than settles: dumps during schema migrations are a choreography problem for [[databases/engines/mysql/10-from-a-backend-1|lesson 10]], not a command flag.
 
 ## 3. Physical backups: photograph, prepare, copy back
 <!-- bite: 6d8c365d-4557-489f-8c48-f6a3ca3162a4 -->
 
-For large databases a statement-by-statement restore is the slow path, and the reference's answer is a hot physical backup with Percona XtraBackup, a third-party tool matched to the server's major version — it is not inside the `mysql:8` image, and its installation is part of the queued live work. The shape is three acts: back up while the server runs, with InnoDB's redo captured alongside the pages; prepare, applying that captured redo so the files agree at one moment; and restore, with the server stopped, by copying the prepared files back and letting the server start on them. Skip the prepare act and the copied pages disagree with each other exactly as lesson 06's write path predicts. Filesystem snapshots from the storage layer solve the same problem one level down and are named here as the platform alternative, with their own consistency dance queued.
+For large databases a statement-by-statement restore is the slow path, and the reference's answer is a hot physical backup with Percona XtraBackup, a third-party tool matched to the server's major version — it is not inside the `mysql:8` image, and its installation is part of the queued live work. The shape is three acts: back up while the server runs, with InnoDB's redo captured alongside the pages; prepare, applying that captured redo so the files agree at one moment; and restore, with the server stopped, by copying the prepared files back and letting the server start on them. Skip the prepare act and the copied pages disagree with each other exactly as [[databases/engines/mysql/06-how-it-stores-data|lesson 06]]'s write path predicts. Filesystem snapshots from the storage layer solve the same problem one level down and are named here as the platform alternative, with their own consistency dance queued.
 
 ## 4. Point-in-time recovery: replay to a stop point
 <!-- bite: 65413786-1a88-4bc0-867f-b5d72692b6ad -->
 
 After any base — a dump restored, a physical copy put back — the binary log chain replays forward. The tool is `mysqlbinlog`, printing log events as statements to pipe into a server, bounded two ways the reference drills: by position, `--stop-position`, for stopping at an exact event boundary, and by datetime, `--start-datetime` with `--stop-datetime`, for stopping at a wall-clock minute. Worked example 3 models the datetime shape: base at ten o'clock, bad delete at 12:40, replay stopped at 12:39 in server time.
 
-The chain rule governs everything: every binary log file from the base's moment to the stop point must still exist. Retention purges that break the chain — the administration lesson 09 and the reference's binary-log section both handle — move the earliest reachable recovery point forward to the next surviving base. A recovery promise is therefore a pair: a base backup younger than the retention horizon, and an unbroken log chain from it. Break either half and point-in-time recovery quietly becomes last-backup recovery.
+The chain rule governs everything: every binary log file from the base's moment to the stop point must still exist. Retention purges that break the chain — the administration [[databases/engines/mysql/09-operating-it|lesson 09]] and the reference's binary-log section both handle — move the earliest reachable recovery point forward to the next surviving base. A recovery promise is therefore a pair: a base backup younger than the retention horizon, and an unbroken log chain from it. Break either half and point-in-time recovery quietly becomes last-backup recovery.
 
 ## Worked example 1: the dump round trip, counted
 <!-- bite: c57a83af-f76d-4792-be53-5397bd6dbca7 -->
@@ -106,7 +106,7 @@ The chain rule governs everything: every binary log file from the base's moment 
 - Payments: $\mathbf{7}$ before, $\mathbf{7}$ after.
 - Total: $5 + 6 + 8 + 7 = \mathbf{26}$ rows across $\mathbf{4}$ tables.
 
-That table of eight equalities is the modelled restore contract. The script asserts the counts from the seed lists; the live version is your restore drill in the practice, where the same eight numbers must come back from a file and a fresh server or the backup does not exist in any sense that matters. Note what the dump does not carry by default: server-level accounts and grants live outside one database's dump, so a fresh server needs its users recreated — lesson 01's account statements reused — before the restored data can be served.
+That table of eight equalities is the modelled restore contract. The script asserts the counts from the seed lists; the live version is your restore drill in the practice, where the same eight numbers must come back from a file and a fresh server or the backup does not exist in any sense that matters. Note what the dump does not carry by default: server-level accounts and grants live outside one database's dump, so a fresh server needs its users recreated — [[databases/engines/mysql/01-installing-mysql-and-connecting|lesson 01]]'s account statements reused — before the restored data can be served.
 
 ![Modelled dump round trip counts: each of the four tables restores to its seeded count, 26 rows in all.](images/my-08-round-trip.svg)
 
@@ -192,7 +192,7 @@ The modelled retention is seven days throughout, asserted as the single paramete
 
 - **Logical restores scale with the data.** Statement-by-statement replay of a huge dump is the slowest recovery shape here; physical copies exist for the large end, at tooling cost.
 - **Stop points are clock statements.** Datetime-bounded replay trusts the servers' clocks to agree. Position-bounded replay trusts your bookkeeping. Either trust must be earned in the drill.
-- **Recovery time is not in these examples.** Counted correctness is modelled; how long your dump takes to load is a live measurement against a recovery-time promise, lesson 09's instrumentation again.
+- **Recovery time is not in these examples.** Counted correctness is modelled; how long your dump takes to load is a live measurement against a recovery-time promise, [[databases/engines/mysql/09-operating-it|lesson 09]]'s instrumentation again.
 - **Accounts live outside the dump.** A database dump restores data and schema, not the server's user table. Fresh-server recovery rehearses account creation too.
 
 ## Check your understanding
@@ -322,4 +322,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: b96df6e0-a578-43e7-bf1a-7a4af27f8a15 -->
 
-**Level:** Intermediate. Lesson 08 of the MySQL subject. Covers logical dumps under `--single-transaction` with routines, triggers and events, schema-only and data-only variants, snapshot boundaries for non-InnoDB tables and concurrent DDL, hot physical backups through preparation to copy-back with third-party tooling matched to the server line, binary-log replay bounded by position and by datetime, and the retention chain rule. Written-not-run throughout: round-trip counts (5, 6, 8, 7 totalling 26), the snapshot pair (8 dumped, 9 live) and the modelled replay minutes (600 to 759, margin 1) are asserted models from `scripts/diagrams/db_engines_mysql.py`; every dump, restore and replay invocation on the pinned `mysql:8` line is queued for the first live run. Folds section 17 of the former MySQL reference page — naming its parallel-dump tool as legacy spelling rather than a current recommendation — and the binary-log retention administration of its section 14.4.
+**Level:** Intermediate. Part of the MySQL subject. Covers logical dumps under `--single-transaction` with routines, triggers and events, schema-only and data-only variants, snapshot boundaries for non-InnoDB tables and concurrent DDL, hot physical backups through preparation to copy-back with third-party tooling matched to the server line, binary-log replay bounded by position and by datetime, and the retention chain rule. Written-not-run throughout: round-trip counts (5, 6, 8, 7 totalling 26), the snapshot pair (8 dumped, 9 live) and the modelled replay minutes (600 to 759, margin 1) are asserted models from `scripts/diagrams/db_engines_mysql.py`; every dump, restore and replay invocation on the pinned `mysql:8` line is queued for the first live run. Folds section 17 of the former MySQL reference page — naming its parallel-dump tool as legacy spelling rather than a current recommendation — and the binary-log retention administration of its section 14.4.

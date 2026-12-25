@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What ownership is
 <!-- bite: 9cac8325-dfab-45ee-a332-4977f9be1f9c -->
 
-Lesson 02 left one loop standing unexplained: `for item in collection` moves the collection, and afterwards it is gone. But gone how, and why would a language refuse so ordinary a thing as using a variable twice? The missing mechanism is the rule for who a value belongs to while a program runs. Every heap value in Rust has exactly one owning name at any moment, handing the value to another name or function transfers that ownership and retires the giver, and when the owning name leaves its scope the value is cleaned up on the spot. That single discipline is how Rust frees memory safely with no garbage collector, and this lesson works it until it feels ordinary.
+[[languages/03-rust/02-language-fundamentals|Lesson 02]] left one loop standing unexplained: `for item in collection` moves the collection, and afterwards it is gone. But gone how, and why would a language refuse so ordinary a thing as using a variable twice? The missing mechanism is the rule for who a value belongs to while a program runs. Every heap value in Rust has exactly one owning name at any moment, handing the value to another name or function transfers that ownership and retires the giver, and when the owning name leaves its scope the value is cleaned up on the spot. That single discipline is how Rust frees memory safely with no garbage collector, and this lesson works it until it feels ordinary.
 
 ## Think of it like this
 <!-- bite: 6a03d5f6-3f6a-461a-972c-d6d11b1447b0 -->
@@ -33,7 +33,7 @@ Think of a library book with one borrower's name on its card. Only one person ho
 ## Where we stopped
 <!-- bite: da1d0a36-4241-42b4-8488-712d555a01be -->
 
-`bill/src/main.rs` holds the lesson 02 program: portions counted, total multiplied, dish text grown and sliced for its first word. `bill-experiments/` holds that lesson's three standalone programs. This lesson rewrites `main.rs` so the bill counter itself passes orders by value — taking, returning, cloning, iterating and dropping them — and adds two experiments of its own on moves and drops, plus a catalogue of complete programs that fail on purpose.
+`bill/src/main.rs` holds the [[languages/03-rust/02-language-fundamentals|lesson 02]] program: portions counted, total multiplied, dish text grown and sliced for its first word. `bill-experiments/` holds that lesson's three standalone programs. This lesson rewrites `main.rs` so the bill counter itself passes orders by value — taking, returning, cloning, iterating and dropping them — and adds two experiments of its own on moves and drops, plus a catalogue of complete programs that fail on purpose.
 
 ## Terms used in this lesson
 <!-- bite: 2aad2c86-a22e-40e3-a68e-1acfbd13d2bc -->
@@ -586,7 +586,7 @@ error[E0505]: cannot move out of `s` because it is borrowed
 5. **Moving out of `v[0]`.** Indexing cannot move without leaving a hole, so it is E0507 every time. Borrow, clone, `remove`, or `take` — pick by what the vector should hold afterwards.
 6. **Consuming a collection in a loop you meant to peek at.** `for s in v` takes each element and the vector with it. The borrowed form `for s in &v` leaves `v` standing.
 7. **Calling `.drop()` by hand.** Manual drops are `std::mem::drop(value)`, which takes ownership and ends the scope; the method spelling is not the door the language offers.
-8. **Fearing the drop of a borrowed thing.** At scope exit only the owner's cleanup runs. A function holding `&s` drops the reference, never the text, which is why lesson 04's calculate-length leaves its caller intact.
+8. **Fearing the drop of a borrowed thing.** At scope exit only the owner's cleanup runs. A function holding `&s` drops the reference, never the text, which is why [[languages/03-rust/04-borrowing-and-references|lesson 04]]'s calculate-length leaves its caller intact.
 ## Common pitfalls and traps: continued again
 <!-- bite: fa5ba54e-a0da-4498-aaf0-d6b1ecf47ee2 -->
 

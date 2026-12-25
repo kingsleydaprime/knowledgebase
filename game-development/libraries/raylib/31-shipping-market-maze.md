@@ -25,9 +25,9 @@ Rooftop Runner shipped from `dist/` and the browser. Market Maze is a bigger gam
 ## Terms used in this lesson
 <!-- bite: 44bfb4a1-0f50-4c98-aca9-7ee078910ae1 -->
 
-1. **Release build**: the optimised, stripped binary in `dist/`, built with `-O2 -s`. Same recipe as Rooftop Runner's lesson 19.
+1. **Release build**: the optimised, stripped binary in `dist/`, built with `-O2 -s`. Same recipe as Rooftop Runner's [[game-development/libraries/raylib/19-shipping-rooftop-runner|lesson 19]].
 2. **Bundled resource**: Here there is exactly one: `market.txt`. Desktop: copied beside the exe. Web: packed by `--preload-file` into the `.data` file at the same relative path the game already opens.
-3. **ASYNCIFY**: the Emscripten flag from lesson 19 that lets the ordinary `while (!WindowShouldClose())` loop run in the browser. Market Maze's loop is the same shape, so it ships unchanged too.
+3. **ASYNCIFY**: the Emscripten flag from [[game-development/libraries/raylib/19-shipping-rooftop-runner|lesson 19]] that lets the ordinary `while (!WindowShouldClose())` loop run in the browser. Market Maze's loop is the same shape, so it ships unchanged too.
 4. **Embed size**: the size itch.io shows the game canvas at. Market Maze's window is 1280 × 720, so — unlike Rooftop Runner's 960 × 528 upscale — the embed is the native size.
 
 ## Where we stopped
@@ -38,7 +38,7 @@ The complete Market Maze — walk, collide, crates, goat, list, clock, instancin
 ## Step 1: the Makefile gains release and web
 <!-- bite: bb0c2c9f-f914-483b-99b2-6dc660e75588 -->
 
-`main.c` needs no change. The game already opens `"market.txt"` relative to the working folder, loads its shader from memory (no shader files to ship — lesson 23's strings travel inside the binary), and writes no save file, so the browser's wiped-between-visits filesystem costs nothing here. Replace the `Makefile` with the shipping version (every source file you've added since lesson 20, named once in `SOURCES`):
+`main.c` needs no change. The game already opens `"market.txt"` relative to the working folder, loads its shader from memory (no shader files to ship — [[game-development/libraries/raylib/23-models-materials-and-lights|lesson 23]]'s strings travel inside the binary), and writes no save file, so the browser's wiped-between-visits filesystem costs nothing here. Replace the `Makefile` with the shipping version (every source file you've added since [[game-development/libraries/raylib/20-into-3d|lesson 20]], named once in `SOURCES`):
 
 ```text
 CFLAGS = -Wall -Wextra -std=c99 $(shell pkg-config --cflags raylib)
@@ -68,7 +68,7 @@ clean:
 	rm -f market-maze
 ```
 
-(recipe lines start with a **tab**). Two differences from Rooftop Runner's Makefile, both because Market Maze's assets differ: `dist/` holds just the binary and `market.txt` (no `levels/`, no sprite sheet — lesson 23's models are generated in code), and the web preload is the single map file.
+(recipe lines start with a **tab**). Two differences from Rooftop Runner's Makefile, both because Market Maze's assets differ: `dist/` holds just the binary and `market.txt` (no `levels/`, no sprite sheet — [[game-development/libraries/raylib/23-models-materials-and-lights|lesson 23]]'s models are generated in code), and the web preload is the single map file.
 
 **Done when** `make release` produces `dist/market-maze` and `dist/market.txt`.
 
@@ -79,7 +79,7 @@ clean:
 make release
 ```
 
-Run it *from inside `dist/`* — the game opens `"market.txt"` relative to where it was launched from, lesson 07's path rule with your players on the wrong end of it:
+Run it *from inside `dist/`* — the game opens `"market.txt"` relative to where it was launched from, [[game-development/libraries/raylib/07-the-level-as-a-grid|lesson 07]]'s path rule with your players on the wrong end of it:
 
 ```bash
 cd dist && ./market-maze && cd ..
@@ -87,14 +87,14 @@ cd dist && ./market-maze && cd ..
 
 Then the real test: copy `dist/` somewhere fresh (no raylib project around it), run it there, and play a round — walk, collect all five, get bumped once (−10 s and the goat runs home), shove a crate, exit, win, Enter to restart, F3 for the worst frame.
 
-One build serves one OS, as in Rooftop Runner: for a Windows download run `make release` in the w64devkit terminal from lesson 01 and upload one zip per platform beside the browser build.
+One build serves one OS, as in Rooftop Runner: for a Windows download run `make release` in the w64devkit terminal from [[game-development/libraries/raylib/01-installing-a-c-compiler-and-raylib|lesson 01]] and upload one zip per platform beside the browser build.
 
 **Done when** the copied-out `dist/` plays a full round with nothing installed beside it.
 
 ## Step 3: the web build
 <!-- bite: bc221b52-0305-4547-84cc-748155ec94d0 -->
 
-The toolchain is Rooftop Runner lesson 19's, unchanged: Emscripten installed and activated (`source ./emsdk_env.sh` per shell), raylib cloned beside the project, and `make PLATFORM=PLATFORM_WEB -B` in its `src/` producing `libraylib.web.a`. If you did lesson 19, `emcc --version` and `../raylib/src/libraylib.web.a` already exist; if not, follow that lesson's Step 2 now.
+The toolchain is Rooftop Runner [[game-development/libraries/raylib/19-shipping-rooftop-runner|lesson 19]]'s, unchanged: Emscripten installed and activated (`source ./emsdk_env.sh` per shell), raylib cloned beside the project, and `make PLATFORM=PLATFORM_WEB -B` in its `src/` producing `libraylib.web.a`. If you did [[game-development/libraries/raylib/19-shipping-rooftop-runner|lesson 19]], `emcc --version` and `../raylib/src/libraylib.web.a` already exist; if not, follow that lesson's Step 2 now.
 
 ```bash
 make web
@@ -136,7 +136,7 @@ market-maze-raylib/
 └── market-maze-web.zip
 ```
 
-That is the second complete game — Rooftop Runner in lessons 01–19, Market Maze in 20–31, the same two games as the Canvas/Three.js, Pygame and Godot subjects, in C.
+That is the second complete game — Rooftop Runner in [[game-development/libraries/raylib/01-installing-a-c-compiler-and-raylib|lesson 01]]–[[game-development/libraries/raylib/19-shipping-rooftop-runner|lesson 19]], Market Maze in 20–31, the same two games as the Canvas/Three.js, Pygame and Godot subjects, in C.
 
 ## Common pitfalls
 <!-- bite: 26ab30b2-ece3-4174-83db-de4b2a89828e -->
@@ -144,7 +144,7 @@ That is the second complete game — Rooftop Runner in lessons 01–19, Market M
 1. **Running `dist/market-maze` from the project folder.** It opens `market.txt` beside wherever you launched it *from* — run it inside `dist/`, or copy `market.txt` with it, which the `release` target already does.
 2. **Zipping the `web-build` folder itself.** itch.io needs `index.html` at the zip top level: zip the contents.
 3. **Testing only `make`.** The web build loads the map from a virtual filesystem and compiles your shader to WebGL — different failure modes from the desktop. Test what you ship.
-4. **Forgetting `source ./emsdk_env.sh`.** A fresh terminal has no `emcc`. Per-shell, every shell, as in lesson 19.
+4. **Forgetting `source ./emsdk_env.sh`.** A fresh terminal has no `emcc`. Per-shell, every shell, as in [[game-development/libraries/raylib/19-shipping-rooftop-runner|lesson 19]].
 5. **A black browser build.** Usually the shader: read the console's shader-compile log before touching numbers. `LoadShaderFromMemory` compiles at startup; a failed compile is logged there, not in your code.
 6. **Expecting the desktop binary everywhere.** One OS per build; the web build is the universal one.
 
@@ -160,7 +160,7 @@ That is the second complete game — Rooftop Runner in lessons 01–19, Market M
 
    <details><summary>Answer</summary>
 
-   `market.txt` is Market Maze's only external asset: models are generated in code and the shader is a string in the binary. Lesson 22's path rule decides its place — beside the exe on desktop, preloaded at the same relative path on web.
+   `market.txt` is Market Maze's only external asset: models are generated in code and the shader is a string in the binary. [[game-development/libraries/raylib/22-the-market-as-a-grid|Lesson 22]]'s path rule decides its place — beside the exe on desktop, preloaded at the same relative path on web.
 
    </details>
 
@@ -182,7 +182,7 @@ That is the second complete game — Rooftop Runner in lessons 01–19, Market M
 
    <details><summary>Answer</summary>
 
-   The desktop build compiling says nothing about GLSL→WebGL translation, `--preload-file` paths, or ASYNCIFY in a tab. The pre-release check runs on the shipped artifact, from Step 3 — as in Rooftop Runner's lesson 19.
+   The desktop build compiling says nothing about GLSL→WebGL translation, `--preload-file` paths, or ASYNCIFY in a tab. The pre-release check runs on the shipped artifact, from Step 3 — as in Rooftop Runner's [[game-development/libraries/raylib/19-shipping-rooftop-runner|lesson 19]].
 
    </details>
 
@@ -198,7 +198,7 @@ Both games are complete. The remaining work in this subject is yours: run every 
 ## About this lesson
 <!-- bite: a94da36f-f7f8-4377-8e3f-713487639fb1 -->
 
-- **Not run yet:** the desktop `release` target is the one command to try first (`make release`, then run `dist/market-maze` from inside `dist/`); the Emscripten web build, serving it, and the itch.io upload are still yours, following Rooftop Runner lesson 19's toolchain steps. Listed in `labs/README.md`, "Labs not run yet".
+- **Not run yet:** the desktop `release` target is the one command to try first (`make release`, then run `dist/market-maze` from inside `dist/`); the Emscripten web build, serving it, and the itch.io upload are still yours, following Rooftop Runner [[game-development/libraries/raylib/19-shipping-rooftop-runner|lesson 19]]'s toolchain steps. Listed in `labs/README.md`, "Labs not run yet".
 - **Level:** intermediate. Lesson 31 of 31, the Market Maze finale, in [[game-development/libraries/raylib/index|raylib]].
-- **Checked:** the `release` target builds here and the resulting binary runs from `dist/`; the web target is Rooftop Runner lesson 19's recipe with this game's sources and its one bundled file.
+- **Checked:** the `release` target builds here and the resulting binary runs from `dist/`; the web target is Rooftop Runner [[game-development/libraries/raylib/19-shipping-rooftop-runner|lesson 19]]'s recipe with this game's sources and its one bundled file.
 - **Written:** 2026-12-12.

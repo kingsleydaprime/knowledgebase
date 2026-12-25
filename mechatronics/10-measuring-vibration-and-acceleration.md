@@ -6,7 +6,7 @@ id: ab90fbfd-8e91-428f-bc1c-54c8c925bf7d
 
 **An accelerometer turns acceleration into charge or voltage in proportion — so many picocoulombs, or so many millivolts, per $g$ — and measuring vibration is reading that proportion without letting the mounting or the resonance lie to you.**
 
-Lesson 9 measured temperature on paper. This lesson measures shake, also on paper: no accelerometer is in your hand, no machine is running, and every number below is a datasheet-style calculation. What is real here is the arithmetic chain — acceleration to charge to voltage to $g$ again — and the one physical trap, resonance, that decides whether the numbers mean anything.
+[[mechatronics/09-measuring-temperature|Lesson 9]] measured temperature on paper. This lesson measures shake, also on paper: no accelerometer is in your hand, no machine is running, and every number below is a datasheet-style calculation. What is real here is the arithmetic chain — acceleration to charge to voltage to $g$ again — and the one physical trap, resonance, that decides whether the numbers mean anything.
 
 ## Before you start
 <!-- bite: ba15ca36-32ff-4ab4-b834-f92124d23f65 -->
@@ -29,7 +29,7 @@ Vibration is acceleration going back and forth, thousands of times a minute, too
 ## Two kinds of accelerometer
 <!-- bite: ae639243-91e0-4b68-be1e-c93cdb19eddf -->
 
-The phone in lesson 5 used the capacitive kind to notice tilt, including gravity's steady $1\ g$. This lesson's worked examples use the piezoelectric kind, the workshop standard for vibration, because its datasheet speaks in picocoulombs per $g$ — and converting charge to voltage is a calculation worth practising.
+The phone in [[mechatronics/05-sensors-and-transducers|lesson 5]] used the capacitive kind to notice tilt, including gravity's steady $1\ g$. This lesson's worked examples use the piezoelectric kind, the workshop standard for vibration, because its datasheet speaks in picocoulombs per $g$ — and converting charge to voltage is a calculation worth practising.
 
 ## Think of it like this
 <!-- bite: 947af998-64ec-495b-9dc9-e1bc74ba507b -->
@@ -43,7 +43,7 @@ Think of a traveller sitting in a moving car with a tray of cups on their lap. E
 
 1. **Acceleration unit, $g$**: this is $9.81\ \text{m/s}^2$, the acceleration of gravity. Vibration is usually quoted in $g$ (or $\text{m/s}^2$); $1\ g$ of vibration here means an acceleration of $9.81\ \text{m/s}^2$, on top of whatever gravity the mounting feels.
 2. **Piezoelectric accelerometer**: this is an accelerometer whose crystal makes charge when the seismic mass squeezes it. It is passive — the shake supplies the energy — and it cannot hold a steady (DC) reading, because charge leaks away.
-3. **Charge sensitivity**: this is the charge produced per unit acceleration, in picocoulombs per $g$ ($\text{pC}/g$). It is sensitivity in lesson 6's sense, with charge as the output.
+3. **Charge sensitivity**: this is the charge produced per unit acceleration, in picocoulombs per $g$ ($\text{pC}/g$). It is sensitivity in [[mechatronics/06-sensor-performance-characteristics|lesson 6]]'s sense, with charge as the output.
 
 ## More terms used in vibration measuring
 <!-- bite: c021a49c-63a2-44e3-8055-fb80771fa668 -->
@@ -57,7 +57,7 @@ Three more terms the conditioning stage needs:
 ## How a piezoelectric accelerometer works
 <!-- bite: 92b6cf47-1f42-4d77-98bd-008b392b6818 -->
 
-Bolt the case to the machine. Inside, a heavy seismic mass rests on a piezoelectric crystal. When the case accelerates, inertia holds the mass back for an instant, so the mass squeezes the crystal harder or softer than its resting squeeze. Squeezed crystal produces charge on its faces, in proportion to the squeeze, and the squeeze is in proportion to acceleration. Two proportions in a chain — acceleration to force on the crystal, force to charge — which is the chain lesson 5 warned about, working for you.
+Bolt the case to the machine. Inside, a heavy seismic mass rests on a piezoelectric crystal. When the case accelerates, inertia holds the mass back for an instant, so the mass squeezes the crystal harder or softer than its resting squeeze. Squeezed crystal produces charge on its faces, in proportion to the squeeze, and the squeeze is in proportion to acceleration. Two proportions in a chain — acceleration to force on the crystal, force to charge — which is the chain [[mechatronics/05-sensors-and-transducers|lesson 5]] warned about, working for you.
 
 Because the output is charge, the first calculation is always charge equals sensitivity times acceleration. The voltage you eventually read comes from the charge amplifier next in the chain, and its sensitivity already includes that conversion.
 
@@ -110,7 +110,7 @@ $$Q = S_q \times a$$
 
 Every mass on a spring has a favourite frequency where it moves most easily — its resonance. For an accelerometer that is the seismic mass on its crystal, stiffened by the mount. Shake the sensor near that frequency and the mass travels far more than the case does, so the sensitivity multiplies: the machine is not shaking harder, the sensor is singing along. The standard teaching rule is to keep measurements below about one fifth of the mounted resonance, where sensitivity is still flat.
 
-That rule is a proportion to check, like lesson 7's ratios: signal frequency divided by mounted resonance, kept at or below about $0.2$.
+That rule is a proportion to check, like [[mechatronics/07-choosing-and-classifying-sensors|lesson 7]]'s ratios: signal frequency divided by mounted resonance, kept at or below about $0.2$.
 
 ## Worked example 4: is 1 kHz safely below a 20 kHz resonance?
 <!-- bite: d0763c9b-468c-4d47-85c2-57943239f1a1 -->
@@ -318,6 +318,6 @@ Recap: $Q = S_q\,a$ in picocoulombs; $V = S\,a$ after conditioning; $a = V/S$ ba
 ## About this lesson
 <!-- bite: 4a7192af-04cf-4b98-a906-5fefbe627960 -->
 
-**Level:** introductory, fractions and one square root. It covers piezoelectric accelerometers and charge amplifiers, mounting and mounted resonance, and vibration RMS, each with worked examples, a runnable check, and paper-only practice — no real sensor or machine is used or claimed. It is lesson 10, in section B (sensors and measurement), after [[mechatronics/09-measuring-temperature|Measuring Temperature]].
+**Level:** introductory, fractions and one square root. It covers piezoelectric accelerometers and charge amplifiers, mounting and mounted resonance, and vibration RMS, each with worked examples, a runnable check, and paper-only practice — no real sensor or machine is used or claimed. It is in section B (sensors and measurement), after [[mechatronics/09-measuring-temperature|Measuring Temperature]].
 
 **Source:** planned from the SSG 415 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide (accelerometers and vibration sensors). Teaching values (charge and voltage sensitivities, resonances, the one-fifth rule) are stated as teaching values; every pictured number is asserted in `scripts/diagrams/mechatronics_models.py`.

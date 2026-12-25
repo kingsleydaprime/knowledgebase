@@ -34,6 +34,6 @@ file's contents at the stage and offers the whole folder as a zip
 (FEATURES §19/§20 there). The learner still types every file first; a
 download is for comparing and getting unstuck afterwards.
 
-Pilot so far: lessons 001–005 (through Structuring an Express App), each
+Pilot so far: [[backend/frameworks/express/01-getting-set-up/001-installing-and-setting-up-express|lesson 001]]–[[backend/frameworks/express/02-the-core-backend/005-structuring-an-express-app|lesson 005]] (through Structuring an Express App), each
 assembled and run-checked (`npm run check` clean; the stage-005 server
 answers the lessons' curl checks). Next stages extend chapter 02.

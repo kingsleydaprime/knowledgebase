@@ -28,7 +28,7 @@ Design considerations differ from problem to problem, but they fall into three b
 2. Total life cycle issues
 3. Regulatory and social issues
 
-This lesson is group 1. Lessons 18 and 19 are groups 2 and 3.
+This lesson is group 1. [[engineering-design-and-prototyping/18-considerations-of-good-design-2|Lesson 18]] and [[engineering-design-and-prototyping/19-considerations-of-good-design-3|lesson 19]] are groups 2 and 3.
 
 ## A. Performance and functional issues
 <!-- bite: 8c8eefe9-143b-4c2a-8398-73459bd7aec8 -->
@@ -238,6 +238,6 @@ You can name the three groups of design considerations and explain all seven per
 
 **Level:** Beginner. **Covers:** the three groups of design considerations, and the seven performance requirements (functional, behaviour, environmental, aesthetic, human factors engineering, manufacturing technology, cost and economy) with a screw jack example.
 
-**Where it sits:** lesson 17 of 42, in part 5 (what makes a design good).
+**Where it sits:** in part 5 (what makes a design good).
 
 **Source:** the author's own SSG 532 notes (lecture 4). The screw jack examples for the later requirements were extended from the lecture's own example.

@@ -310,6 +310,6 @@ Recap: other people build on your work without re-checking it, so honesty holds 
 ## About this lesson
 <!-- bite: 630daa44-4d6c-48d5-a675-b7a03b997883 -->
 
-**Level:** intermediate. Lesson 10 of the research subject, part A (doing the research). It covers why research depends on trust, the line from honest mistake to misconduct, FFP, questionable research practices, the data trail, authorship and acknowledgements, crediting words, data and AI tools, ethics approval, consent and privacy, conflicts of interest, and wider responsibilities. It moves the running study forward to a checked data trail, an ethics section, verified references and a credits file.
+**Level:** intermediate. Part of the research subject, part A (doing the research). It covers why research depends on trust, the line from honest mistake to misconduct, FFP, questionable research practices, the data trail, authorship and acknowledgements, crediting words, data and AI tools, ethics approval, consent and privacy, conflicts of interest, and wider responsibilities. It moves the running study forward to a checked data trail, an ethics section, verified references and a credits file.
 
 **Source:** the US Office of Research Integrity's definition of misconduct (FFP), the ICMJE authorship criteria, Nigeria's Data Protection Act 2023, and standard research-ethics practice. Rewritten to the course standard, as a hands-on lesson, on 2026-11-26; the pictures come from `scripts/diagrams/research.py`.

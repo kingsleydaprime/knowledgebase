@@ -25,7 +25,7 @@ You need:
 ## What backups in SQLite are
 <!-- bite: 5eb5e79d-439f-46e6-9070-e00a1bb19e9f -->
 
-SQLite backups are consistent file snapshots made by an API or by `VACUUM INTO`, so what does a round trip prove, and what can no backup here recover? Both include tables, indexes and the schema, because the unit copied is the file itself, not a logical dump of rows. Recovery is therefore unspectacular: put the backup file where the database belongs, open it, and verify. There is no archived log to replay and no point-in-time target to name inside the engine; the restore point is exactly the backup's moment, and gaps between backups are gaps in recoverable history. External wal-shipping tools narrow those gaps by other means (lesson 07's labelled model), but they are not the engine's recovery path.
+SQLite backups are consistent file snapshots made by an API or by `VACUUM INTO`, so what does a round trip prove, and what can no backup here recover? Both include tables, indexes and the schema, because the unit copied is the file itself, not a logical dump of rows. Recovery is therefore unspectacular: put the backup file where the database belongs, open it, and verify. There is no archived log to replay and no point-in-time target to name inside the engine; the restore point is exactly the backup's moment, and gaps between backups are gaps in recoverable history. External wal-shipping tools narrow those gaps by other means ([[databases/engines/sqlite/07-replication-and-scaling|lesson 07]]'s labelled model), but they are not the engine's recovery path.
 
 ## Think of it like this
 <!-- bite: aa7ed84e-2e4d-40ab-a57a-633e66fc28ab -->
@@ -37,7 +37,7 @@ Think of a backup as a photocopy of Mama's whole ledger book, photos included in
 ## Where we stopped
 <!-- bite: 728816c7-9233-4fe7-8d74-c6e003fe2686 -->
 
-Lesson 07 ended with copies measured honestly: a naive main-file copy missing 50 committed WAL rows, a truncate-checkpointed copy made whole, and a backup-API seed diverging by exactly the writes since its snapshot. This lesson turns that seed into a backup discipline: round trips with progress reporting, a compacted twin file, a deliberate break, and a restore with counts at every step.
+[[databases/engines/sqlite/07-replication-and-scaling|Lesson 07]] ended with copies measured honestly: a naive main-file copy missing 50 committed WAL rows, a truncate-checkpointed copy made whole, and a backup-API seed diverging by exactly the writes since its snapshot. This lesson turns that seed into a backup discipline: round trips with progress reporting, a compacted twin file, a deliberate break, and a restore with counts at every step.
 
 ## Terms used in this lesson
 <!-- bite: a01e653e-da0f-436e-9cbd-cb46dc7f056d -->
@@ -70,14 +70,14 @@ Two properties deserve emphasis. The source stays live throughout; the API re-re
 VACUUM INTO 'vacuuminto.db';
 ```
 
-Scratch wrote the canonical database this way without touching the original: the new file counted 8 orders on reopening, answered `ok` to `integrity_check`, and measured 9 pages times 4096 bytes, 36864 bytes, of compact file. Where the backup API mirrors the source page for page, `VACUUM INTO` rewrites it the way `VACUUM` rewrites live files (lesson 06): freelist space excluded, pages repacked. Either is a legitimate backup; `VACUUM INTO` additionally hands you a defragmented copy to archive or ship.
+Scratch wrote the canonical database this way without touching the original: the new file counted 8 orders on reopening, answered `ok` to `integrity_check`, and measured 9 pages times 4096 bytes, 36864 bytes, of compact file. Where the backup API mirrors the source page for page, `VACUUM INTO` rewrites it the way `VACUUM` rewrites live files ([[databases/engines/sqlite/06-how-it-stores-data|lesson 06]]): freelist space excluded, pages repacked. Either is a legitimate backup; `VACUUM INTO` additionally hands you a defragmented copy to archive or ship.
 
 ## 3. Break it, then restore it
 <!-- bite: 8c1fee00-612e-4dce-91f3-d5e474681f0c -->
 
-Scratch broke the source on purpose: delete order 8's payment, then order 8 itself (the foreign key from lesson 02 insists on that order), and the source orders count fell to 7. The backup file from section 1 still counted 8, and reopening it as the database brings order 8 back with its payment.
+Scratch broke the source on purpose: delete order 8's payment, then order 8 itself (the foreign key from [[databases/engines/sqlite/02-modelling-the-data|lesson 02]] insists on that order), and the source orders count fell to 7. The backup file from section 1 still counted 8, and reopening it as the database brings order 8 back with its payment.
 
-A second backup taken after the deletion counted 7 orders and 6 payments on scratch, which is the general rule made countable: each backup is the world of its moment, and restoring an older one restores the older world whole, deletions and all. There is no engine setting to replay just the minutes after it; point-in-time recovery in the PostgreSQL subject's sense does not exist here, and any narrower-window recovery is an external wal-shipping arrangement (lesson 07, labelled model) or a fresh backup taken more often. The shell's `.restore` dot-command swaps a backup file in the same spirit (labelled, not run here); whichever spelling you use, the proof step is identical: reopen, count, `integrity_check`.
+A second backup taken after the deletion counted 7 orders and 6 payments on scratch, which is the general rule made countable: each backup is the world of its moment, and restoring an older one restores the older world whole, deletions and all. There is no engine setting to replay just the minutes after it; point-in-time recovery in the PostgreSQL subject's sense does not exist here, and any narrower-window recovery is an external wal-shipping arrangement ([[databases/engines/sqlite/07-replication-and-scaling|lesson 07]], labelled model) or a fresh backup taken more often. The shell's `.restore` dot-command swaps a backup file in the same spirit (labelled, not run here); whichever spelling you use, the proof step is identical: reopen, count, `integrity_check`.
 
 ## Worked example 1: the backup API round trip, counted
 <!-- bite: bb6263ac-55c1-41ec-84cf-af8fb7f5e1ab -->
@@ -93,7 +93,7 @@ A second backup taken after the deletion counted 7 orders and 6 payments on scra
 
 **Put in the values:** scratch's final callback was $\mathbf{(101, 0, 9)}$: done, 0 of 9 pages remaining. Restored counts were customers $\mathbf{5}$, dishes $\mathbf{6}$, dish_tags $\mathbf{10}$, orders $\mathbf{8}$, payments $\mathbf{7}$, and `integrity_check` answered $\mathbf{ok}$.
 
-Total restored rows: $5 + 6 + 10 + 8 + 7 = 32$, the lesson 02 seed size. The equality is the proof: a backup that reopens light is detected here, at backup time, instead of at disaster time.
+Total restored rows: $5 + 6 + 10 + 8 + 7 = 32$, the [[databases/engines/sqlite/02-modelling-the-data|lesson 02]] seed size. The equality is the proof: a backup that reopens light is detected here, at backup time, instead of at disaster time.
 
 ![Source and restored row counts side by side for all five tables after a backup API round trip.](images/sq-08-backup-roundtrip.svg)
 
@@ -147,26 +147,26 @@ The foreign key shaped the break itself: deleting order 8 while its payment live
 
 **Put in the values:** backup A restores $\mathbf{8}$ orders and $\mathbf{7}$ payments; backup B, taken after the deletion, counts $\mathbf{7}$ orders and $\mathbf{6}$ payments on scratch, payments $7 - 1 = 6$ because the deleted payment is gone from that world too.
 
-The window between backups is unrecoverable from either file alone: $8 - 7 = \mathbf{1}$ order of history exists in backup A but not B, and in neither is there a dial to restore "everything except the deletion". SQLite has no built-in point-in-time replay to turn. Narrower windows mean more frequent backups, or an external wal-shipping tool of the lesson 07 kind, whose behaviour was modelled there and queued here, never run.
+The window between backups is unrecoverable from either file alone: $8 - 7 = \mathbf{1}$ order of history exists in backup A but not B, and in neither is there a dial to restore "everything except the deletion". SQLite has no built-in point-in-time replay to turn. Narrower windows mean more frequent backups, or an external wal-shipping tool of the [[databases/engines/sqlite/07-replication-and-scaling|lesson 07]] kind, whose behaviour was modelled there and queued here, never run.
 
 ![Two backups restoring two different worlds, with the later order absent from the older copy and the deletion present in the newer.](images/sq-08-restore-window.svg)
 
 ## Common pitfalls
 <!-- bite: a8a2dc85-594d-488d-897c-7259a244747a -->
 
-1. **Backing up by copying the live main file in WAL mode.** That is lesson 07's measured loss (50 of 150 commits missing). Use the backup API, `VACUUM INTO`, or checkpoint-then-copy.
+1. **Backing up by copying the live main file in WAL mode.** That is [[databases/engines/sqlite/07-replication-and-scaling|lesson 07]]'s measured loss (50 of 150 commits missing). Use the backup API, `VACUUM INTO`, or checkpoint-then-copy.
 2. **Never reopening the backup.** Every copy in this lesson was proven by counts plus `integrity_check`. An unopened backup is a hope.
 3. **Expecting point-in-time recovery.** There is no replay dial. An older backup returns the older world whole, later writes absent (worked example 4).
 4. **Deleting a parent row around its foreign keys.** Order 8 could not go before its payment; the schema refused, on the backup source exactly as on the live one.
 5. **Reading progress output as decoration.** The final callback (101, 0, 9) is a completion proof with a page total; a backup loop that never sees remaining 0 has not finished.
-6. **Confusing `VACUUM INTO` with replacing the live file.** It writes a twin beside the original. The live `VACUUM` swap is lesson 06's rewrite, with exclusive-access consequences.
+6. **Confusing `VACUUM INTO` with replacing the live file.** It writes a twin beside the original. The live `VACUUM` swap is [[databases/engines/sqlite/06-how-it-stores-data|lesson 06]]'s rewrite, with exclusive-access consequences.
 
 ## Limits: where recovery bends
 <!-- bite: 6de09543-5ad7-49d0-b13a-6734cae9f570 -->
 
 - **Recovery points are backup moments only.** Between two backups, history is whichever copy you restore; there is no finer dial inside the engine.
-- **A damaged backup file is a damaged restore.** The counts-plus-integrity proof at backup time is the only defence run here; off-machine copies are an operations habit (lesson 09), not an engine feature.
-- **Restore is a file swap, not a merge.** Restoring backup A over a live source discards the source's later commits wholesale. The sawtooth of lesson 07 is the price list.
+- **A damaged backup file is a damaged restore.** The counts-plus-integrity proof at backup time is the only defence run here; off-machine copies are an operations habit ([[databases/engines/sqlite/09-operating-it|lesson 09]]), not an engine feature.
+- **Restore is a file swap, not a merge.** Restoring backup A over a live source discards the source's later commits wholesale. The sawtooth of [[databases/engines/sqlite/07-replication-and-scaling|lesson 07]] is the price list.
 - **Shell spellings are labelled, not run.** `.backup` and `.restore` were not executed on the authoring machine (no shell installed); the Python backup API and `VACUUM INTO` runs above are the measured equivalents.
 
 ## Check your understanding
@@ -290,4 +290,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: a5f9ea9b-ca7d-4558-98e4-2bb970f3531f -->
 
-**Level:** Intermediate to advanced. Lesson 08 of the SQLite subject. Covers the backup API with progress callbacks, `VACUUM INTO` compact copies, reopen-and-verify discipline with row counts and `integrity_check`, deliberate breakage and file-swap restoration, and the absence of built-in point-in-time replay. Every mechanism was run on scratch library 3.51.2 through Python: the `(101, 0, 9)` final progress triple, restored counts of 5, 6, 10, 8 and 7, the 36864-byte `VACUUM INTO` twin with integrity `ok`, the 8-to-7-to-8 delete-and-restore counts, and the post-deletion backup counting 7 orders and 6 payments. Shell `.backup` and `.restore` forms are taught as labelled equivalents because the `sqlite3` shell was absent on the authoring machine; external wal-shipping recovery tools remain queued for live runs, as in lesson 07.
+**Level:** Intermediate to advanced. Part of the SQLite subject. Covers the backup API with progress callbacks, `VACUUM INTO` compact copies, reopen-and-verify discipline with row counts and `integrity_check`, deliberate breakage and file-swap restoration, and the absence of built-in point-in-time replay. Every mechanism was run on scratch library 3.51.2 through Python: the `(101, 0, 9)` final progress triple, restored counts of 5, 6, 10, 8 and 7, the 36864-byte `VACUUM INTO` twin with integrity `ok`, the 8-to-7-to-8 delete-and-restore counts, and the post-deletion backup counting 7 orders and 6 payments. Shell `.backup` and `.restore` forms are taught as labelled equivalents because the `sqlite3` shell was absent on the authoring machine; external wal-shipping recovery tools remain queued for live runs, as in [[databases/engines/sqlite/07-replication-and-scaling|lesson 07]].

@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What the compilation model is
 <!-- bite: 0d6efbc3-9b2b-47dc-9385-2be9b9b961a9 -->
 
-Lesson 01 built the greeting with one `gcc` command. But what actually happens between the text you type in `main.c` and a program the machine can run? That journey is the compilation model: four separate programs, in a fixed order, each turning one file into the next. Preprocess, then compile, then assemble, then link. The order matters because each stage can only fail in its own ways — and once you can see the stages, an error message names its own stage, which tells you where to look.
+[[languages/04-c/01-installing-and-setting-up-c|Lesson 01]] built the greeting with one `gcc` command. But what actually happens between the text you type in `main.c` and a program the machine can run? That journey is the compilation model: four separate programs, in a fixed order, each turning one file into the next. Preprocess, then compile, then assemble, then link. The order matters because each stage can only fail in its own ways — and once you can see the stages, an error message names its own stage, which tells you where to look.
 
 This lesson changes nothing in `menu/main.c`: it takes the same build apart, one stage at a time, so the next lessons' errors are readable. No build system yet, and no libraries beyond the C standard library.
 
@@ -35,7 +35,7 @@ Think of a restaurant kitchen before service. First the prep cook washes, chops 
 ## Where we stopped
 <!-- bite: ff972cf8-6b93-4fa4-9af3-248d0b89d342 -->
 
-`menu/main.c` holds lesson 01's greeting: two `printf` lines, built with `gcc -std=c17 -Wall -Wextra main.c -o menu`, open in VS Code. This lesson stops that same build after each stage. Every generated file the tour produces — `.i`, `.s`, `.o` and the `menu` binary — is build output, not source; the project tree at the end of this lesson lists only the source you keep.
+`menu/main.c` holds [[languages/04-c/01-installing-and-setting-up-c|lesson 01]]'s greeting: two `printf` lines, built with `gcc -std=c17 -Wall -Wextra main.c -o menu`, open in VS Code. This lesson stops that same build after each stage. Every generated file the tour produces — `.i`, `.s`, `.o` and the `menu` binary — is build output, not source; the project tree at the end of this lesson lists only the source you keep.
 
 ## Terms used in this lesson
 <!-- bite: 222c1eed-7d8c-4e37-8f63-86c81d72c858 -->
@@ -46,7 +46,7 @@ Think of a restaurant kitchen before service. First the prep cook washes, chops 
 4. **Object file**: Machine code for one translation unit, with its symbols still unresolved: names it defines are marked defined, names it needs from elsewhere are marked undefined. The extension is `.o`.
 5. **Linker**: The last stage program. It takes one or more object files and libraries, matches every undefined symbol to a definition, and writes the runnable program.
 6. **Symbol**: A name the stages pass between files: a function or variable a file defines, or one it needs. Object files record symbols as defined (`T`) or undefined (`U`).
-7. **Translation unit**: One `.c` file after preprocessing — the included text pasted in — which is the one piece the compiler works on at a time. Lesson 03 lives inside this idea.
+7. **Translation unit**: One `.c` file after preprocessing — the included text pasted in — which is the one piece the compiler works on at a time. [[languages/04-c/03-headers-and-the-translation-unit|Lesson 03]] lives inside this idea.
 8. **ABI (application binary interface)**: The agreement about how compiled pieces call each other: argument placement, return values, sizes. It is the interface other languages speak when they call C code.
 
 ## The compilation pipeline
@@ -112,7 +112,7 @@ Reading which stage failed tells you where to look. A compiler error is in your 
 ## Worked example 1: the four stages, stopped and inspected
 <!-- bite: cf2c0c1a-b6f8-4920-a8a3-4a65502450fb -->
 
-Run in `menu/`, on the `main.c` from lesson 01. Each command stops one stage later than the last:
+Run in `menu/`, on the `main.c` from [[languages/04-c/01-installing-and-setting-up-c|lesson 01]]. Each command stops one stage later than the last:
 
 ```bash
 gcc -std=c17 -Wall -Wextra -E main.c -o main.i && wc -l main.i
@@ -162,7 +162,7 @@ undef.c:(.text+0x5): undefined reference to `jollof_rate'
 collect2: error: ld returned 1 exit status
 ```
 
-Note the species difference: no compiler error at all. The failure is at link time, in the build — either the definition was never written, or its object file was not on the link command. Lesson 03 makes this the normal multi-file case.
+Note the species difference: no compiler error at all. The failure is at link time, in the build — either the definition was never written, or its object file was not on the link command. [[languages/04-c/03-headers-and-the-translation-unit|Lesson 03]] makes this the normal multi-file case.
 
 ## Static vs dynamic linking
 <!-- bite: 3e85ee15-1e12-4d2f-ab66-9337a5084c02 -->
@@ -192,7 +192,7 @@ One real library, `libc.so.6`, resolved at run time. The static attempt, honestl
 <!-- bite: c1f8000e-6ffc-4dcc-93d8-16a97f5c08f3 -->
 
 1. **The four stages**: preprocess, compile, assemble, link — stoppable with `-E`, `-S`, `-c`, and inspectable as `.i`, `.s`, `.o` files. Knowing the stages is what makes an error message name its own fix location.
-2. **Compiler vs linker errors**: a compiler error is in your code (lesson 01's missing semicolon); a linker error is in your build (the undefined or multiply defined symbol).
+2. **Compiler vs linker errors**: a compiler error is in your code ([[languages/04-c/01-installing-and-setting-up-c|lesson 01]]'s missing semicolon); a linker error is in your build (the undefined or multiply defined symbol).
 3. **`nm`**: lists an object file's symbols, `T` for defined here and `U` for needed from elsewhere.
 4. **`ldd`**: lists the shared libraries a binary needs at run time.
 
@@ -324,7 +324,7 @@ The `.i`, `.s` and `.o` files from worked example 1, and the `menu` binary, are 
 ## Tradeoffs, limits and extensions
 <!-- bite: 98b19a73-3d29-45ae-a545-f31744b42bd8 -->
 
-Separate compilation buys fast rebuilds and readable errors, and pays for both with blindness: no translation unit can see another, so every cross-file promise is a header the programmer maintains by hand (lesson 03). The pipeline's stages are also the honest limit of this lesson's machinery — plain `gcc` invocations, no build system until lesson 13. Clang runs the same four stages with the same flags, so on macOS the commands and file names match even where the assembly differs.
+Separate compilation buys fast rebuilds and readable errors, and pays for both with blindness: no translation unit can see another, so every cross-file promise is a header the programmer maintains by hand ([[languages/04-c/03-headers-and-the-translation-unit|lesson 03]]). The pipeline's stages are also the honest limit of this lesson's machinery — plain `gcc` invocations, no build system until [[languages/04-c/13-build-systems|lesson 13]]. Clang runs the same four stages with the same flags, so on macOS the commands and file names match even where the assembly differs.
 
 ## Before moving on
 <!-- bite: 189e5698-cf01-4f7d-81a5-2fcecce6316b -->

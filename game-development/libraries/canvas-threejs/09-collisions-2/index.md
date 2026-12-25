@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What moveX and moveY are
 <!-- bite: a0e0b726-00fe-4dfb-a1cc-e4458c7aaa3e -->
 
-We can tell when boxes overlap. Now roofs must hold Ada up and walls stop her: move, check, push back. They are the core lesson's method in code; a `Body` is a `Box` with velocity and `onGround`. `moveY` downwards also sets `onGround`. Goats will use the same two functions in lesson 13.
+We can tell when boxes overlap. Now roofs must hold Ada up and walls stop her: move, check, push back. They are the core lesson's method in code; a `Body` is a `Box` with velocity and `onGround`. `moveY` downwards also sets `onGround`. Goats will use the same two functions in [[game-development/libraries/canvas-threejs/13-goats-1/index|lesson 13]].
 
 ## Where we stopped
 <!-- bite: ba0f34ec-7ec9-4171-bd4f-6d52d93716a1 -->
@@ -207,5 +207,5 @@ You're done when Ada stands, walks into walls, lands on platforms and falls thro
 ## About this lesson
 <!-- bite: 46cbbd94-e636-4ae8-bc03-a41e84764582 -->
 
-- **Level:** intermediate. Lesson 09 of 31, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
+- **Level:** intermediate. In [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Written:** 2026-12-09.

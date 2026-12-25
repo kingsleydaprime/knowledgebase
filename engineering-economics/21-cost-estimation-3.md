@@ -22,7 +22,7 @@ After this lesson you will be able to:
 
 Why does the 100th identical unit take much less labour than the 1st? Think of the first time you tied a tie, or cooked egusi soup on your own. Slow, many mistakes. By the tenth time you're fast. Factories are the same: workers learn the job, find shortcuts and make fewer errors, so each unit takes less time than the one before.
 
-The learning curve has the same shape as the parametric equation from lesson 20, but now the power is negative, so cost falls as output rises:
+The learning curve has the same shape as the parametric equation from [[engineering-economics/20-cost-estimation-2|lesson 20]], but now the power is negative, so cost falls as output rises:
 
 $$Y = aX^{b} \quad (b < 0)$$
 
@@ -280,6 +280,6 @@ You can work out a learning-curve cost, explain what it means for managers, and 
 
 **Level:** Beginner. **Covers:** the learning curve and the 80% curve, managerial implications and limits, causes of estimation error including scope creep, and best practices with contingency, in three worked examples (the 80% doubling table charted as a curve, a fresh 85% curve by doublings and exponent, and scope creep priced at ₦107.3M against an ₦85M estimate), with pitfalls and limits bites and a worked-problems quiz.
 
-**Where it sits:** lesson 21 of 38, part 3 of 3 on cost estimation.
+**Where it sits:** part 3 of 3 on cost estimation.
 
 **Source:** the author's own GEG 501 note, sections 8 and 14.2. The managerial implications are general knowledge, not from the lecture materials. The worked learning curve table and the scope creep example were added for this lesson.

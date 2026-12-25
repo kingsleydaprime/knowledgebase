@@ -9,7 +9,7 @@ id: 3a9c6d41-efb4-4bfa-81fe-7b95421f41ad
 ## Before you start
 <!-- bite: 4afa9b73-7b5c-49ac-b478-19fa55d4cc42 -->
 
-Lesson 25 wrote down the equation both renderers approximate ([[computer-graphics/25-how-rendering-works|lesson 25]]); this lesson prices it for direct light only. The dot product that measures how squarely light strikes a surface is from [[computer-graphics/13-vectors-in-graphics-3|lesson 13]], refreshed here with fresh vectors. And shading runs per fragment, on the interpolated data [[computer-graphics/29-rasterisation|lesson 29]] handed over — normals included, renormalised, as lesson 28's normal matrix left them.
+[[computer-graphics/25-how-rendering-works|Lesson 25]] wrote down the equation both renderers approximate ([[computer-graphics/25-how-rendering-works|lesson 25]]); this lesson prices it for direct light only. The dot product that measures how squarely light strikes a surface is from [[computer-graphics/13-vectors-in-graphics-3|lesson 13]], refreshed here with fresh vectors. And shading runs per fragment, on the interpolated data [[computer-graphics/29-rasterisation|lesson 29]] handed over — normals included, renormalised, as [[computer-graphics/28-the-transform-pipeline|lesson 28]]'s normal matrix left them.
 
 **After this lesson you will be able to:**
 1. Compute a Lambertian colour from a normal, a light direction, an albedo and an intensity, channel by channel.
@@ -29,14 +29,14 @@ Next: the question shading answers.
 
 Shine a torch at a ball. A bright patch faces the torch, the colour fades around the curve, and the far side sits in its own shadow — nobody painted that gradient; the ball's roundness and the torch's direction made it. Shading is computing that gradient point by point: how squarely each point faces the light, how the material scatters what it catches, and whether the viewer stands where a reflection would land.
 
-**Where the analogy stops working.** A real ball also receives light bounced off the table and the wall. Shading in this lesson is *direct* lighting only — light straight from each lamp — which is the rendering equation with every bounce after the first thrown away. Lesson 33 buys the bounces back, at a price.
+**Where the analogy stops working.** A real ball also receives light bounced off the table and the wall. Shading in this lesson is *direct* lighting only — light straight from each lamp — which is the rendering equation with every bounce after the first thrown away. [[computer-graphics/33-ray-tracing-and-path-tracing|Lesson 33]] buys the bounces back, at a price.
 
 ## Terms used in shading
 <!-- bite: 0e8389f2-7ca4-43ec-bf62-58c5c964d14b -->
 
 1. **Shading**: This is working out the colour at a surface point from its normal, the material there, the lights and the viewer.
 2. **Normal**: This is the unit vector pointing straight out of the surface at a point. Almost every shading formula is a dot product involving the normal.
-3. **BRDF**: This is the bidirectional reflectance distribution function from lesson 25 — how a material turns incoming light into outgoing light, as a function of both directions. Choosing a shading model is choosing a BRDF.
+3. **BRDF**: This is the bidirectional reflectance distribution function from [[computer-graphics/25-how-rendering-works|lesson 25]] — how a material turns incoming light into outgoing light, as a function of both directions. Choosing a shading model is choosing a BRDF.
 4. **Diffuse**: This is light scattered roughly equally in all directions, the matte component. Lambert's law, $L_o = \frac{\rho}{\pi} L_i \max(0, \mathbf{n} \cdot \mathbf{l})$ with albedo $\rho$, is the standard diffuse term.
 
 ## Terms used in shading: specular and materials
@@ -116,7 +116,7 @@ Light B: $0.5 \times 0.6 \times (1, 0.5, 0) = 0.3 \times (1, 0.5, 0) = \mathbf{(
 
 Total: $(0.4 + 0.3,\ 0.4 + 0.15,\ 0.4 + 0) = \mathbf{(0.7,\ 0.55,\ 0.4)}$.
 
-The clamp lives *inside* the sum: a third light behind the surface ($\mathbf{n} \cdot \mathbf{l} < 0$) contributes $\max(0, \cdot) = 0$ and leaves the total untouched — it does not subtract. That is why a scene with many lights costs linearly in light count per fragment in forward rendering (lesson 29), and why deferred shading's reordering matters.
+The clamp lives *inside* the sum: a third light behind the surface ($\mathbf{n} \cdot \mathbf{l} < 0$) contributes $\max(0, \cdot) = 0$ and leaves the total untouched — it does not subtract. That is why a scene with many lights costs linearly in light count per fragment in forward rendering ([[computer-graphics/29-rasterisation|lesson 29]]), and why deferred shading's reordering matters.
 
 ## Blinn–Phong
 <!-- bite: 5a30264c-8f8e-44a0-9e1e-631f7e09652a -->
@@ -346,7 +346,7 @@ That factor is the "too dark and blown out" symptom from the bite above, run in 
 <!-- bite: 9387ea61-c034-4b66-8922-38495dc2662e -->
 
 1. **Forgetting the clamp, or clamping the sum.** $\max(0, \mathbf{n} \cdot \mathbf{l})$ applies per light, inside the sum (worked example 2). A behind-surface light must contribute $0$, never a negative amount that darkens other lights.
-2. **Feeding unnormalised vectors into dots.** $\mathbf{n} \cdot \mathbf{l}$ is a cosine only for unit vectors. Interpolated normals shrink below unit length (lesson 29), and a $\mathbf{l}$ built from an unnormalised position difference does too — normalise both, every fragment.
+2. **Feeding unnormalised vectors into dots.** $\mathbf{n} \cdot \mathbf{l}$ is a cosine only for unit vectors. Interpolated normals shrink below unit length ([[computer-graphics/29-rasterisation|lesson 29]]), and a $\mathbf{l}$ built from an unnormalised position difference does too — normalise both, every fragment.
 3. **Doing lighting in sRGB space.** Albedo textures must decode to linear first (worked example 5). The symptom — dark mid-tones, blown highlights — gets blamed on tone mapping, which cannot fix it.
 
 ## Common pitfalls: models and maps
@@ -359,7 +359,7 @@ That factor is the "too dark and blown out" symptom from the bite above, run in 
 ## Limits: direct lighting, honestly labelled
 <!-- bite: af31cc01-12b3-49c3-aea9-1f41e1fb0e49 -->
 
-- **The sum over lights is direct light only.** $L_o = \sum f_r L_i (\omega_i \cdot \mathbf{n})$ throws away every bounce after the first (lesson 25). Indirect light arrives only through bolt-ons — image-based lighting, baked probes — each an approximation with its own artifacts.
+- **The sum over lights is direct light only.** $L_o = \sum f_r L_i (\omega_i \cdot \mathbf{n})$ throws away every bounce after the first ([[computer-graphics/25-how-rendering-works|lesson 25]]). Indirect light arrives only through bolt-ons — image-based lighting, baked probes — each an approximation with its own artifacts.
 - **Every BRDF here is a model of convenience.** Lambertian, Blinn–Phong and even Cook–Torrance are fitted shapes, not measurements; the $\pi$ normalisations and GGX tails are chosen to match reality closely enough to forgive, then tuned until the forgiving stops being visible.
 - **Shadows are a visibility hack, not occlusion.** A shadow map compares one depth per texel from the light; resolution, bias and filtering trade acne, peter-panning and edge softness against each other, and none of the three is free.
 

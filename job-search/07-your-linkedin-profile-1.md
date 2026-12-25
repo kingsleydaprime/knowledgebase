@@ -24,9 +24,9 @@ After this lesson you will be able to:
 
 When a stranger opens your LinkedIn profile, what can they tell about you before they scroll?
 
-The opposite is a profile written for everyone: every job you've ever had, every skill you've ever touched, no direction. A reviewer has seconds (lesson 01). A tailored profile spends those seconds on what they're looking for.
+The opposite is a profile written for everyone: every job you've ever had, every skill you've ever touched, no direction. A reviewer has seconds ([[job-search/01-what-reviewers-see|lesson 01]]). A tailored profile spends those seconds on what they're looking for.
 
-This lesson covers the top of a LinkedIn profile. Lesson 08 covers the experience section, lesson 09 your CV, and lesson 10 your portfolio.
+This lesson covers the top of a LinkedIn profile. [[job-search/08-your-linkedin-profile-2|Lesson 08]] covers the experience section, [[job-search/09-your-cv|lesson 09]] your CV, and [[job-search/10-your-portfolio-and-proof-of-work|lesson 10]] your portfolio.
 
 ## Think of it like this
 <!-- bite: 44e90793-c78a-4995-b40e-5eac17529c7e -->
@@ -121,7 +121,7 @@ Name the tools you actually use. A growth marketer's about section lists his too
 
 This matters because of keyword search. A recruiter looking for someone who knows a particular tool types its name. If the tool is on your profile, you can come up. If it isn't, you can't, however good you are with it.
 
-Your plan's skills section already has these words. Lesson 05 had you copy them from real adverts.
+Your plan's skills section already has these words. [[job-search/05-your-job-search-plan-1|Lesson 05]] had you copy them from real adverts.
 
 ## The about section: a working one and a weak one
 <!-- bite: c0da600d-caa2-4acf-a948-d6a57418dd2a -->
@@ -274,7 +274,7 @@ You can name the three rules for every profile, say what each part of the top of
 ## About this lesson
 <!-- bite: 642628fe-5bab-4289-ac9c-27c191b4128e -->
 
-- **Level:** beginner. Lesson 07 of [[job-search/index|Job Search]], part 3 (profile).
+- **Level:** beginner. Part of [[job-search/index|Job Search]], part 3 (profile).
 - **Source:** A Timmy's job search video, Module 3: the three profile principles and his walk through five real LinkedIn profiles (name, photo, banner, headline, about, featured). The people whose profiles he shows are left unnamed here; the headline and about wording is our short paraphrase. The shop-front picture, the "rule or taste" split, the data analyst about section and the quiz examples are ours. His workbook's LinkedIn guide and profile library aren't copied.
 - **Pictures:** made by `scripts/diagrams/jobsearch.py`.
 - **Written:** 2026-12-15, in our own words from the video.

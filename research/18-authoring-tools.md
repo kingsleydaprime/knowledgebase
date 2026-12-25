@@ -152,7 +152,7 @@ Delete any section numbers you typed: the template numbers headings itself.
 <!-- bite: bbb801d2-0fd9-4062-ad06-54796cbaec40 -->
 
 1. Insert `figures/fig1-hit-rate.svg` and `figures/fig2-temp-error.svg` where the text first mentions them, sized to one column.
-2. Give each an **Insert Caption** caption, and paste your caption text from lesson 13 after the number. Give Table 1 its caption above.
+2. Give each an **Insert Caption** caption, and paste your caption text from [[research/13-figures-tables-and-presenting-data-1|lesson 13]] after the number. Give Table 1 its caption above.
 3. Replace every typed "Figure 1", "Figure 2" and "Table 1" in the text with a **cross-reference**.
 
 **Test it:** cut Figure 2 and paste it above Figure 1, update fields, and check every number swapped. Then undo.
@@ -319,6 +319,6 @@ Recap: name what text is with a style, and let the style decide how it looks. Le
 ## About this lesson
 <!-- bite: 4dee8852-45f8-4894-a0d5-ca5453cf0c38 -->
 
-**Level:** beginner to intermediate. Lesson 18 of the research subject, the last of part B (writing it up). It covers styles against direct formatting, the styles a paper needs, numbered headings, captions and cross-references, tables of contents, templates and clean pasting, comments and tracked changes, and exporting a PDF that passes a venue's checks. It moves the running study forward: `paper.docx` becomes `paper-final.docx` in the venue's template, and then `paper.pdf`.
+**Level:** beginner to intermediate. Part of the research subject, the last of part B (writing it up). It covers styles against direct formatting, the styles a paper needs, numbered headings, captions and cross-references, tables of contents, templates and clean pasting, comments and tracked changes, and exporting a PDF that passes a venue's checks. It moves the running study forward: `paper.docx` becomes `paper-final.docx` in the venue's template, and then `paper.pdf`.
 
 **Sources:** planned from the GEG 411 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide (office suites for writing reports: styles, captions, references and templates); Microsoft Word and LibreOffice Writer help for the menu paths; IEEE's conference template and PDF eXpress guidance. Written to the course standard on 2026-12-08; the picture comes from `scripts/diagrams/research.py`. The skills here carry over directly to project reports, SIWES reports and theses.

@@ -9,7 +9,7 @@ id: b71cfc13-98f5-49b0-8f7a-393c965ef67d
 ## Before you start
 <!-- bite: 5e9e34b5-9287-4550-9172-75bb73caff26 -->
 
-You have lesson 03's project: `BP_Ada` marching right in `Tick`. Lesson 01 installed the C++ toolchain (Visual Studio 2022 with the Game development workload on Windows, Xcode on macOS, the bundled clang on Linux) — this is the first lesson that needs it.
+You have [[game-development/engines/unreal/03-actors-components-and-the-game-loop|lesson 03]]'s project: `BP_Ada` marching right in `Tick`. [[game-development/engines/unreal/01-installing-and-setting-up-unreal-engine|Lesson 01]] installed the C++ toolchain (Visual Studio 2022 with the Game development workload on Windows, Xcode on macOS, the bundled clang on Linux) — this is the first lesson that needs it.
 
 After this lesson you will be able to:
 
@@ -26,7 +26,7 @@ Blueprints are fast to change and impossible to type-check: a misspelled node or
 
 Real Unreal projects use both, on purpose: programmers write the system in C++ — movement, spawning from files, save formats — expose hooks to Blueprints, and designers assemble behaviour in graphs without waiting for a compile. This subject follows that split: Builders and systems in C++, characters and UI in Blueprints.
 
-Ada's walk to the right from lesson 03 gets written in both, which is the quickest way to learn what each one is for.
+Ada's walk to the right from [[game-development/engines/unreal/03-actors-components-and-the-game-loop|lesson 03]] gets written in both, which is the quickest way to learn what each one is for.
 
 ## Terms used in this lesson
 <!-- bite: 0ab5eb3e-a585-4b71-8840-4f4f1a4cc44b -->
@@ -140,7 +140,7 @@ The choice is not taste; it is iteration cost on the thing you touch most.
 Price the two jobs concretely:
 
 - A designer tuning jump feel 30 times in an afternoon: in Blueprints, 30 saves, no compile, seconds each. In C++, 30 recompiles of even one file — the editor stalls every time.
-- A builder reading `level1.txt` and spawning 121 tiles (lesson 07): in C++, a loop over lines. In Blueprints, a graph of file, string-split and spawn nodes that nobody can review.
+- A builder reading `level1.txt` and spawning 121 tiles ([[game-development/engines/unreal/07-the-level-as-a-tile-map|lesson 07]]): in C++, a loop over lines. In Blueprints, a graph of file, string-split and spawn nodes that nobody can review.
 
 Same behaviour, opposite tools. That is why the split exists: C++ where the *system* is the hard part, Blueprints where the *tuning* is.
 
@@ -163,13 +163,13 @@ RooftopRunner/
     └── Materials/             M_Sky (57A6FF), M_Ada (2B6CB0)
 ```
 
-The two Adas are a demonstration, not a design: lesson 05 deletes the C++ one and grows `BP_Ada` into a real character. C++ returns when a system — reading the level file, building the market — is loop-shaped and miserable to draw as a graph.
+The two Adas are a demonstration, not a design: [[game-development/engines/unreal/05-input-and-running|lesson 05]] deletes the C++ one and grows `BP_Ada` into a real character. C++ returns when a system — reading the level file, building the market — is loop-shaped and miserable to draw as a graph.
 
 ## Common pitfalls
 <!-- bite: 20bf4848-1810-4f08-b6b9-f663c5d467b8 -->
 
 1. **The compile fails with a generated-header error.** `#include "AdaMover.generated.h"` is not last in the header, or `GENERATED_BODY()` is missing. Both are required, in that order, every time.
-2. **The editor will not reopen the project.** The C++ toolchain from lesson 01 is missing or its workload unticked, so the module cannot build. Finish that install first; a Blueprint-only project from lesson 01 becomes a C++ project only now.
+2. **The editor will not reopen the project.** The C++ toolchain from [[game-development/engines/unreal/01-installing-and-setting-up-unreal-engine|lesson 01]] is missing or its workload unticked, so the module cannot build. Finish that install first; a Blueprint-only project from [[game-development/engines/unreal/01-installing-and-setting-up-unreal-engine|lesson 01]] becomes a C++ project only now.
 3. **Raw pointers vanishing at runtime.** Unreal objects are garbage-collected. A `UStaticMeshComponent*` member must be a `UPROPERTY` (as `Body` is) or the collector may free it under you. Never `delete` Unreal objects.
 
 ## Check your understanding
@@ -224,6 +224,6 @@ You're done when both Adas march in lockstep, the C++ one's `Speed` edits live i
 ## About this lesson
 <!-- bite: ad942848-671a-4bbf-a9a2-c6abdff18093 -->
 
-- **Not run yet:** written from memory of Unreal Engine 5 and not run, so menu names and module macros may differ a little between versions. The project name was chosen with no spaces in lesson 01 precisely so `ROOFTOPRUNNER_API` exists.
-- **Level:** beginner. Lesson 04 of [[game-development/engines/unreal/index|Unreal Engine]].
+- **Not run yet:** written from memory of Unreal Engine 5 and not run, so menu names and module macros may differ a little between versions. The project name was chosen with no spaces in [[game-development/engines/unreal/01-installing-and-setting-up-unreal-engine|lesson 01]] precisely so `ROOFTOPRUNNER_API` exists.
+- **Level:** beginner. Part of [[game-development/engines/unreal/index|Unreal Engine]].
 - **Written:** 2026-12-12.

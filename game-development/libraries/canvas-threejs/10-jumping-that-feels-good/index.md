@@ -110,7 +110,7 @@ Look at the order inside `updatePlayer`: the jump check uses `coyote` from the *
 ## Step 3: test it
 <!-- bite: d530cd72-9248-4d87-877f-b00bdd2f99f3 -->
 
-Copy the lab's test to `src/player.test.ts` (it replaces lesson 06's). It sets up each case directly, with a small level of its own.
+Copy the lab's test to `src/player.test.ts` (it replaces [[game-development/libraries/canvas-threejs/06-running-and-gravity/index|lesson 06]]'s). It sets up each case directly, with a small level of its own.
 
 **Done when** the four tests pass: a press with coyote time left jumps, one without doesn't, a buffered press jumps the step after landing, and the jump cut gives 57.6 px against 101.7.
 
@@ -178,5 +178,5 @@ You're done when the three rules work in play and the tests pass.
 ## About this lesson
 <!-- bite: c87b50f5-f538-4ae7-841f-764fa67a6c84 -->
 
-- **Level:** intermediate. Lesson 10 of 31, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
+- **Level:** intermediate. In [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Written:** 2026-12-09.

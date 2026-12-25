@@ -141,7 +141,7 @@ How does this affect the motion? The robot's position is only 0.707 m from the c
 
 **T_6 Q2:** a 3-link arm with l = (1.0, 1.5, 1.0) m and joint limits θ₁ ∈ [0°, 90°], θ₂ ∈ [0°, 180°], θ₃ ∈ [0°, 120°] must put its hand at (3.0, 2.0).
 
-Before any IK, check reachability (lesson 30):
+Before any IK, check reachability ([[mechatronics/30-forward-and-inverse-kinematics|lesson 30]]):
 
 $$R_{max} = 1.0 + 1.5 + 1.0 = 3.5\ \text{m} \qquad d = \sqrt{3^2 + 2^2} = 3.61\ \text{m}$$
 
@@ -164,13 +164,13 @@ $$\min_{q}\;\lVert x(q) - x_d\rVert^2 \quad\text{subject to}\quad q_{i,min} \le 
 Practical ways to solve it:
 
 1. **Clamp** each joint into its range after every iteration (projected gradient).
-2. **Use the redundancy**: with spare joints, the null-space term from lesson 32 can push joints away from their limits while the hand still tracks the target.
+2. **Use the redundancy**: with spare joints, the null-space term from [[mechatronics/32-redundancy-and-singularities|lesson 32]] can push joints away from their limits while the hand still tracks the target.
 3. **Add a barrier** to the cost, like the repulsive potential, that grows steeply as a joint nears its limit or the hand nears $x_{\max} = 4.0$ m (Q2(c)) — so the path bends away before it violates the constraint.
 
 ## Worked example 4: limits choose between IK solutions (traced)
 <!-- bite: 0941dd17-cfb9-4489-80a2-a48ee13f5afc -->
 
-A traced constrained choice, using lesson 30's two solutions. Target $(1, 1)$ with unit links has $(\theta_1, \theta_2) = (0^\circ, 90^\circ)$ and $(90^\circ, -90^\circ)$.
+A traced constrained choice, using [[mechatronics/30-forward-and-inverse-kinematics|lesson 30]]'s two solutions. Target $(1, 1)$ with unit links has $(\theta_1, \theta_2) = (0^\circ, 90^\circ)$ and $(90^\circ, -90^\circ)$.
 
 **Formula (the constraint test).** Accept a solution only if every joint satisfies its limits; among accepted, optimise as before.
 
@@ -187,7 +187,7 @@ When a robot touches something, a pure position controller is dangerous: if the 
 
 $$F = K\,(x_d - x) + B\,(\dot{x}_d - \dot{x})$$
 
-Remember the mass–spring–damper of lesson 14? This is the same element laws, now programmed into the controller. Small K makes the hand soft (good for contact); large K makes it stiff (good for accuracy in free space). **Hybrid position/force control** goes further: control force in the direction you touch (pressing on the table) and position in the directions you move (sliding across it).
+Remember the mass–spring–damper of [[mechatronics/14-translational-systems|lesson 14]]? This is the same element laws, now programmed into the controller. Small K makes the hand soft (good for contact); large K makes it stiff (good for accuracy in free space). **Hybrid position/force control** goes further: control force in the direction you touch (pressing on the table) and position in the directions you move (sliding across it).
 
 ## Worked example 5: compliant force, soft vs stiff
 <!-- bite: e4a13637-acec-4f24-8933-8aeeadc8f64b -->
@@ -343,7 +343,7 @@ You are done when you can compute distances and repulsive potentials (stating wh
 
 Recap: $d = \sqrt{\Delta x^2 + \Delta y^2}$ gives the minimum path and time; $U_{\text{rep}} = \frac{k_r}{2}\left(\frac{1}{r} - \frac{1}{r_0}\right)^2$ inside $r_0$, zero outside; follow $-\nabla U$, watch for local minima; handle limits by clamping, null-space motion or barriers; compliance $F = K(x_d - x) + B(\dot{x}_d - \dot{x})$.
 
-**Next:** this is the last lesson of the subject. Test yourself next: the [[mechatronics/question-bank|Question Bank]] for untimed practice by section, the three 1-hour checkpoints (after lessons 09, 18 and 28), and the three 2-hour mock exams listed under “Test yourself” in the [[mechatronics/index|Mechatronics]] index — or revisit the exam topics through the end-of-lesson quizzes.
+**Next:** this is the last lesson of the subject. Test yourself next: the [[mechatronics/question-bank|Question Bank]] for untimed practice by section, the three 1-hour checkpoints (after [[mechatronics/09-measuring-temperature|lesson 09]], [[mechatronics/18-electrical-systems-and-analogies|lesson 18]] and [[mechatronics/28-supervisory-and-sequential-control|lesson 28]]), and the three 2-hour mock exams listed under “Test yourself” in the [[mechatronics/index|Mechatronics]] index — or revisit the exam topics through the end-of-lesson quizzes.
 
 ## Related
 <!-- bite: 94b592d0-c396-4e60-b871-4e8cc863231e -->
@@ -355,6 +355,6 @@ Recap: $d = \sqrt{\Delta x^2 + \Delta y^2}$ gives the minimum path and time; $U_
 ## About this lesson
 <!-- bite: 2033b1d5-596f-47e8-b93e-7fb61e7ac8ef -->
 
-**Level:** coordinate geometry and gradients. It covers straight-line distance, attractive and repulsive potentials, the potential at a point, local minima, a robot inside an obstacle zone, reachability under joint limits, constrained optimisation, and compliant (impedance) control, worked through the T_6 tutorial questions. The tutorial's r is taken as distance to the obstacle's centre; the path picture measures it from the surface so the barrier is solid, and says so. It is lesson 37, the last of section G. Every number and both simulated paths are checked in `scripts/diagrams/mechatronics_robotics.py`.
+**Level:** coordinate geometry and gradients. It covers straight-line distance, attractive and repulsive potentials, the potential at a point, local minima, a robot inside an obstacle zone, reachability under joint limits, constrained optimisation, and compliant (impedance) control, worked through the T_6 tutorial questions. The tutorial's r is taken as distance to the obstacle's centre; the path picture measures it from the surface so the barrier is solid, and says so. It is the last of section G. Every number and both simulated paths are checked in `scripts/diagrams/mechatronics_robotics.py`.
 
 **Source:** T_6, "Robot-Compliant and Constrained Motion & Obstacle Avoidance" tutorial questions by Dr John Ogbemhe (University of Lagos SSG 515/519), Questions 1–3.

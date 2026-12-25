@@ -274,5 +274,5 @@ The stream is read safely now: acked after handling, retried with patience, term
 <!-- bite: 14a7cefd-0144-49c2-94f5-7ea76a67ce3e -->
 
 - **Not run yet:** brought to the standard on 2026-12-12 (question line, pictures, tagged quiz) without running the code again. Live checks are in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`.
-- **Level:** Advanced. Lesson 64, part 3 of 4 on splitting out a microservice, in [[backend/frameworks/net-http/index|net/http]]. Covers streams with file storage, an age limit and a duplicate window, durable consumers with explicit acks, ack wait, delayed NAKs and terminated messages, and draining on shutdown.
+- **Level:** Advanced. Part 3 of 4 on splitting out a microservice, in [[backend/frameworks/net-http/index|net/http]]. Covers streams with file storage, an age limit and a duplicate window, durable consumers with explicit acks, ack wait, delayed NAKs and terminated messages, and draining on shutdown.
 - **History:** part 3 of the old lesson *Splitting Out a Microservice*, split on 2026-12-10 without re-checking the content; brought to the standard on 2026-12-12.

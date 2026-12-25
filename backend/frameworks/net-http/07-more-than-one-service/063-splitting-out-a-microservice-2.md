@@ -409,5 +409,5 @@ The events now exist, committed with the changes they describe, and the relay mo
 <!-- bite: 919bebc0-33ce-4512-a8d3-532b4f551ce9 -->
 
 - **Not run yet:** brought to the standard on 2026-12-12 (question line, pictures, tagged quiz) without running the code again. Live checks are in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`.
-- **Level:** Advanced. Lesson 63, part 2 of 4 on splitting out a microservice, in [[backend/frameworks/net-http/index|net/http]]. Covers events as a versioned contract with an envelope and `json.RawMessage`, thin and fat events, the outbox in the same `pgx.Tx` as the change, and a relay with `FOR UPDATE SKIP LOCKED` and JetStream message IDs for deduplication.
+- **Level:** Advanced. Part 2 of 4 on splitting out a microservice, in [[backend/frameworks/net-http/index|net/http]]. Covers events as a versioned contract with an envelope and `json.RawMessage`, thin and fat events, the outbox in the same `pgx.Tx` as the change, and a relay with `FOR UPDATE SKIP LOCKED` and JetStream message IDs for deduplication.
 - **History:** part 2 of the old lesson *Splitting Out a Microservice*, split on 2026-12-10 without re-checking the content; brought to the standard on 2026-12-12.

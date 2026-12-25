@@ -9,7 +9,7 @@ id: 0eb6e7bc-1740-4dc5-bd51-e6237064dd27
 ## Before you start
 <!-- bite: ef0192cf-54d5-4b0f-9e7e-baf4f03b2809 -->
 
-You have lesson 19's market: Ada spawned from the builder's `SpawnPoint`, crates to shove, goat navigating with a Behaviour Tree, and `OnBumped` printing. [[game-development/30-tools-and-production|Core lesson 30]] covered round rules; the constants here are the shared ones.
+You have [[game-development/engines/unreal/19-behaviour-trees|lesson 19]]'s market: Ada spawned from the builder's `SpawnPoint`, crates to shove, goat navigating with a Behaviour Tree, and `OnBumped` printing. [[game-development/30-tools-and-production|Core lesson 30]] covered round rules; the constants here are the shared ones.
 
 After this lesson you will be able to:
 
@@ -26,19 +26,19 @@ What ends a round of Market Maze?
 
 Three states. **Shopping**: clock runs, items collect, goat bumps cost 10 s. **Won**: reached the exit with the full list. **Lost**: clock hit zero. Everything else — HUD text, exit behaviour, the penalty — checks the state before acting. The items themselves are dumb triggers; the GameMode is the only thing that knows the rules.
 
-There are five items on the list, the exit is a green pad, and the clock starts at 120 seconds. The items are placed from the data lesson 15's builder saved.
+There are five items on the list, the exit is a green pad, and the clock starts at 120 seconds. The items are placed from the data [[game-development/engines/unreal/15-the-market-from-a-map|lesson 15]]'s builder saved.
 
 ## Terms used in this lesson
 <!-- bite: efc11ebe-a825-45ce-8063-7c9f35e00d3a -->
 
 1. **Round state**: Round state is the small enum — `SHOPPING`, `WON`, `LOST` — that gates every rule: the clock only ticks in `SHOPPING`, bumps only count in `SHOPPING`.
 2. **Dispatcher pickup**: A pickup with an Event Dispatcher (`OnCollected`) that fires when Ada overlaps it. The GameMode binds to each spawned item; the item announces, the GameMode updates the list and frees nothing — the item destroys itself.
-3. **GameMode (again)**: As in Rooftop Runner's lesson 12, the GameMode owns the run: state, clock, remaining list, HUD. This project's GameMode is new: it also owns spawning the items at BeginPlay.
+3. **GameMode (again)**: As in Rooftop Runner's [[game-development/engines/unreal/12-menus-the-hud-and-saving|lesson 12]], the GameMode owns the run: state, clock, remaining list, HUD. This project's GameMode is new: it also owns spawning the items at BeginPlay.
 
 ## Step 1: five item materials, BP_Item3D, BP_ExitPad
 <!-- bite: a2e70257-fc5e-4a0d-86d5-c03bdcc21288 -->
 
-Create five simple colour Materials (lesson 02's way), in `Content/Materials/`: `M_ItemT` `DB2626` (tomato red), `M_ItemY` `A16108` (yam brown), `M_ItemO` `A854F7` (onion purple), `M_ItemR` `F2F2F1` (rice white), `M_ItemF` `38BCF7` (fish blue).
+Create five simple colour Materials ([[game-development/engines/unreal/02-your-first-level|lesson 02]]'s way), in `Content/Materials/`: `M_ItemT` `DB2626` (tomato red), `M_ItemY` `A16108` (yam brown), `M_ItemO` `A854F7` (onion purple), `M_ItemR` `F2F2F1` (rice white), `M_ItemF` `38BCF7` (fish blue).
 
 **`BP_Item3D`** (parent Actor):
 
@@ -58,13 +58,13 @@ Create five simple colour Materials (lesson 02's way), in `Content/Materials/`: 
 ## Step 2: BP_MarketGameMode and its HUD
 <!-- bite: cb66ca44-efe5-4e55-9a51-5747916e0e79 -->
 
-Enum **E_RoundState** (`SHOPPING`, `WON`, `LOST`). Widget **`WBP_MarketHUD`** (UserWidget): TextBlocks `TimeText` ("Time: 120" at $(8,8)$), `ListText` at $(8, 36)$, `MessageText` at $(8, 64)$ — all Is Variable — with setter custom events `SetTime` (Integer), `SetList` (Text), `SetMessage` (Text) doing label + value as in lesson 12.
+Enum **E_RoundState** (`SHOPPING`, `WON`, `LOST`). Widget **`WBP_MarketHUD`** (UserWidget): TextBlocks `TimeText` ("Time: 120" at $(8,8)$), `ListText` at $(8, 36)$, `MessageText` at $(8, 64)$ — all Is Variable — with setter custom events `SetTime` (Integer), `SetList` (Text), `SetMessage` (Text) doing label + value as in [[game-development/engines/unreal/12-menus-the-hud-and-saving|lesson 12]].
 
 **`BP_MarketGameMode`** (parent GameModeBase):
 
 - Class Defaults: **Default Pawn Class** → the template's `ThirdPersonCharacter`; **Start With Tick Enabled** ticked (the clock lives in Tick).
 - Variables: **State** (`E_RoundState`, default `SHOPPING`), **TimeLeft** (Float, default $120$), **Remaining** (Array of String), **HUD** (`WBP_MarketHUD`), **Builder** (`MarketBuilder` reference).
-- World Settings → **GameMode Override** = `BP_MarketGameMode`. Place a **PlayerStart** at $(-900, -700, 96)$ — the `P` cell — and delete the Level Blueprint's manual character spawn from lesson 15 (the GameMode now owns the pawn; the builder still builds the stalls at its own BeginPlay).
+- World Settings → **GameMode Override** = `BP_MarketGameMode`. Place a **PlayerStart** at $(-900, -700, 96)$ — the `P` cell — and delete the Level Blueprint's manual character spawn from [[game-development/engines/unreal/15-the-market-from-a-map|lesson 15]] (the GameMode now owns the pawn; the builder still builds the stalls at its own BeginPlay).
 
 **Done when** the GameMode overrides the level, a PlayerStart marks `P`, and the manual spawn chain is deleted.
 
@@ -87,7 +87,7 @@ Enum **E_RoundState** (`SHOPPING`, `WON`, `LOST`). Widget **`WBP_MarketHUD`** (U
 
 **The penalty's caller:** in `BP_GoatAIController.OnBumped` (it already owns the bump cooldown, so the shot can't double-fire), add after setting the home timer: **Get Game Mode** → cast `BP_MarketGameMode` → **ApplyBumpPenalty**. One caller, one cooldown, one charge.
 
-**Restart:** in the template character's Event Graph add a **Keyboard R** key event → cast GameMode → **RestartRound**: **Open Level** `/Game/Maps/L_Market`. Reloading rebuilds items, list, clock and goat from the builder — the clean reset, as in lesson 12.
+**Restart:** in the template character's Event Graph add a **Keyboard R** key event → cast GameMode → **RestartRound**: **Open Level** `/Game/Maps/L_Market`. Reloading rebuilds items, list, clock and goat from the builder — the clean reset, as in [[game-development/engines/unreal/12-menus-the-hud-and-saving|lesson 12]].
 
 **Done when** the GameMode compiles with item spawning, both handlers, the clock Tick, and R restarts the round.
 
@@ -211,5 +211,5 @@ You're done when the full round works — collect, refuse early exit, bump penal
 <!-- bite: 8d65c3d2-c357-4655-98d3-d2b01bc7d316 -->
 
 - **Not run yet:** written from memory of Unreal Engine 5 and not run, so node names may differ a little between versions.
-- **Level:** intermediate. Lesson 20 of [[game-development/engines/unreal/index|Unreal Engine]].
+- **Level:** intermediate. Part of [[game-development/engines/unreal/index|Unreal Engine]].
 - **Written:** 2026-12-12.

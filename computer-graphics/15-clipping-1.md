@@ -431,7 +431,7 @@ Save it as `cohen_sutherland.py` and run `python3 cohen_sutherland.py`. You shou
 - **Near-corner lines pay before they are rejected.** A line that slips past a corner, as in worked example 4, costs a cut and a recode before the AND test can bin it — and a line that runs diagonally past a corner can need a cut at each end. This is the method's known worst case, and it is why [[computer-graphics/16-clipping-2|Clipping 2]]'s parametric methods, which find both ends in one pass, exist.
 - **Rectangles only.** Four bits buy exactly four edges. A triangular or otherwise shaped window, and the six-plane 3D frustum, need the methods in Clipping 2 (the frustum extends the same loop with a 6-bit code, but the hand method taught here is for the rectangle).
 - **Midpoint subdivision is approximate and slow to converge.** It never computes the crossing exactly; it stops when pieces are about a pixel long. The slope method is exact in one cut per edge but needs a division — hardware prefers many cheap halvings, hand work prefers the formula.
-- **Clipping is not drawing.** The clipped segment still has to be turned into pixels by the line-drawing methods of lessons 03–06. Clipping only replaces the end points and decides what is worth drawing at all.
+- **Clipping is not drawing.** The clipped segment still has to be turned into pixels by the line-drawing methods of [[computer-graphics/03-line-drawing-and-antialiasing-1|lesson 03]]–[[computer-graphics/06-line-drawing-and-antialiasing-4|lesson 06]]. Clipping only replaces the end points and decides what is worth drawing at all.
 
 ## Check your understanding
 <!-- bite: c81c538a-60f5-426d-86d3-f8c28d2c1134 -->

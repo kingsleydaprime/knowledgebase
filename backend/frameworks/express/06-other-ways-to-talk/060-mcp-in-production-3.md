@@ -230,4 +230,4 @@ That's the end of Part 5. Mama Put API now talks REST, GraphQL, gRPC and MCP, al
 ## About this lesson
 <!-- bite: 4c3913ea-fc18-440c-9ccb-45da70aee4a0 -->
 
-**Level:** Advanced. Lesson 60, part 3 of 3 on MCP in production, in [[backend/frameworks/express/index|Express]]. Covers prompt injection and blast radius, what tool results should and shouldn't carry, per-user rate limits, a daily cap, an audit trail of AI orders, letting people disconnect assistants, and testing with a local JWKS. Split from the single "MCP in Production" lesson on 2026-12-09.
+**Level:** Advanced. Part 3 of 3 on MCP in production, in [[backend/frameworks/express/index|Express]]. Covers prompt injection and blast radius, what tool results should and shouldn't carry, per-user rate limits, a daily cap, an audit trail of AI orders, letting people disconnect assistants, and testing with a local JWKS. Split from the single "MCP in Production" lesson on 2026-12-09.

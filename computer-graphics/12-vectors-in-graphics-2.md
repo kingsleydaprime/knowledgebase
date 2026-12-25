@@ -30,7 +30,7 @@ Running $t$ over only part of 0 to 1 draws only part of the line:
 1. **Drawing or animating a stroke.** To make a line "draw itself", you increase the end value of $t$ from 0 to 1 over time. At the halfway moment, only $t = 0$ to 0.5 is drawn. SVG line-drawing animations work this way.
 2. **Splitting.** A line or curve can be cut at $t = 0.5$ into two pieces, one for 0 to 0.5 and one for 0.5 to 1. Software does this to break curves into smaller ones ([[computer-graphics/22-curves-4|Curves 4]]).
 3. **Trimming.** Cutting off the start or end of a path, for example 0.2 to 0.8, to leave gaps near the end points.
-4. **Clipping.** [[computer-graphics/16-clipping-2|Liang–Barsky clipping]] (you meet it in lesson 16) works out the range of $t$ that stays inside the window, and draws only that range.
+4. **Clipping.** [[computer-graphics/16-clipping-2|Liang–Barsky clipping]] (you meet it in [[computer-graphics/16-clipping-2|lesson 16]]) works out the range of $t$ that stays inside the window, and draws only that range.
 
 ## Worked: trimming a stroke, t = 0.2 to 0.8
 <!-- bite: 33da2bc7-b52a-4512-8a43-c3155b525ba1 -->

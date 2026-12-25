@@ -9,20 +9,20 @@ id: a7b85d9f-0a45-475f-9b7b-0996179e8640
 ## Before you start
 <!-- bite: d794110d-abe7-4ef2-a637-1f1a8a34164c -->
 
-Before lesson 01, you will need:
+Before [[databases/engines/mongodb/01-installing-mongodb-and-connecting|lesson 01]], you will need:
 
 - a terminal you can type commands into;
 - Docker (or Podman, written `podman` where Docker appears below), so MongoDB can run in a container instead of being installed as a system service;
 - the theory counterpart first: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] explains why a database beats files. This subject teaches what MongoDB does with that idea, and links back instead of repeating it.
 
-You do not need a programming language for lesson 01.
+You do not need a programming language for [[databases/engines/mongodb/01-installing-mongodb-and-connecting|lesson 01]].
 
 By the end of this lesson you can:
 
 1. say what MongoDB is for, in your own words;
-2. name the route through lessons 01 to 12;
+2. name the route through [[databases/engines/mongodb/01-installing-mongodb-and-connecting|lesson 01]] to [[databases/engines/mongodb/12-from-a-backend|lesson 12]];
 3. say what you will have built by the end of the subject;
-4. know what to have ready before lesson 01.
+4. know what to have ready before [[databases/engines/mongodb/01-installing-mongodb-and-connecting|lesson 01]].
 
 ## What MongoDB is
 <!-- bite: a89e2384-eb8e-44ba-a9d4-2dbfab1c0bee -->
@@ -45,11 +45,11 @@ Picture a stack of order cards on the Mama Put counter. Each card is one order, 
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **A record is a document.** Each one is JSON-like, with fields that can hold lists and other documents, and documents of one kind sit together in a collection (lesson 02).
-2. **Embed what you read together, reference what you share.** An order can carry its items inside it, while the customer stays a separate document the order points to (lesson 02).
-3. **You find documents, then reshape them in stages.** A query picks the documents, and a pipeline of steps filters, groups and sorts them into a report (lesson 03).
-4. **One document is always written whole.** A change to a single document never half-happens; writing across several documents needs a transaction, which costs more (lesson 06).
-5. **Copies stay in step in a replica set.** Several servers hold the same data, one takes the writes, and another takes over if it fails (lesson 08).
+1. **A record is a document.** Each one is JSON-like, with fields that can hold lists and other documents, and documents of one kind sit together in a collection ([[databases/engines/mongodb/02-modelling-the-data|lesson 02]]).
+2. **Embed what you read together, reference what you share.** An order can carry its items inside it, while the customer stays a separate document the order points to ([[databases/engines/mongodb/02-modelling-the-data|lesson 02]]).
+3. **You find documents, then reshape them in stages.** A query picks the documents, and a pipeline of steps filters, groups and sorts them into a report ([[databases/engines/mongodb/03-querying-1|lesson 03]]).
+4. **One document is always written whole.** A change to a single document never half-happens; writing across several documents needs a transaction, which costs more ([[databases/engines/mongodb/06-transactions-and-concurrency|lesson 06]]).
+5. **Copies stay in step in a replica set.** Several servers hold the same data, one takes the writes, and another takes over if it fails ([[databases/engines/mongodb/08-replication-and-scaling-1|lesson 08]]).
 
 ## What you'll learn in this subject
 <!-- bite: d3f52789-e8f9-43d0-a65b-82dbae714550 -->
@@ -105,7 +105,7 @@ Try each one before you open the answer.
 
 MongoDB is the document engine this subject uses to build Mama Put's data layer as documents, from a first connection through modelling, querying, indexes, safe writing, storage, copies, recovery and operating it, to use from a backend.
 
-Done when: you can summarise in your own words what MongoDB is for, name the route from lesson 01 to lesson 12, and say what you will have built.
+Done when: you can summarise in your own words what MongoDB is for, name the route from [[databases/engines/mongodb/01-installing-mongodb-and-connecting|lesson 01]] to [[databases/engines/mongodb/12-from-a-backend|lesson 12]], and say what you will have built.
 
 **Next:** [[databases/engines/mongodb/01-installing-mongodb-and-connecting|01 — Installing MongoDB and Connecting]], where you start it on your laptop for the first time.
 

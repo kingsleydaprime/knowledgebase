@@ -16,7 +16,7 @@ By the end of this lesson you can:
 - say what Sanity is for, in your own words;
 - name the route through this subject, from setting up to visual editing;
 - say what you will build: a modelled content store an app can fetch from;
-- know what to ready before lesson 01.
+- know what to ready before [[frontend/frameworks/sanity/01-installing-and-setting-up-sanity|lesson 01]].
 
 ## What Sanity is
 <!-- bite: c2f0ec91-658c-40c0-9835-1d4386403d6c -->
@@ -39,11 +39,11 @@ Think of a restaurant's stores, separate from its dining room. Editors stock and
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Content lives apart from the site.** Editors write in Sanity's studio, and the website fetches the content when it needs it (lesson 02).
-2. **A schema shapes the content.** You describe each kind of document, such as a dish with a name, price and picture, and the studio builds the editing form from it (lesson 02).
-3. **GROQ asks for exactly what you need.** One query picks the documents and the fields the page uses, and nothing more (lesson 03).
-4. **Rich text is stored as data, not HTML.** Portable Text keeps headings, links and images as structured pieces, so each site decides how to draw them (lesson 04).
-5. **Publishing can refresh the site.** When an editor publishes, the Next.js site is told to rebuild the affected pages, and drafts can be previewed before anyone else sees them (lessons 05 and 06).
+1. **Content lives apart from the site.** Editors write in Sanity's studio, and the website fetches the content when it needs it ([[frontend/frameworks/sanity/02-the-sanity-model|lesson 02]]).
+2. **A schema shapes the content.** You describe each kind of document, such as a dish with a name, price and picture, and the studio builds the editing form from it ([[frontend/frameworks/sanity/02-the-sanity-model|lesson 02]]).
+3. **GROQ asks for exactly what you need.** One query picks the documents and the fields the page uses, and nothing more ([[frontend/frameworks/sanity/03-groq|lesson 03]]).
+4. **Rich text is stored as data, not HTML.** Portable Text keeps headings, links and images as structured pieces, so each site decides how to draw them ([[frontend/frameworks/sanity/04-portable-text-and-images|lesson 04]]).
+5. **Publishing can refresh the site.** When an editor publishes, the Next.js site is told to rebuild the affected pages, and drafts can be previewed before anyone else sees them ([[frontend/frameworks/sanity/05-sanity-in-a-next-app|lesson 05]] and [[frontend/frameworks/sanity/06-previews-and-visual-editing|lesson 06]]).
 
 ## What you'll learn in this subject
 <!-- bite: dad26ccf-a16b-4023-9148-f10928db7b71 -->

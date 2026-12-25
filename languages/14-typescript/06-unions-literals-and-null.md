@@ -42,11 +42,11 @@ Think of a union as a form with radio buttons: exactly one box can be ticked, an
 
 1. **Union type**: A union type is a type of alternatives, written with bars: a value of type `string | number` is one or the other at any moment. This is also called a sum type in theory.
 2. **Literal union**: A literal union is a union whose members are single values, such as `"up" | "down"`. Only those exact values fit.
-3. **Discriminated union**: A discriminated union is a union of object shapes sharing one literal tag property, `kind` by convention. The tag lets narrowing pick the shape (lesson 07).
+3. **Discriminated union**: A discriminated union is a union of object shapes sharing one literal tag property, `kind` by convention. The tag lets narrowing pick the shape ([[languages/14-typescript/07-narrowing-and-control-flow|lesson 07]]).
 4. **Strict null checks**: Strict null checks are the `strict` family's rule that `null` and `undefined` are assignable only where the type includes them. Reading a possibly-null value is refused until narrowed.
 5. **`any`**: `any` opts a value out of checking entirely: it may be used as anything and flows into anything, carrying no promise. The probes counted exactly what it permits.
 6. **`unknown`**: `unknown` is the honest top type: every value fits into it, and nothing may be done with it until narrowed. It is the correct type for boundary data.
-7. **`never`**: `never` is the empty type: no value fits it, it fits every type, and a function returning it never returns normally. Exhaustiveness checks assign to it (lesson 07).
+7. **`never`**: `never` is the empty type: no value fits it, it fits every type, and a function returning it never returns normally. Exhaustiveness checks assign to it ([[languages/14-typescript/07-narrowing-and-control-flow|lesson 07]]).
 
 ## Step 1: literal unions state the allowed answers
 <!-- bite: edf91ac0-9752-43b8-a876-4111f9297512 -->
@@ -58,7 +58,7 @@ type Direction = "up" | "down" | "left" | "right";
 let heading: Direction = "up";
 ```
 
-`heading = "left"` compiles; `heading = "north"` refuses. Three members, counted in the probes by direct assignment, and the type is the whole domain rule: no runtime list to consult, no stringly freedom. This is the shape the enum comparison in lesson 08 will be decided against.
+`heading = "left"` compiles; `heading = "north"` refuses. Three members, counted in the probes by direct assignment, and the type is the whole domain rule: no runtime list to consult, no stringly freedom. This is the shape the enum comparison in [[languages/14-typescript/08-arrays-tuples-and-enums|lesson 08]] will be decided against.
 
 ## Step 2: strict null checks, with the refusals
 <!-- bite: d3bd9938-3c9f-4ed7-ad98-41ae8ef97518 -->
@@ -70,14 +70,14 @@ declare const maybeDish: string | null;
 const length: number = maybeDish.length; // refused: possibly null
 ```
 
-The probe printed precisely that: possibly null, possibly undefined, one error each. The fix is never a cast; it is a narrowing check (lesson 07) or an honest wider type. Note also that `string | null` and `string | undefined` and optional `note?: string` are three different promises that loose talk calls "maybe".
+The probe printed precisely that: possibly null, possibly undefined, one error each. The fix is never a cast; it is a narrowing check ([[languages/14-typescript/07-narrowing-and-control-flow|lesson 07]]) or an honest wider type. Note also that `string | null` and `string | undefined` and optional `note?: string` are three different promises that loose talk calls "maybe".
 
 ## Step 3: `any` permits everything, counts included
 <!-- bite: b373afe2-dca5-4386-ba86-6249883c02d8 -->
 
 Take one value of each special type and run the same six operations against all three. The picture beside this lesson is that run, counted. For `any`: assign to a `string` variable, yes; read a property, yes; call it, yes; add 1, yes; index it, yes; assign it to `never`, refused. Five of six, and the five include every misuse.
 
-`any` also flows the other way: an `any` can be assigned to a `never` only by refusal. Its permission is asymmetric, which matters at lesson 13's collection.
+`any` also flows the other way: an `any` can be assigned to a `never` only by refusal. Its permission is asymmetric, which matters at [[languages/14-typescript/13-the-caveats-collected|lesson 13]]'s collection.
 
 ## Step 4: `unknown` permits nothing until narrowed
 <!-- bite: 6220d14e-4283-4bd9-b757-cac732e5bf41 -->
@@ -97,7 +97,7 @@ The `if` guard narrows `received` to `string` inside its branch, and only there.
 ## Step 5: `never` permits assignment, refuses use
 <!-- bite: da0c1781-43f8-49c8-9998-af27e526359c -->
 
-`never` inverts the picture: four of six operations accepted. Assigning a `never` to `string` compiles, because `never` fits every type vacuously. Arithmetic and indexing compile for the same empty reason. Reading a property and calling it refuse. And assigning anything to `never` refuses except `never` itself, which is exactly the exhaustiveness probe lesson 07 relies on:
+`never` inverts the picture: four of six operations accepted. Assigning a `never` to `string` compiles, because `never` fits every type vacuously. Arithmetic and indexing compile for the same empty reason. Reading a property and calling it refuse. And assigning anything to `never` refuses except `never` itself, which is exactly the exhaustiveness probe [[languages/14-typescript/07-narrowing-and-control-flow|lesson 07]] relies on:
 
 ```ts
 type Dir = "up" | "down";
@@ -133,12 +133,12 @@ With both members handled, `d` is `never` in the default arm and the assignment 
 
 One at a time. `a` may be `null`: refused possibly null. `b` may be `undefined`: refused possibly undefined, a different message the probes printed. The optional property read gives `string | undefined`: refused the same way `b` is.
 
-**Answer: three spellings of maybe, three distinct types, one refusal pattern. Handle each by narrowing (lesson 07), never by pretending the maybe away.**
+**Answer: three spellings of maybe, three distinct types, one refusal pattern. Handle each by narrowing ([[languages/14-typescript/07-narrowing-and-control-flow|lesson 07]]), never by pretending the maybe away.**
 
 ## Worked example 3: the boundary, repaired
 <!-- bite: 454498da-3589-4fc0-97bb-5fc6ac049e77 -->
 
-**What we know.** The JSON assertion from lesson 02, where `body.price` compiled on trust.
+**What we know.** The JSON assertion from [[languages/14-typescript/02-why-types-what-ts-adds|lesson 02]], where `body.price` compiled on trust.
 
 Replace it step by step. Receive as `unknown`: `const received: unknown = JSON.parse(text);` — always legal, proves nothing yet. Narrow with a guard: `if (typeof received === "object" && received !== null)`, inside which shape checks proceed property by property. Only after a property is itself narrowed does arithmetic on it compile.
 
@@ -165,10 +165,10 @@ Look at the counts and read the six operations in order. Permission, not intenti
 <!-- bite: c56c2833-772f-4b53-8f13-8cbdb3bc8c9b -->
 
 1. **Using `any` for boundary data.** It permits every misuse silently and flows into honest variables. Boundaries receive as `unknown` and narrow.
-2. **Casting JSON to a shape and relaxing.** The assertion of lesson 02 compiled and proved nothing. `unknown` plus guards is the same length of code with proof.
+2. **Casting JSON to a shape and relaxing.** The assertion of [[languages/14-typescript/02-why-types-what-ts-adds|lesson 02]] compiled and proved nothing. `unknown` plus guards is the same length of code with proof.
 3. **Treating `null`, `undefined` and optional as one maybe.** Strict mode distinguishes all three in its error messages. Write the one you mean.
-4. **Reading a possibly-null value behind a non-null assertion.** `x!` spends the checker's protection without adding knowledge. Narrow instead (lesson 07).
-5. **Calling `never` unusable and ignoring it.** Its refusal to accept any assignment is the exhaustiveness alarm of lesson 07. Empty does not mean useless.
+4. **Reading a possibly-null value behind a non-null assertion.** `x!` spends the checker's protection without adding knowledge. Narrow instead ([[languages/14-typescript/07-narrowing-and-control-flow|lesson 07]]).
+5. **Calling `never` unusable and ignoring it.** Its refusal to accept any assignment is the exhaustiveness alarm of [[languages/14-typescript/07-narrowing-and-control-flow|lesson 07]]. Empty does not mean useless.
 6. **Writing `string` where the value may be absent.** The first absent value crashes the assumption at run time. Absence belongs in the type from the start.
 
 ## Check your understanding
@@ -302,7 +302,7 @@ Run the six operations yourself; the picture is your prediction sheet:
 
 Unions and strict null checks trade a little up-front honesty for the removal of an entire crash family. Every maybe written into a type is an obligation the checker will collect at exactly the places the value is used.
 
-`any` remains available for genuine interop corners (lesson 14's declaration files exist partly to keep it out), and `never` stays a specialist's tool. The discipline is ordering: `unknown` at borders, concrete unions inside, `any` only where a declaration file says the runtime truly is unchecked.
+`any` remains available for genuine interop corners ([[languages/14-typescript/14-modules-types-and-declaration-files|lesson 14]]'s declaration files exist partly to keep it out), and `never` stays a specialist's tool. The discipline is ordering: `unknown` at borders, concrete unions inside, `any` only where a declaration file says the runtime truly is unchecked.
 
 ## Your project so far
 <!-- bite: 15a5ee41-1045-44c1-9ee5-5e1694851db3 -->
@@ -328,7 +328,7 @@ menu-card/
 ## Related
 <!-- bite: ad80c701-6467-4c77-b273-981b7ef9ab90 -->
 
-- - [[languages/13-javascript/02-values-types-and-typeof|02 — Values, Types and typeof]] — `typeof null` is `object` there, and lesson 07 makes that lie cost visible.
+- - [[languages/13-javascript/02-values-types-and-typeof|02 — Values, Types and typeof]] — `typeof null` is `object` there, and [[languages/14-typescript/07-narrowing-and-control-flow|lesson 07]] makes that lie cost visible.
 - - [[languages/06-python/08-typing-and-type-hints|Typing and Type Hints]] — Python's `object` hint and narrowing without a refusing checker.
 - - [[languages/14-typescript/05-objects-interfaces-and-type-aliases|05 — Objects, Interfaces and Type Aliases]] — the shapes these unions combine.
 

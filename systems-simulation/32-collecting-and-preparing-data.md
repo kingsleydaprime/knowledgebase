@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What good input data is
 <!-- bite: 2a2844f3-506e-44bc-b2a5-eceefc349fc8 -->
 
-Lessons 29 to 31 assumed you already had data. But the model is only as honest as its data, so how do you collect it right and clean it before you fit? This lesson is about getting it and preparing it. It follows the 2024/25 paper's hospital and bank questions, using the author's own handwritten answers, so it doubles as exam practice.
+[[systems-simulation/29-input-analysis-1|Lesson 29]] to [[systems-simulation/31-input-analysis-3|lesson 31]] assumed you already had data. But the model is only as honest as its data, so how do you collect it right and clean it before you fit? This lesson is about getting it and preparing it. It follows the 2024/25 paper's hospital and bank questions, using the author's own handwritten answers, so it doubles as exam practice.
 
 ## Think of it like this
 <!-- bite: c9a41dbe-57d1-46c9-9e9d-e98820ac9987 -->
@@ -133,7 +133,7 @@ Sources divide the work: databases give large samples, time studies give true ti
 ## Worked example 2 continued: twenty balkers, ten percent
 <!-- bite: 91615b45-d22c-487e-9dee-5046460421c0 -->
 
-**Put in the values:** $200 - 180 = \mathbf{20}$ customers missed, $20/200 = \mathbf{10\%}$ of everyone who came. Those $20$ saw the queue and left without a ticket — exactly the balking behaviour of lesson 13 — so automated data alone would understate arrivals by a tenth and erase balks from the model entirely. Manual observation catches them; that is its strength in the lesson's table.
+**Put in the values:** $200 - 180 = \mathbf{20}$ customers missed, $20/200 = \mathbf{10\%}$ of everyone who came. Those $20$ saw the queue and left without a ticket — exactly the balking behaviour of [[systems-simulation/13-queueing-systems-2|lesson 13]] — so automated data alone would understate arrivals by a tenth and erase balks from the model entirely. Manual observation catches them; that is its strength in the lesson's table.
 
 ## Seeing worked example 2
 <!-- bite: 1de26310-2b81-4f7a-a0b5-81b79f173820 -->
@@ -194,7 +194,7 @@ The inputs are ready. Now the model itself must earn trust. The next part is ver
 
 - **Every source has a blind spot.** Databases miss untimed work, time studies change behaviour, interviews embellish; triangulation, not volume, is the fix.
 - **Cleaning can delete reality.** Removing a genuine extreme day as an outlier understates the stress the system must survive; justify each removal.
-- **Prepared data is still a sample.** The five stages make it honest, not infinite: distribution fitting in lesson 29 still carries sampling error.
+- **Prepared data is still a sample.** The five stages make it honest, not infinite: distribution fitting in [[systems-simulation/29-input-analysis-1|lesson 29]] still carries sampling error.
 
 ## Check your understanding
 <!-- bite: 71c9434b-44ca-40cb-b6ba-668eccd88e2e -->

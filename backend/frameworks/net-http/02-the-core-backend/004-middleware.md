@@ -496,5 +496,5 @@ Now look at `main.go`. It's getting long: types, a store, routes, helpers and `m
 <!-- bite: d7ab3c85-ce04-400c-801d-420bb5fb1771 -->
 
 - **Not run yet:** brought to the standard on 2026-12-11 (question line, pictures, quiz) without running the code again.
-- **Level:** Beginner to Intermediate. Lesson 04 of the [[backend/frameworks/net-http/index|net/http]] subject. Written for Go 1.24 or later.
+- **Level:** Beginner to Intermediate. Part of the [[backend/frameworks/net-http/index|net/http]] subject. Written for Go 1.24 or later.
 - **History:** rewritten in November 2026 from an older reference note, "Middleware as Composition".

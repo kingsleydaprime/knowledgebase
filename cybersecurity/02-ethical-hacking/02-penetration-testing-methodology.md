@@ -118,7 +118,7 @@ Confusing the two sets the wrong expectations: a red-team report that just lists
 ## Worked example — the loop against Juice Shop, on paper
 <!-- bite: 23fbe8c9-1f2d-44a7-85f6-82457284a75c -->
 
-You don't need a server to see the whole loop. OWASP Juice Shop is a web app you'll run later in one Docker command; here we just *plan* an engagement against it, to make each stage concrete. (Running it is lessons 06–09 — this is the map, not the territory.)
+You don't need a server to see the whole loop. OWASP Juice Shop is a web app you'll run later in one Docker command; here we just *plan* an engagement against it, to make each stage concrete. (Running it is [[cybersecurity/02-ethical-hacking/06-scanning-and-enumeration|lesson 06]]–[[cybersecurity/02-ethical-hacking/09-post-exploitation-and-reporting|lesson 09]] — this is the map, not the territory.)
 
 | Stage | What it means for Juice Shop |
 | --- | --- |
@@ -213,7 +213,7 @@ Try each one before you open the answer.
 
 **Inputs.** Only what you know so far: it's a web app you'll run on `localhost:3000`, and the engagement loop above.
 
-**Done when:** you have seven stages, each naming a concrete action and what it hands to the next stage, and you can point to where a late finding would loop you back to an earlier stage. Keep it — when you actually run Juice Shop in lesson 06, you'll compare reality against this plan.
+**Done when:** you have seven stages, each naming a concrete action and what it hands to the next stage, and you can point to where a late finding would loop you back to an earlier stage. Keep it — when you actually run Juice Shop in [[cybersecurity/02-ethical-hacking/06-scanning-and-enumeration|lesson 06]], you'll compare reality against this plan.
 
 **Stretch.** Mark which two stages a *red-team* version of this engagement would emphasise that a plain pentest wouldn't, and say why.
 
@@ -235,4 +235,4 @@ Next: [[cybersecurity/02-ethical-hacking/03-reconnaissance|reconnaissance]] — 
 ## About this lesson
 <!-- bite: e2508cdf-fcda-47cb-bad5-9a04dc959397 -->
 
-**Level:** Beginner. **Covers:** the engagement loop (scope → recon → scan → exploit → chain → report → fix/detect), why order makes a test thorough, repeatable and defensible, the senior value of the report and detection stages, black/white/grey-box, and penetration test versus red team. **Where it sits:** lesson 2 of the [[cybersecurity/02-ethical-hacking/index|Ethical Hacking]] section — the map that lessons 03, 06, 07 and 09 each fill in one stage of. **Sources:** the original vault note, reframed around the seven-stage loop diagram and a planned run against Juice Shop (the section's tier-1 target). `[reference]` — not drawn from a personal paid engagement.
+**Level:** Beginner. **Covers:** the engagement loop (scope → recon → scan → exploit → chain → report → fix/detect), why order makes a test thorough, repeatable and defensible, the senior value of the report and detection stages, black/white/grey-box, and penetration test versus red team. **Where it sits:** lesson 2 of the [[cybersecurity/02-ethical-hacking/index|Ethical Hacking]] section — the map that [[cybersecurity/02-ethical-hacking/03-reconnaissance|lesson 03]], [[cybersecurity/02-ethical-hacking/06-scanning-and-enumeration|lesson 06]], [[cybersecurity/02-ethical-hacking/07-exploitation-concepts|lesson 07]] and [[cybersecurity/02-ethical-hacking/09-post-exploitation-and-reporting|lesson 09]] each fill in one stage of. **Sources:** the original vault note, reframed around the seven-stage loop diagram and a planned run against Juice Shop (the section's tier-1 target). `[reference]` — not drawn from a personal paid engagement.

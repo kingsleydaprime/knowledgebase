@@ -122,7 +122,7 @@ Initialise both once, in `main` where Ada spawns:
     rig.zoom = 1.0f;
 ```
 
-In `update`, after Ada moves (and after the fall respawn from lesson 09), follow her:
+In `update`, after Ada moves (and after the fall respawn from [[game-development/libraries/raylib/09-collisions-2|lesson 09]]), follow her:
 
 ```c
     camera_follow(&cam, (Box){ada.x, ada.y, ada.w, ada.h}, level.cols * TILE);
@@ -252,7 +252,7 @@ rooftop-runner/
 
 1. **Drawing the HUD inside `BeginMode2D`.** Everything drawn through the camera scrolls; the HUD is drawn *after* `EndMode2D`, at screen coordinates. Mixing the two sends the counter sliding off screen.
 2. **Forgetting to round `cam.x` for the rig's target.** A fractional camera offset makes every tile shimmer by a pixel at a time while scrolling. Round the offset (and fractional positions) when drawing, never in the physics.
-3. **Following in the draw code.** Follow in `update`, with the world, so the camera moves in fixed steps too and a paused game (lesson 16) freezes the camera with everything else.
+3. **Following in the draw code.** Follow in `update`, with the world, so the camera moves in fixed steps too and a paused game ([[game-development/libraries/raylib/16-screens-menus-and-the-hud|lesson 16]]) freezes the camera with everything else.
 4. **Naming your struct `Camera`.** raylib typedefs `Camera` as `Camera3D`, so your own `Camera` conflicts the moment both headers meet. Ours is `FollowCam`, and the rig is a genuine raylib `Camera2D`.
 
 ## Check your understanding
@@ -296,5 +296,5 @@ You're done when the whole level scrolls into view as Ada runs, the view stops d
 <!-- bite: 741324c9-3f56-4b5c-a622-f4e1a3019920 -->
 
 - **Not run yet:** the game hasn't been run by you, so the scrolling view is what the code should show, not what you saw. Listed in `labs/README.md`, "Labs not run yet".
-- **Level:** beginner. Lesson 11 of [[game-development/libraries/raylib/index|raylib]], following [[game-development/libraries/canvas-threejs/11-the-camera/index|Canvas and Three.js 10]] with the same dead zone and numbers. Read [[game-development/11-cameras|the core lesson]] alongside it.
+- **Level:** beginner. Part of [[game-development/libraries/raylib/index|raylib]], following [[game-development/libraries/canvas-threejs/11-the-camera/index|Canvas and Three.js 10]] with the same dead zone and numbers. Read [[game-development/11-cameras|the core lesson]] alongside it.
 - **Written:** 2026-12-12.

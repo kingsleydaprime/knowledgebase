@@ -448,5 +448,5 @@ Two versions, thirty-two operations, and the only complete description of them i
 <!-- bite: 1df5c670-154d-4e8e-9a45-114a1b5bc5c3 -->
 
 - **Not run yet:** written on 2026-12-22 from the Drogon 1.9.14 source (`HttpAppFramework.h` for `registerHandler` and the advices, `HttpMiddleware.h` for `HttpCoroMiddleware`, `HttpServer.cc`, where the route is chosen after the pre-routing advice). The headers follow RFC 9745 (`Deprecation`) and RFC 8594 (`Sunset`). Still to check: the coroutine lambdas compile and stay alive, the three headers also appear on a 404, and `setPath` in the advice reaches version 2. The numbers are asserted in `scripts/diagrams/drogon_batch4.py`.
-- **Depends on lessons 005–011:** `requestIdOf` and the request ID come from lesson 011, whose filters still have to be checked against Drogon 1.9.14.
-- **Level:** Intermediate. Lesson 025 of [[backend/frameworks/drogon/index|Drogon]]. Covers mounting the menu for each version, the header way with `Vary`, and deprecating version 1 with a sunset date.
+- **Depends on [[backend/frameworks/drogon/02-the-core-backend/005-middleware|lesson 005]]–[[backend/frameworks/drogon/02-the-core-backend/011-errors-2|lesson 011]]:** `requestIdOf` and the request ID come from [[backend/frameworks/drogon/02-the-core-backend/011-errors-2|lesson 011]], whose filters still have to be checked against Drogon 1.9.14.
+- **Level:** Intermediate. Part of [[backend/frameworks/drogon/index|Drogon]]. Covers mounting the menu for each version, the header way with `Vary`, and deprecating version 1 with a sunset date.

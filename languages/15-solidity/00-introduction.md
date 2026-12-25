@@ -16,7 +16,7 @@ By the end of this lesson you can:
 - say what Solidity is for, and where its code runs;
 - name the five ideas the whole subject rests on;
 - name the route through this subject, from installing Foundry to the three-part capstone;
-- know what to have ready before lesson 01, which installs Foundry.
+- know what to have ready before [[languages/15-solidity/01-installing-and-setting-up-foundry|lesson 01]], which installs Foundry.
 
 ## What Solidity is
 <!-- bite: e44ec60a-a07b-4199-ad4f-c85beccca68e -->
@@ -41,11 +41,11 @@ Solidity is the paint and the brush: the language you write those rules in, befo
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **A contract is code plus storage at an address.** Everything in it is public, even what is marked `private` (lesson 02).
-2. **Where data lives decides what it costs and whether a change sticks.** Storage is permanent and expensive; memory and calldata last for one call (lesson 03).
-3. **Anybody can call any outside-facing function.** Visibility and modifiers are the doors and locks (lesson 04).
-4. **Deployed code cannot change.** Tokens follow shared standards but often break them, and an upgradeable contract swaps code risk for key risk (lessons 07 and 08).
-5. **Tests are the safety net.** Fuzzing and invariant tests are the normal standard here, not an advanced extra (lesson 10).
+1. **A contract is code plus storage at an address.** Everything in it is public, even what is marked `private` ([[languages/15-solidity/02-solidity-fundamentals|lesson 02]]).
+2. **Where data lives decides what it costs and whether a change sticks.** Storage is permanent and expensive; memory and calldata last for one call ([[languages/15-solidity/03-storage-memory-calldata|lesson 03]]).
+3. **Anybody can call any outside-facing function.** Visibility and modifiers are the doors and locks ([[languages/15-solidity/04-functions-modifiers-visibility|lesson 04]]).
+4. **Deployed code cannot change.** Tokens follow shared standards but often break them, and an upgradeable contract swaps code risk for key risk ([[languages/15-solidity/07-token-standards-in-solidity|lesson 07]] and [[languages/15-solidity/08-upgradeability-and-proxies-in-solidity|lesson 08]]).
+5. **Tests are the safety net.** Fuzzing and invariant tests are the normal standard here, not an advanced extra ([[languages/15-solidity/10-testing-and-tooling|lesson 10]]).
 
 ## What you'll learn in this subject
 <!-- bite: 1b238eb1-cd7f-4d04-b2ff-1bd1fca64ad1 -->
@@ -63,11 +63,11 @@ This subject has ten lessons and a three-part capstone. Read them in order, with
 9. Gas optimisation: the wins worth taking and the ones that trade safety for pennies.
 10. Testing and tooling: unit, fuzz and invariant tests in Foundry.
 
-Lessons 07 and 08 apply ideas taught language-neutrally in web3: [[web3/03-smart-contracts/02-token-standards|Token Standards]] and [[web3/03-smart-contracts/03-upgradeability-and-proxies|Upgradeability and Proxies]]. Read each just before its Solidity lesson.
+[[languages/15-solidity/07-token-standards-in-solidity|Lesson 07]] and [[languages/15-solidity/08-upgradeability-and-proxies-in-solidity|lesson 08]] apply ideas taught language-neutrally in web3: [[web3/03-smart-contracts/02-token-standards|Token Standards]] and [[web3/03-smart-contracts/03-upgradeability-and-proxies|Upgradeability and Proxies]]. Read each just before its Solidity lesson.
 
 Then a three-part capstone, [[languages/15-solidity/11-capstone-1-tillshare-token|Capstone 1]], [[languages/15-solidity/12-capstone-2-proxy-upgrade|2]] and [[languages/15-solidity/13-capstone-3-test-suite-specification|3]]: the TillShare token, a proxy upgrade of MamaTill, and its full test suite. There is also an [[languages/15-solidity/interview/index|interview bank]] for when you can build and want to explain it under questions.
 
-**Have ready for lesson 01:** a computer where you can install programs (Windows, macOS or Linux), a terminal, Git, and about half an hour. On Windows, lesson 01 uses WSL, which needs a restart.
+**Have ready for [[languages/15-solidity/01-installing-and-setting-up-foundry|lesson 01]]:** a computer where you can install programs (Windows, macOS or Linux), a terminal, Git, and about half an hour. On Windows, [[languages/15-solidity/01-installing-and-setting-up-foundry|lesson 01]] uses WSL, which needs a restart.
 
 ## Check your understanding
 <!-- bite: 9b120802-f755-47a6-bab2-25ddc5edc5b8 -->
@@ -122,4 +122,4 @@ Done when you can say, in your own words, what Solidity is for, where its code r
 ## About this lesson
 <!-- bite: 35a82a5d-f14c-4f64-8e02-41fde88a40b9 -->
 
-**Level:** Beginner. **Covers:** what Solidity is for, the route through the subject and its capstone, and what to have ready before lesson 01. **Sources:** soliditylang.org (history and documentation), the Foundry book, and this subject's lessons.
+**Level:** Beginner. **Covers:** what Solidity is for, the route through the subject and its capstone, and what to have ready before [[languages/15-solidity/01-installing-and-setting-up-foundry|lesson 01]]. **Sources:** soliditylang.org (history and documentation), the Foundry book, and this subject's lessons.

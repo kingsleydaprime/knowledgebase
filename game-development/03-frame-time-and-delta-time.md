@@ -204,6 +204,6 @@ You can explain why "per frame" movement changes speed with the frame rate, and 
 ## About this lesson
 <!-- bite: 0086d2b2-b8f9-42fe-9791-9ce038f1d002 -->
 
-- **Level:** beginner. Core lesson 3 of [[game-development/index|Game Development]].
+- **Level:** beginner. A core lesson of [[game-development/index|Game Development]].
 - **Checked:** every number here is asserted by `scripts/diagrams/gamedev.py`.
 - **Written:** 2026-12-09.

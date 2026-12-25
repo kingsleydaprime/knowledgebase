@@ -200,7 +200,7 @@ You get the `101` with `s3pPLMBiTxaQ9kYGzzhZRbK+xOo=`, and then curl just waits,
 ## What the handshake doesn't do
 <!-- bite: b2582565-ea50-4e04-bdb8-10fd397e782b -->
 
-1. **It isn't login.** Anyone can do the sum. You still have to check who's connecting: lesson 4 does auth on connect.
+1. **It isn't login.** Anyone can do the sum. You still have to check who's connecting: [[backend/02-networking-and-protocols/13-real-time-4/index|part 4]] does auth on connect.
 2. **It doesn't check where the page came from.** Browsers send cookies with WebSocket upgrades, and the same-origin rules that protect your REST API with CORS *don't apply*. A page on `evil.example` can open a WebSocket to your server with the user's cookies attached. That's called cross-site WebSocket hijacking. **Check the `Origin` header** against your own sites before you send `101`.
 3. **It isn't encryption.** Use `wss://` in production. Many proxies also mangle unencrypted WebSocket traffic; over TLS they can't see it to mangle it.
 4. **Proxies must pass it through.** nginx, for example, needs `proxy_http_version 1.1` and to forward the `Upgrade` and `Connection` headers, or the upgrade silently becomes a normal request. "WebSocket works locally but not in production" is very often this.

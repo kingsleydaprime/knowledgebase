@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What language fundamentals are
 <!-- bite: 81fb5a35-5d93-4a51-aa57-b4985922ec58 -->
 
-Lesson 01 ended with two `println!` lines: enough to greet, not enough to count an order. But what is a Rust program made of between the greeting and the bill? The basic pieces are the answer — the small set every Rust program uses, from a tiny tool to a web server: **bindings**, the names values live under; **types**, the shapes those names are forced to keep; **expressions**, which is nearly everything, returning values instead of merely doing things; and **text**, which comes in two kinds because Rust treats borrowed words and owned, growable words as different types. Some of those pieces work differently from other languages, text most of all, so they are worth learning carefully now, before ownership makes them load-bearing.
+[[languages/03-rust/01-installing-and-setting-up-rust|Lesson 01]] ended with two `println!` lines: enough to greet, not enough to count an order. But what is a Rust program made of between the greeting and the bill? The basic pieces are the answer — the small set every Rust program uses, from a tiny tool to a web server: **bindings**, the names values live under; **types**, the shapes those names are forced to keep; **expressions**, which is nearly everything, returning values instead of merely doing things; and **text**, which comes in two kinds because Rust treats borrowed words and owned, growable words as different types. Some of those pieces work differently from other languages, text most of all, so they are worth learning carefully now, before ownership makes them load-bearing.
 
 ## Think of it like this
 <!-- bite: e1e00174-a80c-4299-acc5-f961c881651c -->
@@ -33,7 +33,7 @@ Think of the tickets pinned along a kitchen pass. Each ticket is clipped under a
 ## Where we stopped
 <!-- bite: 1968435e-bc61-4359-80d1-cbf6d09622d1 -->
 
-`bill/src/main.rs` holds the lesson 01 program: hello printed, kitchen opened, nothing counted. This lesson rewrites that file around a real order — portions parsed and shadowed, a total multiplied, text grown and sliced — and adds a `bill-experiments/` folder beside `bill/` holding three standalone programs of its own: bindings and types, expressions and control flow, and strings. Each experiment is run on its own from inside `bill-experiments/` with `rustc --edition 2021 <file>.rs -o <name> && ./<name>`.
+`bill/src/main.rs` holds the [[languages/03-rust/01-installing-and-setting-up-rust|lesson 01]] program: hello printed, kitchen opened, nothing counted. This lesson rewrites that file around a real order — portions parsed and shadowed, a total multiplied, text grown and sliced — and adds a `bill-experiments/` folder beside `bill/` holding three standalone programs of its own: bindings and types, expressions and control flow, and strings. Each experiment is run on its own from inside `bill-experiments/` with `rustc --edition 2021 <file>.rs -o <name> && ./<name>`.
 
 ## Terms used in this lesson
 <!-- bite: bd2bf593-3946-4202-a0bd-402ce2dc3d46 -->
@@ -269,7 +269,7 @@ let slice: &str = &owned;               // String derefs to &str automatically
 let owned_again: String = slice.to_string();
 ```
 
-A `String` is three words on the stack — pointer, length, capacity — pointing at heap data it owns. A `&str` slice is two words, pointer and length, pointing at text owned elsewhere: a literal baked into the binary, or bytes inside a `String`. Lesson 03 puts a picture on exactly this shape.
+A `String` is three words on the stack — pointer, length, capacity — pointing at heap data it owns. A `&str` slice is two words, pointer and length, pointing at text owned elsewhere: a literal baked into the binary, or bytes inside a `String`. [[languages/03-rust/03-ownership|Lesson 03]] puts a picture on exactly this shape.
 
 ## Strings: the parameter advice
 <!-- bite: 54ea8e5b-d32e-4dd6-910f-cc086c3c3790 -->
@@ -283,7 +283,7 @@ fn greet(name: &str) -> String {    // good
 }
 ```
 
-Returning a fresh `String` from `format!` gives the caller owned text it may grow, while the parameter borrows without taking — borrowing proper is lesson 04, and this advice is why its signatures look the way they do.
+Returning a fresh `String` from `format!` gives the caller owned text it may grow, while the parameter borrows without taking — borrowing proper is [[languages/03-rust/04-borrowing-and-references|lesson 04]], and this advice is why its signatures look the way they do.
 
 ## Strings: bytes are not characters
 <!-- bite: 7c1fa4d3-9f57-4af6-8eb8-9bf6fac3a630 -->
@@ -329,7 +329,7 @@ fn add(a: i32, b: i32) -> i32 { a + b }
 ## The bill program now counts an order
 <!-- bite: d8725a5f-02dd-4f54-8238-b6d7ce2ca61e -->
 
-Replace `bill/src/main.rs` with this complete version and run it with `cargo run` from inside `bill/`. It is the lesson 01 program grown by exactly this lesson's pieces and nothing else — no ownership tricks beyond the string it builds itself:
+Replace `bill/src/main.rs` with this complete version and run it with `cargo run` from inside `bill/`. It is the [[languages/03-rust/01-installing-and-setting-up-rust|lesson 01]] program grown by exactly this lesson's pieces and nothing else — no ownership tricks beyond the string it builds itself:
 
 ```rust
 const VAT_PERCENT: u32 = 0;

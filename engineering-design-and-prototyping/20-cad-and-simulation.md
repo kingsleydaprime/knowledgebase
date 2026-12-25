@@ -22,7 +22,7 @@ After this lesson you will be able to:
 
 **Computer-aided design (CAD)** is building the design as an exact digital model: every dimension, hole and fillet, and how the parts fit together. **Simulation**, also called **computer-aided engineering (CAE)**, uses that model to predict how the design will behave: where it bends, how hot it gets, how air flows around it.
 
-Together they are a **virtual prototype**. Changing a model costs minutes; changing a steel part costs days and money. So the detailed design phase starts here, and the drawings of lesson 23 are produced from this model. Common tools: SolidWorks, Fusion 360, Onshape, CATIA, Creo and the free FreeCAD for CAD; ANSYS, Abaqus and the simulation tools built into the CAD packages for CAE.
+Together they are a **virtual prototype**. Changing a model costs minutes; changing a steel part costs days and money. So the detailed design phase starts here, and the drawings of [[engineering-design-and-prototyping/23-engineering-drawings-and-dfma|lesson 23]] are produced from this model. Common tools: SolidWorks, Fusion 360, Onshape, CATIA, Creo and the free FreeCAD for CAD; ANSYS, Abaqus and the simulation tools built into the CAD packages for CAE.
 
 ## Parametric, feature-based modelling
 <!-- bite: a04257ac-253e-4981-a42b-71dbac2b0604 -->
@@ -45,8 +45,8 @@ An **assembly** puts parts together with **mates**: this face touches that face,
 
 From one model you get many outputs:
 
-1. **Engineering drawings** for the factory (lesson 23).
-2. **STL files** for 3D printing (lesson 28).
+1. **Engineering drawings** for the factory ([[engineering-design-and-prototyping/23-engineering-drawings-and-dfma|lesson 23]]).
+2. **STL files** for 3D printing ([[engineering-design-and-prototyping/28-rapid-prototyping|lesson 28]]).
 3. **CAM toolpaths** for CNC machining.
 4. **Mass, centre of gravity** and a **bill of materials**.
 5. **Renders** for marketing and design reviews.
@@ -81,7 +81,7 @@ The steps:
 ## From stress to a factor of safety
 <!-- bite: a592425f-5709-4345-9870-78e184e7fdce -->
 
-Then compare the peak stress with the material's strength to get a **factor of safety** (lesson 25). A bracket with a peak stress of 120 MPa, in steel with a yield strength of 250 MPa, has a factor of safety of 250 ÷ 120 ≈ 2.1.
+Then compare the peak stress with the material's strength to get a **factor of safety** ([[engineering-design-and-prototyping/25-factor-of-safety|lesson 25]]). A bracket with a peak stress of 120 MPa, in steel with a yield strength of 250 MPa, has a factor of safety of 250 ÷ 120 ≈ 2.1.
 
 ## Trusting a simulation
 <!-- bite: 4e673aa6-0157-4fb5-b061-57dcf73f23ee -->
@@ -91,7 +91,7 @@ A simulation is only as good as its inputs: garbage in, garbage out.
 1. **Wrong boundary conditions** are the most common error. Fixing a face that really moves makes the part look far stronger than it is.
 2. **Mesh convergence:** refine the mesh and solve again. If the peak stress keeps changing, the answer isn't trustworthy yet; when it settles, it is converged.
 3. **Sanity check by hand:** a simple beam formula should give the same order of answer.
-4. **Validate with a test.** Simulation guides design and cuts the number of physical prototypes, but critical parts are still tested for real (lesson 33).
+4. **Validate with a test.** Simulation guides design and cuts the number of physical prototypes, but critical parts are still tested for real ([[engineering-design-and-prototyping/33-verification-validation-and-testing|lesson 33]]).
 
 ## Common pitfalls
 <!-- bite: 6c8144ec-33ff-4a55-af44-567bdaf38513 -->
@@ -189,6 +189,6 @@ You can describe parametric modelling and design intent, list CAD's outputs, cho
 
 **Level:** Intermediate. **Covers:** parametric, feature-based CAD, design intent, assemblies and outputs, the kinds of simulation, the steps of FEA, and how to trust a simulation.
 
-**Where it sits:** lesson 20 of 42, in part 6 (detailed design).
+**Where it sits:** in part 6 (detailed design).
 
 **Source:** written from general engineering knowledge, because the SSG 532 lecture notes only name CAD and simulation as prototyping tools; they are on the official course outline. The worked numbers are checked by `scripts/diagrams/engineering_design.py`.

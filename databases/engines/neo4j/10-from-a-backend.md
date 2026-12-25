@@ -4,7 +4,7 @@ id: 67c5f3d0-6f79-4751-8ab4-e10401bf2da2
 
 # From a Backend
 
-**Using Neo4j from a backend is sending the same Cypher through the official driver's sessions — pooled Bolt connections, read and write work units, parameters travelling beside the text — while every correctness property stays exactly where lessons 03 to 05 put it.**
+**Using Neo4j from a backend is sending the same Cypher through the official driver's sessions — pooled Bolt connections, read and write work units, parameters travelling beside the text — while every correctness property stays exactly where [[databases/engines/neo4j/03-querying|lesson 03]] to [[databases/engines/neo4j/05-transactions-and-concurrency|lesson 05]] put it.**
 
 ## Before you start
 <!-- bite: 8632bacf-fa9f-4c19-aa52-659d2a80d460 -->
@@ -19,7 +19,7 @@ You need:
 1. open a driver, take a session, and run reads with `executeRead` and writes with `executeWrite` (current shapes, labelled);
 2. adapt the reference `followUser` write into a Mama Put `PLACED`/`CONTAINS` order write, parameterised throughout;
 3. map result records to plain values, keeping zero rows (Musa, Ngozi) visible where the business needs them;
-4. budget pools from the backend side against lesson 09's server ceiling, copies multiplied, workers and sessions counted.
+4. budget pools from the backend side against [[databases/engines/neo4j/09-operating-it|lesson 09]]'s server ceiling, copies multiplied, workers and sessions counted.
 
 **How to study it:** driver spellings below follow the current `neo4j-driver` JavaScript shapes and are labelled written-not-run, queued live. Every count underneath them (orders $8 \to 9$, five customer records summing to $21900$, $250$ connections claimed) is asserted by the Python model, not by a driver run.
 
@@ -28,7 +28,7 @@ You need:
 ## What using Neo4j from a backend is
 <!-- bite: 1c6599f0-517b-42aa-89e1-e47541cb64bd -->
 
-The shell commands were honest, so what changes when application code — pooled sessions, parameterised Cypher and retries — is the thing knocking on Bolt? The driver adds courtesy, not guarantees: a pool so connections are reused, `executeRead` for read work units and `executeWrite` for transactional writes with caller-visible retries on conflict, and result records you map by alias. It cannot make a scan a seek (lesson 04's index does), cannot make an unguarded `MERGE` race-safe (the unique constraint does), and cannot invent the cancelled filter you forgot in `WHERE`.
+The shell commands were honest, so what changes when application code — pooled sessions, parameterised Cypher and retries — is the thing knocking on Bolt? The driver adds courtesy, not guarantees: a pool so connections are reused, `executeRead` for read work units and `executeWrite` for transactional writes with caller-visible retries on conflict, and result records you map by alias. It cannot make a scan a seek ([[databases/engines/neo4j/04-indexes|lesson 04]]'s index does), cannot make an unguarded `MERGE` race-safe (the unique constraint does), and cannot invent the cancelled filter you forgot in `WHERE`.
 
 **Reference correction, stated in-lesson as required:** the folded reference's Node section teaches `session.writeTransaction(tx => tx.run(...))`. That is the older driver shape. Current `neo4j-driver` teaches **`session.executeWrite(...)`** (and `executeRead(...)` for reads), where the work function receives a transaction and must return its promise of results — the shape this lesson writes, with the older spelling named once as superseded and queued live. (Python's driver spells the same pair snake-case, `execute_write`/`execute_read`; modelled, likewise queued.)
 
@@ -37,12 +37,12 @@ The shell commands were honest, so what changes when application code — pooled
 
 Think of each application copy as a waiter with a small tray of order pads (its session pool). The kitchen (Neo4j) serves pads over the Bolt hatch, one pad at a time per waiter. `executeWrite` is handing over one pad with the whole order-cluster written on it — customer, order slip, dish line — to be stamped together or not at all; `executeRead` is a pad for questions only, no stamps allowed. Parameters are the values written in the pad's blank boxes rather than sung from memory, so a customer's name can never be misheard as an instruction to the kitchen.
 
-**Where the picture stops working.** Trays do not change kitchen rules. A pad with five figures glued into its sentences can still shout a wrong order (string-built Cypher, worked example 4), a rushed pad still reads yesterday's board if routing says so (lesson 07, Enterprise), and no tray size creates the index the kitchen never kept. The worked examples price the courtesy — trips, records, claimed connections — and leave the rules where the server put them.
+**Where the picture stops working.** Trays do not change kitchen rules. A pad with five figures glued into its sentences can still shout a wrong order (string-built Cypher, worked example 4), a rushed pad still reads yesterday's board if routing says so ([[databases/engines/neo4j/07-replication-and-scaling|lesson 07]], Enterprise), and no tray size creates the index the kitchen never kept. The worked examples price the courtesy — trips, records, claimed connections — and leave the rules where the server put them.
 
 ## Where we stopped
 <!-- bite: 278314a8-7e97-4d28-b4ef-5f169caadfde -->
 
-Lesson 09 ended with the server panel read in model: plans at $6$-against-$1$, cache at $750$ of $1000$, $250$ connections claimed of a stated $1000$. This closing lesson connects that panel to the code that has been knocking since lesson 01, driver spellings named and queued, counts modelled.
+[[databases/engines/neo4j/09-operating-it|Lesson 09]] ended with the server panel read in model: plans at $6$-against-$1$, cache at $750$ of $1000$, $250$ connections claimed of a stated $1000$. This closing lesson connects that panel to the code that has been knocking since [[databases/engines/neo4j/01-installing-neo4j-and-connecting|lesson 01]], driver spellings named and queued, counts modelled.
 
 ## Terms used in this lesson
 <!-- bite: 80bb9713-c2e1-4cdc-853f-f0e0dde36648 -->
@@ -81,7 +81,7 @@ try {
 }
 ```
 
-The pool is per process: copies multiply it against lesson 09's ceiling, which section 4 budgets. `executeRead`'s transaction cannot write; the server side of that promise is the driver's routing courtesy, the honesty underneath unchanged from cypher-shell.
+The pool is per process: copies multiply it against [[databases/engines/neo4j/09-operating-it|lesson 09]]'s ceiling, which section 4 budgets. `executeRead`'s transaction cannot write; the server side of that promise is the driver's routing courtesy, the honesty underneath unchanged from cypher-shell.
 
 ## 2. executeWrite: the followUser pattern, adapted and corrected
 <!-- bite: 2ee9e70f-4ef3-4b20-8246-8750f2a913f9 -->
@@ -101,7 +101,7 @@ await session.executeWrite(async (tx) => {
 });
 ```
 
-Modelled landing: Order nodes $8 \to 9$, `PLACED` $8 \to 9$, `CONTAINS` $8 \to 9$ — one pad, stamped together or, on conflict or error, not at all (lesson 05's promise, driver-clothed). Guarded portions (lesson 05) compose inside the same work unit: match the dish with its `WHERE portionsLeft >= $quantity` before creating.
+Modelled landing: Order nodes $8 \to 9$, `PLACED` $8 \to 9$, `CONTAINS` $8 \to 9$ — one pad, stamped together or, on conflict or error, not at all ([[databases/engines/neo4j/05-transactions-and-concurrency|lesson 05]]'s promise, driver-clothed). Guarded portions ([[databases/engines/neo4j/05-transactions-and-concurrency|lesson 05]]) compose inside the same work unit: match the dish with its `WHERE portionsLeft >= $quantity` before creating.
 
 ## 3. Records in, values out: mapping without losing zeros
 <!-- bite: c6550408-cb59-43bd-9fdf-3c848aee8d0b -->
@@ -130,16 +130,16 @@ const rows = await session.executeRead(async (tx) => {
 ## 4. Pools against the ceiling, from the code side
 <!-- bite: a1087573-cb0d-4620-ad6a-35ad180f5770 -->
 
-Lesson 09 budgeted the server side; the backend side names the claimants the same way: copies times their driver pool size, plus workers with pools of their own, against the stated ceiling. The modelled shape shared with worked example 1: $4$ copies at pool $50$ plus a worker at $50$ claim $250$ of a stated $1000$.
+[[databases/engines/neo4j/09-operating-it|Lesson 09]] budgeted the server side; the backend side names the claimants the same way: copies times their driver pool size, plus workers with pools of their own, against the stated ceiling. The modelled shape shared with worked example 1: $4$ copies at pool $50$ plus a worker at $50$ claim $250$ of a stated $1000$.
 
-Two code-side disciplines keep the sum honest. Sessions are borrowed and always closed (`finally`, section 1) — a leaked session is a leaked connection the ceiling still counts. And `executeWrite` retries on transaction conflicts are the caller's business (lesson 05): the driver's work unit makes retrying *possible* cleanly; deciding what a fresh read should change remains application logic, written where the portions guard lives.
+Two code-side disciplines keep the sum honest. Sessions are borrowed and always closed (`finally`, section 1) — a leaked session is a leaked connection the ceiling still counts. And `executeWrite` retries on transaction conflicts are the caller's business ([[databases/engines/neo4j/05-transactions-and-concurrency|lesson 05]]): the driver's work unit makes retrying *possible* cleanly; deciding what a fresh read should change remains application logic, written where the portions guard lives.
 
 ## Worked example 1: the backend's connection claim
 <!-- bite: b228d069-b7c9-4e3c-a413-239fbf3d63d5 -->
 
 **Formula.** Claimed $=$ copies $\times$ pool $+$ worker pool $= 4 \times 50 + 50$; headroom $=$ stated ceiling $-$ claimed.
 
-**Knowns:** stated server ceiling $1000$ (lesson 09). Modelled backend: $4$ copies pooling $50$, $1$ worker pooling $50$. Driver shapes written-not-run.
+**Knowns:** stated server ceiling $1000$ ([[databases/engines/neo4j/09-operating-it|lesson 09]]). Modelled backend: $4$ copies pooling $50$, $1$ worker pooling $50$. Driver shapes written-not-run.
 
 **Want:** claimed and headroom $= ?$
 
@@ -154,7 +154,7 @@ Headroom:
 
 $$1000 - 250 = \mathbf{750}$$
 
-$250$ connections claimed, $750$ spare — against the *stated* ceiling, with the live queue carrying real pool behaviour (checkout waits, bookmark routing counts) on the installed driver. The discipline priced here is lesson 09's sum from the code's side: pools are per process and multiply per copy, so the budget is written before the copies are, sessions closed in `finally` without exception.
+$250$ connections claimed, $750$ spare — against the *stated* ceiling, with the live queue carrying real pool behaviour (checkout waits, bookmark routing counts) on the installed driver. The discipline priced here is [[databases/engines/neo4j/09-operating-it|lesson 09]]'s sum from the code's side: pools are per process and multiply per copy, so the budget is written before the copies are, sessions closed in `finally` without exception.
 
 ![Bars show a modelled backend claiming 250 connections against a stated limit of 1000 with 750 headroom.](images/neo-10-pool-budget.svg)
 
@@ -174,7 +174,7 @@ $250$ connections claimed, $750$ spare — against the *stated* ceiling, with th
 
 $$\text{Orders: } 8 \to \mathbf{9}, \qquad \text{PLACED: } 8 \to \mathbf{9}, \qquad \text{CONTAINS: } 8 \to \mathbf{9}$$
 
-All three moves happen inside one `executeWrite`: if the dish guard or a rival's commit refuses the transaction, the pad lands $0$ of the three (lesson 05). That atomic landing — not the tally — is what the backend buys over lesson 01's statement-at-a-time shell. The older `writeTransaction` spelling would have promised the same landing in its day; this subject writes the current `executeWrite` and labels the correction, per section 2.
+All three moves happen inside one `executeWrite`: if the dish guard or a rival's commit refuses the transaction, the pad lands $0$ of the three ([[databases/engines/neo4j/05-transactions-and-concurrency|lesson 05]]). That atomic landing — not the tally — is what the backend buys over [[databases/engines/neo4j/01-installing-neo4j-and-connecting|lesson 01]]'s statement-at-a-time shell. The older `writeTransaction` spelling would have promised the same landing in its day; this subject writes the current `executeWrite` and labels the correction, per section 2.
 
 ![A flow shows a parameterised executeWrite matching customer and dish then creating order nine with PLACED and CONTAINS links.](images/neo-10-write-pattern.svg)
 
@@ -229,18 +229,18 @@ The count difference is the safety difference: fixed text is cacheable, reviewab
 
 1. **Carrying the older writeTransaction spelling into new code.** The reference's `session.writeTransaction` is superseded by `executeWrite`/`executeRead` in current drivers (section 2's correction). Both may be found in old code; new backend work writes the current pair and labels the difference.
 2. **Building Cypher by string concatenation.** Glued values carry $0$ parameters and every call is new, unsafe text (worked example 4). Parameters beside fixed text, always.
-3. **Leaking sessions on the error path.** A session not closed in `finally` keeps its pooled connection claimed against lesson 09's ceiling. The pool sum assumes disciplined borrowing.
+3. **Leaking sessions on the error path.** A session not closed in `finally` keeps its pooled connection claimed against [[databases/engines/neo4j/09-operating-it|lesson 09]]'s ceiling. The pool sum assumes disciplined borrowing.
 4. **Sizing pools by copy, forgetting copies.** One copy's pool of $50$ is innocent; twelve copies claim $600$ before workers (worked example 1's multiplication at scale). Budget the product.
 5. **Losing zero rows in record mapping.** Inner patterns drop Musa and Ngozi silently (worked example 3). Where the business needs zeros, `OPTIONAL MATCH` and check the record count is $5$.
-6. **Expecting executeWrite to decide for you.** The work unit makes conflicts retryable, not decided. Re-read portions, re-apply the guard (lesson 05), then retry — the logic is yours, the landing is atomic.
+6. **Expecting executeWrite to decide for you.** The work unit makes conflicts retryable, not decided. Re-read portions, re-apply the guard ([[databases/engines/neo4j/05-transactions-and-concurrency|lesson 05]]), then retry — the logic is yours, the landing is atomic.
 
 ## Limits: where this lesson bends
 <!-- bite: 05a8085a-8508-403f-ad60-64c0e54d8b53 -->
 
 - **No driver was run for this subject.** Session, `executeRead`/`executeWrite` and record shapes follow the current `neo4j-driver` JavaScript spellings (Python snake-case noted), labelled written-not-run and queued for the first live backend run: pool waiting behaviour, exact retry counts and bookmark threading are that run's to confirm.
 - **The reference's driver example is corrected, not carried.** §6.5's `writeTransaction` and its `followUser` transaction are taught as adapted history; the `PLACED`/`CONTAINS` write here uses `executeWrite` with the correction stated in-lesson.
-- **Connection ceilings are stated models.** $1000$ here is the teaching ceiling priced against in lessons 09–10, not a driver default claimed from observation. Read your server's limit and your driver's pool defaults live.
-- **Enterprise routing is bookmark-shaped honesty.** Causal bookmarks (lesson 07) thread through sessions only if application code carries them between requests. Single-server Community runs need no threading; cluster backends must not drop the token.
+- **Connection ceilings are stated models.** $1000$ here is the teaching ceiling priced against in [[databases/engines/neo4j/09-operating-it|lesson 09]]–[[databases/engines/neo4j/10-from-a-backend|lesson 10]], not a driver default claimed from observation. Read your server's limit and your driver's pool defaults live.
+- **Enterprise routing is bookmark-shaped honesty.** Causal bookmarks ([[databases/engines/neo4j/07-replication-and-scaling|lesson 07]]) thread through sessions only if application code carries them between requests. Single-server Community runs need no threading; cluster backends must not drop the token.
 
 ## Check your understanding
 <!-- bite: 6c52bd04-ec40-4950-9464-422479564a5c -->
@@ -385,4 +385,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 061441e2-4bf2-42f4-aac3-961c434ca818 -->
 
-**Level:** Intermediate. Lesson 10 of the Neo4j subject, closing it. Covers `neo4j-driver` session shapes with `executeRead`/`executeWrite`, parameterised Cypher throughout, result-record mapping with zero rows kept (five records summing to 21900), and backend pool budgeting against the stated server ceiling (250 claimed of 1000). Folded from the former NoSQL reference §6.5 (Node driver session and the `followUser` write pattern), adapted to a Mama Put `PLACED`/`CONTAINS` order write and credited here in plain text rather than copied — **with the ageing-shape correction stated in-lesson:** §6.5's `session.writeTransaction` is the older driver shape; current `neo4j-driver` teaches `executeWrite`/`executeRead`, which this lesson writes. **Written-not-run:** no `neo4j:5` image was present locally and nothing was pulled or installed, so every driver shape is written-not-run and queued live; landing counts, record sums and pool arithmetic are asserted by the Python model in `scripts/diagrams/db_engines_neo4j.py`.
+**Level:** Intermediate. Part of the Neo4j subject, closing it. Covers `neo4j-driver` session shapes with `executeRead`/`executeWrite`, parameterised Cypher throughout, result-record mapping with zero rows kept (five records summing to 21900), and backend pool budgeting against the stated server ceiling (250 claimed of 1000). Folded from the former NoSQL reference §6.5 (Node driver session and the `followUser` write pattern), adapted to a Mama Put `PLACED`/`CONTAINS` order write and credited here in plain text rather than copied — **with the ageing-shape correction stated in-lesson:** §6.5's `session.writeTransaction` is the older driver shape; current `neo4j-driver` teaches `executeWrite`/`executeRead`, which this lesson writes. **Written-not-run:** no `neo4j:5` image was present locally and nothing was pulled or installed, so every driver shape is written-not-run and queued live; landing counts, record sums and pool arithmetic are asserted by the Python model in `scripts/diagrams/db_engines_neo4j.py`.

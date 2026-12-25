@@ -9,7 +9,7 @@ id: ecfec4cb-acfa-4561-9469-35ef21cb6a6c
 ## Before you start
 <!-- bite: ec93b3b6-5e72-4ea0-b07c-1c1916343c97 -->
 
-You have lesson 18's complete Market Maze and lesson 12's shipping flow (presets, local HTTP test, zip root rule, itch page). [[game-development/23-graphics-for-games-1-the-3d-frame-budget|Core lesson 23]] covered draw calls and instancing; this lesson applies them.
+You have [[game-development/engines/godot/18-the-shopping-list-and-the-clock|lesson 18]]'s complete Market Maze and [[game-development/engines/godot/12-shipping-rooftop-runner|lesson 12]]'s shipping flow (presets, local HTTP test, zip root rule, itch page). [[game-development/23-graphics-for-games-1-the-3d-frame-budget|Core lesson 23]] covered draw calls and instancing; this lesson applies them.
 
 After this lesson you will be able to:
 
@@ -24,11 +24,11 @@ Why do 126 little meshes cost so much?
 
 ![Instancing: many copies of one mesh drawn in a single call, one per instance instead of one call per object](../../images/gd3-instancing.svg)
 
-Lesson 14 built every stall as body + collision + mesh + awning: correct, simple, and roughly 126 draw calls for the market alone — one per mesh, before crates, goat, items and player. A draw call is the CPU handing one object to the GPU; 126 tiny ones cost more in hand-off overhead than 2 big ones. **Instancing** draws many copies of one mesh in a single call: a `MultiMesh` holds the mesh plus a list of transforms, and one `MultiMeshInstance3D` node draws them all.
+[[game-development/engines/godot/14-the-market-from-a-map|Lesson 14]] built every stall as body + collision + mesh + awning: correct, simple, and roughly 126 draw calls for the market alone — one per mesh, before crates, goat, items and player. A draw call is the CPU handing one object to the GPU; 126 tiny ones cost more in hand-off overhead than 2 big ones. **Instancing** draws many copies of one mesh in a single call: a `MultiMesh` holds the mesh plus a list of transforms, and one `MultiMeshInstance3D` node draws them all.
 
 Physics does not care: stall collision bodies stay exactly as they are. MultiMesh is purely the drawing.
 
-This is the one optimisation a market this size needs: the stalls go from 126 draw calls to 2. The profiler shows the frame before and after it, and then Market Maze goes on itch.io beside Rooftop Runner, the way lesson 12 did it.
+This is the one optimisation a market this size needs: the stalls go from 126 draw calls to 2. The profiler shows the frame before and after it, and then Market Maze goes on itch.io beside Rooftop Runner, the way [[game-development/engines/godot/12-shipping-rooftop-runner|lesson 12]] did it.
 
 ## Terms used in this lesson
 <!-- bite: 7d839579-90ae-47d5-8c90-4ca4ed6ebf74 -->
@@ -100,9 +100,9 @@ func _build_visuals() -> void:
 	add_child(awnings_node)
 ```
 
-Three rules in that order — format, mesh, **then** `instance_count`, then transforms — because setting the count allocates the transform array; setting transforms before the count throws them away. The tradeoff is visible: all stalls now share one colour and all awnings another (lesson 14's six-material variety is gone). The upgrade path is `use_colors = true` on the MultiMesh plus `set_instance_color()` per instance — one draw call, per-instance colours. Try it if the single colour bothers you.
+Three rules in that order — format, mesh, **then** `instance_count`, then transforms — because setting the count allocates the transform array; setting transforms before the count throws them away. The tradeoff is visible: all stalls now share one colour and all awnings another ([[game-development/engines/godot/14-the-market-from-a-map|lesson 14]]'s six-material variety is gone). The upgrade path is `use_colors = true` on the MultiMesh plus `set_instance_color()` per instance — one draw call, per-instance colours. Try it if the single colour bothers you.
 
-One setting first, before measuring: the project viewport is still Rooftop Runner's 640 × 352. For a 3D game, set **Project Settings → Display → Window**: Viewport Width 960, Height 540, Window Width Override 1280, Height Override 720. (This changes the project, not the already-exported Rooftop Runner build from lesson 12.)
+One setting first, before measuring: the project viewport is still Rooftop Runner's 640 × 352. For a 3D game, set **Project Settings → Display → Window**: Viewport Width 960, Height 540, Window Width Override 1280, Height Override 720. (This changes the project, not the already-exported Rooftop Runner build from [[game-development/engines/godot/12-shipping-rooftop-runner|lesson 12]].)
 
 Save, press **F6**, and re-read the draw-call monitor.
 
@@ -111,11 +111,11 @@ Save, press **F6**, and re-read the draw-call monitor.
 ## Step 3: export Market Maze without clobbering Rooftop Runner
 <!-- bite: 9c3b5460-166a-418c-895a-7bd792952da8 -->
 
-Reuse lesson 12's flow with one difference: the existing `Web` preset points at `build/web/`, which holds Rooftop Runner's upload. In **Project → Export**:
+Reuse [[game-development/engines/godot/12-shipping-rooftop-runner|lesson 12]]'s flow with one difference: the existing `Web` preset points at `build/web/`, which holds Rooftop Runner's upload. In **Project → Export**:
 
-1. Select the `Web` preset, set **Application → Product Name** to `Market Maze` if the preset asks, and change the export path to `build/market-web/index.html`. (Or duplicate the preset as `Market Web` — either way, Rooftop Runner's files stay where lesson 12 left them.)
-2. Confirm **Variant → Thread Support** is still unticked (it carried over from lesson 12's preset).
-3. **Export Project**, then serve and test as in lesson 12: `python3 -m http.server 8000 --directory build/market-web`, play a full round at `http://localhost:8000`.
+1. Select the `Web` preset, set **Application → Product Name** to `Market Maze` if the preset asks, and change the export path to `build/market-web/index.html`. (Or duplicate the preset as `Market Web` — either way, Rooftop Runner's files stay where [[game-development/engines/godot/12-shipping-rooftop-runner|lesson 12]] left them.)
+2. Confirm **Variant → Thread Support** is still unticked (it carried over from [[game-development/engines/godot/12-shipping-rooftop-runner|lesson 12]]'s preset).
+3. **Export Project**, then serve and test as in [[game-development/engines/godot/12-shipping-rooftop-runner|lesson 12]]: `python3 -m http.server 8000 --directory build/market-web`, play a full round at `http://localhost:8000`.
 4. Zip the **contents** of `build/market-web` (index.html at the zip root) as `market-maze-web.zip`.
 5. On itch.io, create a new project page `Market Maze`, upload the zip with "played in the browser" ticked, embed size **1280 × 720**, cover screenshot from the overhead market view, visibility Draft → test in a private window → Public.
 
@@ -134,7 +134,7 @@ Reuse lesson 12's flow with one difference: the existing `Web` preset points at 
 
 $$63 \times 2 - 2 = 124$$
 
-About **124 fewer draw calls** every frame — the stall visuals went from 126 draws to 2, while collision bodies (which are not draws at all) did not change. On a small market a laptop will not notice; the habit — measure, instance the repeated thing, measure again — is the same one core lesson 23 teaches for a thousand-object scene.
+About **124 fewer draw calls** every frame — the stall visuals went from 126 draws to 2, while collision bodies (which are not draws at all) did not change. On a small market a laptop will not notice; the habit — measure, instance the repeated thing, measure again — is the same one [[game-development/23-graphics-for-games-1-the-3d-frame-budget|core lesson 23]] teaches for a thousand-object scene.
 
 ## Your project so far
 <!-- bite: 96e63dc5-65d5-4ff2-b458-85452cfd47e9 -->
@@ -193,7 +193,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Model answer: instancing only changed the drawing. The 63 `StaticBody3D` collision bodies and their shapes from lesson 14 are untouched — MultiMeshInstance3D has no collision of its own and never had any; the bodies were always separate nodes that physics tests independently of what is drawn.
+   Model answer: instancing only changed the drawing. The 63 `StaticBody3D` collision bodies and their shapes from [[game-development/engines/godot/14-the-market-from-a-map|lesson 14]] are untouched — MultiMeshInstance3D has no collision of its own and never had any; the bodies were always separate nodes that physics tests independently of what is drawn.
 
    </details>
 
@@ -208,5 +208,5 @@ You're done when the profiler shows the drop you predicted, Market Maze plays on
 <!-- bite: 24b5f23e-3510-4986-9b78-074aec0a0195 -->
 
 - **Not run yet:** written from memory of Godot 4 and not run in the editor, so menu names and exact monitor labels may differ a little between versions. The `MultiMesh` calls were checked against the Godot stable docs on 2026-12-12; the stall count (63) is counted from `market.txt`.
-- **Level:** beginner. Lesson 19 of [[game-development/engines/godot/index|Godot]].
+- **Level:** beginner. Part of [[game-development/engines/godot/index|Godot]].
 - **Written:** 2026-12-12.

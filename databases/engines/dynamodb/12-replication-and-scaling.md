@@ -21,7 +21,7 @@ You need:
 3. trace a write through a stream record to a consumer checkpoint, as a labelled model;
 4. state precisely what Global Tables add across regions, and that DynamoDB Local does not have them, so no local run can prove the behaviour.
 
-**How to study it:** keep the word modelled in front of every number here. This is the subject's most service-heavy lesson and its least runnable one, by design and by the honesty rules of lesson 01.
+**How to study it:** keep the word modelled in front of every number here. This is the subject's most service-heavy lesson and its least runnable one, by design and by the honesty rules of [[databases/engines/dynamodb/01-installing-dynamodb-local-and-connecting|lesson 01]].
 
 ## What replication and scaling in DynamoDB are
 <!-- bite: e8e9ed47-6b26-4542-8d1b-6306dde21cd1 -->
@@ -33,18 +33,18 @@ One table on one laptop taught the shapes, so how does the service spread Mama P
 
 Think of the cold store grown to a chain. Each cabinet, a partition, sits in some warehouse by hash label, and the chain's head office lends staff from quiet warehouses to a busy one at lunch, adaptive capacity in aprons. Streams are the chain's fax log: every slip change is faxed in order to whoever subscribed. Global Tables are the other branches keeping their own cabinets in step, each branch's copy a moment behind the head office's, never a committee voting on the truth.
 
-**Where the picture stops working.** Real branches re-count stock and argue. The service's replication is timed by its own machinery, its lag windows move, and Local contains no chain at all, just the rehearsal counter from lesson 01. Every lag figure in this lesson is a labelled model trace, not a measurement, and the honest sentence is the one that says so every time.
+**Where the picture stops working.** Real branches re-count stock and argue. The service's replication is timed by its own machinery, its lag windows move, and Local contains no chain at all, just the rehearsal counter from [[databases/engines/dynamodb/01-installing-dynamodb-local-and-connecting|lesson 01]]. Every lag figure in this lesson is a labelled model trace, not a measurement, and the honest sentence is the one that says so every time.
 
 ## Where we stopped
 <!-- bite: bf1af8f6-fd7b-44ea-aa39-ec13a14da9f5 -->
 
-Lesson 10 priced items inside partitions and named adaptive smoothing without banking its constants. This lesson follows those partitions outward: spread across a modelled fleet, a hot partition borrowing modelled slack, writes fanning out to a modelled stream, and copies landing in modelled regions.
+[[databases/engines/dynamodb/10-how-it-stores-data-1|Lesson 10]] priced items inside partitions and named adaptive smoothing without banking its constants. This lesson follows those partitions outward: spread across a modelled fleet, a hot partition borrowing modelled slack, writes fanning out to a modelled stream, and copies landing in modelled regions.
 
 ## Terms used in this lesson
 <!-- bite: 168ffd5d-4e05-4fac-bccf-dba727d0ac61 -->
 
 1. **Partition spread**: This is the distribution of items across partitions by hashing partition keys. Distinct keys spread; one shared key concentrates by design.
-2. **Adaptive capacity**: This is the service behaviour lending a hot partition spare throughput over time. Lesson 10 named it; this lesson models it in abstract units only.
+2. **Adaptive capacity**: This is the service behaviour lending a hot partition spare throughput over time. [[databases/engines/dynamodb/10-how-it-stores-data-1|Lesson 10]] named it; this lesson models it in abstract units only.
 3. **Stream**: This is the per-table change feed of item writes, put, update and delete records consumers read through shard iterators. Local's stream behaviour differs or is absent, queued live.
 4. **Shard iterator**: This is the resumable position token a stream consumer carries through a shard, checkpointed after handling, advanced record by record.
 5. **Global Table**: This is a multi-region replication feature of the AWS service, absent in DynamoDB Local. Replica regions trail the primary inside a lag window.
@@ -53,17 +53,17 @@ Lesson 10 priced items inside partitions and named adaptive smoothing without ba
 ## 1. Hashing spreads keys; shared keys concentrate
 <!-- bite: 8b4c2c36-6fbf-4661-b47c-22caaf3429fb -->
 
-The service hashes the partition key to choose the partition; the hash function is undisclosed, so the spread counts here come from a stated Python stand-in, md5 over the key modulo $4$ modelled partitions. Over the seed's $18$ distinct partition keys the model places $3$, $6$, $8$ and $9$ of the $26$ items across its four modelled partitions, worked example 1, and lesson 10 counted the same model by distinct keys at $2$, $6$, $5$ and $5$ PKs. Neither set of numbers is an AWS observation. What the model proves is the transferable shape: ten customer and dish keys plus seven payment order keys cannot occupy one partition under any sane hash, while Ada's $4$ items necessarily share hers. Scaling out, in this engine, is the service adding partitions behind the same API, and scaling pain is concentrated keys, never table size as such.
+The service hashes the partition key to choose the partition; the hash function is undisclosed, so the spread counts here come from a stated Python stand-in, md5 over the key modulo $4$ modelled partitions. Over the seed's $18$ distinct partition keys the model places $3$, $6$, $8$ and $9$ of the $26$ items across its four modelled partitions, worked example 1, and [[databases/engines/dynamodb/10-how-it-stores-data-1|lesson 10]] counted the same model by distinct keys at $2$, $6$, $5$ and $5$ PKs. Neither set of numbers is an AWS observation. What the model proves is the transferable shape: ten customer and dish keys plus seven payment order keys cannot occupy one partition under any sane hash, while Ada's $4$ items necessarily share hers. Scaling out, in this engine, is the service adding partitions behind the same API, and scaling pain is concentrated keys, never table size as such.
 
 ## 2. Hot partitions and adaptive borrowing, modelled
 <!-- bite: 67b5be23-fa92-45f8-bef0-1ebae1df8e28 -->
 
-Give Chioma's partition a lunch-rush modelled demand of $300$ abstract read units per second against a modelled $100$ budget for its partition, excess $200$, and let the model lend the excess from quiet partitions over time, worked example 2. That sentence is the whole honest content available without a service account: adaptive capacity exists as documented behaviour, its windows and ceilings move service-side, and Local cannot demonstrate it. The design responses that do not depend on constants are taught as the durable craft: spread write-heavy keys by design where a pattern allows, such as time-bucketed order keys for a celebrity-scale customer, read strongly only where the question pays, and monitor concentration with lesson 14's contributor signals rather than hoping the lending arrives.
+Give Chioma's partition a lunch-rush modelled demand of $300$ abstract read units per second against a modelled $100$ budget for its partition, excess $200$, and let the model lend the excess from quiet partitions over time, worked example 2. That sentence is the whole honest content available without a service account: adaptive capacity exists as documented behaviour, its windows and ceilings move service-side, and Local cannot demonstrate it. The design responses that do not depend on constants are taught as the durable craft: spread write-heavy keys by design where a pattern allows, such as time-bucketed order keys for a celebrity-scale customer, read strongly only where the question pays, and monitor concentration with [[databases/engines/dynamodb/14-operating-it-1|lesson 14]]'s contributor signals rather than hoping the lending arrives.
 
 ## 3. Streams: the change feed
 <!-- bite: 023c8f93-6544-46b0-8b26-da0276dff65e -->
 
-With streams enabled on the service shape, each write emits a record carrying the item's keys and, per the configured view, its new image, old image, or both, ordered within a shard. Consumers hold a shard iterator, read records in batches, handle them, and checkpoint by advancing the iterator, so a crashed consumer resumes and replays rather than losing the change, the at-least-once discipline lesson 16 builds its worker on. Loading the seed's $26$ items with streams on would emit $26$ modelled records in the Python model, worked example 3. In DynamoDB Local, streams behave differently or are absent, version-dependently: this subject models the service feed in Python, labels every stream claim verify-on-first-live-run, and teaches consumers against records, not against a local stream that may not exist on your build.
+With streams enabled on the service shape, each write emits a record carrying the item's keys and, per the configured view, its new image, old image, or both, ordered within a shard. Consumers hold a shard iterator, read records in batches, handle them, and checkpoint by advancing the iterator, so a crashed consumer resumes and replays rather than losing the change, the at-least-once discipline [[databases/engines/dynamodb/16-from-a-backend-1|lesson 16]] builds its worker on. Loading the seed's $26$ items with streams on would emit $26$ modelled records in the Python model, worked example 3. In DynamoDB Local, streams behave differently or are absent, version-dependently: this subject models the service feed in Python, labels every stream claim verify-on-first-live-run, and teaches consumers against records, not against a local stream that may not exist on your build.
 
 ## 4. Global Tables: regions, service-only
 <!-- bite: 409a3d1d-76f3-46a7-99b0-40c77f428cc2 -->
@@ -92,7 +92,7 @@ $$\begin{aligned}
 \text{check} &: 3 + 6 + 8 + 9 = 26 &&\text{equals the seed item count}
 \end{aligned}$$
 
-The Python model spreads the seed as $\mathbf{3}$, $\mathbf{6}$, $\mathbf{8}$ and $\mathbf{9}$ items, summing to the full $\mathbf{26}$. Unevenness is expected and harmless at this scale; the lesson is that distinct keys spread under any hash while Ada's $4$ items stay glued to partition `CUSTOMER#1`'s modelled home, which is where lesson 10's ceiling conversation begins.
+The Python model spreads the seed as $\mathbf{3}$, $\mathbf{6}$, $\mathbf{8}$ and $\mathbf{9}$ items, summing to the full $\mathbf{26}$. Unevenness is expected and harmless at this scale; the lesson is that distinct keys spread under any hash while Ada's $4$ items stay glued to partition `CUSTOMER#1`'s modelled home, which is where [[databases/engines/dynamodb/10-how-it-stores-data-1|lesson 10]]'s ceiling conversation begins.
 
 ![Modelled spread of 26 seed items across four partitions under a Python hash only.](images/dy-07-partition-spread.svg)
 
@@ -115,7 +115,7 @@ $$\begin{aligned}
 &= 200 &&\text{abstract units per second}
 \end{aligned}$$
 
-The model excess is $\mathbf{200}$ abstract units per second, the amount adaptive borrowing would absorb in the trace or throttling would refuse without it. No AWS partition constant is quoted, because none is banked in this subject: lesson 10 named the behaviour, this trace gives it arithmetic shape, and lesson 14 watches for its failure signature in throttle metrics when a real table eventually runs.
+The model excess is $\mathbf{200}$ abstract units per second, the amount adaptive borrowing would absorb in the trace or throttling would refuse without it. No AWS partition constant is quoted, because none is banked in this subject: [[databases/engines/dynamodb/10-how-it-stores-data-1|lesson 10]] named the behaviour, this trace gives it arithmetic shape, and [[databases/engines/dynamodb/14-operating-it-1|lesson 14]] watches for its failure signature in throttle metrics when a real table eventually runs.
 
 ![Adaptive capacity model showing hot demand exceeding a modelled partition budget by 200.](images/dy-07-adaptive-capacity.svg)
 
@@ -137,7 +137,7 @@ $$\begin{aligned}
 \text{records} &= 26 &&\text{one per modelled seed write}
 \end{aligned}$$
 
-The model emits $\mathbf{26}$ stream records for the seed load, each carrying its item's keys and images per the configured view. A consumer handling a batch of $3$ modelled records and checkpointing advances its shard iterator by $3$ positions in the model, lesson 16's worker arithmetic. None of this was read from a Local stream run; the feed shape is the service's documented form, queued for first live verification.
+The model emits $\mathbf{26}$ stream records for the seed load, each carrying its item's keys and images per the configured view. A consumer handling a batch of $3$ modelled records and checkpointing advances its shard iterator by $3$ positions in the model, [[databases/engines/dynamodb/16-from-a-backend-1|lesson 16]]'s worker arithmetic. None of this was read from a Local stream run; the feed shape is the service's documented form, queued for first live verification.
 
 ![Streams modelled as a change feed emitting one record per seed write.](images/dy-07-streams-feed.svg)
 
@@ -161,7 +161,7 @@ $$\begin{aligned}
 \text{replica read in window} &= \text{stale} &&\text{pre-write value, modelled}
 \end{aligned}$$
 
-The trace holds $\mathbf{3}$ modelled copies, and a replica read inside the lag window answers $\mathbf{stale}$ in the model: portions $12$ where the primary already holds $10$ after lesson 08's take. That single stale answer is the whole multi-region reading discipline lesson 16 inherits: route read-your-own-write to the primary path or accept eventual regional truth, and never discover the window in production.
+The trace holds $\mathbf{3}$ modelled copies, and a replica read inside the lag window answers $\mathbf{stale}$ in the model: portions $12$ where the primary already holds $10$ after [[databases/engines/dynamodb/08-transactions-and-concurrency-1|lesson 08]]'s take. That single stale answer is the whole multi-region reading discipline [[databases/engines/dynamodb/16-from-a-backend-1|lesson 16]] inherits: route read-your-own-write to the primary path or accept eventual regional truth, and never discover the window in production.
 
 ![Global Tables modelled across primary and replica regions with Local labelled absent.](images/dy-07-global-tables.svg)
 
@@ -179,9 +179,9 @@ The trace holds $\mathbf{3}$ modelled copies, and a replica read inside the lag 
 <!-- bite: 3b8ef718-1872-4d00-9426-d717dac3f4d0 -->
 
 - **No live multi-region run stands behind this lesson.** Partition placement, adaptive windows, stream delivery and Global Tables lag are service behaviours modelled in Python over the seed and queued for live verification; Local's absence from Global Tables is the one boundary asserted from the stand-in's known scope.
-- **Stream ordering is per shard, not per table promise.** Consumers must tolerate the documented ordering scope and handle records idempotently, lesson 16, because replay after a crash is the designed path, not an anomaly.
+- **Stream ordering is per shard, not per table promise.** Consumers must tolerate the documented ordering scope and handle records idempotently, [[databases/engines/dynamodb/16-from-a-backend-1|lesson 16]], because replay after a crash is the designed path, not an anomaly.
 - **Global Tables version rules belong to the service.** Conflict behaviour across regions follows the service's documented version in force at deployment, a first-live-run check, never a constant quoted here.
-- **Adaptive smoothing is not a capacity plan.** Provision at the honest baseline, lesson 10, and treat borrowed slack as weather, not climate.
+- **Adaptive smoothing is not a capacity plan.** Provision at the honest baseline, [[databases/engines/dynamodb/10-how-it-stores-data-1|lesson 10]], and treat borrowed slack as weather, not climate.
 
 ## Check your understanding
 <!-- bite: 0015ecd4-3020-4635-9ee1-8ac33c52c184 -->
@@ -325,4 +325,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: e299d67b-0f27-4b9f-b589-586b1ac3e0c3 -->
 
-**Level:** Intermediate. Lesson 12 of the DynamoDB subject, after [[databases/engines/dynamodb/10-how-it-stores-data-1|10 — How It Stores Data 1: Capacity Units and Partitions]] and [[databases/32-replication-and-scaling-1|Replication and Scaling]] in the databases subject. Covers AWS-side partition spreading as a labelled Python hash model, adaptive capacity in abstract units with no bankable constants, DynamoDB Streams as the change feed with shard-iterator checkpoints, and Global Tables modelled as service-only and absent in DynamoDB Local. The eventual-consistency slice folded from the former NoSQL reference §8.4 is credited in plain text rather than linked because that file is deleted at merge, and the lesson corrects any reading of it as a lag guarantee: lag windows here are model traces, quoted as such, never measured service constants. Written-not-run throughout: no Local image was present locally, nothing was pulled, no AWS account was called, stream behaviour in Local is flagged version-dependent and queued live, and every figure is asserted in Python in `scripts/diagrams/db_engines_dynamodb.py` before drawing.
+**Level:** Intermediate. Part of the DynamoDB subject, after [[databases/engines/dynamodb/10-how-it-stores-data-1|10 — How It Stores Data 1: Capacity Units and Partitions]] and [[databases/32-replication-and-scaling-1|Replication and Scaling]] in the databases subject. Covers AWS-side partition spreading as a labelled Python hash model, adaptive capacity in abstract units with no bankable constants, DynamoDB Streams as the change feed with shard-iterator checkpoints, and Global Tables modelled as service-only and absent in DynamoDB Local. The eventual-consistency slice folded from the former NoSQL reference §8.4 is credited in plain text rather than linked because that file is deleted at merge, and the lesson corrects any reading of it as a lag guarantee: lag windows here are model traces, quoted as such, never measured service constants. Written-not-run throughout: no Local image was present locally, nothing was pulled, no AWS account was called, stream behaviour in Local is flagged version-dependent and queued live, and every figure is asserted in Python in `scripts/diagrams/db_engines_dynamodb.py` before drawing.

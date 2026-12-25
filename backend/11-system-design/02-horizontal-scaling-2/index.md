@@ -226,7 +226,7 @@ Memory: 0 dishes. Redis: 6. Every deploy restarts every copy, so with state in m
 
 **Sticky sessions** are the other common answer: the load balancer sends each customer to the same copy every time, so memory seems to work. It helps a little and breaks often. A copy that restarts or is removed still loses its customers' state, the copies get uneven loads, and a counter like the rate limit is still split per copy. Use them when you can't move the state yet, not as the design.
 
-Look through the rest of a server for state the same way: files saved to the server's own disk (put them in object storage), a WebSocket connection to one copy (lesson 08's events reach every copy), and scheduled timers in memory (use section 10's job table).
+Look through the rest of a server for state the same way: files saved to the server's own disk (put them in object storage), a WebSocket connection to one copy ([[backend/11-system-design/08-event-driven-architecture-1/index|lesson 08]]'s events reach every copy), and scheduled timers in memory (use section 10's job table).
 
 **Lab:** these files are in `labs/typescript/` beside this lesson. From the vault root, `python3 labs/run.py horizontal-scaling-2/typescript` starts a throwaway Redis, runs the checks, and checks this page still shows the same code.
 

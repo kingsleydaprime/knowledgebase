@@ -92,7 +92,7 @@ The hard part of mechatronics is making the three worlds work together:
 ## From breadboard to product
 <!-- bite: 073df363-3e37-4364-ba2d-e6f8329883de -->
 
-Electronics are prototyped in stages, like the mechanical parts in lesson 27:
+Electronics are prototyped in stages, like the mechanical parts in [[engineering-design-and-prototyping/27-prototyping-and-testing-protocols|lesson 27]]:
 
 1. **Breadboard:** plug components together with jumper wires, no soldering. Quick to change.
 2. **Stripboard or perfboard:** soldered, more robust, for a working prototype.
@@ -195,6 +195,6 @@ You can describe a mechatronic system, choose sensors and actuators, work out AD
 
 **Level:** Intermediate. **Covers:** what mechatronics is, the sense-think-act loop, open and closed loop, sensors and actuators, the microcontroller's GPIO, ADC, PWM and buses, drivers and power budgets, integration problems, and prototyping electronics.
 
-**Where it sits:** lesson 26 of 42, in part 6 (detailed design).
+**Where it sits:** in part 6 (detailed design).
 
 **Source:** written from general engineering knowledge, because the SSG 532 lecture notes don't cover embedded electronics; it is on the official course outline. The worked numbers are checked by `scripts/diagrams/engineering_design.py`; the diagram comes from the same script.

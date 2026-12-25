@@ -30,7 +30,7 @@ Most of the contract is structural, exactly like an interface describing the sam
 
 Think of a class type as a staff badge template printed by one office. Any contractor whose badge carries the printed fields can enter, whatever coat they wear, which is structural typing. But the badge also carries a private hologram only that office issues: a home-printed card matching every printed field still fails at the door for want of the hologram.
 
-**Where the picture stops working.** A hologram is physical. The private-field requirement is a checker rule about declaration origin, checked only in typed code and invisible in the emitted JavaScript. Untyped callers sail past the door entirely, hologram or not, which lesson 13 collects.
+**Where the picture stops working.** A hologram is physical. The private-field requirement is a checker rule about declaration origin, checked only in typed code and invisible in the emitted JavaScript. Untyped callers sail past the door entirely, hologram or not, which [[languages/14-typescript/13-the-caveats-collected|lesson 13]] collects.
 
 ## Where we stopped
 <!-- bite: ea1af3fc-3227-4ac3-9e2c-a8b96aece3b0 -->
@@ -76,7 +76,7 @@ class DishCard {
 }
 ```
 
-Each parameter declares its field, its type and its assignment in one stroke. Lesson 01's emit probe showed the pattern's other half: `public` survives as a normal field in JavaScript, while `private` (the probes' `y`) refused outside reads at compile time and leaves a plain field at run time unless the native `#field` syntax is used. The modifier is a checker rule; the field is real.
+Each parameter declares its field, its type and its assignment in one stroke. [[languages/14-typescript/01-installing-and-setting-up-typescript|Lesson 01]]'s emit probe showed the pattern's other half: `public` survives as a normal field in JavaScript, while `private` (the probes' `y`) refused outside reads at compile time and leaves a plain field at run time unless the native `#field` syntax is used. The modifier is a checker rule; the field is real.
 
 ## Step 3: the nominal island, private fields
 <!-- bite: d0b15cea-5fdc-4030-80aa-884cf3b9154a -->
@@ -138,7 +138,7 @@ One step at a time. The public shape matches: `name` is a string as required. Th
 
 **What we know.** `constructor(public x: number, private y: number)` on a class `Pt`, compiled with tsc.
 
-One step at a time. The declaration combines parameter and field for both. Inside the class, both read freely. Outside, `p.x` reads as a number and compiles. `p.y` refuses: private, accessible only within the class. The emitted JavaScript (same family as lesson 01's probe) carries plain fields for both, because modifiers are erased.
+One step at a time. The declaration combines parameter and field for both. Inside the class, both read freely. Outside, `p.x` reads as a number and compiles. `p.y` refuses: private, accessible only within the class. The emitted JavaScript (same family as [[languages/14-typescript/01-installing-and-setting-up-typescript|lesson 01]]'s probe) carries plain fields for both, because modifiers are erased.
 
 **Answer: one line buys field, type and assignment; privacy is a checker rule over a real field.**
 

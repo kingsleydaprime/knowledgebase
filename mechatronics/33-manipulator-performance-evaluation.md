@@ -42,7 +42,7 @@ T_4 writes the forward kinematics as
 
 $$x = \sum_{i=1}^{n} l_i\cos q_i, \qquad y = \sum_{i=1}^{n} l_i\sin q_i$$
 
-with each qᵢ the **absolute** angle of link i, not a relative joint angle. That differs from lesson 30's cumulative angles, so in these tutorials take each qᵢ as the link's direction. It also makes the Jacobian column for link i simply (−lᵢ sin qᵢ, lᵢ cos qᵢ), like the parallel manipulator's.
+with each qᵢ the **absolute** angle of link i, not a relative joint angle. That differs from [[mechatronics/30-forward-and-inverse-kinematics|lesson 30]]'s cumulative angles, so in these tutorials take each qᵢ as the link's direction. It also makes the Jacobian column for link i simply (−lᵢ sin qᵢ, lᵢ cos qᵢ), like the parallel manipulator's.
 
 ## Seeing absolute angles
 <!-- bite: ab7d1c15-c578-40d6-9f64-57acfc06e169 -->
@@ -68,7 +68,7 @@ The reachable region lies inside the upper half-disc of radius $R_{\max} = 4.2$ 
 
 **Knowns:** total link length $3.2\ \text{m}$, all absolute angles in $[0^\circ, 180^\circ]$. **Want:** bound $= ?$
 
-**Put in the values:** $x \in [-3.2, 3.2]$, $y \in [0, 3.2]$, bound $= \tfrac12\pi \times 3.2^2 = \mathbf{16.1\ \text{m}^2}$. It is an *upper bound*: the ring/disc argument of lesson 30 plus the half-plane restriction. Quoting it as the workspace area (rather than its bound) is the slip — gaps and the $y = 0$ axis (next sections) shrink the true set.
+**Put in the values:** $x \in [-3.2, 3.2]$, $y \in [0, 3.2]$, bound $= \tfrac12\pi \times 3.2^2 = \mathbf{16.1\ \text{m}^2}$. It is an *upper bound*: the ring/disc argument of [[mechatronics/30-forward-and-inverse-kinematics|lesson 30]] plus the half-plane restriction. Quoting it as the workspace area (rather than its bound) is the slip — gaps and the $y = 0$ axis (next sections) shrink the true set.
 
 ![Worked example 1: upper half-disc workspace bound for total length 3.2 m is 16.1 square metres](images/robot-perf-ws.svg)
 
@@ -146,7 +146,7 @@ With ranges (180°, 150°, 160°, 170°, 180°, 180°) and the six link lengths:
 ## Manipulability at a pose
 <!-- bite: 73ae2509-453c-4d5d-8f33-913c74cb5a9c -->
 
-**Q3:** a 4-link arm, l = (1.0, 1.5, 1.0, 1.2) m, at q = (45°, 60°, 90°, 120°). The tutorial offers λ = det(J)², but J here is 2 × 4 and has no determinant, so use the general index from lesson 32:
+**Q3:** a 4-link arm, l = (1.0, 1.5, 1.0, 1.2) m, at q = (45°, 60°, 90°, 120°). The tutorial offers λ = det(J)², but J here is 2 × 4 and has no determinant, so use the general index from [[mechatronics/32-redundancy-and-singularities|lesson 32]]:
 
 $$w = \sqrt{\det(JJ^{T})}$$
 
@@ -182,7 +182,7 @@ For a two-link arm, $w = \sqrt{\det(JJ^T)} = |\sin\theta_2|$: zero when the arm 
 
 A **task-based performance index** scores the arm at the poses the task actually uses, rather than over its whole workspace. The manipulability at the task pose is a natural one: here **w = 2.12**.
 
-**Error propagation:** small joint errors δq move the hand by δx ≈ J δq — the Jacobian is the sensitivity, exactly as partial derivatives were in lesson 8. If every joint may be off by 0.01 rad, independently, the root-sum-square of each row gives
+**Error propagation:** small joint errors δq move the hand by δx ≈ J δq — the Jacobian is the sensitivity, exactly as partial derivatives were in [[mechatronics/08-measurement-uncertainty|lesson 8]]. If every joint may be off by 0.01 rad, independently, the root-sum-square of each row gives
 
 $$\delta x = 0.0169\ \text{m}, \qquad \delta y = 0.0125\ \text{m}, \qquad \lVert\delta\mathbf{x}\rVert = 0.021\ \text{m}$$
 
@@ -195,7 +195,7 @@ In the worst case, with every error pushing the same way, δx = Σ|J₁ₖ| × 0
 
 **Knowns:** one Jacobian row $(-0.8, -0.5, 0.3)\ \text{m/rad}$; every joint may err by $0.01\ \text{rad}$. **Want:** hand error root-sum-square and worst case $= ?$
 
-**Put in the values:** contributions $0.008, 0.005, 0.003\ \text{m}$; root-sum-square $= \sqrt{0.008^2 + 0.005^2 + 0.003^2} = \mathbf{0.0099\ \text{m}}$; worst case (all conspiring) $= (0.8 + 0.5 + 0.3) \times 0.01 = \mathbf{0.016\ \text{m}}$. Report both with their assumptions — lesson 8's discipline, now with Jacobian rows. The largest entry ($-0.8$, the longest lever) dominates either way: that entry is where encoder money goes.
+**Put in the values:** contributions $0.008, 0.005, 0.003\ \text{m}$; root-sum-square $= \sqrt{0.008^2 + 0.005^2 + 0.003^2} = \mathbf{0.0099\ \text{m}}$; worst case (all conspiring) $= (0.8 + 0.5 + 0.3) \times 0.01 = \mathbf{0.016\ \text{m}}$. Report both with their assumptions — [[mechatronics/08-measurement-uncertainty|lesson 8]]'s discipline, now with Jacobian rows. The largest entry ($-0.8$, the longest lever) dominates either way: that entry is where encoder money goes.
 
 ## Seeing worked example 5
 <!-- bite: 5d761e64-b4a6-4408-9bfb-a4e531147423 -->
@@ -229,7 +229,7 @@ For Q5's 3-D workspace, the same reasoning gives an upper bound: a sphere of rad
 ## Common pitfalls and traps
 <!-- bite: 5fc0ab53-3fe9-4d43-a17c-ece11270780a -->
 
-- **Mixing angle conventions.** T_4's qᵢ are absolute link angles; lesson 30's are relative joint angles.
+- **Mixing angle conventions.** T_4's qᵢ are absolute link angles; [[mechatronics/30-forward-and-inverse-kinematics|lesson 30]]'s are relative joint angles.
 - **Calling one pose's position a "volume".** One pose is one point; the workspace needs all poses.
 - **Trusting naive random sampling.** Uniform random joint angles barely reach the workspace edge and underestimate its size.
 - **Using det(J) for a non-square J.** Use √det(JJᵀ).
@@ -239,7 +239,7 @@ For Q5's 3-D workspace, the same reasoning gives an upper bound: a sphere of rad
 ## Limits: indices compare, they do not certify
 <!-- bite: f76c69c1-bb4d-4e88-966b-8d5b51d2aa90 -->
 
-- **Convention-bound numbers.** JPI in degrees/metre, $w$ mixing metres and radians, absolute vs relative angles (T_4 vs lesson 30): indices are comparable only inside one stated convention.
+- **Convention-bound numbers.** JPI in degrees/metre, $w$ mixing metres and radians, absolute vs relative angles (T_4 vs [[mechatronics/30-forward-and-inverse-kinematics|lesson 30]]): indices are comparable only inside one stated convention.
 - **Bounds are not estimates.** Half-disc and sphere bounds overshoot; Monte Carlo under-samples the rim from below. Report method with number, as Q5 demands.
 - **Pose-local scores.** Manipulability and error propagation describe the pose evaluated. A good score at one pose, near-singular half a metre away, certifies nothing about the task path.
 
@@ -363,6 +363,6 @@ Recap: workspace bound ½πR_max² (planar, half-plane links); one pose is one p
 ## About this lesson
 <!-- bite: 35e36db3-7523-440b-87fc-33e5e6939e6b -->
 
-**Level:** trigonometry, small matrices and error propagation. It covers workspace bounds and numerical estimation, the joint performance index, manipulability at a pose, task-based indices and error propagation, and design improvement, worked through the T_4 tutorial questions. The tutorial leaves some quantities open (the task pose in Q4, and "workspace volume" for a single pose in Q1(b)); this lesson states its choices. It is lesson 33, right after lesson 32, whose Jacobian and manipulability it uses. It was written after the rest and numbered 25 until 2026-12-01. Every number is checked in `scripts/diagrams/mechatronics_robotics.py`, which also computes the workspace area.
+**Level:** trigonometry, small matrices and error propagation. It covers workspace bounds and numerical estimation, the joint performance index, manipulability at a pose, task-based indices and error propagation, and design improvement, worked through the T_4 tutorial questions. The tutorial leaves some quantities open (the task pose in Q4, and "workspace volume" for a single pose in Q1(b)); this lesson states its choices. It is lesson 33, right after [[mechatronics/32-redundancy-and-singularities|lesson 32]], whose Jacobian and manipulability it uses. It was written after the rest and numbered 25 until 2026-12-01. Every number is checked in `scripts/diagrams/mechatronics_robotics.py`, which also computes the workspace area.
 
 **Source:** T_4, "Manipulator Performance Evaluation and Optimization" tutorial questions by Dr John Ogbemhe (University of Lagos SSG 515/519), Questions 1–5.

@@ -139,8 +139,8 @@ These two papers ask the same questions on the same topics, Questions 2 to 5 inc
 
 ## Quizzes and the tutorial
 
-- **Quiz 1.** Reduce five block diagrams, built from forward blocks $G_1$ to $G_4$ and feedback blocks $H_1$ and $H_2$, to $C/R$. The diagrams are drawn, and the quiz worked, in lesson 17. → [[mechatronics/17-block-diagram-reduction|17 — Block Diagram Reduction]]
-- **Quiz 2.** For ten translational and rotational systems, draw the free-body diagram and the mechanical network, write the differential equations, draw the force–voltage and force–current analogous circuits, and find $X_1/F$ or $\theta_1/T$. The systems are drawn and worked in lessons 14 to 19. → [[mechatronics/14-translational-systems|14 — Translational Systems: Free-Body Diagrams and Networks]], [[mechatronics/15-transfer-functions|15 — Transfer Functions]], [[mechatronics/16-rotational-systems|16]], [[mechatronics/18-electrical-systems-and-analogies|18]] and [[mechatronics/19-two-mass-coupled-systems|19]]
+- **Quiz 1.** Reduce five block diagrams, built from forward blocks $G_1$ to $G_4$ and feedback blocks $H_1$ and $H_2$, to $C/R$. The diagrams are drawn, and the quiz worked, in [[mechatronics/17-block-diagram-reduction|lesson 17]]. → [[mechatronics/17-block-diagram-reduction|17 — Block Diagram Reduction]]
+- **Quiz 2.** For ten translational and rotational systems, draw the free-body diagram and the mechanical network, write the differential equations, draw the force–voltage and force–current analogous circuits, and find $X_1/F$ or $\theta_1/T$. The systems are drawn and worked in [[mechatronics/14-translational-systems|lesson 14]] to [[mechatronics/19-two-mass-coupled-systems|lesson 19]]. → [[mechatronics/14-translational-systems|14 — Translational Systems: Free-Body Diagrams and Networks]], [[mechatronics/15-transfer-functions|15 — Transfer Functions]], [[mechatronics/16-rotational-systems|16]], [[mechatronics/18-electrical-systems-and-analogies|18]] and [[mechatronics/19-two-mass-coupled-systems|19]]
 - **Tutorial.** Minimise $F = \sum m(0, 1, 2, 5, 7, 8, 10, 13, 15)$. → [[mechatronics/20-karnaugh-maps|20]]
 
   <details><summary>Check</summary>

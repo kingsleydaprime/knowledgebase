@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What branching is
 <!-- bite: 46dd3d3a-4416-4fc8-af08-4949a628b538 -->
 
-Lesson 39's bank had one path. But what if one path is not enough? Here entities split: some passengers fail a check, some customers see a long line and leave. Both use **DECIDE**, by probability or by condition. Then a short tour of Arena's other tools, which tie it back to input analysis and output analysis.
+[[systems-simulation/39-arena-3|Lesson 39]]'s bank had one path. But what if one path is not enough? Here entities split: some passengers fail a check, some customers see a long line and leave. Both use **DECIDE**, by probability or by condition. Then a short tour of Arena's other tools, which tie it back to input analysis and output analysis.
 
 ## Think of it like this
 <!-- bite: 69e12d02-72f3-49e9-9d72-318b04a23118 -->
@@ -39,9 +39,9 @@ DECIDE modules are those two moments inside a model: a by‑chance split for the
 ## Terms used in branching models: analysers
 <!-- bite: 80f888e5-669c-4930-ab2e-63af19747443 -->
 
-4. **Input Analyzer:** This is Arena's tool fitting distributions to data with goodness‑of‑fit statistics (lessons 29–31 inside Arena).
+4. **Input Analyzer:** This is Arena's tool fitting distributions to data with goodness‑of‑fit statistics ([[systems-simulation/29-input-analysis-1|lesson 29]]–[[systems-simulation/31-input-analysis-3|lesson 31]] inside Arena).
 5. **Process Analyzer:** This is the tool running many named scenarios in a batch and comparing them, such as $1$, $2$ and $3$ tellers.
-6. **OptQuest:** This is the tool searching automatically for the best design configuration, lesson 36's optimisation inside Arena.
+6. **OptQuest:** This is the tool searching automatically for the best design configuration, [[systems-simulation/36-output-analysis|lesson 36]]'s optimisation inside Arena.
 
 ## The airport security problem
 <!-- bite: 5f82a177-6ab5-4253-acfb-dd843a9d4d29 -->
@@ -126,18 +126,18 @@ The count of entities reaching the "Balked" DISPOSE is the number of customers l
 ## Arena's other tools
 <!-- bite: 6a94bce1-46ef-4edf-b8a4-54fb6329c3c3 -->
 
-1. **Input Analyzer:** fits distributions to data, from about 11 in its library, and reports the best fit with goodness-of-fit statistics. This is input analysis (lessons 29–31) inside Arena.
+1. **Input Analyzer:** fits distributions to data, from about 11 in its library, and reports the best fit with goodness-of-fit statistics. This is input analysis ([[systems-simulation/29-input-analysis-1|lesson 29]]–[[systems-simulation/31-input-analysis-3|lesson 31]]) inside Arena.
 2. **Process Analyzer:** runs many scenarios in a batch and compares them, such as one, two and three tellers side by side.
-3. **OptQuest:** searches for the best design configuration, the optimisation of lesson 36.
+3. **OptQuest:** searches for the best design configuration, the optimisation of [[systems-simulation/36-output-analysis|lesson 36]].
 
 ## Worked example 4: choosing the tool for three jobs
 <!-- bite: 84b3205c-ab00-4056-a05f-7b98619d6198 -->
 
 **Setup.** Match each job to its Arena tool before running anything.
 
-1. **Fit distributions to a folder of arrival timestamps:** the **Input Analyzer** reports the best fit with goodness‑of‑fit statistics — input analysis, lessons 29–31, inside Arena.
+1. **Fit distributions to a folder of arrival timestamps:** the **Input Analyzer** reports the best fit with goodness‑of‑fit statistics — input analysis, [[systems-simulation/29-input-analysis-1|lesson 29]]–[[systems-simulation/31-input-analysis-3|lesson 31]], inside Arena.
 2. **Compare one, two and three tellers side by side:** the **Process Analyzer** runs the scenarios in a batch.
-3. **Search staffing levels for the best wait‑versus‑cost trade‑off automatically:** **OptQuest**, lesson 36's optimisation.
+3. **Search staffing levels for the best wait‑versus‑cost trade‑off automatically:** **OptQuest**, [[systems-simulation/36-output-analysis|lesson 36]]'s optimisation.
 
 ## Seeing worked example 4
 <!-- bite: 65f1928d-765c-4bf6-83b2-f3aeed1242be -->
@@ -147,7 +147,7 @@ The count of entities reaching the "Balked" DISPOSE is the number of customers l
 ## Putting the subject together
 <!-- bite: 10d6c75e-facb-456e-9b5c-03d2cbc04fa5 -->
 
-Arena is where every earlier part meets. Input distributions from lessons 29–31 go into CREATE and PROCESS. Arena's random numbers rest on lessons 18–22. The queue and its statistics are lessons 12–17. Checking the model against theory is lessons 33–35. And a Monte Carlo model (lesson 24) is the same software with no clock: CREATE, ASSIGN, RECORD, DISPOSE with many replications.
+Arena is where every earlier part meets. Input distributions from [[systems-simulation/29-input-analysis-1|lesson 29]]–[[systems-simulation/31-input-analysis-3|lesson 31]] go into CREATE and PROCESS. Arena's random numbers rest on [[systems-simulation/18-random-numbers-1|lesson 18]]–[[systems-simulation/22-testing-random-numbers-2|lesson 22]]. The queue and its statistics are [[systems-simulation/12-queueing-systems-1|lesson 12]]–[[systems-simulation/17-the-mmc-queue|lesson 17]]. Checking the model against theory is [[systems-simulation/33-verification-and-validation-1|lesson 33]]–[[systems-simulation/35-verification-and-validation-3|lesson 35]]. And a Monte Carlo model ([[systems-simulation/24-monte-carlo-simulation|lesson 24]]) is the same software with no clock: CREATE, ASSIGN, RECORD, DISPOSE with many replications.
 
 ## Common pitfalls
 <!-- bite: 7c7e5091-ebf0-4b91-b8ff-21551d61fca4 -->
@@ -165,8 +165,8 @@ That completes the subject's Arena part. The [[systems-simulation/ssg-517-questi
 <!-- bite: ee461cde-23cc-4430-ac5f-0badd1b0caac -->
 
 - **By‑chance DECIDE forgets reasons.** The $7\%$ denied are counted, never explained; cause‑seeking needs attributes and conditions, not probabilities alone.
-- **NQ thresholds are policies.** "Balk at $4$ or more" (worked example 3) is an assumption about patience; lesson 13's behaviour kinds each deserve their own test.
-- **Analysers inherit the model's sins.** Input Analyzer fits and OptQuest searches only as well as the model and data lessons 29–36 built underneath them.
+- **NQ thresholds are policies.** "Balk at $4$ or more" (worked example 3) is an assumption about patience; [[systems-simulation/13-queueing-systems-2|lesson 13]]'s behaviour kinds each deserve their own test.
+- **Analysers inherit the model's sins.** Input Analyzer fits and OptQuest searches only as well as the model and data [[systems-simulation/29-input-analysis-1|lesson 29]]–[[systems-simulation/36-output-analysis|lesson 36]] built underneath them.
 
 ## Check your understanding
 <!-- bite: ac229d1f-6ae3-44c6-a389-599424985490 -->
@@ -290,8 +290,8 @@ You can build branching models in Arena, model balking, and name Arena's analysi
 
 **Level:** Intermediate. **Covers:** the airport security model, DECIDE by chance and by condition, balking with NQ, the Input Analyzer, Process Analyzer and OptQuest, and how the subject fits together.
 
-**Where it sits:** lesson 40, part 4 of 4 on Arena; lessons 41–43 now follow on other simulation languages.
+**Where it sits:** part 4 of 4 on Arena; [[systems-simulation/41-slx|lesson 41]]–[[systems-simulation/43-extend|lesson 43]] now follow on other simulation languages.
 
 **Source:** the author's own SSG 517 study notes, section 8. The ticket desk quiz is added for this lesson; the flowchart comes from `scripts/diagrams/systems_simulation.py`.
 
-Brought to standard on 2026-12-14: a question opening line, an everyday-picture bite and numbered terms lists; four worked examples (airport utilisation from the triangular mean, expected DECIDE counts $186/14$, a four‑arrival balking trace, and choosing among the three analysers) each pictured from `scripts/diagrams/systems_simulation.py`; pitfalls extended from three to six, a limits bite, a Previous link in Related, the missing **Next:** restored pointing at lesson 41, the About's falsified "last lesson" corrected, and a worked-problems quiz taking the lesson from 5 to 9 questions.
+Brought to standard on 2026-12-14: a question opening line, an everyday-picture bite and numbered terms lists; four worked examples (airport utilisation from the triangular mean, expected DECIDE counts $186/14$, a four‑arrival balking trace, and choosing among the three analysers) each pictured from `scripts/diagrams/systems_simulation.py`; pitfalls extended from three to six, a limits bite, a Previous link in Related, the missing **Next:** restored pointing at [[systems-simulation/41-slx|lesson 41]], the About's falsified "last lesson" corrected, and a worked-problems quiz taking the lesson from 5 to 9 questions.

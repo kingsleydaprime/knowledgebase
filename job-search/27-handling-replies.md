@@ -116,7 +116,7 @@ The specific one gives them two options to pick from. That's quick, so they're m
 ## No reply at all
 <!-- bite: bc86a238-26a1-4a6b-aa13-53be4fd2c1e5 -->
 
-It happens. Finish the follow-up sequence from lesson 25, **record the outcome**, and move on.
+It happens. Finish the follow-up sequence from [[job-search/25-following-up|lesson 25]], **record the outcome**, and move on.
 
 Don't get stuck on one opportunity. Which brings us to the mindset that keeps the routine going.
 
@@ -125,7 +125,7 @@ Don't get stuck on one opportunity. Which brings us to the mindset that keeps th
 
 You'll find things out once the search is running:
 
-1. **What opportunities really exist.** In lesson 06, a marketer planned for generalist roles and found most good adverts wanted one specialism. That's the market talking.
+1. **What opportunities really exist.** In [[job-search/06-your-job-search-plan-2|lesson 06]], a marketer planned for generalist roles and found most good adverts wanted one specialism. That's the market talking.
 2. **Which companies reply.** If one kind of company keeps answering, find more like it.
 3. **What the feedback says.** Your specific questions will start bringing answers.
 
@@ -141,7 +141,7 @@ You'll put a lot into an opportunity you really want: the video, proof made for 
 ## Keep going: it isn't personal
 <!-- bite: 7a0542a1-6680-4e37-9dae-75811b051338 -->
 
-A "no" or "not hiring" is usually not a judgement on you. Lessons 01 and 03 showed what often decides it: a few seconds' look, a headline someone didn't like, a filter you didn't match, or simply the timing.
+A "no" or "not hiring" is usually not a judgement on you. [[job-search/01-what-reviewers-see|Lesson 01]] and [[job-search/03-the-six-principles-2|lesson 03]] showed what often decides it: a few seconds' look, a headline someone didn't like, a filter you didn't match, or simply the timing.
 
 So **follow the schedule you set, not the latest reply.** A harsh "no" on Tuesday doesn't change Wednesday's target of 3. Keep to your cadence.
 
@@ -257,7 +257,7 @@ You can answer "not hiring now", carry on after a referral, ask a feedback quest
 ## About this lesson
 <!-- bite: 06c3e9ab-e344-4e1a-bbbf-608ca082f954 -->
 
-- **Level:** beginner. Lesson 27 of [[job-search/index|Job Search]], part 7 (running your job search).
-- **Source:** A Timmy's job search video, Module 7: handling replies (not hiring now and his reply, being introduced in the thread as in one of his placements, being given a name and using its weight, asking a specific feedback question with his two examples, no reply) and managing expectations (be open to learning, with his marketer example from lesson 06; don't get stuck on one opportunity; don't take rejection personally; follow your schedule). His referral example's name is changed to Chidi. The stall picture and the quiz examples are ours.
+- **Level:** beginner. Part of [[job-search/index|Job Search]], part 7 (running your job search).
+- **Source:** A Timmy's job search video, Module 7: handling replies (not hiring now and his reply, being introduced in the thread as in one of his placements, being given a name and using its weight, asking a specific feedback question with his two examples, no reply) and managing expectations (be open to learning, with his marketer example from [[job-search/06-your-job-search-plan-2|lesson 06]]; don't get stuck on one opportunity; don't take rejection personally; follow your schedule). His referral example's name is changed to Chidi. The stall picture and the quiz examples are ours.
 - **Pictures:** made by `scripts/diagrams/jobsearch.py`.
 - **Written:** 2026-12-15, in our own words from the video.

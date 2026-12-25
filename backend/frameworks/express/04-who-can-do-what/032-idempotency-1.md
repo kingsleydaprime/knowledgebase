@@ -307,5 +307,5 @@ But nothing calls the store yet. A retry still makes a second order.
 ## About this lesson
 <!-- bite: 0535b6b6-b9dc-4a0c-bc26-24c34b5f8387 -->
 
-**Level:** Advanced. Lesson 32, part 1 of 2 on idempotency, in [[backend/frameworks/express/index|Express]]. Covers idempotent and non-idempotent methods, the `Idempotency-Key` header, keys scoped to the user, and a key store claimed atomically with `INSERT … ON CONFLICT DO NOTHING`. Split from the single "Idempotency" lesson on 2026-12-09.
+**Level:** Advanced. Part 1 of 2 on idempotency, in [[backend/frameworks/express/index|Express]]. Covers idempotent and non-idempotent methods, the `Idempotency-Key` header, keys scoped to the user, and a key store claimed atomically with `INSERT … ON CONFLICT DO NOTHING`. Split from the single "Idempotency" lesson on 2026-12-09.
 

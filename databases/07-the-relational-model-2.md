@@ -59,7 +59,7 @@ The six primitive operations above generate everything else, and the two display
 ## Worked example 2 continued: the product, then the filter
 <!-- bite: de0ec068-1f57-4870-b622-dd61e3039849 -->
 
-**Put in the values:** the product has $6 \times 8 = \mathbf{48}$ pairs. The filter keeps **8** — one per order, since every order's customer exists. Executing a join as 48 materialised pairs would be wasteful even here; at a million rows each side it is $10^{12}$ pairs, which is why lesson 20's algorithms exist. The algebra defines the answer; the plan defines the cost.
+**Put in the values:** the product has $6 \times 8 = \mathbf{48}$ pairs. The filter keeps **8** — one per order, since every order's customer exists. Executing a join as 48 materialised pairs would be wasteful even here; at a million rows each side it is $10^{12}$ pairs, which is why [[databases/20-join-algorithms-and-the-optimiser-1/index|lesson 20]]'s algorithms exist. The algebra defines the answer; the plan defines the cost.
 
 ![The same customers and orders counted as a join: 48 pairs are considered in the full product and only 8 matching pairs survive the customer-id filter.](images/db-02-join-product.svg)
 
@@ -86,7 +86,7 @@ The formula above says a filter on one side may move below the join. The picture
 ## Equivalence 2: join order can change
 <!-- bite: fceaa163-963a-4dcc-9e0b-9f5e1b2815e1 -->
 
-Associativity says the join tree can be regrouped without changing the result. The same result at a wildly different cost is the the hardest search problem, taught in lesson 20.
+Associativity says the join tree can be regrouped without changing the result. The same result at a wildly different cost is the the hardest search problem, taught in [[databases/20-join-algorithms-and-the-optimiser-1/index|lesson 20]].
 
 $$(R \bowtie S) \bowtie T \equiv R \bowtie (S \bowtie T)$$
 

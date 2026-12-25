@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What reliability is
 <!-- bite: 815a25bf-3347-4235-88f9-f5c7e7ed664c -->
 
-FMEA (lesson 30) asked *how* a product could fail. Reliability puts a number on it.
+FMEA ([[engineering-design-and-prototyping/30-failure-mode-and-effects-analysis|lesson 30]]) asked *how* a product could fail. Reliability puts a number on it.
 
 **Reliability** is the probability that a product performs its intended function, under stated conditions, for a stated period of time. All four parts matter. "The pump is reliable" means nothing; "the pump has a 95% chance of running for 2 years of 8 hours a day at 30 °C without failing" is a reliability you can design to and test.
 
@@ -67,7 +67,7 @@ If a product works only when **every** part works, the parts are in **series**, 
 
 $$R_{system} = R_1 \times R_2 \times R_3 \times \ldots$$
 
-A pump with a motor (0.95), a seal (0.90) and a controller (0.98) has $R = 0.95 \times 0.90 \times 0.98 \approx 0.84$. The system is less reliable than its weakest part. **Every part you add in series lowers reliability,** which is one more reason the DFMA principle (lesson 23) says to use fewer parts.
+A pump with a motor (0.95), a seal (0.90) and a controller (0.98) has $R = 0.95 \times 0.90 \times 0.98 \approx 0.84$. The system is less reliable than its weakest part. **Every part you add in series lowers reliability,** which is one more reason the DFMA principle ([[engineering-design-and-prototyping/23-engineering-drawings-and-dfma|lesson 23]]) says to use fewer parts.
 
 ## Parts in parallel: redundancy
 <!-- bite: 55d09b5d-a33b-4bbd-b0b6-6051f3a0af5d -->
@@ -82,12 +82,12 @@ Two pumps of reliability 0.90 each, either able to do the job: $R = 1 - 0.1 \tim
 <!-- bite: 167aae08-5658-4b8e-a6a2-658531efcdfa -->
 
 1. **Simplify:** fewer parts in series.
-2. **Derate:** run parts well below their rating, such as a capacitor rated 50 V used at 25 V. Like a factor of safety (lesson 25), it trades size for life.
+2. **Derate:** run parts well below their rating, such as a capacitor rated 50 V used at 25 V. Like a factor of safety ([[engineering-design-and-prototyping/25-factor-of-safety|lesson 25]]), it trades size for life.
 3. **Add redundancy** where failure is dangerous or expensive.
 4. **Choose proven parts** with known failure rates.
 5. **Protect from the environment:** heat, water, vibration and dust shorten lives.
 6. **Design for maintenance:** easy access to parts that wear.
-7. **Test:** life tests and accelerated tests (lesson 33) give real failure data.
+7. **Test:** life tests and accelerated tests ([[engineering-design-and-prototyping/33-verification-validation-and-testing|lesson 33]]) give real failure data.
 
 ## Common pitfalls
 <!-- bite: 597e9cc1-525c-4a1a-beaa-b37762cee998 -->
@@ -179,6 +179,6 @@ You can define the reliability measures, read the bathtub curve, calculate serie
 
 **Level:** Intermediate. **Covers:** reliability, failure rate, MTBF, MTTF, MTTR, availability, the exponential reliability formula, the bathtub curve, series and parallel systems, and designing for reliability.
 
-**Where it sits:** lesson 31 of 42, in part 8 (making it safe and proving it works).
+**Where it sits:** in part 8 (making it safe and proving it works).
 
 **Source:** written from general reliability engineering knowledge, because the SSG 532 lecture notes cover FMEA but not reliability itself; it is on the official course outline. The worked numbers and the diagram come from `scripts/diagrams/engineering_design.py`.

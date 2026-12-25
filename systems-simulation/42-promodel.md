@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What ProModel is
 <!-- bite: 13ce818b-578a-458e-9963-b425230b5701 -->
 
-SLX (lesson 41) drew the model as a block diagram. But what if the model were a map of places instead? In ProModel you define **locations** (places in the system), **entities** (things that move), **resources** (capacities entities seize while being processed), and the **paths** entities follow between locations; processing at a location then seizes resources for drawn times while the event calendar underneath jumps exactly as in lesson 11. This lesson teaches that paradigm and traces it on this subject's own bank numbers. ProModel itself is not installed in this vault and is not run here; where a run is needed, a small Python hand‑simulation of the same model is written, run, and matched against the trace, and the lesson says so plainly each time.
+SLX ([[systems-simulation/41-slx|lesson 41]]) drew the model as a block diagram. But what if the model were a map of places instead? In ProModel you define **locations** (places in the system), **entities** (things that move), **resources** (capacities entities seize while being processed), and the **paths** entities follow between locations; processing at a location then seizes resources for drawn times while the event calendar underneath jumps exactly as in [[systems-simulation/11-discrete-event-simulation|lesson 11]]. This lesson teaches that paradigm and traces it on this subject's own bank numbers. ProModel itself is not installed in this vault and is not run here; where a run is needed, a small Python hand‑simulation of the same model is written, run, and matched against the trace, and the lesson says so plainly each time.
 
 ## Think of it like this
 <!-- bite: 9b769a72-014b-496d-a552-e6abe29af875 -->
@@ -41,7 +41,7 @@ A ProModel model is that floor plan with clocks: locations are rooms, entities a
 
 4. **Path:** This is the route an entity follows from location to location, in order, through its processing steps.
 5. **Import:** This is bringing input data tables, such as arrival and service‑time lists, into the model.
-6. **Export:** This is writing the output report out of the model — waits, utilisation, queue lengths — for analysis as in lesson 36.
+6. **Export:** This is writing the output report out of the model — waits, utilisation, queue lengths — for analysis as in [[systems-simulation/36-output-analysis|lesson 36]].
 
 ## The paradigm: places, paths and seized resources
 <!-- bite: ea4e83db-2cce-46ca-b5a9-de25788f8e98 -->
@@ -49,7 +49,7 @@ A ProModel model is that floor plan with clocks: locations are rooms, entities a
 1. **Define locations** for every place an entity can be: source, queue, service, exit.
 2. **Define entities and their paths** through those locations in order, with the processing each location performs.
 3. **Seize resources** during processing and release them afterwards; an entity that cannot seize waits at its location.
-4. **Import the input data** (arrival patterns, service expressions) and **export the output report** afterwards. The locations map is Arena's flowchart (lesson 37) redrawn as places: CREATE is the entrance location, PROCESS the service location, DISPOSE the exit, and the queue is a location of its own rather than a module's insides.
+4. **Import the input data** (arrival patterns, service expressions) and **export the output report** afterwards. The locations map is Arena's flowchart ([[systems-simulation/37-arena-1|lesson 37]]) redrawn as places: CREATE is the entrance location, PROCESS the service location, DISPOSE the exit, and the queue is a location of its own rather than a module's insides.
 
 ## Worked example 1: the bank as four locations
 <!-- bite: b7fe1bbe-1a03-4df8-900c-67124193fc4d -->
@@ -69,7 +69,7 @@ A ProModel model is that floor plan with clocks: locations are rooms, entities a
 | 2 | 3 | 5 | 10 | 10 |
 | 3 | 4 | 10 | 15 | 15 |
 
-Entity 1 walks entrance → service → exit with no queue time. Entity 2 waits at the queue location from $3$ to $5$ because the teller resource is seized, then is processed $5$ to $10$. Entity 3 waits $4$ to $10$. The calendar underneath jumps $0 \to 3 \to 4 \to 5 \to 10 \to 15$, as in lessons 11 and 41.
+Entity 1 walks entrance → service → exit with no queue time. Entity 2 waits at the queue location from $3$ to $5$ because the teller resource is seized, then is processed $5$ to $10$. Entity 3 waits $4$ to $10$. The calendar underneath jumps $0 \to 3 \to 4 \to 5 \to 10 \to 15$, as in [[systems-simulation/11-discrete-event-simulation|lesson 11]] and [[systems-simulation/41-slx|lesson 41]].
 
 ## Seeing worked example 1
 <!-- bite: 284f4dab-5b5b-4f20-a48f-686d8e3b88ff -->
@@ -116,12 +116,12 @@ Departures $5$, $10$, $15$ — the location trace's exit times, produced by runn
 
 **Formula.** Expected utilisation $=$ mean service $/$ mean inter‑arrival time, the input the import step carries.
 
-**Knowns:** the Arena bank of lesson 39 as input data: arrivals with mean gap $5$ minutes (EXPO(5)‑style), service NORM$(4, 1)$ with mean $4$. **Want:** the utilisation the exported report must show $=?$
+**Knowns:** the Arena bank of [[systems-simulation/39-arena-3|lesson 39]] as input data: arrivals with mean gap $5$ minutes (EXPO(5)‑style), service NORM$(4, 1)$ with mean $4$. **Want:** the utilisation the exported report must show $=?$
 
 ## Worked example 2 continued: 0.8 busy, whichever paradigm
 <!-- bite: 48c41af6-8ed5-45dd-ad8e-d251060bbe46 -->
 
-**Put in the values:** $4/5 = \mathbf{0.8}$. Imported as arrival and service data into the locations model, the exported report's teller utilisation should sit near $0.8$ within its half‑width, and its average wait near the Pollaczek‑Khinchine $8.5$ minutes of lesson 39. Import and export are where lessons 29–36 meet the package: distributions in, an analysed report out.
+**Put in the values:** $4/5 = \mathbf{0.8}$. Imported as arrival and service data into the locations model, the exported report's teller utilisation should sit near $0.8$ within its half‑width, and its average wait near the Pollaczek‑Khinchine $8.5$ minutes of [[systems-simulation/39-arena-3|lesson 39]]. Import and export are where [[systems-simulation/29-input-analysis-1|lesson 29]]–[[systems-simulation/36-output-analysis|lesson 36]] meet the package: distributions in, an analysed report out.
 
 ## Seeing worked example 2
 <!-- bite: 36f65637-14e1-4021-9a93-982d18d020c6 -->
@@ -145,10 +145,10 @@ Departures $5$, $10$, $15$ — the location trace's exit times, produced by runn
 ## Common pitfalls
 <!-- bite: b8057b7d-5db2-44c6-b1b5-a7ba51756289 -->
 
-1. **Claiming a ProModel run that never happened.** ProModel is not installed in this vault; the honest check is the labelled Python hand‑simulation, as in lesson 41.
+1. **Claiming a ProModel run that never happened.** ProModel is not installed in this vault; the honest check is the labelled Python hand‑simulation, as in [[systems-simulation/41-slx|lesson 41]].
 2. **Locations without paths.** Places entities never travel between do nothing; every location needs its incoming and outgoing path steps.
 3. **Processing without seizing.** An entity processed at a location while its resource is busy elsewhere double‑books the teller; the seizure is the processing's gate.
-4. **Importing outputs as inputs.** Waiting times are exported performance data, not importable arrival data (lesson 28's rule), however the tables are named.
+4. **Importing outputs as inputs.** Waiting times are exported performance data, not importable arrival data ([[systems-simulation/28-model-building-2|lesson 28]]'s rule), however the tables are named.
 5. **Reading the floor plan as the run.** Locations show where entities may be; the calendar underneath decides when they move (worked example 1).
 6. **Inventing screens and syntax.** This lesson teaches the locations‑entities‑resources paradigm and traces numbers; it claims no ProModel menu, statement or version detail it has not run.
 
@@ -156,8 +156,8 @@ Departures $5$, $10$, $15$ — the location trace's exit times, produced by runn
 <!-- bite: 1ccf48c4-a392-4a12-967d-84fc8d65e747 -->
 
 - **ProModel itself is not run here.** No installation, interface or syntax claim is made; the runnable check is Python, labelled as a hand‑simulation of the same logic.
-- **The trace is deterministic.** Worked example 1's lists stand in for drawn arrival and service times; a real model imports distributions (worked example 2) and many replications (lesson 36).
-- **Import/export does not validate.** Exporting a report near $0.8$ utilisation (worked example 2) is one check among lesson 34's methods, not a certificate for other purposes (lesson 35).
+- **The trace is deterministic.** Worked example 1's lists stand in for drawn arrival and service times; a real model imports distributions (worked example 2) and many replications ([[systems-simulation/36-output-analysis|lesson 36]]).
+- **Import/export does not validate.** Exporting a report near $0.8$ utilisation (worked example 2) is one check among [[systems-simulation/34-verification-and-validation-2|lesson 34]]'s methods, not a certificate for other purposes ([[systems-simulation/35-verification-and-validation-3|lesson 35]]).
 
 ## Check your understanding
 <!-- bite: 878bd6a7-1621-4942-943f-83e48c4ac7a3 -->
@@ -183,7 +183,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Formula: utilisation $\approx$ mean service $/$ mean gap $= 4/5 = \mathbf{0.8}$ — worked example 2's check against lesson 39.
+   Formula: utilisation $\approx$ mean service $/$ mean gap $= 4/5 = \mathbf{0.8}$ — worked example 2's check against [[systems-simulation/39-arena-3|lesson 39]].
 
    </details>
 
@@ -201,7 +201,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Import, then export: input distributions in (lesson 29's step 2), analysed output out (lesson 36's reading).
+   Import, then export: input distributions in ([[systems-simulation/29-input-analysis-1|lesson 29]]'s step 2), analysed output out ([[systems-simulation/36-output-analysis|lesson 36]]'s reading).
 
    </details>
 
@@ -247,7 +247,7 @@ Trace the path first, then compute, on each calculable one.
 
    <details><summary>Answer</summary>
 
-   A free resource: the wait ends when the seized capacity is released, which is the condition‑delayed state of lesson 38 in locations clothing.
+   A free resource: the wait ends when the seized capacity is released, which is the condition‑delayed state of [[systems-simulation/38-arena-2|lesson 38]] in locations clothing.
 
    </details>
 
@@ -256,7 +256,7 @@ Trace the path first, then compute, on each calculable one.
 
    <details><summary>Answer</summary>
 
-   Waiting time is performance data — an output the model must predict (lesson 28) — produced by the real arrivals and services. Feeding waits back as inputs would bake the answer in and double‑count the queue; import arrivals and service times instead, then export waits for comparison.
+   Waiting time is performance data — an output the model must predict ([[systems-simulation/28-model-building-2|lesson 28]]) — produced by the real arrivals and services. Feeding waits back as inputs would bake the answer in and double‑count the queue; import arrivals and service times instead, then export waits for comparison.
 
    </details>
 
@@ -287,4 +287,4 @@ You can build a locations‑paths‑resources model on paper, check it in Python
 
 Planned from the SSG 517 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide.
 
-Brought to standard on 2026-12-14: written in full from the stub — ProModel's locations/entities/resources/path paradigm traced on the bank numbers of lessons 11 and 39 (departures $5$, $10$, $15$; utilisation $0.8$) with a runnable Python hand‑simulation check whose printed output is reproduced verbatim, import/export placed as lessons 29 and 36's meeting point, each example pictured from `scripts/diagrams/systems_simulation.py`. ProModel itself is not installed in this vault and is not run anywhere in the lesson; that honesty is stated in the lesson, its pitfalls and its limits. Stub `id` and About bite preserved verbatim; quizzes $9$ questions with a worked‑problems set; pitfalls $6$; Practice with a Done‑when trace.
+Brought to standard on 2026-12-14: written in full from the stub — ProModel's locations/entities/resources/path paradigm traced on the bank numbers of [[systems-simulation/11-discrete-event-simulation|lesson 11]] and [[systems-simulation/39-arena-3|lesson 39]] (departures $5$, $10$, $15$; utilisation $0.8$) with a runnable Python hand‑simulation check whose printed output is reproduced verbatim, import/export placed as [[systems-simulation/29-input-analysis-1|lesson 29]] and [[systems-simulation/36-output-analysis|lesson 36]]'s meeting point, each example pictured from `scripts/diagrams/systems_simulation.py`. ProModel itself is not installed in this vault and is not run anywhere in the lesson; that honesty is stated in the lesson, its pitfalls and its limits. Stub `id` and About bite preserved verbatim; quizzes $9$ questions with a worked‑problems set; pitfalls $6$; Practice with a Done‑when trace.

@@ -489,4 +489,4 @@ Every order has an owner, and every cook has a name. But look at `GET /orders/7`
 <!-- bite: 8e97239a-966d-4581-b927-b066b38c5385 -->
 
 - **Not run yet:** written on 2026-12-22 from the Drogon 1.9.14 source (`HttpCoroFilter` in `HttpFilter.h`, which passes a thrown error to the exception handler, and `Attributes::get`, which returns an empty value for a missing key). Still to check: the six attacks, a 401 from a filter in the usual problem shape with its request ID, and an old-version menu route that names both `KitchenOnly` and `OldVersion`. The counts are asserted in `scripts/diagrams/drogon_batch5.py`.
-- **Level:** Intermediate. Lesson 030 of [[backend/frameworks/drogon/index|Drogon]], part 3 of 3 on authentication. Covers the login filter, the account routes, owners for orders, and replacing the shared staff key with roles.
+- **Level:** Intermediate. Part of [[backend/frameworks/drogon/index|Drogon]], part 3 of 3 on authentication. Covers the login filter, the account routes, owners for orders, and replacing the shared staff key with roles.

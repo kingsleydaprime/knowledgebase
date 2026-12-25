@@ -9,7 +9,7 @@ id: 234be5fd-c231-4bec-bc41-0ce45d47b4d1
 ## Before you start
 <!-- bite: 6c5b6e0c-f4b3-4524-a47f-112d7488b86a -->
 
-You need [[job-search/21-intro-videos|Intro Videos]]. You should have the four questions answered for your contacts (lesson 16), including a line on what proof you could show.
+You need [[job-search/21-intro-videos|Intro Videos]]. You should have the four questions answered for your contacts ([[job-search/16-working-out-what-a-company-needs-1|lesson 16]]), including a line on what proof you could show.
 
 After this lesson you will be able to:
 
@@ -50,7 +50,7 @@ You have an opening and a video for at least one contact. Now you choose the pro
 ## Proof must match a need
 <!-- bite: 310d63c8-a354-4381-9492-b64747ff5d35 -->
 
-Your research (lesson 16) asked: what proof can you show? The answer goes here.
+Your research ([[job-search/16-working-out-what-a-company-needs-1|lesson 16]]) asked: what proof can you show? The answer goes here.
 
 Choose proof that connects to **a specific need you found**. A data analyst writing to a company that wants to understand why customers leave should send a churn analysis, not a sales dashboard, even if the dashboard is prettier.
 
@@ -70,10 +70,10 @@ Past work suits most priority 2 opportunities. A walk-through or something made 
 
 Show something you've done before that's close to what they need.
 
-1. **Media buyer:** a case study of a past campaign: the creatives tested, how the budget was split, the results. (The example from lesson 21.)
+1. **Media buyer:** a case study of a past campaign: the creatives tested, how the budget was split, the results. (The example from [[job-search/21-intro-videos|lesson 21]].)
 2. **Executive assistant:** a travel plan you prepared, with names removed: the schedule, bookings and backup arrangements.
 
-Lesson 10's portfolio is where this comes from. Pick the one piece closest to their need.
+[[job-search/10-your-portfolio-and-proof-of-work|Lesson 10]]'s portfolio is where this comes from. Pick the one piece closest to their need.
 
 ## Proof 2: made for them
 <!-- bite: 4ddde541-d0e9-4cc3-86e7-cc01e2032cbd -->
@@ -242,7 +242,7 @@ You can choose proof that matches a need, tell the three kinds apart and match t
 ## About this lesson
 <!-- bite: 2ce801af-7348-4db4-ae17-7fef58bf33ad -->
 
-- **Level:** beginner. Lesson 22 of [[job-search/index|Job Search]], part 6 (outreach).
+- **Level:** beginner. Part of [[job-search/index|Job Search]], part 6 (outreach).
 - **Source:** A Timmy's job search video, Module 6: proof of your ability to do the work (proof tied to a need, his three kinds and his examples: the media buyer case study, the executive assistant's travel plan, the thumbnail designer, the product designer and the website conversion walk-through), the closing and his example questions, the mapping of research onto the message, and from his tips section checking document access. The private-window check, the caterer picture and the quiz examples are ours.
 - **Pictures:** made by `scripts/diagrams/jobsearch.py`.
 - **Written:** 2026-12-15, in our own words from the video.

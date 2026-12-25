@@ -47,7 +47,7 @@ Cut these, or replace them with the point:
 1. **Throat-clearing openers:** *It is important to note that, It should be mentioned that, It goes without saying that, I would like to say that*.
 2. **Doubled opinion:** *In my opinion I think, I personally feel that*. Pick one, or none: in your own article, readers know it's your view.
 3. **Empty intensifiers:** *very, really, quite, actually, basically, totally*.
-4. **Wordy phrases** (from lesson 13): *due to the fact that → because*, *in order to → to*, *the fact that → that*.
+4. **Wordy phrases** (from [[english-writing/13-choosing-words|lesson 13]]): *due to the fact that → because*, *in order to → to*, *the fact that → that*.
 5. **Extra relative clauses:** "the borehole **which is** behind the faculty" → "the borehole behind the faculty".
 
 ## Repetition
@@ -79,7 +79,7 @@ A vague ending gives the reader nothing to do. Ask: **who** should do **what**, 
 2. "**In my opinion I think that** the management should…" → cut the doubled opinion: the article is Ada's view.
 3. "should **consider the possibility of looking into the matter urgently**" → a specific request: "**We ask the hall management to approve the collection this month**, so the tank is in place before the dry season."
 
-The new ending is shorter than the old sentence, and it asks for something a reader can say yes to. Make all three fixes in `ada.md`: **all 24 mistakes are now fixed**. Lesson 20 checks the whole article from top to bottom.
+The new ending is shorter than the old sentence, and it asks for something a reader can say yes to. Make all three fixes in `ada.md`: **all 24 mistakes are now fixed**. [[english-writing/20-editing-a-whole-piece|Lesson 20]] checks the whole article from top to bottom.
 
 ## How much to cut
 <!-- bite: cf9bc078-40b8-44c6-8988-0bceb4683a43 -->
@@ -241,4 +241,4 @@ Recap: say it once, plainly, and get to the point. Cut openers, doubled opinions
 ## About this lesson
 <!-- bite: 910ec4bd-c869-45df-a30a-6d3fc18d7bd1 -->
 
-**Level:** intermediate. Lesson 15 of English writing, the last of part C (clarity). It covers filler and throat-clearing, redundancy, specific requests and conclusions, and cutting in three passes. It moves the project forward: Ada's last three mistakes fixed (all 24 done), and your piece cut by 10–20% with a specific ending. Written on 2026-12-08; the picture comes from `scripts/diagrams/english.py`, which asserts the word counts.
+**Level:** intermediate. Part of English writing, the last of part C (clarity). It covers filler and throat-clearing, redundancy, specific requests and conclusions, and cutting in three passes. It moves the project forward: Ada's last three mistakes fixed (all 24 done), and your piece cut by 10–20% with a specific ending. Written on 2026-12-08; the picture comes from `scripts/diagrams/english.py`, which asserts the word counts.

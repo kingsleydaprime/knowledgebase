@@ -22,7 +22,7 @@ You can count the vertices and triangles of a mesh and cost its storage ([[compu
 
 What if a rule built the shape instead of a person placing every point? You write the rule — a growth pattern, a noise function, a subdivision with random offsets — fix a **seed** so the same rule always builds the same shape, and let the computer generate the vertices. The artist stops placing every hill and branch by hand and starts tuning the rule that places them: rougher or gentler terrain, denser or sparser forest, this(seed) valley or that one.
 
-You have already seen the family without the name. Chaikin's algorithm in lesson 18 is procedural in shape — a rule, applied repeatedly, generating points nobody placed one by one — just with no randomness in it. This lesson adds the randomness, and the control that comes with seeding it.
+You have already seen the family without the name. Chaikin's algorithm in [[computer-graphics/18-chaikins-algorithm|lesson 18]] is procedural in shape — a rule, applied repeatedly, generating points nobody placed one by one — just with no randomness in it. This lesson adds the randomness, and the control that comes with seeding it.
 
 Next: the everyday picture, the words, then the three building blocks — noise, displacement, rewriting rules — each worked by hand.
 
@@ -126,7 +126,7 @@ Generation 2, left half: $h_2 = \frac{h_0 + h_4}{2} + (-1.5) = \frac{0 + 3}{2} -
 
 Generation 2, right half: $h_6 = \frac{h_4 + h_8}{2} + 0.75 = \frac{3 + 0}{2} + 0.75 = 1.5 + 0.75 = \mathbf{2.25}$.
 
-Profile now: $(0,0), (2,0), (4,3), (6,2.25), (8,0)$. The $x = 2$ offset exactly cancelled its average — a flat shoulder; the $x = 6$ offset sat on top of its average — a shoulder that stays high. Same rule, opposite luck, which is precisely the texture randomness buys. In 2D the same step runs on a grid: each new grid point takes the average of its neighbours plus a shrinking offset, and the finished height grid is the terrain mesh of lesson 26.
+Profile now: $(0,0), (2,0), (4,3), (6,2.25), (8,0)$. The $x = 2$ offset exactly cancelled its average — a flat shoulder; the $x = 6$ offset sat on top of its average — a shoulder that stays high. Same rule, opposite luck, which is precisely the texture randomness buys. In 2D the same step runs on a grid: each new grid point takes the average of its neighbours plus a shrinking offset, and the finished height grid is the terrain mesh of [[computer-graphics/26-geometry-and-meshes|lesson 26]].
 
 ## L-systems: shapes from rewriting strings
 <!-- bite: 78e9a0f1-0553-4fb6-92fa-5ddc3868c005 -->
@@ -182,7 +182,7 @@ Normalised: $\text{fbm} = 1.05 / 1.75 = \mathbf{0.6}$.
 
 The coarsest octave alone already said $0.6$; the finer two pulled it down and back up to land on $0.6$ again here — at another point they would move it more. That is the division of labour: octave 1 decides hill or valley, the rest decide how craggy the hill is.
 
-And the terrain this builds is lesson 26's mesh: evaluate fBm at each point of a $3 \times 3$ grid and the heights in the picture's grid — $9$ vertices, $4$ squares $= 8$ triangles, $24$ indices — are that mesh in miniature. Bigger worlds are the same counts with bigger grids.
+And the terrain this builds is [[computer-graphics/26-geometry-and-meshes|lesson 26]]'s mesh: evaluate fBm at each point of a $3 \times 3$ grid and the heights in the picture's grid — $9$ vertices, $4$ squares $= 8$ triangles, $24$ indices — are that mesh in miniature. Bigger worlds are the same counts with bigger grids.
 
 ## Runnable check
 <!-- bite: 8a1c3bfc-c91c-4deb-aa28-7dc2196906e6 -->

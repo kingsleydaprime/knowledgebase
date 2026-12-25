@@ -24,7 +24,7 @@ This is the term paper. The task was: **"Generate any problem and solve it using
 
 The problem chosen: **improving the ergonomics and organisation of a student's study desk.** Anyone who has read with a laptop flat on a table knows this one: your neck bends down, and books, pens and chargers end up everywhere.
 
-Use this as a model whenever an exam question says "illustrate with an engineering example". Every phase from lesson 2 appears here, in order.
+Use this as a model whenever an exam question says "illustrate with an engineering example". Every phase from [[engineering-design-and-prototyping/02-the-design-process|lesson 2]] appears here, in order.
 
 ## Phase 1: Problem definition
 <!-- bite: bb67ca7a-9df0-46ad-b748-5afc36270ac4 -->
@@ -59,7 +59,7 @@ We start by brainstorming. Ideas include:
 2. A rotating stand for books.
 3. A standing desk converter.
 
-Three different directions, not three versions of one idea. That's the diversity lesson 8 asked for.
+Three different directions, not three versions of one idea. That's the diversity [[engineering-design-and-prototyping/08-concept-generation-1|lesson 8]] asked for.
 
 ## Phase 2: Applying the principles of TRIZ
 <!-- bite: 2645f4b1-de70-468e-8112-c6cc2679a4c2 -->
@@ -186,6 +186,6 @@ You can define a problem, generate concepts with three techniques together, and 
 
 **Level:** Intermediate. **Covers:** phases 1 to 3 of the design process on the student study desk: problem definition, concept generation with brainstorming, TRIZ and SCAMPER, and concept selection with a decision matrix.
 
-**Where it sits:** lesson 38 of 42, in part 10 (the whole process on one problem).
+**Where it sits:** in part 10 (the whole process on one problem).
 
 **Source:** the author's own SSG 532 term paper (handwritten notes). The decision matrix totals are checked by `scripts/diagrams/engineering_design.py`. The handwritten note stopped at "Concept B due to…", so the reason given here was completed from the table.

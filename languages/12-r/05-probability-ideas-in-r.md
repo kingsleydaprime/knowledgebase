@@ -35,7 +35,7 @@ Think of conditioning as crossing names off a class list: "given that it is rain
 ## Where we stopped
 <!-- bite: 8aaae3ba-a46a-4750-bd06-999d403a70db -->
 
-Lesson 04 left the thread at named draw vectors: `bern`, `pois`, `gauss`, `gamma`, each filled from its distribution. This lesson picks `bern` up as a tall vector and asks the three chained questions of it: condition on part of it, add two such vectors' worth of trials, and average the whole run. Still by name — no project folder is claimed, and the simulation below is one seeded Python run, not R output.
+[[languages/12-r/04-sampling-from-distributions|Lesson 04]] left the thread at named draw vectors: `bern`, `pois`, `gauss`, `gamma`, each filled from its distribution. This lesson picks `bern` up as a tall vector and asks the three chained questions of it: condition on part of it, add two such vectors' worth of trials, and average the whole run. Still by name — no project folder is claimed, and the simulation below is one seeded Python run, not R output.
 
 ## Terms used in this lesson
 <!-- bite: 261c766e-8cbd-4779-8715-5897285fa580 -->
@@ -255,7 +255,7 @@ The same seeded run as a trace — modelled in Python with seed $99$, not an R p
 Three readings, each with its limit attached:
 
 1. **The destination is the expected value.** $E[X] = 0.3$ for Bernoulli($0.3$); the trace's endpoint $0.3028$ sits $0.0028$ away after $20{,}000$ draws. The theorem behind the picture says the distance shrinks towards $0$ as $n$ grows without bound — for independent draws with a finite mean.
-2. **The route is seed property, not theorem.** Seed $99$ opened at $0.4$; another seed opens elsewhere (lesson 04's seed-$9$ trace even opened with a $0$). Only the settling is guaranteed, never the path.
+2. **The route is seed property, not theorem.** Seed $99$ opened at $0.4$; another seed opens elsewhere ([[languages/12-r/04-sampling-from-distributions|lesson 04]]'s seed-$9$ trace even opened with a $0$). Only the settling is guaranteed, never the path.
 3. **Simulation verifies shape, formula gives the number.** The trace teaches how fast wobble dies (roughly like $1/\sqrt{n}$: ten times the draws, about a third the wobble); the exact checkpoint arithmetic — $323$ ones in $1{,}000$ — is what the model asserts.
 
 **Done when** you can separate, for any checkpoint in the Step 4 table, which part is theorem (the heading-towards-$0.3$) and which part is this-seed-this-machine.
@@ -383,10 +383,10 @@ Ten times the draws ($10 \to 100$) cut the distance from $0.1$ to $0.04$; two hu
 ## The R in this lesson
 <!-- bite: 533a06bb-6608-4550-bc5f-78142448e205 -->
 
-1. **Conditioning**: subset a draw vector by a test and summarise the survivors only — the fragment shape `x[x > 0]` from lesson 02, now read as "given that".
+1. **Conditioning**: subset a draw vector by a test and summarise the survivors only — the fragment shape `x[x > 0]` from [[languages/12-r/02-vectors-and-data-frames|lesson 02]], now read as "given that".
 2. **Adding independent draws**: `x + y` on two independently drawn vectors pairs draw $i$ with draw $i$; summarising the result traces the convolution shape by simulation, while exact convolution (the sum over pairs) is hand arithmetic the model checks.
 3. **Running means**: a cumulative sum divided by `1:length(x)` gives the running mean of a vector in one fragment-shaped line; `set.seed(k)` before the draws makes a given machine repeat its own trace.
-4. **Exact probabilities carried over**: `dbinom`/`dpois`/`pnorm` fragments from lesson 04 supply the pair probabilities convolution adds up.
+4. **Exact probabilities carried over**: `dbinom`/`dpois`/`pnorm` fragments from [[languages/12-r/04-sampling-from-distributions|lesson 04]] supply the pair probabilities convolution adds up.
 
 ## Common pitfalls and traps
 <!-- bite: 7b782da1-e981-484a-93f9-27b33bc26f62 -->
@@ -530,6 +530,6 @@ Conditioning shrinks the world and rescales ($\frac{12}{19}$ for rain given clou
 ## About this lesson
 <!-- bite: ce37e4bd-d6aa-4d21-8a3f-39b15d30c941 -->
 
-- **Not run yet:** no R and no Rscript exist on the authoring machine (one bounded recheck: `which Rscript R` found nothing; `/usr/lib/R` and `/opt/R*` do not exist; nothing was installed or downloaded), so every R fragment above is what it should return, modelled in pure Python in `scripts/diagrams/r_course.py` — conditioning $\frac{12}{19} \approx 0.632$, Bayes $\frac{2}{13} \approx 0.154$ from the $10{,}000$-person counts, Bernoulli convolution $\frac{9}{25}, \frac{12}{25}, \frac{4}{25}$, dice numerators $1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1$ over $36$, Poisson convolution $P(5) = 0.175467$ matching Poisson($5$) — exact fractions and closed forms asserted there before drawing, not observed R behaviour. The law-of-large-numbers trace is one seeded Python run (`random.Random(99)`, Bernoulli $0.3$): $0.4$ at $n = 10$, $0.34$ at $n = 100$, $0.323$ at $n = 1{,}000$, $0.3028$ at $n = 20{,}000$ — labelled this-seed-this-machine wherever it appears, and the picture drawn from it is a modelled trace, not an R plot. A LIVE-style queue entry for this subject puts the first real R run of this lesson's fragments first among lessons 01–06's risks: install R, record `Rscript --version`, run everything.
-- **Level:** Beginner. Lesson 05 of [[languages/12-r/index|R]]: conditioning, convolutions and the law of large numbers by simulation.
+- **Not run yet:** no R and no Rscript exist on the authoring machine (one bounded recheck: `which Rscript R` found nothing; `/usr/lib/R` and `/opt/R*` do not exist; nothing was installed or downloaded), so every R fragment above is what it should return, modelled in pure Python in `scripts/diagrams/r_course.py` — conditioning $\frac{12}{19} \approx 0.632$, Bayes $\frac{2}{13} \approx 0.154$ from the $10{,}000$-person counts, Bernoulli convolution $\frac{9}{25}, \frac{12}{25}, \frac{4}{25}$, dice numerators $1, 2, 3, 4, 5, 6, 5, 4, 3, 2, 1$ over $36$, Poisson convolution $P(5) = 0.175467$ matching Poisson($5$) — exact fractions and closed forms asserted there before drawing, not observed R behaviour. The law-of-large-numbers trace is one seeded Python run (`random.Random(99)`, Bernoulli $0.3$): $0.4$ at $n = 10$, $0.34$ at $n = 100$, $0.323$ at $n = 1{,}000$, $0.3028$ at $n = 20{,}000$ — labelled this-seed-this-machine wherever it appears, and the picture drawn from it is a modelled trace, not an R plot. A LIVE-style queue entry for this subject puts the first real R run of this lesson's fragments first among [[languages/12-r/01-installing-and-setting-up-r|lesson 01]]–[[languages/12-r/06-modelling-real-data|lesson 06]]'s risks: install R, record `Rscript --version`, run everything.
+- **Level:** Beginner. Part of [[languages/12-r/index|R]]: conditioning, convolutions and the law of large numbers by simulation.
 - **Sources:** planned from the GEG 222 outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide.

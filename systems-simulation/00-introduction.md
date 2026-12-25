@@ -9,7 +9,7 @@ id: 826aae60-3c5a-4a54-97ed-26370d4a6c13
 ## Before you start
 <!-- bite: 61c0c3d4-e2ae-4801-b2b9-85c2f3afb772 -->
 
-No background is needed beyond school mathematics and basic probability. If probability feels rusty, [[mathematics/05-probability-statistics/index|probability and statistics]] is the place to refresh it first. Lesson 01 itself needs no background.
+No background is needed beyond school mathematics and basic probability. If probability feels rusty, [[mathematics/05-probability-statistics/index|probability and statistics]] is the place to refresh it first. [[systems-simulation/01-what-simulation-is|Lesson 01]] itself needs no background.
 
 By the end of this lesson you can:
 
@@ -50,7 +50,7 @@ Checkpoint papers come after the queue, first-language and data/checking parts, 
 
 By the end you should be able to plan a study, simulate queues, make and test random numbers, build discrete-event models, choose input distributions, and check a model honestly.
 
-Study route: start with lesson 01 and read in order. The early parts give the vocabulary everything else uses.
+Study route: start with [[systems-simulation/01-what-simulation-is|lesson 01]] and read in order. The early parts give the vocabulary everything else uses.
 
 ## Check your understanding
 <!-- bite: eda33215-d778-4e42-a128-28dbeeae02b3 -->
@@ -100,10 +100,10 @@ Done when you can summarise this subject in your own words: what a system, a mod
 <!-- bite: 1fe2e02c-b964-403e-a3df-e1bd629fe8e9 -->
 
 - [[systems-simulation/index|Systems Simulation]] — the subject index, with the full nine-part route, checkpoints, bank and exams.
-- [[systems-simulation/01-what-simulation-is|01 — What Simulation Is]] — lesson 01, where the subject proper begins.
+- [[systems-simulation/01-what-simulation-is|01 — What Simulation Is]] — [[systems-simulation/01-what-simulation-is|lesson 01]], where the subject proper begins.
 
 ## About this lesson
 <!-- bite: 32da75bf-70fc-455d-9d80-f8152c67ed90 -->
 
 - **Level:** Beginner. It covers what systems simulation is, the nine-part route, and where the checkpoint and bank stops sit.
-- **Sources:** the [[systems-simulation/index|subject index]] and lesson 01. Read this first, then lesson 01.
+- **Sources:** the [[systems-simulation/index|subject index]] and [[systems-simulation/01-what-simulation-is|lesson 01]]. Read this first, then [[systems-simulation/01-what-simulation-is|lesson 01]].

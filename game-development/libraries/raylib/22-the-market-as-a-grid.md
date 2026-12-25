@@ -28,7 +28,7 @@ One hand-placed stall was a demo. The real market has 63 stalls, five shopping i
 1. **Cell**: A cell is one square of the map grid — 2 m by 2 m here. The map is 12 by 10 cells; the world it makes is 24 m by 20 m.
 2. **World position**: A cell's world position is the centre of that square on the floor: cell (col, row) is at $(2 \cdot col + 1,\ 0,\ 2 \cdot row + 1)$ metres.
 3. **Blocked**: A cell is blocked when nothing may stand there: a stall (`#`), or any cell outside the map. "Outside is blocked" is what keeps Ada and the goat on the map with no extra code.
-4. **Ragged row**: A row whose length differs from the first row's. Lesson 07 refused those for Rooftop Runner; the market keeps the refusal, because a shifted row silently moves every stall after it.
+4. **Ragged row**: A row whose length differs from the first row's. [[game-development/libraries/raylib/07-the-level-as-a-grid|Lesson 07]] refused those for Rooftop Runner; the market keeps the refusal, because a shifted row silently moves every stall after it.
 
 ## Where we stopped
 <!-- bite: 08f784d3-5217-4858-9041-76e44cc583aa -->
@@ -44,7 +44,7 @@ Copy the shared map into the project folder (the same file the Canvas, Pygame an
 cp ../../game-development/data/market.txt .
 ```
 
-(Adjust the path to wherever your vault checkout is; the rule is lesson 07's: the file sits beside the exe, and the game opens it by its relative name.)
+(Adjust the path to wherever your vault checkout is; the rule is [[game-development/libraries/raylib/07-the-level-as-a-grid|lesson 07]]'s: the file sits beside the exe, and the game opens it by its relative name.)
 
 ![The Market Maze map from above: 12 by 10 cells of 2 m, stalls in brown, five shopping-list items, Ada top-left, a goat, and the exit at the bottom](../../images/gd3-market-map.svg)
 
@@ -403,7 +403,7 @@ int main(void) {
 }
 ```
 
-**Done when** the whole market is on screen from above — 63 stalls, five coloured items, Ada top-left, the goat, and the green exit pad on the bottom row — built from `market.txt` alone. Delete the file and rerun to see the refusal message; that is lesson 07's path rule, still true.
+**Done when** the whole market is on screen from above — 63 stalls, five coloured items, Ada top-left, the goat, and the green exit pad on the bottom row — built from `market.txt` alone. Delete the file and rerun to see the refusal message; that is [[game-development/libraries/raylib/07-the-level-as-a-grid|lesson 07]]'s path rule, still true.
 
 ## Your project so far
 <!-- bite: a24784a9-9267-4409-9223-7dc1f8861782 -->
@@ -470,6 +470,6 @@ You're done when the market from the picture is on your screen, built by the fil
 <!-- bite: cbd9850a-c215-4d68-bf22-8eda85726c36 -->
 
 - **Not run yet:** the test and the game are yours to run (`gcc ... test_market.c`, then `make && ./market-maze` with `market.txt` beside the exe). Listed in `labs/README.md`, "Labs not run yet".
-- **Level:** intermediate. Lesson 22 of 31 in [[game-development/libraries/raylib/index|raylib]].
+- **Level:** intermediate. Part of [[game-development/libraries/raylib/index|raylib]].
 - **Checked:** every count and conversion is asserted by `test_market.c`; the same numbers are asserted for the shared pictures in `scripts/diagrams/gamedev3d.py`.
 - **Written:** 2026-12-12.

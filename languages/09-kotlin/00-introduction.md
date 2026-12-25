@@ -41,11 +41,11 @@ Where the analogy stops working is that a nicer set of labels does not change th
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Null is part of the type.** A value that may be missing is marked, and the compiler makes you handle it (lesson 02).
-2. **Data classes hold plain data.** One line gives you equality, copying and printing for something like an order (lesson 03).
-3. **Coroutines wait without blocking.** Slow work pauses and resumes without holding a thread, and flows stream values over time (lesson 05).
-4. **Kotlin works with Java.** It calls Java libraries directly and runs on the same JVM (lesson 06).
-5. **One codebase, several platforms.** Kotlin Multiplatform shares the logic between Android, iPhone and other targets (lesson 08).
+1. **Null is part of the type.** A value that may be missing is marked, and the compiler makes you handle it ([[languages/09-kotlin/02-null-safety|lesson 02]]).
+2. **Data classes hold plain data.** One line gives you equality, copying and printing for something like an order ([[languages/09-kotlin/03-types-and-data-classes|lesson 03]]).
+3. **Coroutines wait without blocking.** Slow work pauses and resumes without holding a thread, and flows stream values over time ([[languages/09-kotlin/05-coroutines-and-flow|lesson 05]]).
+4. **Kotlin works with Java.** It calls Java libraries directly and runs on the same JVM ([[languages/09-kotlin/06-classes-objects-and-interop|lesson 06]]).
+5. **One codebase, several platforms.** Kotlin Multiplatform shares the logic between Android, iPhone and other targets ([[languages/09-kotlin/08-multiplatform-and-performance|lesson 08]]).
 
 ## What you'll learn in this subject
 <!-- bite: a985ac56-9b56-467b-9dd0-51df65988dd8 -->
@@ -63,7 +63,7 @@ This subject has eight lessons. Lessons two and five carry the most weight. Less
 
 By the end you should be able to look at Kotlin app code and ask the Kotlin questions first: could this be missing, is this value meant to change, and who is responsible for stopping background work when it is no longer needed?
 
-**Have ready for lesson 01:** a computer where you can install programs (Windows, macOS or Linux), a terminal you can open, and about half an hour. Lesson 01 installs a JDK, Kotlin and IntelliJ IDEA; nothing needs installing before it.
+**Have ready for [[languages/09-kotlin/01-installing-and-setting-up-kotlin|lesson 01]]:** a computer where you can install programs (Windows, macOS or Linux), a terminal you can open, and about half an hour. [[languages/09-kotlin/01-installing-and-setting-up-kotlin|Lesson 01]] installs a JDK, Kotlin and IntelliJ IDEA; nothing needs installing before it.
 
 ## Check your understanding
 <!-- bite: ff3e4722-a3ea-4f03-a9ef-3c9aa5f14de7 -->
@@ -117,4 +117,4 @@ Done when you can summarise, in your own words, what Kotlin is for, what it keep
 ## About this lesson
 <!-- bite: f6716cb2-ae21-4807-adc4-2c70815df2f1 -->
 
-**Level:** Beginner. **Covers:** what Kotlin is for, the route through the eight lessons, and what to have ready in mind before lesson 01. **Sources:** the Kotlin subject index and lesson 01 in this subject.
+**Level:** Beginner. **Covers:** what Kotlin is for, the route through the eight lessons, and what to have ready in mind before [[languages/09-kotlin/01-installing-and-setting-up-kotlin|lesson 01]]. **Sources:** the Kotlin subject index and lesson 01 in this subject.

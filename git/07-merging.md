@@ -365,4 +365,4 @@ A merge finds the commit both branches started from, compares each side with it,
 ## About this lesson
 <!-- bite: 3ee9792d-77fc-46e3-8b0b-9e83927d9340 -->
 
-**Level:** Intermediate. **Covers:** Fast-forward vs three-way merges, reading and resolving conflict markers, and the merge strategies beyond the default. **Position:** Lesson 7 of 28, step 5 of the practice repository. Scenario script: `git/data/make-conflict.sh`.
+**Level:** Intermediate. **Covers:** Fast-forward vs three-way merges, reading and resolving conflict markers, and the merge strategies beyond the default. **Position:** Step 5 of the practice repository. Scenario script: `git/data/make-conflict.sh`.

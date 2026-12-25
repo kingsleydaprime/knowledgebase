@@ -27,7 +27,7 @@ After this lesson you will be able to:
 ## What "identity is the perimeter" means
 <!-- bite: afa730ea-ea4a-49af-9fea-5251fa68a3ac -->
 
-Lesson 1 ended with the perimeter dissolving: every resource has a public endpoint, so "are you inside the network?" is meaningless. This lesson is what replaces it. The only control left is **identity** — for this specific action, on this specific resource, is this specific principal allowed?
+[[cybersecurity/09-cloud-security/01-the-shared-responsibility-model|Lesson 1]] ended with the perimeter dissolving: every resource has a public endpoint, so "are you inside the network?" is meaningless. This lesson is what replaces it. The only control left is **identity** — for this specific action, on this specific resource, is this specific principal allowed?
 
 That control is **IAM (Identity and Access Management)**, and because everything in the cloud is an API call, IAM is evaluated on *every single operation*. That makes it the highest-leverage thing to get right — and the most dangerous to get wrong. The core discipline is **least privilege**: grant the minimum, so a compromised identity can do the minimum. By the end you'll have taken a dangerous "make it work" policy and rewritten it the way a cloud security review would.
 

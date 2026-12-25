@@ -16,7 +16,7 @@ By the end of this lesson you can:
 - say in plain words what a deliberate job search is, and how it differs from applying everywhere;
 - name the seven parts of the route through this subject;
 - say what you will have built by the end;
-- say what to have ready before lesson 01.
+- say what to have ready before [[job-search/01-what-reviewers-see|lesson 01]].
 
 ## What a job search is
 <!-- bite: f3e77f97-08b3-4eae-a85c-3a6121bc37eb -->
@@ -34,7 +34,7 @@ Think of a trader at a big market. One way to sell is to stand at the gate and s
 
 Applying everywhere is shouting at the gate. A deliberate job search is the second trader.
 
-Where the picture stops working: a buyer at the market can see your goods in front of them. An employer often never really looks at your application at all. Lesson 01 shows why.
+Where the picture stops working: a buyer at the market can see your goods in front of them. An employer often never really looks at your application at all. [[job-search/01-what-reviewers-see|Lesson 01]] shows why.
 
 ## The route through this subject
 <!-- bite: 78c8ac4d-09df-4f8d-be47-6646454ab1d8 -->
@@ -46,7 +46,7 @@ Seven parts, in the order you'll do them in a real search. Each part gives your 
 ## The route, part by part
 <!-- bite: cdc98a8f-84ae-4f5c-adbb-e600d90e46e3 -->
 
-1. **How hiring works**: what the person reviewing applications actually sees, and the six principles behind the method (lessons 01–03).
+1. **How hiring works**: what the person reviewing applications actually sees, and the six principles behind the method ([[job-search/01-what-reviewers-see|lesson 01]]–[[job-search/03-the-six-principles-2|lesson 03]]).
 2. **Strategy**: the five-step process, and your own job search plan: which roles, which companies, what value you bring.
 3. **Profile**: your LinkedIn profile, CV and portfolio, tailored to the plan.
 4. **Company research**: finding opportunities with and without job adverts, and working out what a company really needs.
@@ -72,7 +72,7 @@ By the end you are not "learning about" job searching. You are running one.
 <!-- bite: ba0a680f-24fd-4698-9703-21e06ab67cbb -->
 
 1. A laptop or a phone you can type on comfortably.
-2. A LinkedIn account. It doesn't need to be good yet; lesson 07 fixes it.
+2. A LinkedIn account. It doesn't need to be good yet; [[job-search/07-your-linkedin-profile-1|lesson 07]] fixes it.
 3. A spreadsheet app: Google Sheets, Excel or LibreOffice all work.
 4. A rough idea of the kind of work you want. If you have none, read [[tech-careers/index|Tech Careers]] first.
 

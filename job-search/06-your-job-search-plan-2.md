@@ -44,7 +44,7 @@ Your plan has its role section, with a label on every answer. Today you write se
 2. **Industry**: An industry is a kind of business, such as health, property, logistics or banking.
 3. **Checkable**: An answer is checkable if you could tell from outside a company whether it's true, for example "at least two years old".
 4. **Pay range**: A pay range is the lowest and highest pay you're aiming for.
-5. **Created opportunity** (from lesson 04): a company with no advert that you approach anyway, because you can see it needs what you do.
+5. **Created opportunity** (from [[job-search/04-the-five-step-process|lesson 04]]): a company with no advert that you approach anyway, because you can see it needs what you do.
 
 ## Section 2: work environment
 <!-- bite: b740fc33-714c-4f1b-80f0-8e359a6702e5 -->
@@ -74,7 +74,7 @@ Another plan did this well already: "start-ups with at least two years of stabil
 ## Industries: start from your background
 <!-- bite: 2f218136-4adb-4726-a4e7-c6ec0590af2e -->
 
-Lesson 05's rule applies here too: **experience in an industry makes your next role in that industry easier to get.**
+[[job-search/05-your-job-search-plan-1|Lesson 05]]'s rule applies here too: **experience in an industry makes your next role in that industry easier to get.**
 
 So look at where you've worked. One marketer had a background in property, so property companies that need marketing went on the list. Another plan put it plainly: "open to anything, but I do best in industries that aren't too technical, so I'll play to my strengths".
 
@@ -278,7 +278,7 @@ Your job search plan is complete: role, work environment, skills and pay, every 
 ## About this lesson
 <!-- bite: e3eb6775-aebc-4abe-957b-0164e7c11943 -->
 
-- **Level:** beginner. Lesson 06 of [[job-search/index|Job Search]], part 2 (strategy).
+- **Level:** beginner. Part of [[job-search/index|Job Search]], part 2 (strategy).
 - **Source:** A Timmy's job search video, Module 2: the product marketing, content writing and data engineer example plans, how specific a plan is decides between adverts and created opportunities, and case file 2. The case file details (five applications, the earlier automatic rejection, the recruiter being copied in, 3,250 US dollars in 2024, a project of about 1,000 US dollars, the "we may grow the team" reply) are his own account, and he says he has the emails to show for it; they are not independently checked. The email is our short paraphrase, not his text. The flat-hunting picture and the "make it checkable" rewrites are ours.
 - **Pictures:** made by `scripts/diagrams/jobsearch.py`, which asserts the case-file sum.
 - **Written:** 2026-12-15, in our own words from the video.

@@ -189,6 +189,6 @@ You can move a box into a tile by hand, push it back to the right edge, and say 
 ## About this lesson
 <!-- bite: 8988667e-b02f-4ea4-8e11-b6729ee3c349 -->
 
-- **Level:** intermediate. Core lesson 9 of [[game-development/index|Game Development]].
+- **Level:** intermediate. A core lesson of [[game-development/index|Game Development]].
 - **Checked:** the wall push to x = 140, the landing at y = 36 and the 15 px and 3.67 px per-step limits are asserted by `scripts/diagrams/gamedev.py`.
 - **Written:** 2026-12-09.

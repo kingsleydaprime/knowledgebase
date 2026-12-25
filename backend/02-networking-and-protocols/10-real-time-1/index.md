@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 Every response in this section so far has ended once it was sent. Real-time features need the opposite: a kitchen screen that shows a paid order the second Ada pays, a "your rider is 2 minutes away" dot that moves, a chat message that appears without pulling to refresh.
 
-This lesson starts five on real-time. Here we compare the four ways and build the simplest push, server-sent events. Lessons 2 and 3 build a WebSocket by hand, from the handshake down to the bytes. Lesson 4 keeps connections alive through bad networks, and lesson 5 makes it all work across many servers.
+This lesson starts five on real-time. Here we compare the four ways and build the simplest push, server-sent events. [[backend/02-networking-and-protocols/02-tcp-ip-2/index|Lesson 2]] and [[backend/02-networking-and-protocols/03-http-internals-1/index|lesson 3]] build a WebSocket by hand, from the handshake down to the bytes. [[backend/02-networking-and-protocols/04-http-internals-2/index|Lesson 4]] keeps connections alive through bad networks, and [[backend/02-networking-and-protocols/14-real-time-5/index|part 5]] makes it all work across many servers.
 
 ## Where we stopped
 <!-- bite: 8e8df423-f732-4759-bdb6-69c75005e957 -->
@@ -35,7 +35,7 @@ The kitchen tablet calls `GET /orders?status=paid` when the cook taps refresh. A
 
 Bayo is waiting for his food. He can walk to the counter every minute and ask "is it ready?" (polling). He can ask once and stand there until it's ready (long polling). He can sit down and Mama shouts his name when it's ready (server-sent events). Or he and Mama can each have a walkie-talkie, so either can talk any time: "it's ready", "please add pepper" (WebSocket).
 
-**Where the picture stops working.** If Bayo steps outside to take a call, he misses the shout, and Mama won't shout twice. Real connections drop all the time, so the client must be able to come back and ask "what did I miss?". That's lesson 4.
+**Where the picture stops working.** If Bayo steps outside to take a call, he misses the shout, and Mama won't shout twice. Real connections drop all the time, so the client must be able to come back and ask "what did I miss?". That's [[backend/02-networking-and-protocols/13-real-time-4/index|part 4]].
 
 ## Terms used in real-time
 <!-- bite: c1c98910-b5d8-4079-8ded-0c9897308549 -->

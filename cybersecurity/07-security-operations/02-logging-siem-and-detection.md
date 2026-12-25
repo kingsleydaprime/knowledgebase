@@ -27,7 +27,7 @@ After this lesson you will be able to:
 ## What logging and detection are
 <!-- bite: 37973a00-d66f-4092-8342-d61bd852d8e5 -->
 
-Architecture (lesson 1) makes failures survivable. Detection is how you *hear* them. A hardened, segmented system still gets attacked — the difference a blue team makes is noticing, and noticing comes from logs.
+Architecture ([[cybersecurity/07-security-operations/01-defensive-architecture|lesson 1]]) makes failures survivable. Detection is how you *hear* them. A hardened, segmented system still gets attacked — the difference a blue team makes is noticing, and noticing comes from logs.
 
 A **log** is a line a system writes when something happens: a login, a config change, a connection. One machine's logs are useful; a thousand machines' logs are a flood. A **SIEM** (Security Information and Event Management) is the tool that collects them all centrally and *correlates* them — connects events across sources into a story — so an attack that's invisible in any single log becomes visible across them. By the end you'll have written the most common detection in existence, three ways.
 

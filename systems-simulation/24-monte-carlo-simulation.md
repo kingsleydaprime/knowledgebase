@@ -20,14 +20,14 @@ After this lesson you will be able to:
 ## What Monte Carlo simulation is
 <!-- bite: 70c62973-a80e-4fca-930d-cd77c3454a59 -->
 
-Lesson 23 turned random numbers into variates. But can throwing random darts measure a curve? It can. The pattern is always the same:
+[[systems-simulation/23-generating-random-variates|Lesson 23]] turned random numbers into variates. But can throwing random darts measure a curve? It can. The pattern is always the same:
 
 1. Generate random inputs.
 2. Compute the result for those inputs.
 3. Repeat many times.
 4. Average the results.
 
-Time plays no part, so it is called a **static** simulation: there is no clock and no event list. It is the bridge between the two courses. Everything rests on good random numbers (lessons 18–22) and the right input distributions (lessons 29–31). In Arena, the same idea is a CREATE, ASSIGN, RECORD, DISPOSE model with many replications.
+Time plays no part, so it is called a **static** simulation: there is no clock and no event list. It is the bridge between the two courses. Everything rests on good random numbers ([[systems-simulation/18-random-numbers-1|lesson 18]]–[[systems-simulation/22-testing-random-numbers-2|lesson 22]]) and the right input distributions ([[systems-simulation/29-input-analysis-1|lesson 29]]–[[systems-simulation/31-input-analysis-3|lesson 31]]). In Arena, the same idea is a CREATE, ASSIGN, RECORD, DISPOSE model with many replications.
 
 ## Think of it like this
 <!-- bite: 82b2d539-31df-4c83-bd9f-6a13d6a5af7a -->
@@ -132,7 +132,7 @@ A vendor buys newspapers in the morning and sells them through the day. Unsold p
 
 $$\text{profit} = \text{sales revenue} + \text{salvage} - \text{ordering cost}$$
 
-Say papers cost ₦30, sell for ₦50 and scrap for ₦5. The vendor orders 70. Today's demand, drawn from the table of lesson 23 with a random number, is 60.
+Say papers cost ₦30, sell for ₦50 and scrap for ₦5. The vendor orders 70. Today's demand, drawn from the table of [[systems-simulation/23-generating-random-variates|lesson 23]] with a random number, is 60.
 
 1. Sales: 60 papers × ₦50 = ₦3,000.
 2. Salvage: 10 unsold × ₦5 = ₦50.
@@ -201,7 +201,7 @@ Try each one before you open the answer.
 ## More replications, less error
 <!-- bite: 8d2fba5b-0018-4922-b977-dd2391f56cd5 -->
 
-Each replication is one random sample, so the average wobbles. The error shrinks with the square root of the number of replications: **four times as many replications halve the error**. That is why Arena reports a 95% confidence half-width with every average (lesson 36): it tells you how much the average might still wobble.
+Each replication is one random sample, so the average wobbles. The error shrinks with the square root of the number of replications: **four times as many replications halve the error**. That is why Arena reports a 95% confidence half-width with every average ([[systems-simulation/36-output-analysis|lesson 36]]): it tells you how much the average might still wobble.
 
 ## Common pitfalls
 <!-- bite: fc29e83d-11ba-4109-8eb2-0c4a73e00112 -->
@@ -344,4 +344,4 @@ You can run a Monte Carlo estimate, a news vendor day, and explain how replicati
 
 **Source:** the author's own SSG 418 and SSG 517 study notes, sections G and 4. The news vendor prices and the quiz numbers are added for this lesson; the diagram comes from `scripts/diagrams/systems_simulation.py`.
 
-Brought to standard on 2026-12-14: a question opening line, an everyday-picture bite and a numbered terms list; the square-root area rebuilt as worked example 1 with a three-dart straight-line case as worked example 2, and the news vendor day plus an overstocked day as worked examples 3 and 4 — each pictured from `scripts/diagrams/systems_simulation.py`; pitfalls extended from four to six, a limits bite, a Previous link in Related, and a worked-problems quiz taking the lesson from 5 to 9 questions. The Next hand-off to lesson 25 (GPSS/H 1) is verified against that untouched lesson.
+Brought to standard on 2026-12-14: a question opening line, an everyday-picture bite and a numbered terms list; the square-root area rebuilt as worked example 1 with a three-dart straight-line case as worked example 2, and the news vendor day plus an overstocked day as worked examples 3 and 4 — each pictured from `scripts/diagrams/systems_simulation.py`; pitfalls extended from four to six, a limits bite, a Previous link in Related, and a worked-problems quiz taking the lesson from 5 to 9 questions. The Next hand-off to [[systems-simulation/25-gpss-1|lesson 25]] (GPSS/H 1) is verified against that untouched lesson.

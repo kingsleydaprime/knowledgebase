@@ -9,7 +9,7 @@ id: 0173dd7e-5832-4fbc-b579-6a509f73e2ee
 ## Before you start
 <!-- bite: 4aec35d0-fe78-4917-a2ed-fd0607db60c1 -->
 
-You have lesson 02's project: `L_RooftopRunner` with the sky cube, Ada's loose cube and the Level Blueprint printing at start.
+You have [[game-development/engines/unreal/02-your-first-level|lesson 02]]'s project: `L_RooftopRunner` with the sky cube, Ada's loose cube and the Level Blueprint printing at start.
 
 After this lesson you will be able to:
 
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What changes when Ada is her own Actor
 <!-- bite: c9391768-814b-41c7-832c-b1ad2d6c999f -->
 
-The parts are called **Components**: a mesh to draw, a body to move, a script to behave. Here the loose cube from lesson 02 becomes `BP_Ada`, a Blueprint Actor with a mesh component.
+The parts are called **Components**: a mesh to draw, a body to move, a script to behave. Here the loose cube from [[game-development/engines/unreal/02-your-first-level|lesson 02]] becomes `BP_Ada`, a Blueprint Actor with a mesh component.
 
 A loose cube in the level is one-off: its settings live in the level, and copying it copies data, not behaviour. A Blueprint Actor is a *class*: save the behaviour once, place as many instances as you like, and every instance runs the same script.
 
@@ -53,7 +53,7 @@ Unreal runs the same loop as every engine — input, update, draw, repeat — an
 ## Step 2: print once, then move every frame
 <!-- bite: 64be8219-9fee-4996-ad71-f2a78f465e7e -->
 
-In `BP_Ada`'s **Event Graph** (the loose Level Blueprint script from lesson 02 is deleted in Step 3):
+In `BP_Ada`'s **Event Graph** (the loose Level Blueprint script from [[game-development/engines/unreal/02-your-first-level|lesson 02]] is deleted in Step 3):
 
 1. From **Event BeginPlay**, add **Print String** with `Ada is on the roof.` — the same message, now owned by Ada herself.
 2. From **Event Tick** (its pin gives you `DeltaTime`), build this chain:
@@ -85,7 +85,7 @@ Each tick moves Ada 3.67 cm right. Sixty ticks move her $60 \times 3.67 = 220$ c
 ## Step 3: place BP_Ada, remove the loose cube
 <!-- bite: 92612087-28fc-491a-b54e-617c65c639b6 -->
 
-1. In `L_RooftopRunner`, delete the loose `Ada` cube from lesson 02.
+1. In `L_RooftopRunner`, delete the loose `Ada` cube from [[game-development/engines/unreal/02-your-first-level|lesson 02]].
 2. Drag `BP_Ada` from the Content Browser into the viewport, drop it at $(48, 0, 110)$ — type the location in Details, where the cube stood.
 3. Open the **Level Blueprint** and delete the `BeginPlay → Print String` chain (Ada prints for herself now). Leave the Level Blueprint empty.
 4. Save and press **Play**.
@@ -116,7 +116,7 @@ Ada moves, but she moves whether you are there or not, and she has no body the w
 
 1. **Ada does not move, but Tick runs.** `Body`'s Mobility is still **Static**. Static components are baked for performance and ignore runtime movement. Set it to **Movable**.
 2. **Ada moves twice as fast on a 120 Hz screen.** The offset is a bare `3.67` (or worse, `220`) with no `DeltaTime` multiply. Speed means cm *per second*; only `× DeltaTime` turns it into cm per frame.
-3. **Two `Ada is on the roof.` lines.** The Level Blueprint chain from lesson 02 was never deleted, so both scripts print. Ada's own `BeginPlay` is the one that stays.
+3. **Two `Ada is on the roof.` lines.** The Level Blueprint chain from [[game-development/engines/unreal/02-your-first-level|lesson 02]] was never deleted, so both scripts print. Ada's own `BeginPlay` is the one that stays.
 
 ## Check your understanding
 <!-- bite: 6467b0c5-0ab9-4511-95c3-305bce8f95b7 -->
@@ -171,5 +171,5 @@ You're done when BP_Ada walks right at 220 cm/s, prints once, and you can comput
 <!-- bite: b7c2fc23-98c3-4c5b-bf4a-993fa223ba59 -->
 
 - **Not run yet:** written from memory of Unreal Engine 5 and not run, so menu names may differ a little between versions.
-- **Level:** beginner. Lesson 03 of [[game-development/engines/unreal/index|Unreal Engine]].
+- **Level:** beginner. Part of [[game-development/engines/unreal/index|Unreal Engine]].
 - **Written:** 2026-12-12.

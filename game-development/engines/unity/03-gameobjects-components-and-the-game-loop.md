@@ -9,7 +9,7 @@ id: 89b6c181-cb3f-4bcc-94cc-25aaff67ec65
 ## Before you start
 <!-- bite: b02d3caf-76e4-437f-b1d9-d058331d2693 -->
 
-You have lesson 02's project: `Main.unity` with the sky-blue camera and `Ada` standing in the lower left, printing her message on Play.
+You have [[game-development/engines/unity/02-your-first-scene|lesson 02]]'s project: `Main.unity` with the sky-blue camera and `Ada` standing in the lower left, printing her message on Play.
 
 After this lesson you will be able to:
 
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What changes when Ada is her own prefab
 <!-- bite: 013d3161-6cf3-4f0f-b2da-f6e277dc8ab6 -->
 
-In lesson 02 Ada was one GameObject inside `Main.unity`. That works for exactly one Ada. The moment a game needs three goats, an Ada buried in the level scene means copying that object three times and fixing bugs three times.
+In [[game-development/engines/unity/02-your-first-scene|lesson 02]] Ada was one GameObject inside `Main.unity`. That works for exactly one Ada. The moment a game needs three goats, an Ada buried in the level scene means copying that object three times and fixing bugs three times.
 
 A prefab of her own fixes that. `Player.prefab` holds the `Player` root and its `Body` child. The main scene does not hold a copy; it holds an **instance** — a live copy placed in the scene, pointing back at `Player.prefab`. Change the prefab once and every instance changes. Place the prefab again and you get a second Ada for free.
 
@@ -46,7 +46,7 @@ So Ada becomes a `Player` root with a drawn child, placed in the main scene and 
 1. In the Hierarchy, create an empty GameObject and rename it `Player`. Create a child GameObject under it, rename it `Body`, and add a **SpriteRenderer** to `Body`. Leave Body's Transform at $(0,0,0)$: the sprite's pivot is its centre, so the drawing is centred on the Player's origin already.
 2. Create a folder `Assets/Prefabs`, then drag the `Player` GameObject from the Hierarchy into that folder. Unity writes `Player.prefab` and turns the scene copy into an instance of it (its name goes bold-blue in the Hierarchy).
 
-The prefab's root position is her **centre** — remember that, because every position from here on is her centre, not a corner. Nothing is drawn yet: the sprite comes from the script in Step 2, because we have no sprite asset until lesson 08. (In a shipped game you would assign a sprite asset in the Inspector; building one in code keeps this subject's assets readable in one place, the same reason the Godot build constructs its TileSet in code.)
+The prefab's root position is her **centre** — remember that, because every position from here on is her centre, not a corner. Nothing is drawn yet: the sprite comes from the script in Step 2, because we have no sprite asset until [[game-development/engines/unity/08-sprites-and-animation|lesson 08]]. (In a shipped game you would assign a sprite asset in the Inspector; building one in code keeps this subject's assets readable in one place, the same reason the Godot build constructs its TileSet in code.)
 
 **Done when** `Assets/Prefabs/Player.prefab` exists and opening it (double-click) shows `Player` with its `Body` child.
 
@@ -84,7 +84,7 @@ public class PlayerController : MonoBehaviour
 }
 ```
 
-`transform.position += Vector3.right * Speed * Time.fixedDeltaTime` moves the centre rightwards by speed × delta this step: 2.2 units per second, whatever the step rate. The placeholder sprite code is lesson 02's, moved into `Awake()` so the prefab carries her drawing with it; lesson 08 deletes it when the Animator arrives. She has no collider yet — the editor will not warn, because nothing here pretends to collide; `position +=` just moves.
+`transform.position += Vector3.right * Speed * Time.fixedDeltaTime` moves the centre rightwards by speed × delta this step: 2.2 units per second, whatever the step rate. The placeholder sprite code is [[game-development/engines/unity/02-your-first-scene|lesson 02]]'s, moved into `Awake()` so the prefab carries her drawing with it; [[game-development/engines/unity/08-sprites-and-animation|lesson 08]] deletes it when the Animator arrives. She has no collider yet — the editor will not warn, because nothing here pretends to collide; `position +=` just moves.
 
 **Done when** `PlayerController.cs` compiles with no errors in the Console.
 
@@ -112,7 +112,7 @@ In one second, 60 steps × 0.0367 = **2.2 units** — the speed we asked for, on
 2. Drag `Player.prefab` from `Assets/Prefabs` into the Scene view. An instance appears at the centre.
 3. Select the instance in the Hierarchy and set its **Position** to $(0.48,\ 1.10,\ 0)$ in the Inspector.
 
-$(0.48,\ 1.10)$ is Ada's centre, exactly where lesson 02 put her. Save the scene, then press **Play**.
+$(0.48,\ 1.10)$ is Ada's centre, exactly where [[game-development/engines/unity/02-your-first-scene|lesson 02]] put her. Save the scene, then press **Play**.
 
 **Done when** Ada walks steadily right and leaves the right edge of the screen after about 3 seconds.
 
@@ -189,5 +189,5 @@ You're done when Play walks Ada off the right edge in about 3 seconds, and you c
 <!-- bite: f04c605b-093a-47f0-9b2a-9f6ab2b41680 -->
 
 - **Not run yet:** written from memory of Unity 6 and not run, so menu names may differ a little between versions.
-- **Level:** beginner. Lesson 03 of [[game-development/engines/unity/index|Unity]].
+- **Level:** beginner. Part of [[game-development/engines/unity/index|Unity]].
 - **Written:** 2026-12-12.

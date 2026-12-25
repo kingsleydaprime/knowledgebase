@@ -16,14 +16,14 @@ By the end of this lesson you can:
 - say in your own words what C++ is for;
 - name the route through this subject, and say what the central idea is;
 - say what kinds of programs you will be writing along that route;
-- say what to have ready before lesson 01 sets up the tools.
+- say what to have ready before [[languages/05-cpp/01-installing-and-setting-up-cpp|lesson 01]] sets up the tools.
 
 ## What C++ is
 <!-- bite: b8d3fd3e-b5a7-4477-aacc-4ebee8e86129 -->
 
 Games, web browsers and trading systems are written in it.
 
-C++ began with a clear premise, stated in lesson 02 as a principle it has never compromised: what you do not use, you do not pay for, and what you do use, you could not hand-code any better. There is no garbage collector and no runtime doing work for you. Instead, abstraction is built into types, so a container or a string manages its own memory, and a resource is acquired when an object is created and released when that object ends. Putting the clean-up in the type, rather than at every place the resource is used, is the central idea of this subject, and everything else is in service of it or in reaction to it.
+C++ began with a clear premise, stated in [[languages/05-cpp/02-what-cpp-added|lesson 02]] as a principle it has never compromised: what you do not use, you do not pay for, and what you do use, you could not hand-code any better. There is no garbage collector and no runtime doing work for you. Instead, abstraction is built into types, so a container or a string manages its own memory, and a resource is acquired when an object is created and released when that object ends. Putting the clean-up in the type, rather than at every place the resource is used, is the central idea of this subject, and everything else is in service of it or in reaction to it.
 
 Just as important is what C++ kept. It is almost a superset of C, so raw pointers, manual memory handling and the hazards they bring are all still there. C++ is safer than C when used well, and it is not safe: nothing checks you. It is also, in effect, several languages accumulated over decades, which is why learning C++ is mostly learning which subset to write. It suits game engines, browsers, trading systems, databases and any large existing codebase where speed and abstraction are both needed. It is a poor fit where building speed and easy onboarding matter more.
 
@@ -39,11 +39,11 @@ The analogy stops at safety. Tools on a wall do not quietly become dangerous whe
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **C plus tools, at the same speed.** C++ adds classes, templates and a standard library, and you pay nothing for the parts you don't use (lesson 02).
-2. **Objects clean up after themselves.** An object releases its memory, files or locks when it goes out of scope; this is called RAII (lesson 04).
-3. **Moving hands over, copying duplicates.** A move passes an object's insides to another without copying them, which keeps big objects cheap (lesson 05).
-4. **Smart pointers say who owns memory.** One owner or shared owners, written in the type, so memory is freed at the right time (lesson 06).
-5. **Templates write code once for many types.** The standard containers and algorithms are built this way (lessons 09 to 11).
+1. **C plus tools, at the same speed.** C++ adds classes, templates and a standard library, and you pay nothing for the parts you don't use ([[languages/05-cpp/02-what-cpp-added|lesson 02]]).
+2. **Objects clean up after themselves.** An object releases its memory, files or locks when it goes out of scope; this is called RAII ([[languages/05-cpp/04-classes-and-raii|lesson 04]]).
+3. **Moving hands over, copying duplicates.** A move passes an object's insides to another without copying them, which keeps big objects cheap ([[languages/05-cpp/05-copy-move-and-the-rule-of-five|lesson 05]]).
+4. **Smart pointers say who owns memory.** One owner or shared owners, written in the type, so memory is freed at the right time ([[languages/05-cpp/06-smart-pointers-and-ownership|lesson 06]]).
+5. **Templates write code once for many types.** The standard containers and algorithms are built this way ([[languages/05-cpp/09-templates-and-concepts|lesson 09]] to [[languages/05-cpp/11-iterators-and-algorithms|lesson 11]]).
 
 ## What you'll learn in this subject
 <!-- bite: aca2b86a-fada-4b70-a8d4-6dc61b5a62bb -->
@@ -60,7 +60,7 @@ The route starts from C, builds the central idea of resource management in types
 
 By the end, the programs in view are large, fast systems built from types that clean up after themselves, using the modern subset of the language rather than everything it permits.
 
-**Have ready for lesson 01:** a computer where you can install programs (Windows, macOS or Linux), a terminal you can open, and about half an hour. If you set up the C subject, you already have the compiler. Lesson 01 installs it and VS Code otherwise; nothing needs installing before it.
+**Have ready for [[languages/05-cpp/01-installing-and-setting-up-cpp|lesson 01]]:** a computer where you can install programs (Windows, macOS or Linux), a terminal you can open, and about half an hour. If you set up the C subject, you already have the compiler. [[languages/05-cpp/01-installing-and-setting-up-cpp|Lesson 01]] installs it and VS Code otherwise; nothing needs installing before it.
 
 ## Check your understanding
 <!-- bite: 1103f38b-7e07-40e5-8e0f-68e7202d1e74 -->
@@ -80,7 +80,7 @@ Try each one before you open the answer.
    </details>
 
 2. <!-- q: open id="30820d48" -->
-   Lesson 02 says C++ is several languages in one. What does that mean for how you should learn it?
+   [[languages/05-cpp/02-what-cpp-added|Lesson 02]] says C++ is several languages in one. What does that mean for how you should learn it?
 
    <details><summary>Answer</summary>
 
@@ -113,4 +113,4 @@ Try each one before you open the answer.
 ## About this lesson
 <!-- bite: 7179254f-51c2-4caa-b7fb-2e05d6e2c8d0 -->
 
-**Level:** Beginner to Intermediate. **Covers:** what C++ is, what it is for, and the route through this subject. **Sources:** the C++ subject index and lesson 01.
+**Level:** Beginner to Intermediate. **Covers:** what C++ is, what it is for, and the route through this subject. **Sources:** the C++ subject index and [[languages/05-cpp/01-installing-and-setting-up-cpp|lesson 01]].

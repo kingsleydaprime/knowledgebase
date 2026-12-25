@@ -11,7 +11,7 @@ Extra practice questions for the whole subject, grouped by part, each with a wor
 
 ## Part A: Doing the research
 
-Lessons 01–10: what research is, reading and finding a question, sharpening it into metrics and a hypothesis, designing a fair study, analysing it honestly, and keeping it honest.
+[[research/01-what-research-is|Lesson 01]]–[[research/10-research-ethics-and-integrity|lesson 10]]: what research is, reading and finding a question, sharpening it into metrics and a hypothesis, designing a fair study, analysing it honestly, and keeping it honest.
 
 ### Report or research? (from the lessons)
 
@@ -135,7 +135,7 @@ Divide the line by the number of tests: 0.05 ÷ 4 = **0.0125 per test**. Run fou
 
 ## Part B: Writing the paper
 
-Lessons 11–18: the paper's shape and order, writing clearly, figures and tables, paper types and venues' styles, citations, and authoring tools.
+[[research/11-anatomy-of-a-paper|Lesson 11]]–[[research/18-authoring-tools|lesson 18]]: the paper's shape and order, writing clearly, figures and tables, paper types and venues' styles, citations, and authoring tools.
 
 ### Writing a paper results-first (from the lessons)
 
@@ -223,7 +223,7 @@ Caption numbers and cross-references are fields: the word processor works them o
 
 ## Part C: Getting it out
 
-Lessons 19–21: choosing where to publish, surviving peer review, and presenting and defending the work.
+[[research/19-venues-and-publication|Lesson 19]]–[[research/21-presenting-and-defending|lesson 21]]: choosing where to publish, surviving peer review, and presenting and defending the work.
 
 ### Impact factor and h-index (from the lessons)
 
@@ -287,7 +287,7 @@ Hook 20 s, problem 40 s, what we did 60 s, key result 120 s, limits 40 s, takeaw
 
 ## Part D: Reports
 
-Lessons 22–26: reports against papers, the lab report, the technical report with its decision matrix, the SIWES report, and the final-year project report.
+[[research/22-what-reports-are|Lesson 22]]–[[research/26-project-and-final-year-reports|lesson 26]]: reports against papers, the lab report, the technical report with its decision matrix, the SIWES report, and the final-year project report.
 
 ### Front matter, body, back matter (from the lessons)
 

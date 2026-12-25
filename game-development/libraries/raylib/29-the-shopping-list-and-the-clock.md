@@ -28,7 +28,7 @@ The goat can chase Ada forever now. Forever isn't a game — what ends a round, 
 1. **Round**: A round is one attempt: clock at 120 s, list empty, state `shopping` until it flips to `won` (exit with the list complete) or `lost` (clock at zero). Tick, bump and collect only act while shopping.
 2. **Bump**: A bump is Ada touching the goat: −10 s on the clock, and the goat's `since_bump` timer resets — which is what sends it running home next.
 3. **Selector**: A selector tries branches in order and takes the first that applies: just bumped (< 3 s ago) → run home; Ada within 10 m → chase; otherwise → wander. Order *is* the behaviour.
-4. **Re-plan goal**: The cell lesson 28's A* plans to. The selector picks it at every re-plan: home cell, Ada's cell, or the next item on Ada's list for the goat to wander between.
+4. **Re-plan goal**: The cell [[game-development/libraries/raylib/28-goats-that-find-their-way|lesson 28]]'s A* plans to. The selector picks it at every re-plan: home cell, Ada's cell, or the next item on Ada's list for the goat to wander between.
 
 ## Where we stopped
 <!-- bite: 959ed4a2-f47e-4ecc-937c-7747d0a79ae7 -->
@@ -261,7 +261,7 @@ In `main.c`: `#include "roundrules.h"`, HUD colours beside the others (`INK`, `C
     for (int i = 0; i < MARKET_MAX_ITEMS; i++) item_taken[i] = 0;
 ```
 
-The goat gains a speed set by the selector at each re-plan and a wander target index. Replace lesson 28's re-plan block with the selector version — charged speeds: home 3.0, chase 2.5, wander 1.5 m/s, wander touring the item cells:
+The goat gains a speed set by the selector at each re-plan and a wander target index. Replace [[game-development/libraries/raylib/28-goats-that-find-their-way|lesson 28]]'s re-plan block with the selector version — charged speeds: home 3.0, chase 2.5, wander 1.5 m/s, wander touring the item cells:
 
 ```c
             /* The goat: the selector picks the goal (home, chase Ada, or wander between the items),
@@ -454,6 +454,6 @@ You're done when a round is winnable, losable, bumpable and restartable — the 
 <!-- bite: f90db837-d46b-41ff-8979-96b16052706b -->
 
 - **Not run yet:** the test and the full round are yours to run (`gcc ... test_roundrules.c`, then `make` and play a round — bump included). Listed in `labs/README.md`, "Labs not run yet".
-- **Level:** intermediate. Lesson 29 of 31 in [[game-development/libraries/raylib/index|raylib]].
+- **Level:** intermediate. Part of [[game-development/libraries/raylib/index|raylib]].
 - **Checked:** the clock, list, bump and selector numbers are asserted by `test_roundrules.c`.
 - **Written:** 2026-12-12.

@@ -57,7 +57,7 @@ Your project file has one role walked through the five steps. Some of its gaps, 
 3. **Skills**: the strengths you bring, and what you want to learn in the next 12 to 18 months.
 4. **Pay**: the range you want, and when you'd accept less.
 
-This lesson fills in section 1. Lesson 06 fills in sections 2 to 4.
+This lesson fills in section 1. [[job-search/06-your-job-search-plan-2|Lesson 06]] fills in sections 2 to 4.
 
 ## Why it's harder than it looks
 <!-- bite: 8f0a80a1-f8d1-4054-8e55-8ab3a8e8d66a -->
@@ -114,7 +114,7 @@ Here's a real plan's role section, in short:
 3. **Level:** entry level or junior. "I want to work with other teams and learn from senior people."
 4. **Labels:** almost everything is *open*. The person wants a way in.
 
-That last point matters. An open plan is normal when you're starting out and need any role in the field. Lesson 06 shows what an open plan means for where you look.
+That last point matters. An open plan is normal when you're starting out and need any role in the field. [[job-search/06-your-job-search-plan-2|Lesson 06]] shows what an open plan means for where you look.
 
 ## Using your background
 <!-- bite: e132359c-4389-4508-81c9-558b07c16733 -->
@@ -255,7 +255,7 @@ You can say what a job search plan is and name its four sections. Your plan has 
 ## About this lesson
 <!-- bite: 107c7eed-e60f-472f-8b7d-058c0b65b1aa -->
 
-- **Level:** beginner. Lesson 05 of [[job-search/index|Job Search]], part 2 (strategy).
+- **Level:** beginner. Part of [[job-search/index|Job Search]], part 2 (strategy).
 - **Source:** A Timmy's job search video, Module 2: what the plan is for, its four sections and their questions, the three labels, and the data analyst example plan, which he says was filled in by a real person. The market-list picture and the AI interview prompt wording are ours; his workbook has its own prompt, which this vault doesn't copy.
 - **Pictures:** made by `scripts/diagrams/jobsearch.py`.
 - **Written:** 2026-12-15, in our own words from the video.

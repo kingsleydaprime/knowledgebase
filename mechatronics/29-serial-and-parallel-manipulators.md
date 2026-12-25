@@ -57,7 +57,7 @@ There are four advantages:
 
 And four challenges:
 
-1. **Vulnerability to singularities.** At certain poses (for example, fully stretched) the arm loses the ability to move in some direction. Lesson 32 is about these.
+1. **Vulnerability to singularities.** At certain poses (for example, fully stretched) the arm loses the ability to move in some direction. [[mechatronics/32-redundancy-and-singularities|Lesson 32]] is about these.
 2. **Lower stiffness.** Each joint carries everything after it, so the arm deflects under load, like a fishing rod.
 3. **Complex dynamics with many joints.** Every joint's motion pushes on every other.
 4. **Cumulative errors.** Precision decreases with each added joint, because a small error at the base is carried — and magnified — all the way to the tip.
@@ -79,14 +79,14 @@ In the worst case both errors push the same way: 0.010 + 0.004 = **0.014 m = 14 
 
 **Knowns:** straight arm, links $0.5, 0.4, 0.3\ \text{m}$ (tip levers $1.2, 0.7, 0.3\ \text{m}$); every joint may be off by $0.005\ \text{rad}$. **Want:** worst-case tip error $= ?$
 
-**Put in the values:** $1.2 \times 0.005 = 6.0\ \text{mm}$, $0.7 \times 0.005 = 3.5\ \text{mm}$, $0.3 \times 0.005 = 1.5\ \text{mm}$; total $\mathbf{11\ \text{mm}}$. The base joint alone contributes over half — precision money belongs at the base first, exactly as lesson 33 will formalise.
+**Put in the values:** $1.2 \times 0.005 = 6.0\ \text{mm}$, $0.7 \times 0.005 = 3.5\ \text{mm}$, $0.3 \times 0.005 = 1.5\ \text{mm}$; total $\mathbf{11\ \text{mm}}$. The base joint alone contributes over half — precision money belongs at the base first, exactly as [[mechatronics/33-manipulator-performance-evaluation|lesson 33]] will formalise.
 
 ![Worked example 1: joint errors of 0.005 rad with levers 1.2, 0.7, 0.3 m contribute 6, 3.5 and 1.5 mm, worst total 11 mm](images/robot-err-we1.svg)
 
 ## Worked example 2: independent errors combine by root-sum-square
 <!-- bite: 52068dae-1ff7-4c13-8209-b9337030151f -->
 
-**Formula.** Independent errors: $\sqrt{6.0^2 + 3.5^2 + 1.5^2}\ \text{mm}$ (lesson 8's rule), instead of the plain sum.
+**Formula.** Independent errors: $\sqrt{6.0^2 + 3.5^2 + 1.5^2}\ \text{mm}$ ([[mechatronics/08-measurement-uncertainty|lesson 8]]'s rule), instead of the plain sum.
 
 **Knowns:** worked example 1's three contributions. **Want:** combined tip error $= ?$
 
@@ -152,14 +152,14 @@ Put the two lists together and the choice usually makes itself:
 - **Saying parallel robots are easier because they are stiffer.** They are stiffer, but their kinematics and control are harder.
 - **Forgetting that serial error grows with distance from the joint.** A base-joint error is multiplied by the whole arm's length.
 - **Quoting worst case as the error.** Worst-case addition and root-sum-square answer different questions (worked example 2); name which one you computed.
-- **Assuming parallel averaging fixes everything.** Leg errors average at the platform, but a rigid parallel platform also *constrains* legs: mismatched leg lengths bind instead of merely averaging (lesson 34's model says so plainly).
+- **Assuming parallel averaging fixes everything.** Leg errors average at the platform, but a rigid parallel platform also *constrains* legs: mismatched leg lengths bind instead of merely averaging ([[mechatronics/34-parallel-manipulators|lesson 34]]'s model says so plainly).
 
 ## Limits: error sketches, not error budgets
 <!-- bite: 15623700-2153-4fa5-9ac2-1cb0292ff829 -->
 
-- **Small-angle sketch.** Tip error $\approx$ lever × angle error assumes small errors and a stretched pose; bent poses project only part of each error onto a given direction (the Jacobian of lesson 31 does this properly).
-- **Teaching averages.** Worked example 3's platform average is the course's simplified centroid picture, not a full parallel-mechanism constraint solve (lesson 34 states the simplification).
-- **Counting joints is not dexterity.** DOF counts freedom, not quality: a 6-DOF arm can still be singular (lesson 32) at the pose that matters.
+- **Small-angle sketch.** Tip error $\approx$ lever × angle error assumes small errors and a stretched pose; bent poses project only part of each error onto a given direction (the Jacobian of [[mechatronics/31-numerical-inverse-kinematics|lesson 31]] does this properly).
+- **Teaching averages.** Worked example 3's platform average is the course's simplified centroid picture, not a full parallel-mechanism constraint solve ([[mechatronics/34-parallel-manipulators|lesson 34]] states the simplification).
+- **Counting joints is not dexterity.** DOF counts freedom, not quality: a 6-DOF arm can still be singular ([[mechatronics/32-redundancy-and-singularities|lesson 32]]) at the pose that matters.
 
 ## Check your understanding
 <!-- bite: 697094da-cf8c-429c-8c01-e07a259df6dc -->
@@ -258,7 +258,7 @@ Fresh numbers. Worst case unless stated otherwise.
 
    <details><summary>Answer</summary>
 
-   $d_r = 4 - 2 = \mathbf{2}$ spare freedoms — a two-parameter family of poses reaches the same point (lesson 32 uses this).
+   $d_r = 4 - 2 = \mathbf{2}$ spare freedoms — a two-parameter family of poses reaches the same point ([[mechatronics/32-redundancy-and-singularities|lesson 32]] uses this).
 
    </details>
 
@@ -281,6 +281,6 @@ Recap: serial = one chain, wide workspace and easy modelling, but singularities,
 ## About this lesson
 <!-- bite: 5cd7bef1-8257-40aa-8290-1902809c20e5 -->
 
-**Level:** introductory, simple arithmetic. It covers robotic manipulators, serial and parallel builds with their advantages and challenges, cumulative error, and choosing a build. It is lesson 29, the first of section G (robotic systems), which follows the SSG 515/519 course.
+**Level:** introductory, simple arithmetic. It covers robotic manipulators, serial and parallel builds with their advantages and challenges, cumulative error, and choosing a build. It is the first of section G (robotic systems), which follows the SSG 515/519 course.
 
 **Source:** University of Lagos SSG 515 Week 3 lecture, "Robotic Manipulators II" by Dr John Ogbemhe (slides 2–7: parallel versus serial manipulators).

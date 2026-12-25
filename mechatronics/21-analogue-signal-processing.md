@@ -6,7 +6,7 @@ id: 777d91a0-02a1-43b6-adb9-bd331f686e24
 
 **Signal conditioning is what analogue circuits do to a sensor's raw signal — amplify it, invert it if needed, average it over time or strip out fast noise — using op-amps whose gains and time constants you set with resistors and capacitors.**
 
-Lesson 20 ended with digital logic. This lesson goes back to the analogue chain from lesson 5: before a sensor's millivolts can be counted (lesson 22) or minimised, they must be scaled and cleaned. Everything here is paper design — no circuit is wired, no oscilloscope is switched on — and every gain and cut-off below is a calculation you can check by hand and in the runnable check. Real op-amps saturate, drift and oscillate; the limits bite names those behaviours instead of hiding them.
+[[mechatronics/20-karnaugh-maps|Lesson 20]] ended with digital logic. This lesson goes back to the analogue chain from [[mechatronics/05-sensors-and-transducers|lesson 5]]: before a sensor's millivolts can be counted ([[mechatronics/22-counters-and-timers|lesson 22]]) or minimised, they must be scaled and cleaned. Everything here is paper design — no circuit is wired, no oscilloscope is switched on — and every gain and cut-off below is a calculation you can check by hand and in the runnable check. Real op-amps saturate, drift and oscillate; the limits bite names those behaviours instead of hiding them.
 
 ## Before you start
 <!-- bite: 30fbf9ba-1ba3-4400-8335-383bbd9ff878 -->
@@ -24,7 +24,7 @@ After this lesson you will be able to:
 ## What analogue signal processing is
 <!-- bite: b7d86059-8eff-43ad-b3c1-d49b4e1d0cd2 -->
 
-A sensor rarely hands you a friendly voltage. A thermistor divider (lesson 9) might swing $0.3\ \text{V}$ over the whole range you care about, buried in $50\ \text{Hz}$ hum and amplifier noise. 
+A sensor rarely hands you a friendly voltage. A thermistor divider ([[mechatronics/09-measuring-temperature|lesson 9]]) might swing $0.3\ \text{V}$ over the whole range you care about, buried in $50\ \text{Hz}$ hum and amplifier noise. 
 ## Conditioning: amplify, filter, average
 <!-- bite: 204f667b-6f5c-40d9-a218-52b7b9423e87 -->
 
@@ -301,6 +301,6 @@ Recap: non-inverting $1 + R_f/R_1$; inverting $-R_f/R_{in}$ on a virtual earth; 
 ## About this lesson
 <!-- bite: 2d32876d-59b2-4e86-8bfb-c99c22723473 -->
 
-**Level:** introductory, Ohm's law and rearrangement. It covers op-amp amplifiers, integrators, differentiators and first-order low-pass filtering as sensor signal conditioning, each with worked examples, a runnable check, and paper-only practice — no circuit is built or measured. It is lesson 21, the first of section F (signals, actuators and control), after [[mechatronics/20-karnaugh-maps|Karnaugh Maps and Boolean Minimisation]].
+**Level:** introductory, Ohm's law and rearrangement. It covers op-amp amplifiers, integrators, differentiators and first-order low-pass filtering as sensor signal conditioning, each with worked examples, a runnable check, and paper-only practice — no circuit is built or measured. It is the first of section F (signals, actuators and control), after [[mechatronics/20-karnaugh-maps|Karnaugh Maps and Boolean Minimisation]].
 
 **Source:** planned from the SSG 415 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide (amplifiers and op-amp circuits that condition a sensor's signal). Teaching values are stated as such; every pictured number is asserted in `scripts/diagrams/mechatronics_logic.py`.

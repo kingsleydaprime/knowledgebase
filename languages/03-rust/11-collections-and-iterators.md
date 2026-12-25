@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What collections and iterators are
 <!-- bite: b99047cb-7a20-4997-a9de-c324aa6d8774 -->
 
-Lesson 10 ended with a definition stamped three times finding the largest total, the largest dish name and the largest price. But finding the largest is only the last step of the bill's work: before anything can be totalled or compared, the lines have to be stored somewhere, counted by dish, sorted, and walked through again with a filter on. A collection is that storage — a value that holds many other values — and an iterator is the walk through it: one item at a time, produced on demand. Rust's iterators let you filter, change and add up a collection in a short chain, and the chain does no work at all until something at its end asks for a result.
+[[languages/03-rust/10-generics-and-trait-bounds|Lesson 10]] ended with a definition stamped three times finding the largest total, the largest dish name and the largest price. But finding the largest is only the last step of the bill's work: before anything can be totalled or compared, the lines have to be stored somewhere, counted by dish, sorted, and walked through again with a filter on. A collection is that storage — a value that holds many other values — and an iterator is the walk through it: one item at a time, produced on demand. Rust's iterators let you filter, change and add up a collection in a short chain, and the chain does no work at all until something at its end asks for a result.
 
 ## Think of it like this
 <!-- bite: 58b03698-7ae1-4224-9532-c7a5537cd042 -->
@@ -33,7 +33,7 @@ Think of the slips on the spike in a small restaurant. The waiter pins each orde
 ## Where we stopped
 <!-- bite: 0fa91562-4157-4db4-9b78-b3449269a480 -->
 
-`bill/src/main.rs` holds the lesson 10 programme: one generic `largest` answering for totals, dish names and prices, and a generic `Point<T>` whose `show` is shared while `distance` belongs to the float point alone. `bill-experiments/` holds the derives, container, wrapper and bounds programmes from lessons 09 and 10. This lesson rewrites `main.rs` around a small `Line` struct holding the bill data — dish, quantity and price — and runs the custom-iterator and laziness experiments whole.
+`bill/src/main.rs` holds the [[languages/03-rust/10-generics-and-trait-bounds|lesson 10]] programme: one generic `largest` answering for totals, dish names and prices, and a generic `Point<T>` whose `show` is shared while `distance` belongs to the float point alone. `bill-experiments/` holds the derives, container, wrapper and bounds programmes from [[languages/03-rust/09-traits|lesson 09]] and [[languages/03-rust/10-generics-and-trait-bounds|lesson 10]]. This lesson rewrites `main.rs` around a small `Line` struct holding the bill data — dish, quantity and price — and runs the custom-iterator and laziness experiments whole.
 
 ## Terms used in this lesson
 <!-- bite: 9bafdbc1-8307-4cc5-b318-51d57d3c1266 -->
@@ -63,7 +63,7 @@ The bill keeps its lines in a `Vec`. The other standard collections are chosen b
 5. **`HashSet<T>` and `BTreeSet<T>`**: The set forms of the two maps — each value stored once, with membership tests as the main operation. The hash set is unordered; the tree set iterates sorted.
 6. **`BinaryHeap<T>`**: A max-heap that hands back its largest item first. Wrapping items in `Reverse` turns it into a min-heap.
 7. **`LinkedList<T>`**: A doubly linked list that exists in the standard library. It is almost never the right answer: no indexing, and no locality for the values.
-8. **`String`**: The owned UTF-8 text type from lesson 02, itself a collection of characters that iterates to `char` values.
+8. **`String`**: The owned UTF-8 text type from [[languages/03-rust/02-language-fundamentals|lesson 02]], itself a collection of characters that iterates to `char` values.
 
 ## The collections: Vec operations
 <!-- bite: d605f3de-a4c1-4a72-95da-5a73516d2aaa -->
@@ -121,7 +121,7 @@ trait Iterator {
 }
 ```
 
-**One required method.** Implement `next`, get everything else free. This is the argument for default methods on traits from lesson 09, made concrete: the trait promises a stream of `Item` values ending in `None`, and every adapter and consumer is written once against that promise.
+**One required method.** Implement `next`, get everything else free. This is the argument for default methods on traits from [[languages/03-rust/09-traits|lesson 09]], made concrete: the trait promises a stream of `Item` values ending in `None`, and every adapter and consumer is written once against that promise.
 ## The `Iterator` trait: writing next
 <!-- bite: 7d668895-6d62-40d6-8ae7-345d6e44a5b3 -->
 
@@ -273,7 +273,7 @@ Take `impl IntoIterator<Item = T>` in a function parameter and callers can pass 
 fn process(items: impl IntoIterator<Item = String>) { }
 ```
 
-The caller chooses the collection; the function only fixes the item type. That flexibility is the `IntoIterator` version of lesson 10's argument-position `impl Trait`.
+The caller chooses the collection; the function only fixes the item type. That flexibility is the `IntoIterator` version of [[languages/03-rust/10-generics-and-trait-bounds|lesson 10]]'s argument-position `impl Trait`.
 
 ## The bill program now walks its lines
 <!-- bite: b13514ae-7f84-4670-aaf7-7ba87c71e49b -->
@@ -655,7 +655,7 @@ warning: unused `Map` that must be used
 ## Worked example 3: reading the three refusals
 <!-- bite: d40df765-50a2-4143-b385-29a561c611ec -->
 
-Each refusal is the ownership rules from lessons 03 and 04 applied to a walk rather than a variable. E0502 is the double borrow the entry API exists to prevent: the reference from `get` and the mutable borrow from `insert` overlap, and the fix is one lookup through `entry`, not a clone of the value out. E0382 names the moving loop: `for x in v` really is `v.into_iter()`, so the vector is gone afterwards — borrow it with `&v` when it is needed again. And the unused-`Map` warning is laziness with its teeth showing: a chain nobody consumes is a chain that never ran, and the compiler says so at the building line.
+Each refusal is the ownership rules from [[languages/03-rust/03-ownership|lesson 03]] and [[languages/03-rust/04-borrowing-and-references|lesson 04]] applied to a walk rather than a variable. E0502 is the double borrow the entry API exists to prevent: the reference from `get` and the mutable borrow from `insert` overlap, and the fix is one lookup through `entry`, not a clone of the value out. E0382 names the moving loop: `for x in v` really is `v.into_iter()`, so the vector is gone afterwards — borrow it with `&v` when it is needed again. And the unused-`Map` warning is laziness with its teeth showing: a chain nobody consumes is a chain that never ran, and the compiler says so at the building line.
 
 **Done when** all three have been read whole, the naive counter has been rewritten with `entry` to print $2$, the moved loop has been changed to borrow so the vector prints after it, and the unused chain has been given a consumer that prints its three doubled values.
 

@@ -20,14 +20,14 @@ After this lesson you will be able to:
 ## What choosing a distribution means
 <!-- bite: f968e3e4-ac6c-4b43-b855-e4b16fc224f7 -->
 
-Lesson 29 gave the four steps of input analysis. But counts or times, lots of data or none: which distribution fits? There are dozens, and five questions narrow them to a shortlist. This lesson gives that list, the questions that narrow it down, and one link between two distributions that the whole of queueing rests on.
+[[systems-simulation/29-input-analysis-1|Lesson 29]] gave the four steps of input analysis. But counts or times, lots of data or none: which distribution fits? There are dozens, and five questions narrow them to a shortlist. This lesson gives that list, the questions that narrow it down, and one link between two distributions that the whole of queueing rests on.
 
 ## Think of it like this
 <!-- bite: 975662d2-b70b-4af3-a28c-bd648be2c00b -->
 
 Think of choosing a key for a lock. You do not try every key on the ring: you look at the lock — its shape, its size, whether it is a padlock or a door lock — and two or three keys remain. The five questions in this lesson are that look at the lock: discrete or continuous, one variable or several, how much data, which experts, and what the process itself suggests.
 
-**Where the analogy stops working.** A wrong key simply will not turn, while a wrong distribution turns smoothly and runs the whole simulation with quietly wrong tails. That is why the choice is followed by a goodness‑of‑fit test in lesson 29's step 4, not by confidence.
+**Where the analogy stops working.** A wrong key simply will not turn, while a wrong distribution turns smoothly and runs the whole simulation with quietly wrong tails. That is why the choice is followed by a goodness‑of‑fit test in [[systems-simulation/29-input-analysis-1|lesson 29]]'s step 4, not by confidence.
 
 ## Terms used in choosing a distribution
 <!-- bite: f7e13ec0-9a29-4905-b200-ef1e76be3940 -->
@@ -89,7 +89,7 @@ Think of choosing a key for a lock. You do not try every key on the ring: you lo
 
 **If the number of arrivals in an interval is Poisson, then the time between arrivals is exponential.** They are two descriptions of the same random process: one counts, one measures gaps. With λ = 12 arrivals per hour, the count per hour is Poisson(12) and the gap between arrivals is exponential with mean 1/12 hour = 5 minutes.
 
-That is why M in Kendall's notation (lesson 13) means both "Poisson arrivals" and "exponential inter-arrival times".
+That is why M in Kendall's notation ([[systems-simulation/13-queueing-systems-2|lesson 13]]) means both "Poisson arrivals" and "exponential inter-arrival times".
 
 ## Seeing worked example 1
 <!-- bite: b24902e1-37c8-47a3-9565-405ed14a1587 -->
@@ -159,7 +159,7 @@ Some examples of the thinking:
 3. **Forgetting the empirical option.** If nothing fits, sample from the data itself.
 4. **Choosing by familiarity.** A comfortable normal for journey times invents negative journeys; the process, not habit, picks the family (worked example 4).
 5. **Splitting Poisson from exponential.** Count data and gap data from the same arrivals are one process (worked example 1); modelling them with unrelated families double‑counts the randomness.
-6. **Using triangular for measured data.** Triangular is for expert minima, modes and maxima; with real samples, fit and test instead (lessons 29 and 31).
+6. **Using triangular for measured data.** Triangular is for expert minima, modes and maxima; with real samples, fit and test instead ([[systems-simulation/29-input-analysis-1|lesson 29]] and [[systems-simulation/31-input-analysis-3|lesson 31]]).
 
 This lesson assumed tidy data. Real data is often thin, lumpy, changing over time or correlated. Next lesson handles those four problems.
 
@@ -168,7 +168,7 @@ This lesson assumed tidy data. Real data is often thin, lumpy, changing over tim
 
 - **The five questions narrow, they do not settle.** Two honest modellers can land on gamma and lognormal for the same repair times; the goodness‑of‑fit test adjudicates.
 - **Poisson needs independence.** Bursty arrivals — a train disgorging a crowd — break the Poisson/exponential link, however neat the mean gap looks.
-- **Expert ranges are opinions.** A triangular from one expert (worked example 3) encodes one person's calm and optimism; sensitivity analysis in lesson 31 prices that risk.
+- **Expert ranges are opinions.** A triangular from one expert (worked example 3) encodes one person's calm and optimism; sensitivity analysis in [[systems-simulation/31-input-analysis-3|lesson 31]] prices that risk.
 
 ## Check your understanding
 <!-- bite: 07f213d6-b5f6-468b-8078-dce8d1f635fd -->
@@ -308,7 +308,7 @@ You can choose a distribution from the questions and the two tables, and explain
 
 **Level:** Beginner to intermediate. **Covers:** the five questions, common discrete and continuous distributions, the Poisson–exponential link, and examples of matching data to a distribution.
 
-**Where it sits:** lesson 30 of 49, part 2 of 3 on input analysis.
+**Where it sits:** part 2 of 3 on input analysis.
 
 **Source:** the author's own SSG 517 study notes, sections 6 and 9 (Q3).
 

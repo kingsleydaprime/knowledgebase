@@ -82,7 +82,7 @@ TypeError
 SyntaxError
 ```
 
-Three refusals, two kinds. A BigInt anywhere in the value makes `stringify` throw `TypeError` — the whole operation fails, nothing partial is written. A circular structure likewise throws `TypeError` ("Converting circular structure to JSON" in the measured message). Malformed input to `parse` throws `SyntaxError`, the same kind lesson 14 caught from a broken literal. Note the asymmetry: `undefined` in an object is silently dropped, but one BigInt neighbour poisons the entire write.
+Three refusals, two kinds. A BigInt anywhere in the value makes `stringify` throw `TypeError` — the whole operation fails, nothing partial is written. A circular structure likewise throws `TypeError` ("Converting circular structure to JSON" in the measured message). Malformed input to `parse` throws `SyntaxError`, the same kind [[languages/13-javascript/14-errors-and-exceptions|lesson 14]] caught from a broken literal. Note the asymmetry: `undefined` in an object is silently dropped, but one BigInt neighbour poisons the entire write.
 
 **Done when** you can name the three triggers and their error kinds.
 
@@ -147,7 +147,7 @@ console.log(JSON.parse('{"a":1,"a":2}'));
 { a: 2 }
 ```
 
-Lesson 06's ceiling, in transit: the text holds the exact integer, but `parse` builds a Number, which rounds past $2^{53}-1$ to `9007199254740992`. Identifiers and exact amounts therefore travel as strings (or tagged strings rebuilt by a reviver), never as bare JSON numbers. Duplicate keys in the text are accepted with last-value-wins, measured as `{a: 2}`.
+[[languages/13-javascript/06-numbers-and-bigint|Lesson 06]]'s ceiling, in transit: the text holds the exact integer, but `parse` builds a Number, which rounds past $2^{53}-1$ to `9007199254740992`. Identifiers and exact amounts therefore travel as strings (or tagged strings rebuilt by a reviver), never as bare JSON numbers. Duplicate keys in the text are accepted with last-value-wins, measured as `{a: 2}`.
 
 **Answer:** the text was exact; the landing kind was not. Choose the landing kind deliberately.
 
@@ -170,14 +170,14 @@ console.log(typeof viaJson.d);
 string
 ```
 
-`structuredClone` deep-copies the tree: the clone's nested write left the original at `1`, its date mutation left the original's time at `0`, and the clone's date is a real `Date`. The JSON clone's date is a string, and its nested objects are copies only because JSON rebuilt them from text — the classic pre-`structuredClone` trick, with all of Steps 1–3's losses riding along. Neither tool copies functions; that limitation belongs to the values themselves (lesson 13's symbols and functions are not data).
+`structuredClone` deep-copies the tree: the clone's nested write left the original at `1`, its date mutation left the original's time at `0`, and the clone's date is a real `Date`. The JSON clone's date is a string, and its nested objects are copies only because JSON rebuilt them from text — the classic pre-`structuredClone` trick, with all of Steps 1–3's losses riding along. Neither tool copies functions; that limitation belongs to the values themselves ([[languages/13-javascript/13-symbols-iterators-and-generators|lesson 13]]'s symbols and functions are not data).
 
 **Answer:** copying data for use in the same program: `structuredClone`. Sending data as text: JSON, losses accepted and revived where they matter.
 
 ## Step 4: merging parsed data is where __proto__ bites
 <!-- bite: 24e6173a-e1e5-4c4f-878c-221397ecae3d -->
 
-Lesson 18 measured that `JSON.parse` creates an **own** `__proto__` property safely. The bite comes at merge time, when parsed keys are assigned into a plain object by hand:
+[[languages/13-javascript/18-maps-sets-and-weak-collections|Lesson 18]] measured that `JSON.parse` creates an **own** `__proto__` property safely. The bite comes at merge time, when parsed keys are assigned into a plain object by hand:
 
 ```js
 const payload = JSON.parse('{"__proto__": {"polluted": "yes"}}');
@@ -190,7 +190,7 @@ console.log(Object.keys(target), target.polluted, ({}).polluted);
 [] yes undefined
 ```
 
-`Object.assign` copies by assignment, so the `__proto__` setter fires on the target: no own keys result (`[]`), the target's prototype becomes the payload object (so `target.polluted` reads `"yes"` through its new prototype), and — measured — the global `Object.prototype` is *not* polluted here (`({}).polluted` stays `undefined`) because the setter changed only `target`'s own link. The defence is still lesson 18's: merge into a `Map` or a null-prototype object, or reject `__proto__` keys at the border. The trap is the assignment-into-`{}`, not the parsing.
+`Object.assign` copies by assignment, so the `__proto__` setter fires on the target: no own keys result (`[]`), the target's prototype becomes the payload object (so `target.polluted` reads `"yes"` through its new prototype), and — measured — the global `Object.prototype` is *not* polluted here (`({}).polluted` stays `undefined`) because the setter changed only `target`'s own link. The defence is still [[languages/13-javascript/18-maps-sets-and-weak-collections|lesson 18]]'s: merge into a `Map` or a null-prototype object, or reject `__proto__` keys at the border. The trap is the assignment-into-`{}`, not the parsing.
 
 **Done when** you can explain why the parser is innocent and the merge is guilty.
 
@@ -198,7 +198,7 @@ console.log(Object.keys(target), target.polluted, ({}).polluted);
 <!-- bite: e18cd86d-62f4-4d9d-9f92-45f57c72b64d -->
 
 1. **`JSON.stringify(value)`**: This writes JSON text, dropping `undefined`/function/symbol object properties, nulling them in arrays, nulling `NaN` and infinities, and throwing on BigInt and cycles.
-2. **`JSON.parse(text)`**: This builds values from text: numbers become Number (lesson 06's ceiling applies), dates become strings, duplicate keys keep the last.
+2. **`JSON.parse(text)`**: This builds values from text: numbers become Number ([[languages/13-javascript/06-numbers-and-bigint|lesson 06]]'s ceiling applies), dates become strings, duplicate keys keep the last.
 3. **Replacer (array or function)**: This allow-lists keys or rewrites each pair; returning `undefined` drops a key, and the hook can rescue BigInt values as tagged strings.
 4. **Reviver function**: This rebuilds values during parse — dates from strings, big integers from tagged text — bottom-up.
 5. **`toJSON()`**: This lets a value choose its serialised form; `Date` uses it for ISO strings.
@@ -363,5 +363,5 @@ JSON's losses are the price of a universal, language-neutral text — every rece
 ## About this lesson
 <!-- bite: e454b47b-a20a-4ce5-9c48-fcbf7fa702df -->
 
-- **Level:** Intermediate. Lesson 19 of [[languages/13-javascript/index|JavaScript]]: JSON's drop/null/throw table measured, replacers and revivers, date and integer transit losses, the merge trap, and `structuredClone` as the honest copy.
+- **Level:** Intermediate. Part of [[languages/13-javascript/index|JavaScript]]: JSON's drop/null/throw table measured, replacers and revivers, date and integer transit losses, the merge trap, and `structuredClone` as the honest copy.
 - Every output here was run on the authoring machine's recorded Node before printing. Run `node --version` where you work, record it, and run the same files against that record.

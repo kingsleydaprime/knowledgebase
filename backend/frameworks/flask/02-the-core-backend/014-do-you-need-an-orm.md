@@ -11,7 +11,7 @@ id: e56eacdd-a829-4026-bb47-3081caa5c680
 
 You should have finished [[backend/frameworks/flask/02-the-core-backend/011-data-with-postgres-1|Data with PostgreSQL 1]], [[backend/frameworks/flask/02-the-core-backend/012-data-with-postgres-2|Data with PostgreSQL 2]] and [[backend/frameworks/flask/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]]: tables, a pool, hand-written repositories behind their protocols, a transaction and the last plate all working.
 
-The main track continues at Transactions and Isolation 1 (015) with the psycopg repositories you already have. The optional lessons after this one (014a–014d) build the alternatives. Take them in any order or skip them; each one starts from where lesson 013 left you.
+The main track continues at Transactions and Isolation 1 (015) with the psycopg repositories you already have. The optional lessons after this one (014a–014d) build the alternatives. Take them in any order or skip them; each one starts from where [[backend/frameworks/flask/02-the-core-backend/013-data-with-postgres-3|lesson 013]] left you.
 
 After this lesson you will be able to:
 
@@ -31,7 +31,7 @@ Think of it like washing plates. Right now Mama Put washes every plate by hand: 
 ## Where we stopped
 <!-- bite: 10e898d2-6bee-4384-bc6e-3753b533f57e -->
 
-Lesson 013 left the Mama Put API on Postgres: a psycopg pool built in `create_app()`, two hand-written repositories behind the `MenuRepository` and `OrdersRepository` protocols, a transaction that takes portions and writes the order, and the last plate going to exactly one customer. Everything above the repositories — services, routes, handlers responding in the problem shape — never learned that Postgres exists. Hold on to that. It is the whole reason an ORM detour is cheap from here. [[backend/frameworks/flask/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]] already ended with this question in one paragraph; this lesson answers it, and the four optional ones after it build the answer.
+[[backend/frameworks/flask/02-the-core-backend/013-data-with-postgres-3|Lesson 013]] left the Mama Put API on Postgres: a psycopg pool built in `create_app()`, two hand-written repositories behind the `MenuRepository` and `OrdersRepository` protocols, a transaction that takes portions and writes the order, and the last plate going to exactly one customer. Everything above the repositories — services, routes, handlers responding in the problem shape — never learned that Postgres exists. Hold on to that. It is the whole reason an ORM detour is cheap from here. [[backend/frameworks/flask/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]] already ended with this question in one paragraph; this lesson answers it, and the four optional ones after it build the answer.
 
 ## Terms used in this lesson
 <!-- bite: fc1e9196-52c5-4416-95e4-0eeb4a9b91e4 -->
@@ -64,12 +64,12 @@ Be honest about the wins, because they are real:
 ## What it costs you
 <!-- bite: 5e34997d-fe47-458d-8278-d53f6983ac4e -->
 
-1. **SQL you didn't write and can't easily see.** The queries that matter most here — the guarded `UPDATE` from lesson 013, a careful join, anything that must use an index — are exactly where generated SQL gets in the way. The fix is its query log (good) and its escape hatch (also good, but now you maintain two styles).
+1. **SQL you didn't write and can't easily see.** The queries that matter most here — the guarded `UPDATE` from [[backend/frameworks/flask/02-the-core-backend/013-data-with-postgres-3|lesson 013]], a careful join, anything that must use an index — are exactly where generated SQL gets in the way. The fix is its query log (good) and its escape hatch (also good, but now you maintain two styles).
 2. **N+1 with a smile.** `order.dish` in a loop reads beautifully in sync code and sends a query per order. ORMs make the expensive thing the easy thing; production teams turn the query counter on in development and count. (014b and 014d count, with numbers.)
 3. **Magic that fights back.** Unit-of-work deletes that try to nullify children instead of failing on the foreign key, defaults applied somewhere you didn't expect, expired attributes quietly re-querying after a commit — and errors translated into exception types you must learn (SQLAlchemy wraps psycopg's error; Peewee wraps it in its own `IntegrityError`). Every ORM has a list of these; the skill is knowing yours. The detour lessons each build the one conversion back to our domain errors.
 4. **Lock-in.** Your schema now lives in model classes, your queries in their builders. Leaving means rewriting every repository — the same repositories you were trying to save work in.
 5. **A second pool, potentially.** SQLAlchemy runs its own engine and connection pool, separate from the psycopg pool the main track built. Adopting it *instead* avoids doubling; mixing styles during a migration means two pools against one database, and the connection budget has to count both. (Peewee likewise owns its thread-local connections.)
-6. **A second migration history.** Mama Put already migrated with the runner from lesson 011. Adopting an ORM's migrations without a plan gives you two histories describing one database. Pick one owner deliberately — **these detours keep the lesson-011 runner as the owner in both pairs**, and say so out loud in 014b and 014d.
+6. **A second migration history.** Mama Put already migrated with the runner from [[backend/frameworks/flask/02-the-core-backend/011-data-with-postgres-1|lesson 011]]. Adopting an ORM's migrations without a plan gives you two histories describing one database. Pick one owner deliberately — **these detours keep the lesson-011 runner as the owner in both pairs**, and say so out loud in 014b and 014d.
 
 ## The sync twists
 <!-- bite: c8427d32-a6cb-4f44-ae11-86740196017b -->
@@ -86,7 +86,7 @@ Peewee sidesteps the session entirely — models are ActiveRecord objects over t
 ## The choices, in plain words
 <!-- bite: 24b36d88-3cc6-4d04-83d2-732f79bab363 -->
 
-**Staying on psycopg raw SQL** is not a failure mode. It is what lessons 011–013 built, it is common in production Flask, and for an API with a handful of repositories it is usually the right amount of machinery. You keep full sight of every query — and in Python, unlike Axum's sqlx, nothing checks your hand-written SQL against the schema at all. That is the honest price list, in both directions.
+**Staying on psycopg raw SQL** is not a failure mode. It is what [[backend/frameworks/flask/02-the-core-backend/011-data-with-postgres-1|lesson 011]]–[[backend/frameworks/flask/02-the-core-backend/013-data-with-postgres-3|lesson 013]] built, it is common in production Flask, and for an API with a handful of repositories it is usually the right amount of machinery. You keep full sight of every query — and in Python, unlike Axum's sqlx, nothing checks your hand-written SQL against the schema at all. That is the honest price list, in both directions.
 
 **Flask-SQLAlchemy** is the Flask-ecosystem centre of gravity: SQLAlchemy underneath (Core expressions below, the ORM above), `db.init_app(app)` in the factory, `db.session` scoped to the app context. Its tooling is the deepest in Python, and its escape hatch, `text()` with named binds, is respectable SQL. **014a–014b** build it — leading with Flask-SQLAlchemy's model base, and saying plainly what bare Core would have kept instead.
 
@@ -113,7 +113,7 @@ Two habits separate teams who get value from an ORM from teams who get bitten: t
 |---|---|---|---|
 | You write | every query, `%s` placeholders | model queries (`db.select(Dish)`, `db.session.get(...)`) | method calls on models (`Dish.select()`, `dish.save()`) |
 | Schema lives in | SQL migrations; models must match by hand | mapped classes you maintain | `Model` classes you maintain |
-| Migrations | lesson 011's runner | yours, unless you adopt Alembic | yours, unless you use its migration helper |
+| Migrations | [[backend/frameworks/flask/02-the-core-backend/011-data-with-postgres-1\|lesson 011]]'s runner | yours, unless you adopt Alembic | yours, unless you use its migration helper |
 | Relations | joins you write | `selectinload`, `joinedload` | `prefetch`, explicit joins |
 | Escape hatch | it is all escape hatch | `text()` with named binds | `db.execute_sql(...)` with `%s` binds |
 | Concurrency here | threads, blocking (native) | threads, blocking via scoped session | threads, thread-local connections (native) |
@@ -129,11 +129,11 @@ Two habits separate teams who get value from an ORM from teams who get bitten: t
 ## Common mistakes
 <!-- bite: 22c9b1ee-8aef-4e2e-af64-0281180462b8 -->
 
-1. **Adopting an ORM before feeling any pain.** You cannot judge generated SQL you have never had to write. Finish lesson 013 first — which you have.
+1. **Adopting an ORM before feeling any pain.** You cannot judge generated SQL you have never had to write. Finish [[backend/frameworks/flask/02-the-core-backend/013-data-with-postgres-3|lesson 013]] first — which you have.
 2. **Letting ORM types leak past the repository.** If a service can see a SQLAlchemy model instance or a Peewee model, the protocol stopped protecting you. Map at the boundary, as `to_dish` does in 014a and 014c.
 3. **Lazy-loading a relationship in a loop and never counting.** Sync Flask won't stop you. The counter (014b) is the enforcement.
-4. **Building raw SQL by string pasting inside the escape hatch.** `text()` named binds and Peewee's `execute_sql` still parameterise for you; f-stringing a customer's text into the statement rebuilds the SQL injection from lesson 012 inside your shiny new ORM.
-5. **Two migration histories.** Decide who owns the schema from now on — lesson 011's runner or the ORM's tool — and say so in the project. The next four lessons show both, on tables that already exist, and keep the runner's.
+4. **Building raw SQL by string pasting inside the escape hatch.** `text()` named binds and Peewee's `execute_sql` still parameterise for you; f-stringing a customer's text into the statement rebuilds the SQL injection from [[backend/frameworks/flask/02-the-core-backend/012-data-with-postgres-2|lesson 012]] inside your shiny new ORM.
+5. **Two migration histories.** Decide who owns the schema from now on — [[backend/frameworks/flask/02-the-core-backend/011-data-with-postgres-1|lesson 011]]'s runner or the ORM's tool — and say so in the project. The next four lessons show both, on tables that already exist, and keep the runner's.
 6. **Believing the ORM prevents N+1.** It prevents *writing* the join by hand. Counting the queries is still your job ([[backend/05-database-internals/11-orms-and-n-plus-1/index|ORMs and N+1]]).
 
 ## Check your understanding
@@ -165,7 +165,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The hybrid: ORM for plain work, the escape hatch for the queries that matter. And the escape hatches here still parameterise — pasting values in is the injection from lesson 012.
+   The hybrid: ORM for plain work, the escape hatch for the queries that matter. And the escape hatches here still parameterise — pasting values in is the injection from [[backend/frameworks/flask/02-the-core-backend/012-data-with-postgres-2|lesson 012]].
 
    </details>
 
@@ -188,7 +188,7 @@ Try each one before you open the answer.
    </details>
 
 5. <!-- q: mcq id="9425c8ea" -->
-   Why do these detours keep lesson 011's migration runner as schema owner, instead of adopting each ORM's migration tool?
+   Why do these detours keep [[backend/frameworks/flask/02-the-core-backend/011-data-with-postgres-1|lesson 011]]'s migration runner as schema owner, instead of adopting each ORM's migration tool?
 
    - [x] One database, one history: two tools describing one schema drift apart silently, and the runner's SQL files are already reviewed, applied everywhere, and understood
    - [ ] ORMs cannot run migrations
@@ -224,7 +224,7 @@ Audit your own psycopg repositories before choosing anything:
 ## Before moving on
 <!-- bite: adeac0d7-f650-40cc-8df5-298a605bf573 -->
 
-You have a spectrum, switch/stay signals, the sync twists, and the hybrid picture. The four optional lessons after this one prove the "what does not change" claim twice, first with Flask-SQLAlchemy (014a–014b), then with Peewee (014c–014d) — each behind the same repository protocols, each forced to face the last plate, and each keeping lesson 011's migration runner as the schema's owner.
+You have a spectrum, switch/stay signals, the sync twists, and the hybrid picture. The four optional lessons after this one prove the "what does not change" claim twice, first with Flask-SQLAlchemy (014a–014b), then with Peewee (014c–014d) — each behind the same repository protocols, each forced to face the last plate, and each keeping [[backend/frameworks/flask/02-the-core-backend/011-data-with-postgres-1|lesson 011]]'s migration runner as the schema's owner.
 
 **Next:** [[backend/frameworks/flask/02-the-core-backend/015-transactions-and-isolation-1|Transactions and Isolation 1]]. **Optional detour, anytime:** [[backend/frameworks/flask/02-the-core-backend/014a-sqlalchemy-1-the-menu-store|Optional 014a: SQLAlchemy 1]].
 
@@ -240,4 +240,4 @@ You have a spectrum, switch/stay signals, the sync twists, and the hybrid pictur
 <!-- bite: f99ab2a3-1c6c-47bb-ac51-b41678bed642 -->
 
 - **Not run yet:** written on 2026-12-13 without executing code in the learner project (this lesson changes no code; the Practice audit is the learner's to run). The detour lessons that follow were verified in scratch against Flask-SQLAlchemy 3.1.1/SQLAlchemy 2.1.10 and Peewee 4.5.3 on a scratch Postgres while writing; official checks are on this batch's live-check list.
-- **Level:** Intermediate. Lesson 14 in [[backend/frameworks/flask/index|Flask]], taken after Data with PostgreSQL 3 (013); the optional lessons 014a–014d fork after it, and the main track continues at 015 with the psycopg repositories. Written against the psycopg and PostgreSQL 17 setup of lessons 011–013.
+- **Level:** Intermediate. Part of [[backend/frameworks/flask/index|Flask]], taken after Data with PostgreSQL 3 (013); the optional [[backend/frameworks/flask/02-the-core-backend/014a-sqlalchemy-1-the-menu-store|lesson 014a]]–[[backend/frameworks/flask/02-the-core-backend/014d-peewee-2-orders-relations-and-raw-sql|lesson 014d]] fork after it, and the main track continues at 015 with the psycopg repositories. Written against the psycopg and PostgreSQL 17 setup of [[backend/frameworks/flask/02-the-core-backend/011-data-with-postgres-1|lesson 011]]–[[backend/frameworks/flask/02-the-core-backend/013-data-with-postgres-3|lesson 013]].

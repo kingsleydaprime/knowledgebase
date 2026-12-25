@@ -44,13 +44,13 @@ Think of the toolchain as one workshop machine with two feed settings. The check
 2. **Emit**: Emit is tsc writing JavaScript to `outDir` with types erased. Enums and parameter properties leave runtime traces; interfaces, aliases and annotations leave none.
 3. **`noUncheckedIndexedAccess`**: `noUncheckedIndexedAccess` adds `undefined` to every indexed read, so `arr[0]` is `number | undefined` and Record reads stop promising absent keys exist.
 4. **`exactOptionalPropertyTypes`**: `exactOptionalPropertyTypes` makes optional mean omittable only: assigning explicit `undefined` to `note?: string` refuses unless the type writes `string | undefined`.
-5. **`skipLibCheck`**: `skipLibCheck` skips re-checking declaration files inside dependencies. It buys compile speed by trusting published declarations, lesson 14's labels included.
+5. **`skipLibCheck`**: `skipLibCheck` skips re-checking declaration files inside dependencies. It buys compile speed by trusting published declarations, [[languages/14-typescript/14-modules-types-and-declaration-files|lesson 14]]'s labels included.
 6. **`node:test`**: `node:test` is Node's built-in test runner. Compiled test files run under `node --test` on the emitted JavaScript, types in the tests checked like any source.
 
 ## Step 1: check-only is the gate, emit is the build
 <!-- bite: 211a7183-8851-4de0-b186-0fa0b5af8876 -->
 
-Two commands, two jobs, both from lesson 01's setup:
+Two commands, two jobs, both from [[languages/14-typescript/01-installing-and-setting-up-typescript|lesson 01]]'s setup:
 
 ```bash
 npx tsc --noEmit
@@ -62,16 +62,16 @@ The first checks the whole project against `tsconfig.json` and writes nothing; a
 ## Step 2: read what emit actually did
 <!-- bite: b1cc9d31-4351-4e97-a630-76b478495dab -->
 
-Lesson 01's emit probe produced, from one file with an interface, a type alias, an annotated variable and a numeric enum, exactly this shape of output: the interface and alias gone entirely, the variable plain, and the enum as a real object with forward and reverse mappings. The picture beside this lesson draws those three outcomes.
+[[languages/14-typescript/01-installing-and-setting-up-typescript|Lesson 01]]'s emit probe produced, from one file with an interface, a type alias, an annotated variable and a numeric enum, exactly this shape of output: the interface and alias gone entirely, the variable plain, and the enum as a real object with forward and reverse mappings. The picture beside this lesson draws those three outcomes.
 
 Read your own `dist/menu.js` the same way. Every annotation you wrote is absent, which is correct. Every enum is present as an object, which is the one type-level construct with runtime weight. Parameter properties became plain fields. Nothing in the output knows a type ever existed.
 
 ## Step 3: turn on noUncheckedIndexedAccess
 <!-- bite: 452bf28f-68e1-470b-98d9-291a11ce5019 -->
 
-Add the flag inside `compilerOptions` and recompile. The predicted change, probed before this lesson was written: indexed reads gain `undefined`, so `prices[0]` is `number | undefined` and assigning it to a plain `number` refuses. Record reads change the same way, closing lesson 11's Record caveat.
+Add the flag inside `compilerOptions` and recompile. The predicted change, probed before this lesson was written: indexed reads gain `undefined`, so `prices[0]` is `number | undefined` and assigning it to a plain `number` refuses. Record reads change the same way, closing [[languages/14-typescript/11-utility-types-and-mapped-types|lesson 11]]'s Record caveat.
 
-The fixes are narrowing (lesson 07), not assertions: guard the length, test the value, or default deliberately with `??` where undefined is truly impossible. Most codebases find a handful of real latent bugs in the first flagged compile. That count is the flag's advertisement.
+The fixes are narrowing ([[languages/14-typescript/07-narrowing-and-control-flow|lesson 07]]), not assertions: guard the length, test the value, or default deliberately with `??` where undefined is truly impossible. Most codebases find a handful of real latent bugs in the first flagged compile. That count is the flag's advertisement.
 
 ## Step 4: turn on exactOptionalPropertyTypes
 <!-- bite: 1cd36dde-27f4-4f7b-abce-d86f7f5513c0 -->
@@ -85,7 +85,7 @@ Optional then means exactly omittable. Code that spreads a maybe-value into an o
 ## Step 5: tests in TypeScript, run on JavaScript
 <!-- bite: 6fce9d9e-14f4-4422-b4a0-f5ac689675cd -->
 
-Write the test beside the sources, importing Node's built-ins, which `@types/node` from lesson 01 types:
+Write the test beside the sources, importing Node's built-ins, which `@types/node` from [[languages/14-typescript/01-installing-and-setting-up-typescript|lesson 01]] types:
 
 ```ts
 import { test } from "node:test";

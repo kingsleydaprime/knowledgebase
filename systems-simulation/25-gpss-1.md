@@ -20,9 +20,9 @@ After this lesson you will be able to:
 ## What GPSS/H is
 <!-- bite: 48290022-ddb9-4bb6-98fb-81d450716f37 -->
 
-Lesson 24 had no clock at all. But what if a discrete-event model were a conveyor belt of blocks? **GPSS** (General Purpose Simulation System) works that way, and GPSS/H is a widely taught version of it. The moving thing's **path** reads like a story: it is created, it joins a queue, it grabs a server, it is delayed, it lets go, it leaves.
+[[systems-simulation/24-monte-carlo-simulation|Lesson 24]] had no clock at all. But what if a discrete-event model were a conveyor belt of blocks? **GPSS** (General Purpose Simulation System) works that way, and GPSS/H is a widely taught version of it. The moving thing's **path** reads like a story: it is created, it joins a queue, it grabs a server, it is delayed, it lets go, it leaves.
 
-You don't write the clock or the event list; GPSS handles them, as lesson 11 described. This lesson gives the vocabulary. Lesson 26 puts it together into two complete models.
+You don't write the clock or the event list; GPSS handles them, as [[systems-simulation/11-discrete-event-simulation|lesson 11]] described. This lesson gives the vocabulary. [[systems-simulation/26-gpss-2|Lesson 26]] puts it together into two complete models.
 
 ## Think of it like this
 <!-- bite: 29788cc4-2d45-4ec6-bccc-5fca6db176a7 -->
@@ -278,7 +278,7 @@ You can name GPSS/H's elements, tell a facility from a storage and say what each
 
 **Level:** Beginner. **Covers:** GPSS/H's elements, facilities and storages, the main blocks, reading A,B operands, and the core single-server sequence.
 
-**Where it sits:** lesson 25 of 49, part 1 of 2 on GPSS/H.
+**Where it sits:** part 1 of 2 on GPSS/H.
 
 **Source:** the author's own SSG 418 study notes, section F.
 

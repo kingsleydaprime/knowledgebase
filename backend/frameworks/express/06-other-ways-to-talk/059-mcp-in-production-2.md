@@ -273,5 +273,5 @@ The last danger doesn't come from Bayo or the model. It comes from text someone 
 ## About this lesson
 <!-- bite: 57fd5297-7f94-46f8-8d25-961c45db8ff0 -->
 
-**Level:** Advanced. Lesson 59, part 2 of 3 on MCP in production, in [[backend/frameworks/express/index|Express]]. Covers why one "order and pay" tool is wrong, quotes saved per user and taken once, confirmation through elicitation, tighter AI limits, payment kept with the person, and cancelling unpaid orders. Split from the single "MCP in Production" lesson on 2026-12-09.
+**Level:** Advanced. Part 2 of 3 on MCP in production, in [[backend/frameworks/express/index|Express]]. Covers why one "order and pay" tool is wrong, quotes saved per user and taken once, confirmation through elicitation, tighter AI limits, payment kept with the person, and cancelling unpaid orders. Split from the single "MCP in Production" lesson on 2026-12-09.
 

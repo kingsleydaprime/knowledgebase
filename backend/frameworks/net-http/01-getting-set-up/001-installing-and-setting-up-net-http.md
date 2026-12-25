@@ -246,5 +246,5 @@ You're done when `go version` printed 1.24 or later, `go run check.go` printed i
 <!-- bite: c920f640-8845-4387-86d7-32c131f3d21d -->
 
 - **Not run yet:** written from the install steps of Go 1.24, VS Code's Go extension, Docker Desktop and Docker Engine, and not run on a fresh machine, so menu names and printed versions may differ a little.
-- **Level:** beginner. Lesson 01 of [[backend/frameworks/net-http/index|net/http]]: installing and setting up, before the project is built from Your First net/http Server.
+- **Level:** beginner. Part of [[backend/frameworks/net-http/index|net/http]]: installing and setting up, before the project is built from Your First net/http Server.
 - **Written:** 2026-12-11. The project setup (`go mod init`, `.gitignore`) moved here from Your First net/http Server. The project folder stays `mama-put` (module `mamaput`), as every later lesson uses it, not `mama-put-api` as in Express.

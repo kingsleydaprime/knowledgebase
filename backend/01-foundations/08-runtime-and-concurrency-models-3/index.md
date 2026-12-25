@@ -123,7 +123,7 @@ You can raise the pool with `UV_THREADPOOL_SIZE` (set it before the pool is firs
 ## The loop takes turns, but promises jump the queue
 <!-- bite: 2fb4652e-3362-4403-8ece-664b887e1fd1 -->
 
-The second queue is inside the loop itself. Remember how the loop goes round: timers, then I/O callbacks, then `setImmediate` callbacks, and round again. What we didn't say in lesson 2: **after every single callback, the loop runs every queued microtask**, and a microtask can queue another one.
+The second queue is inside the loop itself. Remember how the loop goes round: timers, then I/O callbacks, then `setImmediate` callbacks, and round again. What we didn't say in [[backend/01-foundations/07-runtime-and-concurrency-models-2/index|part 2]]: **after every single callback, the loop runs every queued microtask**, and a microtask can queue another one.
 
 ![One turn of Node's event loop: timers that are due, then I/O callbacks for ready sockets, then setImmediate callbacks, then round again; after every callback, all queued microtasks run, which includes promise continuations and code after await](../../images/bf-loop-phases.svg)
 

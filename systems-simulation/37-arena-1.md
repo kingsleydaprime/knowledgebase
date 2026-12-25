@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What Arena is
 <!-- bite: ba8a5074-06e2-42e8-bc68-02efc3a4d9d8 -->
 
-Lessons 25 and 26 wrote models as GPSS/H blocks. But what does a model look like in a package you click together on screen? The language underneath Arena is called **SIMAN**. You describe the life of an entity as it moves through the system, and Arena handles the clock, the event calendar and the statistics, the same jobs GPSS/H did in lessons 25 and 26.
+[[systems-simulation/25-gpss-1|Lesson 25]] and [[systems-simulation/26-gpss-2|lesson 26]] wrote models as GPSS/H blocks. But what does a model look like in a package you click together on screen? The language underneath Arena is called **SIMAN**. You describe the life of an entity as it moves through the system, and Arena handles the clock, the event calendar and the statistics, the same jobs GPSS/H did in [[systems-simulation/25-gpss-1|lesson 25]] and [[systems-simulation/26-gpss-2|lesson 26]].
 
 Arena is in the 2025/26 exam (the bank queue question) and the textbook, so these four lessons cover it fully. This one is the vocabulary: the screen, the modules and the functions.
 
@@ -112,7 +112,7 @@ A GPSS comparison helps: CREATE is GENERATE, DISPOSE is TERMINATE, and one PROCE
 ## Worked example 3 continued: the functions
 <!-- bite: 65d4bd75-7b56-4da2-a839-3cd16bc70d6a -->
 
-Distributions (lesson 23):
+Distributions ([[systems-simulation/23-generating-random-variates|lesson 23]]):
 
 1. **EXPO(mean):** exponential with that mean.
 2. **UNIF(min, max):** uniform.
@@ -135,11 +135,11 @@ Model state:
 ## Worked example 4: translating the drill from GPSS
 <!-- bite: e826755a-a8df-4482-b163-0852fc2aa8fb -->
 
-**Setup.** Translate the lesson 26 drill model block by block.
+**Setup.** Translate the [[systems-simulation/26-gpss-2|lesson 26]] drill model block by block.
 
 1. `GENERATE 15,4.5` becomes **CREATE** with EXPO-style arrivals — here kept as the same pattern in the CREATE's time-between-arrivals setting.
 2. `QUEUE, SEIZE, DEPART, ADVANCE 13.5,3, RELEASE` becomes one **PROCESS** module, action Seize, Delay, Release, the drill resource, delay $13.5 \pm 3$.
-3. `TERMINATE 1` becomes **DISPOSE**, and the run count moves to replication parameters (lesson 39).
+3. `TERMINATE 1` becomes **DISPOSE**, and the run count moves to replication parameters ([[systems-simulation/39-arena-3|lesson 39]]).
 
 ## Seeing worked example 4
 <!-- bite: a419df79-62bc-499e-aab3-6b369f839dec -->
@@ -161,9 +161,9 @@ Next lesson looks under Arena's hood: how it moves time, the five states an enti
 ## Limits: the screen is a language, not just a drawing
 <!-- bite: a075dbc6-ad2f-4f73-8f2f-c68888ba46d0 -->
 
-- **Dragging is not simulating.** Modules connected in the window still need their data modules, expressions and run parameters filled correctly (lesson 39).
+- **Dragging is not simulating.** Modules connected in the window still need their data modules, expressions and run parameters filled correctly ([[systems-simulation/39-arena-3|lesson 39]]).
 - **Functions hide distributions.** EXPO and TRIA generate times internally; wrong means enter exactly as easily here as in GPSS operands.
-- **Vocabulary travels, syntax does not.** GPSS concepts (entities, resources, queues) carry over, but block names and settings must be relearned per package — lessons 41–43 make the same point for other tools.
+- **Vocabulary travels, syntax does not.** GPSS concepts (entities, resources, queues) carry over, but block names and settings must be relearned per package — [[systems-simulation/41-slx|lesson 41]]–[[systems-simulation/43-extend|lesson 43]] make the same point for other tools.
 
 ## Check your understanding
 <!-- bite: c6627a52-aa79-47d0-8ce7-989507c83394 -->
@@ -287,7 +287,7 @@ You can describe Arena's screen, its modules and its functions. **Next:** [[syst
 
 **Level:** Beginner. **Covers:** what Arena is, its working areas, flowchart and data modules, the main modules, and its functions.
 
-**Where it sits:** lesson 37 of 49, part 1 of 4 on Arena.
+**Where it sits:** part 1 of 4 on Arena.
 
 **Source:** the author's own SSG 517 study notes, section 8.
 

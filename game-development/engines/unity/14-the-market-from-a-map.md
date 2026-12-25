@@ -9,7 +9,7 @@ id: 88620109-1e36-463a-9f33-ef01f8954d71
 ## Before you start
 <!-- bite: 024e4263-a203-48a1-9521-6901268abff0 -->
 
-You have lesson 13's `Market.unity`: sky, sun, ground plane, camera, spinning cube. The Canvas build's lesson 21 builds this same map in Three.js; here Unity builds it from a prefab.
+You have [[game-development/engines/unity/13-into-3d|lesson 13]]'s `Market.unity`: sky, sun, ground plane, camera, spinning cube. The Canvas build's [[game-development/libraries/canvas-threejs/22-the-market-as-a-grid/index|lesson 22]] builds this same map in Three.js; here Unity builds it from a prefab.
 
 After this lesson you will be able to:
 
@@ -51,7 +51,7 @@ curl -o Assets/market.txt https://raw.githubusercontent.com/kingsleydaprime/know
 
 In `Market.unity`, delete `SpinBox` and the lesson-13 `Ground` plane (the code-built ground replaces both). Keep the Directional Light and Main Camera.
 
-Make six URP Lit materials in `Assets/Materials` (Create → Material, Albedo hex as in lesson 13): `StallA` `B85C3D`, `StallB` `3D8588`, `StallC` `C79E47`, `AwningA` `D94D40`, `AwningB` `EBC24D`, `AwningC` `599966`. One more, `GroundMat` already exists from lesson 13 (`8FA382`) — reuse it.
+Make six URP Lit materials in `Assets/Materials` (Create → Material, Albedo hex as in [[game-development/engines/unity/13-into-3d|lesson 13]]): `StallA` `B85C3D`, `StallB` `3D8588`, `StallC` `C79E47`, `AwningA` `D94D40`, `AwningB` `EBC24D`, `AwningC` `599966`. One more, `GroundMat` already exists from [[game-development/engines/unity/13-into-3d|lesson 13]] (`8FA382`) — reuse it.
 
 **Done when** `market.txt` is in the Project panel as a TextAsset, the scene holds only sky, sun and camera, and the six materials exist.
 
@@ -62,7 +62,7 @@ In `Market.unity` (the prefab is assembled in-scene, then saved and deleted):
 
 1. Create an empty GameObject `Stall` at the origin.
 2. Child `Body`: **GameObject → 3D Object → Cube**, renamed `Body`, **Position** $(0,\ 1.3,\ 0)$, **Scale** $(1.7,\ 2.6,\ 1.7)$. Its built-in BoxCollider scales with it — mesh and collider same size by construction.
-3. Child `Awning`: Cube, **Position** $(0,\ 2.75,\ 0)$, **Scale** $(1.9,\ 0.15,\ 1.9)$ (no collider needed — delete its BoxCollider component; Ada walks under awnings, not into the sky). Drag any material onto both for now; Step 3 assigns the shared set per instance (and lesson 19 re-assigns for instancing).
+3. Child `Awning`: Cube, **Position** $(0,\ 2.75,\ 0)$, **Scale** $(1.9,\ 0.15,\ 1.9)$ (no collider needed — delete its BoxCollider component; Ada walks under awnings, not into the sky). Drag any material onto both for now; Step 3 assigns the shared set per instance (and [[game-development/engines/unity/19-performance-and-shipping-market-maze|lesson 19]] re-assigns for instancing).
 4. Drag `Stall` into `Assets/Prefabs` to save `Stall.prefab`, then delete the scene copy.
 
 The root sits at the stall's floor centre: Body's centre at $y = 1.3$ is half its 2.6 height, so its base rests on $y = 0$.
@@ -72,7 +72,7 @@ The root sits at the stall's floor centre: Body's centre at $y = 1.3$ is half it
 ## Step 3: build the market in code
 <!-- bite: c1fe5adc-d416-435e-ae4d-a1c2d7feb12d -->
 
-Replace `Market.cs` with the whole file (lesson 13's look-at camera now frames the whole market for inspection; lesson 15 replaces it with a follow rig):
+Replace `Market.cs` with the whole file ([[game-development/engines/unity/13-into-3d|lesson 13]]'s look-at camera now frames the whole market for inspection; [[game-development/engines/unity/15-a-third-person-character-and-camera|lesson 15]] replaces it with a follow rig):
 
 ```csharp
 using System.Collections.Generic;
@@ -186,7 +186,7 @@ public class Market : MonoBehaviour
 }
 ```
 
-Read the flow. `_place_market()` reads the file once, sizes the ground cube from the real dimensions (its primitive BoxCollider comes with it, top face at $y = 0$), then walks every cell exactly once: `#` becomes a stall prefab instance (three shared materials cycled by cell, so the market is striped but only six materials exist), and every non-`#` cell is recorded — spawn, exit, goat home, item positions, and every walkable cell centre in `FloorPoints` for the goat's wandering in lesson 17. `Start()` then lifts the lesson-13 camera to $(0, 20, 16)$ looking down at the whole market for inspection.
+Read the flow. `_place_market()` reads the file once, sizes the ground cube from the real dimensions (its primitive BoxCollider comes with it, top face at $y = 0$), then walks every cell exactly once: `#` becomes a stall prefab instance (three shared materials cycled by cell, so the market is striped but only six materials exist), and every non-`#` cell is recorded — spawn, exit, goat home, item positions, and every walkable cell centre in `FloorPoints` for the goat's wandering in [[game-development/engines/unity/17-goats-that-find-their-way|lesson 17]]. `Start()` then lifts the lesson-13 camera to $(0, 20, 16)$ looking down at the whole market for inspection.
 
 Then select `market.txt`, `Stall.prefab`, the six materials and `GroundMat` and drag them into `Market`'s Inspector slots (the arrays take their three elements in order A, B, C). Save and press **Play**.
 
@@ -270,7 +270,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Model answer: lesson 17's goat wanders by picking a random point from `FloorPoints` and pathing there. Centres are guaranteed inside open cells, a metre from any stall face, so a wander target never sits inside geometry; corners could be inside a stall's footprint.
+   Model answer: [[game-development/engines/unity/17-goats-that-find-their-way|lesson 17]]'s goat wanders by picking a random point from `FloorPoints` and pathing there. Centres are guaranteed inside open cells, a metre from any stall face, so a wander target never sits inside geometry; corners could be inside a stall's footprint.
 
    </details>
 
@@ -285,5 +285,5 @@ You're done when Play shows the whole market from overhead, the Console reads `S
 <!-- bite: 51220ba1-e440-4342-baff-2e9acc8f127b -->
 
 - **Not run yet:** written from memory of Unity 6 and not run in the editor, so menu names may differ a little between versions. The map statistics (63 stalls, 12 × 10, item cells) are counted from `market.txt` itself, the shared file every build uses.
-- **Level:** beginner. Lesson 14 of [[game-development/engines/unity/index|Unity]].
+- **Level:** beginner. Part of [[game-development/engines/unity/index|Unity]].
 - **Written:** 2026-12-12.

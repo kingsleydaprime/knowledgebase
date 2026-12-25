@@ -9,7 +9,7 @@ id: 2c6b24bd-7235-4825-b342-d29e7e0ada07
 ## Before you start
 <!-- bite: 18ec4505-1e4a-4cf0-83e4-eac31ad30492 -->
 
-You should be able to work with strings and slices from [[languages/06-python/03-built-in-types-and-collections|03 — Built-in Types and Collections]], stream text file line by line as lesson 15 taught, and have read a log line end to end in [[languages/06-python/06-iterators-generators-and-comprehensions|06 — Iterators, Generators and Comprehensions]]. Regex arrives now because the logs a course project produces are text with a shape inside them, and finding that shape by hand-indexing characters stops scaling the moment the format gains one more field.
+You should be able to work with strings and slices from [[languages/06-python/03-built-in-types-and-collections|03 — Built-in Types and Collections]], stream text file line by line as [[languages/06-python/15-files-and-io|lesson 15]] taught, and have read a log line end to end in [[languages/06-python/06-iterators-generators-and-comprehensions|06 — Iterators, Generators and Comprehensions]]. Regex arrives now because the logs a course project produces are text with a shape inside them, and finding that shape by hand-indexing characters stops scaling the moment the format gains one more field.
 
 After this lesson you will be able to:
 
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What regular expressions are
 <!-- bite: cc14b017-ab37-42fb-b056-9de99b4be03c -->
 
-Lesson 15 ended with text flowing off a disk line by line. What is inside one of those lines? Very often a record wearing a disguise: a timestamp, a level, a user, a count, a message — fields separated by spaces and punctuation, with the interesting values at positions that shift whenever a username gets longer. Slicing by fixed positions breaks on the first long name. A regular expression describes the shape instead of the positions: "four digits, a dash, two digits", wherever that shape occurs, whatever surrounds it. That one idea — pattern against text, find the parts that fit — is the whole lesson, including the section where the pattern fits almost, and trying every near-fit takes effectively forever.
+[[languages/06-python/15-files-and-io|Lesson 15]] ended with text flowing off a disk line by line. What is inside one of those lines? Very often a record wearing a disguise: a timestamp, a level, a user, a count, a message — fields separated by spaces and punctuation, with the interesting values at positions that shift whenever a username gets longer. Slicing by fixed positions breaks on the first long name. A regular expression describes the shape instead of the positions: "four digits, a dash, two digits", wherever that shape occurs, whatever surrounds it. That one idea — pattern against text, find the parts that fit — is the whole lesson, including the section where the pattern fits almost, and trying every near-fit takes effectively forever.
 
 ## Think of it like this
 <!-- bite: 1e2cca33-ca5e-4b02-a63f-f9410c581e3c -->
@@ -33,7 +33,7 @@ Think of a bouncer with a written checklist. "Four digits, then a dash, then two
 ## Where we stopped
 <!-- bite: b9e893f9-7606-4b98-92bc-fc704bf834a5 -->
 
-`python-course/` holds lessons 01–15, ending with `file_modes.py`, `encoding_check.py`, `streaming_files.py`, `atomic_write.py` and `safe_paths.py`. The streamed log in `streaming_files.py` was counted, never read for its fields. This lesson adds four scripts that read lines for their fields: the four `re` functions distinguished on one input, a compiled log-line parser with named groups, the backtracking growth timed safely in child processes, and the places a plain string operation beats a pattern outright.
+`python-course/` holds [[languages/06-python/01-installing-and-setting-up-python|lesson 01]]–[[languages/06-python/15-files-and-io|lesson 15]], ending with `file_modes.py`, `encoding_check.py`, `streaming_files.py`, `atomic_write.py` and `safe_paths.py`. The streamed log in `streaming_files.py` was counted, never read for its fields. This lesson adds four scripts that read lines for their fields: the four `re` functions distinguished on one input, a compiled log-line parser with named groups, the backtracking growth timed safely in child processes, and the places a plain string operation beats a pattern outright.
 
 ## Terms used in this lesson
 <!-- bite: 38ad936f-9d91-4f14-8493-4fdc7922f8dc -->
@@ -270,7 +270,7 @@ Verified on Python 3.14.10 here. `search` and `match` return the same `'12345'` 
 ## Worked example 2: parsing the course log
 <!-- bite: 1e8f7f62-96b3-4a07-86ce-6a622b27b30d -->
 
-Save as `log_parsing.py` in `python-course/` and run it. This is lesson 15's streamed log, finally read for its fields:
+Save as `log_parsing.py` in `python-course/` and run it. This is [[languages/06-python/15-files-and-io|lesson 15]]'s streamed log, finally read for its fields:
 
 ```python
 import re
@@ -593,7 +593,7 @@ Try each one before you open the answer.
 ## Practice — independent task
 <!-- bite: e519a3ac-379b-4c8a-b4dd-2498b7a8f8f0 -->
 
-In your own `python-course/` folder, write `log_fields.py`, which reads lesson 15's streamed log format for its fields:
+In your own `python-course/` folder, write `log_fields.py`, which reads [[languages/06-python/15-files-and-io|lesson 15]]'s streamed log format for its fields:
 
 1. Generate or reuse a log of at least $1000$ lines in the format of worked example 2's sample — timestamp, level, `user=`, `bytes=`, quoted `msg=` — with a few deliberately malformed lines mixed in.
 2. Write a compiled `re.X` pattern with named groups for the line format, and read the log by streaming it line by line, printing the `groupdict()` of each matching line and `None` for each malformed one. No line may be parsed twice, and the file may not be read whole.
@@ -689,7 +689,7 @@ The trade is readability against reach. A named-group pattern in `re.X` form can
 ## Before moving on
 <!-- bite: c7771c1d-ec15-4dc4-8ed5-930d8f9496b7 -->
 
-The functions are distinguished, the log parses by name, greedy and lazy are predictable, and the backtracking cliff is a measured curve instead of a rumour — including the discipline of never meeting it unguarded. Waiting was lesson 12's subject and lesson 14's stage 2; the next lesson takes the waiting model apart properly, task by task.
+The functions are distinguished, the log parses by name, greedy and lazy are predictable, and the backtracking cliff is a measured curve instead of a rumour — including the discipline of never meeting it unguarded. Waiting was [[languages/06-python/12-concurrency-and-the-gil|lesson 12]]'s subject and [[languages/06-python/14-performance-and-the-runtime|lesson 14]]'s stage 2; the next lesson takes the waiting model apart properly, task by task.
 
 **Next:** [[languages/06-python/17-asyncio-in-depth|17 — asyncio in Depth]]. TaskGroups, cancellation, timeouts, and bounding the fan-out — with sequential `await`s measured against the overlap they forgo.
 

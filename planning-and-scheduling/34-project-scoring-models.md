@@ -41,7 +41,7 @@ A scoring model is that mental division written down: strengths combined into on
 1. **Score**: This is the single number a model assigns to a project, here $(P(\text{success}) + 2 \times \text{Payoff})/\text{Cost}$. Higher is better.
 2. **Payoff**: This is what the project returns if it succeeds, here in millions of naira. The formula counts it double.
 3. **Probability of success ($P$)**: This is the chance the project succeeds, between $0$ and $1$. In this formula it can add at most $1$ to the numerator.
-4. **Portfolio**: This is the set of projects and operations an organisation chooses to run together, chosen with models like this one (lesson 02).
+4. **Portfolio**: This is the set of projects and operations an organisation chooses to run together, chosen with models like this one ([[planning-and-scheduling/02-the-project-environment|lesson 02]]).
 
 ## The formula from the paper
 <!-- bite: f9cbec42-c75f-4237-8acb-f4483f321f6c -->
@@ -241,6 +241,6 @@ You can score and rank projects and comment on the result as a manager. **Next:*
 
 **Level:** Beginner to intermediate. **Covers:** the 2024/25 scoring formula, ranking, and how to comment as a project manager, plus a close-call ranking and a case where weighting success properly flips the order.
 
-**Where it sits:** lesson 34 of 43, in part 8 (other planning tools).
+**Where it sits:** in part 8 (other planning tools).
 
-**Source:** the author's own SSG 513 study notes, section 8. The four-contract example is added for this lesson; its scores are checked in `scripts/diagrams/planning_scheduling.py`. Brought to standard on 2026-12-13: an everyday picture, a terms list, a ranked-scores picture beside the formula, the four contracts labelled as worked example 1, two further asserted examples, pitfalls extended from three to six, a limits section, and a worked-problems set. Existing quiz ids are unchanged, and the Next hand-off to lesson 35 was verified.
+**Source:** the author's own SSG 513 study notes, section 8. The four-contract example is added for this lesson; its scores are checked in `scripts/diagrams/planning_scheduling.py`. Brought to standard on 2026-12-13: an everyday picture, a terms list, a ranked-scores picture beside the formula, the four contracts labelled as worked example 1, two further asserted examples, pitfalls extended from three to six, a limits section, and a worked-problems set. Existing quiz ids are unchanged, and the Next hand-off to [[planning-and-scheduling/35-bar-charts-line-of-balance-and-time-location-charts|lesson 35]] was verified.

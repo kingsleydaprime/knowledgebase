@@ -23,7 +23,7 @@ By the end of this lesson you can:
 
 Ask a worker what they earn, and they say "₦150,000 a month". Nobody says "₦54 million in thirty years". An amount for each month or each year is easier to understand.
 
-We can do the same with a project. In lesson 11 we squeezed all its money into one amount today. Now we spread all its money into equal amounts, one for each year.
+We can do the same with a project. In [[engineering-economics/11-comparing-alternatives-1|lesson 11]] we squeezed all its money into one amount today. Now we spread all its money into equal amounts, one for each year.
 
 > **Annual worth (AW), also known as equivalent annual worth (EAW), is the equal yearly amount that has the same value as all the cash flows of a project, at a given interest rate.**
 
@@ -100,7 +100,7 @@ AW &= -693{,}500 + 747{,}220 &&\text{add the money in} \\
 AW &= \mathbf{53{,}720} &&\text{subtract}
 \end{aligned}$$
 
-The AW is **₦53,720 a year**. It is more than 0, so **buy the oven**. Present worth said the same in lesson 11.
+The AW is **₦53,720 a year**. It is more than 0, so **buy the oven**. Present worth said the same in [[engineering-economics/11-comparing-alternatives-1|lesson 11]].
 
 ![Each year the oven brings 747,220 naira: 700,000 earned and 47,220 from selling it. Each year it costs 693,500.](images/ecn451-oven-yearly.svg)
 
@@ -184,7 +184,7 @@ If there were a salvage value, you would take $S\,(A/F, i, n)$ away from the cos
 ## Why you don't need the LCM
 <!-- bite: e50e1265-d8f4-4e99-bedf-a1679d01df9f -->
 
-In lesson 11 we bought pump X twice, to reach 6 years. Here we used only 3 years. Why is that allowed?
+In [[engineering-economics/11-comparing-alternatives-1|lesson 11]] we bought pump X twice, to reach 6 years. Here we used only 3 years. Why is that allowed?
 
 Because the second pump is the same as the first, each year still costs ₦60,210:
 
@@ -192,7 +192,7 @@ Because the second pump is the same as the first, each year still costs ₦60,21
 
 So one life is enough. For lives of 7 and 9 years, present worth needs 63 years. Annual worth needs 7 for one and 9 for the other.
 
-It still uses the **repeatability assumption** from lesson 11: when pump X dies, you buy the same pump at the same price.
+It still uses the **repeatability assumption** from [[engineering-economics/11-comparing-alternatives-1|lesson 11]]: when pump X dies, you buy the same pump at the same price.
 
 ## Lease or buy?
 <!-- bite: 480db0d7-146e-45e4-a9ac-a083a53a78b3 -->

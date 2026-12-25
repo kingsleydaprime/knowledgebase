@@ -5,7 +5,7 @@ status: stub
 
 # Introduction to Embedded Rust
 
-**Not written yet. This lesson will cover what Embedded Rust is, what you will build with it, and what to ready before lesson 01.**
+**Not written yet. This lesson will cover what Embedded Rust is, what you will build with it, and what to ready before [[embedded/tools/embedded-rust/01-installing-and-setting-up-embedded-rust|lesson 01]].**
 
 ## About this lesson
 <!-- bite: 6a9c5a84-cf3b-4826-98ab-f88e5130bf0c -->

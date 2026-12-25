@@ -78,7 +78,7 @@ Every project has to decide which one gives way when they clash: the date, or th
 
 Example: a stadium needed for a tournament on a fixed date is time-constrained; the contractor hires as many crews as it takes. A church building its hall with volunteer labour is resource-constrained; it finishes when the volunteers can get it done.
 
-The next lesson does smoothing and levelling. Lessons 30 to 33 do priority rules.
+The next lesson does smoothing and levelling. [[planning-and-scheduling/30-priority-rules-1|Lesson 30]] to [[planning-and-scheduling/33-brooks-algorithm-2|lesson 33]] do priority rules.
 
 ## Worked example 1: sorting the fence's resources
 <!-- bite: 34668b49-5fde-4334-8b8f-08f3ce424301 -->
@@ -146,7 +146,7 @@ Levelling the digger's days together saves $\mathbf{₦50{,}000}$ — the second
 ## Limits: kinds guide effort, they do not schedule anything
 <!-- bite: 61cd956d-4728-4f88-8fef-b886fb2405d3 -->
 
-- **Availability is the real constraint.** Sorting resources into kinds tells you what to level; the schedule still has to respect how many actually exist, which lessons 30 to 33 handle with priority rules and Brooks' algorithm.
+- **Availability is the real constraint.** Sorting resources into kinds tells you what to level; the schedule still has to respect how many actually exist, which [[planning-and-scheduling/30-priority-rules-1|lesson 30]] to [[planning-and-scheduling/33-brooks-algorithm-2|lesson 33]] handle with priority rules and Brooks' algorithm.
 - **Space and logic also constrain.** Two crews may fit logically but not physically in one room, and a single machine can serialise a whole branch. Resource limits are broader than headcounts.
 - **Materials can bite too.** Lumpy delivery is cheap only while storage and timing cooperate; perishable or just-in-time materials become constraints in their own right.
 
@@ -251,6 +251,6 @@ You can sort resources, say which need levelling, and explain why limits lengthe
 
 **Level:** Intermediate. **Covers:** labour, equipment and materials, which resources need levelling, why resources constrain the schedule, and time- against resource-constrained projects, through sorting, hire-cost and classification examples.
 
-**Where it sits:** lesson 28 of 43, in part 7 (resources). Part 2 of 7 on resources.
+**Where it sits:** in part 7 (resources). Part 2 of 7 on resources.
 
 **Source:** the author's own SSG 513 study notes, section 7 (including the MGMT 4135 slides on resource types). Brought to standard on 2026-12-13: an everyday picture, a terms list, three traced worked examples with a resource-kinds picture from `scripts/diagrams/planning_scheduling.py` (its hire-cost sums asserted there), pitfalls extended from three to six, a limits section, and a worked-problems set. Existing quiz ids are unchanged.

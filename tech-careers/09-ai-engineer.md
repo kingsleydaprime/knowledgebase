@@ -29,7 +29,7 @@ Every company now wants AI in its product, and AI engineers build it. Most were 
 
 ![An AI engineer is a software engineer who adds language model skills: prompts, retrieval, tools, agents, evaluation and cost control](images/tc-ai-eng-mix.svg)
 
-Most of the job is software engineering (lesson 02): APIs, data, tests, production. What's new is knowing how language models behave and how to make them dependable.
+Most of the job is software engineering ([[tech-careers/02-software-engineer|lesson 02]]): APIs, data, tests, production. What's new is knowing how language models behave and how to make them dependable.
 
 ## Think of it like this
 <!-- bite: 556ac9a3-0cd8-4b57-a01c-d3aa90c9cbd5 -->
@@ -72,7 +72,7 @@ The model is bought, not built. The work is everything around it: **the right da
 
 ![Of the rise in US software postings from May 2025 to May 2026, 71% was senior roles and 37% had AI in the title (a job can be both)](images/tc-indeed-who.svg)
 
-**Indeed Hiring Lab** (lesson 02) found that of the rise in US software adverts from May 2025 to May 2026, **37%** had "AI" in the title. The new software jobs are increasingly AI jobs.
+**Indeed Hiring Lab** ([[tech-careers/02-software-engineer|lesson 02]]) found that of the rise in US software adverts from May 2025 to May 2026, **37%** had "AI" in the title. The new software jobs are increasingly AI jobs.
 
 ## 2. Where it's heading: what that means
 <!-- bite: 8497619d-5d9e-4ea5-a33b-ea4e8e95931b -->
@@ -91,7 +91,7 @@ Learn them in the order the picture shows; the next part lists each one with its
 ## 3. What you need to know, in order
 <!-- bite: 503b354f-2b77-4a61-a6a9-d9c822e24c79 -->
 
-1. **Software engineering first**: lesson 02's route, at least through [[backend/index|Backend]] and [[databases/index|Databases]].
+1. **Software engineering first**: [[tech-careers/02-software-engineer|lesson 02]]'s route, at least through [[backend/index|Backend]] and [[databases/index|Databases]].
 2. [[ai-engineering/01-the-ai-engineer-role|The AI engineer role]], [[ai-engineering/02-how-llms-work/index|how LLMs work]], [[ai-engineering/03-the-model-landscape|the model landscape]], [[ai-engineering/04-calling-models/index|calling models]].
 3. [[ai-engineering/05-prompt-engineering/index|Prompt engineering]], [[ai-engineering/11-structured-output/index|structured output]], [[ai-engineering/06-rag-and-embeddings/index|RAG and embeddings]].
 4. [[ai-engineering/07-tools-and-mcp/index|Tools and MCP]] and [[ai-engineering/08-agents/index|agents]].
@@ -101,7 +101,7 @@ Learn them in the order the picture shows; the next part lists each one with its
 ## 4. How people get in
 <!-- bite: 1770d8a3-1b87-4fd7-8922-c60b22f32b70 -->
 
-**Software engineer first** (lesson 02), then add the AI skills, usually inside your current job by building one AI feature well. This is the most common route by far. A master's isn't needed; this is the AI job most open to people without one.
+**Software engineer first** ([[tech-careers/02-software-engineer|lesson 02]]), then add the AI skills, usually inside your current job by building one AI feature well. This is the most common route by far. A master's isn't needed; this is the AI job most open to people without one.
 
 **The proof project:** one AI feature inside a real application, live, that people use. It should:
 
@@ -125,7 +125,7 @@ The vault's [[ai-engineering/projects|AI Engineering projects]] and [[ai-enginee
 
 **Remote jobs**: AI engineering is one of the most remote-friendly jobs right now, and companies abroad hire on proof: a live project with evals.
 
-**Cost matters here.** Model calls are paid in dollars. Building features that work with smaller, cheaper or local models (lesson 16 of AI Engineering) is a valuable skill for Nigerian companies.
+**Cost matters here.** Model calls are paid in dollars. Building features that work with smaller, cheaper or local models ([[tech-careers/16-hardware-and-chip-engineer|lesson 16]] of AI Engineering) is a valuable skill for Nigerian companies.
 
 We haven't found a reliable, recent source for Nigerian AI engineering salaries, so this lesson doesn't quote one.
 
@@ -208,8 +208,8 @@ You can describe an AI engineer's day, tell the job apart from a machine learnin
 ## About this lesson
 <!-- bite: aca1cb9b-1c04-4518-9601-d120b10c2d90 -->
 
-- **Level:** beginner. Lesson 09 of [[tech-careers/index|Tech Careers]].
-- **Sources:** LinkedIn, [*A New World of Work*](https://news.linkedin.com/2026/2026-Davos-Press-Release), 14 January 2026 ("AI Engineer remains the #1 U.S. role for the second year running"). Indeed Hiring Lab, [software development postings](https://www.hiringlab.org/?p=20708) (71% senior and 37% AI-titled shares of the rise, May 2025 to May 2026; see lesson 02). Checked 2026-12-09.
+- **Level:** beginner. Part of [[tech-careers/index|Tech Careers]].
+- **Sources:** LinkedIn, [*A New World of Work*](https://news.linkedin.com/2026/2026-Davos-Press-Release), 14 January 2026 ("AI Engineer remains the #1 U.S. role for the second year running"). Indeed Hiring Lab, [software development postings](https://www.hiringlab.org/?p=20708) (71% senior and 37% AI-titled shares of the rise, May 2025 to May 2026; see [[tech-careers/02-software-engineer|lesson 02]]). Checked 2026-12-09.
 - **Not checked:** Nigerian salary figures; none quoted.
 - **Pictures:** made by `scripts/diagrams/careers.py`; the normal day is an illustration, not survey data.
 - **Written:** 2026-12-09. Reported, not lived.

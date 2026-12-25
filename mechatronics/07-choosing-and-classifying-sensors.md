@@ -24,7 +24,7 @@ After this lesson you will be able to:
 
 There are thousands of sensors. **Classifying** them puts them into groups so you can talk about them sensibly — "it's an active, analogue, deflection-type thermal sensor" tells an engineer a lot in one breath. **Choosing** one is matching a sensor to a job. The two go together: the class tells you how a sensor will fit into your system, and the selection criteria tell you whether it is good enough.
 
-We keep the **drone** from lesson 5 as the running example, and add the exam's other case, a **wearable health monitor** (a smartwatch reading heart rate and temperature).
+We keep the **drone** from [[mechatronics/05-sensors-and-transducers|lesson 5]] as the running example, and add the exam's other case, a **wearable health monitor** (a smartwatch reading heart rate and temperature).
 
 ## Seeing the four classifications
 <!-- bite: 10553bdb-73d1-421c-a96a-5ec2b9cd4d27 -->
@@ -317,6 +317,6 @@ Recap: classify by signal (analogue/digital), power (active/passive), mode (defl
 ## About this lesson
 <!-- bite: 2da7ad56-d16d-4131-b3c1-15ba3be9d099 -->
 
-**Level:** introductory, no maths. It covers the four classification criteria, how each affects performance, the six selection criteria and the role of the datasheet, with a drone and a wearable monitor as running examples. It is lesson 7, in section B.
+**Level:** introductory, no maths. It covers the four classification criteria, how each affects performance, the six selection criteria and the role of the datasheet, with a drone and a wearable monitor as running examples. It is in section B.
 
 **Source:** University of Lagos SSG 415 "Sensors and Transducers" notes (sensor selection criteria and classification) and the SSG 415 exam question banks (Question 1f "role of sensor data sheet", 1h "four criteria used to classify sensors"; 2025/26 Question 1d on drone sensor datasheets and 1f on wearable health monitoring).

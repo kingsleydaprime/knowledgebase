@@ -19,7 +19,7 @@ By the end of this lesson you can:
 1. Say what Actix Web is for, in your own words.
 2. Name the route through sections 01 to 08, and say what each section covers.
 3. Say what you will build: the Mama Put API, a food-ordering backend, from a first server to a production system.
-4. Say what to have ready before lesson 001, which sets up the Rust toolchain, an editor and curl, the Mama Put project, and Docker with the PostgreSQL image, each with a check that it works.
+4. Say what to have ready before [[backend/frameworks/actix-web/01-getting-set-up/001-installing-and-setting-up-actix-web|lesson 001]], which sets up the Rust toolchain, an editor and curl, the Mama Put project, and Docker with the PostgreSQL image, each with a check that it works.
 
 ## What Actix Web is
 <!-- bite: 5ee524fa-913e-426e-9ed6-a2740328c472 -->
@@ -40,11 +40,11 @@ The analogy stops at the till. An Actix Web worker is part of one program follow
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Extractors pull typed data out of the request.** A handler asks for, say, an order body or a dish id, and Actix Web parses it or refuses the request (lesson 003).
-2. **Middleware wraps every request.** Logging, timing and checking who is calling are written once and run around all the handlers (lesson 004).
-3. **Shared state is handed to handlers.** The database pool and settings are set up once and shared with every worker (lesson 006).
-4. **Errors are values.** A handler returns either a reply or an error, and each error type knows which reply it becomes (lessons 009 and 010).
-5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 015 and 016).
+1. **Extractors pull typed data out of the request.** A handler asks for, say, an order body or a dish id, and Actix Web parses it or refuses the request ([[backend/frameworks/actix-web/02-the-core-backend/003-routing|lesson 003]]).
+2. **Middleware wraps every request.** Logging, timing and checking who is calling are written once and run around all the handlers ([[backend/frameworks/actix-web/02-the-core-backend/004-middleware|lesson 004]]).
+3. **Shared state is handed to handlers.** The database pool and settings are set up once and shared with every worker ([[backend/frameworks/actix-web/02-the-core-backend/006-wiring-dependencies|lesson 006]]).
+4. **Errors are values.** A handler returns either a reply or an error, and each error type knows which reply it becomes ([[backend/frameworks/actix-web/02-the-core-backend/009-errors-1|lesson 009]] and [[backend/frameworks/actix-web/02-the-core-backend/010-errors-2|lesson 010]]).
+5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment ([[backend/frameworks/actix-web/02-the-core-backend/015-transactions-and-isolation-1|lesson 015]] and [[backend/frameworks/actix-web/02-the-core-backend/016-transactions-and-isolation-2|lesson 016]]).
 
 ## What you'll learn in this subject
 <!-- bite: ca555dcf-4ed2-49b2-b236-ff2928717c7f -->

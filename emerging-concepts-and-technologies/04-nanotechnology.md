@@ -213,7 +213,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: 5f48a02c-be2d-45f9-bec0-852f53400dff -->
 
-You can define nanotechnology, explain size effects with numbers, classify and make nanomaterials, and discuss their promise and risks for Nigeria. **Next:** [[emerging-concepts-and-technologies/06-convergent-technologies|06 — Convergent Technologies]] (lesson 05, on intelligent web technologies, is not written yet).
+You can define nanotechnology, explain size effects with numbers, classify and make nanomaterials, and discuss their promise and risks for Nigeria. **Next:** [[emerging-concepts-and-technologies/06-convergent-technologies|06 — Convergent Technologies]] ([[emerging-concepts-and-technologies/05-intelligent-web-technologies|lesson 05]], on intelligent web technologies, is not written yet).
 
 ## Related
 <!-- bite: 30cfe8f6-300c-48a5-8dd8-d98e34caf64e -->

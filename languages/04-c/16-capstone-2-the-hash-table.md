@@ -4,12 +4,12 @@ id: ff95e817-34bc-4f5c-8bfa-01885018cc0f
 
 # Capstone 2: The Hash Table
 
-**The parser from lesson 15 hands over good lines one at a time; this lesson builds the hash table that aggregates them by path.**
+**The parser from [[languages/04-c/15-capstone-1-the-logwatch-c-pipeline|lesson 15]] hands over good lines one at a time; this lesson builds the hash table that aggregates them by path.**
 
 ## Before you start
 <!-- bite: ac89244d-d7a2-4522-b98f-e68580c39b2e -->
 
-You need lesson 15 done: `parse_check` printing its recorded run with the counters at $0$/$0$, and the stubs generated. You should be able to state the parser's return codes and say why a rejected line leaves nothing live. The table here is implemented by you, the learner, to a stated contract — spec first, code second, exactly the order an independent build demands.
+You need [[languages/04-c/15-capstone-1-the-logwatch-c-pipeline|lesson 15]] done: `parse_check` printing its recorded run with the counters at $0$/$0$, and the stubs generated. You should be able to state the parser's return codes and say why a rejected line leaves nothing live. The table here is implemented by you, the learner, to a stated contract — spec first, code second, exactly the order an independent build demands.
 
 After this lesson you will be able to:
 
@@ -607,7 +607,7 @@ logwatch-c/
     └── fetch2.log            ← lesson 15: generated, 4 lines including 1 blank
 ```
 
-`menu/` remains untouched beside the gathering capstone; the table's copy-out discipline is lesson 12's opaque-module habit applied to a structure the lessons had not yet built. `parse_check.c` and `stats_check.c` are scratch programmes in the folder and appear in no tree.
+`menu/` remains untouched beside the gathering capstone; the table's copy-out discipline is [[languages/04-c/12-modular-c-and-project-structure|lesson 12]]'s opaque-module habit applied to a structure the lessons had not yet built. `parse_check.c` and `stats_check.c` are scratch programmes in the folder and appear in no tree.
 
 ## Tradeoffs, limits and extensions
 <!-- bite: 7b724e5f-7a8c-4044-a06c-0262bc7b1b49 -->

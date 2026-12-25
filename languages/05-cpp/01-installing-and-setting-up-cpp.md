@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 What if C could organise a big program without getting any slower? C++ is that language: C, plus classes, templates and a large standard library, built so that what you don't use costs you nothing. Game engines, web browsers and trading systems are written in it.
 
-Like C, it is compiled: a **compiler** turns your `.cpp` file into a runnable program, and you run that. The compilers are the same families as C — **GCC** (command `g++`) and **Clang** (`clang++`) — so if you set up C, you mostly have C++ already. What differs is the command: C++ programs need the C++ standard library linked in, and `g++` does that while `gcc` does not. Lesson 02 explains what C++ added to C, after you have it running.
+Like C, it is compiled: a **compiler** turns your `.cpp` file into a runnable program, and you run that. The compilers are the same families as C — **GCC** (command `g++`) and **Clang** (`clang++`) — so if you set up C, you mostly have C++ already. What differs is the command: C++ programs need the C++ standard library linked in, and `g++` does that while `gcc` does not. [[languages/05-cpp/02-what-cpp-added|Lesson 02]] explains what C++ added to C, after you have it running.
 
 ## Think of it like this
 <!-- bite: 480615b1-eb59-497d-bf70-9ec08a94efc5 -->
@@ -173,7 +173,7 @@ main.cpp:(.text+0x31): undefined reference to `std::cout'
 /usr/bin/ld.bfd: main.cpp:(.text+0x36): undefined reference to `std::basic_ostream<…>& std::operator<< …'
 ```
 
-Read the species, as in C's lesson 02: `undefined reference` is a **linker** error, not a compiler error. `gcc` compiled the C++ code fine (it recognises `.cpp`), then linked without the C++ standard library, so `std::cout` and the `<<` operators have no definition. `g++` adds that library to the link. The long names with `<char, std::char_traits<char> …>` are C++'s templates showing through — lesson 09.
+Read the species, as in C's [[languages/05-cpp/02-what-cpp-added|lesson 02]]: `undefined reference` is a **linker** error, not a compiler error. `gcc` compiled the C++ code fine (it recognises `.cpp`), then linked without the C++ standard library, so `std::cout` and the `<<` operators have no definition. `g++` adds that library to the link. The long names with `<char, std::char_traits<char> …>` are C++'s templates showing through — [[languages/05-cpp/09-templates-and-concepts|lesson 09]].
 
 ## Worked example 2: which standard did I just compile?
 <!-- bite: 5bab2555-b422-4f5b-98b6-3212c83b902d -->

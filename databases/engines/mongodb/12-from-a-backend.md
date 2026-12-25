@@ -26,7 +26,7 @@ You need:
 ## What using MongoDB from a backend is
 <!-- bite: 733a9846-6c73-4dbd-b3ae-30e757719a75 -->
 
-The server-side budgets meet the client that spends them, so how does application code pool connections, guard its updates, refuse shaped attacks, and migrate documents safely? The driver maintains the pool; your code decides its size, its timeouts and its retry behaviour, and those decisions multiply by process copies into the server budget lesson 11 counted. Documents reaching the server should already be the right types and the right shape: the server's validator from lesson 02 is the backstop, never the plan, and a value of the wrong type is refused in your code, where the refusal can say why.
+The server-side budgets meet the client that spends them, so how does application code pool connections, guard its updates, refuse shaped attacks, and migrate documents safely? The driver maintains the pool; your code decides its size, its timeouts and its retry behaviour, and those decisions multiply by process copies into the server budget [[databases/engines/mongodb/11-operating-it|lesson 11]] counted. Documents reaching the server should already be the right types and the right shape: the server's validator from [[databases/engines/mongodb/02-modelling-the-data|lesson 02]] is the backstop, never the plan, and a value of the wrong type is refused in your code, where the refusal can say why.
 
 ## Think of it like this
 <!-- bite: 0c8c06ae-858b-4bb8-90ef-b02023c64e03 -->
@@ -38,7 +38,7 @@ Think of each backend copy as a counter clerk with a bundle of order pads — th
 ## Where we stopped
 <!-- bite: 18b6cd1a-1358-4771-a7ca-aff84479a9f9 -->
 
-Lesson 11 ended with modelled server budgets: a stated cap of 500 claimed at 200 by three copies, profiler rankings, and index counters whose zeros demand investigation. This lesson is the other side of that budget. The seed stands at Fried rice 9 portions for the guarded take in code, five customers with patterned teaching phones for the injection model, and six dishes awaiting the migration backfill.
+[[databases/engines/mongodb/11-operating-it|Lesson 11]] ended with modelled server budgets: a stated cap of 500 claimed at 200 by three copies, profiler rankings, and index counters whose zeros demand investigation. This lesson is the other side of that budget. The seed stands at Fried rice 9 portions for the guarded take in code, five customers with patterned teaching phones for the injection model, and six dishes awaiting the migration backfill.
 
 ## Terms used in this lesson
 <!-- bite: 6454dc35-8485-44bc-9f76-08c2ea5413ae -->
@@ -66,14 +66,14 @@ await client.connect()
 const db = client.db("mama_put")
 ```
 
-The URI lives in the environment, never in code committed to version control, and names host, port, database and credentials the way lesson 01's connection did. `maxPoolSize` caps this process's bundle; a request beyond it waits for a returned connection or times out by the stated rules, rather than opening unbounded conversations. Selection timeout bounds how long the driver searches for a reachable server before failing honestly. Retryable writes, where the server supports them, retry single operations whose outcome is ambiguous — a behaviour to verify on your driver version, and never a substitute for the transaction retries of lesson 06.
+The URI lives in the environment, never in code committed to version control, and names host, port, database and credentials the way [[databases/engines/mongodb/01-installing-mongodb-and-connecting|lesson 01]]'s connection did. `maxPoolSize` caps this process's bundle; a request beyond it waits for a returned connection or times out by the stated rules, rather than opening unbounded conversations. Selection timeout bounds how long the driver searches for a reachable server before failing honestly. Retryable writes, where the server supports them, retry single operations whose outcome is ambiguous — a behaviour to verify on your driver version, and never a substitute for the transaction retries of [[databases/engines/mongodb/06-transactions-and-concurrency|lesson 06]].
 
 The object-relational mapper's document cousin is also common in Node backends: a schema-shaped model layer over this same driver, with populations that resolve references in code. The reference material teaches that layer's schema, virtual and population shapes; this subject names it as an option and builds its backend contract on the native shapes, because the guarded update, the typed parameter and the batch migration are clearer unhidden. Whichever layer a team chooses, the pool arithmetic is identical: pools are per process, copies multiply.
 
 ## 2. Parameters, guards, and refusing shaped input
 <!-- bite: 2abdc103-d7c6-4a0b-a8a7-849d0fdb16b5 -->
 
-The guarded take from lesson 06, as the backend writes it:
+The guarded take from [[databases/engines/mongodb/06-transactions-and-concurrency|lesson 06]], as the backend writes it:
 
 ```javascript
 const dish = await db.collection("dishes").findOneAndUpdate(
@@ -100,21 +100,21 @@ Documents tolerate shape change more loosely than tables, and loose is not the s
 3. **Switch reads.** Once every copy reads the new field when present, deploy the switch; documents not yet backfilled stay readable through the old field.
 4. **Contract.** Only after backfill covers all documents and every running copy reads the new shape, tighten the validator to require the field, via a collection-modification documenting the new rule, and stop writing the old one.
 
-Validators from lesson 02 tighten at the contract step, not before: requiring a field that old documents lack would refuse unrelated writes across the fleet. Batch size is a budget decision — each batch is a few writes against the rush-hour server — and idempotence is the property that makes an interrupted backfill resume instead of restart. Polyglot questions, where a second store mirrors these documents, multiply every step by a synchronisation duty; the reference material's caution about that cost is adopted here as a limit, stated in the closing section.
+Validators from [[databases/engines/mongodb/02-modelling-the-data|lesson 02]] tighten at the contract step, not before: requiring a field that old documents lack would refuse unrelated writes across the fleet. Batch size is a budget decision — each batch is a few writes against the rush-hour server — and idempotence is the property that makes an interrupted backfill resume instead of restart. Polyglot questions, where a second store mirrors these documents, multiply every step by a synchronisation duty; the reference material's caution about that cost is adopted here as a limit, stated in the closing section.
 
 ## Worked example 1: spend the pool budget from the app side
 <!-- bite: 13022f37-9a3a-40a4-8cf7-f0a80137d93c -->
 
 **Formula.** Claimed $=$ copies $\times$ `maxPoolSize`, plus other processes; headroom $=$ stated cap $-$ claimed.
 
-**Knowns:** the stated modelling cap from lesson 11 is 500 connections. Four app copies pool 25 each; one worker pools 25.
+**Knowns:** the stated modelling cap from [[databases/engines/mongodb/11-operating-it|lesson 11]] is 500 connections. Four app copies pool 25 each; one worker pools 25.
 
 **Want:** total claimed and headroom $= ?$
 
 ## Worked example 1 continued: spend the pool budget from the app side
 <!-- bite: 88de620a-ee52-4554-82da-ab8fec7399a6 -->
 
-**Put in the values:** app copies claim $4 \times 25 = 100$, the worker adds 25, for $\mathbf{125}$ claimed and $500 - 125 = \mathbf{375}$ headroom against the stated cap. The same arithmetic read from the server side in lesson 11 claimed 200 at larger pools; both readings are true of their stated configurations, and neither cap nor pool is a measured default. No driver ran behind these counts: they are the budget the code in section 1 must be configured to obey, verified when a live pool reports its own size.
+**Put in the values:** app copies claim $4 \times 25 = 100$, the worker adds 25, for $\mathbf{125}$ claimed and $500 - 125 = \mathbf{375}$ headroom against the stated cap. The same arithmetic read from the server side in [[databases/engines/mongodb/11-operating-it|lesson 11]] claimed 200 at larger pools; both readings are true of their stated configurations, and neither cap nor pool is a measured default. No driver ran behind these counts: they are the budget the code in section 1 must be configured to obey, verified when a live pool reports its own size.
 
 ![A backend connection budget against a stated cap of 500: four copies of 25 plus a worker of 25 claim 125, modelled config.](images/mongo-10-pool-budget.svg)
 
@@ -173,7 +173,7 @@ Validators from lesson 02 tighten at the contract step, not before: requiring a 
 2. **Reading, deciding, then writing in backend code.** Between the read and the write a rival takes the last portions. Guard inside the update's own filter, as worked example 2 does.
 3. **Letting request JSON build filters.** An operator object where a phone string belongs matched 5 modelled customers against 1. Validate types at the boundary, always.
 4. **Tightening a validator before backfill.** Requiring a field old documents lack refuses innocent writes fleet-wide. Contract only after expand and backfill cover every document.
-5. **Treating retryable writes as transactions.** Single-operation retries do not make three writes atomic; multi-document work keeps lesson 06's session discipline.
+5. **Treating retryable writes as transactions.** Single-operation retries do not make three writes atomic; multi-document work keeps [[databases/engines/mongodb/06-transactions-and-concurrency|lesson 06]]'s session discipline.
 6. **Committing connection strings.** URIs carry credentials. They live in the environment, and a leaked one is rotated, not merely deleted from history.
 
 ## Limits: where the backend contract bends
@@ -296,7 +296,7 @@ You are ready to close the subject when you can, without looking:
 - refuse shaped input by type before it reaches a filter;
 - sequence expand, backfill, switch and contract over documents.
 
-**Recap:** the backend holds one pool per process and spends the server's budget by copies — 125 claimed in the modelled deployment against a stated 500. Guards belong inside the update filter, parameters travel as typed data, boundary validation refuses operator-shaped input that modelled 5 matches against a string's 1, and migrations expand, backfill in batches of 2 across 6 dishes, then contract behind a record that makes reruns apply nothing. This lesson closes the MongoDB subject: every driver shape and count in it is a labelled model awaiting its first live run, the same honesty lesson 01 taught and lesson 12 keeps.
+**Recap:** the backend holds one pool per process and spends the server's budget by copies — 125 claimed in the modelled deployment against a stated 500. Guards belong inside the update filter, parameters travel as typed data, boundary validation refuses operator-shaped input that modelled 5 matches against a string's 1, and migrations expand, backfill in batches of 2 across 6 dishes, then contract behind a record that makes reruns apply nothing. This lesson closes the MongoDB subject: every driver shape and count in it is a labelled model awaiting its first live run, the same honesty [[databases/engines/mongodb/01-installing-mongodb-and-connecting|lesson 01]] taught and lesson 12 keeps.
 
 **Previous:** [[databases/engines/mongodb/11-operating-it|11 — Operating It]].
 
@@ -313,5 +313,5 @@ You are ready to close the subject when you can, without looking:
 ## About this lesson
 <!-- bite: 57854e3f-ac71-4049-8455-df50419013dc -->
 
-**Level:** Intermediate. Lesson 12 of the MongoDB subject. Covers connection strings and per-process pools, native driver shapes with a schema-model layer named as an option, guarded updates with empty-result semantics, typed boundary validation against operator-shaped input, and expand-contract document migrations recorded in a `migrations` collection. Folded from the former NoSQL reference section 3.11 on Node.js with Mongoose, adapted conservatively: its connection, schema, virtual, hook and population shapes inform section 1's named option, while its middleware signature shape is not carried over as taught code, and sections 8 and 9 contribute the relational-default caution and polyglot synchronisation cost stated as limits. Written, not run: a modelled pool claim of 125 against a stated 500 cap, a guarded Fried-rice take modelled from 9 to 7 portions charging 3,600 naira, an injection model contrasting 5 object matches with 1 string match, and backfill batches $[2, 2, 2]$ with a zero-applying rerun are Python models asserted in `scripts/diagrams/db_engines_mongodb.py`; driver options, pool behaviour, retry semantics and migration tooling are queued live checks on the pinned `mongo:7`, closing a subject written without a server and honest about it on every page.
+**Level:** Intermediate. Part of the MongoDB subject. Covers connection strings and per-process pools, native driver shapes with a schema-model layer named as an option, guarded updates with empty-result semantics, typed boundary validation against operator-shaped input, and expand-contract document migrations recorded in a `migrations` collection. Folded from the former NoSQL reference section 3.11 on Node.js with Mongoose, adapted conservatively: its connection, schema, virtual, hook and population shapes inform section 1's named option, while its middleware signature shape is not carried over as taught code, and sections 8 and 9 contribute the relational-default caution and polyglot synchronisation cost stated as limits. Written, not run: a modelled pool claim of 125 against a stated 500 cap, a guarded Fried-rice take modelled from 9 to 7 portions charging 3,600 naira, an injection model contrasting 5 object matches with 1 string match, and backfill batches $[2, 2, 2]$ with a zero-applying rerun are Python models asserted in `scripts/diagrams/db_engines_mongodb.py`; driver options, pool behaviour, retry semantics and migration tooling are queued live checks on the pinned `mongo:7`, closing a subject written without a server and honest about it on every page.
 

@@ -87,7 +87,7 @@ Without indexation: brackets stay in nominal terms, inflation raises nominal wag
 ## Inflation and company tax: depreciation
 <!-- bite: c4f15be8-1d29-4dfd-abf2-2630f8022dd7 -->
 
-Companies get a hidden tax rise too, through depreciation. (Depreciation, spreading an asset's cost over its life, has its own lessons from lesson 15. For now, it's a yearly amount a firm subtracts before tax.)
+Companies get a hidden tax rise too, through depreciation. (Depreciation, spreading an asset's cost over its life, has its own lessons from [[engineering-economics/15-depreciation-1|lesson 15]]. For now, it's a yearly amount a firm subtracts before tax.)
 
 1. **Depreciation** is based on historical cost, not replacement cost. During inflation the allowance is understated in real terms.
 2. So taxable profit is overstated.
@@ -98,7 +98,7 @@ Companies get a hidden tax rise too, through depreciation. (Depreciation, spread
 
 **Formula.** Yearly allowance on historical cost, and its tax saving $=$ allowance $\times$ tax rate. The same asset at today's replacement cost gives the allowance inflation has quietly shrunk.
 
-**Knowns:** an asset bought years ago for ₦10,000,000, straight allowance ₦2,000,000 a year (previewing lesson 16); to replace it today costs ₦14,000,000, allowance ₦2,800,000; tax rate $30\%$. **Want:** tax saving allowed vs tax saving the replacement figure would give $=?$
+**Knowns:** an asset bought years ago for ₦10,000,000, straight allowance ₦2,000,000 a year (previewing [[engineering-economics/16-depreciation-2|lesson 16]]); to replace it today costs ₦14,000,000, allowance ₦2,800,000; tax rate $30\%$. **Want:** tax saving allowed vs tax saving the replacement figure would give $=?$
 
 ## Worked example 3 continued: the ₦240,000 shortfall
 <!-- bite: eb73db03-3ed6-49d1-a30a-78e081b6955f -->
@@ -164,7 +164,7 @@ That finishes part 2: you can now move money through time and allow for inflatio
 3. **Indexing the income but not the threshold (or the reverse).** Indexation only works when the threshold moves with prices; moving one side alone recreates the creep.
 4. **Charging FIFO costs at today's prices.** FIFO means the *old* prices: 100 at ₦10 before 50 at ₦12 in worked example 4. Mixing in the newest price destroys the method's meaning.
 5. **Counting the holding gain as trading profit.** FIFO profit minus current-cost profit is paper gain from inflation; it is taxed, but it cannot be spent twice — the stock must be replaced at the new price.
-6. **Inflating the depreciation allowance.** The allowance stays on historical cost. Inflating it in a forecast understates future tax and flatters the project (lesson 18 returns to this).
+6. **Inflating the depreciation allowance.** The allowance stays on historical cost. Inflating it in a forecast understates future tax and flatters the project ([[engineering-economics/18-depreciation-4|lesson 18]] returns to this).
 
 ## Limits: what these adjustments cannot fix
 <!-- bite: fa5dd982-e564-43ce-ad64-6b647ca23e9b -->
@@ -297,6 +297,6 @@ You can explain bracket creep, money illusion and indexation, and show how depre
 
 **Level:** Beginner. **Covers:** inflation and personal tax (bracket creep, money illusion, indexation), and inflation and company tax (depreciation and FIFO and LIFO inventory valuation), in five formula-first worked examples (fresh bracket creep and indexation cases, the historical-cost tax shortfall, the lesson FIFO example converted, and a fresh FIFO-versus-LIFO comparison), each pictured, with pitfalls and limits bites and a worked-problems quiz.
 
-**Where it sits:** lesson 10 of 38, part 2 of 2 on inflation, and the end of part 2 (time value of money).
+**Where it sits:** part 2 of 2 on inflation, and the end of part 2 (time value of money).
 
 **Source:** the author's own GEG 501 note, section 5.

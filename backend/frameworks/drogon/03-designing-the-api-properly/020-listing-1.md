@@ -233,7 +233,7 @@ drogon::Task<DishPage> PostgresMenuStore::find(DishQuery query)
 ## Why the values are all text here
 <!-- bite: 2f1b69af-b40e-45e3-81fc-ec93b1c24f82 -->
 
-In lesson 014 we said an `int` can't go to a `bigint`. Here everything is a `std::string`, even the prices. Why does that work?
+In [[backend/frameworks/drogon/02-the-core-backend/014-data-with-postgres-2|lesson 014]] we said an `int` can't go to a `bigint`. Here everything is a `std::string`, even the prices. Why does that work?
 
 `execSqlCoro` has a second form that takes one `std::vector`, for when you don't know how many values there'll be. Drogon sends strings as text, and Postgres reads the text as whatever type the column needs. `"2000"` becomes an `integer`, and `"true"` becomes a `boolean`.
 
@@ -492,4 +492,4 @@ Page numbers suit the menu, because it hardly changes while you read it. The kit
 <!-- bite: 7e0f5805-99f9-4d59-aef1-0d7a09369d9f -->
 
 - **Not run yet:** written on 2026-12-22 from the Drogon 1.9.14 source (`DbClient.h`, where `execSqlCoro` has a form for a constant `std::vector`; `SqlBinder.cc`, which sends strings as text; `HttpRequest.h`). Still to check: the code compiles, a plain vector really fails to compile, Postgres reads the text values as each column's type, and the second `curl` lists three mistakes. The numbers are asserted in `scripts/diagrams/drogon_batch4.py`.
-- **Level:** Intermediate. Lesson 020 of [[backend/frameworks/drogon/index|Drogon]]. Covers the query contract, allow-lists, safe SQL, offset pages and field selection.
+- **Level:** Intermediate. Part of [[backend/frameworks/drogon/index|Drogon]]. Covers the query contract, allow-lists, safe SQL, offset pages and field selection.

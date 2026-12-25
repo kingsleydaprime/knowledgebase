@@ -117,7 +117,7 @@ The vault's [[backend/index|Backend]] subject builds one (the Mama Put API) end 
 ## 5. The Nigerian angle
 <!-- bite: ecaf7824-e675-4205-a537-a54295cc19ff -->
 
-**Local jobs** are in fintech, banks, telecoms, start-ups and agencies. Fintech is the busiest corner of Nigeria's tech scene; lesson 13 covers it.
+**Local jobs** are in fintech, banks, telecoms, start-ups and agencies. Fintech is the busiest corner of Nigeria's tech scene; [[tech-careers/13-fintech-engineer|lesson 13]] covers it.
 
 **Remote jobs** for companies abroad pay in their currency, usually far more than local roles, and they hire on the same signals: a strong portfolio, clear written English, and working well across time zones. The competition is worldwide, so the portfolio matters even more.
 
@@ -204,7 +204,7 @@ You can describe the job's day, explain why hiring now favours seniors and AI sk
 ## About this lesson
 <!-- bite: 9456e26d-ffb5-4660-9b60-e9f79841602c -->
 
-- **Level:** beginner. Lesson 02 of [[tech-careers/index|Tech Careers]].
+- **Level:** beginner. Part of [[tech-careers/index|Tech Careers]].
 - **Sources:** US Bureau of Labor Statistics, [*Occupational Outlook Handbook*: Software Developers](https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm) (10% growth for software developers, 2025–35, in the edition updated 30 November 2026; the earlier 2024–34 edition said 15%). Indeed Hiring Lab, [software development postings](https://www.hiringlab.org/?p=20708) (about 15% rise after Claude Code's late-February 2025 launch against about 7% fall overall; still about 27.5% below pre-pandemic; 71% senior and 37% AI-titled shares of the rise, May 2025 to May 2026). [3MTT](https://3mtt.nitda.gov.ng/) programme pages (run by the Federal Ministry of Communications, Innovation and Digital Economy with NITDA). Checked 2026-12-09.
 - **Not checked:** Nigerian salary figures; none quoted.
 - **Pictures:** made by `scripts/diagrams/careers.py`; the normal day is an illustration, not survey data.

@@ -83,7 +83,7 @@ It is upper triangular, so $J = \det\mathbf{F}$ is the product of the diagonal, 
 2. $\mathbf{C} = \mathbf{F}^\mathsf{T}\mathbf{F}$: the diagonal entries are $\cos^2\alpha + \sin^2\alpha = 1$ and the off-diagonal ones are $-\cos\alpha\sin\alpha + \sin\alpha\cos\alpha = 0$, so $\mathbf{C} = \mathbf{I}$.
 3. $\mathbf{E} = \tfrac12(\mathbf{C} - \mathbf{I}) = \mathbf{0}$.
 
-**Why:** the motion is a rigid turn about $\mathbf{e}_3$. Lengths and angles do not change, so there is no strain, which is exactly the requirement lesson 09 starts from.
+**Why:** the motion is a rigid turn about $\mathbf{e}_3$. Lengths and angles do not change, so there is no strain, which is exactly the requirement [[continuum-mechanics/09-strain-measures|lesson 09]] starts from.
 
 ## Worked example 4: strain of a simple shear
 <!-- bite: 2eca1e4c-6762-4912-acc6-e309f42c0573 -->
@@ -93,7 +93,7 @@ It is upper triangular, so $J = \det\mathbf{F}$ is the product of the diagonal, 
 1. $\mathbf{C} = \mathbf{F}^\mathsf{T}\mathbf{F} = \begin{bmatrix} 1 & 0.5 & 0 \\ 0.5 & 1.25 & 0 \\ 0 & 0 & 1 \end{bmatrix}$ (for example $C_{22} = 0.5^2 + 1^2 = 1.25$).
 2. $\mathbf{E} = \tfrac12(\mathbf{C} - \mathbf{I}) = \begin{bmatrix} 0 & 0.25 & 0 \\ 0.25 & 0.125 & 0 \\ 0 & 0 & 0 \end{bmatrix}$.
 3. **Stretch of a fibre along $\mathbf{e}_2$:** $\lambda^2 = \mathbf{e}_2\cdot\mathbf{C}\,\mathbf{e}_2 = 1.25$, so $\lambda = 1.118$: the vertical edge of the block in the picture above became 11.8% longer (it leans over).
-4. **Small-strain comparison:** $\boldsymbol{\varepsilon} = \tfrac12(\nabla\mathbf{u} + \nabla\mathbf{u}^\mathsf{T})$ has only the 0.25 shear terms. It misses $E_{22} = 0.125$, the quadratic term of lesson 09. At a shear of 0.5 that error is not small.
+4. **Small-strain comparison:** $\boldsymbol{\varepsilon} = \tfrac12(\nabla\mathbf{u} + \nabla\mathbf{u}^\mathsf{T})$ has only the 0.25 shear terms. It misses $E_{22} = 0.125$, the quadratic term of [[continuum-mechanics/09-strain-measures|lesson 09]]. At a shear of 0.5 that error is not small.
 
 ## Worked example 5: polar decomposition
 <!-- bite: e654f89b-cbea-4eea-a2c8-5a19754880bb -->

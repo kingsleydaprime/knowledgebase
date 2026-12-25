@@ -264,5 +264,5 @@ We've built a lot now: lessons of rules, checks and edge cases. And almost every
 <!-- bite: b302d9e5-53d4-4ea1-8a31-6c1c595cb2e5 -->
 
 - **Not run yet:** brought to the standard on 2026-12-11 (question line, picture, tagged quiz) without running the code again.
-- **Level:** Advanced. Lesson 34, part 2 of 2 on idempotency, in [[backend/frameworks/net-http/index|net/http]]. Covers the key inside the order's own transaction under a partial unique index, the crash-after-commit path end to end, why 4xx answers are stored but 5xx released, saves under `context.WithoutCancel`, and the client's half (one key per action, growing retry gaps). Written for Go 1.24 or later and pgx v5.
+- **Level:** Advanced. Part 2 of 2 on idempotency, in [[backend/frameworks/net-http/index|net/http]]. Covers the key inside the order's own transaction under a partial unique index, the crash-after-commit path end to end, why 4xx answers are stored but 5xx released, saves under `context.WithoutCancel`, and the client's half (one key per action, growing retry gaps). Written for Go 1.24 or later and pgx v5.
 - **History:** split from the old lesson *Idempotency* on 2026-12-10 without re-checking; brought to the standard on 2026-12-11. Its Go list's buffering/fingerprint items are taught in part 1 and live there now.

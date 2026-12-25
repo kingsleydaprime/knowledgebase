@@ -239,7 +239,7 @@ Closes #42
 ## Step 1: put it on GitHub
 <!-- bite: c2d74415-efb2-4dbe-ac67-f5b904ee3d6a -->
 
-On github.com, make a new **empty**, **public** repository called `mama-put-menu` (no README, no licence). Public, because lesson 22's rule on `main` is only enforced on private repositories with a paid plan. Then:
+On github.com, make a new **empty**, **public** repository called `mama-put-menu` (no README, no licence). Public, because [[git/22-github-and-ci-2|lesson 22]]'s rule on `main` is only enforced on private repositories with a paid plan. Then:
 
 ```bash
 cd ~/git-practice/mama-put-menu
@@ -250,7 +250,7 @@ git push origin --tags
 git remote -v
 ```
 
-The folder remote keeps working as `local`; GitHub is now `origin`, which is where `gh` (lesson 23) looks.
+The folder remote keeps working as `local`; GitHub is now `origin`, which is where `gh` ([[git/23-the-github-cli-1|lesson 23]]) looks.
 
 **Done when:** your repository's page shows the files, and the tags list shows `v0.1.0` and `v0.2.0`.
 
@@ -313,7 +313,7 @@ mama-put-menu/
 └── README.md
 ```
 
-Remotes: `origin` = GitHub, `local` = the folder from lesson 10. Nothing protects `main` on GitHub yet.
+Remotes: `origin` = GitHub, `local` = the folder from [[git/10-remotes-and-collaboration|lesson 10]]. Nothing protects `main` on GitHub yet.
 
 ---
 
@@ -386,4 +386,4 @@ GitHub adds rules on top of Git: branch protection, code owners, a merge strateg
 ## About this lesson
 <!-- bite: d5d21ad1-0acb-42df-965f-1db675b4564d -->
 
-**Level:** Intermediate. **Covers:** The layer above Git itself: branch protection, CODEOWNERS, merge strategy, rulesets and pull request practice. Part 1 of 2 on GitHub and CI. **Position:** Lesson 21 of 28, step 14 of the practice repository. Needs a GitHub account.
+**Level:** Intermediate. **Covers:** The layer above Git itself: branch protection, CODEOWNERS, merge strategy, rulesets and pull request practice. Part 1 of 2 on GitHub and CI. **Position:** Step 14 of the practice repository. Needs a GitHub account.

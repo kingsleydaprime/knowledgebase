@@ -117,7 +117,7 @@ Name the matcher shapes a Dart test reaches for, and which of them speak about a
 
 - Value and type: `equals` for exact values, `isA` for types, `contains` for membership, `isNull` and `predicate` for conditions, `orderedEquals` for ordered sequences — $6$ of the lesson's $8$ named matchers.
 - Async outcomes: `throwsA` for a future or call that completes with an error, and `completion` for one that completes with a value — the other $2$.
-- The async pair is what lets a repository test assert "this missing user throws `NotFoundException`" as a modelled expectation over the fragment, in lesson 05's shape.
+- The async pair is what lets a repository test assert "this missing user throws `NotFoundException`" as a modelled expectation over the fragment, in [[languages/10-dart/05-testing-and-errors|lesson 05]]'s shape.
 - Matchers are assertions about the verdict, and here every verdict is modelled: the matcher names the expectation, the script model supplies the count behind it.
 
 Fragment (written-not-run; the missing-user expectation is the modelled shape):
@@ -195,7 +195,7 @@ class User with _$User {
 
 **Follow-up:** Why not hand-write those five members and skip the build step?
 
-**Detail worth adding:** Because the same five members, hand-written in every codebase, are the boilerplate the lesson's `User` carried and the rot lesson 03 warned about — identity equality until `==` is written, hash following fields, `copyWith` drifting from the field list. Paying the build-step tax properly beats fighting it by hand, and the sealed `UiState` renders its $3$ cases exhaustively for the same price ([[languages/10-dart/06-tooling-and-codegen|note 06]]).
+**Detail worth adding:** Because the same five members, hand-written in every codebase, are the boilerplate the lesson's `User` carried and the rot [[languages/10-dart/03-classes-and-collections|lesson 03]] warned about — identity equality until `==` is written, hash following fields, `copyWith` drifting from the field list. Paying the build-step tax properly beats fighting it by hand, and the sealed `UiState` renders its $3$ cases exhaustively for the same price ([[languages/10-dart/06-tooling-and-codegen|note 06]]).
 
 **Revise:** [[languages/10-dart/06-tooling-and-codegen|Tooling and Code Generation]].
 
@@ -347,9 +347,9 @@ expect(find.text('2650 bytes'), findsOneWidget);
 **Strong answer covers:**
 
 - Code generation: `mockito` needs a `build_runner` codegen step — modelled as needing codegen $=$ true — while `mocktail` needs none, modelled $=$ false.
-- The no-codegen route is why hand-written fakes like lesson 05's `FakeApi` sit comfortably beside either: a fake is a class you write, with a call count you assert on.
+- The no-codegen route is why hand-written fakes like [[languages/10-dart/05-testing-and-errors|lesson 05]]'s `FakeApi` sit comfortably beside either: a fake is a class you write, with a call count you assert on.
 - The axis matters because the course's test fragments are hand-spelled: a mock shape that demands a generation step adds a build dependency the modelled traces do not exercise.
-- Checking pub.dev health before adopting either is lesson 06's standing rule: scores, recency, and abandonment risk over the $9$ package rows.
+- Checking pub.dev health before adopting either is [[languages/10-dart/06-tooling-and-codegen|lesson 06]]'s standing rule: scores, recency, and abandonment risk over the $9$ package rows.
 
 Fragment (written-not-run; the codegen booleans are the stated shapes):
 
@@ -362,7 +362,7 @@ class FakeApi implements Api {
 
 **Follow-up:** When is a generated mock worth the build step over a hand-written fake?
 
-**Detail worth adding:** When the interface is wide and churns: the generated mock tracks the interface by construction, where the hand fake must be edited member by member — the same tax lesson 06 prices for `freezed`. For the narrow, stable fakes this course traces, the hand-written call count is the cheaper honest shape ([[languages/10-dart/05-testing-and-errors|note 05]]; [[languages/10-dart/06-tooling-and-codegen|note 06]]).
+**Detail worth adding:** When the interface is wide and churns: the generated mock tracks the interface by construction, where the hand fake must be edited member by member — the same tax [[languages/10-dart/06-tooling-and-codegen|lesson 06]] prices for `freezed`. For the narrow, stable fakes this course traces, the hand-written call count is the cheaper honest shape ([[languages/10-dart/05-testing-and-errors|note 05]]; [[languages/10-dart/06-tooling-and-codegen|note 06]]).
 
 **Revise:** [[languages/10-dart/05-testing-and-errors|Testing and Error Handling]].
 

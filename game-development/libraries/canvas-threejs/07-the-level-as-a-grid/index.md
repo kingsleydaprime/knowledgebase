@@ -109,7 +109,7 @@ for (const p of find(level, "*")) ctx.fillRect(p.tx * TILE + 8, p.ty * TILE + 8,
 
 TypeScript may not know what `?raw` returns; Vite's template includes `src/vite-env.d.ts` with `/// <reference types="vite/client" />`, which tells it. Keep that file.
 
-**Done when** the canvas shows the left half of level 1 (20 of its 40 columns): rooftops with two gaps, platforms, and yellow puff-puff squares. Ada still runs on her old flat floor line; collisions with the tiles come in lesson 09.
+**Done when** the canvas shows the left half of level 1 (20 of its 40 columns): rooftops with two gaps, platforms, and yellow puff-puff squares. Ada still runs on her old flat floor line; collisions with the tiles come in [[game-development/libraries/canvas-threejs/09-collisions-2/index|lesson 09]].
 
 ## Step 4: test it
 <!-- bite: 00860af3-b863-4062-8124-1ccf71c8ca46 -->
@@ -136,7 +136,7 @@ rooftop-runner/
 
 1. **`rows[tx][ty]`.** Rows come first: `rows[ty][tx]`.
 2. **Windows line endings.** A level saved with `\r\n` gives rows one character too long; `trim()` on each row removes the `\r`.
-3. **Drawing all 440 tiles every frame forever.** Fine for now; lesson 18 draws only what's on screen.
+3. **Drawing all 440 tiles every frame forever.** Fine for now; [[game-development/libraries/canvas-threejs/18-performance/index|lesson 18]] draws only what's on screen.
 
 ## Check your understanding
 <!-- bite: 2d3b6227-9bdf-4542-ad16-11bbe4bc5445 -->
@@ -185,5 +185,5 @@ You're done when level 1 is drawn from the text file and the tests pass.
 ## About this lesson
 <!-- bite: 1defe0ba-ddaf-4b4a-a50b-f091a53f791d -->
 
-- **Level:** beginner. Lesson 07 of 31, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
+- **Level:** beginner. In [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Written:** 2026-12-09.

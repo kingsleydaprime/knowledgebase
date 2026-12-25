@@ -269,6 +269,6 @@ You can run a forward pass under all four relationships and explain why the answ
 
 **Level:** Intermediate. **Covers:** the 2020/21 precedence-relationship question worked in full: plain FS, the forward pass under each relationship, and the new critical path, plus two mini networks showing links pulling the finish earlier and pushing it later.
 
-**Where it sits:** lesson 13 of 43, in part 3 (network diagrams). Part 2 of 2 on precedence relationships.
+**Where it sits:** in part 3 (network diagrams). Part 2 of 2 on precedence relationships.
 
 **Source:** the author's own SSG 513 study notes, section 3 (the 2020/21 paper, Question 3). The bar chart comes from `scripts/diagrams/planning_scheduling.py`, which also checks every start and finish. Brought to standard on 2026-12-13: the 2020/21 network labelled as worked example 1, two further asserted mini-network examples with bar-chart pictures, an everyday picture, a terms list, pitfalls extended from four to six, a limits section, and a worked-problems set. Existing quiz ids are unchanged.

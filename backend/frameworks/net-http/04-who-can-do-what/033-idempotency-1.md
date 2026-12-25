@@ -541,5 +541,5 @@ The first layer works: one key per tap, claimed atomically, answered from the st
 <!-- bite: ac282417-b64e-4c40-8d75-bd996231c955 -->
 
 - **Not run yet:** brought to the standard on 2026-12-11 (question line, picture, quiz) without running the code again.
-- **Level:** Advanced. Lesson 33, part 1 of 2 on idempotency, in [[backend/frameworks/net-http/index|net/http]]. Covers which methods are already idempotent, the per-user `Idempotency-Key` header, a key store claimed atomically with takeover after a minute, request fingerprints with canonical JSON, buffering `ResponseWriter` that saves before it sends, `context.WithoutCancel` for saves that must finish, and releasing keys on 5xx and panics. Written for Go 1.24 or later and pgx v5.
+- **Level:** Advanced. Part 1 of 2 on idempotency, in [[backend/frameworks/net-http/index|net/http]]. Covers which methods are already idempotent, the per-user `Idempotency-Key` header, a key store claimed atomically with takeover after a minute, request fingerprints with canonical JSON, buffering `ResponseWriter` that saves before it sends, `context.WithoutCancel` for saves that must finish, and releasing keys on 5xx and panics. Written for Go 1.24 or later and pgx v5.
 - **History:** split from the old lesson *Idempotency* on 2026-12-10 without re-checking; brought to the standard on 2026-12-11.

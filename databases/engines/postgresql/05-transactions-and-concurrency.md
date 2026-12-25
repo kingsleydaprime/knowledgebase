@@ -38,7 +38,7 @@ Think of the pot of portions with two attendants. Each attendant takes orders ag
 ## Where we stopped
 <!-- bite: e1b11f98-8a0b-4967-b495-e40b4eb49ed0 -->
 
-Lesson 04 ended with plans over the big copies and the small seeded tables untouched by cost questions. This lesson returns to the seeded `dishes` table and puts two sessions on it: dish 4 with 12 portions of Suya platter, dishes 1 and 5 available for the write-skew experiment.
+[[databases/engines/postgresql/04-indexes|Lesson 04]] ended with plans over the big copies and the small seeded tables untouched by cost questions. This lesson returns to the seeded `dishes` table and puts two sessions on it: dish 4 with 12 portions of Suya platter, dishes 1 and 5 available for the write-skew experiment.
 
 ## Terms used in this lesson
 <!-- bite: 394448a9-f720-403c-accd-349735f2f0af -->
@@ -118,7 +118,7 @@ DETAIL:  Process 119 waits for ShareLock on transaction 782; blocked by process 
 Process 121 waits for ShareLock on transaction 783; blocked by process 119.
 ```
 
-Process numbers vary; the words do not. The cure is dull and complete: lock rows in the same global order everywhere, here ascending `id`, so the second transaction waits at the first row instead of forming a cycle. Sorting batch updates by id is the application-side habit, and lesson 10 returns to it.
+Process numbers vary; the words do not. The cure is dull and complete: lock rows in the same global order everywhere, here ascending `id`, so the second transaction waits at the first row instead of forming a cycle. Sorting batch updates by id is the application-side habit, and [[databases/engines/postgresql/10-from-a-backend|lesson 10]] returns to it.
 
 ## Worked example 1: Read Committed sees the new count mid-transaction
 <!-- bite: 3bd1d792-2d1f-448d-b879-120a72f2d2aa -->
@@ -161,7 +161,7 @@ Scratch confirmed the trace 12, then 10, then 10 after commit. The same-statemen
 - Update of the same row: **refused**, `40001: could not serialize access due to concurrent update` on scratch in verbose mode.
 - Final stored value after rollback: $\mathbf{9}$, B's commit.
 
-The refusal is protective, not a bug: applying A's decrement to a row A never saw would silently overwrite B. The correct response is to roll back, re-read at a fresh snapshot, and redo the work, which is exactly the retry loop lesson 10 writes for applications.
+The refusal is protective, not a bug: applying A's decrement to a row A never saw would silently overwrite B. The correct response is to roll back, re-read at a fresh snapshot, and redo the work, which is exactly the retry loop [[databases/engines/postgresql/10-from-a-backend|lesson 10]] writes for applications.
 
 ![Repeatable read keeps one snapshot: both reads show 12, and the later update is refused with 40001.](images/pg-05-rr-snapshot.svg)
 
@@ -213,16 +213,16 @@ The guarded take from section 1 is the other half of everyday safety: from 9 por
 1. **Reading, deciding, then writing in separate statements under Read Committed.** Between the read and the write, the row can change. Guard in the `UPDATE` itself, as example 4 does.
 2. **Catching a serialization failure and committing anyway.** The transaction is aborted; retry the whole unit of work at a fresh snapshot, or not at all.
 3. **Updating rows in whatever order the caller supplied.** Opposite orders deadlock. Sort by id before locking a batch.
-4. **Holding a transaction open across human time.** An idle transaction holds its snapshot and its locks, and blocks vacuum from cleaning versions. Lesson 09 shows the query that finds it.
+4. **Holding a transaction open across human time.** An idle transaction holds its snapshot and its locks, and blocks vacuum from cleaning versions. [[databases/engines/postgresql/09-operating-it|Lesson 09]] shows the query that finds it.
 5. **Assuming Repeatable Read prevents write skew.** It does not, by construction: disjoint writes are invisible to each other's snapshots. Only Serializable checks the dependencies.
-6. **Using `SELECT ... FOR UPDATE` without remembering it waits.** The wait is the point, but an unbounded wait is a hang. Lesson 09 covers `lock_timeout` as the seatbelt.
+6. **Using `SELECT ... FOR UPDATE` without remembering it waits.** The wait is the point, but an unbounded wait is a hang. [[databases/engines/postgresql/09-operating-it|Lesson 09]] covers `lock_timeout` as the seatbelt.
 
 ## Limits: where isolation levels bend
 <!-- bite: 0e3228ca-4a43-4eb6-973a-1d40956c21f5 -->
 
 - **Read Uncommitted is accepted and ignored here.** PostgreSQL parses it and runs Read Committed; there is no dirty-read level to choose. Do not design against it.
 - **Serializable costs retries under contention.** Pivot aborts are correct behaviour, and a hot row can make retries frequent. Measure before paying.
-- **Snapshots age.** A long Repeatable Read transaction pins old versions alive and stalls cleanup, which lesson 06 shows as retained dead tuples.
+- **Snapshots age.** A long Repeatable Read transaction pins old versions alive and stalls cleanup, which [[databases/engines/postgresql/06-how-it-stores-data|lesson 06]] shows as retained dead tuples.
 - **Isolation is per transaction, not per app.** One Serializable summary does not protect a Read Committed order path next to it. Choose per unit of work.
 
 ## Check your understanding
@@ -352,4 +352,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 5302cc11-1fee-48fe-9f8d-08fd0d04524d -->
 
-**Level:** Intermediate. Lesson 05 of the PostgreSQL subject. Covers the four isolation levels as PostgreSQL offers them, per-statement versus per-transaction snapshots, the Repeatable Read concurrent-update refusal (verified SQLSTATE 40001 in verbose mode on scratch), write skew and the Serializable pivot abort, deadlock detection texts, and the guarded `UPDATE ... RETURNING`. Every trace was run with two interleaved `psql` sessions against scratch PostgreSQL 16.14: 12 to 10 under Read Committed, 12 and 12 then refusal under Repeatable Read ending at the other session's 9, both-unavailable versus pivot-refused write skew, one deadlock abort, and the guarded take from 9 to 6 then 0 rows. Lesson commands pin `postgres:17`; session timings in your runs will differ, the outcomes should not.
+**Level:** Intermediate. Part of the PostgreSQL subject. Covers the four isolation levels as PostgreSQL offers them, per-statement versus per-transaction snapshots, the Repeatable Read concurrent-update refusal (verified SQLSTATE 40001 in verbose mode on scratch), write skew and the Serializable pivot abort, deadlock detection texts, and the guarded `UPDATE ... RETURNING`. Every trace was run with two interleaved `psql` sessions against scratch PostgreSQL 16.14: 12 to 10 under Read Committed, 12 and 12 then refusal under Repeatable Read ending at the other session's 9, both-unavailable versus pivot-refused write skew, one deadlock abort, and the guarded take from 9 to 6 then 0 rows. Lesson commands pin `postgres:17`; session timings in your runs will differ, the outcomes should not.

@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What animating a simulation model is
 <!-- bite: de9d9b78-4ce4-467a-a560-045e52c2592c -->
 
-Lessons 41 to 43 built models in three tools. But why animate a model at all, when the numbers are already there? As the event calendar fires, each picture walks through arriving, waiting, in service and leaving. Nothing in the animation computes anything new — the same events drive the statistics and the pictures — which is exactly its two uses: **verification** (lesson 33: watch the logic walk and catch a picture or a rule that disagrees with the design) and **communication** (lesson 10's ticked challenge: show a manager the queue forming instead of arguing over a mean). This lesson teaches that paradigm on this subject's own bank numbers. No animation software is installed in this vault and none is run here; every picture below is a schematic trace generated from the asserted event numbers, labelled as such, and the underlying logic is checked with a runnable Python hand‑simulation whose output is reproduced verbatim.
+[[systems-simulation/41-slx|Lesson 41]] to [[systems-simulation/43-extend|lesson 43]] built models in three tools. But why animate a model at all, when the numbers are already there? As the event calendar fires, each picture walks through arriving, waiting, in service and leaving. Nothing in the animation computes anything new — the same events drive the statistics and the pictures — which is exactly its two uses: **verification** ([[systems-simulation/33-verification-and-validation-1|lesson 33]]: watch the logic walk and catch a picture or a rule that disagrees with the design) and **communication** ([[systems-simulation/10-the-simulation-study-2|lesson 10]]'s ticked challenge: show a manager the queue forming instead of arguing over a mean). This lesson teaches that paradigm on this subject's own bank numbers. No animation software is installed in this vault and none is run here; every picture below is a schematic trace generated from the asserted event numbers, labelled as such, and the underlying logic is checked with a runnable Python hand‑simulation whose output is reproduced verbatim.
 
 ## Think of it like this
 <!-- bite: 654c7859-866a-4789-a3c9-529d7575b152 -->
@@ -40,22 +40,22 @@ Animation is the replay for a simulation run: events are the notebook, pictures 
 ## Terms used in animating simulation models: uses
 <!-- bite: 5750cda6-d296-4180-85c6-b2e55cd0f8ac -->
 
-5. **Verification by animation:** This is watching the run to catch logic or picture errors against the design, lesson 33's animation technique.
+5. **Verification by animation:** This is watching the run to catch logic or picture errors against the design, [[systems-simulation/33-verification-and-validation-1|lesson 33]]'s animation technique.
 6. **Communication:** This is showing stakeholders the behaviour — a queue forming, a bottleneck filling — that statistics alone struggle to convey.
 
 ## Why animate: two jobs, one set of events
 <!-- bite: ff54a300-d9ee-469c-9d69-e4c4f8730a5f -->
 
 1. **Verification (built right?):** step through the run and watch one entity walk its path. A customer shown in service while the teller is busy elsewhere (worked example 3) is a picture logic error found by eye, faster than by reading a report.
-2. **Communication (right model, believed?):** a manager who will not read a confidence interval (lesson 36) will watch a queue grow at lunchtime and understand the staffing question. Face validity (lesson 34) is built frame by frame.
-3. **What animation is not:** evidence by itself. A smooth, plausible run can still carry wrong distributions and wrong assumptions; the statistics and formula checks of lessons 34–36 remain the verdict.
+2. **Communication (right model, believed?):** a manager who will not read a confidence interval ([[systems-simulation/36-output-analysis|lesson 36]]) will watch a queue grow at lunchtime and understand the staffing question. Face validity ([[systems-simulation/34-verification-and-validation-2|lesson 34]]) is built frame by frame.
+3. **What animation is not:** evidence by itself. A smooth, plausible run can still carry wrong distributions and wrong assumptions; the statistics and formula checks of [[systems-simulation/34-verification-and-validation-2|lesson 34]]–[[systems-simulation/36-output-analysis|lesson 36]] remain the verdict.
 
 ## Worked example 1: four frames of the bank
 <!-- bite: b077e142-fff6-4f6a-a077-070e6e6e57ba -->
 
 **Formula.** Frames are read off the event trace: start $= \max(\text{arrival}, \text{previous departure})$, departure $=$ start $+$ service.
 
-**Knowns:** lesson 11's bank — arrivals $0$, $3$, $4$, service $5$ each. **Want:** who is pictured where at $t = 0$, $3$, $5$, $10 \; = ?$
+**Knowns:** [[systems-simulation/11-discrete-event-simulation|lesson 11]]'s bank — arrivals $0$, $3$, $4$, service $5$ each. **Want:** who is pictured where at $t = 0$, $3$, $5$, $10 \; = ?$
 
 ## Worked example 1 continued: reading the frames
 <!-- bite: b734828e-d3a7-4cb7-b45d-c8f8428e4cc7 -->
@@ -138,7 +138,7 @@ Customer 2 is waiting at $t = 4$ and gone by $t = 10$, exactly as the frames sho
 **Setup.** A trainee's animation shows customer 2 already in service at $t = 3$. The event trace says the teller is busy with customer 1 until minute $5$.
 
 1. **Compare picture with calendar:** at $t = 3$ the trace has customer 2 waiting (arrived, teller busy), never in service.
-2. **Verdict:** the picture logic is wrong — it moves entities to the server on arrival instead of on seizure. This is a verification catch (lesson 33): fix the animation's state rule, then re‑watch; the queue statistics were computed from the same wrong move may also be affected, so re‑check them too.
+2. **Verdict:** the picture logic is wrong — it moves entities to the server on arrival instead of on seizure. This is a verification catch ([[systems-simulation/33-verification-and-validation-1|lesson 33]]): fix the animation's state rule, then re‑watch; the queue statistics were computed from the same wrong move may also be affected, so re‑check them too.
 3. **Moral:** animation found in seconds what a report table hides — which is its verification job, done honestly.
 
 ## Seeing worked example 3
@@ -151,17 +151,17 @@ Customer 2 is waiting at $t = 4$ and gone by $t = 10$, exactly as the frames sho
 
 1. **Claiming a rendered animation that never happened.** No animation software is installed here; every picture in this lesson is a labelled schematic trace from the asserted event numbers.
 2. **Reading wall‑clock feelings as simulation facts.** At $5\times$ speed (worked example 2) waits vanish; always state the playback factor.
-3. **Trusting a smooth run as validation.** Plausible motion can carry wrong distributions; lessons 34–36's checks decide correctness, not the replay.
+3. **Trusting a smooth run as validation.** Plausible motion can carry wrong distributions; [[systems-simulation/34-verification-and-validation-2|lesson 34]]–[[systems-simulation/36-output-analysis|lesson 36]]'s checks decide correctness, not the replay.
 4. **Interpolating states between events.** Frames change at events (worked example 1); an entity gliding slowly to the teller invents a state the calendar never scheduled.
 5. **Animating before verifying the logic.** Worked example 3's wrong frame came from picture logic written before it was checked against the trace.
-6. **Showing one run to managers as the answer.** One animated replication is one random sample (lesson 36); pair the picture with its interval.
+6. **Showing one run to managers as the answer.** One animated replication is one random sample ([[systems-simulation/36-output-analysis|lesson 36]]); pair the picture with its interval.
 
 ## Limits: pictures persuade, numbers decide
 <!-- bite: 0e02f124-701f-4d38-9517-3f5c6ede7009 -->
 
 - **No animation software is run in this lesson.** The frames are schematic traces generated from the event numbers by the diagram script; the runnable check is Python state logic, labelled as such.
 - **Speed distorts judgement.** Playback compresses waits and stretches nothing honestly unless the factor is stated (worked example 2).
-- **Animation inherits the model's errors.** A wrong service distribution animates just as smoothly as a right one; formula and data checks (lessons 34–36) are the arbiters.
+- **Animation inherits the model's errors.** A wrong service distribution animates just as smoothly as a right one; formula and data checks ([[systems-simulation/34-verification-and-validation-2|lesson 34]]–[[systems-simulation/36-output-analysis|lesson 36]]) are the arbiters.
 
 ## Check your understanding
 <!-- bite: c6a34fbc-597f-4b3f-a96c-8f77dcd93866 -->
@@ -169,7 +169,7 @@ Customer 2 is waiting at $t = 4$ and gone by $t = 10$, exactly as the frames sho
 Try each one before you open the answer.
 
 1. <!-- q: mcq id="365d544d" -->
-   In lesson 33's verification techniques, what job does checking the animation do?
+   In [[systems-simulation/33-verification-and-validation-1|lesson 33]]'s verification techniques, what job does checking the animation do?
 
    - [ ] It replaces the statistics with a prettier report
    - [x] It lets the modeller watch entities walk the design and catch picture or logic errors against the specification
@@ -205,7 +205,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Verification, then communication: the same pictures working the two jobs of lessons 33 and 10.
+   Verification, then communication: the same pictures working the two jobs of [[systems-simulation/33-verification-and-validation-1|lesson 33]] and [[systems-simulation/10-the-simulation-study-2|lesson 10]].
 
    </details>
 
@@ -214,7 +214,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   First, speed: at $5\times$ playback a $2$‑minute wait lasts $0.4$ wall seconds, so felt patience is the playback factor talking, not the system (worked example 2). Second, one run is one random sample: the run shown may be a lucky day, and lesson 36 requires replications with intervals before any staffing conclusion. The animation also says nothing by itself about whether its distributions match reality.
+   First, speed: at $5\times$ playback a $2$‑minute wait lasts $0.4$ wall seconds, so felt patience is the playback factor talking, not the system (worked example 2). Second, one run is one random sample: the run shown may be a lucky day, and [[systems-simulation/36-output-analysis|lesson 36]] requires replications with intervals before any staffing conclusion. The animation also says nothing by itself about whether its distributions match reality.
 
    </details>
 
@@ -293,4 +293,4 @@ You can read animation frames against the event trace, state the playback distor
 
 Planned from the SSG 529 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide.
 
-Brought to standard on 2026-12-14: written in full from the stub — animation's verification and communication jobs taught on lesson 11's bank trace (frames at $t = 0, 3, 5, 10$), playback‑speed distortion computed ($15$ simulation minutes in $3$ wall seconds $= 5\times$), and a wrong‑frame verification catch, each pictured from `scripts/diagrams/systems_simulation.py` as labelled schematic traces. No animation software is installed or run anywhere in the lesson; the runnable Python check of customer 2's states was executed and its output reproduced verbatim. Stub `id` and About bite preserved verbatim; quizzes $9$ questions with a worked‑problems set including a sketch; pitfalls $6$; Practice with a Done‑when trace.
+Brought to standard on 2026-12-14: written in full from the stub — animation's verification and communication jobs taught on [[systems-simulation/11-discrete-event-simulation|lesson 11]]'s bank trace (frames at $t = 0, 3, 5, 10$), playback‑speed distortion computed ($15$ simulation minutes in $3$ wall seconds $= 5\times$), and a wrong‑frame verification catch, each pictured from `scripts/diagrams/systems_simulation.py` as labelled schematic traces. No animation software is installed or run anywhere in the lesson; the runnable Python check of customer 2's states was executed and its output reproduced verbatim. Stub `id` and About bite preserved verbatim; quizzes $9$ questions with a worked‑problems set including a sketch; pitfalls $6$; Practice with a Done‑when trace.

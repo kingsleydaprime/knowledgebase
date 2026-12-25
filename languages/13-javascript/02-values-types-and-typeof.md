@@ -27,7 +27,7 @@ When a program adds two things, how does it know whether to add numbers or join 
 
 Think of luggage tags at a bus park. Every bag carries a tag saying its kind: food lugage, clothes, tools. The loaders only have to read the tag to know how to handle the bag. Wrong tags exist in real life too, and one famous tag in JavaScript, on `null`, says "object" on a bag that is nothing of the sort.
 
-**Where the picture stops working.** A tag is glued on before travel. A JavaScript value keeps its kind for life — you never retag a number into a string — but operators can convert a copy of the value into another kind while they work. That conversion is lesson 04, and it is where the tags start mattering.
+**Where the picture stops working.** A tag is glued on before travel. A JavaScript value keeps its kind for life — you never retag a number into a string — but operators can convert a copy of the value into another kind while they work. That conversion is [[languages/13-javascript/04-operators-coercion-and-equality|lesson 04]], and it is where the tags start mattering.
 
 ## Where we stopped
 <!-- bite: 5e6989cf-b055-4cdb-91ab-ff6e807cb7ec -->
@@ -42,7 +42,7 @@ Think of luggage tags at a bus park. Every bag carries a tag saying its kind: fo
 3. **typeof**: This is the operator that returns the kind of its operand as text, such as `"number"` or `"object"`. It never converts its operand.
 4. **Literal**: This is a value written directly in the code, such as `42`, `"hi"`, `true`, `null`, `10n`, or `[]`. The brackets and braces are literals too.
 5. **Falsy**: This is a value that counts as false when a condition tests it. There are exactly eight falsy values, listed below. Everything else is truthy.
-6. **Wrapper object**: This is an object made to wrap a primitive, such as `new String("x")`. It is an object, not the primitive it wraps, and the difference bites in lesson 04.
+6. **Wrapper object**: This is an object made to wrap a primitive, such as `new String("x")`. It is an object, not the primitive it wraps, and the difference bites in [[languages/13-javascript/04-operators-coercion-and-equality|lesson 04]].
 
 ## Step 1: the typeof row, measured
 <!-- bite: 68c8e5aa-3430-4c6f-928b-ca88f02d59dd -->
@@ -80,7 +80,7 @@ Read the row slowly. `null` answers `object`. An array and a plain object both a
 ## Step 2: null, undefined, and missing
 <!-- bite: 41ba8fc8-b8d0-4c58-98f4-dffad8b49e72 -->
 
-`null` is a deliberate empty: a value you set when there is nothing there yet. `undefined` is the absence of a value where one was expected: a variable never assigned, a property that is not there, a function that returns nothing. They are different kinds, and loose equality is the only comparison that treats them as a pair (lesson 04). Reading a missing property gives `undefined`, never an error:
+`null` is a deliberate empty: a value you set when there is nothing there yet. `undefined` is the absence of a value where one was expected: a variable never assigned, a property that is not there, a function that returns nothing. They are different kinds, and loose equality is the only comparison that treats them as a pair ([[languages/13-javascript/04-operators-coercion-and-equality|lesson 04]]). Reading a missing property gives `undefined`, never an error:
 
 ```js
 const bag = {};
@@ -147,7 +147,7 @@ boolean
 bigint
 ```
 
-The text `"42"` and the number `42` keep their own kinds side by side. Conversion, when it happens, is done by other operators, in lesson 04.
+The text `"42"` and the number `42` keep their own kinds side by side. Conversion, when it happens, is done by other operators, in [[languages/13-javascript/04-operators-coercion-and-equality|lesson 04]].
 
 **Answer:** predict the kind first, then run, three times until the row is boring.
 
@@ -175,10 +175,10 @@ Loose equality unwraps and compares the text, so it says `true`. Strict equality
 <!-- bite: 79e02ed5-dfe6-4e97-ba0c-e38f2705b14c -->
 
 1. **`typeof v`**: This returns the kind of `v` as text. It is the only operator that names kinds, and it is how every later lesson checks a value's shape.
-2. **`10n`**: This literal with the `n` suffix is a bigint, an integer of any size. Lesson 06 teaches it properly.
-3. **`Symbol("s")`**: This makes a unique symbol value each call. Lesson 13 uses symbols as unguessable property keys.
+2. **`10n`**: This literal with the `n` suffix is a bigint, an integer of any size. [[languages/13-javascript/06-numbers-and-bigint|Lesson 06]] teaches it properly.
+3. **`Symbol("s")`**: This makes a unique symbol value each call. [[languages/13-javascript/13-symbols-iterators-and-generators|Lesson 13]] uses symbols as unguessable property keys.
 4. **`Boolean(v)`**: This converts a value by the truthiness rule: falsy stays false, everything else becomes `true`.
-5. **`0 / 0`**: This produces `NaN`, a number value that is "not a number", created by `0` divided by `0`. Lesson 06 gives it a full section.
+5. **`0 / 0`**: This produces `NaN`, a number value that is "not a number", created by `0` divided by `0`. [[languages/13-javascript/06-numbers-and-bigint|Lesson 06]] gives it a full section.
 
 ## Common pitfalls and traps
 <!-- bite: 1e1f3a3d-e255-408a-a63c-72e841229a7d -->
@@ -187,7 +187,7 @@ Loose equality unwraps and compares the text, so it says `true`. Strict equality
 2. **Testing emptiness with truthiness.** `[]` and `{}` and `"0"` and `"false"` are all truthy. Test `arr.length === 0`, `str === ""` and `Object.keys(obj).length === 0` instead.
 3. **Wrapping primitives.** `new Boolean(false)` is truthy and `new String("x")` is no string. Use the primitives.
 4. **Expecting arrays to have their own typeof.** They answer `object`; `Array.isArray(v)` is the array test.
-5. **Forgetting `undefined` is a kind, not an error.** A missing property reads as `undefined`. That is a value to handle, in lessons 07 and 08.
+5. **Forgetting `undefined` is a kind, not an error.** A missing property reads as `undefined`. That is a value to handle, in [[languages/13-javascript/07-objects-and-references|lesson 07]] and [[languages/13-javascript/08-arrays-and-their-caveats|lesson 08]].
 
 ## Check your understanding
 <!-- bite: 15b437c3-bc76-425b-848a-9d0efa690937 -->
@@ -295,7 +295,7 @@ Work each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   `function`. Arrow functions are functions; lesson 09 makes them first-class citizens here.
+   `function`. Arrow functions are functions; [[languages/13-javascript/09-functions-scope-and-closures|lesson 09]] makes them first-class citizens here.
 
    </details>
 
@@ -318,7 +318,7 @@ Write `02-check.mjs` with a list holding one literal of each of the eight kinds,
 ## Tradeoffs, limits and extensions
 <!-- bite: c881ca1d-319a-4275-a1f2-8c043beffdca -->
 
-`typeof` is a blunt instrument: it merges arrays with plain objects and mislabels `null`. Those are wart and consequence, recorded here because the language kept them for compatibility. The precise tools are `Array.isArray`, `v === null`, and, for objects in general, the checks lessons 07 and 11 develop. `Object.prototype.toString` gives a finer tag in old code; this course prefers the explicit tests.
+`typeof` is a blunt instrument: it merges arrays with plain objects and mislabels `null`. Those are wart and consequence, recorded here because the language kept them for compatibility. The precise tools are `Array.isArray`, `v === null`, and, for objects in general, the checks [[languages/13-javascript/07-objects-and-references|lesson 07]] and [[languages/13-javascript/11-prototypes-and-inheritance|lesson 11]] develop. `Object.prototype.toString` gives a finer tag in old code; this course prefers the explicit tests.
 
 ## Before moving on
 <!-- bite: 8ffe6599-e9d3-4e9a-b00b-bef2052467c5 -->
@@ -336,5 +336,5 @@ Write `02-check.mjs` with a list holding one literal of each of the eight kinds,
 ## About this lesson
 <!-- bite: c1612218-42e3-453e-a87c-f47f6942602e -->
 
-- **Level:** Beginner. Lesson 02 of [[languages/13-javascript/index|JavaScript]]: the eight kinds of value, `typeof` including its wart, and truthiness.
+- **Level:** Beginner. Part of [[languages/13-javascript/index|JavaScript]]: the eight kinds of value, `typeof` including its wart, and truthiness.
 - Every output here was run on the authoring machine's recorded Node before printing. Run `node --version` where you work, record it, and run the same files against that record.

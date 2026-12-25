@@ -322,4 +322,4 @@ But the door Splitting Out a Microservice 3 left open is still open: anything on
 ## About this lesson
 <!-- bite: 978b9ca0-7c02-4805-9262-168684d749a4 -->
 
-**Level:** Advanced. Lesson 68, part 2 of 3 on calling other services safely, in [[backend/frameworks/express/index|Express]]. Covers a circuit breaker with closed, open and half-open states, putting the breaker outside the retries, fallbacks and caller-side caching, bulkheads, and the same habits for HTTP calls to Paystack. Split from the single "Calling Other Services Safely" lesson on 2026-12-10.
+**Level:** Advanced. Part 2 of 3 on calling other services safely, in [[backend/frameworks/express/index|Express]]. Covers a circuit breaker with closed, open and half-open states, putting the breaker outside the retries, fallbacks and caller-side caching, bulkheads, and the same habits for HTTP calls to Paystack. Split from the single "Calling Other Services Safely" lesson on 2026-12-10.

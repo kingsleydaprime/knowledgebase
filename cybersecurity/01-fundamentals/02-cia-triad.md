@@ -25,7 +25,7 @@ After this lesson you will be able to:
 ## What the CIA triad is
 <!-- bite: ed5116d7-245d-4c3e-a1dc-cacc28f3405a -->
 
-Lesson 01 said cybersecurity protects assets. But "protect" from *what*, exactly? It turns out nearly every security problem is one of three things going wrong: someone saw what they shouldn't, something got changed that shouldn't have, or something stopped working when it was needed.
+[[cybersecurity/01-fundamentals/01-what-is-cybersecurity|Lesson 01]] said cybersecurity protects assets. But "protect" from *what*, exactly? It turns out nearly every security problem is one of three things going wrong: someone saw what they shouldn't, something got changed that shouldn't have, or something stopped working when it was needed.
 
 Those three are the **CIA triad** (nothing to do with the American spy agency). Naming which one a problem hits is the fastest way to understand it, explain it, and pick the right fix. You'll use these three words in every lesson after this one.
 
@@ -47,7 +47,7 @@ Keeping a report card safe means guarding against all three.
 
 At Mama Put, that's customers' phone numbers and home addresses, staff passwords, and the Paystack secret key. It goes wrong through stolen passwords, a database left open to the internet, data sent without encryption, or a staff member who can see more than their job needs.
 
-The main protections: **access control** (logging in, and checking what each user may see), **encryption** (so stolen or intercepted data is unreadable), and **least privilege** (each person and program gets only the access it needs, which lesson 04 covers).
+The main protections: **access control** (logging in, and checking what each user may see), **encryption** (so stolen or intercepted data is unreadable), and **least privilege** (each person and program gets only the access it needs, which [[cybersecurity/01-fundamentals/04-security-principles|lesson 04]] covers).
 
 ## 2. Integrity — it stays correct
 <!-- bite: b0930c8e-fcc9-4356-b545-9984a9113aa7 -->

@@ -18,7 +18,7 @@ By the end of this lesson you can:
 - say what Electron is for, in your own words;
 - name the route through this subject, from setting up to shipping;
 - say what you will build: Mama Put Till, the counter app for a roadside food seller;
-- know what to ready before lesson 01: core reading, language, tools and editor.
+- know what to ready before [[desktop/frameworks/electron/01-installing-and-setting-up-electron|lesson 01]]: core reading, language, tools and editor.
 
 ## What Electron is
 <!-- bite: 4c461436-f099-42f0-967a-f34b22314d01 -->
@@ -43,11 +43,11 @@ Your web page is the menu and counter. The bundled browser engine is the kitchen
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **An Electron app is split in two.** The main process owns windows, menus and files; each window has its own renderer that shows the web page (lessons 02 and 08).
-2. **The preload script is the only door between them.** It hands the page a short list of requests it may make, because the page must not be trusted with the whole computer (lessons 08 and 21).
-3. **It brings its own browser.** The page looks the same on every computer, but the download is large and the browser's security updates become yours to ship (lessons 24 and 28).
-4. **Slow work stays away from the window.** Saving orders or talking to the server happens off the part that draws the screen, so the till never freezes mid-order (lesson 08).
-5. **Shipping is part of the job.** An installer, a signature so the operating system trusts the program, and automatic updates are what turn your project into an app a seller can use (lessons 26 to 28).
+1. **An Electron app is split in two.** The main process owns windows, menus and files; each window has its own renderer that shows the web page ([[desktop/frameworks/electron/02-your-first-electron-app|lesson 02]] and [[desktop/frameworks/electron/08-processes-threads-and-ipc|lesson 08]]).
+2. **The preload script is the only door between them.** It hands the page a short list of requests it may make, because the page must not be trusted with the whole computer ([[desktop/frameworks/electron/08-processes-threads-and-ipc|lesson 08]] and [[desktop/frameworks/electron/21-security|lesson 21]]).
+3. **It brings its own browser.** The page looks the same on every computer, but the download is large and the browser's security updates become yours to ship ([[desktop/frameworks/electron/24-performance-and-size|lesson 24]] and [[desktop/frameworks/electron/28-auto-update|lesson 28]]).
+4. **Slow work stays away from the window.** Saving orders or talking to the server happens off the part that draws the screen, so the till never freezes mid-order ([[desktop/frameworks/electron/08-processes-threads-and-ipc|lesson 08]]).
+5. **Shipping is part of the job.** An installer, a signature so the operating system trusts the program, and automatic updates are what turn your project into an app a seller can use ([[desktop/frameworks/electron/26-packaging-and-installers|lesson 26]] to [[desktop/frameworks/electron/28-auto-update|lesson 28]]).
 
 ## What you'll learn in this subject
 <!-- bite: 072e1e25-9ccc-4aad-9f36-b42229b08dc5 -->
@@ -103,7 +103,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: 26a70de5-3395-4445-a853-7e37b3803a0b -->
 
-**Done when** you can summarise this subject in your own words: what Electron is for, the route from setting up to shipping, and the Mama Put Till app you will build — and you know what lesson 01 will ask you to ready.
+**Done when** you can summarise this subject in your own words: what Electron is for, the route from setting up to shipping, and the Mama Put Till app you will build — and you know what [[desktop/frameworks/electron/01-installing-and-setting-up-electron|lesson 01]] will ask you to ready.
 
 **Next:** [[desktop/frameworks/electron/01-installing-and-setting-up-electron|01 — Installing and Setting Up Electron]] gets the tool working. That lesson is still a stub, so expect a planned lesson there rather than a written one.
 

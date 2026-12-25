@@ -52,7 +52,7 @@ When do you write `ConfigureAwait(false)`, and who decides?
 **Strong answer covers:**
 
 - `ConfigureAwait(false)` says the continuation need not return to the captured synchronisation context — it resumes on a thread-pool thread, freeing the caller's context.
-- The rule is a host rule, stated as reference from lesson 07: library code defaults to `(false)`, because a library must not assume its host has a context worth returning to.
+- The rule is a host rule, stated as reference from [[languages/07-csharp/07-async-await-and-tasks|lesson 07]]: library code defaults to `(false)`, because a library must not assume its host has a context worth returning to.
 - Application code on ASP.NET Core has no synchronisation context to capture, so the option is inert there — writing it is harmless, omitting it is equally harmless, and neither is observed behaviour here.
 - In a console programme, as in the capstone, there is likewise no context: the choice changes nothing, and the lesson states that rather than performing piety.
 - No continuation anywhere in this bank was scheduled by a runtime; the rule is quoted, the mechanism labelled reference.
@@ -82,7 +82,7 @@ var report = await FetchAsync("menu").ConfigureAwait(false);
 - The default is `Task<T>` — the choice needs a reason, because `ValueTask<T>` is the restricted type, not the general one.
 - `ValueTask<T>` earns its place on a hot path awaited exactly once, synchronously completing often: it avoids the heap allocation a completed `Task` would cost.
 - The restrictions are the price: a `ValueTask<T>` must be awaited once and only once, never stored for later, never awaited twice — violate them and behaviour is undefined, not merely slow.
-- Stored, shared or re-awaited work is `Task<T>` by rule; the modelled choice table in lesson 07 states all three cases plainly.
+- Stored, shared or re-awaited work is `Task<T>` by rule; the modelled choice table in [[languages/07-csharp/07-async-await-and-tasks|lesson 07]] states all three cases plainly.
 
 ```csharp
 // fragment — spellings only; the choice table is the stated rule
@@ -110,7 +110,7 @@ What may a `Span<T>` never do, and why four refusals?
 
 **Strong answer covers:**
 
-- A span is a view with borrowed lifetime: it may not live in a class field, be boxed, be captured by a lambda, or cross an `await` — four refusals, the `ref struct` rule set from lesson 08.
+- A span is a view with borrowed lifetime: it may not live in a class field, be boxed, be captured by a lambda, or cross an `await` — four refusals, the `ref struct` rule set from [[languages/07-csharp/08-memory-gc-and-spans|lesson 08]].
 - The reason is single: the span aliases stack or pooled memory whose owner outlives nothing the compiler can prove — each refusal closes one way a view could outlive its buffer.
 - `stackalloc` allocates a fixed buffer on the stack — $64$ zeroed slots in the model — freed when the method returns, which is exactly the borrowed lifetime spans require.
 - The large-object boundary is stated as a documented reference value: $90000 \ge 85000$ crosses into the large-object heap, $1000$ does not — a rule quoted, no heap observed.
@@ -233,7 +233,7 @@ What does `using` guarantee that a manual `Dispose()` call at the end of the blo
 - `using` disposes on every exit path — normal completion, handled exception, propagation — because the dispose is woven into a `finally` the compiler emits for the block.
 - The modelled order places `finally` release before `using` dispose: inner cleanups run in nesting order on the way out, last acquired, first released.
 - A manual `Dispose()` at the block's end runs only on the happy path; the first throw skips it, and the resource leaks precisely when the programme is already failing.
-- Deterministic disposal is not garbage collection: the GC reclaims memory eventually, `Dispose` releases the scarce thing — the handle, the lock, the connection — now, which is lesson 08's `IDisposable` argument.
+- Deterministic disposal is not garbage collection: the GC reclaims memory eventually, `Dispose` releases the scarce thing — the handle, the lock, the connection — now, which is [[languages/07-csharp/08-memory-gc-and-spans|lesson 08]]'s `IDisposable` argument.
 
 ```csharp
 // fragment — spelling only; finally-then-dispose is the modelled order

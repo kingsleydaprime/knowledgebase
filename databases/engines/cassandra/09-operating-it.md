@@ -37,7 +37,7 @@ Think of the dashboard as Mama's pass at lunch. `tpstats` is the ticket rail: ho
 ## Where we stopped
 <!-- bite: 9c94a4ce-c4a5-4da0-a60f-33c692f9f550 -->
 
-Lesson 08 ended with snapshots linked, incrementals sized and a replacement streamed and repaired. This lesson turns the instruments on those same modelled tables and ring: first the partition that grows too well, then the scan arithmetic, then compaction inflow against outflow, then the instrument map itself.
+[[databases/engines/cassandra/08-backups-and-recovery|Lesson 08]] ended with snapshots linked, incrementals sized and a replacement streamed and repaired. This lesson turns the instruments on those same modelled tables and ring: first the partition that grows too well, then the scan arithmetic, then compaction inflow against outflow, then the instrument map itself.
 
 ## Terms used in this lesson
 <!-- bite: fcc821a8-acd5-432c-8873-9bfa94232117 -->
@@ -52,17 +52,17 @@ Lesson 08 ended with snapshots linked, incrementals sized and a replacement stre
 ## 1. Hot partitions: the status-only trap counted
 <!-- bite: e5b3e454-a74f-4289-9fff-c8905dc5968d -->
 
-Lesson 02 put the day inside the orders partition key for one reason, counted here. Pending lands at a modelled 2 orders a day. Keyed by status alone, that partition holds $2 \times 365 = 730$ modelled rows after a year, every pending read wading deeper, all of it primarily on one node. Keyed by status and day, today's live bucket holds today's 2 pending orders, and last year's buckets are cold partitions other queries never touch. The general law: a partition key built from a value that only ever accumulates needs a time bucket inside it, or a remodel migration, lesson 10's backfill, before the partition becomes the outage. The same warning applies to a celebrity customer in `customer_events` and a single mega-vendor in `menu_by_vendor`: watch per-partition sizes in table statistics, not just table totals.
+[[databases/engines/cassandra/02-modelling-the-data|Lesson 02]] put the day inside the orders partition key for one reason, counted here. Pending lands at a modelled 2 orders a day. Keyed by status alone, that partition holds $2 \times 365 = 730$ modelled rows after a year, every pending read wading deeper, all of it primarily on one node. Keyed by status and day, today's live bucket holds today's 2 pending orders, and last year's buckets are cold partitions other queries never touch. The general law: a partition key built from a value that only ever accumulates needs a time bucket inside it, or a remodel migration, [[databases/engines/cassandra/10-from-a-backend|lesson 10]]'s backfill, before the partition becomes the outage. The same warning applies to a celebrity customer in `customer_events` and a single mega-vendor in `menu_by_vendor`: watch per-partition sizes in table statistics, not just table totals.
 
 ## 2. Rank scans by total work
 <!-- bite: 27d72dc5-80ca-45fb-800d-e46d986e29d7 -->
 
-The slow query log tempts you to chase the single slowest statement. The theory counterpart's discipline applies unchanged: rank shapes by total work. A partition read examining 4 modelled rows on 10,000 calls a day examines $4 \times 10000 = 40000$ rows a day. A filtering scan examining 50,000 modelled rows on only 100 calls examines $50000 \times 100 = 5000000$ rows a day, 125 times the work, from the shape that looks rare. Lesson 03's refusal exists to stop the second shape at write time; when it appears in the slow log anyway, usually through `ALLOW FILTERING` added under pressure, the fix is the remodel, not a faster scan.
+The slow query log tempts you to chase the single slowest statement. The theory counterpart's discipline applies unchanged: rank shapes by total work. A partition read examining 4 modelled rows on 10,000 calls a day examines $4 \times 10000 = 40000$ rows a day. A filtering scan examining 50,000 modelled rows on only 100 calls examines $50000 \times 100 = 5000000$ rows a day, 125 times the work, from the shape that looks rare. [[databases/engines/cassandra/03-querying|Lesson 03]]'s refusal exists to stop the second shape at write time; when it appears in the slow log anyway, usually through `ALLOW FILTERING` added under pressure, the fix is the remodel, not a faster scan.
 
 ## 3. Compaction backlog: inflow minus outflow
 <!-- bite: 29b94bdb-0b21-4889-ad5d-7da1a027f545 -->
 
-A node receiving modelled 10 flushes a day while completing 8 merges a day falls behind by $10 - 8 = 2$ tasks a day, 60 pending after 30 days. Reads then reconcile across more SSTables, latency tails stretch during merge bursts as the theory counterpart's LSM lesson warned, and `compactionstats` shows the pile plainly. The handles, in order: find why merges are slow or starved, from disk contention to throttling settings; rebalance load so flush inflow evens out; only then tune strategy, lesson 06's size-tiered against leveled trade read against your measured read amplification. Pausing compaction to make reads fast today borrows against tomorrow at compound interest.
+A node receiving modelled 10 flushes a day while completing 8 merges a day falls behind by $10 - 8 = 2$ tasks a day, 60 pending after 30 days. Reads then reconcile across more SSTables, latency tails stretch during merge bursts as the theory counterpart's LSM lesson warned, and `compactionstats` shows the pile plainly. The handles, in order: find why merges are slow or starved, from disk contention to throttling settings; rebalance load so flush inflow evens out; only then tune strategy, [[databases/engines/cassandra/06-how-it-stores-data|lesson 06]]'s size-tiered against leveled trade read against your measured read amplification. Pausing compaction to make reads fast today borrows against tomorrow at compound interest.
 
 ## 4. The instrument map, kept on one card
 <!-- bite: 368c8b67-e922-4dca-80d3-8bdeada022c2 -->
@@ -86,7 +86,7 @@ Membership and ring share: `nodetool status` and `nodetool ring`. Thread pool pr
 - Status only: $2 \times 365 = \mathbf{730}$ modelled rows in the one pending partition.
 - Status and day: $\mathbf{2}$ modelled rows in today's live bucket.
 
-The ratio is the design lesson of lesson 02 with a year's interest: $730$ against $2$, concentration of reads and primary load on one node in the first design, a day-sized tray in the second. Modelled counts, asserted in the script; a live pending partition's measured size is a `tablestats` and partition-size exercise on the live run.
+The ratio is the design lesson of [[databases/engines/cassandra/02-modelling-the-data|lesson 02]] with a year's interest: $730$ against $2$, concentration of reads and primary load on one node in the first design, a day-sized tray in the second. Modelled counts, asserted in the script; a live pending partition's measured size is a `tablestats` and partition-size exercise on the live run.
 
 ![A modelled status-only pending partition grows to 730 rows in a year against 2 in a day bucket.](images/cass-09-hot-partition.svg)
 
@@ -107,7 +107,7 @@ The ratio is the design lesson of lesson 02 with a year's interest: $730$ agains
 - Shape A: $4 \times 10000 = \mathbf{40000}$ rows a day.
 - Shape B: $50000 \times 100 = \mathbf{5000000}$ rows a day.
 
-Shape B does $\mathbf{125}$ times the daily work of shape A while being called one hundredth as often. Ranking by single-call latency would chase shape A's worst moment; ranking by total work, the slow log's proper use, sends you to remodel shape B, lesson 03's fix applied at operating scale.
+Shape B does $\mathbf{125}$ times the daily work of shape A while being called one hundredth as often. Ranking by single-call latency would chase shape A's worst moment; ranking by total work, the slow log's proper use, sends you to remodel shape B, [[databases/engines/cassandra/03-querying|lesson 03]]'s fix applied at operating scale.
 
 ![Modelled daily rows examined rank a rare filtering scan far above a frequent partition read.](images/cass-09-scan-totals.svg)
 
@@ -123,7 +123,7 @@ Shape B does $\mathbf{125}$ times the daily work of shape A while being called o
 ## Worked example 3 continued: the compaction backlog subtraction
 <!-- bite: 701ca2cd-1892-47a5-ad53-e326e4e8233e -->
 
-**Put in the values:** daily change $= 10 - 8 = \mathbf{2}$ tasks a day behind. After 30 days: $2 \times 30 = \mathbf{60}$ pending modelled tasks. Read `compactionstats` for the real pile, and notice what the pile costs reads meanwhile: more SSTables reconciled per partition read, lesson 06's layered cost compounding because the merges that would thin the layers are the ones falling behind.
+**Put in the values:** daily change $= 10 - 8 = \mathbf{2}$ tasks a day behind. After 30 days: $2 \times 30 = \mathbf{60}$ pending modelled tasks. Read `compactionstats` for the real pile, and notice what the pile costs reads meanwhile: more SSTables reconciled per partition read, [[databases/engines/cassandra/06-how-it-stores-data|lesson 06]]'s layered cost compounding because the merges that would thin the layers are the ones falling behind.
 
 ![A modelled compaction backlog grows by two tasks a day to sixty pending after thirty days.](images/cass-09-compaction-backlog.svg)
 
@@ -146,12 +146,12 @@ Shape B does $\mathbf{125}$ times the daily work of shape A while being called o
 ## Common pitfalls
 <!-- bite: 491ffc9a-9e6a-4512-bb5c-f53d749d75f6 -->
 
-1. **Letting a status-only partition grow for a year.** Accumulating keys need time buckets, lesson 02. Worked example 1 counts the interest at 730 modelled rows.
+1. **Letting a status-only partition grow for a year.** Accumulating keys need time buckets, [[databases/engines/cassandra/02-modelling-the-data|lesson 02]]. Worked example 1 counts the interest at 730 modelled rows.
 2. **Chasing the slowest single statement.** Rank by total work, worked example 2. Rare scans at 5,000,000 modelled rows a day outrank frequent cheap reads.
 3. **Pausing compaction to fix latency today.** The backlog compounds and reads pay it with interest, worked example 3.
 4. **Quoting counters without windows.** Since-start totals and since-reset totals are different numbers answering different questions. State the window.
 5. **Tuning thresholds before reading instruments.** Alerting on tombstone warnings and slow logs beats guessing; measure the partition sizes first.
-6. **Treating `ALLOW FILTERING` appearances as harmless.** Each one in the slow log is lesson 03's scan with a production address. Remodel the question.
+6. **Treating `ALLOW FILTERING` appearances as harmless.** Each one in the slow log is [[databases/engines/cassandra/03-querying|lesson 03]]'s scan with a production address. Remodel the question.
 
 ## Limits: where operating bends
 <!-- bite: 39ca4c70-c34d-4bc1-977b-273d81318dad -->
@@ -159,7 +159,7 @@ Shape B does $\mathbf{125}$ times the daily work of shape A while being called o
 - **Instruments are per node.** Cluster stories are assembled from node gauges; one node's calm does not clear another's hotspot.
 - **Log-shaped numbers vary by version.** Layouts of `nodetool` output are queued for the live run on 5.0; meanings are stable, columns may move.
 - **Backlog arithmetic assumes steady rates.** Flush inflow follows your write pattern, which follows lunch rushes including yours.
-- **JMX exposure is a security decision.** Management gauges belong on private networks with access control, lesson 01's port discipline applied to monitoring.
+- **JMX exposure is a security decision.** Management gauges belong on private networks with access control, [[databases/engines/cassandra/01-installing-cassandra-and-connecting|lesson 01]]'s port discipline applied to monitoring.
 
 ## Check your understanding
 <!-- bite: d509330d-4775-4086-9ac6-e4faf7ee58ff -->
@@ -245,13 +245,13 @@ Fresh incidents, same subtractions.
 
    <details><summary>Answer</summary>
 
-   Model answer: remodel to status and day, the lesson 02 bucket, backfilled as lesson 10 teaches. Today's live bucket then holds 2 modelled rows.
+   Model answer: remodel to status and day, the [[databases/engines/cassandra/02-modelling-the-data|lesson 02]] bucket, backfilled as [[databases/engines/cassandra/10-from-a-backend|lesson 10]] teaches. Today's live bucket then holds 2 modelled rows.
    </details>
 
 ## Practice: run the instruments
 <!-- bite: de615721-30b3-4c0f-afdd-2e79540680c5 -->
 
-1. On your modelled or live ring, run `nodetool tablestats` and find one table's SSTable count. Compare the shape with lesson 06's layered files.
+1. On your modelled or live ring, run `nodetool tablestats` and find one table's SSTable count. Compare the shape with [[databases/engines/cassandra/06-how-it-stores-data|lesson 06]]'s layered files.
 2. Run `nodetool compactionstats` and `nodetool tpstats` during a small write burst. Record pending merges before and after, predicting the inflow-minus-outflow direction.
 3. Run one `ALLOW FILTERING` scan deliberately, then find it in the slow query log with its threshold. Compute its daily total work from your call guess.
 4. Write the hot-partition watch list for Mama Put: pending status, celebrity customer, mega-vendor. State each one's bucket or split before it grows.
@@ -283,4 +283,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 79ef31ac-2395-4759-8a59-fd26105d7c35 -->
 
-**Level:** Intermediate. Lesson 09 of the Cassandra subject. Covers hot partitions counted at 730 modelled rows a year without a day bucket, total-work ranking at 5,000,000 against 40,000 modelled rows a day, compaction backlog inflow-minus-outflow at 60 pending after 30 modelled days, and the `nodetool` instrument map. Folded in spirit from [[databases/35-operating-a-database-1|Operating a Database]]: total-time ranking and window honesty carried over, Cassandra gauges taught in their own names. **Written, not run:** no `nodetool` view, slow log entry or tombstone warning was observed on a server while writing; instrument names are real, output layouts are queued for the live run on 5.0, and every count is a Python model asserted in the diagram script.
+**Level:** Intermediate. Part of the Cassandra subject. Covers hot partitions counted at 730 modelled rows a year without a day bucket, total-work ranking at 5,000,000 against 40,000 modelled rows a day, compaction backlog inflow-minus-outflow at 60 pending after 30 modelled days, and the `nodetool` instrument map. Folded in spirit from [[databases/35-operating-a-database-1|Operating a Database]]: total-time ranking and window honesty carried over, Cassandra gauges taught in their own names. **Written, not run:** no `nodetool` view, slow log entry or tombstone warning was observed on a server while writing; instrument names are real, output layouts are queued for the live run on 5.0, and every count is a Python model asserted in the diagram script.

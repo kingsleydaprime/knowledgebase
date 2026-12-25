@@ -6,7 +6,7 @@ minutes: 60
 
 # Research and Paper Writing Checkpoint 2: Validity, Honest Results and Writing
 
-A 1-hour test on lessons 01 to 13, leaning on the newest lessons (07 to 13): validity and threats, the coin-flip test and honest claims, ethics, the anatomy of a paper, writing craft, and choosing and drawing figures honestly. Take it when you have finished lesson 13, before drawing figures from data.
+A 1-hour test on [[research/01-what-research-is|lesson 01]] to [[research/13-figures-tables-and-presenting-data-1|lesson 13]], leaning on the newest lessons (07 to 13): validity and threats, the coin-flip test and honest claims, ethics, the anatomy of a paper, writing craft, and choosing and drawing figures honestly. Take it when you have finished [[research/13-figures-tables-and-presenting-data-1|lesson 13]], before drawing figures from data.
 
 **Instructions:** answer **all 19 questions**. The paper is out of 60 marks. Time allowed: **1 hour**; you can pause it. Have paper, a pen and a calculator ready. The short questions are marked for you; for the longer ones, write your answer on paper, then mark yourself against the worked answer after you submit. All the questions use fresh examples, so you apply what you learned rather than remember the lessons' own examples.
 
@@ -309,4 +309,4 @@ Any four threats, one per kind, with its answer (1 mark for naming the kind corr
 
 ## About this checkpoint
 
-Covers lessons 01–13, leaning on lessons 07–13 (at least one question on every lesson from 07 to 13). Every example is fresh, and every number is asserted in `scripts/diagrams/research.py` (`wave28_cp_checks`, plus the earlier functions). The chart in Question 18 is drawn by the same script (`cp2_honest_bars`).
+Covers [[research/01-what-research-is|lesson 01]]–[[research/13-figures-tables-and-presenting-data-1|lesson 13]], leaning on [[research/07-methodology-and-experiment-design-2|lesson 07]]–[[research/13-figures-tables-and-presenting-data-1|lesson 13]] (at least one question on every lesson from 07 to 13). Every example is fresh, and every number is asserted in `scripts/diagrams/research.py` (`wave28_cp_checks`, plus the earlier functions). The chart in Question 18 is drawn by the same script (`cp2_honest_bars`).

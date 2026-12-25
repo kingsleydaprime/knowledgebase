@@ -164,7 +164,7 @@ There's a second bug. When Hibernate saves a changed dish, it writes *every* map
 ## Step 3: restore the guarantee with one native statement
 <!-- bite: 2f87402a-4b6c-462d-944b-5389feb194c3 -->
 
-The fix is the statement from lesson 014: check and take in one step, and get the price back from it. JPA lets you send your own SQL. That's called a **native query**, and you send it through the `EntityManager`, the object at the centre of JPA. Here is the whole `orders/JpaOrdersRepository.java`:
+The fix is the statement from [[backend/frameworks/spring-boot/02-the-core-backend/014-data-with-postgres-3|lesson 014]]: check and take in one step, and get the price back from it. JPA lets you send your own SQL. That's called a **native query**, and you send it through the `EntityManager`, the object at the centre of JPA. Here is the whole `orders/JpaOrdersRepository.java`:
 
 ```java
 package com.mamaput.mamaput.orders;
@@ -237,7 +237,7 @@ We ran the races again: one 201 and one 422, all five times. Twenty orders for f
 
 `updateStatus` has no `save`, and that's correct here. `@Transactional` covers the whole method, so the order is still managed when `setStatus` runs, and Hibernate writes the change at the end. Compare that with `replace` in 015a.
 
-JPA has another fix: lock the dish while you read it, with `@Lock(LockModeType.PESSIMISTIC_WRITE)` on the finder. Then Bayo's read waits until Ada is done. We haven't run that version here. Lesson 016 uses the same idea in plain SQL.
+JPA has another fix: lock the dish while you read it, with `@Lock(LockModeType.PESSIMISTIC_WRITE)` on the finder. Then Bayo's read waits until Ada is done. We haven't run that version here. [[backend/frameworks/spring-boot/02-the-core-backend/016-transactions-and-isolation-1|Lesson 016]] uses the same idea in plain SQL.
 
 ## Step 4: relations, and counting what you send
 <!-- bite: 1d3b53a6-2e66-4dba-ab40-1b86db2664ac -->
@@ -480,7 +480,7 @@ Try each one before you open the answer.
 ## Practice
 <!-- bite: cd11b70b-ddfe-449f-8524-5f2dd9820e11 -->
 
-1. Put Step 2's version of `placeTakingPortions` into your project. Set jollof to one plate, and race two orders with the `curl` commands from lesson 014. How many 201s do you get? Put the fixed version back and race again.
+1. Put Step 2's version of `placeTakingPortions` into your project. Set jollof to one plate, and race two orders with the `curl` commands from [[backend/frameworks/spring-boot/02-the-core-backend/014-data-with-postgres-3|lesson 014]]. How many 201s do you get? Put the fixed version back and race again.
 2. Run `KitchenListCountTest`. Then change 51 to 50 and run it again. What does the failure message tell you?
 3. Remove `@Generated` from `createdAt`, place an order, and look at the answer. Put it back.
 

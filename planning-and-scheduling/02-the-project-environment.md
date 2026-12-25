@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 Rain can stop your fence digging, and your own crew can be too small — which of those can your organisation simply decide to change, and which can it only cope with?
 
-Remember the fence and gate from lesson 1? It isn't built in empty space. The company building it has its own templates, its own workers and their skills, maybe some scheduling software. That's the **internal** environment. Outside the company there is the weather, the price of wood, estate rules and the cost of borrowing money. That's the **external** environment.
+Remember the fence and gate from [[planning-and-scheduling/01-what-a-project-is|lesson 1]]? It isn't built in empty space. The company building it has its own templates, its own workers and their skills, maybe some scheduling software. That's the **internal** environment. Outside the company there is the weather, the price of wood, estate rules and the cost of borrowing money. That's the **external** environment.
 
 Any of these can help (a dry week, a skilled foreman), hurt (rain, a sudden price rise) or do nothing at all. A planner has to know which ones matter, because a plan that ignores them breaks the first time they change.
 
@@ -305,6 +305,6 @@ You can sort environment factors, separate the look-alike terms, and tell tools 
 
 **Level:** Beginner. **Covers:** internal and external environment factors, product and outcome, project, program and portfolio, project management, and tools against techniques, with an everyday picture, a terms list and three traced sorting examples (the fence's surroundings, a borehole project, and one fence inside a program inside a portfolio).
 
-**Where it sits:** lesson 2 of 43, in part 1 (projects and project management).
+**Where it sits:** in part 1 (projects and project management).
 
 **Source:** the author's own SSG 513 study notes, section 1. Brought to standard on 2026-12-13: an everyday picture, a terms list, three traced examples with the environment picture from `scripts/diagrams/planning_scheduling.py`, pitfalls extended from three to six, and a limits section. Existing quiz ids are unchanged; one question was added.

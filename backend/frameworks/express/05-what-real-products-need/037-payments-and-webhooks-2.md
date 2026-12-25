@@ -413,5 +413,5 @@ The other direction is still missing. When the food is ready, Okada Riders shoul
 ## About this lesson
 <!-- bite: fc9e59df-b7f9-4fe6-a4b4-9049140b5a1e -->
 
-**Level:** Intermediate → Advanced. Lesson 37, part 2 of 3 on payments and webhooks, in [[backend/frameworks/express/index|Express]]. Covers receiving webhooks with the raw body, HMAC signatures compared in constant time, at-least-once delivery and settling exactly once, checking amount and currency, testing through a tunnel, the verify call as a backup, and only cooking paid orders. Split from the single "Payments and Webhooks" lesson on 2026-12-09.
+**Level:** Intermediate → Advanced. Part 2 of 3 on payments and webhooks, in [[backend/frameworks/express/index|Express]]. Covers receiving webhooks with the raw body, HMAC signatures compared in constant time, at-least-once delivery and settling exactly once, checking amount and currency, testing through a tunnel, the verify call as a backup, and only cooking paid orders. Split from the single "Payments and Webhooks" lesson on 2026-12-09.
 

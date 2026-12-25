@@ -9,7 +9,7 @@ id: 6d3faf4d-04f1-4e17-977c-5364ff841526
 ## Before you start
 <!-- bite: 071d6712-c173-4066-a3e3-dbb26a9ea5e0 -->
 
-You have lesson 04's project: `BP_Ada` marching on its own, plus the demonstration `AAdaMover`. This lesson deletes the demonstration instance and grows `BP_Ada` up. [[game-development/03-frame-time-and-delta-time|Core lesson 03]] covered delta time; [[game-development/05-input-and-actions|Core lesson 05]] covered input as edges and levels.
+You have [[game-development/engines/unreal/04-blueprints-and-cpp|lesson 04]]'s project: `BP_Ada` marching on its own, plus the demonstration `AAdaMover`. This lesson deletes the demonstration instance and grows `BP_Ada` up. [[game-development/03-frame-time-and-delta-time|Core lesson 03]] covered delta time; [[game-development/05-input-and-actions|Core lesson 05]] covered input as edges and levels.
 
 After this lesson you will be able to:
 
@@ -56,10 +56,10 @@ Select `CharacterMovementComponent` in `BP_Ada` and set:
 - **Max Walk Speed** $220$
 - **Max Acceleration** $2000$
 - **Braking Deceleration** $2400$
-- **Orient Rotation to Movement**: unticked (Ada's sprite flips in lesson 09; the actor must not yaw around into the depth axis)
+- **Orient Rotation to Movement**: unticked (Ada's sprite flips in [[game-development/engines/unreal/09-flipbooks-and-animation|lesson 09]]; the actor must not yaw around into the depth axis)
 - **Use Controller Rotation Yaw**: unticked (nothing steers her facing yet)
 
-These are the shared numbers: top speed 220 cm/s, acceleration 2000 cm/s², stopping decel 2400 cm/s². Check the source build's lesson 04 for the same figures in pixels.
+These are the shared numbers: top speed 220 cm/s, acceleration 2000 cm/s², stopping decel 2400 cm/s². Check the source build's [[game-development/engines/unreal/04-blueprints-and-cpp|lesson 04]] for the same figures in pixels.
 
 **Done when** the movement component shows the three numbers and both rotation options unticked.
 
@@ -92,7 +92,7 @@ Read as a sentence: *while the move axis is held, push the character along $+x$ 
 ## Step 5: a floor to run on
 <!-- bite: d065a238-ae1c-4912-b60d-cce5b68f78c4 -->
 
-Ada has gravity (the movement component applies it by default) but nothing to land on. Add lesson 06's temporary floor, in the open, to delete next lesson:
+Ada has gravity (the movement component applies it by default) but nothing to land on. Add [[game-development/engines/unreal/06-jumping-that-feels-good|lesson 06]]'s temporary floor, in the open, to delete next lesson:
 
 1. Add a **Cube** actor to the level, name it `TestFloor`.
 2. **Location** $(640, 0, 88)$, **Scale** $(12.8, 0.2, 0.16)$ — a slab 1280 cm wide whose top sits at $z = 88 + 8 = 96$, exactly under Ada's feet.
@@ -149,7 +149,7 @@ Ada runs and stops on a slab. She cannot jump yet — next lesson turns the move
 
 1. **Keys do nothing, and Play shows a grey void.** Either the mapping context is not the project's default, or the player pawn spawned is not `BP_Ada`. The level's World Settings has no GameMode override, so Unreal spawns the default pawn — set **GameMode Override** to a GameMode whose Default Pawn is `BP_Ada`, or place the `BP_Ada` instance and tick its **Auto Possess Player → Player 0** in Details. Use the tick; it is this lesson's intended route.
 2. **A runs right.** The **Negate** modifier is on D instead of A (or on neither). The axis must read $-1$ for A/Left and $+1$ for D/Right.
-3. **Ada turns to face the depth axis when she runs left.** **Orient Rotation to Movement** is still ticked, so the movement component yaws the whole actor to face travel direction — in a side view that spins her around the $z$ axis into the screen. Untick it (Step 2); the sprite flips in lesson 09.
+3. **Ada turns to face the depth axis when she runs left.** **Orient Rotation to Movement** is still ticked, so the movement component yaws the whole actor to face travel direction — in a side view that spins her around the $z$ axis into the screen. Untick it (Step 2); the sprite flips in [[game-development/engines/unreal/09-flipbooks-and-animation|lesson 09]].
 
 ## Check your understanding
 <!-- bite: fd730c01-405d-4d76-87d5-23e8f0b7de10 -->
@@ -204,5 +204,5 @@ You're done when Ada accelerates, stops quickly on release, and you can time ful
 <!-- bite: 1b78ba57-802c-476e-9b50-e69d506f96f1 -->
 
 - **Not run yet:** written from memory of Unreal Engine 5 and not run, so menu names may differ a little between versions.
-- **Level:** beginner. Lesson 05 of [[game-development/engines/unreal/index|Unreal Engine]].
+- **Level:** beginner. Part of [[game-development/engines/unreal/index|Unreal Engine]].
 - **Written:** 2026-12-12.

@@ -24,7 +24,7 @@ After this lesson you will be able to:
 ## What durability is
 <!-- bite: 88ff4135-511e-4ae3-bb45-ad9347d2ca1e -->
 
-Lesson 26 kept every version safe while the machine ran — so what keeps a committed change safe when the machine itself dies? Recovery is how the database gets back to a correct state after such a crash. The main trick is to write each change to a log first, before updating the tables.
+[[databases/26-mvcc-and-concurrency-control-1/index|Lesson 26]] kept every version safe while the machine ran — so what keeps a committed change safe when the machine itself dies? Recovery is how the database gets back to a correct state after such a crash. The main trick is to write each change to a log first, before updating the tables.
 
 ![The write-ahead log flow: a change lands in a memory page, its log record is appended and fsynced, the commit is acknowledged, and dirty pages reach disk minutes later at a checkpoint.](images/db-10-wal-flow.svg)
 

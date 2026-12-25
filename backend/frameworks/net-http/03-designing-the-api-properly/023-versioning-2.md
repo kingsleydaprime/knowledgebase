@@ -55,7 +55,7 @@ func New(d Deps) http.Handler {
 }
 ```
 
-v1's routes go on a **mux of their own**, and that whole mux is registered under `/v1/`, wrapped in a `Deprecated` middleware (step 9). A pattern ending in `/` matches everything below it, the lesson 1 rule, so every `/v1/...` request goes through `Deprecated` and then into the v1 mux, which picks the route. It's the standard library's way of giving a group of routes shared middleware: a mux inside a mux. The v1 mux gets its own `MuxProblems` wrap. The outer one only checks the outer mux, where `/v1/` always matches, so without it a wrong v1 address would get the inner mux's plain-text 404.
+v1's routes go on a **mux of their own**, and that whole mux is registered under `/v1/`, wrapped in a `Deprecated` middleware (step 9). A pattern ending in `/` matches everything below it, the [[backend/frameworks/net-http/02-the-core-backend/002-what-net-http-is-and-a-first-server|lesson 002]] rule, so every `/v1/...` request goes through `Deprecated` and then into the v1 mux, which picks the route. It's the standard library's way of giving a group of routes shared middleware: a mux inside a mux. The v1 mux gets its own `MuxProblems` wrap. The outer one only checks the outer mux, where `/v1/` always matches, so without it a wrong v1 address would get the inner mux's plain-text 404.
 
 What about the old paths with no version, `/menu` and `/orders`? Clients from before this lesson use them. Since they **are** v1, register them as v1 too, with an empty prefix, on the same deprecated v1 mux, plus `mux.Handle("/menu", ...)`-style entries pointing at it. The practice does it. A route clients use is a promise; you don't break it just because you've started numbering versions.
 
@@ -351,5 +351,5 @@ But how does the phone team **know** what v2 looks like? Right now they'd read o
 <!-- bite: 3010e411-36d4-441d-a119-e15a826729c5 -->
 
 - **Not run yet:** brought to the standard on 2026-12-11 (question line, pictures, tagged quiz) without running the code again.
-- **Level:** Intermediate. Lesson 23, part 2 of 2 on versioning, in [[backend/frameworks/net-http/index|net/http]]. Covers a mux inside a mux so v1 and v2 run side by side, the header way with `Vary`, deprecation with `Deprecation`/`Sunset`/`Link` headers and a 410 after the sunset, and keeping the old unversioned routes working. Written for Go 1.24 or later.
+- **Level:** Intermediate. Part 2 of 2 on versioning, in [[backend/frameworks/net-http/index|net/http]]. Covers a mux inside a mux so v1 and v2 run side by side, the header way with `Vary`, deprecation with `Deprecation`/`Sunset`/`Link` headers and a 410 after the sunset, and keeping the old unversioned routes working. Written for Go 1.24 or later.
 - **History:** split from the old lesson *Versioning* on 2026-12-10 without re-checking; brought to the standard on 2026-12-11. Its Go list's first eight items (money types, presenters) are taught in part 1 and live there now.

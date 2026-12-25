@@ -33,7 +33,7 @@ Think of renting a kitchen that already contains the stove, the knives, the frid
 ## Where we stopped
 <!-- bite: 4de0b1ee-1db0-4266-8b85-db5a70e97749 -->
 
-`menu/main.go` holds the lesson 09 program: the error lines, the deadline report, then the generic name map and price sum over the same dishes. `menu-experiments/` holds the thirty-six standalone programmes from lessons 02 to 09. This lesson gives the menu a handler that answers dish lookups as JSON — exercised through a test recorder, so nothing listens on a socket — streams the report through `io.Copy`, and adds four experiments: bounded and tee'd reads, JSON field rules, a real loopback server and client, and a combined time, slog and text tour.
+`menu/main.go` holds the [[languages/02-go/09-generics|lesson 09]] program: the error lines, the deadline report, then the generic name map and price sum over the same dishes. `menu-experiments/` holds the thirty-six standalone programmes from [[languages/02-go/02-language-fundamentals|lesson 02]] to [[languages/02-go/09-generics|lesson 09]]. This lesson gives the menu a handler that answers dish lookups as JSON — exercised through a test recorder, so nothing listens on a socket — streams the report through `io.Copy`, and adds four experiments: bounded and tee'd reads, JSON field rules, a real loopback server and client, and a combined time, slog and text tour.
 
 ## Terms used in this lesson
 <!-- bite: 22710e8b-60ef-48c2-b092-2d68d8db9df9 -->

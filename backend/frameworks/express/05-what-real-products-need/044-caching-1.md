@@ -368,5 +368,5 @@ But when Mama changes the price of jollof, customers see the old price for up to
 ## About this lesson
 <!-- bite: bceb813d-a8fa-4b28-8134-8175bd5c969c -->
 
-**Level:** Advanced. Lesson 44, part 1 of 2 on caching, in [[backend/frameworks/express/index|Express]]. Covers what to cache and how stale is fine, a second Redis with `allkeys-lru`, a cache-aside helper that fails open, single-flight loads and TTL jitter, and caching below the presenter. Split from the single "Caching with Redis" lesson on 2026-12-09.
+**Level:** Advanced. Part 1 of 2 on caching, in [[backend/frameworks/express/index|Express]]. Covers what to cache and how stale is fine, a second Redis with `allkeys-lru`, a cache-aside helper that fails open, single-flight loads and TTL jitter, and caching below the presenter. Split from the single "Caching with Redis" lesson on 2026-12-09.
 

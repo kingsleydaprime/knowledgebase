@@ -48,7 +48,7 @@ Put `piece-v0.md` and `piece.md` side by side. Note:
 1. **Length**: word counts before and after, and the change as a percentage.
 2. **Structure**: the reverse outline of each. Did the order or the paragraphs change?
 3. **Sentences**: the average sentence length before and after (words ÷ sentences).
-4. **The kinds of fix**: your table from lesson 20.
+4. **The kinds of fix**: your table from [[english-writing/20-editing-a-whole-piece|lesson 20]].
 5. **The ending**: what it asked for or concluded, before and after.
 
 ## Ada's before and after
@@ -87,7 +87,7 @@ Give your finished piece to one person who is like its real reader, or at least 
 2. Mark anywhere they had to read twice.
 3. Mark anything they'd question.
 
-Compare their one sentence with your one-sentence summary from lesson 17. If they match, the piece works. Fix each mark; don't argue with it in your head: if they had to read twice, the next reader will too.
+Compare their one sentence with your one-sentence summary from [[english-writing/17-summaries|lesson 17]]. If they match, the piece works. Fix each mark; don't argue with it in your head: if they had to read twice, the next reader will too.
 
 ## Sharing it
 <!-- bite: b35aa04f-c496-42db-913c-42640302ee10 -->
@@ -204,7 +204,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   $450 / 25 = 18$ words: in the easy-to-read range from lesson 12.
+   $450 / 25 = 18$ words: in the easy-to-read range from [[english-writing/12-sentence-length-and-structure|lesson 12]].
 
    </details>
 
@@ -250,4 +250,4 @@ Recap: finishing is a decision: it works for its reader, an outside reader under
 ## About this lesson
 <!-- bite: 4020206d-1bda-4811-a2cb-04f99c137037 -->
 
-**Level:** beginner to intermediate. Lesson 21 of English writing, the last of part D and of the subject. It covers comparing before and after, turning the error log into a personal checklist, the outside reader, sharing the piece, and keeping the habits. It finishes the project: your piece finished, read and shared, with a personal checklist and final notes. Written on 2026-12-08; the before-and-after picture for Ada comes from `scripts/diagrams/english.py`, which asserts its word and error counts; your numbers come from your own files.
+**Level:** beginner to intermediate. Part of English writing, the last of part D and of the subject. It covers comparing before and after, turning the error log into a personal checklist, the outside reader, sharing the piece, and keeping the habits. It finishes the project: your piece finished, read and shared, with a personal checklist and final notes. Written on 2026-12-08; the before-and-after picture for Ada comes from `scripts/diagrams/english.py`, which asserts its word and error counts; your numbers come from your own files.

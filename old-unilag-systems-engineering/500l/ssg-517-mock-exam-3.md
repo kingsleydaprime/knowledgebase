@@ -266,7 +266,7 @@ Euler on $dy/dt = -y/2$ from $y(0) = 10$ is run with $h = 5$, producing $10, -15
 
 <details><summary>Solution</summary>
 
-Instability (lesson 45): at $h = 5$ Euler's amplification per step is $-1.5$, so the stepped values alternate and grow instead of decaying — a step‑size failure, not a property of the exact decay $10e^{-t/2}$.
+Instability ([[systems-simulation/45-animation-software|lesson 45]]): at $h = 5$ Euler's amplification per step is $-1.5$, so the stepped values alternate and grow instead of decaying — a step‑size failure, not a property of the exact decay $10e^{-t/2}$.
 
 **Revise:** [[systems-simulation/47-simulating-continuous-systems|47 — Simulating Continuous Systems]].
 
@@ -274,4 +274,4 @@ Instability (lesson 45): at $h = 5$ Euler's amplification per step is $-1.5$, so
 
 ## About this mock exam
 
-New questions in the format of the 2025/26 SSG 517 paper (2 hours, answer four of six, 15 marks split 5 + 5 + 5), applied to fresh case studies spanning lessons 09–45. Every number is asserted in `scripts/diagrams/systems_simulation.py` (`ss22_checks`) before use; both pictures come from the same script run on the questions' own data.
+New questions in the format of the 2025/26 SSG 517 paper (2 hours, answer four of six, 15 marks split 5 + 5 + 5), applied to fresh case studies spanning [[systems-simulation/09-the-simulation-study-1|lesson 09]]–[[systems-simulation/45-animation-software|lesson 45]]. Every number is asserted in `scripts/diagrams/systems_simulation.py` (`ss22_checks`) before use; both pictures come from the same script run on the questions' own data.

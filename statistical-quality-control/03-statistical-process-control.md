@@ -21,13 +21,13 @@ After this lesson you will be able to:
 ## What a control chart is
 <!-- bite: 7fff063f-4460-4174-825e-cbe13d2c2d9d -->
 
-Lesson 02 split variation into common and special causes. How do you tell, sample by sample, which one you are seeing? With a control chart: a test of the hypothesis "the process is still running as it should", repeated every time a sample is taken. A **control chart** is a time-ordered plot of a sample statistic (a mean, a range, a fraction defective) with:
+[[statistical-quality-control/02-modelling-process-quality|Lesson 02]] split variation into common and special causes. How do you tell, sample by sample, which one you are seeing? With a control chart: a test of the hypothesis "the process is still running as it should", repeated every time a sample is taken. A **control chart** is a time-ordered plot of a sample statistic (a mean, a range, a fraction defective) with:
 
 1. a **centre line (CL)** at the statistic's in-control mean;
 2. an **upper control limit (UCL)** and a **lower control limit (LCL)**;
 3. sometimes **warning limits** at two standard deviations.
 
-A point outside the limits, or a non-random pattern inside them (lesson 04), signals a special cause. The chart is the detector in the **SPC loop**: process → measure the output → plot → signal → find the root cause → correct → check that the fix worked.
+A point outside the limits, or a non-random pattern inside them ([[statistical-quality-control/04-patterns-and-run-tests|lesson 04]]), signals a special cause. The chart is the detector in the **SPC loop**: process → measure the output → plot → signal → find the root cause → correct → check that the fix worked.
 
 ## Think of it like this
 <!-- bite: 135a1de0-f57a-454d-8841-a96e192e8f15 -->
@@ -48,7 +48,7 @@ If $w$ is the plotted statistic, with in-control mean $\mu_w$ and standard devia
 
 $$\text{UCL} = \mu_w + L\sigma_w, \qquad \text{CL} = \mu_w, \qquad \text{LCL} = \mu_w - L\sigma_w$$
 
-with $L = 3$ in almost all charts. Every chart in lessons 05 and 06 is this model with a particular $w$: for the mean of $n$ parts, $\sigma_w = \sigma/\sqrt{n}$, the **standard error**.
+with $L = 3$ in almost all charts. Every chart in [[statistical-quality-control/05-control-charts-1|lesson 05]] and [[statistical-quality-control/06-control-charts-2|lesson 06]] is this model with a particular $w$: for the mean of $n$ parts, $\sigma_w = \sigma/\sqrt{n}$, the **standard error**.
 
 ## Seeing the Shewhart chart
 <!-- bite: 4a131154-970c-4b63-a8d6-a4679bccad1f -->

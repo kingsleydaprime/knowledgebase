@@ -280,7 +280,7 @@ Q9 checks reachability first: $l = (1.5, 2.0, 1.5, 1.0)$, so $R_{\max} = 6.0 > d
 
 **Knowns:** $l = (1.0, 0.8, 0.6)$, $q_0 = (0.5, 0.5, 0.5)$ rad (bent — deliberately away from the singular straight pose), target $(1.6, 1.6)$. **Want:** $\Delta q = ?$
 
-**Put in the values:** FK at $q_0$ gives $(1.352, 1.751)$, so $e = (0.248, -0.151)$, and the pseudoinverse step is $\Delta q \approx \mathbf{(-0.090,\ -0.059,\ -0.025)\ \text{rad}}$ — the smallest joint step (in the least-squares sense) achieving the hand step, exactly the pseudoinverse's promise. Contrast starting near-straight, at $q = (0.1, 0.1, 0.1)$ toward a comparable target, where the pseudoinverse step explodes past $5\ \text{rad}$: redundancy helps only away from singularities, which is lesson 32's whole point.
+**Put in the values:** FK at $q_0$ gives $(1.352, 1.751)$, so $e = (0.248, -0.151)$, and the pseudoinverse step is $\Delta q \approx \mathbf{(-0.090,\ -0.059,\ -0.025)\ \text{rad}}$ — the smallest joint step (in the least-squares sense) achieving the hand step, exactly the pseudoinverse's promise. Contrast starting near-straight, at $q = (0.1, 0.1, 0.1)$ toward a comparable target, where the pseudoinverse step explodes past $5\ \text{rad}$: redundancy helps only away from singularities, which is [[mechatronics/32-redundancy-and-singularities|lesson 32]]'s whole point.
 
 ## Seeing worked example 4
 <!-- bite: e694f117-4e4e-40ce-aada-4690d1accb67 -->
@@ -469,6 +469,6 @@ Recap: Δx ≈ JΔθ; J row 1 = −Σ l sin φ, row 2 = +Σ l cos φ; NR J⁻¹�
 ## About this lesson
 <!-- bite: bd013eb1-1d1e-4fb8-a98e-4c8ab021a7a3 -->
 
-**Level:** trigonometry and small matrices. It covers the planar Jacobian, singularity, the universal iteration loop, the four numerical IK methods with their speed, stability and stopping tests, the exam's Q5 Jacobian-transpose solution, a measured comparison of the methods, Newton–Raphson from singular and well-conditioned starts, and the pseudoinverse for redundant arms. This is a long lesson because Topic 1 is one exam question; take it in two sittings, stopping after the four methods. It is lesson 31, in section G. All four methods are implemented and every number is checked in `scripts/diagrams/mechatronics_robotics.py`.
+**Level:** trigonometry and small matrices. It covers the planar Jacobian, singularity, the universal iteration loop, the four numerical IK methods with their speed, stability and stopping tests, the exam's Q5 Jacobian-transpose solution, a measured comparison of the methods, Newton–Raphson from singular and well-conditioned starts, and the pseudoinverse for redundant arms. This is a long lesson because Topic 1 is one exam question; take it in two sittings, stopping after the four methods. It is in section G. All four methods are implemented and every number is checked in `scripts/diagrams/mechatronics_robotics.py`.
 
 **Source:** University of Lagos SSG 515/519 Topic 1 deep dive, "Numerical Methods for Inverse Kinematics" (Parts 1–6: fundamentals, the four methods, exam technique, Exam Q5 / Tutorial Q8 full solution, tutorial questions Q1, Q2, Q3, Q7 and Q9), and the SSG 515 Week 3 lecture (numerical IK methods, MATLAB appendix).

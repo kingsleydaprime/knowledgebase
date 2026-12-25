@@ -20,9 +20,9 @@ After this lesson you will be able to:
 ## What modelling is
 <!-- bite: 104c4899-8889-4508-9985-722c61d97dc6 -->
 
-Lesson 03 described a system in words. But can we measure it directly, or must we model it? The word *modelling* comes from the Latin for a mould or pattern.
+[[systems-simulation/03-systems-and-their-components|Lesson 03]] described a system in words. But can we measure it directly, or must we model it? The word *modelling* comes from the Latin for a mould or pattern.
 
-This lesson is about the thinking behind a model, before any equations. Why build one at all, what pulls a model in two directions at once, and how to pick the right kind of model for your question. Lesson 05 then builds mathematical models from physical laws.
+This lesson is about the thinking behind a model, before any equations. Why build one at all, what pulls a model in two directions at once, and how to pick the right kind of model for your question. [[systems-simulation/05-modelling-2|Lesson 05]] then builds mathematical models from physical laws.
 
 ## Think of it like this
 <!-- bite: 04ff7a0d-3def-4daa-9daa-51df92554a69 -->
@@ -88,7 +88,7 @@ Models split first into two families.
 1. **Physical models:** prototypes, models at reduced scale, real models you can touch.
 2. **Abstract models:** mathematical, descriptive, logical and neural network models.
 
-Mathematical models are then split in five ways: static or dynamic, continuous or discrete, ordinary or partial differential equations (ODE or PDE), linear or nonlinear, and deterministic or stochastic. These are the same labels lesson 03 used for systems.
+Mathematical models are then split in five ways: static or dynamic, continuous or discrete, ordinary or partial differential equations (ODE or PDE), linear or nonlinear, and deterministic or stochastic. These are the same labels [[systems-simulation/03-systems-and-their-components|lesson 03]] used for systems.
 
 ## How kinds of model compare
 <!-- bite: 20dcd223-8c71-408b-9793-a2e307e1a703 -->
@@ -314,7 +314,7 @@ You can say why we model, describe the simplicity–accuracy balance, and match 
 
 **Level:** Beginner. **Covers:** why models are needed, what modelling is, simplicity versus accuracy, the three aircraft models, classifying models, and how kinds of model compare.
 
-**Where it sits:** lesson 04 of 49, part 1 of 2 on modelling.
+**Where it sits:** part 1 of 2 on modelling.
 
 **Source:** the author's own SSG 418 and SSG 517 study notes, section C.
 

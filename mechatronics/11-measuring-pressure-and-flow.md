@@ -11,7 +11,7 @@ No transducer is in your hand and no pipe is flowing for this lesson: every numb
 ## Before you start
 <!-- bite: b9f80113-9244-4615-94a1-321658065035 -->
 
-You should know sensors as conversion chains ([[mechatronics/05-sensors-and-transducers|Sensors and Transducers]]), sensitivity in units ([[mechatronics/06-sensor-performance-characteristics|Sensor Performance Characteristics]]), null-type bridges ([[mechatronics/07-choosing-and-classifying-sensors|Choosing and Classifying Sensors]]) and the square root as a power (lesson 8's power rule, [[mechatronics/08-measurement-uncertainty|Measurement Uncertainty and Error Propagation]]). You need area of a circle and square roots.
+You should know sensors as conversion chains ([[mechatronics/05-sensors-and-transducers|Sensors and Transducers]]), sensitivity in units ([[mechatronics/06-sensor-performance-characteristics|Sensor Performance Characteristics]]), null-type bridges ([[mechatronics/07-choosing-and-classifying-sensors|Choosing and Classifying Sensors]]) and the square root as a power ([[mechatronics/08-measurement-uncertainty|lesson 8]]'s power rule, [[mechatronics/08-measurement-uncertainty|Measurement Uncertainty and Error Propagation]]). You need area of a circle and square roots.
 
 After this lesson you will be able to:
 
@@ -24,7 +24,7 @@ After this lesson you will be able to:
 ## What measuring pressure is
 <!-- bite: 0d269c6f-29b8-49d6-a52f-cb489f3dadd2 -->
 
-Pressure pushes on everything it touches, evenly. To read it electrically, give it something thin to push on — a metal diaphragm — and measure how much that diaphragm bends. The bending stretches strain gauges bonded to it; the gauges' resistance changes; four gauges in a Wheatstone bridge turn that change into a small voltage. Pressure to bend, bend to resistance, resistance to voltage: lesson 5's chain again, with a bridge doing the last conversion.
+Pressure pushes on everything it touches, evenly. To read it electrically, give it something thin to push on — a metal diaphragm — and measure how much that diaphragm bends. The bending stretches strain gauges bonded to it; the gauges' resistance changes; four gauges in a Wheatstone bridge turn that change into a small voltage. Pressure to bend, bend to resistance, resistance to voltage: [[mechatronics/05-sensors-and-transducers|lesson 5]]'s chain again, with a bridge doing the last conversion.
 
 ## The odd unit, $\text{mV/V}$
 <!-- bite: c9245cc6-4967-4905-b34c-623786823b09 -->
@@ -75,7 +75,7 @@ Read it in words before using it: at rated pressure the fraction is $1$ and you 
 
 **Knowns:** rating $2.0\ \text{mV/V}$, rated $10\ \text{bar}$, pressure $4\ \text{bar}$, excitation $5\ \text{V}$. **Want:** output $= ?$
 
-**Put in the values:** fraction $= 4/10 = 0.4$, so output $= 2.0 \times 0.4 \times 5 = \mathbf{4.0\ \text{mV}}$. Half the pressure would give half the millivolts on the same excitation — the bridge is linear here by design, which is the deflection-type promise from lesson 7.
+**Put in the values:** fraction $= 4/10 = 0.4$, so output $= 2.0 \times 0.4 \times 5 = \mathbf{4.0\ \text{mV}}$. Half the pressure would give half the millivolts on the same excitation — the bridge is linear here by design, which is the deflection-type promise from [[mechatronics/07-choosing-and-classifying-sensors|lesson 7]].
 
 ![Worked example 2: the same sensor at 4 bar, which is 0.4 of its 10 bar rating, gives 2 times 0.4 times 5 = 4 millivolts](images/model-press-we2.svg)
 
@@ -99,7 +99,7 @@ The orifice formula, in words first: flow is the hole's area times the ideal jet
 
 $$Q = C_d\,A\,\sqrt{\frac{2\,\Delta p}{\rho}}$$
 
-with $A = \pi d^2 / 4$ for the hole, $\Delta p$ the pressure drop across the plate, and $\rho$ the fluid density. Lesson 8 already met this family of formula in its discharge-coefficient experiment; here the same square root runs the other way, from drop to flow.
+with $A = \pi d^2 / 4$ for the hole, $\Delta p$ the pressure drop across the plate, and $\rho$ the fluid density. [[mechatronics/08-measurement-uncertainty|Lesson 8]] already met this family of formula in its discharge-coefficient experiment; here the same square root runs the other way, from drop to flow.
 
 ## Worked example 4: flow from a pressure drop
 <!-- bite: d1b19d59-20b7-4069-8e9e-9e0bd24e95c4 -->
@@ -122,7 +122,7 @@ with $A = \pi d^2 / 4$ for the hole, $\Delta p$ the pressure drop across the pla
 
 **Knowns:** at $\Delta p = 5\ \text{kPa}$ the flow is $0.616\ \text{L/s}$ (worked example 4). **Want:** flow at $20\ \text{kPa} = ?$ — four times the drop.
 
-**Put in the values:** factor $= \sqrt{20/5} = \sqrt4 = 2$, so $Q = 2 \times 0.616 = \mathbf{1.232\ \text{L/s}}$. The slip this guards against is expecting $4 \times 0.616$: pressure drop grows with the *square* of flow, so flow grows only with the square root of the drop. Lesson 8's power rule says the same thing — $\Delta p$'s power in the flow formula is $1/2$.
+**Put in the values:** factor $= \sqrt{20/5} = \sqrt4 = 2$, so $Q = 2 \times 0.616 = \mathbf{1.232\ \text{L/s}}$. The slip this guards against is expecting $4 \times 0.616$: pressure drop grows with the *square* of flow, so flow grows only with the square root of the drop. [[mechatronics/08-measurement-uncertainty|Lesson 8]]'s power rule says the same thing — $\Delta p$'s power in the flow formula is $1/2$.
 
 ## Seeing worked example 5
 <!-- bite: 335de0ad-251b-4fe5-8c97-e9b8aef46fc8 -->
@@ -171,7 +171,7 @@ You should see `10.0`, `4.0`, `0.616` and `1.232` — the bridge doubling-and-ha
 - **Density is doing hidden work.** The square root divides by $\rho$: the same drop in a thinner fluid flows faster. Gas orifice metering must also correct density with pressure and temperature — the constant-$\rho$ formula here is for a liquid like the water in the examples.
 - **$C_d$ is not quite constant.** It depends on the flow regime and hole geometry; $0.62$ is the standard teaching value for a sharp-edged orifice in turbulent flow. Precision metering calibrates $C_d$ or uses a venturi.
 - **Cavitation and damage.** Push the drop too far and the jet can cavitate, chewing the plate and breaking the formula's world. Drops are kept modest for a reason.
-- **Overpressure.** A diaphragm sensor's tidy bridge linear range ends at its rated pressure; well past it the diaphragm yields and the zero moves for good. Range checks (lesson 7) are not bureaucracy.
+- **Overpressure.** A diaphragm sensor's tidy bridge linear range ends at its rated pressure; well past it the diaphragm yields and the zero moves for good. Range checks ([[mechatronics/07-choosing-and-classifying-sensors|lesson 7]]) are not bureaucracy.
 - **Temperature drift.** Bridge zero and span both wander with temperature in real parts. The arithmetic assumes the datasheet numbers at the datasheet conditions.
 
 ## Check your understanding
@@ -286,7 +286,7 @@ You are done when you can turn $\text{mV/V}$ and excitation into millivolts at a
 
 Recap: bridge output $= \text{rating} \times (P/P_{\text{rated}}) \times \text{excitation}$; orifice $Q = C_d A\sqrt{2\,\Delta p/\rho}$ with $A = \pi d^2/4$; $\Delta p$ quadrupled means $Q$ doubled.
 
-**Next:** [[mechatronics/12-designing-a-sensor-system|Designing a Sensor System]] joins lessons 9–11 into complete systems: temperature, vibration and pressure channels budgeted stage by stage, from measurand to reading, with range, resolution and sampling checked at every stage.
+**Next:** [[mechatronics/12-designing-a-sensor-system|Designing a Sensor System]] joins [[mechatronics/09-measuring-temperature|lesson 9]]–[[mechatronics/11-measuring-pressure-and-flow|lesson 11]] into complete systems: temperature, vibration and pressure channels budgeted stage by stage, from measurand to reading, with range, resolution and sampling checked at every stage.
 
 ## Related
 <!-- bite: 9c041777-bc39-4be7-9cd6-641b8f3dea06 -->
@@ -298,6 +298,6 @@ Recap: bridge output $= \text{rating} \times (P/P_{\text{rated}}) \times \text{e
 ## About this lesson
 <!-- bite: 4b449081-de88-4b4d-b3ef-666e432cd23d -->
 
-**Level:** introductory, area and square roots. It covers diaphragm-and-bridge pressure transducers (the $\text{mV/V}$ rating decoded in both directions) and orifice flow measurement from Bernoulli's drop, each with worked examples, a runnable check, and paper-only practice — no real transducer, pipe or flow is used or claimed. It is lesson 11, in section B (sensors and measurement), after [[mechatronics/10-measuring-vibration-and-acceleration|Measuring Vibration and Acceleration]].
+**Level:** introductory, area and square roots. It covers diaphragm-and-bridge pressure transducers (the $\text{mV/V}$ rating decoded in both directions) and orifice flow measurement from Bernoulli's drop, each with worked examples, a runnable check, and paper-only practice — no real transducer, pipe or flow is used or claimed. It is in section B (sensors and measurement), after [[mechatronics/10-measuring-vibration-and-acceleration|Measuring Vibration and Acceleration]].
 
 **Source:** planned from the SSG 415 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide (pressure transducers and flow meters). Teaching values ($2\ \text{mV/V}$ at $10\ \text{bar}$, $C_d = 0.62$, water density) are stated as teaching values; every pictured number is asserted in `scripts/diagrams/mechatronics_models.py`.

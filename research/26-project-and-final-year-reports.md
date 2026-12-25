@@ -9,7 +9,7 @@ id: 0eb11096-02ae-4eba-a723-4391f8585daa
 ## Before you start
 <!-- bite: faa0943b-e23e-4fe2-a577-1f57d92b1178 -->
 
-Read [[research/25-siwes-and-internship-reports|SIWES and Internship Reports]] first, and have your department's project-report format in `formats.md`. This lesson uses everything before it: parts A to C for the research itself, and lessons 22–24 for report layout. Your weather study is the worked example; if you already have a project topic, use your own.
+Read [[research/25-siwes-and-internship-reports|SIWES and Internship Reports]] first, and have your department's project-report format in `formats.md`. This lesson uses everything before it: parts A to C for the research itself, and [[research/22-what-reports-are|lesson 22]]–[[research/24-technical-reports|lesson 24]] for report layout. Your weather study is the worked example; if you already have a project topic, use your own.
 
 After this lesson you will be able to:
 
@@ -94,7 +94,7 @@ Each objective becomes a section of Chapter 3 (how) and of Chapter 4 (what was f
 ## Chapter 2: the literature review
 <!-- bite: afa855b2-1d28-4a54-af31-f1db5aae2bf2 -->
 
-Chapter 2 is lesson 03's literature review, grown. Many departments expect three kinds of review:
+Chapter 2 is [[research/03-finding-a-problem-and-literature-review|lesson 03]]'s literature review, grown. Many departments expect three kinds of review:
 
 1. **Conceptual**: the key ideas and terms (forecast verification, hit rate, persistence).
 2. **Theoretical**: the theory or framework the work rests on.
@@ -106,7 +106,7 @@ It ends, like every literature review, with **the gap**: what's missing that you
 <!-- bite: 12c95347-6021-4522-b363-80954ec354fe -->
 
 1. **Chapter 3, Methodology**: everything someone would need to repeat the work: design, materials or tools, procedure, how data was collected and analysed, and why each choice was made. For a build project: the design, calculations and drawings. One section per objective works well.
-2. **Chapter 4, Results and discussion**: results in figures and tables (lesson 13), each followed by what it means and how it compares with the literature. Answer the objectives in order.
+2. **Chapter 4, Results and discussion**: results in figures and tables ([[research/13-figures-tables-and-presenting-data-1|lesson 13]]), each followed by what it means and how it compares with the literature. Answer the objectives in order.
 3. **Chapter 5**: a short **summary** of the work; the **conclusion**, objective by objective; **recommendations** (for users and for further work); and, where asked, your **contribution to knowledge**: the one thing now known that wasn't.
 
 ## A length budget
@@ -139,9 +139,9 @@ Your supervisor guides the project and usually signs the certification. Make it 
 
 **Timeline.** Work backwards from the submission date: the defence, then submission, then a full draft to the supervisor three or four weeks before, then each chapter. A simple Gantt chart (bars for each task against weeks) shows whether it fits.
 
-**Plagiarism checks.** Many universities run reports through a similarity checker such as Turnitin. A high score from copied sentences can stop a report. Write in your own words from the start (lesson 16), and quote and cite where you must.
+**Plagiarism checks.** Many universities run reports through a similarity checker such as Turnitin. A high score from copied sentences can stop a report. Write in your own words from the start ([[research/16-citations-referencing-and-tools|lesson 16]]), and quote and cite where you must.
 
-**The defence.** Examiners ask about your choices, your results and their limits, and check you did the work yourself. Lesson 21's preparation applies in full: one sentence, a short talk, and written answers to the questions you'd dread.
+**The defence.** Examiners ask about your choices, your results and their limits, and check you did the work yourself. [[research/21-presenting-and-defending|Lesson 21]]'s preparation applies in full: one sentence, a short talk, and written answers to the questions you'd dread.
 
 ## Step 1: the Chapter 1 core
 <!-- bite: 5d1d379a-892b-463c-bfac-d1367526cc63 -->
@@ -314,6 +314,6 @@ Recap: five chapters: introduction (with a problem statement, aim and checkable 
 ## About this lesson
 <!-- bite: d07c2b0d-c45c-4c61-9e07-6db4a78535f9 -->
 
-**Level:** intermediate. Lesson 26 of the research subject, the last of part D (reports) and of the subject. It covers the five-chapter project report, Chapter 1's parts, a worked aim and objectives for the weather study, the literature review's three kinds, Chapters 3 to 5, a page budget, working with a supervisor, the timeline, similarity checks and the defence. It finishes part D: a final-year report's Chapter 1 core, skeleton, budget, timeline and first supervisor meeting.
+**Level:** intermediate. Part of the research subject, the last of part D (reports) and of the subject. It covers the five-chapter project report, Chapter 1's parts, a worked aim and objectives for the weather study, the literature review's three kinds, Chapters 3 to 5, a page budget, working with a supervisor, the timeline, similarity checks and the defence. It finishes part D: a final-year report's Chapter 1 core, skeleton, budget, timeline and first supervisor meeting.
 
 **Sources:** the five-chapter format common in Nigerian university engineering and science departments; standard project-supervision practice. Your department's project guide overrides this lesson's chapter names and lengths. Written to the course standard on 2026-12-08; the picture comes from `scripts/diagrams/research.py`, which checks every paper section maps to one chapter.

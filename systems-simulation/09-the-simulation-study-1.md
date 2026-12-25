@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What a simulation study is
 <!-- bite: ef9ce292-4087-453c-970f-70ded2ade8b3 -->
 
-Lesson 07 showed what a simulation model is made of. But is a simulation study just writing the code? No: writing the code is one step out of twelve. The list here comes from Banks, Carson, Nelson and Nicol, the standard textbook. Exams ask for it directly ("list the steps") and inside case questions ("describe how you would carry out this study").
+[[systems-simulation/07-types-and-components-of-simulation-models|Lesson 07]] showed what a simulation model is made of. But is a simulation study just writing the code? No: writing the code is one step out of twelve. The list here comes from Banks, Carson, Nelson and Nicol, the standard textbook. Exams ask for it directly ("list the steps") and inside case questions ("describe how you would carry out this study").
 
 ## Think of it like this
 <!-- bite: 59d890bc-ab14-4379-8587-fd2e0cabd4cf -->
@@ -85,7 +85,7 @@ Follow the arrows: a failed verification goes back to translation (fix the code)
 ## Worked example 1: the bank study, all twelve steps
 <!-- bite: c1fc5ffb-0293-469a-ae50-7b7c72782fea -->
 
-**Setup.** Trace the bank manager's question from lesson 01 — would a third teller cut the queue? — through the study.
+**Setup.** Trace the bank manager's question from [[systems-simulation/01-what-simulation-is|lesson 01]] — would a third teller cut the queue? — through the study.
 
 1. **Planning (steps 1–2):** formulate the problem in writing with the manager, then set the objectives: compare waits with two tellers and with three.
 2. **Building starts (step 3):** conceptualise the bank — arrivals, tellers, service, first-come rule — starting simple.
@@ -142,7 +142,7 @@ Writing the code was steps 3 to 5 of twelve. Everything else is what makes the c
 
 1. **Treating it as a straight line.** The loops at verification, validation and more runs are part of the method.
 2. **Starting data collection late.** It is step 4, but it should start as early as possible.
-3. **Confusing verification and validation.** Verification compares the program with the conceptual model; validation compares the model with the real system. Lesson 33 covers both in depth.
+3. **Confusing verification and validation.** Verification compares the program with the conceptual model; validation compares the model with the real system. [[systems-simulation/33-verification-and-validation-1|Lesson 33]] covers both in depth.
 4. **Forgetting implementation.** A model nobody acts on has done nothing.
 5. **Writing the code first.** Translation is step 5; coding before formulation and conceptualisation builds a program for the wrong problem.
 6. **Designing the experiment after the runs.** Step 8 fixes the alternatives, run length and number of runs before step 9, or the comparison is unfair.
@@ -283,7 +283,7 @@ You can list the twelve steps, group them into phases and explain the loops. **N
 
 **Level:** Beginner. **Covers:** the twelve steps of a simulation study (Banks, Carson, Nelson and Nicol) in four phases, and the loops between them.
 
-**Where it sits:** lesson 09 of 49, part 1 of 2 on the simulation study.
+**Where it sits:** part 1 of 2 on the simulation study.
 
 **Source:** the author's own SSG 418 and SSG 517 study notes, section D. The flowchart comes from `scripts/diagrams/systems_simulation.py`.
 

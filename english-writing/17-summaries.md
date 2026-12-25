@@ -57,7 +57,7 @@ Think of telling a friend about a film in two minutes. You don't describe every 
 ## The method
 <!-- bite: 419438c9-c918-45c9-a5e6-1b665e2491b3 -->
 
-1. **Read for meaning** (lesson 16): main idea, and each paragraph's point.
+1. **Read for meaning** ([[english-writing/16-reading-for-meaning|lesson 16]]): main idea, and each paragraph's point.
 2. **List the points** in a few words each, in your own words, without looking at the passage.
 3. **Write** the summary from the list, joining the points into connected sentences, starting with the main idea.
 4. **Check against the passage**: is every key point there, is nothing added, is it accurate?
@@ -68,7 +68,7 @@ Step 2 is the trick: **write from your notes, not from the passage**, so your se
 ## A worked summary
 <!-- bite: dc905de3-3b24-4c1c-8461-fe44cd59712b -->
 
-From lesson 16, the points of "Solar at Home" (233 words):
+From [[english-writing/16-reading-for-meaning|lesson 16]], the points of "Solar at Home" (233 words):
 
 1. Solar now costs less than two years of generator petrol.
 2. The battery is the expensive, fragile part; cheap ones fail in about two years.
@@ -138,7 +138,7 @@ At the top of `piece.md`, under the reader and purpose, write:
 1. a **one-sentence** summary of your piece;
 2. a **summary of about a quarter** of its length.
 
-If the one-sentence summary is hard to write, your piece's main idea isn't clear yet: go back to lesson 14's reverse outline. If the quarter-length summary leaves out a paragraph without losing anything, that paragraph may not be needed.
+If the one-sentence summary is hard to write, your piece's main idea isn't clear yet: go back to [[english-writing/14-paragraphs|lesson 14]]'s reverse outline. If the quarter-length summary leaves out a paragraph without losing anything, that paragraph may not be needed.
 
 **Done when** both summaries are written, and they match what your piece actually says.
 
@@ -230,7 +230,7 @@ Try each one before you open the answer.
    </details>
 
 5. <!-- q: open id="8d26acb6" -->
-   Write a one-sentence summary of lesson 15's main idea (Cutting and Editing).
+   Write a one-sentence summary of [[english-writing/15-cutting-and-editing|lesson 15]]'s main idea (Cutting and Editing).
 
    <details><summary>Answer</summary>
 
@@ -257,4 +257,4 @@ Recap: read for the main idea and key points; note them in your own words; write
 ## About this lesson
 <!-- bite: 093070ba-6685-4f24-aeb7-0d4bf8d7d5bb -->
 
-**Level:** intermediate. Lesson 17 of English writing, part D (reading and whole pieces). It covers what a summary keeps and drops, a five-step method, a worked summary of "Solar at Home", summaries at different lengths, and common mistakes. It moves the project forward: two summaries of a new passage, and two of your own piece. Written on 2026-12-08; the word counts (233 and 62) are asserted by `scripts/diagrams/english.py`, which also draws the picture.
+**Level:** intermediate. Part of English writing, part D (reading and whole pieces). It covers what a summary keeps and drops, a five-step method, a worked summary of "Solar at Home", summaries at different lengths, and common mistakes. It moves the project forward: two summaries of a new passage, and two of your own piece. Written on 2026-12-08; the word counts (233 and 62) are asserted by `scripts/diagrams/english.py`, which also draws the picture.

@@ -16,7 +16,7 @@ By the end of this lesson you can:
 - say in your own words what a compiler does;
 - name the route through this subject, from understanding code to producing instructions to running programs;
 - say what you will have done by the end: explain each step, and build a small language of your own that runs on a simple imaginary machine;
-- say what to have ready before lesson 01: your programming and tree knowledge from the earlier work above.
+- say what to have ready before [[compilers/01-what-a-compiler-is|lesson 01]]: your programming and tree knowledge from the earlier work above.
 
 ## What a compiler is
 <!-- bite: 293e1739-c6a5-437c-b4bf-3976981f7456 -->
@@ -25,7 +25,7 @@ A processor only understands very simple instructions in binary, such as adding 
 
 The steps are split into a front half and a back half. The front half understands the language you wrote in. The back half produces instructions for a particular processor. They meet at a simpler in-between form, which is why one back half can serve many languages, and one front half can aim at many processors.
 
-This subject covers both compiled languages and interpreted ones, and the mix of the two that most real languages use. Lesson 01 teaches the steps themselves, and the range from interpreters to compilers.
+This subject covers both compiled languages and interpreted ones, and the mix of the two that most real languages use. [[compilers/01-what-a-compiler-is|Lesson 01]] teaches the steps themselves, and the range from interpreters to compilers.
 
 ## Think of it like this
 <!-- bite: b66d7e9a-a234-49f9-b690-de448bc5b599 -->

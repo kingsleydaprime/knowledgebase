@@ -19,7 +19,7 @@ By the end of this lesson you can:
 1. Say what Boost.Beast is for, in your own words.
 2. Name the route through sections 01 to 08, and say what each section covers.
 3. Say what you will build: the Mama Put API, a food-ordering backend, from a first server to a production system.
-4. Say what to have ready before lesson 001, which sets up the C++ toolchain, an editor and curl, the Mama Put project, and Docker with the PostgreSQL image, each with a check that it works.
+4. Say what to have ready before [[backend/frameworks/boost-beast/01-getting-set-up/001-installing-and-setting-up-boost-beast|lesson 001]], which sets up the C++ toolchain, an editor and curl, the Mama Put project, and Docker with the PostgreSQL image, each with a check that it works.
 
 ## What Boost.Beast is
 <!-- bite: a7b993b9-5ab4-43c9-92f8-8ef532bfe363 -->
@@ -40,11 +40,11 @@ The analogy stops at the workshop door. Boost.Beast is software for messages, no
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Beast is a toolkit, not a framework.** It reads and writes HTTP messages, and you build the server around them yourself (lesson 002).
-2. **Asio runs the waiting.** You start an operation, such as reading a request, and say what should happen when it finishes (lesson 003).
-3. **You write the routing.** Matching an address to a handler is your own code (lesson 004).
-4. **You write the middleware too.** Shared steps like logging are functions you wrap around your handlers (lesson 005).
-5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 016 and 017).
+1. **Beast is a toolkit, not a framework.** It reads and writes HTTP messages, and you build the server around them yourself ([[backend/frameworks/boost-beast/02-the-core-backend/002-boost-beast|lesson 002]]).
+2. **Asio runs the waiting.** You start an operation, such as reading a request, and say what should happen when it finishes ([[backend/frameworks/boost-beast/02-the-core-backend/003-async-models-and-asio|lesson 003]]).
+3. **You write the routing.** Matching an address to a handler is your own code ([[backend/frameworks/boost-beast/02-the-core-backend/004-routing|lesson 004]]).
+4. **You write the middleware too.** Shared steps like logging are functions you wrap around your handlers ([[backend/frameworks/boost-beast/02-the-core-backend/005-middleware|lesson 005]]).
+5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment ([[backend/frameworks/boost-beast/02-the-core-backend/016-transactions-and-isolation-1|lesson 016]] and [[backend/frameworks/boost-beast/02-the-core-backend/017-transactions-and-isolation-2|lesson 017]]).
 
 ## What you'll learn in this subject
 <!-- bite: fa60f238-7254-4b11-9e00-a9c329025885 -->

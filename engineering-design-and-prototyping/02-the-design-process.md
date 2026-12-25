@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What the design process is
 <!-- bite: f8db29b7-f1a1-43e6-856f-fec77921219c -->
 
-Remember the challenges from lesson 1: ill-defined problems, too many concepts, conflicting requirements, testing in real conditions. The design process is how engineers deal with them one step at a time.
+Remember the challenges from [[engineering-design-and-prototyping/01-introduction-to-engineering-design-and-prototyping|lesson 1]]: ill-defined problems, too many concepts, conflicting requirements, testing in real conditions. The design process is how engineers deal with them one step at a time.
 
 The standard definition is:
 
@@ -70,7 +70,7 @@ That arrow is what "iterative" means. Each trip around makes the design better.
 ## Inputs, outputs and decisions: phases 1 to 4
 <!-- bite: 93b5c4d1-0514-4cc5-b232-879c34f089fe -->
 
-An exam can ask what goes into each phase, what comes out, and how you decide you're done. The output of one phase is the input of the next. The example is a student study desk stand, which lessons 38 and 39 build in full.
+An exam can ask what goes into each phase, what comes out, and how you decide you're done. The output of one phase is the input of the next. The example is a student study desk stand, which [[engineering-design-and-prototyping/38-study-desk-1|lesson 38]] and [[engineering-design-and-prototyping/39-study-desk-2|lesson 39]] build in full.
 
 | Phase | Input | Output | Decision-making criteria | Example |
 | --- | --- | --- | --- | --- |
@@ -207,6 +207,6 @@ You can list the seven phases in order, say what goes in and comes out of each, 
 
 **Level:** Beginner. **Covers:** the seven phases of the design process and their methods, the process as an iterative loop, each phase's inputs, outputs and decision-making criteria, and creativity, innovation and user needs.
 
-**Where it sits:** lesson 02 of 42, in part 1 (the big picture).
+**Where it sits:** in part 1 (the big picture).
 
 **Source:** the author's own SSG 532 notes (lecture 1). The inputs and outputs tables were written for the exam and are not in the lecture notes.

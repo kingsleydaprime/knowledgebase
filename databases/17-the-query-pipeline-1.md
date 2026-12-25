@@ -24,7 +24,7 @@ After this lesson you will be able to:
 ## What the query pipeline is
 <!-- bite: 38338d9e-5f34-4d3e-9f41-72fc454f19dc -->
 
-Lesson 15 stored the data two ways — so what happens to your SQL text in the moment before it touches any of those pages? The database reads the text, checks it, works out a plan for getting the data and then runs that plan. Knowing these steps helps you understand why the same question can be fast one way and slow another.
+[[databases/15-lsm-trees-1|Lesson 15]] stored the data two ways — so what happens to your SQL text in the moment before it touches any of those pages? The database reads the text, checks it, works out a plan for getting the data and then runs that plan. Knowing these steps helps you understand why the same question can be fast one way and slow another.
 
 ![One query's journey in five stages: SQL text is parsed into a tree, names are bound against the catalog, the tree is rewritten, a plan is chosen, and execution pulls rows out operator by operator.](images/db-06-pipeline-stages.svg)
 
@@ -112,7 +112,7 @@ Parse, semantic analysis, optimisation, execution: this is the pipeline of [[com
 ## Predicate pushdown, the highest-value rewrite
 <!-- bite: 7a64c8ed-e494-47d3-ae92-06909a07527b -->
 
-The last rewrite listed is the one lesson 06 proved with counts. Moving the filter next to the scan shrinks everything above it, which is why it gets its own bite here.
+The last rewrite listed is the one [[databases/06-the-relational-model-1|lesson 06]] proved with counts. Moving the filter next to the scan shrinks everything above it, which is why it gets its own bite here.
 
 **Predicate pushdown** — move filters as close to the scan as possible. **The single highest-value rewrite**, because it shrinks the input to everything above it. → [[databases/06-the-relational-model-1|Relational algebra equivalences]]
 
@@ -137,14 +137,14 @@ The last rewrite listed is the one lesson 06 proved with counts. Moving the filt
 
 **Formula.** Pairs considered after pushdown $= |R_{filtered}| \times |S|$.
 
-**Knowns:** the 6 customers and 8 orders from lesson 06. The query wants orders from Lagos customers only; 3 of the 6 customers are in Lagos. Standard SQL, counted on the same tiny dataset.
+**Knowns:** the 6 customers and 8 orders from [[databases/06-the-relational-model-1|lesson 06]]. The query wants orders from Lagos customers only; 3 of the 6 customers are in Lagos. Standard SQL, counted on the same tiny dataset.
 
 **Want:** pairs considered, pushed against unpushed $= ?$
 
 ## Worked example 3 continued: pushing Lagos below the join
 <!-- bite: bd9627a2-03d8-4dfc-8554-0336f262c69e -->
 
-**Put in the values:** unpushed, the join considers $6 \times 8 = \mathbf{48}$ pairs and the Lagos filter then keeps the **5 Lagos orders** (customer 1's two, customer 3's one and customer 5's two). Pushed down, the 3 Lagos customers meet the 8 orders: $3 \times 8 = \mathbf{24}$ pairs, same 5 matches. The rewrite halves the pairs before the expensive operator starts — lesson 06's count, now seen from inside the pipeline.
+**Put in the values:** unpushed, the join considers $6 \times 8 = \mathbf{48}$ pairs and the Lagos filter then keeps the **5 Lagos orders** (customer 1's two, customer 3's one and customer 5's two). Pushed down, the 3 Lagos customers meet the 8 orders: $3 \times 8 = \mathbf{24}$ pairs, same 5 matches. The rewrite halves the pairs before the expensive operator starts — [[databases/06-the-relational-model-1|lesson 06]]'s count, now seen from inside the pipeline.
 
 ![A bar chart comparing pairs considered in a join of 6 customers and 8 orders: 48 pairs when the Lagos filter runs after the join, against 24 pairs when 3 Lagos customers are filtered first.](images/db-06-pushdown-pairs.svg)
 

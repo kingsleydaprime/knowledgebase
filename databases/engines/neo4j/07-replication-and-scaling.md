@@ -19,7 +19,7 @@ You need:
 1. describe a causal cluster's anatomy: core members deciding by Raft majority, read replicas following read-only;
 2. compute majorities and tolerated failures for $3$- and $5$-core clusters;
 3. explain routing and causal consistency with bookmarks, and price a lagging replica read in transactions;
-4. state plainly, every time: causal clustering is an Enterprise feature — Community single-server behaviour is lessons 01 to 06 and 08's dump drill.
+4. state plainly, every time: causal clustering is an Enterprise feature — Community single-server behaviour is [[databases/engines/neo4j/01-installing-neo4j-and-connecting|lesson 01]] to [[databases/engines/neo4j/06-how-it-stores-data|lesson 06]] and [[databases/engines/neo4j/08-backups-and-recovery|lesson 08]]'s dump drill.
 
 **How to study it:** every number here is a model over stated memberships ($3$ cores, $2$ replicas, transaction positions $100$ against $97$). Nothing was clustered, elected or routed while writing; the Enterprise label is part of each claim, not a footnote.
 
@@ -30,7 +30,7 @@ You need:
 
 One server's graph fits a laptop — what changes when the graph must survive a machine dying, and why is that story told here under an Enterprise label? A write commits only when a majority of cores has it, so the cluster survives minority failure without choosing two truths. A client that has written then reads is given a **bookmark** — a causal token naming how far it has seen — and routing sends its later reads to a member at least that far along, which is what *causal* buys over plain eventual: your own writes are read-your-writes visible, even when the read lands on a follower.
 
-The honesty label leads, because the subject's pins are Community-shaped otherwise: **causal clustering is an Enterprise feature.** Lessons 01 to 06 run one `neo4j:5` container; this lesson's three cores and two replicas are a modelled Enterprise topology, its majorities are arithmetic, and its lag is transaction-position subtraction. Discovery and routing spellings (`neo4j://` addresses, routing procedure names) are written shapes queued for a first live Enterprise cluster, which this laptop subject has not run.
+The honesty label leads, because the subject's pins are Community-shaped otherwise: **causal clustering is an Enterprise feature.** [[databases/engines/neo4j/01-installing-neo4j-and-connecting|Lesson 01]] to [[databases/engines/neo4j/06-how-it-stores-data|lesson 06]] run one `neo4j:5` container; this lesson's three cores and two replicas are a modelled Enterprise topology, its majorities are arithmetic, and its lag is transaction-position subtraction. Discovery and routing spellings (`neo4j://` addresses, routing procedure names) are written shapes queued for a first live Enterprise cluster, which this laptop subject has not run.
 
 ## Think of it like this
 <!-- bite: cd41dc41-77b1-49ad-868e-fcbd3461ed11 -->
@@ -42,7 +42,7 @@ Think of the cores as Mama Put's three managers keeping one order book in a shar
 ## Where we stopped
 <!-- bite: 8ddb737f-f252-493e-bb51-e3054b9e1e53 -->
 
-Lesson 06 ended with one server's store files and a warm page cache: 26 nodes, 23 relationships, one member. This lesson multiplies that member into a modelled Enterprise cluster of five servers and asks what agreement, routing and lag do to the same graph's answers.
+[[databases/engines/neo4j/06-how-it-stores-data|Lesson 06]] ended with one server's store files and a warm page cache: 26 nodes, 23 relationships, one member. This lesson multiplies that member into a modelled Enterprise cluster of five servers and asks what agreement, routing and lag do to the same graph's answers.
 
 ## Terms used in this lesson
 <!-- bite: f9278ca6-f1ad-4448-9944-10f21874904e -->
@@ -75,14 +75,14 @@ Replicas never enter the count: a replica's vote does not exist to be missed. Wh
 ## 3. Routing and bookmarks: reading your own writes
 <!-- bite: 8f951175-7c5f-4b4a-94fb-b43983fad150 -->
 
-A plain read replica may lag: modelled leader at transaction $100$, replica B applied $97$ — a read routed there for "the order I just wrote" would answer from the past. The bookmark closes exactly that hole. Every write response carries a causal token; the client (or its driver session, lesson 10) presents the latest token with later reads, and routing requires a member whose applied position covers it. Reads with no bookmark constraint may use any sufficiently caught-up member; reads after your own write wait — briefly, at a replica — for coverage, or route to a core.
+A plain read replica may lag: modelled leader at transaction $100$, replica B applied $97$ — a read routed there for "the order I just wrote" would answer from the past. The bookmark closes exactly that hole. Every write response carries a causal token; the client (or its driver session, [[databases/engines/neo4j/10-from-a-backend|lesson 10]]) presents the latest token with later reads, and routing requires a member whose applied position covers it. Reads with no bookmark constraint may use any sufficiently caught-up member; reads after your own write wait — briefly, at a replica — for coverage, or route to a core.
 
-The driver's side is the same promise spelled for code: sessions carry bookmarks between requests so causal consistency survives process boundaries only if the application threads the token through, which lesson 10 prices into its session shapes. Forgetting the bookmark re-opens the $3$-transaction stale window of section 2's model.
+The driver's side is the same promise spelled for code: sessions carry bookmarks between requests so causal consistency survives process boundaries only if the application threads the token through, which [[databases/engines/neo4j/10-from-a-backend|lesson 10]] prices into its session shapes. Forgetting the bookmark re-opens the $3$-transaction stale window of section 2's model.
 
 ## 4. What Community does instead, stated plainly
 <!-- bite: 2b275a81-c143-43fe-9736-c8b2f321d058 -->
 
-Everything above is Enterprise. A Community Neo4j server — the `neo4j:5` container of lesson 01 — is one member: no cores to elect, no replicas to route to, no bookmarks to thread. Its scaling answers are a bigger machine, a warmer page cache (lessons 06 and 09), and lesson 08's dump-and-restore discipline. Presenting cluster behaviour as Community default would be this subject's one unforgivablelabel error, so the label rides on every section: **modelled, Enterprise-only, queued live.** When the subject's live list is worked by whoever next runs an Enterprise trial, majority timings, election behaviour and routing spellings are the first things to replace with observations.
+Everything above is Enterprise. A Community Neo4j server — the `neo4j:5` container of [[databases/engines/neo4j/01-installing-neo4j-and-connecting|lesson 01]] — is one member: no cores to elect, no replicas to route to, no bookmarks to thread. Its scaling answers are a bigger machine, a warmer page cache ([[databases/engines/neo4j/06-how-it-stores-data|lesson 06]] and [[databases/engines/neo4j/09-operating-it|lesson 09]]), and [[databases/engines/neo4j/08-backups-and-recovery|lesson 08]]'s dump-and-restore discipline. Presenting cluster behaviour as Community default would be this subject's one unforgivablelabel error, so the label rides on every section: **modelled, Enterprise-only, queued live.** When the subject's live list is worked by whoever next runs an Enterprise trial, majority timings, election behaviour and routing spellings are the first things to replace with observations.
 
 ## Worked example 1: majorities for three and five cores
 <!-- bite: 75b81a24-a1ed-4e4d-b252-436e58bcbfcc -->
@@ -182,9 +182,9 @@ Of those, exactly $\mathbf{1}$ leads at any moment and takes the writes; the oth
 <!-- bite: 9159cbca-6d37-4b19-b1a4-d97ac25bfe7d -->
 
 - **All cluster behaviour is modelled.** Majorities are arithmetic and positions are stated model numbers; no election, heartbeat or routing exchange was observed. Enterprise trial spellings (`neo4j://`, routing procedures) are written shapes queued live.
-- **Community has no cluster to misconfigure.** The subject's runnable world stays one server until lesson 08's restores. Anyone needing voting replication is buying the Enterprise edition's feature set, licence included.
+- **Community has no cluster to misconfigure.** The subject's runnable world stays one server until [[databases/engines/neo4j/08-backups-and-recovery|lesson 08]]'s restores. Anyone needing voting replication is buying the Enterprise edition's feature set, licence included.
 - **Majority loss trades availability for agreement.** Below quorum the modelled cluster refuses writes. That refusal is the design's honesty, not a bug to tune away with replica optimism.
-- **Lag is a distribution, not a constant.** $3$ transactions stale is a worked moment, not an SLA. Live lag histograms belong to the first real cluster's monitoring (lesson 09's panel shapes).
+- **Lag is a distribution, not a constant.** $3$ transactions stale is a worked moment, not an SLA. Live lag histograms belong to the first real cluster's monitoring ([[databases/engines/neo4j/09-operating-it|lesson 09]]'s panel shapes).
 
 ## Check your understanding
 <!-- bite: 35b4941e-3656-41db-a722-33b3f4f9326d -->
@@ -244,7 +244,7 @@ Try each one before you open the answer.
    </details>
 
 5. <!-- q: mcq id="ebf5f30f" -->
-   Causal clustering is available in the Community container of lesson 01.
+   Causal clustering is available in the Community container of [[databases/engines/neo4j/01-installing-neo4j-and-connecting|lesson 01]].
 
    - [ ] True: neo4j:5 includes it
    - [ ] True with a flag
@@ -253,7 +253,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   **False.** Enterprise-only, labelled on every section of this lesson; Community scaling is a bigger single server plus lessons 06 to 09.
+   **False.** Enterprise-only, labelled on every section of this lesson; Community scaling is a bigger single server plus [[databases/engines/neo4j/06-how-it-stores-data|lesson 06]] to [[databases/engines/neo4j/09-operating-it|lesson 09]].
    </details>
 
 ## Check your understanding: worked problems
@@ -328,4 +328,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: ec86aa1b-038b-49ab-910a-8ef05a1f30a4 -->
 
-**Level:** Intermediate to advanced. Lesson 07 of the Neo4j subject. Covers causal-cluster anatomy (core members and read replicas), Raft-backed agreement and discovery named as shapes, majority arithmetic ($2$ of $3$ tolerating $1$; $3$ of $5$ tolerating $2$), routing with causal bookmarks, and replica lag modelled in transaction positions ($100$ against $97$). Folded from the former NoSQL reference §2.4 graph framing and §8 graph-decision slices, adapted to Mama Put's membership arithmetic and credited here in plain text rather than copied; the reference's scale-out optimism is corrected by the Enterprise label the task demands. **Written-not-run, Enterprise-modelled:** no `neo4j:5` image was present locally (let alone an Enterprise cluster), nothing was pulled, and causal clustering is an Enterprise feature — majority, election and routing behaviour here is modelled in Python in `scripts/diagrams/db_engines_neo4j.py`, never presented as Community behaviour.
+**Level:** Intermediate to advanced. Part of the Neo4j subject. Covers causal-cluster anatomy (core members and read replicas), Raft-backed agreement and discovery named as shapes, majority arithmetic ($2$ of $3$ tolerating $1$; $3$ of $5$ tolerating $2$), routing with causal bookmarks, and replica lag modelled in transaction positions ($100$ against $97$). Folded from the former NoSQL reference §2.4 graph framing and §8 graph-decision slices, adapted to Mama Put's membership arithmetic and credited here in plain text rather than copied; the reference's scale-out optimism is corrected by the Enterprise label the task demands. **Written-not-run, Enterprise-modelled:** no `neo4j:5` image was present locally (let alone an Enterprise cluster), nothing was pulled, and causal clustering is an Enterprise feature — majority, election and routing behaviour here is modelled in Python in `scripts/diagrams/db_engines_neo4j.py`, never presented as Community behaviour.

@@ -65,7 +65,7 @@ type DishAlias = {
 };
 ```
 
-Everywhere a `Dish` is expected, a `DishAlias` is accepted and the reverse. Choose `interface` for shapes you expect to extend, and `type` whenever the right-hand side is not a plain object: a union, a function type, a tuple. Lesson 11 builds the utilities over both without caring which wrote the shape.
+Everywhere a `Dish` is expected, a `DishAlias` is accepted and the reverse. Choose `interface` for shapes you expect to extend, and `type` whenever the right-hand side is not a plain object: a union, a function type, a tuple. [[languages/14-typescript/11-utility-types-and-mapped-types|Lesson 11]] builds the utilities over both without caring which wrote the shape.
 
 ## Step 2: width subtyping, with the variable first
 <!-- bite: 9cacb05a-2c34-48ef-9e27-75f9bd4557a6 -->
@@ -106,7 +106,7 @@ interface DishCard {
 }
 ```
 
-A `DishCard` without `note` fits. Assigning `card.code = "X2"` refuses. Note the boundary exactOptionalPropertyTypes patrols in lesson 15: without that flag, `note: undefined` fits an optional property; with it, only omission does.
+A `DishCard` without `note` fits. Assigning `card.code = "X2"` refuses. Note the boundary exactOptionalPropertyTypes patrols in [[languages/14-typescript/15-tooling-emit-and-testing|lesson 15]]: without that flag, `note: undefined` fits an optional property; with it, only omission does.
 
 ## Step 5: `satisfies`, the check that keeps your type
 <!-- bite: 429e0ab1-a9c9-4a3d-9b3f-77ce7f05293f -->
@@ -138,7 +138,7 @@ Trace the fresh route. The literal is written for a `Dish` slot, so the excess c
 
 **What we know.** Three needs: a dish shape to extend next month, a union of order shapes, and a function type for discounts.
 
-One at a time. The extendable dish shape suits an `interface`, whose later declarations merge. The order union cannot be an interface at all, so it is a `type` alias. The discount function type is likewise a `type` alias, as lesson 04 wrote it.
+One at a time. The extendable dish shape suits an `interface`, whose later declarations merge. The order union cannot be an interface at all, so it is a `type` alias. The discount function type is likewise a `type` alias, as [[languages/14-typescript/04-functions-typing|lesson 04]] wrote it.
 
 **Answer: interface for extensible object shapes, alias for everything else, and either accepts the same values at use sites.**
 
@@ -176,7 +176,7 @@ Look at the three verdicts. The variable passes, the fresh literal refuses, and 
 3. **Believing interfaces and aliases differ at use sites.** For object shapes they accept identical values. The real differences are merging and what each can express.
 4. **Forgetting `readonly` is type-level only.** It refuses reassignment in checked code and evaporates at run time. Frozen data needs `Object.freeze` at run time.
 5. **Reaching for `as` where `satisfies` was meant.** An assertion trusts; `satisfies` verifies and preserves. Annotation replaces. Three different verbs, choose deliberately.
-6. **Assuming an optional property may hold `null`.** `note?: string` admits omission and, by default, explicit `undefined`. `null` needs to be written in the type (lesson 06).
+6. **Assuming an optional property may hold `null`.** `note?: string` admits omission and, by default, explicit `undefined`. `null` needs to be written in the type ([[languages/14-typescript/06-unions-literals-and-null|lesson 06]]).
 
 ## Check your understanding
 <!-- bite: 0d6e3ecc-2565-4531-b320-a13a57df7257 -->

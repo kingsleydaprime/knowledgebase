@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What the tools are for
 <!-- bite: d56162f0-d7f4-45c9-a838-00da3275e365 -->
 
-A project is three objectives pulling apart. Which tools keep them together? Remember the three objectives from lesson 37: quality, time and cost? Every tool in this lesson exists to keep one of them on track. Some break the work down, some put it on a calendar, some say who does what, and some check progress against the plan.
+A project is three objectives pulling apart. Which tools keep them together? Remember the three objectives from [[engineering-economics/37-projects-1|lesson 37]]: quality, time and cost? Every tool in this lesson exists to keep one of them on track. Some break the work down, some put it on a calendar, some say who does what, and some check progress against the plan.
 
 ## Think of it like this
 <!-- bite: 27a98839-9394-48b7-9aa9-02358448ddad -->
@@ -49,7 +49,7 @@ Driving from Lagos to Kano, you break the trip into legs (WBS), pin each leg to 
 - **Work breakdown structure (WBS):** breaks a large, complex project into smaller, more manageable units. A hostel splits into foundation, walls, roof, plumbing, electrics; each of those splits again.
 - **Gantt (bar) chart:** shows activities against time; used to plan and report progress.
 - **Responsibility (matrix) chart:** shows who is responsible for which task; useful when allocating tasks to different people in a team.
-- **PERT and CPM:** network techniques for planning and control (lesson 35).
+- **PERT and CPM:** network techniques for planning and control ([[engineering-economics/35-capital-budgeting-1|lesson 35]]).
 
 ## Worked example 1: breaking the hostel down (WBS)
 <!-- bite: 5ed01262-702d-4dac-8516-7021084b82b1 -->
@@ -151,7 +151,7 @@ The seller is also called the contractor, service provider or supplier. The buye
 
 These appear in the 2017/2018 multiple-choice questions.
 
-- **Capital budgeting (capital expenditure) decision:** the firm's long-term investment decision (lesson 35).
+- **Capital budgeting (capital expenditure) decision:** the firm's long-term investment decision ([[engineering-economics/35-capital-budgeting-1|lesson 35]]).
 - **Assets** are grouped as current assets (cash, accounts receivable, inventory, prepaid expenses), fixed assets and investment assets. "Recurrent asset" is not a category.
 - **Divestment:** cutting back or selling off part of an operation.
 - **Total sales:** the full value of goods or services sold to third parties (cash plus credit).
@@ -160,9 +160,9 @@ These appear in the 2017/2018 multiple-choice questions.
 ## Terms from the capital-budgeting side 2
 <!-- bite: b420edae-8664-4aa8-a5d4-9db7fa29d3a8 -->
 
-- **Time preference for money:** a person offered ₦1,000,000 now or later prefers it now, because money has time value (lesson 04).
-- **Internal rate of return:** the rate that equates the present value of cash inflows with the present value of cash outflows (lesson 13).
-- **Two criteria that fully recognise the timing of cash flows:** net present value and internal rate of return. The accounting rate of return and the payback period do not (lessons 14 and 18).
+- **Time preference for money:** a person offered ₦1,000,000 now or later prefers it now, because money has time value ([[engineering-economics/04-time-value-of-money-1|lesson 04]]).
+- **Internal rate of return:** the rate that equates the present value of cash inflows with the present value of cash outflows ([[engineering-economics/13-comparing-alternatives-3|lesson 13]]).
+- **Two criteria that fully recognise the timing of cash flows:** net present value and internal rate of return. The accounting rate of return and the payback period do not ([[engineering-economics/14-comparing-alternatives-4|lesson 14]] and [[engineering-economics/18-depreciation-4|lesson 18]]).
 
 That's the whole course. Part 9 has taken you from "should we spend this money?" to "how do we run the project once we do?". The [[engineering-economics/geg-501-question-bank|question bank]] is the best next step: try every past question closed-book.
 
@@ -183,7 +183,7 @@ That's the whole course. Part 9 has taken you from "should we spend this money?"
 <!-- bite: a532a71f-e942-49b8-9f28-7ef8da6672dd -->
 
 - **Charts show the plan, not the ground.** Gantt bars assume durations that weather, deliveries and people then revise. Replan on variance (worked example 3), or the chart becomes decoration.
-- **A charter authorises; it does not fund or staff.** Authority on paper still needs the financing phase (lesson 35) and qualified people (staffing role) behind it.
+- **A charter authorises; it does not fund or staff.** Authority on paper still needs the financing phase ([[engineering-economics/35-capital-budgeting-1|lesson 35]]) and qualified people (staffing role) behind it.
 - **Contract risk allocation cuts both ways.** Worked example 4's fixed-price loss tempts corner-cutting; cost-plus tempts cost inflation. Neither type removes the overrun — it only assigns it.
 
 ## Check your understanding
@@ -328,6 +328,6 @@ You can describe the planning and control tools, the project manager's roles, th
 
 **Level:** Beginner. **Covers:** planning/scheduling/control tools, monitoring and evaluation, the manager's roles and communication, the charter, contract types and the 2017/2018 capital-budgeting terms, in four traced worked examples (hostel WBS pictured, the same hostel on a Gantt chart with its 8-week critical chain, a ₦1,500,000 monitoring variance found live, and a ₦6,000,000 overrun priced under fixed-price against cost-plus), with pitfalls and limits bites and three added quiz questions. The lesson closes the subject, handing off to the question bank as its final bite directs.
 
-**Where it sits:** lesson 38 of 38, part 2 of 2 on projects, and the end of the course.
+**Where it sits:** part 2 of 2 on projects, and the end of the course.
 
 **Source:** general knowledge, from section 14.3 of the author's GEG 501 note, written for the 2017/2018 paper. The descriptions of who carries the risk under each contract type were added for this lesson.

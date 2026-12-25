@@ -24,7 +24,7 @@ After this lesson you will be able to:
 
 If a reviewer gave your CV ten seconds, what would they remember?
 
-Your LinkedIn is a page people find; your CV is a page you send. Often the first reader is software: an applicant tracking system (ATS, from lesson 01) that screens CVs for the words in the advert before a person sees them. So a CV has two readers, a machine and a busy person, and it has to pass both.
+Your LinkedIn is a page people find; your CV is a page you send. Often the first reader is software: an applicant tracking system (ATS, from [[job-search/01-what-reviewers-see|lesson 01]]) that screens CVs for the words in the advert before a person sees them. So a CV has two readers, a machine and a busy person, and it has to pass both.
 
 ## Think of it like this
 <!-- bite: fc3577f0-8660-4dea-bf1b-41603b8c7870 -->
@@ -59,7 +59,7 @@ This lesson covers his picks, in our words. The original post is worth reading i
 
 ![What goes on your CV and what stays off: six of each, from a professional email and outcomes with numbers to leaving off photos and buzzwords](images/js-cv-keep-cut.svg)
 
-Most of this you already know from lessons 07 and 08. The CV is the same story, cut down to one page and sent to someone.
+Most of this you already know from [[job-search/07-your-linkedin-profile-1|lesson 07]] and [[job-search/08-your-linkedin-profile-2|lesson 08]]. The CV is the same story, cut down to one page and sent to someone.
 
 ## The basics: contact details
 <!-- bite: 9efb134c-4cb9-45ac-9481-dbd8e7bf04a7 -->
@@ -71,7 +71,7 @@ Most of this you already know from lessons 07 and 08. The CV is the same story, 
 ## Outcomes, numbers, and only what's relevant
 <!-- bite: 5fc045a2-2c32-40f4-b009-f187b4490f62 -->
 
-The rules from lesson 08 apply here too:
+The rules from [[job-search/08-your-linkedin-profile-2|lesson 08]] apply here too:
 
 1. **Outcomes, not duties.** The reviewer already knows what your job title involves. What they want to know is how you stand out. "Generated leads through cold calling" describes the job. "Beat the monthly target by 20% for five months running" describes you.
 2. **Numbers where you can.** "Managed a client's Facebook ads, raising the return on ad spend from 42% to 65%" beats "Managed a client's Facebook ads".
@@ -97,14 +97,14 @@ The rules from lesson 08 apply here too:
 
 **Proofread everything.** Typos are a red flag on anything with your name on it: the CV, your LinkedIn, your portfolio, every message.
 
-**Follow up on your applications.** Lesson 27 covers how; staying in the reviewer's mind is part of the work.
+**Follow up on your applications.** [[job-search/27-handling-replies|Lesson 27]] covers how; staying in the reviewer's mind is part of the work.
 
 ## Don't spray and pray
 <!-- bite: edb6d3c2-c13e-4d30-8e9c-181a1320e527 -->
 
 ![Five tailored applications a day on 20 working days makes 100 in a month](images/js-five-a-day.svg)
 
-Most job seekers send dozens of applications a day. Lesson 01 showed why that fails. You're better off choosing the best few each day and tailoring each one.
+Most job seekers send dozens of applications a day. [[job-search/01-what-reviewers-see|Lesson 01]] showed why that fails. You're better off choosing the best few each day and tailoring each one.
 
 He suggests **three to five a day**. At five a day over 20 working days, that's $5 \times 20 = 100$ tailored applications in a month. Out of 100 done properly, he expects at least a few opportunities, and hopes for interviews or conversations in double figures.
 
@@ -116,14 +116,14 @@ Whether to tailor your CV for every single application is a matter of taste. His
 1. **Keep one main CV for your target role**, with the tools and skills that apply in most adverts for it. Your plan makes this possible: you know the role.
 2. **When an advert stresses a few particular things,** add them. With an AI assistant, that takes minutes: you ask it to help you make the edit, not to think for you.
 
-There's a second reason to tailor: the screening system. If an advert asks for a tool and your CV never names it, a machine can reject you before a person ever reads it. Lessons 13 and 16 show how to read an advert closely.
+There's a second reason to tailor: the screening system. If an advert asks for a tool and your CV never names it, a machine can reject you before a person ever reads it. [[job-search/13-advertised-roles-2|Lesson 13]] and [[job-search/16-working-out-what-a-company-needs-1|lesson 16]] show how to read an advert closely.
 
 ## Link everything together
 <!-- bite: 1f625042-c563-4ddd-8510-0a9e507781e4 -->
 
 Put links to your LinkedIn and portfolio on your CV, your portfolio on your LinkedIn, and your LinkedIn on your portfolio.
 
-A reviewer who's curious can click through to see more, and more proof makes the decision easier (principle 3, lesson 02). It also makes rule 3 from lesson 07 easy to check: one story, everywhere.
+A reviewer who's curious can click through to see more, and more proof makes the decision easier (principle 3, [[job-search/02-the-six-principles-1|lesson 02]]). It also makes rule 3 from [[job-search/07-your-linkedin-profile-1|lesson 07]] easy to check: one story, everywhere.
 
 ## Tracking who opens it
 <!-- bite: 4e4a19bd-a463-4fe0-8714-19a20159d6ec -->
@@ -251,7 +251,7 @@ You can say what a CV is for, what goes on it and what stays off, why tailored a
 ## About this lesson
 <!-- bite: 017501c3-7191-4a10-9f6e-dd5cfcde9641 -->
 
-- **Level:** beginner. Lesson 09 of [[job-search/index|Job Search]], part 3 (profile).
+- **Level:** beginner. Part of [[job-search/index|Job Search]], part 3 (profile).
 - **Source:** A Timmy's job search video, Module 3: his walk through a Reddit post of CV tips by someone who says they reviewed over a thousand CVs, with his own agreements and disagreements (tailoring, hobbies, view-time tracking), plus his three-to-five-a-day and 100-a-month figures and the advice to link profiles together. The 20% and 42%-to-65% examples are the post's, as he reads them. The buka picture, the 20-working-day arithmetic and the quiz examples are ours. The post itself isn't copied.
 - **Pictures:** made by `scripts/diagrams/jobsearch.py`, which asserts $5 \times 20 = 100$.
 - **Written:** 2026-12-15, in our own words from the video.

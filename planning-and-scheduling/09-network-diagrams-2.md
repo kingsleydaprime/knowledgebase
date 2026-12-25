@@ -36,12 +36,12 @@ Both pictures carry the same logic, and both give the same critical path. They d
 
 1. **The activity.** AOA draws it as an arrow. AON draws it as a box.
 2. **What the circles and arrows mean.** In AOA the circles are events and each activity is named by its start and end event, like 2-5. In AON the arrows only show dependency.
-3. **Dummy activities.** AOA often needs them: a dashed arrow of zero duration that keeps the logic right. AON never needs them. Lesson 10 is all about these.
-4. **Relationships.** AOA shows only "finish, then start". AON can show all four precedence relationships of lessons 12 and 13.
+3. **Dummy activities.** AOA often needs them: a dashed arrow of zero duration that keeps the logic right. AON never needs them. [[planning-and-scheduling/10-network-diagrams-3|Lesson 10]] is all about these.
+4. **Relationships.** AOA shows only "finish, then start". AON can show all four precedence relationships of [[planning-and-scheduling/12-precedence-relationships-1|lesson 12]] and [[planning-and-scheduling/13-precedence-relationships-2|lesson 13]].
 
 Both methods are in common use, so you need to draw and read either.
 
-The fence happened to need no dummies. Many networks do, and they confuse people more than anything else in AOA, so lesson 10 takes them slowly.
+The fence happened to need no dummies. Many networks do, and they confuse people more than anything else in AOA, so [[planning-and-scheduling/10-network-diagrams-3|lesson 10]] takes them slowly.
 
 ## Worked example 1: the same fence in arrows (AOA)
 <!-- bite: 916483da-2bef-424a-b05e-4aa649107100 -->
@@ -91,16 +91,16 @@ A and B both leave event 1. Number left to right so every arrow goes from a smal
 
 1. **Giving an event a duration.** Events are instants. Only activities take time.
 2. **Drawing an arrow for every pair that happen in sequence.** Only draw an arrow from an activity's *immediate* predecessors. F waits for D and E, not for A as well.
-3. **Event numbers going backwards.** In AOA, number so every arrow goes from a smaller to a larger number; it makes the passes in lesson 16 much easier.
-4. **Adding parallel branches together.** B ($2$ days) and C ($1$ day) both follow A, but they run side by side; the path through B is not $3 + 2 + 1$ days of waiting. Sum along one chain at a time, as in worked example 1 of lesson 08.
+3. **Event numbers going backwards.** In AOA, number so every arrow goes from a smaller to a larger number; it makes the passes in [[planning-and-scheduling/16-critical-path-method-3|lesson 16]] much easier.
+4. **Adding parallel branches together.** B ($2$ days) and C ($1$ day) both follow A, but they run side by side; the path through B is not $3 + 2 + 1$ days of waiting. Sum along one chain at a time, as in worked example 1 of [[planning-and-scheduling/08-network-diagrams-1|lesson 08]].
 5. **Naming an AOA activity by its letter in a table.** AOA tables use the event pair — B is activity 2-3 — because the passes are computed event by event (worked example 1).
 6. **Hanging every activity off Start.** Only activities with no predecessor leave Start; the rest enter from their predecessors' boxes. A Start with eight arrows says nothing about order.
 
 ## Limits: what a network diagram does not yet say
 <!-- bite: fed726fd-891c-4770-a80e-6919a93ea430 -->
 
-- **Every arrow here means finish-then-start.** That is the only logic AOA can draw, and the plain meaning in these first AON pictures. Jobs that may start before their predecessor finishes need the precedence relationships of lessons 12 and 13.
-- **A path sum is not yet a schedule.** Worked examples find the longest chain, but they do not compute earliest and latest times, float, or which activities may slip. That calculation is the critical path method, lessons 14 to 18.
+- **Every arrow here means finish-then-start.** That is the only logic AOA can draw, and the plain meaning in these first AON pictures. Jobs that may start before their predecessor finishes need the precedence relationships of [[planning-and-scheduling/12-precedence-relationships-1|lesson 12]] and [[planning-and-scheduling/13-precedence-relationships-2|lesson 13]].
+- **A path sum is not yet a schedule.** Worked examples find the longest chain, but they do not compute earliest and latest times, float, or which activities may slip. That calculation is the critical path method, [[planning-and-scheduling/14-critical-path-method-1|lesson 14]] to [[planning-and-scheduling/18-critical-path-method-5|lesson 18]].
 - **Logic says nothing about workers.** A network can show two activities running side by side before anyone asks whether one crew can do both. Fitting the plan to real resources is part 7, and it can lengthen the project the network promised.
 
 ## Check your understanding
@@ -166,6 +166,6 @@ You can draw a project as arrows, name each activity by its events, and say how 
 
 **Level:** Beginner. **Covers:** activity on arrow (the arrow diagramming method), naming activities by event pairs, path lengths summed along arrows, the differences between AOA and AON, common drawing mistakes, and what a network diagram does not yet say.
 
-**Where it sits:** lesson 9 of 43, in part 3 (network diagrams). Part 2 of 3 on network diagrams.
+**Where it sits:** in part 3 (network diagrams). Part 2 of 3 on network diagrams.
 
 **Source:** the author's own SSG 513 study notes, section 3, and Class Exercise 2. The diagrams come from `scripts/diagrams/planning_scheduling.py`. Split from Network Diagrams 1 on 2026-12-16; its sections keep their bite ids and its quiz questions keep their ids, with one new path-length question added. The lesson exercise is Class Exercise 1 (AOA half); its picture is checked by `class_exercises()` in the same script.

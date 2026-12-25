@@ -287,4 +287,4 @@ You know what each library checks, and you know to ask of any library: does it b
 <!-- bite: 3ec072e7-6f64-4755-896c-089f9add7cb0 -->
 
 - **Not run yet:** written on 2026-12-22 from the docs for actix-web 4, sqlx 0.9, Diesel 2.4 and SeaORM 2.0. Check that all three last-plate snippets compile and return the price, then nothing, and load-test Diesel with and without `web::block`. The limits are asserted in `scripts/diagrams/backend_orm.py`, and real servers reach less.
-- **Level:** Intermediate. Lesson 014 of [[backend/frameworks/actix-web/index|Actix Web]]. Covers sqlx, Diesel and SeaORM, the last plate in each, and blocking calls on Actix workers.
+- **Level:** Intermediate. Part of [[backend/frameworks/actix-web/index|Actix Web]]. Covers sqlx, Diesel and SeaORM, the last plate in each, and blocking calls on Actix workers.

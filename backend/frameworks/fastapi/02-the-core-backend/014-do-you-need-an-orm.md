@@ -11,7 +11,7 @@ id: 20bd0ca4-aef0-4262-b727-bd5cc520c145
 
 You should have finished [[backend/frameworks/fastapi/02-the-core-backend/011-data-with-postgres-1|Data with PostgreSQL 1]], [[backend/frameworks/fastapi/02-the-core-backend/012-data-with-postgres-2|Data with PostgreSQL 2]] and [[backend/frameworks/fastapi/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]]: tables, a pool, hand-written repositories behind their protocols, a transaction and the last-plate race all working.
 
-The main track continues at Transactions and Isolation 1 (015) with the asyncpg repositories you already have. The optional lessons after this one (014a–014d) build the alternatives. Take them in any order or skip them; each one starts from where lesson 013 left you.
+The main track continues at Transactions and Isolation 1 (015) with the asyncpg repositories you already have. The optional lessons after this one (014a–014d) build the alternatives. Take them in any order or skip them; each one starts from where [[backend/frameworks/fastapi/02-the-core-backend/013-data-with-postgres-3|lesson 013]] left you.
 
 After this lesson you will be able to:
 
@@ -31,7 +31,7 @@ Think of it like washing plates. Right now Mama Put washes every plate by hand: 
 ## Where we stopped
 <!-- bite: ae67aac7-cd6a-4bc3-8025-42d1539c4219 -->
 
-Lesson 013 left the Mama Put API on Postgres: an asyncpg pool built in the lifespan, two hand-written repositories behind the `MenuRepository` and `OrdersRepository` protocols, a transaction that takes portions and writes the order, and the last plate going to exactly one customer. Everything above the repositories — services, routes, handlers responding in the problem shape — never learned that Postgres exists. Hold on to that. It is the whole reason an ORM detour is cheap from here. [[backend/frameworks/fastapi/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]] already ended with this question in one paragraph; this lesson answers it, and the four optional ones after it build the answer.
+[[backend/frameworks/fastapi/02-the-core-backend/013-data-with-postgres-3|Lesson 013]] left the Mama Put API on Postgres: an asyncpg pool built in the lifespan, two hand-written repositories behind the `MenuRepository` and `OrdersRepository` protocols, a transaction that takes portions and writes the order, and the last plate going to exactly one customer. Everything above the repositories — services, routes, handlers responding in the problem shape — never learned that Postgres exists. Hold on to that. It is the whole reason an ORM detour is cheap from here. [[backend/frameworks/fastapi/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]] already ended with this question in one paragraph; this lesson answers it, and the four optional ones after it build the answer.
 
 ## Terms used in this lesson
 <!-- bite: cf72a214-499d-4527-9453-acd13e5e3d10 -->
@@ -64,12 +64,12 @@ Be honest about the wins, because they are real:
 ## What it costs you
 <!-- bite: 52676749-5e4f-4f21-a115-26303bef1537 -->
 
-1. **SQL you didn't write and can't easily see.** The queries that matter most here — the guarded `UPDATE` from lesson 013, a careful join, anything that must use an index — are exactly where generated SQL gets in the way. The fix is its query log (good) and its escape hatch (also good, but now you maintain two styles).
+1. **SQL you didn't write and can't easily see.** The queries that matter most here — the guarded `UPDATE` from [[backend/frameworks/fastapi/02-the-core-backend/013-data-with-postgres-3|lesson 013]], a careful join, anything that must use an index — are exactly where generated SQL gets in the way. The fix is its query log (good) and its escape hatch (also good, but now you maintain two styles).
 2. **N+1 with a smile.** `order.dish` in a loop reads beautifully in sync code and sends a query per order. ORMs make the expensive thing the easy thing; production teams turn the query log on in development and count.
-3. **Magic that fights back.** Updates that silently ignore unset fields, defaults applied somewhere you didn't expect, errors translated into exception types you must learn (SQLAlchemy wraps the asyncpg error; Tortoise wraps it again — lessons 014a and 014c each build the one conversion back to our domain errors). Every ORM has a list of these; the skill is knowing yours.
+3. **Magic that fights back.** Updates that silently ignore unset fields, defaults applied somewhere you didn't expect, errors translated into exception types you must learn (SQLAlchemy wraps the asyncpg error; Tortoise wraps it again — [[backend/frameworks/fastapi/02-the-core-backend/014a-sqlalchemy-1-the-menu-store|lesson 014a]] and [[backend/frameworks/fastapi/02-the-core-backend/014c-tortoise-1-the-menu-store|lesson 014c]] each build the one conversion back to our domain errors). Every ORM has a list of these; the skill is knowing yours.
 4. **Lock-in.** Your schema now lives in model classes, your queries in their builders. Leaving means rewriting every repository — the same repositories you were trying to save work in.
 5. **A second pool, potentially.** SQLAlchemy runs its own async engine and connection pool, separate from the asyncpg pool the main track built. Mixing styles during a migration means two pools against one database; the connection budget has to count both. (Tortoise, built on asyncpg, likewise owns its connections.)
-6. **A second migration history.** Mama Put already migrated with the runner from lesson 011. Adopting an ORM's migrations without a plan gives you two histories describing one database. Pick one owner deliberately — **these detours keep the lesson-011 runner as the owner in both pairs**, and say so out loud in 014b and 014d.
+6. **A second migration history.** Mama Put already migrated with the runner from [[backend/frameworks/fastapi/02-the-core-backend/011-data-with-postgres-1|lesson 011]]. Adopting an ORM's migrations without a plan gives you two histories describing one database. Pick one owner deliberately — **these detours keep the lesson-011 runner as the owner in both pairs**, and say so out loud in 014b and 014d.
 
 ## The async twists
 <!-- bite: 94b9fe7d-a2ca-4e91-ab61-f8fa7d6e0acc -->
@@ -85,7 +85,7 @@ Tortoise sidesteps the first two twists by being async all the way down (queryse
 ## The three choices, in plain words
 <!-- bite: c5e958ca-f624-473c-a667-92e196366040 -->
 
-**Staying on asyncpg raw SQL** is not a failure mode. It is what lessons 011–013 built, it is common in production FastAPI, and for an API with a handful of repositories it is usually the right amount of machinery. You keep full sight of every query — and in Python, unlike Axum's sqlx, nothing checks your hand-written SQL against the schema at all. That is the honest price list, in both directions.
+**Staying on asyncpg raw SQL** is not a failure mode. It is what [[backend/frameworks/fastapi/02-the-core-backend/011-data-with-postgres-1|lesson 011]]–[[backend/frameworks/fastapi/02-the-core-backend/013-data-with-postgres-3|lesson 013]] built, it is common in production FastAPI, and for an API with a handful of repositories it is usually the right amount of machinery. You keep full sight of every query — and in Python, unlike Axum's sqlx, nothing checks your hand-written SQL against the schema at all. That is the honest price list, in both directions.
 
 **SQLAlchemy** is the ecosystem's centre of gravity: Core (typed SQL expressions you still write) under an ORM (sessions, models, relationships). Its async support is real but bridged (above), its tooling is the deepest in Python, and its escape hatch, `text()` with named binds, is respectable SQL. **014a–014b** build it, Core first, ORM where it earns its keep.
 
@@ -114,7 +114,7 @@ Two habits separate teams who get value from an ORM from teams who get bitten: t
 |---|---|---|---|
 | You write | every query, `$1` placeholders | Core expressions, or ORM model calls | method calls on models (`Dish.all()`, `.filter(...)`) |
 | Schema lives in | SQL migrations; models must match by hand | `Table` objects / mapped classes you maintain | `Model` classes you maintain |
-| Migrations | lesson 011's runner | yours, unless you adopt Alembic | yours, unless you adopt aerich |
+| Migrations | [[backend/frameworks/fastapi/02-the-core-backend/011-data-with-postgres-1\|lesson 011]]'s runner | yours, unless you adopt Alembic | yours, unless you adopt aerich |
 | Relations | joins you write | `selectinload`, `joinedload` | `prefetch_related`, `fetch_related` |
 | Escape hatch | it is all escape hatch | `text()` with named binds | the connection's raw query methods |
 | Async, in FastAPI | yes, native | yes, via the greenlet bridge | yes, native (built on asyncpg) |
@@ -122,11 +122,11 @@ Two habits separate teams who get value from an ORM from teams who get bitten: t
 ## Common mistakes
 <!-- bite: 17a682a2-baa1-4fe1-a619-e099ef54ba6b -->
 
-1. **Adopting an ORM before feeling any pain.** You cannot judge generated SQL you have never had to write. Finish lesson 013 first — which you have.
+1. **Adopting an ORM before feeling any pain.** You cannot judge generated SQL you have never had to write. Finish [[backend/frameworks/fastapi/02-the-core-backend/013-data-with-postgres-3|lesson 013]] first — which you have.
 2. **Letting ORM types leak past the repository.** If a service can see a SQLAlchemy row mapping or a Tortoise model instance, the protocol stopped protecting you. Map at the boundary, as `to_dish` does in 014a and 014c.
 3. **Lazy-loading relationships in async code.** It is not merely slow with SQLAlchemy — it raises. Ask for related rows up front, every time.
-4. **Building raw SQL by string pasting inside the escape hatch.** `text()` with named binds and Tortoise's raw methods still parameterise for you; f-stringing a customer's text into the statement rebuilds the SQL injection from lesson 012 inside your shiny new ORM.
-5. **Two migration histories.** Decide who owns the schema from now on — lesson 011's runner or the ORM's tool — and say so in the project. The next four lessons show both, on tables that already exist, and keep the runner's.
+4. **Building raw SQL by string pasting inside the escape hatch.** `text()` with named binds and Tortoise's raw methods still parameterise for you; f-stringing a customer's text into the statement rebuilds the SQL injection from [[backend/frameworks/fastapi/02-the-core-backend/012-data-with-postgres-2|lesson 012]] inside your shiny new ORM.
+5. **Two migration histories.** Decide who owns the schema from now on — [[backend/frameworks/fastapi/02-the-core-backend/011-data-with-postgres-1|lesson 011]]'s runner or the ORM's tool — and say so in the project. The next four lessons show both, on tables that already exist, and keep the runner's.
 6. **Believing the ORM prevents N+1.** It prevents *writing* the join by hand. Counting the queries is still your job ([[backend/05-database-internals/11-orms-and-n-plus-1/index|ORMs and N+1]]).
 
 ## Check your understanding
@@ -158,7 +158,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The hybrid: ORM for plain work, the escape hatch for the queries that matter. And the escape hatches here (`text()` named binds, Tortoise's raw methods) still parameterise — pasting values in is the injection from lesson 012.
+   The hybrid: ORM for plain work, the escape hatch for the queries that matter. And the escape hatches here (`text()` named binds, Tortoise's raw methods) still parameterise — pasting values in is the injection from [[backend/frameworks/fastapi/02-the-core-backend/012-data-with-postgres-2|lesson 012]].
 
    </details>
 
@@ -203,7 +203,7 @@ Audit your own asyncpg repositories before choosing anything:
 ## Before moving on
 <!-- bite: be944e55-83ff-4178-ba74-79fc8289c25a -->
 
-You have a spectrum, switch/stay signals, the async twists, and the hybrid picture. The four optional lessons after this one prove the "what does not change" claim twice, first with SQLAlchemy (014a–014b), then with Tortoise (014c–014d) — each behind the same repository protocols, each forced to face the last plate, and each keeping lesson 011's migration runner as the schema's owner.
+You have a spectrum, switch/stay signals, the async twists, and the hybrid picture. The four optional lessons after this one prove the "what does not change" claim twice, first with SQLAlchemy (014a–014b), then with Tortoise (014c–014d) — each behind the same repository protocols, each forced to face the last plate, and each keeping [[backend/frameworks/fastapi/02-the-core-backend/011-data-with-postgres-1|lesson 011]]'s migration runner as the schema's owner.
 
 **Next:** [[backend/frameworks/fastapi/02-the-core-backend/015-transactions-and-isolation-1|Transactions and Isolation 1]]. **Optional detour, anytime:** [[backend/frameworks/fastapi/02-the-core-backend/014a-sqlalchemy-1-the-menu-store|Optional 014a: SQLAlchemy 1]].
 
@@ -219,4 +219,4 @@ You have a spectrum, switch/stay signals, the async twists, and the hybrid pictu
 <!-- bite: fd5bda94-5dab-4995-b770-d12395761b42 -->
 
 - **Not run yet:** written on 2026-12-13 without executing code (this lesson changes no code; the Practice audit is the learner's to run). Follow the optional arc in your Mama Put project, fix whatever the run shows in the lessons, then delete this line.
-- **Level:** Intermediate. Lesson 14 in [[backend/frameworks/fastapi/index|FastAPI]], taken after Data with PostgreSQL 3 (013); the optional lessons 014a–014d fork after it, and the main track continues at 015 with the asyncpg repositories. Written against the asyncpg and PostgreSQL 17 setup of lessons 011–013. Library versions for the following lessons (SQLAlchemy with its asyncio extra, Tortoise ORM) are pinned in their own "About this lesson" sections; check your installed versions against their docs if a name has moved.
+- **Level:** Intermediate. Part of [[backend/frameworks/fastapi/index|FastAPI]], taken after Data with PostgreSQL 3 (013); the optional [[backend/frameworks/fastapi/02-the-core-backend/014a-sqlalchemy-1-the-menu-store|lesson 014a]]–[[backend/frameworks/fastapi/02-the-core-backend/014d-tortoise-2-orders-relations-and-raw-sql|lesson 014d]] fork after it, and the main track continues at 015 with the asyncpg repositories. Written against the asyncpg and PostgreSQL 17 setup of [[backend/frameworks/fastapi/02-the-core-backend/011-data-with-postgres-1|lesson 011]]–[[backend/frameworks/fastapi/02-the-core-backend/013-data-with-postgres-3|lesson 013]]. Library versions for the following lessons (SQLAlchemy with its asyncio extra, Tortoise ORM) are pinned in their own "About this lesson" sections; check your installed versions against their docs if a name has moved.

@@ -476,7 +476,7 @@ Look at the fourth program in the first group: `{ let x = "rice"; … }` inside 
 
 In many languages, "nothing" may hide in every name. Then every line must fear it. The man who added this idea to a language in 1965, Tony Hoare, later called it his "billion-dollar mistake".
 
-In our Suya, if a name says `number`, there's a number in it. Full stop. The bad side: sometimes you really don't know the price yet, and we give you no way to say so. Rust has `Option` for that. We'll come back to it in lesson 5.
+In our Suya, if a name says `number`, there's a number in it. Full stop. The bad side: sometimes you really don't know the price yet, and we give you no way to say so. Rust has `Option` for that. We'll come back to it in [[builds/static-language-in-rust/05-what-is-left-and-the-price/index|lesson 5]].
 
 ## Your project so far
 <!-- bite: 8d219e94-db48-4915-8db5-3d21a89e4abb -->

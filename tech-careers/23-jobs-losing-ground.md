@@ -57,7 +57,7 @@ The US Bureau of Labor Statistics projects, from 2025 to 2035:
 ## 1. What the numbers show: adverts
 <!-- bite: 30eb0df5-a65d-47a2-97af-c4218bca52d9 -->
 
-Job adverts tell the same story faster. Indeed Hiring Lab found that from early 2020 to early 2025, adverts for **web, iOS, Android, Java and .NET developers** fell **by more than 60%** in the US, worse than software engineering overall (lessons 03 and 04).
+Job adverts tell the same story faster. Indeed Hiring Lab found that from early 2020 to early 2025, adverts for **web, iOS, Android, Java and .NET developers** fell **by more than 60%** in the US, worse than software engineering overall ([[tech-careers/03-frontend-developer-and-design-engineer|lesson 03]] and [[tech-careers/04-mobile-developer|lesson 04]]).
 
 ## 2. The shrinking jobs, one by one
 <!-- bite: f7891d65-8b3d-48f6-a8f7-94b7d17f52a4 -->
@@ -94,7 +94,7 @@ For Nigeria this matters: many people in bank branch, clerical and admin jobs ar
 You'll see confident numbers about shrinking jobs online. Some we couldn't find a source for:
 
 - "Developer relations lost a third of its workforce in two years." No count found.
-- "Front-end developer adverts fell 67%." Comes from press coverage that doesn't give its time window (lesson 03).
+- "Front-end developer adverts fell 67%." Comes from press coverage that doesn't give its time window ([[tech-careers/03-frontend-developer-and-design-engineer|lesson 03]]).
 
 Neither is used here as fact. When a number has no source you can read, treat it as an opinion.
 
@@ -140,7 +140,7 @@ Neither is used here as fact. When a number has no source you can read, treat it
 
    <details><summary>Answer</summary>
 
-   Test automation or QA engineering (writing automatic tests), or AI evaluation, building evals for AI features (lesson 09).
+   Test automation or QA engineering (writing automatic tests), or AI evaluation, building evals for AI features ([[tech-careers/09-ai-engineer|lesson 09]]).
 
    </details>
 
@@ -172,7 +172,7 @@ You can name the shrinking tech jobs, explain the pattern they share, read the B
 ## About this lesson
 <!-- bite: 95cf4bce-80dd-4f34-8345-d4cfbd86e547 -->
 
-- **Level:** beginner. Lesson 23 of [[tech-careers/index|Tech Careers]].
+- **Level:** beginner. Part of [[tech-careers/index|Tech Careers]].
 - **Sources:** US Bureau of Labor Statistics, *Occupational Outlook Handbook*, 2025–35 edition: [Computer Programmers](https://www.bls.gov/ooh/computer-and-information-technology/computer-programmers.htm) (−7%), [Network and Computer Systems Administrators](https://www.bls.gov/ooh/computer-and-information-technology/network-and-computer-systems-administrators.htm) (−4%), [Software Developers, Quality Assurance Analysts, and Testers](https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm) (developers +10%, QA analysts and testers +6%). Indeed Hiring Lab, [*The US Tech Hiring Freeze Continues*](https://www.hiringlab.org/2025/07/30/the-us-tech-hiring-freeze-continues/), 30 July 2025. World Economic Forum, [*Future of Jobs Report 2025*](https://www.weforum.org/publications/the-future-of-jobs-report-2025/in-full/2-jobs-outlook/) (clerical roles among the fastest declining; 170 million created and 92 million displaced by 2030). Checked 2026-12-09.
 - **Not checked:** DevRel workforce losses (no count found); the "front-end −67%" figure (no time window). Both named as unchecked in the lesson.
 - **Pictures:** made by `scripts/diagrams/careers.py`.

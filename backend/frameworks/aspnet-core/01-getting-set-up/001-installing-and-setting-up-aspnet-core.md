@@ -26,7 +26,7 @@ This lesson installs and sets up only. It builds no Mama Put endpoint; [[backend
 ## What setting up ASP.NET Core is
 <!-- bite: b3854867-e6c7-453e-aad1-fe9872b1e949 -->
 
-Lesson 000 told you what ASP.NET Core is and left you with nothing installed. So what do you need on your computer before the first line of Mama Put's code can run? You install the SDK, which compiles and runs C#, generate one project folder for Mama Put, and pull the PostgreSQL image the data lessons will use — and after each piece, a one-command check says "this works" instead of leaving you to discover a missing tool in the middle of lesson 003.
+[[backend/frameworks/aspnet-core/01-getting-set-up/000-introduction|Lesson 000]] told you what ASP.NET Core is and left you with nothing installed. So what do you need on your computer before the first line of Mama Put's code can run? You install the SDK, which compiles and runs C#, generate one project folder for Mama Put, and pull the PostgreSQL image the data lessons will use — and after each piece, a one-command check says "this works" instead of leaving you to discover a missing tool in the middle of [[backend/frameworks/aspnet-core/02-the-core-backend/003-routing|lesson 003]].
 
 Two rules run through this whole lesson. First, **no .NET version number is pinned here**: you install the current LTS (long-term support) line, record the exact version your check prints, and build on that. Second, **no editor is named**: whichever editor you already use for the C# course is the right one here. Where the sibling subjects pin a version (Express pins Node 24 LTS; Spring Boot pins Java 21 LTS), this subject records yours instead of inventing one.
 
@@ -35,7 +35,7 @@ Two rules run through this whole lesson. First, **no .NET version number is pinn
 
 Think of opening a new food stall. Before you can cook, the gas must light, the water must run, the counter must be wiped, and the fridge must be cold. You check each one separately, because "the stall is ready" is four facts, not one.
 
-**Where the analogy stops working.** A stall's checks are senses; these checks are commands whose printed answers you record. The record matters: when lesson 012 pins a PostgreSQL image tag and a database, "the version my machine printed in lesson 001" is part of how you know whether something changed.
+**Where the analogy stops working.** A stall's checks are senses; these checks are commands whose printed answers you record. The record matters: when [[backend/frameworks/aspnet-core/02-the-core-backend/012-data-with-postgres-1|lesson 012]] pins a PostgreSQL image tag and a database, "the version my machine printed in lesson 001" is part of how you know whether something changed.
 
 ## Seeing the set-up
 <!-- bite: 332bf46d-e4f5-49c6-b821-4534da6c34de -->
@@ -59,7 +59,7 @@ The whole lesson as one picture: four pieces, each ending in its own check, befo
 ## Where we stopped
 <!-- bite: c7c25f14-2114-4e72-91b1-a40eb3a3d3fa -->
 
-After [[backend/frameworks/aspnet-core/01-getting-set-up/000-introduction|000 — Introduction to ASP.NET Core]] you could say what the subject builds and what comes next, and you had installed nothing. This lesson changes exactly that: tools installed, one generated project folder standing ready, and the first real code left for lesson 002.
+After [[backend/frameworks/aspnet-core/01-getting-set-up/000-introduction|000 — Introduction to ASP.NET Core]] you could say what the subject builds and what comes next, and you had installed nothing. This lesson changes exactly that: tools installed, one generated project folder standing ready, and the first real code left for [[backend/frameworks/aspnet-core/02-the-core-backend/002-aspnet-core-and-the-pipeline|lesson 002]].
 
 ## Step 1: install the .NET SDK, current LTS
 <!-- bite: f4902538-d7fb-404a-8318-ad84add63bf5 -->
@@ -117,7 +117,7 @@ curl -i http://localhost:<printed-port>/
 # should answer with an HTTP status line: the exact template answer is yours to record, not assumed here
 ```
 
-Then stop the app with Ctrl+C in its terminal. This check proves the whole chain — SDK compiles the template, the server starts, curl reaches it — without depending on what the template's sample answer happens to be on your LTS line. Whatever status and body your run shows, write them down: lesson 002 replaces the program, and your notes are how you will know the replacement changed only the program.
+Then stop the app with Ctrl+C in its terminal. This check proves the whole chain — SDK compiles the template, the server starts, curl reaches it — without depending on what the template's sample answer happens to be on your LTS line. Whatever status and body your run shows, write them down: [[backend/frameworks/aspnet-core/02-the-core-backend/002-aspnet-core-and-the-pipeline|lesson 002]] replaces the program, and your notes are how you will know the replacement changed only the program.
 
 **Done when** `dotnet run` started the app, curl reached it on the printed URL and got an HTTP answer, and Ctrl+C stopped it cleanly.
 
@@ -250,7 +250,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   $0$. This lesson installs and sets up only; the first Mama Put endpoint is lesson 002's work. The template's sample answer checked in step 4 is the template's, not an endpoint of ours.
+   $0$. This lesson installs and sets up only; the first Mama Put endpoint is [[backend/frameworks/aspnet-core/02-the-core-backend/002-aspnet-core-and-the-pipeline|lesson 002]]'s work. The template's sample answer checked in step 4 is the template's, not an endpoint of ours.
 
    </details>
 
@@ -335,6 +335,6 @@ Recording your own LTS version instead of printing a pinned one costs uniformity
 <!-- bite: 641dce43-da38-47f3-9524-338072472d26 -->
 
 - **Not run yet:** the lab hasn't been run — no .NET SDK exists on the authoring machine (`dotnet --version`: command not found), and nothing was installed, pulled or restored while writing, so the install sources, template output, printed URL, greeting and version lines here are what they should print, not what they printed. The first check for every shape is LIVE entry 167 in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`, checks first: SDK and template verification, then the first compile.
-- **Level:** Beginner. Lesson 001 of [[backend/frameworks/aspnet-core/index|ASP.NET Core]]: installing and setting up only, project folder ready for 002.
+- **Level:** Beginner. Part of [[backend/frameworks/aspnet-core/index|ASP.NET Core]]: installing and setting up only, project folder ready for 002.
 - **Pin handling, stated plainly:** the stub and index pin no .NET version, no editor, no template flag beyond `dotnet new webapi`, and no PostgreSQL image tag, so this lesson pins none either. It installs "the current LTS" and records three things from the learner's own machine: the SDK version line, the generated folder contents, and the pulled image reference. The numbers it does assert — 4 checked groups — are modelled in `scripts/diagrams/aspnet_batch1.py`, asserted before drawing.
-- **Sources:** this lesson's stub and the subject index (the four checked pieces, the `mama-put-api` name, the `dotnet new webapi` template named in the index's honest note), lesson 000, and the Express and Spring Boot 001 shapes for the check-per-piece structure.
+- **Sources:** this lesson's stub and the subject index (the four checked pieces, the `mama-put-api` name, the `dotnet new webapi` template named in the index's honest note), [[backend/frameworks/aspnet-core/01-getting-set-up/000-introduction|lesson 000]], and the Express and Spring Boot 001 shapes for the check-per-piece structure.

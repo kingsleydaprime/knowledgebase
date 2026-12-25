@@ -239,7 +239,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: 92d67d55-2814-4a72-b945-302c4d36120c -->
 
-You can compute DPMO, sigma level and RTY, describe DMAIC and DFSS, stack tolerances, use the Taguchi loss, and describe the Six Sigma organisation. **Next:** practise with the [[statistical-quality-control/ssg-432-question-bank|SSG 432 question bank]]. Lesson 12, on multivariate monitoring, is not written yet.
+You can compute DPMO, sigma level and RTY, describe DMAIC and DFSS, stack tolerances, use the Taguchi loss, and describe the Six Sigma organisation. **Next:** practise with the [[statistical-quality-control/ssg-432-question-bank|SSG 432 question bank]]. [[statistical-quality-control/12-multivariate-process-monitoring|Lesson 12]], on multivariate monitoring, is not written yet.
 
 ## Related
 <!-- bite: 25fb939e-83fc-4a47-944e-d4421a7b947f -->

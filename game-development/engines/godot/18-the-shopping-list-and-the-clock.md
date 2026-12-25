@@ -9,7 +9,7 @@ id: a9ea4b99-8847-407d-9f9c-4dbc5c23132b
 ## Before you start
 <!-- bite: e103eb8e-e4ea-44f6-a836-2148b79e2f3b -->
 
-You have lesson 17's market: Ada, crates, goat with selector, and `_on_goat_bumped()` printing. This lesson replaces that print with the penalty, and adds the HUD, the items and the exit.
+You have [[game-development/engines/godot/17-goats-that-find-their-way|lesson 17]]'s market: Ada, crates, goat with selector, and `_on_goat_bumped()` printing. This lesson replaces that print with the penalty, and adds the HUD, the items and the exit.
 
 After this lesson you will be able to:
 
@@ -24,7 +24,7 @@ What ends a round of Market Maze?
 
 ![The goat's behaviour and the round rules share one picture's worth of constants: 120 seconds, minus 10 per bump, items then exit](../../images/gd3-behaviour-tree.svg)
 
-Three states. **Shopping**: clock runs, items collect, goat bumps cost 10 s. **Won**: reached the exit with the full list. **Lost**: clock hit zero. Everything that can happen — item collected, exit entered, goat bumped, clock ticked — is a signal or a timer line arriving in `market.gd`, which owns the state, the remaining list, and the HUD text. The goat already runs home after a bump (lesson 17); the penalty is just Main listening properly.
+Three states. **Shopping**: clock runs, items collect, goat bumps cost 10 s. **Won**: reached the exit with the full list. **Lost**: clock hit zero. Everything that can happen — item collected, exit entered, goat bumped, clock ticked — is a signal or a timer line arriving in `market.gd`, which owns the state, the remaining list, and the HUD text. The goat already runs home after a bump ([[game-development/engines/godot/17-goats-that-find-their-way|lesson 17]]); the penalty is just Main listening properly.
 
 There are five items on the list, the exit is a green pad, and the clock starts at 120 seconds. These are the same rules as [[game-development/28-game-ai-2-behaviour-trees-and-utility|core lesson 28]].
 
@@ -33,8 +33,8 @@ There are five items on the list, the exit is a green pad, and the clock starts 
 
 1. **Round state**: Round state is the small enum — `SHOPPING`, `WON`, `LOST` — that gates every rule: the clock only ticks in `SHOPPING`, bumps only count in `SHOPPING`, the exit only wins with a complete list.
 2. **Area3D pickup**: An Area3D pickup is a trigger volume: `body_entered` fires when Ada walks in, the item announces `collected`, and frees itself. No collision response — she walks through and it vanishes.
-3. **HUD label**: A HUD label is a `Label` under a `CanvasLayer` (lesson 11). Time, list and message are three labels rewritten from state every change.
-4. **reload_current_scene**: Restarting by reloading the current scene rebuilds items, goat and clock from `market.txt` — the clean reset (lesson 11's `auto_start` static is not needed here; there is no title screen to skip).
+3. **HUD label**: A HUD label is a `Label` under a `CanvasLayer` ([[game-development/engines/godot/11-menus-the-hud-and-saving|lesson 11]]). Time, list and message are three labels rewritten from state every change.
+4. **reload_current_scene**: Restarting by reloading the current scene rebuilds items, goat and clock from `market.txt` — the clean reset ([[game-development/engines/godot/11-menus-the-hud-and-saving|lesson 11]]'s `auto_start` static is not needed here; there is no title screen to skip).
 
 ## Step 1: make item3d.tscn
 <!-- bite: a393ab58-f8f8-4b7e-9883-147a70444728 -->
@@ -76,7 +76,7 @@ func _on_body_entered(body: Node3D) -> void:
 ## Step 2: the HUD in market.tscn
 <!-- bite: e58b8027-3ad0-4a93-8c0d-f7f55496e503 -->
 
-Add a **CanvasLayer** named `UI` to `market.tscn` with three **Label** children: `TimeLabel` (offsets Left 8, Top 8, text "Time: 120"), `ListLabel` (offsets Left 8, Top 28), and `MessageLabel` (Anchors Preset Center, 480 × 24 around centre, Horizontal Alignment Center). Dark text colour as in lesson 11.
+Add a **CanvasLayer** named `UI` to `market.tscn` with three **Label** children: `TimeLabel` (offsets Left 8, Top 8, text "Time: 120"), `ListLabel` (offsets Left 8, Top 28), and `MessageLabel` (Anchors Preset Center, 480 × 24 around centre, Horizontal Alignment Center). Dark text colour as in [[game-development/engines/godot/11-menus-the-hud-and-saving|lesson 11]].
 
 **Done when** the three labels exist under `UI`.
 
@@ -103,14 +103,14 @@ var time_left := ROUND_SECONDS
 var remaining: Array[String] = []
 ```
 
-At the end of `_ready()` (after the goat placement), place items and exit and connect the goat properly, replacing lesson 17's print-only handler:
+At the end of `_ready()` (after the goat placement), place items and exit and connect the goat properly, replacing [[game-development/engines/godot/17-goats-that-find-their-way|lesson 17]]'s print-only handler:
 
 ```gdscript
 	_place_items()
 	_place_exit()
 ```
 
-(The goat's `bumped` connection from lesson 17 stays as it is — one connection. Connecting it again here would error; Step 3 only replaces what the handler *does*.)
+(The goat's `bumped` connection from [[game-development/engines/godot/17-goats-that-find-their-way|lesson 17]] stays as it is — one connection. Connecting it again here would error; Step 3 only replaces what the handler *does*.)
 
 Add the placement and state functions:
 
@@ -197,7 +197,7 @@ func _update_hud() -> void:
 	$UI/ListLabel.text = lines
 ```
 
-Notes on the traps inside. `remaining` is filled during `_place_items`, *before* `add_child` triggers the item's `_ready` — order in the loop is instantiate, configure, position, add, connect, and any order where `add_child` comes after `set_color` works because `$Mesh` is fetched by path, not `@onready`. The goat-bump handler is lesson 17's, with its `print` replaced by the penalty — and it guards on `SHOPPING`, so bumps after the round ends are free. The clock ticks in `_physics_process` on the Market root (a plain `Node3D` gets physics callbacks too) but only in `SHOPPING`.
+Notes on the traps inside. `remaining` is filled during `_place_items`, *before* `add_child` triggers the item's `_ready` — order in the loop is instantiate, configure, position, add, connect, and any order where `add_child` comes after `set_color` works because `$Mesh` is fetched by path, not `@onready`. The goat-bump handler is [[game-development/engines/godot/17-goats-that-find-their-way|lesson 17]]'s, with its `print` replaced by the penalty — and it guards on `SHOPPING`, so bumps after the round ends are free. The clock ticks in `_physics_process` on the Market root (a plain `Node3D` gets physics callbacks too) but only in `SHOPPING`.
 
 Save and press **F6**. Collect four items (message counts down), step on the exit early (it lists what is missing), take a goat bump (−10 s on the clock), finish the list, exit to win. Press **R** to restart. To test losing without waiting two minutes, temporarily set `ROUND_SECONDS` to 15, run the clock out, then put 120 back.
 
@@ -232,8 +232,8 @@ rooftop-runner/
 ## Common pitfalls
 <!-- bite: ee9ba8ea-5dcc-4566-af62-eef5e819ca0d -->
 
-1. **Items never collect.** The item was coloured and positioned but `body_entered` is connected in its `_ready()` — if Market connects `collected` *after* `add_child`, the connection still lands before any walk-in, so check instead that Ada is actually in the `"player"` group (lesson 15's `_ready`) and the item's `Collision` shape exists. An `Area3D` with a shape but no monitoring issues is the usual silent failure: both defaults are on, so look at the shape.
-2. **The penalty fires twenty times.** `_on_goat_bumped` is connected twice (lesson 17's connection plus Step 3's), or the `SHOPPING` guard was dropped and the round-over goat keeps taxing a finished clock. One connection, guarded handler.
+1. **Items never collect.** The item was coloured and positioned but `body_entered` is connected in its `_ready()` — if Market connects `collected` *after* `add_child`, the connection still lands before any walk-in, so check instead that Ada is actually in the `"player"` group ([[game-development/engines/godot/15-a-third-person-character-and-camera|lesson 15]]'s `_ready`) and the item's `Collision` shape exists. An `Area3D` with a shape but no monitoring issues is the usual silent failure: both defaults are on, so look at the shape.
+2. **The penalty fires twenty times.** `_on_goat_bumped` is connected twice ([[game-development/engines/godot/17-goats-that-find-their-way|lesson 17]]'s connection plus Step 3's), or the `SHOPPING` guard was dropped and the round-over goat keeps taxing a finished clock. One connection, guarded handler.
 3. **Restart does nothing / errors.** `restart` action missing from the Input Map, or `_input` placed on a pausable node while the tree is paused — this game never pauses the tree, so the action name is the usual culprit. Output names unknown actions.
 
 ## Check your understanding

@@ -38,7 +38,7 @@ Think of a gate man at an estate. He has a list: "Visitors for house 3, let them
 
 A firewall is that gate man for a computer. The list is your rules. "Not on the list, not entering" is default deny. Waving back the resident he saw leave is what makes him stateful.
 
-**Where the analogy stops working.** A gate man judges people by their faces. A basic firewall only sees the address on the envelope: where the packet came from and which door it wants. It can't tell a polite visitor from a burglar who knocks on an allowed door. That's why a web attack on port 443 sails through, and why the last section of this lesson and lesson 04 exist.
+**Where the analogy stops working.** A gate man judges people by their faces. A basic firewall only sees the address on the envelope: where the packet came from and which door it wants. It can't tell a polite visitor from a burglar who knocks on an allowed door. That's why a web attack on port 443 sails through, and why the last section of this lesson and [[cybersecurity/03-network-security/04-intrusion-detection-and-prevention|lesson 04]] exist.
 
 ## 1. Default deny — the only list that works
 <!-- bite: 85b7a113-8ca5-429e-aa2c-34f29d8765d4 -->
@@ -94,7 +94,7 @@ Your VPS can have two gates. Your cloud provider usually offers a **network fire
 
 Use both. They fail differently. If you fat-finger a UFW rule, the provider's firewall still stands. If you deploy a second server and forget its UFW, the provider's firewall still covers it. And if someone gets onto another machine in the same private network, only the host firewall on *your* box stands between them and your database.
 
-This is **defence in depth**: layers that each catch what the others miss. You'll see the same idea again in lesson 02, where the layers are network zones.
+This is **defence in depth**: layers that each catch what the others miss. You'll see the same idea again in [[cybersecurity/03-network-security/02-network-segmentation|lesson 02]], where the layers are network zones.
 
 ## 4. What a port firewall can't see — NGFW and WAF
 <!-- bite: a66fa8fd-74d5-40c1-b5da-aae462bf9ad9 -->
@@ -103,7 +103,7 @@ Back to the gate man's weakness: he only reads the envelope. A port firewall all
 
 Two kinds of firewall try to read the letter, not just the envelope:
 
-1. **NGFW (next-generation firewall)** — understands which application traffic belongs to, not just the port. It can tell "a web browser on 443" from "a tunnelling tool hiding on 443", and often includes intrusion prevention (lesson 04).
+1. **NGFW (next-generation firewall)** — understands which application traffic belongs to, not just the port. It can tell "a web browser on 443" from "a tunnelling tool hiding on 443", and often includes intrusion prevention ([[cybersecurity/03-network-security/04-intrusion-detection-and-prevention|lesson 04]]).
 2. **WAF (web application firewall)** — sits in front of one web app and blocks requests that look like attacks, such as `' OR 1=1--` in a login form.
 
 Both help, but neither fixes the bug. A WAF blocks *known-looking* payloads; a cleverly reworded one gets through. The real fix for SQL injection is still the parameterised query from [[cybersecurity/02-ethical-hacking/07-exploitation-concepts|exploitation concepts]]. A WAF buys you time; it doesn't replace the fix.
@@ -150,7 +150,7 @@ Read it top to bottom and you'll find each idea from this lesson: `policy drop` 
 ## Worked example: prove it with a rescan
 <!-- bite: 2910df03-2f18-4391-9eb7-36898395441d -->
 
-A firewall you haven't tested is just a hope. From your laptop, scan the VPS again exactly as in lesson 06:
+A firewall you haven't tested is just a hope. From your laptop, scan the VPS again exactly as in [[cybersecurity/02-ethical-hacking/06-scanning-and-enumeration|lesson 06]]:
 
 ```bash
 nmap -sV -p 22,80,443,5432 203.0.113.9
@@ -186,13 +186,13 @@ sudo grep 'UFW BLOCK' /var/log/ufw.log | grep 'DPT=5432' | tail -3
 [UFW BLOCK] IN=eth0 SRC=198.51.100.23 DST=203.0.113.9 PROTO=TCP SPT=51123 DPT=5432 ...
 ```
 
-`SRC` is who knocked and `DPT` is the door they tried. One line is background noise; the internet scans every public IP all day. Hundreds of lines from one `SRC` across many `DPT` values in a minute is someone running nmap on you. Lesson 04 turns that pattern into an alert instead of a grep.
+`SRC` is who knocked and `DPT` is the door they tried. One line is background noise; the internet scans every public IP all day. Hundreds of lines from one `SRC` across many `DPT` values in a minute is someone running nmap on you. [[cybersecurity/03-network-security/04-intrusion-detection-and-prevention|Lesson 04]] turns that pattern into an alert instead of a grep.
 
 ## Common pitfalls and traps
 <!-- bite: 0cb5f8de-6750-4083-ad46-9c29cdfcaf5c -->
 
 1. **Locking yourself out.** Enabling default deny before allowing SSH cuts your own session. Allow 22 first, and keep the provider's console handy.
-2. **Docker quietly bypasses UFW.** A container started with `-p 5432:5432` publishes the port through Docker's own netfilter rules, which run before UFW's. Your UFW says 5432 is blocked; the internet can still reach it. Bind to localhost (`-p 127.0.0.1:5432:5432`), or don't publish the port at all and use a Docker network (lesson 02).
+2. **Docker quietly bypasses UFW.** A container started with `-p 5432:5432` publishes the port through Docker's own netfilter rules, which run before UFW's. Your UFW says 5432 is blocked; the internet can still reach it. Bind to localhost (`-p 127.0.0.1:5432:5432`), or don't publish the port at all and use a Docker network ([[cybersecurity/03-network-security/02-network-segmentation|lesson 02]]).
 3. **Trusting the firewall and leaving the service wide open.** Also fix it at the source: set Postgres's `listen_addresses = 'localhost'`. Then a firewall mistake doesn't expose it.
 4. **Rules that only grow.** "Temporarily" opening a port and forgetting it is how most firewalls rot. Review `ufw status` whenever you change what the box runs.
 5. **Thinking an open 443 is safe.** The firewall lets every web attack through on 443 by design. The app still has to be secure.
@@ -291,7 +291,7 @@ Try each one before you open the answer.
 
 Here is how you know the task is finished, plus a stretch step.
 
-**Done when:** your notes show the before-scan from lesson 06 and the after-scan side by side, every port's state matches your written list, and you can point to one `UFW BLOCK` line in the log and say who knocked on which door. Add the run to `cybersecurity/LIVE-RUNS-TODO.md` if you haven't done it live yet.
+**Done when:** your notes show the before-scan from [[cybersecurity/02-ethical-hacking/06-scanning-and-enumeration|lesson 06]] and the after-scan side by side, every port's state matches your written list, and you can point to one `UFW BLOCK` line in the log and say who knocked on which door. Add the run to `cybersecurity/LIVE-RUNS-TODO.md` if you haven't done it live yet.
 
 **Stretch.** Set up your cloud provider's firewall with the same rules, then deliberately break UFW (`sudo ufw disable`) and rescan. The provider's firewall should still hide 5432. Turn UFW back on afterwards.
 

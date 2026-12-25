@@ -547,5 +547,5 @@ The auth service now issues sessions properly: passwords verified against argon2
 <!-- bite: d837d085-27fa-4b7a-8e8c-a41ca2fe465e -->
 
 - **Not run yet:** brought to the standard on 2026-12-11 (question line, pictures, quiz) without running the code again.
-- **Level:** Intermediate to Advanced. Lesson 27, part 2 of 3 on authentication, in [[backend/frameworks/net-http/index|net/http]]. Covers signing and verifying JWTs with every option pinned (algorithm, issuer, audience, required expiry, our clock, leeway), refresh tokens as random hashed values, a service that never reveals whether an email exists, rotation with reuse detection, an atomic `MarkUsed`, and mapping `23505` to email-taken. Written for Go 1.24 or later, golang-jwt v5 and pgx v5.
+- **Level:** Intermediate to Advanced. Part 2 of 3 on authentication, in [[backend/frameworks/net-http/index|net/http]]. Covers signing and verifying JWTs with every option pinned (algorithm, issuer, audience, required expiry, our clock, leeway), refresh tokens as random hashed values, a service that never reveals whether an email exists, rotation with reuse detection, an atomic `MarkUsed`, and mapping `23505` to email-taken. Written for Go 1.24 or later, golang-jwt v5 and pgx v5.
 - **History:** split from the old lesson *Authentication* on 2026-12-10 without re-checking; brought to the standard on 2026-12-11.

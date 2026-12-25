@@ -114,7 +114,7 @@ The dashed lines mark the stage boundaries: stage 1 ends where AP peaks (and MP 
 
 A rational producer never operates in stage 1 (the fixed input is not being used well) or stage 3 (adding more input reduces output). So production happens in **stage 2**.
 
-This links to cost: in stage 2 each extra cook adds fewer meals, so the marginal cost of each extra meal rises. And rising marginal cost is why the supply curve slopes upward (lesson 33).
+This links to cost: in stage 2 each extra cook adds fewer meals, so the marginal cost of each extra meal rises. And rising marginal cost is why the supply curve slopes upward ([[engineering-economics/33-supply-and-market-equilibrium|lesson 33]]).
 
 ## Product relationships to remember
 <!-- bite: ea4697e8-c9ab-4e19-b06e-47184d7d2c20 -->
@@ -159,7 +159,7 @@ The law above changes **one** input. **Returns to scale** asks what happens when
 
 On an isoquant map, constant returns means equal gaps between successive isoquants along a straight line from the origin. (The constant case matters most; the other two are stated briefly.)
 
-Increasing returns to scale is the production side of the economies of scale you met in capacity factoring (lesson 20). Production sets cost, and cost sets what producers will supply. Supply is next.
+Increasing returns to scale is the production side of the economies of scale you met in capacity factoring ([[engineering-economics/20-cost-estimation-2|lesson 20]]). Production sets cost, and cost sets what producers will supply. Supply is next.
 
 ## Worked example 4: returns to scale, three traced cases
 <!-- bite: 5d64e252-dd72-4a2e-b74d-eb18ab58f60f -->
@@ -327,6 +327,6 @@ You can work total, average and marginal product, explain the three stages and w
 
 **Level:** Beginner. **Covers:** total, average and marginal product, the law of variable proportions with stages, why firms work in stage 2, product/cost relationships, and returns to scale, in four worked examples (the kitchen table with the existing TP/AP/MP graph, a fresh $TP=12L-L^2$ table already diminishing from worker 1, marginal cost pulling average cost down traced numerically, and three returns-to-scale cases classified), each pictured, with pitfalls and limits bites and a worked-problems quiz.
 
-**Where it sits:** lesson 32 of 38, part 2 of 2 on production.
+**Where it sits:** part 2 of 2 on production.
 
 **Source:** the author's own GEG 501 note, sections 11 and 14.4. The kitchen table was added for this lesson; it and the graph come from TP = 10L² − L³ in `scripts/diagrams/engineering_economics.py`.

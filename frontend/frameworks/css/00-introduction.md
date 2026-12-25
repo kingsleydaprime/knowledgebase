@@ -16,7 +16,7 @@ By the end of this lesson you can:
 - say what this styling subject is for, in your own words;
 - name the route through this subject, from setting up to Sass;
 - say what you will build: a proved styling setup, then a working knowledge of each approach;
-- know what to ready before lesson 01.
+- know what to ready before [[frontend/frameworks/css/01-setting-up-styling|lesson 01]].
 
 ## What CSS is
 <!-- bite: 29e504ec-f12d-46e9-97ab-5ebabb23a3c0 -->
@@ -43,10 +43,10 @@ Think of a web page's content as the words and furniture in a room. Styling is t
 
 Four ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **A build step turns what you write into the CSS the browser gets.** Tailwind, Sass and scoped classes all pass through it, so setting it up comes first (lesson 01).
-2. **Plain CSS is global, so styles can clash.** Every rule can reach the whole page; CSS Modules fix that by renaming each file's classes so they belong to that file alone (lesson 02).
-3. **Tailwind styles with small ready-made classes.** You put classes for spacing, colour and size straight in the markup, and only the classes you use are shipped (lesson 03).
-4. **Sass adds what CSS once lacked.** Nesting, reusable chunks and functions are written in Sass and turned back into plain CSS (lesson 04).
+1. **A build step turns what you write into the CSS the browser gets.** Tailwind, Sass and scoped classes all pass through it, so setting it up comes first ([[frontend/frameworks/css/01-setting-up-styling|lesson 01]]).
+2. **Plain CSS is global, so styles can clash.** Every rule can reach the whole page; CSS Modules fix that by renaming each file's classes so they belong to that file alone ([[frontend/frameworks/css/02-css-modules|lesson 02]]).
+3. **Tailwind styles with small ready-made classes.** You put classes for spacing, colour and size straight in the markup, and only the classes you use are shipped ([[frontend/frameworks/css/03-tailwind|lesson 03]]).
+4. **Sass adds what CSS once lacked.** Nesting, reusable chunks and functions are written in Sass and turned back into plain CSS ([[frontend/frameworks/css/04-sass|lesson 04]]).
 
 ## What you'll learn in this subject
 <!-- bite: fc2d086c-49df-4341-8b24-5631c5777565 -->

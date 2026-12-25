@@ -44,7 +44,7 @@ Where the picture stops working: a university gives you a timetable. With a care
 2. **Route**: A route is the ordered list of subjects and lessons that lead to a job; every lesson in this subject has one.
 3. **Proof project**: A proof project is one finished, public project that shows an employer you can do the job.
 4. **Milestone**: A milestone is a dated check-point in your plan, like "finish the backend subject by March".
-5. **Senior**: A senior is trusted to own work from start to finish and to guide others (lesson 01).
+5. **Senior**: A senior is trusted to own work from start to finish and to guide others ([[tech-careers/01-how-to-choose-a-tech-career|lesson 01]]).
 
 ## 1. Compare the jobs
 <!-- bite: fd67cd5b-4477-43d6-a62a-adb2877f930e -->
@@ -56,14 +56,14 @@ Every BLS figure from this subject, in one picture. Growth matters, but it isn't
 ## 1. Compare the jobs: entry routes
 <!-- bite: c13ae66f-5edc-4b2d-aa53-0404e808fcd8 -->
 
-Group the jobs by how you get in (lesson 01):
+Group the jobs by how you get in ([[tech-careers/01-how-to-choose-a-tech-career|lesson 01]]):
 
 1. **Straight in** with a portfolio: software, frontend, mobile, game, data analyst, cloud and DevOps (junior), SOC analyst.
 2. **After two or three years of software engineering**: AI engineer, data engineer, fintech, health software, space data, security, AI infrastructure, forward deployed, AI product manager.
 3. **With an engineering degree**: embedded and mechatronics, robotics, systems engineer, space hardware, biomedical devices, climate tech hardware.
 4. **Usually with a master's or PhD**: machine learning research, chip design, quantum.
 
-If you're starting now, the first group is your door. The software engineer route (lesson 02) opens most of group 2 later.
+If you're starting now, the first group is your door. The software engineer route ([[tech-careers/02-software-engineer|lesson 02]]) opens most of group 2 later.
 
 ## 2. Narrow it down: try three
 <!-- bite: 67ba0f64-4110-48b4-a937-6265af1350a7 -->
@@ -94,7 +94,7 @@ The vault's [[learning/03-the-course-system|course system]] and [[learning/04-on
 ## 3. Write the plan: an example
 <!-- bite: 6a9f8fd3-8dc2-4593-8388-efa3214eef53 -->
 
-**The job**: AI engineer (lesson 09).
+**The job**: AI engineer ([[tech-careers/09-ai-engineer|lesson 09]]).
 **Why**: I enjoyed the trial chatbot more than the data analysis; Nigerian companies are adding AI features and few people can build them well.
 **The route**: Programming Fundamentals and Git (Jan–Feb), Backend and Databases (Mar–Jun), Software Engineering basics (Jul), AI Engineering 01–14 (Aug–Nov).
 **The proof project**: a support assistant over a public dataset, with RAG, one tool, 50 evals and cost tracking, live by December.
@@ -106,14 +106,14 @@ The vault's [[learning/03-the-course-system|course system]] and [[learning/04-on
 
 The first job matters more for **what you learn** than for its title or pay. Prefer a team that ships real software to real users, and reviews your work.
 
-Then **aim for senior as fast as you can** (lesson 01): ask to own features from design to production, review others' work, handle the hard bugs. Almost every lesson in this subject found the same thing: hiring now favours people who decide and take responsibility, and AI makes them more valuable, not less.
+Then **aim for senior as fast as you can** ([[tech-careers/01-how-to-choose-a-tech-career|lesson 01]]): ask to own features from design to production, review others' work, handle the hard bugs. Almost every lesson in this subject found the same thing: hiring now favours people who decide and take responsibility, and AI makes them more valuable, not less.
 
 ## 5. The Nigerian angle
 <!-- bite: 1bfc1d2b-3d58-414a-946f-39450c61cd5d -->
 
 **Three things to plan for here:**
 
-1. **Remote pay**: remote jobs for companies abroad usually pay far more than local ones (lesson 01). Build the signals they hire on from the start: a public portfolio, clear written English, and working across time zones.
+1. **Remote pay**: remote jobs for companies abroad usually pay far more than local ones ([[tech-careers/01-how-to-choose-a-tech-career|lesson 01]]). Build the signals they hire on from the start: a public portfolio, clear written English, and working across time zones.
 2. **Local experience counts**: Nigerian fintech, telecoms and solar companies solve hard problems (failed transfers, weak networks, unreliable power). A year or two there is strong experience anywhere.
 3. **Data and power costs**: learning needs data and electricity. Save lessons for offline reading where you can, and plan study around when you have power.
 
@@ -186,7 +186,7 @@ Then **aim for senior as fast as you can** (lesson 01): ask to own features from
 
    <details><summary>Answer</summary>
 
-   Any job from lessons 02–22 with its lesson number, for example "Data engineer, lesson 07". The point is to choose one.
+   Any job from [[tech-careers/02-software-engineer|lesson 02]]–[[tech-careers/22-climate-tech-engineer|lesson 22]] with its lesson number, for example "Data engineer, [[tech-careers/07-data-engineer|lesson 07]]". The point is to choose one.
 
    </details>
 
@@ -200,7 +200,7 @@ You've finished the subject. You can compare the jobs, narrow them with trial pr
 ## About this lesson
 <!-- bite: 5113fdad-047e-4b2e-98ae-af5ca233277a -->
 
-- **Level:** beginner. Lesson 24, the last of [[tech-careers/index|Tech Careers]].
-- **Sources:** the BLS figures gathered from lessons 06–23 (see each lesson for the page; all from the 2025–35 edition, checked 2026-12-09).
+- **Level:** beginner. The last of [[tech-careers/index|Tech Careers]].
+- **Sources:** the BLS figures gathered from [[tech-careers/06-data-scientist|lesson 06]]–[[tech-careers/23-jobs-losing-ground|lesson 23]] (see each lesson for the page; all from the 2025–35 edition, checked 2026-12-09).
 - **Pictures:** made by `scripts/diagrams/careers.py`; the example plan is an illustration.
 - **Written:** 2026-12-09. Reported, not lived.

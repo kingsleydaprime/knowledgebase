@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What a raw cost list needs first
 <!-- bite: 30374ba1-0041-4b8b-9a15-baa46db88ed5 -->
 
-Exam costs never arrive sorted, so how do you find break-even from a raw list? Lesson 26 gave the formulas. Exam questions rarely hand you "contribution = 40" on a plate, though. They give you a list of costs and you have to sort them into fixed and variable first. That sorting is where marks are lost, so we take one exercise slowly.
+Exam costs never arrive sorted, so how do you find break-even from a raw list? [[engineering-economics/26-break-even-analysis-1|Lesson 26]] gave the formulas. Exam questions rarely hand you "contribution = 40" on a plate, though. They give you a list of costs and you have to sort them into fixed and variable first. That sorting is where marks are lost, so we take one exercise slowly.
 
 ## Think of it like this
 <!-- bite: 8f478b9d-6cc0-40da-9116-8982828662b0 -->
@@ -63,7 +63,7 @@ Travelling to Lagos, you can charter a car for a big fixed fee and then pay only
 - (a) Break-even = 340,000 ÷ 40 = **8,500 units**.
 - (b) For a profit of 40,000: (340,000 + 40,000) ÷ 40 = 9,500 units, so sales of 9,500 × 129 = **1,225,500**.
 
-And the margin of safety at the 10,000-unit budget: 10,000 − 8,500 = 1,500 units, or 15%. That's the shaded gap on the break-even chart in lesson 26.
+And the margin of safety at the 10,000-unit budget: 10,000 − 8,500 = 1,500 units, or 15%. That's the shaded gap on the break-even chart in [[engineering-economics/26-break-even-analysis-1|lesson 26]].
 
 ![The factory exercise quantities: break-even at 8,500 units, 9,500 units for a 40,000 naira profit, against a budget of 10,000 units, leaving a margin of safety of 1,500 units or 15 percent](images/ee-27-units-bars.svg)
 
@@ -86,7 +86,7 @@ Break-even also compares two ways of doing a job: one with a high fixed cost and
 
 ![Total cost of hand tools at 1,000 dollars plus 1.50 per unit against an automated process at 15,000 dollars plus 0.50 per unit: the lines cross at 14,000 units, beyond which automation is cheaper, reached after 2.8 years at 5,000 units a year](images/ee-27-two-options.svg)
 
-Beyond that quantity the automated process is cheaper. (This ignores interest. The lease-or-buy example in lesson 12 includes it.)
+Beyond that quantity the automated process is cheaper. (This ignores interest. The lease-or-buy example in [[engineering-economics/12-comparing-alternatives-2|lesson 12]] includes it.)
 
 ## Operating leverage
 <!-- bite: cc07abc8-b00c-47b2-b2c6-87d783642ee8 -->
@@ -128,7 +128,7 @@ So far there's been one product. Most firms sell several, and that's the last br
 <!-- bite: 95191cbf-d009-4b99-a9aa-324cafe1ac25 -->
 
 1. **Using a mixed cost total as fixed.** Selling and distribution ₦160,000 in worked example 1 hides ₦20,000 of per-unit delivery. Split mixed costs at the budgeted volume before any BEP arithmetic.
-2. **Sorting by account name instead of behaviour.** "Labour" sounds fixed; here direct labour at ₦35 a unit is variable. Sort by how the cost *moves with units* (lesson 02), not by its label.
+2. **Sorting by account name instead of behaviour.** "Labour" sounds fixed; here direct labour at ₦35 a unit is variable. Sort by how the cost *moves with units* ([[engineering-economics/02-cost-concepts-1|lesson 02]]), not by its label.
 3. **Solving a two-option crossing with signs flipped.** Set high-fixed/low-variable equal to low-fixed/high-variable and keep the algebra: worked example 3's $\frac{15{,}000-1{,}000}{1.5-0.5}$. Crossing beyond the budget range means the cheaper-now option wins at every planned volume.
 ## Common pitfalls continued: leverage misread
 <!-- bite: 3320194d-b57d-4dce-a700-6d0072f62beb -->
@@ -141,7 +141,7 @@ So far there's been one product. Most firms sell several, and that's the last br
 <!-- bite: b6ee1d95-e64b-4ad3-abf8-3b28a62a0138 -->
 
 - **The sorting assumes the split stays valid.** Mixed-cost splits use budgeted volume; run far from budget and the fixed/variable pieces themselves shift (step costs, overtime).
-- **Two-option crossings ignore timing.** Worked example 3 has no interest; lesson 12's lease-or-buy shows the same crossing with discounting, which moves the answer.
+- **Two-option crossings ignore timing.** Worked example 3 has no interest; [[engineering-economics/12-comparing-alternatives-2|lesson 12]]'s lease-or-buy shows the same crossing with discounting, which moves the answer.
 - **DOL is a local slope, not a forecast.** It linearises profit around one sales level. Large sales changes need the full CVP recomputation, not DOL multiplied through.
 
 ## Check your understanding
@@ -255,6 +255,6 @@ You can sort raw costs into fixed and variable, find break-even and target-profi
 
 **Level:** Beginner. **Covers:** lecture 9 exercise 1 in full (including the mixed selling cost), break-even between hand tools and automation, cost structure and operating leverage, in four formula-first worked examples (sorting raw costs with the per-unit decomposition pictured, the exercise answered with its quantities charted, the two-option crossover charted, and DOL's profit swing charted), with pitfalls and limits bites and a worked-problems quiz.
 
-**Where it sits:** lesson 27 of 38, part 2 of 3 on break-even analysis.
+**Where it sits:** part 2 of 3 on break-even analysis.
 
 **Source:** the author's own GEG 501 note, section 10 (lecture 9 and the FE review slides). The margin of safety and DOL for exercise 1 were added for this lesson.

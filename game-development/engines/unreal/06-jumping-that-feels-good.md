@@ -9,7 +9,7 @@ id: 3e7e1518-df3d-4db0-aa10-f0fc31164094
 ## Before you start
 <!-- bite: 0ca434bc-04ed-4721-b3eb-b6840b5edf20 -->
 
-You have lesson 05's project: Ada the Character running and stopping on a temporary floor slab, with no jump yet. [[game-development/10-game-feel|Core lesson 10]] covered why jumps feel good or floaty.
+You have [[game-development/engines/unreal/05-input-and-running|lesson 05]]'s project: Ada the Character running and stopping on a temporary floor slab, with no jump yet. [[game-development/10-game-feel|Core lesson 10]] covered why jumps feel good or floaty.
 
 After this lesson you will be able to:
 
@@ -52,7 +52,7 @@ Select `CharacterMovementComponent` in `BP_Ada` and set:
 - **Jump Z Velocity** $620$
 - **Jump Max Count** $1$ (no double jump to forgive later);
 
-Those are movement-component settings; the Character's own defaults stay as lesson 05 left them.
+Those are movement-component settings; the Character's own defaults stay as [[game-development/engines/unreal/05-input-and-running|lesson 05]] left them.
 
 **Done when** the movement component shows Gravity Scale 1.84 and Jump Z Velocity 620.
 
@@ -79,7 +79,7 @@ $$\frac{1800}{980} = 1.837 \approx 1.84$$
 
 $$h = \frac{620^2}{2 \times 1800} = \frac{384400}{3600} = 106.8 \text{ cm}$$
 
-That is the continuous formula's answer. The game steps in ticks, applying gravity before each move, so the stepped jump peaks a little lower — near 102 cm in the other builds, about 6 ticks to hold the coyote window and 0.34 s up to the peak either way. A 32 cm tile is a third of the jump, so Ada clears a one-tile step easily and a three-tile wall not at all — remember that in lesson 07's level.
+That is the continuous formula's answer. The game steps in ticks, applying gravity before each move, so the stepped jump peaks a little lower — near 102 cm in the other builds, about 6 ticks to hold the coyote window and 0.34 s up to the peak either way. A 32 cm tile is a third of the jump, so Ada clears a one-tile step easily and a three-tile wall not at all — remember that in [[game-development/engines/unreal/07-the-level-as-a-tile-map|lesson 07]]'s level.
 
 ## Step 3: coyote time, buffering and the jump cut
 <!-- bite: e069cca5-3d16-4e63-b3f6-e5d20cd0bb2c -->
@@ -197,5 +197,5 @@ You're done when a held jump peaks near 100 cm, a tap is visibly lower, and you 
 <!-- bite: b04ae258-4551-41cb-8216-8f9b33a6692c -->
 
 - **Not run yet:** written from memory of Unreal Engine 5 and not run, so node names may differ a little between versions. The height formula is asserted by `scripts/diagrams/gamedev.py`, which draws the jump arc.
-- **Level:** beginner. Lesson 06 of [[game-development/engines/unreal/index|Unreal Engine]].
+- **Level:** beginner. Part of [[game-development/engines/unreal/index|Unreal Engine]].
 - **Written:** 2026-12-12.

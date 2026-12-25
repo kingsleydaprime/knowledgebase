@@ -33,7 +33,7 @@ Think of a market shop where every record kept in the back warehouse costs a tri
 ## Where we stopped
 <!-- bite: 569c43a4-e02d-401a-b62c-605a644d354a -->
 
-`mama-till/src/MamaTillProxy.sol` fronts `MamaTill.sol` v7, with till-share deposits measured and events emitted. Nothing has been measured yet: the guard still writes storage on every guarded call, loop totals are still read the way lesson 03 left them cached, and no ordering of costs has been written down. Step 1 quotes that ordering; Step 5 walks MamaTill against it.
+`mama-till/src/MamaTillProxy.sol` fronts `MamaTill.sol` v7, with till-share deposits measured and events emitted. Nothing has been measured yet: the guard still writes storage on every guarded call, loop totals are still read the way [[languages/15-solidity/03-storage-memory-calldata|lesson 03]] left them cached, and no ordering of costs has been written down. Step 1 quotes that ordering; Step 5 walks MamaTill against it.
 
 ## Terms used in this lesson
 <!-- bite: 0de633a8-ef83-4d3a-8f1b-92e79e482b62 -->
@@ -200,10 +200,10 @@ forge snapshot --diff            # compare against it — PUT THIS IN CI
 Walk the till against Step 2's order, as a labelled fragment-plan — written, not run, no saving measured:
 
 1. **Packing:** already done — slot $0$ packs the flag and the count, totals take whole slots. Nothing to regroup.
-2. **Caching:** the history refresh keeps lesson 03's cached shape; worked example 2 recounts it.
+2. **Caching:** the history refresh keeps [[languages/15-solidity/03-storage-memory-calldata|lesson 03]]'s cached shape; worked example 2 recounts it.
 3. **Calldata:** entry parameters already ride calldata where the language allows.
 4. **Immutable:** the owner address, set once, belongs in bytecode; quoted saving per read worked in example 4.
-5. **Transient guard:** the reentrancy flag moves to transient storage; quoted first-use saving also in example 4. Events and custom errors are already MamaTill's shape from lessons 04 and 05.
+5. **Transient guard:** the reentrancy flag moves to transient storage; quoted first-use saving also in example 4. Events and custom errors are already MamaTill's shape from [[languages/15-solidity/04-functions-modifiers-visibility|lesson 04]] and [[languages/15-solidity/05-events-and-logs|lesson 05]].
 
 **Done when** your pass lists all five with a verdict each — already done, or change named — and no figure claimed as measured.
 
@@ -244,7 +244,7 @@ via_ir = true             # better optimisation, slower compiles
 ## Worked example 1: three slots or two, counted
 <!-- bite: eef31687-5ff3-43e4-ab21-042538815131 -->
 
-Modelled packing, computed with lesson 03's rules and asserted in the diagram script. Fields: `b` ($16$ bytes), `a` ($32$ bytes), `c` ($16$ bytes).
+Modelled packing, computed with [[languages/15-solidity/03-storage-memory-calldata|lesson 03]]'s rules and asserted in the diagram script. Fields: `b` ($16$ bytes), `a` ($32$ bytes), `c` ($16$ bytes).
 
 1. Declared `b`, `a`, `c`: `b` takes slot $0$; `a` needs $32$ bytes and only $16$ remain, so it takes slot $1$; `c` needs $16$ and slot $1$ has none left, so it takes slot $2$. Total: $3$ slots.
 2. Declared `a`, `b`, `c`: `a` takes slot $0$ whole; `b` and `c` share slot $1$, offsets $0$ and $16$. Total: $2$ slots.
@@ -260,7 +260,7 @@ The wins ranked by the quoted schedule — quoted, not measured, in title and te
 ## Worked example 2: the cached loop, recounted
 <!-- bite: 2ff37ad6-1655-41bb-ace0-3ad5cc421425 -->
 
-Modelled access counts for MamaTill's history refresh over $n = 100$ stored amounts — counts asserted in this course's diagram script since lesson 03, labelled counts, not gas.
+Modelled access counts for MamaTill's history refresh over $n = 100$ stored amounts — counts asserted in this course's diagram script since [[languages/15-solidity/03-storage-memory-calldata|lesson 03]], labelled counts, not gas.
 
 1. Uncached: the length is read on every condition check, $101$ reads, and the storage accumulator is read and written each iteration, $100$ reads and $100$ writes.
 2. Cached: one length read into a local, the running sum stays local, one accumulator write at the end.

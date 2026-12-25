@@ -6,7 +6,7 @@ minutes: 60
 
 # SSG 513 Checkpoint 3: Crashing, Resources and Priority Rules
 
-A 1-hour test on lessons 01 to 33: the early groundwork, networks, CPM and PERT, crashing and the time-cost trade, then resources in depth — allocation and loading, kinds of resource, smoothing and levelling, priority rules with scaled CAF, and Brooks' algorithm on one and two resources. Take it when you have finished lesson 33, before the tools and earned value lessons.
+A 1-hour test on [[planning-and-scheduling/01-what-a-project-is|lesson 01]] to [[planning-and-scheduling/33-brooks-algorithm-2|lesson 33]]: the early groundwork, networks, CPM and PERT, crashing and the time-cost trade, then resources in depth — allocation and loading, kinds of resource, smoothing and levelling, priority rules with scaled CAF, and Brooks' algorithm on one and two resources. Take it when you have finished [[planning-and-scheduling/33-brooks-algorithm-2|lesson 33]], before the tools and earned value lessons.
 
 **Instructions:** answer **all 22 questions**. The paper is out of 65 marks. Time allowed: **1 hour**; you can pause it. Have paper, a pen and a calculator ready. The short questions are marked for you; for the longer ones, write your answer on paper, then mark yourself against the worked answer after you submit. All the questions use fresh examples, so you apply what you learned rather than remember the lessons' own examples.
 

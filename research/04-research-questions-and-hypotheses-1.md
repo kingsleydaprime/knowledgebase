@@ -213,6 +213,6 @@ Recap: a topic is a direction, a question is answerable. Turn every fuzzy word i
 ## About this lesson
 <!-- bite: 6f513463-1e90-468e-99ca-60b7425723e7 -->
 
-**Level:** intermediate. Lesson 04 of the research subject, part A (doing the research). Part 1 of 2 on research questions and hypotheses. It covers the funnel from topic to question to hypothesis, operationalising with metrics (hit rate and average error, worked on one week of data), and why each metric is a choice. It moves the running study forward to fuzzy words replaced by exact metrics in a dated `plan.md` start.
+**Level:** intermediate. Part of the research subject, part A (doing the research). Part 1 of 2 on research questions and hypotheses. It covers the funnel from topic to question to hypothesis, operationalising with metrics (hit rate and average error, worked on one week of data), and why each metric is a choice. It moves the running study forward to fuzzy words replaced by exact metrics in a dated `plan.md` start.
 
 **Source:** *The Craft of Research* (Booth, Colomb and Williams), Popper's falsifiability, and standard forecast-verification practice (hit rate, mean absolute error, the persistence forecast "tomorrow will be like today"). Rewritten to the course standard, as a hands-on lesson, on 2026-11-26; the pictures and the worked week's numbers come from `scripts/diagrams/research.py`, which asserts them.

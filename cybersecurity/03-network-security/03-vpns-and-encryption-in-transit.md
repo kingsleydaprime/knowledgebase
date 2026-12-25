@@ -27,7 +27,7 @@ After this lesson you will be able to:
 ## What encryption in transit is
 <!-- bite: d7111538-dcb3-43d1-b04e-672ec4b53af7 -->
 
-Remember the firewall from lesson 01? It lets SSH in only from your home IP. That works until your home IP changes, which many internet providers do without warning, or until you're working from a café and need to reach your server. Opening SSH to the whole internet again is the wrong answer.
+Remember the firewall from [[cybersecurity/03-network-security/01-firewalls|lesson 01]]? It lets SSH in only from your home IP. That works until your home IP changes, which many internet providers do without warning, or until you're working from a café and need to reach your server. Opening SSH to the whole internet again is the wrong answer.
 
 This lesson gives a better one. You'll build an encrypted **tunnel** from your laptop to your VPS, and let SSH in only through that tunnel. From anywhere you are, you connect the tunnel first. Everyone else finds port 22 shut. Along the way you'll see what encryption in transit protects, and, just as important, what it doesn't.
 
@@ -74,7 +74,7 @@ Both encrypt in transit. The difference is *how much* they cover.
 
 **TLS** protects one app's connection. Your browser to your bank uses TLS, and that's enough: the one thing that needs protecting is that one connection. Most of the encrypted traffic you'll ever send is TLS, and [[cybersecurity/04-web-security/03-https-and-tls|HTTPS and TLS]] covers it in depth.
 
-**A VPN** protects everything you route into it, whatever the app. It's the right tool when you want to reach a whole *private network* that isn't on the internet at all, like your Docker backend zone from lesson 02, or a company's internal servers. It's also how you hide a service completely: if SSH only listens through the tunnel, the internet can't even find it.
+**A VPN** protects everything you route into it, whatever the app. It's the right tool when you want to reach a whole *private network* that isn't on the internet at all, like your Docker backend zone from [[cybersecurity/03-network-security/02-network-segmentation|lesson 02]], or a company's internal servers. It's also how you hide a service completely: if SSH only listens through the tunnel, the internet can't even find it.
 
 So the rule of thumb: **TLS to protect a connection, a VPN to reach a private network.** Today's task, reaching your VPS's SSH from anywhere without exposing it, is a VPN job.
 

@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 The fence peaks at 4 workers, then idles at 1 — what can float move into the valley, and when must the finish itself give way?
 
-Remember the fence's histogram from lesson 27: 4 workers on days 3 to 5, then 1 worker on days 5 to 8. That's a peak and a valley. If you could move some of the peak into the valley, the builder would need fewer people at any one time.
+Remember the fence's histogram from [[planning-and-scheduling/27-resources-1|lesson 27]]: 4 workers on days 3 to 5, then 1 worker on days 5 to 8. That's a peak and a valley. If you could move some of the peak into the valley, the builder would need fewer people at any one time.
 
 Float is what makes that possible. C (Buy gate) and E (Buy paint) each have 3 days of float. They don't have to happen at their earliest start.
 
@@ -109,7 +109,7 @@ Notice the manager's judgement in there: both activities had float, but one was 
 
 Now say the builder has only **3 workers**, full stop. The earliest-start fence needs 4 on day 3, so something must wait. The levelling rule says: delay the activity with the **most float** first. B has none (it's critical); C has 3. So C waits, and as it happens, delaying C and E within their float fixes the problem with no change to the finish.
 
-If the shortage were worse, float would run out, and activities would have to wait past their latest start. Then the project finishes later. That's the resource-constrained case, and lessons 30 to 33 give a full method for it.
+If the shortage were worse, float would run out, and activities would have to wait past their latest start. Then the project finishes later. That's the resource-constrained case, and [[planning-and-scheduling/30-priority-rules-1|lesson 30]] to [[planning-and-scheduling/33-brooks-algorithm-2|lesson 33]] give a full method for it.
 
 ## Worked example 3: levelling when float runs out
 <!-- bite: 3688ebcf-3ad2-4bdc-8ac6-88da1890223a -->
@@ -160,7 +160,7 @@ Here's a cost example: one engineer shared between two sites is cheaper than two
 
 - **Smoothing cannot go below the critical load.** On any day a critical activity alone needs $2$ workers, the profile can never fall below $2$ there; float only reshapes the non-critical demand around it.
 - **Shared float is spent together.** Moving C spends float E was counting on, because E follows C. Chains must be shifted as chains, successors included.
-- **Levelling trades finish for fit.** Past the latest starts, every further delay is a later finish, day for day. Brooks' algorithm in lessons 32 and 33 makes that trade systematically.
+- **Levelling trades finish for fit.** Past the latest starts, every further delay is a later finish, day for day. Brooks' algorithm in [[planning-and-scheduling/32-brooks-algorithm-1|lesson 32]] and [[planning-and-scheduling/33-brooks-algorithm-2|lesson 33]] makes that trade systematically.
 
 ## Check your understanding
 <!-- bite: 38133f4d-1888-4ca2-83dc-5038ed6eaebd -->
@@ -261,6 +261,6 @@ You can smooth a profile within float, apply the levelling rule and name ways to
 
 **Level:** Intermediate. **Covers:** smoothing against levelling, the fence smoothed from 4 workers to 3, the botanical garden, the levelling rule, and sharing resources across projects, plus a levelling case where float runs out and the finish slips.
 
-**Where it sits:** lesson 29 of 43, in part 7 (resources). Part 3 of 7 on resources.
+**Where it sits:** in part 7 (resources). Part 3 of 7 on resources.
 
 **Source:** the author's own SSG 513 study notes, section 7. The fence's worker numbers and its smoothing are added for this lesson. The histograms come from `scripts/diagrams/planning_scheduling.py`, which checks both profiles and the 27 worker-days. Brought to standard on 2026-12-13: an everyday picture, a terms list, the fence and botanical-garden sections labelled as worked examples 1 and 2, a third asserted levelling example with its bar chart, pitfalls extended from four to six, a limits section, and a worked-problems set. Existing quiz ids are unchanged.

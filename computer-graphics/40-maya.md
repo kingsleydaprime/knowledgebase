@@ -9,7 +9,7 @@ id: 8128022b-a1a7-46b2-8f2a-63414a93853c
 ## Before you start
 <!-- bite: e3f3dc33-43bf-4a86-b332-96e8e32d91a3 -->
 
-The mesh you will build with is lesson 26's ([[computer-graphics/26-geometry-and-meshes|lesson 26]]): vertices, edges, faces, normals, UVs, and the $24$-vertex cube it costed. Moving objects inside Maya is lesson 28's scene graph ([[computer-graphics/28-the-transform-pipeline|lesson 28]]) — parent transforms composing down the outliner tree. Animation comes from lesson 34 ([[computer-graphics/34-animation-and-simulation|lesson 34]]): keyframes, easing, and the skeleton the keys drive. This lesson adds only the workshop vocabulary and its file consequences; no Maya installation is assumed or needed, and every number below is paper-checkable.
+The mesh you will build with is [[computer-graphics/26-geometry-and-meshes|lesson 26]]'s ([[computer-graphics/26-geometry-and-meshes|lesson 26]]): vertices, edges, faces, normals, UVs, and the $24$-vertex cube it costed. Moving objects inside Maya is [[computer-graphics/28-the-transform-pipeline|lesson 28]]'s scene graph ([[computer-graphics/28-the-transform-pipeline|lesson 28]]) — parent transforms composing down the outliner tree. Animation comes from [[computer-graphics/34-animation-and-simulation|lesson 34]] ([[computer-graphics/34-animation-and-simulation|lesson 34]]): keyframes, easing, and the skeleton the keys drive. This lesson adds only the workshop vocabulary and its file consequences; no Maya installation is assumed or needed, and every number below is paper-checkable.
 
 **After this lesson you will be able to:**
 1. Name the four first-session panels — viewport, outliner, channel box/attribute editor, timeline/graph editor — and the question each answers.
@@ -20,7 +20,7 @@ The mesh you will build with is lesson 26's ([[computer-graphics/26-geometry-and
 ## What Maya is
 <!-- bite: 58c1d4aa-c804-4354-89d3-466efe04bfe5 -->
 
-What does the modeller's actual 3D workshop look like? For an engineering graphics student, Maya is the 3D counterpart of lesson 39's packages: where Illustrator stores paths and Photoshop stores pixels, Maya stores a *scene graph* — objects with transforms, shapes, materials and animation curves — and exports flat meshes onward. A first session needs four ideas: what the viewport shows, what exists in the outliner, what values the channel box holds, and when things move on the timeline.
+What does the modeller's actual 3D workshop look like? For an engineering graphics student, Maya is the 3D counterpart of [[computer-graphics/39-adobe-graphics-packages|lesson 39]]'s packages: where Illustrator stores paths and Photoshop stores pixels, Maya stores a *scene graph* — objects with transforms, shapes, materials and animation curves — and exports flat meshes onward. A first session needs four ideas: what the viewport shows, what exists in the outliner, what values the channel box holds, and when things move on the timeline.
 
 Panel names and placement vary by version and workspace; the four jobs — see, list, edit values, set time — are the constant part, and the only part this lesson teaches.
 
@@ -42,29 +42,29 @@ Maya is a theatre workshop. The stage floor is the viewport, where the set stand
 <!-- bite: ae74f673-6906-4197-bb4f-f9c72ad3c7bd -->
 
 1. **Viewport**: This is a camera view of the 3D scene — perspective for judging form, orthographic front/top/side for measuring. Several viewports can show the same scene from several cameras at once.
-2. **Outliner**: This is the scene hierarchy as a list — every transform and shape, nested parent to child. It is lesson 28's scene graph, wearing Maya's name.
-3. **Transform**: This is a node's placement — translate, rotate, scale — relative to its parent. A shape hangs under a transform; moving the transform moves the shape, exactly as in lesson 28.
+2. **Outliner**: This is the scene hierarchy as a list — every transform and shape, nested parent to child. It is [[computer-graphics/28-the-transform-pipeline|lesson 28]]'s scene graph, wearing Maya's name.
+3. **Transform**: This is a node's placement — translate, rotate, scale — relative to its parent. A shape hangs under a transform; moving the transform moves the shape, exactly as in [[computer-graphics/28-the-transform-pipeline|lesson 28]].
 4. **Channel box / attribute editor**: This is where the selected object's attribute values are shown and typed: its translate/rotate/scale numbers first of all. If a value matters, it is a number here, not a drag in the viewport.
 
 ## Terms used in Maya: making and moving
 <!-- bite: 54c55ea6-9b49-43cd-b543-c1c018ae19d9 -->
 
-5. **Polygon primitive**: This is a ready-made starting mesh — cube, plane, sphere, cylinder — created with a size and subdivision counts. Modelling then edits its vertices, edges and faces (lesson 26's vocabulary, unchanged).
+5. **Polygon primitive**: This is a ready-made starting mesh — cube, plane, sphere, cylinder — created with a size and subdivision counts. Modelling then edits its vertices, edges and faces ([[computer-graphics/26-geometry-and-meshes|lesson 26]]'s vocabulary, unchanged).
 6. **Keyframe / graph editor**: This is a stored value at a frame, and the editor plotting those values against time. Between keys, tangents decide the motion: stepped holds then jumps, linear runs straight, smooth tangents ease.
 7. **`.ma` / `.mb`**: These are Maya's native scene files: `.ma` is ASCII text (readable, larger, version-control friendly), `.mb` is binary (compact, faster to load, opaque). Both reopen in Maya; neither is what a game engine eats.
-8. **Export**: This is writing the scene out as flat data for another program — mesh triangles, materials, and animation as sampled transforms or transferred curves, depending on format and target. Export is a one-way simplification, like lesson 39's interchange files.
+8. **Export**: This is writing the scene out as flat data for another program — mesh triangles, materials, and animation as sampled transforms or transferred curves, depending on format and target. Export is a one-way simplification, like [[computer-graphics/39-adobe-graphics-packages|lesson 39]]'s interchange files.
 
 ## Modelling: primitives, counts, and what export does
 <!-- bite: 2c922be3-ee7a-4aea-9023-194ed769ea6a -->
 
-Modelling in Maya starts from primitives and reshapes them: move vertices, slide edges, subdivide faces. The counts are lesson 26's, in workshop dress. Subdivision counts on a primitive decide its vertex grid before you touch anything, and export triangulates whatever quads remain, splitting attributes at seams — the $24$-vertex cube again.
+Modelling in Maya starts from primitives and reshapes them: move vertices, slide edges, subdivide faces. The counts are [[computer-graphics/26-geometry-and-meshes|lesson 26]]'s, in workshop dress. Subdivision counts on a primitive decide its vertex grid before you touch anything, and export triangulates whatever quads remain, splitting attributes at seams — the $24$-vertex cube again.
 
 ## Worked example 1: counting a plane and a cube
 <!-- bite: 1d4fbac8-1bc7-4ded-9881-876dc6ec6b92 -->
 
 **Formula.** Grid verts $= (\text{subdivisions}_x + 1)(\text{subdivisions}_y + 1)$; quad faces $=$ subdivisions $\times$ subdivisions; exported triangles $= 2 \times$ quads. A cube primitive: $8$ corners, $12$ edges, $6$ quad faces.
 
-**Knowns:** a plane primitive with $2 \times 2$ subdivisions. A cube primitive, exported with per-face normals and UVs (lesson 26, worked example 3).
+**Knowns:** a plane primitive with $2 \times 2$ subdivisions. A cube primitive, exported with per-face normals and UVs ([[computer-graphics/26-geometry-and-meshes|lesson 26]], worked example 3).
 
 **Unknowns:** plane vertices, quad faces, exported triangles $= ?$; cube exported vertices and triangles $= ?$
 
@@ -73,14 +73,14 @@ Modelling in Maya starts from primitives and reshapes them: move vertices, slide
 ## Worked example 1 continued: subdivisions make the grid
 <!-- bite: e263339e-cf8d-4e16-bb94-691d65139ad7 -->
 
-**Put in the values.** Plane: $(2+1)(2+1) = \mathbf{9}$ vertices; $2 \times 2 = \mathbf{4}$ quads; triangulated for export, $4 \times 2 = \mathbf{8}$ triangles. Each subdivision step is lesson 18's refinement rhythm again, on a grid: more subdivisions, more verts, same outline.
+**Put in the values.** Plane: $(2+1)(2+1) = \mathbf{9}$ vertices; $2 \times 2 = \mathbf{4}$ quads; triangulated for export, $4 \times 2 = \mathbf{8}$ triangles. Each subdivision step is [[computer-graphics/18-chaikins-algorithm|lesson 18]]'s refinement rhythm again, on a grid: more subdivisions, more verts, same outline.
 
-Cube: $8$ corners and $6$ faces as created, but exported with worn normals and UV seams the renderer needs $6 \times 4 = \mathbf{24}$ stored vertices and $6 \times 2 = \mathbf{12}$ triangles — lesson 26's bill, arrived at from the primitive menu instead of from a table.
+Cube: $8$ corners and $6$ faces as created, but exported with worn normals and UV seams the renderer needs $6 \times 4 = \mathbf{24}$ stored vertices and $6 \times 2 = \mathbf{12}$ triangles — [[computer-graphics/26-geometry-and-meshes|lesson 26]]'s bill, arrived at from the primitive menu instead of from a table.
 
 ## Animation: keys on a timeline
 <!-- bite: 2aa30c04-069c-4bf4-afde-2136fb955a45 -->
 
-Animation in Maya is keyframes on attributes: set a value at a frame (a **key**), move in time, set the next. The graph editor plots value against frame; the tangent type at each key shapes the curve between. The arithmetic is lesson 34's interpolation with a frame clock attached: at $24$ frames per second (a common film/game rate), $24$ frames span one second, and a linear segment between keys is the line formula of lesson 12.
+Animation in Maya is keyframes on attributes: set a value at a frame (a **key**), move in time, set the next. The graph editor plots value against frame; the tangent type at each key shapes the curve between. The arithmetic is [[computer-graphics/34-animation-and-simulation|lesson 34]]'s interpolation with a frame clock attached: at $24$ frames per second (a common film/game rate), $24$ frames span one second, and a linear segment between keys is the line formula of [[computer-graphics/12-vectors-in-graphics-2|lesson 12]].
 
 ## Worked example 2: reading a value off the graph editor
 <!-- bite: 614e9729-363a-4b48-83b4-7424e2b37bd0 -->
@@ -100,12 +100,12 @@ Animation in Maya is keyframes on attributes: set a value at a frame (a **key**)
 
 Time: $(25 - 1)$ frames $/ 24$ fps $= \mathbf{1}$ **second** between the keys — the frame count and the rate are the whole conversion.
 
-Stepped tangents: the value holds the frame-$1$ key, $\mathbf{0}$, for every frame up to $24$, then jumps to $100$ at frame $25$. Same keys, unrecognisable motion: tangent choice *is* the animation between keys, which is why the graph editor, not the timeline strip, is where animators spend their hours (lesson 34's easing and SLERP ride on exactly these curves).
+Stepped tangents: the value holds the frame-$1$ key, $\mathbf{0}$, for every frame up to $24$, then jumps to $100$ at frame $25$. Same keys, unrecognisable motion: tangent choice *is* the animation between keys, which is why the graph editor, not the timeline strip, is where animators spend their hours ([[computer-graphics/34-animation-and-simulation|lesson 34]]'s easing and SLERP ride on exactly these curves).
 
 ## Files: .ma, .mb, and the export out
 <!-- bite: 437797d6-fe0b-4eb0-94af-c89046619044 -->
 
-Save in Maya and you choose a dialect. **`.ma`** is the scene as ASCII text: commands and numbers you can read, diff and merge in version control, at the price of size and parse time. **`.mb`** is the same scene as packed binary: smaller and faster to load, opaque to every text tool. Neither is an interchange: a renderer or game engine is fed an **export** — flat triangle meshes with materials, and animation sampled or transferred in a format the target reads (FBX and OBJ are the usual names for such exports). Export is lesson 39's rule again in 3D: keep the native master (` .ma`/`.mb`) for editing, send the flattened export for use.
+Save in Maya and you choose a dialect. **`.ma`** is the scene as ASCII text: commands and numbers you can read, diff and merge in version control, at the price of size and parse time. **`.mb`** is the same scene as packed binary: smaller and faster to load, opaque to every text tool. Neither is an interchange: a renderer or game engine is fed an **export** — flat triangle meshes with materials, and animation sampled or transferred in a format the target reads (FBX and OBJ are the usual names for such exports). Export is [[computer-graphics/39-adobe-graphics-packages|lesson 39]]'s rule again in 3D: keep the native master (` .ma`/`.mb`) for editing, send the flattened export for use.
 
 ## Worked example 3: text numbers against binary numbers
 <!-- bite: 34cf6572-aa72-4fdd-abe0-c2dfb20f4c67 -->
@@ -129,7 +129,7 @@ That factor-two-on-numbers-alone is the whole `.ma`/`.mb` trade in miniature: pa
 <!-- bite: 54592e24-e824-4908-955a-73d1e457c601 -->
 
 1. **Create** a primitive in the viewport; it appears in the outliner under the world, values in the channel box.
-2. **Place** it by typing translate/rotate/scale numbers (exact) or dragging (approximate) — parents composed as in lesson 28.
+2. **Place** it by typing translate/rotate/scale numbers (exact) or dragging (approximate) — parents composed as in [[computer-graphics/28-the-transform-pipeline|lesson 28]].
 3. **Reshape** vertices/edges/faces; watch counts change (worked example 1).
 4. **Key** the values that move: set at frame $1$, advance, change, set again; shape the graph editor tangents (worked example 2).
 5. **Save native** (`.ma` if the scene will be diffed, `.mb` for compact loading), then **export** flat meshes for the renderer or engine.
@@ -139,19 +139,19 @@ That factor-two-on-numbers-alone is the whole `.ma`/`.mb` trade in miniature: pa
 
 1. **Dragging instead of typing transforms.** Viewport drags are approximate; the channel box holds exact numbers. Production placement is typed, then verified in the outliner hierarchy.
 2. **Forgetting the frame rate.** Keys spaced for $24$ fps played at $30$ fps run fast by a quarter (worked example 2's conversion, inverted). Set the project rate before keying, not after.
-3. **Editing the shape when you meant the transform.** Moving a transform moves the object and its children; dragging vertices reshapes it for everything downstream (skin bind poses included, lesson 34). Know which node you selected — the outliner says.
+3. **Editing the shape when you meant the transform.** Moving a transform moves the object and its children; dragging vertices reshapes it for everything downstream (skin bind poses included, [[computer-graphics/34-animation-and-simulation|lesson 34]]). Know which node you selected — the outliner says.
 
 ## Common pitfalls: files and export
 <!-- bite: ed852634-1d75-457d-8970-b09c2700269b -->
 
 4. **Sending `.ma`/`.mb` to a game engine.** Native files reopen in Maya; engines take exports. The deliverable is the exported mesh/animation, the master stays native.
-5. **Exporting quads and n-gons unexamined.** Renderers and engines triangulate; surprise diagonals (lesson 26) become shading seams. Triangulate deliberately and check normals at the seams.
+5. **Exporting quads and n-gons unexamined.** Renderers and engines triangulate; surprise diagonals ([[computer-graphics/26-geometry-and-meshes|lesson 26]]) become shading seams. Triangulate deliberately and check normals at the seams.
 6. **Losing the master to the export.** Export is one-way simplification (worked example 3). Keep the `.ma`/`.mb` scene; re-export from it whenever the target changes.
 
 ## Limits: what Maya files cannot do for you
 <!-- bite: d5d53eb7-8a06-40fd-8159-ced5813105fc -->
 
-- **Native formats are hostage to the host.** `.ma`/`.mb` scenes are editable where Maya (or a compatible importer) runs and opaque or absent elsewhere; exports taken early are insurance, lesson 39's rule verbatim.
+- **Native formats are hostage to the host.** `.ma`/`.mb` scenes are editable where Maya (or a compatible importer) runs and opaque or absent elsewhere; exports taken early are insurance, [[computer-graphics/39-adobe-graphics-packages|lesson 39]]'s rule verbatim.
 - **Export throws the graph away.** Hierarchy, history and curve editability do not survive a flat mesh export; what was adjustable becomes baked. Choose what to keep adjustable *before* exporting.
 - **This lesson teaches concepts, not the current menus.** Panel placement, names and defaults vary across versions and workspaces (the workspace picture is schematic). The transferable skill is the four questions — see, list, values, time — asked of whatever version is in front of you.
 
@@ -177,7 +177,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The outliner is the scene list — lesson 28's scene graph as a tree. Values live in the channel box; curves live in the graph editor.
+   The outliner is the scene list — [[computer-graphics/28-the-transform-pipeline|lesson 28]]'s scene graph as a tree. Values live in the channel box; curves live in the graph editor.
 
    </details>
 
@@ -244,7 +244,7 @@ Work each one out on paper first, then type your answer.
 
    <details><summary>Answer</summary>
 
-   $6$ quad faces $\times 2$ triangles $= 12$ (stored as $24$ vertices once normals/UVs split the corners, lesson 26).
+   $6$ quad faces $\times 2$ triangles $= 12$ (stored as $24$ vertices once normals/UVs split the corners, [[computer-graphics/26-geometry-and-meshes|lesson 26]]).
 
    </details>
 

@@ -37,7 +37,7 @@ Think of the clustered primary key as Mama's notebook itself, pages in id order.
 ## Where we stopped
 <!-- bite: 824b0ea9-5ac6-4d39-8199-aa5e7e7406b2 -->
 
-Lesson 03 ended with correct answers over 8 orders, where any plan is instant and teaches nothing about cost. This lesson grows a deliberate copy for cost questions: `orders_big` with 50,000 orders written in id order, dish assigned by a fixed cycle and customer likewise. The seeded `orders` table stays untouched for reports. The construction rule is the model's contract: in the model, the row built from sequence value n carries customer cycle position n mod 5 and dish cycle position n mod 6, and the diagram script asserts every count the lesson quotes from exactly that rule.
+[[databases/engines/mysql/03-querying|Lesson 03]] ended with correct answers over 8 orders, where any plan is instant and teaches nothing about cost. This lesson grows a deliberate copy for cost questions: `orders_big` with 50,000 orders written in id order, dish assigned by a fixed cycle and customer likewise. The seeded `orders` table stays untouched for reports. The construction rule is the model's contract: in the model, the row built from sequence value n carries customer cycle position n mod 5 and dish cycle position n mod 6, and the diagram script asserts every count the lesson quotes from exactly that rule.
 
 ## Terms used in this lesson
 <!-- bite: 0c3eb57e-0ca9-4e69-978d-6d001ac7a3a4 -->
@@ -84,7 +84,7 @@ Read the traditional table across five columns. The access `type` ranks from bes
 
 Three index shapes answer three different shapes of question on the big copy. The primary key answers one-row questions by id. A secondary index on the dish answers the dish-count question by narrowing to matching entries, each of which then lands on the clustered tree for the row — unless the query only needs columns the secondary index already carries. A composite secondary index answers customer-first questions: an index on customer and then creation time serves a customer equality plus a time range, because the tree is entered through its leftmost column, and a time-range question alone cannot descend it.
 
-One correction to a widely repeated claim belongs here, because the reference this subject folds in gets it wrong. InnoDB does not leave foreign-key columns unindexed if you forget: an index on the child key columns is required for the constraint, and if none exists InnoDB creates one automatically. The lesson's lesson 02 schema names its foreign-key indexes explicitly so the names are yours to read in `SHOW INDEX FROM orders`, but their absence would not mean their non-existence. Inspect; never assume.
+One correction to a widely repeated claim belongs here, because the reference this subject folds in gets it wrong. InnoDB does not leave foreign-key columns unindexed if you forget: an index on the child key columns is required for the constraint, and if none exists InnoDB creates one automatically. The lesson's [[databases/engines/mysql/02-modelling-the-data|lesson 02]] schema names its foreign-key indexes explicitly so the names are yours to read in `SHOW INDEX FROM orders`, but their absence would not mean their non-existence. Inspect; never assume.
 
 Beyond the B-tree shapes, two named neighbours earn one line each. A `FULLTEXT` index serves word search over text columns through `MATCH ... AGAINST`, with relevance scoring this subject names but does not exercise. And an invisible index, made with `ALTER TABLE ... ALTER INDEX name INVISIBLE`, is maintained but unplannable, the safe rehearsal for a drop.
 
@@ -183,14 +183,14 @@ The remedy when both questions matter is a second index ordered the other way ro
 3. **Trusting row estimates as examined counts.** The `rows` column is the planner's estimate from statistics. After a bulk load without `ANALYZE TABLE`, it can be confidently wrong.
 4. **Freezing a plan with index hints.** A forced index locks the query to today's data shape. When the distribution changes, the hint keeps choosing the expensive door.
 5. **Forgetting that invisible is not free.** An invisible index is still maintained on every write. It rehearses a drop; it does not suspend the tax.
-6. **Indexing with a random primary key by default.** The clustered tree is ordered by its key. Random keys — random universal identifiers are the common case — scatter inserts through the tree and fragment leaf pages, the storage cost lesson 06 prices.
+6. **Indexing with a random primary key by default.** The clustered tree is ordered by its key. Random keys — random universal identifiers are the common case — scatter inserts through the tree and fragment leaf pages, the storage cost [[databases/engines/mysql/06-how-it-stores-data|lesson 06]] prices.
 
 ## Limits: where indexes bend
 <!-- bite: a87348f6-f6bc-4332-8e5a-8969efab0db0 -->
 
 - **An index narrows entries; clustering decides the landing bill.** Dish matches scattered through the clustered tree pay a landing's page touches each. Index plus key order is the full story.
 - **The fanout numbers are a stated model.** Real occupancy depends on key width and fill. Height arguments survive; exact page counts are live observations.
-- **Writes pay for read speed.** Lesson 06 shows the page side of that bill, where every index gains an entry per insert.
+- **Writes pay for read speed.** [[databases/engines/mysql/06-how-it-stores-data|Lesson 06]] shows the page side of that bill, where every index gains an entry per insert.
 - **Small tables ignore indexes, correctly.** On the 8-row seeded orders a scan is the right plan; the planner skipping the index is good judgement, not a fault.
 - **Plan wording is queued, not quoted.** Access-type names here are the documented vocabulary; your tree-format output on the pinned line is the first live evidence.
 
@@ -326,4 +326,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 322e344b-7885-409d-ad9a-85e8e4f62de9 -->
 
-**Level:** Intermediate. Lesson 04 of the MySQL subject. Covers the 50,000-order construction, reading `EXPLAIN` and its tree format, the clustered primary key with secondary leaves carrying the key, covering indexes and the `Using index` flag, the composite leftmost rule, index hints used sparingly, full-text indexes named, invisible indexes as drop rehearsals, and `ANALYZE TABLE` statistics hygiene. Written-not-run throughout: examined and kept counts (50000, 8333, 41667), customer counts (10000) and the fanout-height arithmetic are asserted models from `scripts/diagrams/db_engines_mysql.py`, while every live plan shape, the recursive-insert spelling and the tree-format wording on the pinned `mysql:8` line are queued for the first live run. Folds section 11 and the `EXPLAIN` reading of section 15 from the former MySQL reference page, and corrects its section 20 claim about foreign-key indexes: InnoDB creates the required child-key index automatically when none exists.
+**Level:** Intermediate. Part of the MySQL subject. Covers the 50,000-order construction, reading `EXPLAIN` and its tree format, the clustered primary key with secondary leaves carrying the key, covering indexes and the `Using index` flag, the composite leftmost rule, index hints used sparingly, full-text indexes named, invisible indexes as drop rehearsals, and `ANALYZE TABLE` statistics hygiene. Written-not-run throughout: examined and kept counts (50000, 8333, 41667), customer counts (10000) and the fanout-height arithmetic are asserted models from `scripts/diagrams/db_engines_mysql.py`, while every live plan shape, the recursive-insert spelling and the tree-format wording on the pinned `mysql:8` line are queued for the first live run. Folds section 11 and the `EXPLAIN` reading of section 15 from the former MySQL reference page, and corrects its section 20 claim about foreign-key indexes: InnoDB creates the required child-key index automatically when none exists.

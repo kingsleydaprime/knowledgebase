@@ -303,4 +303,4 @@ You've built the useful tenth of an ORM and left the rest alone. Each helper cal
 <!-- bite: 98da30d5-b5c0-4a40-a415-16846a98b51e -->
 
 - **Not run yet:** written on 2026-12-22 from the libmicrohttpd manual and the PostgreSQL 19 libpq docs. Run both injection requests against a scratch database, and check the three helper results under AddressSanitizer. The line counts are estimates, and their sums are asserted in `scripts/diagrams/backend_orm.py`.
-- **Level:** Intermediate. Lesson 014 of [[backend/frameworks/libmicrohttpd/index|libmicrohttpd]]. Covers libpq, injection, a query helper and when it pays, and where to stop.
+- **Level:** Intermediate. Part of [[backend/frameworks/libmicrohttpd/index|libmicrohttpd]]. Covers libpq, injection, a query helper and when it pays, and where to stop.

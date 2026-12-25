@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 Two friends at opposite ends of a long road find each other faster if both of them walk. Bidirectional search uses the same trick.
 
-It joins the two directions from lesson 1. The forward half is data-driven search, from the start. The backward half is goal-driven search, from the goal. Run them together, and each only has to cover half the distance.
+It joins the two directions from [[artificial-intelligence/02-uninformed-search/01-what-search-is|lesson 1]]. The forward half is data-driven search, from the start. The backward half is goal-driven search, from the goal. Run them together, and each only has to cover half the distance.
 
 ## Think of it like this
 <!-- bite: 91583f2d-5bbc-4af9-866d-fa22ac7686f0 -->

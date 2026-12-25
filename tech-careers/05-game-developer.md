@@ -97,16 +97,16 @@ Learn them in the order the picture shows; the next part lists each one with its
 <!-- bite: 2822e727-8eb2-489a-b7ae-42f2e41e230a -->
 
 1. [[programming-fundamentals/index|Programming Fundamentals]], [[git/index|Git]], and [[mathematics/index|Mathematics]] up to vectors and trigonometry.
-2. [[game-development/index|Game Development]] core lessons 01–19: the game loop, input, movement, collision, game feel, cameras, enemies, saving, shipping: everything a 2D game needs.
+2. [[game-development/index|Game Development]] core [[game-development/01-what-game-development-actually-is|lesson 01]] to [[game-development/19-shipping-a-game|lesson 19]]: the game loop, input, movement, collision, game feel, cameras, enemies, saving, shipping: everything a 2D game needs.
 3. Build **Rooftop Runner** in one library: [[game-development/libraries/canvas-threejs/index|TypeScript and Canvas]], [[game-development/libraries/pygame/index|Pygame]] or [[game-development/libraries/raylib/index|raylib]].
-4. Core lessons 20–31: 3D space, the rendering pipeline, physics, game AI, multiplayer. With them, [[computer-graphics/index|Computer Graphics]] if you want to go deep on rendering.
+4. Core [[game-development/20-space-and-transforms|lesson 20]] to [[game-development/31-getting-started|lesson 31]]: 3D space, the rendering pipeline, physics, game AI, multiplayer. With them, [[computer-graphics/index|Computer Graphics]] if you want to go deep on rendering.
 5. **One engine deeply**: [[game-development/engines/godot/index|Godot]], [[game-development/engines/unity/index|Unity]] or [[game-development/engines/unreal/index|Unreal]].
 6. [[dsa/index|Data Structures and Algorithms]] for interviews (pathfinding and the trees used to find collisions come up often).
 
 ## 4. How people get in
 <!-- bite: 11966a52-73bc-4616-bf4f-4cc3c777efef -->
 
-**Straight in**, usually through a portfolio of finished games, not a degree. Some come through QA testing, or through general software engineering (lesson 02) and then move across, which is a safer route while the games industry is shaky.
+**Straight in**, usually through a portfolio of finished games, not a degree. Some come through QA testing, or through general software engineering ([[tech-careers/02-software-engineer|lesson 02]]) and then move across, which is a safer route while the games industry is shaky.
 
 **The proof:** two or three **small, finished, shipped** games, playable in a browser on itch.io, rather than one huge unfinished one. At least one should:
 
@@ -127,7 +127,7 @@ The vault's [[game-development/projects|Game development projects]] and [[game-d
 
 **The industry is young but real.** Lagos studios such as **Maliyo Games** (*Okada Ride*, *Whot King*) and **Kucheza Gaming** build games rooted in Nigerian culture for players here and abroad. AFP reported in 2025 that Maliyo had grown from three to 36 staff in five years and runs its own training programme.
 
-**Mobile first.** Most players here are on Android phones (lesson 04), so most Nigerian studios build mobile games, usually in Unity. Making a game that runs on a cheap Android phone is a local superpower.
+**Mobile first.** Most players here are on Android phones ([[tech-careers/04-mobile-developer|lesson 04]]), so most Nigerian studios build mobile games, usually in Unity. Making a game that runs on a cheap Android phone is a local superpower.
 
 **The hard parts**: funding is scarce, and players here have often been unwilling to pay for games, so studios rely on ads, sponsors and foreign players. Many Nigerian game developers work remotely for studios abroad, or keep a general software job and make games on the side until a game takes off.
 
@@ -138,7 +138,7 @@ We haven't found a reliable source for Nigerian game developer salaries, so this
 
 1. **The dream game first.** A huge open-world game is never finished. Ship tiny games; the dream comes later.
 2. **Engine-hopping.** Learn the ideas once, then one engine deeply. Switching every month resets you to zero.
-3. **No backup plan.** One in three US respondents to GDC's survey had been laid off in two years. General programming skill (lesson 02) keeps you employed between games.
+3. **No backup plan.** One in three US respondents to GDC's survey had been laid off in two years. General programming skill ([[tech-careers/02-software-engineer|lesson 02]]) keeps you employed between games.
 4. **Never testing on real players.** Watch someone else play. What's obvious to you isn't to them.
 
 ## Check your understanding
@@ -194,7 +194,7 @@ We haven't found a reliable source for Nigerian game developer salaries, so this
    </details>
 
 3. <!-- q: open id="acbccf9b" -->
-   Most Nigerian game studios build mobile games, usually in Unity. Using lesson 04, give one reason.
+   Most Nigerian game studios build mobile games, usually in Unity. Using [[tech-careers/04-mobile-developer|lesson 04]], give one reason.
 
    <details><summary>Answer</summary>
 
@@ -224,7 +224,7 @@ You can name the jobs in a studio, describe a game programmer's day, explain wha
 ## About this lesson
 <!-- bite: 7c538ce6-8027-49dd-9838-fc5c2f0d0c33 -->
 
-- **Level:** beginner. Lesson 05 of [[tech-careers/index|Tech Careers]].
+- **Level:** beginner. Part of [[tech-careers/index|Tech Careers]].
 - **Sources:** GDC, [*2026 State of the Game Industry*](https://gdconf.com/article/gdc-2026-state-of-the-game-industry-reveals-impact-of-layoffs-generative-ai-and-more/) (more than 2,300 respondents; 28% laid off in the past two years, 33% in the US; half say their employer made layoffs in the past 12 months, two-thirds at AAA and one-third at indies; 52% think generative AI is having a negative impact, up from 30% and 18%; 36% use generative AI at work; primary engine Unreal 42%, Unity 30%). AFP, [*Nigeria's gaming studios weave quests in native culture*](https://www.channelstv.com/2025/01/29/nigerias-gaming-studios-weave-quests-in-native-culture/), via Channels TV, 29 January 2025 (Maliyo's growth and games). Checked 2026-12-09.
 - **Not checked:** Nigerian salary figures; none quoted. The reasons for the layoffs (over-hiring, rising costs) are the common explanation across industry coverage, not a GDC figure.
 - **Pictures:** made by `scripts/diagrams/careers.py`.

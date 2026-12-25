@@ -30,7 +30,7 @@ You need:
 
 Ada's three orders are found without scanning the graph — what records on disk does a traversal actually follow, and what memory stands in front of them? A node record names its first relationship; each relationship record names its two endpoint nodes and the next relationship in each endpoint's chain. Walking from Ada therefore reads Ada, her first `PLACED` record, that order, its `CONTAINS` record, the dish — never a search across the relationship store. A memory-resident **page cache** stands in front of the files, so the records a workload keeps touching answer from memory and only cold pages reach disk.
 
-This is the physical answer under lessons 03 and 04's speed claims, stated at the honesty level this subject keeps: the chaining and the store-file family are the documented Neo4j shapes (written-not-run listings, queued live), while every count below — out-degree $3$, records touched $6$, relationships scanned avoided $23$ — is computed from the seeded graph in the diagram script's model. Index-free adjacency is a layout, not a benchmark promise; high-degree nodes and property chains bend it, and the limits section says how.
+This is the physical answer under [[databases/engines/neo4j/03-querying|lesson 03]] and [[databases/engines/neo4j/04-indexes|lesson 04]]'s speed claims, stated at the honesty level this subject keeps: the chaining and the store-file family are the documented Neo4j shapes (written-not-run listings, queued live), while every count below — out-degree $3$, records touched $6$, relationships scanned avoided $23$ — is computed from the seeded graph in the diagram script's model. Index-free adjacency is a layout, not a benchmark promise; high-degree nodes and property chains bend it, and the limits section says how.
 
 ## Think of it like this
 <!-- bite: 8be58173-46a8-4414-9c3a-2450040f8c12 -->
@@ -42,7 +42,7 @@ Think of each node record as a bead with a string threaded through it: Ada's bea
 ## Where we stopped
 <!-- bite: b5887083-4566-4f48-9e04-d3f6bcbdba40 -->
 
-Lesson 05 ended with writes landing correctly: guarded takes, rolled-back drafts, raced MERGEs — all logical. This lesson goes under the graph the seeded 26 nodes and 23 relationships sit on, and counts what a traversal physically follows there.
+[[databases/engines/neo4j/05-transactions-and-concurrency|Lesson 05]] ended with writes landing correctly: guarded takes, rolled-back drafts, raced MERGEs — all logical. This lesson goes under the graph the seeded 26 nodes and 23 relationships sit on, and counts what a traversal physically follows there.
 
 ## Terms used in this lesson
 <!-- bite: e6762351-6b32-413c-a90c-f6000adc5ecd -->
@@ -58,7 +58,7 @@ Lesson 05 ended with writes landing correctly: guarded takes, rolled-back drafts
 
 Relational storage keeps the connection as a value inside a row (a foreign key) and reassembles neighbours by matching values at query time. Neo4j's native store instead writes the connection as its own record and threads it: the endpoint node records each carry a pointer to their end of the chain, and each relationship record carries pointers to the next relationship for both endpoints. Property records chain off node and relationship records the same way, and labels likewise — small linked lists behind every record kind.
 
-The consequence for traversals is exact and countable: reaching Ada's neighbours touches Ada's chain links and nothing else. Lesson 03's walks were pattern-shaped; this section is their physical shadow. The claim is deliberately narrow — *neighbours are found by following records, not by scanning a table* — because degree still governs cost: a node with $1000$ relationships asks $1000$ link-follows for a full neighbour listing, bounded and honest.
+The consequence for traversals is exact and countable: reaching Ada's neighbours touches Ada's chain links and nothing else. [[databases/engines/neo4j/03-querying|Lesson 03]]'s walks were pattern-shaped; this section is their physical shadow. The claim is deliberately narrow — *neighbours are found by following records, not by scanning a table* — because degree still governs cost: a node with $1000$ relationships asks $1000$ link-follows for a full neighbour listing, bounded and honest.
 
 ## 2. The store files: one family per record kind
 <!-- bite: 12439d9d-f0ea-4db3-85bf-7c223b586791 -->
@@ -74,14 +74,14 @@ neostore.relationshiptypestore.db     relationship type names
 neostore.relationshipgroupstore.db    high-degree grouping records
 ```
 
-Fixed-size records are the point: a record's address is arithmetic, so fetching record $k$ is a seek, not a search — the host subject's page layout wearing graph clothes. Variable content (long strings, many properties) overflows into chained extra records, which is why property-heavy nodes cost more link-follows than the bare chain suggests. Indexes from lesson 04 live in their own native index stores, maintained beside these record stores on every write.
+Fixed-size records are the point: a record's address is arithmetic, so fetching record $k$ is a seek, not a search — the host subject's page layout wearing graph clothes. Variable content (long strings, many properties) overflows into chained extra records, which is why property-heavy nodes cost more link-follows than the bare chain suggests. Indexes from [[databases/engines/neo4j/04-indexes|lesson 04]] live in their own native index stores, maintained beside these record stores on every write.
 
 ## 3. The page cache: memory in front of the files
 <!-- bite: b875f90e-06d9-4920-8703-427938b0a3a0 -->
 
-Between traversals and store files sits the page cache: a bounded region of main memory holding whole store pages, governed by the server's page-cache memory setting (concrete configuration spelling written-not-run here, queued live). A record access that finds its page resident is a **hit**; a miss loads the page from disk and evicts something colder. Traversal cost is therefore two numbers, not one: records touched (logic, lesson 03) and pages loaded (physics, this section) — a walk over hot records can touch many records and load $0$ pages, while a cold walk over the same graph pays disk for its first pages and memory thereafter.
+Between traversals and store files sits the page cache: a bounded region of main memory holding whole store pages, governed by the server's page-cache memory setting (concrete configuration spelling written-not-run here, queued live). A record access that finds its page resident is a **hit**; a miss loads the page from disk and evicts something colder. Traversal cost is therefore two numbers, not one: records touched (logic, [[databases/engines/neo4j/03-querying|lesson 03]]) and pages loaded (physics, this section) — a walk over hot records can touch many records and load $0$ pages, while a cold walk over the same graph pays disk for its first pages and memory thereafter.
 
-The operational reading, forward to lesson 09: watch the hit rate, not a vibe. A cache that holds the working graph answers traversals at memory speed; one squeezed below the working set turns every walk into a sequence of disk reads, and the remedy is memory for the cache, not cleverer patterns.
+The operational reading, forward to [[databases/engines/neo4j/09-operating-it|lesson 09]]: watch the hit rate, not a vibe. A cache that holds the working graph answers traversals at memory speed; one squeezed below the working set turns every walk into a sequence of disk reads, and the remedy is memory for the cache, not cleverer patterns.
 
 ## 4. Degree, groups and where chains bend
 <!-- bite: 09157ef7-0ba4-488a-b999-9ee06a1fce7d -->
@@ -104,7 +104,7 @@ Chains have a known weak end: very high-degree nodes. A dish ordered by millions
 
 $$\text{Ada PLACED out-degree} = \mathbf{3}$$
 
-Follow Jollof's incoming `CONTAINS` links backwards: order 1, order 3, order 6 (the cancelled one — chains store history without judging it, lesson 03's filter still applies at query time).
+Follow Jollof's incoming `CONTAINS` links backwards: order 1, order 3, order 6 (the cancelled one — chains store history without judging it, [[databases/engines/neo4j/03-querying|lesson 03]]'s filter still applies at query time).
 
 $$\text{Jollof CONTAINS in-degree} = \mathbf{3}$$
 
@@ -154,7 +154,7 @@ $$\text{hits} = 120 - 20 = \mathbf{100}$$
 
 $$\text{hit rate} = 100 \div 120 = \mathbf{0.83}$$
 
-$100$ of $120$ accesses answered from memory; $20$ pages loaded from the store files. The numbers are the stated model's, asserted in the diagram script as arithmetic — your live server's counters (lesson 09) replace them with observations. The habit transfers whole: report accesses, misses and the rate, and size memory against the working set, not against hope.
+$100$ of $120$ accesses answered from memory; $20$ pages loaded from the store files. The numbers are the stated model's, asserted in the diagram script as arithmetic — your live server's counters ([[databases/engines/neo4j/09-operating-it|lesson 09]]) replace them with observations. The habit transfers whole: report accesses, misses and the rate, and size memory against the working set, not against hope.
 
 ![Boxes show the page cache model with 120 accesses splitting into 20 page loads and 100 cache hits.](images/neo-06-page-cache.svg)
 
@@ -174,7 +174,7 @@ $100$ of $120$ accesses answered from memory; $20$ pages loaded from the store f
 
 $$\text{stores named} = \mathbf{6}$$
 
-node, relationship, property, label, relationship type and relationship group — beside the native index stores lesson 04's structures live in. The seeded graph's largest chain need is trivial at this scale: Jollof's $3$ incoming `CONTAINS` links follow the plain relationship chain with no grouping required. Group records earn their keep only when a hub's degree makes typed filtering expensive — documented shape, modelled need, live confirmation queued.
+node, relationship, property, label, relationship type and relationship group — beside the native index stores [[databases/engines/neo4j/04-indexes|lesson 04]]'s structures live in. The seeded graph's largest chain need is trivial at this scale: Jollof's $3$ incoming `CONTAINS` links follow the plain relationship chain with no grouping required. Group records earn their keep only when a hub's degree makes typed filtering expensive — documented shape, modelled need, live confirmation queued.
 
 ![A table names four documented store files for nodes, relationships, properties and labels with the relationship store highlighted.](images/neo-06-store-files.svg)
 
@@ -182,19 +182,19 @@ node, relationship, property, label, relationship type and relationship group �
 <!-- bite: 6f35b820-d613-41ba-964c-9a3c6f189b51 -->
 
 1. **Calling index-free adjacency free.** Following Ada's chain touches $6$ records (worked example 2); following a hub's chain touches its degree. No scan is not no cost — count the links.
-2. **Confusing records touched with pages loaded.** A warm cache answers $100$ of $120$ modelled accesses from memory (worked example 3). Traversal logic and cache physics are separate counts, both reported in lesson 09.
-3. **Expecting the store to judge history.** Jollof's chain includes cancelled order 6 cheerfully. The store keeps records; query filters (lesson 03) supply judgement.
+2. **Confusing records touched with pages loaded.** A warm cache answers $100$ of $120$ modelled accesses from memory (worked example 3). Traversal logic and cache physics are separate counts, both reported in [[databases/engines/neo4j/09-operating-it|lesson 09]].
+3. **Expecting the store to judge history.** Jollof's chain includes cancelled order 6 cheerfully. The store keeps records; query filters ([[databases/engines/neo4j/03-querying|lesson 03]]) supply judgement.
 4. **Listing store files from memory as verified.** File names here are documented shapes, written-not-run. The first live directory listing is a check, not a formality — spellings get corrected there if wrong.
 5. **Sizing the page cache by the graph's file size alone.** What matters is the working set actually walked. A cache holding hot chains beats one sized to total bytes it never touches.
-6. **Ignoring property chains on fat nodes.** Many or long properties overflow into extra records behind the node record. Bare-chain arithmetic understates fat-node walks; lesson 09 profiles the real thing.
+6. **Ignoring property chains on fat nodes.** Many or long properties overflow into extra records behind the node record. Bare-chain arithmetic understates fat-node walks; [[databases/engines/neo4j/09-operating-it|lesson 09]] profiles the real thing.
 
 ## Limits: where this lesson bends
 <!-- bite: fe48afdd-47ec-4179-8fb1-11fd33bbfd2a -->
 
 - **Layout claims are documented shapes.** Chaining, record stores and grouping are taught as the engine's documented design; no file was listed and no record was hex-dumped while writing. Live listing is queued in the subject's live list.
-- **Cache numbers are a stated model.** $120$ accesses and $20$ misses teach hit arithmetic; they measure nothing. Lesson 09 replaces them with the shape of live counters.
+- **Cache numbers are a stated model.** $120$ accesses and $20$ misses teach hit arithmetic; they measure nothing. [[databases/engines/neo4j/09-operating-it|Lesson 09]] replaces them with the shape of live counters.
 - **Hub degrees bend the simple story.** Relationship groups mitigate dense nodes; they do not repeal degree. Any walk's cost still starts from "how many links leave this node".
-- **Indexes are stores too.** Lesson 04's structures occupy native index stores maintained on write. The graph store is a family, and every member charges its keeper.
+- **Indexes are stores too.** [[databases/engines/neo4j/04-indexes|Lesson 04]]'s structures occupy native index stores maintained on write. The graph store is a family, and every member charges its keeper.
 
 ## Check your understanding
 <!-- bite: bc76dd60-220e-4f36-b2e1-7761bb221788 -->
@@ -322,7 +322,7 @@ You are ready for the next note when you can, without looking:
 - separate records touched from pages loaded, and compute both;
 - name the documented store family without claiming to have listed it.
 
-**Recap:** Nodes chain to their relationship records (Ada $3$ `PLACED` out; Jollof $3$ `CONTAINS` in); walks touch chain links ($6$ modelled) instead of scanning $23$; six documented `.db` record stores plus native indexes hold it all; and the page cache turns repeated walks into hits ($100$ of $120$ in the stated model), which lesson 09 will read live.
+**Recap:** Nodes chain to their relationship records (Ada $3$ `PLACED` out; Jollof $3$ `CONTAINS` in); walks touch chain links ($6$ modelled) instead of scanning $23$; six documented `.db` record stores plus native indexes hold it all; and the page cache turns repeated walks into hits ($100$ of $120$ in the stated model), which [[databases/engines/neo4j/09-operating-it|lesson 09]] will read live.
 
 **Previous:** [[databases/engines/neo4j/05-transactions-and-concurrency|05 — Transactions and Concurrency]].
 
@@ -338,4 +338,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: f2580e48-e526-49d7-8b29-93fd240ccd5b -->
 
-**Level:** Intermediate. Lesson 06 of the Neo4j subject. Covers the native graph store, index-free adjacency as chained relationship records (Ada degree 3, Jollof in-degree 3), records-touched arithmetic (6 followed against 23 scanned), the page cache with stated-model hit arithmetic (100 of 120), and the documented store-file family. Folded from the former NoSQL reference §6.1's traversal framing and §2.4's first-class-relationships picture, adapted to Mama Put counts and credited here in plain text rather than copied. **Written-not-run:** no `neo4j:5` image was present locally and nothing was pulled, so store-file names, chaining internals and cache counters are documented shapes; touched counts and degrees are asserted by the Python model in `scripts/diagrams/db_engines_neo4j.py`.
+**Level:** Intermediate. Part of the Neo4j subject. Covers the native graph store, index-free adjacency as chained relationship records (Ada degree 3, Jollof in-degree 3), records-touched arithmetic (6 followed against 23 scanned), the page cache with stated-model hit arithmetic (100 of 120), and the documented store-file family. Folded from the former NoSQL reference §6.1's traversal framing and §2.4's first-class-relationships picture, adapted to Mama Put counts and credited here in plain text rather than copied. **Written-not-run:** no `neo4j:5` image was present locally and nothing was pulled, so store-file names, chaining internals and cache counters are documented shapes; touched counts and degrees are asserted by the Python model in `scripts/diagrams/db_engines_neo4j.py`.

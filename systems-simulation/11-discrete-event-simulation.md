@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What discrete-event simulation is
 <!-- bite: e4e059b8-c456-4a25-a158-b5637f829d67 -->
 
-Lessons 09 and 10 laid out the whole study. But inside the model, why tick every second when nothing changes? Between events the state stays put, so the simulation skips straight to the next event.
+[[systems-simulation/09-the-simulation-study-1|Lesson 09]] and [[systems-simulation/10-the-simulation-study-2|lesson 10]] laid out the whole study. But inside the model, why tick every second when nothing changes? Between events the state stays put, so the simulation skips straight to the next event.
 
 That skipping is why a model can cover weeks of a real bank in a few seconds: if the next customer arrives in 7 minutes, the computer jumps 7 minutes in one step. This lesson gives the four building blocks, then runs a tiny example by hand.
 
@@ -228,7 +228,7 @@ Every example so far has been a queue, and that is no accident: queues are the m
 ## Limits: constant between events is an assumption
 <!-- bite: 6bc23aae-58f4-46ce-b2da-3fadf64043fc -->
 
-- **Smooth change is invisible here.** A tank level rising between events does not exist in a discrete-event model; modelling it needs the continuous kind from lesson 07.
+- **Smooth change is invisible here.** A tank level rising between events does not exist in a discrete-event model; modelling it needs the continuous kind from [[systems-simulation/07-types-and-components-of-simulation-models|lesson 07]].
 - **Ties need a stated rule.** Two events at one minute have an order in any real system, and the model must pick the same one on purpose.
 - **The event list is only as complete as the scheduling.** Forget to schedule the departure a service start causes, and that customer never leaves, however long the clock runs.
 

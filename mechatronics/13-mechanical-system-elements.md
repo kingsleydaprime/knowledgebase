@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What a system element is
 <!-- bite: 11c5518d-6d7a-4887-9400-fa693296f87e -->
 
-Remember the design process from lesson 3? Its third stage was "first-principle mathematical modelling". This is where it starts. Before you can write the equation of a whole machine, you need the equation of each **piece** — and it turns out mechanical machines are made of only three kinds of piece.
+Remember the design process from [[mechatronics/03-the-mechatronic-design-process|lesson 3]]? Its third stage was "first-principle mathematical modelling". This is where it starts. Before you can write the equation of a whole machine, you need the equation of each **piece** — and it turns out mechanical machines are made of only three kinds of piece.
 
 A **mass** resists being accelerated. A **spring** resists being stretched. A **damper** resists being moved quickly. Every real part is modelled as some mix of these three. A real spring has a little mass and a little damping too, but we split those off into separate ideal elements, so each element does exactly one job.
 
@@ -178,7 +178,7 @@ This is not just neat writing. When we take the Laplace transform with zero init
 
 **Knowns:** $2\ddot{x} + 3\dot{x} + 5x = F(t)$. **Want:** the D-operator form $= ?$
 
-**Put in the values (term by term):** $2D^2x + 3Dx + 5x = F(t)$, so in D form the equation is $\mathbf{2D^2x + 3Dx + 5x = F}$. The slip is attaching $D$ to the spring term: a spring answers displacement, not its rate, so its term stays bare. When lesson 15 replaces $D$ by $s$, this line becomes the denominator $2s^2 + 3s + 5$ unchanged.
+**Put in the values (term by term):** $2D^2x + 3Dx + 5x = F(t)$, so in D form the equation is $\mathbf{2D^2x + 3Dx + 5x = F}$. The slip is attaching $D$ to the spring term: a spring answers displacement, not its rate, so its term stays bare. When [[mechatronics/15-transfer-functions|lesson 15]] replaces $D$ by $s$, this line becomes the denominator $2s^2 + 3s + 5$ unchanged.
 
 ![Worked example 5: the equation 2 second-derivative plus 3 first-derivative plus 5x becomes 2 D squared x plus 3 D x plus 5 x equals F](images/model-elem-we5.svg)
 
@@ -207,8 +207,8 @@ This is not just neat writing. When we take the Laplace transform with zero init
 <!-- bite: e6831913-9d0a-4e62-bb26-dac3e1748a02 -->
 
 - **Linear means linear.** $F = Kx$ and $F = fv$ hold for the ideal elements. Real springs stiffen, real dampers fade with heat, and Coulomb friction and stiction are not $fv$ at all — the model says so in the damper section.
-- **Masses are measured from the ground.** The one-ended mass law assumes a fixed frame. In a moving vehicle the "ground" is the moving body, and the equations must be written about the right frame (lesson 14's networks handle this by drawing every mass to the reference).
-- **D is only shorthand.** $D^2x$ still means the second derivative; nothing here solves anything yet. Solving is lessons 14–15's work.
+- **Masses are measured from the ground.** The one-ended mass law assumes a fixed frame. In a moving vehicle the "ground" is the moving body, and the equations must be written about the right frame ([[mechatronics/14-translational-systems|lesson 14]]'s networks handle this by drawing every mass to the reference).
+- **D is only shorthand.** $D^2x$ still means the second derivative; nothing here solves anything yet. Solving is [[mechatronics/14-translational-systems|lesson 14]]–[[mechatronics/15-transfer-functions|lesson 15]]'s work.
 
 ## Check your understanding
 <!-- bite: a1d513e4-56b0-4844-8bd2-7884a2136e39 -->
@@ -332,6 +332,6 @@ Recap: mass F = M d²x/dt² (kinetic energy); spring F = K(x₁ − x₂) (poten
 ## About this lesson
 <!-- bite: 99e97a13-5747-4d5e-abd5-eb461eddbfca -->
 
-**Level:** first-year calculus. It covers the three translational and three rotational elements, their equations and units, the three kinds of friction, and the D operator. It is lesson 13, the first of section C (modelling mechanical systems).
+**Level:** first-year calculus. It covers the three translational and three rotational elements, their equations and units, the three kinds of friction, and the D operator. It is the first of section C (modelling mechanical systems).
 
 **Source:** University of Lagos SSG 415 "Mathematical Models of Physical Systems" whiteboard notes (key elements in mechanical systems) and the SSG 415 lecture notes of 27/11/2023 (operator notation).

@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What this is
 <!-- bite: de5d2c3f-bc24-44b5-8bad-a49fd674ecf1 -->
 
-Lesson 09 ended with a rule: names resolve by creation place. `this` is the famous exception. Inside an ordinary function, `this` is not captured from where the function was written; it is supplied by the call. The same function called two ways has two different `this` values, and called a third way — extracted into a variable, then called plainly — it has none at all, `undefined` in strict code. Arrow functions flip the exception back: they have no `this` of their own and capture the `this` of the code around them, lexically, like any other variable.
+[[languages/13-javascript/09-functions-scope-and-closures|Lesson 09]] ended with a rule: names resolve by creation place. `this` is the famous exception. Inside an ordinary function, `this` is not captured from where the function was written; it is supplied by the call. The same function called two ways has two different `this` values, and called a third way — extracted into a variable, then called plainly — it has none at all, `undefined` in strict code. Arrow functions flip the exception back: they have no `this` of their own and capture the `this` of the code around them, lexically, like any other variable.
 
 ## Think of it like this
 <!-- bite: 06e6b8af-6afe-43d2-91e7-9ef4a9930edb -->
@@ -115,7 +115,7 @@ console.log(made.name, made instanceof Maker);
 NewAda true
 ```
 
-With `new`, the engine creates a fresh object, binds it as `this`, runs the function with that binding, and (when the function returns no object) hands back the fresh object. `made.name` is the assignment to that fresh `this`. Lesson 11 shows where the fresh object's `instanceof` truth comes from; lesson 12 replaces this constructor shape with `class`.
+With `new`, the engine creates a fresh object, binds it as `this`, runs the function with that binding, and (when the function returns no object) hands back the fresh object. `made.name` is the assignment to that fresh `this`. [[languages/13-javascript/11-prototypes-and-inheritance|Lesson 11]] shows where the fresh object's `instanceof` truth comes from; [[languages/13-javascript/12-classes|lesson 12]] replaces this constructor shape with `class`.
 
 **Done when** you can say who created `made` — no object literal did — and what `this` was during the constructor body.
 
@@ -330,7 +330,7 @@ Write `10-callbacks.mjs` with an object whose method reads its own property, the
 ## Tradeoffs, limits and extensions
 <!-- bite: ebe5cc3d-07a8-41c3-acaa-97045e18143f -->
 
-Call-site `this` makes plain functions reusable across objects — one `greet` serves any object with a `name` — at the price of extraction losing the introducer. `bind` buys permanence by manufacturing a new function; arrow wrappers buy it by keeping the method call textual. Arrows themselves are for capturing the surrounding `this` on purpose, inside methods and constructors, and are the wrong tool for object methods that expect to be introduced by their object. Lesson 12's classes inherit all of these rules unchanged.
+Call-site `this` makes plain functions reusable across objects — one `greet` serves any object with a `name` — at the price of extraction losing the introducer. `bind` buys permanence by manufacturing a new function; arrow wrappers buy it by keeping the method call textual. Arrows themselves are for capturing the surrounding `this` on purpose, inside methods and constructors, and are the wrong tool for object methods that expect to be introduced by their object. [[languages/13-javascript/12-classes|Lesson 12]]'s classes inherit all of these rules unchanged.
 
 ## Before moving on
 <!-- bite: 6dad0e26-627a-41ca-a89e-9a137292fe4e -->
@@ -349,5 +349,5 @@ Call-site `this` makes plain functions reusable across objects — one `greet` s
 ## About this lesson
 <!-- bite: 31e85ad0-e6a8-42df-a098-111722ea8b9c -->
 
-- **Level:** Intermediate. Lesson 10 of [[languages/13-javascript/index|JavaScript]]: the four `this` rules, extraction loss, explicit binding, and lexical `this` in arrows.
+- **Level:** Intermediate. Part of [[languages/13-javascript/index|JavaScript]]: the four `this` rules, extraction loss, explicit binding, and lexical `this` in arrows.
 - Every output here was run on the authoring machine's recorded Node before printing. Run `node --version` where you work, record it, and run the same files against that record; module top-level `this` described here is the ES-module behaviour those runs used.

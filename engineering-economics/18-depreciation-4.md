@@ -286,7 +286,7 @@ $$\text{Average investment} = \frac{\text{cost} + \text{scrap}}{2}$$
 
 ![The value of a van falls in a straight line from 5,000,000 naira to 1,000,000 naira over 4 years. The middle, 3,000,000 naira, is the average investment.](images/ecn451-average-investment.svg)
 
-Accept the project if its ARR is higher than the rate the business has set for itself. The return on investment in lesson 14 was the quick version of this.
+Accept the project if its ARR is higher than the rate the business has set for itself. The return on investment in [[engineering-economics/14-comparing-alternatives-4|lesson 14]] was the quick version of this.
 
 ## Worked example 6: is the van worth it?
 <!-- bite: abed2786-02ba-4e2d-996d-7be120b8857e -->

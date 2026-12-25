@@ -227,7 +227,7 @@ A class never mentions your interface. Can code written against the interface st
 **Strong answer covers:**
 
 - Yes — satisfaction is structural at the assignment: any type whose members match the interface's signatures can stand where the interface is expected, declared or not, written before or after the interface.
-- The consumer side is where this pays: code programs to `IClock` and never learns whether it holds the system clock or the hand-rolled fake — the composability lesson 11 built the spine on.
+- The consumer side is where this pays: code programs to `IClock` and never learns whether it holds the system clock or the hand-rolled fake — the composability [[languages/07-csharp/11-the-standard-library-and-ecosystem|lesson 11]] built the spine on.
 - No inheritance links the type to the contract, so the same type can satisfy several unrelated interfaces without a hierarchy, and can stop satisfying one by no longer matching.
 - The matching is a compile-time question of member names, signatures and accessibility — stated here as the language rule, since no compiler on the authoring machine accepted or refused a declaration.
 

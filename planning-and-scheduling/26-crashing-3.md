@@ -39,7 +39,7 @@ The 2023/24 paper (Question 1) is the biggest crashing question in the past pape
 
 Think of an auction where the lots are days. Each round, the auctioneer offers to sell you one day off the finish — but the price is set by the cheapest activity that shortens *every* path still setting the finish, and the lots run out one activity at a time as each hits its crash limit. Early lots are bargains, cheaper than the overhead they save. Late lots cost more than they save. The skill is knowing which lot is on offer in each round, and stopping while the buying is still winning.
 
-**Where the analogy stops working.** Auction lots do not multiply: here, crashing one activity can create a tie, after which the next lot genuinely becomes a bundle — one activity on each tied path, or the single activity they share. Lesson 25's mini example met that bundle; this lesson meets it three paths deep.
+**Where the analogy stops working.** Auction lots do not multiply: here, crashing one activity can create a tie, after which the next lot genuinely becomes a bundle — one activity on each tied path, or the single activity they share. [[planning-and-scheduling/25-crashing-2|Lesson 25]]'s mini example met that bundle; this lesson meets it three paths deep.
 
 ## Terms used in a full crashing run
 <!-- bite: 52b82e14-b8f7-4015-82f6-8ffaded52201 -->
@@ -52,7 +52,7 @@ Think of an auction where the lots are days. Each round, the auctioneer offers t
 ## Worked example 1: the software project, day by day
 <!-- bite: 102f0287-b4e3-423c-b2db-b54c18d5bc33 -->
 
-**Formula.** The six steps of lesson 25, with ties handled by crashing a shared activity or one activity per tied path, whichever bundle is cheapest; totals from direct $+$ $₦100$k per day $\times$ duration.
+**Formula.** The six steps of [[planning-and-scheduling/25-crashing-2|lesson 25]], with ties handled by crashing a shared activity or one activity per tied path, whichever bundle is cheapest; totals from direct $+$ $₦100$k per day $\times$ duration.
 
 **Knowns:** the seven-activity table above, a 20-mark 2023/24 question.
 
@@ -173,7 +173,7 @@ That's crashing done: time traded for money. Part 7 turns to the other thing eve
 ## Limits: what a crash table assumes
 <!-- bite: ce0cc9f6-750c-45f5-b970-604bec7c4954 -->
 
-- **Constant slopes, per-day overhead.** Each activity's price per day is one straight line, and overhead is charged per day. Lesson 24 flagged both simplifications; a stepwise slope or a lump-sum overhead changes where the table bottoms out.
+- **Constant slopes, per-day overhead.** Each activity's price per day is one straight line, and overhead is charged per day. [[planning-and-scheduling/24-crashing-1|Lesson 24]] flagged both simplifications; a stepwise slope or a lump-sum overhead changes where the table bottoms out.
 - **Crash limits are hard.** Beyond $T_c$ an activity cannot shorten, however much is spent — in worked example 1 that limit, reached by F and G, is what fixes the $9$-day floor.
 - **Greedy ties need the bundle comparison.** The cheapest day after a tie is a bundle price (shared activity versus one per path), and the table must show that comparison, as day 4 above does with F + G at $300$.
 
@@ -262,6 +262,6 @@ You can crash a network through several ties and build the full cost table. **Ne
 
 **Level:** Intermediate to advanced. **Covers:** the 2023/24 software crashing question in full: normal plan, day-by-day crashing, the cost table and the per-day assumption, plus a no-ties chain crashed to its optimum.
 
-**Where it sits:** lesson 26 of 43, in part 6 (crashing). Part 3 of 3 on crashing.
+**Where it sits:** in part 6 (crashing). Part 3 of 3 on crashing.
 
 **Source:** the author's own SSG 513 study notes, section 6 (worked example 2). The chart comes from `scripts/diagrams/planning_scheduling.py`, which reruns the crashing and checks every row. Brought to standard on 2026-12-13: an everyday picture, a terms list, the software project labelled as worked example 1, a second asserted example (a tie-free chain with its cost curve), pitfalls extended from three to six, a limits section, and a worked-problems set. Existing quiz ids are unchanged.

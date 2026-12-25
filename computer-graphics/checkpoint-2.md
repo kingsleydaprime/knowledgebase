@@ -6,7 +6,7 @@ minutes: 60
 
 # SSG 511 Checkpoint 2: Circles, Clipping, Vectors and Transformations
 
-A 1-hour test on lessons 01 to 17, leaning on the newest ones: circles and polygon filling, clipping, vectors, and 2D transformations. Take it when you've finished lesson 17, before curves.
+A 1-hour test on [[computer-graphics/01-introduction-to-computer-graphics|lesson 01]] to [[computer-graphics/17-2d-and-3d-transformations-2|lesson 17]], leaning on the newest ones: circles and polygon filling, clipping, vectors, and 2D transformations. Take it when you've finished [[computer-graphics/17-2d-and-3d-transformations-2|lesson 17]], before curves.
 
 **Instructions:** answer **all 20 questions**. The paper is out of 58 marks. Time allowed: **1 hour**; you can pause it. Have paper, a pen, a calculator and graph paper ready. The short questions, the pixel grid and the point plot are marked for you; for the longer ones, write your answer on paper, then mark yourself against the worked answer after you submit. All the questions use fresh examples, so you apply what you learned rather than remember the lessons' own examples.
 
@@ -364,4 +364,4 @@ $$M = \begin{pmatrix}0&1&0\\-1&0&0\\3&-1&1\end{pmatrix}$$
 
 ## About this checkpoint
 
-New questions on lessons 01 to 17, two from the line-drawing lessons and the rest from circles, filling, clipping, vectors and transformations, with fresh numbers rather than the lessons' own. Every number is computed and checked by `scripts/diagrams/cg_papers.py` (its `checkpoints()` function).
+New questions on [[computer-graphics/01-introduction-to-computer-graphics|lesson 01]] to [[computer-graphics/17-2d-and-3d-transformations-2|lesson 17]], two from the line-drawing lessons and the rest from circles, filling, clipping, vectors and transformations, with fresh numbers rather than the lessons' own. Every number is computed and checked by `scripts/diagrams/cg_papers.py` (its `checkpoints()` function).

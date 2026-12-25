@@ -377,7 +377,7 @@ Recap: Gray-coded map; group 1s in rectangles of powers of two, as big and as fe
 
 That closes section E and the SSG 415 core.
 
-**Next:** section F begins with [[mechatronics/21-analogue-signal-processing|Analogue Signal Processing]] — amplifiers and op-amp circuits that condition a sensor's signal before any logic like this lesson's has to act on it. (Lesson 21 is planned but not yet written; the robotics follow-on at lesson 29 comes after lessons 21–28.)
+**Next:** section F begins with [[mechatronics/21-analogue-signal-processing|Analogue Signal Processing]] — amplifiers and op-amp circuits that condition a sensor's signal before any logic like this lesson's has to act on it. ([[mechatronics/21-analogue-signal-processing|Lesson 21]] is planned but not yet written; the robotics follow-on at [[mechatronics/29-serial-and-parallel-manipulators|lesson 29]] comes after [[mechatronics/21-analogue-signal-processing|lesson 21]]–[[mechatronics/28-supervisory-and-sequential-control|lesson 28]].)
 
 ## Related
 <!-- bite: 4dc46cc3-e9e1-4912-aba9-52b907035ea8 -->

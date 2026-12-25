@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What borrowing is
 <!-- bite: cef2ee04-cec1-406f-8727-be2f476103bc -->
 
-Lesson 03 ended with a function that measures a string by taking it, measuring it, and handing it home inside a tuple so the caller survives. But what if the measuring code never needed the string at all — only a look at it long enough to read its length? Borrowing is that look: a reference is a handle that lets one piece of code use a value for a while without taking ownership of it, while the owner stays exactly where lesson 03 put it. The borrow ends, the handle vanishes, and the value was never dropped by the borrower because it was never theirs.
+[[languages/03-rust/03-ownership|Lesson 03]] ended with a function that measures a string by taking it, measuring it, and handing it home inside a tuple so the caller survives. But what if the measuring code never needed the string at all — only a look at it long enough to read its length? Borrowing is that look: a reference is a handle that lets one piece of code use a value for a while without taking ownership of it, while the owner stays exactly where [[languages/03-rust/03-ownership|lesson 03]] put it. The borrow ends, the handle vanishes, and the value was never dropped by the borrower because it was never theirs.
 
 ## Think of it like this
 <!-- bite: b51e1fb0-2213-4b6f-83a9-c0a949aeb7e2 -->
@@ -33,7 +33,7 @@ Think of lending a friend your phone to make a call. They can use it, read their
 ## Where we stopped
 <!-- bite: ece92d27-77d2-4e6a-92e2-35d973ef139a -->
 
-`bill/src/main.rs` holds the lesson 03 program: an order taken and returned, a clone, items borrowed for printing and removed, a ticket dropping at the end. `bill-experiments/` holds the move and function experiments. This lesson rewrites `main.rs` so the counter measures and changes the dish by reference instead of by value, adds a slices-and-last-use experiment and a four-patterns experiment, and catalogues five complete programmes that break the borrow rule on purpose.
+`bill/src/main.rs` holds the [[languages/03-rust/03-ownership|lesson 03]] program: an order taken and returned, a clone, items borrowed for printing and removed, a ticket dropping at the end. `bill-experiments/` holds the move and function experiments. This lesson rewrites `main.rs` so the counter measures and changes the dish by reference instead of by value, adds a slices-and-last-use experiment and a four-patterns experiment, and catalogues five complete programmes that break the borrow rule on purpose.
 
 ## Terms used in this lesson
 <!-- bite: e9377605-b475-47b3-9a4b-4a1e8733023f -->
@@ -80,7 +80,7 @@ let mut s = String::from("hello");
 change(&mut s);
 ```
 
-Note that `s` itself must be `mut` for you to take a `&mut` to it: the binding's opt-in from lesson 02 is what licenses the write borrow, so the compiler always knows which values are allowed to change at all. A `&str` parameter borrows for reading; a `&mut String` parameter borrows for writing, exclusively, under the rule stated next.
+Note that `s` itself must be `mut` for you to take a `&mut` to it: the binding's opt-in from [[languages/03-rust/02-language-fundamentals|lesson 02]] is what licenses the write borrow, so the compiler always knows which values are allowed to change at all. A `&str` parameter borrows for reading; a `&mut String` parameter borrows for writing, exclusively, under the rule stated next.
 
 **Done when** you can look at a signature and say whether the function may read, may write, or must take ownership — and which names the caller may still use afterwards.
 
@@ -153,7 +153,7 @@ fn dangle() -> &String {
 }
 ```
 
-The compiler refuses to return a reference to something about to be freed. In C this compiles and gives you a use-after-free. The fix is to return the owned value instead: `fn no_dangle() -> String { s }`, moving the buffer out to the caller. Why the error speaks of lifetimes, and the rare cases where you write them yourself, is lesson 05's whole subject.
+The compiler refuses to return a reference to something about to be freed. In C this compiles and gives you a use-after-free. The fix is to return the owned value instead: `fn no_dangle() -> String { s }`, moving the buffer out to the caller. Why the error speaks of lifetimes, and the rare cases where you write them yourself, is [[languages/03-rust/05-lifetimes|lesson 05]]'s whole subject.
 
 ## Slices
 <!-- bite: a880f1d0-5ffb-470c-b535-82c20d2b310a -->
@@ -663,7 +663,7 @@ error[E0502]: cannot borrow `s` as mutable because it is also borrowed as immuta
 <!-- bite: 25ecf7c8-2495-437e-a032-e7cba257d97f -->
 
 7. **Reaching for `clone` or `RefCell` as the first response.** Both work and both cost — an allocation, or a runtime check. The four patterns are ordered: shorten, restructure, split, and only then interior mutability.
-8. **Trusting pre-2018 descriptions of the borrow rule.** Material from before non-lexical lifetimes describes legal last-use programmes as errors. Judge by your compiler's output on your version, which you recorded in lesson 01.
+8. **Trusting pre-2018 descriptions of the borrow rule.** Material from before non-lexical lifetimes describes legal last-use programmes as errors. Judge by your compiler's output on your version, which you recorded in [[languages/03-rust/01-installing-and-setting-up-rust|lesson 01]].
 
 ## Check your understanding
 <!-- bite: 5007a874-210e-4a6d-89bd-d83af2edde5e -->
@@ -810,7 +810,7 @@ bill-experiments/
 ## Tradeoffs, limits and extensions
 <!-- bite: ef2542b5-8e24-4c81-9b10-a130c5200f54 -->
 
-Borrowing's bargain is the aliasing discipline of readers-writer locking paid once, at compile time, with zero runtime cost — and the refusal, also at compile time, of every design where a writer and a reader might overlap. The cost is real design pressure: simultaneous borrows across a method call are refused even when safe, some graphs and doubly-linked shapes fight the single-writer rule until interior mutability moves the check to runtime, and the four patterns are maintenance, not magic. What this lesson deliberately did not do is name the scopes the checker was comparing: the error codes told you *that* a borrow outlived its welcome, and lesson 05 gives those windows their names, so the rare signatures that must spell the relationship out stop looking like incantations.
+Borrowing's bargain is the aliasing discipline of readers-writer locking paid once, at compile time, with zero runtime cost — and the refusal, also at compile time, of every design where a writer and a reader might overlap. The cost is real design pressure: simultaneous borrows across a method call are refused even when safe, some graphs and doubly-linked shapes fight the single-writer rule until interior mutability moves the check to runtime, and the four patterns are maintenance, not magic. What this lesson deliberately did not do is name the scopes the checker was comparing: the error codes told you *that* a borrow outlived its welcome, and [[languages/03-rust/05-lifetimes|lesson 05]] gives those windows their names, so the rare signatures that must spell the relationship out stop looking like incantations.
 
 ## Before moving on
 <!-- bite: 1dbb0dde-a528-4553-91a3-1b8c2202e8fb -->

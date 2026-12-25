@@ -179,7 +179,7 @@ For complex roots there is a shortcut: the two roots multiply to $q$, so $|r|^2 
 ## Step rules are difference equations
 <!-- bite: 40d8ec69-813c-4235-af4a-cf97665a6823 -->
 
-Any rule that steps a differential equation forward is a difference equation, and its roots tell you whether it can be trusted. Take $y' = -y$, whose true solution $e^{-t}$ dies away. Lesson 10's central difference gives the slope at step $n$ as $(y_{n+1} - y_{n-1})/(2h)$. Setting that equal to $-y_n$ gives a step rule:
+Any rule that steps a differential equation forward is a difference equation, and its roots tell you whether it can be trusted. Take $y' = -y$, whose true solution $e^{-t}$ dies away. [[mathematics/07-applied-and-computational/01-numerical-methods/10-finite-difference-operators|Lesson 10]]'s central difference gives the slope at step $n$ as $(y_{n+1} - y_{n-1})/(2h)$. Setting that equal to $-y_n$ gives a step rule:
 
 $$y_{n+1} = y_{n-1} - 2h\,y_n.$$
 
@@ -200,7 +200,7 @@ r_1 &= 0.9050, \qquad r_2 = -1.1050 \\
 e^{-0.1} &= 0.9048 &&r_1 \text{ copies the true decay}
 \end{aligned}$$
 
-$|r_2| = 1.105 > 1$, so the rule is unstable. Started exactly, with $y_1 = e^{-0.1}$, only a tiny amount of $r_2^k$ is present: about $7.5 \times 10^{-5}$ times. But it grows by 10.5% a step while the true part shrinks, and it flips sign every step. The two roots always multiply to $-1$, so one of them is outside the circle for every $h$: making the step smaller does not save this rule. Lesson 16 meets this again when it chooses step rules for differential equations.
+$|r_2| = 1.105 > 1$, so the rule is unstable. Started exactly, with $y_1 = e^{-0.1}$, only a tiny amount of $r_2^k$ is present: about $7.5 \times 10^{-5}$ times. But it grows by 10.5% a step while the true part shrinks, and it flips sign every step. The two roots always multiply to $-1$, so one of them is outside the circle for every $h$: making the step smaller does not save this rule. [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1|Lesson 16]] meets this again when it chooses step rules for differential equations.
 
 ## Seeing the parasite take over
 <!-- bite: 6c5ce487-a705-4e1e-b0a4-aafca9a16b68 -->

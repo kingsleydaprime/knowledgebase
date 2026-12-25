@@ -101,10 +101,10 @@ Done when you can summarise this subject in your own words: what systems enginee
 <!-- bite: c2ec2eeb-e879-44bb-a0b0-bfa43f791da4 -->
 
 - [[systems-engineering/index|Systems Engineering]] — the subject index, with the full route and which notes are coming soon.
-- [[systems-engineering/01-what-systems-engineering-is|What Systems Engineering Is]] — lesson 01, where the subject proper begins.
+- [[systems-engineering/01-what-systems-engineering-is|What Systems Engineering Is]] — [[systems-engineering/01-what-systems-engineering-is|lesson 01]], where the subject proper begins.
 
 ## About this lesson
 <!-- bite: 624b76d8-f2a4-4064-a08a-eba168010b00 -->
 
 - **Level:** Beginner. It covers what systems engineering is, the route in outline, and the honest coming-soon stops.
-- **Sources:** the [[systems-engineering/index|subject index]] and lesson 01. Read this first, then lesson 01.
+- **Sources:** the [[systems-engineering/index|subject index]] and [[systems-engineering/01-what-systems-engineering-is|lesson 01]]. Read this first, then [[systems-engineering/01-what-systems-engineering-is|lesson 01]].

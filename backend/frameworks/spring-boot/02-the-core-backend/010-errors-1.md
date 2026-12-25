@@ -446,4 +446,4 @@ What remains from Middleware's promises: a request ID on every answer so a custo
 <!-- bite: d0836eaf-8231-4502-b724-4e4d1e953b25 -->
 
 - **Run:** 2026-12-24, on Spring Boot 4.2.1 and Java 21.0.13. `?maxPrice=0` now answers 400 with `errors` naming `maxPrice`, a bad dish lists both of its problems, and dish 99 answers 404 by name. **Not run:** the Practice.
-- **Level:** Intermediate. Lesson 10, part 1 of 2 on errors, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers the envelope and problem-details shapes with extension fields, `ErrorKind` and `ApiException` replacing per-exception handlers, derived titles, and closing the parameter-constraint door.
+- **Level:** Intermediate. Part 1 of 2 on errors, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers the envelope and problem-details shapes with extension fields, `ErrorKind` and `ApiException` replacing per-exception handlers, derived titles, and closing the parameter-constraint door.

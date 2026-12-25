@@ -406,5 +406,5 @@ But no handler calls it yet. The handlers still decode the old way, and `GET /me
 <!-- bite: def35dd6-621b-4726-b6f6-d5619d03bd7a -->
 
 - **Not run yet:** brought to the standard on 2026-12-11 (question line, picture, quiz) without running the code again.
-- **Level:** Intermediate. Lesson 07, part 1 of 2 on input validation, in [[backend/frameworks/net-http/index|net/http]]. Covers a strict JSON decoder (content type, `MaxBytesReader`, `DisallowUnknownFields`, one object), readable decode errors, `validate` tags and a generic `Decode[T]`. Written for Go 1.24 or later and `go-playground/validator` v10.
+- **Level:** Intermediate. Part 1 of 2 on input validation, in [[backend/frameworks/net-http/index|net/http]]. Covers a strict JSON decoder (content type, `MaxBytesReader`, `DisallowUnknownFields`, one object), readable decode errors, `validate` tags and a generic `Decode[T]`. Written for Go 1.24 or later and `go-playground/validator` v10.
 - **History:** split from the single "Input Validation" lesson on 2026-12-10.

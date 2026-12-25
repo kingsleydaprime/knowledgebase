@@ -6,7 +6,7 @@ minutes: 60
 
 # SSG 513 Checkpoint 2: Networks, CPM and PERT
 
-A 1-hour test on lessons 01 to 23: dependency types and precedence relationships, the full critical path method on box and arrow diagrams, PERT estimates, probabilities, all-paths chances, costs and parameters, and CPM against PERT. Take it when you have finished lesson 23, before crashing.
+A 1-hour test on [[planning-and-scheduling/01-what-a-project-is|lesson 01]] to [[planning-and-scheduling/23-cpm-and-pert-compared|lesson 23]]: dependency types and precedence relationships, the full critical path method on box and arrow diagrams, PERT estimates, probabilities, all-paths chances, costs and parameters, and CPM against PERT. Take it when you have finished [[planning-and-scheduling/23-cpm-and-pert-compared|lesson 23]], before crashing.
 
 **Instructions:** answer **all 20 questions**. The paper is out of 60 marks. Time allowed: **1 hour**; you can pause it. Have paper, a pen and a calculator ready. The short questions are marked for you; for the longer ones, write your answer on paper, then mark yourself against the worked answer after you submit. All the questions use fresh examples, so you apply what you learned rather than remember the lessons' own examples.
 

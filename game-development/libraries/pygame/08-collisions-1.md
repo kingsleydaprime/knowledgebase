@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What a box overlap test is
 <!-- bite: 314b95cb-2a86-4d23-9aea-3e8318e275f0 -->
 
-How does the game know two things touch? Ada still runs through the rooftops as if they were painted on, held up by lesson 06's flat floor. Now we give the game a way to know when two things touch, and proves it on screen the first safe way there is: puff-puff that disappears when Ada jumps into it. Making the rooftops solid is lesson 09.
+How does the game know two things touch? Ada still runs through the rooftops as if they were painted on, held up by [[game-development/libraries/pygame/06-running-and-gravity|lesson 06]]'s flat floor. Now we give the game a way to know when two things touch, and proves it on screen the first safe way there is: puff-puff that disappears when Ada jumps into it. Making the rooftops solid is [[game-development/libraries/pygame/09-collisions-2|lesson 09]].
 
 ## Terms used in this lesson
 <!-- bite: a09cada8-ac44-437f-beb5-07dd480c4ec1 -->
@@ -65,11 +65,11 @@ def overlap_amount(a, b) -> tuple[float, float]:
     return max(0.0, dx), max(0.0, dy)
 ```
 
-Nothing here mentions Pygame, Ada or tiles: any object with `x`, `y`, `w` and `h` attributes works, which is why the `Player` from lesson 06 and the puff-puff below can be tested against each other directly. Read the test as two sentences: "they overlap on x" is `a.x < b.x + b.w and b.x < a.x + a.w`, and the boxes overlap only when that *and* the y version are both true.
+Nothing here mentions Pygame, Ada or tiles: any object with `x`, `y`, `w` and `h` attributes works, which is why the `Player` from [[game-development/libraries/pygame/06-running-and-gravity|lesson 06]] and the puff-puff below can be tested against each other directly. Read the test as two sentences: "they overlap on x" is `a.x < b.x + b.w and b.x < a.x + a.w`, and the boxes overlap only when that *and* the y version are both true.
 
 ![Three pairs of boxes: overlapping by 20 by 20, touching at an edge (not overlapping), and overlapping on x but not on y](../../images/gd-aabb-cases.svg)
 
-The strict `<` matters: in the middle picture the boxes share the edge $x = 100$, and `100 < 100` is false, so they do not overlap. Lesson 09 leans on this — Ada standing exactly on a rooftop, her feet at $y = 256$ and the roof top at 256, is *touching* it, not inside it.
+The strict `<` matters: in the middle picture the boxes share the edge $x = 100$, and `100 < 100` is false, so they do not overlap. [[game-development/libraries/pygame/09-collisions-2|Lesson 09]] leans on this — Ada standing exactly on a rooftop, her feet at $y = 256$ and the roof top at 256, is *touching* it, not inside it.
 
 ## Step 2: collect puff-puff by touch
 <!-- bite: 335df22b-3c94-4e4d-b175-bc8cffece6dc -->
@@ -105,7 +105,7 @@ for puff in puffs:
         puff.got = True
 ```
 
-And in the draw code from lesson 07, draw the puff-puff you have not collected yet, from the list instead of the text:
+And in the draw code from [[game-development/libraries/pygame/07-the-level-as-a-grid|lesson 07]], draw the puff-puff you have not collected yet, from the list instead of the text:
 
 ```python
 for puff in puffs:
@@ -172,9 +172,9 @@ rooftop-runner/
 ## Common pitfalls
 <!-- bite: f282ce29-2321-48f4-b2ef-8290b4af6986 -->
 
-1. **Using `<=` in `overlaps`.** Then touching counts as overlapping, and lesson 09's standing-on-the-floor case breaks: Ada flush against a wall would read as inside it.
+1. **Using `<=` in `overlaps`.** Then touching counts as overlapping, and [[game-development/libraries/pygame/09-collisions-2|lesson 09]]'s standing-on-the-floor case breaks: Ada flush against a wall would read as inside it.
 2. **Mixing a puff-puff's tile with its box.** The tile is 32 px; the puff-puff box is 16 px, inset 8 px from the tile's corner. Test against the box she actually touches.
-3. **Forgetting `got`.** Without the flag the check passes on every step she stands there, and the puff-puff would be collected over and over (you will ever so slightly care about this in lesson 15, when collecting makes a sound).
+3. **Forgetting `got`.** Without the flag the check passes on every step she stands there, and the puff-puff would be collected over and over (you will ever so slightly care about this in [[game-development/libraries/pygame/15-sound-and-volume|lesson 15]], when collecting makes a sound).
 
 ## Check your understanding
 <!-- bite: e0bdbea7-818f-4493-955c-46fab356bc78 -->
@@ -219,5 +219,5 @@ You're done when the puff-puff disappears on touch, the three tests pass, and yo
 ## About this lesson
 <!-- bite: 9bffa260-c53e-4b02-8fff-a22778e04d33 -->
 
-- **Level:** beginner. Lesson 08 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/08-collisions-1/index|Canvas and Three.js 07]] with the same boxes and numbers.
+- **Level:** beginner. Part of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/08-collisions-1/index|Canvas and Three.js 07]] with the same boxes and numbers.
 - **Written:** 2026-12-12.

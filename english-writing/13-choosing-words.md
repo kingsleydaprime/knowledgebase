@@ -97,7 +97,7 @@ A **cliché** is a phrase used so often it no longer means much: *water is life*
 
 > …looking into the matter urgently. Water is life.
 
-"Water is life" is true and moving the first time; after a thousand uses it's a cliché, and it closes her article on a phrase instead of a request. Ada cuts it, and in lesson 15 replaces the whole ending with something specific. Delete it in `ada.md`: 20 of 24 done.
+"Water is life" is true and moving the first time; after a thousand uses it's a cliché, and it closes her article on a phrase instead of a request. Ada cuts it, and in [[english-writing/15-cutting-and-editing|lesson 15]] replaces the whole ending with something specific. Delete it in `ada.md`: 20 of 24 done.
 
 ## Step 1: practise
 <!-- bite: cbbf030a-d69a-407a-bb85-bb09756a0d76 -->
@@ -254,4 +254,4 @@ Recap: the plainest exact word wins. Watch *affect/effect*, *borrow/lend*, *fewe
 ## About this lesson
 <!-- bite: 6e33f993-585a-4e0b-9c27-0de6a64644b8 -->
 
-**Level:** intermediate. Lesson 13 of English writing, part C (clarity). It covers plain words and hidden verbs, commonly confused words, Nigerian English expressions and their international forms, and clichés and vague words. It moves the project forward: Ada's cliché cut (20 of 24 done), and the words in your piece sharpened. Written on 2026-12-08; the picture comes from `scripts/diagrams/english.py`.
+**Level:** intermediate. Part of English writing, part C (clarity). It covers plain words and hidden verbs, commonly confused words, Nigerian English expressions and their international forms, and clichés and vague words. It moves the project forward: Ada's cliché cut (20 of 24 done), and the words in your piece sharpened. Written on 2026-12-08; the picture comes from `scripts/diagrams/english.py`.

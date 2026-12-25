@@ -9,7 +9,7 @@ id: 9f17ffe2-8c83-4508-8530-29dce1daa139
 ## Before you start
 <!-- bite: d5a95a9e-7d59-4dd6-96f2-fa835340983e -->
 
-You have lesson 16's market with crates. Everything needed is already built: stall collision bodies for the bake, `floor_points` parsed in lesson 14, and Ada in the `"player"` group since lesson 15.
+You have [[game-development/engines/godot/16-crates-and-physics|lesson 16]]'s market with crates. Everything needed is already built: stall collision bodies for the bake, `floor_points` parsed in [[game-development/engines/godot/14-the-market-from-a-map|lesson 14]], and Ada in the `"player"` group since [[game-development/engines/godot/15-a-third-person-character-and-camera|lesson 15]].
 
 After this lesson you will be able to:
 
@@ -38,7 +38,7 @@ The behaviour on top is the Canvas round's, unchanged: bumped Ada within the las
 1. **NavigationMesh**: A NavigationMesh is the baked walkable surface (polygons), with agent settings like radius — the clearance kept from obstacles. The `NavigationRegion3D` node holds one for its map.
 2. **NavigationAgent3D**: A NavigationAgent3D is the navigator attached to a moving body. Set `target_position`, then each tick walk toward `get_next_path_position()` until `is_navigation_finished()`.
 3. **Bake**: Baking builds the NavigationMesh from geometry. `bake_navigation_mesh(false)` bakes synchronously on the calling thread — slower for big worlds, exact for this one.
-4. **Wander target**: A wander target is a random walkable point chosen periodically so an idle agent patrols without a fixed route. Ours picks from lesson 14's `floor_points`.
+4. **Wander target**: A wander target is a random walkable point chosen periodically so an idle agent patrols without a fixed route. Ours picks from [[game-development/engines/godot/14-the-market-from-a-map|lesson 14]]'s `floor_points`.
 
 ## Step 1: the navigation region
 <!-- bite: 101a5e49-e39c-4e0b-8631-de503e74e6f3 -->
@@ -46,7 +46,7 @@ The behaviour on top is the Canvas round's, unchanged: bumped Ada within the las
 In `market.tscn`, add a **NavigationRegion3D** child of `Market`. In its Inspector:
 
 1. **Navigation Mesh → New NavigationMesh**.
-2. On the mesh resource (click it to edit): **Agent Radius** 0.4 (Ada's capsule radius — the goat keeps stall clearance like she needs), and **Source Geometry Mode: Collision Meshes**, so the bake reads our stall and ground collision shapes (the code-built bodies of lesson 14), not drawn meshes.
+2. On the mesh resource (click it to edit): **Agent Radius** 0.4 (Ada's capsule radius — the goat keeps stall clearance like she needs), and **Source Geometry Mode: Collision Meshes**, so the bake reads our stall and ground collision shapes (the code-built bodies of [[game-development/engines/godot/14-the-market-from-a-map|lesson 14]]), not drawn meshes.
 
 Then in `market.gd`, at the end of `_ready()` (after `_place_market()` — the bake must see the stalls), add:
 
@@ -172,7 +172,7 @@ func _on_goat_bumped(_goat: Goat3D) -> void:
 	print("Goat bumped Ada!")
 ```
 
-Order matters for one reason: the player is instanced (and joins `"player"`) before the goat's `_ready()` looks the group up — lesson 15's placement already precedes this block.
+Order matters for one reason: the player is instanced (and joins `"player"`) before the goat's `_ready()` looks the group up — [[game-development/engines/godot/15-a-third-person-character-and-camera|lesson 15]]'s placement already precedes this block.
 
 Save and press **F6**. The goat wanders the aisles without entering stalls, turns toward you inside 10 m and paths around corners after you, bumps you (Output prints), then runs home and ignores you for 3 seconds.
 
@@ -187,7 +187,7 @@ The three-branch choice with the Canvas round's constants (notice 10 m, home 3 s
 | 5.0 | 8 m | **chase** ($8 \le 10$) | Ada's position |
 | 5.0 | 15 m | **wander** | a random floor cell |
 
-Order is the lesson: the bump timer is checked *first*, so a goat that just caught you disengages even with Ada beside it — the bump cooldown plus the home run is what makes the $-10$ s penalty in lesson 18 a single event, not a machine-gun of penalties while the goat stands on you.
+Order is the lesson: the bump timer is checked *first*, so a goat that just caught you disengages even with Ada beside it — the bump cooldown plus the home run is what makes the $-10$ s penalty in [[game-development/engines/godot/18-the-shopping-list-and-the-clock|lesson 18]] a single event, not a machine-gun of penalties while the goat stands on you.
 
 ## Your project so far
 <!-- bite: e348b360-7316-4b3f-afd8-df1435d432e1 -->
@@ -235,7 +235,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Repathing is the expensive part (a graph search over the mesh). At 2.5 m/s the goat moves 1.25 m between repaths — plenty fresh — and lesson 27's Canvas build replans at the same cadence.
+   Repathing is the expensive part (a graph search over the mesh). At 2.5 m/s the goat moves 1.25 m between repaths — plenty fresh — and [[game-development/libraries/canvas-threejs/28-goats-that-find-their-way/index|lesson 28]]'s Canvas build replans at the same cadence.
 
    </details>
 
@@ -244,7 +244,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Model answer: the navmesh path is the general engine skill — baked from collision geometry, it works for any level shape, slopes and remodels, not just uniform grids. `AStarGrid2D` is the better tool when the world *is* a clean grid you fully control (and lesson 27's skill transfers directly); the navmesh is what production Godot games use for free-form 3D levels. Tradeoff, not right/wrong — the selector and steering code above stay identical either way, only the path source changes.
+   Model answer: the navmesh path is the general engine skill — baked from collision geometry, it works for any level shape, slopes and remodels, not just uniform grids. `AStarGrid2D` is the better tool when the world *is* a clean grid you fully control (and [[game-development/27-game-ai-1-pathfinding|core lesson 27]]'s skill transfers directly); the navmesh is what production Godot games use for free-form 3D levels. Tradeoff, not right/wrong — the selector and steering code above stay identical either way, only the path source changes.
 
    </details>
 
@@ -259,5 +259,5 @@ You're done when the goat wanders without entering stalls, chases around corners
 <!-- bite: c91d57c4-f729-4e7f-bebe-e7d42166f74d -->
 
 - **Not run yet:** written from memory of Godot 4 and not run in the editor, so menu names may differ a little between versions. `NavigationAgent3D` and `bake_navigation_mesh` calls were checked against the Godot stable docs on 2026-12-12; the round constants (120 s, −10 s, 3 s home, 10 m notice, goat 2.5 m/s) are the shared ones from the Canvas build's round lab.
-- **Level:** beginner. Lesson 17 of [[game-development/engines/godot/index|Godot]].
+- **Level:** beginner. Part of [[game-development/engines/godot/index|Godot]].
 - **Written:** 2026-12-12.

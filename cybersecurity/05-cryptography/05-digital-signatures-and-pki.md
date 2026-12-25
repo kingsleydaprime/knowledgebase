@@ -27,7 +27,7 @@ After this lesson you will be able to:
 ## What digital signatures and PKI are
 <!-- bite: 95fe6f1d-8e6c-4888-a3e1-ef2671c7b4df -->
 
-Lesson 04 left a hole. Diffie–Hellman agrees a secret, but not *with whom*: an attacker in the middle can agree one with each side. HMAC from lesson 03 proves authorship, but only between people who already share a key. The internet needs something stronger: proof of authorship that anyone can check, with no shared secret at all.
+[[cybersecurity/05-cryptography/04-asymmetric-encryption|Lesson 04]] left a hole. Diffie–Hellman agrees a secret, but not *with whom*: an attacker in the middle can agree one with each side. HMAC from [[cybersecurity/05-cryptography/03-hashing-and-integrity|lesson 03]] proves authorship, but only between people who already share a key. The internet needs something stronger: proof of authorship that anyone can check, with no shared secret at all.
 
 That's a digital signature. And signatures lead straight to the next question: when you check a signature with a public key, how do you know the key really belongs to your bank and not an attacker? The answer is **PKI**, the system of certificates and certificate authorities behind the padlock on your VPS from the web-security section. You'll build a small one yourself.
 
@@ -48,7 +48,7 @@ A signature uses a key pair the opposite way round to encryption:
 1. **Signing** uses the **private key**. The signer hashes the message and runs the hash through the signing algorithm with their private key. Out comes the signature.
 2. **Verifying** uses the **public key**. Anyone hashes the message they received and checks it against the signature with the signer's public key. The answer is yes or no.
 
-Change one byte of the message and the hash changes completely (the avalanche effect from lesson 03), so the signature no longer matches. Without the private key, nobody can make a signature that does.
+Change one byte of the message and the hash changes completely (the avalanche effect from [[cybersecurity/05-cryptography/03-hashing-and-integrity|lesson 03]]), so the signature no longer matches. Without the private key, nobody can make a signature that does.
 
 You may read that signing "encrypts the hash with the private key". That's roughly how RSA signatures work, but it isn't true of Ed25519 or ECDSA, the modern choices. Think of it as its own operation: sign with the private key, verify with the public one.
 
@@ -59,7 +59,7 @@ A valid signature proves three things:
 
 1. **Integrity** — the message is exactly what was signed.
 2. **Authentication** — it was signed by whoever holds that private key.
-3. **Non-repudiation** — only they could have made it, so they can't credibly deny it. That's the goal from lesson 01 that only signatures provide, because unlike an HMAC key, the private key isn't shared.
+3. **Non-repudiation** — only they could have made it, so they can't credibly deny it. That's the goal from [[cybersecurity/05-cryptography/01-what-is-cryptography|lesson 01]] that only signatures provide, because unlike an HMAC key, the private key isn't shared.
 
 And it doesn't prove that the message is *true* or *safe*. Malware signed with a stolen key verifies perfectly. A signature tells you who signed it and that nothing changed since. Whether to trust that signer is a separate question, and that's where certificates come in.
 
@@ -79,7 +79,7 @@ When your browser connects to your VPS, it walks this chain from the bottom up:
 
 ![A chain of trust: the browser trust store trusts a root CA, the root signs an intermediate CA, and the intermediate signs the certificate for lab.example.com; the browser checks each signature back up to the trust store.](../images/cr-chain-of-trust.svg)
 
-The server sends its own certificate and the intermediate. The browser checks the intermediate's signature on the site's certificate, then the root's signature on the intermediate, and finds that root in its trust store. Every link must verify, the name must match, and nothing may have expired. That chain is also how TLS closes the man-in-the-middle hole from lesson 04: the server *signs* its Diffie–Hellman half, and the certificate proves the signing key is really the site's.
+The server sends its own certificate and the intermediate. The browser checks the intermediate's signature on the site's certificate, then the root's signature on the intermediate, and finds that root in its trust store. Every link must verify, the name must match, and nothing may have expired. That chain is also how TLS closes the man-in-the-middle hole from [[cybersecurity/05-cryptography/04-asymmetric-encryption|lesson 04]]: the server *signs* its Diffie–Hellman half, and the certificate proves the signing key is really the site's.
 
 ## Terms used in this lesson
 <!-- bite: 8a226d01-9481-48e8-9a41-2780d2155c9b -->
@@ -140,7 +140,7 @@ for candidate in [message, b"Release v1.4: sha256 0fc30e73...f5d4"]:
         print("INVALID:", candidate)
 ```
 
-The message is a release note carrying a file's hash, the "signed hash list" that lesson 03 said was needed when an attacker could replace both the file and its hash.
+The message is a release note carrying a file's hash, the "signed hash list" that [[cybersecurity/05-cryptography/03-hashing-and-integrity|lesson 03]] said was needed when an attacker could replace both the file and its hash.
 
 ## Worked example: reading the signature output
 <!-- bite: 4def5d3f-0b12-4ddb-a23d-137b2aa0552d -->

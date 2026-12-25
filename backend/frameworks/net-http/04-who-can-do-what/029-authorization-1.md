@@ -342,5 +342,5 @@ The policy is now one table in code — five actions, a rule each, default deny,
 <!-- bite: 1418bc9c-f4f8-41d1-9d64-2663fa7d5673 -->
 
 - **Not run yet:** brought to the standard on 2026-12-11 (question line, pictures, quiz) without running the code again.
-- **Level:** Intermediate to Advanced. Lesson 29, part 1 of 2 on authorization, in [[backend/frameworks/net-http/index|net/http]]. Covers the policy as a tested table of rule functions with default deny, `owns` that fails closed on missing owners, `RequirePermission` at the route (401 versus 403), deleting the shared staff key everywhere including frozen v1, and why the route cannot check ownership. Written for Go 1.24 or later.
+- **Level:** Intermediate to Advanced. Part 1 of 2 on authorization, in [[backend/frameworks/net-http/index|net/http]]. Covers the policy as a tested table of rule functions with default deny, `owns` that fails closed on missing owners, `RequirePermission` at the route (401 versus 403), deleting the shared staff key everywhere including frozen v1, and why the route cannot check ownership. Written for Go 1.24 or later.
 - **History:** split from the old lesson *Authorization* on 2026-12-10 without re-checking; brought to the standard on 2026-12-11.

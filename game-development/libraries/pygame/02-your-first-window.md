@@ -168,5 +168,5 @@ You're done when the window opens, shows sky, rooftop and Ada's box, closes from
 ## About this lesson
 <!-- bite: 45da910c-e3f0-4ec5-9f3b-a57f9ceb058f -->
 
-- **Level:** beginner. Lesson 02 of [[game-development/libraries/pygame/index|Pygame]].
+- **Level:** beginner. Part of [[game-development/libraries/pygame/index|Pygame]].
 - **Written:** 2026-12-12.

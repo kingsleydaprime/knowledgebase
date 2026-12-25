@@ -94,7 +94,7 @@ Keep **one statement per file**. There's no transaction any more, so if a second
 
 You might want to write `IF NOT EXISTS`, to be safe. Don't. If a broken index is already there with that name, Postgres would say "it exists", skip the work and look happy. We want it to complain.
 
-**Done when** `bash db/migrate.sh` prints `applied 005_orders_created_index.sql`, a second run applies nothing, and the end-of-day plan from lesson 022 shows an `Index Scan`.
+**Done when** `bash db/migrate.sh` prints `applied 005_orders_created_index.sql`, a second run applies nothing, and the end-of-day plan from [[backend/frameworks/drogon/03-designing-the-api-properly/022-indexes-and-query-plans-1|lesson 022]] shows an `Index Scan`.
 
 ## Step 2: when the build fails
 <!-- bite: d331fe7e-f237-4c57-9eab-2087c807a880 -->
@@ -400,4 +400,4 @@ The API is now correct and fast, and people have started building on it. A phone
 <!-- bite: b5997310-4ed1-48fc-addb-130f3dadee2c -->
 
 - **Not run yet:** written on 2026-12-22. Still to check: `migrate.sh` applies 005 and 006 outside a transaction and 001–004 inside one, a failed build stops the script without recording its name, and `dishes_name_trgm_idx` shows no scans on a small menu. The build speed in worked example 2 is a made-up round number. The arithmetic is asserted in `scripts/diagrams/drogon_batch4.py`.
-- **Level:** Intermediate. Lesson 023 of [[backend/frameworks/drogon/index|Drogon]]. Covers `CREATE INDEX CONCURRENTLY` through the runner, what every index costs, and trigram search.
+- **Level:** Intermediate. Part of [[backend/frameworks/drogon/index|Drogon]]. Covers `CREATE INDEX CONCURRENTLY` through the runner, what every index costs, and trigram search.

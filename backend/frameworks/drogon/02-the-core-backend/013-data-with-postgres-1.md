@@ -9,7 +9,7 @@ id: e148bcdc-ff13-45af-b57d-c85a0789452a
 ## Before you start
 <!-- bite: 3f6327ef-b81a-4714-8b4f-14bc700149d4 -->
 
-You should already have the uniform API from lesson 011: enveloped successes, problem-shaped failures through the one handler, the pin at $8$ — and every dish still living in the in-memory store's list. You should have Docker running and lesson 001's PostgreSQL image check done, with the exact image reference you pulled recorded in your notes. You should be able to read a simple SQL statement like `SELECT * FROM dishes WHERE id = 1`; if SQL is new, read the first lessons of [[databases/index|Databases]] alongside.
+You should already have the uniform API from [[backend/frameworks/drogon/02-the-core-backend/011-errors-2|lesson 011]]: enveloped successes, problem-shaped failures through the one handler, the pin at $8$ — and every dish still living in the in-memory store's list. You should have Docker running and [[backend/frameworks/drogon/01-getting-set-up/001-installing-and-setting-up-drogon|lesson 001]]'s PostgreSQL image check done, with the exact image reference you pulled recorded in your notes. You should be able to read a simple SQL statement like `SELECT * FROM dishes WHERE id = 1`; if SQL is new, read the first lessons of [[databases/index|Databases]] alongside.
 
 After this lesson you will be able to:
 
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What a database is
 <!-- bite: 36ff828c-3a53-428c-ae6c-7a411e2c8122 -->
 
-**A database is the app's data living in a program built to keep it safely on disk, shared correctly between every copy of the app.** The in-memory list answers three complaints at once: it vanishes on restart, each running copy disagrees with the others, and two customers can be promised the last plate. PostgreSQL — Postgres, in the short form — stores tables of rows, enforces rules on them itself, and lets many requests read and write at once. This first data lesson builds the tables; the next connects the app to them through the connection approach lessons 002 already named; the third settles the last plate. Migrations — numbered files, applied once each, in order — are how tables get built identically on your laptop, a test database and production.
+**A database is the app's data living in a program built to keep it safely on disk, shared correctly between every copy of the app.** The in-memory list answers three complaints at once: it vanishes on restart, each running copy disagrees with the others, and two customers can be promised the last plate. PostgreSQL — Postgres, in the short form — stores tables of rows, enforces rules on them itself, and lets many requests read and write at once. This first data lesson builds the tables; the next connects the app to them through the connection approach [[backend/frameworks/drogon/02-the-core-backend/002-drogon|lesson 002]] already named; the third settles the last plate. Migrations — numbered files, applied once each, in order — are how tables get built identically on your laptop, a test database and production.
 
 ## Think of it like this
 <!-- bite: a89871ef-1100-4863-8279-0d8211eb82e4 -->
@@ -48,7 +48,7 @@ Errors 2 ended with a uniform API over ephemeral data. Three problems wait in th
 ## Choosing connections and migrations, out loud
 <!-- bite: 6692bff5-9945-46d9-90cc-97af343dca27 -->
 
-Two decisions are stated before any SQL, against the alternatives. **First, how the app will talk to Postgres:** lesson 002's reading fragments already named the approach this subject keeps — Drogon's built-in database client (`app().getDbClient()` in the fragments, coroutine calls with `$1`-style placeholders) — so the data arc continues on it, and no second data library is introduced silently. ## Choosing connections: against raw libpq and the ORM first
+Two decisions are stated before any SQL, against the alternatives. **First, how the app will talk to Postgres:** [[backend/frameworks/drogon/02-the-core-backend/002-drogon|lesson 002]]'s reading fragments already named the approach this subject keeps — Drogon's built-in database client (`app().getDbClient()` in the fragments, coroutine calls with `$1`-style placeholders) — so the data arc continues on it, and no second data library is introduced silently. ## Choosing connections: against raw libpq and the ORM first
 
 The decision stands stated; its two named alternatives finish the first half.
 
@@ -56,14 +56,14 @@ Against raw libpq by hand: it is the layer underneath Drogon's client, and writi
 
 The connection decision stands made; the migration runner's choice finishes the pair.
 
-**Second, how migrations run:** hand-written numbered SQL files with a small shell runner (step 4), against an external migration tool adopted now. The runner's whole contract — order, exactly-once recording, one transaction per file — is the lesson; a tool would hide precisely those lines. Dropping to shell here is not a library switch: the runner speaks SQL files to `psql`, the app keeps speaking through Drogon's client from lesson 014, and step 4's About line says which parts were run and which were modelled.
+**Second, how migrations run:** hand-written numbered SQL files with a small shell runner (step 4), against an external migration tool adopted now. The runner's whole contract — order, exactly-once recording, one transaction per file — is the lesson; a tool would hide precisely those lines. Dropping to shell here is not a library switch: the runner speaks SQL files to `psql`, the app keeps speaking through Drogon's client from [[backend/frameworks/drogon/02-the-core-backend/014-data-with-postgres-2|lesson 014]], and step 4's About line says which parts were run and which were modelled.
 
-Numbering is this subject's own sequence, derived here: lessons 001–012 started no migration numbering — there was no database to number against — so the sequence begins with the first two files below, and later lessons continue it.
+Numbering is this subject's own sequence, derived here: [[backend/frameworks/drogon/01-getting-set-up/001-installing-and-setting-up-drogon|lesson 001]]–[[backend/frameworks/drogon/02-the-core-backend/012-json-and-serialisation|lesson 012]] started no migration numbering — there was no database to number against — so the sequence begins with the first two files below, and later lessons continue it.
 
 ## Step 1: start Postgres
 <!-- bite: 7852370f-2590-47ec-8999-2f5ff7bd8bac -->
 
-This subject pins no PostgreSQL image tag. Lesson 001's record-the-tag check is where the exact image is chosen — pull once, read back what arrived, and write that tag beside the command. First create the two environment files of step 2, so the container's password comes from the file only you keep:
+This subject pins no PostgreSQL image tag. [[backend/frameworks/drogon/01-getting-set-up/001-installing-and-setting-up-drogon|Lesson 001]]'s record-the-tag check is where the exact image is chosen — pull once, read back what arrived, and write that tag beside the command. First create the two environment files of step 2, so the container's password comes from the file only you keep:
 
 ```bash
 docker images | grep postgres    # find the tag your lesson-001 check recorded
@@ -78,7 +78,7 @@ docker exec mama-put-db psql --version    # record this output beside the tag
 
 The container command stands written; the untagged placeholder in it is explained here.
 
-The `<your-recorded-tag>` placeholder is deliberate check-and-record discipline: an untagged `postgres` floats to whatever `latest` means today and silently changes under you tomorrow. Once recorded, the tag is yours to pin everywhere — the command above and your notes. The verification in this lesson's About was run on a labelled scratch image (`postgres:16-alpine`, present on the authoring machine); the lesson itself pins no tag, and the tag you record is the project's starting point. (With Podman, write `podman` for `docker` throughout.) The container starts a database called `mama_put`, listening on port $5432$. No new C++ dependency joins the project in this lesson — Drogon's client arrives with the framework package lesson 001 recorded, and lesson 014 connects through it.
+The `<your-recorded-tag>` placeholder is deliberate check-and-record discipline: an untagged `postgres` floats to whatever `latest` means today and silently changes under you tomorrow. Once recorded, the tag is yours to pin everywhere — the command above and your notes. The verification in this lesson's About was run on a labelled scratch image (`postgres:16-alpine`, present on the authoring machine); the lesson itself pins no tag, and the tag you record is the project's starting point. (With Podman, write `podman` for `docker` throughout.) The container starts a database called `mama_put`, listening on port $5432$. No new C++ dependency joins the project in this lesson — Drogon's client arrives with the framework package [[backend/frameworks/drogon/01-getting-set-up/001-installing-and-setting-up-drogon|lesson 001]] recorded, and [[backend/frameworks/drogon/02-the-core-backend/014-data-with-postgres-2|lesson 014]] connects through it.
 
 **Done when** `psql --version` inside the container prints a version you have written down next to the exact tag.
 
@@ -108,7 +108,7 @@ Add `.env` to a new `.gitignore` at the project root (with `build/` beside it �
 
 Both files stand written and the ignore rule set; the reader of `.env` in this lesson is named here.
 
-Stated plainly: the C++ app does not read `.env` by itself in the chosen shape — no loader is added for that pretence. This lesson's consumer of `.env` is the runner (step 4 sources it in the shell) and Docker's `--env-file` above. Lesson 014 connects the app through environment variables exported from this same file's values, and says so in the open when it gets there.
+Stated plainly: the C++ app does not read `.env` by itself in the chosen shape — no loader is added for that pretence. This lesson's consumer of `.env` is the runner (step 4 sources it in the shell) and Docker's `--env-file` above. [[backend/frameworks/drogon/02-the-core-backend/014-data-with-postgres-2|Lesson 014]] connects the app through environment variables exported from this same file's values, and says so in the open when it gets there.
 
 **Done when** both files stand with the placeholder password only in `.env.example`'s committed copy, `.gitignore` names `.env`, and a grep of the project source for the password finds it in no `.cpp`, `.h`, `.sql` or build file.
 
@@ -148,14 +148,14 @@ CREATE TABLE orders (
 CREATE INDEX orders_dish_id_idx ON orders (dish_id);
 ```
 
-Read the constraints as the records' rules restated in the database's own hand — name $1$ to $80$, price above $0$ — plus the two the app cannot state alone: an order's dish must exist (the foreign key), and a quantity is $1$ to $20$ plates with a status the kitchen uses (`pending`, `ready`). `GENERATED ALWAYS AS IDENTITY` makes the database assign ids: inserts omit `id` and the column counts $1, 2, 3 \dots$ for you, the successor of the store's hand-incremented next id. Column names are `snake_case` in the database (`price_naira`) and `camelCase` in the C++ shapes (`priceNaira`) — lesson 014's row mapping translates, stated here so the two spellings never surprise. Statuses beyond the pair are added later by a new migration, never by editing this file. The database's price check says only "above $0$" where lesson 008's parse also caps at $100000$: the parse gives the client the precise message at the door; the check is the last guard if a bug ever skips it — the same layering the sibling subjects keep.
+Read the constraints as the records' rules restated in the database's own hand — name $1$ to $80$, price above $0$ — plus the two the app cannot state alone: an order's dish must exist (the foreign key), and a quantity is $1$ to $20$ plates with a status the kitchen uses (`pending`, `ready`). `GENERATED ALWAYS AS IDENTITY` makes the database assign ids: inserts omit `id` and the column counts $1, 2, 3 \dots$ for you, the successor of the store's hand-incremented next id. Column names are `snake_case` in the database (`price_naira`) and `camelCase` in the C++ shapes (`priceNaira`) — [[backend/frameworks/drogon/02-the-core-backend/014-data-with-postgres-2|lesson 014]]'s row mapping translates, stated here so the two spellings never surprise. Statuses beyond the pair are added later by a new migration, never by editing this file. The database's price check says only "above $0$" where [[backend/frameworks/drogon/02-the-core-backend/008-validation-1|lesson 008]]'s parse also caps at $100000$: the parse gives the client the precise message at the door; the check is the last guard if a bug ever skips it — the same layering the sibling subjects keep.
 
 **Done when** both files stand numbered $001$, $002$ in `db/migrations/`, and each constraint can be recited as a sentence.
 
 ## Step 4: a small migration runner
 <!-- bite: 482413ec-c77f-4a07-bdd2-c708fd2155d0 -->
 
-`db/migrate.sh` applies pending files in filename order, each inside its own transaction together with its `schema_migrations` record — so a database is never left half-migrated, and a recorded file never runs again. It talks to the container's own `psql` (the client lesson 001's image check already proved), sources `.env` for nothing the container does not already hold, and is run deliberately by hand — never automatically at app startup, where two copies starting together would race the same files:
+`db/migrate.sh` applies pending files in filename order, each inside its own transaction together with its `schema_migrations` record — so a database is never left half-migrated, and a recorded file never runs again. It talks to the container's own `psql` (the client [[backend/frameworks/drogon/01-getting-set-up/001-installing-and-setting-up-drogon|lesson 001]]'s image check already proved), sources `.env` for nothing the container does not already hold, and is run deliberately by hand — never automatically at app startup, where two copies starting together would race the same files:
 
 ```bash
 #!/usr/bin/env bash
@@ -189,9 +189,9 @@ done
 
 The runner stands written; its exactly-once contract is read line by line here.
 
-Read the contract line by line: the bookkeeping table first; the applied names read back into one list the `case` test skips against; each pending file streamed to `psql` with its recording `INSERT` appended, under `--single-transaction` so table change and history row commit together or not at all. The filename interpolation is safe here precisely because the names are this project's own numbered files — lesson 014's placeholder discipline ($1 parameters, never text-built SQL) governs *data* values, and step 5's probes show the SQL text itself is ours alone. Application is deliberate: `bash db/migrate.sh` from the project root is the whole ceremony. The paths and the shell list handling are written-not-run shapes on LIVE entry 172; the SQL files they carry were run verbatim (see About).
+Read the contract line by line: the bookkeeping table first; the applied names read back into one list the `case` test skips against; each pending file streamed to `psql` with its recording `INSERT` appended, under `--single-transaction` so table change and history row commit together or not at all. The filename interpolation is safe here precisely because the names are this project's own numbered files — [[backend/frameworks/drogon/02-the-core-backend/014-data-with-postgres-2|lesson 014]]'s placeholder discipline ($1 parameters, never text-built SQL) governs *data* values, and step 5's probes show the SQL text itself is ours alone. Application is deliberate: `bash db/migrate.sh` from the project root is the whole ceremony. The paths and the shell list handling are written-not-run shapes on LIVE entry 172; the SQL files they carry were run verbatim (see About).
 
-**Done when** the runner stands as printed, `bash -n db/migrate.sh` parses it, and startup of the app is untouched — it still answers from memory, exactly as lesson 011 left it.
+**Done when** the runner stands as printed, `bash -n db/migrate.sh` parses it, and startup of the app is untouched — it still answers from memory, exactly as [[backend/frameworks/drogon/02-the-core-backend/011-errors-2|lesson 011]] left it.
 
 ## Step 5: run it, prove it, seed it
 <!-- bite: e62a8177-5d11-4c07-bb3b-eb37249ada0a -->
@@ -241,7 +241,7 @@ The runner's whole contract in one picture: files in order, each applied once in
 ## Worked example 1: counting files and migrations
 <!-- bite: b2e71e03-2050-42d9-a1fa-0a3d07e2677b -->
 
-Main-track files, counted the lesson 006 way (every committed path in the tree; the local `.env` excluded, the test file included as lesson 007 counted it):
+Main-track files, counted the [[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|lesson 006]] way (every committed path in the tree; the local `.env` excluded, the test file included as [[backend/frameworks/drogon/02-the-core-backend/007-wiring-dependencies|lesson 007]] counted it):
 
 $$\begin{aligned}
 \text{files before} &= 18 &&\text{after the errors arc, lessons 007--012 counted aloud} \\
@@ -251,7 +251,7 @@ $$\begin{aligned}
 \text{migrations applied, run 2} &= \mathbf{0} &&\text{both already recorded}
 \end{aligned}$$
 
-Operations, as ever, are untouched by files: $1 + 1 + 2 + 1 + 3 = 8$, still $5$ reads and $3$ writes. The two counts answer different questions — where files live ($23$) against what the app answers ($8$) — lesson 006's standing warning, now with SQL in the file column.
+Operations, as ever, are untouched by files: $1 + 1 + 2 + 1 + 3 = 8$, still $5$ reads and $3$ writes. The two counts answer different questions — where files live ($23$) against what the app answers ($8$) — [[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|lesson 006]]'s standing warning, now with SQL in the file column.
 
 ## Worked example 2: four refusals and one acceptance
 <!-- bite: c7b8d466-ac4f-41f0-ab6f-c5a4c573c91b -->
@@ -297,7 +297,7 @@ Classification carried whole: $5$ reads $+$ $3$ writes $= 8$; $6 \times 200$, $1
 ## The SQL in this lesson
 <!-- bite: b4d77a3b-264c-4b45-b1ef-672bb3ca2d3a -->
 
-1. **`GENERATED ALWAYS AS IDENTITY`**: The database assigns the id from its own sequence; inserts never supply it. The store's `nextId_` counter retires into this clause — lesson 014's repository will read ids back, never invent them.
+1. **`GENERATED ALWAYS AS IDENTITY`**: The database assigns the id from its own sequence; inserts never supply it. The store's `nextId_` counter retires into this clause — [[backend/frameworks/drogon/02-the-core-backend/014-data-with-postgres-2|lesson 014]]'s repository will read ids back, never invent them.
 2. **`CHECK` constraints**: `price_naira > 0` and `length(name) BETWEEN 1 AND 80` are sentences the database evaluates on every write. A failed check refuses the whole statement, naming the constraint (`dishes_price_naira_check` in the scratch run's errors).
 3. **`REFERENCES dishes (id)`**: The foreign key inline — `dish_id` may only hold a `dishes.id` that exists. Deleting a referenced dish is refused by the same mechanism.
 4. **`DEFAULT now()` and column defaults**: `created_at` fills itself, `available` defaults `true`, `status` defaults `'pending'`. Defaults are where the schema states the common case so inserts stay short.
@@ -308,7 +308,7 @@ Classification carried whole: $5$ reads $+$ $3$ writes $= 8$; $6 \times 200$, $1
 
 1. **Editing an applied migration.** Changing `001` after any database ran it makes that database's history a lie: fresh databases build different tables from the same folder. Migrations are append-only; fixes are new numbered files.
 2. **Committing the password.** The real `.env` in git, a screenshot of its contents, the container command with the secret inline in a committed script — each writes the secret into history where removal is archaeology. `change-me` placeholders in `.env.example`, your own values in the ignored `.env`, rotate on any leak.
-3. **Running `postgres` untagged forever.** Floating `latest` changes beneath a working setup. Record the tag from lesson 001's check, pin it in your commands, and upgrade on purpose.
+3. **Running `postgres` untagged forever.** Floating `latest` changes beneath a working setup. Record the tag from [[backend/frameworks/drogon/01-getting-set-up/001-installing-and-setting-up-drogon|lesson 001]]'s check, pin it in your commands, and upgrade on purpose.
 ## Common pitfalls and traps: continued
 <!-- bite: 4438bce5-c4a4-4113-946d-995eb30e3388 -->
 
@@ -411,7 +411,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   $4$ — ids $1$, $2$, $3$ spent by the seed, exactly where the in-memory store's `nextId_` once stood at lesson 006.
+   $4$ — ids $1$, $2$, $3$ spent by the seed, exactly where the in-memory store's `nextId_` once stood at [[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|lesson 006]].
 
    </details>
 
@@ -474,7 +474,7 @@ Twenty-three committed files, two tables standing in Postgres, the app still ans
 ## Tradeoffs, limits and extensions
 <!-- bite: 7294dec2-baf1-49b2-ab3e-b8129263e312 -->
 
-Hand-written numbered SQL with a shell runner was chosen over an external migration tool, because the arc's lessons — constraints, transactions around files, exactly-once bookkeeping — are visible in the runner's own lines, at the cost of owning ordering and recording by hand. The connection decision keeps the app on Drogon's built-in client (lesson 002's fragments) rather than raw libpq or the ORM, spending the arc's attention on SQL and transactions first; the ORM continues this subject later, after the underneath is seen, and lesson 014 states what the client swap costs and buys. The untagged-image hole is closed by discipline (record, then pin in your own commands) rather than by a number printed here, because the subject's lesson 001 pins no tag and a printed guess would be worse than an honest placeholder. The deliberate runner costs one command per database and buys freedom from startup races between copies.
+Hand-written numbered SQL with a shell runner was chosen over an external migration tool, because the arc's lessons — constraints, transactions around files, exactly-once bookkeeping — are visible in the runner's own lines, at the cost of owning ordering and recording by hand. The connection decision keeps the app on Drogon's built-in client ([[backend/frameworks/drogon/02-the-core-backend/002-drogon|lesson 002]]'s fragments) rather than raw libpq or the ORM, spending the arc's attention on SQL and transactions first; the ORM continues this subject later, after the underneath is seen, and [[backend/frameworks/drogon/02-the-core-backend/014-data-with-postgres-2|lesson 014]] states what the client swap costs and buys. The untagged-image hole is closed by discipline (record, then pin in your own commands) rather than by a number printed here, because the subject's [[backend/frameworks/drogon/01-getting-set-up/001-installing-and-setting-up-drogon|lesson 001]] pins no tag and a printed guess would be worse than an honest placeholder. The deliberate runner costs one command per database and buys freedom from startup races between copies.
 
 ## Before moving on
 <!-- bite: 89091285-baad-45ee-b2b6-b2881a5bcae1 -->
@@ -495,5 +495,5 @@ Postgres stands with two constrained tables, built by two migrations applied exa
 
 - **Not run yet (app code):** no real Drogon package exists on the authoring machine, so the container command's `--env-file` handling against your recorded tag, the runner's shell list handling and paths, and the app's continued in-memory answers are what they should do, modelled in `scripts/diagrams/drogon_batch2.py` (migrations run 1: $2$ applied, run 2: $0$; files $18 + 5 = 23$; seed ids $1$–$3$, next $4$; pin $8$), asserted there before drawing, not observed framework behaviour. LIVE entry 172 queues the runner's first live application, its `.env` sourcing spelling, and the tag your lesson-001 record carries.
 - **Scratch-verified (SQL):** migrations `001` and `002` exactly as printed, the seed inserts, the price-$0$, $81$-character-name, dish-$99$ and $21$-plate probes, and the conforming acceptance (status defaulting to `pending`, orders $0 \to 1$) were run verbatim on a scratch PostgreSQL while writing (labelled verification image `postgres:16-alpine`, present locally; the lesson pins no tag — see step 1): each refusal named its constraint (`dishes_price_naira_check`, `dishes_name_check`, `orders_dish_id_fkey`, `orders_quantity_check`), dishes stayed $3$ throughout, and `schema_migrations` recorded both files. The scratch container was removed afterwards; no lesson counts on identity values failed inserts consume.
-- **Level:** Intermediate. Lesson 013 of [[backend/frameworks/drogon/index|Drogon]]: Postgres in a container, credentials out of code, constrained tables as migrations.
-- **Sources:** this stub's topic list (Postgres in a container, `.env`, tables with constraints, a migration runner), lessons 001–002's recorded-tag discipline and client fragments, and the Express and ASP.NET Core data-1 lessons read for this batch — with Drogon divergences pinned in the open: the app's connection continues on Drogon's built-in client (lesson 002's approach, no silent library switch; ORM deferred after the SQL arc), migrations run by a deliberate shell runner over `psql` instead of startup migration or an external tool, `.env` read by the runner and Docker rather than by the C++ app, and no image tag pinned where lesson 001 records none.
+- **Level:** Intermediate. Part of [[backend/frameworks/drogon/index|Drogon]]: Postgres in a container, credentials out of code, constrained tables as migrations.
+- **Sources:** this stub's topic list (Postgres in a container, `.env`, tables with constraints, a migration runner), [[backend/frameworks/drogon/01-getting-set-up/001-installing-and-setting-up-drogon|lesson 001]]–[[backend/frameworks/drogon/02-the-core-backend/002-drogon|lesson 002]]'s recorded-tag discipline and client fragments, and the Express and ASP.NET Core data-1 lessons read for this batch — with Drogon divergences pinned in the open: the app's connection continues on Drogon's built-in client ([[backend/frameworks/drogon/02-the-core-backend/002-drogon|lesson 002]]'s approach, no silent library switch; ORM deferred after the SQL arc), migrations run by a deliberate shell runner over `psql` instead of startup migration or an external tool, `.env` read by the runner and Docker rather than by the C++ app, and no image tag pinned where [[backend/frameworks/drogon/01-getting-set-up/001-installing-and-setting-up-drogon|lesson 001]] records none.

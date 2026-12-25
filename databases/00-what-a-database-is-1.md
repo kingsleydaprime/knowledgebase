@@ -91,7 +91,7 @@ Each problem above has the same shape: the fix is machinery you would have to bu
 ## Worked example 1 continued: two writers, one stale copy
 <!-- bite: f9964e39-d343-485a-b3dc-649fafc33a79 -->
 
-**Put in the values:** A saves **[1, 2, 3]**, then B saves its stale copy plus order 4: **[1, 2, 4]**. Order 3 is overwritten and lost — **1 of the 2 updates gone**, with no error anywhere. A database prevents exactly this with locking and transactions (lessons 23–28), so the second writer waits instead of trampling the first.
+**Put in the values:** A saves **[1, 2, 3]**, then B saves its stale copy plus order 4: **[1, 2, 4]**. Order 3 is overwritten and lost — **1 of the 2 updates gone**, with no error anywhere. A database prevents exactly this with locking and transactions ([[databases/23-transactions-and-acid-1/index|lesson 23]]–[[databases/28-mvcc-and-concurrency-control-3/index|lesson 28]]), so the second writer waits instead of trampling the first.
 
 ![A timeline showing the orders file starting with orders 1 and 2, writer A saving order 3, writer B then saving order 4 from a stale copy, and the final file holding orders 1, 2 and 4 with order 3 lost.](images/db-00-two-writers.svg)
 
@@ -107,7 +107,7 @@ Each problem above has the same shape: the fix is machinery you would have to bu
 ## Worked example 2 continued: scanning a million orders to find one
 <!-- bite: e6e3414c-6c1a-4a44-bb91-0e8a9e016012 -->
 
-**Put in the values:** the scan reads **1,000,000 records** and keeps one. An index walks down in **3 page reads** (root, leaf, then the table page) and examines **1 record**. That is the whole business case for indexes in one line: the answer is the same, the reading is not — and lesson 12 shows how the tree stays at a handful of pages even at a billion rows.
+**Put in the values:** the scan reads **1,000,000 records** and keeps one. An index walks down in **3 page reads** (root, leaf, then the table page) and examines **1 record**. That is the whole business case for indexes in one line: the answer is the same, the reading is not — and [[databases/12-b-trees-and-indexes-1/index|lesson 12]] shows how the tree stays at a handful of pages even at a billion rows.
 
 ![A bar chart comparing records examined to find one order among 1,000,000: a file scan examines all 1,000,000 records, while an index path examines 1 record after 3 page reads.](images/db-00-scan-vs-index.svg)
 

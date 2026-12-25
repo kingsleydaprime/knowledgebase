@@ -9,7 +9,7 @@ id: 91ab761e-9929-49f7-85f6-fb46ac2359cc
 ## Before you start
 <!-- bite: 921bb757-916b-4d73-894d-662c877a22cc -->
 
-You need lesson 03's separate compilation — one `.c` file at a time, symbols defined exactly once — and lesson 08's heap discipline: `malloc` checked, `realloc` through a temporary, `free` then set the pointer to `NULL`. You should be able to compile the flat `menu/` from lesson 11 by hand and say what its checked total printed. This lesson moves that programme into folders and gives it a second module whose insides nobody else may touch.
+You need [[languages/04-c/03-headers-and-the-translation-unit|lesson 03]]'s separate compilation — one `.c` file at a time, symbols defined exactly once — and [[languages/04-c/08-memory-management|lesson 08]]'s heap discipline: `malloc` checked, `realloc` through a temporary, `free` then set the pointer to `NULL`. You should be able to compile the flat `menu/` from [[languages/04-c/11-undefined-behaviour|lesson 11]] by hand and say what its checked total printed. This lesson moves that programme into folders and gives it a second module whose insides nobody else may touch.
 
 After this lesson you will be able to:
 
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What modular C and project structure are
 <!-- bite: b4f379ac-2503-45b3-b5ce-625d3c08c4b3 -->
 
-Lesson 11's `menu/` keeps every promise it makes, in three files sitting flat in one folder: `prices.h`, `prices.c`, `main.c`. That works while the programme is three files. What happens when it is thirty? Every file includes every header, every name shares one global link-time namespace, and nobody can tell from looking at a folder which files are promises to the outside world and which are private workshop notes. Modular C is the set of conventions that answers those three questions before they hurt: this header is the promise, this source file keeps the insides, and anything not promised is `static` and invisible. The conventions are few, they are visible in every well-regarded C codebase — SQLite, Redis, curl, git — and this lesson builds them onto `menu/`, adding a stack module that stores the bills.
+[[languages/04-c/11-undefined-behaviour|Lesson 11]]'s `menu/` keeps every promise it makes, in three files sitting flat in one folder: `prices.h`, `prices.c`, `main.c`. That works while the programme is three files. What happens when it is thirty? Every file includes every header, every name shares one global link-time namespace, and nobody can tell from looking at a folder which files are promises to the outside world and which are private workshop notes. Modular C is the set of conventions that answers those three questions before they hurt: this header is the promise, this source file keeps the insides, and anything not promised is `static` and invisible. The conventions are few, they are visible in every well-regarded C codebase — SQLite, Redis, curl, git — and this lesson builds them onto `menu/`, adding a stack module that stores the bills.
 
 ## Think of it like this
 <!-- bite: fd40ca39-027d-4e68-a507-88a5fbe1ba32 -->
@@ -34,7 +34,7 @@ Think of a restaurant. Diners see a menu: dish names and prices, nothing about t
 ## Where we stopped
 <!-- bite: 35c6ae5b-2cac-4cd4-bf0b-d7550717fcdd -->
 
-`menu/` holds `prices.h`, `prices.c` and `main.c`: bills sorted and receipted through the library in lesson 10, totals pre-checked and sequenced in lesson 11, $7300$ cents. The header sits beside the sources because it was written for two files, not for a project. This lesson first shows the general layout, then applies it file by file: headers move under `include/menu/`, sources under `src/`, a new `stack` module — opaque struct, private growth helper, `NULL`-safe destroy — joins the programme, and a plain test programme proves the module without any framework.
+`menu/` holds `prices.h`, `prices.c` and `main.c`: bills sorted and receipted through the library in [[languages/04-c/10-the-standard-library|lesson 10]], totals pre-checked and sequenced in [[languages/04-c/11-undefined-behaviour|lesson 11]], $7300$ cents. The header sits beside the sources because it was written for two files, not for a project. This lesson first shows the general layout, then applies it file by file: headers move under `include/menu/`, sources under `src/`, a new `stack` module — opaque struct, private growth helper, `NULL`-safe destroy — joins the programme, and a plain test programme proves the module without any framework.
 
 ## Terms used in this lesson
 <!-- bite: c008b91e-2d47-458b-9baa-38e99f0f4de8 -->
@@ -42,7 +42,7 @@ Think of a restaurant. Diners see a menu: dish names and prices, nothing about t
 1. **Module**: One part of a programme that does one job behind one interface. In C a module is a pair of files: a header declaring the interface, and a source file defining it. `stack` is a module; `main` alone is not, because it defines no interface anybody else calls.
 2. **Interface**: The declarations in a header that other files are allowed to rely on — function signatures, types, constants, and the documented error convention. Everything a caller may assume lives here, and only here.
 3. **Opaque type**: Also called an incomplete type at the call site. A struct declared in a header by name only — `typedef struct Stack Stack;` — with its fields defined solely in the source file. Callers hold pointers to it and cannot see inside.
-4. **Internal linkage**: The `static` keyword at file scope. A `static` function or variable is visible only inside its own translation unit, so the linker never sees its name and it can collide with nothing. Lesson 03 introduced the keyword; here it is the privacy mechanism.
+4. **Internal linkage**: The `static` keyword at file scope. A `static` function or variable is visible only inside its own translation unit, so the linker never sees its name and it can collide with nothing. [[languages/04-c/03-headers-and-the-translation-unit|Lesson 03]] introduced the keyword; here it is the privacy mechanism.
 ## Terms used in this lesson: continued
 <!-- bite: 7eb3ea6c-4da7-4dbd-bb7f-05bac34e5d40 -->
 
@@ -85,7 +85,7 @@ myproject/
 ## Layout: the menu shape
 <!-- bite: 3250d097-3d6f-4d77-ac04-769ec8e4f3f7 -->
 
-Applied to `menu/`, the same shape is smaller. The public headers are the two the programme already has promises in — `prices.h` from lesson 05 and the new `stack.h` — plus a folder for vendored code that stays empty until a build lesson fills it:
+Applied to `menu/`, the same shape is smaller. The public headers are the two the programme already has promises in — `prices.h` from [[languages/04-c/05-types-and-integers|lesson 05]] and the new `stack.h` — plus a folder for vendored code that stays empty until a build lesson fills it:
 
 ```text
 menu/

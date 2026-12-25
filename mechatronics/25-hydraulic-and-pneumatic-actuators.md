@@ -294,6 +294,6 @@ Recap: $F = pA$; $v = Q/A$; $P = \Delta p\,Q$; annulus for retract; air billed a
 ## About this lesson
 <!-- bite: 35ba8cb6-0618-4bee-a28c-7c962c84ec81 -->
 
-**Level:** introductory, area and unit conversion. It covers cylinders, valves and fluid power in hydraulics and pneumatics — force, speed, pump power, retract asymmetry and air consumption — each with worked examples, a runnable check, and paper-only practice. It is lesson 25, in section F, after [[mechatronics/24-solenoids-and-relays|Solenoids and Relays]].
+**Level:** introductory, area and unit conversion. It covers cylinders, valves and fluid power in hydraulics and pneumatics — force, speed, pump power, retract asymmetry and air consumption — each with worked examples, a runnable check, and paper-only practice. It is in section F, after [[mechatronics/24-solenoids-and-relays|Solenoids and Relays]].
 
 **Source:** planned from the SSG 415 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide (cylinders, valves and fluid power). Teaching pressures/flows and the free-air estimate are stated as such; every pictured number is asserted in `scripts/diagrams/mechatronics_logic.py`.

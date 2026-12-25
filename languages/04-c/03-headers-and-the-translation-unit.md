@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What headers and translation units are
 <!-- bite: 17712a13-5f44-42bf-98a2-ca91b1220ae6 -->
 
-Lesson 02 ended with a compiler that sees one file and nothing else. So how does one file call a function defined in another? It cannot guess — it must be told, in advance, what exists elsewhere. A **header** is that telling: a short list of declarations another file can include. And the file it is told about, after every include has been pasted in, is one **translation unit**: the compiler's entire world for one run. Headers and translation units are not conventions bolted onto C. They are what separate compilation forces into existence, and this lesson builds the `menu/` programme as two translation units to prove it.
+[[languages/04-c/02-the-compilation-model|Lesson 02]] ended with a compiler that sees one file and nothing else. So how does one file call a function defined in another? It cannot guess — it must be told, in advance, what exists elsewhere. A **header** is that telling: a short list of declarations another file can include. And the file it is told about, after every include has been pasted in, is one **translation unit**: the compiler's entire world for one run. Headers and translation units are not conventions bolted onto C. They are what separate compilation forces into existence, and this lesson builds the `menu/` programme as two translation units to prove it.
 
 ## Think of it like this
 <!-- bite: 25f8d953-b2ba-4430-ba47-3e42ef19c4ef -->
@@ -33,7 +33,7 @@ Think of two cooks in separate kitchens who must serve one dish together. Neithe
 ## Where we stopped
 <!-- bite: 2c803394-3077-404e-bd80-b6fa5d083e55 -->
 
-`menu/main.c` holds lesson 01's greeting: two `printf` lines, one translation unit, built with one plain `gcc` command. This lesson rewrites that single file as three: `prices.h` declaring four price functions, `prices.c` defining them, and a new `main.c` that calls them through the header. The greeting lines stay; everything else moves.
+`menu/main.c` holds [[languages/04-c/01-installing-and-setting-up-c|lesson 01]]'s greeting: two `printf` lines, one translation unit, built with one plain `gcc` command. This lesson rewrites that single file as three: `prices.h` declaring four price functions, `prices.c` defining them, and a new `main.c` that calls them through the header. The greeting lines stay; everything else moves.
 
 ## Terms used in this lesson
 <!-- bite: 3e794129-ad0c-4397-93b9-a1cd90b60f71 -->
@@ -343,7 +343,7 @@ void   stack_destroy(Stack *s);
 int    stack_push(Stack *s, int v);
 ```
 
-This is a fragment, not a runnable example: the bodies live in lesson 08's memory-management territory, and the point here is the header's shape, not the implementation.
+This is a fragment, not a runnable example: the bodies live in [[languages/04-c/08-memory-management|lesson 08]]'s memory-management territory, and the point here is the header's shape, not the implementation.
 
 ## Opaque types: the definition lives in the .c
 <!-- bite: f87b1d39-e2c6-48d7-abd3-1e0902b0f400 -->
@@ -403,7 +403,7 @@ This cuts compile times and breaks circular includes, which are otherwise a real
 
 Every modern language replaced headers with **modules**, because the textual-inclusion model has real costs:
 
-- **Compile time.** A header included by 200 files is parsed 200 times. `#include <stdio.h>` alone expands to hundreds of lines on the recording machine (564 lines of `main.i` for an eight-line source, lesson 02) — tens of thousands once everything it pulls in is counted in bigger programmes.
+- **Compile time.** A header included by 200 files is parsed 200 times. `#include <stdio.h>` alone expands to hundreds of lines on the recording machine (564 lines of `main.i` for an eight-line source, [[languages/04-c/02-the-compilation-model|lesson 02]]) — tens of thousands once everything it pulls in is counted in bigger programmes.
 - **The declaration must be maintained twice** — in the header and the `.c` — and nothing forces them to agree unless you include your own header.
 - **Order-dependence.** `#include` is text substitution, so macros defined earlier affect files included later.
 - **No real encapsulation** without the opaque-pointer trick.
@@ -699,7 +699,7 @@ The `.o` files and the `menu` binary are build output from The pattern commands,
 ## Tradeoffs, limits and extensions
 <!-- bite: bcb1ad40-d76b-47a6-9453-ba1976e9b3fe -->
 
-Headers buy separate compilation — fast rebuilds, and a compiler that can check every call — at the price of textual inclusion: the same declarations parsed into every translation unit, maintained twice, with no enforcement unless each `.c` includes its own header. The opaque-type pattern shows how far the discipline can be pushed, and also its limit: privacy here is a convention the compiler enforces only until someone includes the `.c` file's contents by hand. Build systems that automate the compile-each-file, link-last dance belong to lesson 13; until then the two `gcc -c` commands and one link command are the whole machinery, written out so the seams stay visible.
+Headers buy separate compilation — fast rebuilds, and a compiler that can check every call — at the price of textual inclusion: the same declarations parsed into every translation unit, maintained twice, with no enforcement unless each `.c` includes its own header. The opaque-type pattern shows how far the discipline can be pushed, and also its limit: privacy here is a convention the compiler enforces only until someone includes the `.c` file's contents by hand. Build systems that automate the compile-each-file, link-last dance belong to [[languages/04-c/13-build-systems|lesson 13]]; until then the two `gcc -c` commands and one link command are the whole machinery, written out so the seams stay visible.
 
 ## Before moving on
 <!-- bite: 462fceb5-62cb-4dc2-91b1-4fe0111e7fdd -->
@@ -720,5 +720,5 @@ The programme now lives in two translation units joined by a header, and you hav
 ## About this lesson
 <!-- bite: b6af97a2-a1a6-4e1d-a5fd-b0ae34ba94c5 -->
 
-- **Run-verified:** the complete programme was compiled with `-std=c17 -Wall -Wextra` and run on the recording machine with `gcc (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)`, standard library only — `prices.c` and `main.c` compiled separately (`nm prices.o`: the four price functions `T`, `total_of` lowercase `t`; `nm main.o`: the four `U` plus `T main`), linked, and printed the four prices with `total: 7300 cents`. Intentional failures quoted from real diagnostics, trimmed and labelled: implicit declaration after removing the header include (an error under gcc 16 `-std=c17`, correcting the older "warning" framing), multiple definition of `square` at link time, conflicting types when a header drifts from its definition, redefinition of `struct Point` from an unguarded double inclusion (the guarded version printing `1 2`), and unknown type name `size_t` in a non-self-contained header (the fixed three-file version passing `-fsyntax-only` and printing `widgets: 3`). The `parser.c`, global-`config` and `stack` listings are labelled fragments, not run programmes. No build system is used; plain `gcc -c` and link commands throughout, build systems being lesson 13.
+- **Run-verified:** the complete programme was compiled with `-std=c17 -Wall -Wextra` and run on the recording machine with `gcc (GCC) 16.2.1 20261029 (Red Hat 16.2.1-3)`, standard library only — `prices.c` and `main.c` compiled separately (`nm prices.o`: the four price functions `T`, `total_of` lowercase `t`; `nm main.o`: the four `U` plus `T main`), linked, and printed the four prices with `total: 7300 cents`. Intentional failures quoted from real diagnostics, trimmed and labelled: implicit declaration after removing the header include (an error under gcc 16 `-std=c17`, correcting the older "warning" framing), multiple definition of `square` at link time, conflicting types when a header drifts from its definition, redefinition of `struct Point` from an unguarded double inclusion (the guarded version printing `1 2`), and unknown type name `size_t` in a non-self-contained header (the fixed three-file version passing `-fsyntax-only` and printing `widgets: 3`). The `parser.c`, global-`config` and `stack` listings are labelled fragments, not run programmes. No build system is used; plain `gcc -c` and link commands throughout, build systems being [[languages/04-c/13-build-systems|lesson 13]].
 - **Level:** Beginner → Intermediate. **Covers:** Why `.h`/`.c` exists at all, what a header is *for*, and the rules that make multi-file C work.

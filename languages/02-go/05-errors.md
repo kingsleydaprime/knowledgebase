@@ -33,7 +33,7 @@ Think of a clerk who stamps paperwork: every form comes back with either the fin
 ## Where we stopped
 <!-- bite: 48c3bbbd-6dbf-425c-aad2-da4017e538b7 -->
 
-`menu/main.go` holds the lesson 04 program: `Find` returning `(Item, bool)`, a consumer-declared `PriceLookup`, and pointer-receiver methods. `menu-experiments/` holds thirteen standalone programs from lessons 02 to 04. This lesson changes `Find` to return `(Item, error)` with a wrapped sentinel, adds a typed validation error, maps both to status codes in one function, and adds four experiments — the wrapping chain, typed extraction through a custom `Unwrap`, the status mapping, and a recovering HTTP boundary exercised through a test recorder instead of a listening server.
+`menu/main.go` holds the [[languages/02-go/04-methods-and-interfaces|lesson 04]] program: `Find` returning `(Item, bool)`, a consumer-declared `PriceLookup`, and pointer-receiver methods. `menu-experiments/` holds thirteen standalone programs from [[languages/02-go/02-language-fundamentals|lesson 02]] to [[languages/02-go/04-methods-and-interfaces|lesson 04]]. This lesson changes `Find` to return `(Item, error)` with a wrapped sentinel, adds a typed validation error, maps both to status codes in one function, and adds four experiments — the wrapping chain, typed extraction through a custom `Unwrap`, the status mapping, and a recovering HTTP boundary exercised through a test recorder instead of a listening server.
 
 ## Terms used in this lesson
 <!-- bite: 95bb5856-14af-46ce-a14f-4b91df4a304e -->
@@ -74,7 +74,7 @@ if err != nil {
 }
 ```
 
-This is a **fragment**: the function from lesson 02 and its caller shape, with the new wrapping return. `errors.New` makes the plainest possible error — a string in a value.
+This is a **fragment**: the function from [[languages/02-go/02-language-fundamentals|lesson 02]] and its caller shape, with the new wrapping return. `errors.New` makes the plainest possible error — a string in a value.
 
 ## The `if err != nil` question
 <!-- bite: f0b67f4b-e02f-490c-a472-5ce7fd8c1230 -->
@@ -242,7 +242,7 @@ var tmpl = template.Must(template.ParseFiles("index.html"))
 ## The menu program now fails honestly
 <!-- bite: ed63951f-fb49-43fd-8a87-375262eb37ac -->
 
-Replace `menu/main.go` with the errors version. `Find` changes signature from `(Item, bool)` to `(Item, error)` — the interface consumers in lesson 04's shape would change with it — and returns the wrapped sentinel. Run it and `go vet ./...` from inside `menu/`:
+Replace `menu/main.go` with the errors version. `Find` changes signature from `(Item, bool)` to `(Item, error)` — the interface consumers in [[languages/02-go/04-methods-and-interfaces|lesson 04]]'s shape would change with it — and returns the wrapped sentinel. Run it and `go vet ./...` from inside `menu/`:
 
 ```go
 package main

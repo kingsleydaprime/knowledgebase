@@ -16,7 +16,7 @@ By the end of this lesson you can:
 1. Say what React is for, in your own words.
 2. Name the route through this subject, from setting up to deployment.
 3. Say what you will build: Mama Put Web, the customer site for the Mama Put API.
-4. Say what to have ready before lesson 001, which sets up Node 24 LTS, an editor, the browser's developer tools, the `mama-put-web` project with React and TypeScript, and the Mama Put API running beside it.
+4. Say what to have ready before [[frontend/frameworks/react/01-getting-set-up/001-installing-and-setting-up-react|lesson 001]], which sets up Node 24 LTS, an editor, the browser's developer tools, the `mama-put-web` project with React and TypeScript, and the Mama Put API running beside it.
 
 ## What React is
 <!-- bite: db6c972e-ccf0-44d2-81db-b09b77e488e3 -->
@@ -37,11 +37,11 @@ Think of a React component as a recipe card for one small piece of a page. The c
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **The screen follows the data.** You describe what the page should look like for the current data, and React works out what to change on the screen (lesson 002).
-2. **Pages are built from components.** A component is a small reusable piece, such as a dish card, and props pass data into it (lessons 006 and 007).
-3. **State is data that changes.** When the cart changes, React draws the parts of the page that depend on it again (lessons 012 and 013).
-4. **Effects are for the outside world.** Talking to a server or starting a timer goes in an effect; ordinary calculations do not (lesson 014).
-5. **Where the page gets built is a choice.** A page can be drawn in the browser, on the server, or ahead of time, and each choice changes speed and freshness (lessons 042 to 044).
+1. **The screen follows the data.** You describe what the page should look like for the current data, and React works out what to change on the screen ([[frontend/frameworks/react/02-the-browser/002-your-first-react-page|lesson 002]]).
+2. **Pages are built from components.** A component is a small reusable piece, such as a dish card, and props pass data into it ([[frontend/frameworks/react/03-building-pages-from-pieces/006-components-and-props|lesson 006]] and [[frontend/frameworks/react/03-building-pages-from-pieces/007-composition-and-children|lesson 007]]).
+3. **State is data that changes.** When the cart changes, React draws the parts of the page that depend on it again ([[frontend/frameworks/react/04-keeping-track-of-information/012-state-1|lesson 012]] and [[frontend/frameworks/react/04-keeping-track-of-information/013-state-2|lesson 013]]).
+4. **Effects are for the outside world.** Talking to a server or starting a timer goes in an effect; ordinary calculations do not ([[frontend/frameworks/react/04-keeping-track-of-information/014-effects|lesson 014]]).
+5. **Where the page gets built is a choice.** A page can be drawn in the browser, on the server, or ahead of time, and each choice changes speed and freshness ([[frontend/frameworks/react/07-where-the-page-gets-built/042-rendering-strategies-1|lesson 042]] to [[frontend/frameworks/react/07-where-the-page-gets-built/044-hydration|lesson 044]]).
 
 ## What you'll learn in this subject
 <!-- bite: 9b17d3bd-ea37-47ef-a6a1-0ad69467a696 -->

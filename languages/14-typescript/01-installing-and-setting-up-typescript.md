@@ -84,7 +84,7 @@ npx tsc --version
 ## Step 3: write tsconfig.json with strict mode on
 <!-- bite: 188f5e72-72fa-47e2-bfdf-5344eaceef78 -->
 
-Create `tsconfig.json` with the options this subject runs under. `strict` is the switch that turns on null checks, strict function parameters and the rest of the family; lesson 15 prices each flag.
+Create `tsconfig.json` with the options this subject runs under. `strict` is the switch that turns on null checks, strict function parameters and the rest of the family; [[languages/14-typescript/15-tooling-emit-and-testing|lesson 15]] prices each flag.
 
 ```json
 {
@@ -100,7 +100,7 @@ Create `tsconfig.json` with the options this subject runs under. `strict` is the
 }
 ```
 
-`target` picks the JavaScript dialect to emit, `module` picks the module syntax, and `outDir` says where emitted files land. `skipLibCheck` skips re-checking declaration files inside `node_modules`, which keeps everyday compiles fast; the trade is named again in lesson 15.
+`target` picks the JavaScript dialect to emit, `module` picks the module syntax, and `outDir` says where emitted files land. `skipLibCheck` skips re-checking declaration files inside `node_modules`, which keeps everyday compiles fast; the trade is named again in [[languages/14-typescript/15-tooling-emit-and-testing|lesson 15]].
 
 ## Step 4: write one file and compile it
 <!-- bite: fcd2e989-d1a7-4ffe-9715-732efecf5743 -->
@@ -132,7 +132,7 @@ Read the emitted file. That erasure is the whole runtime story of this subject, 
 
 Open the project in your editor. In VS Code, TypeScript support is built in: hovering shows inferred types, and the Problems panel mirrors `tsc` errors as you type. That immediacy is for feedback while writing; it is not the authority, because the editor's bundled compiler version can differ from the project's pinned one.
 
-The rule that keeps everyone honest: hover freely, but let `npx tsc` inside the project have the final word. Lesson 15 returns to versions.
+The rule that keeps everyone honest: hover freely, but let `npx tsc` inside the project have the final word. [[languages/14-typescript/15-tooling-emit-and-testing|Lesson 15]] returns to versions.
 
 ## Worked example 1: which compiler answered
 <!-- bite: 48c3cae6-7642-4376-9f59-09e290a89bc5 -->
@@ -148,7 +148,7 @@ Trace it one step at a time. Inside `menu-card`, `npx` finds `node_modules/.bin/
 
 **What we know.** The file from Step 3, with `strict: true` on line one of the options that matter.
 
-Work through the options in order. `target` ES2022 chooses modern JavaScript output. `module` ESNext keeps import and export syntax untouched. `strict: true` switches on the family lesson 15 opens up, starting with null checks. `outDir` sends emitted files to `dist`. `include` limits the project to `src` and `tests`.
+Work through the options in order. `target` ES2022 chooses modern JavaScript output. `module` ESNext keeps import and export syntax untouched. `strict: true` switches on the family [[languages/14-typescript/15-tooling-emit-and-testing|lesson 15]] opens up, starting with null checks. `outDir` sends emitted files to `dist`. `include` limits the project to `src` and `tests`.
 
 **Answer: five options, one sentence each, and `strict` is the one that changes what the checker refuses.**
 
@@ -170,7 +170,7 @@ Look at the three outcomes. Two declarations vanish, one annotation is erased fr
 <!-- bite: 19f5f64c-a16b-4336-ab0b-0d8ba3c0e35d -->
 
 1. `npm install --save-dev typescript` — the compiler becomes a project dependency, pinned by the lockfile, run through `npx tsc` from inside the project.
-2. `"strict": true` — one switch that turns on the strict family, including null checks; lesson 15 opens the family flag by flag.
+2. `"strict": true` — one switch that turns on the strict family, including null checks; [[languages/14-typescript/15-tooling-emit-and-testing|lesson 15]] opens the family flag by flag.
 3. `"target": "ES2022"` — the JavaScript dialect `tsc` emits, chosen so modern syntax survives compilation untouched.
 4. `"outDir": "dist"` — where emitted JavaScript lands, kept separate from sources so the two never blur.
 5. `const dishName: string = "Jollof rice"` compiles to `const dishName = "Jollof rice"` — the annotation did its checking work and was erased.
@@ -321,7 +321,7 @@ Now prove your own setup, rather than trusting this lesson's:
 
 Pinning the compiler locally costs a `node_modules` folder per project and an occasional deliberate upgrade. It buys the property this whole subject leans on: a claim like "this is refused" means the same thing on every machine, because the same checker with the same flags read it.
 
-`skipLibCheck: true` is the same kind of trade in miniature: checking every declaration file inside every dependency is slow and mostly re-litigates other people's code, so the subject skips it and checks only its own files. Lesson 15 names the cases where that choice can hide a problem.
+`skipLibCheck: true` is the same kind of trade in miniature: checking every declaration file inside every dependency is slow and mostly re-litigates other people's code, so the subject skips it and checks only its own files. [[languages/14-typescript/15-tooling-emit-and-testing|Lesson 15]] names the cases where that choice can hide a problem.
 
 ## Your project so far
 <!-- bite: c772821f-b7b3-49e1-8fa9-c17416fee4ac -->

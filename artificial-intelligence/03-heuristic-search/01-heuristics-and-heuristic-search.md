@@ -78,7 +78,7 @@ A one-sentence version for an exam: a heuristic method might not always find the
 
 Heuristic search is often described as "guaranteed to find a good solution in reasonable time", but no heuristic can promise that for every problem: a misleading heuristic can send a search the wrong way. A safer way to say it is that a heuristic is *designed* to find a good solution quickly, most of the time.
 
-And the trade isn't always forced. One method, A\*, keeps the guarantee of the optimal solution as long as its heuristic follows one rule. That's the subject of lessons 04 and 05.
+And the trade isn't always forced. One method, A\*, keeps the guarantee of the optimal solution as long as its heuristic follows one rule. That's the subject of [[artificial-intelligence/03-heuristic-search/04-a-star-search-1|lesson 04]] and [[artificial-intelligence/03-heuristic-search/05-a-star-search-2|lesson 05]].
 
 ## The evaluation function f(n)
 <!-- bite: 38469525-ffb7-432e-9ff2-79e7b2358694 -->
@@ -88,8 +88,8 @@ The most common informed search techniques are variants of **best-first search**
 Different choices of $f$ give different methods:
 
 1. $f(n) = g(n)$: cost so far only. That's **uniform-cost search**, from the last section.
-2. $f(n) = h(n)$: estimate to the goal only. That's **greedy best-first search**, lesson 03.
-3. $f(n) = g(n) + h(n)$: cost so far plus estimate to go. That's **A\***, lessons 04 and 05.
+2. $f(n) = h(n)$: estimate to the goal only. That's **greedy best-first search**, [[artificial-intelligence/03-heuristic-search/03-greedy-best-first-search|lesson 03]].
+3. $f(n) = g(n) + h(n)$: cost so far plus estimate to go. That's **A\***, [[artificial-intelligence/03-heuristic-search/04-a-star-search-1|lesson 04]] and [[artificial-intelligence/03-heuristic-search/05-a-star-search-2|lesson 05]].
 
 The third one is the one to remember: total cost $f(n)$ is calculated from two metrics, the distance from the start to the current node and the estimated cost from there to the goal using a heuristic.
 

@@ -37,7 +37,7 @@ This subject teaches the ideas of the [[databases/index|databases subject]] from
 
 Think of the container as a kitchen Mama Put rents by the hour. The stove, the pots and the notebook all arrive with the kitchen. You do not install a stove on your own dining table; you walk into the kitchen, and the notebook is already open at the right page.
 
-**Where the picture stops working.** A rented kitchen stops existing when the hour ends. A container can be stopped and started again with its data intact, and it can be deleted on purpose. Which of those happened is your choice, and lesson 08 is where you learn to make sure the data survives the choices you did not intend.
+**Where the picture stops working.** A rented kitchen stops existing when the hour ends. A container can be stopped and started again with its data intact, and it can be deleted on purpose. Which of those happened is your choice, and [[databases/engines/mysql/08-backups-and-recovery|lesson 08]] is where you learn to make sure the data survives the choices you did not intend.
 
 ## 1. Why this lesson exists
 <!-- bite: fe7e8a77-0287-4aa4-a2cb-a52a16bb2cb5 -->
@@ -48,10 +48,10 @@ Every later lesson in this subject runs SQL against a real server. If the connec
 <!-- bite: ef333373-84d6-4fba-b0f5-062b977e8831 -->
 
 1. **Server**: This is the running MySQL program. It accepts connections, runs SQL and keeps the data. One server can hold many databases.
-2. **Container**: This is a sealed running copy of the server image, with its own writable files. Deleting the container deletes its database unless the data lives in a named volume or a dump; lesson 08 covers keeping data safe.
+2. **Container**: This is a sealed running copy of the server image, with its own writable files. Deleting the container deletes its database unless the data lives in a named volume or a dump; [[databases/engines/mysql/08-backups-and-recovery|lesson 08]] covers keeping data safe.
 3. **Client**: This is a program that connects to the server and asks it questions. The `mysql` command-line client is the terminal client in this subject.
 4. **Connection**: This is one open conversation between a client and the server. It names a host, a port, a database and a user, for example host `localhost`, port `3307` on the host side, database `mama_put`, user `root`.
-5. **Account**: This is a MySQL user together with the host it may connect from, written `'user'@'host'`. The host part is part of the identity, and lesson 09 returns to it.
+5. **Account**: This is a MySQL user together with the host it may connect from, written `'user'@'host'`. The host part is part of the identity, and [[databases/engines/mysql/09-operating-it|lesson 09]] returns to it.
 
 ## Step 1: start the server
 <!-- bite: 5e6907e7-b0c8-41de-9407-f8f004325f0a -->
@@ -98,14 +98,14 @@ If `VERSION()` does not begin with 8, you are talking to a different server than
 ## Step 3: look around with the client
 <!-- bite: 9d3c7786-cbf5-422e-aff4-55aed3a21400 -->
 
-Five statements cover most of this subject's exploring. `SHOW DATABASES` lists databases; `SHOW TABLES` lists tables in the current database; `DESCRIBE dishes` describes one table — columns, types, keys and defaults; `SHOW CREATE TABLE dishes` prints the full definition the server stored, which matters in lesson 02 when you check what was actually created; and `SHOW PROCESSLIST` lists who is connected and what they are running, which lesson 09 lives in.
+Five statements cover most of this subject's exploring. `SHOW DATABASES` lists databases; `SHOW TABLES` lists tables in the current database; `DESCRIBE dishes` describes one table — columns, types, keys and defaults; `SHOW CREATE TABLE dishes` prints the full definition the server stored, which matters in [[databases/engines/mysql/02-modelling-the-data|lesson 02]] when you check what was actually created; and `SHOW PROCESSLIST` lists who is connected and what they are running, which [[databases/engines/mysql/09-operating-it|lesson 09]] lives in.
 
 One client habit to learn now: end a wide query with `\G` instead of a semicolon and the `mysql` client prints one column per line, which saves your neck on long rows. It is the client formatting the reply, not SQL reaching the server. Sending a query to a file instead is the same client with flags: `-e` runs one statement and exits, `--vertical` forces the one-column-per-line shape, and input redirection feeds a whole script file to a named database. To stop the server without deleting anything: `docker stop mama-put-mysql`. To start it again: `docker start mama-put-mysql`. To remove it entirely, including thinking about the volume: `docker rm mama-put-mysql`, and only then, when you mean it, `docker volume rm mama-put-mysql-data`.
 
 ## Step 4: make the app user
 <!-- bite: dc1f3353-c9f9-4e54-bcae-232eb2a6ebd7 -->
 
-Root is for setup. The backend app in lesson 10 will connect as its own account holding only the privileges the app needs, and the evening reporter a read-only one. Create both now, in SQL, on the lesson server:
+Root is for setup. The backend app in [[databases/engines/mysql/10-from-a-backend-1|lesson 10]] will connect as its own account holding only the privileges the app needs, and the evening reporter a read-only one. Create both now, in SQL, on the lesson server:
 
 ```sql
 CREATE USER 'mama_app'@'%' IDENTIFIED BY 'apppassword';
@@ -115,7 +115,7 @@ GRANT SELECT ON mama_put.* TO 'reporter'@'%';
 SHOW GRANTS FOR 'mama_app'@'%';
 ```
 
-Three habits hide in those lines. The host part `'%'` means any host; on this laptop container that is the simple choice, and on a real network you narrow it to the subnet or host the app actually connects from, because `'user'@'host'` is the identity the server authenticates. The grant names a database pattern, `mama_put.*`, rather than the whole server, so the app user cannot touch any other database the server might one day hold. And `SHOW GRANTS` is the proof: never trust that a grant landed, read it back. The passwords here are laptop-container stand-ins; real ones live in the environment, never in code, which lesson 10 spells out.
+Three habits hide in those lines. The host part `'%'` means any host; on this laptop container that is the simple choice, and on a real network you narrow it to the subnet or host the app actually connects from, because `'user'@'host'` is the identity the server authenticates. The grant names a database pattern, `mama_put.*`, rather than the whole server, so the app user cannot touch any other database the server might one day hold. And `SHOW GRANTS` is the proof: never trust that a grant landed, read it back. The passwords here are laptop-container stand-ins; real ones live in the environment, never in code, which [[databases/engines/mysql/10-from-a-backend-1|lesson 10]] spells out.
 
 ## Worked example 1: what a fresh server lists
 <!-- bite: 80a6bdb6-142b-4f09-9413-fda942637da9 -->
@@ -203,14 +203,14 @@ The count is the discipline: the app can do its four everyday jobs on one projec
 3. **Forgetting the volume, then deleting the container.** Without `-v`, the database lives and dies with the container. The lesson command mounts a named volume on purpose.
 4. **Debugging SQL against a server that is still starting.** A fresh container initialises before it serves. Wait for the ping, then connect.
 5. **Assuming the image tag you typed is the version that answered.** Only `VERSION()` tells you. This subject labels every unverified shape for exactly that reason.
-6. **Running the app as root.** Root-shaped credentials in application code turn any app bug into a server-wide one. The app user of step 4 is the pattern lesson 10 uses.
+6. **Running the app as root.** Root-shaped credentials in application code turn any app bug into a server-wide one. The app user of step 4 is the pattern [[databases/engines/mysql/10-from-a-backend-1|lesson 10]] uses.
 
 ## Limits: where this setup bends
 <!-- bite: cabb01ff-3f8b-48a7-a5de-497a4f32f9ce -->
 
-- **A laptop container is not a production setup.** No high availability, no automated backups, no encryption between client and server. Lessons 07 to 09 name what production adds.
+- **A laptop container is not a production setup.** No high availability, no automated backups, no encryption between client and server. [[databases/engines/mysql/07-replication-and-scaling|Lesson 07]] to [[databases/engines/mysql/09-operating-it|lesson 09]] name what production adds.
 - **One published host port means one server at a time on that port.** Use a different host port per scratch server.
-- **The volume keeps data, and keeps mistakes.** Stopping the container preserves everything, including a table you dropped by accident. Backups are lesson 08, not the volume.
+- **The volume keeps data, and keeps mistakes.** Stopping the container preserves everything, including a table you dropped by accident. Backups are [[databases/engines/mysql/08-backups-and-recovery|lesson 08]], not the volume.
 - **Everything here is written-not-run.** The counts in the worked examples are asserted models; the words your server actually prints are queued for the first live run on `mysql:8`.
 
 ## Check your understanding
@@ -345,4 +345,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 396fa8fa-0670-4691-acb0-7ef110ae0bc7 -->
 
-**Level:** Beginner. Lesson 01 of the MySQL subject, after [[databases/03-your-first-sql-1|Your First SQL Queries]] in the databases subject. Covers starting the pinned `mysql:8` container with a persistent volume, connecting with the `mysql` client, proving database, user and version, and creating least-privilege accounts. Written-not-run throughout: no MySQL or MariaDB image existed locally and none was pulled, so the fresh database list (5 in the model), the identity answers and the grant counts are asserted models from `scripts/diagrams/db_engines_mysql.py`, and the readiness wording and exact client output on your `mysql:8` container are yours to confirm with the same proof statements. Folds sections 2 and 3 of the former MySQL reference page into lesson form, with the account pattern from its sections 13.1 and 13.5.
+**Level:** Beginner. Part of the MySQL subject, after [[databases/03-your-first-sql-1|Your First SQL Queries]] in the databases subject. Covers starting the pinned `mysql:8` container with a persistent volume, connecting with the `mysql` client, proving database, user and version, and creating least-privilege accounts. Written-not-run throughout: no MySQL or MariaDB image existed locally and none was pulled, so the fresh database list (5 in the model), the identity answers and the grant counts are asserted models from `scripts/diagrams/db_engines_mysql.py`, and the readiness wording and exact client output on your `mysql:8` container are yours to confirm with the same proof statements. Folds sections 2 and 3 of the former MySQL reference page into lesson form, with the account pattern from its sections 13.1 and 13.5.

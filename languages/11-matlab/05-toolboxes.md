@@ -123,7 +123,7 @@ No picture file exists on the authoring machine, so the honest object is a tiny 
 |---|---|---|
 | grey value | $200$ | $255$ |
 
-Strictly above $128$ is bright: $0$ is not, $120$ is not, $200$ is, $255$ is — $2$ bright cells out of $4$, the bottom row. That is all the image arithmetic this lesson claims; `imread` scaling and `imshow` rendering on a real file stay fragments for your machine. The Symbolic Math family is the same honesty one step further: its spellings are fragments here, and its arithmetic is modelled symbolically in lesson 07.
+Strictly above $128$ is bright: $0$ is not, $120$ is not, $200$ is, $255$ is — $2$ bright cells out of $4$, the bottom row. That is all the image arithmetic this lesson claims; `imread` scaling and `imshow` rendering on a real file stay fragments for your machine. The Symbolic Math family is the same honesty one step further: its spellings are fragments here, and its arithmetic is modelled symbolically in [[languages/11-matlab/07-symbolic-maths|lesson 07]].
 
 **Done when** you can apply the cut at $128$ to the grid above and say which cells are bright, and why `imread` itself remains a fragment here.
 
@@ -263,7 +263,7 @@ Try each one before you open the answer.
    </details>
 
 6. <!-- q: mcq id="338f05a4" -->
-   Which family is adjacent in this lesson and taught in full in lesson 07?
+   Which family is adjacent in this lesson and taught in full in [[languages/11-matlab/07-symbolic-maths|lesson 07]]?
 
    - [ ] Control System
    - [ ] Signal Processing
@@ -330,7 +330,7 @@ A toolbox trades plain, inspectable core arithmetic for a specialist vocabulary:
 ## Before moving on
 <!-- bite: 29c30a34-5115-4b28-9adc-6a77d7c645a5 -->
 
-The bench gained its cases: a convolution traced product by product to $[1\ 4\ 8\ 12\ 11\ 4]$ with its length rule and total check, a transfer shape evaluated at chosen inputs with its pole named, and an image fragment read against a computed cut — every toolbox spelling labelled a fragment, every number modelled. The symbolic case waits in lesson 07.
+The bench gained its cases: a convolution traced product by product to $[1\ 4\ 8\ 12\ 11\ 4]$ with its length rule and total check, a transfer shape evaluated at chosen inputs with its pole named, and an image fragment read against a computed cut — every toolbox spelling labelled a fragment, every number modelled. The symbolic case waits in [[languages/11-matlab/07-symbolic-maths|lesson 07]].
 
 **Next:** [[languages/11-matlab/06-connecting-to-external-applications|06 — Connecting to External Applications]] — because data computed inside MATLAB, by core or toolbox alike, next has to leave MATLAB and come back: files exchanged with other programs, and other programs called directly.
 
@@ -344,6 +344,6 @@ The bench gained its cases: a convolution traced product by product to $[1\ 4\ 8
 ## About this lesson
 <!-- bite: 08b78196-2b3b-4572-b5ee-bf4f20ef0311 -->
 
-- **Not run yet:** no MATLAB, no Octave, no numpy and no sympy exist on the authoring machine (one bounded recheck: `which matlab octave` found nothing; `python3 -c "import numpy"` and `python3 -c "import sympy"` both fail; nothing was installed or downloaded), so every toolbox programme above is written-not-run ("should display/return" in spirit, labelled fragments in form) and every number was computed in pure Python and asserted in `scripts/diagrams/matlab_course.py` — convolution $[1\ 4\ 8\ 12\ 11\ 4]$ with total $40$, average $[1\ 3\ 5\ 3]$, difference $[3\ 2\ -1\ 5\ -9]$, $G(0) = \frac{1}{2}$ and $G(1) = \frac{1}{3}$ for $\frac{1}{s+2}$, denominator $s^2 + 5s + 6$ with $G = \frac{1}{6}$ at $s = 0$ and $s = 1$, threshold bright count $2$ — asserted there before drawing, not observed toolbox behaviour. The capability-map picture was drawn with the script's graph flowchart from that modelled data; `conv`, `filter`, `tf`, `imread` and `imshow` spellings are fragments whose underlying arithmetic alone is modelled. A LIVE-style queue entry for this subject puts the first real MATLAB or Octave run of these fragments first among lessons 01–04's risks, ahead of any toolbox-presence check.
-- **Level:** Beginner. Lesson 05 of [[languages/11-matlab/index|MATLAB]]: what a toolbox is, signal convolution, a control transfer shape, an image threshold fragment, and the symbolic family named.
+- **Not run yet:** no MATLAB, no Octave, no numpy and no sympy exist on the authoring machine (one bounded recheck: `which matlab octave` found nothing; `python3 -c "import numpy"` and `python3 -c "import sympy"` both fail; nothing was installed or downloaded), so every toolbox programme above is written-not-run ("should display/return" in spirit, labelled fragments in form) and every number was computed in pure Python and asserted in `scripts/diagrams/matlab_course.py` — convolution $[1\ 4\ 8\ 12\ 11\ 4]$ with total $40$, average $[1\ 3\ 5\ 3]$, difference $[3\ 2\ -1\ 5\ -9]$, $G(0) = \frac{1}{2}$ and $G(1) = \frac{1}{3}$ for $\frac{1}{s+2}$, denominator $s^2 + 5s + 6$ with $G = \frac{1}{6}$ at $s = 0$ and $s = 1$, threshold bright count $2$ — asserted there before drawing, not observed toolbox behaviour. The capability-map picture was drawn with the script's graph flowchart from that modelled data; `conv`, `filter`, `tf`, `imread` and `imshow` spellings are fragments whose underlying arithmetic alone is modelled. A LIVE-style queue entry for this subject puts the first real MATLAB or Octave run of these fragments first among [[languages/11-matlab/01-installing-and-setting-up-matlab|lesson 01]]–[[languages/11-matlab/04-visualisation|lesson 04]]'s risks, ahead of any toolbox-presence check.
+- **Level:** Beginner. Part of [[languages/11-matlab/index|MATLAB]]: what a toolbox is, signal convolution, a control transfer shape, an image threshold fragment, and the symbolic family named.
 - **Sources:** planned from the SSG 340 (Technical Computing Laboratory) outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide.

@@ -16,7 +16,7 @@ By the end of this lesson you can:
 - say in your own words what a backend is for;
 - name the route through the core sections of this subject, from foundations to building real systems;
 - say what you will have done by the end: explain a request from end to end and design a backend that stays easy to change;
-- say what to have ready before lesson 01: only basic code reading before the first lesson itself.
+- say what to have ready before [[backend/01-foundations/01-what-a-backend-is/index|lesson 01]]: only basic code reading before the first lesson itself.
 
 ## What a backend is
 <!-- bite: b9f02aea-d7e7-45f3-ac56-a097078a8a32 -->

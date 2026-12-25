@@ -296,6 +296,6 @@ You can say what a project is, tell it from an operation, and explain the nine c
 
 **Level:** Beginner. **Covers:** the definition of a project from five bodies, projects against operations tested in three traced examples (the fence and bakery, a banking app and its servers, and the caterer seen from two seats), an everyday picture and a terms list, and the nine characteristics.
 
-**Where it sits:** lesson 1 of 43, in part 1 (projects and project management).
+**Where it sits:** in part 1 (projects and project management).
 
 **Source:** the author's own SSG 513 study notes, section 1. The fence and gate is Class Exercise 2 from the course. Brought to standard on 2026-12-13: an everyday picture, a terms list, three traced examples with the project-versus-operation picture from `scripts/diagrams/planning_scheduling.py`, pitfalls extended from three to six, and a limits section. Existing quiz ids are unchanged; one question was added.

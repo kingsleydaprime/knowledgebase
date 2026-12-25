@@ -59,7 +59,7 @@ And for an order, the boy doesn't need to know who cares about it. He drops it i
 
 Publishers never write to a queue directly. Even `sendToQueue` goes through an exchange: the **default exchange**, which every queue is bound to under its own name. So "send to the `sms` queue" really means "send to the default exchange with the routing key `sms`".
 
-A queue delivers each message to one of its consumers. Several consumers on one queue share the work, like lesson 01's workers sharing the job table, but with no polling and no `SKIP LOCKED`: the broker hands each message to one consumer.
+A queue delivers each message to one of its consumers. Several consumers on one queue share the work, like [[backend/10-messaging-and-async/01-queues-and-workers-1/index|lesson 01]]'s workers sharing the job table, but with no polling and no `SKIP LOCKED`: the broker hands each message to one consumer.
 
 ## Step 1: the code
 <!-- bite: 17240811-cb33-46c5-90ce-6204c200b99b -->
@@ -129,7 +129,7 @@ export async function orderFanout(ch: Channel) {
 ## Step 2: 100 texts through RabbitMQ
 <!-- bite: 3eec79d6-86ae-4dad-b020-a425b97899a1 -->
 
-Publish 100 texts to the `sms` queue, then start one consumer with manual acks and a prefetch of 1, using lesson 01's `FakeSms`. Wait for 100 texts and check how many messages are still in the queue (`ch.checkQueue("sms")` returns `messageCount`).
+Publish 100 texts to the `sms` queue, then start one consumer with manual acks and a prefetch of 1, using [[backend/10-messaging-and-async/01-queues-and-workers-1/index|lesson 01]]'s `FakeSms`. Wait for 100 texts and check how many messages are still in the queue (`ch.checkQueue("sms")` returns `messageCount`).
 
 <details><summary>What you should see</summary>
 
@@ -184,7 +184,7 @@ Call `orderFanout`, publish 3 orders to the `orders` exchange (`ch.publish("orde
 
 </details>
 
-So declare and bind the queues before anything is published, usually when the consumer starts. Lesson 04 shows how a publisher can find out that a message went nowhere.
+So declare and bind the queues before anything is published, usually when the consumer starts. [[backend/10-messaging-and-async/04-rabbitmq-2/index|Lesson 04]] shows how a publisher can find out that a message went nowhere.
 
 **Lab:** these files are in `labs/typescript/` beside this lesson. From the vault root, `python3 labs/run.py rabbitmq-1/typescript` starts a throwaway RabbitMQ in podman (or Docker), runs the checks, and checks this page still shows the same code.
 
@@ -193,7 +193,7 @@ So declare and bind the queues before anything is published, usually when the co
 ## Step 6: your turn
 <!-- bite: d661c555-a24b-4ce6-8d97-cc69c71a015f -->
 
-On your own, without the lab: put RabbitMQ behind the order request. Change lesson 01's `placeOrder` to publish to `orders` after `COMMIT` instead of inserting a job, and run a consumer on `sms`. Then stop RabbitMQ (`podman stop`) and place an order.
+On your own, without the lab: put RabbitMQ behind the order request. Change [[backend/10-messaging-and-async/01-queues-and-workers-1/index|lesson 01]]'s `placeOrder` to publish to `orders` after `COMMIT` instead of inserting a job, and run a consumer on `sms`. Then stop RabbitMQ (`podman stop`) and place an order.
 
 <details><summary>What you should see</summary>
 

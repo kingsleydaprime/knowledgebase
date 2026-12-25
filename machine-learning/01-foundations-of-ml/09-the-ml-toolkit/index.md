@@ -216,7 +216,7 @@ rained
 Name: plates_sold, dtype: float64
 ```
 
-`groupby("rained")` splits the table into dry days (0) and rainy days (1), then averages plates in each. Rainy days sell about 16 fewer plates. The hidden rule said 15. Close, but not exact, because of the luck in each day. Hold on to that thought: the model in lesson 10 will do better than this.
+`groupby("rained")` splits the table into dry days (0) and rainy days (1), then averages plates in each. Rainy days sell about 16 fewer plates. The hidden rule said 15. Close, but not exact, because of the luck in each day. Hold on to that thought: the model in [[machine-learning/01-foundations-of-ml/10-scikit-learn-1/index|lesson 10]] will do better than this.
 
 **Done when:** your three answers match: `(731, 7)`, `75.1`, and 79.1 against 62.8.
 
@@ -349,7 +349,7 @@ One row of the core stack table is still a puzzle: why are there two deep learni
 ## The environment, in one paragraph
 <!-- bite: 46e6d963-7a50-423c-a901-e3ef8c4e6680 -->
 
-You set this up in lesson 08, so here's the recap. Real ML work starts in **Jupyter notebooks** for exploring (run a cell, see the result, see the chart) and moves into plain `.py` scripts once something works, as you just did in step 6. Each project has its own **virtual environment**, with packages installed by **pip** from `requirements.txt`. Deep learning on a GPU needs **CUDA**, at the version PyTorch expects. The [[machine-learning/13-mlops/index|MLOps]] section takes this from a notebook all the way to a pipeline that runs by itself.
+You set this up in [[machine-learning/01-foundations-of-ml/08-setting-up-your-workspace/index|lesson 08]], so here's the recap. Real ML work starts in **Jupyter notebooks** for exploring (run a cell, see the result, see the chart) and moves into plain `.py` scripts once something works, as you just did in step 6. Each project has its own **virtual environment**, with packages installed by **pip** from `requirements.txt`. Deep learning on a GPU needs **CUDA**, at the version PyTorch expects. The [[machine-learning/13-mlops/index|MLOps]] section takes this from a notebook all the way to a pipeline that runs by itself.
 
 ## Your project so far
 <!-- bite: 1bb17b67-7a26-4b20-bf51-8a61f7ac5c3c -->

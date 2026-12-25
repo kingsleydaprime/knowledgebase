@@ -31,7 +31,7 @@ After this lesson you will be able to:
 ## Where we stopped
 <!-- bite: 06a0cb9e-8484-4476-9423-766b0a59a802 -->
 
-`jobs/queue.ts` claims a job by setting it to `running`. Nothing ever sets it back. Today we add `jobs-2.sql`, which gives the table what it needs to recover, and `worker.ts`, a `Worker` class that replaces lesson 01's `work` loop.
+`jobs/queue.ts` claims a job by setting it to `running`. Nothing ever sets it back. Today we add `jobs-2.sql`, which gives the table what it needs to recover, and `worker.ts`, a `Worker` class that replaces [[backend/10-messaging-and-async/01-queues-and-workers-1/index|lesson 01]]'s `work` loop.
 
 ## Think of it like this
 <!-- bite: 82bb6d05-bd65-45bd-9d5c-6f38bf77214e -->
@@ -57,7 +57,7 @@ When the phone booth is broken, a cousin writes "try again at 1:05" next to the 
 ## Step 1: a job stuck for ever
 <!-- bite: b4edcb2d-6237-44dc-9bb3-12a674d3e205 -->
 
-With lesson 01's `queue.ts`, add one job, call `claim(db)` once and do nothing else, as if the worker died right after claiming. Wait 400 ms and call `claim(db)` again.
+With [[backend/10-messaging-and-async/01-queues-and-workers-1/index|lesson 01]]'s `queue.ts`, add one job, call `claim(db)` once and do nothing else, as if the worker died right after claiming. Wait 400 ms and call `claim(db)` again.
 
 <details><summary>What you should see</summary>
 
@@ -70,7 +70,7 @@ With lesson 01's `queue.ts`, add one job, call `claim(db)` once and do nothing e
 ## Step 2: what the table needs
 <!-- bite: a1f446ec-8204-471b-bd2e-439982ea1ee4 -->
 
-Create `jobs-2.sql`, which adds five columns to lesson 01's table:
+Create `jobs-2.sql`, which adds five columns to [[backend/10-messaging-and-async/01-queues-and-workers-1/index|lesson 01]]'s table:
 
 ```sql
 -- Lesson 01's jobs table, plus what a worker needs to survive crashes and failures.
@@ -192,7 +192,7 @@ export class Worker {
 ## Step 3: what each part does
 <!-- bite: 91fc9210-6795-4e82-a88a-f32bfbd25dc4 -->
 
-1. **`claim`** is lesson 01's claim with two changes. It also takes `running` jobs whose `locked_until` has passed, and it writes who holds the job (`locked_by`), until when, and one more attempt.
+1. **`claim`** is [[backend/10-messaging-and-async/01-queues-and-workers-1/index|lesson 01]]'s claim with two changes. It also takes `running` jobs whose `locked_until` has passed, and it writes who holds the job (`locked_by`), until when, and one more attempt.
 2. **`runOne`** runs the handler. If it returns, the job is `done`. If it throws, the job goes back to `queued` with `run_at` pushed into the future, or to `failed` once `maxAttempts` is reached.
 3. **`finish`** only changes the row if this worker still holds it (`locked_by = $2`). A worker whose lease ran out can't mark another worker's job done; it just counts one in `lost`.
 4. **`extend`** is the heartbeat: every third of a lease, it moves `locked_until` forward again.
@@ -402,4 +402,4 @@ The job table is a queue built from a database you already have, and for many ba
 <!-- bite: be531a29-d4c2-4204-9677-78214aa05979 -->
 
 - **Level:** intermediate. Part 2 of 2 on queues and workers, backend section 10.
-- **Checked:** the lab runs against a throwaway PostgreSQL 18.6 and asserts: with lesson 01's claim, a claimed job is still `running` 400 ms later and can't be claimed; with a 300 ms lease, a second worker gets nothing at once and the job as attempt 2 after 350 ms, with 1 text; a 600 ms job with a 300 ms lease sends 2 texts without a heartbeat (the first worker's `lost` is 1, `attempts` 2) and 1 with a beat every 100 ms (`attempts` 1); a handler failing 3 times is retried after gaps within 80 ms above 100, 200 and 400 ms (106, 207, 410 ms or close in seven runs), succeeds on attempt 4 and keeps `last_error`; a handler that always fails is called exactly 5 times and the job is `failed` and never claimed again (the lab uses a 20 ms base to stay quick); `stop()` at 250 ms with 100 ms jobs leaves 3 `done`, 17 `queued` and none `running`. The 1,500 ms in Step 7 is 100 + 200 + 400 + 800. Docker's default stop timeout is 10 seconds and Kubernetes' `terminationGracePeriodSeconds` 30. Step 9 is the learner's own and isn't in the lab.
+- **Checked:** the lab runs against a throwaway PostgreSQL 18.6 and asserts: with [[backend/10-messaging-and-async/01-queues-and-workers-1/index|lesson 01]]'s claim, a claimed job is still `running` 400 ms later and can't be claimed; with a 300 ms lease, a second worker gets nothing at once and the job as attempt 2 after 350 ms, with 1 text; a 600 ms job with a 300 ms lease sends 2 texts without a heartbeat (the first worker's `lost` is 1, `attempts` 2) and 1 with a beat every 100 ms (`attempts` 1); a handler failing 3 times is retried after gaps within 80 ms above 100, 200 and 400 ms (106, 207, 410 ms or close in seven runs), succeeds on attempt 4 and keeps `last_error`; a handler that always fails is called exactly 5 times and the job is `failed` and never claimed again (the lab uses a 20 ms base to stay quick); `stop()` at 250 ms with 100 ms jobs leaves 3 `done`, 17 `queued` and none `running`. The 1,500 ms in Step 7 is 100 + 200 + 400 + 800. Docker's default stop timeout is 10 seconds and Kubernetes' `terminationGracePeriodSeconds` 30. Step 9 is the learner's own and isn't in the lab.

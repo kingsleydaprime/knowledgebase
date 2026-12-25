@@ -9,16 +9,16 @@ id: 66c7892a-cea6-4013-b8b5-900e6270095c
 ## Before you start
 <!-- bite: 20883b3c-a5f5-4306-85d7-09dabb4a5bbe -->
 
-This subject stands on foundations built elsewhere. Its probability and statistics basis is [[machine-learning/04-probability-and-statistics/index|Probability and Statistics]] in Machine Learning, and its Python data stack is that subject's [[machine-learning/02-python-and-data-tools/index|Python and Data Tools]]. Neither must be mastered before lesson 01, which is about the role, but either may be worth returning to when a later lesson uses it. Nothing needs installing here.
+This subject stands on foundations built elsewhere. Its probability and statistics basis is [[machine-learning/04-probability-and-statistics/index|Probability and Statistics]] in Machine Learning, and its Python data stack is that subject's [[machine-learning/02-python-and-data-tools/index|Python and Data Tools]]. Neither must be mastered before [[data-science/01-the-data-scientist-role|lesson 01]], which is about the role, but either may be worth returning to when a later lesson uses it. Nothing needs installing here.
 
-Before lesson 01, have one question in mind that data could genuinely settle: whether a change worked, why customers left, what is likely next. You need neither data nor method here. A real question lets each later topic be tested against honest answering.
+Before [[data-science/01-the-data-scientist-role|lesson 01]], have one question in mind that data could genuinely settle: whether a change worked, why customers left, what is likely next. You need neither data nor method here. A real question lets each later topic be tested against honest answering.
 
 By the end of this lesson you can:
 
 - say in your own words what data science is for;
 - say how a data scientist differs from an analyst and a machine-learning engineer;
 - name the route and what it borrows elsewhere;
-- say what you will have done, and what to have ready before lesson 01.
+- say what you will have done, and what to have ready before [[data-science/01-the-data-scientist-role|lesson 01]].
 
 ## What data science is
 <!-- bite: 77f89e73-5b2a-43c6-bf63-8d5c62f64c5e -->
@@ -94,7 +94,7 @@ Try each one before you open the answer.
 
 This subject answers real questions from data with statistical honesty: frame, summarise and explore, judge reality, experiment where cause matters, and communicate with uncertainty. Shared modelling and maths foundations are borrowed from machine learning.
 
-**Done when** you can summarise in your own words what data science is for, name its pillars and route, and say what you will have done. Have ready before lesson 01: awareness of the borrowed foundations, and one real question data might settle.
+**Done when** you can summarise in your own words what data science is for, name its pillars and route, and say what you will have done. Have ready before [[data-science/01-the-data-scientist-role|lesson 01]]: awareness of the borrowed foundations, and one real question data might settle.
 
 **Next:** [[data-science/01-the-data-scientist-role|The Data Scientist Role]] — the scientist beside the analyst and the machine-learning engineer, and why communication is half the job.
 
@@ -102,9 +102,9 @@ This subject answers real questions from data with statistical honesty: frame, s
 <!-- bite: 6fce5903-6af7-400e-8a68-2ac33972b491 -->
 
 - [[data-science/index|Data Science]] — the subject index, with reading order and what the track borrows elsewhere.
-- [[data-science/01-the-data-scientist-role|The Data Scientist Role]] — lesson 01, where role, spectrum and workflow are taught properly.
+- [[data-science/01-the-data-scientist-role|The Data Scientist Role]] — [[data-science/01-the-data-scientist-role|lesson 01]], where role, spectrum and workflow are taught properly.
 
 ## About this lesson
 <!-- bite: 17b45905-0b5b-4a83-b9f3-95268713c942 -->
 
-**Level:** Beginner at the start of the route. **Covers:** what this subject is about, its pillars of statistics, exploration, visualisation, experimentation and causal inference, and what it borrows from machine learning. **Sources:** the Data Science subject index and lesson 01.
+**Level:** Beginner at the start of the route. **Covers:** what this subject is about, its pillars of statistics, exploration, visualisation, experimentation and causal inference, and what it borrows from machine learning. **Sources:** the Data Science subject index and [[data-science/01-the-data-scientist-role|lesson 01]].

@@ -4,7 +4,7 @@ id: ef13add3-49ae-41f8-b79c-e35e5b1b766d
 
 # Optional 014b: SeaORM 2 — Orders, Relations and Raw SQL
 
-**The SeaORM orders store is the orders store rebuilt on SeaORM, in place of lesson 013's hand-written sqlx transaction.**
+**The SeaORM orders store is the orders store rebuilt on SeaORM, in place of [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s hand-written sqlx transaction.**
 
 ## Before you start
 <!-- bite: f59cb973-2c4e-4e7a-930e-7d9a63e61c60 -->
@@ -14,19 +14,19 @@ You should have [[backend/frameworks/axum/02-the-core-backend/014a-seaorm-1-the-
 After this lesson you will be able to:
 
 1. Place an order in a SeaORM transaction with a guarded `update_many`, where 0 rows affected means "too late".
-2. Spot the one guarantee that version loses — the price read — and restore it with raw SQL, keeping the exact statement from lesson 013.
+2. Spot the one guarantee that version loses — the price read — and restore it with raw SQL, keeping the exact statement from [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]].
 3. Load orders with their dishes in one eager query, and count queries in the log to prove you have not built an N+1.
 4. Say who owns migrations in this codebase, and what adopting SeaORM's migrator on an existing database would take.
 
 ## What the SeaORM orders store is
 <!-- bite: 59335994-aeab-4dff-beb6-b1c5a080b348 -->
 
-The menu runs on SeaORM; orders still run on lesson 013's transaction. Can SeaORM carry the last plate? This lesson builds it twice. The menu store is already SeaORM's (014a), and the sqlx version from [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]] carried the guarded `UPDATE`, the price read inside the transaction, the whole careful dance. It is built honestly: first the idiomatic SeaORM way (a guarded `update_many` inside `db.transaction`), then the version that keeps lesson 013's price guarantee word for word (raw SQL `RETURNING`). Along the way: the orders entity and its relation to dishes, counted in the log, and who owns your migrations from now on.
+The menu runs on SeaORM; orders still run on [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s transaction. Can SeaORM carry the last plate? This lesson builds it twice. The menu store is already SeaORM's (014a), and the sqlx version from [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]] carried the guarded `UPDATE`, the price read inside the transaction, the whole careful dance. It is built honestly: first the idiomatic SeaORM way (a guarded `update_many` inside `db.transaction`), then the version that keeps [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s price guarantee word for word (raw SQL `RETURNING`). Along the way: the orders entity and its relation to dishes, counted in the log, and who owns your migrations from now on.
 
 ## Where we stopped
 <!-- bite: 46e884ad-830e-491c-8913-23b456e442d7 -->
 
-`main` builds a mixed kitchen: `SeaMenuStore` for the menu on its SeaORM `DatabaseConnection`, `PgOrderStore` for orders on the cloned `PgPool`, migrations still sqlx's. The orders store still has lesson 013's transaction: conditional `UPDATE ... RETURNING price_naira`, then the insert, all on one borrowed connection.
+`main` builds a mixed kitchen: `SeaMenuStore` for the menu on its SeaORM `DatabaseConnection`, `PgOrderStore` for orders on the cloned `PgPool`, migrations still sqlx's. The orders store still has [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s transaction: conditional `UPDATE ... RETURNING price_naira`, then the insert, all on one borrowed connection.
 
 ## Step 1: the orders entity, with its relation
 <!-- bite: f30ad50c-fa06-4567-9c2d-eacfdb8ea710 -->
@@ -174,9 +174,9 @@ impl OrderStore for SeaOrderStore {
     }
 ```
 
-Swap the orders line in `main` — `SeaOrderStore::new(sea_db.clone())` beside the menu's — and run lesson 013's race again: two orders, one plate. One gets `201`, the other `422 not-enough-portions`, every time. Look at why: `update_many` with `portions_left >= quantity`, available, decrementing `portions_left`, *is* lesson 013's conditional `UPDATE`, wearing SeaORM clothes. The condition and the change are still one statement on one row, so Postgres still locks the row and re-checks for the loser. The transaction closure (`db.transaction(...)`, committed when the closure returns `Ok`, rolled back on `Err`) is the other half: if the order insert throws, the decrement rolls back with it, exactly like lesson 013's dropped `tx`.
+Swap the orders line in `main` — `SeaOrderStore::new(sea_db.clone())` beside the menu's — and run [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s race again: two orders, one plate. One gets `201`, the other `422 not-enough-portions`, every time. Look at why: `update_many` with `portions_left >= quantity`, available, decrementing `portions_left`, *is* [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s conditional `UPDATE`, wearing SeaORM clothes. The condition and the change are still one statement on one row, so Postgres still locks the row and re-checks for the loser. The transaction closure (`db.transaction(...)`, committed when the closure returns `Ok`, rolled back on `Err`) is the other half: if the order insert throws, the decrement rolls back with it, exactly like [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s dropped `tx`.
 
-The other two trait methods come over the same way. `find` is `find_by_id(...).one(&db)` mapped through `to_order`. `set_status` is the status rule from lesson 013 as a guarded `update_many`:
+The other two trait methods come over the same way. `find` is `find_by_id(...).one(&db)` mapped through `to_order`. `set_status` is the status rule from [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]] as a guarded `update_many`:
 
 ```rust
     async fn set_status(
@@ -201,7 +201,7 @@ The other two trait methods come over the same way. `find` is `find_by_id(...).o
     }
 ```
 
-`status IN (...)` in the `WHERE` is lesson 013's `status = ANY($3)` with SeaORM spelling. Same idea: check and change in one guarded statement, so two kitchen taps cannot tangle an order.
+`status IN (...)` in the `WHERE` is [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s `status = ANY($3)` with SeaORM spelling. Same idea: check and change in one guarded statement, so two kitchen taps cannot tangle an order.
 
 ## Seeing it
 <!-- bite: 06ca4778-e08c-427a-80b2-9a60b9b50254 -->
@@ -213,9 +213,9 @@ The guarded decrement and the insert, inside one transaction — plus the escape
 ## Step 3: the one guarantee this version loses
 <!-- bite: 7b099764-3a2b-45cd-a24a-fa8f5646e34e -->
 
-Read the transaction again, slowly. `dish.price_naira` is read in one statement; the guarded decrement happens in a later one. Between them, Mama could change the price — a `PATCH /menu/1` committing in between — and this order would be charged the price from before the change. In lesson 013 that window did not exist: `UPDATE ... RETURNING price_naira` handed back the price from the very statement that took the portions, inside the transaction. It is a small window and a rare one, but "the customer is charged the price the plate was taken at" was a guarantee we chose deliberately. Keep it.
+Read the transaction again, slowly. `dish.price_naira` is read in one statement; the guarded decrement happens in a later one. Between them, Mama could change the price — a `PATCH /menu/1` committing in between — and this order would be charged the price from before the change. In [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]] that window did not exist: `UPDATE ... RETURNING price_naira` handed back the price from the very statement that took the portions, inside the transaction. It is a small window and a rare one, but "the customer is charged the price the plate was taken at" was a guarantee we chose deliberately. Keep it.
 
-This is the escape hatch from 014, doing its job. Replace the body of the transaction closure with the exact statement from lesson 013, run as raw SQL with its values sent as binds:
+This is the escape hatch from 014, doing its job. Replace the body of the transaction closure with the exact statement from [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]], run as raw SQL with its values sent as binds:
 
 ```rust
         self.db
@@ -249,7 +249,7 @@ This is the escape hatch from 014, doing its job. Replace the body of the transa
             .await?
 ```
 
-`raw_sql!` (SeaORM 2.0) puts `{quantity}` and `{dish_id}` into the statement as bind parameters — the values travel separately, exactly as in lesson 012, and 014's warning applies in full: interpolating *text you formatted yourself* into that string would rebuild the injection. The names in braces are variables; the SQL text stays fixed in your code.
+`raw_sql!` (SeaORM 2.0) puts `{quantity}` and `{dish_id}` into the statement as bind parameters — the values travel separately, exactly as in [[backend/frameworks/axum/02-the-core-backend/012-data-with-postgres-2|lesson 012]], and [[backend/frameworks/axum/02-the-core-backend/014-do-you-need-an-orm|lesson 014]]'s warning applies in full: interpolating *text you formatted yourself* into that string would rebuild the injection. The names in braces are variables; the SQL text stays fixed in your code.
 
 ## Step 4: orders with their dishes, counted
 <!-- bite: 25571cf5-a2eb-4d20-9449-84b212e4ad23 -->
@@ -326,8 +326,8 @@ mama-put/
 ## Common mistakes
 <!-- bite: 40896864-8b71-4f7c-b226-764e92f0c35a -->
 
-1. **Shipping the SeaORM-way version without noticing the price window.** It passes every ordinary test; only a concurrent price change exposes it. Step 3 exists because lesson 013 chose that guarantee deliberately.
-2. **Formatting values into the raw SQL string.** `raw_sql!` binds `{variables}` for you. A hand-built string with a customer's text in it is lesson 012's injection wearing a new coat.
+1. **Shipping the SeaORM-way version without noticing the price window.** It passes every ordinary test; only a concurrent price change exposes it. Step 3 exists because [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]] chose that guarantee deliberately.
+2. **Formatting values into the raw SQL string.** `raw_sql!` binds `{variables}` for you. A hand-built string with a customer's text in it is [[backend/frameworks/axum/02-the-core-backend/012-data-with-postgres-2|lesson 012]]'s injection wearing a new coat.
 3. **N+1 by habit.** `find_by_id` inside a loop over orders is 51 statements wearing a friendly face. Count in the log, eagerly load, move on.
 4. **Two migration owners.** Entities describing existing tables is fine; two tools applying changes to them is not. Baseline deliberately or not at all.
 5. **Guessing at unknown status text.** `to_order` refuses an unrecognised status at the boundary. A silent default would turn corrupt data into a plausible-looking order.
@@ -356,7 +356,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   SeaORM-way: the price read *before* the change — the earlier, stale price, because the read and the decrement are two statements. Raw-SQL version: the price from the very `UPDATE ... RETURNING price_naira` statement that took the portions, inside the transaction — lesson 013's guarantee. Ship the raw version for this method; the ORM still carries everything else.
+   SeaORM-way: the price read *before* the change — the earlier, stale price, because the read and the decrement are two statements. Raw-SQL version: the price from the very `UPDATE ... RETURNING price_naira` statement that took the portions, inside the transaction — [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]]'s guarantee. Ship the raw version for this method; the ORM still carries everything else.
 
    </details>
 
@@ -390,7 +390,7 @@ Try each one before you open the answer.
 ## Practice
 <!-- bite: 8e924cb2-328c-4dd1-83c7-36b27eb79a51 -->
 
-1. Run the race from lesson 013 against `SeaOrderStore` (SeaORM-way version): set portions to 1, fire two orders together ten times. Then run the raw-SQL version the same way. Both should give exactly one `201` every time — check the logs for what each sent.
+1. Run the race from [[backend/frameworks/axum/02-the-core-backend/013-data-with-postgres-3|lesson 013]] against `SeaOrderStore` (SeaORM-way version): set portions to 1, fire two orders together ten times. Then run the raw-SQL version the same way. Both should give exactly one `201` every time — check the logs for what each sent.
 2. Demonstrate the price window: start an order transaction (or add a `tokio::sleep` between the read and the update in a scratch copy), `PATCH` the price mid-flight, and record what the SeaORM-way version charged. Then remove the sleep and use the raw version.
 3. Seed 50 orders and count statements for both versions in step 4. Write the two counts in your notes; if they are not 1 and 51, write down what you actually saw.
 

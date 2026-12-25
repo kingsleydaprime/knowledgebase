@@ -142,9 +142,39 @@ Every textbook formula you've used carries some subset of these. **The formula i
 ## Reading this track
 <!-- bite: 072554bd-1d32-4255-bec2-1e80e8a5db95 -->
 
-The order is deliberate: **kinematics before stress before balance laws before constitutive models**, because each genuinely needs the previous. Notes 02–06 are the foundation and can't be skipped. After that, 07–13 are applications and you can take what you need.
+The order is deliberate: **kinematics before stress before balance laws before constitutive models**, because each genuinely needs the previous. The lessons up to [[continuum-mechanics/13-constitutive-models|Constitutive Models]] are the foundation and can't be skipped. The ones after it are applications, and you can take what you need.
 
 **The prerequisite is multivariable calculus and linear algebra** — partial derivatives, divergence, gradient, matrices, eigenvalues. [[machine-learning/07-linear-algebra-calculus-and-optimisation/index|The vault's maths notes]] cover these at the level ML needs, which is a floor rather than enough; tensor calculus and PDEs are a genuine gap.
+
+## Check your understanding
+<!-- bite: 07e07397-30c5-4cc9-9d73-1cfdd7b4a662 -->
+
+1. <!-- q: open id="3c60bd15-7f4c-4cee-b7e6-dedf7600c204" -->
+   Why does the calculated density jump about wildly when the sampling volume $\Delta V$ is smaller than the representative elementary volume (REV)?
+
+   <details><summary>Answer</summary>
+
+   So small a volume holds only a few molecules, so one molecule moving in or out changes the mass inside by a large share. An REV holds enough molecules for the average to stay steady.
+
+   </details>
+
+2. <!-- q: open id="213ff420-7ddd-406d-a826-5f7cd99be2ee" -->
+   What is the difference between how a solid and a fluid respond to a shear stress?
+
+   <details><summary>Answer</summary>
+
+   A solid resists how much it is deformed (strain), so it can hold a deformed shape at rest. A fluid resists how fast it is deformed (strain rate), so it keeps flowing for as long as the shear acts.
+
+   </details>
+
+3. <!-- q: open id="b6e9b57c-166a-45d8-878f-8116f2297a0a" -->
+   A simulation is wrong by a factor of three. Of kinematics, the balance laws and the constitutive model, which do you suspect first, and why?
+
+   <details><summary>Answer</summary>
+
+   The constitutive model. Kinematics is geometry and the balance laws hold for every material, but the constitutive model is chosen to fit one material from measurements, so that is where most modelling error enters.
+
+   </details>
 
 ---
 

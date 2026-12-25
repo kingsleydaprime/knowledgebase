@@ -9,7 +9,7 @@ id: 6e4bcc8c-aa25-4f54-ab22-5907e8d5c2a5
 ## Before you start
 <!-- bite: ac51eab3-1b80-4bb1-b31e-b3c17af07ba8 -->
 
-You should be able to name the kinds and trace conversions from [[languages/13-javascript/02-values-types-and-typeof|02 — Values, Types and typeof]] and [[languages/13-javascript/04-operators-coercion-and-equality|04 — Operators, Coercion and Equality]]. Lesson 20 explains the runtime that makes a parameter a copy of a reference rather than of the box.
+You should be able to name the kinds and trace conversions from [[languages/13-javascript/02-values-types-and-typeof|02 — Values, Types and typeof]] and [[languages/13-javascript/04-operators-coercion-and-equality|04 — Operators, Coercion and Equality]]. [[languages/13-javascript/20-the-runtime-how-node-runs-your-code|Lesson 20]] explains the runtime that makes a parameter a copy of a reference rather than of the box.
 
 After this lesson you will be able to:
 
@@ -37,7 +37,7 @@ Think of two paper slips tied to the same parcel. Copying a slip — writing ano
 ## Terms used in this lesson
 <!-- bite: 3d76925a-1f83-47fc-a0a4-ee39eb6c02aa -->
 
-1. **Object**: This is a box of named properties, written with braces, `{ n: 1 }`. Arrays and functions are objects too, with extra structure (lessons 08 and 09).
+1. **Object**: This is a box of named properties, written with braces, `{ n: 1 }`. Arrays and functions are objects too, with extra structure ([[languages/13-javascript/08-arrays-and-their-caveats|lesson 08]] and [[languages/13-javascript/09-functions-scope-and-closures|lesson 09]]).
 2. **Reference**: This is a pointer to a box. Object assignment, argument passing and property storage all copy references, never boxes.
 3. **Alias**: This is any other name pointing at the same box. Aliases see each other's mutations because there is one box to mutate.
 4. **Property**: This is a name–value pair inside a box. Reading a missing property gives `undefined`; it never throws.
@@ -115,7 +115,7 @@ console.log(top.n, topCopy.n);
 1 5
 ```
 
-Spread built a new top box with copied properties. The top-level number is now independent (`1` versus `5`), but `copy.inner` is the same reference as `nested.inner`, so the nested write landed in the shared inner box. `Object.assign({}, nested)` behaves identically: new top, shared insides. A deep copy needs a deep tool — lesson 19 measures `structuredClone` against the JSON shortcut.
+Spread built a new top box with copied properties. The top-level number is now independent (`1` versus `5`), but `copy.inner` is the same reference as `nested.inner`, so the nested write landed in the shared inner box. `Object.assign({}, nested)` behaves identically: new top, shared insides. A deep copy needs a deep tool — [[languages/13-javascript/19-json-and-data-caveats|lesson 19]] measures `structuredClone` against the JSON shortcut.
 
 **Done when** you can say, for any spread copy, which writes will be seen by the original and which will not.
 
@@ -136,9 +136,9 @@ false
 false
 ```
 
-Object keys are strings (or symbols, lesson 13), and own string keys are ordered: integer-like keys first in ascending numeric order, then the rest in creation order. Measured above: keys `1` and `2` jump ahead of `b` and `a`. Lesson 19 turns this into a data caveat. A missing property reads `undefined`; `in` also sees inherited properties (lesson 11), while `Object.hasOwn` asks about the box itself.
+Object keys are strings (or symbols, [[languages/13-javascript/13-symbols-iterators-and-generators|lesson 13]]), and own string keys are ordered: integer-like keys first in ascending numeric order, then the rest in creation order. Measured above: keys `1` and `2` jump ahead of `b` and `a`. [[languages/13-javascript/19-json-and-data-caveats|Lesson 19]] turns this into a data caveat. A missing property reads `undefined`; `in` also sees inherited properties ([[languages/13-javascript/11-prototypes-and-inheritance|lesson 11]]), while `Object.hasOwn` asks about the box itself.
 
-**Answer:** code that iterates keys in insertion order must keep integer-like keys out of its expectations, or use a `Map` (lesson 18), which keeps true insertion order for every key kind.
+**Answer:** code that iterates keys in insertion order must keep integer-like keys out of its expectations, or use a `Map` ([[languages/13-javascript/18-maps-sets-and-weak-collections|lesson 18]]), which keeps true insertion order for every key kind.
 
 ## Worked example 2: freeze is shallow, seal is different
 <!-- bite: 70c15bec-617d-45e4-b44f-a75253963eae -->
@@ -179,7 +179,7 @@ true
 false
 ```
 
-Assigning through the key `"__proto__"` does not create a data property. It invokes the inherited setter that changes the object's prototype (lesson 11), so `o` gains no own keys, reads `polluted` through its new prototype, and its prototype is no longer `Object.prototype`. The global `Object.prototype` itself is untouched here — `( {} ).polluted` stays `undefined` — but code that merges untrusted keys into objects (lesson 19) can be steered this way, which is why `Object.create(null)` dictionaries and `Map` exist as the safe key boxes.
+Assigning through the key `"__proto__"` does not create a data property. It invokes the inherited setter that changes the object's prototype ([[languages/13-javascript/11-prototypes-and-inheritance|lesson 11]]), so `o` gains no own keys, reads `polluted` through its new prototype, and its prototype is no longer `Object.prototype`. The global `Object.prototype` itself is untouched here — `( {} ).polluted` stays `undefined` — but code that merges untrusted keys into objects ([[languages/13-javascript/19-json-and-data-caveats|lesson 19]]) can be steered this way, which is why `Object.create(null)` dictionaries and `Map` exist as the safe key boxes.
 
 **Answer:** `__proto__` is a trapdoor in the key space. Treat any user-supplied key as data for a `Map` or a null-prototype object, not for a plain `{}`.
 
@@ -198,7 +198,7 @@ console.log(JSON.stringify({ a: undefined, f: () => 1, b: 2 }));
 {"b":2}
 ```
 
-A null-prototype object has no inherited `toString` or setters, so every key — including `"__proto__"` — is plain data. The price is losing all inherited behaviour, which is usually the point for dictionaries. The `JSON.stringify` line previews lesson 19: `undefined` and function properties are dropped from objects entirely.
+A null-prototype object has no inherited `toString` or setters, so every key — including `"__proto__"` — is plain data. The price is losing all inherited behaviour, which is usually the point for dictionaries. The `JSON.stringify` line previews [[languages/13-javascript/19-json-and-data-caveats|lesson 19]]: `undefined` and function properties are dropped from objects entirely.
 
 **Done when** you can choose between `{}`, `Object.create(null)` and `Map` for a key box, with the `__proto__` line as your reason.
 
@@ -351,7 +351,7 @@ Write `07-alias.mjs` demonstrating all three: a mutation seen through an alias, 
 ## Tradeoffs, limits and extensions
 <!-- bite: f3ddc97c-e789-4901-b3f3-406377836e8f -->
 
-Reference sharing is what makes object graphs, prototypes and closures cheap: a whole structure is one pointer wherever it travels. The discipline it demands is knowing, at every assignment, whether you meant to share the box or copy it. Explicit shallow copies state intent at the top level; deep copies (`structuredClone`, lesson 19) state it for the tree; freezing states it for writers. The bugs come from the unexamined middle: copying a reference while believing you copied the contents.
+Reference sharing is what makes object graphs, prototypes and closures cheap: a whole structure is one pointer wherever it travels. The discipline it demands is knowing, at every assignment, whether you meant to share the box or copy it. Explicit shallow copies state intent at the top level; deep copies (`structuredClone`, [[languages/13-javascript/19-json-and-data-caveats|lesson 19]]) state it for the tree; freezing states it for writers. The bugs come from the unexamined middle: copying a reference while believing you copied the contents.
 
 ## Before moving on
 <!-- bite: 8d8ebe39-8c05-42ea-953f-a5e5d05419da -->
@@ -370,5 +370,5 @@ Reference sharing is what makes object graphs, prototypes and closures cheap: a 
 ## About this lesson
 <!-- bite: 9d0f90df-ea67-46cc-a9ef-7ebc5097190f -->
 
-- **Level:** Beginner to Intermediate. Lesson 07 of [[languages/13-javascript/index|JavaScript]]: reference semantics, aliasing, shallow copies, freeze depth, key order, and the `__proto__` trap.
+- **Level:** Beginner to Intermediate. Part of [[languages/13-javascript/index|JavaScript]]: reference semantics, aliasing, shallow copies, freeze depth, key order, and the `__proto__` trap.
 - Every output here was run on the authoring machine's recorded Node before printing. Run `node --version` where you work, record it, and run the same files against that record.

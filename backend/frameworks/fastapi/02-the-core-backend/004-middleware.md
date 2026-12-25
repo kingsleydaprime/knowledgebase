@@ -333,4 +333,4 @@ But our `main.py` is getting crowded. Models, two lists, two middlewares, two de
 <!-- bite: 015d8c0a-6887-4c49-aca2-1f0d8d5c6861 -->
 
 - **Not run yet:** written from [[backend/frameworks/express/02-the-core-backend/004-middleware|Middleware]] in FastAPI idiom (HTTP middleware plus route dependencies, where Express has one `next()` chain), against the single-file state Routing created, and not run. Claims to verify on the live run: the last-added-outermost middleware order, the `Depends(load_dish)` parameter idiom as written, and the 404 handler receiving both routing 404s and raised `HTTPException`s.
-- **Level:** Beginner → Intermediate. Lesson 04 of [[backend/frameworks/fastapi/index|FastAPI]]. Covers HTTP middleware and `call_next`, middleware order, route dependencies (`load_dish`, `kitchen_only`), and the app's 404 and 500 exception handlers.
+- **Level:** Beginner → Intermediate. Part of [[backend/frameworks/fastapi/index|FastAPI]]. Covers HTTP middleware and `call_next`, middleware order, route dependencies (`load_dish`, `kitchen_only`), and the app's 404 and 500 exception handlers.

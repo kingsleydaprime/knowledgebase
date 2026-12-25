@@ -142,7 +142,7 @@ Each line of that output is a door, and the versions are the clues.
 ## Worked example 2 — enumerate Juice Shop's hidden content
 <!-- bite: fc5ed075-794e-4389-a4e2-52fa8ed4dd8d -->
 
-Now the web kind, against Juice Shop on `localhost:3000`. Recon (lesson 03) found `/rest` and a hint toward `/ftp`; content enumeration finds the rest, by trying a wordlist of common paths. `ffuf` (or `gobuster`) is the standard tool:
+Now the web kind, against Juice Shop on `localhost:3000`. Recon ([[cybersecurity/02-ethical-hacking/03-reconnaissance|lesson 03]]) found `/rest` and a hint toward `/ftp`; content enumeration finds the rest, by trying a wordlist of common paths. `ffuf` (or `gobuster`) is the standard tool:
 
 ```bash
 ffuf -u http://localhost:3000/FUZZ -w /usr/share/wordlists/dirb/common.txt
@@ -254,7 +254,7 @@ Try each one before you open the answer.
 1. **Host scan** (your VPS or Metasploitable, in scope): run `nmap -sV`, then `nmap -p-`. Record every open port, its service, and its version. Flag anything that looks like it shouldn't be exposed (a database, an admin service).
 2. **Web enumeration** (Juice Shop): run `ffuf` with a common wordlist against `localhost:3000`. Record every path that returns `200` and isn't linked from the UI.
 
-**Done when:** you have a one-page "attack surface" map: a list of host services (with versions) and a list of web endpoints, each annotated with why it's interesting. This is the input to lesson 07. Add the runs to `cybersecurity/LIVE-RUNS-TODO.md`.
+**Done when:** you have a one-page "attack surface" map: a list of host services (with versions) and a list of web endpoints, each annotated with why it's interesting. This is the input to [[cybersecurity/02-ethical-hacking/07-exploitation-concepts|lesson 07]]. Add the runs to `cybersecurity/LIVE-RUNS-TODO.md`.
 
 **Stretch.** Pick one service version from your host scan and look it up on the CVE database. Does the version have any published vulnerabilities? Write down the CVE id — that's a scanning finding, before any exploitation.
 

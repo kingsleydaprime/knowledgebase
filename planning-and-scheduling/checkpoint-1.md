@@ -6,7 +6,7 @@ minutes: 60
 
 # SSG 513 Checkpoint 1: Projects, Breakdown and Networks
 
-A 1-hour test on lessons 01 to 11: what a project is, its environment, the triple constraint, PMBOK, the WBS, rolling wave planning and reserves, and network diagrams with dummies and dependency types. Take it when you have finished lesson 11, before precedence relationships.
+A 1-hour test on [[planning-and-scheduling/01-what-a-project-is|lesson 01]] to [[planning-and-scheduling/11-types-of-dependency|lesson 11]]: what a project is, its environment, the triple constraint, PMBOK, the WBS, rolling wave planning and reserves, and network diagrams with dummies and dependency types. Take it when you have finished [[planning-and-scheduling/11-types-of-dependency|lesson 11]], before precedence relationships.
 
 **Instructions:** answer **all 20 questions**. The paper is out of 60 marks. Time allowed: **1 hour**; you can pause it. Have paper, a pen and a calculator ready. The short questions are marked for you; for the longer ones, write your answer on paper, then mark yourself against the worked answer after you submit. All the questions use fresh examples, so you apply what you learned rather than remember the lessons' own examples.
 

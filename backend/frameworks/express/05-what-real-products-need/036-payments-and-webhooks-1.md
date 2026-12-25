@@ -544,5 +544,5 @@ But when Ada finishes paying, nothing on our side changes. The order stays unpai
 ## About this lesson
 <!-- bite: c345a552-633b-4819-9e50-16329121149c -->
 
-**Level:** Intermediate → Advanced. Lesson 36, part 1 of 3 on payments and webhooks, in [[backend/frameworks/express/index|Express]]. Covers why a payment spans several requests and why the redirect can't be trusted, payment attempts with our own references, a Paystack client with timeouts and checked responses, and starting a checkout. Split from the single "Payments and Webhooks" lesson on 2026-12-09.
+**Level:** Intermediate → Advanced. Part 1 of 3 on payments and webhooks, in [[backend/frameworks/express/index|Express]]. Covers why a payment spans several requests and why the redirect can't be trusted, payment attempts with our own references, a Paystack client with timeouts and checked responses, and starting a checkout. Split from the single "Payments and Webhooks" lesson on 2026-12-09.
 

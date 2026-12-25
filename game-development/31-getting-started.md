@@ -9,7 +9,7 @@ id: 929dc59e-6d1a-4159-b981-6db2231ac4e4
 ## Before you start
 <!-- bite: 8eb55d41-84ed-49d6-8481-2b3442fcb35e -->
 
-You've read the rest of [[game-development/index|Game Development]], or at least lessons 01–19 and built Rooftop Runner in one of the tools.
+You've read the rest of [[game-development/index|Game Development]], or at least [[game-development/01-what-game-development-actually-is|lesson 01]]–[[game-development/19-shipping-a-game|lesson 19]] and built Rooftop Runner in one of the tools.
 
 After this lesson you will be able to:
 
@@ -146,6 +146,6 @@ You know the three ways beginners stall, the ladder from Pong to a small 3D game
 ## About this lesson
 <!-- bite: d4b53b60-325a-4cc2-b269-01c7f2c187db -->
 
-- **Level:** beginner. Core lesson 31, the last of [[game-development/index|Game Development]].
+- **Level:** beginner. The last core lesson of [[game-development/index|Game Development]].
 - **Rewritten:** 2026-12-09, from the August 2026 note (note 08, then 30).
 - **Resources:** the Godot docs; Glenn Fiedler, *Fix Your Timestep!*; Robert Nystrom, *Game Programming Patterns* (free online); Akenine-Möller and others, *Real-Time Rendering*; Jason Gregory, *Game Engine Architecture*.

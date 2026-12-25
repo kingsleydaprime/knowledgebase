@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What Prisma is, in this lesson
 <!-- bite: e9558d57-eea1-4999-b73b-8881b4e7efa3 -->
 
-Lesson 015 put Prisma at the far end of the spectrum. What does that look like inside Mama Put's Nest modules? There are three moving parts you will touch: a **schema file** describing your models, a **generated client** built from that schema (typed methods like `prisma.dish.findMany`), and **Prisma Migrate** for turning schema changes into SQL migrations. Our tables already exist, created by lesson 012's runner. So in this detour the schema file is a *description* of migrations 001/002, the client is generated from it, and Migrate stays in its box until the last section of 015b, where we decide who owns the table history from now on.
+[[backend/frameworks/nestjs/02-the-core-backend/015-do-you-need-an-orm|Lesson 015]] put Prisma at the far end of the spectrum. What does that look like inside Mama Put's Nest modules? There are three moving parts you will touch: a **schema file** describing your models, a **generated client** built from that schema (typed methods like `prisma.dish.findMany`), and **Prisma Migrate** for turning schema changes into SQL migrations. Our tables already exist, created by [[backend/frameworks/nestjs/02-the-core-backend/012-data-with-postgres-1|lesson 012]]'s runner. So in this detour the schema file is a *description* of migrations 001/002, the client is generated from it, and Migrate stays in its box until the last section of 015b, where we decide who owns the table history from now on.
 
 ## Where we stopped
 <!-- bite: 306461f9-4706-4229-b5b3-f8e0d1b12d51 -->
@@ -33,8 +33,8 @@ The app runs on `pg`: `DatabaseModule` provides `PG_POOL` once (max 10), `PgMenu
 
 1. **Model**: This is Prisma's word for one table described in the schema — `Dish`, `Order`. A model becomes generated client methods (`dish.findMany`, `order.create`) and a generated row type.
 2. **Generated client**: This is the TypeScript client `prisma generate` writes from your schema into `src/generated/prisma/`. It is regenerated on every schema change and never edited by hand; it is gitignored.
-3. **Adapter**: This is Prisma 7's connection layer. `PrismaPg` from `@prisma/adapter-pg` runs Prisma over an ordinary `pg.Pool` — the pool from lesson 013, not a second set of connections.
-4. **Known request error**: This is Prisma's error class for database answers it understands, carrying a code like `P2003` (foreign key failed) or `P2025` (record not found). Your repository translates these into your own errors, exactly as lesson 013 translated Postgres `23503`.
+3. **Adapter**: This is Prisma 7's connection layer. `PrismaPg` from `@prisma/adapter-pg` runs Prisma over an ordinary `pg.Pool` — the pool from [[backend/frameworks/nestjs/02-the-core-backend/013-data-with-postgres-2|lesson 013]], not a second set of connections.
+4. **Known request error**: This is Prisma's error class for database answers it understands, carrying a code like `P2003` (foreign key failed) or `P2025` (record not found). Your repository translates these into your own errors, exactly as [[backend/frameworks/nestjs/02-the-core-backend/013-data-with-postgres-2|lesson 013]] translated Postgres `23503`.
 
 ## Step 1: install, and the Prisma 7 setup notes
 <!-- bite: 45388024-3703-4fd8-bf40-b4c64d56ef61 -->
@@ -123,10 +123,10 @@ Read it against migrations 001/002:
 
 1. **Names.** TypeScript fields are `camelCase` (`priceNaira`), `@map` gives the column (`price_naira`), `@@map` gives the table. The database never changed; only the description did.
 2. **`moduleFormat = "cjs"`** — the critical line for Nest. Prisma 7 defaults to ESM output; Nest's starter compiles to CommonJS, and without this line the generated client dies at runtime with `exports is not defined`. It costs one line to keep and a confusing evening to rediscover.
-3. **Ids are `BigInt`.** Lesson 013 met this: `bigint` can outgrow JavaScript's safe integers, so `pg` handed them over as strings and Prisma hands them over as `BigInt`. Mapping them to our `string` ids is `toDish`'s job, in about ten lines.
-4. **`autoincrement()`** tells Prisma "the database generates this id; I will not send one" — which is how lesson 012's `GENERATED ALWAYS AS IDENTITY` wants it anyway.
+3. **Ids are `BigInt`.** [[backend/frameworks/nestjs/02-the-core-backend/013-data-with-postgres-2|Lesson 013]] met this: `bigint` can outgrow JavaScript's safe integers, so `pg` handed them over as strings and Prisma hands them over as `BigInt`. Mapping them to our `string` ids is `toDish`'s job, in about ten lines.
+4. **`autoincrement()`** tells Prisma "the database generates this id; I will not send one" — which is how [[backend/frameworks/nestjs/02-the-core-backend/012-data-with-postgres-1|lesson 012]]'s `GENERATED ALWAYS AS IDENTITY` wants it anyway.
 5. **The `CHECK`s stay behind.** `price_naira > 0`, `status IN (...)`, the name length — Prisma's schema has no way to say those, and the tables already have them from 002. The database remains the guard of last resort; the schema file simply doesn't restate every guard.
-6. **`onDelete: Restrict`** mirrors the foreign key: a dish with orders cannot be deleted. In lesson 013 that surfaced as Postgres error `23503`; in Prisma it surfaces as code `P2003`. Same fact, new accent.
+6. **`onDelete: Restrict`** mirrors the foreign key: a dish with orders cannot be deleted. In [[backend/frameworks/nestjs/02-the-core-backend/013-data-with-postgres-2|lesson 013]] that surfaced as Postgres error `23503`; in Prisma it surfaces as code `P2003`. Same fact, new accent.
 
 Generate the client — and *only* generate it:
 
@@ -189,7 +189,7 @@ import { PrismaService } from "./prisma.service";
 export class PrismaModule {}
 ```
 
-Import it once in `AppModule` — `@Global()` makes `PrismaService` injectable everywhere, exactly like `DatabaseModule`. Two adaptations from the original setup notes, both because lesson 013 now exists: the pool is *injected* (`PG_POOL`) instead of built inside the constructor, so Prisma and the `pg` repositories share one set of ten connections; and the log line is the habit from 015 — in development, a page printing hundreds of query lines is your N+1 warning, read from the console.
+Import it once in `AppModule` — `@Global()` makes `PrismaService` injectable everywhere, exactly like `DatabaseModule`. Two adaptations from the original setup notes, both because [[backend/frameworks/nestjs/02-the-core-backend/013-data-with-postgres-2|lesson 013]] now exists: the pool is *injected* (`PG_POOL`) instead of built inside the constructor, so Prisma and the `pg` repositories share one set of ten connections; and the log line is the habit from 015 — in development, a page printing hundreds of query lines is your N+1 warning, read from the console.
 
 One inheritance from those notes worth keeping visible: if your database is a *managed* one that demands SSL (Aiven and similar), the pool itself needs SSL options — build them where `PG_POOL` is created in `DatabaseModule`, e.g. `ssl: { rejectUnauthorized: false }`. That flag disables certificate checking, so it belongs only where your provider truly requires it; our local Docker Postgres needs neither.
 
@@ -284,7 +284,7 @@ export class PrismaMenuRepository implements MenuRepository {
 }
 ```
 
-Stand back and compare with lesson 013's `pg` version. Gone: the pool queries, the `COLUMNS` allow-list, the hand-built `SET` list. New: mapping errors instead of rows (`P2025` → "no such dish", `P2003` → the same 409 you built from `23503`), and `BigInt` in place of string ids at the boundary. The class is `@Injectable()` and asks for `PrismaService` by type — a concrete class, exported by a global module, so type injection works and no `@Inject` token is needed for it.
+Stand back and compare with [[backend/frameworks/nestjs/02-the-core-backend/013-data-with-postgres-2|lesson 013]]'s `pg` version. Gone: the pool queries, the `COLUMNS` allow-list, the hand-built `SET` list. New: mapping errors instead of rows (`P2025` → "no such dish", `P2003` → the same 409 you built from `23503`), and `BigInt` in place of string ids at the boundary. The class is `@Injectable()` and asks for `PrismaService` by type — a concrete class, exported by a global module, so type injection works and no `@Inject` token is needed for it.
 
 One subtle delight in `update`: fields left `undefined` in `changes` are simply not updated — Prisma ignores `undefined` in `data`. Compare the `pg` version, which had to build its `SET` list field by field. `available: false` works here, because `false` is a value and `undefined` is the absence of one. Remember that distinction; every ORM draws it somewhere.
 
@@ -300,7 +300,7 @@ providers: [
 ],
 ```
 
-Mixed repositories are fine and normal: the menu can run on Prisma while orders still run on the hand-written transaction from lesson 014, both over the same pool. Restart with `npm run start:dev` and walk the menu routes under `/v1/menu`: list, get one, create, patch `available` to `false`, try to delete a dish that has orders and enjoy the same 409, now arriving via `P2003`.
+Mixed repositories are fine and normal: the menu can run on Prisma while orders still run on the hand-written transaction from [[backend/frameworks/nestjs/02-the-core-backend/014-data-with-postgres-3|lesson 014]], both over the same pool. Restart with `npm run start:dev` and walk the menu routes under `/v1/menu`: list, get one, create, patch `available` to `false`, try to delete a dish that has orders and enjoy the same 409, now arriving via `P2003`.
 
 With `NODE_ENV=development` (the `.env` from Project Setup already sets it) the console fills with the SQL Prisma sent. Read a few lines. That log is your window into the dishwasher from 015 — keep it on while you learn, in every ORM.
 
@@ -370,7 +370,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The tables already exist, created by lesson 012's own migration runner. The schema file describes them so Prisma can generate a client; running migrate dev would try to create those tables again under a competing history. On a fresh project, migrate dev is how the tables would be created in the first place.
+   The tables already exist, created by [[backend/frameworks/nestjs/02-the-core-backend/012-data-with-postgres-1|lesson 012]]'s own migration runner. The schema file describes them so Prisma can generate a client; running migrate dev would try to create those tables again under a competing history. On a fresh project, migrate dev is how the tables would be created in the first place.
 
    </details>
 
@@ -384,7 +384,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Prisma ignores `undefined` values in `data`. `false` is a real sent value and works; `undefined` means "not sent". That is what replaces lesson 013's hand-built `SET` list.
+   Prisma ignores `undefined` values in `data`. `false` is a real sent value and works; `undefined` means "not sent". That is what replaces [[backend/frameworks/nestjs/02-the-core-backend/013-data-with-postgres-2|lesson 013]]'s hand-built `SET` list.
 
    </details>
 
@@ -412,12 +412,12 @@ Try each one before you open the answer.
 1. With query logging on, create a dish, patch its price, then patch only its `available` to `false`. Read the three SQL statements Prisma sent from the log. Write down, for the patch, which columns appear in the `SET` each time — and why the second patch's statement is shorter.
 2. Request `GET /v1/menu/abc` and `GET /v1/menu/999999`. Both answer 404, by two different paths inside the repository. Say which path each took, from the code.
 
-**Done when** the created dish comes back with a string `"id"`, the `available: false` patch sticks, deleting an ordered dish gives the same 409 as lesson 013, and you can read Prisma's SQL in the log like a newspaper.
+**Done when** the created dish comes back with a string `"id"`, the `available: false` patch sticks, deleting an ordered dish gives the same 409 as [[backend/frameworks/nestjs/02-the-core-backend/013-data-with-postgres-2|lesson 013]], and you can read Prisma's SQL in the log like a newspaper.
 
 ## Before moving on
 <!-- bite: 33ea0302-223b-4df7-ae13-b61aaaf58cd6 -->
 
-The menu runs on Prisma; orders still run on the hand-written `pg` transaction from lesson 014. The hard question 015 promised is next: the last plate, inside Prisma — plus relations, the N+1 count, and who owns migrations from now on.
+The menu runs on Prisma; orders still run on the hand-written `pg` transaction from [[backend/frameworks/nestjs/02-the-core-backend/014-data-with-postgres-3|lesson 014]]. The hard question 015 promised is next: the last plate, inside Prisma — plus relations, the N+1 count, and who owns migrations from now on.
 
 **Next:** [[backend/frameworks/nestjs/02-the-core-backend/015b-prisma-2-orders-relations-and-raw-sql|Optional 015b: Prisma 2]]. **Next (main track, anytime):** [[backend/frameworks/nestjs/02-the-core-backend/016-database-design-patterns|Database Design Patterns]] — it continues from the `pg` repositories, so take the detour first or come back to it after.
 
@@ -433,4 +433,4 @@ The menu runs on Prisma; orders still run on the hand-written `pg` transaction f
 
 - **Not run yet:** written on 2026-12-12 without executing the code (Prisma generate, the `PrismaService` wiring on the shared pool, the menu swap walk and the logged SQL are unverified). Listed in labs/README.md, "Labs not run yet", with live checks in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`: follow the lesson in your Mama Put project, fix whatever the run shows in the lesson, then delete this line and those rows.
 
-**Level:** Intermediate, optional. Optional lesson 015a in [[backend/frameworks/nestjs/index|NestJS]], part 1 of 2 on Prisma, taken after lesson 015. Written against Prisma 7 (`prisma.config.ts`, `@prisma/adapter-pg` over the `PG_POOL` from lesson 013, `moduleFormat = "cjs"` for Nest's CommonJS build) and PostgreSQL 17, on the tables from migrations 001/002. This lesson keeps the old *Prisma Setup* lesson's id and its setup content (Prisma 7 config, the CJS generator line, `PrismaService`/`PrismaModule`, `migrate dev` versus `migrate deploy`), folded to the standard; the older Nest lessons that still inject `PrismaService` as if Prisma were the main track are backlog, recorded in `mentor.md`. The orders repository, the last plate inside a Prisma transaction, and migration ownership are in 015b.
+**Level:** Intermediate, optional. Optional lesson 015a in [[backend/frameworks/nestjs/index|NestJS]], part 1 of 2 on Prisma, taken after [[backend/frameworks/nestjs/02-the-core-backend/015-do-you-need-an-orm|lesson 015]]. Written against Prisma 7 (`prisma.config.ts`, `@prisma/adapter-pg` over the `PG_POOL` from [[backend/frameworks/nestjs/02-the-core-backend/013-data-with-postgres-2|lesson 013]], `moduleFormat = "cjs"` for Nest's CommonJS build) and PostgreSQL 17, on the tables from migrations 001/002. This lesson keeps the old *Prisma Setup* lesson's id and its setup content (Prisma 7 config, the CJS generator line, `PrismaService`/`PrismaModule`, `migrate dev` versus `migrate deploy`), folded to the standard; the older Nest lessons that still inject `PrismaService` as if Prisma were the main track are backlog, recorded in `mentor.md`. The orders repository, the last plate inside a Prisma transaction, and migration ownership are in 015b.

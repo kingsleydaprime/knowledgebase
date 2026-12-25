@@ -135,7 +135,7 @@ Figure 1 draws one bar per app, writes each value on its bar, fixes the axis at 
 uv run --with matplotlib python figures.py data.csv
 ```
 
-(or `python3 figures.py data.csv` if you installed matplotlib with pip). With the sample data from lesson 08, it should print:
+(or `python3 figures.py data.csv` if you installed matplotlib with pip). With the sample data from [[research/08-analyzing-and-interpreting-results-1|lesson 08]], it should print:
 
 ```text
 28 days. Hit rates: app A 64%, app B 79%, app C 54%. Best simple guess 61%.
@@ -290,6 +290,6 @@ Recap: colour is never the only difference, and vector stays sharp at any size. 
 
 - **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 
-**Level:** intermediate. Lesson 14 of the research subject, part B (writing it up). Part 2 of 2 on figures, tables and presenting data. It covers readability for everyone, tools, drawing the figures from the data with `figures.py`, running it, captions and Table 1 into the paper, and the honesty check. It moves the running study forward: `paper.md` gets Figure 1, Figure 2 and Table 1, and both figures are redrawn by the script whenever a number changes.
+**Level:** intermediate. Part of the research subject, part B (writing it up). Part 2 of 2 on figures, tables and presenting data. It covers readability for everyone, tools, drawing the figures from the data with `figures.py`, running it, captions and Table 1 into the paper, and the honesty check. It moves the running study forward: `paper.md` gets Figure 1, Figure 2 and Table 1, and both figures are redrawn by the script whenever a number changes.
 
-**Lab:** `figures.py` is in `research/labs/weather-figures/`; `python3 labs/run.py weather-figures` runs it on lesson 08's sample data and checks it prints this page's numbers and saves both figures. **Sources:** Edward Tufte's *The Visual Display of Quantitative Information* (chartjunk, data-ink); Rougier, Droettboom and Bourne, "Ten Simple Rules for Better Figures" (PLOS Computational Biology, 2014). Written to the course standard on 2026-12-08; the readable-figures picture comes from `scripts/diagrams/research.py`, which asserts what it draws.
+**Lab:** `figures.py` is in `research/labs/weather-figures/`; `python3 labs/run.py weather-figures` runs it on [[research/08-analyzing-and-interpreting-results-1|lesson 08]]'s sample data and checks it prints this page's numbers and saves both figures. **Sources:** Edward Tufte's *The Visual Display of Quantitative Information* (chartjunk, data-ink); Rougier, Droettboom and Bourne, "Ten Simple Rules for Better Figures" (PLOS Computational Biology, 2014). Written to the course standard on 2026-12-08; the readable-figures picture comes from `scripts/diagrams/research.py`, which asserts what it draws.

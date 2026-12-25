@@ -117,7 +117,7 @@ The incomplete case, with what is and is not derived:
 ## The plant doctor in Python
 <!-- bite: 8f8005fe-bc92-406d-8920-6a6eff3ff98e -->
 
-The whole system — rules as data, forward chaining with justifications, explanation printed by unfolding them — fits in one file. Save it as `expert.py` and run `python3 expert.py`. No libraries are needed; the matching loop is lesson 03's forward chainer with a notebook attached.
+The whole system — rules as data, forward chaining with justifications, explanation printed by unfolding them — fits in one file. Save it as `expert.py` and run `python3 expert.py`. No libraries are needed; the matching loop is [[artificial-intelligence/06-logic-and-knowledge/03-reasoning-with-knowledge|lesson 03]]'s forward chainer with a notebook attached.
 
 ```python
 FACTS = {"leavesYellow", "blackSpots", "stemsSoft", "rootsBrown", "wilting"}
@@ -353,6 +353,6 @@ Recap: an expert system is elicited rules plus a forward-chaining engine plus ex
 ## About this lesson
 <!-- bite: 24266e42-5c55-434f-963c-476818afb378 -->
 
-**Level:** intermediate. Lesson 8 of section 06 (logic and knowledge). It covers knowledge elicitation, building a rule-based expert system (knowledge base, inference engine, explanation facility) on lesson 03's forward chainer, justification recording, missing-evidence behaviour, and a runnable plant-doctor adviser in Python. Certainty factors are deliberately not taught here — they belong to the reasoning-under-uncertainty section.
+**Level:** intermediate. Lesson 8 of section 06 (logic and knowledge). It covers knowledge elicitation, building a rule-based expert system (knowledge base, inference engine, explanation facility) on [[artificial-intelligence/06-logic-and-knowledge/03-reasoning-with-knowledge|lesson 03]]'s forward chainer, justification recording, missing-evidence behaviour, and a runnable plant-doctor adviser in Python. Certainty factors are deliberately not taught here — they belong to the reasoning-under-uncertainty section.
 
 **Source:** planned from the SSG 524 (Automated Reasoning) outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Every round, justification, derived set and quiz answer is computed and asserted by `scripts/diagrams/ai_logic.py`; the expert system was extracted from this lesson and run, and its printed output matches the text.

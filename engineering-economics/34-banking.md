@@ -134,7 +134,7 @@ Point 4 is engineering economics directly: a lower interest rate lowers the MARR
 ## Worked example 4: the MARR link, a verdict flipped by the rate
 <!-- bite: f5a27be9-4666-4d4b-8af7-39bc3177a24d -->
 
-**Formula.** $PW = -C_0 + A\,(P/A,i,n)$ at two MARRs (lesson 11).
+**Formula.** $PW = -C_0 + A\,(P/A,i,n)$ at two MARRs ([[engineering-economics/11-comparing-alternatives-1|lesson 11]]).
 
 **Knowns:** a project costs ₦5,000,000 and returns ₦1,400,000 a year for 5 years. **Want:** PW at $15\%$ $=?$ and at $10\%$ $=?$
 
@@ -329,6 +329,6 @@ You can describe the functions of commercial banks, their role in a developing e
 
 **Level:** Beginner. **Covers:** what a bank is, commercial-bank functions (deposits, loans, credit creation, cheques, agency and utility), banks in a developing economy, the central bank and the money market, in four traced worked examples (choosing deposit accounts and loan forms by need, credit creation round by round to its 5× ceiling, and a present-worth verdict flipping between 15% and 10% MARR), each pictured, with pitfalls and limits bites and a worked-problems quiz.
 
-**Where it sits:** lesson 34 of 38, the last lesson of part 8.
+**Where it sits:** the last lesson of part 8.
 
 **Source:** the author's own GEG 501 note, section 12 (2019 textbook material). The central bank and money market parts are general knowledge, because the handout was cut off. The credit creation walk-through was added for this lesson.

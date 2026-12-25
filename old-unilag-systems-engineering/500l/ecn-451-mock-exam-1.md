@@ -97,7 +97,7 @@ Briefly explain why IRR and PW may sometimes give conflicting rankings for mutua
 
 <details><summary>Solution</summary>
 
-**Size blindness (1 mark).** IRR is a percentage: 30% on ₦1,000 adds less wealth than 25% on ₦2,000. PW measures naira added at the MARR, so the bigger project can win on PW while losing on IRR (lesson 13's ₦182 vs ₦273 example).
+**Size blindness (1 mark).** IRR is a percentage: 30% on ₦1,000 adds less wealth than 25% on ₦2,000. PW measures naira added at the MARR, so the bigger project can win on PW while losing on IRR ([[engineering-economics/13-comparing-alternatives-3|lesson 13]]'s ₦182 vs ₦273 example).
 
 **Reinvestment assumption (1 mark).** IRR implicitly reinvests inflows at the IRR itself; PW reinvests at the MARR. Different timing profiles then rank differently.
 

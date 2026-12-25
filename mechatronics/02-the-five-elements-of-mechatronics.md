@@ -74,7 +74,7 @@ This is the element that **moves information between the real world and the comp
 
 It covers data-acquisition systems, transducers and measurement systems, analogue-to-digital and digital-to-analogue conversion, amplifiers and signal conditioning, computer-based instrumentation, software engineering, and data recording.
 
-*On the arm:* the A/D converters that turn each sensor's voltage into a number the computer can use, the D/A side that turns commands back into drive signals, and the software that schedules it all and logs what happened. Note how this element overlaps element 2 — the sensor is the doorway, data acquisition is the machinery that carries the signal through it. That overlap is the synergy from lesson 1, showing up as a parts list.
+*On the arm:* the A/D converters that turn each sensor's voltage into a number the computer can use, the D/A side that turns commands back into drive signals, and the software that schedules it all and logs what happened. Note how this element overlaps element 2 — the sensor is the doorway, data acquisition is the machinery that carries the signal through it. That overlap is the synergy from [[mechatronics/01-what-mechatronics-is|lesson 1]], showing up as a parts list.
 
 ## Terms used in this lesson
 <!-- bite: 7ec0f379-90cb-4ed4-83a7-9bb0d50e5fb1 -->
@@ -161,7 +161,7 @@ Try each one before you open the answer.
 
 You are done when you can list the five elements from memory, give each a one-line job, and point to all five in a system you choose.
 
-Recap: (1) physical-systems modelling, (2) sensors and actuators, (3) signals and systems, (4) computers and logic systems, (5) software and data acquisition. They are categories of engineering, not components, and they overlap — which is the synergy of lesson 1 made concrete.
+Recap: (1) physical-systems modelling, (2) sensors and actuators, (3) signals and systems, (4) computers and logic systems, (5) software and data acquisition. They are categories of engineering, not components, and they overlap — which is the synergy of [[mechatronics/01-what-mechatronics-is|lesson 1]] made concrete.
 
 **Next:** [[mechatronics/03-the-mechatronic-design-process|The Mechatronic Design Process]] shows how these five elements are actually brought together to design a product, step by step from a need to a tested prototype.
 

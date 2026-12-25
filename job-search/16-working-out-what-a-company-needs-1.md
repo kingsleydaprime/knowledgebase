@@ -24,7 +24,7 @@ After this lesson you will be able to:
 
 An advert says "write product tutorials". What does the company actually want to happen when you do?
 
-This is principle 2 from lesson 02 in practice: you can only present yourself as the solution once you know the problem. The answers become your message in part 6.
+This is principle 2 from [[job-search/02-the-six-principles-1|lesson 02]] in practice: you can only present yourself as the solution once you know the problem. The answers become your message in part 6.
 
 ## Think of it like this
 <!-- bite: e56dcdb5-c6c3-470f-897f-f283815d90b6 -->
@@ -50,7 +50,7 @@ Your tracker has qualified opportunities: adverts and companies with no opening.
 ## How much effort? Priorities
 <!-- bite: 20240fe8-22da-48d6-bf26-f18a8700f52c -->
 
-Principle 5 (lesson 03) says to let conviction guide effort. In practice, give every qualified opportunity a priority:
+Principle 5 ([[job-search/03-the-six-principles-2|lesson 03]]) says to let conviction guide effort. In practice, give every qualified opportunity a priority:
 
 1. **Priority 1: a strong fit.** Your experience and skills match the work, you really want this company, and you have proof that's relevant to them.
 2. **Priority 2: other qualified opportunities.** A good fit, without all three.
@@ -93,7 +93,7 @@ Do the research well and the message nearly writes itself (part 6). Each questio
 
 ![The outcome behind the task: product tutorials help customers use the product and stay; sales dashboards show where to focus; booking calls gives sales more conversations](images/js-outcome-behind.svg)
 
-Companies hire to change something. For each task in an advert, ask: **what is this hire meant to achieve?** (Lesson 08 made the same move with your own duties.)
+Companies hire to change something. For each task in an advert, ask: **what is this hire meant to achieve?** ([[job-search/08-your-linkedin-profile-2|Lesson 08]] made the same move with your own duties.)
 
 1. **Content writer: "write product tutorials".** Help customers understand and use the product, especially new features, so fewer leave.
 2. **Data analyst: "build sales dashboards".** Help the team see where sales are falling short and decide where to focus.
@@ -108,7 +108,7 @@ The advert is a start. To fill in the four questions, also read:
 2. **The company's LinkedIn page.** What they're launching or promoting, and what other roles they're hiring for.
 3. **The founder's and team's posts.** Priorities, projects and problems they've talked about in public.
 
-For a company with no advert, these are all you have. Lesson 17 shows both cases worked through.
+For a company with no advert, these are all you have. [[job-search/17-working-out-what-a-company-needs-2|Lesson 17]] shows both cases worked through.
 
 ## Your job search: prioritise and start the four questions
 <!-- bite: a8cf2161-8acd-4b90-8f39-f083b7111d1a -->
@@ -222,7 +222,7 @@ You can prioritise opportunities and match effort to each, explain how research 
 ## About this lesson
 <!-- bite: 2858bdcc-fb1c-4993-8f15-d3a8d27f54ce -->
 
-- **Level:** beginner. Lesson 16 of [[job-search/index|Job Search]], part 4 (company research).
+- **Level:** beginner. Part of [[job-search/index|Job Search]], part 4 (company research).
 - **Source:** A Timmy's job search video, Module 4: deciding how much effort to invest (the priorities, the three marks of a strong fit, his effort table, and the AI video editor example), and the first part of understanding company needs (research shapes outreach, the four questions and how they map onto the message, the outcome behind the work with his three examples, and researching beyond the job description). The doctor picture, the help-centre example and the quiz numbers are ours.
 - **Pictures:** made by `scripts/diagrams/jobsearch.py`.
 - **Written:** 2026-12-15, in our own words from the video.

@@ -335,4 +335,4 @@ But nothing publishes those events yet. And the obvious way, save the payment an
 ## About this lesson
 <!-- bite: 5c0a7e6a-2a88-4122-8d97-aa50c092a24d -->
 
-**Level:** Advanced. Lesson 61, part 1 of 4 on splitting out a microservice, in [[backend/frameworks/express/index|Express]]. Covers the real reasons to split a service and the costs, "monolith first", choosing a good first service, a monorepo with npm workspaces, private databases per service, events versus commands, event envelopes, versions and how much data to carry, and keeping personal data out of events. Split from the single "Splitting Out a Microservice" lesson on 2026-12-10.
+**Level:** Advanced. Part 1 of 4 on splitting out a microservice, in [[backend/frameworks/express/index|Express]]. Covers the real reasons to split a service and the costs, "monolith first", choosing a good first service, a monorepo with npm workspaces, private databases per service, events versus commands, event envelopes, versions and how much data to carry, and keeping personal data out of events. Split from the single "Splitting Out a Microservice" lesson on 2026-12-10.

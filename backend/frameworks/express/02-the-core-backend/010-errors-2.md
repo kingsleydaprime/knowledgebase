@@ -345,4 +345,4 @@ But all our data still lives in arrays that vanish on every restart. Mama added 
 ## About this lesson
 <!-- bite: b597f451-f806-4fac-b062-b2a7bdda8ab5 -->
 
-**Level:** Intermediate. Lesson 10, part 2 of 2 on errors, in [[backend/frameworks/express/index|Express]]. Covers request IDs, one error handler with three doors (our errors, body parser errors, bugs), a catch-all 404 that goes through the same door, and the `{ data }` envelope on every success. Split from the single "Errors and Structured Responses" lesson on 2026-12-09.
+**Level:** Intermediate. Part 2 of 2 on errors, in [[backend/frameworks/express/index|Express]]. Covers request IDs, one error handler with three doors (our errors, body parser errors, bugs), a catch-all 404 that goes through the same door, and the `{ data }` envelope on every success. Split from the single "Errors and Structured Responses" lesson on 2026-12-09.

@@ -9,7 +9,7 @@ id: ef442bb2-4b35-4322-b370-699658f378d4
 ## Before you start
 <!-- bite: 797aec33-8a19-41ac-905f-888c82e9f30e -->
 
-You have lesson 14's market standing empty, with `SpawnPosition` parsed from `market.txt`. Cinemachine is already installed (lesson 07), and the 2D actions `move_left`/`move_right` exist in code in `PlayerController`; this lesson adds the other pair in the new controller.
+You have [[game-development/engines/unity/14-the-market-from-a-map|lesson 14]]'s market standing empty, with `SpawnPosition` parsed from `market.txt`. Cinemachine is already installed ([[game-development/engines/unity/07-the-camera|lesson 07]]), and the 2D actions `move_left`/`move_right` exist in code in `PlayerController`; this lesson adds the other pair in the new controller.
 
 After this lesson you will be able to:
 
@@ -24,14 +24,14 @@ When you press W, which way should Ada go?
 
 ![A third-person follow camera: the camera sits behind and above the player, eased toward its target position](../../images/gd3-follow-camera.svg)
 
-In 3D, "run forward" cannot mean a fixed world direction, because the camera itself turns. [[game-development/22-3d-cameras-and-character-controllers|Core lesson 22]]'s answer: read input in the **camera's frame**. The rig here is a `Yaw` node that smoothly turns to face Ada's heading; movement input is rotated by that yaw, so **W always runs away from the camera**, whatever direction that currently is. Ada's visible body turns faster than the camera rig, so she snaps to her heading while the camera swings behind her more lazily — the same lag the Canvas lesson 23 tuned with damping.
+In 3D, "run forward" cannot mean a fixed world direction, because the camera itself turns. [[game-development/22-3d-cameras-and-character-controllers|[[game-development/22-3d-cameras-and-character-controllers|Core lesson 22]]]]'s answer: read input in the **camera's frame**. The rig here is a `Yaw` node that smoothly turns to face Ada's heading; movement input is rotated by that yaw, so **W always runs away from the camera**, whatever direction that currently is. Ada's visible body turns faster than the camera rig, so she snaps to her heading while the camera swings behind her more lazily — the same lag the Canvas [[game-development/libraries/canvas-threejs/24-a-third-person-camera/index|lesson 24]] tuned with damping.
 
 The rig is built with Cinemachine, which also pulls the camera in when a stall blocks its view of Ada.
 
 ## Terms used in this lesson
 <!-- bite: 0b5db643-50c4-47b5-88cc-bd5b30ed02a3 -->
 
-1. **CharacterController**: A CharacterController is the 3D cousin of lesson 04's Rigidbody2D character: a body your code moves with `Move(velocity * deltaTime)`, colliding with the world, reporting `isGrounded` and controller-collider hits. No rigidbody forces involved — kinematically moved, like the other builds' character bodies.
+1. **CharacterController**: A CharacterController is the 3D cousin of [[game-development/engines/unity/04-input-and-running|lesson 04]]'s Rigidbody2D character: a body your code moves with `Move(velocity * deltaTime)`, colliding with the world, reporting `isGrounded` and controller-collider hits. No rigidbody forces involved — kinematically moved, like the other builds' character bodies.
 2. **Yaw**: Yaw is rotation around the vertical ($y$) axis — turning left/right without pitching. The rig's yaw is the heading the camera-relative maths uses.
 3. **Camera-relative**: Camera-relative movement rotates the input direction by the camera rig's yaw, so controls stay screen-based (W = away from camera) even as the rig turns.
 4. **Virtual camera (3D)**: A CinemachineCamera whose Follow target is the `Yaw` node, positioned behind it by its Follow offset, with camera collision enabled so a stall between camera and player pulls the camera forward instead of clipping through.
@@ -39,7 +39,7 @@ The rig is built with Cinemachine, which also pulls the camera in when a stall b
 ## Step 1: forward and back actions
 <!-- bite: 7c2ad38a-cc57-490a-b24f-a865fb027717 -->
 
-The four actions live in `MarketPlayer.cs` (Step 3), lesson 04's pattern: `move_left` (`<Keyboard>/a`, `<Keyboard>/leftArrow`), `move_right` (`<Keyboard>/d`, `<Keyboard>/rightArrow`), `move_forward` (`<Keyboard>/w`, `<Keyboard>/upArrow`), `move_back` (`<Keyboard>/s`, `<Keyboard>/downArrow`), all `InputActionType.Button`, created in `OnEnable`, disposed in `OnDisable`.
+The four actions live in `MarketPlayer.cs` (Step 3), [[game-development/engines/unity/04-input-and-running|lesson 04]]'s pattern: `move_left` (`<Keyboard>/a`, `<Keyboard>/leftArrow`), `move_right` (`<Keyboard>/d`, `<Keyboard>/rightArrow`), `move_forward` (`<Keyboard>/w`, `<Keyboard>/upArrow`), `move_back` (`<Keyboard>/s`, `<Keyboard>/downArrow`), all `InputActionType.Button`, created in `OnEnable`, disposed in `OnDisable`.
 
 **Done when** the four actions exist in code.
 
@@ -48,9 +48,9 @@ The four actions live in `MarketPlayer.cs` (Step 3), lesson 04's pattern: `move_
 
 New empty GameObject, renamed `MarketPlayer`, saved as `Assets/Prefabs/MarketPlayer.prefab` (drag it into Prefabs, then keep editing the prefab):
 
-- on the root: **Add Component → Character Controller** — set **Radius** 0.4, **Height** 1.7, **Center** $(0,\ 0.85,\ 0)$, **Slope Limit** leave, **Step Offset** 0.3 default. Set the root's **Tag** to **Player** (lesson 17's goat finds her by it, as in lesson 09).
+- on the root: **Add Component → Character Controller** — set **Radius** 0.4, **Height** 1.7, **Center** $(0,\ 0.85,\ 0)$, **Slope Limit** leave, **Step Offset** 0.3 default. Set the root's **Tag** to **Player** ([[game-development/engines/unity/17-goats-that-find-their-way|lesson 17]]'s goat finds her by it, as in [[game-development/engines/unity/09-goats|lesson 09]]).
 - `BodyPivot` (child GameObject), holding:
-  - `Body`: **3D Object → Capsule**, **Scale** $(0.7,\ 0.7,\ 0.7)$ (the primitive capsule is 2 m tall, radius 0.5; at 0.7 it is 1.4 m tall, radius 0.35 — inside her 0.4-radius controller), **Position** $(0,\ 0.95,\ 0)$; drag a blue URP Lit material (`PlayerBlue`, make it beside lesson 13's) onto it;
+  - `Body`: **3D Object → Capsule**, **Scale** $(0.7,\ 0.7,\ 0.7)$ (the primitive capsule is 2 m tall, radius 0.5; at 0.7 it is 1.4 m tall, radius 0.35 — inside her 0.4-radius controller), **Position** $(0,\ 0.95,\ 0)$; drag a blue URP Lit material (`PlayerBlue`, make it beside [[game-development/engines/unity/13-into-3d|lesson 13]]'s) onto it;
   - `Face` (**Cube**, Scale $(0.3,\ 0.25,\ 0.18)$, Position $(0,\ 1.35,\ 0.42)$, skin-tone material) — a nose block on the $+Z$ side, so her facing is visible (a capsule alone shows no heading). Delete the cubes' BoxColliders: the CharacterController is her only collider, and stray primitive colliders on the visuals would fight it.
 - `Yaw` (child GameObject), holding the virtual camera: add a plain empty child named `PlayerCam` under `Yaw` and **Add Component → Cinemachine Camera** on it (Cinemachine 3 is component-based, so the virtual camera can live inside the prefab like Godot's rig did — every instance rigs its own). Set:
   - **Follow Target**: the `Yaw` GameObject (drag it from the Hierarchy while editing the prefab);
@@ -154,9 +154,9 @@ public class MarketPlayer : MonoBehaviour
 }
 ```
 
-Read it against core lesson 22. Local input is built so **forward is $-Z$**: pressing W makes `inputZ` $-1$. Multiplying by $R_y(\text{yaw})$ rotates that into world space: camera-relative movement in one line — **W always runs away from the camera**, whatever direction that currently is. The body pivot turns at double rate toward `Atan2(moveDir.x, moveDir.z)` — the yaw that points $+Z$ (her nose) along `moveDir` — while the camera rig follows at half rate, giving the trailing feel. Gravity 28 m/s² is a tuned snappier-than-Earth pull at this scale, capped at 20 m/s fall; grounded velocity $-0.5$ keeps her glued to the floor over small steps.
+Read it against [[game-development/22-3d-cameras-and-character-controllers|core lesson 22]]. Local input is built so **forward is $-Z$**: pressing W makes `inputZ` $-1$. Multiplying by $R_y(\text{yaw})$ rotates that into world space: camera-relative movement in one line — **W always runs away from the camera**, whatever direction that currently is. The body pivot turns at double rate toward `Atan2(moveDir.x, moveDir.z)` — the yaw that points $+Z$ (her nose) along `moveDir` — while the camera rig follows at half rate, giving the trailing feel. Gravity 28 m/s² is a tuned snappier-than-Earth pull at this scale, capped at 20 m/s fall; grounded velocity $-0.5$ keeps her glued to the floor over small steps.
 
-Two Unity character-controller notes. Movement goes in `Update`, not `FixedUpdate`: a CharacterController is moved kinematically by your code each frame, and `Move` is designed for the render loop (the rigidbody-less cousin of lesson 04's split). And `isGrounded` describes the *last* `Move` call — same one-step lag as the other builds' floor tests.
+Two Unity character-controller notes. Movement goes in `Update`, not `FixedUpdate`: a CharacterController is moved kinematically by your code each frame, and `Move` is designed for the render loop (the rigidbody-less cousin of [[game-development/engines/unity/04-input-and-running|lesson 04]]'s split). And `isGrounded` describes the *last* `Move` call — same one-step lag as the other builds' floor tests.
 
 **Done when** `MarketPlayer.cs` attaches to the prefab root and compiles with no errors.
 
@@ -263,5 +263,5 @@ You're done when you can run the whole market camera-relative, turn corners with
 <!-- bite: 1a632249-cc21-461a-8f22-8e89c63864fc -->
 
 - **Not run yet:** written from memory of Unity 6 / Cinemachine 3 and not run in the editor, so menu and component names may differ a little between versions. Speed 4 m/s is the shared walking speed from the Canvas controller lab.
-- **Level:** beginner. Lesson 15 of [[game-development/engines/unity/index|Unity]].
+- **Level:** beginner. Part of [[game-development/engines/unity/index|Unity]].
 - **Written:** 2026-12-12.

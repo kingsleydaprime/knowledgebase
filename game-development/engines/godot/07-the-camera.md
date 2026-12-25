@@ -9,7 +9,7 @@ id: e4923ddf-fb18-4648-bfc3-fa4919a01181
 ## Before you start
 <!-- bite: 3562c24f-848f-4fee-a344-fd33faba41aa -->
 
-You have lesson 06's project: Ada runs and jumps on the `level1.txt` rooftops in a fixed 640 × 352 view, and runs off the right edge of the screen after a few steps. The level is 1280 × 352 px — twice as wide as the view.
+You have [[game-development/engines/godot/06-the-level-as-a-tilemap|lesson 06]]'s project: Ada runs and jumps on the `level1.txt` rooftops in a fixed 640 × 352 view, and runs off the right edge of the screen after a few steps. The level is 1280 × 352 px — twice as wide as the view.
 
 After this lesson you will be able to:
 
@@ -53,7 +53,7 @@ With Fixed Top Left anchoring, the camera's position is the view's top-left corn
 In the `Camera2D` Inspector, under **Limit**, set:
 
 - **Limit Left** $0$, **Limit Top** $0$;
-- **Limit Right** $1280$, **Limit Bottom** $352$ — the level's pixel size from lesson 06 ($40 \times 32$ by $11 \times 32$).
+- **Limit Right** $1280$, **Limit Bottom** $352$ — the level's pixel size from [[game-development/engines/godot/06-the-level-as-a-tilemap|lesson 06]] ($40 \times 32$ by $11 \times 32$).
 
 Under **Position Smoothing**, tick **Enabled** and leave **Speed** at its default 5.0. Run the main scene and run Ada right: the world scrolls, stops at the level's right edge, and never shows void beyond the tiles.
 
@@ -155,5 +155,5 @@ You're done when Ada can be run across the whole level with the view following, 
 <!-- bite: e271f749-e23b-455e-b488-3803635c650a -->
 
 - **Not run yet:** written from memory of Godot 4 and not run, so menu names may differ a little between versions.
-- **Level:** beginner. Lesson 07 of [[game-development/engines/godot/index|Godot]].
+- **Level:** beginner. Part of [[game-development/engines/godot/index|Godot]].
 - **Written:** 2026-12-12.

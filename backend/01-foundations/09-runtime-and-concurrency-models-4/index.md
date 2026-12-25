@@ -180,8 +180,8 @@ And **how you tune**. Thread per request: the pool size, from Little's law, plus
 ## What bites, model by model
 <!-- bite: 94a35b5d-4513-462a-9403-2d5eeded918f -->
 
-1. **Thread per request:** pool exhaustion when a dependency slows: every thread parked, the service dead, the CPU idle. Fix it with timeouts and bulkheads (lesson 1).
-2. **Event loop:** calculation on the hot path (lesson 2); libuv's 4 threads full while the loop looks idle, and long chains of microtasks (lesson 3).
+1. **Thread per request:** pool exhaustion when a dependency slows: every thread parked, the service dead, the CPU idle. Fix it with timeouts and bulkheads ([[backend/01-foundations/06-runtime-and-concurrency-models-1/index|part 1]]).
+2. **Event loop:** calculation on the hot path ([[backend/01-foundations/07-runtime-and-concurrency-models-2/index|part 2]]); libuv's 4 threads full while the loop looks idle, and long chains of microtasks ([[backend/01-foundations/08-runtime-and-concurrency-models-3/index|part 3]]).
 3. **Green threads:** starting tasks without limit, because they're cheap; **pinning**, a task that can't be parked and holds its OS thread (a Java virtual thread inside `synchronized` was pinned until JDK 24); and blocking calls the runtime can't see, such as a native driver.
 4. **Every model:** a fan-out with no limit, and a connection pool whose waits nobody measures (this lesson).
 
@@ -252,7 +252,7 @@ On your own, without the lab: add a `timeoutMs` option to `Pool.use`, so a calle
 
 <details><summary>What you should see</summary>
 
-Waits are 0, 20, 40, … 180 ms in rounds of ten. Those waiting more than 100 ms, the rounds at 120, 140, 160 and 180 ms, time out: about 40 requests. (The round at exactly 100 ms is a race; your result may say 40 or 50.) Remove a timed-out caller from the queue, or it'll be handed a connection nobody uses and the pool leaks. This is HikariCP's `connectionTimeout`: failing fast, so a request isn't held for nothing, exactly like the timeouts from lesson 1.
+Waits are 0, 20, 40, … 180 ms in rounds of ten. Those waiting more than 100 ms, the rounds at 120, 140, 160 and 180 ms, time out: about 40 requests. (The round at exactly 100 ms is a race; your result may say 40 or 50.) Remove a timed-out caller from the queue, or it'll be handed a connection nobody uses and the pool leaks. This is HikariCP's `connectionTimeout`: failing fast, so a request isn't held for nothing, exactly like the timeouts from [[backend/01-foundations/06-runtime-and-concurrency-models-1/index|part 1]].
 
 </details>
 

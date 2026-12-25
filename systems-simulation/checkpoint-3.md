@@ -6,7 +6,7 @@ minutes: 60
 
 # SSG 517 Checkpoint 3: Data, V&V, Output and Arena Begins
 
-A 1-hour test on lessons 01 to 37: the whole subject so far in outline — systems, queues, random numbers, GPSS/H and model building — leaning on its newest part: input analysis and data, verification and validation, output analysis, and the start of Arena. Take it when you have finished lesson 37, before Arena's time mechanics in lesson 38.
+A 1-hour test on [[systems-simulation/01-what-simulation-is|lesson 01]] to [[systems-simulation/37-arena-1|lesson 37]]: the whole subject so far in outline — systems, queues, random numbers, GPSS/H and model building — leaning on its newest part: input analysis and data, verification and validation, output analysis, and the start of Arena. Take it when you have finished [[systems-simulation/37-arena-1|lesson 37]], before Arena's time mechanics in [[systems-simulation/38-arena-2|lesson 38]].
 
 **Instructions:** answer **all 20 questions**. The paper is out of 60 marks. Time allowed: **1 hour**; you can pause it. Have paper, a pen and a calculator ready. The short questions are marked for you; for the longer ones, write your answer on paper, then mark yourself against the worked answer after you submit. All the questions use fresh examples, so you apply what you learned rather than remember the lessons' own examples.
 
@@ -292,4 +292,4 @@ A **Type III** risk (1 mark): a model valid for one purpose used for a different
 
 ## About this checkpoint
 
-Where the questions came from: fresh examples written from lessons 01–37, leaning on the newest part (31–35, each covered at least once). Every number is asserted in `scripts/diagrams/systems_simulation.py` (`ss22_checks`) before use; the interval picture comes from the same script.
+Where the questions came from: fresh examples written from [[systems-simulation/01-what-simulation-is|lesson 01]]–[[systems-simulation/37-arena-1|lesson 37]], leaning on the newest part (31–35, each covered at least once). Every number is asserted in `scripts/diagrams/systems_simulation.py` (`ss22_checks`) before use; the interval picture comes from the same script.

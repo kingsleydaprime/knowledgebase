@@ -382,4 +382,4 @@ But the app still reads its memory. Nothing in `src/modules/` knows the database
 
 - **Not run yet:** written on 2026-12-12 without executing the code (the ts-node runner and seed commands are unverified against a Nest starter). Listed in labs/README.md, "Labs not run yet", with live checks in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`: follow the lesson in your Mama Put project, fix whatever the run shows in the lesson, then delete this line and those rows.
 
-**Level:** Intermediate. Lesson 012, part 1 of 3 on PostgreSQL, in [[backend/frameworks/nestjs/index|NestJS]]. Covers running Postgres in a container, `.env` through `@nestjs/config` and dotenv for scripts, migrations with constraints and a foreign key, a small migration runner, and a seed script. Written against `pg` 8 and PostgreSQL 17.
+**Level:** Intermediate. Part 1 of 3 on PostgreSQL, in [[backend/frameworks/nestjs/index|NestJS]]. Covers running Postgres in a container, `.env` through `@nestjs/config` and dotenv for scripts, migrations with constraints and a foreign key, a small migration runner, and a seed script. Written against `pg` 8 and PostgreSQL 17.

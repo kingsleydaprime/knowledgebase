@@ -25,7 +25,7 @@ The market is lit — but you're still watching it from a rooftop crane. When Ad
 ## Terms used in this lesson
 <!-- bite: 16fd3471-5308-4491-a379-8e02181ca896 -->
 
-1. **Yaw**: the camera's heading around Ada, in degrees. Yaw 0 puts the camera south of her looking north (−z); yaw 90 puts it east looking west. Lesson 25's movement is relative to this yaw.
+1. **Yaw**: the camera's heading around Ada, in degrees. Yaw 0 puts the camera south of her looking north (−z); yaw 90 puts it east looking west. [[game-development/libraries/raylib/25-moving-relative-to-the-camera|Lesson 25]]'s movement is relative to this yaw.
 2. **Pitch**: the camera's tilt down, fixed here at 30 degrees — how far above Ada's feet the camera sits for its 6 m distance. $6 \sin 30° = 3$ m up, $6 \cos 30° = 5.196$ m back.
 3. **Damp**: Damping is easing by a share of the remaining gap: each step closes a *fraction* of what's left, so the camera glides and settles instead of teleporting or oscillating. The share is $1 - e^{-k \cdot dt}$ — the same share per second at any frame rate.
 4. **Look point**: the point the camera aims at: 1 m above Ada's feet, roughly her chest. Aiming at her feet would put the horizon at her head.
@@ -200,7 +200,7 @@ Ada's `ada_pos` now lives up here (delete the later local declaration where she 
         camera.target = to_raylib(follow_look_point(ada_pos));
 ```
 
-(The `(void)loop_advance(...)` from lesson 22 goes away now that the steps are used.)
+(The `(void)loop_advance(...)` from [[game-development/libraries/raylib/22-the-market-as-a-grid|lesson 22]] goes away now that the steps are used.)
 
 **Done when** the view drops from the crane to just behind Ada at her start cell, and holding Q or E swings the camera smoothly around her — easing into the new side, not snapping — while she stands still.
 
@@ -221,7 +221,7 @@ market-maze-raylib/
 1. **`dt` per step where the frame is meant.** Easing inside the fixed steps with `LOOP_DT` also works, but easing per frame with `GetFrameTime()` is the point: the factor $1 - e^{-k \cdot dt}$ is correct for *any* dt, which a fixed-percentage lerp (`pos += (to-pos) * 0.1`) is not. At 144 Hz that lerp catches up 2.4× faster than at 60 Hz.
 2. **Snapping `camera.position` to the target.** Then the easing numbers are decoration and turns whip. The damp *is* the camera feel.
 3. **Aiming at Ada's feet.** The look point is 1 m up; aim at y = 0 and the camera pitches down steeply and the horizon cuts through her. `follow_look_point` exists so you change it in one place.
-4. **Turning the yaw the wrong sign.** Q decreases yaw here. If yours feels backwards, flip the signs — but do it once, in the input lines, so lesson 25's movement-relative-to-camera maths stays consistent.
+4. **Turning the yaw the wrong sign.** Q decreases yaw here. If yours feels backwards, flip the signs — but do it once, in the input lines, so [[game-development/libraries/raylib/25-moving-relative-to-the-camera|lesson 25]]'s movement-relative-to-camera maths stays consistent.
 
 ## Check your understanding
 <!-- bite: 8b49a7cb-6f30-4441-b1e8-b127d2df7e8b -->
@@ -268,6 +268,6 @@ You're done when Q/E swing the camera around a standing Ada and the motion settl
 <!-- bite: c416ca0c-db6a-4bad-9928-4a09c89e8151 -->
 
 - **Not run yet:** the test and the camera are yours to run (`gcc ... test_follow3d.c`, then `make` and hold Q). Listed in `labs/README.md`, "Labs not run yet".
-- **Level:** intermediate. Lesson 24 of 31 in [[game-development/libraries/raylib/index|raylib]].
+- **Level:** intermediate. Part of [[game-development/libraries/raylib/index|raylib]].
 - **Checked:** the target positions and damp shares are asserted by `test_follow3d.c` (and by `scripts/diagrams/gamedev3d.py` for the shared pictures).
 - **Written:** 2026-12-12.

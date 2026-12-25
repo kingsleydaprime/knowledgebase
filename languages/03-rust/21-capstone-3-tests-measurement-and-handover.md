@@ -33,7 +33,7 @@ Think of opening a food business after the trial week. The regulars have eaten f
 ## Where we stopped
 <!-- bite: 1be4851f-7073-47c4-9ff9-ff68a1377df8 -->
 
-`billroom/` runs end to end after capstone 2: eleven unit tests and one doc test pass, the report prints both totals at $7000$, and the C library builds with lesson 15's flags — `cc` with `-fPIC` and no optimisation flag. This part adds the integration test file and the bench example, runs the bench once as built, then changes one line of `build.rs` and runs it again. Nothing else in the pipeline changes: the optimisation is measured against an unchanged programme, which is what makes its readings attributable.
+`billroom/` runs end to end after capstone 2: eleven unit tests and one doc test pass, the report prints both totals at $7000$, and the C library builds with [[languages/03-rust/15-unsafe-and-ffi|lesson 15]]'s flags — `cc` with `-fPIC` and no optimisation flag. This part adds the integration test file and the bench example, runs the bench once as built, then changes one line of `build.rs` and runs it again. Nothing else in the pipeline changes: the optimisation is measured against an unchanged programme, which is what makes its readings attributable.
 
 ## Terms used in this lesson
 <!-- bite: 7d7f41c7-f3d6-4377-90be-b7d5df01e385 -->
@@ -100,7 +100,7 @@ fn written_report_survives_a_second_write() {
 ## Step 2: the bench harness
 <!-- bite: 753ab4fa-bb5b-4c4f-8aff-26145f98fb8d -->
 
-Save as `billroom/core/examples/bench.rs`. Three pairs, each asserting equal totals before any timing: chain against hand loop over the lesson 18 price pattern, clone against borrow over dish names, and the Rust total against the C total through the FFI wrapper:
+Save as `billroom/core/examples/bench.rs`. Three pairs, each asserting equal totals before any timing: chain against hand loop over the [[languages/03-rust/18-performance-and-zero-cost|lesson 18]] price pattern, clone against borrow over dish names, and the Rust total against the C total through the FFI wrapper:
 
 ```rust
 //! The capstone measurement pass, in lesson 18's discipline: both
@@ -186,14 +186,14 @@ Run from inside `billroom/`:
 cargo test --offline
 ```
 
-The rings stack exactly as lesson 16 taught them: $11$ unit tests in the library, $2$ integration tests in `tests/report.rs`, and $1$ doc test on `total_via_c` — $14$ passing in all, plus the binary crate's empty harness at $0$. The integration pair proves the pipeline end to end from outside the modules, including a second atomic write replacing a stale report without tearing it.
+The rings stack exactly as [[languages/03-rust/16-modules-cargo-and-testing|lesson 16]] taught them: $11$ unit tests in the library, $2$ integration tests in `tests/report.rs`, and $1$ doc test on `total_via_c` — $14$ passing in all, plus the binary crate's empty harness at $0$. The integration pair proves the pipeline end to end from outside the modules, including a second atomic write replacing a stale report without tearing it.
 
 **Done when** the counts read $11$, $2$ and $1$ in that order, and you can say which file each ring lives in.
 
 ## Worked build: the bench, before the optimisation
 <!-- bite: b9ca4fa6-e491-4510-8fd1-74aec9fdbad6 -->
 
-Run the bench in a release build, before changing anything. Release is not a preference here: lesson 18 measured the same loop at $4.7$ seconds unoptimised against roughly a third of a second optimised, so a debug timing would measure the profile, not the code:
+Run the bench in a release build, before changing anything. Release is not a preference here: [[languages/03-rust/18-performance-and-zero-cost|lesson 18]] measured the same loop at $4.7$ seconds unoptimised against roughly a third of a second optimised, so a debug timing would measure the profile, not the code:
 
 ```bash
 cargo run --offline --release -p billroom-core --example bench
@@ -228,7 +228,7 @@ c total via ffi: 2301 ns/op over 200000 iterations (checksum 245460000000, one-o
 ## Worked build: reading the before readings: the verdicts
 <!-- bite: 9deaa4e1-0ab1-4b71-964e-ab45100e00ed -->
 
-Two verdicts are already earned here, and one is not. Clone against borrow — $8499$ against $164$ ns/op — is the inequality lesson 18 found in every session, and it held again: each clone pays an allocation the borrow never makes. ## Worked build: reading the before readings: the C pair
+Two verdicts are already earned here, and one is not. Clone against borrow — $8499$ against $164$ ns/op — is the inequality [[languages/03-rust/18-performance-and-zero-cost|lesson 18]] found in every session, and it held again: each clone pays an allocation the borrow never makes. ## Worked build: reading the before readings: the C pair
 <!-- bite: 77525a24-8a12-46bc-b3c7-861dc3477ef1 -->
 
 The C total at $2301$ ns/op stands far above the Rust total at $38$, through a wrapper that also converts and allocates on every call; which part of that gap is the C loop and which is the crossing is exactly what the next step separates. Chain against loop — $541$ against $500$ here, the other way round in other runs of this same bench — earns no direction at all.
@@ -325,7 +325,7 @@ The printed programme is complete; what remains is yours, under contracts stated
 ## Common pitfalls and traps
 <!-- bite: a1d88add-2394-41fe-86e0-f2948580bb74 -->
 
-1. **Timing a debug build.** The release profile is built into the bench command for lesson 18's reason: unoptimised numbers measure the profile. `--release` first, conclusions second.
+1. **Timing a debug build.** The release profile is built into the bench command for [[languages/03-rust/18-performance-and-zero-cost|lesson 18]]'s reason: unoptimised numbers measure the profile. `--release` first, conclusions second.
 2. **Quoting one run as a law.** Chain against loop reversed direction across sessions of this very bench. A single reading's ordering is noise; the band and the held inequalities are the reportable results.
 3. **Changing two things and crediting one.** Flag plus wrapper plus code shape would leave the gain unattributable. The pass changed the flag only, and says so.
 ## Common pitfalls and traps: continued
@@ -438,7 +438,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   On the function it documents. That is the doc-test contract from lesson 16: examples in documentation are compiled and run, so the printed example cannot rot into a lie.
+   On the function it documents. That is the doc-test contract from [[languages/03-rust/16-modules-cargo-and-testing|lesson 16]]: examples in documentation are compiled and run, so the printed example cannot rot into a lie.
 
    </details>
 
@@ -460,7 +460,7 @@ In `billroom/`, under the handover spec above, without looking back at the print
 ## Your project so far
 <!-- bite: b4cef7b3-18c8-4a34-a9ee-ed7d21fc022a -->
 
-The capstone is complete. `bill/` and `bill-experiments/` stand unchanged from lesson 18, and `billroom/` below is the finished programme: parser, threaded pricing, C total, atomic report, full test suite and measured bench, gathered from the whole `bill/` spine.
+The capstone is complete. `bill/` and `bill-experiments/` stand unchanged from [[languages/03-rust/18-performance-and-zero-cost|lesson 18]], and `billroom/` below is the finished programme: parser, threaded pricing, C total, atomic report, full test suite and measured bench, gathered from the whole `bill/` spine.
 
 ```text
 bill/

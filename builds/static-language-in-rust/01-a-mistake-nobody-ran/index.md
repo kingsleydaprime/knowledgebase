@@ -120,7 +120,7 @@ impl fmt::Display for Type {
 
 Compare it with `Value` in `src/value.rs`. `Value::Number(1500.0)` says which number. `Type::Number` only says "some number". That's the difference between knowing the answer and knowing what sort of answer it'll be.
 
-`nil` has a type too, also called `nil`. Functions come in lesson 3.
+`nil` has a type too, also called `nil`. Functions come in [[builds/static-language-in-rust/03-a-promise-on-every-path/index|lesson 3]].
 
 ## Step 3: types climb up the tree
 <!-- bite: d498fe0a-d5d2-473d-b211-6d6194b2ec26 -->
@@ -509,7 +509,7 @@ Make the checker refuse `print 1 / 0;` before the program runs.
 
 <details><summary>Hint</summary>
 
-One of the two never divides at all when it runs. Is it fair to refuse it? Keep that question. Lesson 5 is about it.
+One of the two never divides at all when it runs. Is it fair to refuse it? Keep that question. [[builds/static-language-in-rust/05-what-is-left-and-the-price/index|Lesson 5]] is about it.
 
 </details>
 

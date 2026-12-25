@@ -268,4 +268,4 @@ Signing proves a commit or tag came from your key, and GitHub shows it as Verifi
 ## About this lesson
 <!-- bite: 34634177-f915-4963-b806-72826a20edc2 -->
 
-**Level:** Advanced. **Covers:** Proving commits and tags are yours with GPG or SSH signatures, and the signed 1.0.0 release. Part 2 of 2 on hooks and signing. **Position:** Lesson 28 of 28, the last step of the practice repository. Needs GitHub, `gh` and an SSH key.
+**Level:** Advanced. **Covers:** Proving commits and tags are yours with GPG or SSH signatures, and the signed 1.0.0 release. Part 2 of 2 on hooks and signing. **Position:** The last step of the practice repository. Needs GitHub, `gh` and an SSH key.

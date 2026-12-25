@@ -273,7 +273,7 @@ Fragment (written-not-run; the record $(20, 3)$ is the model's trace):
 
 **Follow-up:** When does a record stop being the right shape and a class take over?
 
-**Detail worth adding:** When the value needs behaviour, identity, or a constructor's invariants — lesson 03's `User` territory, where equality and `copyWith` become questions a record does not answer. The capstone's log entry is deliberately a record because it is five fields and no behaviour ([[languages/10-dart/07-capstone-1-logwatch-dart-parse-and-aggregate|capstone 1]]). Records are the cheap shape; classes are the expensive one bought on purpose ([[languages/10-dart/02-types-and-null-safety|note 02]]).
+**Detail worth adding:** When the value needs behaviour, identity, or a constructor's invariants — [[languages/10-dart/03-classes-and-collections|lesson 03]]'s `User` territory, where equality and `copyWith` become questions a record does not answer. The capstone's log entry is deliberately a record because it is five fields and no behaviour ([[languages/10-dart/07-capstone-1-logwatch-dart-parse-and-aggregate|capstone 1]]). Records are the cheap shape; classes are the expensive one bought on purpose ([[languages/10-dart/02-types-and-null-safety|note 02]]).
 
 **Revise:** [[languages/10-dart/02-types-and-null-safety|Types and Null Safety]].
 
@@ -323,7 +323,7 @@ class Failure extends UiState { final String message; Failure(this.message); }
 - `/` always produces a `double`: $9 / 2 = 4.5$ as a double, never truncated.
 - `~/` is integer division: $9$ `~/` $2 = 4$ as an `int`, the fractional part discarded by the operator's definition.
 - `int` and `double` are distinct types with `num` as their supertype — the result type is part of the answer, not a detail.
-- Fresh modelled pairs trace the same rule: $10 / 4 = 2.5$ against $10$ `~/` $4 = 2$; lesson 02's carried pair is $7 / 2 = 3.5$ against $7$ `~/` $2 = 3$.
+- Fresh modelled pairs trace the same rule: $10 / 4 = 2.5$ against $10$ `~/` $4 = 2$; [[languages/10-dart/02-types-and-null-safety|lesson 02]]'s carried pair is $7 / 2 = 3.5$ against $7$ `~/` $2 = 3$.
 
 Fragment (written-not-run; the values are the modelled traces):
 

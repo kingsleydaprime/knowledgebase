@@ -57,7 +57,7 @@ Think of a workshop with only three phone lines. Jobs are pinned to a board in o
 ## Step 1: `logwatch/bounded-fetch.mjs` — part 1: the runners
 <!-- bite: 3a57c820-64e1-4b39-9f02-81d6a247c53b -->
 
-Create `logwatch/bounded-fetch.mjs`. `mapBounded` is the lesson 17 launch-first shape with a ceiling: a fixed pool of runner loops shares one `nextIndex`, and the claim step — take the shared counter, then increment it — contains no `await`, so two runners can never claim the same item. Results are written by index, which is how input order survives any completion order.
+Create `logwatch/bounded-fetch.mjs`. `mapBounded` is the [[languages/13-javascript/17-promises-and-async-await|lesson 17]] launch-first shape with a ceiling: a fixed pool of runner loops shares one `nextIndex`, and the claim step — take the shared counter, then increment it — contains no `await`, so two runners can never claim the same item. Results are written by index, which is how input order survives any completion order.
 
 ```js
 export async function mapBounded(items, limit, worker) {

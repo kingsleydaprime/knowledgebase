@@ -33,7 +33,7 @@ Think of a tour leader with a whistle, walking a group through a museum. She hol
 ## Where we stopped
 <!-- bite: 0236f43e-6063-48bc-ae70-2abbe45b01ba -->
 
-`menu/main.go` holds the lesson 07 program: the error lines, then a three-worker pool printing the discounted menu sorted by name. `menu-experiments/` holds the twenty-eight standalone programs from lessons 02 to 07. This lesson rebuilds the report around contexts — a live two-second deadline that completes, and an already-cancelled context that refuses before the first dish — and adds four experiments: a worker stopped by cancel, a timeout beaten and then missed, a cancellation tree probed branch by branch, and values carried under typed and bare-string keys beside an HTTP request context.
+`menu/main.go` holds the [[languages/02-go/07-concurrency-patterns|lesson 07]] program: the error lines, then a three-worker pool printing the discounted menu sorted by name. `menu-experiments/` holds the twenty-eight standalone programs from [[languages/02-go/02-language-fundamentals|lesson 02]] to [[languages/02-go/07-concurrency-patterns|lesson 07]]. This lesson rebuilds the report around contexts — a live two-second deadline that completes, and an already-cancelled context that refuses before the first dish — and adds four experiments: a worker stopped by cancel, a timeout beaten and then missed, a cancellation tree probed branch by branch, and values carried under typed and bare-string keys beside an HTTP request context.
 
 ## Terms used in this lesson
 <!-- bite: fc82f099-e311-465c-8112-10e265b2acb2 -->
@@ -692,7 +692,7 @@ A context buys downward-travelling cancellation at the price of a discipline the
 ## Before moving on
 <!-- bite: 93d85102-3471-4e67-9424-470be7378f8f -->
 
-One signal now travels down every call chain in the menu program: a deadline it can beat, a cancel it obeys before the first dish, a tree whose branches you can predict, and values riding along under keys that cannot collide. The report job that began as one goroutine in lesson 06 can now be abandoned cleanly from any depth. Everything the concurrency lessons built — pools, pipelines, merges — takes this same context as its stop signal, which is why threaded correctly it disappears into the signatures and the code reads as ordinary work with an exit.
+One signal now travels down every call chain in the menu program: a deadline it can beat, a cancel it obeys before the first dish, a tree whose branches you can predict, and values riding along under keys that cannot collide. The report job that began as one goroutine in [[languages/02-go/06-goroutines-and-channels|lesson 06]] can now be abandoned cleanly from any depth. Everything the concurrency lessons built — pools, pipelines, merges — takes this same context as its stop signal, which is why threaded correctly it disappears into the signatures and the code reads as ordinary work with an exit.
 
 **Next:** [[languages/02-go/09-generics|09 — Generics]]. Type parameters and constraints — and the honest answer to when they should be used, which is less often than the feature tour suggests.
 

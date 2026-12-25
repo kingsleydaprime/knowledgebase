@@ -242,6 +242,6 @@ You can explain why diverse concepts matter, run a brainstorm, build a morpholog
 
 **Level:** Beginner. **Covers:** what concept generation is, why diverse concepts matter, brainstorming (with brainwriting and round-robin), morphological analysis, and TRIZ with its 40 principles.
 
-**Where it sits:** lesson 08 of 42, in part 3 (generating ideas).
+**Where it sits:** in part 3 (generating ideas).
 
 **Source:** the author's own SSG 532 notes (lecture 2). The TRIZ list is the lecturer's version. The backpack morphological chart and TRIZ examples were added as worked examples.

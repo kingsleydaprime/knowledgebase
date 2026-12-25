@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What velocity and gravity are
 <!-- bite: 3fffe8c5-20c5-4912-bf8f-ffdb5efe9c88 -->
 
-How does Ada speed up, jump and fall? Ada currently slides at full speed and stops dead, and she cannot leave the ground. Now we give her a `Player` with real numbers: acceleration up to run speed, a jump, falling capped at a top speed, and landing on the flat rooftop strip. The tile map replaces that strip in lesson 08.
+How does Ada speed up, jump and fall? Ada currently slides at full speed and stops dead, and she cannot leave the ground. Now we give her a `Player` with real numbers: acceleration up to run speed, a jump, falling capped at a top speed, and landing on the flat rooftop strip. The tile map replaces that strip in [[game-development/libraries/raylib/07-the-level-as-a-grid|lesson 07]].
 
 ## Terms used in this lesson
 <!-- bite: 000a18d5-fc2d-4fd1-aaa3-1e09e968dcf0 -->
@@ -130,7 +130,7 @@ Every number at the top is something you tune by playing. Try `GRAVITY 1200.0f` 
 ## Step 2: use it
 <!-- bite: 11d8c20c-4ec9-4e48-b6f0-dbd7702b7cc6 -->
 
-In `main.c`, add `#include "player.h"` (and `<math.h>` is already there from lesson 04), declare the player next to the input, and replace the old `update`:
+In `main.c`, add `#include "player.h"` (and `<math.h>` is already there from [[game-development/libraries/raylib/04-the-game-loop-2|lesson 04]]), declare the player next to the input, and replace the old `update`:
 
 ```c
 static Player ada;
@@ -153,7 +153,7 @@ and draw her from the player:
         DrawRectangle((int)lroundf(ada.x), (int)lroundf(ada.y), ada.w, ada.h, ADA);
 ```
 
-(delete the `ada_x` variable, the old move lines, the window clamp and the `printf("jump!")` from lesson 05 — the floor in `player.c` owns her $y$ now, and horizontal clamping to the level arrives with the tiles). The Makefile recipe gains `player.c`:
+(delete the `ada_x` variable, the old move lines, the window clamp and the `printf("jump!")` from [[game-development/libraries/raylib/05-input-and-actions|lesson 05]] — the floor in `player.c` owns her $y$ now, and horizontal clamping to the level arrives with the tiles). The Makefile recipe gains `player.c`:
 
 ```text
 $(CC) $(CFLAGS) main.c loop.c input.c player.c -o rooftop-runner $(LIBS)
@@ -310,5 +310,5 @@ You're done when `./test_player` prints `jump height: 101.7 px` and `all player 
 <!-- bite: 7f362676-1d89-424a-b091-1cb6a8b34b02 -->
 
 - **Not run yet:** the game hasn't been run by you, so the jump feel is what the test program should print, not what you felt. Listed in `labs/README.md`, "Labs not run yet".
-- **Level:** beginner. Lesson 06 of [[game-development/libraries/raylib/index|raylib]], following [[game-development/libraries/canvas-threejs/06-running-and-gravity/index|Canvas and Three.js 05]] with the same numbers. Read [[game-development/06-movement-and-gravity|the core lesson]] alongside it.
+- **Level:** beginner. Part of [[game-development/libraries/raylib/index|raylib]], following [[game-development/libraries/canvas-threejs/06-running-and-gravity/index|Canvas and Three.js 05]] with the same numbers. Read [[game-development/06-movement-and-gravity|the core lesson]] alongside it.
 - **Written:** 2026-12-12.

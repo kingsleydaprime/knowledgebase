@@ -22,9 +22,9 @@ After this lesson you will be able to:
 
 A **stakeholder** is any person or group who is affected by a design, or who can affect it. The user is the obvious one, but never the only one.
 
-Think of the student backpack from lesson 04. The student carries it. A parent pays for it. The school sets rules about size. The factory has to make it, the shop has to stock it, and one day someone has to throw it away or recycle it. Each of them wants something different, and a backpack that pleases only the student can still fail.
+Think of the student backpack from [[engineering-design-and-prototyping/04-problem-definition|lesson 04]]. The student carries it. A parent pays for it. The school sets rules about size. The factory has to make it, the shop has to stock it, and one day someone has to throw it away or recycle it. Each of them wants something different, and a backpack that pleases only the student can still fail.
 
-**Stakeholder analysis** is the method for finding all of them, understanding what they need, and deciding how much each one's voice should count. It comes straight after defining the problem, because you can't write requirements (lesson 06) until you know whose needs they serve.
+**Stakeholder analysis** is the method for finding all of them, understanding what they need, and deciding how much each one's voice should count. It comes straight after defining the problem, because you can't write requirements ([[engineering-design-and-prototyping/06-requirements-and-requirement-writing|lesson 06]]) until you know whose needs they serve.
 
 ## Kinds of stakeholder
 <!-- bite: 79a98930-b084-4d37-9f65-b3df0e0cfc67 -->
@@ -88,7 +88,7 @@ Conflicts are normal. When the parent wants cheap and the student wants waterpro
 1. **Check it's real.** Sometimes a cheaper waterproof fabric exists.
 2. **Use the grid.** Needs of manage-closely stakeholders weigh more.
 3. **Make the trade-off explicit,** and write down who agreed to it.
-4. **Look for a design that removes the conflict,** which is exactly what TRIZ (lesson 08) is for.
+4. **Look for a design that removes the conflict,** which is exactly what TRIZ ([[engineering-design-and-prototyping/08-concept-generation-1|lesson 08]]) is for.
 
 ## Common pitfalls
 <!-- bite: f2f87428-716a-48f9-a3c8-ae98c430f4f2 -->
@@ -190,6 +190,6 @@ You can find a design's stakeholders, place them on the power-interest grid, and
 
 **Level:** Beginner. **Covers:** what a stakeholder is, three ways to sort stakeholders, the power-interest grid, ways to find needs, needs versus wants, and handling conflicts.
 
-**Where it sits:** lesson 05 of 42, in part 2 (defining the problem).
+**Where it sits:** in part 2 (defining the problem).
 
 **Source:** written from general engineering design knowledge, because the SSG 532 lecture notes don't cover stakeholder analysis; it is on the official course outline. The diagram comes from `scripts/diagrams/engineering_design.py`.

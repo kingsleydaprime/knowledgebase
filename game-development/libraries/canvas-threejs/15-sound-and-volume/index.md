@@ -171,5 +171,5 @@ You're done when every event has a sound and the tests pass.
 ## About this lesson
 <!-- bite: 5d023b57-b9ac-4063-acae-8de5247c3bde -->
 
-- **Level:** beginner. Lesson 15 of 31, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
+- **Level:** beginner. In [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Written:** 2026-12-09.

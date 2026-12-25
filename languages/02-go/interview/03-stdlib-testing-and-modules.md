@@ -5,7 +5,7 @@ kind: interview-bank
 
 # Go Interview Questions: Stdlib, Testing and Modules
 
-The working round: tests you write instead of mocks you maintain, benchmarks read allocation-first, a module file smaller than other ecosystems' lockfiles, and a standard library strong enough that reaching beyond it needs a reason. Code below was run on `go1.26.10-X:nodwarf5 linux/amd64` while this bank was built: capstone programmes as printed in lessons 14–16, and the benchmark pairs from three recorded `-benchmem` runs of that programme.
+The working round: tests you write instead of mocks you maintain, benchmarks read allocation-first, a module file smaller than other ecosystems' lockfiles, and a standard library strong enough that reaching beyond it needs a reason. Code below was run on `go1.26.10-X:nodwarf5 linux/amd64` while this bank was built: capstone programmes as printed in [[languages/02-go/14-capstone-1-the-spec-and-the-parser|lesson 14]]–[[languages/02-go/16-capstone-3-benchmarks-and-shipping|lesson 16]], and the benchmark pairs from three recorded `-benchmem` runs of that programme.
 
 ## Testing
 
@@ -154,7 +154,7 @@ BenchmarkSummariseMap-8    	     208	   5719402 ns/op	  412177 B/op	   60041 all
 
 **Follow-up:** Allocs are nearly tied ($60052$ vs $60041$) but bytes and time are not. What is taking the allocation budget?
 
-**Detail worth adding:** The per-entry status-class string: `strconv.Itoa(e.Status/100)+"xx"` allocates once per entry in *both* versions — $60{,}000$ of the $60{,}041$ — so the scan-vs-map difference is only the slice growth ($11$ allocations), hiding under an identical per-entry cost. Lesson 13's optimisation pass showed the same shape: built text still allocated $2001$ times for $2000$ dishes, one per number conversion. Name the residue, do not race to `sync.Pool` for it ([[languages/02-go/13-performance-and-runtime|lesson 13]], [[languages/02-go/16-capstone-3-benchmarks-and-shipping|Capstone 3]]).
+**Detail worth adding:** The per-entry status-class string: `strconv.Itoa(e.Status/100)+"xx"` allocates once per entry in *both* versions — $60{,}000$ of the $60{,}041$ — so the scan-vs-map difference is only the slice growth ($11$ allocations), hiding under an identical per-entry cost. [[languages/02-go/13-performance-and-runtime|Lesson 13]]'s optimisation pass showed the same shape: built text still allocated $2001$ times for $2000$ dishes, one per number conversion. Name the residue, do not race to `sync.Pool` for it ([[languages/02-go/13-performance-and-runtime|lesson 13]], [[languages/02-go/16-capstone-3-benchmarks-and-shipping|Capstone 3]]).
 
 **Revise:** [[languages/02-go/11-testing-and-benchmarking|Testing and Benchmarking]].
 
@@ -220,7 +220,7 @@ Where do you put `cmd/`, `internal/`, and is `pkg/` required?
 - `pkg/` is not official. It is a community convention from the pre-modules era; nothing in the toolchain treats it specially.
 - `cmd/<name>/main.go` holds one `main` package per binary — the capstone's `cmd/logwatch-go` — kept thin, calling into library packages.
 - `internal/` is enforced by the compiler: code under it can be imported only by its parent tree, which is a real boundary, not a naming suggestion.
-- The restructured menu module of lesson 12 is the shape: `cmd/menu` over `internal/menu`, package paths `menu/cmd/menu` and `menu/internal/menu` from `go list`.
+- The restructured menu module of [[languages/02-go/12-modules-and-project-layout|lesson 12]] is the shape: `cmd/menu` over `internal/menu`, package paths `menu/cmd/menu` and `menu/internal/menu` from `go list`.
 - Layout follows importability: if a package has no importer outside the module, it has no business claiming a public `pkg/` path.
 
 **Follow-up:** Why does `internal/` compile-enforce anything that a naming convention does not?
@@ -240,7 +240,7 @@ Where do you put `cmd/`, `internal/`, and is `pkg/` required?
 
 **Strong answer covers:**
 
-- `net/http` is a production HTTP server, not a toy you replace on day one: routing, middleware chaining, timeouts on `http.Server`, graceful context — lesson 10 built the menu handler on it directly.
+- `net/http` is a production HTTP server, not a toy you replace on day one: routing, middleware chaining, timeouts on `http.Server`, graceful context — [[languages/02-go/10-the-standard-library|lesson 10]] built the menu handler on it directly.
 - Since Go $1.22$, method-aware patterns in `ServeMux` (`GET /dishes/{name}`) removed most of the remaining reason to pull in a router at all; the frameworks section covers what a router still adds.
 - The stdlib case is cultural as much as technical: `io.Reader`/`Writer`, `encoding/json`, `log/slog`, `net/http/httptest` compose without a dependency graph, which is why this whole course, capstone included, is standard-library only.
 - Reach beyond it with a named gap: a generated client, an ORM's migration story, protobuf — this course names gRPC/protobuf as a gap rather than pretending the stdlib covers it.
@@ -345,7 +345,7 @@ len both: 0 0
 - False as stated: escape is about lifetime, not syntax. A `&T{}` that never leaves its function is a stack allocation; `new` versus `&` changes nothing.
 - Prove it per function with `go build -gcflags='-m'`: in this run, returning an `Item` by value carried no escape line (stack), returning `&Item{}` into a package-level pointer escaped (`&Item{...} escapes to heap`), and boxing an `Item` into an `any` escaped (`it escapes to heap`).
 - The common causes are lifetime causes: returning a pointer to a local that outlives the frame, storing into an interface (every `fmt.Println` boxes), sending a pointer on a channel, a closure capturing by reference.
-- Measured lines beat rules of thumb: lesson 13 trimmed its `-m` output to the three functions under test and let the compiler's lines, not the ampersand, be the authority.
+- Measured lines beat rules of thumb: [[languages/02-go/13-performance-and-runtime|lesson 13]] trimmed its `-m` output to the three functions under test and let the compiler's lines, not the ampersand, be the authority.
 - The behavioural consequence is allocation counts, which benchmarks read with `-benchmem` — claim the counts you measured, labelled with the run.
 
 ```go
@@ -387,7 +387,7 @@ jollof rice true
 
 **Follow-up:** Your hot loop logs each iteration with `fmt.Println`. Why does it allocate even though nothing is returned?
 
-**Detail worth adding:** Each argument is boxed into the `any` parameter of `Println` — the interface-store cause, escaping at the call — so the log line is an allocation per argument per iteration. That is why lesson 13's allocation-first reading often finds the logger inside the profile before it finds the algorithm ([[languages/02-go/13-performance-and-runtime|lesson 13]]).
+**Detail worth adding:** Each argument is boxed into the `any` parameter of `Println` — the interface-store cause, escaping at the call — so the log line is an allocation per argument per iteration. That is why [[languages/02-go/13-performance-and-runtime|lesson 13]]'s allocation-first reading often finds the logger inside the profile before it finds the algorithm ([[languages/02-go/13-performance-and-runtime|lesson 13]]).
 
 **Revise:** [[languages/02-go/13-performance-and-runtime|Performance and the Runtime]].
 
@@ -402,15 +402,15 @@ Old article: "turn `GOGC` up and add a `sync.Pool`, that's Go performance tuning
 
 **Strong answer covers:**
 
-- Allocate less first; tune the collector second. Lesson 13's measured pass is the order executed: preallocate slices and maps at known sizes, build strings with a `strings.Builder`, convert numbers with `strconv` — then re-measure.
+- Allocate less first; tune the collector second. [[languages/02-go/13-performance-and-runtime|Lesson 13]]'s measured pass is the order executed: preallocate slices and maps at known sizes, build strings with a `strings.Builder`, convert numbers with `strconv` — then re-measure.
 - The numbers: built text allocated $40680$ B/op against the naive shape's $27571374$ B/op in the recorded run, an inequality that held across repetitions while nanoseconds wobbled. No collector knob produces that gap; removing allocations does.
-- `sync.Pool` sits third for a reason: it is cleared on every GC cycle and guarantees no reuse, so it earns its complexity only on a measured hot path. Lesson 13 demonstrated the pool cycle and explicitly declined to adopt it.
+- `sync.Pool` sits third for a reason: it is cleared on every GC cycle and guarantees no reuse, so it earns its complexity only on a measured hot path. [[languages/02-go/13-performance-and-runtime|Lesson 13]] demonstrated the pool cycle and explicitly declined to adopt it.
 - `GOGC` trades heap-growth headroom against collection frequency at the margins, and `GOMEMLIMIT` is the modern soft ceiling worth setting just under a container limit — deployment hygiene after the shapes are measured, not instead of measuring.
 - And check the goroutine profile before the heap when memory climbs while CPU is low: a leak looks like memory growth but is usually a scheduling problem.
 
 **Follow-up:** Your profile shows `runtime.memmove` on top. Which line of your code is that, in effect?
 
-**Detail worth adding:** The `+=` in a string-building loop, copying the whole growing string on every concatenation — lesson 13's heap profile put $99.58\%$ of allocated space inside the same naive function, the two profiles telling one story in two currencies. Replace the concatenation with a builder and the memmove collapses with the allocation count ([[languages/02-go/13-performance-and-runtime|lesson 13]]).
+**Detail worth adding:** The `+=` in a string-building loop, copying the whole growing string on every concatenation — [[languages/02-go/13-performance-and-runtime|lesson 13]]'s heap profile put $99.58\%$ of allocated space inside the same naive function, the two profiles telling one story in two currencies. Replace the concatenation with a builder and the memmove collapses with the allocation count ([[languages/02-go/13-performance-and-runtime|lesson 13]]).
 
 **Revise:** [[languages/02-go/13-performance-and-runtime|Performance and the Runtime]].
 

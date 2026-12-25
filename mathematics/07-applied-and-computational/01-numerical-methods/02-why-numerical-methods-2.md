@@ -143,7 +143,7 @@ In words: the new error is a constant times the old error to the power $p$, the 
 | about 1.6 | superlinear | in between (the secant method) |
 | 2 | quadratic | the correct digits double each step (Newton's method) |
 
-Quadratic convergence is dramatic: $10^{-2} \to 10^{-4} \to 10^{-8} \to 10^{-16}$, from 1% error to the limit of a `double` in three steps. Lesson 04 teaches these methods; here we only read their errors.
+Quadratic convergence is dramatic: $10^{-2} \to 10^{-4} \to 10^{-8} \to 10^{-16}$, from 1% error to the limit of a `double` in three steps. [[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1|Lesson 04]] teaches these methods; here we only read their errors.
 
 ## Finding p from three errors
 <!-- bite: 3e09a4bb-bb60-4f6c-b919-bb22d21bd83d -->
@@ -375,7 +375,7 @@ Try each one before you open the answer.
 
 You can tell a badly conditioned problem from an unstable method, and read a method's order of convergence or accuracy from its errors.
 
-Lessons 04 to 09 are root finding, linear systems and eigenvalues. Lessons 10 to 15 turn tables of values into derivatives, curves and areas. Lessons 16 and 18 step differential equations forward in time and space, and lesson 20 is optimisation.
+[[mathematics/07-applied-and-computational/01-numerical-methods/04-root-finding-1|Lesson 04]] to [[mathematics/07-applied-and-computational/01-numerical-methods/09-eigenvalues-1|lesson 09]] are root finding, linear systems and eigenvalues. [[mathematics/07-applied-and-computational/01-numerical-methods/10-finite-difference-operators|Lesson 10]] to [[mathematics/07-applied-and-computational/01-numerical-methods/15-numerical-integration/index|lesson 15]] turn tables of values into derivatives, curves and areas. [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1|Lesson 16]] and [[mathematics/07-applied-and-computational/01-numerical-methods/18-partial-differential-equations-1|lesson 18]] step differential equations forward in time and space, and [[mathematics/07-applied-and-computational/01-numerical-methods/20-numerical-optimisation-1|lesson 20]] is optimisation.
 
 **Next:** [[mathematics/07-applied-and-computational/01-numerical-methods/03-floating-point-and-error-1|03 — Floating Point and Error 1: Storing Numbers and Cancellation]]: where rounding error comes from, and how to keep it small.
 

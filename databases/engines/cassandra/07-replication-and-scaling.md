@@ -25,7 +25,7 @@ You need:
 ## What replication in Cassandra is
 <!-- bite: 0886b3c0-3abb-4736-8093-e997239ab001 -->
 
-Copies live on many equal nodes, so how does the ring place them, how does a new node take its share, and what repairs the copies a dead node missed? Gossip is the membership chatter nodes use to learn who is up. Adding a node means choosing its tokens, streaming the ranges those tokens take over from surviving replicas, and serving reads as an equal peer, which is scaling out. Copies diverge while nodes are down, converge by hinted handoff for brief absences and by repair for everything else, and disagreeing cells reconcile by timestamp at read time, as lesson 05 taught.
+Copies live on many equal nodes, so how does the ring place them, how does a new node take its share, and what repairs the copies a dead node missed? Gossip is the membership chatter nodes use to learn who is up. Adding a node means choosing its tokens, streaming the ranges those tokens take over from surviving replicas, and serving reads as an equal peer, which is scaling out. Copies diverge while nodes are down, converge by hinted handoff for brief absences and by repair for everything else, and disagreeing cells reconcile by timestamp at read time, as [[databases/engines/cassandra/05-transactions-and-concurrency|lesson 05]] taught.
 
 ## Think of it like this
 <!-- bite: 01f756ba-1836-49d8-b687-d4e477d19220 -->
@@ -37,7 +37,7 @@ Think of the ring as seats around Mama's big round counter, each seat holding a 
 ## Where we stopped
 <!-- bite: 50def60b-458a-4a42-95c7-84f2190524c8 -->
 
-Lesson 06 ended on one node: writes in the commit log and memtable, flushes as SSTables, compaction merging 540 modelled bytes to 200 live. This lesson multiplies those files across nodes: the same menu table's partitions placed on a modelled five-node ring, then a sixth seat added, then a second datacentre, then a repaired return.
+[[databases/engines/cassandra/06-how-it-stores-data|Lesson 06]] ended on one node: writes in the commit log and memtable, flushes as SSTables, compaction merging 540 modelled bytes to 200 live. This lesson multiplies those files across nodes: the same menu table's partitions placed on a modelled five-node ring, then a sixth seat added, then a second datacentre, then a repaired return.
 
 ## Terms used in this lesson
 <!-- bite: 778b64f6-2df0-4816-a8a6-9c473a45653c -->
@@ -52,7 +52,7 @@ Lesson 06 ended on one node: writes in the commit log and memtable, flushes as S
 ## 1. Placement on a five-node modelled ring
 <!-- bite: 35d46dff-4cd7-4371-9089-db3290ed9219 -->
 
-Keep lesson 02's walk and grow it. Five modelled nodes sit at tokens 0, 200, 400, 600 and 800 on the 1000 token teaching ring, replication factor 3. Ada's modelled token 120 finds owner node-a at 200, then node-b and node-c. Tunde at 430 finds node-c, node-d and node-e. Chioma at 770 finds node-d, node-e and node-a by wrapping. Each primary range is 200 tokens wide, one fifth of the ring, asserted in the worked examples. A real cluster gives each node many interleaved ranges; the averages this model teaches, share per node and replica walk, carry over unchanged.
+Keep [[databases/engines/cassandra/02-modelling-the-data|lesson 02]]'s walk and grow it. Five modelled nodes sit at tokens 0, 200, 400, 600 and 800 on the 1000 token teaching ring, replication factor 3. Ada's modelled token 120 finds owner node-a at 200, then node-b and node-c. Tunde at 430 finds node-c, node-d and node-e. Chioma at 770 finds node-d, node-e and node-a by wrapping. Each primary range is 200 tokens wide, one fifth of the ring, asserted in the worked examples. A real cluster gives each node many interleaved ranges; the averages this model teaches, share per node and replica walk, carry over unchanged.
 
 ## 2. Adding a node: tokens first, then streaming
 <!-- bite: 1e733a14-0195-4fa6-b74c-84b4063adc9d -->
@@ -62,12 +62,12 @@ A joining node picks tokens in the gaps, announces itself through seed gossip, a
 ## 3. Several datacentres: copies per datacentre
 <!-- bite: 71678f85-249e-4710-af0d-9e753aa222ca -->
 
-`NetworkTopologyStrategy` counts copies per datacentre, which is why lesson 02 wrote the keyspace that way. A modelled setting of 3 copies in `datacenter1` and 2 in `datacenter2` is 5 copies of every partition in total. `LOCAL_QUORUM` then asks for a majority inside the caller's datacentre: 2 local acks in the first datacentre, 2 of 2 in the second, counted in worked example 3. `SimpleStrategy`, which takes one factor for the whole cluster, exists for single-datacentre teaching setups and is not the production multi-datacentre answer; do not carry it into a two-datacentre design by habit. Snitch configuration, the setting that tells a node which datacentre and rack it belongs to, is named here as the piece a live deployment must get right before any of these counts mean anything, and queued for the live run.
+`NetworkTopologyStrategy` counts copies per datacentre, which is why [[databases/engines/cassandra/02-modelling-the-data|lesson 02]] wrote the keyspace that way. A modelled setting of 3 copies in `datacenter1` and 2 in `datacenter2` is 5 copies of every partition in total. `LOCAL_QUORUM` then asks for a majority inside the caller's datacentre: 2 local acks in the first datacentre, 2 of 2 in the second, counted in worked example 3. `SimpleStrategy`, which takes one factor for the whole cluster, exists for single-datacentre teaching setups and is not the production multi-datacentre answer; do not carry it into a two-datacentre design by habit. Snitch configuration, the setting that tells a node which datacentre and rack it belongs to, is named here as the piece a live deployment must get right before any of these counts mean anything, and queued for the live run.
 
 ## 4. Repair: the copies a returning node must earn back
 <!-- bite: 9beb3e37-b50a-4c55-ac8e-2c10b2dcea2e -->
 
-While a node is down, surviving replicas accept writes at lower consistency and keep hints for brief absences. Hints expire. Repair is the durable convergence: `nodetool repair` walks token ranges, exchanges hashes of the data per range, and streams cells where replicas disagree. The modelled count in worked example 4 is the lesson: repair a returning node means covering every range whose replica set includes it, because writes during its absence landed exactly on those ranges' other copies. Repair also governs tombstone safety from lesson 06: a tombstone may be dropped only after repair has had its chance to spread the delete, within the grace horizon. Schedule repair on a cadence your deletes and outages demand, and read its progress in `nodetool` output on the live run.
+While a node is down, surviving replicas accept writes at lower consistency and keep hints for brief absences. Hints expire. Repair is the durable convergence: `nodetool repair` walks token ranges, exchanges hashes of the data per range, and streams cells where replicas disagree. The modelled count in worked example 4 is the lesson: repair a returning node means covering every range whose replica set includes it, because writes during its absence landed exactly on those ranges' other copies. Repair also governs tombstone safety from [[databases/engines/cassandra/06-how-it-stores-data|lesson 06]]: a tombstone may be dropped only after repair has had its chance to spread the delete, within the grace horizon. Schedule repair on a cadence your deletes and outages demand, and read its progress in `nodetool` output on the live run.
 
 ## Worked example 1: five-node replica sets at replication factor 3
 <!-- bite: 495a8141-7237-47be-832c-02f50df368d5 -->
@@ -113,7 +113,7 @@ While a node is down, surviving replicas accept writes at lower consistency and 
 ## Worked example 3 continued: copies across two datacentres
 <!-- bite: 4bbcbadf-bd6c-4173-9bbb-ca1d21c96438 -->
 
-**Put in the values:** total copies $3 + 2 = \mathbf{5}$. Local quorum in `datacenter1` is $\lfloor 3/2 \rfloor + 1 = \mathbf{2}$; in `datacenter2` it is $\lfloor 2/2 \rfloor + 1 = \mathbf{2}$ of its 2. So a `LOCAL_QUORUM` write in the second datacentre needs every local copy, a fact the factor 2 hides until a node goes down, when lesson 05's tolerance subtraction, $2 - 2 = 0$, blocks it. Modelled and asserted; real datacentre names, racks and snitch settings are live-run material.
+**Put in the values:** total copies $3 + 2 = \mathbf{5}$. Local quorum in `datacenter1` is $\lfloor 3/2 \rfloor + 1 = \mathbf{2}$; in `datacenter2` it is $\lfloor 2/2 \rfloor + 1 = \mathbf{2}$ of its 2. So a `LOCAL_QUORUM` write in the second datacentre needs every local copy, a fact the factor 2 hides until a node goes down, when [[databases/engines/cassandra/05-transactions-and-concurrency|lesson 05]]'s tolerance subtraction, $2 - 2 = 0$, blocks it. Modelled and asserted; real datacentre names, racks and snitch settings are live-run material.
 
 ![A modelled NetworkTopologyStrategy setting places five copies split three and two across two datacentres.](images/cass-07-multi-dc.svg)
 
@@ -136,7 +136,7 @@ While a node is down, surviving replicas accept writes at lower consistency and 
 ## Common pitfalls
 <!-- bite: cf03872a-ea31-4b4d-910c-5eace1e1524e -->
 
-1. **Calling a replica a backup.** Replicas apply your mistakes faithfully and repair spreads them. Backups are lesson 08, taken off the ring on purpose.
+1. **Calling a replica a backup.** Replicas apply your mistakes faithfully and repair spreads them. Backups are [[databases/engines/cassandra/08-backups-and-recovery|lesson 08]], taken off the ring on purpose.
 2. **Using `SimpleStrategy` across datacentres.** One cluster-wide factor cannot express per-datacentre copies. Multi-datacentre designs name the topology strategy, section 3.
 3. **Skipping repair after an outage.** Hinted handoff expires. Unrepaired ranges disagree silently until a read happens to reconcile them, worked example 4.
 4. **Adding nodes and expecting instant balance.** Streaming takes time and network. A node serves its ranges only as they arrive; watch streaming progress instead of assuming it.
@@ -148,7 +148,7 @@ While a node is down, surviving replicas accept writes at lower consistency and 
 
 - **Replica sets overlap heavily at small factors.** RF 3 on five modelled nodes puts every sampled partition on a majority of seats; placement surprises hide in which ranges share pairs.
 - **Local quorum in a small datacentre is brittle.** RF 2 needs both copies at `LOCAL_QUORUM`, tolerance zero, worked example 3.
-- **Repair is work with a window.** Ranges repaired today can diverge tomorrow; cadence is an operating decision lesson 09 instruments.
+- **Repair is work with a window.** Ranges repaired today can diverge tomorrow; cadence is an operating decision [[databases/engines/cassandra/09-operating-it|lesson 09]] instruments.
 - **One-range models simplify vnodes.** Real nodes hold many interleaved ranges. Shares average out the same way, and the live run records the real shape.
 
 ## Check your understanding
@@ -273,4 +273,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 0c045438-48d0-4cac-a420-3381731c79e4 -->
 
-**Level:** Intermediate. Lesson 07 of the Cassandra subject. Covers token-range placement under `NetworkTopologyStrategy` modelled on five and six nodes, per-datacentre copy counts and `LOCAL_QUORUM` acks, streaming for a joining node, gossip, hinted handoff and repair ranges counted at 3 of 5 for the returning modelled node. Folded in part from the former NoSQL reference sections 5.1 and 5.6, credited here; its linear-scalability slogan is not carried, because placement, hotspots and repair bound real scaling, as the limits state. **Written, not run:** the five-node ring, datacentre settings, snitch labels and `nodetool repair` shapes are Python models asserted in the diagram script, queued for a live multi-node run.
+**Level:** Intermediate. Part of the Cassandra subject. Covers token-range placement under `NetworkTopologyStrategy` modelled on five and six nodes, per-datacentre copy counts and `LOCAL_QUORUM` acks, streaming for a joining node, gossip, hinted handoff and repair ranges counted at 3 of 5 for the returning modelled node. Folded in part from the former NoSQL reference sections 5.1 and 5.6, credited here; its linear-scalability slogan is not carried, because placement, hotspots and repair bound real scaling, as the limits state. **Written, not run:** the five-node ring, datacentre settings, snitch labels and `nodetool repair` shapes are Python models asserted in the diagram script, queued for a live multi-node run.

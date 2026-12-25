@@ -220,7 +220,7 @@ Place 20 orders, then create an `analytics` subscriber and run its `deliver`.
 Events are not free. Each of these is the price of Step 5:
 
 1. **The customer is told before the work is done.** "Your order's in" is true; "the kitchen has it" isn't yet. Screens have to say what's actually known.
-2. **No one answer for "did it all happen?"** Finding out what became of order 512 means asking each subscriber. Lesson 14's tracing, and logging the event ID everywhere, make that possible.
+2. **No one answer for "did it all happen?"** Finding out what became of order 512 means asking each subscriber. [[backend/14-production-engineering/03-distributed-tracing/index|Distributed tracing]], and logging the event ID everywhere, make that possible.
 3. **A broken subscriber is silent.** Watch each subscriber's backlog (events without a delivery) and alert when it grows, the way section 10 alerted on dead letters.
 4. **Some steps need an answer.** If the payment is declined, the order mustn't be cooked. That's a decision, not a reaction, and it needs either a command with a reply or a saga, from [[backend/12-microservices/index|section 12]].
 

@@ -40,7 +40,7 @@ Think of `MULTI` as writing several slips and handing them over together: the cl
 ## Where we stopped
 <!-- bite: 3d51c046-802b-4350-9d46-cfaf2a763bd6 -->
 
-Lesson 06 ended with maintained trays whose dual writes could leave a secondary structure stale by $t$ entries when a crash landed between writes. This lesson supplies the tools for making multi-step changes safe: queueing, watching, and scripting. The portions counter and the rate limiter from earlier lessons return as the test cases.
+[[databases/engines/redis/06-indexes-1|Lesson 06]] ended with maintained trays whose dual writes could leave a secondary structure stale by $t$ entries when a crash landed between writes. This lesson supplies the tools for making multi-step changes safe: queueing, watching, and scripting. The portions counter and the rate limiter from earlier lessons return as the test cases.
 
 ## Terms used in this lesson
 <!-- bite: 824a7645-31cf-4a67-95b0-b15d4105e973 -->
@@ -60,7 +60,7 @@ Lesson 06 ended with maintained trays whose dual writes could leave a secondary 
 ## 1. MULTI and EXEC: together, or with errors inside
 <!-- bite: 067e1a6a-da3e-4d91-b5bb-eb21b866f2a2 -->
 
-`MULTI` opens the queue. Each following command is validated enough to answer `QUEUED` or an error immediately; if any fails at this stage, `EXEC` answers `EXECABORT` and nothing runs — the one all-or-nothing case the block offers. If queueing succeeds, `EXEC` runs the block with no interleaving and answers an array with one entry per command. A run-time error (incrementing a text value) occupies its own array slot as an error and the remaining commands still run: the block isolates, it does not roll back. There is no `ROLLBACK` verb, because there is nothing to roll back to; compensation is your code's next commands (lesson 18 returns to that honesty).
+`MULTI` opens the queue. Each following command is validated enough to answer `QUEUED` or an error immediately; if any fails at this stage, `EXEC` answers `EXECABORT` and nothing runs — the one all-or-nothing case the block offers. If queueing succeeds, `EXEC` runs the block with no interleaving and answers an array with one entry per command. A run-time error (incrementing a text value) occupies its own array slot as an error and the remaining commands still run: the block isolates, it does not roll back. There is no `ROLLBACK` verb, because there is nothing to roll back to; compensation is your code's next commands ([[databases/engines/redis/18-from-a-backend-1|lesson 18]] returns to that honesty).
 
 ```text
 MULTI
@@ -89,7 +89,7 @@ EXEC                     # nil: watched key changed
 ## 3. Lua scripts: the decision moves to the server
 <!-- bite: 15ed116c-86f0-42b0-a090-83f9d4a231b0 -->
 
-A Lua script (lesson 04) reads, decides and writes in one uninterruptible step — the tool for every read-check-write sequence, including lesson 06's dual writes (hash write and tray `SADD` in one script, so the crash window inside one node closes). Two Mama Put shapes carry this lesson. The guarded take: read portions, decrement only if they cover the order, answer $1$ or $0$. The lock release: delete the lock key only if its token is still yours, answering $1$ or $0$:
+A Lua script ([[databases/engines/redis/04-querying-1|lesson 04]]) reads, decides and writes in one uninterruptible step — the tool for every read-check-write sequence, including [[databases/engines/redis/06-indexes-1|lesson 06]]'s dual writes (hash write and tray `SADD` in one script, so the crash window inside one node closes). Two Mama Put shapes carry this lesson. The guarded take: read portions, decrement only if they cover the order, answer $1$ or $0$. The lock release: delete the lock key only if its token is still yours, answering $1$ or $0$:
 
 ```lua
 -- guarded take, KEYS[1]=portions key, ARGV[1]=quantity
@@ -107,7 +107,7 @@ end
 return 0
 ```
 
-Both were scratch-verified below, including the wrong-token refusal. Note the boundary honestly: single-node scripts are atomic; in cluster mode a script may only touch keys sharing one hash tag (lesson 12), and long scripts stall every client behind them.
+Both were scratch-verified below, including the wrong-token refusal. Note the boundary honestly: single-node scripts are atomic; in cluster mode a script may only touch keys sharing one hash tag ([[databases/engines/redis/12-replication-and-scaling-1|lesson 12]]), and long scripts stall every client behind them.
 
 ## 4. The single thread, stated plainly
 <!-- bite: 534fd2f9-3e6f-4ddf-8a5e-be0a2b109f87 -->
@@ -184,4 +184,4 @@ You can group commands, guard them with `WATCH` and move a decision into a scrip
 ## About this lesson
 <!-- bite: b8f1a685-8b36-47d0-ab92-fde4721bda8b -->
 
-**Level:** Intermediate. Lesson 08 of the Redis subject, part 1 of 2 on transactions and concurrency. Covers `MULTI`/`EXEC` queueing with its two failure shapes (`EXECABORT` at queue time, partial apply with an error slot at run time), `WATCH` optimistic locking with two-connection traces, Lua atomic scripts for the guarded take and the token-checked lock release, and the single-threaded execution model. Folded from the former NoSQL reference section 4.4 (Lua scripting), section 4.5 (distributed lock shapes, with the Redlock algorithm's multi-node argument not carried — the single-node NX-plus-token script here is what was scratch-verified) and section 4.1's single-threaded claim, adapted to Mama Put and credited here rather than copied. Checked on scratch Redis 7.4.9 (`redis:7-alpine`): the `(1, 1)` block, the `EXECABORT` discard leaving its key absent, the `(1, error, 1)` partial apply leaving both neighbours at 1, the two-connection `WATCH` abort to nil, the guarded take 8 to 5 with take-99 refused, and the lock release answers 0 then 1 were reproduced there and are labelled scratch. Cluster-mode script limits are modelled in lesson 12 and queued live; no multi-node Redlock behaviour is claimed.
+**Level:** Intermediate. Part of the Redis subject, part 1 of 2 on transactions and concurrency. Covers `MULTI`/`EXEC` queueing with its two failure shapes (`EXECABORT` at queue time, partial apply with an error slot at run time), `WATCH` optimistic locking with two-connection traces, Lua atomic scripts for the guarded take and the token-checked lock release, and the single-threaded execution model. Folded from the former NoSQL reference section 4.4 (Lua scripting), section 4.5 (distributed lock shapes, with the Redlock algorithm's multi-node argument not carried — the single-node NX-plus-token script here is what was scratch-verified) and section 4.1's single-threaded claim, adapted to Mama Put and credited here rather than copied. Checked on scratch Redis 7.4.9 (`redis:7-alpine`): the `(1, 1)` block, the `EXECABORT` discard leaving its key absent, the `(1, error, 1)` partial apply leaving both neighbours at 1, the two-connection `WATCH` abort to nil, the guarded take 8 to 5 with take-99 refused, and the lock release answers 0 then 1 were reproduced there and are labelled scratch. Cluster-mode script limits are modelled in [[databases/engines/redis/12-replication-and-scaling-1|lesson 12]] and queued live; no multi-node Redlock behaviour is claimed.

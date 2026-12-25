@@ -90,7 +90,7 @@ Two things bite everyone, and both get their own treatment in [[digital-signal-p
 
 **The FFT computes the exact same DFT as the naive method but in O(N log N) instead of O(N²), via divide-and-conquer, and that single speed-up is what moved the frequency domain from theory into every real-time system on the planet.** You'll never write one, but you must read its output (complex bins = magnitude and phase, bin `k` = frequency `k·fs/N`) and respect its two gotchas — leakage and the resolution/latency trade — because those are where practical spectral analysis lives.
 
-**Next:** [[digital-signal-processing/05-convolution-and-lti-systems|Convolution and LTI Systems]]. Lesson 01 promised that one impulse response tells you everything an LTI system does. The next lesson shows the operation that delivers on that promise, and why the FFT you just met makes it fast.
+**Next:** [[digital-signal-processing/05-convolution-and-lti-systems|Convolution and LTI Systems]]. [[digital-signal-processing/01-signals-and-systems|Lesson 01]] promised that one impulse response tells you everything an LTI system does. The next lesson shows the operation that delivers on that promise, and why the FFT you just met makes it fast.
 
 ## Related
 <!-- bite: bd7e26b5-c304-4a9d-ac51-14eb995b4ec1 -->

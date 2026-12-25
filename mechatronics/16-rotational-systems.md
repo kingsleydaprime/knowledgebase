@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What changes, and what does not
 <!-- bite: 91851fb1-4672-482b-9a4b-b6a7f46cd3bc -->
 
-Remember the pattern from lesson 13? Inertia uses the second derivative, the damper the first, the spring the angle itself. Nothing about the method changes for rotation. You swap the words:
+Remember the pattern from [[mechatronics/13-mechanical-system-elements|lesson 13]]? Inertia uses the second derivative, the damper the first, the spring the angle itself. Nothing about the method changes for rotation. You swap the words:
 
 1. force F → torque T;
 2. displacement x → angle θ;
@@ -68,7 +68,7 @@ Put it next to X(s)/F(s) = 1/(Ms² + fs + K). It is the same equation with new l
 
 **Knowns:** $J = 2\ \text{kg·m}^2$, $f = 8\ \text{N·m·s/rad}$, $K = 40\ \text{N·m/rad}$; held torque $T = 20\ \text{N·m}$. **Want:** transfer function and steady angle $= ?$
 
-**Put in the values:** $\theta(s)/T(s) = \mathbf{1/(2s^2 + 8s + 40)}$ and $\theta = 20 / 40 = \mathbf{0.5\ \text{rad}}$. Same shape as lesson 15's worked numbers — the analogy is doing exactly the work it promises.
+**Put in the values:** $\theta(s)/T(s) = \mathbf{1/(2s^2 + 8s + 40)}$ and $\theta = 20 / 40 = \mathbf{0.5\ \text{rad}}$. Same shape as [[mechatronics/15-transfer-functions|lesson 15]]'s worked numbers — the analogy is doing exactly the work it promises.
 
 ![Worked example 1: a disc with J = 2, f = 8, K = 40 has transfer function 1/(2s squared + 8s + 40) and a held torque of 20 settles at 0.5 rad](images/model-rot-we1.svg)
 
@@ -395,6 +395,6 @@ Recap: torque, angle and inertia replace force, displacement and mass; one node 
 ## About this lesson
 <!-- bite: 37249b27-28a3-4f8a-90a0-1b9c62a072f8 -->
 
-**Level:** calculus and Laplace transforms. It covers the rotational elements in action, the disc–shaft–damper, the exam's J–K–f system (equations, network and transfer function), two inertias on a shaft, and the three-inertia class example worked in full. It is lesson 16, in section C. Every transfer function here is checked numerically in `scripts/diagrams/mechatronics_models.py`.
+**Level:** calculus and Laplace transforms. It covers the rotational elements in action, the disc–shaft–damper, the exam's J–K–f system (equations, network and transfer function), two inertias on a shaft, and the three-inertia class example worked in full. It is in section C. Every transfer function here is checked numerically in `scripts/diagrams/mechatronics_models.py`.
 
 **Source:** University of Lagos SSG 415 "Mathematical Models of Physical Systems" whiteboard notes (rotational disc–shaft–damper, Example 2), Mechatronics Class Example 1 (three-inertia system and its solution), SSG 415 Quiz 2 (Questions 8–10), practice Questions 2 and 4, and the exam question banks (2020/21 and 2023/24 Question 2).

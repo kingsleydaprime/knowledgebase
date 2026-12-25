@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What the period is
 <!-- bite: bbe69967-6227-4fa9-969c-3141efa79725 -->
 
-Lesson 19 made numbers with a linear congruential generator. But how long before they repeat? The generator only has m possible values, 0 to m − 1. As soon as it produces a value it has produced before, the whole sequence from there repeats, because each X depends only on the one before. We write the period as P.
+[[systems-simulation/19-random-numbers-2|Lesson 19]] made numbers with a linear congruential generator. But how long before they repeat? The generator only has m possible values, 0 to m − 1. As soon as it produces a value it has produced before, the whole sequence from there repeats, because each X depends only on the one before. We write the period as P.
 
 A long period matters: once the sequence repeats, the simulation is reusing the same randomness and its results stop being independent. A large modulus also helps in a second way: it gives a fine spacing between possible values (maximum density), so the numbers cover [0, 1] smoothly instead of in coarse steps.
 
@@ -172,7 +172,7 @@ The point is fair comparison. If you add a teller and rerun, the arrivals stream
 2. **Forgetting the c condition.** For the full mixed period, c must have no common factor with m.
 3. **One stream for everything.** Changing one part of the model then reshuffles all the randomness, and comparisons get noisy.
 4. **Assuming the maximum period from the constants alone.** Worked example 3 meets one condition and misses the other; both must hold, seed included.
-5. **Treating a long period as a quality proof.** A long cycle can still be patterned; that is what the tests of lessons 21–22 are for.
+5. **Treating a long period as a quality proof.** A long cycle can still be patterned; that is what the tests of [[systems-simulation/21-testing-random-numbers-1|lesson 21]]–[[systems-simulation/22-testing-random-numbers-2|lesson 22]] are for.
 6. **Restarting every stream at the same seed.** Two sources fed identical streams march in lockstep, correlating arrivals with service times by accident.
 
 We can now make good-looking numbers. But looking good isn't proof. Next lesson tests them, starting with the Kolmogorov-Smirnov test for uniformity.
@@ -301,7 +301,7 @@ You can find a generator's longest period and explain combined generators and st
 
 **Level:** Intermediate. **Covers:** the period, the three longest-period rules, the bad-seed example, a full mixed period, combined generators and streams.
 
-**Where it sits:** lesson 20 of 49, in part 4 (random numbers and Monte Carlo).
+**Where it sits:** in part 4 (random numbers and Monte Carlo).
 
 **Source:** the author's own SSG 517 study notes, section 4. The full mixed period example is added for this lesson; every period here is checked in `scripts/diagrams/systems_simulation.py`.
 

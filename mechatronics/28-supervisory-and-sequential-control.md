@@ -6,7 +6,7 @@ id: 4c1126b4-c208-4428-87e9-31f69bbfe82a
 
 **Sequential control runs a process as a ladder of states — fill, heat, hold, drain — each entered on a sensor condition and each driving outputs, timed by timers and trimmed by a PLC's scan cycle, all under a supervisor that watches the whole sequence.**
 
-Lessons 24–27 built the hands; this lesson is the choreography. A batch process, a washing cycle, a bottling line: each is a sequence of states with entry conditions, dwell times and interlocks, executed by a programmable logic controller (PLC) under a supervisory computer that logs, alarms and intervenes. Everything here is traced on paper — state tables and timing diagrams with teaching numbers — because sequence design is verified exactly this way before anything moves.
+[[mechatronics/24-solenoids-and-relays|Lesson 24]]–[[mechatronics/27-designing-an-actuator-system|lesson 27]] built the hands; this lesson is the choreography. A batch process, a washing cycle, a bottling line: each is a sequence of states with entry conditions, dwell times and interlocks, executed by a programmable logic controller (PLC) under a supervisory computer that logs, alarms and intervenes. Everything here is traced on paper — state tables and timing diagrams with teaching numbers — because sequence design is verified exactly this way before anything moves.
 
 ## Before you start
 <!-- bite: da71c63a-e831-42a1-b8ca-40276e296b4e -->
@@ -114,7 +114,7 @@ A teaching batch: fill a tank, heat its contents, hold, drain. Sensors: level-hi
 
 **Knowns:** scan time $10\ \text{ms}$ (teaching). **Want:** worst-case latency bound $= ?$
 
-**Put in the values:** $\le 2 \times 10 = \mathbf{20\ \text{ms}}$. An interlock that must react within $5\ \text{ms}$ cannot ride this PLC's scan alone — it needs hardwired logic or a faster task. Scan arithmetic is the timing budget of sequential control, the same honesty as lesson 12's sampling budget: the controller is itself a sampled system.
+**Put in the values:** $\le 2 \times 10 = \mathbf{20\ \text{ms}}$. An interlock that must react within $5\ \text{ms}$ cannot ride this PLC's scan alone — it needs hardwired logic or a faster task. Scan arithmetic is the timing budget of sequential control, the same honesty as [[mechatronics/12-designing-a-sensor-system|lesson 12]]'s sampling budget: the controller is itself a sampled system.
 
 ## Runnable check
 <!-- bite: d6882e4c-6ac8-4d31-957c-91c3d9ad50ad -->
@@ -149,7 +149,7 @@ You should see Fill 0–20, Heat 20–35, Hold 35–45, Drain 45–53, `sequenti
 <!-- bite: d59870b8-0fa4-4c1a-b1b1-98f151c689e5 -->
 
 - **No PLC was programmed.** Ladder instruction lists, vendor tags and download procedures are deliberately absent (not invented). The state table and timing trace are the portable, testable content — they become ladder logic state by state on real hardware.
-- **Teaching timings.** $20/15/10/8\ \text{s}$ and the $10\ \text{ms}$ scan are round teaching values. Real batches add transfer delays, sensor lags (lesson 9's sheathed probes) and valve travel times (lesson 25) to every arrow.
+- **Teaching timings.** $20/15/10/8\ \text{s}$ and the $10\ \text{ms}$ scan are round teaching values. Real batches add transfer delays, sensor lags ([[mechatronics/09-measuring-temperature|lesson 9]]'s sheathed probes) and valve travel times ([[mechatronics/25-hydraulic-and-pneumatic-actuators|lesson 25]]) to every arrow.
 - **Single sequence shown.** Real plants nest sequences (sub-states, faults, restarts). Fault states — timeout with no transition, sensor disagreement — belong in the table from the first draft, a habit this lesson's interlock row begins.
 - **Supervisor ≠ safety.** Trends, recipes and alarms live upstairs; interlocks that prevent damage live in the PLC (or hardwired). Layering them wrongly is the classic supervisory design error.
 
@@ -274,7 +274,7 @@ You are done when you can write a state table with exits and interlocks, trace i
 
 Recap: states advance on conditions; sequential cycle $=$ sum, overlapped cycle $=$ sum $-$ earned overlap; PLC scans read–execute–write (latency ≈ up to two scans); supervisor watches and sets recipes, PLC protects.
 
-**Next:** [[mechatronics/29-serial-and-parallel-manipulators|Serial and Parallel Manipulators]] opens section G, the SSG 515/519 robotics follow-on — the arms these sequenced actuators can now be commanded to move. Its Before needs only lesson 2, so it fits straight after this section.
+**Next:** [[mechatronics/29-serial-and-parallel-manipulators|Serial and Parallel Manipulators]] opens section G, the SSG 515/519 robotics follow-on — the arms these sequenced actuators can now be commanded to move. Its Before needs only [[mechatronics/02-the-five-elements-of-mechatronics|lesson 2]], so it fits straight after this section.
 
 ## Related
 <!-- bite: 7ff052dc-f1d9-44ff-aecb-14c75782700e -->

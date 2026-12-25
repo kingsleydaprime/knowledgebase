@@ -9,7 +9,7 @@ id: 920b8ab0-d6cb-49dd-b3cb-320f5f58c135
 ## Before you start
 <!-- bite: 812c234a-6653-4601-85d4-b85d4c41f006 -->
 
-You need the `menu/` program from [[languages/02-go/06-goroutines-and-channels|06 — Goroutines and Channels]]: a goroutine sending prices over an unbuffered channel, `main` ranging until the sender closes it, and the counter-with-a-mutex shape drawn but not yet raced. You should be able to say who closes a channel and why, and what `select` does when two cases are ready. This lesson keeps that report job and rebuilds it as a bounded pool of workers, then puts the detector that was only a fragment in lesson 06 to work on the counter.
+You need the `menu/` program from [[languages/02-go/06-goroutines-and-channels|06 — Goroutines and Channels]]: a goroutine sending prices over an unbuffered channel, `main` ranging until the sender closes it, and the counter-with-a-mutex shape drawn but not yet raced. You should be able to say who closes a channel and why, and what `select` does when two cases are ready. This lesson keeps that report job and rebuilds it as a bounded pool of workers, then puts the detector that was only a fragment in [[languages/02-go/06-goroutines-and-channels|lesson 06]] to work on the counter.
 
 After this lesson you will be able to:
 
@@ -33,7 +33,7 @@ Think of a restaurant kitchen at full service. Several cooks share the order tic
 ## Where we stopped
 <!-- bite: f97187f6-16e1-4282-8f7b-5571d5102db2 -->
 
-`menu/main.go` holds the lesson 06 program: the lesson 05 error lines, then one goroutine sending three prices while `main` sums them. `menu-experiments/` holds the twenty-two standalone programs from lessons 02 to 06. This lesson replaces the one-goroutine report with a three-worker pool subtracting a discount, adds experiments for the `sync` primitives, the pool, a pipeline, a fan-in merge, and a counter raced and then fixed, and keeps `errgroup` as a labelled fragment because the menu thread stays within the standard library.
+`menu/main.go` holds the [[languages/02-go/06-goroutines-and-channels|lesson 06]] program: the [[languages/02-go/05-errors|lesson 05]] error lines, then one goroutine sending three prices while `main` sums them. `menu-experiments/` holds the twenty-two standalone programs from [[languages/02-go/02-language-fundamentals|lesson 02]] to [[languages/02-go/06-goroutines-and-channels|lesson 06]]. This lesson replaces the one-goroutine report with a three-worker pool subtracting a discount, adds experiments for the `sync` primitives, the pool, a pipeline, a fan-in merge, and a counter raced and then fixed, and keeps `errgroup` as a labelled fragment because the menu thread stays within the standard library.
 
 ## Terms used in this lesson
 <!-- bite: d87b9f03-29a1-4fde-ac1f-68ac94edd046 -->
@@ -613,7 +613,7 @@ It printed `merged sorted: [1 2 3 4 5 6]`. Without the sort the same six values 
 ## Worked example 5: the race detector catches a counter
 <!-- bite: 30f1bf25-0743-4d41-a145-1da09d30a05e -->
 
-Save as `menu-experiments/race_check.go`. Four goroutines each increment one shared `counter` $25000$ times with no synchronisation at all — the lesson 06 `Counter` fragment with its mutex removed. Run it first plainly, then under the detector:
+Save as `menu-experiments/race_check.go`. Four goroutines each increment one shared `counter` $25000$ times with no synchronisation at all — the [[languages/02-go/06-goroutines-and-channels|lesson 06]] `Counter` fragment with its mutex removed. Run it first plainly, then under the detector:
 
 ```bash
 go run race_check.go
@@ -659,7 +659,7 @@ The lost update from worked example 5 as one picture, modelled at the smallest s
 ## Worked example 5: the fixed counter
 <!-- bite: 722e5864-330e-4f9c-8813-7561e814e0a5 -->
 
-Save as `menu-experiments/race_fixed_check.go` and run it with `go run -race race_fixed_check.go`. The lesson 06 fragment completed: pointer receivers because the struct holds a mutex, `Lock` and deferred `Unlock` around the only write:
+Save as `menu-experiments/race_fixed_check.go` and run it with `go run -race race_fixed_check.go`. The [[languages/02-go/06-goroutines-and-channels|lesson 06]] fragment completed: pointer receivers because the struct holds a mutex, `Lock` and deferred `Unlock` around the only write:
 
 ```go
 package main

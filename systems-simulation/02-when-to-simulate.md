@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What the case for simulation is
 <!-- bite: b30c01b5-50eb-4959-94e2-525653ce9764 -->
 
-Lesson 01 said simulation is what you use when you can't easily study the real system. But why not just try it on the real thing? This lesson makes that precise. First, the reasons real experiments fail. Then what simulation gives you in return, what it costs, and the cases where you should not use it at all. Exams like to ask all three as lists, so each one is grouped to make it easy to remember.
+[[systems-simulation/01-what-simulation-is|Lesson 01]] said simulation is what you use when you can't easily study the real system. But why not just try it on the real thing? This lesson makes that precise. First, the reasons real experiments fail. Then what simulation gives you in return, what it costs, and the cases where you should not use it at all. Exams like to ask all three as lists, so each one is grouped to make it easy to remember.
 
 ## Think of it like this
 <!-- bite: adac75e9-93b6-44f6-8ccb-a7fed5e817b7 -->
@@ -74,7 +74,7 @@ There are 18 advantages. Grouped into four, they are easier to recall.
 There are three, and the second matters most.
 
 1. **Building models needs special training.** It is a skill, not just programming.
-2. **Results are hard to interpret.** The inputs are random, so the outputs are random too. When you see a long queue in one run, it is hard to tell whether it comes from how the system is built or just from chance. Lessons 35 and 36 deal with this using replications and confidence intervals.
+2. **Results are hard to interpret.** The inputs are random, so the outputs are random too. When you see a long queue in one run, it is hard to tell whether it comes from how the system is built or just from chance. [[systems-simulation/35-verification-and-validation-3|Lesson 35]] and [[systems-simulation/36-output-analysis|lesson 36]] deal with this using replications and confidence intervals.
 3. **It can be time consuming and expensive.** Collecting data and building a credible model takes weeks.
 
 ## When simulation is not appropriate
@@ -90,7 +90,7 @@ Don't simulate when:
 6. the data you need is missing;
 7. the system is so complex that it can't be defined.
 
-Notice that point 2 links back to the tree in lesson 01: if the analytical branch works, take it.
+Notice that point 2 links back to the tree in [[systems-simulation/01-what-simulation-is|lesson 01]]: if the analytical branch works, take it.
 
 ## Where simulation is used
 <!-- bite: c42a24ce-f19f-40c2-a1f6-f68622091e19 -->
@@ -314,7 +314,7 @@ You can say why real experiments often fail, what simulation gives and costs, an
 
 **Level:** Beginner. **Covers:** the seven reasons real experiments fail, the advantages grouped in four, the three disadvantages, when simulation is not appropriate, and where it is used.
 
-**Where it sits:** lesson 02 of 49, in part 1 (systems and models).
+**Where it sits:** in part 1 (systems and models).
 
 **Source:** the author's own SSG 418 and SSG 517 study notes, sections A and 1. The memory hook is added for this lesson.
 

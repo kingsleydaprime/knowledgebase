@@ -88,7 +88,7 @@ int main(void) {
 Read it against the ideas above:
 
 - `InitWindow(640, 352, ...)` is 20 tiles of 32 px across and 11 down, the same size every Rooftop Runner in this vault uses, so the level file and the numbers from the core lessons fit unchanged.
-- `SetTargetFPS(60)` caps the loop at 60 frames a second. Without it the loop runs as fast as the computer can draw, and the fan spins up for nothing. Lesson 03 makes this cap matter.
+- `SetTargetFPS(60)` caps the loop at 60 frames a second. Without it the loop runs as fast as the computer can draw, and the fan spins up for nothing. [[game-development/libraries/raylib/03-the-game-loop-1|Lesson 03]] makes this cap matter.
 - `ClearBackground(SKY)` paints every pixel. It runs first each frame because it wipes the last frame away: whatever we draw after it lands on a clean sky. Drawing order is painting order.
 - The rooftop strip is `(0, 288, 640, 64)`: its top edge is at $y = 288$, and $288 + 64 = 352$, so it ends exactly at the bottom of the window.
 - `CloseWindow()` closes the window cleanly when the loop exits. Skip it and the window may hang around after the program ends.
@@ -103,7 +103,7 @@ make
 ./rooftop-runner
 ```
 
-(On Windows in the w64devkit terminal from lesson 01, the same two commands work, with `./rooftop-runner.exe` if it built an `.exe`.)
+(On Windows in the w64devkit terminal from [[game-development/libraries/raylib/01-installing-a-c-compiler-and-raylib|lesson 01]], the same two commands work, with `./rooftop-runner.exe` if it built an `.exe`.)
 
 **Done when** a 640 × 352 window titled "Rooftop Runner" opens showing a light-blue sky, a brown strip along the bottom, and a small blue box floating a little left of centre — and clicking the window's close button shuts the program down cleanly, back at your terminal prompt.
 
@@ -168,5 +168,5 @@ You're done when the window opens, shows sky, rooftop and Ada's box, closes from
 <!-- bite: 36131756-890e-4bad-8a29-9de188504de9 -->
 
 - **Not run yet:** the game hasn't been run by you, so what it should show is what the code says, not what you saw. Listed in `labs/README.md`, "Labs not run yet".
-- **Level:** beginner. Lesson 02 of [[game-development/libraries/raylib/index|raylib]].
+- **Level:** beginner. Part of [[game-development/libraries/raylib/index|raylib]].
 - **Written:** 2026-12-12.

@@ -28,7 +28,7 @@ You need:
 
 One dish, one customer's history and every pending order are three different questions, so which read shape answers each one without reading the whole table? `GetItem` takes a full primary key and returns the one item or nothing. `Query` takes a partition key value, optionally conditions on the sort key, and reads the matching slice of one partition, returning items in sort-key order. A filter expression on either read removes items after they have been evaluated, so it changes what comes back but never what the read cost. `Scan` reads the whole table in pages and applies the same filter afterwards, which is why it is the last resort its name deserves.
 
-Writes complete the small vocabulary: `PutItem` stores a whole item, `UpdateItem` changes named attributes, and `DeleteItem` removes by exact key. Each is addressed by key, never by a search, which is lesson 02's design rule enforced by the API itself.
+Writes complete the small vocabulary: `PutItem` stores a whole item, `UpdateItem` changes named attributes, and `DeleteItem` removes by exact key. Each is addressed by key, never by a search, which is [[databases/engines/dynamodb/02-modelling-the-data-1|lesson 02]]'s design rule enforced by the API itself.
 
 ## Think of it like this
 <!-- bite: 453b904e-7f8b-4e9d-84e8-6b5211e48997 -->
@@ -40,7 +40,7 @@ Think of the filing cabinet again. `GetItem` is asking for one labelled slip by 
 ## Where we stopped
 <!-- bite: 61f961b6-08fc-44cf-8b29-627083946b2a -->
 
-Lesson 02 placed $26$ items: Ada's partition `CUSTOMER#1` holds $4$ items, orders $1$, $2$ and $8$ among them, and the whole table holds $8$ orders, $2$ of them pending. This lesson reads those placements three ways and prices each reading in items evaluated.
+[[databases/engines/dynamodb/02-modelling-the-data-1|Lesson 02]] placed $26$ items: Ada's partition `CUSTOMER#1` holds $4$ items, orders $1$, $2$ and $8$ among them, and the whole table holds $8$ orders, $2$ of them pending. This lesson reads those placements three ways and prices each reading in items evaluated.
 
 ## Terms used in this lesson
 <!-- bite: 954aeaac-9111-493b-a5b3-e055f439b1b1 -->
@@ -55,9 +55,9 @@ Lesson 02 placed $26$ items: Ada's partition `CUSTOMER#1` holds $4$ items, order
 ## More terms used in this lesson
 <!-- bite: b8556d88-2cbf-4c6e-bc8c-17dba09641ca -->
 
-7. **PutItem**: This is the whole-item write. Given a full item under a key, it stores it, replacing any item already there unless a condition says otherwise; lesson 08 owns conditions.
+7. **PutItem**: This is the whole-item write. Given a full item under a key, it stores it, replacing any item already there unless a condition says otherwise; [[databases/engines/dynamodb/08-transactions-and-concurrency-1|lesson 08]] owns conditions.
 8. **UpdateItem**: This is the attribute write. It sets, removes or increments named attributes on the item at an exact key, creating the item if a sort-keyed write shape permits in the shapes taught later.
-9. **Strongly consistent read**: This is a read that reflects the latest completed write. On the base table it costs more read capacity than the default eventually consistent read, priced in lesson 10.
+9. **Strongly consistent read**: This is a read that reflects the latest completed write. On the base table it costs more read capacity than the default eventually consistent read, priced in [[databases/engines/dynamodb/10-how-it-stores-data-1|lesson 10]].
 10. **Eventually consistent read**: This is the default read shape on most paths. It may answer with slightly stale data shortly after a write, at half the strong read's capacity price.
 
 ## 1. GetItem: the exact ticket
@@ -70,7 +70,7 @@ Lesson 02 placed $26$ items: Ada's partition `CUSTOMER#1` holds $4$ items, order
 }
 ```
 
-The request is the key-value ticket from [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]] unchanged: whole key in, one value out. A key naming no item returns no item, a normal answer your code must handle, not an error to be surprised by. `PutItem` is the same ticket in the other direction, whole item stored under its key, and `UpdateItem` modifies named attributes at the key, including incrementing `portions_left` for lesson 08's guard and removing attributes when a fact expires. `DeleteItem` removes by the same exact pair. None of the four searches: a read that does not know its key is not one of these operations, which is the API enforcing lesson 02's design discipline.
+The request is the key-value ticket from [[databases/40-nosql-models-1|40 — NoSQL Models 1: Documents and Wide Columns]] unchanged: whole key in, one value out. A key naming no item returns no item, a normal answer your code must handle, not an error to be surprised by. `PutItem` is the same ticket in the other direction, whole item stored under its key, and `UpdateItem` modifies named attributes at the key, including incrementing `portions_left` for [[databases/engines/dynamodb/08-transactions-and-concurrency-1|lesson 08]]'s guard and removing attributes when a fact expires. `DeleteItem` removes by the same exact pair. None of the four searches: a read that does not know its key is not one of these operations, which is the API enforcing [[databases/engines/dynamodb/02-modelling-the-data-1|lesson 02]]'s design discipline.
 
 ## 2. Query: partition first, sort key second, filter last
 <!-- bite: c9034f8c-6970-4525-ac14-69adab991f69 -->
@@ -86,7 +86,7 @@ The request is the key-value ticket from [[databases/40-nosql-models-1|40 — No
 }
 ```
 
-Three clauses, three different jobs, and only the first two reduce work. The partition-key equality chooses one partition. The sort-key condition, here begins-with on `ORDER#`, chooses a slice inside it and preserves stored order. A filter expression, absent above, would then test attributes on the evaluated slice: worked example 3 adds status `ready` as a filter and watches evaluated stay at $3$ while returned falls to $1$. Pricing follows the same split: capacity is charged on evaluated items' sizes, lesson 10 computes the units, so moving a test from filter position into key position is the cheapest optimisation this engine offers, when the key design allows it.
+Three clauses, three different jobs, and only the first two reduce work. The partition-key equality chooses one partition. The sort-key condition, here begins-with on `ORDER#`, chooses a slice inside it and preserves stored order. A filter expression, absent above, would then test attributes on the evaluated slice: worked example 3 adds status `ready` as a filter and watches evaluated stay at $3$ while returned falls to $1$. Pricing follows the same split: capacity is charged on evaluated items' sizes, [[databases/engines/dynamodb/10-how-it-stores-data-1|lesson 10]] computes the units, so moving a test from filter position into key position is the cheapest optimisation this engine offers, when the key design allows it.
 
 ## 3. Scan: the whole cabinet, honestly priced
 <!-- bite: e1381cfe-707d-423e-82a6-58012f11e862 -->
@@ -99,12 +99,12 @@ Three clauses, three different jobs, and only the first two reduce work. The par
 }
 ```
 
-`Scan` exists, and for a one-off report over $26$ modelled items it is even fine. Its danger is that the filter looks like the query while the bill looks like the table. Every page evaluates up to the documented $1$ MB page shape, lesson 10 counts items per page, and a filter returning $2$ pending orders from $26$ evaluated items is worked example 4's whole argument. The professional habit this subject teaches: a `Scan` in production code is a design smell with a page size, acceptable for audits and exports, never for a till screen, and lesson 06 exists so the pending question gets an index instead.
+`Scan` exists, and for a one-off report over $26$ modelled items it is even fine. Its danger is that the filter looks like the query while the bill looks like the table. Every page evaluates up to the documented $1$ MB page shape, [[databases/engines/dynamodb/10-how-it-stores-data-1|lesson 10]] counts items per page, and a filter returning $2$ pending orders from $26$ evaluated items is worked example 4's whole argument. The professional habit this subject teaches: a `Scan` in production code is a design smell with a page size, acceptable for audits and exports, never for a till screen, and [[databases/engines/dynamodb/06-indexes-1|lesson 06]] exists so the pending question gets an index instead.
 
 ## 4. Consistency on reads, chosen per read
 <!-- bite: a05331b2-3c18-4708-b513-0a4f0c6d1143 -->
 
-The base table offers strongly consistent reads for `GetItem` and `Query` at double the eventually consistent capacity price on the same item, and the eventually consistent default everywhere else that matters. Two boundaries are stated now because later lessons lean on them. A global secondary index is eventually consistent only: there is no strong read against lesson 06's `ByStatus` or `ByDish` indexes. A local secondary index shares the base table's partition and can be read strongly, one of the few things it buys over a GSI. The folded reference slice that called DynamoDB simply eventual is corrected here in the open: eventual is the default and the price-saver, strong is a per-read choice on the paths that support it, and the choice belongs to the question, read-your-own-write after checkout being the classic strong case.
+The base table offers strongly consistent reads for `GetItem` and `Query` at double the eventually consistent capacity price on the same item, and the eventually consistent default everywhere else that matters. Two boundaries are stated now because later lessons lean on them. A global secondary index is eventually consistent only: there is no strong read against [[databases/engines/dynamodb/06-indexes-1|lesson 06]]'s `ByStatus` or `ByDish` indexes. A local secondary index shares the base table's partition and can be read strongly, one of the few things it buys over a GSI. The folded reference slice that called DynamoDB simply eventual is corrected here in the open: eventual is the default and the price-saver, strong is a per-read choice on the paths that support it, and the choice belongs to the question, read-your-own-write after checkout being the classic strong case.
 
 ## Check your understanding
 <!-- bite: be6de2ba-db76-4731-ac8b-057e6fdfcbcf -->
@@ -191,4 +191,4 @@ You can choose between `GetItem`, `Query` and `Scan` and pick a consistency per 
 ## About this lesson
 <!-- bite: 703a37a0-8984-489b-bf90-7fdc412a3791 -->
 
-**Level:** Beginner. Lesson 04 of the DynamoDB subject, part 1 of 2 on querying, after [[databases/engines/dynamodb/02-modelling-the-data-1|02 — Modelling the Data 1: One Table from Four Questions]]. Covers `GetItem`, `PutItem`, `UpdateItem` and `DeleteItem` by exact key, `Query` with key-condition slicing separated from filter expressions and each priced in items evaluated, whole-table `Scan` priced at $26$ evaluated for $2$ returned on the canonical seed, and per-read consistency choice. The exact-key ticket is folded from the former NoSQL reference §2.2, and the eventual-consistency-is-fine slice of §8.4 folded from the same former reference, both credited in plain text rather than linked because that file is deleted at merge; the §8.4 framing is corrected in-lesson, since strong reads are purchasable per read on the base table and LSI while GSIs stay eventually consistent only, so eventual is a default and a price, not the engine's fate. Written-not-run throughout: no Local image was present locally and nothing was pulled or installed, so evaluated and returned counts are Python-modelled in `scripts/diagrams/db_engines_dynamodb.py` and asserted before drawing, request JSON shapes follow the documented API, and page behaviour, GSI consistency in Local and capacity pricing are queued for the first live run.
+**Level:** Beginner. Part of the DynamoDB subject, part 1 of 2 on querying, after [[databases/engines/dynamodb/02-modelling-the-data-1|02 — Modelling the Data 1: One Table from Four Questions]]. Covers `GetItem`, `PutItem`, `UpdateItem` and `DeleteItem` by exact key, `Query` with key-condition slicing separated from filter expressions and each priced in items evaluated, whole-table `Scan` priced at $26$ evaluated for $2$ returned on the canonical seed, and per-read consistency choice. The exact-key ticket is folded from the former NoSQL reference §2.2, and the eventual-consistency-is-fine slice of §8.4 folded from the same former reference, both credited in plain text rather than linked because that file is deleted at merge; the §8.4 framing is corrected in-lesson, since strong reads are purchasable per read on the base table and LSI while GSIs stay eventually consistent only, so eventual is a default and a price, not the engine's fate. Written-not-run throughout: no Local image was present locally and nothing was pulled or installed, so evaluated and returned counts are Python-modelled in `scripts/diagrams/db_engines_dynamodb.py` and asserted before drawing, request JSON shapes follow the documented API, and page behaviour, GSI consistency in Local and capacity pricing are queued for the first live run.

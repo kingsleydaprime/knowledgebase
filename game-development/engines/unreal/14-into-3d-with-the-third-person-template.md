@@ -9,7 +9,7 @@ id: 72b0f74e-d480-4036-9e5b-0162a827354d
 ## Before you start
 <!-- bite: 6643323a-313a-44c7-8367-5a6fd2f4a5a0 -->
 
-You have shipped Rooftop Runner (lesson 13) and a working Unreal 5 install with the C++ toolchain. [[game-development/20-space-and-transforms|Core lesson 20]] covered 3D space; this lesson orients you in the template before we build on it.
+You have shipped Rooftop Runner ([[game-development/engines/unreal/13-shipping-rooftop-runner|lesson 13]]) and a working Unreal 5 install with the C++ toolchain. [[game-development/20-space-and-transforms|Core lesson 20]] covered 3D space; this lesson orients you in the template before we build on it.
 
 After this lesson you will be able to:
 
@@ -41,7 +41,7 @@ Market Maze gets a fresh project made from the **Third Person** template, so the
 ## Step 1: make the MarketMaze project
 <!-- bite: 071157eb-968c-423a-8e65-fc457ea2924f -->
 
-1. Unreal Project Browser → **Games → Third Person**. Blueprint (we add C++ in lesson 15 only if the builder wants it outside the project — the template is Blueprint), Desktop, Scalable quality. Name it `MarketMaze` (no spaces, as always) and create.
+1. Unreal Project Browser → **Games → Third Person**. Blueprint (we add C++ in [[game-development/engines/unreal/15-the-market-from-a-map|lesson 15]] only if the builder wants it outside the project — the template is Blueprint), Desktop, Scalable quality. Name it `MarketMaze` (no spaces, as always) and create.
 2. Open it. The template's own map loads: a grey checker floor, some ramps and a sky, built to show the mannequin off.
 
 **Done when** the Third Person template project opens on its demo map.
@@ -55,7 +55,7 @@ Press **Play**. Click in the viewport to capture the mouse, then:
 - **Mouse** — look around; the spring-arm camera swings behind the mannequin;
 - **Space** — jump (the template's JumpZVelocity and gravity, tuned for a human-scale body).
 
-Run up a ramp, jump off it, sprint across the checker floor. You are feeling lesson 15's gift: a character that already moves correctly in 3D.
+Run up a ramp, jump off it, sprint across the checker floor. You are feeling [[game-development/engines/unreal/15-the-market-from-a-map|lesson 15]]'s gift: a character that already moves correctly in 3D.
 
 **Done when** you have run, turned the camera, and jumped — all from the template, no code touched.
 
@@ -74,8 +74,8 @@ Open `ThirdPersonCharacter` (Content → Characters/Blueprints, under the templa
 <!-- bite: b39912a9-f2ce-4ab9-9b69-3e162e350090 -->
 
 1. **File → New Level → Empty Level**, save as `Content/Maps/L_Market`. This is Market Maze's map from now on.
-2. Add a **Cube**: Location $(0, 0, -50)$, Scale $(24, 20, 1)$ — a $2400 \times 2000$ cm slab (the market's $24 \times 20$ m, from lesson 15's map) with its top at $z = 0$.
-3. Drag in the template's `ThirdPersonCharacter` Blueprint. In its class defaults (Details on the Blueprint, Pawn section) tick **Auto Possess Player → Player 0** once, so every placed instance is the player's. Place this instance at $(-900, -700, 96)$ — capsule centre about a body-height above the floor over Ada's market spawn cell (lesson 15 computes the exact cell).
+2. Add a **Cube**: Location $(0, 0, -50)$, Scale $(24, 20, 1)$ — a $2400 \times 2000$ cm slab (the market's $24 \times 20$ m, from [[game-development/engines/unreal/15-the-market-from-a-map|lesson 15]]'s map) with its top at $z = 0$.
+3. Drag in the template's `ThirdPersonCharacter` Blueprint. In its class defaults (Details on the Blueprint, Pawn section) tick **Auto Possess Player → Player 0** once, so every placed instance is the player's. Place this instance at $(-900, -700, 96)$ — capsule centre about a body-height above the floor over Ada's market spawn cell ([[game-development/engines/unreal/15-the-market-from-a-map|lesson 15]] computes the exact cell).
 4. Save and press **Play**. Run around the bare slab, camera swinging behind you, jump, land.
 
 **Done when** the template character runs camera-relative on the new market floor in `L_Market`.
@@ -158,5 +158,5 @@ You're done when the template project exists, you can tour its character's compo
 <!-- bite: 6905fb6d-0e69-4a51-a3a8-414c81916b75 -->
 
 - **Not run yet:** written from memory of Unreal Engine 5 and not run, so template folder names may differ a little between versions and releases.
-- **Level:** intermediate. Lesson 14 of [[game-development/engines/unreal/index|Unreal Engine]].
+- **Level:** intermediate. Part of [[game-development/engines/unreal/index|Unreal Engine]].
 - **Written:** 2026-12-12.

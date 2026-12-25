@@ -9,7 +9,7 @@ id: b32333cf-b150-4fa1-b22d-308f34f7c9c3
 ## Before you start
 <!-- bite: a0f42ecf-03c1-4a30-8d5c-eb039b4331a8 -->
 
-You have lesson 08's project: animated-by-cube Ada running, jumping and framed by the following camera on the tile rooftops.
+You have [[game-development/engines/unreal/08-the-camera|lesson 08]]'s project: animated-by-cube Ada running, jumping and framed by the following camera on the tile rooftops.
 
 After this lesson you will be able to:
 
@@ -73,7 +73,7 @@ In `BP_Ada`:
 1. Delete the `Body` StaticMeshComponent.
 2. **Add → Paper Flipbook Component**, name it `Sprite`. Set **Flipbook** to `PB_Run`.
 3. Orient and align it:
-   - **Relative Rotation Roll ($x$)** $-90°$ — the tile map's rotation from lesson 07, laying the sprite's plane into the world $x$–$z$ plane facing the camera;
+   - **Relative Rotation Roll ($x$)** $-90°$ — the tile map's rotation from [[game-development/engines/unreal/07-the-level-as-a-tile-map|lesson 07]], laying the sprite's plane into the world $x$–$z$ plane facing the camera;
    - **Relative Location** $(0, 0, 2)$. The frame is 32 cm tall, centred on the component: its bottom sits 16 cm below centre, while the capsule's bottom is 14 cm below centre. Raising the sprite 2 cm puts her feet exactly on the capsule's feet. (The sign is $+2$ here where Godot used $-2$, because $z$ grows up in Unreal and down on Godot's screen.)
 4. Compile. The Character's built-in `Mesh` stays empty and hidden; `Sprite` is the visible body now.
 
@@ -207,5 +207,5 @@ You're done when Ada idles breathing, runs with legs moving, rises with the jump
 <!-- bite: 5cbeeb9d-a166-4118-afa7-24bf3b72a300 -->
 
 - **Not run yet:** written from memory of Unreal Engine 5 and not run, so Flipbook Editor names may differ a little between versions.
-- **Level:** beginner. Lesson 09 of [[game-development/engines/unreal/index|Unreal Engine]].
+- **Level:** beginner. Part of [[game-development/engines/unreal/index|Unreal Engine]].
 - **Written:** 2026-12-12.

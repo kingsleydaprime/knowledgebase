@@ -67,7 +67,7 @@ def simulates(mode: str) -> bool:
 ## Step 2: a reset(), and modes in main.py
 <!-- bite: c7c234b1-f36e-4591-9885-27698ec55f6e -->
 
-Everything you have built at startup so far — level, Ada, goats, puff-puff, flag, camera, animator, lives — moves into one `reset()` function inside `main.py`, so starting a new game is one call. The level itself is parsed once (lesson 07); `reset()` rebuilds the *state* from it:
+Everything you have built at startup so far — level, Ada, goats, puff-puff, flag, camera, animator, lives — moves into one `reset()` function inside `main.py`, so starting a new game is one call. The level itself is parsed once ([[game-development/libraries/pygame/07-the-level-as-a-grid|lesson 07]]); `reset()` rebuilds the *state* from it:
 
 ```python
 from modes import next_mode, simulates
@@ -90,7 +90,7 @@ def reset() -> None:
 reset()       # once at startup, so the title screen already has a world behind it
 ```
 
-(`start` and `flag_tile` are computed once, right after the level loads, as in lesson 09. `Puff` is your lesson-08 dataclass; `Box` comes from `collide.py`.)
+(`start` and `flag_tile` are computed once, right after the level loads, as in [[game-development/libraries/pygame/09-collisions-2|lesson 09]]. `Puff` is your lesson-08 dataclass; `Box` comes from `collide.py`.)
 
 ## Step 3: keys for the menu
 <!-- bite: 240eb53e-8f3e-4090-b821-8188fcfa957b -->
@@ -153,7 +153,7 @@ def update(dt: float) -> None:
     inp.end_step()          # always, every mode — see pitfall 2
 ```
 
-In `draw()`, after the HUD from lesson 11 (now `Lives 3   Puff-puff 2/6   12.4 s`), draw one message for every mode but playing, in screen coordinates as always:
+In `draw()`, after the HUD from [[game-development/libraries/pygame/11-the-camera|lesson 11]] (now `Lives 3   Puff-puff 2/6   12.4 s`), draw one message for every mode but playing, in screen coordinates as always:
 
 ```python
 messages = {
@@ -292,5 +292,5 @@ You're done when the game has a beginning, a pause and two endings, the tests pa
 ## About this lesson
 <!-- bite: f2989784-4008-48ba-8358-d30add871691 -->
 
-- **Level:** beginner. Lesson 16 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/16-screens-menus-and-the-hud/index|Canvas and Three.js 15]] with the same table and events.
+- **Level:** beginner. Part of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/16-screens-menus-and-the-hud/index|Canvas and Three.js 15]] with the same table and events.
 - **Written:** 2026-12-12.

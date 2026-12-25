@@ -161,5 +161,5 @@ You can say what the loader does with each kind of save, and write the v1 → v2
 ## About this lesson
 <!-- bite: b17e9529-627d-42b4-9563-b0df16bbb74b -->
 
-- **Level:** beginner. Core lesson 17 of [[game-development/index|Game Development]].
+- **Level:** beginner. A core lesson of [[game-development/index|Game Development]].
 - **Written:** 2026-12-09.

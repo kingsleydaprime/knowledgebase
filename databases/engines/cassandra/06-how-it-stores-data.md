@@ -32,12 +32,12 @@ Cassandra never overwrites a file to accept your write, so how do the commit log
 
 Think of the commit log as Mama's order pad by the phone: every order written in ink, in sequence, before the kitchen acts. The memtable is the day's ticket spike, tickets pinned in customer order as they arrive. When the spike fills, the tickets are copied in order into a bound ledger file, an SSTable, and a fresh spike is started. Compaction is the evening rebinding: ledgers merged into one clean ledger, struck-through tickets removed, duplicates kept only in their newest form.
 
-**Where the picture stops working.** Paper ledgers are rebound whole once. Cassandra compaction runs continuously in the background, in parts, while writes keep landing, and it may only drop a tombstone once every replica has seen the delete and the grace period has passed. The rebinding is a tenant in the same kitchen, competing for hands with service, which is lesson 09's operating problem.
+**Where the picture stops working.** Paper ledgers are rebound whole once. Cassandra compaction runs continuously in the background, in parts, while writes keep landing, and it may only drop a tombstone once every replica has seen the delete and the grace period has passed. The rebinding is a tenant in the same kitchen, competing for hands with service, which is [[databases/engines/cassandra/09-operating-it|lesson 09]]'s operating problem.
 
 ## Where we stopped
 <!-- bite: 7ec8d082-36cb-45f3-a55a-8d8790180fdb -->
 
-Lesson 05 ended with consistency levels counting acknowledgements across replicas and a lightweight transaction racing for the last portions. This lesson goes one level down, onto one node and one modelled table, `menu_by_vendor`, and follows those same portions writes into log, memory and files.
+[[databases/engines/cassandra/05-transactions-and-concurrency|Lesson 05]] ended with consistency levels counting acknowledgements across replicas and a lightweight transaction racing for the last portions. This lesson goes one level down, onto one node and one modelled table, `menu_by_vendor`, and follows those same portions writes into log, memory and files.
 
 ## Terms used in this lesson
 <!-- bite: c5a6d367-f0cf-466b-a005-ca715f967211 -->
@@ -52,9 +52,9 @@ Lesson 05 ended with consistency levels counting acknowledgements across replica
 ## 1. The write path: log first, memory second, file later
 <!-- bite: 7577f77d-cb1e-4da1-9cb1-578eb62c98ae -->
 
-The order matters and is testable. One `INSERT` or `UPDATE` appends its record to the commit log, applies the cells to the memtable, and only then is acknowledged at the chosen consistency level. After a crash, the commit log replays undflushed writes back into the memtable, so acknowledged writes survive even though no SSTable yet holds them. Reads check the memtable first, then SSTables newest to oldest, reconciling by timestamp as lesson 05 taught.
+The order matters and is testable. One `INSERT` or `UPDATE` appends its record to the commit log, applies the cells to the memtable, and only then is acknowledged at the chosen consistency level. After a crash, the commit log replays undflushed writes back into the memtable, so acknowledged writes survive even though no SSTable yet holds them. Reads check the memtable first, then SSTables newest to oldest, reconciling by timestamp as [[databases/engines/cassandra/05-transactions-and-concurrency|lesson 05]] taught.
 
-Memory is the model's fiction made useful: the numbers in the worked examples use small modelled byte sizes so the accounting fits on one page. On a real node the memtable flush threshold is a configured size per table, the commit log lives on its own disks in a well-run deployment, and `nodetool` reports both. Lesson 09 turns those instruments on.
+Memory is the model's fiction made useful: the numbers in the worked examples use small modelled byte sizes so the accounting fits on one page. On a real node the memtable flush threshold is a configured size per table, the commit log lives on its own disks in a well-run deployment, and `nodetool` reports both. [[databases/engines/cassandra/09-operating-it|Lesson 09]] turns those instruments on.
 
 ## 2. Flushes make SSTables, and SSTables are never edited
 <!-- bite: 158442f8-4501-40ff-a32e-984240f6f789 -->
@@ -64,7 +64,7 @@ When a memtable fills, Cassandra freezes it, writes one SSTable for that table i
 ## 3. Compaction strategies: size-tiered and leveled
 <!-- bite: d6862ff2-f573-4aa7-a211-22bf7698a835 -->
 
-Two strategies dominate practice. Size-tiered compaction groups SSTables of similar size and merges them, the long-standing default posture: cheap writes, paid for in read amplification while several same-size files coexist and in extra space, since a merge needs room for inputs and output. Leveled compaction keeps SSTables in non-overlapping size bands per level, so a key lives in at most one file per level: reads get cheaper and steadier, paid for in more rewrite work. Either way, compaction drops a tombstone only when the delete has had its grace period on every replica, the `gc_grace_seconds` horizon lesson 07 meets again in repair: drop it sooner and a lagging replica can resurrect the deleted row from its older copy when it rejoins.
+Two strategies dominate practice. Size-tiered compaction groups SSTables of similar size and merges them, the long-standing default posture: cheap writes, paid for in read amplification while several same-size files coexist and in extra space, since a merge needs room for inputs and output. Leveled compaction keeps SSTables in non-overlapping size bands per level, so a key lives in at most one file per level: reads get cheaper and steadier, paid for in more rewrite work. Either way, compaction drops a tombstone only when the delete has had its grace period on every replica, the `gc_grace_seconds` horizon [[databases/engines/cassandra/07-replication-and-scaling|lesson 07]] meets again in repair: drop it sooner and a lagging replica can resurrect the deleted row from its older copy when it rejoins.
 
 Compaction also compresses. Sorted immutable files compress well, and Cassandra compresses SSTable chunks by default posture; the modelled bytes in this lesson are uncompressed teaching bytes, labelled so, because the accounting lesson survives compression unchanged.
 
@@ -73,7 +73,7 @@ Compaction also compresses. Sorted immutable files compress well, and Cassandra 
 
 **Formula.** Every acknowledged write touches the commit log once and the memtable once before any file exists for it: log records $=$ writes, memtable cells $=$ writes until the first flush.
 
-**Knowns:** the modelled menu receives three writes with no flush between them: Jollof falls to 17 portions, Suya rises to 9 after the lesson 05 race, and Fried rice is deleted.
+**Knowns:** the modelled menu receives three writes with no flush between them: Jollof falls to 17 portions, Suya rises to 9 after the [[databases/engines/cassandra/05-transactions-and-concurrency|lesson 05]] race, and Fried rice is deleted.
 
 **Want:** commit log records, memtable cells held, and SSTables written $= ?$
 
@@ -143,17 +143,17 @@ The tombstone and its older Fried rice copy leave together in this model, which 
 <!-- bite: 6cbe675a-3546-423b-99d6-76bb9be2e620 -->
 
 1. **Expecting deletes to free space.** Deletes write tombstones. Space returns only when compaction merges every older copy away and the grace conditions hold, worked example 3.
-2. **Treating the commit log as a backup.** It is replay material for unflushed writes, recycled after flush. Lesson 08 is backups.
-3. **Reading counters or file lists immediately after a flush and calling them settled.** Compaction and statistics trail the write path; lesson 09 quotes windows with its numbers.
+2. **Treating the commit log as a backup.** It is replay material for unflushed writes, recycled after flush. [[databases/engines/cassandra/08-backups-and-recovery|Lesson 08]] is backups.
+3. **Reading counters or file lists immediately after a flush and calling them settled.** Compaction and statistics trail the write path; [[databases/engines/cassandra/09-operating-it|lesson 09]] quotes windows with its numbers.
 4. **Filling disks and compacting anyway.** A merge can need room for inputs and output at once. Headroom is an operating requirement, not slack to tune away.
 5. **Choosing a compaction strategy by fashion.** Size-tiered spends reads and space to save writes; leveled spends writes to save reads. The workload decides, section 3.
-6. **Dropping tombstones early in your head.** The modelled merge drops one only after grace and replica agreement. Premature drops resurrect deleted rows, which repair in lesson 07 must then fight again.
+6. **Dropping tombstones early in your head.** The modelled merge drops one only after grace and replica agreement. Premature drops resurrect deleted rows, which repair in [[databases/engines/cassandra/07-replication-and-scaling|lesson 07]] must then fight again.
 
 ## Limits: where this storage bends
 <!-- bite: ed22ede4-f8aa-422a-a00b-ec8ba26c571e -->
 
 - **Reads pay for layers.** Bloom filters bound point reads, but wide partition reads still reconcile cells across memtable and files.
-- **Compaction competes with service.** Background merges share disk and CPU with foreground writes and reads, and fall behind visibly when write inflow outruns them, lesson 09.
+- **Compaction competes with service.** Background merges share disk and CPU with foreground writes and reads, and fall behind visibly when write inflow outruns them, [[databases/engines/cassandra/09-operating-it|lesson 09]].
 - **Old versions linger by design.** Space amplification between compactions is normal operating state, counted at 2.7 before the modelled merge.
 - **Compression and real sizes are node-shaped.** Modelled bytes here are uncompressed teaching units; a live node's numbers depend on its compression settings and data, queued for the live run.
 
@@ -284,4 +284,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 759b0d81-e70d-4df7-896b-4fd5e9a9a1df -->
 
-**Level:** Intermediate. Lesson 06 of the Cassandra subject. Covers the commit log and memtable write path, flushes producing immutable SSTables, layered reads with bloom filters, tombstones, and size-tiered versus leveled compaction accounted at 540 to 200 modelled bytes on the menu table. The LSM theory is credited to and linked from [[databases/15-lsm-trees-1|LSM Trees]] in the databases subject; this lesson teaches Cassandra's per-table machinery only. Folded in part from the former NoSQL reference section 5.1's write-optimised summary, credited here. **Written, not run:** no flush or compaction was observed on a server while writing; byte sizes are uncompressed teaching models asserted in the diagram script, and observing real SSTables, `nodetool compactionstats` and tombstone drop timing is queued for the live run.
+**Level:** Intermediate. Part of the Cassandra subject. Covers the commit log and memtable write path, flushes producing immutable SSTables, layered reads with bloom filters, tombstones, and size-tiered versus leveled compaction accounted at 540 to 200 modelled bytes on the menu table. The LSM theory is credited to and linked from [[databases/15-lsm-trees-1|LSM Trees]] in the databases subject; this lesson teaches Cassandra's per-table machinery only. Folded in part from the former NoSQL reference section 5.1's write-optimised summary, credited here. **Written, not run:** no flush or compaction was observed on a server while writing; byte sizes are uncompressed teaching models asserted in the diagram script, and observing real SSTables, `nodetool compactionstats` and tombstone drop timing is queued for the live run.

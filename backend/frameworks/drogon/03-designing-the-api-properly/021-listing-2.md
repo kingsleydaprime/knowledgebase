@@ -451,4 +451,4 @@ We added two indexes and said they'd help. We never checked. With forty orders e
 <!-- bite: 58f8ddac-0c7a-4732-a3cc-94c565ce299b -->
 
 - **Not run yet:** written on 2026-12-22 from the Drogon 1.9.14 source (`Utilities.cc`, where `base64Decode` skips unknown characters and reads both alphabets; `PgConnection.h`, where every error code starting with 22 becomes a `DataException`). Still to check: the code compiles, no order repeats across pages, `cursor=abc` gives `bad-cursor`, and migration 004 applies. The numbers are asserted in `scripts/diagrams/drogon_batch4.py`.
-- **Level:** Intermediate. Lesson 021 of [[backend/frameworks/drogon/index|Drogon]]. Covers where page numbers skip orders, cursor pagination, and indexes.
+- **Level:** Intermediate. Part of [[backend/frameworks/drogon/index|Drogon]]. Covers where page numbers skip orders, cursor pagination, and indexes.

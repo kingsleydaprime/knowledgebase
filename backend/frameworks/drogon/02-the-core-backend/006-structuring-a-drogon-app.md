@@ -9,7 +9,7 @@ id: 0184ebb8-85ac-4a73-a3dd-a2500b7434a0
 ## Before you start
 <!-- bite: 96cec1d0-85f9-46e8-a5d3-1174c5be7236 -->
 
-You should already have lesson 005's chain running: eight operations pinned at $8$, writes refused without the staff key, and the three answer doors named.
+You should already have [[backend/frameworks/drogon/02-the-core-backend/005-middleware|lesson 005]]'s chain running: eight operations pinned at $8$, writes refused without the staff key, and the three answer doors named.
 
 After this lesson you will be able to:
 
@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 **Structuring is deciding which file owns which knowledge, so a change lands in exactly one place.** The controller owns HTTP knowledge: methods, paths, headers, statuses, JSON in and out. The service owns the menu's rules: what "specials" means, how a patch merges, which absence is a 404-shaped fact. The store owns the dishes themselves: the list, the next id, and the lock that makes sharing it safe. The composition root (`main.cpp`) owns assembly: filters registered, root handlers registered, listener named, server started — in that order, all before `run()`.
 
-The discipline that makes the split worth drawing: **HTTP vocabulary stops at the controller.** Below it, no `HttpRequestPtr`, no status constants, no JSON — the service returns dishes and `std::optional` absences, and the controller translates. Lesson 004's one file knew everything; after this lesson each file knows one thing, and the worked examples recount the cost of proving it: files grow, operations do not move.
+The discipline that makes the split worth drawing: **HTTP vocabulary stops at the controller.** Below it, no `HttpRequestPtr`, no status constants, no JSON — the service returns dishes and `std::optional` absences, and the controller translates. [[backend/frameworks/drogon/02-the-core-backend/004-routing|Lesson 004]]'s one file knew everything; after this lesson each file knows one thing, and the worked examples recount the cost of proving it: files grow, operations do not move.
 
 ## Think of it like this
 <!-- bite: e2a22940-5475-4d67-a879-c4cdb422df53 -->
@@ -35,13 +35,13 @@ Think of a restaurant kitchen divided by station. The pass window is where order
 ## Where we stopped
 <!-- bite: 71ec7976-7df5-4648-992b-2dbf11c054c5 -->
 
-Remember lesson 005? The chain refused strangers' writes and logged every matched request. Look at the project with fresh eyes:
+Remember [[backend/frameworks/drogon/02-the-core-backend/005-middleware|lesson 005]]? The chain refused strangers' writes and logged every matched request. Look at the project with fresh eyes:
 
 1. `MenuController.cpp` holds the seed list, the next id, six handlers, the filter rules' neighbours and every JSON shape — one file, four jobs.
 2. `main.cpp` holds assembly and the two root handlers, which is fine, and will stay fine.
 3. The store is a function-local static with no lock, shared by whichever event loops call it.
 
-Three smells, one remedy each: the store gets its own files and a lock, the rules move down into a service, and the controller shrinks to translation. Lesson 007 then replaces the one remaining smell — where the service object itself comes from.
+Three smells, one remedy each: the store gets its own files and a lock, the rules move down into a service, and the controller shrinks to translation. [[backend/frameworks/drogon/02-the-core-backend/007-wiring-dependencies|Lesson 007]] then replaces the one remaining smell — where the service object itself comes from.
 
 ## Terms used in structuring
 <!-- bite: 2aeda4ca-301e-47df-a23f-0eef88cae0ab -->
@@ -50,13 +50,13 @@ Three smells, one remedy each: the store gets its own files and a lock, the rule
 2. **Controller**: The HTTP-speaking layer: route declarations, request reading, response building, status codes. It delegates every rule downward and owns no rule itself.
 3. **Service**: The rules layer: specials means under 1500, a patch merges only sent fields, an absent dish is an absence. It speaks in plain C++ values — dishes, optionals, booleans — and never in HTTP.
 4. **Store (repository)**: The data layer: the list itself, the next id, the lock. It copies values out and takes values in, so no caller ever holds the list itself.
-5. **Composition root**: Where objects are assembled and wired before the server starts — here, `main.cpp`'s registrations plus the listener lines. Everything the running app *is* gets decided there and in the one service accessor (step 3, replaced properly in lesson 007).
+5. **Composition root**: Where objects are assembled and wired before the server starts — here, `main.cpp`'s registrations plus the listener lines. Everything the running app *is* gets decided there and in the one service accessor (step 3, replaced properly in [[backend/frameworks/drogon/02-the-core-backend/007-wiring-dependencies|lesson 007]]).
 6. **App versus server**: The built app is everything registered before `run()`; the server is the listening process `run()` starts. Code before `run()` can be read and checked without a port; code after it never executes until the process ends.
 
 ## Step 1: the shapes and the store
 <!-- bite: f6c0be0d-b8a9-4619-b2a8-1f6738341da6 -->
 
-Create `src/menu/Dish.h` (the data shapes, plain C++ with no framework include at all) and the store pair. Note the patch shape: three `has*` flags beside the values, because the service must tell "field not sent" from "field sent" — the membership test that lesson 004 did against the JSON body now happens in the controller, once, and arrives here as data:
+Create `src/menu/Dish.h` (the data shapes, plain C++ with no framework include at all) and the store pair. Note the patch shape: three `has*` flags beside the values, because the service must tell "field not sent" from "field sent" — the membership test that [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]] did against the JSON body now happens in the controller, once, and arrives here as data:
 
 ```cpp
 // src/menu/Dish.h
@@ -192,7 +192,7 @@ Every method locks, copies out, and touches nothing outside the class. That is t
 ## Step 2: the service, holding the rules
 <!-- bite: e97dd063-b99c-4bde-8c6d-e5f3332ddfd1 -->
 
-Create the service pair. Every rule from lesson 004 lives here now, stated over plain values: the available filter takes a `std::optional<bool>` (no query text below this line), specials is the under-1500 test, and a patch merges only the fields whose `has*` flag is set, then writes the result back through the store:
+Create the service pair. Every rule from [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]] lives here now, stated over plain values: the available filter takes a `std::optional<bool>` (no query text below this line), specials is the under-1500 test, and a patch merges only the fields whose `has*` flag is set, then writes the result back through the store:
 
 ```cpp
 // src/menu/MenuService.h
@@ -290,7 +290,7 @@ Absence travels as `std::nullopt` — the service never invents a status code fo
 ## Step 3: the thin controller, and the shared responses
 <!-- bite: 139e7f65-bc44-476c-81be-e617feca1673 -->
 
-Create `src/shared/Responses.h` — the two translations every handler needs, written once: dish to JSON, absence to a 404. Then replace `MenuController.cpp` wholesale with the thin version. The header keeps lesson 004's macro list and declarations unchanged (the routes did not move); only the bodies shrink to delegation:
+Create `src/shared/Responses.h` — the two translations every handler needs, written once: dish to JSON, absence to a 404. Then replace `MenuController.cpp` wholesale with the thin version. The header keeps [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]]'s macro list and declarations unchanged (the routes did not move); only the bodies shrink to delegation:
 
 ```cpp
 // src/shared/Responses.h
@@ -487,14 +487,14 @@ drogon::Task<> MenuController::removeDish(
 }
 ```
 
-Read one handler end to end (`changeDish` is the longest): read the body into a plain shape, call the service once, translate the optional, answer. That is the controller's whole job, six times. The `menuService()` accessor at the top is a labelled smell — a process-wide static seam, exactly what lesson 007's composition root replaces with explicit wiring. It is kept visible here so the replacement has something honest to replace.
+Read one handler end to end (`changeDish` is the longest): read the body into a plain shape, call the service once, translate the optional, answer. That is the controller's whole job, six times. The `menuService()` accessor at the top is a labelled smell — a process-wide static seam, exactly what [[backend/frameworks/drogon/02-the-core-backend/007-wiring-dependencies|lesson 007]]'s composition root replaces with explicit wiring. It is kept visible here so the replacement has something honest to replace.
 
-**Done when** the shared header and the new controller file exist, lesson 004's handler-thick implementation is gone, and you can trace `changeDish`'s one service call from body shape to answer.
+**Done when** the shared header and the new controller file exist, [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]]'s handler-thick implementation is gone, and you can trace `changeDish`'s one service call from body shape to answer.
 
 ## Step 4: the composition root, and the final build file
 <!-- bite: 3ecccef7-57ca-4a51-8b72-28c2d1d0fbd4 -->
 
-Replace `src/main.cpp` with the assembled program — filters first (logger, then guard, lesson 005's order), then the two root handlers, then the listener lines, then `run()`. Replace `CMakeLists.txt` with the version below, which adds the two new translation units and puts `src/` on the include path so `"menu/..."`, `"filters/..."` and `"shared/..."` resolve (the header-only files need no build line):
+Replace `src/main.cpp` with the assembled program — filters first (logger, then guard, [[backend/frameworks/drogon/02-the-core-backend/005-middleware|lesson 005]]'s order), then the two root handlers, then the listener lines, then `run()`. Replace `CMakeLists.txt` with the version below, which adds the two new translation units and puts `src/` on the include path so `"menu/..."`, `"filters/..."` and `"shared/..."` resolve (the header-only files need no build line):
 
 ```cpp
 // src/main.cpp
@@ -555,7 +555,7 @@ target_include_directories(mama-put-api PRIVATE src)
 target_link_libraries(mama-put-api PRIVATE Drogon::Drogon)
 ```
 
-Build, run, and re-run lesson 004's whole curl set — with the staff key now required on writes, because lesson 005's guard is part of the assembled app:
+Build, run, and re-run [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]]'s whole curl set — with the staff key now required on writes, because [[backend/frameworks/drogon/02-the-core-backend/005-middleware|lesson 005]]'s guard is part of the assembled app:
 
 ```bash
 cmake --build build
@@ -571,7 +571,7 @@ curl -X PATCH http://localhost:8080/menu/2 -H "X-Staff-Key: demo-staff-key" \
 curl -i -X DELETE http://localhost:8080/menu/3 -H "X-Staff-Key: demo-staff-key"
 ```
 
-**Done when** every answer matches lesson 004's set (counts $3/2/1$ on the reads, 201 with `Location` on the create, the merge on PATCH, 204 on DELETE), now arriving through the layers and the chain together.
+**Done when** every answer matches [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]]'s set (counts $3/2/1$ on the reads, 201 with `Location` on the create, the merge on PATCH, 204 on DELETE), now arriving through the layers and the chain together.
 
 ## Step 5: recount both numbers, and audit the boundary
 <!-- bite: bd3fee86-8523-475e-9f8f-322b1d6e91d9 -->
@@ -640,7 +640,7 @@ Count the statements in `main.cpp` on each side of `run()`:
 | At `run()` (the server starts) | the listener call chain | $1$ |
 | After `run()` | `return 0` — reached only when the server stops | $1$ |
 
-The controller's $6$ operations are declared by the macro list in its header, registered by the framework when the program links — part of "the app" even though no line in `main` names them, which is why the operation audit in step 5 greps the header instead of trusting `main`. Total accounted: $4$ assembly lines $+$ $6$ declared operations $= 10$ declarations, of which the pin counts the $6 + 2$ operations and the filters count $0$ — the same numbers as lessons 004 and 005, now visible as a shape.
+The controller's $6$ operations are declared by the macro list in its header, registered by the framework when the program links — part of "the app" even though no line in `main` names them, which is why the operation audit in step 5 greps the header instead of trusting `main`. Total accounted: $4$ assembly lines $+$ $6$ declared operations $= 10$ declarations, of which the pin counts the $6 + 2$ operations and the filters count $0$ — the same numbers as [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]] and [[backend/frameworks/drogon/02-the-core-backend/005-middleware|lesson 005]], now visible as a shape.
 
 ## Seeing app and server apart
 <!-- bite: 581f8421-69cc-4e32-9791-e1d249ff65e4 -->
@@ -661,7 +661,7 @@ The store's `list()` returns a copy. Predict, then check the counts in a scratch
 | Caller pushes a fake dish into its copy | $1$ | $3$ |
 | Next real `list()` | $1$ | $3$, ids $[1, 2, 3]$ |
 
-Copy-out costs a copy per call — $3$ dishes today, real money at $500{,}000$ rows, which is the data lessons' problem to price — and buys the invariant that no caller can mutate the store except through its five methods. The pin does not feel it; the thread story does, and lesson 004's unlocked static is precisely what this replaces.
+Copy-out costs a copy per call — $3$ dishes today, real money at $500{,}000$ rows, which is the data lessons' problem to price — and buys the invariant that no caller can mutate the store except through its five methods. The pin does not feel it; the thread story does, and [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]]'s unlocked static is precisely what this replaces.
 
 ## The C++ in this lesson
 <!-- bite: 1f969634-6a1a-4f6c-966a-3d80ee4c4bf2 -->
@@ -669,9 +669,9 @@ Copy-out costs a copy per call — $3$ dishes today, real money at $500{,}000$ r
 1. **`std::lock_guard<std::mutex>`**: RAII for locks — the constructor locks, the destructor unlocks, on every return path including exceptions. Every store method is one guard long; there is no unlock to forget. `mutex_` is `mutable` so the read methods can lock it while being `const`.
 2. **`std::optional<Dish>`**: A value that may be absent, with `has_value()` and `value()` as its only doors. Absence is a *result*, not an error code and not a null pointer — the service returns it, the controller translates it, once, in `shared::dishNotFound()`.
 3. **Value shapes (`Dish`, `NewDish`, `DishChanges`)**: Plain structs with no behaviour. `DishChanges`' `has*` flags are the type-level version of "field not sent": the JSON membership test happened in the controller and arrived at the service as data.
-4. **`explicit MenuService(MenuStore &store)`**: The constructor takes the store by reference and refuses implicit conversion into a service. Who owns the store stays visible at the one construction site — lesson 007 builds that site properly.
+4. **`explicit MenuService(MenuStore &store)`**: The constructor takes the store by reference and refuses implicit conversion into a service. Who owns the store stays visible at the one construction site — [[backend/frameworks/drogon/02-the-core-backend/007-wiring-dependencies|lesson 007]] builds that site properly.
 5. **Header-only helpers in a namespace (`shared::dishJson`)**: Small translations with no state, written `inline` in the header so every includer gets its own copy of the code and the linker never sees a duplicate. The namespace keeps the shared vocabulary from colliding with the feature's.
-6. **The accessor-static seam (`menuService()`)**: A function-local static pair giving one process-wide service. It is the honest minimum for this lesson — and a labelled debt, because statics like it are why tests reach for globals. Lesson 007 is its replacement.
+6. **The accessor-static seam (`menuService()`)**: A function-local static pair giving one process-wide service. It is the honest minimum for this lesson — and a labelled debt, because statics like it are why tests reach for globals. [[backend/frameworks/drogon/02-the-core-backend/007-wiring-dependencies|Lesson 007]] is its replacement.
 
 ## Common pitfalls and traps
 <!-- bite: 53e6d861-fcee-44d3-bf46-52bb0527ee93 -->
@@ -796,7 +796,7 @@ Try each one before you open the answer.
 ## Practice — independent task
 <!-- bite: dccf8a3f-c3fe-4577-a7a9-a35c81d399e5 -->
 
-Build the orders feature folder from lesson 004's practice, now in layers: create `src/orders/` with `Order.h` (the order shape plus its changes shape), an orders store pair (seeded empty, next id $1$), an orders service pair (the dish-existence rule, the pending-to-ready status change), and an orders controller pair declaring the same three operations — POST `/orders`, GET `/orders/{orderId}`, PATCH `/orders/{orderId}/status` — through the shared responses pattern (an order-not-found helper beside the dish one). Add the new `.cpp` files to the build, register nothing in `main.cpp` beyond what the macro list does automatically, and re-run step 5's greps over the new folder.
+Build the orders feature folder from [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]]'s practice, now in layers: create `src/orders/` with `Order.h` (the order shape plus its changes shape), an orders store pair (seeded empty, next id $1$), an orders service pair (the dish-existence rule, the pending-to-ready status change), and an orders controller pair declaring the same three operations — POST `/orders`, GET `/orders/{orderId}`, PATCH `/orders/{orderId}/status` — through the shared responses pattern (an order-not-found helper beside the dish one). Add the new `.cpp` files to the build, register nothing in `main.cpp` beyond what the macro list does automatically, and re-run step 5's greps over the new folder.
 
 **Done when** you can create an order with the key, fetch it, mark it ready, fetch it again to see `ready`, state both recounts — $12 + 7 = 19$ files and $8 + 3 = 11$ operations ($6$ reads, $5$ writes) — and show a clean vocabulary grep for the new service and store.
 
@@ -823,12 +823,12 @@ mama-put-api/
         └── MenuController.cpp  ← translation only; if you did the Practice, src/orders/ too
 ```
 
-Twelve files on the main track, $8$ operations pinned, $0$ HTTP vocabulary below the controller. The one labelled seam left is `menuService()`'s static accessor — lesson 007 wires it properly.
+Twelve files on the main track, $8$ operations pinned, $0$ HTTP vocabulary below the controller. The one labelled seam left is `menuService()`'s static accessor — [[backend/frameworks/drogon/02-the-core-backend/007-wiring-dependencies|lesson 007]] wires it properly.
 
 ## Tradeoffs, limits and extensions
 <!-- bite: fea559cd-4053-4a11-8462-814dc832e755 -->
 
-Copy-out is the deliberate first choice at this scale: $3$ dishes copied per call is nothing, and the lock-plus-copy invariant is what makes a multi-loop server safe to share a store with. The same choice at $500{,}000$ orders is real money per request, which is why the data lessons price row-mapping and connection pools before anyone optimises a copy that small numbers made free. The accessor-static seam is the other deliberate debt: explicit wiring in `main` is lesson 007's work, and keeping the seam visible in one annotated function is what makes that lesson a replacement instead of a rewrite. The macro list itself is Drogon's declaration style — compact at six operations, and the place to watch when the count reaches the dozens in Part 2.
+Copy-out is the deliberate first choice at this scale: $3$ dishes copied per call is nothing, and the lock-plus-copy invariant is what makes a multi-loop server safe to share a store with. The same choice at $500{,}000$ orders is real money per request, which is why the data lessons price row-mapping and connection pools before anyone optimises a copy that small numbers made free. The accessor-static seam is the other deliberate debt: explicit wiring in `main` is [[backend/frameworks/drogon/02-the-core-backend/007-wiring-dependencies|lesson 007]]'s work, and keeping the seam visible in one annotated function is what makes that lesson a replacement instead of a rewrite. The macro list itself is Drogon's declaration style — compact at six operations, and the place to watch when the count reaches the dozens in Part 2.
 
 ## Before moving on
 <!-- bite: 3e05d47e-9f61-41d3-8fdd-6aa7b1ed0c7b -->
@@ -847,6 +847,6 @@ You can split a feature into shapes, store, service and controller, keep HTTP vo
 ## About this lesson
 <!-- bite: 84e9a336-a879-4395-962f-21624a5aafca -->
 
-- **Not run against real Drogon yet:** every file printed in full here (and in steps 1–4) was extracted from this lesson text and compiled in scratch against hand-written fake Drogon headers, then exercised by a harness main calling the controller handlers and the store/service directly (seed counts $3$, specials $[2]$, create id $4$, the worked-example-2 patch, copy-out, the lock paths in a threaded smoke). What the fake cannot prove is queued in LIVE entry 172: the macro list's real registration effect (step 5's grep counts declarations, and whether the framework registers them as read is a live item), `addFilter` order semantics from lesson 005, and the header include-path behaviour of a real configure. The file and operation recounts ($12$ files, pin $8$; $19$ and $11$ with the practice feature) are modelled in `scripts/diagrams/drogon_batch1.py`, asserted before drawing.
-- **Level:** Beginner. Lesson 006 of [[backend/frameworks/drogon/index|Drogon]]: feature folders, controller/service/store layers, the composition root, and the app-versus-server line.
-- **Sources:** this stub's topic list (feature folders, routes, services and repositories, app versus server), the index's structuring line, lessons 004–005's route table, pin and filter chain, and the sibling structuring lessons for the recount-and-audit shape.
+- **Not run against real Drogon yet:** every file printed in full here (and in steps 1–4) was extracted from this lesson text and compiled in scratch against hand-written fake Drogon headers, then exercised by a harness main calling the controller handlers and the store/service directly (seed counts $3$, specials $[2]$, create id $4$, the worked-example-2 patch, copy-out, the lock paths in a threaded smoke). What the fake cannot prove is queued in LIVE entry 172: the macro list's real registration effect (step 5's grep counts declarations, and whether the framework registers them as read is a live item), `addFilter` order semantics from [[backend/frameworks/drogon/02-the-core-backend/005-middleware|lesson 005]], and the header include-path behaviour of a real configure. The file and operation recounts ($12$ files, pin $8$; $19$ and $11$ with the practice feature) are modelled in `scripts/diagrams/drogon_batch1.py`, asserted before drawing.
+- **Level:** Beginner. Part of [[backend/frameworks/drogon/index|Drogon]]: feature folders, controller/service/store layers, the composition root, and the app-versus-server line.
+- **Sources:** this stub's topic list (feature folders, routes, services and repositories, app versus server), the index's structuring line, [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]]–[[backend/frameworks/drogon/02-the-core-backend/005-middleware|lesson 005]]'s route table, pin and filter chain, and the sibling structuring lessons for the recount-and-audit shape.

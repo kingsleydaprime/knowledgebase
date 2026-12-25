@@ -195,7 +195,7 @@ rainy Saturday: 77 plates
 ## Step 3: did it find the rule?
 <!-- bite: 6d3f9ddf-1a86-4213-b329-aa9dddfc7376 -->
 
-Now compare it with the hidden rule in `make_data.py`: $+25$ at weekends, $-15$ for rain, $+20$ in payday week. **The model found the rule!** Nobody told it; it worked it out from 731 days. It's not exact ($25.3$ rather than 25) because of the luck added to each day, but it's much closer than the grouping in lesson 09, which said rain costs 16. Grouping mixed rain up with other things: by chance, the rainy days in this data include slightly fewer weekends and paydays than the dry days, so rainy days look a little worse than rain alone makes them. The model looks at all three features together, so it can separate them.
+Now compare it with the hidden rule in `make_data.py`: $+25$ at weekends, $-15$ for rain, $+20$ in payday week. **The model found the rule!** Nobody told it; it worked it out from 731 days. It's not exact ($25.3$ rather than 25) because of the luck added to each day, but it's much closer than the grouping in [[machine-learning/01-foundations-of-ml/09-the-ml-toolkit/index|lesson 09]], which said rain costs 16. Grouping mixed rain up with other things: by chance, the rainy days in this data include slightly fewer weekends and paydays than the dry days, so rainy days look a little worse than rain alone makes them. The model looks at all three features together, so it can separate them.
 
 The starting number, 67.2, is the 60 from the rule plus the average growth over the two years. And the rainy Saturday: $67.2 + 25.3 - 15.6 = 76.9$, which rounds to **77**.
 
@@ -225,7 +225,7 @@ These four cause most of the errors you'll meet in your first week.
 1. **Single brackets for X.** `df["rained"]` is a column, not a table. Use `df[["rained"]]`. The error says `Expected 2D array, got 1D array instead`.
 2. **Predicting before fitting.** `NotFittedError`. Call `fit` first.
 3. **Different columns at predict time.** If X had `weekend, rained, payday_week`, the new rows need the same names in the same order. scikit-learn warns or fails if they don't match.
-4. **Testing on the days it learned from.** Our script predicted a new day, but we never checked how good the model is on days it **hasn't** seen. A model can look perfect on its own training data and fail on tomorrow. Lesson 11 fixes this.
+4. **Testing on the days it learned from.** Our script predicted a new day, but we never checked how good the model is on days it **hasn't** seen. A model can look perfect on its own training data and fail on tomorrow. [[machine-learning/01-foundations-of-ml/11-scikit-learn-2/index|Lesson 11]] fixes this.
 
 ## Practice: predict by hand, then check
 <!-- bite: d44c491f-15db-4137-bbcb-03f370028972 -->
@@ -278,7 +278,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   `fit`, then `predict`. Because every model shares this interface, swapping algorithms is a one-line change, as lesson 11 shows.
+   `fit`, then `predict`. Because every model shares this interface, swapping algorithms is a one-line change, as [[machine-learning/01-foundations-of-ml/11-scikit-learn-2/index|lesson 11]] shows.
 
    </details>
 

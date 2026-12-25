@@ -605,4 +605,4 @@ But all of this assumes that requests come politely, one at a time, from our own
 <!-- bite: 4aa16eb4-07d4-4c2f-9e09-13ce1dd4668a -->
 
 - **Run:** 2026-12-24, on Spring Boot 4.2.1, Java 21.0.13 and PostgreSQL 18.6. All the tests pass. Every order route was called without a login, as Ada, Bayo, staff and admin, and the answers shown are from a real run. We removed the owner check, the scoped list, the hidden field and the cancelled refresh tokens on purpose, and the checks noticed each one. Practice task 1 was run too; tasks 2 and 3 were not.
-- **Level:** Intermediate. Lesson 31, part 2 of 2 on authorization, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers ownership checks in services that demand the actor, scoped lists, choosing between 401, 403 and 404, changing roles safely, and fields that only some people see.
+- **Level:** Intermediate. Part 2 of 2 on authorization, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers ownership checks in services that demand the actor, scoped lists, choosing between 401, 403 and 404, changing roles safely, and fields that only some people see.

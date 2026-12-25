@@ -26,7 +26,7 @@ Turn the camera 90 degrees with Q, then press W. Should Ada walk north on the ma
 <!-- bite: 98577dc5-938a-4ccd-81c4-08e877258a9f -->
 
 1. **Camera-relative**: Camera-relative movement means the keys mean directions *on screen* — W is away from the camera, D is to its right — whatever the camera's yaw. The map doesn't care which way is north; the player does.
-2. **Forward/right of a yaw**: At yaw 0 the camera looks along −z and its right is +x. Turning the yaw rotates both compass directions by the same angle (`vec3_forward_of`/`vec3_right_of`, lesson 21).
+2. **Forward/right of a yaw**: At yaw 0 the camera looks along −z and its right is +x. Turning the yaw rotates both compass directions by the same angle (`vec3_forward_of`/`vec3_right_of`, [[game-development/libraries/raylib/21-transforms-with-raymath|lesson 21]]).
 3. **Facing yaw**: The yaw that turns a model built facing −z to face along a direction: $\text{atan2}(-x, -z)$ in degrees. Facing +x is yaw −90; facing −z is yaw 0.
 4. **Normalised diagonal**: W+D unnormalised is $(\sqrt2)$ times too fast — the vector (0.7071, 0, −0.7071) is the fix: same direction, unit length.
 
@@ -87,7 +87,7 @@ float controller_facing_yaw(Vec3 dir) {
 }
 ```
 
-The whole idea is one sentence: *right × ix + forward × iz*, then normalise. No keys gives the zero vector, and `vec3_normalize` makes that safe (lesson 21's pitfall, paying rent).
+The whole idea is one sentence: *right × ix + forward × iz*, then normalise. No keys gives the zero vector, and `vec3_normalize` makes that safe ([[game-development/libraries/raylib/21-transforms-with-raymath|lesson 21]]'s pitfall, paying rent).
 
 ![Camera-relative movement: the same keys, turned with the camera — W is always away from you](../../images/gd3-camera-relative.svg)
 
@@ -185,7 +185,7 @@ Replace the step loop's camera-only input with movement (the arrow keys join Q/E
             }
 ```
 
-And replace Ada's drawn cube with the model turned by `ada_yaw`, plus a small nose cube placed by lesson 21's parent sum so you can *see* facing:
+And replace Ada's drawn cube with the model turned by `ada_yaw`, plus a small nose cube placed by [[game-development/libraries/raylib/21-transforms-with-raymath|lesson 21]]'s parent sum so you can *see* facing:
 
 ```c
         /* Ada, turned to face the way she walks; the small cube is her front, placed by lesson 21's sum. */
@@ -263,6 +263,6 @@ You're done when W always means "away from you" at every camera yaw, diagonals a
 <!-- bite: e21f7e72-d70b-4e63-9e82-cdc40536a4db -->
 
 - **Not run yet:** the test and the walking are yours to run (`gcc ... test_controller3d.c`, then `make` and hold W, then Q and W again). Listed in `labs/README.md`, "Labs not run yet".
-- **Level:** intermediate. Lesson 25 of 31 in [[game-development/libraries/raylib/index|raylib]].
+- **Level:** intermediate. Part of [[game-development/libraries/raylib/index|raylib]].
 - **Checked:** every direction, step and facing number is asserted by `test_controller3d.c`.
 - **Written:** 2026-12-12.

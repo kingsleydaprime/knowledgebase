@@ -9,7 +9,7 @@ id: b8b3d55a-933d-406d-91fb-c4dbb1454682
 ## Before you start
 <!-- bite: a93e5930-50de-49fb-a0c0-d97d45f0227c -->
 
-You should already have lesson 007's wired app: the service built over `IMenuStore` in the composition root, a fake test passing with no server, and the pin at $8$. You should also remember lesson 004's open hole: its create handler read `(*body)["name"].asString()` and `(*body)["priceNaira"].asInt64()` with no gate at all, and lesson 004 named that hole for this lesson.
+You should already have [[backend/frameworks/drogon/02-the-core-backend/007-wiring-dependencies|lesson 007]]'s wired app: the service built over `IMenuStore` in the composition root, a fake test passing with no server, and the pin at $8$. You should also remember [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]]'s open hole: its create handler read `(*body)["name"].asString()` and `(*body)["priceNaira"].asInt64()` with no gate at all, and [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]] named that hole for this lesson.
 
 After this lesson you will be able to:
 
@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 **Input validation is checking everything a client sends — body, path and query — against a written description of what good input is, before your code uses any of it.** This is part 1 of 2. Here the descriptions get written, as parse functions, and tried on their own. In part 2 they are wired into every handler, and the refusal becomes a 400 that lists every problem at once.
 
-There is no schema library doing this work in C++ — no reflection to enumerate a struct's fields, no `z.object` to declare them against — so the description is a function: read each named field, check its type and its limits, and either hand back a clean shape or the full list of what was wrong. Writing it by hand is the price lesson 012 prices properly; the discipline — check once, at the door, then trust the shape everywhere inside — is the same as every sibling subject's.
+There is no schema library doing this work in C++ — no reflection to enumerate a struct's fields, no `z.object` to declare them against — so the description is a function: read each named field, check its type and its limits, and either hand back a clean shape or the full list of what was wrong. Writing it by hand is the price [[backend/frameworks/drogon/02-the-core-backend/012-json-and-serialisation|lesson 012]] prices properly; the discipline — check once, at the door, then trust the shape everywhere inside — is the same as every sibling subject's.
 
 ## Think of it like this
 <!-- bite: a987f101-4d19-4eb5-af6f-756a938551ed -->
@@ -37,7 +37,7 @@ Parsing is that helper. The kitchen — the service — only ever sees orders th
 ## Where we stopped
 <!-- bite: 726bb667-8469-4332-ab11-8265414f6f12 -->
 
-Remember lesson 004's POST? It still works today:
+Remember [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]]'s POST? It still works today:
 
 ```bash
 curl -X POST http://localhost:8080/menu \
@@ -45,7 +45,7 @@ curl -X POST http://localhost:8080/menu \
   -d '{"priceNaira": "free", "available": "maybe", "id": 999}'
 ```
 
-Predict what lands on the menu, then look with `GET /menu`. A dish with an empty name, a price read from the text `"free"` by whatever conversion the handler's unchecked read happens to perform, and a smuggled id ignored only by luck — the handler never asked for one. Our code believed every word. Wiring in lesson 007 cleaned the inside of the app. Validation now guards the door.
+Predict what lands on the menu, then look with `GET /menu`. A dish with an empty name, a price read from the text `"free"` by whatever conversion the handler's unchecked read happens to perform, and a smuggled id ignored only by luck — the handler never asked for one. Our code believed every word. Wiring in [[backend/frameworks/drogon/02-the-core-backend/007-wiring-dependencies|lesson 007]] cleaned the inside of the app. Validation now guards the door.
 
 ## Terms used in validation
 <!-- bite: b48f449b-2c13-4ccd-8400-60791c236438 -->
@@ -54,8 +54,8 @@ Predict what lands on the menu, then look with `GET /menu`. A dish with an empty
 2. **Issue**: One thing wrong with the input, carrying where it was (`body`, `params` or `query`), which field (`path`), and a human message. A failed parse returns the whole list.
 3. **Stripping**: Dropping fields the description does not mention. If a client sneaks in `"id": 999` on a create, the parsed shape simply has no id to carry it.
 4. **Coercion**: Turning a value from one type into another on purpose, like the query text `"true"` into the boolean `true`. Everything in a URL is text until something converts it.
-5. **Trusted shape**: The plain struct — `NewDish`, `DishChanges` from lesson 006 — that only a successful parse produces. Below the controller, functions receiving it may assume the name is trimmed text within its limits and the price a whole number in range.
-6. **400 Bad Request**: The status for "your request is malformed; fix it before sending again". Its full shape arrives in lesson 009; here the issues list is what it will carry.
+5. **Trusted shape**: The plain struct — `NewDish`, `DishChanges` from [[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|lesson 006]] — that only a successful parse produces. Below the controller, functions receiving it may assume the name is trimmed text within its limits and the price a whole number in range.
+6. **400 Bad Request**: The status for "your request is malformed; fix it before sending again". Its full shape arrives in [[backend/frameworks/drogon/02-the-core-backend/009-validation-2|lesson 009]]; here the issues list is what it will carry.
 
 ## Step 1: the result type — a value or every issue
 <!-- bite: f3c8b520-6983-4a67-ae43-019c03b1d3c8 -->
@@ -99,7 +99,7 @@ struct Parsed
 
 The wrapper stands; the standard-version decision behind its shape is stated here rather than discovered at a compile error.
 
-Why a hand-rolled wrapper instead of `std::expected`? Stated out loud: `std::expected` is a C++23 type, and this project's build file — lesson 006's final form — pins C++20. Switching the standard number is a toolchain decision this subject does not make silently mid-arc, so the two-member struct above carries the same contract in C++20 clothes: `value` present exactly when `issues` copies nothing. Lesson 012 returns to this choice when it prices the JSON story whole.
+Why a hand-rolled wrapper instead of `std::expected`? Stated out loud: `std::expected` is a C++23 type, and this project's build file — [[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|lesson 006]]'s final form — pins C++20. Switching the standard number is a toolchain decision this subject does not make silently mid-arc, so the two-member struct above carries the same contract in C++20 clothes: `value` present exactly when `issues` copies nothing. [[backend/frameworks/drogon/02-the-core-backend/012-json-and-serialisation|Lesson 012]] returns to this choice when it prices the JSON story whole.
 
 **Done when** the header exists, and you can say what `ok()` guarantees: a value is there, and the issues list behind it is empty.
 
@@ -212,14 +212,14 @@ shared::Parsed<NewDish> parseNewDish(const Json::Value &body)
 }  // namespace menu
 ```
 
-Read the discipline inside the checks: type before value, every time. `isString()` runs before `asString()` is ever called, `isIntegral()` before `asInt64()` — an unchecked read of the wrong JSON type is exactly the hole lesson 004 left, and the parse closes it by never performing one. Unknown fields (`id`, `available` on a create) are never read, so they cannot ride into the shape; that is stripping, done by omission.
+Read the discipline inside the checks: type before value, every time. `isString()` runs before `asString()` is ever called, `isIntegral()` before `asInt64()` — an unchecked read of the wrong JSON type is exactly the hole [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]] left, and the parse closes it by never performing one. Unknown fields (`id`, `available` on a create) are never read, so they cannot ride into the shape; that is stripping, done by omission.
 
 **Done when** the pair compiles as part of the build (step 4 adds the file), and you can recite the create rules in order: object, name trimmed $1$–$80$, price integer $1$–$100000$.
 
 ## Step 3: changes, and the query text
 <!-- bite: dfc5022c-2f77-43a4-b8ff-b1e6d26814eb -->
 
-Append the other two descriptions to the same implementation file. A change body reuses the same field checks over whichever fields were sent — membership decides which fields exist, and an empty body is itself one issue — while the query parse coerces the available text or refuses it, closing the `available=maybe` fall-through lesson 004 left unfiltered:
+Append the other two descriptions to the same implementation file. A change body reuses the same field checks over whichever fields were sent — membership decides which fields exist, and an empty body is itself one issue — while the query parse coerces the available text or refuses it, closing the `available=maybe` fall-through [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]] left unfiltered:
 
 ```cpp
 // src/menu/MenuSchemas.cpp (appended inside namespace menu)
@@ -302,7 +302,7 @@ shared::Parsed<std::optional<bool>> parseAvailableQuery(const std::string &text)
 
 All three parses stand written; one coupling inside the changes parse is named before it can be mistaken for a clean split.
 
-One honesty note on `hasName`: it is set from the name check's outcome by re-reading the issues list, which couples the flag to check order. The cleaner split — each check returning its own success — is lesson 009's rewrite if it ever bites; here the rule that matters is already visible: a flag is never set beside an issue for its field.
+One honesty note on `hasName`: it is set from the name check's outcome by re-reading the issues list, which couples the flag to check order. The cleaner split — each check returning its own success — is [[backend/frameworks/drogon/02-the-core-backend/009-validation-2|lesson 009]]'s rewrite if it ever bites; here the rule that matters is already visible: a flag is never set beside an issue for its field.
 
 **Done when** all three parse functions exist, and you can state the query contract cold: absent unfiltered, `true`/`false` coerced, anything else one issue.
 
@@ -358,9 +358,9 @@ The build lines stand; the three parse checks now join the test target's main.
 
 The build lines stand; the three verdicts are predicted in words before any target runs.
 
-Predict the three verdicts before building: trimmed name with the smuggled id stripped and $0$ issues; $2$ issues (name, then price) on the bad body; $1$ issue on `maybe`, where lesson 004 silently listed everything. Worked examples 1–3 trace exactly these, with the boundary cases added.
+Predict the three verdicts before building: trimmed name with the smuggled id stripped and $0$ issues; $2$ issues (name, then price) on the bad body; $1$ issue on `maybe`, where [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]] silently listed everything. Worked examples 1–3 trace exactly these, with the boundary cases added.
 
-**Done when** both targets build, `mama-put-test` runs all its checks green, and no handler calls a parse function yet — that wiring is lesson 009, deliberately next.
+**Done when** both targets build, `mama-put-test` runs all its checks green, and no handler calls a parse function yet — that wiring is [[backend/frameworks/drogon/02-the-core-backend/009-validation-2|lesson 009]], deliberately next.
 
 ## Seeing the parses
 <!-- bite: e2b4b51c-e2c2-440c-a1ce-777777810aba -->
@@ -401,7 +401,7 @@ $$\begin{aligned}
 \text{issues} &= \mathbf{2} &&\text{both named, in field order}
 \end{aligned}$$
 
-The helper at the counter lists everything unclear in one breath — that completeness is the entire reason parsing collects instead of returning at the first failure. Lesson 009 turns this list into the 400 body; here it is already the parse's verdict.
+The helper at the counter lists everything unclear in one breath — that completeness is the entire reason parsing collects instead of returning at the first failure. [[backend/frameworks/drogon/02-the-core-backend/009-validation-2|Lesson 009]] turns this list into the 400 body; here it is already the parse's verdict.
 
 ## Seeing the outcomes side by side
 <!-- bite: 901131e0-26b5-4e8d-a6f8-ef18807fabe3 -->
@@ -424,12 +424,12 @@ Four fresh verdicts, each decided by one comparison:
 | `available` absent | empty text | unfiltered, $0$ issues |
 | `available=maybe` | neither `true` nor `false` | $1$ issue at the query door |
 
-Counts, one operation per line where they combine: the two boundary pairs each contribute $1$ passing and $1$ failing verdict, $2 + 2 = 4$ decisions; the query rows contribute $0 + 1 = 1$ issue between them. Lesson 004's menu answered `maybe` with all $3$ dishes and no complaint; the parse answers with one issue and no list at all — the hole, closed at the description rather than in a handler branch.
+Counts, one operation per line where they combine: the two boundary pairs each contribute $1$ passing and $1$ failing verdict, $2 + 2 = 4$ decisions; the query rows contribute $0 + 1 = 1$ issue between them. [[backend/frameworks/drogon/02-the-core-backend/004-routing|Lesson 004]]'s menu answered `maybe` with all $3$ dishes and no complaint; the parse answers with one issue and no list at all — the hole, closed at the description rather than in a handler branch.
 
 ## The path id needs no schema here, out loud
 <!-- bite: 4673d980-52d7-4a14-811d-1041eae938fe -->
 
-The Express sibling validates its path parameter with a digits-only schema, because its `:id` arrives as text and anything — letters included — reaches the handler. Drogon's typed slot already decided this case in lesson 004: `{dishId}` arrives as `int64_t`, converted before the handler runs, and `/menu/abc` matches no template at all, earning the framework's 404 without visiting a filter. Writing a `DishId` parse on top of that would check a value that cannot arrive in the bad shape — a second door on a wall the slot already built. So this subject's validation covers body and query, and the path slot's matching refusal stays matching work, counted where lesson 004 counted it. The divergence is stated, not smoothed over: where a sibling's bad id is a 400 with an issue, ours is a framework 404 with no handler run, and lesson 011 keeps that door exactly as it stands.
+The Express sibling validates its path parameter with a digits-only schema, because its `:id` arrives as text and anything — letters included — reaches the handler. Drogon's typed slot already decided this case in [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]]: `{dishId}` arrives as `int64_t`, converted before the handler runs, and `/menu/abc` matches no template at all, earning the framework's 404 without visiting a filter. Writing a `DishId` parse on top of that would check a value that cannot arrive in the bad shape — a second door on a wall the slot already built. So this subject's validation covers body and query, and the path slot's matching refusal stays matching work, counted where [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]] counted it. The divergence is stated, not smoothed over: where a sibling's bad id is a 400 with an issue, ours is a framework 404 with no handler run, and [[backend/frameworks/drogon/02-the-core-backend/011-errors-2|lesson 011]] keeps that door exactly as it stands.
 
 ## Worked example 4: the pin, re-derived (validation adds no operation)
 <!-- bite: 480ab890-8aaa-4b5e-92ca-a648e6876e2c -->
@@ -468,7 +468,7 @@ The derivation as a picture, so this recount and the steps cannot drift apart.
 The last three language points, numbering on from the first half.
 
 4. **Check functions writing through references (`checkName(..., std::string &out, ...&issues)`)**: Small single-field descriptions composed by the parse functions. Each appends its own issues and writes its output only on success, so composition order never hides a failure.
-5. **Membership as existence (`isMember`)**: PATCH semantics from lesson 004, kept: sent fields are the ones checked and copied, unsent fields keep the changes struct's flags unset. The parse decides "sent but invalid" from "not sent" by membership first, value second.
+5. **Membership as existence (`isMember`)**: PATCH semantics from [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]], kept: sent fields are the ones checked and copied, unsent fields keep the changes struct's flags unset. The parse decides "sent but invalid" from "not sent" by membership first, value second.
 6. **No exceptions in parsing**: Failures travel as data in the issues list, collected to the end. Throwing at the first bad field would lose every later field's verdict — the exact behaviour worked example 2 exists to prevent.
 
 ## Common pitfalls and traps
@@ -484,7 +484,7 @@ The remaining pitfalls, numbering on from the first half.
 
 4. **Letting unknown fields ride along.** Copying the whole body into the shape — id included — is mass assignment wearing a parse's clothes. The description names its fields; everything else is stripped by never being read.
 5. **No maximum on text.** A name check with a minimum and no maximum accepts a megabyte of letters into every list answer. Every text field gets its ceiling here, stated where the client can read it.
-6. **Treating present-but-invalid query text as absent.** `available=maybe` silently unfiltered was lesson 004's hole. Absent means unfiltered; present means coerced or refused, with nothing in between.
+6. **Treating present-but-invalid query text as absent.** `available=maybe` silently unfiltered was [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]]'s hole. Absent means unfiltered; present means coerced or refused, with nothing in between.
 
 ## Check your understanding
 <!-- bite: 98faa3ed-857c-4465-8bbc-285c86d50e70 -->
@@ -525,7 +525,7 @@ Try each one before you open the answer.
 4. <!-- q: mcq id="f0ffdee0" -->
    `GET /menu?available=maybe` arrives after this lesson's parses exist (wiring is next lesson). What does the query parse verdict say?
 
-   - [ ] Unfiltered, $0$ issues — as lesson 004 behaved
+   - [ ] Unfiltered, $0$ issues — as [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]] behaved
    - [x] $1$ issue at the query door: `available` must be `true` or `false`
    - [ ] `false`, coerced by default
 
@@ -540,7 +540,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The slot arrives typed as `int64_t` — non-integer text matches no template and earns the framework 404 before any handler runs. A parse would check a shape that cannot arrive; the refusal is matching work, already counted in lesson 004.
+   The slot arrives typed as `int64_t` — non-integer text matches no template and earns the framework 404 before any handler runs. A parse would check a shape that cannot arrive; the refusal is matching work, already counted in [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]].
 
    </details>
 
@@ -592,7 +592,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The second. The wrapper's contract — value exactly when no issues — is spelled in the header in C++20 clothes, and lesson 012 revisits the choice with the standard question in the open.
+   The second. The wrapper's contract — value exactly when no issues — is spelled in the header in C++20 clothes, and [[backend/frameworks/drogon/02-the-core-backend/012-json-and-serialisation|lesson 012]] revisits the choice with the standard question in the open.
 
    </details>
 
@@ -636,12 +636,12 @@ tests/
 └── MenuServiceTest.cpp         ← service checks over the fake, plus the parse checks
 ```
 
-Seventeen files on the main track, $8$ operations pinned, descriptions written and tried — and not one handler calls them yet. A schema in a file protects nothing, which is lesson 009's whole point.
+Seventeen files on the main track, $8$ operations pinned, descriptions written and tried — and not one handler calls them yet. A schema in a file protects nothing, which is [[backend/frameworks/drogon/02-the-core-backend/009-validation-2|lesson 009]]'s whole point.
 
 ## Tradeoffs, limits and extensions
 <!-- bite: 3e88c648-692c-49cc-a73d-4ab90319d70c -->
 
-Hand-written parses cost lines where a schema library costs a declaration: each field's type guard, range check and message is spelled in the implementation, and the spelling must be maintained with the struct it describes — add a field to `Dish` and forget the parse, and the field is stripped from every create, silently. That is the reflection gap priced in full in lesson 012; the compensation kept here is that stripping-by-omission makes the failure mode *absence* rather than a smuggled value, and the test target's parse checks are where a forgotten field gets caught. The `Parsed<T>` wrapper spends one template where `std::expected` would spend a standard number; the build file's C++20 pin is the deciding fact, stated in step 1 rather than discovered at a compile error.
+Hand-written parses cost lines where a schema library costs a declaration: each field's type guard, range check and message is spelled in the implementation, and the spelling must be maintained with the struct it describes — add a field to `Dish` and forget the parse, and the field is stripped from every create, silently. That is the reflection gap priced in full in [[backend/frameworks/drogon/02-the-core-backend/012-json-and-serialisation|lesson 012]]; the compensation kept here is that stripping-by-omission makes the failure mode *absence* rather than a smuggled value, and the test target's parse checks are where a forgotten field gets caught. The `Parsed<T>` wrapper spends one template where `std::expected` would spend a standard number; the build file's C++20 pin is the deciding fact, stated in step 1 rather than discovered at a compile error.
 
 ## Before moving on
 <!-- bite: 49f421d3-385d-4293-928b-94dd9050984e -->
@@ -662,6 +662,6 @@ But a description in a file protects nothing: no handler calls these parses, so 
 ## About this lesson
 <!-- bite: 9436b336-385c-481e-a450-b458bad94389 -->
 
-- **Not run against real Drogon yet:** the parse functions, the `Parsed<T>` wrapper and the test-target link change are written-not-run shapes in this subject's chosen spelling, built from the JSON accessors lessons 004–006 already use (`isMember`, `asString`, `asInt64`, `asBool`) plus their type guards (`isString`, `isIntegral`, `isBool`, `isObject`), whose exact behaviour on your recorded package is a live item. What is modelled and asserted is the logic: valid body $0$ issues with trimming and stripping, hostile body $2$ issues, query `maybe` $1$ issue, boundaries $80/81$ and $100000/100001$, pin $8$, files $14 + 3 = 17$ — in `scripts/diagrams/drogon_batch2.py`, asserted before drawing. First real compile and the test target's first run are LIVE entry 172, the batch-1 entry extended with this batch's items.
-- **Level:** Beginner. Lesson 008 of [[backend/frameworks/drogon/index|Drogon]]: describing good input by hand — stripping, coercion, and one parse giving one trusted shape.
-- **Sources:** this stub's topic list (describing good input, stripping unknown fields, coercing URL text, one schema giving one type), lessons 004 and 006's named validation hole and typed-slot decision, and the Express validation lesson read for this batch — with Drogon divergences pinned in the open: hand-written parse functions instead of zod, a C++20 `Parsed<T>` instead of C++23 `std::expected`, and no path-id schema because the typed slot already refuses by matching.
+- **Not run against real Drogon yet:** the parse functions, the `Parsed<T>` wrapper and the test-target link change are written-not-run shapes in this subject's chosen spelling, built from the JSON accessors [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]]–[[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|lesson 006]] already use (`isMember`, `asString`, `asInt64`, `asBool`) plus their type guards (`isString`, `isIntegral`, `isBool`, `isObject`), whose exact behaviour on your recorded package is a live item. What is modelled and asserted is the logic: valid body $0$ issues with trimming and stripping, hostile body $2$ issues, query `maybe` $1$ issue, boundaries $80/81$ and $100000/100001$, pin $8$, files $14 + 3 = 17$ — in `scripts/diagrams/drogon_batch2.py`, asserted before drawing. First real compile and the test target's first run are LIVE entry 172, the batch-1 entry extended with this batch's items.
+- **Level:** Beginner. Part of [[backend/frameworks/drogon/index|Drogon]]: describing good input by hand — stripping, coercion, and one parse giving one trusted shape.
+- **Sources:** this stub's topic list (describing good input, stripping unknown fields, coercing URL text, one schema giving one type), [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]] and [[backend/frameworks/drogon/02-the-core-backend/006-structuring-a-drogon-app|lesson 006]]'s named validation hole and typed-slot decision, and the Express validation lesson read for this batch — with Drogon divergences pinned in the open: hand-written parse functions instead of zod, a C++20 `Parsed<T>` instead of C++23 `std::expected`, and no path-id schema because the typed slot already refuses by matching.

@@ -288,4 +288,4 @@ You can now say who writes the SQL in each tool, what EF Core would take over in
 <!-- bite: c3ed0f5a-c182-4116-ac17-be0c9050e573 -->
 
 - **Not run yet:** written on 2026-12-22 without a .NET SDK. Check on a real project that `ExecuteUpdateAsync` returns the row count, and that `SqlQuery<int>` accepts an `UPDATE … RETURNING` with the column named `"Value"`. The method counts ($5 + 3 = 8$, split $6$ and $2$) are asserted in `scripts/diagrams/aspnet_batch3.py`.
-- **Level:** Intermediate. Lesson 015 of [[backend/frameworks/aspnet-core/index|ASP.NET Core]]. Covers raw Npgsql, Dapper and EF Core side by side, what an ORM buys and costs, the guarded update through EF Core, sorting methods into plain and special, and the signals for switching or staying.
+- **Level:** Intermediate. Part of [[backend/frameworks/aspnet-core/index|ASP.NET Core]]. Covers raw Npgsql, Dapper and EF Core side by side, what an ORM buys and costs, the guarded update through EF Core, sorting methods into plain and special, and the signals for switching or staying.

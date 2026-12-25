@@ -34,7 +34,7 @@ Think of setting up a kitchen stall. You need the stove lit (Node, the thing tha
 ## Where we stopped
 <!-- bite: 22bae011-9c49-471e-ad5d-0054c38c263c -->
 
-Lesson 00 left you a `js-lab` folder plan and a preview file. This lesson creates the real folder used by every later lesson:
+[[languages/13-javascript/00-introduction|Lesson 00]] left you a `js-lab` folder plan and a preview file. This lesson creates the real folder used by every later lesson:
 
 ```text
 js-lab/
@@ -49,7 +49,7 @@ Later lessons add one file each, named by lesson, so the folder at lesson 23 is 
 
 1. **Node**: This is the runtime that executes JavaScript files from a terminal. The course runs every example with it.
 2. **npm**: This is Node's package manager. It installs packages into a project folder when a lesson asks for one. No lesson in this course needs a package installed from the network except where it says so and shows the run.
-3. **Module**: This is the modern way to split JavaScript between files with `import` and `export`. Lesson 15 teaches both module systems; this lesson only needs the `.mjs` extension that selects the modern one.
+3. **Module**: This is the modern way to split JavaScript between files with `import` and `export`. [[languages/13-javascript/15-modules-esm-and-cjs|Lesson 15]] teaches both module systems; this lesson only needs the `.mjs` extension that selects the modern one.
 4. **Working directory**: This is the folder your terminal is currently in. `node hello.mjs` looks for the file there, so the folder in the command is part of the command.
 
 ## Step 1: install Node
@@ -111,7 +111,7 @@ Use any editor you already know. If you have none, install a current editor (Vis
 <!-- bite: 917da3d7-2e49-4099-9933-85df25130937 -->
 
 1. **`console.log("hello from node")`**: This writes one line to the terminal. It is the output tool every lesson uses, and its formatting of objects and arrays is part of what several lessons measure.
-2. **The `.mjs` extension**: This tells Node to treat the file as an ES module, the modern `import` system, with no project file needed. Lesson 15 contrasts it with CommonJS `.cjs` files.
+2. **The `.mjs` extension**: This tells Node to treat the file as an ES module, the modern `import` system, with no project file needed. [[languages/13-javascript/15-modules-esm-and-cjs|Lesson 15]] contrasts it with CommonJS `.cjs` files.
 3. **`node hello.mjs`**: This is the whole run command for every single-file lesson in the course. Multi-file lessons say so and name every file.
 
 ## Common pitfalls and traps
@@ -183,7 +183,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   It selects the modern module system, `import` and `export`, for that file. Lesson 15 contrasts it with `.cjs`.
+   It selects the modern module system, `import` and `export`, for that file. [[languages/13-javascript/15-modules-esm-and-cjs|Lesson 15]] contrasts it with `.cjs`.
 
    </details>
 
@@ -251,7 +251,7 @@ Create `practice.mjs` in `js-lab` that prints your name and, on the next line, t
 ## Tradeoffs, limits and extensions
 <!-- bite: f9ba9d37-c85e-4d68-9dc8-bfbf2072960b -->
 
-A single environment, recorded once, keeps every lesson reproducible. The cost is that a second machine, a container, or a browser can differ in edge behaviour; lessons flag the observations where that happened during writing, notably in lessons 16 and 20, rather than smoothing them into a false universal rule.
+A single environment, recorded once, keeps every lesson reproducible. The cost is that a second machine, a container, or a browser can differ in edge behaviour; lessons flag the observations where that happened during writing, notably in [[languages/13-javascript/16-the-event-loop|lesson 16]] and [[languages/13-javascript/20-the-runtime-how-node-runs-your-code|lesson 20]], rather than smoothing them into a false universal rule.
 
 ## Before moving on
 <!-- bite: b70fdb16-e677-4f0f-a176-98ecd105e7b6 -->
@@ -269,5 +269,5 @@ A single environment, recorded once, keeps every lesson reproducible. The cost i
 ## About this lesson
 <!-- bite: 1b105878-d58e-49ed-a6ac-a7036db39c0f -->
 
-- **Level:** Beginner. Lesson 01 of [[languages/13-javascript/index|JavaScript]]: installing Node, recording the version instead of pinning one, and running the first file.
+- **Level:** Beginner. Part of [[languages/13-javascript/index|JavaScript]]: installing Node, recording the version instead of pinning one, and running the first file.
 - The commands and outputs here were run on the authoring machine while writing, where `node --version` printed `v26.13.1`. Record yours in `VERSION.txt` and run every lesson against that record.

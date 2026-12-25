@@ -31,7 +31,7 @@ All three charts here put time on one axis. They differ in what goes on the othe
 
 Think of three planning walls in a site office. The first is a calendar wall-planner: each job is a coloured strip pinned across its days, so anyone can see what is on today. The second is a production board for identical houses: one sloping line per trade climbing as houses are completed, so a trade that falls behind visibly flattens against the others. The third is a road map unrolled with time running up it: each crew is a diagonal dash moving along the road, and if two dashes cross, two crews would collide in the same place.
 
-**Where the analogy stops working.** A wall-planner shows strips, not reasons: it cannot tell you that F waits for E, only that F's strip starts on day $8$. The bar chart is drawn *from* the network (lesson 08) precisely because the network carries the logic the planner is missing.
+**Where the analogy stops working.** A wall-planner shows strips, not reasons: it cannot tell you that F waits for E, only that F's strip starts on day $8$. The bar chart is drawn *from* the network ([[planning-and-scheduling/08-network-diagrams-1|lesson 08]]) precisely because the network carries the logic the planner is missing.
 
 ## Terms used in schedule charts
 <!-- bite: bfda84ed-f653-419c-8c04-21f4c1d509c0 -->
@@ -45,7 +45,7 @@ Think of three planning walls in a site office. The first is a calendar wall-pla
 ## Worked example 1: the fence as a bar chart
 <!-- bite: e07fb559-314c-407a-9473-5b7bd0e41cde -->
 
-**Formula.** Bar for each activity from its ES to its EF (lesson 14), float line from EF to LF where float exists.
+**Formula.** Bar for each activity from its ES to its EF ([[planning-and-scheduling/14-critical-path-method-1|lesson 14]]), float line from EF to LF where float exists.
 
 **Knowns:** the fence's earliest times: A $0$–$3$, B $3$–$5$, C $3$–$4$, D $5$–$8$, E $4$–$5$, F $8$–$9$, G $9$–$11$, H $11$–$12$, with C and E holding $3$ days of float each.
 
@@ -255,6 +255,6 @@ You can draw a bar chart and say when a line of balance or time-location chart f
 
 **Level:** Beginner to intermediate. **Covers:** bar (Gantt) charts with float, line-of-balance charts and time-location charts, and when to use each, through three read-the-chart worked examples (fence bars, estate rates, a road clash).
 
-**Where it sits:** lesson 35 of 41, in part 8 (other planning tools).
+**Where it sits:** in part 8 (other planning tools).
 
 **Source:** the author's own SSG 513 study notes, section 8. The slides and past papers don't cover these charts, so the explanations are general knowledge. The estate and road charts are illustrations added for this lesson; all charts come from `scripts/diagrams/planning_scheduling.py`. Brought to standard on 2026-12-13: an everyday picture, a terms list, three asserted chart-reading examples, pitfalls extended from three to six, a limits section, and a worked-problems set (one sketch with its own picture). Existing quiz ids are unchanged.

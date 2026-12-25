@@ -93,7 +93,7 @@ What this means for you: whatever job you choose, **add AI to it**. A data analy
 
 The same backend developer is paid very differently at a bank, a big tech company, a start-up building AI, a government ministry or a charity. Money flows where the industry makes it: today that's AI, finance (fintech), big tech, and companies that sell to the whole world.
 
-So when you compare jobs, compare **job + industry** pairs. "Software engineer at a fintech" and "software engineer at a small agency" are, for pay and for how fast you learn, almost different careers. For you in Nigeria this has a second side: a company abroad that hires remotely pays in its own currency, which is often the biggest pay jump available. Lesson 24 comes back to it.
+So when you compare jobs, compare **job + industry** pairs. "Software engineer at a fintech" and "software engineer at a small agency" are, for pay and for how fast you learn, almost different careers. For you in Nigeria this has a second side: a company abroad that hires remotely pays in its own currency, which is often the biggest pay jump available. [[tech-careers/24-making-your-plan|Lesson 24]] comes back to it.
 
 ## 5. Junior to senior is the goal
 <!-- bite: 939e6f0c-80ef-4dca-ab0c-964c29705c7d -->
@@ -193,8 +193,8 @@ You can name the three ways in, say why jobs keep appearing and disappearing, ex
 ## About this lesson
 <!-- bite: 8ee99ce0-da57-463b-b7ac-fbb5f54cb4b4 -->
 
-- **Level:** beginner. Lesson 01 of [[tech-careers/index|Tech Careers]].
-- **Sources:** World Economic Forum, [*Future of Jobs Report 2025*](https://www.weforum.org/publications/the-future-of-jobs-report-2025/) (170 million created, 92 million displaced, 78 million net; fastest-growing and fastest-shrinking jobs; the survey of over 1,000 employers in late 2024). PwC, [*2025 Global AI Jobs Barometer*](https://www.pwc.com/gx/en/news-room/press-releases/2025/ai-linked-to-a-fourfold-increase-in-productivity-growth.html) (the 56% premium, up from 25%). Indeed Hiring Lab for the senior-hiring point (figures in lesson 02). Checked 2026-12-09.
-- **Not checked:** the video this subject started from quotes "340% growth" for AI infrastructure jobs and "$1.2 million a year" for one forward deployed engineer job. Neither had a source we could find; lessons 10 and 14 say what the reports do show.
+- **Level:** beginner. Part of [[tech-careers/index|Tech Careers]].
+- **Sources:** World Economic Forum, [*Future of Jobs Report 2025*](https://www.weforum.org/publications/the-future-of-jobs-report-2025/) (170 million created, 92 million displaced, 78 million net; fastest-growing and fastest-shrinking jobs; the survey of over 1,000 employers in late 2024). PwC, [*2025 Global AI Jobs Barometer*](https://www.pwc.com/gx/en/news-room/press-releases/2025/ai-linked-to-a-fourfold-increase-in-productivity-growth.html) (the 56% premium, up from 25%). Indeed Hiring Lab for the senior-hiring point (figures in [[tech-careers/02-software-engineer|lesson 02]]). Checked 2026-12-09.
+- **Not checked:** the video this subject started from quotes "340% growth" for AI infrastructure jobs and "$1.2 million a year" for one forward deployed engineer job. Neither had a source we could find; [[tech-careers/10-ai-infrastructure-engineer|lesson 10]] and [[tech-careers/14-forward-deployed-engineer|lesson 14]] say what the reports do show.
 - **Pictures:** made by `scripts/diagrams/careers.py`, which asserts each figure before drawing.
 - **Written:** 2026-12-09 (pilot lesson). The author is changing careers into tech, so this is reported, not lived.

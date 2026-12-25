@@ -148,7 +148,7 @@ $1 ==> 3
 jshell> /exit
 ```
 
-`7 / 2` is `3` because both numbers are `int`, so the division drops the remainder; lesson 02 explains why.
+`7 / 2` is `3` because both numbers are `int`, so the division drops the remainder; [[languages/01-java/01-language/02-fundamentals|lesson 02]] explains why.
 
 ![Setting up Java pictured from the lesson run: Hello.java is compiled by javac from the JDK into Hello.class bytecode with class file major version 65 for Java 21, the java command starts the JVM which runs it and prints Hello, Ada and Sum: 3, and the shortcut java Hello.java compiles in memory and runs in one step](images/java-setup-toolchain.svg)
 

@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 What is the language under the languages? C is a small language from 1972 that maps almost directly onto how a machine stores and moves data. Operating system kernels, the runtimes of Python and Java, databases and firmware are written in it.
 
-C is a **compiled** language: you never run your `.c` file. A program called the **compiler** reads it and writes a separate, runnable program, and you run that. So the one thing to install is a compiler. On Linux and Windows that is usually **GCC** (the command `gcc`); on macOS it is **Clang**, which answers to the same `gcc` command and takes the same flags. This lesson starts the `menu/` program that lessons 01 to 06 change one step at a time.
+C is a **compiled** language: you never run your `.c` file. A program called the **compiler** reads it and writes a separate, runnable program, and you run that. So the one thing to install is a compiler. On Linux and Windows that is usually **GCC** (the command `gcc`); on macOS it is **Clang**, which answers to the same `gcc` command and takes the same flags. This lesson starts the `menu/` program that [[languages/04-c/01-installing-and-setting-up-c|lesson 01]] to [[languages/04-c/06-pointers|lesson 06]] change one step at a time.
 
 ## Think of it like this
 <!-- bite: b7ecba15-d4ef-4d49-92ee-c41c689b7d81 -->
@@ -35,7 +35,7 @@ Think of writing a letter in English for someone who reads only Yoruba. You don'
 ## Where we stopped
 <!-- bite: 7600f180-4251-40e1-9750-0bf50cfc8f73 -->
 
-There is no program yet, and maybe no compiler. Lesson 00 was orientation only. By the end of this lesson, a folder called `menu/` will hold one `main.c` that prints the Mama Put menu greeting, built with warnings on and open in an editor that understands C. Every generated file — the `menu` binary and anything else a build leaves — is build output, not source; the project tree at the end lists only the source you keep.
+There is no program yet, and maybe no compiler. [[languages/04-c/00-introduction|Lesson 00]] was orientation only. By the end of this lesson, a folder called `menu/` will hold one `main.c` that prints the Mama Put menu greeting, built with warnings on and open in an editor that understands C. Every generated file — the `menu` binary and anything else a build leaves — is build output, not source; the project tree at the end lists only the source you keep.
 
 ## Terms used in this lesson
 <!-- bite: 64eb0c02-03fd-4135-b710-636d29a1e1ff -->
@@ -61,7 +61,7 @@ sudo apt install build-essential gdb      # Debian, Ubuntu, Mint, WSL
 sudo dnf install gcc gdb                  # Fedora
 ```
 
-`gdb` is the debugger lesson 14 uses; installing it now saves a trip. Open a **new** terminal afterwards and run `gcc --version` again.
+`gdb` is the debugger [[languages/04-c/14-debugging-and-tooling|lesson 14]] uses; installing it now saves a trip. Open a **new** terminal afterwards and run `gcc --version` again.
 
 **Done when** a new terminal prints a version for `gcc --version`.
 
@@ -113,7 +113,7 @@ mkdir -p menu
 cd menu
 ```
 
-Then open it in VS Code (step 3). This folder carries lessons 01 to 06: the greeting below becomes a multi-file program with macros, sized types and a bill walked with pointers.
+Then open it in VS Code (step 3). This folder carries [[languages/04-c/01-installing-and-setting-up-c|lesson 01]] to [[languages/04-c/06-pointers|lesson 06]]: the greeting below becomes a multi-file program with macros, sized types and a bill walked with pointers.
 
 **Done when** you are standing in an empty `menu/` folder and VS Code has it open.
 
@@ -174,7 +174,7 @@ gcc -std=c17 -Wall -Wextra -Wpedantic -g -O2 main.c -o menu
 | `-I dir` | where to look for headers |
 | `-L dir -lfoo` | link `libfoo` from `dir` |
 
-You don't need them all yet. `-std=c17 -Wall -Wextra` goes on every build in this subject; the rest arrive with the lessons that need them. A build system that writes these for you is lesson 13; until then the plain `gcc` command is the whole machinery.
+You don't need them all yet. `-std=c17 -Wall -Wextra` goes on every build in this subject; the rest arrive with the lessons that need them. A build system that writes these for you is [[languages/04-c/13-build-systems|lesson 13]]; until then the plain `gcc` command is the whole machinery.
 
 ## Worked example 1: a compiler error, missing semicolon
 <!-- bite: 52c1d9bf-2bc4-4ea2-8863-91f470724f38 -->
@@ -232,7 +232,7 @@ total.c:5:5: warning: ‘total’ is used uninitialized [-Wuninitialized]
 total.c:4:9: note: ‘total’ was declared here
 ```
 
-Same code, same compiler: the only difference is whether you asked. Lesson 06 shows the same pattern for use-after-free and returning a local's address.
+Same code, same compiler: the only difference is whether you asked. [[languages/04-c/06-pointers|Lesson 06]] shows the same pattern for use-after-free and returning a local's address.
 
 ## Worked example 3: which standard did I just compile?
 <!-- bite: cceca5a9-27f1-41b9-9879-83c797329b7b -->

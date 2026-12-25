@@ -20,12 +20,12 @@ After this lesson you will be able to:
 ## What move, check, push back is
 <!-- bite: a9e8b589-55e7-4484-9c15-5273e010a074 -->
 
-How does Ada stand on a rooftop instead of falling through it? That one method, applied to x and then to y, is how Ada stands on rooftops, stops at walls and bonks her head — and it replaces lesson 06's flat floor entirely. The rooftops stop being decoration in this lesson.
+How does Ada stand on a rooftop instead of falling through it? That one method, applied to x and then to y, is how Ada stands on rooftops, stops at walls and bonks her head — and it replaces [[game-development/libraries/pygame/06-running-and-gravity|lesson 06]]'s flat floor entirely. The rooftops stop being decoration in this lesson.
 
 ## Terms used in this lesson
 <!-- bite: 75077f8b-6ea5-4fce-aa0e-4bb21352ceba -->
 
-1. **Body**: A body is a box that moves: a `Box` plus velocity (`vx`, `vy`) and an `on_ground` flag. Ada is a body; goats will be bodies in lesson 13.
+1. **Body**: A body is a box that moves: a `Box` plus velocity (`vx`, `vy`) and an `on_ground` flag. Ada is a body; goats will be bodies in [[game-development/libraries/pygame/13-goats-1|lesson 13]].
 2. **Leading edge**: A body's leading edge on an axis is the side in the direction of travel — the right edge when moving right, the bottom edge when falling. It is the only edge that can newly enter a tile.
 3. **Flush**: Flush means pushed back until the box exactly touches the tile's edge — right edge against the wall's left edge — neither inside it nor a pixel away.
 
@@ -183,7 +183,7 @@ if ada.y > level.height * TILE:      # fell off the roofs
 ## Step 3: test it
 <!-- bite: da60f916-26c1-4efb-bdd5-b88e93e2f686 -->
 
-Replace `test_collide.py` with the fuller version (it uses a tiny level of its own), and update `test_player.py` for the new signature — same three tests as lesson 06, now against a three-row fixture level whose bottom row is the floor:
+Replace `test_collide.py` with the fuller version (it uses a tiny level of its own), and update `test_player.py` for the new signature — same three tests as [[game-development/libraries/pygame/06-running-and-gravity|lesson 06]], now against a three-row fixture level whose bottom row is the floor:
 
 ```python
 import unittest
@@ -244,7 +244,7 @@ class TestPlayer(unittest.TestCase):
         self.assertNotEqual(ada.vy, -620 + 1800 / 60)
 ```
 
-and `test_collide.py` gains the movement tests (keep lesson 08's overlap tests above them):
+and `test_collide.py` gains the movement tests (keep [[game-development/libraries/pygame/08-collisions-1|lesson 08]]'s overlap tests above them):
 
 ```python
 from collide import move_x, move_y
@@ -287,7 +287,7 @@ class TestMove(unittest.TestCase):
         self.assertFalse(move_x(b, WALL, 0.0))
 ```
 
-Run `python -m unittest test_collide test_player -v`. Note `Body` in the test: `move_x` only needs `x`, `y`, `w`, `h`, `vx` (and `vy`, `on_ground` for `move_y`) — any object with those attributes is a body, which is why `Player` and, in lesson 13, `Goat` work unchanged.
+Run `python -m unittest test_collide test_player -v`. Note `Body` in the test: `move_x` only needs `x`, `y`, `w`, `h`, `vx` (and `vy`, `on_ground` for `move_y`) — any object with those attributes is a body, which is why `Player` and, in [[game-development/libraries/pygame/13-goats-1|lesson 13]], `Goat` work unchanged.
 
 **Done when** all seven tests pass: the wall push to 140, the landing at 36 on the ground, standing still staying at 36, touching exactly not counting as inside — and the run-up and the 101.7 px jump, now against real tiles.
 
@@ -356,5 +356,5 @@ You're done when Ada stands on the rooftops, walks into walls, lands on platform
 ## About this lesson
 <!-- bite: 52fe5220-9b36-4cdc-aa13-a84137a1090b -->
 
-- **Level:** intermediate. Lesson 09 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/09-collisions-2/index|Canvas and Three.js 08]] with the same push-backs and numbers.
+- **Level:** intermediate. Part of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/09-collisions-2/index|Canvas and Three.js 08]] with the same push-backs and numbers.
 - **Written:** 2026-12-12.

@@ -298,7 +298,7 @@ void show(const Node *node) {
 }
 ```
 
-Notice that `switch` has no `default`. It's on purpose: thanks to `-Werror=switch`, GCC refuses to build if we forget a kind. A `default` would switch that help off. We'll use it in lesson 4.
+Notice that `switch` has no `default`. It's on purpose: thanks to `-Werror=switch`, GCC refuses to build if we forget a kind. A `default` would switch that help off. We'll use it in [[builds/dynamic-language-in-c/04-when-can-you-free-it/index|lesson 4]].
 
 ## Step 4: who holds tighter?
 <!-- bite: c8494665-e2ac-43cf-855f-de427072920d -->

@@ -9,7 +9,7 @@ id: 216fedb6-9503-4ff8-b5c3-f186240de0f9
 ## Before you start
 <!-- bite: 02f4e5b2-e2e3-4658-b98a-5707360452c0 -->
 
-You should have `menu/` from [[languages/07-csharp/02-the-type-system|02 — The Type System]]: the greeting, the bill at `decimal` prices, and a promo code allowed to be absent. The project file still carries the nullable switch from lesson 01.
+You should have `menu/` from [[languages/07-csharp/02-the-type-system|02 — The Type System]]: the greeting, the bill at `decimal` prices, and a promo code allowed to be absent. The project file still carries the nullable switch from [[languages/07-csharp/01-installing-and-setting-up-csharp|lesson 01]].
 
 After this lesson you will be able to:
 
@@ -118,7 +118,7 @@ var bill = new Bill();
 Console.WriteLine(bill.Total);
 ```
 
-**Done when** the programme should print $3900$ — the same total as lesson 02, now un-drift-able because nobody can set `Total` to a wrong value — and you can name which members are `init`, which are computed, and why identity (this one bill, remembered) is the right semantics over value equality here.
+**Done when** the programme should print $3900$ — the same total as [[languages/07-csharp/02-the-type-system|lesson 02]], now un-drift-able because nobody can set `Total` to a wrong value — and you can name which members are `init`, which are computed, and why identity (this one bill, remembered) is the right semantics over value equality here.
 
 ## Records — use these for data
 <!-- bite: 046e455b-4836-4d17-86db-5b17e5e48b25 -->
@@ -457,5 +457,5 @@ A dish is now one record, a serving is a small readonly struct beside it, and th
 <!-- bite: 3d836f0e-e4fc-4f85-aa4d-f134e59e6008 -->
 
 - **Not run yet:** no .NET SDK exists on the authoring machine (`which dotnet` found nothing; `dotnet --version` answered "command not found"; `~/.dotnet/sdk/*/dotnet`, `/usr/share/dotnet/dotnet` and `/opt/dotnet/dotnet` do not exist; nothing was installed), so the class, record, struct and interface shapes above are what they should do when compiled, modelled in `scripts/diagrams/csharp_course.py` (record $(1, 2)$ equal with matching hash, `with` makes $(1, 99)$ beside an untouched original; class points with identical fields compare unequal; serving copy at $400$ grams beside a $350$ original; $12 \times 10000 = 120000$ bytes for the struct block) — asserted there before drawing, not observed .NET behaviour. A LIVE-style queue entry for this subject puts equality, hash and `with` verification first among this lesson's risks on the first real SDK run.
-- **Level:** Beginner → Intermediate. Lesson 03 of [[languages/07-csharp/index|C#]]: three ways to define a type, and the modern C# defaults that changed which one you should reach for. `[reference]` — from the C# language reference, Aug 2026; no C# projects in this vault, and ASP.NET Core belongs in backend/frameworks.
+- **Level:** Beginner → Intermediate. Part of [[languages/07-csharp/index|C#]]: three ways to define a type, and the modern C# defaults that changed which one you should reach for. `[reference]` — from the C# language reference, Aug 2026; no C# projects in this vault, and ASP.NET Core belongs in backend/frameworks.
 - **Sources:** the C# language reference (reference, Aug 2026).

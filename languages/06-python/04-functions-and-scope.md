@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What functions and scope are
 <!-- bite: 95a90aa0-8a55-4541-b26d-0eb283a50841 -->
 
-Functions in Python are objects → [[languages/06-python/02-the-data-model|note 02]]. Everything below follows from that: a call binds parameter names to the caller's objects exactly like assignment binds names (lesson 02), and a name inside a body is found by searching outward through the scopes that hold it. Two consequences carry the whole lesson — you can mutate what you are handed but never rebind a caller's name, and assigning to a name anywhere in a function makes it local to that whole function.
+Functions in Python are objects → [[languages/06-python/02-the-data-model|note 02]]. Everything below follows from that: a call binds parameter names to the caller's objects exactly like assignment binds names ([[languages/06-python/02-the-data-model|lesson 02]]), and a name inside a body is found by searching outward through the scopes that hold it. Two consequences carry the whole lesson — you can mutate what you are handed but never rebind a caller's name, and assigning to a name anywhere in a function makes it local to that whole function.
 
 ## Think of it like this
 <!-- bite: 4061b379-a510-420e-b582-b089af8d6411 -->
@@ -33,7 +33,7 @@ Think of nested notebooks. Your desk notebook is local to you; the teacher's des
 ## Where we stopped
 <!-- bite: 4e2c9af7-41d9-4562-be85-a670b2c61cec -->
 
-`python-course/` holds lessons 01–03: environment, aliasing and copying experiments, and the collections scripts. Nothing yet defines a reusable function someone else could call. This lesson's scripts — argument packing, passing, scope, closures — are the first real building blocks.
+`python-course/` holds [[languages/06-python/01-installing-and-setting-up-python|lesson 01]]–[[languages/06-python/03-built-in-types-and-collections|lesson 03]]: environment, aliasing and copying experiments, and the collections scripts. Nothing yet defines a reusable function someone else could call. This lesson's scripts — argument packing, passing, scope, closures — are the first real building blocks.
 
 ## Terms used in this lesson
 <!-- bite: 8be523f3-63ce-4bfb-8936-c512d99a7c98 -->

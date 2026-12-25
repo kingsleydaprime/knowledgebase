@@ -182,5 +182,5 @@ You're done when Ada animates and faces both ways, and the tests pass.
 ## About this lesson
 <!-- bite: 17f2bcd5-8594-4b33-af10-53112c639c07 -->
 
-- **Level:** beginner. Lesson 12 of 31, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
+- **Level:** beginner. In [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Written:** 2026-12-09.

@@ -33,7 +33,7 @@ Think of an orchestra conductor's score. Every instrument has its own part — s
 
 The master schedule is that score: the one agreed timetable from which the construction, material, labour, equipment, financial and invoice schedules are all read off, and to which every revision propagates.
 
-**Where the analogy stops working.** Musicians cannot renegotiate the tempo mid-piece, but a project can revise its master schedule when reality drifts — the wood arrives late, the painter is fast. The score is authoritative, not frozen; lesson 37's tools exist largely to keep all the parts in step when it changes.
+**Where the analogy stops working.** Musicians cannot renegotiate the tempo mid-piece, but a project can revise its master schedule when reality drifts — the wood arrives late, the painter is fast. The score is authoritative, not frozen; [[planning-and-scheduling/37-ms-project|lesson 37]]'s tools exist largely to keep all the parts in step when it changes.
 
 ## Terms used in the master schedule
 <!-- bite: a04cd4b3-8010-4409-8aee-80766af835a7 -->
@@ -57,9 +57,9 @@ The master schedule is that score: the one agreed timetable from which the const
 
 In order:
 
-1. **Study the scope.** Know exactly what is to be delivered (lessons 03 to 07).
+1. **Study the scope.** Know exactly what is to be delivered ([[planning-and-scheduling/03-the-triple-constraint|lesson 03]] to [[planning-and-scheduling/07-rolling-wave-planning-and-reserves|lesson 07]]).
 2. **Decide the method.** How will the work be done: by hand or with a hired digger?
-3. **Break the scope into work packages and activities.** The WBS (lesson 06).
+3. **Break the scope into work packages and activities.** The WBS ([[planning-and-scheduling/06-work-breakdown-structure|lesson 06]]).
 4. **Build the CPM or PERT network.** Logic, durations and the critical path (parts 3 to 5).
 5. **Derive a week-by-week or month-by-month schedule** from the network, usually as a bar chart.
 6. **Add a master schedule** if there are sub-projects, tying them together.
@@ -74,7 +74,7 @@ Once the master schedule fixes when each activity happens, other teams can plan 
 
 1. **Construction schedule**: This is when each piece of physical work happens, for the site team.
 2. **Material schedule**: This is when each material must arrive on site. The wood must be there by day 3, the paint by day 4.
-3. **Labour schedule**: This is how many workers of each trade are needed in each period: the loading histogram of lesson 27, made official.
+3. **Labour schedule**: This is how many workers of each trade are needed in each period: the loading histogram of [[planning-and-scheduling/27-resources-1|lesson 27]], made official.
 4. **Equipment schedule**: This is when each machine is needed, so it can be hired for exactly those days.
 5. **Financial schedule**: This is when money will be spent, so the owner knows how much cash is needed each month.
 6. **Invoice schedule**: This is when the contractor will bill the client, usually at milestones.
@@ -101,7 +101,7 @@ One score, six parts. The next example reads the fence's six parts off its maste
 |---|---|
 | Construction | Dig $0$–$3$; erect fence $5$–$8$; erect gate $8$–$9$; paint to day $12$ |
 | Material | Wood needed by day $3$ (B starts); gate by $3$ (C); paint by $4$ (E) |
-| Labour | Loading histogram of lesson 27, smoothed: peak $3$ workers (lesson 29) |
+| Labour | Loading histogram of [[planning-and-scheduling/27-resources-1\|lesson 27]], smoothed: peak $3$ workers ([[planning-and-scheduling/29-smoothing-and-levelling\|lesson 29]]) |
 | Equipment | Hired digger for A, days $0$–$3$ only — hired for exactly those days |
 | Financial | Spend spread across days $0$–$12$ as activities run; nothing left after handover |
 | Invoice | Billed at handover, day $12$ (the milestone) |
@@ -111,14 +111,14 @@ One score, six parts. The next example reads the fence's six parts off its maste
 
 Step 7 matters more than it looks. The plan is a prediction, and predictions drift. The wood arrives a day late; the painter is faster than expected. If the schedule isn't updated, it stops describing reality, and people stop trusting it. A schedule nobody trusts is worse than none.
 
-This is the Monitoring and Controlling process group from lesson 04 at work. Measuring how far reality has drifted from the plan, in both time and money, is what earned value does, in lesson 39.
+This is the Monitoring and Controlling process group from [[planning-and-scheduling/04-pmbok-1|lesson 04]] at work. Measuring how far reality has drifted from the plan, in both time and money, is what earned value does, in [[planning-and-scheduling/39-earned-value|lesson 39]].
 
 ## Worked example 3: one late delivery, six revised schedules
 <!-- bite: 345cf40e-9958-404b-a3be-f8660b6f9796 -->
 
 **The rule in words.** Revise the master first — the finish moves by the delay on the critical chain — then every derived schedule inherits the new dates. Nothing downstream is edited independently.
 
-**Knowns:** the wood for B arrives a day late, so B starts day $4$ instead of day $3$ and runs $4$–$6$. B is critical (lesson 15), so D, F, G and H each slip one day with it.
+**Knowns:** the wood for B arrives a day late, so B starts day $4$ instead of day $3$ and runs $4$–$6$. B is critical ([[planning-and-scheduling/15-critical-path-method-2|lesson 15]]), so D, F, G and H each slip one day with it.
 
 **Want:** the revised finish and the derived schedules' changes $=$ ?
 
@@ -156,7 +156,7 @@ They do the arithmetic, not the thinking. The planner still has to get the logic
 3. **Expecting software to fix bad logic.** Wrong dependencies give a wrong schedule, however neatly drawn.
 4. **Editing a derived schedule directly.** Material and labour schedules are read off the master; editing one part alone desynchronises it from the other five (worked example 3).
 5. **Revising only the dates that changed.** A critical slip moves successors, labour, spend and invoicing downstream — the whole chain, recomputed, not patched.
-6. **Confusing the baseline with the current plan.** Software keeps the saved baseline for comparison (lessons 37–38); overwriting it at every revision destroys the variance earned value needs.
+6. **Confusing the baseline with the current plan.** Software keeps the saved baseline for comparison ([[planning-and-scheduling/37-ms-project|lesson 37]]–[[planning-and-scheduling/38-the-pmt-tool|lesson 38]]); overwriting it at every revision destroys the variance earned value needs.
 
 ## Limits: one timetable, honestly maintained
 <!-- bite: b5b8c8b7-73ee-478b-b399-108ca0ba12e3 -->
@@ -258,6 +258,6 @@ You can prepare a schedule, name the derived schedules and explain why it must b
 
 **Level:** Beginner to intermediate. **Covers:** the master schedule, the steps to prepare it, the six derived schedules, revision, and scheduling software, through three traced examples (preparing it, deriving the fence's six parts, and revising all six after one late delivery).
 
-**Where it sits:** lesson 36 of 41, in part 8 (other planning tools).
+**Where it sits:** in part 8 (other planning tools).
 
-**Source:** the author's own SSG 513 study notes, section 8. Brought to standard on 2026-12-13: an everyday picture, a terms list, a derived-schedules diagram, pitfalls extended from three to six, a limits section, a worked-problems set, and the Next hand-off corrected to lesson 37 now that the tool lessons are written. Existing quiz ids are unchanged.
+**Source:** the author's own SSG 513 study notes, section 8. Brought to standard on 2026-12-13: an everyday picture, a terms list, a derived-schedules diagram, pitfalls extended from three to six, a limits section, a worked-problems set, and the Next hand-off corrected to [[planning-and-scheduling/37-ms-project|lesson 37]] now that the tool lessons are written. Existing quiz ids are unchanged.

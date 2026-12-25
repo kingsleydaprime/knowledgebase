@@ -36,7 +36,7 @@ Now add feedback: the fuller the tub, the faster the water drains, because the p
 
 1. A **stock** is an amount that builds up: students enrolled, money in an account, water in a tank. You can count it at one instant.
 2. A **flow** is a rate that changes a stock: admissions per year, graduations per year. You can only measure it over time.
-3. A stock changes only through its flows: $\dfrac{dS}{dt} = \text{inflow} - \text{outflow}$. This is the flow balance from lesson 05.
+3. A stock changes only through its flows: $\dfrac{dS}{dt} = \text{inflow} - \text{outflow}$. This is the flow balance from [[systems-simulation/05-modelling-2|lesson 05]].
 4. A **cloud** at the end of a flow means "from or to outside the model": we don't track where new students come from.
 
 ![Stock-and-flow diagram: the stock Students is filled by the inflow admissions, 2500 a year, and drained by the outflow graduations, students divided by 4 a year.](images/ss-06a-stock-flow.svg)

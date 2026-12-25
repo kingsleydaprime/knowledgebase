@@ -93,7 +93,7 @@ Game trees grow just like search trees, as $b^m$, where $b$ is the number of leg
 
 **Chess** is another matter. A position has about 35 legal moves, and a game often lasts about 100 plies (50 moves each). That's about $35^{100}$, roughly $10^{154}$ positions in the tree. There are only about $10^{80}$ atoms in the observable universe. No computer will ever search the whole chess tree.
 
-So for real games we need two tricks: stop searching at some depth and *estimate* how good the position is, and skip the parts of the tree that can't change the answer. Those are lessons 03 and 04.
+So for real games we need two tricks: stop searching at some depth and *estimate* how good the position is, and skip the parts of the tree that can't change the answer. Those are [[artificial-intelligence/04-adversarial-search/03-nim|lesson 03]] and [[artificial-intelligence/04-adversarial-search/04-minimax-2|lesson 04]].
 
 ## Terms used in this lesson
 <!-- bite: f89cf361-e1c4-4243-bbe4-6e0b9f8dfa1e -->

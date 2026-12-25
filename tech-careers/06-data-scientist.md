@@ -118,7 +118,7 @@ The vault's [[data-science/projects|Data Science projects]] and [[data-analysis/
 
 **Local jobs**: banks, fintechs, telecoms and e-commerce hire data analysts and data scientists to understand customers, catch fraud and set prices. Most start as analysts.
 
-**Government training:** **3MTT** (lesson 02) trains people in data analysis and data science among its skills. It's a structured start; the portfolio still gets you hired.
+**Government training:** **3MTT** ([[tech-careers/02-software-engineer|lesson 02]]) trains people in data analysis and data science among its skills. It's a structured start; the portfolio still gets you hired.
 
 **Remote jobs** abroad are harder to get than in software, because data science depends on knowing the business and often on access to private data. Many Nigerians get a few years of local experience first, then move to remote roles.
 
@@ -198,7 +198,7 @@ You can describe a data scientist's day, tell it apart from a data analyst's, ex
 ## About this lesson
 <!-- bite: 91c40b1b-bb9b-4984-8d33-0c619ebbd4bd -->
 
-- **Level:** beginner. Lesson 06 of [[tech-careers/index|Tech Careers]].
+- **Level:** beginner. Part of [[tech-careers/index|Tech Careers]].
 - **Sources:** US Bureau of Labor Statistics, *Occupational Outlook Handbook*, 2025–35 edition (pages updated 30 November 2026): [Data Scientists](https://www.bls.gov/ooh/math/data-scientists.htm) (35% growth, 275,600 jobs in 2025, bachelor's degree typical), [Software Developers](https://www.bls.gov/ooh/computer-and-information-technology/software-developers.htm) (10%), [Web Developers and Digital Designers](https://www.bls.gov/ooh/computer-and-information-technology/web-developers.htm) (5%), [Database Administrators and Architects](https://www.bls.gov/ooh/computer-and-information-technology/database-administrators.htm) (4%). World Economic Forum, [*Future of Jobs Report 2025*](https://www.weforum.org/stories/2025/01/future-of-jobs-report-2025-the-fastest-growing-and-declining-jobs/) (big data specialists first among the fastest-growing jobs). Checked 2026-12-09.
 - **Not checked:** Nigerian salary figures; none quoted.
 - **Pictures:** made by `scripts/diagrams/careers.py`; the normal day is an illustration, not survey data.

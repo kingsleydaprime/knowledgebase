@@ -9,7 +9,7 @@ id: 737ca880-959c-424a-a146-0689529d5333
 ## Before you start
 <!-- bite: 366dc4c1-e228-47b4-97c7-cb39cc9f60f8 -->
 
-You have lesson 20's complete Market Maze: rules, clock, goat, crates — unprofiled. [[game-development/30-tools-and-production|Core lesson 30]] covered profiling on target hardware; [[game-development/18-performance-and-the-frame-budget|core lesson 18]] the 16.7 ms budget at 60 fps.
+You have [[game-development/engines/unreal/20-the-shopping-list-and-the-clock|lesson 20]]'s complete Market Maze: rules, clock, goat, crates — unprofiled. [[game-development/30-tools-and-production|Core lesson 30]] covered profiling on target hardware; [[game-development/18-performance-and-the-frame-budget|core lesson 18]] the 16.7 ms budget at 60 fps.
 
 After this lesson you will be able to:
 
@@ -24,7 +24,7 @@ Why do 126 little meshes cost so much?
 
 ![Instancing: many copies of one mesh drawn in a single call, one per instance instead of one call per object](../../images/gd3-instancing.svg)
 
-Lesson 15 spawned every stall as its own Actor — 63 bodies and 63 awnings, each a separate draw call: the graphics thread issues 126 near-identical drawing commands per frame for cubes. The market does not need 126 commands; it needs the same cube 126 times. An **Instanced Static Mesh** component holds a list of transforms for one mesh and draws them all in one call per material. Three stall colours and three awning colours make six components — six draws for the whole built market.
+[[game-development/engines/unreal/15-the-market-from-a-map|Lesson 15]] spawned every stall as its own Actor — 63 bodies and 63 awnings, each a separate draw call: the graphics thread issues 126 near-identical drawing commands per frame for cubes. The market does not need 126 commands; it needs the same cube 126 times. An **Instanced Static Mesh** component holds a list of transforms for one mesh and draws them all in one call per material. Three stall colours and three awning colours make six components — six draws for the whole built market.
 
 ![The frame budget: at 60 frames a second the whole frame — game, draw and GPU — must fit in about 16.7 ms](../../images/gd-frame-budget.svg)
 
@@ -42,7 +42,7 @@ Lesson 15 spawned every stall as its own Actor — 63 bodies and 63 awnings, eac
 <!-- bite: d5181361-5a20-4693-ad92-54b191552c6c -->
 
 1. Press **Play** in `L_Market`. Press `~` for the console, type `stat unit`, Enter. Read the four numbers (they will jitter; note the typical Draw time and frame time from a stationary view of the whole market).
-2. Write them down as this lesson's baseline — stall Actors included, exactly as lesson 15 left them.
+2. Write them down as this lesson's baseline — stall Actors included, exactly as [[game-development/engines/unreal/15-the-market-from-a-map|lesson 15]] left them.
 3. Optional but recommended, the deeper instrument: launch **Unreal Insights** from the engine's binaries (`Engine/Binaries/<Platform>/UnrealInsights`), start a capture, Play a few seconds in the editor, stop the capture, and look at the frame timeline's Draw Thread activity. You are looking for the same truth `stat unit` told you, in chapters: draw submission is a visible slice of frame time before this lesson, and should shrink after Step 2.
 
 **Done when** you have a written baseline (frame ms, draw ms, and the expected ≥126 stall draws at 60 fps worth of budget) from `stat unit`.
@@ -76,7 +76,7 @@ Edit `MarketBuilder.cpp`'s `#` branch. Replace the two `SpawnCube` calls for sta
 	}
 ```
 
-2. In the `#` branch, replace the two spawns with instance adds (same transforms lesson 15 used — location, zero rotation, scale in the transform):
+2. In the `#` branch, replace the two spawns with instance adds (same transforms [[game-development/engines/unreal/15-the-market-from-a-map|lesson 15]] used — location, zero rotation, scale in the transform):
 
 ```cpp
 			StallISM[(Col + Row) % 3]->AddInstance(
@@ -110,7 +110,7 @@ At 60 fps the frame budget is $\frac{1000}{60} \approx 16.7$ ms for *everything*
 ## Step 3: retest the whole game
 <!-- bite: 22f69245-da98-452b-adcc-6cb078746115 -->
 
-Performance changes that alter collision or navigation are game changes, so rerun lesson 20's checklist against the instanced market: stalls block Ada and the crates; the goat wanders, chases and homes (its navmesh built from instance collision); five items collect; an early exit refuses; a bump costs 10 s; R restarts.
+Performance changes that alter collision or navigation are game changes, so rerun [[game-development/engines/unreal/20-the-shopping-list-and-the-clock|lesson 20]]'s checklist against the instanced market: stalls block Ada and the crates; the goat wanders, chases and homes (its navmesh built from instance collision); five items collect; an early exit refuses; a bump costs 10 s; R restarts.
 
 **Done when** the full round plays identically on the instanced market.
 
@@ -197,7 +197,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Model answer: the shipped artifact differs from the editor session — cooked assets, Shipping module, runtime navmesh Build, no editor-only paths. Lesson 13's rule applies unchanged: failures unique to packaging (uncooked template assets, a bake that only worked in PIE) are invisible until the packaged game runs alone, so the packaged build gets the full round test.
+   Model answer: the shipped artifact differs from the editor session — cooked assets, Shipping module, runtime navmesh Build, no editor-only paths. [[game-development/engines/unreal/13-shipping-rooftop-runner|Lesson 13]]'s rule applies unchanged: failures unique to packaging (uncooked template assets, a bake that only worked in PIE) are invisible until the packaged game runs alone, so the packaged build gets the full round test.
 
    </details>
 
@@ -206,11 +206,11 @@ Try each one before you open the answer.
 
 You're done when the baseline and post-instancing `stat unit` numbers are written down, the counting example matches them, and both platform zips play a full round from the itch.io page.
 
-**Subject complete.** Rooftop Runner (lessons 01–13) and Market Maze (14–21) are both shipped the Unreal way; the [[game-development/engines/index|engines index]] places this subject beside [[game-development/engines/godot/index|Godot]] and [[game-development/engines/unity/index|Unity]], which build the same two games in their own idioms.
+**Subject complete.** Rooftop Runner ([[game-development/engines/unreal/01-installing-and-setting-up-unreal-engine|lesson 01]]–[[game-development/engines/unreal/13-shipping-rooftop-runner|lesson 13]]) and Market Maze (14–21) are both shipped the Unreal way; the [[game-development/engines/index|engines index]] places this subject beside [[game-development/engines/godot/index|Godot]] and [[game-development/engines/unity/index|Unity]], which build the same two games in their own idioms.
 
 ## About this lesson
 <!-- bite: d0da7c7c-864b-4753-ba0b-794287adbacf -->
 
 - **Not run yet:** written from memory of Unreal Engine 5 and not run, so menu names may differ a little between versions. No frame-time number is promised — the lesson's claims are the counted draw calls and the procedure for measuring them on your machine.
-- **Level:** intermediate. Lesson 21 of [[game-development/engines/unreal/index|Unreal Engine]].
+- **Level:** intermediate. Part of [[game-development/engines/unreal/index|Unreal Engine]].
 - **Written:** 2026-12-12.

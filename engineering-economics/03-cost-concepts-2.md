@@ -91,7 +91,7 @@ It depends on variable cost only, because producing one more unit adds nothing t
 
 **Example:** making 100 units costs 1,000 and making 101 units costs 1,008. The marginal cost of the 101st unit is 1,008 − 1,000 = 8.
 
-Average and marginal cost come back in lesson 32, where you'll see that marginal cost cuts average cost at its lowest point.
+Average and marginal cost come back in [[engineering-economics/32-production-2|lesson 32]], where you'll see that marginal cost cuts average cost at its lowest point.
 
 ## Worked example 2: the cost of one more unit
 <!-- bite: ad1a4c32-844c-47ab-8df5-e14835bc5e93 -->
@@ -317,6 +317,6 @@ You can work out average and marginal cost, and build and check a cost sheet. **
 
 **Level:** Beginner. **Covers:** average cost, marginal cost, the layers of the cost sheet and the textbook's cost sheet example, with a correction to the 2019 material, in four formula-first worked examples (average cost at two outputs, marginal cost as a difference of totals, the textbook cost sheet, and a cost sheet ending in a ₦2,500 loss), each pictured, with pitfalls extended to six, a limits bite, and a worked-problems quiz.
 
-**Where it sits:** lesson 03 of 38, part 2 of 2 on cost concepts.
+**Where it sits:** part 2 of 2 on cost concepts.
 
 **Source:** the author's own GEG 501 note, section 2. The marginal cost example (100 and 101 units) was added for this lesson.

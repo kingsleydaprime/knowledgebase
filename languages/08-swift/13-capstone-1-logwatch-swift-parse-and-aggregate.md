@@ -23,7 +23,7 @@ This capstone gathers, it does not continue a folder: the course threaded by nam
 ## What logwatch is
 <!-- bite: b20683f4-41fa-4be3-b9b1-71d38b6447fb -->
 
-Remember where lesson 12 left the subject: the conversion complete, ending at the boundary with older code, with the beast-tier phase named as what comes next and no Swift capstone yet existing. A capstone is that promise kept — one larger programme, given by contract, assembled from everything taught so far rather than walked through step by step. But what does logwatch actually do? It reads a file of web access log lines in the common log format, turns each well-formed line into a typed entry, counts traffic by host and by path in a single pass, orders the paths by bytes served, and — in the next two capstone lessons — fetches summaries through an actor-isolated fetcher with a local stub, writes its report by temp-and-replace, tests itself with XCTest fragments, and prices its own allocations and modelled units. This first capstone lesson builds the front half: the parse and the aggregate.
+Remember where [[languages/08-swift/12-interop-and-performance|lesson 12]] left the subject: the conversion complete, ending at the boundary with older code, with the beast-tier phase named as what comes next and no Swift capstone yet existing. A capstone is that promise kept — one larger programme, given by contract, assembled from everything taught so far rather than walked through step by step. But what does logwatch actually do? It reads a file of web access log lines in the common log format, turns each well-formed line into a typed entry, counts traffic by host and by path in a single pass, orders the paths by bytes served, and — in the next two capstone lessons — fetches summaries through an actor-isolated fetcher with a local stub, writes its report by temp-and-replace, tests itself with XCTest fragments, and prices its own allocations and modelled units. This first capstone lesson builds the front half: the parse and the aggregate.
 
 ## Think of it like this
 <!-- bite: 317031c8-3609-476f-bc27-feda9a6360d6 -->
@@ -35,7 +35,7 @@ Think of a market gatekeeper with a tally book. Lorries roll past one by one, ea
 ## Where we stopped
 <!-- bite: 77f2a27b-ffaa-44bd-8d65-900e3a5203eb -->
 
-The course threaded by named snippets, reached by name and never by one cumulative folder: the `profile` snippet from lesson 01, `Point` and `Node` from lesson 02, `Person` and `Apartment` from lesson 03, `Greeter` from lesson 04, `LoadState` from lesson 05, then the error, closure, initialisation, Codable, actor, testing and interop snippets of lessons 06–12. Logwatch needs those mechanisms at once, on text that arrives as lines. This lesson states that honestly: logwatch-swift is a new programme assembled on paper from fragments composing the spine snippets — no files are built by this lesson, nothing was run on the authoring machine, and outputs are what each fragment should print or return, modelled in `scripts/diagrams/swift_course.py`.
+The course threaded by named snippets, reached by name and never by one cumulative folder: the `profile` snippet from [[languages/08-swift/01-installing-and-setting-up-swift|lesson 01]], `Point` and `Node` from [[languages/08-swift/02-values-references-and-optionals|lesson 02]], `Person` and `Apartment` from [[languages/08-swift/03-memory-and-arc|lesson 03]], `Greeter` from [[languages/08-swift/04-protocols-and-generics|lesson 04]], `LoadState` from [[languages/08-swift/05-enums-and-pattern-matching|lesson 05]], then the error, closure, initialisation, Codable, actor, testing and interop snippets of [[languages/08-swift/06-error-handling|lesson 06]]–[[languages/08-swift/12-interop-and-performance|lesson 12]]. Logwatch needs those mechanisms at once, on text that arrives as lines. This lesson states that honestly: logwatch-swift is a new programme assembled on paper from fragments composing the spine snippets — no files are built by this lesson, nothing was run on the authoring machine, and outputs are what each fragment should print or return, modelled in `scripts/diagrams/swift_course.py`.
 
 ## Terms used in this lesson
 <!-- bite: 91134333-6c91-413f-af13-6a3328a1da7f -->
@@ -73,7 +73,7 @@ The last line is deliberately garbled: a parser that cannot refuse it has no ref
 ## Step 1 continued: the entry and its refusal
 <!-- bite: 11003e6f-6318-454d-a9ad-5cc27c8a3b68 -->
 
-The entry shape and the optional-returning parse, as a labelled fragment composing lesson 02's struct and optionals with lesson 07's `compactMap` habit — written not run, and the two quote searches are its stated steps:
+The entry shape and the optional-returning parse, as a labelled fragment composing [[languages/08-swift/02-values-references-and-optionals|lesson 02]]'s struct and optionals with [[languages/08-swift/07-closures-and-collections|lesson 07]]'s `compactMap` habit — written not run, and the two quote searches are its stated steps:
 
 ```swift
 // Fragment — written not run; should return an entry or nil per line.
@@ -119,7 +119,7 @@ Read it top to bottom: lines in, entries out or refused, one aggregate walk, pat
 ## Step 2: one pass, two dictionaries
 <!-- bite: 34dba9e6-82b7-4a93-a54d-d7f61fca0d69 -->
 
-Aggregate with the parse feeding it in the `compactMap` shape lesson 07 taught — the nils drop out at the boundary, and one walk updates both tables:
+Aggregate with the parse feeding it in the `compactMap` shape [[languages/08-swift/07-closures-and-collections|lesson 07]] taught — the nils drop out at the boundary, and one walk updates both tables:
 
 ```swift
 // Fragment — written not run; totals below are the model's, on the fixture.
@@ -148,7 +148,7 @@ func aggregate(_ lines: [String]) -> (byHost: [String: (count: Int, bytes: Int)]
 ## Step 2 continued: ordering the paths
 <!-- bite: 13a2a299-00de-4357-b650-fd074b8684b1 -->
 
-Order the path table by bytes descending, in the eager `sorted` shape lesson 07 spelled four ways — the sorting runs once, at the call, and materialises the ranking:
+Order the path table by bytes descending, in the eager `sorted` shape [[languages/08-swift/07-closures-and-collections|lesson 07]] spelled four ways — the sorting runs once, at the call, and materialises the ranking:
 
 ```swift
 // Fragment — written not run; should rank /menu first at 4652 bytes.
@@ -188,7 +188,7 @@ The seven valid entries, added into the dictionaries one at a time:
 ## Worked example 3: status classes
 <!-- bite: 6cc4e5bf-8e37-45d8-be7d-4936da69a562 -->
 
-Classify each valid entry's status with a `switch` over ranges, in the shape lesson 05's exhaustiveness teaches — named bands first, discard last:
+Classify each valid entry's status with a `switch` over ranges, in the shape [[languages/08-swift/05-enums-and-pattern-matching|lesson 05]]'s exhaustiveness teaches — named bands first, discard last:
 
 ```swift
 // Fragment — written not run; counts below are the model's over the fixture.
@@ -212,7 +212,7 @@ The seven statuses $200$, $200$, $201$, $404$, $200$, $304$, $500$ fall as $4$ i
 
 1. **Entries are values, refusals are nil**: a struct carries the five fields, and `parseLine` returns `nil` for the garbled line — an expected miss reported in the optionals shape, never force-unwrapped and never thrown for data.
 2. **One pass aggregates, sorted ranks once**: a single dictionary walk totals $5465$ bytes over $7$ entries, then an eager `sorted(by:)` ranks $5$ paths with `/menu` at $4652$ first and no deferred walk hiding behind it.
-3. **Gathered, not continued**: the struct is Point's lesson, the nil is lesson 02's, the `compactMap` is lesson 07's, the exhaustive switch is lesson 05's — stated per mechanism, with the capstone's own contract (CLF boundaries, $7$ and $1$ over the fixture) given above them.
+3. **Gathered, not continued**: the struct is Point's lesson, the nil is [[languages/08-swift/02-values-references-and-optionals|lesson 02]]'s, the `compactMap` is [[languages/08-swift/07-closures-and-collections|lesson 07]]'s, the exhaustive switch is [[languages/08-swift/05-enums-and-pattern-matching|lesson 05]]'s — stated per mechanism, with the capstone's own contract (CLF boundaries, $7$ and $1$ over the fixture) given above them.
 
 ## Common pitfalls and traps
 <!-- bite: 906bd1fa-90a5-4e2c-b9b1-dc082cc3f937 -->
@@ -339,7 +339,7 @@ Try each one before you open the answer.
 ## Gathering, stated plainly — and why there is no tree here
 <!-- bite: 16295abb-6762-4481-9067-c9618e6fd1be -->
 
-There is deliberately no "Your project so far" tree in this lesson, and the reason is the honest one: the spine was threaded by named snippets, not built as files. A tree would fabricate a folder of programmes that no lesson created and no machine misran — the profile snippet, Point, Node, Person, Apartment, Greeter and `LoadState` exist as named snippets in their lessons, not as files a learner typed into one project. When your own machine holds the filling-in, your own folder is the tree; this page's map is the gathering list instead: the entry struct from Point (lesson 02), the nil refusal from optionals (lesson 02), the `compactMap` boundary from closures and collections (lesson 07), the exhaustive status switch from `LoadState` (lesson 05), and the dictionary walk those four make possible. Nothing was smuggled in unnamed, and nothing pretends to have been built here.
+There is deliberately no "Your project so far" tree in this lesson, and the reason is the honest one: the spine was threaded by named snippets, not built as files. A tree would fabricate a folder of programmes that no lesson created and no machine misran — the profile snippet, Point, Node, Person, Apartment, Greeter and `LoadState` exist as named snippets in their lessons, not as files a learner typed into one project. When your own machine holds the filling-in, your own folder is the tree; this page's map is the gathering list instead: the entry struct from Point ([[languages/08-swift/02-values-references-and-optionals|lesson 02]]), the nil refusal from optionals ([[languages/08-swift/02-values-references-and-optionals|lesson 02]]), the `compactMap` boundary from closures and collections ([[languages/08-swift/07-closures-and-collections|lesson 07]]), the exhaustive status switch from `LoadState` ([[languages/08-swift/05-enums-and-pattern-matching|lesson 05]]), and the dictionary walk those four make possible. Nothing was smuggled in unnamed, and nothing pretends to have been built here.
 
 ## Tradeoffs, limits and extensions
 <!-- bite: 507316f5-be43-49ac-8f97-bb2867d8e612 -->
@@ -363,6 +363,6 @@ Logwatch parses and aggregates: $8$ lines in, $7$ typed entries counted, $5465$ 
 ## About this lesson
 <!-- bite: 1ba40ae9-7730-4ce9-b28d-4f06289afd0f -->
 
-- **Not run yet:** no Swift compiler exists on the authoring machine (one bounded recheck: `which swift swiftc` found nothing; `/usr/bin/swift*`, `/opt/swift*/usr/bin/swiftc` and `~/.swiftly/bin/swift` do not exist; nothing was installed or downloaded), so every programme above is what it should print or return when compiled, modelled in `scripts/diagrams/swift_course.py` (line $1$ host ending at position $9$, quotes at $43$ and $62$, status from $64$; line $4$ length $73$ with status from $66$; $7$ valid and $1$ refused; total bytes $5465$; hosts at $5264$, $201$ and $0$; paths ranked `/menu` $4652$, `/beans` $612$, `/missing` $153$, `/orders` $48$, `/salad` $0$; status classes $4$–$1$–$1$–$1$ with discards at $199$ and $600$) — asserted there before drawing, not observed Swift behaviour, and the picture is labelled modelled, not measured. The character positions are the model's ASCII indices: Swift `String` position spellings in the fragments are written-not-run compositions of spine shapes from lessons 02, 05 and 07, labelled as such on the page, and the position arithmetic on a learner's machine is the filling-in the contract leaves open. No line was sliced by a Swift runtime, no dictionary aggregated by a compiled programme, and no output observed. A LIVE-style queue entry for this subject puts the quote searches and the $5465$ total first among this lesson's risks on the first real compile-and-run.
+- **Not run yet:** no Swift compiler exists on the authoring machine (one bounded recheck: `which swift swiftc` found nothing; `/usr/bin/swift*`, `/opt/swift*/usr/bin/swiftc` and `~/.swiftly/bin/swift` do not exist; nothing was installed or downloaded), so every programme above is what it should print or return when compiled, modelled in `scripts/diagrams/swift_course.py` (line $1$ host ending at position $9$, quotes at $43$ and $62$, status from $64$; line $4$ length $73$ with status from $66$; $7$ valid and $1$ refused; total bytes $5465$; hosts at $5264$, $201$ and $0$; paths ranked `/menu` $4652$, `/beans` $612$, `/missing` $153$, `/orders` $48$, `/salad` $0$; status classes $4$–$1$–$1$–$1$ with discards at $199$ and $600$) — asserted there before drawing, not observed Swift behaviour, and the picture is labelled modelled, not measured. The character positions are the model's ASCII indices: Swift `String` position spellings in the fragments are written-not-run compositions of spine shapes from [[languages/08-swift/02-values-references-and-optionals|lesson 02]], [[languages/08-swift/05-enums-and-pattern-matching|lesson 05]] and [[languages/08-swift/07-closures-and-collections|lesson 07]], labelled as such on the page, and the position arithmetic on a learner's machine is the filling-in the contract leaves open. No line was sliced by a Swift runtime, no dictionary aggregated by a compiled programme, and no output observed. A LIVE-style queue entry for this subject puts the quote searches and the $5465$ total first among this lesson's risks on the first real compile-and-run.
 - **Level:** Advanced. Capstone 1 of 3 in [[languages/08-swift/index|Swift]]: the independent assembly begins — parse and aggregate gathered from the named-snippet thread. `[reference]` — from the pre-conversion notes (Aug 2026), read from sources rather than learned through shipped production experience; modelled traces do not turn that into run evidence.
 - **Sources:** the Swift subject's pre-conversion lessons 01–12 and subject page (reference, Aug 2026).

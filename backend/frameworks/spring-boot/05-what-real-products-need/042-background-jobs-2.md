@@ -955,4 +955,4 @@ But Mama also wants a summary of each day in the morning. If the workers are off
 <!-- bite: b51f148e-d100-47a4-aa93-c1d17190d1b3 -->
 
 - **Run:** 2026-12-24, on Spring Boot 4.2.1, Java 21.0.13 and PostgreSQL 18.6. All tests pass, and the app and the worker ran as two programs for the table under "Trying it". The turned photo and the bomb were made by the test, so no photo from a real phone was tried. No real email was sent, and the real Paystack was never called. We broke it on purpose five times (a newer photo is overwritten, the bomb is opened, the turn is ignored, one silent answer stops the check, a job for each minute), and the tests noticed each one.
-- **Level:** Advanced. Lesson 42, part 2 of 3 on background jobs, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers delayed jobs, one job per hour with many workers, heavy work with pictures, and a page that shows a stuck queue.
+- **Level:** Advanced. Part 2 of 3 on background jobs, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers delayed jobs, one job per hour with many workers, heavy work with pictures, and a page that shows a stuck queue.

@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What storage, memory and calldata are
 <!-- bite: edda24af-c53f-4596-a2c3-c957453d1d3c -->
 
-Lesson 02 declared MamaTill's fields and locations in words. But where does `paused` physically sit, why did writing through one local change the chain while writing through another changed nothing, and why does looping over storage cost so much more than looping over a copy? Those are one question wearing three costumes: every value lives exactly somewhere — in persistent storage slots, in call-scoped memory, or in the call's own input data — and the machine charges and behaves differently for each address.
+[[languages/15-solidity/02-solidity-fundamentals|Lesson 02]] declared MamaTill's fields and locations in words. But where does `paused` physically sit, why did writing through one local change the chain while writing through another changed nothing, and why does looping over storage cost so much more than looping over a copy? Those are one question wearing three costumes: every value lives exactly somewhere — in persistent storage slots, in call-scoped memory, or in the call's own input data — and the machine charges and behaves differently for each address.
 
 This lesson measures all three on MamaTill itself. The contract gains a small customer record and a history array, and every number drawn or quoted is computed from the field sizes and formulas printed here — modelled arithmetic, labelled as such, because no chain ran for this lesson.
 
@@ -102,7 +102,7 @@ Note row three: two `memory` variables alias each other. `memory` behaves like a
 ## Step 2: Giving MamaTill a customer record and a history
 <!-- bite: 93bb3d05-c085-4be6-8cbc-20956383e130 -->
 
-Append the record and a history array to the declarations, after `balances` — appending, so every slot from lesson 02 keeps its number:
+Append the record and a history array to the declarations, after `balances` — appending, so every slot from [[languages/15-solidity/02-solidity-fundamentals|lesson 02]] keeps its number:
 
 ```solidity
 struct Customer { uint64 lastCollection; bool active; }
@@ -123,7 +123,7 @@ customers[msg.sender].active = true;
 collectionAmounts.push(msg.value);
 ```
 
-Two honest notes. `lastCollection` starts at $0$, which is also block $0$'s number, so "never collected" and "collected at block $0$" share a face — the zero-value ambiguity from lesson 02, kept here because block $0$ predates any real till. And the cast to `uint64` truncates in principle; at $2^{64}$ blocks it stops mattering, but a cast is a choice to say so deliberately.
+Two honest notes. `lastCollection` starts at $0$, which is also block $0$'s number, so "never collected" and "collected at block $0$" share a face — the zero-value ambiguity from [[languages/15-solidity/02-solidity-fundamentals|lesson 02]], kept here because block $0$ predates any real till. And the cast to `uint64` truncates in principle; at $2^{64}$ blocks it stops mattering, but a cast is a choice to say so deliberately.
 
 **Done when** your file has the two new declarations appended after `balances`, `collect` maintains both, and you can say which slot numbers did not move.
 

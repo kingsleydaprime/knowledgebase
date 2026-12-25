@@ -25,14 +25,14 @@ After this lesson you will be able to:
 
 Heart monitors, X-ray machines, hospital records and telemedicine apps are all engineering. What does it take to build technology where a bug can hurt a patient?
 
-This work is like fintech (lesson 13): ordinary engineering skills applied to one industry, where mistakes are costly and regulators check your work. In fintech a bug loses money; here it can harm a patient.
+This work is like fintech ([[tech-careers/13-fintech-engineer|lesson 13]]): ordinary engineering skills applied to one industry, where mistakes are costly and regulators check your work. In fintech a bug loses money; here it can harm a patient.
 
 ## The areas of health tech
 <!-- bite: 9e44066d-6774-44cc-b0c8-04dd1b4d8780 -->
 
 ![The areas of biomedical and health tech: medical devices (embedded systems and signals), medical imaging (image processing and ML), health software and data (software and privacy), and hospital equipment (clinical engineering)](images/tc-health-areas.svg)
 
-1. **Medical devices**: heart monitors, infusion pumps, glucose meters. Embedded systems (lesson 17) plus signal processing.
+1. **Medical devices**: heart monitors, infusion pumps, glucose meters. Embedded systems ([[tech-careers/17-embedded-and-mechatronics-engineer|lesson 17]]) plus signal processing.
 2. **Medical imaging**: X-ray, ultrasound, CT and MRI machines, and the AI that helps read their images.
 3. **Health software and data**: hospital records, lab systems, telemedicine and health apps, with strict privacy.
 4. **Clinical engineering**: installing, maintaining and repairing hospital equipment so it's safe to use.
@@ -113,7 +113,7 @@ Learn them in the order the picture shows; the next part lists each one with its
 **Two doors**, like space:
 
 1. **Biomedical, electrical or mechanical engineering degree** for devices, imaging and clinical engineering. Some Nigerian universities offer biomedical engineering degrees.
-2. **Software and data** for health software, records and AI. A software engineer (lesson 02), data scientist (lesson 06) or ML engineer (lesson 08) can join health tech companies and learn the medical side on the job.
+2. **Software and data** for health software, records and AI. A software engineer ([[tech-careers/02-software-engineer|lesson 02]]), data scientist ([[tech-careers/06-data-scientist|lesson 06]]) or ML engineer ([[tech-careers/08-machine-learning-engineer|lesson 08]]) can join health tech companies and learn the medical side on the job.
 
 **The proof:**
 
@@ -208,7 +208,7 @@ You can name the areas of health tech, describe a device engineer's day, read th
 ## About this lesson
 <!-- bite: 6e0a2714-a7f9-40d4-9004-06e72f42787e -->
 
-- **Level:** beginner. Part of [[tech-careers/index|Tech Careers]], read after lesson 13.
+- **Level:** beginner. Part of [[tech-careers/index|Tech Careers]], read after [[tech-careers/13-fintech-engineer|lesson 13]].
 - **Sources:** US Bureau of Labor Statistics, *Occupational Outlook Handbook*, 2025–35 edition: [Bioengineers and Biomedical Engineers](https://www.bls.gov/ooh/architecture-and-engineering/biomedical-engineers.htm) (8%; 23,800 jobs; median $109,370 in May 2025), [Health Information Technologists and Medical Registrars](https://www.bls.gov/ooh/healthcare/health-information-technologists-and-medical-registrars.htm) (16%; 42,000 jobs). Checked 2026-12-09.
 - **Not checked:** Nigerian salary figures; none quoted. NAFDAC's medical device rules and the Data Protection Act are named, not summarised; read them for your area.
 - **Pictures:** made by `scripts/diagrams/careers.py`; the normal day is an illustration, not survey data.

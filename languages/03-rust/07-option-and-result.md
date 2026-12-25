@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What Option and Result are
 <!-- bite: f93e6eec-55f6-4f84-97fd-a24a44ad650a -->
 
-Lesson 06 ended with stages: an order is pending, preparing, ready, served or cancelled, and the compiler made the reading code answer for all five. But what happens at the counter when there is no order with that id at all? Or when the quantity typed at the till says "two" instead of 2? Those are different kinds of trouble. The first is absence — a value that might not be there. The second is failure — an action that might not succeed. Rust refuses to blur either one into a default: absence is `Option<T>`, a present value wrapped in `Some` or honestly `None`, and failure is `Result<T, E>`, a success wrapped in `Ok` or the error itself in `Err`. Both are ordinary enums from lesson 06, and because they are different types from the values inside them, the compiler will not let code pretend the trouble case is not there.
+[[languages/03-rust/06-structs-enums-and-pattern-matching|Lesson 06]] ended with stages: an order is pending, preparing, ready, served or cancelled, and the compiler made the reading code answer for all five. But what happens at the counter when there is no order with that id at all? Or when the quantity typed at the till says "two" instead of 2? Those are different kinds of trouble. The first is absence — a value that might not be there. The second is failure — an action that might not succeed. Rust refuses to blur either one into a default: absence is `Option<T>`, a present value wrapped in `Some` or honestly `None`, and failure is `Result<T, E>`, a success wrapped in `Ok` or the error itself in `Err`. Both are ordinary enums from [[languages/03-rust/06-structs-enums-and-pattern-matching|lesson 06]], and because they are different types from the values inside them, the compiler will not let code pretend the trouble case is not there.
 
 ## Think of it like this
 <!-- bite: 9b8b8d21-9003-4347-9ecc-7f2bb74b596b -->
@@ -33,7 +33,7 @@ Think of the till slip. When a customer orders, the slip either has a line for t
 ## Where we stopped
 <!-- bite: e8190910-430f-461c-aa10-01a84c97d500 -->
 
-`bill/src/main.rs` holds the lesson 06 program: the `Order` record with its newtype id, the five-shape `OrderStatus`, and `status_line` answering for every variant. `bill-experiments/` holds the struct tour and patterns programmes from lesson 06. This lesson rewrites `main.rs` around looking orders up by id and totalling them under a parsed quantity, so `Option` and `Result` carry the bill flow's two kinds of trouble — and runs the combinator and propagation fragments whole as experiments.
+`bill/src/main.rs` holds the [[languages/03-rust/06-structs-enums-and-pattern-matching|lesson 06]] program: the `Order` record with its newtype id, the five-shape `OrderStatus`, and `status_line` answering for every variant. `bill-experiments/` holds the struct tour and patterns programmes from [[languages/03-rust/06-structs-enums-and-pattern-matching|lesson 06]]. This lesson rewrites `main.rs` around looking orders up by id and totalling them under a parsed quantity, so `Option` and `Result` carry the bill flow's two kinds of trouble — and runs the combinator and propagation fragments whole as experiments.
 
 ## Terms used in this lesson
 <!-- bite: d0639e0b-995f-469c-b246-40979dcd94e0 -->
@@ -222,7 +222,7 @@ fn run() -> Result<i32, AppError> {
 }
 ```
 
-Writing those `From` impls by hand is boilerplate, which is why `thiserror` exists — lesson 08 takes it up. `?` needs the enclosing function to return a compatible `Result` (or `Option`). It doesn't work in a `main` that returns `()` — but `fn main() -> Result<(), Box<dyn Error>>` is allowed and is the usual fix, and worked example 2 runs exactly that shape.
+Writing those `From` impls by hand is boilerplate, which is why `thiserror` exists — [[languages/03-rust/08-error-handling-in-practice|lesson 08]] takes it up. `?` needs the enclosing function to return a compatible `Result` (or `Option`). It doesn't work in a `main` that returns `()` — but `fn main() -> Result<(), Box<dyn Error>>` is allowed and is the usual fix, and worked example 2 runs exactly that shape.
 
 ## When to panic
 <!-- bite: 6ba182cd-f7fc-41c2-8f61-86a6a72d970a -->

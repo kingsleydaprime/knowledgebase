@@ -77,7 +77,7 @@ Note what he paid attention to: **things the advert repeats.** AI tools came up 
 
 And the advert's last section named the final interviewer: the go-to-market lead. That's probably the person to send the outreach to (part 5).
 
-But he'd likely **pass** on this one. The role was based in Spain, another European language was "nice to have", and their sales reps were in Spain. Lesson 13's check 2 fails for most people outside Spain. He did the research anyway to show the method.
+But he'd likely **pass** on this one. The role was based in Spain, another European language was "nice to have", and their sales reps were in Spain. [[job-search/13-advertised-roles-2|Lesson 13]]'s check 2 fails for most people outside Spain. He did the research anyway to show the method.
 
 ## Example 2: no advert
 <!-- bite: c2e0cfc2-8a01-40a4-bc1e-75688868d406 -->
@@ -140,7 +140,7 @@ For each company she signed up to the product and wrote what she found:
 
 His honest note: she only sent a few before her priorities changed, so there's no offer to report. The case file is about the process.
 
-1. **Criteria first.** She qualified every company before researching it (lessons 13 and 15).
+1. **Criteria first.** She qualified every company before researching it ([[job-search/13-advertised-roles-2|lesson 13]] and [[job-search/15-created-opportunities-2|lesson 15]]).
 2. **Using the product is research.** Signing up showed her the gaps.
 3. **Proof made for each company.** A video and a test email for their own product: priority 1 effort.
 4. **A board keeps it moving.** Each card shows where every company stands.
@@ -259,7 +259,7 @@ You've seen the four questions answered for an advert and for a company with no 
 ## About this lesson
 <!-- bite: 06f0aaab-4285-49d7-a39b-0854c669bb03 -->
 
-- **Level:** beginner. Lesson 17 of [[job-search/index|Job Search]], part 4 (company research).
+- **Level:** beginner. Part of [[job-search/index|Job Search]], part 4 (company research).
 - **Source:** A Timmy's job search video, Module 4: his two live examples of understanding company needs (a sales development role at an AI retail-planning company, and a women's health start-up with no advert), and case file 4 (a friend's Notion board for created opportunities at investor-backed software companies). Company and people names are left out; the advert lines and the opening are our paraphrase. He says he hadn't asked permission to show all of case file 4, so only what he showed is described. The mechanic picture, the fitness app example and the quiz examples are ours.
 - **Pictures:** made by `scripts/diagrams/jobsearch.py`.
 - **Written:** 2026-12-15, in our own words from the video.

@@ -36,7 +36,7 @@ $$\begin{aligned}
 \text{applied writes} &= 3 &&\text{order, payment, dish update}
 \end{aligned}$$
 
-The modelled clip applies $\mathbf{3}$ writes and leaves portions at $\mathbf{10}$, with the order and payment items placed and, lesson 06's maintenance included, their index entries filed. Together-or-not-at-all is satisfied in the together direction. Local's acceptance of this exact request shape is verify-on-first-live-run, labelled everywhere this subject claims it.
+The modelled clip applies $\mathbf{3}$ writes and leaves portions at $\mathbf{10}$, with the order and payment items placed and, [[databases/engines/dynamodb/06-indexes-1|lesson 06]]'s maintenance included, their index entries filed. Together-or-not-at-all is satisfied in the together direction. Local's acceptance of this exact request shape is verify-on-first-live-run, labelled everywhere this subject claims it.
 
 ![TransactWriteItems clip placing order, payment and guarded dish update together in the model.](images/dy-05-transaction-atomic.svg)
 
@@ -116,7 +116,7 @@ The single conditional update lands and leaves $\mathbf{10}$, with no transactio
 ## Worked example 5: the double price of together
 <!-- bite: e03ff40e-aa28-42fc-bce6-04ed414f7d01 -->
 
-**Formula.** Plain write units for a stated $2$ KB item $=$ ceil$(2 \div 1) = 2$ WCU, lesson 10's rule. Transactional units $=$ plain $\times 2$ under the documented doubling shape.
+**Formula.** Plain write units for a stated $2$ KB item $=$ ceil$(2 \div 1) = 2$ WCU, [[databases/engines/dynamodb/10-how-it-stores-data-1|lesson 10]]'s rule. Transactional units $=$ plain $\times 2$ under the documented doubling shape.
 
 **Knowns:** one modelled item write at a stated $2$ KB. The doubling factor is the documented transactional shape taught here and queued live.
 
@@ -142,7 +142,7 @@ The modelled item costs $\mathbf{2}$ WCU plain and $\mathbf{4}$ WCU transactiona
 
 1. **Expecting rollback outside the request.** The transaction is the clip. Three separate conditional writes are three separate promises, and a failure on the third leaves two landed slips to compensate by hand.
 2. **Resending a cancelled clip blind.** A cancellation names the failed condition. Re-read that item, re-decide, then rebuild the clip; blind resend either fails identically or, worse, succeeds against state nobody re-examined.
-3. **Forgetting the create-only condition on puts.** Without `attribute_not_exists`, a retried checkout overwrites the first order and payment instead of being refused by them, lesson 16's idempotence undone.
+3. **Forgetting the create-only condition on puts.** Without `attribute_not_exists`, a retried checkout overwrites the first order and payment instead of being refused by them, [[databases/engines/dynamodb/16-from-a-backend-1|lesson 16]]'s idempotence undone.
 4. **Bumping a version you do not test, or testing one nobody bumps.** Optimistic locking is the pair, test and bump in the same conditional write. Half the pair is decoration.
 5. **Buying transactions for one-item jobs.** Worked example 4's conditional update guards portions alone at plain price. Double units should purchase a cross-item requirement, not a habit.
 6. **Claiming Local proved transactional behaviour.** Transaction support in Local is verify-on-first-live-run in this subject. The all-or-none traces here are the service shape, modelled in Python.
@@ -152,7 +152,7 @@ The modelled item costs $\mathbf{2}$ WCU plain and $\mathbf{4}$ WCU transactiona
 
 - **The request is the whole scope.** $100$ documented items per transactional write request, conditions per item, nothing spanning requests. Larger atomic units are application design with audit, not a bigger verb.
 - **No isolation menu, no snapshots.** Compared with [[databases/26-mvcc-and-concurrency-control-1/index|26 — MVCC and Concurrency Control 1: How MVCC Works]], this engine offers request atomicity and per-item conditions, and steady-picture reading is a transactional get of named keys or nothing.
-- **Version contention starves the unlucky.** A hot dish under many version-guarded writers retries often; the portions-guard form decides on the value itself and contends less. Choose per hotness, lesson 14 monitors.
+- **Version contention starves the unlucky.** A hot dish under many version-guarded writers retries often; the portions-guard form decides on the value itself and contends less. Choose per hotness, [[databases/engines/dynamodb/14-operating-it-1|lesson 14]] monitors.
 - **Conditions fail as data, not drama.** A refused write is a normal answer with a reason. Code that treats it as a crash loses the retry decision the reason exists to inform.
 
 ## Check your understanding: worked problems
@@ -185,7 +185,7 @@ Fresh portions counts, same guard arithmetic. Exact answers are modelled.
    </details>
 
 4. <!-- q: open id="f67e726a" -->
-   Price one modelled $3$ KB item write plain and transactional, using lesson 10 plain rule $1$ WCU per started $1$ KB and the doubling shape.
+   Price one modelled $3$ KB item write plain and transactional, using [[databases/engines/dynamodb/10-how-it-stores-data-1|lesson 10]] plain rule $1$ WCU per started $1$ KB and the doubling shape.
 
    <details><summary>Answer</summary>
 
@@ -228,4 +228,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: b6e78ef9-7baf-4328-8774-8b64d7ff7f17 -->
 
-**Level:** Intermediate. Lesson 09 of the DynamoDB subject, part 2 of 2 on transactions and concurrency, after [[databases/engines/dynamodb/06-indexes-1|06 — Indexes 1: Global, Local and Sparse Indexes]] and [[databases/23-transactions-and-acid-1/index|Transactions and ACID]] in the databases subject. Covers `TransactWriteItems` scope and its documented $100$ item shape, condition-expression guards on every write kind, optimistic locking with a carried version attribute on the guarded portions take, transactional read grouping, and the documented doubling price for transactional units. The eventual-consistency framing folded from the former NoSQL reference §8.4 is corrected in-lesson in plain text, credited here rather than linked because that file is deleted at merge: transactional writes and conditional writes are strong guarantees on named items, so eventual describes GSI reads and default reads, not the engine's ceiling. Written-not-run throughout: no Local image was present locally, nothing was pulled, transaction support and condition behaviour in DynamoDB Local are flagged verify-on-first-live-run wherever claimed, and every trace is Python-modelled in `scripts/diagrams/db_engines_dynamodb.py` and asserted before drawing.
+**Level:** Intermediate. Part of the DynamoDB subject, part 2 of 2 on transactions and concurrency, after [[databases/engines/dynamodb/06-indexes-1|06 — Indexes 1: Global, Local and Sparse Indexes]] and [[databases/23-transactions-and-acid-1/index|Transactions and ACID]] in the databases subject. Covers `TransactWriteItems` scope and its documented $100$ item shape, condition-expression guards on every write kind, optimistic locking with a carried version attribute on the guarded portions take, transactional read grouping, and the documented doubling price for transactional units. The eventual-consistency framing folded from the former NoSQL reference §8.4 is corrected in-lesson in plain text, credited here rather than linked because that file is deleted at merge: transactional writes and conditional writes are strong guarantees on named items, so eventual describes GSI reads and default reads, not the engine's ceiling. Written-not-run throughout: no Local image was present locally, nothing was pulled, transaction support and condition behaviour in DynamoDB Local are flagged verify-on-first-live-run wherever claimed, and every trace is Python-modelled in `scripts/diagrams/db_engines_dynamodb.py` and asserted before drawing.

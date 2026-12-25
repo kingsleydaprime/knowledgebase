@@ -20,9 +20,9 @@ After this lesson you will be able to:
 ## What input analysis is
 <!-- bite: 08a42c26-9ab4-48a0-bd7a-da27e6ba6c14 -->
 
-Lesson 28 listed a case's assumptions. But what happens when the random inputs are wrong? Your flow chart can be perfect and your model can run without errors, but if the inputs are wrong, the outputs are wrong. This is **garbage in, garbage out (GIGO)**.
+[[systems-simulation/28-model-building-2|Lesson 28]] listed a case's assumptions. But what happens when the random inputs are wrong? Your flow chart can be perfect and your model can run without errors, but if the inputs are wrong, the outputs are wrong. This is **garbage in, garbage out (GIGO)**.
 
-Two of the six questions on the 2025/26 paper come straight from input analysis, so this lesson and the next three are worth care. This one gives the method. Lesson 30 chooses the distribution, lesson 31 handles awkward data, and lesson 32 covers collecting and cleaning it.
+Two of the six questions on the 2025/26 paper come straight from input analysis, so this lesson and the next three are worth care. This one gives the method. [[systems-simulation/30-input-analysis-2|Lesson 30]] chooses the distribution, [[systems-simulation/31-input-analysis-3|lesson 31]] handles awkward data, and [[systems-simulation/32-collecting-and-preparing-data|lesson 32]] covers collecting and cleaning it.
 
 ## Think of it like this
 <!-- bite: 9d228c56-6cb3-45b6-9351-bfbac1ae448d -->
@@ -54,7 +54,7 @@ Input analysis is proofreading the recipe before anyone bakes: look at the real 
 1. **Collect data** on the real process. Know what data you need before you start: understand the process (arrival, service, departure) and draw it as a flow chart first.
 2. **Choose the distribution** that describes the data, such as Normal(30, 8).
 3. **Estimate its parameters:** mean, standard deviation, minimum, maximum, as the distribution needs.
-4. **Test the fit** with a goodness-of-fit test, such as chi-square or Kolmogorov-Smirnov (the same tests as lessons 21 and 22, now comparing data with a fitted distribution).
+4. **Test the fit** with a goodness-of-fit test, such as chi-square or Kolmogorov-Smirnov (the same tests as [[systems-simulation/21-testing-random-numbers-1|lesson 21]] and [[systems-simulation/22-testing-random-numbers-2|lesson 22]], now comparing data with a fitted distribution).
 
 The attitude: choose a reasonable distribution, then test that it isn't ridiculous. If you think the data is normal, it should fall roughly on a straight line on a normal probability plot, and pass a goodness-of-fit test for normality.
 
@@ -65,7 +65,7 @@ Three pictures, each answering a different question.
 
 1. **Histogram:** bars showing how many values fall in each range. Its shape suggests the distribution: a tall bar on the left with a long tail to the right looks exponential; a symmetric hump looks normal; a flat top looks uniform. With enough data it converges to the true shape.
 2. **Stem-and-leaf diagram:** a sideways histogram that keeps every number. Each value splits into a **stem** (the leading digits, such as the tens) and a **leaf** (usually the last digit).
-3. **Scatter diagram:** plots one variable against another, to show whether they are related. This matters for correlated data (lesson 31).
+3. **Scatter diagram:** plots one variable against another, to show whether they are related. This matters for correlated data ([[systems-simulation/31-input-analysis-3|lesson 31]]).
 
 ## Worked example 1: reading a histogram shape first
 <!-- bite: 0cf2d7bc-0158-4872-8d04-e3b764c6884f -->
@@ -122,7 +122,7 @@ Read the stem 3 row as 31, 34, 34 and 38. Turned on its side, the leaves make th
 ## Worked example 3 continued: service climbs with arrivals
 <!-- bite: 5220d355-c46c-4f79-bd2e-280f7252a3be -->
 
-**Put in the values:** every doubling of the arrival rate comes with longer service — $5$, $7$, $9$, then $12$ minutes — a clear upward trend. The two inputs are **correlated**: busy periods bring longer jobs as well as more of them. Modelling service from its overall average alone would understate peak queues, the pile‑up lesson 31 returns to.
+**Put in the values:** every doubling of the arrival rate comes with longer service — $5$, $7$, $9$, then $12$ minutes — a clear upward trend. The two inputs are **correlated**: busy periods bring longer jobs as well as more of them. Modelling service from its overall average alone would understate peak queues, the pile‑up [[systems-simulation/31-input-analysis-3|lesson 31]] returns to.
 
 ## Seeing worked example 3
 <!-- bite: 8e8df513-c13e-4800-91de-ee374d8d77de -->
@@ -163,7 +163,7 @@ The histogram suggests a shape. Next lesson gives the full list of distributions
 
 - **A histogram shape is a guess with good instincts.** Small samples fake humps and tails, which is why fitting waits for the test in step 4.
 - **Stem‑and‑leaf keeps values, not volume.** It shines on tens of numbers and drowns on thousands, where the histogram takes over.
-- **Correlation seen is not correlation modelled.** Worked example 3's rising scatter warns you; lessons 31–32 deal with fitting the joint behaviour.
+- **Correlation seen is not correlation modelled.** Worked example 3's rising scatter warns you; [[systems-simulation/31-input-analysis-3|lesson 31]]–[[systems-simulation/32-collecting-and-preparing-data|lesson 32]] deal with fitting the joint behaviour.
 
 ## Check your understanding
 <!-- bite: beb48a4e-5660-4e88-9b8d-2f0568f8b32b -->
@@ -221,7 +221,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   To see whether they are related. If busy periods also bring longer service times, the two are correlated, and modelling them as independent would make the model underestimate queues (lesson 31).
+   To see whether they are related. If busy periods also bring longer service times, the two are correlated, and modelling them as independent would make the model underestimate queues ([[systems-simulation/31-input-analysis-3|lesson 31]]).
 
    </details>
 
@@ -288,7 +288,7 @@ You can explain GIGO, list the four steps and look at data three ways. **Next:**
 
 **Level:** Beginner. **Covers:** garbage in, garbage out, how inputs go wrong, the four steps of input analysis, and the histogram, stem-and-leaf and scatter diagrams.
 
-**Where it sits:** lesson 29 of 49, part 1 of 3 on input analysis.
+**Where it sits:** part 1 of 3 on input analysis.
 
 **Source:** the author's own SSG 517 study notes, section 6. The stem-and-leaf data is added for this lesson; the histograms come from `scripts/diagrams/systems_simulation.py`.
 

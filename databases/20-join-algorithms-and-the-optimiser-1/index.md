@@ -28,7 +28,7 @@ After this lesson you will be able to:
 ## What a join algorithm is
 <!-- bite: 87dbd5ac-1765-4fe7-b395-ce7d7e6c2880 -->
 
-Lesson 17 stopped at the planner's desk — so which join methods can it choose from, and what does it count before choosing? The optimiser is the part of the database that decides which method to use for the join, and in what order. A shopping app that shows your orders with your name and address on each one is running joins.
+[[databases/17-the-query-pipeline-1|Lesson 17]] stopped at the planner's desk — so which join methods can it choose from, and what does it count before choosing? The optimiser is the part of the database that decides which method to use for the join, and in what order. A shopping app that shows your orders with your name and address on each one is running joins.
 
 The three standard algorithms, and the planner that picks between them from estimates, are this lesson's subject. The lab in section 9 runs every claim here against a real PostgreSQL; the worked examples below count steps by hand first, on fresh small numbers, so the lab's bigger numbers have something to land on.
 

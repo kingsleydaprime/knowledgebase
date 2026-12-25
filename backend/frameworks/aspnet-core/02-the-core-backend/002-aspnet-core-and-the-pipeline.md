@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What a first ASP.NET Core app is
 <!-- bite: 24df01ae-cd73-4f0b-99aa-14bf7b219f3c -->
 
-Lesson 001 left a template program running and proved the folder works. But what is that program actually made of, and why does every ASP.NET Core program, however large it grows, keep the same shape? There is no separate server file to wire up and no framework class to subclass: the template's `Program.cs` is already the whole shape — build, declare, run — and this lesson replaces its sample contents with Mama Put's first answer, "Mama Put is open!", so every later lesson grows the same program instead of replacing it.
+[[backend/frameworks/aspnet-core/01-getting-set-up/001-installing-and-setting-up-aspnet-core|Lesson 001]] left a template program running and proved the folder works. But what is that program actually made of, and why does every ASP.NET Core program, however large it grows, keep the same shape? There is no separate server file to wire up and no framework class to subclass: the template's `Program.cs` is already the whole shape — build, declare, run — and this lesson replaces its sample contents with Mama Put's first answer, "Mama Put is open!", so every later lesson grows the same program instead of replacing it.
 
 That shape has a name you will meet in the subject's [[backend/frameworks/aspnet-core/index|index]]: register before `Build()`, compose after. Registration — telling the program what services exist — happens before `Build()`; composition — declaring endpoints and middleware order — happens after it. This lesson's program needs no service yet, so its first phase is honestly empty, and saying so out loud is part of learning the boundary.
 
@@ -35,7 +35,7 @@ Think of opening a restaurant for the day. First you set up what exists: stock t
 ## Where we stopped
 <!-- bite: 8dd24694-fc10-4902-902c-45890a4bab11 -->
 
-Lesson 001 stopped with the template's own program running once and then stopped, its sample answer recorded in your notes and nothing of ours written. This lesson replaces that program with four lines of Mama Put's own and runs it the same way, so the only moving part between "template answers" and "we answer" is the program text.
+[[backend/frameworks/aspnet-core/01-getting-set-up/001-installing-and-setting-up-aspnet-core|Lesson 001]] stopped with the template's own program running once and then stopped, its sample answer recorded in your notes and nothing of ours written. This lesson replaces that program with four lines of Mama Put's own and runs it the same way, so the only moving part between "template answers" and "we answer" is the program text.
 
 ## Terms used in this lesson
 <!-- bite: 69b9dc22-b22f-4722-a642-24c76f985ae7 -->
@@ -51,7 +51,7 @@ Lesson 001 stopped with the template's own program running once and then stopped
 ## Step 1: look at the template program before replacing it
 <!-- bite: 8e59a16e-763a-49a5-bae6-ff4a7ff89e2d -->
 
-Open `Program.cs` from lesson 001. Before changing anything, find the four beats every ASP.NET Core program is built from — a builder line, a `Build()` line, endpoint declarations, and a final `Run()` line — and note any `using` lines above them. Predict, then look: which beat does the template's sample endpoint belong to? It belongs after `Build()`, with the declarations, because declaring an answer is composition. Keep the template's `using` lines exactly as generated; this lesson's replacement sits below them, and whether the template's implicit usings already cover the names we use is a first-compile check on LIVE 167, not something to guess-fix here.
+Open `Program.cs` from [[backend/frameworks/aspnet-core/01-getting-set-up/001-installing-and-setting-up-aspnet-core|lesson 001]]. Before changing anything, find the four beats every ASP.NET Core program is built from — a builder line, a `Build()` line, endpoint declarations, and a final `Run()` line — and note any `using` lines above them. Predict, then look: which beat does the template's sample endpoint belong to? It belongs after `Build()`, with the declarations, because declaring an answer is composition. Keep the template's `using` lines exactly as generated; this lesson's replacement sits below them, and whether the template's implicit usings already cover the names we use is a first-compile check on LIVE 167, not something to guess-fix here.
 
 **Done when** you can point at the builder line, the `Build()` boundary, the sample declaration and the `Run()` line in your own file, whatever sample your template generated.
 
@@ -306,7 +306,7 @@ mama-put-api/
 └── appsettings.json     ← template configuration, still untouched in this batch
 ```
 
-Plus whatever other files your LTS template added, as recorded in lesson 001. Everything Mama Put is, so far, lives in the one program file — routing rightly complains about exactly that next.
+Plus whatever other files your LTS template added, as recorded in [[backend/frameworks/aspnet-core/01-getting-set-up/001-installing-and-setting-up-aspnet-core|lesson 001]]. Everything Mama Put is, so far, lives in the one program file — routing rightly complains about exactly that next.
 
 ## Tradeoffs, limits and extensions
 <!-- bite: 3bc06a5b-ee2f-4d0a-9692-f3ae3bfdca63 -->
@@ -333,6 +333,6 @@ But one claimed address is a party trick, not a menu. Mama's customers need the 
 <!-- bite: 4950435f-d4da-437a-af59-c6804ace41c2 -->
 
 - **Not run yet:** the lab hasn't been run — no .NET SDK exists on the authoring machine and nothing was restored, so the four-line program, its compile, the printed URL, the 200 and the 404 traces are what they should do, modelled in Python in `scripts/diagrams/aspnet_batch1.py` (phase counts 1 before, boundary, 2 after; traces asserted there), not observed C# behaviour. LIVE entry 167 queues the first compile first: template usings, `WebApplication.CreateBuilder` spelling, and the string-returning handler.
-- **Level:** Beginner. Lesson 002 of [[backend/frameworks/aspnet-core/index|ASP.NET Core]]: the two-phase program and the pipeline picture, over one operation (`GET /`), two with the Practice health route.
+- **Level:** Beginner. Part of [[backend/frameworks/aspnet-core/index|ASP.NET Core]]: the two-phase program and the pipeline picture, over one operation (`GET /`), two with the Practice health route.
 - **Pin handling:** no version, port or template sample is asserted beyond the stub and index. The port is read from the running app's printed URL every time, because no port appears in our code or in any pin this subject has made.
-- **Sources:** the subject index (register-before-`Build()` carrying point; the whole-program sketch in this subject's earlier reference notes), lesson 001's recorded folder, and the Express and Spring Boot first-app shapes for the trace structure.
+- **Sources:** the subject index (register-before-`Build()` carrying point; the whole-program sketch in this subject's earlier reference notes), [[backend/frameworks/aspnet-core/01-getting-set-up/001-installing-and-setting-up-aspnet-core|lesson 001]]'s recorded folder, and the Express and Spring Boot first-app shapes for the trace structure.

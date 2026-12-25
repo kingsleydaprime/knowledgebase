@@ -44,8 +44,8 @@ Think of a shared notebook for a building job. First you list every job and how 
 ## Terms used in the PMT workflow
 <!-- bite: bd6b0ad2-d753-4ad3-8d7d-7c4ff214c9ba -->
 
-1. **Task list**: This is the entered work breakdown — tasks with durations, in WBS order (lesson 06). The tool schedules from this list plus its links.
-2. **Link**: This is a dependency between tasks, usually finish-to-start (lesson 12). Links, not list order, create waits.
+1. **Task list**: This is the entered work breakdown — tasks with durations, in WBS order ([[planning-and-scheduling/06-work-breakdown-structure|lesson 06]]). The tool schedules from this list plus its links.
+2. **Link**: This is a dependency between tasks, usually finish-to-start ([[planning-and-scheduling/12-precedence-relationships-1|lesson 12]]). Links, not list order, create waits.
 3. **Schedule (computed dates)**: This is the tool's output: start and finish for every task, the project finish, and the critical path, all derived from durations and links.
 4. **Baseline**: This is the saved plan — dates and costs as scheduled at save time — kept unchanged for later comparison.
 5. **Tracking**: This is entering actual starts, finishes and remaining work, then comparing the new forecast with the baseline.
@@ -53,17 +53,17 @@ Think of a shared notebook for a building job. First you list every job and how 
 ## The workflow, stage by stage
 <!-- bite: 21245a92-c043-43ff-8b36-a24cf85d8dfd -->
 
-1. **Enter tasks and durations** from the WBS. Durations are amounts of working time, as in lesson 37.
-2. **Link predecessors.** Finish-to-start unless the question gives another relationship (lesson 12). Check the first task has none and the last is linked from its real predecessors.
+1. **Enter tasks and durations** from the WBS. Durations are amounts of working time, as in [[planning-and-scheduling/37-ms-project|lesson 37]].
+2. **Link predecessors.** Finish-to-start unless the question gives another relationship ([[planning-and-scheduling/12-precedence-relationships-1|lesson 12]]). Check the first task has none and the last is linked from its real predecessors.
 3. **Read the schedule.** The tool returns each task's dates, the project finish and the critical path. If the finish surprises you, the cause is in the data (a missing link, a wrong duration), never mere tool behaviour.
-4. **Assign resources.** Workers or machines per task, as in lesson 27; watch for overallocation flags where demand exceeds supply.
+4. **Assign resources.** Workers or machines per task, as in [[planning-and-scheduling/27-resources-1|lesson 27]]; watch for overallocation flags where demand exceeds supply.
 5. **Save the baseline** once the plan is approved. From here the plan is frozen for comparison purposes.
 6. **Track actual progress.** Enter what happened; read the new forecast and the variance against baseline. Earned value (next lesson) is the money version of this comparison.
 
 ## Worked example 1: a school garden, entered and scheduled
 <!-- bite: eda1016e-4fd4-46d3-a7ea-62b1ac0a6ab8 -->
 
-**Formula.** The tool's computed dates are the CPM forward pass of lessons 14–15 on the entered links.
+**Formula.** The tool's computed dates are the CPM forward pass of [[planning-and-scheduling/14-critical-path-method-1|lesson 14]]–[[planning-and-scheduling/15-critical-path-method-2|lesson 15]] on the entered links.
 
 **Knowns:** A Clear site, $2$ days, no predecessor. B Dig beds, $3$ days, after A. C Buy plants, $1$ day, after A. D Plant beds, $2$ days, after B and C. E Water beds, $1$ day, after D.
 
@@ -97,7 +97,7 @@ Read back: finish day $\mathbf{8}$, critical path **A-B-D-E**. C's plant-buying 
 | D Plant beds | Days $5$–$7$ | Days $6$–$8$ |
 | E Water beds | Days $7$–$8$ | Days $8$–$\mathbf{9}$ |
 
-Forecast day $\mathbf{9}$: a $\mathbf{+1}$ **day** variance, because B is critical — the same lesson 15 rule the tool now applies itself. C is untouched: buying plants still finishes day $3$, its float shrinking from $2$ days to $1$ against D's later start.
+Forecast day $\mathbf{9}$: a $\mathbf{+1}$ **day** variance, because B is critical — the same [[planning-and-scheduling/15-critical-path-method-2|lesson 15]] rule the tool now applies itself. C is untouched: buying plants still finishes day $3$, its float shrinking from $2$ days to $1$ against D's later start.
 
 ## Worked example 3: two workers are not enough on day 2
 <!-- bite: 675ea056-1f43-4524-af5e-5a72569f248f -->
@@ -223,6 +223,6 @@ You can run the workflow — enter, link, schedule, baseline, track — and read
 
 **Level:** Intermediate. **Covers:** the PMT tool taught in SSG 521 as a planning workflow — task list, links, computed schedule, resources, baseline and tracking — traced on a school-garden mini-project.
 
-**Where it sits:** lesson 38 of 41, in part 8 (other planning tools).
+**Where it sits:** in part 8 (other planning tools).
 
 **Source:** planned from the SSG 521 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide; the stub's brief was *the project management tool taught in SSG 521*. Written 2026-12-13 from that brief: the course guide's own review notes that the outline does not specify the tool further, so this lesson teaches the shared workflow in version-neutral terms and invents no screens, clicks or prices; every number in the traced project is asserted in `scripts/diagrams/planning_scheduling.py`.

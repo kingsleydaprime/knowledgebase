@@ -30,7 +30,7 @@ Remember the library watched from inside `menu/` for ten lessons — `Console`, 
 
 Think of a restaurant kitchen before anyone cooks. The pantry shelves are already stocked — rice, beans, oil, salt, every knife in its block — and what the kitchen sells is cooking, not growing rice. The market down the road is the wider world: suppliers you order from when the pantry runs out, ordered in, checked, and put away on a shelf of their own. A good kitchen knows which shelf every ingredient came from before it starts cooking.
 
-**Where the analogy stops working.** Pantry stock does nothing until someone cooks with it, and library code does nothing until a programme calls it — the shelf is not the meal. And unlike a pantry, the shipped shelves arrive with the building but can be removed at compile time by trimming: code the programme never calls may simply not be carried, which is why the same library can weigh very differently in different builds, in lesson 13's territory.
+**Where the analogy stops working.** Pantry stock does nothing until someone cooks with it, and library code does nothing until a programme calls it — the shelf is not the meal. And unlike a pantry, the shipped shelves arrive with the building but can be removed at compile time by trimming: code the programme never calls may simply not be carried, which is why the same library can weigh very differently in different builds, in [[languages/07-csharp/13-performance-and-the-runtime|lesson 13]]'s territory.
 
 ## Where we stopped
 <!-- bite: b92f8248-a38f-4a3f-ba43-bf9f2c747237 -->
@@ -92,7 +92,7 @@ var path = Path.Combine("menu-data", "dishes.txt");   // separators done right, 
 using var reader = new StreamReader(path);            // a stream, disposed on the way out
 ```
 
-`Path.Combine` exists so separators are never typed by hand for one operating system and broken on another — the Windows-shaped assumption lesson 01 warned about, avoided in one call. The `using` is the disposal rule from [[languages/07-csharp/08-memory-gc-and-spans|08 — Memory, GC and Spans]], applied to a reader instead of a buffer.
+`Path.Combine` exists so separators are never typed by hand for one operating system and broken on another — the Windows-shaped assumption [[languages/07-csharp/01-installing-and-setting-up-csharp|lesson 01]] warned about, avoided in one call. The `using` is the disposal rule from [[languages/07-csharp/08-memory-gc-and-spans|08 — Memory, GC and Spans]], applied to a reader instead of a buffer.
 
 ## Text, encoding and JSON
 <!-- bite: e40b8ac7-34f4-4f12-b70c-fea12d7bcdc4 -->
@@ -109,7 +109,7 @@ JSON is the boundary format for structured text, and `System.Text.Json` is the s
 var json = JsonSerializer.Serialize(draft);           // spelling only; field survival is modelled in the diagram script
 ```
 
-Raw string literals from lesson 10 are what such JSON looks like when a person writes it by hand. Deep JSON work, and the source generators that speed it up under Native AOT, are named gaps below, not taught here.
+Raw string literals from [[languages/07-csharp/10-pattern-matching-and-modern-csharp|lesson 10]] are what such JSON looks like when a person writes it by hand. Deep JSON work, and the source generators that speed it up under Native AOT, are named gaps below, not taught here.
 
 ## Numbers, dates and randomness
 <!-- bite: 313c5f0a-cd66-4581-bee2-ad7ebb0625d5 -->
@@ -290,7 +290,7 @@ var dishType = typeof(Dish);
 var price = dishType.GetProperty("Price");        // a string where a reference would do
 ```
 
-`menu/` does not need it — records, generics and interfaces already say everything the programme asks — and that is the general rule presentation: reach for reflection only at true boundaries that must discover shapes they cannot name, such as serialisers and DI containers, and prefer source generators there where the shape is known at compile time. Under Native AOT in lesson 13, reflection-heavy paths are restricted by trimming, stated there as a rule. Nothing in this lesson ran a reflection call.
+`menu/` does not need it — records, generics and interfaces already say everything the programme asks — and that is the general rule presentation: reach for reflection only at true boundaries that must discover shapes they cannot name, such as serialisers and DI containers, and prefer source generators there where the shape is known at compile time. Under Native AOT in [[languages/07-csharp/13-performance-and-the-runtime|lesson 13]], reflection-heavy paths are restricted by trimming, stated there as a rule. Nothing in this lesson ran a reflection call.
 
 ## Source generators and interop: the named gaps
 <!-- bite: 99674771-8037-4770-9c8d-592f45555186 -->
@@ -299,7 +299,7 @@ Three areas are named here so their absence is a decision on the record, not a h
 
 1. **Source generators**: compile-time code generation, including the `System.Text.Json` generators that exist precisely for Native AOT. Their shape is one paragraph above; their depth is not taught in this subject.
 2. **Interop, spelled P/Invoke**: calling operating-system and native-library functions from C#, with `[DllImport]` as the attribute spelling. Stated, not taught — `menu/` stays inside the managed world.
-3. **Roslyn as a platform**: the compiler exposed as a library for writing analyzers of your own. Analyzers *used* are lesson 12; analyzers *written* are a gap.
+3. **Roslyn as a platform**: the compiler exposed as a library for writing analyzers of your own. Analyzers *used* are [[languages/07-csharp/12-testing-and-tooling|lesson 12]]; analyzers *written* are a gap.
 
 Each is a real door in the language. Naming them here means a reader who meets one later knows it was deferred on purpose, and where the deferral sits.
 
@@ -363,7 +363,7 @@ The eager way: the same $4$ orders with `.Include(o => o.Customer)` load custome
 
 The remaining points are the data layer and the honest edges:
 
-4. **The ORM trap is arithmetic**: lazy customer access costs $1 + N$ queries for $N$ orders; `.Include` makes it $1$, and `.ToList()` in the wrong place hauls the table into memory instead — the lesson 04 boundary again.
+4. **The ORM trap is arithmetic**: lazy customer access costs $1 + N$ queries for $N$ orders; `.Include` makes it $1$, and `.ToList()` in the wrong place hauls the table into memory instead — the [[languages/07-csharp/04-collections-and-linq|lesson 04]] boundary again.
 5. **Reflection by name**: run-time member lookup trades compile-time checking for run-time reach, with trimming restrictions under AOT — a boundary tool, not a `menu/` tool.
 6. **Named gaps stay named**: source generators, P/Invoke interop and Roslyn-as-a-platform are deferred on the record, as are ASP.NET Core's depths, which belong to backend frameworks.
 
@@ -516,7 +516,7 @@ menu/
 └── Clocks.cs            ← IClock and SystemClock, the composable time
 ```
 
-$11$ files. The menu now reads through the library's text types, counts its bytes, knows its time through an interface, and composes services by lifetime — with the web and data frameworks named at the boundary and counted as shapes, not run. What it still lacks is proof: nothing yet checks that the decisions of lessons 06–11 still hold after every change.
+$11$ files. The menu now reads through the library's text types, counts its bytes, knows its time through an interface, and composes services by lifetime — with the web and data frameworks named at the boundary and counted as shapes, not run. What it still lacks is proof: nothing yet checks that the decisions of [[languages/07-csharp/06-delegates-events-and-lambdas|lesson 06]]–[[languages/07-csharp/11-the-standard-library-and-ecosystem|lesson 11]] still hold after every change.
 
 ## Tradeoffs, limits and extensions
 <!-- bite: dcb3c777-51ac-4e65-b1f5-83ee0ccc1a49 -->
@@ -528,7 +528,7 @@ The shipped library trades breadth for coherence: one vendor's design review giv
 
 `menu/` reads through the library, counts its bytes, carries its time by interface, and composes services by lifetime — and every claim in this lesson is a count asserted in a model, with the web and data frameworks honestly parked at the boundary. A programme this size is now changing faster than memory can verify: ten lessons of decisions sit in eleven files, and the next change can break any of them silently.
 
-**Next:** [[languages/07-csharp/12-testing-and-tooling|12 — Testing and Tooling]]. A test project for `menu/` itself: facts, theories and fixtures over lesson 10's switches, hand-rolled doubles, analyzers, and coverage labelled measured against modelled — every spelling a fragment, every count asserted, until the first real SDK run.
+**Next:** [[languages/07-csharp/12-testing-and-tooling|12 — Testing and Tooling]]. A test project for `menu/` itself: facts, theories and fixtures over [[languages/07-csharp/10-pattern-matching-and-modern-csharp|lesson 10]]'s switches, hand-rolled doubles, analyzers, and coverage labelled measured against modelled — every spelling a fragment, every count asserted, until the first real SDK run.
 
 ## Related
 <!-- bite: 95fdb2bb-8743-419c-9d0c-61c3044307be -->
@@ -540,5 +540,5 @@ The shipped library trades breadth for coherence: one vendor's design review giv
 <!-- bite: e3663066-7072-4b20-ab80-d4df89fadd9f -->
 
 - **Not run yet:** no .NET SDK exists on the authoring machine (`which dotnet` found nothing; `dotnet --version` answered "command not found"; `~/.dotnet/sdk/*/dotnet`, `/usr/share/dotnet/dotnet` and `/opt/dotnet/dotnet` do not exist; nothing was installed), so every file, encoding, DI and EF spelling above is what those programmes should do when compiled, modelled in `scripts/diagrams/csharp_course.py` (receipt line `Jollof;Beans;Salad;` at $19$ UTF-8 bytes, `₦` at $3$, money $2500 + 1400 + 900 = 4800$ then $5200$ with the $400$ line, $12{:}30$ at $+1$ modelled as $11$ UTC, JSON fields surviving as a model not an output, lifetimes singleton $1$ / scoped $2$ across two requests / transient $3$, EF queries naive $5$ against eager $1$ over $4$ orders) — asserted there before drawing, not observed .NET behaviour. `HttpClient` reuse and `TIME_WAIT`, DNS rotation through `IHttpClientFactory`, `ValidateScopes` detection, EF SQL translation, reflection trimming and the source-generator and P/Invoke gaps are stated as platform rules following the original text, labelled reference — no restore, request or query run observed them. A LIVE-style queue entry for this subject puts the UTF-8 byte count, the DI registration spelling and the $5$-against-$1$ query shape first among this lesson's risks on the first real SDK run.
-- **Level:** Intermediate. Lesson 11 of [[languages/07-csharp/index|C#]]: what .NET ships with, the packages everyone uses, and dependency injection as a first-class citizen. `[reference]` — from the .NET documentation, Aug 2026; no C# projects in this vault.
+- **Level:** Intermediate. Part of [[languages/07-csharp/index|C#]]: what .NET ships with, the packages everyone uses, and dependency injection as a first-class citizen. `[reference]` — from the .NET documentation, Aug 2026; no C# projects in this vault.
 - **Sources:** the .NET documentation (reference, Aug 2026).

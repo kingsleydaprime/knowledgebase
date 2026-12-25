@@ -5,7 +5,7 @@ status: stub
 
 # Introduction to Arduino
 
-**Not written yet. This lesson will cover what Arduino is, what you will build with it, and what to ready before lesson 01.**
+**Not written yet. This lesson will cover what Arduino is, what you will build with it, and what to ready before [[embedded/tools/arduino/01-installing-and-setting-up-arduino|lesson 01]].**
 
 ## About this lesson
 <!-- bite: 1f7d2c50-a1af-405f-a99d-2241bf68a5d4 -->

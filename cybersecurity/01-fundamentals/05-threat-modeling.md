@@ -89,12 +89,12 @@ Run STRIDE against **each flow that crosses a trust boundary**: for flow 1, can 
 
 For each threat, choose one of four responses:
 
-1. **Mitigate** — add a control that reduces it. The usual choice, guided by the principles in lesson 04.
+1. **Mitigate** — add a control that reduces it. The usual choice, guided by the principles in [[cybersecurity/01-fundamentals/04-security-principles|lesson 04]].
 2. **Eliminate** — remove the feature or data that creates it. Don't store card numbers, and they can't leak.
 3. **Transfer** — hand the risk to someone better placed, like letting Paystack handle card details, or buying insurance.
 4. **Accept** — decide to live with it, in writing, because fixing it costs more than the risk.
 
-Then rank by **likelihood × impact**, from lesson 01. You'll always have more threats than time. A threat that's easy, likely and costly gets fixed now; a hard, unlikely, cheap one gets accepted. And write down what you accept: an accepted risk is a decision, but an unnoticed one is a surprise.
+Then rank by **likelihood × impact**, from [[cybersecurity/01-fundamentals/01-what-is-cybersecurity|lesson 01]]. You'll always have more threats than time. A threat that's easy, likely and costly gets fixed now; a hard, unlikely, cheap one gets accepted. And write down what you accept: an accepted risk is a decision, but an unnoticed one is a surprise.
 
 ## Terms used in this lesson
 <!-- bite: 762193ab-495d-4bb2-a789-be424a06c386 -->
@@ -213,7 +213,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Eliminate: removing the data removes the threat entirely. Data you never store can't leak. It's the attack-surface principle from lesson 04.
+   Eliminate: removing the data removes the threat entirely. Data you never store can't leak. It's the attack-surface principle from [[cybersecurity/01-fundamentals/04-security-principles|lesson 04]].
 
    </details>
 
@@ -264,7 +264,7 @@ You can now run the four questions on a system, draw a data-flow diagram with tr
 
 **Recap for later lookup:** four questions: what are we building, what can go wrong, what will we do, did we do a good job. Draw data flows; mark trust boundaries; attacks happen there. STRIDE = spoofing, tampering, repudiation, information disclosure, denial of service, elevation of privilege. Respond: mitigate, eliminate, transfer, accept (in writing). Rank by likelihood × impact. Small and often.
 
-**The section, in one line:** lesson 01 gave you the words, 02 what to protect, 03 who attacks, 04 how to reason about defences, and 05 how to turn all four into a plan for a real system.
+**The section, in one line:** [[cybersecurity/01-fundamentals/01-what-is-cybersecurity|lesson 01]] gave you the words, 02 what to protect, 03 who attacks, 04 how to reason about defences, and 05 how to turn all four into a plan for a real system.
 
 Next: [[cybersecurity/02-ethical-hacking/index|ethical hacking]], where you test a system the way an attacker would, starting with the rules that keep it legal.
 

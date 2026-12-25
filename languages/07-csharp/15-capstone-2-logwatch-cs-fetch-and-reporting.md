@@ -30,12 +30,12 @@ Remember the gatekeeper's tally book from capstone 1: seven entries counted, pat
 
 Think of three errands sent out at once instead of one after another. Three runners leave the gate together; the fastest — the salad errand, a short walk — is back long before the others, but the notice pinned to the board lists the errands in the order they were sent, not the order the runners returned. And think of the day's notice itself: it is drafted on scrap paper first, and only when the drafting is finished does the gatekeeper pin the scrap over yesterday's notice in one motion. Nobody ever reads half a notice, because the pinning is one act.
 
-**Where the analogy stops working.** Runners are people; fetches are state machines that suspend at an await and hand the thread back, as lesson 07 traced — the "returning early" is a saved state on a heap, not a person drinking water. And the pinning motion is a filesystem rename: one step on the same folder, a copy-and-delete across folders, which is why the temp file must live beside its destination.
+**Where the analogy stops working.** Runners are people; fetches are state machines that suspend at an await and hand the thread back, as [[languages/07-csharp/07-async-await-and-tasks|lesson 07]] traced — the "returning early" is a saved state on a heap, not a person drinking water. And the pinning motion is a filesystem rename: one step on the same folder, a copy-and-delete across folders, which is why the temp file must live beside its destination.
 
 ## Where we stopped
 <!-- bite: 6904fa05-2f9a-4460-b66f-880726916d9b -->
 
-`logwatch-cs/` parses and aggregates; its ranked paths exist only on the console, and nothing has been fetched from anywhere. The `MenuReport` shape from lesson 07 — fetchers started together, results assembled in given order — is the gathering source for the fetch half, and `MenuFiles`' receipt-line habit, carried one step further with `Receipts`' builder, is the source for the report half. This lesson adds `Fetcher.cs` and `Reporter.cs`: three concurrent fetches through an injected handler, five report lines built by a builder, one atomic move.
+`logwatch-cs/` parses and aggregates; its ranked paths exist only on the console, and nothing has been fetched from anywhere. The `MenuReport` shape from [[languages/07-csharp/07-async-await-and-tasks|lesson 07]] — fetchers started together, results assembled in given order — is the gathering source for the fetch half, and `MenuFiles`' receipt-line habit, carried one step further with `Receipts`' builder, is the source for the report half. This lesson adds `Fetcher.cs` and `Reporter.cs`: three concurrent fetches through an injected handler, five report lines built by a builder, one atomic move.
 
 ## Terms used in this lesson
 <!-- bite: 3e9badc7-db69-4f26-9963-b2fc4abbb01c -->
@@ -47,14 +47,14 @@ Think of three errands sent out at once instead of one after another. Three runn
 ## Terms used in this lesson: the waiting rules
 <!-- bite: 4c9d16d1-0704-400c-93d7-d5e13c4eb2cb -->
 
-4. **Cancellation token**: A cooperative stop signal passed into the fetches. The token does not interrupt running work; each fetch checks it and stops at its next opportunity, surfacing `OperationCanceledException` when it does — the lesson 07 rule, spent here unchanged.
-5. **`ConfigureAwait`**: The await option that chooses whether the continuation resumes on the captured context or on a thread-pool thread. Its rule is a host rule, stated as reference from lesson 07: libraries default to `ConfigureAwait(false)`; this console programme has no synchronisation context to capture, so the choice is inert here and labelled as such, never observed.
+4. **Cancellation token**: A cooperative stop signal passed into the fetches. The token does not interrupt running work; each fetch checks it and stops at its next opportunity, surfacing `OperationCanceledException` when it does — the [[languages/07-csharp/07-async-await-and-tasks|lesson 07]] rule, spent here unchanged.
+5. **`ConfigureAwait`**: The await option that chooses whether the continuation resumes on the captured context or on a thread-pool thread. Its rule is a host rule, stated as reference from [[languages/07-csharp/07-async-await-and-tasks|lesson 07]]: libraries default to `ConfigureAwait(false)`; this console programme has no synchronisation context to capture, so the choice is inert here and labelled as such, never observed.
 6. **Temp file**: A scratch file on the same filesystem as its destination, written in full before the move. Same-folder is the load-bearing word: a move across filesystems is copy-then-delete, which is two steps and not atomic.
 
 ## Step 1: the handler and its fake
 <!-- bite: 1abfa29e-055f-41a2-91f1-8b48be876283 -->
 
-Create `Fetcher.cs` with the abstraction and its counting fake — the `TestDoubles` habit from lesson 12. The fake answers fixed payloads and counts its calls:
+Create `Fetcher.cs` with the abstraction and its counting fake — the `TestDoubles` habit from [[languages/07-csharp/12-testing-and-tooling|lesson 12]]. The fake answers fixed payloads and counts its calls:
 
 ```csharp
 public interface ILogFetchHandler
@@ -105,7 +105,7 @@ public static class Fetcher
 }
 ```
 
-**Done when** the three fetches are started before any await gathers them, the result array should hold the menu payload first, beans second and salad third — the request order — and you can state the modelled units: sequential fetching pays $1 + 1 + 1 = 3$ units, concurrent fetching pays $\max(1, 1, 1) = 1$, the lesson 07 trace with three fetchers in place of two.
+**Done when** the three fetches are started before any await gathers them, the result array should hold the menu payload first, beans second and salad third — the request order — and you can state the modelled units: sequential fetching pays $1 + 1 + 1 = 3$ units, concurrent fetching pays $\max(1, 1, 1) = 1$, the [[languages/07-csharp/07-async-await-and-tasks|lesson 07]] trace with three fetchers in place of two.
 
 ## Seeing the fetch
 <!-- bite: c197bdcb-74f6-44c9-8244-6d2e1e1076be -->
@@ -114,12 +114,12 @@ The modelled fetch flow with its span discipline beside it:
 
 ![Fetching through the injected handler and slicing without copying: three fetches start together through one handler abstraction, the await suspends and resumes at the saved state, results return in request order however they finish, and each line is read by Span slices that alias the one buffer](images/cs-capstone-fetch-span.svg)
 
-Two lessons meet in this picture: the async suspend-and-resume of lesson 07 along the top path, and lesson 08's rule underneath — slices alias one buffer and never cross an await, which is why the handler returns finished strings and the slicing stays synchronous in the parser.
+Two lessons meet in this picture: the async suspend-and-resume of [[languages/07-csharp/07-async-await-and-tasks|lesson 07]] along the top path, and [[languages/07-csharp/08-memory-gc-and-spans|lesson 08]]'s rule underneath — slices alias one buffer and never cross an await, which is why the handler returns finished strings and the slicing stays synchronous in the parser.
 
 ## Step 2: building the report lines
 <!-- bite: a6588402-ee54-4bb6-9c37-3252fef0b422 -->
 
-Build the report in `Reporter.cs` with the `Receipts` builder shape from lesson 13 — one builder appends each ranked line, one final string comes out. Over capstone 1's ranking the five lines are `/menu 4652`, `/beans 612`, `/missing 153`, `/orders 48` and `/salad 0`:
+Build the report in `Reporter.cs` with the `Receipts` builder shape from [[languages/07-csharp/13-performance-and-the-runtime|lesson 13]] — one builder appends each ranked line, one final string comes out. Over capstone 1's ranking the five lines are `/menu 4652`, `/beans 612`, `/missing 153`, `/orders 48` and `/salad 0`:
 
 ```csharp
 public static class Reporter
@@ -134,7 +134,7 @@ public static class Reporter
 }
 ```
 
-**Done when** `BuildReport` should return the five lines each ending in a newline — $50$ characters of line text plus $5$ newlines, $55$ characters in all, Worked example 2 below. What that shape costs in allocations against concatenation is capstone 3's pricing pass; here the builder is used because lesson 13 established it, and its counts are quoted there, not assumed.
+**Done when** `BuildReport` should return the five lines each ending in a newline — $50$ characters of line text plus $5$ newlines, $55$ characters in all, Worked example 2 below. What that shape costs in allocations against concatenation is capstone 3's pricing pass; here the builder is used because [[languages/07-csharp/13-performance-and-the-runtime|lesson 13]] established it, and its counts are quoted there, not assumed.
 
 ## Step 2 continued: writing it atomically
 <!-- bite: 49b9d904-006e-464a-aa75-49fda1210fde -->
@@ -189,16 +189,16 @@ Walk the write at its three crash points, with yesterday's report standing at th
 <!-- bite: 1e9d744f-9797-4ea4-9ed3-3060f5307007 -->
 
 1. **Fetches overlap by starting before awaiting**: three `FetchAsync` calls start through the injected handler, one `Task.WhenAll` gathers — $3$ modelled units sequential against $\max(1, 1, 1) = 1$ concurrent, results in request order.
-2. **The handler is the seam**: `ILogFetchHandler` carries the count ($3$ calls on the fake) and the cancellation token; no network type enters the programme, and the awaits inside library-shaped code carry `ConfigureAwait` as a labelled host rule from lesson 07, inert in this console host.
+2. **The handler is the seam**: `ILogFetchHandler` carries the count ($3$ calls on the fake) and the cancellation token; no network type enters the programme, and the awaits inside library-shaped code carry `ConfigureAwait` as a labelled host rule from [[languages/07-csharp/07-async-await-and-tasks|lesson 07]], inert in this console host.
 3. **Reports land atomically**: a builder makes one $55$-character string, a same-folder temp file receives it whole, and `File.Move` with overwrite swaps it in — old report or new report, never half of either.
 
 ## Common pitfalls and traps
 <!-- bite: a4609b52-f401-444b-ae61-4b63f8de6e0a -->
 
-1. **Sequential awaits dressed as concurrency.** `await`ing each fetch before starting the next pays $3$ units and gains nothing — lesson 07's first trap, here with numbers: start all three tasks, then await the gather.
+1. **Sequential awaits dressed as concurrency.** `await`ing each fetch before starting the next pays $3$ units and gains nothing — [[languages/07-csharp/07-async-await-and-tasks|lesson 07]]'s first trap, here with numbers: start all three tasks, then await the gather.
 2. **Reaching for a network client inside the capstone.** The handler abstraction is the point: a reused client would sit behind `ILogFetchHandler` in a real programme, but this capstone stays base-only, so no client is constructed, no request run, and no DNS or socket behaviour claimed — the fake's $3$ calls are the whole observed surface, modelled.
 3. **Temp file in the wrong folder.** `Path.GetTempPath()` puts the scratch file on another part of the filesystem, where the "move" becomes copy-then-delete and the atomic moment dissolves. The temp path here is the destination plus `.tmp` — beside it, by construction.
-4. **Spans across awaits.** A `ReadOnlySpan<char>` cannot be held over an await — one of lesson 08's four refusals. The handler returns finished strings for exactly this reason; slicing stays in the synchronous parser where it belongs.
+4. **Spans across awaits.** A `ReadOnlySpan<char>` cannot be held over an await — one of [[languages/07-csharp/08-memory-gc-and-spans|lesson 08]]'s four refusals. The handler returns finished strings for exactly this reason; slicing stays in the synchronous parser where it belongs.
 
 ## Check your understanding
 <!-- bite: 92c59315-f4ab-446f-9678-99bdc756ffa5 -->
@@ -310,7 +310,7 @@ Try each one before you open the answer.
 <!-- bite: 9808afb3-ec48-4092-a99c-339802d21fdd -->
 
 1. Add the stray-temp cleanup: at the start of `WriteReportAtomic`, delete a leftover `.tmp` beside the destination if one stands, then predict — crash-by-crash as in Worked example 3 — why the destination's old-or-new guarantee survives your addition.
-2. Cancel the token before the beans fetch. Predict, from lesson 07's rules, what `FetchSummariesAsync` surfaces and which modelled units the programme has paid — the cancelled fetch costs its check, not its wait.
+2. Cancel the token before the beans fetch. Predict, from [[languages/07-csharp/07-async-await-and-tasks|lesson 07]]'s rules, what `FetchSummariesAsync` surfaces and which modelled units the programme has paid — the cancelled fetch costs its check, not its wait.
 
 **Done when** `logwatch-cs/` holds `Fetcher.cs` and `Reporter.cs`, the three fetches start together behind the injected handler with `Calls` reading $3$, the report measures $55$ characters, and the atomic write's three crash moments each name exactly what stands at the destination.
 
@@ -328,7 +328,7 @@ logwatch-cs/
 menu/                    ← unchanged: twelve files, the spine this programme gathers from
 ```
 
-The gathering, continued and still stated plainly: the started-together gather from `MenuReport` (lesson 07), the counting fake from `TestDoubles` (lesson 12), the builder lines from `Receipts` (lesson 13), the file habits from `MenuFiles` (lesson 11) carried one step into atomicity. `menu/` was not edited; the handler seam is where a real transport would sit in production, and no network type stands in the capstone.
+The gathering, continued and still stated plainly: the started-together gather from `MenuReport` ([[languages/07-csharp/07-async-await-and-tasks|lesson 07]]), the counting fake from `TestDoubles` ([[languages/07-csharp/12-testing-and-tooling|lesson 12]]), the builder lines from `Receipts` ([[languages/07-csharp/13-performance-and-the-runtime|lesson 13]]), the file habits from `MenuFiles` ([[languages/07-csharp/11-the-standard-library-and-ecosystem|lesson 11]]) carried one step into atomicity. `menu/` was not edited; the handler seam is where a real transport would sit in production, and no network type stands in the capstone.
 
 ## Tradeoffs, limits and extensions
 <!-- bite: ce8e8dcc-c155-446d-a9d4-e1462dc6a5a1 -->
@@ -352,6 +352,6 @@ Logwatch fetches and reports: three summaries gathered in request order, a $55$-
 ## About this lesson
 <!-- bite: 4c9cfff3-6849-4254-9e85-19bd07cc75c9 -->
 
-- **Not run yet:** no .NET SDK exists on the authoring machine (`which dotnet` found nothing; `dotnet --version` answered "command not found"; `~/.dotnet/sdk/*/dotnet`, `/usr/share/dotnet/dotnet` and `/opt/dotnet/dotnet` do not exist; nothing was installed), so every programme above is what it should do when compiled, modelled in `scripts/diagrams/csharp_course.py` (fetch units sequential $1 + 1 + 1 = 3$ against concurrent $\max(1, 1, 1) = 1$; handler calls $3$ on the fake; result order the request order menu, beans, salad against completion trace salad, menu, beans; five modelled suspend-and-resume states; report line lengths $10$, $10$, $12$, $10$, $8$ summing $50$ with $5$ newlines for $55$ characters; atomic step order write temp, flush, move overwrite) — asserted there before drawing, not observed .NET behaviour, and the picture is labelled modelled, not measured. The handler abstraction, the `WhenAll` gather and the temp-and-move write are written-not-run compositions of spine shapes from lessons 07, 08, 11, 12 and 13, labelled as such on the page: no fetch was started by the runtime, no payload returned by a handler, and no file moved. No `HttpClient` spelling is run or claimed — the capstone stays base-only behind `ILogFetchHandler` — and `ConfigureAwait` is stated as a labelled host rule from lesson 07, inert in this console host. A LIVE-style queue entry for this subject puts the result-order rule and the atomic moments first among this lesson's risks on the first real SDK run.
+- **Not run yet:** no .NET SDK exists on the authoring machine (`which dotnet` found nothing; `dotnet --version` answered "command not found"; `~/.dotnet/sdk/*/dotnet`, `/usr/share/dotnet/dotnet` and `/opt/dotnet/dotnet` do not exist; nothing was installed), so every programme above is what it should do when compiled, modelled in `scripts/diagrams/csharp_course.py` (fetch units sequential $1 + 1 + 1 = 3$ against concurrent $\max(1, 1, 1) = 1$; handler calls $3$ on the fake; result order the request order menu, beans, salad against completion trace salad, menu, beans; five modelled suspend-and-resume states; report line lengths $10$, $10$, $12$, $10$, $8$ summing $50$ with $5$ newlines for $55$ characters; atomic step order write temp, flush, move overwrite) — asserted there before drawing, not observed .NET behaviour, and the picture is labelled modelled, not measured. The handler abstraction, the `WhenAll` gather and the temp-and-move write are written-not-run compositions of spine shapes from [[languages/07-csharp/07-async-await-and-tasks|lesson 07]], [[languages/07-csharp/08-memory-gc-and-spans|lesson 08]], [[languages/07-csharp/11-the-standard-library-and-ecosystem|lesson 11]], [[languages/07-csharp/12-testing-and-tooling|lesson 12]] and [[languages/07-csharp/13-performance-and-the-runtime|lesson 13]], labelled as such on the page: no fetch was started by the runtime, no payload returned by a handler, and no file moved. No `HttpClient` spelling is run or claimed — the capstone stays base-only behind `ILogFetchHandler` — and `ConfigureAwait` is stated as a labelled host rule from [[languages/07-csharp/07-async-await-and-tasks|lesson 07]], inert in this console host. A LIVE-style queue entry for this subject puts the result-order rule and the atomic moments first among this lesson's risks on the first real SDK run.
 - **Level:** Advanced. Capstone 2 of 3 in [[languages/07-csharp/index|C#]]: bounded concurrent fetch and atomic reporting gathered from the `menu/` spine. `[reference]` — no C# projects in this vault.
-- **Sources:** the .NET documentation and the spine lessons of this subject (lessons 07, 08, 11, 12, 13), Aug–Dec 2026.
+- **Sources:** the .NET documentation and the spine lessons of this subject ([[languages/07-csharp/07-async-await-and-tasks|lesson 07]], [[languages/07-csharp/08-memory-gc-and-spans|lesson 08]], [[languages/07-csharp/11-the-standard-library-and-ecosystem|lesson 11]], [[languages/07-csharp/12-testing-and-tooling|lesson 12]], [[languages/07-csharp/13-performance-and-the-runtime|lesson 13]]), Aug–Dec 2026.

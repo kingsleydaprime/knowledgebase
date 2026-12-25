@@ -73,7 +73,7 @@ About one slide per minute is a good rule. A 15-minute conference talk stretches
 <!-- bite: 2e21cdab-6498-4152-a31e-3a739a9e40b6 -->
 
 1. **One idea per slide**, with a title that *states* it: "App B beat the simple guesses; app C didn't", not "Results".
-2. **Pictures over text.** Your figures from lesson 14 are ready-made slides. A slide of bullet points makes the audience read instead of listen.
+2. **Pictures over text.** Your figures from [[research/14-figures-tables-and-presenting-data-2|lesson 14]] are ready-made slides. A slide of bullet points makes the audience read instead of listen.
 3. **Big enough for the back row**: text at least 24 point, axis labels you can read from 5 m away. Redraw figures bigger if needed: that's why `figures.py` exists.
 4. **Show one thing at a time.** Point at the bar you're talking about, or build the chart up step by step.
 5. **No decoration.** Templates with swooshes and logos take attention from the idea.
@@ -184,7 +184,7 @@ Make `questions.md` with ten questions you'd dread, and a short answer to each. 
 
 Give the talk to a real audience: a class, a departmental seminar, a study group, or friends on a video call. Take questions. Afterwards, write in `journal.md` the best question you were asked and what you'd change.
 
-Then share the finished work: the published paper, accepted version or preprint link (lesson 19), with your data and code. Put one link where people will find it: your CV, your LinkedIn, a short post saying what you found.
+Then share the finished work: the published paper, accepted version or preprint link ([[research/19-venues-and-publication|lesson 19]]), with your data and code. Put one link where people will find it: your CV, your LinkedIn, a short post saying what you found.
 
 **Done when** you've presented to at least three people and answered their questions, and the paper is public, with its link in `journal.md`.
 
@@ -321,6 +321,6 @@ Recap: a talk is not the paper; it carries one idea. Shape it hook, problem, wha
 ## About this lesson
 <!-- bite: 47b65b32-c698-4634-9311-6061b7932779 -->
 
-**Level:** beginner to intermediate. Lesson 21 of the research subject, the last of part C (getting it out). It covers how a talk differs from a paper, the shape of a research talk with a worked 5-minute time budget, slides, delivery, posters, Q&A, defences and explaining to anyone. It finishes the running study: a pitch, a 6-slide talk, ten prepared questions, a real presentation, and the paper shared publicly.
+**Level:** beginner to intermediate. Part of the research subject, the last of part C (getting it out). It covers how a talk differs from a paper, the shape of a research talk with a worked 5-minute time budget, slides, delivery, posters, Q&A, defences and explaining to anyone. It finishes the running study: a pitch, a 6-slide talk, ten prepared questions, a real presentation, and the paper shared publicly.
 
 **Sources:** Simon Peyton Jones, "How to Give a Great Research Talk"; Jean-luc Doumont's *Trees, Maps, and Theorems* (slides that state their point); standard conference poster and thesis-defence guidance. Written to the course standard on 2026-12-08; the picture comes from `scripts/diagrams/research.py`, which asserts the time budget adds up to 300 seconds.

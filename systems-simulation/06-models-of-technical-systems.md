@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What second order means
 <!-- bite: be739d8a-8d6f-4901-8b21-fd19cf6df2fb -->
 
-What happens when a system can store energy in two places? A first-order model, such as the RC filter in lesson 05, has one place to store energy: the capacitor. It can only creep towards its final value.
+What happens when a system can store energy in two places? A first-order model, such as the RC filter in [[systems-simulation/05-modelling-2|lesson 05]], has one place to store energy: the capacitor. It can only creep towards its final value.
 
 With two stores, such as a capacitor and an inductor, or the height and the speed of a pendulum bob, energy can slosh between them, so the output can **overshoot** its final value.
 
@@ -142,7 +142,7 @@ A bob of mass $m$ hangs on a rod of length $l$ from a support at $u(t)$ that mov
 ## Linearising the pendulum
 <!-- bite: c63ac619-aea9-426d-aa57-4560a8612fab -->
 
-For small swings, $\sin\theta \approx \theta$ and $\cos\theta \approx 1$ (lesson 05's linearisation, at the operating point $\theta = 0$). The error is small near the point: at $\theta = 0.3$ rad, $\sin\theta = 0.2955$, out by 1.5%; at $\theta = 1$ rad, $\sin\theta = 0.8415$, out by 18.8%.
+For small swings, $\sin\theta \approx \theta$ and $\cos\theta \approx 1$ ([[systems-simulation/05-modelling-2|lesson 05]]'s linearisation, at the operating point $\theta = 0$). The error is small near the point: at $\theta = 0.3$ rad, $\sin\theta = 0.2955$, out by 1.5%; at $\theta = 1$ rad, $\sin\theta = 0.8415$, out by 18.8%.
 
 With $\theta \approx (y - u)/l$, the model becomes $\ddot y = \dfrac{g}{l}(u - y)$: **the bob is pulled towards the support**, harder the further away it is. It is a second-order model with $\omega_n = \sqrt{g/l}$ and, with no friction, $\zeta = 0$.
 
@@ -275,6 +275,6 @@ You can derive second-order circuit and pendulum models, read $\omega_n$ and $\z
 
 **Level:** Intermediate. **Covers:** second-order models, the RLC circuit with a current source and with a voltage source, natural frequency and damping ratio, the pendulum on a moving support, and linearising the pendulum and a tank.
 
-**Where it sits:** lesson 06 of 49, in part 1 (systems and models).
+**Where it sits:** in part 1 (systems and models).
 
 **Source:** SSG 418 study notes on mathematical modelling principles (the RLC circuit, the pendulum on a moving support and the tank with free outflow). Every number is asserted in `scripts/diagrams/systems_simulation_ssg418.py`, which also simulates the responses and draws the pictures.

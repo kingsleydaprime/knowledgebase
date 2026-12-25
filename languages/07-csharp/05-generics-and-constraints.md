@@ -18,7 +18,7 @@ After this lesson you will be able to:
 3. Write generic helpers (`Max`, `Sum`, `Swap`) that work for ints, decimals and dishes without duplication.
 4. Predict variance verdicts: which `Dog`/`Animal` substitutions compile, which refuse, and why arrays are the wart.
 
-Lesson 02 named reified generics in passing; this lesson is where that naming becomes code you write.
+[[languages/07-csharp/02-the-type-system|Lesson 02]] named reified generics in passing; this lesson is where that naming becomes code you write.
 
 ## What generics and constraints are
 <!-- bite: 0ece81da-b67a-416b-ab8f-564ac37cc86c -->
@@ -392,7 +392,7 @@ menu/
 └── Helpers.cs           ← Max<T>, Sum<T> and Swap<T>, constrained and reused
 ```
 
-$4$ files. The menu now asks its questions generically: one maximum and one sum serve every numeric type, and variance verdicts are a checked habit rather than a surprise. Whatever comes next in the subject — delegates in lesson 06 — is what the lambdas inside these pipelines have been made of all along.
+$4$ files. The menu now asks its questions generically: one maximum and one sum serve every numeric type, and variance verdicts are a checked habit rather than a surprise. Whatever comes next in the subject — delegates in [[languages/07-csharp/06-delegates-events-and-lambdas|lesson 06]] — is what the lambdas inside these pipelines have been made of all along.
 
 ## Tradeoffs, limits and extensions
 <!-- bite: 79503765-5198-4baf-ab7d-a1a80fcc8069 -->
@@ -404,7 +404,7 @@ Generics trade a constraint vocabulary for reuse: every power the body needs mus
 
 `menu/` carries generic helpers reused across `int` and `decimal`, constraints naming exactly the powers the bodies use, and variance verdicts predicted before compiling. The lambdas those pipelines are written in — `o => o.Status == Status.Paid`, delegate types, closures capturing the loop variable the deferred lesson warned about — have been borrowed without inspection. What a lambda *is*, how it becomes a delegate, and why an event subscription is a strong reference that leaks are next.
 
-**Next:** [[languages/07-csharp/06-delegates-events-and-lambdas|06 — Delegates, Events and Lambdas]]. `Func`/`Action`, closures capturing variables, events as a memory leak, and expression trees — the machinery under every query in lesson 04.
+**Next:** [[languages/07-csharp/06-delegates-events-and-lambdas|06 — Delegates, Events and Lambdas]]. `Func`/`Action`, closures capturing variables, events as a memory leak, and expression trees — the machinery under every query in [[languages/07-csharp/04-collections-and-linq|lesson 04]].
 
 ## Related
 <!-- bite: ec978f7d-3eb9-4a07-ae37-318dde9b8a41 -->
@@ -417,5 +417,5 @@ Generics trade a constraint vocabulary for reuse: every power the body needs mus
 <!-- bite: 1f40ea27-bcb2-4c8e-b872-9383c1790d53 -->
 
 - **Not run yet:** no .NET SDK exists on the authoring machine (`which dotnet` found nothing; `dotnet --version` answered "command not found"; `~/.dotnet/sdk/*/dotnet`, `/usr/share/dotnet/dotnet` and `/opt/dotnet/dotnet` do not exist; nothing was installed), so `Max<T>`, `Sum<T>`, `Swap<T>`, reified `typeof` checks and the variance verdicts above are what they should do when compiled, modelled in `scripts/diagrams/csharp_course.py` (`Max(3, 7) = 7` and `Max(2500, 1400) = 2500`; sums $1 + 2 + 3 = 6$ and $2500 + 1400 + 900 = 4800$; `IEnumerable<Dog>` widening and `IComparer<Animal>` on dogs allowed, `List<Dog>` as `List<Animal>` refused, per-type statics independent) — asserted there before drawing, not observed .NET behaviour. A LIVE-style queue entry for this subject puts the covariance/contravariance substitutions and `INumber<T>` accumulation first among this lesson's risks on the first real SDK run.
-- **Level:** Intermediate. Lesson 05 of [[languages/07-csharp/index|C#]]: reified generics, constraints, and variance — the parts that make C#'s version genuinely better than Java's. `[reference]` — from the C# language reference, Aug 2026; no C# projects in this vault, and ASP.NET Core belongs in backend/frameworks.
+- **Level:** Intermediate. Part of [[languages/07-csharp/index|C#]]: reified generics, constraints, and variance — the parts that make C#'s version genuinely better than Java's. `[reference]` — from the C# language reference, Aug 2026; no C# projects in this vault, and ASP.NET Core belongs in backend/frameworks.
 - **Sources:** the C# language reference (reference, Aug 2026).

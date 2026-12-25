@@ -11,7 +11,7 @@ id: d19dd4bc-1fea-4a0b-989f-0afc3bfb618a
 
 You should have:
 
-- Walked the loop conceptually → [[cybersecurity/02-ethical-hacking/02-penetration-testing-methodology|methodology]], and met scanning and exploitation (lessons 06–07).
+- Walked the loop conceptually → [[cybersecurity/02-ethical-hacking/02-penetration-testing-methodology|methodology]], and met scanning and exploitation ([[cybersecurity/02-ethical-hacking/06-scanning-and-enumeration|lesson 06]]–[[cybersecurity/02-ethical-hacking/07-exploitation-concepts|lesson 07]]).
 - A target live: Juice Shop on `localhost:3000`.
 
 After this lesson you will be able to:
@@ -33,7 +33,7 @@ Every tool here just automates a task you already understand from the earlier le
 
 A mechanic's toolbox has a tool per job: a wrench for bolts, a multimeter for electrics, a jack for lifting. You don't admire the tools — you reach for the one the job needs. A beginner mechanic who's memorised every tool's part number but doesn't know *which job needs which* can't fix a car. One who understands the jobs can pick up an unfamiliar tool and work out how to use it in minutes.
 
-Security tools are the same. Each one does one job in the loop — map the network, intercept web traffic, crack a hash. Learn the *jobs* (you already did, in lessons 03–07) and the tools are just the wrenches you reach for.
+Security tools are the same. Each one does one job in the loop — map the network, intercept web traffic, crack a hash. Learn the *jobs* (you already did, in [[cybersecurity/02-ethical-hacking/03-reconnaissance|lesson 03]]–[[cybersecurity/02-ethical-hacking/07-exploitation-concepts|lesson 07]]) and the tools are just the wrenches you reach for.
 
 **Where the analogy stops working.** A mechanic's tools rarely change. Security tools get replaced, renamed and updated constantly — the popular scanner this year isn't the one from five years ago. So memorising flags for today's favourite is a bad bet; understanding the job it does (which doesn't change) is what lasts. That's §6.
 
@@ -171,7 +171,7 @@ The single most important web workflow, against your own Juice Shop. This is how
 
 This one workflow is behind almost every web finding.
 
-**Why this is the workflow that matters.** Almost every web finding is "change something the app trusted and watch what happens," and Repeater is the tool for exactly that one-change-at-a-time probing. Intruder is the same idea automated — feed it `1,2,3,...` as basket ids and it pulls every basket in one run. Notice the tool added nothing conceptual: you already understood IDOR from lesson 07; Burp just let you *do* it cleanly and capture the proof a report needs.
+**Why this is the workflow that matters.** Almost every web finding is "change something the app trusted and watch what happens," and Repeater is the tool for exactly that one-change-at-a-time probing. Intruder is the same idea automated — feed it `1,2,3,...` as basket ids and it pulls every basket in one run. Notice the tool added nothing conceptual: you already understood IDOR from [[cybersecurity/02-ethical-hacking/07-exploitation-concepts|lesson 07]]; Burp just let you *do* it cleanly and capture the proof a report needs.
 
 ## Where to practise legally
 <!-- bite: a2d9c6e2-6e7c-4d4a-b970-27335113f385 -->
@@ -282,7 +282,7 @@ Try each one before you open the answer.
 3. Send that request to Repeater, change the object id, and resend.
 4. Capture the request and response showing you reached data that isn't yours.
 
-**Done when:** you have a saved request/response pair proving an IDOR, the exact thing lesson 09 turns into a finding. Add the run to `cybersecurity/LIVE-RUNS-TODO.md`.
+**Done when:** you have a saved request/response pair proving an IDOR, the exact thing [[cybersecurity/02-ethical-hacking/09-post-exploitation-and-reporting|lesson 09]] turns into a finding. Add the run to `cybersecurity/LIVE-RUNS-TODO.md`.
 
 **Stretch.** Send the same request to **Intruder**, feed it a range of ids (1–20), and note how it automates what you did by hand — then say why you'd still confirm one by hand first.
 

@@ -23,7 +23,7 @@ Nothing here was run on the authoring machine: there is no R there (one bounded 
 ## What simulating the success rate is
 <!-- bite: 89c62f87-a611-4c4c-8174-68eb12b3c52f -->
 
-Lesson 07 counted $18$ successes in $24$ fixture lines. But what would a long run of similar requests look like? Simulation answers by replacing the fixture with a rule — each request succeeds independently with probability $\frac{3}{4}$ — and drawing that rule many times. The running proportion over the draws is the picture: early checkpoints swing, later ones settle near $\frac{3}{4}$.
+[[languages/12-r/07-capstone-1-parsing-and-aggregating-logwatch|Lesson 07]] counted $18$ successes in $24$ fixture lines. But what would a long run of similar requests look like? Simulation answers by replacing the fixture with a rule — each request succeeds independently with probability $\frac{3}{4}$ — and drawing that rule many times. The running proportion over the draws is the picture: early checkpoints swing, later ones settle near $\frac{3}{4}$.
 
 ## Think of it like this
 <!-- bite: 59572cbd-29b7-4723-84aa-5dec449f763f -->
@@ -119,7 +119,7 @@ Two readings at once. The theorem's part: the distance to $0.75$ shrinks overall
 ## Worked build 1: two checkpoints by division
 <!-- bite: 5c926d31-ee8c-4690-9317-db90ed5acb83 -->
 
-At $n = 100$: successes $78$, so the running proportion is $\frac{78}{100} = 0.78$. Distance from $0.75$: $0.78 - 0.75 = 0.03$. At $n = 1000$: $\frac{741}{1000} = 0.741$, distance $0.75 - 0.741 = 0.009$ below. Ten times the draws cut the distance roughly threefold here — the wobble dying at the pace lesson 05 described, about $1/\sqrt{n}$.
+At $n = 100$: successes $78$, so the running proportion is $\frac{78}{100} = 0.78$. Distance from $0.75$: $0.78 - 0.75 = 0.03$. At $n = 1000$: $\frac{741}{1000} = 0.741$, distance $0.75 - 0.741 = 0.009$ below. Ten times the draws cut the distance roughly threefold here — the wobble dying at the pace [[languages/12-r/05-probability-ideas-in-r|lesson 05]] described, about $1/\sqrt{n}$.
 
 **Done when** you can compute both checkpoints and their distances from the counts alone.
 
@@ -140,7 +140,7 @@ The run cannot upgrade $\frac{18}{24}$ into a truth about traffic. The fixture r
 ## The R in this lesson
 <!-- bite: 704180be-45f1-45ff-acff-ebc94db259e3 -->
 
-1. **Draw**: `rbinom(20000, 1, 0.75)` — fragment from lesson 04; should return $20000$ zeros and ones from R's own stream.
+1. **Draw**: `rbinom(20000, 1, 0.75)` — fragment from [[languages/12-r/04-sampling-from-distributions|lesson 04]]; should return $20000$ zeros and ones from R's own stream.
 2. **Seed**: `set.seed(4242)` before the draw — fragment; makes a given R machine repeat its own trace, never this Python trace.
 3. **Running proportion**: a cumulative sum divided by run length, the lesson-03 fragment shape over `sim`.
 4. **Checkpoints**: read the running proportion at the stated run lengths only; the endpoint neighbourhood is the check, the path is the seed's.
@@ -292,6 +292,6 @@ One seeded run at $p = \frac{3}{4}$: $0.8$ at $n = 10$, $0.741$ at $n = 1000$, $
 ## About this lesson
 <!-- bite: eefae8d1-c4de-4fde-a5b6-15199986f7c0 -->
 
-- **Not run yet:** no R and no Rscript exist on the authoring machine (one bounded recheck: `which Rscript R` found nothing; `/usr/lib/R` and `/opt/R*` do not exist; nothing was installed or downloaded), so `set.seed(4242)` and `rbinom(20000, 1, 0.75)` above are fragments — what they should return, never recorded R behaviour. The trace is one seeded pure-Python run (`random.Random(4242)`, Bernoulli $0.75$): $0.8$ at $n = 10$, $0.78$ at $n = 100$, $0.741$ at $n = 1000$, $0.7492$ at $n = 5000$, $0.7512$ at $n = 20000$ — asserted in `scripts/diagrams/r_course.py` before drawing, labelled this-seed-this-machine wherever it appears, and the picture is labelled modelled-not-R-plot. Extraction in this subject means the lesson fences' modelled traces re-verified by re-running those script models; no R extraction run is claimed without an interpreter. A LIVE-style queue entry puts the first real R run of lessons 01–09 first among its risks: install R, record `Rscript --version`, run everything, and check this simulation's endpoint neighbourhood in R's own stream.
+- **Not run yet:** no R and no Rscript exist on the authoring machine (one bounded recheck: `which Rscript R` found nothing; `/usr/lib/R` and `/opt/R*` do not exist; nothing was installed or downloaded), so `set.seed(4242)` and `rbinom(20000, 1, 0.75)` above are fragments — what they should return, never recorded R behaviour. The trace is one seeded pure-Python run (`random.Random(4242)`, Bernoulli $0.75$): $0.8$ at $n = 10$, $0.78$ at $n = 100$, $0.741$ at $n = 1000$, $0.7492$ at $n = 5000$, $0.7512$ at $n = 20000$ — asserted in `scripts/diagrams/r_course.py` before drawing, labelled this-seed-this-machine wherever it appears, and the picture is labelled modelled-not-R-plot. Extraction in this subject means the lesson fences' modelled traces re-verified by re-running those script models; no R extraction run is claimed without an interpreter. A LIVE-style queue entry puts the first real R run of [[languages/12-r/01-installing-and-setting-up-r|lesson 01]]–[[languages/12-r/09-capstone-3-fitting-and-reporting-logwatch|lesson 09]] first among its risks: install R, record `Rscript --version`, run everything, and check this simulation's endpoint neighbourhood in R's own stream.
 - **Level:** Beginner. Capstone lesson 2 of 3 in [[languages/12-r/index|R]]: simulating the fixture success rate.
 - **Sources:** planned from the GEG 222 outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide.

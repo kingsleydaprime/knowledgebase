@@ -215,6 +215,6 @@ You can run frame times through an accumulator by hand and say how many steps ea
 ## About this lesson
 <!-- bite: 78c8e8b2-4063-46ea-99ec-86ae10b1abd2 -->
 
-- **Level:** beginner → intermediate. Core lesson 4 of [[game-development/index|Game Development]].
+- **Level:** beginner → intermediate. A core lesson of [[game-development/index|Game Development]].
 - **Checked:** the accumulator trace, the falls of 232.5 and 240 px, and the 15-step clamp are asserted by `scripts/diagrams/gamedev.py`.
 - **Written:** 2026-12-09.

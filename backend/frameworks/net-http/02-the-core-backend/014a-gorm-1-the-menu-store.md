@@ -21,19 +21,19 @@ After this lesson you will be able to:
 ## What GORM is, in this lesson
 <!-- bite: 6bea1893-04b2-4c5b-b4fe-420df800fdcb -->
 
-Lesson 014 put GORM at the far end of Go's spectrum. What does it look like inside Mama Put? This lesson builds it. The chained calls are `Where`, `Order`, `Find`, `First`, `Create`, `Updates`, `Delete`, `Preload`. GORM writes the SQL (and, with the logger on, shows it to you). Our tables already exist, created by lesson 011's runner, so GORM models here are *descriptions* of those tables — exactly like Prisma's schema was in the Express subject's detour. Migrations stay owned by your SQL files; step 3 is explicit about the one GORM feature that would happily steal that job, and why it must not.
+[[backend/frameworks/net-http/02-the-core-backend/014-do-you-need-an-orm|Lesson 014]] put GORM at the far end of Go's spectrum. What does it look like inside Mama Put? This lesson builds it. The chained calls are `Where`, `Order`, `Find`, `First`, `Create`, `Updates`, `Delete`, `Preload`. GORM writes the SQL (and, with the logger on, shows it to you). Our tables already exist, created by [[backend/frameworks/net-http/02-the-core-backend/011-data-with-postgres-1|lesson 011]]'s runner, so GORM models here are *descriptions* of those tables — exactly like Prisma's schema was in the Express subject's detour. Migrations stay owned by your SQL files; step 3 is explicit about the one GORM feature that would happily steal that job, and why it must not.
 
 ## Where we stopped
 <!-- bite: 8e222130-6b7c-4acf-8f03-5584ff9d279c -->
 
-The app runs on pgx: `db.Open` builds the pool, `menu.NewPostgresStore(pool)` and `orders.NewPostgresStore(pool)` are wired in `run()`, and the menu store's `COALESCE` update and filter `WHERE` from lesson 012 do the work by hand. GORM will sit beside pgx for this detour — its Postgres driver is pgx under the hood — and the orders store stays pgx until 014b.
+The app runs on pgx: `db.Open` builds the pool, `menu.NewPostgresStore(pool)` and `orders.NewPostgresStore(pool)` are wired in `run()`, and the menu store's `COALESCE` update and filter `WHERE` from [[backend/frameworks/net-http/02-the-core-backend/012-data-with-postgres-2|lesson 012]] do the work by hand. GORM will sit beside pgx for this detour — its Postgres driver is pgx under the hood — and the orders store stays pgx until 014b.
 
 ## Terms used in this lesson
 <!-- bite: 7ca304c5-e3d2-437d-8a1e-822affdb1ac9 -->
 
 1. **Model**: This is GORM's struct shaped like a table — one field per column, tags for the primary key and names GORM's naming strategy can't guess. `dishModel` below is the model; `menu.Dish` remains the domain type.
 2. **Naming strategy**: This is GORM's default rule turning Go field names into snake_case columns: `PriceNaira` → `price_naira`, `PortionsLeft` → `portions_left`, `CreatedAt` → `created_at`. Most columns need no tag because of it.
-3. **`WithContext`**: This is GORM's way of carrying a `context.Context` into a query, so a client who hangs up cancels the database work — the rule from lesson 012 ("a function that does I/O takes ctx first"), in GORM form. Every call in this lesson uses it.
+3. **`WithContext`**: This is GORM's way of carrying a `context.Context` into a query, so a client who hangs up cancels the database work — the rule from [[backend/frameworks/net-http/02-the-core-backend/012-data-with-postgres-2|lesson 012]] ("a function that does I/O takes ctx first"), in GORM form. Every call in this lesson uses it.
 4. **`AutoMigrate`**: This is GORM's startup feature that reshapes tables to match your models automatically. Powerful in a scratch example, dangerous against a real database: it rewrites history silently. Step 3.
 
 ## Step 1: install and open
@@ -122,7 +122,7 @@ type GormStore struct{ db *gorm.DB }
 func NewGormStore(db *gorm.DB) *GormStore { return &GormStore{db: db} }
 ```
 
-No column tags needed — the naming strategy handles `price_naira` and friends (check the logged SQL in step 5 to believe it). The separation is the point: `dishModel` has no JSON tags, so if one leaked into a handler the API would answer `{"ID":1,...}` with a *number* id — breaking every JavaScript client lesson 012 protected. Domain type out, model back in, translation in the store. Same reflex as `scanDish`, new clothes.
+No column tags needed — the naming strategy handles `price_naira` and friends (check the logged SQL in step 5 to believe it). The separation is the point: `dishModel` has no JSON tags, so if one leaked into a handler the API would answer `{"ID":1,...}` with a *number* id — breaking every JavaScript client [[backend/frameworks/net-http/02-the-core-backend/012-data-with-postgres-2|lesson 012]] protected. Domain type out, model back in, translation in the store. Same reflex as `scanDish`, new clothes.
 
 ## Step 3: the `AutoMigrate` decision — say no, on purpose
 <!-- bite: 0a198cd2-17d3-4cd3-883c-ca9d11b7360a -->
@@ -147,7 +147,7 @@ Here is the trap, before the store. GORM's `Updates` with a *struct* only writes
 s.db.Model(&dishModel{ID: id}).Updates(dishModel{Available: false})
 ```
 
-PATCH needs the opposite: write exactly the fields sent, including `false` and `0`. The `map` form does that — keys present are written, keys absent are not — so the store builds the map from your pointer fields, lesson 012's `COALESCE` rule translated:
+PATCH needs the opposite: write exactly the fields sent, including `false` and `0`. The `map` form does that — keys present are written, keys absent are not — so the store builds the map from your pointer fields, [[backend/frameworks/net-http/02-the-core-backend/012-data-with-postgres-2|lesson 012]]'s `COALESCE` rule translated:
 
 ```go
 func (s *GormStore) List(ctx context.Context, f ListFilter) ([]Dish, error) {
@@ -266,7 +266,7 @@ The orders store is untouched — `orders.NewPostgresStore(pool)` still runs pgx
 ## Trying it: every trap, sprung or avoided
 <!-- bite: 75f9c634-bca3-4d06-ac4f-be20b0c4e2c4 -->
 
-With the logger still on, each trap from step 4 is one request away from exposed. Watch the SQL log as you do it: the filter from lesson 012 appears only when the flags are on, the patch becomes an `UPDATE` listing exactly the sent columns, and `price_naira` gets spelled right by the naming strategy without a tag anywhere.
+With the logger still on, each trap from step 4 is one request away from exposed. Watch the SQL log as you do it: the filter from [[backend/frameworks/net-http/02-the-core-backend/012-data-with-postgres-2|lesson 012]] appears only when the flags are on, the patch becomes an `UPDATE` listing exactly the sent columns, and `price_naira` gets spelled right by the naming strategy without a tag anywhere.
 
 ## The Go in this lesson
 <!-- bite: 8bf5c5df-0151-42c2-8467-042030320fbd -->
@@ -345,7 +345,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   `gorm.ErrRecordNotFound` (matched with `errors.Is`). Same translation job `pgx.ErrNoRows` did in lesson 012, different sentinel.
+   `gorm.ErrRecordNotFound` (matched with `errors.Is`). Same translation job `pgx.ErrNoRows` did in [[backend/frameworks/net-http/02-the-core-backend/012-data-with-postgres-2|lesson 012]], different sentinel.
 
    </details>
 
@@ -390,4 +390,4 @@ The menu runs on GORM, PATCH semantics survived translation, and `AutoMigrate` h
 
 - **Not run yet:** written on 2026-12-12 without executing the code (the GORM builds, the false/0 patch persistence and the error mappings are unverified). Listed in labs/README.md, "Labs not run yet", with live checks in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`: follow the lesson in your Mama Put project, fix whatever the run shows in the lesson, then delete this line and those rows.
 
-**Level:** Intermediate, optional. Optional lesson 014a in [[backend/frameworks/net-http/index|net/http]], part 1 of 2 on GORM. Written against GORM v2 (`gorm.io/gorm`, `gorm.io/driver/postgres`) and Go 1.24 over the PostgreSQL 17 tables from lessons 011–012; the driver is pgx's stdlib underneath. The orders store, transactions, `Preload` and hooks are in 014b. If your GORM version spells a config field differently, its docs for your version win.
+**Level:** Intermediate, optional. Optional lesson 014a in [[backend/frameworks/net-http/index|net/http]], part 1 of 2 on GORM. Written against GORM v2 (`gorm.io/gorm`, `gorm.io/driver/postgres`) and Go 1.24 over the PostgreSQL 17 tables from [[backend/frameworks/net-http/02-the-core-backend/011-data-with-postgres-1|lesson 011]]–[[backend/frameworks/net-http/02-the-core-backend/012-data-with-postgres-2|lesson 012]]; the driver is pgx's stdlib underneath. The orders store, transactions, `Preload` and hooks are in 014b. If your GORM version spells a config field differently, its docs for your version win.

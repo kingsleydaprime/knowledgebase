@@ -197,7 +197,7 @@ The `while` loop matters: one TCP chunk can hold three frames, or half of one. K
 Three kinds of frame get an answer:
 
 1. **Text**: echo it back, unmasked (server frames are never masked).
-2. **Ping**: answer with a pong carrying the same data. Browsers and servers use this to check a quiet connection is still alive (lesson 4).
+2. **Ping**: answer with a pong carrying the same data. Browsers and servers use this to check a quiet connection is still alive ([[backend/02-networking-and-protocols/13-real-time-4/index|part 4]]).
 3. **Close**: echo the close frame back, then end the TCP connection. That's the **closing handshake**: each side sends one close frame.
 
 ## Step 3: talk to it

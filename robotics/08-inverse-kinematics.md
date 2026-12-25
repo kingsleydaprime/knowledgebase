@@ -156,7 +156,7 @@ The first term achieves the task. **The second does whatever you like, projected
 
 **Verify with forward kinematics.** Run FK on the solution and confirm it produces the pose you asked for. It's cheap, and it catches sign and convention errors immediately.
 
-**Next:** [[robotics/09-dynamics|Dynamics]]. Lessons 05–08 were geometry: where things are, ignoring why. The next lesson adds the physics: what torques the motors must produce to move the arm against its mass, inertia and gravity.
+**Next:** [[robotics/09-dynamics|Dynamics]]. [[robotics/05-rigid-body-transforms|Lesson 05]]–[[robotics/08-inverse-kinematics|lesson 08]] were geometry: where things are, ignoring why. The next lesson adds the physics: what torques the motors must produce to move the arm against its mass, inertia and gravity.
 
 ---
 

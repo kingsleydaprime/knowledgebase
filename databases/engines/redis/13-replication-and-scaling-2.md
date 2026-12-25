@@ -28,7 +28,7 @@ Replication and Scaling 1 gave you replicas, Sentinel and Cluster. Can you put n
 ## Worked example 1 continued: the two-second stale window
 <!-- bite: 9ef736b9-4f94-45d7-a28f-c38939e35ddd -->
 
-**Put in the values:** catch-up $= 4000 \div 2000 = \mathbf{2\ seconds}$ on the model. A read at $t = 1$ second is still behind the write — **stale**; a read at $t = 2$ seconds sees it. That two-second window is the entire consistency story a replica read can honestly tell: async replication trades freshness for speed in exactly the lag the arithmetic prices. Application reads that must see their own writes stay on the primary or retry until the replica passes them; lesson 18 routes accordingly.
+**Put in the values:** catch-up $= 4000 \div 2000 = \mathbf{2\ seconds}$ on the model. A read at $t = 1$ second is still behind the write — **stale**; a read at $t = 2$ seconds sees it. That two-second window is the entire consistency story a replica read can honestly tell: async replication trades freshness for speed in exactly the lag the arithmetic prices. Application reads that must see their own writes stay on the primary or retry until the replica passes them; [[databases/engines/redis/18-from-a-backend-1|lesson 18]] routes accordingly.
 
 ![A write is invisible on a replica until replay passes it: stale at one second, visible at two, on the model.](images/rd-07-lag-window.svg)
 
@@ -84,7 +84,7 @@ Replication and Scaling 1 gave you replicas, Sentinel and Cluster. Can you put n
 <!-- bite: 5443f6a3-dce7-431b-8fa4-b969bec28ffe -->
 
 1. **Reading your own write from a replica.** Async replay makes the just-written value invisible there until it passes (worked example 1). Fresh-path reads go to the primary, or wait out the lag on purpose.
-2. **Calling a replica a backup.** A replica faithfully replays your mistakes at replay speed, including `FLUSHDB`. Backups are snapshots taken off the replication path (lesson 14).
+2. **Calling a replica a backup.** A replica faithfully replays your mistakes at replay speed, including `FLUSHDB`. Backups are snapshots taken off the replication path ([[databases/engines/redis/14-backups-and-recovery-1|lesson 14]]).
 3. **Deploying two Sentinels.** Majority of 2 is 2: lose one watcher and failover stops. Odd numbers (3, 5) are the affordable tolerance.
 4. **Cross-slot scripts in cluster mode.** A Lua script naming keys in different slots is refused. Hash-tag the keys that must act together at naming time (worked example 3).
 5. **Expecting the redirect to be free.** Wrong-node requests cost a round trip each. Client libraries track the slot map; raw connections pay per redirect.
@@ -94,10 +94,10 @@ Replication and Scaling 1 gave you replicas, Sentinel and Cluster. Can you put n
 <!-- bite: b863014a-b4cf-4e52-85ff-b506afb35704 -->
 
 - **Everything multi-node here is modelled.** Lag rates, promotion timing, redirect counts and slot numbers await the live runs listed in the About. The arithmetic shapes are the lesson; the constants are placeholders with labels.
-- **A replica is not a backup, again.** Replication propagates deletes and corruption faithfully. Lesson 14's snapshots off the path are the recovery story.
+- **A replica is not a backup, again.** Replication propagates deletes and corruption faithfully. [[databases/engines/redis/14-backups-and-recovery-1|Lesson 14]]'s snapshots off the path are the recovery story.
 - **Cluster trades multi-key freedom for scale.** Cross-slot transactions and scripts are refused; the data model must be designed around slots (hash tags) before the cluster exists.
 - **Failover has a stale-and-refused window.** During promotion, writes pause and replica reads trail. Clients retry; nothing here promises continuity, only convergence.
-- **One thread per node still.** Cluster multiplies threads by adding nodes; a single hot key still serialises on its primary. Hot-key splitting is a modelling job (lesson 06), not a cluster feature.
+- **One thread per node still.** Cluster multiplies threads by adding nodes; a single hot key still serialises on its primary. Hot-key splitting is a modelling job ([[databases/engines/redis/06-indexes-1|lesson 06]]), not a cluster feature.
 
 ## Check your understanding: worked problems
 <!-- bite: 46f5fb5b-8164-4fed-ad0f-356d3d443469 -->
@@ -141,7 +141,7 @@ Fresh numbers, same methods. The first two answers are asserted in the diagram s
 
 1. On paper: price your expected lag (entries behind ÷ replay rate) for a lunch-rush minute, and mark which reads may go to replicas.
 2. Draw the Sentinel vote table for 3 watchers; confirm losing any one still promotes, and losing two does not.
-3. Rename your lesson 06 keys with hash tags for every customer's co-located set (`{ada}:cart`, `{ada}:orders`, `{ada}:session`) and check each family's slot source by the documented rule.
+3. Rename your [[databases/engines/redis/06-indexes-1|lesson 06]] keys with hash tags for every customer's co-located set (`{ada}:cart`, `{ada}:orders`, `{ada}:session`) and check each family's slot source by the documented rule.
 4. Write the live-run checklist for your own cluster: `KEYSLOT` the tagged keys, kill a primary mid-write-load, time the promotion, and read one replica during the window. (This is queued work, not done-when for today.)
 
 **Done when** the lag window is priced in seconds, the vote table tolerates exactly one watcher loss, every co-located family carries one tag, and the live checklist is written down as queued — not claimed as run.
@@ -159,7 +159,7 @@ You are ready for the next note when you can, without looking:
 
 **Previous:** [[databases/engines/redis/12-replication-and-scaling-1|12 — Replication and Scaling 1: Replicas, Sentinel and Cluster]].
 
-**Next:** [[databases/engines/redis/14-backups-and-recovery-1|14 — Backups and Recovery 1: RDB and AOF Backups]]. The paper trails of lesson 10 become a recovery practice: snapshot files copied and loaded, AOF restarts counted, and the honest absence of a point-in-time dial.
+**Next:** [[databases/engines/redis/14-backups-and-recovery-1|14 — Backups and Recovery 1: RDB and AOF Backups]]. The paper trails of [[databases/engines/redis/10-how-it-stores-data-1|lesson 10]] become a recovery practice: snapshot files copied and loaded, AOF restarts counted, and the honest absence of a point-in-time dial.
 
 ## Related
 <!-- bite: b8cade14-9256-4d3b-9267-fe982c317c88 -->
@@ -172,4 +172,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 821f3a8b-abe8-476d-aa0c-8074b6046c8b -->
 
-**Level:** Intermediate. Lesson 13 of the Redis subject, part 2 of 2 on replication and scaling. Covers async primary-to-replica replication with priced lag, Sentinel majority promotion, Redis Cluster's 16384 hash slots with redirects, and hash tags co-locating related keys, all as labelled Python models. Folded from the former NoSQL reference section 4.7 (cluster slots, the 16384 split and the six-node minimum) — the reference carries no replica or Sentinel section, so those shapes are this lesson's modelled design from the theory counterpart [[databases/32-replication-and-scaling-1|Replication and Scaling]], credited here rather than copied. Not run against any multi-node Redis: no replica, Sentinel or cluster was started, the standalone scratch server answered `ERR This instance has cluster support disabled` to `CLUSTER KEYSLOT`, and slot numbers, failover timing and redirect behaviour are queued for the first live run in the subject's live-check list. Lag, slot-range, majority and hash-tag counts are asserted models in `scripts/diagrams/db_engines_redis.py`; lesson commands still pin `redis:7` for the single-node work they build on. Boundary spellings of the slot ranges (which primary holds slot 5461) are settled by the same live run.
+**Level:** Intermediate. Part of the Redis subject, part 2 of 2 on replication and scaling. Covers async primary-to-replica replication with priced lag, Sentinel majority promotion, Redis Cluster's 16384 hash slots with redirects, and hash tags co-locating related keys, all as labelled Python models. Folded from the former NoSQL reference section 4.7 (cluster slots, the 16384 split and the six-node minimum) — the reference carries no replica or Sentinel section, so those shapes are this lesson's modelled design from the theory counterpart [[databases/32-replication-and-scaling-1|Replication and Scaling]], credited here rather than copied. Not run against any multi-node Redis: no replica, Sentinel or cluster was started, the standalone scratch server answered `ERR This instance has cluster support disabled` to `CLUSTER KEYSLOT`, and slot numbers, failover timing and redirect behaviour are queued for the first live run in the subject's live-check list. Lag, slot-range, majority and hash-tag counts are asserted models in `scripts/diagrams/db_engines_redis.py`; lesson commands still pin `redis:7` for the single-node work they build on. Boundary spellings of the slot ranges (which primary holds slot 5461) are settled by the same live run.

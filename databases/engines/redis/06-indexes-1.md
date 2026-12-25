@@ -35,12 +35,12 @@ This lesson builds those structures for Mama Put's standing questions — dishes
 
 Think of the primary keys as the shop's stock shelves, one form per dish. A secondary structure is a labelled tray on the counter kept beside the shelves: the `rice` tray holds the shelf-tags of rice dishes, the `ada` tray holds her order slips. Serving a question means reaching for the tray, not walking every shelf — but somebody must keep the trays honest every time a shelf changes.
 
-**Where the picture stops working.** Paper trays cannot fall half out of step with the shelves. Computer writes can crash between updating the shelf and updating the tray, leaving exactly one tray entry stale, as worked example 4 counts. Keeping tray and shelf in step is the whole discipline of this lesson, and its atomic tool is lesson 08.
+**Where the picture stops working.** Paper trays cannot fall half out of step with the shelves. Computer writes can crash between updating the shelf and updating the tray, leaving exactly one tray entry stale, as worked example 4 counts. Keeping tray and shelf in step is the whole discipline of this lesson, and its atomic tool is [[databases/engines/redis/08-transactions-and-concurrency-1|lesson 08]].
 
 ## Where we stopped
 <!-- bite: 11be54aa-7c28-473a-b560-131205a005ce -->
 
-Lesson 04 ended able to batch reads, pipeline writes, script decisions atomically, and walk keys with `SCAN`. The dish hashes from lesson 02 are on the server, but nothing yet answers "which dishes carry rice?" except by reading all six hashes. This lesson builds the trays.
+[[databases/engines/redis/04-querying-1|Lesson 04]] ended able to batch reads, pipeline writes, script decisions atomically, and walk keys with `SCAN`. The dish hashes from [[databases/engines/redis/02-modelling-the-data-1|lesson 02]] are on the server, but nothing yet answers "which dishes carry rice?" except by reading all six hashes. This lesson builds the trays.
 
 ## Terms used in this lesson
 <!-- bite: e435062b-edac-4f0b-ab31-ef3a273e9293 -->
@@ -54,7 +54,7 @@ Lesson 04 ended able to batch reads, pipeline writes, script decisions atomicall
 ## More terms used in this lesson
 <!-- bite: 47ff2d79-2af5-4581-baf1-d8e3b4539981 -->
 
-6. **Hash tag**: This is the `{...}` namespaced substring of a key — written with braces in the key name — whose content decides the cluster slot in lesson 12, such as `{ada}` in `{ada}:orders`.
+6. **Hash tag**: This is the `{...}` namespaced substring of a key — written with braces in the key name — whose content decides the cluster slot in [[databases/engines/redis/12-replication-and-scaling-1|lesson 12]], such as `{ada}` in `{ada}:orders`.
 7. **Module**: This is separately-loaded server code extending core Redis, such as a search module. Absent from the pinned image; named here so its absence is a stated boundary, not a surprise.
 
 ## 1. The honest headline: no native secondary indexes
@@ -93,14 +93,14 @@ Scratch-verified on the six seed dishes: the band 1000 to 2000 names 4 dishes (1
 ## 4. Per-customer sets: the key is the question
 <!-- bite: 6107a39d-3105-4c57-bba5-1707fc34db43 -->
 
-Some questions are better answered by the primary key itself. "Ada's orders" is a standing per-customer question; naming the set `cust:ada:orders` makes the primary read the answer, with a per-customer secondary set only if orders also live under order-id keys. On the canonical eight orders, Ada's set holds orders 1, 2 and 8 — 3 of 8 keys examined instead of all 8 order keys scanned, and the set command (`SMEMBERS`, `SISMEMBER`) was scratch-verified in lesson 02's shapes. The lesson here is naming discipline: prefixes are the query plan. `dish:<id>` for identity reads, `tag:<tag>` for membership, `cust:<customer>:orders` for per-customer history, `dishes:byprice` for the band — a reader who can guess the key from the question needs no index documentation, and a reader who cannot has a naming bug, not an engine limit.
+Some questions are better answered by the primary key itself. "Ada's orders" is a standing per-customer question; naming the set `cust:ada:orders` makes the primary read the answer, with a per-customer secondary set only if orders also live under order-id keys. On the canonical eight orders, Ada's set holds orders 1, 2 and 8 — 3 of 8 keys examined instead of all 8 order keys scanned, and the set command (`SMEMBERS`, `SISMEMBER`) was scratch-verified in [[databases/engines/redis/02-modelling-the-data-1|lesson 02]]'s shapes. The lesson here is naming discipline: prefixes are the query plan. `dish:<id>` for identity reads, `tag:<tag>` for membership, `cust:<customer>:orders` for per-customer history, `dishes:byprice` for the band — a reader who can guess the key from the question needs no index documentation, and a reader who cannot has a naming bug, not an engine limit.
 
 ## 5. Keeping the structures true: the dual-write bill
 <!-- bite: 7617a2f3-431a-4cd2-9428-0386739f0e9c -->
 
 Every structure above doubles a fact: the dish exists in its hash and in each of its tag sets; the order exists under its id and in its customer's set. The bill is exact — a dish with $t$ tags costs $1 + t$ writes (one hash write, one `SADD` per tag), a price change costs $2$ (hash field plus score), an order placement costs $2$ (order key plus customer set) — and the failure mode is exact too: a crash between the writes leaves the secondary structure stale by precisely the writes not yet done, usually 1. Reads from a stale structure answer confidently and wrongly, which is worse than a scan's honest slowness.
 
-Three disciplines keep the bill honest. Write both structures in one pipeline (still two writes, but sent together, lesson 04). Write both inside a Lua script (lesson 08 makes them atomic on one node, removing the window). Or rebuild structures periodically from the primary store and treat them as disposable caches — always available, since PostgreSQL can regenerate every tray from the shelves. Mama Put uses the first two; the third is the safety net under both.
+Three disciplines keep the bill honest. Write both structures in one pipeline (still two writes, but sent together, [[databases/engines/redis/04-querying-1|lesson 04]]). Write both inside a Lua script ([[databases/engines/redis/08-transactions-and-concurrency-1|lesson 08]] makes them atomic on one node, removing the window). Or rebuild structures periodically from the primary store and treat them as disposable caches — always available, since PostgreSQL can regenerate every tray from the shelves. Mama Put uses the first two; the third is the safety net under both.
 
 ## Check your understanding
 <!-- bite: a80d5d62-6604-495f-be6b-1247c704b085 -->
@@ -172,4 +172,4 @@ You can build tag, range and per-customer indexes and say what keeping them true
 ## About this lesson
 <!-- bite: 23fed861-f048-402e-bfa8-0dd48b1bf14b -->
 
-**Level:** Beginner. Lesson 06 of the Redis subject, part 1 of 2 on indexes. Covers the absence of native secondary indexes in core Redis (with the separate search module named as an exception outside the pinned image), key naming after the lookup path, tag sets and per-customer sets as secondary structures, a sorted set by price for range questions, and the dual-write maintenance bill with its stale-by-$t$ crash window. Folded from the former NoSQL reference section 4.2's set and sorted-set passages (set algebra, `ZRANGEBYSCORE` and `ZCOUNT` shapes) and section 2.2's key-naming framing from the home lesson's territory, adapted to Mama Put and credited here rather than copied. Checked on scratch Redis 7.4.9 (`redis:7-alpine`): the tag `SMEMBERS`/`SCARD` answers, the price-band range and `ZCOUNT` of 4 on the six seed dishes were reproduced there and are labelled scratch; canonical-seed counts (Ada's 3 orders, rice 2 of 6) are modelled in Python in `scripts/diagrams/db_engines_redis.py`, and the mid-dual-write crash is a labelled Python model — no process was killed between writes.
+**Level:** Beginner. Part of the Redis subject, part 1 of 2 on indexes. Covers the absence of native secondary indexes in core Redis (with the separate search module named as an exception outside the pinned image), key naming after the lookup path, tag sets and per-customer sets as secondary structures, a sorted set by price for range questions, and the dual-write maintenance bill with its stale-by-$t$ crash window. Folded from the former NoSQL reference section 4.2's set and sorted-set passages (set algebra, `ZRANGEBYSCORE` and `ZCOUNT` shapes) and section 2.2's key-naming framing from the home lesson's territory, adapted to Mama Put and credited here rather than copied. Checked on scratch Redis 7.4.9 (`redis:7-alpine`): the tag `SMEMBERS`/`SCARD` answers, the price-band range and `ZCOUNT` of 4 on the six seed dishes were reproduced there and are labelled scratch; canonical-seed counts (Ada's 3 orders, rice 2 of 6) are modelled in Python in `scripts/diagrams/db_engines_redis.py`, and the mid-dual-write crash is a labelled Python model — no process was killed between writes.

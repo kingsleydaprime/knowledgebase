@@ -20,7 +20,7 @@ You need:
 3. compute a restore-time floor from backup size and copy rate;
 4. replace a dead node by streaming its ranges from survivors, and say what must be verified first.
 
-**How to study it:** count files and bytes before running anything. Every size is a labelled Python model on the menu table sizes from lesson 06; the live snapshot and restore drills are queued in the live-run list.
+**How to study it:** count files and bytes before running anything. Every size is a labelled Python model on the menu table sizes from [[databases/engines/cassandra/06-how-it-stores-data|lesson 06]]; the live snapshot and restore drills are queued in the live-run list.
 
 ## What backups and recovery in Cassandra are
 <!-- bite: c0464150-b87e-4b5e-9559-8449b2a5d526 -->
@@ -37,7 +37,7 @@ Think of a snapshot as Mama photocopying the ledger binder's table of contents: 
 ## Where we stopped
 <!-- bite: c20c910b-8570-40d3-a14e-7d0d821fdb22 -->
 
-Lesson 07 ended with a returning node owing repair on 3 of 5 modelled ranges, and replicas proved unable to undo anything: each applied every write during the outage, including mistakes. This lesson builds the way back on the lesson 06 menu files, first as a snapshot, then as incrementals, then as a replacement node streaming its arc.
+[[databases/engines/cassandra/07-replication-and-scaling|Lesson 07]] ended with a returning node owing repair on 3 of 5 modelled ranges, and replicas proved unable to undo anything: each applied every write during the outage, including mistakes. This lesson builds the way back on the [[databases/engines/cassandra/06-how-it-stores-data|lesson 06]] menu files, first as a snapshot, then as incrementals, then as a replacement node streaming its arc.
 
 ## Terms used in this lesson
 <!-- bite: 175b3004-fd9a-4d97-94d5-36d44e7f7832 -->
@@ -69,14 +69,14 @@ With incremental backups enabled in the node configuration, every flush copies i
 ## 3. Restore and replace: put files back, stream what is missing
 <!-- bite: 6bf8b7b1-f20c-40fe-ac95-943fadcb61de -->
 
-Restoring files onto a node means placing snapshot SSTables into the table's data directory with the node stopped or the table drained, then starting the node and letting it serve and repair. Replacing a dead node entirely is lesson 07's streaming run as recovery: a fresh node with the dead node's ranges, or a bootstrap into the ring, streams its arcs from surviving replicas, counted in worked example 4, then repairs before its copies are trusted. Deleting the dead node's identity carelessly, or reusing its address while the cluster still gossips about it, is how half-replaced nodes confuse the ring; the live run records the exact `nodetool` sequence on 5.0, and this lesson teaches the accounting and the order, labelled modelled.
+Restoring files onto a node means placing snapshot SSTables into the table's data directory with the node stopped or the table drained, then starting the node and letting it serve and repair. Replacing a dead node entirely is [[databases/engines/cassandra/07-replication-and-scaling|lesson 07]]'s streaming run as recovery: a fresh node with the dead node's ranges, or a bootstrap into the ring, streams its arcs from surviving replicas, counted in worked example 4, then repairs before its copies are trusted. Deleting the dead node's identity carelessly, or reusing its address while the cluster still gossips about it, is how half-replaced nodes confuse the ring; the live run records the exact `nodetool` sequence on 5.0, and this lesson teaches the accounting and the order, labelled modelled.
 
 ## Worked example 1: what a snapshot links
 <!-- bite: acde61b8-c6f9-4a8a-bf19-9e76ffff3261 -->
 
 **Formula.** Snapshot data bytes on the node at link time $=$ sum of live SSTable bytes, counted once because hard links share the same file data. New data bytes $= 0$ aside from directory metadata.
 
-**Knowns:** the modelled menu table holds two SSTables from lesson 06, 300 and 240 modelled bytes.
+**Knowns:** the modelled menu table holds two SSTables from [[databases/engines/cassandra/06-how-it-stores-data|lesson 06]], 300 and 240 modelled bytes.
 
 **Want:** files linked, total bytes the copy off the node must carry, and new data bytes at link time $= ?$
 
@@ -130,14 +130,14 @@ Recovery time is those seconds plus reading files back, streaming missing ranges
 
 **Formula.** Units streamed $=$ ring share taken over $\times$ total data units, for one copy received. A 200 of 1000 token arc is one fifth of the ring.
 
-**Knowns:** the modelled five-node ring pattern from lesson 07, scaled to 1000 modelled data units. A replacement takes over one 200-token range.
+**Knowns:** the modelled five-node ring pattern from [[databases/engines/cassandra/07-replication-and-scaling|lesson 07]], scaled to 1000 modelled data units. A replacement takes over one 200-token range.
 
 **Want:** share of the ring, and units streamed for that range $= ?$
 
 ## Worked example 4 continued: streaming a replacement node's arc
 <!-- bite: fc652602-0f98-4466-b3c8-810b9d9bef74 -->
 
-**Put in the values:** share $= 200 / 1000 = \mathbf{1/5}$ of the ring. Units streamed $= 200 / 1000 \times 1000 = \mathbf{200}$ modelled data units, received once as the replacement's copy, from whichever surviving replicas hold those partitions. After streaming, repair verifies the copy cell by cell against the range's other replicas, lesson 07's obligation arriving on schedule. The model counts one range; a real vnode replacement streams many small ranges averaging to the same share.
+**Put in the values:** share $= 200 / 1000 = \mathbf{1/5}$ of the ring. Units streamed $= 200 / 1000 \times 1000 = \mathbf{200}$ modelled data units, received once as the replacement's copy, from whichever surviving replicas hold those partitions. After streaming, repair verifies the copy cell by cell against the range's other replicas, [[databases/engines/cassandra/07-replication-and-scaling|lesson 07]]'s obligation arriving on schedule. The model counts one range; a real vnode replacement streams many small ranges averaging to the same share.
 
 ![A modelled replacement node streams 200 of 1000 data units to take over one fifth of the ring.](images/cass-08-replacement.svg)
 
@@ -149,7 +149,7 @@ Recovery time is those seconds plus reading files back, streaming missing ranges
 3. **Letting incremental files accumulate without retention.** Every flushed file is carried off forever unless expired deliberately. Disk fills, then flushes fail, then the lesson returns as an outage.
 4. **Treating the restore floor as the recovery time.** Copying is the floor; streaming and repair sit on top, worked example 3.
 5. **Replacing a node while the ring still gossips about the corpse.** Decide the dead node's identity handling first, then stream. Half-replaced nodes confuse membership for everyone.
-6. **Never restoring.** A backup procedure that has not produced a counts-checked restore is a hypothesis. Practice restores count rows, exactly as lesson 06 counted entries.
+6. **Never restoring.** A backup procedure that has not produced a counts-checked restore is a hypothesis. Practice restores count rows, exactly as [[databases/engines/cassandra/06-how-it-stores-data|lesson 06]] counted entries.
 
 ## Limits: where recovery bends
 <!-- bite: 0fef611d-9d36-4018-b87a-5c48683ec778 -->
@@ -206,7 +206,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Model answer: repair of the streamed ranges against the surviving replicas, lesson 07's obligation, plus a counts-checked read of restored rows. Streaming delivers copies; repair verifies them.
+   Model answer: repair of the streamed ranges against the surviving replicas, [[databases/engines/cassandra/07-replication-and-scaling|lesson 07]]'s obligation, plus a counts-checked read of restored rows. Streaming delivers copies; repair verifies them.
    </details>
 
 ## Check your understanding: worked problems
@@ -281,4 +281,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: eebca41d-11de-46cb-81b4-1d937aa58854 -->
 
-**Level:** Intermediate. Lesson 08 of the Cassandra subject. Covers `nodetool snapshot` hard-link accounting at 540 modelled bytes, incremental backups at 720 modelled bytes per cycle, a restore floor of 200 modelled seconds for 50 GB at 250 MB per second, and node replacement streaming a 200-of-1000 arc followed by repair. Folded in part from the durability vocabulary of [[databases/29-durability-and-recovery-1|Durability and Recovery]]; Cassandra-specific snapshot and incremental mechanics are this lesson's own. **Written, not run:** no snapshot, incremental copy or node replacement was executed on a server while writing; command spellings and output shapes are queued for the live run to confirm against 5.0, and every size is a Python model asserted in the diagram script.
+**Level:** Intermediate. Part of the Cassandra subject. Covers `nodetool snapshot` hard-link accounting at 540 modelled bytes, incremental backups at 720 modelled bytes per cycle, a restore floor of 200 modelled seconds for 50 GB at 250 MB per second, and node replacement streaming a 200-of-1000 arc followed by repair. Folded in part from the durability vocabulary of [[databases/29-durability-and-recovery-1|Durability and Recovery]]; Cassandra-specific snapshot and incremental mechanics are this lesson's own. **Written, not run:** no snapshot, incremental copy or node replacement was executed on a server while writing; command spellings and output shapes are queued for the live run to confirm against 5.0, and every size is a Python model asserted in the diagram script.

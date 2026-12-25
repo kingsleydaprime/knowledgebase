@@ -188,6 +188,6 @@ You can turn pixels into tiles and back, and say what the map answers outside it
 ## About this lesson
 <!-- bite: 9075f294-0a06-436f-95aa-d8f21efe4635 -->
 
-- **Level:** beginner. Core lesson 7 of [[game-development/index|Game Development]].
+- **Level:** beginner. A core lesson of [[game-development/index|Game Development]].
 - **Checked:** the level, the tile and pixel conversions and Ada's start (38, 228) are asserted by `scripts/diagrams/gamedev.py`; the level file is [`game-development/data/level1.txt`](https://raw.githubusercontent.com/kingsleydaprime/knowledgebase/main/game-development/data/level1.txt).
 - **Written:** 2026-12-09.

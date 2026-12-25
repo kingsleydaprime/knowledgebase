@@ -85,8 +85,8 @@ The US Bureau of Labor Statistics doesn't count embedded or mechatronics enginee
 <!-- bite: 02828567-2c4d-472d-9d95-9cf3ab4decd3 -->
 
 1. **More devices get a chip.** Meters, inverters, vehicles, farm equipment and medical devices all keep adding sensors, connectivity and code.
-2. **Electric vehicles and clean energy** are full of embedded systems (lesson 22).
-3. **Robots** (lesson 18) are mechatronics.
+2. **Electric vehicles and clean energy** are full of embedded systems ([[tech-careers/22-climate-tech-engineer|lesson 22]]).
+3. **Robots** ([[tech-careers/18-robotics-engineer|lesson 18]]) are mechatronics.
 4. **AI at the edge**: small AI models now run on cheap chips inside devices, which needs people who understand both.
 
 And this work is harder to automate: you can't ship firmware for a medical device without someone who understands the physics and takes responsibility for it.
@@ -210,7 +210,7 @@ You can explain an embedded system, tell embedded and mechatronics engineers apa
 ## About this lesson
 <!-- bite: 365d40b9-9a5d-41fa-bc82-29dfed80b214 -->
 
-- **Level:** beginner. Lesson 17 of [[tech-careers/index|Tech Careers]].
+- **Level:** beginner. Part of [[tech-careers/index|Tech Careers]].
 - **Sources:** US Bureau of Labor Statistics, *Occupational Outlook Handbook*, 2025–35 edition: [Mechanical Engineers](https://www.bls.gov/ooh/architecture-and-engineering/mechanical-engineers.htm) (11%), [Electrical and Electronics Engineers](https://www.bls.gov/ooh/architecture-and-engineering/electrical-and-electronics-engineers.htm) (electrical 10%, electronics 4%; all engineers 8%, all occupations 3%), [Computer Hardware Engineers](https://www.bls.gov/ooh/architecture-and-engineering/computer-hardware-engineers.htm) (9%). Checked 2026-12-09.
 - **Not checked:** Nigerian salary figures; none quoted. No official count of "embedded engineer" or "mechatronics engineer" as job titles.
 - **Pictures:** made by `scripts/diagrams/careers.py`; the normal day is an illustration, not survey data.

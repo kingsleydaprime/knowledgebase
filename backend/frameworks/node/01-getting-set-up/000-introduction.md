@@ -41,11 +41,11 @@ Where the analogy stops: a supply does not decide what you plug in. Below every 
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Node can be a web server on its own.** It hands you each request, and you read the address and method yourself to decide what runs (lessons 002 and 003).
-2. **You build middleware yourself.** A middleware is just a function that wraps a handler, doing its work before or after it (lesson 004).
-3. **Check what comes in before you trust it.** Every request body is checked at the door, so the rest of the code only ever sees a well-formed order (lessons 007 and 008).
-4. **Errors get one shape.** However something fails, the caller gets the same kind of error reply with the right status code (lessons 009 to 011).
-5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 016 and 017).
+1. **Node can be a web server on its own.** It hands you each request, and you read the address and method yourself to decide what runs ([[backend/frameworks/node/02-the-core-backend/002-what-node-is-and-a-first-app|lesson 002]] and [[backend/frameworks/node/02-the-core-backend/003-routing|lesson 003]]).
+2. **You build middleware yourself.** A middleware is just a function that wraps a handler, doing its work before or after it ([[backend/frameworks/node/02-the-core-backend/004-middleware|lesson 004]]).
+3. **Check what comes in before you trust it.** Every request body is checked at the door, so the rest of the code only ever sees a well-formed order ([[backend/frameworks/node/02-the-core-backend/007-validation-1|lesson 007]] and [[backend/frameworks/node/02-the-core-backend/008-validation-2|lesson 008]]).
+4. **Errors get one shape.** However something fails, the caller gets the same kind of error reply with the right status code ([[backend/frameworks/node/02-the-core-backend/009-errors-1|lesson 009]] to [[backend/frameworks/node/02-the-core-backend/011-error-handling|lesson 011]]).
+5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment ([[backend/frameworks/node/02-the-core-backend/016-transactions-and-isolation-1|lesson 016]] and [[backend/frameworks/node/02-the-core-backend/017-transactions-and-isolation-2|lesson 017]]).
 
 ## What you'll learn in this subject
 <!-- bite: c220f398-238b-49a1-b2ff-60ec58250e4d -->

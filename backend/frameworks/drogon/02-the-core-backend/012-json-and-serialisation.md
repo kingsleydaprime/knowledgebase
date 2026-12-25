@@ -9,7 +9,7 @@ id: 4ab84d28-4274-429d-bca6-8e45e7a10991
 ## Before you start
 <!-- bite: 449c9a41-d7a6-497a-9af6-35c22ee4049e -->
 
-You should already have the uniform API from lesson 011: every JSON success enveloped, every matched failure a problem, validation parses at the door, and the pin at $8$ — with every mapping in the project already hand-written across lessons 004–011 and never yet inventoried as a whole.
+You should already have the uniform API from [[backend/frameworks/drogon/02-the-core-backend/011-errors-2|lesson 011]]: every JSON success enveloped, every matched failure a problem, validation parses at the door, and the pin at $8$ — with every mapping in the project already hand-written across [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]]–[[backend/frameworks/drogon/02-the-core-backend/011-errors-2|lesson 011]] and never yet inventoried as a whole.
 
 After this lesson you will be able to:
 
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What serialisation is
 <!-- bite: 881eefad-3ee5-4e91-a6b9-39a7d62d0556 -->
 
-**Serialisation is writing your program's values out as JSON text; parsing is reading that text back into values you can trust.** Almost every app sends and receives JSON this way. In this project the writing already happens in two shared helpers (`dishJson`, `problemResponse` and their envelope builders) and the reading in lesson 008's parse functions — this lesson inventories that hand work as one system, weighs the library alternatives against it out loud, and writes down the rules that keep hand parsing safe. No code changes its library in this lesson; one test gains a mapping check, and the decision itself is the deliverable.
+**Serialisation is writing your program's values out as JSON text; parsing is reading that text back into values you can trust.** Almost every app sends and receives JSON this way. In this project the writing already happens in two shared helpers (`dishJson`, `problemResponse` and their envelope builders) and the reading in [[backend/frameworks/drogon/02-the-core-backend/008-validation-1|lesson 008]]'s parse functions — this lesson inventories that hand work as one system, weighs the library alternatives against it out loud, and writes down the rules that keep hand parsing safe. No code changes its library in this lesson; one test gains a mapping check, and the decision itself is the deliverable.
 
 ## Think of it like this
 <!-- bite: 2ee55b7d-44f1-4575-b60e-d0b5f52986ed -->
@@ -33,11 +33,11 @@ Think of the kitchen tickets. Somebody must write each order down in the dining 
 ## Where we stopped
 <!-- bite: 8be05567-ba2b-4ace-b551-9c6fb6c7b368 -->
 
-Remember lessons 004–011? Every endpoint already maps by hand, and the project runs on Drogon's bundled JSON values — the `Json::Value` the handlers build with bracket assignments and read with `asString()` and friends. Three facts now stand together:
+Remember [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]]–[[backend/frameworks/drogon/02-the-core-backend/011-errors-2|lesson 011]]? Every endpoint already maps by hand, and the project runs on Drogon's bundled JSON values — the `Json::Value` the handlers build with bracket assignments and read with `asString()` and friends. Three facts now stand together:
 
 1. `dishJson` writes $4$ named fields; `problemResponse` writes $6$ (plus validation's seventh) — every assignment spelled by a person.
-2. Lesson 008's parses read each field back by name, guarded by type checks, in the mirror image of the writers.
-3. No library was ever chosen in the open. The JSON type arrived with Drogon in lesson 002 and the hand work grew around it by accretion.
+2. [[backend/frameworks/drogon/02-the-core-backend/008-validation-1|Lesson 008]]'s parses read each field back by name, guarded by type checks, in the mirror image of the writers.
+3. No library was ever chosen in the open. The JSON type arrived with Drogon in [[backend/frameworks/drogon/02-the-core-backend/002-drogon|lesson 002]] and the hand work grew around it by accretion.
 
 This lesson makes the choice deliberate, inventories the cost, and prices the famous workarounds on their merits — the same weighing the subject's earlier reference note on this topic already carried, now tied to the project that actually pays them.
 
@@ -45,7 +45,7 @@ This lesson makes the choice deliberate, inventories the cost, and prices the fa
 <!-- bite: 7116d1ad-4319-441c-933c-e4d0d20d67a5 -->
 
 1. **Serialisation**: Turning program values into JSON (or another wire format) for sending or saving. Here: a `Dish` struct becoming a JSON object with named fields.
-2. **Parsing**: Turning received JSON text back into values. Here: a request body becoming a `NewDish` only through lesson 008's guarded reads.
+2. **Parsing**: Turning received JSON text back into values. Here: a request body becoming a `NewDish` only through [[backend/frameworks/drogon/02-the-core-backend/008-validation-1|lesson 008]]'s guarded reads.
 3. **Reflection**: A language feature letting the program inspect its own types — field names, types, order — at compile time or runtime. C++ has none usable yet; every other stack in this vault derives its mappings from it.
 4. **Hand-written mapping**: Field assignments spelled out by a person — `json["priceNaira"] = dish.priceNaira;` — with no generator between the struct and the wire.
 5. **Discarded parse**: A parse that failed without throwing, handing back a sentinel the caller must check before trusting anything. The safe way to read untrusted text when the parser's throwing variant would crash the handler.
@@ -70,14 +70,14 @@ grep -c 'json\["' src/shared/Responses.h
 grep -n 'json\["' src/shared/Responses.h
 ```
 
-Predict before running: `dishJson` writes $4$ dish fields (`id`, `name`, `priceNaira`, `available`), the envelope builders write `data` and `meta.count` ($2$ more seats), and `problemResponse` writes its $6$ fields plus `errors` when present. The greps turn "we map by hand" from a slogan into a count a reader can re-run — and the count is the inventory lesson 012 exists to produce. Read the writer and lesson 008's reader side by side once: the parse checks exactly the field names the writer emits, in the opposite direction. That symmetry is the whole hand system — two spelled lists that must agree, with nothing but tests keeping them agreed.
+Predict before running: `dishJson` writes $4$ dish fields (`id`, `name`, `priceNaira`, `available`), the envelope builders write `data` and `meta.count` ($2$ more seats), and `problemResponse` writes its $6$ fields plus `errors` when present. The greps turn "we map by hand" from a slogan into a count a reader can re-run — and the count is the inventory lesson 012 exists to produce. Read the writer and [[backend/frameworks/drogon/02-the-core-backend/008-validation-1|lesson 008]]'s reader side by side once: the parse checks exactly the field names the writer emits, in the opposite direction. That symmetry is the whole hand system — two spelled lists that must agree, with nothing but tests keeping them agreed.
 
 **Done when** your notes hold the three counts ($4$ dish fields, $6$ problem fields, $1$ validation extra) with the grep output beside them, and you can point at the one place each list lives.
 
 ## Step 2: staying with Drogon's JSON, out loud
 <!-- bite: 7ef23ef9-b08e-46eb-a3d4-f58763910222 -->
 
-The decision, stated against its alternatives rather than inherited by accretion. **This project stays on Drogon's bundled JSON values** — the type lessons 004–011 already use everywhere — and does not adopt a second JSON library. The reasons, in order:
+The decision, stated against its alternatives rather than inherited by accretion. **This project stays on Drogon's bundled JSON values** — the type [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]]–[[backend/frameworks/drogon/02-the-core-backend/011-errors-2|lesson 011]] already use everywhere — and does not adopt a second JSON library. The reasons, in order:
 
 1. The hand work is identical either way. A macro-listed mapping (the next section's `NLOHMANN_DEFINE_TYPE_NON_INTRUSIVE`) still spells every field by name, twice if the shape changes — the person still pays per field, now with a macro invocation to maintain beside the struct.
 2. The current mappings already work through the whole arc: writers in `Responses.h`, readers guarded in `MenuSchemas.cpp`, problems and envelopes included. Switching libraries now would rewrite $4 + 6 + 1$ spelled assignments to arrive at the same spelled assignments in different syntax.
@@ -86,7 +86,7 @@ The decision, stated against its alternatives rather than inherited by accretion
 
 The first two reasons stand weighed; the third — the install record a new library would reopen — finishes the decision.
 
-3. A new dependency is a new install fact for every learner's machine — the check-and-record discipline of lesson 001 would have to be reopened for a library this subject does not otherwise need.
+3. A new dependency is a new install fact for every learner's machine — the check-and-record discipline of [[backend/frameworks/drogon/01-getting-set-up/001-installing-and-setting-up-drogon|lesson 001]] would have to be reopened for a library this subject does not otherwise need.
 
 Speed libraries change the calculus only where parsing is the hot path; Mama Put's menu is not that place, and the data lessons will say so with measurements if it ever becomes one. The decision is revisited the day a measured hot path or a second wire format demands it — in the open, in that lesson, not silently here.
 **Done when** your notes hold the three reasons in your own words, and `CMakeLists.txt` is unchanged by this lesson — the decision's proof is the absence of a new link line.
@@ -158,7 +158,7 @@ Three things that bite:
 
 nlohmann is not the fastest. For hot paths, **simdjson** parses at gigabytes per second (and is read-only), or **RapidJSON** for a balance. Boost.JSON is a good middle option with allocator control.
 
-Project translation, stated once: Drogon's JSON values carry the same three teeth — a missing-key read and a wrong-type conversion are the handler bugs lesson 008's guards exist to prevent — which is why the safe-parse rules below are written against this project's types, not the weighed alternative's.
+Project translation, stated once: Drogon's JSON values carry the same three teeth — a missing-key read and a wrong-type conversion are the handler bugs [[backend/frameworks/drogon/02-the-core-backend/008-validation-1|lesson 008]]'s guards exist to prevent — which is why the safe-parse rules below are written against this project's types, not the weighed alternative's.
 
 ## The reflection situation
 <!-- bite: ba41e30f-201d-4ed5-b828-df6181b0d4d0 -->
@@ -221,7 +221,7 @@ The failure mode step 1's inventory exposes has a mechanical guard: assert the w
 
 The test stands written; its reach — and the two things it cannot reach — are stated here.
 
-The test proves today's mapping complete — $4$ keys for $4$ fields — and, more importantly, it fails the day a fifth field joins `Dish` without joining `dishJson`: the count moves $5 - 4 = 1$ short and the build goes red at the test, not at a user's missing field. It cannot prove the *parser* agrees (lesson 008's parse checks are the other half, already in the same target), and it cannot prove a future field was remembered in the problem helper — counts guard shape, reviews guard intent, and both are stated rather than one dressed as the other.
+The test proves today's mapping complete — $4$ keys for $4$ fields — and, more importantly, it fails the day a fifth field joins `Dish` without joining `dishJson`: the count moves $5 - 4 = 1$ short and the build goes red at the test, not at a user's missing field. It cannot prove the *parser* agrees ([[backend/frameworks/drogon/02-the-core-backend/008-validation-1|lesson 008]]'s parse checks are the other half, already in the same target), and it cannot prove a future field was remembered in the problem helper — counts guard shape, reviews guard intent, and both are stated rather than one dressed as the other.
 
 **Done when** the test target builds and runs green with the mapping check, and your notes state the guarded counts ($4$ keys, $4$ fields, $0$ missing) beside the unguarded one they cannot reach.
 
@@ -281,7 +281,7 @@ The derivation as a picture, so this recount and the steps cannot drift apart.
 ## Validation
 <!-- bite: 7d2b234a-bbfd-4ecf-ac9f-c2999cde04be -->
 
-There's no Pydantic, no `validator` tags, no Bean Validation. You write it — as lesson 008 already does in this project, with `Parsed<T>` in C++20 dress rather than the C++23 factory below:
+There's no Pydantic, no `validator` tags, no Bean Validation. You write it — as [[backend/frameworks/drogon/02-the-core-backend/008-validation-1|lesson 008]] already does in this project, with `Parsed<T>` in C++20 dress rather than the C++23 factory below:
 
 ```cpp
 struct CreateUser {
@@ -316,7 +316,7 @@ The factory stands shown; its virtue, deliberately kept, is translated to this p
 
 That's worth doing deliberately. The alternative — a plain struct filled in by the parser, validated somewhere later, maybe — is how validation gets skipped on the endpoint nobody reviewed. This project's `Parsed<NewDish>` spends the same virtue differently: the value member stays empty beside any issue, so an invalid shape cannot be *obtained* from the parse even though the struct type itself remains constructible — the guarantee lives in the door, stated here so nobody credits the struct with more than it carries.
 
-`std::expected` is C++23. Before it, `tl::expected` or a `std::variant<T, Error>` — and, in this project, the C++20 `Parsed<T>` of lesson 008. → [[languages/05-cpp/12-exceptions-and-error-handling|Exceptions and Error Handling]]
+`std::expected` is C++23. Before it, `tl::expected` or a `std::variant<T, Error>` — and, in this project, the C++20 `Parsed<T>` of [[backend/frameworks/drogon/02-the-core-backend/008-validation-1|lesson 008]]. → [[languages/05-cpp/12-exceptions-and-error-handling|Exceptions and Error Handling]]
 
 ## Seeing safe parsing
 <!-- bite: 6368badf-d398-4999-915f-fd9c499a70ad -->
@@ -345,7 +345,7 @@ The borrowing view stands introduced; its two hazards finish the section.
 std::string_view sv = get_body();             // DANGLING if that returns by value
 ```
 
-A view doesn't own. The buffer it points into must outlive it — and in an async handler, "outlive" means across suspension points, where the request buffer may have been recycled. **Copy anything you keep past an `await`.** This is lesson 002's lifetime trap in string form: the handler's by-value `HttpRequestPtr` keeps the request alive across suspension, so a view into *that* request's buffer is safe for the handler's own frame — and unsafe the moment it is stored in a longer-lived object or captured into a lambda that outlives the handler.
+A view doesn't own. The buffer it points into must outlive it — and in an async handler, "outlive" means across suspension points, where the request buffer may have been recycled. **Copy anything you keep past an `await`.** This is [[backend/frameworks/drogon/02-the-core-backend/002-drogon|lesson 002]]'s lifetime trap in string form: the handler's by-value `HttpRequestPtr` keeps the request alive across suspension, so a view into *that* request's buffer is safe for the handler's own frame — and unsafe the moment it is stored in a longer-lived object or captured into a lambda that outlives the handler.
 
 And a `string_view` is **not NUL-terminated**, so `.data()` cannot be passed to a C API expecting a C string. `std::string(sv)` when you need one.
 
@@ -379,36 +379,36 @@ Building a 4GB response in a `std::string` will OOM. The streaming callback keep
 drogon::app().enableGzip(true).enableBrotli(true);
 ```
 
-Frameworks handle this; Beast doesn't. If you're on Beast you implement `Accept-Encoding` parsing and compression yourself, which is another few hundred lines the other stacks give you free. In this project the two calls above are recorded as the chosen shape for the deployment arc to verify on the live package (LIVE entry 172) — spelling first, behaviour second, exactly as lesson 001's records demand.
+Frameworks handle this; Beast doesn't. If you're on Beast you implement `Accept-Encoding` parsing and compression yourself, which is another few hundred lines the other stacks give you free. In this project the two calls above are recorded as the chosen shape for the deployment arc to verify on the live package (LIVE entry 172) — spelling first, behaviour second, exactly as [[backend/frameworks/drogon/01-getting-set-up/001-installing-and-setting-up-drogon|lesson 001]]'s records demand.
 
 ## The C++ in this lesson
 <!-- bite: 03156da3-68c5-42ee-a028-6d58ad380458 -->
 
 1. **Spelled assignments (`json["name"] = dish.name;`)**: The mapping itself. Each line is one field a person vouched for; the count test in step 3 is the only mechanical witness that the vouching was complete.
-2. **Guard-then-read (`isMember` + `isString()` before `asString()`)**: Lesson 008's parse order, restated as the JSON rule: a conversion read on an unchecked value trusts the sender completely. Presence and type first, value second, every field.
-3. **A discarded sentinel (`is_discarded()` in the weighed alternative)**: The non-throwing parse's shape — failure as a checkable value rather than an exception through a coroutine handler. This project's equivalent is lesson 008's `issues` list beside an empty value: same contract, collected instead of discarded.
+2. **Guard-then-read (`isMember` + `isString()` before `asString()`)**: [[backend/frameworks/drogon/02-the-core-backend/008-validation-1|Lesson 008]]'s parse order, restated as the JSON rule: a conversion read on an unchecked value trusts the sender completely. Presence and type first, value second, every field.
+3. **A discarded sentinel (`is_discarded()` in the weighed alternative)**: The non-throwing parse's shape — failure as a checkable value rather than an exception through a coroutine handler. This project's equivalent is [[backend/frameworks/drogon/02-the-core-backend/008-validation-1|lesson 008]]'s `issues` list beside an empty value: same contract, collected instead of discarded.
 ## The C++ in this lesson: continued
 <!-- bite: 21b534b5-6d1a-4b6b-b31c-0ff4e38e269a -->
 
 The last three language points, numbering on from the first half.
 
 4. **`std::string_view` borrowing (`handle(std::string_view body)`)**: A pointer-plus-length into a buffer the caller owns. Safe inside the handler frame that owns the request; a dangling hazard in anything stored or captured beyond it — copy across suspension, always.
-5. **Move-capture into a streaming callback (`[file = std::move(file)]`)**: Lesson 002's ownership fix doing resource duty: the stream lambda owns the file it reads from, so the response it feeds cannot outlive its source.
-6. **Content type as a decision (`application/problem+json`)**: The header is part of the shape lesson 011 finished — clients branch on it. Setting it in the one problem helper, rather than per handler, is what keeps the branch honest.
+5. **Move-capture into a streaming callback (`[file = std::move(file)]`)**: [[backend/frameworks/drogon/02-the-core-backend/002-drogon|Lesson 002]]'s ownership fix doing resource duty: the stream lambda owns the file it reads from, so the response it feeds cannot outlive its source.
+6. **Content type as a decision (`application/problem+json`)**: The header is part of the shape [[backend/frameworks/drogon/02-the-core-backend/011-errors-2|lesson 011]] finished — clients branch on it. Setting it in the one problem helper, rather than per handler, is what keeps the branch honest.
 
 ## Common pitfalls and traps
 <!-- bite: 394608f9-3a24-414c-9dcf-3355db232aec -->
 
 1. **Forgetting a field in the mapping.** The output simply lacks it; nothing errors. Step 3's key-count test converts the silent omission into a red build — add the field to the struct, watch the test fail, then spell the assignment.
-2. **Reading a missing key as a value.** Bracket reads on absent keys and unchecked conversions trust the sender's shape. Guard presence and type first (lesson 008), or the parse is decoration.
+2. **Reading a missing key as a value.** Bracket reads on absent keys and unchecked conversions trust the sender's shape. Guard presence and type first ([[backend/frameworks/drogon/02-the-core-backend/008-validation-1|lesson 008]]), or the parse is decoration.
 3. **Adopting a library to avoid spelling fields.** Macro lists still spell them, with a second list to keep in step. The saving is syntax, not attention — step 2's decision prices it honestly.
 ## Common pitfalls and traps: continued
 <!-- bite: 7909b238-6f46-4fc7-95f2-754df2d90730 -->
 
 The remaining pitfalls, numbering on from the first half.
 
-4. **Keeping a `string_view` past its buffer.** A view into a temporary or a recycled request buffer dangles exactly as lesson 002's captured reference did. Copy what outlives the handler's frame.
-5. **Expecting reflection to arrive by upgrading.** Static reflection is C++26, not usable today (section above). Code written against it now is code that does not compile on any recorded toolchain in lesson 001.
+4. **Keeping a `string_view` past its buffer.** A view into a temporary or a recycled request buffer dangles exactly as [[backend/frameworks/drogon/02-the-core-backend/002-drogon|lesson 002]]'s captured reference did. Copy what outlives the handler's frame.
+5. **Expecting reflection to arrive by upgrading.** Static reflection is C++26, not usable today (section above). Code written against it now is code that does not compile on any recorded toolchain in [[backend/frameworks/drogon/01-getting-set-up/001-installing-and-setting-up-drogon|lesson 001]].
 6. **Buffering an unbounded response.** A `std::string` that grows with the data is an outage at export scale. Stream with constant memory when the size stops being countable — the decision is recorded in Response building before it is needed.
 
 ## Check your understanding
@@ -465,7 +465,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The view borrows the request buffer, which the next handler may never see alive — the buffer can be recycled once this handler's frame ends. Copy into an owning `std::string` anything kept past the handler, exactly lesson 002's rule for captured locals.
+   The view borrows the request buffer, which the next handler may never see alive — the buffer can be recycled once this handler's frame ends. Copy into an owning `std::string` anything kept past the handler, exactly [[backend/frameworks/drogon/02-the-core-backend/002-drogon|lesson 002]]'s rule for captured locals.
 
    </details>
 
@@ -517,7 +517,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The second. Lesson 001's discipline forbids building on a spelling no recorded toolchain accepted; reflection closes the gap when it is usable, and the hand system it replaces is inventoried here so the replacement can be measured against $13$ spelled names.
+   The second. [[backend/frameworks/drogon/01-getting-set-up/001-installing-and-setting-up-drogon|Lesson 001]]'s discipline forbids building on a spelling no recorded toolchain accepted; reflection closes the gap when it is usable, and the hand system it replaces is inventoried here so the replacement can be measured against $13$ spelled names.
 
    </details>
 
@@ -576,7 +576,7 @@ In this project the summary is spent as step 2's decision: the hand lists stay, 
 ## Tradeoffs, limits and extensions
 <!-- bite: 69630760-10b4-43e5-8653-3a390710a9c4 -->
 
-Keeping Drogon's JSON values trades a macro's syntax for the already-working $13$ spelled assignments and an untouched install record, at the cost of paying per-field attention on every new shape — priced now at menu scale ($13$) and re-priced by worked example 1's formula at each resource the subject adds. The count test guards completeness of today's lists and nothing about tomorrow's intent: a field spelled into both struct and mapping can still be wrong in meaning, which no count can see. Compression and streaming spellings are recorded as chosen shapes for the deployment arc's live verification rather than asserted here, following lesson 001's discipline — the subject's claims stay where its evidence is.
+Keeping Drogon's JSON values trades a macro's syntax for the already-working $13$ spelled assignments and an untouched install record, at the cost of paying per-field attention on every new shape — priced now at menu scale ($13$) and re-priced by worked example 1's formula at each resource the subject adds. The count test guards completeness of today's lists and nothing about tomorrow's intent: a field spelled into both struct and mapping can still be wrong in meaning, which no count can see. Compression and streaming spellings are recorded as chosen shapes for the deployment arc's live verification rather than asserted here, following [[backend/frameworks/drogon/01-getting-set-up/001-installing-and-setting-up-drogon|lesson 001]]'s discipline — the subject's claims stay where its evidence is.
 
 ## Before moving on
 <!-- bite: e4cdf31c-2b5c-4adc-be37-4cf093e93433 -->
@@ -600,5 +600,5 @@ But every value those mappings write still lives in a list that dies with the pr
 <!-- bite: e1df11af-3830-43d4-8fa2-27901def9a72 -->
 
 - **Not run against real Drogon yet:** the inventory greps, the mapping count test and the compression spellings are written-not-run in this subject's chosen shapes, modelled in `scripts/diagrams/drogon_batch2.py` (dish fields $4$, problem fields $6$ and $7$ with validation, total spelled seats $4 + 6 + 1 + 2 = 13$, forgotten-field shortfall $5 - 4 = 1$, pin $8$, files $18$), asserted there before drawing, not observed framework behaviour. The nlohmann/simdjson/Boost fragments above are the subject's earlier reference note's weighed alternatives, labelled as not adopted in step 2; no library was installed to check them. First real compile of the mapping test and the gzip/brotli spelling is LIVE entry 172, extended with this batch's items.
-- **Level:** Intermediate. Lesson 012 of [[backend/frameworks/drogon/index|Drogon]]: hand-written JSON mappings inventoried, the library decision stated, safe parsing, and the reflection gap priced.
-- **Sources:** this lesson's pre-existing reference note on JSON and serialisation (headings and bite ids preserved verbatim above: why this is a whole note, nlohmann/json, the reflection situation, validation, strings and zero-copy, response building, compression, the summary — bodies retained with project decisions and counts added around them), lessons 004–011's mappings as they stand, and lesson 003's decision paragraph this lesson extends.
+- **Level:** Intermediate. Part of [[backend/frameworks/drogon/index|Drogon]]: hand-written JSON mappings inventoried, the library decision stated, safe parsing, and the reflection gap priced.
+- **Sources:** this lesson's pre-existing reference note on JSON and serialisation (headings and bite ids preserved verbatim above: why this is a whole note, nlohmann/json, the reflection situation, validation, strings and zero-copy, response building, compression, the summary — bodies retained with project decisions and counts added around them), [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]]–[[backend/frameworks/drogon/02-the-core-backend/011-errors-2|lesson 011]]'s mappings as they stand, and [[backend/frameworks/drogon/02-the-core-backend/003-when-to-choose-cpp|lesson 003]]'s decision paragraph this lesson extends.

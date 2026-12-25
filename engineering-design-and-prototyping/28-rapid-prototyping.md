@@ -24,7 +24,7 @@ The study desk went from cardboard to "3D printed or CNC cut". But what do those
 
 Before rapid prototyping, making one test part meant a skilled machinist working from a drawing for days, or making a mould that cost a fortune. Now you draw the part in CAD, send the file to a machine, and the machine makes it. That's the "rapid": no tooling, no waiting, and you can change the design and print again the same day.
 
-That speed is what makes the design loop from lesson 2 cheap to go round.
+That speed is what makes the design loop from [[engineering-design-and-prototyping/02-the-design-process|lesson 2]] cheap to go round.
 
 ## Additive and subtractive manufacturing
 <!-- bite: 4e4d2d04-4824-4088-b1ce-9e08cbac2aee -->
@@ -79,7 +79,7 @@ For the study desk stand: it's made of flat bamboo panels, so laser cutting plyw
 ## Prototypes versus production
 <!-- bite: d016959e-f114-4869-9cab-95e53ef22fb4 -->
 
-A rapid prototype is usually not how the real product will be made. One 3D printed bottle cap is cheap; a million of them would take forever. For a million, you'd use injection moulding. Rapid prototyping is for making *a few* parts fast; production processes are for making *many* parts cheaply. That trade-off is lesson 34, once the design has been checked for failures, safety and performance.
+A rapid prototype is usually not how the real product will be made. One 3D printed bottle cap is cheap; a million of them would take forever. For a million, you'd use injection moulding. Rapid prototyping is for making *a few* parts fast; production processes are for making *many* parts cheaply. That trade-off is [[engineering-design-and-prototyping/34-manufacturing-processes|lesson 34]], once the design has been checked for failures, safety and performance.
 
 ## Common pitfalls
 <!-- bite: d54b3e19-8d79-4596-9e62-7089ca6a92dc -->
@@ -182,6 +182,6 @@ You can explain additive versus subtractive manufacturing, describe three 3D pri
 
 **Level:** Intermediate. **Covers:** additive and subtractive manufacturing, fused deposition modelling, stereolithography, selective laser sintering, CNC machining, laser cutting, and choosing a method.
 
-**Where it sits:** lesson 28 of 42, in part 7 (prototyping and fabrication).
+**Where it sits:** in part 7 (prototyping and fabrication).
 
 **Source:** written from general engineering knowledge; it is not in the SSG 532 lecture notes.

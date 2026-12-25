@@ -4,7 +4,7 @@ id: 397d36d4-6525-406c-9ed8-7e7a884c5a46
 
 # Capstone 1: TillShare Token
 
-**TillShare is MamaTill's shares as a real token — owner-minted, pausable, transferable — assembled from lessons 06 and 07, balances modelled, nothing compiled.**
+**TillShare is MamaTill's shares as a real token — owner-minted, pausable, transferable — assembled from [[languages/15-solidity/06-inheritance-and-libraries|lesson 06]] and [[languages/15-solidity/07-token-standards-in-solidity|lesson 07]], balances modelled, nothing compiled.**
 
 ## Before you start
 <!-- bite: 655ef574-0615-4e71-8aa4-d403126d2b24 -->
@@ -49,7 +49,7 @@ Think of a market stall that issues paper share slips. The stall owner prints th
 
 Independent assembly starts from a fixed spec, so write against this and nothing else:
 
-1. TillShare inherits the role chain from lesson 06 unchanged — owner, pause and reentrancy guard as bases, no slot moved.
+1. TillShare inherits the role chain from [[languages/15-solidity/06-inheritance-and-libraries|lesson 06]] unchanged — owner, pause and reentrancy guard as bases, no slot moved.
 2. Only the owner mints. Anyone may transfer. A paused token transfers nothing.
 3. `transferFrom` spends allowance first and reverts past it, exactly as an ERC-20 spender expects.
 4. Deposits into the till credit the measured delta, never the sent amount.
@@ -59,7 +59,7 @@ Independent assembly starts from a fixed spec, so write against this and nothing
 ## Step 2: Roles inherited, token attached
 <!-- bite: 4b08c6c0-83f3-446d-bef1-304ac8d910a2 -->
 
-The assembly, as a labelled fragment — written, not run. The declaration order follows lesson 06's convention, most base-like first:
+The assembly, as a labelled fragment — written, not run. The declaration order follows [[languages/15-solidity/06-inheritance-and-libraries|lesson 06]]'s convention, most base-like first:
 
 ```solidity
 contract TillShare is ERC20Share, MamaTillRoles {
@@ -69,21 +69,21 @@ contract TillShare is ERC20Share, MamaTillRoles {
 }
 ```
 
-`MamaTillRoles` brings the owner check, the pause switch and the guard from lesson 06 with their slots untouched. `ERC20Share` brings the token behaviour of lesson 07. The order the compiler will linearise is computed in Step 3; the state above is the filling you supply in Practice.
+`MamaTillRoles` brings the owner check, the pause switch and the guard from [[languages/15-solidity/06-inheritance-and-libraries|lesson 06]] with their slots untouched. `ERC20Share` brings the token behaviour of [[languages/15-solidity/07-token-standards-in-solidity|lesson 07]]. The order the compiler will linearise is computed in Step 3; the state above is the filling you supply in Practice.
 
 **Done when** your fragment shows both bases named, and you can say which lesson each base came from.
 
 ## Step 2: Roles inherited, token attached: where `super` lands
 <!-- bite: 7266c596-e637-475d-9e4b-a36c142d0d0c -->
 
-The linearisation, computed by the merge of lesson 06 from this graph:
+The linearisation, computed by the merge of [[languages/15-solidity/06-inheritance-and-libraries|lesson 06]] from this graph:
 
 ```text
 TillShare, MamaTillRoles, GuardedTill, OwnableTill,
 PausableTill, TillCore, ERC20Share, Context
 ```
 
-Eight names, each once. A hook defined in `GuardedTill` that ends with a `super` call therefore reaches `OwnableTill`, the next name in the order — the same landing lesson 06 traced on the diamond alone, now with the token bases behind it. No base appears twice, and the shared `TillCore` state sits in one place only.
+Eight names, each once. A hook defined in `GuardedTill` that ends with a `super` call therefore reaches `OwnableTill`, the next name in the order — the same landing [[languages/15-solidity/06-inheritance-and-libraries|lesson 06]] traced on the diamond alone, now with the token bases behind it. No base appears twice, and the shared `TillCore` state sits in one place only.
 
 **Done when** you can write the order from memory and name the contract a `super` call from `GuardedTill` reaches.
 
@@ -151,7 +151,7 @@ Spend the allowance down before moving balances, revert past it, and let the pau
 ## Step 6: Depositing, measured
 <!-- bite: 2d66a3ab-5845-4a35-8301-d74fdfdafa5f -->
 
-The till side of the assembly, from lesson 07: credit what arrived. The fragment — written, not run — measures the till's own balance around the transfer:
+The till side of the assembly, from [[languages/15-solidity/07-token-standards-in-solidity|lesson 07]]: credit what arrived. The fragment — written, not run — measures the till's own balance around the transfer:
 
 ```solidity
 uint256 before_ = IERC20Share(shareToken).balanceOf(address(this));
@@ -160,7 +160,7 @@ uint256 received = IERC20Share(shareToken).balanceOf(address(this)) - before_;
 credits[msg.sender] += received;
 ```
 
-`safeTransferFrom` is the wrapper of lesson 07, answering tokens that return no value. The credit line uses `received` — worked example 3 shows the $25$ a fee-taking token would otherwise invent.
+`safeTransferFrom` is the wrapper of [[languages/15-solidity/07-token-standards-in-solidity|lesson 07]], answering tokens that return no value. The credit line uses `received` — worked example 3 shows the $25$ a fee-taking token would otherwise invent.
 
 **Done when** your deposit fragment credits `received` and never the sent `amount`, and you can say why both are in the code.
 
@@ -210,7 +210,7 @@ The fragment in Step 6 exists for exactly this $25$.
 ## Worked example 4: the approve race, spent twice
 <!-- bite: ce315bf4-69e0-4559-b0cd-b261d5dca84f -->
 
-Modelled from lesson 07's fourth break, on this token's allowance:
+Modelled from [[languages/15-solidity/07-token-standards-in-solidity|lesson 07]]'s fourth break, on this token's allowance:
 
 1. Ben approves Cara $100$. Before Ben zeroes it, Cara spends the $100$.
 2. Ben's second approval of $100$ lands on the spent allowance, reading $100$ again.
@@ -220,7 +220,7 @@ Modelled from lesson 07's fourth break, on this token's allowance:
 ## The Solidity in this lesson
 <!-- bite: 280ead7e-440e-4023-8929-235dc44ac9b9 -->
 
-1. **Assembly by inheritance**: `TillShare is ERC20Share, MamaTillRoles` — role bases and token base composed in lesson 06's declaration convention, slots unmoved.
+1. **Assembly by inheritance**: `TillShare is ERC20Share, MamaTillRoles` — role bases and token base composed in [[languages/15-solidity/06-inheritance-and-libraries|lesson 06]]'s declaration convention, slots unmoved.
 2. **Computed linearisation**: eight names from `TillShare` to `Context`, with `super` from `GuardedTill` landing on `OwnableTill`.
 3. **Interface discipline**: ERC-20 signatures plus an owner-gated `mint`, selectors computed and commented, never observed.
 4. **Guarded supply growth**: `onlyOwner` on `mint`, supply and balance updated together, `Transfer` emitted from the zero address.
@@ -289,7 +289,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Model answer: `TillShare`, `MamaTillRoles`, `GuardedTill`, `OwnableTill`, `PausableTill`, `TillCore`, `ERC20Share`, `Context`. `super` from `GuardedTill` reaches `OwnableTill`, the next name in the order — inherited from lesson 06, with the token bases behind the role chain.
+   Model answer: `TillShare`, `MamaTillRoles`, `GuardedTill`, `OwnableTill`, `PausableTill`, `TillCore`, `ERC20Share`, `Context`. `super` from `GuardedTill` reaches `OwnableTill`, the next name in the order — inherited from [[languages/15-solidity/06-inheritance-and-libraries|lesson 06]], with the token bases behind the role chain.
 
    </details>
 
@@ -365,7 +365,7 @@ mama-till/
 └── test/MamaTill.t.sol ← lesson 10: suite spec — units, fuzz round trip, solvency invariants, pinned fork; written, not run
 ```
 
-TillShare gained its own ledger in this lesson; the deposit fragment of lesson 07 is the same file, grown into the token it was depositing.
+TillShare gained its own ledger in this lesson; the deposit fragment of [[languages/15-solidity/07-token-standards-in-solidity|lesson 07]] is the same file, grown into the token it was depositing.
 
 ## Tradeoffs, limits and extensions
 <!-- bite: 3469b74e-6648-473c-a436-70e76e95c9be -->

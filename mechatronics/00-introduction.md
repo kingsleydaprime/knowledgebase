@@ -98,10 +98,10 @@ Done when you can summarise this subject in your own words: what mechatronics is
 <!-- bite: 146c45f8-7ee0-456c-8810-81ddad425fea -->
 
 - [[mechatronics/index|Mechatronics]] — the subject index, with the full section order, checkpoints and exams.
-- [[mechatronics/01-what-mechatronics-is|01 — What Mechatronics Is]] — lesson 01, where the subject proper begins.
+- [[mechatronics/01-what-mechatronics-is|01 — What Mechatronics Is]] — [[mechatronics/01-what-mechatronics-is|lesson 01]], where the subject proper begins.
 
 ## About this lesson
 <!-- bite: 3ac80cc4-3bbd-4c5c-b94b-1c89058b469f -->
 
 - **Level:** Beginner. It covers what mechatronics is, the section route, and the mathematics to have ready.
-- **Sources:** the [[mechatronics/index|subject index]] and lesson 01. Read this first, then lesson 01.
+- **Sources:** the [[mechatronics/index|subject index]] and [[mechatronics/01-what-mechatronics-is|lesson 01]]. Read this first, then [[mechatronics/01-what-mechatronics-is|lesson 01]].

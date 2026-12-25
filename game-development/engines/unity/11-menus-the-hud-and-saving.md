@@ -9,7 +9,7 @@ id: 6529fc4c-ae0b-419b-a221-54a1ad7f01f7
 ## Before you start
 <!-- bite: dce00f2e-12e4-40e5-a411-a19117e6f434 -->
 
-You have lesson 10's game: it starts playing immediately, hurts log to the Console, and there is no way to finish a run except closing the game. [[game-development/16-game-states-and-menus|Core lesson 16]] designed these screens as a state machine, and [[game-development/17-saving-progress|core lesson 17]] the versioned save; this lesson builds both.
+You have [[game-development/engines/unity/10-sound-and-volume|lesson 10]]'s game: it starts playing immediately, hurts log to the Console, and there is no way to finish a run except closing the game. [[game-development/16-game-states-and-menus|Core lesson 16]] designed these screens as a state machine, and [[game-development/17-saving-progress|core lesson 17]] the versioned save; this lesson builds both.
 
 After this lesson you will be able to:
 
@@ -109,7 +109,7 @@ In `LevelBuilder`, add the event and an `F` branch beside `G` and `*` in the pla
                 }
 ```
 
-with the small helper (the same solid-texture trick as lesson 02, kept in one place now):
+with the small helper (the same solid-texture trick as [[game-development/engines/unity/02-your-first-scene|lesson 02]], kept in one place now):
 
 ```csharp
     Sprite _solid_sprite(int w, int h, Color32 color)
@@ -132,14 +132,14 @@ Attach `Flag` by code (`AddComponent`) rather than dragging a prefab: the flag i
 ## Step 4: the pause action
 <!-- bite: 48cdcf18-29c7-4818-9092-14479a0fcb30 -->
 
-GameManager creates its own action in code, lesson 05's pattern: `pause`, Button, bindings `<Keyboard>/escape` and `<Keyboard>/p`, enabled in `OnEnable`, disposed in `OnDisable`, with its `performed` callback toggling pause. (The full listing is Step 5; this step is why the toggle works even while `Time.timeScale` is 0 — input callbacks run on the unscaled clock, and GameManager's own `Update` still runs, so the manager can always unpause itself.)
+GameManager creates its own action in code, [[game-development/engines/unity/05-jumping-that-feels-good|lesson 05]]'s pattern: `pause`, Button, bindings `<Keyboard>/escape` and `<Keyboard>/p`, enabled in `OnEnable`, disposed in `OnDisable`, with its `performed` callback toggling pause. (The full listing is Step 5; this step is why the toggle works even while `Time.timeScale` is 0 — input callbacks run on the unscaled clock, and GameManager's own `Update` still runs, so the manager can always unpause itself.)
 
 **Done when** the action exists in code (Step 5 compiles).
 
 ## Step 5: states, HUD and the save file in GameManager
 <!-- bite: d0882fb2-5daf-4466-afb6-5b8be52fc05f -->
 
-Replace `GameManager.cs` with the whole file (lessons 09–10's wiring, plus the state machine):
+Replace `GameManager.cs` with the whole file ([[game-development/engines/unity/09-goats|lesson 09]]–[[game-development/engines/unity/10-sound-and-volume|lesson 10]]'s wiring, plus the state machine):
 
 ```csharp
 using System;
@@ -378,7 +378,7 @@ public class GameManager : MonoBehaviour
 }
 ```
 
-Then drag the Step 1–2 components into GameManager's slots on the `Level` GameObject, and save the scene. One prerequisite from lesson 12's build list arrives early: **`Main` must be in Build Settings** (File → Build Settings → Scenes In Build) or `LoadScene` cannot find it — add it now (Open Scene → Add). (The Godot build's static carried `auto_start` across a scene reload; a C# `static` field does the same job for the same reason: reloads free instances, not the class.)
+Then drag the Step 1–2 components into GameManager's slots on the `Level` GameObject, and save the scene. One prerequisite from [[game-development/engines/unity/12-shipping-rooftop-runner|lesson 12]]'s build list arrives early: **`Main` must be in Build Settings** (File → Build Settings → Scenes In Build) or `LoadScene` cannot find it — add it now (Open Scene → Add). (The Godot build's static carried `auto_start` across a scene reload; a C# `static` field does the same job for the same reason: reloads free instances, not the class.)
 
 Read the pieces that bite. `RestartGame()` reloads the current scene — the clean way to reset every goat and puff — but a reload lands back on the title screen, so the static `_autoStart` carries "just start" across the reload. `Time.timeScale = 1f` before the reload is load-bearing: timeScale is a global that survives the load, so a forgotten reset starts the new run frozen. `SetSelectedGameObject(null)` in `StartGame()` matters: a clicked Start button keeps keyboard selection, and the spacebar that jumps would otherwise also "click" the hidden button. And `SaveGame()` stores only the best score, under an explicit `version` field: [[game-development/17-saving-progress|core lesson 17]]'s rule is that a save from another version is ignored, never crashed on, and `LoadGame()` shows it.
 
@@ -472,5 +472,5 @@ You're done when you can play a full loop — title, run, pause, restart, win at
 <!-- bite: 62b21222-0952-4ec2-95e2-5f66f264dadd -->
 
 - **Not run yet:** written from memory of Unity 6 and not run in the editor, so menu names and editor steps may differ a little between versions. The `JsonUtility`, `Time.timeScale` and `persistentDataPath` calls are Unity 6 API as documented.
-- **Level:** beginner. Lesson 11 of [[game-development/engines/unity/index|Unity]].
+- **Level:** beginner. Part of [[game-development/engines/unity/index|Unity]].
 - **Written:** 2026-12-12.

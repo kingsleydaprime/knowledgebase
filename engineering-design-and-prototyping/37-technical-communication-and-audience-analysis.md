@@ -208,4 +208,4 @@ You can define technical communication, list its characteristics, skills and doc
 
 **Level:** Beginner to intermediate. **Covers:** the definition, characteristics, skills and importance of technical communication; document types; ethics, purpose, context and channel; audience analysis and the four audience types. **Sources:** the GEG 411 lecture notes and the course's past papers.
 
-**Where it sits:** lesson 37 of 42, in part 9 (making it and working as a professional).
+**Where it sits:** in part 9 (making it and working as a professional).

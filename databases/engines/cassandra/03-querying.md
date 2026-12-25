@@ -25,7 +25,7 @@ You need:
 ## What querying in Cassandra is
 <!-- bite: d12ed60c-7d5b-44b8-a3fb-544e7825195e -->
 
-Cassandra answers the questions its tables were modelled for and refuses the rest, so how do you read a refusal and tell a partition read from a scan? There is no join, no subquery and no general-purpose optimiser choosing between access paths. The primary key is the access path, which is why lesson 02 designed tables backwards from questions. A statement that asks across partitions without saying so is refused with a filtering warning, and a statement that insists on scanning must say `ALLOW FILTERING` out loud.
+Cassandra answers the questions its tables were modelled for and refuses the rest, so how do you read a refusal and tell a partition read from a scan? There is no join, no subquery and no general-purpose optimiser choosing between access paths. The primary key is the access path, which is why [[databases/engines/cassandra/02-modelling-the-data|lesson 02]] designed tables backwards from questions. A statement that asks across partitions without saying so is refused with a filtering warning, and a statement that insists on scanning must say `ALLOW FILTERING` out loud.
 
 ## Think of it like this
 <!-- bite: 48bb928b-ecd2-4cc8-87e1-267ac0d9d2d9 -->
@@ -37,7 +37,7 @@ Think of each partition as one tray on Mama's board. A good query names the tray
 ## Where we stopped
 <!-- bite: 5c29cf65-9dd3-4c73-bb94-ca6a73e06aa1 -->
 
-Lesson 02 ended with three tables created and seeded in the model, nine events, six dishes and eight orders, each partition counted. This lesson asks those tables their modelled questions, in order, and then asks the questions they were not modelled for, to learn the refusals.
+[[databases/engines/cassandra/02-modelling-the-data|Lesson 02]] ended with three tables created and seeded in the model, nine events, six dishes and eight orders, each partition counted. This lesson asks those tables their modelled questions, in order, and then asks the questions they were not modelled for, to learn the refusals.
 
 ## Terms used in this lesson
 <!-- bite: 93fe4ce9-8650-49d1-8b86-4bf709a0c6c3 -->
@@ -101,7 +101,7 @@ Modelled verdict: refused, because `event_type` is a regular column and the stat
 SELECT * FROM customer_events WHERE event_type = 'placed' ALLOW FILTERING;
 ```
 
-Modelled cost: examines all 9 rows to keep the 3 placed rows. On the teaching seed that is a shrug; on a year of events it is the lesson 09 scan arithmetic. The honest fix for a question asked daily is a table partitioned by event type and day, built in lesson 02's manner.
+Modelled cost: examines all 9 rows to keep the 3 placed rows. On the teaching seed that is a shrug; on a year of events it is the [[databases/engines/cassandra/09-operating-it|lesson 09]] scan arithmetic. The honest fix for a question asked daily is a table partitioned by event type and day, built in [[databases/engines/cassandra/02-modelling-the-data|lesson 02]]'s manner.
 
 Ordering is the third refusal family. `ORDER BY total_naira` on the kitchen board asks for an order the table never stored, because only clustering columns carry a declared sort order. The board answers newest first for free; takings order belongs to a report job reading the partition, not to CQL sorting.
 
@@ -116,7 +116,7 @@ UPDATE menu_by_vendor SET portions_left = 9
 WHERE vendor_id = 'tunde_kitchen' AND dish_id = 'suya-platter';
 ```
 
-Both statements name the full primary key. The `INSERT` is an upsert: running it twice with new portions overwrites the cells, it does not create a duplicate row. `DELETE` likewise needs the partition key and any clustering columns it means to hit; deleting a partition whole is the one statement that needs only the partition key, and it writes a tombstone marker lesson 06 explains.
+Both statements name the full primary key. The `INSERT` is an upsert: running it twice with new portions overwrites the cells, it does not create a duplicate row. `DELETE` likewise needs the partition key and any clustering columns it means to hit; deleting a partition whole is the one statement that needs only the partition key, and it writes a tombstone marker [[databases/engines/cassandra/06-how-it-stores-data|lesson 06]] explains.
 
 ## Worked example 1: Ada, newest first
 <!-- bite: 04968687-2d15-428a-be3f-2a81a2fc5f66 -->
@@ -196,7 +196,7 @@ Both statements name the full primary key. The `INSERT` is an upsert: running it
 <!-- bite: 5445c807-0001-4d79-aab0-e72a97fa304d -->
 
 - **Aggregation is not CQL's job.** Totals over a partition are computed by reading the partition rows, usually in the application or a report job. There is no `GROUP BY` over the cluster to lean on.
-- **No general optimiser.** The server will not save a badly modelled question by choosing a cleverer path. The primary key is the path, and lesson 02 chose it.
+- **No general optimiser.** The server will not save a badly modelled question by choosing a cleverer path. The primary key is the path, and [[databases/engines/cassandra/02-modelling-the-data|lesson 02]] chose it.
 - **Filtered scans have no natural bound.** `ALLOW FILTERING` reads the table segment it must, today 9 rows, at production scale whatever the table holds.
 - **Refusal wording is version-shaped.** The documented shape is taught here and queued for the live run; treat exact sentences as unverified until recorded on 5.0.
 
@@ -265,7 +265,7 @@ Fresh trays, same diagnosis method.
 
    <details><summary>Answer</summary>
 
-   4 rows: Jollof, Beans, Pounded yam and Moi moi sorted by dish identifier, lesson 02.
+   4 rows: Jollof, Beans, Pounded yam and Moi moi sorted by dish identifier, [[databases/engines/cassandra/02-modelling-the-data|lesson 02]].
    </details>
 
 2. <!-- q: open id="a7088e81" -->
@@ -315,7 +315,7 @@ You are ready for the next note when you can, without looking:
 
 **Previous:** [[databases/engines/cassandra/02-modelling-the-data|02 — Modelling the Data]].
 
-**Next:** [[databases/engines/cassandra/04-indexes|04 — Indexes]]. The primary key is an index by construction; lesson 04 asks what a secondary index adds, and what it costs.
+**Next:** [[databases/engines/cassandra/04-indexes|04 — Indexes]]. The primary key is an index by construction; [[databases/engines/cassandra/04-indexes|lesson 04]] asks what a secondary index adds, and what it costs.
 
 ## Related
 <!-- bite: b2d065bd-fb66-4cb4-b0e0-1e44cb51e7dd -->
@@ -327,4 +327,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: bac36148-81bc-454e-87fe-bf5e017883f8 -->
 
-**Level:** Beginner. Lesson 03 of the Cassandra subject. Covers partition reads, clustering ranges and the prefix rule, written upserts with full keys, refusal diagnosis for missing partition keys and non-clustering ordering, and the modelled scan cost of `ALLOW FILTERING` at 9 examined to keep 3. Folded from the CQL material in the former NoSQL reference section 5.4, credited here; its comment calling a plain select a full scan is corrected in section 3, where only the filtering form is taught as the scan. **Written, not run:** refusal wording is the documented shape queued for the live run on 5.0, and every count is a Python model asserted in the subject diagram script.
+**Level:** Beginner. Part of the Cassandra subject. Covers partition reads, clustering ranges and the prefix rule, written upserts with full keys, refusal diagnosis for missing partition keys and non-clustering ordering, and the modelled scan cost of `ALLOW FILTERING` at 9 examined to keep 3. Folded from the CQL material in the former NoSQL reference section 5.4, credited here; its comment calling a plain select a full scan is corrected in section 3, where only the filtering form is taught as the scan. **Written, not run:** refusal wording is the documented shape queued for the live run on 5.0, and every count is a Python model asserted in the subject diagram script.

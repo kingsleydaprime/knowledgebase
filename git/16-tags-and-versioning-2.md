@@ -255,4 +255,4 @@ Version numbers promise something: major breaks, minor adds, patch fixes. A chan
 ## About this lesson
 <!-- bite: 79a08da3-d88a-4876-a3a3-b4b621255a84 -->
 
-**Level:** Intermediate. **Covers:** The semantic versioning contract, tagging and pushing releases, and writing a changelog between two tags. Part 2 of 2 on tags and versioning. **Position:** Lesson 16 of 28, step 11 of the practice repository continued.
+**Level:** Intermediate. **Covers:** The semantic versioning contract, tagging and pushing releases, and writing a changelog between two tags. Part 2 of 2 on tags and versioning. **Position:** Step 11 of the practice repository continued.

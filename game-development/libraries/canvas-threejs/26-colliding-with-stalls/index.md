@@ -97,7 +97,7 @@ ada.position.z = safe.z;
 
 ![Tunnelling: a ball at 30 m/s moves 0.5 m per 1/60 s step, so a 0.2 m wall can fall between two steps and never be touched](../../../images/gd3-tunnelling.svg)
 
-A fast object can skip right over a thin wall between two steps. Ada walks 4 m/s, so one step moves her 4 × 1/60 = 0.067 m, far less than her 0.4 m radius, and the stalls are 2 m thick. She can't jump past one. A bullet would need the engine's continuous checks from lesson 27.
+A fast object can skip right over a thin wall between two steps. Ada walks 4 m/s, so one step moves her 4 × 1/60 = 0.067 m, far less than her 0.4 m radius, and the stalls are 2 m thick. She can't jump past one. A bullet would need the engine's continuous checks from [[game-development/libraries/canvas-threejs/27-crates-and-a-physics-engine|lesson 27]].
 
 ## Your project so far
 <!-- bite: e719ad8b-9623-4cd2-9c8c-17663117368a -->
@@ -159,6 +159,6 @@ You're done when Ada can't walk through any stall but slides along them, and the
 ## About this lesson
 <!-- bite: 24729c47-7518-4502-8cc5-78eeeabb3d44 -->
 
-- **Level:** intermediate. Lesson 26 of 31, on Market Maze, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
+- **Level:** intermediate. On Market Maze, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Checked:** the quiz numbers are asserted by `scripts/diagrams/gamedev3d.py`.
 - **Written:** 2026-12-09.

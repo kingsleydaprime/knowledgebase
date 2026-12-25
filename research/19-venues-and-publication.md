@@ -98,7 +98,7 @@ A **rejection** isn't the end of the path: you use the reviews to improve the pa
 ## Preparing a submission
 <!-- bite: eb7ed8ae-d2ba-419a-b570-dfee62fce318 -->
 
-1. **Template and limits.** Your `paper.pdf` from lesson 18, within the page limit.
+1. **Template and limits.** Your `paper.pdf` from [[research/18-authoring-tools|lesson 18]], within the page limit.
 2. **Anonymity, for double-blind review.** Remove your name and affiliation, write about your own earlier work in the third person ("Ade et al. showed…" rather than "we showed"), and remove identifying links and acknowledgements until the final version.
 3. **Supplementary material.** Data, code and extra results, if the venue accepts them, anonymised too. Your `data.csv`, `analyse.py` and `figures.py` are exactly this.
 4. **The submission system.** Most venues use one (EasyChair, OpenReview, Microsoft CMT, or the journal's own). You enter title, abstract, authors and topics, and upload the PDF.
@@ -296,6 +296,6 @@ Recap: venues put your paper in front of readers, usually after peer review. Pre
 ## About this lesson
 <!-- bite: 61f21f08-baa5-44c2-bfab-fe29d7baa29d -->
 
-**Level:** intermediate. Lesson 19 of the research subject, opening part C (getting it out). It covers preprints, conferences and journals and how fields differ, choosing a venue, spotting predatory venues, the submission pipeline, preparing a submission (anonymity, supplementary material, cover letter), and camera-ready, metrics and open access. It moves the running study forward: `venues.md` shortlists checked venues, and `submission/` holds the files, submitted or ready.
+**Level:** intermediate. Part of the research subject, opening part C (getting it out). It covers preprints, conferences and journals and how fields differ, choosing a venue, spotting predatory venues, the submission pipeline, preparing a submission (anonymity, supplementary material, cover letter), and camera-ready, metrics and open access. It moves the running study forward: `venues.md` shortlists checked venues, and `submission/` holds the files, submitted or ready.
 
 **Sources:** the Think. Check. Submit. checklist and the DOAJ for legitimacy checks; arXiv's endorsement policy; standard conference and journal practice in computer science and engineering. Written to the course standard on 2026-12-08; the picture comes from `scripts/diagrams/research.py`.

@@ -9,7 +9,7 @@ id: 9a9dd65a-5f82-4e94-b917-87c5530c47e8
 ## Before you start
 <!-- bite: fb2de52b-f463-40b9-a9a6-f2d7eb39fdd4 -->
 
-You have lesson 08's project: animated Ada on the tile level, camera following. The level file already marks where everything goes: `G` is the goat's roof, and the six `*` cells are puff-puff.
+You have [[game-development/engines/unity/08-sprites-and-animation|lesson 08]]'s project: animated Ada on the tile level, camera following. The level file already marks where everything goes: `G` is the goat's roof, and the six `*` cells are puff-puff.
 
 After this lesson you will be able to:
 
@@ -46,7 +46,7 @@ The speeds, the notice distances and the stomp rule are the ones from [[game-dev
 
 Create an empty GameObject named `Goat` in the Hierarchy, with children and components:
 
-- `Body` (**SpriteRenderer**, no sprite yet — the script builds a grey placeholder, as lesson 02 did for Ada);
+- `Body` (**SpriteRenderer**, no sprite yet — the script builds a grey placeholder, as [[game-development/engines/unity/02-your-first-scene|lesson 02]] did for Ada);
 - on the root: **Box Collider 2D** Size $(0.24,\ 0.20)$ (the Canvas goat is 24 × 20 px too), **Rigidbody2D** with Gravity Scale 0 and Freeze Rotation Z ticked — same setup as the player's;
 - `HurtBox` (child GameObject) with a **Box Collider 2D**, Size $(0.24,\ 0.20)$, **Is Trigger** ticked.
 
@@ -259,7 +259,7 @@ Second, in `FixedUpdate` at the very end (after all velocity writes), add the pi
             TakeHurt();
 ```
 
-Third, add the two functions at the end of the class, and fire `Jumped` inside the jump block where the velocity is set (lesson 10 needs it):
+Third, add the two functions at the end of the class, and fire `Jumped` inside the jump block where the velocity is set ([[game-development/engines/unity/10-sound-and-volume|lesson 10]] needs it):
 
 ```csharp
     public void ResetToSpawn()
@@ -404,7 +404,7 @@ rooftop-runner/
 ## Common pitfalls
 <!-- bite: eef0efad-3a34-43e4-b695-34a0266f0b1e -->
 
-1. **The goat turns at Ada instead of chasing her.** The raycasts are testing the Default layer (Ada's body is on it), so patrol reads her as a wall. The mask in the script is Ground only — if it was changed, or the tiles are not on Ground (lesson 06's Tilemap layer), the sensors lie.
+1. **The goat turns at Ada instead of chasing her.** The raycasts are testing the Default layer (Ada's body is on it), so patrol reads her as a wall. The mask in the script is Ground only — if it was changed, or the tiles are not on Ground ([[game-development/engines/unity/06-the-level-as-a-tilemap|lesson 06]]'s Tilemap layer), the sensors lie.
 2. **The goat walks off the edge while chasing.** The patrol `blocked` turn does not run in chase, and the chase edge stop checks `floorAhead` from the down-forward raycast — if its origin/direction was edited so the ray starts inside the floor or shorter than the step past the edge, there is no stop. Chase the code path, not the prefab.
 3. **Stomp never triggers; every touch hurts.** Ada's $v_y$ is read after she has landed (the trigger fires on overlap entry, so read it then), or the feet test uses her centre instead of her bottom. Falling onto the goat is the only stomp: $v_y < 0$ *and* feet at or above its top minus 0.04.
 
@@ -461,5 +461,5 @@ You're done when the goat patrols, chases, stops at its gap, dies to a stomp wit
 <!-- bite: fd568f2c-85f8-436a-bf11-380edf4e76e4 -->
 
 - **Not run yet:** written from memory of Unity 6 and not run in the editor, so menu names may differ a little between versions. The goat speeds, notice distances and stomp rule are the shared ones asserted by `scripts/diagrams/gamedev.py`.
-- **Level:** beginner. Lesson 09 of [[game-development/engines/unity/index|Unity]].
+- **Level:** beginner. Part of [[game-development/engines/unity/index|Unity]].
 - **Written:** 2026-12-12.

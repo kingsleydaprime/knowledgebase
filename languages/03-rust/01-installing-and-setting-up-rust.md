@@ -30,12 +30,12 @@ Three named tools do the work, and this lesson installs all three. `rustc` is th
 
 Think of one careful caretaker for a small row of houses. Each house has exactly one keyholder at a time, the caretaker keeps a list of who holds which key, and nobody is handed a key to a house somebody else is still living in. When the keyholder leaves, the house is cleaned and locked before the next person moves in.
 
-**Where the analogy stops working.** A caretaker can remember a promise and bend it. The compiler cannot: it checks the rules on every build, in the code as written, and when it refuses a design the fix is to redesign how the data is shared, not to persuade anyone. The list it keeps is not who holds keys, but who owns each value and who is only borrowing it, which is lesson 03.
+**Where the analogy stops working.** A caretaker can remember a promise and bend it. The compiler cannot: it checks the rules on every build, in the code as written, and when it refuses a design the fix is to redesign how the data is shared, not to persuade anyone. The list it keeps is not who holds keys, but who owns each value and who is only borrowing it, which is [[languages/03-rust/03-ownership|lesson 03]].
 
 ## Where we stopped
 <!-- bite: c30f7613-1002-4ab2-9916-c629fa150add -->
 
-No Rust project exists on your machine yet, and maybe no Rust either. By the end of this lesson, a folder called `bill/` will stand holding a cargo project and one runnable program that greets you and opens the kitchen, open in an editor that understands Rust. That program is this subject's running example: a small orders and bill counter, standard library only, that lessons 02 to 05 each change in place.
+No Rust project exists on your machine yet, and maybe no Rust either. By the end of this lesson, a folder called `bill/` will stand holding a cargo project and one runnable program that greets you and opens the kitchen, open in an editor that understands Rust. That program is this subject's running example: a small orders and bill counter, standard library only, that [[languages/03-rust/02-language-fundamentals|lesson 02]] to [[languages/03-rust/05-lifetimes|lesson 05]] each change in place.
 
 ## Terms used in this lesson
 <!-- bite: 0087c4fb-1a73-4391-93e8-fca2add64d64 -->
@@ -146,7 +146,7 @@ cargo doc --open             # generate and view docs for you AND your dependenc
 cargo tree                   # dependency graph
 ```
 
-**Run `cargo check` after every few lines.** It skips code generation, so it is several times faster than `cargo build`, and while you are fighting the type system that is all you need. **Take clippy seriously.** It catches real bugs and teaches idiom; a clean clippy run is part of "it compiles" in this subject from here on. Lessons 01 to 05 use no external crates, so nothing needs downloading and every program runs offline.
+**Run `cargo check` after every few lines.** It skips code generation, so it is several times faster than `cargo build`, and while you are fighting the type system that is all you need. **Take clippy seriously.** It catches real bugs and teaches idiom; a clean clippy run is part of "it compiles" in this subject from here on. [[languages/03-rust/01-installing-and-setting-up-rust|Lesson 01]] to [[languages/03-rust/05-lifetimes|lesson 05]] use no external crates, so nothing needs downloading and every program runs offline.
 
 ## Worked example 1: hello, built and run three ways
 <!-- bite: a8ec445d-0c9a-4921-9322-293c3b6dd0e4 -->
@@ -429,7 +429,7 @@ The `target/` folder from the builds is build output, not source, so it is not p
 
 Before Rust you picked one of two deals. **Manual memory**, in C and C++, gives full control and no runtime cost, and you personally guarantee no pointer outlives its data; Microsoft and Google have both reported that roughly 70% of their serious security bugs are memory-safety bugs. **A garbage collector**, in Java, Go, Python and JavaScript, guarantees it for you at the cost of pauses and a heavier runtime. Rust's claim is that this was a false choice: if it compiles, that whole category of bug is gone, data races included.
 
-The price is real: a front-loaded learning curve (expect lessons 03 to 05 to take longest), fights with the borrow checker that usually mean the design is wrong, slow builds on large projects, and data structures like cyclic graphs that need [[languages/03-rust/12-smart-pointers-and-interior-mutability|smart pointers]].
+The price is real: a front-loaded learning curve (expect [[languages/03-rust/03-ownership|lesson 03]] to [[languages/03-rust/05-lifetimes|lesson 05]] to take longest), fights with the borrow checker that usually mean the design is wrong, slow builds on large projects, and data structures like cyclic graphs that need [[languages/03-rust/12-smart-pointers-and-interior-mutability|smart pointers]].
 
 | | Go | Rust |
 |---|---|---|

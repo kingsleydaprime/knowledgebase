@@ -6,7 +6,7 @@ minutes: 60
 
 # Research and Paper Writing Checkpoint 1: Research, Questions and Fair Tests
 
-A 1-hour test on lessons 01 to 06: what research is, reading papers, finding a problem, turning fuzzy words into measurements, variables and hypotheses, and designing a fair comparison with baselines. Take it when you have finished lesson 06, before validity and threats.
+A 1-hour test on [[research/01-what-research-is|lesson 01]] to [[research/06-methodology-and-experiment-design-1|lesson 06]]: what research is, reading papers, finding a problem, turning fuzzy words into measurements, variables and hypotheses, and designing a fair comparison with baselines. Take it when you have finished [[research/06-methodology-and-experiment-design-1|lesson 06]], before validity and threats.
 
 **Instructions:** answer **all 18 questions**. The paper is out of 60 marks. Time allowed: **1 hour**; you can pause it. Have paper and a pen ready. The short questions are marked for you; for the longer ones, write your answer on paper, then mark yourself against the worked answer after you submit. All the questions use fresh examples, so you apply what you learned rather than remember the lessons' own examples.
 
@@ -279,4 +279,4 @@ Design a fair test for a new cloth-and-sand water filter against a shop-bought f
 
 ## About this checkpoint
 
-Covers lessons 01–06 (Part A so far), leaning on the newest lessons (04–06). Every example is fresh — no lesson's own study, numbers or wording is reused — and every number is asserted in `scripts/diagrams/research.py` (`wave28_cp_checks`, plus the earlier functions). The variable diagram in Question 16 is drawn by the same script (`cp1_variables`).
+Covers [[research/01-what-research-is|lesson 01]]–[[research/06-methodology-and-experiment-design-1|lesson 06]] (Part A so far), leaning on the newest lessons (04–06). Every example is fresh — no lesson's own study, numbers or wording is reused — and every number is asserted in `scripts/diagrams/research.py` (`wave28_cp_checks`, plus the earlier functions). The variable diagram in Question 16 is drawn by the same script (`cp1_variables`).

@@ -35,7 +35,7 @@ Think of your phone line. When you buy a new phone, you move your SIM across: th
 ## Where we stopped
 <!-- bite: 10e11b70-918b-4056-b9f6-bdadb76f093d -->
 
-`mama-till/src/MamaTill.sol` holds v6 and `src/TillShare.sol` holds the deposit, both immutable single deployments. A bug fixed tonight would need a new contract at a new address and every customer migrated by hand. Step 1 reads the borrowing mechanism in Solidity, Steps 2 to 4 write the three rules that keep it survivable, and the MamaTill layout from lesson 03 becomes the worked example throughout.
+`mama-till/src/MamaTill.sol` holds v6 and `src/TillShare.sol` holds the deposit, both immutable single deployments. A bug fixed tonight would need a new contract at a new address and every customer migrated by hand. Step 1 reads the borrowing mechanism in Solidity, Steps 2 to 4 write the three rules that keep it survivable, and the MamaTill layout from [[languages/15-solidity/03-storage-memory-calldata|lesson 03]] becomes the worked example throughout.
 
 ## Terms used in this lesson
 <!-- bite: 7cd77f65-ea3b-4490-b2c4-1e84fe945fb1 -->
@@ -143,7 +143,7 @@ The constructor runs once, on the implementation's own deployment, and switches 
 ## Worked example 1: appending survives, inserting collides
 <!-- bite: 505c2f13-197e-4287-8a13-f4cc8494557d -->
 
-Modelled layouts, computed with the packing rules from lesson 03 and asserted in the diagram script. V1: `paused` ($1$ byte) and `collectionCount` ($8$ bytes) share slot $0$; `totalCollected` in slot $1$; `totalWithdrawn` in slot $2$; mappings and history length reserve slots $3$, $4$, $5$; the guard flag appended in lesson 04 sits at slot $6$, offset $0$.
+Modelled layouts, computed with the packing rules from [[languages/15-solidity/03-storage-memory-calldata|lesson 03]] and asserted in the diagram script. V1: `paused` ($1$ byte) and `collectionCount` ($8$ bytes) share slot $0$; `totalCollected` in slot $1$; `totalWithdrawn` in slot $2$; mappings and history length reserve slots $3$, $4$, $5$; the guard flag appended in [[languages/15-solidity/04-functions-modifiers-visibility|lesson 04]] sits at slot $6$, offset $0$.
 
 1. **V2 appends** a $32$-byte `upgradeVersion` at the end. It does not fit beside the $1$-byte guard flag, so it takes slot $7$, offset $0$, and every V1 placement is unchanged. No collision.
 2. **V2 instead inserts** a $32$-byte fee after `paused`. The fee does not fit in slot $0$'s remaining $31$ bytes, so it takes slot $1$; `collectionCount` falls to slot $2$; `totalCollected` falls to slot $3$.

@@ -404,7 +404,7 @@ plate 999999
 
 17 MB. A Suya program that prints one number needs 17 MB too, because that's Python itself. So a million texts cost nothing that lasted.
 
-And yes, you saw the other number. The C++ version needs 0.25 seconds. We'll talk about it in lesson 5.
+And yes, you saw the other number. The C++ version needs 0.25 seconds. We'll talk about it in [[builds/dynamic-language-in-python/05-who-finds-the-circle/index|lesson 5]].
 
 ## Step 6: who freed them
 <!-- bite: 842acc10-de14-4e51-8087-16fae4c5da68 -->
@@ -529,4 +529,4 @@ You're ready when you can name two Python rules that Suya must not borrow, and t
 ## About this lesson
 <!-- bite: fcfa7458-cca2-4419-bd71-7c2a6920d350 -->
 
-**Level:** Intermediate. Part 3 of 5 on writing a language in Python. **Checked:** all the code ran with Python 3.12 and 3.14 on Linux, and the output is what it printed. The finished program of lesson 5 was compared with the C++ version on more than 2,000 programs. The practice task was solved and run. Memory and time were measured on one laptop on 2026-12-24, so yours will differ.
+**Level:** Intermediate. Part 3 of 5 on writing a language in Python. **Checked:** all the code ran with Python 3.12 and 3.14 on Linux, and the output is what it printed. The finished program of [[builds/dynamic-language-in-python/05-who-finds-the-circle/index|lesson 5]] was compared with the C++ version on more than 2,000 programs. The practice task was solved and run. Memory and time were measured on one laptop on 2026-12-24, so yours will differ.

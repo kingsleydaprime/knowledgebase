@@ -9,7 +9,7 @@ id: 334cfbf8-259d-4263-aa4a-2536fd72d847
 ## Before you start
 <!-- bite: 8ad64726-6933-4ddf-b83f-99acfa56f4e2 -->
 
-Lesson 25 set up the image-order loop and the rendering equation it approximates ([[computer-graphics/25-how-rendering-works|lesson 25]]). A ray itself is lesson 12's $\mathbf{p}(t) = \mathbf{o} + t\mathbf{d}$ ([[computer-graphics/12-vectors-in-graphics-2|lesson 12]]). When a ray hits, what happens next is lesson 30's shading ([[computer-graphics/30-shading-and-lighting|lesson 30]]) plus a shadow ray — and path tracing samples that shading's BRDF instead of evaluating it once.
+[[computer-graphics/25-how-rendering-works|Lesson 25]] set up the image-order loop and the rendering equation it approximates ([[computer-graphics/25-how-rendering-works|lesson 25]]). A ray itself is [[computer-graphics/12-vectors-in-graphics-2|lesson 12]]'s $\mathbf{p}(t) = \mathbf{o} + t\mathbf{d}$ ([[computer-graphics/12-vectors-in-graphics-2|lesson 12]]). When a ray hits, what happens next is [[computer-graphics/30-shading-and-lighting|lesson 30]]'s shading ([[computer-graphics/30-shading-and-lighting|lesson 30]]) plus a shadow ray — and path tracing samples that shading's BRDF instead of evaluating it once.
 
 **After this lesson you will be able to:**
 1. Solve a ray–sphere intersection by quadratic, and read hit, miss and behind from the roots.
@@ -34,7 +34,7 @@ Stand in a dark room with a torch and trace, in your mind, the straight line fro
 ## Terms used in ray tracing
 <!-- bite: d5d5a59a-9fb4-4059-a6d7-75db627fb3c4 -->
 
-1. **Ray**: This is the half-line $\mathbf{p}(t) = \mathbf{o} + t\mathbf{d}$ for $t > 0$, from an origin $\mathbf{o}$ in direction $\mathbf{d}$ (lesson 12). Only $t > 0$ counts: behind the origin is behind the camera.
+1. **Ray**: This is the half-line $\mathbf{p}(t) = \mathbf{o} + t\mathbf{d}$ for $t > 0$, from an origin $\mathbf{o}$ in direction $\mathbf{d}$ ([[computer-graphics/12-vectors-in-graphics-2|lesson 12]]). Only $t > 0$ counts: behind the origin is behind the camera.
 2. **Hit (intersection)**: This is the nearest point along a ray that lies on a surface — the smallest positive $t$. A miss is a ray with no positive intersection.
 3. **BVH (bounding volume hierarchy)**: This is a tree of nested bounding boxes over the scene. A ray missing a box skips everything inside it, turning $O(n)$ tests per ray into about $O(\log n)$.
 4. **Whitted ray tracing**: This is the 1980 recursive algorithm: shade the nearest hit, cast a shadow ray per light, and recurse on the reflected and refracted rays to a depth cap.
@@ -108,7 +108,7 @@ The orange ray stops at the red hit dot; the dashed continuation to the exit roo
 
 (b) $\mathbf{L} = (-4, 0, 0)$, $\mathbf{d} \cdot \mathbf{L} = -4$, $|\mathbf{L}|^2 = 16$, $\Delta = 16 - (16 - 1) = 1$. Roots: $-4 \pm 1 = \mathbf{-5, -3}$. Both negative: the sphere is entirely behind the ray's origin. **Miss** (for this ray), whatever the geometry ahead of the camera might do.
 
-(c) $\mathbf{L} = \mathbf{0}$, $\Delta = 0 - (0 - 4) = 4$. Roots: $\pm 2$. The smallest *positive* root is $\mathbf{t = 2}$ — the exit surface. Starting inside does not break the test; the rule "smallest positive root" already handles it, and the shading normal there points inward-facing (flagged by the sign of the hit, lesson 30's two-sided handling).
+(c) $\mathbf{L} = \mathbf{0}$, $\Delta = 0 - (0 - 4) = 4$. Roots: $\pm 2$. The smallest *positive* root is $\mathbf{t = 2}$ — the exit surface. Starting inside does not break the test; the rule "smallest positive root" already handles it, and the shading normal there points inward-facing (flagged by the sign of the hit, [[computer-graphics/30-shading-and-lighting|lesson 30]]'s two-sided handling).
 
 Three verdicts from one quadratic, before any picture is drawn: negative discriminant, negative roots, positive root. Most ray-tracer bugs in this code are sign bugs in exactly these three branches.
 
@@ -186,7 +186,7 @@ trace(ray):
 ## Worked example 4: shading the hit, then its shadow ray
 <!-- bite: 94f279f6-6faa-45cb-bb1b-544f8cb4b00d -->
 
-**Formula.** Hit normal $\mathbf{n} = \frac{\mathbf{p} - \mathbf{c}}{r}$ for a sphere; diffuse from lesson 30, $L_o = \frac{\rho}{\pi} L_i \max(0, \mathbf{n} \cdot \mathbf{l})$; then the shadow test — any hit with $t > 0$ on the ray from $\mathbf{p}$ toward the light zeroes the direct term.
+**Formula.** Hit normal $\mathbf{n} = \frac{\mathbf{p} - \mathbf{c}}{r}$ for a sphere; diffuse from [[computer-graphics/30-shading-and-lighting|lesson 30]], $L_o = \frac{\rho}{\pi} L_i \max(0, \mathbf{n} \cdot \mathbf{l})$; then the shadow test — any hit with $t > 0$ on the ray from $\mathbf{p}$ toward the light zeroes the direct term.
 
 **Knowns:** worked example 1's hit, $\mathbf{p} = (0, 1, 5)$ on centre $(0, 1, 7)$, $r = 2$. A light straight back along $-z$: $\mathbf{l} = (0, 0, -1)$, $L_i = \pi$ white. Albedo $\rho = (0.5, 0.25, 0)$. A blocker sphere centred $(0, 1, 1)$, $r = 0.5$, sits between the point and the light.
 
@@ -199,7 +199,7 @@ trace(ray):
 
 Shadow ray: origin $\mathbf{p}$, direction $(0, 0, -1)$, against the blocker $\mathbf{L} = (0,1,1) - (0,1,5) = (0, 0, -4)$. $\mathbf{d} \cdot \mathbf{L} = 4$, $|\mathbf{L}|^2 = 16$, $\Delta = 16 - (16 - 0.25) = 0.25$. Roots: $4 \pm 0.5 = \mathbf{3.5,\ 4.5}$. A positive root exists: **blocked**.
 
-Final direct light: $\mathbf{0}$. The most favourable diffuse geometry in the scene, erased by one $0.5$-radius sphere that a rasteriser's fragment could not have known about — lesson 25's global-versus-local trade, in one hit point.
+Final direct light: $\mathbf{0}$. The most favourable diffuse geometry in the scene, erased by one $0.5$-radius sphere that a rasteriser's fragment could not have known about — [[computer-graphics/25-how-rendering-works|lesson 25]]'s global-versus-local trade, in one hit point.
 
 ## Seeing worked example 4
 <!-- bite: b9286af0-fb60-4135-9bce-4283c16a5634 -->
@@ -385,13 +385,13 @@ Measured, not assumed: 400 runs at each sample count, each estimating how much o
 
 4. **Hard depth caps in path tracing.** A fixed cap biases the result dark (long paths truncated, not terminated fairly). Russian roulette terminates probabilistically and stays unbiased.
 5. **Skipping next event estimation.** Without it, a small bright light is hit by chance almost never, and the image is black or uselessly noisy no matter the sample count nearby.
-6. **Tracing in display space.** Work in linear HDR and tone map at the end (lesson 30). Averaging sRGB values through bounces compounds the gamma error worked example 5 of lesson 30 priced at $2.3\times$.
+6. **Tracing in display space.** Work in linear HDR and tone map at the end ([[computer-graphics/30-shading-and-lighting|lesson 30]]). Averaging sRGB values through bounces compounds the gamma error worked example 5 of [[computer-graphics/30-shading-and-lighting|lesson 30]] priced at $2.3\times$.
 
 ## Limits: one ray against an integral
 <!-- bite: 7c1ff27a-615b-407a-b6ed-2426579e1fd8 -->
 
 - **Whitted samples one direction where physics integrates.** Soft shadows, glossy transport and colour bleeding are integrals over direction; a single reflected ray cannot represent them, only sharp mirror answers.
-- **Path tracing converges as $1/\sqrt{N}$.** Halving noise costs $4\times$ the samples (lesson 25); denoising buys the rest back at the price of ghosting and blurred detail.
+- **Path tracing converges as $1/\sqrt{N}$.** Halving noise costs $4\times$ the samples ([[computer-graphics/25-how-rendering-works|lesson 25]]); denoising buys the rest back at the price of ghosting and blurred detail.
 - **Acceleration is not free either.** BVHs cost build time and memory, and dynamic scenes pay refit or rebuild per frame — the log factor is bought with engineering, not given.
 
 ## Practice — independent tasks

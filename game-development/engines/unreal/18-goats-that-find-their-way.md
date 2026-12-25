@@ -9,7 +9,7 @@ id: d1c97764-52a3-4bc8-8ac0-ba6b088b38f0
 ## Before you start
 <!-- bite: 33d22647-a6e8-43b2-976b-ba803301b34c -->
 
-You have lesson 17's market with crates, and lesson 15's `FloorPoints` — every walkable cell centre in the market. [[game-development/27-game-ai-1-pathfinding|Core lesson 27]] covered navmeshes and string-pulled paths.
+You have [[game-development/engines/unreal/17-crates-and-chaos-physics|lesson 17]]'s market with crates, and [[game-development/engines/unreal/15-the-market-from-a-map|lesson 15]]'s `FloorPoints` — every walkable cell centre in the market. [[game-development/27-game-ai-1-pathfinding|Core lesson 27]] covered navmeshes and string-pulled paths.
 
 After this lesson you will be able to:
 
@@ -24,11 +24,11 @@ How does the goat know where it can walk?
 
 ![A path through the market aisles from the goat to Ada, routed around the stalls](../../images/gd3-market-path.svg)
 
-A navigation mesh is the floor plan of everywhere an agent can walk, simplified to triangles. The editor builds it from collision geometry inside a **NavMeshBoundsVolume** — the box that says "build navmesh here, nowhere else". Our stalls spawn at BeginPlay, not in the editor, so an editor bake would see an empty slab: lesson 15's builder is extended to call the navigation system's `Build()` right after spawning, in the same BeginPlay. Same bake, honest timing.
+A navigation mesh is the floor plan of everywhere an agent can walk, simplified to triangles. The editor builds it from collision geometry inside a **NavMeshBoundsVolume** — the box that says "build navmesh here, nowhere else". Our stalls spawn at BeginPlay, not in the editor, so an editor bake would see an empty slab: [[game-development/engines/unreal/15-the-market-from-a-map|lesson 15]]'s builder is extended to call the navigation system's `Build()` right after spawning, in the same BeginPlay. Same bake, honest timing.
 
 ![The goat's behaviour selector: run home if it just bumped Ada, else chase inside 10 m, else wander](../../images/gd3-behaviour-tree.svg)
 
-The wander/chase/home choice is a **selector**: first true branch wins. This lesson writes it as Tick logic in the AI Controller. Lesson 19 moves the identical selector into a Behaviour Tree asset — same rules, Unreal's own editor.
+The wander/chase/home choice is a **selector**: first true branch wins. This lesson writes it as Tick logic in the AI Controller. [[game-development/engines/unreal/19-behaviour-trees|Lesson 19]] moves the identical selector into a Behaviour Tree asset — same rules, Unreal's own editor.
 
 Chasing starts when Ada is inside 10 m, and running home lasts 3 seconds after a bump.
 
@@ -195,5 +195,5 @@ You're done when the goat wanders without entering stalls, chases around corners
 <!-- bite: 17cd9c20-ccf6-4b58-bacd-fc51e53bca92 -->
 
 - **Not run yet:** written from memory of Unreal Engine 5 and not run, so editor names may differ a little between versions. The runtime `Build()` sequencing is the lesson's load-bearing claim — verify `Stalls: 63` precedes any path the goat finds.
-- **Level:** intermediate. Lesson 18 of [[game-development/engines/unreal/index|Unreal Engine]].
+- **Level:** intermediate. Part of [[game-development/engines/unreal/index|Unreal Engine]].
 - **Written:** 2026-12-12.

@@ -325,4 +325,4 @@ But a graph tells you *that* receipts got slow, not *where*. Was it the outbox, 
 ## About this lesson
 <!-- bite: 8e354848-e8c8-40b0-8e14-a75f81db7a67 -->
 
-**Level:** Advanced. Lesson 76, part 2 of 3 on observability, in [[backend/frameworks/express/index|Express]]. Covers metrics with prom-client (counters, gauges, histograms, default metrics), route-pattern labels and cardinality, an internal metrics port, Prometheus queries for rate, errors and duration, percentiles versus averages, and testing labels and counters. Split from the single "Observability" lesson on 2026-12-10.
+**Level:** Advanced. Part 2 of 3 on observability, in [[backend/frameworks/express/index|Express]]. Covers metrics with prom-client (counters, gauges, histograms, default metrics), route-pattern labels and cardinality, an internal metrics port, Prometheus queries for rate, errors and duration, percentiles versus averages, and testing labels and counters. Split from the single "Observability" lesson on 2026-12-10.

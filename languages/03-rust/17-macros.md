@@ -9,7 +9,7 @@ id: 757bc104-bd06-4912-8ed1-5292b5626ad1
 ## Before you start
 <!-- bite: 789ed80d-8576-4810-9160-0f89816417a3 -->
 
-You need workspaces and feature flags from [[languages/03-rust/16-modules-cargo-and-testing|16 — Modules, Cargo and Testing]], trait implementations from [[languages/03-rust/09-traits|09 — Traits]] (a derive macro generates an `impl`), and generics from [[languages/03-rust/10-generics-and-trait-bounds|10 — Generics and Trait Bounds]] (the thing you reach for before a macro). You should be able to say what `#[derive(Debug)]` on a struct in lesson 09 actually produced. This lesson explains that machinery — and builds one derive of your own over the bill's types.
+You need workspaces and feature flags from [[languages/03-rust/16-modules-cargo-and-testing|16 — Modules, Cargo and Testing]], trait implementations from [[languages/03-rust/09-traits|09 — Traits]] (a derive macro generates an `impl`), and generics from [[languages/03-rust/10-generics-and-trait-bounds|10 — Generics and Trait Bounds]] (the thing you reach for before a macro). You should be able to say what `#[derive(Debug)]` on a struct in [[languages/03-rust/09-traits|lesson 09]] actually produced. This lesson explains that machinery — and builds one derive of your own over the bill's types.
 
 After this lesson you will be able to:
 
@@ -33,7 +33,7 @@ Think of a form letter with blanks. A declarative macro is the printed form: bla
 ## Where we stopped
 <!-- bite: e2ef3add-1933-4f98-b1ae-536ac12bc06f -->
 
-`bill/` is the lesson 16 workspace — `core/` (bill-core: `menu`, `pricing`, tests) and `app/` (the thin binary) — with every suite green. `bill-experiments/` holds the experiment files and lesson 15's C project. This lesson changes exactly one bill file, `core/src/menu.rs`, replacing its hand-written `match` with a macro-generated price table, and adds experiment programmes for repetition macros, generated trait implementations, both hygiene refusals, and a real derive macro built from the local crate cache.
+`bill/` is the [[languages/03-rust/16-modules-cargo-and-testing|lesson 16]] workspace — `core/` (bill-core: `menu`, `pricing`, tests) and `app/` (the thin binary) — with every suite green. `bill-experiments/` holds the experiment files and [[languages/03-rust/15-unsafe-and-ffi|lesson 15]]'s C project. This lesson changes exactly one bill file, `core/src/menu.rs`, replacing its hand-written `match` with a macro-generated price table, and adds experiment programmes for repetition macros, generated trait implementations, both hygiene refusals, and a real derive macro built from the local crate cache.
 
 ## Terms used in this lesson
 <!-- bite: 7bcbe8c6-c0e8-40fc-83f8-9b3753ce2967 -->
@@ -193,7 +193,7 @@ test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out
 
 The suite is unchanged — $5$ unit passed with $1$ ignored, $2$ integration, $1$ doc — because the generated functions keep the same signatures and the same answers: `price_of("jollof")` is still $1500$, unknown still $0$. What changed is where the truth lives: one table, two generated views of it, repetition spelled by `$( … ),+` in the pattern and `$( … ),+` / `$( … )|+` in the bodies. This is the honest use of `macro_rules!` — not fewer lines overall, but one list that cannot drift from itself.
 
-**Done when** `menu.rs` holds the generated table, `cargo test` shows the same three `ok` lines as lesson 16, and `is_known("yam")` is true while `is_known("pizza")` is false in the unit test.
+**Done when** `menu.rs` holds the generated table, `cargo test` shows the same three `ok` lines as [[languages/03-rust/16-modules-cargo-and-testing|lesson 16]], and `is_known("yam")` is true while `is_known("pizza")` is false in the unit test.
 ## Seeing the expansion
 <!-- bite: efa17bfc-bc21-4a0e-80c0-67400f6b5bc8 -->
 
@@ -610,7 +610,7 @@ cargo expand --test mytest
 ## The Rust in this lesson: continued
 <!-- bite: 62607f27-3eb2-462a-84f9-02d88ebdb1b8 -->
 
-4. **Derives generate impls from the type's shape**: `#[derive(Describe)]` produced one `impl Describe` per annotated struct, with the struct's own name interpolated — the mechanism under `serde`'s derives and lesson 08's `thiserror`.
+4. **Derives generate impls from the type's shape**: `#[derive(Describe)]` produced one `impl Describe` per annotated struct, with the struct's own name interpolated — the mechanism under `serde`'s derives and [[languages/03-rust/08-error-handling-in-practice|lesson 08]]'s `thiserror`.
 5. **Scope is textual for `macro_rules!`**: usable only after the definition in its file, unless `#[macro_export]` lifts it to the crate root.
 6. **The order protects the codebase**: function, then generic function, then trait, then `macro_rules!`, then proc macro — each step costs more in compile time and readability than the one before.
 

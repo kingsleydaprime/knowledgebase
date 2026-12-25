@@ -9,7 +9,7 @@ id: 1d31d78a-3a6f-456a-9060-46e22def564b
 ## Before you start
 <!-- bite: a64f7bcf-ebb7-43df-ad2b-91ba7075f1ee -->
 
-You should be able to predict binding behaviour from [[languages/13-javascript/03-variables-hoisting-and-the-tdz|03 — Variables, Hoisting and the TDZ]] and aliasing from [[languages/13-javascript/07-objects-and-references|07 — Objects and References]]. This lesson uses the loop-binding difference from lesson 03 as its centrepiece.
+You should be able to predict binding behaviour from [[languages/13-javascript/03-variables-hoisting-and-the-tdz|03 — Variables, Hoisting and the TDZ]] and aliasing from [[languages/13-javascript/07-objects-and-references|07 — Objects and References]]. This lesson uses the loop-binding difference from [[languages/13-javascript/03-variables-hoisting-and-the-tdz|lesson 03]] as its centrepiece.
 
 After this lesson you will be able to:
 
@@ -90,7 +90,7 @@ console.log(letFns.map(f => f()));
 [ 0, 1, 2 ]
 ```
 
-`var` creates one binding for the whole loop (lesson 03: function scope). All three closures captured that one binding, whose final value after the loop is `3` — so all three print `3`, whenever they are called. `let` in a `for` head creates a fresh binding per iteration; each closure captured its own, holding `0`, `1`, `2`.
+`var` creates one binding for the whole loop ([[languages/13-javascript/03-variables-hoisting-and-the-tdz|lesson 03]]: function scope). All three closures captured that one binding, whose final value after the loop is `3` — so all three print `3`, whenever they are called. `let` in a `for` head creates a fresh binding per iteration; each closure captured its own, holding `0`, `1`, `2`.
 
 ## Step 2: the var loop trap, and the let fix: the IIFE variant
 <!-- bite: 8b694a88-71fa-463f-b15f-bfdfa145242d -->
@@ -210,7 +210,7 @@ ReferenceError
 arrow
 ```
 
-Lesson 03's hoisting meeting this lesson's functions: the declaration is callable above its line in the same scope; the `const` arrow sits in its dead zone until its line. Both are functions with closures; only their readiness differs.
+[[languages/13-javascript/03-variables-hoisting-and-the-tdz|Lesson 03]]'s hoisting meeting this lesson's functions: the declaration is callable above its line in the same scope; the `const` arrow sits in its dead zone until its line. Both are functions with closures; only their readiness differs.
 
 **Answer:** choose declarations for helpers used throughout a scope, arrows assigned to `const` for values passed and stored — and never call either before its readiness point.
 
@@ -237,7 +237,7 @@ console.log(named.length, named.name);
 1 named
 ```
 
-A plain function carries an `arguments` object holding everything passed, even undeclared parameters. An arrow has no `arguments` of its own; at module top level, reading `arguments` inside an arrow throws `ReferenceError` (measured in writing), because there is no enclosing function to capture from. Inside a plain function, an arrow would capture that function's `arguments` — arrows borrow lexical bindings, exactly like `this` in lesson 10. A function's `length` counts parameters before the first default: `named` has length `1`, since `b` has a default. `name` is its declared name.
+A plain function carries an `arguments` object holding everything passed, even undeclared parameters. An arrow has no `arguments` of its own; at module top level, reading `arguments` inside an arrow throws `ReferenceError` (measured in writing), because there is no enclosing function to capture from. Inside a plain function, an arrow would capture that function's `arguments` — arrows borrow lexical bindings, exactly like `this` in [[languages/13-javascript/10-this-and-arrow-functions|lesson 10]]. A function's `length` counts parameters before the first default: `named` has length `1`, since `b` has a default. `name` is its declared name.
 
 **Done when** you can say why the arrow version needs rest parameters, and what `length` counted.
 
@@ -390,7 +390,7 @@ Write `09-bank.mjs`: a `makeAccount(opening)` maker returning `deposit(n)` and `
 ## Tradeoffs, limits and extensions
 <!-- bite: 2652ecc7-5b91-4fb3-90f0-60066df17040 -->
 
-Closures turn functions into the language's state containers: private environment per call, shared exactly where intended. The costs are the traps in this lesson — capture is by binding, so loops and late calls read later values — and a lifetime rule to respect: a captured environment lives as long as any closure referencing it, which is correct and occasionally keeps large structures reachable longer than expected. Reach for `let` loop bindings, declarations for hoisted helpers, and rest for arguments; the remaining function machinery, `this`, is lesson 10.
+Closures turn functions into the language's state containers: private environment per call, shared exactly where intended. The costs are the traps in this lesson — capture is by binding, so loops and late calls read later values — and a lifetime rule to respect: a captured environment lives as long as any closure referencing it, which is correct and occasionally keeps large structures reachable longer than expected. Reach for `let` loop bindings, declarations for hoisted helpers, and rest for arguments; the remaining function machinery, `this`, is [[languages/13-javascript/10-this-and-arrow-functions|lesson 10]].
 
 ## Before moving on
 <!-- bite: f927627d-da70-44ba-ba11-d1dc3f5e2a75 -->
@@ -409,5 +409,5 @@ Closures turn functions into the language's state containers: private environmen
 ## About this lesson
 <!-- bite: 938b712d-f21c-429b-99a9-bae49ce462d6 -->
 
-- **Level:** Intermediate. Lesson 09 of [[languages/13-javascript/index|JavaScript]]: closures and environments, the var-loop trap and its let fix, lexical scope chains, `arguments` and rest.
+- **Level:** Intermediate. Part of [[languages/13-javascript/index|JavaScript]]: closures and environments, the var-loop trap and its let fix, lexical scope chains, `arguments` and rest.
 - Every output here was run on the authoring machine's recorded Node before printing. Run `node --version` where you work, record it, and run the same files against that record.

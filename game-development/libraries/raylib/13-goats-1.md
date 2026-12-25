@@ -20,14 +20,14 @@ After this lesson you will be able to:
 ## What a patrolling goat is
 <!-- bite: 3dfd04bf-6985-461e-833f-c7936287504a -->
 
-How does a goat walk without falling off the roof? Level 1 has one `G` at tile (12, 7). Now we turn that letter into a goat patrolling its rooftop — reusing Ada's `body_move_x`/`body_move_y`, so goats land, stop at walls and fall exactly like she does. Touching Ada comes in lesson 14.
+How does a goat walk without falling off the roof? Level 1 has one `G` at tile (12, 7). Now we turn that letter into a goat patrolling its rooftop — reusing Ada's `body_move_x`/`body_move_y`, so goats land, stop at walls and fall exactly like she does. Touching Ada comes in [[game-development/libraries/raylib/14-goats-2|lesson 14]].
 
 ## Terms used in this lesson
 <!-- bite: 3f8749d6-a351-436d-8fd9-3355f6456255 -->
 
 1. **Patrol**: Patrol is an enemy walking a set route back and forth — here, one rooftop, turning at whatever ends it: a wall or a drop.
 2. **Blocked ahead**: Blocked ahead means the tile one pixel in front of the goat's leading foot is solid (a wall), or the tile below that is empty (a drop). Either way, turn.
-3. **State machine**: A state machine is a small set of named modes (`patrol`, soon `chase`) plus the rules for switching between them. This lesson builds the first state; lesson 14 adds the second.
+3. **State machine**: A state machine is a small set of named modes (`patrol`, soon `chase`) plus the rules for switching between them. This lesson builds the first state; [[game-development/libraries/raylib/14-goats-2|lesson 14]] adds the second.
 
 ## Where we stopped
 <!-- bite: fdc372bc-0ad4-4d5d-aa4a-3a082788942f -->
@@ -170,14 +170,14 @@ The Makefile recipe gains `enemy.c`:
 $(CC) $(CFLAGS) main.c loop.c input.c player.c level.c collide.c camera.c anim.c enemy.c -o rooftop-runner $(LIBS)
 ```
 
-The goat is a grey box for now; a goat sprite sheet would work exactly like Ada's in lesson 12.
+The goat is a grey box for now; a goat sprite sheet would work exactly like Ada's in [[game-development/libraries/raylib/12-sprites-and-animation|lesson 12]].
 
 **Done when** the goat walks left from its start at (388, 236), turns at the gap, walks right, turns at the little wall of rooftop at column 15, and keeps going for ever. Ada passes straight through it: touching comes next lesson.
 
 ## Step 3: test it
 <!-- bite: 4514be87-0c2f-4296-a325-7e01588ad663 -->
 
-Make `test_enemy.c`. It runs twenty seconds of patrol on the real level 1 (downloaded in lesson 07) and prints how far the goat walked:
+Make `test_enemy.c`. It runs twenty seconds of patrol on the real level 1 (downloaded in [[game-development/libraries/raylib/07-the-level-as-a-grid|lesson 07]]) and prints how far the goat walked:
 
 ```c
 #include <math.h>
@@ -294,7 +294,7 @@ rooftop-runner/
 
    <details><summary>Answer</summary>
 
-   A solid tile ahead is a wall; an empty tile under the next step is a drop. Either way it turns — Ada has nothing to do with it yet, that is lesson 14.
+   A solid tile ahead is a wall; an empty tile under the next step is a drop. Either way it turns — Ada has nothing to do with it yet, that is [[game-development/libraries/raylib/14-goats-2|lesson 14]].
 
    </details>
 
@@ -309,5 +309,5 @@ You're done when the goat patrols its roof between the gap and the wall, for eve
 <!-- bite: e63bb76a-2a81-4ac7-911e-b412a3c82036 -->
 
 - **Not run yet:** the game hasn't been run by you, so the patrol is what the test should show, not what you saw. Listed in `labs/README.md`, "Labs not run yet".
-- **Level:** intermediate. Lesson 13 of [[game-development/libraries/raylib/index|raylib]], following [[game-development/libraries/canvas-threejs/13-goats-1/index|Canvas and Three.js 12]] with the same patrol route and numbers. Read [[game-development/13-enemy-state-machines|the core lesson]] alongside it.
+- **Level:** intermediate. Part of [[game-development/libraries/raylib/index|raylib]], following [[game-development/libraries/canvas-threejs/13-goats-1/index|Canvas and Three.js 12]] with the same patrol route and numbers. Read [[game-development/13-enemy-state-machines|the core lesson]] alongside it.
 - **Written:** 2026-12-12.

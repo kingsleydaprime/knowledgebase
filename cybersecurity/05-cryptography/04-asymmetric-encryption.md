@@ -27,7 +27,7 @@ After this lesson you will be able to:
 ## What asymmetric encryption is
 <!-- bite: d8e4ef1f-53e6-43f9-aa4f-8aa43ace8b05 -->
 
-Lesson 02 ended on a problem: AES needs the same key on both sides, and you can't send the key over a network you don't trust. For most of history there was no answer except meeting in person. In the 1970s, mathematicians found one, and it's what makes the internet's security work.
+[[cybersecurity/05-cryptography/02-symmetric-encryption|Lesson 02]] ended on a problem: AES needs the same key on both sides, and you can't send the key over a network you don't trust. For most of history there was no answer except meeting in person. In the 1970s, mathematicians found one, and it's what makes the internet's security work.
 
 The trick is a key *pair*. What one key does, only the other can undo. You'll meet the two ways it's used: encrypting to someone's public key (RSA), and two strangers each computing the same secret without sending it (Diffie–Hellman). Then you'll see why real systems use this only for a moment, at the start, and hand over to AES. Your WireGuard tunnel from the network-security section does exactly that: its keys are X25519 keys, the kind you'll generate here.
 
@@ -69,7 +69,7 @@ Anyone can encrypt to you with (3233, 17). Only the holder of 2753 can decrypt. 
 
 Real RSA uses an n of 2048 bits or more, so factoring is out of reach. It also never encrypts a raw number like the example: it adds random **padding** (called OAEP) first, because "textbook" RSA has structural weaknesses. As always, use the library, never your own maths.
 
-RSA keys are big and slow. **Elliptic-curve cryptography (ECC)** gives the same security with far smaller keys: a 256-bit elliptic-curve key is about as strong as a 3072-bit RSA key. Smaller keys mean faster handshakes and less data to send, so ECC is the modern default. You'll meet it as **X25519** for key exchange (in WireGuard and TLS) and **Ed25519** or **ECDSA** for signatures (lesson 05).
+RSA keys are big and slow. **Elliptic-curve cryptography (ECC)** gives the same security with far smaller keys: a 256-bit elliptic-curve key is about as strong as a 3072-bit RSA key. Smaller keys mean faster handshakes and less data to send, so ECC is the modern default. You'll meet it as **X25519** for key exchange (in WireGuard and TLS) and **Ed25519** or **ECDSA** for signatures ([[cybersecurity/05-cryptography/05-digital-signatures-and-pki|lesson 05]]).
 
 ## Terms used in this lesson
 <!-- bite: 37fce432-b42d-45dc-86cc-a95ea2c4b7a2 -->
@@ -110,7 +110,7 @@ Ada computes 19⁶ mod 23 = 2. Bayo computes 8¹⁵ mod 23 = 2. Same answer, and
 
 Modern protocols generate a fresh Diffie–Hellman pair for every session and throw it away afterwards. That gives **forward secrecy**: if an attacker records your traffic today and steals the server's long-term key next year, they still can't decrypt today's traffic, because the session keys no longer exist anywhere. TLS 1.3 requires it.
 
-The catch: Diffie–Hellman alone doesn't tell you *who* you agreed a secret with. An attacker in the middle can run one exchange with Ada and another with Bayo, and relay between them, reading everything. The fix is to *authenticate* the exchange: the server signs its half, and the client checks that signature against a certificate. That's lesson 05. WireGuard solves it differently: each side already knows the other's public key, because you pasted it into the config by hand.
+The catch: Diffie–Hellman alone doesn't tell you *who* you agreed a secret with. An attacker in the middle can run one exchange with Ada and another with Bayo, and relay between them, reading everything. The fix is to *authenticate* the exchange: the server signs its half, and the client checks that signature against a certificate. That's [[cybersecurity/05-cryptography/05-digital-signatures-and-pki|lesson 05]]. WireGuard solves it differently: each side already knows the other's public key, because you pasted it into the config by hand.
 
 ## 5. Hybrid encryption — how real systems use both families
 <!-- bite: 56c9a352-41ec-4c4a-907d-f30225bb0245 -->
@@ -131,7 +131,7 @@ One more thing to know about: a large enough quantum computer would break RSA, D
 ## Worked example — hybrid encryption in Python
 <!-- bite: f5d33c9c-274b-497f-aca8-5eef2060e6f1 -->
 
-This is lesson 02's AES-GCM, but with the key agreed by X25519 instead of shared in advance. Save it as `hybrid.py`:
+This is [[cybersecurity/05-cryptography/02-symmetric-encryption|lesson 02]]'s AES-GCM, but with the key agreed by X25519 instead of shared in advance. Save it as `hybrid.py`:
 
 ```python
 # hybrid.py: agree a key with X25519, then encrypt with AES-GCM.
@@ -177,7 +177,7 @@ This is what your WireGuard tunnel did. `wg genkey` made an X25519 private key, 
 2. **Short RSA keys.** 1024-bit RSA is no longer safe. Use 2048 or more, or switch to elliptic curves.
 3. **Unauthenticated key exchange.** Diffie–Hellman with no check of who's on the other end invites a man-in-the-middle. Pin or sign the public keys.
 4. **Encrypting big data with RSA.** It's slow and limited in size. Agree a key, then use AES.
-5. **A leaked private key.** Everything encrypted to it without forward secrecy is exposed, and every signature it made can be forged from then on. Protect it above all else (lesson 06).
+5. **A leaked private key.** Everything encrypted to it without forward secrecy is exposed, and every signature it made can be forged from then on. Protect it above all else ([[cybersecurity/05-cryptography/06-cryptographic-attacks-and-best-practices|lesson 06]]).
 
 ## Check your understanding
 <!-- bite: 41b09713-0c40-4f18-95d9-c45b37fb4f85 -->

@@ -24,7 +24,7 @@ After this lesson you will be able to:
 
 Look at the fence network again. The owner asks two questions: "how long will it take?" and "if the gate arrives a day late, does that matter?" A network diagram shows the order, but not the answers. CPM gives both.
 
-It treats each activity's duration as one fixed number, which is why it is called **deterministic**. It was developed by Du Pont in 1957 for planning chemical plant construction and shutdowns, and it also includes a method for trading time against cost (crashing, lessons 24 to 26).
+It treats each activity's duration as one fixed number, which is why it is called **deterministic**. It was developed by Du Pont in 1957 for planning chemical plant construction and shutdowns, and it also includes a method for trading time against cost (crashing, [[planning-and-scheduling/24-crashing-1|lesson 24]] to [[planning-and-scheduling/26-crashing-3|lesson 26]]).
 
 CPM runs in two passes over the network:
 
@@ -80,7 +80,7 @@ Read the merge at F in the picture: two arrows carry finishes of $8$ and $5$ int
 ## The fence: first steps
 <!-- bite: 97c6447c-cd60-4da6-a3f6-9fd15f6ad22e -->
 
-Here is the fence table from lesson 08 again: A Dig holes 3 (no predecessor); B Buy wood 2 (after A); C Buy gate 1 (after A); D Erect fence 3 (after B); E Buy paint 1 (after C); F Erect gate 1 (after D and E); G Paint fence 2 (after F); H Paint gate 1 (after G).
+Here is the fence table from [[planning-and-scheduling/08-network-diagrams-1|lesson 08]] again: A Dig holes 3 (no predecessor); B Buy wood 2 (after A); C Buy gate 1 (after A); D Erect fence 3 (after B); E Buy paint 1 (after C); F Erect gate 1 (after D and E); G Paint fence 2 (after F); H Paint gate 1 (after G).
 
 Start at the left.
 
@@ -197,7 +197,7 @@ Paths: A-C-E-G-H $= 2 + 4 + 3 + 4 + 5 = \mathbf{18}$; A-B-D-E-G-H $= 17$; A-C-F-
 <!-- bite: 8c0fefcb-1ef5-41ee-acf0-3a965115ef1d -->
 
 - **One fixed duration each.** The forward pass treats every $t$ as certain. Real durations vary — that uncertainty is PERT's territory in part 5, and an earliest finish is a planning figure, not a guarantee.
-- **Plain FS logic only.** These passes assume every predecessor must finish. Links that overlap or tie finishes (lesson 12) change the rule at that arrow.
+- **Plain FS logic only.** These passes assume every predecessor must finish. Links that overlap or tie finishes ([[planning-and-scheduling/12-precedence-relationships-1|lesson 12]]) change the rule at that arrow.
 - **No resources yet.** Earliest times assume workers and machines are there when needed. Fitting the plan to real resources comes in part 7 and can push finishes later.
 
 ## Check your understanding
@@ -304,6 +304,6 @@ You can run a forward pass and read off the project time. **Next:** [[planning-a
 
 **Level:** Beginner to intermediate. **Covers:** what CPM is, ES and EF, and the forward pass on the fence network, a fresh five-activity project, and a three-predecessor merge.
 
-**Where it sits:** lesson 14 of 43, in part 4 (the critical path method). Part 1 of 5 on CPM.
+**Where it sits:** in part 4 (the critical path method). Part 1 of 5 on CPM.
 
 **Source:** the author's own SSG 513 study notes, section 4 (Class Exercise 2). The diagram comes from `scripts/diagrams/planning_scheduling.py`, which also checks the times. Brought to standard on 2026-12-13: an everyday picture, a terms list, a Seeing bite beside the earliest-times formula, the fence pass as worked example 1 with a full table, two further asserted examples (one pictured), pitfalls extended from four to six, a limits section, and a worked-problems set. Existing quiz ids are unchanged. The lesson exercise is Class Exercise 3, asserted by `class_exercises()`.

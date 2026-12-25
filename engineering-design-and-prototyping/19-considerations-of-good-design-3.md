@@ -67,7 +67,7 @@ If these aspects cannot be covered by the functional design, then warnings must 
 
 A good design must ensure it can be operated efficiently and safely by human beings, using the knowledge of ergonomics, biomechanics and engineering psychology.
 
-You met this in lesson 17 as a performance requirement. Here it comes back as a social issue, because a design that hurts people or confuses them into mistakes is a problem for society, not just for the product.
+You met this in [[engineering-design-and-prototyping/17-considerations-of-good-design-1|lesson 17]] as a performance requirement. Here it comes back as a social issue, because a design that hurts people or confuses them into mistakes is a problem for society, not just for the product.
 
 ## 5. Behaviour of the end-user
 <!-- bite: ad9f7c8c-fa53-44a4-bf93-c471ae76b4e7 -->
@@ -165,6 +165,6 @@ You can list the five regulatory and social issues, say what standards are and w
 
 **Level:** Beginner. **Covers:** specifications and standards, codes of ethics, public health and safety agencies, human factor engineering, and the behaviour of the end-user.
 
-**Where it sits:** lesson 19 of 42, in part 5 (what makes a design good).
+**Where it sits:** in part 5 (what makes a design good).
 
 **Source:** the author's own SSG 532 notes (lecture 4). The note on Nigerian standards bodies and the kettle example were added.

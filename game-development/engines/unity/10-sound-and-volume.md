@@ -9,7 +9,7 @@ id: 9eb1091c-864a-4ce2-a49b-b0d38adda6f1
 ## Before you start
 <!-- bite: 14c68a4b-70ee-4124-8032-33fa7ee97a8e -->
 
-You have lesson 09's game: goat, puffs, hurts and stomps all firing events into GameManager, but in silence. [[game-development/15-game-audio|Core lesson 15]] covered buses and decibels; this lesson builds them.
+You have [[game-development/engines/unity/09-goats|lesson 09]]'s game: goat, puffs, hurts and stomps all firing events into GameManager, but in silence. [[game-development/15-game-audio|Core lesson 15]] covered buses and decibels; this lesson builds them.
 
 After this lesson you will be able to:
 
@@ -100,7 +100,7 @@ public static class SoundBank
 
 `_tone_data()` fills `frames = seconds × sampleRate` samples, each a sine value faded to zero at the end (the fade is what stops the click), as floats in $[-1, 1]$. `Tone()` wraps one such array in a clip. `Melody()` strings eight tones into one clip that an AudioSource loops whole (`loop = true` repeats the clip start-to-finish — there are no loop points to set in Unity, so the seam at the loop point is just the last tone's fade into the first tone's zero-crossing start, which the fades make click-free).
 
-**Done when** `SoundBank.cs` compiles (it is not attached to any GameObject; `SoundBank.Tone(...)` is called statically, as lesson 09's manager calls it next).
+**Done when** `SoundBank.cs` compiles (it is not attached to any GameObject; `SoundBank.Tone(...)` is called statically, as [[game-development/engines/unity/09-goats|lesson 09]]'s manager calls it next).
 
 ## Step 3: sources in the manager, wired to the events
 <!-- bite: 5ce854f6-b380-46ec-b259-fd9d820771a8 -->
@@ -116,7 +116,7 @@ In `Main.unity`, add five **AudioSource** components to the `Level` GameObject (
     public AudioSource musicPlayer;
 ```
 
-First, Ada announces jumps. `PlayerController` already declares `public event Action Jumped;` (lesson 09) — fire it inside the jump block in `FixedUpdate`, right where the upward velocity is set: `Jumped?.Invoke();`.
+First, Ada announces jumps. `PlayerController` already declares `public event Action Jumped;` ([[game-development/engines/unity/09-goats|lesson 09]]) — fire it inside the jump block in `FixedUpdate`, right where the upward velocity is set: `Jumped?.Invoke();`.
 
 Then edit `GameManager.Start()`: after the existing wiring, assign the mixer groups, the clips, and start the music:
 
@@ -180,7 +180,7 @@ rooftop-runner/
 
 1. **A player is silent.** Its output group names a group that is not in the mixer (or a typo: `"sfx"` is not `"SFX"` — `FindMatchingGroups` returns an empty array and the `[0]` throws in the Console, so read it first). The mixer and the code must agree exactly; silent players fail with no error of their own.
 2. **The music loop sounds pitched or ends with a click.** The clip was built at the wrong sample rate relative to its data count, or a tone's fade was removed so each segment starts mid-swing at full amplitude. `_tone_data`'s fade ramps the end down; the start is a sine at zero, which is already click-free — and a looped `AudioSource` repeats the *whole clip*, so there are no loop points to mis-set.
-3. **Every sound plays twice on jump.** `Jumped` was both invoked in the jump block *and* subscribed to the action's `performed` callback in the controller. One announcement, one subscription — the event is fired in `FixedUpdate` where the jump actually happens; the callback in lesson 05 only remembers the press.
+3. **Every sound plays twice on jump.** `Jumped` was both invoked in the jump block *and* subscribed to the action's `performed` callback in the controller. One announcement, one subscription — the event is fired in `FixedUpdate` where the jump actually happens; the callback in [[game-development/engines/unity/05-jumping-that-feels-good|lesson 05]] only remembers the press.
 
 ## Check your understanding
 <!-- bite: f3bdecee-f1db-416d-9529-41d90e52f01f -->
@@ -235,5 +235,5 @@ You're done when the loop plays under the effects, each one-shot fires from its 
 <!-- bite: cfc844e2-23fc-4734-9c72-f7f43bb468f2 -->
 
 - **Not run yet:** written from memory of Unity 6 and not run in the editor, so menu names may differ a little between versions. The `AudioClip.Create`/`SetData` calls are Unity 6 API as documented.
-- **Level:** beginner. Lesson 10 of [[game-development/engines/unity/index|Unity]].
+- **Level:** beginner. Part of [[game-development/engines/unity/index|Unity]].
 - **Written:** 2026-12-12.

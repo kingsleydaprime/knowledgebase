@@ -47,11 +47,11 @@ The picture stops where the form starts acting. A paper form does not run your c
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Your type hints are the rules.** Declare that an order has a dish and a quantity, and FastAPI checks every request against that shape (lessons 007 and 008).
-2. **The API documents itself.** The same types produce live documentation you can try in the browser (lesson 023).
-3. **Dependencies are declared, not fetched.** A handler lists what it needs, such as a database session, and FastAPI supplies it (lesson 006).
-4. **Errors get one shape.** However something fails, the caller gets the same kind of error reply with the right status code (lessons 009 and 010).
-5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 015 and 016).
+1. **Your type hints are the rules.** Declare that an order has a dish and a quantity, and FastAPI checks every request against that shape ([[backend/frameworks/fastapi/02-the-core-backend/007-validation-1|lesson 007]] and [[backend/frameworks/fastapi/02-the-core-backend/008-validation-2|lesson 008]]).
+2. **The API documents itself.** The same types produce live documentation you can try in the browser ([[backend/frameworks/fastapi/03-designing-the-api-properly/023-api-docs-1|lesson 023]]).
+3. **Dependencies are declared, not fetched.** A handler lists what it needs, such as a database session, and FastAPI supplies it ([[backend/frameworks/fastapi/02-the-core-backend/006-wiring-dependencies|lesson 006]]).
+4. **Errors get one shape.** However something fails, the caller gets the same kind of error reply with the right status code ([[backend/frameworks/fastapi/02-the-core-backend/009-errors-1|lesson 009]] and [[backend/frameworks/fastapi/02-the-core-backend/010-errors-2|lesson 010]]).
+5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment ([[backend/frameworks/fastapi/02-the-core-backend/015-transactions-and-isolation-1|lesson 015]] and [[backend/frameworks/fastapi/02-the-core-backend/016-transactions-and-isolation-2|lesson 016]]).
 
 ## What you will learn in this subject
 <!-- bite: d077d0e0-ce4a-4277-995c-027e696e5f0b -->

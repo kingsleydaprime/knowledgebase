@@ -278,4 +278,4 @@ Mama has a new use for all this. She's printing flyers and sending SMS for the D
 ## About this lesson
 <!-- bite: b2b4fd5c-cb54-4e20-8ec3-7dab6590edcf -->
 
-**Level:** Advanced. Lesson 45, part 2 of 2 on caching, in [[backend/frameworks/express/index|Express]]. Covers invalidation with generation numbers (write, then bump), HTTP caching with `Cache-Control` and `ETag`, `no-store` for personal routes, rate limits in Redis shared by every server, and testing the cache. Split from the single "Caching with Redis" lesson on 2026-12-09.
+**Level:** Advanced. Part 2 of 2 on caching, in [[backend/frameworks/express/index|Express]]. Covers invalidation with generation numbers (write, then bump), HTTP caching with `Cache-Control` and `ETag`, `no-store` for personal routes, rate limits in Redis shared by every server, and testing the cache. Split from the single "Caching with Redis" lesson on 2026-12-09.

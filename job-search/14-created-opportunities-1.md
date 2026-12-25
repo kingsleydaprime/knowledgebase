@@ -9,7 +9,7 @@ id: 16b67bb4-2b02-40a6-836f-973d3738014f
 ## Before you start
 <!-- bite: 0fa7fad6-6d69-4d8c-959c-ec4bf943bd96 -->
 
-You need [[job-search/13-advertised-roles-2|Advertised Roles 2: Is It Worth Applying?]]. Your tracker should hold qualified adverts, and your project file should name two or three kinds of company to approach without an advert (lesson 11).
+You need [[job-search/13-advertised-roles-2|Advertised Roles 2: Is It Worth Applying?]]. Your tracker should hold qualified adverts, and your project file should name two or three kinds of company to approach without an advert ([[job-search/11-two-ways-to-find-opportunities|lesson 11]]).
 
 After this lesson you will be able to:
 
@@ -52,7 +52,7 @@ You know the two ways to find opportunities, and you've qualified your adverts. 
 
 ![From job search plan to a company list: plan, company type, constraints, then a list from Sales Navigator, AI research or directories](images/js-plan-to-list.svg)
 
-Read your plan and pull out the kinds of company it points at. Three examples from the plans in lessons 05 and 06:
+Read your plan and pull out the kinds of company it points at. Three examples from the plans in [[job-search/05-your-job-search-plan-1|lesson 05]] and [[job-search/06-your-job-search-plan-2|lesson 06]]:
 
 1. **Content writer, health interest** → mental health businesses that sell a product or service; health and lifestyle coaching businesses.
 2. **Data analyst, likes online retail** → data consulting firms; online retail companies.
@@ -86,7 +86,7 @@ If you really want one exact kind of company, start there. Once you've approache
 ![Where to find companies: Sales Navigator when the constraints are filters, AI deep research when they are not, and directories always first](images/js-three-finders.svg)
 
 1. **Directories**: check first, whatever you're looking for. Someone may have built your list already.
-2. **Sales Navigator**: when your constraints are things you can filter: size, place, industry, keywords. Lesson 15 covers it.
+2. **Sales Navigator**: when your constraints are things you can filter: size, place, industry, keywords. [[job-search/15-created-opportunities-2|Lesson 15]] covers it.
 3. **AI deep research**: when your constraints are hard to filter: what they sell, who they serve, how they work.
 
 You can combine all three to build one list.
@@ -238,7 +238,7 @@ You can turn your plan into company types, add the right number of constraints, 
 ## About this lesson
 <!-- bite: c34167e6-8b25-4691-83ba-8108e191b748 -->
 
-- **Level:** beginner. Lesson 14 of [[job-search/index|Job Search]], part 4 (company research).
+- **Level:** beginner. Part of [[job-search/index|Job Search]], part 4 (company research).
 - **Source:** A Timmy's job search video, Module 4: the first steps of finding companies with no advert (job search plan to company archetypes, constraints and the warning against too many, the three ways to find companies, AI deep research and its three examples, and the kinds of directory). His workbook's prompt templates and directory lists aren't copied; the four-part prompt outline here is ours. The tailor picture, the constraint counts and the quiz examples are ours.
 - **Pictures:** made by `scripts/diagrams/jobsearch.py`, which asserts that each constraint shrinks the example list.
 - **Written:** 2026-12-15, in our own words from the video.

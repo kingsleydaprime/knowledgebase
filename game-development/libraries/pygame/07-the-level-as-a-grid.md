@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What a tile map is
 <!-- bite: 2a0a951a-f00c-4755-9409-a88b71d5bb6b -->
 
-How do you write a level down? Ada runs over a flat line at $y = 288$. The real level is 40 tiles wide and 11 tall, with rooftops, gaps, puff-puff to collect, a goat, a flag and her starting point — all in one text file you can edit in any editor. Now we load it, answers questions about it, and draws it. Colliding with it is lessons 08–09.
+How do you write a level down? Ada runs over a flat line at $y = 288$. The real level is 40 tiles wide and 11 tall, with rooftops, gaps, puff-puff to collect, a goat, a flag and her starting point — all in one text file you can edit in any editor. Now we load it, answers questions about it, and draws it. Colliding with it is [[game-development/libraries/pygame/08-collisions-1|lesson 08]]–[[game-development/libraries/pygame/09-collisions-2|lesson 09]].
 
 ## Terms used in this lesson
 <!-- bite: eaf5928f-950e-47ca-a628-33c125f3810b -->
@@ -50,7 +50,7 @@ The file is 11 rows of 40 characters. `#` is rooftop, `.` is sky, `*` is puff-pu
 
 ![Level 1 as a 40 by 11 grid of 32 px tiles, with rooftops, puff-puff, a goat, the flag and Ada's start; pixel (100, 200) is in tile (3, 6)](../../images/gd-level-grid.svg)
 
-Look at the bottom three rows: rooftops with two gaps. Ada will fall through those gaps in lesson 08. Until then she is still held up by the flat floor — she will visually sink 32 px into the top rooftop row, and lesson 08 is exactly the fix.
+Look at the bottom three rows: rooftops with two gaps. Ada will fall through those gaps in [[game-development/libraries/pygame/08-collisions-1|lesson 08]]. Until then she is still held up by the flat floor — she will visually sink 32 px into the top rooftop row, and [[game-development/libraries/pygame/08-collisions-1|lesson 08]] is exactly the fix.
 
 ## Step 2: the module
 <!-- bite: 375750c9-60dd-486d-b8ea-a7797480830e -->
@@ -108,7 +108,7 @@ def find_tiles(level: Level, kind: str) -> list[tuple[int, int]]:
     return found
 ```
 
-Three rules to notice, because lessons 08–09 lean on all of them:
+Three rules to notice, because [[game-development/libraries/pygame/08-collisions-1|lesson 08]]–[[game-development/libraries/pygame/09-collisions-2|lesson 09]] lean on all of them:
 
 - **Rows first:** `rows[ty][tx]`. Swapping them is the classic tile-map bug; everything still "works" and the level comes out transposed.
 - **Outside is defined, not an error:** left and right of the map are walls (`"#"`), above the map is sky, below it is a drop (`"."`). Ada can never leave the level sideways, and pits are lethal by falling out of the world, not by hitting an exception.
@@ -145,7 +145,7 @@ for tx, ty in find_tiles(level, "*"):
 
 with the colour defined at the top of `main.py` next to the others: `PUFF = (250, 204, 21)` (yellow, inset 8 px in its tile so it reads as a collectable, not a tile).
 
-**Done when** the window shows the left half of level 1 — 20 of its 40 columns, since the window is 20 tiles wide and the camera does not exist yet: rooftops with two gaps, floating platforms, and yellow puff-puff squares on them. Ada still floats on her old flat floor line, sunk into the rooftops; collisions come in lesson 08.
+**Done when** the window shows the left half of level 1 — 20 of its 40 columns, since the window is 20 tiles wide and the camera does not exist yet: rooftops with two gaps, floating platforms, and yellow puff-puff squares on them. Ada still floats on her old flat floor line, sunk into the rooftops; collisions come in [[game-development/libraries/pygame/08-collisions-1|lesson 08]].
 
 ## Step 4: test it
 <!-- bite: bc35da23-41c4-46f7-91ad-a2cf7ab17806 -->
@@ -218,7 +218,7 @@ rooftop-runner/
 1. **`rows[tx][ty]`.** Rows come first: `rows[ty][tx]`. The transposed version compiles, runs, and draws a level nobody designed.
 2. **Pixels where tiles belong.** `tile_at(level, x, y)` with pixel coordinates instead of `to_tile(x)` first returns answers for the wrong cells, worst near the right edge where the outside-wall rule kicks in 32× too early.
 3. **Paths relative to wherever you launched from.** `Path("levels/level1.txt")` breaks when you run `python /path/to/main.py` from another folder. Anchor to `Path(__file__).parent`.
-4. **Drawing all 440 tiles every frame forever.** Fine at this size; lesson 18 draws only what is on screen. Note it, do not optimise it yet.
+4. **Drawing all 440 tiles every frame forever.** Fine at this size; [[game-development/libraries/pygame/18-performance|lesson 18]] draws only what is on screen. Note it, do not optimise it yet.
 
 ## Check your understanding
 <!-- bite: 9f774058-7a97-4a61-b5a4-d5c59be7a15c -->
@@ -260,5 +260,5 @@ You're done when level 1 is drawn from the text file, the tests pass, the real f
 ## About this lesson
 <!-- bite: 3834d2b6-4540-4f61-beec-5fb86464c610 -->
 
-- **Level:** beginner. Lesson 07 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/07-the-level-as-a-grid/index|Canvas and Three.js 06]] with the same level and numbers.
+- **Level:** beginner. Part of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/07-the-level-as-a-grid/index|Canvas and Three.js 06]] with the same level and numbers.
 - **Written:** 2026-12-12.

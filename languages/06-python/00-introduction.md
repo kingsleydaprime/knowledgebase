@@ -16,7 +16,7 @@ By the end of this lesson you can:
 - say in your own words what Python is for;
 - name the route through this subject, from the data model to the runtime and practice;
 - say what kinds of programs you will be writing along that route;
-- say what to have ready before lesson 01 installs Python and sets up your editor.
+- say what to have ready before [[languages/06-python/01-installing-and-setting-up-python|lesson 01]] installs Python and sets up your editor.
 
 ## What Python is
 <!-- bite: 4131e751-8409-4e27-bf82-2e32c06a496c -->
@@ -39,11 +39,11 @@ The analogy stops at literalness. An orchestra understands intention; Python doe
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Names are labels on objects.** A variable points at an object that lives elsewhere, and assigning it again adds a label without copying (lesson 02).
-2. **Everything is an object.** Numbers, functions and even classes are objects you can pass around (lessons 04 and 05).
-3. **Values can come one at a time.** Iterators and generators produce the next item only when asked, so a huge file never has to fit in memory (lesson 06).
-4. **Type hints are notes, not rules.** Python ignores them when it runs; tools read them to catch mistakes first (lesson 08).
-5. **One thread runs Python at a time.** Because of the GIL, threads help when waiting on the network, and separate processes help with heavy calculation (lessons 12 and 17).
+1. **Names are labels on objects.** A variable points at an object that lives elsewhere, and assigning it again adds a label without copying ([[languages/06-python/02-the-data-model|lesson 02]]).
+2. **Everything is an object.** Numbers, functions and even classes are objects you can pass around ([[languages/06-python/04-functions-and-scope|lesson 04]] and [[languages/06-python/05-classes-and-the-object-model|lesson 05]]).
+3. **Values can come one at a time.** Iterators and generators produce the next item only when asked, so a huge file never has to fit in memory ([[languages/06-python/06-iterators-generators-and-comprehensions|lesson 06]]).
+4. **Type hints are notes, not rules.** Python ignores them when it runs; tools read them to catch mistakes first ([[languages/06-python/08-typing-and-type-hints|lesson 08]]).
+5. **One thread runs Python at a time.** Because of the GIL, threads help when waiting on the network, and separate processes help with heavy calculation ([[languages/06-python/12-concurrency-and-the-gil|lesson 12]] and [[languages/06-python/17-asyncio-in-depth|lesson 17]]).
 
 ## What you'll learn in this subject
 <!-- bite: 0a73429f-7224-4c30-8983-265f409147de -->
@@ -61,9 +61,9 @@ The route sets up your machine first, builds the model, then the features every 
 
 Every lesson from 01 on adds to one folder, `python-course/`, so each new idea is tried on code you already own. By the end you will have built `logwatch`, a command-line log analyser that parses web access logs, fetches URL summaries concurrently, writes reports a crash cannot half-write, and ships with tests and a profiled release.
 
-Lessons 01 to 04 are worth reading in order. This lesson installs nothing and asks you to write no code.
+[[languages/06-python/01-installing-and-setting-up-python|Lesson 01]] to [[languages/06-python/04-functions-and-scope|lesson 04]] are worth reading in order. This lesson installs nothing and asks you to write no code.
 
-**Have ready for lesson 01:** a computer running Windows, macOS or Linux where you are allowed to install programs, an internet connection, and about half an hour. Lesson 01 installs Python itself, VS Code and its Python extension.
+**Have ready for [[languages/06-python/01-installing-and-setting-up-python|lesson 01]]:** a computer running Windows, macOS or Linux where you are allowed to install programs, an internet connection, and about half an hour. [[languages/06-python/01-installing-and-setting-up-python|Lesson 01]] installs Python itself, VS Code and its Python extension.
 
 ## Check your understanding
 <!-- bite: a7b343fa-99cc-45a7-a950-81520ee38c65 -->

@@ -500,4 +500,4 @@ But the biggest hole is still open: anybody can read Bayo's order. The gate can'
 <!-- bite: 4f1ca105-d0a1-4733-ab48-22485a913bf9 -->
 
 - **Run:** 2026-12-24, on Spring Boot 4.2.1, Java 21.0.13 and PostgreSQL 18.6. All the tests pass. All fifteen routes were called as a customer (403), with the old staff key (401) and as staff (they work). The compile error is from a real build. Practice task 1 is the same error, seen by removing a line instead of adding an action; tasks 2 and 3 were run.
-- **Level:** Intermediate. Lesson 30, part 1 of 2 on authorization, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers roles and permissions, one policy the compiler keeps complete, permission marks on routes, and replacing the shared staff key.
+- **Level:** Intermediate. Part 1 of 2 on authorization, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers roles and permissions, one policy the compiler keeps complete, permission marks on routes, and replacing the shared staff key.

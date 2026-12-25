@@ -9,7 +9,7 @@ id: b10af9f6-57c3-4b35-a21e-edf98c6dbb6d
 ## Before you start
 <!-- bite: a80dea6d-f4e5-458c-91a8-eaff80c73045 -->
 
-Read [[english-writing/18-emails-and-formal-letters|Emails and Formal Letters]] first. This lesson puts every habit from lessons 01 to 15 in order, so you'll be looking back at all of them.
+Read [[english-writing/18-emails-and-formal-letters|Emails and Formal Letters]] first. This lesson puts every habit from [[english-writing/01-what-good-writing-is|lesson 01]] to [[english-writing/15-cutting-and-editing|lesson 15]] in order, so you'll be looking back at all of them.
 
 After this lesson you will be able to:
 
@@ -28,7 +28,7 @@ So editors work **from big to small**: structure first, then paragraphs, then se
 ## Where we stopped
 <!-- bite: 619007a4-7599-4ef4-9610-b217159196ee -->
 
-All 24 of Ada's mistakes have been fixed, one kind at a time, across lessons 04 to 15. Your piece has been through every habit, one at a time too. Now both get a full edit, in order.
+All 24 of Ada's mistakes have been fixed, one kind at a time, across [[english-writing/04-concord-1|lesson 04]] to [[english-writing/15-cutting-and-editing|lesson 15]]. Your piece has been through every habit, one at a time too. Now both get a full edit, in order.
 
 ## Think of it like this
 <!-- bite: 56634f10-63fe-4c50-b9c6-872152462df7 -->
@@ -47,12 +47,12 @@ Editing is cleaning in the right order: big decisions first, the floor (the proo
 ## What each pass checks
 <!-- bite: c70c2ffa-221a-4f10-9a61-b56e144ff115 -->
 
-1. **Structure** (lessons 01, 14, 16): does the piece do its job for its reader? Is the order right? Does the one-sentence summary match?
-2. **Paragraphs** (lesson 14): one idea each, with topic sentences that tell the argument alone?
-3. **Sentences** (lessons 03, 12): complete, one idea each, subject and verb early, lists parallel?
-4. **Words** (lessons 13, 15): plain, exact, no filler, no clichés, a specific ending?
-5. **Grammar** (lessons 04–07): every verb agrees; tenses right and steady?
-6. **Punctuation, capitals and numbers** (lessons 08–11).
+1. **Structure** ([[english-writing/01-what-good-writing-is|lesson 01]], [[english-writing/14-paragraphs|lesson 14]], [[english-writing/16-reading-for-meaning|lesson 16]]): does the piece do its job for its reader? Is the order right? Does the one-sentence summary match?
+2. **Paragraphs** ([[english-writing/14-paragraphs|lesson 14]]): one idea each, with topic sentences that tell the argument alone?
+3. **Sentences** ([[english-writing/03-the-sentence|lesson 03]], [[english-writing/12-sentence-length-and-structure|lesson 12]]): complete, one idea each, subject and verb early, lists parallel?
+4. **Words** ([[english-writing/13-choosing-words|lesson 13]], [[english-writing/15-cutting-and-editing|lesson 15]]): plain, exact, no filler, no clichés, a specific ending?
+5. **Grammar** ([[english-writing/04-concord-1|lesson 04]]–[[english-writing/07-tenses-2|lesson 07]]): every verb agrees; tenses right and steady?
+6. **Punctuation, capitals and numbers** ([[english-writing/08-full-stops-and-commas|lesson 08]]–[[english-writing/11-capitals-numbers-and-abbreviations|lesson 11]]).
 7. **Proofread aloud, slowly**: typos, missing words, doubled words, and errors the edits created.
 
 ## Proofreading well
@@ -238,4 +238,4 @@ Recap: edit from big to small: structure, paragraphs, sentences, words, grammar,
 ## About this lesson
 <!-- bite: 889511b4-6260-4774-bd30-12a0792bf41a -->
 
-**Level:** intermediate. Lesson 20 of English writing, part D (reading and whole pieces). It covers the seven editing passes and why their order matters, proofreading techniques, Ada's finished article with all 24 fixes tabulated, and a seven-pass practice edit. It moves the project forward: Ada's article finished, and your piece fully edited. Written on 2026-12-08; the list of 24 mistakes is in `scripts/diagrams/english.py`, which checks it and draws the picture.
+**Level:** intermediate. Part of English writing, part D (reading and whole pieces). It covers the seven editing passes and why their order matters, proofreading techniques, Ada's finished article with all 24 fixes tabulated, and a seven-pass practice edit. It moves the project forward: Ada's article finished, and your piece fully edited. Written on 2026-12-08; the list of 24 mistakes is in `scripts/diagrams/english.py`, which checks it and draws the picture.

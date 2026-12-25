@@ -72,7 +72,7 @@ A homogeneous 2D point is $(x_h, y_h, h)$ with $x = x_h/h$ and $y = y_h/h$; usua
 ## 1. Why homogeneous coordinates: points move, directions turn
 <!-- bite: 90093d78-668b-4f7c-b839-1e27178df7a6 -->
 
-One more thing the extra coordinate does for free: a point $(x, y, 1)$ picks up a translation, but a direction $(x, y, 0)$ does not, because its last number multiplies the shift by $0$. That is lesson 11's $w$, now sitting in the matrix — slide a whole shape and its corners move while its arrows (light directions, normals) still point the same way. Points move, directions only turn and stretch.
+One more thing the extra coordinate does for free: a point $(x, y, 1)$ picks up a translation, but a direction $(x, y, 0)$ does not, because its last number multiplies the shift by $0$. That is [[computer-graphics/11-vectors-in-graphics-1|lesson 11]]'s $w$, now sitting in the matrix — slide a whole shape and its corners move while its arrows (light directions, normals) still point the same way. Points move, directions only turn and stretch.
 
 With that settled, here are the matrices themselves — translation and scaling first, because everything else is built the same way.
 
@@ -391,7 +391,7 @@ Still a square, still centred on the origin, just turned — $B(1, 1)$ went up a
 2. **Rotating about the origin when the question says about a point.** Translate–rotate–translate back.
 3. **Relabelling corners.**
 4. **Skipping the pivot check.** The pivot must end up exactly where the last translation puts it.
-5. **Giving a direction $w = 1$.** In 2D homogeneous coordinates a direction is $(x, y, 0)$; stored as $(x, y, 1)$ it picks up every translation, and light directions and normals drift when the shape moves — lesson 11's trap, now inside a matrix.
+5. **Giving a direction $w = 1$.** In 2D homogeneous coordinates a direction is $(x, y, 0)$; stored as $(x, y, 1)$ it picks up every translation, and light directions and normals drift when the shape moves — [[computer-graphics/11-vectors-in-graphics-1|lesson 11]]'s trap, now inside a matrix.
 
 ## Check your understanding
 <!-- bite: 21aa6e1a-cad4-44b3-a700-bd659a02196d -->

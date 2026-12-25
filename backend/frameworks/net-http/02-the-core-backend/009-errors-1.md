@@ -273,5 +273,5 @@ But nothing turns them into responses yet. Each package still has its own `write
 <!-- bite: ecc19697-f87d-4d2d-ad60-769aaa80cc0c -->
 
 - **Not run yet:** brought to the standard on 2026-12-11 (question line, picture, quiz) without running the code again.
-- **Level:** Intermediate. Lesson 09, part 1 of 2 on errors and structured responses, in [[backend/frameworks/net-http/index|net/http]]. Covers wrapping with `%w`, `errors.Is` and `errors.As`, and one `apperr.Error` type with a kind, a code, a message and a cause. Written for Go 1.24 or later.
+- **Level:** Intermediate. Part 1 of 2 on errors and structured responses, in [[backend/frameworks/net-http/index|net/http]]. Covers wrapping with `%w`, `errors.Is` and `errors.As`, and one `apperr.Error` type with a kind, a code, a message and a cause. Written for Go 1.24 or later.
 - **History:** split from the single "Errors and Structured Responses" lesson on 2026-12-10.

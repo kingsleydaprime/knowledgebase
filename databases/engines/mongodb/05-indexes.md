@@ -38,7 +38,7 @@ Think of an index as the alphabetical card drawer behind the counter. Without it
 ## Where we stopped
 <!-- bite: 51cc5659-8145-4990-a9f5-7188b46a8a34 -->
 
-Lesson 03 ended with stage-counted pipelines on eight orders, small enough that a scan examines almost nothing worth counting. This lesson grows a deliberately bigger copy to make index effects countable. The big copy is modelled here in Python, because no server was run while writing; on your first live run the same pattern is the seeding recipe, stated in section 1.
+[[databases/engines/mongodb/03-querying-1|Lesson 03]] ended with stage-counted pipelines on eight orders, small enough that a scan examines almost nothing worth counting. This lesson grows a deliberately bigger copy to make index effects countable. The big copy is modelled here in Python, because no server was run while writing; on your first live run the same pattern is the seeding recipe, stated in section 1.
 
 ## Terms used in this lesson
 <!-- bite: 22abb392-8be5-49fa-bbd2-716b0393e4c5 -->
@@ -93,7 +93,7 @@ db.payments.createIndex({ provider_ref: 1 }, { unique: true })
 
 Four decisions cover Mama Put's questions. A **single-field** index serves equality and range filters on that field, in either direction of travel. A **compound** index serves filters by its prefix: customer-then-time serves a customer filter, sorted newest first inside the customer, with no separate sort. Equality fields belong before the sort field, and the range test, if any, after it, because that is the declared order entries are stored in. A later field alone is not served, however selective it looks. A **multikey** index is created on an array field such as `tags` or `items.dishId`; each element files its own entry pointing at the same document, which is why worked example 3 counts entries separately from documents. A **unique** index adds a refusal: the second document with the same phone or provider reference is rejected, the closest thing MongoDB has to the relational subject's unique constraints.
 
-The reference material also names text indexes for word search, sparse and partial indexes for subsets of documents, time-to-live indexes that delete documents after a stated age, and wildcard indexes over many fields. They are real families with real costs; this teaching subject creates none of them on the seed, and names them here so a reader meets them as options rather than surprises. Listing and dropping indexes use the collection's index listing and drop-by-specification forms; lesson 11 returns to watching which indexes earn their keep.
+The reference material also names text indexes for word search, sparse and partial indexes for subsets of documents, time-to-live indexes that delete documents after a stated age, and wildcard indexes over many fields. They are real families with real costs; this teaching subject creates none of them on the seed, and names them here so a reader meets them as options rather than surprises. Listing and dropping indexes use the collection's index listing and drop-by-specification forms; [[databases/engines/mongodb/11-operating-it|lesson 11]] returns to watching which indexes earn their keep.
 
 ## Worked example 1: the scan receipt, modelled
 <!-- bite: 642a179d-0391-472a-8c11-c589c2d46318 -->
@@ -166,8 +166,8 @@ The reference material also names text indexes for word search, sparse and parti
 2. **Declaring compound fields in the wrong order.** A time-then-customer index cannot serve a customer-only filter. Equality first, sort field next, range last.
 3. **Expecting a later compound field to serve alone.** The prefix rule forbids it, however selective that field is by itself.
 4. **Confusing multikey entries with documents.** Ten tag entries over six dishes file two dishes twice each. Count entries for cost, documents for answers.
-5. **Indexing everything.** Each index costs writes and storage forever. Declare indexes for stated questions, and audit them in lesson 11.
-6. **Treating unique as validation.** Unique refuses duplicates; it does not prove a phone, price or reference is well-formed. Shape rules are the validator's job from lesson 02.
+5. **Indexing everything.** Each index costs writes and storage forever. Declare indexes for stated questions, and audit them in [[databases/engines/mongodb/11-operating-it|lesson 11]].
+6. **Treating unique as validation.** Unique refuses duplicates; it does not prove a phone, price or reference is well-formed. Shape rules are the validator's job from [[databases/engines/mongodb/02-modelling-the-data|lesson 02]].
 
 ## Limits: where indexes bend
 <!-- bite: 187406f6-b1d6-463b-a6ca-a3a0c5ea5b7a -->
@@ -304,4 +304,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 8f2303cc-9bee-4327-ac88-5d700ac8d053 -->
 
-**Level:** Intermediate. Lesson 05 of the MongoDB subject. Covers single-field, compound and multikey indexes, the compound prefix rule, unique indexes, and reading `explain()` stage and examined fields. Folded from the former NoSQL reference section 3.7 on indexes, with its text, sparse, partial, time-to-live and wildcard families named as options rather than taught on the seed, and its compound-order warning kept as the lesson's prefix rule. Written, not run: the 50,000-order and 20,000-dish patterns, examined counts 50,000 against 8,333 and 10,000 with no sort, multikey entries 10 and 20,200, and the unique refusal are Python models asserted in `scripts/diagrams/db_engines_mongodb.py`; no `explain()` output, index size or timing was observed, and the first live receipts are queued in the practice section.
+**Level:** Intermediate. Part of the MongoDB subject. Covers single-field, compound and multikey indexes, the compound prefix rule, unique indexes, and reading `explain()` stage and examined fields. Folded from the former NoSQL reference section 3.7 on indexes, with its text, sparse, partial, time-to-live and wildcard families named as options rather than taught on the seed, and its compound-order warning kept as the lesson's prefix rule. Written, not run: the 50,000-order and 20,000-dish patterns, examined counts 50,000 against 8,333 and 10,000 with no sort, multikey entries 10 and 20,200, and the unique refusal are Python models asserted in `scripts/diagrams/db_engines_mongodb.py`; no `explain()` output, index size or timing was observed, and the first live receipts are queued in the practice section.

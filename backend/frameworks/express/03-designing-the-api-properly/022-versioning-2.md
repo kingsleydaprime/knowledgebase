@@ -375,4 +375,4 @@ But how does the phone app team *know* what v2 looks like? Right now they read o
 ## About this lesson
 <!-- bite: 1f93b24b-cd8b-4480-a50a-55e401c67160 -->
 
-**Level:** Intermediate. Lesson 22, part 2 of 2 on versioning, in [[backend/frameworks/express/index|Express]]. Covers a router per version, choosing a version from headers with `Vary`, defaulting to the oldest version, the `Deprecation` (RFC 9745), `Sunset` (RFC 8594) and `Link` headers, usage logging, and 410 after the sunset date. Split from the single "Versioning" lesson on 2026-12-09.
+**Level:** Intermediate. Part 2 of 2 on versioning, in [[backend/frameworks/express/index|Express]]. Covers a router per version, choosing a version from headers with `Vary`, defaulting to the oldest version, the `Deprecation` (RFC 9745), `Sunset` (RFC 8594) and `Link` headers, usage logging, and 410 after the sunset date. Split from the single "Versioning" lesson on 2026-12-09.

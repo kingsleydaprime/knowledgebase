@@ -18,7 +18,7 @@ By the end of this lesson you can:
 - say what .NET is for, in your own words;
 - name the route through this subject, from setting up to shipping;
 - say what you will build: Mama Put Till, the counter app for a roadside food seller;
-- know what to ready before lesson 01: core reading, language, tools and editor.
+- know what to ready before [[desktop/frameworks/dotnet/01-installing-and-setting-up-dotnet|lesson 01]]: core reading, language, tools and editor.
 
 ## What .NET is
 <!-- bite: 7c400c86-10af-4426-8249-1604eba22b6a -->
@@ -43,11 +43,11 @@ That string is data binding: markup describes the screen, bindings tie it to sta
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **The screen is described in markup.** You write XAML that says which controls exist and where they sit, instead of building them one by one in code (lessons 02 and 03).
-2. **Binding keeps the screen in step with the data.** Change the order total and the label showing it changes by itself (lesson 07).
-3. **A view-model holds what the screen shows.** It sits between the screen and the till's logic, so you can test it without opening a window (lessons 06 and 22).
-4. **Windows first, other platforms through Avalonia.** The tools and samples assume Windows, and Avalonia is the main route to the Mac and Linux (lessons 01 and 29).
-5. **It can ship as one self-contained program.** The app can be published with everything it needs inside, so the seller installs no separate runtime (lesson 26).
+1. **The screen is described in markup.** You write XAML that says which controls exist and where they sit, instead of building them one by one in code ([[desktop/frameworks/dotnet/02-your-first-dotnet-app|lesson 02]] and [[desktop/frameworks/dotnet/03-windows-and-layout|lesson 03]]).
+2. **Binding keeps the screen in step with the data.** Change the order total and the label showing it changes by itself ([[desktop/frameworks/dotnet/07-state-and-data-flow|lesson 07]]).
+3. **A view-model holds what the screen shows.** It sits between the screen and the till's logic, so you can test it without opening a window ([[desktop/frameworks/dotnet/06-structuring-the-app|lesson 06]] and [[desktop/frameworks/dotnet/22-testing-1|lesson 22]]).
+4. **Windows first, other platforms through Avalonia.** The tools and samples assume Windows, and Avalonia is the main route to the Mac and Linux ([[desktop/frameworks/dotnet/01-installing-and-setting-up-dotnet|lesson 01]] and [[desktop/frameworks/dotnet/29-ci-builds-for-every-platform|lesson 29]]).
+5. **It can ship as one self-contained program.** The app can be published with everything it needs inside, so the seller installs no separate runtime ([[desktop/frameworks/dotnet/26-packaging-and-installers|lesson 26]]).
 
 ## What you'll learn in this subject
 <!-- bite: e9f786a1-0ada-40da-9367-1023b3c5131b -->
@@ -103,7 +103,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: 895acc11-43f6-4ebe-acc5-555970c3ddd3 -->
 
-**Done when** you can summarise this subject in your own words: what .NET is for, the route from setting up to shipping, and the Mama Put Till app you will build — and you know what lesson 01 will ask you to ready.
+**Done when** you can summarise this subject in your own words: what .NET is for, the route from setting up to shipping, and the Mama Put Till app you will build — and you know what [[desktop/frameworks/dotnet/01-installing-and-setting-up-dotnet|lesson 01]] will ask you to ready.
 
 **Next:** [[desktop/frameworks/dotnet/01-installing-and-setting-up-dotnet|01 — Installing and Setting Up .NET]] gets the tool working. That lesson is still a stub, so expect a planned lesson there rather than a written one.
 

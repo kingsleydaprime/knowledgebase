@@ -433,4 +433,4 @@ Now remember the holes from [[backend/frameworks/fastapi/02-the-core-backend/003
 <!-- bite: 17dd2155-31a0-41ef-99ec-2da7305498e3 -->
 
 - **Not run yet:** written from [[backend/frameworks/express/02-the-core-backend/006-wiring-dependencies|Wiring Dependencies]] in FastAPI idiom, adapted to this subject's real state (factories plus `Depends()` for per-request pieces, where Express has factories alone), and not run. Compile risks on the live-check list: the router factories closing over services for `Depends(load_dish)`, and running the test as `uv run python -m tests.test_orders_service`.
-- **Level:** Intermediate. Lesson 06 of [[backend/frameworks/fastapi/index|FastAPI]]. Covers repository protocols, factory functions for repositories, services and routers, the composition root in `main.py`, where `Depends()` fits beside factories, and a first test with a fake.
+- **Level:** Intermediate. Part of [[backend/frameworks/fastapi/index|FastAPI]]. Covers repository protocols, factory functions for repositories, services and routers, the composition root in `main.py`, where `Depends()` fits beside factories, and a first test with a fake.

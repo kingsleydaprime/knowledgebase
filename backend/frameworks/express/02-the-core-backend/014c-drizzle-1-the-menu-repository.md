@@ -9,7 +9,7 @@ id: 049e3b13-dfe7-4d01-8ae2-722aba3da645
 ## Before you start
 <!-- bite: 6bcbd289-58a1-40c0-8ec7-9fb7a2d26b8d -->
 
-You should have the finished project from [[backend/frameworks/express/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]] (this detour starts from the `pg` version — if you took the Prisma detour first, your server.ts will say `createPrismaMenuRepository` where step 5 says `createPgMenuRepository`; the swap is identical). Lesson 014's spectrum helps but is not required.
+You should have the finished project from [[backend/frameworks/express/02-the-core-backend/013-data-with-postgres-3|Data with PostgreSQL 3]] (this detour starts from the `pg` version — if you took the Prisma detour first, your server.ts will say `createPrismaMenuRepository` where step 5 says `createPgMenuRepository`; the swap is identical). [[backend/frameworks/express/02-the-core-backend/014-do-you-need-an-orm|Lesson 014]]'s spectrum helps but is not required.
 
 After this lesson you will be able to:
 
@@ -102,7 +102,7 @@ npx drizzle-kit generate
 
 This writes numbered SQL files under `drizzle/`. **Read them.** Diff what it proposes against your migrations 001/002: you will find the tables, columns, defaults and the foreign key — and the `CHECK`s missing, because the schema never claimed to hold them. That diff *is* the lesson Drizzle wants you to learn early: generated migrations are only as complete as the schema you wrote, and reviewing them is not optional.
 
-Do not run `npx drizzle-kit migrate` on this database. The tables exist (your 011 runner made them, with the checks), and applying freshly generated `CREATE TABLE`s over them would fail — or, on a emptier database, quietly create tables without your guards. On a fresh project the flow is generate → read → migrate. Here, generation is for inspection, and migration ownership stays with lesson 011's runner unless you deliberately hand it over, the way 014b step 4 weighed for Prisma.
+Do not run `npx drizzle-kit migrate` on this database. The tables exist (your 011 runner made them, with the checks), and applying freshly generated `CREATE TABLE`s over them would fail — or, on a emptier database, quietly create tables without your guards. On a fresh project the flow is generate → read → migrate. Here, generation is for inspection, and migration ownership stays with [[backend/frameworks/express/02-the-core-backend/011-data-with-postgres-1|lesson 011]]'s runner unless you deliberately hand it over, the way 014b step 4 weighed for Prisma.
 
 ## Seeing the shape of it
 <!-- bite: fbf47e50-0706-43de-877a-1852c9d99269 -->
@@ -201,9 +201,9 @@ export function createDrizzleMenuRepository(db: Db): MenuRepository {
 }
 ```
 
-Compare with both predecessors. Against the `pg` version: no placeholders to count, no SQL strings, `returning()` replaces `RETURNING *` + `rows[0]`, and the dynamic-`UPDATE` allow-list from lesson 012 becomes an explicitly built `set` object — same discipline (only sent fields, never client-supplied column names), expressed as typed assignments. Against Prisma: ids arrive as strings, errors arrive as the driver's own (note `err.cause.code` — Drizzle wraps the `pg` error rather than translating it, which is the SQL-near surface showing), and there is no generated client anywhere. The SQL in the log is the SQL you pictured writing.
+Compare with both predecessors. Against the `pg` version: no placeholders to count, no SQL strings, `returning()` replaces `RETURNING *` + `rows[0]`, and the dynamic-`UPDATE` allow-list from [[backend/frameworks/express/02-the-core-backend/012-data-with-postgres-2|lesson 012]] becomes an explicitly built `set` object — same discipline (only sent fields, never client-supplied column names), expressed as typed assignments. Against Prisma: ids arrive as strings, errors arrive as the driver's own (note `err.cause.code` — Drizzle wraps the `pg` error rather than translating it, which is the SQL-near surface showing), and there is no generated client anywhere. The SQL in the log is the SQL you pictured writing.
 
-One guard rail worth knowing: `.set({})` with nothing in it is an error, which is fine — your validation already refuses an empty patch with a 400 (lesson 008), so `set` is never empty by the time it gets here.
+One guard rail worth knowing: `.set({})` with nothing in it is an error, which is fine — your validation already refuses an empty patch with a 400 ([[backend/frameworks/express/02-the-core-backend/008-validation-2|lesson 008]]), so `set` is never empty by the time it gets here.
 
 ## Step 6: swap, then look at the log
 <!-- bite: ea33f4a7-7f53-48c3-b828-705fbf161683 -->
@@ -222,8 +222,8 @@ const menuRepository = createDrizzleMenuRepository(db);
 
 1. **`typeof dishes.$inferSelect`**: Drizzle derives the row type from the table definition. Change a column in `schema.ts` and `toDish`'s parameter changes with it — schema-checked, no generated files.
 2. **`Partial<{...}>` for `set`**: the update builder wants exactly the fields being changed. Building the object field by field from `changes` keeps "not sent" (`undefined`) out of the statement, instead of relying on the builder to skip it.
-3. **`(err as { cause?: { code?: string } }).cause?.code`**: the `23503` check from lesson 012, one wrapper deeper. Drizzle does not translate driver errors for you; you read the shape it actually throws.
-4. **`result.rowCount`**: the node-postgres delete result carries the affected count, the same signal lesson 012 used to answer `true`/`false`.
+3. **`(err as { cause?: { code?: string } }).cause?.code`**: the `23503` check from [[backend/frameworks/express/02-the-core-backend/012-data-with-postgres-2|lesson 012]], one wrapper deeper. Drizzle does not translate driver errors for you; you read the shape it actually throws.
+4. **`result.rowCount`**: the node-postgres delete result carries the affected count, the same signal [[backend/frameworks/express/02-the-core-backend/012-data-with-postgres-2|lesson 012]] used to answer `true`/`false`.
 
 ## Your project so far
 <!-- bite: 72f00294-4473-4dd8-baf6-56f054562aab -->
@@ -251,8 +251,8 @@ mama-put-api/
 
 1. **Applying generated migrations over tables that already exist.** `drizzle-kit generate` proposes; you dispose. On this database the files are for reading — and the reading shows what your schema does *not* carry (the `CHECK`s).
 2. **Believing the schema file restates the database.** It restates columns, keys, references and defaults. Constraints that live only in migrations live nowhere in `schema.ts`; generating a fresh database from it alone would build tables without your guards.
-3. **Building `set` from the request object directly.** Keys must come from your code (the explicit `if` assignments), never from client input — lesson 012's allow-list rule, same as ever.
-4. **Forgetting `.returning()`.** Without it, insert/update give you no row back and you are back to a second `SELECT` — lesson 012's `RETURNING *` lesson, in builder clothes.
+3. **Building `set` from the request object directly.** Keys must come from your code (the explicit `if` assignments), never from client input — [[backend/frameworks/express/02-the-core-backend/012-data-with-postgres-2|lesson 012]]'s allow-list rule, same as ever.
+4. **Forgetting `.returning()`.** Without it, insert/update give you no row back and you are back to a second `SELECT` — [[backend/frameworks/express/02-the-core-backend/012-data-with-postgres-2|lesson 012]]'s `RETURNING *` lesson, in builder clothes.
 5. **Losing the driver error.** Catching the foreign-key case means reading `cause.code`; a bare `err.code` check silently never matches, and the 409 becomes a 500.
 
 ## Check your understanding
@@ -302,7 +302,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Lesson 012's allow-list rule in builder clothes: the keys in a `SET` clause are chosen by your code, one named field at a time, and a field the client didn't send (`undefined`) is omitted entirely rather than written.
+   [[backend/frameworks/express/02-the-core-backend/012-data-with-postgres-2|Lesson 012]]'s allow-list rule in builder clothes: the keys in a `SET` clause are chosen by your code, one named field at a time, and a field the client didn't send (`undefined`) is omitted entirely rather than written.
 
    </details>
 
@@ -311,7 +311,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Postgres refuses with `23503`. Drizzle propagates it wrapped — the repository reads `(err as {cause?: {code?: string}}).cause?.code`, matches `"23503"`, and throws your `conflict("dish-has-orders", ...)` 409, the same answer the `pg` repository gave in lesson 012. A bare `err.code` check would miss, because Drizzle kept the driver's code one level down, on `cause`.
+   Postgres refuses with `23503`. Drizzle propagates it wrapped — the repository reads `(err as {cause?: {code?: string}}).cause?.code`, matches `"23503"`, and throws your `conflict("dish-has-orders", ...)` 409, the same answer the `pg` repository gave in [[backend/frameworks/express/02-the-core-backend/012-data-with-postgres-2|lesson 012]]. A bare `err.code` check would miss, because Drizzle kept the driver's code one level down, on `cause`.
 
    </details>
 
@@ -342,4 +342,4 @@ The menu is Drizzle's, the SQL in the log is SQL you recognise, and generated mi
 
 - **Not run yet:** written on 2026-12-12 without executing the code (drizzle-kit generate output and its diff against 001/002, the menu swap and the logged patches are unverified). Listed in labs/README.md, "Labs not run yet", with live checks in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`: follow the lesson in your Mama Put project, fix whatever the run shows in the lesson, then delete this line and those rows.
 
-**Level:** Intermediate, optional. Optional lesson 014c in [[backend/frameworks/express/index|Express]], part 1 of 2 on Drizzle, taken after Data with PostgreSQL 3 (013) or after the Prisma detour. Written against Drizzle ORM and drizzle-kit current releases over the `pg` 8 pool from lesson 012 (`drizzle-orm/node-postgres`), PostgreSQL 17. Migration files are generated for inspection only in this lesson; ownership is discussed in 014d.
+**Level:** Intermediate, optional. Optional lesson 014c in [[backend/frameworks/express/index|Express]], part 1 of 2 on Drizzle, taken after Data with PostgreSQL 3 (013) or after the Prisma detour. Written against Drizzle ORM and drizzle-kit current releases over the `pg` 8 pool from [[backend/frameworks/express/02-the-core-backend/012-data-with-postgres-2|lesson 012]] (`drizzle-orm/node-postgres`), PostgreSQL 17. Migration files are generated for inspection only in this lesson; ownership is discussed in 014d.

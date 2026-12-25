@@ -14,7 +14,7 @@ You have [[game-development/libraries/raylib/26-colliding-with-stalls|Colliding 
 After this lesson you will be able to:
 
 - simulate a crate with gravity, a floor bounce and ground friction in `crate.c`;
-- say why velocity-before-position (lesson 06's order) is the step;
+- say why velocity-before-position ([[game-development/libraries/raylib/06-running-and-gravity|lesson 06]]'s order) is the step;
 - shove a crate when Ada runs into it, and keep it out of the stalls.
 
 ## What a physics step is
@@ -25,7 +25,7 @@ Stalls stand still, so push-out was enough. Crates fall, bounce and get shoved �
 ## Terms used in this lesson
 <!-- bite: ef2166ba-0599-4f4a-830d-945ae755aa10 -->
 
-1. **Step (integration)**: One fixed step applies the forces to velocity, then moves the position by that velocity: `v += a·dt`, then `p += v·dt`. Swap the order and every falling thing in the game is one step late — the lesson 06 rule, now in 3D.
+1. **Step (integration)**: One fixed step applies the forces to velocity, then moves the position by that velocity: `v += a·dt`, then `p += v·dt`. Swap the order and every falling thing in the game is one step late — the [[game-development/libraries/raylib/06-running-and-gravity|lesson 06]] rule, now in 3D.
 2. **Restitution**: Restitution is the bounce's share of speed kept: 0.5 here. Each bounce halves the impact speed, so bounce heights quarter: the crate that fell 2.5 m rises about 0.62 m, then 0.16 m, then rests.
 3. **Resting**: A crate rests when it lands slower than 1 m/s: velocity zeroed, sitting at `y = half`. Without a rest threshold, gravity and the bounce would jitter it forever, trading tiny bounces.
 4. **Own physics**: Own physics means the simulation is the code you can see — $9.81\ \text{m/s}^2$ down, a floor at $y = \text{half}$, friction when grounded. No engine, no hidden solver: every number in the test is one you can recompute.
@@ -114,7 +114,7 @@ void crate_shove(Crate *crate, Vec3 dir, float power) {
 
 ![The physics step: forces change velocity, velocity changes position, the floor answers](../../images/gd3-physics-step.svg)
 
-Read the step top to bottom: gravity into `vel.y`; position by velocity; then, only if the crate is at floor height, friction on the horizontal slide and the bounce-or-rest decision. Friction is the lesson 24 damp factor again — $e^{-3 \cdot dt}$ a step — so it bites the same per second at any rate. (While airborne there is no friction at all, which the test's slide distance will show you.)
+Read the step top to bottom: gravity into `vel.y`; position by velocity; then, only if the crate is at floor height, friction on the horizontal slide and the bounce-or-rest decision. Friction is the [[game-development/libraries/raylib/24-a-third-person-camera|lesson 24]] damp factor again — $e^{-3 \cdot dt}$ a step — so it bites the same per second at any rate. (While airborne there is no friction at all, which the test's slide distance will show you.)
 
 Add both files to the Makefile.
 
@@ -205,7 +205,7 @@ static const Color CRATE_COLOUR = {146, 64, 14, 255}; /* crate wood */
     crates[2] = crate_make(vec3_make(13.0f, 1.5f, 11.0f), 0.5f);
 ```
 
-In the step, after Ada's walk and collision, step each crate, keep it out of stalls (the lesson 26 push-out, with the crate's own 0.75 m reach), and shove a slow crate Ada runs into:
+In the step, after Ada's walk and collision, step each crate, keep it out of stalls (the [[game-development/libraries/raylib/26-colliding-with-stalls|lesson 26]] push-out, with the crate's own 0.75 m reach), and shove a slow crate Ada runs into:
 
 ```c
             /* Crates: our physics step, pushed out of stalls, and shoved when Ada runs into a slow one. */
@@ -229,7 +229,7 @@ In the step, after Ada's walk and collision, step each crate, keep it out of sta
             }
 ```
 
-The `hs < 1.0f` guard is the difference between dribbling a crate and launching it: without it, every step of contact re-shoves, and the hop's `vy += 2` stacks sixty times a second. Draw them with lesson 23's model and a blob that shrinks as the crate rises (higher = smaller, lighter shadow):
+The `hs < 1.0f` guard is the difference between dribbling a crate and launching it: without it, every step of contact re-shoves, and the hop's `vy += 2` stacks sixty times a second. Draw them with [[game-development/libraries/raylib/23-models-materials-and-lights|lesson 23]]'s model and a blob that shrinks as the crate rises (higher = smaller, lighter shadow):
 
 ```c
         for (int c = 0; c < 3; c++) {
@@ -309,6 +309,6 @@ You're done when the dropped crate bounces and rests, shoves slide and stop, and
 <!-- bite: 39c47bb9-c100-4429-b3fb-d930ef4aaeb8 -->
 
 - **Not run yet:** the test and the bouncing are yours to run (`gcc ... test_crate.c`, then `make` and watch the middle walkway). Listed in `labs/README.md`, "Labs not run yet".
-- **Level:** intermediate. Lesson 27 of 31 in [[game-development/libraries/raylib/index|raylib]].
+- **Level:** intermediate. Part of [[game-development/libraries/raylib/index|raylib]].
 - **Checked:** the step, bounce-peak and slide numbers are asserted by `test_crate.c`; the impact-speed formula is asserted for the shared pictures in `scripts/diagrams/gamedev3d.py`.
 - **Written:** 2026-12-12.

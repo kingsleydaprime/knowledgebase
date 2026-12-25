@@ -9,7 +9,7 @@ id: 2bb0c00c-0df5-461a-9f61-26e47c00aa04
 ## Before you start
 <!-- bite: f90a77c8-6837-403c-b7a4-3562feb3de34 -->
 
-You need the complete Capstone 2 programme from [[languages/02-go/15-capstone-2-concurrency-tests-and-atomic-reports|15 — Capstone 2]]: suite green under `go test` and `go test -race`, fetching against the stub, report written atomically. You should be able to run a benchmark with `-benchmem` and sink its result from [[languages/02-go/11-testing-and-benchmarking|11 — Testing and Benchmarking]], and state lesson 13's order — equivalence first, allocations first, measure before tuning — from [[languages/02-go/13-performance-and-runtime|13 — Performance and the Runtime]].
+You need the complete Capstone 2 programme from [[languages/02-go/15-capstone-2-concurrency-tests-and-atomic-reports|15 — Capstone 2]]: suite green under `go test` and `go test -race`, fetching against the stub, report written atomically. You should be able to run a benchmark with `-benchmem` and sink its result from [[languages/02-go/11-testing-and-benchmarking|11 — Testing and Benchmarking]], and state [[languages/02-go/13-performance-and-runtime|lesson 13]]'s order — equivalence first, allocations first, measure before tuning — from [[languages/02-go/13-performance-and-runtime|13 — Performance and the Runtime]].
 
 After this lesson you will be able to:
 
@@ -23,7 +23,7 @@ Study route: build the workload and the before-copy first, predict the pair's or
 ## What shipping means here
 <!-- bite: 6f26b32c-c5d0-434a-ba80-62ad6b82143b -->
 
-A programme that passes its tests is finished behaving; shipping asks whether it is finished *costing*. Capstone 1 left the unique-IP check as a list scan on purpose, with the algorithm's shape — every entry walks the seen list from the start — written down where everyone could see it. At eight sample lines that costs nothing. At log scale it costs whatever the product of entries and uniques says it costs. This lesson builds the workload that makes that product felt, measures both shapes under `-benchmem`, swaps in the map set the lesson 13 list would reach for, and proves — with the unchanged suite — that behaviour did not move. Then a README, and a clean copy run as a stranger would run it.
+A programme that passes its tests is finished behaving; shipping asks whether it is finished *costing*. Capstone 1 left the unique-IP check as a list scan on purpose, with the algorithm's shape — every entry walks the seen list from the start — written down where everyone could see it. At eight sample lines that costs nothing. At log scale it costs whatever the product of entries and uniques says it costs. This lesson builds the workload that makes that product felt, measures both shapes under `-benchmem`, swaps in the map set the [[languages/02-go/13-performance-and-runtime|lesson 13]] list would reach for, and proves — with the unchanged suite — that behaviour did not move. Then a README, and a clean copy run as a stranger would run it.
 
 ## Think of it like this
 <!-- bite: 0e552552-db0e-4968-ab15-8229a5bb3c84 -->
@@ -35,7 +35,7 @@ Think of checking a set of scales before trusting them at the market. You do not
 ## Where we stopped
 <!-- bite: fd896e77-a108-4e47-ad9c-cc0aa53a526c -->
 
-`logwatch-go/` holds the complete Capstone 2 programme: parser, list-scan aggregator, bounded fetcher, deterministic renderer, atomic writer, full command, and the $12$-function suite passing under `go test` and `go test -race`, with the stub run matched. Nothing in it has been measured at scale. This lesson adds one test file — the workload, the before-copy, the benchmark pair and their equality test — swaps one field and one branch in `aggregate.go`, writes the README, and ships a clean copy. `menu/` is again untouched: the optimisation order it learned in lesson 13 is being *applied* here, in a programme that now owns the consequences.
+`logwatch-go/` holds the complete Capstone 2 programme: parser, list-scan aggregator, bounded fetcher, deterministic renderer, atomic writer, full command, and the $12$-function suite passing under `go test` and `go test -race`, with the stub run matched. Nothing in it has been measured at scale. This lesson adds one test file — the workload, the before-copy, the benchmark pair and their equality test — swaps one field and one branch in `aggregate.go`, writes the README, and ships a clean copy. `menu/` is again untouched: the optimisation order it learned in [[languages/02-go/13-performance-and-runtime|lesson 13]] is being *applied* here, in a programme that now owns the consequences.
 
 ## Terms used in this lesson
 <!-- bite: 3f3fae63-d440-4754-ab9d-b683515dc1c7 -->
@@ -92,7 +92,7 @@ Continued — the entry construction closes. Before running anything, write your
 ## Step 2: `internal/logwatch/bench_test.go` — part 3: the before-copy, first half
 <!-- bite: 9e927439-6a3b-4508-99fe-90dec7c2641f -->
 
-The lesson 14 scan, kept in the test file where benchmarks live. It is the same fold as `Summary.Add` except the unique-IP check — and the costs of that swap are stated in its comment, including the $2{,}000$ map inserts at the end that make its returned `Summary` valid:
+The [[languages/02-go/14-capstone-1-the-spec-and-the-parser|lesson 14]] scan, kept in the test file where benchmarks live. It is the same fold as `Summary.Add` except the unique-IP check — and the costs of that swap are stated in its comment, including the $2{,}000$ map inserts at the end that make its returned `Summary` valid:
 
 ```go
 // summariseScan is the lesson 14 before-copy, kept only in this test
@@ -208,7 +208,7 @@ BenchmarkSummariseMap-8    	     208	   5719402 ns/op	  412177 B/op	   60041 all
 ## Step 2: Reading the pair — allocations first
 <!-- bite: 02c81465-44cf-4a15-ba1e-d1d661746076 -->
 
-Read it the lesson 13 way, in this order. Allocations first: $60052$ against $60041$ per operation, identical in all three runs of each shape — essentially tied, because both folds allocate one status-class string per entry ($60000$ of the total) and the scan's slice growth adds only its $11$. ## Step 2: Reading the pair — bytes and nanoseconds
+Read it the [[languages/02-go/13-performance-and-runtime|lesson 13]] way, in this order. Allocations first: $60052$ against $60041$ per operation, identical in all three runs of each shape — essentially tied, because both folds allocate one status-class string per entry ($60000$ of the total) and the scan's slice growth adds only its $11$. ## Step 2: Reading the pair — bytes and nanoseconds
 <!-- bite: 0de29593-157b-4a32-b9ae-760303fdd65f -->
 
 Bytes next: $512849$–$512851$ against $412177$–$412178$ B/op, map below scan in every run. Nanoseconds last, because they wobble: scan $105$–$109$ ms/op, map $5.68$–$5.72$ ms/op, map below scan in every pairing recorded. So the portable claims, workload attached, are the three inequalities — map bytes $<$ scan bytes, map allocs $<$ scan allocs (by $11$), map ns/op $<$ scan ns/op — true in all three recorded runs on $60{,}000$ entries over $2{,}000$ unique IPs. No exact ratio is promised: another machine, another run, another minute moves the digits while the orderings are what the next reader re-measures.
@@ -384,7 +384,7 @@ Continued — `TopPaths`, unchanged, closing the file:
 
 Re-run the Step 2 command. In this build the pair runs in one command by construction (the before-copy lives in `bench_test.go`), so "again" *is* the three runs above — the scan column after the swap is the probe's, the map column is production's, and the equality gate between them passed in the same `go test` run. That is the honest shape of this optimisation: one measurement event, three repetitions, tests unchanged on both sides of it.
 
-One residue the pair exposes, stated rather than optimised: $60041$ allocations is $60000$ status-class strings plus the counters — one `strconv.Itoa` allocation per entry, in both shapes. Interning the five class strings (`"0xx"` … `"5xx"`) would remove most of it, and lesson 13's order says that is now the measured next step *if* this programme ever profiles hot. It is left undone here on purpose: the lesson's one measured pass was scan-against-map, and a second speculative pass without a profile would break the discipline the lesson teaches.
+One residue the pair exposes, stated rather than optimised: $60041$ allocations is $60000$ status-class strings plus the counters — one `strconv.Itoa` allocation per entry, in both shapes. Interning the five class strings (`"0xx"` … `"5xx"`) would remove most of it, and [[languages/02-go/13-performance-and-runtime|lesson 13]]'s order says that is now the measured next step *if* this programme ever profiles hot. It is left undone here on purpose: the lesson's one measured pass was scan-against-map, and a second speculative pass without a profile would break the discipline the lesson teaches.
 
 **Done when** your re-run prints map below scan in bytes and nanoseconds on your machine, and you can name the $60000$-allocation residue and why neither shape escapes it.
 
@@ -468,9 +468,9 @@ go run ./cmd/logwatch-go data/sample.log
 
 1. **Benchmarking a workload that cannot feel the flaw.** At $8$ lines the scan wins on simplicity and the map never shows. The uniques and entries counts *are* the experiment.
 2. **Quoting one run's nanoseconds as the result.** Three runs moved $105$–$109$ ms and $5.68$–$5.72$ ms. Quote orderings across repetitions, or say which run you mean.
-3. **Reading ns/op before B/op.** The allocation columns are stable and the nanoseconds are weather; lesson 13's order exists because allocs pointed at the cause ($60000$ class strings) that ns/op hid.
+3. **Reading ns/op before B/op.** The allocation columns are stable and the nanoseconds are weather; [[languages/02-go/13-performance-and-runtime|lesson 13]]'s order exists because allocs pointed at the cause ($60000$ class strings) that ns/op hid.
 4. **Editing tests to fit the swap.** The suite is the contract. If `TestRenderExactText` needs new expected bytes, the representation change changed behaviour — revert, do not re-baseline.
-5. **Tuning the collector around an algorithmic cost.** No `GOGC` setting removes a $60{,}000 \times 1{,}000$-average scan; the fix was a set, measured. Knobs last, as lesson 13 insists.
+5. **Tuning the collector around an algorithmic cost.** No `GOGC` setting removes a $60{,}000 \times 1{,}000$-average scan; the fix was a set, measured. Knobs last, as [[languages/02-go/13-performance-and-runtime|lesson 13]] insists.
 
 ## Check your understanding
 <!-- bite: 0a910091-4901-4fa2-9f32-4791b9a4838a -->
@@ -526,7 +526,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Model answer: decline for now, or accept only as a separately measured pass. The profile-level evidence is the allocation residue ($60000$ strings), so interning is a *candidate* next optimisation — but this lesson ran one measured pass (scan against map). Folding a second, unbenchmarked change into the same shipping step is exactly the speculate-then-measure order lesson 13 forbids. Name it, measure it next, if ever.
+   Model answer: decline for now, or accept only as a separately measured pass. The profile-level evidence is the allocation residue ($60000$ strings), so interning is a *candidate* next optimisation — but this lesson ran one measured pass (scan against map). Folding a second, unbenchmarked change into the same shipping step is exactly the speculate-then-measure order [[languages/02-go/13-performance-and-runtime|lesson 13]] forbids. Name it, measure it next, if ever.
 
    </details>
 

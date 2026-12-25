@@ -26,9 +26,9 @@ You need:
 ## What backups and recovery in Redis are
 <!-- bite: f04a8b24-e6ad-441f-9891-e75a04357dd4 -->
 
-A snapshot file and a day-book file are the whole recovery story, so how do you back them up, restore them, and know what you lost? There is no backup command to run and no archive format to learn — `BGSAVE` writes the snapshot, the AOF appends itself, and copying files is the backup. Recovery is the mirror: place the files in a fresh server's data directory, start it, and count. Copying must happen at rest or between `BGSAVE`s (a copy catching a snapshot mid-write is lesson 10's pitfall), and the copy must leave the machine — a snapshot beside the process it protects against is a photograph in the burning shop.
+A snapshot file and a day-book file are the whole recovery story, so how do you back them up, restore them, and know what you lost? There is no backup command to run and no archive format to learn — `BGSAVE` writes the snapshot, the AOF appends itself, and copying files is the backup. Recovery is the mirror: place the files in a fresh server's data directory, start it, and count. Copying must happen at rest or between `BGSAVE`s (a copy catching a snapshot mid-write is [[databases/engines/redis/10-how-it-stores-data-1|lesson 10]]'s pitfall), and the copy must leave the machine — a snapshot beside the process it protects against is a photograph in the burning shop.
 
-The recovery point objectives [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]] names are answered here by mechanism, not by dial: snapshot recovery promises "everything up to the photograph", AOF recovery with `everysec` promises "all but about a second's writes", AOF with `always` promises "all but the in-flight write". Mama Put's Redis lanes are rebuildable from PostgreSQL (lesson 02), so these promises protect convenience and counters, never the order book alone — the honest framing that makes a one-second window acceptable here where it would not be for money.
+The recovery point objectives [[databases/29-durability-and-recovery-1|29 — Durability and Recovery 1: Write-Ahead Logging and Checkpoints]] names are answered here by mechanism, not by dial: snapshot recovery promises "everything up to the photograph", AOF recovery with `everysec` promises "all but about a second's writes", AOF with `always` promises "all but the in-flight write". Mama Put's Redis lanes are rebuildable from PostgreSQL ([[databases/engines/redis/02-modelling-the-data-1|lesson 02]]), so these promises protect convenience and counters, never the order book alone — the honest framing that makes a one-second window acceptable here where it would not be for money.
 
 ## Think of it like this
 <!-- bite: b5fd3da8-adf6-41a1-a22c-7391b43c9607 -->
@@ -40,7 +40,7 @@ Think of the snapshot as the evening photograph photocopied and sent to the owne
 ## Where we stopped
 <!-- bite: e99a3e5b-8626-4f28-a902-33aea52a37b9 -->
 
-Lesson 12 designed copies and shards on paper (modelled, queued live) around the single node. Lesson 10 left that node with `BGSAVE` proven, a 198-byte five-key snapshot, `CONFIG` answers showing the trails off by default, and a 10 MB cap fully understood. This lesson turns the trails into backups: copy, move, restore, count.
+[[databases/engines/redis/12-replication-and-scaling-1|Lesson 12]] designed copies and shards on paper (modelled, queued live) around the single node. [[databases/engines/redis/10-how-it-stores-data-1|Lesson 10]] left that node with `BGSAVE` proven, a 198-byte five-key snapshot, `CONFIG` answers showing the trails off by default, and a 10 MB cap fully understood. This lesson turns the trails into backups: copy, move, restore, count.
 
 ## Terms used in this lesson
 <!-- bite: 371cb1d2-6739-4641-9686-885c0dc11374 -->
@@ -60,7 +60,7 @@ Lesson 12 designed copies and shards on paper (modelled, queued live) around the
 ## 1. RDB backup and restore: copy the photograph
 <!-- bite: 02bdda92-47e2-4797-9c07-be42f0242e87 -->
 
-The drill is short. `BGSAVE` to completion on the source; copy `dump.rdb` out (host copy, object storage, anywhere off the machine); on the target, place it as `dump.rdb` in the data directory and start the server with the AOF off (or the AOF will prefer its own history, lesson 10's preference rule); then count. The scratch drill seeded two keys (`dish:1` hash, `counter` 42), snapshotted to a 149-byte `dump.rdb`, copied it into a fresh container's `/data`, and the fresh server answered `DBSIZE` $2$ with `HGETALL dish:1` intact and `GET counter` answering $42$. Two keys in, two keys out, values spot-read: that count-and-read is the whole verification, and it is not optional garnish — a truncated copy can also "start successfully" onto fewer keys.
+The drill is short. `BGSAVE` to completion on the source; copy `dump.rdb` out (host copy, object storage, anywhere off the machine); on the target, place it as `dump.rdb` in the data directory and start the server with the AOF off (or the AOF will prefer its own history, [[databases/engines/redis/10-how-it-stores-data-1|lesson 10]]'s preference rule); then count. The scratch drill seeded two keys (`dish:1` hash, `counter` 42), snapshotted to a 149-byte `dump.rdb`, copied it into a fresh container's `/data`, and the fresh server answered `DBSIZE` $2$ with `HGETALL dish:1` intact and `GET counter` answering $42$. Two keys in, two keys out, values spot-read: that count-and-read is the whole verification, and it is not optional garnish — a truncated copy can also "start successfully" onto fewer keys.
 
 ## 2. AOF backup and restart: replay the day-book
 <!-- bite: 00b244ce-27f1-48c8-b139-f97100c31262 -->
@@ -75,7 +75,7 @@ Each trail promises a point, and the point costs writes at your rate. Snapshot r
 ## 4. The restore floor and the count
 <!-- bite: 0ac53efd-4826-4f85-a1a7-28c6778e6112 -->
 
-Recovery time floors at copy time: archive size divided by copy rate, before load or replay begins. The model below prices 2 GB at 250 MB per second as 8 seconds; the scratch 149-byte file copied instantly, which proves the path and nothing about the timing at scale. Above the floor sit load times (snapshot load is fast; AOF replay is the day-book's length, lesson 10). And above every floor sits the rule with no exceptions in this subject: **count after restore**. `DBSIZE` against the source, plus a spot-read of named keys (`GET counter`, `HGETALL dish:1`, the list's order), is the difference between a backup and a hope. Exit code zero has never counted a key.
+Recovery time floors at copy time: archive size divided by copy rate, before load or replay begins. The model below prices 2 GB at 250 MB per second as 8 seconds; the scratch 149-byte file copied instantly, which proves the path and nothing about the timing at scale. Above the floor sit load times (snapshot load is fast; AOF replay is the day-book's length, [[databases/engines/redis/10-how-it-stores-data-1|lesson 10]]). And above every floor sits the rule with no exceptions in this subject: **count after restore**. `DBSIZE` against the source, plus a spot-read of named keys (`GET counter`, `HGETALL dish:1`, the list's order), is the difference between a backup and a hope. Exit code zero has never counted a key.
 
 ## Check your understanding
 <!-- bite: 35d85697-cea4-4d4f-b848-74e2d83120c9 -->
@@ -129,7 +129,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Model answer: the lanes (menu cache, counters, leaderboard, streams) are rebuildable from PostgreSQL, so a second's writes cost a rebuild, not money (lesson 02). The order book is the record itself; its recovery promises live in the PostgreSQL subject, with snapshot/PITR machinery this engine does not have.
+   Model answer: the lanes (menu cache, counters, leaderboard, streams) are rebuildable from PostgreSQL, so a second's writes cost a rebuild, not money ([[databases/engines/redis/02-modelling-the-data-1|lesson 02]]). The order book is the record itself; its recovery promises live in the PostgreSQL subject, with snapshot/PITR machinery this engine does not have.
    </details>
 
 ## Before moving on
@@ -147,4 +147,4 @@ You can back up and restore both file types and price a recovery point. **Next:*
 ## About this lesson
 <!-- bite: 7c85628a-7a19-4af7-85c3-46bd28cc59f6 -->
 
-**Level:** Intermediate. Lesson 14 of the Redis subject, part 1 of 2 on backups and recovery. Covers the RDB copy-and-restore drill with verification counts, AOF folder backup and restart replay, recovery points priced in writes for both trails (and the absence of a point-in-time dial in core), and the copy-time restore floor. Folded from the former NoSQL reference section 4.6 (persistence configuration, both-runners-prefer-AOF behaviour) and section 4.1's persistence pair, adapted to Mama Put and credited here rather than copied; the reference's flat-file AOF naming is corrected to version 7's `appendonlydir` trio, verified on scratch. Checked on scratch Redis 7.4.9 (`redis:7-alpine`): the 149-byte two-key snapshot restored into a fresh container answering `DBSIZE` 2 with both spot reads equal, and the AOF server restarted to `DBSIZE` 2 with the list `o1, o2, o3` in order, were reproduced there and are labelled scratch; write rates and archive sizes in the pricing examples are stated models asserted in `scripts/diagrams/db_engines_redis.py`. Replica-file restores remain queued with lesson 12's live list.
+**Level:** Intermediate. Part of the Redis subject, part 1 of 2 on backups and recovery. Covers the RDB copy-and-restore drill with verification counts, AOF folder backup and restart replay, recovery points priced in writes for both trails (and the absence of a point-in-time dial in core), and the copy-time restore floor. Folded from the former NoSQL reference section 4.6 (persistence configuration, both-runners-prefer-AOF behaviour) and section 4.1's persistence pair, adapted to Mama Put and credited here rather than copied; the reference's flat-file AOF naming is corrected to version 7's `appendonlydir` trio, verified on scratch. Checked on scratch Redis 7.4.9 (`redis:7-alpine`): the 149-byte two-key snapshot restored into a fresh container answering `DBSIZE` 2 with both spot reads equal, and the AOF server restarted to `DBSIZE` 2 with the list `o1, o2, o3` in order, were reproduced there and are labelled scratch; write rates and archive sizes in the pricing examples are stated models asserted in `scripts/diagrams/db_engines_redis.py`. Replica-file restores remain queued with [[databases/engines/redis/12-replication-and-scaling-1|lesson 12]]'s live list.

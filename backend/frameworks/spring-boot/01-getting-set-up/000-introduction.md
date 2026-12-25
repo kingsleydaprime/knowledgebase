@@ -45,11 +45,11 @@ The picture stops where defaults stop being enough. A fitted kitchen does not de
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Spring Boot sets things up for you.** Add a starter and it configures a working server, database connection and JSON handling by default (lesson 002).
-2. **Spring creates your objects and hands them out.** Controllers, services and repositories are beans, made once and passed to whatever needs them (lesson 007).
-3. **Annotations say what a class is for.** Marking a class as a controller or a service tells Spring how to use it (lesson 004).
-4. **Check what comes in before you trust it.** Every request body is checked at the door, so the rest of the code only ever sees a well-formed order (lessons 008 and 009).
-5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment (lessons 016 and 017).
+1. **Spring Boot sets things up for you.** Add a starter and it configures a working server, database connection and JSON handling by default ([[backend/frameworks/spring-boot/02-the-core-backend/002-spring-boot|lesson 002]]).
+2. **Spring creates your objects and hands them out.** Controllers, services and repositories are beans, made once and passed to whatever needs them ([[backend/frameworks/spring-boot/02-the-core-backend/007-wiring-dependencies|lesson 007]]).
+3. **Annotations say what a class is for.** Marking a class as a controller or a service tells Spring how to use it ([[backend/frameworks/spring-boot/02-the-core-backend/004-routing|lesson 004]]).
+4. **Check what comes in before you trust it.** Every request body is checked at the door, so the rest of the code only ever sees a well-formed order ([[backend/frameworks/spring-boot/02-the-core-backend/008-validation-1|lesson 008]] and [[backend/frameworks/spring-boot/02-the-core-backend/009-validation-2|lesson 009]]).
+5. **A transaction keeps an order whole.** The order and its items are saved together or not at all, even when two customers order at the same moment ([[backend/frameworks/spring-boot/02-the-core-backend/016-transactions-and-isolation-1|lesson 016]] and [[backend/frameworks/spring-boot/02-the-core-backend/017-transactions-and-isolation-2|lesson 017]]).
 
 ## What you will learn in this subject
 <!-- bite: ee9bd1d2-c2f6-4f91-b1f2-c07cf80e13f6 -->

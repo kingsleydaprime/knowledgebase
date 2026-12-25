@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What swapping, scaling and pipelines are
 <!-- bite: 5e794c8f-6d32-4d3f-bbcc-0e1fc79200cc -->
 
-Your first model works. But how good is it really, and is it the best model for the job? This lesson answers both. Lesson 10 showed the recipe: make a model, `fit`, `predict`. This lesson shows why that recipe is so powerful. Three ideas, one after the other:
+Your first model works. But how good is it really, and is it the best model for the job? This lesson answers both. [[machine-learning/01-foundations-of-ml/10-scikit-learn-1/index|Lesson 10]] showed the recipe: make a model, `fit`, `predict`. This lesson shows why that recipe is so powerful. Three ideas, one after the other:
 
 1. **A fair test**: score a model on days it has never seen, with one easy number.
 2. **Swapping**: because every model has `fit` and `predict`, trying a different model is a one-line change.

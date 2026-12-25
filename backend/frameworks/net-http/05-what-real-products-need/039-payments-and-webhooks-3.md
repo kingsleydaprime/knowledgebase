@@ -245,7 +245,7 @@ A lot of small decisions, each one learned the hard way by someone:
 5. **Backoff that grows**: 30 seconds, then 1 minute, 2, 4, ... up to 6 hours between tries. If their server is down for an hour, hammering it every 5 seconds helps nobody, and may be part of why it's down. `30 * time.Second << (attempts - 1)` doubles by shifting; the `base <= 0` check catches the shift overflowing for very large numbers.
 6. **Jitter.** If 500 webhooks all failed at the same moment, without jitter they'd all retry at the same moment too, and knock the partner over again. `rand.N` from `math/rand/v2` adds a random extra. It's `math/rand`, not `crypto/rand`, on purpose: jitter needs to be spread out, not secret.
 7. **Give up eventually**, and log it, so a person can look. Fifteen attempts, with the gaps capped at 6 hours, take about a day and a half.
-8. **`Run` stops when its context is cancelled.** `select` waits for whichever comes first: the next tick, or `ctx.Done()`. Lesson 086 cancels that context when the server shuts down, so the sender stops cleanly between deliveries.
+8. **`Run` stops when its context is cancelled.** `select` waits for whichever comes first: the next tick, or `ctx.Done()`. [[backend/frameworks/net-http/08-production/086-production-config-and-docker-1|Lesson 086]] cancels that context when the server shuts down, so the sender stops cleanly between deliveries.
 
 ### Claiming work safely
 
@@ -295,7 +295,7 @@ sender := webhooks.NewSender(deliveries, getenv("OKADA_WEBHOOK_SECRET"), logger)
 go sender.Run(ctx, 5*time.Second)
 ```
 
-`go` starts `Run` in its own goroutine, so it ticks away beside the HTTP server. When `run` returns, `cancel()` stops it. (Lesson 086 replaces this with a context that's cancelled when the process is asked to stop.)
+`go` starts `Run` in its own goroutine, so it ticks away beside the HTTP server. When `run` returns, `cancel()` stops it. ([[backend/frameworks/net-http/08-production/086-production-config-and-docker-1|Lesson 086]] replaces this with a context that's cancelled when the process is asked to stop.)
 
 ### What Okada Riders does with it
 
@@ -582,5 +582,5 @@ But look at what the sender really is: a loop in our API process, reading a tabl
 <!-- bite: f5700834-b918-4f57-89aa-31f03ba0b315 -->
 
 - **Not run yet:** brought to the standard on 2026-12-11 (question line, picture, tagged quiz) without running the code again.
-- **Level:** Advanced. Lesson 39, part 3 on payments and webhooks, in [[backend/frameworks/net-http/index|net/http]]. Covers sending our own signed webhooks: writing the delivery down first, signing `timestamp.body` with an event ID, claiming due rows safely with `FOR UPDATE SKIP LOCKED` and a lease, backoff with jitter and no redirects, and testing against a pretend partner. Written for Go 1.24 or later and pgx v5.
+- **Level:** Advanced. Part 3 on payments and webhooks, in [[backend/frameworks/net-http/index|net/http]]. Covers sending our own signed webhooks: writing the delivery down first, signing `timestamp.body` with an event ID, claiming due rows safely with `FOR UPDATE SKIP LOCKED` and a lease, backoff with jitter and no redirects, and testing against a pretend partner. Written for Go 1.24 or later and pgx v5.
 - **History:** split from the old lesson *Payments and Webhooks* on 2026-12-10 without re-checking; brought to the standard on 2026-12-11. Its Go list's client and webhook items live in [[backend/frameworks/net-http/05-what-real-products-need/037-payments-and-webhooks-1|Payments and Webhooks 1]] and [[backend/frameworks/net-http/05-what-real-products-need/038-payments-and-webhooks-2|Payments and Webhooks 2]] now; the whole-topic quiz questions those parts teach moved there with them.

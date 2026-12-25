@@ -216,7 +216,7 @@ On your own, without the lab: the job table from [[backend/10-messaging-and-asyn
 
 </details>
 
-**Done when** both queries work on lesson 02's table.
+**Done when** both queries work on [[backend/10-messaging-and-async/02-queues-and-workers-2/index|lesson 02]]'s table.
 
 ## Check your understanding
 <!-- bite: e1597a3e-a133-4078-9067-d26a3746fbf8 -->

@@ -438,4 +438,4 @@ But look at what we built by hand along the way: a table of work to do, a loop t
 ## About this lesson
 <!-- bite: 79a9b590-b2b2-48dd-bac9-e66fca9a36f2 -->
 
-**Level:** Intermediate → Advanced. Lesson 38, part 3 of 3 on payments and webhooks, in [[backend/frameworks/express/index|Express]]. Covers sending signed webhooks with a timestamp and event id, a delivery table claimed with `SKIP LOCKED` and a lease, backoff with jitter and giving up, and testing webhooks both ways with fakes. Split from the single "Payments and Webhooks" lesson on 2026-12-09.
+**Level:** Intermediate → Advanced. Part 3 of 3 on payments and webhooks, in [[backend/frameworks/express/index|Express]]. Covers sending signed webhooks with a timestamp and event id, a delivery table claimed with `SKIP LOCKED` and a lease, backoff with jitter and giving up, and testing webhooks both ways with fakes. Split from the single "Payments and Webhooks" lesson on 2026-12-09.

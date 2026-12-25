@@ -9,7 +9,7 @@ id: e5a56058-88ec-4e2a-8ffb-89181f610bcc
 ## Before you start
 <!-- bite: ff46233a-3ed8-446b-947a-4baf3b2b9618 -->
 
-You should already have lesson 010's shapes and throws: `AppError` kinds with no statuses stored, services translating absence into `notFound`, enveloped successes, and six interim per-handler catches passing an empty request id.
+You should already have [[backend/frameworks/drogon/02-the-core-backend/010-errors-1|lesson 010]]'s shapes and throws: `AppError` kinds with no statuses stored, services translating absence into `notFound`, enveloped successes, and six interim per-handler catches passing an empty request id.
 
 After this lesson you will be able to:
 
@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What one error handler is
 <!-- bite: 87b42ada-16c4-4f89-81d1-212cd506651e -->
 
-**One error handler is the single place failures become answers: every kind of problem enters through it and leaves in the shape lesson 010 chose.** This is part 2 of 2 on errors. A request-id filter mints the id first, an error-catch filter wraps everything inside it, the guard's refusal becomes a thrown kind answered by that same catch, and the six per-handler catches from lesson 010 are deleted. What deliberately stands outside the handler — an address no template claimed — is named in step 4 and counted in worked example 3, because hiding it would teach a door that does not exist in the chosen shape.
+**One error handler is the single place failures become answers: every kind of problem enters through it and leaves in the shape [[backend/frameworks/drogon/02-the-core-backend/010-errors-1|lesson 010]] chose.** This is part 2 of 2 on errors. A request-id filter mints the id first, an error-catch filter wraps everything inside it, the guard's refusal becomes a thrown kind answered by that same catch, and the six per-handler catches from [[backend/frameworks/drogon/02-the-core-backend/010-errors-1|lesson 010]] are deleted. What deliberately stands outside the handler — an address no template claimed — is named in step 4 and counted in worked example 3, because hiding it would teach a door that does not exist in the chosen shape.
 
 ## Think of it like this
 <!-- bite: 1ad98ce0-ffee-463b-b1fa-113e630283c4 -->
@@ -33,11 +33,11 @@ Mama's notebook now has a number on every page. When a problem is told at the co
 ## Where we stopped
 <!-- bite: f926761d-3a6e-4505-bacc-079960179dad -->
 
-Lesson 010 ended with the right shapes behind the wrong plumbing:
+[[backend/frameworks/drogon/02-the-core-backend/010-errors-1|Lesson 010]] ended with the right shapes behind the wrong plumbing:
 
 1. Six handlers each repeat the same try/catch — forget one in the next handler you write and its failures fall to the framework unshaped.
 2. Every problem body carries an empty `requestId`, so a customer's "it failed" matches no log line.
-3. The staff guard still answers $401$ in lesson 005's `{ error }` shape — the one refusal in the app that never met the problem object.
+3. The staff guard still answers $401$ in [[backend/frameworks/drogon/02-the-core-backend/005-middleware|lesson 005]]'s `{ error }` shape — the one refusal in the app that never met the problem object.
 4. A genuine bug — an exception that is not `AppError` — falls wherever an uncaught throw in a coroutine handler lands, with no generic promise to the client.
 
 ## Terms used in this lesson
@@ -52,7 +52,7 @@ Lesson 010 ended with the right shapes behind the wrong plumbing:
 ## Step 1: a request id for every request
 <!-- bite: e0823824-fd14-455d-b80c-fa245fdf6ef9 -->
 
-Add two filters to `src/filters/RequestFilters.h` — the request-id minter and the catch filter — and register them in `main.cpp` ahead of lesson 005's pair. Order is the lesson's whole subject, as it was in Middleware: minter first (everybody downstream reads the id), logger second (its line can carry the id), catch third (it wraps the guard and the endpoint), guard last of the four:
+Add two filters to `src/filters/RequestFilters.h` — the request-id minter and the catch filter — and register them in `main.cpp` ahead of [[backend/frameworks/drogon/02-the-core-backend/005-middleware|lesson 005]]'s pair. Order is the lesson's whole subject, as it was in Middleware: minter first (everybody downstream reads the id), logger second (its line can carry the id), catch third (it wraps the guard and the endpoint), guard last of the four:
 
 ```cpp
 // src/filters/RequestFilters.h (appended; LoggerFilter and StaffGuardFilter stand,
@@ -108,7 +108,7 @@ The attribute bag is this subject's chosen shape for carrying the id — the req
 
 The minter stands written; the four-filter registration order is fixed here.
 
-Register the pair in lesson 005's order-extended chain:
+Register the pair in [[backend/frameworks/drogon/02-the-core-backend/005-middleware|lesson 005]]'s order-extended chain:
 
 ```cpp
 drogon::app().addFilter<RequestIdFilter>();
@@ -122,7 +122,7 @@ drogon::app().addFilter<StaffGuardFilter>();
 ## Step 2: the catch filter, and the guard folded in
 <!-- bite: 7c4c74d9-20ad-41b5-94a9-5fe2a8b5b7e0 -->
 
-Now the handler itself. The catch filter wraps its `fchain()` call: pass-on inside the `try`, throw anything from inside — guard refusal, service `AppError`, validation — and the catch turns it into the problem answer through lesson 010's one helper, now with the real request id and the finished content type. The guard stops answering directly: it throws its kind into this same catch, so door two of worked example 1 is the guard's shape made uniform:
+Now the handler itself. The catch filter wraps its `fchain()` call: pass-on inside the `try`, throw anything from inside — guard refusal, service `AppError`, validation — and the catch turns it into the problem answer through [[backend/frameworks/drogon/02-the-core-backend/010-errors-1|lesson 010]]'s one helper, now with the real request id and the finished content type. The guard stops answering directly: it throws its kind into this same catch, so door two of worked example 1 is the guard's shape made uniform:
 
 ```cpp
 // src/filters/RequestFilters.h (appended)
@@ -167,7 +167,7 @@ public:
 
 The catch stands written; the content-type and title finishings it rides with are named here.
 
-Two finishings ride along, both stated rather than smuggled. The problem content type becomes `application/problem+json` — `problemResponse` gains an overload setting it, replacing lesson 010's interim JSON type — and `title` stops repeating the code: a small `titleFor` in the header turns `dish-not-found` into `Dish not found` by the same first-letter rule `Errors.h` already uses. The bug catch's placeholder kind is ugly on purpose in the sketch: the finished helper takes the $500$ explicitly (the overload's third argument above), because no kind maps to $500$ — bugs are not a kind, and forcing one into the enum would teach the lookup a lie.
+Two finishings ride along, both stated rather than smuggled. The problem content type becomes `application/problem+json` — `problemResponse` gains an overload setting it, replacing [[backend/frameworks/drogon/02-the-core-backend/010-errors-1|lesson 010]]'s interim JSON type — and `title` stops repeating the code: a small `titleFor` in the header turns `dish-not-found` into `Dish not found` by the same first-letter rule `Errors.h` already uses. The bug catch's placeholder kind is ugly on purpose in the sketch: the finished helper takes the $500$ explicitly (the overload's third argument above), because no kind maps to $500$ — bugs are not a kind, and forcing one into the enum would teach the lookup a lie.
 
 ## Step 2: the guard throws into the catch
 <!-- bite: c0a16a07-4d02-4529-a267-d81ee13a6bfb -->
@@ -187,16 +187,16 @@ And the guard, reshaped to throw its kind into the catch instead of answering in
         fchain();
 ```
 
-The placeholder key comparison is untouched — real authentication is Part 3's work, as lesson 005 stated. What changed is only the exit: the refusal used to build its own $\{ error \}$ body, now it throws kind `Unauthenticated` and the one catch answers it with the $401$ problem, code `staff-key-required`, request id attached.
+The placeholder key comparison is untouched — real authentication is Part 3's work, as [[backend/frameworks/drogon/02-the-core-backend/005-middleware|lesson 005]] stated. What changed is only the exit: the refusal used to build its own $\{ error \}$ body, now it throws kind `Unauthenticated` and the one catch answers it with the $401$ problem, code `staff-key-required`, request id attached.
 
-One honesty flag belongs in this step, not buried: whether a throw from inside the chain — a guard today, a coroutine endpoint tomorrow — propagates back through `fchain()` into this catch on your recorded package is the first item of this batch's live checks (LIVE entry 172). The taught contract is the filter-catch shape; if your package answers handler throws differently, the interim per-handler catches of lesson 010 are the fallback the shape degrades to, and the lesson's counts still describe the intended journeys.
+One honesty flag belongs in this step, not buried: whether a throw from inside the chain — a guard today, a coroutine endpoint tomorrow — propagates back through `fchain()` into this catch on your recorded package is the first item of this batch's live checks (LIVE entry 172). The taught contract is the filter-catch shape; if your package answers handler throws differently, the interim per-handler catches of [[backend/frameworks/drogon/02-the-core-backend/010-errors-1|lesson 010]] are the fallback the shape degrades to, and the lesson's counts still describe the intended journeys.
 
 **Done when** the catch filter class stands registered third, the guard throws instead of answering, a keyless DELETE answers the $401$ problem with a non-empty `requestId`, and `grep -c "fcb" src/filters/RequestFilters.h` shows the guard's direct answer gone.
 
 ## Step 3: delete the interim catches, finish the shapes
 <!-- bite: bab06ca9-22f5-4b7f-b3bd-d69b69256feb -->
 
-With the catch filter live, the six per-handler catches of lesson 010 come out — handlers keep their `try`-less bodies (parse, throw on failure, call the service, answer success), and the filter owns every failure:
+With the catch filter live, the six per-handler catches of [[backend/frameworks/drogon/02-the-core-backend/010-errors-1|lesson 010]] come out — handlers keep their `try`-less bodies (parse, throw on failure, call the service, answer success), and the filter owns every failure:
 
 ```cpp
 // src/menu/MenuController.cpp (getDish after the deletion; the other five likewise)
@@ -212,7 +212,7 @@ drogon::Task<> MenuController::getDish(
 }
 ```
 
-Validation failures throw `ValidationError` from the parse branch the same way — lesson 009's direct `validationError` callback call is gone, its issues riding in the thrown error. The two finishings from step 2 land here in the shared helper: problem content type `application/problem+json`, human titles from codes. Successes were already enveloped in lesson 010; $204$s stay empty and the text roots stay text, exemptions restated once so the finished app's shape is sayable in one sentence: *every JSON answer is enveloped or a problem, $204$ is empty, text is text.*
+Validation failures throw `ValidationError` from the parse branch the same way — [[backend/frameworks/drogon/02-the-core-backend/009-validation-2|lesson 009]]'s direct `validationError` callback call is gone, its issues riding in the thrown error. The two finishings from step 2 land here in the shared helper: problem content type `application/problem+json`, human titles from codes. Successes were already enveloped in [[backend/frameworks/drogon/02-the-core-backend/010-errors-1|lesson 010]]; $204$s stay empty and the text roots stay text, exemptions restated once so the finished app's shape is sayable in one sentence: *every JSON answer is enveloped or a problem, $204$ is empty, text is text.*
 
 ## Step 3: the headers-sent divergence, named
 <!-- bite: 96ffb744-e3d8-4675-b05a-5d06757710dd -->
@@ -221,7 +221,7 @@ The interim catches are deleted; the one case this shape cannot answer perfectly
 
 The headers-sent divergence, named plainly: the Express sibling's handler checks whether its response already started and hands off to the framework to close the connection. This subject's catch filter has no such second move in the chosen shape — a throw after a partial answer is answered as well as it can be, and the case is recorded on LIVE entry 172 rather than papered over with an invented API. For this app's handlers, which answer exactly once through their callback, the case does not arise on any journey traced below.
 
-**Done when** `grep -c "catch (const shared::AppError" src/menu/MenuController.cpp` prints $0$, `grep -c "problemResponse" src/menu/MenuController.cpp` prints $0$, and every curl from lesson 010's set answers identically except for a real `requestId` and the problem content type.
+**Done when** `grep -c "catch (const shared::AppError" src/menu/MenuController.cpp` prints $0$, `grep -c "problemResponse" src/menu/MenuController.cpp` prints $0$, and every curl from [[backend/frameworks/drogon/02-the-core-backend/010-errors-1|lesson 010]]'s set answers identically except for a real `requestId` and the problem content type.
 
 ## Seeing the doors
 <!-- bite: 8a76a7c0-3ccf-4617-91a4-85875d5d63cc -->
@@ -257,7 +257,7 @@ curl -s http://localhost:8080/suya
 
 The four curls stand predicted; the deliberate bug is the fifth journey, tried now.
 
-Then break something on purpose: make `listMenu` throw `std::runtime_error("oops")` for one request. Predict before running — the client gets the generic $500$ problem (`internal-error`, six fields, the request id, no `oops` anywhere), your terminal gets the full line with the same id and the message. Restore the handler afterwards. The last curl is the lesson's honest edge: `/suya` matches no template, so no filter — logger included — ever runs, and the framework answers in its own shape. That is door four, outside the handler, and lesson 004 counted its journey before this lesson existed.
+Then break something on purpose: make `listMenu` throw `std::runtime_error("oops")` for one request. Predict before running — the client gets the generic $500$ problem (`internal-error`, six fields, the request id, no `oops` anywhere), your terminal gets the full line with the same id and the message. Restore the handler afterwards. The last curl is the lesson's honest edge: `/suya` matches no template, so no filter — logger included — ever runs, and the framework answers in its own shape. That is door four, outside the handler, and [[backend/frameworks/drogon/02-the-core-backend/004-routing|lesson 004]] counted its journey before this lesson existed.
 
 **Done when** each curl above answers its predicted door and status, the deliberate bug shows generic-outside/complete-inside under one id, and your notes state the four doors with their visit counts.
 
@@ -323,13 +323,13 @@ $$\begin{aligned}
 \text{pin} &= \mathbf{8} &&\text{eight operations, plus } 0 \text{ from the handler}
 \end{aligned}$$
 
-Classification carried whole: $5$ reads $+$ $3$ writes $= 8$; $6 \times 200$, $1 \times 201$, $1 \times 204$. Filters now stand at $4$ and operations at $8$ — lesson 005's warning, kept: the two counts answer different questions, and only one of them is the pin. Files unchanged at $18$: the new filters joined the existing header.
+Classification carried whole: $5$ reads $+$ $3$ writes $= 8$; $6 \times 200$, $1 \times 201$, $1 \times 204$. Filters now stand at $4$ and operations at $8$ — [[backend/frameworks/drogon/02-the-core-backend/005-middleware|lesson 005]]'s warning, kept: the two counts answer different questions, and only one of them is the pin. Files unchanged at $18$: the new filters joined the existing header.
 
 ## The C++ in this lesson
 <!-- bite: 0481ed99-fc0d-4fb4-b067-9debf424f793 -->
 
 1. **Wrapping `fchain()` in `try/catch`**: The pass-on call becomes the supplier of everything the catch handles. Code before it (minting, logging) runs outside the catch's reach by design — a failure in the minter itself is not this door's to answer, and the registration order says so.
-2. **Throwing from a filter (`throw AppError(...)` in the guard)**: Refusal becomes data carried by an exception to the one answerer. The guard's two exits from lesson 005 — pass on, or answer — gain a third spelling in this subject's shape: throw, and let the outside catch answer uniformly.
+2. **Throwing from a filter (`throw AppError(...)` in the guard)**: Refusal becomes data carried by an exception to the one answerer. The guard's two exits from [[backend/frameworks/drogon/02-the-core-backend/005-middleware|lesson 005]] — pass on, or answer — gain a third spelling in this subject's shape: throw, and let the outside catch answer uniformly.
 3. **Catching by const reference (`catch (const AppError &err)`)**: Softer and cheaper than by value — no copy of the error object on its way to the answer, and slicing is impossible through a reference to the base. The derived `ValidationError` arrives whole through the same catch.
 ## The C++ in this lesson: continued
 <!-- bite: 59eacfdc-4875-4c44-83a3-4c3275a9c249 -->
@@ -345,7 +345,7 @@ The last three language points, numbering on from the first half.
 
 1. **Registering the catch inside the guard.** A catch filter registered after the guard never wraps the guard's throw — refusals fall to the framework unshaped while endpoint errors answer perfectly, the worst split to debug. The catch stands third, outside the guard, on purpose.
 2. **Sending `err.what()` for unknown errors.** An unrecognised exception's message can hold table names, paths or data. Door three's promise is generic outside, complete inside — a `std::runtime_error`'s text belongs only in the log line.
-3. **Keeping one interim per-handler catch.** A leftover catch answers that handler's failures in lesson 010's shape (empty id, JSON type) while its neighbours wear the finished shape — two dialects of the same problem. Step 3's greps exist to prove $0$ remain.
+3. **Keeping one interim per-handler catch.** A leftover catch answers that handler's failures in [[backend/frameworks/drogon/02-the-core-backend/010-errors-1|lesson 010]]'s shape (empty id, JSON type) while its neighbours wear the finished shape — two dialects of the same problem. Step 3's greps exist to prove $0$ remain.
 ## Common pitfalls and traps: continued
 <!-- bite: d8af8695-7ba9-4cab-b230-e83781990591 -->
 
@@ -387,7 +387,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   `application/problem+json` — lesson 010's interim JSON type corrected in step 2, so clients and tools recognise the shape by its type as well as its fields.
+   `application/problem+json` — [[backend/frameworks/drogon/02-the-core-backend/010-errors-1|lesson 010]]'s interim JSON type corrected in step 2, so clients and tools recognise the shape by its type as well as its fields.
 
    </details>
 
@@ -431,7 +431,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   $0$. The throw unwinds past the endpoint entirely; the catch answers $401$ with visits logger $1$, endpoint $0$ — lesson 005's refusal counts in the new shape.
+   $0$. The throw unwinds past the endpoint entirely; the catch answers $401$ with visits logger $1$, endpoint $0$ — [[backend/frameworks/drogon/02-the-core-backend/005-middleware|lesson 005]]'s refusal counts in the new shape.
 
    </details>
 
@@ -454,7 +454,7 @@ Try each one before you open the answer.
    </details>
 
 4. <!-- q: mcq id="fe52975b" -->
-   A handler still contains lesson 010's `catch (const shared::AppError ...)` answering with an empty id. Step 3's grep for that catch prints $1$. What is wrong?
+   A handler still contains [[backend/frameworks/drogon/02-the-core-backend/010-errors-1|lesson 010]]'s `catch (const shared::AppError ...)` answering with an empty id. Step 3's grep for that catch prints $1$. What is wrong?
 
    - [ ] Nothing: belt and braces, both catches may coexist
    - [x] That handler answers in the interim dialect (empty id, old content type) while its neighbours wear the finished shape
@@ -512,7 +512,7 @@ Eighteen files, $8$ operations, $4$ filters, $4$ doors — three inside the chai
 ## Tradeoffs, limits and extensions
 <!-- bite: c8483bca-b8be-4977-9dde-80fe9c689a89 -->
 
-The catch-filter shape was chosen over keeping per-handler catches forever and over inventing a framework error-hook spelling this subject cannot verify: wrapping `fchain()` spends one filter to delete six repeated catches and to give the guard's refusal the same shape as every other failure, at the cost of depending on throw-propagation through the chain — the one behaviour this batch cannot observe without a real package, queued first on LIVE entry 172 with lesson 010's interim catches named as the fallback. The framework door's persistence is the honest residue: a sibling subject folds unmatched paths into its handler because its catch-all route exists; here the unmatched journey never enters the chain, so the $404$ for `/suya` stays the framework's shape until a later lesson's routing work says otherwise — counted as door four rather than wished away. Request ids minted per request spend one generator call each to buy the support join; at this scale that trade is not close.
+The catch-filter shape was chosen over keeping per-handler catches forever and over inventing a framework error-hook spelling this subject cannot verify: wrapping `fchain()` spends one filter to delete six repeated catches and to give the guard's refusal the same shape as every other failure, at the cost of depending on throw-propagation through the chain — the one behaviour this batch cannot observe without a real package, queued first on LIVE entry 172 with [[backend/frameworks/drogon/02-the-core-backend/010-errors-1|lesson 010]]'s interim catches named as the fallback. The framework door's persistence is the honest residue: a sibling subject folds unmatched paths into its handler because its catch-all route exists; here the unmatched journey never enters the chain, so the $404$ for `/suya` stays the framework's shape until a later lesson's routing work says otherwise — counted as door four rather than wished away. Request ids minted per request spend one generator call each to buy the support join; at this scale that trade is not close.
 
 ## Before moving on
 <!-- bite: 124e9fb7-528f-4721-8b29-643ac1e2185f -->
@@ -533,6 +533,6 @@ But all of this uniformity sits on data that vanishes at every restart. The menu
 ## About this lesson
 <!-- bite: 4b80c953-6524-404f-a30d-6183e7cc5e55 -->
 
-- **Not run against real Drogon yet:** the request-id attribute spelling, the catch filter's throw-propagation through `fchain()`, the guard's throw-into-catch, and the finished `application/problem+json` helper are written-not-run in this subject's chosen spelling, modelled in `scripts/diagrams/drogon_batch2.py` (doors $3 + 1 = 4$, clean visits $4 + 1 = 5$, refusal endpoint visits $0$ with $1$ log line, framework door $0$ visits and $0$ log lines, pin $8$, files $18$), asserted there before drawing, not observed framework behaviour. Propagation is the first batch-2 item on LIVE entry 172, with lesson 010's per-handler catches named as the fallback shape. The framework door's persistence is a stated divergence from the Express sibling, whose catch-all route folds unmatched paths into its handler.
-- **Level:** Beginner. Lesson 011 of [[backend/frameworks/drogon/index|Drogon]]: request IDs, one error handler with three doors, and `{ data }` on every success.
-- **Sources:** this stub's topic list (request IDs, one error handler with three doors, `{ data }` on every success), lessons 005 and 010's chain and interim catches, and the Express errors-2 lesson read for this batch — with Drogon divergences pinned in the open: the catch filter wrapping `fchain()` instead of an error-middleware slot, and the framework's unmatched-path $404$ retained as a fourth door outside the handler.
+- **Not run against real Drogon yet:** the request-id attribute spelling, the catch filter's throw-propagation through `fchain()`, the guard's throw-into-catch, and the finished `application/problem+json` helper are written-not-run in this subject's chosen spelling, modelled in `scripts/diagrams/drogon_batch2.py` (doors $3 + 1 = 4$, clean visits $4 + 1 = 5$, refusal endpoint visits $0$ with $1$ log line, framework door $0$ visits and $0$ log lines, pin $8$, files $18$), asserted there before drawing, not observed framework behaviour. Propagation is the first batch-2 item on LIVE entry 172, with [[backend/frameworks/drogon/02-the-core-backend/010-errors-1|lesson 010]]'s per-handler catches named as the fallback shape. The framework door's persistence is a stated divergence from the Express sibling, whose catch-all route folds unmatched paths into its handler.
+- **Level:** Beginner. Part of [[backend/frameworks/drogon/index|Drogon]]: request IDs, one error handler with three doors, and `{ data }` on every success.
+- **Sources:** this stub's topic list (request IDs, one error handler with three doors, `{ data }` on every success), [[backend/frameworks/drogon/02-the-core-backend/005-middleware|lesson 005]] and [[backend/frameworks/drogon/02-the-core-backend/010-errors-1|lesson 010]]'s chain and interim catches, and the Express errors-2 lesson read for this batch — with Drogon divergences pinned in the open: the catch filter wrapping `fchain()` instead of an error-middleware slot, and the framework's unmatched-path $404$ retained as a fourth door outside the handler.

@@ -167,5 +167,5 @@ You're done when the goat patrols its roof for ever and the tests pass.
 ## About this lesson
 <!-- bite: 1f77650b-9e7d-4ee2-be84-74253099861c -->
 
-- **Level:** intermediate. Lesson 13 of 31, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
+- **Level:** intermediate. In [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Written:** 2026-12-09.

@@ -446,4 +446,4 @@ Now remember the hole from [[backend/frameworks/express/02-the-core-backend/003-
 ## About this lesson
 <!-- bite: 5584f8fc-0afe-49e9-9cd1-4867ab70a91e -->
 
-**Level:** Intermediate. Lesson 06 of [[backend/frameworks/express/index|Express]]. Covers dependency types, factory functions, `ReturnType` for service types, routers and `createApp` that receive their dependencies, the composition root in `server.ts`, and a first unit test with a fake.
+**Level:** Intermediate. Part of [[backend/frameworks/express/index|Express]]. Covers dependency types, factory functions, `ReturnType` for service types, routers and `createApp` that receive their dependencies, the composition root in `server.ts`, and a first unit test with a fake.

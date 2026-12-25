@@ -35,7 +35,7 @@ Think of the night-duty officer at a busy depot, reading the gate log. Every ent
 ## Where we stopped
 <!-- bite: e57d5ad8-9e1b-40cb-99b8-c652d57e01a2 -->
 
-`python-course/` holds lessons 01–17: the virtual environment (`.venv/`), `pyproject.toml` with declared ranges and the pytest/ruff/mypy tool sections from lesson 13, the earlier lessons' scripts, and the `tests/` suite from lesson 13. Lesson 18's eighteen exercises were scratch probes run beside the project, not additions to it — the thread closed there on purpose. This capstone reopens it by adding one new package folder, `logwatch/`, inside the same `python-course/`, reusing the same environment and tool sections. Nothing earlier is edited or deleted; the capstone is built *on* the thread, not instead of it.
+`python-course/` holds [[languages/06-python/01-installing-and-setting-up-python|lesson 01]]–[[languages/06-python/17-asyncio-in-depth|lesson 17]]: the virtual environment (`.venv/`), `pyproject.toml` with declared ranges and the pytest/ruff/mypy tool sections from [[languages/06-python/13-testing-and-tooling|lesson 13]], the earlier lessons' scripts, and the `tests/` suite from [[languages/06-python/13-testing-and-tooling|lesson 13]]. [[languages/06-python/18-practice-exercises|Lesson 18]]'s eighteen exercises were scratch probes run beside the project, not additions to it — the thread closed there on purpose. This capstone reopens it by adding one new package folder, `logwatch/`, inside the same `python-course/`, reusing the same environment and tool sections. Nothing earlier is edited or deleted; the capstone is built *on* the thread, not instead of it.
 
 ## Terms used in this lesson
 <!-- bite: 70cf0a55-f0d9-4f44-81c1-afe549562443 -->
@@ -98,12 +98,12 @@ The shape the three lessons build, in one picture. This lesson builds the left h
 
 ![Logwatch pipeline: access-log files feed a regex parser that yields a typed entry or a malformed marker per line, an aggregator folds the stream into totals, status classes, top paths and unique IPs, then URL fetching and an atomic report writer complete the programme in the next lesson](images/py-capstone-pipeline.svg)
 
-Read it left to right: files in, one item per line out of the parser (entry or malformed marker), one summary out of the aggregator. Everything after that summary is lesson 21's half of the same pipeline.
+Read it left to right: files in, one item per line out of the parser (entry or malformed marker), one summary out of the aggregator. Everything after that summary is [[languages/06-python/21-capstone-2-concurrency-tests-and-atomic-reports|lesson 21]]'s half of the same pipeline.
 
 ## Step 3: The parser — one pattern, whole lines only
 <!-- bite: 24b7d16f-3349-455b-acdf-068c217839c3 -->
 
-Create `logwatch/parser.py`. The pattern is Lesson 16's `fullmatch` discipline applied to CLF: named groups, compiled once at import, matched against the whole stripped line:
+Create `logwatch/parser.py`. The pattern is [[languages/06-python/16-regular-expressions|Lesson 16]]'s `fullmatch` discipline applied to CLF: named groups, compiled once at import, matched against the whole stripped line:
 
 ```python
 """Parse web access-log lines into typed entries.
@@ -131,7 +131,7 @@ Fragment — the pattern block; the rest of the file follows in the same bite's 
 ## Step 3: The parser — `LogEntry`, `parse_line`, `parse_file`
 <!-- bite: f9c92702-54e0-4dec-bf68-2a635b667b6d -->
 
-Append the entry type and the two functions. The entry is frozen (a parsed line never changes) with slots (millions of lines, lesson 14's memory point); `parse_line` returns `None` rather than raising, which is the spec's counted-not-fatal rule as code:
+Append the entry type and the two functions. The entry is frozen (a parsed line never changes) with slots (millions of lines, [[languages/06-python/14-performance-and-the-runtime|lesson 14]]'s memory point); `parse_line` returns `None` rather than raising, which is the spec's counted-not-fatal rule as code:
 
 ```python
 @dataclass(frozen=True, slots=True)
@@ -313,7 +313,7 @@ Compare with your Step 2 prediction line by line: $8$ lines in, $7 + 1$ accounte
 <!-- bite: 3832cc5d-2e67-4f4f-ad3c-f93fe0eb4ce1 -->
 
 1. **`Pattern.fullmatch`**: the whole stripped line must match, so trailing junk makes a line malformed instead of silently truncated — the lesson-16 discipline, now load-bearing in a programme.
-2. **Frozen slotted dataclass**: `@dataclass(frozen=True, slots=True)` gives an immutable, dict-free record; parsing millions of lines pays lesson 14's memory lesson on every entry.
+2. **Frozen slotted dataclass**: `@dataclass(frozen=True, slots=True)` gives an immutable, dict-free record; parsing millions of lines pays [[languages/06-python/14-performance-and-the-runtime|lesson 14]]'s memory lesson on every entry.
 3. **`parse_file` as a generator**: `yield` per line streams the file; the aggregator consumes `Iterable[LogEntry | None]` and neither side materialises the log.
 4. **`Counter` accumulators via `default_factory`**: each `Summary` owns fresh counters — the dataclass mutable-default trap, avoided by construction.
 5. **Stable ranking**: `sorted` by `(-count, path)` makes ties deterministic, so output (and later, tests) compare exactly instead of by luck.
@@ -396,7 +396,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   The second. A parsed line is a fact; freezing states that in the type, and `slots=True` drops the per-instance `__dict__` — at log scale the saving is the difference between measured and assumed (lesson 14's $48$ against $139$-byte average, shape).
+   The second. A parsed line is a fact; freezing states that in the type, and `slots=True` drops the per-instance `__dict__` — at log scale the saving is the difference between measured and assumed ([[languages/06-python/14-performance-and-the-runtime|lesson 14]]'s $48$ against $139$-byte average, shape).
 
    </details>
 

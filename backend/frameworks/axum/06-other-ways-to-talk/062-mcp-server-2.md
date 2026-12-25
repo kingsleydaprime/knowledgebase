@@ -359,5 +359,5 @@ But everything here is public and read-only. Bayo wants to say "order me the jol
 <!-- bite: 8ea00b2f-c363-41d2-a4d5-06f65b6bada9 -->
 
 - **Not run yet:** brought to the standard on 2026-12-12 (question line, "What a resource is" bite, picture, tagged quiz split from part 1, `**Next:**` and Previous hand-offs, About corrected) without running the code again.
-- **Level:** Advanced. Lesson 62, part 2 of 2 on building an MCP server, in [[backend/frameworks/axum/index|Axum]]. Written for Rust 1.88 or later (built and checked with 1.96), rmcp 3.11 and schemars 1.2. Covers a resource and a prompt, Streamable HTTP without sessions inside the Axum app with a body limit and allowed hosts against DNS rebinding, trying it with curl and an AI app, and testing with rmcp's own client over HTTP.
+- **Level:** Advanced. Part 2 of 2 on building an MCP server, in [[backend/frameworks/axum/index|Axum]]. Written for Rust 1.88 or later (built and checked with 1.96), rmcp 3.11 and schemars 1.2. Covers a resource and a prompt, Streamable HTTP without sessions inside the Axum app with a body limit and allowed hosts against DNS rebinding, trying it with curl and an AI app, and testing with rmcp's own client over HTTP.
 - **Written:** split from the old lesson *Building an MCP Server* on 2026-12-10 into 2 parts; this is part 2. Brought to the standard on 2026-12-12.

@@ -33,7 +33,7 @@ Think of the counter ticket pad in a busy restaurant. Each ticket is one line: w
 ## Where we stopped
 <!-- bite: 92a12307-d036-4922-bfe6-eeea0bbc9b76 -->
 
-`bill/` is the lesson 18 workspace — `core/` holding `bill-core` with its macro-generated menu, `app/` holding the thin binary, the full suite green — and `bill-experiments/` holds every experiment file from lessons 02 to 18. The capstone does not rewrite that workspace; it gathers its mechanisms into a new programme beside it. By the end of the three capstone lessons, `bill/`'s parser errors, macro table, scoped threads, real C call, workspace layout and measured bench all run inside one `billroom/` tree.
+`bill/` is the [[languages/03-rust/18-performance-and-zero-cost|lesson 18]] workspace — `core/` holding `bill-core` with its macro-generated menu, `app/` holding the thin binary, the full suite green — and `bill-experiments/` holds every experiment file from [[languages/03-rust/02-language-fundamentals|lesson 02]] to [[languages/03-rust/18-performance-and-zero-cost|lesson 18]]. The capstone does not rewrite that workspace; it gathers its mechanisms into a new programme beside it. By the end of the three capstone lessons, `bill/`'s parser errors, macro table, scoped threads, real C call, workspace layout and measured bench all run inside one `billroom/` tree.
 
 ## Terms used in this lesson
 <!-- bite: 1fa64639-780b-41e2-a274-58fb65e350bf -->
@@ -51,7 +51,7 @@ Think of the counter ticket pad in a busy restaurant. Each ticket is one line: w
 ## Step 1: the workspace root and the two manifests
 <!-- bite: 8e1ddc75-4dd1-4a91-ab48-a9374c4b7cd0 -->
 
-The layout is lesson 16's, unchanged in shape: a root manifest naming the members, a library package, and a thin binary package. Save the root first, as `billroom/Cargo.toml`:
+The layout is [[languages/03-rust/16-modules-cargo-and-testing|lesson 16]]'s, unchanged in shape: a root manifest naming the members, a library package, and a thin binary package. Save the root first, as `billroom/Cargo.toml`:
 
 ```toml
 [workspace]
@@ -59,7 +59,7 @@ members = ["core", "app"]
 resolver = "2"
 ```
 
-Then `billroom/core/Cargo.toml` — no dependencies at all, because the core is standard library plus the C library lesson 20 adds:
+Then `billroom/core/Cargo.toml` — no dependencies at all, because the core is standard library plus the C library [[languages/03-rust/20-capstone-2-threads-the-c-boundary-and-the-report|lesson 20]] adds:
 
 ```toml
 [package]
@@ -102,7 +102,7 @@ The contract is exact, and the parser below is written to it: the first line is 
 ## Step 3: the macro price table
 <!-- bite: 95083cd3-9585-48b8-8f74-1179f270cf98 -->
 
-Save as `billroom/core/src/menu.rs`. One invocation generates both lookups from the four rows, exactly as lesson 17's bill menu worked:
+Save as `billroom/core/src/menu.rs`. One invocation generates both lookups from the four rows, exactly as [[languages/03-rust/17-macros|lesson 17]]'s bill menu worked:
 
 ```rust
 //! The dish price table. One table generates both lookups, so they
@@ -290,7 +290,7 @@ mod tests {
 ## Step 5: the library root, for now
 <!-- bite: 12bb992f-b365-43fc-ad50-3f1748e57eb0 -->
 
-Save as `billroom/core/src/lib.rs`. It declares only the two modules that exist after this lesson and re-exports their public items; lesson 20 prints the final version with the new modules added.
+Save as `billroom/core/src/lib.rs`. It declares only the two modules that exist after this lesson and re-exports their public items; [[languages/03-rust/20-capstone-2-threads-the-c-boundary-and-the-report|lesson 20]] prints the final version with the new modules added.
 
 ```rust
 //! billroom-core, at the end of capstone lesson 1: the macro price
@@ -415,7 +415,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   One workspace, two packages: a shared lockfile and build directory, with the app depending on `billroom-core` by path — the lesson 16 shape, reused unchanged.
+   One workspace, two packages: a shared lockfile and build directory, with the app depending on `billroom-core` by path — the [[languages/03-rust/16-modules-cargo-and-testing|lesson 16]] shape, reused unchanged.
 
    </details>
 
@@ -526,7 +526,7 @@ In `billroom/`, without looking back at the printed tests:
 ## Your project so far
 <!-- bite: dff5a0e9-26b1-4f35-8440-3bbcbc2d6400 -->
 
-The bill workspace from lessons 16 to 18 stands unchanged beside the new capstone tree. `billroom/` gathers its mechanisms: every file below is either the lesson 16 workspace shape, lesson 17's macro table, or lesson 07–08's parser-with-errors, assembled into one programme.
+The bill workspace from [[languages/03-rust/16-modules-cargo-and-testing|lesson 16]] to [[languages/03-rust/18-performance-and-zero-cost|lesson 18]] stands unchanged beside the new capstone tree. `billroom/` gathers its mechanisms: every file below is either the [[languages/03-rust/16-modules-cargo-and-testing|lesson 16]] workspace shape, [[languages/03-rust/17-macros|lesson 17]]'s macro table, or [[languages/03-rust/07-option-and-result|lesson 07]]–[[languages/03-rust/08-error-handling-in-practice|lesson 08]]'s parser-with-errors, assembled into one programme.
 
 ```text
 bill/
@@ -567,9 +567,9 @@ The parser's bargain is strictness now for certainty later: a file that is wrong
 ## Before moving on
 <!-- bite: c71b344c-633d-4250-b4fa-c65037abba68 -->
 
-`billroom/` now reads its orders file into typed values, with errors that name their line and a menu that exists in exactly one place. What it cannot do yet is the interesting half: price the orders in parallel, total them in C, and write a report a crash cannot tear. Those steps assemble lessons 13 and 15 onto this foundation.
+`billroom/` now reads its orders file into typed values, with errors that name their line and a menu that exists in exactly one place. What it cannot do yet is the interesting half: price the orders in parallel, total them in C, and write a report a crash cannot tear. Those steps assemble [[languages/03-rust/13-concurrency|lesson 13]] and [[languages/03-rust/15-unsafe-and-ffi|lesson 15]] onto this foundation.
 
-**Next:** [[languages/03-rust/20-capstone-2-threads-the-c-boundary-and-the-report|20 — Capstone 2: Threads, the C Boundary and the Report]]. Scoped-thread enrichment, the safe FFI wrapper over lesson 15's C library, and the atomic report write.
+**Next:** [[languages/03-rust/20-capstone-2-threads-the-c-boundary-and-the-report|20 — Capstone 2: Threads, the C Boundary and the Report]]. Scoped-thread enrichment, the safe FFI wrapper over [[languages/03-rust/15-unsafe-and-ffi|lesson 15]]'s C library, and the atomic report write.
 
 ## Related
 <!-- bite: 885eb674-211b-4b3a-8746-84c84a3225e6 -->

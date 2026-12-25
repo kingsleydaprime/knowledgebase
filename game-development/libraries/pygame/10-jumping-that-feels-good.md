@@ -263,7 +263,7 @@ rooftop-runner/
 1. **Counting `coyote` down before the jump check.** Then walking off a ledge loses a step of grace, and standing still can block a jump on the landing step. The counters move after the physics, always.
 2. **Not zeroing both counters on a jump.** A second press inside the window — or the same buffered press on the next step — jumps again in mid-air.
 3. **Cutting while falling.** The `p.vy < 0` check is load-bearing: releasing jump on the way down must not slow the fall.
-4. **Reading `was_released` from the old test fake.** Your `FakeInput` needs all three questions now (`is_held`, `was_pressed`, `was_released`) — the real `Input` already had them since lesson 05.
+4. **Reading `was_released` from the old test fake.** Your `FakeInput` needs all three questions now (`is_held`, `was_pressed`, `was_released`) — the real `Input` already had them since [[game-development/libraries/pygame/05-input-and-actions|lesson 05]].
 
 ## Check your understanding
 <!-- bite: bf9c48fe-9a33-41ef-9208-8e25a2a7ff4d -->
@@ -296,7 +296,7 @@ rooftop-runner/
 
    <details><summary>Answer</summary>
 
-   Only the first: 3 steps is inside the 6-step coyote window. Holding the key isn't a new press (lesson 05), releasing doesn't jump, and 10 steps is past the grace.
+   Only the first: 3 steps is inside the 6-step coyote window. Holding the key isn't a new press ([[game-development/libraries/pygame/05-input-and-actions|lesson 05]]), releasing doesn't jump, and 10 steps is past the grace.
 
    </details>
 
@@ -310,5 +310,5 @@ You're done when the three rules work in play, the six tests pass, and you can s
 ## About this lesson
 <!-- bite: 59385a90-e1f8-4380-8fab-dcdeac0250e7 -->
 
-- **Level:** intermediate. Lesson 10 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/10-jumping-that-feels-good/index|Canvas and Three.js 09]] with the same timers and numbers.
+- **Level:** intermediate. Part of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/10-jumping-that-feels-good/index|Canvas and Three.js 09]] with the same timers and numbers.
 - **Written:** 2026-12-12.

@@ -171,5 +171,5 @@ You're done when the tests pass and the box moves smoothly with `update` getting
 ## About this lesson
 <!-- bite: 85012229-fb22-469c-9202-a69aad50a79d -->
 
-- **Level:** beginner. Lesson 04 of 31, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
+- **Level:** beginner. In [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Written:** 2026-12-09.

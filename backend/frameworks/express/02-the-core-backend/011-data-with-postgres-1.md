@@ -358,5 +358,5 @@ But the app still reads its arrays. Nothing in `src/menu/` knows the database ex
 ## About this lesson
 <!-- bite: 0389e37c-4845-4470-8a44-201e47b0467f -->
 
-**Level:** Intermediate. Lesson 11, part 1 of 3 on PostgreSQL, in [[backend/frameworks/express/index|Express]]. Covers running Postgres in a container, `.env` files with `node --env-file`, migrations with constraints and a foreign key, a small migration runner, and a seed script. Written against `pg` 8 and PostgreSQL 17. Split from the single "Data with PostgreSQL" lesson on 2026-12-09.
+**Level:** Intermediate. Part 1 of 3 on PostgreSQL, in [[backend/frameworks/express/index|Express]]. Covers running Postgres in a container, `.env` files with `node --env-file`, migrations with constraints and a foreign key, a small migration runner, and a seed script. Written against `pg` 8 and PostgreSQL 17. Split from the single "Data with PostgreSQL" lesson on 2026-12-09.
 

@@ -105,7 +105,7 @@ SSG 439, first semester 2025/2026 (Question 1 and any other three; 2 hours).
 
   <details><summary>Check</summary>
 
-  Planning, routing, scheduling (and loading), dispatching, follow-up and expediting, inspection; each in a sentence (see lessons 03 and 04).
+  Planning, routing, scheduling (and loading), dispatching, follow-up and expediting, inspection; each in a sentence (see [[production-planning-and-inventory-control/03-routing-loading-and-scheduling|lesson 03]] and [[production-planning-and-inventory-control/04-dispatching-follow-up-and-inspection|lesson 04]]).
 
   </details>
 
@@ -293,7 +293,7 @@ SSG 439, first semester 2024/2025 (any three questions; 2 hours).
 
   <details><summary>Check</summary>
 
-  The memo outline in lesson 02's worked example: essence; elements; characteristics; limitations; issues (breakdowns, rush orders, coordination); recommendations (preventive maintenance, schedules with buffers, capacity planning, MRP, monitoring, cross-training, coordination meetings). Use memo format.
+  The memo outline in [[production-planning-and-inventory-control/02-production-planning-and-control|lesson 02]]'s worked example: essence; elements; characteristics; limitations; issues (breakdowns, rush orders, coordination); recommendations (preventive maintenance, schedules with buffers, capacity planning, MRP, monitoring, cross-training, coordination meetings). Use memo format.
 
   </details>
 
@@ -317,7 +317,7 @@ SSG 439, first semester 2023/2024 (Question 1 and any two others; 90 minutes).
 
   <details><summary>Check</summary>
 
-  Planning, routing (with procedure and route sheet), loading, scheduling (master, operation, detailed), dispatching, follow-up, inspection; see lessons 03 and 04.
+  Planning, routing (with procedure and route sheet), loading, scheduling (master, operation, detailed), dispatching, follow-up, inspection; see [[production-planning-and-inventory-control/03-routing-loading-and-scheduling|lesson 03]] and [[production-planning-and-inventory-control/04-dispatching-follow-up-and-inspection|lesson 04]].
 
   </details>
 

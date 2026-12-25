@@ -23,7 +23,7 @@ After this lesson you will be able to:
 
 The last coat of paint is dry on day 12. Is the project finished — or is there a whole stage of work still to do?
 
-It is the Closing process group of lesson 04 made concrete — and it is work, with dates on the master schedule like any other activity, not an afterthought after the paint dries.
+It is the Closing process group of [[planning-and-scheduling/04-pmbok-1|lesson 04]] made concrete — and it is work, with dates on the master schedule like any other activity, not an afterthought after the paint dries.
 
 ## Seeing closure in five stages
 <!-- bite: cbdc082e-806a-4d5e-99f5-bd3c7389ef4b -->
@@ -51,7 +51,7 @@ Think of handing over a rented house at the end of a tenancy. You walk every roo
 ## Worked example 1: inspecting the fence, snag by snag
 <!-- bite: 2f78e49c-c359-4c55-bbb7-c46d128488ba -->
 
-**The situation.** Day $12$, paint dry. Before any keys-and-signatures formality, the leader and the owner walk the fence line together with the specification from lesson 03's scope: $40$ metres, posts set deep, one gate, two coats, latch working.
+**The situation.** Day $12$, paint dry. Before any keys-and-signatures formality, the leader and the owner walk the fence line together with the specification from [[planning-and-scheduling/03-the-triple-constraint|lesson 03]]'s scope: $40$ metres, posts set deep, one gate, two coats, latch working.
 
 **Want:** the inspection outcome, item by item $=$ ?
 
@@ -67,7 +67,7 @@ The snag list has owners and a date (day $13$), agreed on the spot and signed by
 ## Worked example 2: settling the final account
 <!-- bite: 6affb3ca-d5d9-40c6-ac32-1370c2a3ef6e -->
 
-**Formula.** Final account $=$ sum of actual cost headings; variance $=$ final account $-$ budget ($₦120{,}000$ from lesson 39).
+**Formula.** Final account $=$ sum of actual cost headings; variance $=$ final account $-$ budget ($₦120{,}000$ from [[planning-and-scheduling/39-earned-value|lesson 39]]).
 
 **Knowns:** actuals at closure — materials (timber, gate, paint) $₦68{,}000$; labour $₦44{,}000$; hired digger $₦8{,}000$.
 
@@ -83,7 +83,7 @@ The snag list has owners and a date (day $13$), agreed on the spot and signed by
 | Digger hire | $₦8{,}000$ |
 | **Final account** | $\mathbf{₦120{,}000}$ |
 
-Variance against the $₦120{,}000$ budget: $120{,}000 - 120{,}000 = \mathbf{₦0}$ — on budget, exactly. The earned-value position at day $6$ (lesson 39: EV $₦48{,}000$ against AC $₦54{,}000$, over budget mid-flight) was recovered by the smoothing and float moves of lessons 29 and 40–41, which is precisely the kind of sentence a final account lets the project manager write with numbers behind it. The invoice schedule (lesson 36) now bills the owner at this signed milestone, and the account, baseline, revised master schedule and actuals are archived together.
+Variance against the $₦120{,}000$ budget: $120{,}000 - 120{,}000 = \mathbf{₦0}$ — on budget, exactly. The earned-value position at day $6$ ([[planning-and-scheduling/39-earned-value|lesson 39]]: EV $₦48{,}000$ against AC $₦54{,}000$, over budget mid-flight) was recovered by the smoothing and float moves of [[planning-and-scheduling/29-smoothing-and-levelling|lesson 29]] and [[planning-and-scheduling/40-leadership-and-project-management|lesson 40]]–[[planning-and-scheduling/41-managing-project-teams|lesson 41]], which is precisely the kind of sentence a final account lets the project manager write with numbers behind it. The invoice schedule ([[planning-and-scheduling/36-the-master-schedule|lesson 36]]) now bills the owner at this signed milestone, and the account, baseline, revised master schedule and actuals are archived together.
 
 ## Worked example 3: lessons learned, while they are warm
 <!-- bite: 9feb7743-b184-4c80-9837-3c77f75b3f27 -->
@@ -94,9 +94,9 @@ Variance against the $₦120{,}000$ budget: $120{,}000 - 120{,}000 = \mathbf{₦
 
 | What happened | Lesson | Change for the next fence |
 |---|---|---|
-| Wood (critical B) arrived with no slack; a one-day slip would have moved the finish (lesson 37) | Critical-path materials get ordered first and confirmed by phone the day before | Order critical materials a day early; partner-supplier early warning confirmed in writing (lesson 42) |
-| Smoothing C and E cut the peak from $4$ to $3$ workers at no cost (lesson 29) | Float is a resource — spend it deliberately, early | Default plan is the smoothed loading, checked before mobilisation |
-| Paint percent-complete claims ran ahead of measured coats (lesson 39's warning) | Measure work done by coats and panels, not by feel | Completion measured against the specification checklist (worked example 1) |
+| Wood (critical B) arrived with no slack; a one-day slip would have moved the finish ([[planning-and-scheduling/37-ms-project\|lesson 37]]) | Critical-path materials get ordered first and confirmed by phone the day before | Order critical materials a day early; partner-supplier early warning confirmed in writing ([[planning-and-scheduling/42-partnering\|lesson 42]]) |
+| Smoothing C and E cut the peak from $4$ to $3$ workers at no cost ([[planning-and-scheduling/29-smoothing-and-levelling\|lesson 29]]) | Float is a resource — spend it deliberately, early | Default plan is the smoothed loading, checked before mobilisation |
+| Paint percent-complete claims ran ahead of measured coats ([[planning-and-scheduling/39-earned-value\|lesson 39]]'s warning) | Measure work done by coats and panels, not by feel | Completion measured against the specification checklist (worked example 1) |
 
 Each lesson names a *change*, not a regret. "Be careful" filed in a folder changes nothing; "critical materials confirmed the day before, by name" changes the next project's day $3$.
 
@@ -104,7 +104,7 @@ Each lesson names a *change*, not a regret. "Be careful" filed in a folder chang
 <!-- bite: 4d666fa0-d7e4-46ad-8ab6-83a700af634e -->
 
 1. **Signing acceptance before snags clear.** The signed form transfers the defects to the owner and spends the team's leverage to fix them.
-2. **Inspecting from memory instead of the specification.** The scope (lesson 03) is the checklist; nostalgia approves fences that drift from it.
+2. **Inspecting from memory instead of the specification.** The scope ([[planning-and-scheduling/03-the-triple-constraint|lesson 03]]) is the checklist; nostalgia approves fences that drift from it.
 3. **Closing the account from estimates.** Final account means actuals summed (worked example 2); the baseline forecast is not a settlement.
 4. **Releasing the team before lessons are recorded.** Dispersed crews cannot be reconvened cheaply; the review happens while they stand at the fence.
 5. **Filing lessons nobody reads.** A lesson filed where the next team cannot find it is a diary entry, not a lesson — attach it to the next project's planning inputs.
@@ -184,14 +184,14 @@ Judge each situation on its own facts, then compare your answer.
    A review records only "communication was poor" after a project where a supplier delivered late twice. Rewrite it as a proper lesson learned.
    <details><summary>Answer</summary>
 
-   Observation with change: critical materials (lesson 37's B) were confirmed by order date only, so lateness surfaced on site. Lesson: critical-path materials are confirmed by phone the day before delivery, with early warning agreed in the supplier charter (lesson 42). A lesson names the change, not just the regret.
+   Observation with change: critical materials ([[planning-and-scheduling/37-ms-project|lesson 37]]'s B) were confirmed by order date only, so lateness surfaced on site. Lesson: critical-path materials are confirmed by phone the day before delivery, with early warning agreed in the supplier charter ([[planning-and-scheduling/42-partnering|lesson 42]]). A lesson names the change, not just the regret.
 
    </details>
 
 ## Before moving on
 <!-- bite: 2de1abc3-c816-4387-9949-bba2eb7521b5 -->
 
-You can inspect against the specification, clear a signed snag list, settle the final account, and turn the project into lessons the next team will use. This is the last lesson of the subject: from defining a project (lesson 01), through networks, CPM and PERT, crashing, resources, priority rules and Brooks scheduling, to tools, earned value, leadership, teams, partnering and now closure — the fence is handed over, and so is the subject. Test yourself on the [[planning-and-scheduling/ssg-513-question-bank|SSG 513 question bank]], where every past-paper question points back to the lesson that teaches it; checkpoint and mock papers form the testing wave that follows this lesson batch.
+You can inspect against the specification, clear a signed snag list, settle the final account, and turn the project into lessons the next team will use. This is the last lesson of the subject: from defining a project ([[planning-and-scheduling/01-what-a-project-is|lesson 01]]), through networks, CPM and PERT, crashing, resources, priority rules and Brooks scheduling, to tools, earned value, leadership, teams, partnering and now closure — the fence is handed over, and so is the subject. Test yourself on the [[planning-and-scheduling/ssg-513-question-bank|SSG 513 question bank]], where every past-paper question points back to the lesson that teaches it; checkpoint and mock papers form the testing wave that follows this lesson batch.
 
 ## Related
 <!-- bite: fae32248-c554-464d-bda3-cf5ecb32ba40 -->
@@ -205,6 +205,6 @@ You can inspect against the specification, clear a signed snag list, settle the 
 
 **Level:** Intermediate. **Covers:** finishing a project — final inspection, snag list, handover and acceptance, the final account, and lessons learned — traced on the fence, and closing the subject.
 
-**Where it sits:** lesson 43 of 41, in part 8 (other planning tools). The last lesson of the subject.
+**Where it sits:** in part 8 (other planning tools). The last lesson of the subject.
 
 **Source:** planned from the SSG 521 course outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide; the stub's brief was *finishing a project: handover, review and lessons learned*. Written 2026-12-13 from that brief as traced closure steps on the fence, with the closure flowchart drawn by `scripts/diagrams/planning_scheduling.py` and its final-account sum asserted there.

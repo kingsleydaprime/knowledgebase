@@ -409,4 +409,4 @@ But the last plate was one race, on one row, fixed by one `UPDATE`. Staff restoc
 ## About this lesson
 <!-- bite: 894ba8e7-aca8-488c-b568-17d395a23fbd -->
 
-**Level:** Intermediate. Lesson 13, part 3 of 3 on PostgreSQL, in [[backend/frameworks/express/index|Express]]. Covers the check-then-act race, a conditional `UPDATE` to stop the last-plate race, a transaction helper, and switching the composition root to the Postgres repositories. Written against `pg` 8 and PostgreSQL 17. Split from the single "Data with PostgreSQL" lesson on 2026-12-09.
+**Level:** Intermediate. Part 3 of 3 on PostgreSQL, in [[backend/frameworks/express/index|Express]]. Covers the check-then-act race, a conditional `UPDATE` to stop the last-plate race, a transaction helper, and switching the composition root to the Postgres repositories. Written against `pg` 8 and PostgreSQL 17. Split from the single "Data with PostgreSQL" lesson on 2026-12-09.

@@ -162,6 +162,6 @@ You can follow any sequence of events through the transition table and say which
 ## About this lesson
 <!-- bite: a5957b6d-4e29-4c01-8179-db188eaec6a5 -->
 
-- **Level:** beginner. Core lesson 16 of [[game-development/index|Game Development]].
+- **Level:** beginner. A core lesson of [[game-development/index|Game Development]].
 - **Checked:** the table's nine transitions and the ignored events are asserted by `scripts/diagrams/gamedev.py`.
 - **Written:** 2026-12-09.

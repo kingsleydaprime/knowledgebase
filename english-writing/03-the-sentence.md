@@ -42,7 +42,7 @@ Think of a sentence as a complete transaction at a shop: someone (the subject) d
 
 ![Three examples. The tap leaks: subject and verb, a complete sentence. Ada carried two buckets: subject, verb and object, a complete sentence. Because the tap leaks: it has a subject and a verb, but the joining word because leaves it waiting for the rest, so on its own it is a fragment](images/en-sentence-core.svg)
 
-**To find them:** find the verb first (the time test from lesson 02), then ask "who or what [verb]?" The answer is the subject.
+**To find them:** find the verb first (the time test from [[english-writing/02-parts-of-speech|lesson 02]]), then ask "who or what [verb]?" The answer is the subject.
 
 1. "Every morning, the students in Block C wake up early." Verb: *wake up*. Who wakes up? *The students in Block C*.
 2. "Behind the faculty is a borehole." Verb: *is*. What is behind the faculty? *A borehole*. The subject can come after the verb.
@@ -67,7 +67,7 @@ Fragments are sometimes used on purpose in adverts and stories ("Water. Every mo
 A **run-on** is two or more complete sentences joined with no punctuation, or with only a comma:
 
 1. "The tap is broken we carry buckets." (no punctuation: a **fused sentence**)
-2. "The tap is broken, we carry buckets." (only a comma: a **comma splice**, fixed in lesson 08)
+2. "The tap is broken, we carry buckets." (only a comma: a **comma splice**, fixed in [[english-writing/08-full-stops-and-commas|lesson 08]])
 
 **Test:** look for a second subject-and-verb pair after the first one finishes. "The tap / is broken | we / carry buckets": two pairs, so two sentences, and they need a proper join.
 
@@ -81,7 +81,7 @@ A long sentence can be correct, and a short one can be a run-on:
 1. "Although the hall warden promised last semester to buy a tank for Block C, where the tap has not worked since January, nothing has happened." Long, but one complete sentence: one main subject and verb (*nothing has happened*), with parts properly joined.
 2. "It broke we waited." Short, and a run-on.
 
-Whether a sentence is *too* long is a clarity question for lesson 12. Here, only ask: is it joined correctly?
+Whether a sentence is *too* long is a clarity question for [[english-writing/12-sentence-length-and-structure|lesson 12]]. Here, only ask: is it joined correctly?
 
 ## Ada's draft: one run-on
 <!-- bite: 7c45e8be-6758-46f1-992a-ac1e531e2670 -->
@@ -90,7 +90,7 @@ Read this sentence from Ada's draft:
 
 > We carries buckets from the borehole which is behind the faculty, its a fifteen minutes walk.
 
-Find the subject-verb pairs: *We / carries* and *it(s) / (i)s*. Two complete sentences, joined only by a comma: a run-on. Lesson 08 chooses the best fix; for now, write in `ada.md` beside it: **run-on: two sentences, comma only**.
+Find the subject-verb pairs: *We / carries* and *it(s) / (i)s*. Two complete sentences, joined only by a comma: a run-on. [[english-writing/08-full-stops-and-commas|Lesson 08]] chooses the best fix; for now, write in `ada.md` beside it: **run-on: two sentences, comma only**.
 
 ## Step 1: practise on short examples
 <!-- bite: c2d95f7a-8f27-449e-a642-7c60def61795 -->
@@ -107,7 +107,7 @@ In `practice.md`, mark each as **sentence**, **fragment** or **run-on**, and fix
 
 1. Sentence.
 2. Fragment (a dependent part alone). Fix by joining: "The generator stopped at midnight, which is why we sleep in the heat."
-3. Run-on (two pairs, no join). Fix: "NEPA took the light, so we used candles." (In formal writing, also name the company by its current name, but that's lesson 13.)
+3. Run-on (two pairs, no join). Fix: "NEPA took the light, so we used candles." (In formal writing, also name the company by its current name, but that's [[english-writing/13-choosing-words|lesson 13]].)
 4. Fragment (no subject or verb). Fix: "The borehole is behind the library."
 5. Sentence: one main pair (*the fridge had warmed up*) with a dependent part properly joined by a comma.
 
@@ -118,7 +118,7 @@ In `practice.md`, mark each as **sentence**, **fragment** or **run-on**, and fix
 ## Step 2: check every sentence in your piece
 <!-- bite: 5a29b01a-73f3-4007-9772-ea4feae6ae8c -->
 
-Go through `piece.md` sentence by sentence. For each one, find the subject and the verb. Mark every **fragment** and every **run-on**, and fix the fragments now (add the missing part, or join to the sentence next to it). Leave run-ons marked: lesson 08 gives you the full set of fixes.
+Go through `piece.md` sentence by sentence. For each one, find the subject and the verb. Mark every **fragment** and every **run-on**, and fix the fragments now (add the missing part, or join to the sentence next to it). Leave run-ons marked: [[english-writing/08-full-stops-and-commas|lesson 08]] gives you the full set of fixes.
 
 Add each kind of mistake you find to `error-log.md`, for example:
 
@@ -242,4 +242,4 @@ Recap: every sentence needs a subject and a verb and must make a complete statem
 ## About this lesson
 <!-- bite: e651abf9-2b5f-4884-bb44-96a8f2ff3357 -->
 
-**Level:** beginner. Lesson 03 of English writing, part A (sentences). It covers subjects, verbs and objects, finding them, fragments, run-ons and the three ways to join clauses. It moves the project forward: practice sentences checked, your piece's fragments fixed and run-ons marked, and the first error-log entries. Written on 2026-12-08; the picture comes from `scripts/diagrams/english.py`.
+**Level:** beginner. Part of English writing, part A (sentences). It covers subjects, verbs and objects, finding them, fragments, run-ons and the three ways to join clauses. It moves the project forward: practice sentences checked, your piece's fragments fixed and run-ons marked, and the first error-log entries. Written on 2026-12-08; the picture comes from `scripts/diagrams/english.py`.

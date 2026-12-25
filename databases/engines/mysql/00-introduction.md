@@ -9,20 +9,20 @@ id: 0a94dbb0-8fee-41f4-98d8-4303e75e0161
 ## Before you start
 <!-- bite: ddb77282-3733-42b3-bf45-555968d110e3 -->
 
-Before lesson 01, you will need:
+Before [[databases/engines/mysql/01-installing-mysql-and-connecting|lesson 01]], you will need:
 
 - a terminal you can type commands into;
 - Docker (or Podman, written `podman` where Docker appears below), so MySQL can run in a container instead of being installed as a system service;
 - the theory counterpart first: [[databases/00-what-a-database-is-1|00 — What a Database Is 1: Why Not Just Files]] explains why a database beats files, and [[databases/03-your-first-sql-1|03 — Your First SQL 1: Setting Up and Making a Table]] teaches the SQL itself. This subject teaches what MySQL does with those ideas, and links back instead of repeating them.
 
-You do not need a programming language for lesson 01.
+You do not need a programming language for [[databases/engines/mysql/01-installing-mysql-and-connecting|lesson 01]].
 
 By the end of this lesson you can:
 
 1. say what MySQL is for, in your own words;
-2. name the route through lessons 01 to 11;
+2. name the route through [[databases/engines/mysql/01-installing-mysql-and-connecting|lesson 01]] to [[databases/engines/mysql/11-from-a-backend-2|lesson 11]];
 3. say what you will have built by the end of the subject;
-4. know what to have ready before lesson 01.
+4. know what to have ready before [[databases/engines/mysql/01-installing-mysql-and-connecting|lesson 01]].
 
 ## What MySQL is
 <!-- bite: f843a9fa-1461-414e-8e65-8f5f0e2903cc -->
@@ -45,11 +45,11 @@ Picture a busy takeaway counter with a well-kept order book behind it. Every ord
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Data lives in tables, kept by a storage engine.** Tables hold rows with the same columns, and underneath, a part called the storage engine (InnoDB by default) keeps them on disk (lesson 02).
-2. **It speaks SQL with its own accent.** Most of what you know from SQL works, but some spellings and behaviours differ from PostgreSQL (lesson 03).
-3. **Rows are kept in primary-key order.** Looking a row up by its primary key is the fastest path, and every other index points back to that key (lesson 04).
-4. **A transaction is all or nothing.** An order and its payment are saved together or not at all, and locks stop two writers spoiling each other's work (lesson 05).
-5. **Copies follow a log of changes.** MySQL records every change in its binary log, so other machines replay it to stay in step, and a backup can roll forward to a chosen moment (lessons 07 and 08).
+1. **Data lives in tables, kept by a storage engine.** Tables hold rows with the same columns, and underneath, a part called the storage engine (InnoDB by default) keeps them on disk ([[databases/engines/mysql/02-modelling-the-data|lesson 02]]).
+2. **It speaks SQL with its own accent.** Most of what you know from SQL works, but some spellings and behaviours differ from PostgreSQL ([[databases/engines/mysql/03-querying|lesson 03]]).
+3. **Rows are kept in primary-key order.** Looking a row up by its primary key is the fastest path, and every other index points back to that key ([[databases/engines/mysql/04-indexes|lesson 04]]).
+4. **A transaction is all or nothing.** An order and its payment are saved together or not at all, and locks stop two writers spoiling each other's work ([[databases/engines/mysql/05-transactions-and-concurrency|lesson 05]]).
+5. **Copies follow a log of changes.** MySQL records every change in its binary log, so other machines replay it to stay in step, and a backup can roll forward to a chosen moment ([[databases/engines/mysql/07-replication-and-scaling|lesson 07]] and [[databases/engines/mysql/08-backups-and-recovery|lesson 08]]).
 
 ## What you'll learn in this subject
 <!-- bite: 218bc934-4514-4c85-a95f-926425db952c -->
@@ -105,7 +105,7 @@ Try each one before you open the answer.
 
 MySQL is the relational engine this subject uses to build Mama Put's core data layer, from a first connection through modelling, querying, indexes, safe writing, storage, copies, recovery and operating it, to use from a backend.
 
-Done when: you can summarise in your own words what MySQL is for, name the route from lesson 01 to lesson 10, and say what you will have built.
+Done when: you can summarise in your own words what MySQL is for, name the route from [[databases/engines/mysql/01-installing-mysql-and-connecting|lesson 01]] to [[databases/engines/mysql/10-from-a-backend-1|lesson 10]], and say what you will have built.
 
 **Next:** [[databases/engines/mysql/01-installing-mysql-and-connecting|01 — Installing MySQL and Connecting]], where you start it on your laptop for the first time.
 

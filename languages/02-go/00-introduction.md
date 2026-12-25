@@ -16,7 +16,7 @@ By the end of this lesson you can:
 - say in your own words what Go is for;
 - name the route through this subject, from the language itself to concurrency, testing and performance;
 - say what kinds of programs you will be writing along that route;
-- say what to have ready before lesson 01 sets up the tools, and what you will have built by the end.
+- say what to have ready before [[languages/02-go/01-installing-and-setting-up-go|lesson 01]] sets up the tools, and what you will have built by the end.
 
 ## What Go is
 <!-- bite: 618da38c-43e0-4b92-bc60-99cca176cdc1 -->
@@ -25,7 +25,7 @@ Go is quick to learn and easy to read, even when someone else wrote the code.
 
 Go's design idea is simplicity bought on purpose. It accepts less expressiveness than larger languages in exchange for code of a manageable size, very fast building of programs, and one fixed formatting style that everybody uses. The concurrency point is just as plain: in Go you write blocking code and it scales anyway, because many tasks can run at the same time without splitting every library into separate waiting and non-waiting versions.
 
-That shape suits network services, command-line tools and infrastructure software, where deployment has to stay simple and many connections have to be handled at the same time. It is deliberately not a language for heavy generic abstraction, graphical applications, or rich domain models built on inheritance. Lesson 01 ends with the deliberate omissions in full: no exceptions, with errors returned as ordinary values instead, and no inheritance, with composition and interfaces instead.
+That shape suits network services, command-line tools and infrastructure software, where deployment has to stay simple and many connections have to be handled at the same time. It is deliberately not a language for heavy generic abstraction, graphical applications, or rich domain models built on inheritance. [[languages/02-go/01-installing-and-setting-up-go|Lesson 01]] ends with the deliberate omissions in full: no exceptions, with errors returned as ordinary values instead, and no inheritance, with composition and interfaces instead.
 
 ## Think of it like this
 <!-- bite: c028b51b-66d8-449e-af7d-32699d5ac4d4 -->
@@ -39,11 +39,11 @@ The analogy stops at doing many things at once. A workbench does not run several
 
 Five ideas carry the whole subject. You don't need to remember them yet; each one gets its own lesson, named in brackets.
 
-1. **Go is small on purpose.** It has few keywords and one standard formatting, so most Go code reads alike (lesson 02).
-2. **A type meets an interface just by having its methods.** Nothing is declared; if it has the right methods, it fits (lesson 04).
-3. **Errors are values you check.** A function hands back an error beside its result, and the caller decides what to do (lesson 05).
-4. **Goroutines and channels.** A goroutine is a cheap function running alongside the others, and channels pass values safely between them (lessons 06 and 07).
-5. **Context carries deadlines and cancelling.** It travels through every call, so slow work stops when the caller has given up (lesson 08).
+1. **Go is small on purpose.** It has few keywords and one standard formatting, so most Go code reads alike ([[languages/02-go/02-language-fundamentals|lesson 02]]).
+2. **A type meets an interface just by having its methods.** Nothing is declared; if it has the right methods, it fits ([[languages/02-go/04-methods-and-interfaces|lesson 04]]).
+3. **Errors are values you check.** A function hands back an error beside its result, and the caller decides what to do ([[languages/02-go/05-errors|lesson 05]]).
+4. **Goroutines and channels.** A goroutine is a cheap function running alongside the others, and channels pass values safely between them ([[languages/02-go/06-goroutines-and-channels|lesson 06]] and [[languages/02-go/07-concurrency-patterns|lesson 07]]).
+5. **Context carries deadlines and cancelling.** It travels through every call, so slow work stops when the caller has given up ([[languages/02-go/08-context|lesson 08]]).
 
 ## What you'll learn in this subject
 <!-- bite: 509a0cff-1885-48ff-8302-82d9882eb7e1 -->
@@ -59,9 +59,9 @@ The route moves from the language, to getting things wrong safely, to concurrenc
 - **Capstone, assembled yourself:** [[languages/02-go/14-capstone-1-the-spec-and-the-parser|Capstone 1]]; [[languages/02-go/15-capstone-2-concurrency-tests-and-atomic-reports|Capstone 2]]; [[languages/02-go/16-capstone-3-benchmarks-and-shipping|Capstone 3]].
 - **Interview bank:** [[languages/02-go/interview/index|Go — Interview Prep]], for when you can build and want to explain it under questions.
 
-Lessons 01 to 05 grow one small program, `menu/`, a step at a time. By the end you will have built `logwatch-go`, a command-line tool that reads web server logs, totals what it finds, fetches URLs with a pool of goroutines, and writes a report that survives a crash: tested, benchmarked and shipped as one binary. That is the kind of program Go is chosen for.
+[[languages/02-go/01-installing-and-setting-up-go|Lesson 01]] to [[languages/02-go/05-errors|lesson 05]] grow one small program, `menu/`, a step at a time. By the end you will have built `logwatch-go`, a command-line tool that reads web server logs, totals what it finds, fetches URLs with a pool of goroutines, and writes a report that survives a crash: tested, benchmarked and shipped as one binary. That is the kind of program Go is chosen for.
 
-**Have ready for lesson 01:** a computer where you can install programs (Windows, macOS or Linux), a terminal you can open, and about half an hour. Lesson 01 installs Go and VS Code; nothing needs installing before it.
+**Have ready for [[languages/02-go/01-installing-and-setting-up-go|lesson 01]]:** a computer where you can install programs (Windows, macOS or Linux), a terminal you can open, and about half an hour. [[languages/02-go/01-installing-and-setting-up-go|Lesson 01]] installs Go and VS Code; nothing needs installing before it.
 
 ## Check your understanding
 <!-- bite: 69865ea8-5b90-4d95-bc5a-66efc2455d97 -->
@@ -101,7 +101,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: 726cfa3e-0cc5-46ff-8813-4814f47dd96a -->
 
-**Done when** you can say, in your own words and without looking: what Go is for, the route through this subject in its main groups, and the kinds of programs you will write. You should also be able to say what lesson 01 will add next.
+**Done when** you can say, in your own words and without looking: what Go is for, the route through this subject in its main groups, and the kinds of programs you will write. You should also be able to say what [[languages/02-go/01-installing-and-setting-up-go|lesson 01]] will add next.
 
 **Next:** [[languages/02-go/01-installing-and-setting-up-go|Installing and Setting Up Go]]. It installs Go, sets up your editor, and starts the `menu/` program with the single tool that replaces a whole pile of separate tools elsewhere.
 
@@ -114,4 +114,4 @@ Try each one before you open the answer.
 ## About this lesson
 <!-- bite: 06570b3e-1def-4dfb-8ab5-5b969cc355e0 -->
 
-**Level:** Beginner. **Covers:** what Go is, what it is for, and the route through this subject. **Sources:** the Go subject index and lesson 01.
+**Level:** Beginner. **Covers:** what Go is, what it is for, and the route through this subject. **Sources:** the Go subject index and [[languages/02-go/01-installing-and-setting-up-go|lesson 01]].

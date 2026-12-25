@@ -456,5 +456,5 @@ One screen still only listens. Ada wants to *talk* to her rider, and he to her �
 <!-- bite: 1f6dfa8d-4040-4830-9089-4ca9dcc2b83f -->
 
 - **Not run yet:** written on 2026-12-11 from the Express version, in Go, without running the code. Live checks are in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`.
-- **Level:** Intermediate to Advanced. Lesson 48, part 2 of 2 on short links, in [[backend/frameworks/net-http/index|net/http]]. Covers two-level caching (a per-server LRU in front of Redis), caching the link's facts rather than the answer, negative caching with a shorter TTL, and write-behind click counting — one `unnest` update a second per server, losing at most a second on a crash, on purpose. Written for Go 1.24 or later and pgx v5.
+- **Level:** Intermediate to Advanced. Part 2 of 2 on short links, in [[backend/frameworks/net-http/index|net/http]]. Covers two-level caching (a per-server LRU in front of Redis), caching the link's facts rather than the answer, negative caching with a shorter TTL, and write-behind click counting — one `unnest` update a second per server, losing at most a second on a crash, on purpose. Written for Go 1.24 or later and pgx v5.
 - **History:** planned from the Express lesson list on 2026-12-10 as a stub; written on 2026-12-11.

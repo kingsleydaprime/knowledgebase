@@ -188,6 +188,6 @@ You can run the four comparisons by hand, work out dx and dy, and say why touchi
 ## About this lesson
 <!-- bite: 7c57fb1d-9bea-48ba-a663-bb05adea980b -->
 
-- **Level:** beginner. Core lesson 8 of [[game-development/index|Game Development]].
+- **Level:** beginner. A core lesson of [[game-development/index|Game Development]].
 - **Checked:** the three cases and their dx, dy are asserted by `scripts/diagrams/gamedev.py`.
 - **Written:** 2026-12-09.

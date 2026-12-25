@@ -9,7 +9,7 @@ id: d8636e46-7566-494f-b8d2-6d0c1a7bdd6e
 ## Before you start
 <!-- bite: 08a17e12-4b3f-4853-b43d-06eca96d46b1 -->
 
-You need lesson 08's `menu/`: orders in a heap buffer, grown safely and freed clean, with the count carried beside the pointer. You should be able to say what `sizeof(int)` and `sizeof(char *)` measured on your machine in lesson 05, and to check every allocation before storing through it. This lesson gathers those loose values into one record.
+You need [[languages/04-c/08-memory-management|lesson 08]]'s `menu/`: orders in a heap buffer, grown safely and freed clean, with the count carried beside the pointer. You should be able to say what `sizeof(int)` and `sizeof(char *)` measured on your machine in [[languages/04-c/05-types-and-integers|lesson 05]], and to check every allocation before storing through it. This lesson gathers those loose values into one record.
 
 After this lesson you will be able to:
 

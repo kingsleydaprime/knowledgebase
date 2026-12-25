@@ -39,7 +39,7 @@ $$\begin{aligned}
 9\ \text{KB eventual} &= 3 \div 2 = 1.5 &&\text{halve}
 \end{aligned}$$
 
-The table is $(1, 0.5)$, $(2, 1)$ and $(3, 1.5)$ RCU for $3$, $5$ and $9$ KB: rounding up is the whole trick, and a $4.1$ KB item costs what a $9$ KB-rounding neighbour does at the block boundary. Item-size discipline in lesson 02 was not tidiness; it is this ceiling, charged per item per read.
+The table is $(1, 0.5)$, $(2, 1)$ and $(3, 1.5)$ RCU for $3$, $5$ and $9$ KB: rounding up is the whole trick, and a $4.1$ KB item costs what a $9$ KB-rounding neighbour does at the block boundary. Item-size discipline in [[databases/engines/dynamodb/02-modelling-the-data-1|lesson 02]] was not tidiness; it is this ceiling, charged per item per read.
 
 ![Read capacity units for stated item sizes rounded up to started 4 KB blocks.](images/dy-06-rcu-arithmetic.svg)
 
@@ -65,7 +65,7 @@ $$\begin{aligned}
 2.5\ \text{KB} &: \lceil 2.5 \div 1 \rceil = 3 &&\text{three started blocks}
 \end{aligned}$$
 
-Writes cost $\mathbf{1}$, $\mathbf{1}$ and $\mathbf{3}$ WCU respectively. Note the asymmetry with reads: write rounding is per single kilobyte, so a lean order item and a bloated one part company faster on writes than reads. Lesson 06's triple write per order, base plus two index entries, pays this rounding three times per order, which is the unit-level restatement of its item count.
+Writes cost $\mathbf{1}$, $\mathbf{1}$ and $\mathbf{3}$ WCU respectively. Note the asymmetry with reads: write rounding is per single kilobyte, so a lean order item and a bloated one part company faster on writes than reads. [[databases/engines/dynamodb/06-indexes-1|Lesson 06]]'s triple write per order, base plus two index entries, pays this rounding three times per order, which is the unit-level restatement of its item count.
 
 ![Write capacity units for stated item sizes rounded up to started 1 KB blocks.](images/dy-06-wcu-arithmetic.svg)
 
@@ -90,7 +90,7 @@ $$\begin{aligned}
 \text{Scan eventual} &= 26 \div 2 = 13 &&\text{halve}
 \end{aligned}$$
 
-Ada's designed query costs $\mathbf{3}$ RCU strong or $\mathbf{1.5}$ eventual; the scan costs $\mathbf{26}$ or $\mathbf{13}$ at these stated sizes. Lesson 04's evaluated-item ratio becomes a bill ratio here, and the designed path's saving is $26 - 3 = \mathbf{23}$ strong RCU on this pair of stated sizes. Change the stated sizes and the units move; the evaluated split from lesson 04 never does.
+Ada's designed query costs $\mathbf{3}$ RCU strong or $\mathbf{1.5}$ eventual; the scan costs $\mathbf{26}$ or $\mathbf{13}$ at these stated sizes. [[databases/engines/dynamodb/04-querying-1|Lesson 04]]'s evaluated-item ratio becomes a bill ratio here, and the designed path's saving is $26 - 3 = \mathbf{23}$ strong RCU on this pair of stated sizes. Change the stated sizes and the units move; the evaluated split from [[databases/engines/dynamodb/04-querying-1|lesson 04]] never does.
 
 ![Capacity units for Ada neighbourhood query against whole-table scan at stated sizes.](images/dy-06-ada-vs-scan.svg)
 
@@ -113,7 +113,7 @@ $$\begin{aligned}
 \text{at 100 KB} &: \lfloor 1024 \div 100 \rfloor = 10 &&\text{floor again}
 \end{aligned}$$
 
-A page holds $\mathbf{341}$ stated $3$ KB items or $\mathbf{10}$ stated $100$ KB items before a continuation key is owed. Pagination is therefore a size phenomenon before it is a count phenomenon: fat items page quickly in partitions that look small by count. Code reading neighbourhoods must loop on the continuation key, lesson 16 carries the shape, because one call returning a partial slice silently is the failure this arithmetic predicts.
+A page holds $\mathbf{341}$ stated $3$ KB items or $\mathbf{10}$ stated $100$ KB items before a continuation key is owed. Pagination is therefore a size phenomenon before it is a count phenomenon: fat items page quickly in partitions that look small by count. Code reading neighbourhoods must loop on the continuation key, [[databases/engines/dynamodb/16-from-a-backend-1|lesson 16]] carries the shape, because one call returning a partial slice silently is the failure this arithmetic predicts.
 
 ![Items per modelled 1 MB page at 3 KB and at 100 KB stated item sizes.](images/dy-06-query-1mb-page.svg)
 
@@ -136,7 +136,7 @@ $$\begin{aligned}
 &= 36000 &&\text{units bought for the hour}
 \end{aligned}$$
 
-Provisioned shape: $\mathbf{36000}$ units bought for the hour whether used or idle, peaks above $10$ per second throttled subject to burst and adaptive smoothing. On-demand shape in the same model: only units used are counted, the lunch spike included, at on-demand's different per-unit price, which this lesson deliberately does not price in currency. The argument is the shape: steady baselines provision cheaper per used unit, spiky workloads pay the spike premium and sleep through quiet nights unbilled. Lesson 14 turns the signals for switching into alarms.
+Provisioned shape: $\mathbf{36000}$ units bought for the hour whether used or idle, peaks above $10$ per second throttled subject to burst and adaptive smoothing. On-demand shape in the same model: only units used are counted, the lunch spike included, at on-demand's different per-unit price, which this lesson deliberately does not price in currency. The argument is the shape: steady baselines provision cheaper per used unit, spiky workloads pay the spike premium and sleep through quiet nights unbilled. [[databases/engines/dynamodb/14-operating-it-1|Lesson 14]] turns the signals for switching into alarms.
 
 ![Provisioned steady units against on-demand spike shape with no currency claimed.](images/dy-06-provisioned-vs-ondemand.svg)
 
@@ -144,7 +144,7 @@ Provisioned shape: $\mathbf{36000}$ units bought for the hour whether used or id
 <!-- bite: f45bf2e5-04bd-4801-8e2f-0eafceb12586 -->
 
 1. **Rounding down in your head.** Ceilings are the rule: $5$ KB reads as $2$ blocks, $2.5$ KB writes as $3$. Budgets built on exact division underbuy by the fractions.
-2. **Pricing returned instead of evaluated.** Lesson 04's filter split returns as a unit split here. A $1$-returned query over $3$ evaluated at $3$ KB costs the $3$.
+2. **Pricing returned instead of evaluated.** [[databases/engines/dynamodb/04-querying-1|Lesson 04]]'s filter split returns as a unit split here. A $1$-returned query over $3$ evaluated at $3$ KB costs the $3$.
 3. **Treating adaptive capacity as a dial.** It is a service smoothing behaviour with moving constants. Designs that need its exact window are designs that will throttle surprised.
 4. **Quoting the modelled hash as AWS partitioning.** The $3$, $6$, $8$, $9$ spread is Python md5 over $26$ items into $4$ modelled partitions. The service hash is undisclosed; the shape transfers, the numbers do not.
 5. **Forgetting the page in code.** One call, one page, continuation owed. Truncated neighbourhoods look like complete answers until the day they are not, worked example 4.
@@ -154,8 +154,8 @@ Provisioned shape: $\mathbf{36000}$ units bought for the hour whether used or id
 <!-- bite: c1e3a1ad-20c4-41ea-8ee1-8873422b35af -->
 
 - **Unit constants are documented shapes, queued live.** RCU and WCU rounding, the $1$ MB page and transactional doubling are taught as the service target; Local bills nothing, and first live verification belongs on the real service shapes when a learner has an account, never from these pages.
-- **Item size accounting is the service's.** Stated sizes and lesson 02's name-plus-value model teach rounding scale. Exact billed bytes for a given item are the service's computation, confirmed live.
-- **Partition ceilings and smoothing windows move.** Named behaviours, modelled abstractly, constants queued. Lesson 14 monitors effects, not constants.
+- **Item size accounting is the service's.** Stated sizes and [[databases/engines/dynamodb/02-modelling-the-data-1|lesson 02]]'s name-plus-value model teach rounding scale. Exact billed bytes for a given item are the service's computation, confirmed live.
+- **Partition ceilings and smoothing windows move.** Named behaviours, modelled abstractly, constants queued. [[databases/engines/dynamodb/14-operating-it-1|Lesson 14]] monitors effects, not constants.
 - **On-demand has its own ceilings.** Peak shapes above modelled rates meet service-side limits of their own over ramp windows; the shape argument survives, the spike is not infinite. Verify live before a launch depends on it.
 
 ## Check your understanding: worked problems
@@ -231,4 +231,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 4e7549f9-78b8-4a16-ab69-f6a846a2dd3c -->
 
-**Level:** Intermediate. Lesson 11 of the DynamoDB subject, part 2 of 2 on how it stores data, after [[databases/engines/dynamodb/08-transactions-and-concurrency-1|08 — Transactions and Concurrency 1: Transactions, Conditions and Versions]] and [[databases/09-storage-and-page-layout-1|Storage and Page Layout]] in the databases subject. Covers partition storage by hashed partition key, the $1$ MB evaluated page shape, RCU and WCU rounding arithmetic computed by hand on stated sizes, adaptive and burst capacity named honestly as moving service behaviours, item-size discipline against the documented $400$ KB ceiling from lesson 02, and a units-only provisioned against on-demand argument with no currency invented. The page-and-partition framing connects to the former NoSQL reference §2.2 key-value slice, credited in plain text rather than linked because that file is deleted at merge, and corrected where the reference's hash-map picture hides sort-key neighbourhoods and per-partition ceilings. Written-not-run throughout: no Local image was present locally, nothing was pulled, Local bills no capacity units, the partition hash is undisclosed so spreads are Python-modelled in `scripts/diagrams/db_engines_dynamodb.py`, and every unit figure is the documented model asserted before drawing.
+**Level:** Intermediate. Part of the DynamoDB subject, part 2 of 2 on how it stores data, after [[databases/engines/dynamodb/08-transactions-and-concurrency-1|08 — Transactions and Concurrency 1: Transactions, Conditions and Versions]] and [[databases/09-storage-and-page-layout-1|Storage and Page Layout]] in the databases subject. Covers partition storage by hashed partition key, the $1$ MB evaluated page shape, RCU and WCU rounding arithmetic computed by hand on stated sizes, adaptive and burst capacity named honestly as moving service behaviours, item-size discipline against the documented $400$ KB ceiling from [[databases/engines/dynamodb/02-modelling-the-data-1|lesson 02]], and a units-only provisioned against on-demand argument with no currency invented. The page-and-partition framing connects to the former NoSQL reference §2.2 key-value slice, credited in plain text rather than linked because that file is deleted at merge, and corrected where the reference's hash-map picture hides sort-key neighbourhoods and per-partition ceilings. Written-not-run throughout: no Local image was present locally, nothing was pulled, Local bills no capacity units, the partition hash is undisclosed so spreads are Python-modelled in `scripts/diagrams/db_engines_dynamodb.py`, and every unit figure is the documented model asserted before drawing.

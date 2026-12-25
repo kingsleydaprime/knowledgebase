@@ -590,4 +590,4 @@ Now look at what the handlers accept. `POST /menu` with `{"name": "Moi moi", "pr
 <!-- bite: 354c063d-270c-4339-95b7-2aafff6abac0 -->
 
 - **Not run yet:** brought to the standard on 2026-12-11 (question line, picture, quiz) without running the code again.
-- **Level:** Intermediate. Lesson 06 of the [[backend/frameworks/net-http/index|net/http]] subject. Written for Go 1.24 or later.
+- **Level:** Intermediate. Part of the [[backend/frameworks/net-http/index|net/http]] subject. Written for Go 1.24 or later.

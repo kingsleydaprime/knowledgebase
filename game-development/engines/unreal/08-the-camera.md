@@ -9,7 +9,7 @@ id: 1b53b6fc-aac4-452f-910b-0c8813178667
 ## Before you start
 <!-- bite: 45f8a692-bb59-452b-a2bf-2cfc474d4688 -->
 
-You have lesson 07's project: Ada running and jumping on the $1280 \times 352$ tile level in a fixed 640-wide view, running off the right edge after a few steps. [[game-development/11-cameras|Core lesson 11]] covered dead zones and smoothing as ideas.
+You have [[game-development/engines/unreal/07-the-level-as-a-tile-map|lesson 07]]'s project: Ada running and jumping on the $1280 \times 352$ tile level in a fixed 640-wide view, running off the right edge after a few steps. [[game-development/11-cameras|Core lesson 11]] covered dead zones and smoothing as ideas.
 
 After this lesson you will be able to:
 
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What the camera changes
 <!-- bite: de2abe7b-afab-4bdc-8899-768dafbeadb4 -->
 
-Nothing about Ada changes. The camera is a window: the world is 1280 cm wide, the orthographic view shows 640 cm of it, and the camera decides *which* 640. Lesson 02 parked a static camera at the level's centre; now the camera's $x$ follows Ada's, its $z$ never moves (the level is exactly one view high), and its $y$ stays 500 cm in front of the plane.
+Nothing about Ada changes. The camera is a window: the world is 1280 cm wide, the orthographic view shows 640 cm of it, and the camera decides *which* 640. [[game-development/engines/unreal/02-your-first-level|Lesson 02]] parked a static camera at the level's centre; now the camera's $x$ follows Ada's, its $z$ never moves (the level is exactly one view high), and its $y$ stays 500 cm in front of the plane.
 
 [[game-development/11-cameras|Core lesson 11]] used a **dead zone**: the camera only moves once Ada crosses a box around screen centre. Unreal's usual alternative is **smoothing**: every tick, ease the camera part-way toward where it should be. The camera trails a moving player slightly and settles when she stops — a gentle rubber-band instead of a waiting game.
 
@@ -39,7 +39,7 @@ The camera is its own Blueprint Actor, and its position is clamped so the view s
 <!-- bite: f45b50e8-98bd-4946-b377-0771fd68778b -->
 
 1. Create a Blueprint Class with parent **CameraActor**, name it `BP_Camera`.
-2. Select its `CameraComponent`. Set **Projection Mode** to **Orthographic**, **Ortho Width** $640$, **Aspect Ratio** $1.818$, tick **Constrain Aspect Ratio** — lesson 02's camera settings, now on the class.
+2. Select its `CameraComponent`. Set **Projection Mode** to **Orthographic**, **Ortho Width** $640$, **Aspect Ratio** $1.818$, tick **Constrain Aspect Ratio** — [[game-development/engines/unreal/02-your-first-level|lesson 02]]'s camera settings, now on the class.
 3. Compile and save.
 
 **Done when** `BP_Camera` saves with an orthographic camera component at width 640.
@@ -83,7 +83,7 @@ Near the ends Ada leaves the centre: at the level's left edge she stands 100 cm 
 ## Step 3: swap the cameras
 <!-- bite: f07f8098-864e-40fd-b846-68f6ad729cf1 -->
 
-1. In `L_RooftopRunner`, delete the loose `CameraActor` from lesson 02.
+1. In `L_RooftopRunner`, delete the loose `CameraActor` from [[game-development/engines/unreal/02-your-first-level|lesson 02]].
 2. Drag in `BP_Camera`. Set its **Location** to $(640, -500, 176)$ and **Rotation** $(0°, 90°, 0°)$ — yawed a quarter-turn to look along $+y$ at the level plane, as before. Tick overwrites the location every frame anyway; the rotation is what persists.
 3. Save and press **Play**. Run Ada the full level: the world scrolls, eases as she changes direction, and stops dead at both ends, never showing past the rooftops.
 
@@ -174,5 +174,5 @@ You're done when Ada can run the full level, the camera follows with a slight ea
 <!-- bite: 4d857ef6-4dd4-47c0-86af-b05a878efc78 -->
 
 - **Not run yet:** written from memory of Unreal Engine 5 and not run, so node names may differ a little between versions.
-- **Level:** beginner. Lesson 08 of [[game-development/engines/unreal/index|Unreal Engine]].
+- **Level:** beginner. Part of [[game-development/engines/unreal/index|Unreal Engine]].
 - **Written:** 2026-12-12.

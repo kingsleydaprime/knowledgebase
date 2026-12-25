@@ -38,13 +38,13 @@ Your `js-lab` should hold `22-ex1.mjs` to `22-ex12.mjs` (Exercise 8's file cured
 <!-- bite: 6b3febb8-77aa-47e7-9bbc-b6149850b9bc -->
 
 1. **Measured output**: This is the text a run on the recorded Node actually printed, quoted here. It outranks recollection, including recollection of what a trap "should" do.
-2. **Reconciliation**: This is your line-by-line accounting of prediction versus run, completed in lesson 22 and checked here.
+2. **Reconciliation**: This is your line-by-line accounting of prediction versus run, completed in [[languages/13-javascript/22-practice-exercises|lesson 22]] and checked here.
 3. **Defended form**: This is the corrected idiom applied in solutions where fixing was the point: strict tests, integer money, `let`, binding, comparators, launched promises, revivers.
 
 ## Step 1: how to check a solution
 <!-- bite: 0beafda7-ac8b-4278-84b7-9cc8c072a620 -->
 
-For each exercise, place your run beside the solution's measured output and mark every differing line with its trap number from lesson 21 before reading that solution's mechanism sentence. Exact-value claims (identities, exit codes, digits) must match or be traced; relational claims (elapsed times, top-level phase order) must match as relationships.
+For each exercise, place your run beside the solution's measured output and mark every differing line with its trap number from [[languages/13-javascript/21-the-caveats-collected|lesson 21]] before reading that solution's mechanism sentence. Exact-value claims (identities, exit codes, digits) must match or be traced; relational claims (elapsed times, top-level phase order) must match as relationships.
 
 **Done when** your margin notes for Solution 1 name differences by trap number, not by "mine differs".
 
@@ -64,7 +64,7 @@ true true false
 false false
 ```
 
-Trace: `"" == 0` converts the string to `0` (equal); `0 == "0"` converts `"0"` to `0` (equal); `"" == "0"` is same-kind string comparison with no conversion (unequal). Strict equality refuses both cross-kind pairs. Any other working triple from the allowed set earns full credit if its three lines trace the same way — the mechanism, not the letters, is the answer. (Lesson 04.)
+Trace: `"" == 0` converts the string to `0` (equal); `0 == "0"` converts `"0"` to `0` (equal); `"" == "0"` is same-kind string comparison with no conversion (unequal). Strict equality refuses both cross-kind pairs. Any other working triple from the allowed set earns full credit if its three lines trace the same way — the mechanism, not the letters, is the answer. ([[languages/13-javascript/04-operators-coercion-and-equality|Lesson 04]].)
 
 ## Solution 2: money that drifts
 <!-- bite: 153b2b7e-0cb5-478e-be3d-1d1b27abff47 -->
@@ -84,7 +84,7 @@ console.log(floatTotal, intTotal);
 2118.9999999999995 2119
 ```
 
-The float path carries binary error into the total; rounding at conversion to integer hundredths makes the integer path exact. Defended form: convert once, then integer arithmetic. (Lesson 06.)
+The float path carries binary error into the total; rounding at conversion to integer hundredths makes the integer path exact. Defended form: convert once, then integer arithmetic. ([[languages/13-javascript/06-numbers-and-bigint|Lesson 06]].)
 
 ## Solution 3: the vanishing +1
 <!-- bite: 268682de-8313-45d3-bc62-9d7f3efd48f0 -->
@@ -104,7 +104,7 @@ false
 9007199254740993n
 ```
 
-The second line is the lesson in one print: `MAX + 1` stores as $9007199254740992$, so it is not equal to `MAX` itself (`false`), and it equals `MAX + 2`, which stores as the identical double (`true`). Past $2^{53}-1$, neighbours share one stored double, `isSafeInteger` refuses the result, and BigInt-from-string keeps the exact digits. (Lesson 06.)
+The second line is the lesson in one print: `MAX + 1` stores as $9007199254740992$, so it is not equal to `MAX` itself (`false`), and it equals `MAX + 2`, which stores as the identical double (`true`). Past $2^{53}-1$, neighbours share one stored double, `isSafeInteger` refuses the result, and BigInt-from-string keeps the exact digits. ([[languages/13-javascript/06-numbers-and-bigint|Lesson 06]].)
 
 ## Seeing the measured anchors
 <!-- bite: 06e047a3-f7bd-46dd-be6b-0223b387bb87 -->
@@ -134,7 +134,7 @@ console.log(iifeFns.map(f => f()));
 [ 0, 1, 2, 3, 4 ]
 ```
 
-Measured at bound 5 in writing: one shared `var` binding ends at 5 for every closure, while per-iteration `let` and IIFE bindings give 0 to 4. (Lessons 03 and 09.)
+Measured at bound 5 in writing: one shared `var` binding ends at 5 for every closure, while per-iteration `let` and IIFE bindings give 0 to 4. ([[languages/13-javascript/03-variables-hoisting-and-the-tdz|Lesson 03]] and [[languages/13-javascript/09-functions-scope-and-closures|lesson 09]].)
 
 ## Solution 5: the lost introduction, four ways
 <!-- bite: 74614d05-1813-4ec9-940c-90828aa68a2c -->
@@ -155,7 +155,7 @@ hi Ada
 hi Ada
 ```
 
-Rules in order: method call binds the object; plain call in strict code binds `undefined` and the property read throws; `bind` fixes the object into the function; the arrow wrapper performs a fresh method call inside. (Lesson 10.)
+Rules in order: method call binds the object; plain call in strict code binds `undefined` and the property read throws; `bind` fixes the object into the function; the arrow wrapper performs a fresh method call inside. ([[languages/13-javascript/10-this-and-arrow-functions|Lesson 10]].)
 
 ## Solution 6: your own queue puzzle — the reference trace
 <!-- bite: f6a6bc45-9f7b-437b-bd81-6633dd6f694f -->
@@ -188,7 +188,7 @@ timer
 micro in timer
 ```
 
-Turns: script (`start`, `f1` sync-to-await, queue f-continuation then micro, timer scheduled, `end`); drain (`f2`, then `micro`); macrotask (`timer`, queueing its microtask); drain (`micro in timer`). Your puzzle passes if every printed line has a turn in your table and every table row prints. (Lesson 16, Puzzles 3 and 4 combined.)
+Turns: script (`start`, `f1` sync-to-await, queue f-continuation then micro, timer scheduled, `end`); drain (`f2`, then `micro`); macrotask (`timer`, queueing its microtask); drain (`micro in timer`). Your puzzle passes if every printed line has a turn in your table and every table row prints. ([[languages/13-javascript/16-the-event-loop|Lesson 16]], Puzzles 3 and 4 combined.)
 
 ## Solution 7: additive delays, restructured
 <!-- bite: 465e4164-9be6-4743-a8a0-c90524b56937 -->
@@ -216,7 +216,7 @@ a,b under 40? true
 fulfilled,rejected
 ```
 
-Values keep input order under `all` while the waiting overlaps; `allSettled` reports both outcomes and handles the rejection, so the process exits 0. Elapsed claims are the measured inequalities, not exact milliseconds. (Lesson 17.)
+Values keep input order under `all` while the waiting overlaps; `allSettled` reports both outcomes and handles the rejection, so the process exits 0. Elapsed claims are the measured inequalities, not exact milliseconds. ([[languages/13-javascript/17-promises-and-async-await|Lesson 17]].)
 
 ## Solution 8: the fatal rejection, then its cure
 <!-- bite: 20caa85f-3f36-45e2-a87d-a30986c46d20 -->
@@ -238,7 +238,7 @@ Promise.reject(new Error("nobody catches me"))
   .catch(e => console.log("caught:", e.message));
 ```
 
-Measured cured ending: the two sync lines, then `caught: nobody catches me`, exit code `0`. The async-without-await variant (`async function boom() { throw new Error("async boom unhandled"); } boom();` between logs) measured the same shape: sync lines, trace, exit 1. Cure for that shape: `await` it inside `try`, or attach `.catch` to the returned promise. (Lesson 17.)
+Measured cured ending: the two sync lines, then `caught: nobody catches me`, exit code `0`. The async-without-await variant (`async function boom() { throw new Error("async boom unhandled"); } boom();` between logs) measured the same shape: sync lines, trace, exit 1. Cure for that shape: `await` it inside `try`, or attach `.catch` to the returned promise. ([[languages/13-javascript/17-promises-and-async-await|Lesson 17]].)
 
 ## Solution 9: holes, three tools
 <!-- bite: 6ea4f40a-f916-41cf-a245-6bd94e85bac5 -->
@@ -264,7 +264,7 @@ true undefined
 false
 ```
 
-`map` skips and preserves the hole; `for...of`/spread ride the iterator, which yields `undefined` for the hole (dense copy, `1 in` true); `slice` copies slots faithfully (hole preserved, `1 in` false). (Lessons 08 and 13.)
+`map` skips and preserves the hole; `for...of`/spread ride the iterator, which yields `undefined` for the hole (dense copy, `1 in` true); `slice` copies slots faithfully (hole preserved, `1 in` false). ([[languages/13-javascript/08-arrays-and-their-caveats|Lesson 08]] and [[languages/13-javascript/13-symbols-iterators-and-generators|lesson 13]].)
 
 ## Solution 10: the lossy round trip, rebuilt
 <!-- bite: 692fae70-9ad8-4e75-8475-6e5de26e8510 -->
@@ -308,7 +308,7 @@ console.log(back.when instanceof Date, back.amount, back.ref);
 true 10n 9007199254740993
 ```
 
-The naive parse of the bare big number rounds to `9007199254740992` (Solution 3's ceiling in transit); the string form arrives exact. Function and `undefined` object fields do not survive any JSON trip — by the table, not by accident. (Lesson 19.)
+The naive parse of the bare big number rounds to `9007199254740992` (Solution 3's ceiling in transit); the string form arrives exact. Function and `undefined` object fields do not survive any JSON trip — by the table, not by accident. ([[languages/13-javascript/19-json-and-data-caveats|Lesson 19]].)
 
 ## Solution 11: the corrupted original, then preserved
 <!-- bite: 5676da76-05b3-4bdf-9b1c-dae6c96720df -->
@@ -328,7 +328,7 @@ console.log(defended, entered2);
 [ 1, 9, 10, 80 ] [ 10, 9, 80, 1 ]
 ```
 
-The naive half corrupts the original (same array, identity true), so any second listing built from it starts from sorted order — the exercise's predicted sting. The defended half copies first. (Lesson 08.)
+The naive half corrupts the original (same array, identity true), so any second listing built from it starts from sorted order — the exercise's predicted sting. The defended half copies first. ([[languages/13-javascript/08-arrays-and-their-caveats|Lesson 08]].)
 
 ## Solution 12: the ASI hunt
 <!-- bite: 3a93500d-7e0c-4098-bdee-4502db6a6a37 -->
@@ -351,7 +351,7 @@ undefined
 42
 ```
 
-The newline after `return` ends the statement (automatic semicolon insertion); the `42` becomes an unreachable expression statement. The defended form puts the value on the return line. The bracket cousin from Trap 21: a line beginning `[0]` after `const first = values` indexes `values`, printing the element — same family, same cure (terminate statements, mind leading brackets). (Lesson 21, Trap 16.)
+The newline after `return` ends the statement (automatic semicolon insertion); the `42` becomes an unreachable expression statement. The defended form puts the value on the return line. The bracket cousin from Trap 21: a line beginning `[0]` after `const first = values` indexes `values`, printing the element — same family, same cure (terminate statements, mind leading brackets). ([[languages/13-javascript/21-the-caveats-collected|Lesson 21]], Trap 16.)
 
 ## The JavaScript in this lesson
 <!-- bite: 1dacc7d2-8ae0-4999-af8e-a47372fe5f0f -->
@@ -496,7 +496,7 @@ Work each one before you open the answer.
 
 Re-run every exercise file once more from a clean terminal, recording `node --version` at the top of your reconciliation notes. For any line differing from these solutions, add a dated note naming the trap number and the traced mechanism, and keep the differing output beside the measured one.
 
-**Done when** all twelve reconciliations match these solutions or carry a traced, version-recorded explanation — and your combined bonus exercise from lesson 22 is filed with its own reconciliation.
+**Done when** all twelve reconciliations match these solutions or carry a traced, version-recorded explanation — and your combined bonus exercise from [[languages/13-javascript/22-practice-exercises|lesson 22]] is filed with its own reconciliation.
 
 ## Tradeoffs, limits and extensions
 <!-- bite: d4934893-d5ac-4e8b-9b57-b6a03a48e0df -->

@@ -131,5 +131,5 @@ You're done when the puff-puff disappears on touch and the tests pass.
 ## About this lesson
 <!-- bite: 1405ca2a-c0ac-4656-897a-2598c1798590 -->
 
-- **Level:** beginner. Lesson 08 of 31, in [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
+- **Level:** beginner. In [[game-development/libraries/canvas-threejs/index|Canvas and Three.js]].
 - **Written:** 2026-12-09.

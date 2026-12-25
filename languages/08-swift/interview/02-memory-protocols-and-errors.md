@@ -35,7 +35,7 @@ let b = a            // count 2
 
 **Follow-up:** If the count never visualised a pause, why does ARC still cost anything?
 
-**Detail worth adding:** Because each strong assignment pays an atomic increment or decrement — not free in a hot loop over class instances, as lesson 12 prices it as a shape. Deterministic reclamation and per-assignment atomic cost are the same mechanism seen from two sides, and both sides are modelled counts here, not timings.
+**Detail worth adding:** Because each strong assignment pays an atomic increment or decrement — not free in a hot loop over class instances, as [[languages/08-swift/12-interop-and-performance|lesson 12]] prices it as a shape. Deterministic reclamation and per-assignment atomic cost are the same mechanism seen from two sides, and both sides are modelled counts here, not timings.
 
 **Revise:** [[languages/08-swift/03-memory-and-arc|Memory and ARC]].
 
@@ -180,7 +180,7 @@ Same throwing call, three spellings. What does each one promise the caller?
 - `try?` flattens the result to an optional: modelled as the value on success — `"Ada"` for id `1` — and `nil` on any error, with the error itself discarded.
 - `try!` forces success: modelled as the stated crash shape on error, returning the value on success and raising in the model where the real shape crashes.
 - Exactly $3$ spellings are counted, and the choice between them is a decision about who owns the failure: propagate it, collapse it to absence, or assert it cannot happen.
-- `try?` is honest only where every error means the same thing to the caller; where `notFound` and `503` need different responses, discarding the error discards the distinction lesson 06's branches exist to keep.
+- `try?` is honest only where every error means the same thing to the caller; where `notFound` and `503` need different responses, discarding the error discards the distinction [[languages/08-swift/06-error-handling|lesson 06]]'s branches exist to keep.
 - Modelled discipline: the `nil`-discarding and crash shapes are Python traces of stated rules, not observed Swift behaviour.
 
 **Follow-up:** Your `try?` returns `nil` in production and nobody knows why. What did the spelling cost you?

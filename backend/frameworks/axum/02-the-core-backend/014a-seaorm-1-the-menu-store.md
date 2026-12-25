@@ -199,9 +199,9 @@ impl MenuStore for SeaMenuStore {
 
 Three things to see clearly:
 
-1. **The `Option` fields do the PATCH work.** A `DishChanges` field that was not sent is `None`, the `if let` skips it, and the field stays `NotSet` in the `ActiveModel` — so the generated `UPDATE` does not mention that column at all. That replaces lesson 012's `COALESCE` statement, and it has no zero-value trap: `available: false` *was* sent (it is `Some(false)`), so it is `Set(false)` and sticks.
+1. **The `Option` fields do the PATCH work.** A `DishChanges` field that was not sent is `None`, the `if let` skips it, and the field stays `NotSet` in the `ActiveModel` — so the generated `UPDATE` does not mention that column at all. That replaces [[backend/frameworks/axum/02-the-core-backend/012-data-with-postgres-2|lesson 012]]'s `COALESCE` statement, and it has no zero-value trap: `available: false` *was* sent (it is `Some(false)`), so it is `Set(false)` and sticks.
 2. **Insert returns a fresh model.** `active.insert(&db).await?` hands back the row as the database holds it — generated `id` included. `..Default::default()` leaves `id` as `NotSet`, which is what lets Postgres generate it.
-3. **`change` reads, then writes — two statements.** Lesson 012's `COALESCE` did a patch in one. Read-modify-write is fine for a menu edit (the service already re-reads to decide errors), but it is a real difference to notice: the ORM's everyday shape is find-modify-save (`Model` into `ActiveModel`, set fields, `update`), and every shortcut away from it is a choice you should be able to defend. The race-critical writes never take this shape — that is 014b's whole point.
+3. **`change` reads, then writes — two statements.** [[backend/frameworks/axum/02-the-core-backend/012-data-with-postgres-2|Lesson 012]]'s `COALESCE` did a patch in one. Read-modify-write is fine for a menu edit (the service already re-reads to decide errors), but it is a real difference to notice: the ORM's everyday shape is find-modify-save (`Model` into `ActiveModel`, set fields, `update`), and every shortcut away from it is a choice you should be able to defend. The race-critical writes never take this shape — that is 014b's whole point.
 
 ## Seeing the shape of it
 <!-- bite: 640d5ef4-c384-4bb5-8514-a50b44093794 -->
@@ -225,7 +225,7 @@ pub async fn connect_seaorm(database_url: &str) -> Result<sea_orm::DatabaseConne
 }
 ```
 
-**Count the pools while you read that.** `connect` (sqlx, lesson 012) opens 10 connections; this opens 10 more inside SeaORM's `DatabaseConnection`. While the detour runs beside the sqlx orders store, Mama Put holds 20 — fine against Postgres's roughly 100 for the whole database, and exactly the kind of arithmetic the pool lesson trained you to do before, say, five copies of the app each run both detours against production.
+**Count the pools while you read that.** `connect` (sqlx, [[backend/frameworks/axum/02-the-core-backend/012-data-with-postgres-2|lesson 012]]) opens 10 connections; this opens 10 more inside SeaORM's `DatabaseConnection`. While the detour runs beside the sqlx orders store, Mama Put holds 20 — fine against Postgres's roughly 100 for the whole database, and exactly the kind of arithmetic the pool lesson trained you to do before, say, five copies of the app each run both detours against production.
 
 In `main.rs`, the composition root gains the second connection and swaps the menu line:
 

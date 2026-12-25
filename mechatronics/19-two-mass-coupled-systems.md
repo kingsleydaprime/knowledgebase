@@ -11,7 +11,7 @@ Two railway wagons joined by a buffer-and-coupling, a car body on a wheel on a t
 ## Before you start
 <!-- bite: 85363c36-48cb-48ab-97d3-4759de138e70 -->
 
-You need everything from section C and lesson 18: the node rule ([[mechatronics/14-translational-systems|Translational Systems]]), elimination to a transfer function ([[mechatronics/15-transfer-functions|Transfer Functions]]) and the two analogies ([[mechatronics/18-electrical-systems-and-analogies|Electrical Systems and the Two Analogies]]).
+You need everything from section C and [[mechatronics/18-electrical-systems-and-analogies|lesson 18]]: the node rule ([[mechatronics/14-translational-systems|Translational Systems]]), elimination to a transfer function ([[mechatronics/15-transfer-functions|Transfer Functions]]) and the two analogies ([[mechatronics/18-electrical-systems-and-analogies|Electrical Systems and the Two Analogies]]).
 
 After this lesson you will be able to:
 
@@ -22,7 +22,7 @@ After this lesson you will be able to:
 ## What makes it "coupled"
 <!-- bite: 9eabc039-4557-472a-a86e-da8527699115 -->
 
-In lesson 14 the masses were coupled too, but here the coupling is the whole question. This system is set every year — 30 marks in 2024/25, 20 in 2025/26 — and the parts are always the same: equations, both analogies, the networks, the transfer function and what it means. So this lesson is one long worked example, done the way the exam wants it.
+In [[mechatronics/14-translational-systems|lesson 14]] the masses were coupled too, but here the coupling is the whole question. This system is set every year — 30 marks in 2024/25, 20 in 2025/26 — and the parts are always the same: equations, both analogies, the networks, the transfer function and what it means. So this lesson is one long worked example, done the way the exam wants it.
 
 ## The two-train-car system
 <!-- bite: 05a9271d-f921-4e8a-859b-37bf3ccc7dd0 -->
@@ -154,7 +154,7 @@ The exam asks you to compare the models and evaluate their structural difference
 ## Worked example 2: both circuits' element values, with numbers
 <!-- bite: ee1d012a-6967-4a5d-b8ef-21db9e7e3fe9 -->
 
-**Formula.** Lesson 18's tables, applied row by row to both cars and both couplers.
+**Formula.** [[mechatronics/18-electrical-systems-and-analogies|Lesson 18]]'s tables, applied row by row to both cars and both couplers.
 
 **Knowns:** $M_1 = 2\ \text{kg}$, $M_2 = 3\ \text{kg}$, $f_1 = 1$, $f_2 = 2\ \text{N·s/m}$, $K_1 = 4$, $K_2 = 10\ \text{N/m}$. **Want:** every element value in both circuits $= ?$
 
@@ -204,7 +204,7 @@ The 2025/26 exam asks for its order, coupling effects and dynamic response, and 
 
 **Knowns:** $K_1 = 4\ \text{N/m}$, $K_2 = 12\ \text{N/m}$; held force $F = 24\ \text{N}$. **Want:** steady $y_1 = ?$
 
-**Put in the values:** $y_1 = 24 \times (1/4 + 1/12) = 24 \times (1/3) = \mathbf{8\ \text{m}}$. The physics in one line: at rest the dampers carry nothing, so the two springs are simply in series between the force and the wall, and series stiffnesses add as compliances. The transfer function's $s \to 0$ limit and the static picture agree — the check step 9 of lesson 15 insists on.
+**Put in the values:** $y_1 = 24 \times (1/4 + 1/12) = 24 \times (1/3) = \mathbf{8\ \text{m}}$. The physics in one line: at rest the dampers carry nothing, so the two springs are simply in series between the force and the wall, and series stiffnesses add as compliances. The transfer function's $s \to 0$ limit and the static picture agree — the check step 9 of [[mechatronics/15-transfer-functions|lesson 15]] insists on.
 
 ## Seeing worked example 3
 <!-- bite: ae5b70f7-1377-43e9-b636-69560087fe16 -->
@@ -365,6 +365,6 @@ That closes section D.
 ## About this lesson
 <!-- bite: a846f7cb-d14e-4428-af6b-dee386a72a81 -->
 
-**Level:** calculus, Laplace transforms and circuit laws. It covers the two-train-car system end to end: network, equations, how the coupling works, both analogies with their equations and circuits, a structural comparison, and the transfer function with its order and meaning for control. It is lesson 19, the last of section D. Every equation and transfer function here is checked numerically in `scripts/diagrams/mechatronics_models.py`, including that both circuits reproduce the cars' velocities.
+**Level:** calculus, Laplace transforms and circuit laws. It covers the two-train-car system end to end: network, equations, how the coupling works, both analogies with their equations and circuits, a structural comparison, and the transfer function with its order and meaning for control. It is the last of section D. Every equation and transfer function here is checked numerically in `scripts/diagrams/mechatronics_models.py`, including that both circuits reproduce the cars' velocities.
 
 **Source:** SSG 415 exam question banks (2024/25 Question 2 and 2025/26 Question 2, the two-train-car system), SSG 415 Quiz 2 Question 6, and the "Mathematical Models of Physical Systems" whiteboard notes (Example 3, two-mass coupled system).

@@ -136,7 +136,7 @@ From inside one pod, call `http://mama-put/` 30 times and count the host names i
 
 <details><summary>What you should see</summary>
 
-More than one host name, usually all three: the Service spread the connections. The name `mama-put` is resolved by the cluster's DNS to the Service's address, which is stable however often pods change. That's lesson 05's registry with no code: pods are registered when they're ready and removed when they're gone.
+More than one host name, usually all three: the Service spread the connections. The name `mama-put` is resolved by the cluster's DNS to the Service's address, which is stable however often pods change. That's the registry from [[backend/11-system-design/05-service-discovery/index|Service Discovery]] with no code: pods are registered when they're ready and removed when they're gone.
 
 </details>
 

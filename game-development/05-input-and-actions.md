@@ -152,6 +152,6 @@ You can say which of held, pressed and released each action needs, and why press
 ## About this lesson
 <!-- bite: 5d7a69a2-b43e-4fb8-93ea-ea3affd0877b -->
 
-- **Level:** beginner. Core lesson 5 of [[game-development/index|Game Development]].
+- **Level:** beginner. A core lesson of [[game-development/index|Game Development]].
 - **Checked:** the held, pressed and released counts in the picture are asserted by `scripts/diagrams/gamedev.py`.
 - **Written:** 2026-12-09.

@@ -4,7 +4,7 @@ id: bb0e9e6b-829c-4fc0-a158-16da53f37ed4
 
 # GPSS/H 2: Two Complete Models
 
-**The two GPSS/H models are complete programs built from lesson 25's blocks: a single-server drill queue, and a two-line telephone system where callers who find the lines busy try again.**
+**The two GPSS/H models are complete programs built from [[systems-simulation/25-gpss-1|lesson 25]]'s blocks: a single-server drill queue, and a two-line telephone system where callers who find the lines busy try again.**
 
 ## Before you start
 <!-- bite: 45409bc5-701b-4f17-aad8-e9b6ae58ca93 -->
@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What the two models are
 <!-- bite: ab1345c4-44a6-4d9f-ad53-55e87bca6107 -->
 
-Lesson 25 gave the blocks one at a time. But can a few blocks run a whole drill shop? Here they come together in two worked models from the SSG 418 handout. The second adds a storage, a condition and a loop.
+[[systems-simulation/25-gpss-1|Lesson 25]] gave the blocks one at a time. But can a few blocks run a whole drill shop? Here they come together in two worked models from the SSG 418 handout. The second adds a storage, a condition and a loop.
 
 ## Think of it like this
 <!-- bite: 18a0d94a-b9be-41db-9bbb-6edda9fd4803 -->
@@ -72,7 +72,7 @@ Each casting follows this one path from top to bottom. The only place it can be 
 2. **Facility `DRILL`:** 100 entries, **utilisation 0.879** (busy 87.9% of the time) and an **average time of 13.491** minutes per casting.
 3. **Queue `DRILLQUE`:** read its maximum content, average content, number of entries, **zero entries** (castings that never waited) and the average time in the queue.
 
-**Check the utilisation.** Expected utilisation is mean service time ÷ mean inter-arrival time = 13.5 ÷ 15 = **0.9**. The run gave 0.879. They are close, and the small gap is sampling randomness from only 100 castings. That kind of check against a simple formula is a quick validation (lesson 34).
+**Check the utilisation.** Expected utilisation is mean service time ÷ mean inter-arrival time = 13.5 ÷ 15 = **0.9**. The run gave 0.879. They are close, and the small gap is sampling randomness from only 100 castings. That kind of check against a simple formula is a quick validation ([[systems-simulation/34-verification-and-validation-2|lesson 34]]).
 
 ## Worked example 2: a simple telephone system
 <!-- bite: 1c47e61f-6503-4609-a3da-d7ad97252a91 -->
@@ -290,7 +290,7 @@ You can write a single-server GPSS/H model, read its report and follow a GATE an
 
 **Level:** Beginner to intermediate. **Covers:** the castings and drill model, reading its report, the utilisation check, and the telephone model with a GATE and TRANSFER loop.
 
-**Where it sits:** lesson 26 of 49, part 2 of 2 on GPSS/H.
+**Where it sits:** part 2 of 2 on GPSS/H.
 
 **Source:** the author's own SSG 418 study notes, section F, with the handout's GENERATE line corrected as stated. The block diagrams come from `scripts/diagrams/systems_simulation.py`.
 

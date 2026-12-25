@@ -52,8 +52,8 @@ Generic functions or `dyn Trait` — what does each compile to, and what did mea
 
 - Static dispatch monomorphises: one specialised copy of the body per concrete type used, at the call sites the compiler can see — inlinable, with no lookup at runtime.
 - Dynamic dispatch keeps one copy behind a vtable: a data pointer and a table of function pointers, one indirect jump per call, and heterogeneous collections become possible — one boxed list can hold an `Article` beside an `Order`.
-- The copy counts are asserted, not measured: lesson 09's bill calls stamped two static copies for `Order` and `Article` against one dynamic copy.
-- Measured honestly, the difference was below the harness's resolution at trivial call sizes — generic and `dyn` calls both rounded under $1$ ns/op in lesson 18's pairs, the totals trading places between runs.
+- The copy counts are asserted, not measured: [[languages/03-rust/09-traits|lesson 09]]'s bill calls stamped two static copies for `Order` and `Article` against one dynamic copy.
+- Measured honestly, the difference was below the harness's resolution at trivial call sizes — generic and `dyn` calls both rounded under $1$ ns/op in [[languages/03-rust/18-performance-and-zero-cost|lesson 18]]'s pairs, the totals trading places between runs.
 - So the cost shape is modelled where it was not measured: the vtable jump and lost inlining are mechanisms, real when the call dominates a profile, noise when it does not.
 
 **Follow-up:** When does the dynamic form win despite the lookup?
@@ -198,15 +198,15 @@ Generics are said to be zero-cost. What is actually stamped, and what was measur
 
 **Strong answer covers:**
 
-- Monomorphisation stamps one specialised copy of a generic body per concrete instantiation — lesson 10's calls produced seven distinct copies in all: three for `largest`, two for the const-generic `sum`, two for `Point::show`.
+- Monomorphisation stamps one specialised copy of a generic body per concrete instantiation — [[languages/03-rust/10-generics-and-trait-bounds|lesson 10]]'s calls produced seven distinct copies in all: three for `largest`, two for the const-generic `sum`, two for `Point::show`.
 - Each copy is ordinary concrete code the optimiser can inline and specialise, with no boxing and no vtable — that mechanism part of "zero cost" is provable from how compilation proceeds.
 - The copies are asserted by counting the calls; binary size beyond the count was not measured in those lessons, and claiming a size from a count would be dressing a model as a measurement.
-- Measured separately in lesson 18, generic calls against `dyn` calls at trivial sizes both rounded under $1$ ns/op — so at that call size there was no measurable difference to report, and the text labels the vtable cost modelled until a profile earns it.
+- Measured separately in [[languages/03-rust/18-performance-and-zero-cost|lesson 18]], generic calls against `dyn` calls at trivial sizes both rounded under $1$ ns/op — so at that call size there was no measurable difference to report, and the text labels the vtable cost modelled until a profile earns it.
 - The real price shape is the other side: compile time and code size grow with instantiations, paid once at build time instead of per call.
 
 **Follow-up:** A colleague says generics are free, full stop. What two questions turn that slogan into a checkable claim?
 
-**Detail worth adding:** Free compared to what hand-written version, on which workload — and measured with what harness, in which profile? Lesson 18's discipline is the answer's spine: assert equal totals, time in release with `black_box`, report the inequality only if it held across runs ([[languages/03-rust/18-performance-and-zero-cost|note 18]]).
+**Detail worth adding:** Free compared to what hand-written version, on which workload — and measured with what harness, in which profile? [[languages/03-rust/18-performance-and-zero-cost|Lesson 18]]'s discipline is the answer's spine: assert equal totals, time in release with `black_box`, report the inequality only if it held across runs ([[languages/03-rust/18-performance-and-zero-cost|note 18]]).
 
 **Revise:** [[languages/03-rust/10-generics-and-trait-bounds|Generics and Trait Bounds]].
 
@@ -221,7 +221,7 @@ What does a const generic parameter buy, and what are its limits in the forms th
 
 **Strong answer covers:**
 
-- `sum::<3>` and `sum::<2>` are different instantiations: the length is part of the type, so arrays of different lengths are different types with separately specialised bodies — two copies from one definition in lesson 10.
+- `sum::<3>` and `sum::<2>` are different instantiations: the length is part of the type, so arrays of different lengths are different types with separately specialised bodies — two copies from one definition in [[languages/03-rust/10-generics-and-trait-bounds|lesson 10]].
 - The $670$ and $110$ totals were run whole: the three-element and two-element sums each stamped their own copy, no runtime length anywhere.
 - What it buys is length in the type system: a matrix with dimensions, a fixed buffer whose size a caller can rely on statically.
 - The honest limits: the const argument must be a concrete const expression at the call, each distinct value stamps another copy, and the machinery around it — thin wrappers, `?Sized` bounds, `PhantomData` markers for types that only borrow a parameter — is supporting cast, not the headline.

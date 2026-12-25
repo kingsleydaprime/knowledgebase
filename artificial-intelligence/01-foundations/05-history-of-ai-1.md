@@ -65,7 +65,7 @@ The machine existed now. The next question was what it could do.
 
 In 1950 Turing published a paper called *Computing Machinery and Intelligence*. It opens with the question "Can machines think?"
 
-Turing said that question is too vague to answer, so he swapped it for one you can test: **can a machine hold a conversation well enough that a person can't tell it from a human?** That's the imitation game, now called the **Turing test**, the "acting humanly" approach from lesson 3.
+Turing said that question is too vague to answer, so he swapped it for one you can test: **can a machine hold a conversation well enough that a person can't tell it from a human?** That's the imitation game, now called the **Turing test**, the "acting humanly" approach from [[artificial-intelligence/01-foundations/03-the-four-approaches-to-ai|lesson 3]].
 
 He also made a prediction: that in about fifty years, computers would play the game well enough to fool an ordinary judge a good part of the time after five minutes of questions. People argued about that prediction for the rest of the century.
 
@@ -108,7 +108,7 @@ Early successes made people bold. In 1958 Simon and Newell predicted that **with
 
 It's easy to see why. If a program can prove theorems in 1956, chess and English seem only a few years away.
 
-What they hadn't met yet was the enemy you'll meet in lesson 10, [[artificial-intelligence/01-foundations/10-combinatorial-explosion|Combinatorial Explosion]]: the number of possibilities grows so fast that a search which works on a small puzzle is hopeless on a real problem.
+What they hadn't met yet was the enemy you'll meet in [[artificial-intelligence/01-foundations/10-combinatorial-explosion|lesson 10]], [[artificial-intelligence/01-foundations/10-combinatorial-explosion|Combinatorial Explosion]]: the number of possibilities grows so fast that a search which works on a small puzzle is hopeless on a real problem.
 
 ## The first crashes: translation and the perceptron
 <!-- bite: fa639487-e350-4578-bea9-f6599e127065 -->

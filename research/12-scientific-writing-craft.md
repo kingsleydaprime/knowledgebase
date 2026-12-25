@@ -308,6 +308,6 @@ Recap: write to be understood with the least effort, not to impress. One idea pe
 ## About this lesson
 <!-- bite: 07fb3b64-f19d-4014-bf1f-06b17e1d993f -->
 
-**Level:** intermediate. Lesson 12 of the research subject, part B (writing it up). It covers clarity, topic sentences, precision, tight sentences, a worked paragraph revision, old-before-new flow, common mistakes, revising in passes with a worked reverse outline, and writing in a second language. It moves the running study forward to a complete, revised draft of `paper.md`.
+**Level:** intermediate. Part of the research subject, part B (writing it up). It covers clarity, topic sentences, precision, tight sentences, a worked paragraph revision, old-before-new flow, common mistakes, revising in passes with a worked reverse outline, and writing in a second language. It moves the running study forward to a complete, revised draft of `paper.md`.
 
 **Source:** Zobel's *Writing for Computer Science*; Joseph Williams' *Style: Lessons in Clarity and Grace* (old before new); Strunk and White's *The Elements of Style*. Rewritten to the course standard, as a hands-on lesson, on 2026-11-26; the pictures come from `scripts/diagrams/research.py`, which asserts the example's word counts.

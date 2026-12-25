@@ -292,6 +292,6 @@ Recap: the logbook is the raw material, so write useful entries often. Build Cha
 ## About this lesson
 <!-- bite: f1bcda51-6952-40b5-8c19-4dfc3ddec9fb -->
 
-**Level:** beginner. Lesson 25 of the research subject, part D (reports). It covers what SIWES is and how it's assessed, useful logbook entries, the usual chapters, Chapter 3 by theme with a worked example, describing the organisation, problems and recommendations, and the seminar. It moves part D forward: a logbook habit in `siwes/log.md`, themes, a report skeleton with two parts written, and a seminar plan.
+**Level:** beginner. Part of the research subject, part D (reports). It covers what SIWES is and how it's assessed, useful logbook entries, the usual chapters, Chapter 3 by theme with a worked example, describing the organisation, problems and recommendations, and the seminar. It moves part D forward: a logbook habit in `siwes/log.md`, themes, a report skeleton with two parts written, and a seminar plan.
 
 **Sources:** the ITF's published description of SIWES (set up in 1971; SIWES from 1973); common SIWES report formats in Nigerian engineering faculties. The bottling-plant placement is an example made up for practice; your department's SIWES guide overrides this lesson's chapter list. Written to the course standard on 2026-12-08; the picture comes from `scripts/diagrams/research.py`.

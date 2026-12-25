@@ -495,5 +495,5 @@ But the rest of the app doesn't use the jobs yet, nothing runs on a timetable, a
 ## About this lesson
 <!-- bite: 23e23c5a-e3c1-49bd-89d0-5d96ede3a049 -->
 
-**Level:** Advanced. Lesson 39, part 1 of 2 on background jobs, in [[backend/frameworks/express/index|Express]]. Covers what belongs in a job, Redis configured not to lose work, BullMQ queues with default retries, exponential backoff and clean-up, ids in job data, and a worker as a second program with `UnrecoverableError`. Split from the single "Background Jobs and Queues" lesson on 2026-12-09.
+**Level:** Advanced. Part 1 of 2 on background jobs, in [[backend/frameworks/express/index|Express]]. Covers what belongs in a job, Redis configured not to lose work, BullMQ queues with default retries, exponential backoff and clean-up, ids in job data, and a worker as a second program with `UnrecoverableError`. Split from the single "Background Jobs and Queues" lesson on 2026-12-09.
 

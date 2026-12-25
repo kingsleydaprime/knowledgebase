@@ -289,4 +289,4 @@ Try each one before you open the answer.
 ## About this lesson
 <!-- bite: db5997b4-fe07-4cf2-9c35-937656897066 -->
 
-**Level:** Intermediate. **Covers:** Issues, CI runs, releases and the raw API from the terminal, and where `gh` stops and `git` starts. Part 2 of 2 on the GitHub CLI. **Position:** Lesson 24 of 28, step 16 of the practice repository continued. Needs a GitHub account and `gh`.
+**Level:** Intermediate. **Covers:** Issues, CI runs, releases and the raw API from the terminal, and where `gh` stops and `git` starts. Part 2 of 2 on the GitHub CLI. **Position:** Step 16 of the practice repository continued. Needs a GitHub account and `gh`.

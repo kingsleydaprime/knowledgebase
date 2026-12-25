@@ -99,14 +99,14 @@ The phases generally follow one another, but there are feedback loops, so the pr
 <!-- bite: f508046e-fe77-4037-8079-8c65e6d0b4ed -->
 
 1. **Planning:** set the broad investment strategy, generate project ideas and screen them. A quick preliminary analysis asks if the idea is worth a full study.
-2. **Analysis:** a detailed study of the market, technical, financial, economic and ecological sides (lesson 36).
+2. **Analysis:** a detailed study of the market, technical, financial, economic and ecological sides ([[engineering-economics/36-capital-budgeting-2|lesson 36]]).
 3. **Selection:** choose projects using criteria such as NPV and IRR (part 3).
 
 ## Phases 4 to 6: financing, implementation and review
 <!-- bite: 70e9387a-bb4a-4d21-b9e2-65648f29fda5 -->
 
 4. **Financing:** arrange the money.
-5. **Implementation:** project and engineering design, negotiation and contracting, construction, training, and plant commissioning. Delays cause cost overruns (lesson 19). Helpful steps: formulate the project well, assign responsibility to project managers, and use network techniques (PERT and CPM) for planning and control.
+5. **Implementation:** project and engineering design, negotiation and contracting, construction, training, and plant commissioning. Delays cause cost overruns ([[engineering-economics/19-cost-estimation-1|lesson 19]]). Helpful steps: formulate the project well, assign responsibility to project managers, and use network techniques (PERT and CPM) for planning and control.
 6. **Review:** compare actual with expected performance. It tests the assumptions, builds a log of experience, suggests corrective action, shows judgement bias and encourages caution.
 
 Review is where the loop closes: what you learn about your estimates makes the next round of planning better.
@@ -118,7 +118,7 @@ Review is where the loop closes: what you learn about your estimates makes the n
 
 **Knowns:** the integrated steel plant of the "Why it matters" bite — thousands of millions outlaid, decades-long life, poor resale market. **Want:** each phase's job $=?$
 
-**Put in the values:** **Planning** screens the idea (steel capacity, ore and power sources) before any full study. **Analysis** studies market, technical, financial, economic and ecological facets (lesson 36). **Selection** applies NPV/IRR criteria (part 3) against the MARR. **Financing** arranges the enormous capital raised. **Implementation** designs, contracts and builds — where delays breed the cost overruns of lesson 19. **Review** compares actual steel output and cost with the analysis assumptions, and its lessons feed the next planning round. Every "why it matters" property shows up as a phase risk: long effects (analysis horizon), irreversibility (selection must be right), substantial outlays (financing feasibility).
+**Put in the values:** **Planning** screens the idea (steel capacity, ore and power sources) before any full study. **Analysis** studies market, technical, financial, economic and ecological facets ([[engineering-economics/36-capital-budgeting-2|lesson 36]]). **Selection** applies NPV/IRR criteria (part 3) against the MARR. **Financing** arranges the enormous capital raised. **Implementation** designs, contracts and builds — where delays breed the cost overruns of [[engineering-economics/19-cost-estimation-1|lesson 19]]. **Review** compares actual steel output and cost with the analysis assumptions, and its lessons feed the next planning round. Every "why it matters" property shows up as a phase risk: long effects (analysis horizon), irreversibility (selection must be right), substantial outlays (financing feasibility).
 
 ## Levels of decision
 <!-- bite: 01719888-e87e-4a98-8b04-80376cbd75bb -->
@@ -162,7 +162,7 @@ Phase 2, analysis, is the heart of it. The next lesson opens it up into its five
 <!-- bite: 6ae7394c-8bff-4e0d-abe0-67fa59b5c9e2 -->
 
 - **The six phases are a general scaffold.** Real projects loop, stall and skip phases under pressure; the diagram's feedback arrow is a minimum honesty about that, not a complete map of organisational behaviour.
-- **Classification does not value.** Calling an investment strategic or mandatory never says whether it passes NPV/IRR — part 3's criteria still decide, and lesson 36's facets still must be studied.
+- **Classification does not value.** Calling an investment strategic or mandatory never says whether it passes NPV/IRR — part 3's criteria still decide, and [[engineering-economics/36-capital-budgeting-2|lesson 36]]'s facets still must be studied.
 - **Difficulties persist through the phases.** Measurement problems, uncertainty and temporal spread (above) are managed by the process, not eliminated by it: better studies shrink them, never to zero.
 
 ## Check your understanding
@@ -302,6 +302,6 @@ You can explain why capital decisions matter and why they're hard, classify inve
 
 **Level:** Beginner. **Covers:** why capital investment decisions matter and are difficult, the types of capital investment, the six phases and the levels of decision, in three traced worked examples (classifying five investments on all three axes, Ajaokuta Steel walked through the six phases, and routing decisions to operating/administrative/strategic levels with a flowchart), with pitfalls and limits bites and three added quiz questions.
 
-**Where it sits:** lesson 35 of 38, part 1 of 2 on capital budgeting, and the start of part 9.
+**Where it sits:** part 1 of 2 on capital budgeting, and the start of part 9.
 
 **Source:** the author's own GEG 501 note, section 13 (Chandra's capital budgeting chapter in the ECN 471 material). The diagram comes from `scripts/diagrams/engineering_economics.py`.

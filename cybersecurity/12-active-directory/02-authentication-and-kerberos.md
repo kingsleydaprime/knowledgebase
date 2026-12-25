@@ -205,7 +205,7 @@ On your lab, make the ticket exchange visible instead of abstract.
 
 - Log into a domain workstation as a normal user, then run `klist` — you'll see your cached TGT and any service tickets. Note the lifetimes and the services.
 - Access a share or SQL instance, run `klist` again, and watch a new service ticket (TGS) appear for that SPN.
-- List the accounts that have an SPN set (`setspn -Q */*` on Windows, or `GetUserSPNs.py` from Linux). These are exactly the Kerberoastable accounts lesson 04 attacks.
+- List the accounts that have an SPN set (`setspn -Q */*` on Windows, or `GetUserSPNs.py` from Linux). These are exactly the Kerberoastable accounts [[cybersecurity/12-active-directory/04-credential-attacks|lesson 04]] attacks.
 - **Done when:** you can point at a real TGT and a real TGS in `klist` output and say which account's hash each is encrypted with.
 
 ## Before moving on

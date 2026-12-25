@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What structs, enums and pattern matching are
 <!-- bite: 32670e43-73c8-4b31-943f-38508597fd5b -->
 
-Lesson 05 ended with borrowed text and no place to put it: a parser could hand back slices of an order, but the order itself was only a string. What if the order needs a dish, a quantity, a price — and a stage it is currently in, where each stage comes with its own facts? A struct answers the first half: one record holding named fields. An enum answers the second: a type whose values are one of a fixed list of shapes, each shape allowed to carry exactly the data that shape needs. Pattern matching is then how code asks which shape a value is, pulls the data out, and acts — and because the compiler knows the full list of shapes, it makes you answer for every one.
+[[languages/03-rust/05-lifetimes|Lesson 05]] ended with borrowed text and no place to put it: a parser could hand back slices of an order, but the order itself was only a string. What if the order needs a dish, a quantity, a price — and a stage it is currently in, where each stage comes with its own facts? A struct answers the first half: one record holding named fields. An enum answers the second: a type whose values are one of a fixed list of shapes, each shape allowed to carry exactly the data that shape needs. Pattern matching is then how code asks which shape a value is, pulls the data out, and acts — and because the compiler knows the full list of shapes, it makes you answer for every one.
 
 ## Think of it like this
 <!-- bite: e6bd0508-ed44-4ef8-b443-c5cc66bcb4ab -->
@@ -33,7 +33,7 @@ Think of the ticket rail in a kitchen. Each order gets one ticket, and the ticke
 ## Where we stopped
 <!-- bite: e222cc83-e9ef-4731-83a9-8932ce2b1167 -->
 
-`bill/src/main.rs` holds the lesson 05 program: the zero-copy `Parser<'a>` borrowing the order text, `longest` under one shared label, and a `'static` line. `bill-experiments/` holds the slices and four-patterns programmes from lesson 04 and the longest and parser programmes from lesson 05. This lesson rewrites `main.rs` around an `Order` record and an `OrderStatus` enum for the same bill counter, and runs the struct and pattern fragments whole as experiments.
+`bill/src/main.rs` holds the [[languages/03-rust/05-lifetimes|lesson 05]] program: the zero-copy `Parser<'a>` borrowing the order text, `longest` under one shared label, and a `'static` line. `bill-experiments/` holds the slices and four-patterns programmes from [[languages/03-rust/04-borrowing-and-references|lesson 04]] and the longest and parser programmes from [[languages/03-rust/05-lifetimes|lesson 05]]. This lesson rewrites `main.rs` around an `Order` record and an `OrderStatus` enum for the same bill counter, and runs the struct and pattern fragments whole as experiments.
 
 ## Terms used in this lesson
 <!-- bite: 1080b96d-5c1e-4ee3-bb8a-ff5a303816ac -->
@@ -83,7 +83,7 @@ fn new(name: String) -> User {
 let u2 = User { email: "new@x.com".into(), ..u1 };   // rest from u1 — MOVES non-Copy fields out of u1
 ```
 
-Writing `name` alone inside the braces means `name: name`: where the binding and the field share a name, one word does both jobs. Update syntax fills every unmentioned field from `..u1`, and the catch from lesson 03 still applies: copying the rest out of `u1` *moves* its non-`Copy` fields, so `u1` is finished after that line. Say it plainly whenever you write `..u1`: the new value owns what the old one held.
+Writing `name` alone inside the braces means `name: name`: where the binding and the field share a name, one word does both jobs. Update syntax fills every unmentioned field from `..u1`, and the catch from [[languages/03-rust/03-ownership|lesson 03]] still applies: copying the rest out of `u1` *moves* its non-`Copy` fields, so `u1` is finished after that line. Say it plainly whenever you write `..u1`: the new value owns what the old one held.
 
 ## Structs: shorthand, update syntax and the newtype, continued
 <!-- bite: 818df6ca-4809-4a94-a6c2-f39c6ac20941 -->
@@ -96,7 +96,7 @@ struct UserId(u64);
 struct OrderId(u64);
 ```
 
-Distinct types, zero runtime cost, and passing one where the other belongs is a compile error — worked example 3 runs exactly that refusal. It is also how you attach your own trait impls to a foreign type, working around the orphan rule in lesson 09.
+Distinct types, zero runtime cost, and passing one where the other belongs is a compile error — worked example 3 runs exactly that refusal. It is also how you attach your own trait impls to a foreign type, working around the orphan rule in [[languages/03-rust/09-traits|lesson 09]].
 
 ## Structs: methods and the four receivers
 <!-- bite: 119172ea-1722-416c-9d1b-549e45d199d3 -->
@@ -145,7 +145,7 @@ enum Option<T> { Some(T), None }
 enum Result<T, E> { Ok(T), Err(E) }
 ```
 
-**There is no `null` in Rust.** Absence is `Option<T>`, and it's a *different type* from `T` — so you cannot forget to check it. That single decision removes Tony Hoare's "billion-dollar mistake" from the language. Lesson 07 is devoted to these two enums; here they matter because they are sum types like any other, variants carrying data, matched the same way.
+**There is no `null` in Rust.** Absence is `Option<T>`, and it's a *different type* from `T` — so you cannot forget to check it. That single decision removes Tony Hoare's "billion-dollar mistake" from the language. [[languages/03-rust/07-option-and-result|Lesson 07]] is devoted to these two enums; here they matter because they are sum types like any other, variants carrying data, matched the same way.
 
 ## `match`
 <!-- bite: 4cc0f87e-38c0-4a66-8a8a-f77a050571f2 -->
@@ -290,7 +290,7 @@ This is the state-machine pattern from [[backend/frameworks/spring-boot/02-the-c
 ## The bill program now models orders
 <!-- bite: f8085dc9-b284-40d5-b57a-a265c7ae070d -->
 
-Replace `bill/src/main.rs` with this complete version and run it with `cargo run` from inside `bill/`. The parser from lesson 05 gives way to records: an `Order`, a five-shape `OrderStatus`, and a `status_line` whose match must answer for every variant:
+Replace `bill/src/main.rs` with this complete version and run it with `cargo run` from inside `bill/`. The parser from [[languages/03-rust/05-lifetimes|lesson 05]] gives way to records: an `Order`, a five-shape `OrderStatus`, and a `status_line` whose match must answer for every variant:
 
 ```rust
 use std::time::Instant;
@@ -579,7 +579,7 @@ The code match produces its keepable value, `"not found"`, straight into `status
 ## Worked example 2: the trace, continued
 <!-- bite: 7fb2e316-2748-4d36-abf8-5a6b39366274 -->
 
-Then the shorthands: `if let` prints without touching the `None` arm, `while let` drains the stack last-in first-out, `let else` hands back `Some("jollof")` on the happy path and diverges to `None` when the name is absent, and `first_char` shows `?` inside `Option` — lesson 07's territory, already working here.
+Then the shorthands: `if let` prints without touching the `None` arm, `while let` drains the stack last-in first-out, `let else` hands back `Some("jollof")` on the happy path and diverges to `None` when the name is absent, and `first_char` shows `?` inside `Option` — [[languages/03-rust/07-option-and-result|lesson 07]]'s territory, already working here.
 
 ## Worked example 3: the two refusals
 <!-- bite: 674b576d-a66b-4f62-bcd5-725d439b488c -->
@@ -847,7 +847,7 @@ bill-experiments/
 ## Tradeoffs, limits and extensions
 <!-- bite: 8f918957-cf53-489d-a331-272b04fc06f2 -->
 
-An enum's size is set by its largest variant plus a tag saying which variant it currently is, so one fat variant inflates every value of the type wherever it travels — the bill `Preparing` carries a `String` and an `Instant` beside variants carrying nothing. Boxing the fat payload is the standard answer when the size itself starts to matter; lesson 12 takes that up. The ergonomics trade runs the other way: booleans are quicker to write a first draft with, and the enum asks for the variants to be named before any code works. What the enum buys for that naming is E0004 as a refactoring tool — add a state and the compiler hands back the list of places that must now answer for it, which no comment or convention can promise. The state-machine shape itself grows up into typestate encodings later in the subject; for now, one enum per stage set is the whole discipline.
+An enum's size is set by its largest variant plus a tag saying which variant it currently is, so one fat variant inflates every value of the type wherever it travels — the bill `Preparing` carries a `String` and an `Instant` beside variants carrying nothing. Boxing the fat payload is the standard answer when the size itself starts to matter; [[languages/03-rust/12-smart-pointers-and-interior-mutability|lesson 12]] takes that up. The ergonomics trade runs the other way: booleans are quicker to write a first draft with, and the enum asks for the variants to be named before any code works. What the enum buys for that naming is E0004 as a refactoring tool — add a state and the compiler hands back the list of places that must now answer for it, which no comment or convention can promise. The state-machine shape itself grows up into typestate encodings later in the subject; for now, one enum per stage set is the whole discipline.
 
 ## Before moving on
 <!-- bite: 68409ea5-0414-473b-9125-a648d97f70bf -->

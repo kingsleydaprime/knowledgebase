@@ -365,5 +365,5 @@ But Bayo's assistant can be wrong about what Bayo wants. "Maybe two plates for m
 ## About this lesson
 <!-- bite: 5d63a270-3006-4081-9fa2-fa4d3e8a12e7 -->
 
-**Level:** Advanced. Lesson 58, part 1 of 3 on MCP in production, in [[backend/frameworks/express/index|Express]]. Covers OAuth for MCP with the MCP server as a resource server, protected resource metadata, token checks (signature, issuer, audience, algorithm, user), an actor that is always a customer, and scopes on top of the same permissions. Split from the single "MCP in Production" lesson on 2026-12-09.
+**Level:** Advanced. Part 1 of 3 on MCP in production, in [[backend/frameworks/express/index|Express]]. Covers OAuth for MCP with the MCP server as a resource server, protected resource metadata, token checks (signature, issuer, audience, algorithm, user), an actor that is always a customer, and scopes on top of the same permissions. Split from the single "MCP in Production" lesson on 2026-12-09.
 

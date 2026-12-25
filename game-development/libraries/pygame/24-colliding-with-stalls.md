@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What one-axis-at-a-time collision is
 <!-- bite: 9a0b6983-1b69-4b6c-8a83-6c8de13bf0e1 -->
 
-How does Ada slide along a stall instead of sticking to it? A blocked axis simply doesn't move, which is exactly what makes her slide along a stall's face instead of sticking to it — the same trick Rooftop Runner used against rooftops in lessons 09 and 24, laid flat. One more guard belongs here: clamp the frame time, or a half-second stall after dragging the window would move her a whole cell in one step and tunnel her through a stall.
+How does Ada slide along a stall instead of sticking to it? A blocked axis simply doesn't move, which is exactly what makes her slide along a stall's face instead of sticking to it — the same trick Rooftop Runner used against rooftops in [[game-development/libraries/pygame/09-collisions-2|lesson 09]] and [[game-development/libraries/pygame/24-colliding-with-stalls|lesson 24]], laid flat. One more guard belongs here: clamp the frame time, or a half-second stall after dragging the window would move her a whole cell in one step and tunnel her through a stall.
 
 ## Terms used in this lesson
 <!-- bite: f4e9fb06-c209-48d8-b615-36e5ef2e23b9 -->
@@ -183,5 +183,5 @@ You're done when she stops, slides and rounds corners at stalls, the hitch can't
 ## About this lesson
 <!-- bite: 712cf74a-434a-4a64-a4b8-0d59dd243581 -->
 
-- **Level:** beginner. Lesson 24 of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/26-colliding-with-stalls/index|Canvas and Three.js 25]] — there a circle is pushed out of stall boxes; here the axis-split square does the same job with Rooftop Runner's own trick.
+- **Level:** beginner. Part of [[game-development/libraries/pygame/index|Pygame]], following [[game-development/libraries/canvas-threejs/26-colliding-with-stalls/index|Canvas and Three.js 25]] — there a circle is pushed out of stall boxes; here the axis-split square does the same job with Rooftop Runner's own trick.
 - **Written:** 2026-12-12.

@@ -122,7 +122,7 @@ Staleness strategies are settled above. Two failure shapes deserve their own nam
 ## Limits: copies are not independence
 <!-- bite: 60fcbfd6-6d36-449c-b845-347f6b2ebbac -->
 
-- **A replica replays your mistakes.** It protects against dead hardware, not against a wrong `DELETE`; that is a backup's job (lesson 29).
+- **A replica replays your mistakes.** It protects against dead hardware, not against a wrong `DELETE`; that is a backup's job ([[databases/29-durability-and-recovery-1|lesson 29]]).
 - **Synchronous means coupled.** Every added durability wait is an availability dependency on the replica side of the wait.
 - **Physical replication is all-or-nothing.** You cannot replicate a subset of tables by WAL shipping; logical replication can, at higher overhead and without DDL in PostgreSQL.
 - **The ladder is the limit.** Each rung adds machinery whose failure modes you now own; stopping early is frequently the correct engineering decision.

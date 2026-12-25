@@ -23,8 +23,6 @@ By the end you will be able to:
 
 **Before you start:** [[mathematics/06-calculus/04-calculus-3/01-partial-derivatives|multivariable calculus]] and [[mathematics/04-linear-algebra/index|linear algebra]], especially matrices and eigenvalues. This is a university engineering subject, and it's maths-heavy.
 
-**Want a gentler start?** [[continuum-mechanics/01-intro|Fundamentals of Continuum Mechanics]] introduces the core idea with less notation. Then begin the numbered course.
-
 Notes 01–13 are the foundation and build strictly on each other. Notes 14 onwards are applications you can read as needed.
 
 ### The foundation

@@ -83,7 +83,7 @@ When each item is either **defective** or not, independently, with the same prob
 
 $$P(D = k) = \binom{n}{k} p^k (1 - p)^{n - k}$$
 
-Its mean is $np$ and its variance $np(1 - p)$. This is the model behind the p and np charts (lesson 06) and acceptance sampling (lesson 08).
+Its mean is $np$ and its variance $np(1 - p)$. This is the model behind the p and np charts ([[statistical-quality-control/06-control-charts-2|lesson 06]]) and acceptance sampling ([[statistical-quality-control/08-acceptance-sampling|lesson 08]]).
 
 ## Worked example 3: defectives in a sample
 <!-- bite: a8c9d5db-c272-4363-aa73-beb07e5fb036 -->
@@ -106,7 +106,7 @@ When we count **defects** (flaws) on a unit, which can have any number of them, 
 
 $$P(C = k) = \frac{e^{-\lambda}\lambda^k}{k!}$$
 
-Its mean and variance are both $\lambda$. This is the model behind the c and u charts (lesson 06).
+Its mean and variance are both $\lambda$. This is the model behind the c and u charts ([[statistical-quality-control/06-control-charts-2|lesson 06]]).
 
 ## Worked example 4: scratches on a panel
 <!-- bite: 29963bb9-88f0-425f-b973-410fb0f59877 -->

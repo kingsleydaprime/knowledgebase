@@ -9,7 +9,7 @@ id: 240e6e20-673c-4820-84a7-cfc78b3f1a4a
 ## Before you start
 <!-- bite: a440e4d4-3753-485e-9a59-440172797363 -->
 
-Refresh the mathematics the lessons will lean on: basic algebra, and [[mathematics/03-geometry-trigonometry/index|geometry and trigonometry]] for angles and resolving forces into parts. [[mathematics/04-linear-algebra/index|Linear algebra]] vectors may also help later, but lesson 02 in the plan is about coplanar forces, so plane geometry and trigonometry come first.
+Refresh the mathematics the lessons will lean on: basic algebra, and [[mathematics/03-geometry-trigonometry/index|geometry and trigonometry]] for angles and resolving forces into parts. [[mathematics/04-linear-algebra/index|Linear algebra]] vectors may also help later, but [[statics/02-equilibrium-of-coplanar-forces|lesson 02]] in the plan is about coplanar forces, so plane geometry and trigonometry come first.
 
 By the end of this lesson you can:
 
@@ -97,10 +97,10 @@ Done when you can summarise this subject in your own words: what statics is, one
 <!-- bite: 3b91a134-d8b9-4696-92de-972e56a37569 -->
 
 - [[statics/index|Statics]] — the subject index, with the planned route and its stub status.
-- [[statics/01-forces-and-newtons-laws|01 — Forces and Newton's Laws]] — the planned lesson 01, currently a stub.
+- [[statics/01-forces-and-newtons-laws|01 — Forces and Newton's Laws]] — the planned [[statics/01-forces-and-newtons-laws|lesson 01]], currently a stub.
 
 ## About this lesson
 <!-- bite: 58754de4-6d91-48ff-b218-42307151fd72 -->
 
 - **Level:** Beginner. It covers what statics is and the planned route.
-- **Sources:** the [[statics/index|subject index]] and lesson 01 stub. Read this first; lesson 01 is coming soon.
+- **Sources:** the [[statics/index|subject index]] and [[statics/01-forces-and-newtons-laws|lesson 01]] stub. Read this first; [[statics/01-forces-and-newtons-laws|lesson 01]] is coming soon.

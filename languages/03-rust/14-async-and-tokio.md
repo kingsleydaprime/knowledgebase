@@ -21,7 +21,7 @@ After this lesson you will be able to:
 ## What async and Tokio are
 <!-- bite: c67e4c5f-5837-4124-b57e-0820e9987546 -->
 
-Lesson 13 ended with threads doing the waiting: a thread per fetch, parked properly while its reply was slow. That works until the replies are slow _and_ numerous — a chat server waiting on thousands of phones at once would need thousands of parked threads. Async is the other shape of waiting: the fetch is a value, a future, that knows how to make progress when polled and to say "not yet" when it cannot. Nothing accumulates a stack per waiter; a small state machine sits in memory until an executor asks it again. Tokio is the most popular library that does the asking — the default runtime, with its scheduler, timers and I/O — and this lesson runs the bill's fetches through it whole.
+[[languages/03-rust/13-concurrency|Lesson 13]] ended with threads doing the waiting: a thread per fetch, parked properly while its reply was slow. That works until the replies are slow _and_ numerous — a chat server waiting on thousands of phones at once would need thousands of parked threads. Async is the other shape of waiting: the fetch is a value, a future, that knows how to make progress when polled and to say "not yet" when it cannot. Nothing accumulates a stack per waiter; a small state machine sits in memory until an executor asks it again. Tokio is the most popular library that does the asking — the default runtime, with its scheduler, timers and I/O — and this lesson runs the bill's fetches through it whole.
 
 ## Think of it like this
 <!-- bite: be3c3741-77f7-446e-ac47-a0a5659bd54a -->
@@ -33,7 +33,7 @@ Think of one waiter working a whole restaurant alone. A table orders soup; the w
 ## Where we stopped
 <!-- bite: 36f65e17-5254-417b-b348-4aa06aae09da -->
 
-`bill/src/main.rs` holds the lesson 13 programme: scoped and spawned thread fetches over the bill dishes, a joined `Arc<Mutex<T>>` counter, and a sorted channel report, every report collected before printing. `bill-experiments/` holds the thread, shared-state and channel programmes from lesson 13. This lesson rewrites `main.rs` as its async variant — the same four dishes fetched by futures, lazily created, joined, spawned and selected — with `tokio` added to `bill/Cargo.toml`, and runs a hand-polled future, a sequential-versus-join trace, and a traits-and-streams programme whole.
+`bill/src/main.rs` holds the [[languages/03-rust/13-concurrency|lesson 13]] programme: scoped and spawned thread fetches over the bill dishes, a joined `Arc<Mutex<T>>` counter, and a sorted channel report, every report collected before printing. `bill-experiments/` holds the thread, shared-state and channel programmes from [[languages/03-rust/13-concurrency|lesson 13]]. This lesson rewrites `main.rs` as its async variant — the same four dishes fetched by futures, lazily created, joined, spawned and selected — with `tokio` added to `bill/Cargo.toml`, and runs a hand-polled future, a sequential-versus-join trace, and a traits-and-streams programme whole.
 
 ## Terms used in this lesson
 <!-- bite: 03bb5a2a-be24-4ce2-9643-cebfecb1ef9b -->
@@ -158,7 +158,7 @@ A `tokio::spawn`ed task is the async analogue of a goroutine — cheap (a few hu
 ## Concurrency vs parallelism: naming the two wins
 <!-- bite: c52c43fb-2912-4bce-832d-3679ce8d7566 -->
 
-Keep the two words separate, because the bill programme uses both. **Concurrency** is overlap: two waits in flight at once, on one task, interleaved by polls — `join!` and `try_join_all` live here. **Parallelism** is simultaneity: two computations on two threads at the same instant — a spawned task on another worker thread lives here, and so does lesson 13's `thread::spawn`. A `join!` of two one-millisecond sleeps finishes in about a millisecond of wall time without any second thread; a `spawn` of a CPU-heavy future is what puts the second core to work.
+Keep the two words separate, because the bill programme uses both. **Concurrency** is overlap: two waits in flight at once, on one task, interleaved by polls — `join!` and `try_join_all` live here. **Parallelism** is simultaneity: two computations on two threads at the same instant — a spawned task on another worker thread lives here, and so does [[languages/03-rust/13-concurrency|lesson 13]]'s `thread::spawn`. A `join!` of two one-millisecond sleeps finishes in about a millisecond of wall time without any second thread; a `spawn` of a CPU-heavy future is what puts the second core to work.
 
 ## The three mistakes
 <!-- bite: a2ce605a-3a56-4585-b18e-c25b586a5c77 -->
@@ -249,7 +249,7 @@ let results: Vec<_> = tokio_stream::iter(dishes)
     .await;
 ```
 
-`buffer_unordered(n)` is the async worker pool, and it's the tool for "fetch 10,000 URLs, 10 at a time" — bounding concurrency so you don't DoS the target or exhaust file descriptors. The bound is the point: an unbounded `join` of ten thousand futures asks the target for ten thousand simultaneous connections, while `buffer_unordered(2)` keeps at most two polls in flight. Results come back in completion order, which is unspecified — worked example 3 sorts before printing, the same discipline as lesson 13's channels.
+`buffer_unordered(n)` is the async worker pool, and it's the tool for "fetch 10,000 URLs, 10 at a time" — bounding concurrency so you don't DoS the target or exhaust file descriptors. The bound is the point: an unbounded `join` of ten thousand futures asks the target for ten thousand simultaneous connections, while `buffer_unordered(2)` keeps at most two polls in flight. Results come back in completion order, which is unspecified — worked example 3 sorts before printing, the same discipline as [[languages/03-rust/13-concurrency|lesson 13]]'s channels.
 
 ## `Pin`, briefly
 <!-- bite: d0e0f308-4ff3-45c7-bbd1-a742acb4973e -->
@@ -278,14 +278,14 @@ Use async when you have many concurrent I/O-bound tasks — a web server, a prox
 ## The bill program now fetches by future
 <!-- bite: 128a49fe-66ab-4210-bc49-d178774ad283 -->
 
-First add Tokio to `bill/Cargo.toml` — the rest of the manifest is unchanged from lesson 01:
+First add Tokio to `bill/Cargo.toml` — the rest of the manifest is unchanged from [[languages/03-rust/01-installing-and-setting-up-rust|lesson 01]]:
 
 ```toml
 [dependencies]
 tokio = { version = "1", features = ["full"] }
 ```
 
-Then replace `bill/src/main.rs` with this complete version and run it with `cargo run` from inside `bill/`. The price lookup is the same fixed table as lesson 13's, now behind `async fn`s; the spawned task uses a quiet fetch so that its only print is the guaranteed one after the handle is awaited:
+Then replace `bill/src/main.rs` with this complete version and run it with `cargo run` from inside `bill/`. The price lookup is the same fixed table as [[languages/03-rust/13-concurrency|lesson 13]]'s, now behind `async fn`s; the spawned task uses a quiet fetch so that its only print is the guaranteed one after the handle is awaited:
 
 ```rust
 use std::time::Duration;
@@ -610,7 +610,7 @@ try_join_all with unknown Err("unknown dish pizza")
 
 The first two lines are the two trait spellings earning the same price. `kitchen.price("jollof")` is the native async trait method on a concrete type — no boxing, the future is the compiler's state machine. `boxed.price_dyn("beans")` goes through `#[async_trait]`, which rewrites the method to return a boxed future, so the trait object can exist at all: `Box<dyn DynMenu>` is legal where `Box<dyn Menu>` (the native trait) is refused in worked example 4.
 
-The stream line is bounded concurrency with the sorting discipline from lesson 13. `buffer_unordered(2)` keeps at most two fetches in flight; results arrive in completion order, which the programme does not print — it sorts the collected pairs by dish first, so the line is the same on every run. `try_join_all` then shows the all-or-nothing shape: two known dishes give `Ok([1500, 800])` in argument order, and swapping yam for pizza gives the first error alone, `Err("unknown dish pizza")`, with no partial vector.
+The stream line is bounded concurrency with the sorting discipline from [[languages/03-rust/13-concurrency|lesson 13]]. `buffer_unordered(2)` keeps at most two fetches in flight; results arrive in completion order, which the programme does not print — it sorts the collected pairs by dish first, so the line is the same on every run. `try_join_all` then shows the all-or-nothing shape: two known dishes give `Ok([1500, 800])` in argument order, and swapping yam for pizza gives the first error alone, `Err("unknown dish pizza")`, with no partial vector.
 ## Worked example 4: the refusals
 <!-- bite: f2752255-416c-418a-b987-c3ab267dca9c -->
 
@@ -740,7 +740,7 @@ note: future is not `Send` as this value is used across an await
 ## Worked example 4: reading the four refusals
 <!-- bite: 50a3deee-5711-454c-800a-6c39b0ffbdd1 -->
 
-Each refusal is one of the lesson's promises with its teeth showing. E0728 is colouring at the boundary: `await` is syntax that only exists inside an async context, so the sync world's entry point (`fn main`) refuses it outright — the async programme must be handed to an executor, which is what `#[tokio::main]` does. The unused-future warning is laziness again: `log_it()` built a state machine and dropped it unpolled, and the compiler names the exact lines where nothing happened. E0038 is the trait lesson: a native async method's return type is an unnamed future per impl, which cannot be stored in a vtable, so the trait cannot be dyn-compatible — `#[async_trait]` buys the vtable by boxing. And the guard refusal is lesson 13's boundary applied to a future: the value held across the suspension point is not `Send`, so the whole future is not `Send`, and `spawn` — which requires `Send` whatever flavour of runtime hosts it — refuses it at compile time. Shortening the critical section, or Tokio's own mutex where the span is genuine, is the repair both times.
+Each refusal is one of the lesson's promises with its teeth showing. E0728 is colouring at the boundary: `await` is syntax that only exists inside an async context, so the sync world's entry point (`fn main`) refuses it outright — the async programme must be handed to an executor, which is what `#[tokio::main]` does. The unused-future warning is laziness again: `log_it()` built a state machine and dropped it unpolled, and the compiler names the exact lines where nothing happened. E0038 is the trait lesson: a native async method's return type is an unnamed future per impl, which cannot be stored in a vtable, so the trait cannot be dyn-compatible — `#[async_trait]` buys the vtable by boxing. And the guard refusal is [[languages/03-rust/13-concurrency|lesson 13]]'s boundary applied to a future: the value held across the suspension point is not `Send`, so the whole future is not `Send`, and `spawn` — which requires `Send` whatever flavour of runtime hosts it — refuses it at compile time. Shortening the critical section, or Tokio's own mutex where the span is genuine, is the repair both times.
 
 **Done when** the await has been moved inside an async `main` under a runtime, the forgotten call has gained its `.await` and printed its line, the native trait has been called on the concrete type and through the boxed `#[async_trait]` form, and the guard programme has been restructured so the lock is released before the await.
 
@@ -755,7 +755,7 @@ Each refusal is one of the lesson's promises with its teeth showing. E0728 is co
 <!-- bite: 5ac6baf3-12a7-4789-a95d-02ff1ff012f0 -->
 
 5. **Async traits split**: native async methods on concrete types, `#[async_trait]`'s boxed futures behind `dyn` — E0038 is the boundary between them.
-6. **Streams bound the waits**: `buffer_unordered(n)` caps in-flight fetches, results arrive in completion order, and the collect-then-sort discipline from lesson 13 applies unchanged.
+6. **Streams bound the waits**: `buffer_unordered(n)` caps in-flight fetches, results arrive in completion order, and the collect-then-sort discipline from [[languages/03-rust/13-concurrency|lesson 13]] applies unchanged.
 
 ## Common pitfalls and traps
 <!-- bite: 67ecab54-5c51-4acd-b2d2-823f0a95fd80 -->
@@ -767,7 +767,7 @@ Each refusal is one of the lesson's promises with its teeth showing. E0728 is co
 <!-- bite: d48fa66e-4125-447f-bd7b-9731e5c94f3c -->
 
 4. **Dropping a future unawaited.** `fetch()` as a statement builds the state machine and throws it away — the warning names it, the output's absence confirms it. Every created future needs an await, a join, a spawn or an explicit poll.
-5. **Expecting `join!` to parallelise.** `join!` interleaves polls on one task; CPU-heavy work inside it still runs on one thread. Parallelism is spelled `spawn` (or lesson 13's threads), and the two wins should not be conflated.
+5. **Expecting `join!` to parallelise.** `join!` interleaves polls on one task; CPU-heavy work inside it still runs on one thread. Parallelism is spelled `spawn` (or [[languages/03-rust/13-concurrency|lesson 13]]'s threads), and the two wins should not be conflated.
 6. **Reaching for `dyn` with a native async trait.** The trait is not dyn-compatible (E0038) however reasonable the design looks. Concrete calls take the native form; trait objects take `#[async_trait]`'s boxed future.
 
 ## Check your understanding
@@ -896,7 +896,7 @@ In `bill/` and `bill-experiments/`, without looking back at the worked examples:
 
 4. Fetch the four dish prices through a stream with `buffer_unordered(1)`, collect, sort by dish, and print the report.
 
-**Done when** your hand future has printed its two pendings and its ready value, the swapped trace matches your prediction line for line, both trait spellings have answered the same price, and the bounded stream's sorted report matches lesson 13's channel report.
+**Done when** your hand future has printed its two pendings and its ready value, the swapped trace matches your prediction line for line, both trait spellings have answered the same price, and the bounded stream's sorted report matches [[languages/03-rust/13-concurrency|lesson 13]]'s channel report.
 
 ## Your project so far
 <!-- bite: a3d67f0c-7741-47c1-8706-cf5eb4a8f8e0 -->
@@ -953,7 +953,7 @@ The honest boundary of this lesson is its simulations. Every fetch here sleeps a
 ## Before moving on
 <!-- bite: 2fc1c69e-87b9-4414-ac3f-9ef04473ddff -->
 
-The bill now waits by future instead of by thread: created silently, polled to readiness, joined two at a time, spawned onto the runtime, and bounded by a stream — with each of the three classic mistakes met as a refusal before it could be run. Underneath all of it sits machinery this lesson used but did not open: the `Pin` that keeps a self-referential state machine still, the unsafe contracts inside every smart pointer from lesson 12, and the raw pointer the boundary table of lesson 13 refused to vouch for. Opening that floor is the next lesson's work.
+The bill now waits by future instead of by thread: created silently, polled to readiness, joined two at a time, spawned onto the runtime, and bounded by a stream — with each of the three classic mistakes met as a refusal before it could be run. Underneath all of it sits machinery this lesson used but did not open: the `Pin` that keeps a self-referential state machine still, the unsafe contracts inside every smart pointer from [[languages/03-rust/12-smart-pointers-and-interior-mutability|lesson 12]], and the raw pointer the boundary table of [[languages/03-rust/13-concurrency|lesson 13]] refused to vouch for. Opening that floor is the next lesson's work.
 
 **Next:** [[languages/03-rust/15-unsafe-and-ffi|15 — Unsafe and FFI]]. The five powers `unsafe` actually grants, and what every guarantee in this subject is ultimately standing on.
 

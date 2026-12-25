@@ -32,7 +32,7 @@ Think of a weather forecast that says rain is likely around mid-afternoon, give 
 
 PERT treats the project finish the same way. The critical path's expected times add to a project mean, their variances add to a project spread, and any deadline becomes a how-many-spreads-away question with a probability attached.
 
-**Where the analogy stops working.** Weather around a mean is one process; a project finish is the sum of many activity durations along one chosen path, treated as normal by approximation. And unlike weather, the project's own path can change its mind — the subject of lesson 21.
+**Where the analogy stops working.** Weather around a mean is one process; a project finish is the sum of many activity durations along one chosen path, treated as normal by approximation. And unlike weather, the project's own path can change its mind — the subject of [[planning-and-scheduling/21-pert-3|lesson 21]].
 
 ## Terms used in PERT probabilities
 <!-- bite: bcebaca8-e19e-4c16-aa3f-bfab5a86d0fd -->
@@ -45,7 +45,7 @@ PERT treats the project finish the same way. The critical path's expected times 
 ## PERT on one page
 <!-- bite: f84ba77a-f765-4b63-ae4f-22d5e280fecc -->
 
-1. **Every activity:** $t_e = \frac{o + 4m + p}{6}$ and $V = \left(\frac{p - o}{6}\right)^2$, from lesson 19. A fraction such as $\frac{49}{9}$ is fine to keep.
+1. **Every activity:** $t_e = \frac{o + 4m + p}{6}$ and $V = \left(\frac{p - o}{6}\right)^2$, from [[planning-and-scheduling/19-pert-1|lesson 19]]. A fraction such as $\frac{49}{9}$ is fine to keep.
 2. **Critical path:** run CPM with the $t_e$ values. The longest path's total is the expected project time $T_e$.
 3. **Project spread:** add the variances of the critical-path activities only, $V_p = \sum V$, then $\sigma = \sqrt{V_p}$. Add variances, never standard deviations.
 4. **Z score:** for a target time $T$, $Z = \frac{T - T_e}{\sigma}$. Read the probability from the Z table.
@@ -178,7 +178,7 @@ About a $24\%$ chance: one day earlier than expected cuts the odds from even mon
 3. **Forgetting the square root in Z.** Divide by $\sqrt{V_p}$, not $V_p$.
 4. **Reading a negative Z as positive.** For T below $T_e$ the probability is under 0.5.
 5. **Adding variances from the $t_e$ table's wrong column.** $V_p$ sums the critical activities' *variances*, recomputed or read from the $V$ row — never their standard deviations, and never their $t_e$ values.
-6. **Promising $T_e$ as a safe date.** Finishing by the expected time is a coin toss ($Z = 0$, $P = 0.5$) by construction; a promised date needs $Z > 0$ room, priced in lesson 21.
+6. **Promising $T_e$ as a safe date.** Finishing by the expected time is a coin toss ($Z = 0$, $P = 0.5$) by construction; a promised date needs $Z > 0$ room, priced in [[planning-and-scheduling/21-pert-3|lesson 21]].
 
 That covers the classic question. The next lesson handles the variations: when other paths matter too, and how to find the date for a given confidence.
 
@@ -186,7 +186,7 @@ That covers the classic question. The next lesson handles the variations: when o
 <!-- bite: 0432f3b5-4305-4ac8-8d67-23842721efc7 -->
 
 - **Normality is assumed for the sum.** Adding many activity durations tends toward a normal shape, but a short critical path or very skewed activities bend that assumption.
-- **The critical path is treated as fixed.** $V_p$ is computed on the path that is longest in expected times, as if it were certainly the path that finishes last. When another path is nearly as long, that assumption overstates the chance — lesson 21.
+- **The critical path is treated as fixed.** $V_p$ is computed on the path that is longest in expected times, as if it were certainly the path that finishes last. When another path is nearly as long, that assumption overstates the chance — [[planning-and-scheduling/21-pert-3|lesson 21]].
 - **Variances add only if durations vary independently.** Shared causes — the same rain delaying two activities — make the true spread wider than $\sqrt{V_p}$.
 
 ## Check your understanding
@@ -283,6 +283,6 @@ You can solve a full PERT probability question. **Next:** [[planning-and-schedul
 
 **Level:** Intermediate. **Covers:** PERT on one page (steps, formulas and shortcuts), $T_e$ and $V_p$, Z scores, and the A to J question from three papers, plus a fresh four-activity project and a deadline-before-expected case.
 
-**Where it sits:** lesson 20 of 43, in part 5 (PERT). Part 2 of 4 on PERT.
+**Where it sits:** in part 5 (PERT). Part 2 of 4 on PERT.
 
 **Source:** the author's own SSG 513 study notes, section 5. The curve comes from `scripts/diagrams/planning_scheduling.py`, which also checks every number. Brought to standard on 2026-12-13: an everyday picture, a terms list, a Seeing bite beside the Z formula, the A–J question labelled as worked example 1, two further asserted examples (one with a new normal-curve picture), pitfalls extended from four to six, a limits section, and a worked-problems set. Existing quiz ids are unchanged.

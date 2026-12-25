@@ -9,7 +9,7 @@ id: 1861ca4d-3b3a-4c70-9255-5a01523b2c33
 ## Before you start
 <!-- bite: f315a88f-d4f0-47a3-b582-820cbc26fcb5 -->
 
-You should have the spectrum from [[backend/frameworks/flask/02-the-core-backend/014-do-you-need-an-orm|Do You Need an ORM?]] and either detour pair's end state in mind: `MenuRepository` and `OrdersRepository` protocols, dicts at the boundary, migrations owned by lesson 011's runner.
+You should have the spectrum from [[backend/frameworks/flask/02-the-core-backend/014-do-you-need-an-orm|Do You Need an ORM?]] and either detour pair's end state in mind: `MenuRepository` and `OrdersRepository` protocols, dicts at the boundary, migrations owned by [[backend/frameworks/flask/02-the-core-backend/011-data-with-postgres-1|lesson 011]]'s runner.
 
 After this lesson you will be able to:
 
@@ -213,7 +213,7 @@ mama-put/
 2. **Building a query and expecting it to have run.** Peewee queries execute on iteration. Print a query, get its SQL text, not its rows.
 3. **Forgetting to close thread-local connections.** Without the teardown close (or `db.close()` in scripts), connections linger per thread. Bind once, close at context end.
 4. **Leaking model instances past the repository.** A service holding a `Dish` holds a snapshot with a `save()` button. Map with `to_dish` and hand over dicts.
-5. **Running `create_tables` against the real database.** Throwaway check databases only — lesson 011's runner owns the schema in this pair too.
+5. **Running `create_tables` against the real database.** Throwaway check databases only — [[backend/frameworks/flask/02-the-core-backend/011-data-with-postgres-1|lesson 011]]'s runner owns the schema in this pair too.
 
 ## Check your understanding
 <!-- bite: ab380b07-94af-4cb2-8197-fdb0ce6c3780 -->
@@ -313,4 +313,4 @@ Orders bring the guarantee and the counting, Peewee style: `atomic()` instead of
 <!-- bite: 7f6386a6-64e6-4187-bab6-d975208635a6 -->
 
 - **Not run yet:** written from the second-pair detour pattern in [[backend/frameworks/fastapi/02-the-core-backend/014c-tortoise-1-the-menu-store|the FastAPI subject]] in Peewee idiom, and verified in scratch while writing against Peewee 4.5.3 on a scratch Postgres: proxy initialisation via `conninfo_to_dict` kwargs with the `dbname`→`database` rename (the URL-string form fails as a socket path — taught in the lesson), lazy iteration executing one statement, CRUD round-trips, and the FK `IntegrityError` bridge. Scratch ran on `postgres:16-alpine`; lessons pin `postgres:17` (official run queued in LIVE-RUNS).
-- **Level:** Intermediate, optional. Optional lesson 014c in [[backend/frameworks/flask/index|Flask]], taken after [[backend/frameworks/flask/02-the-core-backend/014-do-you-need-an-orm|Do You Need an ORM?]] (014a–014b may be skipped; the pairs are independent); the main track continues at 015 with psycopg. Migration ownership stays with lesson 011's runner.
+- **Level:** Intermediate, optional. Optional lesson 014c in [[backend/frameworks/flask/index|Flask]], taken after [[backend/frameworks/flask/02-the-core-backend/014-do-you-need-an-orm|Do You Need an ORM?]] (014a–014b may be skipped; the pairs are independent); the main track continues at 015 with psycopg. Migration ownership stays with [[backend/frameworks/flask/02-the-core-backend/011-data-with-postgres-1|lesson 011]]'s runner.

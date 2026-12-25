@@ -48,13 +48,13 @@ The scratch `exercises/` folder holds your scored attempts. This lesson changes 
 ## Step 1: score Set A against the verdicts
 <!-- bite: 7c785911-f31f-48fc-9abc-9cbfd9f0115b -->
 
-**Widening quartet.** Verdicts: `let` string widens to `string`; `const` string keeps its literal; a plain object's property widens; `as const` fixes literal and readonly. Any sheet missing the property widening revisits lesson 03, Step 2.
+**Widening quartet.** Verdicts: `let` string widens to `string`; `const` string keeps its literal; a plain object's property widens; `as const` fixes literal and readonly. Any sheet missing the property widening revisits [[languages/14-typescript/03-basic-types-and-inference|lesson 03]], Step 2.
 
-**Width against excess.** The variable route compiles by width subtyping; the fresh literal refuses naming the extra property. A sheet predicting both refused revisits lesson 05, Steps 2 to 3.
+**Width against excess.** The variable route compiles by width subtyping; the fresh literal refuses naming the extra property. A sheet predicting both refused revisits [[languages/14-typescript/05-objects-interfaces-and-type-aliases|lesson 05]], Steps 2 to 3.
 
-**Guard survivors.** typeof string leaves `string`; the tag test leaves the tagged member; typeof object leaves null plus the object shape. The last is the classic miss, routed to lesson 07, Step 5.
+**Guard survivors.** typeof string leaves `string`; the tag test leaves the tagged member; typeof object leaves null plus the object shape. The last is the classic miss, routed to [[languages/14-typescript/07-narrowing-and-control-flow|lesson 07]], Step 5.
 
-**First on three inputs.** Numbers give `number | undefined`, strings give `string | undefined`, and the empty call gives plain `undefined` with T as `never`. The empty call is the second classic miss, routed to lesson 09, Step 2.
+**First on three inputs.** Numbers give `number | undefined`, strings give `string | undefined`, and the empty call gives plain `undefined` with T as `never`. The empty call is the second classic miss, routed to [[languages/14-typescript/09-generics|lesson 09]], Step 2.
 
 ## Step 2: score Set B repairs against the honesty rule
 <!-- bite: bfc7e0e0-01b0-43d6-bc61-37b09d384122 -->
@@ -72,7 +72,7 @@ The scratch `exercises/` folder holds your scored attempts. This lesson changes 
 
 **The order module.** Full marks require: a discriminated union on a literal `kind` tag; the takeaway member without `table`; a pricing function whose tag guard makes the table read legal inside its branch; drafts typed `Partial<Dish>` and publication requiring the full shape. Tag names and interface-versus-alias choices are defensible variants.
 
-**The declaration file.** Full marks require: every export of the described helper declared with its honest kind; no `any` without stated evidence; no bodies; the sibling placement stated. A missing export or an invented parameter type loses the corresponding line, routed to lesson 14, Step 5.
+**The declaration file.** Full marks require: every export of the described helper declared with its honest kind; no `any` without stated evidence; no bodies; the sibling placement stated. A missing export or an invented parameter type loses the corresponding line, routed to [[languages/14-typescript/14-modules-types-and-declaration-files|lesson 14]], Step 5.
 
 ## Step 4: collect your misses into a revisit list
 <!-- bite: 86867aa3-19b1-4eb1-a252-e9854d3caad2 -->
@@ -84,7 +84,7 @@ For each miss, write the exercise number, the parent lesson step, and the one-se
 
 **What we know.** A Set A sheet predicted: typeof string leaves string; tag test leaves the member; typeof object leaves the object shape only.
 
-Score line by line. Line one correct. Line two correct. Line three wrong: null survives typeof object, as the probe asserted `null | { x: number }`. The miss routes to lesson 07, Step 5, first lie.
+Score line by line. Line one correct. Line two correct. Line three wrong: null survives typeof object, as the probe asserted `null | { x: number }`. The miss routes to [[languages/14-typescript/07-narrowing-and-control-flow|lesson 07]], Step 5, first lie.
 
 **Answer: 2 of 3 lines, with the miss named and routed. That is a good sheet: the miss is information, not damage.**
 
@@ -95,7 +95,7 @@ Score line by line. Line one correct. Line two correct. Line three wrong: null s
 
 Score the repair. The guard narrows existence before the read, so the flagged `number | undefined` becomes usable `number` inside. No assertion, no invented default. Full marks on verdict, message and repair lines.
 
-**Answer: full marks, and the repair is the exact pattern lesson 15, Step 3 prescribes.**
+**Answer: full marks, and the repair is the exact pattern [[languages/14-typescript/15-tooling-emit-and-testing|lesson 15]], Step 3 prescribes.**
 
 ## Worked example 3: scoring the Set C translation
 <!-- bite: cc37f052-602e-43cd-9a76-d02d3ae64574 -->
@@ -116,9 +116,9 @@ Look at the project as the solutions leave it: unchanged. The exercises graded t
 ## The TypeScript in this lesson
 <!-- bite: a7153303-f5a1-46e3-a0d3-b96d01e99e4a -->
 
-1. Set A verdicts restate lessons 03, 05, 07 and 09: widening, excess, survivors, empty-call never.
-2. Set B repairs restate lessons 06, 07 and 15: narrow, fix the literal, guard the flagged read, condition the write.
-3. Set C translation restates lessons 05, 06, 11 and 14: tag union, Partial to required, declaration honesty.
+1. Set A verdicts restate [[languages/14-typescript/03-basic-types-and-inference|lesson 03]], [[languages/14-typescript/05-objects-interfaces-and-type-aliases|lesson 05]], [[languages/14-typescript/07-narrowing-and-control-flow|lesson 07]] and [[languages/14-typescript/09-generics|lesson 09]]: widening, excess, survivors, empty-call never.
+2. Set B repairs restate [[languages/14-typescript/06-unions-literals-and-null|lesson 06]], [[languages/14-typescript/07-narrowing-and-control-flow|lesson 07]] and [[languages/14-typescript/15-tooling-emit-and-testing|lesson 15]]: narrow, fix the literal, guard the flagged read, condition the write.
+3. Set C translation restates [[languages/14-typescript/05-objects-interfaces-and-type-aliases|lesson 05]], [[languages/14-typescript/06-unions-literals-and-null|lesson 06]], [[languages/14-typescript/11-utility-types-and-mapped-types|lesson 11]] and [[languages/14-typescript/14-modules-types-and-declaration-files|lesson 14]]: tag union, Partial to required, declaration honesty.
 4. Assertions score only with stated evidence; `!` never scores as a repair.
 5. `noUncheckedIndexedAccess` and `exactOptionalPropertyTypes` refusals score against their flagged probes.
 6. Defensible variants (tag names, interface against alias) keep full marks in Set C only.
@@ -175,7 +175,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Model answer: Miss: predicted only the object shape survives. Mechanism: typeof null is object, so null survives until a null test removes it. Revisit lesson 07, Step 5, and re-attempt with fresh values.
+   Model answer: Miss: predicted only the object shape survives. Mechanism: typeof null is object, so null survives until a null test removes it. Revisit [[languages/14-typescript/07-narrowing-and-control-flow|lesson 07]], Step 5, and re-attempt with fresh values.
 
    </details>
 
@@ -262,7 +262,7 @@ Close the loop on your own sheets:
 ## Tradeoffs, limits and extensions
 <!-- bite: 78428c36-b66e-4857-a657-bf8875e599b1 -->
 
-Published solutions trade a little suspense for calibration speed: the same compiler answers are available in one sitting, with reasoning attached. The cost is discipline, holding the key closed until sheets exist, which is why lesson 16 built the rule into its steps.
+Published solutions trade a little suspense for calibration speed: the same compiler answers are available in one sitting, with reasoning attached. The cost is discipline, holding the key closed until sheets exist, which is why [[languages/14-typescript/16-practice-exercises|lesson 16]] built the rule into its steps.
 
 Variant tolerance in Set C is the honest limit of any key. Mechanisms grade exactly; designs grade against their specs. A reader who can state why two different designs both satisfy a spec has understood the subject better than one who memorised the key's design.
 
@@ -302,5 +302,5 @@ menu-card/
 <!-- bite: 36fc0f9a-738c-4ef8-a065-4d408a6013cf -->
 
 - **Level:** Intermediate → Advanced. **Covers:** worked solutions for every prediction, repair and design exercise, scored line by line, with misses routed to their parent lessons and defensible variants marked.
-- **Verified with tsc:** every compiles/refused claim in this lesson comes from that run (probes: Set A and B verdicts restate the cited probes verbatim (cases2/literal_widen_type.ts, cases/width_fresh.ts, cases2/typeof_object_narrow.ts, cases4/first_eq_undef.ts, cases2/noUnchecked_flag.ts, cases2/exact_optional_flag.ts); Set C translations restate lessons 05, 06, 11 and 14 designs). TypeScript 5.9.3 from a local `node_modules/typescript` copy, Node v26.13.1 (`tsc --version` printed `Version 5.9.3`), scratch files in `/tmp/opencode/tsprobe/` run with `--strict --target es2022 --module esnext --moduleResolution bundler --noEmit --skipLibCheck` unless the lesson names another flag.
-- *Source: [reference] — the probe runs of lessons 02 to 15, exercised in lesson 16 and scored here.*
+- **Verified with tsc:** every compiles/refused claim in this lesson comes from that run (probes: Set A and B verdicts restate the cited probes verbatim (cases2/literal_widen_type.ts, cases/width_fresh.ts, cases2/typeof_object_narrow.ts, cases4/first_eq_undef.ts, cases2/noUnchecked_flag.ts, cases2/exact_optional_flag.ts); Set C translations restate [[languages/14-typescript/05-objects-interfaces-and-type-aliases|lesson 05]], [[languages/14-typescript/06-unions-literals-and-null|lesson 06]], [[languages/14-typescript/11-utility-types-and-mapped-types|lesson 11]] and [[languages/14-typescript/14-modules-types-and-declaration-files|lesson 14]] designs). TypeScript 5.9.3 from a local `node_modules/typescript` copy, Node v26.13.1 (`tsc --version` printed `Version 5.9.3`), scratch files in `/tmp/opencode/tsprobe/` run with `--strict --target es2022 --module esnext --moduleResolution bundler --noEmit --skipLibCheck` unless the lesson names another flag.
+- *Source: [reference] — the probe runs of [[languages/14-typescript/02-why-types-what-ts-adds|lesson 02]] to [[languages/14-typescript/15-tooling-emit-and-testing|lesson 15]], exercised in [[languages/14-typescript/16-practice-exercises|lesson 16]] and scored here.*

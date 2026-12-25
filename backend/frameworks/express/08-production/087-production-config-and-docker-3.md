@@ -336,4 +336,4 @@ But it runs one copy of the API. Load Testing 2 found that copy's ceiling, and w
 ## About this lesson
 <!-- bite: b61a8f3b-3d33-47e1-a266-a9da1dacbe48 -->
 
-**Level:** Advanced. Lesson 87, part 3 of 3 on production config and Docker, in [[backend/frameworks/express/index|Express]]. Covers a Compose file with health checks, start-up order, migrations that gate the app, internal-only ports, shared settings, volumes, object storage for photos, certificates as mounted secrets, and running and testing the whole system. Split from the single "Production Config and Docker" lesson on 2026-12-10.
+**Level:** Advanced. Part 3 of 3 on production config and Docker, in [[backend/frameworks/express/index|Express]]. Covers a Compose file with health checks, start-up order, migrations that gate the app, internal-only ports, shared settings, volumes, object storage for photos, certificates as mounted secrets, and running and testing the whole system. Split from the single "Production Config and Docker" lesson on 2026-12-10.

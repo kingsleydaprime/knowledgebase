@@ -1003,4 +1003,4 @@ We'd like to do more things this way: send a receipt, make photos smaller, check
 <!-- bite: a82c42fa-f02a-42cb-82a5-cacabf7e740a -->
 
 - **Run:** 2026-12-24, on Spring Boot 4.2.1, Java 21.0.13 and PostgreSQL 18.6. All tests pass, and every line of the table under "Trying it" was done with the running app. Okada Riders is made up, and `tools/FakeOkada.java` plays its part. The long waits were only tested with a clock that the test moves. We broke it on purpose three times (status and news in two transactions, no giving up, waits without a top), and the tests noticed each one.
-- **Level:** Advanced. Lesson 40, part 3 of 3 on payments and webhooks, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers writing news down in the same transaction, sending it in the background with growing waits, `SKIP LOCKED` with a lease, and signatures that include the time.
+- **Level:** Advanced. Part 3 of 3 on payments and webhooks, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers writing news down in the same transaction, sending it in the background with growing waits, `SKIP LOCKED` with a lease, and signatures that include the time.

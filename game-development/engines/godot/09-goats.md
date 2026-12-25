@@ -9,7 +9,7 @@ id: 3668ad1b-3580-4af4-ad57-79ea265abc4e
 ## Before you start
 <!-- bite: afbf0f38-b796-4721-9b9b-797869356adb -->
 
-You have lesson 08's project: animated Ada on the tile level, camera following. The level file already marks where everything goes: `G` at tile $(15, 7)$ is the goat's roof, and the six `*` cells are puff-puff.
+You have [[game-development/engines/godot/08-sprites-and-animation|lesson 08]]'s project: animated Ada on the tile level, camera following. The level file already marks where everything goes: `G` at tile $(15, 7)$ is the goat's roof, and the six `*` cells are puff-puff.
 
 After this lesson you will be able to:
 
@@ -326,5 +326,5 @@ You're done when the goat patrols, chases, stops at its gap, dies to a stomp wit
 <!-- bite: cee6fc1a-ddfd-44ee-b4a7-9610993219b0 -->
 
 - **Not run yet:** written from memory of Godot 4 and not run in the editor, so menu names may differ a little between versions. The goat speeds, notice distances and stomp rule are the shared ones asserted by `scripts/diagrams/gamedev.py`.
-- **Level:** beginner. Lesson 09 of [[game-development/engines/godot/index|Godot]].
+- **Level:** beginner. Part of [[game-development/engines/godot/index|Godot]].
 - **Written:** 2026-12-12.

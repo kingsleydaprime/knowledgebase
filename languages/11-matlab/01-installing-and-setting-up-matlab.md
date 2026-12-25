@@ -156,7 +156,7 @@ Save it (`Ctrl+S`, macOS `Cmd+S`), then run it by typing its name, without `.m`,
 hello
 ```
 
-It should print `Hello from MATLAB` and then `y = 10`, and leave `x` and `y` in the Workspace. The Editor's **Run** button does the same. Lesson 02 is about these files.
+It should print `Hello from MATLAB` and then `y = 10`, and leave `x` and `y` in the Workspace. The Editor's **Run** button does the same. [[languages/11-matlab/02-m-files|Lesson 02]] is about these files.
 
 **Done when** `hello` prints both lines, and `hello.m` shows in the Current Folder.
 
@@ -370,7 +370,7 @@ mtable/
 └── hello.m                 ← lesson 01: a first script, run by typing hello
 ```
 
-The tour typing lives only in the Workspace until lesson 02 saves it as `build_table.m`.
+The tour typing lives only in the Workspace until [[languages/11-matlab/02-m-files|lesson 02]] saves it as `build_table.m`.
 
 ## Tradeoffs, limits and extensions
 <!-- bite: a0e42bfe-dc35-4a3a-8b8f-cfdfbc3f4df8 -->

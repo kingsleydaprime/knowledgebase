@@ -20,7 +20,7 @@ After this lesson you will be able to:
 ## What the Node runtime is
 <!-- bite: 43684ccd-cc3f-4dd8-9ef2-c3cafb0b04c7 -->
 
-Lesson 16's model had one macrotask queue. Node's real loop is a cycle of named phases with different kinds of callbacks in each, plus its own urgent queues. Your JavaScript still runs one callback at a time on the main thread — a blocking loop blocks everything, measured below. What Node adds around that thread: a poll phase where file and network completions land, timers and check phases with distinct eligibility rules, a `process.nextTick` queue, and a thread pool (libuv) that executes file I/O and cryptographic work off the main thread and delivers results back as callbacks. The browser shares the microtask drain; the phase machinery is Node's own.
+[[languages/13-javascript/16-the-event-loop|Lesson 16]]'s model had one macrotask queue. Node's real loop is a cycle of named phases with different kinds of callbacks in each, plus its own urgent queues. Your JavaScript still runs one callback at a time on the main thread — a blocking loop blocks everything, measured below. What Node adds around that thread: a poll phase where file and network completions land, timers and check phases with distinct eligibility rules, a `process.nextTick` queue, and a thread pool (libuv) that executes file I/O and cryptographic work off the main thread and delivers results back as callbacks. The browser shares the microtask drain; the phase machinery is Node's own.
 
 ## Think of it like this
 <!-- bite: ad396e24-a927-4ad5-acaa-a2769587216e -->
@@ -77,7 +77,7 @@ setImmediate inside fs
 timeout 0 inside fs
 ```
 
-Reading it as phases: the top-level pair runs in whichever of the timers or check phases the first iteration reaches with work ready — hence both orders on different runs, stated plainly rather than smoothed. The fs callback runs in poll. From inside poll, the urgent queues drain first (nextTick, then the promise callback — lesson 16's table), then the loop proceeds to check, where the immediate runs in this same iteration, while the zero timer waits for the timers phase of the next iteration. That is why, inside I/O, immediate beat zero timer on every measured run.
+Reading it as phases: the top-level pair runs in whichever of the timers or check phases the first iteration reaches with work ready — hence both orders on different runs, stated plainly rather than smoothed. The fs callback runs in poll. From inside poll, the urgent queues drain first (nextTick, then the promise callback — [[languages/13-javascript/16-the-event-loop|lesson 16]]'s table), then the loop proceeds to check, where the immediate runs in this same iteration, while the zero timer waits for the timers phase of the next iteration. That is why, inside I/O, immediate beat zero timer on every measured run.
 
 **Done when** you can place each of the six lines in a phase or drain, and say which pair is unordered at top level.
 
@@ -174,7 +174,7 @@ Three measured endings from this lesson's probes:
 | Explicit exit | `process.exit(3)` after a log line | 3 (the line after it never prints) |
 | Uncaught throw | `throw new Error("uncaught")` unhandled | 1, with the stack trace printed |
 
-Lesson 17's unhandled rejection lands in the third row (exit 1). `process.exit(n)` stops the process at once with code `n`, skipping pending callbacks — a deliberate tool for CLI endings, and a way to strand queued work if used carelessly mid-flight. Shell scripts and task runners read these codes; a program that ends 0 while having failed to do its work is lying to them.
+[[languages/13-javascript/17-promises-and-async-await|Lesson 17]]'s unhandled rejection lands in the third row (exit 1). `process.exit(n)` stops the process at once with code `n`, skipping pending callbacks — a deliberate tool for CLI endings, and a way to strand queued work if used carelessly mid-flight. Shell scripts and task runners read these codes; a program that ends 0 while having failed to do its work is lying to them.
 
 **Answer:** success, deliberate exit, and failure are three different numbers; know which one yours ends with and why.
 
@@ -208,7 +208,7 @@ An interval re-queues itself as a macrotask each firing until cleared; the clear
 
 1. **Loop phases**: Timers (due `setTimeout` callbacks), poll (I/O completions including `fs` and pool results), check (`setImmediate`), and close callbacks, cycled with urgent-queue drains between.
 2. **`setImmediate(fn)`**: This schedules into check. Inside an I/O callback it beat a zero timer on every measured run; at top level against a zero timer the order varied.
-3. **`process.nextTick(fn)`**: This is Node's urgent queue, ordered against microtasks per lesson 16's measured table — context decides, version recorded.
+3. **`process.nextTick(fn)`**: This is Node's urgent queue, ordered against microtasks per [[languages/13-javascript/16-the-event-loop|lesson 16]]'s measured table — context decides, version recorded.
 4. **`process.argv` / `process.versions`**: These expose invocation arguments (user args from index 2) and runtime version facts.
 5. **`process.exit(code)`**: This ends the process now with the given code, abandoning pending callbacks. Normal completion is `0`; uncaught failure is `1`.
 6. **Thread pool offload**: `fs` operations and `crypto.pbkdf2` run on libuv pool threads and return via poll; the main thread stays free to walk its round.
@@ -219,7 +219,7 @@ An interval re-queues itself as a macrotask each firing until cleared; the clear
 1. **Building on top-level timer-versus-immediate order.** Identical runs printed both orders. Inside I/O callbacks the immediate won consistently — use contexts whose order was measured, or none.
 2. **Blocking the main thread and blaming timers.** A 250 ms sync loop delayed a due timer by 250 ms, measured. Long synchronous work is queueing delay for everything.
 3. **Assuming async APIs run on the main thread.** Pool work (files, hashing) runs elsewhere and rejoins via poll; only orchestration is main-thread.
-4. **Quoting nextTick order as a universal.** Lesson 16's table: it depends where scheduled, including the ES-module top-level exception on the recorded Node.
+4. **Quoting nextTick order as a universal.** [[languages/13-javascript/16-the-event-loop|Lesson 16]]'s table: it depends where scheduled, including the ES-module top-level exception on the recorded Node.
 5. **Ending processes with the wrong code.** `process.exit(3)` measured 3; uncaught failures end 1. Scripts that only finish "without error text" but exit 1 break their callers.
 6. **Leaking intervals.** An uncleared `setInterval` keeps the loop — and the process — alive indefinitely. Clear handles you create.
 
@@ -353,7 +353,7 @@ Write `20-phases.mjs` from Step 1, run it five times, and record the orders. The
 ## Tradeoffs, limits and extensions
 <!-- bite: b1c3d40f-9dd1-4752-8fba-1ebf5ab1b75f -->
 
-Node's phase loop trades the browser's single-queue simplicity for systems observability: I/O, timers and immediates each have a named home, and heavy work leaves the main thread to a pool. The costs measured here are the ones to respect: top-level order between some phases is genuinely unordered, the main thread remains one-at-a-time, and urgent-queue order against nextTick is context-shaped. Lesson 21 gathers these runtime traps with the language ones; the Express course builds servers on exactly this round.
+Node's phase loop trades the browser's single-queue simplicity for systems observability: I/O, timers and immediates each have a named home, and heavy work leaves the main thread to a pool. The costs measured here are the ones to respect: top-level order between some phases is genuinely unordered, the main thread remains one-at-a-time, and urgent-queue order against nextTick is context-shaped. [[languages/13-javascript/21-the-caveats-collected|Lesson 21]] gathers these runtime traps with the language ones; the Express course builds servers on exactly this round.
 
 ## Before moving on
 <!-- bite: f584b56e-7737-420e-bb9d-c7d2ce91440c -->
@@ -373,5 +373,5 @@ Node's phase loop trades the browser's single-queue simplicity for systems obser
 ## About this lesson
 <!-- bite: 403e021b-40bd-4ba3-8591-31d8f67ec1cd -->
 
-- **Level:** Advanced. Lesson 20 of [[languages/13-javascript/index|JavaScript]]: Node's loop phases measured, main-thread blocking quantified, thread-pool offload, argv and versions, and exit codes.
+- **Level:** Advanced. Part of [[languages/13-javascript/index|JavaScript]]: Node's loop phases measured, main-thread blocking quantified, thread-pool offload, argv and versions, and exit codes.
 - Every ordering and exit claim here was run repeatedly on the authoring machine's recorded Node `v26.13.1` before printing, including the five-run reversals noted. Phase internals beyond the measured placements are named as the loop's structure, not as timed guarantees. Run `node --version` where you work, record it, and run the same files against that record.

@@ -9,7 +9,7 @@ id: 95e1c44f-dc0a-4871-85c5-00b58d9ee662
 ## Before you start
 <!-- bite: ce0097a8-3326-47a2-9ab9-f313611816d1 -->
 
-You should be able to follow calls and closures from [[languages/13-javascript/09-functions-scope-and-closures|09 — Functions, Scope and Closures]] and generator unwinding from [[languages/13-javascript/13-symbols-iterators-and-generators|13 — Symbols, Iterators and Generators]]. Lesson 17 shows the promise version of this unwinding.
+You should be able to follow calls and closures from [[languages/13-javascript/09-functions-scope-and-closures|09 — Functions, Scope and Closures]] and generator unwinding from [[languages/13-javascript/13-symbols-iterators-and-generators|13 — Symbols, Iterators and Generators]]. [[languages/13-javascript/17-promises-and-async-await|Lesson 17]] shows the promise version of this unwinding.
 
 After this lesson you will be able to:
 
@@ -61,7 +61,7 @@ SyntaxError
 RangeError Invalid array length
 ```
 
-The kinds you will meet daily: `Error` (general), `TypeError` (wrong kind of operation or value, such as reading a property of `null`), `ReferenceError` (the dead zone and undeclared reads of lessons 03 and 10), `SyntaxError` (unparsable text, here from `JSON.parse`), `RangeError` (a value outside its allowed range, here a negative array length), and `URIError` (malformed URI escapes, measured in writing from `decodeURIComponent("%")`). All are `instanceof Error`. The stack's first line for a thrown `Error("boom")` read `Error: boom` when measured; stack formats are engine text, useful to humans and unfit for parsers.
+The kinds you will meet daily: `Error` (general), `TypeError` (wrong kind of operation or value, such as reading a property of `null`), `ReferenceError` (the dead zone and undeclared reads of [[languages/13-javascript/03-variables-hoisting-and-the-tdz|lesson 03]] and [[languages/13-javascript/10-this-and-arrow-functions|lesson 10]]), `SyntaxError` (unparsable text, here from `JSON.parse`), `RangeError` (a value outside its allowed range, here a negative array length), and `URIError` (malformed URI escapes, measured in writing from `decodeURIComponent("%")`). All are `instanceof Error`. The stack's first line for a thrown `Error("boom")` read `Error: boom` when measured; stack formats are engine text, useful to humans and unfit for parsers.
 
 **Done when** you can name the kind for each of the four failures above from its cause alone.
 
@@ -122,7 +122,7 @@ cleanup ran, closed = true
 caller sees work failed
 ```
 
-Nothing is caught inside `withResource`, yet its `finally` ran before the caller caught the error. This is the pattern generators in lesson 13 also used: put per-attempt cleanup in `finally`, let the failure continue to whoever can handle it. The discipline is to keep `finally` free of `return` and `throw` unless replacement is the deliberate intent.
+Nothing is caught inside `withResource`, yet its `finally` ran before the caller caught the error. This is the pattern generators in [[languages/13-javascript/13-symbols-iterators-and-generators|lesson 13]] also used: put per-attempt cleanup in `finally`, let the failure continue to whoever can handle it. The discipline is to keep `finally` free of `return` and `throw` unless replacement is the deliberate intent.
 
 **Done when** you can explain why "cleanup ran" prints before "caller sees", although the throw originated inside.
 
@@ -165,7 +165,7 @@ console.log(ae.name, ae.code, ae instanceof Error, ae instanceof AppError);
 AppError 400 true true
 ```
 
-Extending `Error` (lesson 12's machinery, unchanged) gives a named, coded failure that is still `instanceof Error` for generic catch blocks, and `instanceof AppError` for specific handling. Setting `name` explicitly keeps printed stacks honest, since the inherited name would otherwise read `Error`.
+Extending `Error` ([[languages/13-javascript/12-classes|lesson 12]]'s machinery, unchanged) gives a named, coded failure that is still `instanceof Error` for generic catch blocks, and `instanceof AppError` for specific handling. Setting `name` explicitly keeps printed stacks honest, since the inherited name would otherwise read `Error`.
 
 **Answer:** custom kinds exist so catch blocks can route by type; the `instanceof Error` guarantee keeps them visible to generic handlers.
 
@@ -194,7 +194,7 @@ The language permits throwing strings and numbers, and `catch` receives them unc
 1. **`throw value`**: This begins unwinding with any value. Throwing `new Error(...)` objects is the convention that carries evidence.
 2. **`try { ... } catch (e) { ... }`**: This handles a thrown value unwinding through it. `e.name` and `e.message` read the failure's identity and text.
 3. **`finally { ... }`**: This runs on every exit path. `return` or `throw` inside it replaces the pending outcome — use it only deliberately.
-4. **`instanceof Error` / `instanceof TypeError`**: These test the error's family chain (lesson 11). All built-in kinds are `Error` instances.
+4. **`instanceof Error` / `instanceof TypeError`**: These test the error's family chain ([[languages/13-javascript/11-prototypes-and-inheritance|lesson 11]]). All built-in kinds are `Error` instances.
 5. **`new Error(message, { cause })`**: This attaches an underlying failure as `e.cause` when translating errors.
 6. **`class AppError extends Error`**: This defines a routable custom kind while remaining an `Error` for generic handling.
 
@@ -206,7 +206,7 @@ The language permits throwing strings and numbers, and `catch` receives them unc
 3. **Throwing bare strings or numbers in library code.** Callers checking `instanceof Error` and stacks will miss them. Throw error objects.
 4. **Testing error kinds by message text.** Messages are human text, here and everywhere; route by `instanceof` and `name`, never by matching strings.
 5. **Assuming a missing stack is a bug.** `stack` text is engine-shaped and line-shaped. Print it for humans; never parse it for logic.
-6. **Forgetting the no-handler destination.** An unwinding that reaches the top stops the program (in Node, exit code 1 with the trace printed — lesson 20 measures it). Throwing is a promise that someone above can handle it.
+6. **Forgetting the no-handler destination.** An unwinding that reaches the top stops the program (in Node, exit code 1 with the trace printed — [[languages/13-javascript/20-the-runtime-how-node-runs-your-code|lesson 20]] measures it). Throwing is a promise that someone above can handle it.
 
 ## Check your understanding
 <!-- bite: 210cf617-1267-4657-aea0-0832f1b88bb1 -->
@@ -338,7 +338,7 @@ Write `14-cleanup.mjs`: a function that "opens" a flag, throws midway, and close
 ## Tradeoffs, limits and extensions
 <!-- bite: 3d69e00f-ed6d-4db9-b81e-6711cd5b0b8b -->
 
-Exceptions trade checked plumbing for unwinding: failure paths stay out of the success code, at the price of invisible control flow and the `finally` replacement power. The disciplines that keep it safe are in this lesson: throw evidence-carrying objects, translate with `cause`, clean up in `finally` without replacing, and always know who above catches. Lesson 17 replays the same unwinding for rejected promises, where an unhandled rejection stops a Node program just as surely.
+Exceptions trade checked plumbing for unwinding: failure paths stay out of the success code, at the price of invisible control flow and the `finally` replacement power. The disciplines that keep it safe are in this lesson: throw evidence-carrying objects, translate with `cause`, clean up in `finally` without replacing, and always know who above catches. [[languages/13-javascript/17-promises-and-async-await|Lesson 17]] replays the same unwinding for rejected promises, where an unhandled rejection stops a Node program just as surely.
 
 ## Before moving on
 <!-- bite: ab126d55-433d-4ac3-aec3-7d649223b138 -->
@@ -357,5 +357,5 @@ Exceptions trade checked plumbing for unwinding: failure paths stay out of the s
 ## About this lesson
 <!-- bite: 582eb46d-ac4b-41f4-9eeb-473a0a4da6b0 -->
 
-- **Level:** Intermediate. Lesson 14 of [[languages/13-javascript/index|JavaScript]]: throwing and unwinding, the built-in kinds, `finally` replacement, `cause` chains, and custom error classes.
+- **Level:** Intermediate. Part of [[languages/13-javascript/index|JavaScript]]: throwing and unwinding, the built-in kinds, `finally` replacement, `cause` chains, and custom error classes.
 - Every output here was run on the authoring machine's recorded Node before printing. Run `node --version` where you work, record it, and run the same files against that record.

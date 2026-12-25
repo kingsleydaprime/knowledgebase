@@ -14,7 +14,7 @@ By the end of this lesson you can:
 - say in your own words what an operating system is for;
 - name the route through this subject, from organisation to memory, files, and putting it together;
 - say what you will have done by the end: explain how programs share a machine, get private memory, and save data safely;
-- say what to have ready before lesson 01: nothing beyond the lesson itself.
+- say what to have ready before [[os/01-what-an-os-is|lesson 01]]: nothing beyond the lesson itself.
 
 ## What an operating system is
 <!-- bite: ce402de9-a14f-48b6-a7d2-a4076d77cdc3 -->

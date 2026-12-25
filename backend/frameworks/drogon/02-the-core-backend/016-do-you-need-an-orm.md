@@ -279,4 +279,4 @@ You have two doors and a rule for choosing between them. What's left is running 
 <!-- bite: dec54be4-0e03-4757-ba12-60ee50fba5d2 -->
 
 - **Not run yet:** written on 2026-12-22 from the Drogon 1.9 source (`CoroMapper.h`). Check that `increment` with a guard returns $1$, then $0$, that the generated namespace is `drogon_model::mama_put`, and that an `int` sent for a `bigint` is refused. The sorting is asserted in `scripts/diagrams/backend_orm.py`.
-- **Level:** Intermediate. Lesson 016 of [[backend/frameworks/drogon/index|Drogon]]. Covers `DbClient` against `CoroMapper`, generated models, the last plate through both, and sorting queries between them.
+- **Level:** Intermediate. Part of [[backend/frameworks/drogon/index|Drogon]]. Covers `DbClient` against `CoroMapper`, generated models, the last plate through both, and sorting queries between them.

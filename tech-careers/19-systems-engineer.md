@@ -26,7 +26,7 @@ A power plant, a telecoms network, an airport: thousands of parts built by diffe
 
 Specialists go deep on one part. The systems engineer goes wide: they own the **requirements** (what the whole must do), the **interfaces** (how the parts connect), the **trade-offs** (which option is best overall), and the **testing** (does the finished whole meet the need?). That's why systems engineers call themselves the "engineer of engineers": the other engineers build the parts, and the systems engineer makes their work fit together.
 
-**A warning about the title**: in IT job adverts, "systems engineer" often means a systems administrator (lesson 11): someone who looks after servers. That's a different job. Read the advert.
+**A warning about the title**: in IT job adverts, "systems engineer" often means a systems administrator ([[tech-careers/11-devops-cloud-platform-and-sre|lesson 11]]): someone who looks after servers. That's a different job. Read the advert.
 
 ## The loop a systems engineer runs
 <!-- bite: 41087963-2591-41da-8d1f-5bb20953ee61 -->
@@ -112,10 +112,10 @@ Learn them in the order the picture shows; the next part lists each one with its
 
 **Where a Systems Engineering degree leads in tech:**
 
-1. **Software and data**: operations research and modelling lead naturally into data science (lesson 06) and analytics; systems thinking helps in architecture.
+1. **Software and data**: operations research and modelling lead naturally into data science ([[tech-careers/06-data-scientist|lesson 06]]) and analytics; systems thinking helps in architecture.
 2. **Operations and supply chain**: logistics, planning and optimisation at large companies.
 3. **Reliability and quality**: in manufacturing, energy and telecoms.
-4. **Product and project management** (lesson 15): seeing the whole and getting teams to agree is most of that job.
+4. **Product and project management** ([[tech-careers/15-ai-product-manager|lesson 15]]): seeing the whole and getting teams to agree is most of that job.
 
 ## 4. How people get in: the proof
 <!-- bite: db348ee1-9659-42ae-8202-645e7337051f -->
@@ -131,7 +131,7 @@ Learn them in the order the picture shows; the next part lists each one with its
 
 **Where the jobs are locally**: oil and gas, power (generation and distribution companies), telecoms, banking operations, manufacturing and logistics all run big systems where planning, reliability and optimisation matter. Consulting firms hire for operations and process work too.
 
-**In tech, the degree is a strength if you add a skill**: pair it with programming and data (lessons 02 and 06), and the systems tools (optimisation, simulation, modelling) set you apart from people who only know one.
+**In tech, the degree is a strength if you add a skill**: pair it with programming and data ([[tech-careers/02-software-engineer|lesson 02]] and [[tech-careers/06-data-scientist|lesson 06]]), and the systems tools (optimisation, simulation, modelling) set you apart from people who only know one.
 
 We haven't found a reliable source for Nigerian systems engineering salaries, so this lesson doesn't quote one.
 
@@ -149,7 +149,7 @@ We haven't found a reliable source for Nigerian systems engineering salaries, so
 1. <!-- q: mcq id="0aa4e1bc" -->
    A job advert for a "Systems Engineer" lists: install Windows servers, manage user accounts, apply patches. Which job is this really?
 
-   - [x] a systems administrator (lesson 11)
+   - [x] a systems administrator ([[tech-careers/11-devops-cloud-platform-and-sre|lesson 11]])
    - [ ] a systems engineer who owns a whole complex system
    - [ ] a robotics engineer
    - [ ] a chip engineer
@@ -214,7 +214,7 @@ You can explain what a systems engineer does and spot the IT use of the title, d
 ## About this lesson
 <!-- bite: 47e9300c-fbcb-46f0-b646-d3c552dbbb9d -->
 
-- **Level:** beginner. Lesson 19 of [[tech-careers/index|Tech Careers]].
+- **Level:** beginner. Part of [[tech-careers/index|Tech Careers]].
 - **Sources:** US Bureau of Labor Statistics, [*Occupational Outlook Handbook*: Industrial Engineers](https://www.bls.gov/ooh/architecture-and-engineering/industrial-engineers.htm), 2025–35 edition (12%; all engineers 8%; all occupations 3%). Checked 2026-12-09.
 - **Not checked:** Nigerian salary figures; none quoted. There's no official count of systems engineers; industrial engineers are the closest BLS group, not the same job.
 - **Pictures:** made by `scripts/diagrams/careers.py`; the normal day is an illustration, not survey data.

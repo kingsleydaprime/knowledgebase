@@ -23,19 +23,19 @@ After this lesson you will be able to:
 
 Prolog is the language built for logic programming. A program is clauses ending in a full stop: a **fact** such as `parent(ann, ben).`, or a **rule** using `:-` ("if") such as `ancestor(X, Y) :- parent(X, Y).` Variables start with a capital letter; constants and predicates are lowercase. A **query** starts with `?-`, and the system searches for a proof, printing `true` with the variable bindings, or `false` when no proof exists. Pressing `;` asks for the next answer by backtracking.
 
-One honesty point before anything is traced: no Prolog engine is installed or required for this lesson. The traces below are written in Prolog's shapes, but every answer was produced by the Python goal-directed simulator from lesson 04, run on the same clauses. Where the lesson shows code you can run, it is that simulator — Prolog-shaped syntax, Python underneath.
+One honesty point before anything is traced: no Prolog engine is installed or required for this lesson. The traces below are written in Prolog's shapes, but every answer was produced by the Python goal-directed simulator from [[artificial-intelligence/06-logic-and-knowledge/04-logic-programming|lesson 04]], run on the same clauses. Where the lesson shows code you can run, it is that simulator — Prolog-shaped syntax, Python underneath.
 
 ## Think of it like this
 <!-- bite: 671c5813-33fe-4a48-a0dc-e8963b41ea36 -->
 
-Think of the family program as a very literal-minded clerk with a card index. Ask “is ann an ancestor of dee?” and the clerk tries each card rule in order, filling in names as cards specify, filing a failed card and returning to the last choice point — exactly your hand traces from lesson 04, only tireless and fast.
+Think of the family program as a very literal-minded clerk with a card index. Ask “is ann an ancestor of dee?” and the clerk tries each card rule in order, filling in names as cards specify, filing a failed card and returning to the last choice point — exactly your hand traces from [[artificial-intelligence/06-logic-and-knowledge/04-logic-programming|lesson 04]], only tireless and fast.
 
 **Where the analogy stops working.** A clerk can be told “just give me the first answer”. Prolog's `;` can too, but only by *stopping* the search — later answers exist logically whether or not anyone prints them. Confusing “the search stopped” with “no more answers” is the classic Prolog misreading.
 
 ## Syntax: facts, rules, queries
 <!-- bite: d32bef2a-8ab6-423d-9977-7d4975d28efe -->
 
-The family program of lesson 04, in Prolog:
+The family program of [[artificial-intelligence/06-logic-and-knowledge/04-logic-programming|lesson 04]], in Prolog:
 
 ```prolog
 parent(ann, ben).
@@ -75,7 +75,7 @@ The Prolog-shaped trace of that query:
 
 Follow the search. Rule 1 answers from the facts first: Who = ben, then Who = cy. Press `;` (backtrack): rule 2 with $Z$ = ben gives dee, then eli; with $Z$ = cy gives fay; then the search is exhausted.
 
-**Answer: ben, cy, dee, eli, fay — in that order.** The clauses define the set; the order of clauses and the depth-first search define the sequence. The simulator of lesson 04 prints the identical list, because it runs the identical search.
+**Answer: ben, cy, dee, eli, fay — in that order.** The clauses define the set; the order of clauses and the depth-first search define the sequence. The simulator of [[artificial-intelligence/06-logic-and-knowledge/04-logic-programming|lesson 04]] prints the identical list, because it runs the identical search.
 
 ## Seeing example 2
 <!-- bite: 8ff63bb5-55c2-4d2c-a22e-30ef11ed6349 -->
@@ -122,7 +122,7 @@ member(X, [_ | Xs]) :- member(X, Xs).
 ## Prolog-shaped traces, Python underneath
 <!-- bite: 0a8a24c8-962e-4f60-b88f-e9b8cd2a1103 -->
 
-Here is the runnable stand-in: the goal-directed simulator of lesson 04, unchanged in method. It knows nothing of Prolog syntax; it runs the same clauses and the same depth-first search, which is why its answers can be compared line by line with the traces above. Save it as `sld.py` and run `python3 sld.py`.
+Here is the runnable stand-in: the goal-directed simulator of [[artificial-intelligence/06-logic-and-knowledge/04-logic-programming|lesson 04]], unchanged in method. It knows nothing of Prolog syntax; it runs the same clauses and the same depth-first search, which is why its answers can be compared line by line with the traces above. Save it as `sld.py` and run `python3 sld.py`.
 
 ```python
 CLAUSES = [
@@ -387,6 +387,6 @@ Recap: Prolog programs are Horn clauses ending in full stops; queries search dep
 ## About this lesson
 <!-- bite: 6eb95f00-93dc-463a-b388-2e4d5affd11c -->
 
-**Level:** introductory to intermediate. Lesson 5 of section 06 (logic and knowledge). It covers Prolog facts, rules and queries, hand traces of the family program, variable queries and backtracking answer order, `append` and `member` recursion, and an honest runnable stand-in: no Prolog engine is installed or required, and the Python goal-directed simulator from lesson 04 produces every printed answer.
+**Level:** introductory to intermediate. Lesson 5 of section 06 (logic and knowledge). It covers Prolog facts, rules and queries, hand traces of the family program, variable queries and backtracking answer order, `append` and `member` recursion, and an honest runnable stand-in: no Prolog engine is installed or required, and the Python goal-directed simulator from [[artificial-intelligence/06-logic-and-knowledge/04-logic-programming|lesson 04]] produces every printed answer.
 
 **Source:** planned from the SSG 524 (Automated Reasoning) outline in the [[old-unilag-systems-engineering/index|Old UNILAG Systems Engineering]] course guide. Every trace answer, answer list and quiz answer is computed and asserted by `scripts/diagrams/ai_logic.py`; the simulator was extracted from this lesson and run, and its printed output matches the text.

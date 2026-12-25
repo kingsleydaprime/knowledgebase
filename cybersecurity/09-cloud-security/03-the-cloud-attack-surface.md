@@ -27,7 +27,7 @@ After this lesson you will be able to:
 ## What the cloud attack surface is
 <!-- bite: d72fbfc9-9667-4ca3-b14d-2f9675bfc2af -->
 
-Lessons 1 and 2 said cloud breaches are customer misconfigurations and that identity is the control. This lesson is the *catalogue*: the specific doors attackers try, roughly in order of how often each is the way in. Knowing it is knowing what to check first on your own environment before an attacker does.
+[[cybersecurity/09-cloud-security/01-the-shared-responsibility-model|Lesson 1]] and [[cybersecurity/09-cloud-security/02-identity-is-the-perimeter|lesson 2]] said cloud breaches are customer misconfigurations and that identity is the control. This lesson is the *catalogue*: the specific doors attackers try, roughly in order of how often each is the way in. Knowing it is knowing what to check first on your own environment before an attacker does.
 
 Attackers rarely break the cloud itself — the provider's infrastructure is too well-defended. Instead they walk through a public bucket, a leaked key, an over-broad role, or a server tricked into handing over its own credentials. The dangerous part is how these *compose*: two "medium" problems (an SSRF and a role with bucket access) became the 100-million-record Capital One breach. By the end you'll be able to trace that chain and audit for its links.
 
@@ -47,7 +47,7 @@ Roughly in order of how often each is the initial way in:
 
 1. **Public storage** — a bucket (S3, Blob, GCS) set to public "to make a demo work," then forgotten. The data is reachable at a URL, no exploit needed. Automated scanners hunt these constantly. **This one category has caused more reported cloud breaches than everything else combined.**
 2. **Exposed secrets** — credentials that end up somewhere readable: hardcoded in source and committed, baked into a container image's history, shipped in client-side code, printed in logs, or stored in plaintext in Terraform state. Public Git pushes are scraped within *minutes*.
-3. **Over-permissioned identities** — covered in lesson 2, but it belongs here: a foothold (leaked key, SSRF, vulnerable app) turns into account takeover *because* the role was too broad. The blast radius of any compromise equals the permissions of the thing compromised.
+3. **Over-permissioned identities** — covered in [[cybersecurity/09-cloud-security/02-identity-is-the-perimeter|lesson 2]], but it belongs here: a foothold (leaked key, SSRF, vulnerable app) turns into account takeover *because* the role was too broad. The blast radius of any compromise equals the permissions of the thing compromised.
 
 The defences are the earlier lessons: default-deny public access, kill static keys, least privilege.
 
@@ -77,7 +77,7 @@ The lesson: no single one of these is the whole answer, but any one of them woul
 The rest of the catalogue:
 
 1. **Things that ship open** — a managed database reachable from `0.0.0.0/0`, a default admin password, a debug endpoint exposed.
-2. **Unpatched workloads** — on IaaS *you* patch the OS (lesson 1); forgetting leaves known CVEs open.
+2. **Unpatched workloads** — on IaaS *you* patch the OS ([[cybersecurity/09-cloud-security/01-the-shared-responsibility-model|lesson 1]]); forgetting leaves known CVEs open.
 3. **Supply chain** — a compromised dependency, base image, or CI action running with cloud credentials → [[cybersecurity/08-governance-risk-and-compliance/04-third-party-and-supply-chain-risk|supply-chain risk]].
 4. **Abandoned resources** — a forgotten VM, an old snapshot made public, an unused but still-privileged key. **You can't defend what you've forgotten you have.**
 

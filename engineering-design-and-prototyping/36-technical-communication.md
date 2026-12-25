@@ -22,7 +22,7 @@ After this lesson you will be able to:
 
 A design that nobody understands doesn't get built. Engineers spend a large share of their time explaining: to managers who approve the money, to technicians who make the parts, to users who need instructions, and to examiners who mark the project.
 
-**Technical communication** is presenting technical information so that a specific reader can understand it and act on it. This lesson uses the study desk project (lessons 38 and 39) as the example of something to report.
+**Technical communication** is presenting technical information so that a specific reader can understand it and act on it. This lesson uses the study desk project ([[engineering-design-and-prototyping/38-study-desk-1|lesson 38]] and [[engineering-design-and-prototyping/39-study-desk-2|lesson 39]]) as the example of something to report.
 
 ## Know your audience
 <!-- bite: 7ca8e83a-9d59-4af4-a5f5-c58aba51c380 -->
@@ -86,7 +86,7 @@ The second half of the report covers the design itself, the evidence and the con
 4. **Keep to time,** and rehearse it aloud.
 5. **Expect questions,** and answer honestly: "we didn't test that" beats a guess.
 
-In a design review (lesson 35), the presentation is followed by questions. Record the actions and decisions in the minutes.
+In a design review ([[engineering-design-and-prototyping/35-professional-practice|lesson 35]]), the presentation is followed by questions. Record the actions and decisions in the minutes.
 
 ## Common pitfalls
 <!-- bite: adee1966-c11f-4cf0-aac4-b2b2dd4d037b -->
@@ -188,6 +188,6 @@ You can match a message to its audience, structure a design report, write and il
 
 **Level:** Beginner. **Covers:** audiences, the design report's structure, clear writing, figures and tables, and presentations and design reviews.
 
-**Where it sits:** lesson 36 of 42, in part 9 (making it and working as a professional).
+**Where it sits:** in part 9 (making it and working as a professional).
 
 **Source:** written from general engineering practice, because the SSG 532 lecture notes don't cover communication; it is on the official course outline.

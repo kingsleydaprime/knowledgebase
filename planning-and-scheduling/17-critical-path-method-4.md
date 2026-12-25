@@ -29,7 +29,7 @@ In the forward and backward passes a dummy adds nothing. It just passes an event
 
 Craneburg showed the method on a big network. Does it hold on a small one with a dummy in the middle?
 
-**Formula.** The same event rules as the Craneburg network in lesson 16: forward takes the largest arrival, backward takes the smallest requirement, then read each activity off its two events.
+**Formula.** The same event rules as the Craneburg network in [[planning-and-scheduling/16-critical-path-method-3|lesson 16]]: forward takes the largest arrival, backward takes the smallest requirement, then read each activity off its two events.
 
 **Knowns:** arrows $1$-$2 = 2$, $1$-$3 = 6$, $2$-$3 = 0$ (a dummy), $2$-$4 = 5$ and $3$-$4 = 2$ days.
 
@@ -106,7 +106,7 @@ Two paths tie at **19 days**: 0-1-4-6 $= 4 + 3 + 12$ and 0-1-2-4-6 $= 4 + 0 + 3 
 ## Limits: arrow bookkeeping has its own costs
 <!-- bite: 018dd029-c101-4af2-b86e-4daff8ebb655 -->
 
-- **AOA shows only finish-to-start logic.** Overlaps and finish-ties need the precedence relationships of lessons 12 and 13 on an AON diagram; no event-time pass can draw them.
+- **AOA shows only finish-to-start logic.** Overlaps and finish-ties need the precedence relationships of [[planning-and-scheduling/12-precedence-relationships-1|lesson 12]] and [[planning-and-scheduling/13-precedence-relationships-2|lesson 13]] on an AON diagram; no event-time pass can draw them.
 - **Dummies are a naming cost.** They keep AOA logic correct but add arrows a reader must trace in both passes. Fewer, well-placed dummies beat a thicket.
 - **Event times do not remove the worker question.** Earliest and latest event times still assume resources are available when needed; part 7 revisits that assumption.
 
@@ -164,6 +164,6 @@ You can time a small arrow network through a dummy and test whether an arrow bet
 
 **Level:** Intermediate. **Covers:** a four-event arrow network timed through a dummy, two critical events joined by a non-critical arrow, common pitfalls, the limits of arrow bookkeeping, and worked problems including a sketch.
 
-**Where it sits:** lesson 17 of 43, in part 4 (the critical path method). Part 4 of 5 on CPM.
+**Where it sits:** in part 4 (the critical path method). Part 4 of 5 on CPM.
 
 **Source:** the author's own SSG 513 study notes, section 4. The diagrams come from `scripts/diagrams/planning_scheduling.py`, which also checks every event time. Split from Critical Path Method 3 on 2026-12-16; its sections keep their bite ids and its quiz questions keep their ids. The lesson exercise is Class Exercise 5 (also Assignment 1 Q1), asserted by `class_exercises()`.

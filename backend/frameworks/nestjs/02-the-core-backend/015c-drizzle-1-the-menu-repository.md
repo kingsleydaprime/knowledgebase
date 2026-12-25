@@ -9,7 +9,7 @@ id: 98700fbd-47cc-49a0-85df-f6a836ee713b
 ## Before you start
 <!-- bite: 91e0fcdf-92d2-427d-85be-51fca7be723b -->
 
-You should have the finished project from [[backend/frameworks/nestjs/02-the-core-backend/014-data-with-postgres-3|Data with PostgreSQL 3]] (this detour starts from the `pg` version — if you took the Prisma detour first, your `MenuModule` will say `useClass: PrismaMenuRepository` where Step 6 says `PgMenuRepository`; the swap is identical). Lesson 015's spectrum helps but is not required.
+You should have the finished project from [[backend/frameworks/nestjs/02-the-core-backend/014-data-with-postgres-3|Data with PostgreSQL 3]] (this detour starts from the `pg` version — if you took the Prisma detour first, your `MenuModule` will say `useClass: PrismaMenuRepository` where Step 6 says `PgMenuRepository`; the swap is identical). [[backend/frameworks/nestjs/02-the-core-backend/015-do-you-need-an-orm|Lesson 015]]'s spectrum helps but is not required.
 
 After this lesson you will be able to:
 
@@ -102,7 +102,7 @@ npx drizzle-kit generate
 
 This writes numbered SQL files under `drizzle/`. **Read them.** Diff what it proposes against your migrations 001/002: you will find the tables, columns, defaults and the foreign key — and the `CHECK`s missing, because the schema never claimed to hold them. That diff *is* the lesson Drizzle wants you to learn early: generated migrations are only as complete as the schema you wrote, and reviewing them is not optional.
 
-Do not run `npx drizzle-kit migrate` on this database. The tables exist (your 012 runner made them, with the checks), and applying freshly generated `CREATE TABLE`s over them would fail — or, on an emptier database, quietly create tables without your guards. On a fresh project the flow is generate → read → migrate. Here, generation is for inspection, and migration ownership stays with lesson 012's runner unless you deliberately hand it over, the way 015b Step 4 weighed for Prisma.
+Do not run `npx drizzle-kit migrate` on this database. The tables exist (your 012 runner made them, with the checks), and applying freshly generated `CREATE TABLE`s over them would fail — or, on an emptier database, quietly create tables without your guards. On a fresh project the flow is generate → read → migrate. Here, generation is for inspection, and migration ownership stays with [[backend/frameworks/nestjs/02-the-core-backend/012-data-with-postgres-1|lesson 012]]'s runner unless you deliberately hand it over, the way 015b Step 4 weighed for Prisma.
 
 ## Seeing the shape of it
 <!-- bite: be11f979-d0bb-4846-9b61-df04297be430 -->
@@ -231,7 +231,7 @@ export class DrizzleMenuRepository implements MenuRepository {
 }
 ```
 
-Compare with both predecessors. Against the `pg` version: no placeholders to count, no SQL strings, `returning()` replaces `RETURNING *` + `rows[0]`, and the dynamic-`UPDATE` allow-list from lesson 013 becomes an explicitly built `set` object — same discipline (only sent fields, never client-supplied column names), expressed as typed assignments. Against Prisma: ids arrive as strings, errors arrive as the driver's own (note `err.cause.code` — Drizzle wraps the `pg` error rather than translating it, which is the SQL-near surface showing), and there is no generated client anywhere. The SQL in the log is the SQL you pictured writing.
+Compare with both predecessors. Against the `pg` version: no placeholders to count, no SQL strings, `returning()` replaces `RETURNING *` + `rows[0]`, and the dynamic-`UPDATE` allow-list from [[backend/frameworks/nestjs/02-the-core-backend/013-data-with-postgres-2|lesson 013]] becomes an explicitly built `set` object — same discipline (only sent fields, never client-supplied column names), expressed as typed assignments. Against Prisma: ids arrive as strings, errors arrive as the driver's own (note `err.cause.code` — Drizzle wraps the `pg` error rather than translating it, which is the SQL-near surface showing), and there is no generated client anywhere. The SQL in the log is the SQL you pictured writing.
 
 One guard rail worth knowing: `.set({})` with nothing in it is an error, which is fine — your validation already refuses an empty patch with a 400 (the `ValidationPipe` and DTO rules), so `set` is never empty by the time it gets here.
 
@@ -255,7 +255,7 @@ Restart with `npm run start:dev` and repeat 015a's walk: list, get, create, patc
 1. **`createDb(pool)` beside the service**: the same one-line factory from the Express-shaped version of this detour, kept as a plain function so `DrizzleDb = ReturnType<typeof createDb>` names the db type without a service class in the way. The service builds it once, in its constructor, from the injected pool.
 2. **`typeof dishes.$inferSelect`**: Drizzle derives the row type from the table definition. Change a column in `schema.ts` and `toDish`'s parameter changes with it — schema-checked, no generated files.
 3. **`Partial<{...}>` for `set`**: the update builder wants exactly the fields being changed. Building the object field by field from `changes` keeps "not sent" (`undefined`) out of the statement, instead of relying on the builder to skip it.
-4. **`(err as { cause?: { code?: string } }).cause?.code`**: the `23503` check from lesson 013, one wrapper deeper. Drizzle does not translate driver errors for you; you read the shape it actually throws.
+4. **`(err as { cause?: { code?: string } }).cause?.code`**: the `23503` check from [[backend/frameworks/nestjs/02-the-core-backend/013-data-with-postgres-2|lesson 013]], one wrapper deeper. Drizzle does not translate driver errors for you; you read the shape it actually throws.
 5. **`DrizzleModule` stays out of the main track**: `DatabaseModule` never imports Drizzle. The detour adds one global module to `AppModule` and one provider line — and removing the detour removes exactly those two lines.
 
 ## Your project so far
@@ -287,8 +287,8 @@ mama-put-api/
 
 1. **Applying generated migrations over tables that already exist.** `drizzle-kit generate` proposes; you dispose. On this database the files are for reading — and the reading shows what your schema does *not* carry (the `CHECK`s).
 2. **Believing the schema file restates the database.** It restates columns, keys, references and defaults. Constraints that live only in migrations live nowhere in `schema.ts`; generating a fresh database from it alone would build tables without your guards.
-3. **Building `set` from the request object directly.** Keys must come from your code (the explicit `if` assignments), never from client input — lesson 013's allow-list rule, same as ever.
-4. **Forgetting `.returning()`.** Without it, insert/update give you no row back and you are back to a second `SELECT` — lesson 013's `RETURNING *` lesson, in builder clothes.
+3. **Building `set` from the request object directly.** Keys must come from your code (the explicit `if` assignments), never from client input — [[backend/frameworks/nestjs/02-the-core-backend/013-data-with-postgres-2|lesson 013]]'s allow-list rule, same as ever.
+4. **Forgetting `.returning()`.** Without it, insert/update give you no row back and you are back to a second `SELECT` — [[backend/frameworks/nestjs/02-the-core-backend/013-data-with-postgres-2|lesson 013]]'s `RETURNING *` lesson, in builder clothes.
 5. **Losing the driver error.** Catching the foreign-key case means reading `cause.code`; a bare `err.code` check silently never matches, and the 409 becomes a 500.
 
 ## Check your understanding
@@ -338,7 +338,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Lesson 013's allow-list rule in builder clothes: the keys in a `SET` clause are chosen by your code, one named field at a time, and a field the client didn't send (`undefined`) is omitted entirely rather than written.
+   [[backend/frameworks/nestjs/02-the-core-backend/013-data-with-postgres-2|Lesson 013]]'s allow-list rule in builder clothes: the keys in a `SET` clause are chosen by your code, one named field at a time, and a field the client didn't send (`undefined`) is omitted entirely rather than written.
 
    </details>
 
@@ -347,7 +347,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Postgres refuses with `23503`. Drizzle propagates it wrapped — the repository reads `(err as {cause?: {code?: string}}).cause?.code`, matches `"23503"`, and throws your `ConflictException` 409, the same answer the `pg` repository gave in lesson 013. A bare `err.code` check would miss, because Drizzle kept the driver's code one level down, on `cause`.
+   Postgres refuses with `23503`. Drizzle propagates it wrapped — the repository reads `(err as {cause?: {code?: string}}).cause?.code`, matches `"23503"`, and throws your `ConflictException` 409, the same answer the `pg` repository gave in [[backend/frameworks/nestjs/02-the-core-backend/013-data-with-postgres-2|lesson 013]]. A bare `err.code` check would miss, because Drizzle kept the driver's code one level down, on `cause`.
 
    </details>
 
@@ -378,4 +378,4 @@ The menu is Drizzle's, the SQL in the log is SQL you recognise, and generated mi
 
 - **Not run yet:** written on 2026-12-12 without executing the code (drizzle-kit generate output and its diff against 001/002, the `DrizzleService` wiring, the menu swap and the logged patches are unverified). Listed in labs/README.md, "Labs not run yet", with live checks in `~/.cache/mama-put-build/LIVE-RUNS-TODO.md`: follow the lesson in your Mama Put project, fix whatever the run shows in the lesson, then delete this line and those rows.
 
-**Level:** Intermediate, optional. Optional lesson 015c in [[backend/frameworks/nestjs/index|NestJS]], part 1 of 2 on Drizzle, taken after Data with PostgreSQL 3 (014) or after the Prisma detour. Written against Drizzle ORM and drizzle-kit current releases over the `PG_POOL` from lesson 013 (`drizzle-orm/node-postgres`), PostgreSQL 17. Migration files are generated for inspection only in this lesson; ownership is discussed in 015d.
+**Level:** Intermediate, optional. Optional lesson 015c in [[backend/frameworks/nestjs/index|NestJS]], part 1 of 2 on Drizzle, taken after Data with PostgreSQL 3 (014) or after the Prisma detour. Written against Drizzle ORM and drizzle-kit current releases over the `PG_POOL` from [[backend/frameworks/nestjs/02-the-core-backend/013-data-with-postgres-2|lesson 013]] (`drizzle-orm/node-postgres`), PostgreSQL 17. Migration files are generated for inspection only in this lesson; ownership is discussed in 015d.

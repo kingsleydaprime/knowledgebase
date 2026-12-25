@@ -38,13 +38,13 @@ Two doors face the learner in this lesson. The **Browser** is a web page on port
 
 Think of the container as Mama Put's shop with a glass counter in front. Behind the counter sit all the people and dishes as numbered tickets, and every ticket has strings tied to the tickets it is connected with. The Browser is standing at the glass and pointing: "show me this ticket and everything tied to it." cypher-shell is the same counter worked from the back room with a list instead of pointing.
 
-**Where the picture stops working.** Paper strings are visible at a glance. Neo4j's strings are relationship records stored on disk (lesson 06), and the counter only exists while a server answers on its two ports. Confusing the glass (7474) with the back-room door (7687) reaches a wrong program entirely, which is why this lesson proves the door before trusting any picture.
+**Where the picture stops working.** Paper strings are visible at a glance. Neo4j's strings are relationship records stored on disk ([[databases/engines/neo4j/06-how-it-stores-data|lesson 06]]), and the counter only exists while a server answers on its two ports. Confusing the glass (7474) with the back-room door (7687) reaches a wrong program entirely, which is why this lesson proves the door before trusting any picture.
 
 ## Terms used in this lesson
 <!-- bite: ad52c823-2a68-4c16-b830-b69550dbb0bb -->
 
 1. **Server**: This is the running Neo4j program. It accepts connections on its doors, runs Cypher statements and keeps the graph, mostly on disk with a memory cache in front of it.
-2. **Container**: This is a sealed running copy of the server image, with its own writable files. Deleting the container deletes its data unless the data directory lives in a named volume; lesson 08 covers keeping data safe.
+2. **Container**: This is a sealed running copy of the server image, with its own writable files. Deleting the container deletes its data unless the data directory lives in a named volume; [[databases/engines/neo4j/08-backups-and-recovery|lesson 08]] covers keeping data safe.
 3. **Browser**: This is the web interface served on port 7474, where Cypher results draw as node-and-arrow pictures and where this subject's first probes are typed.
 4. **Bolt**: This is the binary protocol on port 7687 that cypher-shell and every driver speak to the server. Browsers use HTTP on 7474; programs use Bolt on 7687.
 5. **Cypher**: This is Neo4j's query language: patterns in round and square brackets, such as `(c:Customer)-[:PLACED]->(o:Order)`, matched, filtered and returned.
@@ -77,7 +77,7 @@ MATCH (n) RETURN count(n);
 RETURN 1 + 1;
 ```
 
-The modelled answers are $0$ nodes and $2$. A picture of zero nodes is still a result: it proves the door, the database and the language in one stroke. Lesson 02 fills this empty graph, and every later lesson starts by re-proving who answered, because a leftover server on 7687 is the beginner mystery this subject trains you to kill first.
+The modelled answers are $0$ nodes and $2$. A picture of zero nodes is still a result: it proves the door, the database and the language in one stroke. [[databases/engines/neo4j/02-modelling-the-data|Lesson 02]] fills this empty graph, and every later lesson starts by re-proving who answered, because a leftover server on 7687 is the beginner mystery this subject trains you to kill first.
 
 ## Step 3: connect in cypher-shell and take the portable probes
 <!-- bite: 5cfbbd55-5351-45cb-9d8b-4eeeeb8acf53 -->
@@ -103,7 +103,7 @@ MATCH (n) RETURN count(n)
 
 **Formula.** A fresh container holds no nodes in its default database, so the node count of the database you opened on is a checkable zero, and a bare `RETURN 1` proves the language answers at all.
 
-**Knowns:** the lesson command starts `neo4j:5` with no seed data. The Python model holds $0$ nodes before lesson 02 writes any.
+**Knowns:** the lesson command starts `neo4j:5` with no seed data. The Python model holds $0$ nodes before [[databases/engines/neo4j/02-modelling-the-data|lesson 02]] writes any.
 
 **Want:** `count(n)` $= ?$ and the `RETURN 1 + 1` answer $= ?$
 
@@ -168,7 +168,7 @@ RETURN 1 + 1
 = 2
 ```
 
-The result is $\mathbf{2}$ on every 5.x server, every machine. Any time cypher-shell prints beside it belongs to that machine and that moment; both a fast laptop and a loaded one can be correct at once. This split — portable answers versus machine-shaped timings — returns in lesson 09, where `PROFILE` hit counts are quoted as model facts and elapsed times as examples, never promises.
+The result is $\mathbf{2}$ on every 5.x server, every machine. Any time cypher-shell prints beside it belongs to that machine and that moment; both a fast laptop and a loaded one can be correct at once. This split — portable answers versus machine-shaped timings — returns in [[databases/engines/neo4j/09-operating-it|lesson 09]], where `PROFILE` hit counts are quoted as model facts and elapsed times as examples, never promises.
 
 ![The timing probe table shows RETURN 1 plus 1 answering two everywhere while the time belongs to the machine.](images/neo-01-timing-probe.svg)
 
@@ -179,15 +179,15 @@ The result is $\mathbf{2}$ on every 5.x server, every machine. Any time cypher-s
 2. **Forgetting the volume, then deleting the container.** Without `-v`, the graph files live and die with the container. The lesson command mounts a named volume on purpose.
 3. **Opening the Browser door in driver code.** 7474 serves web pages; programs speak Bolt on 7687. A driver pointed at 7474 gets HTML-shaped failure, not a graph answer.
 4. **Trusting the image tag as the version.** Only the server's own components answer tells you. This subject labels every version-shaped claim written-not-run because the tag alone proves nothing.
-5. **Publishing the Bolt port to the whole internet.** A teaching password on a public address is an open door with your graph behind it. On a laptop container it binds through Docker publishing; keep real servers behind private networks, which lesson 09 returns to.
-6. **Treating a zero-node picture as a failure.** An empty drawing is the correct fresh-server answer. It proves the connection before lesson 02 writes a single node.
+5. **Publishing the Bolt port to the whole internet.** A teaching password on a public address is an open door with your graph behind it. On a laptop container it binds through Docker publishing; keep real servers behind private networks, which [[databases/engines/neo4j/09-operating-it|lesson 09]] returns to.
+6. **Treating a zero-node picture as a failure.** An empty drawing is the correct fresh-server answer. It proves the connection before [[databases/engines/neo4j/02-modelling-the-data|lesson 02]] writes a single node.
 
 ## Limits: where this lesson bends
 <!-- bite: da5aa6c8-ec8c-4300-8cc4-e905841b4894 -->
 
-- **A laptop container is not a production setup.** Teaching password, no TLS between client and server, no automated backups, one member only. Lessons 07 to 09 name what production adds.
+- **A laptop container is not a production setup.** Teaching password, no TLS between client and server, no automated backups, one member only. [[databases/engines/neo4j/07-replication-and-scaling|Lesson 07]] to [[databases/engines/neo4j/09-operating-it|lesson 09]] name what production adds.
 - **One published port pair means one server at a time on those host ports.** Use a different host port per scratch server when several must coexist.
-- **The volume keeps data, and keeps mistakes.** Stopping the container preserves everything, including a node you created by accident. Backups are lesson 08, not the volume.
+- **The volume keeps data, and keeps mistakes.** Stopping the container preserves everything, including a node you created by accident. Backups are [[databases/engines/neo4j/08-backups-and-recovery|lesson 08]], not the volume.
 - **Version honesty has a cost.** Every spelling here is written-not-run for the 5.x line. Your first live run may print differently even when the meaning is identical, and the live list carries those checks.
 
 ## Check your understanding
@@ -231,7 +231,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   0. Lesson 02 creates the 26 seeded nodes; a fresh count of zero proves you opened the empty database you meant to fill, worked example 1.
+   0. [[databases/engines/neo4j/02-modelling-the-data|Lesson 02]] creates the 26 seeded nodes; a fresh count of zero proves you opened the empty database you meant to fill, worked example 1.
    </details>
 
 4. <!-- q: mcq id="244b5bd6" -->
@@ -257,7 +257,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Results are portable ($\mathbf{2}$ everywhere); elapsed time is machine-shaped. Worked example 4 draws exactly that split, and lesson 09 keeps it.
+   Results are portable ($\mathbf{2}$ everywhere); elapsed time is machine-shaped. Worked example 4 draws exactly that split, and [[databases/engines/neo4j/09-operating-it|lesson 09]] keeps it.
    </details>
 
 ## Check your understanding: worked problems
@@ -332,4 +332,4 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: 2dc4883d-418d-4c68-ba78-0e9a4453051c -->
 
-**Level:** Beginner. Lesson 01 of the Neo4j subject, after [[databases/00-what-a-database-is-1|What a Database Is]] and [[databases/40-nosql-models-1|NoSQL Models]] in the databases subject. Covers starting the pinned `neo4j:5` container with auth and a persistent volume, connecting through the Browser on 7474 and cypher-shell over Bolt on 7687, and the probes used throughout. Folded from the former NoSQL reference §6 concepts and §2.4 graph framing, adapted to Mama Put and credited here in plain text rather than copied; §2.4's nodes-and-edges picture is the framing, §6's Cypher patterns arrive in lessons 02 and 03. **Written-not-run:** no `neo4j:5` image was present in local `docker images` when this subject was written and nothing was pulled, so every reply, version string shape and Browser flow here is written-not-run and modelled in Python in `scripts/diagrams/db_engines_neo4j.py`; your own first live run is the check that replaces the model.
+**Level:** Beginner. Part of the Neo4j subject, after [[databases/00-what-a-database-is-1|What a Database Is]] and [[databases/40-nosql-models-1|NoSQL Models]] in the databases subject. Covers starting the pinned `neo4j:5` container with auth and a persistent volume, connecting through the Browser on 7474 and cypher-shell over Bolt on 7687, and the probes used throughout. Folded from the former NoSQL reference §6 concepts and §2.4 graph framing, adapted to Mama Put and credited here in plain text rather than copied; §2.4's nodes-and-edges picture is the framing, §6's Cypher patterns arrive in [[databases/engines/neo4j/02-modelling-the-data|lesson 02]] and [[databases/engines/neo4j/03-querying|lesson 03]]. **Written-not-run:** no `neo4j:5` image was present in local `docker images` when this subject was written and nothing was pulled, so every reply, version string shape and Browser flow here is written-not-run and modelled in Python in `scripts/diagrams/db_engines_neo4j.py`; your own first live run is the check that replaces the model.

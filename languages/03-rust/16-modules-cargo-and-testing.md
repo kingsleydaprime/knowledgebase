@@ -33,7 +33,7 @@ Think of the restaurant split into stations. The pantry shelf is open to every c
 ## Where we stopped
 <!-- bite: aee81e5e-b797-4620-936c-4f274ee26348 -->
 
-`bill/` is one package: `Cargo.toml` with Tokio, and `src/main.rs` holding the async report plus lesson 15's raw-pointer lines. `bill-experiments/` holds every experiment file so far, including lesson 15's C project. This lesson replaces the single package with a workspace — `core/` holding the library crate `bill-core` (`menu`, `pricing`, and their unit tests and doc example) and `app/` holding the thin `bill` binary with a feature flag — then runs the whole suite: unit, integration and doc tests, straight and with the ignored test switched on.
+`bill/` is one package: `Cargo.toml` with Tokio, and `src/main.rs` holding the async report plus [[languages/03-rust/15-unsafe-and-ffi|lesson 15]]'s raw-pointer lines. `bill-experiments/` holds every experiment file so far, including [[languages/03-rust/15-unsafe-and-ffi|lesson 15]]'s C project. This lesson replaces the single package with a workspace — `core/` holding the library crate `bill-core` (`menu`, `pricing`, and their unit tests and doc example) and `app/` holding the thin `bill` binary with a feature flag — then runs the whole suite: unit, integration and doc tests, straight and with the ignored test switched on.
 
 ## Terms used in this lesson
 <!-- bite: f555d232-ff87-4e23-8324-b65da951c3a7 -->
@@ -674,7 +674,7 @@ cargo doc --open        # your crate AND all dependencies, offline
 cargo test --doc        # run the examples
 ```
 
-**Doc examples are compiled and run as tests.** Documentation that can't rot, because CI fails when it does. The `# Panics`, `# Errors` and `# Safety` headings are universal conventions worth following — lesson 15's `# Safety` contract is the same family.
+**Doc examples are compiled and run as tests.** Documentation that can't rot, because CI fails when it does. The `# Panics`, `# Errors` and `# Safety` headings are universal conventions worth following — [[languages/03-rust/15-unsafe-and-ffi|lesson 15]]'s `# Safety` contract is the same family.
 
 `#![warn(missing_docs)]` at the crate root enforces documentation on public items.
 

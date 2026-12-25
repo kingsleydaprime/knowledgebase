@@ -38,7 +38,7 @@ Think of placing an order as writing three slips at once: the dish card loses tw
 ## Where we stopped
 <!-- bite: 7dca728b-c317-4ccf-bab0-1bec939a2c02 -->
 
-Lesson 05 ended with modelled receipts on a 50,000-order copy and a unique-index refusal. The seed portions stand at Jollof rice 12, Suya platter 11 and Fried rice 9, and the order and payment collections hold 8 and 7 documents. This lesson spends those exact numbers in its models: a guarded take from Suya, an atomic order placement against Jollof, and a kitchen that must never hold more than 30 plates.
+[[databases/engines/mongodb/05-indexes|Lesson 05]] ended with modelled receipts on a 50,000-order copy and a unique-index refusal. The seed portions stand at Jollof rice 12, Suya platter 11 and Fried rice 9, and the order and payment collections hold 8 and 7 documents. This lesson spends those exact numbers in its models: a guarded take from Suya, an atomic order placement against Jollof, and a kitchen that must never hold more than 30 plates.
 
 ## Terms used in this lesson
 <!-- bite: f9ef27b0-195d-4ea9-ac2f-0762499643cd -->
@@ -58,7 +58,7 @@ Lesson 05 ended with modelled receipts on a 50,000-order copy and a unique-index
 ## 1. First reach for one document: the guarded take
 <!-- bite: b98696f9-5796-4ba1-81c3-72187e844b37 -->
 
-Lesson 02 deliberately put `portions_left` inside the dish document. That placement buys this whole section: the guard and the change are one atomic update, with no transaction and no read-then-write race:
+[[databases/engines/mongodb/02-modelling-the-data|Lesson 02]] deliberately put `portions_left` inside the dish document. That placement buys this whole section: the guard and the change are one atomic update, with no transaction and no read-then-write race:
 
 ```javascript
 db.dishes.findOneAndUpdate(
@@ -68,12 +68,12 @@ db.dishes.findOneAndUpdate(
 )
 ```
 
-If portions are at least 3, the document matches and decreases in the same atomic step; if not, nothing matches and nothing changes. The returned document, or its absence, is the answer the backend turns into a total or a refusal. This is the document model's favourite transaction: the one you do not need because the aggregate was modelled with the guard beside the guarded fact. Reaching for a multi-document transaction before checking whether one document suffices is modelling debt, and lesson 02's embedding decisions exist to keep this case common.
+If portions are at least 3, the document matches and decreases in the same atomic step; if not, nothing matches and nothing changes. The returned document, or its absence, is the answer the backend turns into a total or a refusal. This is the document model's favourite transaction: the one you do not need because the aggregate was modelled with the guard beside the guarded fact. Reaching for a multi-document transaction before checking whether one document suffices is modelling debt, and [[databases/engines/mongodb/02-modelling-the-data|lesson 02]]'s embedding decisions exist to keep this case common.
 
 ## 2. Across documents: a session transaction
 <!-- bite: a48340cc-2cf4-4558-b23c-0f791508fa05 -->
 
-Placing an order touches three documents, so it earns the machinery. Multi-document transactions run on replica sets, including a single-node replica set for development, which lesson 08 builds; a standalone server refuses them. The shape, in application code, is a session whose callback either completes for commit or throws for abort:
+Placing an order touches three documents, so it earns the machinery. Multi-document transactions run on replica sets, including a single-node replica set for development, which [[databases/engines/mongodb/08-replication-and-scaling-1|lesson 08]] builds; a standalone server refuses them. The shape, in application code, is a session whose callback either completes for commit or throws for abort:
 
 ```javascript
 const session = client.startSession()
@@ -98,7 +98,7 @@ Three obligations ride with this shape. The callback must be safe to run again, 
 ## 3. Write concerns: paying acknowledgements for durability
 <!-- bite: 9389feac-aa12-4f00-8881-898999c1269d -->
 
-A write concern states when a writer may hear success. A concern of `w: 1` waits for the primary's acknowledgement only. A concern of `w: "majority"` waits until a majority of voting members have the write, which on a three-member set is 2 members, and on five is 3. Adding journal durability asks that the write reach the journal on those members too, the on-disk log lesson 07 studies. Majority-plus-journal is the expensive, honest setting for money records; `w: 1` is the fast setting that can lose a just-acknowledged write if the primary dies before replicating it. Read preference is the sibling knob on the read side, choosing primary or secondaries, with lag consequences lesson 08 counts.
+A write concern states when a writer may hear success. A concern of `w: 1` waits for the primary's acknowledgement only. A concern of `w: "majority"` waits until a majority of voting members have the write, which on a three-member set is 2 members, and on five is 3. Adding journal durability asks that the write reach the journal on those members too, the on-disk log [[databases/engines/mongodb/07-how-it-stores-data|lesson 07]] studies. Majority-plus-journal is the expensive, honest setting for money records; `w: 1` is the fast setting that can lose a just-acknowledged write if the primary dies before replicating it. Read preference is the sibling knob on the read side, choosing primary or secondaries, with lag consequences [[databases/engines/mongodb/08-replication-and-scaling-1|lesson 08]] counts.
 
 Transactions carry their own sensible defaults to verify live: reads from the transaction's snapshot, and a majority write concern at commit. Whatever the defaults on your first run, state your concern in code for writes whose loss you cannot afford, because an unstated default is a decision nobody recorded.
 
@@ -146,7 +146,7 @@ Transactions carry their own sensible defaults to verify live: reads from the tr
 ## Worked example 3 continued: majority arithmetic
 <!-- bite: d995778f-7c00-4b07-bca5-d95d8c2e7ea9 -->
 
-**Put in the values:** majority of 3 is $3 // 2 + 1 = \mathbf{2}$ acknowledgements. Majority of 5 is $5 // 2 + 1 = \mathbf{3}$. Against `w: 1` at **1 acknowledgement**, majority pays for a second member's copy before the writer hears success, which is precisely the copy that survives a primary loss. The arithmetic is the lesson; the cluster that would prove it waits for lesson 08's setup and a live run.
+**Put in the values:** majority of 3 is $3 // 2 + 1 = \mathbf{2}$ acknowledgements. Majority of 5 is $5 // 2 + 1 = \mathbf{3}$. Against `w: 1` at **1 acknowledgement**, majority pays for a second member's copy before the writer hears success, which is precisely the copy that survives a primary loss. The arithmetic is the lesson; the cluster that would prove it waits for [[databases/engines/mongodb/08-replication-and-scaling-1|lesson 08]]'s setup and a live run.
 
 ![Acknowledgements waited for: majority of three is two, of five is three, against one for a primary-only concern.](images/mongo-05-majority.svg)
 
@@ -169,7 +169,7 @@ Transactions carry their own sensible defaults to verify live: reads from the tr
 ## Common pitfalls
 <!-- bite: 43b21f8e-b98d-43bd-958f-34720d54ab63 -->
 
-1. **Running transactions against a standalone server.** They refuse. Development needs a single-node replica set; lesson 08 initiates one.
+1. **Running transactions against a standalone server.** They refuse. Development needs a single-node replica set; [[databases/engines/mongodb/08-replication-and-scaling-1|lesson 08]] initiates one.
 2. **Forgetting the session on one operation.** That operation runs outside the transaction, and the group is no longer all-or-nothing while looking exactly as if it were.
 3. **Putting side effects inside the callback.** A retried callback sends the message twice. Keep the callback to database work that is safe to repeat.
 4. **Retrying business refusals.** Not-enough-portions will still be true on the rerun. Retry only failures the server labels transient or of unknown commit outcome, once verified live.
@@ -279,7 +279,7 @@ Fresh numbers, same methods. The first two answers are asserted in the diagram s
 ## Practice: guarded first, transactional second
 <!-- bite: accc3a9a-5a82-4568-9f6a-0b6ca8359684 -->
 
-1. On a single-node replica set from lesson 08's setup, run the guarded take of 3 from Suya's 11 and confirm 8 remain; then attempt 99 and confirm no change.
+1. On a single-node replica set from [[databases/engines/mongodb/08-replication-and-scaling-1|lesson 08]]'s setup, run the guarded take of 3 from Suya's 11 and confirm 8 remain; then attempt 99 and confirm no change.
 2. Run the three-write order placement in a session, forcing the payment insert to fail once, and confirm portions, orders and payments all stand unchanged.
 3. Repeat the placement letting it commit, and confirm all three counts move together.
 4. Set a majority write concern on the payment write and record what your server reports.
@@ -312,5 +312,5 @@ You are ready for the next note when you can, without looking:
 ## About this lesson
 <!-- bite: b7f6e247-6e55-40da-893c-66d8afd1083a -->
 
-**Level:** Intermediate. Lesson 06 of the MongoDB subject. Covers single-document atomic guarded updates, multi-document session transactions and their replica-set requirement, retry obligations, write and read concerns, and write skew under snapshot isolation. Folded from the former NoSQL reference section 3.8 on transactions and the write-concern passage of its section 3.9, adapted to a Mama Put order placement and credited here; the reference's account-transfer shape becomes portions, order and payment. Written, not run: guarded takes, commit and rollback vectors, majority counts and the 28-to-32 write skew are Python models asserted in `scripts/diagrams/db_engines_mongodb.py`, transaction and error-label shapes are queued for a replica-set live run on the pinned `mongo:7`, and no server behaviour is claimed as observed.
+**Level:** Intermediate. Part of the MongoDB subject. Covers single-document atomic guarded updates, multi-document session transactions and their replica-set requirement, retry obligations, write and read concerns, and write skew under snapshot isolation. Folded from the former NoSQL reference section 3.8 on transactions and the write-concern passage of its section 3.9, adapted to a Mama Put order placement and credited here; the reference's account-transfer shape becomes portions, order and payment. Written, not run: guarded takes, commit and rollback vectors, majority counts and the 28-to-32 write skew are Python models asserted in `scripts/diagrams/db_engines_mongodb.py`, transaction and error-label shapes are queued for a replica-set live run on the pinned `mongo:7`, and no server behaviour is claimed as observed.
 

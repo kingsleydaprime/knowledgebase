@@ -23,7 +23,7 @@ The test spellings below are labelled fragments and the allocation bars labelled
 ## What testing and pricing the capstone are
 <!-- bite: 5b6f4c46-2938-4354-8fdc-f480f3a03865 -->
 
-Remember lesson 12's `menu.Tests/` beside `menu/`: facts over the switches, a theory over the discount arms, a fake clock counting its reads — every verdict modelled, none observed. And remember lesson 13's priced receipt: $6$ modelled strings by concatenation against $0$ intermediate by builder, buffer growth named as the omission. The capstone's last pass gathers those two closings into one place. Testing logwatch means pinning its contract numbers — $7$ valid entries, $5465$ bytes, five ranked paths, four status classes plus the discard — as facts and theory rows written before any run exists. Pricing logwatch means running lesson 13's counting discipline over its own five-line report. Both halves end the same way `menu/`'s did: proved in a model, labelled as modelled, with the instrument that would observe them named and queued.
+Remember [[languages/07-csharp/12-testing-and-tooling|lesson 12]]'s `menu.Tests/` beside `menu/`: facts over the switches, a theory over the discount arms, a fake clock counting its reads — every verdict modelled, none observed. And remember [[languages/07-csharp/13-performance-and-the-runtime|lesson 13]]'s priced receipt: $6$ modelled strings by concatenation against $0$ intermediate by builder, buffer growth named as the omission. The capstone's last pass gathers those two closings into one place. Testing logwatch means pinning its contract numbers — $7$ valid entries, $5465$ bytes, five ranked paths, four status classes plus the discard — as facts and theory rows written before any run exists. Pricing logwatch means running [[languages/07-csharp/13-performance-and-the-runtime|lesson 13]]'s counting discipline over its own five-line report. Both halves end the same way `menu/`'s did: proved in a model, labelled as modelled, with the instrument that would observe them named and queued.
 
 ## Think of it like this
 <!-- bite: 7382f062-9230-48ae-b919-c847002b1d23 -->
@@ -35,13 +35,13 @@ Think of an examiner and an accountant sharing one desk at the end of the market
 ## Where we stopped
 <!-- bite: e5e30fc4-1639-401d-8113-d1ab82c3f93b -->
 
-`logwatch-cs/` parses, aggregates, fetches and reports — and nothing has pinned any of it. The ranking's numbers ($5465$ bytes, `/menu` at $4652$) live only as console output a reader should see. This lesson adds `logwatch-cs.Tests/` beside the programme, gathering lesson 12's fact/theory/fixture shapes and `FakeClock`, then makes the pricing pass over `Reporter.cs` with lesson 13's allocation discipline — the concatenation trace and the builder trace counted over the same five lines, the omission named both times.
+`logwatch-cs/` parses, aggregates, fetches and reports — and nothing has pinned any of it. The ranking's numbers ($5465$ bytes, `/menu` at $4652$) live only as console output a reader should see. This lesson adds `logwatch-cs.Tests/` beside the programme, gathering [[languages/07-csharp/12-testing-and-tooling|lesson 12]]'s fact/theory/fixture shapes and `FakeClock`, then makes the pricing pass over `Reporter.cs` with [[languages/07-csharp/13-performance-and-the-runtime|lesson 13]]'s allocation discipline — the concatenation trace and the builder trace counted over the same five lines, the omission named both times.
 
 ## Terms used in this lesson
 <!-- bite: 25b1a77a-b91f-4047-b982-6732395d207a -->
 
-1. **Fact**: An xUnit test case with one chosen input and one asserted verdict, run once — the Ready-state fact of lesson 12 is the shape. A fact over the fixture below asserts totals the model already computed.
-2. **Theory**: An xUnit test method fed by rows of inputs, each row an independent case of the same assertion — the four-row discount theory of lesson 12 is the shape, re-spent here on status classes.
+1. **Fact**: An xUnit test case with one chosen input and one asserted verdict, run once — the Ready-state fact of [[languages/07-csharp/12-testing-and-tooling|lesson 12]] is the shape. A fact over the fixture below asserts totals the model already computed.
+2. **Theory**: An xUnit test method fed by rows of inputs, each row an independent case of the same assertion — the four-row discount theory of [[languages/07-csharp/12-testing-and-tooling|lesson 12]] is the shape, re-spent here on status classes.
 3. **Fixture**: Shared setup created once for a test class, against which each test runs in a fresh test-class instance. One fixture, many instances: the counts are modelled in Step 1.
 4. **Modelled arm**: A switch arm the model shows exercised by the written cases, counted by hand in the diagram script. Modelled arms hit is a statement about the cases as written — never a measured coverage percentage from a collector.
 
@@ -49,7 +49,7 @@ Think of an examiner and an accountant sharing one desk at the end of the market
 <!-- bite: 666107d0-0cdb-4ac6-93dd-5ea26026d48f -->
 
 5. **Intermediate string**: A string a building shape creates and discards on the way to its final text — every successive line in a concatenation loop. Intermediate strings are the modelled currency: $10$ of them against $0$ in this lesson's pair.
-6. **Buffer growth**: A real `StringBuilder`'s habit of doubling its internal buffer when full, copying its contents — allocations this model deliberately omits, named beside the $0$ every time the count is quoted, exactly as lesson 13 named it.
+6. **Buffer growth**: A real `StringBuilder`'s habit of doubling its internal buffer when full, copying its contents — allocations this model deliberately omits, named beside the $0$ every time the count is quoted, exactly as [[languages/07-csharp/13-performance-and-the-runtime|lesson 13]] named it.
 7. **Extraction**: In this lesson, and only this, the re-verification of the lesson's fences by re-running the diagram script's models — the modelled traces checked against the numbers printed here. No C# was extracted, compiled or run to check them; without an SDK no such run can happen, and the About section states that in full.
 
 ## Step 1: facts over the fixture
@@ -110,7 +110,7 @@ public class StatusClassTests
 ## Step 1 continued: arms and lifetimes
 <!-- bite: 573b6c36-feb5-44ae-b486-4fbe43d39a3f -->
 
-**Done when** the theory carries $4$ rows — one per relational arm — the two boundary facts pin the discard at $199$ and $600$, and you can count the modelled arms hit: $4$ theory arms plus the discard fact make $5$ arms exercised by the written cases. That count is a model of arms hit, in the lesson 12 honesty shape: a coverage collector would report its own measured percentage on a real run, and no such percentage is quoted here. The lifetimes are the lesson 12 counts spent again — a fresh test-class instance per test ($3$ modelled tests, $3$ instances) against the one shared fixture, and `FakeClock` from `TestDoubles` answering its fixed $12{:}30$ with reads counted $1$, then $2$.
+**Done when** the theory carries $4$ rows — one per relational arm — the two boundary facts pin the discard at $199$ and $600$, and you can count the modelled arms hit: $4$ theory arms plus the discard fact make $5$ arms exercised by the written cases. That count is a model of arms hit, in the [[languages/07-csharp/12-testing-and-tooling|lesson 12]] honesty shape: a coverage collector would report its own measured percentage on a real run, and no such percentage is quoted here. The lifetimes are the [[languages/07-csharp/12-testing-and-tooling|lesson 12]] counts spent again — a fresh test-class instance per test ($3$ modelled tests, $3$ instances) against the one shared fixture, and `FakeClock` from `TestDoubles` answering its fixed $12{:}30$ with reads counted $1$, then $2$.
 
 ## Seeing the allocation pairs
 <!-- bite: 341a113d-bda6-4726-937c-350cd0d00d1f -->
@@ -119,12 +119,12 @@ The report priced both ways, drawn at modelled heights:
 
 ![Modelled allocation pairs for the logwatch report, counted in the diagram model and not measured: concatenation makes 10 intermediate strings for five report lines, StringBuilder makes 0 intermediate strings and one final string of 55 characters](images/cs-capstone-allocation.svg)
 
-The picture carries its label in its title, as lesson 13's did: these bars are counts asserted in the model — objects a simplified Python trace creates — not bytes a profiler read, and not a `[MemoryDiagnoser]` result. The instrument is named in Step 2 and queued in the About.
+The picture carries its label in its title, as [[languages/07-csharp/13-performance-and-the-runtime|lesson 13]]'s did: these bars are counts asserted in the model — objects a simplified Python trace creates — not bytes a profiler read, and not a `[MemoryDiagnoser]` result. The instrument is named in Step 2 and queued in the About.
 
 ## Step 2: the report the slow way, counted
 <!-- bite: 4d32e222-a406-4f92-94bb-974e6d094607 -->
 
-Price `Reporter.cs` by first writing its slow twin beside the builder — the `Receipts.LineByConcatenation` shape from lesson 13 spent on report lines:
+Price `Reporter.cs` by first writing its slow twin beside the builder — the `Receipts.LineByConcatenation` shape from [[languages/07-csharp/13-performance-and-the-runtime|lesson 13]] spent on report lines:
 
 ```csharp
 public static string ReportByConcatenation(string[] lines)
@@ -189,14 +189,14 @@ Walk the written cases over `StatusClass` one at a time:
 <!-- bite: 49d25647-ab47-4411-88a4-ab5a7e9b9577 -->
 
 1. **Facts pin contract numbers, theories pin arms**: $7$ valid and $5465$ bytes as facts, $4$ theory rows plus $2$ boundary facts over the status switch — fragments whose expected verdicts are the modelled counts, judged by a real `dotnet test` run that has not happened here.
-2. **Lifetimes are counts, doubles are counters**: $3$ fresh test-class instances against $1$ fixture in the model, `FakeClock`'s fixed $12{:}30$ read $1$, then $2$ — the lesson 12 shapes spent unchanged on the capstone.
+2. **Lifetimes are counts, doubles are counters**: $3$ fresh test-class instances against $1$ fixture in the model, `FakeClock`'s fixed $12{:}30$ read $1$, then $2$ — the [[languages/07-csharp/12-testing-and-tooling|lesson 12]] shapes spent unchanged on the capstone.
 3. **Allocations are the price, omission named**: concatenation creates $10$ modelled strings at lengths $11$ to $55$; the builder creates $0$ intermediate and $1$ final — buffer growth omitted by definition, `[MemoryDiagnoser]` queued as the measuring instrument.
 
 ## Common pitfalls and traps
 <!-- bite: a16286a3-0aa8-42c8-870f-276238618733 -->
 
 1. **Quoting modelled arms as measured coverage.** Five of five modelled arms says the written cases exercise every arm of one switch. It is not a coverlet percentage, and upgrading it in a report or an interview answer is the exact dishonesty this capstone labels against.
-2. **Claiming the benchmark ran.** The $10$-against-$0$ bars count objects in a Python trace. No `[MemoryDiagnoser]` table, allocation byte count or timing exists in this vault; the instrument is named, queued, and unrun — as are `dotnet-counters` and `dotnet-trace` from lesson 13.
+2. **Claiming the benchmark ran.** The $10$-against-$0$ bars count objects in a Python trace. No `[MemoryDiagnoser]` table, allocation byte count or timing exists in this vault; the instrument is named, queued, and unrun — as are `dotnet-counters` and `dotnet-trace` from [[languages/07-csharp/13-performance-and-the-runtime|lesson 13]].
 3. **Treating fragments as runs.** The test spellings above are what those programmes should do when compiled. A fragment with a modelled verdict is a prediction with good formatting; only a `dotnet test` exit code is an observation, and there is none here.
 4. **Forgetting the buffer in the builder count.** Zero intermediate strings is the model's definition, not a claim that a real builder allocates nothing: its buffer doubles and copies. The omission is named beside the count in every lesson that quotes it, this one included — keep it named.
 
@@ -263,7 +263,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   $3$ fresh instances against $1$ fixture — xUnit's per-test isolation shape, counted in the model exactly as lesson 12 counted it.
+   $3$ fresh instances against $1$ fixture — xUnit's per-test isolation shape, counted in the model exactly as [[languages/07-csharp/12-testing-and-tooling|lesson 12]] counted it.
 
    </details>
 
@@ -355,6 +355,6 @@ Logwatch is finished as a capstone: assembled independently from the spine's mec
 ## About this lesson
 <!-- bite: c5cdb413-cb47-4467-8d4d-06dc5694ca97 -->
 
-- **Not run yet:** no .NET SDK exists on the authoring machine (`which dotnet` found nothing; `dotnet --version` answered "command not found"; `~/.dotnet/sdk/*/dotnet`, `/usr/share/dotnet/dotnet` and `/opt/dotnet/dotnet` do not exist; nothing was installed), so every programme above is what it should do when compiled and run, modelled in `scripts/diagrams/csharp_course.py` (fixture facts $7$ valid, $1$ skipped, $5465$ bytes, `/menu` first at $4652$; status theory $4$ rows over $4$ arms with boundary facts at $199$ and $600$ hitting the discard for $5$ modelled arms of $5$; fresh instances $3$ against fixture $1$; `FakeClock` fixed at $12{:}30$ counting $2$ reads; report concatenation creations $10$ at lengths $11$, $22$, $35$, $46$, $55$ against builder intermediate strings $0$ and one final string of length $55$; $100$ reports modelled as $1000$ creations against $0$) — asserted there before drawing, not observed .NET behaviour, and the picture is titled modelled, not measured. "Extraction" in this lesson means exactly one thing: the lesson fences' modelled traces re-verified by re-running those script models — no C# extraction, compilation or test run happened or could happen without an SDK, and no such run is claimed anywhere on this page. The xUnit spellings are labelled fragments with modelled verdicts; no `dotnet test` executed them, no coverage collector measured a percentage (modelled arms hit is a hand count over written cases, lesson 12's honesty shape), and no BenchmarkDotNet or `[MemoryDiagnoser]` run priced a byte — buffer growth is the named omission beside the builder's $0$. The subject's honest note stands unupgraded: `[reference]`, no C# projects in this vault, performance reported-not-measured. A LIVE-style queue entry for this subject puts the four theory rows' verdicts, the fake clock's counter and the `[MemoryDiagnoser]` allocation pair (concatenation against `StringBuilder` against `string.Create`) first among this lesson's risks on the first real SDK run.
+- **Not run yet:** no .NET SDK exists on the authoring machine (`which dotnet` found nothing; `dotnet --version` answered "command not found"; `~/.dotnet/sdk/*/dotnet`, `/usr/share/dotnet/dotnet` and `/opt/dotnet/dotnet` do not exist; nothing was installed), so every programme above is what it should do when compiled and run, modelled in `scripts/diagrams/csharp_course.py` (fixture facts $7$ valid, $1$ skipped, $5465$ bytes, `/menu` first at $4652$; status theory $4$ rows over $4$ arms with boundary facts at $199$ and $600$ hitting the discard for $5$ modelled arms of $5$; fresh instances $3$ against fixture $1$; `FakeClock` fixed at $12{:}30$ counting $2$ reads; report concatenation creations $10$ at lengths $11$, $22$, $35$, $46$, $55$ against builder intermediate strings $0$ and one final string of length $55$; $100$ reports modelled as $1000$ creations against $0$) — asserted there before drawing, not observed .NET behaviour, and the picture is titled modelled, not measured. "Extraction" in this lesson means exactly one thing: the lesson fences' modelled traces re-verified by re-running those script models — no C# extraction, compilation or test run happened or could happen without an SDK, and no such run is claimed anywhere on this page. The xUnit spellings are labelled fragments with modelled verdicts; no `dotnet test` executed them, no coverage collector measured a percentage (modelled arms hit is a hand count over written cases, [[languages/07-csharp/12-testing-and-tooling|lesson 12]]'s honesty shape), and no BenchmarkDotNet or `[MemoryDiagnoser]` run priced a byte — buffer growth is the named omission beside the builder's $0$. The subject's honest note stands unupgraded: `[reference]`, no C# projects in this vault, performance reported-not-measured. A LIVE-style queue entry for this subject puts the four theory rows' verdicts, the fake clock's counter and the `[MemoryDiagnoser]` allocation pair (concatenation against `StringBuilder` against `string.Create`) first among this lesson's risks on the first real SDK run.
 - **Level:** Advanced. Capstone 3 of 3 in [[languages/07-csharp/index|C#]]: testing and pricing close the independent assembly. `[reference]` — no C# projects in this vault.
-- **Sources:** the .NET and xUnit documentation and the spine lessons of this subject (lessons 12, 13), Aug–Dec 2026.
+- **Sources:** the .NET and xUnit documentation and the spine lessons of this subject ([[languages/07-csharp/12-testing-and-tooling|lesson 12]], [[languages/07-csharp/13-performance-and-the-runtime|lesson 13]]), Aug–Dec 2026.

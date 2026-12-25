@@ -72,7 +72,7 @@ Three more kinds are less common, but you'll meet them in every field:
 2. **A survey**: "here's a whole field organised so you can understand it".
 3. **A new problem**: "here's a question worth asking that nobody had framed".
 
-As a systems engineering student, you'll most often make empirical and system contributions, and sometimes theoretical ones. Each has its own writing style, covered in Paper Types and Writing Styles (lesson 15, being written).
+As a systems engineering student, you'll most often make empirical and system contributions, and sometimes theoretical ones. Each has its own writing style, covered in Paper Types and Writing Styles ([[research/15-paper-types-and-writing-styles|lesson 15]], being written).
 
 ## How each kind of research knows things
 <!-- bite: fa26d97c-79fa-4f50-ae7c-4cf73c6d88bb -->
@@ -266,6 +266,6 @@ Recap: research creates a small piece of new knowledge and makes it checkable. I
 ## About this lesson
 <!-- bite: 46285ad3-b7cb-4804-a9a4-054dec3a3ae9 -->
 
-**Level:** beginner. Lesson 01 of the research subject, part A (doing the research). It covers what research is, contributions and their kinds, the four kinds of research, the research mindset, what makes research good, and the research lifecycle.
+**Level:** beginner. Part of the research subject, part A (doing the research). It covers what research is, contributions and their kinds, the four kinds of research, the research mindset, what makes research good, and the research lifecycle.
 
 **Source:** *The Craft of Research* (Booth, Colomb and Williams) and standard scientific-method guidance. Rewritten to the course standard on 2026-11-26; the pictures come from `scripts/diagrams/research.py`.

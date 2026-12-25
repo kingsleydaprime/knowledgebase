@@ -24,7 +24,7 @@ After this lesson you will be able to:
 ## What the relational model is
 <!-- bite: f6ef3e8c-09c6-42ab-8b09-915a5c1c533f -->
 
-Lessons 03 to 05 wrote SQL against tables without asking where the tables came from. So why tables at all? The relational model came from Edgar Codd in 1970 and almost every database you use today is built on it. Your bank, your school's records and most apps on your phone keep their data in tables like this.
+[[databases/03-your-first-sql-1|Lesson 03]] to [[databases/05-your-first-sql-3|lesson 05]] wrote SQL against tables without asking where the tables came from. So why tables at all? The relational model came from Edgar Codd in 1970 and almost every database you use today is built on it. Your bank, your school's records and most apps on your phone keep their data in tables like this.
 
 ![The customers table as a relation: six rows (tuples) named Ada, Bola, Chidi, Dara, Efe and Femi across three columns (attributes) id, name and city, with the three Lagos rows highlighted.](images/db-02-relation-table.svg)
 
@@ -64,7 +64,7 @@ Think of a school register that anyone in the office can query in plain sentence
 ## Data independence: improve the database, not the query
 <!-- bite: c04703e3-6b68-4093-b31d-0bc59e4c2899 -->
 
-The quote above is the proposal in one breath. The paragraph that follows is why it matters fifty years on: every optimisation you will meet in lessons 12–22 spends this freedom.
+The quote above is the proposal in one breath. The paragraph that follows is why it matters fifty years on: every optimisation you will meet in [[databases/12-b-trees-and-indexes-1/index|lesson 12]]–[[databases/22-join-algorithms-and-the-optimiser-3/index|lesson 22]] spends this freedom.
 
 **That separation is why databases can improve without your code changing.** Add an index, upgrade the optimiser, reorganise the storage — the query is unchanged, and it gets faster. **Every optimisation in notes 04–07 is only possible because the query didn't specify a plan.**
 

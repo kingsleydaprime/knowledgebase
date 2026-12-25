@@ -73,7 +73,7 @@ public class MenuController(MenuService svc) : ControllerBase
 
 Read it as the same journey in other clothes — with one path difference to name before counting anything. `[Route("api/[controller]")]` scopes every action under a prefix built from the class's own name, so as printed this fragment would serve `/api/Menu/...`, not our `/menu/...`. A conversion that kept Mama Put's public paths would set that one attribute to `menu`; converting verbatim would move every path while leaving the operation count untouched. `[HttpGet(...)]` is the method-and-template declaration the `MapGet` call made. The action signature takes the same `dishId`, asks the same service the same question, and answers `Ok` or `NotFound` — the handler's two answers from routing, spelled `Ok(dish)` and `NotFound()` here instead of `Results.Ok(dish)` and `Results.NotFound(...)`. The class takes its service through its constructor parameters, `MenuController(MenuService svc)` — a primary constructor, whose details the wiring lesson owns.
 
-And `[ApiController]` is doing real work in that fragment: automatic model-state validation answering 400, binding-source inference, and requiring attribute routing. This subject meets validation properly in its own arc (lessons 008–009); what matters now is only that none of that work changes the operation being declared, its path, or its pin.
+And `[ApiController]` is doing real work in that fragment: automatic model-state validation answering 400, binding-source inference, and requiring attribute routing. This subject meets validation properly in its own arc ([[backend/frameworks/aspnet-core/02-the-core-backend/008-validation-1|lesson 008]]–[[backend/frameworks/aspnet-core/02-the-core-backend/009-validation-2|lesson 009]]); what matters now is only that none of that work changes the operation being declared, its path, or its pin.
 
 **Done when** you can walk the fragment top to bottom and name, for each line, the Minimal line it replaces.
 
@@ -160,7 +160,7 @@ The regrouping as a picture, with the corrected count at the bottom: $6 + 2 = 8$
 ## A preview done honestly: validation and error shapes
 <!-- bite: 3da7a5d8-67a0-4c3d-b91f-aa1903357c26 -->
 
-Neither style, as this batch uses it today, validates a request body beyond binding: routing's hole — a nameless, priceless dish stored happily — stands open in both spellings. The controller fragment's `[ApiController]` brings automatic model-state answers with it; the Minimal style will get its validation in the validation arc, where this subject chooses its approach in the open (the index's lessons 008–009) rather than smuggling a package choice into a style lesson. Likewise the error *shape*: today the handler 404 body is an anonymous `{ error = ... }` object repeated where needed. The errors arc (lessons 010–011) gives every answer one shape; naming that future work here is enough, because a style lesson that quietly standardised errors would be teaching two lessons badly.
+Neither style, as this batch uses it today, validates a request body beyond binding: routing's hole — a nameless, priceless dish stored happily — stands open in both spellings. The controller fragment's `[ApiController]` brings automatic model-state answers with it; the Minimal style will get its validation in the validation arc, where this subject chooses its approach in the open (the index's [[backend/frameworks/aspnet-core/02-the-core-backend/008-validation-1|lesson 008]]–[[backend/frameworks/aspnet-core/02-the-core-backend/009-validation-2|lesson 009]]) rather than smuggling a package choice into a style lesson. Likewise the error *shape*: today the handler 404 body is an anonymous `{ error = ... }` object repeated where needed. The errors arc ([[backend/frameworks/aspnet-core/02-the-core-backend/010-errors-1|lesson 010]]–[[backend/frameworks/aspnet-core/02-the-core-backend/011-errors-2|lesson 011]]) gives every answer one shape; naming that future work here is enough, because a style lesson that quietly standardised errors would be teaching two lessons badly.
 
 ## The C# in this lesson
 <!-- bite: 34f4363d-c9d7-4219-808b-a5702cda694d -->
@@ -174,7 +174,7 @@ Neither style, as this batch uses it today, validates a request body beyond bind
 <!-- bite: 559dc9fa-0844-4ddd-a60e-10a1aaf90919 -->
 
 1. **Adding the controller fragment beside the Minimal routes.** Sixteen declarations over eight operations is not "both styles supported"; it is two answers queued for every journey. Read the fragment, keep the project single-style.
-2. **Believing the class imposes the architecture.** `[Route]` groups paths; it does not layer services, repositories or rules. The index's structure-is-yours claim survives the class — lesson 006 still owes you folders.
+2. **Believing the class imposes the architecture.** `[Route]` groups paths; it does not layer services, repositories or rules. The index's structure-is-yours claim survives the class — [[backend/frameworks/aspnet-core/02-the-core-backend/006-structuring-an-aspnet-core-app|lesson 006]] still owes you folders.
 3. **Scattering Minimal declarations without a group.** Ungrouped `Map...` calls are the style's known failure mode — the sprawling single file. `MapGroup` per feature, from the first route, is the discipline step 3 promised.
 4. **Expecting either style to validate today's bodies.** Binding is not validation: a missing name binds as an empty value and sails through. The validation arc closes routing's hole deliberately, not by style choice.
 5. **Counting lines of code as the pin.** The pin counts operations. Regrouping, reformatting and converting styles all move lines while the pin stands at $8$ — worked examples 2 and 3 exist to make that reflex automatic.
@@ -230,7 +230,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   Minimal APIs are the main track; the controller style is taught once and left out. The counter-argument: grouping-by-class arrives free with controllers, which a large team may rightly prefer — step 3 answered that the framework here still leaves layering to you, and lesson 006 budgets the structure work explicitly instead.
+   Minimal APIs are the main track; the controller style is taught once and left out. The counter-argument: grouping-by-class arrives free with controllers, which a large team may rightly prefer — step 3 answered that the framework here still leaves layering to you, and [[backend/frameworks/aspnet-core/02-the-core-backend/006-structuring-an-aspnet-core-app|lesson 006]] budgets the structure work explicitly instead.
 
    </details>
 
@@ -332,6 +332,6 @@ But look at what every route still does by hand. Logging each request, refusing 
 <!-- bite: dfed625a-6899-48c5-835e-0063108ca2dc -->
 
 - **Not run yet:** the lab hasn't been run — no .NET SDK exists on the authoring machine, so the controller fragment's compile, the `[ApiController]` behaviours claimed for it, and every `Results` spelling are what they should do, modelled in `scripts/diagrams/aspnet_batch1.py` (fragment lines $4$ against $8$, asserted there; pin $8$ under either style; $16$ declarations if both are pasted in) — not observed C# behaviour. LIVE entry 167 queues the fragment's first compile and the attribute spellings.
-- **Level:** Beginner → Intermediate. Lesson 004 of [[backend/frameworks/aspnet-core/index|ASP.NET Core]]: two declaration styles compared, one chosen aloud, pin re-derived under both.
+- **Level:** Beginner → Intermediate. Part of [[backend/frameworks/aspnet-core/index|ASP.NET Core]]: two declaration styles compared, one chosen aloud, pin re-derived under both.
 - **Decision sources, stated plainly:** the index (styles within one framework; structure yours; Minimal APIs scale but you impose the structure; the comparison table's "Yours" against Spring Boot's "Prescribed-ish"), the Express and Spring Boot batch-1 siblings read for this batch, and the fragment line counts asserted by this batch's diagram script. No version, package or feed fact is used or claimed.
 - **Sources:** this subject's earlier reference notes on the two styles (narrowed to the claims above), the index, and lessons 002–003 of this subject.
