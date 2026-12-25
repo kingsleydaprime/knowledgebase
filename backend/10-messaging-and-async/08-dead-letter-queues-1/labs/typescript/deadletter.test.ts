@@ -33,7 +33,7 @@ function handlerFor(sms: FakeSms, calls: Map<string, number>, permanent: boolean
   };
 }
 
-test("a classic queue, nack with requeue: the bad text comes back for ever, and the 9 behind it wait", async () => {
+test("a classic queue, reject with requeue: the bad text comes back for ever, and the 9 behind it wait", async () => {
   await ch.assertQueue("sms");
   publishAll();
   const sms = new FakeSms(5);
@@ -78,6 +78,26 @@ test("delivery limit 3 with a dead-letter exchange: 4 tries, then the bad text w
   assert.equal(sms.total(), 9);
   assert.equal(JSON.parse(dead.content.toString()).phone, "not a phone");
   assert.equal(deathReason(dead), "delivery_limit");
+});
+
+test("the trap: nack with requeue doesn't count towards the limit, so the bad text comes back for ever", async () => {
+  await declareWithDeadLetters(ch, 3);
+  publishAll();
+  let tries = 0;
+  const c = await conn.createChannel();
+  await c.prefetch(1);
+  await c.consume("sms", (msg) => {
+    if (!msg) return;
+    if (JSON.parse(msg.content.toString()).phone !== "not a phone") return c.ack(msg);
+    tries++;
+    c.nack(msg, false, true);
+  });
+  await sleep(1000);
+  const dead = await ch.get("sms.dead");
+  await c.close();
+  report(`limit 3, but nack: tried ${tries} times in 1 second, dead-lettered: ${dead !== false}`);
+  assert.ok(tries > 20, "far past the limit of 3");
+  assert.equal(dead, false, "and nothing in sms.dead");
 });
 
 test("a Permanent error: rejected on the first try, straight to sms.dead", async () => {

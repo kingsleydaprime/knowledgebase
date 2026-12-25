@@ -37,7 +37,8 @@ test("a text that always fails: delivered 3 times, then moved to the dead-letter
   const fail = async () => { throw new Error("invalid phone number"); };
   const counts = [];
   for (let i = 0; i < 3; i++) counts.push((await handleOne(r, fail)).deliveryCount);
-  assert.deepEqual(counts, [1, 2, 3]);
+  report(`delivery counts: ${counts}`);
+  assert.deepEqual(counts, [0, 1, 2], "deliveries before this one");
   assert.equal((await handleOne(r, fail)).result, "nothing", "no fourth delivery");
   await r.close();
   const dlq = client.createReceiver("sms", { subQueueType: "deadLetter" });
@@ -49,17 +50,29 @@ test("a text that always fails: delivered 3 times, then moved to the dead-letter
   await dlq.close();
 });
 
-test("a receiver that takes a message and goes quiet: after the 5-second lock it's delivered again", async () => {
+test("a lock that isn't renewed: after 5 seconds the message is delivered again", async () => {
   await send("sms", [{ body: { phone: phone(2), text: "order received" } }]);
-  const a = client.createReceiver("sms");
+  const a = client.createReceiver("sms", { maxAutoLockRenewalDurationInMs: 0 });
   const [held] = await a.receiveMessages(1, { maxWaitTimeInMs: 2000 });
-  assert.equal(held.deliveryCount, 1);
+  assert.equal(held.deliveryCount, 0);
   const b = client.createReceiver("sms");
   assert.equal((await b.receiveMessages(1, { maxWaitTimeInMs: 1000 })).length, 0, "locked to a");
   await sleep(5500);
   const [again] = await b.receiveMessages(1, { maxWaitTimeInMs: 2000 });
-  assert.equal(again.deliveryCount, 2);
+  assert.equal(again.deliveryCount, 1);
   await b.completeMessage(again);
+  await a.close();
+  await b.close();
+});
+
+test("by default the SDK renews the lock: 7 seconds later the message is still a's", async () => {
+  await send("sms", [{ body: { phone: phone(4), text: "order received" } }]);
+  const a = client.createReceiver("sms");
+  const [held] = await a.receiveMessages(1, { maxWaitTimeInMs: 2000 });
+  const b = client.createReceiver("sms");
+  await sleep(6000);
+  assert.equal((await b.receiveMessages(1, { maxWaitTimeInMs: 1000 })).length, 0, "past the 5-second lock, and still locked");
+  await a.completeMessage(held);
   await a.close();
   await b.close();
 });

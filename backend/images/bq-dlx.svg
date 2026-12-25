@@ -1,8 +1,8 @@
-<svg role="img" width="805pt" height="140pt"
- viewBox="0.00 0.00 805.00 140.00" xmlns="http://www.w3.org/2000/svg">
+<svg role="img" width="809pt" height="140pt"
+ viewBox="0.00 0.00 809.00 140.00" xmlns="http://www.w3.org/2000/svg">
 <title>A quorum queue with a delivery limit of 3 and a dead-letter exchange</title>
 <g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 122.49)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-122.49 786.76,-122.49 786.76,18 -18,18"/>
+<polygon fill="white" stroke="none" points="-18,18 -18,-122.49 790.51,-122.49 790.51,18 -18,18"/>
 <g id="node1" class="node">
 <path fill="#f3f4f6" stroke="#1f2933" stroke-width="1.3" d="M64.35,-65.49C64.35,-65.49 12,-65.49 12,-65.49 6,-65.49 0,-59.49 0,-53.49 0,-53.49 0,-41.49 0,-41.49 0,-35.49 6,-29.49 12,-29.49 12,-29.49 64.35,-29.49 64.35,-29.49 70.35,-29.49 76.35,-35.49 76.35,-41.49 76.35,-41.49 76.35,-53.49 76.35,-53.49 76.35,-59.49 70.35,-65.49 64.35,-65.49"/>
 <text xml:space="preserve" text-anchor="middle" x="38.17" y="-41.89" font-family="Helvetica,Arial,sans-serif" font-size="13.00">publisher</text>
@@ -18,36 +18,36 @@
 <polygon fill="#1f2933" stroke="#1f2933" points="103.23,-50.29 111.23,-47.49 103.23,-44.69 103.23,-50.29"/>
 </g>
 <g id="node3" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M530.11,-104.49C530.11,-104.49 441.76,-104.49 441.76,-104.49 435.76,-104.49 429.76,-98.49 429.76,-92.49 429.76,-92.49 429.76,-80.49 429.76,-80.49 429.76,-74.49 435.76,-68.49 441.76,-68.49 441.76,-68.49 530.11,-68.49 530.11,-68.49 536.11,-68.49 542.11,-74.49 542.11,-80.49 542.11,-80.49 542.11,-92.49 542.11,-92.49 542.11,-98.49 536.11,-104.49 530.11,-104.49"/>
-<text xml:space="preserve" text-anchor="middle" x="485.93" y="-80.89" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SMS consumer</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M533.86,-104.49C533.86,-104.49 445.51,-104.49 445.51,-104.49 439.51,-104.49 433.51,-98.49 433.51,-92.49 433.51,-92.49 433.51,-80.49 433.51,-80.49 433.51,-74.49 439.51,-68.49 445.51,-68.49 445.51,-68.49 533.86,-68.49 533.86,-68.49 539.86,-68.49 545.86,-74.49 545.86,-80.49 545.86,-80.49 545.86,-92.49 545.86,-92.49 545.86,-98.49 539.86,-104.49 533.86,-104.49"/>
+<text xml:space="preserve" text-anchor="middle" x="489.68" y="-80.89" font-family="Helvetica,Arial,sans-serif" font-size="13.00">SMS consumer</text>
 </g>
 <g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M282.22,-58.88C326.17,-64.86 379.23,-72.09 420.04,-77.65"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="419.53,-80.41 427.84,-78.71 420.29,-74.86 419.53,-80.41"/>
+<path fill="none" stroke="#1f2933" d="M282.54,-58.77C327.49,-64.82 382.03,-72.15 423.72,-77.76"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="423.14,-80.5 431.44,-78.8 423.89,-74.95 423.14,-80.5"/>
 </g>
 <g id="node4" class="node">
-<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M571.42,-29.68C571.42,-29.68 545.54,-39.31 545.54,-39.31 539.92,-41.4 528.3,-43.49 522.3,-43.49 522.3,-43.49 449.57,-43.49 449.57,-43.49 443.57,-43.49 431.94,-41.4 426.32,-39.31 426.32,-39.31 400.45,-29.68 400.45,-29.68 394.82,-27.59 394.82,-23.4 400.45,-21.31 400.45,-21.31 426.32,-11.68 426.32,-11.68 431.94,-9.59 443.57,-7.49 449.57,-7.49 449.57,-7.49 522.3,-7.49 522.3,-7.49 528.3,-7.49 539.92,-9.59 545.54,-11.68 545.54,-11.68 571.42,-21.31 571.42,-21.31 577.04,-23.4 577.04,-27.59 571.42,-29.68"/>
-<text xml:space="preserve" text-anchor="middle" x="485.93" y="-19.89" font-family="Helvetica,Arial,sans-serif" font-size="13.00">exchange sms.dlx</text>
+<path fill="#fef3c7" stroke="#1f2933" stroke-width="1.3" d="M575.17,-29.68C575.17,-29.68 549.29,-39.31 549.29,-39.31 543.67,-41.4 532.05,-43.49 526.05,-43.49 526.05,-43.49 453.32,-43.49 453.32,-43.49 447.32,-43.49 435.69,-41.4 430.07,-39.31 430.07,-39.31 404.2,-29.68 404.2,-29.68 398.57,-27.59 398.57,-23.4 404.2,-21.31 404.2,-21.31 430.07,-11.68 430.07,-11.68 435.69,-9.59 447.32,-7.49 453.32,-7.49 453.32,-7.49 526.05,-7.49 526.05,-7.49 532.05,-7.49 543.67,-9.59 549.29,-11.68 549.29,-11.68 575.17,-21.31 575.17,-21.31 580.79,-23.4 580.79,-27.59 575.17,-29.68"/>
+<text xml:space="preserve" text-anchor="middle" x="489.68" y="-19.89" font-family="Helvetica,Arial,sans-serif" font-size="13.00">exchange sms.dlx</text>
 </g>
 <g id="edge4" class="edge">
-<path fill="none" stroke="#1f2933" d="M282.22,-41.07C317.67,-38.35 359.06,-35.17 395.15,-32.39"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="394.94,-35.22 402.7,-31.81 394.51,-29.63 394.94,-35.22"/>
-<text xml:space="preserve" text-anchor="middle" x="335.57" y="-39.91" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> past the limit</text>
+<path fill="none" stroke="#1f2933" d="M282.54,-41.13C318.94,-38.37 361.62,-35.13 398.68,-32.32"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="398.7,-35.13 406.47,-31.73 398.28,-29.54 398.7,-35.13"/>
+<text xml:space="preserve" text-anchor="middle" x="337.45" y="-40.55" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> past the limit</text>
 </g>
 <g id="edge3" class="edge">
-<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M429.22,-77.47C414.93,-73.03 400.44,-66.39 389.2,-56.49 374.8,-43.81 387.35,-27.61 371.2,-17.24 337.07,4.65 291.7,-4.46 256.04,-18.22"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="255.44,-15.45 249.07,-21.04 257.54,-20.64 255.44,-15.45"/>
-<text xml:space="preserve" text-anchor="middle" x="335.57" y="-18.04" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> nack, requeue</text>
+<path fill="none" stroke="#1f2933" stroke-dasharray="5,2" d="M432.97,-77.47C418.68,-73.03 404.19,-66.39 392.95,-56.49 378.55,-43.81 391.1,-27.61 374.95,-17.24 339.86,5.27 293.1,-4.15 256.55,-18.2"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="255.75,-15.5 249.37,-21.08 257.84,-20.69 255.75,-15.5"/>
+<text xml:space="preserve" text-anchor="middle" x="337.45" y="-18.04" font-family="Helvetica,Arial,sans-serif" font-size="11.00" fill="#374151"> reject, requeue</text>
 </g>
 <g id="node5" class="node">
-<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M768.76,-46.35C768.76,-48.91 735.35,-50.98 694.21,-50.98 653.08,-50.98 619.66,-48.91 619.66,-46.35 619.66,-46.35 619.66,-4.63 619.66,-4.63 619.66,-2.08 653.08,0 694.21,0 735.35,0 768.76,-2.08 768.76,-4.63 768.76,-4.63 768.76,-46.35 768.76,-46.35"/>
-<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M768.76,-46.35C768.76,-43.79 735.35,-41.72 694.21,-41.72 653.08,-41.72 619.66,-43.79 619.66,-46.35"/>
-<text xml:space="preserve" text-anchor="middle" x="694.21" y="-26.64" font-family="Helvetica,Arial,sans-serif" font-size="13.00">queue sms.dead</text>
-<text xml:space="preserve" text-anchor="middle" x="694.21" y="-13.14" font-family="Helvetica,Arial,sans-serif" font-size="13.00">x&#45;death: delivery_limit</text>
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M772.51,-46.35C772.51,-48.91 739.1,-50.98 697.96,-50.98 656.83,-50.98 623.41,-48.91 623.41,-46.35 623.41,-46.35 623.41,-4.63 623.41,-4.63 623.41,-2.08 656.83,0 697.96,0 739.1,0 772.51,-2.08 772.51,-4.63 772.51,-4.63 772.51,-46.35 772.51,-46.35"/>
+<path fill="none" stroke="#1f2933" stroke-width="1.3" d="M772.51,-46.35C772.51,-43.79 739.1,-41.72 697.96,-41.72 656.83,-41.72 623.41,-43.79 623.41,-46.35"/>
+<text xml:space="preserve" text-anchor="middle" x="697.96" y="-26.64" font-family="Helvetica,Arial,sans-serif" font-size="13.00">queue sms.dead</text>
+<text xml:space="preserve" text-anchor="middle" x="697.96" y="-13.14" font-family="Helvetica,Arial,sans-serif" font-size="13.00">x&#45;death: delivery_limit</text>
 </g>
 <g id="edge5" class="edge">
-<path fill="none" stroke="#1f2933" d="M584.33,-25.49C592.82,-25.49 601.36,-25.49 609.72,-25.49"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="609.56,-28.29 617.56,-25.49 609.56,-22.69 609.56,-28.29"/>
+<path fill="none" stroke="#1f2933" d="M588.08,-25.49C596.57,-25.49 605.11,-25.49 613.47,-25.49"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="613.31,-28.29 621.31,-25.49 613.31,-22.69 613.31,-28.29"/>
 </g>
 </g>
 </svg>

@@ -4,8 +4,9 @@ export const connect = (connectionString: string) => new ServiceBusClient(connec
 
 // Peek-lock, Service Bus's default way of receiving: a received message is locked to this receiver for the
 // queue's lock duration (5 seconds here) instead of being deleted. completeMessage deletes it; abandonMessage
-// unlocks it at once for another try. Every delivery adds 1 to deliveryCount, and a message delivered more than
-// the queue's MaxDeliveryCount times (3 here) is moved to the queue's dead-letter sub-queue.
+// unlocks it at once for another try. In this SDK deliveryCount is how many times the message was delivered before
+// now, so it's 0 on the first try. After MaxDeliveryCount failed deliveries (3 here), the message is moved to the
+// queue's dead-letter sub-queue.
 export async function handleOne(receiver: ServiceBusReceiver, handle: (body: any) => Promise<void>) {
   const [msg] = await receiver.receiveMessages(1, { maxWaitTimeInMs: 1000 });
   if (!msg) return { result: "nothing" as const };

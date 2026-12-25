@@ -47,7 +47,7 @@ For each regular customer, the post office keeps a pigeonhole, and only one cous
 
 1. **Namespace**: This is your own Service Bus in Azure, with its own address. Queues and topics live inside it.
 2. **Peek-lock**: This is receiving a message by locking it, not deleting it, until you complete or abandon it, or the lock runs out.
-3. **Delivery count**: This is how many times a message has been handed to a receiver. Past the queue's maximum, the message is dead-lettered.
+3. **Delivery count**: This is how Service Bus counts a message's deliveries. Once the queue's maximum number of deliveries have failed, the message is dead-lettered. The JavaScript SDK shows the deliveries before this one, so it starts at 0.
 4. **Dead-letter sub-queue**: This is the second queue every Service Bus queue and subscription has, holding messages that couldn't be delivered, with the reason why.
 5. **Session**: This is a group of messages with the same session id. One receiver at a time holds a session and gets its messages in order.
 6. **Subscription**: This is a topic's named copy of its messages, read like a queue, optionally with a filter.
@@ -64,8 +64,9 @@ export const connect = (connectionString: string) => new ServiceBusClient(connec
 
 // Peek-lock, Service Bus's default way of receiving: a received message is locked to this receiver for the
 // queue's lock duration (5 seconds here) instead of being deleted. completeMessage deletes it; abandonMessage
-// unlocks it at once for another try. Every delivery adds 1 to deliveryCount, and a message delivered more than
-// the queue's MaxDeliveryCount times (3 here) is moved to the queue's dead-letter sub-queue.
+// unlocks it at once for another try. In this SDK deliveryCount is how many times the message was delivered before
+// now, so it's 0 on the first try. After MaxDeliveryCount failed deliveries (3 here), the message is moved to the
+// queue's dead-letter sub-queue.
 export async function handleOne(receiver: ServiceBusReceiver, handle: (body: any) => Promise<void>) {
   const [msg] = await receiver.receiveMessages(1, { maxWaitTimeInMs: 1000 });
   if (!msg) return { result: "nothing" as const };
@@ -111,7 +112,9 @@ Send one text to `sms` and handle it with a handler that succeeds; then try to r
 
 <details><summary>What you should see</summary>
 
-The good text should be `done`, and the queue then empty. The bad one should be abandoned with delivery counts 1, 2 and 3, and the fourth call should find nothing: Service Bus moved it to the dead-letter sub-queue, where it waits with `deadLetterReason` `MaxDeliveryCountExceeded`.
+The good text should be `done`, and the queue then empty. The bad one should be abandoned three times, with delivery counts 0, 1 and 2, and the fourth call should find nothing: Service Bus moved it to the dead-letter sub-queue, where it waits with `deadLetterReason` `MaxDeliveryCountExceeded`.
+
+The count starts at 0 because Service Bus sends the number of earlier deliveries, and the JavaScript SDK passes it on unchanged. The .NET SDK adds 1, so the same three tries read 1, 2 and 3 there. If your code compares the count with a limit, check which one your SDK gives you.
 
 </details>
 
@@ -124,15 +127,17 @@ That's [[backend/10-messaging-and-async/02-queues-and-workers-2/index|lesson 02]
 ## Step 3: a lock that runs out
 <!-- bite: 6eb697dd-da3b-48bf-9d09-8cd8e5a6f776 -->
 
-Send a text. Receiver A receives it and does nothing. Receiver B tries at once, then again after 5.5 seconds.
+Send a text. Create receiver A with `createReceiver("sms", { maxAutoLockRenewalDurationInMs: 0 })`, receive the text with it, and do nothing more. Receiver B tries at once, then again after 5.5 seconds. Then do it all again with a plain `createReceiver("sms")` for A.
 
 <details><summary>What you should see</summary>
 
-B's first try should get nothing: the message is locked to A. After the 5-second lock, B should get it with a delivery count of 2. Like [[backend/10-messaging-and-async/02-queues-and-workers-2/index|lesson 02]], a slow handler should renew the lock (`receiver.renewMessageLock(msg)`), and the SDK's `subscribe` API can renew locks for you while a handler runs.
+B's first try should get nothing: the message is locked to A. After the 5-second lock, B should get it with a delivery count of 1: one delivery before this one.
+
+With a plain receiver, B should get nothing the second time either. The SDK renews A's lock in the background, for up to 5 minutes by default. That's [[backend/10-messaging-and-async/02-queues-and-workers-2/index|lesson 02]]'s heartbeat, done for you, so a slow handler keeps its message. The catch is a handler that's stuck: its process is alive, so the lock keeps being renewed, and nobody else gets the message until the 5 minutes are up. If A's process dies or disconnects, the renewing stops, and B gets the message when the lock runs out: about 5.1 seconds in our runs.
 
 </details>
 
-**Done when** B received A's message after the lock ran out.
+**Done when** B received A's message with renewal off, and didn't with it on.
 
 ## Step 4: sessions keep a customer in order
 <!-- bite: 865027e2-f06c-43b1-9515-09f316a09e07 -->
@@ -204,7 +209,7 @@ Try each one before you open the answer.
 
    <details><summary>Answer</summary>
 
-   5. Each delivery adds 1 to the count; once a message has been delivered 5 times and is abandoned again, Service Bus moves it to the dead-letter sub-queue instead of delivering it a sixth time.
+   5. MaxDeliveryCount is the number of tries. When the fifth one is abandoned, Service Bus moves it to the dead-letter sub-queue instead of delivering it a sixth time.
 
    </details>
 
@@ -274,6 +279,5 @@ Every broker so far has had some way of setting failed messages aside: [[backend
 ## About this lesson
 <!-- bite: ac3ef1a9-48d7-4cc7-8a51-5925abfb085a -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. One lesson on Azure Service Bus, backend section 10.
-- **Checked (once run):** the lab runs against the Service Bus emulator with `@azure/service-bus` 7.10.0 and asserts: a completed message leaves the queue empty; a message that always fails is delivered with counts 1, 2 and 3, not a fourth time, and is in the dead-letter sub-queue with `MaxDeliveryCountExceeded`; a message held without completing is invisible to another receiver, then delivered again with count 2 after 5.5 seconds; a session receiver gets one customer's seqs 1 to 4 and the next a different customer; a topic delivers 6 events to `sms` and 3 to the `area = 'yaba'` subscription; a message scheduled 3 seconds ahead is invisible at once and delivered after; two sends with one `messageId` deliver once. The emulator has documented limits compared with Azure; whether it supports each feature used here (SQL filters, duplicate detection, sessions) is one of the things the first run checks. Step 6 is the learner's own and isn't in the lab.
+- **Checked:** the lab runs against the Service Bus emulator with `@azure/service-bus` 7.10.0 and asserts: a completed message leaves the queue empty; a message that always fails is delivered with counts 0, 1 and 2, not a fourth time, and is in the dead-letter sub-queue with `MaxDeliveryCountExceeded`; a message held with lock renewal off is invisible to another receiver, then delivered again with count 1 after 5.5 seconds; with the default settings it's still locked after 7 seconds; a session receiver gets one customer's seqs 1 to 4 and the next a different customer; a topic delivers 6 events to `sms` and 3 to the `area = 'yaba'` subscription; a message scheduled 3 seconds ahead is invisible at once and delivered after; two sends with one `messageId` deliver once. The emulator supports every feature used here (SQL filters, duplicate detection, sessions, scheduling); none of it was run against real Azure. That a disconnected receiver's message comes back after about 5.1 seconds was measured in a separate script, not the lab. The 5-minute renewal limit is the SDK's default, not measured. That .NET adds 1 to the count is from its source (`AmqpMessageConverter.cs`), not run. Step 6 is the learner's own and isn't in the lab.

@@ -1,6 +1,6 @@
 {
   "lesson": "backend/10-messaging-and-async/07-azure-service-bus/index.md",
   "setup": [["npm", "ci", "--silent"]],
-  "run": [["sh", "../shared/with-servicebus.sh", "node", "--test", "servicebus.test.ts"]],
+  "run": [["sh", "../shared/with-servicebus.sh", "node", "--test", "--test-force-exit", "servicebus.test.ts"]],
   "embedded": ["servicebus.ts"]
 }

@@ -47,7 +47,7 @@ So Mama Put makes two rules. Any letter that has come back three times goes in a
 1. **Poison message**: This is a message that fails every time it's handled, whatever the timing.
 2. **Dead-letter queue (DLQ)**: This is a queue that holds messages taken out of normal processing, to be looked at later.
 3. **Dead-letter exchange (DLX)**: This is the exchange RabbitMQ sends a queue's dead letters to. Bind a queue to it, and that queue is the DLQ.
-4. **Delivery limit**: This is a quorum queue setting: how many times a message may be returned before it's dead-lettered.
+4. **Delivery limit**: This is a quorum queue setting: how many times a message may fail and be returned before it's dead-lettered. Rejecting it with requeue counts, and so does a consumer that crashes while holding it. A `nack` with requeue doesn't, since RabbitMQ 4.3.
 5. **Temporary failure**: This is a failure that might go away on another try, such as a timeout or a provider that's down.
 6. **Permanent failure**: This is a failure no retry will fix, such as invalid data or a missing record.
 
@@ -67,7 +67,7 @@ export class Permanent extends Error {}
 
 // The sms queue, set up so a message it gives up on moves to sms.dead instead of vanishing:
 //   x-queue-type quorum:       a quorum queue counts each message's deliveries
-//   x-delivery-limit:          after this many returns, the message is dead-lettered instead of delivered again
+//   x-delivery-limit:          after this many failed deliveries, the message is dead-lettered instead of delivered again
 //   x-dead-letter-exchange:    where dead-lettered messages go; sms.dead is bound to it
 export async function declareWithDeadLetters(ch: amqp.Channel, limit: number) {
   await ch.assertExchange("sms.dlx", "fanout");
@@ -79,9 +79,10 @@ export async function declareWithDeadLetters(ch: amqp.Channel, limit: number) {
   });
 }
 
-// A consumer that sorts failures. A temporary failure is nacked with requeue, so it's tried again (and the queue's
-// delivery limit stops it trying for ever). A Permanent one is nacked without requeue: rejected for good, which
-// sends it to the dead-letter exchange at once.
+// A consumer that sorts failures. A temporary failure is rejected with requeue, so it's tried again (and the queue's
+// delivery limit stops it trying for ever). A Permanent one is rejected without requeue, which sends it to the
+// dead-letter exchange at once. It has to be reject, not nack: since RabbitMQ 4.3 a nack with requeue doesn't count
+// towards the delivery limit, so a message that always fails would come back for ever.
 export async function consumeSorting(ch: amqp.Channel, queue: string, handle: (sms: Sms) => Promise<void>) {
   await ch.prefetch(1);
   await ch.consume(queue, async (msg) => {
@@ -90,20 +91,22 @@ export async function consumeSorting(ch: amqp.Channel, queue: string, handle: (s
       await handle(JSON.parse(msg.content.toString()));
       ch.ack(msg);
     } catch (e) {
-      ch.nack(msg, false, !(e instanceof Permanent));
+      ch.reject(msg, !(e instanceof Permanent));
     }
   });
 }
 
 // Why a message was dead-lettered, from the x-death header RabbitMQ adds:
-// "rejected" (nacked without requeue), "delivery_limit", "expired" (its TTL ran out) or "maxlen" (queue full).
+// "rejected" (rejected without requeue), "delivery_limit", "expired" (its TTL ran out) or "maxlen" (queue full).
 export function deathReason(msg: amqp.Message): string | undefined {
   const deaths = msg.properties.headers?.["x-death"] as { reason: string }[] | undefined;
   return deaths?.[0]?.reason;
 }
 ```
 
-`ch.nack(msg, false, requeue)` is the opposite of `ack`: "I couldn't handle this". The middle argument would nack every earlier unacked message too; we never want that. The last one decides between "try it again" and "give up on it".
+`ch.reject(msg, requeue)` is the opposite of `ack`: "I couldn't handle this". The second argument decides between "try it again" and "give up on it".
+
+**Watch out for `ch.nack`.** It looks like the same thing, and up to RabbitMQ 4.2 it was. Since 4.3, a `nack` with requeue means "I'm giving this back", not "this failed", so it doesn't count towards the delivery limit. Plenty of code and tutorials still use it. With a limit of 3 and `nack` in place of `reject`, our bad text was tried more than 160 times in 1 second and never reached `sms.dead`.
 
 **Done when** `deadletter.ts` exists.
 
@@ -114,7 +117,7 @@ Declare `sms` as a plain classic queue. Publish the bad text (`not a phone`) and
 
 <details><summary>What you should see</summary>
 
-The bad text should have been tried hundreds of times, and fewer than 9 good texts sent, probably none. Each nack with requeue puts the message back where it was, at the front, and with prefetch 1 it's the next one delivered. The consumer spins on one message at full speed, and the queue behind it stops.
+The bad text should have been tried more than a thousand times (about 1,300 to 1,400 in our runs), and no good texts sent. Each reject with requeue puts the message back where it was, at the front, and with prefetch 1 it's the next one delivered. The consumer spins on one message at full speed, and the queue behind it stops.
 
 </details>
 
@@ -127,7 +130,7 @@ Now declare `sms` as a quorum queue with no other settings, and run the same thi
 
 <details><summary>What you should see</summary>
 
-The bad text should be tried 21 times, then disappear, and all 9 good texts should go. RabbitMQ 4 gives quorum queues a default delivery limit of 20: after 20 returns, the message is dropped. With no dead-letter exchange set, "dropped" means deleted, and the server log has a warning nobody reads. The queue is unblocked, but the customer never gets a text and nobody knows.
+The bad text should be tried 21 times, then disappear, and all 9 good texts should go. RabbitMQ 4 gives quorum queues a default delivery limit of 20: after 20 failed returns, the message is dropped. With no dead-letter exchange set, "dropped" means deleted, and the server log says nothing about it. All it has is a line from when the queue was declared: `delivery_limit not set, defaulting to 20`. The queue is unblocked, but the customer never gets a text and nobody knows.
 
 </details>
 
@@ -142,7 +145,7 @@ The bad text should be tried 4 times (the first delivery and 3 returns), then ap
 
 </details>
 
-![Tries of one poison message: hundreds a second in a classic queue with requeue, 21 then silently dropped in a quorum queue with RabbitMQ 4's default, 4 then kept in sms.dead with a limit of 3 and a dead-letter exchange](../../images/bq-poison.svg)
+![Tries of one poison message: over a thousand a second in a classic queue with requeue, 21 then silently dropped in a quorum queue with RabbitMQ 4's default, 4 then kept in sms.dead with a limit of 3 and a dead-letter exchange](../../images/bq-poison.svg)
 
 ## Where dead letters go, drawn
 <!-- bite: b6faa942-5f83-43cd-a24d-f05924f57628 -->
@@ -191,7 +194,7 @@ The failed text sits in `sms.wait` for 5 seconds, expires, and is dead-lettered 
 Try each one before you open the answer.
 
 1. <!-- q: mcq id="3755856d" -->
-   A consumer with prefetch 1 nacks a message with requeue every time it fails. One message always fails. What happens to the queue?
+   A consumer with prefetch 1 reads from a classic queue, and rejects a message with requeue every time it fails. One message always fails. What happens to the queue?
 
    - [ ] the bad message is skipped and the others are handled
    - [x] the bad message is redelivered again and again, and messages behind it wait
@@ -205,18 +208,18 @@ Try each one before you open the answer.
    </details>
 
 2. <!-- q: exact id="4fc3710f" answer="6" -->
-   A quorum queue has `x-delivery-limit: 5` and a dead-letter exchange. A message always fails and is nacked with requeue. How many times is it delivered before it's dead-lettered?
+   A quorum queue has `x-delivery-limit: 5` and a dead-letter exchange. A message always fails and is rejected with requeue. How many times is it delivered before it's dead-lettered?
 
    <details><summary>Answer</summary>
 
-   6: the first delivery plus 5 returns. The lab's limit of 3 gave 4 tries.
+   6: the first delivery plus 5 returns. The lab's limit of 3 gave 4 tries. With `nack` instead of `reject`, RabbitMQ 4.3 and later would never stop.
 
    </details>
 
 3. <!-- q: mcq id="1ce2d71f" -->
    A handler fails because the customer it's texting was deleted from the database. What should it do?
 
-   - [ ] nack with requeue, so it's tried again
+   - [ ] reject it with requeue, so it's tried again
    - [x] reject it without requeue, so it's dead-lettered at once
    - [ ] ack it, so it's forgotten
    - [ ] wait a minute and try again
@@ -228,11 +231,11 @@ Try each one before you open the answer.
    </details>
 
 4. <!-- q: mcq id="b3d9b28d" -->
-   In RabbitMQ 4, a quorum queue has no `x-delivery-limit` and no dead-letter exchange. What happens to a message that keeps failing?
+   In RabbitMQ 4, a quorum queue has no `x-delivery-limit` and no dead-letter exchange. What happens to a message that keeps failing and is rejected with requeue?
 
    - [ ] it's retried for ever
    - [ ] it's moved to a default dead-letter queue
-   - [x] after 20 returns it's dropped, with only a warning in the server log
+   - [x] after 20 returns it's dropped, with nothing in the server log to say so
    - [ ] the queue stops accepting messages
 
    <details><summary>Answer</summary>
@@ -265,6 +268,5 @@ The dead letters are now kept, with their reason. Two jobs remain: finding out w
 ## About this lesson
 <!-- bite: 8f0e5aa4-63b6-43cf-8cae-97b798916148 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Part 1 of 2 on dead-letter queues, backend section 10.
-- **Checked (once run):** the lab runs against a throwaway RabbitMQ 4 with `amqplib` 2.4.3, publishing 1 bad text before 9 good ones, and asserts: in a classic queue with requeue, the bad text is tried more than 100 times in 1 second and fewer than 9 good texts go; in a quorum queue with no settings, it's tried 21 times, all 9 go, and the queue ends empty; with `declareWithDeadLetters(ch, 3)`, it's tried 4 times, all 9 go, and it's in `sms.dead` with `x-death` reason `delivery_limit`; thrown as `Permanent`, it's tried once and dead-lettered with reason `rejected`. The default quorum-queue delivery limit of 20 is from RabbitMQ 4.0's release notes; whether the 21st delivery happens, and where a requeued message goes back to in each queue type, are things the first run checks. Step 6 is the learner's own and isn't in the lab.
+- **Checked:** the lab runs against a throwaway RabbitMQ 4 with `amqplib` 2.4.3, publishing 1 bad text before 9 good ones, and asserts: in a classic queue with requeue, the bad text is tried more than 100 times in 1 second and fewer than 9 good texts go; in a quorum queue with no settings, it's tried 21 times, all 9 go, and the queue ends empty; with `declareWithDeadLetters(ch, 3)`, it's tried 4 times, all 9 go, and it's in `sms.dead` with `x-death` reason `delivery_limit`; with the same limit but `nack` with requeue, it's tried more than 20 times in 1 second and `sms.dead` stays empty; thrown as `Permanent`, it's tried once and dead-lettered with reason `rejected`. Run on RabbitMQ 4.4.1. The first run used `nack`, and the limit never triggered: [RabbitMQ's quorum queue docs](https://www.rabbitmq.com/docs/quorum-queues) say that since 4.3 only failures count (`reject`, or a lost connection or channel), not `nack` with requeue. The default limit of 20 dates from RabbitMQ 4.0. Step 6 is the learner's own and isn't in the lab.

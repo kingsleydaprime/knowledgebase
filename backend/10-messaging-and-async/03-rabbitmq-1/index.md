@@ -146,7 +146,7 @@ Publish 100 again. Start a consumer with **auto** ack and no prefetch limit, wit
 
 <details><summary>What you should see</summary>
 
-Auto ack: about 10 texts (200 ms ÷ 20 ms), and 0 left in the queue. The other 90 were pushed to the consumer straight away and counted as done the moment they left, so they're gone. Manual ack: about 10 texts, and about 90 back in the queue for the next consumer. The two numbers should add up to 100, or 101 if a text went out just before the connection closed and its ack never arrived, which is at-least-once again.
+Auto ack: about 10 texts (200 ms ÷ 20 ms), and 0 left in the queue. The other 90 were pushed to the consumer straight away and counted as done the moment they left, so they're gone. Manual ack: about 10 texts, and about 90 back in the queue for the next consumer. The two numbers should add up to 100, or 101 if a text went out just before the connection closed and its ack never arrived, which is at-least-once again. Every run of ours gave 10 texts and 91 back: 101.
 
 </details>
 
@@ -163,11 +163,11 @@ Start two consumers on `sms`, one with a 100 ms provider and one with a 10 ms on
 
 <details><summary>What you should see</summary>
 
-No limit: 50 each, about 5,000 ms. RabbitMQ pushed every other message to each consumer the moment it arrived, so the slow one has 50 queued up inside it while the fast one finishes in half a second and sits idle. Prefetch 1: the fast one should do about 90 and the slow one about 10, and the whole lot should take under 1 second. Each gets a new message only when it acks the last.
+No limit: 50 each, about 5,000 ms. RabbitMQ pushed every other message to each consumer the moment it arrived, so the slow one has 50 queued up inside it while the fast one finishes in half a second and sits idle. Prefetch 1: the fast one should do about 89 and the slow one about 11, and the whole lot should take about 1,120 ms, between 4 and 5 times sooner. Each gets a new message only when it acks the last.
 
 </details>
 
-![A slow and a fast consumer: with no prefetch limit they get 50 each and take about 5,000 ms; with prefetch 1, about 90 and 10, in about 900 ms](../../images/bq-prefetch.svg)
+![A slow and a fast consumer: with no prefetch limit they get 50 each and take about 5,000 ms; with prefetch 1, about 89 and 11, in about 1,120 ms](../../images/bq-prefetch.svg)
 
 Prefetch 1 is the fairest but adds a round trip per message. With fast handlers, a prefetch of 10 to 50 keeps a consumer busy while its acks travel. What matters is that there is a limit.
 
@@ -282,6 +282,5 @@ Everything here was lost if RabbitMQ itself restarted: queues and messages lived
 ## About this lesson
 <!-- bite: be43c23f-d5fd-47cb-a3dd-b1d01591316c -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Part 1 of 2 on RabbitMQ, backend section 10.
-- **Checked (once run):** the lab runs against a throwaway RabbitMQ 4 (`rabbitmq:4-alpine`) with `amqplib` 2.4.3 and asserts: 100 messages with manual ack and prefetch 1 give 100 texts and an empty queue; a consumer that dies after 200 ms with a 20 ms provider sends 5 to 15 texts, leaving 0 in the queue with auto ack and 99 to 101 texted plus requeued with manual ack and prefetch 10; a 100 ms and a 10 ms consumer get 50 each and take at least 5,000 ms without a prefetch limit, and with prefetch 1 the fast one does at least 80 in under 2,000 ms; a fanout exchange puts 3 orders in each of 2 queues; 5 messages published to an exchange with no bound queue are accepted and lost. The "about 90 and 10, about 900 ms" is worked out, not measured: the fast consumer does 10 texts in the time the slow one does 1. Step 6 is the learner's own and isn't in the lab.
+- **Checked:** the lab runs against a throwaway RabbitMQ 4 (`rabbitmq:4-alpine`) with `amqplib` 2.4.3 and asserts: 100 messages with manual ack and prefetch 1 give 100 texts and an empty queue; a consumer that dies after 200 ms with a 20 ms provider sends 5 to 15 texts, leaving 0 in the queue with auto ack and 99 to 101 texted plus requeued with manual ack and prefetch 10; a 100 ms and a 10 ms consumer get 50 each and take at least 5,000 ms without a prefetch limit, and with prefetch 1 the fast one does at least 80 in under 2,000 ms; a fanout exchange puts 3 orders in each of 2 queues; 5 messages published to an exchange with no bound queue are accepted and lost. The 11, 89 and about 1,120 ms were the same in all our runs on RabbitMQ 4.4.1 (1,123 to 1,133 ms). With no overhead at all it would be about 9, 91 and 900 ms. Step 6 is the learner's own and isn't in the lab.

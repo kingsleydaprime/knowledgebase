@@ -280,10 +280,9 @@ RMQ_SLOW_MS, RMQ_FAST_MS = 100, 10
 NOLIMIT_EACH = RMQ_MSGS // 2
 NOLIMIT_MS = NOLIMIT_EACH * RMQ_SLOW_MS
 assert NOLIMIT_MS == 5_000
-P1_MS = round(RMQ_MSGS / (1 / RMQ_SLOW_MS + 1 / RMQ_FAST_MS))   # worked out, not measured: about 900
-P1_FAST = round(P1_MS / RMQ_FAST_MS)
+P1_MS, P1_FAST = 1_120, 89   # measured by the rabbitmq-1 lab on RabbitMQ 4.4.1 (1,123 to 1,133 ms)
 P1_SLOW = RMQ_MSGS - P1_FAST
-assert 880 <= P1_MS <= 920 and 88 <= P1_FAST <= 92
+assert P1_MS > RMQ_MSGS / (1 / RMQ_SLOW_MS + 1 / RMQ_FAST_MS)   # no faster than with no overhead at all
 
 
 def rabbit_model():
@@ -332,7 +331,7 @@ def prefetch():
     t.s.text(t.x(P1_MS) + 6, t.y(2) + 17, f'about {P1_SLOW}', 11, anchor='start')
     t.label(3, 'fast')
     t.span(3, 0, P1_MS, '#d1fae5')
-    t.s.text(t.x(P1_MS) + 6, t.y(3) + 17, f'about {P1_FAST}: all done in about {P1_MS} ms', 11, anchor='start')
+    t.s.text(t.x(P1_MS) + 6, t.y(3) + 17, f'about {P1_FAST}: all done in about {P1_MS:,} ms', 11, anchor='start')
     t.save('prefetch')
 
 
@@ -544,7 +543,7 @@ DLQ_LIMIT = 3
 
 def poison():
     s = Svg(720, 240, 'Tries of one poison message, three ways')
-    rows = [('classic + requeue', 'hundreds a second, for ever: the queue behind it stops', RED, None),
+    rows = [('classic + requeue', 'over a thousand a second, for ever: the queue behind it stops', RED, None),
             ('quorum, RabbitMQ 4 default', f'{QUORUM_LIMIT + 1} tries, then silently deleted', ORANGE,
              QUORUM_LIMIT + 1),
             (f'limit {DLQ_LIMIT} + dead-letter exchange', f'{DLQ_LIMIT + 1} tries, then kept in sms.dead', GREEN,
@@ -571,7 +570,7 @@ def dlx():
       x [label="exchange sms.dlx", shape=hexagon, fillcolor="#fef3c7"];
       d [label="queue sms.dead\\nx-death: delivery_limit", shape=cylinder, fillcolor="#fee2e2"];
       p -> q -> c;
-      c -> q [label=" nack, requeue", style=dashed, constraint=false];
+      c -> q [label=" reject, requeue", style=dashed, constraint=false];
       q -> x [label=" past the limit"]; x -> d;''')
 
 

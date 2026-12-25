@@ -146,7 +146,7 @@ Make a topic `orders` with 1 partition and publish the 20 orders. Write a handle
 
 <details><summary>What you should see</summary>
 
-Orders 0 to 4, and a committed offset of 5 at most. When the handler throws, kafkajs retries the message, then restarts the consumer, which starts again at the committed offset: order 5, which fails again. Lag should sit at 15 and grow with every new order. In production this looks like "the SMS service stopped" with no error rate to speak of: one error, repeated.
+Orders 0 to 4, and a committed offset of 5. When the handler throws, kafkajs retries the message, then restarts the consumer, which starts again at the committed offset: order 5, which fails again. Lag should sit at 15 and grow with every new order. In production this looks like "the SMS service stopped" with no error rate to speak of: one error, repeated.
 
 </details>
 
@@ -298,6 +298,5 @@ That completes the section: jobs in a table, RabbitMQ, Kafka and Service Bus, an
 ## About this lesson
 <!-- bite: 999e8c84-7e10-4470-b05a-d73354bd7f89 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Part 2 of 2 on dead-letter queues, backend section 10.
-- **Checked (once run):** the lab runs against a throwaway single-node Kafka 4.1.1 with `kafkajs` 2.2.4, on one partition of 20 orders with bad phones at offsets 5 and 12 and an unknown dish at 17, and asserts: with no dead-letter topic, only orders 0 to 4 are handled in 8 seconds and the committed offset is at most 5; with `consumeWithDlt` and 3 tries, 17 are handled, the committed offset is 20, and `orders.dlt` holds 3 letters from offsets 5, 12 and 17, counting 2 `invalid phone number` and 1 `unknown dish: ofada stew`; after normalising `+234` numbers and redriving that error, 2 are sent back, orders 5 and 12 are handled, and the topic's end offset is 22. Step 6 is the learner's own and isn't in the lab.
+- **Checked:** the lab runs against a throwaway single-node Kafka 4.1.1 with `kafkajs` 2.2.4, on one partition of 20 orders with bad phones at offsets 5 and 12 and an unknown dish at 17, and asserts: with no dead-letter topic, only orders 0 to 4 are handled in 8 seconds and the committed offset is at most 5 (it was 5); with `consumeWithDlt` and 3 tries, 17 are handled, the committed offset is 20, and `orders.dlt` holds 3 letters from offsets 5, 12 and 17, counting 2 `invalid phone number` and 1 `unknown dish: ofada stew`; after normalising `+234` numbers and redriving that error, 2 are sent back, orders 5 and 12 are handled, and the topic's end offset is 22. Step 6 is the learner's own and isn't in the lab.

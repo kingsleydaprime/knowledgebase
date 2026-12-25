@@ -1,7 +1,7 @@
 // Run through ../shared/with-rabbitmq.sh, which gives RABBIT_CONTAINER and RUNNER so the test can restart the broker.
 import { beforeEach, test } from "node:test";
 import assert from "node:assert/strict";
-import { execFileSync } from "node:child_process";
+import { execFileSync, spawnSync } from "node:child_process";
 import amqp from "amqplib";
 import { declareSms, orderTopics, publish, publishConfirmed } from "./reliable.ts";
 
@@ -26,10 +26,20 @@ async function waiting(q: string) {
   const { conn, ch } = await connect();
   try { return (await ch.checkQueue(q)).messageCount; } finally { await conn.close(); }
 }
+// How many times the broker has finished starting, from its log. It accepts connections a little before that, and a
+// quorum queue made in between may not survive the next restart.
+function startups() {
+  const r = spawnSync(process.env.RUNNER!, ["logs", process.env.RABBIT_CONTAINER!], { encoding: "utf8", maxBuffer: 2 ** 26 });
+  return (r.stdout + r.stderr).split("Server startup complete").length - 1;
+}
 async function restartBroker() {
+  const before = startups();
   execFileSync(process.env.RUNNER!, ["restart", process.env.RABBIT_CONTAINER!]);
-  await (await connect()).conn.close();                     // wait until it accepts connections again
-  await sleep(2000);                                        // and its queues have recovered
+  for (let i = 0; startups() === before; i++) {
+    if (i > 180) throw new Error("the broker didn't finish starting in 90 seconds");
+    await sleep(500);
+  }
+  await sleep(2000);                                        // let its queues recover
 }
 
 beforeEach(async () => {

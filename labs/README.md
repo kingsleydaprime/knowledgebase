@@ -57,13 +57,6 @@ Lessons are written first and run later ([[COURSE-STANDARD#8. Hands-on by defaul
 
 | Lesson | Command, from the vault root | Needs |
 |---|---|---|
-| [[backend/10-messaging-and-async/03-rabbitmq-1/index\|RabbitMQ 1]] | `python3 labs/run.py rabbitmq-1/typescript` | RabbitMQ 4 in podman (`rabbitmq:4-alpine`, pulled) |
-| [[backend/10-messaging-and-async/04-rabbitmq-2/index\|RabbitMQ 2]] | `python3 labs/run.py rabbitmq-2/typescript` | RabbitMQ 4 in podman (pulled); restarts the container |
-| [[backend/10-messaging-and-async/05-kafka-1/index\|Kafka 1]] | `python3 labs/run.py kafka-1/typescript` | Kafka in podman (`apache/kafka-native:4.1.1`, pulled) |
-| [[backend/10-messaging-and-async/06-kafka-2/index\|Kafka 2]] | `python3 labs/run.py kafka-2/typescript` | Kafka in podman (pulled); about 30 s for the dead-member step |
-| [[backend/10-messaging-and-async/07-azure-service-bus/index\|Azure Service Bus]] | `python3 labs/run.py azure-service-bus/typescript` | the Service Bus emulator and SQL Server (about 2 GB of RAM, not pulled: ask first) |
-| [[backend/10-messaging-and-async/08-dead-letter-queues-1/index\|Dead-Letter Queues 1]] | `python3 labs/run.py dead-letter-queues-1/typescript` | RabbitMQ 4 in podman (pulled) |
-| [[backend/10-messaging-and-async/09-dead-letter-queues-2/index\|Dead-Letter Queues 2]] | `python3 labs/run.py dead-letter-queues-2/typescript` | Kafka in podman (pulled) |
 | [[backend/13-cloud-and-infrastructure/01-containers-1/index\|Containers 1]] | `python3 labs/run.py containers-1/typescript` | podman; pulls node:24 (about 1.1 GB) and node:24-alpine: ask first |
 | [[backend/13-cloud-and-infrastructure/02-containers-2/index\|Containers 2]] | `python3 labs/run.py containers-2/typescript` | podman; node:24-alpine |
 | [[backend/13-cloud-and-infrastructure/03-kubernetes-1/index\|Kubernetes 1]] | `python3 labs/run.py kubernetes-1/typescript` | kind and kubectl (not installed); kindest/node image, about 1 GB; about 1.5 GB of free memory |

@@ -4,7 +4,7 @@
 
 ## Lessons
 
-Each lesson grows `jobs/`, beside `store/` and `cache/` from earlier sections. Its lab runs against a throwaway PostgreSQL and, from lesson 03, a real broker in a container (RabbitMQ, Kafka or the Service Bus emulator), so every duplicate, retry and lost message in a lesson is measured. Lessons 03 to 09 are written but their labs haven't been run yet; each says so at the end.
+Each lesson grows `jobs/`, beside `store/` and `cache/` from earlier sections. Its lab runs against a throwaway PostgreSQL and, from lesson 03, a real broker in a container (RabbitMQ, Kafka or the Service Bus emulator), so every duplicate, retry and lost message in a lesson is measured.
 
 ### Queues and workers
 
@@ -13,7 +13,7 @@ Each lesson grows `jobs/`, beside `store/` and `cache/` from earlier sections. I
 
 ### RabbitMQ
 
-3. [[backend/10-messaging-and-async/03-rabbitmq-1/index|03 — RabbitMQ 1: Exchanges, Queues and Acknowledgements]]: an exchange copying each order into two queues, a consumer that dies after 200 ms losing about 90 messages with auto ack and handing them back with manual ack, and prefetch 1 turning a 5,000 ms run into about 900 ms.
+3. [[backend/10-messaging-and-async/03-rabbitmq-1/index|03 — RabbitMQ 1: Exchanges, Queues and Acknowledgements]]: an exchange copying each order into two queues, a consumer that dies after 200 ms losing about 90 messages with auto ack and handing them back with manual ack, and prefetch 1 turning a 5,000 ms run into about 1,120 ms.
 4. [[backend/10-messaging-and-async/04-rabbitmq-2/index|04 — RabbitMQ 2: Surviving a Restart, Confirms and Topics]]: 0 of 100 messages left after a restart without `persistent` and 100 with it, publisher confirms catching 90 messages a plain channel lost silently, and a topic exchange routing 7 events as 3, 7 and 3.
 
 ### Kafka

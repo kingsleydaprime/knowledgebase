@@ -23,9 +23,9 @@
 <rect x="170.0" y="79.0" width="52.0" height="20.0" fill="#dbeafe" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
 <text x="228.0" y="93.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">50, then idle</text>
 <text x="160.0" y="139.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">prefetch 1: slow</text>
-<rect x="170.0" y="125.0" width="94.5" height="20.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
-<text x="270.5" y="139.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">about 9</text>
+<rect x="170.0" y="125.0" width="116.5" height="20.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
+<text x="292.5" y="139.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">about 11</text>
 <text x="160.0" y="185.0" font-size="12.5" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">fast</text>
-<rect x="170.0" y="171.0" width="94.5" height="20.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
-<text x="270.5" y="185.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">about 91: all done in about 909 ms</text>
+<rect x="170.0" y="171.0" width="116.5" height="20.0" fill="#d1fae5" stroke="#1f2933" stroke-width="0.8" fill-opacity="1"/>
+<text x="292.5" y="185.0" font-size="11" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">about 89: all done in about 1,120 ms</text>
 </svg>
