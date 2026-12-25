@@ -6,8 +6,7 @@ Output: backend/images/sb10-*.svg. Where a picture makes a claim the lessons als
 operations pin staying 58 through gRPC and the MCP endpoint counting as framework-held, the
 metadata operation moving the pin to 59, policy cells staying 33, migrations V020 and V021,
 the proto wire size against the JSON fragment, the 100-id batch cap, the deadline arithmetic,
-the portions stream sequence, the naira formatting and available combination in MCP summaries,
-the stateless endpoint discarding a server per POST, the OAuth check table, the scope-plus-
+the portions stream sequence, the naira formatting, the OAuth check table, the scope-plus-
 permission double lock, the quote arithmetic with its 5-minute life and one-use take, and the
 30-minute unpaid cancellation returning portions), the claim is worked out here by a tiny model
 and asserted before anything is drawn, so a picture cannot disagree with its lesson.
@@ -164,49 +163,6 @@ def naira_model():
     assert f"₦{3000:,}" == '₦3,000'
 
 
-def available_model():
-    def shown(flag, portions):
-        return flag and portions > 0
-    assert shown(True, 40) is True
-    assert shown(True, 0) is False                                  # flagged available, pot empty
-    assert shown(False, 40) is False
-
-
-def search_cap_model():
-    assert min(50, 20) == 20                                        # the tool asks for at most 20 dishes
-    assert min(7, 20) == 7
-
-
-def tool_error_model():
-    message = 'Dish 99 was not found. Use search_menu to find dish ids.'
-    assert 'search_menu' in message and '99' in message
-
-
-# ---------------------------------------------------------------- 059 stateless endpoint
-
-def stateless_model():
-    posts = ['initialize', 'tools/list', 'tools/call search_menu']
-    servers_built = 0
-    sessions_kept = 0
-    for _ in posts:
-        servers_built += 1                                          # one fresh server per POST, then discarded
-    assert servers_built == 3 and sessions_kept == 0
-    assert servers_built == len(posts)                              # any copy can answer any POST
-
-
-def resource_cap_model():
-    assert min(80, 50) == 50                                        # the menu resource caps at 50 dishes
-    assert min(50, 50) == 50
-
-
-def budget_parse_model():
-    import re
-    pattern = re.compile(r'^\d{1,6}$')
-    assert pattern.match('3000') and pattern.match('999999')
-    assert not pattern.match('3000.50') and not pattern.match('-5') and not pattern.match('')
-    assert int('3000') <= 999999
-
-
 # ---------------------------------------------------------------- 060 OAuth checks and scopes
 
 def token_walk_model():
@@ -309,12 +265,6 @@ def all_models():
     stream_model()
     reserved_model()
     naira_model()
-    available_model()
-    search_cap_model()
-    tool_error_model()
-    stateless_model()
-    resource_cap_model()
-    budget_parse_model()
     token_walk_model()
     actor_model()
     scope_walk_model()
@@ -372,49 +322,38 @@ def deadline_stream():
 
 
 def mcp_roles():
-    all_models()
-    graph('mcp-roles', 'Who is who in MCP: Bayo asks the host, its client sends JSON-RPC to the MCP '
-          'server tools, every tool calls the same menu service REST calls, and the results go back '
-          'as text the model reads and structured data the client can rely on', f'''
-      host [label="the host Bayo uses\\nthe model chooses tools there"];
-      client [label="its MCP client\\ntools list and tools call over JSON-RPC"];
-      tools [label="search_menu and get_dish\\ndescribed for a model reader"];
-      svc [label="same menu service and cache\\nno rules in the tool layer", fillcolor="{FILL['ok']}"];
-      host -> client -> tools -> svc;''')
+    graph('mcp-roles', 'Bayo asks his assistant for something with rice. The AI chooses the tool search_menu. The assistant '
+          'sends the call to our app, and MenuTools asks the same MenuService as REST does. The answer goes back the same way', f'''
+      bayo [label="Bayo\\nsomething with rice?", fillcolor="#fef9c3"]; host [label="his assistant\\nthe AI chooses a tool"];
+      door [label="our app\\nMenuTools"]; svc [label="MenuService\\nall the rules", fillcolor="{FILL['ok']}"];
+      bayo -> host; host -> door [label="search_menu\\nrice"]; door -> svc;
+      svc -> door [style=dashed]; door -> host [label="Jollof rice\\n₦1,500", style=dashed]; host -> bayo [style=dashed];''')
 
 
 def tool_recovery():
-    all_models()
-    graph('tool-recovery', 'An error the model can act on: get_dish for dish 99 answers isError with '
-          'the dish missing and the instruction to use search_menu, the model searches by name, and '
-          'the right dish id comes back on the second try', f'''
-      ask [label="get_dish with dish id 99\\nthe service says not found"];
-      err [label="isError text names search_menu\\nthe model reads its own error", fillcolor="#fee2e2"];
-      retry [label="search_menu rice finds dish 1\\nthe second try is the right call", fillcolor="{FILL['ok']}"];
-      ask -> err -> retry;''')
+    graph('tool-recovery', 'The AI asks for dish 99. The answer is an error that says to use search_menu. The AI searches for '
+          'rice, finds dish 1, and asks again with the right id', f'''
+      one [label="get_dish 99"]; err [label="Dish 99 was not found.\\nUse search_menu to find the right id.", fillcolor="{RED}"];
+      two [label="search_menu rice"]; found [label="Jollof rice\\nid 1", fillcolor="{FILL['ok']}"]; three [label="get_dish 1"];
+      ok [label="₦1,500\\nyou can have it", fillcolor="{FILL['ok']}"];
+      one -> err -> two -> found -> three -> ok;''')
 
 
 def mcp_stateless():
-    all_models()
-    graph('mcp-stateless', 'A stateless MCP endpoint: every POST to slash mcp builds a fresh server '
-          'and transport, answers the one message, and throws both away, so three posts cost three '
-          'servers and no session is ever kept between requests', f'''
-      post1 [label="POST initialize\\nfresh server one, discarded"];
-      post2 [label="POST tools list\\nfresh server two, discarded"];
-      post3 [label="POST tools call search_menu\\nfresh server three, discarded"];
-      any [label="any app copy can answer any post\\nnothing to share between copies", fillcolor="{FILL['ok']}"];
-      post1 -> post2 -> post3 -> any;''')
+    graph('mcp-stateless', 'Three messages from the same assistant. The first and the third go to one copy of the app, the '
+          'second goes to another copy. Each message says everything about itself, so every copy can answer it', f'''
+      m1 [label="tools/list", fillcolor="#fef9c3"]; m2 [label="tools/call\\nsearch_menu", fillcolor="#fef9c3"]; m3 [label="tools/call\\nget_dish", fillcolor="#fef9c3"];
+      a [label="copy 1\\nremembers nothing"]; b [label="copy 2\\nremembers nothing"]; db [label="PostgreSQL\\nand Redis", fillcolor="{FILL['ok']}"];
+      m1 -> a; m2 -> b; m3 -> a; a -> db; b -> db;''')
 
 
 def resource_prompt():
-    all_models()
-    graph('resource-and-prompt', 'A resource and a prompt: the person or app attaches todays menu '
-          'as context under its URI, and picks plan lunch with a budget of 3000 whole naira, while '
-          'only tools are the models own choice during a conversation', f'''
-      res [label="resource mamaput menu today\\nattached by the person or app"];
-      prompt [label="prompt plan lunch, budget 3000\\nready-made words for the model"];
-      tool [label="tools stay the model choice\\nsearch_menu reads the same menu", fillcolor="{FILL['ok']}"];
-      res -> prompt -> tool;''')
+    graph('resource-and-prompt', 'Who chooses what. The AI chooses the tools search_menu and get_dish. The person attaches the '
+          'resource todays_menu, and picks the prompt plan_lunch', f'''
+      ai [label="the AI chooses"]; you [label="the person chooses", fillcolor="#fef9c3"];
+      tools [label="tools\\nsearch_menu, get_dish"]; res [label="a resource\\nmamaput://menu/today"]; prompt [label="a prompt\\nplan_lunch, budget 3000"];
+      svc [label="the menu", fillcolor="{FILL['ok']}"];
+      ai -> tools -> svc; you -> res -> svc; you -> prompt; prompt -> ai [label="a ready question", constraint=false];''')
 
 
 def mcp_login():

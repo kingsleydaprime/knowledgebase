@@ -1,30 +1,54 @@
-<svg role="img" width="691pt" height="73pt"
- viewBox="0.00 0.00 691.00 73.00" xmlns="http://www.w3.org/2000/svg">
-<title>An error the model can act on: get_dish for dish 99 answers isError with the dish missing and the instruction to use search_menu, the model searches by name, and the right dish id comes back on the second try.</title>
-<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 55.08)">
-<polygon fill="white" stroke="none" points="-18,18 -18,-55.08 672.55,-55.08 672.55,18 -18,18"/>
+<svg role="img" width="927pt" height="75pt"
+ viewBox="0.00 0.00 927.00 75.00" xmlns="http://www.w3.org/2000/svg">
+<title>The AI asks for dish 99. The answer is an error that says to use search_menu. The AI searches for rice, finds dish 1, and asks again with the right id.</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 57.33)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-57.33 909.1,-57.33 909.1,18 -18,18"/>
 <g id="node1" class="node">
-<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M164.1,-37.08C164.1,-37.08 12,-37.08 12,-37.08 6,-37.08 0,-31.08 0,-25.08 0,-25.08 0,-12 0,-12 0,-6 6,0 12,0 12,0 164.1,0 164.1,0 170.1,0 176.1,-6 176.1,-12 176.1,-12 176.1,-25.08 176.1,-25.08 176.1,-31.08 170.1,-37.08 164.1,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="88.05" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">get_dish with dish id 99</text>
-<text xml:space="preserve" text-anchor="middle" x="88.05" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the service says not found</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M78.6,-37.66C78.6,-37.66 12,-37.66 12,-37.66 6,-37.66 0,-31.66 0,-25.66 0,-25.66 0,-13.66 0,-13.66 0,-7.66 6,-1.66 12,-1.66 12,-1.66 78.6,-1.66 78.6,-1.66 84.6,-1.66 90.6,-7.66 90.6,-13.66 90.6,-13.66 90.6,-25.67 90.6,-25.67 90.6,-31.66 84.6,-37.66 78.6,-37.66"/>
+<text xml:space="preserve" text-anchor="middle" x="45.3" y="-14.06" font-family="Helvetica,Arial,sans-serif" font-size="13.00">get_dish 99</text>
 </g>
 <g id="node2" class="node">
-<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M410.45,-37.08C410.45,-37.08 220.1,-37.08 220.1,-37.08 214.1,-37.08 208.1,-31.08 208.1,-25.08 208.1,-25.08 208.1,-12 208.1,-12 208.1,-6 214.1,0 220.1,0 220.1,0 410.45,0 410.45,0 416.45,0 422.45,-6 422.45,-12 422.45,-12 422.45,-25.08 422.45,-25.08 422.45,-31.08 416.45,-37.08 410.45,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="315.27" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">isError text names search_menu</text>
-<text xml:space="preserve" text-anchor="middle" x="315.27" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the model reads its own error</text>
+<path fill="#fee2e2" stroke="#1f2933" stroke-width="1.3" d="M351.2,-38.2C351.2,-38.2 134.6,-38.2 134.6,-38.2 128.6,-38.2 122.6,-32.2 122.6,-26.2 122.6,-26.2 122.6,-13.12 122.6,-13.12 122.6,-7.13 128.6,-1.12 134.6,-1.12 134.6,-1.12 351.2,-1.12 351.2,-1.12 357.2,-1.12 363.2,-7.13 363.2,-13.13 363.2,-13.13 363.2,-26.2 363.2,-26.2 363.2,-32.2 357.2,-38.2 351.2,-38.2"/>
+<text xml:space="preserve" text-anchor="middle" x="242.9" y="-20.81" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Dish 99 was not found.</text>
+<text xml:space="preserve" text-anchor="middle" x="242.9" y="-7.31" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Use search_menu to find the right id.</text>
 </g>
 <g id="edge1" class="edge">
-<path fill="none" stroke="#1f2933" d="M176.45,-18.54C183.67,-18.54 191.03,-18.54 198.41,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="198.24,-21.34 206.24,-18.54 198.24,-15.74 198.24,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M91.17,-19.66C97.99,-19.66 105.3,-19.66 112.88,-19.66"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="112.75,-22.47 120.75,-19.67 112.75,-16.87 112.75,-22.47"/>
 </g>
 <g id="node3" class="node">
-<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M642.55,-37.08C642.55,-37.08 466.45,-37.08 466.45,-37.08 460.45,-37.08 454.45,-31.08 454.45,-25.08 454.45,-25.08 454.45,-12 454.45,-12 454.45,-6 460.45,0 466.45,0 466.45,0 642.55,0 642.55,0 648.55,0 654.55,-6 654.55,-12 654.55,-12 654.55,-25.08 654.55,-25.08 654.55,-31.08 648.55,-37.08 642.55,-37.08"/>
-<text xml:space="preserve" text-anchor="middle" x="554.5" y="-19.69" font-family="Helvetica,Arial,sans-serif" font-size="13.00">search_menu rice finds dish 1</text>
-<text xml:space="preserve" text-anchor="middle" x="554.5" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">the second try is the right call</text>
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M511.3,-37.66C511.3,-37.66 407.2,-37.66 407.2,-37.66 401.2,-37.66 395.2,-31.66 395.2,-25.66 395.2,-25.66 395.2,-13.66 395.2,-13.66 395.2,-7.66 401.2,-1.66 407.2,-1.66 407.2,-1.66 511.3,-1.66 511.3,-1.66 517.3,-1.66 523.3,-7.66 523.3,-13.66 523.3,-13.66 523.3,-25.67 523.3,-25.67 523.3,-31.66 517.3,-37.66 511.3,-37.66"/>
+<text xml:space="preserve" text-anchor="middle" x="459.25" y="-14.06" font-family="Helvetica,Arial,sans-serif" font-size="13.00">search_menu rice</text>
 </g>
 <g id="edge2" class="edge">
-<path fill="none" stroke="#1f2933" d="M423.09,-18.54C430.35,-18.54 437.68,-18.54 444.95,-18.54"/>
-<polygon fill="#1f2933" stroke="#1f2933" points="444.61,-21.34 452.61,-18.54 444.61,-15.74 444.61,-21.34"/>
+<path fill="none" stroke="#1f2933" d="M363.61,-19.66C370.93,-19.66 378.17,-19.66 385.19,-19.66"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="385.1,-22.47 393.1,-19.67 385.1,-16.87 385.1,-22.47"/>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M621.9,-38.2C621.9,-38.2 567.3,-38.2 567.3,-38.2 561.3,-38.2 555.3,-32.2 555.3,-26.2 555.3,-26.2 555.3,-13.12 555.3,-13.12 555.3,-7.13 561.3,-1.12 567.3,-1.12 567.3,-1.12 621.9,-1.12 621.9,-1.12 627.9,-1.12 633.9,-7.13 633.9,-13.13 633.9,-13.13 633.9,-26.2 633.9,-26.2 633.9,-32.2 627.9,-38.2 621.9,-38.2"/>
+<text xml:space="preserve" text-anchor="middle" x="594.6" y="-20.81" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Jollof rice</text>
+<text xml:space="preserve" text-anchor="middle" x="594.6" y="-7.31" font-family="Helvetica,Arial,sans-serif" font-size="13.00">id 1</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M523.8,-19.66C531.09,-19.66 538.42,-19.66 545.46,-19.66"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="545.33,-22.47 553.33,-19.67 545.33,-16.87 545.33,-22.47"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" stroke-width="1.3" d="M737,-37.66C737,-37.66 677.9,-37.66 677.9,-37.66 671.9,-37.66 665.9,-31.66 665.9,-25.66 665.9,-25.66 665.9,-13.66 665.9,-13.66 665.9,-7.66 671.9,-1.66 677.9,-1.66 677.9,-1.66 737,-1.66 737,-1.66 743,-1.66 749,-7.66 749,-13.66 749,-13.66 749,-25.67 749,-25.67 749,-31.66 743,-37.66 737,-37.66"/>
+<text xml:space="preserve" text-anchor="middle" x="707.45" y="-14.06" font-family="Helvetica,Arial,sans-serif" font-size="13.00">get_dish 1</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M634.37,-19.66C641.39,-19.66 648.81,-19.66 656.11,-19.66"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="655.74,-22.47 663.74,-19.67 655.74,-16.87 655.74,-22.47"/>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="#1f2933" stroke-width="1.3" d="M879.1,-39.33C879.1,-39.33 793,-39.33 793,-39.33 787,-39.33 781,-33.33 781,-27.33 781,-27.33 781,-12 781,-12 781,-6 787,0 793,0 793,0 879.1,0 879.1,0 885.1,0 891.1,-6 891.1,-12 891.1,-12 891.1,-27.33 891.1,-27.33 891.1,-33.33 885.1,-39.33 879.1,-39.33"/>
+<text xml:space="preserve" text-anchor="middle" x="836.05" y="-21.94" font-family="Helvetica,Arial,sans-serif" font-size="13.00">₦1,500</text>
+<text xml:space="preserve" text-anchor="middle" x="836.05" y="-6.19" font-family="Helvetica,Arial,sans-serif" font-size="13.00">you can have it</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M749.55,-19.66C756.56,-19.66 763.98,-19.66 771.41,-19.66"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="771.27,-22.47 779.27,-19.67 771.27,-16.87 771.27,-22.47"/>
 </g>
 </g>
 </svg>

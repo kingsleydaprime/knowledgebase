@@ -778,5 +778,25 @@
       "src/main/java/com/mamaput/mamaput/grpc/MenuGrpc.java",
       "src/main/java/com/mamaput/mamaput/grpc/TooManyIdsException.java"
     ]
+  },
+  "058": {
+    "base": "057",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/mcp/DishForAi.java",
+      "src/main/java/com/mamaput/mamaput/mcp/FoundDishes.java",
+      "src/main/java/com/mamaput/mamaput/mcp/MenuTools.java",
+      "src/main/java/com/mamaput/mamaput/mcp/ToolAnswers.java",
+      "src/test/java/com/mamaput/mamaput/mcp/McpTest.java"
+    ]
+  },
+  "059": {
+    "base": "058",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/mcp/LunchPrompt.java",
+      "src/main/java/com/mamaput/mamaput/mcp/MenuResource.java",
+      "src/test/java/com/mamaput/mamaput/mcp/McpTest.java"
+    ]
   }
 }

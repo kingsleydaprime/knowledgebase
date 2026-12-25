@@ -1024,8 +1024,8 @@ class OrderStreamTest {
             assertTrue(phone.message().startsWith("all-orders [{\"id\":" + adas.id() + ","));
             pay(bayos);
             String other = phone.message();
-            if (other.startsWith("order {\"id\":" + adas.id() + ",")) {
-                other = phone.message();   // the news that she ordered can come late
+            while (other.startsWith("order {\"id\":" + adas.id() + ",")) {
+                other = phone.message();   // the news that she ordered can come late, and even twice
             }
             assertEquals("nothing", other);
             pay(adas);

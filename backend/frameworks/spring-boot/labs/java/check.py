@@ -1001,6 +1001,43 @@ def grpc_requests(stage, sql, same, port) -> None:
         caller.wait(5)
 
 
+def mcp_requests(stage, ok, sql, same) -> None:
+    """The door for AI assistants, in the 2026-07-28 version of MCP: one POST for each message, and no sessions."""
+    def ask(method, status=200, h=None, **params):
+        about = {"io.modelcontextprotocol/protocolVersion": "2026-07-28", "io.modelcontextprotocol/clientCapabilities": {},
+                 "io.modelcontextprotocol/clientInfo": {"name": "check", "version": "1"}}
+        headers = {"MCP-Protocol-Version": "2026-07-28", "Mcp-Method": method, "Accept": "application/json, text/event-stream"}
+        if "name" in params or "uri" in params:
+            headers["Mcp-Name"] = params.get("name") or params["uri"]
+        body = {"jsonrpc": "2.0", "id": 1, "method": method, "params": params | {"_meta": about}}
+        return json.loads(ok("POST", "/mcp", status, b=body, h=headers | (h or {})))
+
+    def use(tool, **arguments):
+        result = ask("tools/call", name=tool, arguments=arguments)["result"]
+        return result["isError"], result["content"][0]["text"]
+
+    sql("UPDATE dishes SET available = true, price_naira = 1500, portions_left = 40 WHERE id = 1; UPDATE dishes SET portions_left = 0 WHERE id = 2", "")
+    time.sleep(1)
+    tools = ask("tools/list")["result"]["tools"]
+    same("the tools", sorted((t["name"], t["annotations"]["readOnlyHint"]) for t in tools), [("get_dish", True), ("search_menu", True)])
+    same("rice", use("search_menu", search="rice"),
+         (False, '{"found":1,"dishes":[{"id":1,"name":"Jollof rice","price":"₦1,500","available":true}]}'))
+    same("an empty pot", json.loads(use("get_dish", id=2)[1])["available"], False)
+    same("no such dish", use("get_dish", id=999), (True, "Dish 999 was not found. Use search_menu to find the right id."))
+    same("too long", use("search_menu", search="a" * 51)[0], True)
+    same("not a number", use("get_dish", id="jollof")[0], True)
+    ok("POST", "/mcp", 401, "invalid-token", b={}, h=bearer("jollof"), ct=PROBLEM)
+    ok("GET", "/mcp", 405)
+    if stage >= "059":
+        today = ask("resources/read", uri="mamaput://menu/today")["result"]["contents"][0]
+        same("the menu to attach", (today["mimeType"], "Jollof rice" in today["text"]), ("application/json", True))
+        lunch = ask("prompts/get", name="plan_lunch", arguments={"budget": "3000"})["result"]["messages"][0]
+        same("the question to pick", (lunch["role"], "costs ₦3,000 at most" in lunch["content"]["text"]), ("user", True))
+        same("not a budget", ask("prompts/get", 400, name="plan_lunch", arguments={"budget": "3000.50"})["error"]["code"], -32602)
+        same("no streams", ask("subscriptions/listen", 404, notifications={"toolsListChanged": True})["error"]["code"], -32601)
+    sql("UPDATE dishes SET portions_left = 25 WHERE id = 2", "")
+
+
 def security_requests(stage, ok, together, same, port) -> None:
     """Last of all: this uses up what the limits allow."""
     ok("GET", "/v2/menu/1", 200, hd={"X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY",
@@ -1300,7 +1337,7 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
     elif stage == "022":
         ok("GET", "/menu/1", 200, '"priceNaira":1500')
     elif stage in ("023", "024", "025", "027", "028", "029", "030", "031", "032", "033", "034", "035", "036", "037",
-                   "038", "039", "040", "041", "042", "043", "044", "045", "046", "047", "048", "049", "050", "051", "052", "053", "054", "055", "056", "057"):
+                   "038", "039", "040", "041", "042", "043", "044", "045", "046", "047", "048", "049", "050", "051", "052", "053", "054", "055", "056", "057", "058", "059"):
         v1, v2 = '"priceNaira":1500', '"price":{"amount":150000,"currency":"NGN"}'
         old = {"Deprecation": "@1796083200", "Sunset": "Mon, 01 Jun 2099 00:00:00 GMT",
                "Link": '<https://mamaput.example/docs/moving-to-v2>; rel="deprecation"'}
@@ -1353,7 +1390,7 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
             document = get("/v3/api-docs")
             operations = [(p, m) for p, ms in document["paths"].items() for m in ms]
             same("operations in the document", len(operations),
-                 {"038": 40, "039": 42, "040": 42, "041": 42, "042": 43, "043": 44, "044": 46, "045": 48, "046": 48, "047": 48, "048": 52, "049": 52, "050": 53, "051": 55, "052": 56, "053": 56, "054": 56, "055": 56, "056": 56, "057": 56}.get(stage) or 39 if stage >= "033" else 36 if stage >= "031" else 35 if stage >= "029" else 30)
+                 {"038": 40, "039": 42, "040": 42, "041": 42, "042": 43, "043": 44, "044": 46, "045": 48, "046": 48, "047": 48, "048": 52, "049": 52, "050": 53, "051": 55, "052": 56, "053": 56, "054": 56, "055": 56, "056": 56, "057": 56, "058": 56, "059": 56}.get(stage) or 39 if stage >= "033" else 36 if stage >= "031" else 35 if stage >= "029" else 30)
             schemas = document["components"]["schemas"]
             same("v2 price", schemas["DishV2View"]["properties"]["price"], {"$ref": "#/components/schemas/Money"})
             same("amount", schemas["Money"]["properties"]["amount"], {
@@ -1367,7 +1404,7 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
         if stage >= "029":
             same("the user is not a parameter", "currentUser" in json.dumps(document), False)
             locked = {p for p, m in operations if "security" in document["paths"][p][m]}
-            same("routes with a lock in the docs", len(locked), {"029": 2, "030": 14, "038": 22, "039": 23, "040": 23, "041": 23, "042": 24, "043": 25, "044": 26, "045": 27, "046": 27, "047": 27, "048": 29, "049": 29, "050": 30, "051": 32, "052": 33, "053": 33, "054": 33, "055": 33, "056": 33, "057": 33}.get(stage, 21 if stage >= "033" else 18))
+            same("routes with a lock in the docs", len(locked), {"029": 2, "030": 14, "038": 22, "039": 23, "040": 23, "041": 23, "042": 24, "043": 25, "044": 26, "045": 27, "046": 27, "047": 27, "048": 29, "049": 29, "050": 30, "051": 32, "052": 33, "053": 33, "054": 33, "055": 33, "056": 33, "057": 33, "058": 33, "059": 33}.get(stage, 21 if stage >= "033" else 18))
             same("login on orders", document["paths"]["/orders"]["post"]["security"], [{"bearerAuth": []}])
         if stage == "027":
             refused = "DO $$ BEGIN {}; RAISE 'it was let in'; EXCEPTION WHEN {} THEN NULL; END $$"
@@ -1409,6 +1446,8 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
             graphql_requests(stage, ok, sql, same, port)
         if stage >= "056":
             grpc_requests(stage, sql, same, grpc_port)
+        if stage >= "058":
+            mcp_requests(stage, ok, sql, same)
         if stage >= "032":
             security_requests(stage, ok, together, same, port)
     elif stage != "001":
