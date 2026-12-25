@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" width="560" height="260" role="img">
+<title>A swing settling</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="50.0" y1="127.5" x2="520.0" y2="127.5" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="50.0" y1="20.0" x2="50.0" y2="235.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="530.0" y="131.5" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">n</text>
+<line x1="87.6" y1="34.0" x2="125.2" y2="200.4" stroke="#9ca3af" stroke-width="1.4" stroke-dasharray="3 4"/>
+<line x1="125.2" y1="200.4" x2="162.8" y2="70.6" stroke="#9ca3af" stroke-width="1.4" stroke-dasharray="3 4"/>
+<line x1="162.8" y1="70.6" x2="200.4" y2="171.9" stroke="#9ca3af" stroke-width="1.4" stroke-dasharray="3 4"/>
+<line x1="200.4" y1="171.9" x2="238.0" y2="92.9" stroke="#9ca3af" stroke-width="1.4" stroke-dasharray="3 4"/>
+<line x1="238.0" y1="92.9" x2="275.6" y2="154.5" stroke="#9ca3af" stroke-width="1.4" stroke-dasharray="3 4"/>
+<line x1="275.6" y1="154.5" x2="313.2" y2="106.4" stroke="#9ca3af" stroke-width="1.4" stroke-dasharray="3 4"/>
+<line x1="313.2" y1="106.4" x2="350.8" y2="143.9" stroke="#9ca3af" stroke-width="1.4" stroke-dasharray="3 4"/>
+<line x1="350.8" y1="143.9" x2="388.4" y2="114.7" stroke="#9ca3af" stroke-width="1.4" stroke-dasharray="3 4"/>
+<line x1="388.4" y1="114.7" x2="426.0" y2="137.5" stroke="#9ca3af" stroke-width="1.4" stroke-dasharray="3 4"/>
+<line x1="426.0" y1="137.5" x2="463.6" y2="119.7" stroke="#9ca3af" stroke-width="1.4" stroke-dasharray="3 4"/>
+<line x1="463.6" y1="119.7" x2="501.2" y2="133.6" stroke="#9ca3af" stroke-width="1.4" stroke-dasharray="3 4"/>
+<circle cx="87.6" cy="34.0" r="5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="125.2" cy="200.4" r="5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="162.8" cy="70.6" r="5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="200.4" cy="171.9" r="5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="238.0" cy="92.9" r="5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="275.6" cy="154.5" r="5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="313.2" cy="106.4" r="5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="350.8" cy="143.9" r="5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="388.4" cy="114.7" r="5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="426.0" cy="137.5" r="5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="463.6" cy="119.7" r="5" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="501.2" cy="133.6" r="5" fill="#2563eb" stroke="#ffffff"/>
+<text x="106.4" y="34.0" font-size="13" fill="#2563eb" text-anchor="start" font-weight="600" font-family="system-ui, sans-serif">far to one side</text>
+<text x="411.0" y="166.8" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">closing in on 0</text>
+</svg>

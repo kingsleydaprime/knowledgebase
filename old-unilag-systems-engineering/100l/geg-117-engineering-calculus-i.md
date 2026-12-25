@@ -65,7 +65,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/06-calculus/02-calculus-1/10-curve-sketching/01-curve-sketching#The steps|The steps]]
    - [[mathematics/06-calculus/02-calculus-1/10-curve-sketching/01-curve-sketching#Worked example 1: a parabola|Worked examples]] (7)
 9. **[[mathematics/06-calculus/02-calculus-1/11-lhopitals-rule/01-lhopitals-rule|L'Hôpital's rule]]**
-10. **[[mathematics/06-calculus/08-real-analysis/04-taylor-and-maclaurin-series|Maclaurin and Taylor series]]**
+10. **[[mathematics/06-calculus/08-real-analysis/07-taylor-and-maclaurin-series|Maclaurin and Taylor series]]**
 11. **[[rigid-body-dynamics/01-kinematics-of-a-particle|Rectilinear motion]]**
 
 ## About this page

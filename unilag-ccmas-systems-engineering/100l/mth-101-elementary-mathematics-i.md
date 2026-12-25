@@ -32,8 +32,47 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/02-discrete-math/05-induction-and-recursion#Recursion in practice|Recursion in practice]]
    - [[mathematics/02-discrete-math/05-induction-and-recursion#Well-founded recursion|Well-founded recursion]]
    - [[mathematics/02-discrete-math/05-induction-and-recursion#Where induction shows up|Where induction shows up]]
-4. **[[mathematics/06-calculus/08-real-analysis/01-sequences-and-convergence|Real sequences]]**
-5. **[[mathematics/06-calculus/08-real-analysis/02-series-and-convergence-tests|Series]]**
+4. **[[mathematics/06-calculus/08-real-analysis/01-sequences-and-convergence-1|Real sequences]]**
+   - [[mathematics/06-calculus/08-real-analysis/01-sequences-and-convergence-1#What a sequence is|What a sequence is]]
+   - [[mathematics/06-calculus/08-real-analysis/01-sequences-and-convergence-1#Two famous kinds|Two famous kinds]]
+   - [[mathematics/06-calculus/08-real-analysis/01-sequences-and-convergence-1#Finding the limit|Finding the limit]]
+   - [[mathematics/06-calculus/08-real-analysis/01-sequences-and-convergence-1#Facts that find most limits|Facts that find most limits]]
+   - [[mathematics/06-calculus/08-real-analysis/01-sequences-and-convergence-1#Worked example 1: a fraction|Worked examples]] (4)
+   - [[mathematics/06-calculus/08-real-analysis/01-sequences-and-convergence-1#The exact meaning of a limit|The exact meaning of a limit]]
+   - [[mathematics/06-calculus/08-real-analysis/01-sequences-and-convergence-1#Unpacking the definition|Unpacking the definition]]
+   - [[mathematics/06-calculus/08-real-analysis/01-sequences-and-convergence-1#Worked example 5: how far along?|Worked examples]] (3)
+   - [[mathematics/06-calculus/08-real-analysis/02-sequences-and-convergence-2#Sequences that go one way|Sequences that go one way]]
+   - [[mathematics/06-calculus/08-real-analysis/02-sequences-and-convergence-2#A floor and a ceiling|A floor and a ceiling]]
+   - [[mathematics/06-calculus/08-real-analysis/02-sequences-and-convergence-2#Two tests for the direction|Two tests for the direction]]
+   - [[mathematics/06-calculus/08-real-analysis/02-sequences-and-convergence-2#Worked example 1: subtract to find the direction|Worked examples]] (2)
+   - [[mathematics/06-calculus/08-real-analysis/02-sequences-and-convergence-2#Going one way with a wall in front|Going one way with a wall in front]]
+   - [[mathematics/06-calculus/08-real-analysis/02-sequences-and-convergence-2#Which ceiling is the limit?|Which ceiling is the limit?]]
+   - [[mathematics/06-calculus/08-real-analysis/02-sequences-and-convergence-2#Worked example 3: a rule that feeds itself|Worked example 3: a rule that feeds itself]]
+   - [[mathematics/06-calculus/08-real-analysis/02-sequences-and-convergence-2#The Cauchy criterion|The Cauchy criterion]]
+   - [[mathematics/06-calculus/08-real-analysis/02-sequences-and-convergence-2#What the definition is saying|What the definition is saying]]
+   - [[mathematics/06-calculus/08-real-analysis/02-sequences-and-convergence-2#Worked example 4: show that it is Cauchy|Worked examples]] (3)
+5. **[[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1|Series]]**
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#What a series is|What a series is]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#When a series converges|When a series converges]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#The geometric series|The geometric series]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#When you never stop adding|When you never stop adding]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#Worked example 1: two geometric series|Worked examples]] (2)
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#The first check: do the terms die?|The first check: do the terms die?]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#The harmonic series: a warning|The harmonic series: a warning]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#Worked example 3: three quick checks|Worked example 3: three quick checks]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#The integral test and the p-series|The integral test and the p-series]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#The p-series|The p-series]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#Worked example 4: the integral test|Worked example 4: the integral test]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#Comparing with a series you know|Comparing with a series you know]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#Comparing with a limit instead|Comparing with a limit instead]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#Worked example 5: comparing directly|Worked examples]] (2)
+   - [[mathematics/06-calculus/08-real-analysis/04-series-and-convergence-tests-2#The ratio test and the root test|The ratio test and the root test]]
+   - [[mathematics/06-calculus/08-real-analysis/04-series-and-convergence-tests-2#The root test|The root test]]
+   - [[mathematics/06-calculus/08-real-analysis/04-series-and-convergence-tests-2#Worked example 1: the ratio test, both ways|Worked examples]] (2)
+   - [[mathematics/06-calculus/08-real-analysis/04-series-and-convergence-tests-2#Series with minus signs|Series with minus signs]]
+   - [[mathematics/06-calculus/08-real-analysis/04-series-and-convergence-tests-2#Absolute and conditional convergence|Absolute and conditional convergence]]
+   - [[mathematics/06-calculus/08-real-analysis/04-series-and-convergence-tests-2#Worked example 3: absolute, conditional or neither|Worked examples]] (2)
+   - [[mathematics/06-calculus/08-real-analysis/04-series-and-convergence-tests-2#Choosing a test|Choosing a test]]
 6. **[[mathematics/01-core/02-algebra/04-quadratic-equations/01-the-theory-of-quadratic-equations|The theory of quadratic equations]]**
 7. **[[mathematics/01-core/02-algebra/09-binomial-theorem/01-the-binomial-theorem|The binomial theorem]]**
 8. **[[mathematics/01-core/01-numbers/06-complex-numbers/01-complex-numbers|Complex numbers, their algebra and the Argand diagram]]**

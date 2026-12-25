@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 290" width="520" height="290" role="img">
+<title>Drilling a borehole</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="73.0" y1="20.0" x2="73.0" y2="255.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="73.0" y="271.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="119.8" y1="20.0" x2="119.8" y2="255.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="119.8" y="271.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="166.5" y1="20.0" x2="166.5" y2="255.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="166.5" y="271.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="213.3" y1="20.0" x2="213.3" y2="255.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="213.3" y="271.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="260.0" y1="20.0" x2="260.0" y2="255.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="260.0" y="271.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="306.7" y1="20.0" x2="306.7" y2="255.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="306.7" y="271.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="353.5" y1="20.0" x2="353.5" y2="255.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="353.5" y="271.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<line x1="400.2" y1="20.0" x2="400.2" y2="255.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="400.2" y="271.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">8</text>
+<line x1="447.0" y1="20.0" x2="447.0" y2="255.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="447.0" y="271.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">9</text>
+<line x1="45.0" y1="190.9" x2="475.0" y2="190.9" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="39.0" y="194.9" font-size="11.5" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">9</text>
+<line x1="45.0" y1="148.2" x2="475.0" y2="148.2" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="39.0" y="152.2" font-size="11.5" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">15</text>
+<line x1="45.0" y1="119.7" x2="475.0" y2="119.7" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="39.0" y="123.7" font-size="11.5" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">19</text>
+<line x1="45.0" y1="255.0" x2="475.0" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="45.0" y1="20.0" x2="45.0" y2="255.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="485.0" y="259.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">h</text>
+<rect x="56.7" y="190.9" width="32.7" height="64.1" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="103.4" y="148.2" width="32.7" height="106.8" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="150.2" y="119.7" width="32.7" height="135.3" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="196.9" y="100.7" width="32.7" height="154.3" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="243.6" y="88.0" width="32.7" height="167.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="290.4" y="79.6" width="32.7" height="175.4" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="337.1" y="74.0" width="32.7" height="181.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="383.9" y="70.2" width="32.7" height="184.8" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="430.6" y="67.7" width="32.7" height="187.3" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.45"/>
+<line x1="45.0" y1="62.7" x2="475.0" y2="62.7" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text x="471.0" y="55.7" font-size="13" fill="#dc2626" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">never past 27 m</text>
+<line x1="45.0" y1="41.4" x2="475.0" y2="41.4" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text x="471.0" y="34.4" font-size="13" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">water: 30 m</text>
+</svg>

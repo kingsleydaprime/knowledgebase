@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 270" width="520" height="270" role="img">
+<title>Tea cooling</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="156.1" y1="20.0" x2="156.1" y2="235.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="156.1" y="251.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="262.2" y1="20.0" x2="262.2" y2="235.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="262.2" y="251.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="368.3" y1="20.0" x2="368.3" y2="235.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="368.3" y="251.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">15</text>
+<line x1="474.4" y1="20.0" x2="474.4" y2="235.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="474.4" y="251.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="50.0" y1="192.0" x2="485.0" y2="192.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="44.0" y="196.0" font-size="11.5" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="50.0" y1="149.0" x2="485.0" y2="149.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="44.0" y="153.0" font-size="11.5" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">40</text>
+<line x1="50.0" y1="106.0" x2="485.0" y2="106.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="44.0" y="110.0" font-size="11.5" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">60</text>
+<line x1="50.0" y1="63.0" x2="485.0" y2="63.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="44.0" y="67.0" font-size="11.5" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">80</text>
+<line x1="50.0" y1="20.0" x2="485.0" y2="20.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="44.0" y="24.0" font-size="11.5" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">100</text>
+<line x1="50.0" y1="235.0" x2="485.0" y2="235.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="50.0" y1="20.0" x2="50.0" y2="235.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="495.0" y="239.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">n</text>
+<line x1="50.0" y1="170.5" x2="485.0" y2="170.5" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="7 5"/>
+<text x="481.0" y="187.5" font-size="13" fill="#dc2626" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">room: 30 °C</text>
+<circle cx="71.2" cy="50.1" r="4" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="92.4" cy="74.2" r="4" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="113.7" cy="93.4" r="4" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="134.9" cy="108.9" r="4" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="156.1" cy="121.2" r="4" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="177.3" cy="131.0" r="4" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="198.5" cy="138.9" r="4" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="219.8" cy="145.3" r="4" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="241.0" cy="150.3" r="4" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="262.2" cy="154.3" r="4" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="283.4" cy="157.6" r="4" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="304.6" cy="160.2" r="4" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="325.9" cy="162.2" r="4" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="347.1" cy="163.9" r="4" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="368.3" cy="165.2" r="4" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="389.5" cy="166.3" r="4" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="410.7" cy="167.1" r="4" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="432.0" cy="167.8" r="4" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="453.2" cy="168.3" r="4" fill="#2563eb" stroke="#ffffff"/>
+<circle cx="474.4" cy="168.8" r="4" fill="#2563eb" stroke="#ffffff"/>
+</svg>

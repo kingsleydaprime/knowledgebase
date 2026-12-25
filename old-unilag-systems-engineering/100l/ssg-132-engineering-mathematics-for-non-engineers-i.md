@@ -91,7 +91,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/06-calculus/02-calculus-1/10-curve-sketching/01-curve-sketching#Worked example 1: a parabola|Worked examples]] (7)
 14. **[[mathematics/06-calculus/02-calculus-1/11-lhopitals-rule/01-lhopitals-rule|L'Hôpital's rule]]**
 15. **[[mathematics/06-calculus/07-vector-calculus/01-vector-functions|Differentiating vector functions]]**
-16. **[[mathematics/06-calculus/08-real-analysis/04-taylor-and-maclaurin-series|Maclaurin and Taylor series]]**
+16. **[[mathematics/06-calculus/08-real-analysis/07-taylor-and-maclaurin-series|Maclaurin and Taylor series]]**
 17. **[[statics/02-equilibrium-of-coplanar-forces|Conditions for equilibrium of coplanar forces]]**
 18. **[[statics/03-lamis-theorem-and-the-polygon-of-forces|Lami's theorem]]**
 19. **[[statics/03-lamis-theorem-and-the-polygon-of-forces|The polygon of forces]]**

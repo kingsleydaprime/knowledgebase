@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" width="560" height="260" role="img">
+<title>Smaller than something finite</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="84.6" y1="20.0" x2="84.6" y2="225.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="84.6" y="241.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="150.6" y1="20.0" x2="150.6" y2="225.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="150.6" y="241.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="216.5" y1="20.0" x2="216.5" y2="225.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="216.5" y="241.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="282.5" y1="20.0" x2="282.5" y2="225.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="282.5" y="241.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">4</text>
+<line x1="348.5" y1="20.0" x2="348.5" y2="225.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="348.5" y="241.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="414.4" y1="20.0" x2="414.4" y2="225.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="414.4" y="241.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6</text>
+<line x1="480.4" y1="20.0" x2="480.4" y2="225.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="480.4" y="241.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">7</text>
+<line x1="45.0" y1="131.8" x2="520.0" y2="131.8" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="39.0" y="135.8" font-size="11.5" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="45.0" y1="38.6" x2="520.0" y2="38.6" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="39.0" y="42.6" font-size="11.5" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="45.0" y1="225.0" x2="520.0" y2="225.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="45.0" y1="20.0" x2="45.0" y2="225.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="530.0" y="229.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">n</text>
+<rect x="61.5" y="38.6" width="46.2" height="186.4" fill="#059669" stroke="#059669" stroke-width="1.2" fill-opacity="0.25"/>
+<rect x="127.5" y="178.4" width="46.2" height="46.6" fill="#059669" stroke="#059669" stroke-width="1.2" fill-opacity="0.25"/>
+<rect x="193.4" y="204.3" width="46.2" height="20.7" fill="#059669" stroke="#059669" stroke-width="1.2" fill-opacity="0.25"/>
+<rect x="259.4" y="213.4" width="46.2" height="11.6" fill="#059669" stroke="#059669" stroke-width="1.2" fill-opacity="0.25"/>
+<rect x="325.4" y="217.5" width="46.2" height="7.5" fill="#059669" stroke="#059669" stroke-width="1.2" fill-opacity="0.25"/>
+<rect x="391.4" y="219.8" width="46.2" height="5.2" fill="#059669" stroke="#059669" stroke-width="1.2" fill-opacity="0.25"/>
+<rect x="457.3" y="221.2" width="46.2" height="3.8" fill="#059669" stroke="#059669" stroke-width="1.2" fill-opacity="0.25"/>
+<rect x="69.7" y="193.9" width="29.7" height="31.1" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.7"/>
+<rect x="135.7" y="211.7" width="29.7" height="13.3" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.7"/>
+<rect x="201.7" y="217.2" width="29.7" height="7.8" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.7"/>
+<rect x="267.7" y="219.8" width="29.7" height="5.2" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.7"/>
+<rect x="333.6" y="221.3" width="29.7" height="3.7" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.7"/>
+<rect x="399.6" y="222.2" width="29.7" height="2.8" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.7"/>
+<rect x="465.6" y="222.8" width="29.7" height="2.2" fill="#2563eb" stroke="#2563eb" stroke-width="1.2" fill-opacity="0.7"/>
+<text x="190.1" y="122.5" font-size="13" fill="#059669" text-anchor="start" font-weight="600" font-family="system-ui, sans-serif">1/n²: converges</text>
+<text x="190.1" y="146.7" font-size="13" fill="#2563eb" text-anchor="start" font-weight="600" font-family="system-ui, sans-serif">1/(n² + 5n): fits inside</text>
+</svg>

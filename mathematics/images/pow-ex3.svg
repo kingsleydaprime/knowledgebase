@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260" width="520" height="260" role="img">
+<title>n! × 0.1ⁿ</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="65.8" y1="20.0" x2="65.8" y2="225.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="65.8" y="241.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="144.6" y1="20.0" x2="144.6" y2="225.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="144.6" y="241.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">5</text>
+<line x1="223.4" y1="20.0" x2="223.4" y2="225.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="223.4" y="241.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">10</text>
+<line x1="302.2" y1="20.0" x2="302.2" y2="225.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="302.2" y="241.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">15</text>
+<line x1="381.0" y1="20.0" x2="381.0" y2="225.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="381.0" y="241.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">20</text>
+<line x1="459.8" y1="20.0" x2="459.8" y2="225.0" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="459.8" y="241.0" font-size="11.5" fill="#374151" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">25</text>
+<line x1="50.0" y1="135.9" x2="485.0" y2="135.9" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="44.0" y="139.9" font-size="11.5" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0.5</text>
+<line x1="50.0" y1="46.7" x2="485.0" y2="46.7" stroke="#cbd2d9" stroke-width="0.7"/>
+<text x="44.0" y="50.7" font-size="11.5" fill="#374151" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="50.0" y1="225.0" x2="485.0" y2="225.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="50.0" y1="20.0" x2="50.0" y2="225.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="495.0" y="229.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">n</text>
+<rect x="60.2" y="46.7" width="11.0" height="178.3" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="76.0" y="207.2" width="11.0" height="17.8" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="91.8" y="221.4" width="11.0" height="3.6" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="107.5" y="223.9" width="11.0" height="1.1" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="123.3" y="224.6" width="11.0" height="0.4" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="139.0" y="224.8" width="11.0" height="0.2" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="154.8" y="224.9" width="11.0" height="0.1" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="170.6" y="224.9" width="11.0" height="0.1" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="186.3" y="224.9" width="11.0" height="0.1" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="202.1" y="224.9" width="11.0" height="0.1" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="217.9" y="224.9" width="11.0" height="0.1" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="233.6" y="224.9" width="11.0" height="0.1" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="249.4" y="224.9" width="11.0" height="0.1" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="265.1" y="224.9" width="11.0" height="0.1" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="280.9" y="224.8" width="11.0" height="0.2" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="296.7" y="224.8" width="11.0" height="0.2" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="312.4" y="224.6" width="11.0" height="0.4" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="328.2" y="224.4" width="11.0" height="0.6" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="343.9" y="223.9" width="11.0" height="1.1" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="359.7" y="222.8" width="11.0" height="2.2" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="375.5" y="220.7" width="11.0" height="4.3" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="391.2" y="215.9" width="11.0" height="9.1" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="407.0" y="205.0" width="11.0" height="20.0" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="422.7" y="178.9" width="11.0" height="46.1" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="438.5" y="114.4" width="11.0" height="110.6" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="454.3" y="20.0" width="11.0" height="205.0" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.45"/>
+<rect x="470.0" y="20.0" width="11.0" height="205.0" fill="#dc2626" stroke="#dc2626" stroke-width="1.2" fill-opacity="0.45"/>
+<text x="433.0" y="82.4" font-size="13" fill="#dc2626" text-anchor="end" font-weight="600" font-family="system-ui, sans-serif">off the page!</text>
+</svg>

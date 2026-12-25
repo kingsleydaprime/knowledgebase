@@ -1,0 +1,132 @@
+<svg role="img" width="418pt" height="476pt"
+ viewBox="0.00 0.00 418.00 476.00" xmlns="http://www.w3.org/2000/svg">
+<title>Choosing a test</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 457.5)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-457.5 400.3,-457.5 400.3,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#dbeafe" stroke="black" d="M153.6,-439.5C153.6,-439.5 12,-439.5 12,-439.5 6,-439.5 0,-433.5 0,-427.5 0,-427.5 0,-415.5 0,-415.5 0,-409.5 6,-403.5 12,-403.5 12,-403.5 153.6,-403.5 153.6,-403.5 159.6,-403.5 165.6,-409.5 165.6,-415.5 165.6,-415.5 165.6,-427.5 165.6,-427.5 165.6,-433.5 159.6,-439.5 153.6,-439.5"/>
+<text xml:space="preserve" text-anchor="middle" x="82.8" y="-422.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">1. Do the terms fail</text>
+<text xml:space="preserve" text-anchor="middle" x="82.8" y="-409.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">to go to 0?</text>
+</g>
+<g id="node2" class="node">
+<path fill="#d1fae5" stroke="black" d="M368.8,-439.5C368.8,-439.5 248.8,-439.5 248.8,-439.5 242.8,-439.5 236.8,-433.5 236.8,-427.5 236.8,-427.5 236.8,-415.5 236.8,-415.5 236.8,-409.5 242.8,-403.5 248.8,-403.5 248.8,-403.5 368.8,-403.5 368.8,-403.5 374.8,-403.5 380.8,-409.5 380.8,-415.5 380.8,-415.5 380.8,-427.5 380.8,-427.5 380.8,-433.5 374.8,-439.5 368.8,-439.5"/>
+<text xml:space="preserve" text-anchor="middle" x="308.8" y="-415.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">It diverges</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="black" d="M165.99,-421.5C185.35,-421.5 205.97,-421.5 225.34,-421.5"/>
+<polygon fill="black" stroke="black" points="225.06,-425 235.06,-421.5 225.06,-418 225.06,-425"/>
+<text xml:space="preserve" text-anchor="middle" x="201.2" y="-425.3" font-family="Helvetica,Arial,sans-serif" font-size="11.00"> &#160;yes &#160;</text>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="black" d="M153.6,-372.25C153.6,-372.25 12,-372.25 12,-372.25 6,-372.25 0,-366.25 0,-360.25 0,-360.25 0,-348.25 0,-348.25 0,-342.25 6,-336.25 12,-336.25 12,-336.25 153.6,-336.25 153.6,-336.25 159.6,-336.25 165.6,-342.25 165.6,-348.25 165.6,-348.25 165.6,-360.25 165.6,-360.25 165.6,-366.25 159.6,-372.25 153.6,-372.25"/>
+<text xml:space="preserve" text-anchor="middle" x="82.8" y="-348.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">2. Geometric, or 1/n^p?</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="black" d="M82.8,-403.01C82.8,-397.07 82.8,-390.26 82.8,-383.68"/>
+<polygon fill="black" stroke="black" points="86.3,-383.85 82.8,-373.85 79.3,-383.85 86.3,-383.85"/>
+<text xml:space="preserve" text-anchor="middle" x="91.8" y="-383.05" font-family="Helvetica,Arial,sans-serif" font-size="11.00"> &#160;no</text>
+</g>
+<g id="node4" class="node">
+<path fill="#d1fae5" stroke="black" d="M368.8,-372.25C368.8,-372.25 248.8,-372.25 248.8,-372.25 242.8,-372.25 236.8,-366.25 236.8,-360.25 236.8,-360.25 236.8,-348.25 236.8,-348.25 236.8,-342.25 242.8,-336.25 248.8,-336.25 248.8,-336.25 368.8,-336.25 368.8,-336.25 374.8,-336.25 380.8,-342.25 380.8,-348.25 380.8,-348.25 380.8,-360.25 380.8,-360.25 380.8,-366.25 374.8,-372.25 368.8,-372.25"/>
+<text xml:space="preserve" text-anchor="middle" x="308.8" y="-348.65" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Use its rule</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="black" d="M165.99,-354.25C185.35,-354.25 205.97,-354.25 225.34,-354.25"/>
+<polygon fill="black" stroke="black" points="225.06,-357.75 235.06,-354.25 225.06,-350.75 225.06,-357.75"/>
+<text xml:space="preserve" text-anchor="middle" x="201.2" y="-358.05" font-family="Helvetica,Arial,sans-serif" font-size="11.00"> &#160;yes &#160;</text>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="black" d="M153.6,-305C153.6,-305 12,-305 12,-305 6,-305 0,-299 0,-293 0,-293 0,-281 0,-281 0,-275 6,-269 12,-269 12,-269 153.6,-269 153.6,-269 159.6,-269 165.6,-275 165.6,-281 165.6,-281 165.6,-293 165.6,-293 165.6,-299 159.6,-305 153.6,-305"/>
+<text xml:space="preserve" text-anchor="middle" x="82.8" y="-281.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">3. An n! or an r^n?</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="black" d="M82.8,-335.76C82.8,-329.82 82.8,-323.01 82.8,-316.43"/>
+<polygon fill="black" stroke="black" points="86.3,-316.6 82.8,-306.6 79.3,-316.6 86.3,-316.6"/>
+<text xml:space="preserve" text-anchor="middle" x="91.8" y="-315.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00"> &#160;no</text>
+</g>
+<g id="node6" class="node">
+<path fill="#d1fae5" stroke="black" d="M368.8,-305C368.8,-305 248.8,-305 248.8,-305 242.8,-305 236.8,-299 236.8,-293 236.8,-293 236.8,-281 236.8,-281 236.8,-275 242.8,-269 248.8,-269 248.8,-269 368.8,-269 368.8,-269 374.8,-269 380.8,-275 380.8,-281 380.8,-281 380.8,-293 380.8,-293 380.8,-299 374.8,-305 368.8,-305"/>
+<text xml:space="preserve" text-anchor="middle" x="308.8" y="-281.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Ratio test</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="black" d="M165.99,-287C185.35,-287 205.97,-287 225.34,-287"/>
+<polygon fill="black" stroke="black" points="225.06,-290.5 235.06,-287 225.06,-283.5 225.06,-290.5"/>
+<text xml:space="preserve" text-anchor="middle" x="201.2" y="-290.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00"> &#160;yes &#160;</text>
+</g>
+<g id="node7" class="node">
+<path fill="#dbeafe" stroke="black" d="M153.6,-237.75C153.6,-237.75 12,-237.75 12,-237.75 6,-237.75 0,-231.75 0,-225.75 0,-225.75 0,-213.75 0,-213.75 0,-207.75 6,-201.75 12,-201.75 12,-201.75 153.6,-201.75 153.6,-201.75 159.6,-201.75 165.6,-207.75 165.6,-213.75 165.6,-213.75 165.6,-225.75 165.6,-225.75 165.6,-231.75 159.6,-237.75 153.6,-237.75"/>
+<text xml:space="preserve" text-anchor="middle" x="82.8" y="-220.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">4. The whole term</text>
+<text xml:space="preserve" text-anchor="middle" x="82.8" y="-207.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">to the power n?</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="black" d="M82.8,-268.51C82.8,-262.57 82.8,-255.76 82.8,-249.18"/>
+<polygon fill="black" stroke="black" points="86.3,-249.35 82.8,-239.35 79.3,-249.35 86.3,-249.35"/>
+<text xml:space="preserve" text-anchor="middle" x="91.8" y="-248.55" font-family="Helvetica,Arial,sans-serif" font-size="11.00"> &#160;no</text>
+</g>
+<g id="node8" class="node">
+<path fill="#d1fae5" stroke="black" d="M368.8,-237.75C368.8,-237.75 248.8,-237.75 248.8,-237.75 242.8,-237.75 236.8,-231.75 236.8,-225.75 236.8,-225.75 236.8,-213.75 236.8,-213.75 236.8,-207.75 242.8,-201.75 248.8,-201.75 248.8,-201.75 368.8,-201.75 368.8,-201.75 374.8,-201.75 380.8,-207.75 380.8,-213.75 380.8,-213.75 380.8,-225.75 380.8,-225.75 380.8,-231.75 374.8,-237.75 368.8,-237.75"/>
+<text xml:space="preserve" text-anchor="middle" x="308.8" y="-214.15" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Root test</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="black" d="M165.99,-219.75C185.35,-219.75 205.97,-219.75 225.34,-219.75"/>
+<polygon fill="black" stroke="black" points="225.06,-223.25 235.06,-219.75 225.06,-216.25 225.06,-223.25"/>
+<text xml:space="preserve" text-anchor="middle" x="201.2" y="-223.55" font-family="Helvetica,Arial,sans-serif" font-size="11.00"> &#160;yes &#160;</text>
+</g>
+<g id="node9" class="node">
+<path fill="#dbeafe" stroke="black" d="M153.6,-170.5C153.6,-170.5 12,-170.5 12,-170.5 6,-170.5 0,-164.5 0,-158.5 0,-158.5 0,-146.5 0,-146.5 0,-140.5 6,-134.5 12,-134.5 12,-134.5 153.6,-134.5 153.6,-134.5 159.6,-134.5 165.6,-140.5 165.6,-146.5 165.6,-146.5 165.6,-158.5 165.6,-158.5 165.6,-164.5 159.6,-170.5 153.6,-170.5"/>
+<text xml:space="preserve" text-anchor="middle" x="82.8" y="-146.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">5. Signs +, −, +, −?</text>
+</g>
+<g id="edge9" class="edge">
+<path fill="none" stroke="black" d="M82.8,-201.26C82.8,-195.32 82.8,-188.51 82.8,-181.93"/>
+<polygon fill="black" stroke="black" points="86.3,-182.1 82.8,-172.1 79.3,-182.1 86.3,-182.1"/>
+<text xml:space="preserve" text-anchor="middle" x="91.8" y="-181.3" font-family="Helvetica,Arial,sans-serif" font-size="11.00"> &#160;no</text>
+</g>
+<g id="node10" class="node">
+<path fill="#d1fae5" stroke="black" d="M370.3,-170.5C370.3,-170.5 249.3,-170.5 249.3,-170.5 243.3,-170.5 237.3,-164.5 237.3,-158.5 237.3,-158.5 237.3,-146.5 237.3,-146.5 237.3,-140.5 243.3,-134.5 249.3,-134.5 249.3,-134.5 370.3,-134.5 370.3,-134.5 376.3,-134.5 382.3,-140.5 382.3,-146.5 382.3,-146.5 382.3,-158.5 382.3,-158.5 382.3,-164.5 376.3,-170.5 370.3,-170.5"/>
+<text xml:space="preserve" text-anchor="middle" x="309.8" y="-146.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Alternating series test</text>
+</g>
+<g id="edge8" class="edge">
+<path fill="none" stroke="black" d="M166.04,-152.5C185.5,-152.5 206.24,-152.5 225.74,-152.5"/>
+<polygon fill="black" stroke="black" points="225.55,-156 235.55,-152.5 225.55,-149 225.55,-156"/>
+<text xml:space="preserve" text-anchor="middle" x="201.45" y="-156.3" font-family="Helvetica,Arial,sans-serif" font-size="11.00"> &#160;yes &#160;</text>
+</g>
+<g id="node11" class="node">
+<path fill="#dbeafe" stroke="black" d="M153.6,-103.25C153.6,-103.25 12,-103.25 12,-103.25 6,-103.25 0,-97.25 0,-91.25 0,-91.25 0,-79.25 0,-79.25 0,-73.25 6,-67.25 12,-67.25 12,-67.25 153.6,-67.25 153.6,-67.25 159.6,-67.25 165.6,-73.25 165.6,-79.25 165.6,-79.25 165.6,-91.25 165.6,-91.25 165.6,-97.25 159.6,-103.25 153.6,-103.25"/>
+<text xml:space="preserve" text-anchor="middle" x="82.8" y="-86.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">6. A fraction of</text>
+<text xml:space="preserve" text-anchor="middle" x="82.8" y="-72.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">powers of n?</text>
+</g>
+<g id="edge11" class="edge">
+<path fill="none" stroke="black" d="M82.8,-134.01C82.8,-128.07 82.8,-121.26 82.8,-114.68"/>
+<polygon fill="black" stroke="black" points="86.3,-114.85 82.8,-104.85 79.3,-114.85 86.3,-114.85"/>
+<text xml:space="preserve" text-anchor="middle" x="91.8" y="-114.05" font-family="Helvetica,Arial,sans-serif" font-size="11.00"> &#160;no</text>
+</g>
+<g id="node12" class="node">
+<path fill="#d1fae5" stroke="black" d="M368.8,-103.25C368.8,-103.25 248.8,-103.25 248.8,-103.25 242.8,-103.25 236.8,-97.25 236.8,-91.25 236.8,-91.25 236.8,-79.25 236.8,-79.25 236.8,-73.25 242.8,-67.25 248.8,-67.25 248.8,-67.25 368.8,-67.25 368.8,-67.25 374.8,-67.25 380.8,-73.25 380.8,-79.25 380.8,-79.25 380.8,-91.25 380.8,-91.25 380.8,-97.25 374.8,-103.25 368.8,-103.25"/>
+<text xml:space="preserve" text-anchor="middle" x="308.8" y="-86.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Comparison or</text>
+<text xml:space="preserve" text-anchor="middle" x="308.8" y="-72.9" font-family="Helvetica,Arial,sans-serif" font-size="13.00">limit comparison</text>
+</g>
+<g id="edge10" class="edge">
+<path fill="none" stroke="black" d="M165.99,-85.25C185.35,-85.25 205.97,-85.25 225.34,-85.25"/>
+<polygon fill="black" stroke="black" points="225.06,-88.75 235.06,-85.25 225.06,-81.75 225.06,-88.75"/>
+<text xml:space="preserve" text-anchor="middle" x="201.2" y="-89.05" font-family="Helvetica,Arial,sans-serif" font-size="11.00"> &#160;yes &#160;</text>
+</g>
+<g id="node13" class="node">
+<path fill="#dbeafe" stroke="black" d="M153.6,-36C153.6,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 153.6,0 153.6,0 159.6,0 165.6,-6 165.6,-12 165.6,-12 165.6,-24 165.6,-24 165.6,-30 159.6,-36 153.6,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="82.8" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">7. Can you integrate it?</text>
+</g>
+<g id="edge13" class="edge">
+<path fill="none" stroke="black" d="M82.8,-66.76C82.8,-60.82 82.8,-54.01 82.8,-47.43"/>
+<polygon fill="black" stroke="black" points="86.3,-47.6 82.8,-37.6 79.3,-47.6 86.3,-47.6"/>
+<text xml:space="preserve" text-anchor="middle" x="91.8" y="-46.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00"> &#160;no</text>
+</g>
+<g id="node14" class="node">
+<path fill="#d1fae5" stroke="black" d="M368.8,-36C368.8,-36 248.8,-36 248.8,-36 242.8,-36 236.8,-30 236.8,-24 236.8,-24 236.8,-12 236.8,-12 236.8,-6 242.8,0 248.8,0 248.8,0 368.8,0 368.8,0 374.8,0 380.8,-6 380.8,-12 380.8,-12 380.8,-24 380.8,-24 380.8,-30 374.8,-36 368.8,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="308.8" y="-12.4" font-family="Helvetica,Arial,sans-serif" font-size="13.00">Integral test</text>
+</g>
+<g id="edge12" class="edge">
+<path fill="none" stroke="black" d="M165.99,-18C185.35,-18 205.97,-18 225.34,-18"/>
+<polygon fill="black" stroke="black" points="225.06,-21.5 235.06,-18 225.06,-14.5 225.06,-21.5"/>
+<text xml:space="preserve" text-anchor="middle" x="201.2" y="-21.8" font-family="Helvetica,Arial,sans-serif" font-size="11.00"> &#160;yes &#160;</text>
+</g>
+</g>
+</svg>

@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 240" width="780" height="240" role="img">
+<title>n², (−1)ⁿ and (−1)ⁿ/n</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="25.0" y1="220.0" x2="220.0" y2="220.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="25.0" y1="40.0" x2="25.0" y2="220.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="230.0" y="224.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">n</text>
+<text x="122.5" y="30.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">n²: diverges</text>
+<circle cx="43.6" cy="217.4" r="4" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="62.1" cy="209.7" r="4" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="80.7" cy="196.9" r="4" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="99.3" cy="178.9" r="4" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="117.9" cy="155.7" r="4" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="136.4" cy="127.4" r="4" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="155.0" cy="94.0" r="4" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="173.6" cy="55.4" r="4" fill="#dc2626" stroke="#ffffff"/>
+<line x1="285.0" y1="130.0" x2="480.0" y2="130.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="285.0" y1="40.0" x2="285.0" y2="220.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="490.0" y="134.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">n</text>
+<text x="382.5" y="30.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">(−1)ⁿ: diverges</text>
+<circle cx="303.6" cy="194.3" r="4" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="322.1" cy="65.7" r="4" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="340.7" cy="194.3" r="4" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="359.3" cy="65.7" r="4" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="377.9" cy="194.3" r="4" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="396.4" cy="65.7" r="4" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="415.0" cy="194.3" r="4" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="433.6" cy="65.7" r="4" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="452.1" cy="194.3" r="4" fill="#dc2626" stroke="#ffffff"/>
+<circle cx="470.7" cy="65.7" r="4" fill="#dc2626" stroke="#ffffff"/>
+<line x1="545.0" y1="130.0" x2="740.0" y2="130.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="545.0" y1="40.0" x2="545.0" y2="220.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="750.0" y="134.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">n</text>
+<text x="642.5" y="30.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">(−1)ⁿ/n: converges to 0</text>
+<circle cx="563.6" cy="194.3" r="4" fill="#059669" stroke="#ffffff"/>
+<circle cx="582.1" cy="97.9" r="4" fill="#059669" stroke="#ffffff"/>
+<circle cx="600.7" cy="151.4" r="4" fill="#059669" stroke="#ffffff"/>
+<circle cx="619.3" cy="113.9" r="4" fill="#059669" stroke="#ffffff"/>
+<circle cx="637.9" cy="142.9" r="4" fill="#059669" stroke="#ffffff"/>
+<circle cx="656.4" cy="119.3" r="4" fill="#059669" stroke="#ffffff"/>
+<circle cx="675.0" cy="139.2" r="4" fill="#059669" stroke="#ffffff"/>
+<circle cx="693.6" cy="122.0" r="4" fill="#059669" stroke="#ffffff"/>
+<circle cx="712.1" cy="137.1" r="4" fill="#059669" stroke="#ffffff"/>
+<circle cx="730.7" cy="123.6" r="4" fill="#059669" stroke="#ffffff"/>
+</svg>

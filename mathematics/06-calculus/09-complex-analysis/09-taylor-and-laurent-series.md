@@ -189,7 +189,7 @@ You can expand analytic functions in Taylor and Laurent series and find where th
 ## Related
 <!-- bite: c7555efd-1857-4b6e-a613-97dc333281ee -->
 
-- [[mathematics/06-calculus/08-real-analysis/04-taylor-and-maclaurin-series|Taylor and Maclaurin Series]] (real case)
+- [[mathematics/06-calculus/08-real-analysis/07-taylor-and-maclaurin-series|Taylor and Maclaurin Series]] (real case)
 - [[mathematics/06-calculus/09-complex-analysis/ssg-433-question-bank|SSG 433 question bank]]: question 5
 
 ## About this lesson

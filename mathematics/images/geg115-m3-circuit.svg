@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 270" width="560" height="270" role="img">
+<title>A staircase light</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="24.0" y="56.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<text x="24.0" y="216.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">B</text>
+<path d="M 40.0 50.0 L 110.0 50.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<path d="M 40.0 210.0 L 110.0 210.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<path d="M 110 35 L 140 50 L 110 65 Z" stroke="#059669" stroke-width="2" fill="#d1fae5"/>
+<circle cx="145" cy="50" r="5" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+<text x="124.0" y="30.0" font-size="11.5" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">NOT</text>
+<path d="M 110 195 L 140 210 L 110 225 Z" stroke="#059669" stroke-width="2" fill="#d1fae5"/>
+<circle cx="145" cy="210" r="5" fill="#ffffff" stroke="#059669" stroke-width="2"/>
+<text x="124.0" y="190.0" font-size="11.5" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">NOT</text>
+<path d="M 150.0 50.0 L 250.0 50.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<path d="M 150.0 210.0 L 250.0 210.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<path d="M 75.0 210.0 L 75.0 110.0 L 215.0 110.0 L 215.0 74.0 L 250.0 74.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<path d="M 55.0 50.0 L 55.0 150.0 L 215.0 150.0 L 215.0 186.0 L 250.0 186.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<circle cx="75.0" cy="210.0" r="4" fill="#1f2933" stroke="none"/>
+<circle cx="55.0" cy="50.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="192.0" y="42.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">not A</text>
+<text x="192.0" y="228.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">not B</text>
+<text x="150.0" y="103.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">B</text>
+<text x="150.0" y="167.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">A</text>
+<path d="M 250 39.0 H 301.0 A 23.0 23.0 0 0 1 301.0 85.0 H 250 Z" stroke="#2563eb" stroke-width="2" fill="#dbeafe"/>
+<text x="284.0" y="67.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">AND</text>
+<path d="M 324.0 62.0 L 355.0 62.0 L 355.0 119.0 L 402.0 119.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<path d="M 250 175.0 H 301.0 A 23.0 23.0 0 0 1 301.0 221.0 H 250 Z" stroke="#2563eb" stroke-width="2" fill="#dbeafe"/>
+<text x="284.0" y="203.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">AND</text>
+<path d="M 324.0 198.0 L 355.0 198.0 L 355.0 141.0 L 402.0 141.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<path d="M 394 107.0 Q 448.1 107.0 474 130 Q 448.1 153.0 394 153.0 Q 412 130 394 107.0 Z" stroke="#d97706" stroke-width="2" fill="#fef3c7"/>
+<text x="434.0" y="135.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">OR</text>
+<path d="M 474.0 130.0 L 510.0 130.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<text x="528.0" y="136.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">F</text>
+</svg>

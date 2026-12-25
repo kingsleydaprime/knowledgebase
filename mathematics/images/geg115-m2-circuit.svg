@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 290" width="500" height="290" role="img">
+<title>At least two of three judges</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="40.0" y="49.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<text x="40.0" y="73.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">B</text>
+<path d="M 56.0 43.0 L 140.0 43.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<path d="M 56.0 67.0 L 140.0 67.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<path d="M 140 32.0 H 191.0 A 23.0 23.0 0 0 1 191.0 78.0 H 140 Z" stroke="#2563eb" stroke-width="2" fill="#dbeafe"/>
+<text x="174.0" y="60.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">AND</text>
+<text x="238.0" y="47.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">AB</text>
+<path d="M 214.0 55.0 L 270.0 55.0 L 270.0 130.0 L 324.0 130.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<text x="40.0" y="139.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<text x="40.0" y="163.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<path d="M 56.0 133.0 L 140.0 133.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<path d="M 56.0 157.0 L 140.0 157.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<path d="M 140 122.0 H 191.0 A 23.0 23.0 0 0 1 191.0 168.0 H 140 Z" stroke="#2563eb" stroke-width="2" fill="#dbeafe"/>
+<text x="174.0" y="150.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">AND</text>
+<text x="238.0" y="137.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">AC</text>
+<path d="M 214.0 145.0 L 270.0 145.0 L 270.0 145.0 L 324.0 145.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<text x="40.0" y="229.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">B</text>
+<text x="40.0" y="253.0" font-size="17" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">C</text>
+<path d="M 56.0 223.0 L 140.0 223.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<path d="M 56.0 247.0 L 140.0 247.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<path d="M 140 212.0 H 191.0 A 23.0 23.0 0 0 1 191.0 258.0 H 140 Z" stroke="#2563eb" stroke-width="2" fill="#dbeafe"/>
+<text x="174.0" y="240.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">AND</text>
+<text x="238.0" y="227.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">BC</text>
+<path d="M 214.0 235.0 L 270.0 235.0 L 270.0 160.0 L 324.0 160.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<path d="M 314 115.0 Q 374.6 115.0 404 145 Q 374.6 175.0 314 175.0 Q 332 145 314 115.0 Z" stroke="#d97706" stroke-width="2" fill="#fef3c7"/>
+<text x="359.0" y="150.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">OR</text>
+<path d="M 404.0 145.0 L 450.0 145.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<text x="468.0" y="151.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">F</text>
+</svg>

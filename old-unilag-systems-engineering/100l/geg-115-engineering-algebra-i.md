@@ -18,9 +18,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
 1. **[[mathematics/01-core/01-numbers/04-sets/01-sets|Operations on sets]]**
    - [[mathematics/01-core/01-numbers/04-sets/01-sets#What a set is|What a set is]]
    - [[mathematics/01-core/01-numbers/04-sets/01-sets#Why are sets important to computing?|Why are sets important to computing?]]
-2. **[[mathematics/02-discrete-math/02-logic|Boolean algebra]]**
-   - Taught together with Propositional logic: [[mathematics/02-discrete-math/02-logic|read the same lesson]]
-3. **[[mathematics/02-discrete-math/02-logic|Propositional logic]]**
+2. **[[mathematics/02-discrete-math/02-logic|Propositional logic]]**
    - [[mathematics/02-discrete-math/02-logic#What logic is|What logic is]]
    - [[mathematics/02-discrete-math/02-logic#Propositional logic|Propositional logic]]
    - [[mathematics/02-discrete-math/02-logic#Implication is the strange one|Implication is the strange one]]
@@ -28,7 +26,7 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/02-discrete-math/02-logic#Predicate logic|Predicate logic]]
    - [[mathematics/02-discrete-math/02-logic#Arguments and validity|Arguments and validity]]
    - [[mathematics/02-discrete-math/02-logic#Where logic shows up in computing|Where logic shows up in computing]]
-4. **[[how-computers-work/04-logic/01-gates-from-transistors|Switching circuits and logic circuits]]**
+3. **[[how-computers-work/04-logic/01-gates-from-transistors|Switching circuits and logic circuits]]**
    - [[how-computers-work/04-logic/01-gates-from-transistors#What a logic gate is|What a logic gate is]]
    - [[how-computers-work/04-logic/01-gates-from-transistors#1. Why this exists (real-world motivation)|1. Why this exists (real-world motivation)]]
    - [[how-computers-work/04-logic/01-gates-from-transistors#2. Terminology|2. Terminology]]
@@ -41,6 +39,19 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[how-computers-work/04-logic/01-gates-from-transistors#9. Check your understanding|9. Check your understanding]]
    - [[how-computers-work/04-logic/01-gates-from-transistors#10. Practice — independent task|10. Practice — independent task]]
    - [[how-computers-work/04-logic/01-gates-from-transistors#11. Tradeoffs and limits|11. Tradeoffs and limits]]
+4. **[[how-computers-work/04-logic/02-boolean-algebra|Boolean algebra]]**
+   - [[how-computers-work/04-logic/02-boolean-algebra#What Boolean algebra is|What Boolean algebra is]]
+   - [[how-computers-work/04-logic/02-boolean-algebra#1. Why this exists (real-world motivation)|1. Why this exists (real-world motivation)]]
+   - [[how-computers-work/04-logic/02-boolean-algebra#2. Terminology|2. Terminology]]
+   - [[how-computers-work/04-logic/02-boolean-algebra#3. The laws|3. The laws]]
+   - [[how-computers-work/04-logic/02-boolean-algebra#4. De Morgan's laws — the practical tool|4. De Morgan's laws — the practical tool]]
+   - [[how-computers-work/04-logic/02-boolean-algebra#5. From truth table to expression|5. From truth table to expression]]
+   - [[how-computers-work/04-logic/02-boolean-algebra#6. Predict before reading on|6. Predict before reading on]]
+   - [[how-computers-work/04-logic/02-boolean-algebra#7. Worked example — runnable|7. Worked example — runnable]]
+   - [[how-computers-work/04-logic/02-boolean-algebra#8. Common pitfalls and traps|8. Common pitfalls and traps]]
+   - [[how-computers-work/04-logic/02-boolean-algebra#9. Check your understanding|9. Check your understanding]]
+   - [[how-computers-work/04-logic/02-boolean-algebra#10. Practice — independent task|10. Practice — independent task]]
+   - [[how-computers-work/04-logic/02-boolean-algebra#11. Tradeoffs and limits|11. Tradeoffs and limits]]
 5. **[[mathematics/02-discrete-math/04-sets-relations-and-functions|Axiomatic set theory]]**
    - [[mathematics/02-discrete-math/04-sets-relations-and-functions#What sets, relations and functions are|What sets, relations and functions are]]
    - [[mathematics/02-discrete-math/04-sets-relations-and-functions#Sets|Sets]]
@@ -57,13 +68,84 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/02-discrete-math/05-induction-and-recursion#Recursion in practice|Recursion in practice]]
    - [[mathematics/02-discrete-math/05-induction-and-recursion#Well-founded recursion|Well-founded recursion]]
    - [[mathematics/02-discrete-math/05-induction-and-recursion#Where induction shows up|Where induction shows up]]
-7. **[[mathematics/06-calculus/08-real-analysis/01-sequences-and-convergence|Sequences]]**
-8. **[[mathematics/06-calculus/08-real-analysis/01-sequences-and-convergence|Monotonic sequences and convergence]]**
-9. **[[mathematics/06-calculus/08-real-analysis/01-sequences-and-convergence|The Cauchy criterion]]**
-10. **[[mathematics/06-calculus/08-real-analysis/02-series-and-convergence-tests|Series]]**
-11. **[[mathematics/06-calculus/08-real-analysis/02-series-and-convergence-tests|Tests for convergence]]**
-12. **[[mathematics/06-calculus/08-real-analysis/03-power-series|Power series]]**
-13. **[[mathematics/06-calculus/08-real-analysis/03-power-series|Operations on power series]]**
+7. **[[mathematics/06-calculus/08-real-analysis/01-sequences-and-convergence-1|Sequences]]**
+   - [[mathematics/06-calculus/08-real-analysis/01-sequences-and-convergence-1#What a sequence is|What a sequence is]]
+   - [[mathematics/06-calculus/08-real-analysis/01-sequences-and-convergence-1#Two famous kinds|Two famous kinds]]
+   - [[mathematics/06-calculus/08-real-analysis/01-sequences-and-convergence-1#Finding the limit|Finding the limit]]
+   - [[mathematics/06-calculus/08-real-analysis/01-sequences-and-convergence-1#Facts that find most limits|Facts that find most limits]]
+   - [[mathematics/06-calculus/08-real-analysis/01-sequences-and-convergence-1#Worked example 1: a fraction|Worked examples]] (4)
+   - [[mathematics/06-calculus/08-real-analysis/01-sequences-and-convergence-1#The exact meaning of a limit|The exact meaning of a limit]]
+   - [[mathematics/06-calculus/08-real-analysis/01-sequences-and-convergence-1#Unpacking the definition|Unpacking the definition]]
+   - [[mathematics/06-calculus/08-real-analysis/01-sequences-and-convergence-1#Worked example 5: how far along?|Worked examples]] (3)
+8. **[[mathematics/06-calculus/08-real-analysis/02-sequences-and-convergence-2|Monotonic sequences and convergence]]**
+   - [[mathematics/06-calculus/08-real-analysis/02-sequences-and-convergence-2#Sequences that go one way|Sequences that go one way]]
+   - [[mathematics/06-calculus/08-real-analysis/02-sequences-and-convergence-2#A floor and a ceiling|A floor and a ceiling]]
+   - [[mathematics/06-calculus/08-real-analysis/02-sequences-and-convergence-2#Two tests for the direction|Two tests for the direction]]
+   - [[mathematics/06-calculus/08-real-analysis/02-sequences-and-convergence-2#Worked example 1: subtract to find the direction|Worked examples]] (2)
+   - [[mathematics/06-calculus/08-real-analysis/02-sequences-and-convergence-2#Going one way with a wall in front|Going one way with a wall in front]]
+   - [[mathematics/06-calculus/08-real-analysis/02-sequences-and-convergence-2#Which ceiling is the limit?|Which ceiling is the limit?]]
+   - [[mathematics/06-calculus/08-real-analysis/02-sequences-and-convergence-2#Worked example 3: a rule that feeds itself|Worked example 3: a rule that feeds itself]]
+9. **[[mathematics/06-calculus/08-real-analysis/02-sequences-and-convergence-2|The Cauchy criterion]]**
+   - [[mathematics/06-calculus/08-real-analysis/02-sequences-and-convergence-2#The Cauchy criterion|The Cauchy criterion]]
+   - [[mathematics/06-calculus/08-real-analysis/02-sequences-and-convergence-2#What the definition is saying|What the definition is saying]]
+   - [[mathematics/06-calculus/08-real-analysis/02-sequences-and-convergence-2#Worked example 4: show that it is Cauchy|Worked examples]] (3)
+10. **[[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1|Series]]**
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#What a series is|What a series is]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#When a series converges|When a series converges]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#The geometric series|The geometric series]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#When you never stop adding|When you never stop adding]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#Worked example 1: two geometric series|Worked examples]] (2)
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#The first check: do the terms die?|The first check: do the terms die?]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#The harmonic series: a warning|The harmonic series: a warning]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#Worked example 3: three quick checks|Worked example 3: three quick checks]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#The integral test and the p-series|The integral test and the p-series]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#The p-series|The p-series]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#Worked example 4: the integral test|Worked example 4: the integral test]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#Comparing with a series you know|Comparing with a series you know]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#Comparing with a limit instead|Comparing with a limit instead]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#Worked example 5: comparing directly|Worked examples]] (2)
+11. **[[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1|Tests for convergence]]**
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#What a series is|What a series is]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#When a series converges|When a series converges]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#The geometric series|The geometric series]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#When you never stop adding|When you never stop adding]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#Worked example 1: two geometric series|Worked examples]] (2)
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#The first check: do the terms die?|The first check: do the terms die?]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#The harmonic series: a warning|The harmonic series: a warning]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#Worked example 3: three quick checks|Worked example 3: three quick checks]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#The integral test and the p-series|The integral test and the p-series]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#The p-series|The p-series]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#Worked example 4: the integral test|Worked example 4: the integral test]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#Comparing with a series you know|Comparing with a series you know]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#Comparing with a limit instead|Comparing with a limit instead]]
+   - [[mathematics/06-calculus/08-real-analysis/03-series-and-convergence-tests-1#Worked example 5: comparing directly|Worked examples]] (2)
+   - [[mathematics/06-calculus/08-real-analysis/04-series-and-convergence-tests-2#The ratio test and the root test|The ratio test and the root test]]
+   - [[mathematics/06-calculus/08-real-analysis/04-series-and-convergence-tests-2#The root test|The root test]]
+   - [[mathematics/06-calculus/08-real-analysis/04-series-and-convergence-tests-2#Worked example 1: the ratio test, both ways|Worked examples]] (2)
+   - [[mathematics/06-calculus/08-real-analysis/04-series-and-convergence-tests-2#Series with minus signs|Series with minus signs]]
+   - [[mathematics/06-calculus/08-real-analysis/04-series-and-convergence-tests-2#Absolute and conditional convergence|Absolute and conditional convergence]]
+   - [[mathematics/06-calculus/08-real-analysis/04-series-and-convergence-tests-2#Worked example 3: absolute, conditional or neither|Worked examples]] (2)
+   - [[mathematics/06-calculus/08-real-analysis/04-series-and-convergence-tests-2#Choosing a test|Choosing a test]]
+12. **[[mathematics/06-calculus/08-real-analysis/05-power-series-1|Power series]]**
+   - [[mathematics/06-calculus/08-real-analysis/05-power-series-1#What a power series is|What a power series is]]
+   - [[mathematics/06-calculus/08-real-analysis/05-power-series-1#The one to know by heart|The one to know by heart]]
+   - [[mathematics/06-calculus/08-real-analysis/05-power-series-1#Where it works|Where it works]]
+   - [[mathematics/06-calculus/08-real-analysis/05-power-series-1#The two ends|The two ends]]
+   - [[mathematics/06-calculus/08-real-analysis/05-power-series-1#How to find the interval|How to find the interval]]
+   - [[mathematics/06-calculus/08-real-analysis/05-power-series-1#Worked example 1: one end in, one end out|Worked examples]] (5)
+13. **[[mathematics/06-calculus/08-real-analysis/06-power-series-2|Operations on power series]]**
+   - [[mathematics/06-calculus/08-real-analysis/06-power-series-2#What you can do with power series|What you can do with power series]]
+   - [[mathematics/06-calculus/08-real-analysis/06-power-series-2#Differentiating and integrating|Differentiating and integrating]]
+   - [[mathematics/06-calculus/08-real-analysis/06-power-series-2#Many series from one|Many series from one]]
+   - [[mathematics/06-calculus/08-real-analysis/06-power-series-2#Worked example 1: adding two series|Worked examples]] (7)
+
+## Whole papers and mock exams
+
+For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
+
+- [[old-unilag-systems-engineering/100l/geg-115-mock-exam-1|Mock Exam 1: getting to school, a borehole, and a sequence built from itself]]
+- [[old-unilag-systems-engineering/100l/geg-115-mock-exam-2|Mock Exam 2: more proofs, three judges, and shoppers at the market]]
+- [[old-unilag-systems-engineering/100l/geg-115-mock-exam-3|Mock Exam 3: sixty farmers, a staircase light, and a fish pond]]
 
 ## About this page
 
