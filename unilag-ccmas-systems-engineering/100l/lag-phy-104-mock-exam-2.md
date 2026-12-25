@@ -24,7 +24,7 @@ This mock covers all of LAG-PHY 104: simple harmonic motion; damping, resonance 
 
 **(i)** The angle of incidence **equals** the angle of reflection (1 mark). Both rays and the normal lie in **one plane** (1 mark).
 
-**(ii)**
+**(ii)** $\text{real depth} = 24$ cm, $n = 1.33$, $\text{apparent depth} = ?$.
 
 $$\begin{aligned}
 \text{apparent depth} &= \frac{\text{real depth}}{n} &&\text{put the values in} \\
@@ -34,12 +34,15 @@ $$\begin{aligned}
 
 This earns (2 marks).
 
-**(iii)**
+**(iii)** $n_1 = 1.33$, $\theta_1 = 35°$, $n_2 = 1$, $\theta_2 = ?$.
 
 $$\begin{aligned}
-n_1\sin\theta_1 &= n_2\sin\theta_2 &&\text{put the values in; air has n = 1} \\
-1.33 \times \sin 35° &= \sin\theta_2 &&\text{work out the left side} \\
-0.763 &= \sin\theta_2 &&\text{take the inverse sine} \\
+n_1\sin\theta_1 &= n_2\sin\theta_2 &&\text{divide both sides by n₂} \\
+\sin\theta_2 &= \frac{n_1\sin\theta_1}{n_2} &&\text{put the values in} \\
+&= \frac{1.33 \times \sin 35°}{1} &&\text{find sin 35°} \\
+&= \frac{1.33 \times 0.5736}{1} &&\text{multiply on top} \\
+&= \frac{0.763}{1} &&\text{divide} \\
+&= 0.763 &&\text{take the inverse sine} \\
 \theta_2 &= \mathbf{49.7°}
 \end{aligned}$$
 
@@ -58,29 +61,48 @@ This earns (3 marks).
 
 **(i)** At the ends all of it is **potential**, in the spring (1 mark). At the centre all of it is **kinetic**, and the sum stays the same (1 mark).
 
-**(ii)**
+**(ii)** $k = 80$ N/m, $m = 0.20$ kg, $\omega = ?$.
 
 $$\begin{aligned}
 \omega &= \sqrt{\frac km} &&\text{put the values in} \\
-&= \sqrt{\frac{80}{0.20}} &&\text{divide, and take the root} \\
+&= \sqrt{\frac{80}{0.20}} &&\text{divide} \\
+&= \sqrt{400} &&\text{take the square root} \\
 &= 20 \text{ rad/s}
 \end{aligned}$$
 
+$\omega = 20$ rad/s, $f = ?$.
+
 $$\begin{aligned}
 f &= \frac{\omega}{2\pi} &&\text{put ω in} \\
-&= \frac{20}{2\pi} &&\text{divide} \\
+&= \frac{20}{2\pi} &&\text{multiply below} \\
+&= \frac{20}{6.283} &&\text{divide} \\
 &= \mathbf{3.18 \text{ Hz}}
 \end{aligned}$$
 
 This earns (3 marks).
 
+$k = 80$ N/m, $A = 0.050$ m, $E = ?$.
+
 $$\begin{aligned}
 E &= \tfrac12kA^2 &&\text{put the values in} \\
-&= \tfrac12 \times 80 \times 0.0025 &&\text{multiply} \\
+&= \frac{1}{2} \times 80 \times 0.050^{2} &&\text{divide 1 by 2} \\
+&= 0.5 \times 80 \times 0.050^{2} &&\text{square 0.050} \\
+&= 0.5 \times 80 \times 0.0025 &&\text{multiply 0.5 by 80} \\
+&= 40 \times 0.0025 &&\text{multiply} \\
 &= \mathbf{0.10 \text{ J}}
 \end{aligned}$$
 
-This earns (2 marks). The greatest speed is $\omega A = 20 \times 0.050 = \mathbf{1.0}$ **m/s** (1 mark).
+This earns (2 marks).
+
+$\omega = 20$ rad/s, $A = 0.050$ m, $v_{\text{max}} = ?$.
+
+$$\begin{aligned}
+v_{\text{max}} &= \omega A &&\text{put the values in} \\
+&= 20 \times 0.050 &&\text{multiply} \\
+&= \mathbf{1.0 \text{ m/s}}
+\end{aligned}$$
+
+This earns (1 mark).
 
 **Revise:** [[physics/13-simple-harmonic-motion|Simple Harmonic Motion]].
 
@@ -97,17 +119,38 @@ This earns (2 marks). The greatest speed is $\omega A = 20 \times 0.050 = \mathb
 
 **(i)** The **very large vibration** when the driving frequency **equals the natural frequency** (1 mark). Good: tuning a radio, or a musical instrument (1 mark). Bad: a bridge under marching soldiers, or a rattling machine (1 mark).
 
-**(ii)** $\omega_0 = \sqrt{\dfrac{200}{2.0}} = 10$ rad/s (1 mark).
+**(ii)** $k = 200$ N/m, $m = 2.0$ kg, $\omega_0 = ?$.
+
+$$\begin{aligned}
+\omega_0 &= \sqrt{\frac km} &&\text{put the values in} \\
+&= \sqrt{\frac{200}{2.0}} &&\text{divide} \\
+&= \sqrt{100} &&\text{take the square root} \\
+&= 10 \text{ rad/s}
+\end{aligned}$$
+
+This earns (1 mark).
+
+$F_0 = 8.0$ N, $b = 4.0$ kg/s, $\omega_0 = 10$ rad/s, $A = ?$.
 
 $$\begin{aligned}
 A &= \frac{F_0}{b\omega_0} &&\text{put the values in} \\
-&= \frac{8.0}{4.0 \times 10} &&\text{divide} \\
+&= \frac{8.0}{4.0 \times 10} &&\text{multiply below} \\
+&= \frac{8.0}{40} &&\text{divide} \\
 &= \mathbf{0.20 \text{ m}}
 \end{aligned}$$
 
 This earns (2 marks).
 
-**(iii)** $\gamma = \dfrac{b}{2m} = \dfrac{4.0}{4.0} = 1.0$ per second (1 mark), so $\tau = \dfrac1\gamma = \mathbf{1.0}$ **s** (1 mark).
+**(iii)** $b = 4.0$ kg/s, $m = 2.0$ kg, $\gamma = ?$.
+
+$$\begin{aligned}
+\gamma &= \frac{b}{2m} &&\text{put the values in} \\
+&= \frac{4.0}{2 \times 2.0} &&\text{multiply below} \\
+&= \frac{4.0}{4} &&\text{divide} \\
+&= 1.0 \text{ per second}
+\end{aligned}$$
+
+This earns (1 mark), so $\tau = \dfrac1\gamma = \mathbf{1.0}$ **s** (1 mark).
 
 **Revise:** [[physics/14-damping-resonance-and-transients|Damping, Resonance and Transients]].
 
@@ -124,11 +167,12 @@ This earns (2 marks).
 
 **(i)** Pitch on the **frequency**, loudness on the **amplitude**, quality on the **harmonics** (3 marks).
 
-**(ii)**
+**(ii)** $v = 340$ m/s, $L = 0.425$ m, $f_1 = ?$.
 
 $$\begin{aligned}
 f_1 &= \frac{v}{4L} &&\text{put the values in} \\
-&= \frac{340}{4 \times 0.425} &&\text{divide} \\
+&= \frac{340}{4 \times 0.425} &&\text{multiply below} \\
+&= \frac{340}{1.7} &&\text{divide} \\
 &= \mathbf{200 \text{ Hz}}
 \end{aligned}$$
 
@@ -149,15 +193,19 @@ This earns (2 marks). Only odd harmonics fit (1 mark), so the next one is $3f_1 
 
 **(i)** The splitting of white light into its colours, because the refractive index depends on the **wavelength** (2 marks). Red the least, violet the most (1 mark).
 
-**(ii)**
+**(ii)** $N = 300\,000$ lines per metre, $d = ?$.
 
 $$\begin{aligned}
-d &= \frac1N &&\text{put N = 300,000 lines per metre in} \\
+d &= \frac1N &&\text{put the value in} \\
+&= \frac{1}{300\,000} &&\text{divide} \\
 &= 3.33 \times 10^{-6} \text{ m}
 \end{aligned}$$
 
+$n = 1$, $\lambda = 633 \times 10^{-9}$ m, $d = 3.33 \times 10^{-6}$ m, $\theta_1 = ?$.
+
 $$\begin{aligned}
-\sin\theta &= \frac{n\lambda}{d} &&\text{put n = 1 in} \\
+\sin\theta_1 &= \frac{n\lambda}{d} &&\text{put the values in} \\
+&= \frac{1 \times 633 \times 10^{-9}}{3.33 \times 10^{-6}} &&\text{multiply on top} \\
 &= \frac{633 \times 10^{-9}}{3.33 \times 10^{-6}} &&\text{divide} \\
 &= 0.190 &&\text{take the inverse sine} \\
 \theta_1 &= \mathbf{10.9°}
@@ -178,7 +226,17 @@ This earns (3 marks). A sine can't be more than 1, so $n$ can't be more than $\d
 
 **(i)** A disturbance that carries **energy without carrying matter** (1 mark). Frequency: the number of waves that pass each second (1 mark). Wavelength: the distance from crest to crest (1 mark).
 
-**(ii)** $f = \dfrac{15}{30} = 0.50$ Hz (1 mark).
+**(ii)** $\text{number of waves} = 15$, $t = 30$ s, $f = ?$.
+
+$$\begin{aligned}
+f &= \frac{\text{number of waves}}{t} &&\text{put the values in} \\
+&= \frac{15}{30} &&\text{divide} \\
+&= 0.50 \text{ Hz}
+\end{aligned}$$
+
+This earns (1 mark).
+
+$f = 0.50$ Hz, $\lambda = 2.4$ m, $v = ?$.
 
 $$\begin{aligned}
 v &= f\lambda &&\text{put the values in} \\
@@ -205,21 +263,24 @@ This earns (1 mark).
 
 **(i)** The first one swings less and less, and the second more and more (1 mark), until the first one **stops** (1 mark). Then the energy comes **back** (1 mark).
 
-**(ii)**
+**(ii)** $\omega_1 = 3.5$ rad/s, $\omega_2 = 3.9$ rad/s, $t = ?$.
 
 $$\begin{aligned}
 t &= \frac{\pi}{\omega_2 - \omega_1} &&\text{put the values in} \\
-&= \frac{\pi}{0.40} &&\text{divide} \\
+&= \frac{\pi}{3.9 - 3.5} &&\text{subtract below} \\
+&= \frac{\pi}{0.4} &&\text{divide} \\
 &= \mathbf{7.85 \text{ s}}
 \end{aligned}$$
 
 This earns (2 marks).
 
-**(iii)**
+**(iii)** $\omega_1 = 3.5$ rad/s, $g = 9.8$ m/s², $L = ?$.
 
 $$\begin{aligned}
-\omega_1^2 &= \frac gL &&\text{multiply both sides by L, and divide by ω₁²} \\
+\omega_1^2 &= \frac gL &&\text{multiply both sides by L} \\
+\omega_1^2L &= g &&\text{divide both sides by ω₁²} \\
 L &= \frac{g}{\omega_1^2} &&\text{put the values in} \\
+&= \frac{9.8}{3.5^2} &&\text{square 3.5} \\
 &= \frac{9.8}{12.25} &&\text{divide} \\
 &= \mathbf{0.80 \text{ m}}
 \end{aligned}$$
@@ -239,11 +300,22 @@ This earns (2 marks).
 
 **(i)** The **spreading** of a wave through a gap or round an obstacle (1 mark). It is strong when the gap is about **one wavelength** wide (1 mark). Sound waves are as long as a door is wide, and light waves are far shorter (1 mark).
 
-**(ii)** $\lambda = \dfrac{340}{1700} = 0.20$ m (1 mark).
+**(ii)** $v = 340$ m/s, $f = 1700$ Hz, $\lambda = ?$.
+
+$$\begin{aligned}
+\lambda &= \frac vf &&\text{put the values in} \\
+&= \frac{340}{1700} &&\text{divide} \\
+&= 0.20 \text{ m}
+\end{aligned}$$
+
+This earns (1 mark).
+
+path difference $= 3.20 - 2.50$ m, $\lambda = 0.20$ m, $\text{number of waves} = ?$.
 
 $$\begin{aligned}
 \text{number of waves} &= \frac{\text{path difference}}{\lambda} &&\text{put the values in} \\
-&= \frac{3.20 - 2.50}{0.20} &&\text{divide} \\
+&= \frac{3.20 - 2.50}{0.20} &&\text{subtract on top} \\
+&= \frac{0.7}{0.20} &&\text{divide} \\
 &= \mathbf{3.5}
 \end{aligned}$$
 
@@ -251,9 +323,13 @@ This earns (1 mark). There is a half, so crest meets trough: **quiet** (1 mark).
 
 **(iii)** The first polaroid leaves 5.0 W/m² (1 mark).
 
+$I_0 = 5.0$ W/m², $\theta = 45°$, $I = ?$.
+
 $$\begin{aligned}
 I &= I_0\cos^2\theta &&\text{put the values in} \\
-&= 5.0 \times \cos^2 45° &&\text{work it out} \\
+&= 5.0 \times (\cos 45°)^{2} &&\text{find cos 45°} \\
+&= 5.0 \times 0.7071^{2} &&\text{square 0.7071} \\
+&= 5.0 \times 0.5000 &&\text{multiply} \\
 &= \mathbf{2.5 \text{ W/m}^2}
 \end{aligned}$$
 
@@ -274,13 +350,18 @@ This earns (1 mark).
 
 **(i)** The left side: how **bent** the string is (1 mark). The right side: the **acceleration** of that bit of string (1 mark).
 
-**(ii)**
+**(ii)** $k_x = 5$ rad/m, $k_y = 12$ rad/m, $k = ?$.
 
 $$\begin{aligned}
 k &= \sqrt{k_x^2 + k_y^2} &&\text{put the values in} \\
-&= \sqrt{25 + 144} &&\text{add, and take the root} \\
+&= \sqrt{5^{2} + 12^{2}} &&\text{square 5} \\
+&= \sqrt{25 + 12^{2}} &&\text{square 12} \\
+&= \sqrt{25 + 144} &&\text{add under the root} \\
+&= \sqrt{169} &&\text{take the square root} \\
 &= \mathbf{13 \text{ rad/m}}
 \end{aligned}$$
+
+$\omega = 39$ rad/s, $k = 13$ rad/m, $v = ?$.
 
 $$\begin{aligned}
 v &= \frac\omega k &&\text{put the values in} \\
@@ -288,15 +369,29 @@ v &= \frac\omega k &&\text{put the values in} \\
 &= \mathbf{3.0 \text{ m/s}}
 \end{aligned}$$
 
+$k = 13$ rad/m, $\lambda = ?$.
+
 $$\begin{aligned}
 \lambda &= \frac{2\pi}{k} &&\text{put k in} \\
-&= \frac{2\pi}{13} &&\text{divide} \\
+&= \frac{2\pi}{13} &&\text{multiply on top} \\
+&= \frac{6.283}{13} &&\text{divide} \\
 &= \mathbf{0.483 \text{ m}}
 \end{aligned}$$
 
 This earns (4 marks): two for $k$, and one for each of the others.
 
-**(iii)** Yes. The second derivatives are 2 and 32, and $v^2 = \dfrac{32}{2} = 16$, so $v = \mathbf{4}$ (1 mark). It goes to the **left** (1 mark).
+**(iii)** Yes. The second derivatives are 2 and 32.
+
+$\frac{\partial^2y}{\partial t^2} = 32$, $\frac{\partial^2y}{\partial x^2} = 2$, $v = ?$.
+
+$$\begin{aligned}
+v^2 &= \frac{\partial^2y/\partial t^2}{\partial^2y/\partial x^2} &&\text{put the values in} \\
+&= \frac{32}{2} &&\text{divide} \\
+&= 16 &&\text{take the square root of both sides} \\
+v &= \mathbf{4}
+\end{aligned}$$
+
+This earns (1 mark). It goes to the **left** (1 mark).
 
 **Revise:** [[physics/18-the-wave-equation|The Wave Equation]].
 
@@ -313,15 +408,45 @@ This earns (4 marks): two for $k$, and one for each of the others.
 
 **(ii)** Far things must seem to stand at 80 cm: $\frac1u = 0$ and $v = -80$ cm.
 
+$u = \infty$, so $\frac1u = 0$, $v = -80$ cm, $f = ?$.
+
 $$\begin{aligned}
 \frac1f &= \frac1u + \frac1v &&\text{put the values in} \\
 &= 0 - \frac{1}{80} &&\text{turn both sides over} \\
 f &= \mathbf{-80 \text{ cm}}
 \end{aligned}$$
 
-This earns (2 marks). $P = \dfrac{1}{-0.80} = \mathbf{-1.25}$ **D** (1 mark).
+This earns (2 marks).
 
-**(iii)** $P = 5.0 - 1.25 = 3.75$ D (1 mark), so $f = \dfrac{1}{3.75} = \mathbf{0.267}$ **m** (1 mark).
+$f = -0.80$ m, $P = ?$.
+
+$$\begin{aligned}
+P &= \frac1f &&\text{put the values in} \\
+&= \frac{1}{-0.80} &&\text{divide} \\
+&= \mathbf{-1.25 \text{ D}}
+\end{aligned}$$
+
+This earns (1 mark).
+
+**(iii)** $P_1 = 5.0$ D, $P_2 = -1.25$ D, $P = ?$.
+
+$$\begin{aligned}
+P &= P_1 + P_2 &&\text{put the values in} \\
+&= 5.0 + (-1.25) &&\text{add} \\
+&= 3.75 \text{ D}
+\end{aligned}$$
+
+This earns (1 mark)
+
+$P = 3.75$ D, $f = ?$.
+
+$$\begin{aligned}
+f &= \frac1P &&\text{put the values in} \\
+&= \frac{1}{3.75} &&\text{divide} \\
+&= \mathbf{0.267 \text{ m}}
+\end{aligned}$$
+
+This earns (1 mark).
 
 **Revise:** [[physics/22-thin-lenses-and-optical-instruments|Thin Lenses and Optical Instruments]].
 
@@ -338,11 +463,12 @@ This earns (2 marks). $P = \dfrac{1}{-0.80} = \mathbf{-1.25}$ **D** (1 mark).
 
 **(i)** An echo is heard **separately** from the first sound (1 mark). In reverberation the reflections come so soon that they **melt into** it (1 mark).
 
-**(ii)**
+**(ii)** $v = 1500$ m/s, $t = 0.50$ s, $d = ?$.
 
 $$\begin{aligned}
 d &= \frac{vt}{2} &&\text{put the values in} \\
-&= \frac{1500 \times 0.50}{2} &&\text{work it out} \\
+&= \frac{1500 \times 0.50}{2} &&\text{multiply on top} \\
+&= \frac{750}{2} &&\text{divide} \\
 &= \mathbf{375 \text{ m}}
 \end{aligned}$$
 
@@ -363,7 +489,7 @@ This earns (2 marks).
 
 **(i)** The objective makes a **real image** of the far thing at its focus (1 mark). The eyepiece works as a **magnifying glass** for that image (1 mark).
 
-**(ii)**
+**(ii)** $f_o = 120$ cm, $f_e = 4.0$ cm, $M = ?$.
 
 $$\begin{aligned}
 M &= \frac{f_o}{f_e} &&\text{put the values in} \\
@@ -373,11 +499,12 @@ M &= \frac{f_o}{f_e} &&\text{put the values in} \\
 
 This earns (2 marks). The length is $f_o + f_e = \mathbf{124}$ **cm** (1 mark).
 
-**(iii)**
+**(iii)** $D = 25$ cm, $f = 10$ cm, $M = ?$.
 
 $$\begin{aligned}
 M &= 1 + \frac Df &&\text{put the values in} \\
-&= 1 + \frac{25}{10} &&\text{work it out} \\
+&= 1 + \frac{25}{10} &&\text{divide} \\
+&= 1 + 2.5 &&\text{add} \\
 &= \mathbf{3.5}
 \end{aligned}$$
 

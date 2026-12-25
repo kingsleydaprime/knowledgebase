@@ -24,7 +24,7 @@ This mock covers all of PHS 122: simple harmonic motion; damping, resonance and 
 
 **(i)** Waves of different wavelengths travel at **different speeds** (1 mark). Water waves (or light in glass) show it, and sound in air doesn't (1 mark).
 
-**(ii)**
+**(ii)** $\omega = 30$ rad/s, $k = 6.0$ rad/m, $v_p = ?$.
 
 $$\begin{aligned}
 v_p &= \frac\omega k &&\text{put the first wave in} \\
@@ -32,25 +32,32 @@ v_p &= \frac\omega k &&\text{put the first wave in} \\
 &= \mathbf{5.0 \text{ m/s}}
 \end{aligned}$$
 
+$\omega = 33$ rad/s, $k = 7.0$ rad/m, $v_p = ?$.
+
 $$\begin{aligned}
 v_p &= \frac\omega k &&\text{put the second wave in} \\
 &= \frac{33}{7.0} &&\text{divide} \\
 &= \mathbf{4.71 \text{ m/s}}
 \end{aligned}$$
 
+$\omega$ goes from 30 to 33 rad/s, $k$ goes from 6.0 to 7.0 rad/m, $v_g = ?$.
+
 $$\begin{aligned}
 v_g &= \frac{\Delta\omega}{\Delta k} &&\text{put the differences in} \\
-&= \frac{33 - 30}{7.0 - 6.0} &&\text{divide} \\
+&= \frac{33 - 30}{7.0 - 6.0} &&\text{subtract on top} \\
+&= \frac{3}{7.0 - 6.0} &&\text{subtract below} \\
+&= \frac{3}{1} &&\text{divide} \\
 &= \mathbf{3.0 \text{ m/s}}
 \end{aligned}$$
 
 This earns (4 marks): one for each phase velocity and two for the group.
 
-**(iii)**
+**(iii)** $v = 340$ m/s, $t = 0.040$ s, $d = ?$.
 
 $$\begin{aligned}
 d &= \frac{vt}{2} &&\text{put the values in} \\
-&= \frac{340 \times 0.040}{2} &&\text{work it out} \\
+&= \frac{340 \times 0.040}{2} &&\text{multiply on top} \\
+&= \frac{13.6}{2} &&\text{divide} \\
 &= \mathbf{6.8 \text{ m}}
 \end{aligned}$$
 
@@ -69,7 +76,7 @@ This earns (2 marks).
 
 **(i)** A ray **parallel** to the axis goes through the far focus (1 mark). A ray through the **centre** goes straight on (1 mark). A ray through the **near focus** comes out parallel (1 mark).
 
-**(ii)**
+**(ii)** $f = 15$ cm, $u = 10$ cm, $v = ?$.
 
 $$\begin{aligned}
 \frac1v &= \frac1f - \frac1u &&\text{put the values in} \\
@@ -78,7 +85,17 @@ $$\begin{aligned}
 v &= \mathbf{-30 \text{ cm}}
 \end{aligned}$$
 
-This earns (2 marks). $m = \dfrac{30}{10} = \mathbf{3}$ (1 mark). It is **virtual** and upright (1 mark).
+This earns (2 marks). Leave out the minus sign for the size.
+
+$v = 30$ cm, $u = 10$ cm, $m = ?$.
+
+$$\begin{aligned}
+m &= \frac vu &&\text{put the values in} \\
+&= \frac{30}{10} &&\text{divide} \\
+&= \mathbf{3}
+\end{aligned}$$
+
+This earns (1 mark). It is **virtual** and upright (1 mark).
 
 **Revise:** [[physics/22-thin-lenses-and-optical-instruments|Thin Lenses and Optical Instruments]].
 
@@ -95,17 +112,32 @@ This earns (2 marks). $m = \dfrac{30}{10} = \mathbf{3}$ (1 mark). It is **virtua
 
 **(i)** Amplitude: the **greatest distance** from the centre. Period: the **time** for one complete swing. Frequency: the **number of swings** in one second (3 marks).
 
-**(ii)** $\omega t = 5.0 \times 0.40 = 2.0$ rad.
+**(ii)** $\omega = 5.0$ rad/s, $t = 0.40$ s, $\omega t = ?$.
+
+$$\begin{aligned}
+\omega t &= \omega \times t &&\text{put the values in} \\
+&= 5.0 \times 0.40 &&\text{multiply} \\
+&= 2.0 \text{ rad}
+\end{aligned}$$
+
+$A = 0.20$ m, $\omega = 5.0$ rad/s, $t = 0.40$ s, $x = ?$.
 
 $$\begin{aligned}
 x &= A\cos\omega t &&\text{put the values in} \\
-&= 0.20\cos 2.0 &&\text{work it out, in radians} \\
+&= 0.20 \cos(5.0 \times 0.40) &&\text{multiply 5.0 by 0.40} \\
+&= 0.20 \cos(2) &&\text{find cos 2} \\
+&= 0.20 \times (-0.4161) &&\text{multiply} \\
 &= \mathbf{-0.083 \text{ m}}
 \end{aligned}$$
 
+$A = 0.20$ m, $\omega = 5.0$ rad/s, $t = 0.40$ s, $v = ?$.
+
 $$\begin{aligned}
 v &= -A\omega\sin\omega t &&\text{put the values in} \\
-&= -0.20 \times 5.0 \times \sin 2.0 &&\text{work it out} \\
+&= -0.20 \times 5.0 \sin(5.0 \times 0.40) &&\text{multiply 5.0 by 0.40} \\
+&= -0.20 \times 5.0 \sin(2) &&\text{find sin 2} \\
+&= -0.20 \times 5.0 \times 0.9093 &&\text{multiply 0.20 by 5.0} \\
+&= -1 \times 0.9093 &&\text{multiply} \\
 &= \mathbf{-0.909 \text{ m/s}}
 \end{aligned}$$
 
@@ -124,12 +156,24 @@ Two marks each (4 marks). It is on the other side of the centre, and still going
 
 **(i)** Sources with the same frequency and a **constant phase difference** (1 mark). Lamps give light in short bursts, so their phase difference **changes all the time** (1 mark), and the pattern moves too quickly to see (1 mark).
 
-**(ii)** $y = \dfrac{14.4}{8} = 1.8$ mm (1 mark).
+**(ii)** $\text{whole distance} = 14.4$ mm, $\text{gaps} = 8$, $y = ?$.
 
 $$\begin{aligned}
-y &= \frac{\lambda D}{d} &&\text{multiply both sides by d, and divide by D} \\
+y &= \frac{\text{whole distance}}{\text{gaps}} &&\text{put the values in} \\
+&= \frac{14.4}{8} &&\text{divide} \\
+&= 1.8 \text{ mm}
+\end{aligned}$$
+
+This earns (1 mark).
+
+$y = 1.8 \times 10^{-3}$ m, $d = 0.35 \times 10^{-3}$ m, $D = 1.0$ m, $\lambda = ?$.
+
+$$\begin{aligned}
+y &= \frac{\lambda D}{d} &&\text{multiply both sides by d} \\
+yd &= \lambda D &&\text{divide both sides by D} \\
 \lambda &= \frac{yd}{D} &&\text{put the values in, in metres} \\
-&= \frac{1.8 \times 10^{-3} \times 0.35 \times 10^{-3}}{1.0} &&\text{work it out} \\
+&= \frac{1.8 \times 10^{-3} \times 0.35 \times 10^{-3}}{1.0} &&\text{multiply on top} \\
+&= \frac{6.3 \times 10^{-7}}{1.0} &&\text{divide} \\
 &= \mathbf{6.3 \times 10^{-7} \text{ m}}
 \end{aligned}$$
 
@@ -150,11 +194,14 @@ This earns (4 marks). That is 630 nm, red.
 
 **(i)** Constructive when it is $n\lambda$ (1 mark), destructive when it is $(n + \frac12)\lambda$ (1 mark).
 
-**(ii)**
+**(ii)** $A = 6.0$ cm, $\phi = 60°$, $A_R = ?$.
 
 $$\begin{aligned}
 A_R &= 2A\cos\frac\phi2 &&\text{put the values in} \\
-&= 2 \times 6.0 \times \cos 30° &&\text{work it out} \\
+&= 2 \times 6.0 \cos\left(\frac{60°}{2}\right) &&\text{divide 60° by 2} \\
+&= 2 \times 6.0 \cos 30° &&\text{find cos 30°} \\
+&= 2 \times 6.0 \times 0.8660 &&\text{multiply 2 by 6.0} \\
+&= 12 \times 0.8660 &&\text{multiply} \\
 &= \mathbf{10.4 \text{ cm}}
 \end{aligned}$$
 
@@ -175,17 +222,21 @@ This earns (3 marks).
 
 **(i)** The transient is the body's **own** swing just after the start, and it **dies away** (2 marks). The steady state is the swing that **stays**, at the driver's frequency (1 mark).
 
-**(ii)**
+**(ii)** $k = 30\,000$ N/m, $m = 300$ kg, $\omega_0 = ?$.
 
 $$\begin{aligned}
 \omega_0 &= \sqrt{\frac km} &&\text{put the values in} \\
-&= \sqrt{\frac{30\,000}{300}} &&\text{divide, and take the root} \\
+&= \sqrt{\frac{30\,000}{300}} &&\text{divide} \\
+&= \sqrt{100} &&\text{take the square root} \\
 &= \mathbf{10 \text{ rad/s}}
 \end{aligned}$$
 
+$m = 300$ kg, $\omega_0 = 10$ rad/s, $b = ?$.
+
 $$\begin{aligned}
 b &= 2m\omega_0 &&\text{put the values in} \\
-&= 2 \times 300 \times 10 &&\text{multiply} \\
+&= 2 \times 300 \times 10 &&\text{multiply 2 by 300} \\
+&= 600 \times 10 &&\text{multiply} \\
 &= \mathbf{6000 \text{ kg/s}}
 \end{aligned}$$
 
@@ -208,7 +259,7 @@ Two marks each (4 marks).
 
 **(i)** It bobs up and down and **stays in its place** (1 mark). So the wave carries **energy, not matter** (1 mark).
 
-**(ii)**
+**(ii)** $v = 3.0 \times 10^8$ m/s, $f = 1.5 \times 10^6$ Hz, $\lambda = ?$.
 
 $$\begin{aligned}
 \lambda &= \frac vf &&\text{put the values in} \\
@@ -218,7 +269,7 @@ $$\begin{aligned}
 
 This earns (2 marks).
 
-**(iii)**
+**(iii)** $f = 5.0$ Hz, $\lambda = 0.40$ m, $v = ?$.
 
 $$\begin{aligned}
 v &= f\lambda &&\text{put the values in} \\
@@ -228,9 +279,12 @@ v &= f\lambda &&\text{put the values in} \\
 
 This earns (1 mark).
 
+$\lambda = 0.40$ m, $k = ?$.
+
 $$\begin{aligned}
 k &= \frac{2\pi}{\lambda} &&\text{put λ in} \\
-&= \frac{2\pi}{0.40} &&\text{divide} \\
+&= \frac{2\pi}{0.40} &&\text{multiply on top} \\
+&= \frac{6.283}{0.40} &&\text{divide} \\
 &= \mathbf{15.7 \text{ rad/m}}
 \end{aligned}$$
 
@@ -249,28 +303,37 @@ This earns (2 marks).
 
 **(i)** A motion in which all parts vibrate at the **same frequency** and pass the middle **together** (2 marks).
 
-**(ii)**
+**(ii)** $x_1 = 6.0$ cm, $x_2 = 2.0$ cm, $p = ?$.
 
 $$\begin{aligned}
 p &= \frac{x_1 + x_2}{2} &&\text{put the values in} \\
-&= \frac{6.0 + 2.0}{2} &&\text{divide} \\
+&= \frac{6.0 + 2.0}{2} &&\text{add on top} \\
+&= \frac{8}{2} &&\text{divide} \\
 &= \mathbf{4.0 \text{ cm}}
 \end{aligned}$$
 
+$x_1 = 6.0$ cm, $x_2 = 2.0$ cm, $q = ?$.
+
 $$\begin{aligned}
 q &= \frac{x_1 - x_2}{2} &&\text{put the values in} \\
-&= \frac{6.0 - 2.0}{2} &&\text{divide} \\
+&= \frac{6.0 - 2.0}{2} &&\text{subtract on top} \\
+&= \frac{4}{2} &&\text{divide} \\
 &= \mathbf{2.0 \text{ cm}}
 \end{aligned}$$
 
 This earns (3 marks): 4.0 cm of "together" and 2.0 cm of "against".
 
-**(iii)**
+**(iii)** $p = 4.0$ cm, $q = 2.0$ cm, $\omega_1 = 4.0$ rad/s, $\omega_2 = 6.0$ rad/s, $t = 0.50$ s, $x_1 = ?$.
 
 $$\begin{aligned}
-x_1 &= p\cos\omega_1t + q\cos\omega_2t &&\text{put the values in, in radians} \\
-&= 4.0\cos 2.0 + 2.0\cos 3.0 &&\text{find the two cosines} \\
-&= -1.665 - 1.980 &&\text{add} \\
+x_1 &= p\cos\omega_1t + q\cos\omega_2t &&\text{put the values in} \\
+&= 4.0 \cos(4.0 \times 0.50) + 2.0 \cos(6.0 \times 0.50) &&\text{multiply 4.0 by 0.50} \\
+&= 4.0 \cos(2) + 2.0 \cos(6.0 \times 0.50) &&\text{find cos 2} \\
+&= 4.0 \times (-0.4161) + 2.0 \cos(6.0 \times 0.50) &&\text{multiply 4.0 by -0.4161} \\
+&= -1.6644 + 2.0 \cos(6.0 \times 0.50) &&\text{multiply 6.0 by 0.50} \\
+&= -1.6644 + 2.0 \cos(3) &&\text{find cos 3} \\
+&= -1.6644 + 2.0 \times (-0.9900) &&\text{multiply} \\
+&= -1.6644 + (-1.98) &&\text{add} \\
 &= \mathbf{-3.64 \text{ cm}}
 \end{aligned}$$
 
@@ -291,21 +354,25 @@ This earns (3 marks).
 
 **(i)** $v = \sqrt{\dfrac{\gamma RT}{M}}$ (1 mark). The **temperature** and the **kind of gas** change it (1 mark), and the pressure doesn't (1 mark).
 
-**(ii)**
+**(ii)** $\gamma = 1.40$, $R = 8.31$ J/mol K, $T = 310$ K, $M = 0.029$ kg/mol, $v = ?$.
 
 $$\begin{aligned}
 v &= \sqrt{\frac{\gamma RT}{M}} &&\text{put the values in, with T = 310 K} \\
-&= \sqrt{\frac{1.40 \times 8.31 \times 310}{0.029}} &&\text{work it out} \\
+&= \sqrt{\frac{1.40 \times 8.31 \times 310}{0.029}} &&\text{multiply 1.40 by 8.31} \\
+&= \sqrt{\frac{11.634 \times 310}{0.029}} &&\text{multiply 11.634 by 310} \\
+&= \sqrt{\frac{3606.54}{0.029}} &&\text{divide} \\
+&= \sqrt{124\,400} &&\text{take the square root} \\
 &= \mathbf{353 \text{ m/s}}
 \end{aligned}$$
 
 This earns (3 marks).
 
-**(iii)**
+**(iii)** $v = 353$ m/s, $L = 0.60$ m, $f_1 = ?$.
 
 $$\begin{aligned}
 f_1 &= \frac{v}{2L} &&\text{put the values in} \\
-&= \frac{353}{1.20} &&\text{divide} \\
+&= \frac{353}{2 \times 0.60} &&\text{multiply below} \\
+&= \frac{353}{1.2} &&\text{divide} \\
 &= \mathbf{294 \text{ Hz}}
 \end{aligned}$$
 
@@ -324,7 +391,7 @@ This earns (2 marks).
 
 **(i)** Concave: a shaving mirror, or a torch (1 mark). Convex: the side mirror of a car, because it shows a **wide view** (1 mark).
 
-**(ii)**
+**(ii)** $f = 12$ cm, $u = 20$ cm, $v = ?$.
 
 $$\begin{aligned}
 \frac1v &= \frac1f - \frac1u &&\text{put the values in} \\
@@ -333,7 +400,17 @@ $$\begin{aligned}
 v &= \mathbf{30 \text{ cm}}
 \end{aligned}$$
 
-This earns (3 marks). $m = \dfrac{30}{20} = \mathbf{1.5}$ (1 mark). It is **real** and upside down (1 mark).
+This earns (3 marks).
+
+$v = 30$ cm, $u = 20$ cm, $m = ?$.
+
+$$\begin{aligned}
+m &= \frac vu &&\text{put the values in} \\
+&= \frac{30}{20} &&\text{divide} \\
+&= \mathbf{1.5}
+\end{aligned}$$
+
+This earns (1 mark). It is **real** and upside down (1 mark).
 
 **Revise:** [[physics/21-light-reflection-and-refraction|Light, Reflection and Refraction]].
 
@@ -350,13 +427,20 @@ This earns (3 marks). $m = \dfrac{30}{20} = \mathbf{1.5}$ (1 mark). It is **real
 
 **(i)** $\dfrac{\partial^2z}{\partial x^2} + \dfrac{\partial^2z}{\partial y^2} = \dfrac1{v^2}\dfrac{\partial^2z}{\partial t^2}$ (1 mark). A skin can bend in **two directions** (1 mark).
 
-**(ii)**
+**(ii)** $k_x = 1$ rad/m, $k_y = 2$ rad/m, $k_z = 2$ rad/m, $k = ?$.
 
 $$\begin{aligned}
 k &= \sqrt{k_x^2 + k_y^2 + k_z^2} &&\text{put the values in} \\
-&= \sqrt{1 + 4 + 4} &&\text{add, and take the root} \\
+&= \sqrt{1^{2} + 2^{2} + 2^{2}} &&\text{square 1} \\
+&= \sqrt{1 + 2^{2} + 2^{2}} &&\text{square 2} \\
+&= \sqrt{1 + 4 + 2^{2}} &&\text{square 2} \\
+&= \sqrt{1 + 4 + 4} &&\text{add 4 under the root} \\
+&= \sqrt{5 + 4} &&\text{add under the root} \\
+&= \sqrt{9} &&\text{take the square root} \\
 &= \mathbf{3.0 \text{ rad/m}}
 \end{aligned}$$
+
+$\omega = 1020$ rad/s, $k = 3.0$ rad/m, $v = ?$.
 
 $$\begin{aligned}
 v &= \frac\omega k &&\text{put the values in} \\
@@ -364,19 +448,23 @@ v &= \frac\omega k &&\text{put the values in} \\
 &= \mathbf{340 \text{ m/s}}
 \end{aligned}$$
 
+$\omega = 1020$ rad/s, $f = ?$.
+
 $$\begin{aligned}
 f &= \frac{\omega}{2\pi} &&\text{put ω in} \\
-&= \frac{1020}{2\pi} &&\text{divide} \\
+&= \frac{1020}{2\pi} &&\text{multiply below} \\
+&= \frac{1020}{6.283} &&\text{divide} \\
 &= \mathbf{162 \text{ Hz}}
 \end{aligned}$$
 
 This earns (4 marks): two for $k$, and one for each of the others.
 
-**(iii)**
+**(iii)** $k = 3.0$ rad/m, $\lambda = ?$.
 
 $$\begin{aligned}
 \lambda &= \frac{2\pi}{k} &&\text{put k in} \\
-&= \frac{2\pi}{3.0} &&\text{divide} \\
+&= \frac{2\pi}{3.0} &&\text{multiply on top} \\
+&= \frac{6.283}{3.0} &&\text{divide} \\
 &= \mathbf{2.09 \text{ m}}
 \end{aligned}$$
 
@@ -399,9 +487,13 @@ This earns (2 marks).
 
 **(ii)** The first polaroid leaves 8.0 W/m² (1 mark).
 
+$I_0 = 8.0$ W/m², $\theta = 30°$, $I = ?$.
+
 $$\begin{aligned}
 I &= I_0\cos^2\theta &&\text{put the values in} \\
-&= 8.0 \times \cos^2 30° &&\text{work it out} \\
+&= 8.0 \times (\cos 30°)^{2} &&\text{find cos 30°} \\
+&= 8.0 \times 0.8660^{2} &&\text{square 0.8660} \\
+&= 8.0 \times 0.749956 &&\text{multiply} \\
 &= \mathbf{6.0 \text{ W/m}^2}
 \end{aligned}$$
 

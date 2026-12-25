@@ -24,19 +24,26 @@ This mock covers all of PHS 122: simple harmonic motion; damping, resonance and 
 
 **(i)** The objective makes a **real, bigger image** inside the tube (1 mark). The eyepiece **magnifies that image** again (1 mark).
 
-**(ii)**
+**(ii)** $f_o = 0.80$ cm, $u_o = 0.90$ cm, $v_o = ?$.
 
 $$\begin{aligned}
 \frac{1}{v_o} &= \frac{1}{f_o} - \frac{1}{u_o} &&\text{put the values in} \\
-&= \frac{1}{0.80} - \frac{1}{0.90} &&\text{subtract, and turn both sides over} \\
+&= \frac{1}{0.80} - \frac{1}{0.90} &&\text{divide 1 by 0.80} \\
+&= 1.25 - \frac{1}{0.90} &&\text{divide 1 by 0.90} \\
+&= 1.25 - 1.1111 &&\text{subtract} \\
+&= 0.1389 &&\text{turn both sides over} \\
 v_o &= 7.2 \text{ cm}
 \end{aligned}$$
 
 This earns (2 marks).
 
+$v_o = 7.2$ cm, $u_o = 0.90$ cm, $D = 25$ cm, $f_e = 5.0$ cm, $M = ?$.
+
 $$\begin{aligned}
 M &= \frac{v_o}{u_o}\left(1 + \frac{D}{f_e}\right) &&\text{put the values in} \\
-&= \frac{7.2}{0.90}\left(1 + \frac{25}{5.0}\right) &&\text{work out both parts} \\
+&= \frac{7.2}{0.90}\left(1 + \frac{25}{5.0}\right) &&\text{divide 25 by 5.0} \\
+&= \frac{7.2}{0.90}(1 + 5) &&\text{add in the bracket} \\
+&= \frac{7.2}{0.90} \times 6 &&\text{divide} \\
 &= 8 \times 6 &&\text{multiply} \\
 &= \mathbf{48}
 \end{aligned}$$
@@ -58,23 +65,26 @@ This earns (3 marks).
 
 **(i)** The wave is **reflected** at the fixed ends (1 mark). The two waves run in **opposite directions** and add up (1 mark).
 
-**(ii)**
+**(ii)** $L = 0.75$ m, $f_1 = 200$ Hz, $v = ?$.
 
 $$\begin{aligned}
 f_1 &= \frac{v}{2L} &&\text{multiply both sides by 2L} \\
 v &= 2Lf_1 &&\text{put the values in} \\
-&= 2 \times 0.75 \times 200 &&\text{multiply} \\
+&= 2 \times 0.75 \times 200 &&\text{multiply 2 by 0.75} \\
+&= 1.5 \times 200 &&\text{multiply} \\
 &= \mathbf{300 \text{ m/s}}
 \end{aligned}$$
 
 This earns (2 marks).
 
-**(iii)**
+**(iii)** $\mu = 0.0020$ kg/m, $v = 300$ m/s, $T = ?$.
 
 $$\begin{aligned}
-v &= \sqrt{\frac T\mu} &&\text{square both sides, and multiply by μ} \\
+v &= \sqrt{\frac T\mu} &&\text{square both sides} \\
+v^2 &= \frac T\mu &&\text{multiply both sides by μ} \\
 T &= \mu v^2 &&\text{put the values in} \\
-&= 0.0020 \times 300^2 &&\text{work it out} \\
+&= 0.0020 \times 300^2 &&\text{square 300} \\
+&= 0.0020 \times 90\,000 &&\text{multiply} \\
 &= \mathbf{180 \text{ N}}
 \end{aligned}$$
 
@@ -97,19 +107,33 @@ This earns (3 marks).
 
 **(ii)** With $x$, each step brings out a 2, and with $t$ a $-6$.
 
+$\frac{\partial^2y}{\partial x^2} = ?$.
+
 $$\begin{aligned}
-\frac{\partial^2y}{\partial x^2} &= 6(2x - 6t) \times 2^2 &&\text{multiply} \\
+y &= (2x - 6t)^3 &&\text{differentiate with x: 3 and 2 come out} \\
+\frac{\partial y}{\partial x} &= 3(2x - 6t)^2 \times 2 &&\text{multiply 3 by 2} \\
+&= 6(2x - 6t)^2 &&\text{differentiate again: 2 and 2 come out} \\
+\frac{\partial^2y}{\partial x^2} &= 6 \times 2(2x - 6t) \times 2 &&\text{multiply the numbers} \\
 &= 24(2x - 6t)
 \end{aligned}$$
 
+$\frac{\partial^2y}{\partial t^2} = ?$.
+
 $$\begin{aligned}
-\frac{\partial^2y}{\partial t^2} &= 6(2x - 6t) \times (-6)^2 &&\text{multiply} \\
+y &= (2x - 6t)^3 &&\text{differentiate with t: 3 and −6 come out} \\
+\frac{\partial y}{\partial t} &= 3(2x - 6t)^2 \times (-6) &&\text{multiply 3 by −6} \\
+&= -18(2x - 6t)^2 &&\text{differentiate again: 2 and −6 come out} \\
+\frac{\partial^2y}{\partial t^2} &= -18 \times 2(2x - 6t) \times (-6) &&\text{multiply the numbers} \\
 &= 216(2x - 6t)
 \end{aligned}$$
 
+$\frac{\partial^2y}{\partial t^2} = 216(2x - 6t)$, $\frac{\partial^2y}{\partial x^2} = 24(2x - 6t)$, $v = ?$.
+
 $$\begin{aligned}
-v^2 &= \frac{216(2x - 6t)}{24(2x - 6t)} &&\text{the brackets cancel} \\
-&= 9 &&\text{take the root} \\
+\frac{\partial^2y}{\partial t^2} &= v^2\,\frac{\partial^2y}{\partial x^2} &&\text{divide both sides by the second derivative with x} \\
+v^2 &= \frac{\partial^2y/\partial t^2}{\partial^2y/\partial x^2} &&\text{put the two results in} \\
+&= \frac{216(2x - 6t)}{24(2x - 6t)} &&\text{divide; the brackets cancel} \\
+&= 9 &&\text{take the square root of both sides} \\
 v &= \mathbf{3.0}
 \end{aligned}$$
 
@@ -130,17 +154,19 @@ One mark for each derivative and two for the speed (4 marks).
 
 **(i)** Radio, microwaves, infrared, visible light, ultraviolet, X-rays (3 marks). Take off one for each one in the wrong place.
 
-**(ii)**
+**(ii)** $\theta_1 = 50°$, $n = 1.60$, $\theta_2 = ?$.
 
 $$\begin{aligned}
 \sin\theta_2 &= \frac{\sin\theta_1}{n} &&\text{put the values in} \\
-&= \frac{0.766}{1.60} &&\text{divide, and take the inverse sine} \\
+&= \frac{\sin 50°}{1.60} &&\text{find sin 50°} \\
+&= \frac{0.7660}{1.60} &&\text{divide} \\
+&= 0.4788 &&\text{take the inverse sine} \\
 \theta_2 &= \mathbf{28.6°}
 \end{aligned}$$
 
 This earns (3 marks).
 
-**(iii)**
+**(iii)** $\lambda = 640$ nm, $n = 1.60$, $\lambda_{\text{glass}} = ?$.
 
 $$\begin{aligned}
 \lambda_{\text{glass}} &= \frac\lambda n &&\text{put the values in} \\
@@ -167,13 +193,17 @@ This earns (2 marks). Its frequency, and so its colour, stays the same.
 
 **(ii)** After each swing 0.80 is left (1 mark).
 
+$n = 4$, $\frac{A}{A_0} = ?$.
+
 $$\begin{aligned}
 \frac{A}{A_0} &= 0.80^n &&\text{put n = 4 in} \\
-&= 0.80^4 &&\text{work it out} \\
+&= 0.80^4 &&\text{work out the power} \\
 &= \mathbf{0.41}
 \end{aligned}$$
 
 This earns (2 marks).
+
+$\frac{A}{A_0} = 0.4096$, $\frac{E}{E_0} = ?$.
 
 $$\begin{aligned}
 \frac{E}{E_0} &= \left(\frac{A}{A_0}\right)^2 &&\text{put the share in} \\
@@ -200,9 +230,13 @@ This earns (2 marks).
 
 **(iii)** It goes away: plus below.
 
+$f = 900$ Hz, $v = 340$ m/s, $v_s = 30$ m/s, $f' = ?$.
+
 $$\begin{aligned}
 f' &= f\,\frac{v}{v + v_s} &&\text{put the values in} \\
-&= 900 \times \frac{340}{370} &&\text{work it out} \\
+&= 900 \times \frac{340}{340 + 30} &&\text{add below} \\
+&= 900 \times \frac{340}{370} &&\text{divide} \\
+&= 900 \times 0.9189 &&\text{multiply} \\
 &= \mathbf{827 \text{ Hz}}
 \end{aligned}$$
 
@@ -225,25 +259,31 @@ This earns (3 marks).
 
 **(i)** A plate with thousands of **narrow slits** side by side (1 mark). It sends each colour off at its **own angle** (1 mark).
 
-**(ii)**
+**(ii)** $N = 600\,000$ lines per metre, $d = ?$.
 
 $$\begin{aligned}
-d &= \frac1N &&\text{put N = 600,000 lines per metre in} \\
+d &= \frac1N &&\text{put the value in} \\
+&= \frac{1}{600\,000} &&\text{divide} \\
 &= 1.667 \times 10^{-6} \text{ m}
 \end{aligned}$$
 
+$d = 1.667 \times 10^{-6}$ m, $\theta = 20.0°$, $\lambda = ?$.
+
 $$\begin{aligned}
-\lambda &= d\sin\theta &&\text{put the values in; here n = 1} \\
-&= 1.667 \times 10^{-6} \times \sin 20.0° &&\text{work it out} \\
+\lambda &= d\sin\theta &&\text{put the values in} \\
+&= 1.667 \times 10^{-6} \sin 20.0° &&\text{find sin 20.0°} \\
+&= 1.667 \times 10^{-6} \times 0.3420 &&\text{multiply} \\
 &= \mathbf{5.70 \times 10^{-7} \text{ m}}
 \end{aligned}$$
 
 This earns (4 marks). That is 570 nm.
 
-**(iii)**
+**(iii)** $\lambda = 5.70 \times 10^{-7}$ m, $d = 1.667 \times 10^{-6}$ m, $\theta_2 = ?$.
 
 $$\begin{aligned}
-\sin\theta &= \frac{2\lambda}{d} &&\text{this is twice sin 20.0°} \\
+\sin\theta_2 &= \frac{2\lambda}{d} &&\text{put the values in} \\
+&= \frac{2 \times 5.70 \times 10^{-7}}{1.667 \times 10^{-6}} &&\text{multiply on top} \\
+&= \frac{1.14 \times 10^{-6}}{1.667 \times 10^{-6}} &&\text{divide} \\
 &= 0.684 &&\text{take the inverse sine} \\
 \theta_2 &= \mathbf{43.2°}
 \end{aligned}$$
@@ -272,17 +312,31 @@ This is $a = -\omega^2x$ with $\omega^2 = \frac km$, a constant (2 marks).
 
 **(ii)** Use $v^2 = \omega^2(A^2 - x^2)$ for both places, and subtract:
 
+$v_1 = 0.80$ m/s at $x_1 = 0.060$ m, $v_2 = 0.60$ m/s at $x_2 = 0.080$ m, $\omega = ?$.
+
 $$\begin{aligned}
+v_1^2 - v_2^2 &= \omega^2(x_2^2 - x_1^2) &&\text{put the values in} \\
+0.80^2 - 0.60^2 &= \omega^2(0.080^2 - 0.060^2) &&\text{work out the squares} \\
 0.64 - 0.36 &= \omega^2(0.0064 - 0.0036) &&\text{subtract on both sides} \\
-0.28 &= 0.0028\,\omega^2 &&\text{divide both sides by 0.0028, and take the root} \\
+0.28 &= 0.0028\,\omega^2 &&\text{divide both sides by 0.0028} \\
+\omega^2 &= 100 &&\text{take the square root of both sides} \\
 \omega &= \mathbf{10 \text{ rad/s}}
 \end{aligned}$$
 
 This earns (2 marks).
 
+$v_1 = 0.80$ m/s, $x_1 = 0.060$ m, $\omega = 10$ rad/s, $A = ?$.
+
 $$\begin{aligned}
-0.64 &= \omega^2(A^2 - 0.0036) &&\text{put ω² = 100 in, and divide by it} \\
-0.0064 &= A^2 - 0.0036 &&\text{add 0.0036 to both sides, and take the root} \\
+v_1^2 &= \omega^2(A^2 - x_1^2) &&\text{divide both sides by ω²} \\
+\frac{v_1^2}{\omega^2} &= A^2 - x_1^2 &&\text{add x₁² to both sides} \\
+A^2 &= \frac{v_1^2}{\omega^2} + x_1^2 &&\text{put the values in} \\
+&= \frac{0.80^2}{10^2} + 0.060^2 &&\text{square 0.80} \\
+&= \frac{0.64}{10^2} + 0.060^2 &&\text{square 10} \\
+&= \frac{0.64}{100} + 0.060^2 &&\text{square 0.060} \\
+&= \frac{0.64}{100} + 0.0036 &&\text{divide} \\
+&= 0.0064 + 0.0036 &&\text{add} \\
+&= 0.0100 &&\text{take the square root of both sides} \\
 A &= \mathbf{0.10 \text{ m}}
 \end{aligned}$$
 
@@ -303,24 +357,39 @@ This earns (2 marks).
 
 **(i)** Vibrating bodies that are **joined**, so that the motion of one **affects** the other (2 marks).
 
-**(ii)**
+**(ii)** $s = ?$.
 
 $$\begin{aligned}
-s &= \frac{3 \pm \sqrt{9 - 4}}{2} &&\text{work it out with each sign} \\
-s_1 &= 0.382 \qquad s_2 = 2.618
+s &= \frac{3 \pm \sqrt{9 - 4}}{2} &&\text{subtract under the root} \\
+&= \frac{3 \pm \sqrt5}{2} &&\text{take the square root} \\
+&= \frac{3 \pm 2.236}{2} &&\text{take the minus sign first} \\
+s_1 &= \frac{3 - 2.236}{2} &&\text{subtract on top} \\
+&= \frac{0.764}{2} &&\text{divide} \\
+&= 0.382 &&\text{now take the plus sign} \\
+s_2 &= \frac{3 + 2.236}{2} &&\text{add on top} \\
+&= \frac{5.236}{2} &&\text{divide} \\
+&= 2.618
 \end{aligned}$$
 
 This earns (2 marks).
 
+$s_1 = 0.382$, $k = 50$ N/m, $m = 2.0$ kg, $\omega_1 = ?$.
+
 $$\begin{aligned}
-\omega^2 &= s \times \frac km &&\text{put s₁ in, with k/m = 25} \\
-\omega_1^2 &= 9.55 &&\text{take the root} \\
+\omega_1^2 &= s_1 \times \frac km &&\text{put the values in} \\
+&= 0.382 \times \frac{50}{2.0} &&\text{divide} \\
+&= 0.382 \times 25 &&\text{multiply} \\
+&= 9.55 &&\text{take the square root of both sides} \\
 \omega_1 &= \mathbf{3.09 \text{ rad/s}}
 \end{aligned}$$
 
+$s_2 = 2.618$, $k = 50$ N/m, $m = 2.0$ kg, $\omega_2 = ?$.
+
 $$\begin{aligned}
-\omega^2 &= s \times \frac km &&\text{put s₂ in} \\
-\omega_2^2 &= 65.5 &&\text{take the root} \\
+\omega_2^2 &= s_2 \times \frac km &&\text{put the values in} \\
+&= 2.618 \times \frac{50}{2.0} &&\text{divide} \\
+&= 2.618 \times 25 &&\text{multiply} \\
+&= 65.45 &&\text{take the square root of both sides} \\
 \omega_2 &= \mathbf{8.09 \text{ rad/s}}
 \end{aligned}$$
 
@@ -341,11 +410,14 @@ This earns (3 marks).
 
 **(i)** Transverse: light, the string, WiFi (2 marks). Longitudinal: sound, the squeeze in the spring (1 mark).
 
-**(ii)**
+**(ii)** $P = 2.0$ W, $r = 4.0$ m, $I = ?$.
 
 $$\begin{aligned}
 I &= \frac{P}{4\pi r^2} &&\text{put the values in} \\
-&= \frac{2.0}{4\pi \times 16} &&\text{work it out} \\
+&= \frac{2.0}{4 \pi \times 4.0^{2}} &&\text{square 4.0} \\
+&= \frac{2.0}{4 \pi \times 16} &&\text{multiply 4 by π} \\
+&= \frac{2.0}{12.566 \times 16} &&\text{multiply below} \\
+&= \frac{2.0}{201.056} &&\text{divide} \\
 &= \mathbf{9.95 \times 10^{-3} \text{ W/m}^2}
 \end{aligned}$$
 
@@ -368,17 +440,18 @@ This earns (2 marks).
 
 **(i)** Sound below **20 Hz** and above **20 000 Hz** (1 mark). A scan before birth, or sonar (1 mark).
 
-**(ii)**
+**(ii)** $E = 1.0 \times 10^{11}$ Pa, $\rho = 8500$ kg/m³, $v = ?$.
 
 $$\begin{aligned}
 v &= \sqrt{\frac E\rho} &&\text{put the values in} \\
-&= \sqrt{\frac{1.0 \times 10^{11}}{8500}} &&\text{divide, and take the root} \\
+&= \sqrt{\frac{1.0 \times 10^{11}}{8500}} &&\text{divide} \\
+&= \sqrt{1.176 \times 10^7} &&\text{take the square root} \\
 &= \mathbf{3430 \text{ m/s}}
 \end{aligned}$$
 
 This earns (3 marks).
 
-**(iii)**
+**(iii)** $v = 3430$ m/s, $t = 2.0 \times 10^{-3}$ s, $L = ?$.
 
 $$\begin{aligned}
 L &= vt &&\text{put the values in} \\
@@ -403,7 +476,7 @@ This earns (2 marks).
 
 **(ii)** Twice as much (1 mark): **40°** (1 mark).
 
-**(iii)**
+**(iii)** $n = 1.50$, $C = ?$.
 
 $$\begin{aligned}
 \sin C &= \frac1n &&\text{put n in} \\

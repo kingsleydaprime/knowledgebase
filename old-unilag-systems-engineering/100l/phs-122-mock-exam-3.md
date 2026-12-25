@@ -26,7 +26,20 @@ This mock covers all of PHS 122: simple harmonic motion; damping, resonance and 
 
 **(i)** A **node** at the closed end (1 mark), an **antinode** at the open one (1 mark).
 
-**(ii)** The two lengths differ by half a wavelength, so $\lambda = 2(0.505 - 0.165) = 0.68$ m (1 mark).
+**(ii)** The two lengths differ by half a wavelength.
+
+$L_1 = 0.165$ m, $L_2 = 0.505$ m, $\lambda = ?$.
+
+$$\begin{aligned}
+\lambda &= 2(L_2 - L_1) &&\text{put the values in} \\
+&= 2 (0.505 - 0.165) &&\text{subtract in the bracket} \\
+&= 2 \times 0.34 &&\text{multiply} \\
+&= 0.68 \text{ m}
+\end{aligned}$$
+
+This earns (1 mark).
+
+$f = 500$ Hz, $\lambda = 0.68$ m, $v = ?$.
 
 $$\begin{aligned}
 v &= f\lambda &&\text{put the values in} \\
@@ -38,10 +51,14 @@ This earns (2 marks).
 
 **(iii)** The first length is a quarter of a wave, with the correction $c$:
 
+$L_1 = 0.165$ m, $\lambda = 0.680$ m, $c = ?$.
+
 $$\begin{aligned}
-0.165 + c &= \frac\lambda4 &&\text{put λ in} \\
-0.165 + c &= 0.170 &&\text{take 0.165 from both sides} \\
-c &= \mathbf{0.005 \text{ m}}
+L_1 + c &= \frac\lambda4 &&\text{take L₁ from both sides} \\
+c &= \frac\lambda4 - L_1 &&\text{put the values in} \\
+&= \frac{0.680}{4} - 0.165 &&\text{divide} \\
+&= 0.170 - 0.165 &&\text{subtract} \\
+&= \mathbf{0.005 \text{ m}}
 \end{aligned}$$
 
 This earns (2 marks).
@@ -59,11 +76,15 @@ This earns (2 marks).
 
 **(i)** It bends each colour by a **different angle**, because $n$ is different for each (1 mark). That is **dispersion** (1 mark).
 
-**(ii)**
+**(ii)** $A = 60°$, $D = 38.9°$, $n = ?$.
 
 $$\begin{aligned}
-n &= \frac{\sin\frac{A + D}{2}}{\sin\frac A2} &&\text{put the angles in} \\
-&= \frac{\sin 49.45°}{\sin 30°} &&\text{find the sines, and divide} \\
+n &= \frac{\sin\frac{A + D}{2}}{\sin\frac A2} &&\text{put the values in} \\
+&= \frac{\sin\frac{60° + 38.9°}{2}}{\sin\frac{60°}{2}} &&\text{work out the angle on top} \\
+&= \frac{\sin 49.45°}{\sin\frac{60°}{2}} &&\text{work out the angle below} \\
+&= \frac{\sin 49.45°}{\sin 30°} &&\text{find sin 49.45°} \\
+&= \frac{0.7598}{\sin 30°} &&\text{find sin 30°} \\
+&= \frac{0.7598}{0.5} &&\text{divide} \\
 &= \mathbf{1.52}
 \end{aligned}$$
 
@@ -86,21 +107,42 @@ This earns (3 marks).
 
 **(i)** The vibration of a body that is **driven by an outside force** (1 mark). It moves at the frequency of the **force** (1 mark).
 
-**(ii)** $\omega_0 = \sqrt{\dfrac{400}{1.0}} = 20$ rad/s (1 mark).
+**(ii)** $k = 400$ N/m, $m = 1.0$ kg, $\omega_0 = ?$.
+
+$$\begin{aligned}
+\omega_0 &= \sqrt{\frac km} &&\text{put the values in} \\
+&= \sqrt{\frac{400}{1.0}} &&\text{divide} \\
+&= \sqrt{400} &&\text{take the square root} \\
+&= 20 \text{ rad/s}
+\end{aligned}$$
+
+This earns (1 mark).
+
+$F_0 = 4.0$ N, $b = 2.0$ kg/s, $\omega_0 = 20$ rad/s, $A = ?$.
 
 $$\begin{aligned}
 A &= \frac{F_0}{b\omega_0} &&\text{put the values in} \\
-&= \frac{4.0}{2.0 \times 20} &&\text{divide} \\
+&= \frac{4.0}{2.0 \times 20} &&\text{multiply below} \\
+&= \frac{4.0}{40} &&\text{divide} \\
 &= \mathbf{0.10 \text{ m}}
 \end{aligned}$$
 
 This earns (2 marks).
 
-**(iii)**
+**(iii)** $F_0 = 4.0$ N, $m = 1.0$ kg, $\omega_0 = 20$ rad/s, $\omega = 10$ rad/s, $b = 2.0$ kg/s, $A = ?$.
 
 $$\begin{aligned}
 A &= \frac{F_0/m}{\sqrt{(\omega_0^2 - \omega^2)^2 + (b\omega/m)^2}} &&\text{put the values in} \\
-&= \frac{4.0}{\sqrt{(400 - 100)^2 + 20^2}} &&\text{work out the root} \\
+&= \frac{4.0/1.0}{\sqrt{(20^2 - 10^2)^2 + (2.0 \times 10/1.0)^2}} &&\text{divide 4.0 by 1.0} \\
+&= \frac{4.0}{\sqrt{(20^2 - 10^2)^2 + (2.0 \times 10/1.0)^2}} &&\text{multiply 2.0 by 10} \\
+&= \frac{4.0}{\sqrt{(20^2 - 10^2)^2 + (20/1.0)^2}} &&\text{divide 20 by 1.0} \\
+&= \frac{4.0}{\sqrt{(20^2 - 10^2)^2 + 20^2}} &&\text{square the first 20} \\
+&= \frac{4.0}{\sqrt{(400 - 10^2)^2 + 20^2}} &&\text{square 10} \\
+&= \frac{4.0}{\sqrt{(400 - 100)^2 + 20^2}} &&\text{subtract in the bracket} \\
+&= \frac{4.0}{\sqrt{300^2 + 20^2}} &&\text{square 300} \\
+&= \frac{4.0}{\sqrt{90\,000 + 20^2}} &&\text{square 20} \\
+&= \frac{4.0}{\sqrt{90\,000 + 400}} &&\text{add under the root} \\
+&= \frac{4.0}{\sqrt{90\,400}} &&\text{take the square root} \\
 &= \frac{4.0}{300.7} &&\text{divide} \\
 &= \mathbf{0.0133 \text{ m}}
 \end{aligned}$$
@@ -120,12 +162,18 @@ This earns (3 marks).
 
 **(i)** The notes of a string are **whole-number multiples** of the first one (1 mark). Those of a drum aren't, so they don't fit together (1 mark).
 
-**(ii)**
+**(ii)** $v = 60$ m/s, $a = 0.60$ m, $b = 0.80$ m, $f_{11} = ?$.
 
 $$\begin{aligned}
 f_{11} &= \frac v2\sqrt{\left(\frac1a\right)^2 + \left(\frac1b\right)^2} &&\text{put the values in} \\
-&= 30\sqrt{\left(\frac{1}{0.60}\right)^2 + \left(\frac{1}{0.80}\right)^2} &&\text{square the fractions} \\
-&= 30\sqrt{2.778 + 1.563} &&\text{add, take the root, and multiply} \\
+&= \frac{60}{2} \sqrt{\left(\frac{1}{0.60}\right)^{2} + \left(\frac{1}{0.80}\right)^{2}} &&\text{divide 60 by 2} \\
+&= 30 \sqrt{\left(\frac{1}{0.60}\right)^{2} + \left(\frac{1}{0.80}\right)^{2}} &&\text{divide 1 by 0.60} \\
+&= 30 \sqrt{1.667^{2} + \left(\frac{1}{0.80}\right)^{2}} &&\text{square 1.667} \\
+&= 30 \sqrt{2.779 + \left(\frac{1}{0.80}\right)^{2}} &&\text{divide 1 by 0.80} \\
+&= 30 \sqrt{2.779 + 1.25^{2}} &&\text{square 1.25} \\
+&= 30 \sqrt{2.779 + 1.5625} &&\text{add under the root} \\
+&= 30 \sqrt{4.3415} &&\text{take the square root} \\
+&= 30 \times 2.084 &&\text{multiply} \\
 &= \mathbf{62.5 \text{ Hz}}
 \end{aligned}$$
 
@@ -148,16 +196,29 @@ This earns (4 marks).
 
 **(i)** Converging: **thick** in the middle, brings rays **together**, has a plus $f$ and can make real images. Diverging: **thin** in the middle, **spreads** rays, has a minus $f$ and makes only virtual images (3 marks).
 
-**(ii)**
+**(ii)** $n = 1.60$, $r_1 = 24$ cm, $r_2 = 24$ cm, $f = ?$.
 
 $$\begin{aligned}
 \frac1f &= (n - 1)\left(\frac{1}{r_1} + \frac{1}{r_2}\right) &&\text{put the values in} \\
-&= 0.60\left(\frac{1}{24} + \frac{1}{24}\right) &&\text{add the fractions, and multiply} \\
+&= 0.60\left(\frac{1}{24} + \frac{1}{24}\right) &&\text{divide 1 by 24} \\
+&= 0.60 \left(0.04167 + \frac{1}{24}\right) &&\text{divide 1 by 24} \\
+&= 0.60 (0.04167 + 0.04167) &&\text{add in the bracket} \\
+&= 0.60 \times 0.08334 &&\text{multiply} \\
 &= 0.050 &&\text{turn both sides over} \\
 f &= \mathbf{20 \text{ cm}}
 \end{aligned}$$
 
-This earns (3 marks). $P = \dfrac{1}{0.20} = \mathbf{5.0}$ **D** (1 mark).
+This earns (3 marks).
+
+$f = 0.20$ m, $P = ?$.
+
+$$\begin{aligned}
+P &= \frac1f &&\text{put the values in} \\
+&= \frac{1}{0.20} &&\text{divide} \\
+&= \mathbf{5.0 \text{ D}}
+\end{aligned}$$
+
+This earns (1 mark).
 
 **Revise:** [[physics/22-thin-lenses-and-optical-instruments|Thin Lenses and Optical Instruments]].
 
@@ -172,17 +233,23 @@ This earns (3 marks). $P = \dfrac{1}{0.20} = \mathbf{5.0}$ **D** (1 mark).
 
 **(i)** They move **together**, and the middle spring does nothing (1 mark). They move **against** each other, and the middle spring helps to pull back (1 mark).
 
-**(ii)**
+**(ii)** $k = 10$ N/m, $m = 0.10$ kg, $\omega_1 = ?$.
 
 $$\begin{aligned}
 \omega_1^2 &= \frac km &&\text{put the values in} \\
-&= \frac{10}{0.10} &&\text{divide, and take the root} \\
+&= \frac{10}{0.10} &&\text{divide} \\
+&= 100 &&\text{take the square root of both sides} \\
 \omega_1 &= \mathbf{10 \text{ rad/s}}
 \end{aligned}$$
 
+$k = 10$ N/m, $k_c = 2.2$ N/m, $m = 0.10$ kg, $\omega_2 = ?$.
+
 $$\begin{aligned}
 \omega_2^2 &= \frac{k + 2k_c}{m} &&\text{put the values in} \\
-&= \frac{10 + 4.4}{0.10} &&\text{divide, and take the root} \\
+&= \frac{10 + 2 \times 2.2}{0.10} &&\text{multiply 2 by 2.2} \\
+&= \frac{10 + 4.4}{0.10} &&\text{add on top} \\
+&= \frac{14.4}{0.10} &&\text{divide} \\
+&= 144 &&\text{take the square root of both sides} \\
 \omega_2 &= \mathbf{12 \text{ rad/s}}
 \end{aligned}$$
 
@@ -205,7 +272,7 @@ Two marks each (4 marks).
 
 **(i)** Crest: its **highest point**. Amplitude: the greatest distance **from the rest position**. Period: the **time** in which one wave passes (3 marks).
 
-**(ii)**
+**(ii)** $\omega = 12$ rad/s, $k = 3.0$ rad/m, $v = ?$.
 
 $$\begin{aligned}
 v &= \frac\omega k &&\text{put the values in} \\
@@ -213,9 +280,12 @@ v &= \frac\omega k &&\text{put the values in} \\
 &= \mathbf{4.0 \text{ m/s}}
 \end{aligned}$$
 
+$k = 3.0$ rad/m, $\lambda = ?$.
+
 $$\begin{aligned}
 \lambda &= \frac{2\pi}{k} &&\text{put k in} \\
-&= \frac{2\pi}{3.0} &&\text{divide} \\
+&= \frac{2\pi}{3.0} &&\text{multiply on top} \\
+&= \frac{6.283}{3.0} &&\text{divide} \\
 &= \mathbf{2.09 \text{ m}}
 \end{aligned}$$
 
@@ -234,21 +304,24 @@ Two marks each (4 marks). There is a plus, so it goes to the **left** (1 mark).
 
 **(i)** The **group** velocity (1 mark). The phase velocity is the speed of **one crest** (1 mark).
 
-**(ii)**
+**(ii)** $v_{\text{car}} = 25$ m/s, $c = 3.0 \times 10^8$ m/s, $f = 2.4 \times 10^{10}$ Hz, $\Delta f = ?$.
 
 $$\begin{aligned}
 \Delta f &= \frac{2v_{\text{car}}}{c}\,f &&\text{put the values in} \\
-&= \frac{2 \times 25}{3.0 \times 10^8} \times 2.4 \times 10^{10} &&\text{work it out} \\
+&= \frac{2 \times 25}{3.0 \times 10^8} \times 2.4 \times 10^{10} &&\text{multiply 2 by 25} \\
+&= \frac{50}{3.0 \times 10^8} \times 2.4 \times 10^{10} &&\text{divide} \\
+&= 1.667 \times 10^{-7} \times 2.4 \times 10^{10} &&\text{multiply} \\
 &= \mathbf{4000 \text{ Hz}}
 \end{aligned}$$
 
 This earns (3 marks).
 
-**(iii)**
+**(iii)** $v = 1500$ m/s, $t = 8.0 \times 10^{-5}$ s, $d = ?$.
 
 $$\begin{aligned}
 d &= \frac{vt}{2} &&\text{put the values in} \\
-&= \frac{1500 \times 8.0 \times 10^{-5}}{2} &&\text{work it out} \\
+&= \frac{1500 \times 8.0 \times 10^{-5}}{2} &&\text{multiply on top} \\
+&= \frac{0.12}{2} &&\text{divide} \\
 &= \mathbf{0.060 \text{ m}}
 \end{aligned}$$
 
@@ -271,15 +344,22 @@ This earns (2 marks).
 
 **(ii)** At the top only gravity can pull the rice down, so it leaves when $\omega^2A$ reaches $g$ (1 mark).
 
+$g = 9.8$ m/s², $A = 0.020$ m, $\omega = ?$.
+
 $$\begin{aligned}
-\omega^2A &= g &&\text{put the values in, and divide both sides by A} \\
-\omega^2 &= \frac{9.8}{0.020} &&\text{divide, and take the root} \\
+\omega^2A &= g &&\text{divide both sides by A} \\
+\omega^2 &= \frac gA &&\text{put the values in} \\
+&= \frac{9.8}{0.020} &&\text{divide} \\
+&= 490 &&\text{take the square root of both sides} \\
 \omega &= 22.1 \text{ rad/s}
 \end{aligned}$$
 
+$\omega = 22.1$ rad/s, $f = ?$.
+
 $$\begin{aligned}
 f &= \frac{\omega}{2\pi} &&\text{put ω in} \\
-&= \frac{22.1}{2\pi} &&\text{divide} \\
+&= \frac{22.1}{2\pi} &&\text{multiply below} \\
+&= \frac{22.1}{6.283} &&\text{divide} \\
 &= \mathbf{3.52 \text{ Hz}}
 \end{aligned}$$
 
@@ -300,16 +380,20 @@ This earns (4 marks).
 
 **(ii)** At the critical angle the ray in the water lies at 90°.
 
+$n_2 = 1.33$, $n_1 = 1.50$, $C = ?$.
+
 $$\begin{aligned}
-n_1\sin C &= n_2\sin 90° &&\text{divide both sides by n₁} \\
+n_1\sin C &= n_2\sin 90° &&\text{sin 90° is 1} \\
+n_1\sin C &= n_2 &&\text{divide both sides by n₁} \\
 \sin C &= \frac{n_2}{n_1} &&\text{put the values in} \\
-&= \frac{1.33}{1.50} &&\text{divide, and take the inverse sine} \\
+&= \frac{1.33}{1.50} &&\text{divide} \\
+&= 0.887 &&\text{take the inverse sine} \\
 C &= \mathbf{62.5°}
 \end{aligned}$$
 
 This earns (3 marks).
 
-**(iii)**
+**(iii)** $c = 3.0 \times 10^8$ m/s, $f = 4.3 \times 10^{14}$ Hz, $\lambda = ?$.
 
 $$\begin{aligned}
 \lambda &= \frac cf &&\text{put the values in} \\
@@ -334,11 +418,22 @@ This earns (3 marks). That is 698 nm.
 
 **(i)** The **spreading** of a wave through a gap or round an edge (1 mark), strongest when the gap is about **one wavelength** wide (1 mark).
 
-**(ii)** $\lambda = \dfrac{340}{425} = 0.80$ m (1 mark).
+**(ii)** $v = 340$ m/s, $f = 425$ Hz, $\lambda = ?$.
+
+$$\begin{aligned}
+\lambda &= \frac vf &&\text{put the values in} \\
+&= \frac{340}{425} &&\text{divide} \\
+&= 0.80 \text{ m}
+\end{aligned}$$
+
+This earns (1 mark).
+
+path difference $= 5.2 - 2.0$ m, $\lambda = 0.80$ m, $\text{number of waves} = ?$.
 
 $$\begin{aligned}
 \text{number of waves} &= \frac{\text{path difference}}{\lambda} &&\text{put the values in} \\
-&= \frac{5.2 - 2.0}{0.80} &&\text{divide} \\
+&= \frac{5.2 - 2.0}{0.80} &&\text{subtract on top} \\
+&= \frac{3.2}{0.80} &&\text{divide} \\
 &= \mathbf{4.0}
 \end{aligned}$$
 
@@ -361,6 +456,8 @@ This earns (1 mark). It is a whole number: **loud** (1 mark).
 
 **(ii)** The book at $u = 25$ cm must seem to stand at $v = -75$ cm.
 
+$u = 25$ cm, $v = -75$ cm, $f = ?$.
+
 $$\begin{aligned}
 \frac1f &= \frac1u + \frac1v &&\text{put the values in} \\
 &= \frac{1}{25} - \frac{1}{75} &&\text{subtract} \\
@@ -368,7 +465,17 @@ $$\begin{aligned}
 f &= \mathbf{37.5 \text{ cm}}
 \end{aligned}$$
 
-This earns (3 marks). $P = \dfrac{1}{0.375} = \mathbf{2.67}$ **D** (1 mark).
+This earns (3 marks).
+
+$f = 0.375$ m, $P = ?$.
+
+$$\begin{aligned}
+P &= \frac1f &&\text{put the values in} \\
+&= \frac{1}{0.375} &&\text{divide} \\
+&= \mathbf{2.67 \text{ D}}
+\end{aligned}$$
+
+This earns (1 mark).
 
 **Revise:** [[physics/22-thin-lenses-and-optical-instruments|Thin Lenses and Optical Instruments]].
 

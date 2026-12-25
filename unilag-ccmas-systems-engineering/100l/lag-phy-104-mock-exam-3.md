@@ -24,27 +24,46 @@ This mock covers all of LAG-PHY 104: simple harmonic motion; damping, resonance 
 
 **(i)** Two waves of the **same frequency and amplitude** travel in **opposite directions** and add up (1 mark).
 
-**(ii)**
+**(ii)** $\frac{\partial^2y}{\partial x^2} = ?$.
 
 $$\begin{aligned}
-\frac{\partial^2y}{\partial x^2} &= -3^2 \times 0.06\sin 3x\,\cos 12t &&\text{this is −9y} \\
+y &= 0.06\sin 3x\,\cos 12t &&\text{differentiate twice with x: 3 comes out each time, with a minus} \\
+\frac{\partial^2y}{\partial x^2} &= -3^2 \times 0.06\sin 3x\,\cos 12t &&\text{square 3} \\
+&= -9 \times 0.06\sin 3x\,\cos 12t &&\text{write y for the rest} \\
 &= -9y
 \end{aligned}$$
 
+$\frac{\partial^2y}{\partial t^2} = ?$.
+
 $$\begin{aligned}
-\frac{\partial^2y}{\partial t^2} &= -12^2 \times 0.06\sin 3x\,\cos 12t &&\text{this is −144y} \\
+y &= 0.06\sin 3x\,\cos 12t &&\text{differentiate twice with t: 12 comes out each time, with a minus} \\
+\frac{\partial^2y}{\partial t^2} &= -12^2 \times 0.06\sin 3x\,\cos 12t &&\text{square 12} \\
+&= -144 \times 0.06\sin 3x\,\cos 12t &&\text{write y for the rest} \\
 &= -144y
 \end{aligned}$$
 
+$\frac{\partial^2y}{\partial t^2} = -144y$, $\frac{\partial^2y}{\partial x^2} = -9y$, $v = ?$.
+
 $$\begin{aligned}
-v^2 &= \frac{-144y}{-9y} &&\text{divide} \\
-&= 16 &&\text{take the root} \\
+\frac{\partial^2y}{\partial t^2} &= v^2\,\frac{\partial^2y}{\partial x^2} &&\text{divide both sides by the second derivative with x} \\
+v^2 &= \frac{\partial^2y/\partial t^2}{\partial^2y/\partial x^2} &&\text{put the two results in} \\
+&= \frac{-144y}{-9y} &&\text{divide; y cancels} \\
+&= 16 &&\text{take the square root of both sides} \\
 v &= \mathbf{4.0 \text{ m/s}}
 \end{aligned}$$
 
 One mark for each derivative and two for the speed (4 marks).
 
-**(iii)** $\lambda = \dfrac{2\pi}{3} = 2.09$ m (1 mark). Nodes are half of that apart: **1.05 m** (1 mark).
+**(iii)** $k = 3$ rad/m, $\lambda = ?$.
+
+$$\begin{aligned}
+\lambda &= \frac{2\pi}{k} &&\text{put the values in} \\
+&= \frac{2 \pi}{3} &&\text{multiply on top} \\
+&= \frac{6.283}{3} &&\text{divide} \\
+&= 2.09 \text{ m}
+\end{aligned}$$
+
+This earns (1 mark). Nodes are half of that apart: **1.05 m** (1 mark).
 
 **Revise:** [[physics/18-the-wave-equation|The Wave Equation]].
 
@@ -59,13 +78,16 @@ One mark for each derivative and two for the speed (4 marks).
 
 **(i)** A mechanical wave needs a **medium**, like sound (1 mark). An electromagnetic one, like light, can cross a **vacuum** (1 mark).
 
-**(ii)**
+**(ii)** $T = 100$ N, $\mu = 0.0040$ kg/m, $v = ?$.
 
 $$\begin{aligned}
 v &= \sqrt{\frac T\mu} &&\text{put the values in} \\
-&= \sqrt{\frac{100}{0.0040}} &&\text{divide, and take the root} \\
+&= \sqrt{\frac{100}{0.0040}} &&\text{divide} \\
+&= \sqrt{25\,000} &&\text{take the square root} \\
 &= \mathbf{158 \text{ m/s}}
 \end{aligned}$$
+
+$v = 158$ m/s, $f = 79$ Hz, $\lambda = ?$.
 
 $$\begin{aligned}
 \lambda &= \frac vf &&\text{put the values in} \\
@@ -75,11 +97,12 @@ $$\begin{aligned}
 
 Two marks each (4 marks).
 
-**(iii)**
+**(iii)** $\lambda = 2.0$ m, $\Delta x = 0.50$ m, $\phi = ?$.
 
 $$\begin{aligned}
 \phi &= \frac{360°}{\lambda}\,\Delta x &&\text{put the values in} \\
-&= \frac{360°}{2.0} \times 0.50 &&\text{work it out} \\
+&= \frac{360°}{2.0} \times 0.50 &&\text{divide} \\
+&= 180° \times 0.50 &&\text{multiply} \\
 &= \mathbf{90°}
 \end{aligned}$$
 
@@ -102,25 +125,34 @@ This earns (2 marks).
 
 **(ii)** You go away: minus on top.
 
+$f = 640$ Hz, $v = 340$ m/s, $v_o = 17$ m/s, $f' = ?$.
+
 $$\begin{aligned}
 f' &= f\,\frac{v - v_o}{v} &&\text{put the values in} \\
-&= 640 \times \frac{340 - 17}{340} &&\text{work it out} \\
+&= 640 \times \frac{340 - 17}{340} &&\text{subtract on top} \\
+&= 640 \times \frac{323}{340} &&\text{divide} \\
+&= 640 \times 0.95 &&\text{multiply} \\
 &= \mathbf{608 \text{ Hz}}
 \end{aligned}$$
 
 This earns (3 marks).
 
-**(iii)**
+**(iii)** $\omega = 1.5k^2$, $k = 4.0$ rad/m, $v_p = ?$.
 
 $$\begin{aligned}
 v_p &= \frac\omega k &&\text{put ω in} \\
-&= 1.5k &&\text{put k = 4.0 in} \\
+&= \frac{1.5k^2}{k} &&\text{cancel one k} \\
+&= 1.5k &&\text{put k in} \\
+&= 1.5 \times 4.0 &&\text{multiply} \\
 &= \mathbf{6.0 \text{ m/s}}
 \end{aligned}$$
 
+$\omega = 1.5k^2$, $k = 4.0$ rad/m, $v_g = ?$.
+
 $$\begin{aligned}
-v_g &= \frac{d\omega}{dk} &&\text{differentiate} \\
-&= 3.0k &&\text{put k = 4.0 in} \\
+v_g &= \frac{d\omega}{dk} &&\text{differentiate 1.5k²} \\
+&= 3.0k &&\text{put k in} \\
+&= 3.0 \times 4.0 &&\text{multiply} \\
 &= \mathbf{12 \text{ m/s}}
 \end{aligned}$$
 
@@ -139,19 +171,41 @@ This earns (3 marks): one for $v_p$ and two for $v_g$.
 
 **(i)** In the air its acceleration is always $g$, so it is **not proportional to the distance** from a centre (2 marks).
 
-**(ii)** $f = \dfrac{1200}{60} = 20$ Hz.
+**(ii)** $\text{number of waves} = 1200$, $t = 60$ s, $f = ?$.
+
+$$\begin{aligned}
+f &= \frac{\text{number of waves}}{t} &&\text{put the values in} \\
+&= \frac{1200}{60} &&\text{divide} \\
+&= 20 \text{ Hz}
+\end{aligned}$$
+
+$f = 20$ Hz, $\omega = ?$.
 
 $$\begin{aligned}
 \omega &= 2\pi f &&\text{put f in} \\
-&= 2\pi \times 20 &&\text{multiply} \\
+&= 2\pi \times 20 &&\text{multiply 2 by π} \\
+&= 6.283 \times 20 &&\text{multiply} \\
 &= \mathbf{126 \text{ rad/s}}
 \end{aligned}$$
 
-This earns (2 marks). The greatest speed is $\omega A = 125.7 \times 0.040 = \mathbf{5.03}$ **m/s** (1 mark).
+This earns (2 marks).
+
+$\omega = 125.7$ rad/s, $A = 0.040$ m, $v_{\text{max}} = ?$.
+
+$$\begin{aligned}
+v_{\text{max}} &= \omega A &&\text{put the values in} \\
+&= 125.7 \times 0.040 &&\text{multiply} \\
+&= \mathbf{5.03 \text{ m/s}}
+\end{aligned}$$
+
+This earns (1 mark).
+
+$\omega = 125.7$ rad/s, $A = 0.040$ m, $a = ?$.
 
 $$\begin{aligned}
 a &= \omega^2A &&\text{put the values in} \\
-&= 125.7^2 \times 0.040 &&\text{work it out} \\
+&= 125.7^2 \times 0.040 &&\text{square 125.7} \\
+&= 15\,800 \times 0.040 &&\text{multiply} \\
 &= \mathbf{632 \text{ m/s}^2}
 \end{aligned}$$
 
@@ -172,7 +226,7 @@ This earns (2 marks).
 
 **(i)** It is **virtual**, **upright** and **smaller** (2 marks).
 
-**(ii)**
+**(ii)** $f = 10$ cm, $v = 210$ cm, $u = ?$.
 
 $$\begin{aligned}
 \frac1u &= \frac1f - \frac1v &&\text{put the values in} \\
@@ -182,6 +236,8 @@ u &= \mathbf{10.5 \text{ cm}}
 \end{aligned}$$
 
 This earns (3 marks).
+
+$v = 210$ cm, $u = 10.5$ cm, $m = ?$.
 
 $$\begin{aligned}
 m &= \frac vu &&\text{put the values in} \\
@@ -206,7 +262,17 @@ This earns (2 marks).
 
 **(i)** A node never moves (1 mark), an antinode moves the most (1 mark). Half a wavelength (1 mark).
 
-**(ii)** $\lambda = 2 \times 0.061 = 0.122$ m (1 mark).
+**(ii)** $\text{node to node} = 0.061$ m, $\lambda = ?$.
+
+$$\begin{aligned}
+\lambda &= 2 \times \text{node to node} &&\text{put the value in} \\
+&= 2 \times 0.061 &&\text{multiply} \\
+&= 0.122 \text{ m}
+\end{aligned}$$
+
+This earns (1 mark).
+
+$f = 2.45 \times 10^9$ Hz, $\lambda = 0.122$ m, $v = ?$.
 
 $$\begin{aligned}
 v &= f\lambda &&\text{put the values in} \\
@@ -233,11 +299,13 @@ This earns (2 marks).
 
 **(i)** How strong a sound is, compared with the **softest sound** we can hear, on a **log** scale (1 mark). 0 dB is that softest sound, $10^{-12}$ W/m² (1 mark).
 
-**(ii)**
+**(ii)** $I = 1.0 \times 10^{-6}$ W/m², $I_0 = 1.0 \times 10^{-12}$ W/m², $\beta = ?$.
 
 $$\begin{aligned}
-\beta &= 10\log_{10}\frac{I}{I_0} &&\text{put one hawker in} \\
-&= 10\log_{10}10^6 &&\text{the log is 6} \\
+\beta &= 10\log_{10}\frac{I}{I_0} &&\text{put the values in} \\
+&= 10 \log_{10}\left(\frac{1.0 \times 10^{-6}}{1.0 \times 10^{-12}}\right) &&\text{divide} \\
+&= 10 \log_{10}(1\,000\,000) &&\text{take the log} \\
+&= 10 \times 6 &&\text{multiply} \\
 &= \mathbf{60 \text{ dB}}
 \end{aligned}$$
 
@@ -258,20 +326,28 @@ This earns (2 marks). Ten times the intensity adds 10 dB: **70 dB** (1 mark).
 
 **(i)** Two (1 mark): both move **together**, or **against** each other (1 mark).
 
-**(ii)**
+**(ii)** $m = 2.0$ kg, $\omega_1 = 4.0$ rad/s, $k = ?$.
 
 $$\begin{aligned}
 k &= m\omega_1^2 &&\text{put the values in} \\
+&= 2.0 \times 4.0^{2} &&\text{square 4.0} \\
 &= 2.0 \times 16 &&\text{multiply} \\
 &= \mathbf{32 \text{ N/m}}
 \end{aligned}$$
 
 This earns (2 marks).
 
+$k = 32$ N/m, $m = 2.0$ kg, $\omega_2 = 5.0$ rad/s, $k_c = ?$.
+
 $$\begin{aligned}
-k + 2k_c &= m\omega_2^2 &&\text{put the values in} \\
-32 + 2k_c &= 50 &&\text{take 32 from both sides, and divide by 2} \\
-k_c &= \mathbf{9.0 \text{ N/m}}
+k + 2k_c &= m\omega_2^2 &&\text{take k from both sides} \\
+2k_c &= m\omega_2^2 - k &&\text{divide both sides by 2} \\
+k_c &= \frac{m\omega_2^2 - k}{2} &&\text{put the values in} \\
+&= \frac{2.0 \times 5.0^2 - 32}{2} &&\text{square 5.0} \\
+&= \frac{2.0 \times 25 - 32}{2} &&\text{multiply on top} \\
+&= \frac{50 - 32}{2} &&\text{subtract on top} \\
+&= \frac{18}{2} &&\text{divide} \\
+&= \mathbf{9.0 \text{ N/m}}
 \end{aligned}$$
 
 This earns (3 marks).
@@ -291,7 +367,7 @@ This earns (3 marks).
 
 **(i)** Light is reflected from the **front and the back** of the thin skin (1 mark). The two waves **interfere** (1 mark). For each thickness another colour is strong (1 mark).
 
-**(ii)**
+**(ii)** $\lambda = 650 \times 10^{-9}$ m, $a = 0.050 \times 10^{-3}$ m, $\sin\theta = ?$.
 
 $$\begin{aligned}
 \sin\theta &= \frac\lambda a &&\text{put the values in} \\
@@ -314,21 +390,47 @@ This earns (2 marks). The first dark line is $1.5 \times 0.013 = 0.0195$ m from 
 
 **(i)** The smallest damping that **stops the swinging** (1 mark). The door shuts as **quickly** as it can, and doesn't slam back and forth (1 mark).
 
-**(ii)** $\omega_0 = \sqrt{\dfrac{50}{0.50}} = 10$ rad/s (1 mark).
+**(ii)** $k = 50$ N/m, $m = 0.50$ kg, $\omega_0 = ?$.
+
+$$\begin{aligned}
+\omega_0 &= \sqrt{\frac km} &&\text{put the values in} \\
+&= \sqrt{\frac{50}{0.50}} &&\text{divide} \\
+&= \sqrt{100} &&\text{take the square root} \\
+&= 10 \text{ rad/s}
+\end{aligned}$$
+
+This earns (1 mark).
+
+$m = 0.50$ kg, $\omega_0 = 10$ rad/s, $b = ?$.
 
 $$\begin{aligned}
 b &= 2m\omega_0 &&\text{put the values in} \\
-&= 2 \times 0.50 \times 10 &&\text{multiply} \\
+&= 2 \times 0.50 \times 10 &&\text{multiply 2 by 0.50} \\
+&= 1 \times 10 &&\text{multiply} \\
 &= \mathbf{10 \text{ kg/s}}
 \end{aligned}$$
 
 This earns (2 marks).
 
-**(iii)** $\gamma = \dfrac{8.0}{1.0} = 8.0$ per second, less than $\omega_0$, so it **swings** (1 mark).
+**(iii)** $b = 8.0$ kg/s, $m = 0.50$ kg, $\gamma = ?$.
+
+$$\begin{aligned}
+\gamma &= \frac{b}{2m} &&\text{put the values in} \\
+&= \frac{8.0}{2 \times 0.50} &&\text{multiply below} \\
+&= \frac{8.0}{1} &&\text{divide} \\
+&= 8.0 \text{ per second}
+\end{aligned}$$
+
+That is less than $\omega_0$, so it **swings** (1 mark).
+
+$\omega_0 = 10$ rad/s, $\gamma = 8.0$ per second, $\omega' = ?$.
 
 $$\begin{aligned}
 \omega' &= \sqrt{\omega_0^2 - \gamma^2} &&\text{put the values in} \\
-&= \sqrt{100 - 64} &&\text{subtract, and take the root} \\
+&= \sqrt{10^{2} - 8.0^{2}} &&\text{square 10} \\
+&= \sqrt{100 - 8.0^{2}} &&\text{square 8.0} \\
+&= \sqrt{100 - 64} &&\text{subtract under the root} \\
+&= \sqrt{36} &&\text{take the square root} \\
 &= \mathbf{6.0 \text{ rad/s}}
 \end{aligned}$$
 
@@ -349,17 +451,18 @@ This earns (2 marks).
 
 **(i)** Any two of **interference, diffraction, polarisation** (2 marks). One photon gives all its energy to **one electron**, as in a solar panel (1 mark).
 
-**(ii)**
+**(ii)** $h = 6.63 \times 10^{-34}$ J s, $c = 3.0 \times 10^8$ m/s, $\lambda = 450 \times 10^{-9}$ m, $E = ?$.
 
 $$\begin{aligned}
 E &= \frac{hc}{\lambda} &&\text{put the values in; this is hf with f = c/λ} \\
-&= \frac{6.63 \times 10^{-34} \times 3.0 \times 10^8}{450 \times 10^{-9}} &&\text{work it out} \\
+&= \frac{6.63 \times 10^{-34} \times 3.0 \times 10^8}{450 \times 10^{-9}} &&\text{multiply on top} \\
+&= \frac{1.989 \times 10^{-25}}{450 \times 10^{-9}} &&\text{divide} \\
 &= \mathbf{4.42 \times 10^{-19} \text{ J}}
 \end{aligned}$$
 
 This earns (3 marks).
 
-**(iii)**
+**(iii)** $c = 3.0 \times 10^8$ m/s, $n = 2.42$, $v = ?$.
 
 $$\begin{aligned}
 v &= \frac cn &&\text{put the values in} \\
@@ -384,21 +487,26 @@ This earns (2 marks).
 
 **(i)** Blue light is **slower** in glass (1 mark), so the glass has a **bigger refractive index** for it (1 mark).
 
-**(ii)**
+**(ii)** $A = 60°$, $D = 46°$, $n = ?$.
 
 $$\begin{aligned}
-n &= \frac{\sin\frac{A + D}{2}}{\sin\frac A2} &&\text{put the angles in} \\
-&= \frac{\sin 53°}{\sin 30°} &&\text{find the sines, and divide} \\
+n &= \frac{\sin\frac{A + D}{2}}{\sin\frac A2} &&\text{put the values in} \\
+&= \frac{\sin\frac{60° + 46°}{2}}{\sin\frac{60°}{2}} &&\text{work out the angle on top} \\
+&= \frac{\sin 53°}{\sin\frac{60°}{2}} &&\text{work out the angle below} \\
+&= \frac{\sin 53°}{\sin 30°} &&\text{find sin 53°} \\
+&= \frac{0.7986}{\sin 30°} &&\text{find sin 30°} \\
+&= \frac{0.7986}{0.5} &&\text{divide} \\
 &= \mathbf{1.60}
 \end{aligned}$$
 
 This earns (3 marks).
 
-**(iii)**
+**(iii)** $n = 1.50$, $A = 8.0°$, $D = ?$.
 
 $$\begin{aligned}
 D &= (n - 1)A &&\text{put the values in} \\
-&= 0.50 \times 8.0° &&\text{multiply} \\
+&= (1.50 - 1) \times 8.0° &&\text{subtract in the bracket} \\
+&= 0.5 \times 8.0° &&\text{multiply} \\
 &= \mathbf{4.0°}
 \end{aligned}$$
 

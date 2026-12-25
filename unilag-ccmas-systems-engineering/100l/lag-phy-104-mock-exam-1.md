@@ -24,19 +24,35 @@ This mock covers all of LAG-PHY 104: simple harmonic motion; damping, resonance 
 
 **(i)** Motion in which the acceleration is **proportional to the distance from a fixed point** and always **points towards that point** (2 marks).
 
-**(ii)**
+**(ii)** $T = 0.50\pi$ s, $\omega = ?$.
 
 $$\begin{aligned}
 \omega &= \frac{2\pi}{T} &&\text{put the period in} \\
-&= \frac{2\pi}{0.50\pi} &&\text{divide} \\
+&= \frac{2\pi}{0.50\pi} &&\text{cancel π} \\
+&= \frac{2}{0.50} &&\text{divide} \\
 &= 4.0 \text{ rad/s}
 \end{aligned}$$
 
-The greatest speed is $\omega A = 4.0 \times 0.12 = \mathbf{0.48}$ **m/s**. This earns (2 marks).
+$\omega = 4.0$ rad/s, $A = 0.12$ m, $v_{\text{max}} = ?$.
+
+$$\begin{aligned}
+v_{\text{max}} &= \omega A &&\text{put the values in} \\
+&= 4.0 \times 0.12 &&\text{multiply} \\
+&= \mathbf{0.48 \text{ m/s}}
+\end{aligned}$$
+
+This earns (2 marks).
+
+$A = 0.12$ m, $x = 0.072$ m, $\omega = 4.0$ rad/s, $v = ?$.
 
 $$\begin{aligned}
 v^2 &= \omega^2(A^2 - x^2) &&\text{put the values in} \\
-&= 16(0.0144 - 0.00518) &&\text{work it out, and take the root} \\
+&= 4.0^2 \times (0.12^2 - 0.072^2) &&\text{square 4.0} \\
+&= 16 \times (0.12^2 - 0.072^2) &&\text{square 0.12} \\
+&= 16 \times (0.0144 - 0.072^2) &&\text{square 0.072} \\
+&= 16 \times (0.0144 - 0.00518) &&\text{subtract in the bracket} \\
+&= 16 \times 0.00922 &&\text{multiply} \\
+&= 0.1475 &&\text{take the square root of both sides} \\
 v &= \mathbf{0.384 \text{ m/s}}
 \end{aligned}$$
 
@@ -55,13 +71,17 @@ This earns (3 marks).
 
 **(i)** The loss of energy from a vibrating body by friction or drag (1 mark). **Light:** it swings, and the swings get smaller. **Critical:** it comes back as fast as possible without swinging. **Heavy:** it creeps back slowly (3 marks).
 
-**(ii)**
+**(ii)** $A_0 = 10$ cm, $A = 5.0$ cm, $t = 14$ s, $\gamma = ?$.
 
 $$\begin{aligned}
-A &= A_0e^{-\gamma t} &&\text{put the values in} \\
-5.0 &= 10\,e^{-14\gamma} &&\text{divide both sides by 10, and take ln} \\
--0.693 &= -14\gamma &&\text{divide both sides by −14} \\
-\gamma &= \mathbf{0.0495 \text{ 1/s}}
+A &= A_0e^{-\gamma t} &&\text{divide both sides by A₀} \\
+\frac{A}{A_0} &= e^{-\gamma t} &&\text{take ln of both sides} \\
+\ln\frac{A}{A_0} &= -\gamma t &&\text{divide both sides by −t} \\
+\gamma &= -\frac{\ln(A/A_0)}{t} &&\text{put the values in} \\
+&= -\frac{\ln(5.0/10)}{14} &&\text{divide 5.0 by 10} \\
+&= -\frac{\ln 0.50}{14} &&\text{take ln} \\
+&= \frac{0.693}{14} &&\text{divide} \\
+&= \mathbf{0.0495 \text{ 1/s}}
 \end{aligned}$$
 
 This earns (3 marks).
@@ -85,27 +105,34 @@ This earns (3 marks).
 
 **(i)** A motion in which all parts of the system vibrate at the **same frequency** and pass through the middle **at the same time** (2 marks).
 
-**(ii)**
+**(ii)** $k = 16$ N/m, $m = 0.25$ kg, $\omega_1 = ?$.
 
 $$\begin{aligned}
 \omega_1^2 &= \frac km &&\text{put the values in} \\
-&= \frac{16}{0.25} &&\text{divide, and take the root} \\
+&= \frac{16}{0.25} &&\text{divide} \\
+&= 64 &&\text{take the square root of both sides} \\
 \omega_1 &= \mathbf{8.0 \text{ rad/s}}
 \end{aligned}$$
 
+$k = 16$ N/m, $k_c = 4.5$ N/m, $m = 0.25$ kg, $\omega_2 = ?$.
+
 $$\begin{aligned}
 \omega_2^2 &= \frac{k + 2k_c}{m} &&\text{put the values in} \\
-&= \frac{16 + 9.0}{0.25} &&\text{divide, and take the root} \\
+&= \frac{16 + 2 \times 4.5}{0.25} &&\text{multiply 2 by 4.5} \\
+&= \frac{16 + 9.0}{0.25} &&\text{add on top} \\
+&= \frac{25}{0.25} &&\text{divide} \\
+&= 100 &&\text{take the square root of both sides} \\
 \omega_2 &= \mathbf{10 \text{ rad/s}}
 \end{aligned}$$
 
 Two marks each (4 marks).
 
-**(iii)**
+**(iii)** $\omega_1 = 8.0$ rad/s, $\omega_2 = 10$ rad/s, $t = ?$.
 
 $$\begin{aligned}
 t &= \frac{\pi}{\omega_2 - \omega_1} &&\text{put the values in} \\
-&= \frac{\pi}{2.0} &&\text{divide} \\
+&= \frac{\pi}{10 - 8.0} &&\text{subtract below} \\
+&= \frac{\pi}{2} &&\text{divide} \\
 &= \mathbf{1.57 \text{ s}}
 \end{aligned}$$
 
@@ -126,11 +153,16 @@ This earns (2 marks).
 
 **(ii)** The amplitude is **0.030 m** (1 mark).
 
+$k = 2.5$ rad/m, $\lambda = ?$.
+
 $$\begin{aligned}
 \lambda &= \frac{2\pi}{k} &&\text{put k = 2.5 in} \\
-&= \frac{2\pi}{2.5} &&\text{divide} \\
+&= \frac{2\pi}{2.5} &&\text{multiply on top} \\
+&= \frac{6.283}{2.5} &&\text{divide} \\
 &= \mathbf{2.51 \text{ m}}
 \end{aligned}$$
+
+$\omega = 50$ rad/s, $k = 2.5$ rad/m, $v = ?$.
 
 $$\begin{aligned}
 v &= \frac\omega k &&\text{put the values in} \\
@@ -155,17 +187,31 @@ One mark each (2 marks). There is a minus, so it goes to the **right** (1 mark).
 
 **(i)** Where waves meet, the displacement is the **sum** of the displacements of the single waves (2 marks). Coherent sources have the same frequency and a **phase difference that doesn't change** (1 mark).
 
-**(ii)** $\mu = \dfrac{0.0015}{0.60} = 0.0025$ kg/m (1 mark).
+**(ii)** $m = 0.0015$ kg, $L = 0.60$ m, $\mu = ?$.
+
+$$\begin{aligned}
+\mu &= \frac mL &&\text{put the values in} \\
+&= \frac{0.0015}{0.60} &&\text{divide} \\
+&= 0.0025 \text{ kg/m}
+\end{aligned}$$
+
+This earns (1 mark).
+
+$T = 90$ N, $\mu = 0.0025$ kg/m, $v = ?$.
 
 $$\begin{aligned}
 v &= \sqrt{\frac T\mu} &&\text{put the values in} \\
-&= \sqrt{\frac{90}{0.0025}} &&\text{divide, and take the root} \\
+&= \sqrt{\frac{90}{0.0025}} &&\text{divide} \\
+&= \sqrt{36\,000} &&\text{take the square root} \\
 &= 190 \text{ m/s}
 \end{aligned}$$
 
+$v = 189.7$ m/s, $L = 0.60$ m, $f_1 = ?$.
+
 $$\begin{aligned}
 f_1 &= \frac{v}{2L} &&\text{put the values in} \\
-&= \frac{189.7}{1.20} &&\text{divide} \\
+&= \frac{189.7}{2 \times 0.60} &&\text{multiply below} \\
+&= \frac{189.7}{1.2} &&\text{divide} \\
 &= \mathbf{158 \text{ Hz}}
 \end{aligned}$$
 
@@ -186,21 +232,33 @@ This earns (3 marks). The second harmonic is $2f_1 = \mathbf{316}$ **Hz** (1 mar
 
 **(ii)** Each step with $x$ brings out a 4, and each step with $t$ a $-24$. Two steps turn $\sin$ into $-\sin$.
 
+$\frac{\partial^2y}{\partial x^2} = ?$.
+
 $$\begin{aligned}
-\frac{\partial^2y}{\partial x^2} &= -4^2 \times 0.05\sin(4x - 24t) &&\text{this is −16y} \\
+y &= 0.05\sin(4x - 24t) &&\text{differentiate twice with x: 4 comes out each time, with a minus} \\
+\frac{\partial^2y}{\partial x^2} &= -4^2 \times 0.05\sin(4x - 24t) &&\text{square 4} \\
+&= -16 \times 0.05\sin(4x - 24t) &&\text{write y for the rest} \\
 &= -16y
 \end{aligned}$$
 
+$\frac{\partial^2y}{\partial t^2} = ?$.
+
 $$\begin{aligned}
-\frac{\partial^2y}{\partial t^2} &= -24^2 \times 0.05\sin(4x - 24t) &&\text{this is −576y} \\
+y &= 0.05\sin(4x - 24t) &&\text{differentiate twice with t: 24 comes out each time, with a minus} \\
+\frac{\partial^2y}{\partial t^2} &= -24^2 \times 0.05\sin(4x - 24t) &&\text{square 24} \\
+&= -576 \times 0.05\sin(4x - 24t) &&\text{write y for the rest} \\
 &= -576y
 \end{aligned}$$
 
 This earns (3 marks).
 
+$\frac{\partial^2y}{\partial t^2} = -576y$, $\frac{\partial^2y}{\partial x^2} = -16y$, $v = ?$.
+
 $$\begin{aligned}
-v^2 &= \frac{-576y}{-16y} &&\text{divide} \\
-&= 36 &&\text{take the root} \\
+\frac{\partial^2y}{\partial t^2} &= v^2\,\frac{\partial^2y}{\partial x^2} &&\text{divide both sides by the second derivative with x} \\
+v^2 &= \frac{\partial^2y/\partial t^2}{\partial^2y/\partial x^2} &&\text{put the two results in} \\
+&= \frac{-576y}{-16y} &&\text{divide; y cancels} \\
+&= 36 &&\text{take the square root of both sides} \\
 v &= \mathbf{6.0 \text{ m/s}}
 \end{aligned}$$
 
@@ -221,16 +279,30 @@ The ratio is a constant, so it is a wave (2 marks).
 
 **(i)** Phase velocity: the speed of **one crest**, $\frac\omega k$. Group velocity: the speed of the **whole group** and its energy, $\frac{d\omega}{dk}$ (2 marks).
 
-**(ii)** $k = \dfrac{2\pi}{40} = 0.157$ rad/m.
+**(ii)** $\lambda = 40$ m, $k = ?$.
+
+$$\begin{aligned}
+k &= \frac{2\pi}{\lambda} &&\text{put the values in} \\
+&= \frac{2 \pi}{40} &&\text{multiply on top} \\
+&= \frac{6.283}{40} &&\text{divide} \\
+&= 0.157 \text{ rad/m}
+\end{aligned}$$
+
+$g = 9.8$ m/s², $k = 0.1571$ rad/m, $v_p = ?$.
 
 $$\begin{aligned}
 v_p &= \sqrt{\frac gk} &&\text{put the values in} \\
-&= \sqrt{\frac{9.8}{0.1571}} &&\text{divide, and take the root} \\
+&= \sqrt{\frac{9.8}{0.1571}} &&\text{divide} \\
+&= \sqrt{62.38} &&\text{take the square root} \\
 &= \mathbf{7.90 \text{ m/s}}
 \end{aligned}$$
 
+$v_p = 7.90$ m/s, $v_g = ?$.
+
 $$\begin{aligned}
-v_g &= \frac12\sqrt{\frac gk} &&\text{this is half of v_p} \\
+v_g &= \frac12\sqrt{\frac gk} &&\text{the root is v_p} \\
+&= \frac{v_p}{2} &&\text{put the value in} \\
+&= \frac{7.90}{2} &&\text{divide} \\
 &= \mathbf{3.95 \text{ m/s}}
 \end{aligned}$$
 
@@ -251,11 +323,14 @@ Two marks each (4 marks).
 
 **(i)** Steel is much **stiffer**, so a push is passed on far more quickly (1 mark). It is denser too, but the stiffness wins (1 mark).
 
-**(ii)**
+**(ii)** $\gamma = 1.40$, $R = 8.31$ J/mol K, $T = 300$ K, $M = 0.032$ kg/mol, $v = ?$.
 
 $$\begin{aligned}
 v &= \sqrt{\frac{\gamma RT}{M}} &&\text{put the values in, with T = 300 K} \\
-&= \sqrt{\frac{1.40 \times 8.31 \times 300}{0.032}} &&\text{work it out} \\
+&= \sqrt{\frac{1.40 \times 8.31 \times 300}{0.032}} &&\text{multiply 1.40 by 8.31} \\
+&= \sqrt{\frac{11.634 \times 300}{0.032}} &&\text{multiply 11.634 by 300} \\
+&= \sqrt{\frac{3490.2}{0.032}} &&\text{divide} \\
+&= \sqrt{109\,100} &&\text{take the square root} \\
 &= \mathbf{330 \text{ m/s}}
 \end{aligned}$$
 
@@ -280,7 +355,7 @@ This earns (3 marks).
 
 **(ii)** The light goes from a **denser** to a **less dense** medium (1 mark), and its angle is **bigger than the critical angle** (1 mark).
 
-**(iii)**
+**(iii)** $n = 1.48$, $C = ?$.
 
 $$\begin{aligned}
 \sin C &= \frac1n &&\text{put n in} \\
@@ -303,7 +378,7 @@ This earns (3 marks).
 
 **(i)** Rays **really meet** at a real image, so a screen can catch it (1 mark). They only **seem** to come from a virtual one (1 mark).
 
-**(ii)**
+**(ii)** $f = 12$ cm, $u = 18$ cm, $v = ?$.
 
 $$\begin{aligned}
 \frac1v &= \frac1f - \frac1u &&\text{put the values in} \\
@@ -312,9 +387,19 @@ $$\begin{aligned}
 v &= \mathbf{36 \text{ cm}}
 \end{aligned}$$
 
-This earns (2 marks). $m = \dfrac{36}{18} = \mathbf{2}$ (1 mark). It is **real** and upside down (1 mark).
+This earns (2 marks).
 
-**(iii)**
+$v = 36$ cm, $u = 18$ cm, $m = ?$.
+
+$$\begin{aligned}
+m &= \frac vu &&\text{put the values in} \\
+&= \frac{36}{18} &&\text{divide} \\
+&= \mathbf{2}
+\end{aligned}$$
+
+This earns (1 mark). It is **real** and upside down (1 mark).
+
+**(iii)** $f = 0.12$ m, $P = ?$.
 
 $$\begin{aligned}
 P &= \frac1f &&\text{put f in, in metres} \\
@@ -339,11 +424,12 @@ This earns (2 marks).
 
 **(i)** Every point on a wavefront is a source of **small secondary waves**; the new wavefront is the line that **touches them all** in front (2 marks).
 
-**(ii)**
+**(ii)** $\lambda = 550 \times 10^{-9}$ m, $D = 1.2$ m, $d = 0.30 \times 10^{-3}$ m, $y = ?$.
 
 $$\begin{aligned}
 y &= \frac{\lambda D}{d} &&\text{put the values in, in metres} \\
-&= \frac{550 \times 10^{-9} \times 1.2}{0.30 \times 10^{-3}} &&\text{work it out} \\
+&= \frac{550 \times 10^{-9} \times 1.2}{0.30 \times 10^{-3}} &&\text{multiply on top} \\
+&= \frac{6.6 \times 10^{-7}}{0.30 \times 10^{-3}} &&\text{divide} \\
 &= 2.2 \times 10^{-3} \text{ m} &&\text{change to mm} \\
 &= \mathbf{2.2 \text{ mm}}
 \end{aligned}$$
@@ -367,17 +453,25 @@ This earns (3 marks). The fifth is at $5 \times 2.2 = \mathbf{11}$ **mm** (1 mar
 
 **(ii)** Before, it comes nearer:
 
+$f = 420$ Hz, $v = 340$ m/s, $v_s = 20$ m/s, $f' = ?$.
+
 $$\begin{aligned}
 f' &= f\,\frac{v}{v - v_s} &&\text{put the values in} \\
-&= 420 \times \frac{340}{320} &&\text{work it out} \\
+&= 420 \times \frac{340}{340 - 20} &&\text{subtract below} \\
+&= 420 \times \frac{340}{320} &&\text{divide} \\
+&= 420 \times 1.0625 &&\text{multiply} \\
 &= \mathbf{446 \text{ Hz}}
 \end{aligned}$$
 
 After, it goes away:
 
+$f = 420$ Hz, $v = 340$ m/s, $v_s = 20$ m/s, $f' = ?$.
+
 $$\begin{aligned}
 f' &= f\,\frac{v}{v + v_s} &&\text{put the values in} \\
-&= 420 \times \frac{340}{360} &&\text{work it out} \\
+&= 420 \times \frac{340}{340 + 20} &&\text{add below} \\
+&= 420 \times \frac{340}{360} &&\text{divide} \\
+&= 420 \times 0.9444 &&\text{multiply} \\
 &= \mathbf{397 \text{ Hz}}
 \end{aligned}$$
 
