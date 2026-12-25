@@ -845,6 +845,17 @@ SUBTOPICS.update({
     ]),
     "CAD modelling": dict(subs=_solid),
     "CAE analysis": dict(subs=_sim),
+    "Multi-objective design optimisation": dict(subs=[
+      S("Which design beats which", ED + "22-multi-objective-design-optimisation#Which design beats which", "A design is dominated when another is at least as good on every goal and better on at least one."),
+      S("The Pareto front", ED + "22-multi-objective-design-optimisation#Worked example 2: the front of six shelves", "The designs that no other design dominates, found by hand from a table."),
+      S("Choosing with weights or limits", ED + "22-multi-objective-design-optimisation#Choosing one design, on one page", "Pick one design from the front by weighing the goals or by turning all but one into limits."),
+    ]),
+    "CAM programming": dict(subs=[
+      S("From CAD model to finished part", ED + "29-cam-programming#From CAD model to finished part", "Set up the job, choose the tool and operations, simulate, post-process and cut."),
+      S("Speeds, feeds and time", ED + "29-cam-programming#The cutting numbers, on one page", "Spindle speed, feed rate, number of passes and cutting time."),
+      S("Reading G-code", ED + "29-cam-programming#Reading G-code", "What the common G and M commands tell the machine."),
+      S("A whole program", ED + "29-cam-programming#Worked example 4: the whole program", "A complete program for a plate with one hole."),
+    ]),
     "CNC machining": dict(subs=[
       S("CNC machining and laser cutting", ED + "28-rapid-prototyping#CNC machining and laser cutting", "A CNC machine cuts a part from a block by following a programmed tool path."),
       S("Prototypes versus production", ED + "28-rapid-prototyping#Prototypes versus production", "A method that is right for one prototype may be wrong for making thousands."),

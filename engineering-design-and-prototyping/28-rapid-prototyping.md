@@ -170,7 +170,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: cae531cb-469d-43ee-bd33-fb3e4c7e7ce2 -->
 
-You can explain additive versus subtractive manufacturing, describe three 3D printing methods plus CNC machining and laser cutting, and pick the right method for a prototype. **Next:** [[engineering-design-and-prototyping/30-failure-mode-and-effects-analysis|30 — Failure Mode and Effects Analysis]]: finding how a design could fail, and which failure to fix first.
+You can explain additive versus subtractive manufacturing, describe three 3D printing methods plus CNC machining and laser cutting, and pick the right method for a prototype. **Next:** [[engineering-design-and-prototyping/29-cam-programming|29 — CAM Programming]]: how a CNC machine is told what to cut, because it can't read a CAD file by itself.
 
 ## Related
 <!-- bite: 384c57f2-612d-4992-a347-b0dbb0b5b3d3 -->

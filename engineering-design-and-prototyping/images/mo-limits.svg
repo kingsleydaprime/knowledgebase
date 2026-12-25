@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" width="560" height="260" role="img">
+<title>Masses of four stands: J 2.9 kg and K 2.2 kg keep both limits; L 1.6 kg is over the cost limit and M 2.0 kg cannot hold 10 kg; K is the lightest one left</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<text x="30.0" y="52.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">J</text>
+<rect x="55.0" y="30.0" width="290.0" height="32.0" fill="#3b82f6" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="200.0" y="51.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2.9 kg</text>
+<text x="355.0" y="51.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">keeps both limits</text>
+<text x="30.0" y="102.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">K</text>
+<rect x="55.0" y="80.0" width="220.0" height="32.0" fill="#059669" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="165.0" y="101.0" font-size="13" fill="#ffffff" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2.2 kg</text>
+<text x="285.0" y="101.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">lightest one left</text>
+<text x="30.0" y="152.0" font-size="16" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">L</text>
+<rect x="55.0" y="130.0" width="160.0" height="32.0" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<text x="135.0" y="151.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1.6 kg</text>
+<text x="225.0" y="151.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">out: costs ₦19,000</text>
+<text x="30.0" y="202.0" font-size="16" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">M</text>
+<rect x="55.0" y="180.0" width="200.0" height="32.0" fill="#e5e7eb" stroke="#9ca3af" stroke-width="1" fill-opacity="1"/>
+<text x="155.0" y="201.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2.0 kg</text>
+<text x="265.0" y="201.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">out: holds only 7 kg</text>
+<text x="280.0" y="246.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">mass of each stand (shorter is better)</text>
+</svg>

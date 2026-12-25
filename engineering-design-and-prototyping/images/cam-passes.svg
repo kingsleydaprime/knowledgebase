@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 330" width="560" height="330" role="img">
+<title>Side view of the cut at the edge of the plate: three passes, 2 mm, 4 mm and 5.2 mm deep, with the last one going 0.2 mm into the scrap board under the 5 mm plate</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="292.0" y="60.0" width="170.0" height="170.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="40.0" y="60.0" width="150.0" height="170.0" fill="#e2e8f0" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="40.0" y="230.0" width="422.0" height="50.0" fill="#fcd9a5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="190.0" y="60.0" width="102.0" height="68.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="241.0" y="99.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">pass 1</text>
+<line x1="292.0" y1="128.0" x2="478.0" y2="128.0" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="482.0" y="132.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Z-2</text>
+<rect x="190.0" y="128.0" width="102.0" height="68.0" fill="#93c5fd" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="241.0" y="167.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">pass 2</text>
+<line x1="292.0" y1="196.0" x2="478.0" y2="196.0" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="482.0" y="200.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Z-4</text>
+<rect x="190.0" y="196.0" width="102.0" height="40.8" fill="#60a5fa" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="241.0" y="221.4" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">pass 3</text>
+<line x1="292.0" y1="236.8" x2="478.0" y2="236.8" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="482.0" y="250.8" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Z-5.2</text>
+<line x1="292.0" y1="60.0" x2="478.0" y2="60.0" stroke="#dc2626" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="482.0" y="64.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">Z0</text>
+<text x="377.0" y="105.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the plate, 5 mm</text>
+<text x="115.0" y="105.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">waste metal</text>
+<text x="377.0" y="264.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">scrap board</text>
+<text x="241.0" y="38.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">slot, 6 mm wide</text>
+<text x="280.0" y="312.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the cutter goes round three times, a little deeper each time</text>
+</svg>

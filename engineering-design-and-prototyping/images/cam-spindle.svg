@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 270" width="560" height="270" role="img">
+<title>A 6 mm cutter from above and its edge unrolled into a line 18.85 mm long, the distance a tooth travels in one turn</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="95.0" cy="110.0" r="51" fill="#cbd5e1" stroke="#1f2933"/>
+<line x1="95.0" y1="110.0" x2="146.0" y2="110.0" stroke="#6b7280" stroke-width="1.2"/>
+<path d="M 146.0 110.0 L 139.7 107.0 L 139.7 113.0 Z" stroke="#6b7280" stroke-width="1" fill="#6b7280"/>
+<line x1="95.0" y1="110.0" x2="44.0" y2="110.0" stroke="#6b7280" stroke-width="1.2"/>
+<path d="M 44.0 110.0 L 50.3 113.0 L 50.3 107.0 Z" stroke="#6b7280" stroke-width="1" fill="#6b7280"/>
+<text x="95.0" y="103.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">D = 6 mm</text>
+<path d="M 60 42 A 76 76 0 0 1 130 42" stroke="#3b82f6" stroke-width="2.5" fill="none"/>
+<line x1="126.0" y1="40.0" x2="134.0" y2="45.0" stroke="#3b82f6" stroke-width="2"/>
+<path d="M 134.0 45.0 L 129.7 38.2 L 126.0 44.1 Z" stroke="#3b82f6" stroke-width="1" fill="#3b82f6"/>
+<text x="95.0" y="22.0" font-size="13" fill="#3b82f6" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">spins</text>
+<text x="95.0" y="190.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the cutter from above</text>
+<line x1="200.0" y1="110.0" x2="520.4" y2="110.0" stroke="#3b82f6" stroke-width="5"/>
+<line x1="200.0" y1="100.0" x2="200.0" y2="120.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="520.4" y1="100.0" x2="520.4" y2="120.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="360.2" y="92.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">one turn, rolled out straight</text>
+<text x="360.2" y="138.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">π × D = 3.1416 × 6 = 18.85 mm</text>
+<text x="280.0" y="235.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">200 metres = 200,000 mm, so it needs 200,000 ÷ 18.85 ≈ 10,610 turns every minute</text>
+</svg>

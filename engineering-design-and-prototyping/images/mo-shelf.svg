@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" width="560" height="260" role="img">
+<title>A shelf resting on two supports with four books on top; t is its thickness and d is how far its middle bends down; it is 600 mm long</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="90.0" y="142.0" width="24.0" height="70.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="446.0" y="142.0" width="24.0" height="70.0" fill="#e5e7eb" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="200.0" y="86.2" width="36.0" height="56.0" fill="#93c5fd" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="240.0" y="86.2" width="36.0" height="56.0" fill="#fca5a5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="280.0" y="86.2" width="36.0" height="56.0" fill="#86efac" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<rect x="320.0" y="86.2" width="36.0" height="56.0" fill="#fcd34d" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<path d="M 90 120 Q 280.0 172 470 120 L 470 142 Q 280.0 194 90 142 Z" stroke="#1f2933" stroke-width="1.5" fill="#fde68a"/>
+<line x1="90.0" y1="142.0" x2="470.0" y2="142.0" stroke="#6b7280" stroke-width="1.2" stroke-dasharray="5 4"/>
+<line x1="280.0" y1="194.0" x2="280.0" y2="169.0" stroke="#dc2626" stroke-width="2"/>
+<path d="M 280.0 169.0 L 276.5 176.2 L 283.5 176.2 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<line x1="280.0" y1="142.0" x2="280.0" y2="168.0" stroke="#dc2626" stroke-width="2"/>
+<path d="M 280.0 168.0 L 283.5 160.8 L 276.5 160.8 Z" stroke="#dc2626" stroke-width="1" fill="#dc2626"/>
+<text x="292.0" y="190.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">d: how far it bends (sag)</text>
+<line x1="52.0" y1="104.0" x2="52.0" y2="120.0" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M 52.0 120.0 L 55.5 112.8 L 48.5 112.8 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<line x1="52.0" y1="158.0" x2="52.0" y2="142.0" stroke="#1f2933" stroke-width="1.5"/>
+<path d="M 52.0 142.0 L 48.5 149.2 L 55.5 149.2 Z" stroke="#1f2933" stroke-width="1" fill="#1f2933"/>
+<line x1="44.0" y1="120.0" x2="90.0" y2="120.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="44.0" y1="142.0" x2="90.0" y2="142.0" stroke="#6b7280" stroke-width="1"/>
+<text x="38.0" y="136.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">t</text>
+<line x1="280.0" y1="232.0" x2="470.0" y2="232.0" stroke="#6b7280" stroke-width="1.2"/>
+<path d="M 470.0 232.0 L 463.7 229.0 L 463.7 235.0 Z" stroke="#6b7280" stroke-width="1" fill="#6b7280"/>
+<line x1="280.0" y1="232.0" x2="90.0" y2="232.0" stroke="#6b7280" stroke-width="1.2"/>
+<path d="M 90.0 232.0 L 96.3 235.0 L 96.3 229.0 Z" stroke="#6b7280" stroke-width="1" fill="#6b7280"/>
+<text x="280.0" y="225.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">600 mm</text>
+<text x="280.0" y="36.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">6 kg of books</text>
+</svg>

@@ -48,6 +48,17 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[continuum-mechanics/19-computational-methods-and-fem#The honest note|The honest note]]
 6. **[[finite-element-method/09-nastran|Simulation and analysis tools: Fusion 360, NASTRAN, ANSYS and SolidWorks]]**
 7. **[[engineering-design-and-prototyping/22-multi-objective-design-optimisation|Graphics for scenario analysis, automation and optimisation]]**
+   - [[engineering-design-and-prototyping/22-multi-objective-design-optimisation#What multi-objective design optimisation is|What multi-objective design optimisation is]]
+   - [[engineering-design-and-prototyping/22-multi-objective-design-optimisation#Why one goal is not enough|Why one goal is not enough]]
+   - [[engineering-design-and-prototyping/22-multi-objective-design-optimisation#The standard definition|The standard definition]]
+   - [[engineering-design-and-prototyping/22-multi-objective-design-optimisation#Worked example 1: the numbers for one shelf|Worked example 1: the numbers for one shelf]]
+   - [[engineering-design-and-prototyping/22-multi-objective-design-optimisation#Which design beats which|Which design beats which]]
+   - [[engineering-design-and-prototyping/22-multi-objective-design-optimisation#Worked example 2: the front of six shelves|Worked example 2: the front of six shelves]]
+   - [[engineering-design-and-prototyping/22-multi-objective-design-optimisation#Choosing one design, on one page|Choosing one design, on one page]]
+   - [[engineering-design-and-prototyping/22-multi-objective-design-optimisation#Worked example 3: choosing with equal weights|Worked example 3: choosing with equal weights]]
+   - [[engineering-design-and-prototyping/22-multi-objective-design-optimisation#Your turn: change the weights|Your turn: change the weights]]
+   - [[engineering-design-and-prototyping/22-multi-objective-design-optimisation#Worked example 4: when one goal should be high|Worked examples]] (2)
+   - [[engineering-design-and-prototyping/22-multi-objective-design-optimisation#How the computer does it|How the computer does it]]
 
 ## About this page
 

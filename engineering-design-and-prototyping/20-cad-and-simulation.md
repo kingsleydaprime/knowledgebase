@@ -47,7 +47,7 @@ From one model you get many outputs:
 
 1. **Engineering drawings** for the factory ([[engineering-design-and-prototyping/23-engineering-drawings-and-dfma|lesson 23]]).
 2. **STL files** for 3D printing ([[engineering-design-and-prototyping/28-rapid-prototyping|lesson 28]]).
-3. **CAM toolpaths** for CNC machining.
+3. **CAM toolpaths** for CNC machining ([[engineering-design-and-prototyping/29-cam-programming|lesson 29]]).
 4. **Mass, centre of gravity** and a **bill of materials**.
 5. **Renders** for marketing and design reviews.
 
@@ -101,7 +101,7 @@ A simulation is only as good as its inputs: garbage in, garbage out.
 3. **Fixing everything.** Boundary conditions must match how the part is really held.
 4. **Skipping the physical test** for safety-critical parts.
 
-The CAD model is the master. Next lesson turns it into the engineering drawings a factory works from, and designs it so it is easy to make and assemble.
+The CAD model is the master. But which version of it should we build: the light one or the stiff one?
 
 ## Check your understanding
 <!-- bite: 01e1982d-734c-468a-87b6-9053b5513617 -->
@@ -175,7 +175,7 @@ Try each one before you open the answer.
 ## Before moving on
 <!-- bite: 93258640-459f-4ad8-8407-d9380d1d6a5d -->
 
-You can describe parametric modelling and design intent, list CAD's outputs, choose a simulation, run through the FEA steps and judge whether to trust a result. **Next:** [[engineering-design-and-prototyping/23-engineering-drawings-and-dfma|23 — Engineering Drawings and DFMA]]: telling a factory exactly what to make, and making it easy to make.
+You can describe parametric modelling and design intent, list CAD's outputs, choose a simulation, run through the FEA steps and judge whether to trust a result. **Next:** [[engineering-design-and-prototyping/22-multi-objective-design-optimisation|22 — Multi-Objective Design Optimisation]]: choosing the best version of a design when the goals pull against each other.
 
 ## Related
 <!-- bite: f96834de-9c51-414f-8f6c-8f079debf715 -->

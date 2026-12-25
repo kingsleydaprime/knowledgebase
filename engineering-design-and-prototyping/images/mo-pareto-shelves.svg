@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" width="560" height="400" role="img">
+<title>Six shelves by mass and sag: A, B, C and D form the Pareto front along the bottom left; E and F are behind it</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="335.0" x2="70.0" y2="25.0" stroke="#cbd2d9" stroke-width="1"/>
+<text x="70.0" y="353.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.6</text>
+<line x1="146.7" y1="335.0" x2="146.7" y2="25.0" stroke="#cbd2d9" stroke-width="1"/>
+<text x="146.7" y="353.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">0.8</text>
+<line x1="223.3" y1="335.0" x2="223.3" y2="25.0" stroke="#cbd2d9" stroke-width="1"/>
+<text x="223.3" y="353.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="300.0" y1="335.0" x2="300.0" y2="25.0" stroke="#cbd2d9" stroke-width="1"/>
+<text x="300.0" y="353.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1.2</text>
+<line x1="376.7" y1="335.0" x2="376.7" y2="25.0" stroke="#cbd2d9" stroke-width="1"/>
+<text x="376.7" y="353.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1.4</text>
+<line x1="453.3" y1="335.0" x2="453.3" y2="25.0" stroke="#cbd2d9" stroke-width="1"/>
+<text x="453.3" y="353.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1.6</text>
+<line x1="530.0" y1="335.0" x2="530.0" y2="25.0" stroke="#cbd2d9" stroke-width="1"/>
+<text x="530.0" y="353.0" font-size="12" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">1.8</text>
+<line x1="70.0" y1="335.0" x2="530.0" y2="335.0" stroke="#cbd2d9" stroke-width="1"/>
+<text x="62.0" y="339.0" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">0</text>
+<line x1="70.0" y1="246.4" x2="530.0" y2="246.4" stroke="#cbd2d9" stroke-width="1"/>
+<text x="62.0" y="250.4" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">1</text>
+<line x1="70.0" y1="157.9" x2="530.0" y2="157.9" stroke="#cbd2d9" stroke-width="1"/>
+<text x="62.0" y="161.9" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">2</text>
+<line x1="70.0" y1="69.3" x2="530.0" y2="69.3" stroke="#cbd2d9" stroke-width="1"/>
+<text x="62.0" y="73.3" font-size="12" fill="#1f2933" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">3</text>
+<line x1="70.0" y1="25.0" x2="70.0" y2="335.0" stroke="#1f2933" stroke-width="1.5"/>
+<line x1="70.0" y1="335.0" x2="530.0" y2="335.0" stroke="#1f2933" stroke-width="1.5"/>
+<text x="300.0" y="386.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">mass (kg)</text>
+<text x="20" y="180.0" font-size="13" fill="#1f2933" text-anchor="middle" font-family="system-ui, sans-serif" transform="rotate(-90 20 180.0)">sag (mm)</text>
+<rect x="76.0" y="307.0" width="92.0" height="20.0" fill="#d1fae5" stroke="#059669" stroke-width="1" fill-opacity="1"/>
+<text x="122.0" y="321.0" font-size="12" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">good corner</text>
+<path d="M 146.7 60.4 L 223.3 219.9 L 338.3 273.0 L 415.0 299.6" stroke="#3b82f6" stroke-width="2.5" fill="none"/>
+<circle cx="146.7" cy="60.4" r="7" fill="#3b82f6" stroke="#1f2933"/>
+<text x="159.7" y="51.4" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">A</text>
+<circle cx="223.3" cy="219.9" r="7" fill="#3b82f6" stroke="#1f2933"/>
+<text x="236.3" y="210.9" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">B</text>
+<circle cx="338.3" cy="273.0" r="7" fill="#3b82f6" stroke="#1f2933"/>
+<text x="351.3" y="264.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">C</text>
+<circle cx="415.0" cy="299.6" r="7" fill="#3b82f6" stroke="#1f2933"/>
+<text x="428.0" y="290.6" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">D</text>
+<circle cx="453.3" cy="219.9" r="7" fill="#9ca3af" stroke="#1f2933"/>
+<text x="466.3" y="210.9" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">E</text>
+<circle cx="300.0" cy="60.4" r="7" fill="#9ca3af" stroke="#1f2933"/>
+<text x="313.0" y="51.4" font-size="15" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">F</text>
+<text x="526.0" y="39.0" font-size="12" fill="#3b82f6" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">blue: on the front</text>
+<text x="526.0" y="56.0" font-size="12" fill="#6b7280" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">grey: dominated</text>
+</svg>

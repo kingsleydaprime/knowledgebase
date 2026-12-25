@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" width="560" height="420" role="img">
+<title>The hinge plate from above: 60 mm by 40 mm, zero at the bottom left corner, and a 6 mm hole at X30 Y20</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="95.0" y="87.0" width="372.0" height="248.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<circle cx="281.0" cy="211.0" r="18.6" fill="#ffffff" stroke="#1f2933"/>
+<circle cx="95.0" cy="335.0" r="4" fill="#dc2626" stroke="none"/>
+<text x="91.0" y="357.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">zero: X0 Y0</text>
+<circle cx="281.0" cy="211.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="307.0" y="216.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">X30 Y20</text>
+<line x1="281.0" y1="62.2" x2="467.0" y2="62.2" stroke="#6b7280" stroke-width="1.2"/>
+<path d="M 467.0 62.2 L 460.7 59.2 L 460.7 65.2 Z" stroke="#6b7280" stroke-width="1" fill="#6b7280"/>
+<line x1="281.0" y1="62.2" x2="95.0" y2="62.2" stroke="#6b7280" stroke-width="1.2"/>
+<path d="M 95.0 62.2 L 101.3 65.2 L 101.3 59.2 Z" stroke="#6b7280" stroke-width="1" fill="#6b7280"/>
+<text x="281.0" y="55.2" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">60 mm</text>
+<line x1="491.8" y1="211.0" x2="491.8" y2="87.0" stroke="#6b7280" stroke-width="1.2"/>
+<path d="M 491.8 87.0 L 488.8 93.3 L 494.8 93.3 Z" stroke="#6b7280" stroke-width="1" fill="#6b7280"/>
+<line x1="491.8" y1="211.0" x2="491.8" y2="335.0" stroke="#6b7280" stroke-width="1.2"/>
+<path d="M 491.8 335.0 L 494.8 328.7 L 488.8 328.7 Z" stroke="#6b7280" stroke-width="1" fill="#6b7280"/>
+<text x="521.8" y="215.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">40 mm</text>
+<text x="281.0" y="260.6" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">hole 6 mm wide</text>
+<line x1="181.8" y1="378.4" x2="268.6" y2="378.4" stroke="#3b82f6" stroke-width="2.5"/>
+<path d="M 268.6 378.4 L 261.4 374.9 L 261.4 381.9 Z" stroke="#3b82f6" stroke-width="1" fill="#3b82f6"/>
+<text x="299.6" y="382.7" font-size="15" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">X</text>
+<line x1="51.6" y1="273.0" x2="51.6" y2="186.2" stroke="#059669" stroke-width="2.5"/>
+<path d="M 51.6 186.2 L 48.1 193.4 L 55.1 193.4 Z" stroke="#059669" stroke-width="1" fill="#059669"/>
+<text x="51.6" y="167.6" font-size="15" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Y</text>
+</svg>

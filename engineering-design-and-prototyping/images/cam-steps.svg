@@ -1,0 +1,64 @@
+<svg role="img" width="213pt" height="486pt"
+ viewBox="0.00 0.00 213.00 486.00" xmlns="http://www.w3.org/2000/svg">
+<title>The seven steps from CAD model to finished part, with an arrow from simulate back to choosing the operations</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 467.75)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-467.75 195.14,-467.75 195.14,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#d1fae5" stroke="#1f2933" d="M125.12,-449.75C125.12,-449.75 48.38,-449.75 48.38,-449.75 42.38,-449.75 36.38,-443.75 36.38,-437.75 36.38,-437.75 36.38,-425.75 36.38,-425.75 36.38,-419.75 42.38,-413.75 48.38,-413.75 48.38,-413.75 125.12,-413.75 125.12,-413.75 131.12,-413.75 137.12,-419.75 137.12,-425.75 137.12,-425.75 137.12,-437.75 137.12,-437.75 137.12,-443.75 131.12,-449.75 125.12,-449.75"/>
+<text xml:space="preserve" text-anchor="middle" x="86.75" y="-425.95" font-family="Helvetica,Arial,sans-serif" font-size="14.00">1. CAD model</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" d="M131.88,-382.75C131.88,-382.75 41.62,-382.75 41.62,-382.75 35.62,-382.75 29.62,-376.75 29.62,-370.75 29.62,-370.75 29.62,-358.75 29.62,-358.75 29.62,-352.75 35.62,-346.75 41.62,-346.75 41.62,-346.75 131.88,-346.75 131.88,-346.75 137.88,-346.75 143.88,-352.75 143.88,-358.75 143.88,-358.75 143.88,-370.75 143.88,-370.75 143.88,-376.75 137.88,-382.75 131.88,-382.75"/>
+<text xml:space="preserve" text-anchor="middle" x="86.75" y="-358.95" font-family="Helvetica,Arial,sans-serif" font-size="14.00">2. Set up the job</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M86.75,-413.33C86.75,-407.5 86.75,-400.84 86.75,-394.39"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="90.25,-394.73 86.75,-384.73 83.25,-394.73 90.25,-394.73"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" d="M137.5,-315.75C137.5,-315.75 36,-315.75 36,-315.75 30,-315.75 24,-309.75 24,-303.75 24,-303.75 24,-291.75 24,-291.75 24,-285.75 30,-279.75 36,-279.75 36,-279.75 137.5,-279.75 137.5,-279.75 143.5,-279.75 149.5,-285.75 149.5,-291.75 149.5,-291.75 149.5,-303.75 149.5,-303.75 149.5,-309.75 143.5,-315.75 137.5,-315.75"/>
+<text xml:space="preserve" text-anchor="middle" x="86.75" y="-291.95" font-family="Helvetica,Arial,sans-serif" font-size="14.00">3. Choose the tool</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M86.75,-346.33C86.75,-340.5 86.75,-333.84 86.75,-327.39"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="90.25,-327.73 86.75,-317.73 83.25,-327.73 90.25,-327.73"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" d="M158.12,-248.75C158.12,-248.75 15.38,-248.75 15.38,-248.75 9.38,-248.75 3.38,-242.75 3.38,-236.75 3.38,-236.75 3.38,-224.75 3.38,-224.75 3.38,-218.75 9.38,-212.75 15.37,-212.75 15.37,-212.75 158.12,-212.75 158.12,-212.75 164.12,-212.75 170.12,-218.75 170.12,-224.75 170.12,-224.75 170.12,-236.75 170.12,-236.75 170.12,-242.75 164.12,-248.75 158.12,-248.75"/>
+<text xml:space="preserve" text-anchor="middle" x="86.75" y="-224.95" font-family="Helvetica,Arial,sans-serif" font-size="14.00">4. Choose the operations</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M86.75,-279.33C86.75,-273.5 86.75,-266.84 86.75,-260.39"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="90.25,-260.73 86.75,-250.73 83.25,-260.73 90.25,-260.73"/>
+</g>
+<g id="node5" class="node">
+<path fill="#dbeafe" stroke="#1f2933" d="M116.88,-170C116.88,-170 56.62,-170 56.62,-170 50.62,-170 44.62,-164 44.62,-158 44.62,-158 44.62,-146 44.62,-146 44.62,-140 50.62,-134 56.62,-134 56.62,-134 116.88,-134 116.88,-134 122.88,-134 128.88,-140 128.88,-146 128.88,-146 128.88,-158 128.88,-158 128.88,-164 122.88,-170 116.88,-170"/>
+<text xml:space="preserve" text-anchor="middle" x="86.75" y="-146.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">5. Simulate</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M86.75,-212.33C86.75,-203.31 86.75,-192.05 86.75,-181.77"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="90.25,-181.86 86.75,-171.86 83.25,-181.86 90.25,-181.86"/>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#f59e0b" d="M96.47,-170.22C99.99,-178.45 102.68,-188.51 100.75,-197.75 100.46,-199.15 100.1,-200.57 99.69,-201.98"/>
+<polygon fill="#f59e0b" stroke="#f59e0b" points="96.48,-200.56 96.33,-211.16 103.05,-202.97 96.48,-200.56"/>
+<text xml:space="preserve" text-anchor="middle" x="139.27" y="-186.35" font-family="Helvetica,Arial,sans-serif" font-size="12.00"> &#160;a crash? fix it</text>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" d="M161.5,-103C161.5,-103 12,-103 12,-103 6,-103 0,-97 0,-91 0,-91 0,-79 0,-79 0,-73 6,-67 12,-67 12,-67 161.5,-67 161.5,-67 167.5,-67 173.5,-73 173.5,-79 173.5,-79 173.5,-91 173.5,-91 173.5,-97 167.5,-103 161.5,-103"/>
+<text xml:space="preserve" text-anchor="middle" x="86.75" y="-79.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">6. Post&#45;process to G&#45;code</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M86.75,-133.58C86.75,-127.75 86.75,-121.09 86.75,-114.64"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="90.25,-114.98 86.75,-104.98 83.25,-114.98 90.25,-114.98"/>
+</g>
+<g id="node7" class="node">
+<path fill="#fef3c7" stroke="#1f2933" d="M142.38,-36C142.38,-36 31.12,-36 31.12,-36 25.12,-36 19.12,-30 19.12,-24 19.12,-24 19.12,-12 19.12,-12 19.12,-6 25.12,0 31.12,0 31.12,0 142.38,0 142.38,0 148.38,0 154.38,-6 154.38,-12 154.38,-12 154.38,-24 154.38,-24 154.38,-30 148.38,-36 142.38,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="86.75" y="-12.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">7. Cut and measure</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M86.75,-66.58C86.75,-60.75 86.75,-54.09 86.75,-47.64"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="90.25,-47.98 86.75,-37.98 83.25,-47.98 90.25,-47.98"/>
+</g>
+</g>
+</svg>

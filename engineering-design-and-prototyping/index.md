@@ -62,7 +62,7 @@ If you're revising for the SSG 532 exam, the [[engineering-design-and-prototypin
 
 20. [[engineering-design-and-prototyping/20-cad-and-simulation|20 — CAD and Simulation]]: building the design as an exact computer model, and testing it on screen before making it.
 21. [[engineering-design-and-prototyping/21-cad-packages|21 — CAD Packages]]: coming soon — AutoCAD, Inventor, Fusion 360 and Solid Edge, and what each is for.
-22. [[engineering-design-and-prototyping/22-multi-objective-design-optimisation|22 — Multi-Objective Design Optimisation]]: coming soon — improving a design against several goals at once, and the Pareto front.
+22. [[engineering-design-and-prototyping/22-multi-objective-design-optimisation|22 — Multi-Objective Design Optimisation]]: improving a design when you want several things at once, such as light and stiff.
 23. [[engineering-design-and-prototyping/23-engineering-drawings-and-dfma|23 — Engineering Drawings and DFMA]]: telling a factory exactly what to make, and making it easy to make.
 24. [[engineering-design-and-prototyping/24-materials-polymers-and-frames|24 — Materials: Polymers and Frames]]: two families of plastic, and picking a material for a bicycle frame.
 25. [[engineering-design-and-prototyping/25-factor-of-safety|25 — Factor of Safety]]: making parts stronger than they need to be, and by how much.
@@ -72,7 +72,7 @@ If you're revising for the SSG 532 exam, the [[engineering-design-and-prototypin
 
 27. [[engineering-design-and-prototyping/27-prototyping-and-testing-protocols|27 — Prototyping and Testing Protocols]]: rough models, real models, and the tests that decide pass or fail.
 28. [[engineering-design-and-prototyping/28-rapid-prototyping|28 — Rapid Prototyping]]: 3D printing, CNC machining and laser cutting, and which to use when.
-29. [[engineering-design-and-prototyping/29-cam-programming|29 — CAM Programming]]: coming soon — turning a CAD model into toolpaths and G-code for a CNC machine.
+29. [[engineering-design-and-prototyping/29-cam-programming|29 — CAM Programming]]: turning a CAD model into the moves a CNC machine follows to cut the part.
 
 ### Part 8: Making it safe and proving it works
 
@@ -129,4 +129,5 @@ Once you've read the lessons, these are the points worth keeping. Each links to 
 - **Size:** 42 lessons and a question bank.
 - **History:** written in November 2026 from the author's own SSG 532 study notes. Extended the same month with ten lessons (05, 07, 16, 20, 24, 28, 29, 30, 32 and 33) so the subject covers the full official SSG 532 outline, and reordered so each topic leads into the next.
 - **Not in the lecture notes:** those ten lessons, plus lessons 06 (requirements), 15 (House of Quality), 21 to 23 (drawings and DFMA, materials, factor of safety), 25 to 27 (testing protocols, rapid prototyping, FMEA), 31 (manufacturing processes), 36 (design thinking) and parts of lessons 01, 02 and 09, were written from general engineering knowledge. Check them against a textbook.
-- **Diagrams** come from `scripts/diagrams/engineering_design.py`, which also checks the worked totals and calculations in the lessons.
+- **Lessons 22 and 29** (optimisation and CAM programming) were written in December 2026, also from general engineering knowledge.
+- **Diagrams** come from `scripts/diagrams/engineering_design.py` and `scripts/diagrams/edp_optimisation_and_cam.py`, which also check the worked totals and calculations in the lessons.

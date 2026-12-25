@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" width="560" height="420" role="img">
+<title>The plate with a dashed path 3 mm outside it on every side, from X-3 to X63 and from Y-3 to Y43, and the cutter sitting on the path</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="95.0" y="87.0" width="372.0" height="248.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<text x="398.8" y="285.4" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the plate</text>
+<path d="M 76.4 353.6 L 76.4 68.4 L 485.6 68.4 L 485.6 353.6 Z" stroke="#3b82f6" stroke-width="2.5" fill="none" stroke-dasharray="7 5"/>
+<circle cx="76.4" cy="198.6" r="18.6" fill="#fde68a" stroke="#1f2933"/>
+<circle cx="76.4" cy="198.6" r="3" fill="#1f2933" stroke="none"/>
+<text x="104.3" y="202.9" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">the cutter, 6 mm wide</text>
+<circle cx="76.4" cy="353.6" r="4" fill="#3b82f6" stroke="none"/>
+<text x="76.4" y="373.6" font-size="13" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">X-3 Y-3</text>
+<circle cx="76.4" cy="68.4" r="4" fill="#3b82f6" stroke="none"/>
+<text x="76.4" y="58.4" font-size="13" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">X-3 Y43</text>
+<circle cx="485.6" cy="68.4" r="4" fill="#3b82f6" stroke="none"/>
+<text x="485.6" y="58.4" font-size="13" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">X63 Y43</text>
+<circle cx="485.6" cy="353.6" r="4" fill="#3b82f6" stroke="none"/>
+<text x="485.6" y="373.6" font-size="13" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">X63 Y-3</text>
+<line x1="343.0" y1="87.0" x2="343.0" y2="68.4" stroke="#dc2626" stroke-width="3"/>
+<text x="349.2" y="56.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">3 mm</text>
+<text x="281.0" y="387.7" font-size="13" fill="#3b82f6" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">dashed blue: the path of the cutter's centre</text>
+</svg>

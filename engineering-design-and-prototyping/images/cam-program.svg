@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" width="560" height="420" role="img">
+<title>The program's path from above: a dashed fast move from the hole at X30 Y20 to X-3 Y-3, then cutting up the left side, across the top, down the right side and back along the bottom</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="95.0" y="87.0" width="372.0" height="248.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<circle cx="281.0" cy="211.0" r="18.6" fill="#ffffff" stroke="#1f2933"/>
+<text x="398.8" y="285.4" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the plate</text>
+<line x1="281.0" y1="211.0" x2="76.4" y2="353.6" stroke="#f59e0b" stroke-width="2" stroke-dasharray="7 5"/>
+<path d="M 76.4 353.6 L 84.3 352.3 L 80.3 346.6 Z" stroke="#f59e0b" stroke-width="1" fill="#f59e0b"/>
+<line x1="76.4" y1="353.6" x2="76.4" y2="68.4" stroke="#3b82f6" stroke-width="3"/>
+<path d="M 76.4 68.4 L 71.6 78.3 L 81.2 78.3 Z" stroke="#3b82f6" stroke-width="1" fill="#3b82f6"/>
+<line x1="76.4" y1="68.4" x2="485.6" y2="68.4" stroke="#3b82f6" stroke-width="3"/>
+<path d="M 485.6 68.4 L 475.7 63.6 L 475.7 73.2 Z" stroke="#3b82f6" stroke-width="1" fill="#3b82f6"/>
+<line x1="485.6" y1="68.4" x2="485.6" y2="353.6" stroke="#3b82f6" stroke-width="3"/>
+<path d="M 485.6 353.6 L 490.4 343.7 L 480.8 343.7 Z" stroke="#3b82f6" stroke-width="1" fill="#3b82f6"/>
+<line x1="485.6" y1="353.6" x2="76.4" y2="353.6" stroke="#3b82f6" stroke-width="3"/>
+<path d="M 76.4 353.6 L 86.3 358.4 L 86.3 348.8 Z" stroke="#3b82f6" stroke-width="1" fill="#3b82f6"/>
+<circle cx="281.0" cy="211.0" r="4" fill="#1f2933" stroke="none"/>
+<text x="305.0" y="216.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">1. the hole</text>
+<circle cx="76.4" cy="353.6" r="4" fill="#1f2933" stroke="none"/>
+<text x="76.4" y="375.6" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">2. start here</text>
+<text x="231.4" y="279.2" font-size="14" fill="#b45309" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">G0</text>
+<text x="54.7" y="211.0" font-size="14" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Y43</text>
+<text x="281.0" y="59.1" font-size="14" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">X63</text>
+<text x="510.4" y="211.0" font-size="14" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Y-3</text>
+<text x="281.0" y="378.4" font-size="14" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">X-3</text>
+<text x="280.0" y="408.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">dashed: G0, fast in the air;  solid: G1, cutting (three times round)</text>
+</svg>

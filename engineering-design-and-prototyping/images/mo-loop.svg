@@ -1,0 +1,51 @@
+<svg role="img" width="246pt" height="368pt"
+ viewBox="0.00 0.00 246.00 368.00" xmlns="http://www.w3.org/2000/svg">
+<title>A loop: pick the values, rebuild the CAD model, simulate, compare and keep the best, then back to picking values; when finished it gives the Pareto front</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 349.5)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-349.5 227.73,-349.5 227.73,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fef3c7" stroke="#1f2933" d="M109.75,-331.5C109.75,-331.5 12,-331.5 12,-331.5 6,-331.5 0,-325.5 0,-319.5 0,-319.5 0,-307.5 0,-307.5 0,-301.5 6,-295.5 12,-295.5 12,-295.5 109.75,-295.5 109.75,-295.5 115.75,-295.5 121.75,-301.5 121.75,-307.5 121.75,-307.5 121.75,-319.5 121.75,-319.5 121.75,-325.5 115.75,-331.5 109.75,-331.5"/>
+<text xml:space="preserve" text-anchor="middle" x="60.88" y="-307.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">1. Pick the values</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" d="M98.5,-264.5C98.5,-264.5 23.25,-264.5 23.25,-264.5 17.25,-264.5 11.25,-258.5 11.25,-252.5 11.25,-252.5 11.25,-238.5 11.25,-238.5 11.25,-232.5 17.25,-226.5 23.25,-226.5 23.25,-226.5 98.5,-226.5 98.5,-226.5 104.5,-226.5 110.5,-232.5 110.5,-238.5 110.5,-238.5 110.5,-252.5 110.5,-252.5 110.5,-258.5 104.5,-264.5 98.5,-264.5"/>
+<text xml:space="preserve" text-anchor="middle" x="60.88" y="-247.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">2. Rebuild the</text>
+<text xml:space="preserve" text-anchor="middle" x="60.88" y="-232.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">CAD model</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M60.88,-295.16C60.88,-289.33 60.88,-282.66 60.88,-276.17"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="64.38,-276.39 60.88,-266.39 57.38,-276.39 64.38,-276.39"/>
+</g>
+<g id="node3" class="node">
+<path fill="#dbeafe" stroke="#1f2933" d="M91,-183.75C91,-183.75 30.75,-183.75 30.75,-183.75 24.75,-183.75 18.75,-177.75 18.75,-171.75 18.75,-171.75 18.75,-159.75 18.75,-159.75 18.75,-153.75 24.75,-147.75 30.75,-147.75 30.75,-147.75 91,-147.75 91,-147.75 97,-147.75 103,-153.75 103,-159.75 103,-159.75 103,-171.75 103,-171.75 103,-177.75 97,-183.75 91,-183.75"/>
+<text xml:space="preserve" text-anchor="middle" x="60.88" y="-159.95" font-family="Helvetica,Arial,sans-serif" font-size="14.00">3. Simulate</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M60.88,-226.07C60.88,-216.97 60.88,-205.78 60.88,-195.58"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="64.38,-195.76 60.88,-185.76 57.38,-195.76 64.38,-195.76"/>
+</g>
+<g id="node4" class="node">
+<path fill="#fef3c7" stroke="#1f2933" d="M107.5,-116.75C107.5,-116.75 14.25,-116.75 14.25,-116.75 8.25,-116.75 2.25,-110.75 2.25,-104.75 2.25,-104.75 2.25,-90.75 2.25,-90.75 2.25,-84.75 8.25,-78.75 14.25,-78.75 14.25,-78.75 107.5,-78.75 107.5,-78.75 113.5,-78.75 119.5,-84.75 119.5,-90.75 119.5,-90.75 119.5,-104.75 119.5,-104.75 119.5,-110.75 113.5,-116.75 107.5,-116.75"/>
+<text xml:space="preserve" text-anchor="middle" x="60.88" y="-99.45" font-family="Helvetica,Arial,sans-serif" font-size="14.00">4. Compare, and</text>
+<text xml:space="preserve" text-anchor="middle" x="60.88" y="-84.45" font-family="Helvetica,Arial,sans-serif" font-size="14.00">keep the best</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M60.88,-147.41C60.88,-141.58 60.88,-134.91 60.88,-128.42"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="64.38,-128.64 60.88,-118.64 57.38,-128.64 64.38,-128.64"/>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#f59e0b" d="M89.12,-117.03C99.31,-125.16 109.79,-135.64 115.88,-147.75 124.47,-164.85 132.21,-245.47 122.88,-264.5 118.39,-273.65 111.23,-281.55 103.34,-288.15"/>
+<polygon fill="#f59e0b" stroke="#f59e0b" points="101.29,-285.31 95.43,-294.13 105.52,-290.89 101.29,-285.31"/>
+<text xml:space="preserve" text-anchor="middle" x="168.11" y="-200.1" font-family="Helvetica,Arial,sans-serif" font-size="12.00"> &#160;try new values</text>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" d="M92.12,-36C92.12,-36 29.62,-36 29.62,-36 23.62,-36 17.62,-30 17.62,-24 17.62,-24 17.62,-12 17.62,-12 17.62,-6 23.62,0 29.62,0 29.62,0 92.12,0 92.12,0 98.12,0 104.12,-6 104.12,-12 104.12,-12 104.12,-24 104.12,-24 104.12,-30 98.12,-36 92.12,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="60.88" y="-12.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Pareto front</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M60.88,-78.32C60.88,-69.22 60.88,-58.03 60.88,-47.83"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="64.38,-48.01 60.88,-38.01 57.38,-48.01 64.38,-48.01"/>
+<text xml:space="preserve" text-anchor="middle" x="84.88" y="-52.35" font-family="Helvetica,Arial,sans-serif" font-size="12.00"> &#160;finished</text>
+</g>
+</g>
+</svg>

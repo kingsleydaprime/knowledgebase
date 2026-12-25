@@ -72,6 +72,13 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-design-and-prototyping/20-cad-and-simulation#From stress to a factor of safety|From stress to a factor of safety]]
    - [[engineering-design-and-prototyping/20-cad-and-simulation#Trusting a simulation|Trusting a simulation]]
 9. **[[engineering-design-and-prototyping/22-multi-objective-design-optimisation|Multi-objective design optimisation]]**
+   - [[engineering-design-and-prototyping/22-multi-objective-design-optimisation#Which design beats which|Which design beats which]]
+   - [[engineering-design-and-prototyping/22-multi-objective-design-optimisation#Worked example 2: the front of six shelves|The Pareto front]]
+   - [[engineering-design-and-prototyping/22-multi-objective-design-optimisation#Choosing one design, on one page|Choosing with weights or limits]]
+   - [[engineering-design-and-prototyping/22-multi-objective-design-optimisation#Worked example 3: choosing with equal weights|Worked example 3: choosing with equal weights]]
+   - [[engineering-design-and-prototyping/22-multi-objective-design-optimisation#Your turn: change the weights|Your turn: change the weights]]
+   - [[engineering-design-and-prototyping/22-multi-objective-design-optimisation#Worked example 4: when one goal should be high|Worked examples]] (2)
+   - [[engineering-design-and-prototyping/22-multi-objective-design-optimisation#How the computer does it|How the computer does it]]
 10. **[[engineering-design-and-prototyping/27-prototyping-and-testing-protocols|Testing]]**
    - [[engineering-design-and-prototyping/27-prototyping-and-testing-protocols#Low-fidelity and high-fidelity prototypes|Low- and high-fidelity prototypes]]
    - [[engineering-design-and-prototyping/27-prototyping-and-testing-protocols#What a testing protocol is|What a testing protocol is]] *(asked in past papers)*
@@ -86,6 +93,17 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[engineering-design-and-prototyping/28-rapid-prototyping#CNC machining and laser cutting|CNC machining and laser cutting]]
    - [[engineering-design-and-prototyping/28-rapid-prototyping#Prototypes versus production|Prototypes versus production]]
 13. **[[engineering-design-and-prototyping/29-cam-programming|CAM programming]]**
+   - [[engineering-design-and-prototyping/29-cam-programming#From CAD model to finished part|From CAD model to finished part]]
+   - [[engineering-design-and-prototyping/29-cam-programming#Kinds of toolpath|Kinds of toolpath]]
+   - [[engineering-design-and-prototyping/29-cam-programming#The cutting numbers, on one page|Speeds, feeds and time]]
+   - [[engineering-design-and-prototyping/29-cam-programming#Worked example 1: the spindle speed|Worked example 1: the spindle speed]]
+   - [[engineering-design-and-prototyping/29-cam-programming#Your turn: a steel drill|Your turn: a steel drill]]
+   - [[engineering-design-and-prototyping/29-cam-programming#Worked example 2: the feed rate|Worked examples]] (2)
+   - [[engineering-design-and-prototyping/29-cam-programming#Reading G-code|Reading G-code]]
+   - [[engineering-design-and-prototyping/29-cam-programming#Worked example 4: the whole program|A whole program]]
+   - [[engineering-design-and-prototyping/29-cam-programming#Cutting a curve|Cutting a curve]]
+   - [[engineering-design-and-prototyping/29-cam-programming#Worked example 5: how long will it take?|Worked example 5: how long will it take?]]
+   - [[engineering-design-and-prototyping/29-cam-programming#Before you press start|Before you press start]]
 14. **[[engineering-design-and-prototyping/33-verification-validation-and-testing|Verifying requirements by structural testing]]**
    - [[engineering-design-and-prototyping/33-verification-validation-and-testing#The four ways to verify|The four ways to verify]]
    - [[engineering-design-and-prototyping/33-verification-validation-and-testing#The V-model|The V-model]]
