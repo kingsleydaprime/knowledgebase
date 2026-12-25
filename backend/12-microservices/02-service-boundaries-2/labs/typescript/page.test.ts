@@ -20,11 +20,17 @@ after(() => { for (const s of Object.values(mp)) s.close(); });
 
 test("chatty: 7 calls one after another; coarse and parallel: 4 calls, 2 deep", async () => {
   let c = calls();
-  const chatty = await timed(() => pageChatty(urls, 512));
+  await pageChatty(urls, 512);
   const chattyCalls = calls() - c;
   c = calls();
-  const parallel = await timed(() => pageParallel(urls, 512));
+  await pageParallel(urls, 512);
   const parallelCalls = calls() - c;
+  // Best of 5, taking turns: other programs on the machine can slow any single run.
+  let chatty = Infinity, parallel = Infinity;
+  for (let i = 0; i < 5; i++) {
+    chatty = Math.min(chatty, await timed(() => pageChatty(urls, 512)));
+    parallel = Math.min(parallel, await timed(() => pageParallel(urls, 512)));
+  }
   report(`chatty: ${chattyCalls} calls, ${chatty.toFixed(0)} ms; coarse and parallel: ${parallelCalls} calls, ${parallel.toFixed(0)} ms`);
   assert.equal(chattyCalls, 7);
   assert.equal(parallelCalls, 4);

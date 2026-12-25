@@ -2,7 +2,7 @@
 
     python3 scripts/diagrams/backend_cloud.py      # run from the vault root
 
-The lessons' labs haven't been run yet, so the numbers here are the ones the lessons work out; each is asserted
+Labs 06, 07 and 09 were run on 2026-12-25; the container labs haven't been run yet, so the numbers here are the ones the lessons work out; each is asserted
 against the lab's settings where there is one. When a lab is run, put its measured numbers here and in the lesson
 together. Output: backend/images/bk-*.svg.
 """

@@ -1,16 +1,16 @@
 // No services needed: the server runs inside this process, and the test reads its /metrics like Prometheus would.
-import { before, test } from "node:test";
+import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import type { AddressInfo } from "node:net";
 import { Counter, duration, requests, withMetrics } from "./metrics.ts";
 
 const report = (s: string) => console.log(`  # ${s}`);
 const sleep = (ms: number) => new Promise((z) => setTimeout(z, ms));
-let url = "";
+let url = "", server: ReturnType<typeof withMetrics>;
 
 // GET /orders/:id: 98 in 100 take about 10 ms, 2 in 100 take 800 ms (a slow payment provider), and 3 in 100 fail.
 before(async () => {
-  const server = withMetrics((u) => (u.startsWith("/orders/") ? "/orders/:id" : u), async (req, res) => {
+  server = withMetrics((u) => (u.startsWith("/orders/") ? "/orders/:id" : u), async (req, res) => {
     const id = Number(req.url!.split("/").pop());
     await sleep(id % 50 === 7 ? 800 : 8 + (id % 5));
     res.statusCode = id % 100 < 3 ? 500 : 200;
@@ -22,6 +22,8 @@ before(async () => {
     await Promise.all(Array.from({ length: 100 }, (_, i) => fetch(`${url}/orders/${batch * 100 + i}`)));
   }
 });
+
+after(() => server.close());
 
 test("the average looks healthy; the p99 shows the customers who waited", () => {
   const mean = duration.mean({ route: "/orders/:id" });

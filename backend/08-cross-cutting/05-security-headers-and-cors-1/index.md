@@ -273,7 +273,6 @@ These headers protect your own pages. But Mama Put's web app at `app.mamaput.exa
 ## About this lesson
 <!-- bite: ab3bea01-70ea-4b10-a107-904f482667a5 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Backend section 08, part 1 of 2 on security headers and CORS.
-- **Checked (once run):** the lab asserts: a plain server is missing all 5 headers and one using `securityHeaders` is missing none, with a different nonce on two loads and `no-store` when signed in; `scriptAllowed` gives runs/runs/runs with no policy, runs/runs/blocked with `'unsafe-inline'`, and runs/blocked/blocked with the nonce policy. `scriptAllowed` models only `script-src` and `default-src`, not all of CSP.
+- **Checked:** the lab asserts: a plain server is missing all 5 headers and one using `securityHeaders` is missing none, with a different nonce on two loads and `no-store` when signed in; `scriptAllowed` gives runs/runs/runs with no policy, runs/runs/blocked with `'unsafe-inline'`, and runs/blocked/blocked with the nonce policy. `scriptAllowed` models only `script-src` and `default-src`, not all of CSP.
 - **History:** rewritten to the course standard on 2026-12-01 from the first half of the August 2026 note "Security Headers and CORS".

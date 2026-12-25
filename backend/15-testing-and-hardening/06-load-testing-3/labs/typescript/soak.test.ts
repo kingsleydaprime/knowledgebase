@@ -7,7 +7,7 @@ import { connectMany, tokenPool } from "./pool.ts";
 const report = (s: string) => console.log(`  # ${s}`);
 const sleep = (ms: number) => new Promise((z) => setTimeout(z, ms));
 async function server(env: Record<string, string> = {}) {
-  const port = 20000 + Math.floor(Math.random() * 40000);
+  const port = 20000 + Math.floor(Math.random() * 12000);
   const p = fork(new URL("./server.ts", import.meta.url).pathname, [String(port)], { execArgv: ["--expose-gc"], env: { ...process.env, ...env } });
   await new Promise((ok) => p.once("message", ok));
   return { base: `http://127.0.0.1:${port}`, ws: `ws://127.0.0.1:${port}/live`, stop: () => p.kill() };

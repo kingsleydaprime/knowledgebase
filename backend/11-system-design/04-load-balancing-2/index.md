@@ -214,7 +214,7 @@ The same run with `checkEveryMs: 200`.
 
 <details><summary>What you should see</summary>
 
-About 10 to 15 failures, all in the first 400 to 600 ms, and none after. The balancer needed two failed checks, 200 ms apart, to take the backend out. Until then it kept getting every third request. The rule of thumb: requests lost ≈ (checks to remove × interval) × request rate ÷ backends.
+A handful of failures, 6 in our runs, and none after 600 ms. The balancer needed two failed checks to take the backend out: the first came up to 200 ms after the crash, and the second 200 ms after that. Until then the dead backend kept getting every third request. The rule of thumb: requests lost, at most ≈ (checks to remove × interval) × request rate ÷ backends. Here that's 0.4 × 100 ÷ 3, about 13.
 
 </details>
 
@@ -359,6 +359,5 @@ Until now the balancer had a fixed list of backends written into it. When backen
 ## About this lesson
 <!-- bite: 5a0779ff-33e9-44fa-a95b-6f370e879964 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Part 2 of 2 on load balancing, backend section 11.
-- **Checked (once run):** the lab runs 3 backends behind `balancer.ts` with round robin, in one Node process, at 100 requests a second for 1.5 seconds, and asserts: with no health checks and one backend killed, exactly 50 of 150 fail; with checks every 200 ms (2 to remove), between 1 and 24 fail and none after 600 ms; with checks and a retry for `GET`, none fail; with 300 ms requests and a backend stopped at 500 ms, killing it fails at least one request and draining it for 600 ms fails none. "About 10 to 15" and "about 20" are worked out, not measured. Step 7 is the learner's own and isn't in the lab.
+- **Checked:** the lab runs 3 backends behind `balancer.ts` with round robin, in one Node process, at 100 requests a second for 1.5 seconds, and asserts: with no health checks and one backend killed, exactly 50 of 150 fail; with checks every 200 ms (2 to remove), between 1 and 24 fail and none after 600 ms; with checks and a retry for `GET`, none fail; with 300 ms requests and a backend stopped at 500 ms, killing it fails at least one request and draining it for 600 ms fails none. Two runs measured 6 failures with checks, and 18 and 19 when killed. Step 7 is the learner's own and isn't in the lab.

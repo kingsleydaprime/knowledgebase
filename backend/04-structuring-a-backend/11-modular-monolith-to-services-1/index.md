@@ -258,7 +258,6 @@ Step 4 of the strangler fig put a network between two modules. [[backend/04-stru
 ## About this lesson
 <!-- bite: 87fbf224-6b24-4ef6-8f9c-4e47d69e92ad -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet". It's new; the old note's verified event-bus lab is part 2's. The counts (99, 258, 508 of 1,000) and the three buckets were worked out with the same hash in the picture script, which asserts them.
 - **Level:** intermediate to advanced. Backend section 04, part 1 of 2 on the modular monolith and services.
-- **Checked (once run):** the lab asserts 0 and 1,000 customers on the new service at 0% and 100%; 99, 258 and 508 at 10%, 25% and 50%; the same path every time for one customer; nobody moved back when the setting rises; and Bola back on the monolith at 0%.
+- **Checked:** the lab asserts 0 and 1,000 customers on the new service at 0% and 100%; 99, 258 and 508 at 10%, 25% and 50%; the same path every time for one customer; nobody moved back when the setting rises; and Bola back on the monolith at 0%.
 - **History:** split on 2026-12-01 from the August 2026 lesson "Modular Monolith → Services", which kept its id here; its sections 1 to 5 became this part, with a new strangler-fig lab, and its network section and worked example became part 2.

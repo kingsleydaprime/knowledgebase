@@ -72,9 +72,12 @@ export async function chaosProxy(target: string) {
     faults.calls++;
     if (faults.down) { req.socket.destroy(); return; }
     await sleep(faults.latencyMs);
+    if (res.destroyed) return;                                // the caller gave up while we slept
     if (Math.random() < faults.failRate) { res.statusCode = 503; res.end(); return; }
     const t = new URL(req.url!, target);
-    req.pipe(request(t, { method: req.method, headers: req.headers }, (a) => { res.writeHead(a.statusCode!, a.headers); a.pipe(res); }));
+    const upstream = request(t, { method: req.method, headers: req.headers }, (a) => { res.writeHead(a.statusCode!, a.headers); a.pipe(res); });
+    upstream.on("error", () => { res.statusCode = 502; res.end(); });
+    req.pipe(upstream);
   });
   await new Promise<void>((ok) => server.listen(0, "127.0.0.1", () => ok()));
   return { url: `http://127.0.0.1:${(server.address() as AddressInfo).port}`, faults, close: () => server.close() };
@@ -285,6 +288,5 @@ The defences hold, and the SLOs say how often things fail. The last question is 
 ## About this lesson
 <!-- bite: 97e0279d-a2fb-4b65-acae-6f73f1c560c6 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Backend section 14.
-- **Checked (once run):** the lab runs payments (20 ms) and the chaos proxy in the test process and asserts: with 2 seconds of latency, the median call takes at least 2,000 ms with no timeout and under 400 ms with a 300 ms timeout; with 30% failing, between 55% and 85% of 200 calls succeed alone and over 90% with two retries; with payments down, 100 calls with retries reach it 300 times, and through a breaker opening after 5 failures 15 times, with the last 90 failing in under 5 ms and the breaker open; after recovery, a call straight away gets "circuit open" and one after the cool-down succeeds and closes the breaker. Step 6 is the learner's own and isn't in the lab.
+- **Checked:** the lab runs payments (20 ms) and the chaos proxy in the test process and asserts: with 2 seconds of latency, the median call takes at least 2,000 ms with no timeout and under 400 ms with a 300 ms timeout; with 30% failing, between 55% and 85% of 200 calls succeed alone and over 90% with two retries; with payments down, 100 calls with retries reach it 300 times, and through a breaker opening after 5 failures 15 times, with the last 90 failing in under 5 ms and the breaker open; after recovery, a call straight away gets "circuit open" and one after the cool-down succeeds and closes the breaker. Step 6 is the learner's own and isn't in the lab.

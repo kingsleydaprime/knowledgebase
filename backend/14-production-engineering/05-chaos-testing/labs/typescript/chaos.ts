@@ -12,9 +12,12 @@ export async function chaosProxy(target: string) {
     faults.calls++;
     if (faults.down) { req.socket.destroy(); return; }
     await sleep(faults.latencyMs);
+    if (res.destroyed) return;                                // the caller gave up while we slept
     if (Math.random() < faults.failRate) { res.statusCode = 503; res.end(); return; }
     const t = new URL(req.url!, target);
-    req.pipe(request(t, { method: req.method, headers: req.headers }, (a) => { res.writeHead(a.statusCode!, a.headers); a.pipe(res); }));
+    const upstream = request(t, { method: req.method, headers: req.headers }, (a) => { res.writeHead(a.statusCode!, a.headers); a.pipe(res); });
+    upstream.on("error", () => { res.statusCode = 502; res.end(); });
+    req.pipe(upstream);
   });
   await new Promise<void>((ok) => server.listen(0, "127.0.0.1", () => ok()));
   return { url: `http://127.0.0.1:${(server.address() as AddressInfo).port}`, faults, close: () => server.close() };

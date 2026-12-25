@@ -275,7 +275,6 @@ The parser stops bad data coming in. The next lesson stops the opposite: the dat
 ## About this lesson
 <!-- bite: 0bbf9973-2c24-4f65-994e-e9c2d818a07d -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Backend section 08, part 1 of 2 on validation and DTOs.
-- **Checked (once run):** the lab asserts: a good order parses, with 13:00 Lagos stored as 12:00 UTC; an empty dish, 0 plates, a past time and a `tip` give four errors in that order; `" Jollof "` passes the validator and prices as `NaN`, and parses to 300,000 kobo; `isPaid` is refused with `"reject"` and dropped with `"ignore"`; `null`, an array, text and a number are each "must be a JSON object", and `plates: "2"` and `dish: "toString"` are refused.
+- **Checked:** the lab asserts: a good order parses, with 13:00 Lagos stored as 12:00 UTC; an empty dish, 0 plates, a past time and a `tip` give four errors in that order; `" Jollof "` passes the validator and prices as `NaN`, and parses to 300,000 kobo; `isPaid` is refused with `"reject"` and dropped with `"ignore"`; `null`, an array, text and a number are each "must be a JSON object", and `plates: "2"` and `dish: "toString"` are refused.
 - **History:** rewritten to the course standard on 2026-12-01 from the August 2026 note "Validation and DTOs", which this lesson and part 2 replace.

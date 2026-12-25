@@ -48,16 +48,21 @@ test("the screen from the orders gets slower with every order; from the read mod
 });
 
 test("writing the read model in the same transaction keeps it exact, and makes each order a little slower", async () => {
-  const time = async (readModel: boolean) => {
+  const time = async (i: number, readModel: boolean) => {
     const t = performance.now();
-    for (let i = 0; i < 500; i++) await placeOrder(db, "08099999999", items(i), { readModel });
-    return (performance.now() - t) / 500;
+    await placeOrder(db, "08099999999", items(i), { readModel });
+    return performance.now() - t;
   };
+  const median = (xs: number[]) => xs.sort((a, b) => a - b)[Math.floor(xs.length / 2)];
   await backfill(db);
-  const without = await time(false);
+  // Take turns, so a busy moment on the machine slows both kinds of order.
+  const plain: number[] = [], kept: number[] = [];
+  for (let i = 0; i < 500; i++) { plain.push(await time(i, false)); kept.push(await time(i, true)); }
+  const without = median(plain), withModel = median(kept);
+  // The plain orders skipped the read model, so rebuild it, then check that new orders keep it exact.
   await db.query("TRUNCATE dish_sales");
   await backfill(db);
-  const withModel = await time(true);
+  for (let i = 0; i < 100; i++) await placeOrder(db, "08099999999", items(i), { readModel: true });
   report(`per order: ${without.toFixed(2)} ms without the read model, ${withModel.toFixed(2)} ms with it`);
   assert.deepEqual(await salesFromReadModel(db), await salesFromOrders(db));
   assert.ok(withModel > without, `${withModel} vs ${without}`);

@@ -6,7 +6,7 @@ import { run, window } from "./stages.ts";
 
 const report = (s: string) => console.log(`  # ${s}`);
 async function server(env: Record<string, string> = {}) {
-  const port = 20000 + Math.floor(Math.random() * 40000);
+  const port = 20000 + Math.floor(Math.random() * 12000);
   const p = fork(new URL("./server.ts", import.meta.url).pathname, [String(port)], { env: { ...process.env, ...env } });
   await new Promise((ok) => p.once("message", ok));
   return { url: `http://127.0.0.1:${port}/menu`, stop: () => p.kill() };

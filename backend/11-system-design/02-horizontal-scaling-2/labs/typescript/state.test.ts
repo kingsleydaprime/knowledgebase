@@ -6,7 +6,7 @@ import { call, startFleet } from "./fleet.ts";
 import { LIMIT } from "./cart.ts";
 
 const report = (s: string) => console.log(`  # ${s}`);
-const port = () => 20000 + Math.floor(Math.random() * 40000);
+const port = () => 20000 + Math.floor(Math.random() * 12000);
 const DISHES = ["jollof", "egusi", "suya", "moi moi", "dodo", "zobo"];
 
 async function fleet(kind: string) {

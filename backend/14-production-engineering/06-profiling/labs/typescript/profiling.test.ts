@@ -11,7 +11,7 @@ import { relatedDishesIndexed, searchMenu } from "./server.ts";
 const report = (s: string) => console.log(`  # ${s}`);
 const dir = mkdtempSync(join(tmpdir(), "mama-put-prof-"));
 after(() => rmSync(dir, { recursive: true, force: true }));
-const port = () => 20000 + Math.floor(Math.random() * 40000);
+const port = () => 20000 + Math.floor(Math.random() * 12000);
 
 // Start server.ts in its own process with extra Node flags and settings; returns its URL and a stop function.
 async function start(execArgv: string[], env: Record<string, string>) {

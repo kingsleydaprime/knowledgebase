@@ -261,7 +261,6 @@ Pure rules are the inside. [[backend/04-structuring-a-backend/10-hexagonal-and-c
 ## About this lesson
 <!-- bite: e2b755fb-bdd2-4444-ad74-c3ff5c8057a3 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet". It's new; the old note's verified checkout lab is part 2's.
 - **Level:** intermediate to advanced. Backend section 04, part 1 of 2 on hexagonal and clean architecture.
-- **Checked (once run):** the lab asserts 2 jollof cost 350,000 kobo with delivery; 2 jollof and 1 egusi, 500,000 with free delivery; the same with MAMA10, a 50,000 discount, 50,000 delivery back, 500,000 total; 123,457 kobo gives 12,345 off; an unknown code gives 0; and pizza is refused. The picture script works out the same three bills and asserts them.
+- **Checked:** the lab asserts 2 jollof cost 350,000 kobo with delivery; 2 jollof and 1 egusi, 500,000 with free delivery; the same with MAMA10, a 50,000 discount, 50,000 delivery back, 500,000 total; 123,457 kobo gives 12,345 off; an unknown code gives 0; and pizza is refused. The picture script works out the same three bills and asserts them.
 - **History:** split on 2026-12-01 from the August 2026 lesson "Hexagonal & Clean Architecture", which kept its id here; its sections 1 to 3 became this part, with a new pricing lab, and its worked example, costs, names and middle ground became part 2.

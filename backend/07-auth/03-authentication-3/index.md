@@ -292,7 +292,6 @@ Customers log in with passwords and get sessions or tokens. But some callers are
 ## About this lesson
 <!-- bite: 0e58f8a0-b873-4139-aa4b-4774ec211fc6 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Backend section 07, the third of four lessons on authentication.
-- **Checked (once run):** the lab asserts: a token has three parts and `peek` reads `sub`, `role`, `iat` and `exp` with no key; a payload changed to admin, or a token signed with another key, is refused; an `alg: none` admin token is accepted by `verifyTrusting` and refused by `verify`; a token issued at 09:00 is accepted at minute 14 and refused at minute 15, and garbage is refused; replaying a used refresh token returns `reused` and ends the next one. The library-bug history is from published advisories, not from the lab.
+- **Checked:** the lab asserts: a token has three parts and `peek` reads `sub`, `role`, `iat` and `exp` with no key; a payload changed to admin, or a token signed with another key, is refused; an `alg: none` admin token is accepted by `verifyTrusting` and refused by `verify`; a token issued at 09:00 is accepted at minute 14 and refused at minute 15, and garbage is refused; replaying a used refresh token returns `reused` and ends the next one. The library-bug history is from published advisories, not from the lab.
 - **History:** written on 2026-12-01 from the "Token-based authentication (JWT)", "Choosing between session-based and token-based" and "Gotchas" parts of the August 2026 note "Authentication Flows".

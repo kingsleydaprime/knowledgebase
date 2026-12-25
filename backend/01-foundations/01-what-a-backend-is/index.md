@@ -284,7 +284,6 @@ So far our checkout is a function. Nobody can reach it from outside yet. [[backe
 ## About this lesson
 <!-- bite: bcbf7e76-9362-4037-8138-9b7c9961814e -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** beginner. Backend section 01, the first lesson in the subject.
-- **Checked (once run):** the lab asserts that an honest request is charged the same both ways; a request with `total: 1` is charged ₦1 by the trusting checkout and ₦3,000 by the careful one; −5 plates is refused; and every bad line is reported at once.
+- **Checked:** the lab asserts that an honest request is charged the same both ways; a request with `total: 1` is charged ₦1 by the trusting checkout and ₦3,000 by the careful one; −5 plates is refused; and every bad line is reported at once.
 - **History:** rewritten to the course standard on 2026-12-01 from the August 2026 orientation note, with the checkout lab added.

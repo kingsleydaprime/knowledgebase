@@ -263,6 +263,5 @@ Logs tell you what happened to one request. They're a poor way to ask "how many 
 ## About this lesson
 <!-- bite: 63f9a206-5659-4a3c-a786-bdb037e3de77 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Part 1 of 2 on observability, backend section 14.
-- **Checked (once run):** the lab runs the order handler in the test process with 100 orders at once and asserts: as plain text it writes 400 lines and none names the slow order; structured, the slowest "request finished" is the 0042 order, and filtering by its `request_id` gives exactly its five lines in order; an incoming `x-request-id` is sent back and logged; 10 `debug` and 10 `info` calls write 10 lines at `info` and 20 at `debug`; a logged token and card number are replaced by `[redacted]`. Step 6 is the learner's own and isn't in the lab.
+- **Checked:** the lab runs the order handler in the test process with 100 orders at once and asserts: as plain text it writes 400 lines and none names the slow order; structured, the slowest "request finished" is the 0042 order, and filtering by its `request_id` gives exactly its five lines in order; an incoming `x-request-id` is sent back and logged; 10 `debug` and 10 `info` calls write 10 lines at `info` and 20 at `debug`; a logged token and card number are replaced by `[redacted]`. Step 6 is the learner's own and isn't in the lab.

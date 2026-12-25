@@ -334,8 +334,7 @@ But Node has queues that even a free event loop can be stuck behind, and that ev
 ## About this lesson
 <!-- bite: 48b3e048-13ba-49cf-b7c2-18464573d23b -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet". Its code is the earlier lab's, which was run: the 300 ms and 8 ms figures are from that run.
 - **Level:** intermediate. Backend section 01, part 2 of 4 on runtime and concurrency models.
-- **Checked (once run):** the lab asserts that the fastest of ten fast requests takes over 200 ms with the work on the loop, the slowest under 100 ms with it in a worker; and that the worst lag is under 50 ms with nothing running and over 200 ms around a 250 ms block, by the hand-made probe and by `monitorEventLoopDelay`. The p50, p95, p99, slowest and mean in the production picture come from a simulation in `scripts/diagrams/backend_foundations.py`, which asserts them.
+- **Checked:** the lab asserts that the fastest of ten fast requests takes over 200 ms with the work on the loop, the slowest under 100 ms with it in a worker; and that the worst lag is under 50 ms with nothing running and over 200 ms around a 250 ms block, by the hand-made probe and by `monitorEventLoopDelay`. The p50, p95, p99, slowest and mean in the production picture come from a simulation in `scripts/diagrams/backend_foundations.py`, which asserts them.
 - **Correction:** the August 2026 lesson said the unlucky 1% of requests arrive during a block; in that example it's about 4.5% (45 of 990), which is why the p99 moves and the p95 doesn't.
 - **History:** split on 2026-12-01 from sections 4 and 5 of the August 2026 lesson "Runtime and Concurrency Models".

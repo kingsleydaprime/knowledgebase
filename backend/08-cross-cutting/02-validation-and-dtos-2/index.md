@@ -249,7 +249,6 @@ Requests are parsed and responses are shaped. But the API itself reads settings:
 ## About this lesson
 <!-- bite: b5a4e9a5-b974-4df4-991c-ef0d73a959ca -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Backend section 08, part 2 of 2 on validation and DTOs.
-- **Checked (once run):** the lab asserts: the trusting update makes Ada an admin with 99,999,900 kobo; `parseUpdate` refuses `role` and `walletKobo`, and applies a real change while her role stays `customer`; the trusting response has the password hash and `toView` has exactly `id`, `name`, `email`, `memberSince`; after adding `bvn` to the row, the trusting response includes it and the view doesn't. The 2012 GitHub incident is history, not part of the lab.
+- **Checked:** the lab asserts: the trusting update makes Ada an admin with 99,999,900 kobo; `parseUpdate` refuses `role` and `walletKobo`, and applies a real change while her role stays `customer`; the trusting response has the password hash and `toView` has exactly `id`, `name`, `email`, `memberSince`; after adding `bvn` to the row, the trusting response includes it and the view doesn't. The 2012 GitHub incident is history, not part of the lab.
 - **History:** written on 2026-12-01 from the "What a DTO is for" part of the August 2026 note "Validation and DTOs".

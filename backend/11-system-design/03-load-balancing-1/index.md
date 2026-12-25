@@ -278,6 +278,5 @@ Least connections avoids a slow backend, but a backend that has died isn't slow,
 ## About this lesson
 <!-- bite: bdc5b3c6-bf7a-4df3-971a-0de83d7225b4 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Part 1 of 2 on load balancing, backend section 11.
-- **Checked (once run):** the lab runs three kitchens that answer one request at a time in 20, 20 and 200 ms behind `balancer.ts`, in one Node process, with 9 customers placing 10 requests each one after another, and asserts: round robin serves exactly 30, 30, 30 and takes at least 6,000 ms; least connections gives the slow kitchen fewer than 15, finishes in under a third of round robin's time, and has a lower p95. "About 42/42/6 in 900 ms" and the p95s are worked out, not measured. Step 6 is the learner's own and isn't in the lab.
+- **Checked:** the lab runs three kitchens that answer one request at a time in 20, 20 and 200 ms behind `balancer.ts`, in one Node process, with 9 customers placing 10 requests each one after another, and asserts: round robin serves exactly 30, 30, 30 and takes at least 6,000 ms; least connections gives the slow kitchen fewer than 15, finishes in under a third of round robin's time, and has a lower p95. "About 42/42/6 in 900 ms" is worked out; one run on a busy laptop served 45/40/5 in 1,080 ms, with a p95 of 219 ms against round robin's 1,767 ms. Step 6 is the learner's own and isn't in the lab.

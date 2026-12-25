@@ -2,7 +2,7 @@
 
     python3 scripts/diagrams/backend_services.py      # run from the vault root
 
-The lessons' labs haven't been run yet, so the numbers here are the ones the lessons work out from each lab's
+The lessons' labs were run on 2026-12-25, so the numbers here are the ones the lessons work out from each lab's
 settings; each is asserted against those settings. When a lab is run, put its measured numbers here and in the
 lesson together. Output: backend/images/bm-*.svg.
 """

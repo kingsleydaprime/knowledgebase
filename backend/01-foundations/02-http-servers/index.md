@@ -384,7 +384,6 @@ Our middleware can only act *before* the handler. Real frameworks let one piece 
 ## About this lesson
 <!-- bite: b2447f17-6a7b-443a-8d83-e70c3013d075 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** beginner. Backend section 01, lesson 2 of 9.
-- **Checked (once run):** the lab asserts `matchPath` on four cases; order 2 read by path, paid orders by query string, order 3 created from a body with `Location: /orders/3`; 404 for `/menu` and 405 with `Allow: GET, POST`; no token stops the chain before the logger; `[logger, auth]` logs `customer=undefined` and `[auth, logger]` logs `customer=ada`; and a middleware that forgets `next()` leaves the request hanging until a 500 ms timeout.
+- **Checked:** the lab asserts `matchPath` on four cases; order 2 read by path, paid orders by query string, order 3 created from a body with `Location: /orders/3`; 404 for `/menu` and 405 with `Allow: GET, POST`; no token stops the chain before the logger; `[logger, auth]` logs `customer=undefined` and `[auth, logger]` logs `customer=ada`; and a middleware that forgets `next()` leaves the request hanging until a 500 ms timeout.
 - **History:** rewritten to the course standard on 2026-12-01 from the August 2026 note "HTTP Servers — Request Lifecycle, Routing, Middleware", with the lab added; its numbered lifecycle moved to The Request Lifecycle 1, and its event-loop paragraph to Runtime and Concurrency Models 2.

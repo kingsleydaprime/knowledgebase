@@ -161,7 +161,7 @@ Send the 1,000 orders and read the mean, the p50 and the p99 from the histogram.
 
 <details><summary>What you should see</summary>
 
-The mean is about 26 ms, the p50 about 10 ms, and the p99 about 750 ms. The mean is pulled up a little by the slow 2%, not enough to notice; the p99 shows them. If each customer opens 5 pages a visit, a 2% chance of a slow page per page is about a 10% chance per visit. Always graph p50, p95 and p99, never only the mean.
+The mean is about 31 ms, the p50 about 17 ms, and the p99 about 750 ms. The p50 is a guess: the histogram only knows that the middle order took between 10 and 25 ms, so it picks a point in between. The mean is pulled up a little by the slow 2%, not enough to notice; the p99 shows them. If each customer opens 5 pages a visit, a 2% chance of a slow page per page is about a 10% chance per visit. Always graph p50, p95 and p99, never only the mean.
 
 </details>
 
@@ -290,6 +290,5 @@ Metrics say the p99 of orders is 750 ms. They don't say whether the time went in
 ## About this lesson
 <!-- bite: 67d36cb9-8830-4bd1-b2cd-5ab99b6c5ad4 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Part 2 of 2 on observability, backend section 14.
-- **Checked (once run):** the lab sends 1,000 orders to a server in the test process (980 taking 8 to 12 ms, 20 taking 800 ms, 30 answering 500) and asserts: the histogram's mean is under 50 ms, its p50 under 25 ms and its p99 at least 500 ms; `/metrics` has counter and histogram `TYPE` lines, 970 + 30 = 1,000 requests by status and a histogram count of 1,000; labelling 1,000 requests by raw path makes 1,000 series, by route and status 2. "About 26, 10 and 750 ms" are worked out, not measured. Step 5 is the learner's own and isn't in the lab.
+- **Checked:** the lab sends 1,000 orders to a server in the test process (980 taking 8 to 12 ms, 20 taking 800 ms, 30 answering 500) and asserts: the histogram's mean is under 50 ms, its p50 under 25 ms and its p99 at least 500 ms; `/metrics` has counter and histogram `TYPE` lines, 970 + 30 = 1,000 requests by status and a histogram count of 1,000; labelling 1,000 requests by raw path makes 1,000 series, by route and status 2. 31, 17 and 750 ms are from one run; the picture uses exact times of 10 and 800 ms, which give a mean of 26. Step 5 is the learner's own and isn't in the lab.

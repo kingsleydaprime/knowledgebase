@@ -306,6 +306,5 @@ That completes the section: copies of one server sharing work, finding each othe
 ## About this lesson
 <!-- bite: 70207942-d1cd-4b3b-bb72-f227331e6413 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Part 2 of 2 on event-driven architecture, backend section 11.
-- **Checked (once run):** the lab runs against a throwaway PostgreSQL with `pg` 8.23.1 and asserts: one event delivered twice gives 20 points through `awardNaive` and 10 through `awardOnce`, and two simultaneous deliveries to `awardOnce` give 10; status events arriving with seqs 1, 3, 2 leave the naive row on "cooking" and the sequenced row on "delivered"; a version 1 event makes `phone` throw a `TypeError`, and after `upcast` gives 10 points, with data equal to the version 2 event's. Step 7 is the learner's own and isn't in the lab.
+- **Checked:** the lab runs against a throwaway PostgreSQL with `pg` 8.23.1 and asserts: one event delivered twice gives 20 points through `awardNaive` and 10 through `awardOnce`, and two simultaneous deliveries to `awardOnce` give 10; status events arriving with seqs 1, 3, 2 leave the naive row on "cooking" and the sequenced row on "delivered"; a version 1 event makes `phone` throw a `TypeError`, and after `upcast` gives 10 points, with data equal to the version 2 event's. Step 7 is the learner's own and isn't in the lab.

@@ -288,7 +288,6 @@ Sessions need a store that every server checks on every request. There's another
 ## About this lesson
 <!-- bite: 65d68dd4-8401-4ec8-9aca-6932dbc38b80 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Backend section 07, the second of four lessons on authentication.
-- **Checked (once run):** the lab asserts: Bola's id minus one is Ada's; the random id is 32 bytes and the stored key doesn't log in; a quiet session is alive at 29 minutes and refused 30 minutes later; a session used every 20 minutes is refused just past 7 days; logout ends one session, a password change ends all of Ada's and none of Bola's; the cookie has its four flags and `sid=abc=` reads back whole.
+- **Checked:** the lab asserts: Bola's id minus one is Ada's; the random id is 32 bytes and the stored key doesn't log in; a quiet session is alive at 29 minutes and refused 30 minutes later; a session used every 20 minutes is refused just past 7 days; logout ends one session, a password change ends all of Ada's and none of Bola's; the cookie has its four flags and `sid=abc=` reads back whole.
 - **History:** written on 2026-12-01 from the "Session-based authentication" part of the August 2026 note "Authentication Flows".

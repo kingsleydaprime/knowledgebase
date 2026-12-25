@@ -300,8 +300,7 @@ The service throws `SoldOutError`, but the app still needs a `409`, and the bot 
 ## About this lesson
 <!-- bite: 77867bc6-55cf-4f6b-b348-40c27e65b4b7 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet". Its code is the earlier, run lab's, moved to Mama Put's pots and split across this lesson and the next.
 - **Level:** beginner to intermediate. Backend section 04, part 1 of 2 on layers.
-- **Checked (once run):** the lab asserts a 2-plate order on a pot of 1 throws `SoldOutError`; a 2-plate order on a pot of 3 is order 1 and leaves 1; an empty order throws `EmptyOrderError`; and a refused order of 1 jollof and 5 egusi leaves the pots at 3 and 2. The picture script asserts the same pot arithmetic.
+- **Checked:** the lab asserts a 2-plate order on a pot of 1 throws `SoldOutError`; a 2-plate order on a pot of 3 is order 1 and leaves 1; an empty order throws `EmptyOrderError`; and a refused order of 1 jollof and 5 egusi leaves the pots at 3 and 2. The picture script asserts the same pot arithmetic.
 - **Same three jobs, other names:** Spring calls them `@RestController`, `@Service` and `@Repository`; NestJS controller, service and repository; Django views, services and managers; Rails controllers, services and models.
 - **History:** split on 2026-12-01 from the August 2026 lesson "Layers — Controllers, Services, Repositories", which kept its id here; part 2 took its sections on the controller, the caveats and where layers grow.

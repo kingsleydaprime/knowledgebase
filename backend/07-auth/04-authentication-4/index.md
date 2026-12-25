@@ -251,7 +251,6 @@ Every caller can now prove who it is: customers, riders, partners. That's authen
 ## About this lesson
 <!-- bite: a7c723f9-bcb7-4eb0-9d2c-67774fa74c31 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Backend section 07, the last of four lessons on authentication.
-- **Checked (once run):** the lab asserts: the key matches `mp_live_` + 8 hex + `_` + 43 base64url characters and the stored row holds none of the secret; no header and a changed key get 401, the right key without the scope gets 403, the right key with it succeeds and sets `lastUsed`; after rotation at hour 1 both keys work at hour 2 and only the new one at hour 26; a revoked key is refused at once.
+- **Checked:** the lab asserts: the key matches `mp_live_` + 8 hex + `_` + 43 base64url characters and the stored row holds none of the secret; no header and a changed key get 401, the right key without the scope gets 403, the right key with it succeeds and sets `lastUsed`; after rotation at hour 1 both keys work at hour 2 and only the new one at hour 26; a revoked key is refused at once.
 - **History:** written on 2026-12-01 from the "API keys" and "Single Sign-On" parts of the August 2026 note "Authentication Flows"; single sign-on itself is in [[backend/07-auth/07-oauth-1/index|OAuth 1]].

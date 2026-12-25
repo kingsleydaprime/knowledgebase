@@ -276,7 +276,6 @@ Each function here does its own checks. With three endpoints that's fine; with f
 ## About this lesson
 <!-- bite: d3277c4e-c8e4-49d6-9014-1bea0b471eef -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Backend section 07, the first of two lessons on authorization.
-- **Checked (once run):** the lab asserts: with the role-only check Bola reads Ada's order 1 and 50 of 60 numbers; with the ownership check Ada's order and a missing one are both 404, her own is 200, she reads 10, and nobody logged in gets 401; `markReady` gives 401, 403, 404, 200 for the four callers; lists hold 10 for Ada, 25 for kitchen 1 and 50 for an admin. The OWASP ranking is from the OWASP API Security Top 10, not from the lab.
+- **Checked:** the lab asserts: with the role-only check Bola reads Ada's order 1 and 50 of 60 numbers; with the ownership check Ada's order and a missing one are both 404, her own is 200, she reads 10, and nobody logged in gets 401; `markReady` gives 401, 403, 404, 200 for the four callers; lists hold 10 for Ada, 25 for kitchen 1 and 50 for an admin. The OWASP ranking is from the OWASP API Security Top 10, not from the lab.
 - **History:** written on 2026-12-01. The old note "Authorization" (August 2026) kept its id here; its attribute rules, guards and least privilege moved to Authorization 2.

@@ -2,7 +2,7 @@
 
     python3 scripts/diagrams/backend_testing.py      # run from the vault root
 
-The lessons' labs haven't been run yet, so the numbers here are the ones the lessons work out from each lab's
+The lessons' labs were run on 2026-12-25 (all but Load Testing 3), so the numbers here are the ones the lessons work out from each lab's
 settings, asserted against them. When a lab is run, put its measured numbers here and in the lesson together.
 Output: backend/images/bt-*.svg.
 """
@@ -103,9 +103,12 @@ def open_closed():
 
 def stress():
     rates = [20, 40, 60, 80]
-    # p99 at the end of a 4-second step: the queue grows by (rate - capacity) a second, each waits 20 ms per request ahead.
-    p99 = [30, 60] + [round(max(0, r - CAPACITY) * 4 * 1000 / CAPACITY) for r in rates[2:]]
-    assert p99[2] == 800 and p99[3] == 2400
+    # p99 of each 4-second step, measured 2026-12-25. Worked out: the queue grows by (rate - capacity) a second and
+    # each request ahead costs 20 ms; the 80 step starts behind the queue the 60 step left.
+    p99 = [40, 30, 1000, 3500]
+    left = [(r - CAPACITY) * 4 for r in rates[2:]]
+    worked = [left[0] * 1000 / CAPACITY, sum(left) * 1000 / CAPACITY]
+    assert all(abs(m - w) < 0.35 * w for m, w in zip(p99[2:], worked))
     bars('stress', 'Stress in 4-second steps: p99 at the end of each step', [f'{r}/s' for r in rates], p99, ' ms',
          colors=[GREEN, GREEN, ORANGE, RED])
 

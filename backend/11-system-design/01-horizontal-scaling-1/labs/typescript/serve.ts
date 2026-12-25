@@ -1,12 +1,15 @@
 import { createServer } from "node:http";
 
-// About `ms` milliseconds of pure CPU work: the stand-in for what really keeps a process busy (building JSON,
-// rendering, pricing rules). While it runs, this process can't do anything else.
+// `ms` milliseconds of pure CPU work: the stand-in for what really keeps a process busy (building JSON,
+// rendering, pricing rules). While it runs, this process can't do anything else. It counts the CPU time this
+// process has used, not the time on the clock, so a process waiting its turn for a core gets nothing done.
 export function busy(ms: number) {
-  const end = performance.now() + ms;
-  let x = 0;
-  while (performance.now() < end) x += Math.sqrt(x + 1);
-  return x;
+  const start = process.cpuUsage();
+  let used = 0;
+  while (used < ms * 1000) {
+    const { user, system } = process.cpuUsage(start);   // in microseconds
+    used = user + system;
+  }
 }
 
 // One Mama Put server. GET /price does `cpuMs` of work and says which process answered.

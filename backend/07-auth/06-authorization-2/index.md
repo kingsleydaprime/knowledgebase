@@ -272,7 +272,6 @@ Mama Put's own logins and rules are done. But many customers would rather tap "C
 ## About this lesson
 <!-- bite: 8f78c756-4259-46e2-a768-4272cdd7ebec -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Backend section 07, the second of two lessons on authorization.
-- **Checked (once run):** the lab asserts: under the scattered checks Bola may cancel Ada's order and support may refund ₦35,000; the policy's table for Ada's order is exactly ada "read cancel", bola "-", kitchen1 "read", kitchen2 "-", support "read", admin "read refund", and only bola and support differ; the six attribute cases give allowed, refused, refused, allowed, refused, allowed; the guard gives 401, 404, 200, and 403 for the route with no action.
+- **Checked:** the lab asserts: under the scattered checks Bola may cancel Ada's order and support may refund ₦35,000; the policy's table for Ada's order is exactly ada "read cancel", bola "-", kitchen1 "read", kitchen2 "-", support "read", admin "read refund", and only bola and support differ; the six attribute cases give allowed, refused, refused, allowed, refused, allowed; the guard gives 401, 404, 200, and 403 for the route with no action.
 - **History:** written on 2026-12-01 from the "ABAC", "Guards and policies" and "The principle of least privilege" parts of the August 2026 note "Authorization".

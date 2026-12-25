@@ -289,6 +289,5 @@ That completes the section: services that own their data, calls kept few and sha
 ## About this lesson
 <!-- bite: 3083b58d-09a2-4579-9b72-f227c7ee2071 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Backend section 12.
-- **Checked (once run):** the lab runs four stand-in services and three BFFs in the test process, and asserts: `app-bff` makes 3 service calls and sends 229 bytes, `web-bff` 4 calls and 463 bytes, the one-size endpoint 569 bytes; both screens show the total 5,100 while the menu prices add up to 5,600; all four services see customer 7; an unknown screen is a `404` and a stopped payments service a `502`. The byte counts and totals are also worked out and asserted by `scripts/diagrams/backend_services.py`. Step 8 is the learner's own and isn't in the lab.
+- **Checked:** the lab runs four stand-in services and three BFFs in the test process, and asserts: `app-bff` makes 3 service calls and sends 229 bytes, `web-bff` 4 calls and 463 bytes, the one-size endpoint 569 bytes; both screens show the total 5,100 while the menu prices add up to 5,600; all four services see customer 7; an unknown screen is a `404` and a stopped payments service a `502`. The byte counts and totals are also worked out and asserted by `scripts/diagrams/backend_services.py`. Step 8 is the learner's own and isn't in the lab.

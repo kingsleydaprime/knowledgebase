@@ -283,6 +283,5 @@ You've built a sidecar by hand and seen what it takes off the code: retries of s
 ## About this lesson
 <!-- bite: cdbf7d09-59c5-46f5-9cd4-bf9739b8d225 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Backend section 13, part 1 of 2 on service meshes.
-- **Checked (once run):** the lab runs a stand-in menu service and the sidecar in the test process, and asserts: 20 of 100 straight `GET`s fail; through a sidecar with 1 retry none fail, 24 are retried and the menu sees 124; 100 `POST`s through it still fail 20 times with 0 retries; a 3-second call is cut to a `504` after 950–1,500 ms; and every request reaches the menu with an id that's handed back. The counts and times are also worked out and asserted by `scripts/diagrams/backend_cloud.py`. Step 7 is the learner's own and isn't in the lab.
+- **Checked:** the lab runs a stand-in menu service and the sidecar in the test process, and asserts: 20 of 100 straight `GET`s fail; through a sidecar with 1 retry none fail, 24 are retried and the menu sees 124; 100 `POST`s through it still fail 20 times with 0 retries; a 3-second call is cut to a `504` after 950–1,500 ms; and every request reaches the menu with an id that's handed back. The counts and times are also worked out and asserted by `scripts/diagrams/backend_cloud.py`. Step 7 is the learner's own and isn't in the lab.

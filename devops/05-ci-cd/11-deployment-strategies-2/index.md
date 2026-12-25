@@ -268,6 +268,5 @@ Blue-green moves every customer at once and goes back in one step, at the cost o
 ## About this lesson
 <!-- bite: ed572fec-e8a7-43bf-a718-d2b3e1753905 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet". The VPS steps haven't been run either.
 - **Level:** intermediate. DevOps CI/CD, part 2 of 3 on deployment strategies.
-- **Checked (once run):** the lab asserts: a blue-green deploy under traffic fails none and answers no v1 after the first v2; flipping back answers v1 in under 100 ms; a green that answers 500 fails its check, the deploy throws, and every customer answer is a working v1. The peaks of 3, 4 and 6 instances are worked out and asserted by `scripts/diagrams/devops_deploy.py`.
+- **Checked:** the VPS steps haven't been run; the lab asserts: a blue-green deploy under traffic fails none and answers no v1 after the first v2; flipping back answers v1 in under 100 ms; a green that answers 500 fails its check, the deploy throws, and every customer answer is a working v1. The peaks of 3, 4 and 6 instances are worked out and asserted by `scripts/diagrams/devops_deploy.py`.

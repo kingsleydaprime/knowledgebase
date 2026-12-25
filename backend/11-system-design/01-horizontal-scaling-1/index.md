@@ -58,13 +58,16 @@ Create `serve.ts`:
 ```ts
 import { createServer } from "node:http";
 
-// About `ms` milliseconds of pure CPU work: the stand-in for what really keeps a process busy (building JSON,
-// rendering, pricing rules). While it runs, this process can't do anything else.
+// `ms` milliseconds of pure CPU work: the stand-in for what really keeps a process busy (building JSON,
+// rendering, pricing rules). While it runs, this process can't do anything else. It counts the CPU time this
+// process has used, not the time on the clock, so a process waiting its turn for a core gets nothing done.
 export function busy(ms: number) {
-  const end = performance.now() + ms;
-  let x = 0;
-  while (performance.now() < end) x += Math.sqrt(x + 1);
-  return x;
+  const start = process.cpuUsage();
+  let used = 0;
+  while (used < ms * 1000) {
+    const { user, system } = process.cpuUsage(start);   // in microseconds
+    used = user + system;
+  }
 }
 
 // One Mama Put server. GET /price does `cpuMs` of work and says which process answered.
@@ -175,7 +178,7 @@ Run as many copies as the machine has cores, then twice as many.
 
 <details><summary>What you should see</summary>
 
-With 8 copies, about 200 ms. With 16, about the same or a little worse. Once every core is busy, a new process only takes turns on a core another one needed, and switching between them costs a little. Past that point, more copies need more machines.
+With 8 copies, about 200 ms. With 16, about the same: twice the processes, and no faster. Once every core is busy, a new process only takes turns on a core another one needed, and switching between them costs a little. Past that point, more copies need more machines.
 
 </details>
 
@@ -280,6 +283,5 @@ Three copies sharing a port worked because each request stood alone: any copy co
 ## About this lesson
 <!-- bite: ac966c82-cb63-4cd3-a224-f8b61f771f08 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Part 1 of 2 on horizontal scaling, backend section 11.
-- **Checked (once run):** the lab starts copies of `serve.ts`, each spending 20 ms of CPU per request, as child processes sharing one port with `reusePort` (Node 23.1 or later, Linux), sends 60 requests at once on new connections after 5 to warm up, and asserts: one process takes at least 1,200 ms and answers all 60; three processes each answer at least 5 and finish in under 60% of one's time (on a machine with 4 cores or more); twice as many processes as cores is no more than 20% faster than one per core. The "about 1,250, 450 and 200 ms" are worked out, not measured. Step 6 is the learner's own and isn't in the lab.
+- **Checked:** the lab starts copies of `serve.ts`, each spending 20 ms of CPU per request, as child processes sharing one port with `reusePort` (Node 23.1 or later, Linux), sends 60 requests at once on new connections after 5 to warm up, and asserts: one process takes at least 1,200 ms and answers all 60; three processes each answer at least 5 and finish in under 60% of one's time (on a machine with 4 cores or more); twice as many processes as cores (best of 3 each) is no more than 30% faster than one per core. One quiet run on a laptop with 4 cores and 8 threads measured 1,235, 450, 205 and 207 ms; with other programs busy, the times go up. Step 6 is the learner's own and isn't in the lab.

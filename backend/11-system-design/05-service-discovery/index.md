@@ -260,6 +260,5 @@ The first five lessons spread one service over many copies. The next four change
 ## About this lesson
 <!-- bite: 219be856-f972-4cdf-939c-89e5c1635aca -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Backend section 11.
-- **Checked (once run):** the lab runs menu servers and a round-robin balancer in one Node process against a throwaway Redis with `redis` 6.3.1, with a TTL of 3,000 ms and a poll every 500 ms, and asserts: a newly registered instance answers through the balancer within 1,000 ms; a clean stop leaves the list within 100 ms; a crash leaves it between about 1,900 and 3,200 ms; after a crash, at least one request fails and the last failure is within 3,700 ms. "Dozens of failures" is worked out, not measured. Step 6 is the learner's own and isn't in the lab.
+- **Checked:** the lab runs menu servers and a round-robin balancer in one Node process against a throwaway Redis with `redis` 6.3.1, with a TTL of 3,000 ms and a poll every 500 ms, and asserts: a newly registered instance answers through the balancer within 1,000 ms; a clean stop leaves the list within 100 ms; a crash leaves it between about 1,900 and 3,200 ms; after a crash, at least one request fails and the last failure is within 3,700 ms. One run measured 56 failures, the last 2,992 ms after the crash. Step 6 is the learner's own and isn't in the lab.

@@ -297,6 +297,5 @@ The relay here was the simplest possible: a loop that someone calls. A real one 
 ## About this lesson
 <!-- bite: 798a4920-d28b-40fa-8f03-39e4867b8185 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Part 1 of 2 on the outbox, backend section 12.
-- **Checked (once run):** the lab runs against a throwaway PostgreSQL with `pg` 8.23.1 and a stand-in broker, and asserts: 100 dual-write orders crashing between commit and publish on every 10th give 100 orders and 90 events; a dual write with the broker down saves the order and publishes nothing; 20 outbox orders with the broker down all succeed, 0 are published while it's down and all 20 after; 100 outbox orders with the relay crashing after every 10th publish are all heard of, with 110 messages published. Step 7 is the learner's own and isn't in the lab.
+- **Checked:** the lab runs against a throwaway PostgreSQL with `pg` 8.23.1 and a stand-in broker, and asserts: 100 dual-write orders crashing between commit and publish on every 10th give 100 orders and 90 events; a dual write with the broker down saves the order and publishes nothing; 20 outbox orders with the broker down all succeed, 0 are published while it's down and all 20 after; 100 outbox orders with the relay crashing after every 10th publish are all heard of, with 110 messages published. Step 7 is the learner's own and isn't in the lab.

@@ -304,7 +304,6 @@ Layers, folders and DI still leave one question open: the service is handed an `
 ## About this lesson
 <!-- bite: ab3f3cfb-630b-4501-bc21-e1d21d338bb6 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet". It's the earlier, run lab, with Mama Put's names (Ada, Bola, order 7) and one line added that prints the buggy log.
 - **Level:** intermediate. Backend section 04, part 2 of 2 on dependency injection.
-- **Checked (once run):** the lab asserts two requests through the shared field write `bola: viewed order 7` twice; with the user as an argument, and with `AsyncLocalStorage`, one entry each for ada and bola. The picture script replays the same interleaving step by step and asserts the same entries.
+- **Checked:** the lab asserts two requests through the shared field write `bola: viewed order 7` twice; with the user as an argument, and with `AsyncLocalStorage`, one entry each for ada and bola. The picture script replays the same interleaving step by step and asserts the same entries.
 - **History:** split on 2026-12-01 from the August 2026 lesson "Dependency Injection & Wiring": its failure modes, its worked example and its practice task.

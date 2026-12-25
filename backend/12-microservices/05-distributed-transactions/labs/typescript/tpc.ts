@@ -40,8 +40,9 @@ export async function placeAndPay(orders: pg.Pool, payments: pg.Pool, o: Order, 
 }
 
 // What an operator, or a recovering coordinator, sees: transactions prepared and never resolved.
+// The view lists every database on the server, so ask only for this one.
 export async function inDoubt(db: pg.Pool) {
-  const { rows } = await db.query("SELECT gid, prepared FROM pg_prepared_xacts ORDER BY gid");
+  const { rows } = await db.query("SELECT gid, prepared FROM pg_prepared_xacts WHERE database = current_database() ORDER BY gid");
   return rows.map((r) => r.gid as string);
 }
 

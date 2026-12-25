@@ -276,7 +276,6 @@ Try each one before you open the answer.
 ## About this lesson
 <!-- bite: 3169f940-89d5-4174-9972-d88b3a74cd85 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Backend section 08, part 1 of 2 on file uploads.
-- **Checked (once run):** the lab builds file headers byte by byte and asserts: a 1,200 × 900 PNG named `../../etc/cron.d/evil.png` is accepted as `uploads/customers/7/<uuid>.png`, and an 800 × 600 JPEG's size is read; PHP named `photo.jpg`, an SVG named `menu.png`, a 3 MB JPEG and a 64-byte PNG claiming 50,000 × 50,000 all pass the obvious check and are all refused by `checkPhoto`; the bomb would need 10,000,000,000 bytes. Re-encoding isn't in the lab (it needs an image library).
+- **Checked:** the lab builds file headers byte by byte and asserts: a 1,200 × 900 PNG named `../../etc/cron.d/evil.png` is accepted as `uploads/customers/7/<uuid>.png`, and an 800 × 600 JPEG's size is read; PHP named `photo.jpg`, an SVG named `menu.png`, a 3 MB JPEG and a 64-byte PNG claiming 50,000 × 50,000 all pass the obvious check and are all refused by `checkPhoto`; the bomb would need 10,000,000,000 bytes. Re-encoding isn't in the lab (it needs an image library).
 - **History:** rewritten to the course standard on 2026-12-01 from the first half of the August 2026 note "File Uploads".

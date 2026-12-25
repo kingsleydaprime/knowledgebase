@@ -315,7 +315,6 @@ Errors now leave cleanly, without leaking. The next lessons protect the customer
 ## About this lesson
 <!-- bite: 9af2983b-6e05-4dec-a0cd-cf11c3a3a141 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Backend section 08.
-- **Checked (once run):** the lab starts a server inside `handle` and asserts: `/orders/99`, `/orders/1/pay` and `/boom` answer 404, 409 and 500 with one set of fields and a trace id matching the header, where the three hand-written handlers give three shapes; `/menu`, calling a database that never answers with a 300 ms deadline, answers 503 with `Retry-After: 5` in under 1.5 seconds; `/boom`'s response has no `ECONNREFUSED` or `10.0.0.5`, and its log line, found by trace id, is level `error` with the message and stack.
+- **Checked:** the lab starts a server inside `handle` and asserts: `/orders/99`, `/orders/1/pay` and `/boom` answer 404, 409 and 500 with one set of fields and a trace id matching the header, where the three hand-written handlers give three shapes; `/menu`, calling a database that never answers with a 300 ms deadline, answers 503 with `Retry-After: 5` in under 1.5 seconds; `/boom`'s response has no `ECONNREFUSED` or `10.0.0.5`, and its log line, found by trace id, is level `error` with the message and stack.
 - **History:** rewritten to the course standard on 2026-12-01 from the August 2026 note "Error Handling"; the status-code table now lives in REST Resources 2.

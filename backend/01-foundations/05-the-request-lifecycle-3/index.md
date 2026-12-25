@@ -482,7 +482,6 @@ The last row of the symptom table, "one slow route makes every route slow", isn'
 ## About this lesson
 <!-- bite: eea67aea-1c1a-41d7-8d28-65ea77eeeb18 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet". Its tests are the earlier, run lab's, on Mama Put's data.
 - **Level:** intermediate. Backend section 01, part 3 of 3 on the request lifecycle.
-- **Checked (once run):** the lab asserts a placed order's response has no customer or notes and stock drops to 1; Bola's order and a missing one look the same; 401, 404, 405 with `Allow: POST`, 400, 422, 413 and 409 end to end; a 500 with only the request id, its detail in the log; a sane request id kept and a 500-character one replaced; 5 token checks with the limit first and 8 with auth first; a preflight answered 204 in the right order and 401 in the wrong one; 200 then 500 with errors inside the limiter; and 2 series for 20 ids.
+- **Checked:** the lab asserts a placed order's response has no customer or notes and stock drops to 1; Bola's order and a missing one look the same; 401, 404, 405 with `Allow: POST`, 400, 422, 413 and 409 end to end; a 500 with only the request id, its detail in the log; a sane request id kept and a 500-character one replaced; 5 token checks with the limit first and 8 with auth first; a preflight answered 204 in the right order and 401 in the wrong one; 200 then 500 with errors inside the limiter; and 2 series for 20 ids.
 - **History:** split on 2026-12-01 from sections 7 to 10 of the August 2026 lesson "The Request Lifecycle".

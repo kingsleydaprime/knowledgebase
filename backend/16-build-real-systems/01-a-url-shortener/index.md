@@ -191,11 +191,11 @@ Create 2,000 links and send 20,000 redirects with Zipf-like popularity, through 
 
 <details><summary>What you should see</summary>
 
-A hit rate of about 70%, with a cache holding a tenth of the links, because the top 200 links get about 72% of the clicks. The database sees about 6,000 reads instead of 20,000. Size a cache from the traffic's shape: with today's promo taking most clicks, even 50 entries would do well. Links rarely change, so the cache can hold them for a long time; if a link is edited or deleted, delete its cache entry, as in [[backend/09-caching/05-invalidation-1/index|Invalidation 1]].
+A hit rate of about 61%, with a cache holding a tenth of the links. The top 200 links get about 72% of the clicks, so 72% is the best this cache could do. It falls short because it doesn't know which links are the top 200: every rare link that someone clicks takes a place and pushes another one out. The database sees about 7,800 reads instead of 20,000. Size a cache from the traffic's shape: with today's promo taking most clicks, even 50 entries would do well. Links rarely change, so the cache can hold them for a long time; if a link is edited or deleted, delete its cache entry, as in [[backend/09-caching/05-invalidation-1/index|Invalidation 1]].
 
 </details>
 
-![Redirects with skewed popularity: the 200 most clicked of 2,000 links get about 72% of clicks, so a 200-entry cache answers about 70% of redirects](../../images/br-zipf.svg)
+![Redirects with skewed popularity: the 200 most clicked of 2,000 links get about 72% of clicks, so a 200-entry cache answers about 61% of redirects](../../images/br-zipf.svg)
 
 **Done when** the hit rate was above 50%.
 
@@ -206,7 +206,7 @@ Count 1,000 clicks on one link with an `UPDATE` each, then 1,000 through the bat
 
 <details><summary>What you should see</summary>
 
-Per-click `UPDATE`s take tens to a hundred milliseconds in all, and in production each redirect would wait for one, on the same hot row as every other click on today's promo. Batched: about a millisecond for all 1,000, and the total is 2,000, correct. The cost: a crash loses the clicks counted since the last flush, at most one second's worth. For counting clicks, that's a good trade; for money, it wouldn't be. Redirect with `302`, not `301`, or browsers will remember the destination and the clicks will never reach you.
+1,000 per-click `UPDATE`s take about 100 ms in all, and in production each redirect would wait for one, on the same hot row as every other click on today's promo. Batched: about a millisecond for all 1,000, and the total is 2,000, correct. The cost: a crash loses the clicks counted since the last flush, at most one second's worth. For counting clicks, that's a good trade; for money, it wouldn't be. Redirect with `302`, not `301`, or browsers will remember the destination and the clicks will never reach you.
 
 </details>
 
@@ -316,6 +316,5 @@ A shortener loses nothing serious if a click goes uncounted. The next system los
 ## About this lesson
 <!-- bite: 2ff6bb56-0af6-41fc-8dc8-3a646f21416e -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Backend section 16.
-- **Checked (once run):** the lab runs against a throwaway PostgreSQL with `pg` 8.23.1 and asserts: 100,000 sequence ids encode to 100,000 distinct codes that decode back; 100,000 random 5-character codes include at least one collision; only the `https` menu link of five candidates passes `safeUrl`; 20,000 Zipf-like redirects over 2,000 links through a 200-entry cache hit more than half the time; 1,000 batched clicks are more than ten times faster than 1,000 single `UPDATE`s and the total is 2,000. The expected collision count (about 5.5) and the top-200 share (about 72%) were worked out separately; the hit rate isn't measured yet. The design exercise is the learner's own and isn't in the lab.
+- **Checked:** the lab runs against a throwaway PostgreSQL with `pg` 8.23.1 and asserts: 100,000 sequence ids encode to 100,000 distinct codes that decode back; 100,000 random 5-character codes include at least one collision; only the `https` menu link of five candidates passes `safeUrl`; 20,000 Zipf-like redirects over 2,000 links through a 200-entry cache hit more than half the time; 1,000 batched clicks are more than ten times faster than 1,000 single `UPDATE`s and the total is 2,000. The expected collision count (about 5.5) and the top-200 share (about 72%) were worked out separately; the hit rate, 61%, was measured. The design exercise is the learner's own and isn't in the lab.

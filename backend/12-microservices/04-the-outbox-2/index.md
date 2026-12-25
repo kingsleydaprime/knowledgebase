@@ -175,7 +175,7 @@ Fill the outbox with 100 events ("placed" then "paid" for 50 orders), and run tw
 
 <details><summary>What you should see</summary>
 
-No locking: more than 100 published, probably close to 200: both relays read the same unsent rows and both publish them. `SKIP LOCKED`: exactly 100, each id once. But look at the order: some orders likely had "paid" published before "placed", because one relay took the batch with "placed" and the other the batch after it, and finished first.
+No locking: far more than 100 published, 150 and 185 in our two runs: both relays read the same unsent rows and both publish them. `SKIP LOCKED`: exactly 100, each id once. But nothing keeps the order: one relay can take the batch with "placed" while the other takes the batch after it, with "paid", and finishes first. It happened to 0 orders in our two runs, which is what makes it easy to miss in testing.
 
 </details>
 
@@ -321,6 +321,5 @@ The outbox gets an event from one service to another reliably. It doesn't make a
 ## About this lesson
 <!-- bite: 9815876b-a697-47d6-8be0-47c88ba77f8a -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Part 2 of 2 on the outbox, backend section 12.
-- **Checked (once run):** the lab runs against a throwaway PostgreSQL with `pg` 8.23.1 and a stand-in broker, and asserts: two relays without locking publish more than 100 of 100 rows, and with `SKIP LOCKED` exactly 100, each once; of two leader relays, the first publishes 100 and the second gets -1, and after the first's connection closes the second publishes the 10 new rows, with no order's "paid" before its "placed"; a listening relay publishes 10 events an average of under 50 ms after commit; cleanup of rows sent over 7 days ago deletes 100 and leaves the 5 unsent. "Close to 200" and "a few milliseconds" are worked out, not measured. Step 7 is the learner's own and isn't in the lab.
+- **Checked:** the lab runs against a throwaway PostgreSQL with `pg` 8.23.1 and a stand-in broker, and asserts: two relays without locking publish more than 100 of 100 rows, and with `SKIP LOCKED` exactly 100, each once; of two leader relays, the first publishes 100 and the second gets -1, and after the first's connection closes the second publishes the 10 new rows, with no order's "paid" before its "placed"; a listening relay publishes 10 events an average of under 50 ms after commit; cleanup of rows sent over 7 days ago deletes 100 and leaves the 5 unsent. Two runs published 150 and 185 rows with no locking, and took 7.8 and 3.1 ms on average with `NOTIFY`. Step 7 is the learner's own and isn't in the lab.

@@ -2,7 +2,7 @@
 
     python3 scripts/diagrams/backend_ops.py      # run from the vault root
 
-The lessons' labs haven't been run yet. Lesson 04's numbers are exact (its lab is arithmetic on a fixed month,
+The lessons' labs were run on 2026-12-25. Lesson 04's numbers are exact (its lab is arithmetic on a fixed month,
 recomputed here); the others are worked out from each lab's settings and asserted against them.
 Output: backend/images/bo-*.svg.
 """

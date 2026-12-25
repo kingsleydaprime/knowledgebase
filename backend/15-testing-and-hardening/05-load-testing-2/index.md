@@ -28,7 +28,7 @@ After this lesson you will be able to:
 ## Where we stopped
 <!-- bite: ae0cc296-3734-48cc-981f-0fa96475b205 -->
 
-`load.ts` ran one rate at a time. Today `stages.ts` runs several rates in a row, like k6's `ramping-arrival-rate`, and reports each window's p99 and refusals; `server.ts` is the same menu server with an optional `MAX_IN_FLIGHT` limit.
+`load.ts` ran one rate at a time. Today `stages.ts` runs several rates in a row, like k6's `ramping-arrival-rate`, and reports each window's p99 and refusals; `server.ts` is the menu server again, still 50 a second at most, now waiting on a database instead of using the CPU, and with an optional `MAX_IN_FLIGHT` limit.
 
 ## Think of it like this
 <!-- bite: 023797f8-262a-437a-90a5-f4ecd28ce10f -->
@@ -59,20 +59,28 @@ Replace `server.ts`:
 ```ts
 import { createServer } from "node:http";
 
-// The menu server from Load Testing 1 (20 ms of CPU a request, 50 a second at most), with one option:
+// The menu server from Load Testing 1 (50 a second at most), with two changes. The 20 ms is now a wait for the
+// one database connection, not CPU work, so Node stays free to answer the door. And there's one option:
 // MAX_IN_FLIGHT, which answers 503 at once when that many requests are already waiting, instead of queueing them.
-const busy = (ms: number) => { const end = performance.now() + ms; while (performance.now() < end); };
 const limit = Number(process.env.MAX_IN_FLIGHT ?? Infinity);
 let inFlight = 0;
-const server = createServer((_, res) => {
+let lastQuery = Promise.resolve();
+// One connection does one query at a time: each query starts when the one before it ends.
+const query = () => (lastQuery = lastQuery.then(() => new Promise<void>((done) => setTimeout(done, 20))));
+
+const server = createServer(async (_, res) => {
   if (inFlight >= limit) { res.statusCode = 503; res.setHeader("retry-after", "1"); res.end(); return; }
   inFlight++;
-  setImmediate(() => { busy(20); res.end('{"dishes":42}'); inFlight--; });
+  await query();
+  res.end('{"dishes":42}');
+  inFlight--;
 });
 server.listen(Number(process.argv[2]), "127.0.0.1", () => process.send?.("ready"));
 ```
 
 `inFlight` counts requests accepted and not yet answered. With `MAX_IN_FLIGHT`, a request arriving when that many are waiting gets `503` straight away, before any work.
+
+Why did the 20 ms change from CPU work to waiting? Because a server can only refuse people if it's free to speak to them. While Node does CPU work, it can't take in new requests: they wait outside, in the operating system's queue, where `inFlight` can't count them. We ran this same spike against the CPU version with the same limit of 20. `inFlight` never went above 1, and nobody was refused. When the work is CPU, the limit has to sit in front of the server, in the load balancer or gateway.
 
 **Done when** `server.ts` has the limit.
 
@@ -156,7 +164,7 @@ Run 10 a second for 3 seconds, then 150 a second for 2 seconds, then 10 a second
 
 <details><summary>What you should see</summary>
 
-Queueing: nothing refused, a p99 of several seconds during the spike, and still over a second a second or two after it ended. The 200 extra requests have to be worked through at 50 a second, and the normal customers who arrive after the spike wait behind them. Shedding: more than a third refused during the spike, but the ones accepted answered in under half a second, and a second after the spike, the p99 is back to normal. Shedding turns "everyone waits four seconds" into "some get a quick `503`, everyone else is fast", which most customers prefer and which keeps health checks passing.
+Queueing: nothing refused, a p99 of several seconds during the spike, and still over a second three to four seconds after it ended. The 200 extra requests have to be worked through at 50 a second, and the normal customers who arrive after the spike wait behind them. Shedding: about 60% refused during the spike, but the ones accepted answered in under half a second, and a second after the spike, the p99 is back to normal. Shedding turns "everyone waits four seconds" into "some get a quick `503`, everyone else is fast", which most customers prefer and which keeps health checks passing.
 
 </details>
 
@@ -268,6 +276,5 @@ Stress and spikes are minutes long. Some problems need hours to show: a leak tha
 ## About this lesson
 <!-- bite: 70f8db2b-8b82-4824-9f2d-aff55f9dba39 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Part 2 of 3 on load testing, backend section 15.
-- **Checked (once run):** the lab runs the menu server (50 a second) as a child process and asserts: stepping 20, 40, 60, 80 a second for 4 seconds each, the 40 step's p99 is under 150 ms, the 60 step's over 500 ms and the 80 step's higher still; ramping from 10 by 5 a second each second, the p99 first passes 200 ms between 45 and 70 a second; in a spike of 150 a second for 2 seconds, the queueing server refuses none and its p99 a second after the spike is over 1,000 ms, while with `MAX_IN_FLIGHT=20` over 30% are refused during the spike and the p99 a second after is under 100 ms. Step 7 is the learner's own and isn't in the lab.
+- **Checked:** the lab runs the menu server (50 a second) as a child process and asserts: stepping 20, 40, 60, 80 a second for 4 seconds each, the 40 step's p99 is under 150 ms, the 60 step's over 500 ms and the 80 step's higher still; ramping from 10 by 5 a second each second, the p99 first passes 200 ms between 45 and 70 a second; in a spike of 150 a second for 2 seconds, the queueing server refuses none and its p99 a second after the spike is over 1,000 ms, while with `MAX_IN_FLIGHT=20` over 30% are refused during the spike and the p99 a second after is under 100 ms. Step 7 is the learner's own and isn't in the lab.

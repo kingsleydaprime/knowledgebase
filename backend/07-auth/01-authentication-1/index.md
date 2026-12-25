@@ -147,7 +147,7 @@ A salt stops the shortcut, but an attacker can still guess one user at a time. N
 
 <details><summary>What you should see</summary>
 
-Roughly a million SHA-256 guesses a second on one core, against a few dozen scrypt guesses a second: thousands of times fewer. A graphics card multiplies SHA-256 by thousands again, but scrypt asks for 16 MiB of memory per guess, which is what graphics cards are short of.
+Roughly half a million SHA-256 guesses a second on one core, against about 25 scrypt guesses a second: about 20,000 times fewer. A graphics card multiplies SHA-256 by thousands again, but scrypt asks for 16 MiB of memory per guess, which is what graphics cards are short of.
 
 For Ada at login, one scrypt check costs a few tens of milliseconds, which she won't notice. For someone trying a billion guesses, it's the difference between an afternoon and centuries.
 
@@ -267,7 +267,6 @@ Ada's password is now checked without being kept. But she shouldn't send it with
 ## About this lesson
 <!-- bite: a4f99555-b023-4efa-8b19-86aa00c59cbd -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Backend section 07, the first of four lessons on authentication.
-- **Checked (once run):** the lab asserts: the fast hashes for two users with `jollof123` are equal, and an eight-word table cracks both; the two scrypt hashes differ and both check, and `jollof124` fails; scrypt is more than 100 times slower per guess than SHA-256 (the speeds printed depend on the machine); an unknown email and a wrong password get the same words; an N=1024 hash checks and is flagged for rehashing. The 16 MiB figure is scrypt's memory at N=16384 with its default block size 8 (128 × 16384 × 8 bytes), not measured.
+- **Checked:** the lab asserts: the fast hashes for two users with `jollof123` are equal, and an eight-word table cracks both; the two scrypt hashes differ and both check, and `jollof124` fails; scrypt is more than 100 times slower per guess than SHA-256 (the speeds printed depend on the machine); an unknown email and a wrong password get the same words; an N=1024 hash checks and is flagged for rehashing. The 16 MiB figure is scrypt's memory at N=16384 with its default block size 8 (128 × 16384 × 8 bytes), not measured.
 - **History:** written on 2026-12-01. The old note "Authentication Flows" (August 2026) kept its id here; its sessions, tokens and API keys parts moved to the next three lessons.

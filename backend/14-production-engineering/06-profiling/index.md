@@ -164,7 +164,7 @@ Measure event loop delay while running the slow search 5 times, then the search 
 
 <details><summary>What you should see</summary>
 
-The slow search: a maximum delay of tens to hundreds of milliseconds, the time one search holds the thread. Every request arriving during it, even a `/health` check, waited that long. The indexed search: about a millisecond, and the same results. If the probe in Kubernetes 2 had timed out during that delay, the pod would have been taken out for being busy. The fix for CPU work in a Node server is less work (an index, a cache), or moving it off the request path: a worker thread, or a job from section 10.
+The slow search: a maximum delay of tens to hundreds of milliseconds, the time one search holds the thread. Every request arriving during it, even a `/health` check, waited that long. The indexed search: about 18 ms, and the same results. Even that is mostly the meter: it looks every 10 ms, so it reads about 10 ms when nothing is running at all. If the probe in Kubernetes 2 had timed out during that delay, the pod would have been taken out for being busy. The fix for CPU work in a Node server is less work (an index, a cache), or moving it off the request path: a worker thread, or a job from section 10.
 
 </details>
 
@@ -177,7 +177,7 @@ Start the server with `--expose-gc` and `LEAK=1`, send 200 searches, and read th
 
 <details><summary>What you should see</summary>
 
-With the leak, live memory climbs steadily: a few megabytes over 190 requests, about 17 KB a search, for ever. Without it, flat. In production it looks like memory rising in a straight line between deploys and dropping at each restart, a sawtooth. To find what's kept, take two heap snapshots a few minutes apart (`v8.writeHeapSnapshot()` or DevTools' Memory panel) and compare them: the objects whose count only grows, here arrays of search results held by `recent`, point at the code. Caches are the usual cause; give every one a size limit or an expiry.
+With the leak, live memory climbs steadily: a few megabytes over 190 requests, about 21 KB a search, for ever. Without it, flat. In production it looks like memory rising in a straight line between deploys and dropping at each restart, a sawtooth. To find what's kept, take two heap snapshots a few minutes apart (`v8.writeHeapSnapshot()` or DevTools' Memory panel) and compare them: the objects whose count only grows, here arrays of search results held by `recent`, point at the code. Caches are the usual cause; give every one a size limit or an expiry.
 
 </details>
 
@@ -280,6 +280,5 @@ That completes the section: logs, metrics and traces that answer what happened, 
 ## About this lesson
 <!-- bite: 163fc435-a516-48e5-900a-35f04d876cd3 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Backend section 14.
-- **Checked (once run):** the lab runs `server.ts` as a child process and asserts: under `--cpu-prof`, after 10 searches for "dish 1", the related-dishes functions and the built-ins they call take more than half the busy self time; in the test process, the slow search's maximum event loop delay is over 50 ms and the indexed search's is under a fifth of it, with the same results; with `--expose-gc`, 190 requests with `LEAK=1` grow the live heap by more than 1.5 MB, and with `LEAK=0` by less than a tenth of that. "About 17 KB a search" is worked out, not measured. Step 6 is the learner's own and isn't in the lab.
+- **Checked:** the lab runs `server.ts` as a child process and asserts: under `--cpu-prof`, after 10 searches for "dish 1", the related-dishes functions and the built-ins they call take more than half the busy self time; in the test process, the slow search's maximum event loop delay is over 50 ms and the indexed search's is under a fifth of it, with the same results; with `--expose-gc`, 190 requests with `LEAK=1` grow the live heap by more than 1.5 MB, and with `LEAK=0` by less than a tenth of that. Runs measured a maximum delay of 181 to 239 ms against 18 to 26, and 4.0 MB of growth over 190 requests, about 21 KB each. Step 6 is the learner's own and isn't in the lab.

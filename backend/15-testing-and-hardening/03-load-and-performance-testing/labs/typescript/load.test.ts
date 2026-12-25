@@ -9,7 +9,7 @@ const fmt = (s: ReturnType<typeof summary>) =>
   `${s.requests} requests (${s.perSecond.toFixed(0)}/s), errors ${(s.errors * 100).toFixed(0)}%, p50 ${s.p50.toFixed(0)} ms, p95 ${s.p95.toFixed(0)} ms, p99 ${s.p99.toFixed(0)} ms`;
 let server: ChildProcess, url = "";
 before(async () => {
-  const port = 20000 + Math.floor(Math.random() * 40000);
+  const port = 20000 + Math.floor(Math.random() * 12000);
   server = fork(new URL("./server.ts", import.meta.url).pathname, [String(port)]);
   await new Promise((ok) => server.once("message", ok));
   url = `http://127.0.0.1:${port}/menu`;

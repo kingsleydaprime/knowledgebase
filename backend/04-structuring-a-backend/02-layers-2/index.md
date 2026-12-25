@@ -295,7 +295,6 @@ Layers say what the files *do*. They don't say which **folders** to put them in:
 ## About this lesson
 <!-- bite: 70e7e8d6-0620-4579-a8bf-338d151e4bad -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet". The controller and the error mapping are the earlier, run lab's, on Mama Put's data; the queue handler and the 10-plate rule were its practice task.
 - **Level:** beginner to intermediate. Backend section 04, part 2 of 2 on layers.
-- **Checked (once run):** the lab asserts 400, 409 with the dish, and 201 for an empty, a sold-out and a good order; "dead-letter", "retry" and "ack" for the same three through the bot; 422 and "dead-letter" for 11 plates; and an unknown `TypeError` thrown on, not mapped. The picture script works out the same four orders with the same rules, and asserts 1 + 20 = 21 queries.
+- **Checked:** the lab asserts 400, 409 with the dish, and 201 for an empty, a sold-out and a good order; "dead-letter", "retry" and "ack" for the same three through the bot; 422 and "dead-letter" for 11 plates; and an unknown `TypeError` thrown on, not mapped. The picture script works out the same four orders with the same rules, and asserts 1 + 20 = 21 queries.
 - **History:** split on 2026-12-01 from the August 2026 lesson "Layers — Controllers, Services, Repositories": its worked example's controller, its practice task, its caveats and "Where the layers grow".

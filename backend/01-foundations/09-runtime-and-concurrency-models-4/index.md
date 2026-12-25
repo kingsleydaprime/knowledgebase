@@ -278,7 +278,6 @@ That's the end of Foundations. You know what a backend is for, how a request tra
 ## About this lesson
 <!-- bite: bd79334f-7ea4-4eaa-bc03-e0b9ee9b3d72 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet". Its code is the earlier lab's, which was run.
 - **Level:** intermediate. Backend section 01, part 4 of 4 on runtime and concurrency models, and the last lesson in the section.
-- **Checked (once run):** the lab asserts that `Promise.all` over 1,000 calls has 1,000 in flight and `mapLimit` with 10 has 10, taking at least 190 ms for 100; and that a pool of 10 lets at most 10 queries run, gives the first ten a connection at once, makes the last wait at least 170 ms, and averages at least 80 ms. The pool-wait picture's 0 to 180 ms and average of 90 are asserted by `scripts/diagrams/backend_foundations.py`.
+- **Checked:** the lab asserts that `Promise.all` over 1,000 calls has 1,000 in flight and `mapLimit` with 10 has 10, taking at least 190 ms for 100; and that a pool of 10 lets at most 10 queries run, gives the first ten a connection at once, makes the last wait at least 170 ms, and averages at least 80 ms. The pool-wait picture's 0 to 180 ms and average of 90 are asserted by `scripts/diagrams/backend_foundations.py`.
 - **History:** split on 2026-12-01 from sections 8 to 10 of the August 2026 lesson "Runtime and Concurrency Models".

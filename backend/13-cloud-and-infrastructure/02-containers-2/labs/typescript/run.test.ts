@@ -9,7 +9,7 @@ const report = (s: string) => console.log(`  # ${s}`);
 const sleep = (ms: number) => new Promise((z) => setTimeout(z, ms));
 const app = new URL("./app/", import.meta.url).pathname;
 const IMG = `localhost/mama-put-lab:run-${process.pid}`, WRAPPED = `localhost/mama-put-lab:wrapped-${process.pid}`;
-const port = () => String(20000 + Math.floor(Math.random() * 40000));
+const port = () => String(20000 + Math.floor(Math.random() * 12000));
 const containers: string[] = [];
 
 async function start(image: string, env: Record<string, string>, extra: string[] = []) {

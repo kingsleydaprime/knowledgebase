@@ -191,11 +191,11 @@ Time both reads, the median of 5.
 
 <details><summary>What you should see</summary>
 
-From the orders, about 60 to 100 ms: PostgreSQL joins about 200,000 items to their orders and dishes and adds them up. From the read model, about 0.2 ms: it reads 6 rows by their key. That's a few hundred times faster, and the gap grows with every order, because one side reads all of today's items and the other always reads 6 rows.
+From the orders, about 170 ms: PostgreSQL joins about 200,000 items to their orders and dishes and adds them up. From the read model, about 0.4 ms: it reads 6 rows by their key. That's a few hundred times faster, and the gap grows with every order, because one side reads all of today's items and the other always reads 6 rows.
 
 </details>
 
-![Time to draw today's sales screen as orders build up through the day: from the order tables it grows with every order; from the read model it stays flat at about 0.2 ms](../../images/bs-read-time.svg)
+![Time to draw today's sales screen as orders build up through the day: from the order tables it grows with every order; from the read model it stays flat at about 0.4 ms](../../images/bs-read-time.svg)
 
 **Done when** the read model is more than 10 times faster.
 
@@ -206,7 +206,7 @@ Place 500 orders without the read model, then 500 with it, and time each order. 
 
 <details><summary>What you should see</summary>
 
-Each order a little slower with the read model, perhaps 0.6 ms instead of 0.4: one more statement per item. The two screens still match exactly. Because both are in one transaction, there's no moment, and no crash, in which an order is in `orders` but not in `dish_sales`.
+Each order is a little slower with the read model, about 1.9 ms instead of 1.2: one more statement per item. The two screens still match exactly. Because both are in one transaction, there's no moment, and no crash, in which an order is in `orders` but not in `dish_sales`.
 
 </details>
 
@@ -326,6 +326,5 @@ Keeping the read model in the same transaction made it exact, but tied it to the
 ## About this lesson
 <!-- bite: 3d0b41d5-0585-4e16-b94c-2e007edbf6ef -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Part 1 of 2 on CQRS, backend section 11.
-- **Checked (once run):** the lab runs against a throwaway PostgreSQL with `pg` 8.23.1, filled with 100,000 orders placed today and their items (1 to 3 each, about 200,000), and asserts: after a backfill, the read model's screen equals the query on the order tables; the read model's median time is under a tenth of the query's; 500 orders placed with the read model take longer each than 500 without, and the two screens still match; an order whose projection throws isn't saved. The "60 to 100 ms", "0.2 ms" and "0.6 against 0.4 ms" are worked out, not measured. Step 7 is the learner's own and isn't in the lab.
+- **Checked:** the lab runs against a throwaway PostgreSQL with `pg` 8.23.1, filled with 100,000 orders placed today and their items (1 to 3 each, about 200,000), and asserts: after a backfill, the read model's screen equals the query on the order tables; the read model's median time is under a tenth of the query's; the median of 500 orders placed with the read model is slower than the median of 500 without, placed in turns, and the two screens still match; an order whose projection throws isn't saved. The times are from runs on a laptop with other programs running. Step 7 is the learner's own and isn't in the lab.

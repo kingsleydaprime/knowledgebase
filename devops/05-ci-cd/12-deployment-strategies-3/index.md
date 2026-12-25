@@ -239,6 +239,5 @@ You can now measure all five ways of shipping a change and choose between them: 
 ## About this lesson
 <!-- bite: b745169c-519d-4992-bc0d-359f4eb2c52d -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. DevOps CI/CD, part 3 of 3 on deployment strategies.
-- **Checked (once run):** the lab asserts: a 10% canary gets exactly 100 of 1,000 requests; a canary answering 500 has an error rate of 1 after 200 requests, is taken out, and 20 of 1,000 fail in all against 200 of 200 for a full rollout; `new-checkout` is on for 107 of 1,000 users at 10% and 509 at 50%, every one of the 107 among the 509. The same counts, and user-1's bucket of 63, are worked out and asserted by `scripts/diagrams/devops_deploy.py`.
+- **Checked:** the lab asserts: a 10% canary gets exactly 100 of 1,000 requests; a canary answering 500 has an error rate of 1 after 200 requests, is taken out, and 20 of 1,000 fail in all against 200 of 200 for a full rollout; `new-checkout` is on for 107 of 1,000 users at 10% and 509 at 50%, every one of the 107 among the 509. The same counts, and user-1's bucket of 63, are worked out and asserted by `scripts/diagrams/devops_deploy.py`.

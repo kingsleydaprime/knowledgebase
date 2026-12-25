@@ -306,6 +306,5 @@ Promos released at 07:00, retries, reconciliation every night: all of these are 
 ## About this lesson
 <!-- bite: c857768f-9bfe-41b9-8aa5-519b58c8b78c -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Backend section 16.
-- **Checked (once run):** the lab runs the notifier with fake providers and a fake clock and asserts: Ada's order update goes by push only and Bola's by SMS and push; at 23:00 Lagos an order update is sent and a promo deferred, released 0 at night and 1 at 07:05; one event sent twice gives "sent", "duplicate" and 2 deliveries; of 8 promos in a day 5 are sent, and all 8 order updates are; with `sms-a` down the SMS goes via `sms-b`, and with both down it's recorded as failed. The design exercise is the learner's own and isn't in the lab.
+- **Checked:** the lab runs the notifier with fake providers and a fake clock and asserts: Ada's order update goes by push only and Bola's by SMS and push; at 23:00 Lagos an order update is sent and a promo deferred, released 0 at night and 1 at 07:05; one event sent twice gives "sent", "duplicate" and 2 deliveries; of 8 promos in a day 5 are sent, and all 8 order updates are; with `sms-a` down the SMS goes via `sms-b`, and with both down it's recorded as failed. The design exercise is the learner's own and isn't in the lab.

@@ -302,7 +302,6 @@ But handing out one shared object has a trap. When that object is used by many r
 ## About this lesson
 <!-- bite: 1eadd21b-104c-49b3-a8d2-e8995ff8bbe0 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet". It's new; the old note's verified lab is part 2's.
 - **Level:** intermediate. Backend section 04, part 1 of 2 on dependency injection.
-- **Checked (once run):** the lab asserts a fake pot and fake SMS give "placed" and the text "0803 ← Mama Put: 2 jollof is on its way"; a sold-out order sends nothing; two orders of 2 through one `compose()` share a pot of 3 (placed, then sold out); and the service that builds its own `HttpSms` fails without a provider.
+- **Checked:** the lab asserts a fake pot and fake SMS give "placed" and the text "0803 ← Mama Put: 2 jollof is on its way"; a sold-out order sends nothing; two orders of 2 through one `compose()` share a pot of 3 (placed, then sold out); and the service that builds its own `HttpSms` fails without a provider.
 - **History:** split on 2026-12-01 from the August 2026 lesson "Dependency Injection & Wiring", which kept its id here; its sections 1 to 5 became this part, and its failure modes and worked example became part 2.

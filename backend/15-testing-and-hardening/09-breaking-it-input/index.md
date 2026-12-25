@@ -263,6 +263,5 @@ Inputs are checked. The most expensive strange behaviour involves money: a pay b
 ## About this lesson
 <!-- bite: bb8f080d-1b46-4134-9896-e1d0af1b62ad -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Backend section 15.
-- **Checked (once run):** the lab runs both versions in the test process and asserts the status codes listed in Step 2 for each of the eleven inputs, for the trusting and the careful version. Step 4 is the learner's own and isn't in the lab.
+- **Checked:** the lab runs both versions in the test process and asserts the status codes listed in Step 2 for each of the eleven inputs, for the trusting and the careful version. Step 4 is the learner's own and isn't in the lab.

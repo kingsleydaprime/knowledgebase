@@ -297,7 +297,6 @@ The onion says *how* stages run. But three of Mama Put's four bad weeks (the pas
 ## About this lesson
 <!-- bite: 95b1723a-c4f4-433f-8604-1d61700129e6 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet". Its `compose` is the one from the earlier lab, which was run and passed.
 - **Level:** beginner to intermediate. Backend section 01, part 1 of 3 on the request lifecycle.
-- **Checked (once run):** the lab asserts the trace `timing in, auth in, handler, auth out, timing out`; with a throw, `auth in, timing out (finally), caught: boom`, and the failed request still timed; an error with nothing to catch it escapes the stack; and `next()` called twice is refused.
+- **Checked:** the lab asserts the trace `timing in, auth in, handler, auth out, timing out`; with a throw, `auth in, timing out (finally), caught: boom`, and the failed request still timed; an error with nothing to catch it escapes the stack; and `next()` called twice is refused.
 - **History:** split on 2026-12-01 from the August 2026 lesson "The Request Lifecycle" (about 7,900 words), which kept its id here; parts 2 and 3 took its sections on stages 4 to 9.

@@ -305,7 +305,6 @@ That's the end of section 08: every request is parsed, every response shaped, se
 ## About this lesson
 <!-- bite: 228a48cf-bac1-4561-a694-d7fe7da38b87 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Backend section 08, part 2 of 2 on file uploads.
-- **Checked (once run):** the lab asserts: a URL signed for customer 7's key, 2 MB, `image/jpeg` and 5 minutes stores a 1.5 MB JPEG; changing the key to customer 8 or the limit to 5 GB breaks the signature; with the real URL, 5 GB is "more than the 2,097,152 allowed", HTML isn't `image/jpeg`, and 6 minutes later it has expired; a checked JPEG is served `inline` and a hostile name becomes `___script_alert_1___script_.html` as an attachment. The 8.4-second upload time is worked out (2 MB at 2 Mbit/s) and asserted by the diagram script.
+- **Checked:** the lab asserts: a URL signed for customer 7's key, 2 MB, `image/jpeg` and 5 minutes stores a 1.5 MB JPEG; changing the key to customer 8 or the limit to 5 GB breaks the signature; with the real URL, 5 GB is "more than the 2,097,152 allowed", HTML isn't `image/jpeg`, and 6 minutes later it has expired; a checked JPEG is served `inline` and a hostile name becomes `___script_alert_1___script_.html` as an attachment. The 8.4-second upload time is worked out (2 MB at 2 Mbit/s) and asserted by the diagram script.
 - **History:** written on 2026-12-01 from the second half of the August 2026 note "File Uploads".

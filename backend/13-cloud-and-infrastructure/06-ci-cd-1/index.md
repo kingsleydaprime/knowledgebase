@@ -263,6 +263,5 @@ The pipeline produces a tested image for every change. Deploying it is where thi
 ## About this lesson
 <!-- bite: 3c18c6ce-58ca-4509-9a59-9586fe2f99ca -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Part 1 of 2 on CI/CD, backend section 13.
-- **Checked (once run):** the lab copies `project/` to temporary folders and runs `ci.sh` in each against a throwaway PostgreSQL, and asserts: the project as it is exits 0; with `portions < 0`, it exits non-zero and the output names "zero portions is refused"; with a `test.only`, it exits non-zero before the tests start. The workflow itself isn't run by the lab: it runs when the project is pushed to GitHub. Step 6 is the learner's own and isn't in the lab.
+- **Checked:** the lab copies `project/` to temporary folders and runs `ci.sh` in each against a throwaway PostgreSQL, and asserts: the project as it is exits 0; with `portions < 0`, it exits non-zero and the output names "zero portions is refused"; with a `test.only`, it exits non-zero before the tests start. The workflow itself isn't run by the lab: it runs when the project is pushed to GitHub. Step 6 is the learner's own and isn't in the lab.

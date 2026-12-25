@@ -315,6 +315,5 @@ Every system so far answers when asked, or acts on a timer. The last one keeps a
 ## About this lesson
 <!-- bite: ce2c29df-f35d-4249-a622-dd7f2771ff3d -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Backend section 16.
-- **Checked (once run):** the lab asserts: timers in 3 copies give 36 runs in an hour of a 5-minute job, where 3 copies ticking at once give 12, at most 1 per slot; after an outage from 10:00 to 10:32 one tick runs the 10:30 slot with 6 folded in and sets the next for 10:35; a run from 10:00 to 10:01:30 makes the 10:01 slot "skipped: still running" and 10:02 claimed; a silent claim at 10:00 with a 5-minute lease makes 4 slots skipped, `b` claim at 10:05, and `a`'s late finish leaves `b`'s lease until 10:10. The design exercise is the learner's own and isn't in the lab.
+- **Checked:** the lab asserts: timers in 3 copies give 36 runs in an hour of a 5-minute job, where 3 copies ticking at once give 12, at most 1 per slot; after an outage from 10:00 to 10:32 one tick runs the 10:30 slot with 6 folded in and sets the next for 10:35; a run from 10:00 to 10:01:30 makes the 10:01 slot "skipped: still running" and 10:02 claimed; a silent claim at 10:00 with a 5-minute lease makes 4 slots skipped, `b` claim at 10:05, and `a`'s late finish leaves `b`'s lease until 10:10. The design exercise is the learner's own and isn't in the lab.

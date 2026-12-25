@@ -262,6 +262,5 @@ Logs, metrics and traces tell you what the service is doing. They don't say whet
 ## About this lesson
 <!-- bite: ce8abab8-39af-4f2b-9ce2-a2cf491ef038 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Backend section 14.
-- **Checked (once run):** the lab runs a gateway, orders and payments as servers in the test process and asserts: one order gives 7 spans in 3 services with one trace id, one root and no orphans; `slowestStep` is "card provider charge" at 400 ms or more; without propagation from orders to payments, one order gives 2 trace ids; 100 orders sampled 1 in 10 keep between 2 and 25 traces, each with 7 spans; the header matches the W3C shape. "About 10 traces" is worked out, not measured. Step 6 is the learner's own and isn't in the lab.
+- **Checked:** the lab runs a gateway, orders and payments as servers in the test process and asserts: one order gives 7 spans in 3 services with one trace id, one root and no orphans; `slowestStep` is "card provider charge" at 400 ms or more; without propagation from orders to payments, one order gives 2 trace ids; 100 orders sampled 1 in 10 keep between 2 and 25 traces, each with 7 spans; the header matches the W3C shape. One run kept 14 traces. Step 6 is the learner's own and isn't in the lab.

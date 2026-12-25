@@ -288,7 +288,6 @@ You can count the folders a change opens, point to the composition root, write t
 ## About this lesson
 <!-- bite: 79a769cd-2c40-4049-9562-c044026d52f2 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet". It's new; the framework labs in parts 2 to 4 were run.
 - **Level:** beginner to intermediate. Backend section 04, part 1 of 4 on organising by layer or by feature.
-- **Checked (once run):** the lab asserts the discount change opens 5 folders by layer and only `features/orders` by feature; a feature importing another's `index.ts`, its own repository and `shared/db.ts` gives no violations; a reach into `customers.repository.ts` gives one; and `shared/` importing a feature's `index.ts` gives one. The picture script asserts the same 5-against-1 count.
+- **Checked:** the lab asserts the discount change opens 5 folders by layer and only `features/orders` by feature; a feature importing another's `index.ts`, its own repository and `shared/db.ts` gives no violations; a reach into `customers.repository.ts` gives one; and `shared/` importing a feature's `index.ts` gives one. The picture script asserts the same 5-against-1 count.
 - **History:** split on 2026-12-01 from the August 2026 lesson "Organising by Layer vs by Feature" (about 6,700 words), which kept its id here; its sections 1 to 5 and 13 became this part, switched to Mama Put's features, and its framework sections became parts 2 to 4.

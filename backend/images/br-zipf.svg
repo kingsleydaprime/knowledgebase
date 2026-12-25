@@ -17,5 +17,5 @@
 <text x="72.0" y="139.0" font-size="10.5" fill="#4b5563" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">50%</text>
 <text x="72.0" y="54.0" font-size="10.5" fill="#4b5563" text-anchor="end" font-weight="normal" font-family="system-ui, sans-serif">100%</text>
 <text x="370.0" y="256.0" font-size="11.5" fill="#4b5563" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">links, most clicked first</text>
-<text x="360.0" y="22.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">A 200-entry cache answers about 70% of redirects</text>
+<text x="360.0" y="22.0" font-size="12.5" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">A 200-entry cache answers about 61% of redirects</text>
 </svg>

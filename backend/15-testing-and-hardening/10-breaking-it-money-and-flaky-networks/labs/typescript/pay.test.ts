@@ -73,6 +73,7 @@ test("the connection drops after the charge started: stopping leaves money taken
 test("a client that sends its headers too slowly is cut off after 2 seconds", async () => {
   const a = await start({ idempotent: true, stopOnDisconnect: false });
   const sock = connect(a.port, "127.0.0.1");
+  sock.on("error", () => {});   // our next write can land just after the server hangs up
   const t = performance.now();
   sock.write("POST /orders/1/pay HTTP/1.1\r\nHost: x\r\n");   // and then nothing more
   const keepAlive = setInterval(() => sock.write("X-Slow: 1\r\n"), 500);

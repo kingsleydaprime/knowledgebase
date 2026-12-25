@@ -15,8 +15,11 @@ function push(edit: (dir: string) => void = () => {}) {
   dirs.push(d);
   cpSync(new URL("./project/", import.meta.url).pathname, d, { recursive: true });
   edit(d);
-  const r = spawnSync("sh", ["ci.sh"], { cwd: d, encoding: "utf8" });
-  return { code: r.status, out: r.stdout + r.stderr };
+  // Inside a test run, Node sets NODE_TEST_CONTEXT. Passed on, it makes the project's own `node --test` exit 0
+  // even when a test fails, so take it out: a real pipeline doesn't have it.
+  const { NODE_TEST_CONTEXT, ...env } = process.env;
+  const r = spawnSync("sh", ["ci.sh"], { cwd: d, encoding: "utf8", env });
+  return { code: r.status, stdout: r.stdout, out: r.stdout + r.stderr };
 }
 const change = (file: string, from: string, to: string) => (d: string) => {
   const p = join(d, file);
@@ -27,7 +30,7 @@ const change = (file: string, from: string, to: string) => (d: string) => {
 
 test("the project as it is: every check passes", () => {
   const r = push();
-  report(`clean push: exit ${r.code}; last line "${r.out.trim().split("\n").at(-1)}"`);
+  report(`clean push: exit ${r.code}; last line "${r.stdout.trim().split("\n").at(-1)}"`);
   assert.equal(r.code, 0);
 });
 

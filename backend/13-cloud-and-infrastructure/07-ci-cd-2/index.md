@@ -257,6 +257,5 @@ Mama Put can now be built, tested, packed and deployed without anyone noticing. 
 ## About this lesson
 <!-- bite: 09675567-8fc5-4ad0-b588-2afbc86055b3 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Part 2 of 2 on CI/CD, backend section 13.
-- **Checked (once run):** the lab runs against a throwaway PostgreSQL with `pg` 8.23.1, with 200 orders placed by `v1` first, and asserts: after the one-step rename, `v1` beside `v4` gives at least 300 errors; after each of expand, backfill and relax, the old and new release together give 0 errors and 0 reads without a phone, and so does `v4` alone after contract; after expand and backfill, `v3` beside `v2` gives 0 and 0; after expand without backfill, `v2` beside `v3` gives 0 errors and at least 200 reads without a phone. Step 6 is the learner's own and isn't in the lab.
+- **Checked:** the lab runs against a throwaway PostgreSQL with `pg` 8.23.1, with 200 orders placed by `v1` first, and asserts: after the one-step rename, `v1` beside `v4` gives at least 300 errors; after each of expand, backfill and relax, the old and new release together give 0 errors and 0 reads without a phone, and so does `v4` alone after contract; after expand and backfill, `v3` beside `v2` gives 0 and 0; after expand without backfill, `v2` beside `v3` gives 0 errors and at least 200 reads without a phone. Step 6 is the learner's own and isn't in the lab.

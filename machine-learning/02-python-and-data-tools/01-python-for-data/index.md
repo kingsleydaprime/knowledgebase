@@ -359,6 +359,5 @@ Lists count from 0, and a slice `[start:stop]` stops before `stop`. Comprehensio
 ## About this lesson
 <!-- bite: 346ca65e-9602-44e4-acc6-af49bfbdfadb -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 
 **Level:** Beginner. Lesson 1 of section 02. **Covers:** lists, indexes and negative indexes, slicing, list and dictionary comprehensions, `zip`, `enumerate`, unpacking, f-strings, `/`, `//` and `%`, truthiness, type hints, and the look–change–look workflow. Rewritten on 2026-12-03 from an older note (which also covered the environment, now in Setting Up Your Workspace) to the course standard, on Mama Put's first week. **Checked:** the week's numbers (459, 65.6, the takings and the pots) are asserted by `scripts/diagrams/ml_data_tools.py`. **Lab:** `first_week.py` is in `labs/python/` beside this lesson ([on GitHub](https://github.com/kingsleydaprime/knowledgebase/tree/main/machine-learning/02-python-and-data-tools/01-python-for-data/labs/python)); `python3 labs/run.py python-for-data` runs it and checks this page still shows the same code.

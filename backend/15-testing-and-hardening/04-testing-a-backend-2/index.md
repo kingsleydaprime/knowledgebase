@@ -266,6 +266,5 @@ Single requests are now tested at any time and as any caller. [[backend/15-testi
 ## About this lesson
 <!-- bite: 22a62d68-8a29-48aa-8465-f96586dd741f -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Part 2 of 2 on testing a backend, backend section 15. Its sections on time, auth, flakiness and what not to test come from the earlier single "Testing a Backend" lesson.
-- **Checked (once run):** the lab asserts, with a fake clock: a reset link redeems at 59:59 and not at 60:00, and only once; at 23:30 UTC on 30 November, the Lagos check calls an order from 23:10 UTC today and one from 20:00 UTC not, while the UTC check calls both today; and, against `GET /orders/:id`, the owner gets `200` and no token `401` from both versions, and another customer's order gives `200` without the owner check and `404` with it. Step 7 is the learner's own and isn't in the lab.
+- **Checked:** the lab asserts, with a fake clock: a reset link redeems at 59:59 and not at 60:00, and only once; at 23:30 UTC on 30 November, the Lagos check calls an order from 23:10 UTC today and one from 20:00 UTC not, while the UTC check calls both today; and, against `GET /orders/:id`, the owner gets `200` and no token `401` from both versions, and another customer's order gives `200` without the owner check and `404` with it. Step 7 is the learner's own and isn't in the lab.

@@ -117,8 +117,9 @@ export async function placeAndPay(orders: pg.Pool, payments: pg.Pool, o: Order, 
 }
 
 // What an operator, or a recovering coordinator, sees: transactions prepared and never resolved.
+// The view lists every database on the server, so ask only for this one.
 export async function inDoubt(db: pg.Pool) {
-  const { rows } = await db.query("SELECT gid, prepared FROM pg_prepared_xacts ORDER BY gid");
+  const { rows } = await db.query("SELECT gid, prepared FROM pg_prepared_xacts WHERE database = current_database() ORDER BY gid");
   return rows.map((r) => r.gid as string);
 }
 
@@ -176,7 +177,7 @@ Place 100 orders with 2PC and 100 with two plain commits, and compare the time e
 
 <details><summary>What you should see</summary>
 
-2PC is slower per order, by the extra round trips: a prepare and a commit to each database instead of one commit each. Here, on one machine with durability off, the difference is small. On real servers, each prepare is also a write to disk that must finish before the promise counts, and every participant waits for the slowest.
+2PC is slower per order, by the extra round trips: a prepare and a commit to each database instead of one commit each. Here, on one machine with durability off, we measured 0.87 ms against 0.26: about three times as long, but still under a millisecond. On real servers, each prepare is also a write to disk that must finish before the promise counts, and every participant waits for the slowest.
 
 </details>
 
@@ -205,7 +206,7 @@ On your own, without the lab: write the SQL an operator would run to find in-dou
 
 <details><summary>What you should see</summary>
 
-`SELECT gid, prepared, database FROM pg_prepared_xacts WHERE prepared < now() - interval '5 minutes';` run on each database. Both prepared: commit both, since every participant promised and the coordinator might have decided to commit. Only orders prepared: roll it back, since payments never promised, so the coordinator can't have decided to commit. Orders committed and payments prepared: commit payments, since a commit was clearly decided. The rule is the protocol's own: if any half committed, commit the rest; if any half didn't prepare, roll back the rest; if all prepared and none decided, the coordinator's log says, and without it, committing is the usual choice.
+`SELECT gid, prepared, database FROM pg_prepared_xacts WHERE prepared < now() - interval '5 minutes';` run on each server: the view lists every database on it. Both prepared: commit both, since every participant promised and the coordinator might have decided to commit. Only orders prepared: roll it back, since payments never promised, so the coordinator can't have decided to commit. Orders committed and payments prepared: commit payments, since a commit was clearly decided. The rule is the protocol's own: if any half committed, commit the rest; if any half didn't prepare, roll back the rest; if all prepared and none decided, the coordinator's log says, and without it, committing is the usual choice.
 
 </details>
 
@@ -291,6 +292,5 @@ Try each one before you open the answer.
 ## About this lesson
 <!-- bite: 0877eb86-6c41-4cb7-a6fc-8356cc834358 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Backend section 12.
-- **Checked (once run):** the lab runs against a throwaway PostgreSQL with `max_prepared_transactions = 10` and `pg` 8.23.1, with an `orders` and a `payments` database, and asserts: a ₦30 order from a ₦100 wallet commits in both, and a ₦30 order from a ₦10 wallet leaves no order and the wallet unchanged; with the coordinator stopped after both prepares, `pg_prepared_xacts` lists `order-3-orders` and `order-3-payments`, the order isn't visible, and an update to the same wallet fails on a 500 ms lock timeout, and committing both prepared transactions makes the order visible and the wallet ₦80; 100 orders take longer each with 2PC than with two plain commits. Step 7 is the learner's own and isn't in the lab.
+- **Checked:** the lab runs against a throwaway PostgreSQL with `max_prepared_transactions = 10` and `pg` 8.23.1, with an `orders` and a `payments` database, and asserts: a ₦30 order from a ₦100 wallet commits in both, and a ₦30 order from a ₦10 wallet leaves no order and the wallet unchanged; with the coordinator stopped after both prepares, `pg_prepared_xacts` lists `order-3-orders` and `order-3-payments`, the order isn't visible, and an update to the same wallet fails on a 500 ms lock timeout, and committing both prepared transactions makes the order visible and the wallet ₦80; 100 orders take longer each with 2PC than with two plain commits. Step 7 is the learner's own and isn't in the lab.

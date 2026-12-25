@@ -348,7 +348,6 @@ Each stage is now honest on its own. But Mama Put's other two bad-week problems,
 ## About this lesson
 <!-- bite: d085099c-459d-4ead-976a-1d22ae8ef0d7 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet". Its code is the earlier, run lab's, with the shop's products changed to Mama Put's dishes and plates.
 - **Level:** intermediate. Backend section 01, part 2 of 3 on the request lifecycle.
-- **Checked (once run):** the lab asserts the parser's output and its issues for unknown fields, a bad dish with 1.5 plates, plates as a string, and an array; `findById("o2")` returns Bola's order while `findOwned` returns nothing for Bola's and for a missing one; `GET /me`'s shape has no hash and the order's has no notes; and `toHttp` gives 422, 401 with `WWW-Authenticate`, 404, 409, and a bare 500 with the request id.
+- **Checked:** the lab asserts the parser's output and its issues for unknown fields, a bad dish with 1.5 plates, plates as a string, and an array; `findById("o2")` returns Bola's order while `findOwned` returns nothing for Bola's and for a missing one; `GET /me`'s shape has no hash and the order's has no notes; and `toHttp` gives 422, 401 with `WWW-Authenticate`, 404, 409, and a bare 500 with the request id.
 - **History:** split on 2026-12-01 from sections 4 to 6 of the August 2026 lesson "The Request Lifecycle".

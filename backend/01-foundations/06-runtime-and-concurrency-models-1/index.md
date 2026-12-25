@@ -282,8 +282,7 @@ That was the Java service's bad day. The Node API's bad day was the opposite: pl
 ## About this lesson
 <!-- bite: 1183afaf-8aa7-4a92-a836-7968ac5d4718 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Backend section 01, part 1 of 4 on runtime and concurrency models.
-- **Checked (once run):** the lab asserts Little's law at 15, 300 and 75 threads; a pool of 200 at 2 s finishing 100 a second, so the line grows by 50 a second and reaches 500 after 10 seconds; and a pool of 400 keeping up at 2 s but falling behind by about 17 a second at 3 s. The pictures' numbers are asserted by `scripts/diagrams/backend_foundations.py`.
+- **Checked:** the lab asserts Little's law at 15, 300 and 75 threads; a pool of 200 at 2 s finishing 100 a second, so the line grows by 50 a second and reaches 500 after 10 seconds; and a pool of 400 keeping up at 2 s but falling behind by about 17 a second at 3 s. The pictures' numbers are asserted by `scripts/diagrams/backend_foundations.py`.
 - **Correction:** the August 2026 lesson said the line grows by 100 a second; it's 50 (200 threads at 2 s finish 100 a second, and 150 arrive).
 - **History:** split on 2026-12-01 from the August 2026 lesson "Runtime and Concurrency Models" (about 6,700 words), which kept its id here.

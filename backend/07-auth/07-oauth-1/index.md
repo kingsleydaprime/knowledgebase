@@ -319,7 +319,6 @@ That's the flow as the standard describes it, and it's the same everywhere. Real
 ## About this lesson
 <!-- bite: 878bcdef-6aa6-4c40-a52a-a3d125c27f59 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** advanced. Backend section 07, the first of three lessons on OAuth.
-- **Checked (once run):** the lab asserts: the full flow returns Ada's `sub`, email and `email_verified`; Tunde's callback in Ada's browser, and a callback with no pending login, are refused for state; a stolen code without the verifier and a reused code both get `invalid_grant`; a redirect address with a trailing slash is refused; a token for `chop-chop` is refused by Mama Put as "made for another app", and by Chop Chop after 301 seconds as "expired".
+- **Checked:** the lab asserts: the full flow returns Ada's `sub`, email and `email_verified`; Tunde's callback in Ada's browser, and a callback with no pending login, are refused for state; a stolen code without the verifier and a reused code both get `invalid_grant`; a redirect address with a trailing slash is refused; a token for `chop-chop` is refused by Mama Put as "made for another app", and by Chop Chop after 301 seconds as "expired".
 - **History:** written on 2026-12-01. The old note "OAuth Provider Integrations" (August 2026) kept its id here, with its "same everywhere" part; the OAuth and single sign-on parts of "Authentication Flows" moved here too. Its provider differences are in OAuth 2 and its account linking in OAuth 3.

@@ -193,7 +193,7 @@ Open a raw connection, send the start of a request, then one more header line ev
 
 <details><summary>What you should see</summary>
 
-About 2 seconds: `headersTimeout`. Without it, a few hundred such connections can tie up a server's file descriptors and memory. Node's defaults (60 seconds for headers, 5 minutes for the request) are generous; set them to what your slowest real customer needs, and put a reverse proxy such as nginx in front, which also buffers slow uploads before they reach Node.
+About 2.5 seconds: `headersTimeout` is 2 seconds, and our server looks for late connections every half second. Without it, a few hundred such connections can tie up a server's file descriptors and memory. Node's defaults (60 seconds for headers, 5 minutes for the request) are generous; set them to what your slowest real customer needs, and put a reverse proxy such as nginx in front, which also buffers slow uploads before they reach Node.
 
 </details>
 
@@ -294,6 +294,5 @@ The last lesson of the section tests what nobody clicks: the emails that must go
 ## About this lesson
 <!-- bite: de4bc295-0740-4c9c-b20e-63633a278bad -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Backend section 15.
-- **Checked (once run):** the lab runs the payment API in the test process against a throwaway PostgreSQL with `pg` 8.23.1 and a stand-in provider (200 ms a charge), and asserts: two simultaneous payments for one order make 2 charges without a key and 1 with the same key, both answering paid; a repeat 50 ms into a payment makes no second charge and answers paid as a repeat; a connection aborted 50 ms in leaves 1 charge and an unpaid order when the server stops on disconnect, and 1 charge and a paid order when it carries on; a connection sending a header line every 500 ms is closed by the server between 1.5 and 4 seconds after it started. Step 7 is the learner's own and isn't in the lab.
+- **Checked:** the lab runs the payment API in the test process against a throwaway PostgreSQL with `pg` 8.23.1 and a stand-in provider (200 ms a charge), and asserts: two simultaneous payments for one order make 2 charges without a key and 1 with the same key, both answering paid; a repeat 50 ms into a payment makes no second charge and answers paid as a repeat; a connection aborted 50 ms in leaves 1 charge and an unpaid order when the server stops on disconnect, and 1 charge and a paid order when it carries on; a connection sending a header line every 500 ms is closed by the server between 1.5 and 4 seconds after it started. Step 7 is the learner's own and isn't in the lab.

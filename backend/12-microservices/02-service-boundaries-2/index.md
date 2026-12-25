@@ -302,6 +302,5 @@ Once services are split, a change often has to reach more than one: an order sav
 ## About this lesson
 <!-- bite: 5bd88f0b-5c96-44bc-90f0-ef0862c8ed6a -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Part 2 of 2 on service boundaries, backend section 12.
-- **Checked (once run):** the lab runs four stand-in services in the test process at 15 ms a call and asserts: the chatty page makes 7 calls and takes at least 105 ms; the coarse and parallel page makes 4 calls, takes under 55 ms and is identical; with payments down the parallel page fails and the degrading page shows "unknown" with all four dish names; with orders down every version fails. "About 110 and 32 ms" and the availability figures are worked out, not measured. Step 7 is the learner's own and isn't in the lab.
+- **Checked:** the lab runs four stand-in services in the test process at 15 ms a call and asserts: the chatty page makes 7 calls and takes at least 105 ms; the coarse and parallel page makes 4 calls, takes under 55 ms and is identical; with payments down the parallel page fails and the degrading page shows "unknown" with all four dish names; with orders down every version fails. One run measured 122 and 36 ms, the best of 5; the availability figures are worked out. Step 7 is the learner's own and isn't in the lab.

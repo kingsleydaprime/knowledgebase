@@ -258,6 +258,5 @@ Recreate stops first, so customers get errors for the whole boot time. Rolling s
 ## About this lesson
 <!-- bite: 44374498-ebc6-41a5-a359-cd83ec6b27cf -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. DevOps CI/CD, part 1 of 3 on deployment strategies.
-- **Checked (once run):** the lab runs 3 instances, the proxy and a customer every 20 ms in one process, and asserts: recreate with a 1-second boot fails 30–70 requests and ends on v2; rolling fails none, answers v1 after the first v2, takes 2.9–4 seconds and ends on v2. The 50 requests, the 3 seconds and the peaks of 3 and 4 instances are worked out and asserted by `scripts/diagrams/devops_deploy.py`.
+- **Checked:** the lab runs 3 instances, the proxy and a customer every 20 ms in one process, and asserts: recreate with a 1-second boot fails 30–70 requests and ends on v2; rolling fails none, answers v1 after the first v2, takes 2.9–4 seconds and ends on v2. The 50 requests, the 3 seconds and the peaks of 3 and 4 instances are worked out and asserted by `scripts/diagrams/devops_deploy.py`.

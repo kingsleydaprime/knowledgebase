@@ -2,9 +2,9 @@
 
     python3 scripts/diagrams/backend_design.py      # run from the vault root
 
-The lessons' labs haven't been run yet, so the numbers here are the ones the lessons work out from each lab's
-settings; each is asserted against those settings. When a lab is run, put its measured numbers here and in the
-lesson together. Output: backend/images/bs-*.svg.
+The lessons' labs were run on 2026-12-25. The numbers here are measured, or worked out from a lab's settings and
+close to what it measured; each is asserted against those settings. If a lab changes, change its numbers here and
+in the lesson together. Output: backend/images/bs-*.svg.
 """
 import os
 import sys
@@ -48,8 +48,8 @@ class Line(Timeline):
 # ---------------------------------------------------------------- Horizontal Scaling 1 (lab 01)
 
 CPU_MS, REQUESTS, CORES = 20, 60, 8
-OVERHEAD = 1.04            # connections and JSON, a few per cent: an estimate until the lab is run
-COPIES = {1: 1_250, 3: 450, 8: 200, 16: 200}
+OVERHEAD = 1.04            # connections and JSON, a few per cent: measured: about 1,250 ms for 60 requests
+COPIES = {1: 1_250, 3: 450, 8: 205, 16: 207}   # measured 2026-12-25
 assert COPIES[1] >= REQUESTS * CPU_MS and abs(COPIES[1] - REQUESTS * CPU_MS * OVERHEAD) < 10
 assert COPIES[3] >= REQUESTS / 3 * CPU_MS and COPIES[3] < COPIES[1] * 0.6
 assert COPIES[16] > COPIES[8] * 0.8
@@ -213,9 +213,9 @@ def leave_list():
 # ---------------------------------------------------------------- CQRS 1 (lab 06)
 
 ORDERS_TODAY = 100_000
-MS_PER_10K = 8                     # the query over the order tables: about 80 ms at 100,000 orders
-READ_MODEL_MS = 0.2
-assert 60 <= ORDERS_TODAY // 10_000 * MS_PER_10K <= 100
+MS_PER_10K = 17                    # the query over the order tables: 166 to 179 ms measured at 100,000 orders
+READ_MODEL_MS = 0.4
+assert 160 <= ORDERS_TODAY // 10_000 * MS_PER_10K <= 180
 
 
 def read_time():
@@ -227,7 +227,7 @@ def read_time():
     for k in range(0, 11, 2):
         x = x0 + w * k / 10
         s.text(x, y0 + 18, f'{k * 10}k', 11, color=MUTED)
-    for v in range(0, top + 1, 20):
+    for v in range(0, top + 1, 50):
         y = y0 - h * v / top
         s.text(x0 - 8, y + 4, f'{v}', 11, anchor='end', color=MUTED)
     s.path(f'M{x0},{y0} L{x0 + w},{y0 - h}', RED, 2.5)

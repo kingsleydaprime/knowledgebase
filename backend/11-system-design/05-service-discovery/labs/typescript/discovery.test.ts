@@ -16,7 +16,7 @@ const listen = (s: Server) => new Promise<string>((ok) =>
   s.listen(0, "127.0.0.1", () => ok(`http://127.0.0.1:${(s.address() as AddressInfo).port}`)));
 const menuServer = (name: string) => createServer((_, res) => res.end(name));
 const get = (url: string) => new Promise<string>((ok) =>
-  request(url, { agent: false }, (res) => { let b = ""; res.on("data", (c) => (b += c)); res.on("end", () => ok(b)); })
+  request(url, { agent: false }, (res) => { let b = ""; res.on("data", (c) => (b += c)); res.on("end", () => ok(res.statusCode === 200 ? b : "error")); })
     .on("error", () => ok("error")).end());
 
 // Time from now until `ok()` is true, checking every 50 ms.

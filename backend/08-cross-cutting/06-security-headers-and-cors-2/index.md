@@ -323,7 +323,6 @@ The browser now protects Mama Put's pages and its customers' data. The last two 
 ## About this lesson
 <!-- bite: 5f87a0fb-f693-4bc7-a312-4ef35597a5ec -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Backend section 08, part 2 of 2 on security headers and CORS.
-- **Checked (once run):** the lab asserts: a preflight from the app's origin is allowed and one from free-jollof.example gets no allow header; free-jollof's form post places an order the page may not read; with `corsReflecting`, free-jollof's page may read `/me`; `SameSite=Lax` keeps the cookie off another site's form post and sends it on a link, while `Strict` doesn't; `csrfOk` refuses a post without the token and accepts the page's token. `pageMayRead` and `cookieSent` model the browser's decisions in simplified form.
+- **Checked:** the lab asserts: a preflight from the app's origin is allowed and one from free-jollof.example gets no allow header; free-jollof's form post places an order the page may not read; with `corsReflecting`, free-jollof's page may read `/me`; `SameSite=Lax` keeps the cookie off another site's form post and sends it on a link, while `Strict` doesn't; `csrfOk` refuses a post without the token and accepts the page's token. `pageMayRead` and `cookieSent` model the browser's decisions in simplified form.
 - **History:** written on 2026-12-01 from the second half of the August 2026 note "Security Headers and CORS".

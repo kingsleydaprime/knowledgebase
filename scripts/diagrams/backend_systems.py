@@ -2,7 +2,7 @@
 
     python3 scripts/diagrams/backend_systems.py      # run from the vault root
 
-The lessons' labs haven't been run yet, so the numbers here are the ones the lessons work out from each lab's
+The lessons' labs were run on 2026-12-25, so the numbers here are the ones the lessons work out from each lab's
 settings, asserted against them. When a lab is run, put its measured numbers here and in the lesson together.
 Output: backend/images/br-*.svg.
 """
@@ -78,7 +78,7 @@ def zipf():
     for p in (0, 50, 100):
         s.text(x0 - 8, y0 - ht * p / 100 + 4, f'{p}%', 10.5, color=MUTED, anchor='end')
     s.text(x0 + w / 2, y0 + 36, 'links, most clicked first', 11.5, color=MUTED)
-    s.text(360, 22, 'A 200-entry cache answers about 70% of redirects', 12.5)
+    s.text(360, 22, 'A 200-entry cache answers about 61% of redirects', 12.5)
     s.save('br-zipf.svg', OUT)
 
 

@@ -57,39 +57,6 @@ Lessons are written first and run later ([[COURSE-STANDARD#8. Hands-on by defaul
 
 | Lesson | Command, from the vault root | Needs |
 |---|---|---|
-| [[backend/01-foundations/01-what-a-backend-is/index\|What a Backend Is]] | `python3 labs/run.py what-a-backend-is/typescript` | nothing |
-| [[backend/01-foundations/02-http-servers/index\|HTTP Servers]] | `python3 labs/run.py http-servers/typescript` | nothing |
-| [[backend/01-foundations/03-the-request-lifecycle-1/index\|The Request Lifecycle 1]] | `python3 labs/run.py the-request-lifecycle-1/typescript` | nothing |
-| [[backend/01-foundations/04-the-request-lifecycle-2/index\|The Request Lifecycle 2]] | `python3 labs/run.py the-request-lifecycle-2/typescript` | nothing |
-| [[backend/01-foundations/05-the-request-lifecycle-3/index\|The Request Lifecycle 3]] | `python3 labs/run.py the-request-lifecycle-3/typescript` | nothing |
-| [[backend/01-foundations/06-runtime-and-concurrency-models-1/index\|Runtime and Concurrency Models 1]] | `python3 labs/run.py runtime-and-concurrency-models-1/typescript` | nothing |
-| [[backend/01-foundations/07-runtime-and-concurrency-models-2/index\|Runtime and Concurrency Models 2]] | `python3 labs/run.py runtime-and-concurrency-models-2/typescript` | nothing; timing tests with wide margins, starts a child process |
-| [[backend/01-foundations/08-runtime-and-concurrency-models-3/index\|Runtime and Concurrency Models 3]] | `python3 labs/run.py runtime-and-concurrency-models-3/typescript` | nothing; timing tests, starts child processes |
-| [[backend/01-foundations/09-runtime-and-concurrency-models-4/index\|Runtime and Concurrency Models 4]] | `python3 labs/run.py runtime-and-concurrency-models-4/typescript` | nothing; timing tests with wide margins |
-| [[backend/08-cross-cutting/01-validation-and-dtos-1/index\|Validation and DTOs 1]] | `python3 labs/run.py validation-and-dtos-1/typescript` | nothing |
-| [[backend/08-cross-cutting/02-validation-and-dtos-2/index\|Validation and DTOs 2]] | `python3 labs/run.py validation-and-dtos-2/typescript` | nothing |
-| [[backend/08-cross-cutting/03-configuration-and-secrets/index\|Configuration and Secrets]] | `python3 labs/run.py configuration-and-secrets/typescript` | nothing |
-| [[backend/08-cross-cutting/04-error-handling/index\|Error Handling]] | `python3 labs/run.py error-handling/typescript` | nothing |
-| [[backend/08-cross-cutting/05-security-headers-and-cors-1/index\|Security Headers and CORS 1]] | `python3 labs/run.py security-headers-and-cors-1/typescript` | nothing |
-| [[backend/08-cross-cutting/06-security-headers-and-cors-2/index\|Security Headers and CORS 2]] | `python3 labs/run.py security-headers-and-cors-2/typescript` | nothing |
-| [[backend/08-cross-cutting/07-file-uploads-1/index\|File Uploads 1]] | `python3 labs/run.py file-uploads-1/typescript` | nothing |
-| [[backend/08-cross-cutting/08-file-uploads-2/index\|File Uploads 2]] | `python3 labs/run.py file-uploads-2/typescript` | nothing |
-| [[backend/07-auth/01-authentication-1/index\|Authentication 1]] | `python3 labs/run.py authentication-1/typescript` | nothing |
-| [[backend/07-auth/02-authentication-2/index\|Authentication 2]] | `python3 labs/run.py authentication-2/typescript` | nothing |
-| [[backend/07-auth/03-authentication-3/index\|Authentication 3]] | `python3 labs/run.py authentication-3/typescript` | nothing |
-| [[backend/07-auth/04-authentication-4/index\|Authentication 4]] | `python3 labs/run.py authentication-4/typescript` | nothing |
-| [[backend/07-auth/05-authorization-1/index\|Authorization 1]] | `python3 labs/run.py authorization-1/typescript` | nothing |
-| [[backend/07-auth/06-authorization-2/index\|Authorization 2]] | `python3 labs/run.py authorization-2/typescript` | nothing |
-| [[backend/07-auth/07-oauth-1/index\|OAuth 1]] | `python3 labs/run.py oauth-1/typescript` | nothing |
-| [[backend/07-auth/08-oauth-2/index\|OAuth 2]] | `python3 labs/run.py oauth-2/typescript` | nothing |
-| [[backend/07-auth/09-oauth-3/index\|OAuth 3]] | `python3 labs/run.py oauth-3/typescript` | nothing |
-| [[backend/04-structuring-a-backend/01-layers-1/index\|Layers 1]] | `python3 labs/run.py layers-1/typescript` | nothing |
-| [[backend/04-structuring-a-backend/02-layers-2/index\|Layers 2]] | `python3 labs/run.py layers-2/typescript` | nothing |
-| [[backend/04-structuring-a-backend/03-organising-by-layer-vs-by-feature-1/index\|Organising by Layer vs by Feature 1]] | `python3 labs/run.py organising-by-layer-vs-by-feature-1/typescript` | nothing |
-| [[backend/04-structuring-a-backend/07-dependency-injection-1/index\|Dependency Injection 1]] | `python3 labs/run.py dependency-injection-1/typescript` | nothing; the last test expects a refused connection |
-| [[backend/04-structuring-a-backend/08-dependency-injection-2/index\|Dependency Injection 2]] | `python3 labs/run.py dependency-injection-2/typescript` | nothing |
-| [[backend/04-structuring-a-backend/09-hexagonal-and-clean-architecture-1/index\|Hexagonal and Clean Architecture 1]] | `python3 labs/run.py hexagonal-and-clean-architecture-1/typescript` | nothing |
-| [[backend/04-structuring-a-backend/11-modular-monolith-to-services-1/index\|Modular Monolith to Services 1]] | `python3 labs/run.py modular-monolith-to-services-1/typescript` | nothing |
 | [[backend/10-messaging-and-async/03-rabbitmq-1/index\|RabbitMQ 1]] | `python3 labs/run.py rabbitmq-1/typescript` | RabbitMQ 4 in podman (`rabbitmq:4-alpine`, pulled) |
 | [[backend/10-messaging-and-async/04-rabbitmq-2/index\|RabbitMQ 2]] | `python3 labs/run.py rabbitmq-2/typescript` | RabbitMQ 4 in podman (pulled); restarts the container |
 | [[backend/10-messaging-and-async/05-kafka-1/index\|Kafka 1]] | `python3 labs/run.py kafka-1/typescript` | Kafka in podman (`apache/kafka-native:4.1.1`, pulled) |
@@ -97,57 +64,13 @@ Lessons are written first and run later ([[COURSE-STANDARD#8. Hands-on by defaul
 | [[backend/10-messaging-and-async/07-azure-service-bus/index\|Azure Service Bus]] | `python3 labs/run.py azure-service-bus/typescript` | the Service Bus emulator and SQL Server (about 2 GB of RAM, not pulled: ask first) |
 | [[backend/10-messaging-and-async/08-dead-letter-queues-1/index\|Dead-Letter Queues 1]] | `python3 labs/run.py dead-letter-queues-1/typescript` | RabbitMQ 4 in podman (pulled) |
 | [[backend/10-messaging-and-async/09-dead-letter-queues-2/index\|Dead-Letter Queues 2]] | `python3 labs/run.py dead-letter-queues-2/typescript` | Kafka in podman (pulled) |
-| [[backend/11-system-design/01-horizontal-scaling-1/index\|Horizontal Scaling 1]] | `python3 labs/run.py horizontal-scaling-1/typescript` | nothing; at least 4 cores |
-| [[backend/11-system-design/02-horizontal-scaling-2/index\|Horizontal Scaling 2]] | `python3 labs/run.py horizontal-scaling-2/typescript` | a local PostgreSQL and redis-server (as section 09) |
-| [[backend/11-system-design/03-load-balancing-1/index\|Load Balancing 1]] | `python3 labs/run.py load-balancing-1/typescript` | nothing |
-| [[backend/11-system-design/04-load-balancing-2/index\|Load Balancing 2]] | `python3 labs/run.py load-balancing-2/typescript` | nothing |
-| [[backend/11-system-design/05-service-discovery/index\|Service Discovery]] | `python3 labs/run.py service-discovery/typescript` | a local PostgreSQL and redis-server (as section 09) |
-| [[backend/11-system-design/06-cqrs-1/index\|CQRS 1]] | `python3 labs/run.py cqrs-1/typescript` | a local PostgreSQL |
-| [[backend/11-system-design/07-cqrs-2/index\|CQRS 2]] | `python3 labs/run.py cqrs-2/typescript` | a local PostgreSQL |
-| [[backend/11-system-design/08-event-driven-architecture-1/index\|Event-Driven Architecture 1]] | `python3 labs/run.py event-driven-architecture-1/typescript` | a local PostgreSQL |
-| [[backend/11-system-design/09-event-driven-architecture-2/index\|Event-Driven Architecture 2]] | `python3 labs/run.py event-driven-architecture-2/typescript` | a local PostgreSQL |
-| [[backend/12-microservices/01-service-boundaries-1/index\|Service Boundaries 1]] | `python3 labs/run.py service-boundaries-1/typescript` | a local PostgreSQL |
-| [[backend/12-microservices/02-service-boundaries-2/index\|Service Boundaries 2]] | `python3 labs/run.py service-boundaries-2/typescript` | nothing |
-| [[backend/12-microservices/03-the-outbox-1/index\|The Outbox 1]] | `python3 labs/run.py the-outbox-1/typescript` | a local PostgreSQL |
-| [[backend/12-microservices/04-the-outbox-2/index\|The Outbox 2]] | `python3 labs/run.py the-outbox-2/typescript` | a local PostgreSQL |
-| [[backend/12-microservices/05-distributed-transactions/index\|Distributed Transactions]] | `python3 labs/run.py distributed-transactions/typescript` | a local PostgreSQL (the lab turns on prepared transactions) |
-| [[backend/12-microservices/06-sagas-1/index\|Sagas 1]] | `python3 labs/run.py sagas-1/typescript` | a local PostgreSQL |
-| [[backend/12-microservices/07-sagas-2/index\|Sagas 2]] | `python3 labs/run.py sagas-2/typescript` | a local PostgreSQL |
-| [[backend/12-microservices/08-api-gateways/index\|API Gateways]] | `python3 labs/run.py api-gateways/typescript` | nothing |
-| [[backend/12-microservices/09-backends-for-frontends/index\|Backends for Frontends]] | `python3 labs/run.py backends-for-frontends/typescript` | nothing |
 | [[backend/13-cloud-and-infrastructure/01-containers-1/index\|Containers 1]] | `python3 labs/run.py containers-1/typescript` | podman; pulls node:24 (about 1.1 GB) and node:24-alpine: ask first |
 | [[backend/13-cloud-and-infrastructure/02-containers-2/index\|Containers 2]] | `python3 labs/run.py containers-2/typescript` | podman; node:24-alpine |
 | [[backend/13-cloud-and-infrastructure/03-kubernetes-1/index\|Kubernetes 1]] | `python3 labs/run.py kubernetes-1/typescript` | kind and kubectl (not installed); kindest/node image, about 1 GB; about 1.5 GB of free memory |
 | [[backend/13-cloud-and-infrastructure/04-kubernetes-2/index\|Kubernetes 2]] | `python3 labs/run.py kubernetes-2/typescript` | kind and kubectl (not installed); as above |
 | [[backend/13-cloud-and-infrastructure/05-infrastructure-as-code/index\|Infrastructure as Code]] | `python3 labs/run.py infrastructure-as-code/typescript` | Terraform (not installed); podman socket (`systemctl --user start podman.socket`) |
-| [[backend/13-cloud-and-infrastructure/06-ci-cd-1/index\|CI/CD 1]] | `python3 labs/run.py ci-cd-1/typescript` | a local PostgreSQL |
-| [[backend/13-cloud-and-infrastructure/07-ci-cd-2/index\|CI/CD 2]] | `python3 labs/run.py ci-cd-2/typescript` | a local PostgreSQL |
-| [[backend/13-cloud-and-infrastructure/09-service-mesh-1/index\|Service Mesh 1]] | `python3 labs/run.py service-mesh-1/typescript` | nothing |
 | [[backend/13-cloud-and-infrastructure/10-service-mesh-2/index\|Service Mesh 2]] | `python3 labs/run.py service-mesh-2/typescript` | kind, kubectl and the linkerd command (not installed); network for the Gateway API CRDs and Linkerd's images |
-| [[devops/05-ci-cd/10-deployment-strategies-1/index\|Deployment Strategies 1]] | `python3 labs/run.py deployment-strategies-1/typescript` | nothing |
-| [[devops/05-ci-cd/11-deployment-strategies-2/index\|Deployment Strategies 2]] | `python3 labs/run.py deployment-strategies-2/typescript` | nothing |
-| [[devops/05-ci-cd/12-deployment-strategies-3/index\|Deployment Strategies 3]] | `python3 labs/run.py deployment-strategies-3/typescript` | nothing |
-| [[backend/14-production-engineering/01-observability-1/index\|Observability 1]] | `python3 labs/run.py observability-1/typescript` | nothing |
-| [[backend/14-production-engineering/02-observability-2/index\|Observability 2]] | `python3 labs/run.py observability-2/typescript` | nothing |
-| [[backend/14-production-engineering/03-distributed-tracing/index\|Distributed Tracing]] | `python3 labs/run.py distributed-tracing/typescript` | nothing |
-| [[backend/14-production-engineering/04-slos-and-slis/index\|SLOs and SLIs]] | `python3 labs/run.py slos-and-slis/typescript` | nothing |
-| [[backend/14-production-engineering/05-chaos-testing/index\|Chaos Testing]] | `python3 labs/run.py chaos-testing/typescript` | nothing |
-| [[backend/14-production-engineering/06-profiling/index\|Profiling]] | `python3 labs/run.py profiling/typescript` | nothing |
-| [[backend/15-testing-and-hardening/02-testing-a-backend/index\|Testing a Backend 1]] | `python3 labs/run.py testing-a-backend/typescript` | a local PostgreSQL |
-| [[backend/15-testing-and-hardening/03-load-and-performance-testing/index\|Load Testing 1]] | `python3 labs/run.py load-and-performance-testing/typescript` | nothing; about 40 seconds |
-| [[backend/15-testing-and-hardening/04-testing-a-backend-2/index\|Testing a Backend 2]] | `python3 labs/run.py testing-a-backend-2/typescript` | nothing |
-| [[backend/15-testing-and-hardening/05-load-testing-2/index\|Load Testing 2]] | `python3 labs/run.py load-testing-2/typescript` | nothing; about a minute |
 | [[backend/15-testing-and-hardening/06-load-testing-3/index\|Load Testing 3]] | `python3 labs/run.py load-testing-3/typescript` | the `ws` package; about two minutes |
-| [[backend/15-testing-and-hardening/07-breaking-it-accounts-1/index\|Breaking It]] | `python3 labs/run.py breaking-it-accounts-1/typescript` | a local PostgreSQL |
-| [[backend/15-testing-and-hardening/08-breaking-it-accounts-2/index\|Breaking It]] | `python3 labs/run.py breaking-it-accounts-2/typescript` | a local PostgreSQL |
-| [[backend/15-testing-and-hardening/09-breaking-it-input/index\|Breaking It]] | `python3 labs/run.py breaking-it-input/typescript` | nothing |
-| [[backend/15-testing-and-hardening/10-breaking-it-money-and-flaky-networks/index\|Breaking It]] | `python3 labs/run.py breaking-it-money-and-flaky-networks/typescript` | a local PostgreSQL |
-| [[backend/15-testing-and-hardening/11-breaking-it-operations/index\|Breaking It]] | `python3 labs/run.py breaking-it-operations/typescript` | a local PostgreSQL and its client tools |
-| [[backend/16-build-real-systems/01-a-url-shortener/index\|A URL Shortener]] | `python3 labs/run.py a-url-shortener/typescript` | a local PostgreSQL |
-| [[backend/16-build-real-systems/02-payment-processing/index\|Payment Processing]] | `python3 labs/run.py payment-processing/typescript` | a local PostgreSQL |
-| [[backend/16-build-real-systems/03-a-notification-platform/index\|A Notification Platform]] | `python3 labs/run.py a-notification-platform/typescript` | nothing |
-| [[backend/16-build-real-systems/04-a-distributed-job-scheduler/index\|A Distributed Job Scheduler]] | `python3 labs/run.py a-distributed-job-scheduler/typescript` | a local PostgreSQL |
-| [[backend/16-build-real-systems/05-a-real-time-messaging-system/index\|A Real-Time Messaging System]] | `python3 labs/run.py a-real-time-messaging-system/typescript` | a local PostgreSQL |
 | [[backend/frameworks/express/02-the-core-backend/014-do-you-need-an-orm\|014 (Express): Do You Need an ORM?]] | follow it by hand in your Mama Put project after 013; its Practice is an audit of your own `pg` repositories | nothing beyond the finished 013 project |
 | [[backend/frameworks/express/02-the-core-backend/014a-prisma-1-the-menu-repository\|Optional 014a (Express): Prisma 1]] | follow the lesson's steps in your Mama Put project after 013, then remove its Not run yet line | Node 23.6+, the Docker PostgreSQL from lesson 001, network for npm (`prisma`, `@prisma/adapter-pg`) |
 | [[backend/frameworks/express/02-the-core-backend/014b-prisma-2-orders-relations-and-raw-sql\|Optional 014b (Express): Prisma 2]] | follow the lesson's steps in your Mama Put project after 014a, then remove its Not run yet line | as 014a; the race and query-count checks want the dev query log on |
@@ -166,7 +89,6 @@ Lessons are written first and run later ([[COURSE-STANDARD#8. Hands-on by defaul
 | [[backend/frameworks/nestjs/02-the-core-backend/015b-prisma-2-orders-relations-and-raw-sql\|Optional 015b (NestJS): Prisma 2]] | follow the lesson's steps in your Mama Put project after 015a, then remove its Not run yet line | as 015a; the race and query-count checks want the dev query log on |
 | [[backend/frameworks/nestjs/02-the-core-backend/015c-drizzle-1-the-menu-repository\|Optional 015c (NestJS): Drizzle 1]] | follow the lesson's steps in your Mama Put project after 014, then remove its Not run yet line | Node (Nest starter), the Docker PostgreSQL from lesson 012, network for npm (`drizzle-orm`, `drizzle-kit`) |
 | [[backend/frameworks/nestjs/02-the-core-backend/015d-drizzle-2-orders-joins-and-raw-sql\|Optional 015d (NestJS): Drizzle 2]] | follow the lesson's steps in your Mama Put project after 015c, then remove its Not run yet line | as 015c |
-| [[machine-learning/02-python-and-data-tools/01-python-for-data/index\|Python for Data]] | `python3 labs/run.py python-for-data` | nothing beyond Python |
 | [[machine-learning/02-python-and-data-tools/02-numpy-1/index\|NumPy 1]] | `python3 labs/run.py numpy-1` | uv (installs NumPy); prints a timing, so its last line differs per machine |
 | [[machine-learning/02-python-and-data-tools/03-numpy-2/index\|NumPy 2]] | `python3 labs/run.py numpy-2` | uv (installs NumPy) |
 | [[machine-learning/02-python-and-data-tools/04-pandas-1/index\|pandas 1]] | `python3 labs/run.py pandas-1` | uv (installs pandas); pandas 3 prints `str` where the lesson shows `object` |

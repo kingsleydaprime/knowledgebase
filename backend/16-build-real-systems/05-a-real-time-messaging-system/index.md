@@ -343,6 +343,5 @@ That's the last of the five systems, and the end of the backend course's core. E
 ## About this lesson
 <!-- bite: 6e76cf94-fcff-4abe-834e-87fc00d68620 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Backend section 16.
-- **Checked (once run):** the lab starts two servers against a throwaway PostgreSQL and asserts: with servers that don't share, Ada sees her 3 messages and Tunde 0; with both listening, both see 3; 50 messages sent at once through both servers show as 1 to 50 in the same order on both phones; a message sent twice with client id `t-7` gets the same number, is stored once and shown once; a phone away for messages 4 to 8 that reconnects to the other server shows 1 to 9, once each. The design exercise is the learner's own and isn't in the lab.
+- **Checked:** the lab starts two servers against a throwaway PostgreSQL and asserts: with servers that don't share, Ada sees her 3 messages and Tunde 0; with both listening, both see 3; 50 messages sent at once through both servers show as 1 to 50 in the same order on both phones; a message sent twice with client id `t-7` gets the same number, is stored once and shown once; a phone away for messages 4 to 8 that reconnects to the other server shows 1 to 9, once each. The design exercise is the learner's own and isn't in the lab.

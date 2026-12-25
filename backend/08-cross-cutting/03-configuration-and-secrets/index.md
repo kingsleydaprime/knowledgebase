@@ -309,7 +309,6 @@ The server now starts only when its settings are right. Things will still go wro
 ## About this lesson
 <!-- bite: d0c2338f-5d9c-4e9d-9346-c1c27e4ef8ab -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs and numbers here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet".
 - **Level:** intermediate. Backend section 08.
-- **Checked (once run):** the lab asserts: with `LOG_LEVEL=verbose` and no payment key, the lazy app serves three menu requests and fails the payment, while `loadConfig` refuses with both problems; a good environment gives `port` 8080 as a number, the two flags, and a config that can't be changed; the redacted log line has no `hunter2` and no `mp_live_`, and keeps `postgres://mama:[hidden]@db.internal/mamaput`; on 2026-12-01 `new_checkout` and `jollof_ai` are overdue. The keys in the lab are made up.
+- **Checked:** the lab asserts: with `LOG_LEVEL=verbose` and no payment key, the lazy app serves three menu requests and fails the payment, while `loadConfig` refuses with both problems; a good environment gives `port` 8080 as a number, the two flags, and a config that can't be changed; the redacted log line has no `hunter2` and no `mp_live_`, and keeps `postgres://mama:[hidden]@db.internal/mamaput`; on 2026-12-01 `new_checkout` and `jollof_ai` are overdue. The keys in the lab are made up.
 - **History:** rewritten to the course standard on 2026-12-01 from the August 2026 note "Configuration and Secrets".

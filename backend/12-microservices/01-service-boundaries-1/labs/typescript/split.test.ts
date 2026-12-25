@@ -35,6 +35,8 @@ test("across two databases, nothing stops an order item for a dish that doesn't 
 
 test("asking the menu service: about 20 ms more per dish, and no orders while it's down", async () => {
   const two = [{ dishId: 1, portions: 1 }, { dishId: 3, portions: 1 }];
+  await placeOrderAsking(orders, url, "08011111111", two);   // warm up: the first call also opens connections
+  await placeOrderFromCopy(orders, "08011111111", two);
   const asking = await timed(() => placeOrderAsking(orders, url, "08011111111", two));
   const copy = await timed(() => placeOrderFromCopy(orders, "08011111111", two));
   svc.state.down = true;

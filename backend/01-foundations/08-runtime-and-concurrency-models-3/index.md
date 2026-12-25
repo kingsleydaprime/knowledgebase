@@ -256,7 +256,6 @@ We've now seen limits inside Node. But the limits that bite most often are outsi
 ## About this lesson
 <!-- bite: f43e8839-0591-419f-b20c-94314965aa82 -->
 
-- **Not run yet:** the lab hasn't been run, so the outputs here are what it should print, not what it printed. Listed in labs/README.md, "Labs not run yet". Its code is the earlier lab's, which was run: the hash times are from one run of that lab.
 - **Level:** intermediate. Backend section 01, part 3 of 4 on runtime and concurrency models.
-- **Checked (once run):** the lab asserts that with one pool thread the last of four hashes finishes at least 2.5 times later than the first, and more spread out than with four threads; and that a 0 ms timer fires after all 1,000,000 awaited steps, but before 100,000 when the loop yields with `setImmediate` every 1,000.
+- **Checked:** the lab asserts that with one pool thread the last of four hashes finishes at least 2.5 times later than the first, and more spread out than with four threads; and that a 0 ms timer fires after all 1,000,000 awaited steps, but before 100,000 when the loop yields with `setImmediate` every 1,000.
 - **History:** split on 2026-12-01 from sections 6 and 7 of the August 2026 lesson "Runtime and Concurrency Models".
