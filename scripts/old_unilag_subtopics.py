@@ -921,7 +921,14 @@ SUBTOPICS.update({
 })
 
 PAPERS.update({
-  "SSG 532": [("The SSG 532 question bank: six exam questions", "engineering-design-and-prototyping/ssg-532-question-bank")],
+  "SSG 532": [
+    ("Mock Exam 1: the real 2025/26 paper", "old-unilag-systems-engineering/500l/ssg-532-mock-exam-1"),
+    ("Mock Exam 2: the real 2024/25 paper", "old-unilag-systems-engineering/500l/ssg-532-mock-exam-2"),
+    ("Mock Exam 3: the real 2023/24 paper", "old-unilag-systems-engineering/500l/ssg-532-mock-exam-3"),
+    ("Mock Exam 4: needs, requirements, selection and refinement", "old-unilag-systems-engineering/500l/ssg-532-mock-exam-4"),
+    ("Mock Exam 5: the calculation topics", "old-unilag-systems-engineering/500l/ssg-532-mock-exam-5"),
+    ("The SSG 532 question bank: the 2025/26, 2024/25 and 2023/24 papers", "engineering-design-and-prototyping/ssg-532-question-bank"),
+  ],
   "SSG 521": [("SSG 513 papers on the same planning lessons", "planning-and-scheduling/ssg-513-question-bank")],
 })
 

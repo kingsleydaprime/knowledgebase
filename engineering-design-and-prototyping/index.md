@@ -98,7 +98,9 @@ If you're revising for the SSG 532 exam, the [[engineering-design-and-prototypin
 
 ### Exam support (SSG 532)
 
-- [[engineering-design-and-prototyping/ssg-532-question-bank|SSG 532 question bank]]: the 2025/2026 exam paper, unsolved, with each question pointing to the lesson that teaches it.
+- [[engineering-design-and-prototyping/ssg-532-question-bank|SSG 532 question bank]]: the 2025/2026, 2024/2025 and 2023/2024 papers, unsolved, with each question pointing to the lesson that teaches it.
+
+The 5 mock exams (three real papers and two of our own) are on the course page, [[old-unilag-systems-engineering/500l/ssg-532-engineering-design-and-prototyping|SSG 532 Engineering Design and Prototyping]], because they follow that course's paper.
 
 ## Key ideas to remember
 

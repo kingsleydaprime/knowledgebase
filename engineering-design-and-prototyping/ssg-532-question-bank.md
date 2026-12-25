@@ -5,11 +5,13 @@ kind: reference
 
 # SSG 532 Question Bank
 
-Every question from the SSG 532 (Engineering Design and Prototyping) exam paper, 2025/2026 first semester, in one place. The questions are left unsolved on purpose, and each one points to the lesson that teaches it.
+Every question from the three SSG 532 (Engineering Design and Prototyping) papers we hold: 2025/2026, 2024/2025 and 2023/2024. The questions are left unsolved on purpose, and each one points to the lesson that teaches it.
 
-**How to use this:** attempt each question closed-book, on paper, as if in the exam. Then open the linked lesson and compare. The value is in the attempt.
+**How to use this:** attempt each question closed-book, on paper, as if in the exam. Then open the linked lesson and compare. The value is in the attempt. The marked answers are in the mock exams: [[old-unilag-systems-engineering/500l/ssg-532-mock-exam-1|Mock Exam 1]] is the 2025/2026 paper, [[old-unilag-systems-engineering/500l/ssg-532-mock-exam-2|Mock Exam 2]] is 2024/2025 and [[old-unilag-systems-engineering/500l/ssg-532-mock-exam-3|Mock Exam 3]] is 2023/2024.
 
-**Instructions on the paper:** attempt any four questions. Time allowed: 2 hours. Credit is given for orderly presentation.
+The first six questions are the 2025/2026 paper; the two older papers follow.
+
+**Instructions on the 2025/2026 paper:** attempt any four questions. Time allowed: 2 hours. Credit is given for orderly presentation.
 
 ---
 
@@ -61,23 +63,93 @@ Every question from the SSG 532 (Engineering Design and Prototyping) exam paper,
 
 ---
 
+## 2024/2025 paper
+
+**Instructions on the paper:** answer Question 1 and any other two. Each question carries 20 marks. Time allowed: 2 hours.
+
+### Question 1 (2024/2025)
+
+**(a)** Explain the key stages of the Engineering Design Process. *(7 marks)* → [[engineering-design-and-prototyping/02-the-design-process|02 — The Design Process]]
+
+**(b)** Discuss the importance of user-centered design (UCD) in engineering prototyping, highlighting its impact on product success. *(6 marks)* → no lesson teaches this by name yet; the nearest is [[engineering-design-and-prototyping/40-design-thinking|40 — Design Thinking]]
+
+**(c)** Describe three methods engineers can use to gather user needs and feedback. *(7 marks)* → [[engineering-design-and-prototyping/05-stakeholder-analysis|05 — Stakeholder Analysis]]
+
+### Question 2 (2024/2025)
+
+A renewable energy company aims to develop a portable solar-powered refrigerator for off-grid communities. It must be energy-efficient, affordable, and suitable for preserving food and medicines in rural areas.
+
+**(a)** Clearly define the problem statement, identifying key user needs, constraints, and engineering challenges. *(5 marks)* → [[engineering-design-and-prototyping/04-problem-definition|04 — Problem Definition]]
+
+**(b)** Develop a comprehensive requirement specification (functional, performance, environmental, and regulatory requirements). *(7 marks)* → [[engineering-design-and-prototyping/06-requirements-and-requirement-writing|06 — Requirements and Requirement Writing]]
+
+**(c)** Identify and discuss three potential conflicting requirements and propose trade-off strategies. *(8 marks)* → [[engineering-design-and-prototyping/05-stakeholder-analysis|05 — Stakeholder Analysis]]
+
+### Question 3 (2024/2025)
+
+Four concepts for a wearable health monitor for athletes are compared on accuracy (35%), battery life (25%), cost-effectiveness (20%) and comfort and aesthetics (20%). The full descriptions are in [[old-unilag-systems-engineering/500l/ssg-532-mock-exam-2|Mock Exam 2]].
+
+**(a)** Construct a decision matrix, assigning a score (1 to 10) for each alternative. *(6 marks)* **(b)** Compute the weighted scores. *(8 marks)* **(c)** Recommend the best concept, and justify your option. *(6 marks)* → [[engineering-design-and-prototyping/13-concept-selection-3|13 — Concept Selection 3: The Decision Matrix and AHP]]
+
+### Question 4 (2024/2025)
+
+An automobile manufacturer is designing a next-generation electric vehicle (EV) charging station that reduces charging time and optimizes energy efficiency.
+
+**(a)** Explain how TRIZ can be applied to overcome a key engineering contradiction in EV charging (e.g., fast charging vs. battery lifespan). *(6 marks)* → [[engineering-design-and-prototyping/08-concept-generation-1|08 — Concept Generation 1: Brainstorming, Morphological Analysis and TRIZ]]
+
+**(b)** Apply at least two TRIZ principles to propose an innovative improvement for the charging system. *(7 marks)* → [[engineering-design-and-prototyping/08-concept-generation-1|08 — Concept Generation 1: Brainstorming, Morphological Analysis and TRIZ]]
+
+**(c)** Develop a concept refinement strategy, considering safety, efficiency, and user experience. *(7 marks)* → [[engineering-design-and-prototyping/14-concept-refinement|14 — Concept Refinement]]
+
+### Question 5 (2024/2025)
+
+Eight unclear requirements for a delivery drone are given, such as "the drone should be cheap but high quality". The full list is in [[old-unilag-systems-engineering/500l/ssg-532-mock-exam-2|Mock Exam 2]].
+
+**(a)** Identify at least four major issues with the given requirements. *(6 marks)* **(b)** Classify each requirement into Functional, Performance, Environmental, or Regulatory categories and suggest missing requirement types, if any. *(8 marks)* **(c)** Rewrite the requirements in a clear, measurable, and unambiguous format. *(6 marks)* → [[engineering-design-and-prototyping/06-requirements-and-requirement-writing|06 — Requirements and Requirement Writing]]
+
+## 2023/2024 paper
+
+**Instructions on the paper:** answer any two questions in Section A (5 marks each), and choose one case in Section B (50 marks). Time allowed: 2 hours.
+
+### Section A (2023/2024)
+
+**1.** Explain the role of creativity and innovation in engineering design. How do these elements contribute to the development of novel solutions? *(5 marks)* → [[engineering-design-and-prototyping/02-the-design-process|02 — The Design Process]]
+
+**2.** Discuss the importance of considering user needs during design and prototyping. Describe methods engineers can use to gather and incorporate user feedback into their work. *(5 marks)* → [[engineering-design-and-prototyping/05-stakeholder-analysis|05 — Stakeholder Analysis]]
+
+**3.** Discuss the impact of 3D printing, AI, and big data on future design processes. How do you envision these technologies shaping the field of engineering design in the next decade? *(5 marks)* → no lesson teaches this yet; [[engineering-design-and-prototyping/28-rapid-prototyping|28 — Rapid Prototyping]] covers 3D printing
+
+### Section B (2023/2024)
+
+Choose one case: a portable water purifier for disaster areas, sustainable packaging for organic fruit and vegetables, or a smart home automation system. The full cases are in [[old-unilag-systems-engineering/500l/ssg-532-mock-exam-3|Mock Exam 3]].
+
+**1.** Analyze the needs and define the problem statement. *(5 marks)* → [[engineering-design-and-prototyping/04-problem-definition|04 — Problem Definition]]
+
+**2.** Describe three different techniques you could use to generate potential solutions. *(6 marks)* **3.** Generate two different design concepts. *(4 marks)* **4.** Briefly describe each concept and its main advantage and disadvantage. *(10 marks)* → [[engineering-design-and-prototyping/08-concept-generation-1|08 — Concept Generation 1: Brainstorming, Morphological Analysis and TRIZ]]
+
+**5.** Develop a set of selection criteria. *(10 marks)* **6.** Apply a selection matrix to compare your concepts. *(10 marks)* **7.** Explain your reasoning for selecting the most promising concept. *(5 marks)* → [[engineering-design-and-prototyping/13-concept-selection-3|13 — Concept Selection 3: The Decision Matrix and AHP]]
+
+---
+
 ## Exam coverage
+
+For the 2025/2026 paper:
 
 | Question | Topic | Lesson | Core course topic? |
 | --- | --- | --- | --- |
 | 1(a) | Methods for problem definition | 04 | Yes |
-| 1(b), 1(c) | SCAMPER and its benefits | 07 | Yes |
+| 1(b), 1(c) | SCAMPER and its benefits | 09 | Yes |
 | 2(a) | Importance and challenges | 01 | Yes |
-| 2(b) | A structured guide to SCAMPER | 07 | Partly (the steps and example are not) |
+| 2(b) | A structured guide to SCAMPER | 09 | Partly (the steps and example are not) |
 | 3(a) | Factors behind complexity | 01 | No |
-| 3(b) | Requirement writing | 05 | No |
-| 4(a) | Phases with inputs, outputs and criteria | 02, 20, 21 | Partly (the inputs and outputs are not) |
-| 4(b) | Types of requirements | 05 | No |
-| 5(a) | Testing protocol | 18 | No |
-| 5(b) | FMEA | 19 | No |
-| 5(c) | Engineering drawings | 16 | No |
-| 6(a) | Thermoplastics and thermosets | 17 | No |
-| 6(b) | DFMA | 16 | No |
-| 6(c) | Bicycle frame material | 17 | No |
+| 3(b) | Requirement writing | 06 | No |
+| 4(a) | Phases with inputs, outputs and criteria | 02, 38, 39 | Partly (the inputs and outputs are not) |
+| 4(b) | Types of requirements | 06 | No |
+| 5(a) | Testing protocol | 27 | No |
+| 5(b) | FMEA | 30 | No |
+| 5(c) | Engineering drawings | 23 | No |
+| 6(a) | Thermoplastics and thermosets | 24 | No |
+| 6(b) | DFMA | 23 | No |
+| 6(c) | Bicycle frame material | 24 | No |
 
 The questions marked "No" go beyond the core course topics.

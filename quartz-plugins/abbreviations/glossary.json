@@ -1302,6 +1302,7 @@
   "UART": "universal asynchronous receiver-transmitter",
   "UBO": "uniform buffer object: a small read-only buffer of per-draw or per-frame data for shaders",
   "UB": "undefined behaviour: a broken unsafe promise, where the optimiser assumed the promise held and behaviour is unspecified",
+  "UCD": "user-centred design: keeping the people who will use a product at the centre of every design stage",
   "UCLASS": "Unreal class macro: registers a C++ class with Unreal's reflection system so the editor, Blueprints and garbage collection can see it",
   "UCS": "uniform-cost search, which always expands the cheapest path found so far",
   "UDP": "user datagram protocol",

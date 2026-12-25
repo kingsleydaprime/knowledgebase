@@ -128,7 +128,12 @@ Read the topics in order. Under each topic is every part you read, in the order 
 
 For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
 
-- [[engineering-design-and-prototyping/ssg-532-question-bank|The SSG 532 question bank: six exam questions]]
+- [[old-unilag-systems-engineering/500l/ssg-532-mock-exam-1|Mock Exam 1: the real 2025/26 paper]]
+- [[old-unilag-systems-engineering/500l/ssg-532-mock-exam-2|Mock Exam 2: the real 2024/25 paper]]
+- [[old-unilag-systems-engineering/500l/ssg-532-mock-exam-3|Mock Exam 3: the real 2023/24 paper]]
+- [[old-unilag-systems-engineering/500l/ssg-532-mock-exam-4|Mock Exam 4: needs, requirements, selection and refinement]]
+- [[old-unilag-systems-engineering/500l/ssg-532-mock-exam-5|Mock Exam 5: the calculation topics]]
+- [[engineering-design-and-prototyping/ssg-532-question-bank|The SSG 532 question bank: the 2025/26, 2024/25 and 2023/24 papers]]
 
 ## How the course runs
 

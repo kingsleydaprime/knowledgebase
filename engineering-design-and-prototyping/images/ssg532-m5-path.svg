@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 400" width="560" height="400" role="img">
+<title>A 100 by 70 mm plate with the path of an 8 mm cutter 4 mm outside it, corners X-4 Y-4, X-4 Y74, X104 Y74, X104 Y-4</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="80.0" y="55.0" width="400.0" height="280.0" fill="#cbd5e1" stroke="#1f2933" stroke-width="1.8" fill-opacity="1"/>
+<path d="M 64.0 351.0 L 64.0 39.0 L 496.0 39.0 L 496.0 351.0 Z" stroke="#3b82f6" stroke-width="2.5" fill="none" stroke-dasharray="7 5"/>
+<circle cx="64.0" cy="351.0" r="4" fill="#3b82f6" stroke="none"/>
+<text x="64.0" y="371.0" font-size="13" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">X-4 Y-4</text>
+<circle cx="64.0" cy="39.0" r="4" fill="#3b82f6" stroke="none"/>
+<text x="64.0" y="29.0" font-size="13" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">X-4 Y74</text>
+<circle cx="496.0" cy="39.0" r="4" fill="#3b82f6" stroke="none"/>
+<text x="496.0" y="29.0" font-size="13" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">X104 Y74</text>
+<circle cx="496.0" cy="351.0" r="4" fill="#3b82f6" stroke="none"/>
+<text x="496.0" y="371.0" font-size="13" fill="#3b82f6" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">X104 Y-4</text>
+<line x1="280.0" y1="303.0" x2="480.0" y2="303.0" stroke="#6b7280" stroke-width="1.2"/>
+<path d="M 480.0 303.0 L 473.7 300.0 L 473.7 306.0 Z" stroke="#6b7280" stroke-width="1" fill="#6b7280"/>
+<line x1="280.0" y1="303.0" x2="80.0" y2="303.0" stroke="#6b7280" stroke-width="1.2"/>
+<path d="M 80.0 303.0 L 86.3 306.0 L 86.3 300.0 Z" stroke="#6b7280" stroke-width="1" fill="#6b7280"/>
+<text x="280.0" y="296.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">100 mm</text>
+<line x1="440.0" y1="195.0" x2="440.0" y2="55.0" stroke="#6b7280" stroke-width="1.2"/>
+<path d="M 440.0 55.0 L 437.0 61.3 L 443.0 61.3 Z" stroke="#6b7280" stroke-width="1" fill="#6b7280"/>
+<line x1="440.0" y1="195.0" x2="440.0" y2="335.0" stroke="#6b7280" stroke-width="1.2"/>
+<path d="M 440.0 335.0 L 443.0 328.7 L 437.0 328.7 Z" stroke="#6b7280" stroke-width="1" fill="#6b7280"/>
+<text x="410.0" y="199.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">70 mm</text>
+<text x="260.0" y="191.0" font-size="14" fill="#6b7280" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the plate</text>
+<text x="280.0" y="388.0" font-size="13" fill="#3b82f6" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">dashed blue: the path of the cutter's centre, 4 mm outside</text>
+</svg>

@@ -1,0 +1,96 @@
+<svg role="img" width="482pt" height="204pt"
+ viewBox="0.00 0.00 482.00 204.00" xmlns="http://www.w3.org/2000/svg">
+<title>Functional decomposition of a solar lantern: its overall function, five subfunctions and the part that does each</title>
+<g id="graph0" class="graph" transform="scale(1 1) rotate(0) translate(18 186)">
+<polygon fill="white" stroke="none" points="-18,18 -18,-186 463.62,-186 463.62,18 -18,18"/>
+<g id="node1" class="node">
+<path fill="#fef3c7" stroke="#1f2933" d="M317.38,-168C317.38,-168 140.88,-168 140.88,-168 134.88,-168 128.88,-162 128.88,-156 128.88,-156 128.88,-144 128.88,-144 128.88,-138 134.88,-132 140.88,-132 140.88,-132 317.38,-132 317.38,-132 323.38,-132 329.38,-138 329.38,-144 329.38,-144 329.38,-156 329.38,-156 329.38,-162 323.38,-168 317.38,-168"/>
+<text xml:space="preserve" text-anchor="middle" x="229.12" y="-144.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Give light without mains power</text>
+</g>
+<g id="node2" class="node">
+<path fill="#dbeafe" stroke="#1f2933" d="M75.75,-103C75.75,-103 42.5,-103 42.5,-103 36.5,-103 30.5,-97 30.5,-91 30.5,-91 30.5,-77 30.5,-77 30.5,-71 36.5,-65 42.5,-65 42.5,-65 75.75,-65 75.75,-65 81.75,-65 87.75,-71 87.75,-77 87.75,-77 87.75,-91 87.75,-91 87.75,-97 81.75,-103 75.75,-103"/>
+<text xml:space="preserve" text-anchor="middle" x="59.12" y="-85.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Collect</text>
+<text xml:space="preserve" text-anchor="middle" x="59.12" y="-70.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">energy</text>
+</g>
+<g id="edge1" class="edge">
+<path fill="none" stroke="#1f2933" d="M179.9,-131.52C156.55,-123.11 128.32,-112.75 103.12,-103 101.59,-102.4 100.02,-101.79 98.44,-101.17"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="99.93,-98 89.34,-97.53 97.33,-104.5 99.93,-98"/>
+</g>
+<g id="node4" class="node">
+<path fill="#dbeafe" stroke="#1f2933" d="M157.75,-103C157.75,-103 124.5,-103 124.5,-103 118.5,-103 112.5,-97 112.5,-91 112.5,-91 112.5,-77 112.5,-77 112.5,-71 118.5,-65 124.5,-65 124.5,-65 157.75,-65 157.75,-65 163.75,-65 169.75,-71 169.75,-77 169.75,-77 169.75,-91 169.75,-91 169.75,-97 163.75,-103 157.75,-103"/>
+<text xml:space="preserve" text-anchor="middle" x="141.12" y="-85.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Store</text>
+<text xml:space="preserve" text-anchor="middle" x="141.12" y="-70.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">energy</text>
+</g>
+<g id="edge3" class="edge">
+<path fill="none" stroke="#1f2933" d="M205.08,-131.51C195.98,-124.89 185.43,-117.22 175.56,-110.04"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="177.74,-107.3 167.6,-104.25 173.62,-112.96 177.74,-107.3"/>
+</g>
+<g id="node6" class="node">
+<path fill="#dbeafe" stroke="#1f2933" d="M248.75,-103C248.75,-103 209.5,-103 209.5,-103 203.5,-103 197.5,-97 197.5,-91 197.5,-91 197.5,-77 197.5,-77 197.5,-71 203.5,-65 209.5,-65 209.5,-65 248.75,-65 248.75,-65 254.75,-65 260.75,-71 260.75,-77 260.75,-77 260.75,-91 260.75,-91 260.75,-97 254.75,-103 248.75,-103"/>
+<text xml:space="preserve" text-anchor="middle" x="229.12" y="-85.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Control</text>
+<text xml:space="preserve" text-anchor="middle" x="229.12" y="-70.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">the light</text>
+</g>
+<g id="edge5" class="edge">
+<path fill="none" stroke="#1f2933" d="M229.12,-131.51C229.12,-126.33 229.12,-120.49 229.12,-114.76"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="232.63,-114.87 229.13,-104.87 225.63,-114.87 232.63,-114.87"/>
+</g>
+<g id="node8" class="node">
+<path fill="#dbeafe" stroke="#1f2933" d="M335.12,-103C335.12,-103 305.12,-103 305.12,-103 299.12,-103 293.12,-97 293.12,-91 293.12,-91 293.12,-77 293.12,-77 293.12,-71 299.12,-65 305.12,-65 305.12,-65 335.12,-65 335.12,-65 341.12,-65 347.12,-71 347.12,-77 347.12,-77 347.12,-91 347.12,-91 347.12,-97 341.12,-103 335.12,-103"/>
+<text xml:space="preserve" text-anchor="middle" x="320.12" y="-85.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Make</text>
+<text xml:space="preserve" text-anchor="middle" x="320.12" y="-70.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">light</text>
+</g>
+<g id="edge7" class="edge">
+<path fill="none" stroke="#1f2933" d="M253.99,-131.51C263.5,-124.82 274.53,-117.06 284.83,-109.82"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="286.61,-112.85 292.78,-104.23 282.59,-107.12 286.61,-112.85"/>
+</g>
+<g id="node10" class="node">
+<path fill="#dbeafe" stroke="#1f2933" d="M433.62,-103C433.62,-103 384.62,-103 384.62,-103 378.62,-103 372.62,-97 372.62,-91 372.62,-91 372.62,-77 372.62,-77 372.62,-71 378.62,-65 384.62,-65 384.62,-65 433.62,-65 433.62,-65 439.62,-65 445.62,-71 445.62,-77 445.62,-77 445.62,-91 445.62,-91 445.62,-97 439.62,-103 433.62,-103"/>
+<text xml:space="preserve" text-anchor="middle" x="409.12" y="-85.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Protect</text>
+<text xml:space="preserve" text-anchor="middle" x="409.12" y="-70.7" font-family="Helvetica,Arial,sans-serif" font-size="14.00">and carry</text>
+</g>
+<g id="edge9" class="edge">
+<path fill="none" stroke="#1f2933" d="M278.31,-131.51C304.27,-122.28 335.97,-111.01 361.67,-101.87"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="362.6,-105.26 370.85,-98.61 360.26,-98.66 362.6,-105.26"/>
+</g>
+<g id="node3" class="node">
+<path fill="#d1fae5" stroke="#1f2933" d="M72.25,-36C72.25,-36 12,-36 12,-36 6,-36 0,-30 0,-24 0,-24 0,-12 0,-12 0,-6 6,0 12,0 12,0 72.25,0 72.25,0 78.25,0 84.25,-6 84.25,-12 84.25,-12 84.25,-24 84.25,-24 84.25,-30 78.25,-36 72.25,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="42.12" y="-12.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Solar panel</text>
+</g>
+<g id="edge2" class="edge">
+<path fill="none" stroke="#1f2933" d="M54.3,-64.83C52.84,-59.34 51.2,-53.17 49.61,-47.18"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="53.01,-46.34 47.06,-37.58 46.24,-48.14 53.01,-46.34"/>
+</g>
+<g id="node5" class="node">
+<path fill="#d1fae5" stroke="#1f2933" d="M150.25,-36C150.25,-36 114,-36 114,-36 108,-36 102,-30 102,-24 102,-24 102,-12 102,-12 102,-6 108,0 114,0 114,0 150.25,0 150.25,0 156.25,0 162.25,-6 162.25,-12 162.25,-12 162.25,-24 162.25,-24 162.25,-30 156.25,-36 150.25,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="132.12" y="-12.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Battery</text>
+</g>
+<g id="edge4" class="edge">
+<path fill="none" stroke="#1f2933" d="M138.57,-64.83C137.8,-59.34 136.93,-53.17 136.09,-47.18"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="139.6,-47.03 134.74,-37.61 132.67,-48 139.6,-47.03"/>
+</g>
+<g id="node7" class="node">
+<path fill="#d1fae5" stroke="#1f2933" d="M266,-36C266,-36 192.25,-36 192.25,-36 186.25,-36 180.25,-30 180.25,-24 180.25,-24 180.25,-12 180.25,-12 180.25,-6 186.25,0 192.25,0 192.25,0 266,0 266,0 272,0 278,-6 278,-12 278,-12 278,-24 278,-24 278,-30 272,-36 266,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="229.12" y="-12.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Control board</text>
+</g>
+<g id="edge6" class="edge">
+<path fill="none" stroke="#1f2933" d="M229.12,-64.83C229.12,-59.34 229.12,-53.17 229.12,-47.18"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="232.63,-47.63 229.13,-37.63 225.63,-47.63 232.63,-47.63"/>
+</g>
+<g id="node9" class="node">
+<path fill="#d1fae5" stroke="#1f2933" d="M360.12,-36C360.12,-36 308.12,-36 308.12,-36 302.12,-36 296.12,-30 296.12,-24 296.12,-24 296.12,-12 296.12,-12 296.12,-6 302.12,0 308.12,0 308.12,0 360.12,0 360.12,0 366.12,0 372.12,-6 372.12,-12 372.12,-12 372.12,-24 372.12,-24 372.12,-30 366.12,-36 360.12,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="334.12" y="-12.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">LED lamp</text>
+</g>
+<g id="edge8" class="edge">
+<path fill="none" stroke="#1f2933" d="M324.1,-64.83C325.3,-59.34 326.65,-53.17 327.96,-47.18"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="331.34,-48.11 330.06,-37.59 324.5,-46.61 331.34,-48.11"/>
+</g>
+<g id="node11" class="node">
+<path fill="#d1fae5" stroke="#1f2933" d="M432.12,-36C432.12,-36 402.12,-36 402.12,-36 396.12,-36 390.12,-30 390.12,-24 390.12,-24 390.12,-12 390.12,-12 390.12,-6 396.12,0 402.12,0 402.12,0 432.12,0 432.12,0 438.12,0 444.12,-6 444.12,-12 444.12,-12 444.12,-24 444.12,-24 444.12,-30 438.12,-36 432.12,-36"/>
+<text xml:space="preserve" text-anchor="middle" x="417.12" y="-12.2" font-family="Helvetica,Arial,sans-serif" font-size="14.00">Case</text>
+</g>
+<g id="edge10" class="edge">
+<path fill="none" stroke="#1f2933" d="M411.4,-64.83C412.08,-59.34 412.85,-53.17 413.6,-47.18"/>
+<polygon fill="#1f2933" stroke="#1f2933" points="417.03,-47.97 414.8,-37.62 410.08,-47.1 417.03,-47.97"/>
+</g>
+</g>
+</svg>
