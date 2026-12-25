@@ -1,24 +1,30 @@
-// Take the screenshots of languages/17-webassembly again. Run from the vault root (about 25 seconds):
+// Take the screenshots of languages/17-webassembly again. Run from the vault root (about a minute):
 //
 //     node scripts/screenshots/webassembly.mjs           # every picture
 //     node scripts/screenshots/webassembly.mjs wasm2     # only the pictures whose name starts with this
 //
 // Every picture is a real page from a lesson's lab, in a real Firefox, after real clicks. The text on the page is
 // checked before the picture is taken, so a picture can't disagree with its lesson. Pages that must go wrong are
-// made in a copy, never in the lab itself. Needs Firefox, Node, ImageMagick and wabt. Checked with Firefox 162.
+// made in a copy, never in the lab itself. Needs Firefox, Node, ImageMagick, wabt, clang, lld,
+// Rust and wasm-bindgen. Checked with Firefox 162.
 import { execFileSync } from "node:child_process";
 import { resolve } from "node:path";
 import { withFirefox } from "./firefox.mjs";
 
 const SUBJECT = "languages/17-webassembly";
 const lab = (lesson) => `${SUBJECT}/${lesson}/labs/webassembly`;
-const [FIRST, SECOND, THIRD] = ["01-a-module-typed-by-hand", "02-the-text-format", "03-memory"].map(lab);
+const [FIRST, SECOND, THIRD, FOURTH, FIFTH] = ["01-a-module-typed-by-hand", "02-the-text-format", "03-memory",
+  "04-a-module-from-c", "05-a-module-from-rust"].map(lab);
 const MAKE = ["node", "make.mjs"];
 const BILL = ["wat2wasm", "bill.wat"];
 const RECEIPT = ["wat2wasm", "receipt.wat"];
+const ORDER = ["sh", "order.sh"];
+const BUKA = ["sh", "buka.sh"];
 execFileSync(MAKE[0], MAKE.slice(1), { cwd: FIRST });
 execFileSync(BILL[0], BILL.slice(1), { cwd: SECOND });
 execFileSync(RECEIPT[0], RECEIPT.slice(1), { cwd: THIRD });
+execFileSync(ORDER[0], ORDER.slice(1), { cwd: FOURTH });
+execFileSync(BUKA[0], BUKA.slice(1), { cwd: FIFTH, stdio: "pipe" });
 
 const BROKEN = "wasm validation error: at offset";
 const pictures = {
@@ -81,6 +87,53 @@ const pictures = {
     await page.open(await page.serve(page.copy(THIRD, [["receipt.mjs", "sum(PRICES, prices.length)", "sum(PRICES, 20000)"]])));
     await page.click("#go");
     await page.shows("#answer", "RuntimeError: index out of bounds");
+    await page.picture(name);
+  },
+  async "wasm4-page"(page, name) {
+    await page.open(await page.serve(FOURTH));
+    await page.click("#go");
+    await page.shows("#answer", "Thank you, ADUNNI: ₦5300");
+    await page.shows("#bytes", "65600: 02 00 00 00 dc 05 00 00\n65608: 01 00 00 00 20 03 00 00\n65616: 03 00 00 00 f4 01 00 00");
+    await page.picture(name);
+  },
+  async "wasm4-no-gap"(page, name) {
+    await page.open(await page.serve(page.copy(FOURTH, [["order.mjs", "PLATE = 8;", "PLATE = 5;"], ["order.mjs", "PRICE = 4;", "PRICE = 1;"]])));
+    await page.click("#go");
+    await page.shows("#answer", "Thank you, ADUNNI: ₦104858112");
+    await page.picture(name);
+  },
+  async "wasm4-missing"(page, name) {
+    await page.open(await page.serve(page.copy(FOURTH, [["order.c", "struct plate {\n", "int toupper(int letter);\n\nstruct plate {\n"],
+      ["order.c", "if (at[i] >= 'a' && at[i] <= 'z') at[i] -= 32;", "at[i] = toupper(at[i]);"],
+      ["order.sh", "-Wl,--strip-all", "-Wl,--strip-all -Wl,--allow-undefined"]], [ORDER])));
+    await page.shows("#answer", "TypeError: second argument must be an object");
+    await page.picture(name);
+  },
+  async "wasm5-page"(page, name) {
+    await page.open(await page.serve(FIFTH));
+    await page.click("#go");
+    await page.shows("#answer", "Thank you, ADUNNI: ₦5300");
+    await page.picture(name);
+  },
+  async "wasm5-changed"(page, name) {
+    await page.open(await page.serve(page.copy(FIFTH, [["src/lib.rs", "Thank you, {}", "Ẹ ṣé, {}"]], [BUKA])));
+    await page.type("#name", "ẹba");
+    await page.click("#go");
+    await page.shows("#answer", "Ẹ ṣé, ẸBA: ₦5300");
+    await page.picture(name);
+  },
+  async "wasm5-refused"(page, name) {
+    await page.open(await page.serve(FIFTH));
+    await page.type("#plates", "2x1500 fish");
+    await page.click("#go");
+    await page.shows("#answer", "Error: I can't read fish");
+    await page.picture(name);
+  },
+  async "wasm5-panic"(page, name) {
+    await page.open(await page.serve(page.copy(FIFTH, [["src/lib.rs", "cost_of(line).ok_or_else(|| JsError::new(&format!(\"I can't read {line}\")))?", "cost_of(line).unwrap()"]], [BUKA])));
+    await page.type("#plates", "2x1500 fish");
+    await page.click("#go");
+    await page.shows("#answer", "RuntimeError: unreachable executed");
     await page.picture(name);
   },
 };

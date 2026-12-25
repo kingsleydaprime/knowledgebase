@@ -1,0 +1,9 @@
+{
+  "lesson": "languages/17-webassembly/04-a-module-from-c/index.md",
+  "run": [
+    ["sh", "order.sh"],
+    ["node", "sell.mjs"],
+    ["node", "--test"]
+  ],
+  "embedded": ["order.c", "order.sh", "order.mjs", "sell.mjs", "index.html", "order.test.mjs"]
+}

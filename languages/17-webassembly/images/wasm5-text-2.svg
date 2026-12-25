@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 128" width="320" height="128" role="img">
+<title>ẹba takes 5 bytes: ẹ takes 3, b takes 1, a takes 1</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="13.0" y="12.0" width="130.0" height="40.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="78.0" y="39.0" font-size="19" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">ẹ</text>
+<rect x="13.0" y="58.0" width="42.0" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="34.0" y="81.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">e1</text>
+<rect x="57.0" y="58.0" width="42.0" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="78.0" y="81.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">ba</text>
+<rect x="101.0" y="58.0" width="42.0" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="122.0" y="81.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">b9</text>
+<rect x="145.0" y="12.0" width="42.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="166.0" y="39.0" font-size="19" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">b</text>
+<rect x="145.0" y="58.0" width="42.0" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="166.0" y="81.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">62</text>
+<rect x="189.0" y="12.0" width="42.0" height="40.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="210.0" y="39.0" font-size="19" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">a</text>
+<rect x="189.0" y="58.0" width="42.0" height="34.0" fill="#ffffff" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="210.0" y="81.0" font-size="15" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">61</text>
+<text x="12.0" y="118.0" font-size="16" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">5 bytes</text>
+</svg>

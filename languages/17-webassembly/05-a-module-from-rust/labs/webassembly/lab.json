@@ -1,0 +1,10 @@
+{
+  "lesson": "languages/17-webassembly/05-a-module-from-rust/index.md",
+  "run": [
+    ["sh", "buka.sh"],
+    ["node", "greet.mjs"],
+    ["node", "inside.mjs"],
+    ["node", "--test"]
+  ],
+  "embedded": ["Cargo.toml", "src/lib.rs", "buka.sh", "greet.mjs", "inside.mjs", "serve.mjs", "index.html", "buka.test.mjs"]
+}

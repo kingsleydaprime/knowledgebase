@@ -1,6 +1,6 @@
 """Draw the pictures for languages/17-webassembly.
 
-    python3 scripts/diagrams/webassembly.py    # run from the vault root (a few seconds; needs node and wabt)
+    python3 scripts/diagrams/webassembly.py    # run from the vault root (a few seconds; needs node, wabt, clang and lld)
 
 Output: languages/17-webassembly/images/wasm*.svg. The numbers in each picture are asserted against the lessons' own
 labs first. The screenshots (wasm*.png) in the same folder come from scripts/screenshots/webassembly.mjs instead.
@@ -38,6 +38,7 @@ def build():
     subprocess.run(['node', 'make.mjs'], cwd=lab(1), check=True, capture_output=True)
     subprocess.run(['wat2wasm', 'bill.wat'], cwd=lab(2), check=True)
     subprocess.run(['wat2wasm', 'receipt.wat'], cwd=lab(3), check=True)
+    subprocess.run(['sh', 'order.sh'], cwd=lab(4), check=True)
 
 
 def arrow(s, x1, y1, x2, y2, color=INK, width=1.8):
@@ -240,7 +241,100 @@ def the_four_bytes():
     four_bytes('wasm3-70000.svg', 70000)
 
 
+def the_places():
+    """Where clang and lld put things, from the module itself."""
+    held = node(4, 'order.wasm', 'return [x.__stack_pointer.value, x.thanks.value, x.plates.value, x.memory.buffer.byteLength]')
+    assert held == [65536, 65536, 65600, 131072]
+    s = Svg(640, 268, 'Memory from the top: the stack from 0, thanks from 65536, plates from 65600, and nothing from 65760 to the end at 131072')
+    rows = [(0, 'the stack', 'for C itself; ours is empty', GREY, 60), (65536, 'thanks', '64 bytes', BLUE, 44),
+            (65600, 'plates', '20 × 8 = 160 bytes', GREEN, 44), (65760, 'nothing yet', 'the rest of the second page', '#ffffff', 60)]
+    y = 14
+    for at, name, note, fill, high in rows:
+        s.rect(110, y, 510, high, fill, INK)
+        s.text(100, y + 18, f'{at:,}'.replace(',', '') , 16, anchor='end')
+        s.text(126, y + high / 2 + 6, name, 18, anchor='start', weight='bold')
+        s.text(606, y + high / 2 + 6, note, 16, anchor='end')
+        y += high
+    s.text(110, y + 28, 'the numbers on the left are addresses', 14, '#6b7280', 'start')
+    s.save('wasm4-places.svg', OUT)
+
+
+def the_gap():
+    lib = 'file://' + os.path.abspath(os.path.join(lab(4), 'order.mjs'))
+    held = node(4, 'order.wasm', f'const {{ makeOrder }} = await import("{lib}"); makeOrder(x).order("Adunni", [[2, 1500]]); return [...new Uint8Array(x.memory.buffer, 65600, 8)];')
+    assert held == [2, 0, 0, 0, 0xdc, 5, 0, 0]
+    s = Svg(640, 150, 'One struct plate in eight bytes: the count 2 in byte 0, a gap in bytes 1 to 3, and the price 1500 in bytes 4 to 7')
+    for i, byte in enumerate(held):
+        x = 14 + i * 77
+        s.rect(x, 44, 72, 48, YELLOW if i == 0 else GREY if i < 4 else GREEN, INK)
+        s.text(x + 36, 75, f'{byte:02x}', 20, weight='bold')
+        s.text(x + 36, 116, f'+{i}', 16)
+    for x, label in ((50, 'count: 2'), (204, 'the gap'), (473, 'price: 1500')):
+        s.text(x, 30, label, 17, weight='bold')
+    s.text(14, 142, '+4 means: 4 bytes after the start of the struct', 14, '#6b7280', 'start')
+    s.save('wasm4-gap.svg', OUT)
+
+
+def an_address(name, struct, wanted, start, place, answer):
+    """One worked address: jump over whole structs, then step inside one. The sizes come from clang."""
+    test = f'#include <stddef.h>\nstruct it {{ {struct} }};\nint size = sizeof(struct it), in = offsetof(struct it, {wanted});\n'
+    ir = subprocess.run(['clang', '--target=wasm32', '-S', '-emit-llvm', '-x', 'c', '-', '-o', '-'], input=test, capture_output=True, text=True, check=True).stdout
+    size, inside = (int(re.search(rf'@{n} = .*global i32 (\d+)', ir)[1]) for n in ('size', 'in'))
+    assert start + place * size + inside == answer
+    first = start + place * size
+    s = Svg(640, 176, f'Start at {start}, jump over {place} structs of {size} bytes to {first}, then go {inside} bytes further to {answer}')
+    for x, w, fill, big, small in ((14, 190, BLUE, start, 'the list starts'), (225, 190, YELLOW, first, f'place {place} starts'), (436, 190, GREEN, answer, f'its {wanted}')):
+        s.rect(x, 70, w, 48, fill, INK)
+        s.text(x + w / 2, 101, big, 20, weight='bold')
+        s.text(x + w / 2, 146, small, 16)
+    s.text(215, 28, f'+ {place} × {size}', 18, ACCENT, weight='bold')
+    s.text(425, 28, f'+ {inside}', 18, ACCENT, weight='bold')
+    for x in (215, 425):
+        s.path(f'M {x - 60} 66 C {x - 40} 34, {x + 40} 34, {x + 60} 64', ACCENT, 2.5)
+        s.path(f'M {x + 48} 57 L {x + 60} 65 L {x + 62} 50', ACCENT, 2.5)
+    s.save(name, OUT)
+
+
+def the_addresses():
+    an_address('wasm4-address-1.svg', 'unsigned char count; int price;', 'price', 65600, 2, 65620)
+    an_address('wasm4-address-2.svg', 'unsigned char count; int price;', 'count', 65600, 19, 65752)
+    an_address('wasm4-address-3.svg', 'unsigned char count; short price;', 'price', 1024, 5, 1046)
+
+
+def the_glue():
+    flowchart([('your page calls thanks with ẹba', 'data'), ('the glue asks Rust for 5 bytes\\nand writes the name there', 'prog'),
+               ('Rust makes the answer\\nand gives back its address and length', 'prog'),
+               ('the glue reads the answer\\nand gives its bytes back to Rust', 'prog'), ('your page gets: Thank you, ẸBA', 'data')],
+              'wasm5-glue.svg', 'Your page calls thanks. The glue asks Rust for 5 bytes and writes the name there. Rust gives back an address and a length. The glue reads the answer and gives its bytes back. Your page gets the text', OUT)
+
+
+def text_bytes(name, text, total):
+    """Each letter of a text above its own UTF-8 bytes."""
+    letters = [(letter, letter.encode()) for letter in text]
+    assert sum(len(b) for _, b in letters) == total
+    step = min(44, 616 / total)
+    s = Svg(max(320, 24 + total * step), 128, f'{text} takes {total} bytes: ' + ', '.join(f'{c if c != " " else "a space"} takes {len(b)}' for c, b in letters))
+    x = 12
+    for letter, held in letters:
+        wide = len(held) * step
+        s.rect(x + 1, 12, wide - 2, 40, {1: BLUE, 2: YELLOW, 3: GREEN}[len(held)], INK)
+        s.text(x + wide / 2, 39, letter, 19, weight='bold')
+        for i, byte in enumerate(held):
+            s.rect(x + i * step + 1, 58, step - 2, 34, '#ffffff', INK)
+            s.text(x + (i + 0.5) * step, 81, f'{byte:02x}', 15)
+        x += wide
+    s.text(12, 118, f'{total} bytes', 16, anchor='start', weight='bold')
+    s.save(name, OUT)
+
+
+def the_texts():
+    text_bytes('wasm5-text-1.svg', 'Adunni', 6)
+    text_bytes('wasm5-text-2.svg', 'ẹba', 5)
+    text_bytes('wasm5-text-3.svg', '₦2800 café', 13)
+
+
 if __name__ == '__main__':
     build()
-    for draw in (the_bytes, the_journey, the_wrap, the_sums, the_stack, the_total, the_days, the_loops, the_memory, the_four_bytes):
+    for draw in (the_bytes, the_journey, the_wrap, the_sums, the_stack, the_total, the_days, the_loops, the_memory, the_four_bytes,
+                 the_places, the_gap, the_addresses, the_glue, the_texts):
         draw()

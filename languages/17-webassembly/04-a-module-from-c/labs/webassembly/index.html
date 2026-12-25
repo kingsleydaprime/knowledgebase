@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<title>The bill</title>
+<style>
+  body { font: 20px system-ui, sans-serif; margin: 20px; max-width: 380px; }
+  label, output { display: block; margin: 12px 0; }
+  input { font: inherit; width: 11em; float: right; }
+  button { font: inherit; padding: 6px 20px; }
+  output { font-size: 26px; font-weight: bold; }
+  pre { font-size: 18px; }
+</style>
+
+<h1>The order</h1>
+<label>Name <input id="name" value="Adunni"></label>
+<label>Plates <input id="plates" value="2x1500 1x800 3x500"></label>
+<button id="go">Print</button>
+<output id="answer"></output>
+<pre id="bytes"></pre>
+
+<script type="module">
+  import { makeOrder } from "./order.mjs";
+
+  const find = (id) => document.getElementById(id);
+  const loading = WebAssembly.instantiateStreaming(fetch("order.wasm"));
+  loading.catch((problem) => { find("answer").textContent = problem; });
+  const { instance } = await loading;
+  const { order, look } = makeOrder(instance.exports);
+
+  find("go").onclick = () => {
+    try {
+      const lines = find("plates").value.trim().split(/\s+/).map((line) => line.split("x").map(Number));
+      const { thanks, total } = order(find("name").value, lines);
+      find("answer").textContent = `${thanks}: ₦${total}`;
+      find("bytes").textContent = lines.map((_, i) => look(i)).join("\n");
+    } catch (problem) {
+      find("answer").textContent = problem;
+    }
+  };
+</script>
+</html>

@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 176" width="640" height="176" role="img">
+<title>Start at 65600, jump over 2 structs of 8 bytes to 65616, then go 4 bytes further to 65620</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="14.0" y="70.0" width="190.0" height="48.0" fill="#dbeafe" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="109.0" y="101.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">65600</text>
+<text x="109.0" y="146.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">the list starts</text>
+<rect x="225.0" y="70.0" width="190.0" height="48.0" fill="#fef3c7" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="320.0" y="101.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">65616</text>
+<text x="320.0" y="146.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">place 2 starts</text>
+<rect x="436.0" y="70.0" width="190.0" height="48.0" fill="#d1fae5" stroke="#1f2933" stroke-width="1" fill-opacity="1"/>
+<text x="531.0" y="101.0" font-size="20" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">65620</text>
+<text x="531.0" y="146.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="normal" font-family="system-ui, sans-serif">its price</text>
+<text x="215.0" y="28.0" font-size="18" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+ 2 × 8</text>
+<text x="425.0" y="28.0" font-size="18" fill="#059669" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">+ 4</text>
+<path d="M 155 66 C 175 34, 255 34, 275 64" stroke="#059669" stroke-width="2.5" fill="none"/>
+<path d="M 263 57 L 275 65 L 277 50" stroke="#059669" stroke-width="2.5" fill="none"/>
+<path d="M 365 66 C 385 34, 465 34, 485 64" stroke="#059669" stroke-width="2.5" fill="none"/>
+<path d="M 473 57 L 485 65 L 487 50" stroke="#059669" stroke-width="2.5" fill="none"/>
+</svg>

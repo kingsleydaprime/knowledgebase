@@ -24,6 +24,7 @@ templates/
 **/labs/cpp/suya-check
 **/labs/cpp/*.o
 **/labs/webassembly/*.wasm
+**/labs/webassembly/glue/
 
 # Python bytecode caches (rebuilt on every run)
 __pycache__/
