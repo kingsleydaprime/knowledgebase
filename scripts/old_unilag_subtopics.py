@@ -1319,3 +1319,9 @@ PAPERS.update({
               ("Mock Exam 2: the cheapest feed, tickets at the gate, and a round pole", _M141 + "2"),
               ("Mock Exam 3: the carpenter, a secret code, and a T-shape", _M141 + "3")],
 })
+_M128 = "old-unilag-systems-engineering/100l/geg-128-mock-exam-"
+PAPERS.update({
+  "GEG 128": [("Mock Exam 1: filling a tank, the keke's journey, and a hollow steel tube", _M128 + "1"),
+              ("Mock Exam 2: a hanging rope, two leaves, and a triangular roof end", _M128 + "2"),
+              ("Mock Exam 3: too big and too small, the endless trumpet, and a gutter", _M128 + "3")],
+})

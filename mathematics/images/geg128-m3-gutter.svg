@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 310" width="460" height="310" role="img">
+<title>The centroid of a gutter</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="60.0" y="233.0" width="210.0" height="42.0" fill="#bfdbfe" stroke="#2563eb" stroke-width="2" fill-opacity="1"/>
+<rect x="60.0" y="23.0" width="21.0" height="210.0" fill="#bfdbfe" stroke="#2563eb" stroke-width="2" fill-opacity="1"/>
+<rect x="249.0" y="23.0" width="21.0" height="210.0" fill="#bfdbfe" stroke="#2563eb" stroke-width="2" fill-opacity="1"/>
+<line x1="40.0" y1="191.0" x2="290.0" y2="191.0" stroke="#dc2626" stroke-width="2" stroke-dasharray="7 5"/>
+<text x="298.0" y="196.0" font-size="13" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">centroid: 4 cm</text>
+<line x1="40.0" y1="275.0" x2="290.0" y2="275.0" stroke="#1f2933" stroke-width="1.4"/>
+<text x="298.0" y="280.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="normal" font-family="system-ui, sans-serif">measure from here: 0</text>
+<text x="165.0" y="259.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">floor: 10 cm × 2 cm</text>
+<text x="165.0" y="107.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="600" font-family="system-ui, sans-serif">walls: 1 cm × 10 cm</text>
+</svg>

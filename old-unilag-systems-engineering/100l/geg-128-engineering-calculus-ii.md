@@ -108,6 +108,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[statics/07-moments-of-inertia#When a mass is turning|When a mass is turning]]
    - [[statics/07-moments-of-inertia#Worked example 7: a rod, and two buckets|Worked example 7: a rod, and two buckets]]
 
+## Whole papers and mock exams
+
+For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
+
+- [[old-unilag-systems-engineering/100l/geg-128-mock-exam-1|Mock Exam 1: filling a tank, the keke's journey, and a hollow steel tube]]
+- [[old-unilag-systems-engineering/100l/geg-128-mock-exam-2|Mock Exam 2: a hanging rope, two leaves, and a triangular roof end]]
+- [[old-unilag-systems-engineering/100l/geg-128-mock-exam-3|Mock Exam 3: too big and too small, the endless trumpet, and a gutter]]
+
 ## About this page
 
 The details come from the old UNILAG B.Sc. Systems Engineering curriculum. Where one line of the outline named several topics, each one is listed on its own. The topics are listed in the order you learn them, which is not always the order of the official outline. A topic whose lesson isn't written yet opens its Coming soon page. A topic marked *coming soon* gets its parts listed once its lesson is written.
