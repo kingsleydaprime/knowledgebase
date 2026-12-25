@@ -82,15 +82,25 @@ $$q = \frac{V_w}{V_w + K_DV_e}$$
 
 **100 cm³ of water holds a compound with $K_D = 4.0$. You have 50 cm³ of ether. How much stays in the water if you use it (a) all at once, (b) in two parts of 25 cm³?**
 
+$V_w = 100$ cm³, $K_D = 4.0$, $V_e = 50$ cm³, $q = ?$.
+
 $$\begin{aligned}
 q &= \frac{V_w}{V_w + K_DV_e} &&\text{put 50 cm³ in} \\
-&= \frac{100}{100 + 4.0 \times 50} &&\text{work it out} \\
+&= \frac{100}{100 + 4.0 \times 50} &&\text{multiply 4.0 by 50} \\
+&= \frac{100}{100 + 200} &&\text{add below} \\
+&= \frac{100}{300} &&\text{divide} \\
 &= \mathbf{0.33}
 \end{aligned}$$
 
+$V_w = 100$ cm³, $K_D = 4.0$, $V_e = 25$ cm³, $q^2 = ?$.
+
 $$\begin{aligned}
-q^2 &= \left(\frac{100}{100 + 4.0 \times 25}\right)^2 &&\text{work it out} \\
-&= 0.50^2 = \mathbf{0.25}
+q^2 &= \left(\frac{V_w}{V_w + K_DV_e}\right)^2 &&\text{put the values in} \\
+&= \left(\frac{100}{100 + 4.0 \times 25}\right)^2 &&\text{multiply below} \\
+&= \left(\frac{100}{100 + 100}\right)^2 &&\text{add below} \\
+&= \left(\frac{100}{200}\right)^2 &&\text{divide} \\
+&= 0.50^2 &&\text{square 0.50} \\
+&= \mathbf{0.25}
 \end{aligned}$$
 
 Two small portions take **more** out than one big one. It is like rinsing soap from a cloth: twice with half a bucket beats once with a full one.
@@ -116,6 +126,8 @@ $R_f$ lies between 0 and 1. The same substance on the same plate with the same l
 <!-- bite: 73d6007e-c274-49c2-9a1d-5cee030812bc -->
 
 **The liquid climbs 8.0 cm. A dye climbs 5.6 cm. Food colour A is known to have $R_f = 0.70$, and B has 0.45. Which one is it?**
+
+$\text{distance of the spot} = 5.6$ cm, $\text{distance of the liquid} = 8.0$ cm, $R_f = ?$.
 
 $$\begin{aligned}
 R_f &= \frac{\text{distance of the spot}}{\text{distance of the liquid}} &&\text{put the values in} \\
@@ -154,11 +166,25 @@ Carbon and hydrogen: burn it. $\text{CO}_2$ turns lime water **milky**, and wate
 
 **0.46 g of a compound of $\text{C}$, $\text{H}$ and $\text{O}$ burns to 0.88 g of $\text{CO}_2$ and 0.54 g of $\text{H}_2\text{O}$. Its molar mass is 46 g/mol. Find its formula.**
 
+$m(\text{CO}_2) = 0.88$ g, $m(\text{H}_2\text{O}) = 0.54$ g, $m = 0.46$ g, $n(\text{C}) = ?$, $n(\text{H}) = ?$, $n(\text{O}) = ?$.
+
 $$\begin{aligned}
-n(\text{C}) &= \frac{0.88}{44} = 0.020 \text{ mol} &&\text{find the hydrogen; each water has two} \\
-n(\text{H}) &= 2 \times \frac{0.54}{18} = 0.060 \text{ mol} &&\text{the rest of the mass is oxygen} \\
-m(\text{O}) &= 0.46 - 0.020 \times 12 - 0.060 \times 1 = 0.16 \text{ g} &&\text{divide by 16} \\
-n(\text{O}) &= \frac{0.16}{16} = 0.010 \text{ mol}
+n(\text{C}) &= \frac{m(\text{CO}_2)}{44} &&\text{put the value in} \\
+&= \frac{0.88}{44} &&\text{divide} \\
+&= 0.020 \text{ mol} &&\text{now the hydrogen; each water has two} \\
+n(\text{H}) &= 2 \times \frac{m(\text{H}_2\text{O})}{18} &&\text{put the value in} \\
+&= 2 \times \frac{0.54}{18} &&\text{divide} \\
+&= 2 \times 0.03 &&\text{multiply} \\
+&= 0.060 \text{ mol} &&\text{the rest of the mass is oxygen} \\
+m(\text{O}) &= m - 12\,n(\text{C}) - 1\,n(\text{H}) &&\text{put the values in} \\
+&= 0.46 - 12 \times 0.020 - 1 \times 0.060 &&\text{multiply 12 by 0.020} \\
+&= 0.46 - 0.24 - 1 \times 0.060 &&\text{multiply 1 by 0.060} \\
+&= 0.46 - 0.24 - 0.06 &&\text{take 0.24 away} \\
+&= 0.22 - 0.06 &&\text{subtract} \\
+&= 0.16 \text{ g} &&\text{divide by 16 to get moles} \\
+n(\text{O}) &= \frac{m(\text{O})}{16} &&\text{put the value in} \\
+&= \frac{0.16}{16} &&\text{divide} \\
+&= 0.010 \text{ mol}
 \end{aligned}$$
 
 The ratio is $0.020 : 0.060 : 0.010 = 2 : 6 : 1$. The empirical formula is $\text{C}_2\text{H}_6\text{O}$, with 46 g/mol. So it is also the **molecular formula: $\text{C}_2\text{H}_6\text{O}$**.
@@ -178,15 +204,27 @@ Here $C$, $N$, $H$ and $X$ are the numbers of carbon, nitrogen, hydrogen and hal
 
 **Find it for (a) benzene $\text{C}_6\text{H}_6$ and (b) $\text{C}_4\text{H}_8\text{O}$.**
 
+$C = 6$, $H = 6$, $DU = ?$.
+
 $$\begin{aligned}
-DU &= \frac{2 \times 6 + 2 - 6}{2} &&\text{work it out} \\
+DU &= \frac{2C + 2 - H}{2} &&\text{put the values in} \\
+&= \frac{2 \times 6 + 2 - 6}{2} &&\text{multiply 2 by 6} \\
+&= \frac{12 + 2 - 6}{2} &&\text{add 2 on top} \\
+&= \frac{14 - 6}{2} &&\text{subtract on top} \\
+&= \frac{8}{2} &&\text{divide} \\
 &= \mathbf{4}
 \end{aligned}$$
 
 One ring and three pi bonds.
 
+$C = 4$, $H = 8$, $DU = ?$.
+
 $$\begin{aligned}
-DU &= \frac{2 \times 4 + 2 - 8}{2} &&\text{work it out} \\
+DU &= \frac{2C + 2 - H}{2} &&\text{put the values in} \\
+&= \frac{2 \times 4 + 2 - 8}{2} &&\text{multiply 2 by 4} \\
+&= \frac{8 + 2 - 8}{2} &&\text{add 2 on top} \\
+&= \frac{10 - 8}{2} &&\text{subtract on top} \\
+&= \frac{2}{2} &&\text{divide} \\
 &= \mathbf{1}
 \end{aligned}$$
 
@@ -315,7 +353,13 @@ It is **ethanoic acid, $\text{CH}_3\text{COOH}$**.
 
    <details><summary>Answer</summary>
 
-   $R_f = \frac{6.0}{10.0} = \mathbf{0.60}$.
+   $d_{\text{spot}} = 6.0$ cm, $d_{\text{solvent}} = 10.0$ cm, $R_f = ?$.
+
+   $$\begin{aligned}
+   R_f &= \frac{d_{\text{spot}}}{d_{\text{solvent}}} &&\text{put the values in} \\
+   &= \frac{6.0}{10.0} &&\text{divide} \\
+   &= \mathbf{0.60}
+   \end{aligned}$$
 
    </details>
 
@@ -333,8 +377,14 @@ It is **ethanoic acid, $\text{CH}_3\text{COOH}$**.
 
    <details><summary>Answer</summary>
 
+   $C = 7$, $H = 6$, $DU = ?$.
+
    $$\begin{aligned}
-   DU &= \frac{2 \times 7 + 2 - 6}{2} &&\text{work it out} \\
+   DU &= \frac{2C + 2 - H}{2} &&\text{put the values in} \\
+   &= \frac{2 \times 7 + 2 - 6}{2} &&\text{multiply 2 by 7} \\
+   &= \frac{14 + 2 - 6}{2} &&\text{add 2 on top} \\
+   &= \frac{16 - 6}{2} &&\text{subtract on top} \\
+   &= \frac{10}{2} &&\text{divide} \\
    &= \mathbf{5}
    \end{aligned}$$
 

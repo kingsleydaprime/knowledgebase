@@ -173,12 +173,18 @@ There are two small dips. Boron lies below beryllium, because its last electron 
 
 Look for the **big jump**:
 
+first $= 738$ kJ/mol, second $= 1451$ kJ/mol, $\text{ratio} = ?$.
+
 $$\begin{aligned}
+\text{ratio} &= \frac{\text{second}}{\text{first}} &&\text{put the values in} \\
 \frac{\text{second}}{\text{first}} &= \frac{1451}{738} &&\text{divide} \\
 &= 1.97
 \end{aligned}$$
 
+second $= 1451$ kJ/mol, third $= 7733$ kJ/mol, $\text{ratio} = ?$.
+
 $$\begin{aligned}
+\text{ratio} &= \frac{\text{third}}{\text{second}} &&\text{put the values in} \\
 \frac{\text{third}}{\text{second}} &= \frac{7733}{1451} &&\text{divide} \\
 &= \mathbf{5.33}
 \end{aligned}$$

@@ -106,13 +106,23 @@ The haem in your blood is a complex of iron. It holds the oxygen you breathe. $\
 
 $\text{CN}^{-}$ and $\text{Cl}^{-}$ have the charge $-1$, and $\text{NH}_3$ has 0.
 
+$\text{CN}^-$ is $-1$, the charge is $-4$, $x = ?$.
+
 $$\begin{aligned}
-x + 6(-1) &= -4 &&\text{add 6 to both sides} \\
+\text{sum of the oxidation numbers} &= \text{charge} &&\text{put the values in} \\
+x + 6(-1) &= -4 &&\text{multiply 6 by −1} \\
+x - 6 &= -4 &&\text{add 6 to both sides} \\
 x &= \mathbf{+2}
 \end{aligned}$$
 
+$\text{NH}_3$ is $0$, $\text{Cl}^-$ is $-1$, the charge is $+1$, $x = ?$.
+
 $$\begin{aligned}
-x + 4(0) + 2(-1) &= +1 &&\text{add 2 to both sides} \\
+\text{sum of the oxidation numbers} &= \text{charge} &&\text{put the values in} \\
+x + 4(0) + 2(-1) &= +1 &&\text{multiply 4 by 0} \\
+x + 0 + 2(-1) &= +1 &&\text{multiply 2 by −1} \\
+x + 0 - 2 &= +1 &&\text{add the numbers} \\
+x - 2 &= +1 &&\text{add 2 to both sides} \\
 x &= \mathbf{+3}
 \end{aligned}$$
 
@@ -178,9 +188,12 @@ $\text{Fe}^{2+}$ has six d electrons. In $\lbrack \text{Fe}(\text{H}_2\text{O})_
 
 **$\lbrack \text{Ti}(\text{H}_2\text{O})_6\rbrack ^{3+}$ takes light of 510 nm out. Find the gap $\Delta$ in joules, and in kJ/mol.**
 
+$h = 6.63 \times 10^{-34}$ J s, $c = 3.0 \times 10^8$ m/s, $\lambda = 510 \times 10^{-9}$ m, $\Delta = ?$.
+
 $$\begin{aligned}
 \Delta &= \frac{hc}{\lambda} &&\text{put the values in} \\
-&= \frac{6.63 \times 10^{-34} \times 3.0 \times 10^8}{510 \times 10^{-9}} &&\text{work it out} \\
+&= \frac{6.63 \times 10^{-34} \times 3.0 \times 10^8}{510 \times 10^{-9}} &&\text{multiply on top} \\
+&= \frac{1.989 \times 10^{-25}}{510 \times 10^{-9}} &&\text{divide} \\
 &= \mathbf{3.9 \times 10^{-19} \text{ J}}
 \end{aligned}$$
 
@@ -209,15 +222,23 @@ Iron, cobalt and nickel go further: whole crowds of their atoms line up. That is
 
 **Find the magnetic moment of (a) $\text{Mn}^{2+}$ with 5 single electrons, and (b) $\text{Cu}^{2+}$ with 1.**
 
+$n = 5$, $\mu = ?$.
+
 $$\begin{aligned}
-\mu &= \sqrt{n(n + 2)} &&\text{put n = 5 in} \\
-&= \sqrt{5 \times 7} &&\text{work it out} \\
+\mu &= \sqrt{n(n + 2)} &&\text{put the values in} \\
+&= \sqrt{5 (5 + 2)} &&\text{add under the root} \\
+&= \sqrt{5 \times 7} &&\text{multiply under the root} \\
+&= \sqrt{35} &&\text{take the square root} \\
 &= \mathbf{5.92 \text{ BM}}
 \end{aligned}$$
 
+$n = 1$, $\mu = ?$.
+
 $$\begin{aligned}
-\mu &= \sqrt{n(n + 2)} &&\text{put n = 1 in} \\
-&= \sqrt{1 \times 3} &&\text{work it out} \\
+\mu &= \sqrt{n(n + 2)} &&\text{put the values in} \\
+&= \sqrt{1 (1 + 2)} &&\text{add under the root} \\
+&= \sqrt{1 \times 3} &&\text{multiply under the root} \\
+&= \sqrt{3} &&\text{take the square root} \\
 &= \mathbf{1.73 \text{ BM}}
 \end{aligned}$$
 
@@ -305,8 +326,14 @@ Transition metals are the world's favourite **catalysts**: they can lend and tak
 
    <details><summary>Answer</summary>
 
+   $\text{H}_2\text{O}$ is $0$, $\text{Cl}^-$ is $-1$, the charge is $+1$, $x = ?$.
+
    $$\begin{aligned}
-   x + 4(0) + 2(-1) &= +1 &&\text{add 2 to both sides} \\
+   \text{sum of the oxidation numbers} &= \text{charge} &&\text{put the values in} \\
+   x + 4(0) + 2(-1) &= +1 &&\text{multiply 4 by 0} \\
+   x + 0 + 2(-1) &= +1 &&\text{multiply 2 by −1} \\
+   x + 0 - 2 &= +1 &&\text{add the numbers} \\
+   x - 2 &= +1 &&\text{add 2 to both sides} \\
    x &= \mathbf{+3}
    \end{aligned}$$
 
@@ -326,9 +353,13 @@ Transition metals are the world's favourite **catalysts**: they can lend and tak
 
    <details><summary>Answer</summary>
 
+   $n = 4$, $\mu = ?$.
+
    $$\begin{aligned}
-   \mu &= \sqrt{n(n + 2)} &&\text{put n = 4 in} \\
-   &= \sqrt{4 \times 6} &&\text{work it out} \\
+   \mu &= \sqrt{n(n + 2)} &&\text{put the values in} \\
+   &= \sqrt{4 (4 + 2)} &&\text{add under the root} \\
+   &= \sqrt{4 \times 6} &&\text{multiply under the root} \\
+   &= \sqrt{24} &&\text{take the square root} \\
    &= \mathbf{4.90 \text{ BM}}
    \end{aligned}$$
 

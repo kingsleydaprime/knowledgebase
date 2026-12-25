@@ -78,6 +78,8 @@ In a **flame** they show colours: lithium **red**, sodium **yellow**, potassium 
 
 **4.6 g of sodium is dropped into water. How much hydrogen forms at STP?**
 
+$m = 4.6$ g, $M = 23$ g/mol, $n(\text{Na}) = ?$.
+
 $$\begin{aligned}
 n(\text{Na}) &= \frac{m}{M} &&\text{put the values in} \\
 &= \frac{4.6}{23} &&\text{divide} \\
@@ -85,6 +87,8 @@ n(\text{Na}) &= \frac{m}{M} &&\text{put the values in} \\
 \end{aligned}$$
 
 2 $\text{Na}$ give 1 $\text{H}_2$, so 0.10 mol of $\text{H}_2$.
+
+$n = 0.10$ mol, $V = ?$.
 
 $$\begin{aligned}
 V &= n \times 22.4 &&\text{put the value in} \\
@@ -99,6 +103,8 @@ V &= n \times 22.4 &&\text{put the value in} \\
 
 **3.9 g of an alkali metal gives 1.12 dm³ of hydrogen at STP with water. Which metal is it?**
 
+$V = 1.12$ dm³, $n(\text{H}_2) = ?$.
+
 $$\begin{aligned}
 n(\text{H}_2) &= \frac{V}{22.4} &&\text{put the value in} \\
 &= \frac{1.12}{22.4} &&\text{divide} \\
@@ -106,6 +112,8 @@ n(\text{H}_2) &= \frac{V}{22.4} &&\text{put the value in} \\
 \end{aligned}$$
 
 So there was $2 \times 0.050 = 0.10$ mol of the metal.
+
+$m = 3.9$ g, $n = 0.10$ mol, $M = ?$.
 
 $$\begin{aligned}
 M &= \frac mn &&\text{put the values in} \\
@@ -154,9 +162,13 @@ That is why you can drink barium sulfate before an X-ray, though barium ions are
 
 **How much quicklime, $\text{CaO}$, comes from 25 t of limestone, $\text{CaCO}_3$?**
 
+$m(\text{CaCO}_3) = 25$ t, $m(\text{CaO}) = ?$.
+
 $$\begin{aligned}
-\frac{m(\text{CaO})}{m(\text{CaCO}_3)} &= \frac{56}{100} &&\text{multiply both sides by 25 t} \\
-m(\text{CaO}) &= 0.56 \times 25 &&\text{multiply} \\
+\frac{m(\text{CaO})}{m(\text{CaCO}_3)} &= \frac{56}{100} &&\text{multiply both sides by m(CaCO₃)} \\
+m(\text{CaO}) &= \frac{56}{100} \times m(\text{CaCO}_3) &&\text{put the value in} \\
+&= \frac{56}{100} \times 25 &&\text{divide} \\
+&= 0.56 \times 25 &&\text{multiply} \\
 &= \mathbf{14 \text{ t}}
 \end{aligned}$$
 
@@ -224,18 +236,30 @@ The oxides show the change too:
 
 **Find the oxidation number of (a) lead in $\text{PbO}_2$, (b) lead in $\text{PbCl}_2$ and (c) tin in $\text{SnCl}_4$. Which of the three is an oxidising agent?**
 
+O is $-2$, $x = ?$.
+
 $$\begin{aligned}
-x + 2(-2) &= 0 &&\text{add 4 to both sides} \\
+\text{sum of the oxidation numbers} &= \text{charge} &&\text{put the values in} \\
+x + 2(-2) &= 0 &&\text{multiply 2 by −2} \\
+x - 4 &= 0 &&\text{add 4 to both sides} \\
 x &= \mathbf{+4}
 \end{aligned}$$
 
+Cl is $-1$, $x = ?$.
+
 $$\begin{aligned}
-x + 2(-1) &= 0 &&\text{add 2 to both sides} \\
+\text{sum of the oxidation numbers} &= \text{charge} &&\text{put the values in} \\
+x + 2(-1) &= 0 &&\text{multiply 2 by −1} \\
+x - 2 &= 0 &&\text{add 2 to both sides} \\
 x &= \mathbf{+2}
 \end{aligned}$$
 
+Cl is $-1$, $x = ?$.
+
 $$\begin{aligned}
-x + 4(-1) &= 0 &&\text{add 4 to both sides} \\
+\text{sum of the oxidation numbers} &= \text{charge} &&\text{put the values in} \\
+x + 4(-1) &= 0 &&\text{multiply 4 by −1} \\
+x - 4 &= 0 &&\text{add 4 to both sides} \\
 x &= \mathbf{+4}
 \end{aligned}$$
 
@@ -313,10 +337,21 @@ Lead likes $+2$, so $\text{PbO}_2$ takes electrons: it is the oxidising agent. T
 
    <details><summary>Answer</summary>
 
-   $n = \frac{2.0}{40} = 0.050$ mol, and one $\text{Ca}$ gives one $\text{H}_2$.
+   $m = 2.0$ g, $M = 40$ g/mol, $n = ?$.
 
    $$\begin{aligned}
-   V &= 0.050 \times 22.4 &&\text{multiply} \\
+   n &= \frac mM &&\text{put the values in} \\
+   &= \frac{2.0}{40} &&\text{divide} \\
+   &= 0.050 \text{ mol}
+   \end{aligned}$$
+
+   One $\text{Ca}$ gives one $\text{H}_2$.
+
+   $n = 0.050$ mol, $V = ?$.
+
+   $$\begin{aligned}
+   V &= n \times 22.4 &&\text{put the values in} \\
+   &= 0.050 \times 22.4 &&\text{multiply} \\
    &= \mathbf{1.12 \text{ dm}^3}
    \end{aligned}$$
 
@@ -329,8 +364,11 @@ Lead likes $+2$, so $\text{PbO}_2$ takes electrons: it is the oxidising agent. T
 
    0.050 mol of $\text{H}_2$ needs 0.10 mol of the metal.
 
+   $m = 0.70$ g, $n = 0.10$ mol, $M = ?$.
+
    $$\begin{aligned}
-   M &= \frac{0.70}{0.10} &&\text{divide} \\
+   M &= \frac mn &&\text{put the values in} \\
+   &= \frac{0.70}{0.10} &&\text{divide} \\
    &= \mathbf{7.0 \text{ g/mol}}
    \end{aligned}$$
 

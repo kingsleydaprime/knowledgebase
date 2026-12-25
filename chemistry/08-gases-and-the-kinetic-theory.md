@@ -76,12 +76,18 @@ No gas is perfectly ideal, but air in this room is very close.
 
 **A 12.0 dm³ cylinder holds oxygen at 27 °C and 1500 kPa. How many moles and how many grams are in it? (O = 16)**
 
+$p = 1500$ kPa, $V = 12.0$ dm³, $R = 8.31$ J/(mol K), $T = 300$ K, $n = ?$.
+
 $$\begin{aligned}
 pV &= nRT &&\text{divide both sides by RT} \\
 n &= \frac{pV}{RT} &&\text{put the values in, with T = 300 K} \\
-&= \frac{1500 \times 12.0}{8.31 \times 300} &&\text{work it out} \\
+&= \frac{1500 \times 12.0}{8.31 \times 300} &&\text{multiply 1500 by 12.0} \\
+&= \frac{18\,000}{8.31 \times 300} &&\text{multiply below} \\
+&= \frac{18\,000}{2493} &&\text{divide} \\
 &= \mathbf{7.22 \text{ mol}}
 \end{aligned}$$
+
+$n = 7.22$ mol, $M = 32$ g/mol, $m = ?$.
 
 $$\begin{aligned}
 m &= nM &&\text{put the values in; oxygen is O₂, so M = 32} \\
@@ -100,7 +106,17 @@ A balloon doesn't care whether it holds hydrogen or carbon dioxide. The molecule
 
 > **The molar volume of a gas is 22.4 dm³ at STP.**
 
-**STP** means standard temperature and pressure: 0 °C and 101.3 kPa (1 atm). Check it: $V = \dfrac{nRT}{p} = \dfrac{1 \times 8.31 \times 273}{101.3} = 22.4$ dm³.
+**STP** means standard temperature and pressure: 0 °C and 101.3 kPa (1 atm). Check it: $n = 1$ mol, $R = 8.31$ J/(mol K), $T = 273$ K, $p = 101.3$ kPa, $V = ?$.
+
+$$\begin{aligned}
+V &= \frac{nRT}{p} &&\text{put the values in} \\
+&= \frac{1 \times 8.31 \times 273}{101.3} &&\text{multiply 1 by 8.31} \\
+&= \frac{8.31 \times 273}{101.3} &&\text{multiply on top} \\
+&= \frac{2269}{101.3} &&\text{divide} \\
+&= 22.4 \text{ dm}^3
+\end{aligned}$$
+
+So for any gas at STP:
 
 $$n = \frac{V}{22.4}$$
 
@@ -113,6 +129,8 @@ $$n = \frac{V}{22.4}$$
 
 $$\text{CaCO}_3 + 2\,\text{HCl} \rightarrow \text{CaCl}_2 + \text{H}_2\text{O} + \text{CO}_2$$
 
+$m = 25$ g, $M = 100$ g/mol, $n = ?$.
+
 $$\begin{aligned}
 n &= \frac mM &&\text{put limestone in} \\
 &= \frac{25}{100} &&\text{divide} \\
@@ -120,6 +138,8 @@ n &= \frac mM &&\text{put limestone in} \\
 \end{aligned}$$
 
 1 mole of limestone gives 1 mole of gas.
+
+$n = 0.25$ mol, $V = ?$.
 
 $$\begin{aligned}
 V &= n \times 22.4 &&\text{put the moles in} \\
@@ -144,6 +164,8 @@ So a **heavier** molecule makes a denser gas, and a **hot** gas is thin. Hot air
 <!-- bite: 2c58bb21-aa8a-40b5-a659-f043dd908a2a -->
 
 **A gas has a density of 1.96 g/dm³ at STP. Find its molar mass. Is it $\text{O}_2$, $\text{CO}_2$ or $\text{SO}_2$?**
+
+$\rho = 1.96$ g/dm³, $M = ?$.
 
 $$\begin{aligned}
 M &= \rho \times 22.4 &&\text{put the density in; 22.4 dm³ hold one mole} \\
@@ -175,17 +197,23 @@ $x_A$ is the **mole fraction**: the share of gas A among all the molecules.
 
 **A tank holds 2.0 mol of oxygen and 6.0 mol of nitrogen at 400 kPa. Find both partial pressures.**
 
+$n_{\text{O}} = 2.0$ mol, $n = 8.0$ mol, $x_{\text{O}} = ?$.
+
 $$\begin{aligned}
 x_{\text{O}} &= \frac{n_{\text{O}}}{n} &&\text{put the values in} \\
 &= \frac{2.0}{8.0} &&\text{divide} \\
 &= 0.25
 \end{aligned}$$
 
+$x_{\text{O}} = 0.25$, $p = 400$ kPa, $p_{\text{O}} = ?$.
+
 $$\begin{aligned}
 p_{\text{O}} &= x_{\text{O}}\,p &&\text{put the values in} \\
 &= 0.25 \times 400 &&\text{multiply} \\
 &= \mathbf{100 \text{ kPa}}
 \end{aligned}$$
+
+$p = 400$ kPa, $p_{\text{O}} = 100$ kPa, $p_{\text{N}} = ?$.
 
 $$\begin{aligned}
 p_{\text{N}} &= p - p_{\text{O}} &&\text{put the values in} \\
@@ -217,9 +245,12 @@ A helium balloon is flat after a day, and one with air lasts a week. Now you kno
 
 **Ammonia ($M = 17$) and hydrogen chloride ($M = 36.5$) start at the two ends of a glass tube. How many times as fast is ammonia? Where does the white ring form?**
 
+$M_2 = 36.5$ g/mol, $M_1 = 17$ g/mol, $\frac{r_1}{r_2} = ?$.
+
 $$\begin{aligned}
 \frac{r_1}{r_2} &= \sqrt{\frac{M_2}{M_1}} &&\text{put ammonia on top} \\
-&= \sqrt{\frac{36.5}{17}} &&\text{divide, and take the root} \\
+&= \sqrt{\frac{36.5}{17}} &&\text{divide} \\
+&= \sqrt{2.147} &&\text{take the square root} \\
 &= \mathbf{1.47}
 \end{aligned}$$
 
@@ -249,15 +280,24 @@ $$\left(p + \frac{an^2}{V^2}\right)(V - nb) = nRT$$
 
 **1.00 mol of $\text{CO}_2$ is squeezed into 0.500 dm³ at 300 K. Find the pressure (a) from $pV = nRT$, and (b) from van der Waals, with $a = 364$ kPa dm$^6$/mol$^2$ and $b = 0.0427$ dm³/mol.**
 
+$n = 1.00$ mol, $R = 8.31$ J/(mol K), $T = 300$ K, $V = 0.500$ dm³, $p = ?$.
+
 $$\begin{aligned}
 p &= \frac{nRT}{V} &&\text{put the values in} \\
-&= \frac{8.31 \times 300}{0.500} &&\text{work it out} \\
+&= \frac{1.00 \times 8.31 \times 300}{0.500} &&\text{multiply 1.00 by 8.31} \\
+&= \frac{8.31 \times 300}{0.500} &&\text{multiply on top} \\
+&= \frac{2493}{0.500} &&\text{divide} \\
 &= \mathbf{4990 \text{ kPa}}
 \end{aligned}$$
 
+$n = 1.00$ mol, $nRT = 2493$ kPa dm³, $V = 0.500$ dm³, $a = 364$ kPa dm⁶/mol², $b = 0.0427$ dm³/mol, $p = ?$.
+
 $$\begin{aligned}
-p &= \frac{nRT}{V - nb} - \frac{an^2}{V^2} &&\text{put the values in} \\
-&= \frac{2493}{0.4573} - \frac{364}{0.250} &&\text{work out both parts} \\
+p &= \frac{nRT}{V - nb} - \frac{an^2}{V^2} &&\text{put the values in; n is 1.00} \\
+&= \frac{2493}{0.500 - 0.0427} - \frac{364}{0.500^2} &&\text{subtract below} \\
+&= \frac{2493}{0.4573} - \frac{364}{0.500^2} &&\text{divide 2493 by 0.4573} \\
+&= 5452 - \frac{364}{0.500^2} &&\text{square 0.500} \\
+&= 5452 - \frac{364}{0.250} &&\text{divide} \\
 &= 5452 - 1456 &&\text{subtract} \\
 &= \mathbf{4000 \text{ kPa}}
 \end{aligned}$$
@@ -332,11 +372,15 @@ The ideal gas promises about 25% too much, because $\text{CO}_2$ molecules pull 
 
    <details><summary>Answer</summary>
 
+   $m = 14$ g, $M = 28$ g/mol, $n = ?$.
+
    $$\begin{aligned}
    n &= \frac mM &&\text{put the values in; nitrogen is N₂} \\
    &= \frac{14}{28} &&\text{divide} \\
    &= 0.50 \text{ mol}
    \end{aligned}$$
+
+   $n = 0.50$ mol, $V = ?$.
 
    $$\begin{aligned}
    V &= n \times 22.4 &&\text{put the moles in} \\
@@ -351,11 +395,14 @@ The ideal gas promises about 25% too much, because $\text{CO}_2$ molecules pull 
 
    <details><summary>Answer</summary>
 
+   $M_2 = 32$ g/mol, $M_1 = 2$ g/mol, $\frac{r_1}{r_2} = ?$.
+
    $$\begin{aligned}
-   \frac{r_1}{r_2} &= \sqrt{\frac{M_2}{M_1}} &&\text{put hydrogen on top} \\
-   &= \sqrt{\frac{32}{2}} &&\text{divide, and take the root} \\
-   &= \mathbf{4.0}
-   \end{aligned}$$
+\frac{r_1}{r_2} &= \sqrt{\frac{M_2}{M_1}} &&\text{put hydrogen on top} \\
+&= \sqrt{\frac{32}{2}} &&\text{divide} \\
+&= \sqrt{16} &&\text{take the square root} \\
+&= \mathbf{4.0}
+\end{aligned}$$
 
    </details>
 
@@ -364,11 +411,14 @@ The ideal gas promises about 25% too much, because $\text{CO}_2$ molecules pull 
 
    <details><summary>Answer</summary>
 
+   $n_{\text{He}} = 3.0$ mol, $n_{\text{Ar}} = 2.0$ mol, so $n = 5.0$ mol; $p = 100$ kPa, $p_A = ?$.
+
    $$\begin{aligned}
-   p_A &= x_A\,p &&\text{put the values in} \\
-   &= \frac{3.0}{5.0} \times 100 &&\text{work it out} \\
-   &= \mathbf{60 \text{ kPa}}
-   \end{aligned}$$
+p_A &= x_A\,p &&\text{put the values in} \\
+&= \frac{3.0}{5.0} \times 100 &&\text{divide} \\
+&= 0.6 \times 100 &&\text{multiply} \\
+&= \mathbf{60 \text{ kPa}}
+\end{aligned}$$
 
    </details>
 
@@ -377,11 +427,15 @@ The ideal gas promises about 25% too much, because $\text{CO}_2$ molecules pull 
 
    <details><summary>Answer</summary>
 
+   $V = 0.280$ dm³, $n = ?$.
+
    $$\begin{aligned}
    n &= \frac{V}{22.4} &&\text{put the volume in} \\
    &= \frac{0.280}{22.4} &&\text{divide} \\
    &= 0.0125 \text{ mol}
    \end{aligned}$$
+
+   $m = 0.80$ g, $n = 0.0125$ mol, $M = ?$.
 
    $$\begin{aligned}
    M &= \frac mn &&\text{put the values in} \\

@@ -107,19 +107,23 @@ In the same way $\text{pOH} = -\log_{10}\lbrack \text{OH}^{-}\rbrack$, and $\tex
 
 (a) $\text{HCl}$ is strong, so $\lbrack \text{H}^{+}\rbrack = 0.020$.
 
+$\lbrack \text{H}^{+}\rbrack = 0.020$ mol/dm³, $\text{pH} = ?$.
+
 $$\begin{aligned}
 \text{pH} &= -\log_{10}\lbrack \text{H}^{+}\rbrack &&\text{put the value in} \\
-&= -\log_{10}0.020 &&\text{work it out} \\
+&= -\log_{10}0.020 &&\text{take the log} \\
 &= \mathbf{1.70}
 \end{aligned}$$
 
-(b)
+(b) $\lbrack \text{OH}^{-}\rbrack = 0.0050$ mol/dm³, $\text{pOH} = ?$.
 
 $$\begin{aligned}
 \text{pOH} &= -\log_{10}\lbrack \text{OH}^{-}\rbrack &&\text{put the value in} \\
-&= -\log_{10}0.0050 &&\text{work it out} \\
+&= -\log_{10}0.0050 &&\text{take the log} \\
 &= 2.30
 \end{aligned}$$
+
+$\text{pOH} = 2.30$, $\text{pH} = ?$.
 
 $$\begin{aligned}
 \text{pH} &= 14 - \text{pOH} &&\text{put the value in} \\
@@ -134,9 +138,11 @@ $$\begin{aligned}
 
 **The pH of a cola is 2.5. Find $\lbrack \text{H}^{+}\rbrack$.**
 
+$\text{pH} = 2.5$, $\lbrack \text{H}^{+}\rbrack = ?$.
+
 $$\begin{aligned}
 \lbrack \text{H}^{+}\rbrack  &= 10^{-\text{pH}} &&\text{put the pH in} \\
-&= 10^{-2.5} &&\text{work it out} \\
+&= 10^{-2.5} &&\text{work out the power} \\
 &= \mathbf{3.2 \times 10^{-3} \text{ mol/dm}^3}
 \end{aligned}$$
 
@@ -164,21 +170,29 @@ $$\lbrack \text{H}^{+}\rbrack = \sqrt{K_ac}$$
 
 **Find the pH of 0.10 mol/dm³ ethanoic acid. ($K_a = 1.8 \times 10^{-5}$) What share of it is split?**
 
+$K_a = 1.8 \times 10^{-5}$, $c = 0.10$ mol/dm³, $\lbrack \text{H}^{+}\rbrack = ?$.
+
 $$\begin{aligned}
 \lbrack \text{H}^{+}\rbrack  &= \sqrt{K_ac} &&\text{put the values in} \\
-&= \sqrt{1.8 \times 10^{-5} \times 0.10} &&\text{multiply, and take the root} \\
+&= \sqrt{1.8 \times 10^{-5} \times 0.10} &&\text{multiply under the root} \\
+&= \sqrt{1.8 \times 10^{-6}} &&\text{take the square root} \\
 &= 1.34 \times 10^{-3} \text{ mol/dm}^3
 \end{aligned}$$
 
+$\lbrack \text{H}^{+}\rbrack = 1.34 \times 10^{-3}$ mol/dm³, $\text{pH} = ?$.
+
 $$\begin{aligned}
 \text{pH} &= -\log_{10}\lbrack \text{H}^{+}\rbrack &&\text{put the value in} \\
-&= -\log_{10}(1.34 \times 10^{-3}) &&\text{work it out} \\
+&= -\log_{10}(1.34 \times 10^{-3}) &&\text{take the log} \\
 &= \mathbf{2.87}
 \end{aligned}$$
+
+$\lbrack \text{H}^{+}\rbrack = 1.34 \times 10^{-3}$ mol/dm³, $c = 0.10$ mol/dm³, $\text{share} = ?$.
 
 $$\begin{aligned}
 \text{share} &= \frac{\lbrack \text{H}^{+}\rbrack }{c} &&\text{put the values in} \\
 &= \frac{1.34 \times 10^{-3}}{0.10} &&\text{divide} \\
+&= 0.0134 &&\text{multiply by 100 to get per cent} \\
 &= \mathbf{1.3\%}
 \end{aligned}$$
 
@@ -210,10 +224,17 @@ $$\text{H}_2\text{SO}_4 + 2\,\text{NaOH} \rightarrow \text{Na}_2\text{SO}_4 + 2\
 
 So $a = 1$ and $b = 2$.
 
+$b = 2$, $c_A = 0.050$ mol/dm³, $V_A = 20.0$ cm³, $a = 1$, $V_B = 25.0$ cm³, $c_B = ?$.
+
 $$\begin{aligned}
-\frac{c_AV_A}{c_BV_B} &= \frac ab &&\text{solve for the concentration of the base} \\
+\frac{c_AV_A}{c_BV_B} &= \frac ab &&\text{multiply both sides by b} \\
+\frac{b\,c_AV_A}{c_BV_B} &= a &&\text{multiply both sides by the concentration of the base} \\
+\frac{b\,c_AV_A}{V_B} &= a\,c_B &&\text{divide both sides by a} \\
 c_B &= \frac{b\,c_AV_A}{a\,V_B} &&\text{put the values in} \\
-&= \frac{2 \times 0.050 \times 20.0}{1 \times 25.0} &&\text{work it out} \\
+&= \frac{2 \times 0.050 \times 20.0}{1 \times 25.0} &&\text{multiply 2 by 0.050} \\
+&= \frac{0.1 \times 20.0}{1 \times 25.0} &&\text{multiply 0.1 by 20.0} \\
+&= \frac{2}{1 \times 25.0} &&\text{multiply below} \\
+&= \frac{2}{25} &&\text{divide} \\
 &= \mathbf{0.080 \text{ mol/dm}^3}
 \end{aligned}$$
 
@@ -252,9 +273,12 @@ This is the **Henderson–Hasselbalch equation**.
 
 **A solution has 0.10 mol/dm³ ethanoic acid (p$K_a = 4.74$) and 0.20 mol/dm³ sodium ethanoate. Find its pH.**
 
+$\text{p}K_a = 4.74$, $\lbrack \text{A}^{-}\rbrack = 0.20$ mol/dm³, $\lbrack \text{HA}\rbrack = 0.10$ mol/dm³, $\text{pH} = ?$.
+
 $$\begin{aligned}
 \text{pH} &= \text{p}K_a + \log_{10}\frac{\lbrack \text{A}^{-}\rbrack }{\lbrack \text{HA}\rbrack } &&\text{put the values in} \\
-&= 4.74 + \log_{10}\frac{0.20}{0.10} &&\text{find the log} \\
+&= 4.74 + \log_{10}\frac{0.20}{0.10} &&\text{divide} \\
+&= 4.74 + \log_{10}2 &&\text{take the log} \\
 &= 4.74 + 0.30 &&\text{add} \\
 &= \mathbf{5.04}
 \end{aligned}$$
@@ -305,7 +329,7 @@ A little of every "insoluble" salt does dissolve: $\text{AgCl(s)} \rightleftharp
 
 $$\begin{aligned}
 K_{sp} &= s \times s &&\text{take the root of both sides} \\
-s &= \sqrt{1.8 \times 10^{-10}} &&\text{work it out} \\
+s &= \sqrt{1.8 \times 10^{-10}} &&\text{take the square root} \\
 &= \mathbf{1.3 \times 10^{-5} \text{ mol/dm}^3}
 \end{aligned}$$
 
@@ -382,13 +406,15 @@ s &= \sqrt{1.8 \times 10^{-10}} &&\text{work it out} \\
 
    <details><summary>Answer</summary>
 
-   $\lbrack \text{H}^{+}\rbrack = 2 \times 0.0050 = 0.010$ mol/dm³.
+   Each molecule of the acid gives 2 $\text{H}^{+}$, so there are twice as many: 2 times 0.0050 mol/dm³.
+
+   $\lbrack \text{H}^{+}\rbrack = 0.010$ mol/dm³, $\text{pH} = ?$.
 
    $$\begin{aligned}
-   \text{pH} &= -\log_{10}\lbrack \text{H}^{+}\rbrack &&\text{put the value in} \\
-   &= -\log_{10}0.010 &&\text{work it out} \\
-   &= \mathbf{2.0}
-   \end{aligned}$$
+\text{pH} &= -\log_{10}\lbrack \text{H}^{+}\rbrack &&\text{put the value in} \\
+&= -\log_{10}0.010 &&\text{take the log} \\
+&= \mathbf{2.0}
+\end{aligned}$$
 
    </details>
 
@@ -399,12 +425,15 @@ s &= \sqrt{1.8 \times 10^{-10}} &&\text{work it out} \\
 
    One mole of acid takes one mole of base.
 
+   $c_B = 0.10$ mol/dm³, $V_B = 30.0$ cm³, $V_A = 25.0$ cm³, $c_A = ?$.
+
    $$\begin{aligned}
-   \frac{c_AV_A}{c_BV_B} &= \frac 11 &&\text{solve for the acid} \\
-   c_A &= \frac{c_BV_B}{V_A} &&\text{put the values in} \\
-   &= \frac{0.10 \times 30.0}{25.0} &&\text{work it out} \\
-   &= \mathbf{0.12 \text{ mol/dm}^3}
-   \end{aligned}$$
+c_AV_A &= c_BV_B &&\text{divide both sides by the volume of the acid} \\
+c_A &= \frac{c_BV_B}{V_A} &&\text{put the values in} \\
+&= \frac{0.10 \times 30.0}{25.0} &&\text{multiply on top} \\
+&= \frac{3}{25.0} &&\text{divide} \\
+&= \mathbf{0.12 \text{ mol/dm}^3}
+\end{aligned}$$
 
    </details>
 
@@ -413,12 +442,15 @@ s &= \sqrt{1.8 \times 10^{-10}} &&\text{work it out} \\
 
    <details><summary>Answer</summary>
 
+   $K_a = 1.0 \times 10^{-5}$, $c = 0.10$ mol/dm³, $\text{pH} = ?$.
+
    $$\begin{aligned}
-   \lbrack \text{H}^{+}\rbrack  &= \sqrt{K_ac} &&\text{put the values in} \\
-   &= \sqrt{1.0 \times 10^{-5} \times 0.10} &&\text{work it out} \\
-   &= 1.0 \times 10^{-3} &&\text{take minus the log} \\
-   \text{pH} &= \mathbf{3.0}
-   \end{aligned}$$
+\lbrack \text{H}^{+}\rbrack  &= \sqrt{K_ac} &&\text{put the values in} \\
+&= \sqrt{1.0 \times 10^{-5} \times 0.10} &&\text{multiply under the root} \\
+&= \sqrt{1 \times 10^{-6}} &&\text{take the square root} \\
+&= 1.0 \times 10^{-3} &&\text{take minus the log} \\
+\text{pH} &= \mathbf{3.0}
+\end{aligned}$$
 
    </details>
 
@@ -427,11 +459,14 @@ s &= \sqrt{1.8 \times 10^{-10}} &&\text{work it out} \\
 
    <details><summary>Answer</summary>
 
+   $\text{p}K_a = 9.26$, $\frac{\lbrack \text{NH}_3\rbrack }{\lbrack \text{NH}_4^{+}\rbrack } = 1$, $\text{pH} = ?$.
+
    $$\begin{aligned}
-   \text{pH} &= \text{p}K_a + \log_{10}\frac{\lbrack \text{NH}_3\rbrack }{\lbrack \text{NH}_4^{+}\rbrack } &&\text{put equal values in} \\
-   &= 9.26 + \log_{10}1 &&\text{the log of 1 is 0} \\
-   &= \mathbf{9.26}
-   \end{aligned}$$
+\text{pH} &= \text{p}K_a + \log_{10}\frac{\lbrack \text{NH}_3\rbrack }{\lbrack \text{NH}_4^{+}\rbrack } &&\text{put equal values in} \\
+&= 9.26 + \log_{10}1 &&\text{take the log} \\
+&= 9.26 + 0 &&\text{add} \\
+&= \mathbf{9.26}
+\end{aligned}$$
 
    </details>
 

@@ -86,8 +86,14 @@ So you don't have to learn millions of compounds. You learn the families.
 
 Put $n = 3$ in: $2 \times 3 + 1 = 7$, so $\text{C}_3\text{H}_7\text{OH}$.
 
+$C = 12$, $H = 1$, $O = 16$, $M = ?$.
+
 $$\begin{aligned}
-M &= 3 \times 12 + 8 \times 1 + 16 &&\text{add} \\
+M &= 3 \times \text{C} + 8 \times \text{H} + \text{O} &&\text{put the values in} \\
+&= 3 \times 12 + 8 \times 1 + 16 &&\text{multiply 3 by 12} \\
+&= 36 + 8 \times 1 + 16 &&\text{multiply 8 by 1} \\
+&= 36 + 8 + 16 &&\text{add 8} \\
+&= 44 + 16 &&\text{add} \\
 &= \mathbf{60 \text{ g/mol}}
 \end{aligned}$$
 
@@ -128,14 +134,21 @@ Ideas for use: carriers for medicines, solar cells, lubricants, strong, light bi
 
 Each bond is shared by 2 atoms:
 
+60 atoms, 3 bonds on each, $\text{bonds} = ?$.
+
 $$\begin{aligned}
-\text{bonds} &= \frac{60 \times 3}{2} &&\text{work it out} \\
+\text{bonds} &= \frac{\text{atoms} \times 3}{2} &&\text{put the values in} \\
+&= \frac{60 \times 3}{2} &&\text{multiply on top} \\
+&= \frac{180}{2} &&\text{divide} \\
 &= \mathbf{90}
 \end{aligned}$$
 
+$m = 7.2 \times 10^{-3}$ g, $M = 720$ g/mol, $N_A = 6.02 \times 10^{23}$ per mole, $N = ?$.
+
 $$\begin{aligned}
 N &= \frac mM\,N_A &&\text{put the values in; M = 60 × 12 = 720 g/mol} \\
-&= \frac{7.2 \times 10^{-3}}{720} \times 6.02 \times 10^{23} &&\text{work it out} \\
+&= \frac{7.2 \times 10^{-3}}{720} \times 6.02 \times 10^{23} &&\text{divide} \\
+&= 1 \times 10^{-5} \times 6.02 \times 10^{23} &&\text{multiply} \\
 &= \mathbf{6.02 \times 10^{18}}
 \end{aligned}$$
 
@@ -163,9 +176,12 @@ Before: $6 \times 1.0^2 = 6.0$ cm².
 
 10 nm $= 1.0 \times 10^{-6}$ cm, so along each edge there are $10^6$ small cubes. Each cut in a direction multiplies the surface:
 
+$6L^2 = 6.0$ cm², $L = 1.0$ cm, $d = 1.0 \times 10^{-6}$ cm, $A_{\text{new}} = ?$.
+
 $$\begin{aligned}
 A_{\text{new}} &= 6L^2 \times \frac{L}{d} &&\text{put the values in} \\
 &= 6.0 \times \frac{1.0}{1.0 \times 10^{-6}} &&\text{divide} \\
+&= 6.0 \times 1\,000\,000 &&\text{multiply} \\
 &= \mathbf{6.0 \times 10^{6} \text{ cm}^2}
 \end{aligned}$$
 
@@ -178,15 +194,24 @@ That is 600 m²: more than two tennis courts, from a sugar cube!
 
 **A gold ball has a diameter of 5.0 nm. How many atoms is that? (Density 19.3 g/cm³, Au = 197)**
 
+$r = 2.5 \times 10^{-7}$ cm, $V = ?$.
+
 $$\begin{aligned}
 V &= \tfrac43\pi r^3 &&\text{put r = 2.5 × 10⁻⁷ cm in} \\
-&= \tfrac43\pi(2.5 \times 10^{-7})^3 &&\text{work it out} \\
+&= \tfrac43\pi(2.5 \times 10^{-7})^3 &&\text{divide 4 by 3} \\
+&= 1.333 \pi \times (2.5 \times 10^{-7})^{3} &&\text{cube} \\
+&= 1.333 \pi \times 1.5625 \times 10^{-20} &&\text{multiply 1.333 by π} \\
+&= 4.188 \times 1.5625 \times 10^{-20} &&\text{multiply} \\
 &= 6.54 \times 10^{-20} \text{ cm}^3
 \end{aligned}$$
 
+$\rho = 19.3$ g/cm³, $V = 6.54 \times 10^{-20}$ cm³, $M = 197$ g/mol, $N_A = 6.02 \times 10^{23}$ per mole, $N = ?$.
+
 $$\begin{aligned}
 N &= \frac{\rho V}{M}\,N_A &&\text{put the values in} \\
-&= \frac{19.3 \times 6.54 \times 10^{-20}}{197} \times 6.02 \times 10^{23} &&\text{work it out} \\
+&= \frac{19.3 \times 6.54 \times 10^{-20}}{197} \times 6.02 \times 10^{23} &&\text{multiply on top} \\
+&= \frac{1.26222 \times 10^{-18}}{197} \times 6.02 \times 10^{23} &&\text{divide} \\
+&= 6.407 \times 10^{-21} \times 6.02 \times 10^{23} &&\text{multiply} \\
 &= \mathbf{3860}
 \end{aligned}$$
 
@@ -278,8 +303,12 @@ The warning: particles this small can enter lungs and cells. We don't yet know e
 
    <details><summary>Answer</summary>
 
+   70 atoms, 3 bonds on each, $\text{bonds} = ?$.
+
    $$\begin{aligned}
-   \text{bonds} &= \frac{70 \times 3}{2} &&\text{work it out} \\
+   \text{bonds} &= \frac{\text{atoms} \times 3}{2} &&\text{put the values in} \\
+   &= \frac{70 \times 3}{2} &&\text{multiply on top} \\
+   &= \frac{210}{2} &&\text{divide} \\
    &= \mathbf{105}
    \end{aligned}$$
 
@@ -292,8 +321,12 @@ The warning: particles this small can enter lungs and cells. We don't yet know e
 
    $0.010$ mm $= 1.0 \times 10^{-3}$ cm.
 
+   $6L^2 = 6.0$ cm², $L = 1.0$ cm, $d = 1.0 \times 10^{-3}$ cm, $A_{\text{new}} = ?$.
+
    $$\begin{aligned}
-   A_{\text{new}} &= 6.0 \times \frac{1.0}{1.0 \times 10^{-3}} &&\text{divide} \\
+   A_{\text{new}} &= 6L^2 \times \frac{L}{d} &&\text{put the values in} \\
+   &= 6.0 \times \frac{1.0}{1.0 \times 10^{-3}} &&\text{divide} \\
+   &= 6.0 \times 1000 &&\text{multiply} \\
    &= 6000 \text{ cm}^2 &&\text{change it into m²} \\
    &= \mathbf{0.60 \text{ m}^2}
    \end{aligned}$$

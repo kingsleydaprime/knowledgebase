@@ -109,17 +109,25 @@ Then: lone pairs $=$ groups $-$ outer atoms.
 
 **Find the shapes of $\text{NH}_4^{+}$ and $\text{H}_3\text{O}^{+}$.**
 
+$V = 5$, $X = 4$, $q = 1$, $\text{groups} = ?$.
+
 $$\begin{aligned}
 \text{groups} &= \frac{V + X - q}{2} &&\text{put NH₄⁺ in} \\
-&= \frac{5 + 4 - 1}{2} &&\text{work it out} \\
+&= \frac{5 + 4 - 1}{2} &&\text{add 4 on top} \\
+&= \frac{9 - 1}{2} &&\text{subtract on top} \\
+&= \frac{8}{2} &&\text{divide} \\
 &= \mathbf{4}
 \end{aligned}$$
 
 There are 4 outer atoms, so no lone pair: **tetrahedral**, 109.5°.
 
+$V = 6$, $X = 3$, $q = 1$, $\text{groups} = ?$.
+
 $$\begin{aligned}
 \text{groups} &= \frac{V + X - q}{2} &&\text{put H₃O⁺ in} \\
-&= \frac{6 + 3 - 1}{2} &&\text{work it out} \\
+&= \frac{6 + 3 - 1}{2} &&\text{add 3 on top} \\
+&= \frac{9 - 1}{2} &&\text{subtract on top} \\
+&= \frac{8}{2} &&\text{divide} \\
 &= \mathbf{4}
 \end{aligned}$$
 
@@ -190,8 +198,12 @@ You can turn the ends of a $\sigma$ bond like a wheel on an axle. A $\pi$ bond *
 - $\text{CH}_3$: 4 groups, **$\text{sp}^{3}$**. The other two carbons: 3 groups each, **$\text{sp}^{2}$**.
 - $\sigma$: every bond has one. There are 6 C–H bonds, one C–C and one C=C:
 
+6 C–H bonds, 1 C–C bond, 1 $\sigma$ bond in C=C, $\sigma = ?$.
+
 $$\begin{aligned}
-\sigma &= 6 + 1 + 1 &&\text{add} \\
+\sigma &= \text{C–H} + \text{C–C} + \text{C=C} &&\text{put the values in} \\
+&= 6 + 1 + 1 &&\text{add 1} \\
+&= 7 + 1 &&\text{add} \\
 &= \mathbf{8}
 \end{aligned}$$
 
@@ -296,11 +308,15 @@ So you need both: polar bonds **and** a shape that doesn't cancel them.
 
    <details><summary>Answer</summary>
 
+   $V = 6$, $X = 2$, $q = 0$, $\text{groups} = ?$.
+
    $$\begin{aligned}
-   \text{groups} &= \frac{V + X - q}{2} &&\text{put the values in} \\
-   &= \frac{6 + 2 - 0}{2} &&\text{work it out} \\
-   &= \mathbf{4}
-   \end{aligned}$$
+\text{groups} &= \frac{V + X - q}{2} &&\text{put the values in} \\
+&= \frac{6 + 2 - 0}{2} &&\text{add 2 on top} \\
+&= \frac{8 - 0}{2} &&\text{subtract on top} \\
+&= \frac{8}{2} &&\text{divide} \\
+&= \mathbf{4}
+\end{aligned}$$
 
    </details>
 

@@ -163,15 +163,27 @@ The **coordination number** is the number of nearest neighbours of each atom: 6 
 
 **How many atoms belong to one bcc cell and to one fcc cell?**
 
+bcc: 8 corners, 0 faces, 1 inside, $n = ?$.
+
 $$\begin{aligned}
 n &= \tfrac18 \times \text{corners} + \tfrac12 \times \text{faces} + \text{inside} &&\text{put bcc in} \\
-&= \tfrac18 \times 8 + 0 + 1 &&\text{add} \\
+&= \tfrac18 \times 8 + 0 + 1 &&\text{divide 1 by 8} \\
+&= 0.125 \times 8 + 0 + 1 &&\text{multiply 0.125 by 8} \\
+&= 1 + 0 + 1 &&\text{add 0} \\
+&= 1 + 1 &&\text{add} \\
 &= \mathbf{2}
 \end{aligned}$$
 
+fcc: 8 corners, 6 faces, 0 inside, $n = ?$.
+
 $$\begin{aligned}
 n &= \tfrac18 \times \text{corners} + \tfrac12 \times \text{faces} + \text{inside} &&\text{put fcc in} \\
-&= \tfrac18 \times 8 + \tfrac12 \times 6 + 0 &&\text{add} \\
+&= \tfrac18 \times 8 + \tfrac12 \times 6 + 0 &&\text{divide 1 by 8} \\
+&= 0.125 \times 8 + \frac{1}{2} \times 6 + 0 &&\text{multiply 0.125 by 8} \\
+&= 1 + \frac{1}{2} \times 6 + 0 &&\text{divide 1 by 2} \\
+&= 1 + 0.5 \times 6 + 0 &&\text{multiply 0.5 by 6} \\
+&= 1 + 3 + 0 &&\text{add 3} \\
+&= 4 + 0 &&\text{add} \\
 &= \mathbf{4}
 \end{aligned}$$
 
@@ -186,14 +198,21 @@ $$\rho = \frac{n \times \text{mass of one atom}}{a^3}$$
 
 - $\rho$ ("rho") is the density, and $a$ is the edge of the cell.
 
+mass in u $= 63.5$, 1 u $= 1.66 \times 10^{-27}$ kg, $\text{mass of one atom} = ?$.
+
 $$\begin{aligned}
-\text{mass of one atom} &= 63.5 \times 1.66 \times 10^{-27} &&\text{multiply} \\
+\text{mass of one atom} &= \text{mass in u} \times 1 \text{ u} &&\text{put the values in} \\
+&= 63.5 \times 1.66 \times 10^{-27} &&\text{multiply} \\
 &= 1.054 \times 10^{-25} \text{ kg}
 \end{aligned}$$
 
+$n = 4$, $\text{mass of one atom} = 1.054 \times 10^{-25}$ kg, $a = 3.61 \times 10^{-10}$ m, $\rho = ?$.
+
 $$\begin{aligned}
 \rho &= \frac{n \times \text{mass of one atom}}{a^3} &&\text{put the values in} \\
-&= \frac{4 \times 1.054 \times 10^{-25}}{(3.61 \times 10^{-10})^3} &&\text{work it out} \\
+&= \frac{4 \times 1.054 \times 10^{-25}}{(3.61 \times 10^{-10})^3} &&\text{multiply on top} \\
+&= \frac{4.216 \times 10^{-25}}{(3.61 \times 10^{-10})^{3}} &&\text{cube} \\
+&= \frac{4.216 \times 10^{-25}}{4.705 \times 10^{-29}} &&\text{divide} \\
 &= \mathbf{8960 \text{ kg/m}^3}
 \end{aligned}$$
 
@@ -208,10 +227,13 @@ Weigh a piece of copper, and you get the same. From a cell that nobody can see!
 
 In bcc the atoms touch along the **long diagonal** through the middle. It is $\sqrt3\,a$ long, and it holds 4 radii.
 
+$a = 2.87 \times 10^{-10}$ m, $r = ?$.
+
 $$\begin{aligned}
 4r &= \sqrt3\,a &&\text{divide both sides by 4} \\
 r &= \frac{\sqrt3\,a}{4} &&\text{put the value in} \\
-&= \frac{1.732 \times 2.87 \times 10^{-10}}{4} &&\text{work it out} \\
+&= \frac{1.732 \times 2.87 \times 10^{-10}}{4} &&\text{multiply on top} \\
+&= \frac{4.97084 \times 10^{-10}}{4} &&\text{divide} \\
 &= \mathbf{1.24 \times 10^{-10} \text{ m}}
 \end{aligned}$$
 
@@ -299,11 +321,16 @@ In sc they touch along the edge, $2r = a$. In fcc they touch along the diagonal 
 
    <details><summary>Answer</summary>
 
+   $n = 4$, $\text{mass of one atom} = 27.0$ u, $a = 4.05 \times 10^{-10}$ m, $\rho = ?$.
+
    $$\begin{aligned}
-   \rho &= \frac{n \times \text{mass of one atom}}{a^3} &&\text{put the values in} \\
-   &= \frac{4 \times 27.0 \times 1.66 \times 10^{-27}}{(4.05 \times 10^{-10})^3} &&\text{work it out} \\
-   &= \mathbf{2700 \text{ kg/m}^3}
-   \end{aligned}$$
+\rho &= \frac{n \times \text{mass of one atom}}{a^3} &&\text{put the values in} \\
+&= \frac{4 \times 27.0 \times 1.66 \times 10^{-27}}{(4.05 \times 10^{-10})^3} &&\text{multiply 4 by 27.0} \\
+&= \frac{108 \times 1.66 \times 10^{-27}}{(4.05 \times 10^{-10})^{3}} &&\text{multiply on top} \\
+&= \frac{1.7928 \times 10^{-25}}{(4.05 \times 10^{-10})^{3}} &&\text{cube} \\
+&= \frac{1.7928 \times 10^{-25}}{6.643 \times 10^{-29}} &&\text{divide} \\
+&= \mathbf{2700 \text{ kg/m}^3}
+\end{aligned}$$
 
    </details>
 
@@ -321,12 +348,15 @@ In sc they touch along the edge, $2r = a$. In fcc they touch along the diagonal 
 
    <details><summary>Answer</summary>
 
+   $a = 361$ pm, $r = ?$.
+
    $$\begin{aligned}
-   4r &= \sqrt2\,a &&\text{divide both sides by 4} \\
-   r &= \frac{\sqrt2\,a}{4} &&\text{put the value in} \\
-   &= \frac{1.414 \times 361}{4} &&\text{work it out} \\
-   &= \mathbf{128 \text{ pm}}
-   \end{aligned}$$
+4r &= \sqrt2\,a &&\text{divide both sides by 4} \\
+r &= \frac{\sqrt2\,a}{4} &&\text{put the value in} \\
+&= \frac{1.414 \times 361}{4} &&\text{multiply on top} \\
+&= \frac{510.454}{4} &&\text{divide} \\
+&= \mathbf{128 \text{ pm}}
+\end{aligned}$$
 
    </details>
 

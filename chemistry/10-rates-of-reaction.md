@@ -50,11 +50,15 @@ The rate at one moment is the **slope of the tangent** there. (A tangent is a st
 
 **Zinc and acid give 48 cm³ of hydrogen in the first 60 s, and 12 cm³ more in the next 60 s. Find the average rate in each minute.**
 
+$\text{volume} = 48$ cm³, $\text{time} = 60$ s, $\text{rate} = ?$.
+
 $$\begin{aligned}
 \text{rate} &= \frac{\text{volume}}{\text{time}} &&\text{put the first minute in} \\
 &= \frac{48}{60} &&\text{divide} \\
 &= \mathbf{0.80 \text{ cm}^3\text{/s}}
 \end{aligned}$$
+
+$\text{volume} = 12$ cm³, $\text{time} = 60$ s, $\text{rate} = ?$.
 
 $$\begin{aligned}
 \text{rate} &= \frac{\text{volume}}{\text{time}} &&\text{put the second minute in} \\
@@ -146,10 +150,14 @@ $$\text{rate} = k[A]^x[B]^y$$
 
 The rate law is $\text{rate} = k[A]^2[B]$, of total order 3.
 
+$\text{rate} = 0.0020$ mol/dm³ s, $\lbrack A\rbrack = 0.10$ mol/dm³, $\lbrack B\rbrack = 0.10$ mol/dm³, $k = ?$.
+
 $$\begin{aligned}
 \text{rate} &= k\lbrack A\rbrack ^2\lbrack B\rbrack &&\text{divide both sides by [A]²[B]} \\
 k &= \frac{\text{rate}}{\lbrack A\rbrack ^2\lbrack B\rbrack } &&\text{put run 1 in} \\
-&= \frac{0.0020}{0.10^2 \times 0.10} &&\text{work it out} \\
+&= \frac{0.0020}{0.10^2 \times 0.10} &&\text{square 0.10} \\
+&= \frac{0.0020}{0.010 \times 0.10} &&\text{multiply below} \\
+&= \frac{0.0020}{0.0010} &&\text{divide} \\
 &= \mathbf{2.0} \text{ dm}^6\text{/mol}^2\text{ s}
 \end{aligned}$$
 
@@ -179,15 +187,20 @@ Your body clears many medicines like this. That is why you take a tablet every e
 
 **A medicine disappears by first order with $k = 0.231$ per hour. Find its half-life. What share is left after 6 hours?**
 
+$k = 0.231$ per hour, $t_{1/2} = ?$.
+
 $$\begin{aligned}
 t_{1/2} &= \frac{0.693}{k} &&\text{put k in} \\
 &= \frac{0.693}{0.231} &&\text{divide} \\
 &= \mathbf{3.0 \text{ h}}
 \end{aligned}$$
 
+$k = 0.231$ per hour, $t = 6$ hours, $\frac{\lbrack A\rbrack }{\lbrack A\rbrack _0} = ?$.
+
 $$\begin{aligned}
 \frac{\lbrack A\rbrack }{\lbrack A\rbrack _0} &= e^{-kt} &&\text{put the values in} \\
-&= e^{-0.231 \times 6} &&\text{work it out} \\
+&= e^{-0.231 \times 6} &&\text{multiply in the power} \\
+&= e^{-1.386} &&\text{work out the power} \\
 &= \mathbf{0.25}
 \end{aligned}$$
 
@@ -217,11 +230,18 @@ $$\ln\frac{k_2}{k_1} = \frac{E_a}{R}\left(\frac{1}{T_1} - \frac{1}{T_2}\right)$$
 
 **A reaction is twice as fast at 308 K as at 298 K. Find its activation energy.**
 
+$\frac{k_2}{k_1} = 2$, $T_1 = 298$ K, $T_2 = 308$ K, $R = 8.31$ J/(mol K), $E_a = ?$.
+
 $$\begin{aligned}
 \ln\frac{k_2}{k_1} &= \frac{E_a}{R}\left(\frac{1}{T_1} - \frac{1}{T_2}\right) &&\text{put the values in} \\
-\ln 2 &= \frac{E_a}{8.31}\left(\frac{1}{298} - \frac{1}{308}\right) &&\text{work out both sides} \\
-0.693 &= \frac{E_a}{8.31} \times 1.0895 \times 10^{-4} &&\text{multiply by 8.31, and divide by the last number} \\
-E_a &= \mathbf{5.29 \times 10^4 \text{ J/mol}}
+\ln 2 &= \frac{E_a}{8.31}\left(\frac{1}{298} - \frac{1}{308}\right) &&\text{take ln on the left} \\
+0.6931 &= \frac{E_a}{8.31}\left(\frac{1}{298} - \frac{1}{308}\right) &&\text{divide 1 by 298} \\
+0.6931 &= \frac{E_a}{8.31}\left(3.3557 \times 10^{-3} - \frac{1}{308}\right) &&\text{divide 1 by 308} \\
+0.6931 &= \frac{E_a}{8.31}(3.3557 \times 10^{-3} - 3.2468 \times 10^{-3}) &&\text{subtract in the bracket} \\
+0.6931 &= \frac{E_a}{8.31} \times 1.089 \times 10^{-4} &&\text{multiply both sides by 8.31} \\
+5.76 &= E_a \times 1.089 \times 10^{-4} &&\text{divide both sides by the number after E_a} \\
+E_a &= \frac{5.76}{1.089 \times 10^{-4}} &&\text{divide} \\
+&= \mathbf{5.29 \times 10^4 \text{ J/mol}}
 \end{aligned}$$
 
 That is 52.9 kJ/mol.
@@ -233,9 +253,15 @@ That is 52.9 kJ/mol.
 
 **Milk turns sour with $E_a = 75$ kJ/mol. How many times as fast does it go at 30 °C (303 K) as in a fridge at 4 °C (277 K)?**
 
+$E_a = 75\,000$ J/mol, $R = 8.31$ J/(mol K), $T_1 = 277$ K, $T_2 = 303$ K, $\frac{k_2}{k_1} = ?$.
+
 $$\begin{aligned}
 \ln\frac{k_2}{k_1} &= \frac{E_a}{R}\left(\frac{1}{T_1} - \frac{1}{T_2}\right) &&\text{put the values in} \\
-&= \frac{75\,000}{8.31}\left(\frac{1}{277} - \frac{1}{303}\right) &&\text{work it out} \\
+&= \frac{75\,000}{8.31}\left(\frac{1}{277} - \frac{1}{303}\right) &&\text{divide 75 000 by 8.31} \\
+&= 9025.3 \left(\frac{1}{277} - \frac{1}{303}\right) &&\text{divide 1 by 277} \\
+&= 9025.3 \left(0.0036101 - \frac{1}{303}\right) &&\text{divide 1 by 303} \\
+&= 9025.3 (0.0036101 - 0.0033003) &&\text{subtract in the bracket} \\
+&= 9025.3 \times 3.098 \times 10^{-4} &&\text{multiply} \\
 &= 2.796 &&\text{take e to this power} \\
 \frac{k_2}{k_1} &= \mathbf{16.4}
 \end{aligned}$$
@@ -328,9 +354,12 @@ This is why the rate law can look different from the equation: it shows only who
 
    <details><summary>Answer</summary>
 
+   concentration at first $= 0.80$, at the end $= 0.50$ mol/dm³, time $= 60$ s, $\text{rate} = ?$.
+
    $$\begin{aligned}
    \text{rate} &= \frac{\text{change in concentration}}{\text{time}} &&\text{put the values in} \\
-   &= \frac{0.80 - 0.50}{60} &&\text{work it out} \\
+   &= \frac{0.80 - 0.50}{60} &&\text{subtract on top} \\
+   &= \frac{0.30}{60} &&\text{divide} \\
    &= \mathbf{0.0050 \text{ mol/dm}^3\text{ s}}
    \end{aligned}$$
 
@@ -341,9 +370,13 @@ This is why the rate law can look different from the equation: it shows only who
 
    <details><summary>Answer</summary>
 
+   $k = 1.5$ dm⁶/mol² s, $\lbrack A\rbrack = 0.30$ mol/dm³, $\lbrack B\rbrack = 0.20$ mol/dm³, $\text{rate} = ?$.
+
    $$\begin{aligned}
    \text{rate} &= k\lbrack A\rbrack \lbrack B\rbrack ^2 &&\text{put the values in} \\
-   &= 1.5 \times 0.30 \times 0.20^2 &&\text{work it out} \\
+   &= 1.5 \times 0.30 \times 0.20^2 &&\text{square 0.20} \\
+   &= 1.5 \times 0.30 \times 0.040 &&\text{multiply 1.5 by 0.30} \\
+   &= 0.45 \times 0.040 &&\text{multiply} \\
    &= \mathbf{0.018 \text{ mol/dm}^3\text{ s}}
    \end{aligned}$$
 
@@ -354,7 +387,17 @@ This is why the rate law can look different from the equation: it shows only who
 
    <details><summary>Answer</summary>
 
-   60 minutes are 3 half-lives: $\left(\frac12\right)^3 = \frac18 = \mathbf{12.5\%}$.
+   60 minutes are 3 half-lives.
+
+   $n = 3$, $\frac{N}{N_0} = ?$.
+
+   $$\begin{aligned}
+   \frac{N}{N_0} &= \left(\frac12\right)^n &&\text{put n in} \\
+   &= \left(\frac12\right)^3 &&\text{cube one half} \\
+   &= \frac18 &&\text{divide} \\
+   &= 0.125 &&\text{multiply by 100 to get per cent} \\
+   &= \mathbf{12.5\%}
+   \end{aligned}$$
 
    </details>
 
@@ -363,8 +406,11 @@ This is why the rate law can look different from the equation: it shows only who
 
    <details><summary>Answer</summary>
 
+   $t_{1/2} = 30.0$ s, $k = ?$.
+
    $$\begin{aligned}
-   t_{1/2} &= \frac{0.693}{k} &&\text{multiply both sides by k, and divide by the half-life} \\
+   t_{1/2} &= \frac{0.693}{k} &&\text{multiply both sides by k} \\
+   k\,t_{1/2} &= 0.693 &&\text{divide both sides by the half-life} \\
    k &= \frac{0.693}{t_{1/2}} &&\text{put the value in} \\
    &= \frac{0.693}{30.0} &&\text{divide} \\
    &= \mathbf{0.0231 \text{ 1/s}}

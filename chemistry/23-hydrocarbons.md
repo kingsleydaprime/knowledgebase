@@ -73,9 +73,13 @@ Equal volumes hold equal numbers of molecules, so 1 molecule needs 6.5 $\text{O}
 
 $$\text{C}_n\text{H}_{2n+2} + \frac{3n + 1}{2}\text{O}_2 \to n\text{CO}_2 + (n + 1)\text{H}_2\text{O}$$
 
+$\text{O}_2$ for each molecule $= 6.5$, $n = ?$.
+
 $$\begin{aligned}
-\frac{3n + 1}{2} &= 6.5 &&\text{multiply both sides by 2} \\
-3n + 1 &= 13 &&\text{subtract 1, and divide by 3} \\
+\frac{3n + 1}{2} &= \text{O}_2 \text{ for each molecule} &&\text{put the value in} \\
+&= 6.5 &&\text{multiply both sides by 2} \\
+3n + 1 &= 13 &&\text{take 1 from both sides} \\
+3n &= 12 &&\text{divide both sides by 3} \\
 n &= \mathbf{4}
 \end{aligned}$$
 
@@ -146,6 +150,8 @@ Nothing in nature eats these chains, so the sachet in the gutter stays for centu
 
 **A polythene molecule has a molar mass of 84 000 g/mol. How many ethene units has it?**
 
+$M_{\text{polymer}} = 84\,000$ g/mol, $M_{\text{monomer}} = 28$ g/mol, $n = ?$.
+
 $$\begin{aligned}
 n &= \frac{M_{\text{polymer}}}{M_{\text{monomer}}} &&\text{put the values in} \\
 &= \frac{84\,000}{28} &&\text{divide} \\
@@ -170,6 +176,8 @@ n &= \frac{M_{\text{polymer}}}{M_{\text{monomer}}} &&\text{put the values in} \\
 
 **How many dm³ of ethyne, at STP, come from 1.6 kg of $\text{CaC}_2$?**
 
+$m = 1600$ g, $M = 64$ g/mol, $n = ?$.
+
 $$\begin{aligned}
 n &= \frac mM &&\text{put the values in; M = 40 + 24 = 64 g/mol} \\
 &= \frac{1600}{64} &&\text{divide} \\
@@ -177,6 +185,8 @@ n &= \frac mM &&\text{put the values in; M = 40 + 24 = 64 g/mol} \\
 \end{aligned}$$
 
 One $\text{CaC}_2$ gives one $\text{C}_2\text{H}_2$:
+
+$n = 25$ mol, $V = ?$.
 
 $$\begin{aligned}
 V &= n \times 22.4 &&\text{put the value in} \\

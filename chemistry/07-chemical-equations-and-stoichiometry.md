@@ -95,11 +95,15 @@ $$n = \frac mM \qquad N = nN_A$$
 
 **How many moles and how many molecules are in 90 g of water? (H = 1, O = 16)**
 
+$m = 90$ g, $M = 18$ g/mol, $n = ?$.
+
 $$\begin{aligned}
 n &= \frac mM &&\text{put the values in, with M = 18 g/mol} \\
 &= \frac{90}{18} &&\text{divide} \\
 &= \mathbf{5.0 \text{ mol}}
 \end{aligned}$$
+
+$n = 5.0$ mol, $N_A = 6.02 \times 10^{23}$ per mole, $N = ?$.
 
 $$\begin{aligned}
 N &= nN_A &&\text{put the values in} \\
@@ -133,6 +137,8 @@ $$\text{grams} \rightarrow \text{moles} \rightarrow \text{moles of the other} \r
 
 $$\text{CaCO}_3 \rightarrow \text{CaO} + \text{CO}_2$$
 
+$m = 250$ g, $M = 100$ g/mol, $n = ?$.
+
 $$\begin{aligned}
 n &= \frac mM &&\text{put limestone in; M = 40 + 12 + 48 = 100} \\
 &= \frac{250}{100} &&\text{divide} \\
@@ -140,6 +146,8 @@ n &= \frac mM &&\text{put limestone in; M = 40 + 12 + 48 = 100} \\
 \end{aligned}$$
 
 1 mole gives 1 mole, so there are 2.5 mol of $\text{CaO}$, with $M = 56$ g/mol.
+
+$n = 2.5$ mol, $M = 56$ g/mol, $m = ?$.
 
 $$\begin{aligned}
 m &= nM &&\text{put the values in} \\
@@ -167,11 +175,15 @@ To find it, divide the moles of each reactant by its number in the equation. The
 
 $$\text{N}_2 + 3\,\text{H}_2 \rightarrow 2\,\text{NH}_3$$
 
+$m = 28$ g, $M = 28$ g/mol, $n = ?$.
+
 $$\begin{aligned}
 n &= \frac mM &&\text{put nitrogen in} \\
 &= \frac{28}{28} &&\text{divide} \\
 &= 1.0 \text{ mol}
 \end{aligned}$$
+
+$m = 9.0$ g, $M = 2$ g/mol, $n = ?$.
 
 $$\begin{aligned}
 n &= \frac mM &&\text{put hydrogen in} \\
@@ -182,6 +194,8 @@ n &= \frac mM &&\text{put hydrogen in} \\
 Divide by the numbers in the equation: $\frac{1.0}{1} = 1.0$ and $\frac{4.5}{3} = 1.5$. **Nitrogen** is the limiting one.
 
 It gives $2 \times 1.0 = 2.0$ mol of $\text{NH}_3$:
+
+$n = 2.0$ mol, $M = 17$ g/mol, $m = ?$.
 
 $$\begin{aligned}
 m &= nM &&\text{put the values in} \\
@@ -232,6 +246,8 @@ Take 100 g:
 
 The empirical formula is **$\text{CH}_2\text{O}$**, with a mass of $12 + 2 + 16 = 30$.
 
+$\text{molar mass} = 60$ g/mol, $\text{empirical mass} = 30$ g/mol, $\text{how many times} = ?$.
+
 $$\begin{aligned}
 \text{how many times} &= \frac{\text{molar mass}}{\text{empirical mass}} &&\text{put the values in} \\
 &= \frac{60}{30} &&\text{divide} \\
@@ -263,11 +279,15 @@ When you add water, the moles stay the same: $c_1V_1 = c_2V_2$.
 
 **How many grams of $\text{NaOH}$ do you need for 250 cm³ of a 0.20 mol/dm³ solution? (Na = 23, O = 16, H = 1)**
 
+$c = 0.20$ mol/dm³, $V = 0.250$ dm³, $n = ?$.
+
 $$\begin{aligned}
 n &= cV &&\text{put the values in; 250 cm³ = 0.250 dm³} \\
 &= 0.20 \times 0.250 &&\text{multiply} \\
 &= 0.050 \text{ mol}
 \end{aligned}$$
+
+$n = 0.050$ mol, $M = 40$ g/mol, $m = ?$.
 
 $$\begin{aligned}
 m &= nM &&\text{put the values in; M = 40 g/mol} \\
@@ -352,6 +372,8 @@ m &= nM &&\text{put the values in; M = 40 g/mol} \\
 
    <details><summary>Answer</summary>
 
+   $m = 25$ g, $M = 100$ g/mol, $n = ?$.
+
    $$\begin{aligned}
    n &= \frac mM &&\text{put the values in} \\
    &= \frac{25}{100} &&\text{divide} \\
@@ -365,6 +387,8 @@ m &= nM &&\text{put the values in; M = 40 g/mol} \\
 
    <details><summary>Answer</summary>
 
+   $m = 5.4$ g, $M = 27$ g/mol, $n = ?$.
+
    $$\begin{aligned}
    n &= \frac mM &&\text{put aluminium in} \\
    &= \frac{5.4}{27} &&\text{divide} \\
@@ -372,6 +396,8 @@ m &= nM &&\text{put the values in; M = 40 g/mol} \\
    \end{aligned}$$
 
    4 mol of $\text{Al}$ give 2 mol of oxide, so there is half as much: 0.10 mol, with $M = 102$ g/mol.
+
+   $n = 0.10$ mol, $M = 102$ g/mol, $m = ?$.
 
    $$\begin{aligned}
    m &= nM &&\text{put the values in} \\
@@ -386,12 +412,15 @@ m &= nM &&\text{put the values in; M = 40 g/mol} \\
 
    <details><summary>Answer</summary>
 
+   $c_1 = 2.0$ mol/dm³, $V_1 = 50$ cm³, $V_2 = 200$ cm³, $c_2 = ?$.
+
    $$\begin{aligned}
-   c_1V_1 &= c_2V_2 &&\text{divide both sides by V₂} \\
-   c_2 &= \frac{c_1V_1}{V_2} &&\text{put the values in} \\
-   &= \frac{2.0 \times 50}{200} &&\text{work it out} \\
-   &= \mathbf{0.50 \text{ mol/dm}^3}
-   \end{aligned}$$
+c_1V_1 &= c_2V_2 &&\text{divide both sides by V₂} \\
+c_2 &= \frac{c_1V_1}{V_2} &&\text{put the values in} \\
+&= \frac{2.0 \times 50}{200} &&\text{multiply on top} \\
+&= \frac{100}{200} &&\text{divide} \\
+&= \mathbf{0.50 \text{ mol/dm}^3}
+\end{aligned}$$
 
    </details>
 

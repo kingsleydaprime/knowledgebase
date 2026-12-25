@@ -100,9 +100,12 @@ It dies out fast. After three bonds almost nothing is left.
 
 An acid is strong if its ion $\text{RCOO}^{-}$ is content. Chlorine **pulls** the negative charge away and spreads it. More chlorines, more pull, stronger acid.
 
+$\text{p}K_{a,2} = 4.76$, $\text{p}K_{a,1} = 2.87$, $\frac{K_{a,1}}{K_{a,2}} = ?$.
+
 $$\begin{aligned}
 \frac{K_{a,1}}{K_{a,2}} &= 10^{\,\text{p}K_{a,2} - \text{p}K_{a,1}} &&\text{put the values in} \\
-&= 10^{\,4.76 - 2.87} &&\text{work it out} \\
+&= 10^{\,4.76 - 2.87} &&\text{subtract in the power} \\
+&= 10^{1.89} &&\text{work out the power} \\
 &= \mathbf{78}
 \end{aligned}$$
 
@@ -288,8 +291,12 @@ A nucleophile must reach the carbon. Three methyl groups around it are like thre
 
    <details><summary>Answer</summary>
 
+   $\text{p}K_{a,1} = 3.75$, $\text{p}K_{a,2} = 4.76$, $\frac{K_{a,1}}{K_{a,2}} = ?$.
+
    $$\begin{aligned}
-   \frac{K_{a,1}}{K_{a,2}} &= 10^{\,4.76 - 3.75} &&\text{work it out} \\
+   \frac{K_{a,1}}{K_{a,2}} &= 10^{\,\text{p}K_{a,2} - \text{p}K_{a,1}} &&\text{put the values in} \\
+   &= 10^{\,4.76 - 3.75} &&\text{subtract in the power} \\
+   &= 10^{1.01} &&\text{work out the power} \\
    &= \mathbf{10}
    \end{aligned}$$
 

@@ -185,9 +185,12 @@ Since then drug makers must test both.
 
 **A tube 2.0 dm long holds a sugar solution of 0.10 g/cm³. It turns the light by $+13.3°$. Find the specific rotation.**
 
+$\alpha = 13.3$°, $l = 2.0$ dm, $c = 0.10$ g/cm³, $\lbrack\alpha\rbrack = ?$.
+
 $$\begin{aligned}
 \lbrack\alpha\rbrack &= \frac{\alpha}{l \times c} &&\text{put the values in} \\
-&= \frac{13.3}{2.0 \times 0.10} &&\text{work it out} \\
+&= \frac{13.3}{2.0 \times 0.10} &&\text{multiply below} \\
+&= \frac{13.3}{0.2} &&\text{divide} \\
 &= \mathbf{+66.5 \text{ °}}
 \end{aligned}$$
 
@@ -314,11 +317,14 @@ A ring of six carbons isn't flat: it folds into a **chair**, so that all angles 
 
    <details><summary>Answer</summary>
 
+   $\alpha = 10.5$°, $l = 1.0$ dm, $c = 0.20$ g/cm³, $\lbrack\alpha\rbrack = ?$.
+
    $$\begin{aligned}
-   \lbrack\alpha\rbrack &= \frac{\alpha}{l \times c} &&\text{put the values in} \\
-   &= \frac{10.5}{1.0 \times 0.20} &&\text{work it out} \\
-   &= \mathbf{+52.5 \text{ °}}
-   \end{aligned}$$
+\lbrack\alpha\rbrack &= \frac{\alpha}{l \times c} &&\text{put the values in} \\
+&= \frac{10.5}{1.0 \times 0.20} &&\text{multiply below} \\
+&= \frac{10.5}{0.2} &&\text{divide} \\
+&= \mathbf{+52.5 \text{ °}}
+\end{aligned}$$
 
    </details>
 

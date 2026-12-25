@@ -115,10 +115,16 @@ Three rules read any formula:
 
 First one formula, $\text{Al}_2(\text{SO}_4)_3$. The 3 counts the whole bracket:
 
+$\text{Al} = ?$, $\text{S} = ?$, $\text{O} = ?$.
+
 $$\begin{aligned}
-\text{Al} &= 2 \\
-\text{S} &= 3 \times 1 = 3 \\
-\text{O} &= 3 \times 4 = 12
+\text{atoms} &= \text{small number} \times \text{number after the bracket} &&\text{put aluminium in; it has no bracket} \\
+\text{Al} &= 2 \times 1 &&\text{multiply} \\
+&= 2 &&\text{now sulfur: 1 in each of 3 brackets} \\
+\text{S} &= 1 \times 3 &&\text{multiply} \\
+&= 3 &&\text{now oxygen: 4 in each of 3 brackets} \\
+\text{O} &= 4 \times 3 &&\text{multiply} \\
+&= 12
 \end{aligned}$$
 
 The big 2 in front doubles everything: $\mathbf{4}$ **Al**, $\mathbf{6}$ **S** and $\mathbf{24}$ **O**. That makes 34 atoms.
@@ -200,6 +206,8 @@ Three laws were found by weighing, long before anybody could see an atom:
 
 **10.0 g of limestone is heated until only 5.6 g of quicklime is left. Carbon dioxide has gone off. How much?**
 
+mass of reactants $= 10.0$ g, mass of quicklime $= 5.6$ g, $m = ?$.
+
 $$\begin{aligned}
 \text{mass of reactants} &= \text{mass of products} &&\text{put the masses in} \\
 10.0 &= 5.6 + m &&\text{take 5.6 from both sides} \\
@@ -215,11 +223,15 @@ Nothing is lost. The gas flew away.
 
 **One sample of copper oxide has 3.2 g of copper and 0.80 g of oxygen. Another has 4.8 g and 1.2 g. Are they the same compound?**
 
+mass of copper $= 3.2$ g, mass of oxygen $= 0.80$ g, $\text{ratio} = ?$.
+
 $$\begin{aligned}
 \text{ratio} &= \frac{\text{mass of copper}}{\text{mass of oxygen}} &&\text{put sample 1 in} \\
 &= \frac{3.2}{0.80} &&\text{divide} \\
 &= \mathbf{4.0}
 \end{aligned}$$
+
+mass of copper $= 4.8$ g, mass of oxygen $= 1.2$ g, $\text{ratio} = ?$.
 
 $$\begin{aligned}
 \text{ratio} &= \frac{\text{mass of copper}}{\text{mass of oxygen}} &&\text{put sample 2 in} \\
@@ -238,8 +250,11 @@ The ratios are the same, so it is the **same compound** (constant composition).
 
 The mass of carbon is fixed at 3.0 g. Compare the oxygen:
 
+oxygen in the first oxide $= 4.0$ g, oxygen in the second $= 8.0$ g, $\text{ratio} = ?$.
+
 $$\begin{aligned}
-\text{ratio} &= \frac{8.0}{4.0} &&\text{divide} \\
+\text{ratio} &= \frac{\text{oxygen in the second}}{\text{oxygen in the first}} &&\text{put the values in} \\
+&= \frac{8.0}{4.0} &&\text{divide} \\
 &= \mathbf{2}
 \end{aligned}$$
 
@@ -326,6 +341,8 @@ $$\begin{aligned}
    2.4 g of magnesium burns to 4.0 g of magnesium oxide in a closed jar, and 1.6 g of oxygen is used up. How many grams of products does the law of conservation of mass predict?
 
    <details><summary>Answer</summary>
+
+   mass of magnesium $= 2.4$ g, mass of oxygen $= 1.6$ g, $\text{mass of products} = ?$.
 
    $$\begin{aligned}
    \text{mass of products} &= \text{mass of reactants} &&\text{put the masses in} \\

@@ -75,12 +75,17 @@ Yeast dies at about 15% alcohol. Anything stronger, such as ogogoro, is **distil
 
 **How much ethanol can 90 g of glucose give at most? (M: glucose 180, ethanol 46 g/mol)**
 
+$m = 90$ g, $M = 180$ g/mol, $n = ?$.
+
 $$\begin{aligned}
+n &= \frac mM &&\text{put the values in} \\
 n(\text{C}_6\text{H}_{12}\text{O}_6) &= \frac{90}{180} &&\text{divide} \\
 &= 0.50 \text{ mol}
 \end{aligned}$$
 
 Each glucose gives 2 ethanol, so 1.00 mol.
+
+$n = 1.00$ mol, $M = 46$ g/mol, $m = ?$.
 
 $$\begin{aligned}
 m &= nM &&\text{put the values in} \\

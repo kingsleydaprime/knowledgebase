@@ -87,29 +87,41 @@ So the element changes into another one! That is what the old alchemists dreamed
 
 **Find X in (a) ${}^{226}_{88}\text{Ra} \rightarrow \text{X} + {}^{4}_{2}\text{He}$ and (b) ${}^{131}_{53}\text{I} \rightarrow \text{X} + {}^{0}_{-1}\text{e}$.**
 
-(a)
+(a) $A_{\text{before}} = 226$, $A_{\text{ray}} = 4$, $A = ?$.
 
 $$\begin{aligned}
-A &= 226 - 4 &&\text{subtract} \\
+A_{\text{before}} &= A + A_{\text{ray}} &&\text{take the ray from both sides} \\
+A &= A_{\text{before}} - A_{\text{ray}} &&\text{put the values in} \\
+&= 226 - 4 &&\text{subtract} \\
 &= \mathbf{222}
 \end{aligned}$$
 
+$Z_{\text{before}} = 88$, $Z_{\text{ray}} = 2$, $Z = ?$.
+
 $$\begin{aligned}
-Z &= 88 - 2 &&\text{subtract} \\
+Z_{\text{before}} &= Z + Z_{\text{ray}} &&\text{take the ray from both sides} \\
+Z &= Z_{\text{before}} - Z_{\text{ray}} &&\text{put the values in} \\
+&= 88 - 2 &&\text{subtract} \\
 &= \mathbf{86}
 \end{aligned}$$
 
 Element 86 is radon: ${}^{222}_{86}\text{Rn}$.
 
-(b)
+(b) $A_{\text{before}} = 131$, $A_{\text{ray}} = 0$, $A = ?$.
 
 $$\begin{aligned}
-A &= 131 - 0 &&\text{subtract} \\
+A_{\text{before}} &= A + A_{\text{ray}} &&\text{take the ray from both sides} \\
+A &= A_{\text{before}} - A_{\text{ray}} &&\text{put the values in} \\
+&= 131 - 0 &&\text{subtract} \\
 &= \mathbf{131}
 \end{aligned}$$
 
+$Z_{\text{before}} = 53$, $Z_{\text{ray}} = -1$, $Z = ?$.
+
 $$\begin{aligned}
-Z &= 53 - (-1) &&\text{subtract} \\
+Z_{\text{before}} &= Z + Z_{\text{ray}} &&\text{take the ray from both sides} \\
+Z &= Z_{\text{before}} - Z_{\text{ray}} &&\text{put the values in} \\
+&= 53 - (-1) &&\text{subtract} \\
 &= \mathbf{54}
 \end{aligned}$$
 
@@ -124,15 +136,24 @@ Element 54 is xenon: ${}^{131}_{54}\text{Xe}$.
 
 Only alpha changes $A$:
 
+$A_1 = 232$, $A_2 = 208$, $\text{alphas} = ?$.
+
 $$\begin{aligned}
-\text{alphas} &= \frac{232 - 208}{4} &&\text{divide} \\
+\text{alphas} &= \frac{A_1 - A_2}{4} &&\text{put the values in} \\
+&= \frac{232 - 208}{4} &&\text{subtract on top} \\
+&= \frac{24}{4} &&\text{divide} \\
 &= \mathbf{6}
 \end{aligned}$$
 
 6 alphas lower $Z$ by 12, to 78. But lead has 82. Each beta lifts it by 1:
 
+$Z_1 = 90$, $Z_2 = 82$, $\text{alphas} = 6$, $\text{betas} = ?$.
+
 $$\begin{aligned}
-\text{betas} &= 82 - (90 - 12) &&\text{work it out} \\
+\text{betas} &= Z_2 - (Z_1 - 2 \times \text{alphas}) &&\text{put the values in} \\
+&= 82 - (90 - 2 \times 6) &&\text{multiply} \\
+&= 82 - (90 - 12) &&\text{subtract in the bracket} \\
+&= 82 - 78 &&\text{subtract} \\
 &= \mathbf{4}
 \end{aligned}$$
 
@@ -161,15 +182,20 @@ Its unit is the **becquerel** (Bq): one in each second. An older one is the curi
 
 **Iodine-131 has a half-life of 8.0 days. How much of 40 mg is left after 24 days?**
 
+$t = 24$ days, $t_{1/2} = 8.0$ days, $\text{half-lives} = ?$.
+
 $$\begin{aligned}
 \text{half-lives} &= \frac{t}{t_{1/2}} &&\text{put the values in} \\
 &= \frac{24}{8.0} &&\text{divide} \\
 &= 3
 \end{aligned}$$
 
+$N_0 = 40$ mg, 3 half-lives, $N = ?$.
+
 $$\begin{aligned}
-N &= N_0\left(\tfrac12\right)^{3} &&\text{put the values in} \\
-&= \frac{40}{8} &&\text{divide} \\
+N &= N_0\left(\tfrac12\right)^{3} &&\text{put the value in} \\
+&= 40 \times \left(\tfrac12\right)^{3} &&\text{cube one half} \\
+&= 40 \times \tfrac18 &&\text{multiply} \\
 &= \mathbf{5.0 \text{ mg}}
 \end{aligned}$$
 
@@ -180,16 +206,24 @@ N &= N_0\left(\tfrac12\right)^{3} &&\text{put the values in} \\
 
 **Living wood takes in carbon-14 all the time. When the tree dies, the carbon-14 only decays, with a half-life of 5730 years. An old Nok carving has 72% of the activity of fresh wood. How old is it?**
 
+$t_{1/2} = 5730$ years, $\lambda = ?$.
+
 $$\begin{aligned}
 \lambda &= \frac{0.693}{t_{1/2}} &&\text{put the half-life in} \\
 &= \frac{0.693}{5730} &&\text{divide} \\
 &= 1.209 \times 10^{-4} \text{ per year}
 \end{aligned}$$
 
+$\frac{N}{N_0} = 0.72$, $\lambda = 1.209 \times 10^{-4}$ per year, $t = ?$.
+
 $$\begin{aligned}
-N &= N_0e^{-\lambda t} &&\text{put 0.72 in, and take ln of both sides} \\
-\ln 0.72 &= -1.209 \times 10^{-4}\,t &&\text{divide both sides by the number before t} \\
-t &= \mathbf{2720 \text{ years}}
+N &= N_0e^{-\lambda t} &&\text{divide both sides by N₀} \\
+\frac{N}{N_0} &= e^{-\lambda t} &&\text{take ln of both sides} \\
+\ln\frac{N}{N_0} &= -\lambda t &&\text{divide both sides by −λ} \\
+t &= -\frac{\ln(N/N_0)}{\lambda} &&\text{put the values in} \\
+&= -\frac{\ln 0.72}{1.209 \times 10^{-4}} &&\text{take ln} \\
+&= \frac{0.3285}{1.209 \times 10^{-4}} &&\text{divide} \\
+&= \mathbf{2720 \text{ years}}
 \end{aligned}$$
 
 ![The decay curve of carbon-14 with 72% marked.](images/c14-ex4.svg)
@@ -212,10 +246,18 @@ $$E = mc^2$$
 
 **The masses are: proton 1.00728 u, neutron 1.00866 u, helium-4 nucleus 4.00151 u. Find the binding energy for each nucleon.**
 
+$m_p = 1.00728$ u, $m_n = 1.00866$ u, $m_{\text{nucleus}} = 4.00151$ u; 2 protons and 2 neutrons, $\Delta m = ?$.
+
 $$\begin{aligned}
-\Delta m &= 2 \times 1.00728 + 2 \times 1.00866 - 4.00151 &&\text{work it out} \\
+\Delta m &= 2m_p + 2m_n - m_{\text{nucleus}} &&\text{put the values in} \\
+&= 2 \times 1.00728 + 2 \times 1.00866 - 4.00151 &&\text{multiply 2 by 1.00728} \\
+&= 2.01456 + 2 \times 1.00866 - 4.00151 &&\text{multiply 2 by 1.00866} \\
+&= 2.01456 + 2.01732 - 4.00151 &&\text{add 2.01732} \\
+&= 4.03188 - 4.00151 &&\text{subtract} \\
 &= 0.03037 \text{ u}
 \end{aligned}$$
+
+$\Delta m = 0.03037$ u, $\frac EA = ?$.
 
 $$\begin{aligned}
 E &= \Delta m \times 931 &&\text{put the value in} \\
@@ -324,7 +366,25 @@ We detect radiation with a **Geiger–Müller counter**: each particle ionises a
 
    <details><summary>Answer</summary>
 
-   $A = 210 - 4 = 206$ and $Z = 84 - 2 = 82$, lead: ${}^{206}_{82}\text{Pb}$.
+   $A_{\text{before}} = 210$, $A_{\text{ray}} = 4$, $A = ?$.
+
+   $$\begin{aligned}
+   A &= A_{\text{before}} - A_{\text{ray}} &&\text{put the values in} \\
+   &= 210 - 4 &&\text{subtract} \\
+   &= 206
+   \end{aligned}$$
+
+   And
+
+   $Z_{\text{before}} = 84$, $Z_{\text{ray}} = 2$, $Z = ?$.
+
+   $$\begin{aligned}
+   Z &= Z_{\text{before}} - Z_{\text{ray}} &&\text{put the values in} \\
+   &= 84 - 2 &&\text{subtract} \\
+   &= 82
+   \end{aligned}$$
+
+   It is lead: ${}^{206}_{82}\text{Pb}$.
 
    </details>
 
@@ -333,7 +393,17 @@ We detect radiation with a **Geiger–Müller counter**: each particle ionises a
 
    <details><summary>Answer</summary>
 
-   $\frac{18}{6.0} = 3$ half-lives: $\left(\frac12\right)^3 = \frac18 = \mathbf{12.5\%}$.
+   $\frac{18}{6.0} = 3$ half-lives.
+
+   $n = 3$, $\frac{N}{N_0} = ?$.
+
+   $$\begin{aligned}
+   \frac{N}{N_0} &= \left(\frac12\right)^n &&\text{put n in} \\
+   &= \left(\frac12\right)^3 &&\text{cube one half} \\
+   &= \frac18 &&\text{divide} \\
+   &= 0.125 &&\text{multiply by 100 to get per cent} \\
+   &= \mathbf{12.5\%}
+   \end{aligned}$$
 
    </details>
 
@@ -344,8 +414,11 @@ We detect radiation with a **Geiger–Müller counter**: each particle ionises a
 
    $25\% = \left(\frac12\right)^2$: two half-lives.
 
+   number of half-lives $= 2$, half-life $= 5730$ years, $t = ?$.
+
    $$\begin{aligned}
-   t &= 2 \times 5730 &&\text{multiply} \\
+   t &= \text{number of half-lives} \times \text{half-life} &&\text{put the values in} \\
+   &= 2 \times 5730 &&\text{multiply} \\
    &= \mathbf{11\,460 \text{ years}}
    \end{aligned}$$
 
@@ -356,8 +429,12 @@ We detect radiation with a **Geiger–Müller counter**: each particle ionises a
 
    <details><summary>Answer</summary>
 
+   $A_1 = 238$, $A_2 = 206$, $\text{alphas} = ?$.
+
    $$\begin{aligned}
-   \text{alphas} &= \frac{238 - 206}{4} &&\text{work it out} \\
+   \text{alphas} &= \frac{A_1 - A_2}{4} &&\text{put the values in} \\
+   &= \frac{238 - 206}{4} &&\text{subtract on top} \\
+   &= \frac{32}{4} &&\text{divide} \\
    &= \mathbf{8}
    \end{aligned}$$
 

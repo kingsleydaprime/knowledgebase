@@ -124,6 +124,8 @@ $$\text{rate} = k\lbrack\text{RBr}\rbrack$$
 
 $\text{RBr}$ doubles, the rate doubles: order 1. $\text{OH}^{-}$ triples, nothing changes: order 0. So it is **SN1**.
 
+$\text{rate} = 4.0 \times 10^{-4}$ mol/dm³ s, $\lbrack\text{RBr}\rbrack = 0.10$ mol/dm³, $k = ?$.
+
 $$\begin{aligned}
 k &= \frac{\text{rate}}{\lbrack\text{RBr}\rbrack} &&\text{put the first row in} \\
 &= \frac{4.0 \times 10^{-4}}{0.10} &&\text{divide} \\
@@ -137,15 +139,20 @@ k &= \frac{\text{rate}}{\lbrack\text{RBr}\rbrack} &&\text{put the first row in} 
 
 **That reaction is first order. How long until half of the $\text{RBr}$ is gone, and how much is left after 10 minutes?**
 
+$k = 4.0 \times 10^{-3}$ per second, $t_{1/2} = ?$.
+
 $$\begin{aligned}
 t_{1/2} &= \frac{0.693}{k} &&\text{put k in} \\
 &= \frac{0.693}{4.0 \times 10^{-3}} &&\text{divide} \\
 &= \mathbf{173 \text{ s}}
 \end{aligned}$$
 
+$k = 4.0 \times 10^{-3}$ per second, $t = 600$ s, $\frac{\lbrack\text{RBr}\rbrack}{\lbrack\text{RBr}\rbrack_0} = ?$.
+
 $$\begin{aligned}
 \frac{\lbrack\text{RBr}\rbrack}{\lbrack\text{RBr}\rbrack_0} &= e^{-kt} &&\text{put t = 600 s in} \\
-&= e^{-4.0 \times 10^{-3} \times 600} &&\text{work it out} \\
+&= e^{-4.0 \times 10^{-3} \times 600} &&\text{multiply in the power} \\
+&= e^{-2.4} &&\text{work out the power} \\
 &= \mathbf{0.091}
 \end{aligned}$$
 
@@ -286,9 +293,12 @@ With an alkene that has two different ends, the way goes through the **more stab
 
    <details><summary>Answer</summary>
 
+   $k = 0.20$ dm³/mol s, $\lbrack\text{RBr}\rbrack = 0.10$ mol/dm³, $\lbrack\text{OH}^-\rbrack = 0.30$ mol/dm³, $\text{rate} = ?$.
+
    $$\begin{aligned}
    \text{rate} &= k\lbrack\text{RBr}\rbrack\lbrack\text{OH}^-\rbrack &&\text{put the values in} \\
-   &= 0.20 \times 0.10 \times 0.30 &&\text{multiply} \\
+   &= 0.20 \times 0.10 \times 0.30 &&\text{multiply 0.20 by 0.10} \\
+   &= 0.020 \times 0.30 &&\text{multiply} \\
    &= \mathbf{6.0 \times 10^{-3} \text{ mol/dm}^3\text{ s}}
    \end{aligned}$$
 
@@ -308,8 +318,11 @@ With an alkene that has two different ends, the way goes through the **more stab
 
    <details><summary>Answer</summary>
 
+   $k = 2.0 \times 10^{-3}$ per second, $t_{1/2} = ?$.
+
    $$\begin{aligned}
-   t_{1/2} &= \frac{0.693}{2.0 \times 10^{-3}} &&\text{divide} \\
+   t_{1/2} &= \frac{0.693}{k} &&\text{put the values in} \\
+   &= \frac{0.693}{2.0 \times 10^{-3}} &&\text{divide} \\
    &= \mathbf{347 \text{ s}}
    \end{aligned}$$
 

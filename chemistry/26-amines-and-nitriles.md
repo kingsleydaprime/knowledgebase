@@ -77,15 +77,24 @@ Who holds it out most eagerly?
 
 **Find the pH of 0.10 mol/dm³ methylamine. ($K_b = 4.4 \times 10^{-4}$)**
 
+$K_b = 4.4 \times 10^{-4}$, $c = 0.10$ mol/dm³, $\lbrack \text{OH}^{-}\rbrack = ?$.
+
 $$\begin{aligned}
 \lbrack \text{OH}^{-}\rbrack  &= \sqrt{K_bc} &&\text{put the values in} \\
-&= \sqrt{4.4 \times 10^{-4} \times 0.10} &&\text{work it out} \\
+&= \sqrt{4.4 \times 10^{-4} \times 0.10} &&\text{multiply under the root} \\
+&= \sqrt{4.4 \times 10^{-5}} &&\text{take the square root} \\
 &= 6.6 \times 10^{-3} \text{ mol/dm}^3
 \end{aligned}$$
 
+$\lbrack \text{OH}^{-}\rbrack = 6.6 \times 10^{-3}$ mol/dm³, $\text{pH} = ?$.
+
 $$\begin{aligned}
-\text{pOH} &= -\log_{10}(6.6 \times 10^{-3}) = 2.18 &&\text{take it away from 14} \\
-\text{pH} &= 14 - 2.18 = \mathbf{11.8}
+\text{pOH} &= -\log_{10}\lbrack \text{OH}^{-}\rbrack &&\text{put the value in} \\
+&= -\log_{10}(6.6 \times 10^{-3}) &&\text{take the log} \\
+&= 2.18 &&\text{use the sum of 14} \\
+\text{pH} &= 14 - \text{pOH} &&\text{put the value in} \\
+&= 14 - 2.18 &&\text{subtract} \\
+&= \mathbf{11.8}
 \end{aligned}$$
 
 ![The solution on the pH scale at 11.8.](images/c26-ex2.svg)
@@ -192,6 +201,8 @@ If you reduce $\text{CH}_3\text{CH}_2\text{CN}$ instead, you get **propan-1-amin
 
 **24.6 g of nitrobenzene, $\text{C}_6\text{H}_5\text{NO}_2$ (M = 123), gives 14.9 g of aniline (M = 93). Find the percentage yield.**
 
+$m = 24.6$ g, $M = 123$ g/mol, $n = ?$.
+
 $$\begin{aligned}
 n &= \frac mM &&\text{put the nitrobenzene in} \\
 &= \frac{24.6}{123} &&\text{divide} \\
@@ -200,8 +211,12 @@ n &= \frac mM &&\text{put the nitrobenzene in} \\
 
 At most $0.200 \times 93 = 18.6$ g of aniline.
 
+mass obtained $= 14.9$ g, mass possible $= 18.6$ g, $\text{yield} = ?$.
+
 $$\begin{aligned}
-\text{yield} &= \frac{14.9}{18.6} \times 100\% &&\text{work it out} \\
+\text{yield} &= \frac{\text{mass obtained}}{\text{mass possible}} \times 100\% &&\text{put the values in} \\
+&= \frac{14.9}{18.6} \times 100\% &&\text{divide} \\
+&= 0.8011 \times 100\% &&\text{multiply} \\
 &= \mathbf{80.1\%}
 \end{aligned}$$
 
@@ -299,10 +314,19 @@ Hundreds in a row are a **protein**: beans, egg, hair, muscle, and all your enzy
 
    <details><summary>Answer</summary>
 
+   $K_b = 1.8 \times 10^{-5}$, $c = 0.10$ mol/dm³, $\text{pH} = ?$.
+
    $$\begin{aligned}
-   \lbrack \text{OH}^{-}\rbrack  &= \sqrt{1.8 \times 10^{-5} \times 0.10} &&\text{work it out} \\
-   &= 1.34 \times 10^{-3} \text{ mol/dm}^3 &&\text{find pOH = 2.87, and take it away from 14} \\
-   \text{pH} &= \mathbf{11.1}
+   \lbrack \text{OH}^{-}\rbrack &= \sqrt{K_bc} &&\text{put the values in} \\
+   &= \sqrt{1.8 \times 10^{-5} \times 0.10} &&\text{multiply under the root} \\
+   &= \sqrt{1.8 \times 10^{-6}} &&\text{take the square root} \\
+   &= 1.34 \times 10^{-3} \text{ mol/dm}^3 &&\text{find the pOH} \\
+   \text{pOH} &= -\log_{10}\lbrack \text{OH}^{-}\rbrack &&\text{put the value in} \\
+   &= -\log_{10}(1.34 \times 10^{-3}) &&\text{take the log} \\
+   &= 2.87 &&\text{use the sum of 14} \\
+   \text{pH} &= 14 - \text{pOH} &&\text{put the value in} \\
+   &= 14 - 2.87 &&\text{subtract} \\
+   &= \mathbf{11.1}
    \end{aligned}$$
 
    </details>
@@ -323,8 +347,11 @@ Hundreds in a row are a **protein**: beans, egg, hair, muscle, and all your enzy
 
    One $\text{N}$ is 14 g in each mole.
 
+   mass of N in 1 mol $= 14$ g, share of N $= 0.311$, $M = ?$.
+
    $$\begin{aligned}
-   M &= \frac{14}{0.311} &&\text{divide} \\
+   M &= \frac{\text{mass of N}}{\text{share of N}} &&\text{put the values in} \\
+   &= \frac{14}{0.311} &&\text{divide} \\
    &= \mathbf{45 \text{ g/mol}}
    \end{aligned}$$
 

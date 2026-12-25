@@ -81,9 +81,13 @@ $$K_c = \frac{[C]^c[D]^d}{[A]^a[B]^b}$$
 
 **At equilibrium a 1 dm³ box holds 0.20 mol of $\text{N}_2$, 0.40 mol of $\text{H}_2$ and 0.080 mol of $\text{NH}_3$. Find $K_c$ for $\text{N}_2 + 3\,\text{H}_2 \rightleftharpoons 2\,\text{NH}_3$.**
 
+$\lbrack \text{NH}_3\rbrack = 0.080$ mol/dm³, $\lbrack \text{N}_2\rbrack = 0.20$ mol/dm³, $\lbrack \text{H}_2\rbrack = 0.40$ mol/dm³, $K_c = ?$.
+
 $$\begin{aligned}
 K_c &= \frac{\lbrack \text{NH}_3\rbrack ^2}{\lbrack \text{N}_2\rbrack \lbrack \text{H}_2\rbrack ^3} &&\text{put the values in} \\
-&= \frac{0.080^2}{0.20 \times 0.40^3} &&\text{work out top and bottom} \\
+&= \frac{0.080^2}{0.20 \times 0.40^3} &&\text{square 0.080} \\
+&= \frac{0.0064}{0.20 \times 0.40^3} &&\text{cube 0.40} \\
+&= \frac{0.0064}{0.20 \times 0.064} &&\text{multiply below} \\
 &= \frac{0.0064}{0.0128} &&\text{divide} \\
 &= \mathbf{0.50} \text{ dm}^6\text{/mol}^2
 \end{aligned}$$
@@ -114,16 +118,23 @@ It is called an **ICE table** (initial, change, equilibrium). Put the last row i
 | change | $-x$ | $-x$ | $+2x$ |
 | end | $1 - x$ | $1 - x$ | $2x$ |
 
+$K_c = 49$, $x = ?$.
+
 $$\begin{aligned}
 K_c &= \frac{\lbrack \text{HI}\rbrack ^2}{\lbrack \text{H}_2\rbrack \lbrack \text{I}_2\rbrack } &&\text{put the last row in} \\
-49 &= \frac{(2x)^2}{(1 - x)^2} &&\text{take the root of both sides} \\
+49 &= \frac{(2x)^2}{(1 - x)^2} &&\text{take the square root of both sides} \\
 7 &= \frac{2x}{1 - x} &&\text{multiply both sides by 1 − x} \\
-7 - 7x &= 2x &&\text{add 7x to both sides, and divide by 9} \\
+7(1 - x) &= 2x &&\text{open the bracket} \\
+7 - 7x &= 2x &&\text{add 7x to both sides} \\
+7 &= 9x &&\text{divide both sides by 9} \\
 x &= 0.778
 \end{aligned}$$
 
+$x = 0.778$ mol/dm³, $\lbrack \text{HI}\rbrack = ?$.
+
 $$\begin{aligned}
-\lbrack \text{HI}\rbrack  &= 2x &&\text{put x in} \\
+\lbrack \text{HI}\rbrack &= 2x &&\text{put x in} \\
+&= 2 \times 0.778 &&\text{multiply} \\
 &= \mathbf{1.56 \text{ mol/dm}^3}
 \end{aligned}$$
 
@@ -149,9 +160,12 @@ $\Delta n$ is the number of gas molecules on the right minus the number on the l
 
 **In $\text{N}_2\text{O}_4 \rightleftharpoons 2\,\text{NO}_2$ at equilibrium, the partial pressures are 40 kPa for $\text{N}_2\text{O}_4$ and 60 kPa for $\text{NO}_2$. Find $K_p$.**
 
+$p_{\text{NO}_2} = 60$ kPa, $p_{\text{N}_2\text{O}_4} = 40$ kPa, $K_p = ?$.
+
 $$\begin{aligned}
 K_p &= \frac{p_{\text{NO}_2}^2}{p_{\text{N}_2\text{O}_4}} &&\text{put the values in} \\
-&= \frac{60^2}{40} &&\text{work it out} \\
+&= \frac{60^2}{40} &&\text{square 60} \\
+&= \frac{3600}{40} &&\text{divide} \\
 &= \mathbf{90 \text{ kPa}}
 \end{aligned}$$
 
@@ -173,9 +187,13 @@ Put **any** concentrations into the same fraction, and call it the **reaction qu
 
 **For $\text{H}_2 + \text{I}_2 \rightleftharpoons 2\,\text{HI}$ at 700 K, $K_c = 49$. A box has $\lbrack \text{H}_2\rbrack = \lbrack \text{I}_2\rbrack = 0.10$ and $\lbrack \text{HI}\rbrack = 0.90$ mol/dm³. Which way does it go?**
 
+$\lbrack \text{HI}\rbrack = 0.90$ mol/dm³, $\lbrack \text{H}_2\rbrack = 0.10$ mol/dm³, $\lbrack \text{I}_2\rbrack = 0.10$ mol/dm³, $Q = ?$.
+
 $$\begin{aligned}
 Q &= \frac{\lbrack \text{HI}\rbrack ^2}{\lbrack \text{H}_2\rbrack \lbrack \text{I}_2\rbrack } &&\text{put the values in} \\
-&= \frac{0.90^2}{0.10 \times 0.10} &&\text{work it out} \\
+&= \frac{0.90^2}{0.10 \times 0.10} &&\text{square 0.90} \\
+&= \frac{0.81}{0.10 \times 0.10} &&\text{multiply below} \\
+&= \frac{0.81}{0.01} &&\text{divide} \\
 &= \mathbf{81}
 \end{aligned}$$
 
@@ -288,6 +306,8 @@ Then why does the factory (the **Haber process**) work at about 450 °C? Because
 
    <details><summary>Answer</summary>
 
+   $\lbrack B\rbrack = 0.80$ mol/dm³, $\lbrack A\rbrack = 0.20$ mol/dm³, $K_c = ?$.
+
    $$\begin{aligned}
    K_c &= \frac{\lbrack B\rbrack }{\lbrack A\rbrack } &&\text{put the values in} \\
    &= \frac{0.80}{0.20} &&\text{divide} \\
@@ -301,12 +321,16 @@ Then why does the factory (the **Haber process**) work at about 450 °C? Because
 
    <details><summary>Answer</summary>
 
-   At the end $[A] = 1 - x$ and $[B] = x$.
+   At the end $\lbrack A\rbrack = 1 - x$ and $\lbrack B\rbrack = x$.
+
+   $K_c = 3.0$, $x = ?$.
 
    $$\begin{aligned}
    K_c &= \frac{\lbrack B\rbrack }{\lbrack A\rbrack } &&\text{put the end values in} \\
    3.0 &= \frac{x}{1 - x} &&\text{multiply both sides by 1 − x} \\
-   3.0 - 3.0x &= x &&\text{add 3x to both sides, and divide by 4} \\
+   3.0(1 - x) &= x &&\text{open the bracket} \\
+   3.0 - 3.0x &= x &&\text{add 3.0x to both sides} \\
+   3.0 &= 4.0x &&\text{divide both sides by 4.0} \\
    x &= \mathbf{0.75 \text{ mol/dm}^3}
    \end{aligned}$$
 

@@ -143,6 +143,8 @@ You know methanoic acid from ants, ethanoic from vinegar, citric from oranges, l
 
 **0.60 g of an acid $\text{R}{-}\text{COOH}$ is dissolved in water. It needs 20.0 cm³ of 0.50 mol/dm³ $\text{NaOH}$. Find its molar mass and its name.**
 
+$c = 0.50$ mol/dm³, $V = 0.0200$ dm³, $n = ?$.
+
 $$\begin{aligned}
 n &= cV &&\text{put the values in, with V in dm³} \\
 &= 0.50 \times 0.0200 &&\text{multiply} \\
@@ -150,6 +152,8 @@ n &= cV &&\text{put the values in, with V in dm³} \\
 \end{aligned}$$
 
 One $\text{COOH}$ needs one $\text{OH}^{-}$, so there was 0.010 mol of the acid.
+
+$m = 0.60$ g, $n = 0.010$ mol, $M = ?$.
 
 $$\begin{aligned}
 M &= \frac mn &&\text{put the values in} \\
@@ -181,14 +185,20 @@ Name: the alcohol part first, **ethyl**, then the acid part, **ethanoate**. Many
 
 Acid: $\frac{12}{60} = 0.20$ mol. Ethanol: $\frac{13.8}{46} = 0.30$ mol. The **acid** runs out first, so at most 0.20 mol of ester:
 
+$n = 0.20$ mol, $M = 88$ g/mol, $m = ?$.
+
 $$\begin{aligned}
 m &= nM &&\text{put the values in} \\
 &= 0.20 \times 88 &&\text{multiply} \\
 &= 17.6 \text{ g}
 \end{aligned}$$
 
+mass obtained $= 11.7$ g, mass possible $= 17.6$ g, $\text{yield} = ?$.
+
 $$\begin{aligned}
-\text{yield} &= \frac{11.7}{17.6} \times 100\% &&\text{work it out} \\
+\text{yield} &= \frac{\text{mass obtained}}{\text{mass possible}} \times 100\% &&\text{put the values in} \\
+&= \frac{11.7}{17.6} \times 100\% &&\text{divide} \\
+&= 0.6648 \times 100\% &&\text{multiply} \\
 &= \mathbf{66.5\%}
 \end{aligned}$$
 
@@ -300,10 +310,19 @@ Aspirin is an ester, made with an anhydride.
 
    <details><summary>Answer</summary>
 
-   $n = 0.10 \times 0.0500 = 0.0050$ mol.
+   $c = 0.10$ mol/dm³, $V = 0.0500$ dm³, $n = ?$.
 
    $$\begin{aligned}
-   M &= \frac{0.37}{0.0050} &&\text{divide} \\
+   n &= cV &&\text{put the values in} \\
+   &= 0.10 \times 0.0500 &&\text{multiply} \\
+   &= 0.0050 \text{ mol}
+   \end{aligned}$$
+
+   $m = 0.37$ g, $n = 0.0050$ mol, $M = ?$.
+
+   $$\begin{aligned}
+   M &= \frac mn &&\text{put the values in} \\
+   &= \frac{0.37}{0.0050} &&\text{divide} \\
    &= \mathbf{74 \text{ g/mol}}
    \end{aligned}$$
 

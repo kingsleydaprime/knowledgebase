@@ -66,14 +66,22 @@ Goes **up**: oxidised. Goes **down**: reduced.
 
 **Find the oxidation number of (a) Mn in $\text{KMnO}_4$ and (b) Cr in $\text{Cr}_2\text{O}_7^{2-}$.**
 
+K is $+1$, O is $-2$, $x = ?$.
+
 $$\begin{aligned}
-+1 + x + 4(-2) &= 0 &&\text{K is +1, O is −2; tidy up} \\
+\text{sum of the oxidation numbers} &= \text{charge} &&\text{put the values in} \\
+x + 1 + 4(-2) &= 0 &&\text{multiply 4 by −2} \\
+x + 1 - 8 &= 0 &&\text{add the numbers} \\
 x - 7 &= 0 &&\text{add 7 to both sides} \\
 x &= \mathbf{+7}
 \end{aligned}$$
 
+O is $-2$, the charge is $-2$, $x = ?$.
+
 $$\begin{aligned}
-2x + 7(-2) &= -2 &&\text{the ion has the charge −2; add 14 to both sides} \\
+\text{sum of the oxidation numbers} &= \text{charge} &&\text{put the values in} \\
+2x + 7(-2) &= -2 &&\text{multiply 7 by −2} \\
+2x - 14 &= -2 &&\text{add 14 to both sides} \\
 2x &= 12 &&\text{divide both sides by 2} \\
 x &= \mathbf{+6}
 \end{aligned}$$
@@ -163,15 +171,19 @@ If it is **positive**, the reaction runs by itself.
 
 **Find $E^\circ$ of (a) the Daniell cell, and (b) a cell of magnesium and silver.**
 
+$E^\circ_{\text{cathode}} = 0.34$ V, $E^\circ_{\text{anode}} = -0.76$ V, $E^\circ_{\text{cell}} = ?$.
+
 $$\begin{aligned}
 E^\circ_{\text{cell}} &= E^\circ_{\text{cathode}} - E^\circ_{\text{anode}} &&\text{put copper and zinc in} \\
-&= 0.34 - (-0.76) &&\text{work it out} \\
+&= 0.34 - (-0.76) &&\text{subtract} \\
 &= \mathbf{1.10 \text{ V}}
 \end{aligned}$$
 
+$E^\circ_{\text{cathode}} = 0.80$ V, $E^\circ_{\text{anode}} = -2.37$ V, $E^\circ_{\text{cell}} = ?$.
+
 $$\begin{aligned}
 E^\circ_{\text{cell}} &= E^\circ_{\text{cathode}} - E^\circ_{\text{anode}} &&\text{put silver and magnesium in} \\
-&= 0.80 - (-2.37) &&\text{work it out} \\
+&= 0.80 - (-2.37) &&\text{subtract} \\
 &= \mathbf{3.17 \text{ V}}
 \end{aligned}$$
 
@@ -199,15 +211,22 @@ At equilibrium $E = 0$. The battery is dead.
 
 **A Daniell cell has $\lbrack \text{Zn}^{2+}\rbrack = 1.0$ and $\lbrack \text{Cu}^{2+}\rbrack = 0.010$ mol/dm³. Find its voltage.**
 
+$\lbrack \text{Zn}^{2+}\rbrack = 1.0$ mol/dm³, $\lbrack \text{Cu}^{2+}\rbrack = 0.010$ mol/dm³, $Q = ?$.
+
 $$\begin{aligned}
 Q &= \frac{\lbrack \text{Zn}^{2+}\rbrack }{\lbrack \text{Cu}^{2+}\rbrack } &&\text{put the values in} \\
 &= \frac{1.0}{0.010} &&\text{divide} \\
 &= 100
 \end{aligned}$$
 
+$E^\circ = 1.10$ V, $n = 2$, $Q = 100$, $E = ?$.
+
 $$\begin{aligned}
-E &= E^\circ - \frac{0.0592}{n}\log_{10}Q &&\text{put the values in, with n = 2} \\
-&= 1.10 - \frac{0.0592}{2} \times 2 &&\text{work it out} \\
+E &= E^\circ - \frac{0.0592}{n}\log_{10}Q &&\text{put the values in} \\
+&= 1.10 - \frac{0.0592}{2}\log_{10}100 &&\text{take the log} \\
+&= 1.10 - \frac{0.0592}{2} \times 2 &&\text{divide 0.0592 by 2} \\
+&= 1.10 - 0.0296 \times 2 &&\text{multiply} \\
+&= 1.10 - 0.0592 &&\text{subtract} \\
 &= \mathbf{1.04 \text{ V}}
 \end{aligned}$$
 
@@ -254,9 +273,14 @@ $$m = \frac{ItM}{zF}$$
 
 **A current of 2.00 A runs through copper sulfate for 30 minutes. How much copper is set free? (Cu = 63.5)**
 
+$I = 2.00$ A, $t = 1800$ s, $M = 63.5$ g/mol, $z = 2$, $F = 96\,500$ C/mol, $m = ?$.
+
 $$\begin{aligned}
 m &= \frac{ItM}{zF} &&\text{put the values in; 30 min = 1800 s, and z = 2} \\
-&= \frac{2.00 \times 1800 \times 63.5}{2 \times 96\,500} &&\text{work it out} \\
+&= \frac{2.00 \times 1800 \times 63.5}{2 \times 96\,500} &&\text{multiply 2.00 by 1800} \\
+&= \frac{3600 \times 63.5}{2 \times 96\,500} &&\text{multiply 3600 by 63.5} \\
+&= \frac{228\,600}{2 \times 96\,500} &&\text{multiply below} \\
+&= \frac{228\,600}{193\,000} &&\text{divide} \\
 &= \mathbf{1.18 \text{ g}}
 \end{aligned}$$
 
@@ -267,14 +291,21 @@ m &= \frac{ItM}{zF} &&\text{put the values in; 30 min = 1800 s, and z = 2} \\
 
 **The same current runs through a silver cell and a copper cell. 5.40 g of silver (Ag = 108) is set free. How much copper is set free?**
 
+$m = 5.40$ g, $M = 108$ g/mol, $z = 1$, $n_{\text{electrons}} = ?$.
+
 $$\begin{aligned}
-n_{\text{electrons}} &= \frac{5.40}{108} \times 1 &&\text{each silver ion takes one electron} \\
+n_{\text{electrons}} &= \frac mM \times z &&\text{put the values in} \\
+&= \frac{5.40}{108} \times 1 &&\text{divide} \\
+&= 0.05 \times 1 &&\text{multiply} \\
 &= 0.0500 \text{ mol}
 \end{aligned}$$
 
+$n_{\text{electrons}} = 0.0500$ mol, $z = 2$, $M = 63.5$ g/mol, $m = ?$.
+
 $$\begin{aligned}
 m &= \frac{n_{\text{electrons}}}{z}\,M &&\text{put copper in, with z = 2} \\
-&= \frac{0.0500}{2} \times 63.5 &&\text{work it out} \\
+&= \frac{0.0500}{2} \times 63.5 &&\text{divide} \\
+&= 0.025 \times 63.5 &&\text{multiply} \\
 &= \mathbf{1.59 \text{ g}}
 \end{aligned}$$
 
@@ -364,8 +395,12 @@ Three ways to stop it:
 
    <details><summary>Answer</summary>
 
+   H is $+1$, O is $-2$, $x = ?$.
+
    $$\begin{aligned}
-   +1 + x + 3(-2) &= 0 &&\text{tidy up} \\
+   \text{sum of the oxidation numbers} &= \text{charge} &&\text{put the values in} \\
+   x + 1 + 3(-2) &= 0 &&\text{multiply 3 by −2} \\
+   x + 1 - 6 &= 0 &&\text{add the numbers} \\
    x - 5 &= 0 &&\text{add 5 to both sides} \\
    x &= \mathbf{+5}
    \end{aligned}$$
@@ -377,11 +412,13 @@ Three ways to stop it:
 
    <details><summary>Answer</summary>
 
+   $E^\circ_{\text{cathode}} = 0.34$ V, $E^\circ_{\text{anode}} = -0.44$ V, $E^\circ_{\text{cell}} = ?$.
+
    $$\begin{aligned}
-   E^\circ_{\text{cell}} &= E^\circ_{\text{cathode}} - E^\circ_{\text{anode}} &&\text{put the values in} \\
-   &= 0.34 - (-0.44) &&\text{work it out} \\
-   &= \mathbf{0.78 \text{ V}}
-   \end{aligned}$$
+E^\circ_{\text{cell}} &= E^\circ_{\text{cathode}} - E^\circ_{\text{anode}} &&\text{put the values in} \\
+&= 0.34 - (-0.44) &&\text{subtract} \\
+&= \mathbf{0.78 \text{ V}}
+\end{aligned}$$
 
    </details>
 
@@ -390,11 +427,16 @@ Three ways to stop it:
 
    <details><summary>Answer</summary>
 
+   $I = 10.0$ A, $t = 5760$ s, $M = 27$ g/mol, $z = 3$, $F = 96\,500$ C/mol, $m = ?$.
+
    $$\begin{aligned}
-   m &= \frac{ItM}{zF} &&\text{put the values in; 96 min = 5760 s} \\
-   &= \frac{10.0 \times 5760 \times 27}{3 \times 96\,500} &&\text{work it out} \\
-   &= \mathbf{5.37 \text{ g}}
-   \end{aligned}$$
+m &= \frac{ItM}{zF} &&\text{put the values in; 96 min = 5760 s} \\
+&= \frac{10.0 \times 5760 \times 27}{3 \times 96\,500} &&\text{multiply 10.0 by 5760} \\
+&= \frac{57\,600 \times 27}{3 \times 96\,500} &&\text{multiply 57 600 by 27} \\
+&= \frac{1\,555\,200}{3 \times 96\,500} &&\text{multiply below} \\
+&= \frac{1\,555\,200}{289\,500} &&\text{divide} \\
+&= \mathbf{5.37 \text{ g}}
+\end{aligned}$$
 
    </details>
 

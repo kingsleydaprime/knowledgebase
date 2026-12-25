@@ -67,11 +67,15 @@ This says that **one mole** of methane gives out 890 kJ. Three rules follow:
 
 **How much heat do 40 g of methane give when they burn? ($\Delta H = -890$ kJ/mol, C = 12, H = 1)**
 
+$m = 40$ g, $M = 16$ g/mol, $n = ?$.
+
 $$\begin{aligned}
 n &= \frac mM &&\text{put the values in} \\
 &= \frac{40}{16} &&\text{divide} \\
 &= 2.5 \text{ mol}
 \end{aligned}$$
+
+$n = 2.5$ mol, $\Delta H = -890$ kJ/mol, $Q = ?$.
 
 $$\begin{aligned}
 Q &= n\Delta H &&\text{put the values in} \\
@@ -121,18 +125,25 @@ What the water **gains**, the reaction **loses**. So $\Delta H = -\dfrac Qn$.
 
 The mixture is 100 cm³, so about 100 g.
 
+$m = 100$ g, $c = 4.18$ J/(g K), $\Delta T = 6.8$ K, $Q = ?$.
+
 $$\begin{aligned}
 Q &= mc\Delta T &&\text{put the values in} \\
-&= 100 \times 4.18 \times 6.8 &&\text{multiply} \\
+&= 100 \times 4.18 \times 6.8 &&\text{multiply 100 by 4.18} \\
+&= 418 \times 6.8 &&\text{multiply} \\
 &= 2842 \text{ J} &&\text{change to kJ} \\
 &= 2.84 \text{ kJ}
 \end{aligned}$$
+
+$c = 1.0$ mol/dm³, $V = 0.050$ dm³, $n = ?$.
 
 $$\begin{aligned}
 n &= cV &&\text{put the acid in} \\
 &= 1.0 \times 0.050 &&\text{multiply} \\
 &= 0.050 \text{ mol}
 \end{aligned}$$
+
+$Q = 2.84$ kJ, $n = 0.050$ mol, $\Delta H = ?$.
 
 $$\begin{aligned}
 \Delta H &= -\frac Qn &&\text{put the values in} \\
@@ -167,9 +178,11 @@ That gives you numbers that nobody can measure. You can't burn carbon to pure $\
 
 We need $\text{CO}$ on the **right**. So turn equation 2 round, and change its sign: $\text{CO}_2 \rightarrow \text{CO} + \tfrac{1}{2}\,\text{O}_2$, $+283$. Add it to equation 1. $\text{CO}_2$ cancels:
 
+$\Delta H_1 = -394$ kJ/mol, $\Delta H_2 = -283$ kJ/mol, $\Delta H = ?$.
+
 $$\begin{aligned}
 \Delta H &= \Delta H_1 - \Delta H_2 &&\text{put the values in} \\
-&= -394 - (-283) &&\text{work it out} \\
+&= -394 - (-283) &&\text{subtract} \\
 &= \mathbf{-111 \text{ kJ/mol}}
 \end{aligned}$$
 
@@ -198,9 +211,15 @@ $$\Delta H^\circ = \sum\Delta H_f^\circ(\text{products}) - \sum\Delta H_f^\circ(
 
 **Find the enthalpy of combustion of propane: $\text{C}_3\text{H}_8 + 5\,\text{O}_2 \rightarrow 3\,\text{CO}_2 + 4\,\text{H}_2\text{O(l)}$.**
 
+$\Delta H_f^\circ$ in kJ/mol: $\text{CO}_2$ $-394$, $\text{H}_2\text{O}$ $-286$, propane $-104$, $\text{O}_2$ $0$, $\Delta H^\circ = ?$.
+
 $$\begin{aligned}
 \Delta H^\circ &= \sum\Delta H_f^\circ(\text{products}) - \sum\Delta H_f^\circ(\text{reactants}) &&\text{put the values in} \\
-&= \lbrack 3(-394) + 4(-286)\rbrack  - \lbrack -104 + 0\rbrack &&\text{work out the brackets} \\
+&= \lbrack 3(-394) + 4(-286)\rbrack - \lbrack -104 + 0\rbrack &&\text{multiply 3 by −394} \\
+&= \lbrack -1182 + 4(-286)\rbrack - \lbrack -104 + 0\rbrack &&\text{multiply 4 by −286} \\
+&= \lbrack -1182 - 1144\rbrack - \lbrack -104 + 0\rbrack &&\text{subtract in the first bracket} \\
+&= -2326 - \lbrack -104 + 0\rbrack &&\text{add in the second bracket} \\
+&= -2326 - (-104) &&\text{taking away a minus is adding} \\
 &= -2326 + 104 &&\text{add} \\
 &= \mathbf{-2222 \text{ kJ/mol}}
 \end{aligned}$$
@@ -230,9 +249,12 @@ $$\Delta H = \sum E(\text{bonds broken}) - \sum E(\text{bonds made})$$
 
 **Find $\Delta H$ for $\text{H}_2 + \text{Cl}_2 \rightarrow 2\,\text{HCl}$.**
 
+$E$ in kJ/mol: H–H $436$, Cl–Cl $242$, H–Cl $431$, $\Delta H = ?$.
+
 $$\begin{aligned}
 \Delta H &= \sum E(\text{broken}) - \sum E(\text{made}) &&\text{put the values in} \\
-&= (436 + 242) - 2 \times 431 &&\text{work out both parts} \\
+&= (436 + 242) - 2 \times 431 &&\text{add in the bracket} \\
+&= 678 - 2 \times 431 &&\text{multiply} \\
 &= 678 - 862 &&\text{subtract} \\
 &= \mathbf{-184 \text{ kJ/mol}}
 \end{aligned}$$
@@ -312,6 +334,8 @@ The new bonds are stronger than the old ones. So energy is left over: **exotherm
 
    <details><summary>Answer</summary>
 
+   $n = 2.0$ mol, $\Delta H = -286$ kJ/mol, $Q = ?$.
+
    $$\begin{aligned}
    Q &= n\Delta H &&\text{put the values in} \\
    &= 2.0 \times (-286) &&\text{multiply} \\
@@ -325,9 +349,14 @@ The new bonds are stronger than the old ones. So energy is left over: **exotherm
 
    <details><summary>Answer</summary>
 
+   $\Delta H_f^\circ$ in kJ/mol: ethanol $-278$, $\text{CO}_2$ $-394$, $\text{H}_2\text{O}$ $-286$, $\Delta H^\circ = ?$.
+
    $$\begin{aligned}
    \Delta H^\circ &= \sum\Delta H_f^\circ(\text{products}) - \sum\Delta H_f^\circ(\text{reactants}) &&\text{put the values in} \\
-   &= \lbrack 2(-394) + 3(-286)\rbrack  - (-278) &&\text{work out the bracket} \\
+   &= \lbrack 2(-394) + 3(-286)\rbrack - (-278) &&\text{multiply 2 by −394} \\
+   &= \lbrack -788 + 3(-286)\rbrack - (-278) &&\text{multiply 3 by −286} \\
+   &= \lbrack -788 - 858\rbrack - (-278) &&\text{subtract in the bracket} \\
+   &= -1646 - (-278) &&\text{taking away a minus is adding} \\
    &= -1646 + 278 &&\text{add} \\
    &= \mathbf{-1368 \text{ kJ/mol}}
    \end{aligned}$$
@@ -339,9 +368,13 @@ The new bonds are stronger than the old ones. So energy is left over: **exotherm
 
    <details><summary>Answer</summary>
 
+   $E$ in kJ/mol: N≡N $945$, H–H $436$, N–H $391$, $\Delta H = ?$.
+
    $$\begin{aligned}
    \Delta H &= \sum E(\text{broken}) - \sum E(\text{made}) &&\text{put the values in} \\
-   &= (945 + 3 \times 436) - 6 \times 391 &&\text{work out both parts} \\
+   &= (945 + 3 \times 436) - 6 \times 391 &&\text{multiply 3 by 436} \\
+   &= (945 + 1308) - 6 \times 391 &&\text{add in the bracket} \\
+   &= 2253 - 6 \times 391 &&\text{multiply} \\
    &= 2253 - 2346 &&\text{subtract} \\
    &= \mathbf{-93 \text{ kJ}}
    \end{aligned}$$
@@ -353,12 +386,15 @@ The new bonds are stronger than the old ones. So energy is left over: **exotherm
 
    <details><summary>Answer</summary>
 
+   $m = 200$ g, $c = 4.18$ J/(g K), $\Delta T = 30.0$ K, $Q = ?$.
+
    $$\begin{aligned}
-   Q &= mc\Delta T &&\text{put the values in} \\
-   &= 200 \times 4.18 \times 30.0 &&\text{multiply} \\
-   &= 25\,080 \text{ J} &&\text{change to kJ} \\
-   &= \mathbf{25.1 \text{ kJ}}
-   \end{aligned}$$
+Q &= mc\Delta T &&\text{put the values in} \\
+&= 200 \times 4.18 \times 30.0 &&\text{multiply 200 by 4.18} \\
+&= 836 \times 30.0 &&\text{multiply} \\
+&= 25\,080 \text{ J} &&\text{change to kJ} \\
+&= \mathbf{25.1 \text{ kJ}}
+\end{aligned}$$
 
    </details>
 

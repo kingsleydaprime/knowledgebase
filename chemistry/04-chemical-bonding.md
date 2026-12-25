@@ -121,8 +121,12 @@ Such a picture is called a **Lewis structure**.
 
 **Draw the Lewis structure of $\text{CO}_2$.**
 
+carbon brings 4, each of 2 oxygens brings 6, $\text{valence electrons} = ?$.
+
 $$\begin{aligned}
-\text{valence electrons} &= 4 + 2 \times 6 &&\text{add} \\
+\text{valence electrons} &= \text{carbon} + 2 \times \text{oxygen} &&\text{put the values in} \\
+&= 4 + 2 \times 6 &&\text{multiply} \\
+&= 4 + 12 &&\text{add} \\
 &= \mathbf{16}
 \end{aligned}$$
 
@@ -173,15 +177,23 @@ The best picture has formal charges **closest to zero**. They always add up to t
 
 Nitrogen has 5 valence electrons, no lone pair, and 4 bonds (8 electrons).
 
+$V = 5$, $L = 0$, $B = 8$, $\text{formal charge} = ?$.
+
 $$\begin{aligned}
 \text{formal charge} &= V - L - \frac B2 &&\text{put nitrogen in} \\
-&= 5 - 0 - \frac82 &&\text{work it out} \\
+&= 5 - 0 - \frac82 &&\text{divide 8 by 2} \\
+&= 5 - 0 - 4 &&\text{subtract 0} \\
+&= 5 - 4 &&\text{subtract} \\
 &= \mathbf{+1}
 \end{aligned}$$
 
+$V = 1$, $L = 0$, $B = 2$, $\text{formal charge} = ?$.
+
 $$\begin{aligned}
 \text{formal charge} &= V - L - \frac B2 &&\text{put hydrogen in} \\
-&= 1 - 0 - \frac22 &&\text{work it out} \\
+&= 1 - 0 - \frac22 &&\text{divide 2 by 2} \\
+&= 1 - 0 - 1 &&\text{subtract 0} \\
+&= 1 - 1 &&\text{subtract} \\
 &= \mathbf{0}
 \end{aligned}$$
 
@@ -213,18 +225,27 @@ There is no sharp border. It is a slope, not a step.
 
 **The electronegativities are H 2.1, C 2.5, O 3.5, Cl 3.0, Na 0.9. Name the bonds C–H, O–H and Na–Cl.**
 
+$\chi_{\text{C}} = 2.5$, $\chi_{\text{H}} = 2.1$, $\Delta\chi = ?$.
+
 $$\begin{aligned}
-\Delta\chi &= 2.5 - 2.1 &&\text{C–H} \\
+\Delta\chi &= \chi_{\text{C}} - \chi_{\text{H}} &&\text{put the values in} \\
+&= 2.5 - 2.1 &&\text{subtract} \\
 &= \mathbf{0.4}
 \end{aligned}$$
 
+$\chi_{\text{O}} = 3.5$, $\chi_{\text{H}} = 2.1$, $\Delta\chi = ?$.
+
 $$\begin{aligned}
-\Delta\chi &= 3.5 - 2.1 &&\text{O–H} \\
+\Delta\chi &= \chi_{\text{O}} - \chi_{\text{H}} &&\text{put the values in} \\
+&= 3.5 - 2.1 &&\text{subtract} \\
 &= \mathbf{1.4}
 \end{aligned}$$
 
+$\chi_{\text{Cl}} = 3.0$, $\chi_{\text{Na}} = 0.9$, $\Delta\chi = ?$.
+
 $$\begin{aligned}
-\Delta\chi &= 3.0 - 0.9 &&\text{Na–Cl} \\
+\Delta\chi &= \chi_{\text{Cl}} - \chi_{\text{Na}} &&\text{put the values in} \\
+&= 3.0 - 0.9 &&\text{subtract} \\
 &= \mathbf{2.1}
 \end{aligned}$$
 
@@ -347,8 +368,13 @@ Why does salt shatter? Shift one layer by one place, and equal charges face each
 
    <details><summary>Answer</summary>
 
+   sulfur brings 6, each of 4 oxygens brings 6, and the charge $2-$ brings 2, $\text{valence electrons} = ?$.
+
    $$\begin{aligned}
-   \text{valence electrons} &= 6 + 4 \times 6 + 2 &&\text{the 2 is the charge} \\
+   \text{valence electrons} &= \text{sulfur} + 4 \times \text{oxygen} + \text{charge} &&\text{put the values in} \\
+   &= 6 + 4 \times 6 + 2 &&\text{multiply 4 by 6} \\
+   &= 6 + 24 + 2 &&\text{add 24} \\
+   &= 30 + 2 &&\text{add} \\
    &= \mathbf{32}
    \end{aligned}$$
 
@@ -359,11 +385,15 @@ Why does salt shatter? Shift one layer by one place, and equal charges face each
 
    <details><summary>Answer</summary>
 
+   $V = 6$, $L = 6$, $B = 2$, $\text{formal charge} = ?$.
+
    $$\begin{aligned}
-   \text{formal charge} &= V - L - \frac B2 &&\text{put the values in} \\
-   &= 6 - 6 - \frac22 &&\text{work it out} \\
-   &= \mathbf{-1}
-   \end{aligned}$$
+\text{formal charge} &= V - L - \frac B2 &&\text{put the values in} \\
+&= 6 - 6 - \frac22 &&\text{divide 2 by 2} \\
+&= 6 - 6 - 1 &&\text{subtract 6} \\
+&= 0 - 1 &&\text{subtract} \\
+&= \mathbf{-1}
+\end{aligned}$$
 
    </details>
 

@@ -72,6 +72,8 @@ An **ion** is an atom that has lost or gained electrons. Lose one: $+1$. Gain on
 
 **Find the protons, neutrons and electrons in ${}^{23}_{11}\text{Na}$, and in the ions ${}^{27}_{13}\text{Al}^{3+}$ and ${}^{16}_{8}\text{O}^{2-}$.**
 
+$A = 23$, $Z = 11$, $\text{neutrons} = ?$.
+
 $$\begin{aligned}
 \text{neutrons} &= A - Z &&\text{put sodium in} \\
 &= 23 - 11 &&\text{subtract} \\
@@ -106,10 +108,14 @@ The average counts how **common** each isotope is.
 
 **75% of chlorine atoms have mass 35 and 25% have mass 37. Find $A_r$.**
 
+$\%_1 = 75$, $m_1 = 35$, $\%_2 = 25$, $m_2 = 37$, $A_r = ?$.
+
 $$\begin{aligned}
 A_r &= \frac{\%_1 \times m_1 + \%_2 \times m_2}{100} &&\text{put the values in} \\
-&= \frac{75 \times 35 + 25 \times 37}{100} &&\text{multiply} \\
-&= \frac{2625 + 925}{100} &&\text{add, and divide} \\
+&= \frac{75 \times 35 + 25 \times 37}{100} &&\text{multiply 75 by 35} \\
+&= \frac{2625 + 25 \times 37}{100} &&\text{multiply 25 by 37} \\
+&= \frac{2625 + 925}{100} &&\text{add on top} \\
+&= \frac{3550}{100} &&\text{divide} \\
 &= \mathbf{35.5}
 \end{aligned}$$
 
@@ -124,10 +130,15 @@ No single chlorine atom has a mass of 35.5. It is an average, like "2.3 children
 
 Call it $x$. Then copper-65 has $100 - x$.
 
+$A_r = 63.5$, $m_1 = 63$, $m_2 = 65$, $x = ?$.
+
 $$\begin{aligned}
-A_r &= \frac{63x + 65(100 - x)}{100} &&\text{put 63.5 in, and multiply both sides by 100} \\
+A_r &= \frac{63x + 65(100 - x)}{100} &&\text{put 63.5 in} \\
+63.5 &= \frac{63x + 65(100 - x)}{100} &&\text{multiply both sides by 100} \\
+6350 &= 63x + 65(100 - x) &&\text{open the bracket} \\
 6350 &= 63x + 6500 - 65x &&\text{collect the x terms} \\
-6350 &= 6500 - 2x &&\text{add 2x to both sides, and take 6350 away} \\
+6350 &= 6500 - 2x &&\text{add 2x to both sides} \\
+6350 + 2x &= 6500 &&\text{take 6350 from both sides} \\
 2x &= 150 &&\text{divide both sides by 2} \\
 x &= \mathbf{75\%}
 \end{aligned}$$
@@ -156,16 +167,27 @@ When the electron **falls**, it throws out the difference as one photon: $hf = E
 
 **An electron in hydrogen falls from $n = 3$ to $n = 2$. Find the wavelength of the light. ($h = 6.63 \times 10^{-34}$ J s, $c = 3.0 \times 10^8$ m/s)**
 
+$n_1 = 2$, $n_2 = 3$, $\Delta E = ?$.
+
 $$\begin{aligned}
-\Delta E &= 13.6\left(\frac{1}{2^2} - \frac{1}{3^2}\right) &&\text{work out the bracket} \\
+\Delta E &= 13.6\left(\frac{1}{n_1^2} - \frac{1}{n_2^2}\right) &&\text{put the values in} \\
+&= 13.6\left(\frac{1}{2^2} - \frac{1}{3^2}\right) &&\text{square 2} \\
+&= 13.6\left(\frac{1}{4} - \frac{1}{3^2}\right) &&\text{square 3} \\
+&= 13.6\left(\frac{1}{4} - \frac{1}{9}\right) &&\text{divide 1 by 4} \\
+&= 13.6\left(0.25 - \frac{1}{9}\right) &&\text{divide 1 by 9} \\
+&= 13.6(0.25 - 0.1111) &&\text{subtract in the bracket} \\
 &= 13.6 \times 0.1389 &&\text{multiply} \\
-&= 1.889 \text{ eV} &&\text{change it into joules} \\
+&= 1.889 \text{ eV} &&\text{change it into joules: 1 eV is 1.60 × 10⁻¹⁹ J} \\
+&= 1.889 \times 1.60 \times 10^{-19} &&\text{multiply} \\
 &= 3.02 \times 10^{-19} \text{ J}
 \end{aligned}$$
 
+$h = 6.63 \times 10^{-34}$ J s, $c = 3.0 \times 10^8$ m/s, $\Delta E = 3.02 \times 10^{-19}$ J, $\lambda = ?$.
+
 $$\begin{aligned}
 \lambda &= \frac{hc}{\Delta E} &&\text{put the values in} \\
-&= \frac{6.63 \times 10^{-34} \times 3.0 \times 10^8}{3.02 \times 10^{-19}} &&\text{work it out} \\
+&= \frac{6.63 \times 10^{-34} \times 3.0 \times 10^8}{3.02 \times 10^{-19}} &&\text{multiply on top} \\
+&= \frac{1.989 \times 10^{-25}}{3.02 \times 10^{-19}} &&\text{divide} \\
 &= \mathbf{6.58 \times 10^{-7} \text{ m}}
 \end{aligned}$$
 
@@ -193,9 +215,12 @@ A wave has no sharp place. **Heisenberg's uncertainty principle** says that you 
 
 **Find the wavelength of an electron ($m = 9.11 \times 10^{-31}$ kg) at $2.0 \times 10^6$ m/s.**
 
+$h = 6.63 \times 10^{-34}$ J s, $m = 9.11 \times 10^{-31}$ kg, $v = 2.0 \times 10^6$ m/s, $\lambda = ?$.
+
 $$\begin{aligned}
 \lambda &= \frac{h}{mv} &&\text{put the values in} \\
-&= \frac{6.63 \times 10^{-34}}{9.11 \times 10^{-31} \times 2.0 \times 10^6} &&\text{work it out} \\
+&= \frac{6.63 \times 10^{-34}}{9.11 \times 10^{-31} \times 2.0 \times 10^6} &&\text{multiply below} \\
+&= \frac{6.63 \times 10^{-34}}{1.822 \times 10^{-24}} &&\text{divide} \\
 &= \mathbf{3.64 \times 10^{-10} \text{ m}}
 \end{aligned}$$
 
@@ -226,13 +251,21 @@ Each electron has an address with four parts, like state, town, street and house
 
 $l$ can be 0, 1 or 2: that is s, p and d. Each orbital holds 2 electrons, with opposite spins.
 
-$$\begin{aligned}
-\text{orbitals} &= 1 + 3 + 5 &&\text{add} \\
-&= 9 &&\text{this is n²}
-\end{aligned}$$
+s has 1 orbital, p has 3, d has 5, $\text{orbitals} = ?$.
 
 $$\begin{aligned}
-\text{electrons} &= 2n^2 &&\text{put n = 3 in} \\
+\text{orbitals} &= \text{s} + \text{p} + \text{d} &&\text{put the values in} \\
+&= 1 + 3 + 5 &&\text{add} \\
+&= 9
+\end{aligned}$$
+
+That is $n^2$.
+
+$n = 3$, $\text{electrons} = ?$.
+
+$$\begin{aligned}
+\text{electrons} &= 2n^2 &&\text{put n in} \\
+&= 2 \times 3^2 &&\text{square 3} \\
 &= 2 \times 9 &&\text{multiply} \\
 &= \mathbf{18}
 \end{aligned}$$
@@ -319,11 +352,16 @@ $$\begin{aligned}
 
    <details><summary>Answer</summary>
 
+   $\%_1 = 20$, $m_1 = 10$, $\%_2 = 80$, $m_2 = 11$, $A_r = ?$.
+
    $$\begin{aligned}
-   A_r &= \frac{\%_1 \times m_1 + \%_2 \times m_2}{100} &&\text{put the values in} \\
-   &= \frac{20 \times 10 + 80 \times 11}{100} &&\text{work it out} \\
-   &= \mathbf{10.8}
-   \end{aligned}$$
+A_r &= \frac{\%_1 \times m_1 + \%_2 \times m_2}{100} &&\text{put the values in} \\
+&= \frac{20 \times 10 + 80 \times 11}{100} &&\text{multiply 20 by 10} \\
+&= \frac{200 + 80 \times 11}{100} &&\text{multiply 80 by 11} \\
+&= \frac{200 + 880}{100} &&\text{add on top} \\
+&= \frac{1080}{100} &&\text{divide} \\
+&= \mathbf{10.8}
+\end{aligned}$$
 
    </details>
 
@@ -332,16 +370,28 @@ $$\begin{aligned}
 
    <details><summary>Answer</summary>
 
+   $n_1 = 2$, $n_2 = 4$, $\Delta E = ?$.
+
    $$\begin{aligned}
-   \Delta E &= 13.6\left(\frac14 - \frac{1}{16}\right) &&\text{work it out} \\
-   &= 2.55 \text{ eV} &&\text{change it into joules} \\
+   \Delta E &= 13.6\left(\frac{1}{n_1^2} - \frac{1}{n_2^2}\right) &&\text{put the values in} \\
+   &= 13.6\left(\frac{1}{2^2} - \frac{1}{4^2}\right) &&\text{square 2} \\
+   &= 13.6\left(\frac{1}{4} - \frac{1}{4^2}\right) &&\text{square 4} \\
+   &= 13.6\left(\frac{1}{4} - \frac{1}{16}\right) &&\text{divide 1 by 4} \\
+   &= 13.6\left(0.25 - \frac{1}{16}\right) &&\text{divide 1 by 16} \\
+   &= 13.6(0.25 - 0.0625) &&\text{subtract in the bracket} \\
+   &= 13.6 \times 0.1875 &&\text{multiply} \\
+   &= 2.55 \text{ eV} &&\text{change it into joules: 1 eV is 1.60 × 10⁻¹⁹ J} \\
+   &= 2.55 \times 1.60 \times 10^{-19} &&\text{multiply} \\
    &= 4.08 \times 10^{-19} \text{ J}
    \end{aligned}$$
 
+   $h = 6.63 \times 10^{-34}$ J s, $c = 3.0 \times 10^{8}$ m/s, $\Delta E = 4.08 \times 10^{-19}$ J, $\lambda = ?$.
+
    $$\begin{aligned}
    \lambda &= \frac{hc}{\Delta E} &&\text{put the values in} \\
+   &= \frac{6.63 \times 10^{-34} \times 3.0 \times 10^8}{4.08 \times 10^{-19}} &&\text{multiply on top} \\
    &= \frac{1.989 \times 10^{-25}}{4.08 \times 10^{-19}} &&\text{divide} \\
-   &= 4.88 \times 10^{-7} \text{ m} &&\text{change to nm} \\
+   &= 4.88 \times 10^{-7} \text{ m} &&\text{change to nm: 1 m is 10⁹ nm} \\
    &= \mathbf{488 \text{ nm}}
    \end{aligned}$$
 
@@ -354,8 +404,11 @@ $$\begin{aligned}
 
    <details><summary>Answer</summary>
 
+   $n = 4$, $\text{electrons} = ?$.
+
    $$\begin{aligned}
-   \text{electrons} &= 2n^2 &&\text{put n = 4 in} \\
+   \text{electrons} &= 2n^2 &&\text{put n in} \\
+   &= 2 \times 4^2 &&\text{square 4} \\
    &= 2 \times 16 &&\text{multiply} \\
    &= \mathbf{32}
    \end{aligned}$$
