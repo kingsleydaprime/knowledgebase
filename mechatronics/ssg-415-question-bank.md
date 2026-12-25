@@ -5,13 +5,80 @@ kind: reference
 
 # SSG 415 Question Bank
 
-Every question from the SSG 415 (Mechatronics and Robotic Systems) papers the author collected, in one place: the 2024/25 paper, the questions shared by the 2020/21 and 2023/24 papers, two class quizzes and a tutorial. The questions are left unsolved on purpose, and each one points to the lesson that teaches it. For calculation questions, the final figures sit in a hidden "Check" block so you can mark your attempt without seeing the working.
+Every question from the SSG 415 (Mechatronics and Robotic Systems) papers the author collected, in one place: the 2025/26 and 2024/25 papers, the questions shared by the 2020/21 and 2023/24 papers, two class quizzes and a tutorial. The questions are left unsolved on purpose, and each one points to the lesson that teaches it. For calculation questions, the final figures sit in a hidden "Check" block so you can mark your attempt without seeing the working.
 
 **How to use this:** attempt each question closed-book, on paper, as if in the exam. Then open the Check block, and if you're off, go to the linked lesson. The value is in the attempt.
 
-**The most repeated items, so learn these cold:** an uncertainty calculation by root-sum-square (all three papers), a four-variable Karnaugh map (all three papers and the tutorial), transfer functions with their analogous circuits (all three papers and Quiz 2), the rotational system with a shaft and a damper (2020/21 and 2023/24), and the five elements with the design process.
+**To sit a whole paper against the clock:** the 2025/26, 2024/25 and 2023/24 papers are also [[old-unilag-systems-engineering/400l/ssg-415-mock-exam-1|Mock Exam 1]], [[old-unilag-systems-engineering/400l/ssg-415-mock-exam-2|Mock Exam 2]] and [[old-unilag-systems-engineering/400l/ssg-415-mock-exam-3|Mock Exam 3]], with full working and marks.
+
+**The most repeated items, so learn these cold:** an uncertainty calculation by root-sum-square (all four papers), a four-variable Karnaugh map (all four papers and the tutorial), transfer functions with their analogous circuits (all four papers and Quiz 2), the two-train car (2024/25 and 2025/26), the rotational system with a shaft and a damper (2020/21 and 2023/24), the one-link arm (every paper except 2024/25), and the five elements with the design process.
 
 Some figures on the papers could not be read. Where that happens the question says what the figure most likely shows.
+
+---
+
+## 2025/26 paper
+
+Answer both questions in Section I (20 marks each) and any two in Section II (15 marks each), in 2 hours.
+
+### Question 1 (20 marks): short answers
+
+- **(a)** Explain how mechanical systems, electronics and computing work together in a manufacturing plant, with one example. → [[mechatronics/01-what-mechatronics-is|01 — What Mechatronics Is]]
+- **(b)** With a flow diagram, explain the design process for an automated assembly line. → [[mechatronics/03-the-mechatronic-design-process|03 — The Mechatronic Design Process]]
+- **(c)** Explain four mechatronic systems in a car, and the role of integration in each. → [[mechatronics/04-examples-of-mechatronic-systems|04 — Examples of Mechatronic Systems]]
+- **(d)** Explain the importance of a datasheet when choosing a drone's position and speed sensors. → [[mechatronics/07-choosing-and-classifying-sensors|07 — Choosing and Classifying Sensors]]
+- **(e)** List four performance characteristics of sensors. → [[mechatronics/06-sensor-performance-characteristics|06 — Sensor Performance Characteristics]]
+- **(f)** List four criteria used to classify the sensors in a wearable health monitor, and how each affects performance. → [[mechatronics/07-choosing-and-classifying-sensors|07 — Choosing and Classifying Sensors]]
+
+### Question 2 (20 marks): the two-train car again
+
+- The system is the one in the 2024/25 paper below. Write its equations, compare the two analogies, draw both circuits, find $Y(s)/F(s)$, and discuss its order, coupling and response. → [[mechatronics/19-two-mass-coupled-systems|19 — Two-Mass Coupled Systems and Analogies]]
+
+  <details><summary>Check</summary>
+
+  The equations and the transfer functions are in the 2024/25 Check. The system is fourth order.
+
+  </details>
+
+### Question 3 (15 marks): the robot's speed
+
+- The 2020/21 uncertainty question again: $\omega = \sqrt{F/(mr)}$, with $m = 200 \pm 0.01$ g, $r = 25 \pm 0.01$ mm and $F = 500$ N $\pm 0.1\%$. → [[mechatronics/08-measurement-uncertainty|08 — Measurement Uncertainty and Error Propagation]]
+
+  <details><summary>Check</summary>
+
+  $\omega = 316.2 \pm 0.17$ rad/s, which is 0.054%.
+
+  </details>
+
+### Question 4 (15 marks): the robotic arm's Karnaugh map
+
+- The function from the 2024/25 paper. Write its canonical form, draw the map, and discuss alternative expressions, gate count, delay and reliability. → [[mechatronics/20-karnaugh-maps|20 — Karnaugh Maps and Boolean Minimisation]]
+
+  <details><summary>Check</summary>
+
+  $F = 1$. With the don't-cares forced to 0, $F = AD' + A'B + A'C' + AB'C$.
+
+  </details>
+
+### Question 5 (15 marks): the one-link arm
+
+- The arm from the 2020/21 and 2023/24 papers: linearise it and write the state-space form. → [[mechatronics/35-robot-dynamics|35 — Robot Dynamics]]
+
+  <details><summary>Check</summary>
+
+  $\dot x_1 = x_2$ and $\dot x_2 = -\dfrac{3g}{2a}x_1 + \dfrac{3}{ma^2}\tau$.
+
+  </details>
+
+### Question 6 (15 marks): three hanging masses
+
+- $M_1$ hangs from a ceiling by a spring $K_1$ and a damper $f_1$. A spring $K_2$ joins $M_1$ to $M_2$. A spring $K_3$ and a damper $f_3$ join $M_2$ to $M_3$. The forces $F_1$ and $F_2$ push $M_1$ and $M_2$ down. Draw the free-body diagrams and the mechanical network, and write the equations. → [[mechatronics/14-translational-systems|14 — Translational Systems]]
+
+  <details><summary>Check</summary>
+
+  $M_1\ddot x_1 + f_1\dot x_1 + K_1x_1 + K_2(x_1 - x_2) = F_1$, $M_2\ddot x_2 + K_2(x_2 - x_1) + f_3(\dot x_2 - \dot x_3) + K_3(x_2 - x_3) = F_2$ and $M_3\ddot x_3 + f_3(\dot x_3 - \dot x_2) + K_3(x_3 - x_2) = 0$.
+
+  </details>
 
 ---
 
@@ -32,15 +99,15 @@ Some figures on the papers could not be read. Where that happens the question sa
 
 ### Question 2: the two-car train
 
-- Two cars of mass $M_1$ and $M_2$ on a frictionless track are coupled by a spring $K$ and a damper $B$, and a force $f(t)$ pulls car 1. Write the equations of motion, find $X_1(s)/F(s)$ and $X_2(s)/F(s)$, and draw the force–voltage and force–current analogous circuits. → [[mechatronics/19-two-mass-coupled-systems|19 — Two-Mass Coupled Systems and Analogies]] and [[mechatronics/18-electrical-systems-and-analogies|18 — Electrical Systems and the Two Analogies]]
+- Car $M_2$ is joined to a fixed wall by a spring $K_2$ and a damper $f_2$. Car $M_1$ is joined to $M_2$ by a spring $K_1$ and a damper $f_1$, and a force $F$ pulls $M_1$. The wheels have no friction. Write the equations of motion, find $Y_1(s)/F(s)$ and $Y_2(s)/F(s)$, and draw the mechanical network and the force–voltage and force–current circuits. → [[mechatronics/19-two-mass-coupled-systems|19 — Two-Mass Coupled Systems and Analogies]] and [[mechatronics/18-electrical-systems-and-analogies|18 — Electrical Systems and the Two Analogies]]
 
   <details><summary>Check</summary>
 
-  $M_1\ddot x_1 + B(\dot x_1 - \dot x_2) + K(x_1 - x_2) = f$ and $M_2\ddot x_2 + B(\dot x_2 - \dot x_1) + K(x_2 - x_1) = 0$.
+  $M_1\ddot y_1 + f_1(\dot y_1 - \dot y_2) + K_1(y_1 - y_2) = F$ and $M_2\ddot y_2 + f_2\dot y_2 + K_2y_2 + f_1(\dot y_2 - \dot y_1) + K_1(y_2 - y_1) = 0$.
 
-  $\dfrac{X_2}{F} = \dfrac{Bs + K}{s^2\left[M_1M_2s^2 + (M_1 + M_2)(Bs + K)\right]}$ and $\dfrac{X_1}{F} = \dfrac{M_2s^2 + Bs + K}{\text{the same denominator}}$.
+  With $A_1 = M_1s^2 + f_1s + K_1$, $B = f_1s + K_1$ and $A_2 = M_2s^2 + (f_1 + f_2)s + K_1 + K_2$: $\dfrac{Y_1}{F} = \dfrac{A_2}{A_1A_2 - B^2}$ and $\dfrac{Y_2}{F} = \dfrac{B}{A_1A_2 - B^2}$.
 
-  Force–voltage: $M \to L$, $B \to R$, $K \to 1/C$. Force–current: $M \to C$, $B \to 1/R$, $K \to 1/L$. If the figure also shows dampers to the ground, add $B_i\dot x_i$ to each equation.
+  Force–voltage: $M \to L$, $f \to R$, $K \to 1/C$. Force–current: $M \to C$, $f \to 1/R$, $K \to 1/L$.
 
   </details>
 
@@ -68,7 +135,7 @@ Some figures on the papers could not be read. Where that happens the question sa
 
 ## 2020/21 and 2023/24 papers
 
-These two papers ask the same questions on the same topics, Questions 2 to 5 included, so they are kept together; where the two differ, the year is given. The short-answer items come first.
+These two papers are the same except for Question 3, so they are kept together, and Question 3 gives the year. The short-answer items come first.
 
 ### Short-answer items from both papers
 
@@ -153,6 +220,6 @@ These two papers ask the same questions on the same topics, Questions 2 to 5 inc
 
 ## About this page
 
-The questions come from the SSG 415 papers for 2020/21, 2023/24 and 2024/25, two class quizzes and a tutorial, reworded. Every figure in a Check block is asserted in `scripts/diagrams/mechatronics_ssg415_bank.py`.
+The questions come from the SSG 415 papers for 2020/21, 2023/24, 2024/25 and 2025/26, two class quizzes and a tutorial, reworded. Every figure in a Check block is asserted in `scripts/diagrams/mechatronics_ssg415_bank.py`.
 
 Related: [[mechatronics/question-bank|Mechatronics Question Bank]], [[mechatronics/index|Mechatronics]].

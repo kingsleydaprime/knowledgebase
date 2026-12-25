@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" role="img">
+<title>State diagram of the paint tank. Fill goes to Mix when the level is high. Mix goes to Settle when the mix timer ends. Settle goes to Drain when the settle timer ends. Drain goes back to Fill when the level is low</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="60.0" y="50.0" width="150.0" height="66.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.8" fill-opacity="0.14"/>
+<text x="135.0" y="80.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Fill</text>
+<text x="135.0" y="102.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">24 s</text>
+<rect x="500.0" y="50.0" width="150.0" height="66.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.8" fill-opacity="0.14"/>
+<text x="575.0" y="80.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Mix</text>
+<text x="575.0" y="102.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">18 s</text>
+<rect x="500.0" y="220.0" width="150.0" height="66.0" fill="#059669" stroke="#059669" stroke-width="1.8" fill-opacity="0.14"/>
+<text x="575.0" y="250.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Settle</text>
+<text x="575.0" y="272.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">12 s</text>
+<rect x="60.0" y="220.0" width="150.0" height="66.0" fill="#7c3aed" stroke="#7c3aed" stroke-width="1.8" fill-opacity="0.14"/>
+<text x="135.0" y="250.0" font-size="16" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">Drain</text>
+<text x="135.0" y="272.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">10 s</text>
+<line x1="210.0" y1="83.0" x2="498.0" y2="83.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="498.0" y1="83.0" x2="489.9" y2="79.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="498.0" y1="83.0" x2="489.9" y2="86.9" stroke="#1f2933" stroke-width="2"/>
+<text x="355.0" y="72.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">level is high</text>
+<line x1="575.0" y1="116.0" x2="575.0" y2="218.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="575.0" y1="218.0" x2="578.9" y2="209.9" stroke="#1f2933" stroke-width="2"/>
+<line x1="575.0" y1="218.0" x2="571.1" y2="209.9" stroke="#1f2933" stroke-width="2"/>
+<text x="565.0" y="172.0" font-size="13" fill="#1f2933" text-anchor="end" font-weight="bold" font-family="system-ui, sans-serif">mix timer ends</text>
+<line x1="500.0" y1="253.0" x2="212.0" y2="253.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="212.0" y1="253.0" x2="220.1" y2="256.9" stroke="#1f2933" stroke-width="2"/>
+<line x1="212.0" y1="253.0" x2="220.1" y2="249.1" stroke="#1f2933" stroke-width="2"/>
+<text x="355.0" y="242.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">settle timer ends</text>
+<line x1="135.0" y1="220.0" x2="135.0" y2="118.0" stroke="#1f2933" stroke-width="2"/>
+<line x1="135.0" y1="118.0" x2="131.1" y2="126.1" stroke="#1f2933" stroke-width="2"/>
+<line x1="135.0" y1="118.0" x2="138.9" y2="126.1" stroke="#1f2933" stroke-width="2"/>
+<text x="147.0" y="172.0" font-size="13" fill="#1f2933" text-anchor="start" font-weight="bold" font-family="system-ui, sans-serif">level is low</text>
+</svg>

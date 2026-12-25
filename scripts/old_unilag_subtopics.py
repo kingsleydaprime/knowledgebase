@@ -1173,10 +1173,13 @@ PAPERS.update({
 })
 
 
-MXB = "mechatronics/ssg-415-question-bank#"
+_M415 = "old-unilag-systems-engineering/400l/ssg-415-mock-exam-"
 PAPERS.update({
-  "SSG 415": [("2024/25 paper", MXB + "2024/25 paper"), ("2020/21 and 2023/24 papers", MXB + "2020/21 and 2023/24 papers"),
-              ("Quizzes and the tutorial", MXB + "Quizzes and the tutorial"),
+  "SSG 415": [("Mock Exam 1: the real 2025/26 paper", _M415 + "1"), ("Mock Exam 2: the real 2024/25 paper", _M415 + "2"),
+              ("Mock Exam 3: the real 2023/24 paper", _M415 + "3"),
+              ("Mock Exam 4: open and closed loop, sensors, amplifiers, sampling and block diagrams", _M415 + "4"),
+              ("Mock Exam 5: counters, relays, hydraulics, motors, sequential control and robots", _M415 + "5"),
+              ("The SSG 415 question bank: the four past papers, two quizzes and a tutorial, with short answers", "mechatronics/ssg-415-question-bank"),
               ("Checkpoint 1: fundamentals and sensors", "mechatronics/checkpoint-1"),
               ("Checkpoint 2: sensors, modelling and analogies", "mechatronics/checkpoint-2"),
               ("Checkpoint 3: signals, actuators and control", "mechatronics/checkpoint-3")],

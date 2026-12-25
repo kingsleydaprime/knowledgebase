@@ -367,9 +367,12 @@ Read the topics in order. Under each topic is every part you read, in the order 
 
 For timed practice, sit a whole paper closed-book, then mark it with the worked answers.
 
-- [[mechatronics/ssg-415-question-bank#2024/25 paper|2024/25 paper]]
-- [[mechatronics/ssg-415-question-bank#2020/21 and 2023/24 papers|2020/21 and 2023/24 papers]]
-- [[mechatronics/ssg-415-question-bank#Quizzes and the tutorial|Quizzes and the tutorial]]
+- [[old-unilag-systems-engineering/400l/ssg-415-mock-exam-1|Mock Exam 1: the real 2025/26 paper]]
+- [[old-unilag-systems-engineering/400l/ssg-415-mock-exam-2|Mock Exam 2: the real 2024/25 paper]]
+- [[old-unilag-systems-engineering/400l/ssg-415-mock-exam-3|Mock Exam 3: the real 2023/24 paper]]
+- [[old-unilag-systems-engineering/400l/ssg-415-mock-exam-4|Mock Exam 4: open and closed loop, sensors, amplifiers, sampling and block diagrams]]
+- [[old-unilag-systems-engineering/400l/ssg-415-mock-exam-5|Mock Exam 5: counters, relays, hydraulics, motors, sequential control and robots]]
+- [[mechatronics/ssg-415-question-bank|The SSG 415 question bank: the four past papers, two quizzes and a tutorial, with short answers]]
 - [[mechatronics/checkpoint-1|Checkpoint 1: fundamentals and sensors]]
 - [[mechatronics/checkpoint-2|Checkpoint 2: sensors, modelling and analogies]]
 - [[mechatronics/checkpoint-3|Checkpoint 3: signals, actuators and control]]

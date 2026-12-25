@@ -32,11 +32,13 @@ def rotational():
 
 
 def two_cars():
-    M1, M2, B, K = 2.0, 1.3, 0.6, 4.1
+    """Wall, K2 and f2, car M2, K1 and f1, car M1, force F."""
+    M1, M2, f1, f2, K1, K2 = 2.0, 1.3, 0.6, 0.9, 4.1, 7.3
     for s in TEST_S:
-        x1, x2 = solve2(M1 * s * s + B * s + K, -(B * s + K), -(B * s + K), M2 * s * s + B * s + K, 1, 0)
-        den = s * s * (M1 * M2 * s * s + (M1 + M2) * (B * s + K))
-        assert close(x2, (B * s + K) / den) and close(x1, (M2 * s * s + B * s + K) / den)
+        A1, B, A2 = M1 * s * s + f1 * s + K1, f1 * s + K1, M2 * s * s + (f1 + f2) * s + K1 + K2
+        y1, y2 = solve2(A1, -B, -B, A2, 1, 0)
+        den = A1 * A2 - B * B
+        assert close(y1, A2 / den) and close(y2, B / den)
 
 
 def robot_arm():
@@ -96,6 +98,8 @@ def kmaps():
     need = {1, 3, 4, 6, 8, 9, 11, 13, 15}
     assert not any(need <= a | b | c for a, b, c in itertools.combinations(terms, 3))
     assert len({0, 1, 4, 5, 6, 7, 8, 10, 11, 12, 14} | {2, 3, 9, 13, 15}) == 16
+    kmap({0, 1, 4, 5, 6, 7, 8, 10, 11, 12, 14}, set(),
+         lambda A, B, C, D: (A and n_(D)) or (n_(A) and B) or (n_(A) and n_(C)) or (A and n_(B) and C))
     kmap({0, 1, 2, 5, 7, 8, 10, 13, 15}, set(),
          lambda A, B, C, D: (B and D) or (n_(B) and n_(D)) or (n_(A) and n_(B) and n_(C)))
     kmap({0, 1, 2, 5, 7, 8, 10, 13, 15}, set(),

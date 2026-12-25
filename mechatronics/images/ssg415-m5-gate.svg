@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 210" width="720" height="210" role="img">
+<title>The torque chain of the gate. The motor gives 1.2 newton metres at 1500 revolutions per minute. A 20 to 1 gearbox with 75 percent efficiency turns that into 18 newton metres at 75 revolutions per minute on the gate</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="30.0" y="70.0" width="130.0" height="60.0" fill="#2563eb" stroke="#2563eb" stroke-width="1.8" fill-opacity="0.14"/>
+<text x="95.0" y="105.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">motor</text>
+<rect x="290.0" y="70.0" width="140.0" height="60.0" fill="#f59e0b" stroke="#f59e0b" stroke-width="1.8" fill-opacity="0.14"/>
+<text x="360.0" y="105.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">gearbox 20 : 1</text>
+<rect x="560.0" y="70.0" width="130.0" height="60.0" fill="#059669" stroke="#059669" stroke-width="1.8" fill-opacity="0.14"/>
+<text x="625.0" y="105.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">gate</text>
+<line x1="160.0" y1="100.0" x2="288.0" y2="100.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="288.0" y1="100.0" x2="279.9" y2="96.1" stroke="#1f2933" stroke-width="3"/>
+<line x1="288.0" y1="100.0" x2="279.9" y2="103.9" stroke="#1f2933" stroke-width="3"/>
+<text x="224.0" y="88.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1.2 N·m</text>
+<text x="224.0" y="122.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">1500 rpm</text>
+<line x1="430.0" y1="100.0" x2="558.0" y2="100.0" stroke="#1f2933" stroke-width="3"/>
+<line x1="558.0" y1="100.0" x2="549.9" y2="96.1" stroke="#1f2933" stroke-width="3"/>
+<line x1="558.0" y1="100.0" x2="549.9" y2="103.9" stroke="#1f2933" stroke-width="3"/>
+<text x="494.0" y="88.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">18 N·m</text>
+<text x="494.0" y="122.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">75 rpm</text>
+<text x="360.0" y="155.0" font-size="13" fill="#f59e0b" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">75% efficient</text>
+<text x="360.0" y="190.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="bold" font-family="system-ui, sans-serif">speed ÷ 20,  torque × 20 × 0.75</text>
+</svg>

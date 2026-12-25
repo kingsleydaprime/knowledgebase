@@ -96,7 +96,8 @@ Read in order within a section. The first two sections (fundamentals and sensors
 - [[mechatronics/mock-exam-3|Mock Exam 3: Robotics Core]]: a third 2-hour paper in the same format, leaning on the robotics core.
 - [[old-unilag-systems-engineering/500l/ssg-515-mechanics-and-robotic-systems-ii|SSG 515 mock exams]]: timed papers in the SSG 515 course's style, on robotics, listed on the course page.
 - [[mechatronics/question-bank|Mechatronics Question Bank]]: extra practice questions for every section, with worked solutions. No timer, no points.
-- [[mechatronics/ssg-415-question-bank|SSG 415 Question Bank]]: every question from the 2020/21, 2023/24 and 2024/25 SSG 415 papers, the quizzes and a tutorial, each pointing to its lesson, with final figures to check against.
+- [[old-unilag-systems-engineering/400l/ssg-415-mechatronics-and-robotic-systems|SSG 415 mock exams]]: five timed papers for the SSG 415 course, three of them real (2025/26, 2024/25 and 2023/24), listed on the course page.
+- [[mechatronics/ssg-415-question-bank|SSG 415 Question Bank]]: every question from the 2020/21, 2023/24, 2024/25 and 2025/26 SSG 415 papers, the quizzes and a tutorial, each pointing to its lesson, with final figures to check against.
 - **Checkpoint exams**: 1-hour papers after lessons 09, 18 and 28, each covering everything so far. Each sits in the lesson list above at the end of its lessons: [[mechatronics/checkpoint-1|Checkpoint 1]], [[mechatronics/checkpoint-2|Checkpoint 2]] and [[mechatronics/checkpoint-3|Checkpoint 3]].
 
 ## Related
