@@ -77,6 +77,11 @@ public class RedisNews implements MessageListener, SubscriptionListener, Disposa
         screens.orderChanged(Long.parseLong(new String(message.getBody())));
     }
 
+    /** False as long as Redis hasn't answered. Then the news of the other copies doesn't reach us. */
+    public boolean listening() {
+        return container.isListening();
+    }
+
     /** Also runs when the connection is back after a break. Redis kept nothing for us, so everybody starts over. */
     @Override
     public void onChannelSubscribed(byte[] channel, long count) {

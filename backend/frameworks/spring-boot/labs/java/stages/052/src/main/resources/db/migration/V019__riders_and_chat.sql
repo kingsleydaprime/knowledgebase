@@ -7,6 +7,7 @@ CREATE TABLE chat_messages (
     order_id  bigint      NOT NULL REFERENCES orders (id) ON DELETE CASCADE,
     number    integer     NOT NULL,                       -- 1, 2, 3 … in each chat
     sender_id bigint      NOT NULL REFERENCES users (id),
+    rider_id  bigint      REFERENCES users (id),          -- who was bringing the order then
     client_id text        NOT NULL,                       -- the phone's own name for this message
     text      text        NOT NULL CHECK (length(text) BETWEEN 1 AND 1000),
     sent_at   timestamptz NOT NULL DEFAULT now(),

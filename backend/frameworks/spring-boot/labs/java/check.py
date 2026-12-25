@@ -679,7 +679,7 @@ def payment_requests(stage, ok, sql, same, port, photos, start) -> None:
     same("Okada hears it", wait_for(lambda: rider.read_text().count("200 send a rider") == 2), True)
     wait_for(lambda: False, 1)
     sql("SELECT count(*) FROM webhook_deliveries WHERE delivered_at IS NULL", "0")
-    same("nobody hears it twice", (rider.read_text().count("already"), rider.read_text().count("401")), (0, 0))
+    same("nobody hears it twice", (rider.read_text().count("already"), rider.read_text().count("\n401 ")), (0, 0))
     if stage < "041":
         return
 
@@ -921,6 +921,12 @@ def chat_requests(stage, ok, sql, same, port, start, limits_port) -> None:
             same("a polite end", (wait_for(lambda: bike.ended, 1), bike.ended, time.monotonic() - began < 5), (True, 1001, True))
             back = Phone(port, f"{path}?after=2", rider)
             same("on the other copy he goes on", wait_for(lambda: back.messages() == [(3, False, "Hello?")], 3), True)
+    sql(f"UPDATE orders SET paid_at = now() WHERE id = {order}", "")
+    for status in ("ready", "collected"):
+        ok("PATCH", f"/orders/{order}/status", 200, b={"status": status}, h=staff)
+    same("collected, so it's over", (wait_for(lambda: phone.ended, 3), phone.ended), (True, 1008))
+    late = Phone(port, path, ada)
+    same("and it stays over", (late.status, wait_for(lambda: late.ended, 3), late.ended), (101, True, 1008))
     ok("PATCH", "/admin/users/102/role", 200, b={"role": "customer"}, h=mama)
 
 
@@ -959,6 +965,42 @@ def graphql_requests(stage, ok, sql, same, port) -> None:
         same("too greedy", ask(greedy(5))["errors"][0]["message"], "This query costs 1005. The most is 1000.")
 
 
+def grpc_requests(stage, sql, same, port) -> None:
+    """Protocol Buffers by hand, sent with curl: a zero, the length in four bytes, then the message."""
+    def command(method, body):
+        return ["curl", "-sN", "--http2-prior-knowledge", "-H", "content-type: application/grpc", "-H", "te: trailers", "--data-binary", "@-",
+                "-D", "-", f"http://127.0.0.1:{port}/mamaput.menu.v1.MenuLookup/{method}"], b"\0" + len(body).to_bytes(4, "big") + body
+
+    def ask(method, body) -> bytes:
+        line, message = command(method, body)
+        return subprocess.run([*line, "-m", "5"], input=message, capture_output=True).stdout
+
+    sql("UPDATE dishes SET portions_left = 40, available = true, price_naira = 1500 WHERE id = 1; "
+        "UPDATE dishes SET portions_left = 25 WHERE id = 2", "")
+    time.sleep(1)
+    jollof = b"\x08\x01\x12\x0bJollof rice\x18\xf0\x93\x09\x20\x01\x28\x28"   # 1, the name, 150000 kobo, yes, 40
+    many = ask("GetDishes", b"\x0a\x04\x01\x02\xe7\x07")
+    same("two of three dishes, and 23 bytes for one", (jollof in many, len(jollof), b"Beans and plantain" in many, b"grpc-status: 0" in many), (True, 23, True, True))
+    missing = ask("GetDish", b"\x08\xe7\x07")
+    same("no such dish", (b"grpc-status: 5" in missing, b"error-code: dish-not-found" in missing), (True, stage >= "057"))
+    same("too many ids", b"grpc-status: 3" in ask("GetDishes", b"\x0a\x65" + b"\x01" * 101), True)
+    here = subprocess.run(["ss", "-ltnH", f"sport = :{port}"], capture_output=True, text=True).stdout.split()[3]
+    same("only for this computer", "127.0.0.1" in here, True)
+    if stage >= "057":
+        line, message = command("WatchPortions", b"\x0a\x01\x01")
+        output = BUILD / f"{stage}-watch.bin"
+        with output.open("wb") as out:
+            caller = subprocess.Popen(line, stdin=subprocess.PIPE, stdout=out)
+        caller.stdin.write(message)
+        caller.stdin.close()
+        told = lambda: re.findall(rb"\0\0\0\0\x04\x08\x01\x10(.)", output.read_bytes(), re.S)
+        same("first what there is", (wait_for(lambda: told(), 4), told()), (True, [b"\x28"]))
+        sql("UPDATE dishes SET portions_left = 38 WHERE id = 1", "")
+        same("and then the change", (wait_for(lambda: len(told()) == 2, 4), told()), (True, [b"\x28", b"\x26"]))
+        caller.terminate()
+        caller.wait(5)
+
+
 def security_requests(stage, ok, together, same, port) -> None:
     """Last of all: this uses up what the limits allow."""
     ok("GET", "/v2/menu/1", 200, hd={"X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY",
@@ -993,7 +1035,7 @@ def security_requests(stage, ok, together, same, port) -> None:
     ok("GET", "/v2/menu/1", 429, "too-many-requests", "requestId", h={"Origin": kitchen}, hd={allow: kitchen}, ct=PROBLEM)
 
 
-def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, photos, start, redis_port, limits_port) -> None:
+def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, photos, start, redis_port, limits_port, grpc_port) -> None:
     """ok(method, path, status, *texts the answer must contain, b=body, h=headers to send, ct=content type,
     hd=headers the answer must have).
 
@@ -1258,7 +1300,7 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
     elif stage == "022":
         ok("GET", "/menu/1", 200, '"priceNaira":1500')
     elif stage in ("023", "024", "025", "027", "028", "029", "030", "031", "032", "033", "034", "035", "036", "037",
-                   "038", "039", "040", "041", "042", "043", "044", "045", "046", "047", "048", "049", "050", "051", "052", "053", "054", "055"):
+                   "038", "039", "040", "041", "042", "043", "044", "045", "046", "047", "048", "049", "050", "051", "052", "053", "054", "055", "056", "057"):
         v1, v2 = '"priceNaira":1500', '"price":{"amount":150000,"currency":"NGN"}'
         old = {"Deprecation": "@1796083200", "Sunset": "Mon, 01 Jun 2099 00:00:00 GMT",
                "Link": '<https://mamaput.example/docs/moving-to-v2>; rel="deprecation"'}
@@ -1311,7 +1353,7 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
             document = get("/v3/api-docs")
             operations = [(p, m) for p, ms in document["paths"].items() for m in ms]
             same("operations in the document", len(operations),
-                 {"038": 40, "039": 42, "040": 42, "041": 42, "042": 43, "043": 44, "044": 46, "045": 48, "046": 48, "047": 48, "048": 52, "049": 52, "050": 53, "051": 55, "052": 56, "053": 56, "054": 56, "055": 56}.get(stage) or 39 if stage >= "033" else 36 if stage >= "031" else 35 if stage >= "029" else 30)
+                 {"038": 40, "039": 42, "040": 42, "041": 42, "042": 43, "043": 44, "044": 46, "045": 48, "046": 48, "047": 48, "048": 52, "049": 52, "050": 53, "051": 55, "052": 56, "053": 56, "054": 56, "055": 56, "056": 56, "057": 56}.get(stage) or 39 if stage >= "033" else 36 if stage >= "031" else 35 if stage >= "029" else 30)
             schemas = document["components"]["schemas"]
             same("v2 price", schemas["DishV2View"]["properties"]["price"], {"$ref": "#/components/schemas/Money"})
             same("amount", schemas["Money"]["properties"]["amount"], {
@@ -1325,7 +1367,7 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
         if stage >= "029":
             same("the user is not a parameter", "currentUser" in json.dumps(document), False)
             locked = {p for p, m in operations if "security" in document["paths"][p][m]}
-            same("routes with a lock in the docs", len(locked), {"029": 2, "030": 14, "038": 22, "039": 23, "040": 23, "041": 23, "042": 24, "043": 25, "044": 26, "045": 27, "046": 27, "047": 27, "048": 29, "049": 29, "050": 30, "051": 32, "052": 33, "053": 33, "054": 33, "055": 33}.get(stage, 21 if stage >= "033" else 18))
+            same("routes with a lock in the docs", len(locked), {"029": 2, "030": 14, "038": 22, "039": 23, "040": 23, "041": 23, "042": 24, "043": 25, "044": 26, "045": 27, "046": 27, "047": 27, "048": 29, "049": 29, "050": 30, "051": 32, "052": 33, "053": 33, "054": 33, "055": 33, "056": 33, "057": 33}.get(stage, 21 if stage >= "033" else 18))
             same("login on orders", document["paths"]["/orders"]["post"]["security"], [{"bearerAuth": []}])
         if stage == "027":
             refused = "DO $$ BEGIN {}; RAISE 'it was let in'; EXCEPTION WHEN {} THEN NULL; END $$"
@@ -1365,6 +1407,8 @@ def requests_for(stage: str, ok, race, sql, together, get, same, plan, port, pho
             chat_requests(stage, ok, sql, same, port, start, limits_port)
         if stage >= "054":
             graphql_requests(stage, ok, sql, same, port)
+        if stage >= "056":
+            grpc_requests(stage, sql, same, grpc_port)
         if stage >= "032":
             security_requests(stage, ok, together, same, port)
     elif stage != "001":
@@ -1408,7 +1452,7 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
     shutil.rmtree(photos, ignore_errors=True)
     env["PHOTO_FOLDER"] = str(photos)
     env["SERVER_PORT"] = str(port)
-    env |= {"FAKE_PAYSTACK_PORT": str(free_port()), "FAKE_OKADA_PORT": str(free_port()), "WORKER_PORT": str(free_port())}
+    env |= {"FAKE_PAYSTACK_PORT": str(free_port()), "FAKE_OKADA_PORT": str(free_port()), "WORKER_PORT": str(free_port()), "GRPC_PORT": str(free_port())}
     env["PAYSTACK_URL"] = f"http://localhost:{env['FAKE_PAYSTACK_PORT']}"
     env["OKADA_URL"] = f"http://localhost:{env['FAKE_OKADA_PORT']}/hooks/mama-put"
     env["SHOP_WEBHOOK_URL"] = f"http://localhost:{port}/webhooks/paystack"
@@ -1441,7 +1485,7 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
             command, ready = ["java", "-Xmx256m", "-jar", jar], "Started MamaPutApplication"
             extra = {"SPRING_PROFILES_ACTIVE": "postgres,worker", "SERVER_PORT": env["WORKER_PORT"], "TZ": "America/New_York"}
         if name == "copy":
-            command, ready, extra = ["java", "-Xmx256m", "-jar", jar], "Started MamaPutApplication", {"SERVER_PORT": str(free_port())}
+            command, ready, extra = ["java", "-Xmx256m", "-jar", jar], "Started MamaPutApplication", {"SERVER_PORT": str(free_port()), "GRPC_PORT": str(free_port())}
         output = BUILD / f"{stage}-{name}.txt"
         with output.open("w") as out:
             program = subprocess.Popen(command, env=env | extra, stdout=out, stderr=subprocess.STDOUT)
@@ -1500,7 +1544,7 @@ def check(stage: str, pg: int) -> tuple[int, list[str]]:
         if database:
             psql(pg, f"run_{name}", "-f", str(HERE / SEED))
         requests_for(stage, ok, race, sql, together, get, same, plan, port, photos, start,
-                     int(env["CACHE_REDIS_URL"].split(":")[-1]), int(env["LIMITS_REDIS_URL"].split(":")[-1]))
+                     int(env["CACHE_REDIS_URL"].split(":")[-1]), int(env["LIMITS_REDIS_URL"].split(":")[-1]), env["GRPC_PORT"])
     except Exception as error:  # one broken stage must not hide the others
         problems.append(f"{stage}: {type(error).__name__}: {error} {getattr(error, 'stderr', '') or ''}")
     finally:

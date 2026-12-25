@@ -103,11 +103,17 @@ public class RedisNews implements MessageListener, SubscriptionListener, Disposa
         long orderId = Long.parseLong(numbers[0]);
         if (channel.equals(ORDERS)) {
             screens.orderChanged(orderId);
+            phones.chatChanged(orderId);   // when the order is collected, the chat is over
         } else if (numbers.length == 1) {
             phones.chatChanged(orderId);
         } else {
             phones.typing(orderId, Long.parseLong(numbers[1]));
         }
+    }
+
+    /** False as long as Redis hasn't answered. Then the news of the other copies doesn't reach us. */
+    public boolean listening() {
+        return container.isListening();
     }
 
     /** Also runs when the connection is back after a break. Redis kept nothing for us, so everybody starts over. */

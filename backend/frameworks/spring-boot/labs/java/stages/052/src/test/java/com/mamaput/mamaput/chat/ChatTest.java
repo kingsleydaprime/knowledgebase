@@ -7,6 +7,7 @@ import com.mamaput.mamaput.TestUsers;
 import com.mamaput.mamaput.auth.AuthUser;
 import com.mamaput.mamaput.auth.Role;
 import com.mamaput.mamaput.auth.StreamTickets;
+import com.mamaput.mamaput.kitchen.RedisNews;
 import com.mamaput.mamaput.orders.NotARiderException;
 import com.mamaput.mamaput.orders.OrdersService;
 import com.mamaput.mamaput.orders.PlaceOrder;
@@ -54,6 +55,9 @@ class ChatTest {
     StreamTickets tickets;
 
     @Autowired
+    RedisNews news;
+
+    @Autowired
     TestUsers testUsers;
 
     @Autowired
@@ -67,7 +71,10 @@ class ChatTest {
     String path;
 
     @BeforeEach
-    void tundeBringsAdasOrder() {
+    void tundeBringsAdasOrder() throws InterruptedException {
+        for (int i = 0; i < 200 && !news.listening(); i++) {
+            Thread.sleep(50);   // on a busy computer, the first try can fail, and the next one comes 5 seconds later
+        }
         ada = testUsers.add(Role.CUSTOMER);
         tunde = testUsers.add(Role.RIDER);
         cook = testUsers.add(Role.STAFF);
@@ -231,7 +238,7 @@ class ChatTest {
             chat.send(ada, orderId, "a2", "My flat is number 7");
             assertEquals("closed 1008", tundes.next());
             try (TestPhone bolas = connect(bola)) {
-                assertEquals("1 other: Blue gate", bolas.message());
+                assertEquals("2 other: My flat is number 7", bolas.message());   // number 1 was for Tunde
             }
         }
         try (TestPhone bolas = connect(bola, "?after=1")) {
@@ -241,6 +248,41 @@ class ChatTest {
             assertEquals("closed 1008", bolas.next());
         }
         assertEquals(2, chat.after(ada, orderId, 0).size());   // that one wasn't kept
+    }
+
+    @Test
+    void aRiderSeesOnlyWhatWasWrittenForHim() throws Exception {
+        AuthUser bola = testUsers.add(Role.RIDER);
+        jdbc.update("UPDATE orders SET rider_id = NULL WHERE id = ?", orderId);
+        chat.send(ada, orderId, "a1", "Blue gate");   // for whoever comes
+        riders.assign(cook, orderId, tunde.id());
+        chat.send(tunde, orderId, "t1", "My tyre is flat");
+        riders.assign(cook, orderId, bola.id());
+        chat.send(ada, orderId, "a2", "Hello Bola");
+        try (TestPhone bolas = connect(bola); TestPhone adas = connect(ada)) {
+            assertEquals(List.of("1 other: Blue gate", "3 other: Hello Bola", "nothing"),
+                    List.of(bolas.message(), bolas.message(), bolas.message()));
+            assertEquals(List.of("1 me: Blue gate", "2 other: My tyre is flat", "3 me: Hello Bola"),
+                    List.of(adas.message(), adas.message(), adas.message()));
+        }
+    }
+
+    @Test
+    void theChatEndsWhenTheOrderIsCollected() throws Exception {
+        jdbc.update("UPDATE orders SET paid_at = now() WHERE id = ?", orderId);
+        try (TestPhone adas = connect(ada); TestPhone tundes = connect(tunde)) {
+            waitForPhones(2);
+            orders.changeStatus(cook, orderId, "ready");
+            chat.send(ada, orderId, "a1", "Blue gate");
+            assertEquals("1 other: Blue gate", tundes.message());
+            assertEquals("1 me: Blue gate", adas.message());
+            orders.changeStatus(cook, orderId, "collected");
+            assertEquals(List.of("closed 1008", "closed 1008"), List.of(adas.next(), tundes.next()));
+        }
+        try (TestPhone late = connect(ada)) {
+            assertEquals("closed 1008", late.next());   // so the page can say that it's over
+        }
+        assertThrows(ChatOverException.class, () -> chat.send(tunde, orderId, "t1", "Are you still there?"));
     }
 
     @Test

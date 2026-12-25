@@ -712,6 +712,7 @@
       "src/main/java/com/mamaput/mamaput/chat/ChatDoor.java",
       "src/main/java/com/mamaput/mamaput/chat/ChatHandler.java",
       "src/main/java/com/mamaput/mamaput/chat/ChatMessage.java",
+      "src/main/java/com/mamaput/mamaput/chat/ChatOverException.java",
       "src/main/java/com/mamaput/mamaput/chat/ChatRepository.java",
       "src/main/java/com/mamaput/mamaput/chat/ChatService.java",
       "src/main/java/com/mamaput/mamaput/chat/FromPhone.java",
@@ -762,6 +763,20 @@
     "embedded": [
       "src/main/java/com/mamaput/mamaput/graphql/CostLimit.java",
       "src/test/java/com/mamaput/mamaput/graphql/GraphQlWorkTest.java"
+    ]
+  },
+  "056": {
+    "base": "055",
+    "remove": [],
+    "embedded": []
+  },
+  "057": {
+    "base": "056",
+    "remove": [],
+    "embedded": [
+      "src/main/java/com/mamaput/mamaput/grpc/GrpcErrors.java",
+      "src/main/java/com/mamaput/mamaput/grpc/MenuGrpc.java",
+      "src/main/java/com/mamaput/mamaput/grpc/TooManyIdsException.java"
     ]
   }
 }

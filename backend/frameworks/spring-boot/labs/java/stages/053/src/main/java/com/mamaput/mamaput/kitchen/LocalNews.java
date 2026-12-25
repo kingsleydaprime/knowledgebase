@@ -25,6 +25,7 @@ public class LocalNews {
     @TransactionalEventListener(fallbackExecution = true)
     public void tell(OrderChanged change) {
         screens.orderChanged(change.orderId());
+        phones.chatChanged(change.orderId());   // when the order is collected, the chat is over
     }
 
     @TransactionalEventListener(fallbackExecution = true)

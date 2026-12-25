@@ -43,6 +43,9 @@ class OrderStreamTest {
     Screens screens;
 
     @Autowired
+    RedisNews news;
+
+    @Autowired
     Transactions transactions;
 
     @Autowired
@@ -59,7 +62,10 @@ class OrderStreamTest {
     Order bayos;
 
     @BeforeEach
-    void bothOrder() {
+    void bothOrder() throws InterruptedException {
+        for (int i = 0; i < 200 && !news.listening(); i++) {
+            Thread.sleep(50);   // on a busy computer, the first try can fail, and the next one comes 5 seconds later
+        }
         ada = testUsers.add(Role.CUSTOMER);
         bayo = testUsers.add(Role.CUSTOMER);
         cook = testUsers.add(Role.STAFF);
@@ -96,7 +102,11 @@ class OrderStreamTest {
         try (Listener phone = withTicket(ada, path(adas))) {
             assertTrue(phone.message().startsWith("all-orders [{\"id\":" + adas.id() + ","));
             pay(bayos);
-            assertEquals("nothing", phone.message());
+            String other = phone.message();
+            if (other.startsWith("order {\"id\":" + adas.id() + ",")) {
+                other = phone.message();   // the news that she ordered can come late
+            }
+            assertEquals("nothing", other);
             pay(adas);
             orders.changeStatus(cook, adas.id(), "ready");
             String last = phone.message();   // two changes this close together may both show the newest state

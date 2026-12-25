@@ -68,6 +68,7 @@ CREATE TABLE chat_messages (
     order_id  bigint      NOT NULL REFERENCES orders (id) ON DELETE CASCADE,
     number    integer     NOT NULL,                       -- 1, 2, 3 … in each chat
     sender_id bigint      NOT NULL REFERENCES users (id),
+    rider_id  bigint      REFERENCES users (id),          -- who was bringing the order then
     client_id text        NOT NULL,                       -- the phone's own name for this message
     text      text        NOT NULL CHECK (length(text) BETWEEN 1 AND 1000),
     sent_at   timestamptz NOT NULL DEFAULT now(),
@@ -268,10 +269,13 @@ public interface ChatRepository {
      * Gives the message the next number of this chat and keeps it. If the phone sent it before, nothing happens.
      * The order must be locked, or two messages could get the same number.
      */
-    void save(long orderId, long senderId, String clientId, String text);
+    void save(long orderId, long senderId, Long riderId, String clientId, String text);
 
-    /** The next messages after this number, oldest first. */
-    List<ChatMessage> after(long orderId, int number, int limit);
+    /**
+     * The next messages after this number, oldest first. With a riderId, only what this rider may see:
+     * not what was written while somebody else was bringing the order. Without one (null), everything.
+     */
+    List<ChatMessage> after(long orderId, int number, int limit, Long riderId);
 }
 ```
 
@@ -280,10 +284,11 @@ public interface ChatRepository {
 ```java
 package com.mamaput.mamaput.chat;
 
+import java.sql.Types;
 import java.time.OffsetDateTime;
 import java.util.List;
-import java.util.Map;
 import org.springframework.context.annotation.Profile;
+import org.springframework.jdbc.core.namedparam.MapSqlParameterSource;
 import org.springframework.jdbc.core.namedparam.NamedParameterJdbcTemplate;
 import org.springframework.stereotype.Repository;
 
@@ -298,21 +303,26 @@ public class PgChatRepository implements ChatRepository {
     }
 
     @Override
-    public void save(long orderId, long senderId, String clientId, String text) {
+    public void save(long orderId, long senderId, Long riderId, String clientId, String text) {
         jdbc.update("""
-                INSERT INTO chat_messages (order_id, number, sender_id, client_id, text)
-                SELECT :orderId, coalesce(max(number), 0) + 1, :senderId, :clientId, :text
+                INSERT INTO chat_messages (order_id, number, sender_id, rider_id, client_id, text)
+                SELECT :orderId, coalesce(max(number), 0) + 1, :senderId, :riderId, :clientId, :text
                 FROM chat_messages WHERE order_id = :orderId
                 ON CONFLICT (order_id, sender_id, client_id) DO NOTHING""",
-                Map.of("orderId", orderId, "senderId", senderId, "clientId", clientId, "text", text));
+                new MapSqlParameterSource("orderId", orderId).addValue("senderId", senderId)
+                        .addValue("riderId", riderId, Types.BIGINT)   // may be null, and Map.of can't have that
+                        .addValue("clientId", clientId).addValue("text", text));
     }
 
     @Override
-    public List<ChatMessage> after(long orderId, int number, int limit) {
+    public List<ChatMessage> after(long orderId, int number, int limit, Long riderId) {
         return jdbc.query("""
                 SELECT order_id, number, sender_id, client_id, text, sent_at FROM chat_messages
-                WHERE order_id = :orderId AND number > :number ORDER BY number LIMIT :limit""",
-                Map.of("orderId", orderId, "number", number, "limit", limit),
+                WHERE order_id = :orderId AND number > :number
+                AND (:riderId IS NULL OR rider_id IS NULL OR rider_id = :riderId)
+                ORDER BY number LIMIT :limit""",
+                new MapSqlParameterSource("orderId", orderId).addValue("number", number).addValue("limit", limit)
+                        .addValue("riderId", riderId, Types.BIGINT),
                 (rs, rowNum) -> new ChatMessage(rs.getLong("order_id"), rs.getInt("number"), rs.getLong("sender_id"),
                         rs.getString("client_id"), rs.getString("text"), rs.getObject("sent_at", OffsetDateTime.class)));
     }
@@ -338,19 +348,26 @@ import org.springframework.stereotype.Repository;
 @Profile("!postgres")
 public class InMemoryChatRepository implements ChatRepository {
 
-    private final List<ChatMessage> messages = new ArrayList<>();
+    private record Kept(ChatMessage message, Long riderId) {
+    }
+
+    private final List<Kept> messages = new ArrayList<>();
 
     @Override
-    public synchronized void save(long orderId, long senderId, String clientId, String text) {
-        List<ChatMessage> chat = messages.stream().filter(message -> message.orderId() == orderId).toList();
+    public synchronized void save(long orderId, long senderId, Long riderId, String clientId, String text) {
+        List<ChatMessage> chat = messages.stream().map(Kept::message)
+                .filter(message -> message.orderId() == orderId).toList();
         if (chat.stream().noneMatch(old -> old.senderId() == senderId && old.clientId().equals(clientId))) {
-            messages.add(new ChatMessage(orderId, chat.size() + 1, senderId, clientId, text, OffsetDateTime.now()));
+            messages.add(new Kept(new ChatMessage(orderId, chat.size() + 1, senderId, clientId, text,
+                    OffsetDateTime.now()), riderId));
         }
     }
 
     @Override
-    public synchronized List<ChatMessage> after(long orderId, int number, int limit) {
+    public synchronized List<ChatMessage> after(long orderId, int number, int limit, Long riderId) {
         return messages.stream()
+                .filter(kept -> riderId == null || kept.riderId() == null || kept.riderId().equals(riderId))
+                .map(Kept::message)
                 .filter(message -> message.orderId() == orderId && message.number() > number)
                 .limit(limit)
                 .toList();
@@ -368,6 +385,20 @@ package com.mamaput.mamaput.chat;
 
 /** There's something new in the chat of this order. */
 public record ChatChanged(long orderId) {
+}
+```
+
+`chat/ChatOverException.java`:
+
+```java
+package com.mamaput.mamaput.chat;
+
+/** The order is collected, so there's nothing left to talk about. */
+public class ChatOverException extends RuntimeException {
+
+    public ChatOverException(long orderId) {
+        super("The chat of order " + orderId + " is over.");
+    }
 }
 ```
 
@@ -409,9 +440,18 @@ public class ChatService {
         check(actor, orderId, orders.findById(orderId));
     }
 
-    private static void check(AuthUser actor, long orderId, Optional<Order> order) {
-        order.filter(found -> isIt(actor, found.customerId()) || isIt(actor, found.riderId()))
+    private static Order check(AuthUser actor, long orderId, Optional<Order> order) {
+        return order.filter(found -> isIt(actor, found.customerId()) || isIt(actor, found.riderId()))
                 .orElseThrow(() -> new OrderNotFoundException(orderId));
+    }
+
+    /** One of those two, and the order isn't collected yet. */
+    private static Order checkOpen(AuthUser actor, long orderId, Optional<Order> order) {
+        Order found = check(actor, orderId, order);
+        if (found.status().equals("collected")) {
+            throw new ChatOverException(orderId);
+        }
+        return found;
     }
 
     private static boolean isIt(AuthUser actor, Long userId) {
@@ -420,8 +460,8 @@ public class ChatService {
 
     public void send(AuthUser actor, long orderId, String clientId, String text) {
         transactions.inTransaction(() -> {
-            check(actor, orderId, orders.findByIdForUpdate(orderId));   // locked, so one message after the other
-            messages.save(orderId, actor.id(), clientId, text);
+            Order order = checkOpen(actor, orderId, orders.findByIdForUpdate(orderId));   // locked: one after the other
+            messages.save(orderId, actor.id(), order.riderId(), clientId, text);
             news.publishEvent(new ChatChanged(orderId));   // it's told after the commit
             return null;
         });
@@ -429,16 +469,36 @@ public class ChatService {
 
     /** At most 50. Whoever gets 50 asks again. */
     public List<ChatMessage> after(AuthUser actor, long orderId, int number) {
-        check(actor, orderId);   // each time, because Mama may have sent another rider since
-        return messages.after(orderId, number, PAGE);
+        Order order = checkOpen(actor, orderId, orders.findById(orderId));   // each time, because things change
+        boolean customer = isIt(actor, order.customerId());
+        return messages.after(orderId, number, PAGE, customer ? null : actor.id());
     }
 }
 ```
 
-1. **Only two people get in.** For everybody else there's no such order. That's true for Mama's staff, too. Maybe you want it differently, for example because Mama has to solve quarrels. Then it's one more line in `check`, and you should tell Ada and Tunde that somebody can read along.
+1. **Only two people get in.** For everybody else there's no such order. That's true for Mama's staff, too. What Ada and Tunde write is between those two.
 2. **`findByIdForUpdate` locks the order.** You know it from the transactions. The second message waits until the first one is kept, and then it reads 9 and becomes 10.
-3. **We ask again each time.** Mama may send another rider while Tunde is connected. From then on, Tunde must not read what Ada writes.
+3. **The chat ends when the order is collected.** Then there's nothing left to talk about, and Tunde can't write to Ada a month later.
 4. **`ChatChanged` says only "there's something new".** It doesn't carry the message.
+
+### How a replaced rider can read on
+
+Our first version of this chat had this mistake. It checked the rider once, when he connected:
+
+| Time | What happens |
+|---|---|
+| 12:00 | Tunde connects. Is he the rider of order 42? Yes. His phone goes on the list for this chat |
+| 12:05 | His tyre is flat. Mama sends Bola. The order now says "rider: Bola" |
+| 12:06 | Ada writes "My flat is number 7". It goes to every phone on the list, and Tunde's is still there |
+
+Nobody took his phone off the list, because nobody asked again. He can read everything until he closes the page.
+
+The fix has two parts:
+
+1. **Ask each time.** `after` and `send` look at the order again, every time. At 12:06 the answer for Tunde is no, and his line is closed before he gets a single word more.
+2. **Remember who it was for.** Each message keeps the `rider_id` of the rider at that moment. Bola gets only what was written since he took over, and what Ada wrote before there was any rider. What she wrote to Tunde stays between her and Tunde.
+
+The same mistake is waiting wherever a connection stays open for long. "He was allowed when he came in" doesn't mean "he's allowed now".
 
 ## Step 4: what a phone may say
 <!-- bite: 9e2f043f-8176-43d1-8fdf-0fcb7085bdb7 -->
@@ -496,9 +556,114 @@ There's no extra answer like "message received". Ada's own message comes back to
 ## Step 5: one phone, one thread
 <!-- bite: 3561939c-66e8-4a17-bba9-2cf36b025fd2 -->
 
-Two threads must never send to the same phone at the same time. Spring throws an error then. And if one thread sends message 7 and another one 8, the 8 can be first.
+Have you ever seen the answer above the question in a chat? Let's see how that can happen.
 
-So each phone gets its own thread, and nobody else sends. The others only wake it up. `chat/Phone.java`:
+### How message 8 overtakes message 7
+
+The obvious way is: whoever gets a message keeps it in the database, and then sends it to the phones. Our first version did that. Ada and Tunde write at nearly the same moment, and each message has its own thread:
+
+| Ada's thread | Tunde's thread | Ada's phone shows |
+|---|---|---|
+| locks the order | waits | |
+| keeps her message as number 7, and lets the lock go | | |
+| (the computer lets it rest for a moment) | keeps his message as number 8 | |
+| | sends 8 | 8 |
+| sends 7 | | 8, 7 |
+
+The database did nothing wrong. The numbers are right. But the lock only covers the keeping, and not the sending. After it, there's a race, and the thread with 7 can lose.
+
+You can see it yourself. Put this into `Overtake.java`, anywhere, and run it with `java Overtake.java`:
+
+```java
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+import java.util.concurrent.Executors;
+
+public class Overtake {
+
+    static final Object ORDER = new Object();   // stands for the locked order
+    static int number;
+
+    public static void main(String[] args) {
+        List<Integer> phone = Collections.synchronizedList(new ArrayList<>());   // what the phone gets
+        try (var threads = Executors.newFixedThreadPool(2)) {
+            for (int i = 0; i < 10_000; i++) {
+                threads.submit(() -> {
+                    int mine;
+                    synchronized (ORDER) {
+                        mine = ++number;   // keep the message. The numbers are right
+                    }
+                    phone.add(mine);       // send it. The lock is gone, so another thread can be faster
+                });
+            }
+        }
+        int overtaken = 0;
+        for (int i = 1; i < phone.size(); i++) {
+            if (phone.get(i) < phone.get(i - 1)) {
+                overtaken++;
+            }
+        }
+        System.out.println(overtaken + " of 10000 messages came after a later one");
+    }
+}
+```
+
+We ran it five times, and it said 15, 18, 21, 25 and 19. So about one message in 500. On your laptop you'd test the chat, and all would be well. With many people it happens every day.
+
+**Can't we send while we hold the lock?** Then the order would be right. But if Tunde's phone is frozen, sending can take 20 seconds, and all that time Ada can't write.
+
+**Can't the phone sort them by number?** It can, and many apps do. But then 7 jumps in above 8 while Ada is reading. And if 7 never comes, the phone doesn't know what's missing.
+
+### The fix: one thread for each phone
+
+Each phone gets its own thread, and nobody else sends to it. Whoever keeps a message only wakes that thread up. The thread then asks the database: "What comes after the last one I sent?" The database has them in order, so they go out in order. Even if the news of 8 comes before the news of 7, the thread gets both, 7 first.
+
+Here's the little program again, with the fix:
+
+```java
+import java.util.ArrayList;
+import java.util.List;
+import java.util.concurrent.Executors;
+
+public class Fixed {
+
+    static final List<Integer> KEPT = new ArrayList<>();   // stands for the database
+
+    public static void main(String[] args) throws InterruptedException {
+        List<Integer> phone = new ArrayList<>();
+        Thread sender = new Thread(() -> {   // the only one that sends to this phone
+            while (phone.size() < 10_000) {
+                synchronized (KEPT) {
+                    phone.addAll(KEPT.subList(phone.size(), KEPT.size()));   // what comes after the last one?
+                }
+            }
+        });
+        sender.start();
+        try (var threads = Executors.newFixedThreadPool(2)) {
+            for (int i = 0; i < 10_000; i++) {
+                threads.submit(() -> {
+                    synchronized (KEPT) {
+                        KEPT.add(KEPT.size() + 1);   // keep it, and don't send it
+                    }
+                });
+            }
+        }
+        sender.join();
+        int overtaken = 0;
+        for (int i = 1; i < phone.size(); i++) {
+            if (phone.get(i) < phone.get(i - 1)) {
+                overtaken++;
+            }
+        }
+        System.out.println(overtaken + " of 10000 messages came after a later one");
+    }
+}
+```
+
+It says `0`, every time.
+
+There's one more reason: two threads must never send to the same phone at the same moment. Spring throws an error then. `chat/Phone.java`:
 
 ```java
 package com.mamaput.mamaput.chat;
@@ -584,8 +749,8 @@ class Phone {
                     nextPing = System.nanoTime() + pingNanos;
                 }
             }
-        } catch (OrderNotFoundException ex) {
-            why = CloseStatus.POLICY_VIOLATION;   // it isn't this rider's order any more
+        } catch (OrderNotFoundException | ChatOverException ex) {
+            why = CloseStatus.POLICY_VIOLATION;   // another rider has the order, or it's collected
         } catch (IOException | IllegalStateException ex) {
             LOG.debug("a phone is gone: {}", ex.getMessage());
         } catch (InterruptedException ex) {
@@ -635,6 +800,7 @@ Spring calls these methods when something happens on a line. `chat/ChatHandler.j
 package com.mamaput.mamaput.chat;
 
 import com.mamaput.mamaput.auth.AuthUser;
+import com.mamaput.mamaput.orders.OrderChanged;
 import com.mamaput.mamaput.orders.OrderNotFoundException;
 import jakarta.validation.Validator;
 import java.io.IOException;
@@ -703,7 +869,7 @@ public class ChatHandler extends TextWebSocketHandler {
             }
         } catch (JacksonException ex) {
             session.close(CloseStatus.BAD_DATA);
-        } catch (OrderNotFoundException ex) {
+        } catch (OrderNotFoundException | ChatOverException ex) {
             session.close(CloseStatus.POLICY_VIOLATION);
         }
     }
@@ -729,6 +895,12 @@ public class ChatHandler extends TextWebSocketHandler {
         phones.values().stream().filter(phone -> phone.orderId == change.orderId()).forEach(Phone::tell);
     }
 
+    /** When the order is collected, the chat is over. */
+    @TransactionalEventListener(fallbackExecution = true)
+    public void tell(OrderChanged change) {
+        tell(new ChatChanged(change.orderId()));
+    }
+
     public int count() {
         return phones.size();
     }
@@ -736,8 +908,9 @@ public class ChatHandler extends TextWebSocketHandler {
 ```
 
 1. **`BAD_DATA` is 1007.** Whoever sends nonsense isn't our page. We hang up and keep nothing.
-2. **`POLICY_VIOLATION` is 1008.** It isn't this person's order any more.
+2. **`POLICY_VIOLATION` is 1008.** Somebody else brings the order now, or it's collected.
 3. **`tell` runs after the commit.** You know that from the kitchen screens. If it ran earlier, the phone's thread would look too soon and find nothing.
+4. **`tell(OrderChanged)`** wakes the phones when the order changes. If it's collected now, their threads notice it and hang up.
 
 A very long text never gets here. Tomcat takes at most 8,192 bytes in one message, and closes the line with `1009`.
 
@@ -1145,6 +1318,7 @@ import com.mamaput.mamaput.TestUsers;
 import com.mamaput.mamaput.auth.AuthUser;
 import com.mamaput.mamaput.auth.Role;
 import com.mamaput.mamaput.auth.StreamTickets;
+import com.mamaput.mamaput.kitchen.RedisNews;
 import com.mamaput.mamaput.orders.NotARiderException;
 import com.mamaput.mamaput.orders.OrdersService;
 import com.mamaput.mamaput.orders.PlaceOrder;
@@ -1192,6 +1366,9 @@ class ChatTest {
     StreamTickets tickets;
 
     @Autowired
+    RedisNews news;
+
+    @Autowired
     TestUsers testUsers;
 
     @Autowired
@@ -1205,7 +1382,10 @@ class ChatTest {
     String path;
 
     @BeforeEach
-    void tundeBringsAdasOrder() {
+    void tundeBringsAdasOrder() throws InterruptedException {
+        for (int i = 0; i < 200 && !news.listening(); i++) {
+            Thread.sleep(50);   // on a busy computer, the first try can fail, and the next one comes 5 seconds later
+        }
         ada = testUsers.add(Role.CUSTOMER);
         tunde = testUsers.add(Role.RIDER);
         cook = testUsers.add(Role.STAFF);
@@ -1369,7 +1549,7 @@ class ChatTest {
             chat.send(ada, orderId, "a2", "My flat is number 7");
             assertEquals("closed 1008", tundes.next());
             try (TestPhone bolas = connect(bola)) {
-                assertEquals("1 other: Blue gate", bolas.message());
+                assertEquals("2 other: My flat is number 7", bolas.message());   // number 1 was for Tunde
             }
         }
         try (TestPhone bolas = connect(bola, "?after=1")) {
@@ -1379,6 +1559,41 @@ class ChatTest {
             assertEquals("closed 1008", bolas.next());
         }
         assertEquals(2, chat.after(ada, orderId, 0).size());   // that one wasn't kept
+    }
+
+    @Test
+    void aRiderSeesOnlyWhatWasWrittenForHim() throws Exception {
+        AuthUser bola = testUsers.add(Role.RIDER);
+        jdbc.update("UPDATE orders SET rider_id = NULL WHERE id = ?", orderId);
+        chat.send(ada, orderId, "a1", "Blue gate");   // for whoever comes
+        riders.assign(cook, orderId, tunde.id());
+        chat.send(tunde, orderId, "t1", "My tyre is flat");
+        riders.assign(cook, orderId, bola.id());
+        chat.send(ada, orderId, "a2", "Hello Bola");
+        try (TestPhone bolas = connect(bola); TestPhone adas = connect(ada)) {
+            assertEquals(List.of("1 other: Blue gate", "3 other: Hello Bola", "nothing"),
+                    List.of(bolas.message(), bolas.message(), bolas.message()));
+            assertEquals(List.of("1 me: Blue gate", "2 other: My tyre is flat", "3 me: Hello Bola"),
+                    List.of(adas.message(), adas.message(), adas.message()));
+        }
+    }
+
+    @Test
+    void theChatEndsWhenTheOrderIsCollected() throws Exception {
+        jdbc.update("UPDATE orders SET paid_at = now() WHERE id = ?", orderId);
+        try (TestPhone adas = connect(ada); TestPhone tundes = connect(tunde)) {
+            waitForPhones(2);
+            orders.changeStatus(cook, orderId, "ready");
+            chat.send(ada, orderId, "a1", "Blue gate");
+            assertEquals("1 other: Blue gate", tundes.message());
+            assertEquals("1 me: Blue gate", adas.message());
+            orders.changeStatus(cook, orderId, "collected");
+            assertEquals(List.of("closed 1008", "closed 1008"), List.of(adas.next(), tundes.next()));
+        }
+        try (TestPhone late = connect(ada)) {
+            assertEquals("closed 1008", late.next());   // so the page can say that it's over
+        }
+        assertThrows(ChatOverException.class, () -> chat.send(tunde, orderId, "t1", "Are you still there?"));
     }
 
     @Test
@@ -1434,7 +1649,7 @@ mama-put/src/
 │   ├── chat/                                         ← NEW
 │   │   ├── ChatConfig · ChatDoor · ChatHandler · Phone
 │   │   ├── FromPhone · ToPhone
-│   │   ├── ChatService · ChatMessage · ChatChanged
+│   │   ├── ChatService · ChatMessage · ChatChanged · ChatOverException
 │   │   └── ChatRepository · PgChatRepository · InMemoryChatRepository
 │   ├── orders/
 │   │   ├── RidersController · RidersService · NewRider · NotARiderException   ← NEW
@@ -1458,6 +1673,7 @@ mama-put/src/
 4. **Showing a message before it's kept.** Ada sees it, the database says no, and Tunde never gets it.
 5. **No ping.** The dead lines pile up, and nobody notices.
 6. **Checking only at the start.** A line can be open for hours. Meanwhile, Mama has sent somebody else.
+7. **Believing that right numbers mean the right order.** Keeping and sending are two steps, and between them another message can overtake.
 
 ## Check your understanding
 <!-- bite: c57d401b-8c1c-4382-ac19-2f228908f6bb -->
@@ -1563,9 +1779,9 @@ Try each one before you open the answer.
 ## Practice
 <!-- bite: 7cac802f-c9d8-4228-9136-fd7c35973f77 -->
 
-1. When should a chat end? Now, Tunde can still write to Ada a month later. Decide it, and add it to `check`. Do you want them to read the old messages then?
+1. Ada and Tunde quarrel about an order, and Mama wants to help. She may not read their chat, and that should stay so. Plan a second chat for the three of them that Ada or Tunde can open. What does its table need, and who gets in?
 2. Take the lock away: use `findById` instead of `findByIdForUpdate` in `send`. Which test fails, and with which error? Put it back.
-3. A new rider can read what Ada wrote to the old one. That's useful for "Blue gate". Would you rather hide it? What would you need in the table?
+3. Give `Overtake.java` 20 threads instead of 2. Does it happen more often? Then try to make it happen in `Fixed.java`.
 
 **Done when** two windows can chat, a cook gets `404`, and a message that you write while the app is stopped arrives once after it's back.
 
@@ -1588,5 +1804,5 @@ But only if both are connected to the same copy of the app. Tunde on copy B does
 ## About this lesson
 <!-- bite: 1f539449-7af9-4d0d-bf19-90cf6766914a -->
 
-- **Run:** 2026-12-25, on Spring Boot 4.2.1, Java 21.0.13, PostgreSQL 18.6 and Valkey 9.0.9 (a free copy of Redis). All tests pass. The page was opened and used in a real Firefox without a window, and the app was stopped and started while it was open. We broke it on purpose twelve times (no lock, anybody may connect, an old rider reads on, an old rider writes on, kept twice, a dead phone stays, only the first 50 messages, `after` is ignored, nonsense is accepted, no login at the door, anybody can be a rider, told before the commit). The tests missed two of these at first, so we made them stricter, and now they notice each one. Not tried: real phones, a real tunnel, and Safari or Chrome.
+- **Run:** 2026-12-25, on Spring Boot 4.2.1, Java 21.0.13, PostgreSQL 18.6 and Valkey 9.0.9 (a free copy of Redis). All tests pass. The page was opened and used in a real Firefox without a window, and the app was stopped and started while it was open. We broke it on purpose fifteen times (no lock, anybody may connect, an old rider reads on, an old rider writes on, a new rider reads what was for the old one, the chat never ends, nobody is told that it ended, kept twice, a dead phone stays, only the first 50 messages, `after` is ignored, nonsense is accepted, no login at the door, anybody can be a rider, told before the commit). The tests missed two of these at first, so we made them stricter, and now they notice each one. Not tried: real phones, a real tunnel, and Safari or Chrome.
 - **Level:** Advanced. Lesson 52, part 1 of 2 on WebSockets, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers the upgrade, tickets and `Origin`, a message protocol, one thread for each phone, keeping messages once and in order, and pings.

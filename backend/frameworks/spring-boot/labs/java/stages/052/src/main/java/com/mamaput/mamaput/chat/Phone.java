@@ -81,8 +81,8 @@ class Phone {
                     nextPing = System.nanoTime() + pingNanos;
                 }
             }
-        } catch (OrderNotFoundException ex) {
-            why = CloseStatus.POLICY_VIOLATION;   // it isn't this rider's order any more
+        } catch (OrderNotFoundException | ChatOverException ex) {
+            why = CloseStatus.POLICY_VIOLATION;   // another rider has the order, or it's collected
         } catch (IOException | IllegalStateException ex) {
             LOG.debug("a phone is gone: {}", ex.getMessage());
         } catch (InterruptedException ex) {

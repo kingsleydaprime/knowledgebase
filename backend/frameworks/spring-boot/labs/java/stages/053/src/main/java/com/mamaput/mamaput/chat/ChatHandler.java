@@ -84,7 +84,7 @@ public class ChatHandler extends TextWebSocketHandler {
             Thread.sleep(PAUSE_MILLIS);   // so at most five a second. The rest waits, and not in our memory
         } catch (JacksonException ex) {
             session.close(CloseStatus.BAD_DATA);
-        } catch (OrderNotFoundException ex) {
+        } catch (OrderNotFoundException | ChatOverException ex) {
             session.close(CloseStatus.POLICY_VIOLATION);
         }
     }

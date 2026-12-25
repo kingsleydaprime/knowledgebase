@@ -33,9 +33,18 @@ public class ChatService {
         check(actor, orderId, orders.findById(orderId));
     }
 
-    private static void check(AuthUser actor, long orderId, Optional<Order> order) {
-        order.filter(found -> isIt(actor, found.customerId()) || isIt(actor, found.riderId()))
+    private static Order check(AuthUser actor, long orderId, Optional<Order> order) {
+        return order.filter(found -> isIt(actor, found.customerId()) || isIt(actor, found.riderId()))
                 .orElseThrow(() -> new OrderNotFoundException(orderId));
+    }
+
+    /** One of those two, and the order isn't collected yet. */
+    private static Order checkOpen(AuthUser actor, long orderId, Optional<Order> order) {
+        Order found = check(actor, orderId, order);
+        if (found.status().equals("collected")) {
+            throw new ChatOverException(orderId);
+        }
+        return found;
     }
 
     private static boolean isIt(AuthUser actor, Long userId) {
@@ -44,21 +53,22 @@ public class ChatService {
 
     public void send(AuthUser actor, long orderId, String clientId, String text) {
         transactions.inTransaction(() -> {
-            check(actor, orderId, orders.findByIdForUpdate(orderId));   // locked, so one message after the other
-            messages.save(orderId, actor.id(), clientId, text);
+            Order order = checkOpen(actor, orderId, orders.findByIdForUpdate(orderId));   // locked: one after the other
+            messages.save(orderId, actor.id(), order.riderId(), clientId, text);
             news.publishEvent(new ChatChanged(orderId));   // it's told after the commit
             return null;
         });
     }
 
     public void typing(AuthUser actor, long orderId) {
-        check(actor, orderId);
+        checkOpen(actor, orderId, orders.findById(orderId));
         news.publishEvent(new Typing(orderId, actor.id()));
     }
 
     /** At most 50. Whoever gets 50 asks again. */
     public List<ChatMessage> after(AuthUser actor, long orderId, int number) {
-        check(actor, orderId);   // each time, because Mama may have sent another rider since
-        return messages.after(orderId, number, PAGE);
+        Order order = checkOpen(actor, orderId, orders.findById(orderId));   // each time, because things change
+        boolean customer = isIt(actor, order.customerId());
+        return messages.after(orderId, number, PAGE, customer ? null : actor.id());
     }
 }

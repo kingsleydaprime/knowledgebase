@@ -90,19 +90,6 @@ def varint_len(n):
     return length
 
 
-def wire_size_model():
-    price_kobo = 1500 * 100
-    assert price_kobo == 150000
-    assert varint_len(price_kobo) == 3                              # 150000 fits in 3 varint bytes
-    proto_field = 1 + varint_len(price_kobo)                        # 1 tag byte + the value
-    assert proto_field == 4
-    json_fragment = '"priceKobo":150000'
-    assert len(json_fragment) == 18
-    assert proto_field < len(json_fragment)
-    # int32 portionsLeft=40: 1 tag byte + 1 varint byte against a 16-character JSON fragment.
-    assert 1 + varint_len(40) == 2 and len('"portionsLeft":40') == 17
-
-
 def batch_cap_model():
     limit = 100
     assert len([1, 4, 7]) <= limit
@@ -136,14 +123,6 @@ STATUS_MAP = {
     'PAYLOAD_TOO_LARGE': 'RESOURCE_EXHAUSTED',
     'UPSTREAM': 'UNAVAILABLE',
 }
-
-
-def error_map_model():
-    assert len(ERROR_KINDS) == 9
-    assert set(STATUS_MAP) == set(ERROR_KINDS)                      # exhaustive: no kind unmapped
-    assert STATUS_MAP['NOT_FOUND'] == 'NOT_FOUND'
-    assert STATUS_MAP['UPSTREAM'] == 'UNAVAILABLE'
-    assert STATUS_MAP['TOO_MANY_REQUESTS'] == STATUS_MAP['PAYLOAD_TOO_LARGE'] == 'RESOURCE_EXHAUSTED'
 
 
 def deadline_model():
@@ -324,10 +303,8 @@ def all_models():
     pin_model()
     cells_model()
     migration_model()
-    wire_size_model()
     batch_cap_model()
     id_check_model()
-    error_map_model()
     deadline_model()
     stream_model()
     reserved_model()
@@ -350,49 +327,48 @@ def all_models():
 
 # ---------------------------------------------------------------- the pictures
 
+RED = '#fee2e2'
+
+
 def proto_wire():
-    all_models()
-    graph('proto-wire', 'One price two spellings: the JSON fragment names the field in 18 characters '
-          'while the proto field is a 4 byte tag and value, and the field numbers are what travel on the wire', f'''
-      json [label="JSON priceKobo 150000\\n18 characters, name every time", fillcolor="#fee2e2"];
-      proto [label="proto3 field 3, int64 150000\\ntag 1 byte plus 3 varint bytes, 4 in all"];
-      mine [label="ask for the dish by field numbers\\nname bytes never travel", fillcolor="{FILL['ok']}"];
-      json -> proto -> mine;''')
+    json_text = '{"id":1,"name":"Jollof rice","price":{"amount":150000,"currency":"NGN"},"available":true,"portionsLeft":40}'
+    assert len(json_text) == 107
+    assert 2 + (2 + len('Jollof rice')) + (1 + varint_len(150000)) + 2 + 2 == 23
+    graph('proto-wire', 'The same dish twice. As JSON it has 107 characters, with all the names of the fields. As a message '
+          'it has 23 bytes, and only the numbers of the fields', f'''
+      m [label="as a message"]; b [label="1: 1   2: Jollof rice   3: 150000\\n4: yes   5: 40", fillcolor="{FILL['ok']}"]; s [label="23 bytes"];
+      j [label="as JSON"]; a [label="id: 1   name: Jollof rice\\nprice: amount: 150000 …", fillcolor="{RED}"]; l [label="107 characters"];
+      m -> b -> s; j -> a -> l;''')
 
 
 def grpc_call():
-    all_models()
-    graph('grpc-call', 'One gRPC call between our services: both sides build from menu proto, the '
-          'notifications service calls GetDish for dish 1 with a 500 millisecond deadline on port 50051, '
-          'and the thin handler in the main app calls the same menu service REST and GraphQL call', f'''
-      caller [label="notifications service\\nblocking stub built from the proto"];
-      wire [label="binary Dish message, field numbers\\n127.0.0.1 port 50051, never the internet"];
-      handler [label="MenuGrpcService bean\\nid checked, then the menu service"];
-      svc [label="same MenuService, same cache\\nREST GraphQL and gRPC are three doors", fillcolor="{FILL['ok']}"];
-      caller -> wire -> handler -> svc;''')
+    graph('grpc-call', 'Another program of Mama asks for dish 1 on port 50051. MenuGrpc asks the same MenuService that REST '
+          'and GraphQL ask. Both programs were built with the same menu.proto', f'''
+      form [label="menu.proto\\nthe form", fillcolor="#fef9c3"]; other [label="another program\\nwith a stub"];
+      door [label="MenuGrpc\\nport 50051"]; rest [label="REST and GraphQL\\nport 8080"];
+      svc [label="MenuService\\nall the rules", fillcolor="{FILL['ok']}"];
+      other -> door [label="GetDish 1"]; door -> svc; rest -> svc;
+      form -> other [style=dashed]; form -> door [style=dashed];''')
 
 
 def status_map():
-    all_models()
-    graph('status-map', 'Our error kinds as gRPC status codes: invalid unauthenticated forbidden and '
-          'not found keep their meanings, conflict is aborted, a broken rule is failed precondition, '
-          'too many requests and too large are both resource exhausted, upstream trouble is unavailable, '
-          'and our own code rides in the error-code trailing metadata', f'''
-      kinds [label="nine ErrorKind values\\nan exhaustive switch refuses a tenth"];
-      codes [label="NOT_FOUND ABORTED FAILED_PRECONDITION\\nRESOURCE_EXHAUSTED UNAVAILABLE"];
-      hidden [label="our code in trailing metadata\\nunknown errors masked as INTERNAL", fillcolor="{FILL['ok']}"];
-      kinds -> codes -> hidden;''')
+    kinds = [('NOT_FOUND', 'NOT_FOUND'), ('INVALID', 'INVALID_ARGUMENT'), ('CONFLICT', 'ABORTED'),
+             ('RULE_BROKEN', 'FAILED_PRECONDITION'), ('TOO_LARGE, TOO_MANY_REQUESTS', 'RESOURCE_EXHAUSTED'),
+             ('BUSY, BAD_GATEWAY', 'UNAVAILABLE\\ntry again soon'), ('our own mistakes', 'INTERNAL\\nno details')]
+    rows = [f'a{i} [label="{ours}"]; b{i} [label="{theirs}", fillcolor="{RED if "INTERNAL" in theirs else FILL["ok"]}"]; a{i} -> b{i};'
+            for i, (ours, theirs) in reversed(list(enumerate(kinds)))]
+    graph('status-map', 'Our kinds of errors, and what a gRPC caller sees. INVALID is INVALID_ARGUMENT. NOT_FOUND stays NOT_FOUND. '
+          'CONFLICT is ABORTED. RULE_BROKEN is FAILED_PRECONDITION. Too large and too many are RESOURCE_EXHAUSTED. BUSY and '
+          'BAD_GATEWAY are UNAVAILABLE. Our own mistakes are INTERNAL, without details', '\n'.join(rows))
 
 
 def deadline_stream():
-    all_models()
-    graph('deadline-and-stream', 'A deadline stops the wait and a stream carries the changes: the '
-          'caller gives up after 500 milliseconds against a 1000 millisecond handler, and WatchPortions '
-          'sends 38 after an order for 2 and 12 after a staff change until the caller hangs up', f'''
-      call [label="GetDish with a 500 ms deadline\\n1000 ms handler fails DEADLINE_EXCEEDED"];
-      watch [label="WatchPortions for dish 1\\nportions 38, then 12"];
-      gone [label="caller hangs up or deadline passes\\nserver unsubscribes at once", fillcolor="{FILL['ok']}"];
-      call -> watch -> gone;''')
+    assert 40 - 2 == 38
+    graph('deadline-and-stream', 'Another program watches dish 1. First it gets 40. After an order for 2 plates it gets 38. When '
+          'the app stops, it gets UNAVAILABLE and comes back later', f'''
+      ask [label="WatchPortions\\ndish 1"]; first [label="40", fillcolor="{FILL['ok']}"]; order [label="Ada orders\\n2 plates", fillcolor="#fef9c3"];
+      next [label="38", fillcolor="{FILL['ok']}"]; stop [label="the app stops", fillcolor="#fef9c3"]; bye [label="UNAVAILABLE\\ncome back soon", fillcolor="{RED}"];
+      ask -> first -> order -> next -> stop -> bye;''')
 
 
 def mcp_roles():

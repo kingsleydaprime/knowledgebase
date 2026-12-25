@@ -54,6 +54,8 @@ Real-time Updates 2 has `RedisNews`, which tells all copies when an order change
 
 ![Tunde writes to copy B. B keeps the message in PostgreSQL, and then sends only the number 42 through Redis. Copy A hears it, and the thread of Ada's phone reads the new message from PostgreSQL.](../../../images/sb9-chat-bus.svg)
 
+The other channel, `orders-changed`, now wakes the phones, too. When an order is collected, its chat is over, and the phones have to hear that.
+
 What Ada and Tunde write never goes through Redis. `kitchen/RedisNews.java` is now:
 
 ```java
@@ -162,11 +164,17 @@ public class RedisNews implements MessageListener, SubscriptionListener, Disposa
         long orderId = Long.parseLong(numbers[0]);
         if (channel.equals(ORDERS)) {
             screens.orderChanged(orderId);
+            phones.chatChanged(orderId);   // when the order is collected, the chat is over
         } else if (numbers.length == 1) {
             phones.chatChanged(orderId);
         } else {
             phones.typing(orderId, Long.parseLong(numbers[1]));
         }
+    }
+
+    /** False as long as Redis hasn't answered. Then the news of the other copies doesn't reach us. */
+    public boolean listening() {
+        return container.isListening();
     }
 
     /** Also runs when the connection is back after a break. Redis kept nothing for us, so everybody starts over. */
@@ -225,6 +233,7 @@ public class LocalNews {
     @TransactionalEventListener(fallbackExecution = true)
     public void tell(OrderChanged change) {
         screens.orderChanged(change.orderId());
+        phones.chatChanged(change.orderId());   // when the order is collected, the chat is over
     }
 
     @TransactionalEventListener(fallbackExecution = true)
@@ -312,7 +321,7 @@ In `chat/ChatService.java`:
 
 ```java
     public void typing(AuthUser actor, long orderId) {
-        check(actor, orderId);
+        checkOpen(actor, orderId, orders.findById(orderId));
         news.publishEvent(new Typing(orderId, actor.id()));
     }
 ```
@@ -458,7 +467,7 @@ public class ChatHandler extends TextWebSocketHandler {
             Thread.sleep(PAUSE_MILLIS);   // so at most five a second. The rest waits, and not in our memory
         } catch (JacksonException ex) {
             session.close(CloseStatus.BAD_DATA);
-        } catch (OrderNotFoundException ex) {
+        } catch (OrderNotFoundException | ChatOverException ex) {
             session.close(CloseStatus.POLICY_VIOLATION);
         }
     }
@@ -838,5 +847,5 @@ So far, every app got what we thought it needs. Now Mama's nephew writes a phone
 ## About this lesson
 <!-- bite: 786a130d-92d5-47e7-8f69-850997b1e021 -->
 
-- **Run:** 2026-12-25, on Spring Boot 4.2.1, Java 21.0.13, PostgreSQL 18.6 and Valkey 9.0.9 (a free copy of Redis). All tests pass. Two copies of the app ran at the same time, and Redis was stopped and started again. A frozen phone, a program that writes as fast as it can, and 460 phones that do nothing were tried against the running app with 256 MB of memory. We broke it on purpose six times (silent without Redis, no pause, one person takes every place, no limit for all, you see your own "writing", told before the commit), and the tests noticed each one. Not tried: a real network with real phones, more than 460 lines, and a load balancer in front.
+- **Run:** 2026-12-25, on Spring Boot 4.2.1, Java 21.0.13, PostgreSQL 18.6 and Valkey 9.0.9 (a free copy of Redis). All tests pass. Two copies of the app ran at the same time, and Redis was stopped and started again. A frozen phone, a program that writes as fast as it can, and 460 phones that do nothing were tried against the running app with 256 MB of memory. We broke it on purpose seven times (nobody is told that the chat is over, silent without Redis, no pause, one person takes every place, no limit for all, you see your own "writing", told before the commit), and the tests noticed each one. Not tried: a real network with real phones, more than 460 lines, and a load balancer in front.
 - **Level:** Advanced. Lesson 53, part 2 of 2 on WebSockets, in [[backend/frameworks/spring-boot/index|Spring Boot]]. Covers a chat on many copies of the app, lost news, backpressure in both directions, limits, and coming back after a restart.

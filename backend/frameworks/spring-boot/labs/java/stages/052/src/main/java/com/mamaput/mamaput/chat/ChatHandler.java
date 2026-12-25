@@ -1,6 +1,7 @@
 package com.mamaput.mamaput.chat;
 
 import com.mamaput.mamaput.auth.AuthUser;
+import com.mamaput.mamaput.orders.OrderChanged;
 import com.mamaput.mamaput.orders.OrderNotFoundException;
 import jakarta.validation.Validator;
 import java.io.IOException;
@@ -69,7 +70,7 @@ public class ChatHandler extends TextWebSocketHandler {
             }
         } catch (JacksonException ex) {
             session.close(CloseStatus.BAD_DATA);
-        } catch (OrderNotFoundException ex) {
+        } catch (OrderNotFoundException | ChatOverException ex) {
             session.close(CloseStatus.POLICY_VIOLATION);
         }
     }
@@ -93,6 +94,12 @@ public class ChatHandler extends TextWebSocketHandler {
     @TransactionalEventListener(fallbackExecution = true)
     public void tell(ChatChanged change) {
         phones.values().stream().filter(phone -> phone.orderId == change.orderId()).forEach(Phone::tell);
+    }
+
+    /** When the order is collected, the chat is over. */
+    @TransactionalEventListener(fallbackExecution = true)
+    public void tell(OrderChanged change) {
+        tell(new ChatChanged(change.orderId()));
     }
 
     public int count() {

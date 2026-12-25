@@ -1,0 +1,49 @@
+syntax = "proto3";
+
+package mamaput.menu.v1;
+
+option java_package = "com.mamaput.mamaput.grpc.menu.v1";
+option java_multiple_files = true;
+
+// The menu, for Mama's own programs.
+service MenuLookup {
+  // One dish. NOT_FOUND if there's no such dish.
+  rpc GetDish(GetDishRequest) returns (DishMessage);
+
+  // Many dishes at once, 100 at most. Those that don't exist are left out.
+  rpc GetDishes(GetDishesRequest) returns (GetDishesResponse);
+
+  // How many plates are left of these dishes, 100 at most. First all of them, and then each change,
+  // until the caller hangs up.
+  rpc WatchPortions(WatchPortionsRequest) returns (stream PortionsMessage);
+}
+
+message GetDishRequest {
+  int64 id = 1;
+}
+
+message GetDishesRequest {
+  repeated int64 ids = 1;
+}
+
+message GetDishesResponse {
+  repeated DishMessage dishes = 1;
+}
+
+message WatchPortionsRequest {
+  repeated int64 ids = 1;
+}
+
+message PortionsMessage {
+  int64 dish_id = 1;
+  int32 portions_left = 2;
+}
+
+message DishMessage {
+  int64 id = 1;
+  string name = 2;
+  int64 price_kobo = 3;
+  bool available = 4;
+  int32 portions_left = 5;
+  optional string photo = 6;   // left out if there's none
+}
