@@ -18,6 +18,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
 1. **[[mathematics/01-core/01-numbers/04-sets/01-sets|Sets, subsets, union, intersection, complements and Venn diagrams]]**
    - [[mathematics/01-core/01-numbers/04-sets/01-sets#What a set is|What a set is]]
    - [[mathematics/01-core/01-numbers/04-sets/01-sets#Why are sets important to computing?|Why are sets important to computing?]]
+   - [[mathematics/01-core/01-numbers/04-sets/01-sets#The four operations|The four operations]]
+   - [[mathematics/01-core/01-numbers/04-sets/01-sets#Worked example 1: do all four|Worked example 1: do all four]]
+   - [[mathematics/01-core/01-numbers/04-sets/01-sets#De Morgan's laws|De Morgan's laws]]
+   - [[mathematics/01-core/01-numbers/04-sets/01-sets#Worked example 2: check De Morgan's law|Worked example 2: check De Morgan's law]]
+   - [[mathematics/01-core/01-numbers/04-sets/01-sets#Counting two sets|Counting two sets]]
+   - [[mathematics/01-core/01-numbers/04-sets/01-sets#Worked example 3: football and draughts|Worked example 3: football and draughts]]
+   - [[mathematics/01-core/01-numbers/04-sets/01-sets#Counting three sets|Counting three sets]]
+   - [[mathematics/01-core/01-numbers/04-sets/01-sets#Worked example 4: three sets, from the middle out|Worked example 4: three sets, from the middle out]]
 2. **[[mathematics/01-core/00-foundations/01-number-systems|Real numbers, integers, rational and irrational numbers]]**
    - [[mathematics/01-core/00-foundations/01-number-systems#What a number system is|What a number system is]]
    - [[mathematics/01-core/00-foundations/01-number-systems#1.1 Natural Numbers|1.1 Natural Numbers]]

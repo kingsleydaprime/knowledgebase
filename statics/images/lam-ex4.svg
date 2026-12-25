@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 380" width="440" height="380" role="img">
+<title>A ladder and the three-force rule</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="90.0" y1="30.0" x2="90.0" y2="330.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="90.0" y1="30.0" x2="81.0" y2="40.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="90.0" y1="44.0" x2="81.0" y2="54.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="90.0" y1="58.0" x2="81.0" y2="68.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="90.0" y1="72.0" x2="81.0" y2="82.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="90.0" y1="86.0" x2="81.0" y2="96.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="90.0" y1="100.0" x2="81.0" y2="110.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="90.0" y1="114.0" x2="81.0" y2="124.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="90.0" y1="128.0" x2="81.0" y2="138.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="90.0" y1="142.0" x2="81.0" y2="152.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="90.0" y1="156.0" x2="81.0" y2="166.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="90.0" y1="170.0" x2="81.0" y2="180.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="90.0" y1="184.0" x2="81.0" y2="194.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="90.0" y1="198.0" x2="81.0" y2="208.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="90.0" y1="212.0" x2="81.0" y2="222.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="90.0" y1="226.0" x2="81.0" y2="236.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="90.0" y1="240.0" x2="81.0" y2="250.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="90.0" y1="254.0" x2="81.0" y2="264.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="90.0" y1="268.0" x2="81.0" y2="278.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="90.0" y1="282.0" x2="81.0" y2="292.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="90.0" y1="296.0" x2="81.0" y2="306.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="90.0" y1="310.0" x2="81.0" y2="320.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="90.0" y1="330.0" x2="420.0" y2="330.0" stroke="#1f2933" stroke-width="2.5"/>
+<line x1="100.0" y1="330.0" x2="90.0" y2="339.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="114.0" y1="330.0" x2="104.0" y2="339.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="128.0" y1="330.0" x2="118.0" y2="339.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="142.0" y1="330.0" x2="132.0" y2="339.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="156.0" y1="330.0" x2="146.0" y2="339.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="170.0" y1="330.0" x2="160.0" y2="339.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="184.0" y1="330.0" x2="174.0" y2="339.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="198.0" y1="330.0" x2="188.0" y2="339.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="212.0" y1="330.0" x2="202.0" y2="339.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="226.0" y1="330.0" x2="216.0" y2="339.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="240.0" y1="330.0" x2="230.0" y2="339.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="254.0" y1="330.0" x2="244.0" y2="339.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="268.0" y1="330.0" x2="258.0" y2="339.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="282.0" y1="330.0" x2="272.0" y2="339.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="296.0" y1="330.0" x2="286.0" y2="339.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="310.0" y1="330.0" x2="300.0" y2="339.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="324.0" y1="330.0" x2="314.0" y2="339.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="338.0" y1="330.0" x2="328.0" y2="339.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="352.0" y1="330.0" x2="342.0" y2="339.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="366.0" y1="330.0" x2="356.0" y2="339.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="380.0" y1="330.0" x2="370.0" y2="339.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="394.0" y1="330.0" x2="384.0" y2="339.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="408.0" y1="330.0" x2="398.0" y2="339.0" stroke="#6b7280" stroke-width="1"/>
+<line x1="276.0" y1="330.0" x2="90.0" y2="82.0" stroke="#b45309" stroke-width="6"/>
+<line x1="183.0" y1="206.0" x2="183.0" y2="82.0" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="6 5"/>
+<line x1="276.0" y1="330.0" x2="183.0" y2="82.0" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="6 5"/>
+<line x1="90.0" y1="82.0" x2="183.0" y2="82.0" stroke="#6b7280" stroke-width="1.6" stroke-dasharray="6 5"/>
+<circle cx="183.0" cy="82.0" r="6" fill="#d97706" stroke="none"/>
+<text x="195.0" y="72.0" font-size="13" fill="#d97706" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">they meet here</text>
+<line x1="90.0" y1="82.0" x2="150.0" y2="82.0" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 139.9 86.3 L 150.0 82.0 L 139.9 77.7" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<text x="124.0" y="70.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">N</text>
+<line x1="183.0" y1="206.0" x2="183.0" y2="291.0" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 178.7 280.9 L 183.0 291.0 L 187.3 280.9" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="183.0" y="311.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">240 N</text>
+<line x1="276.0" y1="330.0" x2="242.6" y2="241.0" stroke="#059669" stroke-width="2.8"/>
+<path d="M 250.2 249.0 L 242.6 241.0 L 242.2 252.0" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="274.0" y="242.0" font-size="14" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">S</text>
+<line x1="90.0" y1="352.0" x2="276.0" y2="352.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="90.0" y1="347.0" x2="90.0" y2="357.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="276.0" y1="347.0" x2="276.0" y2="357.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="183.0" y="372.0" font-size="13.5" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3 m</text>
+<line x1="330.0" y1="82.0" x2="330.0" y2="330.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="335.0" y1="82.0" x2="325.0" y2="82.0" stroke="#6b7280" stroke-width="1.5"/>
+<line x1="335.0" y1="330.0" x2="325.0" y2="330.0" stroke="#6b7280" stroke-width="1.5"/>
+<text x="344.0" y="211.0" font-size="13.5" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">4 m</text>
+</svg>

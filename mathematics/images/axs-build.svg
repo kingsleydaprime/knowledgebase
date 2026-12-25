@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 170" width="560" height="170" role="img">
+<title>Building sets</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="59.0" y="54.0" width="42.0" height="42.0" rx="11.8" fill="#fde68a" fill-opacity=".55" stroke="#1f2933" stroke-width="2"/>
+<text x="80.0" y="150.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">empty</text>
+<rect x="204.3" y="43.5" width="71.4" height="63.0" rx="17.6" fill="#dbeafe" fill-opacity=".55" stroke="#1f2933" stroke-width="2"/>
+<rect x="219.0" y="54.0" width="42.0" height="42.0" rx="11.8" fill="#fde68a" fill-opacity=".55" stroke="#1f2933" stroke-width="2"/>
+<text x="240.0" y="150.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">holds the empty set</text>
+<rect x="362.3" y="33.0" width="155.4" height="84.0" rx="23.5" fill="#bbf7d0" fill-opacity=".55" stroke="#1f2933" stroke-width="2"/>
+<rect x="377.0" y="54.0" width="42.0" height="42.0" rx="11.8" fill="#fde68a" fill-opacity=".55" stroke="#1f2933" stroke-width="2"/>
+<rect x="431.6" y="43.5" width="71.4" height="63.0" rx="17.6" fill="#dbeafe" fill-opacity=".55" stroke="#1f2933" stroke-width="2"/>
+<rect x="446.3" y="54.0" width="42.0" height="42.0" rx="11.8" fill="#fde68a" fill-opacity=".55" stroke="#1f2933" stroke-width="2"/>
+<text x="440.0" y="150.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">holds both</text>
+<line x1="112.0" y1="75.0" x2="190.0" y2="75.0" stroke="#1f2933" stroke-width="2.6"/>
+<path d="M 179.9 79.3 L 190.0 75.0 L 179.9 70.7" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+<line x1="290.0" y1="75.0" x2="350.0" y2="75.0" stroke="#1f2933" stroke-width="2.6"/>
+<path d="M 339.9 79.3 L 350.0 75.0 L 339.9 70.7" stroke="#1f2933" stroke-width="2.6" fill="none"/>
+</svg>

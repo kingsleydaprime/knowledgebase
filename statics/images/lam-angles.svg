@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 330" width="380" height="330" role="img">
+<title>Lami's theorem</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="190.0" y1="165.0" x2="303.3" y2="112.2" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 295.9 120.3 L 303.3 112.2 L 292.3 112.6" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="311.4" y="113.4" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">P</text>
+<line x1="190.0" y1="165.0" x2="81.7" y2="102.5" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 92.7 103.9 L 81.7 102.5 L 88.4 111.3" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<text x="74.0" y="103.0" font-size="14" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">Q</text>
+<line x1="190.0" y1="165.0" x2="179.1" y2="289.5" stroke="#059669" stroke-width="2.8"/>
+<path d="M 175.7 279.1 L 179.1 289.5 L 184.3 279.8" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="178.3" y="309.5" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">R</text>
+<path d="M 156.1 147.7 L 155.4 149.4 L 154.7 151.0 L 154.0 152.7 L 153.5 154.5 L 153.0 156.2 L 152.7 158.0 L 152.4 159.8 L 152.2 161.6 L 152.0 163.4 L 152.0 165.2 L 152.1 167.0 L 152.2 168.8 L 152.4 170.6 L 152.7 172.3 L 153.1 174.1 L 153.6 175.9 L 154.1 177.6 L 154.8 179.3 L 155.5 180.9 L 156.3 182.5 L 157.2 184.1 L 158.1 185.7 L 159.1 187.2 L 160.2 188.6 L 161.4 190.0 L 162.6 191.3 L 163.9 192.6 L 165.2 193.8 L 166.6 195.0 L 168.1 196.0 L 169.6 197.0 L 171.1 198.0 L 172.7 198.8 L 174.3 199.6 L 176.0 200.3 L 177.7 201.0 L 179.4 201.5 L 181.2 202.0 L 182.9 202.3 L 184.7 202.6" stroke="#dc2626" stroke-width="1.8" fill="none"/>
+<text x="143.0" y="194.5" font-size="17" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">α</text>
+<path d="M 188.4 211.0 L 190.7 211.0 L 193.0 210.9 L 195.2 210.7 L 197.5 210.4 L 199.8 210.0 L 202.0 209.4 L 204.2 208.8 L 206.3 208.0 L 208.5 207.1 L 210.5 206.2 L 212.5 205.1 L 214.5 203.9 L 216.4 202.7 L 218.3 201.3 L 220.0 199.8 L 221.7 198.3 L 223.3 196.7 L 224.9 195.0 L 226.3 193.2 L 227.7 191.4 L 228.9 189.5 L 230.1 187.5 L 231.2 185.5 L 232.2 183.4 L 233.0 181.3 L 233.8 179.1 L 234.4 176.9 L 235.0 174.7 L 235.4 172.5 L 235.7 170.2 L 235.9 167.9 L 236.0 165.6 L 236.0 163.4 L 235.8 161.1 L 235.6 158.8 L 235.2 156.5 L 234.7 154.3 L 234.2 152.1 L 233.5 149.9 L 232.7 147.8" stroke="#2563eb" stroke-width="1.8" fill="none"/>
+<text x="240.0" y="205.0" font-size="17" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">β</text>
+<path d="M 223.6 147.2 L 222.6 145.4 L 221.5 143.8 L 220.4 142.2 L 219.2 140.6 L 217.8 139.1 L 216.5 137.7 L 215.0 136.4 L 213.5 135.1 L 211.9 134.0 L 210.3 132.9 L 208.6 131.9 L 206.8 130.9 L 205.0 130.1 L 203.2 129.4 L 201.3 128.7 L 199.5 128.2 L 197.5 127.8 L 195.6 127.4 L 193.6 127.2 L 191.7 127.0 L 189.7 127.0 L 187.7 127.1 L 185.7 127.2 L 183.8 127.5 L 181.9 127.9 L 179.9 128.4 L 178.1 128.9 L 176.2 129.6 L 174.4 130.4 L 172.6 131.2 L 170.9 132.2 L 169.2 133.2 L 167.6 134.3 L 166.0 135.5 L 164.5 136.8 L 163.1 138.2 L 161.7 139.6 L 160.4 141.1 L 159.2 142.7 L 158.1 144.3" stroke="#059669" stroke-width="1.8" fill="none"/>
+<text x="192.3" y="117.1" font-size="17" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">γ</text>
+<circle cx="190.0" cy="165.0" r="7" fill="#ffffff" stroke="#1f2933" stroke-width="2"/>
+</svg>

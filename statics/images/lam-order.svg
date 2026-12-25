@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 260" width="560" height="260" role="img">
+<title>The order does not matter</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="70.0" y1="225.0" x2="166.2" y2="225.0" stroke="#2563eb" stroke-width="3"/>
+<path d="M 156.1 229.3 L 166.2 225.0 L 156.1 220.7" stroke="#2563eb" stroke-width="3" fill="none"/>
+<line x1="166.2" y1="225.0" x2="227.5" y2="120.0" stroke="#059669" stroke-width="3"/>
+<path d="M 226.1 130.9 L 227.5 120.0 L 218.7 126.6" stroke="#059669" stroke-width="3" fill="none"/>
+<line x1="227.5" y1="120.0" x2="192.5" y2="41.2" stroke="#d97706" stroke-width="3"/>
+<path d="M 200.5 48.8 L 192.5 41.2 L 192.7 52.2" stroke="#d97706" stroke-width="3" fill="none"/>
+<line x1="70.0" y1="225.0" x2="192.5" y2="41.2" stroke="#dc2626" stroke-width="3.4"/>
+<path d="M 190.4 52.1 L 192.5 41.2 L 183.3 47.3" stroke="#dc2626" stroke-width="3.4" fill="none"/>
+<circle cx="70.0" cy="225.0" r="6" fill="#1f2933" stroke="none"/>
+<text x="66.0" y="249.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">start</text>
+<text x="204.5" y="43.2" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">end</text>
+<line x1="330.0" y1="225.0" x2="295.0" y2="146.2" stroke="#d97706" stroke-width="3"/>
+<path d="M 303.0 153.8 L 295.0 146.2 L 295.2 157.2" stroke="#d97706" stroke-width="3" fill="none"/>
+<line x1="295.0" y1="146.2" x2="391.2" y2="146.2" stroke="#2563eb" stroke-width="3"/>
+<path d="M 381.1 150.5 L 391.2 146.2 L 381.1 142.0" stroke="#2563eb" stroke-width="3" fill="none"/>
+<line x1="391.2" y1="146.2" x2="452.5" y2="41.2" stroke="#059669" stroke-width="3"/>
+<path d="M 451.1 52.2 L 452.5 41.2 L 443.7 47.8" stroke="#059669" stroke-width="3" fill="none"/>
+<line x1="330.0" y1="225.0" x2="452.5" y2="41.2" stroke="#dc2626" stroke-width="3.4"/>
+<path d="M 450.4 52.1 L 452.5 41.2 L 443.3 47.3" stroke="#dc2626" stroke-width="3.4" fill="none"/>
+<circle cx="330.0" cy="225.0" r="6" fill="#1f2933" stroke="none"/>
+<text x="326.0" y="249.0" font-size="13" fill="#6b7280" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">start</text>
+<text x="464.5" y="43.2" font-size="13" fill="#6b7280" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">end</text>
+</svg>

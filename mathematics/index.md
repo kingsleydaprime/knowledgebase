@@ -55,7 +55,7 @@ The order matters more here than anywhere else in the vault: each subject depend
 
 The part computing uses most.
 
-- [[mathematics/02-discrete-math/index|Discrete Mathematics]]: logic and truth tables, proofs, sets and relations, induction, counting, graphs, and number theory (the maths behind encryption).
+- [[mathematics/02-discrete-math/index|Discrete Mathematics]]: logic and truth tables, proofs, sets and relations, the axioms of set theory, induction, counting, graphs, and number theory (the maths behind encryption).
 
 ### 4. Geometry and trigonometry
 
@@ -141,7 +141,7 @@ Read in order; each lesson names what it needs.
 
 **Vector calculus**
 
-52. [[mathematics/06-calculus/07-vector-calculus/01-vector-functions|Vector Functions]]: coming soon — vectors that change with time, and differentiating them.
+52. [[mathematics/06-calculus/07-vector-calculus/01-vector-functions|Vector Functions]]: vectors that change with time, and how to differentiate and integrate them.
 53. [[mathematics/06-calculus/07-vector-calculus/02-vector-fields-divergence-and-curl|Vector Fields, Divergence and Curl]]: coming soon — fields of arrows, and measuring how they spread and swirl.
 54. [[mathematics/06-calculus/07-vector-calculus/03-line-integrals|Line Integrals]]: coming soon — integrating along a curve, and using it for areas and volumes.
 55. [[mathematics/06-calculus/07-vector-calculus/04-polar-cylindrical-and-spherical-coordinates|Polar, Cylindrical and Spherical Coordinates]]: coming soon — describing points and fields in the three common curved coordinate systems.

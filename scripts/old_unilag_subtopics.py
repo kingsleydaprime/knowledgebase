@@ -1359,3 +1359,16 @@ PAPERS.update({
               ("Mock Exam 2: the dusty room, a tool that reads too small, and seven mistakes", _M111 + "2"),
               ("Mock Exam 3: a saw with no guard, a bent bar, and sharpening a chisel", _M111 + "3")],
 })
+_M124 = "old-unilag-systems-engineering/100l/geg-124-mock-exam-"
+PAPERS.update({
+  "GEG 124": [("Mock Exam 1: a flat kick, a flywheel, and a tin that rolls down", _M124 + "1"),
+              ("Mock Exam 2: walking in the rain, a spring gun, and a slipping ladder", _M124 + "2"),
+              ("Mock Exam 3: up the ramp, a gun's recoil, and a walk along a boat", _M124 + "3")],
+})
+
+_M132 = "old-unilag-systems-engineering/100l/ssg-132-mock-exam-"
+PAPERS.update({
+  "SSG 132": [("Mock Exam 1: an oil patch, two pens, and a lamp on two ropes", _M132 + "1"),
+              ("Mock Exam 2: a kite, a box from a square, and a lorry caught by arithmetic", _M132 + "2"),
+              ("Mock Exam 3: the cheapest tin, a curve like a W, and a stone from a cliff", _M132 + "3")],
+})

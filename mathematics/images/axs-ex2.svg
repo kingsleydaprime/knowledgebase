@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 180" width="620" height="180" role="img">
+<title>Numbers made of nothing</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="25.0" y="63.0" width="30.0" height="30.0" rx="8.4" fill="#fde68a" fill-opacity=".55" stroke="#1f2933" stroke-width="2"/>
+<text x="40.0" y="168.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">0</text>
+<rect x="99.5" y="55.5" width="51.0" height="45.0" rx="12.6" fill="#dbeafe" fill-opacity=".55" stroke="#1f2933" stroke-width="2"/>
+<rect x="110.0" y="63.0" width="30.0" height="30.0" rx="8.4" fill="#fde68a" fill-opacity=".55" stroke="#1f2933" stroke-width="2"/>
+<text x="125.0" y="168.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1</text>
+<rect x="206.5" y="48.0" width="111.0" height="60.0" rx="16.8" fill="#bbf7d0" fill-opacity=".55" stroke="#1f2933" stroke-width="2"/>
+<rect x="217.0" y="63.0" width="30.0" height="30.0" rx="8.4" fill="#fde68a" fill-opacity=".55" stroke="#1f2933" stroke-width="2"/>
+<rect x="256.0" y="55.5" width="51.0" height="45.0" rx="12.6" fill="#dbeafe" fill-opacity=".55" stroke="#1f2933" stroke-width="2"/>
+<rect x="266.5" y="63.0" width="30.0" height="30.0" rx="8.4" fill="#fde68a" fill-opacity=".55" stroke="#1f2933" stroke-width="2"/>
+<text x="262.0" y="168.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2</text>
+<rect x="362.5" y="40.5" width="231.0" height="75.0" rx="21.0" fill="#fecaca" fill-opacity=".55" stroke="#1f2933" stroke-width="2"/>
+<rect x="373.0" y="63.0" width="30.0" height="30.0" rx="8.4" fill="#fde68a" fill-opacity=".55" stroke="#1f2933" stroke-width="2"/>
+<rect x="412.0" y="55.5" width="51.0" height="45.0" rx="12.6" fill="#dbeafe" fill-opacity=".55" stroke="#1f2933" stroke-width="2"/>
+<rect x="422.5" y="63.0" width="30.0" height="30.0" rx="8.4" fill="#fde68a" fill-opacity=".55" stroke="#1f2933" stroke-width="2"/>
+<rect x="472.0" y="48.0" width="111.0" height="60.0" rx="16.8" fill="#bbf7d0" fill-opacity=".55" stroke="#1f2933" stroke-width="2"/>
+<rect x="482.5" y="63.0" width="30.0" height="30.0" rx="8.4" fill="#fde68a" fill-opacity=".55" stroke="#1f2933" stroke-width="2"/>
+<rect x="521.5" y="55.5" width="51.0" height="45.0" rx="12.6" fill="#dbeafe" fill-opacity=".55" stroke="#1f2933" stroke-width="2"/>
+<rect x="532.0" y="63.0" width="30.0" height="30.0" rx="8.4" fill="#fde68a" fill-opacity=".55" stroke="#1f2933" stroke-width="2"/>
+<text x="478.0" y="168.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3</text>
+</svg>

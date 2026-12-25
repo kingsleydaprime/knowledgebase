@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 290" width="600" height="290" role="img">
+<title>Safe, and about to fall</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 290.0 245.0 L 40.0 245.0 L 40.0 155.0 Z" fill="#e5e7eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 246.7 229.4 L 246.6 229.8 L 246.5 230.2 L 246.3 230.5 L 246.2 230.9 L 246.1 231.3 L 246.0 231.7 L 245.9 232.1 L 245.7 232.4 L 245.6 232.8 L 245.5 233.2 L 245.4 233.6 L 245.3 234.0 L 245.2 234.4 L 245.2 234.8 L 245.1 235.1 L 245.0 235.5 L 244.9 235.9 L 244.8 236.3 L 244.8 236.7 L 244.7 237.1 L 244.6 237.5 L 244.6 237.9 L 244.5 238.3 L 244.4 238.7 L 244.4 239.1 L 244.3 239.5 L 244.3 239.8 L 244.2 240.2 L 244.2 240.6 L 244.2 241.0 L 244.1 241.4 L 244.1 241.8 L 244.1 242.2 L 244.1 242.6 L 244.0 243.0 L 244.0 243.4 L 244.0 243.8 L 244.0 244.2 L 244.0 244.6 L 244.0 245.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<text x="228.9" y="239.3" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif"></text>
+<path d="M 151.7 142.1 L 236.4 172.6 L 219.4 219.6 L 134.8 189.1 Z" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<circle cx="185.6" cy="180.8" r="5" fill="#dc2626" stroke="none"/>
+<line x1="185.6" y1="180.8" x2="185.6" y2="245.0" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="165.0" y="275.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">safe</text>
+<path d="M 580.0 245.0 L 330.0 245.0 L 330.0 155.0 Z" fill="#e5e7eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 536.7 229.4 L 536.6 229.8 L 536.5 230.2 L 536.3 230.5 L 536.2 230.9 L 536.1 231.3 L 536.0 231.7 L 535.9 232.1 L 535.7 232.4 L 535.6 232.8 L 535.5 233.2 L 535.4 233.6 L 535.3 234.0 L 535.2 234.4 L 535.2 234.8 L 535.1 235.1 L 535.0 235.5 L 534.9 235.9 L 534.8 236.3 L 534.8 236.7 L 534.7 237.1 L 534.6 237.5 L 534.6 237.9 L 534.5 238.3 L 534.4 238.7 L 534.4 239.1 L 534.3 239.5 L 534.3 239.8 L 534.2 240.2 L 534.2 240.6 L 534.2 241.0 L 534.1 241.4 L 534.1 241.8 L 534.1 242.2 L 534.1 242.6 L 534.0 243.0 L 534.0 243.4 L 534.0 243.8 L 534.0 244.2 L 534.0 244.6 L 534.0 245.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<text x="518.9" y="239.3" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif"></text>
+<path d="M 490.0 74.4 L 532.3 89.7 L 488.3 212.0 L 445.9 196.7 Z" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<circle cx="489.1" cy="143.2" r="5" fill="#dc2626" stroke="none"/>
+<line x1="489.1" y1="143.2" x2="489.1" y2="245.0" stroke="#dc2626" stroke-width="2" stroke-dasharray="6 5"/>
+<text x="455.0" y="275.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">falls</text>
+</svg>

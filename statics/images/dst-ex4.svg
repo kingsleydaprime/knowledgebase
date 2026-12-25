@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 260" width="520" height="260" role="img">
+<title>A trapezium in two parts</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="50.0" y="150.0" width="420.0" height="12.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<path d="M 56.0 162.0 L 43.0 184.0 L 69.0 184.0 Z" fill="#e5e7eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="56.0" y="202.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<path d="M 464.0 162.0 L 451.0 184.0 L 477.0 184.0 Z" fill="#e5e7eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<text x="464.0" y="202.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">B</text>
+<path d="M 50.0 150.0 L 470.0 150.0 L 470.0 128.0 L 50.0 128.0 Z" fill="#2563eb" stroke="#2563eb" stroke-width="1.6" fill-opacity="0.25"/>
+<path d="M 50.0 128.0 L 470.0 128.0 L 470.0 62.0 Z" fill="#d97706" stroke="#d97706" stroke-width="1.6" fill-opacity="0.25"/>
+<text x="145.0" y="144.0" font-size="13" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">600 N</text>
+<text x="400.0" y="118.0" font-size="13" fill="#b45309" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">900 N</text>
+<line x1="302.0" y1="32.0" x2="302.0" y2="148.0" stroke="#dc2626" stroke-width="3.2"/>
+<path d="M 297.7 137.9 L 302.0 148.0 L 306.3 137.9" stroke="#dc2626" stroke-width="3.2" fill="none"/>
+<text x="302.0" y="24.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">1500 N</text>
+<line x1="50.0" y1="215.0" x2="302.0" y2="215.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="50.0" y1="210.0" x2="50.0" y2="220.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="302.0" y1="210.0" x2="302.0" y2="220.0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="176.0" y="235.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3.6 m</text>
+</svg>

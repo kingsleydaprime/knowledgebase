@@ -75,6 +75,15 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/06-calculus/04-calculus-3/02-multiple-integrals#5. Polar coordinates|5. Polar coordinates]]
    - [[mathematics/06-calculus/04-calculus-3/02-multiple-integrals#6. Practice — problems|6. Practice — problems]]
 9. **[[mathematics/06-calculus/07-vector-calculus/01-vector-functions|Differentiating and integrating vectors]]**
+   - [[mathematics/06-calculus/07-vector-calculus/01-vector-functions#What a vector function is|What a vector function is]]
+   - [[mathematics/06-calculus/07-vector-calculus/01-vector-functions#A moving arrow draws a curve|A moving arrow draws a curve]]
+   - [[mathematics/06-calculus/07-vector-calculus/01-vector-functions#What its derivative is|What its derivative is]]
+   - [[mathematics/06-calculus/07-vector-calculus/01-vector-functions#One component at a time|One component at a time]]
+   - [[mathematics/06-calculus/07-vector-calculus/01-vector-functions#Rules for products|Rules for products]]
+   - [[mathematics/06-calculus/07-vector-calculus/01-vector-functions#Integrating a vector function|Integrating a vector function]]
+   - [[mathematics/06-calculus/07-vector-calculus/01-vector-functions#Worked example 1: velocity, speed and acceleration|Worked examples]] (2)
+   - [[mathematics/06-calculus/07-vector-calculus/01-vector-functions#When the length never changes|When the length never changes]]
+   - [[mathematics/06-calculus/07-vector-calculus/01-vector-functions#Worked example 3: up a spiral staircase|Worked examples]] (4)
 10. **[[mathematics/06-calculus/07-vector-calculus/02-vector-fields-divergence-and-curl|Gradient, flux and curl]]**
 11. **[[mathematics/06-calculus/07-vector-calculus/03-line-integrals|Line and surface integrals]]**
 12. **[[mathematics/06-calculus/07-vector-calculus/06-greens-theorem|Gauss's, Green's and Stokes' theorems]]**

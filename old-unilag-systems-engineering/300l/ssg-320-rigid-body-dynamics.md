@@ -23,7 +23,23 @@ Read the topics in order. Under each topic is every part you read, in the order 
 6. **[[rigid-body-dynamics/09-the-inertia-tensor|The inertia tensor]]**
 7. **[[rigid-body-dynamics/10-angular-velocity-and-angular-momentum|Angular velocity and angular momentum]]**
 8. **[[rigid-body-dynamics/11-systems-of-particles-and-rigid-bodies|Systems of particles and rigid bodies]]**
+   - [[rigid-body-dynamics/11-systems-of-particles-and-rigid-bodies#What a system of particles is|What a system of particles is]]
+   - [[rigid-body-dynamics/11-systems-of-particles-and-rigid-bodies#Inside or outside?|Inside or outside?]]
+   - [[rigid-body-dynamics/11-systems-of-particles-and-rigid-bodies#Where is the average?|Where is the average?]]
+   - [[rigid-body-dynamics/11-systems-of-particles-and-rigid-bodies#Worked example 1: three on a line|Worked examples]] (2)
+   - [[rigid-body-dynamics/11-systems-of-particles-and-rigid-bodies#Why the inside forces vanish|Why the inside forces vanish]]
+   - [[rigid-body-dynamics/11-systems-of-particles-and-rigid-bodies#How the centre of mass moves|How the centre of mass moves]]
+   - [[rigid-body-dynamics/11-systems-of-particles-and-rigid-bodies#Worked example 3: the pull on a pair|Worked examples]] (2)
+   - [[rigid-body-dynamics/11-systems-of-particles-and-rigid-bodies#Two kinds of moving energy|Two kinds of moving energy]]
+   - [[rigid-body-dynamics/11-systems-of-particles-and-rigid-bodies#Worked example 5: split the energy|Worked example 5: split the energy]]
 9. **[[rigid-body-dynamics/11-systems-of-particles-and-rigid-bodies|The rate of change of angular momentum]]**
+   - [[rigid-body-dynamics/11-systems-of-particles-and-rigid-bodies#Turning: what angular momentum is|Turning: what angular momentum is]]
+   - [[rigid-body-dynamics/11-systems-of-particles-and-rigid-bodies#Worked example 6: add the angular momenta|Worked example 6: add the angular momenta]]
+   - [[rigid-body-dynamics/11-systems-of-particles-and-rigid-bodies#The moment equation|The moment equation]]
+   - [[rigid-body-dynamics/11-systems-of-particles-and-rigid-bodies#Worked example 7: a turning dumb-bell|Worked examples]] (2)
+   - [[rigid-body-dynamics/11-systems-of-particles-and-rigid-bodies#What a rigid body is|What a rigid body is]]
+   - [[rigid-body-dynamics/11-systems-of-particles-and-rigid-bodies#The moment of inertia comes out|The moment of inertia comes out]]
+   - [[rigid-body-dynamics/11-systems-of-particles-and-rigid-bodies#A rigid body on one page|A rigid body on one page]]
 10. **[[rigid-body-dynamics/13-rolling|Rolling]]**
 11. **[[rigid-body-dynamics/14-motion-under-no-forces|Motion under no forces]]**
 12. **[[rigid-body-dynamics/15-spinning-tops-and-gyrostats|Spinning tops and gyrostats]]**

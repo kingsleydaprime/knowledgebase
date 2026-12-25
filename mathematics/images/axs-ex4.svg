@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 270" width="420" height="270" role="img">
+<title>No set of all sets</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<circle cx="210.0" cy="135.0" r="120" fill="#dbeafe" stroke="#1f2933"/>
+<text x="120.0" y="80.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">V</text>
+<circle cx="235.0" cy="150.0" r="62" fill="#fecaca" stroke="#1f2933"/>
+<text x="235.0" y="135.0" font-size="18" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">R</text>
+<text x="235.0" y="165.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">is R in R?</text>
+</svg>

@@ -29,6 +29,15 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1#Adaptive step size|Adaptive step size]]
    - [[mathematics/07-applied-and-computational/01-numerical-methods/16-ordinary-differential-equations-1#Worked example 5: resizing the step|Worked example 5: resizing the step]]
 5. **[[mathematics/06-calculus/07-vector-calculus/01-vector-functions|Vectors and vector-valued functions]]**
+   - [[mathematics/06-calculus/07-vector-calculus/01-vector-functions#What a vector function is|What a vector function is]]
+   - [[mathematics/06-calculus/07-vector-calculus/01-vector-functions#A moving arrow draws a curve|A moving arrow draws a curve]]
+   - [[mathematics/06-calculus/07-vector-calculus/01-vector-functions#What its derivative is|What its derivative is]]
+   - [[mathematics/06-calculus/07-vector-calculus/01-vector-functions#One component at a time|One component at a time]]
+   - [[mathematics/06-calculus/07-vector-calculus/01-vector-functions#Rules for products|Rules for products]]
+   - [[mathematics/06-calculus/07-vector-calculus/01-vector-functions#Integrating a vector function|Integrating a vector function]]
+   - [[mathematics/06-calculus/07-vector-calculus/01-vector-functions#Worked example 1: velocity, speed and acceleration|Worked examples]] (2)
+   - [[mathematics/06-calculus/07-vector-calculus/01-vector-functions#When the length never changes|When the length never changes]]
+   - [[mathematics/06-calculus/07-vector-calculus/01-vector-functions#Worked example 3: up a spiral staircase|Worked examples]] (4)
 6. **[[mathematics/06-calculus/07-vector-calculus/03-line-integrals|Line integrals]]**
 7. **[[mathematics/06-calculus/04-calculus-3/02-multiple-integrals|Multiple integrals and their applications]]**
    - [[mathematics/06-calculus/04-calculus-3/02-multiple-integrals#What a multiple integral is|What a multiple integral is]]

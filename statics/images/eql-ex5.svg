@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 290" width="560" height="290" role="img">
+<title>A plank on two supports</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="50.0" y="120.0" width="450.0" height="12.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<line x1="200.0" y1="40.0" x2="200.0" y2="118.0" stroke="#dc2626" stroke-width="3.2"/>
+<path d="M 195.7 107.9 L 200.0 118.0 L 204.3 107.9" stroke="#dc2626" stroke-width="3.2" fill="none"/>
+<text x="200.0" y="32.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">600 N</text>
+<line x1="275.0" y1="75.0" x2="275.0" y2="118.0" stroke="#dc2626" stroke-width="3.2"/>
+<path d="M 270.7 107.9 L 275.0 118.0 L 279.3 107.9" stroke="#dc2626" stroke-width="3.2" fill="none"/>
+<text x="275.0" y="67.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">200 N</text>
+<line x1="54.0" y1="184.0" x2="54.0" y2="136.0" stroke="#059669" stroke-width="3"/>
+<path d="M 58.3 146.1 L 54.0 136.0 L 49.7 146.1" stroke="#059669" stroke-width="3" fill="none"/>
+<text x="54.0" y="200.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">500 N</text>
+<line x1="496.0" y1="184.0" x2="496.0" y2="136.0" stroke="#059669" stroke-width="3"/>
+<path d="M 500.3 146.1 L 496.0 136.0 L 491.7 146.1" stroke="#059669" stroke-width="3" fill="none"/>
+<text x="496.0" y="200.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">300 N</text>
+<text x="30.0" y="122.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<text x="518.0" y="122.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">B</text>
+<line x1="50.0" y1="225.0" x2="200.0" y2="225.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="50.0" y1="220.0" x2="50.0" y2="230.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="200.0" y1="220.0" x2="200.0" y2="230.0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="125.0" y="245.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">2 m</text>
+<line x1="50.0" y1="262.0" x2="275.0" y2="262.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="50.0" y1="257.0" x2="50.0" y2="267.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="275.0" y1="257.0" x2="275.0" y2="267.0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="162.5" y="282.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">3 m</text>
+</svg>

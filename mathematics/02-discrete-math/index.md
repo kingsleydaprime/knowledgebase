@@ -16,10 +16,11 @@ It is the one maths subject that programmers lean on every day, because computer
 2. [[mathematics/02-discrete-math/02-logic|02 — Logic]] — propositions, De Morgan, quantifiers, and **why implication is true when the premise is false**
 3. [[mathematics/02-discrete-math/03-proof-techniques|03 — Proof Techniques]] — direct, contrapositive, contradiction, cases, counterexample, and **loop invariants as induction in disguise**
 4. [[mathematics/02-discrete-math/04-sets-relations-and-functions|04 — Sets, Relations and Functions]] — the vocabulary of structure, equivalence relations and partial orders, and **why there are more problems than programs**
-5. [[mathematics/02-discrete-math/05-induction-and-recursion|05 — Induction and Recursion]] — weak, strong and structural induction; recurrences and the Master Theorem. **The most important note here**
-6. [[mathematics/02-discrete-math/06-combinatorics-and-counting|06 — Combinatorics and Counting]] — permutations, combinations, pigeonhole, and **the birthday bound that halves your hash's security**
-7. [[mathematics/02-discrete-math/07-graph-theory|07 — Graph Theory]] — the most reusable modelling tool in the subject, and **why "shortest path" is easy while "longest path" is NP-hard**
-8. [[mathematics/02-discrete-math/08-number-theory-and-modular-arithmetic|08 — Number Theory and Modular Arithmetic]] — GCD, primes, modular exponentiation, and **RSA stated completely in eight lines**
+5. [[mathematics/02-discrete-math/11-axiomatic-set-theory|11 — Axiomatic Set Theory]] — Russell's paradox, the axioms that sets are built from, and **the counting numbers made out of nothing**
+6. [[mathematics/02-discrete-math/05-induction-and-recursion|05 — Induction and Recursion]] — weak, strong and structural induction; recurrences and the Master Theorem. **The most important note here**
+7. [[mathematics/02-discrete-math/06-combinatorics-and-counting|06 — Combinatorics and Counting]] — permutations, combinations, pigeonhole, and **the birthday bound that halves your hash's security**
+8. [[mathematics/02-discrete-math/07-graph-theory|07 — Graph Theory]] — the most reusable modelling tool in the subject, and **why "shortest path" is easy while "longest path" is NP-hard**
+9. [[mathematics/02-discrete-math/08-number-theory-and-modular-arithmetic|08 — Number Theory and Modular Arithmetic]] — GCD, primes, modular exponentiation, and **RSA stated completely in eight lines**
 
 ## The things worth carrying
 

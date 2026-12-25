@@ -106,6 +106,112 @@ That's where our earlier transistor discussion starts connecting back to mathema
 
 Each circle is a set and the box is everything we are talking about, $U$. A number sits inside a circle when it belongs to that set, so $3 \in A$ but $7 \notin A$. Where the circles overlap are the members of both, $A \cap B = \{4, 5\}$. The numbers outside both circles, 8, 9 and 10, are in neither.
 
+## The four operations
+<!-- bite: aceb2e2b-70c3-47d5-818f-d77884bf2ab1 -->
+
+An **operation** takes sets and makes a new one from them. There are four.
+
+| Name | Written | Say it as | What it keeps |
+| :--- | :--- | :--- | :--- |
+| Union | $A \cup B$ | $A$ or $B$ | everything in $A$, in $B$, or in both |
+| Intersection | $A \cap B$ | $A$ and $B$ | only what is in both |
+| Difference | $A \setminus B$ | $A$ but not $B$ | what is in $A$ and not in $B$ |
+| Complement | $A'$ | not $A$ | everything in $U$ that is not in $A$ |
+
+$U$ is the **universal set**: everything you are talking about. Without it, "not $A$" has no meaning.
+
+![Four Venn diagrams. The shaded parts are the union, the intersection, the difference A but not B, and the complement of A.](../../../images/axs-ops.svg)
+
+## Worked example 1: do all four
+<!-- bite: 1dc37aa0-f2db-47ac-8fe7-c5090fcf7c7c -->
+
+Let $U = \{1, 2, \ldots, 12\}$, $A$ = the multiples of 2 and $B$ = the multiples of 3. Find $A \cup B$, $A \cap B$, $A \setminus B$ and $A'$.
+
+List the sets first: $A = \{2, 4, 6, 8, 10, 12\}$ and $B = \{3, 6, 9, 12\}$.
+
+- $A \cup B = \mathbf{\{2, 3, 4, 6, 8, 9, 10, 12\}}$: put them together, and write 6 and 12 once.
+- $A \cap B = \mathbf{\{6, 12\}}$: the ones on both lists.
+- $A \setminus B = \mathbf{\{2, 4, 8, 10\}}$: start with $A$, and cross out 6 and 12.
+- $A' = \mathbf{\{1, 3, 5, 7, 9, 11\}}$: what is left of $U$.
+
+![A Venn diagram of the numbers 1 to 12. 6 and 12 are in the overlap, and 1, 5, 7 and 11 are outside both circles.](../../../images/axs-twelve.svg)
+
+## De Morgan's laws
+<!-- bite: 03597afd-19e9-4e40-9389-184303f1edfa -->
+
+> **De Morgan's laws: $(A \cup B)' = A' \cap B'$ and $(A \cap B)' = A' \cup B'$.**
+
+In words: "not in $A$ or $B$" is the same as "not in $A$, **and** not in $B$". If you eat neither rice nor beans, then you don't eat rice and you don't eat beans.
+
+So when a $'$ goes inside the brackets, it lands on each set, and $\cup$ and $\cap$ swap.
+
+## Worked example 2: check De Morgan's law
+<!-- bite: b96a9591-446d-4f73-b0c0-acf03ff92d24 -->
+
+Use the sets of worked example 1. The left side: everything outside the union.
+
+$$(A \cup B)' = \{1, 5, 7, 11\}$$
+
+The right side: $A' = \{1, 3, 5, 7, 9, 11\}$ and $B' = \{1, 2, 4, 5, 7, 8, 10, 11\}$. Keep what is on both lists.
+
+$$A' \cap B' = \mathbf{\{1, 5, 7, 11\}}$$
+
+They are the same set. ✓ In the picture above, it is the part outside both circles.
+
+## Counting two sets
+<!-- bite: 781d7176-091b-4f87-82e0-2d39ea39c937 -->
+
+$|A|$, or $n(A)$, means **how many** elements $A$ has.
+
+> **Inclusion–exclusion: $|A \cup B| = |A| + |B| - |A \cap B|$.**
+
+If you add $|A|$ and $|B|$, everything in the overlap is counted twice. So take the overlap away once.
+
+## Worked example 3: football and draughts
+<!-- bite: a5f670da-ffea-4e5e-a1ca-cfcbdcae6ce3 -->
+
+In a class of 30, 18 play football, 14 play draughts, and 5 play neither. How many play both?
+
+**Knowns:** $|F| = 18$, $|D| = 14$, $|F \cup D| = 30 - 5 = 25$. **Unknown:** $|F \cap D| = ?$
+
+$$\begin{aligned}
+|F \cup D| &= |F| + |D| - |F \cap D| &&\text{add } |F \cap D| \text{ to both sides, and take } |F \cup D| \text{ away} \\
+|F \cap D| &= |F| + |D| - |F \cup D| &&\text{put the values in} \\
+&= 18 + 14 - 25 &&\text{add, then take away} \\
+&= \mathbf{7}
+\end{aligned}$$
+
+**Check:** football only $11$, both $7$, draughts only $7$, neither $5$. They add up to 30. ✓
+
+![Two circles, football and draughts: 11 only football, 7 both, 7 only draughts and 5 outside.](../../../images/axs-class.svg)
+
+## Counting three sets
+<!-- bite: f1558dae-c292-4400-8d1c-e2cdeddcc49d -->
+
+Add the three, take away each overlap of two, and add the middle back:
+
+$$|A \cup B \cup C| = |A| + |B| + |C| - |A \cap B| - |A \cap C| - |B \cap C| + |A \cap B \cap C|$$
+
+The middle was added three times and taken away three times, so it must go back in once.
+
+The easier way is a drawing. **Start in the middle and work outwards.**
+
+## Worked example 4: three sets, from the middle out
+<!-- bite: ad6d3060-adcc-46f7-9d75-7a6fdb3337af -->
+
+Of 50 traders, 28 sell rice, 25 beans and 20 garri. 12 sell rice and beans, 10 rice and garri, 9 beans and garri, and 5 sell all three. How many sell none of them?
+
+1. **The middle:** 5.
+2. **Overlaps of two only:** rice and beans $12 - 5 = 7$, rice and garri $10 - 5 = 5$, beans and garri $9 - 5 = 4$.
+3. **One only:** rice $28 - 7 - 5 - 5 = 11$, beans $25 - 7 - 4 - 5 = 9$, garri $20 - 5 - 4 - 5 = 6$.
+4. **Add all seven parts:** $11 + 9 + 6 + 7 + 5 + 4 + 5 = 47$.
+
+So $50 - 47 = \mathbf{3}$ sell none.
+
+**Check by the formula:** $28 + 25 + 20 - 12 - 10 - 9 + 5 = 47$. ✓
+
+![Three circles for rice, beans and garri with the seven parts filled in, 5 in the middle and 3 outside.](../../../images/axs-traders.svg)
+
 ## Practice — problems
 <!-- bite: cfdeef53-d8a3-4401-9c49-7255e222adcc -->
 
@@ -125,6 +231,55 @@ Attempt all of these before opening the answers.
 4. Because elements in both sets are counted once in $|A|$ and again in $|B|$, so the overlap must be subtracted once to leave every element counted exactly once.
 5. `UNION` is $\cup$; `INNER JOIN` is $\cap$ on the join key; Python's `&` is $\cap$; `cats -dogs` is set difference $\setminus$.
 </details>
+
+## Check your understanding
+<!-- bite: c87b9dc5-83fc-4823-b371-892701f9d9a7 -->
+
+1. <!-- q: mcq id="bbdb7d5e" -->
+   Which one means "in both sets"?
+
+   - [ ] $A \cup B$
+   - [x] $A \cap B$
+   - [ ] $A \setminus B$
+   - [ ] $A'$
+
+   <details><summary>Answer</summary>
+
+   $\cap$ is the intersection: only what is in $A$ **and** in $B$.
+
+   </details>
+
+2. <!-- q: exact id="95170c9f" answer="{1,2}" accept="{1, 2}|{2,1}|{2, 1}|1,2|1, 2" -->
+   Let $A = \{1, 2, 3, 4\}$ and $B = \{3, 4, 5\}$. Find $A \setminus B$.
+
+   <details><summary>Answer</summary>
+
+   Start with $A$ and cross out what is also in $B$: $\{1, 2\}$.
+
+   </details>
+
+3. <!-- q: mcq id="2f218fff" -->
+   Which is the same as $(A \cap B)'$?
+
+   - [ ] $A' \cap B'$
+   - [ ] $A \cup B$
+   - [x] $A' \cup B'$
+   - [ ] $A \setminus B$
+
+   <details><summary>Answer</summary>
+
+   De Morgan: the $'$ goes onto each set, and $\cap$ becomes $\cup$.
+
+   </details>
+
+4. <!-- q: exact id="c014cadd" answer="38" -->
+   In a street, 26 homes have a borehole, 21 have a tank and 9 have both. How many homes have at least one?
+
+   <details><summary>Answer</summary>
+
+   $26 + 21 - 9 = 38$.
+
+   </details>
 
 ## Before moving on
 <!-- bite: b8369798-84b4-467f-a14a-6c8ab56dd977 -->

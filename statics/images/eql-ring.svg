@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 420 260" width="420" height="260" role="img">
+<title>Coplanar forces</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 60.0 230.0 L 330.0 230.0 L 400.0 40.0 L 130.0 40.0 Z" fill="#ecfdf5" stroke="#6b7280" stroke-width="1.4" fill-opacity="1"/>
+<line x1="230.0" y1="135.0" x2="319.3" y2="102.5" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 311.2 110.0 L 319.3 102.5 L 308.3 101.9" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="327.7" y="104.4" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">P</text>
+<line x1="230.0" y1="135.0" x2="156.3" y2="83.4" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 167.0 85.7 L 156.3 83.4 L 162.1 92.7" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<text x="148.9" y="78.2" font-size="14" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">Q</text>
+<line x1="230.0" y1="135.0" x2="217.5" y2="205.9" stroke="#059669" stroke-width="2.8"/>
+<path d="M 215.0 195.2 L 217.5 205.9 L 223.5 196.7" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="215.9" y="225.8" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">R</text>
+<circle cx="230.0" cy="135.0" r="12" fill="#ffffff" stroke="#1f2933" stroke-width="2"/>
+</svg>

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 330" width="520" height="330" role="img">
+<title>A crate on a smooth ramp</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<path d="M 480.0 285.0 L 140.0 285.0 L 140.0 30.0 Z" fill="#e5e7eb" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<path d="M 443.2 257.4 L 442.8 258.0 L 442.3 258.6 L 441.9 259.2 L 441.5 259.8 L 441.1 260.4 L 440.7 261.1 L 440.3 261.7 L 440.0 262.4 L 439.6 263.0 L 439.3 263.7 L 438.9 264.3 L 438.6 265.0 L 438.3 265.6 L 438.0 266.3 L 437.7 267.0 L 437.4 267.7 L 437.1 268.4 L 436.9 269.1 L 436.6 269.8 L 436.4 270.5 L 436.1 271.2 L 435.9 271.9 L 435.7 272.6 L 435.5 273.3 L 435.3 274.0 L 435.2 274.7 L 435.0 275.4 L 434.9 276.2 L 434.7 276.9 L 434.6 277.6 L 434.5 278.4 L 434.4 279.1 L 434.3 279.8 L 434.2 280.6 L 434.1 281.3 L 434.1 282.0 L 434.1 282.8 L 434.0 283.5 L 434.0 284.3 L 434.0 285.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<text x="421.2" y="270.4" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">θ</text>
+<path d="M 298.4 88.8 L 351.2 128.4 L 322.4 166.8 L 269.6 127.2 Z" fill="#fde68a" stroke="#1f2933" stroke-width="2" fill-opacity="1"/>
+<line x1="284.0" y1="108.0" x2="224.0" y2="63.0" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 234.7 65.7 L 224.0 63.0 L 229.5 72.5" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<text x="216.8" y="57.6" font-size="14" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">T</text>
+<line x1="324.8" y1="108.6" x2="363.8" y2="56.6" stroke="#059669" stroke-width="2.8"/>
+<path d="M 361.1 67.3 L 363.8 56.6 L 354.3 62.1" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="369.2" y="49.4" font-size="14" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">N</text>
+<line x1="310.4" y1="127.8" x2="310.4" y2="227.8" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 306.1 217.7 L 310.4 227.8 L 314.7 217.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="310.4" y="247.8" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">100 N</text>
+<line x1="310.4" y1="127.8" x2="358.4" y2="163.8" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 347.7 161.1 L 358.4 163.8 L 352.9 154.3" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<text x="384.0" y="163.0" font-size="14" fill="#d97706" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">60 N</text>
+<line x1="310.4" y1="127.8" x2="262.4" y2="191.8" stroke="#d97706" stroke-width="2.8"/>
+<path d="M 265.1 181.1 L 262.4 191.8 L 271.9 186.3" stroke="#d97706" stroke-width="2.8" fill="none"/>
+<text x="257.0" y="210.0" font-size="14" fill="#d97706" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">80 N</text>
+</svg>

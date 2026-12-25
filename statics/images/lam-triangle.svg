@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 280" width="560" height="280" role="img">
+<title>The triangle of forces</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="150.0" y1="135.0" x2="258.8" y2="84.3" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 251.4 92.4 L 258.8 84.3 L 247.8 84.7" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="266.9" y="85.5" font-size="14" fill="#dc2626" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">P</text>
+<line x1="150.0" y1="135.0" x2="54.7" y2="80.0" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 65.7 81.4 L 54.7 80.0 L 61.4 88.8" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<text x="46.9" y="80.5" font-size="14" fill="#2563eb" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">Q</text>
+<line x1="150.0" y1="135.0" x2="136.5" y2="240.7" stroke="#059669" stroke-width="2.8"/>
+<path d="M 133.5 230.1 L 136.5 240.7 L 142.0 231.2" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="135.4" y="260.6" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">R</text>
+<circle cx="150.0" cy="135.0" r="9" fill="#ffffff" stroke="#1f2933" stroke-width="2"/>
+<line x1="370.0" y1="180.0" x2="495.1" y2="121.7" stroke="#dc2626" stroke-width="3"/>
+<path d="M 487.7 129.8 L 495.1 121.7 L 484.1 122.1" stroke="#dc2626" stroke-width="3" fill="none"/>
+<text x="440.5" y="174.8" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">P</text>
+<line x1="495.1" y1="121.7" x2="385.5" y2="58.4" stroke="#2563eb" stroke-width="3"/>
+<path d="M 396.4 59.8 L 385.5 58.4 L 392.2 67.2" stroke="#2563eb" stroke-width="3" fill="none"/>
+<text x="454.3" y="84.1" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">Q</text>
+<line x1="385.5" y1="58.4" x2="370.0" y2="180.0" stroke="#059669" stroke-width="3"/>
+<path d="M 367.0 169.4 L 370.0 180.0 L 375.5 170.5" stroke="#059669" stroke-width="3" fill="none"/>
+<text x="363.8" y="119.2" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">R</text>
+</svg>

@@ -57,14 +57,65 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[mathematics/04-linear-algebra/02-vectors/03-vectors-3#The cross product: a vector at right angles|The cross product: a vector at right angles]]
    - [[mathematics/04-linear-algebra/02-vectors/03-vectors-3#Worked: at right angles to a triangle|Worked: at right angles to a triangle]]
 6. **[[mathematics/04-linear-algebra/02-vectors/05-direction-cosines|Direction cosines]]**
+   - [[mathematics/04-linear-algebra/02-vectors/05-direction-cosines#Three steps instead of two|Three steps instead of two]]
+   - [[mathematics/04-linear-algebra/02-vectors/05-direction-cosines#Reading i, j and k|Reading i, j and k]]
+   - [[mathematics/04-linear-algebra/02-vectors/05-direction-cosines#How long is the diagonal?|How long is the diagonal?]]
+   - [[mathematics/04-linear-algebra/02-vectors/05-direction-cosines#What direction cosines are|What direction cosines are]]
+   - [[mathematics/04-linear-algebra/02-vectors/05-direction-cosines#Adjacent over hypotenuse, three times|Adjacent over hypotenuse, three times]]
+   - [[mathematics/04-linear-algebra/02-vectors/05-direction-cosines#They are the unit vector|They are the unit vector]]
+   - [[mathematics/04-linear-algebra/02-vectors/05-direction-cosines#Direction ratios|Direction ratios]]
+   - [[mathematics/04-linear-algebra/02-vectors/05-direction-cosines#Direction cosines on one page|Direction cosines on one page]]
+   - [[mathematics/04-linear-algebra/02-vectors/05-direction-cosines#Worked example 1: the three angles|Worked examples]] (5)
 7. **[[mathematics/06-calculus/07-vector-calculus/01-vector-functions|Differentiating vector functions]]**
+   - [[mathematics/06-calculus/07-vector-calculus/01-vector-functions#What a vector function is|What a vector function is]]
+   - [[mathematics/06-calculus/07-vector-calculus/01-vector-functions#A moving arrow draws a curve|A moving arrow draws a curve]]
+   - [[mathematics/06-calculus/07-vector-calculus/01-vector-functions#What its derivative is|What its derivative is]]
+   - [[mathematics/06-calculus/07-vector-calculus/01-vector-functions#One component at a time|One component at a time]]
+   - [[mathematics/06-calculus/07-vector-calculus/01-vector-functions#Rules for products|Rules for products]]
+   - [[mathematics/06-calculus/07-vector-calculus/01-vector-functions#Integrating a vector function|Integrating a vector function]]
+   - [[mathematics/06-calculus/07-vector-calculus/01-vector-functions#Worked example 1: velocity, speed and acceleration|Worked examples]] (2)
+   - [[mathematics/06-calculus/07-vector-calculus/01-vector-functions#When the length never changes|When the length never changes]]
+   - [[mathematics/06-calculus/07-vector-calculus/01-vector-functions#Worked example 3: up a spiral staircase|Worked examples]] (4)
 8. **[[statics/01-forces-and-newtons-laws|Newton's laws of motion]]**
 9. **[[statics/02-equilibrium-of-coplanar-forces|Conditions for equilibrium of coplanar forces]]**
+   - [[statics/02-equilibrium-of-coplanar-forces#What a force is|What a force is]]
+   - [[statics/02-equilibrium-of-coplanar-forces#Forces on one flat sheet|Forces on one flat sheet]]
+   - [[statics/02-equilibrium-of-coplanar-forces#What equilibrium is|What equilibrium is]]
+   - [[statics/02-equilibrium-of-coplanar-forces#Splitting a force|Splitting a force]]
+   - [[statics/02-equilibrium-of-coplanar-forces#The resultant of several forces|The resultant of several forces]]
+   - [[statics/02-equilibrium-of-coplanar-forces#Worked example 1: three pulls, one resultant|Worked example 1: three pulls, one resultant]]
+   - [[statics/02-equilibrium-of-coplanar-forces#The moment of a force|The moment of a force]]
+   - [[statics/02-equilibrium-of-coplanar-forces#The conditions for equilibrium|The conditions for equilibrium]]
+   - [[statics/02-equilibrium-of-coplanar-forces#The method on one page|The method on one page]]
+   - [[statics/02-equilibrium-of-coplanar-forces#Worked example 2: a lamp and two strings|Worked examples]] (5)
 10. **[[statics/03-lamis-theorem-and-the-polygon-of-forces|Lami's theorem]]**
+   - [[statics/03-lamis-theorem-and-the-polygon-of-forces#Tip to tail|Tip to tail]]
+   - [[statics/03-lamis-theorem-and-the-polygon-of-forces#What Lami's theorem says|What Lami's theorem says]]
+   - [[statics/03-lamis-theorem-and-the-polygon-of-forces#Why it works|Why it works]]
+   - [[statics/03-lamis-theorem-and-the-polygon-of-forces#Lami's theorem on one page|Lami's theorem on one page]]
+   - [[statics/03-lamis-theorem-and-the-polygon-of-forces#Worked example 1: a lamp on two wires|Worked examples]] (3)
+   - [[statics/03-lamis-theorem-and-the-polygon-of-forces#Three forces must meet|Three forces must meet]]
+   - [[statics/03-lamis-theorem-and-the-polygon-of-forces#Worked example 4: a ladder on a smooth wall|Worked example 4: a ladder on a smooth wall]]
 11. **[[statics/03-lamis-theorem-and-the-polygon-of-forces|The polygon of forces]]**
+   - [[statics/03-lamis-theorem-and-the-polygon-of-forces#What the polygon of forces is|What the polygon of forces is]]
+   - [[statics/03-lamis-theorem-and-the-polygon-of-forces#Worked example 5: a resultant by drawing|Worked examples]] (2)
 12. **[[statics/04-equilibrium-of-rigid-bodies|Static equilibrium of particles and rigid bodies]]**
 13. **[[statics/05-distributed-forces|Distributed forces]]**
+   - [[statics/05-distributed-forces#What a distributed force is|What a distributed force is]]
+   - [[statics/05-distributed-forces#The load diagram|The load diagram]]
+   - [[statics/05-distributed-forces#One force instead of many|One force instead of many]]
+   - [[statics/05-distributed-forces#The two shapes you need|The two shapes you need]]
+   - [[statics/05-distributed-forces#Why a third?|Why a third?]]
+   - [[statics/05-distributed-forces#Worked example 1: an even load|Worked examples]] (7)
 14. **[[statics/06-centroids-and-centres-of-gravity|Centroids and centres of gravity]]**
+   - [[statics/06-centroids-and-centres-of-gravity#What a centre of gravity is|What a centre of gravity is]]
+   - [[statics/06-centroids-and-centres-of-gravity#The formula|The formula]]
+   - [[statics/06-centroids-and-centres-of-gravity#Shapes to know|Shapes to know]]
+   - [[statics/06-centroids-and-centres-of-gravity#The method on one page|The method on one page]]
+   - [[statics/06-centroids-and-centres-of-gravity#Worked example 1: bags on a pole|Worked examples]] (6)
+   - [[statics/06-centroids-and-centres-of-gravity#How a body hangs|How a body hangs]]
+   - [[statics/06-centroids-and-centres-of-gravity#Worked example 7: the L hangs crooked|Worked example 7: the L hangs crooked]]
+   - [[statics/06-centroids-and-centres-of-gravity#When does it topple?|When does it topple?]]
 15. **[[statics/07-moments-of-inertia|Moments of inertia]]**
    - [[statics/07-moments-of-inertia#What a moment of inertia is|What a moment of inertia is]]
    - [[statics/07-moments-of-inertia#The balance point|The balance point]]

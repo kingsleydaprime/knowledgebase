@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 230" width="560" height="230" role="img">
+<title>The barber</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<ellipse cx="125" cy="115" rx="95" ry="62" fill="#dbeafe" fill-opacity=".45" stroke="#1f2933" stroke-width="2"/>
+<text x="125.0" y="109.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">he shaves</text>
+<text x="125.0" y="131.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">himself</text>
+<ellipse cx="435" cy="115" rx="95" ry="62" fill="#fecaca" fill-opacity=".45" stroke="#1f2933" stroke-width="2"/>
+<text x="435.0" y="109.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">he doesn't</text>
+<text x="435.0" y="131.0" font-size="13.5" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">shave himself</text>
+<path d="M 190 62 Q 280 12 366 58" stroke="#dc2626" stroke-width="2.6" fill="none"/>
+<line x1="350.0" y1="48.0" x2="367.0" y2="59.0" stroke="#dc2626" stroke-width="2.6"/>
+<path d="M 356.2 57.1 L 367.0 59.0 L 360.8 49.9" stroke="#dc2626" stroke-width="2.6" fill="none"/>
+<text x="280.0" y="26.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">so the barber doesn't</text>
+<path d="M 366 172 Q 280 218 194 172" stroke="#dc2626" stroke-width="2.6" fill="none"/>
+<line x1="210.0" y1="182.0" x2="193.0" y2="171.0" stroke="#dc2626" stroke-width="2.6"/>
+<path d="M 203.8 172.9 L 193.0 171.0 L 199.2 180.1" stroke="#dc2626" stroke-width="2.6" fill="none"/>
+<text x="280.0" y="218.0" font-size="13" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">so the barber does</text>
+</svg>

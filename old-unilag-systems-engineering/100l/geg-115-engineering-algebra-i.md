@@ -18,6 +18,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
 1. **[[mathematics/01-core/01-numbers/04-sets/01-sets|Operations on sets]]**
    - [[mathematics/01-core/01-numbers/04-sets/01-sets#What a set is|What a set is]]
    - [[mathematics/01-core/01-numbers/04-sets/01-sets#Why are sets important to computing?|Why are sets important to computing?]]
+   - [[mathematics/01-core/01-numbers/04-sets/01-sets#The four operations|The four operations]]
+   - [[mathematics/01-core/01-numbers/04-sets/01-sets#Worked example 1: do all four|Worked example 1: do all four]]
+   - [[mathematics/01-core/01-numbers/04-sets/01-sets#De Morgan's laws|De Morgan's laws]]
+   - [[mathematics/01-core/01-numbers/04-sets/01-sets#Worked example 2: check De Morgan's law|Worked example 2: check De Morgan's law]]
+   - [[mathematics/01-core/01-numbers/04-sets/01-sets#Counting two sets|Counting two sets]]
+   - [[mathematics/01-core/01-numbers/04-sets/01-sets#Worked example 3: football and draughts|Worked example 3: football and draughts]]
+   - [[mathematics/01-core/01-numbers/04-sets/01-sets#Counting three sets|Counting three sets]]
+   - [[mathematics/01-core/01-numbers/04-sets/01-sets#Worked example 4: three sets, from the middle out|Worked example 4: three sets, from the middle out]]
 2. **[[mathematics/02-discrete-math/02-logic|Propositional logic]]**
    - [[mathematics/02-discrete-math/02-logic#What logic is|What logic is]]
    - [[mathematics/02-discrete-math/02-logic#Propositional logic|Propositional logic]]
@@ -52,12 +60,14 @@ Read the topics in order. Under each topic is every part you read, in the order 
    - [[how-computers-work/04-logic/02-boolean-algebra#9. Check your understanding|9. Check your understanding]]
    - [[how-computers-work/04-logic/02-boolean-algebra#10. Practice — independent task|10. Practice — independent task]]
    - [[how-computers-work/04-logic/02-boolean-algebra#11. Tradeoffs and limits|11. Tradeoffs and limits]]
-5. **[[mathematics/02-discrete-math/04-sets-relations-and-functions|Axiomatic set theory]]**
-   - [[mathematics/02-discrete-math/04-sets-relations-and-functions#What sets, relations and functions are|What sets, relations and functions are]]
-   - [[mathematics/02-discrete-math/04-sets-relations-and-functions#Sets|Sets]]
-   - [[mathematics/02-discrete-math/04-sets-relations-and-functions#Relations|Relations]]
-   - [[mathematics/02-discrete-math/04-sets-relations-and-functions#Functions|Functions]]
-   - [[mathematics/02-discrete-math/04-sets-relations-and-functions#Where this pays off|Where this pays off]]
+5. **[[mathematics/02-discrete-math/11-axiomatic-set-theory|Axiomatic set theory]]**
+   - [[mathematics/02-discrete-math/11-axiomatic-set-theory#The barber who can't exist|The barber who can't exist]]
+   - [[mathematics/02-discrete-math/11-axiomatic-set-theory#Russell's paradox|Russell's paradox]]
+   - [[mathematics/02-discrete-math/11-axiomatic-set-theory#What an axiom is|What an axiom is]]
+   - [[mathematics/02-discrete-math/11-axiomatic-set-theory#When are two sets the same?|When are two sets the same?]]
+   - [[mathematics/02-discrete-math/11-axiomatic-set-theory#The axioms that build|The axioms that build]]
+   - [[mathematics/02-discrete-math/11-axiomatic-set-theory#The axioms that guard|The axioms that guard]]
+   - [[mathematics/02-discrete-math/11-axiomatic-set-theory#Worked example 1: is it the same set?|Worked examples]] (5)
 6. **[[mathematics/02-discrete-math/05-induction-and-recursion|Transfinite induction and recursion]]**
    - [[mathematics/02-discrete-math/05-induction-and-recursion#What induction and recursion are|What induction and recursion are]]
    - [[mathematics/02-discrete-math/05-induction-and-recursion#The idea|The idea]]

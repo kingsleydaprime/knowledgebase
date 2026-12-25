@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 542 290" width="542" height="290" role="img">
+<title>Sand on half a plank</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<rect x="55.0" y="150.0" width="432.0" height="12.0" fill="#fde68a" stroke="#1f2933" stroke-width="1.6" fill-opacity="1"/>
+<path d="M 271.0 150.0 L 271.0 100.0 L 274.6 100.0 L 278.2 100.0 L 281.8 100.0 L 285.4 100.0 L 289.0 100.0 L 292.6 100.0 L 296.2 100.0 L 299.8 100.0 L 303.4 100.0 L 307.0 100.0 L 310.6 100.0 L 314.2 100.0 L 317.8 100.0 L 321.4 100.0 L 325.0 100.0 L 328.6 100.0 L 332.2 100.0 L 335.8 100.0 L 339.4 100.0 L 343.0 100.0 L 346.6 100.0 L 350.2 100.0 L 353.8 100.0 L 357.4 100.0 L 361.0 100.0 L 364.6 100.0 L 368.2 100.0 L 371.8 100.0 L 375.4 100.0 L 379.0 100.0 L 382.6 100.0 L 386.2 100.0 L 389.8 100.0 L 393.4 100.0 L 397.0 100.0 L 400.6 100.0 L 404.2 100.0 L 407.8 100.0 L 411.4 100.0 L 415.0 100.0 L 418.6 100.0 L 422.2 100.0 L 425.8 100.0 L 429.4 100.0 L 433.0 100.0 L 436.6 100.0 L 440.2 100.0 L 443.8 100.0 L 447.4 100.0 L 451.0 100.0 L 454.6 100.0 L 458.2 100.0 L 461.8 100.0 L 465.4 100.0 L 469.0 100.0 L 472.6 100.0 L 476.2 100.0 L 479.8 100.0 L 483.4 100.0 L 487.0 100.0 L 487.0 150.0 Z" fill="#b45309" stroke="#b45309" stroke-width="1.8" fill-opacity="0.18"/>
+<line x1="271.0" y1="100.0" x2="271.0" y2="148.0" stroke="#b45309" stroke-width="1.6"/>
+<path d="M 266.7 137.9 L 271.0 148.0 L 275.3 137.9" stroke="#b45309" stroke-width="1.6" fill="none"/>
+<line x1="298.0" y1="100.0" x2="298.0" y2="148.0" stroke="#b45309" stroke-width="1.6"/>
+<path d="M 293.7 137.9 L 298.0 148.0 L 302.3 137.9" stroke="#b45309" stroke-width="1.6" fill="none"/>
+<line x1="325.0" y1="100.0" x2="325.0" y2="148.0" stroke="#b45309" stroke-width="1.6"/>
+<path d="M 320.7 137.9 L 325.0 148.0 L 329.3 137.9" stroke="#b45309" stroke-width="1.6" fill="none"/>
+<line x1="352.0" y1="100.0" x2="352.0" y2="148.0" stroke="#b45309" stroke-width="1.6"/>
+<path d="M 347.7 137.9 L 352.0 148.0 L 356.3 137.9" stroke="#b45309" stroke-width="1.6" fill="none"/>
+<line x1="379.0" y1="100.0" x2="379.0" y2="148.0" stroke="#b45309" stroke-width="1.6"/>
+<path d="M 374.7 137.9 L 379.0 148.0 L 383.3 137.9" stroke="#b45309" stroke-width="1.6" fill="none"/>
+<line x1="406.0" y1="100.0" x2="406.0" y2="148.0" stroke="#b45309" stroke-width="1.6"/>
+<path d="M 401.7 137.9 L 406.0 148.0 L 410.3 137.9" stroke="#b45309" stroke-width="1.6" fill="none"/>
+<line x1="433.0" y1="100.0" x2="433.0" y2="148.0" stroke="#b45309" stroke-width="1.6"/>
+<path d="M 428.7 137.9 L 433.0 148.0 L 437.3 137.9" stroke="#b45309" stroke-width="1.6" fill="none"/>
+<line x1="460.0" y1="100.0" x2="460.0" y2="148.0" stroke="#b45309" stroke-width="1.6"/>
+<path d="M 455.7 137.9 L 460.0 148.0 L 464.3 137.9" stroke="#b45309" stroke-width="1.6" fill="none"/>
+<line x1="487.0" y1="100.0" x2="487.0" y2="148.0" stroke="#b45309" stroke-width="1.6"/>
+<path d="M 482.7 137.9 L 487.0 148.0 L 491.3 137.9" stroke="#b45309" stroke-width="1.6" fill="none"/>
+<text x="443.8" y="90.0" font-size="13" fill="#b45309" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">150 N/m</text>
+<line x1="271.0" y1="92.0" x2="271.0" y2="148.0" stroke="#dc2626" stroke-width="3.2"/>
+<path d="M 266.7 137.9 L 271.0 148.0 L 275.3 137.9" stroke="#dc2626" stroke-width="3.2" fill="none"/>
+<text x="271.0" y="84.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">200 N</text>
+<line x1="379.0" y1="62.0" x2="379.0" y2="148.0" stroke="#dc2626" stroke-width="3.2"/>
+<path d="M 374.7 137.9 L 379.0 148.0 L 383.3 137.9" stroke="#dc2626" stroke-width="3.2" fill="none"/>
+<text x="379.0" y="54.0" font-size="14" fill="#dc2626" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">600 N</text>
+<line x1="59.0" y1="214.0" x2="59.0" y2="166.0" stroke="#059669" stroke-width="3"/>
+<path d="M 63.3 176.1 L 59.0 166.0 L 54.7 176.1" stroke="#059669" stroke-width="3" fill="none"/>
+<text x="59.0" y="230.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">250 N</text>
+<line x1="483.0" y1="214.0" x2="483.0" y2="166.0" stroke="#059669" stroke-width="3"/>
+<path d="M 487.3 176.1 L 483.0 166.0 L 478.7 176.1" stroke="#059669" stroke-width="3" fill="none"/>
+<text x="483.0" y="230.0" font-size="14" fill="#059669" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">550 N</text>
+<text x="38.0" y="160.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">A</text>
+<text x="504.0" y="160.0" font-size="14" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">B</text>
+<line x1="55.0" y1="248.0" x2="379.0" y2="248.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="55.0" y1="243.0" x2="55.0" y2="253.0" stroke="#2563eb" stroke-width="1.5"/>
+<line x1="379.0" y1="243.0" x2="379.0" y2="253.0" stroke="#2563eb" stroke-width="1.5"/>
+<text x="217.0" y="266.0" font-size="13.5" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">6 m</text>
+</svg>

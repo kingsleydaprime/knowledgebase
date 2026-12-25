@@ -34,7 +34,11 @@ _M102 = "unilag-ccmas-systems-engineering/100l/mth-102-mock-exam-"
 _M152 = "unilag-ccmas-systems-engineering/100l/lag-ssg-152-mock-exam-"
 _M_G101 = "unilag-ccmas-systems-engineering/100l/get-101-mock-exam-"
 _M107 = "unilag-ccmas-systems-engineering/100l/phy-107-mock-exam-"
+_M103 = "unilag-ccmas-systems-engineering/100l/lag-get-103-mock-exam-"
 PAPERS = {
+  "LAG-GET 103": [("Mock Exam 1: a satellite dish, a sewing machine needle, and two balls", _M103 + "1"),
+                  ("Mock Exam 2: a zip line, a whispering room, and a clock on the Moon", _M103 + "2"),
+                  ("Mock Exam 3: a drone, a bang at night, and bumper cars", _M103 + "3")],
   "GET 101": [("Mock Exam 1: noodles that cure tiredness, weak cement and a generator in a corridor", _M_G101 + "1"),
               ("Mock Exam 2: a stamp for rent, light for a clinic and a mango slicer", _M_G101 + "2"),
               ("Mock Exam 3: the farmer's chicken, one borehole for two villages and a busy Friday", _M_G101 + "3")],
@@ -141,8 +145,8 @@ COURSES = [
     ("Differentiating vectors: displacement, velocity and acceleration", ["mathematics/06-calculus/07-vector-calculus/01-vector-functions"]),
     ("Kinematics and relative motion", ["rigid-body-dynamics/01-kinematics-of-a-particle/01-kinematics-of-a-particle-1", "rigid-body-dynamics/01-kinematics-of-a-particle/02-kinematics-of-a-particle-2"]),
     ("Newton's laws of motion", ["statics/01-forces-and-newtons-laws"]),
-    ("Equations of motion and applying Newtonian mechanics", ["rigid-body-dynamics/02-kinetics-of-a-particle"]),
-    ("Conservation principles: momentum, work, kinetic and potential energy", ["rigid-body-dynamics/03-energy-and-momentum-methods"]),
+    ("Equations of motion and applying Newtonian mechanics", ["rigid-body-dynamics/02-kinetics-of-a-particle/01-kinetics-of-a-particle-1", "rigid-body-dynamics/02-kinetics-of-a-particle/02-kinetics-of-a-particle-2"]),
+    ("Conservation principles: momentum, work, kinetic and potential energy", ["rigid-body-dynamics/03-energy-and-momentum-methods/01-energy-and-momentum-methods-1", "rigid-body-dynamics/03-energy-and-momentum-methods/02-energy-and-momentum-methods-2"]),
     ("Systems of particles and the centre of mass", ["rigid-body-dynamics/11-systems-of-particles-and-rigid-bodies"]),
     ("Rotational motion, torque and angular momentum", ["rigid-body-dynamics/10-angular-velocity-and-angular-momentum"]),
     ("Moments of inertia", ["rigid-body-dynamics/08-moments-and-products-of-inertia"]),
@@ -158,15 +162,16 @@ COURSES = [
     ("Experiments on light and viscosity", ['physics/27-lab-work-4-light-and-viscosity']),
   ]),
   C(100, 1, "LAG-GET 103", "Engineering Applied Mathematics", "2", "C", prereq="MTH 101", topics=[
-    ("Vectors in one to three dimensions and their components", ["mathematics/04-linear-algebra/02-vectors/01-vectors-1"]),
+    ("Vectors in one to three dimensions and their components", ["mathematics/04-linear-algebra/02-vectors/01-vectors-1", "mathematics/04-linear-algebra/02-vectors/05-direction-cosines"]),
     ("Direction cosines", ["mathematics/04-linear-algebra/02-vectors/05-direction-cosines"]),
     ("Linear independence", ["mathematics/04-linear-algebra/04-vector-spaces/01-vector-spaces"]),
     ("Scalar and vector products", ["mathematics/04-linear-algebra/02-vectors/03-vectors-3"]),
     ("Differentiating and integrating vectors", ["mathematics/06-calculus/07-vector-calculus/01-vector-functions"]),
     ("Straight lines and circles", ["mathematics/03-geometry-trigonometry/03-coordinate-geometry/01-coordinate-geometry"]),
-    ("The parabola, ellipse and hyperbola, with tangents and normals", ['mathematics/03-geometry-trigonometry/03-coordinate-geometry/02-conic-sections']),
+    ("The parabola, ellipse and hyperbola, with tangents and normals", ["mathematics/03-geometry-trigonometry/03-coordinate-geometry/02-conic-sections/01-conic-sections-1", "mathematics/03-geometry-trigonometry/03-coordinate-geometry/02-conic-sections/02-conic-sections-2", "mathematics/03-geometry-trigonometry/03-coordinate-geometry/02-conic-sections/03-conic-sections-3"]),
     ("Kinematics of a particle in a plane", ["rigid-body-dynamics/01-kinematics-of-a-particle/01-kinematics-of-a-particle-1", "rigid-body-dynamics/01-kinematics-of-a-particle/02-kinematics-of-a-particle-2"]),
-    ("Laws of motion under gravity, projectiles and resisted vertical motion", ["rigid-body-dynamics/02-kinetics-of-a-particle"]),
+    ("Laws of motion under gravity, projectiles and resisted vertical motion", ["rigid-body-dynamics/02-kinetics-of-a-particle/01-kinetics-of-a-particle-1", "rigid-body-dynamics/02-kinetics-of-a-particle/02-kinetics-of-a-particle-2"]),
+    ("Simple harmonic motion", ["physics/13-simple-harmonic-motion"]),
     ("The elastic string and the simple pendulum", ['rigid-body-dynamics/17-the-elastic-string-and-the-simple-pendulum']),
     ("Impulse and the impact of smooth spheres", ["rigid-body-dynamics/04-impulsive-motion"]),
   ]),
@@ -346,10 +351,10 @@ COURSES = [
     ("Moments of inertia", ["statics/07-moments-of-inertia"]),
     ("The principle of virtual work", ['rigid-body-dynamics/16-the-principle-of-virtual-work']),
     ("Kinematics of particles: rectilinear and curvilinear motion", ["rigid-body-dynamics/01-kinematics-of-a-particle/01-kinematics-of-a-particle-1", "rigid-body-dynamics/01-kinematics-of-a-particle/02-kinematics-of-a-particle-2"]),
-    ("Kinetics of particles: force, mass and acceleration", ["rigid-body-dynamics/02-kinetics-of-a-particle"]),
-    ("Kinetics of particles: work, energy, impulse and momentum", ["rigid-body-dynamics/03-energy-and-momentum-methods"]),
-    ("Kinematics of rigid bodies", ["rigid-body-dynamics/12-rotation-about-a-fixed-axis-and-plane-motion"]),
-    ("Kinetics of rigid bodies: forces, accelerations, work, energy, impulse and momentum", ["rigid-body-dynamics/11-systems-of-particles-and-rigid-bodies"]),
+    ("Kinetics of particles: force, mass and acceleration", ["rigid-body-dynamics/02-kinetics-of-a-particle/01-kinetics-of-a-particle-1", "rigid-body-dynamics/02-kinetics-of-a-particle/02-kinetics-of-a-particle-2"]),
+    ("Kinetics of particles: work, energy, impulse and momentum", ["rigid-body-dynamics/03-energy-and-momentum-methods/01-energy-and-momentum-methods-1", "rigid-body-dynamics/03-energy-and-momentum-methods/02-energy-and-momentum-methods-2"]),
+    ("Kinematics of rigid bodies", ["rigid-body-dynamics/12-rotation-about-a-fixed-axis-and-plane-motion/01-rotation-about-a-fixed-axis", "rigid-body-dynamics/12-rotation-about-a-fixed-axis-and-plane-motion/02-plane-motion-of-a-rigid-body"]),
+    ("Kinetics of rigid bodies: forces, accelerations, work, energy, impulse and momentum", ["rigid-body-dynamics/11-systems-of-particles-and-rigid-bodies", "rigid-body-dynamics/12-rotation-about-a-fixed-axis-and-plane-motion/01-rotation-about-a-fixed-axis", "rigid-body-dynamics/12-rotation-about-a-fixed-axis-and-plane-motion/02-plane-motion-of-a-rigid-body"]),
   ]),
   C(200, 1, "LAG-EEG 213", "Signals and Systems Theory", "2", "C", topics=[
     ("System modelling", ['signals-and-systems/05-what-systems-are', 'signals-and-systems/07-differential-equation-models', 'control-theory/03-modelling-1']),

@@ -16,6 +16,17 @@ kind: guide
 Read the topics in order. Under each topic is every part you read, in the order the lessons teach it, and each one links straight to it. Where a line says *worked examples*, start at the first one and work through them all.
 
 1. **[[physics/13-simple-harmonic-motion|Simple harmonic motion and the energy in a vibrating system]]**
+   - [[physics/13-simple-harmonic-motion#What simple harmonic motion is|What simple harmonic motion is]]
+   - [[physics/13-simple-harmonic-motion#Reading the definition|Reading the definition]]
+   - [[physics/13-simple-harmonic-motion#The words you need|The words you need]]
+   - [[physics/13-simple-harmonic-motion#Where does the wave come from?|Where does the wave come from?]]
+   - [[physics/13-simple-harmonic-motion#The clock and the period|The clock and the period]]
+   - [[physics/13-simple-harmonic-motion#The speed at any place|The speed at any place]]
+   - [[physics/13-simple-harmonic-motion#SHM is the shadow of a circle|SHM is the shadow of a circle]]
+   - [[physics/13-simple-harmonic-motion#A mass on a spring|A mass on a spring]]
+   - [[physics/13-simple-harmonic-motion#The energy in the swing|The energy in the swing]]
+   - [[physics/13-simple-harmonic-motion#SHM on one page|SHM on one page]]
+   - [[physics/13-simple-harmonic-motion#Worked example 1: a mass on a spring|Worked examples]] (6)
 2. **[[physics/14-damping-resonance-and-transients|Damped motion, resonance and transients]]**
 3. **[[physics/15-coupled-oscillators-and-normal-modes|Coupled oscillators and normal modes]]**
 4. **[[physics/16-waves|Waves: transverse and longitudinal, superposition, interference, diffraction and polarisation]]**

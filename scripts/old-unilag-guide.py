@@ -63,7 +63,7 @@ COURSES = [
     ("Propositional logic", ["mathematics/02-discrete-math/02-logic"]),
     ("Switching circuits and logic circuits", ["how-computers-work/04-logic/01-gates-from-transistors"]),
     ("Boolean algebra", ["how-computers-work/04-logic/02-boolean-algebra"]),
-    ("Axiomatic set theory", ["mathematics/02-discrete-math/04-sets-relations-and-functions"]),
+    ("Axiomatic set theory", ["mathematics/02-discrete-math/11-axiomatic-set-theory"]),
     ("Transfinite induction and recursion", ["mathematics/02-discrete-math/05-induction-and-recursion"]),
     ("Sequences", ["mathematics/06-calculus/08-real-analysis/01-sequences-and-convergence-1"]),
     ("Monotonic sequences and convergence", ["mathematics/06-calculus/08-real-analysis/02-sequences-and-convergence-2"]),
@@ -94,13 +94,13 @@ COURSES = [
   # ---------------- 100 Level, second semester ----------------
   dict(level=100, sem=2, code="GEG 124", title="Engineering Applied Mathematics II", units="3", status="Compulsory", topics=[
     ("Kinematics of a particle", ["rigid-body-dynamics/01-kinematics-of-a-particle/01-kinematics-of-a-particle-1", "rigid-body-dynamics/01-kinematics-of-a-particle/02-kinematics-of-a-particle-2"]),
-    ("Kinetics of a particle", ["rigid-body-dynamics/02-kinetics-of-a-particle"]),
-    ("Equations of motion", ["rigid-body-dynamics/02-kinetics-of-a-particle"]),
-    ("Energy and momentum methods", ["rigid-body-dynamics/03-energy-and-momentum-methods"]),
+    ("Kinetics of a particle", ["rigid-body-dynamics/02-kinetics-of-a-particle/01-kinetics-of-a-particle-1", "rigid-body-dynamics/02-kinetics-of-a-particle/02-kinetics-of-a-particle-2"]),
+    ("Equations of motion", ["rigid-body-dynamics/02-kinetics-of-a-particle/01-kinetics-of-a-particle-1"]),
+    ("Energy and momentum methods", ["rigid-body-dynamics/03-energy-and-momentum-methods/01-energy-and-momentum-methods-1", "rigid-body-dynamics/03-energy-and-momentum-methods/02-energy-and-momentum-methods-2"]),
     ("Impulsive motion", ["rigid-body-dynamics/04-impulsive-motion"]),
     ("Systems of particles and rigid bodies", ["rigid-body-dynamics/11-systems-of-particles-and-rigid-bodies"]),
-    ("Rotation of a rigid body about a fixed axis", ["rigid-body-dynamics/12-rotation-about-a-fixed-axis-and-plane-motion"]),
-    ("Plane motion of a rigid body", ["rigid-body-dynamics/12-rotation-about-a-fixed-axis-and-plane-motion"]),
+    ("Rotation of a rigid body about a fixed axis", ["rigid-body-dynamics/12-rotation-about-a-fixed-axis-and-plane-motion/01-rotation-about-a-fixed-axis"]),
+    ("Plane motion of a rigid body", ["rigid-body-dynamics/12-rotation-about-a-fixed-axis-and-plane-motion/02-plane-motion-of-a-rigid-body"]),
   ], note="Each topic is taught with applications."),
   dict(level=100, sem=2, code="GEG 126", title="Engineering Algebra II", units="2", status="Compulsory", topics=[
     ("The real number system", ["mathematics/01-core/00-foundations/01-number-systems"]),
@@ -137,9 +137,9 @@ COURSES = [
   # ---------------- service courses ----------------
   dict(level=100, sem=1, service=True, code="SSG 132", title="Engineering Mathematics for Non-Engineers I", units="2", status="Service course", topics=[
     ("Operations on sets", ["mathematics/01-core/01-numbers/04-sets/01-sets"]),
-    ("Axiomatic set theory", ["mathematics/02-discrete-math/04-sets-relations-and-functions"]),
+    ("Axiomatic set theory", ["mathematics/02-discrete-math/11-axiomatic-set-theory"]),
     ("Representing vectors", ["mathematics/04-linear-algebra/02-vectors/01-vectors-1"]),
-    ("The resultant of several vectors", ["mathematics/04-linear-algebra/02-vectors/01-vectors-1"]),
+    ("The resultant of several vectors", ["statics/02-equilibrium-of-coplanar-forces"]),
     ("Direction cosines", ["mathematics/04-linear-algebra/02-vectors/05-direction-cosines"]),
     ("Functions and limits", ["mathematics/06-calculus/02-calculus-1/02-limit-of-function/01-definition"]),
     ("Continuity", ["mathematics/06-calculus/02-calculus-1/04-continuity/01-definition"]),

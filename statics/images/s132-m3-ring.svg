@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 340" width="400" height="340" role="img">
+<title>Three strings on a ring</title>
+<rect width="100%" height="100%" rx="8" fill="#ffffff"/>
+<line x1="200.0" y1="160.0" x2="200.0" y2="42.0" stroke="#2563eb" stroke-width="2.8"/>
+<path d="M 204.3 52.1 L 200.0 42.0 L 195.7 52.1" stroke="#2563eb" stroke-width="2.8" fill="none"/>
+<text x="200.0" y="33.0" font-size="14" fill="#2563eb" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">P</text>
+<line x1="200.0" y1="160.0" x2="298.5" y2="177.4" stroke="#059669" stroke-width="2.8"/>
+<path d="M 287.8 179.8 L 298.5 177.4 L 289.2 171.4" stroke="#059669" stroke-width="2.8" fill="none"/>
+<text x="307.3" y="183.9" font-size="14" fill="#059669" text-anchor="start" font-weight="700" font-family="system-ui, sans-serif">Q</text>
+<line x1="200.0" y1="160.0" x2="116.4" y2="259.6" stroke="#dc2626" stroke-width="2.8"/>
+<path d="M 119.7 249.1 L 116.4 259.6 L 126.2 254.6" stroke="#dc2626" stroke-width="2.8" fill="none"/>
+<text x="110.7" y="277.5" font-size="14" fill="#dc2626" text-anchor="end" font-weight="700" font-family="system-ui, sans-serif">R</text>
+<path d="M 233.7 164.1 L 233.9 162.8 L 234.0 161.4 L 234.0 160.0 L 234.0 158.6 L 233.9 157.2 L 233.7 155.8 L 233.5 154.4 L 233.3 153.0 L 233.0 151.7 L 232.6 150.3 L 232.2 149.0 L 231.7 147.7 L 231.2 146.4 L 230.6 145.1 L 230.0 143.9 L 229.3 142.7 L 228.5 141.5 L 227.7 140.4 L 226.9 139.2 L 226.0 138.1 L 225.1 137.1 L 224.2 136.1 L 223.2 135.1 L 222.1 134.2 L 221.0 133.3 L 219.9 132.5 L 218.8 131.7 L 217.6 130.9 L 216.4 130.2 L 215.2 129.6 L 213.9 129.0 L 212.6 128.4 L 211.3 127.9 L 210.0 127.5 L 208.7 127.1 L 207.3 126.8 L 205.9 126.5 L 204.6 126.3 L 203.2 126.1 L 201.8 126.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<text x="248.0" y="124.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">100°</text>
+<path d="M 175.9 191.9 L 177.5 193.1 L 179.2 194.2 L 180.9 195.2 L 182.7 196.1 L 184.5 196.9 L 186.4 197.6 L 188.3 198.2 L 190.2 198.8 L 192.1 199.2 L 194.1 199.6 L 196.1 199.8 L 198.0 200.0 L 200.0 200.0 L 202.0 199.9 L 204.0 199.8 L 206.0 199.6 L 207.9 199.2 L 209.9 198.8 L 211.8 198.2 L 213.7 197.6 L 215.5 196.9 L 217.3 196.0 L 219.1 195.1 L 220.8 194.1 L 222.5 193.1 L 224.1 191.9 L 225.7 190.7 L 227.2 189.3 L 228.6 188.0 L 230.0 186.5 L 231.2 185.0 L 232.4 183.4 L 233.6 181.8 L 234.6 180.1 L 235.6 178.3 L 236.4 176.5 L 237.2 174.7 L 237.9 172.8 L 238.5 170.9 L 239.0 169.0" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<text x="234.0" y="218.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">120°</text>
+<path d="M 198.2 126.0 L 196.2 126.2 L 194.3 126.5 L 192.3 126.9 L 190.4 127.4 L 188.5 128.0 L 186.7 128.7 L 184.9 129.6 L 183.1 130.5 L 181.4 131.5 L 179.8 132.7 L 178.2 133.9 L 176.7 135.2 L 175.3 136.6 L 174.0 138.1 L 172.8 139.7 L 171.6 141.3 L 170.6 143.0 L 169.6 144.7 L 168.8 146.5 L 168.1 148.4 L 167.4 150.3 L 166.9 152.2 L 166.5 154.1 L 166.2 156.1 L 166.1 158.1 L 166.0 160.1 L 166.1 162.0 L 166.2 164.0 L 166.5 166.0 L 166.9 167.9 L 167.5 169.9 L 168.1 171.7 L 168.8 173.6 L 169.7 175.4 L 170.6 177.1 L 171.7 178.8 L 172.8 180.4 L 174.1 182.0 L 175.4 183.5 L 176.8 184.9" stroke="#1f2933" stroke-width="1.8" fill="none"/>
+<text x="142.0" y="144.0" font-size="13" fill="#1f2933" text-anchor="middle" font-weight="700" font-family="system-ui, sans-serif">140°</text>
+<circle cx="200.0" cy="160.0" r="8" fill="#ffffff" stroke="#1f2933" stroke-width="2"/>
+</svg>
